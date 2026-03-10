@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 动物恐惧精神状态 -->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_AnimalFearPanic</defName>
+		<label>恐慌逃跑</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_AnimalFearPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_AnimalFearPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.65, 0.9, 0.93)</nameColor>
+		<beginLetterLabel>恐慌逃跑</beginLetterLabel>
+		<beginLetter>{0}因附近有野生动物而陷入恐慌！{PAWN_pronoun}正在拼命逃离这些可怕的生物。</beginLetter>
+		<recoveryMessage>{0}不再处于恐慌逃跑状态。</recoveryMessage>
+		<baseInspectLine>精神状态：恐慌逃跑</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
+</Defs>

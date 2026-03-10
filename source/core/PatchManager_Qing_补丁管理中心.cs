@@ -1,0 +1,692 @@
+using HarmonyLib;
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+using Verse;
+
+namespace QING_Traits;
+
+/// <summary>
+/// 补丁管理中心 - 统一管理所有Harmony补丁
+/// 负责拦截特性变更、死亡等底层事件并分发给逻辑处理器
+/// </summary>
+[HarmonyPatch]
+[StaticConstructorOnStartup]
+public static class Qing_PatchManager
+{
+    /// <summary>
+    /// 静态构造函数 - 在程序集加载时自动执行补丁注册
+    /// </summary>
+    static Qing_PatchManager()
+    {
+        // 自动查找本项目中所有带有 [HarmonyPatch] 特性的类并应用补丁
+        Harmony harmony = new("Q.M.Patch");
+        harmony.PatchAll();
+
+        // 手动注册匠师同盟制作品质提升补丁
+        CraftsmanAlliance_CraftingQualityPatch.RegisterPatch(harmony);
+    }
+
+    /// <summary>
+    /// 快捷访问当前游戏的 Qing 特性管理器组件
+    /// </summary>
+    public static GameComponent_QingTraits Manager => Current.Game.GetComponent<GameComponent_QingTraits>();
+
+    #region 特性变更相关补丁
+
+    /// <summary>
+    /// 补丁：拦截特性的获得（包括开局生成、角色编辑器添加等）
+    /// </summary>
+    [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.GainTrait))]
+    public static class TraitSet_GainTrait_Patch
+    {
+        /// <summary>
+        /// 后置补丁：当特性成功添加后立即触发逻辑初始化
+        /// </summary>
+        [HarmonyPostfix]
+        public static void GainTrait_Post(Trait trait, Pawn ___pawn, List<Trait> ___allTraits)
+        {
+            _ = ___allTraits;
+            if (___pawn == null) return;
+
+            // 调用特性管理器的处理逻辑
+            Qing_TraitManager.OnTraitAdded(___pawn, trait);
+        }
+    }
+
+    /// <summary>
+    /// 补丁：拦截特性的移除
+    /// </summary>
+    [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.RemoveTrait))]
+    public static class TraitSet_RemoveTrait_Patch
+    {
+        /// <summary>
+        /// 后置补丁：当特性移除后，立即销毁对应的运行实例并清理产生的 Hediff
+        /// </summary>
+        [HarmonyPostfix]
+        public static void RemoveTrait_Post(Trait trait, Pawn ___pawn)
+        {
+            if (___pawn == null) return;
+
+            // 调用特性管理器的处理逻辑
+            Qing_TraitManager.OnTraitRemoved(___pawn, trait);
+        }
+    }
+
+    #endregion
+
+    #region 角色生命周期相关补丁
+
+    /// <summary>
+    /// 补丁：拦截小人的死亡事件
+    /// 用于处理那些标记为"死后消失"的特性效果，以及触发"击杀获得"效果
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class Pawn_Kill_Patch
+    {
+        /// <summary>
+        /// 前置补丁：在小人断气的一瞬间进行处理
+        /// </summary>
+        [HarmonyPrefix]
+        public static void Kill_Pre(Pawn __instance, DamageInfo? dinfo)
+        {
+            if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
+
+            // 调用特性管理器的处理逻辑
+            Qing_TraitManager.OnPawnDeath(__instance, dinfo);
+        }
+    }
+
+    /// <summary>
+    /// 补丁：拦截小人的复活事件
+    /// 用于重新激活死后消失的特性效果
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.Notify_Resurrected))]
+    public static class Pawn_Resurrected_Patch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn_HealthTracker __instance, Pawn ___pawn)
+        {
+            _ = __instance;
+            if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
+
+            // 调用特性管理器的处理逻辑
+            Qing_TraitManager.OnPawnResurrected(___pawn);
+        }
+    }
+
+    #endregion
+
+    #region 战斗相关补丁
+
+    /// <summary>
+    /// 补丁：近战击晕功能
+    /// </summary>
+    [HarmonyPatch(typeof(Verb), "TryStartCastOn",
+    [
+        typeof(LocalTargetInfo),
+        typeof(LocalTargetInfo),
+        typeof(bool),
+        typeof(bool),
+        typeof(bool),
+        typeof(bool)
+    ])]
+    public static class TryStartCastOn_Patch
+    {
+        public static void Postfix(ref bool __result, ref Verb __instance, LocalTargetInfo castTarg, LocalTargetInfo destTarg, bool surpriseAttack, bool canHitNonTargetPawns, bool preventFriendlyFire, bool nonInterruptingSelfCast)
+        {
+            _ = __result;
+            _ = destTarg;
+            _ = surpriseAttack;
+            _ = canHitNonTargetPawns;
+            _ = preventFriendlyFire;
+            _ = nonInterruptingSelfCast;
+            if (__instance.CasterIsPawn && __instance.CasterPawn.story != null)
+            {
+                float stunChance = __instance.CasterPawn.GetStatValue(QING_TraitsDefOf.QING_MeleeStunChance);
+                if (__instance.IsMeleeAttack && castTarg.Pawn != null && stunChance > Rand.Value)
+                {
+                    castTarg.Pawn.stances.stunner.StunFor(100, null, false, true);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 补丁：远程暴击和子弹闪避功能
+    /// </summary>
+    [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
+    public static class DamageResult_Patch
+    {
+        static void Prefix(ref Thing __instance, ref DamageInfo dinfo)
+        {
+            // 远程暴击处理
+            if (dinfo.Instigator is Pawn caster && caster.story != null)
+            {
+                float criticalChance = caster.GetStatValue(QING_TraitsDefOf.QING_RangeCriticalChance);
+                if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && criticalChance > Rand.Value)
+                {
+                    dinfo.SetAmount(dinfo.Amount * 1.5f);
+                }
+            }
+
+            // 子弹闪避处理
+            if (__instance is Pawn target && target.story != null)
+            {
+                float rangeDodgeChance = target.GetStatValue(QING_TraitsDefOf.QING_RangeDodgeChance);
+                if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && rangeDodgeChance > Rand.Value)
+                {
+                    dinfo.SetAmount(0);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 补丁：特性攻击效果
+    /// </summary>
+    [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
+    public static class MeleeAttackDamage_Patch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance, DamageWorker.DamageResult __result)
+        {
+            // 如果攻击成功且目标存在
+            if (__result != null && __instance.CasterPawn != null && target.Thing is Pawn targetPawn)
+            {
+                // 尝试触发攻击效果
+                TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 补丁：远程攻击效果
+    /// </summary>
+    [HarmonyPatch(typeof(Verb_LaunchProjectile), "TryCastShot")]
+    public static class RangedAttack_Patch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(bool __result, Verb __instance)
+        {
+            // 如果攻击成功且目标存在
+            if (__result && __instance.CurrentTarget.HasThing && __instance.CasterPawn != null && __instance.CurrentTarget.Thing is Pawn targetPawn)
+            {
+                // 尝试触发攻击效果
+                TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, false);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 尝试触发Pawn的攻击效果
+    /// </summary>
+    private static void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
+    {
+        if (instigator == null || target == null)
+        {
+            return;
+        }
+
+        // 检查攻击者是否有特性
+        if (instigator.story?.traits == null)
+        {
+            return;
+        }
+
+        // 遍历所有特性
+        foreach (Trait trait in instigator.story.traits.allTraits)
+        {
+            if (trait == null)
+            {
+                continue;
+            }
+
+            // 获取特性的Def
+            TraitDef traitDef = trait.def;
+            if (traitDef == null)
+            {
+                continue;
+            }
+
+            // 检查特性是否有CompProperties_TraitAttackEffect扩展
+            CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
+            if (compProps == null)
+            {
+                continue;
+            }
+
+            // 创建临时组件实例来应用效果
+            CompTraitAttackEffect tempComp = new(compProps);
+
+            // 尝试应用效果
+            tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
+        }
+    }
+
+    #endregion
+
+    #region 消息系统补丁
+
+    /// <summary>
+    /// 补丁：角色生成时检查特性消息
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn), "SpawnSetup")]
+    public static class Pawn_SpawnSetup_Patch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn __instance, Map map, bool respawningAfterLoad)
+        {
+            _ = map;
+            // 只处理非重生的情况（第一次出现）
+            if (!respawningAfterLoad && __instance.Faction == Faction.OfPlayer)
+            {
+                Qing_MessagePatcher.CheckTraitMessages(__instance);
+            }
+        }
+    }
+
+    #endregion
+
+    #region 模组设置补丁
+
+    /// <summary>
+    /// 补丁：特性添加拦截（根据模组设置）
+    /// </summary>
+    [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.GainTrait))]
+    public static class TraitSet_GainTrait_Setting_Patch
+    {
+        public static bool Prefix(Trait trait, bool suppressConflicts, Pawn ___pawn)
+        {
+            // 仅在 Pawn 生成过程中拦截
+            if (PawnGenerator.IsBeingGenerated(___pawn))
+            {
+                // 基因赋予通常 suppressConflicts 为 true，直接放行
+                if (suppressConflicts) return true;
+
+                if (Qing_Mod.Settings != null)
+                {
+                    TraitDegreeData data = trait.def.DataAtDegree(trait.Degree);
+
+                    // 获取当前设置的绝对值
+                    float currentVal = Qing_Mod.Settings.GetCommonality(trait.def, data);
+
+                    // 如果用户将几率设为 0 (禁用)，则无论来源如何，都强制拦截
+                    if (currentVal <= 0f)
+                    {
+                        return false; // 拦截添加
+                    }
+                }
+            }
+            return true; // 继续执行原方法
+        }
+    }
+
+    /// <summary>
+    /// 补丁：特性标签颜色修改
+    /// </summary>
+    [HarmonyPatch(typeof(Trait), "Label", MethodType.Getter)]
+    public static class Trait_Label_Patch
+    {
+        public static void Postfix(Trait __instance, ref string __result)
+        {
+            // 更新缓存
+            TraitColorCache.UpdateCache();
+
+            // 获取颜色
+            Color color = TraitColorCache.GetTraitColor(__instance);
+
+            // 检查是否需要颜色化（避免透明色的情况）
+            if (color != Color.clear)
+            {
+                __result = __result.StripTags().Colorize(color);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 补丁：特性标签颜色修改（LabelCap）
+    /// </summary>
+    [HarmonyPatch(typeof(Trait), "LabelCap", MethodType.Getter)]
+    public static class Trait_LabelCap_Patch
+    {
+        // 额外的UI缓存，用于减少UI刷新时的重复计算
+        private static readonly Dictionary<string, string> labelCapCache = [];
+        private static int lastUICacheClearTick = -1;
+
+        public static void Postfix(Trait __instance, ref string __result)
+        {
+            // 每500刻（约8秒）清空一次UI缓存，避免内存占用过高
+            if (GenTicks.TicksGame >= lastUICacheClearTick + 500)
+            {
+                labelCapCache.Clear();
+                lastUICacheClearTick = GenTicks.TicksGame;
+            }
+
+            // 生成缓存键
+            string cacheKey = $"{__instance.def.defName}_{__instance.Degree}_{__result}";
+
+            // 尝试从缓存中获取结果
+            if (labelCapCache.TryGetValue(cacheKey, out string cachedResult))
+            {
+                __result = cachedResult;
+                return;
+            }
+
+            // 更新缓存
+            TraitColorCache.UpdateCache();
+
+            // 获取颜色
+            Color color = TraitColorCache.GetTraitColor(__instance);
+
+            // 检查是否需要颜色化（避免透明色的情况）
+            if (color != Color.clear)
+            {
+                __result = __result.StripTags().Colorize(color);
+                // 缓存结果
+                labelCapCache[cacheKey] = __result;
+            }
+        }
+    }
+
+    #endregion
+
+    #region 特性槽位修复补丁
+
+    /// <summary>
+    /// 补丁：特性槽位修复
+    /// </summary>
+    [HarmonyPatch(typeof(PawnGenerator), "GenerateTraits")]
+    public static class TraitSlotFixer
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn pawn, PawnGenerationRequest request)
+        {
+            if (pawn?.story?.traits == null || Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult())
+            {
+                return;
+            }
+
+            // 排除幼儿，他们有自己的成长特性逻辑
+            if (ModsConfig.BiotechActive && pawn.DevelopmentalStage.Juvenile())
+            {
+                return;
+            }
+
+            int currentTraits = pawn.story.traits.allTraits.Count;
+            int targetTraits = Rand.RangeInclusive(Qing_Mod.Settings.minTraitSlots, Qing_Mod.Settings.maxTraitSlots);
+
+            // 关键修复：在添加新特性之前，先清理可能被挤掉的特性对应的 hediff 和技能
+            CleanupOrphanedHediffsAndAbilities(pawn);
+
+            // 补足特性
+            if (currentTraits < targetTraits)
+            {
+                int needed = targetTraits - currentTraits;
+                List<Trait> newTraits = PawnGenerator.GenerateTraitsFor(pawn, needed, request);
+                foreach (Trait trait in newTraits)
+                {
+                    pawn.story.traits.GainTrait(trait);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 清理孤儿 hediff 和技能：没有对应特性但由本mod添加的 hediff 和技能
+        /// </summary>
+        private static void CleanupOrphanedHediffsAndAbilities(Pawn pawn)
+        {
+            if (pawn?.health?.hediffSet == null || pawn.story?.traits == null) return;
+
+            // 获取当前所有特性
+            var currentTraitDefs = pawn.story.traits.allTraits.Select(t => t.def).ToHashSet();
+
+            // 清理孤儿 hediff
+            CleanupOrphanedHediffs(pawn, currentTraitDefs);
+
+            // 清理孤儿技能
+            CleanupOrphanedAbilities(pawn, currentTraitDefs);
+        }
+
+        /// <summary>
+        /// 清理孤儿 hediff
+        /// </summary>
+        private static void CleanupOrphanedHediffs(Pawn pawn, HashSet<TraitDef> currentTraitDefs)
+        {
+            // 收集所有需要移除的 hediff
+            var hediffsToRemove = new List<Hediff>();
+
+            foreach (var hediff in pawn.health.hediffSet.hediffs)
+            {
+                // 检查是否是本mod添加的 hediff
+                var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+                if (sourceComp != null && sourceComp.sourcePawn != null && sourceComp.sourcePawn == pawn)
+                {
+                    // 检查这个 hediff 是否还有对应的特性
+                    bool hasCorrespondingTrait = false;
+                    
+                    // 遍历当前所有特性，检查是否有特性会添加这个 hediff
+                    foreach (var trait in pawn.story.traits.allTraits)
+                    {
+                        if (trait.CurrentData is TraitDegreeData_Qing qingData && qingData.hediffApplications != null)
+                        {
+                            foreach (var app in qingData.hediffApplications)
+                            {
+                                if (app.hediffDef == hediff.def)
+                                {
+                                    hasCorrespondingTrait = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (hasCorrespondingTrait) break;
+                    }
+
+                    // 如果没有对应的特性，标记为需要移除
+                    if (!hasCorrespondingTrait)
+                    {
+                        hediffsToRemove.Add(hediff);
+                    }
+                }
+            }
+
+            // 移除所有孤儿 hediff
+            foreach (var hediff in hediffsToRemove)
+            {
+                pawn.health.RemoveHediff(hediff);
+            }
+
+            // 记录清理日志
+            if (hediffsToRemove.Count > 0 && Qing_Mod.Settings.ShowDebugLog)
+            {
+                LogUtil.Message($"[特性槽位修复] 清理了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个孤儿 hediff");
+            }
+        }
+
+        /// <summary>
+        /// 清理孤儿技能
+        /// </summary>
+        private static void CleanupOrphanedAbilities(Pawn pawn, HashSet<TraitDef> currentTraitDefs)
+        {
+            if (pawn.abilities == null) return;
+
+            // 获取所有由特性添加的技能
+            var traitAbilityDefs = new HashSet<AbilityDef>();
+
+            // 收集当前所有特性会添加的技能
+            foreach (var trait in pawn.story.traits.allTraits)
+            {
+                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
+                if (ext?.abilities != null)
+                {
+                    foreach (var abilityDef in ext.abilities)
+                    {
+                        traitAbilityDefs.Add(abilityDef);
+                    }
+                }
+            }
+
+            // 检查并清理孤儿技能
+            int removedCount = 0;
+            var abilitiesToCheck = pawn.abilities.abilities.ToList();
+            
+            foreach (var ability in abilitiesToCheck)
+            {
+                // 检查这个技能是否由特性添加但现在没有对应特性了
+                if (traitAbilityDefs.Contains(ability.def))
+                {
+                    // 这个技能还有对应的特性，保留
+                    continue;
+                }
+
+                // 检查这个技能是否由本mod的特性添加
+                // 这里需要更复杂的逻辑来追踪技能的来源
+                // 暂时先记录日志
+                if (Qing_Mod.Settings.ShowDebugLog)
+                {
+                    LogUtil.Message($"[特性槽位修复] 检测到可能的孤儿技能: {pawn.LabelShort} 的 {ability.def.defName}");
+                }
+            }
+
+            if (removedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
+            {
+                LogUtil.Message($"[特性槽位修复] 清理了 {pawn.LabelShort} 的 {removedCount} 个孤儿技能");
+            }
+        }
+    }
+
+    #endregion
+
+    #region 共享的颜色缓存管理类
+
+    internal static class TraitColorCache
+    {
+        // 缓存设置对象，避免每次都访问 Qing_Mod.Settings
+        public static Qing_ModSettings cachedSettings;
+        public static int lastSettingsCheckTick = -1;
+
+        // 缓存颜色，避免重复查找
+        public static Dictionary<string, Color> colorCache = [];
+
+        // 检查并更新缓存
+        public static void UpdateCache()
+        {
+            // 每1000刻（约16秒）更新一次缓存
+            if (GenTicks.TicksGame >= lastSettingsCheckTick + 1000)
+            {
+                cachedSettings = Qing_Mod.Settings;
+                lastSettingsCheckTick = GenTicks.TicksGame;
+                // 当设置更新时，清空颜色缓存
+                colorCache.Clear();
+            }
+        }
+
+        // 获取特性颜色
+        public static Color GetTraitColor(Trait trait)
+        {
+            // 快速检查设置是否有效
+            if (cachedSettings == null || cachedSettings.CustomTraitColors == null || cachedSettings.CustomTraitColors.Count == 0)
+            {
+                return Color.clear;
+            }
+
+            // 生成颜色键
+            string key = $"{trait.def.defName}_{trait.Degree}";
+
+            // 尝试从缓存中获取颜色
+            if (colorCache.TryGetValue(key, out Color color))
+            {
+                return color;
+            }
+
+            // 如果缓存中没有，从设置中查找
+            if (!cachedSettings.CustomTraitColors.TryGetValue(key, out color))
+            {
+                // 如果设置中也没有，缓存为透明色（表示不需要颜色化）
+                colorCache[key] = Color.clear;
+                return Color.clear;
+            }
+
+            // 找到颜色，存入缓存
+            colorCache[key] = color;
+            return color;
+        }
+    }
+
+    #endregion
+
+    #region UI显示补丁
+
+    /// <summary>
+    /// 补丁：特性UI显示增强
+    /// 为特性的鼠标悬停信息添加附加的热情和被禁用的技能
+    /// </summary>
+    [HarmonyPatch(typeof(Trait), "TipString")]
+    public static class Trait_TipString_Patch
+    {
+        /// <summary>
+        /// 特性提示字符串的后置补丁
+        /// </summary>
+        /// <param name="__instance">特性实例</param>
+        /// <param name="__result">原始提示字符串</param>
+        [HarmonyPostfix]
+        public static void Postfix(Trait __instance, ref string __result)
+        {
+            if (__instance == null)
+                return;
+
+            TraitDef traitDef = __instance.def;
+            if (traitDef == null)
+                return;
+
+            // 检查设置是否启用显示
+            if (Qing_Mod.Settings == null)
+                return;
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append(__result);
+
+            // 添加附加的热情信息
+            if (Qing_Mod.Settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
+            {
+                sb.AppendLine();
+                sb.AppendLine();
+                sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle());
+                
+                foreach (SkillDef skillDef in traitDef.forcedPassions)
+                {
+                    if (skillDef != null)
+                    {
+                        sb.AppendLine("- " + skillDef.LabelCap);
+                    }
+                }
+            }
+
+            // 添加被禁用的技能信息
+            if (Qing_Mod.Settings.ShowDisabledWorkTags && traitDef.disabledWorkTags != WorkTags.None)
+            {
+                sb.AppendLine();
+                sb.AppendLine();
+                sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
+                
+                // 遍历所有可能的WorkTags值
+                foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
+                {
+                    if (workTag != WorkTags.None && traitDef.disabledWorkTags.HasFlag(workTag))
+                    {
+                        // 使用WorkTags的翻译键获取中文名称
+                        string workTagLabel = ("WorkTag_" + workTag).Translate();
+                        sb.AppendLine("- " + workTagLabel);
+                    }
+                }
+            }
+
+            __result = sb.ToString();
+        }
+    }
+
+    #endregion
+}

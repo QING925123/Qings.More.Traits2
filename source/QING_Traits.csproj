@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <LangVersion>preview</LangVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3737F7F9-69F7-4B92-85BC-EC723F24DA9E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>QING_Traits</RootNamespace>
+    <AssemblyName>QING_Traits</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\参考文档\gamedll\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\参考文档\gamedll\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>..\参考文档\gamedll\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Shared 共享组件（新旧框架共用） -->
+    <Compile Include="Shared\ISelfManagedHediffComp_自管理接口.cs" />
+    <Compile Include="Shared\HediffComp_TraitSource_来源标记.cs" />
+    <Compile Include="Shared\SelfManagedHediffConfigDef_自管理健康状态配置.cs" />
+    
+    <!-- Core 核心数据 -->
+    <Compile Include="core\TraitsDefOf_特性定义常量.cs" />
+    <Compile Include="core\TraitDegreeData_Qing_特性数据定义.cs" />
+    <Compile Include="core\GameComponent_QingTraits_健康状态系统.cs" />
+    <Compile Include="core\TraitManager_Qing_特性管理组件.cs" />
+    <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" />
+    
+    <!-- Settings 设置系统 -->
+    <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
+    <Compile Include="Settings\ModSettings_General_通用设置.cs" />
+    <Compile Include="Settings\ModSettings_Traits_特性设置.cs" />
+    <Compile Include="Settings\ModSettings_Other_其他设置.cs" />
+    <Compile Include="Settings\ModSettings_AuthorNote_作者说明.cs" />
+    <Compile Include="Settings\ModSettings_Helpers_设置辅助.cs" />
+    
+    <!-- UI组件 -->
+    <Compile Include="UI\ColorUIUtility_Qing_颜色控制组件.cs" />
+    <Compile Include="UI\Dialog_TraitSelect_特性选择对话框.cs" />
+    <Compile Include="UI\Dialog_ColorPresetList_颜色预设对话框.cs" />
+    <Compile Include="UI\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
+    <Compile Include="UI\Gizmo_ShieldBar_护盾HUD.cs" />
+    <Compile Include="UI\Patch_ShieldRenderer_护盾渲染.cs" />
+    
+    <!-- Utilities 工具类 -->
+    <Compile Include="Utilities\LogUtil_日志工具.cs" />
+    <Compile Include="Utilities\MarkdownRenderer_Markdown渲染器.cs" />
+    <Compile Include="Utilities\TraitManager_特性管理器.cs" />
+    <Compile Include="Utilities\TraitAbilityUtility_特性能力工具.cs" />
+    <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
+    <Compile Include="Utilities\TraitWorker_特性工作框架.cs" />
+    <Compile Include="Utilities\TraitWorkerManager_特性工作管理器.cs" />
+    <Compile Include="Utilities\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
+    <Compile Include="Utilities\StackLimitFixer_堆叠限制修复.cs" />
+    <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
+    <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
+    
+    <!-- JobDrivers工作驱动 -->
+    <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
+    
+    <!-- QuestNodes任务节点 -->
+    <Compile Include="QuestNodes\QuestNode_增强囚犯.cs" />
+    
+    <!-- ModExtensions扩展类 -->
+    <Compile Include="ModExtensions\ModExtension_TraitAbility特性能力扩展.cs" />
+    <Compile Include="ModExtensions\ModExtension_TraitHediff特性健康状态扩展.cs" />
+    <Compile Include="ModExtensions\ModExtension_TraitAttackEffect特性攻击效果.cs" />
+    <Compile Include="ModExtensions\ModExtension_TraitMessage特性消息.cs" />
+    
+    <!-- HediffExtension 新框架（独立于旧框架） -->
+    <Compile Include="HediffExtension\GameComponent_HediffExtension_健康状态管理器.cs" />
+    <Compile Include="HediffExtension\TraitHediffRuntimeInstance_运行时实例.cs" />
+    
+    <!-- HediffComps健康状态组件类 -->
+    <Compile Include="HediffComps\HediffComp_交叉火力网.cs" />
+    <Compile Include="HediffComps\HediffComp_奴隶主.cs" />
+    <Compile Include="HediffComps\HediffComp_匠师同盟.cs" />
+    <Compile Include="HediffComps\HediffComp_帝国通缉犯共鸣.cs" />
+    <Compile Include="HediffComps\HediffComp_机械师网络.cs" />
+    <Compile Include="HediffComps\HediffComp_酸蚀.cs" />
+    <Compile Include="HediffComps\HediffComp_护盾系统.cs" />
+    <Compile Include="HediffComps\HediffComp_极限超频.cs" />
+    <Compile Include="HediffComps\HediffComp_通用生产组件.cs" />
+    <Compile Include="HediffComps\HediffComp_血淬锻造.cs" />
+    <Compile Include="HediffComps\HediffComp_晶化护盾.cs" />
+    <Compile Include="HediffComps\HediffComp_精神力恢复.cs" />
+    <Compile Include="HediffComps\HediffComp_分身持续时间.cs" />
+    <Compile Include="HediffComps\HediffComp_清剿令.cs" />
+    <Compile Include="HediffComps\HediffComp_泰坦之力.cs" />
+    <Compile Include="HediffComps\HediffComp_洞察检测.cs" />
+    <Compile Include="HediffComps\HediffComp_医疗组件.cs" />
+    <Compile Include="HediffComps\HediffComp_自动修复.cs" />
+    <Compile Include="HediffComps\HediffComp_殉爆.cs" />
+    <Compile Include="HediffComps\HediffComp_QING_GiveHediff_赋予健康状态.cs" />
+    
+    <!-- Components 通用组件 -->
+    <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
+    <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
+    <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
+
+    <!-- HediffCompProperties健康状态组件属性类 -->
+    <Compile Include="HediffCompProperties\HediffCompProperties_酸蚀.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_特性Draft视觉效果.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_洞察检测.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_医疗组件.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_自动修复.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_殉爆.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_交叉火力网.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_匠师同盟.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_帝国通缉犯共鸣.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_机械师网络.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_护盾系统.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_极限超频.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_通用生产组件.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_血淬锻造.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_晶化护盾.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_精神力恢复.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_清剿令.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveHediff_赋予健康状态.cs" />
+    
+    <!-- StatParts统计部件 -->
+    <Compile Include="StatParts\StatPart_持有者因子.cs" />
+
+    <!-- ThoughtWorker心情特性 -->
+    <Compile Include="ThoughtWorker\ThoughtWorker_低温感知.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_嗜读者.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_弥达斯之心.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_情绪辐振.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_死亡共鸣.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_灵压.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_独狼.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_眷雨者.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_群体意识.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_虚天同契.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_高温感知.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_手术恐惧.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_动物恐惧.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_音乐共鸣.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_虔信.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_心慈手软.cs" />
+    
+    <!-- Abilities技能类 -->
+    <Compile Include="Abilities\Ability_始源驯化.cs" />
+    <Compile Include="Abilities\Ability_时空加速.cs" />
+    <Compile Include="Abilities\Ability_灵视.cs" />
+    <Compile Include="Abilities\Ability_群体召回.cs" />
+    <Compile Include="Abilities\Ability_严刑拷打.cs" />
+    <Compile Include="Abilities\Ability_晶化护盾.cs" />
+    <Compile Include="Abilities\Ability_痛楚嫁接.cs" />
+    <Compile Include="Abilities\Ability_舍己救人.cs" />
+    <Compile Include="Abilities\Ability_荒野祈灵.cs" />
+    <Compile Include="Abilities\Ability_随身血浆.cs" />
+    <Compile Include="Abilities\Ability_召唤商队.cs" />
+    <Compile Include="Abilities\Ability_自我复制.cs" />
+    
+    <!-- Traits 特性（保持中文命名） -->
+    <Compile Include="Traits\特性 鸿图华构.cs" />
+    <Compile Include="Traits\特性 制造系统.cs" />
+    <Compile Include="Traits\特性 化学极乐.cs" />
+    <Compile Include="Traits\特性 老饕.cs" />
+    <Compile Include="Traits\特性 贵族子弟.cs" />
+    <Compile Include="Traits\特性 听天由命.cs" />
+    <Compile Include="Traits\特性 巧夺天工.cs" />
+    <Compile Include="Traits\特性 技术融合.cs" />
+    <Compile Include="Traits\特性 数字幽灵.cs" />
+    <Compile Include="Traits\特性 死境循环.cs" />
+    <Compile Include="Traits\特性 污骸血脉.cs" />
+    <Compile Include="Traits\特性 温吞.cs" />
+    <Compile Include="Traits\特性 热络.cs" />
+    <Compile Include="Traits\特性 生体技师.cs" />
+    <Compile Include="Traits\特性 粗手粗脚.cs" />
+    <Compile Include="Traits\特性 红颜薄命.cs" />
+    <Compile Include="Traits\特性 赏金猎人.cs" />
+    
+    <!-- Patches补丁类 -->
+    <Compile Include="Patches\Patch_异类共情.cs" />
+    <Compile Include="Patches\Patch_心智堡垒.cs" />
+    <Compile Include="Patches\Patch_匠师同盟3级.cs" />
+    <Compile Include="Patches\Patch_嗜读者读书奖励.cs" />
+    <Compile Include="Patches\Patch_机械师网络3级.cs" />
+    <Compile Include="Patches\Patch_灵体捕手.cs" />
+    <Compile Include="Patches\Patch_角色编辑器.cs" />
+    
+    <!-- Items物品类 -->
+    <Compile Include="Items\Item_特性复制剂.cs" />
+    <Compile Include="Items\Item_特性提取剂.cs" />
+    <Compile Include="Items\Item_特性移除剂.cs" />
+    <Compile Include="Items\Item_超凡特性提取剂.cs" />
+    
+    <!-- MentalStates精神状态类 -->
+    <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- 特性修饰数据 -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>QING_TraitModificationData</defName>
+		<label>特性修饰数据</label>
+		<description>从生物尸体中提取的遗传信息碎片，存储在一次性存储器中。它是制造特性诱导药剂的核心原材料。</description>
+		<graphicData>
+			<texPath>Things/TraitModificationData</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<stackLimit>150</stackLimit>
+		<useHitPoints>false</useHitPoints>
+		<statBases>
+			<MarketValue>25</MarketValue>
+			<Mass>0.02</Mass>
+		</statBases>
+		<thingCategories>
+			<li>ResourcesRaw</li>
+		</thingCategories>
+		<tradeTags>
+			<li>ExoticMisc</li>
+		</tradeTags>
+	</ThingDef>
+	<!-- 特性提取剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>TraitExtractor</defName>
+		<label>特性提取剂</label>
+		<description>管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。
+	可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
+		<graphicData>
+			<texPath>Things/TraitExtractor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<MarketValue>2500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>Buyable</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+		<tradeTags>
+			<li>ExoticMisc</li>
+			<li>UtilitySpecial</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitsAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitsAccess">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性移除剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>TraitRemover</defName>
+		<label>特性移除剂</label>
+		<description>这种特殊试剂能够安全地分解目标体内的表观遗传标记，永久移除一个特性。使用后试剂瓶会自动销毁。对盟友使用会激怒他们。</description>
+		<graphicData>
+			<texPath>Things/TraitRemover</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<MarketValue>1500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>Buyable</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+		<tradeTags>
+			<li>ExoticMisc</li>
+			<li>UtilitySpecial</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitRemover</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitRemoval">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性突变剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_TraitMutationAgent</defName>
+		<label>特性突变剂</label>
+		<description>一种极不稳定的生物制剂。注入后会强制诱导使用者的表观遗传发生随机重组，从而产生一个全新的特性。由于过程不可控，结果完全随机。</description>
+		<graphicData>
+			<texPath>Things/TraitMutationAgent</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<MarketValue>1500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitMutationAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffect_TraitMutation"/>
+			<li Class="QING_Traits.CompProperties_MutationTraits"/>
+		</comps>
+	</ThingDef>
+	<!-- 超凡特性提取器 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_ArchotechTraitExtractor</defName>
+		<label>超凡特性提取器</label>
+		<description>一种基于失落超凡文明技术的分子采集装置。它能够通过跨维度共振，直接从任何生物（无论是朋友还是敌人）体内提取遗传数据，而不会对目标造成任何物理损伤或引起外交反感。该装置在提取时没有距离限制，但在注入特性后会因为分子坍缩而销毁。第一次使用会远程提取特性并存储，第二次使用会将提取的特性注入目标角色。</description>
+		<graphicData>
+			<texPath>Things/ArchotechTraitExtractor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<MarketValue>3500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardMidFreq</li>
+		</thingSetMakerTags>
+		<tradeTags>
+			<li>ExoticMisc</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>180</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompArchotechTraitsAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectArchotechTraitsAccess">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性复制剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_TraitCopier</defName>
+		<label>特性复制剂</label>
+		<description>一种先进的生物制剂，能够复制目标的特性而不移除原特性。第一次使用会复制目标的一个特性并存储，第二次使用会将复制的特性注入目标角色。对盟友使用会激怒他们。\n\n&lt;color=#00FF00&gt;在复制对象特性时同时复制其特性提供的“强制热情”领域的最大热情，并在注入时获取（如复制特性“A”提供一层射击热情，复制对象如果射击热情为2，那么注入时同样获得2热情）&lt;/color&gt;</description>
+		<graphicData>
+			<texPath>Things/TraitCopier</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<stackLimit>1</stackLimit>
+		<statBases>
+			<MarketValue>3500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>Buyable</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+		<tradeTags>
+			<li>ExoticMisc</li>
+			<li>UtilitySpecial</li>
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitCopier</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitCopy">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 鳞质革 - 强化版蜥蜴皮材料 -->
+	<ThingDef ParentName="LeatherBase">
+		<defName>QING_ScaleLeather</defName>
+		<label>鳞质革</label>
+		<description>一种特殊的鳞质皮革，表面覆盖着坚硬的鳞片结构。相比普通蜥蜴皮，鳞质革具有更强的抗切割能力，适合制作防护装备。</description>
+		<graphicData>
+			<texPath>Things/Item/Resource/Leather</texPath>
+			<graphicClass>Graphic_StackCount</graphicClass>
+			<color>(70,130,110)</color>
+		</graphicData>
+		<statBases>
+			<Beauty>-3</Beauty>
+			<MaxHitPoints>70</MaxHitPoints>
+			<DeteriorationRate>2</DeteriorationRate>
+			<Mass>0.04</Mass>
+			<Flammability>0.9</Flammability>
+			<MarketValue>3.5</MarketValue>
+			<StuffPower_Armor_Sharp>1.55</StuffPower_Armor_Sharp>
+			<StuffPower_Armor_Blunt>0.35</StuffPower_Armor_Blunt>
+			<StuffPower_Armor_Heat>1.6</StuffPower_Armor_Heat>
+			<StuffPower_Insulation_Cold>14</StuffPower_Insulation_Cold>
+			<StuffPower_Insulation_Heat>14</StuffPower_Insulation_Heat>
+		</statBases>
+		<stuffProps>
+			<categories>
+				<li>Leathery</li>
+			</categories>
+			<commonality>0.04</commonality>
+			<statFactors>
+				<MaxHitPoints>1.15</MaxHitPoints>
+				<Beauty>1.1</Beauty>
+			</statFactors>
+			<canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+			<color>(70,130,110)</color>
+		</stuffProps>
+	</ThingDef>
+</Defs>

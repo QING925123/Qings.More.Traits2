@@ -1,0 +1,253 @@
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Verse;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 简化医疗组件 - 提供自动治疗伤口和重新生长身体部位的功能
+    /// </summary>
+    public class HediffComp_QING_SimpleHealing : HediffComp
+    {
+        /// <summary>
+        /// 组件属性
+        /// </summary>
+        public HediffCompProperties_QING_SimpleHealing Props =>
+            (HediffCompProperties_QING_SimpleHealing)this.props;
+
+        /// <summary>
+        /// 健康检查计时器
+        /// </summary>
+        private int _healthCheckTimer;
+
+        /// <summary>
+        /// 角色是否健康
+        /// </summary>
+        private bool _isPawnHealthy = false;
+
+        /// <summary>
+        /// 治疗伤口计时器
+        /// </summary>
+        private int _healWoundsTimer;
+
+        /// <summary>
+        /// 重新生长身体部位计时器
+        /// </summary>
+        private int _regrowPartsTimer;
+
+        /// <summary>
+        /// 每刻更新 - 执行治疗逻辑
+        /// </summary>
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+
+            // 健康检查计时器
+            _healthCheckTimer++;
+            if (_healthCheckTimer >= Props.healthCheckInterval)
+            {
+                _healthCheckTimer = 0;
+                bool wasHealthy = _isPawnHealthy;
+                _isPawnHealthy = IsPawnFullyHealthy();
+
+                // 如果从不健康变为健康，可以在这里添加逻辑
+                if (!wasHealthy && _isPawnHealthy)
+                {
+                    // 可选：显示治愈完成的消息
+                }
+            }
+
+            // 如果角色不健康，执行治疗逻辑
+            if (!_isPawnHealthy)
+            {
+                // 治疗伤口
+                if (Props.healWounds)
+                {
+                    _healWoundsTimer++;
+                    if (_healWoundsTimer >= Props.healWoundsInterval)
+                    {
+                        _healWoundsTimer = 0;
+                        TryHealWounds();
+                    }
+                }
+
+                // 重新生长身体部位
+                if (Props.regrowParts)
+                {
+                    _regrowPartsTimer++;
+                    if (_regrowPartsTimer >= Props.regrowPartsInterval)
+                    {
+                        _regrowPartsTimer = 0;
+                        TryRegrowParts();
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 检查角色是否完全健康
+        /// </summary>
+        private bool IsPawnFullyHealthy()
+        {
+            foreach (Hediff hediff in Pawn.health.hediffSet.hediffs)
+            {
+                // 只检查严重程度超过阈值的hediff
+                if (hediff.Severity >= Props.minSeverityThreshold)
+                {
+                    // 检查是否有需要治疗的伤口
+                    if (hediff is Hediff_Injury && Props.healWounds && !Props.woundBlacklist.Contains(hediff.def))
+                    {
+                        return false;
+                    }
+
+                    // 检查是否有需要再生的身体部位
+                    if (hediff is Hediff_MissingPart && Props.regrowParts)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 尝试治疗伤口
+        /// </summary>
+        private void TryHealWounds()
+        {
+            // 获取可治疗的伤口列表（按严重程度降序排序）
+            var healableWounds = GetHealableWounds().ToList();
+
+            foreach (Hediff wound in healableWounds)
+            {
+                if (wound.Severity > 0f)
+                {
+                    // 计算治疗量 - 使用对数函数，伤口越严重治疗效果越强，但上限为50%
+                    float healAmount = CalculateHealAmount(wound.Severity, Props.healWoundsAmount);
+                    wound.Severity = Mathf.Max(wound.Severity - healAmount, 0f);
+
+                    // 如果伤口已治愈，移除它
+                    if (wound.Severity <= 0f)
+                    {
+                        Pawn.health.RemoveHediff(wound);
+                    }
+                }
+
+                // 处理伤口护理
+                if (Props.tendWounds && wound.TendableNow(false))
+                {
+                    wound.Tended(Props.tendQuality, Props.tendQuality, 0);
+                }
+
+                // 如果设置为按顺序治疗，只治疗一个伤口
+                if (Props.healWoundsSequential)
+                {
+                    break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 计算治疗量
+        /// </summary>
+        private float CalculateHealAmount(float severity, float baseAmount)
+        {
+            // 使用对数函数计算治疗量，伤口越严重治疗效果越强
+            // 计算公式：min(severity * log(max(severity, 1.3), 1.3) * baseAmount, 0.5, baseAmount)
+            float logFactor = Mathf.Log(Mathf.Max(severity, 1.3f), 1.3f);
+            float calculatedAmount = severity * logFactor * baseAmount;
+            return Mathf.Max(Mathf.Min(calculatedAmount, 0.5f), baseAmount);
+        }
+
+        /// <summary>
+        /// 获取可治疗的伤口列表
+        /// </summary>
+        private IEnumerable<Hediff> GetHealableWounds()
+        {
+            return from h in Pawn.health.hediffSet.hediffs
+                   where h is Hediff_Injury && h.Severity > 0f
+                   where !Props.woundBlacklist.Contains(h.def)
+                   orderby h.Severity descending
+                   select h;
+        }
+
+        /// <summary>
+        /// 尝试重新生长缺失的身体部位
+        /// </summary>
+        private void TryRegrowParts()
+        {
+            // 获取缺失的身体部位列表
+            var missingParts = GetMissingParts().ToList();
+
+            if (missingParts.Count > 0)
+            {
+                // 只重新生长一个身体部位（优先内部器官，然后是高健康值的部位）
+                Hediff_MissingPart missingPart = missingParts[0];
+
+                // 移除缺失部位的hediff
+                Pawn.health.RemoveHediff(missingPart);
+
+                // 直接恢复身体部位，不添加再生hediff
+                Pawn.health.hediffSet.hediffs.Remove(missingPart);
+                Pawn.health.hediffSet.DirtyCache();
+            }
+        }
+
+        /// <summary>
+        /// 获取缺失的身体部位列表
+        /// </summary>
+        private IEnumerable<Hediff_MissingPart> GetMissingParts()
+        {
+            return from p in Pawn.health.hediffSet.hediffs.OfType<Hediff_MissingPart>()
+                   orderby p.Part.depth == BodyPartDepth.Inside descending, p.Part.def.GetMaxHealth(Pawn) descending
+                   select p;
+        }
+
+        /// <summary>
+        /// 保存/加载数据
+        /// </summary>
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref _healthCheckTimer, "_healthCheckTimer", 0);
+            Scribe_Values.Look(ref _isPawnHealthy, "_isPawnHealthy", false);
+            Scribe_Values.Look(ref _healWoundsTimer, "_healWoundsTimer", 0);
+            Scribe_Values.Look(ref _regrowPartsTimer, "_regrowPartsTimer", 0);
+        }
+
+        /// <summary>
+        /// 获取提示文本
+        /// </summary>
+        public override string CompTipStringExtra
+        {
+            get
+            {
+                string tip = "";
+
+                // 显示伤口治疗信息
+                if (Props.healWounds)
+                {
+                    tip += "QING_SimpleHealing.HealWoundsTip".Translate(
+                        Props.healWoundsInterval.ToStringTicksToPeriod(),
+                        (Props.healWoundsAmount * 100f).ToString("F0"));
+                }
+
+                // 显示身体部位再生信息
+                if (Props.regrowParts)
+                {
+                    if (!string.IsNullOrEmpty(tip))
+                    {
+                        tip += "\n";
+                    }
+                    tip += "QING_SimpleHealing.RegrowPartsTip".Translate(
+                        Props.regrowPartsInterval.ToStringTicksToPeriod());
+                }
+
+                return tip;
+            }
+        }
+    }
+}

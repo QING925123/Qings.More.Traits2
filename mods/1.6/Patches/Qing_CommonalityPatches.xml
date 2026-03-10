@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<!--========================================== 移除原版等级特性概率 ==========================================-->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="SpeedOffset"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="DrugDesire"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="NaturalMood"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="Nerves"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="Neurotic"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="Industriousness"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/TraitDef[defName="Beauty"]/commonality</xpath>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Immunity"]/commonality</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>/Defs/TraitDef[defName="Immunity"]/commonality</xpath>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Transhumanist"]/commonality</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>/Defs/TraitDef[defName="Transhumanist"]/commonality</xpath>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Greedy"]/commonality</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>/Defs/TraitDef[defName="Greedy"]/commonality</xpath>
+		</match>
+	</Operation>
+	<!-- 传说特性 0.03 -->
+	<!-- 史诗特性 0.1 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Tough"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Tough"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Tough"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Bloodlust"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Bloodlust"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Bloodlust"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="FastLearner"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="FastLearner"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="FastLearner"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="GreatMemory"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="GreatMemory"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="GreatMemory"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Psychopath"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Psychopath"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Psychopath"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="TorturedArtist"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="TorturedArtist"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="TorturedArtist"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.1</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Neurotic"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.1</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="-2"]</xpath>
+		<value>
+			<commonality>0.1</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.1</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Transhumanist"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Transhumanist"]/commonality</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Transhumanist"]</xpath>
+			<value>
+				<commonality>0.1</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- 稀有特性 0.2 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Ascetic"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Ascetic"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Ascetic"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Brawler"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Brawler"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Brawler"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Cannibal"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Cannibal"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Cannibal"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Masochist"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Masochist"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Masochist"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="NightOwl"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="NightOwl"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="NightOwl"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Nimble"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Nimble"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Nimble"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="QuickSleeper"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="QuickSleeper"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="QuickSleeper"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="TooSmart"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="TooSmart"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="TooSmart"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Undergrounder"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Undergrounder"]/commonality</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Undergrounder"]</xpath>
+			<value>
+				<commonality>0.2</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="DrugDesire"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Immunity"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Neurotic"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="SpeedOffset"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.2</commonality>
+		</value>
+	</Operation>
+	<!-- 普通特性 0.6-->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Recluse"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Recluse"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Recluse"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Abrasive"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Abrasive"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Abrasive"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Asexual"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Asexual"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Asexual"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Bisexual"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Bisexual"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Bisexual"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Gay"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Gay"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Gay"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Kind"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Kind"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Kind"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="DrugDesire"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="SpeedOffset"]/degreeDatas/li[degree="1"]</xpath>
+		<value>
+			<commonality>0.6</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="BodyPurist"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="BodyPurist"]/commonality</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="BodyPurist"]</xpath>
+			<value>
+				<commonality>0.6</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- 劣等特性 0.15 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Delicate"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Delicate"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Delicate"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="AnnoyingVoice"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="AnnoyingVoice"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="AnnoyingVoice"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="CreepyBreathing"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="CreepyBreathing"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="CreepyBreathing"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="DislikesMen"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="DislikesMen"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="DislikesMen"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="DislikesWomen"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="DislikesWomen"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="DislikesWomen"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Gourmand"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Gourmand"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Gourmand"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Jealous"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Jealous"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Jealous"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Nudist"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Nudist"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Nudist"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Pyromaniac"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Pyromaniac"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Pyromaniac"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="SlowLearner"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="SlowLearner"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="SlowLearner"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Wimp"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Wimp"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Wimp"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="-2"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="DrugDesire"]/degreeDatas/li[degree="2"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Immunity"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="-2"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="-2"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="SpeedOffset"]/degreeDatas/li[degree="-1"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="-2"]</xpath>
+		<value>
+			<commonality>0.15</commonality>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/TraitDef[defName="Greedy"]/commonality</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/TraitDef[defName="Greedy"]/commonality</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/TraitDef[defName="Greedy"]</xpath>
+			<value>
+				<commonality>0.15</commonality>
+			</value>
+		</nomatch>
+	</Operation>
+	<!--========================================== 其他 ==========================================-->
+</Patch>

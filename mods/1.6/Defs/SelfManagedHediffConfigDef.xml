@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+    <!--
+        自管理健康状态配置
+        用于定义哪些健康状态组件被视为"自管理"
+        自管理健康状态由组件自行控制严重度，框架不会因其条件不满足而移除它们
+        
+        第三方 Mod 可以通过创建补丁文件添加自己的自管理组件
+    -->
+    <QING_Traits.SelfManagedHediffConfigDef>
+        <defName>QING_DefaultSelfManagedHediffConfig</defName>
+        <!-- 
+            自管理组件类型列表
+            格式：Namespace.ClassName
+            这些组件应该实现 ISelfManagedHediffComp 接口，或者在这里配置
+        -->
+        <selfManagedCompClassNames>
+            <!-- 机械师网络共鸣组件 -->
+            <li>QING_Traits.HediffComp_MechanistNetworkResonance</li>
+            <!-- 帝国通缉犯共鸣组件 -->
+            <li>QING_Traits.HediffComp_EmpireFugitiveResonance</li>
+            <!-- 匠师同盟组件 -->
+            <li>QING_Traits.HediffComp_CraftsmanAlliance</li>
+            <!-- 交叉火力网组件 -->
+            <li>QING_Traits.HediffComp_CrossfireNetwork</li>
+            <!-- 奴隶主宰者组件 -->
+            <li>QING_Traits.HediffComp_SlaveMasterDominance</li>
+        </selfManagedCompClassNames>
+    </QING_Traits.SelfManagedHediffConfigDef>
+</Defs>

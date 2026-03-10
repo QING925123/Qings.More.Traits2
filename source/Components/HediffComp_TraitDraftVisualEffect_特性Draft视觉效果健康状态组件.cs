@@ -1,0 +1,301 @@
+using RimWorld;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Verse;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 特性征召视觉效果组件实现类
+    /// 在征召状态下绘制范围圈和连接线
+    /// </summary>
+    public class HediffComp_TraitDraftVisualEffect : HediffComp
+    {
+        public HediffCompProperties_TraitDraftVisualEffect Props => (HediffCompProperties_TraitDraftVisualEffect)this.props;
+
+        // 存储每个受影响目标的连接线
+        private readonly Dictionary<Pawn, Mote> connectionMotes = [];
+
+        /// <summary>
+        /// 每tick更新，维护连接线特效
+        /// </summary>
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+
+            if (this.Pawn == null || this.Pawn.Dead || !this.Pawn.Spawned)
+            {
+                CleanupMotes();
+                return;
+            }
+
+            // 检查是否仅在征召时显示
+            if (this.Props.onlyWhenDrafted && !this.Pawn.Drafted)
+            {
+                CleanupMotes();
+                return;
+            }
+
+            // 维护连接线
+            MaintainConnectionMotes();
+        }
+
+        /// <summary>
+        /// 绘制范围圈（在征召状态下）
+        /// </summary>
+        public void DrawRadiusRing()
+        {
+            if (this.Pawn == null || this.Pawn.Map == null || this.Pawn.Dead || !this.Pawn.Spawned)
+                return;
+
+            // 检查是否仅在征召时显示
+            if (this.Props.onlyWhenDrafted && !this.Pawn.Drafted)
+                return;
+
+            // 检查是否配置了效果半径
+            if (this.Props.effectRadius <= 0f)
+                return;
+
+            // 绘制范围圈
+            GenDraw.DrawRadiusRing(this.Pawn.Position, this.Props.effectRadius, this.Props.radiusColor);
+        }
+
+        /// <summary>
+        /// 维护连接线特效（参考痛楚嫁接的实现）
+        /// </summary>
+        private void MaintainConnectionMotes()
+        {
+            if (this.Pawn == null || this.Pawn.Map == null)
+            {
+                CleanupMotes();
+                return;
+            }
+
+            // 检查是否需要绘制连接线
+            if (!ShouldDrawConnectionLines())
+            {
+                CleanupMotes();
+                return;
+            }
+
+            // 获取所有受影响的目标
+            List<Pawn> affectedTargets = GetAffectedTargets();
+
+            // 清理不再受影响的目标的连接线
+            List<Pawn> targetsToRemove = [];
+            foreach (var kvp in connectionMotes)
+            {
+                if (!affectedTargets.Contains(kvp.Key))
+                {
+                    targetsToRemove.Add(kvp.Key);
+                }
+            }
+
+            foreach (var target in targetsToRemove)
+            {
+                RemoveConnectionMote(target);
+            }
+
+            // 为每个受影响的目标维护连接线
+            foreach (var target in affectedTargets)
+            {
+                if (target == null || target.Dead || !target.Spawned)
+                    continue;
+
+                MaintainSingleConnectionMote(target);
+            }
+        }
+
+        /// <summary>
+        /// 维护单个目标的连接线
+        /// </summary>
+        private void MaintainSingleConnectionMote(Pawn target)
+        {
+            if (!connectionMotes.TryGetValue(target, out Mote mote) || mote == null || mote.Destroyed)
+            {
+                // 创建新的连接线
+                CreateConnectionMote(target);
+            }
+            else
+            {
+                // 维持现有特效（参考痛楚嫁接的实现）
+                mote.Maintain();
+            }
+        }
+
+        /// <summary>
+        /// 移除指定目标的连接线
+        /// </summary>
+        private void RemoveConnectionMote(Pawn target)
+        {
+            if (connectionMotes.TryGetValue(target, out Mote mote))
+            {
+                if (mote != null && !mote.Destroyed)
+                {
+                    mote.Destroy();
+                }
+                connectionMotes.Remove(target);
+            }
+        }
+
+        /// <summary>
+        /// 检查是否应该绘制连接线
+        /// </summary>
+        private bool ShouldDrawConnectionLines()
+        {
+            // 必须配置了效果半径才绘制连接线（范围效果）
+            if (this.Props.effectRadius <= 0f)
+                return false;
+
+            // 必须显式配置绘制连接线
+            if (!this.Props.drawConnectionLines)
+                return false;
+
+            // 如果配置了影响任何人，则绘制连接线
+            if (this.Props.affectEveryone)
+                return true;
+
+            // 如果配置了影响盟友，则绘制连接线
+            if (this.Props.affectAllies)
+                return true;
+
+            // 如果配置了影响敌人，则绘制连接线
+            if (this.Props.affectEnemies)
+                return true;
+
+            return false;
+        }
+
+        /// <summary>
+        /// 获取所有受影响的目标
+        /// </summary>
+        private List<Pawn> GetAffectedTargets()
+        {
+            List<Pawn> targets = [];
+
+            if (this.Pawn.Map == null)
+                return targets;
+
+            float radius = this.Props.effectRadius > 0f ? this.Props.effectRadius : 999f;
+
+            foreach (var pawn in this.Pawn.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (pawn == this.Pawn)
+                    continue;
+
+                if (pawn.Dead || !pawn.Spawned)
+                    continue;
+
+                // 检查是否在范围内
+                if (this.Props.effectRadius > 0f && pawn.Position.DistanceTo(this.Pawn.Position) > radius)
+                    continue;
+
+                // 检查是否满足影响条件
+                if (IsAffectedTarget(pawn))
+                {
+                    targets.Add(pawn);
+                }
+            }
+
+            return targets;
+        }
+
+        /// <summary>
+        /// 检查目标是否受影响
+        /// </summary>
+        private bool IsAffectedTarget(Pawn target)
+        {
+            // 如果配置了影响所有人，则所有目标都受影响
+            if (this.Props.affectEveryone)
+                return true;
+
+            // 检查是否是动物
+            bool isAnimal = target.RaceProps.Animal;
+
+            // 如果是动物，检查是否配置了影响动物
+            if (isAnimal)
+            {
+                return this.Props.affectAnimals;
+            }
+
+            // 如果配置了影响盟友
+            if (this.Props.affectAllies)
+            {
+                // 检查是否是盟友（同一派系或非敌对）
+                if (target.Faction == this.Pawn.Faction)
+                    return true;
+
+                if (this.Pawn.Faction != null && !target.HostileTo(this.Pawn.Faction))
+                    return true;
+            }
+
+            // 如果配置了影响敌人
+            if (this.Props.affectEnemies)
+            {
+                if (this.Pawn.Faction != null && target.HostileTo(this.Pawn.Faction))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 创建连接线特效
+        /// </summary>
+        private void CreateConnectionMote(Pawn target)
+        {
+            try
+            {
+                // 使用原版的灵能连接线特效（参考痛楚嫁接的实现）
+                Mote mote = MoteMaker.MakeInteractionOverlay(
+                    ThingDefOf.Mote_PsychicLinkLine,
+                    this.Pawn,
+                    target
+                );
+
+                if (mote != null)
+                {
+                    connectionMotes[target] = mote;
+                }
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error($"创建特性征召连接线失败: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 清理所有连接线
+        /// </summary>
+        private void CleanupMotes()
+        {
+            foreach (var kvp in connectionMotes)
+            {
+                if (kvp.Value != null && !kvp.Value.Destroyed)
+                {
+                    kvp.Value.Destroy();
+                }
+            }
+            connectionMotes.Clear();
+        }
+
+        /// <summary>
+        /// 当组件被移除时清理资源
+        /// </summary>
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            CleanupMotes();
+        }
+
+        /// <summary>
+        /// 保存和加载数据
+        /// </summary>
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            // 连接线不需要保存，因为它们会在加载后重新创建
+        }
+    }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--========================================================= 道具交互与派系限制 ==========================================================-->
+	<QING_TraitItem_HumanOnly>仅能对人类使用。</QING_TraitItem_HumanOnly>
+	<QING_TraitItem_ColonistOrPrisonerOnly>该物品只能对殖民者或囚犯使用。</QING_TraitItem_ColonistOrPrisonerOnly>
+	<QING_TraitItem_NonHostileOnly>只能对不敌对的目标使用。</QING_TraitItem_NonHostileOnly>
+	<QING_TraitItem_NoValidTraits>目标没有可提取的特性（基因特性不可提取）。</QING_TraitItem_NoValidTraits>
+	<QING_TraitItem_PrepareInject>准备将 {0} 特性注入到 {1}</QING_TraitItem_PrepareInject>
+	<QING_TraitItem_NoTraits>目标没有特性。</QING_TraitItem_NoTraits>
+	<QING_TraitItem_InvalidTarget>无效的目标。</QING_TraitItem_InvalidTarget>
+	<QING_TraitItem_AlreadyHasTrait>目标已有该特性。</QING_TraitItem_AlreadyHasTrait>
+	<QING_TraitItem_ConflictTrait>目标已有同类型的特性（不同等级）。</QING_TraitItem_ConflictTrait>
+	
+	<!-- 特性提取相关消息 -->
+	<QING_Message_ExtractSuccess>{0} 成功从 {1} 提取了 {2} 特性。</QING_Message_ExtractSuccess>
+	<QING_Message_ExtractFail_NoTrait>提取失败：目标特性已消失。</QING_Message_ExtractFail_NoTrait>
+	
+	<!-- 特性注入相关消息 -->
+	<QING_Message_InjectSuccess>{0} 成功向 {1} 注入了 {2} 特性。</QING_Message_InjectSuccess>
+	
+	<!-- 特性移除相关消息 -->
+	<QING_Message_PrepareRemove>准备移除 {0} 的 {1} 特性。</QING_Message_PrepareRemove>
+	<QING_Message_RemoveSuccess>{0} 成功移除了 {1} 的 {2} 特性。</QING_Message_RemoveSuccess>
+	<QING_Message_RemoveFail_NoTrait>移除失败：特性已不存在。</QING_Message_RemoveFail_NoTrait>
+	
+	<!-- 特性突变相关消息 -->
+	<QING_Message_PrepareMutate>准备对 {0} 使用特性突变剂。</QING_Message_PrepareMutate>
+	<QING_Message_MutateSuccess>{0} 的遗传信息发生突变，获得了特性：{1}</QING_Message_MutateSuccess>
+	<QING_Message_MutateFail_NoSequences>突变剂失效：未检测到遗传序列。</QING_Message_MutateFail_NoSequences>
+	<QING_Message_MutateFail_Stable>{0} 的基因过于稳定，预选的突变序列均已存在或冲突。</QING_Message_MutateFail_Stable>
+	
+	<!-- 超凡提取器相关消息 -->
+	<QING_Message_ArchoLocking>超凡提取器已锁定 {0} 的 {1} 序列，正在解析...</QING_Message_ArchoLocking>
+	<QING_Message_ArchoInjecting>超凡提取器正在向 {0} 注入 {1} 序列...</QING_Message_ArchoInjecting>
+	
+	<!-- 特性突变剂 -->
+	<QING_Inspector_MutateSequences>包含特性序列: </QING_Inspector_MutateSequences>
+	<QING_Inspector_MutatePotentialTitle>该突变剂可能诱发的特性：</QING_Inspector_MutatePotentialTitle>
+	<QING_Inspector_MutateTraitLabel>特性：</QING_Inspector_MutateTraitLabel>
+	
+	<!-- 特性复制剂 -->
+	<QING_Inspector_CopiedTraitLabel>已复制特性：</QING_Inspector_CopiedTraitLabel>
+	<QING_Command_CopyTrait>复制特性</QING_Command_CopyTrait>
+	<QING_Command_CopyTraitDesc>选择一个目标复制特性（不移除原特性）</QING_Command_CopyTraitDesc>
+	<QING_Targeter_CopyTrait>选择一个目标复制特性</QING_Targeter_CopyTrait>
+	<QING_Dialog_CopyTraitHint>点击一个角色选择要复制的特性</QING_Dialog_CopyTraitHint>
+	<QING_Message_CopySuccess>{0} 成功从 {1} 复制了 {2} 特性。</QING_Message_CopySuccess>
+	<QING_Message_CopyFail_NoTrait>复制失败：目标特性已消失。</QING_Message_CopyFail_NoTrait>
+	
+	<!-- 描述占位符替换 -->
+	<QING_Placeholder_PawnNameDef>该角色</QING_Placeholder_PawnNameDef>
+	<QING_Placeholder_PawnPronoun>他</QING_Placeholder_PawnPronoun>
+	<QING_Placeholder_PawnPossessive>他的</QING_Placeholder_PawnPossessive>
+	<QING_Placeholder_PawnObjective>他</QING_Placeholder_PawnObjective>
+	<QING_Status_Empty>空</QING_Status_Empty>
+	
+	<!-- 通用动作 -->
+	<QING_Action_Copy>复制</QING_Action_Copy>
+	<QING_Action_Extract>提取</QING_Action_Extract>
+	<QING_Action_Remove>移除</QING_Action_Remove>
+</LanguageData>

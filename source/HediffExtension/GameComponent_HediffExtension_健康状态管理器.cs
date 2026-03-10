@@ -1,0 +1,296 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 特性健康状态扩展管理器（新框架）
+    /// 完全独立于旧框架，通过 GameComponent 实现持续的条件检查
+    /// </summary>
+    public class GameComponent_HediffExtension : GameComponent
+    {
+        /// <summary>
+        /// 全局单例访问
+        /// </summary>
+        public static GameComponent_HediffExtension Instance { get; private set; }
+
+        /// <summary>
+        /// 所有活跃的运行时实例
+        /// </summary>
+        public List<TraitHediffRuntimeInstance> RuntimeInstances { get; } = [];
+
+        /// <summary>
+        /// 基础检查间隔（Tick）
+        /// </summary>
+        private const int BaseCheckInterval = 60;
+
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        public GameComponent_HediffExtension(Game _) { }
+
+        /// <summary>
+        /// 游戏启动时初始化
+        /// </summary>
+        public override void FinalizeInit()
+        {
+            Instance = this;
+            base.FinalizeInit();
+
+            // 重新扫描所有角色
+            RescanAllPawns();
+
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[HediffExtension] 初始化完成，当前运行实例数: {RuntimeInstances.Count}");
+        }
+
+        /// <summary>
+        /// 游戏加载时初始化
+        /// </summary>
+        public override void LoadedGame()
+        {
+            Instance = this;
+            base.LoadedGame();
+
+            // 重新扫描所有角色
+            RescanAllPawns();
+
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[HediffExtension] 存档加载完成，当前运行实例数: {RuntimeInstances.Count}");
+        }
+
+        /// <summary>
+        /// 每帧更新
+        /// </summary>
+        public override void GameComponentTick()
+        {
+            base.GameComponentTick();
+
+            // 使用间隔检查优化性能
+            if (!GenTicks.IsTickInterval(BaseCheckInterval)) return;
+
+            // 遍历所有运行实例执行检查
+            for (int i = RuntimeInstances.Count - 1; i >= 0; i--)
+            {
+                var instance = RuntimeInstances[i];
+
+                // 清理无效实例
+                if (instance.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
+                {
+                    RuntimeInstances.RemoveAt(i);
+                    continue;
+                }
+
+                // 执行Tick检查（非强制模式）
+                instance.Tick(false);
+            }
+        }
+
+        /// <summary>
+        /// 重新扫描所有角色
+        /// </summary>
+        public void RescanAllPawns()
+        {
+            RuntimeInstances.Clear();
+
+            if (Current.ProgramState != ProgramState.Playing) return;
+
+            foreach (var map in Find.Maps)
+            {
+                foreach (var pawn in map.mapPawns.AllPawnsSpawned)
+                {
+                    CachePawn(pawn);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 缓存单个角色的特性健康状态
+        /// </summary>
+        public void CachePawn(Pawn pawn)
+        {
+            if (pawn?.story?.traits == null) return;
+
+            foreach (var trait in pawn.story.traits.allTraits)
+            {
+                if (trait.Suppressed) continue;
+
+                var ext = trait.def.GetModExtension<TraitHediffExtension>();
+                if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
+                    continue;
+
+                // 检查是否已存在相同实例
+                if (!RuntimeInstances.Any(ri => ri.pawn == pawn && ri.traitDef == trait.def))
+                {
+                    RuntimeInstances.Add(new TraitHediffRuntimeInstance(pawn, trait.def, ext));
+                }
+            }
+        }
+
+        /// <summary>
+        /// 更新角色的特性健康状态（添加特性时调用）
+        /// </summary>
+        public void UpdatePawn(Pawn pawn)
+        {
+            if (pawn == null) return;
+
+            // 先移除旧实例
+            RemovePawn(pawn);
+
+            // 重新缓存
+            CachePawn(pawn);
+
+            // 触发即时检查（强制模式）
+            var instances = RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
+            foreach (var inst in instances)
+            {
+                inst.Tick(true);
+            }
+        }
+
+        /// <summary>
+        /// 移除角色的所有运行时实例（移除特性时调用）
+        /// </summary>
+        public void RemovePawn(Pawn pawn, TraitDef traitDef = null)
+        {
+            for (int i = RuntimeInstances.Count - 1; i >= 0; i--)
+            {
+                var inst = RuntimeInstances[i];
+                if (inst.pawn == pawn && (traitDef == null || inst.traitDef == traitDef))
+                {
+                    // 清理该实例产生的所有健康状态
+                    CleanupInstance(inst);
+                    RuntimeInstances.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 清理运行时实例产生的所有健康状态
+        /// </summary>
+        private void CleanupInstance(TraitHediffRuntimeInstance instance)
+        {
+            if (instance.extension?.hediffApplications == null) return;
+
+            foreach (var config in instance.extension.hediffApplications)
+            {
+                if (config?.hediffDef == null) continue;
+
+                // 清理自身
+                if (config.affectSelf && instance.pawn?.health?.hediffSet != null)
+                {
+                    var hediff = instance.pawn.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
+                    if (hediff?.TryGetComp<HediffComp_TraitSource>()?.sourcePawn == instance.pawn)
+                    {
+                        instance.pawn.health.RemoveHediff(hediff);
+                    }
+                }
+
+                // 清理辐射给其他人的状态
+                if (config.effectRadius > 0 || config.affectWholeMap)
+                {
+                    CleanupRadiusEffects(instance.pawn, config);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 清理范围效果
+        /// </summary>
+        private void CleanupRadiusEffects(Pawn source, HediffApplicationConfig config)
+        {
+            if (source.Map == null) return;
+
+            foreach (var target in source.Map.mapPawns.AllPawnsSpawned)
+            {
+                if (target == source) continue;
+
+                var hediff = target.health?.hediffSet?.GetFirstHediffOfDef(config.hediffDef);
+                if (hediff?.TryGetComp<HediffComp_TraitSource>()?.sourcePawn == source)
+                {
+                    target.health.RemoveHediff(hediff);
+                }
+            }
+        }
+
+        #region 静态访问方法
+
+        /// <summary>
+        /// 获取管理器实例
+        /// </summary>
+        public static GameComponent_HediffExtension GetManager()
+        {
+            if (Instance == null && Current.Game != null)
+            {
+                Instance = Current.Game.GetComponent<GameComponent_HediffExtension>();
+            }
+            return Instance;
+        }
+
+        /// <summary>
+        /// 注册角色（特性添加时调用）
+        /// </summary>
+        public static void RegisterPawn(Pawn pawn)
+        {
+            GetManager()?.UpdatePawn(pawn);
+        }
+
+        /// <summary>
+        /// 注销角色（特性移除时调用）
+        /// </summary>
+        public static void UnregisterPawn(Pawn pawn, TraitDef traitDef = null)
+        {
+            GetManager()?.RemovePawn(pawn, traitDef);
+        }
+
+        /// <summary>
+        /// 通知击杀事件
+        /// </summary>
+        public static void NotifyKill(Pawn killer, Pawn victim)
+        {
+            var manager = GetManager();
+            if (manager == null) return;
+
+            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == killer).ToList();
+            foreach (var inst in instances)
+            {
+                inst.NotifyKilled(victim);
+                inst.Tick(true); // 立即触发检查（强制模式）
+            }
+        }
+
+        /// <summary>
+        /// 通知角色死亡
+        /// </summary>
+        public static void NotifyPawnDeath(Pawn pawn)
+        {
+            var manager = GetManager();
+            if (manager == null) return;
+
+            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
+            foreach (var inst in instances)
+            {
+                inst.OnPawnDeath();
+            }
+        }
+
+        /// <summary>
+        /// 通知角色离开地图
+        /// </summary>
+        public static void NotifyPawnLeftMap(Pawn pawn)
+        {
+            var manager = GetManager();
+            if (manager == null) return;
+
+            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
+            foreach (var inst in instances)
+            {
+                inst.OnLeftMap();
+            }
+        }
+
+        #endregion
+    }
+}

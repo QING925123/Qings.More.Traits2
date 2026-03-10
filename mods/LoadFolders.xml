@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<loadFolders> 
+<v1.6>
+		
+	<li>/</li>
+    <li>1.6</li>
+    <!-- 角色编辑器兼容补丁 -->
+    <li IfModActive="void.charactereditor">Character_Editor_Patches</li>
+</v1.6>
+</loadFolders>

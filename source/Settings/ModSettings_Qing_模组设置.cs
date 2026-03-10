@@ -1,0 +1,436 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+using RimWorld;
+using HarmonyLib;
+
+namespace QING_Traits
+{
+    public class Qing_ModSettings : ModSettings
+    {
+        // 存储的是绝对值 Commonality
+        public Dictionary<string, float> TraitCommonalities = [];
+
+        // 记录原始值用于重置和计算百分比
+        public static Dictionary<TraitDegreeData, float> originalCommonalities = [];
+        public static Dictionary<TraitDef, float> originalDefCommonalities = []; // 新增：存储 Def 的原始 commonality
+        public static Dictionary<TraitDegreeData, float> originalMarketValues = []; // 新增：存储原始价格值
+
+        // 日志开关
+        public bool ShowDebugLog = false;
+
+        // 特性槽位设置
+        public int minTraitSlots = 2;
+        public int maxTraitSlots = 3;
+
+        // 特性颜色设置
+        public Dictionary<string, Color> CustomTraitColors = [];
+        public bool ColorSettingEnabled = false; // 是否开启颜色设置列
+
+        // 特性价格设置
+        public Dictionary<string, float> TraitMarketValues = [];
+        public bool PriceSettingEnabled = false; // 是否开启价格设置列
+
+        // 颜色预设系统 (新增)
+        public List<ColorPreset> ColorPresets = [];
+
+        // 特性通知设置
+        public bool ShowTraitNotifications = true; // 是否显示特性通知
+
+        // 特性价格偏移设置
+        public bool DisableTraitPriceOffset = false; // 是否取消特性价格偏移
+
+        // ========== 特性遗传设置 ==========
+        public bool TraitInheritanceEnabled = true;            // 是否开启特性遗传功能 (默认开启)
+        public int TraitInheritanceCount = 1;                  // 婴儿能够遗传的特质数量 (默认1，最大5)
+        public bool TraitInheritanceFromMother = true;         // 遗传特质是否来自母亲
+        public bool TraitInheritanceFromFather = true;         // 遗传特质是否来自父亲
+        public bool TraitInheritanceSharedAlways = true;       // 共有特质是否必然遗传（不占用遗传数量）
+
+        // ========== UI显示设置 ==========
+        public bool ShowForcedPassions = true;                 // 是否显示附加热情 (默认开启)
+        public bool ShowDisabledWorkTags = true;               // 是否显示禁用工作 (默认开启)
+
+        private static bool initialized = false;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref TraitCommonalities, "TraitCommonalities", LookMode.Value, LookMode.Value);
+            Scribe_Values.Look(ref ShowDebugLog, "ShowDebugLog", false);
+            Scribe_Values.Look(ref minTraitSlots, "minTraitSlots", 2);
+            Scribe_Values.Look(ref maxTraitSlots, "maxTraitSlots", 3);
+            Scribe_Values.Look(ref ColorSettingEnabled, "ColorSettingEnabled", false);
+            Scribe_Values.Look(ref PriceSettingEnabled, "PriceSettingEnabled", false);
+            Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
+            Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
+
+            // 特性遗传设置序列化
+            Scribe_Values.Look(ref TraitInheritanceEnabled, "TraitInheritanceEnabled", true);
+            Scribe_Values.Look(ref TraitInheritanceCount, "TraitInheritanceCount", 1);
+            Scribe_Values.Look(ref TraitInheritanceFromMother, "TraitInheritanceFromMother", true);
+            Scribe_Values.Look(ref TraitInheritanceFromFather, "TraitInheritanceFromFather", true);
+            Scribe_Values.Look(ref TraitInheritanceSharedAlways, "TraitInheritanceSharedAlways", true);
+
+            // UI显示设置序列化
+            Scribe_Values.Look(ref ShowForcedPassions, "ShowForcedPassions", true);
+            Scribe_Values.Look(ref ShowDisabledWorkTags, "ShowDisabledWorkTags", true);
+
+            // 处理价格字典序列化
+            Scribe_Collections.Look(ref TraitMarketValues, "TraitMarketValues", LookMode.Value, LookMode.Value);
+
+            // 处理颜色字典序列化
+            List<TraitColorEntry> colorEntries = null;
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                colorEntries = [];
+                if (CustomTraitColors != null)
+                {
+                    foreach (var kvp in CustomTraitColors)
+                        colorEntries.Add(new TraitColorEntry { key = kvp.Key, color = kvp.Value });
+                }
+            }
+
+            Scribe_Collections.Look(ref colorEntries, "CustomTraitColors", LookMode.Deep);
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                CustomTraitColors ??= [];
+                if (colorEntries != null)
+                {
+                    CustomTraitColors.Clear();
+                    foreach (var entry in colorEntries)
+                    {
+                        if (!string.IsNullOrEmpty(entry.key)) CustomTraitColors[entry.key] = entry.color;
+                    }
+                }
+            }
+
+            // 处理颜色预设序列化
+            Scribe_Collections.Look(ref ColorPresets, "ColorPresets", LookMode.Deep);
+            ColorPresets ??= [];
+
+            TraitCommonalities ??= [];
+            TraitMarketValues ??= [];
+        }
+
+        /// <summary>
+        /// 颜色预设类
+        /// </summary>
+        public class ColorPreset : IExposable
+        {
+            public string name;
+            public Color color;
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref name, "name");
+                Scribe_Values.Look(ref color, "color");
+            }
+        }
+
+        /// <summary>
+        /// 颜色存档包装类
+        /// </summary>
+        public class TraitColorEntry : IExposable
+        {
+            public string key;
+            public Color color;
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref key, "key");
+                Scribe_Values.Look(ref color, "color");
+            }
+        }
+
+        public static void EnsureInitialized()
+        {
+            if (initialized) return;
+
+            // 获取 TraitDegreeData 的 marketValueFactorOffset 字段
+            var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
+
+            foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
+            {
+                // 判断是否为单等级特性
+                bool isSingleDegree = def.degreeDatas.Count <= 1;
+
+                if (!originalDefCommonalities.ContainsKey(def))
+                {
+                    originalDefCommonalities[def] = def.GetGenderSpecificCommonality(Gender.None);
+                }
+
+                foreach (var data in def.degreeDatas)
+                {
+                    if (!originalCommonalities.ContainsKey(data))
+                    {
+                        if (isSingleDegree)
+                        {
+                            // 单等级：记录 TraitDef 的 commonality
+                            originalCommonalities[data] = def.GetGenderSpecificCommonality(Gender.None);
+                        }
+                        else
+                        {
+                            // 多等级：记录 TraitDegreeData 的 commonality (权重)
+                            originalCommonalities[data] = data.commonality;
+                        }
+                    }
+
+                    // 记录原始价格值
+                    if (!originalMarketValues.ContainsKey(data))
+                    {
+                        object priceValue = fieldMarketValueFactorOffset.GetValue(data);
+                        if (priceValue != null)
+                        {
+                            originalMarketValues[data] = (float)priceValue;
+                        }
+                        else
+                        {
+                            originalMarketValues[data] = 0f;
+                        }
+                    }
+                }
+            }
+            initialized = true;
+        }
+
+        public void ApplySettings()
+        {
+            EnsureInitialized();
+
+            // 获取 TraitDef 的私有字段 commonality
+            var fieldCommonality = HarmonyLib.AccessTools.Field(typeof(TraitDef), "commonality");
+
+            foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
+            {
+                bool isSingleDegree = def.degreeDatas.Count <= 1;
+                float multiDegreeTotalWeight = 0f;
+
+                foreach (var data in def.degreeDatas)
+                {
+                    string key = $"{def.defName}_{data.degree}";
+
+                    float targetVal;
+                    if (TraitCommonalities.TryGetValue(key, out float savedVal))
+                    {
+                        targetVal = savedVal;
+                    }
+                    else if (originalCommonalities.TryGetValue(data, out float originalVal))
+                    {
+                        targetVal = originalVal;
+                    }
+                    else
+                    {
+                        continue; // Should not happen
+                    }
+
+                    if (isSingleDegree)
+                    {
+                        // 单等级：直接修改 TraitDef.commonality
+                        fieldCommonality.SetValue(def, targetVal);
+                    }
+                    else
+                    {
+                        // 多等级：修改 TraitDegreeData.commonality (权重)
+                        data.commonality = targetVal;
+                        multiDegreeTotalWeight += targetVal;
+                    }
+                }
+
+                // 多等级特性的特殊处理：如果所有等级的总权重 <= 0，则禁用 Def
+                if (!isSingleDegree)
+                {
+                    if (multiDegreeTotalWeight <= 0f)
+                    {
+                        fieldCommonality.SetValue(def, 0f);
+                    }
+                    else
+                    {
+                        // 恢复原始 Def 几率 (如果之前被禁用了)
+                        if (originalDefCommonalities.TryGetValue(def, out float origDefVal))
+                        {
+                            fieldCommonality.SetValue(def, origDefVal);
+                        }
+                    }
+                }
+            }
+        }
+
+        public void ApplyPriceSettings()
+        {
+            EnsureInitialized();
+
+            // 获取 TraitDegreeData 的 marketValueFactorOffset 字段
+            var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
+
+            foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
+            {
+                foreach (var data in def.degreeDatas)
+                {
+                    // 如果取消价格偏移，则直接设置为 0
+                    if (DisableTraitPriceOffset)
+                    {
+                        fieldMarketValueFactorOffset.SetValue(data, 0f);
+                        continue;
+                    }
+
+                    string key = $"{def.defName}_{data.degree}";
+
+                    bool hasCustomPrice = TraitMarketValues.TryGetValue(key, out float targetPrice);
+
+                    if (!hasCustomPrice)
+                    {
+                        // 如果没有自定义价格，从保存的原始值获取
+                        if (originalMarketValues.TryGetValue(data, out float originalPrice))
+                        {
+                            targetPrice = originalPrice;
+                        }
+                        else
+                        {
+                            // 后备：从当前数据获取
+                            object priceValue = fieldMarketValueFactorOffset.GetValue(data);
+                            if (priceValue != null)
+                            {
+                                targetPrice = (float)priceValue;
+                            }
+                        }
+                    }
+
+                    // 应用价格偏移
+                    fieldMarketValueFactorOffset.SetValue(data, targetPrice);
+                }
+            }
+        }
+
+        public float GetCommonality(TraitDef def, TraitDegreeData data)
+        {
+            // 优先从设置中获取，保证 UI 响应即时修改
+            string key = $"{def.defName}_{data.degree}";
+            if (TraitCommonalities.TryGetValue(key, out float val)) return val;
+
+            // 如果没有设置，返回原始值
+            // 注意：此时不能直接读 def.commonality，因为可能已经被 ApplySettings 修改了
+            if (originalCommonalities.TryGetValue(data, out float original)) return original;
+
+            // Fallback (通常不会执行到这里)
+            return def.degreeDatas.Count <= 1 ? def.GetGenderSpecificCommonality(Gender.None) : data.commonality;
+        }
+
+        public bool SetCommonality(TraitDef def, TraitDegreeData data, float val, bool notify = true)
+        {
+            if (val <= 0f)
+            {
+                int activeCount = CountActiveTraits();
+                // 确保至少有5个特性处于启用状态，防止生成器崩溃
+                if (GetCommonality(def, data) > 0f && activeCount <= 5)
+                {
+                    Messages.Message("QING_Settings_MinActiveWarning".Translate(), MessageTypeDefOf.RejectInput, false);
+                    return false;
+                }
+            }
+
+            string key = $"{def.defName}_{data.degree}";
+            TraitCommonalities[key] = val;
+            if (notify) ApplySettings();
+            return true;
+        }
+
+        public int CountActiveTraits()
+        {
+            int count = 0;
+            EnsureInitialized();
+            foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
+            {
+                foreach (var data in def.degreeDatas)
+                {
+                    if (GetCommonality(def, data) > 0f) count++;
+                }
+            }
+            return count;
+        }
+
+        public bool IsTraitFullyDisabled(TraitDef def)
+        {
+            if (def.degreeDatas == null || def.degreeDatas.Count == 0) return false;
+            foreach (var data in def.degreeDatas)
+            {
+                if (GetCommonality(def, data) > 0f) return false;
+            }
+            return true;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public partial class Qing_Mod : Mod
+    {
+        public static Qing_ModSettings Settings;
+
+        // 自定义纹理 (懒加载，防止非主线程加载报错)
+        private static Texture2D _texCheckboxOn;
+        private static Texture2D TexCheckboxOn => _texCheckboxOn ??= ContentFinder<Texture2D>.Get("UI/Settings/CheckboxOn");
+
+        private static Texture2D _texCheckboxOff;
+        private static Texture2D TexCheckboxOff => _texCheckboxOff ??= ContentFinder<Texture2D>.Get("UI/Settings/CheckboxOff");
+
+        private static Texture2D _texCheckboxPartial;
+        private static Texture2D TexCheckboxPartial => _texCheckboxPartial ??= ContentFinder<Texture2D>.Get("UI/Settings/CheckboxPartial");
+
+        private Vector2 scrollPosition;
+        private string searchKey = "";
+        private string selectedModSource = "All";
+
+        private bool showActiveOnly = false;
+        private bool showDisabledOnly = false;
+
+        // 拖动相关状态
+        private bool isDragging = false;
+        private bool dragTargetState = true;
+        private bool isDraggingPasteColor = false;
+        private bool isDraggingPasteCommonality = false;
+        private bool isDraggingPastePrice = false;
+        private bool isDraggingResetRow = false;
+
+        private enum SettingsTab { General, Traits, AuthorNote, Other }
+        private SettingsTab currentTab = SettingsTab.General;
+
+        private Vector2 scrollPositionAuthor;
+        private Vector2 scrollPositionOther;
+
+        public Qing_Mod(ModContentPack content) : base(content)
+        {
+            Settings = GetSettings<Qing_ModSettings>();
+        }
+
+        public override string SettingsCategory() => "QING_Settings_Category".Translate();
+
+        public override void DoSettingsWindowContents(Rect inRect)
+        {
+            Qing_ModSettings.EnsureInitialized();
+
+            // 为原版标题留出 45 像素的空间
+            float topMargin = 45f;
+            Rect tabRect = new(inRect.x, inRect.y + topMargin, inRect.width, 40f);
+            List<TabRecord> tabs =
+            [
+                new TabRecord("QING_Settings_Tab_General".Translate(), () => currentTab = SettingsTab.General, currentTab == SettingsTab.General),
+                new TabRecord("QING_Settings_Tab_Traits".Translate(), () => currentTab = SettingsTab.Traits, currentTab == SettingsTab.Traits),
+                new TabRecord("其他", () => currentTab = SettingsTab.Other, currentTab == SettingsTab.Other),
+                new TabRecord("QING_Settings_Tab_AuthorNote".Translate(), () => currentTab = SettingsTab.AuthorNote, currentTab == SettingsTab.AuthorNote)
+            ];
+            TabDrawer.DrawTabs(tabRect, tabs);
+
+            // 压缩 Tab 栏与内容区的缝隙（从 12 增加到 15 以达到更近的 2 像素间距）
+            Rect contentRect = new(inRect.x, tabRect.yMax - 15f, inRect.width, inRect.height - topMargin - 25f);
+
+            Widgets.DrawMenuSection(contentRect);
+
+            if (currentTab == SettingsTab.General) DoGeneralSettings(contentRect.ContractedBy(20f));
+            else if (currentTab == SettingsTab.Traits) DoTraitSettings(contentRect.ContractedBy(10f));
+            else if (currentTab == SettingsTab.Other) DoOtherSettings(contentRect.ContractedBy(15f));
+            else DoAuthorNoteSettings(contentRect.ContractedBy(15f));
+        }
+    }
+}

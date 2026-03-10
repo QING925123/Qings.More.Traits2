@@ -1,0 +1,158 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace QING_Traits
+{
+    public static class TraitAbilityUtility
+    {
+        private static GameComponent_QingTraits Manager => Qing_TraitManager.Manager;
+
+        public static void OnTraitAdded(Pawn pawn, Trait trait)
+        {
+            if (pawn == null || trait == null || pawn.abilities == null) return;
+
+            var ext = trait.def.GetModExtension<TraitAbilityExtension>();
+            if (ext == null || ext.abilities == null) return;
+
+            foreach (var abilityDef in ext.abilities)
+            {
+                GiveAbility(pawn, abilityDef);
+            }
+
+            // 显示自定义消息 (仅在通知开启时)
+            if (!ext.customAddedMessage.NullOrEmpty() && pawn.Map != null && pawn.Map == Find.CurrentMap && Qing_Mod.Settings.ShowTraitNotifications)
+            {
+                Messages.Message(ext.customAddedMessage.Translate(pawn.Named("PAWN")), pawn, MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
+        public static void OnTraitRemoved(Pawn pawn, Trait trait)
+        {
+            if (pawn == null || trait == null || pawn.abilities == null) return;
+
+            var ext = trait.def.GetModExtension<TraitAbilityExtension>();
+            if (ext == null || ext.abilities == null) return;
+
+            foreach (var abilityDef in ext.abilities)
+            {
+                TryRemoveAbility(pawn, abilityDef);
+            }
+
+            // 关键修复：在特性移除后，检查并清理可能的孤儿技能
+            CleanupOrphanedAbilities(pawn);
+        }
+
+        /// <summary>
+        /// 清理孤儿技能：没有对应特性但由本mod添加的技能
+        /// </summary>
+        public static void CleanupOrphanedAbilities(Pawn pawn)
+        {
+            if (pawn == null || pawn.abilities == null || pawn.story?.traits == null) return;
+
+            // 获取当前所有特性会添加的技能
+            var traitAbilityDefs = new HashSet<AbilityDef>();
+            foreach (var trait in pawn.story.traits.allTraits)
+            {
+                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
+                if (ext?.abilities != null)
+                {
+                    foreach (var abilityDef in ext.abilities)
+                    {
+                        traitAbilityDefs.Add(abilityDef);
+                    }
+                }
+            }
+
+            // 检查所有技能，清理孤儿技能
+            var abilitiesToCheck = pawn.abilities.abilities;
+            int removedCount = 0;
+
+            foreach (var ability in abilitiesToCheck)
+            {
+                // 如果这个技能不在当前特性的技能列表中，可能是孤儿技能
+                if (!traitAbilityDefs.Contains(ability.def))
+                {
+                    // 检查这个技能是否由本mod的特性添加（通过引用计数）
+                    int refCount = Manager.GetAbilityRefCount(pawn, ability.def);
+                    if (refCount > 0)
+                    {
+                        // 引用计数大于0，说明这个技能应该由本mod管理
+                        // 但当前没有特性会添加这个技能，说明特性被移除了
+                        // 强制将引用计数归零并移除技能
+                        Manager.ResetAbilityRefCount(pawn, ability.def);
+                        pawn.abilities.RemoveAbility(ability.def);
+                        removedCount++;
+
+                        if (Qing_Mod.Settings.ShowDebugLog)
+                        {
+                            LogUtil.Message($"[孤儿技能清理] 移除了 {pawn.LabelShort} 的孤儿技能: {ability.def.defName}");
+                        }
+                    }
+                }
+            }
+
+            if (removedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
+            {
+                LogUtil.Message($"[孤儿技能清理] 清理了 {pawn.LabelShort} 的 {removedCount} 个孤儿技能");
+            }
+        }
+
+        private static void GiveAbility(Pawn pawn, AbilityDef ability)
+        {
+            if (ability == null) return;
+
+            // 皇权 DLC 适配：如果技能是灵能，且目标没有启灵神经，则赋予 1 级
+            if (ModLister.RoyaltyInstalled && ability.IsPsycast)
+            {
+                if (pawn.GetPsylinkLevel() <= 0)
+                {
+                    pawn.ChangePsylinkLevel(1, true);
+                }
+            }
+
+            // 增加引用计数
+            Manager.IncrementAbilityRefCount(pawn, ability);
+
+            // 如果是第一次添加，且 Pawn 还没有这个技能
+            if (pawn.abilities.GetAbility(ability) == null)
+            {
+                pawn.abilities.GainAbility(ability);
+            }
+        }
+
+        private static void TryRemoveAbility(Pawn pawn, AbilityDef ability)
+        {
+            if (ability == null) return;
+
+            // 减少引用计数
+            int count = Manager.DecrementAbilityRefCount(pawn, ability);
+
+            // 只有当引用计数归零时，才考虑移除
+            if (count <= 0)
+            {
+                // 安全检查：如果该技能由基因强制提供，则不能移除
+                if (pawn.genes != null && pawn.genes.GenesListForReading.Any(g => g.Active && g.def.abilities != null && g.def.abilities.Contains(ability)))
+                {
+                    return;
+                }
+
+                // 安全检查：如果是灵能，通常不应由特性移除逻辑直接删除（除非该特性是唯一来源）
+                if (ability.IsPsycast)
+                {
+                    // 灵能通常是永久获得的，除非有特殊逻辑。
+                    // 此处我们保守处理：如果计数归零，暂时不强行移除灵能，除非它是专门绑定的非永久技能。
+                    // 如果你希望强行移除，请取消下面代码的注释：
+                    // pawn.abilities.RemoveAbility(ability);
+                    return;
+                }
+
+                var abilityInstance = pawn.abilities.GetAbility(ability);
+                if (abilityInstance != null)
+                {
+                    pawn.abilities.RemoveAbility(ability);
+                }
+            }
+        }
+    }
+}

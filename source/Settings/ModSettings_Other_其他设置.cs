@@ -1,0 +1,227 @@
+using System;
+using UnityEngine;
+using Verse;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 其他设置页面模块
+    /// </summary>
+    public partial class Qing_Mod
+    {
+        /// <summary>
+        /// 绘制其他设置页面
+        /// </summary>
+        /// <param name="inRect">绘制区域</param>
+        private void DoOtherSettings(Rect inRect)
+        {
+            // 使用滚动视图
+            Rect viewRect = new(0, 0, inRect.width - 20, 1500); // 增加高度以容纳UI显示设置区域
+            Widgets.BeginScrollView(inRect, ref scrollPositionOther, viewRect);
+
+            Listing_Standard listing = new();
+            listing.Begin(viewRect);
+
+            // 特性通知设置
+            DrawSectionHeader(listing, "特性通知设置");
+
+            Rect notificationRect = listing.GetRect(50f); // 增加高度以显示完整描述
+            Widgets.DrawHighlightIfMouseover(notificationRect);
+            // 逻辑反转：复选框显示"关闭特性通知"，所以需要反转ShowTraitNotifications的值
+            bool disableNotifications = !Settings.ShowTraitNotifications;
+            Widgets.CheckboxLabeled(notificationRect, "    " + "QING_Settings_DisableTraitNotifications".Translate(), ref disableNotifications);
+
+            // 检查值是否改变
+            if (disableNotifications != !Settings.ShowTraitNotifications)
+            {
+                Settings.ShowTraitNotifications = !disableNotifications;
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(notificationRect, "QING_Settings_DisableTraitNotifications_Tooltip".Translate());
+
+            listing.Gap(15f);
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(listing.GetRect(60f), "QING_Settings_DisableTraitNotifications_Info".Translate());
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+
+            // 预留更多空间给未来功能
+            listing.Gap(30f);
+
+            // 特性价格偏移设置
+            DrawSectionHeader(listing, "特性价格偏移设置");
+
+            Rect priceOffsetRect = listing.GetRect(50f);
+            Widgets.DrawHighlightIfMouseover(priceOffsetRect);
+            Widgets.CheckboxLabeled(priceOffsetRect, "    " + "QING_Settings_DisablePriceOffset".Translate(), ref Settings.DisableTraitPriceOffset);
+
+            // 检查值是否改变
+            if (Event.current.type == EventType.MouseUp && Mouse.IsOver(priceOffsetRect))
+            {
+                Settings.ApplyPriceSettings();
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(priceOffsetRect, "QING_Settings_DisablePriceOffset_Tooltip".Translate());
+
+            listing.Gap(15f);
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(listing.GetRect(60f), "QING_Settings_DisablePriceOffset_Info".Translate());
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+
+            listing.Gap(50f);
+
+            // ========== 特性遗传设置 ==========
+            DrawSectionHeader(listing, "QING_Settings_TraitInheritance_Title".Translate());
+
+            // 1. 总开关
+            Rect enableRect = listing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(enableRect);
+            bool wasEnabled = Settings.TraitInheritanceEnabled;
+            Widgets.CheckboxLabeled(enableRect, "    " + "QING_Settings_TraitInheritance_Enable".Translate(), ref Settings.TraitInheritanceEnabled);
+            if (Settings.TraitInheritanceEnabled != wasEnabled)
+            {
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(enableRect, "QING_Settings_TraitInheritance_Enable_Tooltip".Translate());
+
+            listing.Gap(10f);
+
+            // 如果开启，显示详细设置
+            if (Settings.TraitInheritanceEnabled)
+            {
+                // 使用菜单区域包裹详细设置
+                Rect detailRect = listing.GetRect(280f);
+                Widgets.DrawMenuSection(detailRect);
+                Rect innerDetail = detailRect.ContractedBy(15f, 10f);
+
+                Listing_Standard innerListing = new();
+                innerListing.Begin(innerDetail);
+
+                // 2. 遗传数量滑块
+                innerListing.Label("QING_Settings_TraitInheritance_Count".Translate(Settings.TraitInheritanceCount));
+                int newCount = (int)innerListing.Slider(Settings.TraitInheritanceCount, 1f, 5f);
+                if (newCount != Settings.TraitInheritanceCount)
+                {
+                    Settings.TraitInheritanceCount = newCount;
+                    WriteSettings();
+                }
+                innerListing.Gap(8f);
+
+                // 3. 是否来自母亲
+                Rect motherRect = innerListing.GetRect(30f);
+                Widgets.DrawHighlightIfMouseover(motherRect);
+                bool fromMother = Settings.TraitInheritanceFromMother;
+                Widgets.CheckboxLabeled(motherRect, "    " + "QING_Settings_TraitInheritance_Mother".Translate(), ref Settings.TraitInheritanceFromMother);
+                if (Settings.TraitInheritanceFromMother != fromMother)
+                {
+                    WriteSettings();
+                }
+                innerListing.Gap(5f);
+
+                // 4. 是否来自父亲
+                Rect fatherRect = innerListing.GetRect(30f);
+                Widgets.DrawHighlightIfMouseover(fatherRect);
+                bool fromFather = Settings.TraitInheritanceFromFather;
+                Widgets.CheckboxLabeled(fatherRect, "    " + "QING_Settings_TraitInheritance_Father".Translate(), ref Settings.TraitInheritanceFromFather);
+                if (Settings.TraitInheritanceFromFather != fromFather)
+                {
+                    WriteSettings();
+                }
+                innerListing.Gap(8f);
+
+                // 检查是否至少选择了一方
+                if (!Settings.TraitInheritanceFromMother && !Settings.TraitInheritanceFromFather)
+                {
+                    GUI.color = new Color(1f, 0.6f, 0.4f);
+                    innerListing.Label("<color=#ff8866>⚠ " + "QING_Settings_TraitInheritance_Warning".Translate() + "</color>");
+                    GUI.color = Color.white;
+                    innerListing.Gap(5f);
+                }
+
+                // 5. 共有特性必然遗传
+                Rect sharedRect = innerListing.GetRect(36f);
+                Widgets.DrawHighlightIfMouseover(sharedRect);
+                bool sharedAlways = Settings.TraitInheritanceSharedAlways;
+                Widgets.CheckboxLabeled(sharedRect, "    " + "QING_Settings_TraitInheritance_Shared".Translate(), ref Settings.TraitInheritanceSharedAlways);
+                if (Settings.TraitInheritanceSharedAlways != sharedAlways)
+                {
+                    WriteSettings();
+                }
+                TooltipHandler.TipRegion(sharedRect, "QING_Settings_TraitInheritance_Shared_Tooltip".Translate());
+
+                innerListing.End();
+
+                listing.Gap(10f);
+
+                // 说明文字
+                GUI.color = new Color(0.7f, 0.7f, 0.7f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(listing.GetRect(80f), "QING_Settings_TraitInheritance_Info".Translate());
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+            }
+            else
+            {
+                // 未开启时的提示
+                GUI.color = new Color(0.5f, 0.5f, 0.5f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(listing.GetRect(30f), "QING_Settings_TraitInheritance_DisabledInfo".Translate());
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+            }
+
+            listing.Gap(30f);
+
+            // ========== UI显示设置 ==========
+            DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
+
+            // 使用菜单区域包裹UI显示设置
+            Rect uiSettingsRect = listing.GetRect(140f);
+            Widgets.DrawMenuSection(uiSettingsRect);
+            Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
+
+            Listing_Standard uiListing = new();
+            uiListing.Begin(innerUIRect);
+
+            // 1. 显示附加热情
+            Rect showPassionsRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showPassionsRect);
+            bool showPassions = Settings.ShowForcedPassions;
+            Widgets.CheckboxLabeled(showPassionsRect, "    " + "QING_Settings_UI_ShowForcedPassions".Translate(), ref Settings.ShowForcedPassions);
+            if (Settings.ShowForcedPassions != showPassions)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(5f);
+
+            // 2. 显示禁用工作
+            Rect showWorkTagsRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showWorkTagsRect);
+            bool showWorkTags = Settings.ShowDisabledWorkTags;
+            Widgets.CheckboxLabeled(showWorkTagsRect, "    " + "QING_Settings_UI_ShowDisabledWorkTags".Translate(), ref Settings.ShowDisabledWorkTags);
+            if (Settings.ShowDisabledWorkTags != showWorkTags)
+            {
+                WriteSettings();
+            }
+
+            uiListing.Gap(8f);
+
+            // 说明文字
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(uiListing.GetRect(40f), "QING_Settings_UI_Info".Translate());
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+
+            uiListing.End();
+
+            listing.Gap(30f);
+
+            listing.End();
+            Widgets.EndScrollView();
+        }
+    }
+}

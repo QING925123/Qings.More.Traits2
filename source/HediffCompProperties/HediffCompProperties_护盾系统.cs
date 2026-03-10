@@ -1,0 +1,79 @@
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+using HarmonyLib;
+using Verse.AI;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 护盾组件属性：定义护盾的各项参数
+    /// </summary>
+    public class HediffCompProperties_Shield : HediffCompProperties
+    {
+        // 基础属性
+        /// <summary>护盾最大护盾值</summary>
+        public float energyMax = 100f;
+        /// <summary>每秒恢复的护盾值</summary>
+        public float energyGainPerSecond = 0.6f;
+        /// <summary>充能受击冷却（秒）：受到伤害后开始充能的延迟时间</summary>
+        public float secondsToBeginRecharge = 1f;
+        /// <summary>伤害吸收因子：每点护盾值可吸收的伤害量</summary>
+        public float damageAbsorbFactor = 4f;
+        /// <summary>破损冷却（秒）：护盾破损后开始充能的延迟时间</summary>
+        public float brokenCooldownSeconds = 3f;
+
+        // 视觉效果
+        /// <summary>护盾贴图路径</summary>
+        public string shieldGraphicPath = "Things/Mote/ShieldBubble";
+        /// <summary>UI颜色：盾条背景颜色</summary>
+        public Color uiBackgroundColor = new(0.2f, 0.4f, 0.8f, 0.8f);
+        /// <summary>UI颜色：盾条填充颜色</summary>
+        public Color uiFillColor = new(0.5f, 0.8f, 1.0f, 1.0f);
+        /// <summary>是否只在征兆时显示护盾泡泡</summary>
+        public bool showOnlyWhenDrafted = true;
+        /// <summary>UI间距：护盾条与其他UI元素的间距（像素）</summary>
+        public float uiSpacing = 5f;
+        /// <summary>UI宽度：护盾条的最大宽度（像素）</summary>
+        public float uiWidth = 140f;
+        /// <summary>UI高度：护盾条的高度（像素）</summary>
+        public float uiHeight = 40f;
+
+        // 消耗系统
+        /// <summary>是否启用消耗系统</summary>
+        public bool enableConsumption = false;
+        /// <summary>消耗类型：Food（食物）、Rest（休息）、Comfort（舒适度）、Outdoors（室外）、Indoors（室内）、Joy（娱乐）、Beauty（美观）</summary>
+        public string consumptionType = "hunger";
+        /// <summary>被击中时的消耗值（百分比）</summary>
+        public float hitConsumptionAmount = 1f;
+        /// <summary>资源消耗速度（每秒）：控制护盾恢复时的资源消耗速率</summary>
+        public float resourceConsumptionSpeed = 1f;
+
+        // 音效
+        /// <summary>护盾破裂音效</summary>
+        public SoundDef breakSound;
+        /// <summary>吸收伤害音效</summary>
+        public SoundDef absorbSound;
+
+        /// <summary>
+        /// 构造函数：设置compClass为HediffComp_Shield
+        /// </summary>
+        public HediffCompProperties_Shield()
+        {
+            this.compClass = typeof(HediffComp_Shield);
+        }
+
+        /// <summary>获取受到伤害后开始充能的延迟时间（刻）</summary>
+        public int TicksToBeginRecharge => Mathf.RoundToInt(secondsToBeginRecharge * 60f);
+
+        /// <summary>获取破损后冷却时长（刻）</summary>
+        public int BrokenCooldownTicks => Mathf.RoundToInt(brokenCooldownSeconds * 60f);
+
+        /// <summary>获取每秒恢复的护盾值（转换为每刻）</summary>
+        public float EnergyGainPerTick => energyGainPerSecond / 60f;
+    }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <JobDef>
+    <defName>QING_TraitExtract</defName>
+    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
+    <reportString>正在从 TargetB 提取特性。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>QING_TraitInject</defName>
+    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
+    <reportString>正在向 TargetB 注入特性。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>QING_TraitRemove</defName>
+    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
+    <reportString>正在移除 TargetB 的特性。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>QING_TraitMutate</defName>
+    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
+    <reportString>正在诱导 TargetB 发生特性突变。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

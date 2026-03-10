@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- 特性UI显示增强 -->
+	<QING_Trait_ForcedPassions>附加热情</QING_Trait_ForcedPassions>
+	<QING_Trait_DisabledWorkTags>禁用工作</QING_Trait_DisabledWorkTags>
+	<QING_Trait_DisabledNeeds>禁用需求</QING_Trait_DisabledNeeds>
+
+	<!-- WorkTags 翻译 -->
+	<WorkTag_Commoner>常见工作</WorkTag_Commoner>
+	<WorkTag_Violent>暴力</WorkTag_Violent>
+	<WorkTag_PlantWork>种植</WorkTag_PlantWork>
+	<WorkTag_Mining>采矿</WorkTag_Mining>
+	<WorkTag_Cooking>烹饪</WorkTag_Cooking>
+	<WorkTag_Animals>动物</WorkTag_Animals>
+	<WorkTag_Artistic>艺术</WorkTag_Artistic>
+	<WorkTag_Social>社交</WorkTag_Social>
+	<WorkTag_Intellectual>智力</WorkTag_Intellectual>
+	<WorkTag_Caring>照料</WorkTag_Caring>
+	<WorkTag_Crafting>制作</WorkTag_Crafting>
+	<WorkTag_Firefighting>灭火</WorkTag_Firefighting>
+	<WorkTag_Hauling>搬运</WorkTag_Hauling>
+	<WorkTag_Cleaning>清洁</WorkTag_Cleaning>
+	<WorkTag_Hunting>狩猎</WorkTag_Hunting>
+	<WorkTag_Constructing>建造</WorkTag_Constructing>
+	<WorkTag_ManualSkilled>专业技能</WorkTag_ManualSkilled>
+	<WorkTag_ManualDumb>简单劳动</WorkTag_ManualDumb>
+</LanguageData>

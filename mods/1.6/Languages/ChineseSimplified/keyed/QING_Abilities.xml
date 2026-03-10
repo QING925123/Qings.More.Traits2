@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--================================================================= 能力 ============================================================-->
+	<!-- 晶化护盾技能 -->
+	<QING_CrystalShield.MustSelectPawn>必须选择一个友方角色</QING_CrystalShield.MustSelectPawn>
+	<QING_CrystalShield.MustTargetFriendly>只能对友方角色使用</QING_CrystalShield.MustTargetFriendly>
+	<QING_CrystalShield.TargetDead>目标已经死亡</QING_CrystalShield.TargetDead>
+	<QING_CrystalShield.AlreadyHasShield>目标已经有晶化护盾效果</QING_CrystalShield.AlreadyHasShield>
+	<QING_CrystalShield.Applied>晶化护盾已施加</QING_CrystalShield.Applied>
+	<QING_CrystalShield.Description>为友方角色施加一个临时的晶化护盾，晶化值100/100</QING_CrystalShield.Description>
+	
+	<!-- 痛楚嫁接技能 -->
+	<PainGraft_NoTarget>必须选择一个生物目标</PainGraft_NoTarget>
+	<PainGraft_TargetAlreadyLinked>目标已经在痛楚嫁接连接中</PainGraft_TargetAlreadyLinked>
+	<PainGraft_CasterAlreadyLinked>你已经在一个痛楚嫁接连接中</PainGraft_CasterAlreadyLinked>
+	<PainGraft_NoWounds>你没有可以转移的伤口</PainGraft_NoWounds>
+	<PainGraft_Started>痛楚嫁接开始</PainGraft_Started>
+	<PainGraft_ConnectionEstablished>痛苦连接建立</PainGraft_ConnectionEstablished>
+	<PainGraft_Ended>痛楚嫁接结束</PainGraft_Ended>
+	<PainGraft_ConnectionBroken>痛苦连接断开</PainGraft_ConnectionBroken>
+	<PainGraft_WoundTransferredMinus>-伤口</PainGraft_WoundTransferredMinus>
+	<PainGraft_WoundTransferredPlus>+伤口</PainGraft_WoundTransferredPlus>
+	<PainGraft_FreshAmputationTransferred>新鲜断肢已转移</PainGraft_FreshAmputationTransferred>
+	<PainGraft_PainStrippedApplied>苦痛剥离已生效</PainGraft_PainStrippedApplied>
+	<PainGraft_PainErosionApplied>苦痛侵蚀已生效</PainGraft_PainErosionApplied>
+	<PainGraft_WoundAmplified>伤口已被放大！</PainGraft_WoundAmplified>
+	<PainGraft_LimbRestored>肢体已恢复</PainGraft_LimbRestored>
+	<PainGraft_LimbLost>肢体已丢失</PainGraft_LimbLost>
+	
+	<!-- 始源驯化技能 -->
+	<QING_PrimalTaming_CasterDead>施法者已死亡</QING_PrimalTaming_CasterDead>
+	<QING_PrimalTaming_TargetDead>目标已死亡</QING_PrimalTaming_TargetDead>
+	<QING_PrimalTaming_DifferentMap>施法者与目标不在同一地图</QING_PrimalTaming_DifferentMap>
+	<QING_PrimalTaming_NotInsect>{0}不是虫族生物</QING_PrimalTaming_NotInsect>
+	<QING_PrimalTaming_AlreadyTamed>{0}已经被驯服</QING_PrimalTaming_AlreadyTamed>
+	<QING_PrimalTaming_Hostile>{0}处于敌对状态，无法驯服</QING_PrimalTaming_Hostile>
+	<QING_PrimalTaming_Success>{0}成功驯服了{1}</QING_PrimalTaming_Success>
+	<QING_PrimalTaming_Mote>已驯服</QING_PrimalTaming_Mote>
+	<QING_PrimalTaming_Tooltip>强制驯服非敌对状态的虫族生物\n范围: {0}格\n</QING_PrimalTaming_Tooltip>
+	
+	<!-- 灵视技能 -->
+	<QING_SpiritSight_CasterDead>施法者已死亡</QING_SpiritSight_CasterDead>
+	<QING_SpiritSight_NoMap>施法者不在地图上</QING_SpiritSight_NoMap>
+	<QING_SpiritSight_InvalidLocation>无效的目标位置</QING_SpiritSight_InvalidLocation>
+	<QING_SpiritSight_Success>{0}使用了灵视，揭示了隐藏区域</QING_SpiritSight_Success>
+	<QING_SpiritSight_Mote>迷雾已散</QING_SpiritSight_Mote>
+	<QING_SpiritSight_Tooltip>清除指定区域的战争迷雾\n揭示半径: {0}格\n</QING_SpiritSight_Tooltip>
+	
+	<!-- 时空加速技能 -->
+	<QING_TimeAcceleration_CasterDead>施法者已死亡</QING_TimeAcceleration_CasterDead>
+	<QING_TimeAcceleration_MustTargetPawn>必须选择一个角色作为目标</QING_TimeAcceleration_MustTargetPawn>
+	<QING_TimeAcceleration_MustTargetFriendly>只能对友方单位使用</QING_TimeAcceleration_MustTargetFriendly>
+	<QING_TimeAcceleration_TargetDead>目标已死亡</QING_TimeAcceleration_TargetDead>
+	<QING_TimeAcceleration_NoAbilities>目标没有技能系统</QING_TimeAcceleration_NoAbilities>
+	<QING_TimeAcceleration_NoCooldowns>目标没有处于冷却中的技能</QING_TimeAcceleration_NoCooldowns>
+	<QING_TimeAcceleration_Success>{0}对{1}使用了时空加速，清除了{2}个技能的冷却</QING_TimeAcceleration_Success>
+	<QING_TimeAcceleration_Mote>时间加速</QING_TimeAcceleration_Mote>
+	<QING_TimeAcceleration_Tooltip>清除目标所有技能的冷却时间\n处于冷却中的技能数: {0}</QING_TimeAcceleration_Tooltip>
+	<QING_TimeAcceleration_TooltipNoCooldown>目标没有处于冷却中的技能</QING_TimeAcceleration_TooltipNoCooldown>
+	
+	<!-- 召唤商队技能 -->
+	<QING_SummonCaravan_CasterDead>施法者已死亡</QING_SummonCaravan_CasterDead>
+	<QING_SummonCaravan_NoMap>施法者不在地图上</QING_SummonCaravan_NoMap>
+	<QING_SummonCaravan_NoFaction>没有找到可用的派系</QING_SummonCaravan_NoFaction>
+	<QING_SummonCaravan_NoTraderKind>{0}没有可用的商队类型</QING_SummonCaravan_NoTraderKind>
+	<QING_SummonCaravan_Failed>召唤商队失败</QING_SummonCaravan_Failed>
+	<QING_SummonCaravan_Success>{0}成功召唤了来自{1}的商队</QING_SummonCaravan_Success>
+	<QING_SummonCaravan_Tooltip>召唤一支随机的友好商队前来交易</QING_SummonCaravan_Tooltip>
+	
+	<!-- 群体召回技能 -->
+	<QING_MassRecall_CasterDead>施法者已死亡</QING_MassRecall_CasterDead>
+	<QING_MassRecall_NoMap>施法者不在地图上</QING_MassRecall_NoMap>
+	<QING_MassRecall_InvalidTarget>无效的目标位置</QING_MassRecall_InvalidTarget>
+	<QING_MassRecall_NoTargets>目标区域内没有可召回的殖民者</QING_MassRecall_NoTargets>
+	<QING_MassRecall_NoSpace>施法者周围没有足够的空间</QING_MassRecall_NoSpace>
+	<QING_MassRecall_Success>{0}成功召回了{1}名殖民者或动物</QING_MassRecall_Success>
+	<QING_MassRecall_Tooltip>召回半径: {0}格\n散布范围: {1}格\n</QING_MassRecall_Tooltip>
+	
+	<!-- 自我复制技能 -->
+	<QING_SelfClone_CasterDead>施法者已死亡</QING_SelfClone_CasterDead>
+	<QING_SelfClone_NoMap>施法者不在地图上</QING_SelfClone_NoMap>
+	<QING_SelfClone_Success>{0}成功复制了{1}个分身</QING_SelfClone_Success>
+	<QING_SelfClone_Tooltip>复制自身生成一个分身</QING_SelfClone_Tooltip>
+	
+	<!-- 随身血浆技能 -->
+	<QING_PortablePlasma_TargetDead>目标已死亡</QING_PortablePlasma_TargetDead>
+	<QING_PortablePlasma_NoBloodLoss>{0}没有失血状态</QING_PortablePlasma_NoBloodLoss>
+	<QING_PortablePlasma_Applied>{0}为{1}使用了随身血浆，移除了失血状态</QING_PortablePlasma_Applied>
+	<QING_PortablePlasma_BloodLossInfo>{0}当前失血: {1}%</QING_PortablePlasma_BloodLossInfo>
+	<QING_PortablePlasma_Tooltip>立即移除目标的失血状态\n冷却时间: 2分钟\n施法距离: 3格</QING_PortablePlasma_Tooltip>
+	
+	<!-- 舍己救人技能 -->
+	<QING_SelfSacrifice_CasterDead>施法者已死亡</QING_SelfSacrifice_CasterDead>
+	<QING_SelfSacrifice_NotEnoughResources>休息值或饱食度不足</QING_SelfSacrifice_NotEnoughResources>
+	<QING_SelfSacrifice_Applied>{0}使用了舍己救人技能</QING_SelfSacrifice_Applied>
+	<QING_SelfSacrifice_ResourceCost>消耗了{0}%休息值和{1}%饱食度</QING_SelfSacrifice_ResourceCost>
+	<QING_SelfSacrifice_PawnTended>{0}为{1}紧急包扎了{2}处伤口</QING_SelfSacrifice_PawnTended>
+	<QING_SelfSacrifice_Summary>{0}成功为{1}名队友包扎了{2}处伤口</QING_SelfSacrifice_Summary>
+	<QING_SelfSacrifice_NoTargets>范围内没有需要治疗的受伤友方单位</QING_SelfSacrifice_NoTargets>
+	<QING_SelfSacrifice_Tooltip>治疗半径: {0}格\n伤口包扎: {1}%\n治疗质量: {2}%\n消耗: {3}%休息值, {4}%饱食度\n冷却时间: 4分钟</QING_SelfSacrifice_Tooltip>
+	
+	<!-- 群体意识 -->
+	<QING.GroupConsciousness.Stats>当前殖民地有{0}个"群体意识"者，达到共鸣{1}级</QING.GroupConsciousness.Stats>
+	
+	<!-- 荒野祈灵 -->
+	<QING.WildernessPrayer.HealMessage>{0}对{1}施展了荒野祈灵，伤口得到了包扎</QING.WildernessPrayer.HealMessage>
+	<QING.WildernessPrayer.ConditionMessage>神秘的能量扰动了自然平衡，召唤了&lt;color=#FF3030&gt;{0}&lt;/color&gt;，这个事件将持续一段时间...</QING.WildernessPrayer.ConditionMessage>
+	<QING.WildernessPrayer.WarningMessage>周围的自然能量出现了异常的波动...</QING.WildernessPrayer.WarningMessage>
+	<QING.WildernessPrayer.InvalidTarget>需要一个有效的目标</QING.WildernessPrayer.InvalidTarget>
+	<QING.WildernessPrayer.EnemyTarget>不能对敌人使用</QING.WildernessPrayer.EnemyTarget>
+</LanguageData>

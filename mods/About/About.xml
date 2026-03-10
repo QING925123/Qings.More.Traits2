@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>青的更多特性2【Qing's.More.Traits 2】</name>
+	<author>青茗</author>
+	<packageId>Qing.More.Traits2</packageId>
+	<supportedVersions>
+		<li>1.6</li>
+	</supportedVersions>
+	<modDependencies>
+	<li>
+		<packageId>brrainz.harmony</packageId>
+		<displayName>Harmony</displayName>
+		<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+	</li>	
+  </modDependencies>
+	<loadAfter>
+	    <li>brrainz.harmony</li>
+		<li>Ludeon.RimWorld</li>
+		<li>Ludeon.RimWorld.Royalty</li>
+		<li>Ludeon.RimWorld.Ideology</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>Ludeon.RimWorld.Anomaly</li>
+	</loadAfter>
+
+	<description>
+[h1][b]版本：1.0[/b][/h1]
+
+
+[i]machine translation：This mod is only available in Chinese at present, I don't know any other languages, if you want to release other language packs, please feel free, there is no need to inform me[/i]
+
+
+[h1]──────────────── 作者的话 ────────────────[/h1]
+非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置的第二代中（显然无法与第一代共用），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，trigger大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
+
+这本质上是一个由我个人参考了诸多特性mod后所创作的特性合集，以供我的个人游玩。由于我不太喜欢玩梗或是与出戏很明显的特性包，又觉得原版的特性比较少，所以这个特性包在摸索过一阵后终于出现了。[spoiler]不过这并不能符合所有人的胃口，请按照自己的需求添加[/spoiler]
+
+
+[h1]──────────────── 主要内容 ────────────────[/h1]
+非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置的第二代中（[b][u]显然无法与第一代共用[/u][/b]），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
+
+[h1]──────────────── 关于DLC ────────────────[/h1]
+[b][u]注意：部分特性效果可能需要加载DLC，如果无DLC或DLC不全可能会报错。如果你实在不想使用dlc内容，你可以载入后在开启新档时可以关闭新内容，比如使用经典版本游玩（相当于不使用文化dlc），禁止异象生成（相当于不使用异象）...但你必须启用它们[/u][/b]
+
+- 皇权：必须加载
+- 文化：必须加载，但可以不使用
+- 生物科技：必须加载
+- 异象：必须加载，但可以不使用
+- 奥德赛：可以不加载，但是会少一部份特性和机制
+
+[h1]──────────────── 内容表格 ────────────────[/h1]
+
+[table]
+[tr]
+[td][b]特性等级[/b][/td]
+[td][b]特性数量[/b][/td]
+[td][b]刷新率[/b][/td]
+[td][b]价格影响[/b][/td]
+[/tr]
+
+[tr]
+[td]劣等 (B)[/td]
+[td]
+x18
+[/td]
+[td]15%[/td]
+[td]-30%[/td]
+[/tr]
+
+[tr]
+[td]普通 (N)[/td]
+[td]
+35
+[/td]
+[td]60%[/td]
+[td]无[/td]
+[/tr]
+
+[tr]
+[td]稀有 (R)[/td]
+[td]
+54
+[/td]
+[td]20%[/td]
+[td]+30%[/td]
+[/tr]
+
+[tr]
+[td]史诗 (SR)[/td]
+[td]
+20
+[/td]
+[td]10%[/td]
+[td]+60%[/td]
+[/tr]
+
+[tr]
+[td]传说 (SSR)[/td]
+[td]
+20
+[/td]
+[td]3%[/td]
+[td]+100%[/td]
+[/tr]
+
+[tr]
+[td]异常 (UR)[/td]
+[td]
+11
+[/td]
+[td]＜1%[/td]
+[td]+150%[/td]
+[/tr]
+[/table]
+
+
+[h1]──────────────── 强度说明 ────────────────[/h1]
+
+通常来说单个特性的表现不会过于超模，除非你开局捏超人，很多相性特性组合起来有超模效果，但越强的特性通常角色的附加价值较高，但是出现几率也越小，算是一种软平衡。有部分特性因其有较强的负面效果都需要为其搭配一些玩法才能体现强度。整体游玩体验就是一整局不会看到太多红色特性（除非你很幸运），橙色为常规优质特性相对稀有，而紫色/蓝色基本是队伍的主流。因增加了人物价值，对于压财富比较困难，故此初期是比较负正义的[spoiler]加一些负面特性能显著降低人物价值[/spoiler][spoiler]在二代中因为新的机制的加入所以强度会比原版要高[/spoiler]
+
+
+
+希望你游玩这个mod玩得开心，本mod依旧在制作中后续仍会添加新的特性，所以如果有任何建议和意见可以告诉我，反馈bug记得带上你的红字以及产生bug的情节，说的细致一些，否则我不知道如何复现。
+
+
+[h2]其中一些问题自检方式(包括，但不限于本mod)[/h2]
+
+1.完全关闭mod只开我这一个（甚至不开mod）,但仍然报错说明你可能是残留的配置问题（部分模组更新时可能会出现），请备份并删除C:\Users\你的用户名\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config中的配置文件，然后重启确定无红字（如果你看不到以上任意一个文件夹，请确保你能看得到隐藏的项目，在标题栏上方查看→显示→隐藏的项目）
+
+2.取消订阅，并重新下载本mod
+
+3.按照报错信息，删除出问题的特性再添加（需角色编辑器，或类似mod/控制台），特性命名均为QING_(名称拼音首字母，应该很好查找)
+
+4.大部分特性是xml，少部分机制写在dll里应该不会有恶性bug，有能力的可以自己改文件，我的文件分划应该还是比较清晰的，当然也欢迎参考
+
+
+[h2]常见问题[/h2]
+消息弹个不停：1.自己用角色编辑器点掉状态，让他们自己生成一次 2.或者设置页面关掉消息
+
+
+
+
+	</description>
+</ModMetaData>

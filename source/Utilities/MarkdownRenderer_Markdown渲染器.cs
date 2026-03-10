@@ -1,0 +1,959 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Text.RegularExpressions;
+using UnityEngine;
+using Verse;
+
+namespace QING_Traits
+{
+    // ============ 数据结构 ============
+
+    public enum MarkdownLineType
+    {
+        Header1, Header2, Header3, // 标题
+        Text, // 普通文本
+        Image, // 图片
+        Blockquote, // 引用块 >
+        BulletList, // 列表项（带层级）
+        Table, // 表格
+        HorizontalRule, // 分隔线 ---
+        Empty
+    }
+
+    public enum InlineStyle { Normal, Bold, Italic, BoldItalic }
+
+    public struct MarkdownLine
+    {
+        public MarkdownLineType Type;
+        public string Text; // 主要文本
+        public string Path; // 图片路径或链接URL
+        public List<TableCell> TableCells; // 表格用
+        public int ListLevel; // 列表层级
+    }
+
+    public struct TableCell
+    {
+        public string Text;
+        public TextAnchor Alignment;
+    }
+
+    public struct RichTextPart
+    {
+        public string Text;
+        public InlineStyle Style;
+        public Color Color;
+        public bool HasCustomColor;
+        public bool IsLink;
+        public string LinkUrl;
+    }
+
+    // ============ 主渲染器 ============
+
+    public static class MarkdownRenderer
+    {
+        // 颜色缓存
+        private static readonly Dictionary<string, Color> colorCache = [];
+
+        // 点击链接回调
+        public static Action<string> OnLinkClicked;
+
+        // ============ 解析入口 ============
+
+        public static List<MarkdownLine> Parse(string text)
+        {
+            var parsedLines = new List<MarkdownLine>();
+            string[] lines = text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+
+            List<string> tableBuffer = null;
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i];
+                string trimmed = line.TrimStart();
+
+                // 空行
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    if (tableBuffer != null)
+                    {
+                        parsedLines.Add(ParseTable(tableBuffer));
+                        tableBuffer = null;
+                    }
+                    parsedLines.Add(new MarkdownLine { Type = MarkdownLineType.Empty });
+                    continue;
+                }
+
+                // 分隔线 ---
+                if (Regex.IsMatch(trimmed, @"^---+\s*$"))
+                {
+                    if (tableBuffer != null)
+                    {
+                        parsedLines.Add(ParseTable(tableBuffer));
+                        tableBuffer = null;
+                    }
+                    parsedLines.Add(new MarkdownLine { Type = MarkdownLineType.HorizontalRule });
+                    continue;
+                }
+
+                // 表格检测
+                if (trimmed.StartsWith("|") && trimmed.EndsWith("|"))
+                {
+                    tableBuffer ??= [];
+                    tableBuffer.Add(trimmed);
+                    continue;
+                }
+                else if (tableBuffer != null)
+                {
+                    parsedLines.Add(ParseTable(tableBuffer));
+                    tableBuffer = null;
+                }
+
+                // 引用块 >
+                if (trimmed.StartsWith(">"))
+                {
+                    string content = trimmed.Substring(1).TrimStart();
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Blockquote,
+                        Text = ProcessInlineStyles(content)
+                    });
+                    continue;
+                }
+
+                // 列表项 -
+                int indentLevel = GetIndentLevel(line);
+                if (trimmed.StartsWith("- "))
+                {
+                    string content = trimmed.Substring(2);
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.BulletList,
+                        Text = ProcessInlineStyles(content),
+                        ListLevel = Mathf.Min(indentLevel / 2, 3) // 限制最大层级
+                    });
+                    continue;
+                }
+
+                // 标题
+                if (trimmed.StartsWith("# "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header1,
+                        Text = ProcessInlineStyles(trimmed.Substring(2).Trim())
+                    });
+                    continue;
+                }
+                if (trimmed.StartsWith("## "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header2,
+                        Text = ProcessInlineStyles(trimmed.Substring(3).Trim())
+                    });
+                    continue;
+                }
+                if (trimmed.StartsWith("### "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header3,
+                        Text = ProcessInlineStyles(trimmed.Substring(4).Trim())
+                    });
+                    continue;
+                }
+
+                // 图片 ![alt](path)
+                var imgMatch = Regex.Match(trimmed, @"^!\[([^\]]*)\]\(([^)]+)\)");
+                if (imgMatch.Success)
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Image,
+                        Text = imgMatch.Groups[1].Value,
+                        Path = imgMatch.Groups[2].Value
+                    });
+                    continue;
+                }
+
+                // 普通文本（包含内联链接和样式）
+                parsedLines.Add(new MarkdownLine
+                {
+                    Type = MarkdownLineType.Text,
+                    Text = ProcessInlineStyles(trimmed)
+                });
+            }
+
+            if (tableBuffer != null)
+            {
+                parsedLines.Add(ParseTable(tableBuffer));
+            }
+
+            return parsedLines;
+        }
+
+        // ============ 内联样式处理 ============
+
+        private static string ProcessInlineStyles(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+
+            // 使用栈来处理嵌套样式
+            return ProcessNestedStyles(text);
+        }
+
+        private static string ProcessNestedStyles(string text)
+        {
+            // 先处理span标签（包含颜色、加粗、斜体）
+            text = ProcessSpanTags(text);
+
+            // 处理加粗斜体组合
+            text = ProcessBoldItalicCombined(text);
+
+            // 处理单独的加粗
+            text = ProcessBold(text);
+
+            // 处理单独的斜体
+            text = ProcessItalic(text);
+
+            // 处理链接
+            text = ProcessLinks(text);
+
+            return text;
+        }
+
+        private static string ProcessSpanTags(string text)
+        {
+            return Regex.Replace(text, @"<span\s+style=""([^""]+)"">(.*?)</span>", match =>
+            {
+                string style = match.Groups[1].Value;
+                string content = match.Groups[2].Value;
+
+                // 递归处理内容内部的样式
+                content = ProcessNestedStyles(content);
+
+                Color color = Color.white;
+                bool bold = false;
+                bool italic = false;
+
+                // 解析颜色
+                var colorMatch = Regex.Match(style, @"color:\s*#([0-9A-Fa-f]{6})");
+                if (colorMatch.Success)
+                {
+                    color = HexToColor(colorMatch.Groups[1].Value);
+                }
+
+                // 解析加粗和斜体
+                if (style.Contains("font-weight:bold") || style.Contains("font-weight: bold"))
+                {
+                    bold = true;
+                }
+                if (style.Contains("font-style:italic") || style.Contains("font-style: italic"))
+                {
+                    italic = true;
+                }
+
+                // 构建样式标记
+                string styleFlags = "";
+                if (bold) styleFlags += "B";
+                if (italic) styleFlags += "I";
+
+                return $"\uE002{ColorToHex(color)}\uE003{styleFlags}\uE004{content}\uE005";
+            }, RegexOptions.Singleline);
+        }
+
+        private static string ProcessBoldItalicCombined(string text)
+        {
+            // 处理 ***bold italic***（使用非贪婪匹配）
+            return Regex.Replace(text, @"\*\*\*(.+?)\*\*\*", match =>
+            {
+                string content = ProcessNestedStyles(match.Groups[1].Value);
+                return $"\uE006{content}\uE007";
+            });
+        }
+
+        private static string ProcessBold(string text)
+        {
+            // 处理 **bold**，确保不是 *** 的一部分
+            return Regex.Replace(text, @"(?<!\*)\*\*(?!\*)(.+?)(?<!\*)\*\*(?!\*)", match =>
+            {
+                string content = ProcessNestedStyles(match.Groups[1].Value);
+                return $"\uE008{content}\uE009";
+            });
+        }
+
+        private static string ProcessItalic(string text)
+        {
+            // 处理 *italic*，确保不是 ** 或 *** 的一部分
+            return Regex.Replace(text, @"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", match =>
+            {
+                string content = ProcessNestedStyles(match.Groups[1].Value);
+                return $"\uE00A{content}\uE00B";
+            });
+        }
+
+        private static string ProcessLinks(string text)
+        {
+            // 匹配 [text](url)，使用非贪婪匹配
+            return Regex.Replace(text, @"\[([^\]]+)\]\(([^)]+)\)", match =>
+            {
+                string linkText = ProcessNestedStyles(match.Groups[1].Value);
+                string url = match.Groups[2].Value;
+                return $"\uE100{linkText}\uE101{url}\uE102";
+            });
+        }
+
+        // ============ 表格解析 ============
+
+        private static MarkdownLine ParseTable(List<string> lines)
+        {
+            var cells = new List<TableCell>();
+            var alignments = new List<TextAnchor>();
+
+            // 第一行：表头
+            string[] headers = ParseTableRow(lines[0]);
+            foreach (var h in headers)
+            {
+                cells.Add(new TableCell { Text = ProcessInlineStyles(h.Trim()), Alignment = TextAnchor.MiddleCenter });
+                alignments.Add(TextAnchor.MiddleCenter);
+            }
+
+            // 第二行：对齐格式
+            int dataStart = 1;
+            if (lines.Count > 1 && Regex.IsMatch(lines[1], @"^\|?[\s\-:|]+\|?$"))
+            {
+                string[] aligns = ParseTableRow(lines[1]);
+                for (int i = 0; i < aligns.Length && i < alignments.Count; i++)
+                {
+                    string a = aligns[i].Trim();
+                    if (a.StartsWith(":") && a.EndsWith(":")) alignments[i] = TextAnchor.MiddleCenter;
+                    else if (a.EndsWith(":")) alignments[i] = TextAnchor.MiddleRight;
+                    else alignments[i] = TextAnchor.MiddleLeft;
+                }
+                dataStart = 2;
+            }
+
+            // 数据行
+            for (int i = dataStart; i < lines.Count; i++)
+            {
+                string[] data = ParseTableRow(lines[i]);
+                for (int j = 0; j < data.Length && j < alignments.Count; j++)
+                {
+                    cells.Add(new TableCell
+                    {
+                        Text = ProcessInlineStyles(data[j].Trim()),
+                        Alignment = alignments[j]
+                    });
+                }
+            }
+
+            return new MarkdownLine
+            {
+                Type = MarkdownLineType.Table,
+                TableCells = cells,
+                Text = (lines.Count - dataStart).ToString()
+            };
+        }
+
+        private static string[] ParseTableRow(string line)
+        {
+            line = line.Trim('|');
+            return line.Split(['|'], StringSplitOptions.None);
+        }
+
+        // ============ 渲染 ============
+
+        public static float Render(Rect rect, List<MarkdownLine> lines, ref Vector2 scrollPos)
+        {
+            float totalHeight = 0f;
+            foreach (var line in lines)
+                totalHeight += EstimateHeight(line, rect.width - 25f);
+
+            Rect viewRect = new(0, 0, rect.width - 25f, totalHeight + 20f);
+            Widgets.BeginScrollView(rect, ref scrollPos, viewRect);
+
+            float curY = 0f;
+            float width = viewRect.width;
+
+            foreach (var line in lines)
+            {
+                switch (line.Type)
+                {
+                    case MarkdownLineType.Header1:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Medium, new Color(1f, 0.9f, 0.5f), 12f);
+                        break;
+                    case MarkdownLineType.Header2:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.6f, 0.8f, 1f), 8f);
+                        break;
+                    case MarkdownLineType.Header3:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.8f, 0.8f, 0.8f), 6f);
+                        break;
+                    case MarkdownLineType.Blockquote:
+                        RenderBlockquote(line.Text, ref curY, width);
+                        break;
+                    case MarkdownLineType.BulletList:
+                        RenderBulletList(line.Text, ref curY, width, line.ListLevel);
+                        break;
+                    case MarkdownLineType.Table:
+                        RenderTable(line, ref curY, width);
+                        break;
+                    case MarkdownLineType.HorizontalRule:
+                        RenderHorizontalRule(ref curY, width);
+                        break;
+                    case MarkdownLineType.Image:
+                        RenderImage(line, ref curY, width);
+                        break;
+                    case MarkdownLineType.Text:
+                        RenderRichText(line.Text, ref curY, width);
+                        break;
+                    case MarkdownLineType.Empty:
+                        curY += 10f;
+                        break;
+                }
+            }
+
+            Widgets.EndScrollView();
+            return curY;
+        }
+
+        // ============ 具体渲染方法 ============
+
+        private static void RenderHeader(string text, ref float curY, float width,
+            GameFont font, Color color, float spacing)
+        {
+            Text.Font = font;
+            GUI.color = color;
+
+            float h = Text.CalcHeight(StripMarkup(text), width);
+            Rect r = new(0, curY, width, h);
+
+            DrawRichText(r, text);
+
+            curY += h + spacing;
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+        }
+
+        private static void RenderBlockquote(string text, ref float curY, float width)
+        {
+            float padLeft = 15f;
+            float barWidth = 4f;
+            float contentWidth = width - padLeft - barWidth - 10f;
+
+            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+
+            // 左边框
+            Rect barRect = new(padLeft, curY, barWidth, h + 10f);
+            GUI.color = new Color(0.4f, 0.7f, 1f, 0.8f);
+            GUI.DrawTexture(barRect, BaseContent.WhiteTex);
+            GUI.color = Color.white;
+
+            // 文本
+            Rect textRect = new(padLeft + barWidth + 8f, curY + 5f, contentWidth, h);
+            DrawRichText(textRect, text);
+
+            curY += h + 15f;
+        }
+
+        private static void RenderBulletList(string text, ref float curY, float width, int level)
+        {
+            float indent = 10f + level * 20f;
+            float bulletSize = 6f;
+            float contentWidth = width - indent - bulletSize - 10f;
+
+            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+
+            // 圆点
+            Rect bulletRect = new(indent, curY + 6f, bulletSize, bulletSize);
+            GUI.color = level == 0 ? new Color(0.7f, 0.7f, 0.7f) : new Color(0.5f, 0.5f, 0.5f);
+            GUI.DrawTexture(bulletRect, BaseContent.WhiteTex);
+            GUI.color = Color.white;
+
+            // 文本
+            Rect textRect = new(indent + bulletSize + 8f, curY, contentWidth, h);
+            DrawRichText(textRect, text);
+
+            curY += Mathf.Max(h, 24f);
+        }
+
+        private static void RenderTable(MarkdownLine line, ref float curY, float width)
+        {
+            if (line.TableCells == null || line.TableCells.Count == 0) return;
+
+            int rows = int.Parse(line.Text) + 1;
+            int cols = line.TableCells.Count / rows;
+            if (cols == 0) cols = 1;
+
+            float cellPadding = 6f;
+            float cellWidth = (width - cellPadding * 2f) / cols;
+            float rowHeight = 30f;
+
+            // 绘制表格
+            for (int i = 0; i < line.TableCells.Count; i++)
+            {
+                var cell = line.TableCells[i];
+                int row = i / cols;
+                int col = i % cols;
+
+                float y = curY + row * rowHeight;
+                float x = cellPadding + col * cellWidth;
+
+                Rect cellRect = new(x, y + 4f, cellWidth - cellPadding, rowHeight - 8f);
+
+                // 表头背景 - 修复：使用深色背景，浅色文字
+                if (row == 0)
+                {
+                    GUI.color = new Color(0.1f, 0.15f, 0.2f, 0.9f); // 更深的背景色
+                    GUI.DrawTexture(new Rect(0, y, width, rowHeight), BaseContent.WhiteTex);
+                    GUI.color = Color.white; // 重置颜色让文字正常显示
+                }
+
+                Text.Anchor = cell.Alignment;
+                Text.Font = row == 0 ? GameFont.Small : GameFont.Small; // 表头使用正常字体大小
+
+                // 表头文字加粗
+                bool isHeader = row == 0;
+                string displayText = isHeader ? $"{cell.Text}" : cell.Text;
+
+                DrawRichText(cellRect, displayText);
+
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
+            }
+
+            // 边框
+            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
+            Widgets.DrawBox(new Rect(0, curY, width, rows * rowHeight));
+            GUI.color = Color.white;
+
+            curY += rows * rowHeight + 10f;
+        }
+
+        private static void RenderHorizontalRule(ref float curY, float width)
+        {
+            Rect r = new(20f, curY + 7f, width - 40f, 2f);
+            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
+            GUI.DrawTexture(r, BaseContent.WhiteTex);
+            GUI.color = Color.white;
+            curY += 16f;
+        }
+
+        private static void RenderImage(MarkdownLine line, ref float curY, float width)
+        {
+            Texture2D tex = ContentFinder<Texture2D>.Get(line.Path, false);
+            if (tex != null)
+            {
+                float aspect = (float)tex.height / tex.width;
+                float imgW = Mathf.Min(width * 0.9f, 600f);
+                float imgH = imgW * aspect;
+
+                Rect imgR = new((width - imgW) / 2f, curY, imgW, imgH);
+                GUI.DrawTexture(imgR, tex, ScaleMode.ScaleToFit);
+
+                curY += imgH + 10f;
+            }
+            else
+            {
+                GUI.color = Color.red;
+                Widgets.Label(new Rect(0, curY, width, 20f), $"[Image: {line.Path}]");
+                GUI.color = Color.white;
+                curY += 25f;
+            }
+        }
+
+        private static void RenderRichText(string text, ref float curY, float width)
+        {
+            float h = Text.CalcHeight(StripMarkup(text), width);
+            Rect r = new(0, curY, width, h);
+
+            DrawRichText(r, text);
+
+            curY += h + 4f;
+        }
+
+        // ============ 核心：富文本绘制 ============
+
+        private static void DrawRichText(Rect rect, string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+
+            var parts = ParseRichTextParts(text);
+            float x = rect.x;
+            float y = rect.y;
+            float maxY = y;
+
+            var oldColor = GUI.color;
+            var oldFont = Text.Font;
+
+            foreach (var part in parts)
+            {
+                // 检查是否为emoji
+                bool isEmoji = ContainsEmoji(part.Text);
+
+                StringBuilder richText = new();
+
+                // 添加颜色（如果有）
+                if (part.HasCustomColor)
+                {
+                    string hex = ColorToHex(part.Color);
+                    richText.Append($"<color=#{hex}>");
+                }
+                else if (part.IsLink)
+                {
+                    // 链接使用固定颜色
+                    richText.Append("<color=#4D9AFF>");
+                }
+
+                // 添加样式
+                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                {
+                    richText.Append("<b>");
+                }
+                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                {
+                    richText.Append("<i>");
+                }
+
+
+                // 添加文本
+                richText.Append(part.Text);
+
+                // 关闭标签（逆序）
+                if (part.IsLink && !isEmoji)
+                {
+                    richText.Append("</u>");
+                }
+                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                {
+                    richText.Append("</i>");
+                }
+                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                {
+                    richText.Append("</b>");
+                }
+
+                if (part.HasCustomColor || part.IsLink)
+                {
+                    richText.Append("</color>");
+                }
+
+                // 计算尺寸
+                Vector2 size = Text.CalcSize(richText.ToString());
+
+                // emoji可能需要更大的空间
+                if (isEmoji)
+                {
+                    size = new Vector2(Text.LineHeight, Text.LineHeight);
+                }
+
+                // 换行处理
+                if (x + size.x > rect.xMax && x > rect.x)
+                {
+                    x = rect.x;
+                    y = maxY + Text.LineHeight;
+                    maxY = y;
+                }
+
+                Rect partRect = new(x, y, size.x, size.y);
+
+                // 绘制
+                Widgets.Label(partRect, richText.ToString());
+
+                // 链接点击检测
+                if (part.IsLink && !isEmoji)
+                {
+                    if (Widgets.ButtonInvisible(partRect))
+                    {
+                        OnLinkClicked?.Invoke(part.LinkUrl);
+                        try { Application.OpenURL(part.LinkUrl); } catch { }
+                    }
+
+                    // 悬停效果
+                    if (Mouse.IsOver(partRect))
+                    {
+                        Widgets.DrawHighlight(partRect);
+                    }
+                }
+
+                x += size.x;
+                maxY = Mathf.Max(maxY, y + size.y);
+            }
+
+            Text.Font = oldFont;
+            GUI.color = oldColor;
+        }
+
+        private static List<RichTextPart> ParseRichTextParts(string text)
+        {
+            var parts = new List<RichTextPart>();
+            int i = 0;
+
+            while (i < text.Length)
+            {
+                // 链接开始 \uE100text\uE101url\uE102
+                if (text[i] == '\uE100')
+                {
+                    int textEnd = text.IndexOf('\uE101', i + 1);
+                    int urlEnd = text.IndexOf('\uE102', textEnd + 1);
+
+                    if (textEnd > 0 && urlEnd > 0)
+                    {
+                        string linkText = text.Substring(i + 1, textEnd - i - 1);
+                        string url = text.Substring(textEnd + 1, urlEnd - textEnd - 1);
+
+                        parts.Add(new RichTextPart
+                        {
+                            Text = linkText,
+                            Style = InlineStyle.Normal,
+                            IsLink = true,
+                            LinkUrl = url
+                        });
+
+                        i = urlEnd + 1;
+                        continue;
+                    }
+                }
+
+                // 颜色区域 \uE002RRGGBB\uE003[BI]\uE004text\uE005
+                if (text[i] == '\uE002' && i + 8 < text.Length)
+                {
+                    string hex = text.Substring(i + 1, 6);
+                    i += 7;
+
+                    if (text[i] == '\uE003')
+                    {
+                        i++;
+                        string styleFlags = "";
+                        while (i < text.Length && text[i] != '\uE004')
+                        {
+                            styleFlags += text[i];
+                            i++;
+                        }
+
+                        if (i < text.Length && text[i] == '\uE004')
+                        {
+                            i++;
+                            int contentEnd = text.IndexOf('\uE005', i);
+                            if (contentEnd > i)
+                            {
+                                string content = text.Substring(i, contentEnd - i);
+
+                                // 解析样式
+                                InlineStyle style = InlineStyle.Normal;
+                                if (styleFlags.Contains("B") && styleFlags.Contains("I"))
+                                    style = InlineStyle.BoldItalic;
+                                else if (styleFlags.Contains("B"))
+                                    style = InlineStyle.Bold;
+                                else if (styleFlags.Contains("I"))
+                                    style = InlineStyle.Italic;
+
+                                parts.Add(new RichTextPart
+                                {
+                                    Text = content,
+                                    Style = style,
+                                    Color = HexToColor(hex),
+                                    HasCustomColor = true
+                                });
+
+                                i = contentEnd + 1;
+                                continue;
+                            }
+                        }
+                    }
+                }
+
+                // 粗体+斜体 \uE006...\uE007
+                if (text[i] == '\uE006')
+                {
+                    int end = text.IndexOf('\uE007', i + 1);
+                    if (end > i)
+                    {
+                        string content = text.Substring(i + 1, end - i - 1);
+                        parts.Add(new RichTextPart
+                        {
+                            Text = content,
+                            Style = InlineStyle.BoldItalic
+                        });
+                        i = end + 1;
+                        continue;
+                    }
+                }
+
+                // 粗体 \uE008...\uE009
+                if (text[i] == '\uE008')
+                {
+                    int end = text.IndexOf('\uE009', i + 1);
+                    if (end > i)
+                    {
+                        string content = text.Substring(i + 1, end - i - 1);
+                        parts.Add(new RichTextPart
+                        {
+                            Text = content,
+                            Style = InlineStyle.Bold
+                        });
+                        i = end + 1;
+                        continue;
+                    }
+                }
+
+                // 斜体 \uE00A...\uE00B
+                if (text[i] == '\uE00A')
+                {
+                    int end = text.IndexOf('\uE00B', i + 1);
+                    if (end > i)
+                    {
+                        string content = text.Substring(i + 1, end - i - 1);
+                        parts.Add(new RichTextPart
+                        {
+                            Text = content,
+                            Style = InlineStyle.Italic
+                        });
+                        i = end + 1;
+                        continue;
+                    }
+                }
+
+                // 普通字符
+                int start = i;
+                while (i < text.Length && !IsSpecialChar(text[i]))
+                {
+                    i++;
+                }
+
+                if (i > start)
+                {
+                    string normalText = text.Substring(start, i - start);
+                    parts.Add(new RichTextPart
+                    {
+                        Text = normalText,
+                        Style = InlineStyle.Normal
+                    });
+                }
+            }
+
+            return parts;
+        }
+
+        // ============ 工具方法 ============
+
+        private static bool IsSpecialChar(char c)
+        {
+            return c == '\uE100' || c == '\uE101' || c == '\uE102' ||
+                   c == '\uE002' || c == '\uE003' || c == '\uE004' || c == '\uE005' ||
+                   c == '\uE006' || c == '\uE007' || c == '\uE008' || c == '\uE009' ||
+                   c == '\uE00A' || c == '\uE00B';
+        }
+
+        private static bool ContainsEmoji(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+
+            foreach (char c in text)
+            {
+                // emoji Unicode范围
+                if ((c >= 0x1F600 && c <= 0x1F64F) || // 表情符号
+                    (c >= 0x1F300 && c <= 0x1F5FF) || // 符号和图形
+                    (c >= 0x1F680 && c <= 0x1F6FF) || // 交通和地图符号
+                    (c >= 0x1F900 && c <= 0x1F9FF) || // 补充符号
+                    (c >= 0x2600 && c <= 0x26FF) || // 杂项符号
+                    (c >= 0x2700 && c <= 0x27BF) || // 装饰符号
+                    (c >= 0xFE00 && c <= 0xFE0F))     // 变体选择器
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static int GetIndentLevel(string line)
+        {
+            int spaces = 0;
+            foreach (char c in line)
+            {
+                if (c == ' ') spaces++;
+                else if (c == '\t') spaces += 4;
+                else break;
+            }
+            return spaces;
+        }
+
+        private static Color HexToColor(string hex)
+        {
+            if (colorCache.TryGetValue(hex, out Color cached))
+                return cached;
+
+            try
+            {
+                int r = Convert.ToInt32(hex.Substring(0, 2), 16);
+                int g = Convert.ToInt32(hex.Substring(2, 2), 16);
+                int b = Convert.ToInt32(hex.Substring(4, 2), 16);
+                Color color = new(r / 255f, g / 255f, b / 255f);
+                colorCache[hex] = color;
+                return color;
+            }
+            catch
+            {
+                return Color.white;
+            }
+        }
+
+        private static string ColorToHex(Color color)
+        {
+            int r = Mathf.RoundToInt(color.r * 255);
+            int g = Mathf.RoundToInt(color.g * 255);
+            int b = Mathf.RoundToInt(color.b * 255);
+            return $"{r:X2}{g:X2}{b:X2}";
+        }
+
+        private static string StripMarkup(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+
+            // 1. 移除所有特殊标记
+            text = Regex.Replace(text, @"[\uE100-\uE10F]", "");
+            text = Regex.Replace(text, @"[\uE000-\uE0FF]", "");
+
+            // 2. 移除Unity富文本标签（但保留实际文本）
+            text = Regex.Replace(text, @"<b>|</b>|<i>|</i>|<u>|</u>|<color[^>]*>|</color>", "");
+
+            // 3. 移除span标签但保留内容
+            text = Regex.Replace(text, @"<span[^>]*>|</span>", "");
+
+            // 4. 移除markdown样式标记
+            text = Regex.Replace(text, @"\*\*\*|\*\*|\*", "");
+
+            return text;
+        }
+
+        private static float EstimateHeight(MarkdownLine line, float width)
+        {
+            switch (line.Type)
+            {
+                case MarkdownLineType.Header1:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 12f;
+                case MarkdownLineType.Header2:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 8f;
+                case MarkdownLineType.Header3:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 6f;
+                case MarkdownLineType.Blockquote:
+                    return Text.CalcHeight(StripMarkup(line.Text), width - 30f) + 15f;
+                case MarkdownLineType.BulletList:
+                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                case MarkdownLineType.Table:
+                    int rows = int.Parse(line.Text) + 1;
+                    return rows * 30f + 10f;
+                case MarkdownLineType.HorizontalRule:
+                    return 16f;
+                case MarkdownLineType.Image:
+                    return 200f; // 预估高度
+                case MarkdownLineType.Text:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 4f;
+                case MarkdownLineType.Empty:
+                    return 10f;
+                default:
+                    return 20f;
+            }
+        }
+    }
+}

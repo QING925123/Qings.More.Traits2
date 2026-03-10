@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 添加到外世界稀有品贸易商 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TraitExtractor</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  
+  <!-- 添加到帝国贸易商 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TraitExtractor</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  
+  
+    <!-- 添加到外世界稀有品贸易商 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TraitRemover</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  
+  <!-- 添加到帝国贸易商 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>TraitRemover</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  
+  
+
+
+  
+  
+  
+</Patch>
+

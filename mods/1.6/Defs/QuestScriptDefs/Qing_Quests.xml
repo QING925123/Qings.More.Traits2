@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <QuestScriptDef>
+    <defName>QING_Quest_GiftedPrisoner</defName>
+    <rootSelectionWeight>1.0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange allowViolentQuests="true">10~20</expireDaysRange>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->我们拦截到了一段加密通讯。[siteFaction_name] 的人正囚禁着一名被他们称为“[gifted_nameFull]”的个体。据信此人携带有一种极其罕见的“生物特性”，具有极高的科研或实战价值。&#xA;&#xA;目前的关押地点位于 [site_label]。如果你能成功击溃在那里的守卫并解救 [gifted_nameDef]，[gifted_pronoun] 会出于感激加入你的殖民地。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->解救天赋异禀者：[gifted_nameDef]</li>
+        <li>questName->罕见特性：[gifted_nameDef]</li>
+        <li>questName->[gifted_nameDef]的求救</li>
+      </rulesStrings>
+    </questNameRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+
+        <!-- 1. 寻找敌对派系 -->
+        <li Class="QuestNode_GetFaction">
+          <allowEnemy>true</allowEnemy>
+          <allowNeutral>false</allowNeutral>
+          <allowAlly>false</allowAlly>
+          <storeAs>enemyFaction</storeAs>
+        </li>
+
+        <!-- (已移除) 手动生成小人逻辑 -->
+
+        <!-- 3. 定义地点：哨所 + 监狱 -->
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>Outpost</tag></li>
+            <li><tag>PrisonerWillingToJoin</tag></li>
+          </sitePartsTags>
+        </li>
+
+        <!-- 4. 获取地点格子 -->
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <!-- 5. 整合参数 -->
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <li Class="QuestNode_GenerateSite">
+          <storeAs>site</storeAs>
+          <sitePartsParams>$sitePartsParams</sitePartsParams>
+          <faction>$siteFaction</faction>
+          <tile>$siteTile</tile>
+        </li>
+
+        <!-- 新增：增强已生成的囚犯 -->
+        <li Class="QING_Traits.QuestNode_EnhancePrisoner">
+          <site>$site</site>
+          <storeAs>gifted</storeAs>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <!-- 7. 绑定奖励与解救加入逻辑 -->
+        <li Class="QuestNode_AddPawnReward">
+          <pawn>$gifted</pawn>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <rewardDetailsHidden>true</rewardDetailsHidden>
+        </li>
+
+        <!-- 8. 成功反馈 -->
+        <li Class="QuestNode_Signal">
+          <inSignal>gifted.LeftMap</inSignal>
+          <node Class="QuestNode_End">
+            <outcome>Success</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <!-- 9. 超时失败 -->
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(15,30)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

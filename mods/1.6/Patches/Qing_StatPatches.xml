@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+青的更多特性【More Traits】 - 属性补丁文件
+
+此文件用于将自定义属性应用到游戏的现有武器和角色属性系统中。
+通过PatchOperationConditional操作，确保无论目标属性是否已有parts节点，
+都能正确添加我们的StatPart，从而实现角色特性对武器和角色性能的影响。
+
+补丁列表：
+1. 射程倍率补丁：应用到远程武器射程倍数属性
+2. 远程穿甲倍率补丁：应用到远程武器护甲穿透倍数属性
+3. 近战穿甲倍率补丁：应用到近战武器平均护甲穿透属性
+4. 武器伤害倍率补丁：应用到武器伤害属性
+-->
+<Patch>
+
+    <!-- 射程倍率补丁 -->
+    <!-- 此补丁将QING_WeaponRangeFactor属性应用到远程武器的射程计算中 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success> <!-- 始终执行此操作 -->
+        <xpath>/Defs/StatDef[defName = "RangedWeapon_RangeMultiplier"]/parts</xpath> <!-- 检查目标属性是否已有parts节点 -->
+        <nomatch Class="PatchOperationAdd"> <!-- 如果没有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_RangeMultiplier"]</xpath> <!-- 定位到目标属性 -->
+            <value>
+                <parts> <!-- 添加parts节点 -->
+                    <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 使用我们的StatPart -->
+                        <statDef>QING_WeaponRangeFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd"> <!-- 如果已有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_RangeMultiplier"]/parts</xpath> <!-- 定位到parts节点 -->
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 添加我们的StatPart -->
+                    <statDef>QING_WeaponRangeFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+    <!-- 远程穿甲倍率补丁 -->
+    <!-- 此补丁将QING_RangeWeaponArmorPenetrationFactor属性应用到远程武器的护甲穿透计算中 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success> <!-- 始终执行此操作 -->
+        <xpath>/Defs/StatDef[defName = "RangedWeapon_ArmorPenetrationMultiplier"]/parts</xpath> <!-- 检查目标属性是否已有parts节点 -->
+        <nomatch Class="PatchOperationAdd"> <!-- 如果没有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_ArmorPenetrationMultiplier"]</xpath> <!-- 定位到目标属性 -->
+            <value>
+                <parts> <!-- 添加parts节点 -->
+                    <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 使用我们的StatPart -->
+                        <statDef>QING_RangeWeaponArmorPenetrationFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd"> <!-- 如果已有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_ArmorPenetrationMultiplier"]/parts</xpath> <!-- 定位到parts节点 -->
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 添加我们的StatPart -->
+                    <statDef>QING_RangeWeaponArmorPenetrationFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+    <!-- 近战穿甲倍率补丁 -->
+    <!-- 此补丁将QING_MeleeWeaponArmorPenetrationFactor属性应用到近战武器的护甲穿透计算中 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success> <!-- 始终执行此操作 -->
+        <xpath>/Defs/StatDef[defName = "MeleeWeapon_AverageArmorPenetration"]/parts</xpath> <!-- 检查目标属性是否已有parts节点 -->
+        <nomatch Class="PatchOperationAdd"> <!-- 如果没有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "MeleeWeapon_AverageArmorPenetration"]</xpath> <!-- 定位到目标属性 -->
+            <value>
+                <parts> <!-- 添加parts节点 -->
+                    <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 使用我们的StatPart -->
+                        <statDef>QING_MeleeWeaponArmorPenetrationFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd"> <!-- 如果已有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "MeleeWeapon_AverageArmorPenetration"]/parts</xpath> <!-- 定位到parts节点 -->
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 添加我们的StatPart -->
+                    <statDef>QING_MeleeWeaponArmorPenetrationFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+    <!-- 远程武器伤害倍率补丁 -->
+    <!-- 此补丁将QING_RangedWeaponDamageFactor属性应用到远程武器的伤害计算中 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success> <!-- 始终执行此操作 -->
+        <xpath>/Defs/StatDef[defName = "RangedWeapon_DamageMultiplier"]/parts</xpath> <!-- 检查目标属性是否已有parts节点 -->
+        <nomatch Class="PatchOperationAdd"> <!-- 如果没有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_DamageMultiplier"]</xpath> <!-- 定位到目标属性 -->
+            <value>
+                <parts> <!-- 添加parts节点 -->
+                    <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 使用我们的StatPart -->
+                        <statDef>QING_RangedWeaponDamageFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd"> <!-- 如果已有parts节点 -->
+            <xpath>/Defs/StatDef[defName = "RangedWeapon_DamageMultiplier"]/parts</xpath> <!-- 定位到parts节点 -->
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 添加我们的StatPart -->
+                    <statDef>QING_RangedWeaponDamageFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+</Patch>

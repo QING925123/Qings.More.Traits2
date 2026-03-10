@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 酸蚀伤害类型 -->
+	<DamageDef>
+		<defName>QING_AcidDamage</defName>
+		<label>酸蚀</label>
+		<workerClass>DamageWorker_AddInjury</workerClass>
+		<defaultDamage>1</defaultDamage>
+		<defaultArmorPenetration>0.5</defaultArmorPenetration>
+		<deathMessage>{0}已被酸液腐蚀至死。</deathMessage>
+		<hediff>QING_AcidBurn</hediff>
+		<hediffSkin>QING_AcidBurn</hediffSkin>
+		<hediffSolid>QING_AcidBurn</hediffSolid>
+		<!-- 伤害类型：切割类，对生物和机械都有效 -->
+		<armorCategory>Sharp</armorCategory>
+		<!-- 伤害效果 -->
+		<externalViolence>true</externalViolence>
+		<hasForcefulImpact>false</hasForcefulImpact>
+		<makesBlood>true</makesBlood>
+		<canInterruptJobs>false</canInterruptJobs>
+		<!-- 伤害音效 -->
+		<impactSoundType>Slice</impactSoundType>
+		<!-- 伤害类型标签 -->
+		<combatLogRules>Damage_Flame</combatLogRules>
+		<canUseDeflectMetalEffect>true</canUseDeflectMetalEffect>
+		<minDamageToFragment>15</minDamageToFragment>
+	</DamageDef>
+
+	<!-- 酸蚀烧伤状态 -->
+	<HediffDef>
+		<defName>QING_AcidBurn</defName>
+		<label>酸蚀烧伤</label>
+		<description>由腐蚀性物质造成的化学烧伤，组织正在被持续破坏。</description>
+		<hediffClass>Hediff_Injury</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>true</tendable>
+		<displayWound>true</displayWound>
+		<comps>
+			<li Class="HediffCompProperties_TendDuration">
+				<labelTendedWell>包扎</labelTendedWell>
+				<labelTendedWellInner>已包扎</labelTendedWellInner>
+				<labelSolidTendedWell>已包扎</labelSolidTendedWell>
+			</li>
+			<li Class="HediffCompProperties_GetsPermanent">
+				<permanentLabel>酸蚀疤痕</permanentLabel>
+			</li>
+		</comps>
+		<injuryProps>
+			<painPerSeverity>0.01875</painPerSeverity>
+			<averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+			<canMerge>true</canMerge>
+		</injuryProps>
+		<stages>
+			<li>
+				<label>轻微酸蚀烧伤</label>
+				<minSeverity>0.0</minSeverity>
+				<painOffset>0.05</painOffset>
+			</li>
+			<li>
+				<label>中度酸蚀烧伤</label>
+				<minSeverity>0.3</minSeverity>
+				<painOffset>0.15</painOffset>
+			</li>
+			<li>
+				<label>严重酸蚀烧伤</label>
+				<minSeverity>0.6</minSeverity>
+				<painOffset>0.3</painOffset>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

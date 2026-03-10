@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--=============================================================== 特性/心情/组件 ==========================================================-->
+	
+	<!-- 血淬锻造 -->
+	<QING_Bloodforge_Progress>血淬锻造进度: {0}/{1}</QING_Bloodforge_Progress>
+	<QING_Bloodforge_NoWeapon>{0}没有装备主武器</QING_Bloodforge_NoWeapon>
+	<QING_Bloodforge_CannotImprove>{0}无法提升品质</QING_Bloodforge_CannotImprove>
+	<QING_Placeholder_PawnNameDef>未知角色</QING_Placeholder_PawnNameDef>
+	<QING_Bloodforge_MaxQuality>{0}已经达到最高品质({1})</QING_Bloodforge_MaxQuality>
+	<QING_Bloodforge_Success>{0}的{1}因血淬品质提升至{2}！</QING_Bloodforge_Success>
+	
+	<!-- 死境循环 -->
+	<QING.DeathCycle.TraitGained>{0}在死亡边缘突变出了新特性：{1}</QING.DeathCycle.TraitGained>
+	<QING.DeathCycle.TraitGainedWithDegree>{0}在死亡边缘突变出了新特性：{1} (等级 {2})</QING.DeathCycle.TraitGainedWithDegree>
+	<QING.DeathCycle.NoTraitsAvailable>{0}在死亡边缘突变失败，没有可获得的特性</QING.DeathCycle.NoTraitsAvailable>
+	
+	<!-- 赏金猎人 -->
+	<QING.BountyHunter.RewardMessage>赏金猎人 ——{0} 获得击杀奖励: 50枚银币</QING.BountyHunter.RewardMessage>
+	<QING.BountyHunter.ErrorLog>赏金猎人特性错误: {0}</QING.BountyHunter.ErrorLog>
+	
+	<!-- 阳光不适 -->
+	<QING.SunlightDiscomfort.OutdoorEffect>白天室外环境：意识{0}</QING.SunlightDiscomfort.OutdoorEffect>
+	<QING.SunlightDiscomfort.OtherEffect>其他环境：意识{0}</QING.SunlightDiscomfort.OtherEffect>
+	
+	<!-- 晶化护盾 -->
+	<QING_CrystalShield.EnergyConsumed>晶化值消耗: {0}</QING_CrystalShield.EnergyConsumed>
+	<QING_CrystalShield.ShieldBrokenHealed>晶化护盾破碎 - 治愈全部伤口</QING_CrystalShield.ShieldBrokenHealed>
+	<QING_CrystalShield.TipString>晶化护盾: {0}/{1}</QING_CrystalShield.TipString>
+	<QING_CrystalShield.RemainingTime>剩余时间: {0}小时</QING_CrystalShield.RemainingTime>
+	<QING_CrystalShield.HealOnZero>晶化值归零后治愈全部伤口</QING_CrystalShield.HealOnZero>
+	<QING_CrystalShield_Status>晶化值: {0}/{1}</QING_CrystalShield_Status>
+	
+	<!-- 技术融合 -->
+	<QING.TechnicalFusion.EMPImmunity>技术融合：已屏蔽电磁脉冲（EMP）</QING.TechnicalFusion.EMPImmunity>
+	<QING.TechnicalFusion.EMPImmuneTooltip>技术融合：已免疫电磁脉冲冲击（EMP）</QING.TechnicalFusion.EMPImmuneTooltip>
+	
+	<!-- 数字幽灵 -->
+	<QING_DigitalGhost_EfficiencyTooltipWithLimit>数字共鸣：效率+{0}%（来自{1}件仿生体植入，当前效率：{0}/40%）</QING_DigitalGhost_EfficiencyTooltipWithLimit>
+	<QING_DigitalGhost_FallbackTooltip>数字共鸣：效率+{0}%（来自{1}件仿生体植入，当前效率：{0}/40%）</QING_DigitalGhost_FallbackTooltip>
+	
+	<!-- 污骸血脉 -->
+	<QING.WuHaiXueMai.KillHealMessage>{0} 在击杀 {1} 后,通过污骸血脉激发了神经回馈，恢复了2%饱食度和休息值</QING.WuHaiXueMai.KillHealMessage>
+	<QING.WuHaiXueMai.DirectKillHeal>{0} 在击杀 {1} 后,通过污骸血脉激发了神经回馈，恢复了2%饱食度和休息值</QING.WuHaiXueMai.DirectKillHeal>
+	<QING.WuHaiXueMai.InspectString>污骸血脉：击杀敌人回复{0}的饱食度和休息值</QING.WuHaiXueMai.InspectString>
+	
+	<!-- 幽影猎手 -->
+	<QING_YYLS.ShadowStateActivated>{0} 与阴影融为一体，进入潜影状态</QING_YYLS.ShadowStateActivated>
+	<QING_YYLS.ShadowStateDeactivated>{0} 离开阴影，潜影状态消失</QING_YYLS.ShadowStateDeactivated>
+	<QING_YYLS.ShadowStateExplanation>潜影 (最暗环境): 远程冷却时间-30%</QING_YYLS.ShadowStateExplanation>
+	
+	<!-- 奴隶主 -->
+	<QING.SlaveMasterDominance.Display>等级 {0}/{1}</QING.SlaveMasterDominance.Display>
+	<QING.SlaveMasterDominance.Tip>当前等级：{0}\n- 奴隶主数量：{1}\n- 当前加成：+{2}%全局工作速度
+    </QING.SlaveMasterDominance.Tip>
+	
+	<!-- 典狱长 -->
+	<TortureInterrogation.Success>严刑拷打成功：{0}的死忠思想被瓦解，现在可以尝试招募。</TortureInterrogation.Success>
+	<TortureInterrogation.NotWontRecruit>该囚犯没有死忠状态，无需严刑拷打。</TortureInterrogation.NotWontRecruit>
+	<TortureInterrogation.MustBePrisoner>目标必须是囚犯</TortureInterrogation.MustBePrisoner>
+	<TortureInterrogation.NoWontRecruit>囚犯没有死忠状态</TortureInterrogation.NoWontRecruit>
+	<TortureInterrogation.ClearWontRecruit>清除死忠状态</TortureInterrogation.ClearWontRecruit>
+	
+	<!-- 极限超频 -->
+	<HediffExplodeOnEnd_LogMessage>{0}的极限超频状态结束，造成{1}点{2}伤害</HediffExplodeOnEnd_LogMessage>
+	<HediffExplodeOnEnd_DestroyedMessage>{0}因超频过载而被摧毁</HediffExplodeOnEnd_DestroyedMessage>
+	<HediffExplodeOnEnd_Tip>状态结束后将摧毁该机械体</HediffExplodeOnEnd_Tip>
+	<HediffExplodeOnEnd_TipWarning>距离摧毁剩余：{0}</HediffExplodeOnEnd_TipWarning>
+	<HediffExplodeOnEnd_Description>超频状态结束时会造成致命伤害</HediffExplodeOnEnd_Description>
+	<HediffExplodeOnEndWarning>警告：超频状态即将结束</HediffExplodeOnEndWarning>
+	
+	<!-- 泰坦之力 -->
+	<QING_TitanStrength_Description>当前负重{0}kg，提升至等级{1}/4</QING_TitanStrength_Description>
+	<QING_TitanStrength_Level>等级</QING_TitanStrength_Level>
+	<QING_TitanStrength_Mass>当前负重</QING_TitanStrength_Mass>
+	
+	<!-- 巧夺天工 -->
+	<QING_QDTG_LegendaryCrafted>"巧夺天工"者 {0}制造出了传奇品质的物品！</QING_QDTG_LegendaryCrafted>
+	
+	<!-- 鸿图华构 -->
+	<QING_HTHG_LegendaryConstructed>"鸿图华构"者 {0} 建造出了传奇品质的 {1}！</QING_HTHG_LegendaryConstructed>
+	
+	<!-- 清剿令 -->
+	<QING_ClearanceOrder_NextQuestIn>下次译解任务：{0}天后</QING_ClearanceOrder_NextQuestIn>
+	<QING_ClearanceOrder_QuestGenerated>{0}成功破译"清剿令"的密文触发了新任务</QING_ClearanceOrder_QuestGenerated>
+	
+	<!-- 通用生产组件 -->
+	<QING.Production.ProductionMessage>{0} 产出了 {1} x{2}</QING.Production.ProductionMessage>
+	<QING.Production.HonorRewardMessage>{0} 获得了 {1} 点帝国荣誉</QING.Production.HonorRewardMessage>
+	<QING.Production.Tooltip> {3} 天后生产 {0} x{1}（间隔：{2} 天）</QING.Production.Tooltip>
+	<QING.Production.TooltipHonor> {2} 天后获得 {0} 点帝国荣誉（间隔：{1} 天）</QING.Production.TooltipHonor>
+	<QING.Production.ErrorLog>通用生产组件错误: {0}</QING.Production.ErrorLog>
+	<QING.Production.TooltipRandomMode>随机生产模式</QING.Production.TooltipRandomMode>
+	<QING.Production.TooltipRemainingTime>剩余时间: {0} 天</QING.Production.TooltipRemainingTime>
+	<QING.Production.TooltipPossibleProducts>可能的产物:</QING.Production.TooltipPossibleProducts>
+	<QING.Production.TooltipWeight>权重: {0}</QING.Production.TooltipWeight>
+	<QING.Production.HonorPointsLabel>帝国荣誉</QING.Production.HonorPointsLabel>
+	
+	<!-- 粗手粗脚特性 -->
+	<QING.CSCJ.RepairFailReturnMaterial>{0}的粗手粗脚特性生效：修理失败返还了 {1} 个材料</QING.CSCJ.RepairFailReturnMaterial>
+	<QING.CSCJ.RepairFailReturnMaterialCount>返还材料数量: {0}</QING.CSCJ.RepairFailReturnMaterialCount>
+	
+	<!-- 护盾系统翻译 -->
+	<QING_Shield_Status>护盾状态</QING_Shield_Status>
+	<QING_Shield_Energy>护盾值: {0}/{1}</QING_Shield_Energy>
+	<QING_Shield_RechargeRate>恢复速率: {0}/秒</QING_Shield_RechargeRate>
+	<QING_Shield_Details>护盾详情</QING_Shield_Details>
+	<QING_Shield_Individual>护盾 {0}:</QING_Shield_Individual>
+	<QING_Shield_AbsorbFactor>伤害吸收因子: {0}</QING_Shield_AbsorbFactor>
+	<QING_Shield_RechargeCooldown>充能受击冷却: {0}秒</QING_Shield_RechargeCooldown>
+	<QING_Shield_BrokenCooldown>破损冷却: {0}秒</QING_Shield_BrokenCooldown>
+	<QING_Shield_ResourceConsumptionSpeed>消耗资源{0}: {1}/秒</QING_Shield_ResourceConsumptionSpeed>
+	<QING_Shield_Cooldown>护盾冷却中...</QING_Shield_Cooldown>
+	
+	<!-- 资源类型翻译 -->
+	<QING_ResourceType_Food>食物</QING_ResourceType_Food>
+	<QING_ResourceType_Rest>休息</QING_ResourceType_Rest>
+	<QING_ResourceType_Comfort>舒适度</QING_ResourceType_Comfort>
+	<QING_ResourceType_Outdoors>室外</QING_ResourceType_Outdoors>
+	<QING_ResourceType_Indoors>室内</QING_ResourceType_Indoors>
+	<QING_ResourceType_Joy>娱乐</QING_ResourceType_Joy>
+	<QING_ResourceType_Beauty>美观</QING_ResourceType_Beauty>
+	
+	<!-- 洞察 -->
+	<QING_T_DC_MetalhorrorDetected>{0}猜测{1}有金属怪形感染</QING_T_DC_MetalhorrorDetected>
+	
+	<!-- 灵体捕手 -->
+	<QING_LTBS_ImmuneMessage>灵体捕手{0}免疫了金属怪形的植入！</QING_LTBS_ImmuneMessage>
+	
+	<!-- 自动修复 -->
+	<QING_AutoRepair.Label>自动修复</QING_AutoRepair.Label>
+	<QING_AutoRepair.RepairWeapons>修复武器</QING_AutoRepair.RepairWeapons>
+	<QING_AutoRepair.RepairApparel>修复服装</QING_AutoRepair.RepairApparel>
+	<QING_AutoRepair.RepairPerDay>每日修复额度</QING_AutoRepair.RepairPerDay>
+	<QING_AutoRepair.RepairedToday>今日已修复</QING_AutoRepair.RepairedToday>
+	<QING_Yes>是</QING_Yes>
+	<QING_No>否</QING_No>
+	
+	<!-- 酸蚀伤害类型 -->
+	<QING_AcidDamage.label>酸蚀</QING_AcidDamage.label>
+	<QING_AcidDamage.deathMessage>{0}被酸蚀腐蚀致死。</QING_AcidDamage.deathMessage>
+	
+	<!-- 精神力恢复组件 -->
+	<QING_PsychicRegen_RegenInterval>恢复间隔: {0}秒</QING_PsychicRegen_RegenInterval>
+	<QING_PsychicRegen_RegenAmount>每次恢复: {0}%</QING_PsychicRegen_RegenAmount>
+	<QING_PsychicRegen_RegenCondition_BelowThreshold>恢复条件: 精神力低于 {0}%</QING_PsychicRegen_RegenCondition_BelowThreshold>
+	<QING_PsychicRegen_RegenCondition_Always>恢复条件: 始终恢复</QING_PsychicRegen_RegenCondition_Always>
+	
+	<!-- 简化医疗组件 -->
+	<QING_SimpleHealing.HealWoundsTip>伤口治疗：每 {0} 治疗一次，每次恢复约 {1}% 的伤口严重程度</QING_SimpleHealing.HealWoundsTip>
+	<QING_SimpleHealing.RegrowPartsTip>身体部位再生：每 {0} 尝试再生一个缺失的身体部位</QING_SimpleHealing.RegrowPartsTip>
+	
+	<!-- 复活后特性恢复 -->
+	<QING_Message_ResurrectRestored>{0} 复活了，{1} 的特性效果已重新激活。</QING_Message_ResurrectRestored>
+	
+	<!-- 赋予健康状态组件 -->
+	<QING_GiveHediff_Title>赋予健康状态</QING_GiveHediff_Title>
+	<QING_GiveHediff_Config>{0}: 每{1}给予一次，剩余{2}</QING_GiveHediff_Config>
+	<QING_GiveHediff_Duration>持续时间: {0}</QING_GiveHediff_Duration>
+	<QING_GiveHediff_Duration_Permanent>持续时间: 永久</QING_GiveHediff_Duration_Permanent>
+</LanguageData>

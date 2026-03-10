@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+赋予健康状态组件功能说明：
+
+功能特点：
+1. 周期性赋予健康状态：可配置多个健康状态的触发间隔
+2. 自定义持续时间：支持设置状态持续时间，-1为永久状态
+3. 智能时间显示：面板显示剩余时间，支持天、小时、秒单位
+4. 多状态配置：同一组件可配置多个不同的健康状态
+5. 状态管理：支持移除旧状态，避免状态叠加
+6. 消息提示：可配置状态赋予时的消息提示
+7. 身体部位指定：可指定状态应用的目标身体部位
+8. 严重度控制：可自定义状态的严重度
+
+配置参数说明：
+- hediffDef：目标健康状态的DefName
+- intervalTicks：触发间隔（Tick），60Tick=1秒，60000Tick=1天
+- durationTicks：持续时间（Tick），-1=永久，0=使用默认持续时间
+- severity：状态严重度，默认为1.0
+- removeOldHediff：是否移除旧状态，true/false
+- showMessage：是否显示消息，true/false
+- messageKey：消息翻译key（可选）
+- targetBodyPart：目标身体部位DefName（可选）
+
+
+时间单位换算：
+- 1秒 = 60 Tick
+- 1分钟 = 3600 Tick
+- 1小时 = 3600 Tick
+- 1天 = 60000 Tick
+- 1周 = 420000 Tick
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_ExamplePeriodicHediff</defName>
+		<label>周期性状态示例</label>
+		<description>这是一个示例健康状态，展示了如何使用赋予健康状态组件来周期性地给予其他健康状态。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+				<hediffGiveConfigs>
+					<li>
+						<hediffDef>QING_RegenBuff</hediffDef>
+						<intervalTicks>420000</intervalTicks>
+						<durationTicks>300</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<showMessage>false</showMessage>
+					</li>
+					<li>
+						<hediffDef>QING_StrengthBuff</hediffDef>
+						<intervalTicks>1800</intervalTicks>
+						<durationTicks>-1</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<showMessage>false</showMessage>
+					</li>
+					<li>
+						<hediffDef>QING_ShieldBuff</hediffDef>
+						<intervalTicks>3600</intervalTicks>
+						<durationTicks>900</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<showMessage>false</showMessage>
+					</li>
+				</hediffGiveConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_RegenBuff</defName>
+		<label>恢复增益</label>
+		<description>暂时提升恢复能力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 1.0, 0.4)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MedicalTendQuality>0.2</MedicalTendQuality>
+					<MedicalTendSpeed>0.2</MedicalTendSpeed>
+					<InjuryHealingFactor>0.2</InjuryHealingFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_StrengthBuff</defName>
+		<label>力量增益</label>
+		<description>暂时提升战斗能力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>600</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MeleeDamageFactor>0.15</MeleeDamageFactor>
+					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+					<AimingDelayFactor>-0.1</AimingDelayFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ShieldBuff</defName>
+		<label>护盾增益</label>
+		<description>暂时获得护盾保护</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.3, 0.6, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>900</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+					<ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+		<HediffDef>
+		<defName>QING_Hediff_Renewal</defName>
+		<label>焕新</label>
+		<description>一种纯净的超凡微械赋予的无与伦比的生命力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+				<hediffGiveConfigs>
+			
+					<li>
+						<hediffDef>DeathRefusal</hediffDef>
+						<intervalTicks>900000</intervalTicks>
+						<durationTicks>-1</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<showMessage>false</showMessage>
+					</li>
+				
+				</hediffGiveConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</Defs>

@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+
+<!-- 传说特性 1.5 -->
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="PerfectMemory"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>1</marketValueFactorOffset>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="BodyMastery"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>1</marketValueFactorOffset>
+        </value>
+    </Operation>
+	
+	
+
+
+<!-- 史诗特性 1 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Joyous"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Tough"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Bloodlust"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="FastLearner"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="GreatMemory"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Psychopath"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="TorturedArtist"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Transhumanist"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Neurotic"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="-2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	
+	<Operation Class="PatchOperationAdd">
+        <xpath>
+            /Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[degree="-1"]
+        </xpath>
+        <value>
+            <marketValueFactorOffset>0.6</marketValueFactorOffset>
+        </value>
+    </Operation>
+	
+	
+<!-- 稀有特性 0.5 -->
+ <Operation Class="PatchOperationAdd">
+        <xpath>
+            /Defs/TraitDef[defName="ShootingAccuracy"]/degreeDatas/li[degree="1"]
+        </xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Occultist"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Ascetic"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Brawler"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Cannibal"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Masochist"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="NightOwl"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Nimble"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="QuickSleeper"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="TooSmart"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Undergrounder"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+        <xpath>/Defs/TraitDef[defName="DrugDesire"]/degreeDatas/li[degree="1"]/marketValueFactorOffset</xpath>
+      <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Immunity"]/degreeDatas/li[degree="1"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="1"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Neurotic"]/degreeDatas/li[degree="1"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="PsychicSensitivity"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="SpeedOffset"]/degreeDatas/li[degree="2"]</xpath>
+        <value>
+            <marketValueFactorOffset>0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	
+	
+	
+<!-- 普通特性 -->
+
+<!-- 劣等特性 -0.4 -->
+    <Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Delicate"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+        <xpath>/Defs/TraitDef[defName="AnnoyingVoice"]/degreeDatas/li/marketValueFactorOffset</xpath>
+         <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+        <xpath>/Defs/TraitDef[defName="CreepyBreathing"]/degreeDatas/li/marketValueFactorOffset</xpath>
+     <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="DislikesMen"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="DislikesWomen"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Gourmand"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Jealous"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Nudist"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+        <xpath>/Defs/TraitDef[defName="Pyromaniac"]/degreeDatas/li/marketValueFactorOffset</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="SlowLearner"]/degreeDatas/li</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+        <xpath>/Defs/TraitDef[defName="Wimp"]/degreeDatas/li/marketValueFactorOffset</xpath>
+      <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Beauty"]/degreeDatas/li[degree="-2"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationReplace">
+    <xpath>/Defs/TraitDef[defName="DrugDesire"]/degreeDatas/li[degree="2"]/marketValueFactorOffset</xpath>
+    <value>
+        <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+    </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Immunity"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="NaturalMood"]/degreeDatas/li[degree="-2"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Nerves"]/degreeDatas/li[degree="-2"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="SpeedOffset"]/degreeDatas/li[degree="-1"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+    </Operation>
+	<Operation Class="PatchOperationAdd">
+        <xpath>/Defs/TraitDef[defName="Industriousness"]/degreeDatas/li[degree="-2"]</xpath>
+        <value>
+            <marketValueFactorOffset>-0.3</marketValueFactorOffset>
+        </value>
+   </Operation>
+
+
+
+
+
+
+
+</Patch>

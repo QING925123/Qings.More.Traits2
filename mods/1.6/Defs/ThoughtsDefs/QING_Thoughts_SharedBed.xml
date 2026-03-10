@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================================================== 心情特性 - Thought_SharedBed 类型 ==================================================== -->
+
+	<!-- ===================== 群居本能 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_QJBN_SharedBed</defName>
+		<!-- 分享床铺 -->
+		<thoughtClass>Thought_SharedBed</thoughtClass>
+		<workerClass>ThoughtWorker_SharedBed</workerClass>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<requiredTraits>
+			<li>QING_QJBN</li>
+			<!-- 群居本能 -->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>亲密的感觉</label>
+				<description>能和他人分享床铺太美妙了</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

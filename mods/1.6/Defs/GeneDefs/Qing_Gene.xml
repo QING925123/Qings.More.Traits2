@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <GeneDef>
+    <defName>QING_Ageless</defName>
+    <label>不朽</label> 
+    <labelShortAdj>不朽者</labelShortAdj> <!-- 简短标签 -->
+    <description>此基因携带者经过黑暗超凡基因改造，细胞衰老进程被重置，代谢错误被持续清除。他们的生物学衰老会被几乎无限期的延长，巅峰生理状态将持续保持。</description>
+   
+    <iconPath>UI/Icons/Genes/QING_Ageless</iconPath>
+    <displayCategory>Archite</displayCategory> <!-- 显示分类：超凡基因 -->
+    
+
+    <forcedTraits> <!-- 强制特性 -->
+      <li>
+        <def>QING_BX</def> <!-- 不朽 -->
+      </li>
+    </forcedTraits>
+    <biostatCpx>5</biostatCpx> <!-- 复杂度消耗 -->
+    <biostatArc>1</biostatArc> <!-- 超凡点数消耗 -->
+	    <symbolPack>
+      <prefixSymbols> <!-- 前缀符号 -->
+        <li>
+          <symbol>不朽</symbol> <!-- 友善 -->
+          <weight>3</weight> <!-- 权重：3（三倍概率） -->
+        </li>
+        <li><symbol>永恒</symbol></li> 
+        <li><symbol>永生</symbol></li> 
+        <li><symbol>不灭</symbol></li> 
+       
+      </prefixSymbols>
+    </symbolPack>
+	    <makeImmuneTo> <!-- 免疫疾病列表 --> 
+      <li>OrganDecay</li> <!-- 器官腐烂 -->
+    </makeImmuneTo>
+
+</GeneDef>
+
+</Defs>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================================================== 心情特性 - Thought_SituationalSocial 类型 ==================================================== -->
+
+	<!-- ===================== 虔信 ===================== -->
+	<!-- 对机械师的社交惩罚 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_QX_VsMechanitor</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_QING_QX_VsMechanitor</workerClass>
+		<requiredTraits>
+			<li>QING_QX</li>
+		</requiredTraits>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>什么？机械师</label>
+				<description>我居然看见一个亵渎神灵的"机械师"。</description>
+				<baseOpinionOffset>-15</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

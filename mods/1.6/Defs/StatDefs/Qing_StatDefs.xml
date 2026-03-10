@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+青的更多特性【More Traits】 - 自定义属性定义文件
+
+此文件定义了新增的角色属性，用于增强环世界的战斗、生存和工作系统：
+1. <QING_WeaponRangeFactor>1</QING_WeaponRangeFactor> 射程倍率
+2. <QING_RangeWeaponArmorPenetrationFactor>1</QING_RangeWeaponArmorPenetrationFactor> 远程穿甲倍率
+3. <QING_MeleeWeaponArmorPenetrationFactor>1</QING_MeleeWeaponArmorPenetrationFactor> 近战穿甲倍率
+4. <QING_RangedWeaponDamageFactor>1</QING_RangedWeaponDamageFactor> 远程武器伤害倍率
+5. <QING_RangeCriticalChance>1</QING_RangeCriticalChance> 远程武器暴击几率
+6. <QING_MeleeStunChance>1</QING_MeleeStunChance> 近战攻击击晕几率
+7. <QING_RangeDodgeChance>1</QING_RangeDodgeChance> 子弹闪避几率
+
+这些属性通过StatPart系统应用到角色和武器上，允许角色特性直接影响战斗、生存和工作性能。
+-->
+<Defs>
+
+    <!-- 射程倍率 -->
+    <!-- 此属性影响远程武器的最大有效射程，值大于1时增加射程，小于1时减少射程 -->
+    <StatDef>
+        <defName>QING_WeaponRangeFactor</defName>      
+        <label>射程倍率</label>                      
+        <description>远程武器射程提升倍率.</description>  
+        <category>PawnCombat</category>               <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>1</defaultBaseValue>        <!-- 默认基础值（无影响） -->
+        <minValue>0.01</minValue>                     <!-- 最小值（防止射程过小） -->
+        <hideAtValue>1</hideAtValue>                  <!-- 值为1时隐藏（无变化） -->
+        <displayPriorityInCategory>3331</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>    <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>     <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>          <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>     <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>        <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable> <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 远程穿甲倍率 -->
+    <!-- 此属性影响远程武器的护甲穿透能力，值大于1时增加穿甲，小于1时减少穿甲 -->
+    <StatDef>
+        <defName>QING_RangeWeaponArmorPenetrationFactor</defName>
+        <label>远程穿甲倍率</label>                           
+        <description>远程武器护甲穿透提升倍率.</description>        
+        <category>PawnCombat</category>                       <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>1</defaultBaseValue>                <!-- 默认基础值（无影响） -->
+        <minValue>0.01</minValue>                             <!-- 最小值（防止穿甲过低） -->
+        <hideAtValue>1</hideAtValue>                          <!-- 值为1时隐藏（无变化） -->
+        <displayPriorityInCategory>3332</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>            <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>             <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>                  <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>             <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>                <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>     <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 近战穿甲倍率 -->
+    <!-- 此属性影响近战武器的护甲穿透能力，值大于1时增加穿甲，小于1时减少穿甲 -->
+    <StatDef>
+        <defName>QING_MeleeWeaponArmorPenetrationFactor</defName> 
+        <label>近战穿甲倍率</label>                             
+        <description>近战武器护甲穿透提升倍率.</description>        
+        <category>PawnCombat</category>                        <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>1</defaultBaseValue>                 <!-- 默认基础值（无影响） -->
+        <minValue>0.01</minValue>                              <!-- 最小值（防止穿甲过低） -->
+        <hideAtValue>1</hideAtValue>                           <!-- 值为1时隐藏（无变化） -->
+        <displayPriorityInCategory>3330</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>             <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>              <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>                   <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>              <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>                 <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>      <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 远程武器伤害倍率 -->
+    <!-- 此属性影响远程武器的伤害，值大于1时增加伤害，小于1时减少伤害 -->
+    <StatDef>
+        <defName>QING_RangedWeaponDamageFactor</defName>      
+        <label>远程武器伤害倍率</label>                     
+        <description>远程武器伤害提升倍率.</description>  
+        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>1</defaultBaseValue>           <!-- 默认基础值（无影响） -->
+        <minValue>0.01</minValue>                        <!-- 最小值（防止伤害过低） -->
+        <hideAtValue>1</hideAtValue>                     <!-- 值为1时隐藏（无变化） -->
+        <displayPriorityInCategory>3325</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 远程武器暴击几率 -->
+    <!-- 此属性影响远程武器的暴击几率，值越大暴击几率越高，暴击造成1.5倍伤害 -->
+    <StatDef>
+        <defName>QING_RangeCriticalChance</defName>       
+        <label>远程武器暴击几率</label>                    
+        <description>远程武器暴击几率提升. 暴击造成1.5倍伤害（大概率摧毁肢体）.</description> 
+        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
+        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
+        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
+        <displayPriorityInCategory>3335</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 近战攻击击晕几率 -->
+    <!-- 此属性影响近战攻击的击晕几率，值越大击晕几率越高 -->
+    <StatDef>
+        <defName>QING_MeleeStunChance</defName>           
+        <label>近战攻击击晕几率</label>                  
+        <description>近战攻击击晕目标的几率提升.</description> 
+        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
+        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
+        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
+        <displayPriorityInCategory>3336</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+    <!-- 子弹闪避几率 -->
+    <!-- 此属性影响使用近战武器格挡投射物的几率，值越大闪避几率越高 -->
+    <StatDef>
+        <defName>QING_RangeDodgeChance</defName>         
+        <label>子弹闪避几率</label>                      
+        <description>角色对投射物的闪避几率提升.</description> 
+        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
+        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
+        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
+        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
+        <displayPriorityInCategory>3337</displayPriorityInCategory> <!-- 显示优先级 -->
+        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
+        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
+        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
+        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
+        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
+        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+    </StatDef>
+
+</Defs>

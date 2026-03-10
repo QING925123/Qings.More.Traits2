@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>QING_Traits_CE</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>..\mods\Character_Editor_Patches\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 游戏原版 DLL -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\参考文档\gamedll\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>..\参考文档\gamedll\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    
+    <!-- Character Editor DLL -->
+    <Reference Include="CharacterEditor">
+      <HintPath>..\参考文档\gamedll\CharacterEditor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+
+    <!-- 主 Mod DLL -->
+    <Reference Include="QING_Traits">
+      <HintPath>..\source\bin\Release\QING_Traits.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
