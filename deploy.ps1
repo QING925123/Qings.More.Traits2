@@ -13,9 +13,6 @@ Write-Host "======= 开始构建项目 =======" -ForegroundColor Cyan
 Write-Host "编译主项目..." -ForegroundColor Gray
 dotnet build "$devPath\source\QING_Traits.csproj" -c Release
 
-Write-Host "编译 Character Editor 兼容补丁..." -ForegroundColor Gray
-dotnet build "$devPath\source_CharacterEditor_compatibility\QING_Traits_CE.csproj" -c Release
-
 if ($LASTEXITCODE -ne 0) {
     Write-Host "编译失败，请检查代码错误！" -ForegroundColor Red
     exit
@@ -33,7 +30,7 @@ Copy-Item -Path $dllSource -Destination "$dllDest\QING_Traits.dll" -Force
 Write-Host "  已同步 DLL 到 $dllDest" -ForegroundColor Gray
 
 # 2. 定义需要从 mods 目录同步的项目列表
-$items = @("1.4", "1.5", "1.6", "About", "Textures", "Character_Editor_Patches")
+$items = @("1.4", "1.5", "1.6", "About", "Textures")
 
 # 3. 循环同步 mods 目录下的内容
 foreach ($item in $items) {

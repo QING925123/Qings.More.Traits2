@@ -616,6 +616,14 @@ namespace QING_Traits
             CleanupAffectedPawns();
         }
 
+        /// <summary>
+        /// 清理所有相关的健康状态
+        /// </summary>
+        public void Cleanup()
+        {
+            CleanupAffectedPawns();
+        }
+
         #endregion
 
         #region 辅助方法

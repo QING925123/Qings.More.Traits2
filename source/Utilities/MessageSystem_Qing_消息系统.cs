@@ -44,7 +44,7 @@ namespace QING_Traits
                 return false;
 
             // 显示消息
-            Messages.Message(messageText.Translate(pawn.Named("PAWN")), pawn, MessageTypeDefOf.NeutralEvent);
+            Messages.Message(messageText.Translate(pawn.Named("PAWN"), pawn.Named("pawn")), pawn, MessageTypeDefOf.NeutralEvent);
 
             // 标记为已显示
             shownMessagePawns.Add(uniqueKey);

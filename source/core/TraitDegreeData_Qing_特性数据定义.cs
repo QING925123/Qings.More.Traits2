@@ -674,7 +674,9 @@ public class TraitRuntimeInstance(Pawn pawn, TraitDegreeData_Qing data)
         }
 
         // 2. 关键修复：清理小人自身的状态
-        if (app.affectSelf)
+        // 默认总是清理自身状态，除非明确指定 affectSelf 为 false
+        // 这是因为旧框架的配置通常不包含 affectSelf 字段，默认为 false
+        if (app.affectSelf || app.effectRadius <= 0f)
         {
             RemoveHediffFromPawn(p, app.hediffDef);
         }

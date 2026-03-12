@@ -577,6 +577,18 @@ namespace QING_Traits
         {
             Scribe_Values.Look<int>(ref this.tickCounter, "tickCounter", 0, false);
             Scribe_Values.Look<float>(ref this.severityPerSecond, "severityPerSecond", 0f, false);
+            
+            // 保存前检查引用的有效性
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // 只保存仍然有效的 Pawn 引用
+                if (this.damageInstigator == null || this.damageInstigator.Destroyed || this.damageInstigator.Dead || this.damageInstigator.Map == null)
+                {
+                    // 如果引用无效，不保存
+                    this.damageInstigator = null;
+                }
+            }
+            
             Scribe_References.Look<Pawn>(ref this.damageInstigator, "damageInstigator", false);
             Scribe_Values.Look<int>(ref this.lastDamageTick, "lastDamageTick", 0, false);
             Scribe_Values.Look<bool>(ref this.isExecutingKill, "isExecutingKill", false, false);

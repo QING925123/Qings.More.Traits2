@@ -1,4 +1,6 @@
 using RimWorld;
+using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace QING_Traits
@@ -43,11 +45,50 @@ namespace QING_Traits
             if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
                 return;
 
+            // 关键修复：直接根据配置移除健康状态，不依赖于运行时实例
+            ForceRemoveHediffsByConfig(pawn, ext.hediffApplications);
+
             // 从新框架管理器中注销
             GameComponent_HediffExtension.UnregisterPawn(pawn, trait.def);
 
             if (Qing_Mod.Settings.ShowDebugLog)
                 Log.Message($"[HediffExtension] 注销特性健康状态: {pawn.LabelShort} - {trait.def.defName}");
+        }
+
+        /// <summary>
+        /// 强制移除指定配置的健康状态
+        /// 不依赖于运行时实例或 HediffComp_TraitSource
+        /// </summary>
+        private static void ForceRemoveHediffsByConfig(Pawn pawn, List<HediffApplicationConfig> configs)
+        {
+            if (pawn?.health?.hediffSet == null || configs == null) return;
+
+            // 收集所有需要移除的健康状态定义
+            var hediffDefsToRemove = configs
+                .Where(c => c?.hediffDef != null)
+                .Select(c => c.hediffDef)
+                .ToHashSet();
+
+            // 收集所有需要移除的健康状态
+            var hediffsToRemove = new List<Hediff>();
+            foreach (var hediff in pawn.health.hediffSet.hediffs)
+            {
+                if (hediffDefsToRemove.Contains(hediff.def))
+                {
+                    hediffsToRemove.Add(hediff);
+                }
+            }
+
+            // 移除所有匹配的健康状态
+            foreach (var hediff in hediffsToRemove)
+            {
+                pawn.health.RemoveHediff(hediff);
+            }
+
+            if (Qing_Mod.Settings.ShowDebugLog && hediffsToRemove.Count > 0)
+            {
+                Log.Message($"[HediffExtension] 强制移除了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个健康状态");
+            }
         }
 
         /// <summary>

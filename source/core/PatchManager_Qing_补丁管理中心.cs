@@ -28,6 +28,34 @@ public static class Qing_PatchManager
 
         // 手动注册匠师同盟制作品质提升补丁
         CraftsmanAlliance_CraftingQualityPatch.RegisterPatch(harmony);
+
+        // 注册价格设置应用补丁 - 在 ModSettings 读取完成后应用
+        harmony.Patch(
+            AccessTools.Method(typeof(ModSettings), nameof(ModSettings.ExposeData)),
+            postfix: new HarmonyMethod(typeof(ModSettings_ExposeData_Patch), nameof(ModSettings_ExposeData_Patch.Postfix))
+        );
+    }
+
+    /// <summary>
+    /// 补丁：在 ModSettings 读取完成后应用价格设置
+    /// </summary>
+    public static class ModSettings_ExposeData_Patch
+    {
+        public static void Postfix(ModSettings __instance)
+        {
+            // 确保是 Qing_ModSettings 类型
+            if (__instance is not Qing_ModSettings qingSettings) return;
+
+            // 在读取数据后应用价格设置
+            // Scribe.mode 可能为 PostLoadInit 或 LoadingVars
+            if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                qingSettings.ApplyPriceSettings();
+
+                if (qingSettings.ShowDebugLog)
+                    Log.Message("[QING_Traits] ModSettings 读取完成，已应用价格偏移设置");
+            }
+        }
     }
 
     /// <summary>

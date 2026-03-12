@@ -259,20 +259,32 @@ namespace QING_Traits
         {
             public static void Postfix(Pawn_InteractionsTracker __instance, bool __result)
             {
-                // 快速检查：如果没有热络特性，直接返回
-                if (!HasReLuoTraitInColony() || reluoTraitDef == null || pawnField == null)
+                try
                 {
-                    return;
-                }
-
-                if (__result && __instance != null)
-                {
-                    // 获取pawn对象
-                    if (pawnField.GetValue(__instance) is Pawn pawn && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(reluoTraitDef))
+                    // 快速检查：如果没有热络特性，直接返回
+                    if (!HasReLuoTraitInColony() || reluoTraitDef == null || pawnField == null)
                     {
-                        Thought_Memory thought = (Thought_Memory)ThoughtMaker.MakeThought(QING_TraitsDefOf.QING_T_WarmColony);
-                        pawn.needs.mood.thoughts.memories.TryGainMemory(thought);
+                        return;
                     }
+
+                    if (__result && __instance != null)
+                    {
+                        // 获取pawn对象
+                        if (pawnField.GetValue(__instance) is Pawn pawn && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(reluoTraitDef))
+                        {
+                            // 检查 pawn.needs 和 pawn.needs.mood 是否存在
+                            if (pawn.needs?.mood?.thoughts?.memories != null)
+                            {
+                                Thought_Memory thought = (Thought_Memory)ThoughtMaker.MakeThought(QING_TraitsDefOf.QING_T_WarmColony);
+                                pawn.needs.mood.thoughts.memories.TryGainMemory(thought);
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 捕获并记录异常，防止错误传播
+                    Log.Error($"[QING_Traits] 热络特性补丁发生错误: {ex.Message}\n{ex.StackTrace}");
                 }
             }
         }

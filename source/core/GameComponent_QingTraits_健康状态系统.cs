@@ -327,4 +327,30 @@ public class GameComponent_QingTraits : GameComponent
         }
         if (!RuntimeInstances.Any(ri => ri.p == pawn)) pawns.Remove(pawn);
     }
+
+    /// <summary>
+    /// 强制移除某个 Pawn 的所有运行时实例和健康状态（用于角色编辑器）
+    /// </summary>
+    public void ForceRemoveAllData(Pawn pawn)
+    {
+        if (pawn == null) return;
+
+        // 移除所有运行时实例
+        var instances = RuntimeInstances.Where(ri => ri.p == pawn).ToList();
+        foreach (var inst in instances)
+        {
+            // 强制执行清理（无论是否死亡）
+            if (inst.data?.hediffApplications != null)
+            {
+                foreach (var app in inst.data.hediffApplications)
+                {
+                    inst.RemoveAllHediffsForApplication(app);
+                }
+            }
+            RuntimeInstances.Remove(inst);
+        }
+
+        // 从pawns列表中移除
+        pawns.Remove(pawn);
+    }
 }

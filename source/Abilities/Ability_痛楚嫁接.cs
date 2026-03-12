@@ -231,6 +231,18 @@ namespace QING_Traits
         public override void ExposeData()
         {
             base.ExposeData();
+            
+            // 保存前检查引用的有效性
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // 只保存仍然有效的 Pawn 引用
+                if (this.targetPawn == null || this.targetPawn.Destroyed || this.targetPawn.Dead || this.targetPawn.Map == null)
+                {
+                    // 如果引用无效，不保存
+                    this.targetPawn = null;
+                }
+            }
+            
             Scribe_References.Look(ref this.targetPawn, "targetPawn");
             Scribe_Values.Look(ref this.painMultiplier, "painMultiplier", 2.5f);
             Scribe_Values.Look(ref this.minSeverityMultiplier, "minSeverityMultiplier", 1.5f);

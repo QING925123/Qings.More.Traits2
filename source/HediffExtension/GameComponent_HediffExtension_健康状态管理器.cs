@@ -47,12 +47,30 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 新游戏开始时初始化
+        /// </summary>
+        public override void StartedNewGame()
+        {
+            Instance = this;
+            base.StartedNewGame();
+
+            // 应用价格偏移设置
+            Qing_Mod.Settings?.ApplyPriceSettings();
+
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message("[HediffExtension] 新游戏开始，已应用价格偏移设置");
+        }
+
+        /// <summary>
         /// 游戏加载时初始化
         /// </summary>
         public override void LoadedGame()
         {
             Instance = this;
             base.LoadedGame();
+
+            // 应用价格偏移设置
+            Qing_Mod.Settings?.ApplyPriceSettings();
 
             // 重新扫描所有角色
             RescanAllPawns();

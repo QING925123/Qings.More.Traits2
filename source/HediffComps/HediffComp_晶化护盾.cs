@@ -138,6 +138,18 @@ namespace QING_Traits
             base.CompExposeData();
             Scribe_Values.Look(ref crystalEnergy, "crystalEnergy", 100f);
             Scribe_Values.Look(ref crystalEnergyMax, "crystalEnergyMax", 100f);
+            
+            // 保存前检查引用的有效性
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // 只保存仍然有效的 Pawn 引用
+                if (caster == null || caster.Destroyed || caster.Dead || caster.Map == null)
+                {
+                    // 如果引用无效，不保存
+                    caster = null;
+                }
+            }
+            
             Scribe_References.Look(ref caster, "caster");
         }
 

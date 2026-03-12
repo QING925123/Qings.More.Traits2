@@ -23,6 +23,18 @@ namespace QING_Traits
         public override void CompExposeData()
         {
             base.CompExposeData();
+            
+            // 保存前检查引用的有效性
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                // 只保存仍然有效的 Pawn 引用
+                if (sourcePawn == null || sourcePawn.Destroyed || sourcePawn.Dead || sourcePawn.Map == null)
+                {
+                    // 如果引用无效，不保存
+                    sourcePawn = null;
+                }
+            }
+            
             Scribe_References.Look(ref sourcePawn, "sourcePawn");
             Scribe_Defs.Look(ref sourceTraitDef, "sourceTraitDef");
         }

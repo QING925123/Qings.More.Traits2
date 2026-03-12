@@ -402,6 +402,19 @@ namespace QING_Traits
         public Qing_Mod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<Qing_ModSettings>();
+
+            // 在 Mod 初始化完成后应用设置
+            // 使用延迟执行确保 DefDatabase 已加载
+            LongEventHandler.ExecuteWhenFinished(() =>
+            {
+                // 应用特性稀有度设置
+                Settings.ApplySettings();
+                // 应用价格偏移设置
+                Settings.ApplyPriceSettings();
+
+                if (Settings.ShowDebugLog)
+                    Log.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");
+            });
         }
 
         public override string SettingsCategory() => "QING_Settings_Category".Translate();

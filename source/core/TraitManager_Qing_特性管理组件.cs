@@ -16,26 +16,6 @@ public static class Qing_TraitManager
     public static GameComponent_QingTraits Manager => Current.Game.GetComponent<GameComponent_QingTraits>();
 
     /// <summary>
-    /// 安全地检查一个特性是否是本模组定义的 Qing 特性
-    /// 先验证 degree 是否存在于该特性的 degreeDatas 中，避免访问 CurrentData 时报错
-    /// </summary>
-    /// <param name="trait">要检查的特性</param>
-    /// <returns>是否是本模组定义的 Qing 特性</returns>
-    private static bool IsQingTrait(Trait trait)
-    {
-        if (trait?.def?.degreeDatas == null) return false;
-
-        // 检查当前 degree 是否在有效的 degreeDatas 中
-        // 这是必要的，因为某些原版特性（如 Industriousness）没有 degree 0
-        // 如果直接访问 CurrentData 会触发 "found no data at degree X" 的警告
-        bool hasValidDegreeData = trait.def.degreeDatas.Any(dd => dd.degree == trait.Degree);
-        if (!hasValidDegreeData) return false;
-
-        // 现在安全地访问 CurrentData，检查是否是本模组的 TraitDegreeData_Qing 类型
-        return trait.CurrentData is TraitDegreeData_Qing;
-    }
-
-    /// <summary>
     /// 当特性被添加时的处理逻辑
     /// </summary>
     public static void OnTraitAdded(Pawn pawn, Trait trait)
@@ -52,8 +32,8 @@ public static class Qing_TraitManager
         Qing_MessagePatcher.OnTraitAdded(pawn, trait);
 
         // 4. 如果是本模组定义的 Qing 特性，则创建运行时实例（旧框架）
-        // 使用 IsQingTrait 方法安全地检查，避免访问无效 degree 的 CurrentData
-        if (!pawn.Dead && !pawn.Destroyed && IsQingTrait(trait))
+        // 直接检查类型，简化逻辑
+        if (!pawn.Dead && !pawn.Destroyed && trait?.CurrentData is TraitDegreeData_Qing)
         {
             Manager?.UpdateQingData(pawn);
 
@@ -74,10 +54,14 @@ public static class Qing_TraitManager
 
     /// <summary>
     /// 当特性被移除时的处理逻辑
+    /// 强制移除所有相关的健康状态
     /// </summary>
     public static void OnTraitRemoved(Pawn pawn, Trait trait)
     {
         if (pawn == null) return;
+
+        if (Qing_Mod.Settings.ShowDebugLog)
+            Log.Message($"[特性管理] 开始移除特性: {pawn.LabelShort} - {trait?.def?.defName ?? "null"}");
 
         // 1. 处理技能解绑
         TraitAbilityUtility.OnTraitRemoved(pawn, trait);
@@ -86,10 +70,88 @@ public static class Qing_TraitManager
         TraitHediffUtility.OnTraitRemoved(pawn, trait);
 
         // 3. 如果是 Qing 特性，则从管理器中注销（旧框架）
-        // 使用 IsQingTrait 方法安全地检查
-        if (IsQingTrait(trait) && trait.CurrentData is TraitDegreeData_Qing currentData)
+        // 直接检查类型，简化逻辑
+        if (trait?.CurrentData is TraitDegreeData_Qing currentData)
         {
-            Manager?.RemoveQingData(pawn, currentData);
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[特性管理] 检测到旧框架特性: {trait.def.defName}, CurrentData类型: {currentData.GetType().Name}");
+
+            if (currentData.hediffApplications != null)
+            {
+                if (Qing_Mod.Settings.ShowDebugLog)
+                    Log.Message($"[特性管理] 找到 {currentData.hediffApplications.Count} 个健康状态配置");
+
+                // 关键修复：无论是否找到运行时实例，都使用强制移除
+                // 因为存档加载后，运行时实例中的引用可能已失效
+                ForceRemoveHediffsByDef(pawn, currentData.hediffApplications);
+
+                // 同时尝试从管理器中移除实例（如果存在）
+                var manager = Manager;
+                var inst = manager?.RuntimeInstances.FirstOrDefault(ri => ri.p == pawn && ri.data == currentData);
+                if (inst != null)
+                {
+                    if (Qing_Mod.Settings.ShowDebugLog)
+                        Log.Message($"[特性管理] 找到运行时实例并移除");
+                    manager.RuntimeInstances.Remove(inst);
+                }
+            }
+            else
+            {
+                if (Qing_Mod.Settings.ShowDebugLog)
+                    Log.Message($"[特性管理] 警告: hediffApplications 为空");
+            }
+        }
+        else
+        {
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[特性管理] 不是旧框架特性，跳过旧框架处理. CurrentData类型: {trait?.CurrentData?.GetType().Name ?? "null"}");
+        }
+    }
+
+    /// <summary>
+    /// 强制移除指定健康状态定义的所有实例
+    /// 不依赖于 RuntimeInstance 或 HediffComp_TraitSource
+    /// </summary>
+    private static void ForceRemoveHediffsByDef(Pawn pawn, List<TraitDegreeData_Qing.HediffApplication> applications)
+    {
+        if (pawn?.health?.hediffSet == null || applications == null) return;
+
+        if (Qing_Mod.Settings.ShowDebugLog)
+            Log.Message($"[特性管理] ForceRemoveHediffsByDef 开始执行，配置数量: {applications.Count}");
+
+        // 收集所有需要移除的健康状态定义
+        var hediffDefsToRemove = applications
+            .Where(app => app.hediffDef != null)
+            .Select(app => app.hediffDef)
+            .ToHashSet();
+
+        if (Qing_Mod.Settings.ShowDebugLog)
+            Log.Message($"[特性管理] 需要移除的健康状态定义: {string.Join(", ", hediffDefsToRemove.Select(h => h.defName))}");
+
+        // 收集所有需要移除的健康状态
+        var hediffsToRemove = new List<Hediff>();
+        foreach (var hediff in pawn.health.hediffSet.hediffs)
+        {
+            if (hediffDefsToRemove.Contains(hediff.def))
+            {
+                hediffsToRemove.Add(hediff);
+            }
+        }
+
+        if (Qing_Mod.Settings.ShowDebugLog)
+            Log.Message($"[特性管理] 找到 {hediffsToRemove.Count} 个需要移除的健康状态");
+
+        // 移除所有匹配的健康状态
+        foreach (var hediff in hediffsToRemove)
+        {
+            if (Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[特性管理] 移除健康状态: {hediff.def.defName}");
+            pawn.health.RemoveHediff(hediff);
+        }
+
+        if (Qing_Mod.Settings.ShowDebugLog && hediffsToRemove.Count > 0)
+        {
+            Log.Message($"[特性管理] 强制移除了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个健康状态");
         }
     }
 
