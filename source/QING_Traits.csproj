@@ -75,10 +75,10 @@
     
     <!-- Core 核心数据 -->
     <Compile Include="core\TraitsDefOf_特性定义常量.cs" />
-    <Compile Include="core\TraitDegreeData_Qing_特性数据定义.cs" />
-    <Compile Include="core\GameComponent_QingTraits_健康状态系统.cs" />
-    <Compile Include="core\TraitManager_Qing_特性管理组件.cs" />
+
     <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" />
+    <Compile Include="core\Qing_TraitManager_特性管理工具.cs" />
+    <Compile Include="core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
     
     <!-- Settings 设置系统 -->
     <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />

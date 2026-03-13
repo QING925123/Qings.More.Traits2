@@ -16,10 +16,7 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
 
             // 2. 从缓存获取状态
-            var manager = Qing_TraitManager.Manager;
-            if (manager == null) return ThoughtState.Inactive;
-
-            bool isAlone = manager.IsPawnAlone(p);
+            bool isAlone = Qing_TraitManager.IsPawnAlone(p);
             return ThoughtState.ActiveAtStage(isAlone ? 0 : 1);
         }
     }

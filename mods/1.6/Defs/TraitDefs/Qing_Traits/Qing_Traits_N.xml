@@ -40,18 +40,9 @@ UR:异常commonality0.01
 		<defName>QING_DC</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>洞察</label>
 				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt;能够看出“金属怪形”（异象dlc）&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_InsightDetection</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						<!-- 平均触发间隔(天)，-1=立即 -->
-						
-					</li>
-				</hediffApplications>
 				<statFactors>
 					<ReadingSpeed>1.1</ReadingSpeed>
 					<!--阅读速度系数-->
@@ -60,7 +51,16 @@ UR:异常commonality0.01
 				</statFactors>
 			</li>
 		</degreeDatas>
-		
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_InsightDetection</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YRSY</defName>
@@ -160,7 +160,6 @@ UR:异常commonality0.01
 				</possessions>
 			</li>
 		</degreeDatas>
-		
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_CHBL</li>
@@ -268,16 +267,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>帝国通缉犯（弄臣）</label>
 				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【健康状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -297,6 +289,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Social</li>
@@ -319,16 +321,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>帝国通缉犯（军医）</label>
 				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【健康状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -347,6 +342,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>ManualSkilled</li>
@@ -372,16 +377,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>帝国通缉犯（骑士）</label>
 				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【健康状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -399,6 +397,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Violent</li>
@@ -426,16 +434,9 @@ UR:异常commonality0.01
 			<!--暴力-->
 		</disabledWorkTags>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>帝国通缉犯（匠师）</label>
 				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【健康状态】寻找逃亡的通缉犯；禁用暴力&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -450,6 +451,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Crafting</li>
@@ -474,16 +485,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>帝国通缉犯（农民）</label>
 				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【健康状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -501,6 +505,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>PlantWork</li>
@@ -534,14 +548,13 @@ UR:异常commonality0.01
 			<li>QING_RL</li>
 		</conflictingTraits>
 	</TraitDef>
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_RL</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
 			<li>
 				<label>热络</label>
 				<description>[PAWN_nameDef]享受与他人交谈互动的时光。[PAWN_pronoun]乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，[PAWN_pronoun]的存在也总能带来一些轻松的声音。\n\n&lt;color=#00FF00&gt;闲下来时会频繁进行社交互动，并放大所有社交影响&lt;/color&gt;</description>
-				
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -562,7 +575,6 @@ UR:异常commonality0.01
 				</statOffsets>
 			</li>
 		</degreeDatas>
-	
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_LNRQ</defName>
@@ -615,9 +627,7 @@ UR:异常commonality0.01
 					<GlobalLearningFactor>-0.2</GlobalLearningFactor>
 					<!-- 全局学习效率 -->
 				</statOffsets>
-				
 				<statFactors>
-					
 					<WorkSpeedGlobal>1.2</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
 					<ReadingSpeed>2</ReadingSpeed>
@@ -630,13 +640,10 @@ UR:异常commonality0.01
 		<defName>QING_ZQWS</defName>
 		<commonality>0.6</commonality>
 		<forcedPassions>
-			
 			<li>Construction</li>
-			
 			<li>Crafting</li>
 			<li>Artistic</li>
 			<li>Medicine</li>
-			
 			<li>Intellectual</li>
 		</forcedPassions>
 		<disabledWorkTags>
@@ -723,30 +730,20 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<modExtensions>
-      <li Class="QING_Traits.TraitAbilityExtension">
-        <abilities>
-          <li>Ability_Eat_efficiently</li>
-         
-        </abilities>
-      </li>
-    </modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>Ability_Eat_efficiently</li>
+				</abilities>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_QJTP</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>强健体魄</label>
 				<description>{PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。\n\n&lt;color=#00FF00&gt;【健康状态】免疫常见疾病（流感/疟疾）&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>Strong_physique</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						<!-- 平均触发间隔(天)，-1=立即 --> 
-						
-					</li>
-				</hediffApplications>
 				<statFactors>
 					<CarryingCapacity>1.2</CarryingCapacity>
 					<!--携带能力-->
@@ -754,6 +751,16 @@ UR:异常commonality0.01
 				</statFactors>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Strong_physique</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>ManualDumb</li>
@@ -782,18 +789,10 @@ UR:异常commonality0.01
 		<defName>QING_XB</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>殉爆</label>
 				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【健康状态】死亡时对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
 				</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>XunBao</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						<removeAfterDeath>false</removeAfterDeath>
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -805,6 +804,14 @@ UR:异常commonality0.01
 				<messageText>"{PAWN}"闻起来有股子火药味...</messageText>
 				<messageKey>QING_XB_Message</messageKey>
 				<showOnce>true</showOnce>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>XunBao</hediffDef>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -823,7 +830,6 @@ UR:异常commonality0.01
 			<li>QING_QTYS</li>
 			<li>QING_QJBN</li>
 		</conflictingTraits>
-	
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_QXFZ</defName>
@@ -913,23 +919,26 @@ UR:异常commonality0.01
 		<defName>QING_GSCC</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>共生虫巢</label>
 				<description>{PAWN_nameDef}的汗液中含有特殊酶类，在皮肤表面结晶形成虫胶。扫描显示{PAWN_nameDef}的淋巴系统与某种类虫生物形成了共生关系。那些在{PAWN_possessive}后颈皮肤下游动的紫色脉络，实际上是为宿主转换虫胶的生物熔炉——代价是偶尔会听见脑海中响起虫群的嗡鸣。\n\n&lt;color=#00FF00&gt;【健康状态】每天产生5点虫胶&lt;/color&gt;
                 </description>
-				<hediffApplications>
-					<li>
-						<hediffDef>SymbioticHive</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>0</mtbDays>
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<FilthRate>2.0</FilthRate>
 					<!--污物规模-->
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>SymbioticHive</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_SMZ</defName>
@@ -945,32 +954,32 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_FXZ</defName>
 		<commonality>0.6</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>富血者</label>
 				<description>对{PAWN_nameDef}血液携氧能力的基因改造使{PAWN_pronoun}呈现出病态的潮红肤色。{PAWN_possessive}心脏以超出规格的功率泵送血液，每一次搏动都在皮肤下形成可见的动脉波纹。通过基因剪接技术，{PAWN_nameDef}的血细胞获得了适应性抗原能力，能与任何血型完美兼容。{PAWN_possessive}成为真正意义上的"万能供体"，但这种基因工程使{PAWN_pronoun}的免疫系统异常脆弱。\n\n&lt;color=#00FF00&gt;【健康状态】高血液循环&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>Qing_High_blood_circulation</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-						</hediffApplications>
 				<statOffsets>
 					<ImmunityGainSpeed>-0.5</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
 					<InjuryHealingFactor>0.3</InjuryHealingFactor>
 					<!-- 伤口愈合速度 -->
 				</statOffsets>
-			
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Qing_High_blood_circulation</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_WT</defName>
 		<commonality>0.6</commonality>
@@ -978,11 +987,9 @@ UR:异常commonality0.01
 			<li>
 				<label>温吞</label>
 				<description>[PAWN_nameDef]天生自带一种不具攻击性的温和气场。[PAWN_pronoun]的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但[PAWN_pronoun]偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt;他人对温吞角色看法不为负&lt;/color&gt;</description>
-				
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_CSCJ</defName>
 		<commonality>0.6</commonality>
@@ -994,17 +1001,9 @@ UR:异常commonality0.01
 			<li>Constructing</li>
 		</requiredWorkTags>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>粗手粗脚</label>
 				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;修理失败时返还材料；【健康状态】“匠师同盟”成员&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_CraftsmanAlliance</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						
-					</li>
-				</hediffApplications>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -1014,11 +1013,19 @@ UR:异常commonality0.01
 					<FixBrokenDownBuildingSuccessChance>-0.7</FixBrokenDownBuildingSuccessChance>
 					<!--修理成功几率-->
 				</statOffsets>
-				
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CraftsmanAlliance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_GCZ</defName>
 		<commonality>0.6</commonality>
@@ -1032,20 +1039,18 @@ UR:异常commonality0.01
 			<li>
 				<label>观测者</label>
 				<description>[PAWN_nameDef]拥有异常出色的空间感知与弹道预判能力。[PAWN_pronoun]能在开火前快速测算目标距离、风速及重力影响，并据此微调射击参数，使远程武器在复杂自然环境中仍能保持比较远的射程。</description>
-				
 				<statOffsets>
-					<QING_WeaponRangeFactor>0.15</QING_WeaponRangeFactor><!-- 射程倍率 -->
+					<QING_WeaponRangeFactor>0.15</QING_WeaponRangeFactor>
+					<!-- 射程倍率 -->
 				</statOffsets>
 				<skillGains>
 					<!--技能熟练度-->
 					<Shooting>1</Shooting>
 				</skillGains>
-				
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_WL</defName>
 		<commonality>0.6</commonality>
 		<requiredWorkTags>
@@ -1055,7 +1060,7 @@ UR:异常commonality0.01
 			<li>
 				<label>无赖</label>
 				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt;攻击时扬尘&lt;/color&gt;</description>
-			<skillGains>
+				<skillGains>
 					<!--技能熟练度-->
 					<Melee>1</Melee>
 				</skillGains>
@@ -1068,16 +1073,12 @@ UR:异常commonality0.01
 					<li>
 						<hediffDefName>QING_SandInEyes</hediffDefName>
 						<chance>1</chance>
-				        <initialSeverity>1</initialSeverity>
+						<initialSeverity>1</initialSeverity>
 						<meleeOnly>true</meleeOnly>
-						
 						<ignoreExisting>true</ignoreExisting>
 					</li>
-					
 				</hediffEffects>
 			</li>
 		</modExtensions>
 	</TraitDef>
-
-	
 </Defs>

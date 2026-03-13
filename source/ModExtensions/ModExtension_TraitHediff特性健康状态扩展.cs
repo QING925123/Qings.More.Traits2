@@ -170,6 +170,27 @@ namespace QING_Traits
         public int durationTicks = -1;
 
         /// <summary>
+        /// 检查间隔覆盖（Tick数）
+        /// -1 = 使用默认检查间隔（默认）
+        /// >0 = 使用指定的检查间隔
+        /// 当 applyImmediately = false 时，按此间隔检查并赋予特性
+        /// </summary>
+        public int checkIntervalOverride = -1;
+
+        /// <summary>
+        /// 获得状态时的自定义提示消息（翻译key）
+        /// 为空则不显示消息
+        /// </summary>
+        public string customHediffAddedMessage;
+
+        /// <summary>
+        /// 是否只提示一次消息（默认true）
+        /// true = 每个目标只显示一次消息
+        /// false = 每次获得状态都显示消息
+        /// </summary>
+        public bool showMessageOnce = true;
+
+        /// <summary>
         /// 指定身体部位
         /// </summary>
         public BodyPartDef targetBodyPart;

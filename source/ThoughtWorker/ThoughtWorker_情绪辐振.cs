@@ -13,19 +13,15 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
 
             // 2. 从缓存获取状态
-            var manager = Qing_TraitManager.Manager;
-            if (manager == null) return ThoughtState.Inactive;
-
-            int stage = manager.GetQXFZStage(p.Map);
+            int stage = Qing_TraitManager.GetQXFZStage(p.Map);
             return stage >= 0 ? ThoughtState.ActiveAtStage(stage) : ThoughtState.Inactive;
         }
 
         public override string PostProcessDescription(Pawn pawn, string description)
         {
-            var manager = Qing_TraitManager.Manager;
-            if (manager == null || pawn.Map == null) return description;
+            if (pawn.Map == null) return description;
 
-            string radiatingPawnName = manager.GetQXFZNamer(pawn.Map);
+            string radiatingPawnName = Qing_TraitManager.GetQXFZNamer(pawn.Map);
             return description.Formatted(radiatingPawnName, pawn.LabelShort);
         }
     }

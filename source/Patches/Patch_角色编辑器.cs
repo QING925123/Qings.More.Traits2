@@ -157,10 +157,7 @@ namespace QING_Traits
                                             // 2. 健康状态解绑（新框架）
                                             TraitHediffUtility.OnTraitRemoved(pawn, trait);
 
-                                            // 3. 健康状态解绑（旧框架）
-                                            RemoveOldFrameworkData(pawn, trait);
-
-                                            // 4. 移除强制热情
+                                            // 3. 移除强制热情
                                             RemoveForcedPassions(pawn, trait);
                                         }
 
@@ -220,10 +217,7 @@ namespace QING_Traits
                             // 2. 健康状态解绑（新框架）
                             TraitHediffUtility.OnTraitRemoved(pawn, trait);
 
-                            // 3. 健康状态解绑（旧框架）
-                            RemoveOldFrameworkData(pawn, trait);
-
-                            // 4. 移除强制热情
+                            // 3. 移除强制热情
                             RemoveForcedPassions(pawn, trait);
                         }
 
@@ -337,10 +331,7 @@ namespace QING_Traits
                                                 // 2. 健康状态解绑（新框架）
                                                 TraitHediffUtility.OnTraitRemoved(pawn, trait);
                                                 
-                                                // 3. 健康状态解绑（旧框架）
-                                                RemoveOldFrameworkData(pawn, trait);
-                                                
-                                                // 4. 移除强制热情
+                                                // 3. 移除强制热情
                                                 RemoveForcedPassions(pawn, trait);
                                             }
                                             
@@ -381,10 +372,7 @@ namespace QING_Traits
                 // 1.2 健康状态解绑（TraitHediffExtension - 新框架）
                 TraitHediffUtility.OnTraitRemoved(pawn, oldTraitToReplace);
 
-                // 1.3 健康状态解绑（旧框架）
-                RemoveOldFrameworkData(pawn, oldTraitToReplace);
-
-                // 1.4 移除旧特性的强制热情
+                // 1.3 移除旧特性的强制热情
                 RemoveForcedPassions(pawn, oldTraitToReplace);
             }
 
@@ -403,10 +391,7 @@ namespace QING_Traits
                     // 2.2 健康状态绑定（TraitHediffExtension - 新框架）
                     TraitHediffUtility.OnTraitAdded(pawn, newTrait);
 
-                    // 2.3 健康状态绑定（旧框架）
-                    AddOldFrameworkData(pawn, newTrait);
-
-                    // 2.4 添加新特性的强制热情
+                    // 2.3 添加新特性的强制热情
                     AddForcedPassions(pawn, newTrait);
 
                     // 2.5 触发自定义消息（如果有配置）
@@ -431,94 +416,12 @@ namespace QING_Traits
                 // 2. 健康状态解绑（TraitHediffExtension - 新框架）
                 TraitHediffUtility.OnTraitRemoved(pawn, t);
 
-                // 3. 健康状态解绑（旧框架）
-                RemoveOldFrameworkData(pawn, t);
-
-                // 4. 移除特性的强制热情
+                // 3. 移除特性的强制热情
                 RemoveForcedPassions(pawn, t);
             }
         }
 
-        #region 旧框架支持
 
-        /// <summary>
-        /// 处理旧框架的特性移除
-        /// 强制移除所有相关的健康状态
-        /// </summary>
-        private static void RemoveOldFrameworkData(Pawn pawn, Trait trait)
-        {
-            if (trait.CurrentData is TraitDegreeData_Qing oldData && oldData.hediffApplications != null)
-            {
-                // 关键修复：无论是否找到运行时实例，都使用强制移除
-                // 直接根据健康状态定义来移除，不依赖于运行时实例
-                ForceRemoveHediffsByDef(pawn, oldData.hediffApplications);
-
-                // 同时尝试从管理器中移除实例（如果存在）
-                var manager = Current.Game.GetComponent<GameComponent_QingTraits>();
-                if (manager != null)
-                {
-                    var instance = manager.RuntimeInstances.FirstOrDefault(ri => ri.p == pawn && ri.data == oldData);
-                    if (instance != null)
-                    {
-                        manager.RuntimeInstances.Remove(instance);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 强制移除指定健康状态定义的所有实例
-        /// 不依赖于 RuntimeInstance 或 HediffComp_TraitSource
-        /// </summary>
-        private static void ForceRemoveHediffsByDef(Pawn pawn, List<TraitDegreeData_Qing.HediffApplication> applications)
-        {
-            if (pawn?.health?.hediffSet == null || applications == null) return;
-
-            // 收集所有需要移除的健康状态定义
-            var hediffDefsToRemove = applications
-                .Where(app => app.hediffDef != null)
-                .Select(app => app.hediffDef)
-                .ToHashSet();
-
-            // 收集所有需要移除的健康状态
-            var hediffsToRemove = new List<Hediff>();
-            foreach (var hediff in pawn.health.hediffSet.hediffs)
-            {
-                if (hediffDefsToRemove.Contains(hediff.def))
-                {
-                    hediffsToRemove.Add(hediff);
-                }
-            }
-
-            // 移除所有匹配的健康状态
-            foreach (var hediff in hediffsToRemove)
-            {
-                pawn.health.RemoveHediff(hediff);
-            }
-        }
-
-        /// <summary>
-        /// 处理旧框架的特性添加
-        /// </summary>
-        private static void AddOldFrameworkData(Pawn pawn, Trait trait)
-        {
-            if (trait.CurrentData is TraitDegreeData_Qing newData)
-            {
-                var manager = Current.Game.GetComponent<GameComponent_QingTraits>();
-                if (manager != null)
-                {
-                    manager.UpdateQingData(pawn);
-
-                    var newInstances = manager.RuntimeInstances.Where(ri => ri.p == pawn && ri.data == newData).ToList();
-                    foreach (var inst in newInstances)
-                    {
-                        inst.CheckHediffGive(-1);
-                    }
-                }
-            }
-        }
-
-        #endregion
 
         #region 辅助方法
 

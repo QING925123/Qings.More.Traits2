@@ -99,9 +99,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<!-- 使用实际存在的健康状态：殉爆 -->
 						<hediffDef>XunBao</hediffDef>
-						
 					</li>
 				</hediffApplications>
 			</li>

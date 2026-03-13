@@ -265,7 +265,7 @@ UR:异常commonality0.01
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
 				</allowedMeditationFocusTypes>
 				<statOffsets>
-				<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyMax>
+					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyMax>
 					<!--心灵熵阈值-->
 					<PsychicSensitivity>-0.5</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -332,8 +332,7 @@ UR:异常commonality0.01
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_JRBB</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
@@ -359,7 +358,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_BLWH</defName>
 		<commonality>0.2</commonality>
@@ -430,18 +428,10 @@ UR:异常commonality0.01
 		<defName>QING_CYFS</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;潮涌范式&lt;/color&gt;</label>
 				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;
 				</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_CraftsmanAlliance</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						
-					</li>
-				</hediffApplications>
 				<statFactors>
 					<AnimalGatherYield>0.65</AnimalGatherYield>
 					<!--动物收集效率-->
@@ -480,6 +470,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CraftsmanAlliance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_JYFS</li>
@@ -493,17 +493,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;鳞皮&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的皮肤覆盖着细密的鳞片，触感冰凉坚硬。这些鳞片能轻松弹开小刀划砍，在街斗中让{PAWN_objective}占尽便宜。不过约会时对方总被这非人特征吓到——没人想牵一条"人形鱼"的手。\n\n&lt;color=#00FF00&gt;【健康状态】定期蜕皮&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_Molting</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -521,6 +513,16 @@ UR:异常commonality0.01
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Molting</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Violent</li>
@@ -578,17 +580,10 @@ UR:异常commonality0.01
 		<defName>QING_XBSH</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;细胞失衡&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt;多发性癌症&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>Carcinoma</hediffDef>
-						<checkIntervalOverride>600,000</checkIntervalOverride>
-						<!-- 检查间隔覆盖（Tick数） -->
-						<randomBodyPart>true</randomBodyPart>
-					</li>
-				</hediffApplications>
+			
 				<statOffsets>
 					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
 					<!--患癌症可能性系数-->
@@ -602,6 +597,21 @@ UR:异常commonality0.01
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+				<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Carcinoma</hediffDef>
+						<applyImmediately>false</applyImmediately>
+						
+						<checkIntervalOverride>600,000</checkIntervalOverride>
+						<!-- 检查间隔覆盖（Tick数） -->
+						<randomBodyPart>true</randomBodyPart>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_CBSZ</defName>
@@ -808,7 +818,7 @@ UR:异常commonality0.01
 					<!--动物羁绊系数-->
 				</statOffsets>
 				<statFactors>
-				    <ButcheryFleshSpeed>1.15</ButcheryFleshSpeed>
+					<ButcheryFleshSpeed>1.15</ButcheryFleshSpeed>
 					<!--屠宰速度系数-->
 					<ButcheryFleshEfficiency>1.5</ButcheryFleshEfficiency>
 					<!--屠宰效率系数-->
@@ -863,16 +873,9 @@ UR:异常commonality0.01
 		<defName>QING_YDJJ</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;运动健将&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。\n\n&lt;color=#00FF00&gt;【健康状态】杰出的身体素质让{PAWN_possessive}对很多疾病免疫&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_physique_Strong</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<MoveSpeed>0.25</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -883,12 +886,19 @@ UR:异常commonality0.01
 					<InjuryHealingFactor>0.1</InjuryHealingFactor>
 					<!--愈合速度系数-->
 				</statOffsets>
-				<statFactors>
-            
-            </statFactors>
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_physique_Strong</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XJMY</defName>
@@ -907,7 +917,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_NLZ</defName>
 		<commonality>0.2</commonality>
@@ -922,18 +931,10 @@ UR:异常commonality0.01
 			<!--照料-->
 		</disabledWorkTags>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;奴隶主&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远是别人的三倍。\n\n&lt;color=#00FF00&gt;【健康状态】提高奴隶们的工作速度；禁用医疗&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_SlaveMasterDominance</hediffDef>
-						<mtbDays>-1</mtbDays>
-						<affectWholeMap>true</affectWholeMap>
-						<onlyGiveToSlaves>true</onlyGiveToSlaves>
-						<affectSelf>false</affectSelf>
-					</li>
-				</hediffApplications>
+				
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Morbid</li>
@@ -952,6 +953,20 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+				<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_SlaveMasterDominance</hediffDef>
+					
+						<affectWholeMap>true</affectWholeMap>
+						<onlyGiveToSlaves>true</onlyGiveToSlaves>
+						<affectSelf>false</affectSelf>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Violent</li>
@@ -1223,7 +1238,7 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;荒祖巫医&lt;/color&gt;</label>
 				<description>出生自部落的[PAWN_pronoun]将生命视为生态循环的一部分，而创伤则是循环中“失衡”的显现。[PAWN_possessive]所施行的，是与周遭荒野意志的直接交涉——通过古老的吟唱与献祭性的仪式，从草木、岩石与气流中“借用”原始的生命力来填补伤口，强行恢复目标的生态位平衡。\n\n&lt;color=#00FF00&gt;【技能】激怒自然之灵治愈目标&lt;/color&gt;
                 </description>
@@ -1411,16 +1426,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;分控核心&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<MechBandwidth>-3</MechBandwidth>
 					<!--机械带宽-->
@@ -1435,6 +1443,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Crafting</li>
@@ -1451,16 +1469,9 @@ UR:异常commonality0.01
 			<li>Crafting</li>
 		</requiredWorkTags>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;巢都意识&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					</li>
-				</hediffApplications>
 				<statOffsets>
 					<MechBandwidth>1</MechBandwidth>
 					<!--机械带宽-->
@@ -1472,6 +1483,16 @@ UR:异常commonality0.01
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_QX</li>
@@ -1615,22 +1636,13 @@ UR:异常commonality0.01
 		<defName>QING_XP</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;血仆&lt;/color&gt;</label>
 				<description>
                 {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
                 白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【健康状态】在光明中-15%意识，黑暗中+10%意识&lt;/color&gt;
             </description>
-				<hediffApplications>
-					<li>
-						<hediffDef>SunlightDiscomfort</hediffDef>  <!-- 健康状态定义 -->
-                        <requireDarkness>false</requireDarkness>              <!-- 光明条件 -->
-					</li>
-					<li>
-						<hediffDef>DarknessAdaptation</hediffDef>  <!-- 健康状态定义 -->
-                        <requireDarkness>true</requireDarkness>              <!-- 黑暗条件 -->
-					</li>
-				</hediffApplications>
+			
 				<statOffsets>
 					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
 					<HemogenGainFactor>0.1</HemogenGainFactor>
@@ -1643,6 +1655,25 @@ UR:异常commonality0.01
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+				<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+						<li>
+						<hediffDef>SunlightDiscomfort</hediffDef>
+						<!-- 健康状态定义 -->
+						<requireDarkness>false</requireDarkness>
+						<!-- 光明条件 -->
+					</li>
+					<li>
+						<hediffDef>DarknessAdaptation</hediffDef>
+						<!-- 健康状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_XXKS</li>
@@ -1700,27 +1731,10 @@ UR:异常commonality0.01
 		</requiredWorkTags>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;桃李不言&lt;/color&gt;</label>
 				<description>殖民地的孩子们总爱围着{PAWN_nameDef}听故事。那些看似随意的寓言里，藏着{PAWN_possessive}从神秘故事书中获得的绚烂漫想\n\n&lt;color=#00FF00&gt;【健康状态】殖民地儿童学习效率+30%&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>LearningBoost</hediffDef>
-						<mtbDays>-1</mtbDays>
-						<affectWholeMap>true</affectWholeMap>
-						<affectSelf>false</affectSelf>
-						<!-- 不给自己添加 -->
-						<affectAllies>true</affectAllies>
-						<!-- 只影响盟友(殖民地成员) -->
-						<developmentalStageStrings>
-							<li>Child</li>
-							<!-- 只需要Child阶段，Baby太小了 -->
-						</developmentalStageStrings>
-						
-						<customHediffAddedMessage>梦幻的故事让{PAWN}听得入迷，学习效率提高了</customHediffAddedMessage>
-						<showMessageOnce>true</showMessageOnce>
-					</li>
-				</hediffApplications>
+			
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -1734,6 +1748,28 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+				<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>LearningBoost</hediffDef>
+					
+						<affectWholeMap>true</affectWholeMap>
+						<affectSelf>false</affectSelf>
+						<!-- 不给自己添加 -->
+						<affectAllies>true</affectAllies>
+						<!-- 只影响盟友(殖民地成员) -->
+						<developmentalStageStrings>
+							<li>Child</li>
+							<!-- 只需要Child阶段，Baby太小了 -->
+						</developmentalStageStrings>
+						<customHediffAddedMessage>梦幻的故事让{PAWN}听得入迷，学习效率提高了</customHediffAddedMessage>
+						<showMessageOnce>true</showMessageOnce>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
 		<defName>QING_FXJZ</defName>
@@ -1862,34 +1898,30 @@ UR:异常commonality0.01
 		<defName>QING_XDZ</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;携盾者&lt;/color&gt;</label>
 				<description>[PAWN_nameDef]本是无名探索者中的一员，在一次深入远古机械族废墟的冒险中，从一具半掩于合金碎屑的遗骸臂弯里，撬下了一枚仍泛着微弱蓝光的护盾发生器。没有人知道它属于哪个陨落的文明，也没人说得清它为何仍在运转。[PAWN_pronoun]只是恰好是那个伸手的人。如今，这面护盾紧贴在[PAWN_possessive]小臂内侧，磕碰会裂、过载会熄，却总能在下一次威胁逼近时，顽强地重新亮起——像在等待一个真正配得上它的主人。\n\n&lt;color=#00FF00&gt;【健康状态】携带特殊护盾&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EnergyShield_CJHD</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					</li>
-				</hediffApplications>
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EnergyShield_CJHD</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_LTH</defName>
 		<commonality>0.2</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#1E90FF&gt;灵体化&lt;/color&gt;</label>
 				<description>霍拉克斯的低语在[PAWN_nameDef]的存在深处凿开了一道裂隙。从此，[PAWN_pronoun]的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n&lt;color=#00FF00&gt;【健康状态】缓慢修复自身损伤&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_Regeneration_LT</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					</li>
-				</hediffApplications>
 				<statFactors>
 					<MeatAmount>0</MeatAmount>
 					<!--可获肉量系数-->
@@ -1901,7 +1933,16 @@ UR:异常commonality0.01
 				<marketValueFactorOffset>0.3</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
-		
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Regeneration_LT</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WYSZ</defName>
@@ -1942,7 +1983,6 @@ UR:异常commonality0.01
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
-				
 					<li>
 						<hediffDefName>Flu</hediffDefName>
 						<chance>0.7</chance>
@@ -1950,7 +1990,6 @@ UR:异常commonality0.01
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
-					
 					<li>
 						<hediffDefName>Malaria</hediffDefName>
 						<chance>0.7</chance>
@@ -1962,7 +2001,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_CCS</defName>
 		<commonality>0.2</commonality>

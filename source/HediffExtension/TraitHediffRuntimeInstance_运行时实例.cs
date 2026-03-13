@@ -44,6 +44,18 @@ namespace QING_Traits
         private readonly Dictionary<HediffDef, int> lastIntervalTicks = [];
 
         /// <summary>
+        /// 检查间隔记录：HediffDef -> 上次检查的游戏Tick
+        /// 用于 applyImmediately = false 时的周期检查
+        /// </summary>
+        private readonly Dictionary<HediffDef, int> lastCheckTicks = [];
+
+        /// <summary>
+        /// 已显示过消息的目标记录：HediffDef -> 已显示消息的目标集合
+        /// 用于 showMessageOnce 控制
+        /// </summary>
+        private readonly Dictionary<HediffDef, HashSet<Pawn>> hasShownMessage = [];
+
+        /// <summary>
         /// 构造函数
         /// </summary>
         public TraitHediffRuntimeInstance(Pawn pawn, TraitDef traitDef, TraitHediffExtension extension)
@@ -72,16 +84,6 @@ namespace QING_Traits
                 // 检查是否是自管理健康状态
                 bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
 
-                // 对于自管理健康状态，框架不管理生命周期
-                if (isSelfManaged)
-                {
-                    if (!pawn.health.hediffSet.HasHediff(config.hediffDef))
-                    {
-                        ApplyToPawn(pawn, config);
-                    }
-                    continue;
-                }
-
                 // 3. 根据配置类型执行不同逻辑
                 if (config.IsIntervalMode)
                 {
@@ -96,12 +98,24 @@ namespace QING_Traits
                 else if (config.IsRadiusEffect)
                 {
                     // 光环/范围模式
-                    HandleRadiusEffect(config, isForced);
+                    // 自管理健康状态的范围效果：只负责应用，不负责移除（由组件自己管理）
+                    HandleRadiusEffect(config, isForced, isSelfManaged);
                 }
                 else if (config.affectSelf)
                 {
                     // 常规模式（自身效果）
-                    HandleSelfEffect(config, isForced);
+                    // 对于自管理健康状态，框架不管理生命周期
+                    if (isSelfManaged)
+                    {
+                        if (!pawn.health.hediffSet.HasHediff(config.hediffDef))
+                        {
+                            ApplyToPawn(pawn, config);
+                        }
+                    }
+                    else
+                    {
+                        HandleSelfEffect(config, isForced);
+                    }
                 }
             }
         }
@@ -131,6 +145,8 @@ namespace QING_Traits
             // 检查条件（如果有）
             if (config.NeedsContinuousCheck && !CheckConditions(config)) return;
 
+            bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
+
             // 应用效果
             if (config.affectSelf)
             {
@@ -139,7 +155,7 @@ namespace QING_Traits
 
             if (config.IsRadiusEffect)
             {
-                ApplyRadiusEffect(config);
+                ApplyRadiusEffect(config, isSelfManaged);
             }
         }
 
@@ -174,14 +190,37 @@ namespace QING_Traits
             }
             else
             {
-                // 不立即赋予模式：需要条件触发
-                if (config.NeedsContinuousCheck && CheckConditions(config))
+                // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
+                int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
+
+                // 获取上次检查时间
+                if (!lastCheckTicks.TryGetValue(config.hediffDef, out int lastTick))
                 {
-                    shouldApply = true;
+                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
                 }
-                else
+
+                // 检查是否到达检查间隔
+                if (GenTicks.TicksGame - lastCheckTicks[config.hediffDef] >= checkInterval || isForced)
                 {
-                    shouldRemove = true;
+                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
+
+                    // 检查条件
+                    if (config.NeedsContinuousCheck)
+                    {
+                        if (CheckConditions(config))
+                        {
+                            shouldApply = true;
+                        }
+                        else
+                        {
+                            shouldRemove = true;
+                        }
+                    }
+                    else
+                    {
+                        // 无条件限制，按间隔应用
+                        shouldApply = true;
+                    }
                 }
             }
 
@@ -198,7 +237,7 @@ namespace QING_Traits
         /// <summary>
         /// 处理范围效果
         /// </summary>
-        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced)
+        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, bool isSelfManaged = false)
         {
             if (pawn.Map == null) return;
 
@@ -220,16 +259,40 @@ namespace QING_Traits
             }
             else
             {
-                // 不立即赋予模式：需要条件触发
-                shouldApply = config.NeedsContinuousCheck && CheckConditions(config);
+                // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
+                int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
+
+                // 获取上次检查时间
+                if (!lastCheckTicks.TryGetValue(config.hediffDef, out int lastTick))
+                {
+                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
+                }
+
+                // 检查是否到达检查间隔
+                if (GenTicks.TicksGame - lastCheckTicks[config.hediffDef] >= checkInterval || isForced)
+                {
+                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
+
+                    // 检查条件
+                    if (config.NeedsContinuousCheck)
+                    {
+                        shouldApply = CheckConditions(config);
+                    }
+                    else
+                    {
+                        // 无条件限制，按间隔应用
+                        shouldApply = true;
+                    }
+                }
             }
 
             if (shouldApply)
             {
-                ApplyRadiusEffect(config);
+                ApplyRadiusEffect(config, isSelfManaged);
             }
-            else
+            else if (!isSelfManaged)
             {
+                // 只有非自管理健康状态才会被移除
                 RemoveAllHediffsForApplication(config);
             }
         }
@@ -240,6 +303,7 @@ namespace QING_Traits
         private void HandleKillTrigger(HediffApplicationConfig config, bool isForced)
         {
             bool isActive = IsKillEffectActive(config);
+            bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
 
             if (isActive)
             {
@@ -251,12 +315,12 @@ namespace QING_Traits
 
                 if (config.IsRadiusEffect)
                 {
-                    ApplyRadiusEffect(config);
+                    ApplyRadiusEffect(config, isSelfManaged);
                 }
             }
-            else
+            else if (!isSelfManaged)
             {
-                // 击杀效果已过期
+                // 击杀效果已过期，只有非自管理健康状态才会被移除
                 RemoveAllHediffsForApplication(config);
             }
         }
@@ -316,7 +380,9 @@ namespace QING_Traits
 
             foreach (var comp in hediffDef.comps)
             {
-                if (comp != null && SelfManagedHediffConfigManager.IsSelfManagedComp(comp.GetType()))
+                // 使用 comp.compClass 获取 HediffComp 的实际类型，而不是 comp.GetType()
+                // comp.GetType() 返回的是 HediffCompProperties 的类型，这会导致无法正确识别自管理组件
+                if (comp != null && comp.compClass != null && SelfManagedHediffConfigManager.IsSelfManagedComp(comp.compClass))
                     return true;
             }
 
@@ -372,20 +438,76 @@ namespace QING_Traits
                         disappearsComp.ticksToDisappear = config.durationTicks;
                     }
                 }
+
+                // 如果配置了效果半径或影响盟友/敌人，添加视觉效果组件
+                // 注意：视觉效果组件应该添加到特性拥有者身上，而不是目标身上
+                if (target == pawn && (config.effectRadius > 0f || config.affectAllies || config.affectEnemies || config.affectEveryone))
+                {
+                    var visualComp = hwc.TryGetComp<HediffComp_TraitDraftVisualEffect>();
+                    if (visualComp == null)
+                    {
+                        var visualProps = new HediffCompProperties_TraitDraftVisualEffect
+                        {
+                            effectRadius = config.effectRadius,
+                            affectAllies = config.affectAllies,
+                            affectEnemies = config.affectEnemies,
+                            affectEveryone = config.affectEveryone,
+                            affectAnimals = config.affectAnimals,
+                            onlyWhenDrafted = config.onlyWhenDrafted,
+                            drawConnectionLines = config.drawConnectionLines
+                        };
+                        visualComp = new HediffComp_TraitDraftVisualEffect { parent = hwc, props = visualProps };
+                        hwc.comps.Add(visualComp);
+                    }
+
+                    // 初始化地图组件（用于绘制范围圈）
+                    if (pawn.Map != null)
+                    {
+                        TraitDraftVisualDrawer.GetOrCreate(pawn.Map);
+                    }
+                }
             }
 
             target.health.AddHediff(hediff);
+
+            // 显示自定义消息
+            ShowHediffAddedMessage(target, config);
+        }
+
+        /// <summary>
+        /// 显示健康状态添加消息
+        /// </summary>
+        private void ShowHediffAddedMessage(Pawn target, HediffApplicationConfig config)
+        {
+            // 检查是否配置了自定义消息
+            if (string.IsNullOrEmpty(config.customHediffAddedMessage)) return;
+
+            // 检查是否启用通知
+            if (!Qing_Mod.Settings.ShowTraitNotifications) return;
+
+            // 检查目标是否在当前地图
+            if (target.Map == null || target.Map != Find.CurrentMap) return;
+
+            // 检查是否只显示一次
+            if (config.showMessageOnce)
+            {
+                var shownSet = GetShownMessageSet(config.hediffDef);
+                if (shownSet.Contains(target)) return; // 已显示过，跳过
+                shownSet.Add(target);
+            }
+
+            // 显示消息
+            Messages.Message(config.customHediffAddedMessage.Translate(target.Named("PAWN")), target, MessageTypeDefOf.NeutralEvent);
         }
 
         /// <summary>
         /// 应用范围/地图全域效果
         /// </summary>
-        private void ApplyRadiusEffect(HediffApplicationConfig config)
+        private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false)
         {
             if (pawn.Map == null) return;
 
             float radius = config.affectWholeMap ? 999f : config.effectRadius;
-            bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
 
             // 先复制一份列表，避免在遍历时集合被修改
             var allPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
@@ -407,6 +529,7 @@ namespace QING_Traits
                 }
                 else if (IsPawnAffected(target, config.hediffDef) && !isSelfManaged)
                 {
+                    // 对于自管理健康状态，不要移除（由组件自己管理）
                     RemoveHediffFromPawn(target, config.hediffDef);
                     GetAffectedPawnsSet(config.hediffDef).Remove(target);
                 }
@@ -424,42 +547,42 @@ namespace QING_Traits
         {
             if (target.Dead || !target.Spawned || target.Map != pawn.Map) return false;
 
-            // 自身检查（优先处理）
-            if (target == pawn) return config.affectSelf;
+            // 1. 生命阶段过滤
+            var stages = config.DevelopmentalStages;
+            if (stages != null && !stages.Contains(target.DevelopmentalStage)) return false;
 
-            // 机械族过滤
-            if (config.onlyAffectMechanoids)
-            {
-                // 仅影响机械族时，目标是机械族就返回true
-                return target.RaceProps.IsMechanoid;
-            }
+            // 2. 机械族过滤
+            if (config.onlyAffectMechanoids && !target.RaceProps.IsMechanoid) return false;
 
-            // 奴隶/囚犯处理
+            // 3. 奴隶/囚犯特殊处理
             bool isPrisoner = target.IsPrisonerOfColony;
             bool isSlave = target.IsSlaveOfColony;
 
-            if (config.onlyGiveToPrisoners)
-            {
-                // 仅给囚犯时，目标必须是囚犯
-                return isPrisoner;
-            }
+            // "仅给"条件优先
+            if (config.onlyGiveToPrisoners && !isPrisoner) return false;
+            if (config.onlyGiveToSlaves && !isSlave) return false;
 
-            if (config.onlyGiveToSlaves)
-            {
-                // 仅给奴隶时，目标必须是奴隶
-                return isSlave;
-            }
-
+            // "不给"条件
             if (config.dontGiveToPrisoners && isPrisoner) return false;
             if (config.dontGiveToSlaves && isSlave) return false;
 
-            // 动物过滤
+            // 4. 如果是"仅给囚犯/奴隶"模式，跳过动物和派系过滤
+            if (config.onlyGiveToPrisoners || config.onlyGiveToSlaves)
+            {
+                if (target == pawn) return config.affectSelf;
+                return true;  // 直接通过，因为已经通过了onlyGiveTo检查
+            }
+
+            // 5. 动物过滤（只在非"仅给"模式下生效）
             if (!config.affectAnimals && target.RaceProps.Animal) return false;
+
+            // 自身检查
+            if (target == pawn) return config.affectSelf;
 
             // 全局影响
             if (config.affectEveryone) return true;
 
-            // 派系过滤
+            // 6. 派系过滤
             if (config.affectAllies && (target.Faction == pawn.Faction || (pawn.Faction != null && !target.HostileTo(pawn.Faction)))) return true;
             if (config.affectEnemies && pawn.Faction != null && target.HostileTo(pawn.Faction)) return true;
 
@@ -644,6 +767,16 @@ namespace QING_Traits
         private bool IsPawnAffected(Pawn p, HediffDef def)
         {
             return affectedPawns.TryGetValue(def, out var set) && set.Contains(p);
+        }
+
+        /// <summary>
+        /// 获取已显示消息的目标集合
+        /// </summary>
+        private HashSet<Pawn> GetShownMessageSet(HediffDef def)
+        {
+            if (!hasShownMessage.TryGetValue(def, out var set))
+                hasShownMessage[def] = set = [];
+            return set;
         }
 
         #endregion

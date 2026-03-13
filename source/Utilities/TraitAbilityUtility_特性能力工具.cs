@@ -6,7 +6,6 @@ namespace QING_Traits
 {
     public static class TraitAbilityUtility
     {
-        private static GameComponent_QingTraits Manager => Qing_TraitManager.Manager;
 
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
@@ -74,13 +73,13 @@ namespace QING_Traits
                 if (!traitAbilityDefs.Contains(ability.def))
                 {
                     // 检查这个技能是否由本mod的特性添加（通过引用计数）
-                    int refCount = Manager.GetAbilityRefCount(pawn, ability.def);
+                    int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, ability.def);
                     if (refCount > 0)
                     {
                         // 引用计数大于0，说明这个技能应该由本mod管理
                         // 但当前没有特性会添加这个技能，说明特性被移除了
                         // 强制将引用计数归零并移除技能
-                        Manager.ResetAbilityRefCount(pawn, ability.def);
+                        Qing_TraitManager.ResetAbilityRefCount(pawn, ability.def);
                         pawn.abilities.RemoveAbility(ability.def);
                         removedCount++;
 
@@ -112,7 +111,7 @@ namespace QING_Traits
             }
 
             // 增加引用计数
-            Manager.IncrementAbilityRefCount(pawn, ability);
+            Qing_TraitManager.IncrementAbilityRefCount(pawn, ability);
 
             // 如果是第一次添加，且 Pawn 还没有这个技能
             if (pawn.abilities.GetAbility(ability) == null)
@@ -126,7 +125,7 @@ namespace QING_Traits
             if (ability == null) return;
 
             // 减少引用计数
-            int count = Manager.DecrementAbilityRefCount(pawn, ability);
+            int count = Qing_TraitManager.DecrementAbilityRefCount(pawn, ability);
 
             // 只有当引用计数归零时，才考虑移除
             if (count <= 0)

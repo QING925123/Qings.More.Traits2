@@ -29,7 +29,7 @@ UR:异常commonality0.01
 				<label>&lt;color=#FFA500&gt;异构体&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}的躯体是流动的物质悖论——上一秒{PAWN_possessive}皮肤可能呈现金属光泽，下一刻就化作半透明凝胶。在极地冰川中{PAWN_pronoun}能安然沉睡，穿越熔岩裂缝时{PAWN_possessive}形体却会蒸腾出彩虹色的相变蒸汽。这具违反热力学定律的身体，仿佛是用不同宇宙的物理规则拼凑而成的活体标本。\n\n&lt;color=#00FF00&gt;具有极端环境抗性，如果你启用了奥德赛DLC同时具备真空环境抗性&lt;/color&gt;</description>
 				<statOffsets>
-				   <MoveSpeed>-0.4</MoveSpeed>
+					<MoveSpeed>-0.4</MoveSpeed>
 					<!--移动速度(格/秒-->
 					<ToxicResistance>1.0</ToxicResistance>
 					<!-- 毒素抗性 -->
@@ -39,7 +39,8 @@ UR:异常commonality0.01
 					<!--最高舒适温度-->
 					<ComfyTemperatureMin>-273</ComfyTemperatureMin>
 					<!--最低舒适温度-->
-					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">2</VacuumResistance><!--真空抗性-->
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">2</VacuumResistance>
+					<!--真空抗性-->
 				</statOffsets>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
@@ -85,9 +86,7 @@ UR:异常commonality0.01
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>Ability_Accelerate</li>
-					
 				</abilities>
-			
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -98,7 +97,6 @@ UR:异常commonality0.01
 			<li>
 				<label>&lt;color=#FFA500&gt;隐入凡尘&lt;/color&gt;</label>
 				<description>[PAWN_nameDef]拥有一种近乎本能的低调与融入环境的能力。[PAWN_pronoun]的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得[PAWN_pronoun]在人群中常被无意间忽略。只有少数敏锐的观察者能在[PAWN_possessive]偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n&lt;color=#00FF00&gt;极大降低人物价值&lt;/color&gt;</description>
-				
 				<statFactors>
 					<Mass>0.3</Mass>
 					<!--质量-->
@@ -169,22 +167,18 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension"><!-- 技能父类 -->
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
 				<abilities>
 					<li>QING_Ability_SelfSacrifice</li>
-					
 				</abilities>
-				
 			</li>
-		
 			<li Class="QING_Traits.TraitMessageExtension">
 				<messageText>一位在边缘世界享有盛誉的著名医师"{PAWN}"来到了你的殖民地。</messageText>
 				<messageKey>QING_XHJS_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
-	
 		</modExtensions>
-		    
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Caring</li>
@@ -212,7 +206,6 @@ UR:异常commonality0.01
 					<!--全局工作速度系数-->
 				</statOffsets>
 				<statFactors>
-					
 					<DeepDrillingSpeed>1.75</DeepDrillingSpeed>
 					<!--钻井操作速度系数-->
 					<MiningSpeed>1.75</MiningSpeed>
@@ -231,9 +224,7 @@ UR:异常commonality0.01
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>MiningCommand</li>
-					
 				</abilities>
-			
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
@@ -263,7 +254,6 @@ UR:异常commonality0.01
 					<!--愈合速度系数-->
 					<MoveSpeed>0.15</MoveSpeed>
 					<!--移动速度格每秒-->
-					
 				</statOffsets>
 				<statFactors>
 					<IncomingDamageFactor>1.35</IncomingDamageFactor>
@@ -458,9 +448,7 @@ UR:异常commonality0.01
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>QING_Ability_TimeAcceleration</li>
-					
 				</abilities>
-			
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -505,7 +493,6 @@ UR:异常commonality0.01
 			<li>Intellectual</li>
 		</requiredWorkTags>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_WWYS</defName>
 		<commonality>0.03</commonality>
@@ -542,23 +529,14 @@ UR:异常commonality0.01
 		<defName>QING_HFRY</defName>
 		<commonality>0.03</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#FFA500&gt;荷负日月&lt;/color&gt;</label>
 				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【健康状态】根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_TitanStrength</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-					
-					</li>
-				</hediffApplications>
 				<statFactors>
 					<CarryingCapacity>15</CarryingCapacity>
 					<!--携带能力-->
 					<MaxNutrition>2</MaxNutrition>
 					<!--营养需求-->
-					
 				</statFactors>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
@@ -568,6 +546,14 @@ UR:异常commonality0.01
 				<messageText>从远处听到了某种脚步的阵阵轰鸣...</messageText>
 				<messageKey>QING_HFRY_Message</messageKey>
 				<showOnce>true</showOnce>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_TitanStrength</hediffDef>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
@@ -635,7 +621,6 @@ UR:异常commonality0.01
 				<statOffsets>
 					<PsychicSensitivity>-1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
-					
 				</statOffsets>
 				<statFactors>
                    
@@ -691,12 +676,11 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension"><!-- 技能父类 -->
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
 				<abilities>
 					<li>FarmingCommand</li>
-					
 				</abilities>
-			
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
@@ -734,8 +718,10 @@ UR:异常commonality0.01
 					<!--动物羁绊系数-->
 					<PsychicSensitivity>0.15</PsychicSensitivity>
 					<!--心灵敏感度系数-->
-					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingSpeed><!--钓鱼速度-->
-					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingYield><!--钓鱼效率-->
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingSpeed>
+					<!--钓鱼速度-->
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingYield>
+					<!--钓鱼效率-->
 				</statOffsets>
 				<statFactors>
 					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">0.7</PsychicEntropyMax>
@@ -753,12 +739,11 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension"><!-- 技能父类 -->
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
 				<abilities>
 					<li>AnimalCalm</li>
-					
 				</abilities>
-			
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
@@ -768,7 +753,6 @@ UR:异常commonality0.01
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_SMZZ</li>
-			
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -779,16 +763,9 @@ UR:异常commonality0.01
 		</forcedPassions>
 		<!--热情;b ;/b-->
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#FFA500&gt;要塞协议&lt;/color&gt;</label>
 				<description>[PAWN_nameDef]能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员;需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力&lt;/color&gt;</description>
-				<hediffApplications>
-							<li>
-								<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-								<!-- 健康状态定义 -->
-								<mtbDays>-1</mtbDays>
-							</li>
-				</hediffApplications>
 				<statOffsets>
 					<WorkSpeedGlobalOffsetMech>-0.75</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->
@@ -811,6 +788,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Crafting</li>
@@ -851,12 +838,10 @@ UR:异常commonality0.01
 				<label>&lt;color=#FFA500&gt;弥达斯之心&lt;/color&gt;</label>
 				<description>{PAWN_nameDef}对黄金有种近乎宗教般的崇拜。当殖民地金库充盈时，{PAWN_pronoun}会不自觉地散发出某种感染力，使周围同伴都陷入奇妙的愉悦状态。生物扫描显示，研究日志记载："这种效应类似蜂群的信息素传导，但作用对象是智人属生物的情绪中枢。"\n\n&lt;color=#00FF00&gt;根据黄金数量给予所有人心情惩罚和奖励，黄金需要以物品形式存在不能是建筑或者其他途径&lt;/color&gt;
 				</description>
-					<statOffsets>
-				
+				<statOffsets>
 					<MentalBreakThreshold>0.15</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
 				</statOffsets>
-	
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
@@ -868,25 +853,16 @@ UR:异常commonality0.01
 		<defName>QING_XDED</defName>
 		<commonality>0.03</commonality>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#FFA500&gt;亵渎恩典&lt;/color&gt;</label>
 				<description>霍拉克斯的低语缠绕着{PAWN_nameDef}的梦境，这种不应存在于现实维度的低语，在[PAWN_nameDef]的血液中留下了刻痕。当[PAWN_pronoun]的躯体受损时，伤口深处便会浮现出蠕动着的、半透明的阴影丝络。它们像拥有自我意识般编织着血肉，修复过程伴随着潮湿的粘腻声响和短暂显现的异形特征——皮肤下翻涌的鳞状纹理，指节间滑过的触须虚影，或在眼角一闪而过的非人虹光。\n\n&lt;color=#00FF00&gt;【健康状态】获得食尸鬼一般的再生能力&lt;/color&gt;
                 </description>
-				<hediffApplications>
-                <li>
-				 <hediffDef>QING_Regeneration</hediffDef>  <!-- 健康状态定义 -->
-                 <mtbDays>-1</mtbDays>                <!-- 平均触发间隔(天)，-1=立即 -->
-				</li>
-				</hediffApplications>
-                <statOffsets>
-
+				<statOffsets>
 					<ImmunityGainSpeed>-0.1</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
 					<InjuryHealingFactor>-0.1</InjuryHealingFactor>
 					<!--愈合速度系数-->
-	
 				</statOffsets>
-			
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
 		</degreeDatas>
@@ -896,10 +872,17 @@ UR:异常commonality0.01
 				<messageKey>QING_XDED_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Regeneration</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
 		</modExtensions>
 	</TraitDef>
-	
-		<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
 		<defName>QING_SZYL</defName>
 		<commonality>0.03</commonality>
 		<forcedPassions>
@@ -912,10 +895,10 @@ UR:异常commonality0.01
 				<label>&lt;color=#FFA500&gt;数字幽灵&lt;/color&gt;</label>
 				<description>在某个不为人知的机械族实验室中，[PAWN_nameDef]曾长期作为神经接口协议的实验对象。这段经历在[PAWN_possessive]认知系统中刻下了一套深层的数字模式识别协议。[PAWN_pronoun]的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的&lt;color=#1E90FF&gt;数字共鸣&lt;/color&gt;——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n&lt;color=#00FF00&gt;数字共鸣：每件+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）&lt;/color&gt;</description>
 				<statOffsets>
-				    <WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
+					<WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
-				
-					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.15</PilotingAbility><!--驾驶能力-->
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.15</PilotingAbility>
+					<!--驾驶能力-->
 					<MechBandwidth>5</MechBandwidth>
 					<!--机械带宽-->
 				</statOffsets>
@@ -925,7 +908,6 @@ UR:异常commonality0.01
 					<!--研究速度系数-->
 					<HackingSpeed>2</HackingSpeed>
 					<!--破解速度-->
-					
 				</statFactors>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 				<skillGains>
@@ -934,9 +916,8 @@ UR:异常commonality0.01
 					<Crafting>3</Crafting>
 				</skillGains>
 				<possessions>
-				<Mechlink MayRequire="Ludeon.RimWorld.Biotech">1</Mechlink>
+					<Mechlink MayRequire="Ludeon.RimWorld.Biotech">1</Mechlink>
 					<!--机控中枢-->
-				
 				</possessions>
 			</li>
 		</degreeDatas>
@@ -948,40 +929,28 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-	
 			<li>Intellectual</li>
 			<li>Crafting</li>
-		
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_MWLS</defName>
 		<commonality>0.03</commonality>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Violent</li>
-		<li>Intellectual</li>
-		
+			<li>Intellectual</li>
 		</requiredWorkTags>
 		<forcedPassions>
 			<!--热情-->
 			<li>Intellectual</li>
 		</forcedPassions>
 		<degreeDatas>
-			<li Class="QING_Traits.TraitDegreeData_Qing">
+			<li>
 				<label>&lt;color=#FFA500&gt;密文猎手&lt;/color&gt;</label>
 				<description>在一次边缘世界的遗迹探索中，[PAWN_nameDef]于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的[PAWN_nameDef]，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导[PAWN_nameDef]介入某些正在暗中涌动的事件。\n\n&lt;color=#00FF00&gt;【健康状态】定期译解“密文”获得任务&lt;/color&gt;</description>
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_ClearanceOrder</hediffDef>
-						<!-- 健康状态定义 -->
-						<mtbDays>-1</mtbDays>
-						
-					</li>
-				</hediffApplications>
 				<statFactors>
-				<ReadingSpeed>1.2</ReadingSpeed>
+					<ReadingSpeed>1.2</ReadingSpeed>
 					<!-- 阅读速度 -->
 					<MentalBreakThreshold>1.2</MentalBreakThreshold>
 					<!-- 精神崩溃阈值 -->
@@ -991,7 +960,7 @@ UR:异常commonality0.01
 					<!--技能熟练度-->
 					<Shooting>1</Shooting>
 					<Melee>1</Melee>
-				    <Intellectual>2</Intellectual>
+					<Intellectual>2</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -1001,10 +970,16 @@ UR:异常commonality0.01
 				<messageKey>QING_MWLS_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_ClearanceOrder</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
 		</modExtensions>
-		
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_JYS</defName>
 		<commonality>0.03</commonality>
@@ -1013,7 +988,6 @@ UR:异常commonality0.01
 				<label>&lt;color=#FFA500&gt;镜影师&lt;/color&gt;</label>
 				<description>[PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n&lt;color=#00FF00&gt;【技能】自我复制&lt;/color&gt;</description>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
-				
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1024,8 +998,4 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
-
-	
-	
 </Defs>

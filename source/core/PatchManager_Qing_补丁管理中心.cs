@@ -58,10 +58,7 @@ public static class Qing_PatchManager
         }
     }
 
-    /// <summary>
-    /// 快捷访问当前游戏的 Qing 特性管理器组件
-    /// </summary>
-    public static GameComponent_QingTraits Manager => Current.Game.GetComponent<GameComponent_QingTraits>();
+
 
     #region 特性变更相关补丁
 
@@ -80,8 +77,8 @@ public static class Qing_PatchManager
             _ = ___allTraits;
             if (___pawn == null) return;
 
-            // 调用特性管理器的处理逻辑
-            Qing_TraitManager.OnTraitAdded(___pawn, trait);
+            // 调用新框架的处理逻辑
+            TraitHediffUtility.OnTraitAdded(___pawn, trait);
         }
     }
 
@@ -99,8 +96,8 @@ public static class Qing_PatchManager
         {
             if (___pawn == null) return;
 
-            // 调用特性管理器的处理逻辑
-            Qing_TraitManager.OnTraitRemoved(___pawn, trait);
+            // 调用新框架的处理逻辑
+            TraitHediffUtility.OnTraitRemoved(___pawn, trait);
         }
     }
 
@@ -123,7 +120,7 @@ public static class Qing_PatchManager
         {
             if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
-            // 调用特性管理器的处理逻辑
+            // 调用特性管理工具的处理逻辑
             Qing_TraitManager.OnPawnDeath(__instance, dinfo);
         }
     }
@@ -141,7 +138,7 @@ public static class Qing_PatchManager
             _ = __instance;
             if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
 
-            // 调用特性管理器的处理逻辑
+            // 调用特性管理工具的处理逻辑
             Qing_TraitManager.OnPawnResurrected(___pawn);
         }
     }
@@ -600,11 +597,13 @@ public static class Qing_PatchManager
                     bool hasCorrespondingTrait = false;
                     
                     // 遍历当前所有特性，检查是否有特性会添加这个 hediff
+                    // 新框架：检查是否有对应的特性扩展配置
                     foreach (var trait in pawn.story.traits.allTraits)
                     {
-                        if (trait.CurrentData is TraitDegreeData_Qing qingData && qingData.hediffApplications != null)
+                        var hediffExtension = trait.def.GetModExtension<TraitHediffExtension>();
+                        if (hediffExtension?.hediffApplications != null)
                         {
-                            foreach (var app in qingData.hediffApplications)
+                            foreach (var app in hediffExtension.hediffApplications)
                             {
                                 if (app.hediffDef == hediff.def)
                                 {
