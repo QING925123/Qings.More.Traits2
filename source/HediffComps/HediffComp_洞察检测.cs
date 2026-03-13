@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Xml;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -114,26 +115,42 @@ namespace QING_Traits
             // 老存档使用Pawn引用作为key，新存档使用thingIDNumber作为key
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
-                List<Pawn> oldKeysList = null;
-                List<int> oldValuesList = null;
-                Scribe_Collections.Look(ref oldKeysList, "dailyNotifiedPawns_keys", LookMode.Reference);
-                Scribe_Collections.Look(ref oldValuesList, "dailyNotifiedPawns_values", LookMode.Value);
+                // 使用 CurXmlNode 检查是否存在老格式的数据节点
+                // 这种方式不会触发 LoadID 注册
+                bool hasOldKeysNode = Scribe.loader.curXmlParent["dailyNotifiedPawns_keys"] != null;
+                bool hasOldValuesNode = Scribe.loader.curXmlParent["dailyNotifiedPawns_values"] != null;
 
-                // 如果成功加载了老格式的数据，转换为新格式
-                if (oldKeysList != null && oldValuesList != null && oldKeysList.Count > 0)
+                // 只有当两个节点都存在时才尝试加载老格式数据
+                if (hasOldKeysNode && hasOldValuesNode)
                 {
-                    if (this.dailyNotifiedPawns == null)
-                    {
-                        this.dailyNotifiedPawns = [];
-                    }
+                    // 检查节点是否有实际的子元素（li节点）
+                    XmlNode keysNode = Scribe.loader.curXmlParent["dailyNotifiedPawns_keys"];
+                    bool hasActualData = keysNode.HasChildNodes;
 
-                    int count = Math.Min(oldKeysList.Count, oldValuesList.Count);
-                    for (int i = 0; i < count; i++)
+                    if (hasActualData)
                     {
-                        if (oldKeysList[i] != null && !oldKeysList[i].Dead)
+                        List<Pawn> oldKeysList = null;
+                        List<int> oldValuesList = null;
+                        Scribe_Collections.Look(ref oldKeysList, "dailyNotifiedPawns_keys", LookMode.Reference);
+                        Scribe_Collections.Look(ref oldValuesList, "dailyNotifiedPawns_values", LookMode.Value);
+
+                        // 如果成功加载了老格式的数据，转换为新格式
+                        if (oldKeysList != null && oldValuesList != null && oldKeysList.Count > 0)
                         {
-                            // 将Pawn引用转换为thingIDNumber
-                            this.dailyNotifiedPawns[oldKeysList[i].thingIDNumber] = oldValuesList[i];
+                            if (this.dailyNotifiedPawns == null)
+                            {
+                                this.dailyNotifiedPawns = [];
+                            }
+
+                            int count = Math.Min(oldKeysList.Count, oldValuesList.Count);
+                            for (int i = 0; i < count; i++)
+                            {
+                                if (oldKeysList[i] != null && !oldKeysList[i].Dead)
+                                {
+                                    // 将Pawn引用转换为thingIDNumber
+                                    this.dailyNotifiedPawns[oldKeysList[i].thingIDNumber] = oldValuesList[i];
+                                }
+                            }
                         }
                     }
                 }

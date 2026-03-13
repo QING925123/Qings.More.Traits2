@@ -333,16 +333,29 @@ public static class Qing_PatchManager
             if (PawnGenerator.IsBeingGenerated(___pawn))
             {
                 // 基因赋予通常 suppressConflicts 为 true，直接放行
+                // 其他强制添加方式也会设置 suppressConflicts 为 true
                 if (suppressConflicts) return true;
 
                 if (Qing_Mod.Settings != null)
                 {
                     TraitDegreeData data = trait.def.DataAtDegree(trait.Degree);
 
+                    // 关键修复：检查特性的原始 commonality
+                    // 如果原始值就是 0，说明该特性本来就是设计为强制添加的（如黑龙公主的特性）
+                    // 这类特性不应该被拦截，因为它们通过 forcedTraitsChance 等机制强制添加
+                    if (Qing_ModSettings.originalCommonalities.TryGetValue(data, out float originalVal))
+                    {
+                        if (originalVal <= 0f)
+                        {
+                            // 原始概率为 0，说明是强制添加特性，放行
+                            return true;
+                        }
+                    }
+
                     // 获取当前设置的绝对值
                     float currentVal = Qing_Mod.Settings.GetCommonality(trait.def, data);
 
-                    // 如果用户将几率设为 0 (禁用)，则无论来源如何，都强制拦截
+                    // 如果用户将几率设为 0 (禁用)，则拦截
                     if (currentVal <= 0f)
                     {
                         return false; // 拦截添加
@@ -444,6 +457,13 @@ public static class Qing_PatchManager
                 return;
             }
 
+            // 关键修复：只处理普通Pawn，任何特殊情况都跳过
+            // 避免影响其他mod的特殊特性添加方式（如黑龙公主、Alien Races等）
+            if (!IsNormalPawn(pawn))
+            {
+                return;
+            }
+
             int currentTraits = pawn.story.traits.allTraits.Count;
             int targetTraits = Rand.RangeInclusive(Qing_Mod.Settings.minTraitSlots, Qing_Mod.Settings.maxTraitSlots);
 
@@ -460,6 +480,89 @@ public static class Qing_PatchManager
                     pawn.story.traits.GainTrait(trait);
                 }
             }
+        }
+
+        /// <summary>
+        /// 检查是否为普通Pawn
+        /// 只处理通过标准方式生成的Pawn，任何特殊情况都跳过
+        /// </summary>
+        private static bool IsNormalPawn(Pawn pawn)
+        {
+            if (pawn == null || pawn.story == null)
+            {
+                return false;
+            }
+
+            // 检查1：PawnKindDef是否有强制特性（原版机制）
+            if (pawn.kindDef?.forcedTraits != null && pawn.kindDef.forcedTraits.Count > 0)
+            {
+                return false;
+            }
+
+            // 检查2：BackstoryDef是否有强制特性（原版机制）
+            var childhoodBackstory = pawn.story.Childhood;
+            if (childhoodBackstory != null && childhoodBackstory.forcedTraits != null && childhoodBackstory.forcedTraits.Count > 0)
+            {
+                return false;
+            }
+
+            var adulthoodBackstory = pawn.story.Adulthood;
+            if (adulthoodBackstory != null && adulthoodBackstory.forcedTraits != null && adulthoodBackstory.forcedTraits.Count > 0)
+            {
+                return false;
+            }
+
+            // 检查3：XenotypeDef是否有强制特性（Biotech原版机制）
+            if (ModsConfig.BiotechActive && pawn.genes != null)
+            {
+                foreach (var gene in pawn.genes.GenesListForReading)
+                {
+                    if (gene.Active && gene.def?.forcedTraits != null && gene.def.forcedTraits.Count > 0)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            // 检查4：如果特性数量已经很多（>3），可能是特殊角色，跳过
+            if (pawn.story.traits.allTraits.Count > 3)
+            {
+                return false;
+            }
+
+            // 检查5：检查是否为特殊种族（非人类）
+            if (pawn.def.defName != "Human")
+            {
+                return false;
+            }
+
+            // 检查6：检查是否为特殊PawnKind（如黑龙公主、特殊NPC等）
+            // 通过检查PawnKindDef的defName是否包含特殊标识
+            if (pawn.kindDef.defName.Contains("LBD_") || // 黑龙公主
+                pawn.kindDef.defName.Contains("Miraboreasu") ||
+                pawn.kindDef.defName.Contains("Special") ||
+                pawn.kindDef.defName.Contains("Unique"))
+            {
+                return false;
+            }
+
+            // 检查7：检查Backstory是否为特殊背景
+            if (childhoodBackstory != null && 
+                (childhoodBackstory.defName.Contains("LBD_") || 
+                 childhoodBackstory.defName.Contains("Miraboreasu")))
+            {
+                return false;
+            }
+
+            if (adulthoodBackstory != null && 
+                (adulthoodBackstory.defName.Contains("LBD_") || 
+                 adulthoodBackstory.defName.Contains("Miraboreasu")))
+            {
+                return false;
+            }
+
+            // 通过所有检查，确认为普通Pawn
+            return true;
         }
 
         /// <summary>

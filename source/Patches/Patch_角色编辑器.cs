@@ -184,8 +184,7 @@ namespace QING_Traits
             }
         }
 
-        // 用于追踪随机模式的标志
-        private static bool _isInRandomMode = false;
+        // 用于追踪随机模式的上一个角色
         private static Pawn _lastRandomPawn = null;
 
         /// <summary>
@@ -202,7 +201,6 @@ namespace QING_Traits
                 // 如果是新的随机操作（不同角色或第一次）
                 if (_lastRandomPawn != pawn)
                 {
-                    _isInRandomMode = true;
                     _lastRandomPawn = pawn;
 
                     Log.Message($"[角色编辑器] 检测到随机模式开始: {pawn.LabelShort}");
@@ -242,7 +240,6 @@ namespace QING_Traits
             else if (!random)
             {
                 // 非随机模式，重置标志
-                _isInRandomMode = false;
                 _lastRandomPawn = null;
             }
         }
