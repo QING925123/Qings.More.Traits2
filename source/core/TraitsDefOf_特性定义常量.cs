@@ -42,6 +42,7 @@ namespace QING_Traits
         public static StatDef QING_RangeCriticalChance;
         public static StatDef QING_MeleeStunChance;
         public static StatDef QING_RangeDodgeChance;
+        public static StatDef QING_BodyPartMaxHealthFactor;
 
         static QING_TraitsDefOf()
         {

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- 健康恢复状态 -->
+	<HediffDef>
+		<defName>QING_HealthRegen</defName>
+		<label>生命活力</label>
+		<description>身体充满活力，能够持续恢复各种生命需求。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_HealthRegen">
+				<!-- 恢复速率：每100帧恢复的基础值 -->
+				<regenRate>0.01</regenRate>
+				<!-- 恢复值配置 -->
+				<regenValues>
+					<!-- 食物 -->
+					<li>
+						<valueType>Food</valueType>
+						<regenAmount>0.02</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 休息 -->
+					<li>
+						<valueType>Rest</valueType>
+						<regenAmount>0.02</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 舒适度 -->
+					<li>
+						<valueType>Comfort</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 心情 -->
+					<li>
+						<valueType>Mood</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 娱乐 -->
+					<li>
+						<valueType>Joy</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 美感 -->
+					<li>
+						<valueType>Beauty</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>false</enabled>
+					</li>
+				</regenValues>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

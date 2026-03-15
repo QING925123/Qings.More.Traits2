@@ -10,6 +10,7 @@
 	<QING_TraitItem_InvalidTarget>无效的目标。</QING_TraitItem_InvalidTarget>
 	<QING_TraitItem_AlreadyHasTrait>目标已有该特性。</QING_TraitItem_AlreadyHasTrait>
 	<QING_TraitItem_ConflictTrait>目标已有同类型的特性（不同等级）。</QING_TraitItem_ConflictTrait>
+	<QING_TraitItem_ConflictWithTrait>{0} 与 {1} 冲突，无法执行注入。</QING_TraitItem_ConflictWithTrait>
 	
 	<!-- 特性提取相关消息 -->
 	<QING_Message_ExtractSuccess>{0} 成功从 {1} 提取了 {2} 特性。</QING_Message_ExtractSuccess>

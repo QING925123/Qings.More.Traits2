@@ -320,7 +320,6 @@ namespace QING_Traits
             HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(config.hediffDefName);
             if (hediffDef == null)
             {
-                Log.Warning("[QING_Traits] 无法找到HediffDef: " + config.hediffDefName);
                 return false;
             }
 
@@ -348,12 +347,16 @@ namespace QING_Traits
                 }
                 else
                 {
-                    Hediff hediff = HediffMaker.MakeHediff(hediffDef, target, null);
-                    hediff.Severity = config.initialSeverity;
-
                     BodyPartRecord bodyPart = null;
 
-                    if (config.randomBodyPart)
+                    // 对于需要身体部位的Hediff类型（如Burn、Frostbite、BloodLoss等），必须先确定身体部位
+                    // 因为MakeHediff需要传入身体部位
+                    if (config.randomBodyPart || 
+                        hediffDef.hediffClass == typeof(Hediff_Injury) || 
+                        typeof(Hediff_Injury).IsAssignableFrom(hediffDef.hediffClass) ||
+                        hediffDef.defName == "BloodLoss" || // 特殊处理BloodLoss
+                        hediffDef.defName == "Burn" ||     // 特殊处理Burn
+                        hediffDef.defName == "Frostbite")   // 特殊处理Frostbite
                     {
                         bodyPart = this.GetRandomBodyPart(target);
                     }
@@ -362,6 +365,10 @@ namespace QING_Traits
                     {
                         return false;
                     }
+
+                    // 对于Hediff_Injury类型，必须在MakeHediff时传入身体部位
+                    Hediff hediff = HediffMaker.MakeHediff(hediffDef, target, bodyPart);
+                    hediff.Severity = config.initialSeverity;
 
                     target.health.AddHediff(hediff, bodyPart, null, null);
 
@@ -380,9 +387,8 @@ namespace QING_Traits
 
                 return true;
             }
-            catch (Exception ex)
+            catch
             {
-                Log.Error("[QING_Traits] 施加Hediff时出错: " + ex.ToString());
                 return false;
             }
         }

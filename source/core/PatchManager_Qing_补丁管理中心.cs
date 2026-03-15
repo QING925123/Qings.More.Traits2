@@ -37,7 +37,9 @@ public static class Qing_PatchManager
     }
 
     /// <summary>
-    /// 补丁：在 ModSettings 读取完成后应用价格设置
+    /// 补丁：在 ModSettings 读取完成后应用设置
+    /// 注意：主要的设置应用逻辑已移至 Qing_Mod 构造函数中的 LongEventHandler.ExecuteWhenFinished()
+    /// 此补丁作为备用，确保在存档加载时也能正确应用设置
     /// </summary>
     public static class ModSettings_ExposeData_Patch
     {
@@ -46,14 +48,16 @@ public static class Qing_PatchManager
             // 确保是 Qing_ModSettings 类型
             if (__instance is not Qing_ModSettings qingSettings) return;
 
-            // 在读取数据后应用价格设置
+            // 在读取数据后应用设置
             // Scribe.mode 可能为 PostLoadInit 或 LoadingVars
             if (Scribe.mode == LoadSaveMode.PostLoadInit || Scribe.mode == LoadSaveMode.LoadingVars)
             {
+                // 存档加载时重新应用设置
+                qingSettings.ApplySettings();
                 qingSettings.ApplyPriceSettings();
 
                 if (qingSettings.ShowDebugLog)
-                    Log.Message("[QING_Traits] ModSettings 读取完成，已应用价格偏移设置");
+                    Log.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
             }
         }
     }
@@ -211,7 +215,8 @@ public static class Qing_PatchManager
     }
 
     /// <summary>
-    /// 补丁：特性攻击效果
+    /// 补丁：近战攻击效果（实际造成伤害时触发）
+    /// 修复：只有当攻击实际造成伤害时才施加状态，护盾拦截/闪避时不触发
     /// </summary>
     [HarmonyPatch(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget")]
     public static class MeleeAttackDamage_Patch
@@ -219,8 +224,14 @@ public static class Qing_PatchManager
         [HarmonyPostfix]
         public static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance, DamageWorker.DamageResult __result)
         {
+            // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
+            if (__result == null || __result.totalDamageDealt <= 0f)
+            {
+                return;
+            }
+
             // 如果攻击成功且目标存在
-            if (__result != null && __instance.CasterPawn != null && target.Thing is Pawn targetPawn)
+            if (__instance.CasterPawn != null && target.Thing is Pawn targetPawn)
             {
                 // 尝试触发攻击效果
                 TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true);
@@ -229,19 +240,39 @@ public static class Qing_PatchManager
     }
 
     /// <summary>
-    /// 补丁：远程攻击效果
+    /// 补丁：远程攻击效果（实际造成伤害时触发）
+    /// 修复：只有当攻击实际造成伤害时才施加状态，护盾拦截时不触发
+    /// 通过补丁 TakeDamage 方法，检查 totalDamageDealt 来判断是否实际造成伤害
     /// </summary>
-    [HarmonyPatch(typeof(Verb_LaunchProjectile), "TryCastShot")]
-    public static class RangedAttack_Patch
+    [HarmonyPatch(typeof(Thing), "TakeDamage")]
+    public static class Thing_TakeDamage_Patch
     {
         [HarmonyPostfix]
-        public static void Postfix(bool __result, Verb __instance)
+        public static void Postfix(Thing __instance, DamageInfo dinfo, DamageWorker.DamageResult __result)
         {
-            // 如果攻击成功且目标存在
-            if (__result && __instance.CurrentTarget.HasThing && __instance.CasterPawn != null && __instance.CurrentTarget.Thing is Pawn targetPawn)
+            // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
+            if (__result == null || __result.totalDamageDealt <= 0f)
             {
+                return;
+            }
+
+            // 只处理远程武器造成的伤害
+            if (dinfo.Weapon == null || !dinfo.Weapon.IsRangedWeapon)
+            {
+                return;
+            }
+
+            // 检查目标和攻击者
+            if (__instance is Pawn targetPawn && dinfo.Instigator is Pawn instigatorPawn)
+            {
+                // 不处理自我伤害
+                if (targetPawn == instigatorPawn)
+                {
+                    return;
+                }
+
                 // 尝试触发攻击效果
-                TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, false);
+                TryTriggerAttackEffect(instigatorPawn, targetPawn, false);
             }
         }
     }

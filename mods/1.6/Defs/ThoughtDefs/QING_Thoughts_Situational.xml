@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================================================== 心情特性 - Thought_Situational 类型 ==================================================== -->
+	<!-- 虚天同契：需要异象DLC -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>Thought_XuTianTongQi</defName>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_XuTianTongQi</workerClass>
+		<stages>
+			<li>
+				<label>虚天同契</label>
+				<description>一种特殊的存在让周围人感到心神愉悦，如同天地共鸣。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef>
+		<defName>QING_QTYS_Thought</defName>
+		 <!-- ===================== 群体意识 ===================== -->
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_GroupConsciousness</workerClass>
+		<stages>
+			<li>
+				<label>共鸣初现</label>
+				<description>隐约感受到群体意识的脉动，如同远处传来的微弱心跳。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+			<li>
+				<label>精神同步</label>
+				<description>思维开始与集体节奏共振，每个决定都带着奇妙的协调感。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+			<li>
+				<label>意识网络</label>
+				<description>能清晰感知到群体思维节点的连接，信息如光点般在神经中流转。</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+			<li>
+				<label>思维共鸣</label>
+				<description>无需语言就能理解同伴的意图，仿佛共享着同一个大脑皮层。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+			<li>
+				<label>群体意志</label>
+				<description>个体意识逐渐融入集体洪流，每个行动都充满超越自我的力量。</description>
+				<baseMoodEffect>25</baseMoodEffect>
+			</li>
+			<li>
+				<label>心灵共振</label>
+				<description>思维波完美同步，能在瞬间完成复杂的群体协作。</description>
+				<baseMoodEffect>30</baseMoodEffect>
+			</li>
+			<li>
+				<label>超感链接</label>
+				<description>闭眼就能看到由思维光线编织成的三维网络，每个节点都清晰可辨。</description>
+				<baseMoodEffect>35</baseMoodEffect>
+			</li>
+			<li>
+				<label>集体潜意识</label>
+				<description>记忆与梦境开始交融，能随意调取群体知识库中的技能片段。</description>
+				<baseMoodEffect>40</baseMoodEffect>
+			</li>
+			<li>
+				<label>蜂群思维</label>
+				<description>个体与集体的界限完全消失，如同器官般融入超级意识体。</description>
+				<baseMoodEffect>45</baseMoodEffect>
+			</li>
+			<li>
+				<label>超维意识</label>
+				<description>突破物质限制的思维状态，能同时感知所有群体成员的过去与未来。</description>
+				<baseMoodEffect>50</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	 <!-- ===================== 灵压 ===================== -->
+	<ThoughtDef>
+		<defName>QING_LY_Thought</defName>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_Reiatsu</workerClass>
+		<durationDays>0</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>灵压震慑（弱）</label>
+				<description>侦测到1个敌对灵能单位的灵压波动，神经末梢产生刺痛感。这种源自虚境的压迫感让人坐立不安。</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+			<li>
+				<label>灵压震慑（中）</label>
+				<description>2个敌对灵能单位同时释放的灵压产生共振效应，如同无形的手扼住喉咙。每个动作都需要额外意志力来克服战栗。</description>
+				<baseMoodEffect>-40</baseMoodEffect>
+			</li>
+			<li>
+				<label>灵压震慑（强）</label>
+				<description>3个以上灵压源形成的复合力场，使空气都变得粘稠如胶。视觉开始扭曲，耳边持续回荡着虚境的尖啸。</description>
+				<baseMoodEffect>-60</baseMoodEffect>
+			</li>
+		</stages>
+		<nullifyingTraits>
+			<li>QING_XZBL</li>
+			<!-- 心智堡垒 -->
+		</nullifyingTraits>
+	</ThoughtDef>
+	 <!-- ===================== 死亡共鸣 ===================== -->
+	<ThoughtDef>
+		<defName>QING_SWGM_Thought</defName>
+		<workerClass>QING_Traits.ThoughtWorker_DeathResonance</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>死亡欣喜（弱）</label>
+				<description>(1-4具尸体)周围的死亡让这个角色感到奇特的愉悦。</description>
+				<baseMoodEffect>+5</baseMoodEffect>
+			</li>
+			<li>
+				<label>死亡兴奋（中）</label>
+				<description>(5-9具尸体)越来越多的尸体让这个角色感到兴奋。</description>
+				<baseMoodEffect>+10</baseMoodEffect>
+			</li>
+			<li>
+				<label>死亡狂喜（强）</label>
+				<description>(10-14具尸体)大量的尸体让这个角色感到强烈的快感。</description>
+				<baseMoodEffect>+15</baseMoodEffect>
+			</li>
+			<li>
+				<label>死寂欢愉（极强）</label>
+				<description>(15+具尸体)堆积如山的尸体让这个角色达到精神高潮。</description>
+				<baseMoodEffect>+20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	 <!-- ===================== 弥达斯之心 ===================== -->
+	<ThoughtDef>
+		<defName>QING_MDSZX_Thought</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MidasDesire</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<!-- 阶段0: <200黄金 -->
+			<li>
+				<label>✦黄金饥渴({0}/200)✦</label>
+				<description>{PAWN_nameDef}因仅有少量黄金而焦虑不安。</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<!-- 阶段1: 200-499 -->
+			<li>
+				<label>✦黄金期待({0}/500)✦</label>
+				<description>殖民地现有的一定单位黄金让{PAWN_nameDef}感到不安...</description>
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+			<!-- 阶段2: 500-999 -->
+			<li>
+				<label>✦黄金愉悦({0}/1000)✦</label>
+				<description>见到大量黄金，{PAWN_nameDef}露出了笑容，但还想要更多！</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+			<!-- 阶段3: 1000-2999 -->
+			<li>
+				<label>✦黄金盛景({0}/3000)✦</label>
+				<description>闪闪发光的黄金令整座殖民地欢欣鼓舞！</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+			<!-- 阶段4: 3000+ -->
+			<li>
+				<label>✦黄金天堂({0})✦</label>
+				<description>巨量的黄金！{PAWN_nameDef}觉得这里简直是弥达斯王国！</description>
+				<baseMoodEffect>25</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 眷雨者 ===================== -->
+	<ThoughtDef>
+		<defName>RainLoverMood</defName>
+		<workerClass>QING_Traits.ThoughtWorker_RainLover</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_JYZ</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0：喜欢的天气（+10心情） -->
+			<li>
+				<label>雨之慰藉</label>
+				<description>雨声的节奏让{PAWN_nameDef}感到平静安宁，{PAWN_pronoun}与雨的韵律产生了奇妙的和谐共鸣。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+			<!-- 阶段1：其他天气（-3心情） -->
+			<li>
+				<label>渴望雨露</label>
+				<description>{PAWN_nameDef}渴望听到雨滴拍打屋顶的声音，现在的天气让{PAWN_objective}感到些许焦躁不安。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 独狼 ===================== -->
+	<ThoughtDef>
+		<defName>LoneWolfSocial</defName>
+		<workerClass>QING_Traits.ThoughtWorker_LoneWolf</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_DL</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0：独处时的正面效果 -->
+			<li>
+				<label>享受独处</label>
+				<description>{PAWN_nameDef}的心脏与大地脉动共鸣。</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+			<!-- 阶段1：有人时的负面效果 -->
+			<li>
+				<label>厌恶喧嚣</label>
+				<description>周围人类的存在让{PAWN_objective}感到烦躁。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 情绪辐振 ===================== -->
+	<ThoughtDef>
+		<defName>QING_QXFZEffect</defName>
+		<workerClass>QING_Traits.ThoughtWorker_QXFZ</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>情绪共鸣(温暖)</label>
+				<description>因情绪辐振者——{0}的情绪处于极佳状态（80%＜心情），{1}感到殖民地氛围变得温暖而积极。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+			<li>
+				<label>情绪共鸣(愉悦)</label>
+				<description>因情绪辐振者——{0}的情绪处于良好状态（50%＜心情＜80%），{1}感到殖民地氛围愉悦轻松。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+			<li>
+				<label>情绪共鸣(沉闷)</label>
+				<description>因情绪辐振者——{0}的情绪处于低落状态（20%＜心情＜50%），{1}感到殖民地氛围沉闷而平和。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>情绪共鸣(压抑)</label>
+				<description>因情绪辐振者——{0}的情绪处于失望状态（心情＜20%），{1}感到殖民地氛围略显压抑。</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<li>
+				<label>情绪共鸣(崩溃)</label>
+				<description>因情绪辐振者——{0}陷入精神崩溃，{1}感到殖民地氛围极度压抑。</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 低温感知 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_LowTemperatureSensitive1</defName>
+		<workerClass>QING_Traits.ThoughtWorker_LowTemperatureSensitive</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>凉爽</label>
+				<description>环境温度宜人，让人感到舒适自在。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_YRSY</li>
+			<!-- 寒凉适应 -->
+			<li>QING_JHSY</li>
+			<!-- 极寒适应 -->
+			<li>QING_ZRTH</li>
+			<!-- 自然调和 -->
+		</requiredTraits>
+	</ThoughtDef>
+	<ThoughtDef>
+		<defName>QING_T_LowTemperatureSensitive2</defName>
+		<workerClass>QING_Traits.ThoughtWorker_LowTemperatureSensitive</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>冷死了</label>
+				<description>环境温度过低，让人感到寒冷不适。</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_YRSY</li>
+			<!-- 炎热适应 -->
+			<li>QING_KRSY</li>
+			<!-- 酷热适应 -->
+		</requiredTraits>
+	</ThoughtDef>
+	<!-- ===================== 高温感知 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_HighTemperatureSensitive1</defName>
+		<workerClass>QING_Traits.ThoughtWorker_HighTemperatureSensitive</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>温暖</label>
+				<description>环境温度温暖舒适，让人感到放松愉悦。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_YRSY</li>
+			<!-- 炎热适应 -->
+			<li>QING_KRSY</li>
+			<!-- 酷热适应 -->
+			<li>QING_ZRTH</li>
+			<!-- 自然调和 -->
+		</requiredTraits>
+	</ThoughtDef>
+	<ThoughtDef>
+		<defName>QING_T_HighTemperatureSensitive2</defName>
+		<workerClass>QING_Traits.ThoughtWorker_HighTemperatureSensitive</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>热死了</label>
+				<description>环境温度过高，让人感到炎热难耐。</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_YRSY</li>
+			<!-- 寒凉适应 -->
+			<li>QING_JHSY</li>
+			<!-- 极寒适应 -->
+		</requiredTraits>
+	</ThoughtDef>
+
+	<!-- ===================== 虔信 ===================== -->
+	<!-- 遇到机械体的心情惩罚（情境类） -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_QX_NearMechanoids</defName>
+		<workerClass>QING_Traits.ThoughtWorker_QING_QX_NearMechanoids</workerClass>
+		<requiredTraits>
+			<li>QING_QX</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>少量机械体</label>
+				<description>我们的殖民地居然有亵渎神明的机械体？！</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>中等数量机械体</label>
+				<description>天哪！物我们的殖民地已经到了无可救药的地步！</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<li>
+				<label>大量机械体</label>
+				<description>我对这些亵渎神灵的铁疙瘩简直感到作呕！</description>
+				<baseMoodEffect>-15</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

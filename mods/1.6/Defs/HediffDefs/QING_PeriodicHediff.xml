@@ -142,7 +142,8 @@
 		</stages>
 	</HediffDef>
 
-		<HediffDef>
+
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_Hediff_Renewal</defName>
 		<label>焕新</label>
 		<description>一种纯净的超凡微械赋予的无与伦比的生命力</description>
@@ -153,7 +154,6 @@
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
 				<hediffGiveConfigs>
-			
 					<li>
 						<hediffDef>DeathRefusal</hediffDef>
 						<intervalTicks>900000</intervalTicks>
@@ -162,7 +162,6 @@
 						<removeOldHediff>true</removeOldHediff>
 						<showMessage>false</showMessage>
 					</li>
-				
 				</hediffGiveConfigs>
 			</li>
 		</comps>

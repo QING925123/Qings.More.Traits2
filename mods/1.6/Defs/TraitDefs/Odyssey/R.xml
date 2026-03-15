@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_FXJZ</defName>
+		<forcedPassions>
+			<!--热情;b ;/b-->
+			<li>Construction</li>
+			<li>Mining</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Mining</li>
+			<li>Constructing</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>繁星居者</label>
+				<description>{PAWN_nameDef}体内流淌着被群星祝福的血脉。基因测序显示其细胞中含有未知的星尘催化剂，当{PAWN_possessive}站在夜空下时，皮肤会隐约泛出银河般的微光。古老的太空传说提及过这类存在——他们能在真空中漫步，因为宇宙本就是他们的故乡。</description>
+				<statOffsets>
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.9</VacuumResistance>
+					<!--真空抗性-->
+					<MiningSpeed>0.1</MiningSpeed>
+					<!--采矿速度系数-->
+					<ConstructionSpeed>0.1</ConstructionSpeed>
+					<!--建造工作速度-->
+				</statOffsets>
+				<skillGains>
+					<Construction>4</Construction>
+					<Mining>2</Mining>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	
+</Defs>

@@ -10,6 +10,7 @@
 5. <QING_RangeCriticalChance>1</QING_RangeCriticalChance> 远程武器暴击几率
 6. <QING_MeleeStunChance>1</QING_MeleeStunChance> 近战攻击击晕几率
 7. <QING_RangeDodgeChance>1</QING_RangeDodgeChance> 子弹闪避几率
+8. <QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor> 部位血量乘数
 
 这些属性通过StatPart系统应用到角色和武器上，允许角色特性直接影响战斗、生存和工作性能。
 -->
@@ -20,7 +21,7 @@
     <StatDef>
         <defName>QING_WeaponRangeFactor</defName>      
         <label>射程倍率</label>                      
-        <description>远程武器射程提升倍率.</description>  
+        <description>影响持有远程武器射程倍率.</description>  
         <category>PawnCombat</category>               <!-- 属性分类（战斗相关） -->
         <defaultBaseValue>1</defaultBaseValue>        <!-- 默认基础值（无影响） -->
         <minValue>0.01</minValue>                     <!-- 最小值（防止射程过小） -->
@@ -39,18 +40,18 @@
     <StatDef>
         <defName>QING_RangeWeaponArmorPenetrationFactor</defName>
         <label>远程穿甲倍率</label>                           
-        <description>远程武器护甲穿透提升倍率.</description>        
-        <category>PawnCombat</category>                       <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>1</defaultBaseValue>                <!-- 默认基础值（无影响） -->
-        <minValue>0.01</minValue>                             <!-- 最小值（防止穿甲过低） -->
-        <hideAtValue>1</hideAtValue>                          <!-- 值为1时隐藏（无变化） -->
-        <displayPriorityInCategory>3332</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>            <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>             <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>                  <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>             <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>                <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>     <!-- 可在场景编辑器中随机化 -->
+        <description>影响持有远程武器护甲穿透倍率.</description>        
+        <category>PawnCombat</category>                    
+        <defaultBaseValue>1</defaultBaseValue>                
+        <minValue>0.01</minValue>                         
+        <hideAtValue>1</hideAtValue>                       
+        <displayPriorityInCategory>3332</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>         
+        <showOnHumanlikes>true</showOnHumanlikes>            
+        <showOnAnimals>false</showOnAnimals>                  
+        <showOnMechanoids>true</showOnMechanoids>           
+        <showOnEntities>false</showOnEntities>             
+        <scenarioRandomizable>true</scenarioRandomizable>    
     </StatDef>
 
     <!-- 近战穿甲倍率 -->
@@ -58,18 +59,18 @@
     <StatDef>
         <defName>QING_MeleeWeaponArmorPenetrationFactor</defName> 
         <label>近战穿甲倍率</label>                             
-        <description>近战武器护甲穿透提升倍率.</description>        
-        <category>PawnCombat</category>                        <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>1</defaultBaseValue>                 <!-- 默认基础值（无影响） -->
-        <minValue>0.01</minValue>                              <!-- 最小值（防止穿甲过低） -->
-        <hideAtValue>1</hideAtValue>                           <!-- 值为1时隐藏（无变化） -->
-        <displayPriorityInCategory>3330</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>             <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>              <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>                   <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>              <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>                 <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>      <!-- 可在场景编辑器中随机化 -->
+        <description>影响持有近战武器护甲穿透倍率.</description>        
+        <category>PawnCombat</category>                      
+        <defaultBaseValue>1</defaultBaseValue>             
+        <minValue>0.01</minValue>                            
+        <hideAtValue>1</hideAtValue>                         
+        <displayPriorityInCategory>3330</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>         
+        <showOnHumanlikes>true</showOnHumanlikes>          
+        <showOnAnimals>false</showOnAnimals>             
+        <showOnMechanoids>true</showOnMechanoids>           
+        <showOnEntities>false</showOnEntities>              
+        <scenarioRandomizable>true</scenarioRandomizable>     
     </StatDef>
 
     <!-- 远程武器伤害倍率 -->
@@ -77,18 +78,18 @@
     <StatDef>
         <defName>QING_RangedWeaponDamageFactor</defName>      
         <label>远程武器伤害倍率</label>                     
-        <description>远程武器伤害提升倍率.</description>  
-        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>1</defaultBaseValue>           <!-- 默认基础值（无影响） -->
-        <minValue>0.01</minValue>                        <!-- 最小值（防止伤害过低） -->
-        <hideAtValue>1</hideAtValue>                     <!-- 值为1时隐藏（无变化） -->
-        <displayPriorityInCategory>3325</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+        <description>影响持有远程武器的伤害</description>  
+        <category>PawnCombat</category>               
+        <defaultBaseValue>1</defaultBaseValue>         
+        <minValue>0.01</minValue>                 
+        <hideAtValue>1</hideAtValue>                   
+        <displayPriorityInCategory>3325</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>  
+        <showOnHumanlikes>true</showOnHumanlikes>     
+        <showOnAnimals>false</showOnAnimals>           
+        <showOnMechanoids>true</showOnMechanoids>       
+        <showOnEntities>false</showOnEntities>         
+        <scenarioRandomizable>true</scenarioRandomizable> 
     </StatDef>
 
     <!-- 远程武器暴击几率 -->
@@ -96,18 +97,18 @@
     <StatDef>
         <defName>QING_RangeCriticalChance</defName>       
         <label>远程武器暴击几率</label>                    
-        <description>远程武器暴击几率提升. 暴击造成1.5倍伤害（大概率摧毁肢体）.</description> 
-        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
-        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
-        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
-        <displayPriorityInCategory>3335</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+        <description>影响持有远程武器暴击几率. 暴击造成1.5倍伤害（大概率摧毁肢体）.</description> 
+        <category>PawnCombat</category>                 
+        <defaultBaseValue>0</defaultBaseValue>         
+        <minValue>0</minValue>                          
+        <hideAtValue>0</hideAtValue>                     
+        <displayPriorityInCategory>3335</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>   
+        <showOnHumanlikes>true</showOnHumanlikes>     
+        <showOnAnimals>false</showOnAnimals>           
+        <showOnMechanoids>true</showOnMechanoids>     
+        <showOnEntities>false</showOnEntities>          
+        <scenarioRandomizable>true</scenarioRandomizable> 
     </StatDef>
 
     <!-- 近战攻击击晕几率 -->
@@ -116,17 +117,17 @@
         <defName>QING_MeleeStunChance</defName>           
         <label>近战攻击击晕几率</label>                  
         <description>近战攻击击晕目标的几率提升.</description> 
-        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
-        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
-        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
-        <displayPriorityInCategory>3336</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+        <category>PawnCombat</category>                 
+        <defaultBaseValue>0</defaultBaseValue>           
+        <minValue>0</minValue>                          
+        <hideAtValue>0</hideAtValue>                  
+        <displayPriorityInCategory>3336</displayPriorityInCategory> 
+        <toStringStyle>PercentZero</toStringStyle>     
+        <showOnHumanlikes>true</showOnHumanlikes>        
+        <showOnAnimals>false</showOnAnimals>         
+        <showOnMechanoids>true</showOnMechanoids>       
+        <showOnEntities>false</showOnEntities>           
+        <scenarioRandomizable>true</scenarioRandomizable> 
     </StatDef>
 
     <!-- 子弹闪避几率 -->
@@ -135,17 +136,36 @@
         <defName>QING_RangeDodgeChance</defName>         
         <label>子弹闪避几率</label>                      
         <description>角色对投射物的闪避几率提升.</description> 
-        <category>PawnCombat</category>                   <!-- 属性分类（战斗相关） -->
-        <defaultBaseValue>0</defaultBaseValue>            <!-- 默认基础值（无影响） -->
-        <minValue>0</minValue>                            <!-- 最小值（防止负值） -->
-        <hideAtValue>0</hideAtValue>                      <!-- 值为0时隐藏（无变化） -->
-        <displayPriorityInCategory>3337</displayPriorityInCategory> <!-- 显示优先级 -->
-        <toStringStyle>PercentZero</toStringStyle>        <!-- 显示样式（百分比） -->
-        <showOnHumanlikes>true</showOnHumanlikes>         <!-- 在人类like身上显示 -->
-        <showOnAnimals>false</showOnAnimals>              <!-- 在动物身上不显示 -->
-        <showOnMechanoids>true</showOnMechanoids>         <!-- 在机械人身上显示 -->
-        <showOnEntities>false</showOnEntities>            <!-- 在其他实体上不显示 -->
-        <scenarioRandomizable>true</scenarioRandomizable>  <!-- 可在场景编辑器中随机化 -->
+        <category>PawnCombat</category>                  
+        <defaultBaseValue>0</defaultBaseValue>           
+        <minValue>0</minValue>                          
+        <hideAtValue>0</hideAtValue>                  
+        <displayPriorityInCategory>3337</displayPriorityInCategory> 
+        <toStringStyle>PercentZero</toStringStyle>      
+        <showOnHumanlikes>true</showOnHumanlikes>        
+        <showOnAnimals>false</showOnAnimals>           
+        <showOnMechanoids>true</showOnMechanoids>      
+        <showOnEntities>false</showOnEntities>           
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 部位血量乘数 -->
+    <!-- 此属性影响每个身体部位的最大生命值，值大于1时增加血量，小于1时减少血量 -->
+    <StatDef>
+        <defName>QING_BodyPartMaxHealthFactor</defName>      
+        <label>部位血量乘数</label>                      
+        <description>每个身体部位最大生命值的倍率. 也可以理解为部位的耐久度.</description>  
+        <category>PawnHealth</category>             
+        <defaultBaseValue>1</defaultBaseValue>     
+        <minValue>0.05</minValue>                  
+        <hideAtValue>1</hideAtValue>               
+        <displayPriorityInCategory>4298</displayPriorityInCategory> 
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>  
+        <showOnAnimals>true</showOnAnimals>          
+        <showOnMechanoids>true</showOnMechanoids>   
+        <showOnEntities>true</showOnEntities>        
+        <scenarioRandomizable>true</scenarioRandomizable>
     </StatDef>
 
 </Defs>

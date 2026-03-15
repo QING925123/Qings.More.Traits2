@@ -46,8 +46,8 @@ namespace QING_Traits
         // 消耗系统
         /// <summary>是否启用消耗系统</summary>
         public bool enableConsumption = false;
-        /// <summary>消耗类型：Food（食物）、Rest（休息）、Comfort（舒适度）、Outdoors（室外）、Indoors（室内）、Joy（娱乐）、Beauty（美观）</summary>
-        public string consumptionType = "hunger";
+        /// <summary>消耗类型：使用枚举替代字符串，提供类型安全</summary>
+        public ShieldResourceType consumptionType = ShieldResourceType.Food;
         /// <summary>被击中时的消耗值（百分比）</summary>
         public float hitConsumptionAmount = 1f;
         /// <summary>资源消耗速度（每秒）：控制护盾恢复时的资源消耗速率</summary>

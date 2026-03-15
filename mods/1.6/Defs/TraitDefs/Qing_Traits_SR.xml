@@ -1,0 +1,1540 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 颜色标签体系：
+
+B:劣等#8B8989灰
+N:普通#FFFFFF白              
+R:稀有#1E90FF蓝
+SR:史诗#9B30FF紫
+SSR:传说#FFA500橙
+UR:异常#FF3030红   							
+-->
+	<!-- 概率
+B:劣等commonality0.15
+N:普通commonality0.6                  
+R:稀有commonality0.2
+SR:史诗commonality0.1
+SSR:传说commonality0.03
+UR:异常commonality0.01   
+
+
+-->
+	<!-- ===== 史诗特性 ===== -->
+	<TraitDef>
+		<defName>QING_DYZ</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+			<li>Social</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>典狱长</label>
+				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】对一名囚犯严刑拷打，清除死忠&lt;/color&gt;</description>
+				<statOffsets>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.85</ArrestSuccessChance>
+					<!--拘捕成功率-->
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.85</SuppressionPower>
+					<!--镇压能力乘数-->
+				</statOffsets>
+				<statFactors>
+					<ActivitySuppressionRate MayRequire="Ludeon.RimWorld.Anomaly">1.85</ActivitySuppressionRate>
+					<!--异常实体抑制速度-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Social>4</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>TortureInterrogation</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+			<li>Social</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_NLZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_MQRC</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+			<li>Construction</li>
+			<li>Mining</li>
+			<li>Cooking</li>
+			<li>Plants</li>
+			<li>Animals</li>
+			<li>Crafting</li>
+			<li>Artistic</li>
+			<li>Medicine</li>
+			<li>Social</li>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>满腔热忱</label>
+				<description>{PAWN_nameDef}像永不停歇的溪流般充满活力，{PAWN_possessive}会热情地向铁匠学习打铁、跟农夫请教种地、主动帮厨娘准备饭菜。虽然每件事都做得不甚熟练，但{PAWN_pronoun}脸上永远挂着真挚的笑容。\n\n&lt;color=#00FF00&gt;获得所有技能热情。&lt;/color&gt;</description>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>-1</Shooting>
+					<Melee>-1</Melee>
+					<Construction>-1</Construction>
+					<Mining>-1</Mining>
+					<Cooking>-1</Cooking>
+					<Plants>-1</Plants>
+					<Animals>-1</Animals>
+					<Crafting>-1</Crafting>
+					<Artistic>-1</Artistic>
+					<Medicine>-1</Medicine>
+					<Social>-1</Social>
+					<Intellectual>-1</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>AllWork</li>
+			<!--全部-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_GBZY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SYZY</defName>
+		<degreeDatas>
+			<li>
+				<label>实用主义</label>
+				<description>{PAWN_nameDef}曾在无数个街垒战中挥洒热血，最终却只换来熄灭的篝火与破碎的理想。如今{PAWN_pronoun}只相信锻炉的轰鸣与收割机的声响——在{PAWN_possessive}眼中，一颗螺丝钉比千万句口号更有价值。\n\n&lt;color=#00FF00&gt;忧心忡忡的同时对大量的情绪免疫；【健康状态】生病或受伤时大幅降低崩溃临界值&lt;/color&gt;</description>
+				<mentalBreakInspirationGainSet>
+					<!--崩溃后激发灵感-->
+					<li>Frenzy_Go</li>
+				</mentalBreakInspirationGainSet>
+				<statOffsets>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<PainShockThreshold>0.1</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<MentalBreakThreshold>-0.1</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Clenchingteeth</hediffDef>
+						<!-- 健康状态定义 -->
+						<onlyWhenSick>true</onlyWhenSick>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_DQRZ</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>大巧若拙</label>
+				<description>{PAWN_nameDef}的工艺手法看似笨拙，却总能化腐朽为神奇。{PAWN_possessive}用生满老茧的双手打造出的器具，连最资深的工匠都难以模仿其中的精髓\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+				<statFactors>
+					<GeneralLaborSpeed>2</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>8</Crafting>
+					<Artistic>-3</Artistic>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CraftsmanAlliance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_LYCY</defName>
+		<forcedPassions>
+			<li>Artistic</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>镂月裁云</label>
+				<description>{PAWN_nameDef}的双眼能捕捉世间最微妙的光影变化，{PAWN_possessive}指尖下的雕塑能让顽石绽放生命。当普通工匠还在临摹现实时，{PAWN_pronoun}已用陶土捏出了风的形状——这种超凡的审美天赋，让{PAWN_nameDef}的作品总是带着几分不属于人间的灵气。\n\n&lt;color=#00FF00&gt;【健康状态】自动修复服装&lt;/color&gt;</description>
+				<statFactors>
+					<GeneralLaborSpeed>1.5</GeneralLaborSpeed>
+					<!--普通工作速度系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Artistic>8</Artistic>
+					<Crafting>-3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_AutoRepair_LYCY</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Artistic</li>
+			<!--艺术-->
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YJZS</defName>
+		<forcedPassions>
+			<li>Construction</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>营建之术</label>
+				<description>{PAWN_nameDef}能仅凭目测就搭起最稳固的房梁，{PAWN_possessive}建造的屋舍历经风雨仍屹立不倒。可当屋顶漏雨时，{PAWN_pronoun}宁可拆了重建也不愿修补——在{PAWN_nameDef}眼中，建筑就该像{PAWN_possessive}的性格一样干脆利落。\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;</description>
+				<statOffsets>
+					<ConstructSuccessChance>1.0</ConstructSuccessChance>
+					<!--建造成功几率-->
+					<FixBrokenDownBuildingSuccessChance>-0.25</FixBrokenDownBuildingSuccessChance>
+					<!--修理成功几率-->
+				</statOffsets>
+				<statFactors>
+					<ConstructionSpeed>1.5</ConstructionSpeed>
+					<!--建造速度系数-->
+					<SmoothingSpeed>0.75</SmoothingSpeed>
+					<!--打磨速度系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Construction>5</Construction>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CraftsmanAlliance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+			<!--专业-->
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_PLHF</defName>
+		<forcedPassions>
+			<li>Cooking</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>烹龙绘凤</label>
+				<description>{PAWN_nameDef}的厨艺早已闻名遐迩，{PAWN_possessive}的灶台前总是飘荡着令人垂涎的香气。从乡野野菜到山珍海味，经{PAWN_pronoun}巧手调理都能化作人间至味。只是长年品尝美味佳肴，让{PAWN_nameDef}的身形日渐丰腴，动作也不复当年敏捷。</description>
+				<statOffsets>
+					<FoodPoisonChance>-0.75</FoodPoisonChance>
+					<!--食物有毒几率-->
+					<MoveSpeed>-0.3</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<ButcheryFleshSpeed>1.75</ButcheryFleshSpeed>
+					<!--屠宰速度系数-->
+					<CookSpeed>1.75</CookSpeed>
+					<!--烹饪速度系数-->
+					<DrugCookingSpeed>2.0</DrugCookingSpeed>
+					<!--酿酒速度系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Cooking>6</Cooking>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Cooking</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_GJXM</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>裹甲衔枚</label>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。</description>
+				<statOffsets>
+					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
+					<!--近战闪避机会室内黑暗偏移-->
+					<MeleeHitChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceIndoorsDarkOffset>
+					<!--近战命中机会室内黑暗偏移-->
+					<MeleeDodgeChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceOutdoorsDarkOffset>
+					<!--近战闪避机会室外黑暗偏移-->
+					<MeleeHitChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceOutdoorsDarkOffset>
+					<!--近战命中机会室外黑暗偏移-->
+					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyOutdoorsDarkOffset>
+					<!--射击命中机会室外黑暗偏移-->
+					<ShootingAccuracyIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyIndoorsDarkOffset>
+					<!--射击命中机会室内黑暗偏移-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>2</Shooting>
+					<Melee>2</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_QKLS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XMDX</defName>
+		<degreeDatas>
+			<li>
+				<label>休眠代谢</label>
+				<description>[PAWN_nameDef]的基础代谢率可以自由调节，[PAWN_possessive]在非活动时期会自动进入类似冬眠的状态。{PAWN_possessive}只需短短几刻钟的浅眠，就能让疲惫一扫而空。同时[PAWN_pronoun]的颌骨及消化系统被超凡微械以某种特殊方式改造过，这使得[PAWN_possessive]能在单位时间内一次性吞下数倍于常人的食物量。\n\n&lt;color=#00FF00&gt;【健康状态】当殖民地中存在“亢进代谢”拥有者获得亢进代谢状态。存在“灵能代谢”拥有者获得灵能代谢状态&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<RestRateMultiplier>1.75</RestRateMultiplier>
+					<!--休息率系数-->
+					<EatingSpeed>1.75</EatingSpeed>
+					<!-- 进食速度 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Hypermetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_KJDX</li>
+						</requiredColonyTraits>
+					</li>
+					<li>
+						<hediffDef>QING_PsychicMetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_LNDX</li>
+						</requiredColonyTraits>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_KJDX</li>
+			<li>QING_LNDX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KJDX</defName>
+		<degreeDatas>
+			<li>
+				<label>亢进代谢</label>
+				<description>得益于某种特殊的古代技术蒙荫[PAWN_nameDef]的细胞线粒体以异常速率运作，[PAWN_possessive]新陈代谢快得像开了涡轮增压，能在感染瘟疫的次日就退烧下地。伤口会在旁人惊讶的目光中快速结痂，这种特殊体质让{PAWN_nameDef}成为疫情中最可靠的照顾者。\n\n&lt;color=#00FF00&gt;【健康状态】当殖民地中存在“休眠代谢”拥有者获得休眠代谢状态。存在“灵能代谢”拥有者获得灵能代谢状态&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<InjuryHealingFactor>1.75</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>1.75</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Dormantmetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_XMDX</li>
+						</requiredColonyTraits>
+					</li>
+					<li>
+						<hediffDef>QING_PsychicMetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_LNDX</li>
+						</requiredColonyTraits>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_XMDX</li>
+			<li>QING_LNDX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_LNDX</defName>
+		<degreeDatas>
+			<li>
+				<label>灵能代谢</label>
+				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【健康状态】低阈值下快速恢复灵能；当殖民地中存在“休眠代谢”拥有者获得休眠代谢状态。存在“亢进代谢”拥有者获得亢进代谢状态&lt;/color&gt;</description>
+				<statFactors>
+					<PsychicSensitivity>1.3</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">0.5</PsychicEntropyMax>
+					<!--心灵熵阈值-->
+					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">7</PsychicEntropyRecoveryRate>
+					<!--心灵熵消散速率-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_PsychicMetabolism</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_Dormantmetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_XMDX</li>
+						</requiredColonyTraits>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_Hypermetabolism</hediffDef>
+						<requiredColonyTraits>
+							<li>QING_KJDX</li>
+						</requiredColonyTraits>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_XMDX</li>
+			<li>QING_KJDX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_GTYZ</defName>
+		<degreeDatas>
+			<li>
+				<label>钢铁意志</label>
+				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt;对信仰类动摇效果免疫，实际效果接近死忠&lt;/color&gt;</description>
+				<statOffsets>
+					<MentalBreakThreshold>-10</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+					<PsychicSensitivity>-1</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+				</statOffsets>
+				<statFactors>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0</CertaintyLossFactor>
+					<!--全局动摇系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JSRH</defName>
+		<degreeDatas>
+			<li>
+				<label>技术融合</label>
+				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt;免疫emp&lt;/color&gt;</description>
+				<statOffsets>
+					<BiosculpterOccupantSpeed>5</BiosculpterOccupantSpeed>
+					<!--塑形速度-->
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+				<statFactors>
+					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">5.0</GrowthVatOccupantSpeed>
+					<!--培养仓养成系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_FHYL</defName>
+		<forcedPassions>
+			<li>Medicine</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>复合医疗</label>
+				<description>[PAWN_nameDef]坚持一套极为精细甚至堪称冗余的医疗流程。[PAWN_pronoun]不仅随身携带自行制备的专用血浆与生物凝胶，更会在每次治疗中严格执行包括微观清创、组织分层缝合与再生因子导入在内的多重步骤。这使其救治耗时远超常规医疗，但接受其完整治疗的伤员，愈后组织几乎能完全恢复原生状态，不留痕迹。速度与完美，[PAWN_pronoun]永远选择后者。\n\n&lt;color=#00FF00&gt;【技能】随身携带血浆为患者止血&lt;/color&gt;</description>
+				<statOffsets>
+					<MedicalSurgerySuccessChance>0.6</MedicalSurgerySuccessChance>
+					<!--手术成功几率-->
+					<MedicalTendQuality>0.6</MedicalTendQuality>
+					<!--治疗质量系数-->
+				</statOffsets>
+				<statFactors>
+					<MedicalOperationSpeed>0.3</MedicalOperationSpeed>
+					<!-- 手术速度系数-->
+					<MedicalTendSpeed>0.3</MedicalTendSpeed>
+					<!-- 治疗速度系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Medicine>5</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>QING_Ability_PortablePlasma</li>
+				</abilities>
+			</li>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一位经验丰富的医师"{PAWN}"来到了你的殖民地</messageText>
+				<messageKey>QING_FHYL_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Caring</li>
+			<!--照料-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_HZWY</li>
+			<li>QING_XHJS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_GYYJ</defName>
+		<forcedPassions>
+			<li>Mining</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>高压岩掘</label>
+				<description>{PAWN_nameDef}操作重型钻机的手法堪称艺术，{PAWN_possessive}能在岩层上撕开整齐的爆破孔洞。但追求极致穿透力的代价，就是矿石会在高压水枪下粉碎——当其他矿工收获整块金属时，{PAWN_pronoun}的收集箱里永远只有矿物粉末。\n\n&lt;color=#00FF00&gt;高速开采，不会产生采集物！&lt;/color&gt;</description>
+				<statFactors>
+					<MiningYield>0</MiningYield>
+					<!--采矿效率系数-->
+					<MiningSpeed>5</MiningSpeed>
+					<!--采矿速度系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Mining</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_ZJYL</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JYFS</defName>
+		<degreeDatas>
+			<li>
+				<label>集约范式</label>
+				<description>集约范式是一种把“榨干每一滴价值”写进肌肉记忆的生产工艺或生存哲学。它的信徒，包括{PAWN_nameDef}本人，相信边缘世界已经瘦得只剩骨缝，想要活下去就得把骨头熬成汤。\n\n他们相信：慢，是让物品“物尽其用”的唯一通道；省下来的残渣，会在某天变成另一张椅子、另一把枪托。\n\n在聚居地，他们最看不惯潮涌范式的“蝗虫”，在集约人眼里简直是在透支明天的氧气\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;
+				</description>
+				<statFactors>
+					<AnimalGatherYield>1.65</AnimalGatherYield>
+					<!--动物收集效率-->
+					<AnimalGatherSpeed>0.5</AnimalGatherSpeed>
+					<!--动物收集速度系数-->
+					<PlantHarvestYield>1.65</PlantHarvestYield>
+					<!-- 植物收获效率系数-->
+					<PlantWorkSpeed>0.65</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<ButcheryMechanoidEfficiency>2.5</ButcheryMechanoidEfficiency>
+					<!--机械体拆解效率系数-->
+					<ButcheryMechanoidSpeed>0.5</ButcheryMechanoidSpeed>
+					<!--机械体拆解速度系数-->
+					<ButcheryFleshEfficiency>1.25</ButcheryFleshEfficiency>
+					<!--屠宰效率系数-->
+					<ButcheryFleshSpeed>0.75</ButcheryFleshSpeed>
+					<!--屠宰速度系数-->
+					<AnimalGatherYield>1.15</AnimalGatherYield>
+					<!--动物收集效率系数-->
+					<AnimalGatherSpeed>0.75</AnimalGatherSpeed>
+					<!--动物收集速度系数-->
+					<MiningYield>1.25</MiningYield>
+					<!--采矿效率系数-->
+					<MiningSpeed>0.75</MiningSpeed>
+					<!--采矿速度系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Construction>2</Construction>
+					<Mining>2</Mining>
+					<Cooking>2</Cooking>
+					<Plants>2</Plants>
+					<Animals>2</Animals>
+					<Crafting>2</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CraftsmanAlliance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_CYFS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_HXJL</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>化学极乐</label>
+				<description>[PAWN_nameDef]是神经药理学与合成代谢工程的实践者。[PAWN_pronoun]相信，通过精准调控神经递质与受体活性，能够将意识提升至更稳定、更高效的状态。[PAWN_possessive]不仅掌握着数种提升精神活性物质的催化工艺，其自身神经系统也经过预先改造，具备强效的药物代谢与神经适应性，因此不会对任何成瘾性物质产生生理依赖。\n\n&lt;color=#00FF00&gt;免疫“药物成瘾”&lt;/color&gt;</description>
+				<skillGains>
+					<!--技能熟练度-->
+					<Plants>3</Plants>
+				</skillGains>
+				<disallowedMentalStates>
+					<li>Binging_DrugExtreme</li>
+					<!-- 沉迷成瘾品 -->
+					<li>Binging_DrugMajor</li>
+					<!-- 滥用成瘾品 -->
+				</disallowedMentalStates>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>PlantWork</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_JJYYS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XLCM</defName>
+		<degreeDatas>
+			<li>
+				<label>心灵超敏</label>
+				<description>{PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_possessive}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n&lt;color=#00FF00&gt;【健康状态】自然恢复精神力&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicSensitivity>1.75</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<MeditationFocusGain>-0.15</MeditationFocusGain>
+					<!--冥想增益系数-->
+				</statOffsets>
+				<possessions>
+					<Apparel_PsychicFoilHelmet/>
+					<!--心灵头盔-->
+				</possessions>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_PsychicRegen</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_SJ</defName>
+		<degreeDatas>
+			<li>
+				<label>牲祭</label>
+				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让烛火变成幽蓝色——这个活体祭品正在缓慢地崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt;携带“亡魂脊柱”（自然刷新时携带）&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicSensitivity>0.1</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">1.0</PsychicRitualQualityOffset>
+					<!-- 心灵仪式效果 -->
+					<MentalBreakThreshold>0.25</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+				</statOffsets>
+				<possessions>
+					<!--持有物-->
+					<RevenantSpine>1</RevenantSpine>
+				</possessions>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_WSL</li>
+			<li>QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XJ</defName>
+		<degreeDatas>
+			<li>
+				<label>迅捷</label>
+				<description>{PAWN_nameDef}的肌肉纤维如同精密的发条装置，{PAWN_possessive}每个动作都带着不可思议的流畅感。在战斗中，{PAWN_pronoun}的身影快得几乎产生残影——这种与生俱来的敏捷，让{PAWN_nameDef}在近身格斗中占据绝对优势。</description>
+				<statOffsets>
+					<MoveSpeed>1</MoveSpeed>
+					<!--移动速度(格/秒-->
+					<CrawlSpeed>1</CrawlSpeed>
+					<!--爬行速度(格/秒)-->
+					<MeleeDodgeChance>15</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+				</statOffsets>
+				<statFactors>
+					<PawnTrapSpringChance>0.4</PawnTrapSpringChance>
+					<!--陷阱触发乘数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YSNS</defName>
+		<forcedPassions>
+			<!--热情;b ;/b-->
+			<li>Shooting</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>鹰隼凝视</label>
+				<description>当[PAWN_nameDef]进入狙击状态时，其生理指标会呈现出一种接近绝对静止的极端控制模式。[PAWN_possessive]不仅能完全抑制自身的不必要微动，还能将对外部环境变量（如风速、气流扰动）的计算与补偿精确到匪夷所思的程度。这使得目标往往在毫无预警的情况下被击中。\n\n&lt;color=#00FF00&gt;贴近＜3，近＜12，中＜25，远＞40；【技能】致命锁定，使目标受到+50%伤害&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.2</ShootingAccuracyOutdoorsDarkOffset>
+					<!--射击精度 室外黑暗偏移-->
+				</statOffsets>
+				<statFactors>
+					<ShootingAccuracyFactor_Long>10</ShootingAccuracyFactor_Long>
+					<!-- 精度系数（远）40+ -->
+					<ShootingAccuracyFactor_Short>0.4</ShootingAccuracyFactor_Short>
+					<!-- 精度系数（近）12- -->
+					<ShootingAccuracyFactor_Touch>0.2</ShootingAccuracyFactor_Touch>
+					<!-- 精度系数（贴近）3- -->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>4</Shooting>
+					<Melee>-3</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>Ability_FatalLock</li>
+				</abilities>
+			</li>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>关于"致命寂静"的传闻终于有了实体——狙击大师"{PAWN}"在对目标的追猎途中经过了你的殖民地</messageText>
+				<messageKey>QING_YSNS_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_QHYS</li>
+			<li>QING_QHFB</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_QHYS</defName>
+		<forcedPassions>
+			<!--热情;b ;/b-->
+			<li>Shooting</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>枪火艺术</label>
+				<description>[PAWN_nameDef]的中距离射击呈现出高度的战术性规划。[PAWN_pronoun]不仅能精准命中目标，还能通过对射击节奏、角度与弹着点的控制，无形中塑造战场局势——迫使敌方移动路线受限，或为友方单位制造出临时的火力窗口与掩体优势。每一次扣动扳机，都如同在绘制一幅动态的战术图谱。\n\n&lt;color=#00FF00&gt;贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+					<!--射击精度-->
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.9</AimingDelayFactor>
+					<!-- 瞄准时间 -->
+					<RangedCooldownFactor>0.9</RangedCooldownFactor>
+					<!--远程冷却系数-->
+					<ShootingAccuracyFactor_Long>1.05</ShootingAccuracyFactor_Long>
+					<!-- 精度系数（远）40+ -->
+					<ShootingAccuracyFactor_Medium>1.75</ShootingAccuracyFactor_Medium>
+					<!-- 精度系数（中）25- -->
+					<ShootingAccuracyFactor_Short>1.05</ShootingAccuracyFactor_Short>
+					<!-- 精度系数（近）12- -->
+					<ShootingAccuracyFactor_Touch>1.05</ShootingAccuracyFactor_Touch>
+					<!-- 精度系数（贴近）3- -->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>4</Shooting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_YSNS</li>
+			<li>QING_QHFB</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_QHFB</defName>
+		<forcedPassions>
+			<!--热情;b ;/b-->
+			<li>Shooting</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>铅火风暴</label>
+				<description>[PAWN_nameDef]将霰弹枪的使用技巧推向了某种极致。[PAWN_possessive]在射击瞬间同步施加的独特推力，配合精确的控枪手法，能在特定距离内形成高度集中的弹丸散布。处于这个致命范围内的目标，其身体组织会遭到毁灭性的同步冲击与撕裂。清理战场时，经常需要根据墙体或地面上留下的、由血雾和铅屑共同构成的破坏痕迹，来还原当时的目标位置与姿态。\n\n&lt;color=#00FF00&gt;贴近＜3，近＜12，中＜25，远＞40；【健康状态】组建火力网&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>-3</ShootingAccuracyPawn>
+					<!--射击精度-->
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.6</AimingDelayFactor>
+					<!-- 瞄准时间 -->
+					<RangedCooldownFactor>0.6</RangedCooldownFactor>
+					<!--远程冷却系数-->
+					<ShootingAccuracyFactor_Long>0.1</ShootingAccuracyFactor_Long>
+					<!-- 精度系数（远）40+ -->
+					<ShootingAccuracyFactor_Medium>0.2</ShootingAccuracyFactor_Medium>
+					<!-- 精度系数（中）25- -->
+					<ShootingAccuracyFactor_Short>3</ShootingAccuracyFactor_Short>
+					<!-- 精度系数（近）12- -->
+					<ShootingAccuracyFactor_Touch>10</ShootingAccuracyFactor_Touch>
+					<!-- 精度系数（贴近）3- -->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>5</Shooting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_CrossfireNetwork</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_YSNS</li>
+			<li>QING_QHYS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YYLS</defName>
+		<forcedPassions>
+			<!--热情;b ;/b-->
+			<li>Shooting</li>
+			<li>Animals</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<li>Hunting</li>
+			<li>Animals</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>幽影猎手</label>
+				<description>{PAWN_nameDef}的脚步声比落叶还轻，{PAWN_possessive}狩猎时会不自觉地调节呼吸频率与环境风声同步。那些被{PAWN_pronoun}盯上的猎物，到死都察觉不到危险来自何方。\n\n&lt;color=#00FF00&gt;【健康状态】在黑暗中大幅降低远程武器冷却&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+					<!-- 射击精度 -->
+					<HuntingStealth>10</HuntingStealth>
+					<!-- 狩猎隐匿性 -->
+					<MoveSpeed>0.2</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<RestRateMultiplier>-0.1</RestRateMultiplier>
+					<!--休息率系数-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>3</Shooting>
+					<Animals>1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_ShadowState</hediffDef>
+						<!-- 健康状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_NZZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CZHX</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>超载核心</label>
+				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员；【技能】使机械体超载工作&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobalOffsetMech>10</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+				</statOffsets>
+				<statFactors>
+					<MechBandwidth>0.1</MechBandwidth>
+					<!--机械带宽-->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>Ability_Extreme_overclocking</li>
+				</abilities>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>QING_WWTX</li>
+			<li>QING_YSXY</li>
+			<li>QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_ZRTH</defName>
+		<degreeDatas>
+			<li>
+				<label>自然调和</label>
+				<description>长期迁徙生活让{PAWN_nameDef}进化出惊人的适应力，{PAWN_possessive}的血管会根据外界温度自主收缩扩张。无论是极地勘探还是沙漠建设，{PAWN_pronoun}都能立即适应当地气候。\n\n&lt;color=#00FF00&gt;攻击敌人时有概率附加“烧伤”和“冻伤”&lt;/color&gt;</description>
+				<statOffsets>
+					<ComfyTemperatureMax>35</ComfyTemperatureMax>
+					<!--最高舒适温度-->
+					<ComfyTemperatureMin>-35</ComfyTemperatureMin>
+					<!--最低舒适温度-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<!-- 添加攻击效果扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>Frostbite</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0.5</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<randomBodyPart>true</randomBodyPart>
+					</li>
+					<li>
+						<hediffDefName>Burn</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0.5</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<randomBodyPart>true</randomBodyPart>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_YRSY</li>
+			<li>QING_YGT</li>
+			<li>QING_WSHD</li>
+			<li>QING_KRSY</li>
+			<li>QING_JHSY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SKJY</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<li>Violent</li>
+			<li>ManualDumb</li>
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>烁口金言</label>
+				<description>{PAWN_nameDef}的每句话都像镀了层金子，{PAWN_possessive}能让最普通的商品听起来像稀世珍宝。商人们明知被蛊惑，却仍会鬼使神差地掏出更多白银，{PAWN_possessive}的议价技巧近乎魔法，能让部落酋长用传家宝交换一箱生锈零件。\n\n&lt;color=#00FF00&gt;【技能】召唤商队&lt;/color&gt;</description>
+				<statOffsets>
+					<NegotiationAbility>0.5</NegotiationAbility>
+					<!--谈判能力系数-->
+					<TradePriceImprovement>0.35</TradePriceImprovement>
+					<!--议价能力系数-->
+					<SocialImpact>0.25</SocialImpact>
+					<!--社交效果系数-->
+					<DrugSellPriceImprovement>0.15</DrugSellPriceImprovement>
+					<!--成瘾品交易价格改善-->
+					<AnimalProductsSellImprovement MayRequire="Ludeon.RimWorld.Ideology">0.15</AnimalProductsSellImprovement>
+					<!--动物产物价格改善-->
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>1.25</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Social>3</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>QING_Ability_SummonCaravan</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_ZCZZ</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Social</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_LY</defName>
+		<degreeDatas>
+			<li>
+				<label>灵压</label>
+				<description>{PAWN_nameDef}周身萦绕着令人窒息的灵能力场，{PAWN_possessive}每个眼神都像无形的重锤。当{PAWN_pronoun}出现在战场时，敌方所有人都会不自觉地颤抖。\n\n&lt;color=#00FF00&gt;敌人心情-20，最多叠加三次&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_BX</defName>
+		<requiredWorkTags>
+			<li>AllWork</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>不朽</label>
+				<description>[PAWN_nameDef]的细胞周期已被黑暗超凡智能改造。其端粒在每次分裂后会被未知机制修复，而蛋白质折叠错误与代谢毒素则被一种定向的微观熵减过程持续清除。这赋予了[PAWN_pronoun]理论上的生物学永生，但维持这种逆自然状态，需要消耗大量能量并以缓慢的同化方式从周围环境中汲取生命信息——[PAWN_possessive]意识深处，也因此被烙印下了部分黑暗超凡智能所理解的、关于痛苦与生命转移的禁忌知识。\n\n&lt;color=#00FF00&gt;【基因】【技能】转移自身所受的伤害&lt;/color&gt;</description>
+				<statFactors>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<!-- 全局学习效率 -->
+					<LifespanFactor>100</LifespanFactor>
+					<!--寿命系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>5</Shooting>
+					<Melee>5</Melee>
+					<Construction>5</Construction>
+					<Mining>5</Mining>
+					<Cooking>5</Cooking>
+					<Plants>5</Plants>
+					<Animals>5</Animals>
+					<Crafting>5</Crafting>
+					<Artistic>5</Artistic>
+					<Medicine>5</Medicine>
+					<Social>5</Social>
+					<Intellectual>5</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_PainGraft</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_TTYQ</defName>
+		<degreeDatas>
+			<li>
+				<label>饕餮引擎</label>
+				<description>{PAWN_nameDef}的胃部连接着亚空间口袋，{PAWN_possessive}单次进食可摄入常人一周的口粮。这些能量会被高效储存在量子态脂肪细胞中，让{PAWN_pronoun}持续运作数十日不需停歇，但一旦被满足食欲便会不停的工作\n\n&lt;color=#00FF00&gt;【健康状态】当处于“狼吞虎咽”状态中时，不会疲倦和无聊，饮食就是极致的舒适，同时进一步提高身体机能&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>2</WorkSpeedGlobal>
+					<!-- 全局工作速度 -->
+					<EatingSpeed>0.45</EatingSpeed>
+					<!-- 进食速度 -->
+				</statOffsets>
+				<statFactors>
+					<MaxNutrition>50</MaxNutrition>
+					<!--营养需求-->
+					<RestFallRateFactor>0.85</RestFallRateFactor>
+					<!-- 休息需求下降速度 -->
+				</statFactors>
+				<hungerRateFactor>1.5</hungerRateFactor>
+				<!-- 饥饿速率 -->
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Enjoydelicious</hediffDef>
+						<requiredHediffs>
+							<li>Hediff_Eat_efficiently</li>
+						</requiredHediffs>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_QDS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_HTHC</defName>
+		<degreeDatas>
+			<li>
+				<label>活体货舱</label>
+				<description>在{PAWN_nameDef}的脊柱两侧排列着12组晶状体器官，这些来自远古外星科技的生物装置能够极大的提升殖民者的携带能力。殖民地流传着{PAWN_pronoun}曾独自搬空整个机械族突袭点的传说——尽管医疗部坚称那只是某种集体幻觉。\n\n&lt;color=#00FF00&gt;无法从事搬运工作&lt;/color&gt;
+				</description>
+				<statFactors>
+					<CarryingCapacity>5</CarryingCapacity>
+					<!--携带能力-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>ManualDumb</li>
+			<!--简易-->
+		</requiredWorkTags>
+		<disabledWorkTags>
+			<li>Hauling</li>
+			<!--搬运-->
+		</disabledWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SWGM</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>死亡共鸣</label>
+				<description>{PAWN_nameDef}的瞳孔会在战场上游移时反常地扩张。尸臭会让常人呕吐，却让{PAWN_possessive}鼻腔充满某种腐朽的甜味。医疗扫描显示{PAWN_pronoun}的杏仁体在尸体周围会分泌异常多巴胺——就像食腐动物找到腐肉时的神经反应。殖民地记录员注意到，每当处决囚犯后，{PAWN_pronoun}会主动申请清理尸体，并在过程中哼唱走调的歌谣。\n\n&lt;color=#00FF00&gt;根据地图上的尸体数量提升心情&lt;/color&gt;
+				</description>
+				<theOnlyAllowedMentalBreaks>
+					<li>CorpseObsession</li>
+					<!-- 尸体迷恋 -->
+				</theOnlyAllowedMentalBreaks>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型 病态/极简/火焰/自然/庄严/虚空-->
+					<li>Morbid</li>
+				</allowedMeditationFocusTypes>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>4</Shooting>
+					<Melee>4</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_SMZZ</li>
+			<li>QING_LQMS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SJLR</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>赏金猎人</label>
+				<description>{PAWN_nameDef}是穿梭在星际边缘的职业猎手，神经植入体中永久保存着银河通用赏金协议————每消灭一个敌对目标，{PAWN_pronoun}的生物识别系统就会自动将击杀数据上传至加密频道，由匿名信托账户支付50枚标准银币——这已成为{PAWN_possessive}肌肉记忆般的生存法则。\n\n&lt;color=#00FF00&gt;击杀目标获得奖励（50白银）&lt;/color&gt;</description>
+				<skillGains>
+					<Shooting>3</Shooting>
+					<Melee>1</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XYQY</defName>
+		<degreeDatas>
+			<li>
+				<label>星宇契约</label>
+				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n&lt;color=#00FF00&gt;【健康状态】每象获得3点荣誉点数，该点数用于爵位升级&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<PsychicSensitivity>0.15</PsychicSensitivity>
+					<MeditationFocusGain>0.15</MeditationFocusGain>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_DGTJF_NC</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一名帝国的忠诚卫士——"{PAWN}"现身于你卑微的哨站</messageText>
+				<messageKey>QING_XYQY_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>StellarContract</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XCLS</defName>
+		<degreeDatas>
+			<li>
+				<label>血淬猎手</label>
+				<description>{PAWN_nameDef}的神经接入仓残留着古代武士氏族的神经刻印，每终结一定数量的生命就会激发一次锻造协议。受害者临终分泌的肾上腺素在神秘力场中结晶，逐步重构着武器的分子结构。\n\n&lt;color=#00FF00&gt;【健康状态】每击杀75个敌人升级手中的武器&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>0.1</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Violent</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_XCSR</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>空气中弥漫着似有似无的血腥味，"{PAWN}"将用敌人的鲜血锻造自己的荣耀！</messageText>
+				<messageKey>QING_XCLS_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Bloodforge</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_CYGJ</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>迟疑寡决</label>
+				<description>{PAWN_nameDef}的决策过程总像在迷雾中跋涉，明明看见正确的路口若隐若现，双脚却始终在原地画着犹豫的圆。那些该挥刀斩乱麻的时刻，最终都化作了指尖神经质的颤抖。</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<AimingDelayFactor>1</AimingDelayFactor>
+					<!--瞄准延迟系数-->
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>5</AimingDelayFactor>
+					<!--瞄准延迟系数-->
+					<RangedCooldownFactor>0.2</RangedCooldownFactor>
+					<!--远程冷却系数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>2</Shooting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Violent</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_KQS</li>
+			<li>ShootingAccuracy</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_TFYB</defName>
+		<degreeDatas>
+			<li>
+				<label>天赋异禀</label>
+				<description>{PAWN_nameDef}的神经构造似乎异于常人，{PAWN_possessive}能在观看一次机械族焊接后完美复刻其技术，或是听完部落长老的故事就能流利使用其方言。殖民地的研究者们怀疑{PAWN_pronoun}大脑中植入了某种失传的神经加速芯片。</description>
+				<statOffsets>
+					<GlobalLearningFactor>2</GlobalLearningFactor>
+					<!--全局学习系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_ALTS</defName>
+		<forcedPassions>
+			<!--热情-->
+			<li>Construction</li>
+			<li>Crafting</li>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<li>Caring</li>
+			<!-- 照料 -->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>安乐天使</label>
+				<description>[PAWN_nameDef]被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n&lt;color=#00FF00&gt;【技能】教唆他人“殉爆”&lt;/color&gt;</description>
+				<statOffsets>
+					<HackingSpeed>0.3</HackingSpeed>
+					<!--破解速率-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Construction>1</Construction>
+					<Crafting>2</Crafting>
+					<Intellectual>3</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>Ability_Divine_Guidance</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_STJS</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>生体技师</label>
+				<description>[PAWN_nameDef]精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外。对[PAWN_pronoun]而言，身体是一组可实时编辑的加密信息，而[PAWN_pronoun]自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt;能够使用生物编码装备&lt;/color&gt;</description>
+				<statOffsets>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<ResearchSpeed>0.1</ResearchSpeed>
+					<!--研究速度系数-->
+				</statOffsets>
+				<statFactors>
+					<GeneralLaborSpeed>1.1</GeneralLaborSpeed>
+					<!--普通工作速度-->
+					<HackingSpeed>1.1</HackingSpeed>
+					<!--破解速度-->
+				</statFactors>
+				
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>2</Intellectual>
+					<Crafting>3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+			<!--智力-->
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_TJS</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>调校师</label>
+				<description>[PAWN_nameDef]掌握着一套精密的武器调校技艺，从膛线保养、扳机力度校准到弹药配重优化，[PAWN_pronoun]能使任何远程武器的射击稳定性与侵彻力得到系统性提升。\n\n&lt;color=#00FF00&gt;【健康状态】自动修复武器&lt;/color&gt;</description>
+				<statOffsets>
+					<QING_RangeWeaponArmorPenetrationFactor>0.1</QING_RangeWeaponArmorPenetrationFactor>
+					<!-- 远程穿甲倍率 -->
+					<QING_RangedWeaponDamageFactor>0.2</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statOffsets>
+		
+				<skillGains>
+					<!--技能熟练度-->
+					<Shooting>3</Shooting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_AutoRepair_TJS</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_GZZD</defName>
+		<degreeDatas>
+			<li>
+				<label>贵族子弟</label>
+				<description>[PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt;获得帝国荣誉+2&lt;/color&gt;</description>
+			
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_RW</defName>
+		<degreeDatas>
+			<li>
+				<label>刃舞</label>
+				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命</description>
+				<statOffsets>
+					<QING_RangeDodgeChance>0.9</QING_RangeDodgeChance>
+					<!-- 子弹闪避几率 -->
+					<IncomingDamageFactor>0.2</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+				<statFactors>
+					<QING_RangeDodgeChance>0.95</QING_RangeDodgeChance>
+					<!-- 子弹闪避几率 -->
+					<IncomingDamageFactor>1.5</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	
+</Defs>

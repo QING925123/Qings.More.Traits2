@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using RimWorld;
 using Verse;
 
@@ -352,6 +353,98 @@ namespace QING_Traits
                     float glow = pawn.Map.glowGrid.GroundGlowAt(pawn.Position);
                     bool isDark = glow < 0.3f;
                     if (config.requireDarkness.Value != isDark) return false;
+                }
+
+
+
+                // 4. 游戏事件检查
+                if (config.requiredGameConditions != null && config.requiredGameConditions.Count > 0)
+                {
+                    bool hasAnyCondition = false;
+                    foreach (var conditionDefName in config.requiredGameConditions)
+                    {
+                        GameConditionDef conditionDef = DefDatabase<GameConditionDef>.GetNamed(conditionDefName, false);
+                        if (conditionDef != null && pawn.Map.gameConditionManager.ConditionIsActive(conditionDef))
+                        {
+                            hasAnyCondition = true;
+                            break;
+                        }
+                    }
+                    if (!hasAnyCondition) return false;
+                }
+
+                // 5. 殖民地财富值检查
+                if (config.minColonyWealth >= 0)
+                {
+                    int colonyWealth = (int)pawn.Map.wealthWatcher.WealthTotal;
+                    if (colonyWealth < config.minColonyWealth) return false;
+                }
+
+                // 6. 殖民地特性检查
+                if (config.requiredColonyTraits != null && config.requiredColonyTraits.Count > 0)
+                {
+                    bool hasAnyTrait = false;
+                    foreach (var pawnInColony in pawn.Map.mapPawns.FreeColonists)
+                    {
+                        foreach (var trait in pawnInColony.story.traits.allTraits)
+                        {
+                            if (config.requiredColonyTraits.Contains(trait.def.defName))
+                            {
+                                hasAnyTrait = true;
+                                break;
+                            }
+                        }
+                        if (hasAnyTrait) break;
+                    }
+                    if (!hasAnyTrait) return false;
+                }
+            }
+
+
+
+            // 8. 生病状态检查
+            if (config.onlyWhenSick)
+            {
+                bool isSick = false;
+                foreach (var hediff in pawn.health.hediffSet.hediffs)
+                {
+                    if (hediff.def.isBad && hediff.Severity > 0)
+                    {
+                        isSick = true;
+                        break;
+                    }
+                }
+                if (!isSick) return false;
+            }
+
+            // 9. 健康状态检查
+            if (config.requiredHediffs != null && config.requiredHediffs.Count > 0)
+            {
+                bool hasAllHediffs = true;
+                foreach (var hediffDefName in config.requiredHediffs)
+                {
+                    HediffDef hediffDef = DefDatabase<HediffDef>.GetNamed(hediffDefName, false);
+                    if (hediffDef == null || !pawn.health.hediffSet.HasHediff(hediffDef))
+                    {
+                        hasAllHediffs = false;
+                        break;
+                    }
+                }
+                if (!hasAllHediffs) return false;
+            }
+
+
+
+            // 11. 心情值范围检查
+            if (config.minMood > -101f || config.maxMood < 101f)
+            {
+                if (pawn.needs?.mood != null)
+                {
+                    float moodLevel = pawn.needs.mood.CurLevelPercentage * 100f; // 转换为0到100的范围
+                    if (moodLevel < config.minMood || moodLevel > config.maxMood)
+                    {
+                        return false;
+                    }
                 }
             }
 

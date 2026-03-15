@@ -18,88 +18,8 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<HediffDef>
-		<defName>SymbioticHive</defName>
-		<label>共生虫巢</label>
-		<description>与宿主共生的特殊虫巢，会定期产生虫胶</description>
-		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
-		<!-- 春绿 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_Production">
-				<!-- 生产类型：物品 -->
-				<productionType>Item</productionType>
-				<!-- 产物：虫胶 -->
-				<productDef>InsectJelly</productDef>
-				<!-- 产物数量：5 -->
-				<productCount>5</productCount>
-				<!-- 生产间隔：1天 -->
-				<productionIntervalDays>1</productionIntervalDays>
-				<!-- 生产条件：仅殖民者 -->
-				<productionCondition>ColonistOnly</productionCondition>
-				<!-- 显示生产消息 -->
-				<showProductionMessage>true</showProductionMessage>
-				<!-- 在工具提示中显示 -->
-				<showInTooltip>true</showInTooltip>
-			</li>
-		</comps>
-	</HediffDef>
-	<HediffDef>
-		<defName>StellarContract</defName>
-		<label>星宇契约</label>
-		<description>与星际帝国签订的神秘契约，定期为持有者带来帝国荣誉</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.85, 0.44, 0.84)</defaultLabelColor>
-		<!-- 兰花紫 -->
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_Production">
-				<!-- 生产类型：荣誉 -->
-				<productionType>Honor</productionType>
-				<!-- 荣誉点数：3 -->
-				<honorPoints>3</honorPoints>
-				<!-- 生产间隔：15天 -->
-				<productionIntervalDays>15</productionIntervalDays>
-				<!-- 生产条件：仅玩家派系 -->
-				<productionCondition>PlayerFactionOnly</productionCondition>
-				<!-- 显示生产消息 -->
-				<showProductionMessage>true</showProductionMessage>
-				<!-- 在工具提示中显示 -->
-				<showInTooltip>true</showInTooltip>
-			</li>
-		</comps>
-	</HediffDef>
-		<HediffDef>
-		<defName>QING_Molting</defName>
-		<label>蜕皮</label>
-		<description>定期产出一种特殊的鳞质皮革</description>
-		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
-		<!-- 春绿 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_Production">
-				<!-- 生产类型：物品 -->
-				<productionType>Item</productionType>
-				<!-- 产物：皮质革 -->
-				<productDef>QING_ScaleLeather</productDef>
-				<!-- 产物数量：5 -->
-				<productCount>10</productCount>
-				<!-- 生产间隔：1天 -->
-				<productionIntervalDays>3</productionIntervalDays>
-				<!-- 生产条件：仅殖民者 -->
-				<productionCondition>ColonistOnly</productionCondition>
-				<!-- 显示生产消息 -->
-				<showProductionMessage>true</showProductionMessage>
-				<!-- 在工具提示中显示 -->
-				<showInTooltip>true</showInTooltip>
-			</li>
-		</comps>
-	</HediffDef>
-
 	
-		<HediffDef>
+	<HediffDef>
 		<defName>SunlightDiscomfort</defName>
 		<label>光明不适</label>
 		<description>对光线敏感，任何光源都会削弱环境适应性。</description>
@@ -108,7 +28,6 @@
 		<!-- 浅灰色 -->
 		<tendable>false</tendable>
 		<!-- 不能被治疗 -->
-		
 		<isBad>false</isBad>
 		<stages>
 			<li>
@@ -120,9 +39,8 @@
 				</capMods>
 			</li>
 		</stages>
-	
 	</HediffDef>
-		<HediffDef>
+	<HediffDef>
 		<defName>DarknessAdaptation</defName>
 		<label>黑暗适应</label>
 		<description>美妙的黑暗环境能够提升意识。</description>
@@ -131,7 +49,6 @@
 		<!-- 夜空蓝 -->
 		<tendable>false</tendable>
 		<!-- 不能被治疗 -->
-		
 		<isBad>false</isBad>
 		<stages>
 			<li>
@@ -143,11 +60,7 @@
 				</capMods>
 			</li>
 		</stages>
-	
 	</HediffDef>
-	
-	
-	
 	<HediffDef>
 		<defName>Bloodforge</defName>
 		<label>血淬锻造 - </label>
@@ -188,13 +101,10 @@
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
-		<!-- 不能被治疗 -->
 		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
-		<!-- 身体部位恢复时保留 -->
 		<scenarioCanAdd>false</scenarioCanAdd>
-		<!-- 不能在场景中添加 -->
 		<initialSeverity>1</initialSeverity>
-		<!-- 初始严重程度 -->
+
 		<stages>
 			<li>
 				<statOffsets>
@@ -227,6 +137,7 @@
 		<description>一个黑暗的生命连接正在转移伤口和痛苦</description>
 		<hediffClass>QING_Traits.Hediff_PainGraft</hediffClass>
 		<defaultLabelColor>(0.95, 0.55, 0.65)</defaultLabelColor>
+		<tendable>false</tendable>
 		<!-- 浅玫红 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
@@ -246,6 +157,7 @@
 		<description>痛苦被转移后，的意识变得异常清晰</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
 		<!-- 香槟金 -->
 		<comps>
@@ -275,6 +187,7 @@
 		<description>承受了过多的痛苦，疼痛阈值显著降低</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
 		<!-- 浅桃白 -->
 		<comps>
@@ -339,6 +252,7 @@
 		<description>将暂时进入大快朵颐状态，进食效率急剧提升，能够以近乎不雅观的速度快速清空餐盘。不过，这种超常的专注与速度会对心智造成轻微负担。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(0.6, 1, 0.6)</defaultLabelColor>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
@@ -367,6 +281,7 @@
 		<description>被特殊能力锁定，护甲系统受到干扰，受到伤50%。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
@@ -388,6 +303,7 @@
 		<description>对机械体的电机施加强而有力的点子干扰，使其护甲受到某种“熔毁”效果，大幅降低移动速度</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
@@ -410,8 +326,10 @@
 		<label>数字分析</label>
 		<description>通过“超凡智能”的精密数据分析，找到针对单位个体的攻击点位。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>true</isBad>
-		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor><!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
 				<showRemainingTime>true</showRemainingTime>
@@ -420,7 +338,8 @@
 		<stages>
 			<li>
 				<statOffsets>
-					<QING_RangeCriticalChance>1</QING_RangeCriticalChance> <!-- 远程武器暴击几率 -->
+					<QING_RangeCriticalChance>1</QING_RangeCriticalChance>
+					<!-- 远程武器暴击几率 -->
 				</statOffsets>
 			</li>
 		</stages>
@@ -430,8 +349,10 @@
 		<label>数字分析</label>
 		<description>通过“超凡智能”的精密数据分析，找到针对单位个体的攻击点位。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>true</isBad>
-		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor><!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
 				<showRemainingTime>true</showRemainingTime>
@@ -440,7 +361,8 @@
 		<stages>
 			<li>
 				<statOffsets>
-					<QING_MeleeStunChance>1</QING_MeleeStunChance> <!-- 近战攻击击晕几率 -->
+					<QING_MeleeStunChance>1</QING_MeleeStunChance>
+					<!-- 近战攻击击晕几率 -->
 				</statOffsets>
 			</li>
 		</stages>
@@ -464,135 +386,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 帝国通缉犯共鸣 -->
-	<HediffDef>
-		<defName>QING_EmpireFugitiveResonance</defName>
-		<label>帝国流亡者羁绊</label>
-		<description>当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.7, 0.55, 0.3)</defaultLabelColor>
-		<!-- 古铜暗金 -->
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_EmpireFugitiveResonance">
-				<checkIntervalTicks>5000</checkIntervalTicks>
-			</li>
-		</comps>
-		<stages>
-			<!-- 阶段0：严重程度 0-59% - 少于3个不同通缉犯 -->
-			<li>
-				<label>孤立无援</label>
-				<minSeverity>0</minSeverity>
-				<!-- 无任何加成 -->
-			</li>
-			<!-- 阶段1：严重程度 60-99% - 3-4个不同通缉犯 -->
-			<li>
-				<label>亡命三角</label>
-				<minSeverity>0.60</minSeverity>
-				<statOffsets>
-					<MeleeHitChance>2</MeleeHitChance>
-					<!--近战命中-->
-					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
-					<!-- 射击精度 -->
-					<GlobalLearningFactor>0.10</GlobalLearningFactor>
-					<!-- 全局学习速度+10% -->
-					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
-					<!-- 全局工作速度+15% -->
-				</statOffsets>
-				<capMods>
-					<li>
-						<capacity>Consciousness</capacity>
-						<offset>0.05</offset>
-						<!-- 意识+5% -->
-					</li>
-				</capMods>
-			</li>
-			<!-- 阶段2：严重程度 100% - 5个不同通缉犯 -->
-			<li>
-				<label>法外五芒星</label>
-				<minSeverity>1.0</minSeverity>
-				<statOffsets>
-					<MeleeHitChance>5</MeleeHitChance>
-					<!--近战命中-->
-					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
-					<!-- 射击精度 -->
-					<GlobalLearningFactor>0.20</GlobalLearningFactor>
-					<!-- 全局学习速度+20% -->
-					<WorkSpeedGlobal>0.25</WorkSpeedGlobal>
-					<!-- 全局工作速度+25% -->
-					<ResearchSpeed>0.15</ResearchSpeed>
-					<!-- 研究速度+15% -->
-					<InjuryHealingFactor>0.2</InjuryHealingFactor>
-					<!-- 伤口愈合速度 -->
-				</statOffsets>
-				<statFactors>
-					<SocialImpact>1.10</SocialImpact>
-					<!-- 社交影响力+10% -->
-					<IncomingDamageFactor>0.9</IncomingDamageFactor>
-					<!-- 受到伤害倍率 -->
-				</statFactors>
-				<capMods>
-					<li>
-						<capacity>Consciousness</capacity>
-						<offset>0.10</offset>
-						<!-- 意识+10% -->
-					</li>
-					<li>
-						<capacity>Moving</capacity>
-						<offset>0.1</offset>
-						<!-- 移动能力+5% -->
-					</li>
-				</capMods>
-			</li>
-		</stages>
-	</HediffDef>
-	<!-- 机械师网络羁绊 -->
-	<HediffDef>
-		<defName>QING_MechanistNetworkResonance</defName>
-		<label>机械师网络羁绊</label>
-		<description>当殖民地中聚集了不同身份的机械师网络成员时，将会形成某种机械意识的共同体。他们之间的网络连接会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名机械师/五名机械师特性拥有者可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
-		<!-- 机械蓝 -->
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_MechanistNetworkResonance">
-				<checkIntervalTicks>5000</checkIntervalTicks>
-			</li>
-		</comps>
-		<stages>
-			<!-- 阶段0：严重程度 0%-59% - 少于3个不同机械师网络成员 -->
-			<li>
-				<minSeverity>0</minSeverity>
-				<label>网络未连接</label>
-				<!-- 无效果 -->
-			</li>
-			<!-- 阶段1：严重程度 60%-99% - 3个不同机械师网络成员 -->
-			<li>
-				<label>三级网络</label>
-				<minSeverity>0.6</minSeverity>
-				<statOffsets>
-					<MechBandwidth>5</MechBandwidth>
-					<!--机械带宽-->
-				</statOffsets>
-			</li>
-			<!-- 阶段2：严重程度 100% - 5个不同机械师网络成员 -->
-			<li>
-				<label>五级网络（免疫EMP）</label>
-				<minSeverity>1.0</minSeverity>
-				<statOffsets>
-					<MechBandwidth>10</MechBandwidth>
-					<!--机械带宽-->
-					<WorkSpeedGlobalOffsetMech>0.1</WorkSpeedGlobalOffsetMech>
-					<!--机械工作速度偏移-->
-				</statOffsets>
-			</li>
-		</stages>
-	</HediffDef>
+
 	<!-- 奴隶主宰者 -->
 	<HediffDef>
 		<defName>QING_SlaveMasterDominance</defName>
@@ -779,7 +573,6 @@
 					<MentalBreakThreshold>-1</MentalBreakThreshold>
 					<!--精神崩溃阈值-->
 				</statOffsets>
-				
 			</li>
 		</stages>
 	</HediffDef>
@@ -818,104 +611,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 交叉火力网 -->
-	<HediffDef>
-		<defName>QING_CrossfireNetwork</defName>
-		<label>交叉火力网</label>
-		<description>当殖民地中聚集了多名"铅火风暴"特性的持有者时，会形成强大的交叉火力网络，显著提升全体成员的战斗效率\n\n&lt;color=#00FF00&gt;当有3-5名铅火风暴持有者时激活一级网络，6-8名时激活二级网络，9名时激活三级网络（5000刻更新）&lt;/color&gt;</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(1.0, 0.5, 0.0)</defaultLabelColor>
-		<!-- 火焰橙 -->
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_CrossfireNetwork">
-				<checkIntervalTicks>5000</checkIntervalTicks>
-				<minForStage1>3</minForStage1>
-				<minForStage2>6</minForStage2>
-				<minForStage3>9</minForStage3>
-				<maxForFull>9</maxForFull>
-			</li>
-		</comps>
-		<stages>
-			<!-- 阶段0：少于3人 -->
-			<li>
-				<minSeverity>0</minSeverity>
-				<label>火力网 未激活</label>
-				<!-- 无效果 -->
-			</li>
-			<!-- 阶段1：3-5人 -->
-			<li>
-				<label>交叉火力Ⅰ</label>
-				<minSeverity>0.333</minSeverity>
-				<statOffsets>
-					<MoveSpeed>0.1</MoveSpeed>
-					<!-- 移动速度(格/秒) -->
-					<PainShockThreshold>0.1</PainShockThreshold>
-					<!-- 疼痛休克阈值 -->
-				</statOffsets>
-				<statFactors>
-					<IncomingDamageFactor>0.95</IncomingDamageFactor>
-					<!-- 受到伤害倍率 -->
-					<StaggerDurationFactor>0.95</StaggerDurationFactor>
-					<!-- 硬直持续时间 -->
-				</statFactors>
-				<capMods>
-					<li>
-						<capacity>Moving</capacity>
-						<offset>0.10</offset>
-					</li>
-				</capMods>
-			</li>
-			<!-- 阶段2：6-8人 -->
-			<li>
-				<label>交叉火力Ⅱ</label>
-				<minSeverity>0.666</minSeverity>
-				<statOffsets>
-					<MoveSpeed>0.2</MoveSpeed>
-					<!-- 移动速度(格/秒) -->
-					<PainShockThreshold>0.2</PainShockThreshold>
-					<!-- 疼痛休克阈值 -->
-				</statOffsets>
-				<statFactors>
-					<IncomingDamageFactor>0.85</IncomingDamageFactor>
-					<!-- 受到伤害倍率 -->
-					<StaggerDurationFactor>0.85</StaggerDurationFactor>
-					<!-- 硬直持续时间 -->
-				</statFactors>
-				<capMods>
-					<li>
-						<capacity>Moving</capacity>
-						<offset>0.15</offset>
-					</li>
-				</capMods>
-			</li>
-			<!-- 阶段3：9人 -->
-			<li>
-				<label>交叉火力Ⅲ</label>
-				<minSeverity>1.0</minSeverity>
-				<statOffsets>
-					<MoveSpeed>0.3</MoveSpeed>
-					<!-- 移动速度(格/秒) -->
-					<PainShockThreshold>0.3</PainShockThreshold>
-					<!-- 疼痛休克阈值 -->
-				</statOffsets>
-				<statFactors>
-					<IncomingDamageFactor>0.75</IncomingDamageFactor>
-					<!-- 受到伤害倍率 -->
-					<StaggerDurationFactor>0.75</StaggerDurationFactor>
-					<!-- 硬直持续时间 -->
-				</statFactors>
-				<capMods>
-					<li>
-						<capacity>Moving</capacity>
-						<offset>0.2</offset>
-					</li>
-				</capMods>
-			</li>
-		</stages>
-	</HediffDef>
+	
 	<HediffDef>
 		<defName>Qing_High_blood_circulation</defName>
 		<label>高血液循环</label>
@@ -945,6 +641,7 @@
 		<description>内心暗中期待殖民地被终结，刻意放慢自己的脚步和手中的动作，为“解放者”做一些微不足道的小贡献...</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
+		<tendable>false</tendable>
 		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
 		<!-- 浅桃白 -->
 		<comps>
@@ -987,7 +684,7 @@
 		</comps>
 	</HediffDef>
 	<!-- 亵渎恩典 -->
-	<HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_Regeneration</defName>
 		<label>亵渎恩典</label>
 		<description>来自霍拉克斯的恩典，通过超常的生命力，伤口能够以惊人的速度愈合。</description>
@@ -1003,7 +700,7 @@
 		</stages>
 	</HediffDef>
 	<!-- 灵体 -->
-	<HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_Regeneration_LT</defName>
 		<label>灵体</label>
 		<description>灵体已失去真正的“血肉”，失去与之相关的温度与重量，也正一点点失去被视作“人类”的资格。霍拉克斯的馈赠从不无偿——每一次愈合，都是对残余人性的一次稀释</description>
@@ -1019,7 +716,7 @@
 		</stages>
 	</HediffDef>
 	<!-- 洞察健康状态 -->
-	<HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_InsightDetection</defName>
 		<label>洞察</label>
 		<description>敏锐的洞察力，能够察觉到隐藏在表象之下的真相。</description>
@@ -1032,7 +729,7 @@
 		</comps>
 	</HediffDef>
 	<!-- 分身持续时间 -->
-	<HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_CloneDuration</defName>
 		<label>分身存在</label>
 		<description>这是一个临时的分身，将在一段时间后消亡。</description>
@@ -1188,7 +885,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_SandInEyes</defName>
 		<label>扬尘</label>
@@ -1201,7 +897,6 @@
 					<li>
 						<capacity>Sight</capacity>
 						<postFactor>0.5</postFactor>
-						
 					</li>
 				</capMods>
 			</li>
@@ -1213,7 +908,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Accelerate</defName>
 		<label>加速</label>
@@ -1226,7 +920,6 @@
 					<li>
 						<capacity>Moving</capacity>
 						<postFactor>5</postFactor>
-						
 					</li>
 				</capMods>
 			</li>
@@ -1238,7 +931,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<!-- 精神力恢复状态 -->
 	<HediffDef>
 		<defName>QING_PsychicRegen</defName>
@@ -1261,10 +953,8 @@
 				<regenThreshold>0.5</regenThreshold>
 			</li>
 		</comps>
-	
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_PsychicMetabolism</defName>
 		<label>灵能代谢</label>
 		<description>一种被压缩过的灵能阀，可以在低阈值下快速恢复</description>
@@ -1285,9 +975,55 @@
 				<regenThreshold>0.15</regenThreshold>
 			</li>
 		</comps>
-	
 	</HediffDef>
-
+		<HediffDef>
+		<defName>QING_Hediff_Hypermetabolism</defName>
+		<label>亢进代谢</label>
+		<description>一种通过线粒体的快速爆发提高代谢率的状态</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<InjuryHealingFactor>1.75</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>1.75</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+		<HediffDef>
+		<defName>QING_Hediff_Dormantmetabolism</defName>
+		<label>休眠代谢</label>
+		<description>一种通过自由调节休眠优化代谢率的状态</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		
+		<stages>
+			<li>
+				<statOffsets>
+					<RestRateMultiplier>1.75</RestRateMultiplier>
+					<!--休息率系数-->
+					<EatingSpeed>1.75</EatingSpeed>
+					<!-- 进食速度 -->
+				</statOffsets>
+			</li>
+		</stages>
+		
+	</HediffDef>
+	
+	
+	
+	
+	
+	
+	
+	
 	<!-- 医疗组件范例 - 生命之泉 -->
 	<HediffDef>
 		<defName>QING_LifeSpring</defName>
@@ -1318,12 +1054,10 @@
 				<!-- 自动处理伤口护理 -->
 				<tendQuality>0.5</tendQuality>
 				<!-- 护理质量为100% -->
-				
 				<!-- 身体部位再生配置 -->
 				<regrowParts>false</regrowParts>
 				<regrowPartsInterval>300</regrowPartsInterval>
 				<!-- 每5秒尝试再生一个身体部位 -->
-				
 				<!-- 健康检查配置 -->
 				<healthCheckInterval>180</healthCheckInterval>
 				<!-- 每3秒检查一次健康状态 -->
@@ -1333,74 +1067,84 @@
 		</comps>
 	</HediffDef>
 	
-	<!-- 匠师同盟 -->
 	<HediffDef>
-		<defName>QING_CraftsmanAlliance</defName>
-		<label>匠师同盟</label>
-		<description>当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<defName>QING_Hediff_Builtinenergy</defName>
+		<label>内置能源</label>
+		<description>该机械体通过能源内置与精巧的能量回收装置，几乎不需要补充能量</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
-		<!-- 匠师蓝 -->
 		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_CraftsmanAlliance">
-				<checkIntervalTicks>5000</checkIntervalTicks>
-			</li>
-		</comps>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
 		<stages>
-			<!-- 阶段0：严重程度 0%-59% - 少于3个不同匠师 -->
 			<li>
-				<minSeverity>0</minSeverity>
-				<label>技艺未聚</label>
-				<!-- 无效果 -->
+				<disablesNeeds>
+					<li>MechEnergy</li>
+				</disablesNeeds>
 			</li>
-			<!-- 阶段1：严重程度 60%-99% - 3-4个不同匠师 -->
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Clenchingteeth</defName>
+		<label>咬紧牙关...</label>
+		<description>嗯...我现在感觉不太好，但是现在到了关键时刻，疾病与伤也许会降低我的效率，但不会摧毁意志！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
 			<li>
-				<label>技艺共鸣</label>
-				<minSeverity>0.6</minSeverity>
 				<statOffsets>
-					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
-					<!-- 全局工作速度+10% -->
-					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
-					<!-- 普通劳动速度+10% -->
-					<GlobalLearningFactor>0.05</GlobalLearningFactor>
-					<!-- 全局学习系数+5% -->
+					<MentalBreakThreshold>-0.4</MentalBreakThreshold>
+					<!--精神崩溃阈值-->
 				</statOffsets>
-				<statFactors>
-					<ResearchSpeed>1.05</ResearchSpeed>
-					<!-- 研究速度+5% -->
-					<ConstructionSpeed>1.05</ConstructionSpeed>
-					<!-- 建造速度+5% -->
-				</statFactors>
 			</li>
-			<!-- 阶段2：严重程度 100% - 5个不同匠师 -->
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Enjoydelicious</defName>
+		<label>大快朵颐</label>
+		<description>终于能够满足了...</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
 			<li>
-				<label>匠师殿堂（有5%几率制作/制造品质+1）</label>
-				<minSeverity>1.0</minSeverity>
-				<statOffsets>
-					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
-					<!-- 全局工作速度+20% -->
-					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
-					<!-- 普通劳动速度+15% -->
-					<GlobalLearningFactor>0.1</GlobalLearningFactor>
-					<!-- 全局学习系数+10% -->
-					<CarryingCapacity>20</CarryingCapacity>
-					<!-- 携带能力+20 -->
-					
-				</statOffsets>
+				<disablesNeeds>
+					<li>Rest</li>
+					<li>Comfort</li>
+					<li>Joy</li>
+				</disablesNeeds>
 				<statFactors>
-					<ResearchSpeed>1.1</ResearchSpeed>
-					<!-- 研究速度+10% -->
-					<ConstructionSpeed>1.1</ConstructionSpeed>
-					<!-- 建造速度+10% -->
-					<HackingSpeed>1.1</HackingSpeed>
-					<!-- 破解速度+10% -->
+					<MoveSpeed>1.75</MoveSpeed>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<!--受到伤害乘数-->
 				</statFactors>
 			</li>
 		</stages>
 	</HediffDef>
-
+	<HediffDef>
+		<defName>QING_Hediff_Processing</defName>
+		<label>工序处理</label>
+		<description>对肉类进行细致的工序处理能够极大的提升事物的利用率</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
+			<li>
+				<statFactors>
+					<ButcheryFleshEfficiency>3</ButcheryFleshEfficiency>
+					<!--屠宰效率系数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	
 </Defs>
 

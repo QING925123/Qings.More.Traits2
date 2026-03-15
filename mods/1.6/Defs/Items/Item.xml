@@ -142,7 +142,7 @@
 	<ThingDef ParentName="MechSerumBase">
 		<defName>QING_ArchotechTraitExtractor</defName>
 		<label>超凡特性提取器</label>
-		<description>一种基于失落超凡文明技术的分子采集装置。它能够通过跨维度共振，直接从任何生物（无论是朋友还是敌人）体内提取遗传数据，而不会对目标造成任何物理损伤或引起外交反感。该装置在提取时没有距离限制，但在注入特性后会因为分子坍缩而销毁。第一次使用会远程提取特性并存储，第二次使用会将提取的特性注入目标角色。</description>
+		<description>一种基于失落超凡文明技术的分子采集装置。它能够通过跨维度共振，直接从任何生物（无论是朋友还是敌人）体内提取遗传数据，而不会对目标造成任何物理损伤或引起外交反感，甚至无视特性冲突。该装置在提取时没有距离限制，但在注入特性后会因为分子坍缩而销毁。第一次使用会远程提取特性并存储，第二次使用会将提取的特性注入目标角色。</description>
 		<graphicData>
 			<texPath>Things/ArchotechTraitExtractor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

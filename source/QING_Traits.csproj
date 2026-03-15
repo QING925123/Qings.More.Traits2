@@ -146,6 +146,7 @@
     <Compile Include="HediffComps\HediffComp_自动修复.cs" />
     <Compile Include="HediffComps\HediffComp_殉爆.cs" />
     <Compile Include="HediffComps\HediffComp_QING_GiveHediff_赋予健康状态.cs" />
+    <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
     
     <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
@@ -237,6 +238,7 @@
     <Compile Include="Patches\Patch_机械师网络3级.cs" />
     <Compile Include="Patches\Patch_灵体捕手.cs" />
     <Compile Include="Patches\Patch_角色编辑器.cs" />
+    <Compile Include="Patches\Patch_部位血量乘数.cs" />
     
     <!-- Items物品类 -->
     <Compile Include="Items\Item_特性复制剂.cs" />
@@ -246,6 +248,20 @@
     
     <!-- MentalStates精神状态类 -->
     <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
+    
+    <!-- TraitRaritySystem 特性稀有度系统 -->
+    <Compile Include="TraitRaritySystem\RarityType.cs" />
+    <Compile Include="TraitRaritySystem\TraitRarityDef.cs" />
+    <Compile Include="TraitRaritySystem\TraitRarityExtension.cs" />
+    <Compile Include="TraitRaritySystem\TraitRarityDefCache.cs" />
+    <Compile Include="TraitRaritySystem\TraitColorLoader.cs" />
+    <Compile Include="TraitRaritySystem\TraitRarityDefaultDef.cs" />
+    <Compile Include="TraitRaritySystem\TraitRarityListDef.cs" />
+    
+    <!-- ShieldSystem 护盾系统（策略模式重构） -->
+    <Compile Include="ShieldSystem\ShieldResourceType.cs" />
+    <Compile Include="ShieldSystem\ShieldResourceStrategies.cs" />
+    <Compile Include="ShieldSystem\ShieldResourceStrategyFactory.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -210,6 +210,47 @@ namespace QING_Traits
         /// </summary>
         public List<string> developmentalStageStrings;
 
+        // ========== 高级条件判断 ==========
+
+
+
+        /// <summary>
+        /// 需要的游戏事件列表（GameConditions的defName）
+        /// </summary>
+        public List<string> requiredGameConditions;
+
+        /// <summary>
+        /// 是否仅在生病时触发
+        /// </summary>
+        public bool onlyWhenSick = false;
+
+        /// <summary>
+        /// 需要的健康状态列表（HediffDef的defName）
+        /// </summary>
+        public List<string> requiredHediffs;
+
+        /// <summary>
+        /// 需要殖民地中存在的特性列表（TraitDef的defName）
+        /// </summary>
+        public List<string> requiredColonyTraits;
+
+
+
+        /// <summary>
+        /// 心情值最小值（-100到100）
+        /// </summary>
+        public float minMood = -101f;
+
+        /// <summary>
+        /// 心情值最大值（-100到100）
+        /// </summary>
+        public float maxMood = 101f;
+
+        /// <summary>
+        /// 殖民地最小财富值
+        /// </summary>
+        public int minColonyWealth = -1;
+
         // ========== 运行时缓存 ==========
 
         private List<DevelopmentalStage> cachedStages;
@@ -255,7 +296,14 @@ namespace QING_Traits
             onlyDuringRain ||
             onlyDuringClearWeather ||
             requireDarkness.HasValue ||
-            (requiredWeathers != null && requiredWeathers.Count > 0);
+            (requiredWeathers != null && requiredWeathers.Count > 0) ||
+            (requiredGameConditions != null && requiredGameConditions.Count > 0) ||
+            onlyWhenSick ||
+            (requiredHediffs != null && requiredHediffs.Count > 0) ||
+            (requiredColonyTraits != null && requiredColonyTraits.Count > 0) ||
+            minMood > -101f ||
+            maxMood < 101f ||
+            minColonyWealth >= 0;
 
         /// <summary>
         /// 是否是范围效果

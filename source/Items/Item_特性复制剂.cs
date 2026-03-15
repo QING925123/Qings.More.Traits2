@@ -233,6 +233,22 @@ namespace QING_Traits
 
                 if (p.story.traits.HasTrait(this.traitDef))
                     return "QING_TraitItem_ConflictTrait".Translate();
+
+                // 检查冲突特性
+                if (this.traitDef.conflictingTraits != null && this.traitDef.conflictingTraits.Count > 0)
+                {
+                    foreach (var conflictingTraitDef in this.traitDef.conflictingTraits)
+                    {
+                        if (p.story.traits.HasTrait(conflictingTraitDef))
+                        {
+                            string newTraitLabel = this.traitDef.DataAtDegree(this.traitDegree)?.LabelCap ?? this.traitDef.LabelCap;
+                            // 获取角色身上实际拥有的冲突特性的标签
+                            Trait conflictingTrait = p.story.traits.GetTrait(conflictingTraitDef);
+                            string conflictingTraitLabel = conflictingTrait?.CurrentData?.LabelCap ?? conflictingTraitDef.LabelCap;
+                            return "QING_TraitItem_ConflictWithTrait".Translate(newTraitLabel, conflictingTraitLabel);
+                        }
+                    }
+                }
             }
             return true;
         }

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+通用生产健康状态组件功能说明：
+
+【功能特点】
+1. 支持两种生产类型：生产物品(ProductionType.Item)和授予荣誉(ProductionType.Honor)
+2. 可配置生产间隔天数、产物数量、荣誉点数等参数
+3. 支持四种生产条件：总是生产、仅殖民者、仅玩家派系、非囚犯
+4. 支持两种生产模式：
+   - Fixed(固定模式)：所有配置都会按各自的间隔独立生产
+   - Random(随机模式)：每次生产时根据权重随机选择一个配置执行
+5. 支持多配置系统，可在单个健康状态中定义多个生产配置
+6. 支持权重系统，在随机模式下控制各配置的出现概率
+7. 支持生产消息显示和工具提示显示
+8. 自动保存和加载生产计时器状态，存档读档不会丢失进度
+
+【配置参数说明】
+
+【基础参数】(单配置模式，向后兼容)
+- productionType: 生产类型
+  * Item: 生产物品
+  * Honor: 授予荣誉
+- productDef: 产物Def(生产物品时必填)，例如：InsectJelly、Meat_Human
+- productCount: 产物数量(默认5)
+- honorPoints: 荣誉点数(生产荣誉时必填，默认3)
+- productionIntervalDays: 生产间隔天数(默认1天)
+- productionCondition: 生产条件(默认PlayerFactionOnly)
+  * Always: 总是生产
+  * ColonistOnly: 仅殖民者
+  * PlayerFactionOnly: 仅玩家派系
+  * NotPrisoner: 非囚犯
+- showProductionMessage: 是否显示生产消息(默认true)
+- showInTooltip: 是否在工具提示中显示(默认true)
+
+【高级参数】(多配置模式)
+- productionMode: 生产模式
+  * Fixed: 固定模式，所有配置独立生产
+  * Random: 随机模式，每次根据权重随机选择一个配置
+- configs: 配置列表，包含多个ProductionConfig
+  * 每个ProductionConfig包含上述所有基础参数
+  * weight: 随机权重(默认1)，权重越高被选中的概率越大
+
+-->
+<Defs>
+	<HediffDef>
+		<defName>SymbioticHive</defName>
+		<label>共生虫巢</label>
+		<description>与宿主共生的特殊虫巢，会定期产生虫胶</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Production">
+				<!-- 生产类型：物品 -->
+				<productionType>Item</productionType>
+				<!-- 产物：虫胶 -->
+				<productDef>InsectJelly</productDef>
+				<!-- 产物数量：5 -->
+				<productCount>5</productCount>
+				<!-- 生产间隔：1天 -->
+				<productionIntervalDays>1</productionIntervalDays>
+				<!-- 生产条件：仅殖民者 -->
+				<productionCondition>ColonistOnly</productionCondition>
+				<!-- 显示生产消息 -->
+				<showProductionMessage>true</showProductionMessage>
+				<!-- 在工具提示中显示 -->
+				<showInTooltip>true</showInTooltip>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>StellarContract</defName>
+		<label>星宇契约</label>
+		<description>与星际帝国签订的神秘契约，定期为持有者带来帝国荣誉</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.85, 0.44, 0.84)</defaultLabelColor>
+		<!-- 兰花紫 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Production">
+				<!-- 生产类型：荣誉 -->
+				<productionType>Honor</productionType>
+				<!-- 荣誉点数：3 -->
+				<honorPoints>3</honorPoints>
+				<!-- 生产间隔：15天 -->
+				<productionIntervalDays>15</productionIntervalDays>
+				<!-- 生产条件：仅玩家派系 -->
+				<productionCondition>PlayerFactionOnly</productionCondition>
+				<!-- 显示生产消息 -->
+				<showProductionMessage>true</showProductionMessage>
+				<!-- 在工具提示中显示 -->
+				<showInTooltip>true</showInTooltip>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Molting</defName>
+		<label>蜕皮</label>
+		<description>定期产出一种特殊的鳞质皮革</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Production">
+				<!-- 生产类型：物品 -->
+				<productionType>Item</productionType>
+				<!-- 产物：皮质革 -->
+				<productDef>QING_ScaleLeather</productDef>
+				<!-- 产物数量：5 -->
+				<productCount>10</productCount>
+				<!-- 生产间隔：1天 -->
+				<productionIntervalDays>3</productionIntervalDays>
+				<!-- 生产条件：仅殖民者 -->
+				<productionCondition>ColonistOnly</productionCondition>
+				<!-- 显示生产消息 -->
+				<showProductionMessage>true</showProductionMessage>
+				<!-- 在工具提示中显示 -->
+				<showInTooltip>true</showInTooltip>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Humanfleshfactory</defName>
+		<label>生体工厂</label>
+		<description>每天有50%概率生产100人肉或者50人皮</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Production">
+				<!-- 生产模式：随机（根据权重选择配置） -->
+				<productionMode>Random</productionMode>
+				<!-- 多配置列表 -->
+				<configs>
+					<!-- 配置1：人肉 -->
+					<li>
+						<productionType>Item</productionType>
+						<productDef>Meat_Human</productDef>
+						<productCount>100</productCount>
+						<productionIntervalDays>1</productionIntervalDays>
+						<productionCondition>ColonistOnly</productionCondition>
+						<showProductionMessage>true</showProductionMessage>
+						<showInTooltip>true</showInTooltip>
+						<!-- 权重：2（出现概率50%） -->
+						<weight>2</weight>
+					</li>
+					<!-- 配置2：人皮 -->
+					<li>
+						<productionType>Item</productionType>
+						<productDef>Leather_Human</productDef>
+						<productCount>50</productCount>
+						<productionIntervalDays>1</productionIntervalDays>
+						<productionCondition>ColonistOnly</productionCondition>
+						<showProductionMessage>true</showProductionMessage>
+						<showInTooltip>true</showInTooltip>
+						<!-- 权重：2（出现概率50%） -->
+						<weight>2</weight>
+					</li>
+				</configs>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</Defs>

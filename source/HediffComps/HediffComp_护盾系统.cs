@@ -142,133 +142,30 @@ namespace QING_Traits
 
         /// <summary>
         /// 获取当前资源值（百分比）
+        /// 使用策略模式替代硬编码的switch语句
         /// </summary>
         private float GetCurrentResourceValue()
         {
-            Pawn pawn = this.pawn;
-            if (pawn == null)
-            {
+            if (!Props.enableConsumption)
                 return 0f;
-            }
 
-            switch (Props.consumptionType.ToLower())
-            {
-                case "food":
-                    var food = pawn.needs?.food;
-                    return food != null ? food.CurLevelPercentage * 100f : 0f;
-
-                case "rest":
-                    var rest = pawn.needs?.rest;
-                    return rest != null ? rest.CurLevelPercentage * 100f : 0f;
-
-                case "comfort":
-                    var comfort = pawn.needs?.comfort;
-                    return comfort != null ? comfort.CurLevelPercentage * 100f : 0f;
-
-                case "outdoors":
-                    // 室外环境：如果在室外则返回100，否则返回0
-                    return pawn.Map != null && !pawn.PositionHeld.Roofed(pawn.Map) ? 100f : 0f;
-
-                case "indoors":
-                    // 室内环境：如果在室内则返回100，否则返回0
-                    return pawn.Map != null && pawn.PositionHeld.Roofed(pawn.Map) ? 100f : 0f;
-
-                case "joy":
-                    var joy = pawn.needs?.joy;
-                    return joy != null ? joy.CurLevelPercentage * 100f : 0f;
-
-                case "beauty":
-                    // 美观度：获取当前位置的美观度
-                    if (pawn.Map != null && pawn.Spawned)
-                    {
-                        return BeautyUtility.AverageBeautyPerceptible(pawn.Position, pawn.Map) * 10f;
-                    }
-                    return 0f;
-
-                default:
-                    return 0f;
-            }
+            var strategy = ShieldResourceStrategyFactory.GetStrategy(Props.consumptionType);
+            return strategy?.GetCurrentResourceValue(pawn) ?? 0f;
         }
 
         /// <summary>
         /// 消耗资源值
+        /// 使用策略模式替代硬编码的switch语句
         /// </summary>
         /// <param name="amount">消耗量（1点护盾 = 1%资源值）</param>
         /// <returns>是否成功消耗</returns>
         private bool ConsumeResource(float amount)
         {
-            Pawn pawn = this.pawn;
-            if (pawn == null)
-            {
+            if (!Props.enableConsumption)
                 return false;
-            }
 
-            switch (Props.consumptionType.ToLower())
-            {
-                case "food":
-                    var food = pawn.needs?.food;
-                    if (food != null)
-                    {
-                        float consumptionPercentage = amount / 100f * food.MaxLevel;
-                        if (food.CurLevel >= consumptionPercentage)
-                        {
-                            food.CurLevel -= consumptionPercentage;
-                            return true;
-                        }
-                    }
-                    return false;
-
-                case "rest":
-                    var rest = pawn.needs?.rest;
-                    if (rest != null)
-                    {
-                        float consumptionPercentage = amount / 100f * rest.MaxLevel;
-                        if (rest.CurLevel >= consumptionPercentage)
-                        {
-                            rest.CurLevel -= consumptionPercentage;
-                            return true;
-                        }
-                    }
-                    return false;
-
-                case "comfort":
-                    var comfort = pawn.needs?.comfort;
-                    if (comfort != null)
-                    {
-                        float consumptionPercentage = amount / 100f * comfort.MaxLevel;
-                        if (comfort.CurLevel >= consumptionPercentage)
-                        {
-                            comfort.CurLevel -= consumptionPercentage;
-                            return true;
-                        }
-                    }
-                    return false;
-
-                case "joy":
-                    var joy = pawn.needs?.joy;
-                    if (joy != null)
-                    {
-                        float consumptionPercentage = amount / 100f * joy.MaxLevel;
-                        if (joy.CurLevel >= consumptionPercentage)
-                        {
-                            joy.CurLevel -= consumptionPercentage;
-                            return true;
-                        }
-                    }
-                    return false;
-
-                case "beauty":
-                    // 美观度不消耗，只是作为充能条件
-                    return true;
-
-                case "outdoors":
-                case "indoors":
-                    // 环境类型不消耗，只是作为充能条件
-                    return true;
-
-                default:
-                    return false;
-            }
+            var strategy = ShieldResourceStrategyFactory.GetStrategy(Props.consumptionType);
+            return strategy != null && strategy.ConsumeResource(pawn, amount);
         }
 
         /// <summary>

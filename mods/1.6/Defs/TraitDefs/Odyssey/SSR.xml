@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_SZYL</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>数字幽灵</label>
+				<description>在某个不为人知的机械族实验室中，[PAWN_nameDef]曾长期作为神经接口协议的实验对象。这段经历在[PAWN_possessive]认知系统中刻下了一套深层的数字模式识别协议。[PAWN_pronoun]的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的&lt;color=#1E90FF&gt;数字共鸣——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n&lt;color=#00FF00&gt;数字共鸣：每件+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.15</PilotingAbility>
+					<!--驾驶能力-->
+					<MechBandwidth>5</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+				<statFactors>
+					<!--乘数因子-->
+					<ResearchSpeed>0.8</ResearchSpeed>
+					<!--研究速度系数-->
+					<HackingSpeed>2</HackingSpeed>
+					<!--破解速度-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>3</Intellectual>
+					<Crafting>3</Crafting>
+				</skillGains>
+				<possessions>
+					<Mechlink MayRequire="Ludeon.RimWorld.Biotech">1</Mechlink>
+					<!--机控中枢-->
+				</possessions>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>殖民地的机械设备似乎收到了某种干扰，这些设备在...“愉悦的歌唱”？</messageText>
+				<messageKey>QING_SZYL_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+	
+</Defs>

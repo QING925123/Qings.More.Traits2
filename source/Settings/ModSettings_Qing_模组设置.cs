@@ -407,7 +407,18 @@ namespace QING_Traits
             // 使用延迟执行确保 DefDatabase 已加载
             LongEventHandler.ExecuteWhenFinished(() =>
             {
-                // 应用特性稀有度设置
+                // 执行顺序：
+                // 1. EnsureInitialized() 记录XML原始值
+                // 2. ApplyRaritySettings() 修改原始值记录（作为新的"原始值"）
+                // 3. ApplySettings() 应用控制面板的自定义设置（覆盖一切）
+
+                // 先确保原始值已记录
+                Qing_ModSettings.EnsureInitialized();
+
+                // 应用特性稀有度设置（修改原始值记录）
+                TraitRaritySystem.TraitColorLoader.ApplyRaritySettings();
+
+                // 应用控制面板的自定义设置（覆盖一切）
                 Settings.ApplySettings();
                 // 应用价格偏移设置
                 Settings.ApplyPriceSettings();

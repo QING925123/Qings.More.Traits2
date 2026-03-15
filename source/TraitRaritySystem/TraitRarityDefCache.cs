@@ -1,0 +1,98 @@
+using System.Collections.Generic;
+using Verse;
+
+namespace QING_Traits.TraitRaritySystem
+{
+    /// <summary>
+    /// 稀有度定义缓存
+    /// 用于快速查找各稀有度对应的TraitRarityDef
+    /// </summary>
+    public static class TraitRarityDefCache
+    {
+        /// <summary>
+        /// 稀有度类型到定义的映射缓存
+        /// </summary>
+        private static Dictionary<RarityType, TraitRarityDef> cache;
+
+        /// <summary>
+        /// 缓存是否已初始化
+        /// </summary>
+        private static bool initialized = false;
+
+        /// <summary>
+        /// 初始化缓存
+        /// </summary>
+        public static void Initialize()
+        {
+            if (initialized) return;
+
+            cache = new Dictionary<RarityType, TraitRarityDef>();
+
+            // 遍历所有TraitRarityDef，建立映射
+            foreach (TraitRarityDef def in DefDatabase<TraitRarityDef>.AllDefs)
+            {
+                if (!cache.ContainsKey(def.rarityType))
+                {
+                    cache[def.rarityType] = def;
+                }
+            }
+
+            initialized = true;
+        }
+
+        /// <summary>
+        /// 获取指定稀有度类型的定义
+        /// </summary>
+        /// <param name="rarity">稀有度类型</param>
+        /// <returns>对应的TraitRarityDef，如果不存在则返回null</returns>
+        public static TraitRarityDef GetRarityDef(RarityType rarity)
+        {
+            // 确保缓存已初始化
+            if (!initialized)
+            {
+                Initialize();
+            }
+
+            // 尝试从缓存获取
+            if (cache.TryGetValue(rarity, out TraitRarityDef def))
+            {
+                return def;
+            }
+
+            // 如果缓存中没有，尝试重新查找（可能动态添加了新的定义）
+            foreach (TraitRarityDef d in DefDatabase<TraitRarityDef>.AllDefs)
+            {
+                if (d.rarityType == rarity)
+                {
+                    cache[rarity] = d;
+                    return d;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 清除缓存（用于热重载等场景）
+        /// </summary>
+        public static void Clear()
+        {
+            cache?.Clear();
+            initialized = false;
+        }
+
+        /// <summary>
+        /// 获取所有稀有度定义
+        /// </summary>
+        public static IEnumerable<TraitRarityDef> GetAllRarityDefs()
+        {
+            // 确保缓存已初始化
+            if (!initialized)
+            {
+                Initialize();
+            }
+
+            return cache.Values;
+        }
+    }
+}

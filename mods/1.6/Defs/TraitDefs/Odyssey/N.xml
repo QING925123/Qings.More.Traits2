@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YF</defName>
+		<requiredWorkTags>
+			<li>Animals</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>渔夫</label>
+				<description>{PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_possessive}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收杆都能带回令人满意的收获。</description>
+				<statOffsets>
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingSpeed>
+					<!--钓鱼速度-->
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingYield>
+					<!--钓鱼效率-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Animals>2</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	
+</Defs>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<!-- 颜色标签体系：
+
+B:劣等#8B8989灰
+N:普通#FFFFFF白              
+R:稀有#1E90FF蓝
+SR:史诗#9B30FF紫
+SSR:传说#FFA500橙
+UR:异常#FF3030红  		
+
+总计：201					
+-->
+	<!--============================================================== 异常特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_UR</defName>
+		<rarity>UR</rarity>
+		<traitDefNames>
+			<li>QING_CFZN</li>
+			<li>QING_XGYX</li>
+			<li>QING_XGYY</li>
+			<li>QING_DGZY</li>
+			<li>QING_QDTG</li>
+			<li>QING_HTHG</li>
+			<li>QING_ZCZZ</li>
+			<li>QING_WWTX</li>
+			<li>QING_CYJC</li>
+			<li>QING_DZSW</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_XTTQ</li>
+			<li>QING_QYGZ</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_HX</li>
+			<li>QING_JMZS</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================================================== 传说特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_SSR</defName>
+		<rarity>SSR</rarity>
+		<traitDefNames>
+			<li>QING_YGT</li>
+			<li>QING_ZFZD</li>
+			<li>QING_XHJS</li>
+			<li>QING_ZSZH</li>
+			<li>QING_XXKS</li>
+			<li>QING_HJZR</li>
+			<li>QING_MSYY</li>
+			<li>QING_XJXZ</li>
+			<li>QING_XSZX</li>
+			<li>QING_WWYS</li>
+			<li>QING_HFRY</li>
+			<li>QING_HCDXGY</li>
+			<li>QING_XZXZ</li>
+			<li>QING_SMZZ</li>
+			<li>QING_LQMS</li>
+			<li>QING_YSXY</li>
+			<li>QING_STGC</li>
+			<li>QING_MDSZX</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_XDED</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SZYL</li>
+			<li>QING_MWLS</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_JYS</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================================================== 史诗特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_SR</defName>
+		<rarity>SR</rarity>
+		<traitDefNames>
+			<li>QING_DYZ</li>
+			<li>QING_MQRC</li>
+			<li>QING_SYZY</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LSYJ</li>
+			<li>QING_DQRZ</li>
+			<li>QING_LYCY</li>
+			<li>QING_YJZS</li>
+			<li>QING_PLHF</li>
+			<li>QING_GJXM</li>
+			<li>QING_XMDX</li>
+			<li>QING_KJDX</li>
+			<li>QING_LNDX</li>
+			<li>QING_GTYZ</li>
+			<li>QING_JSRH</li>
+			<li>QING_FHYL</li>
+			<li>QING_GYYJ</li>
+			<li>QING_JYFS</li>
+			<li>QING_HXJL</li>
+			<li>QING_XLCM</li>
+			<li>QING_SJ</li>
+			<li>QING_XJ</li>
+			<li>QING_YSNS</li>
+			<li>QING_QHYS</li>
+			<li>QING_QHFB</li>
+			<li>QING_YYLS</li>
+			<li>QING_CZHX</li>
+			<li>QING_ZRTH</li>
+			<li>QING_SKJY</li>
+			<li>QING_LY</li>
+			<li>QING_BX</li>
+			<li>QING_TTYQ</li>
+			<li>QING_HTHC</li>
+			<li>QING_SWGM</li>
+			<li>QING_SJLR</li>
+			<li>QING_XYQY</li>
+			<li>QING_XCLS</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YLSG</li>
+			<li>QING_CYGJ</li>
+			<li>QING_TFYB</li>
+			<li>QING_ALTS</li>
+			<li>QING_STJS</li>
+			<li>QING_TJS</li>
+			<li>QING_GZZD</li>
+			<li>QING_RW</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================================================== 稀有特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_R</defName>
+		<rarity>R</rarity>
+		<traitDefNames>
+			<li>QING_HYBM</li>
+			<li>QING_GZST</li>
+			<li>QING_JJYYS</li>
+			<li>QING_XTPH</li>
+			<li>QING_LT</li>
+			<li>QING_ZJYL</li>
+			<li>QING_QX</li>
+			<li>QING_WSL</li>
+			<li>QING_WW</li>
+			<li>QING_JRBB</li>
+			<li>QING_BLWH</li>
+			<li>QING_CYFS</li>
+			<li>QING_LP</li>
+			<li>QING_JST</li>
+			<li>QING_XBSH</li>
+			<li>QING_CBSZ</li>
+			<li>QING_NZZ</li>
+			<li>QING_HK</li>
+			<li>QING_ZRT</li>
+			<li>QING_RC</li>
+			<li>QING_RP</li>
+			<li>QING_TF</li>
+			<li>QING_ZLCQ</li>
+			<li>QING_YDJJ</li>
+			<li>QING_XJMY</li>
+			<li>QING_NLZ</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTBS</li>
+			<li>QING_HXLX</li>
+			<li>QING_TL</li>
+			<li>QING_SMGF</li>
+			<li>QING_KQS</li>
+			<li>QING_SJGZ</li>
+			<li>QING_CJZ</li>
+			<li>QING_HZWY</li>
+			<li>QING_XXYW</li>
+			<li>QING_TTYM</li>
+			<li>QING_YG</li>
+			<li>QING_QKLS</li>
+			<li>QING_AYWZ</li>
+			<li>QING_FKHX</li>
+			<li>QING_CDYS</li>
+			<li>QING_KRSY</li>
+			<li>QING_JHSY</li>
+			<li>QING_ST</li>
+			<li>QING_XZBL</li>
+			<li>QING_WHXM</li>
+			<li>QING_QTYS</li>
+			<li>QING_XP</li>
+			<li>QING_SJXH</li>
+			<li>QING_TLBY</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_FXJZ</li>
+			<li>QING_GJXJ</li>
+			<li>QING_PXZ</li>
+			<li>QING_SDZ</li>
+			<li>QING_XDZ</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
+			<li>QING_WYSZ</li>
+			<li>QING_CCS</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================================================== 普通特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_N</defName>
+		<rarity>N</rarity>
+		<traitDefNames>
+			<li>QING_BGYX</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_DC</li>
+			<li>QING_YRSY</li>
+			<li>QING_HLSY</li>
+			<li>QING_YW</li>
+			<li>QING_ZFYM</li>
+			<li>QING_CHBL</li>
+			<li>QING_WSBG</li>
+			<li>QING_JP</li>
+			<li>QING_QDS</li>
+			<li>QING_DGTJF_NC</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_WQ</li>
+			<li>QING_RL</li>
+			<li>QING_BTQL</li>
+			<li>QING_LNRQ</li>
+			<li>QING_GX</li>
+			<li>QING_YGSD</li>
+			<li>QING_ZQWS</li>
+			<li>QING_BTS</li>
+			<li>QING_YLGQ</li>
+			<li>QING_YYGM</li>
+			<li>QING_QJBN</li>
+			<li>QING_GXJS</li>
+			<li>QING_QJTP</li>
+			<li>QING_JYZ</li>
+			<li>QING_XB</li>
+			<li>QING_DL</li>
+			<li>QING_QXFZ</li>
+			<li>QING_ZZSW</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YF</li>
+			<li>QING_JZDM</li>
+			<li>QING_GSCC</li>
+			<li>QING_SMZ</li>
+			<li>QING_FXZ</li>
+			<li>QING_WT</li>
+			<li>QING_CSCJ</li>
+			<li>QING_GCZ</li>
+			<li>QING_WL</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================================================== 劣等特性 ==============================================================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>QING_RarityList_B</defName>
+		<rarity>B</rarity>
+		<traitDefNames>
+			<li>QING_XTMS</li>
+			<li>QING_GBZY</li>
+			<li>QING_JPLJ</li>
+			<li>QING_MYQX</li>
+			<li>QING_MBSD</li>
+			<li>QING_STBQ</li>
+			<li>QING_FYCD</li>
+			<li>QING_QSGM</li>
+			<li>QING_BXBF</li>
+			<li>QING_CWNG</li>
+			<li>QING_TBKR</li>
+			<li>QING_SCBQ</li>
+			<li>QING_QYBY</li>
+			<li>QING_WSHD</li>
+			<li>QING_TYZA</li>
+			<li>QING_PSLW</li>
+			<li>QING_XCSR</li>
+			<li>QING_QTGL</li>
+			<li>QING_KJST</li>
+			<li>QING_SSKJ</li>
+			<li>QING_DWKJ</li>
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+</Defs>

@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<!-- 颜色标签体系：
+
+B:劣等#8B8989灰
+N:普通#FFFFFF白              
+R:稀有#1E90FF蓝
+SR:史诗#9B30FF紫
+SSR:传说#FFA500橙
+UR:异常#FF3030红  							
+-->
+	<!-- 异常特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_UR</defName>
+		<rarity>UR</rarity>
+		<traitDefNames>
+			
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 传说特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_SSR</defName>
+		<rarity>SSR</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">PerfectMemory</li>
+			<!-- 博闻强识 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
+			<!-- 极致体能（异象DLC）-->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 史诗特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_SR</defName>
+		<rarity>SR</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Joyous</li>
+			<!-- 开心果 -->
+			<li>Bloodlust</li>
+			<!-- 嗜血 -->
+			<li>Tough</li>
+			<!-- 坚韧 -->
+			<li>FastLearner</li>
+			<!-- 速学者 -->
+			<li>GreatMemory</li>
+			<!-- 过目不忘 -->
+			<li>Psychopath</li>
+			<!-- 心理变态 -->
+			<li>TorturedArtist</li>
+			<!-- 崩溃艺术家 -->
+			<li>Transhumanist</li>
+			<!-- 超人主义 -->
+			<li>Industriousness</li>
+			<!-- 工作狂 -->
+			<li>Neurotic</li>
+			<!-- 严重神经质 -->
+			<li>PsychicSensitivity</li>
+			<!-- 心灵失聪 -->
+			<li>ShootingAccuracy</li>
+			<!-- 乱开枪 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 稀有特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_R</defName>
+		<rarity>R</rarity>
+		<traitDefNames>
+			<li>ShootingAccuracy</li>
+			<!-- 冷枪手 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Occultist</li>
+			<!-- 神秘学者 -->
+			<li>Ascetic</li>
+			<!-- 苦行者 -->
+			<li>Brawler</li>
+			<!-- 格斗者 -->
+			<li>Cannibal</li>
+			<!-- 食人者 -->
+			<li>Masochist</li>
+			<!-- 受虐狂 -->
+			<li>NightOwl</li>
+			<!-- 夜猫子 -->
+			<li>Nimble</li>
+			<!-- 敏捷 -->
+			<li>QuickSleeper</li>
+			<!-- 高效睡眠 -->
+			<li>TooSmart</li>
+			<!-- 聪明过人 -->
+			<li>Undergrounder</li>
+			<!-- 穴居者 -->
+			<li>Beauty</li>
+			<!-- 沉鱼落雁 -->
+			<li>DrugDesire</li>
+			<!-- 成瘾品爱好 -->
+			<li>Immunity</li>
+			<!-- 超免疫者 -->
+			<li>Industriousness</li>
+			<!-- 工作勤奋 -->
+			<li>NaturalMood</li>
+			<!-- 乐天派 -->
+			<li>Nerves</li>
+			<!-- 意志如钢 -->
+			<li>Neurotic</li>
+			<!-- 神经质 -->
+			<li>PsychicSensitivity</li>
+			<!-- 心灵过敏 -->
+			<li>SpeedOffset</li>
+			<!-- 疾步如飞 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 普通特性 -->
+		<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_N</defName>
+		<rarity>N</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Disturbing</li>
+			<!-- 怪诞不经 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">VoidFascination</li>
+			<!-- 痴迷虚空 -->
+			<li MayRequire="Ludeon.RimWorld.Biotech">Recluse</li>
+			<!-- 隐居者 -->
+			<li>Abrasive</li>
+			<!-- 直来直去 -->
+			<li>Asexual</li>
+			<!-- 无性恋 -->
+			<li>Bisexual</li>
+			<!-- 双性恋 -->
+			<li>Gay</li>
+			<!-- 同性恋 -->
+			<li>Kind</li>
+			<!-- 善良 -->
+			<li>Beauty</li>
+			<!-- 俊俏 -->
+			<li>DrugDesire</li>
+			<!-- 成瘾品厌恶 -->
+			<li>NaturalMood</li>
+			<!-- 乐观 -->
+			<li>Nerves</li>
+			<!-- 意志坚定 -->
+			<li>PsychicSensitivity</li>
+			<!-- 心灵敏感 -->
+			<li>PsychicSensitivity</li>
+			<!-- 心灵迟钝 -->
+			<li>SpeedOffset</li>
+			<!-- 疾行者 -->
+			<li>BodyPurist</li>
+			<!-- 纯粹主义 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	
+	<!-- 劣等特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_B</defName>
+		<rarity>B</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Biotech">Delicate</li>
+			<!-- 脆弱 -->
+			<li>AnnoyingVoice</li>
+			<!-- 烦人的声音 -->
+			<li>CreepyBreathing</li>
+			<!-- 恶心的呼吸声 -->
+			<li>DislikesMen</li>
+			<!-- 厌恶男性 -->
+			<li>DislikesWomen</li>
+			<!-- 厌恶女性 -->
+			<li>Gourmand</li>
+			<!-- 贪食者 -->
+			<li>Greedy</li>
+			<!-- 贪心 -->
+			<li>Jealous</li>
+			<!-- 妒忌 -->
+			<li>Nudist</li>
+			<!-- 裸体主义 -->
+			<li>Pyromaniac</li>
+			<!-- 纵火狂 -->
+			<li>SlowLearner</li>
+			<!-- 脑子慢 -->
+			<li>Wimp</li>
+			<!-- 懦弱 -->
+			<li>Beauty</li>
+			<!-- 丑陋 -->
+			<li>Beauty</li>
+			<!-- 丑绝人寰 -->
+			<li>DrugDesire</li>
+			<!-- 成瘾品痴迷 -->
+			<li>Immunity</li>
+			<!-- 体弱多病 -->
+			<li>Industriousness</li>
+			<!-- 工作怠惰 -->
+			<li>NaturalMood</li>
+			<!-- 悲观 -->
+			<li>NaturalMood</li>
+			<!-- 抑郁症 -->
+			<li>Nerves</li>
+			<!-- 意志紧张 -->
+			<li>Nerves</li>
+			<!-- 意志动荡 -->
+			<li>SpeedOffset</li>
+			<!-- 慢性子 -->
+			<li>Industriousness</li>
+			<!-- 工作懒惰 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+</Defs>

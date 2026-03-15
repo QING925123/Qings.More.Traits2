@@ -54,7 +54,8 @@ namespace QING_Traits
 
                     // 获取建筑物（通过反射访问Building属性）
                     Building building = (Building)AccessTools.Field(typeof(JobDriver_FixBrokenDownBuilding), "building").GetValue(__instance);
-                    if (building == null)
+                    // 添加空值检查：确保building和其Map都不为null，避免后续操作引发空引用异常
+                    if (building == null || building.Map == null)
                         return true;
 
                     // 尝试获取材料清单

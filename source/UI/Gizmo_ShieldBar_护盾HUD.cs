@@ -300,17 +300,17 @@ namespace QING_Traits
         /// </summary>
         /// <param name="consumptionType">消耗类型</param>
         /// <returns>中文资源类型名称</returns>
-        private string GetResourceTypeName(string consumptionType)
+        private string GetResourceTypeName(ShieldResourceType consumptionType)
         {
-            return consumptionType.ToLower() switch
+            return consumptionType switch
             {
-                "food" => (string)"QING_ResourceType_Food".Translate(),
-                "rest" => (string)"QING_ResourceType_Rest".Translate(),
-                "comfort" => (string)"QING_ResourceType_Comfort".Translate(),
-                "outdoors" => (string)"QING_ResourceType_Outdoors".Translate(),
-                "indoors" => (string)"QING_ResourceType_Indoors".Translate(),
-                "joy" => (string)"QING_ResourceType_Joy".Translate(),
-                "beauty" => (string)"QING_ResourceType_Beauty".Translate(),
+                ShieldResourceType.Food => (string)"QING_ResourceType_Food".Translate(),
+                ShieldResourceType.Rest => (string)"QING_ResourceType_Rest".Translate(),
+                ShieldResourceType.Comfort => (string)"QING_ResourceType_Comfort".Translate(),
+                ShieldResourceType.Outdoors => (string)"QING_ResourceType_Outdoors".Translate(),
+                ShieldResourceType.Indoors => (string)"QING_ResourceType_Indoors".Translate(),
+                ShieldResourceType.Joy => (string)"QING_ResourceType_Joy".Translate(),
+                ShieldResourceType.Beauty => (string)"QING_ResourceType_Beauty".Translate(),
                 _ => "",
             };
         }

@@ -40,6 +40,13 @@
 		onlyDuringClearWeather - bool        - 默认false，仅晴天生效
 		requireDarkness        - bool?       - 默认null，明暗条件（true=黑暗，false=明亮）
 		requiredWeathers       - List<string>- 特定天气列表（如Rain, Fog, DryThunderstorm等）
+		requiredGameConditions - List<string>- 需要的游戏事件列表（GameConditions的defName）
+		onlyWhenSick           - bool        - 默认false，仅在生病时触发
+		requiredHediffs        - List<string>- 需要的健康状态列表（HediffDef的defName）
+		requiredColonyTraits   - List<string>- 需要殖民地中存在的特性列表（TraitDef的defName）
+		minMood                - float       - 默认-101，心情值最小值（-100到100）
+		maxMood                - float       - 默认101，心情值最大值（-100到100）
+		minColonyWealth        - int         - 默认-1，殖民地最小财富值
 		
 		================================================================================
 		【触发模式】
@@ -54,6 +61,9 @@
 		【健康状态属性】
 		================================================================================
 		durationTicks          - int         - 默认-1，持续时间（-1=永久，>0=指定Tick数）
+		checkIntervalOverride  - int         - 默认-1，检查间隔覆盖（>0时使用指定间隔）
+		customHediffAddedMessage - string     - 获得状态时的自定义提示消息（翻译key）
+		showMessageOnce        - bool        - 默认true，是否只提示一次消息
 		targetBodyPart         - BodyPartDef - 指定身体部位
 		randomBodyPart         - bool        - 默认false，是否随机身体部位
 		removeAfterDeath       - bool        - 默认true，来源死亡后是否移除
@@ -81,31 +91,84 @@
 		注意：这是示例文件，特性使用很低的commonality(0)不会在正常游戏中生成
 		================================================================================
 	-->
-
-	<!-- ==================== 示例1：基础健康状态绑定 ==================== -->
-	<!-- 最简单的用法：特性获得时立即给予健康状态（默认行为） -->
-	<TraitDef>
-		<defName>QING_Example_BasicHediff</defName>
-		<label>示例：基础健康状态</label>
-		<commonality>0</commonality>
-		<degreeDatas>
-			<li>
-				<label>测试特性</label>
-				<description>这是一个示例特性，展示如何使用 TraitHediffExtension 绑定健康状态。（不会自然生成，也不要手动添加）</description>
-			</li>
-		</degreeDatas>
+	
+	
+		<!-- ===== 通用特性攻击效果组件使用说明 ===== -->
+	<!--
+		这套系统允许特性在攻击时自动对目标施加Hediff效果（如酸蚀、烧伤、中毒等）。
+		使用方法：在TraitDef中添加<modExtensions>标签，包含CompProperties_TraitAttackEffect配置。
+	
+		基本结构：
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
 					<li>
-						<hediffDef>XunBao</hediffDef>
+						效果配置参数
 					</li>
-				</hediffApplications>
+				</hediffEffects>
 			</li>
 		</modExtensions>
-	</TraitDef>
-
-
-
+	
+		配置参数说明：
+		
+		1. hediffDefName (必填) - 要施加的Hediff的defName
+		   示例：<hediffDefName>QING_AcidErosion</hediffDefName>
+		   可以使用自定义Hediff或原版Hediff（如Burn、Poisoning等）
+		
+		2. chance (必填) - 施加效果的概率 (0-1)
+		   示例：<chance>0.3</chance> 
+		
+		3. initialSeverity (可选) - 初始严重度，默认0
+		   示例：<initialSeverity>0.5</initialSeverity>
+		
+		4. meleeOnly (可选) - 是否仅在近战攻击时生效，默认false
+		   示例：<meleeOnly>true</meleeOnly>
+		
+		5. rangedOnly (可选) - 是否仅在远程攻击时生效，默认false
+		   示例：<rangedOnly>true</rangedOnly>
+		
+		6. enemiesOnly (可选) - 是否仅对敌人生效，默认false
+		   示例：<enemiesOnly>true</enemiesOnly>
+		   注意：true表示只对敌对派系生效，false表示对所有目标生效
+		
+		7. ignoreExisting (可选) - 是否在目标已有相同Hediff时跳过，默认false
+		   示例：<ignoreExisting>true</ignoreExisting>
+		   注意：true表示如果目标已有该Hediff，则不再施加
+		
+		8. cooldownTicks (可选) - 冷却时间（ticks），默认0
+		   示例：<cooldownTicks>600</cooldownTicks> 
+		
+		9. targetRaceDefs (可选) - 允许的目标种族defName列表，默认无限制
+		   示例：
+		   <targetRaceDefs>
+			   <li>Human</li>
+			   <li>Mech_Hulk</li>
+		   </targetRaceDefs>
+		
+		10. targetBodySize (可选) - 目标体型要求，默认无限制
+		    示例：<targetBodySize>1.0</targetBodySize>
+		    注意：会接受±0.1的误差范围
+			
+		11. <randomBodyPart>true</randomBodyPart>随机身体部位
+	
+		使用示例：
+		
+		
+		<li>
+			<hediffDefName>QING_AcidErosion</hediffDefName>
+			<chance>0.3</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+		</li>
+	
+		
+		<li>
+			<hediffDefName>Poisoning</hediffDefName>
+			<chance>0.25</chance>
+			<rangedOnly>true</rangedOnly>
+			<enemiesOnly>false</enemiesOnly>
+		</li>
+	-->
+	<!-- 攻击时有20%概率施加酸蚀，15%概率施加烧伤 -->
+	
 </Defs>

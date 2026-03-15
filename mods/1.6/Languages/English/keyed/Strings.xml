@@ -77,6 +77,7 @@
 	<QING_TraitItem_InvalidTarget>Invalid target.</QING_TraitItem_InvalidTarget>
 	<QING_TraitItem_AlreadyHasTrait>Target already has this trait.</QING_TraitItem_AlreadyHasTrait>
 	<QING_TraitItem_ConflictTrait>Target has a conflicting trait (different degree).</QING_TraitItem_ConflictTrait>
+	<QING_TraitItem_ConflictWithTrait>{0} conflicts with {1}, cannot inject.</QING_TraitItem_ConflictWithTrait>
 	<QING_Message_ExtractSuccess>{0} successfully extracted {2} trait from {1}.</QING_Message_ExtractSuccess>
 	<QING_Message_ExtractFail_NoTrait>Extraction failed: Target trait has disappeared.</QING_Message_ExtractFail_NoTrait>
 	<QING_Message_InjectSuccess>{0} successfully injected {2} trait into {1}.</QING_Message_InjectSuccess>

@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+羁绊生产健康状态组件功能说明（未统一组件）：
+
+
+
+-->
+<Defs>
+		<!-- 帝国通缉犯共鸣 -->
+	<HediffDef>
+		<defName>QING_EmpireFugitiveResonance</defName>
+		<label>帝国流亡者羁绊</label>
+		<description>当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.7, 0.55, 0.3)</defaultLabelColor>
+		<!-- 古铜暗金 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_EmpireFugitiveResonance">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：严重程度 0-59% - 少于3个不同通缉犯 -->
+			<li>
+				<label>孤立无援</label>
+				<minSeverity>0</minSeverity>
+				<!-- 无任何加成 -->
+			</li>
+			<!-- 阶段1：严重程度 60-99% - 3-4个不同通缉犯 -->
+			<li>
+				<label>亡命三角</label>
+				<minSeverity>0.60</minSeverity>
+				<statOffsets>
+					<MeleeHitChance>2</MeleeHitChance>
+					<!--近战命中-->
+					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+					<!-- 射击精度 -->
+					<GlobalLearningFactor>0.10</GlobalLearningFactor>
+					<!-- 全局学习速度+10% -->
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<!-- 全局工作速度+15% -->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.05</offset>
+						<!-- 意识+5% -->
+					</li>
+				</capMods>
+			</li>
+			<!-- 阶段2：严重程度 100% - 5个不同通缉犯 -->
+			<li>
+				<label>法外五芒星</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<MeleeHitChance>5</MeleeHitChance>
+					<!--近战命中-->
+					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+					<!-- 射击精度 -->
+					<GlobalLearningFactor>0.20</GlobalLearningFactor>
+					<!-- 全局学习速度+20% -->
+					<WorkSpeedGlobal>0.25</WorkSpeedGlobal>
+					<!-- 全局工作速度+25% -->
+					<ResearchSpeed>0.15</ResearchSpeed>
+					<!-- 研究速度+15% -->
+					<InjuryHealingFactor>0.2</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+				</statOffsets>
+				<statFactors>
+					<SocialImpact>1.10</SocialImpact>
+					<!-- 社交影响力+10% -->
+					<IncomingDamageFactor>0.9</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.10</offset>
+						<!-- 意识+10% -->
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.1</offset>
+						<!-- 移动能力+5% -->
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 机械师网络羁绊 -->
+	<HediffDef>
+		<defName>QING_MechanistNetworkResonance</defName>
+		<label>机械师网络羁绊</label>
+		<description>当殖民地中聚集了不同身份的机械师网络成员时，将会形成某种机械意识的共同体。他们之间的网络连接会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名机械师/五名机械师特性拥有者可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<!-- 机械蓝 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_MechanistNetworkResonance">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：严重程度 0%-59% - 少于3个不同机械师网络成员 -->
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>网络未连接</label>
+				<!-- 无效果 -->
+			</li>
+			<!-- 阶段1：严重程度 60%-99% - 3个不同机械师网络成员 -->
+			<li>
+				<label>三级网络</label>
+				<minSeverity>0.6</minSeverity>
+				<statOffsets>
+					<MechBandwidth>5</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+			</li>
+			<!-- 阶段2：严重程度 100% - 5个不同机械师网络成员 -->
+			<li>
+				<label>五级网络（免疫EMP）</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<MechBandwidth>10</MechBandwidth>
+					<!--机械带宽-->
+					<WorkSpeedGlobalOffsetMech>0.1</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 交叉火力网 -->
+	<HediffDef>
+		<defName>QING_CrossfireNetwork</defName>
+		<label>交叉火力网</label>
+		<description>当殖民地中聚集了多名"铅火风暴"特性的持有者时，会形成强大的交叉火力网络，显著提升全体成员的战斗效率\n\n&lt;color=#00FF00&gt;当有3-5名铅火风暴持有者时激活一级网络，6-8名时激活二级网络，9名时激活三级网络（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.5, 0.0)</defaultLabelColor>
+		<!-- 火焰橙 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CrossfireNetwork">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+				<minForStage1>3</minForStage1>
+				<minForStage2>6</minForStage2>
+				<minForStage3>9</minForStage3>
+				<maxForFull>9</maxForFull>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：少于3人 -->
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>火力网 未激活</label>
+				<!-- 无效果 -->
+			</li>
+			<!-- 阶段1：3-5人 -->
+			<li>
+				<label>交叉火力Ⅰ</label>
+				<minSeverity>0.333</minSeverity>
+				<statOffsets>
+					<MoveSpeed>0.1</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<PainShockThreshold>0.1</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.95</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+					<StaggerDurationFactor>0.95</StaggerDurationFactor>
+					<!-- 硬直持续时间 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.10</offset>
+					</li>
+				</capMods>
+			</li>
+			<!-- 阶段2：6-8人 -->
+			<li>
+				<label>交叉火力Ⅱ</label>
+				<minSeverity>0.666</minSeverity>
+				<statOffsets>
+					<MoveSpeed>0.2</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<PainShockThreshold>0.2</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.85</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+					<StaggerDurationFactor>0.85</StaggerDurationFactor>
+					<!-- 硬直持续时间 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.15</offset>
+					</li>
+				</capMods>
+			</li>
+			<!-- 阶段3：9人 -->
+			<li>
+				<label>交叉火力Ⅲ</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<MoveSpeed>0.3</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<PainShockThreshold>0.3</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.75</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+					<StaggerDurationFactor>0.75</StaggerDurationFactor>
+					<!-- 硬直持续时间 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.2</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 匠师同盟 -->
+	<HediffDef>
+		<defName>QING_CraftsmanAlliance</defName>
+		<label>匠师同盟</label>
+		<description>当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<!-- 匠师蓝 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CraftsmanAlliance">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：严重程度 0%-59% - 少于3个不同匠师 -->
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>技艺未聚</label>
+				<!-- 无效果 -->
+			</li>
+			<!-- 阶段1：严重程度 60%-99% - 3-4个不同匠师 -->
+			<li>
+				<label>技艺共鸣</label>
+				<minSeverity>0.6</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!-- 全局工作速度+10% -->
+					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
+					<!-- 普通劳动速度+10% -->
+					<GlobalLearningFactor>0.05</GlobalLearningFactor>
+					<!-- 全局学习系数+5% -->
+				</statOffsets>
+				<statFactors>
+					<ResearchSpeed>1.05</ResearchSpeed>
+					<!-- 研究速度+5% -->
+					<ConstructionSpeed>1.05</ConstructionSpeed>
+					<!-- 建造速度+5% -->
+				</statFactors>
+			</li>
+			<!-- 阶段2：严重程度 100% - 5个不同匠师 -->
+			<li>
+				<label>匠师殿堂（有5%几率制作/制造品质+1）</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+					<!-- 全局工作速度+20% -->
+					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
+					<!-- 普通劳动速度+15% -->
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<!-- 全局学习系数+10% -->
+					<CarryingCapacity>20</CarryingCapacity>
+					<!-- 携带能力+20 -->
+				</statOffsets>
+				<statFactors>
+					<ResearchSpeed>1.1</ResearchSpeed>
+					<!-- 研究速度+10% -->
+					<ConstructionSpeed>1.1</ConstructionSpeed>
+					<!-- 建造速度+10% -->
+					<HackingSpeed>1.1</HackingSpeed>
+					<!-- 破解速度+10% -->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</Defs>

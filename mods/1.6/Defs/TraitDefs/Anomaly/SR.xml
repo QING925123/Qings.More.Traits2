@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_LSYJ</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>灵视研究</label>
+				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】清除区域迷雾&lt;/color&gt;</description>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<MentalBreakThreshold>0.15</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+				</statOffsets>
+				<statFactors>
+					<ResearchSpeed>0.7</ResearchSpeed>
+					<!--研究速度系数-->
+					<EntityStudyRate MayRequire="Ludeon.RimWorld.Anomaly">2</EntityStudyRate>
+					<!--实体研究速率-->
+					<StudyEfficiency MayRequire="Ludeon.RimWorld.Anomaly">2</StudyEfficiency>
+					<!--异常实体研究获得知识效率-->
+				</statFactors>
+				<possessions>
+					<!--财产-->
+					<Shard MayRequire="Ludeon.RimWorld.Anomaly">2</Shard>
+					<!--暗黑超凡碎片-->
+				</possessions>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>4</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<!-- 添加技能扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_SpiritSight</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_HK</li>
+		</conflictingTraits>
+	</TraitDef>
+
+	
+</Defs>
