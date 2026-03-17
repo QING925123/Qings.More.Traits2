@@ -54,6 +54,33 @@
 			<li>QING_HK</li>
 		</conflictingTraits>
 	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_SJ</defName>
+		<degreeDatas>
+			<li>
+				<label>牲祭</label>
+				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让烛火变成幽蓝色——这个活体祭品正在缓慢地崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt;携带“亡魂脊柱”（自然刷新时携带）&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicSensitivity>0.1</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">1.0</PsychicRitualQualityOffset>
+					<!-- 心灵仪式效果 -->
+					<MentalBreakThreshold>0.25</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+				</statOffsets>
+				<possessions>
+					<!--持有物-->
+					<RevenantSpine>1</RevenantSpine>
+				</possessions>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_WSL</li>
+			<li>QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
 
 	
 </Defs>

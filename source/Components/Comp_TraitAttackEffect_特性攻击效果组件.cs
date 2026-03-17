@@ -323,74 +323,67 @@ namespace QING_Traits
                 return false;
             }
 
-            try
+            if (target.Dead)
             {
+                return false;
+            }
+
+            Hediff existingHediff = target.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+
+            if (existingHediff != null)
+            {
+                HediffComp_AcidErosion acidComp = existingHediff.TryGetComp<HediffComp_AcidErosion>();
+                if (acidComp != null)
+                {
+                    acidComp.UpdateDamageSource();
+                    acidComp.damageInstigator = instigator;
+                }
+                else
+                {
+                    existingHediff.Severity = Math.Min(existingHediff.Severity + config.initialSeverity, existingHediff.def.maxSeverity);
+                }
+            }
+            else
+            {
+                BodyPartRecord bodyPart = null;
+
+                // 对于需要身体部位的Hediff类型（如Burn、Frostbite、BloodLoss等），必须先确定身体部位
+                // 因为MakeHediff需要传入身体部位
+                if (config.randomBodyPart || 
+                    hediffDef.hediffClass == typeof(Hediff_Injury) || 
+                    typeof(Hediff_Injury).IsAssignableFrom(hediffDef.hediffClass) ||
+                    hediffDef.defName == "BloodLoss" || // 特殊处理BloodLoss
+                    hediffDef.defName == "Burn" ||     // 特殊处理Burn
+                    hediffDef.defName == "Frostbite")   // 特殊处理Frostbite
+                {
+                    bodyPart = this.GetRandomBodyPart(target);
+                }
+
                 if (target.Dead)
                 {
                     return false;
                 }
 
-                Hediff existingHediff = target.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+                // 对于Hediff_Injury类型，必须在MakeHediff时传入身体部位
+                Hediff hediff = HediffMaker.MakeHediff(hediffDef, target, bodyPart);
+                hediff.Severity = config.initialSeverity;
 
-                if (existingHediff != null)
+                target.health.AddHediff(hediff, bodyPart, null, null);
+
+                HediffComp_AcidErosion acidComp = hediff.TryGetComp<HediffComp_AcidErosion>();
+                if (acidComp != null)
                 {
-                    HediffComp_AcidErosion acidComp = existingHediff.TryGetComp<HediffComp_AcidErosion>();
-                    if (acidComp != null)
-                    {
-                        acidComp.UpdateDamageSource();
-                        acidComp.damageInstigator = instigator;
-                    }
-                    else
-                    {
-                        existingHediff.Severity = Math.Min(existingHediff.Severity + config.initialSeverity, existingHediff.def.maxSeverity);
-                    }
+                    acidComp.UpdateDamageSource();
+                    acidComp.damageInstigator = instigator;
                 }
-                else
-                {
-                    BodyPartRecord bodyPart = null;
-
-                    // 对于需要身体部位的Hediff类型（如Burn、Frostbite、BloodLoss等），必须先确定身体部位
-                    // 因为MakeHediff需要传入身体部位
-                    if (config.randomBodyPart || 
-                        hediffDef.hediffClass == typeof(Hediff_Injury) || 
-                        typeof(Hediff_Injury).IsAssignableFrom(hediffDef.hediffClass) ||
-                        hediffDef.defName == "BloodLoss" || // 特殊处理BloodLoss
-                        hediffDef.defName == "Burn" ||     // 特殊处理Burn
-                        hediffDef.defName == "Frostbite")   // 特殊处理Frostbite
-                    {
-                        bodyPart = this.GetRandomBodyPart(target);
-                    }
-
-                    if (target.Dead)
-                    {
-                        return false;
-                    }
-
-                    // 对于Hediff_Injury类型，必须在MakeHediff时传入身体部位
-                    Hediff hediff = HediffMaker.MakeHediff(hediffDef, target, bodyPart);
-                    hediff.Severity = config.initialSeverity;
-
-                    target.health.AddHediff(hediff, bodyPart, null, null);
-
-                    HediffComp_AcidErosion acidComp = hediff.TryGetComp<HediffComp_AcidErosion>();
-                    if (acidComp != null)
-                    {
-                        acidComp.UpdateDamageSource();
-                        acidComp.damageInstigator = instigator;
-                    }
-                }
-
-                if (config.cooldownTicks > 0)
-                {
-                    this.targetCooldowns[target.thingIDNumber] = Find.TickManager.TicksGame;
-                }
-
-                return true;
             }
-            catch
+
+            if (config.cooldownTicks > 0)
             {
-                return false;
+                this.targetCooldowns[target.thingIDNumber] = Find.TickManager.TicksGame;
             }
+
+            return true;
         }
 
         /// <summary>

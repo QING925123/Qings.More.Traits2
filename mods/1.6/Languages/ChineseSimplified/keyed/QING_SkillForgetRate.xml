@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- 技能遗忘速度相关翻译 -->
+  <QING_ForgetRate>遗忘速度</QING_ForgetRate>
+  <QING_ForgetRate_VSE>遗忘速度</QING_ForgetRate_VSE>
+  <QING_BaseValue>基础值</QING_BaseValue>
+  <QING_TraitEffect>特性影响</QING_TraitEffect>
+  <QING_Effect_Faster>效果: 技能遗忘速度加快</QING_Effect_Faster>
+  <QING_Effect_Slower>效果: 技能遗忘速度减慢</QING_Effect_Slower>
+  <QING_Effect_Normal>效果: 技能遗忘速度正常</QING_Effect_Normal>
+</LanguageData>

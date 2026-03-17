@@ -93,6 +93,94 @@
 	-->
 	
 	
+	<!-- ===== 特性健康状态免疫组件使用说明 ===== -->
+	<!--
+		这套系统允许特性免疫特定的健康状态，可配置免疫列表和通知选项。
+		使用方法：在TraitDef中添加<modExtensions>标签，包含TraitHediffImmunityExtension配置。
+
+		基本结构：
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<immuneHediffs>
+					<li>健康状态1</li>
+					<li>健康状态2</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+				 <customImmunityMessage>自定义通知消息key</customImmunityMessage>
+			</li>
+		</modExtensions>
+
+		配置参数说明：
+		
+		1. immuneHediffs (可选) - 免疫的健康状态定义列表
+		   示例：
+		   <immuneHediffs>
+			   <li>Malaria</li>
+			   <li>Plague</li>
+		   </immuneHediffs>
+
+		2. showImmunityNotification (可选) - 是否显示免疫通知，默认true
+		   示例：<showImmunityNotification>true</showImmunityNotification>
+
+		3. customImmunityMessageText (可选) - 自定义免疫通知消息（直接文本）
+		   优先级最高，支持占位符：{PAWN} - 角色名称
+		   示例：<customImmunityMessageText>{PAWN} 根本不惧怕疾病</customImmunityMessageText>
+
+		4. customImmunityMessage (可选) - 自定义免疫通知消息（翻译key）
+		   优先级低于 customImmunityMessageText，支持占位符：{PAWN} - 角色名称
+		   示例：<customImmunityMessage>QING_CustomImmunityMessage</customImmunityMessage>
+
+		   如果未配置任何自定义消息，则使用默认消息格式：{0}免疫了{1}
+
+		使用示例：
+		
+		 疾病免疫特性（使用默认消息）
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<immuneHediffs>
+					<li>Malaria</li>
+					<li>Plague</li>
+					<li>FoodPoisoning</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+
+		 疾病免疫特性（使用直接文本消息）
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<immuneHediffs>
+					<li>Malaria</li>
+					<li>Plague</li>
+					<li>Flu</li>
+					<li>FoodPoisoning</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+				<customImmunityMessageText>{PAWN} 根本不惧怕疾病</customImmunityMessageText>
+			</li>
+		</modExtensions>
+
+		 精神状态免疫特性（使用翻译key消息）
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<immuneHediffs>
+					<li>PsychicDroneMedium</li>
+					<li>PsychicDroneStrong</li>
+					<li>PsychicSootheMedium</li>
+					<li>PsychicSootheStrong</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+				<customImmunityMessage>QING_PsychicImmunity_Message</customImmunityMessage>
+			</li>
+		</modExtensions>
+		
+		翻译key消息翻译示例：
+		<QING_PsychicImmunity_Message>{PAWN} 对精神波动免疫</QING_PsychicImmunity_Message>
+	-->
+
+
+
+
 		<!-- ===== 通用特性攻击效果组件使用说明 ===== -->
 	<!--
 		这套系统允许特性在攻击时自动对目标施加Hediff效果（如酸蚀、烧伤、中毒等）。

@@ -120,6 +120,7 @@
     <Compile Include="ModExtensions\ModExtension_TraitHediff特性健康状态扩展.cs" />
     <Compile Include="ModExtensions\ModExtension_TraitAttackEffect特性攻击效果.cs" />
     <Compile Include="ModExtensions\ModExtension_TraitMessage特性消息.cs" />
+    <Compile Include="ModExtensions\ModExtension_TraitHediffImmunity特性健康状态免疫.cs" />
     
     <!-- HediffExtension 新框架（独立于旧框架） -->
     <Compile Include="HediffExtension\GameComponent_HediffExtension_健康状态管理器.cs" />
@@ -178,6 +179,9 @@
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
+    
+    <!-- Stats统计系统 -->
+    <Compile Include="Stats\SkillForgetRateFactor_技能遗忘速度.cs" />
 
     <!-- ThoughtWorker心情特性 -->
     <Compile Include="ThoughtWorker\ThoughtWorker_低温感知.cs" />
@@ -239,6 +243,9 @@
     <Compile Include="Patches\Patch_灵体捕手.cs" />
     <Compile Include="Patches\Patch_角色编辑器.cs" />
     <Compile Include="Patches\Patch_部位血量乘数.cs" />
+    <Compile Include="Patches\Patch_技能遗忘速度.cs" />
+    <Compile Include="Patches\Patch_技能描述补丁.cs" />
+    <Compile Include="Patches\Patch_TraitHediffImmunity特性健康状态免疫补丁.cs" />
     
     <!-- Items物品类 -->
     <Compile Include="Items\Item_特性复制剂.cs" />

@@ -68,5 +68,17 @@ namespace QING_Traits
         /// 自定义消息文本（翻译key）
         /// </summary>
         public string messageKey;
+
+        /// <summary>
+        /// 权重（用于随机选择）
+        /// 数值越大，被选中的概率越高
+        /// </summary>
+        public float weight = 1.0f;
+
+        /// <summary>
+        /// 是否启用随机选择
+        /// 启用后，将与相同间隔时间的其他配置共享计时器，到期时根据权重随机选择一个触发
+        /// </summary>
+        public bool useRandomSelection = false;
     }
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- 健康恢复系统翻译 / Health Regen System Translation -->
+	<QING_HealthRegen_RecoveryTip>Vitality Recovery: </QING_HealthRegen_RecoveryTip>
+	<QING_HealthRegen_Hour>hour(s)</QING_HealthRegen_Hour>
+	
+	<!-- 值类型名称 / Value Type Names -->
+	<QING_HealthRegen_ValueType_Food>Food</QING_HealthRegen_ValueType_Food>
+	<QING_HealthRegen_ValueType_Rest>Rest</QING_HealthRegen_ValueType_Rest>
+	<QING_HealthRegen_ValueType_Comfort>Comfort</QING_HealthRegen_ValueType_Comfort>
+	<QING_HealthRegen_ValueType_Mood>Mood</QING_HealthRegen_ValueType_Mood>
+	<QING_HealthRegen_ValueType_Joy>Joy</QING_HealthRegen_ValueType_Joy>
+	<QING_HealthRegen_ValueType_Beauty>Beauty</QING_HealthRegen_ValueType_Beauty>
+</LanguageData>

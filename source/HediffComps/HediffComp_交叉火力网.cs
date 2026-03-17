@@ -75,15 +75,11 @@ namespace QING_Traits
                 if (this.Pawn == null)
                     return false;
 
-                // 检查2：Pawn必须是友方殖民者
-                if (!this.Pawn.IsColonist)
-                    return false;
-
-                // 检查3：Pawn必须在某个地图上
+                // 检查2：Pawn必须在某个地图上
                 if (this.Pawn.MapHeld == null)
                     return false;
 
-                // 检查4：Pawn必须是活着的
+                // 检查3：Pawn必须是活着的
                 if (this.Pawn.Dead)
                     return false;
 
@@ -116,6 +112,10 @@ namespace QING_Traits
             // 如果Pawn无效或不在任何地图上，返回0
             if (!IsValidPawn || this.Pawn.MapHeld == null)
                 return 0;
+
+            // 如果不是殖民者，固定返回1，不进行计算
+            if (!this.Pawn.IsColonist)
+                return 1;
 
             var map = this.Pawn.MapHeld;
 
@@ -171,6 +171,13 @@ namespace QING_Traits
         {
             if (this.parent == null)
                 return;
+
+            // 如果不是殖民者，固定严重度为20%（1人）
+            if (!this.Pawn.IsColonist)
+            {
+                this.parent.Severity = 0.2f;
+                return;
+            }
 
             // 计算严重度（基于人数占最大人数的比例）
             // 9人 = 100%，6人 = 66%，3人 = 33%
@@ -308,7 +315,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowStage1Message()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CrossfireNetwork.MessageStage1".Translate(activeCount),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -320,7 +327,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowStage2Message()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CrossfireNetwork.MessageStage2".Translate(activeCount),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -332,7 +339,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowStage3Message()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CrossfireNetwork.MessageStage3".Translate(activeCount),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);

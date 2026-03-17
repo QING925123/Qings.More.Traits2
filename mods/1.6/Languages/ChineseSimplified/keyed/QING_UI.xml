@@ -4,6 +4,7 @@
 	<QING_Trait_ForcedPassions>附加热情</QING_Trait_ForcedPassions>
 	<QING_Trait_DisabledWorkTags>禁用工作</QING_Trait_DisabledWorkTags>
 	<QING_Trait_DisabledNeeds>禁用需求</QING_Trait_DisabledNeeds>
+	<QING_Trait_ImmuneHediffs>免疫</QING_Trait_ImmuneHediffs>
 
 	<!-- WorkTags 翻译 -->
 	<WorkTag_Commoner>常见工作</WorkTag_Commoner>
@@ -24,4 +25,13 @@
 	<WorkTag_Constructing>建造</WorkTag_Constructing>
 	<WorkTag_ManualSkilled>专业技能</WorkTag_ManualSkilled>
 	<WorkTag_ManualDumb>简单劳动</WorkTag_ManualDumb>
+
+	<!-- UI显示设置 -->
+	<QING_Settings_UI_Title>UI显示设置</QING_Settings_UI_Title>
+	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
+	<QING_Settings_UI_ShowDisabledWorkTags>显示禁用工作</QING_Settings_UI_ShowDisabledWorkTags>
+	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情和禁用工作信息</QING_Settings_UI_Info>
+
+	<!-- 健康状态免疫通知 -->
+	<QING_TraitHediffImmunity_ImmuneMessage>{0}免疫了{1}的影响</QING_TraitHediffImmunity_ImmuneMessage>
 </LanguageData>

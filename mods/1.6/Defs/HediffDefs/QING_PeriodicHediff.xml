@@ -11,6 +11,7 @@
 6. 消息提示：可配置状态赋予时的消息提示
 7. 身体部位指定：可指定状态应用的目标身体部位
 8. 严重度控制：可自定义状态的严重度
+9. 随机选择模式：支持同一时间根据权重随机选择触发不同的健康状态
 
 配置参数说明：
 - hediffDef：目标健康状态的DefName
@@ -21,7 +22,15 @@
 - showMessage：是否显示消息，true/false
 - messageKey：消息翻译key（可选）
 - targetBodyPart：目标身体部位DefName（可选）
+- weight：权重（用于随机选择模式），数值越大被选中的概率越高，默认1.0
+- useRandomSelection：是否启用随机选择模式，启用后将与相同间隔时间的其他配置共享计时器并按权重随机选择，默认false
 
+随机选择模式说明：
+- 当多个配置设置相同的intervalTicks且useRandomSelection=true时，它们会组成一个随机选择组
+- 同组配置共享一个计时器，计时器到期时根据权重随机选择一个配置触发
+- 权重计算：单个配置的概率 = 该配置权重 / 组内总权重
+- 示例：权重0.5和0.5各占50%概率，权重1.0和2.0分别占33.3%和66.7%概率
+- 未启用随机选择的配置仍然独立计时和触发
 
 时间单位换算：
 - 1秒 = 60 Tick
@@ -31,10 +40,10 @@
 - 1周 = 420000 Tick
 -->
 <Defs>
-	<HediffDef>
-		<defName>QING_ExamplePeriodicHediff</defName>
-		<label>周期性状态示例</label>
-		<description>这是一个示例健康状态，展示了如何使用赋予健康状态组件来周期性地给予其他健康状态。</description>
+	  <HediffDef>
+		<defName>QING_Hediff_Mysteriouspotion</defName>
+		<label>神秘药剂</label>
+		<description>药研师每天会调配各种不同的药剂对自身进行强化，有时是生理机能的短暂爆发，有时是感官维度的异常拓展也有时是神经系统的深度抑制。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -43,27 +52,43 @@
 			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
 				<hediffGiveConfigs>
 					<li>
-						<hediffDef>QING_RegenBuff</hediffDef>
-						<intervalTicks>420000</intervalTicks>
-						<durationTicks>300</durationTicks>
+						<hediffDef>Mysteriouspotion_HeartEnergyPotion</hediffDef>
+						<intervalTicks>60000</intervalTicks>
+						<durationTicks>60000</durationTicks>
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
+						<useRandomSelection>true</useRandomSelection>
+					
 						<showMessage>false</showMessage>
 					</li>
 					<li>
-						<hediffDef>QING_StrengthBuff</hediffDef>
-						<intervalTicks>1800</intervalTicks>
-						<durationTicks>-1</durationTicks>
+						<hediffDef>Mysteriouspotion_ScarletBloodBrewing</hediffDef>
+						<intervalTicks>60000</intervalTicks>
+						<durationTicks>60000</durationTicks>
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
+						<useRandomSelection>true</useRandomSelection>
+					
 						<showMessage>false</showMessage>
 					</li>
 					<li>
-						<hediffDef>QING_ShieldBuff</hediffDef>
-						<intervalTicks>3600</intervalTicks>
-						<durationTicks>900</durationTicks>
+						<hediffDef>Mysteriouspotion_Leadashmixture</hediffDef>
+						<intervalTicks>60000</intervalTicks>
+						<durationTicks>60000</durationTicks>
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
+						<useRandomSelection>true</useRandomSelection>
+					
+						<showMessage>false</showMessage>
+					</li>
+					<li>
+						<hediffDef>Mysteriouspotion_AmberDew</hediffDef>
+						<intervalTicks>60000</intervalTicks>
+						<durationTicks>60000</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<useRandomSelection>true</useRandomSelection>
+					
 						<showMessage>false</showMessage>
 					</li>
 				</hediffGiveConfigs>
@@ -71,73 +96,100 @@
 		</comps>
 	</HediffDef>
 
+
 	<HediffDef>
-		<defName>QING_RegenBuff</defName>
-		<label>恢复增益</label>
-		<description>暂时提升恢复能力</description>
+		<defName>Mysteriouspotion_ScarletBloodBrewing</defName>
+		<label>猩红血酿</label>
+		<description>饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(0.2, 1.0, 0.4)</defaultLabelColor>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>300</disappearsAfterTicks>
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.04</healWoundsAmount>
+				<!-- 每次治疗伤口严重程度 -->
+				<healWoundsSequential>false</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<tendWounds>false</tendWounds>
+				<!-- 自动处理伤口护理 -->
 			</li>
 		</comps>
 		<stages>
 			<li>
 				<statOffsets>
-					<MedicalTendQuality>0.2</MedicalTendQuality>
-					<MedicalTendSpeed>0.2</MedicalTendSpeed>
-					<InjuryHealingFactor>0.2</InjuryHealingFactor>
+					<GlobalLearningFactor>-1</GlobalLearningFactor>
+					<!--全局学习系数-->
 				</statOffsets>
 			</li>
 		</stages>
 	</HediffDef>
 
 	<HediffDef>
-		<defName>QING_StrengthBuff</defName>
-		<label>力量增益</label>
-		<description>暂时提升战斗能力</description>
+		<defName>Mysteriouspotion_Leadashmixture</defName>
+		<label>铅灰合剂</label>
+		<description>液体呈金属光泽，饮下后皮肤泛起淡淡的灰色，肌肉密度暂时增加，能承受更强冲击以及能够势大力沉的重击敌人。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor><!-- 铅灰 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>600</disappearsAfterTicks>
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
 			</li>
 		</comps>
 		<stages>
 			<li>
 				<statOffsets>
-					<MeleeDamageFactor>0.15</MeleeDamageFactor>
-					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
-					<AimingDelayFactor>-0.1</AimingDelayFactor>
+				    <MoveSpeed>-0.35</MoveSpeed>
+					<!--移动速度(格/秒-->
+					<QING_MeleeStunChance>0.6</QING_MeleeStunChance> <!-- 近战攻击击晕几率 -->
+					<QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
 				</statOffsets>
 			</li>
 		</stages>
 	</HediffDef>
-
-	<HediffDef>
-		<defName>QING_ShieldBuff</defName>
-		<label>护盾增益</label>
-		<description>暂时获得护盾保护</description>
+	
+		<HediffDef>
+		<defName>Mysteriouspotion_AmberDew</defName>
+		<label>琥珀凝露</label>
+		<description>粘稠如松脂，入喉后四肢动作以及思维变得迟缓。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(0.3, 0.6, 1.0)</defaultLabelColor>
+		<defaultLabelColor>(1.0, 0.75, 0.0)</defaultLabelColor><!-- 亮琥珀色 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>900</disappearsAfterTicks>
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
 			</li>
 		</comps>
+		
+		
 		<stages>
 			<li>
 				<statOffsets>
-					<ArmorRating_Blunt>0.3</ArmorRating_Blunt>
-					<ArmorRating_Sharp>0.3</ArmorRating_Sharp>
+				    <MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度(格/秒-->
 				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.5</offset>
+					</li>
+				</capMods>
+				<makeImmuneTo>
+					<!-- 免疫疾病列表 -->
+					<li>FoodPoisoning</li>
+					
+				</makeImmuneTo>
 			</li>
 		</stages>
 	</HediffDef>
@@ -166,6 +218,9 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	
+
 
 
 

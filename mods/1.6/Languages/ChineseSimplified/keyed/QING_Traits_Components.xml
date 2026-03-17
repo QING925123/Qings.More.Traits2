@@ -158,4 +158,6 @@
 	<QING_GiveHediff_Config>{0}: 每{1}给予一次，剩余{2}</QING_GiveHediff_Config>
 	<QING_GiveHediff_Duration>持续时间: {0}</QING_GiveHediff_Duration>
 	<QING_GiveHediff_Duration_Permanent>持续时间: 永久</QING_GiveHediff_Duration_Permanent>
+	<QING_GiveHediff_RandomGroup>随机选择组: 每{0}触发一次，剩余{1}</QING_GiveHediff_RandomGroup>
+	<QING_GiveHediff_RandomOption>  {0} (概率: {1}%)</QING_GiveHediff_RandomOption>
 </LanguageData>

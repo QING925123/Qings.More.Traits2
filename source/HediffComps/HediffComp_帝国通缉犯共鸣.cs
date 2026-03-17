@@ -130,6 +130,13 @@ namespace QING_Traits
                 return;
             }
 
+            // 如果不是殖民者，固定显示为1，不进行计算
+            if (!Pawn.IsColonist)
+            {
+                currentActiveCount = 1;
+                return;
+            }
+
             // 获取当前地图的所有殖民者
             var colonists = Pawn.Map.mapPawns.FreeColonists;
             if (colonists == null)
@@ -207,7 +214,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowTripleResonanceMessage()
         {
-            if (Pawn != null && Pawn.IsColonist)
+            if (Pawn != null)
             {
                 Messages.Message("QING.EmpireFugitiveResonance.MessageTriple".Translate(),
                     Pawn, MessageTypeDefOf.PositiveEvent);
@@ -219,7 +226,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowFullResonanceMessage()
         {
-            if (Pawn != null && Pawn.IsColonist)
+            if (Pawn != null)
             {
                 Messages.Message("QING.EmpireFugitiveResonance.MessageFull".Translate(),
                     Pawn, MessageTypeDefOf.PositiveEvent);
@@ -231,7 +238,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowDisconnectedMessage()
         {
-            if (Pawn != null && Pawn.IsColonist)
+            if (Pawn != null)
             {
                 Messages.Message("QING.EmpireFugitiveResonance.MessageDisconnected".Translate(),
                     Pawn, MessageTypeDefOf.NegativeEvent);
@@ -245,6 +252,13 @@ namespace QING_Traits
         {
             if (parent == null)
                 return;
+
+            // 如果不是殖民者，固定严重度为20%（1个通缉犯）
+            if (!Pawn.IsColonist)
+            {
+                parent.Severity = 0.2f;
+                return;
+            }
 
             // 根据规则计算严重程度：
             // 每凑齐一个通缉犯增加20%严重程度
@@ -268,12 +282,6 @@ namespace QING_Traits
             {
                 // 如果Pawn不再有效，移除组件
                 if (Pawn?.Dead == true || Pawn?.Map == null)
-                {
-                    return true;
-                }
-
-                // 只有殖民者才能持有帝国通缉犯共鸣状态
-                if (!Pawn.IsColonist)
                 {
                     return true;
                 }

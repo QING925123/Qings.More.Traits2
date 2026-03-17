@@ -1144,6 +1144,23 @@
 			</li>
 		</stages>
 	</HediffDef>
+		<HediffDef>
+		<defName>QING_Hediff_Thinkingstretched</defName>
+		<label>思维舒展</label>
+		<description>完全放松的思维，有助于构建思想的宫殿</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<stages>
+			<li>
+				<statFactors>
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
 	
 	
 </Defs>

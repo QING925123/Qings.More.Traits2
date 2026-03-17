@@ -54,6 +54,8 @@ namespace QING_Traits
         // ========== UI显示设置 ==========
         public bool ShowForcedPassions = true;                 // 是否显示附加热情 (默认开启)
         public bool ShowDisabledWorkTags = true;               // 是否显示禁用工作 (默认开启)
+        public bool ShowImmuneHediffs = true;                  // 是否显示免疫健康状态 (默认开启)
+        public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
 
         private static bool initialized = false;
 
@@ -79,6 +81,8 @@ namespace QING_Traits
             // UI显示设置序列化
             Scribe_Values.Look(ref ShowForcedPassions, "ShowForcedPassions", true);
             Scribe_Values.Look(ref ShowDisabledWorkTags, "ShowDisabledWorkTags", true);
+            Scribe_Values.Look(ref ShowImmuneHediffs, "ShowImmuneHediffs", true);
+            Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
 
             // 处理价格字典序列化
             Scribe_Collections.Look(ref TraitMarketValues, "TraitMarketValues", LookMode.Value, LookMode.Value);
@@ -441,7 +445,7 @@ namespace QING_Traits
             [
                 new TabRecord("QING_Settings_Tab_General".Translate(), () => currentTab = SettingsTab.General, currentTab == SettingsTab.General),
                 new TabRecord("QING_Settings_Tab_Traits".Translate(), () => currentTab = SettingsTab.Traits, currentTab == SettingsTab.Traits),
-                new TabRecord("其他", () => currentTab = SettingsTab.Other, currentTab == SettingsTab.Other),
+                new TabRecord("QING_Settings_Tab_Other".Translate(), () => currentTab = SettingsTab.Other, currentTab == SettingsTab.Other),
                 new TabRecord("QING_Settings_Tab_AuthorNote".Translate(), () => currentTab = SettingsTab.AuthorNote, currentTab == SettingsTab.AuthorNote)
             ];
             TabDrawer.DrawTabs(tabRect, tabs);

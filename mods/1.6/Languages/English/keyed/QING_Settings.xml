@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--================================================= Mod 设置 (Qing_ModSettings) / Mod Settings ================================================================-->
+	<QING_Settings_Category>Qing's More Traits 2</QING_Settings_Category>
+	<QING_Settings_SearchPlaceholder>Search traits...</QING_Settings_SearchPlaceholder>
+	<QING_Settings_SourceLabel>Source: {0}</QING_Settings_SourceLabel>
+	<QING_Settings_ResetAll>Reset All</QING_Settings_ResetAll>
+	<QING_Settings_ResetAllDone>All traits reset to original values</QING_Settings_ResetAllDone>
+	<QING_ColorPicker_DefaultPresetName>New Color Preset</QING_ColorPicker_DefaultPresetName>
+	<QING_Settings_ShowActiveOnly>Show Enabled Only</QING_Settings_ShowActiveOnly>
+	<QING_Settings_ShowDisabledOnly>Show Disabled Only</QING_Settings_ShowDisabledOnly>
+	<QING_Settings_ActiveCount>Currently Enabled: {0} / {1}</QING_Settings_ActiveCount>
+	<QING_Settings_DebugLog>Debug Log</QING_Settings_DebugLog>
+	<QING_Settings_Header_Enable>Enable</QING_Settings_Header_Enable>
+	<QING_Settings_Header_TraitName>Trait Name</QING_Settings_Header_TraitName>
+	<QING_Settings_Header_Source>Source</QING_Settings_Header_Source>
+	<QING_Settings_Header_Chance>Chance</QING_Settings_Header_Chance>
+	<QING_Settings_Header_Value>Value</QING_Settings_Header_Value>
+	<QING_Settings_Header_Adjust>Adjust</QING_Settings_Header_Adjust>
+	<QING_Settings_Header_Reset>Reset</QING_Settings_Header_Reset>
+	<QING_Settings_Header_Color>Color Settings</QING_Settings_Header_Color>
+	<QING_Settings_Header_CopyPaste>Copy/Paste</QING_Settings_Header_CopyPaste>
+	<QING_Settings_Header_Price>Price Offset</QING_Settings_Header_Price>
+	<QING_Settings_Price_Tooltip>Set the market value factor offset for this trait</QING_Settings_Price_Tooltip>
+	<QING_Settings_Price_Positive>Current: +{0}</QING_Settings_Price_Positive>
+	<QING_Settings_Price_Negative>Current: {0}</QING_Settings_Price_Negative>
+	<QING_Settings_Commonality_Tooltip>Enter a value between 0-1 to set trait appearance probability\n0 = Disable trait\n0.01 = Very low chance\n0.1 = Low chance\n0.5 = Medium chance\n1.0 = Standard chance\n2.0+ = High chance</QING_Settings_Commonality_Tooltip>
+	<QING_Settings_ColorMode_On>Trait Color: On</QING_Settings_ColorMode_On>
+	<QING_Settings_ColorMode_Off>Trait Color: Off</QING_Settings_ColorMode_Off>
+	<QING_Settings_ColorMode_On_Short>Color: On</QING_Settings_ColorMode_On_Short>
+	<QING_Settings_ColorMode_Off_Short>Color: Off</QING_Settings_ColorMode_Off_Short>
+	<QING_Settings_PriceMode_On_Short>Price: On</QING_Settings_PriceMode_On_Short>
+	<QING_Settings_PriceMode_Off_Short>Price: Off</QING_Settings_PriceMode_Off_Short>
+	<QING_Settings_Btn_SetColor>Set Color</QING_Settings_Btn_SetColor>
+	<QING_Settings_Btn_CopyColor_Tooltip>Copy color-tagged trait name to clipboard\n(e.g., &lt;color=#FF0000&gt;Great Toughness&lt;/color&gt;)</QING_Settings_Btn_CopyColor_Tooltip>
+	<QING_Settings_Btn_PasteColor_Tooltip>Paste color code from clipboard.\n&lt;color=#88ff88&gt;(Click and drag to batch paste)&lt;/color&gt;</QING_Settings_Btn_PasteColor_Tooltip>
+	<QING_Settings_Btn_CopyCommonality_Tooltip>Copy current chance value to clipboard</QING_Settings_Btn_CopyCommonality_Tooltip>
+	<QING_Settings_Btn_PasteCommonality_Tooltip>Paste chance value from clipboard.\n&lt;color=#88ff88&gt;(Click and drag to batch paste)&lt;/color&gt;</QING_Settings_Btn_PasteCommonality_Tooltip>
+	<QING_Settings_Btn_CopyPrice_Tooltip>Copy current price offset value to clipboard</QING_Settings_Btn_CopyPrice_Tooltip>
+	<QING_Settings_Btn_PastePrice_Tooltip>Paste price offset value from clipboard.\n&lt;color=#88ff88&gt;(Click and drag to batch paste)&lt;/color&gt;</QING_Settings_Btn_PastePrice_Tooltip>
+	<QING_Settings_Msg_Copied>Rich text copied to clipboard.</QING_Settings_Msg_Copied>
+	<QING_Settings_Msg_Pasted>Color successfully pasted!</QING_Settings_Msg_Pasted>
+	<QING_Settings_Msg_PasteInvalid>No valid color tag detected in clipboard.</QING_Settings_Msg_PasteInvalid>
+	<QING_ColorPicker_Title>Adjust Trait Color - {0}</QING_ColorPicker_Title>
+	<QING_ColorPicker_Preview>Preview</QING_ColorPicker_Preview>
+	<QING_ColorPicker_Brightness>Brightness (Value)</QING_ColorPicker_Brightness>
+	<QING_ColorPicker_PresetsTitle>Color Presets</QING_ColorPicker_PresetsTitle>
+	<QING_ColorPicker_NoPresets>No presets</QING_ColorPicker_NoPresets>
+	<QING_ColorPicker_SavePreset>Save as Preset</QING_ColorPicker_SavePreset>
+	<QING_ColorPicker_LoadPreset>Load Preset</QING_ColorPicker_LoadPreset>
+	<QING_ColorPicker_Msg_PresetSaved>Color saved as preset: {0}</QING_ColorPicker_Msg_PresetSaved>
+	<QING_Settings_BulkToggleTooltip>Select/Deselect all (Intelligently retains minimum 5 traits)\n&lt;color=#88ff88&gt;(Click and drag checkboxes to batch enable/disable)&lt;/color&gt;</QING_Settings_BulkToggleTooltip>
+	<QING_Settings_BulkDisableSafetyMsg>Most traits disabled, but automatically retained {0} traits to maintain system stability (minimum 5 required).</QING_Settings_BulkDisableSafetyMsg>
+	<QING_Settings_MinActiveWarning>Cannot disable more traits! Please keep at least 5 traits enabled for game stability.</QING_Settings_MinActiveWarning>
+	<QING_Settings_Checkbox_Tooltip>Enable or disable this trait.\n&lt;color=#88ff88&gt;(Click and drag to batch select)&lt;/color&gt;</QING_Settings_Checkbox_Tooltip>
+	<QING_Settings_ResetRowTooltip>Restore original values ({0}) and remove custom color.\n&lt;color=#88ff88&gt;(Click and drag to batch reset)&lt;/color&gt;</QING_Settings_ResetRowTooltip>
+	<QING_Settings_ResetColorTooltip>Reset to default color</QING_Settings_ResetColorTooltip>
+	<QING_Settings_ResetPriceTooltip>Reset to original price offset</QING_Settings_ResetPriceTooltip>
+	<QING_Settings_Value_Disabled>Disabled (0%)</QING_Settings_Value_Disabled>
+	<QING_Settings_Value_Standard>(Standard)</QING_Settings_Value_Standard>
+	<QING_Settings_Value_Original>[Original]</QING_Settings_Value_Original>
+	<QING_Settings_Value_ResetToOriginal>Reset to original value ({0})</QING_Settings_Value_ResetToOriginal>
+	
+	<!-- 特性选择弹窗 (Dialog_TraitSelect) / Trait Selection Dialog -->
+	<QING_TraitSelect_Header>Use trait from &lt;color=#87CEEB&gt;{0}&lt;/color&gt; {1} &lt;color=#FFD700&gt;{2}&lt;/color&gt;</QING_TraitSelect_Header>
+	<QING_TraitSelect_NoSelection>Please select a trait on the left</QING_TraitSelect_NoSelection>
+	<QING_Cancel>Cancel</QING_Cancel>
+	<QING_Confirm>Confirm</QING_Confirm>
+	
+	<!-- 特性通知设置 / Trait Notification Settings -->
+	<QING_Settings_DisableTraitNotifications>Disable Trait Notifications</QING_Settings_DisableTraitNotifications>
+	<QING_Settings_DisableTraitNotifications_Tooltip>When enabled, trait messages including custom health and skill notifications will no longer appear</QING_Settings_DisableTraitNotifications_Tooltip>
+	<QING_Settings_DisableTraitNotifications_Info>When disabled, the following messages will no longer appear:\n• Custom hediff added messages\n• Custom skill added messages\n• Trait holder notification messages</QING_Settings_DisableTraitNotifications_Info>
+	
+	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
+	<QING_Settings_DisablePriceOffset>Disable Trait Price Offset</QING_Settings_DisablePriceOffset>
+	<QING_Settings_DisablePriceOffset_Tooltip>• When enabled, all traits' marketValueFactorOffset will be set to 0, removing price bonuses and penalties</QING_Settings_DisablePriceOffset_Tooltip>
+	<QING_Settings_DisablePriceOffset_Info>• Price offsets can help balance trait strength, but may not suit everyone. Disabling price offsets removes all price bonuses and penalties from traits.</QING_Settings_DisablePriceOffset_Info>
+	
+	<!-- 特性槽位设置 / Trait Slot Settings -->
+	<QING_Settings_TraitSlots_Title>Trait Slot Settings</QING_Settings_TraitSlots_Title>
+	<QING_Settings_MinTraitSlots>Minimum Trait Count</QING_Settings_MinTraitSlots>
+	<QING_Settings_MaxTraitSlots>Maximum Trait Count</QING_Settings_MaxTraitSlots>
+	<QING_Settings_TraitSlots_Note>Note: Changes only affect newly generated characters. Vanilla default is 2-3 traits.</QING_Settings_TraitSlots_Note>
+	
+	<!-- 特性遗传设置 / Trait Inheritance Settings -->
+	<QING_Settings_TraitInheritance_Title>Trait Inheritance Settings</QING_Settings_TraitInheritance_Title>
+	<QING_Settings_TraitInheritance_Enable>Enable Trait Inheritance</QING_Settings_TraitInheritance_Enable>
+	<QING_Settings_TraitInheritance_Enable_Tooltip>When enabled, newborns will inherit traits from their parents</QING_Settings_TraitInheritance_Enable_Tooltip>
+	<QING_Settings_TraitInheritance_Count>Inherited Traits: {0}</QING_Settings_TraitInheritance_Count>
+	<QING_Settings_TraitInheritance_Mother>Allow Inheritance from Mother</QING_Settings_TraitInheritance_Mother>
+	<QING_Settings_TraitInheritance_Father>Allow Inheritance from Father</QING_Settings_TraitInheritance_Father>
+	<QING_Settings_TraitInheritance_Warning>Please select at least one parent as inheritance source</QING_Settings_TraitInheritance_Warning>
+	<QING_Settings_TraitInheritance_Shared>Shared Traits Inherited Guaranteed</QING_Settings_TraitInheritance_Shared>
+	<QING_Settings_TraitInheritance_Shared_Tooltip>Traits shared by both parents will be guaranteed to inherit to the child, not counting towards the inherited trait limit</QING_Settings_TraitInheritance_Shared_Tooltip>
+	<QING_Settings_TraitInheritance_Info>• Inherited traits always come from one of the parents\n • If both parents have the same trait, one parent's level is randomly chosen\n • Shared traits do not count towards the inheritance limit (when this option is enabled)</QING_Settings_TraitInheritance_Info>
+	<QING_Settings_TraitInheritance_DisabledInfo>Trait inheritance is currently disabled. Enable it to configure detailed options.</QING_Settings_TraitInheritance_DisabledInfo>
+	
+	<!-- 设置标签页 / Settings Tabs -->
+	<QING_Settings_Tab_General>General</QING_Settings_Tab_General>
+	<QING_Settings_Tab_Traits>Trait Settings</QING_Settings_Tab_Traits>
+	<QING_Settings_Tab_Other>Other</QING_Settings_Tab_Other>
+	<QING_Settings_Tab_AuthorNote>Author's Note</QING_Settings_Tab_AuthorNote>
+	
+	<!-- 特性通知设置 / Trait Notification Settings -->
+	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
+	
+	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
+	<QING_Settings_PriceOffset_Title>Trait Price Offset Settings</QING_Settings_PriceOffset_Title>
+	<QING_Settings_General_Title>Global Configuration</QING_Settings_General_Title>
+	<QING_Settings_DebugLog_Desc>When enabled, detailed logic logs will be output to the console for troubleshooting.</QING_Settings_DebugLog_Desc>
+	
+	<!-- UI显示设置 / UI Display Settings -->
+	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
+	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
+	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work Types</QING_Settings_UI_ShowDisabledWorkTags>
+	<QING_Settings_UI_ShowImmuneHediffs>Show Immune Hediffs</QING_Settings_UI_ShowImmuneHediffs>
+	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
+</LanguageData>

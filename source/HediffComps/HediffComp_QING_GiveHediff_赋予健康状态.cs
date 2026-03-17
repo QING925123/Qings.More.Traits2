@@ -25,10 +25,22 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 每个配置的剩余时间计数器
+        /// 每个配置的剩余时间计数器（独立模式）
         /// Key: 配置索引, Value: 剩余Tick数
         /// </summary>
         private Dictionary<int, int> remainingTicksDict = new Dictionary<int, int>();
+
+        /// <summary>
+        /// 随机选择组的数据结构
+        /// Key: 间隔时间, Value: 该组的配置索引列表
+        /// </summary>
+        private Dictionary<int, List<int>> randomSelectionGroups = new Dictionary<int, List<int>>();
+
+        /// <summary>
+        /// 随机选择组的共享计时器
+        /// Key: 间隔时间, Value: 剩余Tick数
+        /// </summary>
+        private Dictionary<int, int> groupRemainingTicksDict = new Dictionary<int, int>();
 
         /// <summary>
         /// 组件初始化时调用
@@ -45,12 +57,62 @@ namespace QING_Traits
         private void InitializeCounters()
         {
             remainingTicksDict.Clear();
+            randomSelectionGroups.Clear();
+            groupRemainingTicksDict.Clear();
+
             if (Props.hediffGiveConfigs != null)
             {
+                // 先处理随机选择组，为未配置权重的项自动分配权重
+                Dictionary<int, List<int>> tempRandomGroups = new Dictionary<int, List<int>>();
+                
                 for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
                 {
                     var config = Props.hediffGiveConfigs[i];
-                    remainingTicksDict[i] = config.intervalTicks;
+
+                    if (config.useRandomSelection)
+                    {
+                        // 随机选择模式：加入对应间隔时间的组
+                        if (!tempRandomGroups.ContainsKey(config.intervalTicks))
+                        {
+                            tempRandomGroups[config.intervalTicks] = new List<int>();
+                        }
+                        tempRandomGroups[config.intervalTicks].Add(i);
+                    }
+                    else
+                    {
+                        // 独立模式：每个配置独立计时
+                        remainingTicksDict[i] = config.intervalTicks;
+                    }
+                }
+
+                // 为每个随机选择组中未配置权重的项自动分配权重
+                foreach (var group in tempRandomGroups)
+                {
+                    List<int> configIndices = group.Value;
+                    List<int> zeroWeightIndices = new List<int>();
+
+                    // 找出权重为0或未设置的项
+                    foreach (int index in configIndices)
+                    {
+                        if (Props.hediffGiveConfigs[index].weight <= 0)
+                        {
+                            zeroWeightIndices.Add(index);
+                        }
+                    }
+
+                    // 如果有权重为0的项，将它们平均分配权重
+                    if (zeroWeightIndices.Count > 0)
+                    {
+                        float assignedWeight = 1.0f;
+                        foreach (int index in zeroWeightIndices)
+                        {
+                            Props.hediffGiveConfigs[index].weight = assignedWeight;
+                        }
+                    }
+
+                    // 初始化该组的计时器
+                    randomSelectionGroups[group.Key] = configIndices;
+                    groupRemainingTicksDict[group.Key] = group.Key;
                 }
             }
         }
@@ -76,9 +138,13 @@ namespace QING_Traits
             if (Props.hediffGiveConfigs == null || Props.hediffGiveConfigs.Count == 0)
                 return;
 
+            // 处理独立模式的配置
             for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
             {
                 var config = Props.hediffGiveConfigs[i];
+
+                if (config.useRandomSelection)
+                    continue;
 
                 if (config.hediffDef == null)
                     continue;
@@ -94,6 +160,80 @@ namespace QING_Traits
                     remainingTicksDict[i] = config.intervalTicks;
                 }
             }
+
+            // 处理随机选择组的配置
+            foreach (var group in randomSelectionGroups)
+            {
+                int intervalTicks = group.Key;
+                List<int> configIndices = group.Value;
+
+                if (!groupRemainingTicksDict.ContainsKey(intervalTicks))
+                    groupRemainingTicksDict[intervalTicks] = intervalTicks;
+
+                groupRemainingTicksDict[intervalTicks]--;
+
+                if (groupRemainingTicksDict[intervalTicks] <= 0)
+                {
+                    // 根据权重随机选择一个配置
+                    int selectedIndex = SelectConfigByWeight(configIndices);
+                    if (selectedIndex >= 0)
+                    {
+                        GiveHediff(Props.hediffGiveConfigs[selectedIndex]);
+                    }
+                    groupRemainingTicksDict[intervalTicks] = intervalTicks;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 根据权重随机选择一个配置
+        /// </summary>
+        private int SelectConfigByWeight(List<int> configIndices)
+        {
+            if (configIndices == null || configIndices.Count == 0)
+                return -1;
+
+            float totalWeight = 0f;
+            foreach (int index in configIndices)
+            {
+                totalWeight += Props.hediffGiveConfigs[index].weight;
+            }
+
+            if (totalWeight <= 0)
+                return configIndices[0];
+
+            float randomValue = Rand.Value * totalWeight;
+            float currentWeight = 0f;
+
+            foreach (int index in configIndices)
+            {
+                currentWeight += Props.hediffGiveConfigs[index].weight;
+                if (randomValue <= currentWeight)
+                    return index;
+            }
+
+            return configIndices[configIndices.Count - 1];
+        }
+
+        /// <summary>
+        /// 计算指定配置在随机选择组中的概率（百分比）
+        /// </summary>
+        private float CalculateProbability(List<int> configIndices, int targetIndex)
+        {
+            if (configIndices == null || configIndices.Count == 0)
+                return 0f;
+
+            float totalWeight = 0f;
+            foreach (int index in configIndices)
+            {
+                totalWeight += Props.hediffGiveConfigs[index].weight;
+            }
+
+            if (totalWeight <= 0)
+                return 0f;
+
+            float targetWeight = Props.hediffGiveConfigs[targetIndex].weight;
+            return (targetWeight / totalWeight * 100f);
         }
 
         /// <summary>
@@ -168,16 +308,16 @@ namespace QING_Traits
 
                 string extraInfo = "QING_GiveHediff_Title".Translate() + "\n";
 
+                // 先显示独立模式的配置
                 for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
                 {
                     var config = Props.hediffGiveConfigs[i];
-                    if (config.hediffDef == null)
+                    if (config.hediffDef == null || config.useRandomSelection)
                         continue;
 
                     if (!remainingTicksDict.ContainsKey(i))
                         remainingTicksDict[i] = config.intervalTicks;
 
-                    // 计算剩余时间和间隔时间
                     float remainingTicks = remainingTicksDict[i];
                     float intervalTicks = config.intervalTicks;
 
@@ -195,6 +335,51 @@ namespace QING_Traits
                     else if (config.durationTicks == -1)
                     {
                         extraInfo += "\n  " + "QING_GiveHediff_Duration_Permanent".Translate();
+                    }
+                }
+
+                // 再显示随机选择组的配置
+                foreach (var group in randomSelectionGroups)
+                {
+                    int intervalTicks = group.Key;
+                    List<int> configIndices = group.Value;
+
+                    if (configIndices.Count == 0)
+                        continue;
+
+                    if (!groupRemainingTicksDict.ContainsKey(intervalTicks))
+                        groupRemainingTicksDict[intervalTicks] = intervalTicks;
+
+                    float remainingTicks = groupRemainingTicksDict[intervalTicks];
+
+                    extraInfo += "\n";
+                    extraInfo += "QING_GiveHediff_RandomGroup".Translate(
+                        FormatTime(intervalTicks),
+                        FormatTime(remainingTicks)
+                    );
+
+                    foreach (int index in configIndices)
+                    {
+                        var config = Props.hediffGiveConfigs[index];
+                        if (config.hediffDef == null)
+                            continue;
+
+                        float weight = config.weight;
+                        float probability = CalculateProbability(configIndices, index);
+
+                        extraInfo += "\n  " + "QING_GiveHediff_RandomOption".Translate(
+                            config.hediffDef.LabelCap,
+                            probability.ToString("F1")
+                        );
+
+                        if (config.durationTicks > 0)
+                        {
+                            extraInfo += "\n    " + "QING_GiveHediff_Duration".Translate(FormatTime(config.durationTicks));
+                        }
+                        else if (config.durationTicks == -1)
+                        {
+                            extraInfo += "\n    " + "QING_GiveHediff_Duration_Permanent".Translate();
+                        }
                     }
                 }
 
@@ -240,18 +425,32 @@ namespace QING_Traits
             base.CompExposeData();
 
             Scribe_Collections.Look(ref remainingTicksDict, "remainingTicksDict", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref groupRemainingTicksDict, "groupRemainingTicksDict", LookMode.Value, LookMode.Value);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (remainingTicksDict == null)
                     remainingTicksDict = new Dictionary<int, int>();
 
+                if (groupRemainingTicksDict == null)
+                    groupRemainingTicksDict = new Dictionary<int, int>();
+
+                if (randomSelectionGroups == null)
+                    randomSelectionGroups = new Dictionary<int, List<int>>();
+
+                // 重新初始化配置分组，确保数据一致性
+                InitializeCounters();
+
+                // 如果是从旧版本存档加载，可能需要迁移数据
                 if (Props.hediffGiveConfigs != null)
                 {
                     for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
                     {
-                        if (!remainingTicksDict.ContainsKey(i))
-                            remainingTicksDict[i] = Props.hediffGiveConfigs[i].intervalTicks;
+                        var config = Props.hediffGiveConfigs[i];
+                        if (!config.useRandomSelection && !remainingTicksDict.ContainsKey(i))
+                        {
+                            remainingTicksDict[i] = config.intervalTicks;
+                        }
                     }
                 }
             }

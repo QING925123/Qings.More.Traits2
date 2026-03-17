@@ -51,61 +51,7 @@ UR:异常commonality0.01
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_GZST</defName>
-		<disabledWorkTags>
-			<!--禁用工作类型-->
-			<li>Violent</li>
-			<!--暴力-->
-			<li>PlantWork</li>
-			<!--种植-->
-			<li>Mining</li>
-			<!--采矿-->
-			<li>Cooking</li>
-			<!--厨艺-->
-			<li>Animals</li>
-			<!--畜牧-->
-			<li>Artistic</li>
-			<!--艺术-->
-			<li>Social</li>
-			<!--社交-->
-			<li>Intellectual</li>
-			<!--智力-->
-			<li>Caring</li>
-			<!--照料-->
-			<li>Firefighting</li>
-			<!--灭火-->
-			<li>Cleaning</li>
-			<!--清洁-->
-			<li>Hunting</li>
-			<!--狩猎-->
-			<li>Constructing</li>
-			<!--建造-->
-		</disabledWorkTags>
-		<degreeDatas>
-			<li>
-				<label>罐装实体</label>
-				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt;禁用除制造技能外的大部分技能&lt;/color&gt;</description>
-				<statOffsets>
-					<MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">35</MechBandwidth>
-					<!--机械带宽-->
-				</statOffsets>
-				<statFactors>
-					<MechFormingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.2</MechFormingSpeed>
-					<!--机械培育速度-->
-				</statFactors>
-				<skillGains>
-					<!--技能熟练度-->
-					<Crafting>1</Crafting>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<requiredWorkTags>
-			<!--需求技能b ;/b-->
-			<li>Crafting</li>
-			<!--制作-->
-		</requiredWorkTags>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_JJYYS</defName>
 		<forcedPassions>
@@ -117,7 +63,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>禁忌药研师</label>
-				<description>[PAWN_nameDef]熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。[PAWN_pronoun]能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。对[PAWN_pronoun]而言，药物不是消遣品，而是精密调控生理与心理状态的可计算商品。</description>
+				<description>[PAWN_nameDef]熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。[PAWN_pronoun]能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。对[PAWN_pronoun]而言，药物不是消遣品，而是精密调控生理与心理状态的可计算商品。\n\n&lt;color=#00FF00&gt;【健康状态】每天为自己调配一种特殊药水以获得加成&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<li>Morbid</li>
 				</allowedMeditationFocusTypes>
@@ -148,6 +94,16 @@ UR:异常commonality0.01
 				</possessions>
 			</li>
 		</degreeDatas>
+			<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Mysteriouspotion</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Crafting</li>
@@ -333,9 +289,7 @@ UR:异常commonality0.01
 					<PainShockThreshold>0.15</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 				</statOffsets>
-				<statFactors>
-     
-            </statFactors>
+				
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -411,6 +365,8 @@ UR:异常commonality0.01
 				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;
 				</description>
 				<statFactors>
+				    <GlobalLearningFactor>0.95</GlobalLearningFactor>
+					<!--全局学习系数-->
 					<AnimalGatherYield>0.65</AnimalGatherYield>
 					<!--动物收集效率-->
 					<AnimalGatherSpeed>1.5</AnimalGatherSpeed>
@@ -549,39 +505,7 @@ UR:异常commonality0.01
 			<li>QING_YGT</li>
 		</conflictingTraits>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_XBSH</defName>
-		<degreeDatas>
-			<li>
-				<label>细胞失衡</label>
-				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt;多发性癌症&lt;/color&gt;</description>
-				<statOffsets>
-					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
-					<!--患癌症可能性系数-->
-					<WorkSpeedGlobal>1.75</WorkSpeedGlobal>
-					<!--全局工作速度系数-->
-				</statOffsets>
-				<statFactors>
-					<RestFallRateFactor>0.85</RestFallRateFactor>
-					<!--疲劳率-->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>Carcinoma</hediffDef>
-						<applyImmediately>false</applyImmediately>
-						<checkIntervalOverride>600,000</checkIntervalOverride>
-						<!-- 检查间隔覆盖（Tick数） -->
-						<randomBodyPart>true</randomBodyPart>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_CBSZ</defName>
 		<forcedPassions>
@@ -723,32 +647,7 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_RP</defName>
-		<degreeDatas>
-			<li>
-				<label>肉仆</label>
-				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。</description>
-				<statOffsets>
-					<PawnBeauty>1</PawnBeauty>
-					<!--魅力-->
-				</statOffsets>
-				<statFactors>
-					<Fertility MayRequire="Ludeon.RimWorld.Biotech">7</Fertility>
-					<!--生育率-->
-					<IncomingDamageFactor>1.1</IncomingDamageFactor>
-					<!--受到伤害乘数-->
-					<PainShockThreshold>0.7</PainShockThreshold>
-					<!--疼痛休克阈值系数-->
-					<ImmunityGainSpeed>1.1</ImmunityGainSpeed>
-					<!--免疫性获得速度系数-->
-					<InjuryHealingFactor>1.1</InjuryHealingFactor>
-					<!--愈合速度系数-->
-				</statFactors>
-				<socialFightChanceFactor>0</socialFightChanceFactor>
-			</li>
-		</degreeDatas>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_TF</defName>
 		<forcedPassions>
@@ -1221,10 +1120,11 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>佣工</label>
-				<description>给{PAWN_nameDef}一把扳手，{PAWN_possessive}能三分钟拧好一百个螺丝；递来一张电路图，{PAWN_pronoun}却连最简单的线路都接不对。那些不需要思考的体力活，才是{PAWN_nameDef}真正的舒适区。\n\n&lt;color=#00FF00&gt;禁用大部分工作类型（可从事医疗，清洁，搬运）&lt;/color&gt;</description>
+				<description>经过常年劳作身体素质得到提升同时掌握了一些技能，给{PAWN_nameDef}一把扳手，{PAWN_possessive}能三分钟拧好一百个螺丝；递来一张电路图，{PAWN_pronoun}却连最简单的线路都接不对。那些不需要思考的体力活，才是{PAWN_nameDef}真正的舒适区。\n\n&lt;color=#00FF00&gt;禁用大部分工作类型（可从事医疗，清洁，搬运）；多倍生命值&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>1.65</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
+					<QING_BodyPartMaxHealthFactor>2</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -1283,82 +1183,7 @@ UR:异常commonality0.01
 			<li>QING_QKLS</li>
 		</conflictingTraits>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_FKHX</defName>
-		<forcedPassions>
-			<li>Crafting</li>
-		</forcedPassions>
-		<!--热情;b ;/b-->
-		<degreeDatas>
-			<li>
-				<label>分控核心</label>
-				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
-				<statOffsets>
-					<MechBandwidth>-3</MechBandwidth>
-					<!--机械带宽-->
-					<MechControlGroups>5</MechControlGroups>
-					<!--机械控制组-->
-				</statOffsets>
-				<!--市场价值增益-->
-				<skillGains>
-					<!--技能熟练度-->
-					<Crafting>1</Crafting>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<!--需求技能b ;/b-->
-			<li>Crafting</li>
-		</requiredWorkTags>
-		<conflictingTraits>
-			<!--冲突-->
-			<li>QING_QX</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_CDYS</defName>
-		<requiredWorkTags>
-			<li>Crafting</li>
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>巢都意识</label>
-				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
-				<statOffsets>
-					<MechBandwidth>1</MechBandwidth>
-					<!--机械带宽-->
-				</statOffsets>
-				<statFactors>
-					<ControlTakingTime>0.01</ControlTakingTime>
-					<!--控制耗时-->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<conflictingTraits>
-			<!--冲突-->
-			<li>QING_QX</li>
-		</conflictingTraits>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_KRSY</defName>
 		<degreeDatas>
@@ -1415,7 +1240,7 @@ UR:异常commonality0.01
 				<label>使徒</label>
 				<description>{PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。</description>
 				<statOffsets>
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.65</ConversionPower>
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</ConversionPower>
 					<!--教化效果系数-->
 				</statOffsets>
 				<skillGains>
@@ -1441,6 +1266,19 @@ UR:异常commonality0.01
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的健康状态定义列表 -->
+				<immuneHediffs>
+					<li>PsychicHangover</li>
+					<li>PsychicShock</li>
+					<li>PsychicComa</li>
+					<li>BrainShock</li>
+				</immuneHediffs>
+				<showImmunityNotification>false</showImmunityNotification>
+				
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WHXM</defName>
@@ -1481,50 +1319,7 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_XP</defName>
-		<degreeDatas>
-			<li>
-				<label>血仆</label>
-				<description>
-                {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
-                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【健康状态】在光明中-15%意识，黑暗中+10%意识&lt;/color&gt;
-            </description>
-				<statOffsets>
-					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
-					<HemogenGainFactor>0.1</HemogenGainFactor>
-					<!--血原质增加系数-->
-				</statOffsets>
-				<statFactors>
-					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
-					<!-- 近战伤害倍率 -->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>SunlightDiscomfort</hediffDef>
-						<!-- 健康状态定义 -->
-						<requireDarkness>false</requireDarkness>
-						<!-- 光明条件 -->
-					</li>
-					<li>
-						<hediffDef>DarknessAdaptation</hediffDef>
-						<!-- 健康状态定义 -->
-						<requireDarkness>true</requireDarkness>
-						<!-- 黑暗条件 -->
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<conflictingTraits>
-			<!--冲突-->
-			<li>QING_XXKS</li>
-		</conflictingTraits>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_DJXM</defName>
 		<degreeDatas>
@@ -1572,10 +1367,22 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>死境循环</label>
-				<description>每当{PAWN_nameDef}的达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n&lt;color=#00FF00&gt;每当该角色死亡时获得一个随机的新特性&lt;/color&gt;
+				<description>每当{PAWN_nameDef}的达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n&lt;color=#00FF00&gt;每当该角色死亡时获得一个随机的新特性；免疫复活病&lt;/color&gt;
                 </description>
 			</li>
 		</degreeDatas>
+			<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的健康状态定义列表 -->
+				<immuneHediffs>
+					<li>ResurrectionSickness</li><!-- 复活虚弱 -->
+					<li>ResurrectionPsychosis</li><!-- 复活精神混沌 -->
+					<li MayRequire="Ludeon.RimWorld.Anomaly">ResurrectionComa</li><!-- 复活昏迷 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+				
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_TLBY</defName>
@@ -1649,51 +1456,7 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_PXZ</defName>
-		<forcedPassions>
-			<li>Melee</li>
-		</forcedPassions>
-		<!--热情;b ;/b-->
-		<degreeDatas>
-			<li>
-				<label>破袭者</label>
-				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt;近战攻击敌人时若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
-				<statOffsets>
-					<MeleeDoorDamageFactor MayRequire="Ludeon.RimWorld.Biotech">10</MeleeDoorDamageFactor>
-					<!--对门造成近战伤害乘数-->
-				</statOffsets>
-				<skillGains>
-					<!--技能熟练度-->
-					<Melee>3</Melee>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<!-- 添加攻击效果扩展 -->
-		<modExtensions>
-			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
-				<hediffEffects>
-					<li>
-						<hediffDefName>BloodLoss</hediffDefName>
-						<chance>1</chance>
-						<initialSeverity>0.05</initialSeverity>
-						<enemiesOnly>true</enemiesOnly>
-						<!-- 仅对敌人生效 -->
-						<meleeOnly>true</meleeOnly>
-						<ignoreExisting>false</ignoreExisting>
-						<!-- 可以叠加 -->
-						<cooldownTicks>600</cooldownTicks>
-						<!-- 无冷却 -->
-					</li>
-				</hediffEffects>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<!--需求工作标签b ;/b-->
-			<li>Violent</li>
-			<!--暴力-->
-		</requiredWorkTags>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_SDZ</defName>
 		<degreeDatas>
@@ -1701,6 +1464,7 @@ UR:异常commonality0.01
 				<label>嗜读者</label>
 				<description>[PAWN_nameDef]享受独处与文字为伴的时光。只要有书籍在手，[PAWN_pronoun]便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n&lt;color=#00FF00&gt;阅读时会感到开心，读书获得点数翻倍&lt;/color&gt;</description>
 				<statOffsets>
+				    <QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
 					<ReadingSpeed>0.3</ReadingSpeed>
 					<!--阅读速度系数-->
 				</statOffsets>
@@ -1724,6 +1488,7 @@ UR:异常commonality0.01
 					</li>
 				</hediffApplications>
 			</li>
+		
 		</modExtensions>
 	</TraitDef>
 	
@@ -1759,21 +1524,21 @@ UR:异常commonality0.01
 				<hediffEffects>
 					<li>
 						<hediffDefName>Plague</hediffDefName>
-						<chance>0.7</chance>
+						<chance>0.8</chance>
 						<initialSeverity>0.1</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
 					<li>
 						<hediffDefName>Flu</hediffDefName>
-						<chance>0.7</chance>
+						<chance>0.8</chance>
 						<initialSeverity>0.1</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
 					<li>
 						<hediffDefName>Malaria</hediffDefName>
-						<chance>0.7</chance>
+						<chance>0.8</chance>
 						<initialSeverity>0.1</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
@@ -1811,6 +1576,7 @@ UR:异常commonality0.01
 					<li>QING_PrimalTaming</li>
 				</abilities>
 			</li>
+		
 		</modExtensions>
 	</TraitDef>
 	

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--================================================================= Abilities ============================================================-->
+	<!-- 晶化护盾技能/Crystal Shield Ability -->
+	<QING_CrystalShield.MustSelectPawn>Must select a friendly pawn</QING_CrystalShield.MustSelectPawn>
+	<QING_CrystalShield.MustTargetFriendly>Can only target friendly pawns</QING_CrystalShield.MustTargetFriendly>
+	<QING_CrystalShield.TargetDead>Target is already dead</QING_CrystalShield.TargetDead>
+	<QING_CrystalShield.AlreadyHasShield>Target already has Crystal Shield effect</QING_CrystalShield.AlreadyHasShield>
+	<QING_CrystalShield.Applied>Crystal Shield applied</QING_CrystalShield.Applied>
+	<QING_CrystalShield.Description>Applies a temporary crystal shield to a friendly pawn, crystal value 100/100</QING_CrystalShield.Description>
+	
+	<!-- 痛楚转移技能/Pain Graft Ability -->
+	<PainGraft_NoTarget>Must select a biological target</PainGraft_NoTarget>
+	<PainGraft_TargetAlreadyLinked>Target is already in a Pain Graft connection</PainGraft_TargetAlreadyLinked>
+	<PainGraft_CasterAlreadyLinked>You are already in a Pain Graft connection</PainGraft_CasterAlreadyLinked>
+	<PainGraft_NoWounds>You have no wounds to transfer</PainGraft_NoWounds>
+	<PainGraft_Started>Pain Graft started</PainGraft_Started>
+	<PainGraft_ConnectionEstablished>Pain connection established</PainGraft_ConnectionEstablished>
+	<PainGraft_Ended>Pain Graft ended</PainGraft_Ended>
+	<PainGraft_ConnectionBroken>Pain connection broken</PainGraft_ConnectionBroken>
+	<PainGraft_WoundTransferredMinus>-Wound</PainGraft_WoundTransferredMinus>
+	<PainGraft_WoundTransferredPlus>+Wound</PainGraft_WoundTransferredPlus>
+	<PainGraft_FreshAmputationTransferred>Fresh amputation transferred</PainGraft_FreshAmputationTransferred>
+	<PainGraft_PainStrippedApplied>Pain Stripping applied</PainGraft_PainStrippedApplied>
+	<PainGraft_PainErosionApplied>Pain Erosion applied</PainGraft_PainErosionApplied>
+	<PainGraft_WoundAmplified>Wound amplified!</PainGraft_WoundAmplified>
+	<PainGraft_LimbRestored>Limb restored</PainGraft_LimbRestored>
+	<PainGraft_LimbLost>Limb lost</PainGraft_LimbLost>
+	
+	<!-- 始源驯化技能/Primal Taming Ability -->
+	<QING_PrimalTaming_CasterDead>Caster is dead</QING_PrimalTaming_CasterDead>
+	<QING_PrimalTaming_TargetDead>Target is dead</QING_PrimalTaming_TargetDead>
+	<QING_PrimalTaming_DifferentMap>Caster and target are not on the same map</QING_PrimalTaming_DifferentMap>
+	<QING_PrimalTaming_NotInsect>{0} is not an insect</QING_PrimalTaming_NotInsect>
+	<QING_PrimalTaming_AlreadyTamed>{0} is already tamed</QING_PrimalTaming_AlreadyTamed>
+	<QING_PrimalTaming_Hostile>{0} is hostile and cannot be tamed</QING_PrimalTaming_Hostile>
+	<QING_PrimalTaming_Success>{0} successfully tamed {1}</QING_PrimalTaming_Success>
+	<QING_PrimalTaming_Mote>Tamed</QING_PrimalTaming_Mote>
+	<QING_PrimalTaming_Tooltip>Force tame non-hostile insects\nRange: {0} cells\n</QING_PrimalTaming_Tooltip>
+	
+	<!-- 灵视技能/Spirit Sight Ability -->
+	<QING_SpiritSight_CasterDead>Caster is dead</QING_SpiritSight_CasterDead>
+	<QING_SpiritSight_NoMap>Caster is not on the map</QING_SpiritSight_NoMap>
+	<QING_SpiritSight_InvalidLocation>Invalid target location</QING_SpiritSight_InvalidLocation>
+	<QING_SpiritSight_Success>{0} used Spirit Sight, revealing hidden areas</QING_SpiritSight_Success>
+	<QING_SpiritSight_Mote>Fog cleared</QING_SpiritSight_Mote>
+	<QING_SpiritSight_Tooltip>Clears fog of war in the specified area\nReveal radius: {0} cells\n</QING_SpiritSight_Tooltip>
+	
+	<!-- 时空加速技能/Time Acceleration Ability -->
+	<QING_TimeAcceleration_CasterDead>Caster is dead</QING_TimeAcceleration_CasterDead>
+	<QING_TimeAcceleration_MustTargetPawn>Must select a pawn as target</QING_TimeAcceleration_MustTargetPawn>
+	<QING_TimeAcceleration_MustTargetFriendly>Can only target friendly units</QING_TimeAcceleration_MustTargetFriendly>
+	<QING_TimeAcceleration_TargetDead>Target is dead</QING_TimeAcceleration_TargetDead>
+	<QING_TimeAcceleration_NoAbilities>Target has no ability system</QING_TimeAcceleration_NoAbilities>
+	<QING_TimeAcceleration_NoCooldowns>Target has no abilities on cooldown</QING_TimeAcceleration_NoCooldowns>
+	<QING_TimeAcceleration_Success>{0} used Time Acceleration on {1}, clearing cooldowns for {2} abilities</QING_TimeAcceleration_Success>
+	<QING_TimeAcceleration_Mote>Time Accelerated</QING_TimeAcceleration_Mote>
+	<QING_TimeAcceleration_Tooltip>Clears cooldowns for all target abilities\nAbilities on cooldown: {0}</QING_TimeAcceleration_Tooltip>
+	<QING_TimeAcceleration_TooltipNoCooldown>Target has no abilities on cooldown</QING_TimeAcceleration_TooltipNoCooldown>
+	
+	<!-- 召唤商队技能/Summon Caravan Ability -->
+	<QING_SummonCaravan_CasterDead>Caster is dead</QING_SummonCaravan_CasterDead>
+	<QING_SummonCaravan_NoMap>Caster is not on the map</QING_SummonCaravan_NoMap>
+	<QING_SummonCaravan_NoFaction>No available faction found</QING_SummonCaravan_NoFaction>
+	<QING_SummonCaravan_NoTraderKind>{0} has no available caravan types</QING_SummonCaravan_NoTraderKind>
+	<QING_SummonCaravan_Failed>Failed to summon caravan</QING_SummonCaravan_Failed>
+	<QING_SummonCaravan_Success>{0} successfully summoned a caravan from {1}</QING_SummonCaravan_Success>
+	<QING_SummonCaravan_Tooltip>Summons a random friendly caravan for trading</QING_SummonCaravan_Tooltip>
+	
+	<!-- 群体召回技能/Mass Recall Ability -->
+	<QING_MassRecall_CasterDead>Caster is dead</QING_MassRecall_CasterDead>
+	<QING_MassRecall_NoMap>Caster is not on the map</QING_MassRecall_NoMap>
+	<QING_MassRecall_InvalidTarget>Invalid target location</QING_MassRecall_InvalidTarget>
+	<QING_MassRecall_NoTargets>No recallable colonists in target area</QING_MassRecall_NoTargets>
+	<QING_MassRecall_NoSpace>Not enough space around caster</QING_MassRecall_NoSpace>
+	<QING_MassRecall_Success>{0} successfully recalled {1} colonists or animals</QING_MassRecall_Success>
+	<QING_MassRecall_Tooltip>Recall radius: {0} cells\nSpread range: {1} cells\n</QING_MassRecall_Tooltip>
+	
+	<!-- 自我复制技能/Self Clone Ability -->
+	<QING_SelfClone_CasterDead>Caster is dead</QING_SelfClone_CasterDead>
+	<QING_SelfClone_NoMap>Caster is not on the map</QING_SelfClone_NoMap>
+	<QING_SelfClone_Success>{0} successfully created {1} clone(s)</QING_SelfClone_Success>
+	<QING_SelfClone_Tooltip>Clone yourself to create a duplicate</QING_SelfClone_Tooltip>
+	
+	<!-- 随身血浆技能/Portable Plasma Ability -->
+	<QING_PortablePlasma_TargetDead>Target is dead</QING_PortablePlasma_TargetDead>
+	<QING_PortablePlasma_NoBloodLoss>{0} has no blood loss</QING_PortablePlasma_NoBloodLoss>
+	<QING_PortablePlasma_Applied>{0} used Portable Plasma on {1}, removing blood loss</QING_PortablePlasma_Applied>
+	<QING_PortablePlasma_BloodLossInfo>{0} current blood loss: {1}%</QING_PortablePlasma_BloodLossInfo>
+	<QING_PortablePlasma_Tooltip>Immediately removes target's blood loss status\nCooldown: 2 minutes\nCast range: 3 cells</QING_PortablePlasma_Tooltip>
+	
+	<!-- 舍己救人技能/Self Sacrifice Ability -->
+	<QING_SelfSacrifice_CasterDead>Caster is dead</QING_SelfSacrifice_CasterDead>
+	<QING_SelfSacrifice_NotEnoughResources>Rest or food insufficient</QING_SelfSacrifice_NotEnoughResources>
+	<QING_SelfSacrifice_Applied>{0} used Self Sacrifice ability</QING_SelfSacrifice_Applied>
+	<QING_SelfSacrifice_ResourceCost>Consumed {0}% rest and {1}% food</QING_SelfSacrifice_ResourceCost>
+	<QING_SelfSacrifice_PawnTended>{0} emergency bandaged {2} wounds on {1}</QING_SelfSacrifice_PawnTended>
+	<QING_SelfSacrifice_Summary>{0} successfully bandaged {2} wounds on {1} teammates</QING_SelfSacrifice_Summary>
+	<QING_SelfSacrifice_NoTargets>No injured friendly units in range requiring treatment</QING_SelfSacrifice_NoTargets>
+	<QING_SelfSacrifice_Tooltip>Treatment radius: {0} cells\nWound bandaging: {1}%\nTreatment quality: {2}%\nCost: {3}% rest, {4}% food\nCooldown: 4 minutes</QING_SelfSacrifice_Tooltip>
+	
+	<!-- 群体意识/Group Consciousness -->
+	<QING.GroupConsciousness.Stats>Current colony has {0} "Group Consciousness" bearers, reaching resonance level {1}</QING.GroupConsciousness.Stats>
+	
+	<!-- 荒野祈灵技能/Wilderness Prayer -->
+	<QING.WildernessPrayer.HealMessage>{0} performed Wilderness Prayer on {1}, wounds have been bandaged</QING.WildernessPrayer.HealMessage>
+	<QING.WildernessPrayer.ConditionMessage>Mysterious energy disturbed the natural balance, summoning &lt;color=#FF3030&gt;{0}&lt;/color&gt;, this event will last for some time...</QING.WildernessPrayer.ConditionMessage>
+	<QING.WildernessPrayer.WarningMessage>Abnormal fluctuations in the surrounding natural energy...</QING.WildernessPrayer.WarningMessage>
+	<QING.WildernessPrayer.InvalidTarget>A valid target is required</QING.WildernessPrayer.InvalidTarget>
+	<QING.WildernessPrayer.EnemyTarget>Cannot use on enemies</QING.WildernessPrayer.EnemyTarget>
+</LanguageData>

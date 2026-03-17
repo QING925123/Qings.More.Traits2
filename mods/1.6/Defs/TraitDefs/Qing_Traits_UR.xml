@@ -440,74 +440,7 @@ UR:异常commonality0.01
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_WWTX</defName>
-		<forcedPassions>
-			<li>Crafting</li>
-		</forcedPassions>
-		<!--热情;b ;/b-->
-		<degreeDatas>
-			<li>
-				<label>物我同心</label>
-				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
-				<statOffsets>
-					<WorkSpeedGlobal>-0.5</WorkSpeedGlobal>
-					<!--全局工作速度系数-->
-					<WorkSpeedGlobalOffsetMech>0.45</WorkSpeedGlobalOffsetMech>
-					<!--机械工作速度偏移-->
-					<MechRepairSpeed>0.45</MechRepairSpeed>
-					<!--机械修理速度-->
-					<MechFormingSpeed>0.75</MechFormingSpeed>
-					<!--机械培育速度-->
-					<SubcoreEncodingSpeed>0.5</SubcoreEncodingSpeed>
-					<!--次核编译速度-->
-					<MechBandwidth>10</MechBandwidth>
-					<!--机械带宽-->
-					<MechControlGroups>1</MechControlGroups>
-					<!--机械控制组-->
-				</statOffsets>
-				<statFactors>
-					<MechRemoteRepairDistance>2</MechRemoteRepairDistance>
-					<!--机械远程修理距离-->
-					<MechRemoteShieldDistance>2</MechRemoteShieldDistance>
-					<!--机械远程护盾距离-->
-					<MechRemoteShieldEnergy>1.5</MechRemoteShieldEnergy>
-					<!--机械远程护盾能量-->
-					<ControlTakingTime>0.5</ControlTakingTime>
-					<!--控制耗时-->
-					<GeneralLaborSpeed>0.75</GeneralLaborSpeed>
-					<!--普通工作速度系数-->
-					<ButcheryMechanoidSpeed>1.5</ButcheryMechanoidSpeed>
-					<!--机械拆解速度系数-->
-				</statFactors>
-				<!--市场价值增益-->
-				<skillGains>
-					<!--技能熟练度-->
-					<Crafting>8</Crafting>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<!--需求技能b ;/b-->
-			<li>Crafting</li>
-		</requiredWorkTags>
-		<conflictingTraits>
-			<!--冲突-->
-			<li>QING_CZHX</li>
-			<li>QING_YSXY</li>
-			<li>QING_QX</li>
-		</conflictingTraits>
-	</TraitDef>
+	
 	<TraitDef>
 		<defName>QING_CYJC</defName>
 		<degreeDatas>
@@ -636,42 +569,6 @@ UR:异常commonality0.01
 		</modExtensions>
 	</TraitDef>
 	
-	<TraitDef>
-		<defName>QING_JMZS</defName>
-		<degreeDatas>
-			<li>
-				<label>寂灭之蚀</label>
-				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt;攻击时有概率附加一种特殊的“酸蚀”效果&lt;/color&gt;</description>
-				<statFactors>
-					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
-					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
-					<!-- 远程武器伤害倍率 -->
-				</statFactors>
-				<marketValueFactorOffset>1</marketValueFactorOffset>
-			</li>
-		</degreeDatas>
-		<!-- 添加攻击效果扩展 -->
-		<modExtensions>
-			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
-				<hediffEffects>
-					<li>
-						<hediffDefName>QING_AcidErosion</hediffDefName>
-						<chance>0.6</chance>
-						<!-- 60%概率 -->
-						<initialSeverity>0</initialSeverity>
-						<ignoreExisting>false</ignoreExisting>
-						<!-- 可以叠加 -->
-						<cooldownTicks>0</cooldownTicks>
-						<!-- 无冷却 -->
-					</li>
-				</hediffEffects>
-			</li>
-			<li Class="QING_Traits.TraitMessageExtension">
-				<messageText>殖民地的成员因为"{PAWN}"的到来感到不安</messageText>
-				<messageKey>QING_JMZS_Message</messageKey>
-				<showOnce>true</showOnce>
-			</li>
-		</modExtensions>
-	</TraitDef>
+
 	
 </Defs>

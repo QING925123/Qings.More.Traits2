@@ -127,6 +127,63 @@ UI间距配置：
             </li>
         </comps>
     </HediffDef>
+	
+	
+		<HediffDef>
+		<defName>Mysteriouspotion_HeartEnergyPotion</defName>
+		<label>心能合剂</label>
+		<description>饮用后周身发出淡淡紫色华光，能够依靠自身的精力（休息）抵挡来自外界的伤害</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
+		<priceImpact>true</priceImpact>
+        <initialSeverity>1</initialSeverity>
+        <maxSeverity>1</maxSeverity>
+		<stages>
+            <li>
+                <minSeverity>1</minSeverity>
+                <statOffsets>
+                    <RestRateMultiplier>-0.25</RestRateMultiplier>
+					<!--休息率系数-->
+					<RestFallRateFactor>0.25</RestFallRateFactor>
+					<!--疲劳率-->
+                </statOffsets>
+            </li>
+        </stages>
+        <comps>
+		<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+            <li Class="QING_Traits.HediffCompProperties_Shield">
+                <!-- 基础属性配置 -->
+                <energyMax>100</energyMax>
+                <secondsToBeginRecharge>0.25</secondsToBeginRecharge>
+                <damageAbsorbFactor>4.0</damageAbsorbFactor>
+                <brokenCooldownSeconds>300</brokenCooldownSeconds>
+                
+                <!-- 视觉效果配置 -->
+                <shieldGraphicPath>Things/Mote/HeartEnergyPotion</shieldGraphicPath>
+                <showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+                <uiBackgroundColor>(0.4, 0.2, 0.4, 0.8)</uiBackgroundColor>
+                <uiFillColor>(0.8, 0.4, 0.8, 1.0)</uiFillColor>
+                <!-- UI间距配置 -->
+                <uiSpacing>5</uiSpacing> 
+                <uiWidth>140</uiWidth> 
+                <uiHeight>70</uiHeight> 
+                
+                <!-- 消耗系统配置 -->
+                <enableConsumption>true</enableConsumption>
+                <consumptionType>Rest</consumptionType>
+                <hitConsumptionAmount>2.0</hitConsumptionAmount>
+                <resourceConsumptionSpeed>1.2</resourceConsumptionSpeed>
+                
+                <!-- 音效配置 -->
+                <breakSound>EnergyShield_Broken</breakSound>
+                <absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+            </li>
+        </comps>
+    </HediffDef>
   
   
   
@@ -241,114 +298,6 @@ UI间距配置：
                 
                 <!-- 消耗系统配置 -->
                 <enableConsumption>false</enableConsumption>
-                
-                <!-- 音效配置 -->
-                <breakSound>EnergyShield_Broken</breakSound>
-                <absorbSound>EnergyShield_AbsorbDamage</absorbSound>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 范例3：消耗心情护盾 -->
-    <!-- 说明：使用心情作为消耗资源的护盾，适合精神状态良好的角色 -->
-    <HediffDef>
-        <defName>QING_MoodShield</defName>
-        <label>心灵护盾</label>
-        <description>一个使用心情作为能量来源的特殊护盾，精神状态越好，护盾效果越强</description>
-        <hediffClass>QING_Traits.Hediff_Shield</hediffClass>
-        <defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
-        <isBad>false</isBad>
-        <priceImpact>true</priceImpact>
-        <initialSeverity>1</initialSeverity>
-        <maxSeverity>1</maxSeverity>
-        <stages>
-            <li>
-                <minSeverity>1</minSeverity>
-                <statOffsets>
-                    <IncomingDamageFactor>-0.15</IncomingDamageFactor>
-                    <PsychicSensitivity>0.2</PsychicSensitivity>
-                </statOffsets>
-            </li>
-        </stages>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_Shield">
-                <!-- 基础属性配置 -->
-                <energyMax>120</energyMax>
-                <!-- energyGainPerSecond在资源消耗护盾中不生效，恢复速度由resourceConsumptionSpeed控制 -->
-                <!-- <energyGainPerSecond>1.2</energyGainPerSecond> -->
-                <secondsToBeginRecharge>1.0</secondsToBeginRecharge>
-                <damageAbsorbFactor>4.0</damageAbsorbFactor>
-                <brokenCooldownSeconds>3.3</brokenCooldownSeconds>
-                
-                <!-- 视觉效果配置 -->
-                <shieldGraphicPath>Things/Mote/ShieldBubble</shieldGraphicPath>
-                <showOnlyWhenDrafted>true</showOnlyWhenDrafted>
-                <uiBackgroundColor>(0.4, 0.2, 0.4, 0.8)</uiBackgroundColor>
-                <uiFillColor>(0.8, 0.4, 0.8, 1.0)</uiFillColor>
-                <!-- UI间距配置 -->
-                <uiSpacing>5</uiSpacing> 
-                <uiWidth>140</uiWidth> 
-                <uiHeight>70</uiHeight> 
-                
-                <!-- 消耗系统配置 -->
-                <enableConsumption>true</enableConsumption>
-                <consumptionType>Rest</consumptionType>
-                <hitConsumptionAmount>1.0</hitConsumptionAmount>
-                <resourceConsumptionSpeed>1.2</resourceConsumptionSpeed>
-                
-                <!-- 音效配置 -->
-                <breakSound>EnergyShield_Broken</breakSound>
-                <absorbSound>EnergyShield_AbsorbDamage</absorbSound>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 范例5：消耗饥饿护盾 -->
-    <!-- 说明：使用饥饿值作为消耗资源的护盾，适合食物充足的情况 -->
-    <HediffDef>
-        <defName>QING_HungerShield</defName>
-        <label>饥饿护盾</label>
-        <description>一个使用饥饿值作为能量来源的特殊护盾，食物越充足，护盾效果越强</description>
-        <hediffClass>QING_Traits.Hediff_Shield</hediffClass>
-        <defaultLabelColor>(0.6, 0.8, 0.4)</defaultLabelColor>
-        <isBad>false</isBad>
-        <priceImpact>true</priceImpact>
-        <initialSeverity>1</initialSeverity>
-        <maxSeverity>1</maxSeverity>
-        <stages>
-            <li>
-                <minSeverity>1</minSeverity>
-                <statOffsets>
-                    <IncomingDamageFactor>-0.12</IncomingDamageFactor>
-                    <MoveSpeed>0.1</MoveSpeed>
-                </statOffsets>
-            </li>
-        </stages>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_Shield">
-                <!-- 基础属性配置 -->
-                <energyMax>110</energyMax>
-                <!-- energyGainPerSecond在资源消耗护盾中不生效，恢复速度由resourceConsumptionSpeed控制 -->
-                <!-- <energyGainPerSecond>1.0</energyGainPerSecond> -->
-                <secondsToBeginRecharge>1.0</secondsToBeginRecharge>
-                <damageAbsorbFactor>3.8</damageAbsorbFactor>
-                <brokenCooldownSeconds>3.5</brokenCooldownSeconds>
-                
-                <!-- 视觉效果配置 -->
-                <shieldGraphicPath>Things/Mote/ShieldBubble</shieldGraphicPath>
-                <showOnlyWhenDrafted>true</showOnlyWhenDrafted>
-                <uiBackgroundColor>(0.3, 0.4, 0.2, 0.8)</uiBackgroundColor>
-                <uiFillColor>(0.6, 0.8, 0.4, 1.0)</uiFillColor>
-                <!-- UI间距配置 -->
-                <uiSpacing>5</uiSpacing> 
-                <uiWidth>140</uiWidth> 
-                <uiHeight>70</uiHeight> 
-                
-                <!-- 消耗系统配置 -->
-                <enableConsumption>true</enableConsumption>
-                <consumptionType>Food</consumptionType>
-                <hitConsumptionAmount>1.0</hitConsumptionAmount>
-                <resourceConsumptionSpeed>1.0</resourceConsumptionSpeed>
                 
                 <!-- 音效配置 -->
                 <breakSound>EnergyShield_Broken</breakSound>

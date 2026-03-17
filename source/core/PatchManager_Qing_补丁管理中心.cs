@@ -81,8 +81,14 @@ public static class Qing_PatchManager
             _ = ___allTraits;
             if (___pawn == null) return;
 
-            // 调用新框架的处理逻辑
+            // 1. 处理基于特性的主动技能绑定
+            TraitAbilityUtility.OnTraitAdded(___pawn, trait);
+
+            // 2. 处理基于特性的健康状态绑定（新框架）
             TraitHediffUtility.OnTraitAdded(___pawn, trait);
+
+            // 3. 处理基于特性的自定义消息
+            Qing_MessagePatcher.OnTraitAdded(___pawn, trait);
         }
     }
 
@@ -100,7 +106,10 @@ public static class Qing_PatchManager
         {
             if (___pawn == null) return;
 
-            // 调用新框架的处理逻辑
+            // 1. 处理基于特性的主动技能解绑
+            TraitAbilityUtility.OnTraitRemoved(___pawn, trait);
+
+            // 2. 处理基于特性的健康状态解绑（新框架）
             TraitHediffUtility.OnTraitRemoved(___pawn, trait);
         }
     }
@@ -124,7 +133,13 @@ public static class Qing_PatchManager
         {
             if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
-            // 调用特性管理工具的处理逻辑
+            // 处理击杀事件通知（击杀者获得健康状态）
+            if (dinfo.HasValue && dinfo.Value.Instigator is Pawn killer && killer != __instance)
+            {
+                GameComponent_HediffExtension.NotifyKill(killer, __instance);
+            }
+
+            // 处理被击杀者的死亡清理逻辑（死后消失效果）
             Qing_TraitManager.OnPawnDeath(__instance, dinfo);
         }
     }
@@ -783,7 +798,7 @@ public static class Qing_PatchManager
 
     /// <summary>
     /// 补丁：特性UI显示增强
-    /// 为特性的鼠标悬停信息添加附加的热情和被禁用的技能
+    /// 为特性的鼠标悬停信息添加附加的热情、被禁用的技能和免疫的健康状态
     /// </summary>
     [HarmonyPatch(typeof(Trait), "TipString")]
     public static class Trait_TipString_Patch
@@ -807,13 +822,22 @@ public static class Qing_PatchManager
             if (Qing_Mod.Settings == null)
                 return;
 
+            // 防止重复添加：检查结果中是否已经包含我们的翻译键
+            if (__result.Contains("QING_Trait_"))
+                return;
+
             StringBuilder sb = new StringBuilder();
             sb.Append(__result);
+
+            bool addedAnyContent = false;
 
             // 添加附加的热情信息
             if (Qing_Mod.Settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
             {
-                sb.AppendLine();
+                if (addedAnyContent)
+                {
+                    sb.AppendLine();
+                }
                 sb.AppendLine();
                 sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle());
                 
@@ -824,12 +848,16 @@ public static class Qing_PatchManager
                         sb.AppendLine("- " + skillDef.LabelCap);
                     }
                 }
+                addedAnyContent = true;
             }
 
             // 添加被禁用的技能信息
             if (Qing_Mod.Settings.ShowDisabledWorkTags && traitDef.disabledWorkTags != WorkTags.None)
             {
-                sb.AppendLine();
+                if (addedAnyContent)
+                {
+                    sb.AppendLine();
+                }
                 sb.AppendLine();
                 sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
                 
@@ -841,6 +869,38 @@ public static class Qing_PatchManager
                         // 使用WorkTags的翻译键获取中文名称
                         string workTagLabel = ("WorkTag_" + workTag).Translate();
                         sb.AppendLine("- " + workTagLabel);
+                    }
+                }
+                addedAnyContent = true;
+            }
+
+            // 添加免疫健康状态信息
+            if (Qing_Mod.Settings.ShowImmuneHediffs)
+            {
+                var immunityExtension = traitDef.GetModExtension<TraitHediffImmunityExtension>();
+                if (immunityExtension != null && immunityExtension.immuneHediffs != null && immunityExtension.immuneHediffs.Count > 0)
+                {
+                    if (addedAnyContent)
+                    {
+                        sb.AppendLine();
+                    }
+                    sb.AppendLine();
+                    sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle());
+                    
+                    // 收集所有有效的健康状态标签
+                    List<string> hediffLabels = new List<string>();
+                    foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
+                    {
+                        if (hediffDef != null)
+                        {
+                            hediffLabels.Add(hediffDef.LabelCap);
+                        }
+                    }
+                    
+                    // 用顿号连接并单行显示
+                    if (hediffLabels.Count > 0)
+                    {
+                        sb.AppendLine("- " + string.Join("、", hediffLabels));
                     }
                 }
             }

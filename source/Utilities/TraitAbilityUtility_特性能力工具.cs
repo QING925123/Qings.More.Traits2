@@ -9,10 +9,18 @@ namespace QING_Traits
 
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
-            if (pawn == null || trait == null || pawn.abilities == null) return;
+            if (pawn == null || trait == null) return;
 
             var ext = trait.def.GetModExtension<TraitAbilityExtension>();
             if (ext == null || ext.abilities == null) return;
+
+            // 如果 abilities 组件还未初始化，延迟处理
+            if (pawn.abilities == null)
+            {
+                if (Qing_Mod.Settings.ShowDebugLog)
+                    Log.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，跳过技能赋予");
+                return;
+            }
 
             foreach (var abilityDef in ext.abilities)
             {

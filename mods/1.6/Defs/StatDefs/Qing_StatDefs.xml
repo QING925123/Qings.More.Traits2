@@ -11,6 +11,7 @@
 6. <QING_MeleeStunChance>1</QING_MeleeStunChance> 近战攻击击晕几率
 7. <QING_RangeDodgeChance>1</QING_RangeDodgeChance> 子弹闪避几率
 8. <QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor> 部位血量乘数
+9. <QING_SkillForgetRateFactor>1</QING_SkillForgetRateFactor> 技能遗忘速率 
 
 这些属性通过StatPart系统应用到角色和武器上，允许角色特性直接影响战斗、生存和工作性能。
 -->
@@ -153,11 +154,11 @@
     <!-- 此属性影响每个身体部位的最大生命值，值大于1时增加血量，小于1时减少血量 -->
     <StatDef>
         <defName>QING_BodyPartMaxHealthFactor</defName>      
-        <label>部位血量乘数</label>                      
+        <label>部位血量乘数</label>                       
         <description>每个身体部位最大生命值的倍率. 也可以理解为部位的耐久度.</description>  
-        <category>PawnHealth</category>             
+        <category>PawnHealth</category>              
         <defaultBaseValue>1</defaultBaseValue>     
-        <minValue>0.05</minValue>                  
+        <minValue>0.05</minValue>                   
         <hideAtValue>1</hideAtValue>               
         <displayPriorityInCategory>4298</displayPriorityInCategory> 
         <toStringStyle>PercentZero</toStringStyle>
@@ -165,6 +166,25 @@
         <showOnAnimals>true</showOnAnimals>          
         <showOnMechanoids>true</showOnMechanoids>   
         <showOnEntities>true</showOnEntities>        
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 技能遗忘速度倍率 -->
+    <!-- 此属性影响技能的遗忘速度，值大于1时加快遗忘，小于1时减慢遗忘，值为0时不会遗忘 -->
+    <StatDef>
+        <defName>QING_SkillForgetRateFactor</defName>      
+        <label>技能遗忘速率</label>                       
+        <description>影响技能遗忘速度的倍率.</description>  
+        <category>PawnWork</category>              
+        <defaultBaseValue>1</defaultBaseValue>     
+        <minValue>0</minValue>                   
+        <hideAtValue>1</hideAtValue>               
+        <displayPriorityInCategory>4299</displayPriorityInCategory> 
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>  
+        <showOnAnimals>false</showOnAnimals>          
+        <showOnMechanoids>false</showOnMechanoids>   
+        <showOnEntities>false</showOnEntities>        
         <scenarioRandomizable>true</scenarioRandomizable>
     </StatDef>
 

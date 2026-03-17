@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--========================================================= 道具交互与派系限制 / Item Interaction & Faction Restrictions ==========================================================-->
+	<QING_TraitItem_HumanOnly>Can only be used on humans.</QING_TraitItem_HumanOnly>
+	<QING_TraitItem_ColonistOrPrisonerOnly>This item can only be used on colonists or prisoners.</QING_TraitItem_ColonistOrPrisonerOnly>
+	<QING_TraitItem_NonHostileOnly>Can only be used on non-hostile targets.</QING_TraitItem_NonHostileOnly>
+	<QING_TraitItem_NoValidTraits>Target has no extractable traits (genetic traits cannot be extracted).</QING_TraitItem_NoValidTraits>
+	<QING_TraitItem_PrepareInject>Preparing to inject {0} trait into {1}</QING_TraitItem_PrepareInject>
+	<QING_TraitItem_NoTraits>Target has no traits.</QING_TraitItem_NoTraits>
+	<QING_TraitItem_InvalidTarget>Invalid target.</QING_TraitItem_InvalidTarget>
+	<QING_TraitItem_AlreadyHasTrait>Target already has this trait.</QING_TraitItem_AlreadyHasTrait>
+	<QING_TraitItem_ConflictTrait>Target already has a conflicting trait of the same type (different level).</QING_TraitItem_ConflictTrait>
+	<QING_TraitItem_ConflictWithTrait>{0} conflicts with {1}, cannot perform injection.</QING_TraitItem_ConflictWithTrait>
+	
+	<!-- 特性提取相关消息 / Trait Extraction Messages -->
+	<QING_Message_ExtractSuccess>{0} successfully extracted the {2} trait from {1}.</QING_Message_ExtractSuccess>
+	<QING_Message_ExtractFail_NoTrait>Extraction failed: Target trait no longer exists.</QING_Message_ExtractFail_NoTrait>
+	
+	<!-- 特性注入相关消息 / Trait Injection Messages -->
+	<QING_Message_InjectSuccess>{0} successfully injected the {2} trait into {1}.</QING_Message_InjectSuccess>
+	
+	<!-- 特性移除相关消息 / Trait Removal Messages -->
+	<QING_Message_PrepareRemove>Preparing to remove the {1} trait from {0}.</QING_Message_PrepareRemove>
+	<QING_Message_RemoveSuccess>{0} successfully removed the {2} trait from {1}.</QING_Message_RemoveSuccess>
+	<QING_Message_RemoveFail_NoTrait>Removal failed: Trait no longer exists.</QING_Message_RemoveFail_NoTrait>
+	
+	<!-- 特性突变相关消息 / Trait Mutation Messages -->
+	<QING_Message_PrepareMutate>Preparing to use trait mutator on {0}.</QING_Message_PrepareMutate>
+	<QING_Message_MutateSuccess>{0}'s genetic information has mutated, gaining the trait: {1}</QING_Message_MutateSuccess>
+	<QING_Message_MutateFail_NoSequences>Mutator ineffective: No genetic sequences detected.</QING_Message_MutateFail_NoSequences>
+	<QING_Message_MutateFail_Stable>{0}'s genes are too stable; all preselected mutation sequences already exist or conflict.</QING_Message_MutateFail_Stable>
+	
+	<!-- 超凡提取器相关消息 / Archotech Extractor Messages -->
+	<QING_Message_ArchoLocking>Archotech extractor has locked onto {1} sequence from {0}, analyzing...</QING_Message_ArchoLocking>
+	<QING_Message_ArchoInjecting>Archotech extractor is injecting {1} sequence into {0}...</QING_Message_ArchoInjecting>
+	
+	<!-- 特性突变剂 / Trait Mutator -->
+	<QING_Inspector_MutateSequences>Contains trait sequences: </QING_Inspector_MutateSequences>
+	<QING_Inspector_MutatePotentialTitle>Potential traits this mutator may induce:</QING_Inspector_MutatePotentialTitle>
+	<QING_Inspector_MutateTraitLabel>Trait: </QING_Inspector_MutateTraitLabel>
+	
+	<!-- 特性复制剂 / Trait Replicator -->
+	<QING_Inspector_CopiedTraitLabel>Copied trait: </QING_Inspector_CopiedTraitLabel>
+	<QING_Command_CopyTrait>Copy Trait</QING_Command_CopyTrait>
+	<QING_Command_CopyTraitDesc>Select a target to copy a trait from (original trait is not removed)</QING_Command_CopyTraitDesc>
+	<QING_Targeter_CopyTrait>Select a target to copy trait from</QING_Targeter_CopyTrait>
+	<QING_Dialog_CopyTraitHint>Click on a character to select a trait to copy</QING_Dialog_CopyTraitHint>
+	<QING_Message_CopySuccess>{0} successfully copied the {2} trait from {1}.</QING_Message_CopySuccess>
+	<QING_Message_CopyFail_NoTrait>Copy failed: Target trait no longer exists.</QING_Message_CopyFail_NoTrait>
+	
+	<!-- 描述占位符替换 / Description Placeholder Substitutions -->
+	<QING_Placeholder_PawnNameDef>this character</QING_Placeholder_PawnNameDef>
+	<QING_Placeholder_PawnPronoun>they</QING_Placeholder_PawnPronoun>
+	<QING_Placeholder_PawnPossessive>their</QING_Placeholder_PawnPossessive>
+	<QING_Placeholder_PawnObjective>them</QING_Placeholder_PawnObjective>
+	<QING_Status_Empty>Empty</QING_Status_Empty>
+	
+	<!-- 通用动作 / General Actions -->
+	<QING_Action_Copy>Copy</QING_Action_Copy>
+	<QING_Action_Extract>Extract</QING_Action_Extract>
+	<QING_Action_Remove>Remove</QING_Action_Remove>
+</LanguageData>

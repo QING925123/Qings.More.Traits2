@@ -490,20 +490,21 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_DWKJ</defName>
+		<TraitDef>
+		<defName>QING_BZ</defName>
 		<degreeDatas>
 			<li>
-				<label>动物恐惧</label>
-				<description>{PAWN_nameDef}对野生动物有着近乎本能的恐惧。每当有野兽在附近时，{PAWN_pronoun}就会陷入无法控制的恐慌，甚至不惜一切代价攻击它们以消除威胁。{PAWN_pronoun}无法从事任何与动物相关的工作。\n\n&lt;color=#00FF00&gt;遇到野生动物有概率恐慌&lt;/color&gt;</description>
-				<forcedMentalState>QING_AnimalFearPanic</forcedMentalState>
-				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
+				<label>笨拙</label>
+				<description>[PAWN_nameDef]学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。不是不努力，是脑子记不住——信息进去就像进了漏水的桶，存不下多少。</description>
+				<statOffsets>
+					
+					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
+					
+				</statOffsets>
 			</li>
 		</degreeDatas>
-		<disabledWorkTags>
-			<li>Animals</li>
-		</disabledWorkTags>
 	</TraitDef>
+	
 	
 	
 	

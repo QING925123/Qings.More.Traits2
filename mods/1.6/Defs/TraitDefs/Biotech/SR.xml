@@ -1,6 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
+<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_CZHX</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>超载核心</label>
+				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员；【技能】使机械体超载工作&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobalOffsetMech>10</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+				</statOffsets>
+				<statFactors>
+					<MechBandwidth>0.1</MechBandwidth>
+					<!--机械带宽-->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>Ability_Extreme_overclocking</li>
+				</abilities>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>QING_WWTX</li>
+			<li>QING_YSXY</li>
+			<li>QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_JSRH</defName>
+		<degreeDatas>
+			<li>
+				<label>技术融合</label>
+				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt;免疫emp&lt;/color&gt;</description>
+				<statOffsets>
+					<BiosculpterOccupantSpeed>5</BiosculpterOccupantSpeed>
+					<!--塑形速度-->
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+				<statFactors>
+					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">5.0</GrowthVatOccupantSpeed>
+					<!--培养仓养成系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+		</requiredWorkTags>
+	</TraitDef>
 
 	
 </Defs>

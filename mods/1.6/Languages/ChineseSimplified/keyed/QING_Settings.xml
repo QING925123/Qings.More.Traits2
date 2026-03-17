@@ -99,7 +99,14 @@
 	<!-- 设置标签页 -->
 	<QING_Settings_Tab_General>首页</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>特性设置</QING_Settings_Tab_Traits>
+	<QING_Settings_Tab_Other>其他</QING_Settings_Tab_Other>
 	<QING_Settings_Tab_AuthorNote>作者的话</QING_Settings_Tab_AuthorNote>
+	
+	<!-- 特性通知设置 -->
+	<QING_Settings_Notification_Title>特性通知设置</QING_Settings_Notification_Title>
+	
+	<!-- 特性价格偏移设置 -->
+	<QING_Settings_PriceOffset_Title>特性价格偏移设置</QING_Settings_PriceOffset_Title>
 	<QING_Settings_General_Title>全局配置</QING_Settings_General_Title>
 	<QING_Settings_DebugLog_Desc>开启后将在控制台输出详细的逻辑运行日志，用于排查问题。</QING_Settings_DebugLog_Desc>
 	
@@ -107,5 +114,7 @@
 	<QING_Settings_UI_Title>UI显示设置</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
 	<QING_Settings_UI_ShowDisabledWorkTags>显示禁用工作</QING_Settings_UI_ShowDisabledWorkTags>
-	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情和禁用工作信息</QING_Settings_UI_Info>
+	<QING_Settings_UI_ShowImmuneHediffs>显示免疫健康状态</QING_Settings_UI_ShowImmuneHediffs>
+	<QING_Settings_UI_ShowSkillForgetRate>显示技能遗忘速度</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态和技能遗忘速度信息</QING_Settings_UI_Info>
 </LanguageData>

@@ -129,6 +129,13 @@ namespace QING_Traits
             if (this.Pawn == null || this.Pawn.Map == null)
                 return;
 
+            // 如果不是殖民者，固定显示为1，不进行计算
+            if (!this.Pawn.IsColonist)
+            {
+                currentActiveCount = 1;
+                return;
+            }
+
             // 获取当前地图的所有殖民者
             var colonists = this.Pawn.Map.mapPawns.FreeColonists;
             if (colonists == null)
@@ -212,7 +219,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowLevel2Message()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CraftsmanAlliance.MessageLevel2".Translate(),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -224,7 +231,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowLevel3Message()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CraftsmanAlliance.MessageLevel3".Translate(),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -236,7 +243,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowDisbandMessage()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.CraftsmanAlliance.MessageDisband".Translate(),
                     this.Pawn, MessageTypeDefOf.NegativeEvent);
@@ -250,6 +257,13 @@ namespace QING_Traits
         {
             if (this.parent == null)
                 return;
+
+            // 如果不是殖民者，固定严重度为20%（1个匠师）
+            if (!this.Pawn.IsColonist)
+            {
+                this.parent.Severity = 0.2f;
+                return;
+            }
 
             // 根据规则计算严重程度：
             // 每凑齐一个匠师增加20%严重程度
@@ -273,12 +287,6 @@ namespace QING_Traits
             {
                 // 如果Pawn不再有效，移除组件
                 if (this.Pawn == null || this.Pawn.Dead || this.Pawn.Map == null)
-                {
-                    return true;
-                }
-
-                // 只有殖民者才能持有匠师同盟状态
-                if (!this.Pawn.IsColonist)
                 {
                     return true;
                 }

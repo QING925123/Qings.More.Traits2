@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- 技能遗忘速度相关翻译 / Skill Decay Rate Related Translations -->
+  <QING_ForgetRate>Decay Rate</QING_ForgetRate>
+  <QING_ForgetRate_VSE>Decay Rate</QING_ForgetRate_VSE>
+  <QING_BaseValue>Base Value</QING_BaseValue>
+  <QING_TraitEffect>Trait Effect</QING_TraitEffect>
+  <QING_Effect_Faster>Effect: Skill decay accelerated</QING_Effect_Faster>
+  <QING_Effect_Slower>Effect: Skill decay slowed</QING_Effect_Slower>
+  <QING_Effect_Normal>Effect: Normal skill decay</QING_Effect_Normal>
+</LanguageData>

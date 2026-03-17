@@ -93,6 +93,12 @@ namespace QING_Traits
                 return 0;
             }
 
+            // 如果不是殖民者，固定返回1，不进行计算
+            if (!this.Pawn.IsColonist)
+            {
+                return 1;
+            }
+
             var map = this.Pawn.MapHeld;
 
             // 只获取友方殖民者，不包括囚犯和敌人
@@ -155,6 +161,13 @@ namespace QING_Traits
             if (this.Pawn == null)
                 return;
 
+            // 如果不是殖民者，固定严重度为20%（1个特性）
+            if (!this.Pawn.IsColonist)
+            {
+                this.parent.Severity = 0.2f;
+                return;
+            }
+
             // 计算当前激活的特性数量
             int activeCount = CalculateActiveMechanistTraits();
 
@@ -214,7 +227,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowTripleResonanceMessage()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.MechanistNetworkResonance.MessageTriple".Translate(),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -226,7 +239,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowFullResonanceMessage()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.MechanistNetworkResonance.MessageFull".Translate(),
                     this.Pawn, MessageTypeDefOf.PositiveEvent);
@@ -238,7 +251,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowDisconnectedMessage()
         {
-            if (this.Pawn != null && this.Pawn.IsColonist)
+            if (this.Pawn != null)
             {
                 Messages.Message("QING.MechanistNetworkResonance.MessageDisconnected".Translate(),
                     this.Pawn, MessageTypeDefOf.NegativeEvent);

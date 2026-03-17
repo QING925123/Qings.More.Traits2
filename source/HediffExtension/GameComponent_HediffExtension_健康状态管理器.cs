@@ -22,6 +22,11 @@ namespace QING_Traits
         public List<TraitHediffRuntimeInstance> RuntimeInstances { get; } = [];
 
         /// <summary>
+        /// 待注册的角色队列（用于游戏初始化阶段的延迟注册）
+        /// </summary>
+        private HashSet<Pawn> pendingPawns = new HashSet<Pawn>();
+
+        /// <summary>
         /// 基础检查间隔（Tick）
         /// </summary>
         private const int BaseCheckInterval = 60;
@@ -38,6 +43,51 @@ namespace QING_Traits
         {
             Instance = this;
             base.FinalizeInit();
+
+            // 处理待注册的角色队列（快速开局场景）
+            if (pendingPawns.Count > 0)
+            {
+                foreach (var pawn in pendingPawns)
+                {
+                    if (pawn != null && pawn.Spawned && !pawn.Dead && !pawn.Destroyed)
+                    {
+                        // 缓存健康状态
+                        CachePawn(pawn);
+
+                        // 重新赋予技能（因为之前 abilities 组件可能未初始化）
+                        if (pawn.story?.traits != null)
+                        {
+                            foreach (var trait in pawn.story.traits.allTraits)
+                            {
+                                if (trait.Suppressed) continue;
+
+                                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
+                                if (ext != null && ext.abilities != null && pawn.abilities != null)
+                                {
+                                    foreach (var abilityDef in ext.abilities)
+                                    {
+                                        // 检查是否已经拥有该技能
+                                        if (pawn.abilities.GetAbility(abilityDef) == null)
+                                        {
+                                            // 增加引用计数
+                                            Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
+                                            // 赋予技能
+                                            pawn.abilities.GainAbility(abilityDef);
+
+                                            if (Qing_Mod.Settings.ShowDebugLog)
+                                                Log.Message($"[HediffExtension] 为 {pawn.LabelShort} 赋予技能: {abilityDef.defName}");
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                pendingPawns.Clear();
+
+                if (Qing_Mod.Settings.ShowDebugLog)
+                    Log.Message($"[HediffExtension] 处理了待注册角色队列");
+            }
 
             // 重新扫描所有角色
             RescanAllPawns();
@@ -252,7 +302,18 @@ namespace QING_Traits
         /// </summary>
         public static void RegisterPawn(Pawn pawn)
         {
-            GetManager()?.UpdatePawn(pawn);
+            var manager = GetManager();
+            if (manager == null) return;
+
+            // 如果游戏还未进入 Playing 状态，则加入待注册队列
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                manager.pendingPawns.Add(pawn);
+                return;
+            }
+
+            // 正常注册流程
+            manager.UpdatePawn(pawn);
         }
 
         /// <summary>

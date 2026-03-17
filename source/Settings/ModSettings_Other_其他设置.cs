@@ -23,7 +23,7 @@ namespace QING_Traits
             listing.Begin(viewRect);
 
             // 特性通知设置
-            DrawSectionHeader(listing, "特性通知设置");
+            DrawSectionHeader(listing, "QING_Settings_Notification_Title".Translate());
 
             Rect notificationRect = listing.GetRect(50f); // 增加高度以显示完整描述
             Widgets.DrawHighlightIfMouseover(notificationRect);
@@ -50,7 +50,7 @@ namespace QING_Traits
             listing.Gap(30f);
 
             // 特性价格偏移设置
-            DrawSectionHeader(listing, "特性价格偏移设置");
+            DrawSectionHeader(listing, "QING_Settings_PriceOffset_Title".Translate());
 
             Rect priceOffsetRect = listing.GetRect(50f);
             Widgets.DrawHighlightIfMouseover(priceOffsetRect);
@@ -179,7 +179,7 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
             // 使用菜单区域包裹UI显示设置
-            Rect uiSettingsRect = listing.GetRect(140f);
+            Rect uiSettingsRect = listing.GetRect(220f);
             Widgets.DrawMenuSection(uiSettingsRect);
             Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -203,6 +203,28 @@ namespace QING_Traits
             bool showWorkTags = Settings.ShowDisabledWorkTags;
             Widgets.CheckboxLabeled(showWorkTagsRect, "    " + "QING_Settings_UI_ShowDisabledWorkTags".Translate(), ref Settings.ShowDisabledWorkTags);
             if (Settings.ShowDisabledWorkTags != showWorkTags)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(5f);
+
+            // 3. 显示免疫健康状态
+            Rect showImmuneHediffsRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showImmuneHediffsRect);
+            bool showImmuneHediffs = Settings.ShowImmuneHediffs;
+            Widgets.CheckboxLabeled(showImmuneHediffsRect, "    " + "QING_Settings_UI_ShowImmuneHediffs".Translate(), ref Settings.ShowImmuneHediffs);
+            if (Settings.ShowImmuneHediffs != showImmuneHediffs)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(5f);
+
+            // 4. 显示技能遗忘速度
+            Rect showSkillForgetRateRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showSkillForgetRateRect);
+            bool showSkillForgetRate = Settings.ShowSkillForgetRate;
+            Widgets.CheckboxLabeled(showSkillForgetRateRect, "    " + "QING_Settings_UI_ShowSkillForgetRate".Translate(), ref Settings.ShowSkillForgetRate);
+            if (Settings.ShowSkillForgetRate != showSkillForgetRate)
             {
                 WriteSettings();
             }
