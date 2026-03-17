@@ -188,7 +188,14 @@ namespace QING_Traits
                             bool tryInteractRandomly = false;
                             if (tryInteractRandomlyMethod != null)
                             {
-                                tryInteractRandomly = (bool)tryInteractRandomlyMethod.Invoke(__instance, null);
+                                try
+                                {
+                                    tryInteractRandomly = (bool)tryInteractRandomlyMethod.Invoke(__instance, null);
+                                }
+                                catch (Exception)
+                                {
+                                    // 捕获异常，防止错误传播
+                                }
                             }
 
                             if (Rand.MTBEventOccurs((float)num, 1f, 60f) && !tryInteractRandomly && wantsRandomInteractField != null)
@@ -204,7 +211,14 @@ namespace QING_Traits
                         bool tryInteractRandomly = false;
                         if (tryInteractRandomlyMethod != null)
                         {
-                            tryInteractRandomly = (bool)tryInteractRandomlyMethod.Invoke(__instance, null);
+                            try
+                            {
+                                tryInteractRandomly = (bool)tryInteractRandomlyMethod.Invoke(__instance, null);
+                            }
+                            catch (Exception)
+                            {
+                                // 捕获异常，防止错误传播
+                            }
                         }
                         if (tryInteractRandomly && wantsRandomInteractField != null)
                         {
