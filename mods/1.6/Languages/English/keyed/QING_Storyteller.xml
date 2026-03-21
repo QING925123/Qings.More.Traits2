@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- ========== Storyteller Definition ========== -->
+  <QING_Storyteller_QingMing.label>Raven Guide - Qingming</QING_Storyteller_QingMing.label>
+  <QING_Storyteller_QingMing.description>Qingming is a mysterious raven guide who delights in watching colonies struggle for survival. She believes that traits are gifts from fate, but also the root of curses—the more powerful traits you possess, the harsher the trials she will bestow. However, she is not without mercy: every 10 days she grants a reward, and the more B-tier traits you have, the more generous the reward. Under her guidance, caravans will come and go frequently, quests will follow one after another, but diseases will rarely disturb. This is a story about seeking balance between powerful traits and cruel trials.
+
+Trait-Driven Difficulty:
+- Less than 15 traits: no bonuses or penalties
+- Every 15 traits increases difficulty by 1 level (+20% raid intensity)
+- 120 traits reaches maximum difficulty (8 levels, 2.6x)
+- Difficulty upgrade always triggers a raid
+
+Reward System:
+- Fixed reward every 10 days
+- Reward value scales with B-tier trait count and colony wealth
+- Intelligently detects missing resources and gives corresponding rewards
+- When nothing is missing, gives special items
+
+Caravan Enhancement:
+- Caravans carry 3x resources
+- 20% chance to spawn special caravan, guaranteed to carry extractor or remover
+
+Disease Control:
+- Disease probability reduced to 5%
+- Returns to normal at maximum difficulty</QING_Storyteller_QingMing.description>
+
+  <!-- ========== Incident Definitions ========== -->
+  <QING_Incident_QingMingReward.label>Raven Guide's Reward</QING_Incident_QingMingReward.label>
+  <QING_Incident_QingMingDifficultyRaid.label>Raven Guide's Trial</QING_Incident_QingMingDifficultyRaid.label>
+  <QING_Incident_SpecialCaravan.label>Raven Guide's Special Caravan</QING_Incident_SpecialCaravan.label>
+  
+  <!-- ========== Punishment Incident Definitions ========== -->
+  <QING_Incident_Punishment_CrowGaze.label>Crow's Gaze</QING_Incident_Punishment_CrowGaze.label>
+  <QING_Incident_Punishment_CrowGaze.description>Immediately trigger a raid with 1.5x intensity</QING_Incident_Punishment_CrowGaze.description>
+  <QING_Letter_Punishment_CrowGaze_Label>Crow's Gaze</QING_Letter_Punishment_CrowGaze_Label>
+  <QING_Letter_Punishment_CrowGaze_Text>Countless crows suddenly surge from the sky, their eyes filled with malice. Qingming watches you and decides to grant a cruel trial.
+
+A raid with 1.5x intensity is coming.</QING_Letter_Punishment_CrowGaze_Text>
+  
+  <QING_Incident_Punishment_HarvestBetrayal.label>Harvest's Betrayal</QING_Incident_Punishment_HarvestBetrayal.label>
+  <QING_Incident_Punishment_HarvestBetrayal.description>All crops will immediately wither</QING_Incident_Punishment_HarvestBetrayal.description>
+  <QING_Letter_Punishment_HarvestBetrayal_Label>Harvest's Betrayal</QING_Letter_Punishment_HarvestBetrayal_Label>
+  <QING_Letter_Punishment_HarvestBetrayal_Text>As Qingming whispers, the earth suddenly begins to rot. All crops wither in an instant, turning to dust.
+
+Your harvest has come to nothing.</QING_Letter_Punishment_HarvestBetrayal_Text>
+  
+  <QING_Incident_Punishment_AnimalMadness.label>Animal Madness</QING_Incident_Punishment_AnimalMadness.label>
+  <QING_Incident_Punishment_AnimalMadness.description>All wild animals will go mad and attack humans</QING_Incident_Punishment_AnimalMadness.description>
+  <QING_Letter_Punishment_AnimalMadness_Label>Animal Madness</QING_Letter_Punishment_AnimalMadness_Label>
+  <QING_Letter_Punishment_AnimalMadness_Text>Qingming's whisper drives all wild animals into madness. Their eyes filled with bloodlust, they will attack any human without hesitation.
+
+Beware of those once gentle creatures.</QING_Letter_Punishment_AnimalMadness_Text>
+  
+  <QING_Incident_Punishment_BuildingSigh.label>Building's Sigh</QING_Incident_Punishment_BuildingSigh.label>
+  <QING_Incident_Punishment_BuildingSigh.description>50% of buildings will be damaged to 1 HP</QING_Incident_Punishment_BuildingSigh.description>
+  <QING_Letter_Punishment_BuildingSigh_Label>Building's Sigh</QING_Letter_Punishment_BuildingSigh_Label>
+  <QING_Letter_Punishment_BuildingSigh_Text>Qingming's sigh penetrates every brick. Your buildings begin to crumble, 50% of them already damaged to the limit.
+
+Repair them quickly, or the consequences will be dire.</QING_Letter_Punishment_BuildingSigh_Text>
+  
+  <QING_Incident_Punishment_MemoryLoss.label>Memory Loss</QING_Incident_Punishment_MemoryLoss.label>
+  <QING_Incident_Punishment_MemoryLoss.description>Random colonist loses one level of skill passion</QING_Incident_Punishment_MemoryLoss.description>
+  <QING_Letter_Punishment_MemoryLoss_Label>Memory Loss</QING_Letter_Punishment_MemoryLoss_Label>
+  <QING_Letter_Punishment_MemoryLoss_Text>{0} has lost {2} passion for {1}.</QING_Letter_Punishment_MemoryLoss_Text>
+  <QING_Passion_Major>burning</QING_Passion_Major>
+  <QING_Passion_Minor>interest</QING_Passion_Minor>
+  <QING_Letter_Punishment_MemoryLoss_None_Text>Qingming's whisper echoes through your colony, but this time, no one lost important memories.
+
+Perhaps it's luck, perhaps just temporary peace.</QING_Letter_Punishment_MemoryLoss_None_Text>
+  
+  <QING_Incident_Punishment_TimeWound.label>Time's Wound</QING_Incident_Punishment_TimeWound.label>
+  <QING_Incident_Punishment_TimeWound.description>All colonists age 5 years</QING_Incident_Punishment_TimeWound.description>
+  <QING_Letter_Punishment_TimeWound_Label>Time's Wound</QING_Letter_Punishment_TimeWound_Label>
+  <QING_Letter_Punishment_TimeWound_Text>Qingming tears open a rift in time. Your colonists have aged 5 years in an instant, the traces of time clearly etched on their faces.
+
+Time is the most merciless punishment.</QING_Letter_Punishment_TimeWound_Text>
+
+  <!-- ========== Letters ========== -->
+  <QING_Letter_QingMingActivated_Label>The Raven God Has Noticed You</QING_Letter_QingMingActivated_Label>
+  <QING_Letter_QingMingActivated_Text>The ten-day adaptation period has ended. Qingming, the mysterious raven guide, has now begun to watch over your colony.
+
+She believes that traits are gifts from fate, but also the root of curses. The more powerful traits you possess, the harsher the trials she will bestow. However, she is not without mercy—every 10 days she grants a reward, and the more B-tier traits you have, the more generous the reward.
+
+Under her guidance, caravans will come and go frequently, quests will follow one after another, but diseases will rarely disturb. Prepare to seek balance between powerful traits and cruel trials.</QING_Letter_QingMingActivated_Text>
+
+  <!-- ========== Reward Letters ========== -->
+  <QING_Letter_QingMingReward_Label>Raven Guide's Reward</QING_Letter_QingMingReward_Label>
+  
+  <!-- Angry Letter (0 B-tier traits) -->
+  <QING_Letter_QingMingReward_Angry_Label>Raven Guide's Wrath</QING_Letter_QingMingReward_Angry_Label>
+  <QING_Letter_QingMingReward_Angry_Text>Qingming inspected your colony, only to find that you have not a single B-tier trait!
+
+She is extremely disappointed and angry. A colony without flaws holds no entertainment value for her.
+
+Want her rewards? Go find some "interesting" traits first.</QING_Letter_QingMingReward_Angry_Text>
+  
+  <!-- Mocking Letter - Food -->
+  <QING_Letter_QingMingReward_Mocking_Food_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing you starve, she decided to bestow some food out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May these foods keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Food_Text>
+  
+  <!-- Mocking Letter - Medicine -->
+  <QING_Letter_QingMingReward_Mocking_Medicine_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your medicine shortage, she decided to bestow some medicine out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May these medicines keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Medicine_Text>
+  
+  <!-- Mocking Letter - Steel -->
+  <QING_Letter_QingMingReward_Mocking_Steel_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your steel shortage, she decided to bestow some steel out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May these steel keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Steel_Text>
+  
+  <!-- Mocking Letter - Wood -->
+  <QING_Letter_QingMingReward_Mocking_Wood_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your wood shortage, she decided to bestow some wood out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May these wood keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Wood_Text>
+  
+  <!-- Mocking Letter - Components -->
+  <QING_Letter_QingMingReward_Mocking_Components_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your components shortage, she decided to bestow some components out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May these components keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Components_Text>
+  
+  <!-- Mocking Letter - Special Item -->
+  <QING_Letter_QingMingReward_Mocking_Special_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your ample supplies, she decided to bestow a special item out of pity.
+
+Reward value: {1}
+
+This is mercy for you. May this item keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Special_Text>
+  
+  <!-- Food Reward -->
+  <QING_Letter_QingMingReward_Food_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your food shortage, she decided to grant some food.
+
+Reward value: {1}
+
+Fresh food has been airdropped near your colony. Hope it helps you through difficult times.</QING_Letter_QingMingReward_Food_Text>
+  
+  <!-- Medicine Reward -->
+  <QING_Letter_QingMingReward_Medicine_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your medicine shortage, she decided to grant some medicine.
+
+Reward value: {1}
+
+Precious medicine has been airdropped near your colony. May they heal the sick and wounded.</QING_Letter_QingMingReward_Medicine_Text>
+  
+  <!-- Steel Reward -->
+  <QING_Letter_QingMingReward_Steel_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your steel shortage, she decided to grant some steel.
+
+Reward value: {1}
+
+Sturdy steel has been airdropped near your colony. They will be good building materials.</QING_Letter_QingMingReward_Steel_Text>
+  
+  <!-- Wood Reward -->
+  <QING_Letter_QingMingReward_Wood_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your wood shortage, she decided to grant some wood.
+
+Reward value: {1}
+
+Quality wood has been airdropped near your colony. They have many uses.</QING_Letter_QingMingReward_Wood_Text>
+  
+  <!-- Components Reward -->
+  <QING_Letter_QingMingReward_Components_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your components shortage, she decided to grant some components.
+
+Reward value: {1}
+
+Precision components has been airdropped near your colony. They are the foundation of technology.</QING_Letter_QingMingReward_Components_Text>
+  
+  <!-- Special Item Reward -->
+  <QING_Letter_QingMingReward_Special_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your ample supplies, she decided to grant a special item.
+A mysterious item has been airdropped near your colony. Use it well.</QING_Letter_QingMingReward_Special_Text>
+
+  <!-- ========== Reward Choice Window ========== -->
+  <QING_Reward_Choice_Title>Qingming's Reward</QING_Reward_Choice_Title>
+  <QING_Reward_Countdown>{0} days until next reward</QING_Reward_Countdown>
+  
+  <QING_Reward_StableGift_Label>Stable Gift</QING_Reward_StableGift_Label>
+  <QING_Reward_StableGift_Description>Receive a batch of supplies, including basic resources, rare resources, furniture, food, or medical supplies. Each B-tier negative trait increases reward value by 200.</QING_Reward_StableGift_Description>
+  
+  <QING_Reward_HigherMercy_Label>Higher Mercy</QING_Reward_HigherMercy_Label>
+  <QING_Reward_HigherMercy_Description>Receive medical assistance, including low-level bandaging, addiction removal, disease cure, or mental break relief. Each option grants a random colonist a B-tier trait as exchange.</QING_Reward_HigherMercy_Description>
+  
+  <QING_Reward_RiskyGamble_Label>Risky Gamble</QING_Reward_RiskyGamble_Label>
+  <QING_Reward_RiskyGamble_Description>Take a high-risk gamble, possibly obtaining items, traits, or triggering penalties. After receiving penalties three times in a row, the fourth time guarantees a UR-tier trait.</QING_Reward_RiskyGamble_Description>
+  
+  <QING_Reward_Choose>Choose</QING_Reward_Choose>
+  <QING_Reward_Postpone>Postpone</QING_Reward_Postpone>
+  <QING_Reward_Decline>Decline</QING_Reward_Decline>
+  <QING_Reward_Postponed>Reward postponed</QING_Reward_Postponed>
+  <QING_Reward_Declined>Reward declined</QING_Reward_Declined>
+  <QING_Reward_NotImplemented>This reward option is not yet implemented</QING_Reward_NotImplemented>
+  
+  <QING_Reward_StableGift_Success>Stable Gift delivered, worth approximately {0} silver</QING_Reward_StableGift_Success>
+  
+  <QING_Letter_StableGift_Label>Stable Gift</QING_Letter_StableGift_Label>
+  <QING_Letter_StableGift_Text>Qingming has sent you a batch of supplies, worth approximately {0} silver.
+
+"Stable life... how boring," Qingming whispers, "but may these supplies let you continue performing for me."</QING_Letter_StableGift_Text>
+
+  <!-- ========== Difficulty Upgrade Letters ========== -->
+  <QING_Letter_QingMingDifficultyRaid_Label>Raven Guide's Trial</QING_Letter_QingMingDifficultyRaid_Label>
+  
+  <!-- Difficulty 1 -->
+  <QING_Letter_QingMingDifficultyRaid_1_Text>Qingming noticed the growth of traits in your colony and decided to begin her first trial.
+
+Current difficulty level: 1/8
+Raid intensity increase: 20%
+
+Prepare for the initial challenge!</QING_Letter_QingMingDifficultyRaid_1_Text>
+  
+  <!-- Difficulty 2 -->
+  <QING_Letter_QingMingDifficultyRaid_2_Text>Qingming noticed the continued growth of traits in your colony. The trial is about to escalate.
+
+Current difficulty level: 2/8
+Raid intensity increase: 40%
+
+Enemies are getting stronger. Be careful!</QING_Letter_QingMingDifficultyRaid_2_Text>
+  
+  <!-- Difficulty 3 -->
+  <QING_Letter_QingMingDifficultyRaid_3_Text>Qingming is interested in your performance and decided to increase the trial intensity.
+
+Current difficulty level: 3/8
+Raid intensity increase: 60%
+
+Both enemy quantity and quality are increasing. Stay alert!</QING_Letter_QingMingDifficultyRaid_3_Text>
+  
+  <!-- Difficulty 4 -->
+  <QING_Letter_QingMingDifficultyRaid_4_Text>Qingming saw your resilience. The trial difficulty continues to rise.
+
+Current difficulty level: 4/8
+Raid intensity increase: 80%
+
+This will be a severe test. Be fully prepared!</QING_Letter_QingMingDifficultyRaid_4_Text>
+  
+  <!-- Difficulty 5 -->
+  <QING_Letter_QingMingDifficultyRaid_5_Text>Qingming's trial is becoming more brutal. Can you still hold on?
+
+Current difficulty level: 5/8
+Raid intensity increase: 100%
+
+Enemy intensity doubled! This is a real challenge!</QING_Letter_QingMingDifficultyRaid_5_Text>
+  
+  <!-- Difficulty 6 -->
+  <QING_Letter_QingMingDifficultyRaid_6_Text>Qingming is enjoying your struggle. The trial continues to escalate.
+
+Current difficulty level: 6/8
+Raid intensity increase: 120%
+
+Enemies will come like waves. Defend your colony!</QING_Letter_QingMingDifficultyRaid_6_Text>
+  
+  <!-- Difficulty 7 -->
+  <QING_Letter_QingMingDifficultyRaid_7_Text>Qingming's trial is about to reach its peak. How much longer can you hold on?
+
+Current difficulty level: 7/8
+Raid intensity increase: 140%
+
+This is almost the limit. Every step must be cautious!</QING_Letter_QingMingDifficultyRaid_7_Text>
+  
+  <!-- Difficulty 8 (Maximum) -->
+  <QING_Letter_QingMingDifficultyRaid_8_Text>Qingming's trial has reached its peak! She is very satisfied with your performance.
+
+Current difficulty level: 8/8
+Raid intensity increase: 160%
+
+This is final trial! Show your strength!</QING_Letter_QingMingDifficultyRaid_8_Text>
+
+  <!-- ========== Special Caravan Letters ========== -->
+  <QING_Letter_SpecialCaravan_Label>Raven Guide's Special Caravan</QING_Letter_SpecialCaravan_Label>
+  <QING_Letter_SpecialCaravan_Text>Qingming has sent you a special caravan — {0}
+
+This caravan carries abundant supplies and precious trait items (extractor or remover). Make good use of this opportunity.
+
+"This is a small favor from me," Qingming whispers, "make good use of these tools to make your traits more... interesting."</QING_Letter_SpecialCaravan_Text>
+
+  <!-- ========== Window Title ========== -->
+  <QING_SufferingWindow_Title>Suffering Panel</QING_SufferingWindow_Title>
+
+  <!-- ========== Main Tabs ========== -->
+  <QING_SufferingWindow_MainTab_Details>Suffering Details</QING_SufferingWindow_MainTab_Details>
+  <QING_SufferingWindow_MainTab_Exchange>Resource Exchange</QING_SufferingWindow_MainTab_Exchange>
+  <QING_SufferingWindow_MainTab_Challenges>Suffering Challenges</QING_SufferingWindow_MainTab_Challenges>
+  <QING_SufferingWindow_MainTab_Events>Suffering Events</QING_SufferingWindow_MainTab_Events>
+  <QING_SufferingWindow_MainTab_Rituals>Anomaly Rituals</QING_SufferingWindow_MainTab_Rituals>
+
+  <!-- ========== Details Subtabs ========== -->
+  <QING_Suffering_Tab_Overview>Overview</QING_Suffering_Tab_Overview>
+  <QING_Suffering_Tab_DailyOutput>Daily Output</QING_Suffering_Tab_DailyOutput>
+  <QING_Suffering_Tab_RecentIncome>Recent Income</QING_Suffering_Tab_RecentIncome>
+
+  <!-- ========== Suffering Details Window ========== -->
+  <QING_Suffering_ComponentNotFound>Suffering component not found</QING_Suffering_ComponentNotFound>
+
+  <!-- Overview Section -->
+  <QING_Suffering_Overview_Title>Overview</QING_Suffering_Overview_Title>
+  <QING_Suffering_TotalPoints>Total Suffering Value</QING_Suffering_TotalPoints>
+  <QING_Suffering_DailyOutput>Daily Output</QING_Suffering_DailyOutput>
+  <QING_Suffering_DifficultyLevel>Difficulty Level</QING_Suffering_DifficultyLevel>
+  <QING_Suffering_BTraitCount>B-Tier Traits Count</QING_Suffering_BTraitCount>
+  <QING_Suffering_ThreatFactor>Threat Factor</QING_Suffering_ThreatFactor>
+  <QING_Suffering_TraitCountStats_Title>Tier Statistics</QING_Suffering_TraitCountStats_Title>
+
+  <!-- Daily Output Section -->
+  <QING_Suffering_DailyOutput_Title>Daily Output Breakdown</QING_Suffering_DailyOutput_Title>
+  <QING_Suffering_BTraitDaily>B-Tier Traits</QING_Suffering_BTraitDaily>
+  <QING_Suffering_NTraitDaily>N-Tier Traits</QING_Suffering_NTraitDaily>
+  <QING_Suffering_RTraitDaily>R-Tier Traits</QING_Suffering_RTraitDaily>
+  <QING_Suffering_SRTraitDaily>SR-Tier Traits</QING_Suffering_SRTraitDaily>
+  <QING_Suffering_SSRTraitDaily>SSR-Tier Traits</QING_Suffering_SSRTraitDaily>
+  <QING_Suffering_URTraitDaily>UR-Tier Traits</QING_Suffering_URTraitDaily>
+
+  <!-- Recent Records Section -->
+  <QING_Suffering_RecentRecords_Title>Recent Change Records</QING_Suffering_RecentRecords_Title>
+  <QING_Suffering_NoRecords>No records</QING_Suffering_NoRecords>
+
+  <!-- ========== SufferingWindow Details Actual Keys ========== -->
+  <!-- Overview Tab -->
+  <QING_SufferingWindow_Details_Overview_Title>Overview</QING_SufferingWindow_Details_Overview_Title>
+  <QING_SufferingWindow_Details_Overview_TotalSuffering>Total Suffering Value:</QING_SufferingWindow_Details_Overview_TotalSuffering>
+  <QING_SufferingWindow_Details_Overview_DifficultyLevel>Threat Level:</QING_SufferingWindow_Details_Overview_DifficultyLevel>
+  <QING_SufferingWindow_Details_Overview_ThreatFactor>Threat Factor:</QING_SufferingWindow_Details_Overview_ThreatFactor>
+  <QING_SufferingWindow_Details_Overview_BTraitCount>B-Tier Traits Count:</QING_SufferingWindow_Details_Overview_BTraitCount>
+  <QING_SufferingWindow_Details_Overview_DailyChange>Daily Suffering Change:</QING_SufferingWindow_Details_Overview_DailyChange>
+  <QING_SufferingWindow_Details_Overview_Description>Suffering value comes from colony traits and events. B-tier negative traits increase suffering value, while high-rarity positive traits decrease suffering value. Suffering value affects threat level and raid intensity.</QING_SufferingWindow_Details_Overview_Description>
+  
+  <!-- Daily Change Description -->
+  <QING_Suffering_DailyChange_Description>Colony currently has:</QING_Suffering_DailyChange_Description>
+  <QING_Suffering_DailyChange_RarityCount>{0}-tier traits {1}, suffering value {2:+0;-0}</QING_Suffering_DailyChange_RarityCount>
+  <QING_Suffering_DailyChange_Total>Total: {0:+0;-0}</QING_Suffering_DailyChange_Total>
+  
+  <!-- Detailed Rules -->
+  <QING_Suffering_DetailedRules_Title>Detailed Rules</QING_Suffering_DetailedRules_Title>
+  <QING_Suffering_AcquisitionRules_Daily_Title>Daily Trait Output Rules:</QING_Suffering_AcquisitionRules_Daily_Title>
+  <QING_Suffering_DetailedRules_B>• B-tier negative traits: +3 suffering value daily</QING_Suffering_DetailedRules_B>
+  <QING_Suffering_DetailedRules_N>• N-tier normal traits: +1 suffering value daily</QING_Suffering_DetailedRules_N>
+  <QING_Suffering_DetailedRules_R>• R-tier positive traits: -1 suffering value daily</QING_Suffering_DetailedRules_R>
+  <QING_Suffering_DetailedRules_SR>• SR-tier positive traits: -3 suffering value daily</QING_Suffering_DetailedRules_SR>
+  <QING_Suffering_DetailedRules_SSR>• SSR-tier positive traits: -6 suffering value daily</QING_Suffering_DetailedRules_SSR>
+  <QING_Suffering_DetailedRules_UR>• UR-tier positive traits: -10 suffering value daily</QING_Suffering_DetailedRules_UR>
+  <QING_Suffering_AcquisitionRules_Events_Title>Event acquisition rules (added immediately when detected):</QING_Suffering_AcquisitionRules_Events_Title>
+  <QING_Suffering_AcquisitionRules_Injury>• Colonist injured: +1 suffering points</QING_Suffering_AcquisitionRules_Injury>
+  <QING_Suffering_AcquisitionRules_Breakdown>• Colonist breakdown: +10 suffering points</QING_Suffering_AcquisitionRules_Breakdown>
+  <QING_Suffering_AcquisitionRules_Death>• Colonist death: +100 suffering points</QING_Suffering_AcquisitionRules_Death>
+  <QING_Suffering_AcquisitionRules_Kidnapped>• Colonist kidnapped: +30 suffering points</QING_Suffering_AcquisitionRules_Kidnapped>
+  <QING_Suffering_AcquisitionRules_FamilyLoss>• Lost family member: +50 suffering points</QING_Suffering_AcquisitionRules_FamilyLoss>
+  <QING_Suffering_AcquisitionRules_Illness>• Colonist illness: +15 suffering points</QING_Suffering_AcquisitionRules_Illness>
+  
+  <!-- Daily Output Detail Format -->
+  <QING_Suffering_DailyOutput_PawnTrait>{0} has {1}, producing {2:+0;-0} suffering value</QING_Suffering_DailyOutput_PawnTrait>
+
+  <!-- Daily Output Tab -->
+  <QING_SufferingWindow_Details_DailyOutput_Title>Daily Output Breakdown</QING_SufferingWindow_Details_DailyOutput_Title>
+  <QING_SufferingWindow_Details_DailyOutput_Empty>No daily output data</QING_SufferingWindow_Details_DailyOutput_Empty>
+
+  <!-- Recent Income Tab -->
+  <QING_SufferingWindow_Details_RecentIncome_Title>Recent Income</QING_SufferingWindow_Details_RecentIncome_Title>
+  <QING_SufferingWindow_Details_RecentIncome_Placeholder>No recent income records</QING_SufferingWindow_Details_RecentIncome_Placeholder>
+
+  <!-- Colonist Ranking Tab -->
+  <QING_SufferingWindow_Details_ColonistRanking_Title>Colonist Contribution Ranking</QING_SufferingWindow_Details_ColonistRanking_Title>
+  <QING_SufferingWindow_Details_ColonistRanking_Empty>No colonist contribution data</QING_SufferingWindow_Details_ColonistRanking_Empty>
+
+  <!-- ========== New Translation Keys ========== -->
+  <!-- Overview Page -->
+  <QING_Suffering_Overview_Changes>Change Reasons</QING_Suffering_Overview_Changes>
+
+  <!-- Daily Output Page -->
+  <QING_Suffering_DailyOutput_Desc>Daily suffering points calculated based on traits only, updated daily</QING_Suffering_DailyOutput_Desc>
+
+  <!-- Recent Income Page -->
+  <QING_Suffering_RecentIncome_Title>Recent Income Sources</QING_Suffering_RecentIncome_Title>
+
+  <!-- Colonist Contributors -->
+  <QING_Suffering_NoDetails>No details available</QING_Suffering_NoDetails>
+
+  <!-- Record Types -->
+  <QING_Suffering_Type_DailyTrait>Daily Trait</QING_Suffering_Type_DailyTrait>
+  <QING_Suffering_Type_Injury>Injury</QING_Suffering_Type_Injury>
+  <QING_Suffering_Type_Breakdown>Breakdown</QING_Suffering_Type_Breakdown>
+  <QING_Suffering_Type_Death>Death</QING_Suffering_Type_Death>
+  <QING_Suffering_Type_Kidnapped>Kidnapped</QING_Suffering_Type_Kidnapped>
+  <QING_Suffering_Type_FamilyLoss>Family Loss</QING_Suffering_Type_FamilyLoss>
+  <QING_Suffering_Type_Illness>Illness</QING_Suffering_Type_Illness>
+  <QING_Suffering_Type_Challenge>Challenge</QING_Suffering_Type_Challenge>
+
+  <!-- Event Reasons -->
+  <QING_Suffering_Reason_Injury>Injured</QING_Suffering_Reason_Injury>
+  <QING_Suffering_Reason_Breakdown>Mental Breakdown</QING_Suffering_Reason_Breakdown>
+  <QING_Suffering_Reason_Death>Died</QING_Suffering_Reason_Death>
+  <QING_Suffering_Reason_Kidnapped>Kidnapped</QING_Suffering_Reason_Kidnapped>
+  <QING_Suffering_Reason_FamilyLoss>Lost Family Member</QING_Suffering_Reason_FamilyLoss>
+  <QING_Suffering_Reason_Illness>Illness</QING_Suffering_Reason_Illness>
+
+  <!-- Trait Level Stats -->
+  <QING_Suffering_TraitLevelStats_Title>Trait Level Stats</QING_Suffering_TraitLevelStats_Title>
+  <QING_Suffering_Rarity_B>B-tier traits</QING_Suffering_Rarity_B>
+  <QING_Suffering_RefreshNow>Refresh Now</QING_Suffering_RefreshNow>
+  <QING_Suffering_Rarity_N>N-tier traits</QING_Suffering_Rarity_N>
+  <QING_Suffering_Rarity_R>R-tier traits</QING_Suffering_Rarity_R>
+  <QING_Suffering_Rarity_SR>SR-tier traits</QING_Suffering_Rarity_SR>
+  <QING_Suffering_Rarity_SSR>SSR-tier traits</QING_Suffering_Rarity_SSR>
+  <QING_Suffering_Rarity_UR>UR-tier traits</QING_Suffering_Rarity_UR>
+  <QING_Suffering_TotalDailyChange>Total: {0:+0;-0} ({1} traits total)</QING_Suffering_TotalDailyChange>
+  <QING_Suffering_NoData>No data available</QING_Suffering_NoData>
+  <QING_Suffering_NoMap>Current map not found</QING_Suffering_NoMap>
+  <QING_Suffering_Error>Error occurred</QING_Suffering_Error>
+  <QING_Suffering_HasTraits>Has traits: </QING_Suffering_HasTraits>
+  <QING_Suffering_TimeFormat>Day {0} Hour {1}</QING_Suffering_TimeFormat>
+  
+  <!-- ========== Events Subtabs ========== -->
+  <QING_SufferingWindow_Events_SubTab_Buff>Buff Events</QING_SufferingWindow_Events_SubTab_Buff>
+  <QING_SufferingWindow_Events_SubTab_Special>Special Events</QING_SufferingWindow_Events_SubTab_Special>
+  <QING_SufferingWindow_Events_SubTab_Story>Story Events</QING_SufferingWindow_Events_SubTab_Story>
+  
+  <!-- ========== Rituals Subtabs ========== -->
+  <QING_SufferingWindow_Rituals_SubTab_Weather>Weather Rituals</QING_SufferingWindow_Rituals_SubTab_Weather>
+  <QING_SufferingWindow_Rituals_SubTab_Trait>Trait Rituals</QING_SufferingWindow_Rituals_SubTab_Trait>
+  <QING_SufferingWindow_Rituals_SubTab_Other>Other Rituals</QING_SufferingWindow_Rituals_SubTab_Other>
+
+  <!-- ========== Suffering Points Gain Component Translation Keys ========== -->
+  <QING_GiveSufferingPoints_Title>Suffering Points Gain</QING_GiveSufferingPoints_Title>
+  <QING_GiveSufferingPoints_Config>Gain {1} suffering points every {0}, remaining: {2}</QING_GiveSufferingPoints_Config>
+  <QING_GiveSufferingPoints_Message>{PAWN}'s {0} triggered suffering points gain, gained {1} suffering points</QING_GiveSufferingPoints_Message>
+
+</LanguageData>

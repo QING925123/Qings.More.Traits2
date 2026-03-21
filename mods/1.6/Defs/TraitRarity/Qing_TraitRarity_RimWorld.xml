@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <Defs>
 	<!-- 颜色标签体系：
 
@@ -49,14 +49,18 @@ UR:异常#FF3030红
 			<!-- 崩溃艺术家 -->
 			<li>Transhumanist</li>
 			<!-- 超人主义 -->
-			<li>Industriousness</li>
+			<li>Industriousness:2</li>
 			<!-- 工作狂 -->
-			<li>Neurotic</li>
+			<li>Neurotic:2</li>
 			<!-- 严重神经质 -->
-			<li>PsychicSensitivity</li>
+			<li>PsychicSensitivity:2</li>
+			<!-- 心灵过敏 -->
+			<li>PsychicSensitivity:-2</li>
 			<!-- 心灵失聪 -->
 			<li>ShootingAccuracy</li>
 			<!-- 乱开枪 -->
+			<li>Nerves:2</li>
+			<!-- 意志如钢 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!-- 稀有特性 -->
@@ -86,23 +90,23 @@ UR:异常#FF3030红
 			<!-- 聪明过人 -->
 			<li>Undergrounder</li>
 			<!-- 穴居者 -->
-			<li>Beauty</li>
+			<li>Beauty:2</li>
 			<!-- 沉鱼落雁 -->
-			<li>DrugDesire</li>
+			<li>DrugDesire:1</li>
 			<!-- 成瘾品爱好 -->
 			<li>Immunity</li>
 			<!-- 超免疫者 -->
-			<li>Industriousness</li>
+			<li>Industriousness:1</li>
 			<!-- 工作勤奋 -->
-			<li>NaturalMood</li>
+			<li>NaturalMood:2</li>
 			<!-- 乐天派 -->
-			<li>Nerves</li>
-			<!-- 意志如钢 -->
-			<li>Neurotic</li>
+			<li>Nerves:1</li>
+			<!-- 意志坚定 -->
+			<li>Neurotic:1</li>
 			<!-- 神经质 -->
-			<li>PsychicSensitivity</li>
-			<!-- 心灵过敏 -->
-			<li>SpeedOffset</li>
+			<li>PsychicSensitivity:1</li>
+			<!-- 心灵敏感 -->
+			<li>SpeedOffset:2</li>
 			<!-- 疾步如飞 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -127,19 +131,17 @@ UR:异常#FF3030红
 			<!-- 同性恋 -->
 			<li>Kind</li>
 			<!-- 善良 -->
-			<li>Beauty</li>
+			<li>Beauty:1</li>
 			<!-- 俊俏 -->
-			<li>DrugDesire</li>
+			<li>DrugDesire:-1</li>
 			<!-- 成瘾品厌恶 -->
-			<li>NaturalMood</li>
+			<li>NaturalMood:1</li>
 			<!-- 乐观 -->
-			<li>Nerves</li>
+			<li>Nerves:-1</li>
 			<!-- 意志坚定 -->
-			<li>PsychicSensitivity</li>
-			<!-- 心灵敏感 -->
-			<li>PsychicSensitivity</li>
+			<li>PsychicSensitivity:-1</li>
 			<!-- 心灵迟钝 -->
-			<li>SpeedOffset</li>
+			<li>SpeedOffset:1</li>
 			<!-- 疾行者 -->
 			<li>BodyPurist</li>
 			<!-- 纯粹主义 -->
@@ -175,28 +177,28 @@ UR:异常#FF3030红
 			<!-- 脑子慢 -->
 			<li>Wimp</li>
 			<!-- 懦弱 -->
-			<li>Beauty</li>
+			<li>Beauty:-1</li>
 			<!-- 丑陋 -->
-			<li>Beauty</li>
+			<li>Beauty:-2</li>
 			<!-- 丑绝人寰 -->
-			<li>DrugDesire</li>
+			<li>DrugDesire:2</li>
 			<!-- 成瘾品痴迷 -->
-			<li>Immunity</li>
+			<li>Immunity:-1</li>
 			<!-- 体弱多病 -->
-			<li>Industriousness</li>
+			<li>Industriousness:-1</li>
 			<!-- 工作怠惰 -->
-			<li>NaturalMood</li>
-			<!-- 悲观 -->
-			<li>NaturalMood</li>
-			<!-- 抑郁症 -->
-			<li>Nerves</li>
-			<!-- 意志紧张 -->
-			<li>Nerves</li>
-			<!-- 意志动荡 -->
-			<li>SpeedOffset</li>
-			<!-- 慢性子 -->
-			<li>Industriousness</li>
+			<li>Industriousness:-2</li>
 			<!-- 工作懒惰 -->
+			<li>NaturalMood:-1</li>
+			<!-- 悲观 -->
+			<li>NaturalMood:-2</li>
+			<!-- 抑郁症 -->
+			<li>Nerves:-1</li>
+			<!-- 意志紧张 -->
+			<li>Nerves:-2</li>
+			<!-- 意志动荡 -->
+			<li>SpeedOffset:-1</li>
+			<!-- 慢性子 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 </Defs>

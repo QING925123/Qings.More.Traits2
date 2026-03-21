@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--=========================================================== 叙事者奖励特性 ===========================================================-->
+	
+	<!-- UR -->
+	<!-- SSR -->
+	<!-- SR -->
+		<TraitDef>
+		<defName>QING_WMZQ</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>无眠之契</label>
+				<description>
+				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
+				“黑夜是你的。白天的你，是谁的？”\n\n&lt;color=#00FF00&gt;黑夜中无消耗&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SleeplessPact</hediffDef>
+						<!-- 健康状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JMZK</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>缄默之口</label>
+				<description>
+				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
+				“这里有声音...那里也有...嗯，嗯？！”\n\n&lt;color=#00FF00&gt;【健康状态】每天+20苦难点&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SilentMouth</hediffDef>
+						<!-- 健康状态定义 -->
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<!-- R -->
+	<TraitDef>
+		<defName>QING_LXZX</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>流血之心</label>
+				<description>
+				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
+				“他的心跳声里，有伤口的回音。”\n\n&lt;color=#00FF00&gt;不可抑制的流血伤口&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<QING_BodyPartMaxHealthFactor>0.5</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
+					<InjuryHealingFactor>0.5</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+				</statOffsets>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_BleedingHeart</hediffDef>
+						<targetBodyPart>Heart</targetBodyPart>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>R</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<!-- N -->
+		<TraitDef>
+		<defName>QING_WLZX</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>无泪之眼</label>
+				<description>
+				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
+				“他看见了所有人的痛苦。包括自己的。”\n\n&lt;color=#00FF00&gt;所有心情效果减半&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>N</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<!-- B -->
+	
+	
+</Defs>

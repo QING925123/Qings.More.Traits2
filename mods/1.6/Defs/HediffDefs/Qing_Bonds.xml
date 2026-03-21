@@ -6,7 +6,7 @@
 
 -->
 <Defs>
-		<!-- 帝国通缉犯共鸣 -->
+	<!-- 通用羁绊组件示例 - 帝国流亡者羁绊 -->
 	<HediffDef>
 		<defName>QING_EmpireFugitiveResonance</defName>
 		<label>帝国流亡者羁绊</label>
@@ -18,8 +18,39 @@
 		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_EmpireFugitiveResonance">
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
 				<checkIntervalTicks>5000</checkIntervalTicks>
+				<highlightColor>0,255,0</highlightColor>
+				<bondTraits>
+					<li>QING_DGTJF_JS</li>
+			        <li>QING_DGTJF_QS</li>
+			        <li>QING_DGTJF_JY</li>
+		        	<li>QING_DGTJF_NC</li>
+		        	<li>QING_DGTJF_NM</li>
+				</bondTraits>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<messageKey>共鸣未激活</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>共鸣未激活 (等级一)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.6</severity>
+						<messageKey>"亡命三角"已激活！三种不同的帝国通缉犯力量在殖民地中产生共鸣！</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"亡命三角"已激活 (等级二)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>5</minTraitCount>
+						<severity>1.0</severity>
+						<messageKey>"法外五芒星"已激活！五种不同的帝国通缉犯力量在殖民地中产生强烈共鸣！</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"法外五芒星"已激活 (等级三)</descriptionKey>
+					</li>
+				</stages>
 			</li>
 		</comps>
 		<stages>
@@ -90,7 +121,11 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+
+
 	<!-- 机械师网络羁绊 -->
+
 	<HediffDef>
 		<defName>QING_MechanistNetworkResonance</defName>
 		<label>机械师网络羁绊</label>
@@ -102,8 +137,39 @@
 		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_MechanistNetworkResonance">
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
 				<checkIntervalTicks>5000</checkIntervalTicks>
+				<highlightColor>0,255,0</highlightColor>
+				<bondTraits>    
+					<li>QING_CDYS</li>
+			        <li>QING_FKHX</li>
+			        <li>QING_CZHX</li>
+		        	<li>QING_YSXY</li>
+		        	<li>QING_WWTX</li>
+				</bondTraits>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<messageKey>机械师网络连接已断开</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>网络未连接（等级一）</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.6</severity>
+						<messageKey>三级网络已激活！三种不同的机械师网络在殖民地中产生共鸣！</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>三级网络已激活（等级二）</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>5</minTraitCount>
+						<severity>1.0</severity>
+						<messageKey>五级网络已激活！五种不同的机械师网络在殖民地中产生强烈共鸣！</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>五级网络已激活（等级三）</descriptionKey>
+					</li>
+				</stages>
 			</li>
 		</comps>
 		<stages>
@@ -245,8 +311,39 @@
 		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_CraftsmanAlliance">
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
 				<checkIntervalTicks>5000</checkIntervalTicks>
+				<highlightColor>0,255,0</highlightColor>
+				<bondTraits>
+				    <li>QING_CSCJ</li>
+					<li>QING_CYFS</li>
+					<li>QING_YJZS</li>
+			        <li>QING_DQRZ</li>
+		        	<li>QING_JYFS</li>
+				</bondTraits>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<messageKey>"匠师同盟"已解散。匠师们各自分散，曾经的协作精神暂时熄灭了。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"未激活 (等级一)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.6</severity>
+						<messageKey>"匠师同盟"已激活！三位匠师的技艺相互辉映，为殖民地带来了创造力的火花。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"已激活 (等级二)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>5</minTraitCount>
+						<severity>1.0</severity>
+						<messageKey>"匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"已激活 (等级三)</descriptionKey>
+					</li>
+				</stages>
 			</li>
 		</comps>
 		<stages>
@@ -300,7 +397,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 
 
 

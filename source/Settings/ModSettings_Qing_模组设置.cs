@@ -35,6 +35,10 @@ namespace QING_Traits
         public Dictionary<string, float> TraitMarketValues = [];
         public bool PriceSettingEnabled = false; // 是否开启价格设置列
 
+        // 特性稀有度设置
+        public bool RaritySettingEnabled = true; // 是否开启稀有度设置列（默认开启）
+        public Dictionary<string, TraitRaritySystem.RarityType> CustomTraitRarities = []; // 存储用户设置的特性稀有度
+
         // 颜色预设系统 (新增)
         public List<ColorPreset> ColorPresets = [];
 
@@ -56,6 +60,13 @@ namespace QING_Traits
         public bool ShowDisabledWorkTags = true;               // 是否显示禁用工作 (默认开启)
         public bool ShowImmuneHediffs = true;                  // 是否显示免疫健康状态 (默认开启)
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
+        public bool ShowQingMingBottomTab = true;              // 是否显示青茗叙事者底部标签页 (默认开启)
+
+        // ========== 事件控制设置 ==========
+        public Dictionary<string, bool> EventEnabledStatus = [];  // 事件启用状态字典
+
+        // ========== 稀有度系统设置 ==========
+        public List<RarityCustomSettings> RarityCustomSettingsList = [];
 
         private static bool initialized = false;
 
@@ -68,6 +79,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref maxTraitSlots, "maxTraitSlots", 3);
             Scribe_Values.Look(ref ColorSettingEnabled, "ColorSettingEnabled", false);
             Scribe_Values.Look(ref PriceSettingEnabled, "PriceSettingEnabled", false);
+            Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", false);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
 
@@ -83,6 +95,10 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowDisabledWorkTags, "ShowDisabledWorkTags", true);
             Scribe_Values.Look(ref ShowImmuneHediffs, "ShowImmuneHediffs", true);
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
+            Scribe_Values.Look(ref ShowQingMingBottomTab, "ShowQingMingBottomTab", true);
+
+            // 事件控制设置序列化
+            Scribe_Collections.Look(ref EventEnabledStatus, "EventEnabledStatus", LookMode.Value, LookMode.Value);
 
             // 处理价格字典序列化
             Scribe_Collections.Look(ref TraitMarketValues, "TraitMarketValues", LookMode.Value, LookMode.Value);
@@ -118,8 +134,46 @@ namespace QING_Traits
             Scribe_Collections.Look(ref ColorPresets, "ColorPresets", LookMode.Deep);
             ColorPresets ??= [];
 
+            // 处理稀有度系统设置序列化
+            Scribe_Collections.Look(ref RarityCustomSettingsList, "RarityCustomSettingsList", LookMode.Deep);
+            RarityCustomSettingsList ??= [];
+
+            // 处理自定义特性稀有度序列化
+            Scribe_Collections.Look(ref CustomTraitRarities, "CustomTraitRarities", LookMode.Value, LookMode.Value);
+            CustomTraitRarities ??= [];
+
             TraitCommonalities ??= [];
             TraitMarketValues ??= [];
+            EventEnabledStatus ??= [];
+        }
+
+        /// <summary>
+        /// 检查事件是否启用
+        /// </summary>
+        public bool IsEventEnabled(string eventDefName)
+        {
+            if (EventEnabledStatus.TryGetValue(eventDefName, out bool enabled))
+            {
+                return enabled;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 设置事件启用状态
+        /// </summary>
+        public void SetEventEnabled(string eventDefName, bool enabled)
+        {
+            EventEnabledStatus[eventDefName] = enabled;
+        }
+
+        /// <summary>
+        /// 获取所有本Mod的事件定义
+        /// </summary>
+        public static List<IncidentDef> GetAllModEvents()
+        {
+            return [..DefDatabase<IncidentDef>.AllDefsListForReading
+                .Where(def => def.defName.StartsWith("QING_"))];
         }
 
         /// <summary>
@@ -147,6 +201,25 @@ namespace QING_Traits
             {
                 Scribe_Values.Look(ref key, "key");
                 Scribe_Values.Look(ref color, "color");
+            }
+        }
+
+        /// <summary>
+        /// 稀有度系统自定义设置类
+        /// </summary>
+        public class RarityCustomSettings : IExposable
+        {
+            public TraitRaritySystem.RarityType rarityType;
+            public Color? customColor;
+            public float? customCommonality;
+            public float? customMarketValueOffset;
+
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref rarityType, "rarityType");
+                Scribe_Values.Look(ref customColor, "customColor");
+                Scribe_Values.Look(ref customCommonality, "customCommonality");
+                Scribe_Values.Look(ref customMarketValueOffset, "customMarketValueOffset");
             }
         }
 
@@ -395,13 +468,15 @@ namespace QING_Traits
         private bool isDraggingPasteColor = false;
         private bool isDraggingPasteCommonality = false;
         private bool isDraggingPastePrice = false;
+        private bool isDraggingPasteRarity = false;
         private bool isDraggingResetRow = false;
 
-        private enum SettingsTab { General, Traits, AuthorNote, Other }
+        private enum SettingsTab { General, Traits, Events, AuthorNote, Other }
         private SettingsTab currentTab = SettingsTab.General;
 
         private Vector2 scrollPositionAuthor;
         private Vector2 scrollPositionOther;
+        private Vector2 scrollPositionEvents;
 
         public Qing_Mod(ModContentPack content) : base(content)
         {
@@ -445,6 +520,7 @@ namespace QING_Traits
             [
                 new TabRecord("QING_Settings_Tab_General".Translate(), () => currentTab = SettingsTab.General, currentTab == SettingsTab.General),
                 new TabRecord("QING_Settings_Tab_Traits".Translate(), () => currentTab = SettingsTab.Traits, currentTab == SettingsTab.Traits),
+                new TabRecord("QING_Settings_Tab_Events".Translate(), () => currentTab = SettingsTab.Events, currentTab == SettingsTab.Events),
                 new TabRecord("QING_Settings_Tab_Other".Translate(), () => currentTab = SettingsTab.Other, currentTab == SettingsTab.Other),
                 new TabRecord("QING_Settings_Tab_AuthorNote".Translate(), () => currentTab = SettingsTab.AuthorNote, currentTab == SettingsTab.AuthorNote)
             ];
@@ -457,8 +533,70 @@ namespace QING_Traits
 
             if (currentTab == SettingsTab.General) DoGeneralSettings(contentRect.ContractedBy(20f));
             else if (currentTab == SettingsTab.Traits) DoTraitSettings(contentRect.ContractedBy(10f));
+            else if (currentTab == SettingsTab.Events) DoEventsSettings(contentRect.ContractedBy(15f));
             else if (currentTab == SettingsTab.Other) DoOtherSettings(contentRect.ContractedBy(15f));
             else DoAuthorNoteSettings(contentRect.ContractedBy(15f));
+        }
+
+        /// <summary>
+        /// 绘制事件控制设置页面
+        /// </summary>
+        private void DoEventsSettings(Rect inRect)
+        {
+            var allModEvents = Qing_ModSettings.GetAllModEvents();
+            if (allModEvents == null || allModEvents.Count == 0)
+            {
+                Widgets.Label(inRect, "QING_Settings_Events_NoEvents".Translate());
+                return;
+            }
+
+            Rect viewRect = new(0f, 0f, inRect.width - 20f, allModEvents.Count * 50f);
+            Widgets.BeginScrollView(inRect, ref scrollPositionEvents, viewRect);
+
+            float y = 0f;
+            foreach (var incidentDef in allModEvents)
+            {
+                Rect rowRect = new(0f, y, viewRect.width, 45f);
+                DrawEventRow(rowRect, incidentDef);
+                y += 50f;
+            }
+
+            Widgets.EndScrollView();
+        }
+
+        /// <summary>
+        /// 绘制单个事件行
+        /// </summary>
+        private void DrawEventRow(Rect rowRect, IncidentDef incidentDef)
+        {
+            // 背景
+            if (Mouse.IsOver(rowRect))
+            {
+                Widgets.DrawHighlight(rowRect);
+            }
+
+            // 事件启用开关
+            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            bool isEnabled = Settings.IsEventEnabled(incidentDef.defName);
+            bool newEnabled = isEnabled;
+            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            if (newEnabled != isEnabled)
+            {
+                Settings.SetEventEnabled(incidentDef.defName, newEnabled);
+            }
+
+            // 事件名称
+            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            Widgets.Label(labelRect, incidentDef.LabelCap);
+
+            // 事件描述
+            if (!string.IsNullOrEmpty(incidentDef.description))
+            {
+                Rect descRect = new(rowRect.x + 40f, rowRect.y + 28f, rowRect.width - 45f, 15f);
+                GUI.color = Color.grey;
+                Widgets.Label(descRect, incidentDef.description);
+                GUI.color = Color.white;
+            }
         }
     }
 }

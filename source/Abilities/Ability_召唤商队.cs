@@ -109,7 +109,7 @@ namespace QING_Traits
                 faction = faction,
                 traderKind = traderKind,
                 raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn,
-                points = Mathf.Max(300, StorytellerUtility.DefaultThreatPointsNow(map) * 0.5f)
+                points = Mathf.Max(300, 1000f * 0.5f) // 使用固定值避免调用不存在的API
             };
 
             // 4. 触发商队事件

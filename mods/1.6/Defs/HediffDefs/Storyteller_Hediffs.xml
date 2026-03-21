@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<Defs>
+	
+	<HediffDef>
+		<defName>QING_Hediff_SleeplessPact</defName>
+		<label>无眠之契</label>
+		<description>我们的世界没有日夜，这是乌鸦之神的恩赐</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.8, 0.7, 1.0)</defaultLabelColor>
+		<!-- 淡紫 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Food</li>
+					<li>Rest</li>
+					<li>Comfort</li>
+				</disablesNeeds>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_BleedingHeart</defName>
+		<label>流血心脏</label>
+		<description>需要向乌鸦之神献祭以维持自身的力量</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+				<hediffGiveConfigs>
+					<li>
+						<hediffDef>Stab</hediffDef>
+						<intervalTicks>60000</intervalTicks>
+						<severity>0.5</severity>
+						<targetBodyPart>Heart</targetBodyPart>
+						<showMessage>true</showMessage>
+					</li>
+
+				</hediffGiveConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_Hediff_SilentMouth</defName>
+		<label>缄默之口</label>
+		<description>沉默是金，但代价是苦难。每天都会为殖民地带来苦难点。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.8, 0.9)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveSufferingPoints">
+				<intervalTicks>60000</intervalTicks>
+				<sufferingPoints>20</sufferingPoints>
+				<showMessage>true</showMessage>
+				<messageType>PositiveEvent</messageType>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Talking</capacity>
+						<offset>-1</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</Defs>

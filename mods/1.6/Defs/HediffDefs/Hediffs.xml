@@ -1162,6 +1162,24 @@
 		</stages>
 	</HediffDef>
 	
+		<HediffDef>
+		<defName>QING_Hediff_Environmentaladaptation</defName>
+		<label>环境适应</label>
+		<description>舒适的环境让人感觉不到倦怠</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.7, 0.5)</defaultLabelColor>
+		<!-- 鼠尾草绿 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Rest</li>
+				</disablesNeeds>
+			</li>
+		</stages>
+	</HediffDef>
+	
 	
 </Defs>
 

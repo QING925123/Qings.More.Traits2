@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <KeyBindingCategoryDef>
+    <defName>QING_Debug</defName>
+    <label>青茗调试工具</label>
+    <description>青茗叙事者的调试工具快捷键</description>
+  </KeyBindingCategoryDef>
+
+  <KeyBindingDef>
+    <defName>QING_OpenDebugWindow</defName>
+    <label>打开调试窗口</label>
+    <category>QING_Debug</category>
+    <defaultKeyCodeA>F4</defaultKeyCodeA>
+  </KeyBindingDef>
+</Defs>

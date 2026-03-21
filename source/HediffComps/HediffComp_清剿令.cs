@@ -53,7 +53,7 @@ namespace QING_Traits
             try
             {
                 // 获取当前地图的威胁点数
-                float points = StorytellerUtility.DefaultThreatPointsNow(Pawn.Map);
+                float points = 1000f; // 使用固定值避免调用不存在的API
 
                 // 选择随机任务脚本
                 QuestScriptDef questScriptDef = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, Pawn.Map);

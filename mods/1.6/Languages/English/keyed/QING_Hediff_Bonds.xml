@@ -76,5 +76,18 @@
 	<QING.CraftsmanAlliance.MessageDisband>"Craftsman Alliance" disbanded. The craftsmen have gone their separate ways, and the collaborative spirit has temporarily faded.</QING.CraftsmanAlliance.MessageDisband>
 	
 	<!-- 匠师同盟品质提升 / Craftsman Alliance Quality Enhancement -->
-	<QING.CraftsmanAlliance.LegendaryCrafted>Due to technical exchange within the Craftsman Alliance, {0} has crafted a legendary item: {1}!</QING.CraftsmanAlliance.LegendaryCrafted>
+	<QING.CraftsmanAlliance.LegendaryCrafted>Due to technical exchange within Craftsman Alliance, {0} has crafted a legendary item: {1}!</QING.CraftsmanAlliance.LegendaryCrafted>
+	
+	<!-- 通用羁绊组件 / Generic Bond Component -->
+	<QING.TraitBond.CurrentProgress>Current collection progress: {0}/{1}</QING.TraitBond.CurrentProgress>
+	<QING.TraitBond.NeededForNextStage>{0} more traits needed for next stage</QING.TraitBond.NeededForNextStage>
+	<QING.TraitBond.TraitList>Trait list:</QING.TraitBond.TraitList>
+	
+	<!-- 元素共鸣 / Elemental Resonance -->
+	<QING.ElementalResonance.Stage1>Elemental Whispers activated! Elemental power begins to flow through the colony.</QING.ElementalResonance.Stage1>
+	<QING.ElementalResonance.Stage1Desc>Elemental Whispers (Tier 1)\nElemental power begins to awaken, bringing minor bonuses to the colony.</QING.ElementalResonance.Stage1Desc>
+	<QING.ElementalResonance.Stage2>Elemental Resonance activated! Multiple elemental powers resonate within the colony!</QING.ElementalResonance.Stage2>
+	<QING.ElementalResonance.Stage2Desc>Elemental Resonance (Tier 2)\nMultiple elemental powers intertwine, bringing significant bonuses to the colony.</QING.ElementalResonance.Stage2Desc>
+	<QING.ElementalResonance.Stage3>Elemental Harmony activated! All elemental powers achieve perfect balance within the colony!</QING.ElementalResonance.Stage3>
+	<QING.ElementalResonance.Stage3Desc>Elemental Harmony (Tier 3)\nAll elemental powers achieve perfect balance, bringing powerful bonuses to the colony.</QING.ElementalResonance.Stage3Desc>
 </LanguageData>

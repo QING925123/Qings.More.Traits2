@@ -26,9 +26,16 @@ namespace QING_Traits.TraitRaritySystem
     public static class TraitColorLoader
     {
         /// <summary>
-        /// 特性名称到稀有度的映射缓存（来自TraitRarityListDef）
+        /// 表示"所有degree"的特殊值
         /// </summary>
-        private static Dictionary<string, (RarityType rarity, bool applyCommonality, bool applyMarketValue)> listRarityCache;
+        private const int ALL_DEGREES = int.MaxValue;
+
+        /// <summary>
+        /// 特性名称到稀有度的映射缓存（来自TraitRarityListDef）
+        /// 结构：Dictionary<traitDefName, Dictionary<degree, (RarityType rarity, bool applyCommonality, bool applyMarketValue)>>
+        /// 如果degree为ALL_DEGREES，表示该稀有度应用于所有degree
+        /// </summary>
+        private static Dictionary<string, Dictionary<int, (RarityType rarity, bool applyCommonality, bool applyMarketValue)>> listRarityCache;
 
         /// <summary>
         /// TraitDef.commonality 字段的反射访问器（私有字段）
@@ -70,6 +77,9 @@ namespace QING_Traits.TraitRaritySystem
                 // 尝试获取特性的稀有度扩展
                 TraitRarityExtension extension = traitDef.GetModExtension<TraitRarityExtension>();
 
+                // 标记：是否已经通过degree级别处理过此特性
+                bool handledByDegree = false;
+
                 // 确定使用的稀有度设置
                 RarityType rarityToUse = RarityType.N;
                 bool shouldApplyCommonality = true;
@@ -85,12 +95,97 @@ namespace QING_Traits.TraitRaritySystem
                     foundRarity = true;
                 }
                 // 优先级2：TraitRarityListDef 列表定义
-                else if (listRarityCache.TryGetValue(traitDef.defName, out var listRarity))
+                else if (listRarityCache.TryGetValue(traitDef.defName, out var degreeRarityMap))
                 {
-                    rarityToUse = listRarity.rarity;
-                    shouldApplyCommonality = listRarity.applyCommonality;
-                    shouldApplyMarketValue = listRarity.applyMarketValue;
-                    foundRarity = true;
+                    // 检查是否有特定degree的稀有度设置
+                    bool foundDegreeRarity = false;
+                    
+                    // 遍历所有degree，为每个degree应用对应的稀有度
+                    foreach (TraitDegreeData degreeData in traitDef.degreeDatas)
+                    {
+                        RarityType degreeRarityToUse = RarityType.N;
+                        bool degreeShouldApplyCommonality = true;
+                        bool degreeShouldApplyMarketValue = true;
+                        bool foundDegreeSetting = false;
+
+                        // 优先使用特定degree的稀有度
+                        if (degreeRarityMap.TryGetValue(degreeData.degree, out var degreeRarity))
+                        {
+                            degreeRarityToUse = degreeRarity.rarity;
+                            degreeShouldApplyCommonality = degreeRarity.applyCommonality;
+                            degreeShouldApplyMarketValue = degreeRarity.applyMarketValue;
+                            foundDegreeSetting = true;
+                        }
+                        // 如果没有特定degree的稀有度，使用默认稀有度（degree为ALL_DEGREES）
+                        else if (degreeRarityMap.TryGetValue(ALL_DEGREES, out var defaultRarity))
+                        {
+                            degreeRarityToUse = defaultRarity.rarity;
+                            degreeShouldApplyCommonality = defaultRarity.applyCommonality;
+                            degreeShouldApplyMarketValue = defaultRarity.applyMarketValue;
+                            foundDegreeSetting = true;
+                        }
+
+                        if (foundDegreeSetting)
+                        {
+                            foundDegreeRarity = true;
+                            
+                            // 获取稀有度定义
+                            TraitRarityDef rarityDef = TraitRarityDefCache.GetRarityDef(degreeRarityToUse);
+                            if (rarityDef == null)
+                            {
+                                Log.Warning($"[QING_Traits] 特性 {traitDef.defName} degree {degreeData.degree} 的稀有度 {degreeRarityToUse} 没有找到对应的TraitRarityDef定义");
+                                continue;
+                            }
+
+                            // 统计各稀有度数量（只统计一次，使用第一个degree的稀有度）
+                            if (degreeData == traitDef.degreeDatas[0])
+                            {
+                                rarityCounts[degreeRarityToUse]++;
+                            }
+
+                            // 获取颜色
+                            Color color = rarityDef.GetColor();
+                            string colorHex = ColorUtility.ToHtmlStringRGB(color);
+
+                            // 为degree标签添加颜色
+                            if (!degreeData.label.NullOrEmpty())
+                            {
+                                // 检查是否已经有颜色标签（避免重复添加）
+                                if (!degreeData.label.StartsWith("<color=", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    // 移除可能存在的旧颜色标签
+                                    string cleanLabel = StripColorTags(degreeData.label);
+
+                                    // 添加新的颜色标签
+                                    degreeData.label = $"<color=#{colorHex}>{cleanLabel}</color>";
+                                }
+                            }
+
+                            // 如果启用了应用commonality，修改原始值记录
+                            if (degreeShouldApplyCommonality)
+                            {
+                                if (Qing_ModSettings.originalCommonalities.ContainsKey(degreeData))
+                                {
+                                    Qing_ModSettings.originalCommonalities[degreeData] = rarityDef.commonality;
+                                }
+                            }
+
+                            // 如果启用了应用marketValueFactorOffset，修改原始值记录
+                            if (degreeShouldApplyMarketValue)
+                            {
+                                if (Qing_ModSettings.originalMarketValues.ContainsKey(degreeData))
+                                {
+                                    Qing_ModSettings.originalMarketValues[degreeData] = rarityDef.marketValueFactorOffset;
+                                }
+                            }
+                        }
+                    }
+
+                    if (foundDegreeRarity)
+                    {
+                        foundRarity = true;
+                        handledByDegree = true;
+                    }
                 }
                 // 优先级3：全局默认设置
                 else if (defaultDef != null)
@@ -108,9 +203,15 @@ namespace QING_Traits.TraitRaritySystem
                     continue;
                 }
 
+                // 如果已经通过degree级别处理过此特性，跳过全局处理
+                if (handledByDegree)
+                {
+                    continue;
+                }
+
                 // 获取稀有度定义
-                TraitRarityDef rarityDef = TraitRarityDefCache.GetRarityDef(rarityToUse);
-                if (rarityDef == null)
+                TraitRarityDef globalRarityDef = TraitRarityDefCache.GetRarityDef(rarityToUse);
+                if (globalRarityDef == null)
                 {
                     Log.Warning($"[QING_Traits] 特性 {traitDef.defName} 的稀有度 {rarityToUse} 没有找到对应的TraitRarityDef定义");
                     continue;
@@ -120,8 +221,8 @@ namespace QING_Traits.TraitRaritySystem
                 rarityCounts[rarityToUse]++;
 
                 // 获取颜色
-                Color color = rarityDef.GetColor();
-                string colorHex = ColorUtility.ToHtmlStringRGB(color);
+                Color globalColor = globalRarityDef.GetColor();
+                string globalColorHex = ColorUtility.ToHtmlStringRGB(globalColor);
 
                 // 为每个等级的标签添加颜色
                 foreach (TraitDegreeData degreeData in traitDef.degreeDatas)
@@ -135,7 +236,7 @@ namespace QING_Traits.TraitRaritySystem
                             string cleanLabel = StripColorTags(degreeData.label);
 
                             // 添加新的颜色标签
-                            degreeData.label = $"<color=#{colorHex}>{cleanLabel}</color>";
+                            degreeData.label = $"<color=#{globalColorHex}>{cleanLabel}</color>";
                         }
                     }
                 }
@@ -152,13 +253,13 @@ namespace QING_Traits.TraitRaritySystem
                         // 因为 ApplySettings() 会从 originalCommonalities[data] 获取值
                         if (Qing_ModSettings.originalDefCommonalities.ContainsKey(traitDef))
                         {
-                            Qing_ModSettings.originalDefCommonalities[traitDef] = rarityDef.commonality;
+                            Qing_ModSettings.originalDefCommonalities[traitDef] = globalRarityDef.commonality;
                         }
                         foreach (TraitDegreeData degreeData in traitDef.degreeDatas)
                         {
                             if (Qing_ModSettings.originalCommonalities.ContainsKey(degreeData))
                             {
-                                Qing_ModSettings.originalCommonalities[degreeData] = rarityDef.commonality;
+                                Qing_ModSettings.originalCommonalities[degreeData] = globalRarityDef.commonality;
                             }
                         }
                     }
@@ -169,7 +270,7 @@ namespace QING_Traits.TraitRaritySystem
                         {
                             if (Qing_ModSettings.originalCommonalities.ContainsKey(degreeData))
                             {
-                                Qing_ModSettings.originalCommonalities[degreeData] = rarityDef.commonality;
+                                Qing_ModSettings.originalCommonalities[degreeData] = globalRarityDef.commonality;
                             }
                         }
                     }
@@ -182,7 +283,7 @@ namespace QING_Traits.TraitRaritySystem
                     {
                         if (Qing_ModSettings.originalMarketValues.ContainsKey(degreeData))
                         {
-                            Qing_ModSettings.originalMarketValues[degreeData] = rarityDef.marketValueFactorOffset;
+                            Qing_ModSettings.originalMarketValues[degreeData] = globalRarityDef.marketValueFactorOffset;
                         }
                     }
                 }
@@ -202,20 +303,44 @@ namespace QING_Traits.TraitRaritySystem
 
         /// <summary>
         /// 构建列表稀有度缓存
+        /// 支持解析"TraitDefName"和"TraitDefName:degree"两种格式
         /// </summary>
         private static void BuildListRarityCache()
         {
-            listRarityCache = new Dictionary<string, (RarityType rarity, bool applyCommonality, bool applyMarketValue)>();
+            listRarityCache = new Dictionary<string, Dictionary<int, (RarityType rarity, bool applyCommonality, bool applyMarketValue)>>();
 
             foreach (TraitRarityListDef listDef in DefDatabase<TraitRarityListDef>.AllDefs)
             {
-                foreach (string traitDefName in listDef.traitDefNames)
+                if (listDef?.traitDefNames == null) continue;
+
+                foreach (string traitEntry in listDef.traitDefNames)
                 {
-                    // 如果特性已经在缓存中，跳过（保留第一个定义）
+                    // 跳过空条目
+                    if (string.IsNullOrEmpty(traitEntry)) continue;
+
+                    // 解析特性条目，支持"TraitDefName"或"TraitDefName:degree"格式
+                    string[] parts = traitEntry.Split(':');
+                    if (parts.Length == 0 || string.IsNullOrEmpty(parts[0])) continue;
+
+                    string traitDefName = parts[0].Trim();
+                    int degree = ALL_DEGREES;
+
+                    // 如果有冒号，解析degree值
+                    if (parts.Length > 1 && int.TryParse(parts[1].Trim(), out int parsedDegree))
+                    {
+                        degree = parsedDegree;
+                    }
+
+                    // 如果特性不在缓存中，创建新的字典
                     if (!listRarityCache.ContainsKey(traitDefName))
                     {
-                        listRarityCache[traitDefName] = (listDef.rarity, listDef.applyCommonality, listDef.applyMarketValue);
+                        listRarityCache[traitDefName] = new Dictionary<int, (RarityType, bool, bool)>();
                     }
+
+                    // 如果degree为ALL_DEGREES，设置默认稀有度（应用于所有degree）
+                    // 如果degree不为ALL_DEGREES，设置特定degree的稀有度
+                    // 注意：特定degree的稀有度会覆盖默认稀有度
+                    listRarityCache[traitDefName][degree] = (listDef.rarity, listDef.applyCommonality, listDef.applyMarketValue);
                 }
             }
         }
@@ -263,6 +388,60 @@ namespace QING_Traits.TraitRaritySystem
 
             // 重新应用颜色
             ApplyRaritySettings();
+        }
+
+        /// <summary>
+        /// 获取指定特性的稀有度类型
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <param name="degree">特性等级</param>
+        /// <returns>稀有度类型，如果未找到则返回RarityType.N</returns>
+        public static RarityType GetTraitRarityType(RimWorld.TraitDef traitDef, int degree)
+        {
+            // 优先级0：用户通过等级设置修改的自定义稀有度（最高优先级）
+            string key = $"{traitDef.defName}_{degree}";
+            if (Qing_Mod.Settings.CustomTraitRarities.TryGetValue(key, out var customRarity))
+            {
+                return customRarity;
+            }
+
+            // 确保缓存已初始化
+            if (listRarityCache == null)
+            {
+                BuildListRarityCache();
+            }
+
+            // 优先级1：特性自己的 TraitRarityExtension
+            TraitRarityExtension extension = traitDef.GetModExtension<TraitRarityExtension>();
+            if (extension != null)
+            {
+                return extension.rarity;
+            }
+
+            // 优先级2：TraitRarityListDef 列表定义
+            if (listRarityCache.TryGetValue(traitDef.defName, out var degreeRarityMap))
+            {
+                // 检查是否有特定degree的稀有度设置
+                if (degreeRarityMap.TryGetValue(degree, out var degreeRarity))
+                {
+                    return degreeRarity.rarity;
+                }
+                // 如果没有特定degree的稀有度，使用默认稀有度（degree为ALL_DEGREES）
+                else if (degreeRarityMap.TryGetValue(ALL_DEGREES, out var defaultRarity))
+                {
+                    return defaultRarity.rarity;
+                }
+            }
+
+            // 优先级3：全局默认设置
+            TraitRarityDefaultDef defaultDef = TraitRarityDefaultDef.GetDefault();
+            if (defaultDef != null)
+            {
+                return defaultDef.rarity;
+            }
+
+            // 默认返回普通
+            return RarityType.N;
         }
     }
 }

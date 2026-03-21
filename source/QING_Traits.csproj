@@ -66,6 +66,26 @@
       <HintPath>..\参考文档\gamedll\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\参考文档\gamedll\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.AudioModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>..\参考文档\gamedll\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <!-- Shared 共享组件（新旧框架共用） -->
@@ -93,6 +113,8 @@
     <Compile Include="UI\Dialog_TraitSelect_特性选择对话框.cs" />
     <Compile Include="UI\Dialog_ColorPresetList_颜色预设对话框.cs" />
     <Compile Include="UI\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
+    <Compile Include="UI\Dialog_RarityColorPicker_稀有度颜色选择对话框.cs" />
+    <Compile Include="UI\Dialog_RaritySelector_稀有度选择对话框.cs" />
     <Compile Include="UI\Gizmo_ShieldBar_护盾HUD.cs" />
     <Compile Include="UI\Patch_ShieldRenderer_护盾渲染.cs" />
     
@@ -129,9 +151,6 @@
     <!-- HediffComps健康状态组件类 -->
     <Compile Include="HediffComps\HediffComp_交叉火力网.cs" />
     <Compile Include="HediffComps\HediffComp_奴隶主.cs" />
-    <Compile Include="HediffComps\HediffComp_匠师同盟.cs" />
-    <Compile Include="HediffComps\HediffComp_帝国通缉犯共鸣.cs" />
-    <Compile Include="HediffComps\HediffComp_机械师网络.cs" />
     <Compile Include="HediffComps\HediffComp_酸蚀.cs" />
     <Compile Include="HediffComps\HediffComp_护盾系统.cs" />
     <Compile Include="HediffComps\HediffComp_极限超频.cs" />
@@ -147,7 +166,9 @@
     <Compile Include="HediffComps\HediffComp_自动修复.cs" />
     <Compile Include="HediffComps\HediffComp_殉爆.cs" />
     <Compile Include="HediffComps\HediffComp_QING_GiveHediff_赋予健康状态.cs" />
+    <Compile Include="HediffComps\HediffComp_QING_GiveSufferingPoints_获取苦难点.cs" />
     <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
+    <Compile Include="HediffComps\HediffComp_QING_TraitBond.cs" />
     
     <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
@@ -163,9 +184,7 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_殉爆.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_交叉火力网.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_匠师同盟.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_帝国通缉犯共鸣.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_机械师网络.cs" />
+
     <Compile Include="HediffCompProperties\HediffCompProperties_护盾系统.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_极限超频.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_通用生产组件.cs" />
@@ -176,6 +195,8 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_清剿令.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveHediff_赋予健康状态.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveSufferingPoints_获取苦难点.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_QING_TraitBond.cs" />
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
@@ -246,12 +267,14 @@
     <Compile Include="Patches\Patch_技能遗忘速度.cs" />
     <Compile Include="Patches\Patch_技能描述补丁.cs" />
     <Compile Include="Patches\Patch_TraitHediffImmunity特性健康状态免疫补丁.cs" />
+    <Compile Include="Patches\Patch_无泪之眼.cs" />
     
     <!-- Items物品类 -->
     <Compile Include="Items\Item_特性复制剂.cs" />
     <Compile Include="Items\Item_特性提取剂.cs" />
     <Compile Include="Items\Item_特性移除剂.cs" />
     <Compile Include="Items\Item_超凡特性提取剂.cs" />
+    <Compile Include="Items\Item_骨头钥匙.cs" />
     
     <!-- MentalStates精神状态类 -->
     <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
@@ -269,6 +292,32 @@
     <Compile Include="ShieldSystem\ShieldResourceType.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategies.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategyFactory.cs" />
+    
+    <!-- Storytellers 叙事者系统 -->
+    <Compile Include="Storytellers\Storytellers_GameComponent_游戏组件.cs" />
+    <Compile Include="Storytellers\StorytellerUtility_工具类.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_奖励事件.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_难度升级袭击.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_特殊商队.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_CrowGaze.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_HarvestBetrayal.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_AnimalMadness.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_BuildingSigh.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_MemoryLoss.cs" />
+    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_TimeWound.cs" />
+    <Compile Include="Storytellers\Storytellers_Patch_补丁.cs" />
+    <Compile Include="Storytellers\DebugTools_调试工具.cs" />
+    <Compile Include="Storytellers\DebugKeyHandler_快捷键处理.cs" />
+    <Compile Include="Storytellers\SufferingWindow.cs" />
+    <Compile Include="Storytellers\SufferingWindow主窗口类.cs" />
+    <Compile Include="Storytellers\SufferingWindow详情页.cs" />
+    <Compile Include="Storytellers\SufferingWindow兑换页.cs" />
+    <Compile Include="Storytellers\SufferingWindow挑战页.cs" />
+    <Compile Include="Storytellers\SufferingWindow事件页.cs" />
+    <Compile Include="Storytellers\SufferingWindow仪式页.cs" />
+    <Compile Include="Storytellers\SufferingWindow辅助方法.cs" />
+    <Compile Include="Storytellers\QING_MainButtonWorker_QingMing.cs" />
+    <Compile Include="Storytellers\Window_QingMingRewardChoice.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

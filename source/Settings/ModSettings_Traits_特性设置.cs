@@ -19,7 +19,7 @@ namespace QING_Traits
         /// </summary>
         private struct TraitRowData
         {
-            public TraitDef Def;
+            public RimWorld.TraitDef Def;
             public TraitDegreeData Data;
             public string Label;
             public string PlainLabel;
@@ -48,7 +48,7 @@ namespace QING_Traits
                 allRows = [];
                 HashSet<string> sources = [];
 
-                foreach (TraitDef def in DefDatabase<TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
+                foreach (RimWorld.TraitDef def in DefDatabase<RimWorld.TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
                 {
                     string sourceName = def.modContentPack?.Name ?? "Unknown";
                     sources.Add(sourceName);
@@ -81,12 +81,13 @@ namespace QING_Traits
             // 处理鼠标释放，结束拖动
             if (Event.current.type == EventType.MouseUp)
             {
-                if (isDragging || isDraggingPasteColor || isDraggingPasteCommonality || isDraggingPastePrice || isDraggingResetRow)
+                if (isDragging || isDraggingPasteColor || isDraggingPasteCommonality || isDraggingPastePrice || isDraggingPasteRarity || isDraggingResetRow)
                 {
                     isDragging = false;
                     isDraggingPasteColor = false;
                     isDraggingPasteCommonality = false;
                     isDraggingPastePrice = false;
+                    isDraggingPasteRarity = false;
                     isDraggingResetRow = false;
                     Settings.ApplySettings();
                     Settings.Write(); // 确保写入磁盘
@@ -136,6 +137,7 @@ namespace QING_Traits
                 Settings.TraitCommonalities.Clear();
                 Settings.CustomTraitColors.Clear();
                 Settings.TraitMarketValues.Clear();
+                Settings.CustomTraitRarities.Clear();
                 Settings.ApplySettings();
                 Settings.ApplyPriceSettings();
                 Settings.Write();
@@ -151,10 +153,11 @@ namespace QING_Traits
             if (Widgets.ButtonText(colorToggleRect, colorLabel))
             {
                 Settings.ColorSettingEnabled = !Settings.ColorSettingEnabled;
-                // 如果开启颜色，则关闭价格
-                if (Settings.ColorSettingEnabled && Settings.PriceSettingEnabled)
+                // 如果开启颜色，则关闭价格和稀有度
+                if (Settings.ColorSettingEnabled)
                 {
                     Settings.PriceSettingEnabled = false;
+                    Settings.RaritySettingEnabled = false;
                 }
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
@@ -165,10 +168,26 @@ namespace QING_Traits
             if (Widgets.ButtonText(priceToggleRect, priceLabel))
             {
                 Settings.PriceSettingEnabled = !Settings.PriceSettingEnabled;
-                // 如果开启价格，则关闭颜色
-                if (Settings.PriceSettingEnabled && Settings.ColorSettingEnabled)
+                // 如果开启价格，则关闭颜色和稀有度
+                if (Settings.PriceSettingEnabled)
                 {
                     Settings.ColorSettingEnabled = false;
+                    Settings.RaritySettingEnabled = false;
+                }
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            // 特性稀有度设置开关
+            Rect rarityToggleRect = new(priceToggleRect.x - priceToggleRect.width - 10f, checkRowRect.y, priceToggleRect.width, 24f);
+            string rarityLabel = Settings.RaritySettingEnabled ? "QING_Settings_RarityMode_On_Short".Translate() : "QING_Settings_RarityMode_Off_Short".Translate();
+            if (Widgets.ButtonText(rarityToggleRect, rarityLabel))
+            {
+                Settings.RaritySettingEnabled = !Settings.RaritySettingEnabled;
+                // 如果开启稀有度，则关闭颜色和价格
+                if (Settings.RaritySettingEnabled)
+                {
+                    Settings.ColorSettingEnabled = false;
+                    Settings.PriceSettingEnabled = false;
                 }
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
@@ -220,6 +239,10 @@ namespace QING_Traits
             float colPriceWidth = 5f; // 价格设置列宽度
             float colCheckboxWidth = 30f; // 启用/禁用复选框宽度
             float colNameBaseWidth = 150f; // 特性名称基础宽度
+            
+            // 稀有度设置模式的列宽
+            float colCurrentRarityWidth = 0f; // 当前稀有度列宽度
+            float colSetWidth = 0f; // 设置按钮列宽度
 
             // 根据当前模式调整列宽
             if (Settings.ColorSettingEnabled)
@@ -230,6 +253,20 @@ namespace QING_Traits
             else if (Settings.PriceSettingEnabled)
             {
                 colPriceWidth = 110f; // 价格设置列宽度
+            }
+            else if (Settings.RaritySettingEnabled)
+            {
+                // 等级设置模式：隐藏颜色和价格列，使用等级设置列
+                colColorWidth = 0f;
+                colPriceWidth = 0f;
+                colNumWidth = 0f;
+                colInputWidth = 0f;
+                colValueWidth = 0f;
+                colResetWidth = 0f; // 隐藏原有的重置按钮列
+                
+                // 设置稀有度设置模式的列宽
+                colCurrentRarityWidth = 120f;
+                colSetWidth = 60f;
             }
             else
             {
@@ -307,7 +344,7 @@ namespace QING_Traits
             cursorX += colSourceWidth;
 
             // 根据当前模式显示不同的标题
-            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled)
+            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled && !Settings.RaritySettingEnabled)
             {
                 // 默认概率模式：显示概率相关标题
                 // 标题: 几率
@@ -344,17 +381,29 @@ namespace QING_Traits
                 Text.Anchor = TextAnchor.UpperLeft;
                 cursorX += colPriceWidth;
             }
+            else if (Settings.RaritySettingEnabled)
+            {
+                // 等级设置模式：显示当前等级、设置标题
+                colCurrentRarityWidth = 120f;
+                colSetWidth = 60f;
+                colResetWidth = 40f;
 
-            // 标题: 复制粘贴
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(new Rect(cursorX, titleRect.y, copyPasteWidth, titleRect.height), "QING_Settings_Header_CopyPaste".Translate());
-            Text.Anchor = TextAnchor.UpperLeft;
-            cursorX += copyPasteWidth;
+                // 标题: 当前等级
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colCurrentRarityWidth, titleRect.height), "当前等级");
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colCurrentRarityWidth;
 
-            // 标题: 重置
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(new Rect(cursorX, titleRect.y, colResetWidth, titleRect.height), "QING_Settings_Header_Reset".Translate());
-            Text.Anchor = TextAnchor.UpperLeft;
+                // 标题: 设置
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colSetWidth, titleRect.height), "设置");
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colSetWidth;
+            }
+            else
+            {
+                // 非等级设置模式：不显示复制粘贴和重置的列名
+            }
 
             // 列表内容
             Rect scrollOutRect = new(listRect.x, listRect.y + titleRowHeight, listRect.width, listRect.height - titleRowHeight);
@@ -492,10 +541,28 @@ namespace QING_Traits
             string traitLabel = row.Label;
             string key = $"{row.Def.defName}_{row.Data.degree}";
 
-            // 修正逻辑：只有当确实有自定义颜色时，才去标签并染色
+            // 优先级1：使用自定义颜色
+            // 优先级2：使用稀有度设置的颜色（从稀有度系统获取）
+            // 优先级3：使用原始标签（已有颜色）
             if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
             {
                 traitLabel = traitLabel.StripTags().Colorize(customColor);
+            }
+            else
+            {
+                // 尝试从稀有度系统获取颜色
+                var rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
+                var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+                
+                // 检查稀有度是否有自定义颜色
+                var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
+                Color rarityColor = rarityCustomSettings?.customColor ?? rarityDef?.GetColor() ?? Color.white;
+
+                // 如果稀有度有颜色设置，应用颜色
+                if (rarityDef != null)
+                {
+                    traitLabel = traitLabel.StripTags().Colorize(rarityColor);
+                }
             }
 
             Widgets.Label(nameRect, traitLabel);
@@ -517,7 +584,7 @@ namespace QING_Traits
             cursorX += wSource;
 
             // 根据当前模式显示不同的内容
-            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled)
+            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled && !Settings.RaritySettingEnabled)
             {
                 // 默认概率模式：显示概率调节相关内容
                 // 3. 当前几率数值 (显示为百分比)
@@ -553,32 +620,15 @@ namespace QING_Traits
                 Rect valueRect = new(cursorX + 5f, rect.y + 6f, wValue - 10f, rect.height - 12f);
                 DrawValueButton(valueRect, currentVal, originalVal, row);
                 cursorX += wValue;
-            }
-            else if (Settings.ColorSettingEnabled)
-            {
-                // 颜色设置模式：只显示颜色设置
-                Rect colorRect = new(cursorX, rect.y + 2f, wColor, rect.height - 4f);
-                DrawColorButtons(colorRect, row);
-                cursorX += wColor;
-            }
-            else if (Settings.PriceSettingEnabled)
-            {
-                // 价格设置模式：只显示价格设置
-                Rect priceRect = new(cursorX, rect.y + 2f, wPrice, rect.height - 4f);
-                DrawPriceSetting(priceRect, row);
-                cursorX += wPrice;
-            }
 
-            // 6. 复制粘贴按钮（所有模式都显示在最后）
-            float iconW = 18f;
-            float gap = 2f;
-            float copyPasteWidth = iconW * 2 + gap * 2;
+                // 6. 复制粘贴按钮
+                float iconW = 22f;
+                float gap = 2f;
+                float copyPasteWidth = iconW * 2 + gap * 2;
 
-            Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
-            Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
+                Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
+                Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
 
-            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled)
-            {
                 // 概率模式复制粘贴
                 TooltipHandler.TipRegion(copyRect, "QING_Settings_Btn_CopyCommonality_Tooltip".Translate());
                 if (Widgets.ButtonImage(copyRect, TexButton.Copy))
@@ -589,7 +639,7 @@ namespace QING_Traits
 
                 TooltipHandler.TipRegion(pasteRect, "QING_Settings_Btn_PasteCommonality_Tooltip".Translate());
 
-                // 拖动逻辑
+                // 拖动逻辑（按住滑动改变）
                 if (Mouse.IsOver(pasteRect))
                 {
                     if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
@@ -608,22 +658,70 @@ namespace QING_Traits
                 {
                     PasteCommonality(row, key, true);
                 }
+
+                cursorX += copyPasteWidth;
+
+                // 7. 重置按钮
+                Rect resetRect = new(cursorX + (wReset - 24f) / 2, rect.y + 5f, 24f, 24f);
+
+                bool commonalityChanged = Math.Abs(currentVal - originalVal) > 0.001f;
+
+                // 默认概率模式：只有概率改变时才显示重置
+                bool shouldShowReset = commonalityChanged;
+                string resetTooltip = "QING_Settings_ResetRowTooltip".Translate((originalVal * 100f).ToString("F0") + "%");
+
+                // 显示重置按钮
+                if (shouldShowReset)
+                {
+                    TooltipHandler.TipRegion(resetRect, resetTooltip);
+
+                    // 拖动逻辑
+                    if (Mouse.IsOver(resetRect))
+                    {
+                        if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                        {
+                            isDraggingResetRow = true;
+                            ResetRow(row, key, originalVal);
+                            Event.current.Use();
+                        }
+                        else if (isDraggingResetRow && Event.current.type == EventType.Repaint)
+                        {
+                            ResetRow(row, key, originalVal);
+                        }
+                    }
+
+                    if (Widgets.ButtonText(resetRect, "↺"))
+                    {
+                        ResetRow(row, key, originalVal);
+                    }
+                }
             }
             else if (Settings.ColorSettingEnabled)
             {
+                // 颜色设置模式：只显示颜色设置
+                Rect colorRect = new(cursorX, rect.y + 2f, wColor, rect.height - 4f);
+                DrawColorButtons(colorRect, row);
+                cursorX += wColor;
+
+                // 复制粘贴按钮
+                float iconW = 22f;
+                float gap = 2f;
+                float copyPasteWidth = iconW * 2 + gap * 2;
+
+                Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
+                Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
+
                 // 颜色模式复制粘贴
                 TooltipHandler.TipRegion(copyRect, "QING_Settings_Btn_CopyColor_Tooltip".Translate());
                 if (Widgets.ButtonImage(copyRect, TexButton.Copy))
                 {
                     string hex = "FFFFFF";
-                    // 优先从自定义设置取
                     if (Settings.CustomTraitColors.TryGetValue(key, out Color c))
                     {
                         hex = ColorUtility.ToHtmlStringRGB(c);
                     }
                     else
                     {
-                        // 其次尝试从原始 Label 中解析
                         var match = System.Text.RegularExpressions.Regex.Match(row.Label, @"<color=#([A-Fa-f0-9]{6})>");
                         if (match.Success) hex = match.Groups[1].Value;
                     }
@@ -634,18 +732,18 @@ namespace QING_Traits
 
                 TooltipHandler.TipRegion(pasteRect, "QING_Settings_Btn_PasteColor_Tooltip".Translate());
 
-                // 拖动逻辑
+                // 拖动逻辑（按住滑动改变）
                 if (Mouse.IsOver(pasteRect))
                 {
                     if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
                     {
                         isDraggingPasteColor = true;
-                        PasteColor(key, true); // 显式点击时允许报错
+                        PasteColor(key, true);
                         Event.current.Use();
                     }
                     else if (isDraggingPasteColor && Event.current.type == EventType.Repaint)
                     {
-                        PasteColor(key, false); // 拖拽时不报错
+                        PasteColor(key, false);
                     }
                 }
 
@@ -653,9 +751,59 @@ namespace QING_Traits
                 {
                     PasteColor(key, true);
                 }
+
+                cursorX += copyPasteWidth;
+
+                // 重置按钮
+                Rect resetRect = new(cursorX + (wReset - 24f) / 2, rect.y + 5f, 24f, 24f);
+
+                bool colorChanged = Settings.CustomTraitColors.ContainsKey(key);
+
+                // 颜色设置模式：只有颜色改变时才显示重置
+                bool shouldShowReset = colorChanged;
+                string resetTooltip = "QING_Settings_ResetColorTooltip".Translate();
+
+                // 显示重置按钮
+                if (shouldShowReset)
+                {
+                    TooltipHandler.TipRegion(resetRect, resetTooltip);
+
+                    // 拖动逻辑
+                    if (Mouse.IsOver(resetRect))
+                    {
+                        if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                        {
+                            isDraggingResetRow = true;
+                            ResetRow(row, key, originalVal);
+                            Event.current.Use();
+                        }
+                        else if (isDraggingResetRow && Event.current.type == EventType.Repaint)
+                        {
+                            ResetRow(row, key, originalVal);
+                        }
+                    }
+
+                    if (Widgets.ButtonText(resetRect, "↺"))
+                    {
+                        ResetRow(row, key, originalVal);
+                    }
+                }
             }
             else if (Settings.PriceSettingEnabled)
             {
+                // 价格设置模式：只显示价格设置
+                Rect priceRect = new(cursorX, rect.y + 2f, wPrice, rect.height - 4f);
+                DrawPriceSetting(priceRect, row);
+                cursorX += wPrice;
+
+                // 复制粘贴按钮
+                float iconW = 22f;
+                float gap = 2f;
+                float copyPasteWidth = iconW * 2 + gap * 2;
+
+                Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
+                Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
+
                 // 价格模式复制粘贴
                 float priceVal = 0f;
                 if (Settings.TraitMarketValues.TryGetValue(key, out float val))
@@ -681,7 +829,7 @@ namespace QING_Traits
 
                 TooltipHandler.TipRegion(pasteRect, "QING_Settings_Btn_PastePrice_Tooltip".Translate());
 
-                // 拖动逻辑
+                // 拖动逻辑（按住滑动改变）
                 if (Mouse.IsOver(pasteRect))
                 {
                     if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
@@ -700,67 +848,53 @@ namespace QING_Traits
                 {
                     PastePrice(row, key, true);
                 }
-            }
 
-            cursorX += copyPasteWidth;
+                cursorX += copyPasteWidth;
 
-            // 7. 重置按钮
-            Rect resetRect = new(cursorX + (wReset - 24f) / 2, rect.y + 5f, 24f, 24f);
+                // 重置按钮
+                Rect resetRect = new(cursorX + (wReset - 24f) / 2, rect.y + 5f, 24f, 24f);
 
-            bool commonalityChanged = Math.Abs(currentVal - originalVal) > 0.001f;
-            bool colorChanged = Settings.CustomTraitColors.ContainsKey(key);
-            bool priceChanged = Settings.TraitMarketValues.ContainsKey(key);
+                bool priceChanged = Settings.TraitMarketValues.ContainsKey(key);
 
-            // 根据当前模式判断是否显示重置按钮
-            bool shouldShowReset = false;
-            string resetTooltip = "";
-
-            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled)
-            {
-                // 默认概率模式：只有概率改变时才显示重置
-                shouldShowReset = commonalityChanged;
-                resetTooltip = "QING_Settings_ResetRowTooltip".Translate((originalVal * 100f).ToString("F0") + "%");
-            }
-            else if (Settings.ColorSettingEnabled)
-            {
-                // 颜色设置模式：只有颜色改变时才显示重置
-                shouldShowReset = colorChanged;
-                resetTooltip = "QING_Settings_ResetColorTooltip".Translate();
-            }
-            else if (Settings.PriceSettingEnabled)
-            {
                 // 价格设置模式：只有价格改变时才显示重置
-                shouldShowReset = priceChanged;
-                resetTooltip = "QING_Settings_ResetPriceTooltip".Translate();
+                bool shouldShowReset = priceChanged;
+                string resetTooltip = "QING_Settings_ResetPriceTooltip".Translate();
+
+                // 显示重置按钮
+                if (shouldShowReset)
+                {
+                    TooltipHandler.TipRegion(resetRect, resetTooltip);
+
+                    // 拖动逻辑
+                    if (Mouse.IsOver(resetRect))
+                    {
+                        if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                        {
+                            isDraggingResetRow = true;
+                            ResetRow(row, key, originalVal);
+                            Event.current.Use();
+                        }
+                        else if (isDraggingResetRow && Event.current.type == EventType.Repaint)
+                        {
+                            ResetRow(row, key, originalVal);
+                        }
+                    }
+
+                    if (Widgets.ButtonText(resetRect, "↺"))
+                    {
+                        ResetRow(row, key, originalVal);
+                    }
+                }
             }
-
-            // 显示重置按钮
-            if (shouldShowReset)
+            else if (Settings.RaritySettingEnabled)
             {
-                TooltipHandler.TipRegion(resetRect, resetTooltip);
-
-                // 拖动逻辑
-                if (Mouse.IsOver(resetRect))
-                {
-                    if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
-                    {
-                        isDraggingResetRow = true;
-                        ResetRow(row, key, originalVal);
-                        Event.current.Use();
-                    }
-                    else if (isDraggingResetRow && Event.current.type == EventType.Repaint) // 使用 Repaint 状态下的 Over 检测
-                    {
-                        ResetRow(row, key, originalVal);
-                    }
-                }
-
-                if (Widgets.ButtonText(resetRect, "↺"))
-                {
-                    ResetRow(row, key, originalVal);
-                }
+                // 稀有度设置模式：只显示稀有度设置
+                float rarityTotalWidth = 120f + 60f + 40f + 40f + 15f;
+                Rect rarityRect = new(cursorX, rect.y + 2f, rarityTotalWidth, rect.height - 4f);
+                DrawRaritySetting(rarityRect, row);
+                cursorX += rarityTotalWidth;
             }
         }
-
         /// <summary>
         /// <summary>
         /// 绘制值调节按钮（可视化概率条）
@@ -973,6 +1107,250 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 绘制稀有度设置
+        /// </summary>
+        /// <param name="rect">绘制区域</param>
+        /// <param name="row">特性行数据</param>
+        private void DrawRaritySetting(Rect rect, TraitRowData row)
+        {
+            // 列宽定义
+            float colCurrentRarityWidth = 120f;
+            float colSetWidth = 60f;
+            float colCopyWidth = 18f;
+            float colResetWidth = 24f;
+            float gap = 4f;
+
+            float cursorX = rect.x;
+
+            // 获取当前稀有度
+            var currentRarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
+            var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
+
+            // 显示当前稀有度
+            string rarityLabel = rarityDef?.label ?? "未设置";
+
+            // 优先使用CustomTraitColors中的颜色，否则使用稀有度默认颜色
+            string key = $"{row.Def.defName}_{row.Data.degree}";
+            Color rarityColor;
+            if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
+            {
+                rarityColor = customColor;
+            }
+            else
+            {
+                rarityColor = rarityDef?.GetColor() ?? Color.gray;
+            }
+
+            Rect labelRect = new(cursorX, rect.y + 6f, colCurrentRarityWidth, 22f);
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(labelRect, rarityLabel.Colorize(rarityColor));
+            Text.Anchor = TextAnchor.UpperLeft;
+            cursorX += colCurrentRarityWidth + gap;
+
+            // 设置按钮：直接循环切换稀有度
+            Rect setButtonRect = new(cursorX, rect.y + 6f, colSetWidth, 22f);
+            if (Widgets.ButtonText(setButtonRect, "设置"))
+            {
+                // 循环切换到下一个稀有度：B -> N -> R -> SR -> SSR -> UR -> B
+                var nextRarity = currentRarity switch
+                {
+                    TraitRaritySystem.RarityType.B => TraitRaritySystem.RarityType.N,
+                    TraitRaritySystem.RarityType.N => TraitRaritySystem.RarityType.R,
+                    TraitRaritySystem.RarityType.R => TraitRaritySystem.RarityType.SR,
+                    TraitRaritySystem.RarityType.SR => TraitRaritySystem.RarityType.SSR,
+                    TraitRaritySystem.RarityType.SSR => TraitRaritySystem.RarityType.UR,
+                    TraitRaritySystem.RarityType.UR => TraitRaritySystem.RarityType.B,
+                    _ => TraitRaritySystem.RarityType.N
+                };
+                
+                // 应用新的稀有度
+                ApplyRarityToTrait(row.Def, row.Data.degree, nextRarity);
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+            cursorX += colSetWidth + gap;
+
+            // 复制按钮
+            Rect copyButtonRect = new(cursorX, rect.y + 6f, colCopyWidth, colCopyWidth);
+            TooltipHandler.TipRegion(copyButtonRect, "QING_Settings_Btn_CopyCommonality_Tooltip".Translate());
+            if (Widgets.ButtonImage(copyButtonRect, TexButton.Copy))
+            {
+                // 拷贝当前稀有度信息到剪贴板
+                string rarityInfo = rarityDef != null ? rarityDef.label : "未设置";
+                GUIUtility.systemCopyBuffer = rarityInfo;
+                Messages.Message("QING_Settings_Msg_Copied".Translate(), MessageTypeDefOf.PositiveEvent, false);
+            }
+            cursorX += colCopyWidth + gap;
+
+            // 粘贴按钮
+            Rect pasteButtonRect = new(cursorX, rect.y + 6f, colCopyWidth, colCopyWidth);
+            TooltipHandler.TipRegion(pasteButtonRect, "QING_Settings_Btn_PasteCommonality_Tooltip".Translate());
+
+            // 拖动逻辑（按住滑动改变）
+            if (Mouse.IsOver(pasteButtonRect))
+            {
+                if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                {
+                    isDraggingPasteRarity = true;
+                    PasteRarity(row, key, true);
+                    Event.current.Use();
+                }
+                else if (isDraggingPasteRarity && Event.current.type == EventType.Repaint)
+                {
+                    PasteRarity(row, key, false);
+                }
+            }
+
+            if (Widgets.ButtonImage(pasteButtonRect, TexButton.Paste))
+            {
+                PasteRarity(row, key, true);
+            }
+            cursorX += colCopyWidth + gap;
+
+            // 重置按钮
+            Rect resetButtonRect = new(cursorX, rect.y + 5f, colResetWidth, colResetWidth);
+
+            bool rarityChanged = Settings.CustomTraitRarities.ContainsKey(key);
+
+            // 稀有度设置模式：只有稀有度改变时才显示重置
+            bool shouldShowReset = rarityChanged;
+            string resetTooltip = "QING_Settings_ResetRarityTooltip".Translate();
+
+            // 显示重置按钮
+            if (shouldShowReset)
+            {
+                TooltipHandler.TipRegion(resetButtonRect, resetTooltip);
+
+                // 拖动逻辑
+                if (Mouse.IsOver(resetButtonRect))
+                {
+                    if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+                    {
+                        isDraggingResetRow = true;
+                        ResetRarityToDefault(row.Def, row.Data.degree);
+                        Event.current.Use();
+                    }
+                    else if (isDraggingResetRow && Event.current.type == EventType.Repaint)
+                    {
+                        ResetRarityToDefault(row.Def, row.Data.degree);
+                    }
+                }
+
+                if (Widgets.ButtonText(resetButtonRect, "↺"))
+                {
+                    ResetRarityToDefault(row.Def, row.Data.degree);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 重置稀有度为XML默认值
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <param name="degree">特性等级</param>
+        private void ResetRarityToDefault(RimWorld.TraitDef traitDef, int degree)
+        {
+            string key = $"{traitDef.defName}_{degree}";
+            
+            // 移除自定义稀有度设置
+            if (Settings.CustomTraitRarities.ContainsKey(key))
+            {
+                Settings.CustomTraitRarities.Remove(key);
+            }
+            
+            // 获取XML默认稀有度
+            var defaultRarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(traitDef, degree);
+            
+            // 重置概率为原始值
+            if (Qing_ModSettings.originalCommonalities.TryGetValue(traitDef.degreeDatas.First(d => d.degree == degree), out float originalCommonality))
+            {
+                Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), originalCommonality, notify: true);
+            }
+            
+            // 移除自定义价格设置
+            if (Settings.TraitMarketValues.ContainsKey(key))
+            {
+                Settings.TraitMarketValues.Remove(key);
+                Settings.ApplyPriceSettings();
+            }
+            
+            // 移除自定义颜色设置
+            if (Settings.CustomTraitColors.ContainsKey(key))
+            {
+                Settings.CustomTraitColors.Remove(key);
+            }
+            
+            // 更新allRows中的Label，移除颜色
+            if (allRows != null)
+            {
+                int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
+                if (rowIndex >= 0)
+                {
+                    // 由于TraitRowData是结构体，需要创建新的实例并替换
+                    var newRow = allRows[rowIndex];
+                    // 移除颜色标签
+                    newRow.Label = TraitRaritySystem.TraitColorLoader.StripColorTags(newRow.Label);
+                    allRows[rowIndex] = newRow;
+                }
+            }
+            
+            // 保存设置
+            Settings.Write();
+        }
+
+        /// <summary>
+        /// 应用稀有度到特性
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <param name="degree">特性等级</param>
+        /// <param name="rarityType">稀有度类型</param>
+        private void ApplyRarityToTrait(RimWorld.TraitDef traitDef, int degree, TraitRaritySystem.RarityType rarityType)
+        {
+            string key = $"{traitDef.defName}_{degree}";
+
+            // 保存稀有度到自定义字典
+            Settings.CustomTraitRarities[key] = rarityType;
+
+            // 获取稀有度定义
+            var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+            if (rarityDef == null) return;
+
+            // 获取稀有度自定义设置
+            var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
+
+            // 应用概率
+            float commonality = rarityCustomSettings?.customCommonality ?? rarityDef.commonality;
+            Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), commonality, notify: true);
+
+            // 应用市场价值偏移
+            float marketValueOffset = rarityCustomSettings?.customMarketValueOffset ?? rarityDef.marketValueFactorOffset;
+            Settings.TraitMarketValues[key] = marketValueOffset;
+            Settings.ApplyPriceSettings();
+
+            // 应用颜色：使用新稀有度的颜色（包括自定义颜色）
+            Color color = rarityCustomSettings?.customColor ?? rarityDef.GetColor();
+            Settings.CustomTraitColors[key] = color;
+
+            // 更新allRows中的Label，确保特性设置界面显示正确
+            if (allRows != null)
+            {
+                int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
+                if (rowIndex >= 0)
+                {
+                    // 由于TraitRowData是结构体，需要创建新的实例并替换
+                    var newRow = allRows[rowIndex];
+                    // 应用颜色到Label
+                    string cleanLabel = TraitRaritySystem.TraitColorLoader.StripColorTags(newRow.Label);
+                    string colorHex = ColorUtility.ToHtmlStringRGB(color);
+                    newRow.Label = $"<color=#{colorHex}>{cleanLabel}</color>";
+                    allRows[rowIndex] = newRow;
+                }
+            }
+
+            // 保存设置
+            Settings.Write();
+        }
+
+        /// <summary>
         /// 粘贴概率值
         /// </summary>
         /// <param name="row">特性行数据</param>
@@ -1100,6 +1478,44 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 粘贴稀有度值
+        /// </summary>
+        /// <param name="row">特性行数据</param>
+        /// <param name="key">特性键</param>
+        /// <param name="showFailureMessage">是否显示失败消息</param>
+        private void PasteRarity(TraitRowData row, string key, bool showFailureMessage = false)
+        {
+            string input = GUIUtility.systemCopyBuffer;
+            if (string.IsNullOrEmpty(input))
+            {
+                if (showFailureMessage) Messages.Message("QING_Settings_Msg_PasteInvalid".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            // 尝试解析稀有度名称
+            var allRarities = TraitRaritySystem.TraitRarityDefCache.GetAllRarityDefs();
+            var targetRarity = allRarities.FirstOrDefault(r => r.label == input);
+
+            if (targetRarity != null)
+            {
+                // 检查当前稀有度是否已经相同
+                var currentRarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
+                if (currentRarity == targetRarity.rarityType)
+                {
+                    return; // 完全一致，直接返回
+                }
+
+                // 应用稀有度设置
+                ApplyRarityToTrait(row.Def, row.Data.degree, targetRarity.rarityType);
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+            else
+            {
+                if (showFailureMessage) Messages.Message("未找到对应的稀有度：" + input, MessageTypeDefOf.RejectInput, false);
+            }
+        }
+
+        /// <summary>
         /// 重置行数据
         /// </summary>
         /// <param name="row">特性行数据</param>
@@ -1110,7 +1526,7 @@ namespace QING_Traits
             bool changed = false;
 
             // 根据当前模式只重置对应的内容
-            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled)
+            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled && !Settings.RaritySettingEnabled)
             {
                 // 默认概率模式：只重置概率
                 if (Math.Abs(Settings.GetCommonality(row.Def, row.Data) - originalVal) > 0.001f)
@@ -1137,6 +1553,11 @@ namespace QING_Traits
                     Settings.ApplyPriceSettings();
                     changed = true;
                 }
+            }
+            else if (Settings.RaritySettingEnabled)
+            {
+                // 稀有度设置模式：不提供重置功能（因为稀有度设置会同时修改概率和价格）
+                changed = false;
             }
 
             if (changed)

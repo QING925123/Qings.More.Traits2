@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using Verse;
+using QING_Traits.Storytellers;
 
 namespace QING_Traits;
 
@@ -906,6 +907,22 @@ public static class Qing_PatchManager
             }
 
             __result = sb.ToString();
+        }
+    }
+
+    #endregion
+
+    #region 调试工具快捷键处理
+
+    /// <summary>
+    /// 补丁：在游戏初始化完成后注册调试快捷键处理
+    /// </summary>
+    public static class DebugKeyHandler_Patch
+    {
+        public static void Postfix()
+        {
+            // 在游戏初始化完成后，添加调试快捷键处理
+            Current.Game?.components.Add(new Storytellers.DebugKeyHandler(Current.Game));
         }
     }
 

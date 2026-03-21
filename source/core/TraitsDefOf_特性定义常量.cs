@@ -37,6 +37,7 @@ namespace QING_Traits
         public static TraitDef QING_CSCJ;
         public static TraitDef QING_SDZ;
         public static TraitDef QING_QX;
+        public static TraitDef QING_WLZX;
 
         // 自定义属性
         public static StatDef QING_RangeCriticalChance;

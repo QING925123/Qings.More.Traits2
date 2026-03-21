@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- ========== 叙事者定义 ========== -->
+  <QING_Storyteller_QingMing.label>鸦语引路人-青茗</QING_Storyteller_QingMing.label>
+  <QING_Storyteller_QingMing.description>青茗是一位神秘的鸦语引路人，她以观赏殖民地挣扎求生为乐。她深信特性是命运的馈赠，也是诅咒的根源——你拥有的特性越强大，她给予的试炼就越残酷。然而，她并非毫无慈悲：每10天她会赐予一次赏赐，而你的B级特性越多，赏赐便越丰厚。在她的引导下，商队频繁往来，任务接踵而至，疾病却鲜少侵扰。这是一个关于在强大特性与残酷试炼间寻求平衡的故事。
+
+特性驱动难度：
+- 少于15特性：无增益减益
+- 每15特性提升1级难度（袭击强度+20%）
+- 120特性达到最大难度（8级，2.6倍）
+- 难度升级时必定触发袭击
+
+奖励系统：
+- 每10天固定奖励
+- 奖励价值与B级特性数量和殖民地财富挂钩
+- 智能检测缺少物资并给予对应奖励
+- 什么都不缺时给予特殊道具
+
+商队增强：
+- 商队携带3倍物资
+- 20%概率刷新特殊商队，必定携带提取剂或移除剂
+
+疾病控制：
+- 疾病概率降低至5%
+- 最大难度时恢复平常</QING_Storyteller_QingMing.description>
+
+  <!-- ========== 事件定义 ========== -->
+  <QING_Incident_QingMingReward.label>鸦语引路人的赏赐</QING_Incident_QingMingReward.label>
+  <QING_Incident_QingMingDifficultyRaid.label>鸦语引路人的试炼</QING_Incident_QingMingDifficultyRaid.label>
+  <QING_Incident_SpecialCaravan.label>鸦语引路人的特殊商队</QING_Incident_SpecialCaravan.label>
+  
+  <!-- ========== 惩罚事件定义 ========== -->
+  <QING_Incident_Punishment_CrowGaze.label>鸦群的注视</QING_Incident_Punishment_CrowGaze.label>
+  <QING_Incident_Punishment_CrowGaze.description>立刻触发一次袭击，强度为当前强度的1.5倍</QING_Incident_Punishment_CrowGaze.description>
+  <QING_Letter_Punishment_CrowGaze_Label>鸦群的注视</QING_Letter_Punishment_CrowGaze_Label>
+  <QING_Letter_Punishment_CrowGaze_Text>无数乌鸦突然从天际涌来，它们的目光中充满了恶意。青茗注视着你们，决定给予一次残酷的试炼。
+
+一场强度为1.5倍的袭击即将降临。</QING_Letter_Punishment_CrowGaze_Text>
+  
+  <QING_Incident_Punishment_HarvestBetrayal.label>收成的背叛</QING_Incident_Punishment_HarvestBetrayal.label>
+  <QING_Incident_Punishment_HarvestBetrayal.description>所有农作物将立刻枯萎</QING_Incident_Punishment_HarvestBetrayal.description>
+  <QING_Letter_Punishment_HarvestBetrayal_Label>收成的背叛</QING_Letter_Punishment_HarvestBetrayal_Label>
+  <QING_Letter_Punishment_HarvestBetrayal_Text>青茗低语着，大地突然开始腐朽。所有的农作物都在瞬间枯萎，化为尘埃。
+
+你们的收成已经化为乌有。</QING_Letter_Punishment_HarvestBetrayal_Text>
+  
+  <QING_Incident_Punishment_AnimalMadness.label>动物的疯狂</QING_Incident_Punishment_AnimalMadness.label>
+  <QING_Incident_Punishment_AnimalMadness.description>所有野生动物将发狂攻击人类</QING_Incident_Punishment_AnimalMadness.description>
+  <QING_Letter_Punishment_AnimalMadness_Label>动物的疯狂</QING_Letter_Punishment_AnimalMadness_Label>
+  <QING_Letter_Punishment_AnimalMadness_Text>青茗的低语让所有野生动物陷入了疯狂。它们的眼中充满了嗜血的渴望，将不顾一切地攻击任何人类。
+
+小心那些曾经温顺的动物。</QING_Letter_Punishment_AnimalMadness_Text>
+  
+  <QING_Incident_Punishment_BuildingSigh.label>建筑的叹息</QING_Incident_Punishment_BuildingSigh.label>
+  <QING_Incident_Punishment_BuildingSigh.description>50%的建筑将损坏至1耐久</QING_Incident_Punishment_BuildingSigh.description>
+  <QING_Letter_Punishment_BuildingSigh_Label>建筑的叹息</QING_Letter_Punishment_BuildingSigh_Label>
+  <QING_Letter_Punishment_BuildingSigh_Text>青茗的叹息穿透了每一块砖瓦。你们的建筑开始摇摇欲坠，50%的建筑已经损坏到了极限。
+
+快些修复它们，否则后果不堪设想。</QING_Letter_Punishment_BuildingSigh_Text>
+  
+  <QING_Incident_Punishment_MemoryLoss.label>记忆的流失</QING_Incident_Punishment_MemoryLoss.label>
+  <QING_Incident_Punishment_MemoryLoss.description>随机殖民者失去一级技能热情</QING_Incident_Punishment_MemoryLoss.description>
+  <QING_Letter_Punishment_MemoryLoss_Label>记忆的流失</QING_Letter_Punishment_MemoryLoss_Label>
+  <QING_Letter_Punishment_MemoryLoss_Text>{0}失去了对{1}的{2}热情。</QING_Letter_Punishment_MemoryLoss_Text>
+  <QING_Passion_Major>燃烧</QING_Passion_Major>
+  <QING_Passion_Minor>兴趣</QING_Passion_Minor>
+  <QING_Letter_Punishment_MemoryLoss_None_Text>青茗的低语在你们的殖民地回荡，但这一次，没有人失去重要的记忆。
+
+也许是幸运，也许只是暂时的安宁。</QING_Letter_Punishment_MemoryLoss_None_Text>
+  
+  <QING_Incident_Punishment_TimeWound.label>时间的伤口</QING_Incident_Punishment_TimeWound.label>
+  <QING_Incident_Punishment_TimeWound.description>所有殖民者年龄增加5岁</QING_Incident_Punishment_TimeWound.description>
+  <QING_Letter_Punishment_TimeWound_Label>时间的伤口</QING_Letter_Punishment_TimeWound_Label>
+  <QING_Letter_Punishment_TimeWound_Text>青茗撕开了时间的裂缝。你们的殖民者在一瞬间老去了5岁，岁月的痕迹清晰地刻在他们脸上。
+
+时间，是最无情的惩罚。</QING_Letter_Punishment_TimeWound_Text>
+
+  <!-- ========== 信件 ========== -->
+  <QING_Letter_QingMingActivated_Label>乌鸦之神开始注意到了你</QING_Letter_QingMingActivated_Label>
+  <QING_Letter_QingMingActivated_Text>十天的适应期已经结束。青茗，这位神秘的鸦语引路人，现在开始注视着你的殖民地。
+
+她深信特性是命运的馈赠，也是诅咒的根源。你拥有的特性越强大，她给予的试炼就越残酷。但同时，她也并非毫无慈悲——每10天她会赐予一次赏赐，而你的B级特性越多，赏赐便越丰厚。
+
+在她的引导下，商队将频繁往来，任务将接踵而至，但疾病却鲜少侵扰。准备好在强大特性与残酷试炼间寻求平衡吧。</QING_Letter_QingMingActivated_Text>
+
+  <!-- ========== 奖励信件 ========== -->
+  <QING_Letter_QingMingReward_Label>鸦语引路人的赏赐</QING_Letter_QingMingReward_Label>
+  
+  <!-- 愤怒信件（0个B级特性） -->
+  <QING_Letter_QingMingReward_Angry_Label>鸦语引路人的愤怒</QING_Letter_QingMingReward_Angry_Label>
+  <QING_Letter_QingMingReward_Angry_Text>青茗巡视了你的殖民地，却发现你们竟然一个B级特性都没有！
+
+她对此感到极度失望和愤怒。没有缺陷的殖民地对她来说毫无观赏价值。
+
+想要得到她的赏赐？先去寻找一些"有趣"的特性吧。</QING_Letter_QingMingReward_Angry_Text>
+  
+  <!-- 嘲讽信件 - 食物 -->
+  <QING_Letter_QingMingReward_Mocking_Food_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们饿得可怜，她决定施舍一些食物。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这些食物能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Food_Text>
+  
+  <!-- 嘲讽信件 - 药品 -->
+  <QING_Letter_QingMingReward_Mocking_Medicine_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们药品不足，她决定施舍一些药品。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这些药品能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Medicine_Text>
+  
+  <!-- 嘲讽信件 - 钢铁 -->
+  <QING_Letter_QingMingReward_Mocking_Steel_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们钢铁匮乏，她决定施舍一些钢铁。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这些钢铁能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Steel_Text>
+  
+  <!-- 嘲讽信件 - 木材 -->
+  <QING_Letter_QingMingReward_Mocking_Wood_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们木材不足，她决定施舍一些木材。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这些木材能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Wood_Text>
+  
+  <!-- 嘲讽信件 - 组件 -->
+  <QING_Letter_QingMingReward_Mocking_Components_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们组件稀缺，她决定施舍一些组件。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这些组件能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Components_Text>
+  
+  <!-- 嘲讽信件 - 特殊道具 -->
+  <QING_Letter_QingMingReward_Mocking_Special_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们物资充足，她决定施舍一件特殊道具。
+
+赏赐价值：{1}
+
+这是对你们的怜悯，希望这个道具能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Special_Text>
+  
+  <!-- 食物奖励 -->
+  <QING_Letter_QingMingReward_Food_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们食物短缺，她决定赐予一些食物。
+
+赏赐价值：{1}
+
+新鲜的食物已经空投到你的殖民地附近，希望能帮助你们度过难关。</QING_Letter_QingMingReward_Food_Text>
+  
+  <!-- 药品奖励 -->
+  <QING_Letter_QingMingReward_Medicine_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们药品不足，她决定赐予一些药品。
+
+赏赐价值：{1}
+
+珍贵的药品已经空投到你的殖民地附近，愿它们能治愈伤病。</QING_Letter_QingMingReward_Medicine_Text>
+  
+  <!-- 钢铁奖励 -->
+  <QING_Letter_QingMingReward_Steel_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们钢铁匮乏，她决定赐予一些钢铁。
+
+赏赐价值：{1}
+
+坚固的钢铁已经空投到你的殖民地附近，它们将是建造的好材料。</QING_Letter_QingMingReward_Steel_Text>
+  
+  <!-- 木材奖励 -->
+  <QING_Letter_QingMingReward_Wood_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们木材不足，她决定赐予一些木材。
+
+赏赐价值：{1}
+
+优质的木材已经空投到你的殖民地附近，它们用途广泛。</QING_Letter_QingMingReward_Wood_Text>
+  
+  <!-- 组件奖励 -->
+  <QING_Letter_QingMingReward_Components_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们组件稀缺，她决定赐予一些组件。
+
+赏赐价值：{1}
+
+精密的组件已经空投到你的殖民地附近，它们是科技的基石。</QING_Letter_QingMingReward_Components_Text>
+  
+  <!-- 特殊道具奖励 -->
+  <QING_Letter_QingMingReward_Special_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们物资充足，她决定赐予一件特殊道具。
+
+赏赐价值：{1}
+
+神秘的道具已经空投到你的殖民地附近，好好使用它吧。</QING_Letter_QingMingReward_Special_Text>
+
+  <!-- ========== 奖励选择窗口 ========== -->
+  <QING_Reward_Choice_Title>青茗的赏赐</QING_Reward_Choice_Title>
+  <QING_Reward_Countdown>距离下次赏赐还有 {0} 天</QING_Reward_Countdown>
+  
+  <QING_Reward_StableGift_Label>安稳的馈赠</QING_Reward_StableGift_Label>
+  <QING_Reward_StableGift_Description>获得一批物资，包括普通物资、稀有物资、家具、食物或医疗用品。每个B级负面特性提升奖励价值200。</QING_Reward_StableGift_Description>
+  
+  <QING_Reward_HigherMercy_Label>上位的怜悯</QING_Reward_HigherMercy_Label>
+  <QING_Reward_HigherMercy_Description>获得医疗援助，包括低等级包扎、移除成瘾症状、治愈疾病或解除崩溃。每个选项都会给予随机殖民者一个B级特性作为交换。</QING_Reward_HigherMercy_Description>
+  
+  <QING_Reward_RiskyGamble_Label>风险的赌注</QING_Reward_RiskyGamble_Label>
+  <QING_Reward_RiskyGamble_Description>进行一次高风险的赌注，可能获得道具、特质，也可能触发惩罚。连续三次获得惩罚后，第四次必定获得UR级特性。</QING_Reward_RiskyGamble_Description>
+  
+  <QING_Reward_Choose>选择</QING_Reward_Choose>
+  <QING_Reward_Postpone>延后</QING_Reward_Postpone>
+  <QING_Reward_Decline>拒绝</QING_Reward_Decline>
+  <QING_Reward_Postponed>已延后奖励</QING_Reward_Postponed>
+  <QING_Reward_Declined>已拒绝奖励</QING_Reward_Declined>
+  <QING_Reward_NotImplemented>此奖励选项尚未实现</QING_Reward_NotImplemented>
+  
+  <QING_Reward_StableGift_Success>已发放安稳的馈赠，价值约 {0} 银币</QING_Reward_StableGift_Success>
+  
+  <QING_Letter_StableGift_Label>安稳的馈赠</QING_Letter_StableGift_Label>
+  <QING_Letter_StableGift_Text>青茗为你送来了一批物资，价值约 {0} 银币。
+
+"安稳的生活...真是无聊，"青茗低语道，"但愿这些物资能让你们继续为我表演。"</QING_Letter_StableGift_Text>
+
+  <!-- ========== 难度升级信件 ========== -->
+  <QING_Letter_QingMingDifficultyRaid_Label>鸦语引路人的试炼</QING_Letter_QingMingDifficultyRaid_Label>
+  
+  <!-- 难度1 -->
+  <QING_Letter_QingMingDifficultyRaid_1_Text>青茗注意到了你殖民地特性的增长，决定开始她的第一个试炼。
+
+当前难度等级：1/8
+袭击强度提升：20%
+
+准备好迎接最初的挑战吧！</QING_Letter_QingMingDifficultyRaid_1_Text>
+  
+  <!-- 难度2 -->
+  <QING_Letter_QingMingDifficultyRaid_2_Text>青茗注意到了你殖民地特性的持续增长，试炼将要升级。
+
+当前难度等级：2/8
+袭击强度提升：40%
+
+敌人变得更加强大，小心应对！</QING_Letter_QingMingDifficultyRaid_2_Text>
+  
+  <!-- 难度3 -->
+  <QING_Letter_QingMingDifficultyRaid_3_Text>青茗对你们的表现很感兴趣，决定增加试炼的强度。
+
+当前难度等级：3/8
+袭击强度提升：60%
+
+敌人的数量和质量都在提升，保持警惕！</QING_Letter_QingMingDifficultyRaid_3_Text>
+  
+  <!-- 难度4 -->
+  <QING_Letter_QingMingDifficultyRaid_4_Text>青茗看到了你们的韧性，试炼难度继续攀升。
+
+当前难度等级：4/8
+袭击强度提升：80%
+
+这将是一场严峻的考验，做好万全准备！</QING_Letter_QingMingDifficultyRaid_4_Text>
+  
+  <!-- 难度5 -->
+  <QING_Letter_QingMingDifficultyRaid_5_Text>青茗的试炼变得更加残酷，你们还能坚持吗？
+
+当前难度等级：5/8
+袭击强度提升：100%
+
+敌人强度翻倍！这是真正的挑战！</QING_Letter_QingMingDifficultyRaid_5_Text>
+  
+  <!-- 难度6 -->
+  <QING_Letter_QingMingDifficultyRaid_6_Text>青茗正在欣赏你们的挣扎，试炼还在继续升级。
+
+当前难度等级：6/8
+袭击强度提升：120%
+
+敌人会如潮水般涌来，守住你的殖民地！</QING_Letter_QingMingDifficultyRaid_6_Text>
+  
+  <!-- 难度7 -->
+  <QING_Letter_QingMingDifficultyRaid_7_Text>青茗的试炼即将达到顶峰，你们还能坚持多久？
+
+当前难度等级：7/8
+袭击强度提升：140%
+
+这几乎是极限了，每一步都要谨慎！</QING_Letter_QingMingDifficultyRaid_7_Text>
+  
+  <!-- 难度8（最大） -->
+  <QING_Letter_QingMingDifficultyRaid_8_Text>青茗的试炼达到了顶峰！她对你们的表现非常满意。
+
+当前难度等级：8/8
+袭击强度提升：160%
+
+这是最终的试炼！展示你们的实力吧！</QING_Letter_QingMingDifficultyRaid_8_Text>
+
+  <!-- ========== 特殊商队信件 ========== -->
+  <QING_Letter_SpecialCaravan_Label>鸦语引路人的特殊商队</QING_Letter_SpecialCaravan_Label>
+  <QING_Letter_SpecialCaravan_Text>青茗为你送来了一支特殊的商队——{0}
+
+这支商队携带了丰富的物资和珍贵的特性道具（提取剂或移除剂），好好把握这次机会吧。
+
+"这是我对你们的一点小恩惠，"青茗低语道，"好好利用这些工具，让你们的特性更加...有趣。"</QING_Letter_SpecialCaravan_Text>
+
+  <!-- ========== 窗口标题 ========== -->
+  <QING_SufferingWindow_Title>苦难面板</QING_SufferingWindow_Title>
+
+  <!-- ========== 主标签页 ========== -->
+  <QING_SufferingWindow_MainTab_Details>苦难详情</QING_SufferingWindow_MainTab_Details>
+  <QING_SufferingWindow_MainTab_Exchange>物资兑换</QING_SufferingWindow_MainTab_Exchange>
+  <QING_SufferingWindow_MainTab_Challenges>苦难挑战</QING_SufferingWindow_MainTab_Challenges>
+  <QING_SufferingWindow_MainTab_Events>苦难事件</QING_SufferingWindow_MainTab_Events>
+  <QING_SufferingWindow_MainTab_Rituals>异象仪式</QING_SufferingWindow_MainTab_Rituals>
+
+  <!-- ========== 详情页子标签页 ========== -->
+  <QING_Suffering_Tab_Overview>概览</QING_Suffering_Tab_Overview>
+  <QING_Suffering_Tab_DailyOutput>每日产出</QING_Suffering_Tab_DailyOutput>
+  <QING_Suffering_Tab_RecentIncome>近期收入</QING_Suffering_Tab_RecentIncome>
+
+  <!-- ========== 详情页占位符 ========== -->
+  <QING_SufferingWindow_Details_Overview_Placeholder>这是概览页面的占位符</QING_SufferingWindow_Details_Overview_Placeholder>
+  <QING_SufferingWindow_Details_Overview_Placeholder2>这里将显示苦难值总量和殖民地状态</QING_SufferingWindow_Details_Overview_Placeholder2>
+  <QING_SufferingWindow_Details_DailyOutput_Placeholder>这是每日产出页面的占位符</QING_SufferingWindow_Details_DailyOutput_Placeholder>
+  <QING_SufferingWindow_Details_DailyOutput_Placeholder2>这里将显示每个特性的每日苦难值产出</QING_SufferingWindow_Details_DailyOutput_Placeholder2>
+  <QING_SufferingWindow_Details_RecentIncome_Placeholder>这是近期收入页面的占位符</QING_SufferingWindow_Details_RecentIncome_Placeholder>
+  <QING_SufferingWindow_Details_RecentIncome_Placeholder2>这里将显示最近获得苦难值的来源</QING_SufferingWindow_Details_RecentIncome_Placeholder2>
+
+  <!-- ========== 统计相关 ========== -->
+  <QING_Suffering_RefreshNow>立即统计</QING_Suffering_RefreshNow>
+
+  <!-- ========== 兑换页子标签页 ========== -->
+  <QING_SufferingWindow_Exchange_SubTab_BasicResources>基础资源</QING_SufferingWindow_Exchange_SubTab_BasicResources>
+  <QING_SufferingWindow_Exchange_SubTab_AdvancedMaterials>高级材料</QING_SufferingWindow_Exchange_SubTab_AdvancedMaterials>
+  <QING_SufferingWindow_Exchange_SubTab_SpecialItems>特殊道具</QING_SufferingWindow_Exchange_SubTab_SpecialItems>
+
+  <!-- ========== 兑换页占位符 ========== -->
+  <QING_SufferingWindow_Exchange_BasicResources_Placeholder>这是基础资源兑换页面的占位符</QING_SufferingWindow_Exchange_BasicResources_Placeholder>
+  <QING_SufferingWindow_Exchange_BasicResources_Placeholder2>这里将显示可用的基础资源兑换选项</QING_SufferingWindow_Exchange_BasicResources_Placeholder2>
+  <QING_SufferingWindow_Exchange_AdvancedMaterials_Placeholder>这是高级材料兑换页面的占位符</QING_SufferingWindow_Exchange_AdvancedMaterials_Placeholder>
+  <QING_SufferingWindow_Exchange_AdvancedMaterials_Placeholder2>这里将显示可用的高级材料兑换选项</QING_SufferingWindow_Exchange_AdvancedMaterials_Placeholder2>
+  <QING_SufferingWindow_Exchange_SpecialItems_Placeholder>这是特殊道具兑换页面的占位符</QING_SufferingWindow_Exchange_SpecialItems_Placeholder>
+  <QING_SufferingWindow_Exchange_SpecialItems_Placeholder2>这里将显示可用的特殊道具兑换选项</QING_SufferingWindow_Exchange_SpecialItems_Placeholder2>
+
+  <!-- ========== 挑战页子标签页 ========== -->
+  <QING_SufferingWindow_Challenges_SubTab_Daily>日常挑战</QING_SufferingWindow_Challenges_SubTab_Daily>
+  <QING_SufferingWindow_Challenges_SubTab_Weekly>周常挑战</QING_SufferingWindow_Challenges_SubTab_Weekly>
+  <QING_SufferingWindow_Challenges_SubTab_Special>特殊挑战</QING_SufferingWindow_Challenges_SubTab_Special>
+
+  <!-- ========== 挑战页占位符 ========== -->
+  <QING_SufferingWindow_Challenges_Daily_Placeholder>这是日常挑战页面的占位符</QING_SufferingWindow_Challenges_Daily_Placeholder>
+  <QING_SufferingWindow_Challenges_Daily_Placeholder2>这里将显示每日可接取的挑战任务</QING_SufferingWindow_Challenges_Daily_Placeholder2>
+  <QING_SufferingWindow_Challenges_Weekly_Placeholder>这是周常挑战页面的占位符</QING_SufferingWindow_Challenges_Weekly_Placeholder>
+  <QING_SufferingWindow_Challenges_Weekly_Placeholder2>这里将显示每周可接取的挑战任务</QING_SufferingWindow_Challenges_Weekly_Placeholder2>
+  <QING_SufferingWindow_Challenges_Special_Placeholder>这是特殊挑战页面的占位符</QING_SufferingWindow_Challenges_Special_Placeholder>
+  <QING_SufferingWindow_Challenges_Special_Placeholder2>这里将显示特殊挑战任务</QING_SufferingWindow_Challenges_Special_Placeholder2>
+
+  <!-- ========== 事件页子标签页 ========== -->
+  <QING_SufferingWindow_Events_SubTab_Buff>增益事件</QING_SufferingWindow_Events_SubTab_Buff>
+  <QING_SufferingWindow_Events_SubTab_Special>特殊事件</QING_SufferingWindow_Events_SubTab_Special>
+  <QING_SufferingWindow_Events_SubTab_Story>剧情事件</QING_SufferingWindow_Events_SubTab_Story>
+
+  <!-- ========== 事件页占位符 ========== -->
+  <QING_SufferingWindow_Events_Buff_Placeholder>这是增益事件页面的占位符</QING_SufferingWindow_Events_Buff_Placeholder>
+  <QING_SufferingWindow_Events_Buff_Placeholder2>这里将显示可用的临时增益事件</QING_SufferingWindow_Events_Buff_Placeholder2>
+  <QING_SufferingWindow_Events_Special_Placeholder>这是特殊事件页面的占位符</QING_SufferingWindow_Events_Special_Placeholder>
+  <QING_SufferingWindow_Events_Special_Placeholder2>这里将显示特殊事件选项</QING_SufferingWindow_Events_Special_Placeholder2>
+  <QING_SufferingWindow_Events_Story_Placeholder>这是剧情事件页面的占位符</QING_SufferingWindow_Events_Story_Placeholder>
+  <QING_SufferingWindow_Events_Story_Placeholder2>这里将显示剧情事件选项</QING_SufferingWindow_Events_Story_Placeholder2>
+
+  <!-- ========== 仪式页子标签页 ========== -->
+  <QING_SufferingWindow_Rituals_SubTab_Weather>天气仪式</QING_SufferingWindow_Rituals_SubTab_Weather>
+  <QING_SufferingWindow_Rituals_SubTab_Trait>特性仪式</QING_SufferingWindow_Rituals_SubTab_Trait>
+  <QING_SufferingWindow_Rituals_SubTab_Other>其他仪式</QING_SufferingWindow_Rituals_SubTab_Other>
+
+  <!-- ========== 仪式页占位符 ========== -->
+  <QING_SufferingWindow_Rituals_DLCRequired>需要异象DLC解锁此功能</QING_SufferingWindow_Rituals_DLCRequired>
+  <QING_SufferingWindow_Rituals_Weather_Placeholder>这是天气仪式页面的占位符</QING_SufferingWindow_Rituals_Weather_Placeholder>
+  <QING_SufferingWindow_Rituals_Weather_Placeholder2>这里将显示可用的天气仪式</QING_SufferingWindow_Rituals_Weather_Placeholder2>
+  <QING_SufferingWindow_Rituals_Trait_Placeholder>这是特性仪式页面的占位符</QING_SufferingWindow_Rituals_Trait_Placeholder>
+  <QING_SufferingWindow_Rituals_Trait_Placeholder2>这里将显示可用的特性仪式</QING_SufferingWindow_Rituals_Trait_Placeholder2>
+  <QING_SufferingWindow_Rituals_Other_Placeholder>这是其他仪式页面的占位符</QING_SufferingWindow_Rituals_Other_Placeholder>
+  <QING_SufferingWindow_Rituals_Other_Placeholder2>这里将显示其他可用的仪式</QING_SufferingWindow_Rituals_Other_Placeholder2>
+
+  <!-- ========== 底部标签页 ========== -->
+  <QING_BottomTab_QingMing>苦难</QING_BottomTab_QingMing>
+
+  <!-- ========== 苦难值详情窗口 ========== -->
+  <QING_Suffering_ComponentNotFound>未找到苦难值组件</QING_Suffering_ComponentNotFound>
+
+  <!-- 概览部分 -->
+  <QING_Suffering_Overview_Title>概览</QING_Suffering_Overview_Title>
+  <QING_Suffering_TotalPoints>苦难值总量</QING_Suffering_TotalPoints>
+  <QING_Suffering_DailyOutput>每日产出</QING_Suffering_DailyOutput>
+  <QING_Suffering_DifficultyLevel>难度等级</QING_Suffering_DifficultyLevel>
+  <QING_Suffering_BTraitCount>B级特性数量</QING_Suffering_BTraitCount>
+  <QING_Suffering_ThreatFactor>威胁系数</QING_Suffering_ThreatFactor>
+  <QING_Suffering_TraitCountStats_Title>特性等级统计</QING_Suffering_TraitCountStats_Title>
+
+  <!-- 每日产出部分 -->
+  <QING_Suffering_DailyOutput_Title>每日产出明细</QING_Suffering_DailyOutput_Title>
+  <QING_Suffering_BTraitDaily>B级特性</QING_Suffering_BTraitDaily>
+  <QING_Suffering_NTraitDaily>N级特性</QING_Suffering_NTraitDaily>
+  <QING_Suffering_RTraitDaily>R级特性</QING_Suffering_RTraitDaily>
+  <QING_Suffering_SRTraitDaily>SR级特性</QING_Suffering_SRTraitDaily>
+  <QING_Suffering_SSRTraitDaily>SSR级特性</QING_Suffering_SSRTraitDaily>
+  <QING_Suffering_URTraitDaily>UR级特性</QING_Suffering_URTraitDaily>
+
+  <!-- 近期记录部分 -->
+  <QING_Suffering_RecentRecords_Title>近期变动记录</QING_Suffering_RecentRecords_Title>
+  <QING_Suffering_NoRecords>暂无记录</QING_Suffering_NoRecords>
+
+  <!-- 殖民者贡献排行部分 -->
+  <QING_Suffering_Contributors_Title>殖民者贡献排行</QING_Suffering_Contributors_Title>
+  <QING_Suffering_NoContributors>暂无贡献者</QING_Suffering_NoContributors>
+
+  <!-- 每日产出原因 -->
+  <QING_Suffering_DailyOutput>每日产出</QING_Suffering_DailyOutput>
+
+  <!-- ========== SufferingWindow 详情页实际键名 ========== -->
+  <!-- 概览标签页 -->
+  <QING_SufferingWindow_Details_Overview_Title>概览</QING_SufferingWindow_Details_Overview_Title>
+  <QING_SufferingWindow_Details_Overview_TotalSuffering>苦难值总量：</QING_SufferingWindow_Details_Overview_TotalSuffering>
+  <QING_SufferingWindow_Details_Overview_DifficultyLevel>威胁等级：</QING_SufferingWindow_Details_Overview_DifficultyLevel>
+  <QING_SufferingWindow_Details_Overview_ThreatFactor>威胁系数：</QING_SufferingWindow_Details_Overview_ThreatFactor>
+  <QING_SufferingWindow_Details_Overview_BTraitCount>B级特性数量：</QING_SufferingWindow_Details_Overview_BTraitCount>
+  <QING_SufferingWindow_Details_Overview_DailyChange>每日苦难值变化：</QING_SufferingWindow_Details_Overview_DailyChange>
+  <QING_SufferingWindow_Details_Overview_Description>苦难值来自于殖民地的特性和事件。拥有B级负面特性会增加苦难值，拥有高稀有度正面特性会减少苦难值。苦难值会影响威胁等级和袭击强度。</QING_SufferingWindow_Details_Overview_Description>
+  
+  <!-- 每日变化说明 -->
+  <QING_Suffering_DailyChange_Description>殖民地当前有：</QING_Suffering_DailyChange_Description>
+  <QING_Suffering_DailyChange_RarityCount>{0}级特性 {1}个，苦难值{2:+0;-0}点</QING_Suffering_DailyChange_RarityCount>
+  <QING_Suffering_DailyChange_Total>总量：{0:+0;-0}</QING_Suffering_DailyChange_Total>
+  
+  <!-- 详细规则 -->
+  <QING_Suffering_DetailedRules_Title>详细规则</QING_Suffering_DetailedRules_Title>
+  <QING_Suffering_AcquisitionRules_Daily_Title>特性每日产出规则：</QING_Suffering_AcquisitionRules_Daily_Title>
+  <QING_Suffering_DetailedRules_B>• B级负面特性：每日+3苦难值</QING_Suffering_DetailedRules_B>
+  <QING_Suffering_DetailedRules_N>• N级普通特性：每日+1苦难值</QING_Suffering_DetailedRules_N>
+  <QING_Suffering_DetailedRules_R>• R级正面特性：每日-1苦难值</QING_Suffering_DetailedRules_R>
+  <QING_Suffering_DetailedRules_SR>• SR级正面特性：每日-3苦难值</QING_Suffering_DetailedRules_SR>
+  <QING_Suffering_DetailedRules_SSR>• SSR级正面特性：每日-6苦难值</QING_Suffering_DetailedRules_SSR>
+  <QING_Suffering_DetailedRules_UR>• UR级正面特性：每日-10苦难值</QING_Suffering_DetailedRules_UR>
+  <QING_Suffering_AcquisitionRules_Events_Title>事件获取规则（检测到立即加成到总量）：</QING_Suffering_AcquisitionRules_Events_Title>
+  <QING_Suffering_AcquisitionRules_Injury>• 殖民者受伤：+1苦难值</QING_Suffering_AcquisitionRules_Injury>
+  <QING_Suffering_AcquisitionRules_Breakdown>• 殖民者崩溃：+10苦难值</QING_Suffering_AcquisitionRules_Breakdown>
+  <QING_Suffering_AcquisitionRules_Death>• 殖民者死亡：+100苦难值</QING_Suffering_AcquisitionRules_Death>
+  <QING_Suffering_AcquisitionRules_Kidnapped>• 殖民者被绑架：+30苦难值</QING_Suffering_AcquisitionRules_Kidnapped>
+  <QING_Suffering_AcquisitionRules_FamilyLoss>• 失去亲人：+50苦难值</QING_Suffering_AcquisitionRules_FamilyLoss>
+  <QING_Suffering_AcquisitionRules_Illness>• 殖民者生病：+15苦难值</QING_Suffering_AcquisitionRules_Illness>
+  
+  <!-- 每日产出明细格式 -->
+  <QING_Suffering_DailyOutput_PawnTrait>{0}拥有{1}，产出{2:+0;-0}苦难值</QING_Suffering_DailyOutput_PawnTrait>
+
+  <!-- 每日产出标签页 -->
+  <QING_SufferingWindow_Details_DailyOutput_Title>每日产出明细</QING_SufferingWindow_Details_DailyOutput_Title>
+  <QING_SufferingWindow_Details_DailyOutput_Empty>暂无每日产出数据</QING_SufferingWindow_Details_DailyOutput_Empty>
+
+  <!-- 近期收入标签页 -->
+  <QING_SufferingWindow_Details_RecentIncome_Title>近期收入</QING_SufferingWindow_Details_RecentIncome_Title>
+  <QING_SufferingWindow_Details_RecentIncome_Placeholder>暂无近期收入记录</QING_SufferingWindow_Details_RecentIncome_Placeholder>
+
+  <!-- 殖民者排行标签页 -->
+  <QING_SufferingWindow_Details_ColonistRanking_Title>殖民者贡献排行</QING_SufferingWindow_Details_ColonistRanking_Title>
+  <QING_SufferingWindow_Details_ColonistRanking_Empty>暂无殖民者贡献数据</QING_SufferingWindow_Details_ColonistRanking_Empty>
+
+  <!-- ========== 新增翻译Key ========== -->
+  <!-- 子标签页 -->
+  <QING_Suffering_Overview_Changes>增减原因</QING_Suffering_Overview_Changes>
+
+  <!-- 每日产出页面 -->
+  <QING_Suffering_DailyOutput_Desc>每日苦难值只根据特性统计，每日更新</QING_Suffering_DailyOutput_Desc>
+
+  <!-- 近期收入页面 -->
+  <QING_Suffering_RecentIncome_Title>近期收入来源</QING_Suffering_RecentIncome_Title>
+
+  <!-- 殖民者贡献榜 -->
+  <QING_Suffering_NoDetails>暂无明细</QING_Suffering_NoDetails>
+
+  <!-- 记录类型 -->
+  <QING_Suffering_Type_DailyTrait>每日特性</QING_Suffering_Type_DailyTrait>
+  <QING_Suffering_Type_Injury>受伤</QING_Suffering_Type_Injury>
+  <QING_Suffering_Type_Breakdown>崩溃</QING_Suffering_Type_Breakdown>
+  <QING_Suffering_Type_Death>死亡</QING_Suffering_Type_Death>
+  <QING_Suffering_Type_Kidnapped>被绑架</QING_Suffering_Type_Kidnapped>
+  <QING_Suffering_Type_FamilyLoss>失去亲人</QING_Suffering_Type_FamilyLoss>
+  <QING_Suffering_Type_Illness>生病</QING_Suffering_Type_Illness>
+  <QING_Suffering_Type_Challenge>挑战</QING_Suffering_Type_Challenge>
+
+  <!-- 事件原因 -->
+  <QING_Suffering_Reason_Injury>受伤</QING_Suffering_Reason_Injury>
+  <QING_Suffering_Reason_Breakdown>精神崩溃</QING_Suffering_Reason_Breakdown>
+  <QING_Suffering_Reason_Death>死亡</QING_Suffering_Reason_Death>
+  <QING_Suffering_Reason_Kidnapped>被绑架</QING_Suffering_Reason_Kidnapped>
+  <QING_Suffering_Reason_FamilyLoss>失去亲人</QING_Suffering_Reason_FamilyLoss>
+  <QING_Suffering_Reason_Illness>生病</QING_Suffering_Reason_Illness>
+
+  <!-- 获取规则说明 -->
+  <QING_Suffering_AcquisitionRules_Title>获取规则</QING_Suffering_AcquisitionRules_Title>
+  <QING_Suffering_AcquisitionRules_Daily>• 特性每日产出：只根据特性统计，每日更新</QING_Suffering_AcquisitionRules_Daily>
+
+  <!-- 新增翻译Key -->
+  <QING_Suffering_TraitLevelStats_Title>特性等级统计</QING_Suffering_TraitLevelStats_Title>
+  <QING_Suffering_Rarity_B>B级特性</QING_Suffering_Rarity_B>
+  <QING_Suffering_Rarity_N>N级特性</QING_Suffering_Rarity_N>
+  <QING_Suffering_Rarity_R>R级特性</QING_Suffering_Rarity_R>
+  <QING_Suffering_Rarity_SR>SR级特性</QING_Suffering_Rarity_SR>
+  <QING_Suffering_Rarity_SSR>SSR级特性</QING_Suffering_Rarity_SSR>
+  <QING_Suffering_Rarity_UR>UR级特性</QING_Suffering_Rarity_UR>
+  <QING_Suffering_TotalDailyChange>总量：{0:+0;-0} (共{1}个特性)</QING_Suffering_TotalDailyChange>
+  <QING_Suffering_NoData>暂无数据</QING_Suffering_NoData>
+  <QING_Suffering_NoMap>未找到当前地图</QING_Suffering_NoMap>
+  <QING_Suffering_Error>发生错误</QING_Suffering_Error>
+  <QING_Suffering_HasTraits>拥有特性：</QING_Suffering_HasTraits>
+  <QING_Suffering_TimeFormat>第{0}天{1}时</QING_Suffering_TimeFormat>
+
+  <!-- ========== 苦难点获取组件翻译Key ========== -->
+  <QING_GiveSufferingPoints_Title>苦难点获取</QING_GiveSufferingPoints_Title>
+  <QING_GiveSufferingPoints_Config>每{0}获取{1}苦难点，剩余{2}</QING_GiveSufferingPoints_Config>
+  <QING_GiveSufferingPoints_Message>{PAWN}的{0}触发了苦难点获取，获得{1}苦难点</QING_GiveSufferingPoints_Message>
+
+</LanguageData>

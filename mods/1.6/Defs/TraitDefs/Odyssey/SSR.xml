@@ -10,7 +10,7 @@
 		<degreeDatas>
 			<li>
 				<label>数字幽灵</label>
-				<description>在某个不为人知的机械族实验室中，[PAWN_nameDef]曾长期作为神经接口协议的实验对象。这段经历在[PAWN_possessive]认知系统中刻下了一套深层的数字模式识别协议。[PAWN_pronoun]的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的&lt;color=#1E90FF&gt;数字共鸣——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n&lt;color=#00FF00&gt;数字共鸣：每件+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）&lt;/color&gt;</description>
+				<description>在某个不为人知的机械族实验室中，[PAWN_nameDef]曾长期作为神经接口协议的实验对象。这段经历在[PAWN_possessive]认知系统中刻下了一套深层的数字模式识别协议。[PAWN_pronoun]的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的&lt;color=#1E90FF&gt;数字共鸣&lt;/color&gt;——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n&lt;color=#00FF00&gt;数字共鸣：每件+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
 					<!--全局工作速度系数-->

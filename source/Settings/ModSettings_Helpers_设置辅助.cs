@@ -64,7 +64,7 @@ namespace QING_Traits
                     Pawn temporaryPawn = CreateTemporaryPawn();
                     
                     // 创建一个临时的Trait对象
-                    Trait trait = new Trait(def, data.degree, false);
+                    Trait trait = new(def, data.degree, false);
                     
                     // 使用临时pawn作为参数
                     string tipString = trait.TipString(temporaryPawn);
@@ -92,7 +92,7 @@ namespace QING_Traits
                 {
                     // 如果没有PAWN占位符，直接创建临时pawn并调用TipString
                     Pawn temporaryPawn = CreateTemporaryPawn();
-                    Trait trait = new Trait(def, data.degree, false);
+                    Trait trait = new(def, data.degree, false);
                     string tipString = trait.TipString(temporaryPawn);
                     
                     System.Text.StringBuilder sb = new();
@@ -120,21 +120,21 @@ namespace QING_Traits
         private Pawn CreateTemporaryPawn()
         {
             // 创建一个临时的pawn对象
-            Pawn pawn = new Pawn();
+            Pawn pawn = new();
             
             // 设置基本属性
             pawn.Name = new NameSingle("青茗");
             pawn.gender = Gender.Male;
             
             // 初始化必要的组件
-            pawn.story = new Pawn_StoryTracker(pawn);
-            pawn.story.traits = new TraitSet(pawn);
+            pawn.story = new(pawn);
+            pawn.story.traits = new(pawn);
             
             // 确保pawn有必要的组件来解析PAWN占位符
-            pawn.ageTracker = new Pawn_AgeTracker(pawn);
-            pawn.health = new Pawn_HealthTracker(pawn);
-            pawn.needs = new Pawn_NeedsTracker(pawn);
-            pawn.skills = new Pawn_SkillTracker(pawn);
+            pawn.ageTracker = new(pawn);
+            pawn.health = new(pawn);
+            pawn.needs = new(pawn);
+            pawn.skills = new(pawn);
             
             return pawn;
         }
@@ -232,6 +232,21 @@ namespace QING_Traits
             Text.Font = GameFont.Small;
             listing.GapLine(4f);
             listing.Gap(10f);
+        }
+
+        /// <summary>
+        /// 绘制 section 标题（使用Rect）
+        /// </summary>
+        /// <param name="rect">绘制区域</param>
+        /// <param name="label">标题文本</param>
+        private void DrawSectionHeader(Rect rect, string label)
+        {
+            Text.Font = GameFont.Medium;
+            GUI.color = new Color(0.4f, 0.8f, 1f);
+            Widgets.Label(rect, label);
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            Widgets.DrawLineHorizontal(rect.x, rect.yMax + 8f, rect.width);
         }
 
         /// <summary>

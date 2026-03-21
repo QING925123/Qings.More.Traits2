@@ -31,6 +31,8 @@
 	<QING_Settings_ColorMode_Off_Short>Color: Off</QING_Settings_ColorMode_Off_Short>
 	<QING_Settings_PriceMode_On_Short>Price: On</QING_Settings_PriceMode_On_Short>
 	<QING_Settings_PriceMode_Off_Short>Price: Off</QING_Settings_PriceMode_Off_Short>
+	<QING_Settings_RarityMode_On_Short>Rarity: On</QING_Settings_RarityMode_On_Short>
+	<QING_Settings_RarityMode_Off_Short>Rarity: Off</QING_Settings_RarityMode_Off_Short>
 	<QING_Settings_Btn_SetColor>Set Color</QING_Settings_Btn_SetColor>
 	<QING_Settings_Btn_CopyColor_Tooltip>Copy color-tagged trait name to clipboard\n(e.g., &lt;color=#FF0000&gt;Great Toughness&lt;/color&gt;)</QING_Settings_Btn_CopyColor_Tooltip>
 	<QING_Settings_Btn_PasteColor_Tooltip>Paste color code from clipboard.\n&lt;color=#88ff88&gt;(Click and drag to batch paste)&lt;/color&gt;</QING_Settings_Btn_PasteColor_Tooltip>
@@ -99,8 +101,12 @@
 	<!-- 设置标签页 / Settings Tabs -->
 	<QING_Settings_Tab_General>General</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>Trait Settings</QING_Settings_Tab_Traits>
+	<QING_Settings_Tab_Events>Event Control</QING_Settings_Tab_Events>
 	<QING_Settings_Tab_Other>Other</QING_Settings_Tab_Other>
 	<QING_Settings_Tab_AuthorNote>Author's Note</QING_Settings_Tab_AuthorNote>
+	
+	<!-- 事件控制设置 / Event Control Settings -->
+	<QING_Settings_Events_NoEvents>No events added by this mod found</QING_Settings_Events_NoEvents>
 	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
@@ -116,5 +122,6 @@
 	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work Types</QING_Settings_UI_ShowDisabledWorkTags>
 	<QING_Settings_UI_ShowImmuneHediffs>Show Immune Hediffs</QING_Settings_UI_ShowImmuneHediffs>
 	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_ShowQingMingBottomTab>Show QingMing Storyteller Tab</QING_Settings_UI_ShowQingMingBottomTab>
 	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
 </LanguageData>

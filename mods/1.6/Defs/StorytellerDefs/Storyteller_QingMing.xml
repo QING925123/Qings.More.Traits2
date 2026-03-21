@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <StorytellerDef ParentName="BaseStoryteller">
+    <defName>QING_Storyteller_QingMing</defName>
+    <label>「鸦语引路人」-青茗(beta 不推荐使用)</label>
+    <description>「青茗」是一位神秘的鸦语引路人，他以观赏殖民地挣扎求生为乐。他立在阴影与光的交界处，阴影中的面容永远模糊难辨。作为一位引路人，他看待殖民者的方式如同孩童俯视蚁穴——那些挣扎、那些惨叫、那些在绝境中迸发的求生欲，都是他百看不厌的戏剧。
+	"特性是命运的馈赠，"他低声说，声音像风穿过枯骨，"也是诅咒的根源。"他深知力量的代价。每一个强大的天赋背后，都藏着一道流血的伤口。因此他的法则残酷而清晰：你拥有的特性越多越强大，他给予的试炼就越致命，越多越好。越多越深。越多越像被命运啃噬过的残骸。他喜欢看着殖民者在神赐的力量与地狱般的考验间摇摆——那是人性最脆弱也最美丽的时刻。
+    在他看来，伤痕累累的羊群不会反抗牧羊人。那些被诅咒缠绕的灵魂，那些在绝望边缘行走的殖民地，才是最温顺、最可控的。所以他会奖励痛苦，奖励残缺，奖励那些被世界遗弃的角落。他的逻辑冰冷而直接：你们越痛苦，就越需要我；你们越残缺，就越依赖我给予的恩赐。
+    在他的"引导"下，商队穿越迷雾而来，驮着双倍物资，每一次交易都必带一瓶提取剂或移除剂——仿佛他知道，痛苦需要工具来维持，也需要工具来加深。任务如潮水般涌向殖民地，从不停歇，从不给喘息的机会。唯有疾病，那个本该如影随形的死神，被他的手轻轻按下——也许是因为他不想让猎物死得太快，也许是因为他想让戏剧上演得更久一些。这就是青茗的法则：在强大特性与残酷试炼间寻找平衡，在诅咒与恩赐间划下等号。而你们，他的殖民地，他的蝼蚁，他的演员——只能在阴影中起舞，等待下一个审判。
+
+	特性驱动难度：
+  - 少于15特性：无增益减益
+  - 每15特性提升1级难度（袭击强度+30%）
+  - 120特性达到最大难度（8级，+210%）
+  - 难度升级时必定触发袭击
+
+    奖励系统：
+  - 每10天固定奖励
+  - 奖励价值与B级特性数量和殖民地财富挂钩
+
+
+    商队增强：
+  - 商队携带2倍物资
+  - 有20%几率触发豪华商队，携带大量物资以及必定携带提取剂或移除剂
+
+    疾病控制：
+  - 疾病概率降低至5%
+  - 最大难度时恢复平常</description>
+    <portraitLarge>Storyteller/Qing_Story_1</portraitLarge>
+    <portraitTiny>Storyteller/Qing_Story_1_T</portraitTiny>
+    <listOrder>70</listOrder>
+    <comps>
+      <!-- 经典开场 -->
+      <li Class="StorytellerCompProperties_ClassicIntro"/>
+      
+      <!-- 大型威胁 -->
+      <li Class="StorytellerCompProperties_OnOffCycle">
+        <category>ThreatBig</category>
+        <minDaysPassed>8.0</minDaysPassed>
+        <onDays>6</onDays>
+        <offDays>4</offDays>
+        <minSpacingDays>1.5</minSpacingDays>
+        <numIncidentsRange>1~2</numIncidentsRange>
+        <forceRaidEnemyBeforeDaysPassed>15</forceRaidEnemyBeforeDaysPassed>
+        <disallowedTargetTags>
+          <li>Map_RaidBeacon</li>
+        </disallowedTargetTags>
+      </li>
+      
+      <!-- 袭击信标威胁 -->
+      <li Class="StorytellerCompProperties_ThreatsGenerator">
+        <allowedTargetTags>
+          <li>Map_RaidBeacon</li>
+        </allowedTargetTags>
+        <parms>
+          <allowedThreats>Raids</allowedThreats>
+          <onDays>1.0</onDays>
+          <offDays>0.2</offDays>
+          <minSpacingDays>0.04</minSpacingDays>
+          <numIncidentsRange>2~3</numIncidentsRange>
+          <minThreatPoints>600</minThreatPoints>
+        </parms>
+      </li>
+      
+      <!-- 小型威胁 -->
+      <li Class="StorytellerCompProperties_OnOffCycle">
+        <category>ThreatSmall</category>
+        <minDaysPassed>11.0</minDaysPassed>
+        <onDays>7.5</onDays>
+        <numIncidentsRange>0.2~1</numIncidentsRange>
+        <acceptPercentFactorPerThreatPointsCurve>
+          <points>
+            <li>(0, 1)</li>
+            <li>(6000, 0)</li>
+          </points>
+        </acceptPercentFactorPerThreatPointsCurve>
+      </li>
+      
+      <!-- 杂项事件 -->
+      <li Class="StorytellerCompProperties_CategoryMTB">
+        <category>Misc</category>
+        <allowedTargetTags>
+          <li>Map_PlayerHome</li>
+        </allowedTargetTags>
+        <minDaysPassed>5</minDaysPassed>
+        <mtbDays>4.8</mtbDays>
+      </li>
+      
+      <!-- 飞船残骸 -->
+      <li Class="StorytellerCompProperties_ShipChunkDrop"/>
+      
+      <!-- 疾病（延迟且概率低） -->
+      <li Class="StorytellerCompProperties_Disease">
+        <category>DiseaseHuman</category>
+        <minDaysPassed>30</minDaysPassed>
+      </li>
+      <li Class="StorytellerCompProperties_Disease">
+        <category>DiseaseAnimal</category>
+        <minDaysPassed>30</minDaysPassed>
+      </li>
+      
+      <!-- 友好袭击 -->
+      <li Class="StorytellerCompProperties_FactionInteraction">
+        <incident>RaidFriendly</incident>
+        <baseIncidentsPerYear>12</baseIncidentsPerYear>
+        <minSpacingDays>0.8</minSpacingDays>
+        <fullAlliesOnly>true</fullAlliesOnly>
+        <minDanger>High</minDanger>
+      </li>
+      
+      <!-- 贸易商队（高频） -->
+      <li Class="StorytellerCompProperties_FactionInteraction">
+        <incident>TraderCaravanArrival</incident>
+        <minDaysPassed>3</minDaysPassed>
+        <baseIncidentsPerYear>15</baseIncidentsPerYear>
+        <minSpacingDays>3</minSpacingDays>
+        <allowedTargetTags>
+          <li>Map_PlayerHome</li>
+        </allowedTargetTags>
+      </li>
+      
+      <!-- 访客组 -->
+      <li Class="StorytellerCompProperties_FactionInteraction">
+        <incident>VisitorGroup</incident>
+        <minDaysPassed>3</minDaysPassed>
+        <baseIncidentsPerYear>6</baseIncidentsPerYear>
+        <minSpacingDays>2</minSpacingDays>
+        <allowedTargetTags>
+          <li>Map_PlayerHome</li>
+        </allowedTargetTags>
+      </li>
+      
+      <!-- 旅行者组 -->
+      <li Class="StorytellerCompProperties_FactionInteraction">
+        <incident>TravelerGroup</incident>
+        <minDaysPassed>1</minDaysPassed>
+        <baseIncidentsPerYear>6</baseIncidentsPerYear>
+        <minSpacingDays>1</minSpacingDays>
+        <allowedTargetTags>
+          <li>Map_PlayerHome</li>
+        </allowedTargetTags>
+      </li>
+      
+      <!-- 商队/临时地图 -->
+      <li Class="StorytellerCompProperties_CategoryIndividualMTBByBiome">
+        <category>Misc</category>
+        <allowedTargetTags>
+          <li>Caravan</li>
+          <li>Map_TempIncident</li>
+        </allowedTargetTags>
+      </li>
+      <li Class="StorytellerCompProperties_CategoryIndividualMTBByBiome">
+        <category>ThreatSmall</category>
+        <applyCaravanVisibility>true</applyCaravanVisibility>
+        <allowedTargetTags>
+          <li>Caravan</li>
+          <li>Map_TempIncident</li>
+        </allowedTargetTags>
+      </li>
+      <li Class="StorytellerCompProperties_CategoryIndividualMTBByBiome">
+        <category>ThreatBig</category>
+        <applyCaravanVisibility>true</applyCaravanVisibility>
+        <allowedTargetTags>
+          <li>Caravan</li>
+          <li>Map_TempIncident</li>
+        </allowedTargetTags>
+      </li>
+      
+      <!-- 任务 - 非Royalty -->
+      <li Class="StorytellerCompProperties_RandomQuest">
+        <category>GiveQuest</category>
+        <allowedTargetTags>
+          <li>World</li>
+        </allowedTargetTags>
+        <onDays>3</onDays>
+        <numIncidentsRange>1~2</numIncidentsRange>
+        <acceptFractionByDaysPassedCurve>
+          <points>
+            <li>(8, 0)</li>
+            <li>(15, 1)</li>
+          </points>
+        </acceptFractionByDaysPassedCurve>
+        <minSpacingDays>0.2</minSpacingDays>
+        <disableIfAnyModActive>
+          <li>Ludeon.RimWorld.Royalty</li>
+        </disableIfAnyModActive>
+      </li>
+      
+      <!-- 任务 - Royalty -->
+      <li Class="StorytellerCompProperties_RandomQuest">
+        <category>GiveQuest</category>
+        <allowedTargetTags>
+          <li>World</li>
+        </allowedTargetTags>
+        <onDays>3</onDays>
+        <numIncidentsRange>2~4</numIncidentsRange>
+        <acceptFractionByDaysPassedCurve>
+          <points>
+            <li>(8, 0)</li>
+            <li>(15, 1)</li>
+          </points>
+        </acceptFractionByDaysPassedCurve>
+        <minSpacingDays>0.2</minSpacingDays>
+        <enableIfAnyModActive>
+          <li>Ludeon.RimWorld.Royalty</li>
+        </enableIfAnyModActive>
+      </li>
+      
+      <!-- 世界杂项事件 -->
+      <li Class="StorytellerCompProperties_CategoryMTB">
+        <category>Misc</category>
+        <allowedTargetTags>
+          <li>World</li>
+        </allowedTargetTags>
+        <minDaysPassed>0.2</minDaysPassed>
+        <mtbDays>6</mtbDays>
+      </li>
+      
+      <!-- 轨道商人 -->
+      <li Class="StorytellerCompProperties_OnOffCycle">
+        <incident>OrbitalTraderArrival</incident>
+        <onDays>16</onDays>
+        <offDays>2</offDays>
+        <numIncidentsRange>4</numIncidentsRange>
+      </li>
+      
+      <!-- 触发事件 -->
+      <li Class="StorytellerCompProperties_Triggered">
+        <incident>StrangerInBlackJoin</incident>
+        <delayTicks>180</delayTicks>
+      </li>
+    </comps>
+  </StorytellerDef>
+</Defs>

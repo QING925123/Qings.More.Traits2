@@ -31,6 +31,8 @@
 	<QING_Settings_ColorMode_Off_Short>颜色设置：关</QING_Settings_ColorMode_Off_Short>
 	<QING_Settings_PriceMode_On_Short>价格设置：开</QING_Settings_PriceMode_On_Short>
 	<QING_Settings_PriceMode_Off_Short>价格设置：关</QING_Settings_PriceMode_Off_Short>
+	<QING_Settings_RarityMode_On_Short>等级设置：开</QING_Settings_RarityMode_On_Short>
+	<QING_Settings_RarityMode_Off_Short>等级设置：关</QING_Settings_RarityMode_Off_Short>
 	<QING_Settings_Btn_SetColor>设置颜色</QING_Settings_Btn_SetColor>
 	<QING_Settings_Btn_CopyColor_Tooltip>复制带颜色标签的特性名称到剪贴板\n(例如：&lt;color=#FF0000&gt;特强体力&lt;/color&gt;)</QING_Settings_Btn_CopyColor_Tooltip>
 	<QING_Settings_Btn_PasteColor_Tooltip>从剪贴板粘贴颜色代码。\n&lt;color=#88ff88&gt;(支持点击并拖动以批量粘贴)&lt;/color&gt;</QING_Settings_Btn_PasteColor_Tooltip>
@@ -99,8 +101,12 @@
 	<!-- 设置标签页 -->
 	<QING_Settings_Tab_General>首页</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>特性设置</QING_Settings_Tab_Traits>
+	<QING_Settings_Tab_Events>事件控制</QING_Settings_Tab_Events>
 	<QING_Settings_Tab_Other>其他</QING_Settings_Tab_Other>
 	<QING_Settings_Tab_AuthorNote>作者的话</QING_Settings_Tab_AuthorNote>
+	
+	<!-- 事件控制设置 -->
+	<QING_Settings_Events_NoEvents>暂未找到本Mod添加的事件</QING_Settings_Events_NoEvents>
 	
 	<!-- 特性通知设置 -->
 	<QING_Settings_Notification_Title>特性通知设置</QING_Settings_Notification_Title>
@@ -116,5 +122,6 @@
 	<QING_Settings_UI_ShowDisabledWorkTags>显示禁用工作</QING_Settings_UI_ShowDisabledWorkTags>
 	<QING_Settings_UI_ShowImmuneHediffs>显示免疫健康状态</QING_Settings_UI_ShowImmuneHediffs>
 	<QING_Settings_UI_ShowSkillForgetRate>显示技能遗忘速度</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_ShowQingMingBottomTab>显示青茗叙事者标签页</QING_Settings_UI_ShowQingMingBottomTab>
 	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态和技能遗忘速度信息</QING_Settings_UI_Info>
 </LanguageData>

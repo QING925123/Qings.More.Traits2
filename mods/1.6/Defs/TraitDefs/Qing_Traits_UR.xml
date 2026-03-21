@@ -408,9 +408,9 @@ UR:异常commonality0.01
 					<!--议价能力系数-->
 					<SocialImpact>1</SocialImpact>
 					<!--社交效果系数-->
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</ConversionPower>
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.3</ConversionPower>
 					<!--教化效果系数-->
-					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.5</ArrestSuccessChance>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.3</ArrestSuccessChance>
 					<!--拘捕成功率-->
 					<PawnBeauty>3</PawnBeauty>
 					<!--魅力-->
@@ -419,8 +419,8 @@ UR:异常commonality0.01
 				<skillGains>
 					<!--技能熟练度-->
 					<Social>8</Social>
-					<Shooting>-6</Shooting>
-					<Melee>-6</Melee>
+					<Shooting>-8</Shooting>
+					<Melee>-8</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -544,7 +544,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>全域感知</label>
-				<description>[PAWN_nameDef]的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。[PAWN_pronoun]的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉的受体密度也远超常人。\n\n其优势是处理速度：在同样一秒内，[PAWN_nameDef]能更早地完成对动态物体的轨迹预判，更精准地同步多肢体复杂操作，在混战中也能同时追踪更多目标。无论是操作精密仪器还是进行战术决策，[PAWN_pronoun]的思维反馈速度都因其极高的信息获取带宽而显著提升。\n\n&lt;color=#00FF00&gt;【健康状态】意识+100%&lt;/color&gt;
+				<description>[PAWN_nameDef]的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。[PAWN_pronoun]的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【健康状态】意识+100%&lt;/color&gt;
                 </description>
 				<statFactors>
 					<RestFallRateFactor>1.15</RestFallRateFactor>

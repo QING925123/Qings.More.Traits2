@@ -228,6 +228,17 @@ namespace QING_Traits
             {
                 WriteSettings();
             }
+            uiListing.Gap(5f);
+            
+            // 5. 显示青茗标签页
+            Rect showQingMingTabRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showQingMingTabRect);
+            bool showQingMingTab = Settings.ShowQingMingBottomTab;
+            Widgets.CheckboxLabeled(showQingMingTabRect, "    " + "QING_Settings_UI_ShowQingMingBottomTab".Translate(), ref Settings.ShowQingMingBottomTab);
+            if (Settings.ShowQingMingBottomTab != showQingMingTab)
+            {
+                WriteSettings();
+            }
 
             uiListing.Gap(8f);
 

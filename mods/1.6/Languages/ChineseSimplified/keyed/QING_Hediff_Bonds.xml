@@ -2,36 +2,6 @@
 <LanguageData>
 	<!--=============================================================== 健康状态组件-羁绊 ==========================================================-->
 	
-	<!-- 通缉犯共鸣羁绊 -->
-	<QING.EmpireFugitiveResonance.DisplayFull>{0}% (5/5)</QING.EmpireFugitiveResonance.DisplayFull>
-	<QING.EmpireFugitiveResonance.DisplayStage2>{0}% (3/3,{1}/5)</QING.EmpireFugitiveResonance.DisplayStage2>
-	<QING.EmpireFugitiveResonance.DisplayStage1>{0}% ({1}/3)</QING.EmpireFugitiveResonance.DisplayStage1>
-	
-	<!-- 通缉犯共鸣组件提示文本 -->
-	<QING.EmpireFugitiveResonance.TipFull>"法外五芒星"已激活 (等级二)</QING.EmpireFugitiveResonance.TipFull>
-	<QING.EmpireFugitiveResonance.TipStage2>"亡命三角"已激活 (等级一)\n距离"法外五芒星"还差 {0} 个不同通缉犯</QING.EmpireFugitiveResonance.TipStage2>
-	<QING.EmpireFugitiveResonance.TipStage1>共鸣未激活 (等级零)\n距离"亡命三角"还差 {0} 个不同通缉犯</QING.EmpireFugitiveResonance.TipStage1>
-	<QING.EmpireFugitiveResonance.TipCount>当前激活的不同通缉犯: {0} 个</QING.EmpireFugitiveResonance.TipCount>
-	<QING.EmpireFugitiveResonance.TipSeverity>组织规模: {0}%</QING.EmpireFugitiveResonance.TipSeverity>
-	<QING.EmpireFugitiveResonance.TipList>通缉犯列表:\n• 帝国通缉犯（匠师）\n• 帝国通缉犯（骑士）\n• 帝国通缉犯（军医）\n• 帝国通缉犯（弄臣）\n• 帝国通缉犯（农民）</QING.EmpireFugitiveResonance.TipList>
-	
-	<!-- 通缉犯共鸣消息提示 -->
-	<QING.EmpireFugitiveResonance.MessageTriple>"亡命三角"已激活！三种不同的帝国通缉犯力量在殖民地中产生共鸣！</QING.EmpireFugitiveResonance.MessageTriple>
-	<QING.EmpireFugitiveResonance.MessageFull>"法外五芒星"已激活！五种不同的帝国通缉犯力量在殖民地中产生强烈共鸣！</QING.EmpireFugitiveResonance.MessageFull>
-	<QING.EmpireFugitiveResonance.MessageDisconnected>帝国通缉犯共鸣已断开</QING.EmpireFugitiveResonance.MessageDisconnected>
-	
-    <!-- 机械师网络羁绊 -->
-	<QING.MechanistNetworkResonance.MessageTriple>三级网络已激活！三种不同的机械师网络在殖民地中产生共鸣！</QING.MechanistNetworkResonance.MessageTriple>
-	<QING.MechanistNetworkResonance.MessageFull>五级网络已激活！五种不同的机械师网络在殖民地中产生强烈共鸣！</QING.MechanistNetworkResonance.MessageFull>
-	<QING.MechanistNetworkResonance.MessageDisconnected>机械师网络连接已断开</QING.MechanistNetworkResonance.MessageDisconnected>
-	
-	<!-- 机械师网络组件提示文本 -->
-	<QING.MechanistNetworkResonance.TipFull>五级网络已激活（等级二）</QING.MechanistNetworkResonance.TipFull>
-	<QING.MechanistNetworkResonance.TipStage2>三级网络已激活（等级一）\n距离"五级网络"还差 {0} 个不同机械师网络</QING.MechanistNetworkResonance.TipStage2>
-	<QING.MechanistNetworkResonance.TipStage1>网络未连接（等级零）\n距离"三级网络"还差 {0} 个不同机械师特性拥有者</QING.MechanistNetworkResonance.TipStage1>
-	<QING.MechanistNetworkResonance.TipCount>当前激活的不同机械师特性拥有者可激活网络：{0} 个</QING.MechanistNetworkResonance.TipCount>
-	<QING.MechanistNetworkResonance.TipSeverity>网络规模：{0}%</QING.MechanistNetworkResonance.TipSeverity>
-	<QING.MechanistNetworkResonance.TraitList>机械师网络成员列表：\n• 巢都意识\n• 分控核心\n• 超载核心\n• 要塞协议\n• 物我同心</QING.MechanistNetworkResonance.TraitList>
 	
 	<!-- 机械师网络状态显示文本 -->
 	<QING.MechanistNetworkResonance.DisplayFull> ({0}%)</QING.MechanistNetworkResonance.DisplayFull>
@@ -61,20 +31,15 @@
 	<QING.CrossfireNetwork.DisplayStage1> ({0}/{1} 一级)</QING.CrossfireNetwork.DisplayStage1>
 	<QING.CrossfireNetwork.DisplayStage0> ({0}/{1})</QING.CrossfireNetwork.DisplayStage0>
 
-	<!-- 匠师同盟羁绊 -->
-	<QING.CraftsmanAlliance.DisplayLevel3>{0}% (5/5)</QING.CraftsmanAlliance.DisplayLevel3>
-	<QING.CraftsmanAlliance.DisplayLevel2>{0}% ({1}/5)</QING.CraftsmanAlliance.DisplayLevel2>
-	<QING.CraftsmanAlliance.DisplayLevel1>{0}/3</QING.CraftsmanAlliance.DisplayLevel1>
-	<QING.CraftsmanAlliance.TipLevel3>"匠师同盟"已激活 (等级三)</QING.CraftsmanAlliance.TipLevel3>
-	<QING.CraftsmanAlliance.TipLevel2>"匠师同盟"已激活 (等级二)\n距离"匠师同盟"等级三还差 {0} 个不同匠师</QING.CraftsmanAlliance.TipLevel2>
-	<QING.CraftsmanAlliance.TipLevel1>"匠师同盟"未激活 (等级一)\n距离"匠师同盟"等级二还差 {0} 个不同匠师</QING.CraftsmanAlliance.TipLevel1>
-	<QING.CraftsmanAlliance.TipCount>当前激活的不同匠师: {0} 个</QING.CraftsmanAlliance.TipCount>
-	<QING.CraftsmanAlliance.TipSeverity>同盟强度: {0}%</QING.CraftsmanAlliance.TipSeverity>
-	<QING.CraftsmanAlliance.TipList>匠师列表:\n• 营建之术\n• 粗手粗脚\n• 大巧若拙\n• 潮涌范式\n• 集约范式</QING.CraftsmanAlliance.TipList>
-	<QING.CraftsmanAlliance.MessageLevel2>"匠师同盟"已激活！三位匠师的技艺相互辉映，为殖民地带来了创造力的火花。</QING.CraftsmanAlliance.MessageLevel2>
-	<QING.CraftsmanAlliance.MessageLevel3>"匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。</QING.CraftsmanAlliance.MessageLevel3>
-	<QING.CraftsmanAlliance.MessageDisband>"匠师同盟"已解散。匠师们各自分散，曾经的协作精神暂时熄灭了。</QING.CraftsmanAlliance.MessageDisband>
+
 	
 	<!-- 匠师同盟品质提升 -->
 	<QING.CraftsmanAlliance.LegendaryCrafted>因匠师同盟技术交流，{0} 制作出了传奇物品 {1}！</QING.CraftsmanAlliance.LegendaryCrafted>
+	
+	<!-- 通用羁绊组件 -->
+	<QING.TraitBond.CurrentProgress>当前收集进度: {0}/{1}</QING.TraitBond.CurrentProgress>
+	<QING.TraitBond.NeededForNextStage>距离下个等级还需要 {0} 个特性</QING.TraitBond.NeededForNextStage>
+	<QING.TraitBond.TraitList>特性列表:</QING.TraitBond.TraitList>
+
+
 </LanguageData>

@@ -28,7 +28,7 @@
 		<defName>TraitExtractor</defName>
 		<label>特性提取剂</label>
 		<description>管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。
-	可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
+可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
 		<graphicData>
 			<texPath>Things/TraitExtractor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -40,7 +40,7 @@
 		<thingCategories>
 			<li>Drugs</li>
 		</thingCategories>
-		<tradeability>Buyable</tradeability>
+		<tradeability>All</tradeability>
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
 		</thingSetMakerTags>
@@ -81,7 +81,7 @@
 		<thingCategories>
 			<li>Drugs</li>
 		</thingCategories>
-		<tradeability>Buyable</tradeability>
+		<tradeability>All</tradeability>
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
 		</thingSetMakerTags>
@@ -220,39 +220,39 @@
 		</comps>
 	</ThingDef>
 	<!-- 鳞质革 - 强化版蜥蜴皮材料 -->
-	<ThingDef ParentName="LeatherBase">
-		<defName>QING_ScaleLeather</defName>
-		<label>鳞质革</label>
-		<description>一种特殊的鳞质皮革，表面覆盖着坚硬的鳞片结构。相比普通蜥蜴皮，鳞质革具有更强的抗切割能力，适合制作防护装备。</description>
-		<graphicData>
-			<texPath>Things/Item/Resource/Leather</texPath>
-			<graphicClass>Graphic_StackCount</graphicClass>
-			<color>(70,130,110)</color>
-		</graphicData>
-		<statBases>
-			<Beauty>-3</Beauty>
-			<MaxHitPoints>70</MaxHitPoints>
-			<DeteriorationRate>2</DeteriorationRate>
-			<Mass>0.04</Mass>
-			<Flammability>0.9</Flammability>
-			<MarketValue>3.5</MarketValue>
-			<StuffPower_Armor_Sharp>1.55</StuffPower_Armor_Sharp>
-			<StuffPower_Armor_Blunt>0.35</StuffPower_Armor_Blunt>
-			<StuffPower_Armor_Heat>1.6</StuffPower_Armor_Heat>
-			<StuffPower_Insulation_Cold>14</StuffPower_Insulation_Cold>
-			<StuffPower_Insulation_Heat>14</StuffPower_Insulation_Heat>
-		</statBases>
-		<stuffProps>
-			<categories>
-				<li>Leathery</li>
-			</categories>
-			<commonality>0.04</commonality>
-			<statFactors>
-				<MaxHitPoints>1.15</MaxHitPoints>
-				<Beauty>1.1</Beauty>
-			</statFactors>
-			<canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
-			<color>(70,130,110)</color>
-		</stuffProps>
-	</ThingDef>
+  <ThingDef ParentName="LeatherBase">
+    <defName>QING_ScaleLeather</defName>
+    <label>鳞质革</label>
+    <description>一种特殊的鳞质皮革，表面覆盖着坚硬的鳞片结构。相比普通蜥蜴皮，鳞质革具有更强的抗切割能力，适合制作防护装备。</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Leather</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(70,130,110)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-3</Beauty>
+      <MaxHitPoints>70</MaxHitPoints>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Mass>0.04</Mass>
+      <Flammability>0.9</Flammability>
+      <MarketValue>3.5</MarketValue>
+      <StuffPower_Armor_Sharp>1.55</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.35</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.6</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>14</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>14</StuffPower_Insulation_Heat>
+    </statBases>
+    <stuffProps>
+      <categories>
+        <li>Leathery</li>
+      </categories>
+      <commonality>0.04</commonality>
+      <statFactors>
+        <MaxHitPoints>1.15</MaxHitPoints>
+        <Beauty>1.1</Beauty>
+      </statFactors>
+      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
+      <color>(70,130,110)</color>
+    </stuffProps>
+  </ThingDef>
 </Defs>

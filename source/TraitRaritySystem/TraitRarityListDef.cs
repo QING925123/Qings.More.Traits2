@@ -13,13 +13,18 @@ namespace QING_Traits.TraitRaritySystem
     ///     &lt;rarity&gt;B&lt;/rarity&gt;
     ///     &lt;traitDefNames&gt;
     ///         &lt;li&gt;QING_Trait1&lt;/li&gt;
-    ///         &lt;li&gt;QING_Trait2&lt;/li&gt;
+    ///         &lt;li&gt;QING_Trait2:1&lt;/li&gt;  // 指定degree为1的特性
     ///     &lt;/traitDefNames&gt;
     /// &lt;/QING_Traits.TraitRaritySystem.TraitRarityListDef&gt;
     /// 
     /// 优先级：
     /// 1. 特性的 TraitRarityExtension（最高优先级）
     /// 2. TraitRarityListDef（列表定义）
+    /// 
+    /// 注意：
+    /// - traitDefNames支持两种格式："TraitDefName" 或 "TraitDefName:degree"
+    /// - 不指定degree时，该稀有度应用于特性的所有degree
+    /// - 指定degree时，该稀有度仅应用于指定的degree
     /// </summary>
     public class TraitRarityListDef : Def
     {
@@ -30,6 +35,8 @@ namespace QING_Traits.TraitRaritySystem
 
         /// <summary>
         /// 特性定义名称列表
+        /// 支持格式："TraitDefName" 或 "TraitDefName:degree"
+        /// 例如："DrugDesire" 或 "DrugDesire:2"
         /// </summary>
         public List<string> traitDefNames = new List<string>();
 

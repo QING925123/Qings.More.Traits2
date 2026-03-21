@@ -1189,7 +1189,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>酷热适应</label>
-				<description>长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_possessive}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。</description>
+				<description>长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_possessive}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。\n\n&lt;color=#00FF00&gt;【健康状态】在热浪时，感觉不到疲倦&lt;/color&gt;</description>
 				<statOffsets>
 					<ComfyTemperatureMax>45</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1198,6 +1198,19 @@ UR:异常commonality0.01
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Environmentaladaptation</hediffDef>
+						<requiredGameConditions>
+						<li>HeatWave</li>
+						</requiredGameConditions>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_HLSY</li>
@@ -1212,7 +1225,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>极寒适应</label>
-				<description>{PAWN_nameDef}的身体经过长期严寒环境的进化，{PAWN_possessive}能在暴风雪中自如活动而无需厚重保暖。{PAWN_possessive}的血液循环系统能有效防止四肢冻伤。在零下温度中，{PAWN_pronoun}反而比在常温环境下更加精力充沛.</description>
+				<description>{PAWN_nameDef}的身体经过长期严寒环境的进化，{PAWN_possessive}能在暴风雪中自如活动而无需厚重保暖。{PAWN_possessive}的血液循环系统能有效防止四肢冻伤。在零下温度中，{PAWN_pronoun}反而比在常温环境下更加精力充沛.\n\n&lt;color=#00FF00&gt;【健康状态】在寒流时，感觉不到疲倦&lt;/color&gt;</description>
 				<statOffsets>
 					<ComfyTemperatureMax>-15</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1221,6 +1234,22 @@ UR:异常commonality0.01
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Environmentaladaptation</hediffDef>
+						<requiredGameConditions>
+						<li>ColdSnap</li>
+						</requiredGameConditions>
+						
+
+
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_YRSY</li>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 骨头钥匙 - 苦难叙事者道具 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_BoneKey</defName>
+    <label>骨头钥匙</label>
+    <description>一把由神秘骨头制成的钥匙，散发着黑暗的气息。使用后将随机触发一个苦难事件，并获得300苦难点。只有勇敢或愚蠢的人才会使用它。</description>
+    <graphicData>
+      <texPath>Things/BoneKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>5000</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>QING_SufferingStorytellerItems</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompBoneKey</compClass>
+      </li>
+      <li Class="QING_Traits.CompProperties_TargetEffect_BoneKey"/>
+    </comps>
+  </ThingDef>
+</Defs>

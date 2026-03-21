@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 青茗叙事者底部标签页定义 -->
+  <MainButtonDef>
+    <defName>QING_QingMing</defName>
+    <label>苦难</label>
+    <description>打开苦难详情界面</description>
+    <workerClass>QING_Traits.Storytellers.QING_MainButtonWorker_QingMing</workerClass>
+    <order>80</order>
+    <minimized>True</minimized>
+    <iconPath>UI/Icons/Crow</iconPath>
+    <defaultHotKey>None</defaultHotKey>
+  </MainButtonDef>
+
+</Defs>

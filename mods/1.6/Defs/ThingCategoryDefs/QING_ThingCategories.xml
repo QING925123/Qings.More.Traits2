@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 苦难叙事者物品分类 -->
+  <ThingCategoryDef>
+    <defName>QING_SufferingStorytellerItems</defName>
+    <label>苦难叙事者物品</label>
+    <parent>Items</parent>
+  </ThingCategoryDef>
+</Defs>
