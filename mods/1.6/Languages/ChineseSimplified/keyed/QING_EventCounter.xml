@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- 事件计数器组件通用翻译 -->
+    <QING_EventCounter_Remaining>剩余{0}: {1}/{2}</QING_EventCounter_Remaining>
+    <QING_EventCounter_Rewards>达到计数将获得:</QING_EventCounter_Rewards>
+    <QING_EventCounter_RewardHediff>  - 状态: {0}</QING_EventCounter_RewardHediff>
+    <QING_EventCounter_RewardTrait>  - 特性: {0}</QING_EventCounter_RewardTrait>
+    <QING_EventCounter_RewardItem>  - 物品: {0} x{1}</QING_EventCounter_RewardItem>
+    <QING_EventCounter_Disappear>达到计数后消失</QING_EventCounter_Disappear>
+
+    <!-- 计数类型标签 -->
+    <QING_EventCounter_Type_Damage>受击次数</QING_EventCounter_Type_Damage>
+    <QING_EventCounter_Type_Kill>击杀次数</QING_EventCounter_Type_Kill>
+    <QING_EventCounter_Type_Eat>吃饭次数</QING_EventCounter_Type_Eat>
+    <QING_EventCounter_Type_Sick>生病次数</QING_EventCounter_Type_Sick>
+
+    <!-- 获得奖励提示 -->
+    <QING_EventCounter_GainedHediff>{PAWN}达到计数，获得了状态: {HEDIFF}</QING_EventCounter_GainedHediff>
+    <QING_EventCounter_GainedTrait>{PAWN}达到计数，获得了特性: {TRAIT}</QING_EventCounter_GainedTrait>
+    <QING_EventCounter_GainedItem>{PAWN}达到计数，获得了物品: {ITEM} x{COUNT}</QING_EventCounter_GainedItem>
+
+</LanguageData>

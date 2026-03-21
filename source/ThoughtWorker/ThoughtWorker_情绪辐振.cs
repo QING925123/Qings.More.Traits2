@@ -12,7 +12,11 @@ namespace QING_Traits
             if (p.story?.traits?.HasTrait(TraitDef.Named("QING_QXFZ")) == true)
                 return ThoughtState.Inactive;
 
-            // 2. 从缓存获取状态
+            // 2. 只对友方殖民者生效
+            if (p.Faction != Faction.OfPlayer)
+                return ThoughtState.Inactive;
+
+            // 3. 从缓存获取状态
             int stage = Qing_TraitManager.GetQXFZStage(p.Map);
             return stage >= 0 ? ThoughtState.ActiveAtStage(stage) : ThoughtState.Inactive;
         }

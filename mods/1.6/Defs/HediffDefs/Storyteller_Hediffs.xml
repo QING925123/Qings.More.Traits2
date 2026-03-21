@@ -10,8 +10,8 @@
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<scenarioCanAdd>true</scenarioCanAdd>
-		<defaultLabelColor>(0.8, 0.7, 1.0)</defaultLabelColor>
-		<!-- 淡紫 -->
+		<defaultLabelColor>(0.87, 0.27, 0.48)</defaultLabelColor>
+		<!-- 乌鸦紫 -->
 		<stages>
 			<li>
 				<disablesNeeds>
@@ -30,7 +30,8 @@
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<defaultLabelColor>(0.87, 0.27, 0.48)</defaultLabelColor>
+		<!-- 乌鸦紫 -->
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
 				<hediffGiveConfigs>
@@ -46,6 +47,42 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_WetMossLungs</defName>
+		<label>湿苔之肺</label>
+		<description>潮湿柔软的肺部每一次苔息都在构筑森林</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.87, 0.27, 0.48)</defaultLabelColor>
+		<!-- 乌鸦紫 -->
+		<comps>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>1000</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.2</healWoundsAmount>
+				<!-- 每次治疗10%的伤口严重程度 -->
+				<healWoundsSequential>false</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Breathing</capacity>
+						<offset>-0.2</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	
+	</HediffDef>
 
 	<HediffDef>
 		<defName>QING_Hediff_SilentMouth</defName>
@@ -54,7 +91,8 @@
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(0.6, 0.8, 0.9)</defaultLabelColor>
+		<defaultLabelColor>(0.87, 0.27, 0.48)</defaultLabelColor>
+		<!-- 乌鸦紫 -->
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_GiveSufferingPoints">
 				<intervalTicks>60000</intervalTicks>

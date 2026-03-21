@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- Event Counter Component General Translations -->
+    <QING_EventCounter_Remaining>Remaining {0}: {1}/{2}</QING_EventCounter_Remaining>
+    <QING_EventCounter_Rewards>Rewards on count threshold:</QING_EventCounter_Rewards>
+    <QING_EventCounter_RewardHediff>  - Hediff: {0}</QING_EventCounter_RewardHediff>
+    <QING_EventCounter_RewardTrait>  - Trait: {0}</QING_EventCounter_RewardTrait>
+    <QING_EventCounter_RewardItem>  - Item: {0} x{1}</QING_EventCounter_RewardItem>
+    <QING_EventCounter_Disappear>Disappears on count threshold</QING_EventCounter_Disappear>
+
+    <!-- Counter Type Labels -->
+    <QING_EventCounter_Type_Damage>damage hits</QING_EventCounter_Type_Damage>
+    <QING_EventCounter_Type_Kill>kills</QING_EventCounter_Type_Kill>
+    <QING_EventCounter_Type_Eat>meals</QING_EventCounter_Type_Eat>
+    <QING_EventCounter_Type_Sick>illnesses</QING_EventCounter_Type_Sick>
+
+    <!-- Reward Gained Notifications -->
+    <QING_EventCounter_GainedHediff>{PAWN} reached count threshold and gained hediff: {HEDIFF}</QING_EventCounter_GainedHediff>
+    <QING_EventCounter_GainedTrait>{PAWN} reached count threshold and gained trait: {TRAIT}</QING_EventCounter_GainedTrait>
+    <QING_EventCounter_GainedItem>{PAWN} reached count threshold and gained item: {ITEM} x{COUNT}</QING_EventCounter_GainedItem>
+
+</LanguageData>

@@ -15,6 +15,12 @@ namespace QING_Traits.Storytellers
             if (trait == null || trait.def == null)
                 return QING_Traits.TraitRaritySystem.RarityType.N;
 
+            var extension = trait.def.GetModExtension<QING_Traits.TraitRaritySystem.TraitRarityExtension>();
+            if (extension != null)
+            {
+                return extension.rarity;
+            }
+
             if (traitRarityCache == null)
             {
                 traitRarityCache = new Dictionary<string, QING_Traits.TraitRaritySystem.RarityType>();
@@ -44,13 +50,13 @@ namespace QING_Traits.Storytellers
                 }
             }
 
-            var extension = trait.def.GetModExtension<QING_Traits.TraitRaritySystem.TraitRarityExtension>();
-            if (extension != null)
+            string traitKey = $"{trait.def.defName}_{trait.Degree}";
+            if (traitRarityCache.TryGetValue(traitKey, out var rarityValue))
             {
-                return extension.rarity;
+                return rarityValue;
             }
 
-            if (traitRarityCache.TryGetValue(trait.def.defName, out var rarityValue))
+            if (traitRarityCache.TryGetValue(trait.def.defName, out rarityValue))
             {
                 return rarityValue;
             }

@@ -40,6 +40,6 @@ namespace QING_Traits
         /// <summary>
         /// 消息类型
         /// </summary>
-        public MessageTypeDef messageType = MessageTypeDefOf.PositiveEvent;
+        public MessageTypeDef messageType = null;
     }
 }

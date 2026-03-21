@@ -29,12 +29,20 @@ namespace QING_Traits.Storytellers
             {
                 SufferingRecordType.DailyTrait => "QING_Suffering_Type_DailyTrait".Translate(),
                 SufferingRecordType.Injury => "QING_Suffering_Type_Injury".Translate(),
-                SufferingRecordType.Breakdown => "QING_Suffering_Type_Breakdown".Translate(),
                 SufferingRecordType.Death => "QING_Suffering_Type_Death".Translate(),
-                SufferingRecordType.Kidnapped => "QING_Suffering_Type_Kidnapped".Translate(),
                 SufferingRecordType.FamilyLoss => "QING_Suffering_Type_FamilyLoss".Translate(),
                 SufferingRecordType.Illness => "QING_Suffering_Type_Illness".Translate(),
-                SufferingRecordType.Challenge => "QING_Suffering_Type_Challenge".Translate(),
+                SufferingRecordType.BuildingDestroyed => "QING_Suffering_Type_BuildingDestroyed".Translate(),
+                SufferingRecordType.Raid => "QING_Suffering_Type_Raid".Translate(),
+                SufferingRecordType.MechCluster => "QING_Suffering_Type_MechCluster".Translate(),
+                SufferingRecordType.AnimalDeath => "QING_Suffering_Type_AnimalDeath".Translate(),
+                SufferingRecordType.AnimalSick => "QING_Suffering_Type_AnimalSick".Translate(),
+                SufferingRecordType.PrisonerEscape => "QING_Suffering_Type_PrisonerEscape".Translate(),
+                SufferingRecordType.Airstrike => "QING_Suffering_Type_Airstrike".Translate(),
+                SufferingRecordType.RiskyGamble => "QING_Suffering_Type_RiskyGamble".Translate(),
+                SufferingRecordType.ThreatLevelIncrease => "QING_Suffering_Type_ThreatLevelIncrease".Translate(),
+                SufferingRecordType.RewardRefused => "QING_Suffering_Type_RewardRefused".Translate(),
+                SufferingRecordType.NewBTrait => "QING_Suffering_Type_NewBTrait".Translate(),
                 _ => type.ToString()
             };
         }

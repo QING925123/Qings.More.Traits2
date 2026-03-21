@@ -72,6 +72,7 @@ namespace QING_Traits.Storytellers
         private Vector2 dailyOutputScrollPosition = Vector2.zero;
         private Vector2 recentIncomeScrollPosition = Vector2.zero;
         private Vector2 contentScrollPosition = Vector2.zero;
+        private Vector2 acquisitionRulesScrollPosition = Vector2.zero;
 
         // 展开记录类型
         private readonly Dictionary<SufferingRecordType, bool> expandedRecordTypes = [];
@@ -88,7 +89,7 @@ namespace QING_Traits.Storytellers
         {
             try
             {
-                doCloseButton = true;
+                doCloseButton = false;
                 doCloseX = true;
                 forcePause = false;
                 absorbInputAroundWindow = true;

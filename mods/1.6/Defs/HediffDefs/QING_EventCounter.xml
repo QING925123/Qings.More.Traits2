@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <!-- 
+        事件计数器组件示例
+        支持多种计数类型：Damage(受击)、Kill(击杀)、Eat(吃饭)、Sick(生病)
+        可配置奖励：健康状态、特性、物品
+        可配置触发后行为：消失或重新计数
+    -->
+
+    <!-- 示例1：受击计数器 - 脆弱护盾 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_FragileShield</defName>
+        <label>脆弱护盾</label>
+        <description>一个脆弱的能量护盾，能抵挡5次攻击后破碎。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.2, 0.6, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Damage</counterType>
+                <maxCount>5</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>true</removeOnTrigger>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <!-- 示例2：击杀计数器 - 战斗狂热 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_BattleFrenzy</defName>
+        <label>战斗狂热</label>
+        <description>击杀10个敌人后进入狂热状态，获得战斗加成。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(1.0, 0.3, 0.2)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Kill</counterType>
+                <maxCount>10</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>false</removeOnTrigger>
+                <hediffRewards>
+                    <li>
+                        <hediffDef>QING_BattleFrenzyBuff</hediffDef>
+                        <severity>1.0</severity>
+                        <durationTicks>60000</durationTicks>
+                    </li>
+                </hediffRewards>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <!-- 示例3：吃饭计数器 - 暴食诅咒 -->
+    <!-- 注意：Gluttonous特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!--
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_GluttonyCurse</defName>
+        <label>暴食诅咒</label>
+        <description>吃下20顿饭后获得暴食特性。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
+        <isBad>true</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Eat</counterType>
+                <maxCount>20</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>true</removeOnTrigger>
+                <traitRewards>
+                    <li>
+                        <traitDef>Gluttonous</traitDef>
+                        <degree>0</degree>
+                    </li>
+                </traitRewards>
+            </li>
+        </comps>
+    </HediffDef>
+    -->
+
+    <!-- 示例4：生病计数器 - 病后重生 -->
+    <!-- 注意：FastLearner特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!--
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_AfterSicknessRebirth</defName>
+        <label>病后重生</label>
+        <description>生病3次后获得强化特性并掉落药物。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.3, 1.0, 0.3)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Sick</counterType>
+                <maxCount>3</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>true</removeOnTrigger>
+                <traitRewards>
+                    <li>
+                        <traitDef>FastLearner</traitDef>
+                        <degree>0</degree>
+                    </li>
+                </traitRewards>
+                <itemRewards>
+                    <li>
+                        <itemDef>MedicineHerbal</itemDef>
+                        <count>10</count>
+                    </li>
+                </itemRewards>
+            </li>
+        </comps>
+    </HediffDef>
+    -->
+
+    <!-- 示例5：多奖励 - 综合奖励护盾 -->
+    <!-- 注意：Tough特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!--
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_MultiRewardShield</defName>
+        <label>综合奖励护盾</label>
+        <description>承受8次攻击后，获得状态、特性和物品奖励。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Damage</counterType>
+                <maxCount>8</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>true</removeOnTrigger>
+                <hediffRewards>
+                    <li>
+                        <hediffDef>QING_TemporaryProtection</hediffDef>
+                        <severity>1.0</severity>
+                        <durationTicks>120000</durationTicks>
+                    </li>
+                </hediffRewards>
+                <traitRewards>
+                    <li>
+                        <traitDef>Tough</traitDef>
+                        <degree>0</degree>
+                    </li>
+                </traitRewards>
+                <itemRewards>
+                    <li>
+                        <itemDef>MedicineIndustrial</itemDef>
+                        <count>5</count>
+                    </li>
+                </itemRewards>
+            </li>
+        </comps>
+    </HediffDef>
+    -->
+
+    <!-- 示例6：循环计数器 - 无限战斗 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_InfiniteCombat</defName>
+        <label>无限战斗</label>
+        <description>每击杀5个敌人就获得战斗增益，可以无限循环。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(1.0, 0.8, 0.2)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Kill</counterType>
+                <maxCount>5</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>false</removeOnTrigger>
+                <hediffRewards>
+                    <li>
+                        <hediffDef>QING_CombatBoost</hediffDef>
+                        <severity>1.0</severity>
+                        <durationTicks>30000</durationTicks>
+                    </li>
+                </hediffRewards>
+            </li>
+        </comps>
+    </HediffDef>
+
+    <!-- 辅助健康状态：战斗狂热增益 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_BattleFrenzyBuff</defName>
+        <label>战斗狂热</label>
+        <description>战斗狂热状态，大幅提升战斗能力。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <statOffsets>
+                    <MeleeHitChance>0.2</MeleeHitChance>
+                    <ShootingAccuracyPawn>0.2</ShootingAccuracyPawn>
+                    <MeleeDamageFactor>0.3</MeleeDamageFactor>
+                </statOffsets>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <!-- 辅助健康状态：临时防护 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_TemporaryProtection</defName>
+        <label>临时防护</label>
+        <description>临时防护状态，减少受到的伤害。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <statOffsets>
+                    <IncomingDamageFactor>-0.3</IncomingDamageFactor>
+                </statOffsets>
+            </li>
+        </stages>
+    </HediffDef>
+
+    <!-- 辅助健康状态：战斗增益 -->
+    <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_CombatBoost</defName>
+        <label>战斗增益</label>
+        <description>战斗增益状态，提升战斗能力。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+        <isBad>false</isBad>
+        <stages>
+            <li>
+                <statOffsets>
+                    <MeleeHitChance>0.15</MeleeHitChance>
+                    <ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+                </statOffsets>
+            </li>
+        </stages>
+    </HediffDef>
+
+</Defs>

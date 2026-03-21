@@ -13,6 +13,9 @@ namespace QING_Traits
         // 技能引用计数管理
         private static Dictionary<Pawn, Dictionary<AbilityDef, int>> abilityRefCounts = new Dictionary<Pawn, Dictionary<AbilityDef, int>>();
 
+        // 情绪辐振缓存：Map -> (阶段, 情绪辐振者名称, 最后更新帧数)
+        private static Dictionary<Map, (int stage, string pawnName, int lastUpdateTick)> qxfzCache = new Dictionary<Map, (int, string, int)>();
+
         /// <summary>
         /// 当特性被添加时的处理逻辑
         /// </summary>
@@ -190,34 +193,110 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取情绪辐振阶段
+        /// 获取情绪辐振阶段（带缓存，每1000帧更新一次）
         /// </summary>
         public static int GetQXFZStage(Map map)
         {
             if (map == null) return -1;
 
-            // 简单实现：检查地图上是否有情绪辐振特性的角色
-            var qxfzPawns = map.mapPawns.FreeColonistsSpawned.Where(p => 
-                p.story?.traits?.allTraits != null && 
-                p.story.traits.allTraits.Any(t => t.def.defName == "QING_QXFZ")
-            ).ToList();
+            int currentTick = Find.TickManager.TicksGame;
+            const int updateInterval = 1000;
 
-            return qxfzPawns.Count > 0 ? 0 : -1;
+            // 检查缓存是否存在且未过期
+            if (qxfzCache.TryGetValue(map, out var cached) && currentTick - cached.lastUpdateTick < updateInterval)
+            {
+                return cached.stage;
+            }
+
+            // 重新计算
+            var result = CalculateQXFZStage(map);
+
+            // 更新缓存
+            qxfzCache[map] = (result.stage, result.pawnName, currentTick);
+
+            return result.stage;
         }
 
         /// <summary>
-        /// 获取情绪辐振角色名称
+        /// 计算情绪辐振阶段（取所有情绪辐振者中最低的心情阶段）
+        /// </summary>
+        private static (int stage, string pawnName) CalculateQXFZStage(Map map)
+        {
+            // 获取地图上拥有情绪辐振特性的角色
+            var qxfzPawns = map.mapPawns.FreeColonistsSpawned.Where(p =>
+                p.story?.traits?.allTraits != null &&
+                p.story.traits.allTraits.Any(t => t.def.defName == "QING_QXFZ")
+            ).ToList();
+
+            if (qxfzPawns.Count == 0) return (-1, "");
+
+            // 计算每个情绪辐振者的阶段，取最低的
+            int minStage = int.MaxValue;
+            string worstPawnName = "";
+
+            foreach (var pawn in qxfzPawns)
+            {
+                int stage = CalculatePawnQXFZStage(pawn);
+                if (stage < minStage)
+                {
+                    minStage = stage;
+                    worstPawnName = pawn.LabelShort;
+                }
+            }
+
+            return (minStage, worstPawnName);
+        }
+
+        /// <summary>
+        /// 计算单个角色的情绪辐振阶段
+        /// </summary>
+        private static int CalculatePawnQXFZStage(Pawn pawn)
+        {
+            // 优先检查是否处于精神崩溃状态
+            if (pawn.MentalStateDef != null)
+                return 4;
+
+            // 获取心情值（0.0-1.0）
+            float moodLevel = pawn.needs?.mood?.CurLevelPercentage ?? 0.5f;
+
+            // 根据心情值返回对应阶段
+            // Stage 0: 心情 > 80% (温暖)
+            if (moodLevel > 0.8f)
+                return 0;
+            // Stage 1: 50% < 心情 ≤ 80% (愉悦)
+            else if (moodLevel > 0.5f)
+                return 1;
+            // Stage 2: 20% < 心情 ≤ 50% (沉闷)
+            else if (moodLevel > 0.2f)
+                return 2;
+            // Stage 3: 心情 ≤ 20% (压抑)
+            else
+                return 3;
+        }
+
+        /// <summary>
+        /// 获取情绪辐振角色名称（从缓存获取）
         /// </summary>
         public static string GetQXFZNamer(Map map)
         {
             if (map == null) return "someone";
 
-            var qxfzPawns = map.mapPawns.FreeColonistsSpawned.Where(p => 
-                p.story?.traits?.allTraits != null && 
-                p.story.traits.allTraits.Any(t => t.def.defName == "QING_QXFZ")
-            ).ToList();
+            int currentTick = Find.TickManager.TicksGame;
+            const int updateInterval = 1000;
 
-            return qxfzPawns.FirstOrDefault()?.LabelShort ?? "someone";
+            // 检查缓存是否存在且未过期
+            if (qxfzCache.TryGetValue(map, out var cached) && currentTick - cached.lastUpdateTick < updateInterval)
+            {
+                return cached.pawnName;
+            }
+
+            // 重新计算
+            var result = CalculateQXFZStage(map);
+
+            // 更新缓存
+            qxfzCache[map] = (result.stage, result.pawnName, currentTick);
+
+            return result.pawnName;
         }
 
         #endregion

@@ -49,7 +49,7 @@ namespace QING_Traits
             Widgets.CheckboxLabeled(logRect, "    " + "QING_Settings_DebugLog".Translate(), ref Settings.ShowDebugLog);
             TooltipHandler.TipRegion(logRect, "QING_Settings_DebugLog_Desc".Translate());
 
-            curY += 80f;
+            curY += 100f;
 
             // --- 分组 2: 生存者特性限制 ---
             Rect section2Rect = new(0, curY, viewRect.width, 30f);

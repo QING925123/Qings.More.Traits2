@@ -303,7 +303,8 @@ namespace QING_Traits.TraitRaritySystem
 
         /// <summary>
         /// 构建列表稀有度缓存
-        /// 支持解析"TraitDefName"和"TraitDefName:degree"两种格式
+        /// 支持解析"TraitDefName"、"TraitDefName:degree"和"TraitDefName_degree"三种格式
+        /// 优先使用冒号分隔符，如果没有冒号则尝试下划线分隔符
         /// </summary>
         private static void BuildListRarityCache()
         {
@@ -318,18 +319,40 @@ namespace QING_Traits.TraitRaritySystem
                     // 跳过空条目
                     if (string.IsNullOrEmpty(traitEntry)) continue;
 
-                    // 解析特性条目，支持"TraitDefName"或"TraitDefName:degree"格式
-                    string[] parts = traitEntry.Split(':');
-                    if (parts.Length == 0 || string.IsNullOrEmpty(parts[0])) continue;
-
-                    string traitDefName = parts[0].Trim();
+                    // 解析特性条目，支持"TraitDefName"、"TraitDefName:degree"或"TraitDefName_degree"格式
+                    string traitDefName = traitEntry.Trim();
                     int degree = ALL_DEGREES;
 
-                    // 如果有冒号，解析degree值
-                    if (parts.Length > 1 && int.TryParse(parts[1].Trim(), out int parsedDegree))
+                    // 优先使用冒号分隔符（标准格式）
+                    if (traitDefName.Contains(":"))
                     {
-                        degree = parsedDegree;
+                        string[] parts = traitDefName.Split(':');
+                        if (parts.Length >= 2 && !string.IsNullOrEmpty(parts[0]))
+                        {
+                            traitDefName = parts[0].Trim();
+                            if (int.TryParse(parts[1].Trim(), out int parsedDegree))
+                            {
+                                degree = parsedDegree;
+                            }
+                        }
                     }
+                    // 如果没有冒号，尝试使用下划线分隔符（兼容旧格式）
+                    else if (traitDefName.Contains("_"))
+                    {
+                        // 检查是否是负数degree（如 SpeedOffset_-1）
+                        int lastUnderscoreIndex = traitDefName.LastIndexOf('_');
+                        string potentialDegreeStr = traitDefName.Substring(lastUnderscoreIndex + 1);
+
+                        // 尝试解析为整数（支持负数）
+                        if (int.TryParse(potentialDegreeStr, out int parsedDegree))
+                        {
+                            traitDefName = traitDefName.Substring(0, lastUnderscoreIndex);
+                            degree = parsedDegree;
+                        }
+                    }
+
+                    // 如果特性名或degree无效，跳过
+                    if (string.IsNullOrEmpty(traitDefName)) continue;
 
                     // 如果特性不在缓存中，创建新的字典
                     if (!listRarityCache.ContainsKey(traitDefName))

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <!-- Suffering Point Acquisition Reasons -->
+    <QING_Suffering_Injury>Colonist injured</QING_Suffering_Injury>
+    <QING_Suffering_Breakdown>Colonist mental breakdown</QING_Suffering_Breakdown>
+    <QING_Suffering_ColonistDeath>Colonist died</QING_Suffering_ColonistDeath>
+    <QING_Suffering_Kidnapped>Colonist kidnapped</QING_Suffering_Kidnapped>
+    <QING_Suffering_FamilyLoss>Colonist lost family member</QING_Suffering_FamilyLoss>
+    <QING_Suffering_Illness>Colonist fell ill</QING_Suffering_Illness>
+    <QING_Suffering_Addiction>Colonist became addicted</QING_Suffering_Addiction>
+    <QING_Suffering_LostLimb>Colonist lost limb/organ</QING_Suffering_LostLimb>
+    <QING_Suffering_RelationshipBreak>Colonist relationship broke</QING_Suffering_RelationshipBreak>
+    <QING_Suffering_SocialFight>Colonist had social fight</QING_Suffering_SocialFight>
+    <QING_Suffering_BuildingDestroyed>Building destroyed</QING_Suffering_BuildingDestroyed>
+    <QING_Suffering_MechCluster>Mech cluster event</QING_Suffering_MechCluster>
+    <QING_Suffering_AnimalDeath>Tamed animal died</QING_Suffering_AnimalDeath>
+    <QING_Suffering_AnimalSick>Tamed animal fell ill</QING_Suffering_AnimalSick>
+    <QING_Suffering_Raid>Colony raided</QING_Suffering_Raid>
+    <QING_Suffering_Airstrike>Airstrike/Pod raid</QING_Suffering_Airstrike>
+    <QING_Suffering_Insulted>Colonist was insulted</QING_Suffering_Insulted>
+    <QING_Suffering_RiskyGambleFailed>Got curse from risky gamble</QING_Suffering_RiskyGambleFailed>
+    <QING_Suffering_ThreatLevelIncrease>Threat level increased</QING_Suffering_ThreatLevelIncrease>
+    <QING_Suffering_RewardRefused>Refused Qingming's reward</QING_Suffering_RewardRefused>
+    <QING_Suffering_NewBTrait>Colonist gained new B-tier trait</QING_Suffering_NewBTrait>
+    <!-- Event Reasons -->
+    <QING_Suffering_Reason_Raid>Colony raided</QING_Suffering_Reason_Raid>
+    <QING_Suffering_Reason_MechCluster>Mech cluster event</QING_Suffering_Reason_MechCluster>
+    <QING_Suffering_Reason_Airstrike>Airstrike/Pod raid</QING_Suffering_Reason_Airstrike>
+    <QING_Suffering_Reason_ThreatLevelIncrease>Threat level increased</QING_Suffering_Reason_ThreatLevelIncrease>
+    <QING_Suffering_Reason_RewardRefused>Refused Qingming's reward</QING_Suffering_Reason_RewardRefused>
+    <QING_Suffering_Reason_RiskyGamble>Got curse from risky gamble</QING_Suffering_Reason_RiskyGamble>
+    <!-- Event Types -->
+    <QING_Suffering_Type_DailyTrait>Daily Trait</QING_Suffering_Type_DailyTrait>
+    <QING_Suffering_Type_Injury>Injury</QING_Suffering_Type_Injury>
+    <QING_Suffering_Type_Death>Death</QING_Suffering_Type_Death>
+    <QING_Suffering_Type_FamilyLoss>Lost Family Member</QING_Suffering_Type_FamilyLoss>
+    <QING_Suffering_Type_Illness>Illness</QING_Suffering_Type_Illness>
+    <QING_Suffering_Type_BuildingDestroyed>Building Destroyed</QING_Suffering_Type_BuildingDestroyed>
+    <QING_Suffering_Type_Raid>Colony Raided</QING_Suffering_Type_Raid>
+    <QING_Suffering_Type_MechCluster>Mech Cluster Event</QING_Suffering_Type_MechCluster>
+    <QING_Suffering_Type_AnimalDeath>Tamed Animal Died</QING_Suffering_Type_AnimalDeath>
+    <QING_Suffering_Type_AnimalSick>Tamed Animal Fell Ill</QING_Suffering_Type_AnimalSick>
+    <QING_Suffering_Type_PrisonerEscape>Prisoner Escaped</QING_Suffering_Type_PrisonerEscape>
+    <QING_Suffering_Type_Airstrike>Airstrike/Pod Raid</QING_Suffering_Type_Airstrike>
+    <QING_Suffering_Type_RiskyGamble>Got Curse From Risky Gamble</QING_Suffering_Type_RiskyGamble>
+    <QING_Suffering_Type_ThreatLevelIncrease>Threat Level Increased</QING_Suffering_Type_ThreatLevelIncrease>
+    <QING_Suffering_Type_RewardRefused>Refused Qingming's Reward</QING_Suffering_Type_RewardRefused>
+    <QING_Suffering_Type_NewBTrait>Colonist Gained New B-Tier Trait</QING_Suffering_Type_NewBTrait>
+</LanguageData>

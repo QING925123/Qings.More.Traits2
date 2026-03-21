@@ -10,12 +10,20 @@ namespace QING_Traits.Storytellers
     {
         DailyTrait,
         Injury,
-        Breakdown,
         Death,
-        Kidnapped,
-        FamilyLoss,
         Illness,
-        Challenge
+        FamilyLoss,
+        BuildingDestroyed,
+        Raid,
+        MechCluster,
+        AnimalDeath,
+        AnimalSick,
+        PrisonerEscape,
+        Airstrike,
+        RiskyGamble,
+        ThreatLevelIncrease,
+        RewardRefused,
+        NewBTrait
     }
 
     public class PawnDailyTraitDetail
@@ -46,7 +54,7 @@ namespace QING_Traits.Storytellers
         }
     }
 
-    public class SufferingPointRecord
+    public class SufferingPointRecord : IExposable
     {
         public int amount;
         public string reason;
@@ -65,6 +73,20 @@ namespace QING_Traits.Storytellers
             this.relatedPawn = relatedPawn;
             this.recordType = recordType;
             this.detailedReason = detailedReason;
+        }
+
+        public SufferingPointRecord()
+        {
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref amount, "amount", 0);
+            Scribe_Values.Look(ref reason, "reason");
+            Scribe_Values.Look(ref tick, "tick", 0);
+            Scribe_References.Look(ref relatedPawn, "relatedPawn");
+            Scribe_Values.Look(ref recordType, "recordType", SufferingRecordType.DailyTrait);
+            Scribe_Values.Look(ref detailedReason, "detailedReason");
         }
     }
 
@@ -106,6 +128,12 @@ namespace QING_Traits.Storytellers
         private int lastLogCleanupDay = 0;
         private bool dailyCalculationDone = false;
 
+        // 延后奖励相关字段
+        private Map postponedRewardMap;
+        private float postponedRewardValue;
+        private int postponedDaysUntilNextReward;
+        private bool hasPostponedReward = false;
+
         public GameComponent_QingMing(Game game)
         {
         }
@@ -137,6 +165,15 @@ namespace QING_Traits.Storytellers
             Scribe_Values.Look(ref bTraitCount, "bTraitCount", 0);
             Scribe_Values.Look(ref lastLogCleanupDay, "lastLogCleanupDay", 0);
             Scribe_Values.Look(ref dailyCalculationDone, "dailyCalculationDone", false);
+
+            // 保存和加载延后奖励相关数据
+            Scribe_References.Look(ref postponedRewardMap, "postponedRewardMap");
+            Scribe_Values.Look(ref postponedRewardValue, "postponedRewardValue", 0f);
+            Scribe_Values.Look(ref postponedDaysUntilNextReward, "postponedDaysUntilNextReward", 0);
+            Scribe_Values.Look(ref hasPostponedReward, "hasPostponedReward", false);
+
+            // 保存和加载苦难点事件监听器的数据
+            SufferingPointEventListener.Instance.ExposeData();
         }
 
         public override void GameComponentTick()
@@ -251,6 +288,19 @@ namespace QING_Traits.Storytellers
                     {
                         int oldLevel = currentDifficultyLevel;
                         currentDifficultyLevel = newThreatLevel;
+
+                        var context = new SufferingEventContext
+                        {
+                            Pawn = null,
+                            DetailedReason = $"{oldLevel} -> {newThreatLevel}",
+                            AdditionalData = new System.Collections.Generic.Dictionary<string, object>
+                            {
+                                { "oldLevel", oldLevel },
+                                { "newLevel", newThreatLevel }
+                            }
+                        };
+
+                        SufferingEventListenerRegistry.TriggerEvent("ThreatLevelIncrease", context);
 
                         TriggerDifficultyRaid(map, oldLevel, newThreatLevel);
                     }
@@ -750,6 +800,48 @@ namespace QING_Traits.Storytellers
                 result[record.recordType].Add(record);
             }
             return result;
+        }
+
+        /// <summary>
+        /// 延后奖励事件
+        /// </summary>
+        /// <param name="postponeTicks">延后的tick数（5小时 = 12500 ticks）</param>
+        public void PostponeReward(int postponeTicks, Map map, float rewardValue, int daysUntilNextReward)
+        {
+            // 保存延后奖励信息
+            postponedRewardMap = map;
+            postponedRewardValue = rewardValue;
+            postponedDaysUntilNextReward = daysUntilNextReward;
+            hasPostponedReward = true;
+
+            // 将上次奖励时间向后推迟指定tick数
+            lastRewardTick += postponeTicks;
+
+            // 创建延后奖励信件
+            Letter_QingMingPostponedReward letter = new Letter_QingMingPostponedReward();
+            letter.Label = "QING_Letter_PostponedReward_Label".Translate();
+            letter.Text = "QING_Letter_PostponedReward_Text".Translate();
+            letter.def = LetterDefOf.PositiveEvent;
+            letter.lookTargets = null;
+            Find.LetterStack.ReceiveLetter(letter);
+        }
+
+        public void OpenPostponedRewardWindow()
+        {
+            if (!hasPostponedReward || postponedRewardMap == null)
+                return;
+
+            Find.WindowStack.Add(new Window_QingMingRewardChoice(postponedRewardMap, postponedRewardValue, postponedDaysUntilNextReward, this));
+
+            // 不在这里清除延后奖励信息，而是在玩家选择奖励后清除
+        }
+
+        public void ClearPostponedReward()
+        {
+            hasPostponedReward = false;
+            postponedRewardMap = null;
+            postponedRewardValue = 0f;
+            postponedDaysUntilNextReward = 0;
         }
     }
 }

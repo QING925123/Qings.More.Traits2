@@ -412,19 +412,27 @@
   <!-- 详细规则 -->
   <QING_Suffering_DetailedRules_Title>详细规则</QING_Suffering_DetailedRules_Title>
   <QING_Suffering_AcquisitionRules_Daily_Title>特性每日产出规则：</QING_Suffering_AcquisitionRules_Daily_Title>
-  <QING_Suffering_DetailedRules_B>• B级负面特性：每日+3苦难值</QING_Suffering_DetailedRules_B>
-  <QING_Suffering_DetailedRules_N>• N级普通特性：每日+1苦难值</QING_Suffering_DetailedRules_N>
-  <QING_Suffering_DetailedRules_R>• R级正面特性：每日-1苦难值</QING_Suffering_DetailedRules_R>
-  <QING_Suffering_DetailedRules_SR>• SR级正面特性：每日-3苦难值</QING_Suffering_DetailedRules_SR>
-  <QING_Suffering_DetailedRules_SSR>• SSR级正面特性：每日-6苦难值</QING_Suffering_DetailedRules_SSR>
-  <QING_Suffering_DetailedRules_UR>• UR级正面特性：每日-10苦难值</QING_Suffering_DetailedRules_UR>
+  <QING_Suffering_DetailedRules_B> B级负面特性：每日+3苦难值</QING_Suffering_DetailedRules_B>
+  <QING_Suffering_DetailedRules_N> N级普通特性：每日+1苦难值</QING_Suffering_DetailedRules_N>
+  <QING_Suffering_DetailedRules_R> R级正面特性：每日-1苦难值</QING_Suffering_DetailedRules_R>
+  <QING_Suffering_DetailedRules_SR> SR级正面特性：每日-3苦难值</QING_Suffering_DetailedRules_SR>
+  <QING_Suffering_DetailedRules_SSR> SSR级正面特性：每日-6苦难值</QING_Suffering_DetailedRules_SSR>
+  <QING_Suffering_DetailedRules_UR> UR级正面特性：每日-10苦难值</QING_Suffering_DetailedRules_UR>
   <QING_Suffering_AcquisitionRules_Events_Title>事件获取规则（检测到立即加成到总量）：</QING_Suffering_AcquisitionRules_Events_Title>
-  <QING_Suffering_AcquisitionRules_Injury>• 殖民者受伤：+1苦难值</QING_Suffering_AcquisitionRules_Injury>
-  <QING_Suffering_AcquisitionRules_Breakdown>• 殖民者崩溃：+10苦难值</QING_Suffering_AcquisitionRules_Breakdown>
-  <QING_Suffering_AcquisitionRules_Death>• 殖民者死亡：+100苦难值</QING_Suffering_AcquisitionRules_Death>
-  <QING_Suffering_AcquisitionRules_Kidnapped>• 殖民者被绑架：+30苦难值</QING_Suffering_AcquisitionRules_Kidnapped>
-  <QING_Suffering_AcquisitionRules_FamilyLoss>• 失去亲人：+50苦难值</QING_Suffering_AcquisitionRules_FamilyLoss>
-  <QING_Suffering_AcquisitionRules_Illness>• 殖民者生病：+15苦难值</QING_Suffering_AcquisitionRules_Illness>
+  <QING_Suffering_AcquisitionRules_Injury> 殖民者受伤：+1苦难值</QING_Suffering_AcquisitionRules_Injury>
+  <QING_Suffering_AcquisitionRules_Death> 殖民者死亡：+100苦难值</QING_Suffering_AcquisitionRules_Death>
+  <QING_Suffering_AcquisitionRules_FamilyLoss> 失去亲人：+30苦难值</QING_Suffering_AcquisitionRules_FamilyLoss>
+  <QING_Suffering_AcquisitionRules_Illness> 殖民者生病：+15苦难值</QING_Suffering_AcquisitionRules_Illness>
+  <QING_Suffering_AcquisitionRules_BuildingDestroyed> 建筑被摧毁：+5苦难值</QING_Suffering_AcquisitionRules_BuildingDestroyed>
+  <QING_Suffering_AcquisitionRules_MechCluster> 机械集群事件：+50苦难值</QING_Suffering_AcquisitionRules_MechCluster>
+  <QING_Suffering_AcquisitionRules_AnimalDeath> 养殖动物死亡：+8苦难值</QING_Suffering_AcquisitionRules_AnimalDeath>
+  <QING_Suffering_AcquisitionRules_AnimalSick> 养殖动物生病：+5苦难值</QING_Suffering_AcquisitionRules_AnimalSick>
+  <QING_Suffering_AcquisitionRules_Raid> 殖民地遭受袭击：+30苦难值</QING_Suffering_AcquisitionRules_Raid>
+  <QING_Suffering_AcquisitionRules_Airstrike> 空袭/空投舱袭击：+50苦难值</QING_Suffering_AcquisitionRules_Airstrike>
+  <QING_Suffering_AcquisitionRules_RiskyGambleFailed> 使用风险的赌注获得诅咒：+50苦难值</QING_Suffering_AcquisitionRules_RiskyGambleFailed>
+  <QING_Suffering_AcquisitionRules_ThreatLevelIncrease> 威胁等级提升：+100/级苦难值</QING_Suffering_AcquisitionRules_ThreatLevelIncrease>
+  <QING_Suffering_AcquisitionRules_RewardRefused> 拒绝青茗的奖励：+50苦难值</QING_Suffering_AcquisitionRules_RewardRefused>
+  <QING_Suffering_AcquisitionRules_NewBTrait> 殖民者产生新B级特性：+15苦难值</QING_Suffering_AcquisitionRules_NewBTrait>
   
   <!-- 每日产出明细格式 -->
   <QING_Suffering_DailyOutput_PawnTrait>{0}拥有{1}，产出{2:+0;-0}苦难值</QING_Suffering_DailyOutput_PawnTrait>
@@ -455,22 +463,37 @@
   <QING_Suffering_NoDetails>暂无明细</QING_Suffering_NoDetails>
 
   <!-- 记录类型 -->
-  <QING_Suffering_Type_DailyTrait>每日特性</QING_Suffering_Type_DailyTrait>
+
   <QING_Suffering_Type_Injury>受伤</QING_Suffering_Type_Injury>
-  <QING_Suffering_Type_Breakdown>崩溃</QING_Suffering_Type_Breakdown>
   <QING_Suffering_Type_Death>死亡</QING_Suffering_Type_Death>
-  <QING_Suffering_Type_Kidnapped>被绑架</QING_Suffering_Type_Kidnapped>
   <QING_Suffering_Type_FamilyLoss>失去亲人</QING_Suffering_Type_FamilyLoss>
   <QING_Suffering_Type_Illness>生病</QING_Suffering_Type_Illness>
-  <QING_Suffering_Type_Challenge>挑战</QING_Suffering_Type_Challenge>
+  <QING_Suffering_Type_BuildingDestroyed>建筑被摧毁</QING_Suffering_Type_BuildingDestroyed>
+  <QING_Suffering_Type_Raid>袭击</QING_Suffering_Type_Raid>
+  <QING_Suffering_Type_MechCluster>机械集群</QING_Suffering_Type_MechCluster>
+  <QING_Suffering_Type_AnimalDeath>动物死亡</QING_Suffering_Type_AnimalDeath>
+  <QING_Suffering_Type_AnimalSick>动物生病</QING_Suffering_Type_AnimalSick>
+  <QING_Suffering_Type_Airstrike>空袭</QING_Suffering_Type_Airstrike>
+  <QING_Suffering_Type_RiskyGamble>赌局失败</QING_Suffering_Type_RiskyGamble>
+  <QING_Suffering_Type_ThreatLevelIncrease>威胁等级提升</QING_Suffering_Type_ThreatLevelIncrease>
+  <QING_Suffering_Type_RewardRefused>拒绝奖励</QING_Suffering_Type_RewardRefused>
+  <QING_Suffering_Type_NewBTrait>新B级特性</QING_Suffering_Type_NewBTrait>
 
   <!-- 事件原因 -->
   <QING_Suffering_Reason_Injury>受伤</QING_Suffering_Reason_Injury>
-  <QING_Suffering_Reason_Breakdown>精神崩溃</QING_Suffering_Reason_Breakdown>
   <QING_Suffering_Reason_Death>死亡</QING_Suffering_Reason_Death>
-  <QING_Suffering_Reason_Kidnapped>被绑架</QING_Suffering_Reason_Kidnapped>
   <QING_Suffering_Reason_FamilyLoss>失去亲人</QING_Suffering_Reason_FamilyLoss>
   <QING_Suffering_Reason_Illness>生病</QING_Suffering_Reason_Illness>
+  <QING_Suffering_Reason_AnimalDeath>动物死亡</QING_Suffering_Reason_AnimalDeath>
+  <QING_Suffering_Reason_AnimalSick>动物生病</QING_Suffering_Reason_AnimalSick>
+  <QING_Suffering_Reason_BuildingDestroyed>建筑被摧毁</QING_Suffering_Reason_BuildingDestroyed>
+  <QING_Suffering_Reason_Raid>袭击</QING_Suffering_Reason_Raid>
+  <QING_Suffering_Reason_MechCluster>机械集群</QING_Suffering_Reason_MechCluster>
+  <QING_Suffering_Reason_Airstrike>空袭</QING_Suffering_Reason_Airstrike>
+  <QING_Suffering_Reason_RiskyGamble>赌局失败</QING_Suffering_Reason_RiskyGamble>
+  <QING_Suffering_Reason_ThreatLevelIncrease>威胁等级提升</QING_Suffering_Reason_ThreatLevelIncrease>
+  <QING_Suffering_Reason_RewardRefused>拒绝奖励</QING_Suffering_Reason_RewardRefused>
+  <QING_Suffering_Reason_NewBTrait>新B级特性</QING_Suffering_Reason_NewBTrait>
 
   <!-- 获取规则说明 -->
   <QING_Suffering_AcquisitionRules_Title>获取规则</QING_Suffering_AcquisitionRules_Title>
@@ -496,4 +519,9 @@
   <QING_GiveSufferingPoints_Config>每{0}获取{1}苦难点，剩余{2}</QING_GiveSufferingPoints_Config>
   <QING_GiveSufferingPoints_Message>{PAWN}的{0}触发了苦难点获取，获得{1}苦难点</QING_GiveSufferingPoints_Message>
 
+  <!-- ========== 延后奖励信件 ========== -->
+  <QING_Letter_PostponedReward_Label>延后的赏赐</QING_Letter_PostponedReward_Label>
+  <QING_Letter_PostponedReward_Text>青茗的赏赐已经延后。点击此信件可以重新打开奖励选择界面。
+
+"时间...是最无情的，也是最仁慈的，"青茗低语道，"好好把握这次机会吧。"</QING_Letter_PostponedReward_Text>
 </LanguageData>

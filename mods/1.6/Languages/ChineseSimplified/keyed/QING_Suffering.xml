@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <!-- 苦难点获取原因 -->
+    <QING_Suffering_Injury>殖民者受伤</QING_Suffering_Injury>
+    <QING_Suffering_Breakdown>殖民者精神崩溃</QING_Suffering_Breakdown>
+    <QING_Suffering_ColonistDeath>殖民者死亡</QING_Suffering_ColonistDeath>
+    <QING_Suffering_Kidnapped>殖民者被绑架</QING_Suffering_Kidnapped>
+    <QING_Suffering_FamilyLoss>殖民者失去亲人</QING_Suffering_FamilyLoss>
+    <QING_Suffering_Illness>殖民者生病</QING_Suffering_Illness>
+    <QING_Suffering_Addiction>殖民者成瘾</QING_Suffering_Addiction>
+    <QING_Suffering_LostLimb>殖民者失去肢体/器官</QING_Suffering_LostLimb>
+    <QING_Suffering_RelationshipBreak>殖民者恋爱关系破裂</QING_Suffering_RelationshipBreak>
+    <QING_Suffering_SocialFight>殖民者发生社交斗殴</QING_Suffering_SocialFight>
+    <QING_Suffering_BuildingDestroyed>建筑被摧毁</QING_Suffering_BuildingDestroyed>
+    <QING_Suffering_MechCluster>机械集群事件</QING_Suffering_MechCluster>
+    <QING_Suffering_AnimalDeath>养殖动物死亡</QING_Suffering_AnimalDeath>
+    <QING_Suffering_AnimalSick>养殖动物生病</QING_Suffering_AnimalSick>
+    <QING_Suffering_Raid>殖民地遭受袭击</QING_Suffering_Raid>
+    <QING_Suffering_Airstrike>空袭/空投舱袭击</QING_Suffering_Airstrike>
+    <QING_Suffering_Insulted>殖民者被侮辱</QING_Suffering_Insulted>
+    <QING_Suffering_RiskyGambleFailed>使用风险的赌注获得诅咒</QING_Suffering_RiskyGambleFailed>
+    <QING_Suffering_ThreatLevelIncrease>威胁等级提升</QING_Suffering_ThreatLevelIncrease>
+    <QING_Suffering_RewardRefused>拒绝青茗的奖励</QING_Suffering_RewardRefused>
+    <QING_Suffering_NewBTrait>殖民者产生新B级特性</QING_Suffering_NewBTrait>
+    <!-- 事件原因 -->
+    <QING_Suffering_Reason_Raid>殖民地遭受袭击</QING_Suffering_Reason_Raid>
+    <QING_Suffering_Reason_MechCluster>机械集群事件</QING_Suffering_Reason_MechCluster>
+    <QING_Suffering_Reason_Airstrike>空袭/空投舱袭击</QING_Suffering_Reason_Airstrike>
+    <QING_Suffering_Reason_ThreatLevelIncrease>威胁等级提升</QING_Suffering_Reason_ThreatLevelIncrease>
+    <QING_Suffering_Reason_RewardRefused>拒绝青茗的奖励</QING_Suffering_Reason_RewardRefused>
+    <QING_Suffering_Reason_RiskyGamble>使用风险的赌注获得诅咒</QING_Suffering_Reason_RiskyGamble>
+    <!-- 事件类型 -->
+    <QING_Suffering_Type_DailyTrait>每日特性</QING_Suffering_Type_DailyTrait>
+    <QING_Suffering_Type_Injury>受伤</QING_Suffering_Type_Injury>
+    <QING_Suffering_Type_Death>死亡</QING_Suffering_Type_Death>
+    <QING_Suffering_Type_FamilyLoss>失去亲人</QING_Suffering_Type_FamilyLoss>
+    <QING_Suffering_Type_Illness>生病</QING_Suffering_Type_Illness>
+    <QING_Suffering_Type_BuildingDestroyed>建筑被摧毁</QING_Suffering_Type_BuildingDestroyed>
+    <QING_Suffering_Type_Raid>殖民地遭受袭击</QING_Suffering_Type_Raid>
+    <QING_Suffering_Type_MechCluster>机械集群事件</QING_Suffering_Type_MechCluster>
+    <QING_Suffering_Type_AnimalDeath>养殖动物死亡</QING_Suffering_Type_AnimalDeath>
+    <QING_Suffering_Type_AnimalSick>养殖动物生病</QING_Suffering_Type_AnimalSick>
+    <QING_Suffering_Type_PrisonerEscape>囚犯逃跑</QING_Suffering_Type_PrisonerEscape>
+    <QING_Suffering_Type_Airstrike>空袭/空投舱袭击</QING_Suffering_Type_Airstrike>
+    <QING_Suffering_Type_RiskyGamble>使用风险的赌注获得诅咒</QING_Suffering_Type_RiskyGamble>
+    <QING_Suffering_Type_ThreatLevelIncrease>威胁等级提升</QING_Suffering_Type_ThreatLevelIncrease>
+    <QING_Suffering_Type_RewardRefused>拒绝青茗的奖励</QING_Suffering_Type_RewardRefused>
+    <QING_Suffering_Type_NewBTrait>殖民者产生新B级特性</QING_Suffering_Type_NewBTrait>
+</LanguageData>

@@ -103,18 +103,18 @@ namespace QING_Traits.Storytellers
             curY += 15f;
 
             // 特性数量统计
-            curY = DrawTraitLevelStats(new(0f, curY, scrollRect.width, 450f), component);
+            curY = DrawTraitLevelStats(new(0f, curY, scrollRect.width, 600f), component);
             curY += 15f;
 
             // 获取规则说明
-            DrawAcquisitionRules(new(0f, curY, scrollRect.width, 420f));
+            DrawAcquisitionRules(new(0f, curY, scrollRect.width, 500f));
 
             Widgets.EndScrollView();
         }
 
         private float CalculateOverviewContentHeight(GameComponent_QingMing component)
         {
-            float height = 150f + 15f + 450f + 15f + 442f;
+            float height = 150f + 15f + 600f + 15f + 800f;
             return height;
         }
 
@@ -162,6 +162,27 @@ namespace QING_Traits.Storytellers
             float x = rect.x + 10f;
             float width = rect.width - 20f;
 
+            // 绘制表头
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            GUI.color = new Color(0.8f, 0.8f, 0.8f);
+            
+            // 表头背景
+            Rect headerBgRect = new(x, y, width, 26f);
+            GUI.color = new Color(0.3f, 0.3f, 0.3f);
+            Widgets.DrawBoxSolid(headerBgRect, GUI.color);
+            GUI.color = new Color(0.8f, 0.8f, 0.8f);
+            
+            // 表头文字
+            Widgets.Label(new Rect(x + 5f, y + 4f, 100f, 18f), "特性");
+            Widgets.Label(new Rect(x + 110f, y + 4f, 50f, 18f), "数量");
+            Widgets.Label(new Rect(x + 165f, y + 4f, 50f, 18f), "加成");
+            
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            
+            y += 26f;
+
             var traitCountByRarity = component.GetTraitCountByRarity();
             var dailyOutputByRarity = component.GetDailyOutputByRarity();
 
@@ -202,12 +223,15 @@ namespace QING_Traits.Storytellers
                     }
 
                     string outputStr = FormatSignedNumber(output);
-                    Color outputColor = output > 0 ? Color.red : (output < 0 ? Color.green : Color.white);
+                    Color outputColor = output > 0 ? Color.green : (output < 0 ? Color.red : Color.white);
 
-                    Rect nameRect = new(x, y, 60f, 24f);
-                    Rect countRect = new(x + 65f, y, 50f, 24f);
-                    Rect outputRect = new(x + 115f, y, 45f, 24f);
+                    Rect nameRect = new(x + 5f, y, 100f, 30f);
+                    Rect countRect = new(x + 110f, y, 50f, 30f);
+                    Rect outputRect = new(x + 165f, y, 50f, 30f);
 
+                    // 设置垂直居中对齐
+                    Text.Anchor = TextAnchor.MiddleLeft;
+                    
                     GUI.color = rarityColor;
                     Widgets.Label(nameRect, ("QING_Suffering_Rarity_" + rarity).Translate());
                     GUI.color = Color.white;
@@ -219,16 +243,20 @@ namespace QING_Traits.Storytellers
                     GUI.color = Color.white;
                     Text.Anchor = TextAnchor.UpperLeft;
 
-                    y += 24f;
+                    y += 30f;
                 }
             }
 
             y += 10f;
             string totalStr = FormatSignedNumber(totalDailyChange);
-            Color totalColor = totalDailyChange > 0 ? Color.red : (totalDailyChange < 0 ? Color.green : Color.white);
+            Color totalColor = Color.white;
+            Text.Font = GameFont.Medium;
+            Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = totalColor;
-            Widgets.Label(new Rect(x, y, width, 25f), "QING_Suffering_TotalDailyChange".Translate(totalStr, totalTraitCount));
+            Widgets.Label(new Rect(x, y, width, 30f), "QING_Suffering_TotalDailyChange".Translate(totalStr, totalTraitCount));
             GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Font = GameFont.Small;
 
             return rect.height;
         }
@@ -259,9 +287,18 @@ namespace QING_Traits.Storytellers
             Widgets.Label(titleRect, "QING_Suffering_DetailedRules_Title".Translate());
             Text.Font = GameFont.Small;
 
-            float y = rect.y + 50f;
-            float x = rect.x + 10f;
-            float width = rect.width - 20f;
+            // 计算内容高度
+            float contentHeight = 800f;
+
+            // 创建滚动区域
+            Rect scrollOutRect = new(rect.x + 10f, rect.y + 50f, rect.width - 20f, rect.height - 60f);
+            Rect scrollRect = new(0f, 0f, scrollOutRect.width, contentHeight);
+
+            Widgets.BeginScrollView(scrollOutRect, ref acquisitionRulesScrollPosition, scrollRect);
+
+            float y = 0f;
+            float x = 0f;
+            float width = scrollRect.width;
 
             // 特性每日产出规则
             Widgets.Label(new(x, y, width, 22f), "QING_Suffering_AcquisitionRules_Daily_Title".Translate());
@@ -285,15 +322,35 @@ namespace QING_Traits.Storytellers
 
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Injury".Translate());
             y += 22f;
-            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Breakdown".Translate());
-            y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Death".Translate());
-            y += 22f;
-            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Kidnapped".Translate());
             y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_FamilyLoss".Translate());
             y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Illness".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_BuildingDestroyed".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_MechCluster".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_AnimalDeath".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_AnimalSick".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Raid".Translate());
+            y += 22f;
+
+           
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Airstrike".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_RiskyGambleFailed".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_ThreatLevelIncrease".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_RewardRefused".Translate());
+            y += 22f;
+            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_NewBTrait".Translate());
+
+            Widgets.EndScrollView();
 
             return rect.height;
         }
@@ -431,6 +488,10 @@ namespace QING_Traits.Storytellers
 
             foreach (SufferingRecordType type in System.Enum.GetValues(typeof(SufferingRecordType)))
             {
+                // 过滤掉每日特性类型，避免重复计算
+                if (type == SufferingRecordType.DailyTrait)
+                    continue;
+
                 if (!recordsByType.ContainsKey(type) || recordsByType[type] == null || recordsByType[type].Count == 0)
                     continue;
 

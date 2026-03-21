@@ -14,18 +14,21 @@ namespace QING_Traits.Storytellers
         private readonly Map map;
         private readonly float rewardValue;
         private readonly int daysUntilNextReward;
+        private readonly GameComponent_QingMing gameComponent;
         private readonly RewardOption[] rewardOptions;
+        private bool rewardChosen = false;
 
         private const float WindowWidth = 900f;
-        private const float WindowHeight = 680f;
+        private const float WindowHeight = 750f;
         private const float OptionWidth = 250f;
-        private const float OptionHeight = 500f;
+        private const float OptionHeight = 520f;
 
-        public Window_QingMingRewardChoice(Map mapParam, float rewardValueParam, int daysUntilNextRewardParam)
+        public Window_QingMingRewardChoice(Map mapParam, float rewardValueParam, int daysUntilNextRewardParam, GameComponent_QingMing gameComponentParam = null)
         {
             map = mapParam;
             rewardValue = rewardValueParam;
             daysUntilNextReward = daysUntilNextRewardParam;
+            gameComponent = gameComponentParam;
 
             forcePause = true;
             preventSave = true;
@@ -105,21 +108,13 @@ namespace QING_Traits.Storytellers
         {
             float buttonWidth = 200f;
             float buttonHeight = 40f;
-            float gap = 20f;
-            float totalWidth = (buttonWidth * 2) + gap;
-            float startX = (rect.width - totalWidth) / 2f;
+            float startX = (rect.width - buttonWidth) / 2f;
             float startY = rect.y + (rect.height - buttonHeight) / 2f;
 
             Rect postponeButton = new(startX, startY, buttonWidth, buttonHeight);
             if (Widgets.ButtonText(postponeButton, "QING_Reward_Postpone".Translate()))
             {
                 OnPostpone();
-            }
-
-            Rect declineButton = new(startX + buttonWidth + gap, startY, buttonWidth, buttonHeight);
-            if (Widgets.ButtonText(declineButton, "QING_Reward_Decline".Translate()))
-            {
-                OnDecline();
             }
         }
 
@@ -147,6 +142,12 @@ namespace QING_Traits.Storytellers
 
         private void OnRewardSelected(RewardOption option)
         {
+            rewardChosen = true;
+
+            // 先关闭窗口
+            Close(true);
+
+            // 然后处理奖励逻辑
             switch (option.type)
             {
                 case RewardType.StableGift:
@@ -160,19 +161,41 @@ namespace QING_Traits.Storytellers
                     break;
             }
 
-            Close(true);
+            // 清除延后奖励信息
+            gameComponent?.ClearPostponedReward();
         }
 
         private void OnPostpone()
         {
-            Messages.Message("QING_Reward_Postponed".Translate(), MessageTypeDefOf.SilentInput);
+            rewardChosen = true;
+
+            // 先关闭窗口
             Close(true);
+
+            // 获取游戏组件
+            var currentGameComponent = gameComponent ?? GameComponent_QingMing.Instance;
+            if (currentGameComponent != null)
+            {
+                // 设置延后时间：5小时 = 5 * 2500 ticks = 12500 ticks
+                currentGameComponent.PostponeReward(12500, map, rewardValue, daysUntilNextReward);
+            }
         }
 
-        private void OnDecline()
+        public override void PreClose()
         {
-            Messages.Message("QING_Reward_Declined".Translate(), MessageTypeDefOf.SilentInput);
-            Close(true);
+            base.PreClose();
+
+            // 如果没有选择奖励就关闭窗口（点击X），则视为拒绝奖励
+            if (!rewardChosen)
+            {
+                var context = new SufferingEventContext
+                {
+                    Pawn = null,
+                    DetailedReason = "RewardRefused"
+                };
+
+                SufferingEventListenerRegistry.TriggerEvent("RewardRefused", context);
+            }
         }
 
         private void GiveStableGiftReward()

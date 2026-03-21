@@ -54,7 +54,21 @@ namespace QING_Traits.Storytellers
             // 发送信件通知，指向所有受影响的建筑
             SendLetter(map, affectedBuildings);
 
+            // 触发风险赌注失败事件（获得诅咒）
+            TriggerRiskyGambleFailed();
+
             return true;
+        }
+
+        private void TriggerRiskyGambleFailed()
+        {
+            var context = new SufferingEventContext
+            {
+                Pawn = null,
+                DetailedReason = "RiskyGamble"
+            };
+
+            SufferingEventListenerRegistry.TriggerEvent("RiskyGamble", context);
         }
 
         private void SendLetter(Map map, List<Thing> affectedBuildings)

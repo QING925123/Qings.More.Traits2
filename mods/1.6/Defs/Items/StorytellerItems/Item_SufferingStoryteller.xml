@@ -18,14 +18,21 @@
     </thingCategories>
     <comps>
       <li Class="CompProperties_Usable">
-        <useJob>UseItem</useJob>
+        <useJob>QING_UseBoneKey</useJob>
         <useLabel>使用 {0_label}</useLabel>
         <useDuration>0</useDuration>
         <warmupMote>Mote_ResurrectAbility</warmupMote>
-        <showUseGizmo>true</showUseGizmo>
         <compClass>QING_Traits.CompBoneKey</compClass>
       </li>
       <li Class="QING_Traits.CompProperties_TargetEffect_BoneKey"/>
     </comps>
   </ThingDef>
+
+  <!-- 骨头钥匙使用工作定义 -->
+  <JobDef>
+    <defName>QING_UseBoneKey</defName>
+    <driverClass>QING_Traits.JobDriver_UseBoneKey</driverClass>
+    <reportString>正在使用骨头钥匙。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
 </Defs>

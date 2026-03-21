@@ -3,6 +3,8 @@ using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Text;
 using UnityEngine;
 using Verse;
@@ -35,6 +37,9 @@ public static class Qing_PatchManager
             AccessTools.Method(typeof(ModSettings), nameof(ModSettings.ExposeData)),
             postfix: new HarmonyMethod(typeof(ModSettings_ExposeData_Patch), nameof(ModSettings_ExposeData_Patch.Postfix))
         );
+
+        // 初始化苦难点事件监听器
+        SufferingPointEventListener.Instance.Initialize();
     }
 
     /// <summary>
@@ -923,6 +928,370 @@ public static class Qing_PatchManager
         {
             // 在游戏初始化完成后，添加调试快捷键处理
             Current.Game?.components.Add(new Storytellers.DebugKeyHandler(Current.Game));
+        }
+    }
+
+    #endregion
+
+    #region 通用事件系统
+
+    /// <summary>
+    /// 通用事件系统 - 提供游戏底层事件拦截点
+    /// 允许其他模块注册回调，实现事件驱动的功能扩展
+    /// </summary>
+    public static class Qing_EventSystem
+    {
+        #region 心情系统事件
+
+        /// <summary>
+        /// 心情值计算事件
+        /// 参数：pawn - 角色, thought - 思考实例, moodOffset - 心情值
+        /// 返回值：修改后的心情值（如果返回null则使用原值）
+        /// </summary>
+        public static event Func<Pawn, Thought, float, float?> OnMoodOffsetCalculated;
+
+        /// <summary>
+        /// 触发心情值计算事件
+        /// </summary>
+        public static float? TriggerMoodOffsetCalculated(Pawn pawn, Thought thought, float moodOffset)
+        {
+            if (OnMoodOffsetCalculated == null)
+                return null;
+
+            float? result = moodOffset;
+            foreach (var handler in OnMoodOffsetCalculated.GetInvocationList())
+            {
+                try
+                {
+                    var handlerFunc = (Func<Pawn, Thought, float, float?>)handler;
+                    result = handlerFunc(pawn, thought, result ?? moodOffset);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] 心情值计算事件处理错误: {ex}");
+                }
+            }
+            return result;
+        }
+
+        #endregion
+
+        #region ThoughtWorker事件
+
+        /// <summary>
+        /// ThoughtWorker计算事件
+        /// 参数：worker - ThoughtWorker实例, pawn - 角色
+        /// 返回值：计算后的ThoughtState（如果返回null则使用原值）
+        /// </summary>
+        public static event Func<ThoughtWorker, Pawn, ThoughtState?> OnThoughtWorkerCalculate;
+
+        /// <summary>
+        /// 触发ThoughtWorker计算事件
+        /// </summary>
+        public static ThoughtState? TriggerThoughtWorkerCalculate(ThoughtWorker worker, Pawn pawn)
+        {
+            if (OnThoughtWorkerCalculate == null)
+                return null;
+
+            ThoughtState? result = null;
+            foreach (var handler in OnThoughtWorkerCalculate.GetInvocationList())
+            {
+                try
+                {
+                    var handlerFunc = (Func<ThoughtWorker, Pawn, ThoughtState?>)handler;
+                    result = handlerFunc(worker, pawn);
+                    if (result != null && result.Value.Active)
+                    {
+                        return result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] ThoughtWorker计算事件处理错误: {ex}");
+                }
+            }
+            return result;
+        }
+
+        #endregion
+
+        #region 事件执行事件
+
+        /// <summary>
+        /// 事件执行后事件
+        /// 参数：worker - IncidentWorker实例, parms - 事件参数, success - 是否成功执行
+        /// </summary>
+        public static event Action<IncidentWorker, IncidentParms, bool> OnIncidentExecuted;
+
+        /// <summary>
+        /// 触发事件执行后事件
+        /// </summary>
+        public static void TriggerIncidentExecuted(IncidentWorker worker, IncidentParms parms, bool success)
+        {
+            if (OnIncidentExecuted == null)
+                return;
+
+            foreach (var handler in OnIncidentExecuted.GetInvocationList())
+            {
+                try
+                {
+                    var handlerAction = (Action<IncidentWorker, IncidentParms, bool>)handler;
+                    handlerAction(worker, parms, success);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] 事件执行后事件处理错误: {ex}");
+                }
+            }
+        }
+
+        #endregion
+
+        #region 技能UI事件
+
+        /// <summary>
+        /// 技能描述构建事件
+        /// 参数：skill - 技能记录, description - 描述字符串构建器
+        /// </summary>
+        public static event Action<SkillRecord, StringBuilder> OnSkillDescriptionBuilding;
+
+        /// <summary>
+        /// 触发技能描述构建事件
+        /// </summary>
+        public static void TriggerSkillDescriptionBuilding(SkillRecord skill, StringBuilder description)
+        {
+            if (OnSkillDescriptionBuilding == null)
+                return;
+
+            foreach (var handler in OnSkillDescriptionBuilding.GetInvocationList())
+            {
+                try
+                {
+                    var handlerAction = (Action<SkillRecord, StringBuilder>)handler;
+                    handlerAction(skill, description);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] 技能描述构建事件处理错误: {ex}");
+                }
+            }
+        }
+
+        #endregion
+
+        #region 技能遗忘事件
+
+        /// <summary>
+        /// 技能遗忘速度计算事件
+        /// 参数：skill - 技能记录, forgetRate - 原始遗忘速度
+        /// 返回值：修改后的遗忘速度（如果返回null则使用原值）
+        /// </summary>
+        public static event Func<SkillRecord, float, float?> OnSkillForgetRateCalculated;
+
+        /// <summary>
+        /// 触发技能遗忘速度计算事件
+        /// </summary>
+        public static float? TriggerSkillForgetRateCalculated(SkillRecord skill, float forgetRate)
+        {
+            if (OnSkillForgetRateCalculated == null)
+                return null;
+
+            float? result = forgetRate;
+            foreach (var handler in OnSkillForgetRateCalculated.GetInvocationList())
+            {
+                try
+                {
+                    var handlerFunc = (Func<SkillRecord, float, float?>)handler;
+                    result = handlerFunc(skill, result ?? forgetRate);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] 技能遗忘速度计算事件处理错误: {ex}");
+                }
+            }
+            return result;
+        }
+
+        #endregion
+
+        #region Hediff添加事件
+
+        /// <summary>
+        /// Hediff添加前事件
+        /// 参数：pawn - 角色, hediff - 要添加的Hediff
+        /// 返回值：true-允许添加, false-阻止添加
+        /// </summary>
+        public static event Func<Pawn, Hediff, bool> OnHediffAdding;
+
+        /// <summary>
+        /// 触发Hediff添加前事件
+        /// </summary>
+        public static bool TriggerHediffAdding(Pawn pawn, Hediff hediff)
+        {
+            if (OnHediffAdding == null)
+                return true;
+
+            bool allow = true;
+            foreach (var handler in OnHediffAdding.GetInvocationList())
+            {
+                try
+                {
+                    var handlerFunc = (Func<Pawn, Hediff, bool>)handler;
+                    allow = handlerFunc(pawn, hediff) && allow;
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] Hediff添加前事件处理错误: {ex}");
+                }
+            }
+            return allow;
+        }
+
+        #endregion
+    }
+
+    #endregion
+
+    #region 通用拦截器实现
+
+    /// <summary>
+    /// 拦截器：心情值计算
+    /// </summary>
+    [HarmonyPatch(typeof(Thought), nameof(Thought.MoodOffset))]
+    public static class Patch_Thought_MoodOffset
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Thought __instance, ref float __result)
+        {
+            if (__result == 0f)
+                return;
+
+            Pawn pawn = __instance.pawn;
+            if (pawn == null)
+                return;
+
+            float? modifiedOffset = Qing_EventSystem.TriggerMoodOffsetCalculated(pawn, __instance, __result);
+            if (modifiedOffset.HasValue)
+            {
+                __result = modifiedOffset.Value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：ThoughtWorker计算
+    /// </summary>
+    [HarmonyPatch(typeof(ThoughtWorker_PsychicDrone), "CurrentStateInternal")]
+    public static class Patch_ThoughtWorker_PsychicDrone
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Pawn p, ref ThoughtState __result)
+        {
+            if (p == null)
+                return true;
+
+            ThoughtState? state = Qing_EventSystem.TriggerThoughtWorkerCalculate(new ThoughtWorker_PsychicDrone(), p);
+            if (state != null)
+            {
+                __result = state.Value;
+                return false;
+            }
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：事件执行
+    /// </summary>
+    [HarmonyPatch(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute))]
+    public static class Patch_IncidentWorker_TryExecute
+    {
+        [HarmonyPostfix]
+        public static void Postfix(IncidentWorker __instance, IncidentParms parms, ref bool __result)
+        {
+            Qing_EventSystem.TriggerIncidentExecuted(__instance, parms, __result);
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：技能描述构建
+    /// </summary>
+    [HarmonyPatch(typeof(SkillUI), "GetSkillDescription")]
+    public static class Patch_SkillUI_GetSkillDescription
+    {
+        [HarmonyPostfix]
+        public static void Postfix(SkillRecord sk, ref string __result)
+        {
+            if (sk == null)
+                return;
+
+            StringBuilder sb = new StringBuilder(__result);
+            Qing_EventSystem.TriggerSkillDescriptionBuilding(sk, sb);
+            __result = sb.ToString();
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：技能遗忘速度
+    /// </summary>
+    [HarmonyPatch(typeof(SkillRecord), nameof(SkillRecord.Interval))]
+    public static class Patch_SkillRecord_Interval
+    {
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            List<CodeInstruction> codeInstructions = instructions.ToList();
+            bool foundStloc0 = false;
+
+            MethodInfo triggerMethod = typeof(Qing_EventSystem).GetMethod("TriggerSkillForgetRateCalculated", BindingFlags.Public | BindingFlags.Static);
+            MethodInfo applyMethod = typeof(Patch_SkillRecord_Interval).GetMethod("ApplyForgetRate", BindingFlags.Public | BindingFlags.Static);
+
+            for (int i = 0; i < codeInstructions.Count; i++)
+            {
+                CodeInstruction instruction = codeInstructions[i];
+                yield return instruction;
+
+                if (!foundStloc0 && instruction.opcode == OpCodes.Stloc_0)
+                {
+                    foundStloc0 = true;
+                    yield return new CodeInstruction(OpCodes.Ldloc_0);
+                    yield return new CodeInstruction(OpCodes.Ldarg_0);
+                    yield return new CodeInstruction(OpCodes.Ldloc_0);
+                    yield return new CodeInstruction(OpCodes.Call, triggerMethod);
+                    yield return new CodeInstruction(OpCodes.Call, applyMethod);
+                    yield return new CodeInstruction(OpCodes.Stloc_0);
+                }
+            }
+        }
+
+        public static float ApplyForgetRate(float original, float? modified)
+        {
+            return modified ?? original;
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：Hediff添加
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff",
+    [
+        typeof(Hediff),
+        typeof(BodyPartRecord),
+        typeof(DamageInfo?),
+        typeof(DamageWorker.DamageResult)
+    ])]
+    public static class Patch_Pawn_HealthTracker_AddHediff
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Pawn_HealthTracker __instance, Hediff hediff)
+        {
+            if (__instance == null || hediff == null)
+                return true;
+
+            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            if (pawn == null)
+                return true;
+
+            return Qing_EventSystem.TriggerHediffAdding(pawn, hediff);
         }
     }
 

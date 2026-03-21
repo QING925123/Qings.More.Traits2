@@ -34,6 +34,9 @@ namespace QING_Traits.Storytellers
             // 首先发送信件通知
             SendLetter(map);
 
+            // 触发风险赌注失败事件（获得诅咒）
+            TriggerRiskyGambleFailed();
+
             // 所有殖民者年龄+5岁
             foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
             {
@@ -47,6 +50,17 @@ namespace QING_Traits.Storytellers
             }
 
             return true;
+        }
+
+        private void TriggerRiskyGambleFailed()
+        {
+            var context = new SufferingEventContext
+            {
+                Pawn = null,
+                DetailedReason = "RiskyGamble"
+            };
+
+            SufferingEventListenerRegistry.TriggerEvent("RiskyGamble", context);
         }
 
         private void SendLetter(Map map)

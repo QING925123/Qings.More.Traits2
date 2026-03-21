@@ -15,6 +15,8 @@ namespace QING_Traits.Storytellers
         {
             if (Current.Game?.storyteller?.def?.defName == "QING_Storyteller_QingMing")
             {
+                SufferingEventListenerRegistry.Initialize();
+
                 var gameComponent = Current.Game.GetComponent<GameComponent_QingMing>();
                 if (gameComponent != null)
                 {
@@ -155,56 +157,18 @@ namespace QING_Traits.Storytellers
         [HarmonyPostfix]
         public static void TakeDamagePostfix(Thing __instance, DamageInfo dinfo)
         {
-            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
-                return;
-
             if (__instance == null || !(__instance is Pawn pawn))
                 return;
 
-            if (!pawn.IsColonist || pawn.Dead)
-                return;
+            var context = new SufferingEventContext
+            {
+                Pawn = pawn,
+                DetailedReason = dinfo.Def?.label
+            };
 
-            GameComponent_QingMing.AddEventSufferingPoints(
-                1, 
-                "QING_Suffering_Reason_Injury", 
-                pawn, 
-                SufferingRecordType.Injury,
-                dinfo.Def?.label
-            );
+            SufferingEventListenerRegistry.TriggerEvent("Injury", context);
         }
     }
-
-    /// <summary>
-    /// 殖民者精神崩溃补丁 - 补丁MentalStateHandler.TryStartMentalState方法
-    /// </summary>
-    // [HarmonyPatch(typeof(MentalStateHandler), "TryStartMentalState")]
-    // public static class Patch_MentalStateHandler_TryStartMentalState
-    // {
-    //     [HarmonyPostfix]
-    //     public static void TryStartMentalStatePostfix(MentalStateHandler __instance, ref bool __result, MentalStateDef stateDef)
-    //     {
-    //         if (!__result)
-    //             return;
-    // 
-    //         if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
-    //             return;
-    // 
-    //         Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-    //         if (pawn == null || !pawn.IsColonist || pawn.Dead)
-    //             return;
-    // 
-    //         if (stateDef != null)
-    //         {
-    //             GameComponent_QingMing.AddEventSufferingPoints(
-    //                 10, 
-    //                 "QING_Suffering_Reason_Breakdown", 
-    //                 pawn, 
-    //                 SufferingRecordType.Breakdown,
-    //                 stateDef.label
-    //             );
-    //         }
-    //     }
-    // }
 
     /// <summary>
     /// 殖民者死亡补丁
@@ -215,22 +179,33 @@ namespace QING_Traits.Storytellers
         [HarmonyPostfix]
         public static void KillPostfix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit = null)
         {
-            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+            if (__instance == null)
                 return;
 
-            if (__instance == null || !__instance.IsColonist)
-                return;
+            // 殖民者死亡
+            if (__instance.IsColonist)
+            {
+                var context = new SufferingEventContext
+                {
+                    Pawn = __instance,
+                    DetailedReason = dinfo?.Def?.label ?? exactCulprit?.def?.label
+                };
 
-            GameComponent_QingMing.AddEventSufferingPoints(
-                100, 
-                "QING_Suffering_Reason_Death", 
-                __instance, 
-                SufferingRecordType.Death,
-                dinfo?.Def?.label ?? exactCulprit?.def?.label
-            );
+                SufferingEventListenerRegistry.TriggerEvent("Death", context);
 
-            // 处理失去亲人的殖民者
-            NotifyFamilyOfDeath(__instance);
+                NotifyFamilyOfDeath(__instance);
+            }
+            // 养殖动物死亡
+            else if (__instance.RaceProps.Animal && __instance.Faction == Faction.OfPlayer)
+            {
+                var context = new SufferingEventContext
+                {
+                    Pawn = __instance,
+                    DetailedReason = __instance.def?.label
+                };
+
+                SufferingEventListenerRegistry.TriggerEvent("AnimalDeath", context);
+            }
         }
 
         private static void NotifyFamilyOfDeath(Pawn deadPawn)
@@ -250,13 +225,13 @@ namespace QING_Traits.Storytellers
 
                     if (pawn.relations != null && pawn.relations.FamilyByBlood.Contains(deadPawn))
                     {
-                        GameComponent_QingMing.AddEventSufferingPoints(
-                            30, 
-                            "QING_Suffering_Reason_FamilyLoss", 
-                            pawn, 
-                            SufferingRecordType.FamilyLoss,
-                            deadPawn.LabelShort
-                        );
+                        var context = new SufferingEventContext
+                        {
+                            Pawn = pawn,
+                            DetailedReason = deadPawn.LabelShort
+                        };
+
+                        SufferingEventListenerRegistry.TriggerEvent("FamilyLoss", context);
                     }
                 }
             }
@@ -299,25 +274,33 @@ namespace QING_Traits.Storytellers
         [HarmonyPostfix]
         public static void AddDirectPostfix(HediffSet __instance, Pawn ___pawn, Hediff hediff)
         {
-            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
-                return;
-
-            if (___pawn == null || !___pawn.IsColonist || ___pawn.Dead)
+            if (___pawn == null || ___pawn.Dead)
                 return;
 
             if (hediff == null || hediff.def == null)
                 return;
 
+            var context = new SufferingEventContext
+            {
+                Pawn = ___pawn,
+                DetailedReason = hediff.def.label,
+                AdditionalData = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    { "hediff", hediff }
+                }
+            };
+
             // 判断是否是疾病
             if (IsDisease(hediff))
             {
-                GameComponent_QingMing.AddEventSufferingPoints(
-                    15, 
-                    "QING_Suffering_Reason_Illness", 
-                    ___pawn, 
-                    SufferingRecordType.Illness,
-                    hediff.def.label
-                );
+                if (___pawn.IsColonist)
+                {
+                    SufferingEventListenerRegistry.TriggerEvent("Illness", context);
+                }
+                else if (___pawn.RaceProps.Animal && ___pawn.Faction == Faction.OfPlayer)
+                {
+                    SufferingEventListenerRegistry.TriggerEvent("AnimalSick", context);
+                }
             }
         }
 
@@ -375,6 +358,137 @@ namespace QING_Traits.Storytellers
             }
 
             return false;
+        }
+    }
+
+    /// <summary>
+    /// 苦难点事件监听补丁
+    /// 使用事件系统监听威胁事件
+    /// </summary>
+    [StaticConstructorOnStartup]
+    public static class Patch_SufferingEventListeners
+    {
+        private static HashSet<IncidentDef> _specificThreatIncidents;
+        private static bool _defsInitialized = false;
+
+        static Patch_SufferingEventListeners()
+        {
+            Qing_PatchManager.Qing_EventSystem.OnIncidentExecuted += OnIncidentExecuted;
+        }
+
+        private static void OnIncidentExecuted(IncidentWorker worker, IncidentParms parms, bool success)
+        {
+            try
+            {
+                if (!success)
+                {
+                    return;
+                }
+
+                if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                {
+                    return;
+                }
+
+                if (worker.def == null)
+                {
+                    return;
+                }
+
+                int currentTick = Find.TickManager.TicksGame;
+
+                if (IsThreatIncident(worker.def))
+                {
+                    if (worker.def.defName == "RaidEnemy")
+                    {
+                        var context = new SufferingEventContext
+                        {
+                            Pawn = null,
+                            DetailedReason = worker.def?.label ?? "Raid",
+                            AdditionalData = new System.Collections.Generic.Dictionary<string, object>
+                            {
+                                { "tick", currentTick }
+                            }
+                        };
+
+                        SufferingEventListenerRegistry.TriggerEvent("Raid", context);
+                    }
+                    else if (worker.def.defName == "MechCluster")
+                    {
+                        var context = new SufferingEventContext
+                        {
+                            Pawn = null,
+                            DetailedReason = worker.def?.label ?? "MechCluster",
+                            AdditionalData = new System.Collections.Generic.Dictionary<string, object>
+                            {
+                                { "tick", currentTick }
+                            }
+                        };
+
+                        SufferingEventListenerRegistry.TriggerEvent("MechCluster", context);
+                    }
+                    else if (worker.def.defName == "RaidFriendly")
+                    {
+                        var context = new SufferingEventContext
+                        {
+                            Pawn = null,
+                            DetailedReason = worker.def?.label ?? "Airstrike",
+                            AdditionalData = new System.Collections.Generic.Dictionary<string, object>
+                            {
+                                { "tick", currentTick }
+                            }
+                        };
+
+                        SufferingEventListenerRegistry.TriggerEvent("Airstrike", context);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_Traits] 苦难点事件监听补丁错误: {ex}");
+            }
+        }
+
+        private static bool IsThreatIncident(IncidentDef def)
+        {
+            if (def == null)
+            {
+                return false;
+            }
+
+            if (def.category == IncidentCategoryDefOf.ThreatBig || def.category == IncidentCategoryDefOf.ThreatSmall)
+            {
+                return true;
+            }
+
+            return IsSpecificThreatIncident(def);
+        }
+
+        private static bool IsSpecificThreatIncident(IncidentDef def)
+        {
+            if (!_defsInitialized)
+            {
+                InitializeDefs();
+            }
+
+            if (_specificThreatIncidents == null)
+            {
+                return false;
+            }
+
+            return _specificThreatIncidents.Contains(def);
+        }
+
+        private static void InitializeDefs()
+        {
+            _specificThreatIncidents =
+            [
+                IncidentDefOf.RaidEnemy,
+                IncidentDefOf.MechCluster,
+                IncidentDefOf.Infestation
+            ];
+
+            _defsInitialized = true;
         }
     }
 

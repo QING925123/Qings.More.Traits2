@@ -334,20 +334,13 @@ This caravan carries abundant supplies and precious trait items (extractor or re
   
   <!-- Detailed Rules -->
   <QING_Suffering_DetailedRules_Title>Detailed Rules</QING_Suffering_DetailedRules_Title>
-  <QING_Suffering_AcquisitionRules_Daily_Title>Daily Trait Output Rules:</QING_Suffering_AcquisitionRules_Daily_Title>
-  <QING_Suffering_DetailedRules_B>• B-tier negative traits: +3 suffering value daily</QING_Suffering_DetailedRules_B>
-  <QING_Suffering_DetailedRules_N>• N-tier normal traits: +1 suffering value daily</QING_Suffering_DetailedRules_N>
-  <QING_Suffering_DetailedRules_R>• R-tier positive traits: -1 suffering value daily</QING_Suffering_DetailedRules_R>
-  <QING_Suffering_DetailedRules_SR>• SR-tier positive traits: -3 suffering value daily</QING_Suffering_DetailedRules_SR>
-  <QING_Suffering_DetailedRules_SSR>• SSR-tier positive traits: -6 suffering value daily</QING_Suffering_DetailedRules_SSR>
-  <QING_Suffering_DetailedRules_UR>• UR-tier positive traits: -10 suffering value daily</QING_Suffering_DetailedRules_UR>
-  <QING_Suffering_AcquisitionRules_Events_Title>Event acquisition rules (added immediately when detected):</QING_Suffering_AcquisitionRules_Events_Title>
-  <QING_Suffering_AcquisitionRules_Injury>• Colonist injured: +1 suffering points</QING_Suffering_AcquisitionRules_Injury>
-  <QING_Suffering_AcquisitionRules_Breakdown>• Colonist breakdown: +10 suffering points</QING_Suffering_AcquisitionRules_Breakdown>
-  <QING_Suffering_AcquisitionRules_Death>• Colonist death: +100 suffering points</QING_Suffering_AcquisitionRules_Death>
-  <QING_Suffering_AcquisitionRules_Kidnapped>• Colonist kidnapped: +30 suffering points</QING_Suffering_AcquisitionRules_Kidnapped>
-  <QING_Suffering_AcquisitionRules_FamilyLoss>• Lost family member: +50 suffering points</QING_Suffering_AcquisitionRules_FamilyLoss>
-  <QING_Suffering_AcquisitionRules_Illness>• Colonist illness: +15 suffering points</QING_Suffering_AcquisitionRules_Illness>
+  <QING_Suffering_AcquisitionRules_Daily_Title>Trait Daily Output Rules:</QING_Suffering_AcquisitionRules_Daily_Title>
+  <QING_Suffering_DetailedRules_B>B-tier negative traits: Daily +3 suffering points</QING_Suffering_DetailedRules_B>
+  <QING_Suffering_DetailedRules_N>N-tier normal traits: Daily +1 suffering points</QING_Suffering_DetailedRules_N>
+  <QING_Suffering_DetailedRules_R>R-tier positive traits: Daily -1 suffering points</QING_Suffering_DetailedRules_R>
+  <QING_Suffering_DetailedRules_SR>SR-tier positive traits: Daily -3 suffering points</QING_Suffering_DetailedRules_SR>
+  <QING_Suffering_DetailedRules_SSR>SSR-tier positive traits: Daily -6 suffering points</QING_Suffering_DetailedRules_SSR>
+  <QING_Suffering_DetailedRules_UR>UR-tier positive traits: Daily -10 suffering points</QING_Suffering_DetailedRules_UR>
   
   <!-- Daily Output Detail Format -->
   <QING_Suffering_DailyOutput_PawnTrait>{0} has {1}, producing {2:+0;-0} suffering value</QING_Suffering_DailyOutput_PawnTrait>
@@ -378,22 +371,37 @@ This caravan carries abundant supplies and precious trait items (extractor or re
   <QING_Suffering_NoDetails>No details available</QING_Suffering_NoDetails>
 
   <!-- Record Types -->
-  <QING_Suffering_Type_DailyTrait>Daily Trait</QING_Suffering_Type_DailyTrait>
+
   <QING_Suffering_Type_Injury>Injury</QING_Suffering_Type_Injury>
-  <QING_Suffering_Type_Breakdown>Breakdown</QING_Suffering_Type_Breakdown>
   <QING_Suffering_Type_Death>Death</QING_Suffering_Type_Death>
-  <QING_Suffering_Type_Kidnapped>Kidnapped</QING_Suffering_Type_Kidnapped>
   <QING_Suffering_Type_FamilyLoss>Family Loss</QING_Suffering_Type_FamilyLoss>
   <QING_Suffering_Type_Illness>Illness</QING_Suffering_Type_Illness>
-  <QING_Suffering_Type_Challenge>Challenge</QING_Suffering_Type_Challenge>
+  <QING_Suffering_Type_BuildingDestroyed>Building Destroyed</QING_Suffering_Type_BuildingDestroyed>
+  <QING_Suffering_Type_Raid>Raid</QING_Suffering_Type_Raid>
+  <QING_Suffering_Type_MechCluster>Mech Cluster</QING_Suffering_Type_MechCluster>
+  <QING_Suffering_Type_AnimalDeath>Animal Death</QING_Suffering_Type_AnimalDeath>
+  <QING_Suffering_Type_AnimalSick>Animal Sick</QING_Suffering_Type_AnimalSick>
+  <QING_Suffering_Type_Airstrike>Airstrike</QING_Suffering_Type_Airstrike>
+  <QING_Suffering_Type_RiskyGamble>Gamble Failed</QING_Suffering_Type_RiskyGamble>
+  <QING_Suffering_Type_ThreatLevelIncrease>Threat Level Increased</QING_Suffering_Type_ThreatLevelIncrease>
+  <QING_Suffering_Type_RewardRefused>Reward Refused</QING_Suffering_Type_RewardRefused>
+  <QING_Suffering_Type_NewBTrait>New B-Trait</QING_Suffering_Type_NewBTrait>
 
   <!-- Event Reasons -->
   <QING_Suffering_Reason_Injury>Injured</QING_Suffering_Reason_Injury>
-  <QING_Suffering_Reason_Breakdown>Mental Breakdown</QING_Suffering_Reason_Breakdown>
   <QING_Suffering_Reason_Death>Died</QING_Suffering_Reason_Death>
-  <QING_Suffering_Reason_Kidnapped>Kidnapped</QING_Suffering_Reason_Kidnapped>
   <QING_Suffering_Reason_FamilyLoss>Lost Family Member</QING_Suffering_Reason_FamilyLoss>
   <QING_Suffering_Reason_Illness>Illness</QING_Suffering_Reason_Illness>
+  <QING_Suffering_Reason_AnimalDeath>Animal Died</QING_Suffering_Reason_AnimalDeath>
+  <QING_Suffering_Reason_AnimalSick>Animal Sick</QING_Suffering_Reason_AnimalSick>
+  <QING_Suffering_Reason_BuildingDestroyed>Building Destroyed</QING_Suffering_Reason_BuildingDestroyed>
+  <QING_Suffering_Reason_Raid>Raid</QING_Suffering_Reason_Raid>
+  <QING_Suffering_Reason_MechCluster>Mech Cluster</QING_Suffering_Reason_MechCluster>
+  <QING_Suffering_Reason_Airstrike>Airstrike</QING_Suffering_Reason_Airstrike>
+  <QING_Suffering_Reason_RiskyGamble>Gamble Failed</QING_Suffering_Reason_RiskyGamble>
+  <QING_Suffering_Reason_ThreatLevelIncrease>Threat Level Increased</QING_Suffering_Reason_ThreatLevelIncrease>
+  <QING_Suffering_Reason_RewardRefused>Reward Refused</QING_Suffering_Reason_RewardRefused>
+  <QING_Suffering_Reason_NewBTrait>New B-Trait</QING_Suffering_Reason_NewBTrait>
 
   <!-- Trait Level Stats -->
   <QING_Suffering_TraitLevelStats_Title>Trait Level Stats</QING_Suffering_TraitLevelStats_Title>
@@ -425,5 +433,36 @@ This caravan carries abundant supplies and precious trait items (extractor or re
   <QING_GiveSufferingPoints_Title>Suffering Points Gain</QING_GiveSufferingPoints_Title>
   <QING_GiveSufferingPoints_Config>Gain {1} suffering points every {0}, remaining: {2}</QING_GiveSufferingPoints_Config>
   <QING_GiveSufferingPoints_Message>{PAWN}'s {0} triggered suffering points gain, gained {1} suffering points</QING_GiveSufferingPoints_Message>
+
+  <!-- ========== Postponed Reward Letter ========== -->
+  <QING_Letter_PostponedReward_Label>Postponed Reward</QING_Letter_PostponedReward_Label>
+  <QING_Letter_PostponedReward_Text>Qingming's reward has been postponed. Click this letter to reopen the reward selection interface.
+
+"Time... is the most ruthless, yet also the most merciful," Qingming whispers, "Make good use of this opportunity."</QING_Letter_PostponedReward_Text>
+</LanguageData>
+  <!-- ========== Suffering Points Acquisition Rules ========== -->
+  <QING_Suffering_DetailedRules_Title>Detailed Rules</QING_Suffering_DetailedRules_Title>
+  <QING_Suffering_AcquisitionRules_Daily_Title>Trait Daily Output Rules:</QING_Suffering_AcquisitionRules_Daily_Title>
+  <QING_Suffering_DetailedRules_B>B-tier negative traits: Daily +3 suffering points</QING_Suffering_DetailedRules_B>
+  <QING_Suffering_DetailedRules_N>N-tier normal traits: Daily +1 suffering points</QING_Suffering_DetailedRules_N>
+  <QING_Suffering_DetailedRules_R>R-tier positive traits: Daily -1 suffering points</QING_Suffering_DetailedRules_R>
+  <QING_Suffering_DetailedRules_SR>SR-tier positive traits: Daily -3 suffering points</QING_Suffering_DetailedRules_SR>
+  <QING_Suffering_DetailedRules_SSR>SSR-tier positive traits: Daily -6 suffering points</QING_Suffering_DetailedRules_SSR>
+  <QING_Suffering_DetailedRules_UR>UR-tier positive traits: Daily -10 suffering points</QING_Suffering_DetailedRules_UR>
+  <QING_Suffering_AcquisitionRules_Events_Title>Event Acquisition Rules (immediately added to total when detected):</QING_Suffering_AcquisitionRules_Events_Title>
+  <QING_Suffering_AcquisitionRules_Injury>Colonist injured: +1 suffering points</QING_Suffering_AcquisitionRules_Injury>
+  <QING_Suffering_AcquisitionRules_Death>Colonist death: +100 suffering points</QING_Suffering_AcquisitionRules_Death>
+  <QING_Suffering_AcquisitionRules_FamilyLoss>Lost family member: +30 suffering points</QING_Suffering_AcquisitionRules_FamilyLoss>
+  <QING_Suffering_AcquisitionRules_Illness>Colonist ill: +15 suffering points</QING_Suffering_AcquisitionRules_Illness>
+  <QING_Suffering_AcquisitionRules_BuildingDestroyed>Building destroyed: +5 suffering points</QING_Suffering_AcquisitionRules_BuildingDestroyed>
+  <QING_Suffering_AcquisitionRules_MechCluster>Mech cluster event: +50 suffering points</QING_Suffering_AcquisitionRules_MechCluster>
+  <QING_Suffering_AcquisitionRules_AnimalDeath>Tamed animal died: +8 suffering points</QING_Suffering_AcquisitionRules_AnimalDeath>
+  <QING_Suffering_AcquisitionRules_AnimalSick>Tamed animal ill: +5 suffering points</QING_Suffering_AcquisitionRules_AnimalSick>
+  <QING_Suffering_AcquisitionRules_Raid>Colony raided: +30 suffering points</QING_Suffering_AcquisitionRules_Raid>
+  <QING_Suffering_AcquisitionRules_Airstrike>Airstrike/Pod raid: +50 suffering points</QING_Suffering_AcquisitionRules_Airstrike>
+  <QING_Suffering_AcquisitionRules_RiskyGambleFailed>Got curse from risky gamble: +50 suffering points</QING_Suffering_AcquisitionRules_RiskyGambleFailed>
+  <QING_Suffering_AcquisitionRules_ThreatLevelIncrease>Threat level increased: +100/level suffering points</QING_Suffering_AcquisitionRules_ThreatLevelIncrease>
+  <QING_Suffering_AcquisitionRules_RewardRefused>Refused Qingming's reward: +50 suffering points</QING_Suffering_AcquisitionRules_RewardRefused>
+  <QING_Suffering_AcquisitionRules_NewBTrait>Colonist gained new B-tier trait: +15 suffering points</QING_Suffering_AcquisitionRules_NewBTrait>
 
 </LanguageData>

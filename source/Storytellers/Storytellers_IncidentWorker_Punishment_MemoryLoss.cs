@@ -68,7 +68,21 @@ namespace QING_Traits.Storytellers
             // 发送信件通知（在修改后发送，确保消息准确）
             SendLetter(targetPawn, targetSkill, oldPassion);
 
+            // 触发风险赌注失败事件（获得诅咒）
+            TriggerRiskyGambleFailed();
+
             return true;
+        }
+
+        private void TriggerRiskyGambleFailed()
+        {
+            var context = new SufferingEventContext
+            {
+                Pawn = null,
+                DetailedReason = "RiskyGamble"
+            };
+
+            SufferingEventListenerRegistry.TriggerEvent("RiskyGamble", context);
         }
 
         private void SendLetter(Pawn pawn, SkillRecord skill, Passion oldPassion)

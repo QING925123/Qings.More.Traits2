@@ -59,4 +59,9 @@
 	<QING_Action_Copy>Copy</QING_Action_Copy>
 	<QING_Action_Extract>Extract</QING_Action_Extract>
 	<QING_Action_Remove>Remove</QING_Action_Remove>
+	
+	<!-- 骨头钥匙相关 / Bone Key Related -->
+	<QING_BoneKey_SufferingPointsGained>Gained {0} suffering points</QING_BoneKey_SufferingPointsGained>
+	<QING_BoneKey_SufferingPointsReason>Used bone key</QING_BoneKey_SufferingPointsReason>
+	<QING_BoneKey_Used>{0} used the bone key, triggering a suffering event and gaining 300 suffering points.</QING_BoneKey_Used>
 </LanguageData>

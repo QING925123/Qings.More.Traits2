@@ -27,57 +27,37 @@ namespace QING_Traits
 
     public class CompBoneKey : CompUsable
     {
+        /// <summary>
+        /// 重写 TryStartUseJob 方法,使用正确的 JobDef
+        /// </summary>
         public override void TryStartUseJob(Pawn pawn, LocalTargetInfo extraTarget, bool forced = false)
         {
-            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("UseItem"), this.parent);
+            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_UseBoneKey"), this.parent);
             job.count = 1;
             pawn.jobs.TryTakeOrderedJob(job);
         }
     }
 
+    /// <summary>
+    /// 骨头钥匙效果组件
+    /// 负责创建使用骨头钥匙的工作
+    /// </summary>
     public class CompTargetEffect_BoneKey : CompTargetEffect
     {
-        public CompBoneKey CompBoneKey => this.parent.GetComp<CompBoneKey>();
-
+        /// <summary>
+        /// 执行效果 - 创建使用骨头钥匙的工作
+        /// </summary>
         public override void DoEffectOn(Pawn user, Thing target)
         {
-            Map map = user.Map;
-            if (map == null)
-                return;
-
-            // 随机选择一个苦难事件
-            string randomIncidentDefName = BoneKeyUtility.SufferingIncidents[Rand.Range(0, BoneKeyUtility.SufferingIncidents.Count)];
-            IncidentDef incidentDef = DefDatabase<IncidentDef>.GetNamedSilentFail(randomIncidentDefName);
-
-            if (incidentDef != null)
+            if (!user.IsColonistPlayerControlled)
             {
-                // 执行苦难事件
-                IncidentParms parms = StorytellerUtility.DefaultParmsNow(incidentDef.category, map);
-                incidentDef.Worker.TryExecute(parms);
-
-                // 获得300苦难点
-                var gameComponent = Storytellers.GameComponent_QingMing.Instance;
-                if (gameComponent != null)
-                {
-                    gameComponent.AddSufferingPoints(
-                        300,
-                        "QING_BoneKey_SufferingPointsGained".Translate(),
-                        user,
-                        Storytellers.SufferingRecordType.Challenge,
-                        "QING_BoneKey_SufferingPointsReason".Translate()
-                    );
-
-                    // 发送消息
-                    Messages.Message(
-                        "QING_BoneKey_Used".Translate(user.LabelShort),
-                        user,
-                        MessageTypeDefOf.PositiveEvent
-                    );
-                }
+                return;
             }
 
-            // 销毁道具
-            this.parent.Destroy();
+            // 创建使用骨头钥匙的工作
+            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_UseBoneKey"), this.parent);
+            job.count = 1;
+            user.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), false);
         }
     }
 

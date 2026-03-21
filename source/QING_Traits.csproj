@@ -133,6 +133,7 @@
     
     <!-- JobDrivers工作驱动 -->
     <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
+    <Compile Include="JobDrivers\JobDriver_UseBoneKey.cs" />
     
     <!-- QuestNodes任务节点 -->
     <Compile Include="QuestNodes\QuestNode_增强囚犯.cs" />
@@ -167,6 +168,7 @@
     <Compile Include="HediffComps\HediffComp_殉爆.cs" />
     <Compile Include="HediffComps\HediffComp_QING_GiveHediff_赋予健康状态.cs" />
     <Compile Include="HediffComps\HediffComp_QING_GiveSufferingPoints_获取苦难点.cs" />
+    <Compile Include="HediffComps\HediffComp_QING_EventCounter_事件计数器.cs" />
     <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
     <Compile Include="HediffComps\HediffComp_QING_TraitBond.cs" />
     
@@ -196,6 +198,7 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveHediff_赋予健康状态.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveSufferingPoints_获取苦难点.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_QING_EventCounter_事件计数器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_TraitBond.cs" />
     
     <!-- StatParts统计部件 -->
@@ -318,6 +321,26 @@
     <Compile Include="Storytellers\SufferingWindow辅助方法.cs" />
     <Compile Include="Storytellers\QING_MainButtonWorker_QingMing.cs" />
     <Compile Include="Storytellers\Window_QingMingRewardChoice.cs" />
+    <Compile Include="Storytellers\Letter_QingMingPostponedReward_延后奖励信件.cs" />
+    <Compile Include="Storytellers\SufferingPointEventListener.cs" />
+    
+    <!-- Storytellers 事件监听器系统（重构） -->
+    <Compile Include="Storytellers\ISufferingEventListener.cs" />
+    <Compile Include="Storytellers\SufferingEventContext.cs" />
+    <Compile Include="Storytellers\SufferingEventListenerBase.cs" />
+    <Compile Include="Storytellers\SufferingEventListenerRegistry.cs" />
+    <Compile Include="Storytellers\EventListeners\InjuryEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\DeathEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\IllnessEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\AnimalDeathEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\AnimalSickEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\FamilyLossEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\RaidEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\MechClusterEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\AirstrikeEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\ThreatLevelIncreaseEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\RewardRefusedEventListener.cs" />
+    <Compile Include="Storytellers\EventListeners\RiskyGambleEventListener.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
