@@ -32,36 +32,34 @@ namespace QING_Traits.Storytellers
             Map map = parms.target as Map;
             if (map == null)
                 return false;
-
+            if (!map.mapPawns.FreeColonistsSpawned.Any())
+                return false;
             // 获取当前难度等级
             int difficultyLevel = StorytellerUtility_QingMing.CalculateDifficultyLevel(map);
-
             // 计算袭击点数（与升级后的强度一致）
             float threatPoints = parms.points * StorytellerUtility_QingMing.GetThreatPointsFactor(difficultyLevel, map);
             parms.points = threatPoints;
-
             // 使用原版袭击事件
             IncidentDef raidDef = DefDatabase<IncidentDef>.GetNamedSilentFail("RaidEnemy");
             if (raidDef == null)
                 return false;
-
             // 执行袭击
             if (!raidDef.Worker.TryExecute(parms))
             {
                 return false;
             }
-
             // 根据难度等级选择对应的信件文本
             string letterTextKey = GetLetterTextKey(difficultyLevel);
-            string letterText = letterTextKey.Translate();
-
+            string letterText = letterTextKey.Translate(new NamedArgument[] {
+                new NamedArgument("level", difficultyLevel.ToString()),
+                new NamedArgument("intensity", (threatPoints * 100f).ToString("F0"))
+            });
             Find.LetterStack.ReceiveLetter(
                 "QING_Letter_QingMingDifficultyRaid_Label".Translate(),
                 letterText,
                 LetterDefOf.ThreatBig,
                 new LookTargets(parms.spawnCenter, map)
             );
-
             return true;
         }
 

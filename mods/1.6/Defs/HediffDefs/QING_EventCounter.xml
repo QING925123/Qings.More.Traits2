@@ -1,13 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
     <!-- 
-        事件计数器组件示例
-        支持多种计数类型：Damage(受击)、Kill(击杀)、Eat(吃饭)、Sick(生病)
-        可配置奖励：健康状态、特性、物品
-        可配置触发后行为：消失或重新计数
+        事件计数器组件 (QING_EventCounter) 配置说明
+        ===========================================
+        功能：基于特定事件类型进行计数，达到指定次数后触发奖励或行为
+        支持计数类型：Damage(受击)、Kill(击杀)、Eat(吃饭)、Sick(生病)
+        支持奖励类型：健康状态(Hediff)、特性(Trait)、物品(Item)
+        支持触发后行为：消失(removeOnTrigger=true)、重新计数(removeOnTrigger=false)
+        
+        核心配置属性列表：
+        - counterType：计数类型（必需）
+          - Damage：计算受到的攻击次数
+          - Kill：计算击杀的敌人数量
+          - Eat：计算进食次数
+          - Sick：计算生病次数
+        
+        - maxCount：触发阈值（必需）
+          - 整数类型，达到此次数时触发奖励或行为
+        
+        - showMessage：显示提示信息（可选，默认：false）
+          - true：达到阈值时显示系统消息
+          - false：不显示消息
+        
+        - removeOnTrigger：触发后行为（可选，默认：false）
+          - true：触发后移除当前健康状态
+          - false：触发后重置计数器，可重复触发
+        
+        - hediffRewards：健康状态奖励列表（可选）
+          - 可配置多个健康状态奖励
+          - 每个奖励包含：
+            - hediffDef：健康状态定义名称
+            - severity：严重程度（通常为1.0）
+            - durationTicks：持续时间（以游戏刻为单位，可选）
+        
+        - traitRewards：特性奖励列表（可选）
+          - 可配置多个特性奖励
+          - 每个奖励包含：
+            - traitDef：特性定义名称
+            - degree：特性等级（通常为0）
+        
+        - itemRewards：物品奖励列表（可选）
+          - 可配置多个物品奖励
+          - 每个奖励包含：
+            - itemDef：物品定义名称
+            - count：物品数量
     -->
 
-    <!-- 示例1：受击计数器 - 脆弱护盾 -->
+    <!-- 示例1：受击计数器 - 脆弱护盾
+        配置说明：
+        - 计数类型：Damage（受击）
+        - 触发阈值：5次受击
+        - 显示消息：是
+        - 触发后行为：移除护盾（消失）
+        - 奖励：无
+    -->
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_FragileShield</defName>
         <label>脆弱护盾</label>
@@ -17,15 +63,26 @@
         <isBad>false</isBad>
         <comps>
             <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <!-- 计数类型：Damage（受击） -->
                 <counterType>Damage</counterType>
+                <!-- 触发阈值：5次 -->
                 <maxCount>5</maxCount>
+                <!-- 显示触发消息 -->
                 <showMessage>true</showMessage>
+                <!-- 触发后移除当前健康状态 -->
                 <removeOnTrigger>true</removeOnTrigger>
             </li>
         </comps>
     </HediffDef>
 
-    <!-- 示例2：击杀计数器 - 战斗狂热 -->
+    <!-- 示例2：击杀计数器 - 战斗狂热
+        配置说明：
+        - 计数类型：Kill（击杀）
+        - 触发阈值：10个敌人
+        - 显示消息：是
+        - 触发后行为：重置计数器（可重复触发）
+        - 奖励：QING_BattleFrenzyBuff健康状态（持续60000刻）
+    -->
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_BattleFrenzy</defName>
         <label>战斗狂热</label>
@@ -35,14 +92,22 @@
         <isBad>false</isBad>
         <comps>
             <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <!-- 计数类型：Kill（击杀） -->
                 <counterType>Kill</counterType>
+                <!-- 触发阈值：10个敌人 -->
                 <maxCount>10</maxCount>
+                <!-- 显示触发消息 -->
                 <showMessage>true</showMessage>
+                <!-- 触发后重置计数器，可重复触发 -->
                 <removeOnTrigger>false</removeOnTrigger>
+                <!-- 健康状态奖励列表 -->
                 <hediffRewards>
                     <li>
+                        <!-- 奖励健康状态：QING_BattleFrenzyBuff -->
                         <hediffDef>QING_BattleFrenzyBuff</hediffDef>
+                        <!-- 严重程度：1.0 -->
                         <severity>1.0</severity>
+                        <!-- 持续时间：60000刻（约25游戏小时） -->
                         <durationTicks>60000</durationTicks>
                     </li>
                 </hediffRewards>
@@ -50,8 +115,16 @@
         </comps>
     </HediffDef>
 
-    <!-- 示例3：吃饭计数器 - 暴食诅咒 -->
-    <!-- 注意：Gluttonous特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!-- 示例3：吃饭计数器 - 暴食诅咒
+        配置说明：
+        - 计数类型：Eat（进食）
+        - 触发阈值：20次进食
+        - 显示消息：是
+        - 触发后行为：移除诅咒（消失）
+        - 奖励：Gluttonous特性
+        
+        注意：Gluttonous特性在环世界1.6中可能不存在，此示例已注释
+    -->
     <!--
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_GluttonyCurse</defName>
@@ -77,8 +150,16 @@
     </HediffDef>
     -->
 
-    <!-- 示例4：生病计数器 - 病后重生 -->
-    <!-- 注意：FastLearner特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!-- 示例4：生病计数器 - 病后重生
+        配置说明：
+        - 计数类型：Sick（生病）
+        - 触发阈值：3次生病
+        - 显示消息：是
+        - 触发后行为：移除重生效果（消失）
+        - 奖励：FastLearner特性 + 10个草药
+        
+        注意：FastLearner特性在环世界1.6中可能不存在，此示例已注释
+    -->
     <!--
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_AfterSicknessRebirth</defName>
@@ -110,8 +191,16 @@
     </HediffDef>
     -->
 
-    <!-- 示例5：多奖励 - 综合奖励护盾 -->
-    <!-- 注意：Tough特性在环世界1.6中可能不存在，此示例已注释 -->
+    <!-- 示例5：多奖励 - 综合奖励护盾
+        配置说明：
+        - 计数类型：Damage（受击）
+        - 触发阈值：8次受击
+        - 显示消息：是
+        - 触发后行为：移除护盾（消失）
+        - 奖励：QING_TemporaryProtection健康状态 + Tough特性 + 5个工业药品
+        
+        注意：Tough特性在环世界1.6中可能不存在，此示例已注释
+    -->
     <!--
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_MultiRewardShield</defName>
@@ -150,7 +239,17 @@
     </HediffDef>
     -->
 
-    <!-- 示例6：循环计数器 - 无限战斗 -->
+    <!-- 示例6：循环计数器 - 无限战斗
+        配置说明：
+        - 计数类型：Kill（击杀）
+        - 触发阈值：5个敌人
+        - 显示消息：是
+        - 触发后行为：重置计数器（可重复触发）
+        - 奖励：QING_CombatBoost健康状态（持续30000刻）
+        
+        特别说明：这是一个循环计数器示例，由于removeOnTrigger=false，
+        所以每次触发后计数器会重置，实现无限循环触发的效果
+    -->
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_InfiniteCombat</defName>
         <label>无限战斗</label>
@@ -160,14 +259,22 @@
         <isBad>false</isBad>
         <comps>
             <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <!-- 计数类型：Kill（击杀） -->
                 <counterType>Kill</counterType>
+                <!-- 触发阈值：5个敌人 -->
                 <maxCount>5</maxCount>
+                <!-- 显示触发消息 -->
                 <showMessage>true</showMessage>
+                <!-- 触发后重置计数器，实现无限循环效果 -->
                 <removeOnTrigger>false</removeOnTrigger>
+                <!-- 健康状态奖励列表 -->
                 <hediffRewards>
                     <li>
+                        <!-- 奖励健康状态：QING_CombatBoost -->
                         <hediffDef>QING_CombatBoost</hediffDef>
+                        <!-- 严重程度：1.0 -->
                         <severity>1.0</severity>
+                        <!-- 持续时间：30000刻（约12.5游戏小时） -->
                         <durationTicks>30000</durationTicks>
                     </li>
                 </hediffRewards>

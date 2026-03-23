@@ -97,7 +97,27 @@
 	<QING_Settings_TraitInheritance_Shared_Tooltip>父母双方共有的特质将必然遗传给婴儿，且不占用遗传数量</QING_Settings_TraitInheritance_Shared_Tooltip>
 	<QING_Settings_TraitInheritance_Info>• 遗传特质必定来自于父母其中一方\n • 如果父母双方都有同一特质，则随机选择一方的等级\n • 共有特质不占用遗传数量槽位（当开启此选项时）</QING_Settings_TraitInheritance_Info>
 	<QING_Settings_TraitInheritance_DisabledInfo>特性遗传功能当前已关闭，开启后可配置详细选项</QING_Settings_TraitInheritance_DisabledInfo>
-	
+
+	<!-- 特性概率系统 -->
+	<QING_Settings_TraitWeight_Title>特性概率系统</QING_Settings_TraitWeight_Title>
+	<QING_Settings_TraitWeight_Enable>启用特性权重系统</QING_Settings_TraitWeight_Enable>
+	<QING_Settings_TraitWeight_Desc>根据概率分布生成特性数量：</QING_Settings_TraitWeight_Desc>
+	<QING_Settings_TraitWeight_Traits>个特性</QING_Settings_TraitWeight_Traits>
+	<QING_Settings_TraitWeight_Reset>重置概率为默认值</QING_Settings_TraitWeight_Reset>
+	<QING_Settings_TraitWeight_Disabled>权重系统当前已关闭，开启后可查看概率分布。</QING_Settings_TraitWeight_Disabled>
+	<QING_Settings_TraitWeight_Total>总概率</QING_Settings_TraitWeight_Total>
+	<QING_Settings_TraitWeight_Over100>警告：总概率超过100%，建议点击"归一化"按钮</QING_Settings_TraitWeight_Over100>
+	<QING_Settings_TraitWeight_Normalize>归一化概率（确保总和为100%）</QING_Settings_TraitWeight_Normalize>
+
+	<!-- Biotech年龄分段设置 -->
+	<QING_Settings_AgeBased_Title>年龄分段特性设置</QING_Settings_AgeBased_Title>
+	<QING_Settings_NoTraitsForBabies>婴儿无随机特性（&lt;1岁）</QING_Settings_NoTraitsForBabies>
+	<QING_Settings_BabyTraitsMin>婴儿最小特性数</QING_Settings_BabyTraitsMin>
+	<QING_Settings_BabyTraitsMax>婴儿最大特性数</QING_Settings_BabyTraitsMax>
+	<QING_Settings_NoTraitsForChildren>儿童无随机特性（1-12岁）</QING_Settings_NoTraitsForChildren>
+	<QING_Settings_ChildrenTraitsMin>儿童最小特性数</QING_Settings_ChildrenTraitsMin>
+	<QING_Settings_ChildrenTraitsMax>儿童最大特性数</QING_Settings_ChildrenTraitsMax>
+
 	<!-- 设置标签页 -->
 	<QING_Settings_Tab_General>首页</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>特性设置</QING_Settings_Tab_Traits>

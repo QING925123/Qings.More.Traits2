@@ -21,7 +21,6 @@
     <QING_Suffering_RiskyGambleFailed>使用风险的赌注获得诅咒</QING_Suffering_RiskyGambleFailed>
     <QING_Suffering_ThreatLevelIncrease>威胁等级提升</QING_Suffering_ThreatLevelIncrease>
     <QING_Suffering_RewardRefused>拒绝青茗的奖励</QING_Suffering_RewardRefused>
-    <QING_Suffering_NewBTrait>殖民者产生新B级特性</QING_Suffering_NewBTrait>
     <!-- 事件原因 -->
     <QING_Suffering_Reason_Raid>殖民地遭受袭击</QING_Suffering_Reason_Raid>
     <QING_Suffering_Reason_MechCluster>机械集群事件</QING_Suffering_Reason_MechCluster>
@@ -45,5 +44,15 @@
     <QING_Suffering_Type_RiskyGamble>使用风险的赌注获得诅咒</QING_Suffering_Type_RiskyGamble>
     <QING_Suffering_Type_ThreatLevelIncrease>威胁等级提升</QING_Suffering_Type_ThreatLevelIncrease>
     <QING_Suffering_Type_RewardRefused>拒绝青茗的奖励</QING_Suffering_Type_RewardRefused>
-    <QING_Suffering_Type_NewBTrait>殖民者产生新B级特性</QING_Suffering_Type_NewBTrait>
+    <QING_Suffering_ClearAllRecords>清除</QING_Suffering_ClearAllRecords>
+    <!-- 兑换相关 -->
+    <QING_SufferingWindow_CurrentSuffering>当前苦难点</QING_SufferingWindow_CurrentSuffering>
+    <QING_SufferingWindow_Cost>消耗</QING_SufferingWindow_Cost>
+    <QING_SufferingWindow_Exchange>兑换</QING_SufferingWindow_Exchange>
+    <QING_SufferingWindow_NotEnough>苦难点不足</QING_SufferingWindow_NotEnough>
+    <QING_SufferingWindow_ComponentNotFound>游戏组件未找到</QING_SufferingWindow_ComponentNotFound>
+    <QING_SufferingWindow_NoMap>没有找到当前地图</QING_SufferingWindow_NoMap>
+    <QING_SufferingWindow_NoDropSpot>没有找到合适的投放点</QING_SufferingWindow_NoDropSpot>
+    <QING_Suffering_Exchange>物资兑换</QING_Suffering_Exchange>
+    <QING_SufferingWindow_ExchangeSuccess>成功兑换 {0} x{1}，消耗 {2} 苦难点</QING_SufferingWindow_ExchangeSuccess>
 </LanguageData>

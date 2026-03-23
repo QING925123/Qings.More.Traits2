@@ -111,6 +111,7 @@
     <!-- UI组件 -->
     <Compile Include="UI\ColorUIUtility_Qing_颜色控制组件.cs" />
     <Compile Include="UI\Dialog_TraitSelect_特性选择对话框.cs" />
+    <Compile Include="UI\Dialog_SkillSelect_技能选择对话框.cs" />
     <Compile Include="UI\Dialog_ColorPresetList_颜色预设对话框.cs" />
     <Compile Include="UI\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
     <Compile Include="UI\Dialog_RarityColorPicker_稀有度颜色选择对话框.cs" />
@@ -278,6 +279,8 @@
     <Compile Include="Items\Item_特性移除剂.cs" />
     <Compile Include="Items\Item_超凡特性提取剂.cs" />
     <Compile Include="Items\Item_骨头钥匙.cs" />
+    <Compile Include="Items\Item_忘川茗.cs" />
+    <Compile Include="Items\Item_回声瓶.cs" />
     
     <!-- MentalStates精神状态类 -->
     <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
@@ -302,12 +305,12 @@
     <Compile Include="Storytellers\Storytellers_IncidentWorker_奖励事件.cs" />
     <Compile Include="Storytellers\Storytellers_IncidentWorker_难度升级袭击.cs" />
     <Compile Include="Storytellers\Storytellers_IncidentWorker_特殊商队.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_CrowGaze.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_HarvestBetrayal.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_AnimalMadness.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_BuildingSigh.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_MemoryLoss.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_Punishment_TimeWound.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_CrowGaze.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_HarvestBetrayal.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_AnimalMadness.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_BuildingSigh.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_MemoryLoss.cs" />
+    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_TimeWound.cs" />
     <Compile Include="Storytellers\Storytellers_Patch_补丁.cs" />
     <Compile Include="Storytellers\DebugTools_调试工具.cs" />
     <Compile Include="Storytellers\DebugKeyHandler_快捷键处理.cs" />

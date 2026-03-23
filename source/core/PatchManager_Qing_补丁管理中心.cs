@@ -38,8 +38,8 @@ public static class Qing_PatchManager
             postfix: new HarmonyMethod(typeof(ModSettings_ExposeData_Patch), nameof(ModSettings_ExposeData_Patch.Postfix))
         );
 
-        // 初始化苦难点事件监听器
-        SufferingPointEventListener.Instance.Initialize();
+        // 初始化苦难点事件监听器 - 现在由 GameComponent_QingMing 管理
+        // 不再需要在这里初始化，因为 GameComponent_QingMing 会在游戏运行时初始化
     }
 
     /// <summary>
@@ -133,6 +133,7 @@ public static class Qing_PatchManager
     {
         /// <summary>
         /// 前置补丁：在小人断气的一瞬间进行处理
+        /// 只处理击杀者获得健康状态的逻辑，因为击杀者还活着
         /// </summary>
         [HarmonyPrefix]
         public static void Kill_Pre(Pawn __instance, DamageInfo? dinfo)
@@ -144,6 +145,16 @@ public static class Qing_PatchManager
             {
                 GameComponent_HediffExtension.NotifyKill(killer, __instance);
             }
+        }
+
+        /// <summary>
+        /// 后置补丁：在小人死亡完成后进行处理
+        /// 处理被击杀者的死亡清理逻辑（死后消失效果）
+        /// </summary>
+        [HarmonyPostfix]
+        public static void Kill_Post(Pawn __instance, DamageInfo? dinfo)
+        {
+            if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
             // 处理被击杀者的死亡清理逻辑（死后消失效果）
             Qing_TraitManager.OnPawnDeath(__instance, dinfo);
@@ -487,7 +498,8 @@ public static class Qing_PatchManager
     #region 特性槽位修复补丁
 
     /// <summary>
-    /// 补丁：特性槽位修复
+    /// 补丁：特性槽位修复与增强
+    /// 整合了年龄分段管理和概率系统
     /// </summary>
     [HarmonyPatch(typeof(PawnGenerator), "GenerateTraits")]
     public static class TraitSlotFixer
@@ -500,12 +512,6 @@ public static class Qing_PatchManager
                 return;
             }
 
-            // 排除幼儿，他们有自己的成长特性逻辑
-            if (ModsConfig.BiotechActive && pawn.DevelopmentalStage.Juvenile())
-            {
-                return;
-            }
-
             // 关键修复：只处理普通Pawn，任何特殊情况都跳过
             // 避免影响其他mod的特殊特性添加方式（如黑龙公主、Alien Races等）
             if (!IsNormalPawn(pawn))
@@ -513,20 +519,153 @@ public static class Qing_PatchManager
                 return;
             }
 
-            int currentTraits = pawn.story.traits.allTraits.Count;
-            int targetTraits = Rand.RangeInclusive(Qing_Mod.Settings.minTraitSlots, Qing_Mod.Settings.maxTraitSlots);
+            // 获取Pawn的生物年龄（年）
+            int age = pawn.ageTracker.AgeBiologicalYears;
+            bool biotechActive = ModsConfig.BiotechActive;
+            
+            // 年龄分段处理
+            bool isBaby = age < 1;
+            bool isChild = age >= 1 && age < 13;
+            bool isAdult = age >= 13;
+            
+            // 检查是否需要移除所有特性（针对婴儿和儿童）
+            if (biotechActive)
+            {
+                if (isBaby && Qing_Mod.Settings.NoTraitsForBabies)
+                {
+                    pawn.story.traits.allTraits.Clear();
+                    return;
+                }
+                if (isChild && Qing_Mod.Settings.NoTraitsForChildren)
+                {
+                    pawn.story.traits.allTraits.Clear();
+                    return;
+                }
+            }
 
+            // 分类特性：特殊特性（保留）和普通特性（可调整）
+            List<Trait> specialTraits = new List<Trait>();
+            List<Trait> regularTraits = new List<Trait>();
+            
+            foreach (Trait trait in pawn.story.traits.allTraits)
+            {
+                bool isSpecial = false;
+                
+                // 1. 基因来源特性
+                if (trait.sourceGene != null)
+                {
+                    isSpecial = true;
+                }
+                
+                // 2. 性取向特性
+                if (!isSpecial && trait.def != null && SexualityTraitDefNames.Contains(trait.def.defName))
+                {
+                    isSpecial = true;
+                }
+                
+                // 3. 背景强制特性
+                if (!isSpecial)
+                {
+                    // 检查童年背景
+                    if (pawn.story.Childhood != null && pawn.story.Childhood.forcedTraits != null)
+                    {
+                        foreach (BackstoryTrait backstoryTrait in pawn.story.Childhood.forcedTraits)
+                        {
+                            if (backstoryTrait.def == trait.def && (backstoryTrait.degree == 0 || backstoryTrait.degree == trait.Degree))
+                            {
+                                isSpecial = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    // 检查成年背景
+                    if (!isSpecial && pawn.story.Adulthood != null && pawn.story.Adulthood.forcedTraits != null)
+                    {
+                        foreach (BackstoryTrait backstoryTrait in pawn.story.Adulthood.forcedTraits)
+                        {
+                            if (backstoryTrait.def == trait.def && (backstoryTrait.degree == 0 || backstoryTrait.degree == trait.Degree))
+                            {
+                                isSpecial = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                // 分类存储
+                if (isSpecial)
+                {
+                    specialTraits.Add(trait);
+                }
+                else
+                {
+                    regularTraits.Add(trait);
+                }
+            }
+            
+            // 移除所有普通特性，稍后重新生成
+            foreach (Trait trait in regularTraits)
+            {
+                pawn.story.traits.allTraits.Remove(trait);
+            }
+            
+            // 计算目标特性数量
+            int targetTraits = Qing_Mod.Settings.PickTraitCount(age);
+            
+            // 调整特殊特性数量（如果超过目标）
+            int specialCount = specialTraits.Count;
+            if (specialCount > targetTraits)
+            {
+                // 只移除非基因来源的特殊特性
+                int toRemove = specialCount - targetTraits;
+                for (int i = specialTraits.Count - 1; i >= 0 && toRemove > 0; i--)
+                {
+                    Trait trait = specialTraits[i];
+                    if (trait.sourceGene == null)
+                    {
+                        pawn.story.traits.allTraits.Remove(trait);
+                        specialTraits.RemoveAt(i);
+                        toRemove--;
+                    }
+                }
+            }
+            
+            // 计算需要生成的普通特性数量
+            int neededTraits = targetTraits - specialTraits.Count;
+            
             // 关键修复：在添加新特性之前，先清理可能被挤掉的特性对应的 hediff 和技能
             CleanupOrphanedHediffsAndAbilities(pawn);
-
-            // 补足特性
-            if (currentTraits < targetTraits)
+            
+            // 安全生成新特性（最多尝试500次，防止无限循环）
+            if (neededTraits > 0)
             {
-                int needed = targetTraits - currentTraits;
-                List<Trait> newTraits = PawnGenerator.GenerateTraitsFor(pawn, needed, request);
-                foreach (Trait trait in newTraits)
+                int attempts = 0;
+                while (neededTraits > 0 && attempts < 500)
                 {
-                    pawn.story.traits.GainTrait(trait);
+                    List<Trait> newTraits = PawnGenerator.GenerateTraitsFor(pawn, 1, request, true);
+                    if (newTraits != null && newTraits.Count > 0)
+                    {
+                        Trait newTrait = newTraits[0];
+                        
+                        // 检查是否已存在该特性
+                        bool exists = false;
+                        foreach (Trait existingTrait in pawn.story.traits.allTraits)
+                        {
+                            if (existingTrait.def == newTrait.def && existingTrait.Degree == newTrait.Degree)
+                            {
+                                exists = true;
+                                break;
+                            }
+                        }
+                        
+                        if (!exists)
+                        {
+                            pawn.story.traits.GainTrait(newTrait, false);
+                            neededTraits--;
+                        }
+                    }
+                    attempts++;
                 }
             }
         }
@@ -738,6 +877,20 @@ public static class Qing_PatchManager
                 LogUtil.Message($"[特性槽位修复] 清理了 {pawn.LabelShort} 的 {removedCount} 个孤儿技能");
             }
         }
+        
+        // 性取向特性定义名称集合
+        private static readonly HashSet<string> SexualityTraitDefNames = new HashSet<string>
+        {
+            "Gay",
+            "Bisexual",
+            "Asexual",
+            "Straight",
+            "HeteroAce",
+            "HomoAce",
+            "BiAce",
+            "Faithful",
+            "Philanderer"
+        };
     }
 
     #endregion

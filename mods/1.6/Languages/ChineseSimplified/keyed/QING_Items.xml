@@ -64,4 +64,8 @@
 	<QING_BoneKey_SufferingPointsGained>获得{0}苦难点</QING_BoneKey_SufferingPointsGained>
 	<QING_BoneKey_SufferingPointsReason>使用骨头钥匙</QING_BoneKey_SufferingPointsReason>
 	<QING_BoneKey_Used>{0}使用了骨头钥匙,触发了苦难事件并获得300苦难点。</QING_BoneKey_Used>
+	
+	<!-- 染血鸦羽相关 -->
+	<QING_BloodyRavenFeather.label>染血鸦羽</QING_BloodyRavenFeather.label>
+	<QING_BloodyRavenFeather.description>从鸦群身上采集的羽毛，染着不祥的血色。这种材料比敲击兽皮革更加坚韧，散发着神秘的黑暗气息。用于制作最高品质的装备。</QING_BloodyRavenFeather.description>
 </LanguageData>

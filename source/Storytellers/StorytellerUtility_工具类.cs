@@ -27,12 +27,12 @@ namespace QING_Traits.Storytellers
 
                 var rarityOrder = new List<QING_Traits.TraitRaritySystem.RarityType>
                 {
-                    QING_Traits.TraitRaritySystem.RarityType.UR,
-                    QING_Traits.TraitRaritySystem.RarityType.SSR,
-                    QING_Traits.TraitRaritySystem.RarityType.SR,
-                    QING_Traits.TraitRaritySystem.RarityType.R,
+                    QING_Traits.TraitRaritySystem.RarityType.B,
                     QING_Traits.TraitRaritySystem.RarityType.N,
-                    QING_Traits.TraitRaritySystem.RarityType.B
+                    QING_Traits.TraitRaritySystem.RarityType.R,
+                    QING_Traits.TraitRaritySystem.RarityType.SR,
+                    QING_Traits.TraitRaritySystem.RarityType.SSR,
+                    QING_Traits.TraitRaritySystem.RarityType.UR
                 };
 
                 foreach (var rarity in rarityOrder)
@@ -78,59 +78,6 @@ namespace QING_Traits.Storytellers
                 }
             }
             return totalTraits;
-        }
-
-        public static int GetBTraitCount(Map map)
-        {
-            if (map == null || map.mapPawns == null)
-                return 0;
-
-            int bTraitCount = 0;
-
-            foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
-            {
-                if (pawn == null || pawn.Dead || pawn.Destroyed)
-                    continue;
-
-                if (pawn.InMentalState || pawn.Downed)
-                    continue;
-
-                if (pawn.CurrentBed() != null && pawn.CurrentBed().def.defName.Contains("Cryptosleep"))
-                    continue;
-
-                if (pawn.IsPrisonerOfColony || pawn.IsSlaveOfColony)
-                    continue;
-
-                if (pawn.Faction == null || !pawn.Faction.IsPlayer)
-                    continue;
-
-                if (pawn.story?.traits != null)
-                {
-                    foreach (var trait in pawn.story.traits.allTraits)
-                    {
-                        var rarity = GetTraitRarity(trait);
-                        if (rarity == QING_Traits.TraitRaritySystem.RarityType.B)
-                        {
-                            bTraitCount++;
-                        }
-                    }
-                }
-            }
-            return bTraitCount;
-        }
-
-        public static void ClearCache()
-        {
-            traitRarityCache = null;
-        }
-
-        public static bool IsBTrait(Trait trait)
-        {
-            if (trait == null || trait.def == null)
-                return false;
-
-            var bTraitDefNames = GetBTraitDefNames();
-            return bTraitDefNames.Contains(trait.def.defName);
         }
 
         public static int CalculateDifficultyLevel(Map map)
@@ -270,6 +217,47 @@ namespace QING_Traits.Storytellers
         }
 
         /// <summary>
+        /// 获取地图中所有殖民者的B级特性总数
+        /// </summary>
+        public static int GetBTraitCount(Map map)
+        {
+            if (map == null || map.mapPawns == null)
+                return 0;
+
+            int bTraitCount = 0;
+            foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (pawn.story?.traits != null)
+                {
+                    foreach (var trait in pawn.story.traits.allTraits)
+                    {
+                        if (GetTraitRarity(trait) == QING_Traits.TraitRaritySystem.RarityType.B)
+                        {
+                            bTraitCount++;
+                        }
+                    }
+                }
+            }
+            return bTraitCount;
+        }
+
+        /// <summary>
+        /// 获取地图中所有殖民者的B级特性总数（用于苦难点计算）
+        /// </summary>
+        public static int GetBTraitCountForSuffering(Map map)
+        {
+            return GetBTraitCount(map);
+        }
+
+        /// <summary>
+        /// 清除特性稀有度缓存
+        /// </summary>
+        public static void ClearCache()
+        {
+            traitRarityCache = null;
+        }
+
+        /// <summary>
         /// 获取单个特性的苦难点贡献
         /// </summary>
         public static int GetTraitSufferingPoints(Trait trait)
@@ -322,36 +310,6 @@ namespace QING_Traits.Storytellers
             return totalContribution;
         }
 
-        /// <summary>
-        /// 获取殖民地的B级特性数量
-        /// </summary>
-        public static int GetBTraitCountForSuffering(Map map)
-        {
-            if (map == null || map.mapPawns == null)
-                return 0;
-
-            int bTraitCount = 0;
-
-            foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
-            {
-                if (pawn == null || pawn.Dead || pawn.Destroyed)
-                    continue;
-
-                if (pawn.story?.traits != null)
-                {
-                    foreach (var trait in pawn.story.traits.allTraits)
-                    {
-                        var rarity = GetTraitRarity(trait);
-                        if (rarity == QING_Traits.TraitRaritySystem.RarityType.B)
-                        {
-                            bTraitCount++;
-                        }
-                    }
-                }
-            }
-
-            return bTraitCount;
-        }
     }
 
     public enum MissingResourceType

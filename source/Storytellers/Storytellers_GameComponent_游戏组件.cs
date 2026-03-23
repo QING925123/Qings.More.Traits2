@@ -13,7 +13,6 @@ namespace QING_Traits.Storytellers
         Death,
         Illness,
         FamilyLoss,
-        BuildingDestroyed,
         Raid,
         MechCluster,
         AnimalDeath,
@@ -22,8 +21,7 @@ namespace QING_Traits.Storytellers
         Airstrike,
         RiskyGamble,
         ThreatLevelIncrease,
-        RewardRefused,
-        NewBTrait
+        RewardRefused
     }
 
     public class PawnDailyTraitDetail
@@ -92,17 +90,13 @@ namespace QING_Traits.Storytellers
 
     public class GameComponent_QingMing : GameComponent
     {
-        private static GameComponent_QingMing instance;
-
         public static GameComponent_QingMing Instance
         {
             get
             {
-                if (instance == null && Current.Game != null)
-                {
-                    instance = Current.Game.GetComponent<GameComponent_QingMing>();
-                }
-                return instance;
+                if (Current.Game == null)
+                    return null;
+                return Current.Game.GetComponent<GameComponent_QingMing>();
             }
         }
 
@@ -134,12 +128,17 @@ namespace QING_Traits.Storytellers
         private int postponedDaysUntilNextReward;
         private bool hasPostponedReward = false;
 
+        // 苦难点事件监听器实例
+        public SufferingPointEventListener sufferingPointEventListener;
+
         public GameComponent_QingMing(Game game)
         {
+            sufferingPointEventListener = new SufferingPointEventListener();
         }
 
         public GameComponent_QingMing()
         {
+            sufferingPointEventListener = new SufferingPointEventListener();
         }
 
         public override void ExposeData()
@@ -172,8 +171,19 @@ namespace QING_Traits.Storytellers
             Scribe_Values.Look(ref postponedDaysUntilNextReward, "postponedDaysUntilNextReward", 0);
             Scribe_Values.Look(ref hasPostponedReward, "hasPostponedReward", false);
 
+            // 空值检查：如果postponedRewardMap为null但hasPostponedReward为true，则重置延后奖励状态
+            if (hasPostponedReward && postponedRewardMap == null)
+            {
+                hasPostponedReward = false;
+                postponedRewardValue = 0f;
+                postponedDaysUntilNextReward = 0;
+            }
+
             // 保存和加载苦难点事件监听器的数据
-            SufferingPointEventListener.Instance.ExposeData();
+            if (sufferingPointEventListener != null)
+            {
+                sufferingPointEventListener.ExposeData();
+            }
         }
 
         public override void GameComponentTick()
@@ -183,8 +193,22 @@ namespace QING_Traits.Storytellers
             if (Current.Game == null || Current.Game.World == null)
                 return;
 
+            // 检测叙事者切换，如果切换到非青茗叙事者，重置激活状态
+            if (Current.Game.storyteller.def.defName != "QING_Storyteller_QingMing" && storytellerActivated)
+            {
+                storytellerActivated = false;
+                return;
+            }
+
             if (Current.Game.storyteller.def.defName != "QING_Storyteller_QingMing")
                 return;
+
+            // 确保苦难点事件监听器已初始化
+            if (sufferingPointEventListener == null)
+            {
+                sufferingPointEventListener = new SufferingPointEventListener();
+                sufferingPointEventListener.Initialize();
+            }
 
             if (!storytellerActivated && Find.TickManager.TicksGame >= adaptationEndTick)
             {
@@ -407,18 +431,14 @@ namespace QING_Traits.Storytellers
                 }
             }
 
-            if (totalDailyChange != 0)
-            {
-                int newTotal = totalSufferingPoints + totalDailyChange;
-                totalSufferingPoints = Math.Max(0, newTotal);
-                
-                AddSufferingPoints(
-                    totalDailyChange, 
-                    "QING_Suffering_DailyOutput".Translate(), 
-                    null,
-                    SufferingRecordType.DailyTrait
-                );
-            }
+            // 直接调用 AddSufferingPoints 来更新总量和添加记录
+            // 无论变化是否为0，都添加每日结算记录
+            AddSufferingPoints(
+                totalDailyChange, 
+                "QING_Suffering_DailyOutput".Translate(), 
+                null,
+                SufferingRecordType.DailyTrait
+            );
 
             UpdateThreatLevel();
             UpdateBTraitCount();
@@ -842,6 +862,14 @@ namespace QING_Traits.Storytellers
             postponedRewardMap = null;
             postponedRewardValue = 0f;
             postponedDaysUntilNextReward = 0;
+        }
+
+        /// <summary>
+        /// 清除所有苦难点记录
+        /// </summary>
+        public void ClearAllSufferingRecords()
+        {
+            sufferingRecords.Clear();
         }
     }
 }

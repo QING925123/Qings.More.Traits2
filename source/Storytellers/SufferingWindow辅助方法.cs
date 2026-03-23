@@ -32,7 +32,6 @@ namespace QING_Traits.Storytellers
                 SufferingRecordType.Death => "QING_Suffering_Type_Death".Translate(),
                 SufferingRecordType.FamilyLoss => "QING_Suffering_Type_FamilyLoss".Translate(),
                 SufferingRecordType.Illness => "QING_Suffering_Type_Illness".Translate(),
-                SufferingRecordType.BuildingDestroyed => "QING_Suffering_Type_BuildingDestroyed".Translate(),
                 SufferingRecordType.Raid => "QING_Suffering_Type_Raid".Translate(),
                 SufferingRecordType.MechCluster => "QING_Suffering_Type_MechCluster".Translate(),
                 SufferingRecordType.AnimalDeath => "QING_Suffering_Type_AnimalDeath".Translate(),
@@ -42,7 +41,6 @@ namespace QING_Traits.Storytellers
                 SufferingRecordType.RiskyGamble => "QING_Suffering_Type_RiskyGamble".Translate(),
                 SufferingRecordType.ThreatLevelIncrease => "QING_Suffering_Type_ThreatLevelIncrease".Translate(),
                 SufferingRecordType.RewardRefused => "QING_Suffering_Type_RewardRefused".Translate(),
-                SufferingRecordType.NewBTrait => "QING_Suffering_Type_NewBTrait".Translate(),
                 _ => type.ToString()
             };
         }

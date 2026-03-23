@@ -6,23 +6,20 @@
 
 特性驱动难度：
 - 少于15特性：无增益减益
-- 每15特性提升1级难度（袭击强度+20%）
+- 每15特性提升1级难度（袭击强度+30%）
 - 120特性达到最大难度（8级，2.6倍）
 - 难度升级时必定触发袭击
 
 奖励系统：
-- 每10天固定奖励
-- 奖励价值与B级特性数量和殖民地财富挂钩
-- 智能检测缺少物资并给予对应奖励
-- 什么都不缺时给予特殊道具
+- 每10天如有b级别特性触发固定奖励
 
 商队增强：
-- 商队携带3倍物资
+- 商队携带刷2倍物资.3倍白银
 - 20%概率刷新特殊商队，必定携带提取剂或移除剂
 
 疾病控制：
 - 疾病概率降低至5%
-- 最大难度时恢复平常</QING_Storyteller_QingMing.description>
+</QING_Storyteller_QingMing.description>
 
   <!-- ========== 事件定义 ========== -->
   <QING_Incident_QingMingReward.label>鸦语引路人的赏赐</QING_Incident_QingMingReward.label>
@@ -94,90 +91,6 @@
 
 想要得到她的赏赐？先去寻找一些"有趣"的特性吧。</QING_Letter_QingMingReward_Angry_Text>
   
-  <!-- 嘲讽信件 - 食物 -->
-  <QING_Letter_QingMingReward_Mocking_Food_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们饿得可怜，她决定施舍一些食物。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这些食物能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Food_Text>
-  
-  <!-- 嘲讽信件 - 药品 -->
-  <QING_Letter_QingMingReward_Mocking_Medicine_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们药品不足，她决定施舍一些药品。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这些药品能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Medicine_Text>
-  
-  <!-- 嘲讽信件 - 钢铁 -->
-  <QING_Letter_QingMingReward_Mocking_Steel_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们钢铁匮乏，她决定施舍一些钢铁。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这些钢铁能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Steel_Text>
-  
-  <!-- 嘲讽信件 - 木材 -->
-  <QING_Letter_QingMingReward_Mocking_Wood_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们木材不足，她决定施舍一些木材。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这些木材能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Wood_Text>
-  
-  <!-- 嘲讽信件 - 组件 -->
-  <QING_Letter_QingMingReward_Mocking_Components_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们组件稀缺，她决定施舍一些组件。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这些组件能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Components_Text>
-  
-  <!-- 嘲讽信件 - 特殊道具 -->
-  <QING_Letter_QingMingReward_Mocking_Special_Text>青茗注意到了你殖民地拥有的{0}个B级特性，虽然少得可怜，但看你们物资充足，她决定施舍一件特殊道具。
-
-赏赐价值：{1}
-
-这是对你们的怜悯，希望这个道具能让你们多活一段时间，继续为她表演。</QING_Letter_QingMingReward_Mocking_Special_Text>
-  
-  <!-- 食物奖励 -->
-  <QING_Letter_QingMingReward_Food_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们食物短缺，她决定赐予一些食物。
-
-赏赐价值：{1}
-
-新鲜的食物已经空投到你的殖民地附近，希望能帮助你们度过难关。</QING_Letter_QingMingReward_Food_Text>
-  
-  <!-- 药品奖励 -->
-  <QING_Letter_QingMingReward_Medicine_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们药品不足，她决定赐予一些药品。
-
-赏赐价值：{1}
-
-珍贵的药品已经空投到你的殖民地附近，愿它们能治愈伤病。</QING_Letter_QingMingReward_Medicine_Text>
-  
-  <!-- 钢铁奖励 -->
-  <QING_Letter_QingMingReward_Steel_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们钢铁匮乏，她决定赐予一些钢铁。
-
-赏赐价值：{1}
-
-坚固的钢铁已经空投到你的殖民地附近，它们将是建造的好材料。</QING_Letter_QingMingReward_Steel_Text>
-  
-  <!-- 木材奖励 -->
-  <QING_Letter_QingMingReward_Wood_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们木材不足，她决定赐予一些木材。
-
-赏赐价值：{1}
-
-优质的木材已经空投到你的殖民地附近，它们用途广泛。</QING_Letter_QingMingReward_Wood_Text>
-  
-  <!-- 组件奖励 -->
-  <QING_Letter_QingMingReward_Components_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们组件稀缺，她决定赐予一些组件。
-
-赏赐价值：{1}
-
-精密的组件已经空投到你的殖民地附近，它们是科技的基石。</QING_Letter_QingMingReward_Components_Text>
-  
-  <!-- 特殊道具奖励 -->
-  <QING_Letter_QingMingReward_Special_Text>青茗注意到了你殖民地拥有的{0}个B级特性，看到你们物资充足，她决定赐予一件特殊道具。
-
-赏赐价值：{1}
-
-神秘的道具已经空投到你的殖民地附近，好好使用它吧。</QING_Letter_QingMingReward_Special_Text>
-
   <!-- ========== 奖励选择窗口 ========== -->
   <QING_Reward_Choice_Title>青茗的赏赐</QING_Reward_Choice_Title>
   <QING_Reward_Countdown>距离下次赏赐还有 {0} 天</QING_Reward_Countdown>
@@ -185,11 +98,32 @@
   <QING_Reward_StableGift_Label>安稳的馈赠</QING_Reward_StableGift_Label>
   <QING_Reward_StableGift_Description>获得一批物资，包括普通物资、稀有物资、家具、食物或医疗用品。每个B级负面特性提升奖励价值200。</QING_Reward_StableGift_Description>
   
+  <!-- 安稳的馈赠动态文案 -->
+  <QING_Reward_StableGift_Desc_None>你连一个B级特性都没有，这点物资算是施舍。</QING_Reward_StableGift_Desc_None>
+  <QING_Reward_StableGift_Desc_Few>勉强合格。这些物资是你应得的。</QING_Reward_StableGift_Desc_Few>
+  <QING_Reward_StableGift_Desc_Medium>你承受了不少痛苦，这点奖励不算过分。</QING_Reward_StableGift_Desc_Medium>
+  <QING_Reward_StableGift_Desc_Many>青茗开始欣赏你的挣扎了。</QING_Reward_StableGift_Desc_Many>
+  <QING_Reward_StableGift_Desc_Lots>你承受的苦难令人印象深刻。</QING_Reward_StableGift_Desc_Lots>
+  
+  <!-- 青茗的态度 -->
+  <QING_Reward_Attitude_None>青茗正漫不经心地注视着你</QING_Reward_Attitude_None>
+  <QING_Reward_Attitude_Few>青茗带着轻蔑的微笑看着你</QING_Reward_Attitude_Few>
+  <QING_Reward_Attitude_Medium>青茗开始关注你的挣扎</QING_Reward_Attitude_Medium>
+  <QING_Reward_Attitude_Many>青茗对你的表现感到有趣</QING_Reward_Attitude_Many>
+  <QING_Reward_Attitude_Lots>青茗对你的承受力表示敬意</QING_Reward_Attitude_Lots>
+  
+  <!-- 奖励详情 -->
+  <QING_Reward_StableGift_Reward_None>基础奖励价值：{0}银币</QING_Reward_StableGift_Reward_None>
+  <QING_Reward_StableGift_Reward_Few>总奖励价值：{0}银币（B级特性加成：+{1}银币）</QING_Reward_StableGift_Reward_Few>
+  <QING_Reward_StableGift_Reward_Medium>总奖励价值：{0}银币（B级特性加成：+{1}银币）</QING_Reward_StableGift_Reward_Medium>
+  <QING_Reward_StableGift_Reward_Many>总奖励价值：{0}银币（B级特性加成：+{1}银币）</QING_Reward_StableGift_Reward_Many>
+  <QING_Reward_StableGift_Reward_Lots>总奖励价值：{0}银币（B级特性加成：+{1}银币）</QING_Reward_StableGift_Reward_Lots>
+  
   <QING_Reward_HigherMercy_Label>上位的怜悯</QING_Reward_HigherMercy_Label>
   <QING_Reward_HigherMercy_Description>获得医疗援助，包括低等级包扎、移除成瘾症状、治愈疾病或解除崩溃。每个选项都会给予随机殖民者一个B级特性作为交换。</QING_Reward_HigherMercy_Description>
   
   <QING_Reward_RiskyGamble_Label>风险的赌注</QING_Reward_RiskyGamble_Label>
-  <QING_Reward_RiskyGamble_Description>进行一次高风险的赌注，可能获得道具、特质，也可能触发惩罚。连续三次获得惩罚后，第四次必定获得UR级特性。</QING_Reward_RiskyGamble_Description>
+  <QING_Reward_RiskyGamble_Description>进行一次高风险的赌注，可能获得道具、特质，也可能触发惩罚。</QING_Reward_RiskyGamble_Description>
   
   <QING_Reward_Choose>选择</QING_Reward_Choose>
   <QING_Reward_Postpone>延后</QING_Reward_Postpone>
@@ -197,6 +131,24 @@
   <QING_Reward_Postponed>已延后奖励</QING_Reward_Postponed>
   <QING_Reward_Declined>已拒绝奖励</QING_Reward_Declined>
   <QING_Reward_NotImplemented>此奖励选项尚未实现</QING_Reward_NotImplemented>
+  
+  <!-- ========== 医疗选项 ========== -->
+  <QING_Reward_HigherMercy_Title>上位的怜悯</QING_Reward_HigherMercy_Title>
+  <QING_Reward_HigherMercy_Option_Bandage>低等级包扎</QING_Reward_HigherMercy_Option_Bandage>
+  <QING_Reward_HigherMercy_Option_Bandage_Desc>为所有角色进行一次低等级包扎，减轻伤势</QING_Reward_HigherMercy_Option_Bandage_Desc>
+  <QING_Reward_HigherMercy_Option_Addiction>移除成瘾症状</QING_Reward_HigherMercy_Option_Addiction>
+  <QING_Reward_HigherMercy_Option_Addiction_Desc>移除所有殖民者的成瘾性症状</QING_Reward_HigherMercy_Option_Addiction_Desc>
+  <QING_Reward_HigherMercy_Option_Disease>治愈疾病</QING_Reward_HigherMercy_Option_Disease>
+  <QING_Reward_HigherMercy_Option_Disease_Desc>治愈殖民地的所有疾病</QING_Reward_HigherMercy_Option_Disease_Desc>
+  <QING_Reward_HigherMercy_Option_Breakdown>解除崩溃</QING_Reward_HigherMercy_Option_Breakdown>
+  <QING_Reward_HigherMercy_Option_Breakdown_Desc>解除殖民地所有崩溃，并提高40点心情3天</QING_Reward_HigherMercy_Option_Breakdown_Desc>
+  <QING_Reward_HigherMercy_Success>医疗援助已生效</QING_Reward_HigherMercy_Success>
+  <QING_Reward_HigherMercy_Bandage_Success>所有殖民者已接受低等级包扎</QING_Reward_HigherMercy_Bandage_Success>
+  <QING_Reward_HigherMercy_Addiction_Success>所有成瘾症状已被移除</QING_Reward_HigherMercy_Addiction_Success>
+  <QING_Reward_HigherMercy_Disease_Success>所有疾病已被治愈</QING_Reward_HigherMercy_Disease_Success>
+  <QING_Reward_HigherMercy_Breakdown_Success>所有崩溃已被解除，殖民者心情得到提升</QING_Reward_HigherMercy_Breakdown_Success>
+  <QING_Reward_HigherMercy_TraitGained>给予{0} {1}特性作为交换施加上位的怜悯</QING_Reward_HigherMercy_TraitGained>
+  <QING_Reward_Back>返回</QING_Reward_Back>
   
   <QING_Reward_StableGift_Success>已发放安稳的馈赠，价值约 {0} 银币</QING_Reward_StableGift_Success>
   
@@ -211,64 +163,64 @@
   <!-- 难度1 -->
   <QING_Letter_QingMingDifficultyRaid_1_Text>青茗注意到了你殖民地特性的增长，决定开始她的第一个试炼。
 
-当前难度等级：1/8
-袭击强度提升：20%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 准备好迎接最初的挑战吧！</QING_Letter_QingMingDifficultyRaid_1_Text>
   
   <!-- 难度2 -->
   <QING_Letter_QingMingDifficultyRaid_2_Text>青茗注意到了你殖民地特性的持续增长，试炼将要升级。
 
-当前难度等级：2/8
-袭击强度提升：40%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 敌人变得更加强大，小心应对！</QING_Letter_QingMingDifficultyRaid_2_Text>
   
   <!-- 难度3 -->
   <QING_Letter_QingMingDifficultyRaid_3_Text>青茗对你们的表现很感兴趣，决定增加试炼的强度。
 
-当前难度等级：3/8
-袭击强度提升：60%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 敌人的数量和质量都在提升，保持警惕！</QING_Letter_QingMingDifficultyRaid_3_Text>
   
   <!-- 难度4 -->
   <QING_Letter_QingMingDifficultyRaid_4_Text>青茗看到了你们的韧性，试炼难度继续攀升。
 
-当前难度等级：4/8
-袭击强度提升：80%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 这将是一场严峻的考验，做好万全准备！</QING_Letter_QingMingDifficultyRaid_4_Text>
   
   <!-- 难度5 -->
   <QING_Letter_QingMingDifficultyRaid_5_Text>青茗的试炼变得更加残酷，你们还能坚持吗？
 
-当前难度等级：5/8
-袭击强度提升：100%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 敌人强度翻倍！这是真正的挑战！</QING_Letter_QingMingDifficultyRaid_5_Text>
   
   <!-- 难度6 -->
   <QING_Letter_QingMingDifficultyRaid_6_Text>青茗正在欣赏你们的挣扎，试炼还在继续升级。
 
-当前难度等级：6/8
-袭击强度提升：120%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 敌人会如潮水般涌来，守住你的殖民地！</QING_Letter_QingMingDifficultyRaid_6_Text>
   
   <!-- 难度7 -->
   <QING_Letter_QingMingDifficultyRaid_7_Text>青茗的试炼即将达到顶峰，你们还能坚持多久？
 
-当前难度等级：7/8
-袭击强度提升：140%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 这几乎是极限了，每一步都要谨慎！</QING_Letter_QingMingDifficultyRaid_7_Text>
   
   <!-- 难度8（最大） -->
   <QING_Letter_QingMingDifficultyRaid_8_Text>青茗的试炼达到了顶峰！她对你们的表现非常满意。
 
-当前难度等级：8/8
-袭击强度提升：160%
+当前难度等级：{0}/8
+袭击强度提升：{1}%
 
 这是最终的试炼！展示你们的实力吧！</QING_Letter_QingMingDifficultyRaid_8_Text>
 
@@ -423,7 +375,6 @@
   <QING_Suffering_AcquisitionRules_Death> 殖民者死亡：+100苦难值</QING_Suffering_AcquisitionRules_Death>
   <QING_Suffering_AcquisitionRules_FamilyLoss> 失去亲人：+30苦难值</QING_Suffering_AcquisitionRules_FamilyLoss>
   <QING_Suffering_AcquisitionRules_Illness> 殖民者生病：+15苦难值</QING_Suffering_AcquisitionRules_Illness>
-  <QING_Suffering_AcquisitionRules_BuildingDestroyed> 建筑被摧毁：+5苦难值</QING_Suffering_AcquisitionRules_BuildingDestroyed>
   <QING_Suffering_AcquisitionRules_MechCluster> 机械集群事件：+50苦难值</QING_Suffering_AcquisitionRules_MechCluster>
   <QING_Suffering_AcquisitionRules_AnimalDeath> 养殖动物死亡：+8苦难值</QING_Suffering_AcquisitionRules_AnimalDeath>
   <QING_Suffering_AcquisitionRules_AnimalSick> 养殖动物生病：+5苦难值</QING_Suffering_AcquisitionRules_AnimalSick>
@@ -432,7 +383,6 @@
   <QING_Suffering_AcquisitionRules_RiskyGambleFailed> 使用风险的赌注获得诅咒：+50苦难值</QING_Suffering_AcquisitionRules_RiskyGambleFailed>
   <QING_Suffering_AcquisitionRules_ThreatLevelIncrease> 威胁等级提升：+100/级苦难值</QING_Suffering_AcquisitionRules_ThreatLevelIncrease>
   <QING_Suffering_AcquisitionRules_RewardRefused> 拒绝青茗的奖励：+50苦难值</QING_Suffering_AcquisitionRules_RewardRefused>
-  <QING_Suffering_AcquisitionRules_NewBTrait> 殖民者产生新B级特性：+15苦难值</QING_Suffering_AcquisitionRules_NewBTrait>
   
   <!-- 每日产出明细格式 -->
   <QING_Suffering_DailyOutput_PawnTrait>{0}拥有{1}，产出{2:+0;-0}苦难值</QING_Suffering_DailyOutput_PawnTrait>
@@ -468,7 +418,6 @@
   <QING_Suffering_Type_Death>死亡</QING_Suffering_Type_Death>
   <QING_Suffering_Type_FamilyLoss>失去亲人</QING_Suffering_Type_FamilyLoss>
   <QING_Suffering_Type_Illness>生病</QING_Suffering_Type_Illness>
-  <QING_Suffering_Type_BuildingDestroyed>建筑被摧毁</QING_Suffering_Type_BuildingDestroyed>
   <QING_Suffering_Type_Raid>袭击</QING_Suffering_Type_Raid>
   <QING_Suffering_Type_MechCluster>机械集群</QING_Suffering_Type_MechCluster>
   <QING_Suffering_Type_AnimalDeath>动物死亡</QING_Suffering_Type_AnimalDeath>
@@ -486,7 +435,6 @@
   <QING_Suffering_Reason_Illness>生病</QING_Suffering_Reason_Illness>
   <QING_Suffering_Reason_AnimalDeath>动物死亡</QING_Suffering_Reason_AnimalDeath>
   <QING_Suffering_Reason_AnimalSick>动物生病</QING_Suffering_Reason_AnimalSick>
-  <QING_Suffering_Reason_BuildingDestroyed>建筑被摧毁</QING_Suffering_Reason_BuildingDestroyed>
   <QING_Suffering_Reason_Raid>袭击</QING_Suffering_Reason_Raid>
   <QING_Suffering_Reason_MechCluster>机械集群</QING_Suffering_Reason_MechCluster>
   <QING_Suffering_Reason_Airstrike>空袭</QING_Suffering_Reason_Airstrike>

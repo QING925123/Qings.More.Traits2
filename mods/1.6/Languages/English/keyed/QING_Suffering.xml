@@ -21,7 +21,6 @@
     <QING_Suffering_RiskyGambleFailed>Got curse from risky gamble</QING_Suffering_RiskyGambleFailed>
     <QING_Suffering_ThreatLevelIncrease>Threat level increased</QING_Suffering_ThreatLevelIncrease>
     <QING_Suffering_RewardRefused>Refused Qingming's reward</QING_Suffering_RewardRefused>
-    <QING_Suffering_NewBTrait>Colonist gained new B-tier trait</QING_Suffering_NewBTrait>
     <!-- Event Reasons -->
     <QING_Suffering_Reason_Raid>Colony raided</QING_Suffering_Reason_Raid>
     <QING_Suffering_Reason_MechCluster>Mech cluster event</QING_Suffering_Reason_MechCluster>
@@ -45,5 +44,5 @@
     <QING_Suffering_Type_RiskyGamble>Got Curse From Risky Gamble</QING_Suffering_Type_RiskyGamble>
     <QING_Suffering_Type_ThreatLevelIncrease>Threat Level Increased</QING_Suffering_Type_ThreatLevelIncrease>
     <QING_Suffering_Type_RewardRefused>Refused Qingming's Reward</QING_Suffering_Type_RewardRefused>
-    <QING_Suffering_Type_NewBTrait>Colonist Gained New B-Tier Trait</QING_Suffering_Type_NewBTrait>
+    <QING_Suffering_ClearAllRecords>Clear</QING_Suffering_ClearAllRecords>
 </LanguageData>

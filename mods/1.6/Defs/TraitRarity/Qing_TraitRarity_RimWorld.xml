@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
-	<!-- 颜色标签体系：
 
-B:劣等#8B8989灰
-N:普通#FFFFFF白              
-R:稀有#1E90FF蓝
-SR:史诗#9B30FF紫
-SSR:传说#FFA500橙
-UR:异常#FF3030红  							
--->
 	<!-- 异常特性 -->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>RimWorld_RarityList_UR</defName>
@@ -22,10 +14,7 @@ UR:异常#FF3030红
 		<defName>RimWorld_RarityList_SSR</defName>
 		<rarity>SSR</rarity>
 		<traitDefNames>
-			<li MayRequire="Ludeon.RimWorld.Anomaly">PerfectMemory</li>
-			<!-- 博闻强识 -->
-			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
-			<!-- 极致体能（异象DLC）-->
+			
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!-- 史诗特性 -->
@@ -33,8 +22,7 @@ UR:异常#FF3030红
 		<defName>RimWorld_RarityList_SR</defName>
 		<rarity>SR</rarity>
 		<traitDefNames>
-			<li MayRequire="Ludeon.RimWorld.Anomaly">Joyous</li>
-			<!-- 开心果 -->
+			
 			<li>Bloodlust</li>
 			<!-- 嗜血 -->
 			<li>Tough</li>
@@ -70,8 +58,7 @@ UR:异常#FF3030红
 		<traitDefNames>
 			<li>ShootingAccuracy</li>
 			<!-- 冷枪手 -->
-			<li MayRequire="Ludeon.RimWorld.Anomaly">Occultist</li>
-			<!-- 神秘学者 -->
+			
 			<li>Ascetic</li>
 			<!-- 苦行者 -->
 			<li>Brawler</li>
@@ -115,10 +102,7 @@ UR:异常#FF3030红
 		<defName>RimWorld_RarityList_N</defName>
 		<rarity>N</rarity>
 		<traitDefNames>
-			<li MayRequire="Ludeon.RimWorld.Anomaly">Disturbing</li>
-			<!-- 怪诞不经 -->
-			<li MayRequire="Ludeon.RimWorld.Anomaly">VoidFascination</li>
-			<!-- 痴迷虚空 -->
+			
 			<li MayRequire="Ludeon.RimWorld.Biotech">Recluse</li>
 			<!-- 隐居者 -->
 			<li>Abrasive</li>
@@ -201,4 +185,55 @@ UR:异常#FF3030红
 			<!-- 慢性子 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	
+	
+	
+	
+	<!--============================== Anomaly特性 ==============================-->
+
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_SSR</defName>
+		<rarity>SSR</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">PerfectMemory</li>
+			<!-- 博闻强识 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
+			<!-- 极致体能（异象DLC）-->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_SR</defName>
+		<rarity>SR</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Joyous</li>
+			<!-- 开心果 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_R</defName>
+		<rarity>R</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Occultist</li>
+			<!-- 神秘学者 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_N</defName>
+		<rarity>N</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Disturbing</li>
+			<!-- 怪诞不经 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">VoidFascination</li>
+			<!-- 痴迷虚空 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	
+	
+	
+	
+	
 </Defs>

@@ -750,6 +750,30 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<!-- 回声瓶分身持续时间 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_EchoCloneDuration</defName>
+		<label>回声存在</label>
+		<description>这是一个由回声瓶创建的临时分身，将在1天后消亡。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<!-- 浅蓝色 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CloneDuration">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<!-- 1天后消失 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+
 	<!-- 自动修复装备 -->
 	<HediffDef>
 		<defName>QING_AutoRepair_LYCY</defName>

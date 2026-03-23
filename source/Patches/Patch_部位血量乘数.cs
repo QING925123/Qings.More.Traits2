@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace QING_Traits.Patches
@@ -30,6 +32,18 @@ namespace QING_Traits.Patches
         private const string StatDefName = "QING_BodyPartMaxHealthFactor";
 
         /// <summary>
+        /// Pawn 级别的部位血量乘数缓存
+        /// 使用 WeakReference 避免内存泄漏
+        /// </summary>
+        private static readonly Dictionary<int, (Verse.WeakReference<Pawn> PawnRef, float Factor, int LastUpdateTick)> pawnFactorCache = new();
+
+        /// <summary>
+        /// 缓存更新间隔（游戏刻）
+        /// 3500 = 约58秒（按60fps计算）
+        /// </summary>
+        private const int CacheUpdateInterval = 3500;
+
+        /// <summary>
         /// 获取部位血量乘数 StatDef（带缓存）
         /// </summary>
         private static StatDef GetBodyPartMaxHealthFactorStat()
@@ -42,42 +56,13 @@ namespace QING_Traits.Patches
         }
 
         /// <summary>
-        /// 获取 Pawn 的部位血量乘数值
-        /// </summary>
-        /// <param name="pawn">目标 Pawn</param>
-        /// <returns>部位血量乘数，默认为 1.0</returns>
-        internal static float GetBodyPartMaxHealthFactor(Pawn pawn)
-        {
-            if (pawn == null)
-            {
-                return 1f;
-            }
-
-            try
-            {
-                StatDef stat = GetBodyPartMaxHealthFactorStat();
-                if (stat == null)
-                {
-                    return 1f;
-                }
-
-                float factor = pawn.GetStatValue(stat);
-                return ClampFactor(factor);
-            }
-            catch
-            {
-                return 1f;
-            }
-        }
-
-        /// <summary>
         /// 将乘数限制在合理范围内
         /// </summary>
         /// <param name="factor">原始乘数</param>
         /// <returns>限制后的乘数</returns>
         private static float ClampFactor(float factor)
         {
-            if (factor <= 0f)
+            if (factor <= 0f || float.IsNaN(factor) || float.IsInfinity(factor))
             {
                 return 1f;
             }
@@ -93,6 +78,89 @@ namespace QING_Traits.Patches
         }
 
         /// <summary>
+        /// 获取 Pawn 的部位血量乘数值
+        /// 实现了帧率限制的缓存机制，每1500帧才更新一次缓存
+        /// </summary>
+        /// <param name="pawn">目标 Pawn</param>
+        /// <returns>部位血量乘数，默认为 1.0</returns>
+        internal static float GetBodyPartMaxHealthFactor(Pawn pawn)
+        {
+            if (pawn == null)
+            {
+                return 1f;
+            }
+
+            int pawnId = pawn.thingIDNumber;
+            int currentTick = Find.TickManager.TicksGame;
+
+            // 检查缓存是否存在且有效
+            if (pawnFactorCache.TryGetValue(pawnId, out var cacheEntry))
+            {
+                // 验证Pawn引用是否仍然有效
+                if (cacheEntry.PawnRef.IsAlive && cacheEntry.PawnRef.Target == pawn)
+                {
+                    // 检查缓存是否未过期
+                    if (currentTick - cacheEntry.LastUpdateTick < CacheUpdateInterval)
+                    {
+                        return cacheEntry.Factor;
+                    }
+                }
+                else
+                {
+                    // Pawn已被销毁，移除无效缓存
+                    pawnFactorCache.Remove(pawnId);
+                }
+            }
+
+            // 快速路径：如果StatDef不存在，直接返回1f并缓存
+            if (cachedBodyPartMaxHealthFactorStat == null)
+            {
+                cachedBodyPartMaxHealthFactorStat = DefDatabase<StatDef>.GetNamedSilentFail(StatDefName);
+                if (cachedBodyPartMaxHealthFactorStat == null)
+                {
+                    // 缓存默认值1f，避免重复检查
+                    pawnFactorCache[pawnId] = (new Verse.WeakReference<Pawn>(pawn), 1f, currentTick);
+                    return 1f;
+                }
+            }
+
+            // 获取乘数，利用RimWorld Stat系统的内置缓存
+            float factor = pawn.GetStatValue(cachedBodyPartMaxHealthFactorStat);
+
+            // 限制乘数范围
+            if (factor <= 0f || float.IsNaN(factor) || float.IsInfinity(factor))
+            {
+                factor = 1f;
+            }
+            else if (factor < 0.05f)
+            {
+                factor = 0.05f;
+            }
+            else if (factor > 100f)
+            {
+                factor = 100f;
+            }
+
+            // 更新缓存
+            pawnFactorCache[pawnId] = (new Verse.WeakReference<Pawn>(pawn), factor, currentTick);
+
+            return factor;
+        }
+
+        /// <summary>
+        /// 清除指定Pawn的缓存
+        /// 用于特性变更时立即更新缓存
+        /// </summary>
+        /// <param name="pawn">目标Pawn</param>
+        public static void ClearCache(Pawn pawn)
+        {
+            if (pawn != null)
+            {
+                pawnFactorCache.Remove(pawn.thingIDNumber);
+            }
+        }
+
+        /// <summary>
         /// 补丁：修改身体部位的最大生命值
         /// 在 BodyPartDef.GetMaxHealth 方法执行后修改返回值
         /// </summary>
@@ -100,16 +168,22 @@ namespace QING_Traits.Patches
         [HarmonyPostfix]
         public static void BodyPartDef_GetMaxHealth_Postfix(Pawn pawn, ref float __result)
         {
-            // 如果原始血量无效，直接返回
+            // 快速路径：无效血量直接返回
             if (__result <= 0f)
             {
                 return;
             }
 
-            // 获取部位血量乘数
+            // 快速路径：没有pawn直接返回
+            if (pawn == null)
+            {
+                return;
+            }
+
+            // 获取部位血量乘数（使用帧率限制的缓存机制）
             float factor = GetBodyPartMaxHealthFactor(pawn);
 
-            // 如果乘数为 1，无需修改
+            // 如果乘数为1，无需修改
             if (factor == 1f)
             {
                 return;
@@ -121,7 +195,7 @@ namespace QING_Traits.Patches
             // 向下取整，确保血量为整数
             __result = (float)Math.Floor((double)__result);
 
-            // 确保最小血量为 1
+            // 确保最小血量为1
             if (__result < 1f)
             {
                 __result = 1f;
@@ -150,10 +224,10 @@ namespace QING_Traits.Patches
                 return;
             }
 
-            // 获取部位血量乘数
+            // 获取部位血量乘数（使用帧率限制的缓存机制）
             float factor = GetBodyPartMaxHealthFactor(pawn);
 
-            // 如果乘数为 1，无需修改
+            // 如果乘数为1，无需修改
             if (factor == 1f)
             {
                 return;
@@ -191,5 +265,7 @@ namespace QING_Traits.Patches
                 return null;
             }
         }
+
+
     }
 }

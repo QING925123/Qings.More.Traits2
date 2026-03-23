@@ -328,8 +328,7 @@ namespace QING_Traits.Storytellers
             y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_Illness".Translate());
             y += 22f;
-            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_BuildingDestroyed".Translate());
-            y += 22f;
+
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_MechCluster".Translate());
             y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_AnimalDeath".Translate());
@@ -348,7 +347,7 @@ namespace QING_Traits.Storytellers
             y += 22f;
             Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_RewardRefused".Translate());
             y += 22f;
-            Widgets.Label(new Rect(x + 20f, y, width - 40f, 20f), "• " + "QING_Suffering_AcquisitionRules_NewBTrait".Translate());
+
 
             Widgets.EndScrollView();
 
@@ -479,7 +478,15 @@ namespace QING_Traits.Storytellers
 
             // 标题
             Text.Font = GameFont.Medium;
-            Widgets.Label(new(0f, curY, scrollRect.width, 30f), "QING_Suffering_Overview_Changes".Translate());
+            Widgets.Label(new(0f, curY, scrollRect.width - 100f, 30f), "QING_Suffering_Overview_Changes".Translate());
+            
+            // 清除所有记录按钮
+            Rect clearButtonRect = new(scrollRect.width - 95f, curY, 90f, 30f);
+            if (Widgets.ButtonText(clearButtonRect, "QING_Suffering_ClearAllRecords".Translate()))
+            {
+                component.ClearAllSufferingRecords();
+            }
+            
             Text.Font = GameFont.Small;
             curY += 50f;
 
@@ -488,9 +495,7 @@ namespace QING_Traits.Storytellers
 
             foreach (SufferingRecordType type in System.Enum.GetValues(typeof(SufferingRecordType)))
             {
-                // 过滤掉每日特性类型，避免重复计算
-                if (type == SufferingRecordType.DailyTrait)
-                    continue;
+
 
                 if (!recordsByType.ContainsKey(type) || recordsByType[type] == null || recordsByType[type].Count == 0)
                     continue;

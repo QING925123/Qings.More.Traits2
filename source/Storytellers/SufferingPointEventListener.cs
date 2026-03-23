@@ -13,45 +13,32 @@ namespace QING_Traits.Storytellers
     /// </summary>
     public class SufferingPointEventListener
     {
-        private static SufferingPointEventListener instance;
-
-        public static SufferingPointEventListener Instance
-        {
-            get
-            {
-                if (instance == null)
-                {
-                    instance = new SufferingPointEventListener();
-                }
-                return instance;
-            }
-        }
-
-        private Dictionary<Pawn, int> lastInjuryTicks = new Dictionary<Pawn, int>();
-        private Dictionary<Pawn, int> lastSickTicks = new Dictionary<Pawn, int>();
-        private Dictionary<Pawn, int> lastAddictionTicks = new Dictionary<Pawn, int>();
-        private HashSet<int> processedBuildings = new HashSet<int>();
-        private Dictionary<Pawn, int> lastTraitGainTicks = new Dictionary<Pawn, int>();
-        private int lastRaidTick = 0;
-        private int lastMechClusterTick = 0;
+        public Dictionary<Pawn, int> lastInjuryTicks = new Dictionary<Pawn, int>();
+        public Dictionary<Pawn, int> lastSickTicks = new Dictionary<Pawn, int>();
+        public Dictionary<Pawn, int> lastAddictionTicks = new Dictionary<Pawn, int>();
+        public int lastRaidTick = 0;
+        public int lastMechClusterTick = 0;
         public int lastPrisonerEscapeTick = 0;
-        private int lastAirstrikeTick = 0;
+        public int lastAirstrikeTick = 0;
 
-        private const int INJURY_COOLDOWN_TICKS = 600;
-        private const int SICK_COOLDOWN_TICKS = 60000;
-        private const int TRAIT_GAIN_COOLDOWN_TICKS = 60000;
-        private const int RAID_COOLDOWN_TICKS = 60000;
-        private const int MECH_CLUSTER_COOLDOWN_TICKS = 60000;
-        private const int PRISONER_ESCAPE_COOLDOWN_TICKS = 60000;
-        private const int AIRSTRIKE_COOLDOWN_TICKS = 60000;
+        public const int INJURY_COOLDOWN_TICKS = 600;
+        public const int SICK_COOLDOWN_TICKS = 60000;
+        public const int RAID_COOLDOWN_TICKS = 60000;
+        public const int MECH_CLUSTER_COOLDOWN_TICKS = 60000;
+        public const int PRISONER_ESCAPE_COOLDOWN_TICKS = 60000;
+        public const int AIRSTRIKE_COOLDOWN_TICKS = 60000;
 
-        private SufferingPointEventListener()
+        public SufferingPointEventListener()
         {
         }
 
         public void Initialize()
         {
-            RegisterHarmonyPatches();
+            // 只在使用青茗叙述者时注册补丁
+            if (Current.Game?.storyteller?.def?.defName == "QING_Storyteller_QingMing")
+            {
+                RegisterHarmonyPatches();
+            }
         }
 
         private void RegisterHarmonyPatches()
@@ -59,16 +46,6 @@ namespace QING_Traits.Storytellers
             try
             {
                 Harmony harmony = new Harmony("QING_Traits.SufferingPointListener");
-
-                harmony.Patch(
-                    AccessTools.Method(typeof(Building), nameof(Building.Destroy)),
-                    prefix: new HarmonyMethod(typeof(SufferingPointEventListener), nameof(Building_Destroy_Prefix))
-                );
-
-                harmony.Patch(
-                    AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait)),
-                    postfix: new HarmonyMethod(typeof(SufferingPointEventListener), nameof(TraitSet_GainTrait_Postfix))
-                );
 
                 Log.Message("[QING_Traits] 苦难点事件监听器注册成功");
             }
@@ -78,100 +55,37 @@ namespace QING_Traits.Storytellers
             }
         }
 
-        public void AddSufferingPoints(int amount, string reasonKey, Pawn relatedPawn = null, SufferingRecordType recordType = SufferingRecordType.BuildingDestroyed, string detailedReason = null)
+        public void AddSufferingPoints(int amount, string reasonKey, Pawn relatedPawn = null, SufferingRecordType recordType = SufferingRecordType.Raid, string detailedReason = null)
         {
-            if (GameComponent_QingMing.Instance == null)
-                return;
-
-            // 只有在使用青茗叙事者时才添加苦难值
-            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
-                return;
-
-            string reason = reasonKey.Translate();
-            if (detailedReason != null)
-            {
-                reason += $" ({detailedReason})";
-            }
-
-            GameComponent_QingMing.Instance.AddSufferingPoints(amount, reason, relatedPawn, recordType, detailedReason);
-        }
-
-        private static void Building_Destroy_Prefix(Building __instance, DestroyMode mode = DestroyMode.Vanish)
-        {
-            if (__instance == null)
-                return;
-
-            Faction playerFaction;
             try
             {
-                playerFaction = Faction.OfPlayer;
+                if (GameComponent_QingMing.Instance == null)
+                    return;
+
+                // 只有在使用青茗叙事者时才添加苦难值
+                if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                    return;
+
+                string reason = reasonKey.Translate();
+                if (detailedReason != null)
+                {
+                    reason += $" ({detailedReason})";
+                }
+
+                GameComponent_QingMing.Instance.AddSufferingPoints(amount, reason, relatedPawn, recordType, detailedReason);
             }
-            catch
+            catch (Exception ex)
             {
-                return;
+                Log.Error($"[QING_Traits] AddSufferingPoints 异常: {ex}");
             }
-
-            if (playerFaction == null)
-                return;
-
-            if (mode == DestroyMode.Deconstruct)
-                return;
-
-            if (__instance.Faction != playerFaction)
-                return;
-
-            int buildingId = __instance.thingIDNumber;
-            if (Instance.processedBuildings.Contains(buildingId))
-                return;
-
-            Instance.processedBuildings.Add(buildingId);
-            Instance.AddSufferingPoints(5, "QING_Suffering_BuildingDestroyed", null, SufferingRecordType.BuildingDestroyed, __instance.def?.label);
-        }
-
-        private static void TraitSet_GainTrait_Postfix(Trait trait, Pawn ___pawn)
-        {
-            if (trait == null || ___pawn == null)
-                return;
-
-            // 在世界生成阶段直接返回，避免访问 Faction.OfPlayer 抛出异常
-            if (Current.Game == null || Current.Game.World == null)
-                return;
-
-            if (___pawn.Dead)
-                return;
-
-            Faction playerFaction;
-            try
-            {
-                playerFaction = Faction.OfPlayer;
-            }
-            catch
-            {
-                return;
-            }
-
-            if (playerFaction == null)
-                return;
-
-            if (___pawn.Faction != playerFaction)
-                return;
-
-            var rarity = StorytellerUtility_QingMing.GetTraitRarity(trait);
-            if (rarity != QING_Traits.TraitRaritySystem.RarityType.B)
-                return;
-
-            int currentTick = Find.TickManager.TicksGame;
-            Instance.lastTraitGainTicks.TryGetValue(___pawn, out int lastTick);
-
-            if (currentTick - lastTick < TRAIT_GAIN_COOLDOWN_TICKS)
-                return;
-
-            Instance.lastTraitGainTicks[___pawn] = currentTick;
-            Instance.AddSufferingPoints(15, "QING_Suffering_NewBTrait", ___pawn, SufferingRecordType.NewBTrait, trait?.Label);
         }
 
         public void OnRaidTriggered()
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             int currentTick = Find.TickManager.TicksGame;
             if (currentTick - lastRaidTick < RAID_COOLDOWN_TICKS)
                 return;
@@ -182,6 +96,10 @@ namespace QING_Traits.Storytellers
 
         public void OnMechClusterTriggered()
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             int currentTick = Find.TickManager.TicksGame;
             if (currentTick - lastMechClusterTick < MECH_CLUSTER_COOLDOWN_TICKS)
                 return;
@@ -192,6 +110,10 @@ namespace QING_Traits.Storytellers
 
         public void OnAirstrikeTriggered()
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             int currentTick = Find.TickManager.TicksGame;
             if (currentTick - lastAirstrikeTick < AIRSTRIKE_COOLDOWN_TICKS)
                 return;
@@ -202,26 +124,101 @@ namespace QING_Traits.Storytellers
 
         public void OnThreatLevelIncreased(int oldLevel, int newLevel)
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             int sufferingIncrease = (newLevel - oldLevel) * 100;
             AddSufferingPoints(sufferingIncrease, "QING_Suffering_ThreatLevelIncrease", null, SufferingRecordType.ThreatLevelIncrease, $"{oldLevel} -> {newLevel}");
         }
 
         public void OnRiskyGambleFailed()
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             AddSufferingPoints(50, "QING_Suffering_RiskyGambleFailed", null, SufferingRecordType.RiskyGamble);
         }
 
         public void OnRewardRefused()
         {
+            // 只在使用青茗叙述者时处理事件
+            if (Current.Game?.storyteller?.def?.defName != "QING_Storyteller_QingMing")
+                return;
+
             AddSufferingPoints(50, "QING_Suffering_RewardRefused", null, SufferingRecordType.RewardRefused);
         }
 
         public void ExposeData()
         {
-            Scribe_Collections.Look(ref lastInjuryTicks, "lastInjuryTicks", LookMode.Reference, LookMode.Value);
-            Scribe_Collections.Look(ref lastSickTicks, "lastSickTicks", LookMode.Reference, LookMode.Value);
-            Scribe_Collections.Look(ref processedBuildings, "processedBuildings", LookMode.Value);
-            Scribe_Collections.Look(ref lastTraitGainTicks, "lastTraitGainTicks", LookMode.Reference, LookMode.Value);
+            // 处理 lastInjuryTicks 字典
+            List<Pawn> injuryKeys = new List<Pawn>();
+            List<int> injuryValues = new List<int>();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                injuryKeys.AddRange(lastInjuryTicks.Keys);
+                injuryValues.AddRange(lastInjuryTicks.Values);
+            }
+            Scribe_Collections.Look(ref injuryKeys, "lastInjuryTicks_Keys", LookMode.Reference);
+            Scribe_Collections.Look(ref injuryValues, "lastInjuryTicks_Values", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                lastInjuryTicks.Clear();
+                int count = System.Math.Min(injuryKeys.Count, injuryValues.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    Pawn pawn = injuryKeys[i];
+                    if (pawn != null && !pawn.Destroyed)
+                        lastInjuryTicks[pawn] = injuryValues[i];
+                }
+            }
+
+            // 处理 lastSickTicks 字典
+            List<Pawn> sickKeys = new List<Pawn>();
+            List<int> sickValues = new List<int>();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                sickKeys.AddRange(lastSickTicks.Keys);
+                sickValues.AddRange(lastSickTicks.Values);
+            }
+            Scribe_Collections.Look(ref sickKeys, "lastSickTicks_Keys", LookMode.Reference);
+            Scribe_Collections.Look(ref sickValues, "lastSickTicks_Values", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                lastSickTicks.Clear();
+                int count = System.Math.Min(sickKeys.Count, sickValues.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    Pawn pawn = sickKeys[i];
+                    if (pawn != null && !pawn.Destroyed)
+                        lastSickTicks[pawn] = sickValues[i];
+                }
+            }
+
+            // 处理 lastAddictionTicks 字典
+            List<Pawn> addictionKeys = new List<Pawn>();
+            List<int> addictionValues = new List<int>();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                addictionKeys.AddRange(lastAddictionTicks.Keys);
+                addictionValues.AddRange(lastAddictionTicks.Values);
+            }
+            Scribe_Collections.Look(ref addictionKeys, "lastAddictionTicks_Keys", LookMode.Reference);
+            Scribe_Collections.Look(ref addictionValues, "lastAddictionTicks_Values", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                lastAddictionTicks.Clear();
+                int count = System.Math.Min(addictionKeys.Count, addictionValues.Count);
+                for (int i = 0; i < count; i++)
+                {
+                    Pawn pawn = addictionKeys[i];
+                    if (pawn != null && !pawn.Destroyed)
+                        lastAddictionTicks[pawn] = addictionValues[i];
+                }
+            }
+
+            // 处理其他字段
             Scribe_Values.Look(ref lastRaidTick, "lastRaidTick", 0);
             Scribe_Values.Look(ref lastMechClusterTick, "lastMechClusterTick", 0);
             Scribe_Values.Look(ref lastPrisonerEscapeTick, "lastPrisonerEscapeTick", 0);

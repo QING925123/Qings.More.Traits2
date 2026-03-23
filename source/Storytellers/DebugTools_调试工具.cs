@@ -103,6 +103,13 @@ namespace QING_Traits.Storytellers
                 list.Label("游戏组件");
                 list.Gap();
 
+                // 立刻获取2000苦难点
+                if (list.ButtonText("立刻获取2000苦难点"))
+                {
+                    AddSufferingPoints();
+                    SoundDefOf.Click.PlayOneShotOnCamera();
+                }
+
                 // 激活叙事者
                 if (list.ButtonText("激活青茗叙事者"))
                 {
@@ -393,7 +400,7 @@ namespace QING_Traits.Storytellers
                 sb.AppendLine($"  奴隶: {isSlave}");
                 sb.AppendLine($"  玩家派系: {hasPlayerFaction}");
 
-                if (!isDead && !isInMentalState && !isDowned && !isInCryptosleep && !isPrisoner && !isSlave && hasPlayerFaction)
+                if (!isDead && !isDowned && !isInCryptosleep && !isPrisoner && !isSlave && hasPlayerFaction)
                 {
                     validPawns++;
                     sb.AppendLine($"  ✓ 有效殖民者");
@@ -436,6 +443,19 @@ namespace QING_Traits.Storytellers
 
             Log.Message(sb.ToString());
             Messages.Message("详细B级特性信息已输出到游戏日志（按F12查看）", MessageTypeDefOf.PositiveEvent);
+        }
+
+        private void AddSufferingPoints()
+        {
+            var gameComponent = Current.Game?.GetComponent<GameComponent_QingMing>();
+            if (gameComponent == null)
+            {
+                Messages.Message("未找到青茗游戏组件", MessageTypeDefOf.RejectInput);
+                return;
+            }
+
+            gameComponent.AddSufferingPoints(2000, "调试工具添加", null, SufferingRecordType.DailyTrait, "通过调试工具添加");
+            Messages.Message("已添加2000苦难点", MessageTypeDefOf.PositiveEvent);
         }
     }
 }

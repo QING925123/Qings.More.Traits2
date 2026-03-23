@@ -94,93 +94,33 @@ She is extremely disappointed and angry. A colony without flaws holds no enterta
 
 Want her rewards? Go find some "interesting" traits first.</QING_Letter_QingMingReward_Angry_Text>
   
-  <!-- Mocking Letter - Food -->
-  <QING_Letter_QingMingReward_Mocking_Food_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing you starve, she decided to bestow some food out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May these foods keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Food_Text>
-  
-  <!-- Mocking Letter - Medicine -->
-  <QING_Letter_QingMingReward_Mocking_Medicine_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your medicine shortage, she decided to bestow some medicine out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May these medicines keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Medicine_Text>
-  
-  <!-- Mocking Letter - Steel -->
-  <QING_Letter_QingMingReward_Mocking_Steel_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your steel shortage, she decided to bestow some steel out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May these steel keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Steel_Text>
-  
-  <!-- Mocking Letter - Wood -->
-  <QING_Letter_QingMingReward_Mocking_Wood_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your wood shortage, she decided to bestow some wood out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May these wood keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Wood_Text>
-  
-  <!-- Mocking Letter - Components -->
-  <QING_Letter_QingMingReward_Mocking_Components_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your components shortage, she decided to bestow some components out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May these components keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Components_Text>
-  
-  <!-- Mocking Letter - Special Item -->
-  <QING_Letter_QingMingReward_Mocking_Special_Text>Qingming noticed that your colony has {0} B-tier traits. Although pitifully few, seeing your ample supplies, she decided to bestow a special item out of pity.
-
-Reward value: {1}
-
-This is mercy for you. May this item keep you alive a little longer to continue entertaining her.</QING_Letter_QingMingReward_Mocking_Special_Text>
-  
-  <!-- Food Reward -->
-  <QING_Letter_QingMingReward_Food_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your food shortage, she decided to grant some food.
-
-Reward value: {1}
-
-Fresh food has been airdropped near your colony. Hope it helps you through difficult times.</QING_Letter_QingMingReward_Food_Text>
-  
-  <!-- Medicine Reward -->
-  <QING_Letter_QingMingReward_Medicine_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your medicine shortage, she decided to grant some medicine.
-
-Reward value: {1}
-
-Precious medicine has been airdropped near your colony. May they heal the sick and wounded.</QING_Letter_QingMingReward_Medicine_Text>
-  
-  <!-- Steel Reward -->
-  <QING_Letter_QingMingReward_Steel_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your steel shortage, she decided to grant some steel.
-
-Reward value: {1}
-
-Sturdy steel has been airdropped near your colony. They will be good building materials.</QING_Letter_QingMingReward_Steel_Text>
-  
-  <!-- Wood Reward -->
-  <QING_Letter_QingMingReward_Wood_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your wood shortage, she decided to grant some wood.
-
-Reward value: {1}
-
-Quality wood has been airdropped near your colony. They have many uses.</QING_Letter_QingMingReward_Wood_Text>
-  
-  <!-- Components Reward -->
-  <QING_Letter_QingMingReward_Components_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your components shortage, she decided to grant some components.
-
-Reward value: {1}
-
-Precision components has been airdropped near your colony. They are the foundation of technology.</QING_Letter_QingMingReward_Components_Text>
-  
-  <!-- Special Item Reward -->
-  <QING_Letter_QingMingReward_Special_Text>Qingming noticed that your colony has {0} B-tier traits. Seeing your ample supplies, she decided to grant a special item.
-A mysterious item has been airdropped near your colony. Use it well.</QING_Letter_QingMingReward_Special_Text>
-
   <!-- ========== Reward Choice Window ========== -->
   <QING_Reward_Choice_Title>Qingming's Reward</QING_Reward_Choice_Title>
   <QING_Reward_Countdown>{0} days until next reward</QING_Reward_Countdown>
   
   <QING_Reward_StableGift_Label>Stable Gift</QING_Reward_StableGift_Label>
   <QING_Reward_StableGift_Description>Receive a batch of supplies, including basic resources, rare resources, furniture, food, or medical supplies. Each B-tier negative trait increases reward value by 200.</QING_Reward_StableGift_Description>
+  
+  <!-- Stable Gift Dynamic Descriptions -->
+  <QING_Reward_StableGift_Desc_None>You don't even have a single B-tier trait. These supplies are just charity.</QING_Reward_StableGift_Desc_None>
+  <QING_Reward_StableGift_Desc_Few>Barely qualified. These supplies are what you deserve.</QING_Reward_StableGift_Desc_Few>
+  <QING_Reward_StableGift_Desc_Medium>You've endured much suffering. This reward is not excessive.</QING_Reward_StableGift_Desc_Medium>
+  <QING_Reward_StableGift_Desc_Many>Qingming is beginning to appreciate your struggle.</QING_Reward_StableGift_Desc_Many>
+  <QING_Reward_StableGift_Desc_Lots>Your endurance of suffering is impressive.</QING_Reward_StableGift_Desc_Lots>
+  
+  <!-- Qingming's Attitude -->
+  <QING_Reward_Attitude_None>Qingming watches you with casual indifference</QING_Reward_Attitude_None>
+  <QING_Reward_Attitude_Few>Qingming looks at you with a scornful smile</QING_Reward_Attitude_Few>
+  <QING_Reward_Attitude_Medium>Qingming starts to pay attention to your struggle</QING_Reward_Attitude_Medium>
+  <QING_Reward_Attitude_Many>Qingming finds your performance interesting</QING_Reward_Attitude_Many>
+  <QING_Reward_Attitude_Lots>Qingming respects your endurance</QING_Reward_Attitude_Lots>
+  
+  <!-- Reward Details -->
+  <QING_Reward_StableGift_Reward_None>Base reward value: {0} silver</QING_Reward_StableGift_Reward_None>
+  <QING_Reward_StableGift_Reward_Few>Total reward value: {0} silver (B-tier trait bonus: +{1} silver)</QING_Reward_StableGift_Reward_Few>
+  <QING_Reward_StableGift_Reward_Medium>Total reward value: {0} silver (B-tier trait bonus: +{1} silver)</QING_Reward_StableGift_Reward_Medium>
+  <QING_Reward_StableGift_Reward_Many>Total reward value: {0} silver (B-tier trait bonus: +{1} silver)</QING_Reward_StableGift_Reward_Many>
+  <QING_Reward_StableGift_Reward_Lots>Total reward value: {0} silver (B-tier trait bonus: +{1} silver)</QING_Reward_StableGift_Reward_Lots>
   
   <QING_Reward_HigherMercy_Label>Higher Mercy</QING_Reward_HigherMercy_Label>
   <QING_Reward_HigherMercy_Description>Receive medical assistance, including low-level bandaging, addiction removal, disease cure, or mental break relief. Each option grants a random colonist a B-tier trait as exchange.</QING_Reward_HigherMercy_Description>
@@ -208,66 +148,66 @@ A mysterious item has been airdropped near your colony. Use it well.</QING_Lette
   <!-- Difficulty 1 -->
   <QING_Letter_QingMingDifficultyRaid_1_Text>Qingming noticed the growth of traits in your colony and decided to begin her first trial.
 
-Current difficulty level: 1/8
-Raid intensity increase: 20%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 Prepare for the initial challenge!</QING_Letter_QingMingDifficultyRaid_1_Text>
   
   <!-- Difficulty 2 -->
   <QING_Letter_QingMingDifficultyRaid_2_Text>Qingming noticed the continued growth of traits in your colony. The trial is about to escalate.
 
-Current difficulty level: 2/8
-Raid intensity increase: 40%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 Enemies are getting stronger. Be careful!</QING_Letter_QingMingDifficultyRaid_2_Text>
   
   <!-- Difficulty 3 -->
   <QING_Letter_QingMingDifficultyRaid_3_Text>Qingming is interested in your performance and decided to increase the trial intensity.
 
-Current difficulty level: 3/8
-Raid intensity increase: 60%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 Both enemy quantity and quality are increasing. Stay alert!</QING_Letter_QingMingDifficultyRaid_3_Text>
   
   <!-- Difficulty 4 -->
   <QING_Letter_QingMingDifficultyRaid_4_Text>Qingming saw your resilience. The trial difficulty continues to rise.
 
-Current difficulty level: 4/8
-Raid intensity increase: 80%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 This will be a severe test. Be fully prepared!</QING_Letter_QingMingDifficultyRaid_4_Text>
   
   <!-- Difficulty 5 -->
   <QING_Letter_QingMingDifficultyRaid_5_Text>Qingming's trial is becoming more brutal. Can you still hold on?
 
-Current difficulty level: 5/8
-Raid intensity increase: 100%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 Enemy intensity doubled! This is a real challenge!</QING_Letter_QingMingDifficultyRaid_5_Text>
   
   <!-- Difficulty 6 -->
   <QING_Letter_QingMingDifficultyRaid_6_Text>Qingming is enjoying your struggle. The trial continues to escalate.
 
-Current difficulty level: 6/8
-Raid intensity increase: 120%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 Enemies will come like waves. Defend your colony!</QING_Letter_QingMingDifficultyRaid_6_Text>
   
   <!-- Difficulty 7 -->
   <QING_Letter_QingMingDifficultyRaid_7_Text>Qingming's trial is about to reach its peak. How much longer can you hold on?
 
-Current difficulty level: 7/8
-Raid intensity increase: 140%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
 This is almost the limit. Every step must be cautious!</QING_Letter_QingMingDifficultyRaid_7_Text>
   
   <!-- Difficulty 8 (Maximum) -->
   <QING_Letter_QingMingDifficultyRaid_8_Text>Qingming's trial has reached its peak! She is very satisfied with your performance.
 
-Current difficulty level: 8/8
-Raid intensity increase: 160%
+Current difficulty level: {0}/8
+Raid intensity increase: {1}%
 
-This is final trial! Show your strength!</QING_Letter_QingMingDifficultyRaid_8_Text>
+This is the final trial! Show your strength!</QING_Letter_QingMingDifficultyRaid_8_Text>
 
   <!-- ========== Special Caravan Letters ========== -->
   <QING_Letter_SpecialCaravan_Label>Raven Guide's Special Caravan</QING_Letter_SpecialCaravan_Label>
@@ -376,7 +316,6 @@ This caravan carries abundant supplies and precious trait items (extractor or re
   <QING_Suffering_Type_Death>Death</QING_Suffering_Type_Death>
   <QING_Suffering_Type_FamilyLoss>Family Loss</QING_Suffering_Type_FamilyLoss>
   <QING_Suffering_Type_Illness>Illness</QING_Suffering_Type_Illness>
-  <QING_Suffering_Type_BuildingDestroyed>Building Destroyed</QING_Suffering_Type_BuildingDestroyed>
   <QING_Suffering_Type_Raid>Raid</QING_Suffering_Type_Raid>
   <QING_Suffering_Type_MechCluster>Mech Cluster</QING_Suffering_Type_MechCluster>
   <QING_Suffering_Type_AnimalDeath>Animal Death</QING_Suffering_Type_AnimalDeath>
@@ -394,7 +333,6 @@ This caravan carries abundant supplies and precious trait items (extractor or re
   <QING_Suffering_Reason_Illness>Illness</QING_Suffering_Reason_Illness>
   <QING_Suffering_Reason_AnimalDeath>Animal Died</QING_Suffering_Reason_AnimalDeath>
   <QING_Suffering_Reason_AnimalSick>Animal Sick</QING_Suffering_Reason_AnimalSick>
-  <QING_Suffering_Reason_BuildingDestroyed>Building Destroyed</QING_Suffering_Reason_BuildingDestroyed>
   <QING_Suffering_Reason_Raid>Raid</QING_Suffering_Reason_Raid>
   <QING_Suffering_Reason_MechCluster>Mech Cluster</QING_Suffering_Reason_MechCluster>
   <QING_Suffering_Reason_Airstrike>Airstrike</QING_Suffering_Reason_Airstrike>
@@ -436,33 +374,7 @@ This caravan carries abundant supplies and precious trait items (extractor or re
 
   <!-- ========== Postponed Reward Letter ========== -->
   <QING_Letter_PostponedReward_Label>Postponed Reward</QING_Letter_PostponedReward_Label>
-  <QING_Letter_PostponedReward_Text>Qingming's reward has been postponed. Click this letter to reopen the reward selection interface.
+  <QING_Letter_PostponedReward_Text>Qingming's reward has been postponed. Click this letter to reopen reward selection interface.
 
 "Time... is the most ruthless, yet also the most merciful," Qingming whispers, "Make good use of this opportunity."</QING_Letter_PostponedReward_Text>
-</LanguageData>
-  <!-- ========== Suffering Points Acquisition Rules ========== -->
-  <QING_Suffering_DetailedRules_Title>Detailed Rules</QING_Suffering_DetailedRules_Title>
-  <QING_Suffering_AcquisitionRules_Daily_Title>Trait Daily Output Rules:</QING_Suffering_AcquisitionRules_Daily_Title>
-  <QING_Suffering_DetailedRules_B>B-tier negative traits: Daily +3 suffering points</QING_Suffering_DetailedRules_B>
-  <QING_Suffering_DetailedRules_N>N-tier normal traits: Daily +1 suffering points</QING_Suffering_DetailedRules_N>
-  <QING_Suffering_DetailedRules_R>R-tier positive traits: Daily -1 suffering points</QING_Suffering_DetailedRules_R>
-  <QING_Suffering_DetailedRules_SR>SR-tier positive traits: Daily -3 suffering points</QING_Suffering_DetailedRules_SR>
-  <QING_Suffering_DetailedRules_SSR>SSR-tier positive traits: Daily -6 suffering points</QING_Suffering_DetailedRules_SSR>
-  <QING_Suffering_DetailedRules_UR>UR-tier positive traits: Daily -10 suffering points</QING_Suffering_DetailedRules_UR>
-  <QING_Suffering_AcquisitionRules_Events_Title>Event Acquisition Rules (immediately added to total when detected):</QING_Suffering_AcquisitionRules_Events_Title>
-  <QING_Suffering_AcquisitionRules_Injury>Colonist injured: +1 suffering points</QING_Suffering_AcquisitionRules_Injury>
-  <QING_Suffering_AcquisitionRules_Death>Colonist death: +100 suffering points</QING_Suffering_AcquisitionRules_Death>
-  <QING_Suffering_AcquisitionRules_FamilyLoss>Lost family member: +30 suffering points</QING_Suffering_AcquisitionRules_FamilyLoss>
-  <QING_Suffering_AcquisitionRules_Illness>Colonist ill: +15 suffering points</QING_Suffering_AcquisitionRules_Illness>
-  <QING_Suffering_AcquisitionRules_BuildingDestroyed>Building destroyed: +5 suffering points</QING_Suffering_AcquisitionRules_BuildingDestroyed>
-  <QING_Suffering_AcquisitionRules_MechCluster>Mech cluster event: +50 suffering points</QING_Suffering_AcquisitionRules_MechCluster>
-  <QING_Suffering_AcquisitionRules_AnimalDeath>Tamed animal died: +8 suffering points</QING_Suffering_AcquisitionRules_AnimalDeath>
-  <QING_Suffering_AcquisitionRules_AnimalSick>Tamed animal ill: +5 suffering points</QING_Suffering_AcquisitionRules_AnimalSick>
-  <QING_Suffering_AcquisitionRules_Raid>Colony raided: +30 suffering points</QING_Suffering_AcquisitionRules_Raid>
-  <QING_Suffering_AcquisitionRules_Airstrike>Airstrike/Pod raid: +50 suffering points</QING_Suffering_AcquisitionRules_Airstrike>
-  <QING_Suffering_AcquisitionRules_RiskyGambleFailed>Got curse from risky gamble: +50 suffering points</QING_Suffering_AcquisitionRules_RiskyGambleFailed>
-  <QING_Suffering_AcquisitionRules_ThreatLevelIncrease>Threat level increased: +100/level suffering points</QING_Suffering_AcquisitionRules_ThreatLevelIncrease>
-  <QING_Suffering_AcquisitionRules_RewardRefused>Refused Qingming's reward: +50 suffering points</QING_Suffering_AcquisitionRules_RewardRefused>
-  <QING_Suffering_AcquisitionRules_NewBTrait>Colonist gained new B-tier trait: +15 suffering points</QING_Suffering_AcquisitionRules_NewBTrait>
-
 </LanguageData>

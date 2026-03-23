@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Verse;
@@ -20,12 +21,28 @@ namespace QING_Traits
         /// <param name="inRect">绘制区域</param>
         private void DoGeneralSettings(Rect inRect)
         {
-            // 计算总内容高度
+            // 简化内容高度计算，使用足够大的固定值
+            // 避免使用临时Listing_Standard导致的重影问题
             float totalContentHeight = 0f;
             totalContentHeight += 50f; // 分组1: 全局系统控制
             totalContentHeight += 20f; // Gap
             totalContentHeight += 160f; // 分组2: 生存者特性限制
             totalContentHeight += 20f; // Gap
+            
+            // 特性概率系统：根据最大特性数量计算高度
+            int maxTraitCount = Math.Max(Settings.maxTraitSlots, Math.Max(Settings.BabyTraitsMax, Settings.ChildrenTraitsMax));
+            totalContentHeight += 30f; // 分组标题
+            totalContentHeight += (100f + maxTraitCount * 60f); // 基础内容 + 每个特性条目的高度
+            totalContentHeight += 100f; // 按钮和额外边距
+            totalContentHeight += 20f; // Gap
+            
+            // Biotech年龄分段设置
+            if (ModsConfig.BiotechActive)
+            {
+                totalContentHeight += 250f; // 分组4: Biotech年龄分段设置
+                totalContentHeight += 20f; // Gap
+            }
+            
             totalContentHeight += 60f; // 提示文本
 
             // 确保内容高度至少等于视图高度
@@ -70,6 +87,143 @@ namespace QING_Traits
             inner.End();
 
             curY += 180f;
+            
+            // --- 分组 3: 特性概率系统 ---
+            Rect section3Rect = new(0, curY, viewRect.width, 30f);
+            DrawSectionHeader(section3Rect, "QING_Settings_TraitWeight_Title".Translate());
+            curY += 40f; // 标题高度 + 间距
+
+            // 创建特性概率系统的内容区域
+            Listing_Standard weightList = new Listing_Standard();
+            weightList.Begin(new Rect(0, curY, viewRect.width, viewRect.height - curY));
+            
+            // 权重系统开关
+            weightList.CheckboxLabeled("QING_Settings_TraitWeight_Enable".Translate(), ref Settings.EnableTraitWeightSystem);
+            weightList.Gap(16f); // 增加间距
+            
+            if (Settings.EnableTraitWeightSystem)
+            {
+                // 显示权重说明
+                weightList.Label("QING_Settings_TraitWeight_Desc".Translate());
+                weightList.Gap(12f);
+                
+                // 确保概率分布已初始化
+                Settings.UpdateProbabilities();
+                
+                // 计算当前总概率
+                float totalProbability = Settings.TraitProbabilities.Values.Sum();
+                
+                // 显示总概率提示
+                GUI.color = totalProbability > 1.01f ? Color.red : (totalProbability < 0.99f ? Color.yellow : Color.green);
+                weightList.Label($"{"QING_Settings_TraitWeight_Total".Translate()}: {totalProbability:P2}");
+                GUI.color = Color.white;
+                
+                if (totalProbability > 1.01f)
+                {
+                    GUI.color = new Color(1f, 0.8f, 0f);
+                    weightList.Label("QING_Settings_TraitWeight_Over100".Translate());
+                    GUI.color = Color.white;
+                    weightList.Gap(12f);
+                }
+                else
+                {
+                    weightList.Gap(8f);
+                }
+                
+                // 显示当前概率分布并提供调节滑块
+                int min = Settings.minTraitSlots;
+                int max = Settings.maxTraitSlots;
+                
+                for (int i = min; i <= max; i++)
+                {
+                    // 获取当前概率值
+                    float probability = Settings.TraitProbabilities.TryGetValue(i, out float val) ? val : 0f;
+                    
+                    // 绘制标签和概率值
+                    weightList.Label($"{i} {"QING_Settings_TraitWeight_Traits".Translate()}: {probability:P2}");
+                    
+                    // 添加滑块用于调节概率
+                    float sliderValue = probability * 100f; // 转换为百分比显示
+                    sliderValue = weightList.Slider(sliderValue, 0f, 100f);
+                    
+                    // 更新概率值
+                    Settings.TraitProbabilities[i] = sliderValue / 100f;
+                    weightList.Gap(16f); // 增加每个条目的间距，避免重叠
+                }
+                
+                weightList.Gap(8f);
+                
+                // 归一化按钮
+                if (weightList.ButtonText("QING_Settings_TraitWeight_Normalize".Translate()))
+                {
+                    Settings.NormalizeProbabilities(Settings.TraitProbabilities);
+                }
+                weightList.Gap(12f);
+                
+                // 重置概率按钮
+                if (weightList.ButtonText("QING_Settings_TraitWeight_Reset".Translate()))
+                {
+                    Settings.TraitProbabilities.Clear();
+                    Settings.ChildrenTraitProbabilities.Clear();
+                    Settings.BabyTraitProbabilities.Clear();
+                    Settings.UpdateProbabilities();
+                }
+            }
+            else
+            {
+                // 权重系统关闭时的提示
+                GUI.color = new Color(0.7f, 0.7f, 0.7f);
+                weightList.Label("QING_Settings_TraitWeight_Disabled".Translate());
+                GUI.color = Color.white;
+            }
+            
+            // 结束当前列表并更新curY
+            float weightSystemHeight = weightList.CurHeight;
+            weightList.End();
+            
+            curY += weightSystemHeight + 20f; // 特性概率系统内容高度 + 间距
+            
+            // 移动年龄分段设置到最下面（提示文本上方）
+            // --- 分组 4: Biotech年龄分段设置 ---
+            if (ModsConfig.BiotechActive)
+            {
+                Rect section4Rect = new(0, curY, viewRect.width, 30f);
+                DrawSectionHeader(section4Rect, "QING_Settings_AgeBased_Title".Translate());
+                
+                Rect ageArea = new(0, curY + 30f, viewRect.width, 220f);
+                Widgets.DrawMenuSection(ageArea);
+                Rect innerAge = ageArea.ContractedBy(15f, 10f);
+                
+                Listing_Standard ageList = new();
+                ageList.Begin(innerAge);
+                
+                // 婴儿设置
+                ageList.CheckboxLabeled("QING_Settings_NoTraitsForBabies".Translate(), ref Settings.NoTraitsForBabies);
+                if (!Settings.NoTraitsForBabies)
+                {
+                    ageList.Label($"{"QING_Settings_BabyTraitsMin".Translate()}: <color=#88ff88>{Settings.BabyTraitsMin}</color>");
+                    Settings.BabyTraitsMin = (int)ageList.Slider(Settings.BabyTraitsMin, 0f, 5f);
+                    ageList.Label($"{"QING_Settings_BabyTraitsMax".Translate()}: <color=#ff8888>{Settings.BabyTraitsMax}</color>");
+                    Settings.BabyTraitsMax = (int)ageList.Slider(Settings.BabyTraitsMax, 1f, 5f);
+                    if (Settings.BabyTraitsMax < Settings.BabyTraitsMin) Settings.BabyTraitsMax = Settings.BabyTraitsMin;
+                }
+                ageList.Gap(12f);
+                
+                // 儿童设置
+                ageList.CheckboxLabeled("QING_Settings_NoTraitsForChildren".Translate(), ref Settings.NoTraitsForChildren);
+                if (!Settings.NoTraitsForChildren)
+                {
+                    ageList.Label($"{"QING_Settings_ChildrenTraitsMin".Translate()}: <color=#88ff88>{Settings.ChildrenTraitsMin}</color>");
+                    Settings.ChildrenTraitsMin = (int)ageList.Slider(Settings.ChildrenTraitsMin, 0f, 8f);
+                    ageList.Label($"{"QING_Settings_ChildrenTraitsMax".Translate()}: <color=#ff8888>{Settings.ChildrenTraitsMax}</color>");
+                    Settings.ChildrenTraitsMax = (int)ageList.Slider(Settings.ChildrenTraitsMax, 1f, 8f);
+                    if (Settings.ChildrenTraitsMax < Settings.ChildrenTraitsMin) Settings.ChildrenTraitsMax = Settings.ChildrenTraitsMin;
+                }
+                
+                ageList.End();
+                
+                curY += 270f;
+            }
 
             GUI.color = new Color(0.7f, 0.7f, 0.7f);
             Text.Font = GameFont.Tiny;

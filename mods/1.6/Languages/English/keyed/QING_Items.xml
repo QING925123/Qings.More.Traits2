@@ -64,4 +64,8 @@
 	<QING_BoneKey_SufferingPointsGained>Gained {0} suffering points</QING_BoneKey_SufferingPointsGained>
 	<QING_BoneKey_SufferingPointsReason>Used bone key</QING_BoneKey_SufferingPointsReason>
 	<QING_BoneKey_Used>{0} used the bone key, triggering a suffering event and gaining 300 suffering points.</QING_BoneKey_Used>
+	
+	<!-- 染血鸦羽相关 / Bloody Raven Feather Related -->
+	<QING_BloodyRavenFeather.label> Bloody Raven Feather</QING_BloodyRavenFeather.label>
+	<QING_BloodyRavenFeather.description>Feathers harvested from a flock of ravens, stained with ominous blood. This material is more durable than thrumbofur, emanating a mysterious dark aura. Used for crafting the highest-quality equipment.</QING_BloodyRavenFeather.description>
 </LanguageData>

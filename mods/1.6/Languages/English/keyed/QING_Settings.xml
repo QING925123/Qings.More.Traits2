@@ -97,7 +97,27 @@
 	<QING_Settings_TraitInheritance_Shared_Tooltip>Traits shared by both parents will be guaranteed to inherit to the child, not counting towards the inherited trait limit</QING_Settings_TraitInheritance_Shared_Tooltip>
 	<QING_Settings_TraitInheritance_Info>• Inherited traits always come from one of the parents\n • If both parents have the same trait, one parent's level is randomly chosen\n • Shared traits do not count towards the inheritance limit (when this option is enabled)</QING_Settings_TraitInheritance_Info>
 	<QING_Settings_TraitInheritance_DisabledInfo>Trait inheritance is currently disabled. Enable it to configure detailed options.</QING_Settings_TraitInheritance_DisabledInfo>
-	
+
+	<!-- Trait Weight System -->
+	<QING_Settings_TraitWeight_Title>Trait Weight System</QING_Settings_TraitWeight_Title>
+	<QING_Settings_TraitWeight_Enable>Enable Trait Weight System</QING_Settings_TraitWeight_Enable>
+	<QING_Settings_TraitWeight_Desc>Generate trait count based on probability distribution:</QING_Settings_TraitWeight_Desc>
+	<QING_Settings_TraitWeight_Traits>traits</QING_Settings_TraitWeight_Traits>
+	<QING_Settings_TraitWeight_Reset>Reset Weights to Default</QING_Settings_TraitWeight_Reset>
+	<QING_Settings_TraitWeight_Disabled>Weight system is currently disabled. Enable to view probability distribution.</QING_Settings_TraitWeight_Disabled>
+	<QING_Settings_TraitWeight_Total>Total Probability</QING_Settings_TraitWeight_Total>
+	<QING_Settings_TraitWeight_Over100>Warning: Total probability exceeds 100%, consider clicking "Normalize"</QING_Settings_TraitWeight_Over100>
+	<QING_Settings_TraitWeight_Normalize>Normalize Probabilities (ensure total is 100%)</QING_Settings_TraitWeight_Normalize>
+
+	<!-- Biotech Age-Based Settings -->
+	<QING_Settings_AgeBased_Title>Age-Based Trait Settings</QING_Settings_AgeBased_Title>
+	<QING_Settings_NoTraitsForBabies>No Random Traits for Babies (&lt;1 year old)</QING_Settings_NoTraitsForBabies>
+	<QING_Settings_BabyTraitsMin>Baby Minimum Traits</QING_Settings_BabyTraitsMin>
+	<QING_Settings_BabyTraitsMax>Baby Maximum Traits</QING_Settings_BabyTraitsMax>
+	<QING_Settings_NoTraitsForChildren>No Random Traits for Children (1-12 years old)</QING_Settings_NoTraitsForChildren>
+	<QING_Settings_ChildrenTraitsMin>Children Minimum Traits</QING_Settings_ChildrenTraitsMin>
+	<QING_Settings_ChildrenTraitsMax>Children Maximum Traits</QING_Settings_ChildrenTraitsMax>
+
 	<!-- 设置标签页 / Settings Tabs -->
 	<QING_Settings_Tab_General>General</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>Trait Settings</QING_Settings_Tab_Traits>

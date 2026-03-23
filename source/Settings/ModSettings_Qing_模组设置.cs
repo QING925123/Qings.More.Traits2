@@ -26,6 +26,20 @@ namespace QING_Traits
         // 特性槽位设置
         public int minTraitSlots = 2;
         public int maxTraitSlots = 3;
+        
+        // 年龄分段特性设置（Biotech DLC）
+        public bool NoTraitsForBabies = true; // 婴儿是否无特性（<1岁）- 默认关闭特性
+        public bool NoTraitsForChildren = true; // 儿童是否无特性（1-12岁）- 默认关闭特性
+        public int BabyTraitsMin = 1; // 婴儿最小特性数
+        public int BabyTraitsMax = 2; // 婴儿最大特性数
+        public int ChildrenTraitsMin = 1; // 儿童最小特性数
+        public int ChildrenTraitsMax = 3; // 儿童最大特性数
+        
+        // 特性概率系统
+        public Dictionary<int, float> TraitProbabilities = []; // 成人特性概率
+        public Dictionary<int, float> ChildrenTraitProbabilities = []; // 儿童特性概率
+        public Dictionary<int, float> BabyTraitProbabilities = []; // 婴儿特性概率
+        public bool EnableTraitWeightSystem = false; // 是否启用权重系统 (默认关闭)
 
         // 特性颜色设置
         public Dictionary<string, Color> CustomTraitColors = [];
@@ -82,6 +96,29 @@ namespace QING_Traits
             Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", false);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
+            
+            // 年龄分段特性设置序列化
+            Scribe_Values.Look(ref NoTraitsForBabies, "NoTraitsForBabies", false);
+            Scribe_Values.Look(ref NoTraitsForChildren, "NoTraitsForChildren", false);
+            Scribe_Values.Look(ref BabyTraitsMin, "BabyTraitsMin", 1);
+            Scribe_Values.Look(ref BabyTraitsMax, "BabyTraitsMax", 2);
+            Scribe_Values.Look(ref ChildrenTraitsMin, "ChildrenTraitsMin", 1);
+            Scribe_Values.Look(ref ChildrenTraitsMax, "ChildrenTraitsMax", 3);
+            
+            // 特性概率系统序列化
+            Scribe_Values.Look(ref EnableTraitWeightSystem, "EnableTraitWeightSystem", true);
+            
+            // 初始化概率字典如果为空
+            if (TraitProbabilities == null)
+                TraitProbabilities = [];
+            if (ChildrenTraitProbabilities == null)
+                ChildrenTraitProbabilities = [];
+            if (BabyTraitProbabilities == null)
+                BabyTraitProbabilities = [];
+            
+            Scribe_Collections.Look(ref TraitProbabilities, "TraitProbabilities", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref ChildrenTraitProbabilities, "ChildrenTraitProbabilities", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref BabyTraitProbabilities, "BabyTraitProbabilities", LookMode.Value, LookMode.Value);
 
             // 特性遗传设置序列化
             Scribe_Values.Look(ref TraitInheritanceEnabled, "TraitInheritanceEnabled", true);
@@ -438,6 +475,152 @@ namespace QING_Traits
             }
             return true;
         }
+
+        #region 特性概率系统方法
+
+        /// <summary>
+        /// 更新概率分布，确保所有概率之和为1
+        /// </summary>
+        public void UpdateProbabilities()
+        {
+            UpdateProbabilities(TraitProbabilities, minTraitSlots, maxTraitSlots);
+            UpdateProbabilities(ChildrenTraitProbabilities, ChildrenTraitsMin, ChildrenTraitsMax);
+            UpdateProbabilities(BabyTraitProbabilities, BabyTraitsMin, BabyTraitsMax);
+        }
+
+        /// <summary>
+        /// 更新指定概率字典的分布
+        /// </summary>
+        private void UpdateProbabilities(Dictionary<int, float> probabilities, int min, int max)
+        {
+            // 如果字典为空，初始化并平均分配概率
+            if (probabilities.Count == 0)
+            {
+                float equalProb = 1f / (max - min + 1);
+                for (int i = min; i <= max; i++)
+                {
+                    probabilities[i] = equalProb;
+                }
+            }
+            
+            // 确保所有概率之和为1
+            NormalizeProbabilities(probabilities);
+        }
+
+        /// <summary>
+        /// 归一化概率，确保总和为1
+        /// </summary>
+        public void NormalizeProbabilities(Dictionary<int, float> probabilities)
+        {
+            if (probabilities.Count == 0) return;
+            
+            float total = probabilities.Sum(kvp => kvp.Value);
+            if (total <= 0f)
+            {
+                // 如果总和为0或负数，重新平均分配
+                float equalProb = 1f / probabilities.Count;
+                foreach (int key in probabilities.Keys.ToList())
+                {
+                    probabilities[key] = equalProb;
+                }
+            }
+            else
+            {
+                // 归一化所有概率
+                foreach (int key in probabilities.Keys.ToList())
+                {
+                    probabilities[key] /= total;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 根据概率分布选择特性数量
+        /// </summary>
+        public int PickTraitCount(int age)
+        {
+            int min, max;
+            Dictionary<int, float> probabilities;
+            
+            // 根据年龄选择对应的设置
+            if (ModsConfig.BiotechActive)
+            {
+                if (age < 1)
+                {
+                    // 婴儿
+                    if (!NoTraitsForBabies) return 0;
+                    min = BabyTraitsMin;
+                    max = BabyTraitsMax;
+                    probabilities = BabyTraitProbabilities;
+                }
+                else if (age >= 1 && age < 13)
+                {
+                    // 儿童
+                    if (!NoTraitsForChildren) return 0;
+                    min = ChildrenTraitsMin;
+                    max = ChildrenTraitsMax;
+                    probabilities = ChildrenTraitProbabilities;
+                }
+                else
+                {
+                    // 成人
+                    min = minTraitSlots;
+                    max = maxTraitSlots;
+                    probabilities = TraitProbabilities;
+                }
+            }
+            else
+            {
+                // 没有Biotech DLC，只使用成人设置
+                min = minTraitSlots;
+                max = maxTraitSlots;
+                probabilities = TraitProbabilities;
+            }
+            
+            // 确保最小值和最大值的有效性
+            min = Math.Max(0, min);
+            max = Math.Max(min, max);
+            max = Math.Min(10, max); // 限制最大特性数为10
+            
+            // 如果禁用权重系统，使用简单随机
+            if (!EnableTraitWeightSystem)
+            {
+                return Rand.RangeInclusive(min, max);
+            }
+            
+            // 更新概率分布
+            UpdateProbabilities(probabilities, min, max);
+            
+            // 过滤出在min和max范围内的概率项
+            var validProbabilities = probabilities
+                .Where(kvp => kvp.Key >= min && kvp.Key <= max)
+                .OrderBy(kvp => kvp.Key)
+                .ToList();
+            
+            if (validProbabilities.Count == 0)
+            {
+                // 如果没有有效概率项，返回最大值
+                return max;
+            }
+            
+            // 使用权重随机选择特性数量
+            float randomValue = Rand.Value;
+            float cumulativeProbability = 0f;
+            
+            foreach (var kvp in validProbabilities)
+            {
+                cumulativeProbability += kvp.Value;
+                if (randomValue < cumulativeProbability)
+                {
+                    return kvp.Key;
+                }
+            }
+            
+            // 兜底返回最大值
+            return validProbabilities.Last().Key;
+        }
+
+        #endregion
     }
 
     [StaticConstructorOnStartup]

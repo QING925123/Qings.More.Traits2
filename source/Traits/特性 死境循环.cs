@@ -1,7 +1,9 @@
 using HarmonyLib;
 using RimWorld;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Verse;
 
 namespace QING_Traits
@@ -9,100 +11,238 @@ namespace QING_Traits
     [StaticConstructorOnStartup]
     public static class DeathCyclePatcher
     {
-        // 定义可以从XML引用的翻译键
         private static readonly string NoTraitsAvailableKey = "QING.DeathCycle.NoTraitsAvailable";
         private static readonly string TraitGainedKey = "QING.DeathCycle.TraitGained";
+        private static readonly string BiotechDefName = "Biotech";
+        private static bool biotechLoaded = false;
 
         static DeathCyclePatcher()
         {
             var harmony = new Harmony("QING.DeathCycle");
+
             harmony.Patch(
-                original: AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
-                prefix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(HandleDeathCycle))
+                original: AccessTools.Method(typeof(Pawn), nameof(Pawn.Destroy)),
+                prefix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(HandlePawnDestroy))
             );
+
+            CheckBiotechLoaded();
+
+            if (biotechLoaded)
+            {
+                harmony.Patch(
+                    original: AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
+                    postfix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(Pawn_PreApplyDamage_Postfix))
+                );
+            }
+        }
+
+        private static void CheckBiotechLoaded()
+        {
+            try
+            {
+                biotechLoaded = LoadedModManager.RunningModsListForReading.Any(mod => mod.Name == BiotechDefName || mod.PackageId == "ludeon.rimworld.biotech");
+                Log.Message($"[QING.DeathCycle] 生物科技检测: {biotechLoaded}");
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING.DeathCycle] 生物科技检测失败: {ex}");
+                biotechLoaded = false;
+            }
+        }
+
+        private static void HandlePawnDestroy(Pawn __instance, DestroyMode mode)
+        {
+            try
+            {
+                Log.Message($"[QING.DeathCycle] HandlePawnDestroy 开始 - Pawn: {__instance?.LabelShort ?? "null"}, mode: {mode}");
+                
+                if (__instance == null) return;
+                if (!__instance.RaceProps.Humanlike) return;
+                if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+
+                // 强制处理，移除已处理检查
+                Log.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理: {__instance.LabelShort}");
+                ProcessDeathCycle(__instance);
+                Log.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理完成: {__instance.LabelShort}");
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING.DeathCycle] HandlePawnDestroy处理出错: {ex}");
+            }
+        }
+
+        private static void HandleCorpseSpawn(Corpse __instance, Map map, bool respawningAfterLoad)
+        {
+            try
+            {
+                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup 开始 - respawningAfterLoad: {respawningAfterLoad}");
+                
+                if (__instance == null)
+                {
+                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - __instance 为 null");
+                    return;
+                }
+                if (respawningAfterLoad)
+                {
+                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 存档加载，跳过");
+                    return;
+                }
+
+                var innerPawn = __instance.InnerPawn;
+                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn: {innerPawn?.LabelShort ?? "null"}");
+                
+                if (innerPawn == null)
+                {
+                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn 为 null");
+                    return;
+                }
+                if (!innerPawn.RaceProps.Humanlike)
+                {
+                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 不是人类");
+                    return;
+                }
+                
+                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - story: {innerPawn.story != null}, traits: {innerPawn.story?.traits != null}");
+                
+                if (!innerPawn.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true)
+                {
+                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 没有死境循环特性");
+                    return;
+                }
+
+                // 强制处理，移除已处理检查
+                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 处理: {innerPawn.LabelShort}");
+                ProcessDeathCycle(innerPawn);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING.DeathCycle] Corpse.SpawnSetup处理出错: {ex}");
+            }
         }
 
         private static void HandleDeathCycle(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
         {
             try
             {
-                // 基础验证（人类、在地图、拥有死境循环特性）
-                if (__instance == null || !__instance.RaceProps.Humanlike) return;
+                if (__instance == null) return;
+                if (!__instance.RaceProps.Humanlike) return;
                 if (__instance.Map == null) return;
                 if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
 
-                // 获取角色没有的所有可能特性
-                var possibleTraits = DefDatabase<TraitDef>.AllDefsListForReading
-                    .Where(t =>
-                        t != TraitDef.Named("QING_SJXH") && // 排除自身特性
-                        !__instance.story.traits.HasTrait(t) && // 排除已有特性
-                        t.degreeDatas != null && t.degreeDatas.Count > 0) // 确保有等级数据
-                    .ToList();
+                // 强制处理，移除已处理检查
+                Log.Message($"[QING.DeathCycle] Pawn.Kill - 处理: {__instance.LabelShort}");
+                ProcessDeathCycle(__instance);
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING.DeathCycle] Pawn.Kill处理出错: {ex}");
+            }
+        }
 
-                // 进一步过滤：只选择能自然生成的特性（至少有一个等级的刷新率大于0）
-                possibleTraits = [.. possibleTraits.Where(t => t.degreeDatas.Any(d => d.commonality > 0))];
+        private static void Pawn_PreApplyDamage_Postfix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed)
+        {
+            try
+            {
+                if (__instance == null) return;
+                if (!__instance.RaceProps.Humanlike) return;
+                if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
 
-                if (!possibleTraits.Any())
+                if (__instance.Dead)
                 {
-                    Messages.Message(
-                        NoTraitsAvailableKey.Translate(__instance.LabelShort),
-                        __instance,
-                        MessageTypeDefOf.NeutralEvent
-                    );
-                    return;
-                }
-
-                // 随机选择一个特性
-                var newTrait = possibleTraits.RandomElement();
-
-                // 获取正确的等级和显示名称
-                int degree = 0;
-                string traitDisplayName = newTrait.LabelCap;
-
-                if (newTrait.degreeDatas != null && newTrait.degreeDatas.Count > 0)
-                {
-                    // 随机选择一个等级
-                    var degreeData = newTrait.degreeDatas.RandomElement();
-                    degree = degreeData.degree;
-
-                    // 创建临时Trait对象获取正确的显示名称
-                    var tempTrait = new Trait(newTrait, degree);
-                    traitDisplayName = tempTrait.LabelCap;
-                }
-
-                // 添加特性到角色
-                __instance.story.traits.GainTrait(new Trait(newTrait, degree));
-
-                // 构建显示消息
-                if (degree != 0)
-                {
-                    // 使用含等级的翻译键
-                    Messages.Message(
-                        "QING.DeathCycle.TraitGainedWithDegree".Translate(
-                            __instance.LabelShort,
-                            traitDisplayName,
-                            degree.ToString()
-                        ),
-                        __instance,
-                        MessageTypeDefOf.NeutralEvent
-                    );
-                }
-                else
-                {
-                    // 使用普通翻译键
-                    Messages.Message(
-                        TraitGainedKey.Translate(
-                            __instance.LabelShort,
-                            traitDisplayName
-                        ),
-                        __instance,
-                        MessageTypeDefOf.NeutralEvent
-                    );
+                    // 强制处理，移除已处理检查
+                    Log.Message($"[QING.DeathCycle] PreApplyDamage - 处理: {__instance.LabelShort}, 伤害来源: {dinfo.Def?.label ?? "未知"}");
+                    ProcessDeathCycle(__instance);
                 }
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"死境循环特性处理出错: {ex}");
+                Log.Error($"[QING.DeathCycle] PreApplyDamage处理出错: {ex}");
+            }
+        }
+
+        private static void ProcessDeathCycle(Pawn pawn)
+        {
+            Log.Message($"[QING.DeathCycle] ProcessDeathCycle 开始 - Pawn: {pawn?.LabelShort ?? "null"}");
+            
+            if (pawn == null) return;
+            if (!pawn.RaceProps.Humanlike) return;
+            if (!pawn.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+
+            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 当前特性数量: {pawn.story.traits.allTraits.Count}");
+
+            var possibleTraits = DefDatabase<TraitDef>.AllDefsListForReading
+                .Where(t =>
+                    t != TraitDef.Named("QING_SJXH") &&
+                    !pawn.story.traits.HasTrait(t) &&
+                    t.degreeDatas != null && t.degreeDatas.Count > 0)
+                .ToList();
+
+            possibleTraits = [.. possibleTraits.Where(t => t.degreeDatas.Any(d => d.commonality > 0))];
+
+            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 可用特性数量: {possibleTraits.Count}");
+
+            if (!possibleTraits.Any())
+            {
+                Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 没有可用特性");
+                Messages.Message(
+                    NoTraitsAvailableKey.Translate(pawn.LabelShort),
+                    pawn,
+                    MessageTypeDefOf.NeutralEvent
+                );
+                return;
+            }
+
+            var newTrait = possibleTraits.RandomElement();
+
+            int degree = 0;
+            string traitDisplayName = newTrait.LabelCap;
+
+            if (newTrait.degreeDatas != null && newTrait.degreeDatas.Count > 0)
+            {
+                var degreeData = newTrait.degreeDatas.RandomElement();
+                degree = degreeData.degree;
+
+                var tempTrait = new Trait(newTrait, degree);
+                traitDisplayName = tempTrait.LabelCap;
+            }
+
+            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 添加特性: {newTrait.defName}, degree: {degree}");
+
+            var trait = new Trait(newTrait, degree);
+            
+            if (pawn.story.traits.allTraits == null)
+            {
+                pawn.story.traits.allTraits = new List<Trait>();
+                Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 初始化 allTraits 列表");
+            }
+            
+            pawn.story.traits.allTraits.Add(trait);
+            trait.pawn = pawn;
+
+            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 特性添加后数量: {pawn.story.traits.allTraits.Count}");
+
+            if (degree != 0)
+            {
+                Messages.Message(
+                    "QING.DeathCycle.TraitGainedWithDegree".Translate(
+                        pawn.LabelShort,
+                        traitDisplayName,
+                        degree.ToString()
+                    ),
+                    pawn,
+                    MessageTypeDefOf.NeutralEvent
+                );
+            }
+            else
+            {
+                Messages.Message(
+                    TraitGainedKey.Translate(
+                        pawn.LabelShort,
+                        traitDisplayName
+                    ),
+                    pawn,
+                    MessageTypeDefOf.NeutralEvent
+                );
             }
         }
     }
