@@ -1180,7 +1180,7 @@
 		<stages>
 			<li>
 				<statFactors>
-					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
 				</statFactors>
 			</li>
 		</stages>
@@ -1225,6 +1225,48 @@
 					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
 					<ArmorRating_Heat>0.8</ArmorRating_Heat>
 				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>Hediff_Electronic_FatalAvoidance</defName>
+		<label>致命规避</label>
+		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.18, 0.11, 0.24)</defaultLabelColor><!-- 暗夜紫 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+			    <disappearsAfterTicks>450</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
+		<HediffDef>
+		<defName>QING_Hediff_ShadowNight</defName>
+		<label>黑夜之影</label>
+		<description>在黑夜中魅影，是多么的惬意</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.3, 0.5)</defaultLabelColor>
+		<!-- 夜空蓝 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Joy</li>
+					<li>Beauty</li>
+				</disablesNeeds>
 			</li>
 		</stages>
 	</HediffDef>

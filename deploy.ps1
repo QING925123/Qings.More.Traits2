@@ -22,7 +22,7 @@ Write-Host "编译成功，同步文件..." -ForegroundColor Green
 
 # 确保目标 Assemblies 目录存在并复制编译好的 DLL
 $dllSource = "$devPath\source\bin\Release\QING_Traits.dll"
-$dllDest = "$devPath\mods\1.6\Assemblies"
+$dllDest = "$devPath\MoreTraits\1.6\Assemblies"
 if (-not (Test-Path $dllDest)) {
     New-Item -ItemType Directory -Path $dllDest -Force | Out-Null
 }
@@ -34,7 +34,7 @@ $items = @("1.4", "1.5", "1.6", "About", "Textures")
 
 # 3. 循环同步 mods 目录下的内容
 foreach ($item in $items) {
-    $src = Join-Path "$devPath\mods" $item
+    $src = Join-Path "$devPath\MoreTraits" $item
     $dest = Join-Path $modPath $item
 
     if (Test-Path $src) {
@@ -57,8 +57,8 @@ foreach ($item in $items) {
 }
 
 # 4. 同步根目录的 LoadFolders.xml
-if (Test-Path "$devPath\mods\LoadFolders.xml") {
-    Copy-Item -Path "$devPath\mods\LoadFolders.xml" -Destination "$modPath\LoadFolders.xml" -Force
+if (Test-Path "$devPath\MoreTraits\LoadFolders.xml") {
+    Copy-Item -Path "$devPath\MoreTraits\LoadFolders.xml" -Destination "$modPath\LoadFolders.xml" -Force
     Write-Host "  ✓ 完成: LoadFolders.xml" -ForegroundColor Green
 }
 
@@ -71,7 +71,7 @@ if (-not (Test-Path $dSteamModPath)) {
 }
 
 # 使用 cmd /c 执行 robocopy 进行复制
-$cmdArgs = "/c robocopy `"$devPath\mods`" `"$dSteamModPath`" /MIR /MT:8 /R:3 /W:5 /NDL /NFL /NJH"
+$cmdArgs = "/c robocopy `"$devPath\MoreTraits`" `"$dSteamModPath`" /MIR /MT:8 /R:3 /W:5 /NDL /NFL /NJH"
 $process = Start-Process -FilePath "cmd.exe" -ArgumentList $cmdArgs -Wait -NoNewWindow -PassThru
 
 if ($process.ExitCode -lt 8) {

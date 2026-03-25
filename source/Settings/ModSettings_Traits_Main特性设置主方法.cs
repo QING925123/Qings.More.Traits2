@@ -1,0 +1,451 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+using Verse;
+using Verse.Sound;
+using RimWorld;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 特性设置页面模块 - 主方法
+    /// </summary>
+    public partial class Qing_Mod
+    {
+        /// <summary>
+        /// 绘制特性设置页面
+        /// </summary>
+        /// <param name="inRect">绘制区域</param>
+        private void DoTraitSettings(Rect inRect)
+        {
+            if (allRows == null)
+            {
+                allRows = [];
+                HashSet<string> sources = [];
+
+                foreach (RimWorld.TraitDef def in DefDatabase<RimWorld.TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
+                {
+                    string sourceName = def.modContentPack?.Name ?? "Unknown";
+                    sources.Add(sourceName);
+
+                    foreach (var data in def.degreeDatas)
+                    {
+                        string rawLabel = !data.label.NullOrEmpty() ? data.label : def.label;
+
+                        Qing_ModSettings.originalCommonalities.TryGetValue(data, out float original);
+
+                        allRows.Add(new TraitRowData
+                        {
+                            Def = def,
+                            Data = data,
+                            Label = rawLabel,
+                            PlainLabel = rawLabel.StripTags(),
+                            ModSource = sourceName,
+                            Tooltip = GetDetailedTraitTip(def, data),
+                            OriginalCommonality = original
+                        });
+                    }
+                }
+                allRows = [.. allRows
+                    .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                    .ThenBy(r => r.PlainLabel)];
+                modSources = [.. sources.OrderBy(s => s)];
+                modSources.Insert(0, "All");
+            }
+
+            // 处理鼠标释放，结束拖动
+            if (Event.current.type == EventType.MouseUp)
+            {
+                if (isDragging || isDraggingPasteColor || isDraggingPasteCommonality || isDraggingPastePrice || isDraggingPasteRarity || isDraggingResetRow)
+                {
+                    isDragging = false;
+                    isDraggingPasteColor = false;
+                    isDraggingPasteCommonality = false;
+                    isDraggingPastePrice = false;
+                    isDraggingPasteRarity = false;
+                    isDraggingResetRow = false;
+                    Settings.ApplySettings();
+                    Settings.Write(); // 确保写入磁盘
+                }
+            }
+
+            // 布局常量
+            float headerHeight = 80f; // 顶部筛选区高度
+            float titleRowHeight = 30f; // 列表标题行高度
+            float rowHeight = 34f; // 数据行高度
+
+            Rect headerRect = new(inRect.x, inRect.y, inRect.width, headerHeight);
+            Widgets.DrawMenuSection(headerRect);
+            Rect headerInner = headerRect.ContractedBy(10f);
+
+            // 第一行：搜索和筛选
+            Rect searchRect = new(headerInner.x, headerInner.y, 220f, 30f);
+            string newSearch = Widgets.TextField(searchRect, searchKey);
+            if (newSearch != searchKey) { searchKey = newSearch; scrollPosition = Vector2.zero; }
+            if (string.IsNullOrEmpty(searchKey))
+            {
+                Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                GUI.color = Color.gray;
+                Widgets.Label(new Rect(searchRect.x + 5, searchRect.y, searchRect.width, searchRect.height), "QING_Settings_SearchPlaceholder".Translate());
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
+                Text.Font = GameFont.Small;
+            }
+
+            Rect sourceRect = new(searchRect.xMax + 15f, headerInner.y, 200f, 30f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            if (Widgets.ButtonText(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 20))}"))
+            {
+                List<FloatMenuOption> options = [];
+                foreach (string source in modSources)
+                {
+                    options.Add(new FloatMenuOption(source, () => { selectedModSource = source; scrollPosition = Vector2.zero; }));
+                }
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            // 当前启用显示
+            Rect countRect = new(sourceRect.xMax + 15f, headerInner.y, 200f, 30f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            Rect resetRect = new(headerInner.xMax - 100f, headerInner.y, 100f, 30f);
+            if (Widgets.ButtonText(resetRect, "QING_Settings_ResetAll".Translate()))
+            {
+                Settings.TraitCommonalities.Clear();
+                Settings.CustomTraitColors.Clear();
+                Settings.TraitMarketValues.Clear();
+                Settings.CustomTraitRarities.Clear();
+                Settings.ApplySettings();
+                Settings.ApplyPriceSettings();
+                Settings.Write();
+                Messages.Message("QING_Settings_ResetAllDone".Translate(), MessageTypeDefOf.NeutralEvent);
+            }
+
+            // 第二行：复选框和统计
+            Rect checkRowRect = new(headerInner.x, headerInner.y + 35f, headerInner.width, 24f);
+
+            // 排序模式按钮
+            Rect sortToggleRect = new(resetRect.x - resetRect.width * 3 - 30f, checkRowRect.y, resetRect.width, 24f);
+            string sortLabel = currentSortMode switch
+            {
+                SortMode.Fixed => "QING_Settings_SortMode_Fixed".Translate(),
+                SortMode.RefreshRate => "QING_Settings_SortMode_RefreshRate".Translate(),
+                SortMode.Level => "QING_Settings_SortMode_Level".Translate(),
+                SortMode.Value => "QING_Settings_SortMode_Value".Translate(),
+                _ => "排序"
+            };
+            if (Widgets.ButtonText(sortToggleRect, sortLabel))
+            {
+                SortMode oldMode = currentSortMode;
+                // 循环切换排序模式
+                currentSortMode = currentSortMode switch
+                {
+                    SortMode.Fixed => SortMode.RefreshRate,
+                    SortMode.RefreshRate => SortMode.Level,
+                    SortMode.Level => SortMode.Value,
+                    SortMode.Value => SortMode.Fixed,
+                    _ => SortMode.Fixed
+                };
+                
+                // 如果切换到固定模式，先按概率顺序排一遍
+                if (oldMode != SortMode.Fixed && currentSortMode == SortMode.Fixed)
+                {
+                    allRows = [.. allRows
+                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                        .ThenBy(r => r.PlainLabel)];
+                }
+                else
+                {
+                    // 其他模式正常排序
+                    SortTraitRows();
+                }
+                
+                // 重置滚动位置
+                scrollPosition = Vector2.zero;
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            // 特性颜色设置开关
+            Rect colorToggleRect = new(resetRect.x, checkRowRect.y, resetRect.width, 24f);
+            string colorLabel = Settings.ColorSettingEnabled ? "QING_Settings_ColorMode_On_Short".Translate() : "QING_Settings_ColorMode_Off_Short".Translate();
+            if (Widgets.ButtonText(colorToggleRect, colorLabel))
+            {
+                Settings.ColorSettingEnabled = !Settings.ColorSettingEnabled;
+                // 如果开启颜色，则关闭价格和稀有度
+                if (Settings.ColorSettingEnabled)
+                {
+                    Settings.PriceSettingEnabled = false;
+                    Settings.RaritySettingEnabled = false;
+                }
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            // 特性价格设置开关
+            Rect priceToggleRect = new(resetRect.x - resetRect.width - 10f, checkRowRect.y, resetRect.width, 24f);
+            string priceLabel = Settings.PriceSettingEnabled ? "QING_Settings_PriceMode_On_Short".Translate() : "QING_Settings_PriceMode_Off_Short".Translate();
+            if (Widgets.ButtonText(priceToggleRect, priceLabel))
+            {
+                Settings.PriceSettingEnabled = !Settings.PriceSettingEnabled;
+                // 如果开启价格，则关闭颜色和稀有度
+                if (Settings.PriceSettingEnabled)
+                {
+                    Settings.ColorSettingEnabled = false;
+                    Settings.RaritySettingEnabled = false;
+                }
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            // 特性稀有度设置开关
+            Rect rarityToggleRect = new(priceToggleRect.x - priceToggleRect.width - 10f, checkRowRect.y, priceToggleRect.width, 24f);
+            string rarityLabel = Settings.RaritySettingEnabled ? "QING_Settings_RarityMode_On_Short".Translate() : "QING_Settings_RarityMode_Off_Short".Translate();
+            if (Widgets.ButtonText(rarityToggleRect, rarityLabel))
+            {
+                Settings.RaritySettingEnabled = !Settings.RaritySettingEnabled;
+                // 如果开启稀有度，则关闭颜色和价格
+                if (Settings.RaritySettingEnabled)
+                {
+                    Settings.ColorSettingEnabled = false;
+                    Settings.PriceSettingEnabled = false;
+                }
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
+
+            Rect checkActiveRect = new(checkRowRect.x, checkRowRect.y, 120f, 24f);
+            Widgets.CheckboxLabeled(checkActiveRect, "QING_Settings_ShowActiveOnly".Translate(), ref showActiveOnly);
+            if (showActiveOnly) showDisabledOnly = false;
+
+            Rect checkDisabledRect = new(checkActiveRect.xMax + 20f, checkRowRect.y, 120f, 24f);
+            Widgets.CheckboxLabeled(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly);
+            if (showDisabledOnly) showActiveOnly = false;
+
+            // 数据过滤
+            var filteredRows = allRows.Where(r =>
+            {
+                float currentVal = Settings.GetCommonality(r.Def, r.Data);
+                bool isActive = currentVal > 0f;
+
+                if (showActiveOnly && !isActive) return false;
+                if (showDisabledOnly && isActive) return false;
+
+                if (!string.IsNullOrEmpty(searchKey) && !r.PlainLabel.ToLower().Contains(searchKey.ToLower())) return false;
+                if (selectedModSource != "All" && r.ModSource != selectedModSource) return false;
+
+                return true;
+            }).ToList();
+
+            // 列表区域
+            Rect listRect = new(inRect.x, headerRect.yMax + 10f, inRect.width, inRect.height - headerHeight - 10f);
+
+            // 绘制列标题行
+            Rect titleRect = new(listRect.x, listRect.y, listRect.width - 16f, titleRowHeight);
+            GUI.color = new Color(1f, 1f, 1f, 0.5f);
+            Widgets.DrawLineHorizontal(titleRect.x, titleRect.yMax, titleRect.width);
+            GUI.color = Color.white;
+
+            // 定义列宽
+            float colResetWidth = 50f; // 重置按钮宽度
+            float colValueWidth = 110f; // 值显示宽度
+            float colInputWidth = 70f; // 输入框宽度
+            float colNumWidth = 70f; // 几率百分比显示宽度
+            float colSourceWidth = 120f; // 特性来源宽度
+            float colColorWidth = 5f; // 颜色设置列宽度
+            float colPriceWidth = 5f; // 价格设置列宽度
+            float colCheckboxWidth = 30f; // 启用/禁用复选框宽度
+            float colNameBaseWidth = 150f; // 特性名称基础宽度
+            
+            // 稀有度设置模式的列宽
+            float colCurrentRarityWidth = 0f; // 当前稀有度列宽度
+            float colSetWidth = 0f; // 设置按钮列宽度
+
+            // 根据当前模式调整列宽
+            if (Settings.ColorSettingEnabled)
+            {
+                colColorWidth = 150f; // 颜色设置列宽度
+                colSourceWidth = 120f; // 颜色模式下来源列宽度
+            }
+            else if (Settings.PriceSettingEnabled)
+            {
+                colPriceWidth = 110f; // 价格设置列宽度
+            }
+            else if (Settings.RaritySettingEnabled)
+            {
+                // 等级设置模式：隐藏颜色和价格列，使用等级设置列
+                colColorWidth = 0f;
+                colPriceWidth = 0f;
+                colNumWidth = 0f;
+                colInputWidth = 0f;
+                colValueWidth = 0f;
+                colResetWidth = 0f; // 隐藏原有的重置按钮列
+                
+                // 设置稀有度设置模式的列宽
+                colCurrentRarityWidth = 120f;
+                colSetWidth = 60f;
+            }
+            else
+            {
+                // 默认概率模式，隐藏颜色和价格列
+                colColorWidth = 0f;
+                colPriceWidth = 0f;
+            }
+
+            // 计算复制粘贴按钮宽度
+            float copyPasteWidth = 10f;
+            float iconW = 18f;
+            float gap = 4f;
+            copyPasteWidth = iconW * 2 + gap * 2;
+
+            // 计算名称列宽度
+            float colNameWidth = colNameBaseWidth;
+
+            // 计算所有列的总宽度
+            float totalWidth = colResetWidth + colValueWidth + colInputWidth + colNumWidth + colSourceWidth + colCheckboxWidth + colColorWidth + colPriceWidth + colNameWidth + copyPasteWidth + 20f;
+
+            // 确保总宽度不超过窗口宽度
+            if (totalWidth > titleRect.width)
+            {
+                // 如果总宽度超过窗口，按比例缩小所有列
+                float scaleFactor = titleRect.width / totalWidth;
+                colResetWidth *= scaleFactor;
+                colValueWidth *= scaleFactor;
+                colInputWidth *= scaleFactor;
+                colNumWidth *= scaleFactor;
+                colSourceWidth *= scaleFactor;
+                colColorWidth *= scaleFactor;
+                colPriceWidth *= scaleFactor;
+                colNameWidth *= scaleFactor;
+                if (copyPasteWidth > 0) copyPasteWidth *= scaleFactor;
+            }
+
+            float cursorX = titleRect.x + 4f;
+
+            // 标题: 启用
+            Rect checkHeaderRect = new(cursorX, titleRect.y, colCheckboxWidth, titleRect.height);
+
+            // 计算当前状态
+            bool anyEnabled = false;
+            bool anyDisabled = false;
+            foreach (var row in filteredRows)
+            {
+                if (Settings.GetCommonality(row.Def, row.Data) > 0) anyEnabled = true;
+                else anyDisabled = true;
+            }
+
+            // 绘制交互逻辑
+            if (Widgets.ButtonInvisible(checkHeaderRect))
+            {
+                bool turnOn = anyDisabled;
+                ToggleAll(filteredRows, turnOn);
+            }
+            TooltipHandler.TipRegion(checkHeaderRect, "QING_Settings_BulkToggleTooltip".Translate());
+
+            // 绘制状态图标
+            float checkSize = 20.4f;
+            Rect iconRect = new(checkHeaderRect.x + (checkHeaderRect.width - checkSize) / 2, checkHeaderRect.y + (checkHeaderRect.height - checkSize) / 2, checkSize, checkSize);
+
+            if (anyEnabled && !anyDisabled) GUI.DrawTexture(iconRect, TexCheckboxOn);
+            else if (!anyEnabled && anyDisabled) GUI.DrawTexture(iconRect, TexCheckboxOff);
+            else GUI.DrawTexture(iconRect, TexCheckboxPartial);
+
+            cursorX += colCheckboxWidth;
+
+            // 标题: 特性名称
+            Widgets.Label(new Rect(cursorX, titleRect.y, colNameWidth, titleRect.height), "QING_Settings_Header_TraitName".Translate());
+            cursorX += colNameWidth;
+
+            // 标题: 来源
+            Widgets.Label(new Rect(cursorX, titleRect.y, colSourceWidth, titleRect.height), "QING_Settings_Header_Source".Translate());
+            cursorX += colSourceWidth;
+
+            // 根据当前模式显示不同的标题
+            if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled && !Settings.RaritySettingEnabled)
+            {
+                // 默认概率模式：显示概率相关标题
+                // 标题: 几率
+                Text.Anchor = TextAnchor.MiddleRight;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colNumWidth - 10f, titleRect.height), "QING_Settings_Header_Chance".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colNumWidth;
+
+                // 标题: 数值
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colInputWidth, titleRect.height), "QING_Settings_Header_Value".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colInputWidth;
+
+                // 标题: 调节
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colValueWidth, titleRect.height), "QING_Settings_Header_Adjust".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colValueWidth;
+            }
+            else if (Settings.ColorSettingEnabled)
+            {
+                // 颜色设置模式：只显示颜色标题
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colColorWidth, titleRect.height), "QING_Settings_Header_Color".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colColorWidth;
+            }
+            else if (Settings.PriceSettingEnabled)
+            {
+                // 价格设置模式：只显示价格标题
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colPriceWidth, titleRect.height), "QING_Settings_Header_Price".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colPriceWidth;
+            }
+            else if (Settings.RaritySettingEnabled)
+            {
+                // 等级设置模式：显示当前等级、设置标题
+                colCurrentRarityWidth = 120f;
+                colSetWidth = 60f;
+                colResetWidth = 40f;
+
+                // 标题: 当前等级
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colCurrentRarityWidth, titleRect.height), "当前等级");
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colCurrentRarityWidth;
+
+                // 标题: 设置
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(cursorX, titleRect.y, colSetWidth, titleRect.height), "设置");
+                Text.Anchor = TextAnchor.UpperLeft;
+                cursorX += colSetWidth;
+            }
+            else
+            {
+                // 非等级设置模式：不显示复制粘贴和重置的列名
+            }
+
+            // 排序特性行
+            SortTraitRows();
+
+            // 列表内容
+            Rect scrollOutRect = new(listRect.x, listRect.y + titleRowHeight, listRect.width, listRect.height - titleRowHeight);
+            float listContentHeight = filteredRows.Count * rowHeight;
+            Rect viewRect = new(0, 0, scrollOutRect.width - 16f, listContentHeight);
+
+            Widgets.BeginScrollView(scrollOutRect, ref scrollPosition, viewRect);
+
+            int firstIndex = (int)(scrollPosition.y / rowHeight);
+            int lastIndex = (int)((scrollPosition.y + scrollOutRect.height) / rowHeight) + 1;
+            firstIndex = Mathf.Max(0, firstIndex);
+            lastIndex = Mathf.Min(filteredRows.Count, lastIndex);
+
+            for (int i = firstIndex; i < lastIndex; i++)
+            {
+                Rect rowRect = new(0, i * rowHeight, viewRect.width, rowHeight);
+                DrawRow(rowRect, filteredRows[i], colNameWidth, colSourceWidth, colNumWidth, colInputWidth, colValueWidth, colColorWidth, colPriceWidth, colResetWidth);
+            }
+
+            Widgets.EndScrollView();
+        }
+    }
+}

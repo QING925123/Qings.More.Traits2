@@ -993,18 +993,15 @@ public static class Qing_PatchManager
             // 添加附加的热情信息
             if (Qing_Mod.Settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
             {
-                if (addedAnyContent)
-                {
-                    sb.AppendLine();
-                }
+                sb.AppendLine();
                 sb.AppendLine();
                 sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle());
-                
+
                 foreach (SkillDef skillDef in traitDef.forcedPassions)
                 {
                     if (skillDef != null)
                     {
-                        sb.AppendLine("- " + skillDef.LabelCap);
+                        sb.AppendLine(" - " + skillDef.LabelCap);
                     }
                 }
                 addedAnyContent = true;
@@ -1017,9 +1014,13 @@ public static class Qing_PatchManager
                 {
                     sb.AppendLine();
                 }
-                sb.AppendLine();
+                else
+                {
+                    sb.AppendLine();
+                    sb.AppendLine();
+                }
                 sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
-                
+
                 // 遍历所有可能的WorkTags值
                 foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
                 {
@@ -1027,7 +1028,7 @@ public static class Qing_PatchManager
                     {
                         // 使用WorkTags的翻译键获取中文名称
                         string workTagLabel = ("WorkTag_" + workTag).Translate();
-                        sb.AppendLine("- " + workTagLabel);
+                        sb.AppendLine(" - " + workTagLabel);
                     }
                 }
                 addedAnyContent = true;
@@ -1043,9 +1044,13 @@ public static class Qing_PatchManager
                     {
                         sb.AppendLine();
                     }
-                    sb.AppendLine();
+                    else
+                    {
+                        sb.AppendLine();
+                        sb.AppendLine();
+                    }
                     sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle());
-                    
+
                     // 收集所有有效的健康状态标签
                     List<string> hediffLabels = new List<string>();
                     foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
@@ -1055,11 +1060,11 @@ public static class Qing_PatchManager
                             hediffLabels.Add(hediffDef.LabelCap);
                         }
                     }
-                    
-                    // 用顿号连接并单行显示
+
+                    // 用顿号连接并单行显示，前面加上" - "
                     if (hediffLabels.Count > 0)
                     {
-                        sb.AppendLine("- " + string.Join("、", hediffLabels));
+                        sb.AppendLine(" - " + string.Join("、", hediffLabels));
                     }
                 }
             }

@@ -144,7 +144,7 @@
         </comps>
     </HediffDef>
 
-	  <!-- 辅助健康状态：战斗狂热增益 -->
+
     <HediffDef ParentName="ImplantHediffBase">
         <defName>QING_Hediff_PrecisionShooting</defName>
         <label>精确射击</label>
@@ -177,181 +177,60 @@
         </stages>
     </HediffDef>
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 
-    <!-- 示例1：受击计数器 - 脆弱护盾
-        配置说明：
-        - 计数类型：Damage（受击）
-        - 触发阈值：5次受击
-        - 显示消息：是
-        - 触发后行为：移除护盾（消失）
-        - 奖励：无
-    -->
     <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_FragileShield</defName>
-        <label>脆弱护盾</label>
-        <description>一个脆弱的能量护盾，能抵挡5次攻击后破碎。</description>
+        <defName>QING_Hediff_FoodWasteProcessing</defName>
+        <label>厨余加工</label>
+        <description>烹饪12次后获得一份豪华食物。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+        <isBad>false</isBad>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>Cook</counterType>
+                <maxCount>12</maxCount>
+                <showMessage>true</showMessage>
+                <removeOnTrigger>false</removeOnTrigger>
+                <itemRewards>
+                    <li>
+                        <itemDef>MealLavish</itemDef>
+                        <count>1</count>
+                    </li>
+                </itemRewards>
+            </li>
+        </comps>
+    </HediffDef>
+	
+	
+	
+	 <HediffDef ParentName="ImplantHediffBase">
+        <defName>QING_Hediff_QING_BladeDance</defName>
+        <label>刃舞</label>
+        <description>通过精巧的战斗技艺在刀刃中旋转腾挪</description>
         <hediffClass>HediffWithComps</hediffClass>
         <defaultLabelColor>(0.2, 0.6, 1.0)</defaultLabelColor>
         <isBad>false</isBad>
         <comps>
             <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Damage（受击） -->
                 <counterType>Damage</counterType>
-                <!-- 触发阈值：5次 -->
                 <maxCount>5</maxCount>
-                <!-- 显示触发消息 -->
                 <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-            </li>
-        </comps>
-    </HediffDef>
-
-    
-    <!-- 示例3：吃饭计数器 - 暴食诅咒
-        配置说明：
-        - 计数类型：Eat（进食）
-        - 触发阈值：20次进食
-        - 显示消息：是
-        - 触发后行为：移除诅咒（消失）
-        - 奖励：Gluttonous特性
-        
-        注意：Gluttonous特性在环世界1.6中可能不存在，此示例已注释
-    -->
-    <!--
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_GluttonyCurse</defName>
-        <label>暴食诅咒</label>
-        <description>吃下20顿饭后获得暴食特性。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
-        <isBad>true</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Eat</counterType>
-                <maxCount>20</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>true</removeOnTrigger>
-                <traitRewards>
+                <removeOnTrigger>false</removeOnTrigger>
+				  <hediffRewards>
                     <li>
-                        <traitDef>Gluttonous</traitDef>
-                        <degree>0</degree>
-                    </li>
-                </traitRewards>
-            </li>
-        </comps>
-    </HediffDef>
-    -->
-
-    <!-- 示例4：生病计数器 - 病后重生
-        配置说明：
-        - 计数类型：Sick（生病）
-        - 触发阈值：3次生病
-        - 显示消息：是
-        - 触发后行为：移除重生效果（消失）
-        - 奖励：FastLearner特性 + 10个草药
-        
-        注意：FastLearner特性在环世界1.6中可能不存在，此示例已注释
-    -->
-    <!--
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_AfterSicknessRebirth</defName>
-        <label>病后重生</label>
-        <description>生病3次后获得强化特性并掉落药物。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.3, 1.0, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Sick</counterType>
-                <maxCount>3</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>true</removeOnTrigger>
-                <traitRewards>
-                    <li>
-                        <traitDef>FastLearner</traitDef>
-                        <degree>0</degree>
-                    </li>
-                </traitRewards>
-                <itemRewards>
-                    <li>
-                        <itemDef>MedicineHerbal</itemDef>
-                        <count>10</count>
-                    </li>
-                </itemRewards>
-            </li>
-        </comps>
-    </HediffDef>
-    -->
-
-    <!-- 示例5：多奖励 - 综合奖励护盾
-        配置说明：
-        - 计数类型：Damage（受击）
-        - 触发阈值：8次受击
-        - 显示消息：是
-        - 触发后行为：移除护盾（消失）
-        - 奖励：QING_TemporaryProtection健康状态 + Tough特性 + 5个工业药品
-        
-        注意：Tough特性在环世界1.6中可能不存在，此示例已注释
-    -->
-    <!--
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_MultiRewardShield</defName>
-        <label>综合奖励护盾</label>
-        <description>承受8次攻击后，获得状态、特性和物品奖励。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Damage</counterType>
-                <maxCount>8</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>true</removeOnTrigger>
-                <hediffRewards>
-                    <li>
-                        <hediffDef>QING_TemporaryProtection</hediffDef>
+                        <hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
                         <severity>1.0</severity>
-                        <durationTicks>120000</durationTicks>
                     </li>
                 </hediffRewards>
-                <traitRewards>
-                    <li>
-                        <traitDef>Tough</traitDef>
-                        <degree>0</degree>
-                    </li>
-                </traitRewards>
-                <itemRewards>
-                    <li>
-                        <itemDef>MedicineIndustrial</itemDef>
-                        <count>5</count>
-                    </li>
-                </itemRewards>
             </li>
         </comps>
     </HediffDef>
-    -->
+	
+
+
+
+    
+   
 
     <!-- 示例6：循环计数器 - 无限战斗
         配置说明：
@@ -960,45 +839,6 @@
         </comps>
     </HediffDef>
 
-    <!-- 示例8：烹饪计数器 - 厨神
-        配置说明：
-        - 计数类型：Cook（烹饪）
-        - 触发阈值：12次烹饪
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：烹饪技能 +1级 + 1200经验
-    -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_ChefGod</defName>
-        <label>厨神</label>
-        <description>烹饪12次后获得烹饪技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Cook（烹饪） -->
-                <counterType>Cook</counterType>
-                <!-- 触发阈值：12次 -->
-                <maxCount>12</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 烹饪技能 -->
-                        <skillDef>Cooking</skillDef>
-                        <!-- 技能等级：+1 -->
-                        <level>1</level>
-                        <!-- 技能经验：1200 -->
-                        <experience>1200</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
 
     <!-- 示例9：屠宰计数器 - 猎人本能
         配置说明：

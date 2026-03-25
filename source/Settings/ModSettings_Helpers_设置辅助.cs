@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using Verse;
@@ -50,61 +51,40 @@ namespace QING_Traits
         {
             try
             {
-                // 首先检查描述中是否包含PAWN占位符
-                string desc = data.description ?? def.description;
-                bool hasPawnPlaceholders = desc != null && (desc.Contains("{PAWN_") || desc.Contains("[PAWN_"));
+                // 创建一个临时的pawn对象
+                Pawn temporaryPawn = CreateTemporaryPawn();
                 
-                // 如果包含PAWN占位符，先使用FormatDescription处理
-                if (hasPawnPlaceholders)
+                // 创建一个临时的Trait对象
+                Trait trait = new(def, data.degree, false);
+                
+                // 使用临时pawn作为参数获取TipString
+                string tipString = trait.TipString(temporaryPawn);
+                
+                // 检查tipString是否为空或无效
+                if (string.IsNullOrEmpty(tipString) || tipString.Trim().Length < 10)
                 {
-                    // 先处理描述中的占位符
-                    string formattedDesc = FormatDescription(desc);
-                    
-                    // 创建一个临时的pawn对象
-                    Pawn temporaryPawn = CreateTemporaryPawn();
-                    
-                    // 创建一个临时的Trait对象
-                    Trait trait = new(def, data.degree, false);
-                    
-                    // 使用临时pawn作为参数
-                    string tipString = trait.TipString(temporaryPawn);
-                    
-                    // 检查tipString是否仍然包含未解析的占位符
-                    if (tipString.Contains("{PAWN_") || tipString.Contains("[PAWN_"))
-                    {
-                        // 如果仍然包含占位符，使用FormatDescription再次处理
-                        tipString = FormatDescription(tipString);
-                    }
-                    
-                    // 构建结果
-                    System.Text.StringBuilder sb = new();
-                    sb.Append(tipString);
-                    sb.AppendLine();
-                    sb.AppendLine();
-                    
-                    // 添加mod信息
-                    string modName = def.modContentPack?.Name ?? "Unknown";
-                    sb.Append(modName.Colorize(Color.gray));
-                    
-                    return sb.ToString();
+                    // 如果TipString返回的内容太少，使用回退方法
+                    return BuildFallbackDescription(def, data);
                 }
-                else
+                
+                // 检查tipString是否仍然包含未解析的占位符
+                if (tipString.Contains("{PAWN_") || tipString.Contains("[PAWN_"))
                 {
-                    // 如果没有PAWN占位符，直接创建临时pawn并调用TipString
-                    Pawn temporaryPawn = CreateTemporaryPawn();
-                    Trait trait = new(def, data.degree, false);
-                    string tipString = trait.TipString(temporaryPawn);
-                    
-                    System.Text.StringBuilder sb = new();
-                    sb.Append(tipString);
-                    sb.AppendLine();
-                    sb.AppendLine();
-                    
-                    string modName = def.modContentPack?.Name ?? "Unknown";
-                    sb.Append(modName.Colorize(Color.gray));
-                    
-                    return sb.ToString();
+                    // 如果仍然包含占位符，使用FormatDescription处理
+                    tipString = FormatDescription(tipString);
                 }
+                
+                // 构建结果
+                System.Text.StringBuilder sb = new();
+                sb.Append(tipString);
+                sb.AppendLine();
+                sb.AppendLine();
+                
+                // 添加mod信息
+                string modName = def.modContentPack?.Name ?? "Unknown";
+                sb.Append(modName.Colorize(Color.gray));
+                
+                return sb.ToString();
             }
             catch (Exception)
             {
@@ -136,6 +116,42 @@ namespace QING_Traits
             pawn.needs = new(pawn);
             pawn.skills = new(pawn);
             
+            // 初始化技能系统
+            if (pawn.skills != null)
+            {
+                pawn.skills.skills = new List<SkillRecord>();
+                foreach (SkillDef skillDef in DefDatabase<SkillDef>.AllDefs)
+                {
+                    SkillRecord skillRecord = new(pawn, skillDef);
+                    pawn.skills.skills.Add(skillRecord);
+                }
+            }
+            
+            // 初始化健康系统
+            if (pawn.health != null)
+            {
+                pawn.health.hediffSet = new HediffSet(pawn);
+            }
+            
+            // 初始化能力系统
+            pawn.abilities = new(pawn);
+            
+            // 初始化思维系统
+            pawn.ideo = new(pawn);
+            
+            // 初始化基因系统（如果存在）
+            try
+            {
+                pawn.genes = new(pawn);
+            }
+            catch
+            {
+                // 基因系统可能不存在于某些版本
+            }
+            
+            // 初始化心理系统
+            pawn.psychicEntropy = new(pawn);
+            
             return pawn;
         }
         
@@ -152,48 +168,72 @@ namespace QING_Traits
             // 1. 基础描述（使用FormatDescription处理占位符）
             string desc = data.description ?? def.description;
             sb.Append(FormatDescription(desc));
-            sb.AppendLine();
 
-            // 2. 技能加成
-            if (data.skillGains.Count > 0)
+            // 检查是否有任何属性需要显示
+            bool hasAnyStats = data.skillGains.Count > 0 ||
+                              (data.statOffsets != null && data.statOffsets.Count > 0) ||
+                              (data.statFactors != null && data.statFactors.Count > 0) ||
+                              !Mathf.Approximately(data.hungerRateFactor, 1f) ||
+                              !Mathf.Approximately(data.painFactor, 1f);
+
+            // 如果有属性，在描述和属性之间添加一个空行（间隔一行）
+            if (hasAnyStats)
             {
                 sb.AppendLine();
+                sb.AppendLine();
+            }
+
+            // 2. 技能加成（带颜色）
+            if (data.skillGains.Count > 0)
+            {
                 foreach (var sg in data.skillGains)
                 {
-                    sb.AppendLine($"  · {sg.skill.LabelCap}: {sg.amount.ToStringWithSign()}");
+                    string color = sg.amount > 0 ? "#00FF00" : "#FF0000";
+                    sb.AppendLine($"  · {sg.skill.LabelCap}: <color={color}>{sg.amount.ToStringWithSign()}</color>");
                 }
             }
 
-            // 3. 属性偏移
+            // 3. 属性偏移（带颜色）
             if (data.statOffsets != null)
             {
                 foreach (var offset in data.statOffsets)
                 {
-                    sb.AppendLine($"  · {offset.stat.LabelCap}: {offset.ValueToStringAsOffset}");
+                    string valueStr = offset.ValueToStringAsOffset;
+                    string color = valueStr.StartsWith("+") ? "#00FF00" : "#FF0000";
+                    sb.AppendLine($"  · {offset.stat.LabelCap}: <color={color}>{valueStr}</color>");
                 }
             }
 
-            // 4. 属性系数
+            // 4. 属性系数（带颜色）
             if (data.statFactors != null)
             {
                 foreach (var factor in data.statFactors)
                 {
-                    sb.AppendLine($"  · {factor.stat.LabelCap}: {factor.ToStringAsFactor}");
+                    string factorStr = factor.ToStringAsFactor;
+                    // 从字符串中判断是否大于1（增益）或小于1（减益）
+                    string color = factorStr.Contains("+") || factorStr.Contains("x") && !factorStr.Contains("x0") && !factorStr.Contains("x1.0") ? "#00FF00" : "#FF0000";
+                    sb.AppendLine($"  · {factor.stat.LabelCap}: <color={color}>{factorStr}</color>");
                 }
             }
 
             // 5. 常见特殊属性
             if (!Mathf.Approximately(data.hungerRateFactor, 1f))
-                sb.AppendLine($"  · {"HungerRate".Translate().CapitalizeFirst()}: {data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor)}");
+            {
+                string color = data.hungerRateFactor < 1f ? "#00FF00" : "#FF0000";
+                sb.AppendLine($"  · {"HungerRate".Translate().CapitalizeFirst()}: <color={color}>{data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor)}</color>");
+            }
 
             if (!Mathf.Approximately(data.painFactor, 1f))
-                sb.AppendLine($"  · {"Pain".Translate().CapitalizeFirst()}: {data.painFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor)}");
+            {
+                string color = data.painFactor < 1f ? "#00FF00" : "#FF0000";
+                sb.AppendLine($"  · {"Pain".Translate().CapitalizeFirst()}: <color={color}>{data.painFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor)}</color>");
+            }
 
             // 6. 附加热情
             if (def.forcedPassions != null && def.forcedPassions.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("附加热情:");
+                sb.AppendLine("附加热情:".Colorize(Color.yellow));
                 foreach (var skillDef in def.forcedPassions)
                 {
                     sb.AppendLine($"  - {skillDef.LabelCap}");
@@ -204,7 +244,7 @@ namespace QING_Traits
             if (def.disabledWorkTags != WorkTags.None)
             {
                 sb.AppendLine();
-                sb.AppendLine("禁用工作:");
+                sb.AppendLine("禁用工作:".Colorize(Color.yellow));
                 foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
                 {
                     if (workTag != WorkTags.None && def.disabledWorkTags.HasFlag(workTag))
@@ -212,6 +252,26 @@ namespace QING_Traits
                         string workTagLabel = ("WorkTag_" + workTag).Translate();
                         sb.AppendLine($"  - {workTagLabel}");
                     }
+                }
+            }
+
+            // 8. 免疫健康状态
+            var immunityExtension = def.GetModExtension<TraitHediffImmunityExtension>();
+            if (immunityExtension != null && immunityExtension.immuneHediffs != null && immunityExtension.immuneHediffs.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("免疫:".Colorize(Color.yellow));
+                List<string> hediffLabels = new();
+                foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
+                {
+                    if (hediffDef != null)
+                    {
+                        hediffLabels.Add(hediffDef.LabelCap);
+                    }
+                }
+                if (hediffLabels.Count > 0)
+                {
+                    sb.AppendLine($"  - {string.Join("、", hediffLabels)}");
                 }
             }
 

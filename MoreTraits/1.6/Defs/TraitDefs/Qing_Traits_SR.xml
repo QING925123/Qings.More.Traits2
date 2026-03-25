@@ -283,7 +283,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>烹龙绘凤</label>
-				<description>{PAWN_nameDef}的厨艺早已闻名遐迩，{PAWN_possessive}的灶台前总是飘荡着令人垂涎的香气。从乡野野菜到山珍海味，经{PAWN_pronoun}巧手调理都能化作人间至味。只是长年品尝美味佳肴，让{PAWN_nameDef}的身形日渐丰腴，动作也不复当年敏捷。</description>
+				<description>{PAWN_nameDef}的厨艺早已闻名遐迩，{PAWN_possessive}的灶台前总是飘荡着令人垂涎的香气。从乡野野菜到山珍海味，经{PAWN_pronoun}巧手调理都能化作人间至味。只是长年品尝美味佳肴，让{PAWN_nameDef}的身形日渐丰腴。\n\n&lt;color=#00FF00&gt;【健康状态】进行一定次数烹饪获得额外食物&lt;/color&gt;</description>
 				<statOffsets>
 					<FoodPoisonChance>-0.75</FoodPoisonChance>
 					<!--食物有毒几率-->
@@ -304,6 +304,16 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FoodWasteProcessing</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Cooking</li>
@@ -319,7 +329,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>裹甲衔枚</label>
-				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。</description>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【健康状态】黑暗中不在意美观与舒适&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
 					<!--近战闪避机会室内黑暗偏移-->
@@ -341,6 +351,19 @@ UR:异常commonality0.01
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ShadowNight</hediffDef>
+						<!-- 健康状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Violent</li>
@@ -478,7 +501,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>钢铁意志</label>
-				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt;对信仰类动摇效果免疫，实际效果接近死忠；对金色魔方无动于衷&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt;对信仰类动摇效果免疫，实际效果接近死忠；异象：对金色魔方无动于衷&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>-10</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
@@ -1314,6 +1337,8 @@ UR:异常commonality0.01
 				<statOffsets>
 					<GlobalLearningFactor>2</GlobalLearningFactor>
 					<!--全局学习系数-->
+					<GeneralLaborSpeed>-0.4</GeneralLaborSpeed>
+					<!--普通工作速度-->
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -1454,7 +1479,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>刃舞</label>
-				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命</description>
+				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【健康状态】每五次受到伤害，提供一次短时间的伤害规避能力&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_RangeDodgeChance>0.9</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->
@@ -1466,10 +1491,23 @@ UR:异常commonality0.01
 					<!-- 子弹闪避几率 -->
 					<IncomingDamageFactor>1.5</IncomingDamageFactor>
 					<!--受到伤害乘数-->
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.75</MeleeDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.75</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
 				</statFactors>
 			
 			</li>
 		</degreeDatas>
+			<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_QING_BladeDance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	
 </Defs>

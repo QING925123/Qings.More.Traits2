@@ -62,6 +62,16 @@
 	<QING_Settings_Value_Standard>(Standard)</QING_Settings_Value_Standard>
 	<QING_Settings_Value_Original>[Original]</QING_Settings_Value_Original>
 	<QING_Settings_Value_ResetToOriginal>Reset to original value ({0})</QING_Settings_Value_ResetToOriginal>
+
+	<!-- Sort modes -->
+	<QING_Settings_SortMode_Fixed>Fixed</QING_Settings_SortMode_Fixed>
+	<QING_Settings_SortMode_RefreshRate>Refresh Rate</QING_Settings_SortMode_RefreshRate>
+	<QING_Settings_SortMode_Level>Level</QING_Settings_SortMode_Level>
+	<QING_Settings_SortMode_Value>Value</QING_Settings_SortMode_Value>
+
+	<!-- General -->
+	<QING_Settings_NotSet>Not set</QING_Settings_NotSet>
+	<QING_Settings_Btn_SetRarity>Set</QING_Settings_Btn_SetRarity>
 	
 	<!-- 特性选择弹窗 (Dialog_TraitSelect) / Trait Selection Dialog -->
 	<QING_TraitSelect_Header>Use trait from &lt;color=#87CEEB&gt;{0}&lt;/color&gt; {1} &lt;color=#FFD700&gt;{2}&lt;/color&gt;</QING_TraitSelect_Header>

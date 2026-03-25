@@ -33,6 +33,7 @@ namespace QING_Traits
         public string Path; // 图片路径或链接URL
         public List<TableCell> TableCells; // 表格用
         public int ListLevel; // 列表层级
+        public int ListNumber; // 有序列表编号
         public string CodeLanguage; // 代码块语言
         public bool IsTaskCompleted; // 任务列表项是否完成
     }
@@ -124,8 +125,8 @@ namespace QING_Traits
                     continue;
                 }
 
-                // 分隔线 ---
-                if (Regex.IsMatch(trimmed, @"^---+\s*$"))
+                // 分隔线 --- *** ___
+                if (Regex.IsMatch(trimmed, @"^(---+|\*\*\*+|___+)\s*$"))
                 {
                     if (tableBuffer != null)
                     {
@@ -196,12 +197,14 @@ namespace QING_Traits
                 var orderedListMatch = Regex.Match(trimmed, @"^(\d+)\.\s+");
                 if (orderedListMatch.Success)
                 {
+                    int listNumber = int.Parse(orderedListMatch.Groups[1].Value);
                     string content = trimmed.Substring(orderedListMatch.Length);
                     parsedLines.Add(new MarkdownLine
                     {
                         Type = MarkdownLineType.OrderedList,
                         Text = ProcessInlineStyles(content),
-                        ListLevel = Mathf.Min(indentLevel / 2, 3)
+                        ListLevel = Mathf.Min(indentLevel / 2, 3),
+                        ListNumber = listNumber
                     });
                     continue;
                 }
@@ -494,7 +497,9 @@ namespace QING_Traits
             foreach (var line in lines)
                 totalHeight += EstimateHeight(line, rect.width - 25f);
 
-            Rect viewRect = new(0, 0, rect.width - 25f, totalHeight + 20f);
+            // 增加额外的底部空间，确保内容完全显示
+            float extraSpace = 100f;
+            Rect viewRect = new(0, 0, rect.width - 25f, totalHeight + extraSpace);
             Widgets.BeginScrollView(rect, ref scrollPos, viewRect);
 
             float curY = 0f;
@@ -529,7 +534,7 @@ namespace QING_Traits
                         RenderBulletList(line.Text, ref curY, width, line.ListLevel);
                         break;
                     case MarkdownLineType.OrderedList:
-                        RenderOrderedList(line.Text, ref curY, width, line.ListLevel);
+                        RenderOrderedList(line, ref curY, width, line.ListLevel);
                         break;
                     case MarkdownLineType.TaskList:
                         RenderTaskList(line.Text, ref curY, width, line.ListLevel, line.IsTaskCompleted);
@@ -627,9 +632,25 @@ namespace QING_Traits
             int cols = line.TableCells.Count / rows;
             if (cols == 0) cols = 1;
 
-            float cellPadding = 6f;
-            float cellWidth = (width - cellPadding * 2f) / cols;
-            float rowHeight = 30f;
+            float cellPadding = 8f;
+            float rowHeight = 32f;
+
+            // 计算表格总高度
+            float tableHeight = rows * rowHeight;
+
+            // 表格边界
+            float tableX = 0f;
+            float tableY = curY;
+            float tableW = width;
+            float tableH = tableHeight;
+
+            // 计算列宽
+            float cellWidth = tableW / cols;
+
+            // 绘制表格背景
+            GUI.color = new Color(0.15f, 0.15f, 0.2f, 0.8f);
+            GUI.DrawTexture(new Rect(tableX, tableY, tableW, tableH), BaseContent.WhiteTex);
+            GUI.color = Color.white;
 
             // 绘制表格
             for (int i = 0; i < line.TableCells.Count; i++)
@@ -638,53 +659,79 @@ namespace QING_Traits
                 int row = i / cols;
                 int col = i % cols;
 
-                float y = curY + row * rowHeight;
-                float x = cellPadding + col * cellWidth;
-
-                Rect cellRect = new(x, y + 4f, cellWidth - cellPadding, rowHeight - 8f);
-
-                // 表头背景 - 修复：使用深色背景，浅色文字
-                if (row == 0)
+                // 计算单元格位置
+                float cellX = tableX + col * cellWidth;
+                float cellY = tableY + row * rowHeight;
+                float cellW = cellWidth;
+                
+                // 对于最后一列，确保不超出表格
+                if (col == cols - 1)
                 {
-                    GUI.color = new Color(0.1f, 0.15f, 0.2f, 0.9f); // 更深的背景色
-                    GUI.DrawTexture(new Rect(0, y, width, rowHeight), BaseContent.WhiteTex);
-                    GUI.color = Color.white; // 重置颜色让文字正常显示
+                    cellW = tableW - cellX;
                 }
 
-                Text.Anchor = cell.Alignment;
-                Text.Font = row == 0 ? GameFont.Small : GameFont.Small; // 表头使用正常字体大小
+                // 单元格内容区域
+                float contentX = cellX + cellPadding;
+                float contentY = cellY + 5f;
+                float contentW = cellW - cellPadding * 2f;
+                float contentH = rowHeight - 10f;
+                
+                if (contentW < 0) contentW = 0;
+                
+                Rect cellRect = new(contentX, contentY, contentW, contentH);
 
-                // 表头文字加粗并设置为白色
-                bool isHeader = row == 0;
-                string displayText;
-                if (isHeader)
+                // 表头
+                if (row == 0)
                 {
-                    // 移除表头文字中已有的颜色标签，确保显示为白色
+                    // 表头背景 - 更深的颜色
+                    GUI.color = new Color(0.1f, 0.15f, 0.25f, 0.95f);
+                    GUI.DrawTexture(new Rect(cellX, cellY, cellW, rowHeight), BaseContent.WhiteTex);
+                    GUI.color = Color.white;
+
+                    // 表头文字
+                    Text.Anchor = cell.Alignment;
+                    Text.Font = GameFont.Small;
                     string cleanText = StripMarkup(cell.Text);
-                    // 为表头文字添加白色颜色标签和加粗
-                    displayText = $"\uE002FFFFFF\uE003B\uE004{cleanText}\uE005";
+                    string richText = $"<b>{cleanText}</b>";
+                    Widgets.Label(cellRect, richText);
                 }
                 else
                 {
-                    displayText = cell.Text;
+                    // 普通单元格
+                    Text.Anchor = cell.Alignment;
+                    Text.Font = GameFont.Small;
+                    DrawRichText(cellRect, cell.Text);
                 }
 
-                // 保存当前颜色
-                var oldColor = GUI.color;
-                
-                DrawRichText(cellRect, displayText);
-
-                // 恢复颜色
-                GUI.color = oldColor;
+                // 恢复默认设置
                 Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
             }
 
-            // 边框
-            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
-            Widgets.DrawBox(new Rect(0, curY, width, rows * rowHeight));
+            // 绘制边框
+            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.8f);
+            Widgets.DrawBox(new Rect(tableX, tableY, tableW, tableH));
+            
+            // 绘制列分隔线 - 简化逻辑
+            for (int col = 1; col < cols; col++)
+            {
+                float x = tableX + col * cellWidth;
+                if (x < tableW)
+                {
+                    Widgets.DrawLineVertical(x, tableY, tableH);
+                }
+            }
+            
+            // 绘制行分隔线 - 简化逻辑
+            for (int row = 1; row < rows; row++)
+            {
+                float y = tableY + row * rowHeight;
+                Widgets.DrawLineHorizontal(tableX, y, tableX + tableW);
+            }
+            
             GUI.color = Color.white;
 
-            curY += rows * rowHeight + 10f;
+            curY += tableHeight + 15f;
         }
 
         private static void RenderHorizontalRule(ref float curY, float width)
@@ -729,25 +776,25 @@ namespace QING_Traits
             curY += h + 4f;
         }
 
-        private static void RenderOrderedList(string text, ref float curY, float width, int level)
+        private static void RenderOrderedList(MarkdownLine line, ref float curY, float width, int level)
         {
             float indent = 10f + level * 20f;
             float numberSize = 20f;
             float contentWidth = width - indent - numberSize - 10f;
 
-            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+            float h = Text.CalcHeight(StripMarkup(line.Text), contentWidth);
 
-            // 数字（这里简化处理，实际应该根据列表序号显示）
+            // 数字
             Rect numberRect = new(indent, curY, numberSize, h);
             GUI.color = new Color(0.7f, 0.7f, 0.7f);
             Text.Anchor = TextAnchor.UpperRight;
-            Widgets.Label(numberRect, "1.");
+            Widgets.Label(numberRect, $"{line.ListNumber}.");
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
 
             // 文本
             Rect textRect = new(indent + numberSize + 8f, curY, contentWidth, h);
-            DrawRichText(textRect, text);
+            DrawRichText(textRect, line.Text);
 
             curY += Mathf.Max(h, 24f);
         }

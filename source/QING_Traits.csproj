@@ -103,7 +103,10 @@
     <!-- Settings 设置系统 -->
     <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
     <Compile Include="Settings\ModSettings_General_通用设置.cs" />
-    <Compile Include="Settings\ModSettings_Traits_特性设置.cs" />
+    <Compile Include="Settings\ModSettings_Traits_Data特性设置数据类.cs" />
+    <Compile Include="Settings\ModSettings_Traits_Main特性设置主方法.cs" />
+    <Compile Include="Settings\ModSettings_Traits_Row特性设置行绘制.cs" />
+    <Compile Include="Settings\ModSettings_Traits_Operations特性设置操作.cs" />
     <Compile Include="Settings\ModSettings_Other_其他设置.cs" />
     <Compile Include="Settings\ModSettings_AuthorNote_作者说明.cs" />
     <Compile Include="Settings\ModSettings_Helpers_设置辅助.cs" />

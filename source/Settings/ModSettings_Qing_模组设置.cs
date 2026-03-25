@@ -658,8 +658,8 @@ namespace QING_Traits
         private SettingsTab currentTab = SettingsTab.General;
 
         // 排序模式
-        private enum SortMode { RefreshRate, Level, Value }
-        private SortMode currentSortMode = SortMode.RefreshRate;
+        private enum SortMode { Fixed, RefreshRate, Level, Value }
+        private SortMode currentSortMode = SortMode.Fixed;
 
         private Vector2 scrollPositionAuthor;
         private Vector2 scrollPositionOther;
