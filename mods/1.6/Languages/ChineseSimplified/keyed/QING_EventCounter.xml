@@ -7,17 +7,35 @@
     <QING_EventCounter_RewardHediff>  - 状态: {0}</QING_EventCounter_RewardHediff>
     <QING_EventCounter_RewardTrait>  - 特性: {0}</QING_EventCounter_RewardTrait>
     <QING_EventCounter_RewardItem>  - 物品: {0} x{1}</QING_EventCounter_RewardItem>
-    <QING_EventCounter_Disappear>达到计数后消失</QING_EventCounter_Disappear>
+    <QING_EventCounter_RewardSkill>  - 技能: {0}</QING_EventCounter_RewardSkill>
+    <QING_EventCounter_RewardGene>  - 基因: {0}</QING_EventCounter_RewardGene>
+    <QING_EventCounter_LoopYes>循环：是</QING_EventCounter_LoopYes>
+    <QING_EventCounter_LoopNo>循环：否</QING_EventCounter_LoopNo>
 
     <!-- 计数类型标签 -->
     <QING_EventCounter_Type_Damage>受击次数</QING_EventCounter_Type_Damage>
     <QING_EventCounter_Type_Kill>击杀次数</QING_EventCounter_Type_Kill>
     <QING_EventCounter_Type_Eat>吃饭次数</QING_EventCounter_Type_Eat>
     <QING_EventCounter_Type_Sick>生病次数</QING_EventCounter_Type_Sick>
+    <QING_EventCounter_Type_Heal>治疗次数</QING_EventCounter_Type_Heal>
+    <QING_EventCounter_Type_Build>建造次数</QING_EventCounter_Type_Build>
+    <QING_EventCounter_Type_Social>社交次数</QING_EventCounter_Type_Social>
+    <QING_EventCounter_Type_Harvest>采集次数</QING_EventCounter_Type_Harvest>
+    <QING_EventCounter_Type_Research>研究次数</QING_EventCounter_Type_Research>
+    <QING_EventCounter_Type_Sleep>睡眠次数</QING_EventCounter_Type_Sleep>
+    <QING_EventCounter_Type_Work>工作次数</QING_EventCounter_Type_Work>
+    <QING_EventCounter_Type_Trade>交易次数</QING_EventCounter_Type_Trade>
+    <QING_EventCounter_Type_Craft>制作次数</QING_EventCounter_Type_Craft>
+    <QING_EventCounter_Type_Mine>采矿次数</QING_EventCounter_Type_Mine>
+    <QING_EventCounter_Type_Repair>修理次数</QING_EventCounter_Type_Repair>
+    <QING_EventCounter_Type_Cook>烹饪次数</QING_EventCounter_Type_Cook>
+    <QING_EventCounter_Type_Butcher>屠宰次数</QING_EventCounter_Type_Butcher>
 
     <!-- 获得奖励提示 -->
     <QING_EventCounter_GainedHediff>{PAWN}达到计数，获得了状态: {HEDIFF}</QING_EventCounter_GainedHediff>
     <QING_EventCounter_GainedTrait>{PAWN}达到计数，获得了特性: {TRAIT}</QING_EventCounter_GainedTrait>
     <QING_EventCounter_GainedItem>{PAWN}达到计数，获得了物品: {ITEM} x{COUNT}</QING_EventCounter_GainedItem>
+    <QING_EventCounter_GainedSkill>{PAWN}达到计数，技能提升了: {SKILL}</QING_EventCounter_GainedSkill>
+    <QING_EventCounter_GainedGene>{PAWN}达到计数，获得了基因: {GENE}</QING_EventCounter_GainedGene>
 
 </LanguageData>

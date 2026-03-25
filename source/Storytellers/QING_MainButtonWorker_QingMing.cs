@@ -16,15 +16,32 @@ namespace QING_Traits.Storytellers
         {
             get
             {
-                // 检查是否使用青茗叙事者
-                bool isQingMingStoryteller = Current.Game?.storyteller?.def?.defName == "QING_Storyteller_QingMing";
-                
-                // 只有在使用青茗叙事者时才根据Mod设置控制标签页是否可见
-                this.def.buttonVisible = isQingMingStoryteller && Qing_Mod.Settings.ShowQingMingBottomTab;
-                
-                // 原版的禁用逻辑（没有地图时禁用，除非是世界地图）
-                return (Find.CurrentMap == null && (!this.def.validWithoutMap || this.def == MainButtonDefOf.World)) 
-                    || (Find.WorldRoutePlanner.Active && Find.WorldRoutePlanner.FormingCaravan && (!this.def.validWithoutMap || this.def == MainButtonDefOf.World));
+                try
+                {
+                    // 检查是否使用青茗叙事者
+                    bool isQingMingStoryteller = Current.Game?.storyteller?.def?.defName == "QING_Storyteller_QingMing";
+                    
+                    // 只有在使用青茗叙事者时才根据Mod设置控制标签页是否可见
+                    // 添加空值检查，防止Mod未初始化时崩溃
+                    bool showTab = true;
+                    if (Qing_Mod.Settings != null)
+                    {
+                        showTab = Qing_Mod.Settings.ShowQingMingBottomTab;
+                    }
+                    
+                    this.def.buttonVisible = isQingMingStoryteller && showTab;
+                    
+                    // 原版的禁用逻辑（没有地图时禁用，除非是世界地图）
+                    return (Find.CurrentMap == null && (!this.def.validWithoutMap || this.def == MainButtonDefOf.World)) 
+                        || (Find.WorldRoutePlanner.Active && Find.WorldRoutePlanner.FormingCaravan && (!this.def.validWithoutMap || this.def == MainButtonDefOf.World));
+                }
+                catch (System.Exception ex)
+                {
+                    Log.Error($"[青茗] MainButtonWorker Disabled属性访问失败: {ex.Message}");
+                    // 发生异常时默认隐藏标签页，但不影响游戏运行
+                    this.def.buttonVisible = false;
+                    return false;
+                }
             }
         }
 

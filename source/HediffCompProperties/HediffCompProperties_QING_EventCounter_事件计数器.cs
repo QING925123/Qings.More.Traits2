@@ -67,6 +67,74 @@ namespace QING_Traits
         /// 触发效果时给予的物品列表
         /// </summary>
         public List<DamageCounterItemReward> itemRewards = new List<DamageCounterItemReward>();
+
+        /// <summary>
+        /// 时间限制（游戏刻）
+        /// </summary>
+        public int timeLimitTicks = 0;
+
+        /// <summary>
+        /// 技能奖励列表
+        /// </summary>
+        public List<DamageCounterSkillReward> skillRewards = new List<DamageCounterSkillReward>();
+
+        /// <summary>
+        /// 基因奖励列表
+        /// </summary>
+        public List<DamageCounterGeneReward> geneRewards = new List<DamageCounterGeneReward>();
+
+        /// <summary>
+        /// 多层计数器配置
+        /// </summary>
+        public List<DamageCounterNextStage> nextStages = new List<DamageCounterNextStage>();
+    }
+
+    /// <summary>
+    /// 技能奖励配置
+    /// </summary>
+    public class DamageCounterSkillReward
+    {
+        /// <summary>
+        /// 技能定义
+        /// </summary>
+        public SkillDef skillDef;
+
+        /// <summary>
+        /// 技能等级
+        /// </summary>
+        public int level = 1;
+
+        /// <summary>
+        /// 技能经验
+        /// </summary>
+        public int experience = 0;
+    }
+
+    /// <summary>
+    /// 基因奖励配置
+    /// </summary>
+    public class DamageCounterGeneReward
+    {
+        /// <summary>
+        /// 基因定义
+        /// </summary>
+        public GeneDef geneDef;
+    }
+
+    /// <summary>
+    /// 多层计数器配置
+    /// </summary>
+    public class DamageCounterNextStage
+    {
+        /// <summary>
+        /// 下一阶段健康状态
+        /// </summary>
+        public HediffDef nextHediffDef;
+
+        /// <summary>
+        /// 触发条件
+        /// </summary>
+        public int triggerCount = 1;
     }
 
     /// <summary>
@@ -92,7 +160,72 @@ namespace QING_Traits
         /// <summary>
         /// 生病次数
         /// </summary>
-        Sick
+        Sick,
+
+        /// <summary>
+        /// 治疗次数
+        /// </summary>
+        Heal,
+
+        /// <summary>
+        /// 建造次数
+        /// </summary>
+        Build,
+
+        /// <summary>
+        /// 社交次数
+        /// </summary>
+        Social,
+
+        /// <summary>
+        /// 采集次数
+        /// </summary>
+        Harvest,
+
+        /// <summary>
+        /// 研究次数
+        /// </summary>
+        Research,
+
+        /// <summary>
+        /// 睡眠次数
+        /// </summary>
+        Sleep,
+
+        /// <summary>
+        /// 工作次数
+        /// </summary>
+        Work,
+
+        /// <summary>
+        /// 交易次数
+        /// </summary>
+        Trade,
+
+        /// <summary>
+        /// 制作次数
+        /// </summary>
+        Craft,
+
+        /// <summary>
+        /// 采矿次数
+        /// </summary>
+        Mine,
+
+        /// <summary>
+        /// 修理次数
+        /// </summary>
+        Repair,
+
+        /// <summary>
+        /// 烹饪次数
+        /// </summary>
+        Cook,
+
+        /// <summary>
+        /// 屠宰次数
+        /// </summary>
+        Butcher
     }
 
     /// <summary>

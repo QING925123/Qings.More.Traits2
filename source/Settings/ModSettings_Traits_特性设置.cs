@@ -118,9 +118,9 @@ namespace QING_Traits
                 Text.Font = GameFont.Small;
             }
 
-            Rect sourceRect = new(searchRect.xMax + 15f, headerInner.y, 400f, 30f);
+            Rect sourceRect = new(searchRect.xMax + 15f, headerInner.y, 200f, 30f);
             Text.Anchor = TextAnchor.MiddleLeft;
-            if (Widgets.ButtonText(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 45))}"))
+            if (Widgets.ButtonText(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 20))}"))
             {
                 List<FloatMenuOption> options = [];
                 foreach (string source in modSources)
@@ -129,6 +129,12 @@ namespace QING_Traits
                 }
                 Find.WindowStack.Add(new FloatMenu(options));
             }
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            // 当前启用显示
+            Rect countRect = new(sourceRect.xMax + 15f, headerInner.y, 200f, 30f);
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
             Text.Anchor = TextAnchor.UpperLeft;
 
             Rect resetRect = new(headerInner.xMax - 100f, headerInner.y, 100f, 30f);
@@ -146,6 +152,31 @@ namespace QING_Traits
 
             // 第二行：复选框和统计
             Rect checkRowRect = new(headerInner.x, headerInner.y + 35f, headerInner.width, 24f);
+
+            // 排序模式按钮
+            Rect sortToggleRect = new(resetRect.x - resetRect.width * 3 - 30f, checkRowRect.y, resetRect.width, 24f);
+            string sortLabel = currentSortMode switch
+            {
+                SortMode.RefreshRate => "刷新率排序",
+                SortMode.Level => "等级排序",
+                SortMode.Value => "价值排序",
+                _ => "排序"
+            };
+            if (Widgets.ButtonText(sortToggleRect, sortLabel))
+            {
+                // 循环切换排序模式
+                currentSortMode = currentSortMode switch
+                {
+                    SortMode.RefreshRate => SortMode.Level,
+                    SortMode.Level => SortMode.Value,
+                    SortMode.Value => SortMode.RefreshRate,
+                    _ => SortMode.RefreshRate
+                };
+                // 重新排序并重置滚动位置
+                SortTraitRows();
+                scrollPosition = Vector2.zero;
+                SoundDefOf.Click.PlayOneShotOnCamera();
+            }
 
             // 特性颜色设置开关
             Rect colorToggleRect = new(resetRect.x, checkRowRect.y, resetRect.width, 24f);
@@ -199,11 +230,6 @@ namespace QING_Traits
             Rect checkDisabledRect = new(checkActiveRect.xMax + 20f, checkRowRect.y, 120f, 24f);
             Widgets.CheckboxLabeled(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly);
             if (showDisabledOnly) showActiveOnly = false;
-
-            Rect countRect = new(checkDisabledRect.xMax + 20f, checkRowRect.y, 200f, 24f);
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
-            Text.Anchor = TextAnchor.UpperLeft;
 
             // 数据过滤
             var filteredRows = allRows.Where(r =>
@@ -405,6 +431,9 @@ namespace QING_Traits
                 // 非等级设置模式：不显示复制粘贴和重置的列名
             }
 
+            // 排序特性行
+            SortTraitRows();
+
             // 列表内容
             Rect scrollOutRect = new(listRect.x, listRect.y + titleRowHeight, listRect.width, listRect.height - titleRowHeight);
             float listContentHeight = filteredRows.Count * rowHeight;
@@ -477,6 +506,84 @@ namespace QING_Traits
 
             Settings.ApplySettings();
             SoundDefOf.Click.PlayOneShotOnCamera();
+        }
+
+        /// <summary>
+        /// 根据当前排序模式对特性行进行排序
+        /// </summary>
+        private void SortTraitRows()
+        {
+            if (allRows == null) return;
+
+            switch (currentSortMode)
+            {
+                case SortMode.RefreshRate:
+                    // 刷新率排序（从高到低）
+                    allRows = [.. allRows
+                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                        .ThenBy(r => r.PlainLabel)];
+                    break;
+                case SortMode.Level:
+                    // 等级排序（从高到低）
+                    allRows = [.. allRows
+                        .OrderByDescending(r => GetTraitLevelValue(r.Def, r.Data))
+                        .ThenBy(r => r.PlainLabel)];
+                    break;
+                case SortMode.Value:
+                    // 价值修正排序（从高到低）
+                    allRows = [.. allRows
+                        .OrderByDescending(r => GetTraitValue(r.Def, r.Data))
+                        .ThenBy(r => r.PlainLabel)];
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 获取特性等级值（用于排序）
+        /// </summary>
+        /// <param name="def">特性定义</param>
+        /// <param name="data">特性等级数据</param>
+        /// <returns>等级值，越高表示等级越高</returns>
+        private float GetTraitLevelValue(RimWorld.TraitDef def, TraitDegreeData data)
+        {
+            // 从稀有度系统获取等级值
+            var rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(def, data.degree);
+            return rarityType switch
+            {
+                TraitRaritySystem.RarityType.UR => 6f,
+                TraitRaritySystem.RarityType.SSR => 5f,
+                TraitRaritySystem.RarityType.SR => 4f,
+                TraitRaritySystem.RarityType.R => 3f,
+                TraitRaritySystem.RarityType.N => 2f,
+                TraitRaritySystem.RarityType.B => 1f,
+                _ => 0f
+            };
+        }
+
+        /// <summary>
+        /// 获取特性价值值（用于排序）
+        /// </summary>
+        /// <param name="def">特性定义</param>
+        /// <param name="data">特性等级数据</param>
+        /// <returns>价值值，越高表示价值越高</returns>
+        private float GetTraitValue(RimWorld.TraitDef def, TraitDegreeData data)
+        {
+            string key = $"{def.defName}_{data.degree}";
+            if (Settings.TraitMarketValues.TryGetValue(key, out float value))
+            {
+                return value;
+            }
+            else
+            {
+                // 获取原始价格值
+                var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
+                object priceValue = fieldMarketValueFactorOffset.GetValue(data);
+                if (priceValue != null)
+                {
+                    return (float)priceValue;
+                }
+            }
+            return 0f;
         }
 
         /// <summary>

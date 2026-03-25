@@ -43,12 +43,22 @@ namespace QING_Traits
         private Dictionary<int, int> groupRemainingTicksDict = new Dictionary<int, int>();
 
         /// <summary>
+        /// 是否已初始化标志
+        /// </summary>
+        private bool initialized = false;
+
+        /// <summary>
         /// 组件初始化时调用
         /// </summary>
         public override void CompPostMake()
         {
             base.CompPostMake();
-            InitializeCounters();
+
+            if (!initialized)
+            {
+                InitializeCounters();
+                initialized = true;
+            }
         }
 
         /// <summary>
@@ -424,34 +434,77 @@ namespace QING_Traits
         {
             base.CompExposeData();
 
-            Scribe_Collections.Look(ref remainingTicksDict, "remainingTicksDict", LookMode.Value, LookMode.Value);
-            Scribe_Collections.Look(ref groupRemainingTicksDict, "groupRemainingTicksDict", LookMode.Value, LookMode.Value);
+            var configs = Props.hediffGiveConfigs ?? new List<HediffGiveConfig>();
 
-            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            if (Scribe.mode == LoadSaveMode.Saving)
             {
-                if (remainingTicksDict == null)
-                    remainingTicksDict = new Dictionary<int, int>();
+                // 保存时：遍历所有配置，保存其计时器
+                for (int i = 0; i < configs.Count; i++)
+                {
+                    var config = configs[i];
+                    if (!config.useRandomSelection && remainingTicksDict.TryGetValue(i, out int ticks))
+                    {
+                        string key = "timer_" + i;
+                        Scribe_Values.Look(ref ticks, key, config.intervalTicks);
+                    }
+                }
 
-                if (groupRemainingTicksDict == null)
-                    groupRemainingTicksDict = new Dictionary<int, int>();
+                // 保存随机选择组的计时器
+                foreach (var group in randomSelectionGroups)
+                {
+                    int intervalTicks = group.Key;
+                    if (groupRemainingTicksDict.TryGetValue(intervalTicks, out int groupTicks))
+                    {
+                        string groupKey = "groupTimer_" + intervalTicks;
+                        Scribe_Values.Look(ref groupTicks, groupKey, intervalTicks);
+                    }
+                }
+            }
+            else if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                // 加载时：先清空计时器，然后加载保存的数据
+                remainingTicksDict.Clear();
+                randomSelectionGroups.Clear();
+                groupRemainingTicksDict.Clear();
 
-                if (randomSelectionGroups == null)
-                    randomSelectionGroups = new Dictionary<int, List<int>>();
-
-                // 重新初始化配置分组，确保数据一致性
-                InitializeCounters();
-
-                // 如果是从旧版本存档加载，可能需要迁移数据
+                // 重新初始化随机选择组
                 if (Props.hediffGiveConfigs != null)
                 {
                     for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
                     {
                         var config = Props.hediffGiveConfigs[i];
-                        if (!config.useRandomSelection && !remainingTicksDict.ContainsKey(i))
+                        if (config.useRandomSelection)
                         {
-                            remainingTicksDict[i] = config.intervalTicks;
+                            // 随机选择模式：加入对应间隔时间的组
+                            if (!randomSelectionGroups.ContainsKey(config.intervalTicks))
+                            {
+                                randomSelectionGroups[config.intervalTicks] = new List<int>();
+                            }
+                            randomSelectionGroups[config.intervalTicks].Add(i);
                         }
                     }
+                }
+
+                for (int i = 0; i < configs.Count; i++)
+                {
+                    var config = configs[i];
+                    if (!config.useRandomSelection)
+                    {
+                        string key = "timer_" + i;
+                        int ticks = config.intervalTicks;
+                        Scribe_Values.Look(ref ticks, key, config.intervalTicks);
+                        remainingTicksDict[i] = ticks;
+                    }
+                }
+
+                // 加载随机选择组的计时器
+                foreach (var group in randomSelectionGroups)
+                {
+                    int intervalTicks = group.Key;
+                    string groupKey = "groupTimer_" + intervalTicks;
+                    int groupTicks = intervalTicks;
+                    Scribe_Values.Look(ref groupTicks, groupKey, intervalTicks);
+                    groupRemainingTicksDict[intervalTicks] = groupTicks;
                 }
             }
         }

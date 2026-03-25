@@ -11,7 +11,7 @@ namespace QING_Traits
     /// 每个拥有 TraitHediffExtension 的角色对应一个独立实例
     /// 负责持续检查条件并管理健康状态的生命周期
     /// </summary>
-    public class TraitHediffRuntimeInstance
+    public class TraitHediffRuntimeInstance : IExposable
     {
         /// <summary>
         /// 拥有特性的角色
@@ -32,38 +32,96 @@ namespace QING_Traits
         /// 记录此实例影响的所有角色（用于范围效果）
         /// Key: HediffDef, Value: 受影响的角色集合
         /// </summary>
-        private readonly Dictionary<HediffDef, HashSet<Pawn>> affectedPawns = [];
+        private Dictionary<HediffDef, HashSet<Pawn>> affectedPawns = [];
 
         /// <summary>
         /// 击杀记录：HediffDef -> 击杀时的游戏Tick
         /// </summary>
-        private readonly Dictionary<HediffDef, int> lastKillTicks = [];
+        private Dictionary<HediffDef, int> lastKillTicks = [];
 
         /// <summary>
         /// 周期触发记录：HediffDef -> 上次触发的游戏Tick
         /// </summary>
-        private readonly Dictionary<HediffDef, int> lastIntervalTicks = [];
+        private Dictionary<HediffDef, int> lastIntervalTicks = [];
 
         /// <summary>
         /// 检查间隔记录：HediffDef -> 上次检查的游戏Tick
         /// 用于 applyImmediately = false 时的周期检查
         /// </summary>
-        private readonly Dictionary<HediffDef, int> lastCheckTicks = [];
+        private Dictionary<HediffDef, int> lastCheckTicks = [];
 
         /// <summary>
         /// 已显示过消息的目标记录：HediffDef -> 已显示消息的目标集合
         /// 用于 showMessageOnce 控制
         /// </summary>
-        private readonly Dictionary<HediffDef, HashSet<Pawn>> hasShownMessage = [];
+        private Dictionary<HediffDef, HashSet<Pawn>> hasShownMessage = [];
+
+        /// <summary>
+        /// 已赋予一次的健康状态记录（用于 applyOnce 配置）
+        /// 记录那些配置了 applyOnce = true 且已经成功赋予过的健康状态
+        /// </summary>
+        private HashSet<HediffDef> appliedOnceHediffs = [];
 
         /// <summary>
         /// 构造函数
         /// </summary>
+        public TraitHediffRuntimeInstance()
+        {
+        }
+
         public TraitHediffRuntimeInstance(Pawn pawn, TraitDef traitDef, TraitHediffExtension extension)
         {
             this.pawn = pawn;
             this.traitDef = traitDef;
             this.extension = extension;
+        }
+
+        /// <summary>
+        /// 序列化/反序列化数据（用于存档支持）
+        /// </summary>
+        public void ExposeData()
+        {
+            Scribe_References.Look(ref pawn, "pawn");
+            Scribe_Defs.Look(ref traitDef, "traitDef");
+            Scribe_Collections.Look(ref appliedOnceHediffs, "appliedOnceHediffs", LookMode.Def);
+
+            // extension 不需要序列化，因为它可以从 traitDef 中获取
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (traitDef != null)
+                {
+                    extension = traitDef.GetModExtension<TraitHediffExtension>();
+                }
+                else
+                {
+                    extension = null;
+                }
+
+                if (appliedOnceHediffs == null)
+                {
+                    appliedOnceHediffs = [];
+                }
+                if (affectedPawns == null)
+                {
+                    affectedPawns = [];
+                }
+                if (lastKillTicks == null)
+                {
+                    lastKillTicks = [];
+                }
+                if (lastIntervalTicks == null)
+                {
+                    lastIntervalTicks = [];
+                }
+                if (lastCheckTicks == null)
+                {
+                    lastCheckTicks = [];
+                }
+                if (hasShownMessage == null)
+                {
+                    hasShownMessage = [];
+                }
+            }
         }
 
         /// <summary>
@@ -81,6 +139,10 @@ namespace QING_Traits
             foreach (var config in extension.hediffApplications)
             {
                 if (config?.hediffDef == null) continue;
+
+                // 检查是否配置了只赋予一次
+                if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef))
+                    continue; // 已赋予过，跳过处理
 
                 // 检查是否是自管理健康状态
                 bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
@@ -128,6 +190,11 @@ namespace QING_Traits
         /// </summary>
         private void HandleIntervalTrigger(HediffApplicationConfig config)
         {
+            if (lastIntervalTicks == null)
+            {
+                lastIntervalTicks = [];
+            }
+
             int currentTick = GenTicks.TicksGame;
 
             // 获取上次触发时间，如果没有则初始化为当前时间
@@ -191,6 +258,11 @@ namespace QING_Traits
             }
             else
             {
+                if (lastCheckTicks == null)
+                {
+                    lastCheckTicks = [];
+                }
+
                 // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
                 int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
 
@@ -260,6 +332,11 @@ namespace QING_Traits
             }
             else
             {
+                if (lastCheckTicks == null)
+                {
+                    lastCheckTicks = [];
+                }
+
                 // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
                 int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
 
@@ -386,6 +463,7 @@ namespace QING_Traits
                     bool hasAnyTrait = false;
                     foreach (var pawnInColony in pawn.Map.mapPawns.FreeColonists)
                     {
+                        if (pawnInColony?.story?.traits?.allTraits == null) continue;
                         foreach (var trait in pawnInColony.story.traits.allTraits)
                         {
                             if (config.requiredColonyTraits.Contains(trait.def.defName))
@@ -456,6 +534,11 @@ namespace QING_Traits
         /// </summary>
         private bool IsKillEffectActive(HediffApplicationConfig config)
         {
+            if (lastKillTicks == null)
+            {
+                return false;
+            }
+
             if (!lastKillTicks.TryGetValue(config.hediffDef, out int lastTick))
                 return false;
 
@@ -562,6 +645,12 @@ namespace QING_Traits
             }
 
             target.health.AddHediff(hediff);
+
+            // 检查是否配置了只赋予一次
+            if (config.applyOnce)
+            {
+                appliedOnceHediffs.Add(config.hediffDef);
+            }
 
             // 显示自定义消息
             ShowHediffAddedMessage(target, config);
@@ -754,6 +843,8 @@ namespace QING_Traits
         /// </summary>
         private void CleanupAffectedPawns()
         {
+            if (extension?.hediffApplications == null) return;
+
             foreach (var config in extension.hediffApplications)
             {
                 if (config?.hediffDef == null) continue;
@@ -782,6 +873,11 @@ namespace QING_Traits
         public void NotifyKilled(Pawn victim)
         {
             if (extension?.hediffApplications == null) return;
+
+            if (lastKillTicks == null)
+            {
+                lastKillTicks = [];
+            }
 
             foreach (var config in extension.hediffApplications)
             {
@@ -849,6 +945,10 @@ namespace QING_Traits
         /// </summary>
         private HashSet<Pawn> GetAffectedPawnsSet(HediffDef def)
         {
+            if (affectedPawns == null)
+            {
+                affectedPawns = [];
+            }
             if (!affectedPawns.TryGetValue(def, out var set))
                 affectedPawns[def] = set = [];
             return set;
@@ -859,6 +959,7 @@ namespace QING_Traits
         /// </summary>
         private bool IsPawnAffected(Pawn p, HediffDef def)
         {
+            if (affectedPawns == null) return false;
             return affectedPawns.TryGetValue(def, out var set) && set.Contains(p);
         }
 
@@ -867,6 +968,10 @@ namespace QING_Traits
         /// </summary>
         private HashSet<Pawn> GetShownMessageSet(HediffDef def)
         {
+            if (hasShownMessage == null)
+            {
+                hasShownMessage = [];
+            }
             if (!hasShownMessage.TryGetValue(def, out var set))
                 hasShownMessage[def] = set = [];
             return set;

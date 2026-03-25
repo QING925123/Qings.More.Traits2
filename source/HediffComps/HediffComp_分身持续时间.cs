@@ -16,7 +16,7 @@ namespace QING_Traits
             base.CompPostPostRemoved();
 
             // 销毁宿主Pawn
-            if (this.Pawn != null && !this.Pawn.Destroyed)
+            if (this.Pawn != null && !this.Pawn.Destroyed && !this.Pawn.Dead)
             {
                 this.Pawn.Destroy(DestroyMode.Vanish);
             }

@@ -11,11 +11,14 @@ namespace QING_Traits
 
     public enum MarkdownLineType
     {
-        Header1, Header2, Header3, // 标题
+        Header1, Header2, Header3, Header4, Header5, Header6, // 标题
         Text, // 普通文本
         Image, // 图片
         Blockquote, // 引用块 >
-        BulletList, // 列表项（带层级）
+        BulletList, // 无序列表项（带层级）
+        OrderedList, // 有序列表项
+        TaskList, // 任务列表项
+        CodeBlock, // 代码块
         Table, // 表格
         HorizontalRule, // 分隔线 ---
         Empty
@@ -30,6 +33,8 @@ namespace QING_Traits
         public string Path; // 图片路径或链接URL
         public List<TableCell> TableCells; // 表格用
         public int ListLevel; // 列表层级
+        public string CodeLanguage; // 代码块语言
+        public bool IsTaskCompleted; // 任务列表项是否完成
     }
 
     public struct TableCell
@@ -66,11 +71,46 @@ namespace QING_Traits
             string[] lines = text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
 
             List<string> tableBuffer = null;
+            List<string> codeBlockBuffer = null;
+            string codeLanguage = null;
 
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i];
                 string trimmed = line.TrimStart();
+
+                // 代码块处理
+                if (trimmed.StartsWith("```"))
+                {
+                    if (codeBlockBuffer != null)
+                    {
+                        // 代码块结束
+                        string codeContent = string.Join("\n", codeBlockBuffer);
+                        parsedLines.Add(new MarkdownLine
+                        {
+                            Type = MarkdownLineType.CodeBlock,
+                            Text = codeContent,
+                            CodeLanguage = codeLanguage
+                        });
+                        codeBlockBuffer = null;
+                        codeLanguage = null;
+                    }
+                    else
+                    {
+                        // 代码块开始
+                        codeBlockBuffer = [];
+                        // 提取语言
+                        codeLanguage = trimmed.Substring(3).Trim();
+                    }
+                    continue;
+                }
+
+                // 如果在代码块内，添加到缓冲区
+                if (codeBlockBuffer != null)
+                {
+                    codeBlockBuffer.Add(line);
+                    continue;
+                }
 
                 // 空行
                 if (string.IsNullOrWhiteSpace(line))
@@ -121,9 +161,26 @@ namespace QING_Traits
                     continue;
                 }
 
-                // 列表项 -
+                // 列表项处理
                 int indentLevel = GetIndentLevel(line);
-                if (trimmed.StartsWith("- "))
+                
+                // 任务列表项 - [ ] 或 - [x]
+                if (trimmed.StartsWith("- [ ") || trimmed.StartsWith("- [x]") || trimmed.StartsWith("- [X]"))
+                {
+                    bool isCompleted = trimmed.StartsWith("- [x]") || trimmed.StartsWith("- [X]");
+                    string content = trimmed.Substring(isCompleted ? 5 : 4).TrimStart();
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.TaskList,
+                        Text = ProcessInlineStyles(content),
+                        ListLevel = Mathf.Min(indentLevel / 2, 3),
+                        IsTaskCompleted = isCompleted
+                    });
+                    continue;
+                }
+                
+                // 无序列表项 -
+                else if (trimmed.StartsWith("- "))
                 {
                     string content = trimmed.Substring(2);
                     parsedLines.Add(new MarkdownLine
@@ -131,6 +188,20 @@ namespace QING_Traits
                         Type = MarkdownLineType.BulletList,
                         Text = ProcessInlineStyles(content),
                         ListLevel = Mathf.Min(indentLevel / 2, 3) // 限制最大层级
+                    });
+                    continue;
+                }
+                
+                // 有序列表项 1. 2. 3.
+                var orderedListMatch = Regex.Match(trimmed, @"^(\d+)\.\s+");
+                if (orderedListMatch.Success)
+                {
+                    string content = trimmed.Substring(orderedListMatch.Length);
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.OrderedList,
+                        Text = ProcessInlineStyles(content),
+                        ListLevel = Mathf.Min(indentLevel / 2, 3)
                     });
                     continue;
                 }
@@ -163,6 +234,33 @@ namespace QING_Traits
                     });
                     continue;
                 }
+                if (trimmed.StartsWith("#### "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header4,
+                        Text = ProcessInlineStyles(trimmed.Substring(5).Trim())
+                    });
+                    continue;
+                }
+                if (trimmed.StartsWith("##### "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header5,
+                        Text = ProcessInlineStyles(trimmed.Substring(6).Trim())
+                    });
+                    continue;
+                }
+                if (trimmed.StartsWith("###### "))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.Header6,
+                        Text = ProcessInlineStyles(trimmed.Substring(7).Trim())
+                    });
+                    continue;
+                }
 
                 // 图片 ![alt](path)
                 var imgMatch = Regex.Match(trimmed, @"^!\[([^\]]*)\]\(([^)]+)\)");
@@ -185,6 +283,19 @@ namespace QING_Traits
                 });
             }
 
+            // 处理未完成的代码块
+            if (codeBlockBuffer != null)
+            {
+                string codeContent = string.Join("\n", codeBlockBuffer);
+                parsedLines.Add(new MarkdownLine
+                {
+                    Type = MarkdownLineType.CodeBlock,
+                    Text = codeContent,
+                    CodeLanguage = codeLanguage
+                });
+            }
+
+            // 处理未完成的表格
             if (tableBuffer != null)
             {
                 parsedLines.Add(ParseTable(tableBuffer));
@@ -216,6 +327,9 @@ namespace QING_Traits
 
             // 处理单独的斜体
             text = ProcessItalic(text);
+
+            // 处理行内代码
+            text = ProcessInlineCode(text);
 
             // 处理链接
             text = ProcessLinks(text);
@@ -304,6 +418,16 @@ namespace QING_Traits
             });
         }
 
+        private static string ProcessInlineCode(string text)
+        {
+            // 匹配 `code`，使用非贪婪匹配
+            return Regex.Replace(text, @"`([^`]+)`", match =>
+            {
+                string code = match.Groups[1].Value;
+                return $"\uE200{code}\uE201";
+            });
+        }
+
         // ============ 表格解析 ============
 
         private static MarkdownLine ParseTable(List<string> lines)
@@ -389,11 +513,29 @@ namespace QING_Traits
                     case MarkdownLineType.Header3:
                         RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.8f, 0.8f, 0.8f), 6f);
                         break;
+                    case MarkdownLineType.Header4:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.7f, 0.7f, 0.7f), 5f);
+                        break;
+                    case MarkdownLineType.Header5:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.6f, 0.6f, 0.6f), 4f);
+                        break;
+                    case MarkdownLineType.Header6:
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.5f, 0.5f, 0.5f), 3f);
+                        break;
                     case MarkdownLineType.Blockquote:
                         RenderBlockquote(line.Text, ref curY, width);
                         break;
                     case MarkdownLineType.BulletList:
                         RenderBulletList(line.Text, ref curY, width, line.ListLevel);
+                        break;
+                    case MarkdownLineType.OrderedList:
+                        RenderOrderedList(line.Text, ref curY, width, line.ListLevel);
+                        break;
+                    case MarkdownLineType.TaskList:
+                        RenderTaskList(line.Text, ref curY, width, line.ListLevel, line.IsTaskCompleted);
+                        break;
+                    case MarkdownLineType.CodeBlock:
+                        RenderCodeBlock(line, ref curY, width);
                         break;
                     case MarkdownLineType.Table:
                         RenderTable(line, ref curY, width);
@@ -512,13 +654,28 @@ namespace QING_Traits
                 Text.Anchor = cell.Alignment;
                 Text.Font = row == 0 ? GameFont.Small : GameFont.Small; // 表头使用正常字体大小
 
-                // 表头文字加粗
+                // 表头文字加粗并设置为白色
                 bool isHeader = row == 0;
-                string displayText = isHeader ? $"{cell.Text}" : cell.Text;
+                string displayText;
+                if (isHeader)
+                {
+                    // 移除表头文字中已有的颜色标签，确保显示为白色
+                    string cleanText = StripMarkup(cell.Text);
+                    // 为表头文字添加白色颜色标签和加粗
+                    displayText = $"\uE002FFFFFF\uE003B\uE004{cleanText}\uE005";
+                }
+                else
+                {
+                    displayText = cell.Text;
+                }
 
+                // 保存当前颜色
+                var oldColor = GUI.color;
+                
                 DrawRichText(cellRect, displayText);
 
-                GUI.color = Color.white;
+                // 恢复颜色
+                GUI.color = oldColor;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
 
@@ -570,6 +727,100 @@ namespace QING_Traits
             DrawRichText(r, text);
 
             curY += h + 4f;
+        }
+
+        private static void RenderOrderedList(string text, ref float curY, float width, int level)
+        {
+            float indent = 10f + level * 20f;
+            float numberSize = 20f;
+            float contentWidth = width - indent - numberSize - 10f;
+
+            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+
+            // 数字（这里简化处理，实际应该根据列表序号显示）
+            Rect numberRect = new(indent, curY, numberSize, h);
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(numberRect, "1.");
+            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = Color.white;
+
+            // 文本
+            Rect textRect = new(indent + numberSize + 8f, curY, contentWidth, h);
+            DrawRichText(textRect, text);
+
+            curY += Mathf.Max(h, 24f);
+        }
+
+        private static void RenderTaskList(string text, ref float curY, float width, int level, bool isCompleted)
+        {
+            float indent = 10f + level * 20f;
+            float checkboxSize = 16f;
+            float contentWidth = width - indent - checkboxSize - 10f;
+
+            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+
+            // 复选框
+            Rect checkboxRect = new(indent, curY + 2f, checkboxSize, checkboxSize);
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Widgets.DrawBox(checkboxRect);
+            if (isCompleted)
+            {
+                GUI.color = new Color(0.4f, 0.8f, 0.4f);
+                Widgets.Label(checkboxRect, "✓");
+            }
+            GUI.color = Color.white;
+
+            // 文本
+            Rect textRect = new(indent + checkboxSize + 8f, curY, contentWidth, h);
+            DrawRichText(textRect, text);
+
+            curY += Mathf.Max(h, 24f);
+        }
+
+        private static void RenderCodeBlock(MarkdownLine line, ref float curY, float width)
+        {
+            float padding = 10f;
+            float contentWidth = width - padding * 2f;
+
+            // 计算代码块高度
+            string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+            float lineHeight = Text.LineHeight;
+            float codeHeight = lines.Length * lineHeight + 10f;
+
+            // 代码块背景
+            Rect codeRect = new(padding, curY, contentWidth, codeHeight);
+            GUI.color = new Color(0.1f, 0.1f, 0.15f, 0.9f);
+            GUI.DrawTexture(codeRect, BaseContent.WhiteTex);
+
+            // 语言标签
+            if (!string.IsNullOrEmpty(line.CodeLanguage))
+            {
+                Rect langRect = new(padding + 5f, curY + 2f, contentWidth - 10f, 20f);
+                GUI.color = new Color(0.5f, 0.5f, 0.7f);
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(langRect, line.CodeLanguage);
+                Text.Font = GameFont.Small;
+            }
+
+            // 代码内容
+            GUI.color = new Color(0.8f, 0.8f, 0.8f);
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            float lineY = curY + 25f;
+            foreach (string codeLine in lines)
+            {
+                Widgets.Label(new Rect(padding + 10f, lineY, contentWidth - 20f, lineHeight), codeLine);
+                lineY += lineHeight;
+            }
+
+            // 恢复默认设置
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            curY += codeHeight + 15f;
         }
 
         // ============ 核心：富文本绘制 ============
@@ -814,6 +1065,25 @@ namespace QING_Traits
                     }
                 }
 
+                // 行内代码 \uE200...\uE201
+                if (text[i] == '\uE200')
+                {
+                    int end = text.IndexOf('\uE201', i + 1);
+                    if (end > i)
+                    {
+                        string content = text.Substring(i + 1, end - i - 1);
+                        parts.Add(new RichTextPart
+                        {
+                            Text = content,
+                            Style = InlineStyle.Normal,
+                            Color = new Color(0.8f, 0.8f, 0.8f),
+                            HasCustomColor = true
+                        });
+                        i = end + 1;
+                        continue;
+                    }
+                }
+
                 // 普通字符
                 int start = i;
                 while (i < text.Length && !IsSpecialChar(text[i]))
@@ -842,7 +1112,8 @@ namespace QING_Traits
             return c == '\uE100' || c == '\uE101' || c == '\uE102' ||
                    c == '\uE002' || c == '\uE003' || c == '\uE004' || c == '\uE005' ||
                    c == '\uE006' || c == '\uE007' || c == '\uE008' || c == '\uE009' ||
-                   c == '\uE00A' || c == '\uE00B';
+                   c == '\uE00A' || c == '\uE00B' ||
+                   c == '\uE200' || c == '\uE201';
         }
 
         private static bool ContainsEmoji(string text)
@@ -936,10 +1207,23 @@ namespace QING_Traits
                     return Text.CalcHeight(StripMarkup(line.Text), width) + 8f;
                 case MarkdownLineType.Header3:
                     return Text.CalcHeight(StripMarkup(line.Text), width) + 6f;
+                case MarkdownLineType.Header4:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 5f;
+                case MarkdownLineType.Header5:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 4f;
+                case MarkdownLineType.Header6:
+                    return Text.CalcHeight(StripMarkup(line.Text), width) + 3f;
                 case MarkdownLineType.Blockquote:
                     return Text.CalcHeight(StripMarkup(line.Text), width - 30f) + 15f;
                 case MarkdownLineType.BulletList:
                     return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                case MarkdownLineType.OrderedList:
+                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                case MarkdownLineType.TaskList:
+                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                case MarkdownLineType.CodeBlock:
+                    string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
+                    return lines.Length * Text.LineHeight + 35f; // 25f for header + 10f padding
                 case MarkdownLineType.Table:
                     int rows = int.Parse(line.Text) + 1;
                     return rows * 30f + 10f;

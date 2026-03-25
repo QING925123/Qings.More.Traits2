@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -19,7 +20,12 @@ namespace QING_Traits
         /// <summary>
         /// 所有活跃的运行时实例
         /// </summary>
-        public List<TraitHediffRuntimeInstance> RuntimeInstances { get; } = [];
+        private List<TraitHediffRuntimeInstance> runtimeInstances = [];
+
+        /// <summary>
+        /// 公开访问所有活跃的运行时实例（只读）
+        /// </summary>
+        public List<TraitHediffRuntimeInstance> RuntimeInstances => runtimeInstances;
 
         /// <summary>
         /// 待注册的角色队列（用于游戏初始化阶段的延迟注册）
@@ -45,7 +51,7 @@ namespace QING_Traits
             base.FinalizeInit();
 
             // 处理待注册的角色队列（快速开局场景）
-            if (pendingPawns.Count > 0)
+            if (pendingPawns != null && pendingPawns.Count > 0)
             {
                 foreach (var pawn in pendingPawns)
                 {
@@ -57,25 +63,29 @@ namespace QING_Traits
                         // 重新赋予技能（因为之前 abilities 组件可能未初始化）
                         if (pawn.story?.traits != null)
                         {
-                            foreach (var trait in pawn.story.traits.allTraits)
+                            var allTraits = pawn.story.traits.allTraits;
+                            if (allTraits != null)
                             {
-                                if (trait.Suppressed) continue;
-
-                                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
-                                if (ext != null && ext.abilities != null && pawn.abilities != null)
+                                foreach (var trait in allTraits)
                                 {
-                                    foreach (var abilityDef in ext.abilities)
-                                    {
-                                        // 检查是否已经拥有该技能
-                                        if (pawn.abilities.GetAbility(abilityDef) == null)
-                                        {
-                                            // 增加引用计数
-                                            Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
-                                            // 赋予技能
-                                            pawn.abilities.GainAbility(abilityDef);
+                                    if (trait == null || trait.Suppressed) continue;
 
-                                            if (Qing_Mod.Settings.ShowDebugLog)
-                                                Log.Message($"[HediffExtension] 为 {pawn.LabelShort} 赋予技能: {abilityDef.defName}");
+                                    var ext = trait.def?.GetModExtension<TraitAbilityExtension>();
+                                    if (ext != null && ext.abilities != null && pawn.abilities != null)
+                                    {
+                                        foreach (var abilityDef in ext.abilities)
+                                        {
+                                            // 检查是否已经拥有该技能
+                                            if (pawn.abilities.GetAbility(abilityDef) == null)
+                                            {
+                                                // 增加引用计数
+                                                Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
+                                                // 赋予技能
+                                                pawn.abilities.GainAbility(abilityDef);
+
+                                                if (Qing_Mod.Settings?.ShowDebugLog == true)
+                                                    Log.Message($"[HediffExtension] 为 {pawn.LabelShort} 赋予技能: {abilityDef.defName}");
+                                            }
                                         }
                                     }
                                 }
@@ -85,14 +95,14 @@ namespace QING_Traits
                 }
                 pendingPawns.Clear();
 
-                if (Qing_Mod.Settings.ShowDebugLog)
+                if (Qing_Mod.Settings?.ShowDebugLog == true)
                     Log.Message($"[HediffExtension] 处理了待注册角色队列");
             }
 
             // 重新扫描所有角色
             RescanAllPawns();
 
-            if (Qing_Mod.Settings.ShowDebugLog)
+            if (RuntimeInstances != null && Qing_Mod.Settings?.ShowDebugLog == true)
                 Log.Message($"[HediffExtension] 初始化完成，当前运行实例数: {RuntimeInstances.Count}");
         }
 
@@ -107,7 +117,7 @@ namespace QING_Traits
             // 应用价格偏移设置
             Qing_Mod.Settings?.ApplyPriceSettings();
 
-            if (Qing_Mod.Settings.ShowDebugLog)
+            if (Qing_Mod.Settings?.ShowDebugLog == true)
                 Log.Message("[HediffExtension] 新游戏开始，已应用价格偏移设置");
         }
 
@@ -125,8 +135,31 @@ namespace QING_Traits
             // 重新扫描所有角色
             RescanAllPawns();
 
-            if (Qing_Mod.Settings.ShowDebugLog)
+            if (RuntimeInstances != null && Qing_Mod.Settings?.ShowDebugLog == true)
                 Log.Message($"[HediffExtension] 存档加载完成，当前运行实例数: {RuntimeInstances.Count}");
+        }
+
+        /// <summary>
+        /// 序列化/反序列化数据（用于存档支持）
+        /// </summary>
+        public override void ExposeData()
+        {
+            base.ExposeData();
+
+            // 序列化所有运行时实例
+            Scribe_Collections.Look(ref runtimeInstances, "RuntimeInstances", LookMode.Deep);
+
+            // 确保列表不为 null（加载存档后可能为 null）
+            if (runtimeInstances == null)
+            {
+                runtimeInstances = [];
+            }
+
+            // 确保 pendingPawns 不为 null
+            if (pendingPawns == null)
+            {
+                pendingPawns = [];
+            }
         }
 
         /// <summary>
@@ -139,20 +172,35 @@ namespace QING_Traits
             // 使用间隔检查优化性能
             if (!GenTicks.IsTickInterval(BaseCheckInterval)) return;
 
+            // 确保 RuntimeInstances 不为 null
+            if (RuntimeInstances == null)
+            {
+                runtimeInstances = [];
+                return;
+            }
+
             // 遍历所有运行实例执行检查
             for (int i = RuntimeInstances.Count - 1; i >= 0; i--)
             {
                 var instance = RuntimeInstances[i];
 
                 // 清理无效实例
-                if (instance.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
+                if (instance == null || instance?.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
                 {
                     RuntimeInstances.RemoveAt(i);
                     continue;
                 }
 
                 // 执行Tick检查（非强制模式）
-                instance.Tick(false);
+                try
+                {
+                    instance.Tick(false);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_Traits] GameComponentTick error for {instance?.pawn?.LabelShort ?? "null"}: {ex.Message}\n{ex.StackTrace}");
+                    RuntimeInstances.RemoveAt(i);
+                }
             }
         }
 
@@ -161,13 +209,24 @@ namespace QING_Traits
         /// </summary>
         public void RescanAllPawns()
         {
-            RuntimeInstances.Clear();
+            if (RuntimeInstances != null)
+            {
+                RuntimeInstances.Clear();
+            }
 
             if (Current.ProgramState != ProgramState.Playing) return;
 
-            foreach (var map in Find.Maps)
+            var maps = Find.Maps;
+            if (maps == null) return;
+
+            foreach (var map in maps)
             {
-                foreach (var pawn in map.mapPawns.AllPawnsSpawned)
+                if (map?.mapPawns == null) continue;
+
+                var allPawns = map.mapPawns.AllPawnsSpawned;
+                if (allPawns == null) continue;
+
+                foreach (var pawn in allPawns)
                 {
                     CachePawn(pawn);
                 }
@@ -181,16 +240,19 @@ namespace QING_Traits
         {
             if (pawn?.story?.traits == null) return;
 
-            foreach (var trait in pawn.story.traits.allTraits)
-            {
-                if (trait.Suppressed) continue;
+            var allTraits = pawn.story.traits.allTraits;
+            if (allTraits == null) return;
 
-                var ext = trait.def.GetModExtension<TraitHediffExtension>();
+            foreach (var trait in allTraits)
+            {
+                if (trait == null || trait.Suppressed) continue;
+
+                var ext = trait.def?.GetModExtension<TraitHediffExtension>();
                 if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
                     continue;
 
                 // 检查是否已存在相同实例
-                if (!RuntimeInstances.Any(ri => ri.pawn == pawn && ri.traitDef == trait.def))
+                if (RuntimeInstances == null || !RuntimeInstances.Any(ri => ri.pawn == pawn && ri.traitDef == trait.def))
                 {
                     RuntimeInstances.Add(new TraitHediffRuntimeInstance(pawn, trait.def, ext));
                 }
@@ -211,10 +273,13 @@ namespace QING_Traits
             CachePawn(pawn);
 
             // 触发即时检查（强制模式）
-            var instances = RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
-            foreach (var inst in instances)
+            if (RuntimeInstances != null)
             {
-                inst.Tick(true);
+                var instances = RuntimeInstances.Where(ri => ri?.pawn == pawn).ToList();
+                foreach (var inst in instances)
+                {
+                    inst?.Tick(true);
+                }
             }
         }
 
@@ -223,10 +288,12 @@ namespace QING_Traits
         /// </summary>
         public void RemovePawn(Pawn pawn, TraitDef traitDef = null)
         {
+            if (RuntimeInstances == null) return;
+
             for (int i = RuntimeInstances.Count - 1; i >= 0; i--)
             {
                 var inst = RuntimeInstances[i];
-                if (inst.pawn == pawn && (traitDef == null || inst.traitDef == traitDef))
+                if (inst?.pawn == pawn && (traitDef == null || inst.traitDef == traitDef))
                 {
                     // 清理该实例产生的所有健康状态
                     CleanupInstance(inst);
@@ -240,7 +307,7 @@ namespace QING_Traits
         /// </summary>
         private void CleanupInstance(TraitHediffRuntimeInstance instance)
         {
-            if (instance.extension?.hediffApplications == null) return;
+            if (instance?.extension?.hediffApplications == null) return;
 
             foreach (var config in instance.extension.hediffApplications)
             {
@@ -250,6 +317,7 @@ namespace QING_Traits
                 if (config.affectSelf && instance.pawn?.health?.hediffSet != null)
                 {
                     var hediff = instance.pawn.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
+                    // 只移除由特性产生的健康状态（有 HediffComp_TraitSource 组件）
                     if (hediff?.TryGetComp<HediffComp_TraitSource>()?.sourcePawn == instance.pawn)
                     {
                         instance.pawn.health.RemoveHediff(hediff);
@@ -269,9 +337,15 @@ namespace QING_Traits
         /// </summary>
         private void CleanupRadiusEffects(Pawn source, HediffApplicationConfig config)
         {
-            if (source.Map == null) return;
+            if (source?.Map == null) return;
 
-            foreach (var target in source.Map.mapPawns.AllPawnsSpawned)
+            var mapPawns = source.Map.mapPawns;
+            if (mapPawns == null) return;
+
+            var allPawns = mapPawns.AllPawnsSpawned;
+            if (allPawns == null) return;
+
+            foreach (var target in allPawns)
             {
                 if (target == source) continue;
 
@@ -308,7 +382,10 @@ namespace QING_Traits
             // 如果游戏还未进入 Playing 状态，则加入待注册队列
             if (Current.ProgramState != ProgramState.Playing)
             {
-                manager.pendingPawns.Add(pawn);
+                if (manager.pendingPawns != null)
+                {
+                    manager.pendingPawns.Add(pawn);
+                }
                 return;
             }
 
@@ -330,13 +407,20 @@ namespace QING_Traits
         public static void NotifyKill(Pawn killer, Pawn victim)
         {
             var manager = GetManager();
-            if (manager == null) return;
+            if (manager == null || manager.RuntimeInstances == null || manager.RuntimeInstances.Count == 0) return;
 
-            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == killer).ToList();
-            foreach (var inst in instances)
+            try
             {
-                inst.NotifyKilled(victim);
-                inst.Tick(true); // 立即触发检查（强制模式）
+                var instances = manager.RuntimeInstances.Where(ri => ri?.pawn == killer).ToList();
+                foreach (var inst in instances)
+                {
+                    inst?.NotifyKilled(victim);
+                    inst?.Tick(true); // 立即触发检查（强制模式）
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_Traits] NotifyKill error: {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -346,12 +430,12 @@ namespace QING_Traits
         public static void NotifyPawnDeath(Pawn pawn)
         {
             var manager = GetManager();
-            if (manager == null) return;
+            if (manager?.RuntimeInstances == null) return;
 
-            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
+            var instances = manager.RuntimeInstances.Where(ri => ri?.pawn == pawn).ToList();
             foreach (var inst in instances)
             {
-                inst.OnPawnDeath();
+                inst?.OnPawnDeath();
             }
         }
 
@@ -361,12 +445,12 @@ namespace QING_Traits
         public static void NotifyPawnLeftMap(Pawn pawn)
         {
             var manager = GetManager();
-            if (manager == null) return;
+            if (manager?.RuntimeInstances == null) return;
 
-            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
+            var instances = manager.RuntimeInstances.Where(ri => ri?.pawn == pawn).ToList();
             foreach (var inst in instances)
             {
-                inst.OnLeftMap();
+                inst?.OnLeftMap();
             }
         }
 

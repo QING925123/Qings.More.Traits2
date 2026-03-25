@@ -62,4 +62,22 @@ if (Test-Path "$devPath\mods\LoadFolders.xml") {
     Write-Host "  ✓ 完成: LoadFolders.xml" -ForegroundColor Green
 }
 
+# 5. 复制 mods 文件夹到 D 盘 Steam 目录
+$dSteamModPath = "D:\SteamLibrary\steamapps\common\RimWorld\Mods\MoreTraits"
+Write-Host "正在复制 mods 到 D 盘 Steam 目录..." -ForegroundColor Gray
+
+if (-not (Test-Path $dSteamModPath)) {
+    New-Item -ItemType Directory -Path $dSteamModPath -Force | Out-Null
+}
+
+# 使用 cmd /c 执行 robocopy 进行复制
+$cmdArgs = "/c robocopy `"$devPath\mods`" `"$dSteamModPath`" /MIR /MT:8 /R:3 /W:5 /NDL /NFL /NJH"
+$process = Start-Process -FilePath "cmd.exe" -ArgumentList $cmdArgs -Wait -NoNewWindow -PassThru
+
+if ($process.ExitCode -lt 8) {
+    Write-Host "  ✓ 完成: 已复制到 $dSteamModPath" -ForegroundColor Green
+} else {
+    Write-Host "  ⚠ 警告: 复制可能未完全成功，退出码: $($process.ExitCode)" -ForegroundColor Yellow
+}
+
 Write-Host "======= 部署完成！请重启游戏查看效果 =======" -ForegroundColor Cyan

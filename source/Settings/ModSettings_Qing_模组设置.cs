@@ -657,6 +657,10 @@ namespace QING_Traits
         private enum SettingsTab { General, Traits, Events, AuthorNote, Other }
         private SettingsTab currentTab = SettingsTab.General;
 
+        // 排序模式
+        private enum SortMode { RefreshRate, Level, Value }
+        private SortMode currentSortMode = SortMode.RefreshRate;
+
         private Vector2 scrollPositionAuthor;
         private Vector2 scrollPositionOther;
         private Vector2 scrollPositionEvents;

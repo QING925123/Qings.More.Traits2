@@ -13,8 +13,6 @@ namespace QING_Traits
     {
         private static readonly string NoTraitsAvailableKey = "QING.DeathCycle.NoTraitsAvailable";
         private static readonly string TraitGainedKey = "QING.DeathCycle.TraitGained";
-        private static readonly string BiotechDefName = "Biotech";
-        private static bool biotechLoaded = false;
 
         static DeathCyclePatcher()
         {
@@ -25,29 +23,10 @@ namespace QING_Traits
                 prefix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(HandlePawnDestroy))
             );
 
-            CheckBiotechLoaded();
-
-            if (biotechLoaded)
-            {
-                harmony.Patch(
-                    original: AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
-                    postfix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(Pawn_PreApplyDamage_Postfix))
-                );
-            }
-        }
-
-        private static void CheckBiotechLoaded()
-        {
-            try
-            {
-                biotechLoaded = LoadedModManager.RunningModsListForReading.Any(mod => mod.Name == BiotechDefName || mod.PackageId == "ludeon.rimworld.biotech");
-                Log.Message($"[QING.DeathCycle] 生物科技检测: {biotechLoaded}");
-            }
-            catch (Exception ex)
-            {
-                Log.Error($"[QING.DeathCycle] 生物科技检测失败: {ex}");
-                biotechLoaded = false;
-            }
+            harmony.Patch(
+                original: AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
+                postfix: new HarmonyMethod(typeof(DeathCyclePatcher), nameof(Pawn_PreApplyDamage_Postfix))
+            );
         }
 
         private static void HandlePawnDestroy(Pawn __instance, DestroyMode mode)
@@ -57,8 +36,9 @@ namespace QING_Traits
                 Log.Message($"[QING.DeathCycle] HandlePawnDestroy 开始 - Pawn: {__instance?.LabelShort ?? "null"}, mode: {mode}");
                 
                 if (__instance == null) return;
+                if (__instance.Destroyed) return;
                 if (!__instance.RaceProps.Humanlike) return;
-                if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+                if (__instance?.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) != true) return;
 
                 // 强制处理，移除已处理检查
                 Log.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理: {__instance.LabelShort}");
@@ -104,7 +84,7 @@ namespace QING_Traits
                 
                 Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - story: {innerPawn.story != null}, traits: {innerPawn.story?.traits != null}");
                 
-                if (!innerPawn.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true)
+                if (innerPawn?.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) != true)
                 {
                     Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 没有死境循环特性");
                     return;
@@ -127,7 +107,7 @@ namespace QING_Traits
                 if (__instance == null) return;
                 if (!__instance.RaceProps.Humanlike) return;
                 if (__instance.Map == null) return;
-                if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+                if (__instance?.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) != true) return;
 
                 // 强制处理，移除已处理检查
                 Log.Message($"[QING.DeathCycle] Pawn.Kill - 处理: {__instance.LabelShort}");
@@ -145,7 +125,7 @@ namespace QING_Traits
             {
                 if (__instance == null) return;
                 if (!__instance.RaceProps.Humanlike) return;
-                if (!__instance.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+                if (__instance?.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) != true) return;
 
                 if (__instance.Dead)
                 {
@@ -166,7 +146,7 @@ namespace QING_Traits
             
             if (pawn == null) return;
             if (!pawn.RaceProps.Humanlike) return;
-            if (!pawn.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) ?? true) return;
+            if (pawn?.story?.traits?.HasTrait(TraitDef.Named("QING_SJXH")) != true) return;
 
             Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 当前特性数量: {pawn.story.traits.allTraits.Count}");
 

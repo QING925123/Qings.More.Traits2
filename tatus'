@@ -62,3 +62,118 @@ Date:   Tue Mar 17 16:08:41 2026 +0800
  ...256\232\344\271\211\345\270\270\351\207\217.cs" |   1 [32m+[m
  ...00\232\347\224\250\350\214\203\344\276\213.xml" | 313 [32m+[m[31m------------------[m
  55 files changed, 2580 insertions(+), 1392 deletions(-)
+[33mcommit c8fa1d45297c0820f11b5116076cbbeb0acd5c7e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: QING_MING <2259442157@qq.com>
+Date:   Mon Mar 23 22:40:06 2026 +0800
+
+    feat: 添加新物品和特性系统功能
+    
+    添加忘川茗、回声瓶、染血鸦羽等新物品及相关功能
+    - 忘川茗可降低技能等级并提升热情等级
+    - 回声瓶可创建临时分身
+    - 染血鸦羽作为高级制作材料
+    
+    更新特性系统：
+    - 添加骨头钥匙使用功能
+    - 优化苦难记录界面，移除建筑摧毁记录
+    - 完善技能选择对话框和多语言支持
+
+ TraeSkill                                          |    1 [32m+[m
+ mods/1.6/Assemblies/QING_Traits.dll                |  Bin [31m477184[m -> [32m513536[m bytes
+ mods/1.6/Defs/HediffDefs/Hediffs.xml               |   24 [32m+[m
+ mods/1.6/Defs/HediffDefs/QING_EventCounter.xml     |  133 [32m++[m[31m-[m
+ mods/1.6/Defs/Items/Item.xml                       |    2 [32m+[m
+ .../StorytellerItems/Item_SufferingStoryteller.xml |  114 [32m++[m[31m-[m
+ mods/1.6/Defs/JobDefs/Qing_Jobs.xml                |   21 [32m+[m
+ .../ThoughtDefs/QING_Thoughts_CrowGodsLove.xml     |   16 [32m+[m
+ .../Defs/TraitRarity/Qing_TraitRarity_RimWorld.xml |   75 [32m+[m[31m-[m
+ .../ChineseSimplified/keyed/QING_Items.xml         |    4 [32m+[m
+ .../ChineseSimplified/keyed/QING_Settings.xml      |   22 [32m+[m[31m-[m
+ .../ChineseSimplified/keyed/QING_Storyteller.xml   |  172 [32m++[m[31m--[m
+ .../ChineseSimplified/keyed/QING_Suffering.xml     |   13 [32m+[m[31m-[m
+ .../Languages/ChineseSimplified/keyed/QING_UI.xml  |   26 [32m+[m
+ mods/1.6/Languages/English/keyed/QING_Items.xml    |    4 [32m+[m
+ mods/1.6/Languages/English/keyed/QING_Settings.xml |   22 [32m+[m[31m-[m
+ .../Languages/English/keyed/QING_Storyteller.xml   |  168 [32m+[m[31m---[m
+ .../1.6/Languages/English/keyed/QING_Suffering.xml |    3 [32m+[m[31m-[m
+ mods/1.6/Languages/English/keyed/QING_UI.xml       |   26 [32m+[m
+ .../Textures/Things/BloodstainedRavenFeathers.png  |  Bin
+ .../Storyteller/Rewards/Pity/1_Bandage.png         |  Bin [31m0[m -> [32m75232[m bytes
+ .../Rewards/Pity/2_RemoveAddictiveSymptoms.png     |  Bin [31m0[m -> [32m42048[m bytes
+ .../Storyteller/Rewards/Pity/3_CureDisease.png     |  Bin [31m0[m -> [32m78057[m bytes
+ .../Storyteller/Rewards/Pity/4_Uncollapse.png      |  Bin [31m0[m -> [32m72630[m bytes
+ mods/Textures/Things/1773919493883.png             |  Bin [31m27104[m -> [32m0[m bytes
+ mods/Textures/Things/ArchotechTraitExtractor.png   |  Bin [31m143144[m -> [32m242616[m bytes
+ mods/Textures/Things/BloodstainedRavenFeathers.png |  Bin [31m0[m -> [32m64174[m bytes
+ mods/Textures/Things/EchoBottle.png                |  Bin [31m0[m -> [32m64439[m bytes
+ mods/Textures/Things/ForgetTea.png                 |  Bin [31m0[m -> [32m70360[m bytes
+ mods/Textures/Things/TraitCopier.png               |  Bin [31m216861[m -> [32m259375[m bytes
+ mods/Textures/Things/TraitExtractor.png            |  Bin [31m137210[m -> [32m148971[m bytes
+ mods/Textures/Things/TraitModificationData.png     |  Bin [31m106173[m -> [32m40337[m bytes
+ mods/Textures/Things/TraitMutationAgent.png        |  Bin [31m162387[m -> [32m257403[m bytes
+ mods/Textures/Things/TraitRemover.png              |  Bin [31m140878[m -> [32m193009[m bytes
+ .../Item_\345\233\236\345\243\260\347\223\266.cs"  |  545 [32m+++++++++++[m
+ .../Item_\345\277\230\345\267\235\350\214\227.cs"  |  151 [32m+++[m
+ ...241\200\351\207\217\344\271\230\346\225\260.cs" |  132 [32m++[m[31m-[m
+ source/QING_Traits.csproj                          |   15 [32m+[m[31m-[m
+ ...200\232\347\224\250\350\256\276\347\275\256.cs" |  156 [32m++[m[31m-[m
+ ...250\241\347\273\204\350\256\276\347\275\256.cs" |  183 [32m++++[m
+ ...260\203\350\257\225\345\267\245\345\205\267.cs" |   22 [32m+[m[31m-[m
+ ...lers_IncidentWorker_Punishment_AnimalMadness.cs |    0
+ ...llers_IncidentWorker_Punishment_BuildingSigh.cs |    0
+ ...rytellers_IncidentWorker_Punishment_CrowGaze.cs |    0
+ ...rs_IncidentWorker_Punishment_HarvestBetrayal.cs |    0
+ ...tellers_IncidentWorker_Punishment_MemoryLoss.cs |    0
+ ...ytellers_IncidentWorker_Punishment_TimeWound.cs |    0
+ ...tility_\345\267\245\345\205\267\347\261\273.cs" |  134 [32m+[m[31m--[m
+ ...270\270\346\210\217\347\273\204\344\273\266.cs" |   74 [32m+[m[31m-[m
+ ...215\207\347\272\247\350\242\255\345\207\273.cs" |   14 [32m+[m[31m-[m
+ source/Storytellers/SufferingPointEventListener.cs |  249 [32m+++[m[31m--[m
+ ...gWindow\345\205\221\346\215\242\351\241\265.cs" |  232 [32m++++[m[31m-[m
+ ...gWindow\350\257\246\346\203\205\351\241\265.cs" |   19 [32m+[m[31m-[m
+ ...276\205\345\212\251\346\226\271\346\263\225.cs" |    2 [31m-[m
+ source/Storytellers/Window_QingMingRewardChoice.cs |  483 [32m++++++++[m[31m-[m
+ ...255\273\345\242\203\345\276\252\347\216\257.cs" |  268 [32m+++[m[31m--[m
+ ...213\251\345\257\271\350\257\235\346\241\206.cs" |  233 [32m+++++[m
+ ...256\241\347\220\206\344\270\255\345\277\203.cs" |  189 [32m+++[m[31m-[m
+ .../Trait Slots Plus/About/About.xml"              |   11 [32m+[m
+ .../Trait Slots Plus/About/PublishedFileId.txt"    |    1 [32m+[m
+ .../Trait Slots Plus/About/preview.png"            |  Bin [31m0[m -> [32m977820[m bytes
+ .../Assemblies/MoreTraitSlotsPlus.dll"             |  Bin [31m0[m -> [32m21504[m bytes
+ .../Trait Slots Plus/MoreTraitSlotsPlus.sln"       |   20 [32m+[m
+ .../Dialog_BabyTraitProbabilities.cs"              |  129 [32m+++[m
+ .../Dialog_ChildrenTraitProbabilities.cs"          |  129 [32m+++[m
+ .../Dialog_TraitProbabilities.cs"                  |  129 [32m+++[m
+ .../MoreTraitSlotsPlus/HarmonyPatches.cs"          |   19 [32m+[m
+ .../MoreTraitSlotsPlus/MoreTraitSlotsPlus.csproj"  |   56 [32m++[m
+ .../MoreTraitSlotsPlus/Properties/AssemblyInfo.cs" |   18 [32m+[m
+ .../MoreTraitSlotsPlus/Settings.cs"                |  223 [32m+++++[m
+ .../Trait Slots Plus/MoreTraitSlotsPlus/TSPlus.cs" |   31 [32m+[m
+ .../TSPlus_PawnGenerator_GenerateTraits.cs"        |  286 [32m++++++[m
+ .../1.6/Assemblies/EliteRaidPlus.dll"              |  Bin [31m0[m -> [32m169984[m bytes
+ .../1.6/Assemblies/EliteRaidPlus.pdb"              |  Bin [31m0[m -> [32m456192[m bytes
+ .../Defs/AbilityDefs/EliteRaidPlus_Abilities.xml"  |    7 [32m+[m
+ .../1.6/Defs/EliteLevels/DefaultLevels.xml"        |  119 [32m+++[m
+ .../1.6/Defs/ElitePowerups/Level_01_PowerUp.xml"   |  245 [32m+++++[m
+ .../1.6/Defs/ElitePowerups/Level_02_PowerUp.xml"   |  256 [32m+++++[m
+ .../1.6/Defs/ElitePowerups/Level_03_PowerUp.xml"   |  255 [32m+++++[m
+ .../1.6/Defs/ElitePowerups/Level_04_PowerUp.xml"   |  264 [32m+++++[m
+ .../1.6/Defs/ElitePowerups/Level_05_PowerUp.xml"   |  280 [32m++++++[m
+ .../1.6/Defs/ElitePowerups/Level_06_PowerUp.xml"   |  275 [32m++++++[m
+ .../1.6/Defs/ElitePowerups/Level_07_PowerUp.xml"   |  284 [32m++++++[m
+ .../1.6/Defs/ElitePowerups/Level_08_PowerUp.xml"   |  291 [32m++++++[m
+ .../1.6/Defs/ElitePowerups/Level_09_PowerUp.xml"   |  300 [32m++++++[m
+ .../1.6/Defs/ElitePowerups/Level_10_PowerUp.xml"   |  307 [32m++++++[m
+ .../1.6/Defs/HediffDefs/HitShield.xml"             |   22 [32m+[m
+ .../Defs/RaidCompression/AlphaAnimalsRaids.xml"    |   50 [32m+[m
+ .../1.6/Defs/RaidCompression/GD3Raids.xml"         |   16 [32m+[m
+ .../1.6/Defs/RaidCompression/MiliraRaids.xml"      |   33 [32m+[m
+ .../1.6/Defs/RaidCompression/RatkinRaids.xml"      |   25 [32m+[m
+ .../Defs/RaidCompression/VFEInsectoids2Raids.xml"  |   41 [32m+[m
+ .../1.6/Defs/RaidCompression/VanillaRaids.xml"     |  205 [32m++++[m
+ .../Defs/RaidCompression/VoidUniverseRaids.xml"    |   53 [32m+[m
+ .../1.6/Defs/Stats/EliteRaidPlus_Stats.xml"        |   18 [32m+[m
+ .../About/About.xml"                               |   35 [32m+[m
+ .../About/Preview.png"                             |  Bin [31m0[m -> [32m644467[m bytes
+ .../About/PublishedFileId.txt"                     |    1 [32m+[m
+ .../Defs/AbilityDefs/EliteRaidPlus_VoidTerror.x

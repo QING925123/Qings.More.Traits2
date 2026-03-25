@@ -1204,6 +1204,31 @@
 		</stages>
 	</HediffDef>
 	
+		<HediffDef>
+		<defName>Hediff_Electronic_ArmorPenetration</defName>
+		<label>护甲破穿</label>
+		<description>对敌人的护甲造成某种“熔毁”效果，降低敌方的护甲</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+			    <disappearsAfterTicks>600</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<ArmorRating_Heat>0.8</ArmorRating_Heat>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
 	
 </Defs>
 

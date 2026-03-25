@@ -7,17 +7,35 @@
     <QING_EventCounter_RewardHediff>  - Hediff: {0}</QING_EventCounter_RewardHediff>
     <QING_EventCounter_RewardTrait>  - Trait: {0}</QING_EventCounter_RewardTrait>
     <QING_EventCounter_RewardItem>  - Item: {0} x{1}</QING_EventCounter_RewardItem>
-    <QING_EventCounter_Disappear>Disappears on count threshold</QING_EventCounter_Disappear>
+    <QING_EventCounter_RewardSkill>  - Skill: {0}</QING_EventCounter_RewardSkill>
+    <QING_EventCounter_RewardGene>  - Gene: {0}</QING_EventCounter_RewardGene>
+    <QING_EventCounter_LoopYes>Loop: Yes</QING_EventCounter_LoopYes>
+    <QING_EventCounter_LoopNo>Loop: No</QING_EventCounter_LoopNo>
 
     <!-- Counter Type Labels -->
     <QING_EventCounter_Type_Damage>damage hits</QING_EventCounter_Type_Damage>
     <QING_EventCounter_Type_Kill>kills</QING_EventCounter_Type_Kill>
     <QING_EventCounter_Type_Eat>meals</QING_EventCounter_Type_Eat>
     <QING_EventCounter_Type_Sick>illnesses</QING_EventCounter_Type_Sick>
+    <QING_EventCounter_Type_Heal>heals</QING_EventCounter_Type_Heal>
+    <QING_EventCounter_Type_Build>builds</QING_EventCounter_Type_Build>
+    <QING_EventCounter_Type_Social>social interactions</QING_EventCounter_Type_Social>
+    <QING_EventCounter_Type_Harvest>harvests</QING_EventCounter_Type_Harvest>
+    <QING_EventCounter_Type_Research>research projects</QING_EventCounter_Type_Research>
+    <QING_EventCounter_Type_Sleep>sleeps</QING_EventCounter_Type_Sleep>
+    <QING_EventCounter_Type_Work>work</QING_EventCounter_Type_Work>
+    <QING_EventCounter_Type_Trade>trades</QING_EventCounter_Type_Trade>
+    <QING_EventCounter_Type_Craft>crafts</QING_EventCounter_Type_Craft>
+    <QING_EventCounter_Type_Mine>mines</QING_EventCounter_Type_Mine>
+    <QING_EventCounter_Type_Repair>repairs</QING_EventCounter_Type_Repair>
+    <QING_EventCounter_Type_Cook>cooks</QING_EventCounter_Type_Cook>
+    <QING_EventCounter_Type_Butcher>butchers</QING_EventCounter_Type_Butcher>
 
     <!-- Reward Gained Notifications -->
     <QING_EventCounter_GainedHediff>{PAWN} reached count threshold and gained hediff: {HEDIFF}</QING_EventCounter_GainedHediff>
     <QING_EventCounter_GainedTrait>{PAWN} reached count threshold and gained trait: {TRAIT}</QING_EventCounter_GainedTrait>
     <QING_EventCounter_GainedItem>{PAWN} reached count threshold and gained item: {ITEM} x{COUNT}</QING_EventCounter_GainedItem>
+    <QING_EventCounter_GainedSkill>{PAWN} reached count threshold and skill improved: {SKILL}</QING_EventCounter_GainedSkill>
+    <QING_EventCounter_GainedGene>{PAWN} reached count threshold and gained gene: {GENE}</QING_EventCounter_GainedGene>
 
 </LanguageData>

@@ -37,6 +37,13 @@ namespace QING_Traits
         /// </summary>
         public bool applyImmediately = true;
 
+        /// <summary>
+        /// 是否只赋予一次（默认false）
+        /// true = 健康状态只赋予一次，赋予成功后不再进行任何检查和赋予，即使状态消失也不会重新赋予
+        /// false = 只要特性存在，就会持续检查并赋予健康状态，如果状态消失会重新赋予
+        /// </summary>
+        public bool applyOnce = false;
+
         // ========== 目标配置 ==========
 
         /// <summary>

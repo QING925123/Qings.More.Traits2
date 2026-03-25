@@ -6,6 +6,7 @@ using System.Text;
 using Verse;
 using HarmonyLib;
 using System.Reflection;
+using Verse.AI;
 
 namespace QING_Traits
 {
@@ -26,6 +27,11 @@ namespace QING_Traits
         private int remainingCount;
 
         /// <summary>
+        /// 开始时间
+        /// </summary>
+        private int startTime;
+
+        /// <summary>
         /// 是否已注册Harmony补丁
         /// </summary>
         private static bool patchRegistered = false;
@@ -37,6 +43,7 @@ namespace QING_Traits
         {
             base.CompPostMake();
             remainingCount = Props.maxCount;
+            startTime = Find.TickManager.TicksGame;
             RegisterPatch();
         }
 
@@ -47,6 +54,7 @@ namespace QING_Traits
         {
             base.CompPostPostAdd(dinfo);
             remainingCount = Props.maxCount;
+            startTime = Find.TickManager.TicksGame;
             RegisterPatch();
         }
 
@@ -57,6 +65,27 @@ namespace QING_Traits
         {
             base.CompExposeData();
             Scribe_Values.Look(ref remainingCount, "remainingCount", Props.maxCount);
+            Scribe_Values.Look(ref startTime, "startTime", Find.TickManager.TicksGame);
+        }
+
+        /// <summary>
+        /// 每帧更新
+        /// </summary>
+        public override void CompPostTick(ref float severityAdjustment)
+        {
+            base.CompPostTick(ref severityAdjustment);
+            
+            // 检查时间限制
+            if (Props.timeLimitTicks > 0)
+            {
+                int currentTicks = Find.TickManager.TicksGame;
+                if (currentTicks - startTime > Props.timeLimitTicks)
+                {
+                    // 时间到，重置计数器
+                    remainingCount = Props.maxCount;
+                    startTime = currentTicks;
+                }
+            }
         }
 
         /// <summary>
@@ -78,7 +107,9 @@ namespace QING_Traits
                 // 检查是否有奖励
                 bool hasRewards = (Props.hediffRewards != null && Props.hediffRewards.Count > 0) ||
                                   (Props.traitRewards != null && Props.traitRewards.Count > 0) ||
-                                  (Props.itemRewards != null && Props.itemRewards.Count > 0);
+                                  (Props.itemRewards != null && Props.itemRewards.Count > 0) ||
+                                  (Props.skillRewards != null && Props.skillRewards.Count > 0) ||
+                                  (Props.geneRewards != null && Props.geneRewards.Count > 0);
                 
                 if (hasRewards)
                 {
@@ -89,11 +120,10 @@ namespace QING_Traits
                     string rewards = GetRewardsDescription();
                     sb.Append(rewards);
                 }
-                else if (Props.removeOnTrigger)
-                {
-                    sb.AppendLine();
-                    sb.Append("QING_EventCounter_Disappear".Translate());
-                }
+                
+                // 始终显示循环信息
+                sb.AppendLine();
+                sb.Append(Props.removeOnTrigger ? "QING_EventCounter_LoopNo".Translate() : "QING_EventCounter_LoopYes".Translate());
                 
                 return sb.ToString().TrimEndNewlines();
             }
@@ -114,6 +144,32 @@ namespace QING_Traits
                     return "QING_EventCounter_Type_Eat".Translate();
                 case CounterType.Sick:
                     return "QING_EventCounter_Type_Sick".Translate();
+                case CounterType.Heal:
+                    return "QING_EventCounter_Type_Heal".Translate();
+                case CounterType.Build:
+                    return "QING_EventCounter_Type_Build".Translate();
+                case CounterType.Social:
+                    return "QING_EventCounter_Type_Social".Translate();
+                case CounterType.Harvest:
+                    return "QING_EventCounter_Type_Harvest".Translate();
+                case CounterType.Research:
+                    return "QING_EventCounter_Type_Research".Translate();
+                case CounterType.Sleep:
+                    return "QING_EventCounter_Type_Sleep".Translate();
+                case CounterType.Work:
+                    return "QING_EventCounter_Type_Work".Translate();
+                case CounterType.Trade:
+                    return "QING_EventCounter_Type_Trade".Translate();
+                case CounterType.Craft:
+                    return "QING_EventCounter_Type_Craft".Translate();
+                case CounterType.Mine:
+                    return "QING_EventCounter_Type_Mine".Translate();
+                case CounterType.Repair:
+                    return "QING_EventCounter_Type_Repair".Translate();
+                case CounterType.Cook:
+                    return "QING_EventCounter_Type_Cook".Translate();
+                case CounterType.Butcher:
+                    return "QING_EventCounter_Type_Butcher".Translate();
                 default:
                     return "";
             }
@@ -133,7 +189,7 @@ namespace QING_Traits
                 {
                     if (reward.hediffDef != null)
                     {
-                        sb.AppendLine("  - " + "QING_EventCounter_RewardHediff".Translate(reward.hediffDef.label));
+                        sb.AppendLine("QING_EventCounter_RewardHediff".Translate(reward.hediffDef.label));
                     }
                 }
             }
@@ -145,7 +201,7 @@ namespace QING_Traits
                 {
                     if (reward.traitDef != null)
                     {
-                        sb.AppendLine("  - " + "QING_EventCounter_RewardTrait".Translate(reward.traitDef.label));
+                        sb.AppendLine("QING_EventCounter_RewardTrait".Translate(reward.traitDef.label));
                     }
                 }
             }
@@ -157,7 +213,45 @@ namespace QING_Traits
                 {
                     if (reward.itemDef != null)
                     {
-                        sb.AppendLine("  - " + "QING_EventCounter_RewardItem".Translate(reward.itemDef.label, reward.count));
+                        sb.AppendLine("QING_EventCounter_RewardItem".Translate(reward.itemDef.label, reward.count));
+                    }
+                }
+            }
+            
+            // 技能奖励
+            if (Props.skillRewards != null && Props.skillRewards.Count > 0)
+            {
+                foreach (var reward in Props.skillRewards)
+                {
+                    if (reward.skillDef != null)
+                    {
+                        // 构建技能奖励描述
+                        string skillDesc = reward.skillDef.label;
+                        if (reward.level > 0 && reward.experience > 0)
+                        {
+                            skillDesc += $" (+{reward.level}级, +{reward.experience}经验)";
+                        }
+                        else if (reward.level > 0)
+                        {
+                            skillDesc += $" (+{reward.level}级)";
+                        }
+                        else if (reward.experience > 0)
+                        {
+                            skillDesc += $" (+{reward.experience}经验)";
+                        }
+                        sb.AppendLine("QING_EventCounter_RewardSkill".Translate(skillDesc));
+                    }
+                }
+            }
+            
+            // 基因奖励
+            if (Props.geneRewards != null && Props.geneRewards.Count > 0)
+            {
+                foreach (var reward in Props.geneRewards)
+                {
+                    if (reward.geneDef != null)
+                    {
+                        sb.AppendLine("QING_EventCounter_RewardGene".Translate(reward.geneDef.label));
                     }
                 }
             }
@@ -177,35 +271,63 @@ namespace QING_Traits
             {
                 var harmony = new Harmony("QING_Traits.EventCounter");
                 
-                // 根据计数类型注册不同的补丁
-                switch (Props.counterType)
-                {
-                    case CounterType.Damage:
-                        harmony.Patch(
-                            AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
-                            prefix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(PreApplyDamagePrefix))
-                        );
-                        break;
-                    case CounterType.Kill:
-                        harmony.Patch(
-                            AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
-                            postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Pawn_Kill_Postfix))
-                        );
-                        break;
-                    case CounterType.Eat:
-                        harmony.Patch(
-                            AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
-                            postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(IngestedPostfix))
-                        );
-                        break;
-                    case CounterType.Sick:
-                        harmony.Patch(
-                            AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
-                                new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
-                            postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(AddHediffPostfix))
-                        );
-                        break;
-                }
+                // 注册所有补丁（使用统一的后缀方法）
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
+                    prefix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(PreApplyDamagePrefix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Pawn_Kill_Postfix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(IngestedPostfix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
+                        new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(AddHediffPostfix))
+                );
+                
+                // 治疗工作完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_TendPatient_MakeNewToils_Postfix))
+                );
+                
+                // 建造完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Frame_CompleteConstruction_Postfix))
+                );
+                
+                // 采集完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_PlantWork_MakeNewToils_Postfix))
+                );
+                
+                // 研究完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(ResearchManager_FinishProject_Postfix))
+                );
+                
+                // 睡眠和工作完成 - 使用JobDriver基类的Cleanup方法
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_Cleanup_Postfix))
+                );
+                
+                // 交易完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Dialog_Trade_Close_Postfix))
+                );
                 
                 patchRegistered = true;
             }
@@ -224,12 +346,11 @@ namespace QING_Traits
             if (__instance == null || __instance.health?.hediffSet == null)
                 return;
 
-            var hediffs = __instance.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            // 创建副本列表避免集合修改异常
+            var hediffs = __instance.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
             {
-                var hediff = hediffs[i];
                 var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                
                 if (counterComp != null && counterComp.Props.counterType == CounterType.Damage)
                 {
                     counterComp.OnEventTriggered(dinfo.Amount);
@@ -254,12 +375,11 @@ namespace QING_Traits
             if (killer.health?.hediffSet == null)
                 return;
 
-            var hediffs = killer.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            // 创建副本列表
+            var hediffs = killer.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
             {
-                var hediff = hediffs[i];
                 var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                
                 if (counterComp != null && counterComp.Props.counterType == CounterType.Kill)
                 {
                     counterComp.OnEventTriggered(1);
@@ -276,12 +396,11 @@ namespace QING_Traits
             if (ingester == null || ingester.health?.hediffSet == null)
                 return;
 
-            var hediffs = ingester.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            // 创建副本列表
+            var hediffs = ingester.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
             {
-                var hediff = hediffs[i];
                 var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                
                 if (counterComp != null && counterComp.Props.counterType == CounterType.Eat)
                 {
                     counterComp.OnEventTriggered(1);
@@ -303,13 +422,247 @@ namespace QING_Traits
             if (pawn == null || pawn.health?.hediffSet == null)
                 return;
 
-            var hediffs = pawn.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
+            // 只计算疾病类健康状态
+            if (!hediff.def.isBad || hediff.def.hediffClass == typeof(Hediff_MissingPart))
+                return;
+
+            // 创建副本列表
+            var hediffs = pawn.health.hediffSet.hediffs.ToList();
+            foreach (var existingHediff in hediffs)
             {
-                var existingHediff = hediffs[i];
                 var counterComp = existingHediff.TryGetComp<HediffComp_QING_EventCounter>();
-                
                 if (counterComp != null && counterComp.Props.counterType == CounterType.Sick)
+                {
+                    counterComp.OnEventTriggered(1);
+                }
+            }
+        }
+
+        /// <summary>
+        /// JobDriver_TendPatient.MakeNewToils方法的后缀补丁
+        /// 在完成医疗工作时递增治疗计数器
+        /// </summary>
+        private static void JobDriver_TendPatient_MakeNewToils_Postfix(JobDriver_TendPatient __instance, ref IEnumerable<Toil> __result)
+        {
+            if (__instance == null || __result == null)
+                return;
+
+            // 获取工作Pawn
+            Pawn worker = __instance.pawn;
+            if (worker == null || worker.health?.hediffSet == null)
+                return;
+
+            // 在最后一个Toil添加完成回调
+            var toils = __result.ToList();
+            if (toils.Count > 0)
+            {
+                var lastToil = toils[toils.Count - 1];
+                lastToil.AddFinishAction(() =>
+                {
+                    if (worker.health?.hediffSet == null)
+                        return;
+
+                    // 创建副本列表
+                    var hediffs = worker.health.hediffSet.hediffs.ToList();
+                    foreach (var hediff in hediffs)
+                    {
+                        var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                        if (counterComp != null && counterComp.Props.counterType == CounterType.Heal)
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                    }
+                });
+            }
+
+            __result = toils;
+        }
+
+        /// <summary>
+        /// Frame.CompleteConstruction方法的后缀补丁
+        /// 在建造完成时递增建造计数器
+        /// </summary>
+        private static void Frame_CompleteConstruction_Postfix(Frame __instance, Pawn worker)
+        {
+            if (__instance == null || worker == null || worker.health?.hediffSet == null)
+                return;
+
+            // 创建副本列表
+            var hediffs = worker.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
+            {
+                var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                if (counterComp != null && counterComp.Props.counterType == CounterType.Build)
+                {
+                    counterComp.OnEventTriggered(1);
+                }
+            }
+        }
+
+        /// <summary>
+        /// JobDriver_PlantWork.MakeNewToils方法的后缀补丁
+        /// 在采集完成时递增采集计数器
+        /// </summary>
+        private static void JobDriver_PlantWork_MakeNewToils_Postfix(JobDriver_PlantWork __instance, ref IEnumerable<Toil> __result)
+        {
+            if (__instance == null || __result == null)
+                return;
+
+            // 获取工作Pawn
+            Pawn worker = __instance.pawn;
+            if (worker == null || worker.health?.hediffSet == null)
+                return;
+
+            // 在最后一个Toil添加完成回调
+            var toils = __result.ToList();
+            if (toils.Count > 0)
+            {
+                var lastToil = toils[toils.Count - 1];
+                lastToil.AddFinishAction(() =>
+                {
+                    if (worker.health?.hediffSet == null)
+                        return;
+
+                    // 创建副本列表
+                    var hediffs = worker.health.hediffSet.hediffs.ToList();
+                    foreach (var hediff in hediffs)
+                    {
+                        var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                        if (counterComp != null && counterComp.Props.counterType == CounterType.Harvest)
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                    }
+                });
+            }
+
+            __result = toils;
+        }
+
+        /// <summary>
+        /// ResearchManager.FinishProject方法的后缀补丁
+        /// 在完成研究时递增研究计数器
+        /// </summary>
+        private static void ResearchManager_FinishProject_Postfix(ResearchManager __instance, ResearchProjectDef proj)
+        {
+            if (__instance == null || proj == null)
+                return;
+
+            // 获取当前地图的所有殖民者
+            var map = Find.CurrentMap;
+            if (map == null)
+                return;
+
+            foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (pawn.health?.hediffSet == null)
+                    continue;
+
+                // 创建副本列表
+                var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Research)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// JobDriver.Cleanup方法的后缀补丁
+        /// 在工作完成时递增相应计数器
+        /// </summary>
+        private static void JobDriver_Cleanup_Postfix(JobDriver __instance, JobCondition condition)
+        {
+            if (__instance == null || condition != JobCondition.Succeeded)
+                return;
+
+            // 获取Pawn
+            Pawn pawn = __instance.pawn;
+            if (pawn == null || pawn.health?.hediffSet == null)
+                return;
+
+            // 创建副本列表
+            var hediffs = pawn.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
+            {
+                var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                if (counterComp == null)
+                    continue;
+
+                // 检查睡眠
+                if (__instance is JobDriver_LayDown && counterComp.Props.counterType == CounterType.Sleep)
+                {
+                    counterComp.OnEventTriggered(1);
+                }
+                // 检查DoBill相关工作
+                else if (__instance is JobDriver_DoBill doBillDriver)
+                {
+                    // 获取配方
+                    var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
+                    if (bill != null && bill.recipe != null)
+                    {
+                        var workSkill = bill.recipe.workSkill;
+                        string recipeDefName = bill.recipe.defName.ToLower();
+
+                        // 检查制作
+                        if (counterComp.Props.counterType == CounterType.Craft && workSkill != null && workSkill.defName == "Crafting")
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                        // 检查烹饪
+                        else if (counterComp.Props.counterType == CounterType.Cook && workSkill != null && workSkill.defName == "Cooking")
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                        // 检查修理
+                        else if (counterComp.Props.counterType == CounterType.Repair && recipeDefName.Contains("repair"))
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                        // 检查屠宰
+                        else if (counterComp.Props.counterType == CounterType.Butcher && (recipeDefName.Contains("butcher") || recipeDefName.Contains("slaughter")))
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                        // 检查采矿
+                        else if (counterComp.Props.counterType == CounterType.Mine && (workSkill != null && workSkill.defName == "Mining" || recipeDefName.Contains("mine")))
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                        // 检查工作
+                        else if (counterComp.Props.counterType == CounterType.Work)
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Dialog_Trade.Close方法的后缀补丁
+        /// 在完成交易时递增交易计数器
+        /// </summary>
+        private static void Dialog_Trade_Close_Postfix(Dialog_Trade __instance)
+        {
+            if (__instance == null)
+                return;
+
+            // 获取交易谈判者
+            Pawn playerNegotiator = TradeSession.playerNegotiator;
+            if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
+                return;
+
+            // 创建副本列表
+            var hediffs = playerNegotiator.health.hediffSet.hediffs.ToList();
+            foreach (var hediff in hediffs)
+            {
+                var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                if (counterComp != null && counterComp.Props.counterType == CounterType.Trade)
                 {
                     counterComp.OnEventTriggered(1);
                 }
@@ -353,13 +706,17 @@ namespace QING_Traits
 
             bool hasAnyReward = Props.hediffRewards != null && Props.hediffRewards.Count > 0 ||
                                Props.traitRewards != null && Props.traitRewards.Count > 0 ||
-                               Props.itemRewards != null && Props.itemRewards.Count > 0;
+                               Props.itemRewards != null && Props.itemRewards.Count > 0 ||
+                               Props.skillRewards != null && Props.skillRewards.Count > 0 ||
+                               Props.geneRewards != null && Props.geneRewards.Count > 0;
 
             if (hasAnyReward)
             {
                 GiveHediffRewards();
                 GiveTraitRewards();
                 GiveItemRewards();
+                GiveSkillRewards();
+                GiveGeneRewards();
             }
 
             if (Props.showMessage && !Props.removedMessageKey.NullOrEmpty())
@@ -507,6 +864,100 @@ namespace QING_Traits
                 if (Props.showMessage)
                 {
                     Messages.Message("QING_EventCounter_GainedItem".Translate(Pawn.Named("PAWN"), reward.itemDef.label.Named("ITEM"), reward.count.Named("COUNT")), Pawn, MessageTypeDefOf.PositiveEvent);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 给予技能奖励
+        /// </summary>
+        private void GiveSkillRewards()
+        {
+            if (Props.skillRewards == null || Props.skillRewards.Count == 0)
+                return;
+
+            foreach (var reward in Props.skillRewards)
+            {
+                if (reward.skillDef == null)
+                    continue;
+
+                var skill = Pawn.skills?.GetSkill(reward.skillDef);
+                if (skill != null)
+                {
+                    // 增加技能等级
+                    if (reward.level > 0)
+                    {
+                        for (int i = 0; i < reward.level; i++)
+                        {
+                            skill.Level++;
+                        }
+                    }
+
+                    // 增加技能经验
+                    if (reward.experience > 0)
+                    {
+                        skill.Learn(reward.experience, direct: true);
+                    }
+
+                    // 显示获得技能的消息
+                    if (Props.showMessage)
+                    {
+                        string skillMsg = "";
+                        if (reward.level > 0 && reward.experience > 0)
+                        {
+                            skillMsg = $"{reward.skillDef.label} (+{reward.level}级, +{reward.experience}经验)";
+                        }
+                        else if (reward.level > 0)
+                        {
+                            skillMsg = $"{reward.skillDef.label} (+{reward.level}级)";
+                        }
+                        else if (reward.experience > 0)
+                        {
+                            skillMsg = $"{reward.skillDef.label} (+{reward.experience}经验)";
+                        }
+                        else
+                        {
+                            skillMsg = reward.skillDef.label;
+                        }
+                        Messages.Message("QING_EventCounter_GainedSkill".Translate(Pawn.Named("PAWN"), skillMsg.Named("SKILL")), Pawn, MessageTypeDefOf.PositiveEvent);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 给予基因奖励
+        /// </summary>
+        private void GiveGeneRewards()
+        {
+            if (Props.geneRewards == null || Props.geneRewards.Count == 0)
+                return;
+
+            // 检查是否有生物技术DLC
+            if (!ModsConfig.BiotechActive)
+                return;
+
+            foreach (var reward in Props.geneRewards)
+            {
+                if (reward.geneDef == null)
+                    continue;
+
+                // 获取基因集
+                var geneSet = Pawn.genes;
+                if (geneSet == null)
+                    continue;
+
+                // 检查是否已经有这个基因
+                if (geneSet.HasActiveGene(reward.geneDef))
+                    continue;
+
+                // 添加基因
+                geneSet.AddGene(reward.geneDef, false);
+
+                // 显示获得基因的消息
+                if (Props.showMessage)
+                {
+                    Messages.Message("QING_EventCounter_GainedGene".Translate(Pawn.Named("PAWN"), reward.geneDef.label.Named("GENE")), Pawn, MessageTypeDefOf.PositiveEvent);
                 }
             }
         }

@@ -310,7 +310,7 @@ UR:异常commonality0.01
 		<degreeDatas>
 			<li>
 				<label>没石饮羽</label>
-				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。</description>
+				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。\n\n&lt;color=#00FF00&gt;远程命中敌人削弱其护甲&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -338,6 +338,20 @@ UR:异常commonality0.01
 				</disallowedMentalStates>
 			</li>
 		</degreeDatas>
+		<!-- 添加攻击效果扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>Hediff_Electronic_ArmorPenetration</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>1</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<rangedOnly>true</rangedOnly>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Violent</li>
@@ -464,15 +478,19 @@ UR:异常commonality0.01
 		</requiredWorkTags>
 	</TraitDef>
 	<TraitDef>
+	
 		<defName>QING_WWYS</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+		</forcedPassions>
 		<degreeDatas>
 			<li>
 				<label>万无一失</label>
-				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。</description>
+				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【健康状态】条件给予精确攻击&lt;/color&gt;</description>
 				<statOffsets>
 					<MortarMissRadiusFactor>-1</MortarMissRadiusFactor>
 					<!--迫击炮偏移系数-->
-					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+					<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
 					<!--射击精度-->
 				</statOffsets>
 				
@@ -483,9 +501,20 @@ UR:异常commonality0.01
 				<skillGains>
 					<!--技能熟练度-->
 					<Shooting>5</Shooting>
+					<Melee>-8</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ShootingCorrection</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Violent</li>

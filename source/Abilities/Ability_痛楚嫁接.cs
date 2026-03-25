@@ -336,7 +336,10 @@ namespace QING_Traits
         /// </summary>
         private void CleanupMote()
         {
-            this.attachedMote?.Destroy();
+            if (this.attachedMote != null && !this.attachedMote.Destroyed)
+            {
+                this.attachedMote.Destroy();
+            }
             this.attachedMote = null;
         }
 

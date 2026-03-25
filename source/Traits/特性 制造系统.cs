@@ -5,6 +5,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 using UnityEngine;
+using HarmonyLib;
 
 namespace QING_Traits
 {
@@ -280,6 +281,21 @@ namespace QING_Traits
             return sb.ToString();
         }
 
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (traits == null || traits.Count == 0)
+            {
+                GenerateRandomTraits();
+            }
+        }
+
+        public override void PostPostMake()
+        {
+            base.PostPostMake();
+            GenerateRandomTraits();
+        }
+
         public override void PostExposeData()
         {
             base.PostExposeData();
@@ -304,6 +320,91 @@ namespace QING_Traits
         public CompProperties_TargetEffect_TraitMutation()
         {
             this.compClass = typeof(CompTargetEffect_TraitMutation);
+        }
+    }
+
+    /// <summary>
+    /// 特性突变剂堆叠阻止补丁
+    /// 通过 Harmony 修补 Thing.CanStackWith 方法，确保不同特性的突变剂不会堆叠在一起
+    /// </summary>
+    [StaticConstructorOnStartup]
+    public static class TraitMutationAgent_StackingPatch
+    {
+        static TraitMutationAgent_StackingPatch()
+        {
+            try
+            {
+                var harmony = new Harmony("QING_Traits.MutationAgentStacking");
+                
+                // 修补 Thing.CanStackWith 方法
+                var originalMethod = typeof(Thing).GetMethod("CanStackWith", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+                if (originalMethod != null)
+                {
+                    var prefixMethod = typeof(TraitMutationAgent_StackingPatch).GetMethod("CanStackWith_Prefix", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+                    harmony.Patch(originalMethod, prefix: new HarmonyMethod(prefixMethod));
+                    Log.Message("[QING_Traits] TraitMutationAgent stacking patch applied successfully.");
+                }
+                else
+                {
+                    Log.Warning("[QING_Traits] Could not find Thing.CanStackWith method to patch.");
+                }
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error($"[QING_Traits] Failed to apply TraitMutationAgent stacking patch: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 前缀补丁：在 CanStackWith 执行前检查是否为特性突变剂
+        /// 如果两个物品都是特性突变剂且特性组合不同，则阻止堆叠
+        /// </summary>
+        public static bool CanStackWith_Prefix(Thing __instance, Thing other, ref bool __result)
+        {
+            // 检查是否为特性突变剂
+            if (__instance.def.defName != "QING_TraitMutationAgent" || other.def.defName != "QING_TraitMutationAgent")
+            {
+                // 不是特性突变剂，让原方法继续执行
+                return true;
+            }
+
+            // 获取两个物品的特性组件
+            var comp1 = __instance.TryGetComp<CompMutationTraits>();
+            var comp2 = other.TryGetComp<CompMutationTraits>();
+
+            // 如果任一组件为空，让原方法处理
+            if (comp1 == null || comp2 == null)
+            {
+                return true;
+            }
+
+            // 比较特性组合是否相同
+            var traits1 = comp1.Traits;
+            var traits2 = comp2.Traits;
+
+            // 如果特性数量不同，肯定不能堆叠
+            if (traits1.Count != traits2.Count)
+            {
+                __result = false;
+                return false; // 跳过原方法
+            }
+
+            // 比较每个特性是否相同
+            for (int i = 0; i < traits1.Count; i++)
+            {
+                var t1 = traits1[i];
+                var t2 = traits2[i];
+
+                // 如果特性定义或等级不同，则不能堆叠
+                if (t1.def != t2.def || t1.Degree != t2.Degree)
+                {
+                    __result = false;
+                    return false; // 跳过原方法
+                }
+            }
+
+            // 特性组合完全相同，可以堆叠（让原方法继续执行）
+            return true;
         }
     }
 }
