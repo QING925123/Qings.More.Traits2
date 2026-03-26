@@ -32,11 +32,6 @@ namespace QING_Traits
         private int startTime;
 
         /// <summary>
-        /// 是否已注册Harmony补丁
-        /// </summary>
-        private static bool patchRegistered = false;
-
-        /// <summary>
         /// 组件初始化
         /// </summary>
         public override void CompPostMake()
@@ -44,7 +39,6 @@ namespace QING_Traits
             base.CompPostMake();
             remainingCount = Props.maxCount;
             startTime = Find.TickManager.TicksGame;
-            RegisterPatch();
         }
 
         /// <summary>
@@ -55,7 +49,6 @@ namespace QING_Traits
             base.CompPostPostAdd(dinfo);
             remainingCount = Props.maxCount;
             startTime = Find.TickManager.TicksGame;
-            RegisterPatch();
         }
 
         /// <summary>
@@ -260,17 +253,18 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 注册Harmony补丁
+        /// 注册Harmony补丁（由Qing_PatchManager调用）
         /// </summary>
-        private void RegisterPatch()
+        public static void RegisterPatch(Harmony harmony)
         {
-            if (patchRegistered)
+            if (harmony == null)
+            {
+                Log.Error("[QING_EventCounter] Harmony实例为null，无法注册补丁");
                 return;
+            }
 
             try
             {
-                var harmony = new Harmony("QING_Traits.EventCounter");
-                
                 // 注册所有补丁（使用统一的后缀方法）
                 harmony.Patch(
                     AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
@@ -328,8 +322,6 @@ namespace QING_Traits
                     AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Dialog_Trade_Close_Postfix))
                 );
-                
-                patchRegistered = true;
             }
             catch (Exception ex)
             {

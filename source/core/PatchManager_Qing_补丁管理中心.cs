@@ -38,6 +38,9 @@ public static class Qing_PatchManager
             postfix: new HarmonyMethod(typeof(ModSettings_ExposeData_Patch), nameof(ModSettings_ExposeData_Patch.Postfix))
         );
 
+        // 注册事件计数器补丁
+        HediffComp_QING_EventCounter.RegisterPatch(harmony);
+
         // 初始化苦难点事件监听器 - 现在由 GameComponent_QingMing 管理
         // 不再需要在这里初始化，因为 GameComponent_QingMing 会在游戏运行时初始化
     }

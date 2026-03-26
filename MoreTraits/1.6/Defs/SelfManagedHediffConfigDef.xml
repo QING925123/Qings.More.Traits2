@@ -21,6 +21,8 @@
             <li>QING_Traits.HediffComp_SlaveMasterDominance</li>
             <!-- 通用羁绊组件 -->
             <li>QING_Traits.HediffComp_QING_TraitBond</li>
+            <!-- 事件计数器组件 -->
+            <li>QING_Traits.HediffComp_QING_EventCounter</li>
         </selfManagedCompClassNames>
     </QING_Traits.SelfManagedHediffConfigDef>
 </Defs>
