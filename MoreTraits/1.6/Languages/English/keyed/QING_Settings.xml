@@ -151,7 +151,8 @@
 	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
 	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work Types</QING_Settings_UI_ShowDisabledWorkTags>
 	<QING_Settings_UI_ShowImmuneHediffs>Show Immune Hediffs</QING_Settings_UI_ShowImmuneHediffs>
+	<QING_Settings_UI_ShowConflictingTraits>Show Conflicting Traits</QING_Settings_UI_ShowConflictingTraits>
 	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
 	<QING_Settings_UI_ShowQingMingBottomTab>Show QingMing Storyteller Tab</QING_Settings_UI_ShowQingMingBottomTab>
-	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
+	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, conflicting trait, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
 </LanguageData>

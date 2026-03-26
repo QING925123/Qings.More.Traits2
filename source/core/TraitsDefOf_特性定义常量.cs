@@ -23,6 +23,7 @@ namespace QING_Traits
         public static ThoughtDef QING_T_QX_VsMechanitor;
         public static ThoughtDef QING_T_QX_IsMechanitor;
         public static ThoughtDef QING_T_QX_NearMechanoids;
+   
 
         // 特性
         public static TraitDef QING_HXJL;
@@ -38,6 +39,7 @@ namespace QING_Traits
         public static TraitDef QING_SDZ;
         public static TraitDef QING_QX;
         public static TraitDef QING_WLZX;
+       
 
         // 自定义属性
         public static StatDef QING_RangeCriticalChance;

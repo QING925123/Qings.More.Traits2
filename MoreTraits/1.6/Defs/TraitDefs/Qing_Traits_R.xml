@@ -1,21 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 颜色标签体系：
-
-B:劣等#8B8989灰
-N:普通#FFFFFF白              
-R:稀有#1E90FF蓝
-SR:史诗#9B30FF紫
-SSR:传说#FFA500橙
-UR:异常#FF3030红   							
--->
-	<!-- 概率
-B:劣等commonality0.15
-N:普通commonality0.6                  
-R:稀有commonality0.2
-SR:史诗commonality0.1
-SSR:传说commonality0.03
-UR:异常commonality0.01   
+	<!-- 
+额外说明：无
 
 
 -->
@@ -41,17 +27,14 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QSGM</li>
 			<li>QING_BXBF</li>
 			<li>Beauty</li>
 		</conflictingTraits>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_JJYYS</defName>
 		<forcedPassions>
@@ -59,7 +42,6 @@ UR:异常commonality0.01
 			<li>Social</li>
 			<li>Intellectual</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>禁忌药研师</label>
@@ -82,7 +64,6 @@ UR:异常commonality0.01
 					<!-- 滥用成瘾品 -->
 				</disallowedMentalStates>
 				<skillGains>
-					<!--技能熟练度-->
 					<Medicine>2</Medicine>
 					<Social>2</Social>
 					<Crafting>1</Crafting>
@@ -94,7 +75,7 @@ UR:异常commonality0.01
 				</possessions>
 			</li>
 		</degreeDatas>
-			<modExtensions>
+		<modExtensions>
 			<!-- 健康状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
@@ -105,7 +86,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Crafting</li>
 			<!--制作-->
 			<li>Social</li>
@@ -152,17 +132,14 @@ UR:异常commonality0.01
 				<hungerRateFactor>0.5</hungerRateFactor>
 				<!--饥饿率乘数-->
 				<skillGains>
-					<!--技能熟练度-->
 					<Cooking>-3</Cooking>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Cooking</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QDS</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -171,7 +148,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Mining</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>重机依赖</label>
@@ -183,17 +159,14 @@ UR:异常commonality0.01
 					<!--钻机速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Mining>3</Mining>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Mining</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_GYYJ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -221,7 +194,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_TL</li>
 			<li>QING_WSL</li>
 			<li>QING_GX</li>
@@ -243,7 +215,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QX</li>
 			<li>QING_TL</li>
 		</conflictingTraits>
@@ -267,7 +238,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -289,7 +259,6 @@ UR:异常commonality0.01
 					<PainShockThreshold>0.15</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 				</statOffsets>
-				
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -299,7 +268,6 @@ UR:异常commonality0.01
 			<li>Shooting</li>
 			<li>Melee</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<disabledWorkTags>
 			<!--禁用工作类型-->
 			<li>Intellectual</li>
@@ -353,7 +321,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -365,7 +332,7 @@ UR:异常commonality0.01
 				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【健康状态】“匠师同盟”成员&lt;/color&gt;
 				</description>
 				<statFactors>
-				    <GlobalLearningFactor>0.95</GlobalLearningFactor>
+					<GlobalLearningFactor>0.95</GlobalLearningFactor>
 					<!--全局学习系数-->
 					<AnimalGatherYield>0.65</AnimalGatherYield>
 					<!--动物收集效率-->
@@ -393,7 +360,6 @@ UR:异常commonality0.01
 					<!--采矿速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Construction>1</Construction>
 					<Mining>1</Mining>
 					<Cooking>1</Cooking>
@@ -414,7 +380,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_JYFS</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -423,7 +388,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Melee</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>鳞皮</label>
@@ -455,11 +419,9 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YGT</li>
 			<li>QING_JST</li>
 		</conflictingTraits>
@@ -496,22 +458,18 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_LP</li>
 			<li>QING_YGT</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_CBSZ</defName>
 		<forcedPassions>
 			<li>Melee</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>赤膊上阵</label>
@@ -529,13 +487,11 @@ UR:异常commonality0.01
 					<!--受到伤害乘数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Melee>2</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -545,7 +501,6 @@ UR:异常commonality0.01
 			<li>Shooting</li>
 			<li>Animals</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>匿踪者</label>
@@ -564,7 +519,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 			<li>Animals</li>
 		</requiredWorkTags>
@@ -574,7 +528,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Intellectual</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>黑客</label>
@@ -593,13 +546,11 @@ UR:异常commonality0.01
 					<!--破解速度-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Intellectual>4</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Intellectual</li>
 			<!--智力-->
 		</requiredWorkTags>
@@ -623,12 +574,10 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Firefighting</li>
 			<!--灭火-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YGT</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -647,13 +596,14 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_TF</defName>
 		<forcedPassions>
 			<li>Cooking</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
+		<disabledWorkTags>
+			<li>Animals</li>
+		</disabledWorkTags>
 		<degreeDatas>
 			<li>
 				<label>屠夫</label>
@@ -665,12 +615,6 @@ UR:异常commonality0.01
 				<statOffsets>
 					<HuntingStealth>-1</HuntingStealth>
 					<!--狩猎匿踪系数-->
-					<TameAnimalChance>-0.1</TameAnimalChance>
-					<!--驯服动物成功率-->
-					<TrainAnimalChance>-0.1</TrainAnimalChance>
-					<!--训练动物成功率-->
-					<BondAnimalChanceFactor>-10</BondAnimalChanceFactor>
-					<!--动物羁绊系数-->
 				</statOffsets>
 				<statFactors>
 					<ButcheryFleshSpeed>1.15</ButcheryFleshSpeed>
@@ -679,13 +623,11 @@ UR:异常commonality0.01
 					<!--屠宰效率系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Cooking>2</Cooking>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 			<li>Cooking</li>
 		</requiredWorkTags>
@@ -695,7 +637,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Intellectual</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>智力超群</label>
@@ -711,13 +652,11 @@ UR:异常commonality0.01
 					<!--研究速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Intellectual>3</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Intellectual</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -771,7 +710,6 @@ UR:异常commonality0.01
 			<li>Melee</li>
 			<li>Social</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<disabledWorkTags>
 			<!--禁用工作类型-->
 			<li>Caring</li>
@@ -792,7 +730,6 @@ UR:异常commonality0.01
 					<!--镇压能力乘数-->
 				</statOffsets>
 				<skillGains>
-					<!--技能熟练度-->
 					<Melee>1</Melee>
 					<Social>2</Social>
 				</skillGains>
@@ -819,17 +756,14 @@ UR:异常commonality0.01
 			<!--社交-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DYZ</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_HXLX</defName>
 		<forcedPassions>
 			<li>Artistic</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<disabledWorkTags>
 			<!--禁用工作类型-->
 			<li>Crafting</li>
@@ -848,7 +782,6 @@ UR:异常commonality0.01
 					<!--普通工作速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Artistic>2</Artistic>
 				</skillGains>
 			</li>
@@ -887,7 +820,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_WSL</li>
 			<li>QING_QX</li>
 		</conflictingTraits>
@@ -897,7 +829,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Cooking</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>水磨功夫</label>
@@ -911,13 +842,11 @@ UR:异常commonality0.01
 					<!--烹饪速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Cooking>3</Cooking>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Cooking</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -926,7 +855,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Shooting</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>快枪手</label>
@@ -942,17 +870,14 @@ UR:异常commonality0.01
 					<!--远程冷却系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Shooting>1</Shooting>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_CYGJ</li>
 			<li>QING_SJGZ</li>
 		</conflictingTraits>
@@ -962,7 +887,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Shooting</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>神经过载</label>
@@ -978,13 +902,11 @@ UR:异常commonality0.01
 					<!--远程冷却系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Shooting>3</Shooting>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -1011,7 +933,6 @@ UR:异常commonality0.01
 			<li>Medicine</li>
 			<li>Intellectual</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>荒祖巫医</label>
@@ -1030,7 +951,6 @@ UR:异常commonality0.01
 					<!--治疗速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Medicine>3</Medicine>
 				</skillGains>
 			</li>
@@ -1048,7 +968,6 @@ UR:异常commonality0.01
 			<!--照料-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_FHYL</li>
 			<li>QING_XHJS</li>
 		</conflictingTraits>
@@ -1074,7 +993,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YDJJ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -1094,7 +1012,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DZSW</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -1124,7 +1041,8 @@ UR:异常commonality0.01
 				<statOffsets>
 					<WorkSpeedGlobal>1.65</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
-					<QING_BodyPartMaxHealthFactor>2</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
+					<QING_BodyPartMaxHealthFactor>2</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -1152,7 +1070,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_AYWZ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -1179,11 +1096,9 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QKLS</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_KRSY</defName>
 		<degreeDatas>
@@ -1205,14 +1120,13 @@ UR:异常commonality0.01
 					<li>
 						<hediffDef>QING_Hediff_Environmentaladaptation</hediffDef>
 						<requiredGameConditions>
-						<li>HeatWave</li>
+							<li>HeatWave</li>
 						</requiredGameConditions>
 					</li>
 				</hediffApplications>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_HLSY</li>
 			<li>QING_YGT</li>
 			<li>QING_WSHD</li>
@@ -1241,17 +1155,13 @@ UR:异常commonality0.01
 					<li>
 						<hediffDef>QING_Hediff_Environmentaladaptation</hediffDef>
 						<requiredGameConditions>
-						<li>ColdSnap</li>
+							<li>ColdSnap</li>
 						</requiredGameConditions>
-						
-
-
 					</li>
 				</hediffApplications>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YRSY</li>
 			<li>QING_YGT</li>
 			<li>QING_WSHD</li>
@@ -1273,7 +1183,6 @@ UR:异常commonality0.01
 					<!--教化效果系数-->
 				</statOffsets>
 				<skillGains>
-					<!--技能熟练度-->
 					<Social>3</Social>
 				</skillGains>
 			</li>
@@ -1305,7 +1214,6 @@ UR:异常commonality0.01
 					<li>BrainShock</li>
 				</immuneHediffs>
 				<showImmunityNotification>false</showImmunityNotification>
-				
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -1320,7 +1228,6 @@ UR:异常commonality0.01
 				<label>污骸血脉</label>
 				<description>在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt;每击杀一个目标，回复2%饱食度、休息值&lt;/color&gt;</description>
 				<skillGains>
-					<!--技能熟练度-->
 					<Shooting>-2</Shooting>
 					<Melee>-2</Melee>
 				</skillGains>
@@ -1348,7 +1255,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_DJXM</defName>
 		<degreeDatas>
@@ -1369,6 +1275,10 @@ UR:异常commonality0.01
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YXLM</defName>
+		<disabledWorkTags>
+			<li>Social</li>
+			<li>Artistic</li>
+		</disabledWorkTags>
 		<degreeDatas>
 			<li>
 				<label>庸形碌貌</label>
@@ -1387,7 +1297,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YRFC</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -1400,23 +1309,24 @@ UR:异常commonality0.01
                 </description>
 			</li>
 		</degreeDatas>
-			<modExtensions>
+		<modExtensions>
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
 				<!-- 免疫的健康状态定义列表 -->
 				<immuneHediffs>
-					<li>ResurrectionSickness</li><!-- 复活虚弱 -->
-					<li>ResurrectionPsychosis</li><!-- 复活精神混沌 -->
-					<li MayRequire="Ludeon.RimWorld.Anomaly">ResurrectionComa</li><!-- 复活昏迷 -->
+					<li>ResurrectionSickness</li>
+					<!-- 复活虚弱 -->
+					<li>ResurrectionPsychosis</li>
+					<!-- 复活精神混沌 -->
+					<li MayRequire="Ludeon.RimWorld.Anomaly">ResurrectionComa</li>
+					<!-- 复活昏迷 -->
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
-				
 			</li>
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_TLBY</defName>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Social</li>
 		</requiredWorkTags>
 		<degreeDatas>
@@ -1457,7 +1367,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_GJXJ</defName>
 		<forcedPassions>
@@ -1479,13 +1388,11 @@ UR:异常commonality0.01
 					<!-- 硬直持续时间 -->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Melee>3</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_SDZ</defName>
 		<degreeDatas>
@@ -1493,7 +1400,8 @@ UR:异常commonality0.01
 				<label>嗜读者</label>
 				<description>[PAWN_nameDef]享受独处与文字为伴的时光。只要有书籍在手，[PAWN_pronoun]便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n&lt;color=#00FF00&gt;阅读时会感到开心，读书获得点数翻倍&lt;/color&gt;</description>
 				<statOffsets>
-				    <QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
+					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
 					<ReadingSpeed>0.3</ReadingSpeed>
 					<!--阅读速度系数-->
 				</statOffsets>
@@ -1514,14 +1422,11 @@ UR:异常commonality0.01
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_EnergyShield_CJHD</hediffDef>
-						
 					</li>
 				</hediffApplications>
 			</li>
-		
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_WYSZ</defName>
 		<forcedPassions>
@@ -1542,7 +1447,6 @@ UR:异常commonality0.01
 				<label>瘟疫使者</label>
 				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt;远程攻击命中后使目标大概率感染瘟疫、疟疾、感染&lt;/color&gt;</description>
 				<skillGains>
-					<!--技能熟练度-->
 					<Medicine>-4</Medicine>
 					<Intellectual>1</Intellectual>
 				</skillGains>
@@ -1606,8 +1510,6 @@ UR:异常commonality0.01
 					<li>QING_PrimalTaming</li>
 				</abilities>
 			</li>
-		
 		</modExtensions>
 	</TraitDef>
-	
 </Defs>

@@ -1,21 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 颜色标签体系：
-
-B:劣等#8B8989灰
-N:普通#FFFFFF白              
-R:稀有#1E90FF蓝
-SR:史诗#9B30FF紫
-SSR:传说#FFA500橙
-UR:异常#FF3030红   							
--->
-	<!-- 概率
-B:劣等commonality0.15
-N:普通commonality0.6                  
-R:稀有commonality0.2
-SR:史诗commonality0.1
-SSR:传说commonality0.03
-UR:异常commonality0.01   
+<!-- 
+额外说明：无
 
 
 -->
@@ -59,7 +45,7 @@ UR:异常commonality0.01
 					
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
+					
 					<Shooting>2</Shooting>
 					<Melee>2</Melee>
 					<Construction>2</Construction>
@@ -240,7 +226,7 @@ UR:异常commonality0.01
 					<!--烹饪速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
+					
 					<Cooking>1</Cooking>
 				</skillGains>
 			</li>
@@ -271,11 +257,11 @@ UR:异常commonality0.01
 				<statFactors>
 					<!--乘数因子-->
 				</statFactors>
-				<!--市场价值增益-->
+				
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
+			
 			<li>QING_JP</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -360,7 +346,7 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
+			
 			<li>QING_YRSY</li>
 			<li>QING_YGT</li>
 			<li>QING_HLSY</li>
@@ -419,7 +405,7 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
+		
 		<degreeDatas>
 			<li>
 				<label>奇谈怪论</label>
@@ -443,14 +429,14 @@ UR:异常commonality0.01
             
             </statFactors>
 				<skillGains>
-					<!--技能熟练度-->
+					
 					<Social>3</Social>
 					<Intellectual>-2</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
+			
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -468,7 +454,7 @@ UR:异常commonality0.01
 					<!-- 射程倍率 -->
 				</statOffsets>
 				<skillGains>
-					<!--技能熟练度-->
+					
 					<Shooting>1</Shooting>
 				</skillGains>
 			</li>

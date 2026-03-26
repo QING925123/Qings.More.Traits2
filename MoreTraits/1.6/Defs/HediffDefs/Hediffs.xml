@@ -18,7 +18,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>SunlightDiscomfort</defName>
 		<label>光明不适</label>
@@ -104,7 +103,6 @@
 		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
 		<scenarioCanAdd>false</scenarioCanAdd>
 		<initialSeverity>1</initialSeverity>
-
 		<stages>
 			<li>
 				<statOffsets>
@@ -386,7 +384,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- 奴隶主宰者 -->
 	<HediffDef>
 		<defName>QING_SlaveMasterDominance</defName>
@@ -611,7 +608,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>Qing_High_blood_circulation</defName>
 		<label>高血液循环</label>
@@ -750,7 +746,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- 回声瓶分身持续时间 -->
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_EchoCloneDuration</defName>
@@ -773,7 +768,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- 自动修复装备 -->
 	<HediffDef>
 		<defName>QING_AutoRepair_LYCY</defName>
@@ -1000,7 +994,7 @@
 			</li>
 		</comps>
 	</HediffDef>
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_Hypermetabolism</defName>
 		<label>亢进代谢</label>
 		<description>一种通过线粒体的快速爆发提高代谢率的状态</description>
@@ -1019,7 +1013,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_Dormantmetabolism</defName>
 		<label>休眠代谢</label>
 		<description>一种通过自由调节休眠优化代谢率的状态</description>
@@ -1027,7 +1021,6 @@
 		<!-- 紫色 -->
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
-		
 		<stages>
 			<li>
 				<statOffsets>
@@ -1038,16 +1031,7 @@
 				</statOffsets>
 			</li>
 		</stages>
-		
 	</HediffDef>
-	
-	
-	
-	
-	
-	
-	
-	
 	<!-- 医疗组件范例 - 生命之泉 -->
 	<HediffDef>
 		<defName>QING_LifeSpring</defName>
@@ -1090,7 +1074,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_Builtinenergy</defName>
 		<label>内置能源</label>
@@ -1168,7 +1151,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_Thinkingstretched</defName>
 		<label>思维舒展</label>
 		<description>完全放松的思维，有助于构建思想的宫殿</description>
@@ -1185,8 +1168,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_Environmentaladaptation</defName>
 		<label>环境适应</label>
 		<description>舒适的环境让人感觉不到倦怠</description>
@@ -1203,8 +1185,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>Hediff_Electronic_ArmorPenetration</defName>
 		<label>护甲破穿</label>
 		<description>对敌人的护甲造成某种“熔毁”效果，降低敌方的护甲</description>
@@ -1214,7 +1195,7 @@
 		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-			    <disappearsAfterTicks>600</disappearsAfterTicks>
+				<disappearsAfterTicks>600</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 		</comps>
@@ -1228,7 +1209,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>Hediff_Electronic_FatalAvoidance</defName>
 		<label>致命规避</label>
@@ -1236,10 +1216,11 @@
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<tendable>false</tendable>
-		<defaultLabelColor>(0.18, 0.11, 0.24)</defaultLabelColor><!-- 暗夜紫 -->
+		<defaultLabelColor>(0.18, 0.11, 0.24)</defaultLabelColor>
+		<!-- 暗夜紫 -->
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-			    <disappearsAfterTicks>450</disappearsAfterTicks>
+				<disappearsAfterTicks>400</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 		</comps>
@@ -1251,8 +1232,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_ShadowNight</defName>
 		<label>黑夜之影</label>
 		<description>在黑夜中魅影，是多么的惬意</description>
@@ -1270,7 +1250,5 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-	
 </Defs>
 

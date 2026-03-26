@@ -228,6 +228,7 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_音乐共鸣.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_虔信.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_心慈手软.cs" />
+
     
     <!-- Abilities技能类 -->
     <Compile Include="Abilities\Ability_始源驯化.cs" />
@@ -275,6 +276,7 @@
     <Compile Include="Patches\Patch_技能描述补丁.cs" />
     <Compile Include="Patches\Patch_TraitHediffImmunity特性健康状态免疫补丁.cs" />
     <Compile Include="Patches\Patch_无泪之眼.cs" />
+
     
     <!-- Items物品类 -->
     <Compile Include="Items\Item_特性复制剂.cs" />

@@ -1072,6 +1072,60 @@ public static class Qing_PatchManager
                 }
             }
 
+            // 添加互斥特性信息
+            if (Qing_Mod.Settings.ShowConflictingTraits && traitDef.conflictingTraits != null && traitDef.conflictingTraits.Count > 0)
+            {
+                if (addedAnyContent)
+                {
+                    sb.AppendLine();
+                }
+                else
+                {
+                    sb.AppendLine();
+                    sb.AppendLine();
+                }
+                sb.AppendLine("QING_Trait_ConflictingTraits".Translate().AsTipTitle());
+
+                // 收集所有有效的互斥特性标签
+                List<string> conflictingLabels = new List<string>();
+                foreach (TraitDef conflictingDef in traitDef.conflictingTraits)
+                {
+                    if (conflictingDef != null)
+                    {
+                        // 尝试获取第一个degree的标签
+                        if (conflictingDef.degreeDatas != null && conflictingDef.degreeDatas.Count > 0)
+                        {
+                            string label = conflictingDef.degreeDatas[0].LabelCap;
+                            if (!string.IsNullOrEmpty(label))
+                            {
+                                conflictingLabels.Add(label);
+                                continue;
+                            }
+                        }
+
+                        // 如果degree标签为空，使用特性定义的标签
+                        string traitLabel = conflictingDef.LabelCap;
+
+                        // 如果特性标签也为空，使用defName
+                        if (string.IsNullOrEmpty(traitLabel))
+                        {
+                            traitLabel = conflictingDef.defName;
+                        }
+
+                        if (!string.IsNullOrEmpty(traitLabel))
+                        {
+                            conflictingLabels.Add(traitLabel);
+                        }
+                    }
+                }
+
+                // 用顿号连接并单行显示，前面加上" - "
+                if (conflictingLabels.Count > 0)
+                {
+                    sb.AppendLine(" - " + string.Join("、", conflictingLabels));
+                }
+            }
+
             __result = sb.ToString();
         }
     }

@@ -79,11 +79,34 @@ namespace QING_Traits
                 sb.Append(tipString);
                 sb.AppendLine();
                 sb.AppendLine();
-                
+
+                // 添加互斥特性信息
+                if (Settings.ShowConflictingTraits && def.conflictingTraits != null && def.conflictingTraits.Count > 0)
+                {
+                    sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                    List<string> conflictingLabels = new();
+                    foreach (TraitDef conflictingDef in def.conflictingTraits)
+                    {
+                        if (conflictingDef != null)
+                        {
+                            string traitLabel = GetTraitLabel(conflictingDef);
+                            if (!string.IsNullOrEmpty(traitLabel))
+                            {
+                                conflictingLabels.Add(traitLabel);
+                            }
+                        }
+                    }
+                    if (conflictingLabels.Count > 0)
+                    {
+                        sb.AppendLine($"- {string.Join("、", conflictingLabels)}");
+                    }
+                    sb.AppendLine();
+                }
+
                 // 添加mod信息
                 string modName = def.modContentPack?.Name ?? "Unknown";
                 sb.Append(modName.Colorize(Color.gray));
-                
+
                 return sb.ToString();
             }
             catch (Exception)
@@ -275,7 +298,62 @@ namespace QING_Traits
                 }
             }
 
+            // 9. 互斥特性
+            if (Settings.ShowConflictingTraits && def.conflictingTraits != null && def.conflictingTraits.Count > 0)
+            {
+                sb.AppendLine();
+                sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                List<string> conflictingLabels = new();
+                foreach (TraitDef conflictingDef in def.conflictingTraits)
+                {
+                    if (conflictingDef != null)
+                    {
+                        string traitLabel = GetTraitLabel(conflictingDef);
+                        if (!string.IsNullOrEmpty(traitLabel))
+                        {
+                            conflictingLabels.Add(traitLabel);
+                        }
+                    }
+                }
+                if (conflictingLabels.Count > 0)
+                {
+                    sb.AppendLine($"- {string.Join("、", conflictingLabels)}");
+                }
+            }
+
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// 获取特性标签
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <returns>特性标签</returns>
+        private string GetTraitLabel(TraitDef traitDef)
+        {
+            if (traitDef == null)
+                return "";
+
+            // 尝试获取第一个degree的标签
+            if (traitDef.degreeDatas != null && traitDef.degreeDatas.Count > 0)
+            {
+                string label = traitDef.degreeDatas[0].LabelCap;
+                if (!string.IsNullOrEmpty(label))
+                {
+                    return label;
+                }
+            }
+
+            // 如果degree标签为空，使用特性定义的标签
+            string traitLabel = traitDef.LabelCap;
+
+            // 如果特性标签也为空，使用defName
+            if (string.IsNullOrEmpty(traitLabel))
+            {
+                traitLabel = traitDef.defName;
+            }
+
+            return traitLabel;
         }
 
         /// <summary>

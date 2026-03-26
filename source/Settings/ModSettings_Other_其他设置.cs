@@ -179,7 +179,7 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
             // 使用菜单区域包裹UI显示设置
-            Rect uiSettingsRect = listing.GetRect(220f);
+            Rect uiSettingsRect = listing.GetRect(260f);
             Widgets.DrawMenuSection(uiSettingsRect);
             Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -219,7 +219,18 @@ namespace QING_Traits
             }
             uiListing.Gap(5f);
 
-            // 4. 显示技能遗忘速度
+            // 4. 显示互斥特性
+            Rect showConflictingTraitsRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showConflictingTraitsRect);
+            bool showConflictingTraits = Settings.ShowConflictingTraits;
+            Widgets.CheckboxLabeled(showConflictingTraitsRect, "    " + "QING_Settings_UI_ShowConflictingTraits".Translate(), ref Settings.ShowConflictingTraits);
+            if (Settings.ShowConflictingTraits != showConflictingTraits)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(5f);
+
+            // 5. 显示技能遗忘速度
             Rect showSkillForgetRateRect = uiListing.GetRect(36f);
             Widgets.DrawHighlightIfMouseover(showSkillForgetRateRect);
             bool showSkillForgetRate = Settings.ShowSkillForgetRate;
@@ -230,7 +241,7 @@ namespace QING_Traits
             }
             uiListing.Gap(5f);
             
-            // 5. 显示青茗标签页
+            // 6. 显示青茗标签页
             Rect showQingMingTabRect = uiListing.GetRect(36f);
             Widgets.DrawHighlightIfMouseover(showQingMingTabRect);
             bool showQingMingTab = Settings.ShowQingMingBottomTab;

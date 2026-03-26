@@ -73,6 +73,7 @@ namespace QING_Traits
         public bool ShowForcedPassions = true;                 // 是否显示附加热情 (默认开启)
         public bool ShowDisabledWorkTags = true;               // 是否显示禁用工作 (默认开启)
         public bool ShowImmuneHediffs = true;                  // 是否显示免疫健康状态 (默认开启)
+        public bool ShowConflictingTraits = true;                // 是否显示互斥特性 (默认开启)
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
         public bool ShowQingMingBottomTab = true;              // 是否显示青茗叙事者底部标签页 (默认开启)
 
@@ -131,6 +132,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowForcedPassions, "ShowForcedPassions", true);
             Scribe_Values.Look(ref ShowDisabledWorkTags, "ShowDisabledWorkTags", true);
             Scribe_Values.Look(ref ShowImmuneHediffs, "ShowImmuneHediffs", true);
+            Scribe_Values.Look(ref ShowConflictingTraits, "ShowConflictingTraits", true);
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
             Scribe_Values.Look(ref ShowQingMingBottomTab, "ShowQingMingBottomTab", true);
 

@@ -225,6 +225,7 @@ UR:异常#FF3030红
 			<li>QING_GCZ</li>
 			<li>QING_WL</li>
 			<li>QING_LBSW</li>
+			<li>QING_GJ</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 劣等特性 ==============================================================-->

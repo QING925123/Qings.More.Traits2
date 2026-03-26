@@ -151,7 +151,8 @@
 	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
 	<QING_Settings_UI_ShowDisabledWorkTags>显示禁用工作</QING_Settings_UI_ShowDisabledWorkTags>
 	<QING_Settings_UI_ShowImmuneHediffs>显示免疫健康状态</QING_Settings_UI_ShowImmuneHediffs>
+	<QING_Settings_UI_ShowConflictingTraits>显示互斥特性</QING_Settings_UI_ShowConflictingTraits>
 	<QING_Settings_UI_ShowSkillForgetRate>显示技能遗忘速度</QING_Settings_UI_ShowSkillForgetRate>
 	<QING_Settings_UI_ShowQingMingBottomTab>显示青茗叙事者标签页</QING_Settings_UI_ShowQingMingBottomTab>
-	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态和技能遗忘速度信息</QING_Settings_UI_Info>
+	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态、互斥特性和技能遗忘速度信息</QING_Settings_UI_Info>
 </LanguageData>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    <!-- 
+	<!-- 
         事件计数器组件 (QING_EventCounter) 配置说明
         ===========================================
         功能：基于特定事件类型进行计数，达到指定次数后触发奖励或行为
@@ -119,50 +119,46 @@
                 </li>
             </nextStages>
     -->
-	
-
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_Hediff_ShootingCorrection</defName>
-        <label>射击校正</label>
-        <description>通过对敌人的击杀不断校正弹道</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.3, 0.2)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Kill</counterType>
-                <maxCount>3</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>false</removeOnTrigger>
-                <hediffRewards>
-                    <li>
-                        <hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
-                        <severity>1.0</severity>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_Hediff_PrecisionShooting</defName>
-        <label>精确射击</label>
-        <description>通过不断的射击校正获得了一次极为精确的射击</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
-        <isBad>false</isBad>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_Hediff_ShootingCorrection</defName>
+		<label>射击校正</label>
+		<description>通过对敌人的击杀不断校正弹道</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.3, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
 		<comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Kill</counterType>
-                <maxCount>1</maxCount>
-                <removeOnTrigger>true</removeOnTrigger>
-            </li>
-        </comps>
-        <stages>
-            <li>
-                <statOffsets>
-                    <ShootingAccuracyPawn>10</ShootingAccuracyPawn>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>3</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<hediffRewards>
+					<li>
+						<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
+						<severity>1.0</severity>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_Hediff_PrecisionShooting</defName>
+		<label>精确射击</label>
+		<description>通过不断的射击校正获得了一次极为精确的射击</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>1</maxCount>
+				<removeOnTrigger>true</removeOnTrigger>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>10</ShootingAccuracyPawn>
 					<ShootingAccuracyFactor_Long>1</ShootingAccuracyFactor_Long>
 					<!-- 精度系数（远）40+ -->
 					<ShootingAccuracyFactor_Medium>1</ShootingAccuracyFactor_Medium>
@@ -171,68 +167,78 @@
 					<!-- 精度系数（近）12- -->
 					<ShootingAccuracyFactor_Touch>1</ShootingAccuracyFactor_Touch>
 					<!-- 精度系数（贴近）3- -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_Hediff_FoodWasteProcessing</defName>
+		<label>厨余加工</label>
+		<description>烹饪12次后获得一份豪华食物。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Cook</counterType>
+				<maxCount>12</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<itemRewards>
+					<li>
+						<itemDef>MealLavish</itemDef>
+						<count>1</count>
+					</li>
+				</itemRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_Hediff_QING_BladeDance</defName>
+		<label>刃舞</label>
+		<description>通过精巧的战斗技艺在刀刃中旋转腾挪</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Damage</counterType>
+				<maxCount>25</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<hediffRewards>
+					<li>
+						<hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
+						<severity>1.0</severity>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
 
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-	
-
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_Hediff_FoodWasteProcessing</defName>
-        <label>厨余加工</label>
-        <description>烹饪12次后获得一份豪华食物。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Cook</counterType>
-                <maxCount>12</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>false</removeOnTrigger>
-                <itemRewards>
-                    <li>
-                        <itemDef>MealLavish</itemDef>
-                        <count>1</count>
-                    </li>
-                </itemRewards>
-            </li>
-        </comps>
-    </HediffDef>
-	
-	
-	
-	 <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_Hediff_QING_BladeDance</defName>
-        <label>刃舞</label>
-        <description>通过精巧的战斗技艺在刀刃中旋转腾挪</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.2, 0.6, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <counterType>Damage</counterType>
-                <maxCount>5</maxCount>
-                <showMessage>true</showMessage>
-                <removeOnTrigger>false</removeOnTrigger>
-				  <hediffRewards>
-                    <li>
-                        <hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
-                        <severity>1.0</severity>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-	
-
-
-
-    
-   
-
-    <!-- 示例6：循环计数器 - 无限战斗
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_MinerSoul</defName>
+		<label>淘金热</label>
+		<description>采集矿物时会着重收集黄金</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Mine</counterType>
+				<maxCount>1</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>true</removeOnTrigger>
+				<itemRewards>
+					<li>
+						<itemDef>Gold</itemDef>
+						<count>1</count>
+					</li>
+				</itemRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例6：循环计数器 - 无限战斗
         配置说明：
         - 计数类型：Kill（击杀）
         - 触发阈值：5个敌人
@@ -243,76 +249,71 @@
         特别说明：这是一个循环计数器示例，由于removeOnTrigger=false，
         所以每次触发后计数器会重置，实现无限循环触发的效果
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_InfiniteCombat</defName>
-        <label>无限战斗</label>
-        <description>每击杀5个敌人就获得战斗增益，可以无限循环。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.8, 0.2)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Kill（击杀） -->
-                <counterType>Kill</counterType>
-                <!-- 触发阈值：5个敌人 -->
-                <maxCount>5</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，实现无限循环效果 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_CombatBoost -->
-                        <hediffDef>QING_CombatBoost</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：30000刻（约12.5游戏小时） -->
-                        <durationTicks>30000</durationTicks>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-  
-
-    <!-- 辅助健康状态：临时防护 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_TemporaryProtection</defName>
-        <label>临时防护</label>
-        <description>临时防护状态，减少受到的伤害。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <IncomingDamageFactor>-0.3</IncomingDamageFactor>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 辅助健康状态：战斗增益 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_CombatBoost</defName>
-        <label>战斗增益</label>
-        <description>战斗增益状态，提升战斗能力。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <MeleeHitChance>0.15</MeleeHitChance>
-                    <ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 示例7：治疗计数器 - 治疗者之心
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_InfiniteCombat</defName>
+		<label>无限战斗</label>
+		<description>每击杀5个敌人就获得战斗增益，可以无限循环。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Kill（击杀） -->
+				<counterType>Kill</counterType>
+				<!-- 触发阈值：5个敌人 -->
+				<maxCount>5</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，实现无限循环效果 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_CombatBoost -->
+						<hediffDef>QING_CombatBoost</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：30000刻（约12.5游戏小时） -->
+						<durationTicks>30000</durationTicks>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 辅助健康状态：临时防护 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_TemporaryProtection</defName>
+		<label>临时防护</label>
+		<description>临时防护状态，减少受到的伤害。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<IncomingDamageFactor>-0.3</IncomingDamageFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 辅助健康状态：战斗增益 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_CombatBoost</defName>
+		<label>战斗增益</label>
+		<description>战斗增益状态，提升战斗能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<MeleeHitChance>0.15</MeleeHitChance>
+					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 示例7：治疗计数器 - 治疗者之心
         配置说明：
         - 计数类型：Heal（治疗）
         - 触发阈值：10次治疗
@@ -320,39 +321,38 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：QING_MedicalMastery健康状态（持续60000刻）
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_HealersHeart</defName>
-        <label>治疗者之心</label>
-        <description>治疗10个受伤的殖民者后，获得医疗专精增益。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.3, 1.0, 0.5)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Heal（治疗） -->
-                <counterType>Heal</counterType>
-                <!-- 触发阈值：10次 -->
-                <maxCount>10</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_MedicalMastery -->
-                        <hediffDef>QING_MedicalMastery</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：60000刻（约25游戏小时） -->
-                        <durationTicks>60000</durationTicks>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例9：社交计数器 - 社交达人
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_HealersHeart</defName>
+		<label>治疗者之心</label>
+		<description>治疗10个受伤的殖民者后，获得医疗专精增益。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.5)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Heal（治疗） -->
+				<counterType>Heal</counterType>
+				<!-- 触发阈值：10次 -->
+				<maxCount>10</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_MedicalMastery -->
+						<hediffDef>QING_MedicalMastery</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：60000刻（约25游戏小时） -->
+						<durationTicks>60000</durationTicks>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例9：社交计数器 - 社交达人
         配置说明：
         - 计数类型：Social（社交）
         - 触发阈值：20次社交
@@ -360,39 +360,38 @@
         - 触发后行为：移除健康状态（消失）
         - 奖励：QING_CharismaBoost健康状态（持续120000刻）
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_SocialButterfly</defName>
-        <label>社交达人</label>
-        <description>与20个不同的人成功社交后，获得魅力提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Social（社交） -->
-                <counterType>Social</counterType>
-                <!-- 触发阈值：20次社交 -->
-                <maxCount>20</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_CharismaBoost -->
-                        <hediffDef>QING_CharismaBoost</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：120000刻（约50游戏小时） -->
-                        <durationTicks>120000</durationTicks>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例10：采集计数器 - 丰收祝福
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_SocialButterfly</defName>
+		<label>社交达人</label>
+		<description>与20个不同的人成功社交后，获得魅力提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Social（社交） -->
+				<counterType>Social</counterType>
+				<!-- 触发阈值：20次社交 -->
+				<maxCount>20</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_CharismaBoost -->
+						<hediffDef>QING_CharismaBoost</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：120000刻（约50游戏小时） -->
+						<durationTicks>120000</durationTicks>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例10：采集计数器 - 丰收祝福
         配置说明：
         - 计数类型：Harvest（采集）
         - 触发阈值：25次采集
@@ -400,48 +399,47 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：QING_GreenThumb健康状态（持续150000刻）+ 50个生土豆
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_HarvestBlessing</defName>
-        <label>丰收祝福</label>
-        <description>采集25个植物后，获得农业专精和额外食物。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.5, 1.0, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Harvest（采集） -->
-                <counterType>Harvest</counterType>
-                <!-- 触发阈值：25次采集 -->
-                <maxCount>25</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_GreenThumb -->
-                        <hediffDef>QING_GreenThumb</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：150000刻（约62.5游戏小时） -->
-                        <durationTicks>150000</durationTicks>
-                    </li>
-                </hediffRewards>
-                <!-- 物品奖励列表 -->
-                <itemRewards>
-                    <li>
-                        <!-- 奖励物品：生土豆 -->
-                        <itemDef>RawPotatoes</itemDef>
-                        <!-- 数量：50个 -->
-                        <count>50</count>
-                    </li>
-                </itemRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例11：研究计数器 - 学者智慧
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_HarvestBlessing</defName>
+		<label>丰收祝福</label>
+		<description>采集25个植物后，获得农业专精和额外食物。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 1.0, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Harvest（采集） -->
+				<counterType>Harvest</counterType>
+				<!-- 触发阈值：25次采集 -->
+				<maxCount>25</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_GreenThumb -->
+						<hediffDef>QING_GreenThumb</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：150000刻（约62.5游戏小时） -->
+						<durationTicks>150000</durationTicks>
+					</li>
+				</hediffRewards>
+				<!-- 物品奖励列表 -->
+				<itemRewards>
+					<li>
+						<!-- 奖励物品：生土豆 -->
+						<itemDef>RawPotatoes</itemDef>
+						<!-- 数量：50个 -->
+						<count>50</count>
+					</li>
+				</itemRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例11：研究计数器 - 学者智慧
         配置说明：
         - 计数类型：Research（研究）
         - 触发阈值：3项研究
@@ -449,167 +447,157 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：QING_ResearchFrenzy健康状态（持续200000刻）
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_ScholarWisdom</defName>
-        <label>学者智慧</label>
-        <description>完成3项研究后，获得研究加速效果。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Research（研究） -->
-                <counterType>Research</counterType>
-                <!-- 触发阈值：3项研究 -->
-                <maxCount>3</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_ResearchFrenzy -->
-                        <hediffDef>QING_ResearchFrenzy</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：200000刻（约83.3游戏小时） -->
-                        <durationTicks>200000</durationTicks>
-                    </li>
-                </hediffRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 辅助健康状态：医疗专精 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_MedicalMastery</defName>
-        <label>医疗专精</label>
-        <description>医疗专精状态，大幅提升治疗能力。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <MedicalTendSpeed>0.3</MedicalTendSpeed>
-                    <MedicalTendQuality>0.2</MedicalTendQuality>
-                    <MedicalSurgerySuccessChance>0.15</MedicalSurgerySuccessChance>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 辅助健康状态：建造狂热 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_ConstructionFrenzy</defName>
-        <label>建造狂热</label>
-        <description>建造狂热状态，大幅提升建造效率。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.8, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <ConstructionSpeed>0.4</ConstructionSpeed>
-                    <ConstructSuccessChance>0.2</ConstructSuccessChance>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 辅助健康状态：魅力提升 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_CharismaBoost</defName>
-        <label>魅力提升</label>
-        <description>魅力提升状态，增强社交能力。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.6, 0.9)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <SocialImpact>0.3</SocialImpact>
-                    <NegotiationAbility>0.25</NegotiationAbility>
-                    <TradePriceImprovement>0.2</TradePriceImprovement>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 辅助健康状态：绿拇指 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_GreenThumb</defName>
-        <label>绿拇指</label>
-        <description>绿拇指状态，提升农业能力。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.4, 1.0, 0.4)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <PlantWorkSpeed>0.35</PlantWorkSpeed>
-                    <PlantHarvestYield>0.2</PlantHarvestYield>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 辅助健康状态：研究狂热 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_ResearchFrenzy</defName>
-        <label>研究狂热</label>
-        <description>研究狂热状态，大幅提升研究速度。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.9, 0.6, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <ResearchSpeed>0.5</ResearchSpeed>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-
-
-
-        <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_SleepMaster</defName>
-        <label>睡眠大师</label>
-        <description>睡眠10次后获得医疗技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Sleep（睡眠） -->
-                <counterType>Sleep</counterType>
-                <!-- 触发阈值：10次 -->
-                <maxCount>10</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 时间限制：60000刻（约25游戏小时） -->
-                <timeLimitTicks>60000</timeLimitTicks>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 医疗技能 -->
-                        <skillDef>Medicine</skillDef>
-                        <!-- 技能等级：+1 -->
-                        <level>1</level>
-                        <!-- 技能经验：1000 -->
-                        <experience>1000</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例2：工作计数器 - 工作狂热
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_ScholarWisdom</defName>
+		<label>学者智慧</label>
+		<description>完成3项研究后，获得研究加速效果。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Research（研究） -->
+				<counterType>Research</counterType>
+				<!-- 触发阈值：3项研究 -->
+				<maxCount>3</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_ResearchFrenzy -->
+						<hediffDef>QING_ResearchFrenzy</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：200000刻（约83.3游戏小时） -->
+						<durationTicks>200000</durationTicks>
+					</li>
+				</hediffRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 辅助健康状态：医疗专精 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_MedicalMastery</defName>
+		<label>医疗专精</label>
+		<description>医疗专精状态，大幅提升治疗能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<MedicalTendSpeed>0.3</MedicalTendSpeed>
+					<MedicalTendQuality>0.2</MedicalTendQuality>
+					<MedicalSurgerySuccessChance>0.15</MedicalSurgerySuccessChance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 辅助健康状态：建造狂热 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_ConstructionFrenzy</defName>
+		<label>建造狂热</label>
+		<description>建造狂热状态，大幅提升建造效率。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<ConstructionSpeed>0.4</ConstructionSpeed>
+					<ConstructSuccessChance>0.2</ConstructSuccessChance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 辅助健康状态：魅力提升 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_CharismaBoost</defName>
+		<label>魅力提升</label>
+		<description>魅力提升状态，增强社交能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.6, 0.9)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<SocialImpact>0.3</SocialImpact>
+					<NegotiationAbility>0.25</NegotiationAbility>
+					<TradePriceImprovement>0.2</TradePriceImprovement>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 辅助健康状态：绿拇指 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_GreenThumb</defName>
+		<label>绿拇指</label>
+		<description>绿拇指状态，提升农业能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.4, 1.0, 0.4)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<PlantWorkSpeed>0.35</PlantWorkSpeed>
+					<PlantHarvestYield>0.2</PlantHarvestYield>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 辅助健康状态：研究狂热 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_ResearchFrenzy</defName>
+		<label>研究狂热</label>
+		<description>研究狂热状态，大幅提升研究速度。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<ResearchSpeed>0.5</ResearchSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_SleepMaster</defName>
+		<label>睡眠大师</label>
+		<description>睡眠10次后获得医疗技能提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Sleep（睡眠） -->
+				<counterType>Sleep</counterType>
+				<!-- 触发阈值：10次 -->
+				<maxCount>10</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 时间限制：60000刻（约25游戏小时） -->
+				<timeLimitTicks>60000</timeLimitTicks>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 医疗技能 -->
+						<skillDef>Medicine</skillDef>
+						<!-- 技能等级：+1 -->
+						<level>1</level>
+						<!-- 技能经验：1000 -->
+						<experience>1000</experience>
+					</li>
+				</skillRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例2：工作计数器 - 工作狂热
         配置说明：
         - 计数类型：Work（工作）
         - 触发阈值：20次工作
@@ -617,39 +605,38 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：建造技能 +2级 + 2000经验
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_WorkFrenzy</defName>
-        <label>工作狂热</label>
-        <description>工作20次后获得建造技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Work（工作） -->
-                <counterType>Work</counterType>
-                <!-- 触发阈值：20次 -->
-                <maxCount>20</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 建造技能 -->
-                        <skillDef>Construction</skillDef>
-                        <!-- 技能等级：+2 -->
-                        <level>2</level>
-                        <!-- 技能经验：2000 -->
-                        <experience>2000</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例3：交易计数器 - 商业天才
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_WorkFrenzy</defName>
+		<label>工作狂热</label>
+		<description>工作20次后获得建造技能提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Work（工作） -->
+				<counterType>Work</counterType>
+				<!-- 触发阈值：20次 -->
+				<maxCount>20</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 建造技能 -->
+						<skillDef>Construction</skillDef>
+						<!-- 技能等级：+2 -->
+						<level>2</level>
+						<!-- 技能经验：2000 -->
+						<experience>2000</experience>
+					</li>
+				</skillRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例3：交易计数器 - 商业天才
         配置说明：
         - 计数类型：Trade（交易）
         - 触发阈值：5次交易
@@ -657,39 +644,38 @@
         - 触发后行为：移除（一次性）
         - 奖励：社交技能 +3级 + 3000经验
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_TradeGenius</defName>
-        <label>商业天才</label>
-        <description>交易5次后获得社交技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.8, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Trade（交易） -->
-                <counterType>Trade</counterType>
-                <!-- 触发阈值：5次 -->
-                <maxCount>5</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 社交技能 -->
-                        <skillDef>Social</skillDef>
-                        <!-- 技能等级：+3 -->
-                        <level>3</level>
-                        <!-- 技能经验：3000 -->
-                        <experience>3000</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例4：制作计数器 - 工匠之路（多层计数器）
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_TradeGenius</defName>
+		<label>商业天才</label>
+		<description>交易5次后获得社交技能提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Trade（交易） -->
+				<counterType>Trade</counterType>
+				<!-- 触发阈值：5次 -->
+				<maxCount>5</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 社交技能 -->
+						<skillDef>Social</skillDef>
+						<!-- 技能等级：+3 -->
+						<level>3</level>
+						<!-- 技能经验：3000 -->
+						<experience>3000</experience>
+					</li>
+				</skillRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例4：制作计数器 - 工匠之路（多层计数器）
         配置说明：
         - 计数类型：Craft（制作）
         - 触发阈值：10次制作
@@ -698,149 +684,106 @@
         - 下一阶段：QING_CraftingExpert
         - 奖励：制作技能 +1级 + 1000经验
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_CraftingMastery</defName>
-        <label>工匠之路</label>
-        <description>制作10个物品后进入下一阶段。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Craft（制作） -->
-                <counterType>Craft</counterType>
-                <!-- 触发阈值：10个物品 -->
-                <maxCount>10</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 制作技能 -->
-                        <skillDef>Crafting</skillDef>
-                        <!-- 技能等级：+1 -->
-                        <level>1</level>
-                        <!-- 技能经验：1000 -->
-                        <experience>1000</experience>
-                    </li>
-                </skillRewards>
-                <!-- 多层计数器配置 -->
-                <nextStages>
-                    <li>
-                        <!-- 下一阶段健康状态 -->
-                        <nextHediffDef>QING_CraftingExpert</nextHediffDef>
-                        <!-- 触发条件：1次 -->
-                        <triggerCount>1</triggerCount>
-                    </li>
-                </nextStages>
-            </li>
-        </comps>
-    </HediffDef>
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_CraftingMastery</defName>
+		<label>工匠之路</label>
+		<description>制作10个物品后进入下一阶段。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Craft（制作） -->
+				<counterType>Craft</counterType>
+				<!-- 触发阈值：10个物品 -->
+				<maxCount>10</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 制作技能 -->
+						<skillDef>Crafting</skillDef>
+						<!-- 技能等级：+1 -->
+						<level>1</level>
+						<!-- 技能经验：1000 -->
+						<experience>1000</experience>
+					</li>
+				</skillRewards>
+				<!-- 多层计数器配置 -->
+				<nextStages>
+					<li>
+						<!-- 下一阶段健康状态 -->
+						<nextHediffDef>QING_CraftingExpert</nextHediffDef>
+						<!-- 触发条件：1次 -->
+						<triggerCount>1</triggerCount>
+					</li>
+				</nextStages>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例5：工匠专家（第二阶段） -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_CraftingExpert</defName>
+		<label>工匠专家</label>
+		<description>再制作20个物品后成为工匠大师。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Craft（制作） -->
+				<counterType>Craft</counterType>
+				<!-- 触发阈值：20个物品 -->
+				<maxCount>20</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 制作技能 -->
+						<skillDef>Crafting</skillDef>
+						<!-- 技能等级：+2 -->
+						<level>2</level>
+						<!-- 技能经验：2000 -->
+						<experience>2000</experience>
+					</li>
+				</skillRewards>
+				<!-- 多层计数器配置 -->
+				<nextStages>
+					<li>
+						<!-- 下一阶段健康状态 -->
+						<nextHediffDef>QING_CraftingMaster</nextHediffDef>
+						<!-- 触发条件：1次 -->
+						<triggerCount>1</triggerCount>
+					</li>
+				</nextStages>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例6：工匠大师（第三阶段） -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_CraftingMaster</defName>
+		<label>工匠大师</label>
+		<description>工匠之路的终极阶段，你已经成为了制作大师。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.3</GeneralLaborSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
 
-    <!-- 示例5：工匠专家（第二阶段） -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_CraftingExpert</defName>
-        <label>工匠专家</label>
-        <description>再制作20个物品后成为工匠大师。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Craft（制作） -->
-                <counterType>Craft</counterType>
-                <!-- 触发阈值：20个物品 -->
-                <maxCount>20</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 制作技能 -->
-                        <skillDef>Crafting</skillDef>
-                        <!-- 技能等级：+2 -->
-                        <level>2</level>
-                        <!-- 技能经验：2000 -->
-                        <experience>2000</experience>
-                    </li>
-                </skillRewards>
-                <!-- 多层计数器配置 -->
-                <nextStages>
-                    <li>
-                        <!-- 下一阶段健康状态 -->
-                        <nextHediffDef>QING_CraftingMaster</nextHediffDef>
-                        <!-- 触发条件：1次 -->
-                        <triggerCount>1</triggerCount>
-                    </li>
-                </nextStages>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例6：工匠大师（第三阶段） -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_CraftingMaster</defName>
-        <label>工匠大师</label>
-        <description>工匠之路的终极阶段，你已经成为了制作大师。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(1.0, 0.8, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <WorkSpeedGlobal>0.2</WorkSpeedGlobal>
-                    <GeneralLaborSpeed>0.3</GeneralLaborSpeed>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
-    <!-- 示例7：采矿计数器 - 矿工之魂
-        配置说明：
-        - 计数类型：Mine（采矿）
-        - 触发阈值：15次采矿
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：采矿技能 +1级 + 1500经验
-    -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_MinerSoul</defName>
-        <label>矿工之魂</label>
-        <description>采矿15次后获得采矿技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.6, 0.5, 0.3)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Mine（采矿） -->
-                <counterType>Mine</counterType>
-                <!-- 触发阈值：15次 -->
-                <maxCount>15</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 采矿技能 -->
-                        <skillDef>Mining</skillDef>
-                        <!-- 技能等级：+1 -->
-                        <level>1</level>
-                        <!-- 技能经验：1500 -->
-                        <experience>1500</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-
-    <!-- 示例9：屠宰计数器 - 猎人本能
+	<!-- 示例9：屠宰计数器 - 猎人本能
         配置说明：
         - 计数类型：Butcher（屠宰）
         - 触发阈值：8次屠宰
@@ -848,39 +791,38 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：烹饪技能 +1级 + 1000经验
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_HunterInstinct</defName>
-        <label>猎人本能</label>
-        <description>屠宰8次后获得烹饪技能提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Butcher（屠宰） -->
-                <counterType>Butcher</counterType>
-                <!-- 触发阈值：8次 -->
-                <maxCount>8</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 烹饪技能 -->
-                        <skillDef>Cooking</skillDef>
-                        <!-- 技能等级：+1 -->
-                        <level>1</level>
-                        <!-- 技能经验：1000 -->
-                        <experience>1000</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 示例10：基因奖励 - 进化之路
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_HunterInstinct</defName>
+		<label>猎人本能</label>
+		<description>屠宰8次后获得烹饪技能提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Butcher（屠宰） -->
+				<counterType>Butcher</counterType>
+				<!-- 触发阈值：8次 -->
+				<maxCount>8</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 烹饪技能 -->
+						<skillDef>Cooking</skillDef>
+						<!-- 技能等级：+1 -->
+						<level>1</level>
+						<!-- 技能经验：1000 -->
+						<experience>1000</experience>
+					</li>
+				</skillRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例10：基因奖励 - 进化之路
         配置说明：
         - 计数类型：Research（研究）
         - 触发阈值：3项研究
@@ -888,37 +830,34 @@
         - 触发后行为：移除（一次性）
         - 奖励：FastLearner基因（如果存在）
     -->
-
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_EvolutionPath</defName>
-        <label>进化之路</label>
-        <description>完成3项研究后获得基因提升。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.4, 0.8, 0.6)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Research（研究） -->
-                <counterType>Research</counterType>
-                <!-- 触发阈值：3项研究 -->
-                <maxCount>3</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后移除当前健康状态 -->
-                <removeOnTrigger>true</removeOnTrigger>
-                <!-- 基因奖励列表 -->
-                <geneRewards>
-                    <li>
-                        <!-- 基因定义（需要Biotech DLC） -->
-                        <geneDef>Learning_Fast</geneDef>
-                    </li>
-                </geneRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-
-    <!-- 示例11：综合奖励 - 多重奖励
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_EvolutionPath</defName>
+		<label>进化之路</label>
+		<description>完成3项研究后获得基因提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.4, 0.8, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Research（研究） -->
+				<counterType>Research</counterType>
+				<!-- 触发阈值：3项研究 -->
+				<maxCount>3</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 基因奖励列表 -->
+				<geneRewards>
+					<li>
+						<!-- 基因定义（需要Biotech DLC） -->
+						<geneDef>Learning_Fast</geneDef>
+					</li>
+				</geneRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例11：综合奖励 - 多重奖励
         配置说明：
         - 计数类型：Build（建造）
         - 触发阈值：25次建造
@@ -926,65 +865,63 @@
         - 触发后行为：重置计数器（可重复触发）
         - 奖励：建造技能 +2级 + 2000经验 + QING_ConstructionFrenzyBuff健康状态
     -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_MasterBuilder</defName>
-        <label>建筑大师</label>
-        <description>建造25次后获得建造技能提升和建造狂热状态。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.7, 0.5, 0.9)</defaultLabelColor>
-        <isBad>false</isBad>
-        <comps>
-            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-                <!-- 计数类型：Build（建造） -->
-                <counterType>Build</counterType>
-                <!-- 触发阈值：25次 -->
-                <maxCount>25</maxCount>
-                <!-- 显示触发消息 -->
-                <showMessage>true</showMessage>
-                <!-- 触发后重置计数器，可重复触发 -->
-                <removeOnTrigger>false</removeOnTrigger>
-                <!-- 健康状态奖励列表 -->
-                <hediffRewards>
-                    <li>
-                        <!-- 奖励健康状态：QING_ConstructionFrenzyBuff -->
-                        <hediffDef>QING_ConstructionFrenzyBuff</hediffDef>
-                        <!-- 严重程度：1.0 -->
-                        <severity>1.0</severity>
-                        <!-- 持续时间：60000刻（约25游戏小时） -->
-                        <durationTicks>60000</durationTicks>
-                    </li>
-                </hediffRewards>
-                <!-- 技能奖励列表 -->
-                <skillRewards>
-                    <li>
-                        <!-- 建造技能 -->
-                        <skillDef>Construction</skillDef>
-                        <!-- 技能等级：+2 -->
-                        <level>2</level>
-                        <!-- 技能经验：2000 -->
-                        <experience>2000</experience>
-                    </li>
-                </skillRewards>
-            </li>
-        </comps>
-    </HediffDef>
-
-    <!-- 辅助健康状态：建造狂热增益 -->
-    <HediffDef ParentName="ImplantHediffBase">
-        <defName>QING_ConstructionFrenzyBuff</defName>
-        <label>建造狂热</label>
-        <description>建造狂热状态，大幅提升建造效率。</description>
-        <hediffClass>HediffWithComps</hediffClass>
-        <defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
-        <isBad>false</isBad>
-        <stages>
-            <li>
-                <statOffsets>
-                    <ConstructionSpeed>0.5</ConstructionSpeed>
-                    <WorkSpeedGlobal>0.2</WorkSpeedGlobal>
-                </statOffsets>
-            </li>
-        </stages>
-    </HediffDef>
-
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_MasterBuilder</defName>
+		<label>建筑大师</label>
+		<description>建造25次后获得建造技能提升和建造狂热状态。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.7, 0.5, 0.9)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<!-- 计数类型：Build（建造） -->
+				<counterType>Build</counterType>
+				<!-- 触发阈值：25次 -->
+				<maxCount>25</maxCount>
+				<!-- 显示触发消息 -->
+				<showMessage>true</showMessage>
+				<!-- 触发后重置计数器，可重复触发 -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 健康状态奖励列表 -->
+				<hediffRewards>
+					<li>
+						<!-- 奖励健康状态：QING_ConstructionFrenzyBuff -->
+						<hediffDef>QING_ConstructionFrenzyBuff</hediffDef>
+						<!-- 严重程度：1.0 -->
+						<severity>1.0</severity>
+						<!-- 持续时间：60000刻（约25游戏小时） -->
+						<durationTicks>60000</durationTicks>
+					</li>
+				</hediffRewards>
+				<!-- 技能奖励列表 -->
+				<skillRewards>
+					<li>
+						<!-- 建造技能 -->
+						<skillDef>Construction</skillDef>
+						<!-- 技能等级：+2 -->
+						<level>2</level>
+						<!-- 技能经验：2000 -->
+						<experience>2000</experience>
+					</li>
+				</skillRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 辅助健康状态：建造狂热增益 -->
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_ConstructionFrenzyBuff</defName>
+		<label>建造狂热</label>
+		<description>建造狂热状态，大幅提升建造效率。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<ConstructionSpeed>0.5</ConstructionSpeed>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

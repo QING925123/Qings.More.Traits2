@@ -1,21 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- 颜色标签体系：
+	<!-- 
+额外说明：无
 
-B:劣等#8B8989灰
-N:普通#FFFFFF白              
-R:稀有#1E90FF蓝
-SR:史诗#9B30FF紫
-SSR:传说#FFA500橙
-UR:异常#FF3030红   							
--->
-	<!-- 概率
-B:劣等commonality0.15
-N:普通commonality0.6                  
-R:稀有commonality0.2
-SR:史诗commonality0.1
-SSR:传说commonality0.03
-UR:异常commonality0.01  
+
 -->
 	<!-- ===== 普通特性 ===== -->
 	<TraitDef>
@@ -31,11 +19,9 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_WSBG</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_YRSY</defName>
 		<degreeDatas>
@@ -51,7 +37,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_HLSY</li>
 			<li>QING_YGT</li>
 			<li>QING_WSHD</li>
@@ -75,7 +60,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_YRSY</li>
 			<li>QING_YGT</li>
 			<li>QING_WSHD</li>
@@ -106,14 +90,12 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Crafting</li>
 			<!--制作-->
 			<li>ManualSkilled</li>
 			<!--专业-->
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_WSBG</defName>
 		<degreeDatas>
@@ -129,7 +111,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_BGYX</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -160,7 +141,6 @@ UR:异常commonality0.01
 			<li>ManualDumb</li>
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_CWNG</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -183,7 +163,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_LT</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -192,7 +171,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（弄臣）</label>
@@ -211,7 +189,6 @@ UR:异常commonality0.01
            
             </statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Social>2</Social>
 				</skillGains>
 			</li>
@@ -232,7 +209,6 @@ UR:异常commonality0.01
 			<!--社交-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DGTJF_JS</li>
 			<li>QING_DGTJF_QS</li>
 			<li>QING_DGTJF_JY</li>
@@ -245,7 +221,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Medicine</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（军医）</label>
@@ -263,7 +238,6 @@ UR:异常commonality0.01
 					<!--治疗速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Medicine>2</Medicine>
 				</skillGains>
 			</li>
@@ -286,7 +260,6 @@ UR:异常commonality0.01
 			<!--照料-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DGTJF_JS</li>
 			<li>QING_DGTJF_QS</li>
 			<li>QING_DGTJF_NM</li>
@@ -300,7 +273,6 @@ UR:异常commonality0.01
 			<li>Shooting</li>
 			<li>Melee</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（骑士）</label>
@@ -316,7 +288,6 @@ UR:异常commonality0.01
 					<!--远程冷却系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Shooting>1</Shooting>
 					<Melee>1</Melee>
 				</skillGains>
@@ -338,7 +309,6 @@ UR:异常commonality0.01
 			<!--暴力-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DGTJF_JS</li>
 			<li>QING_DGTJF_NM</li>
 			<li>QING_DGTJF_JY</li>
@@ -351,7 +321,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Crafting</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<disabledWorkTags>
 			<!--禁用工作类型-->
 			<li>Violent</li>
@@ -370,7 +339,6 @@ UR:异常commonality0.01
 					<!--普通工作速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Crafting>2</Crafting>
 				</skillGains>
 			</li>
@@ -393,7 +361,6 @@ UR:异常commonality0.01
 			<!--专业-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DGTJF_NM</li>
 			<li>QING_DGTJF_QS</li>
 			<li>QING_DGTJF_JY</li>
@@ -406,7 +373,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Plants</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（农民）</label>
@@ -422,7 +388,6 @@ UR:异常commonality0.01
 					<!--种植速度系数-->
 				</statFactors>
 				<skillGains>
-					<!--技能熟练度-->
 					<Plants>1</Plants>
 					<Animals>-1</Animals>
 				</skillGains>
@@ -444,7 +409,6 @@ UR:异常commonality0.01
 			<!--种植-->
 		</requiredWorkTags>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_DGTJF_JS</li>
 			<li>QING_DGTJF_QS</li>
 			<li>QING_DGTJF_JY</li>
@@ -465,7 +429,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_SCBQ</li>
 			<li>QING_RL</li>
 		</conflictingTraits>
@@ -479,7 +442,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_WQ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -522,7 +484,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QX</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -606,14 +567,12 @@ UR:异常commonality0.01
 				<label>音乐共鸣</label>
 				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt;听音乐会时获得高额心情加成&lt;/color&gt;</description>
 				<skillGains>
-					<!--技能熟练度-->
 					<Artistic>1</Artistic>
 					<Social>1</Social>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Artistic</li>
 			<li>Social</li>
 			<!--艺术-->
@@ -672,7 +631,6 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>ManualDumb</li>
 			<!--简易-->
 			<li>Hauling</li>
@@ -689,7 +647,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_XP</li>
 			<li>QING_XXKS</li>
 		</conflictingTraits>
@@ -733,7 +690,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_QTYS</li>
 			<li>QING_QJBN</li>
 		</conflictingTraits>
@@ -754,7 +710,6 @@ UR:异常commonality0.01
 		<forcedPassions>
 			<li>Intellectual</li>
 		</forcedPassions>
-		<!--热情;b ;/b-->
 		<degreeDatas>
 			<li>
 				<label>专注思维</label>
@@ -766,17 +721,14 @@ UR:异常commonality0.01
 					<!--研究速度系数-->
 				</statOffsets>
 				<skillGains>
-					<!--技能熟练度-->
 					<Intellectual>1</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			<!--需求技能b ;/b-->
 			<li>Intellectual</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_JZDM</defName>
 		<requiredWorkTags>
@@ -794,7 +746,6 @@ UR:异常commonality0.01
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<!--冲突-->
 			<li>QING_WWYS</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -831,7 +782,6 @@ UR:异常commonality0.01
 				<statFactors>
 					<BedHungerRateFactor>0.15</BedHungerRateFactor>
 					<!--床上饥饿倍率-->
-				
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -920,10 +870,8 @@ UR:异常commonality0.01
 				<statOffsets>
 					<QING_WeaponRangeFactor>0.15</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
-					
 				</statOffsets>
 				<skillGains>
-					<!--技能熟练度-->
 					<Shooting>1</Shooting>
 				</skillGains>
 			</li>
@@ -939,9 +887,7 @@ UR:异常commonality0.01
 				<label>无赖</label>
 				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt;攻击时扬尘&lt;/color&gt;</description>
 				<skillGains>
-					<!--技能熟练度-->
 					<Melee>1</Melee>
-					
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -960,7 +906,7 @@ UR:异常commonality0.01
 			</li>
 		</modExtensions>
 	</TraitDef>
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_LBSW</defName>
 		<degreeDatas>
 			<li>
@@ -969,12 +915,11 @@ UR:异常commonality0.01
 				<statOffsets>
 					<GlobalLearningFactor>0.5</GlobalLearningFactor>
 					<!--全局学习系数-->
-					<QING_SkillForgetRateFactor>0.4</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
-					
+					<QING_SkillForgetRateFactor>0.4</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
 				</statOffsets>
 			</li>
-			
 		</degreeDatas>
 	</TraitDef>
-	
+
 </Defs>

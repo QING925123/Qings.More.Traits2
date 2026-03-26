@@ -85,7 +85,7 @@
 		<label>异常</label>
 		<description>异常特性，极为罕见，拥有超凡或特殊的能力。</description>
 		<colorHex>#FF3030</colorHex>
-		<commonality>0.005</commonality>
+		<commonality>0.001</commonality>
 		<marketValueFactorOffset>1.5</marketValueFactorOffset>
 	</QING_Traits.TraitRaritySystem.TraitRarityDef>
 

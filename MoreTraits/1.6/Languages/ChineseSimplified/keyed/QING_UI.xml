@@ -5,6 +5,7 @@
 	<QING_Trait_DisabledWorkTags>禁用工作</QING_Trait_DisabledWorkTags>
 	<QING_Trait_DisabledNeeds>禁用需求</QING_Trait_DisabledNeeds>
 	<QING_Trait_ImmuneHediffs>免疫</QING_Trait_ImmuneHediffs>
+	<QING_Trait_ConflictingTraits>互斥特性</QING_Trait_ConflictingTraits>
 
 	<!-- WorkTags 翻译 -->
 	<WorkTag_Commoner>常见工作</WorkTag_Commoner>

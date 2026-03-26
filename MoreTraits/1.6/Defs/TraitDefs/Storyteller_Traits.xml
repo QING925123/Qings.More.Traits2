@@ -11,9 +11,7 @@
 		<degreeDatas>
 			<li>
 				<label>无眠之契</label>
-				<description>
-				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
-				“黑夜是你的。白天的你，是谁的？”\n\n&lt;color=#00FF00&gt;黑夜中无消耗&lt;/color&gt;
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“黑夜是你的。白天的你，是谁的？”\n\n&lt;color=#00FF00&gt;黑夜中无消耗&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -41,9 +39,7 @@
 		<degreeDatas>
 			<li>
 				<label>缄默之口</label>
-				<description>
-				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
-				“这里有声音...那里也有...嗯，嗯？！”\n\n&lt;color=#00FF00&gt;【健康状态】每天+20苦难点&lt;/color&gt;
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“这里有声音...那里也有...嗯，嗯？！”\n\n&lt;color=#00FF00&gt;【健康状态】每天+20苦难点&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -70,9 +66,7 @@
 		<degreeDatas>
 			<li>
 				<label>流血之心</label>
-				<description>
-				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
-				“他的心跳声里，有伤口的回音。”\n\n&lt;color=#00FF00&gt;【健康状态】不可抑制的流血伤口&lt;/color&gt;
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“他的心跳声里，有伤口的回音。”\n\n&lt;color=#00FF00&gt;【健康状态】不可抑制的流血伤口&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<QING_BodyPartMaxHealthFactor>0.5</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
@@ -105,9 +99,7 @@
 		<degreeDatas>
 			<li>
 				<label>湿苔之肺</label>
-				<description>
-				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
-				“雾中的根须，弥漫中深植。”\n\n&lt;color=#00FF00&gt;【健康状态】在雨雪季快速恢复伤口&lt;/color&gt;
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“雾中的根须，弥漫中深植。”\n\n&lt;color=#00FF00&gt;【健康状态】在雨雪季快速恢复伤口&lt;/color&gt;
 				</description>
 
 			</li>
@@ -148,9 +140,7 @@
 		<degreeDatas>
 			<li>
 				<label>无泪之眼</label>
-				<description>
-				&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;
-				“他看见了所有人的痛苦。包括自己的。”\n\n&lt;color=#00FF00&gt;所有心情效果减半&lt;/color&gt;
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“他看见了所有人的痛苦。包括自己的。”\n\n&lt;color=#00FF00&gt;所有心情效果减半&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
