@@ -1394,7 +1394,7 @@
 		<degreeDatas>
 			<li>
 				<label>刃舞</label>
-				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【健康状态】每二十五次受到伤害，提供一次短时间的伤害规避能力&lt;/color&gt;</description>
+				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【健康状态】每十五次受到伤害，提供一次伤害规避能力&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_RangeDodgeChance>0.9</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->

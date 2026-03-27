@@ -1209,29 +1209,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<HediffDef>
-		<defName>Hediff_Electronic_FatalAvoidance</defName>
-		<label>致命规避</label>
-		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>true</isBad>
-		<tendable>false</tendable>
-		<defaultLabelColor>(0.18, 0.11, 0.24)</defaultLabelColor>
-		<!-- 暗夜紫 -->
-		<comps>
-			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>400</disappearsAfterTicks>
-				<showRemainingTime>true</showRemainingTime>
-			</li>
-		</comps>
-		<stages>
-			<li>
-				<statFactors>
-					<IncomingDamageFactor>0</IncomingDamageFactor>
-				</statFactors>
-			</li>
-		</stages>
-	</HediffDef>
+	
 	<HediffDef>
 		<defName>QING_Hediff_ShadowNight</defName>
 		<label>黑夜之影</label>
@@ -1249,6 +1227,143 @@
 				</disablesNeeds>
 			</li>
 		</stages>
+	</HediffDef>
+
+	<!-- 资源恢复系统示例 -->
+	<HediffDef>
+		<defName>QING_ResourceRegen_Food</defName>
+		<label>营养光环</label>
+		<description>持续恢复饥饿度，仿佛沐浴在营养光线中。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.3, 0.8, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>food</resourceType>
+				<regenPerSecond>0.003</regenPerSecond>
+				<checkInterval>120</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Rest</defName>
+		<label>宁静光环</label>
+		<description>周围环境充满宁静能量，让人感到放松，恢复休息需求。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.3, 0.6, 0.8)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>rest</resourceType>
+				<regenPerSecond>0.004</regenPerSecond>
+				<checkInterval>180</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Comfort</defName>
+		<label>舒适光环</label>
+		<description>周围环境充满舒适能量，让人感到放松和满足。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.6, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>comfort</resourceType>
+				<regenPerSecond>0.005</regenPerSecond>
+				<checkInterval>120</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Outdoors</defName>
+		<label>自然亲和</label>
+		<description>与自然环境的连接增强，减少对户外的需求。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.7, 0.4)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>outdoors</resourceType>
+				<regenPerSecond>0.006</regenPerSecond>
+				<checkInterval>180</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Indoors</defName>
+		<label>室内舒适</label>
+		<description>在室内环境中感到特别舒适，减少对室内的需求。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.5, 0.7)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>indoors</resourceType>
+				<regenPerSecond>0.005</regenPerSecond>
+				<checkInterval>120</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Joy</defName>
+		<label>欢乐光环</label>
+		<description>周围充满欢乐的氛围，让人感到愉悦和满足。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.9, 0.7, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>joy</resourceType>
+				<regenPerSecond>0.004</regenPerSecond>
+				<checkInterval>150</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_Beauty</defName>
+		<label>美感光环</label>
+		<description>周围环境充满美感，让人感到赏心悦目。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.7, 0.4, 0.8)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>beauty</resourceType>
+				<regenPerSecond>0.003</regenPerSecond>
+				<checkInterval>180</checkInterval>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_ResourceRegen_MechEnergy</defName>
+		<label>能量共鸣</label>
+		<description>机械体的能量核心与环境产生共鸣，持续恢复能量。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ResourceRegen">
+				<resourceType>mechenergy</resourceType>
+				<regenPerSecond>0.008</regenPerSecond>
+				<checkInterval>60</checkInterval>
+			</li>
+		</comps>
 	</HediffDef>
 </Defs>
 

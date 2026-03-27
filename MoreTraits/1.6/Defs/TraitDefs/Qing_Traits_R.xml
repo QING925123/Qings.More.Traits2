@@ -170,6 +170,7 @@
 			<li>QING_GYYJ</li>
 		</conflictingTraits>
 	</TraitDef>
+		
 	<TraitDef>
 		<defName>QING_QX</defName>
 		<degreeDatas>
@@ -1260,8 +1261,7 @@
 		<degreeDatas>
 			<li>
 				<label>镀金血脉</label>
-				<description>
-                {PAWN_nameDef}的每滴血液都闪烁着黄金般的光泽，{PAWN_possessive}存在本身就是件奢侈品。奴隶商人愿意为{PAWN_pronoun}支付惊人高价——尽管他们都说不出这具身体到底有什么特殊之处。\n\n&lt;color=#00FF00&gt;基础价值+200%&lt;/color&gt;
+				<description>{PAWN_nameDef}的每滴血液都闪烁着黄金般的光泽，{PAWN_possessive}存在本身就是件奢侈品。奴隶商人愿意为{PAWN_pronoun}支付惊人高价——尽管他们都说不出这具身体到底有什么特殊之处。\n\n&lt;color=#00FF00&gt;基础价值+200%&lt;/color&gt;
             </description>
 				<marketValueFactorOffset>2</marketValueFactorOffset>
 			</li>
@@ -1512,4 +1512,35 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_ZRZY</defName>
+		<degreeDatas>
+			<li>
+				<label>自然之友</label>
+				<description>[PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n&lt;color=#00FF00&gt;【健康状态】采收植物快速增长经验&lt;/color&gt;</description>
+				<statFactors>
+					<PlantWorkSpeed>1.1</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">1.25</PruningSpeed>
+					<!--修剪速度-->
+				</statFactors>
+				<skillGains>
+					<Plants>2</Plants>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FriendsNature</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	
 </Defs>

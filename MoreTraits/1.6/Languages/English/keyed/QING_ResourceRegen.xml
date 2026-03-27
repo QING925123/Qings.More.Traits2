@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+    <!-- Resource Regeneration System Translations -->
+    <QING_ResourceRegen_Tip>Regenerating: {0} {1}%/sec (check every {2} ticks)</QING_ResourceRegen_Tip>
+    
+    <!-- Resource Type Names -->
+    <QING_ResourceType_Food>Food</QING_ResourceType_Food>
+    <QING_ResourceType_Rest>Rest</QING_ResourceType_Rest>
+    <QING_ResourceType_Joy>Joy</QING_ResourceType_Joy>
+    <QING_ResourceType_Comfort>Comfort</QING_ResourceType_Comfort>
+    <QING_ResourceType_Outdoors>Outdoors</QING_ResourceType_Outdoors>
+    <QING_ResourceType_Indoors>Indoors</QING_ResourceType_Indoors>
+    <QING_ResourceType_Beauty>Beauty</QING_ResourceType_Beauty>
+    <QING_ResourceType_MechEnergy>Mech Energy</QING_ResourceType_MechEnergy>
+</LanguageData>

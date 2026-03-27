@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 伤害触发器组件翻译 -->
+  <QING_DamageTrigger_Title>伤害触发器:</QING_DamageTrigger_Title>
+  <QING_DamageTrigger_Title.english>Damage Trigger:</QING_DamageTrigger_Title.english>
+  
+  <QING_DamageTrigger_Threshold>  伤害阈值: {0}{1}</QING_DamageTrigger_Threshold>
+  <QING_DamageTrigger_Threshold.english>  Damage Threshold: {0}{1}</QING_DamageTrigger_Threshold.english>
+  
+  <QING_DamageTrigger_HediffsToAdd>  获得状态 ({0}):</QING_DamageTrigger_HediffsToAdd>
+  <QING_DamageTrigger_HediffsToAdd.english>  Hediffs to gain ({0}):</QING_DamageTrigger_HediffsToAdd.english>
+  
+  <QING_DamageTrigger_HediffItem>    - {0}</QING_DamageTrigger_HediffItem>
+  <QING_DamageTrigger_HediffItem.english>    - {0}</QING_DamageTrigger_HediffItem.english>
+  
+  <QING_Unknown>未知</QING_Unknown>
+  <QING_Unknown.english>Unknown</QING_Unknown.english>
+</LanguageData>

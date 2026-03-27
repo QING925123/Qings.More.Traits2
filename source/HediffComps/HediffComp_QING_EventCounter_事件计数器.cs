@@ -322,6 +322,12 @@ namespace QING_Traits
                     AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Dialog_Trade_Close_Postfix))
                 );
+                
+                // 采矿完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver_AttackStatic), "MakeNewToils"),
+                    postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_AttackStatic_MakeNewToils_Postfix))
+                );
             }
             catch (Exception ex)
             {
@@ -659,6 +665,61 @@ namespace QING_Traits
                     counterComp.OnEventTriggered(1);
                 }
             }
+        }
+
+        /// <summary>
+        /// JobDriver_AttackStatic.MakeNewToils方法的后缀补丁
+        /// 在采矿完成时递增采矿计数器
+        /// </summary>
+        private static void JobDriver_AttackStatic_MakeNewToils_Postfix(JobDriver_AttackStatic __instance, ref IEnumerable<Toil> __result)
+        {
+            if (__instance == null || __result == null)
+                return;
+
+            // 获取工作Pawn
+            Pawn worker = __instance.pawn;
+            if (worker == null || worker.health?.hediffSet == null)
+                return;
+
+            // 获取目标物体
+            var target = __instance.job.GetTarget(TargetIndex.A).Thing;
+            if (target == null)
+                return;
+
+            // 检查目标是否为可采矿物体
+            if (!target.def.mineable)
+                return;
+
+            // 获取Toil列表
+            var toils = __result.ToList();
+            if (toils.Count == 0)
+                return;
+
+            // 找到第一个Toil（通常是init toil）
+            var firstToil = toils[0];
+            
+            // 保存当前的Pawn和目标引用
+            var currentWorker = worker;
+            
+            // 添加完成回调（使用无参数的Action签名）
+            firstToil.AddFinishAction(() =>
+            {
+                // 检查Pawn是否还有采矿计数器
+                if (currentWorker == null || currentWorker.health?.hediffSet == null)
+                    return;
+
+                var hediffs = currentWorker.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Mine)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            });
+
+            __result = toils;
         }
 
         /// <summary>

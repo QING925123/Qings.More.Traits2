@@ -175,6 +175,8 @@ UR:异常#FF3030红
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
 			<li>QING_WYSZ</li>
 			<li>QING_CCS</li>
+			<li>QING_ZRZY</li>
+		
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 普通特性 ==============================================================-->

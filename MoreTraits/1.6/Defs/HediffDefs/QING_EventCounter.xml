@@ -203,7 +203,7 @@
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
 				<counterType>Damage</counterType>
-				<maxCount>25</maxCount>
+				<maxCount>15</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
 				<hediffRewards>
@@ -215,9 +215,36 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	<HediffDef>
+		<defName>Hediff_Electronic_FatalAvoidance</defName>
+		<label>致命规避</label>
+		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。（实际为免疫一次伤害）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
+		<!-- 暗夜紫 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Damage</counterType>
+				<maxCount>2</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>true</removeOnTrigger>
+			</li>
+		</comps>
+				
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
 
 	<HediffDef ParentName="ImplantHediffBase">
-		<defName>QING_MinerSoul</defName>
+		<defName>QING_Hediff_MinerSoul</defName>
 		<label>淘金热</label>
 		<description>采集矿物时会着重收集黄金</description>
 		<hediffClass>HediffWithComps</hediffClass>
@@ -228,7 +255,7 @@
 				<counterType>Mine</counterType>
 				<maxCount>1</maxCount>
 				<showMessage>false</showMessage>
-				<removeOnTrigger>true</removeOnTrigger>
+				<removeOnTrigger>false</removeOnTrigger>
 				<itemRewards>
 					<li>
 						<itemDef>Gold</itemDef>
@@ -238,6 +265,33 @@
 			</li>
 		</comps>
 	</HediffDef>
+
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>QING_Hediff_FriendsNature</defName>
+		<label>自然之友</label>
+		<description>采集35个植物后，获得额外的技能经验。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 1.0, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Harvest</counterType>
+				<maxCount>35</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<skillRewards>
+					<li>
+						<skillDef>Plants</skillDef>
+						<level>0</level>
+						<experience>800</experience>
+					</li>
+				</skillRewards>
+	
+			</li>
+		</comps>
+	</HediffDef>
+	
+	
 	<!-- 示例6：循环计数器 - 无限战斗
         配置说明：
         - 计数类型：Kill（击杀）
@@ -391,54 +445,7 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例10：采集计数器 - 丰收祝福
-        配置说明：
-        - 计数类型：Harvest（采集）
-        - 触发阈值：25次采集
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：QING_GreenThumb健康状态（持续150000刻）+ 50个生土豆
-    -->
-	<HediffDef ParentName="ImplantHediffBase">
-		<defName>QING_HarvestBlessing</defName>
-		<label>丰收祝福</label>
-		<description>采集25个植物后，获得农业专精和额外食物。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.5, 1.0, 0.3)</defaultLabelColor>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Harvest（采集） -->
-				<counterType>Harvest</counterType>
-				<!-- 触发阈值：25次采集 -->
-				<maxCount>25</maxCount>
-				<!-- 显示触发消息 -->
-				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
-				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 健康状态奖励列表 -->
-				<hediffRewards>
-					<li>
-						<!-- 奖励健康状态：QING_GreenThumb -->
-						<hediffDef>QING_GreenThumb</hediffDef>
-						<!-- 严重程度：1.0 -->
-						<severity>1.0</severity>
-						<!-- 持续时间：150000刻（约62.5游戏小时） -->
-						<durationTicks>150000</durationTicks>
-					</li>
-				</hediffRewards>
-				<!-- 物品奖励列表 -->
-				<itemRewards>
-					<li>
-						<!-- 奖励物品：生土豆 -->
-						<itemDef>RawPotatoes</itemDef>
-						<!-- 数量：50个 -->
-						<count>50</count>
-					</li>
-				</itemRewards>
-			</li>
-		</comps>
-	</HediffDef>
+
 	<!-- 示例11：研究计数器 - 学者智慧
         配置说明：
         - 计数类型：Research（研究）

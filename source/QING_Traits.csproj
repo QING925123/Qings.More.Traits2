@@ -175,6 +175,8 @@
     <Compile Include="HediffComps\HediffComp_QING_EventCounter_事件计数器.cs" />
     <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
     <Compile Include="HediffComps\HediffComp_QING_TraitBond.cs" />
+    <Compile Include="HediffComps\HediffComp_伤害触发器.cs" />
+    <Compile Include="HediffComps\HediffComp_QING_ResourceRegen.cs" />
     
     <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
@@ -203,7 +205,8 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveHediff_赋予健康状态.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveSufferingPoints_获取苦难点.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_QING_EventCounter_事件计数器.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_QING_TraitBond.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_羁绊.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
