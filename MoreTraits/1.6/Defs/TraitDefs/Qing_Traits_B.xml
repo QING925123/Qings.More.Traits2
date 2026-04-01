@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-<!-- 
+	<!-- 
 额外说明：无
 
 
@@ -45,7 +45,6 @@
 					
 				</statFactors>
 				<skillGains>
-					
 					<Shooting>2</Shooting>
 					<Melee>2</Melee>
 					<Construction>2</Construction>
@@ -226,7 +225,6 @@
 					<!--烹饪速度系数-->
 				</statFactors>
 				<skillGains>
-					
 					<Cooking>1</Cooking>
 				</skillGains>
 			</li>
@@ -257,11 +255,9 @@
 				<statFactors>
 					<!--乘数因子-->
 				</statFactors>
-				
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			
 			<li>QING_JP</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -346,7 +342,6 @@
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			
 			<li>QING_YRSY</li>
 			<li>QING_YGT</li>
 			<li>QING_HLSY</li>
@@ -405,7 +400,6 @@
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
-		
 		<degreeDatas>
 			<li>
 				<label>奇谈怪论</label>
@@ -429,14 +423,12 @@
             
             </statFactors>
 				<skillGains>
-					
 					<Social>3</Social>
 					<Intellectual>-2</Intellectual>
 				</skillGains>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
-			
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
@@ -454,7 +446,6 @@
 					<!-- 射程倍率 -->
 				</statOffsets>
 				<skillGains>
-					
 					<Shooting>1</Shooting>
 				</skillGains>
 			</li>
@@ -476,31 +467,17 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_BZ</defName>
 		<degreeDatas>
 			<li>
 				<label>笨拙</label>
 				<description>[PAWN_nameDef]学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。不是不努力，是脑子记不住——信息进去就像进了漏水的桶，存不下多少。</description>
 				<statOffsets>
-					
-					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor><!-- 技能遗忘速率 -->
-					
+					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
 				</statOffsets>
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 </Defs>

@@ -17,6 +17,11 @@ namespace QING_Traits
         public float regenRate = 0.01f;
 
         /// <summary>
+        /// 检查间隔（帧数）
+        /// </summary>
+        public int checkInterval = 100;
+
+        /// <summary>
         /// 恢复值配置列表
         /// </summary>
         public List<RegenValueConfig> regenValues = new List<RegenValueConfig>();
@@ -74,11 +79,9 @@ namespace QING_Traits
         {
             base.CompPostTick(ref severityAdjustment);
 
-            // 恢复计时器
-            _regenTimer++;
-            if (_regenTimer >= 100) // 每100帧执行一次
+            // 使用IsHashIntervalTick进行间隔检查，性能更优
+            if (Pawn.IsHashIntervalTick(Props.checkInterval))
             {
-                _regenTimer = 0;
                 PerformRegen();
             }
         }
@@ -122,6 +125,15 @@ namespace QING_Traits
                     case "Beauty":
                         RegenBeauty(config.regenAmount);
                         break;
+                    case "Outdoors":
+                        RegenOutdoors(config.regenAmount);
+                        break;
+                    case "Indoors":
+                        RegenIndoors(config.regenAmount);
+                        break;
+                    case "MechEnergy":
+                        RegenMechEnergy(config.regenAmount);
+                        break;
                 }
             }
         }
@@ -133,8 +145,11 @@ namespace QING_Traits
         {
             if (Pawn.needs != null && Pawn.needs.food != null)
             {
-                float regenAmount = amount * Props.regenRate;
-                Pawn.needs.food.CurLevel += regenAmount;
+                // 计算实际恢复量：regenAmount × regenRate × checkInterval / 60
+                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                float newLevel = Pawn.needs.food.CurLevel + regenAmount;
+                // 上限检查，不会超过需求的最大值
+                Pawn.needs.food.CurLevel = Mathf.Min(newLevel, Pawn.needs.food.MaxLevel);
             }
         }
 
@@ -145,8 +160,11 @@ namespace QING_Traits
         {
             if (Pawn.needs != null && Pawn.needs.rest != null)
             {
-                float regenAmount = amount * Props.regenRate;
-                Pawn.needs.rest.CurLevel += regenAmount;
+                // 计算实际恢复量
+                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                float newLevel = Pawn.needs.rest.CurLevel + regenAmount;
+                // 上限检查
+                Pawn.needs.rest.CurLevel = Mathf.Min(newLevel, Pawn.needs.rest.MaxLevel);
             }
         }
 
@@ -157,8 +175,12 @@ namespace QING_Traits
         {
             if (Pawn.needs != null && Pawn.needs.TryGetNeed<Need_Comfort>() != null)
             {
-                float regenAmount = amount * Props.regenRate;
-                Pawn.needs.TryGetNeed<Need_Comfort>().CurLevel += regenAmount;
+                // 计算实际恢复量
+                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                var comfortNeed = Pawn.needs.TryGetNeed<Need_Comfort>();
+                float newLevel = comfortNeed.CurLevel + regenAmount;
+                // 上限检查
+                comfortNeed.CurLevel = Mathf.Min(newLevel, comfortNeed.MaxLevel);
             }
         }
 
@@ -169,8 +191,11 @@ namespace QING_Traits
         {
             if (Pawn.needs != null && Pawn.needs.mood != null)
             {
-                float regenAmount = amount * Props.regenRate * 100f; // 心情值范围是0-100
-                Pawn.needs.mood.CurLevel += regenAmount;
+                // 计算实际恢复量，心情值范围是0-100
+                float regenAmount = amount * Props.regenRate * 100f * Props.checkInterval / 60f;
+                float newLevel = Pawn.needs.mood.CurLevel + regenAmount;
+                // 上限检查
+                Pawn.needs.mood.CurLevel = Mathf.Min(newLevel, Pawn.needs.mood.MaxLevel);
             }
         }
 
@@ -181,8 +206,12 @@ namespace QING_Traits
         {
             if (Pawn.needs != null && Pawn.needs.TryGetNeed<Need_Joy>() != null)
             {
-                float regenAmount = amount * Props.regenRate;
-                Pawn.needs.TryGetNeed<Need_Joy>().CurLevel += regenAmount;
+                // 计算实际恢复量
+                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                var joyNeed = Pawn.needs.TryGetNeed<Need_Joy>();
+                float newLevel = joyNeed.CurLevel + regenAmount;
+                // 上限检查
+                joyNeed.CurLevel = Mathf.Min(newLevel, joyNeed.MaxLevel);
             }
         }
 
@@ -191,8 +220,49 @@ namespace QING_Traits
         /// </summary>
         private void RegenBeauty(float amount)
         {
-            // 美感是环境属性，不是角色需求，这里可以添加环境美感相关的逻辑
-            // 例如，角色周围的环境美感提升
+            // 美感是环境属性，不是角色需求
+            // 这里可以添加环境美感相关的逻辑，例如角色周围的环境美感提升
+            // 暂时留空，可根据需要扩展
+        }
+
+        /// <summary>
+        /// 恢复户外需求
+        /// </summary>
+        private void RegenOutdoors(float amount)
+        {
+            // 户外是特殊需求，需要角色有对应需求才有效
+            // 暂时留空，可根据需要扩展
+        }
+
+        /// <summary>
+        /// 恢复室内需求
+        /// </summary>
+        private void RegenIndoors(float amount)
+        {
+            // 室内是特殊需求，需要角色有对应需求才有效
+            // 暂时留空，可根据需要扩展
+        }
+
+        /// <summary>
+        /// 恢复机械能量
+        /// </summary>
+        private void RegenMechEnergy(float amount)
+        {
+            // 机械能量仅对机械族群有效
+            if (Pawn.RaceProps.IsMechanoid && Pawn.needs != null)
+            {
+                // 计算实际恢复量
+                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                
+                // 尝试获取能量需求（使用通用方法避免类型引用问题）
+                var energyNeed = Pawn.needs.AllNeeds.Find(n => n.GetType().Name == "Need_Energy");
+                if (energyNeed != null)
+                {
+                    float newLevel = energyNeed.CurLevel + regenAmount;
+                    // 上限检查
+                    energyNeed.CurLevel = Mathf.Min(newLevel, energyNeed.MaxLevel);
+                }
+            }
         }
 
         /// <summary>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 骨头钥匙 - 苦难叙事者道具 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_BoneKey</defName>
+    <label>骨头钥匙</label>
+    <description>一把由神秘骨头制成的钥匙，散发着黑暗的气息。使用后将随机触发一个苦难事件，并获得300苦难点。只有勇敢或愚蠢的人才会使用它。</description>
+    <graphicData>
+      <texPath>Things/BoneKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>5000</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>QING_SufferingStorytellerItems</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>QING_UseBoneKey</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <compClass>QING_Storytellers.CompBoneKey</compClass>
+      </li>
+      <li Class="QING_Storytellers.CompProperties_TargetEffect_BoneKey"/>
+    </comps>
+  </ThingDef>
+
+  <!-- 染血鸦羽 - 苦难叙事者毛料 -->
+  <ThingDef ParentName="LeatherBase">
+    <defName>QING_BloodyRavenFeather</defName>
+    <label>染血鸦羽</label>
+    <description>从鸦群身上采集的羽毛，染着不祥的血色。这种材料比敲击兽皮革更加坚韧，散发着神秘的黑暗气息。用于制作最高品质的装备。</description>
+    <graphicData>
+      <texPath>Things/BloodstainedRavenFeathers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(64,10,20)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <StuffPower_Armor_Sharp>2.4</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.25</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.0</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>20</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>15</StuffPower_Insulation_Heat>
+    </statBases>
+    <!-- 移除默认分类，避免在皮革分类中重复显示 -->
+    <thingCategories>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <stuffProps>
+      <categories>
+        <li>Leathery</li>
+      </categories>
+      <commonality>0.001</commonality>
+      <statFactors>
+        <MaxHitPoints>2.2</MaxHitPoints>
+        <Beauty>9</Beauty>
+      </statFactors>
+      <color>(64,10,20)</color>
+    </stuffProps>
+  </ThingDef>
+
+   <!-- 忘川茗 - 苦难叙事者道具 -->
+    <ThingDef ParentName="MechSerumBase">
+        <defName>QING_WangchuanTea</defName>
+        <label>忘川茗</label>
+        <description>一杯散发着淡淡清香的神秘茗茶。饮用后会让人忘却部分记忆，同时激发对某个领域的热情。</description>
+        <graphicData>
+            <texPath>Things/ForgetTea</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <stackLimit>1</stackLimit>
+        <statBases>
+            <MarketValue>800</MarketValue>
+        </statBases>
+        <thingCategories>
+            <li>Drugs</li>
+        </thingCategories>
+        <tradeability>None</tradeability>
+        <comps>
+            <li Class="CompProperties_Usable">
+                <useJob>UseItem</useJob>
+                <useLabel>使用 {0_label}</useLabel>
+                <useDuration>0</useDuration>
+                <warmupMote>Mote_ResurrectAbility</warmupMote>
+                <showUseGizmo>true</showUseGizmo>
+                <compClass>QING_Storytellers.CompWangchuanTea</compClass>
+            </li>
+            <li Class="CompProperties_Targetable">
+                <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+            </li>
+            <li Class="QING_Storytellers.CompProperties_TargetEffectWangchuanTea">
+                <moteDef>Mote_ResurrectFlash</moteDef>
+            </li>
+        </comps>
+    </ThingDef>
+
+     <!-- 回声瓶 - 苦难叙事者道具 -->
+    <ThingDef ParentName="MechSerumBase">
+        <defName>QING_EchoVial</defName>
+        <label>回声瓶</label>
+        <description>一个散发着神秘光芒的玻璃瓶，瓶中装有流动的琥珀和墨绿色的双色液体。使用后可以复制自身，但复制体没有能力且1天后会消失。</description>
+        <graphicData>
+            <texPath>Things/EchoBottle</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <stackLimit>1</stackLimit>
+        <statBases>
+            <MarketValue>2000</MarketValue>
+        </statBases>
+        <thingCategories>
+            <li>Drugs</li>
+        </thingCategories>
+        <tradeability>None</tradeability>
+        <comps>
+            <li Class="CompProperties_Usable">
+                <useJob>UseItem</useJob>
+                <useLabel>使用 {0_label}</useLabel>
+                <useDuration>0</useDuration>
+                <warmupMote>Mote_ResurrectAbility</warmupMote>
+                <showUseGizmo>true</showUseGizmo>
+                <compClass>QING_Storytellers.CompEchoVial</compClass>
+            </li>
+            <li Class="CompProperties_Targetable">
+                <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+            </li>
+            <li Class="QING_Storytellers.CompProperties_TargetEffectEchoVial">
+                <moteDef>Mote_ResurrectFlash</moteDef>
+            </li>
+        </comps>
+    </ThingDef>
+
+
+</Defs>

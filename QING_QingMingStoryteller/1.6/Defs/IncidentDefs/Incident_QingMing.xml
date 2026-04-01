@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 鸦语引路人-青茗 奖励事件 -->
+  <IncidentDef>
+    <defName>QING_Incident_QingMingReward</defName>
+    <label>鸦语引路人的赏赐</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QingMingReward</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+  </IncidentDef>
+
+  <!-- 鸦语引路人-青茗 难度升级袭击事件 -->
+  <IncidentDef>
+    <defName>QING_Incident_QingMingDifficultyRaid</defName>
+    <label>鸦语引路人的试炼</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QingMingDifficultyRaid</workerClass>
+    <category>ThreatBig</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+  </IncidentDef>
+
+  <!-- 鸦语引路人-青茗 特殊商队事件 -->
+  <IncidentDef>
+    <defName>QING_Incident_SpecialCaravan</defName>
+    <label>鸦语引路人的特殊商队</label>
+    <workerClass>QING_Storytellers.IncidentWorker_SpecialCaravan</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+  </IncidentDef>
+
+  <!-- 惩罚事件：鸦群的注视 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_CrowGaze</defName>
+    <label>鸦群的注视</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_CrowGaze</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 惩罚事件：收成的背叛 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_HarvestBetrayal</defName>
+    <label>收成的背叛</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_HarvestBetrayal</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 惩罚事件：动物的疯狂 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_AnimalMadness</defName>
+    <label>动物的疯狂</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_AnimalMadness</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 惩罚事件：建筑的叹息 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_BuildingSigh</defName>
+    <label>建筑的叹息</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_BuildingSigh</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 惩罚事件：记忆的流失 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_MemoryLoss</defName>
+    <label>记忆的流失</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_MemoryLoss</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+  <!-- 惩罚事件：时间的伤口 -->
+  <IncidentDef>
+    <defName>QING_Incident_Punishment_TimeWound</defName>
+    <label>时间的伤口</label>
+    <workerClass>QING_Storytellers.IncidentWorker_QING_Punishment_TimeWound</workerClass>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+</Defs>

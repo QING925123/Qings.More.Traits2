@@ -1,4 +1,187 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+================================================================================
+QING_HealthRegen 健康恢复组件使用说明
+================================================================================
+
+【组件功能】
+这是一个强大的健康状态恢复组件，可以同时恢复角色的多种需求，包括：
+- 食物（Food）
+- 休息（Rest）
+- 舒适度（Comfort）
+- 心情（Mood）
+- 娱乐（Joy）
+- 美感（Beauty）
+- 户外（Outdoors）
+- 室内（Indoors）
+- 机械能量（MechEnergy）
+
+【组件配置参数】
+
+1. regenRate（恢复速率）
+   - 类型：float
+   - 默认值：0.01
+   - 说明：每100帧恢复的基础值，所有恢复量都会乘以这个速率
+   - 示例：regenRate=0.01 表示基础恢复速率为1%
+
+2. checkInterval（检查间隔）
+   - 类型：int
+   - 默认值：100
+   - 说明：检查恢复的间隔时间（tick），60 tick = 1秒
+   - 示例：checkInterval=100 表示每1.67秒检查一次
+
+3. regenValues（恢复值配置列表）
+   - 类型：List<RegenValueConfig>
+   - 说明：配置需要恢复的需求类型及其恢复量
+   - 每个配置包含：
+     * valueType：需求类型（Food/Rest/Comfort/Mood/Joy/Beauty/Outdoors/Indoors/MechEnergy）
+     * regenAmount：恢复量（每秒恢复的百分比）
+     * enabled：是否启用该恢复类型
+
+【XML配置示例】
+
+基础配置（恢复食物和休息）：
+<comps>
+  <li Class="QING_Traits.HediffCompProperties_HealthRegen">
+    <regenRate>0.01</regenRate>
+    <checkInterval>100</checkInterval>
+    <regenValues>
+      <li>
+        <valueType>Food</valueType>
+        <regenAmount>0.02</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Rest</valueType>
+        <regenAmount>0.02</regenAmount>
+        <enabled>true</enabled>
+      </li>
+    </regenValues>
+  </li>
+</comps>
+
+完整配置（恢复所有需求）：
+<comps>
+  <li Class="QING_Traits.HediffCompProperties_HealthRegen">
+    <regenRate>0.01</regenRate>
+    <checkInterval>100</checkInterval>
+    <regenValues>
+      <li>
+        <valueType>Food</valueType>
+        <regenAmount>0.02</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Rest</valueType>
+        <regenAmount>0.02</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Comfort</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Mood</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Joy</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>true</enabled>
+      </li>
+      <li>
+        <valueType>Beauty</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>false</enabled>
+      </li>
+      <li>
+        <valueType>Outdoors</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>false</enabled>
+      </li>
+      <li>
+        <valueType>Indoors</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>false</enabled>
+      </li>
+      <li>
+        <valueType>MechEnergy</valueType>
+        <regenAmount>0.01</regenAmount>
+        <enabled>false</enabled>
+      </li>
+    </regenValues>
+  </li>
+</comps>
+
+【恢复量计算公式】
+
+实际恢复量 = regenAmount × regenRate × checkInterval / 60
+
+示例：
+- regenAmount = 0.02
+- regenRate = 0.01
+- checkInterval = 100
+
+实际恢复量 = 0.02 × 0.01 × 100 / 60 = 0.000333...（每帧）
+每秒恢复量 = 0.000333... × 60 = 0.02（2%）
+
+【注意事项】
+
+1. 所有恢复都有上限检查，不会超过需求的最大值
+2. 使用 IsHashIntervalTick 进行间隔检查，性能更优
+3. 可以通过设置 enabled=false 来临时禁用某个恢复类型
+4. 心情（Mood）的恢复量会自动乘以100，因为心情值范围是0-100
+5. 机械能量（MechEnergy）仅对机械族群有效
+6. 美感（Beauty）、户外（Outdoors）、室内（Indoors）是特殊需求，需要角色有对应需求才有效
+
+【翻译键】
+
+需要添加以下翻译键到语言文件：
+
+中文：
+QING_HealthRegen_RecoveryTip: 恢复效果
+QING_HealthRegen_ValueType_Food: 食物
+QING_HealthRegen_ValueType_Rest: 休息
+QING_HealthRegen_ValueType_Comfort: 舒适度
+QING_HealthRegen_ValueType_Mood: 心情
+QING_HealthRegen_ValueType_Joy: 娱乐
+QING_HealthRegen_ValueType_Beauty: 美感
+QING_HealthRegen_ValueType_Outdoors: 户外
+QING_HealthRegen_ValueType_Indoors: 室内
+QING_HealthRegen_ValueType_MechEnergy: 机械能量
+
+英文：
+QING_HealthRegen_RecoveryTip: Recovery Effect
+QING_HealthRegen_ValueType_Food: Food
+QING_HealthRegen_ValueType_Rest: Rest
+QING_HealthRegen_ValueType_Comfort: Comfort
+QING_HealthRegen_ValueType_Mood: Mood
+QING_HealthRegen_ValueType_Joy: Joy
+QING_HealthRegen_ValueType_Beauty: Beauty
+QING_HealthRegen_ValueType_Outdoors: Outdoors
+QING_HealthRegen_ValueType_Indoors: Indoors
+QING_HealthRegen_ValueType_MechEnergy: Mech Energy
+
+【使用场景】
+
+1. 特性系统：为角色添加自动恢复需求的特性
+2. 装备系统：为装备添加恢复光环效果
+3. 药物系统：为药物添加持续恢复效果
+4. 建筑系统：为建筑添加区域恢复效果
+5. 事件系统：为事件添加临时恢复效果
+
+【最佳实践】
+
+1. 根据特性强度合理设置恢复量，避免过于强大
+2. 使用 enabled 参数来平衡不同特性的恢复效果
+3. 对于强力特性，可以设置较长的 checkInterval 来平衡
+4. 对于机械族群，优先使用 MechEnergy 恢复
+5. 在特性描述中明确说明恢复效果，让玩家了解
+
+================================================================================
+-->
 <Defs>
 	<!-- 健康恢复状态 -->
 	<HediffDef>
@@ -15,6 +198,8 @@
 			<li Class="QING_Traits.HediffCompProperties_HealthRegen">
 				<!-- 恢复速率：每100帧恢复的基础值 -->
 				<regenRate>0.01</regenRate>
+				<!-- 检查间隔：100帧（约1.67秒） -->
+				<checkInterval>100</checkInterval>
 				<!-- 恢复值配置 -->
 				<regenValues>
 					<!-- 食物 -->
@@ -50,6 +235,24 @@
 					<!-- 美感 -->
 					<li>
 						<valueType>Beauty</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>false</enabled>
+					</li>
+					<!-- 户外 -->
+					<li>
+						<valueType>Outdoors</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>false</enabled>
+					</li>
+					<!-- 室内 -->
+					<li>
+						<valueType>Indoors</valueType>
+						<regenAmount>0.01</regenAmount>
+						<enabled>false</enabled>
+					</li>
+					<!-- 机械能量 -->
+					<li>
+						<valueType>MechEnergy</valueType>
 						<regenAmount>0.01</regenAmount>
 						<enabled>false</enabled>
 					</li>

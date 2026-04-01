@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--=========================================================== 叙事者奖励特性 ===========================================================-->
+	
+	<!-- UR -->
+	<!-- SSR -->
+	<TraitDef>
+		<defName>QING_WLZT</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>雾露之瞳</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“晨昏之际，万物皆成轮廓”\n\n&lt;color=#00FF00&gt;【状态】凝视所有敌人&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_BeingWatched</hediffDef>
+						
+						<affectWholeMap>true</affectWholeMap>
+						<affectSelf>false</affectSelf>
+						<affectEnemies>true</affectEnemies>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_EyesMistDew</hediffDef>
+						<targetBodyPart>Eye</targetBodyPart>
+						
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SSR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<!-- SR -->
+		<TraitDef>
+		<defName>QING_WMZQ</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>无眠之契</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“黑夜是你的。白天的你，是谁的？”\n\n&lt;color=#00FF00&gt;黑夜中无消耗&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SleeplessPact</hediffDef>
+						
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JMZK</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>缄默之口</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“这里有声音...那里也有...嗯，嗯？！”\n\n&lt;color=#00FF00&gt;【状态】每天+20苦难点&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SilentMouth</hediffDef>
+						<targetBodyPart>Head</targetBodyPart>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<!-- R -->
+	<TraitDef>
+		<defName>QING_LXZX</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>流血之心</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“他的心跳声里，有伤口的回音。”\n\n&lt;color=#00FF00&gt;【状态】不可抑制的流血伤口&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<QING_BodyPartMaxHealthFactor>0.5</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
+					<InjuryHealingFactor>0.5</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+				</statOffsets>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_BleedingHeart</hediffDef>
+						<targetBodyPart>Heart</targetBodyPart>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>R</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_STZF</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>湿苔之肺</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“雾中的根须，弥漫中深植。”\n\n&lt;color=#00FF00&gt;【状态】在雨雪季快速恢复伤口&lt;/color&gt;
+				</description>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_WetMossLungs</hediffDef>
+						<targetBodyPart>Lung</targetBodyPart>
+						<requiredWeathers>
+						<li>Fog</li>
+						<li>Rain</li>
+						<li>RainyThunderstorm</li>
+						<li>FoggyRain</li>
+						<li>SnowGentle</li>
+						<li>SnowHard</li>
+						<li>Blizzard</li>
+						</requiredWeathers>	<!-- 天气-->
+
+						
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>R</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	
+	<!-- N -->
+		<TraitDef>
+		<defName>QING_WLZX</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>无泪之眼</label>
+				<description>&lt;color=#E0457B&gt;乌鸦之语&lt;/color&gt;\n“他看见了所有人的痛苦。包括自己的。”\n\n&lt;color=#00FF00&gt;所有心情效果减半&lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+		<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_TearlessEyes</hediffDef>
+						<targetBodyPart>Eye</targetBodyPart>
+						
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>N</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<!-- B -->
+	
+	
+</Defs>

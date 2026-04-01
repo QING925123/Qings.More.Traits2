@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================= Qing的其他零散组件 ============================================= -->
+<Defs>
+	
+	<HediffDef>
+		<defName>Bloodforge</defName>
+		<label>血淬锻造 - </label>
+		<description>通过击杀敌人淬炼武器。每击杀一定数量的敌人提升武器品质(最高传奇级)（不包含动物）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<ignoreIllegalLabelCharacterConfigError>True</ignoreIllegalLabelCharacterConfigError>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Bloodforge"/>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_CrystalShield</defName>
+		<label>晶化护盾</label>
+		<description>一种临时的晶态能量结构附着于体表。该护盾不具备传统能量屏障的伤害吸收功能，其作用机制为：当载体受到物理或能量伤害时，护盾会释放受激晶化粒子直接作用于创口，通过消耗自身储存的特殊能量来暂时“冻结”并稳定伤势，防止组织进一步崩解。\n\n当护盾能量最终耗尽时，所有被临时晶化的创面将同步发生定向能量释放，触发一次受控的、高强度生物刺激，促使伤口在瞬间完成基础组织重构与愈合。该过程剧烈且消耗巨大，通常仅能生效一次。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<!-- 天蓝 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CrystalShield">
+				<crystalEnergyMax>100</crystalEnergyMax>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 奴隶主宰者 -->
+	<HediffDef>
+		<defName>QING_SlaveMasterDominance</defName>
+		<label>奴隶主宰者</label>
+		<description>根据殖民地中奴隶主的数量获得统治力加成</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.1)</defaultLabelColor>
+		<!-- 棕色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_SlaveMasterDominance">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+				<bonusPerStage>0.2</bonusPerStage>
+				<maxStage>5</maxStage>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：无奴隶主 -->
+			<li>
+				<label>无支配</label>
+				<minSeverity>0</minSeverity>
+				<!-- 无加成 -->
+			</li>
+			<!-- 阶段1：1个奴隶主 -->
+			<li>
+				<label>初级支配</label>
+				<minSeverity>0.2</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<!-- 阶段2：2个奴隶主 -->
+			<li>
+				<label>中级支配</label>
+				<minSeverity>0.4</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.4</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<!-- 阶段3：3个奴隶主 -->
+			<li>
+				<label>高级支配</label>
+				<minSeverity>0.6</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.6</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<!-- 阶段4：4个奴隶主 -->
+			<li>
+				<label>专家支配</label>
+				<minSeverity>0.8</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.8</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<!-- 阶段5：5+个奴隶主 -->
+			<li>
+				<label>完全支配</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>1</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_Extreme_overclocking</defName>
+		<label>极限超频</label>
+		<description>对机械体的核心进行超频，使其全局工作速度+1000%，状态结束后会摧毁该机械体</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 添加新的爆炸组件 - 使用正确的命名空间和字段名 -->
+			<li Class="QING_Traits.HediffCompProperties_ExplodeOnEnd">
+				<damageAmount>9999</damageAmount>
+				<damageDefName>Burn</damageDefName>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>10.0</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_TitanStrength</defName>
+		<label>泰坦之力</label>
+		<description>通过超常的负重训练，角色获得了泰坦般的力量。负重越高，力量越强。(每携带30kg，提升一级)</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 1.0, 0.8)</defaultLabelColor>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<maxSeverity>1.0</maxSeverity>
+		<isBad>false</isBad>
+		<!-- 四个等级的阶段定义 - 必须按minSeverity排序 -->
+		<stages>
+			<!-- 等级1：负重<30kg，无加成 -->
+			<li>
+				<label>泰坦之力 I</label>
+				<minSeverity>0.00</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.10</MoveSpeed>
+				</statOffsets>
+			</li>
+			<!-- 等级2：30kg≤负重<60kg -->
+			<li>
+				<label>泰坦之力 II</label>
+				<minSeverity>0.25</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MeleeDamageFactor>0.15</MeleeDamageFactor>
+					<MeleeArmorPenetration>0.15</MeleeArmorPenetration>
+					<MoveSpeed>-0.15</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<PainShockThreshold>1.10</PainShockThreshold>
+				</statFactors>
+			</li>
+			<!-- 等级3：60kg≤负重<90kg -->
+			<li>
+				<label>泰坦之力 III</label>
+				<minSeverity>0.50</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MeleeDamageFactor>0.30</MeleeDamageFactor>
+					<MeleeArmorPenetration>0.30</MeleeArmorPenetration>
+					<MoveSpeed>-0.30</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<PainShockThreshold>1.30</PainShockThreshold>
+				</statFactors>
+			</li>
+			<!-- 等级4：负重≥90kg -->
+			<li>
+				<label>泰坦之力 IV</label>
+				<minSeverity>0.75</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MeleeDamageFactor>0.45</MeleeDamageFactor>
+					<MeleeArmorPenetration>0.45</MeleeArmorPenetration>
+					<MoveSpeed>-0.45</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<PainShockThreshold>1.50</PainShockThreshold>
+				</statFactors>
+			</li>
+		</stages>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_TitanStrength"/>
+		</comps>
+	</HediffDef>
+	<!-- 清剿令健康状态 -->
+	<HediffDef>
+		<defName>QING_ClearanceOrder</defName>
+		<label>清剿令</label>
+		<description>一纸神秘的通缉令，上面写满了难以理解的密文，不知从何而来</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(0.8, 0.1, 0.1)</defaultLabelColor>
+		<!-- 自定义组件：定期生成任务 -->
+		<comps>
+			<!-- 清剿令任务触发组件 -->
+			<li Class="QING_Traits.HediffCompProperties_ClearanceOrder">
+				<questIntervalTicks>600000</questIntervalTicks>
+				<!-- 任务触发间隔 -->
+				<sendNotification>true</sendNotification>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 洞察健康状态 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_InsightDetection</defName>
+		<label>洞察</label>
+		<description>敏锐的洞察力，能够察觉到隐藏在表象之下的真相。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_InsightDetection">
+      </li>
+		</comps>
+	</HediffDef>
+	<!-- 分身持续时间 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_CloneDuration</defName>
+		<label>分身存在</label>
+		<description>这是一个临时的分身，将在一段时间后消亡。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<!-- 浅紫色 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CloneDuration">
+				<disappearsAfterTicks>12500</disappearsAfterTicks>
+				<!-- 5小时后消失 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 回声瓶分身持续时间 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_EchoCloneDuration</defName>
+		<label>回声存在</label>
+		<description>这是一个由回声瓶创建的临时分身，将在1天后消亡。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<!-- 浅蓝色 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_CloneDuration">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<!-- 1天后消失 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 自动修复装备 -->
+	<HediffDef>
+		<defName>QING_AutoRepair_LYCY</defName>
+		<label>镂月裁云</label>
+		<description>指尖轻抚，那些撕裂的纤维便会悄然收拢、弥合，恢复如初的柔软与光泽——仿佛月光重新洒在被风撕破的云上。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>false</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>true</repairApparel>
+				<!-- 每天修复10%耐久 -->
+				<repairPerDay>0.1</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_AutoRepair_TJS</defName>
+		<label>精心调校</label>
+		<description>指缝间操作二三，疲惫的枪膛就会重新绷紧成一支蓄势待发的弦。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>true</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>false</repairApparel>
+				<!-- 每天修复5%耐久 -->
+				<repairPerDay>0.05</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 酸蚀状态 -->
+	<HediffDef>
+		<defName>QING_AcidErosion</defName>
+		<label>酸蚀</label>
+		<description>强酸性物质正在侵蚀身体组织，造成持续伤害并逐渐破坏护甲（衣着）。一段时间后会导致死亡。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<maxSeverity>1</maxSeverity>
+		<lethalSeverity>1</lethalSeverity>
+		<!-- 严重程度达到1时致死 -->
+		<defaultLabelColor>(0.8, 0.5, 0.0)</defaultLabelColor>
+		<!-- 橙黄色 -->
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<!-- 状态阶段，根据严重程度分为三个阶段 -->
+		<stages>
+			<!-- 第一阶段：轻微酸蚀 (0.00-0.35) -->
+			<li>
+				<label>轻微酸蚀</label>
+				<minSeverity>0.00</minSeverity>
+				<statFactors>
+					<IncomingDamageFactor>1.15</IncomingDamageFactor>
+					<!-- 受到的伤害增加15% -->
+				</statFactors>
+				<!-- 护甲降低15% -->
+				<statOffsets>
+					<ArmorRating_Blunt>-0.15</ArmorRating_Blunt>
+					<ArmorRating_Sharp>-0.15</ArmorRating_Sharp>
+					<ArmorRating_Heat>-0.15</ArmorRating_Heat>
+				</statOffsets>
+			</li>
+			<!-- 第二阶段：中度酸蚀 (0.35-0.70) -->
+			<li>
+				<label>中度酸蚀</label>
+				<minSeverity>0.35</minSeverity>
+				<statFactors>
+					<IncomingDamageFactor>1.25</IncomingDamageFactor>
+					<RestFallRateFactor>1.15</RestFallRateFactor>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Blunt>-0.35</ArmorRating_Blunt>
+					<ArmorRating_Sharp>-0.35</ArmorRating_Sharp>
+					<ArmorRating_Heat>-0.35</ArmorRating_Heat>
+				</statOffsets>
+				<painFactor>1.15</painFactor>
+				<!-- 威胁生命 -->
+				<lifeThreatening>true</lifeThreatening>
+			</li>
+			<!-- 第三阶段：重度酸蚀 (0.70-1.00) -->
+			<li>
+				<label>重度酸蚀</label>
+				<minSeverity>0.70</minSeverity>
+				<statFactors>
+					<IncomingDamageFactor>1.35</IncomingDamageFactor>
+					<RestFallRateFactor>1.25</RestFallRateFactor>
+				</statFactors>
+				<statOffsets>
+					<ArmorRating_Blunt>-0.75</ArmorRating_Blunt>
+					<ArmorRating_Sharp>-0.75</ArmorRating_Sharp>
+					<ArmorRating_Heat>-0.75</ArmorRating_Heat>
+				</statOffsets>
+				<painFactor>1.25</painFactor>
+				<!-- 威胁生命 -->
+				<lifeThreatening>true</lifeThreatening>
+			</li>
+		</stages>
+		<!-- 组件列表 -->
+		<comps>
+			<!-- 酸蚀效果组件 -->
+			<li Class="QING_Traits.HediffCompProperties_AcidErosion">
+				<!-- 基础伤害值：每秒1点伤害 -->
+				<baseDamage>1</baseDamage>
+				<!-- 基于严重程度的伤害倍率：1倍 -->
+				<damageMultiplierPerSeverity>1</damageMultiplierPerSeverity>
+				<!-- 每秒增加的严重程度：0.006 -->
+				<severityPerSecond>0.006</severityPerSecond>
+				<!-- 每次攻击时增加的严重程度：0.006 -->
+				<vanillaSeverityPerAttack>0.006</vanillaSeverityPerAttack>
+				<!-- 酸蚀自然消退的每秒严重程度降低值：0.002 -->
+				<severityDecayPerSecond>0.002</severityDecayPerSecond>
+				<!-- 开始自然消退前的延迟时间 -->
+				<decayStartDelayTicks>1200</decayStartDelayTicks>
+				<!-- 是否破坏装备：true -->
+				<destroyApparel>true</destroyApparel>
+				<!-- 装备破坏的基础速度：0.01 -->
+				<apparelDegradeBaseRate>0.01</apparelDegradeBaseRate>
+				<!-- 基于严重程度的装备破坏倍率：1.0 -->
+				<apparelDegradeSeverityMultiplier>1.0</apparelDegradeSeverityMultiplier>
+			</li>
+			<!-- 自动消失组件 -->
+			<li Class="HediffCompProperties_Disappears">
+				<!-- 36000 tick = 10分钟后自动消失 -->
+				<disappearsAfterTicks>36000</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 精神力恢复状态 -->
+	<HediffDef>
+		<defName>QING_PsychicRegen</defName>
+		<label>精神澄澈</label>
+		<description>精神与灵能产生共鸣，持续恢复精神力</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<!-- 精神力恢复组件 -->
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<!-- 精神力恢复间隔（以帧为单位） -->
+				<regenIntervalTicks>2000</regenIntervalTicks>
+				<!-- 每次恢复的精神力百分比，0.01=1% -->
+				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
+				<!-- 是否只在精神力低于阈值时恢复 -->
+				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
+				<regenThreshold>0.5</regenThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_PsychicMetabolism</defName>
+		<label>灵能代谢</label>
+		<description>一种被压缩过的灵能阀，可以在低阈值下快速恢复</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<!-- 精神力恢复组件 -->
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<!-- 精神力恢复间隔（以帧为单位） -->
+				<regenIntervalTicks>60</regenIntervalTicks>
+				<!-- 每次恢复的精神力百分比，0.01=1% -->
+				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
+				<!-- 是否只在精神力低于阈值时恢复 -->
+				<onlyRegenBelowThreshold>true</onlyRegenBelowThreshold>
+				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
+				<regenThreshold>0.15</regenThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

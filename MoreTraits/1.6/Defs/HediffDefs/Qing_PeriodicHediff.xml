@@ -40,7 +40,7 @@
 - 1周 = 420000 Tick
 -->
 <Defs>
-	  <HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_Mysteriouspotion</defName>
 		<label>神秘药剂</label>
 		<description>药研师每天会调配各种不同的药剂对自身进行强化，有时是生理机能的短暂爆发，有时是感官维度的异常拓展也有时是神经系统的深度抑制。</description>
@@ -58,7 +58,6 @@
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
 						<useRandomSelection>true</useRandomSelection>
-					
 						<showMessage>false</showMessage>
 					</li>
 					<li>
@@ -68,7 +67,6 @@
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
 						<useRandomSelection>true</useRandomSelection>
-					
 						<showMessage>false</showMessage>
 					</li>
 					<li>
@@ -78,7 +76,6 @@
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
 						<useRandomSelection>true</useRandomSelection>
-					
 						<showMessage>false</showMessage>
 					</li>
 					<li>
@@ -88,113 +85,12 @@
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
 						<useRandomSelection>true</useRandomSelection>
-					
 						<showMessage>false</showMessage>
 					</li>
 				</hediffGiveConfigs>
 			</li>
 		</comps>
 	</HediffDef>
-
-
-	<HediffDef>
-		<defName>Mysteriouspotion_ScarletBloodBrewing</defName>
-		<label>猩红血酿</label>
-		<description>饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
-		<comps>
-			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>60000</disappearsAfterTicks>
-			</li>
-			<!-- 简化医疗组件 -->
-			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
-				<!-- 治疗伤口配置 -->
-				<healWounds>true</healWounds>
-				<healWoundsInterval>600</healWoundsInterval>
-				<!-- 每x帧治疗一次 -->
-				<healWoundsAmount>0.04</healWoundsAmount>
-				<!-- 每次治疗伤口严重程度 -->
-				<healWoundsSequential>false</healWoundsSequential>
-				<!-- 同时治疗所有伤口 -->
-				<tendWounds>false</tendWounds>
-				<!-- 自动处理伤口护理 -->
-			</li>
-		</comps>
-		<stages>
-			<li>
-				<statOffsets>
-					<GlobalLearningFactor>-1</GlobalLearningFactor>
-					<!--全局学习系数-->
-				</statOffsets>
-			</li>
-		</stages>
-	</HediffDef>
-
-	<HediffDef>
-		<defName>Mysteriouspotion_Leadashmixture</defName>
-		<label>铅灰合剂</label>
-		<description>液体呈金属光泽，饮下后皮肤泛起淡淡的灰色，肌肉密度暂时增加，能承受更强冲击以及能够势大力沉的重击敌人。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor><!-- 铅灰 -->
-		<comps>
-			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>60000</disappearsAfterTicks>
-			</li>
-		</comps>
-		<stages>
-			<li>
-				<statOffsets>
-				    <MoveSpeed>-0.35</MoveSpeed>
-					<!--移动速度(格/秒-->
-					<QING_MeleeStunChance>0.6</QING_MeleeStunChance> <!-- 近战攻击击晕几率 -->
-					<QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor><!-- 肢体血量 -->
-				</statOffsets>
-			</li>
-		</stages>
-	</HediffDef>
-	
-		<HediffDef>
-		<defName>Mysteriouspotion_AmberDew</defName>
-		<label>琥珀凝露</label>
-		<description>粘稠如松脂，入喉后四肢动作以及思维变得迟缓。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<defaultLabelColor>(1.0, 0.75, 0.0)</defaultLabelColor><!-- 亮琥珀色 -->
-		<comps>
-			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>60000</disappearsAfterTicks>
-			</li>
-		</comps>
-		
-		
-		<stages>
-			<li>
-				<statOffsets>
-				    <MoveSpeed>-0.2</MoveSpeed>
-					<!--移动速度(格/秒-->
-				</statOffsets>
-				<capMods>
-					<li>
-						<capacity>Consciousness</capacity>
-						<offset>-0.5</offset>
-					</li>
-				</capMods>
-				<makeImmuneTo>
-					<!-- 免疫疾病列表 -->
-					<li>FoodPoisoning</li>
-					
-				</makeImmuneTo>
-			</li>
-		</stages>
-	</HediffDef>
-
-
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_Hediff_Renewal</defName>
 		<label>焕新</label>
@@ -218,28 +114,4 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
-	
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </Defs>

@@ -66,7 +66,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古遗血</label>
-				<description>[PAWN_nameDef]并非自然诞生的生命体，而是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，每一个肌纤维束都蕴含着超越当代认知的爆发力与耐力，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【健康状态】击杀目标获得临时强化&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]并非自然诞生的生命体，而是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，每一个肌纤维束都蕴含着超越当代认知的爆发力与耐力，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】击杀目标获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeHitChance>10</MeleeHitChance>
 					<!--近战命中-->
@@ -101,12 +101,12 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Ancient_War_Protocols</hediffDef>
-						<!-- 健康状态定义 -->
+						<!-- 状态定义 -->
 						<!-- 是否在击杀时触发（特殊模式） -->
 						<activateOnKill>true</activateOnKill>
 						<durationTicks>100</durationTicks>
@@ -136,7 +136,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古裔影</label>
-				<description>与那些被冰川封存的近战同类不同，[PAWN_nameDef]是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。[PAWN_pronoun]从未休眠，而是作为一个持续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【健康状态】击杀目标获得临时强化&lt;/color&gt;</description>
+				<description>与那些被冰川封存的近战同类不同，[PAWN_nameDef]是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。[PAWN_pronoun]从未休眠，而是作为一个持续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】击杀目标获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>6</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -162,12 +162,12 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Ancient_War_Protocols</hediffDef>
-						<!-- 健康状态定义 -->
+						<!-- 状态定义 -->
 						<!-- 是否在击杀时触发（特殊模式） -->
 						<activateOnKill>true</activateOnKill>
 						<durationTicks>100</durationTicks>
@@ -225,7 +225,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国之御</label>
-				<description>[PAWN_nameDef]来自某个被虫群吞噬的闪耀世界，曾是那个闪耀帝国最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩[PAWN_pronoun]一人的声音仍在战术网络中回响。[PAWN_possessive]坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，[PAWN_pronoun]才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n[PAWN_nameDef]的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，[PAWN_pronoun]要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【健康状态】帝国之御护盾；禁用大部分工作类型&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]来自某个被虫群吞噬的闪耀世界，曾是那个闪耀帝国最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩[PAWN_pronoun]一人的声音仍在战术网络中回响。[PAWN_possessive]坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，[PAWN_pronoun]才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n[PAWN_nameDef]的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，[PAWN_pronoun]要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【状态】帝国之御护盾；禁用大部分工作类型&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -258,7 +258,7 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
@@ -494,7 +494,7 @@
 		<degreeDatas>
 			<li>
 				<label>全域感知</label>
-				<description>[PAWN_nameDef]的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。[PAWN_pronoun]的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【健康状态】意识+100%&lt;/color&gt;
+				<description>[PAWN_nameDef]的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。[PAWN_pronoun]的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】意识+100%&lt;/color&gt;
                 </description>
 				<statFactors>
 					<RestFallRateFactor>1.15</RestFallRateFactor>
@@ -508,13 +508,49 @@
 				<messageKey>QING_QYGZ_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
 						<hediffDef>Global_Perception</hediffDef>
 					</li>
 				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JYZZ</defName>
+		<degreeDatas>
+			<li>
+				<label>基因主宰</label>
+				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】收集基因源质突变基因；【技能】移除基因&lt;/color&gt;
+                </description>
+				<statFactors>
+					<GlobalLearningFactor>0</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一名被称为“万相之躯”的殖民者"{PAWN}"路过你渺小而无助的卑微营地，对{PAWN}而言，无法随意变化塑性的你同朽木腐草无异！！！</messageText>
+				<messageKey>QING_JYZZ_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_PerfectEvolution</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_GeneStrip</li>
+				</abilities>
 			</li>
 		</modExtensions>
 	</TraitDef>

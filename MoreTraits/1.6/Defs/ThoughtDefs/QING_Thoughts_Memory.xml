@@ -124,7 +124,43 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	
+	<!-- ===================== 物质主义 ===================== -->
+	<!-- 交易后的临时心情：+8心情，持续1天，可叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_WZZY_TradeJoy</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_WZZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>交易快感</label>
+				<description>又完成了一笔交易！这种讨价还价、互利互惠的感觉真是太棒了。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 
-
+	<!-- ===================== 英勇牺牲 ===================== -->
+	<ThoughtDef>
+		<defName>QING_Thought_DivineIntervention</defName>
+		<label>英勇牺牲</label>
+		<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
+		<durationDays>2</durationDays>
+		<stackLimit>1</stackLimit>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<baseMoodEffect>30</baseMoodEffect>
+				<label>英勇牺牲</label>
+				<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
+			</li>
+		</stages>
+		<thoughtClass>Thought_Memory</thoughtClass>
+	</ThoughtDef>
 
 </Defs>

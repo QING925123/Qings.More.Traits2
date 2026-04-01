@@ -63,12 +63,12 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension">
-				<abilities>
-					<li>Ability_Accelerate</li>
-				</abilities>
-			</li>
-		</modExtensions>
+	<li Class="QING_Traits.TraitAbilityExtension">
+		<abilities>
+			<li>Ability_Accelerate</li>
+		</abilities>
+	</li>
+</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YRFC</defName>
@@ -234,9 +234,9 @@
 					<!--射击精度-->
 				</statOffsets>
 				<statFactors>
-					<StaggerDurationFactor>0.75</StaggerDurationFactor>
+					<StaggerDurationFactor>0.8</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<IncomingDamageFactor>0.75</IncomingDamageFactor>
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.1</MeleeDamageFactor>
 					<!--近战伤害系数-->
@@ -253,7 +253,7 @@
 		</degreeDatas>
 		<modExtensions>
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
-				<!-- 免疫的健康状态定义列表 -->
+				<!-- 免疫的状态定义列表 -->
 				<immuneHediffs>
 					<li>BloodLoss</li>
 				</immuneHediffs>
@@ -332,8 +332,8 @@
 	<TraitDef>
 		<defName>QING_JYZS</defName>
 		<forcedPassions>
-			<li>Social</li>
-		</forcedPassions>
+	<li>Social</li>
+</forcedPassions>
 		<degreeDatas>
 			<li>
 				<label>金印紫绶</label>
@@ -446,7 +446,7 @@
 		<degreeDatas>
 			<li>
 				<label>万无一失</label>
-				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【健康状态】条件给予精确攻击&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【状态】条件给予精确攻击&lt;/color&gt;</description>
 				<statOffsets>
 					<MortarMissRadiusFactor>-1</MortarMissRadiusFactor>
 					<!--迫击炮偏移系数-->
@@ -464,7 +464,7 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
@@ -482,7 +482,7 @@
 		<degreeDatas>
 			<li>
 				<label>荷负日月</label>
-				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【健康状态】根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
+				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【状态】根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
 				<statFactors>
 					<CarryingCapacity>15</CarryingCapacity>
 					<!--携带能力-->
@@ -498,7 +498,7 @@
 				<messageKey>QING_HFRY_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
@@ -527,7 +527,7 @@
 		<degreeDatas>
 			<li>
 				<label>合成代谢工艺</label>
-				<description>{PAWN_nameDef}通过技术流程能将任何有机质转化为制作食物所需的营养基材。对{PAWN_nameDef}而言没有什么是不能“回收”的，因此纯粹的、浪费能量的物理暴力是毫无效率的行为。所以{PAWN_possessive}更偏爱用{PAWN_possessive}那能将朽木化作营养膏的独特厨艺，来赢得餐桌上的“和平”。\n\n&lt;color=#00FF00&gt;【健康状态】心情好时提高屠宰产出（＞90）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}通过技术流程能将任何有机质转化为制作食物所需的营养基材。对{PAWN_nameDef}而言没有什么是不能“回收”的，因此纯粹的、浪费能量的物理暴力是毫无效率的行为。所以{PAWN_possessive}更偏爱用{PAWN_possessive}那能将朽木化作营养膏的独特厨艺，来赢得餐桌上的“和平”。\n\n&lt;color=#00FF00&gt;【状态】心情好时提高屠宰产出（＞90）&lt;/color&gt;</description>
 				<statOffsets>
 					<ToxicResistance>1.0</ToxicResistance>
 					<!-- 毒素抗性 -->
@@ -548,7 +548,7 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
@@ -759,7 +759,7 @@
 		<degreeDatas>
 			<li>
 				<label>密文猎手</label>
-				<description>在一次边缘世界的遗迹探索中，[PAWN_nameDef]于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的[PAWN_nameDef]，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导[PAWN_nameDef]介入某些正在暗中涌动的事件。\n\n&lt;color=#00FF00&gt;【健康状态】定期译解“密文”获得任务&lt;/color&gt;</description>
+				<description>在一次边缘世界的遗迹探索中，[PAWN_nameDef]于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的[PAWN_nameDef]，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导[PAWN_nameDef]介入某些正在暗中涌动的事件。\n\n&lt;color=#00FF00&gt;【状态】定期译解“密文”获得任务&lt;/color&gt;</description>
 				<statFactors>
 					<ReadingSpeed>1.2</ReadingSpeed>
 					<!-- 阅读速度 -->
@@ -779,7 +779,7 @@
 				<messageKey>QING_MWLS_Message</messageKey>
 				<showOnce>true</showOnce>
 			</li>
-			<!-- 健康状态扩展配置 -->
+			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>

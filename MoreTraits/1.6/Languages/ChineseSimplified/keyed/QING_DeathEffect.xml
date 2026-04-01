@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--=============================================================== 死亡效果管理器 ==========================================================-->
+	
+	<!-- 死亡效果类型标签 -->
+	<QING_DeathEffect_Explosion>爆炸</QING_DeathEffect_Explosion>
+	<QING_DeathEffect_Status>状态</QING_DeathEffect_Status>
+	<QING_DeathEffect_Mood>心情</QING_DeathEffect_Mood>
+	<QING_DeathEffect_Visual>视觉</QING_DeathEffect_Visual>
+	
+	<!-- 死亡效果状态显示 -->
+	<QING_DeathEffect_Explosion_Label>爆炸(范围{0}格，伤害{1})</QING_DeathEffect_Explosion_Label>
+	<QING_DeathEffect_Status_Label>{0}(半径{1}格)</QING_DeathEffect_Status_Label>
+	<QING_DeathEffect_Mood_Label>{0}(心情+{1})</QING_DeathEffect_Mood_Label>
+	<QING_DeathEffect_Visual_Label>{0}(半径{1}格)</QING_DeathEffect_Visual_Label>
+	
+	<!-- 状态显示前缀 -->
+	<QING_DeathEffect_Status_Prefix>死亡时：{0}</QING_DeathEffect_Status_Prefix>
+	<QING_DeathEffect_Description>死亡时触发效果：{0}</QING_DeathEffect_Description>
+	
+	<!-- 错误信息 -->
+	<QING_DeathEffect_Error_Execution>死亡效果执行错误</QING_DeathEffect_Error_Execution>
+	<QING_DeathEffect_Error_UnknownEffect>未知死亡效果类型</QING_DeathEffect_Error_UnknownEffect>
+</LanguageData>

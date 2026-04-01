@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	
+	
+	<!-- 描述占位符替换 -->
+	<QING_Placeholder_PawnNameDef>该角色</QING_Placeholder_PawnNameDef>
+	<QING_Placeholder_PawnPronoun>他</QING_Placeholder_PawnPronoun>
+	<QING_Placeholder_PawnPossessive>他的</QING_Placeholder_PawnPossessive>
+	<QING_Placeholder_PawnObjective>他</QING_Placeholder_PawnObjective>
+	<QING_Status_Empty>空</QING_Status_Empty>
+	
+	
+	
+	<!-- 骨头钥匙相关 -->
+	<QING_BoneKey_SufferingPointsGained>获得{0}苦难点</QING_BoneKey_SufferingPointsGained>
+	<QING_BoneKey_SufferingPointsReason>使用骨头钥匙</QING_BoneKey_SufferingPointsReason>
+	<QING_BoneKey_Used>{0}使用了骨头钥匙,触发了苦难事件并获得300苦难点。</QING_BoneKey_Used>
+	
+	<!-- 染血鸦羽相关 -->
+	<QING_BloodyRavenFeather.label>染血鸦羽</QING_BloodyRavenFeather.label>
+	<QING_BloodyRavenFeather.description>从鸦群身上采集的羽毛，染着不祥的血色。这种材料比敲击兽皮革更加坚韧，散发着神秘的黑暗气息。用于制作最高品质的装备。</QING_BloodyRavenFeather.description>
+
+	<!-- 忘川茗相关 -->
+	<QING_WangchuanTea_NoValidSkills>目标没有等级大于等于3的技能</QING_WangchuanTea_NoValidSkills>
+	<QING_WangchuanTea_NoSkills>目标没有任何技能</QING_WangchuanTea_NoSkills>
+	<QING_WangchuanTea_NoHighLevelSkills>目标没有等级足够高的技能</QING_WangchuanTea_NoHighLevelSkills>
+	<QING_Message_PrepareUseWangchuanTea>正在为 {0} 准备使用忘川茗，将影响其{1}技能</QING_Message_PrepareUseWangchuanTea>
+	<QING_Message_UseWangchuanTeaSuccess>{0}成功为{1}使用了忘川茗
+{2}技能等级变为{3}
+新的热情等级: {4}</QING_Message_UseWangchuanTeaSuccess>
+
+	<!-- 回声瓶相关 -->
+	<QING_EchoVial_HumanOnly>只能对人类使用</QING_EchoVial_HumanOnly>
+	<QING_EchoVial_NonHostileOnly>只能对非敌对目标使用</QING_EchoVial_NonHostileOnly>
+	<QING_EchoVial_Dead>目标已死亡</QING_EchoVial_Dead>
+	<QING_EchoVial_NoMap>目标不在地图上</QING_EchoVial_NoMap>
+	<QING_Message_PrepareUseEchoVial>正在为 {0} 准备使用回声瓶</QING_Message_PrepareUseEchoVial>
+	<QING_Message_UseEchoVialSuccess>{0}成功为{1}使用了回声瓶
+一个没有能力的复制体已生成</QING_Message_UseEchoVialSuccess>
+	<QING_Message_UseEchoVialFail>使用回声瓶失败</QING_Message_UseEchoVialFail>
+
+		<!-- 技能选择对话框 -->
+	<QING_SkillSelect_Header>使用 {0} - {1} {2}</QING_SkillSelect_Header>
+	<QING_SkillSelect_Description>当前等级: {0}
+使用后等级: {1}
+新热情等级: {2}</QING_SkillSelect_Description>
+	<QING_SkillSelect_NoSelection>请选择一个技能</QING_SkillSelect_NoSelection>
+</LanguageData>

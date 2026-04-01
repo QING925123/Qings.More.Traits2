@@ -8,7 +8,6 @@ using System.Reflection.Emit;
 using System.Text;
 using UnityEngine;
 using Verse;
-using QING_Traits.Storytellers;
 
 namespace QING_Traits;
 
@@ -1136,13 +1135,15 @@ public static class Qing_PatchManager
 
     /// <summary>
     /// 补丁：在游戏初始化完成后注册调试快捷键处理
+    /// 注意：此功能已迁移到 QING_Storytellers 项目
     /// </summary>
     public static class DebugKeyHandler_Patch
     {
         public static void Postfix()
         {
             // 在游戏初始化完成后，添加调试快捷键处理
-            Current.Game?.components.Add(new Storytellers.DebugKeyHandler(Current.Game));
+            // 此功能已迁移到 QING_Storytellers 项目
+            // Current.Game?.components.Add(new Storytellers.DebugKeyHandler(Current.Game));
         }
     }
 

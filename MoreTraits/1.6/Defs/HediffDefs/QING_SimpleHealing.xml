@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================= 简易医疗组件范例 ============================================= -->
+<Defs>
+	<HediffDef>
+		<defName>QING_LifeSpring</defName>
+		<label>生命之泉</label>
+		<description>一种神秘的治愈力量，能够缓慢但持续地治疗伤口，并重新生长缺失的身体部位。这种力量源自古老的魔法，能够在战斗中为角色提供持续的恢复能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 0.9, 0.5)</defaultLabelColor>
+		<!-- 浅绿色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.08</healWoundsAmount>
+				<!-- 每次治疗8%的伤口严重程度 -->
+				<healWoundsSequential>false</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<woundBlacklist>
+					<!-- 可以在这里添加不治疗的伤口类型 -->
+				</woundBlacklist>
+				<tendWounds>true</tendWounds>
+				<!-- 自动处理伤口护理 -->
+				<tendQuality>0.5</tendQuality>
+				<!-- 护理质量为100% -->
+				<!-- 身体部位再生配置 -->
+				<regrowParts>false</regrowParts>
+				<regrowPartsInterval>300</regrowPartsInterval>
+				<!-- 每5秒尝试再生一个身体部位 -->
+				<!-- 健康检查配置 -->
+				<healthCheckInterval>180</healthCheckInterval>
+				<!-- 每3秒检查一次健康状态 -->
+				<minSeverityThreshold>0.01</minSeverityThreshold>
+				<!-- 最小严重程度阈值为1% -->
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_OrganRegeneration</defName>
+		<label>器官再生</label>
+		<description>植入的修复纳米机械正在肉仆体内缓慢工作，重建缺失或受损的器官。这个过程需要大量时间，每天尝试恢复10%器官耐久。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 0.9, 0.5)</defaultLabelColor>
+		<!-- 浅绿色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<healWounds>false</healWounds>
+				<regrowParts>true</regrowParts>
+				<regrowPartsInterval>60000</regrowPartsInterval>
+				<healthCheckInterval>100</healthCheckInterval>
+				<minSeverityThreshold>0.1</minSeverityThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>Mysteriouspotion_ScarletBloodBrewing</defName>
+		<label>猩红血酿</label>
+		<description>饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.04</healWoundsAmount>
+				<!-- 每次治疗伤口严重程度 -->
+				<healWoundsSequential>false</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<tendWounds>false</tendWounds>
+				<!-- 自动处理伤口护理 -->
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<GlobalLearningFactor>-1</GlobalLearningFactor>
+					<!--全局学习系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

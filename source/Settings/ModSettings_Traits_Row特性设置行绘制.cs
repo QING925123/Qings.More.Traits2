@@ -15,6 +15,54 @@ namespace QING_Traits
     public partial class Qing_Mod
     {
         /// <summary>
+        /// 格式化百分比显示
+        /// 功能：
+        /// 1. 保留小数点后四位（不显示末尾多余的零）
+        /// 2. 小于1%时显示为"&lt;1%"
+        /// 3. 大于等于1%时正常显示
+        /// </summary>
+        /// <param name="value">概率值（0-1范围）</param>
+        /// <returns>格式化后的百分比字符串</returns>
+        private string FormatPercent(float value)
+        {
+            float percent = value * 100f;
+            
+            // 小于1%时显示为"<1%"
+            if (percent < 1f && percent > 0f)
+            {
+                return "<1%";
+            }
+            // 0%直接显示
+            else if (percent <= 0f)
+            {
+                return "0%";
+            }
+            // 大于等于1%时显示，去除末尾多余的零
+            else
+            {
+                // 先格式化为4位小数，然后去除末尾的零和小数点
+                string formatted = percent.ToString("F4");
+                formatted = formatted.TrimEnd('0').TrimEnd('.');
+                return formatted + "%";
+            }
+        }
+
+        /// <summary>
+        /// 格式化数值显示
+        /// 功能：
+        /// 1. 保留小数点后四位
+        /// 2. 不显示末尾多余的零
+        /// </summary>
+        /// <param name="value">数值</param>
+        /// <returns>格式化后的数值字符串</returns>
+        private string FormatValue(float value)
+        {
+            // 先格式化为4位小数，然后去除末尾的零和小数点
+            string formatted = value.ToString("F4");
+            formatted = formatted.TrimEnd('0').TrimEnd('.');
+            return formatted;
+        }
+        /// <summary>
         /// 绘制特性行
         /// </summary>
         /// <param name="rect">行区域</param>
@@ -126,8 +174,8 @@ namespace QING_Traits
                 Rect numRect = new(cursorX, rect.y, wNum - 10f, rect.height);
                 Text.Anchor = TextAnchor.MiddleRight;
 
-                // 显示文本：15%
-                string percentText = (currentVal * 100f).ToString("F0") + "%";
+                // 显示文本：使用格式化函数
+                string percentText = FormatPercent(currentVal);
                 Widgets.Label(numRect, percentText);
 
                 Text.Anchor = TextAnchor.UpperLeft;
@@ -135,7 +183,8 @@ namespace QING_Traits
 
                 // 4. 数值输入框
                 Rect inputRect = new(cursorX + 2f, rect.y + 6f, wInput - 4f, 22f);
-                string buffer = currentVal.ToString("F2");
+                // 格式化数值，去除末尾多余的零
+                string buffer = FormatValue(currentVal);
                 string newBuffer = Widgets.TextField(inputRect, buffer);
 
                 // 概率调节栏悬停提示
@@ -168,7 +217,7 @@ namespace QING_Traits
                 TooltipHandler.TipRegion(copyRect, "QING_Settings_Btn_CopyCommonality_Tooltip".Translate());
                 if (Widgets.ButtonImage(copyRect, TexButton.Copy))
                 {
-                    GUIUtility.systemCopyBuffer = currentVal.ToString("F2");
+                    GUIUtility.systemCopyBuffer = currentVal.ToString("F4");
                     Messages.Message("QING_Settings_Msg_Copied".Translate(), MessageTypeDefOf.PositiveEvent, false);
                 }
 
@@ -203,7 +252,7 @@ namespace QING_Traits
 
                 // 默认概率模式：只有概率改变时才显示重置
                 bool shouldShowReset = commonalityChanged;
-                string resetTooltip = "QING_Settings_ResetRowTooltip".Translate((originalVal * 100f).ToString("F0") + "%");
+                string resetTooltip = "QING_Settings_ResetRowTooltip".Translate(FormatPercent(originalVal));
 
                 // 显示重置按钮
                 if (shouldShowReset)
@@ -519,7 +568,7 @@ namespace QING_Traits
             Widgets.DrawHighlightIfMouseover(rect);
 
             // --- 4. 绘制文字 (带阴影描边，防止在亮色条上看不清) ---
-            string labelText = (currentVal * 100).ToString("F0") + "%";
+            string labelText = FormatPercent(currentVal);
 
             Text.Anchor = TextAnchor.MiddleCenter;
 
@@ -543,7 +592,7 @@ namespace QING_Traits
 
                 foreach (float v in absValues)
                 {
-                    string optionLabel = (v * 100).ToString("F0") + "%";
+                    string optionLabel = FormatPercent(v);
 
                     if (Mathf.Abs(v - 0f) < 0.001f) optionLabel = "QING_Settings_Value_Disabled".Translate();
                     if (Mathf.Abs(v - 1.0f) < 0.001f) optionLabel += " " + "QING_Settings_Value_Standard".Translate();
@@ -560,7 +609,7 @@ namespace QING_Traits
                 // 额外添加一个"重置为原始值"的选项
                 if (!absValues.Any(v => Mathf.Abs(v - originalVal) < 0.001f))
                 {
-                    options.Add(new FloatMenuOption("QING_Settings_Value_ResetToOriginal".Translate((originalVal * 100f).ToString("F0") + "%"), () =>
+                    options.Add(new FloatMenuOption("QING_Settings_Value_ResetToOriginal".Translate(FormatPercent(originalVal)), () =>
                     {
                         Settings.SetCommonality(row.Def, row.Data, originalVal);
                     }));

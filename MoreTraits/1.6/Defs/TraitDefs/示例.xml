@@ -5,13 +5,13 @@
 		TraitHediffExtension 配置参考（新框架）
 		================================================================================
 		
-		通过 <modExtensions> 方式配置特性绑定的健康状态，与 TraitAbilityExtension 保持统一风格。
+		通过 <modExtensions> 方式配置特性绑定的状态，与 TraitAbilityExtension 保持统一风格。
 		
 		================================================================================
 		【基础配置】
 		================================================================================
-		hediffDef              - HediffDef   - 必需，要应用的健康状态定义
-		applyImmediately       - bool        - 默认true，是否立即赋予健康状态
+		hediffDef              - HediffDef   - 必需，要应用的状态定义
+		applyImmediately       - bool        - 默认true，是否立即赋予状态
 		applyOnce              - bool        - 默认false，是否只赋予一次状态
 		
 		================================================================================
@@ -43,7 +43,7 @@
 		requiredWeathers       - List<string>- 特定天气列表（如Rain, Fog, DryThunderstorm等）
 		requiredGameConditions - List<string>- 需要的游戏事件列表（GameConditions的defName）
 		onlyWhenSick           - bool        - 默认false，仅在生病时触发
-		requiredHediffs        - List<string>- 需要的健康状态列表（HediffDef的defName）
+		requiredHediffs        - List<string>- 需要的状态列表（HediffDef的defName）
 		requiredColonyTraits   - List<string>- 需要殖民地中存在的特性列表（TraitDef的defName）
 		minMood                - float       - 默认-101，心情值最小值（-100到100）
 		maxMood                - float       - 默认101，心情值最大值（-100到100）
@@ -59,7 +59,7 @@
 		intervalTicks          - int         - 默认0，周期触发间隔（>0时启用周期模式）
 		
 		================================================================================
-		【健康状态属性】
+		【状态属性】
 		================================================================================
 		durationTicks          - int         - 默认-1，持续时间（-1=永久，>0=指定Tick数）
 		checkIntervalOverride  - int         - 默认-1，检查间隔覆盖（>0时使用指定间隔）
@@ -92,19 +92,19 @@
 		注意：这是示例文件，特性使用很低的commonality(0)不会在正常游戏中生成
 		================================================================================
 	-->
-	
-	
-	<!-- ===== 特性健康状态免疫组件使用说明 ===== -->
 	<!--
-		这套系统允许特性免疫特定的健康状态，可配置免疫列表和通知选项。
+	    ================================================================================
+		QING_Traits.TraitHediffImmunityExtension 特性状态免疫组件使用说明
+		================================================================================
+		这套系统允许特性免疫特定的状态，可配置免疫列表和通知选项。
 		使用方法：在TraitDef中添加<modExtensions>标签，包含TraitHediffImmunityExtension配置。
 
 		基本结构：
 		<modExtensions>
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
 				<immuneHediffs>
-					<li>健康状态1</li>
-					<li>健康状态2</li>
+					<li>状态1</li>
+					<li>状态2</li>
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
 				 <customImmunityMessage>自定义通知消息key</customImmunityMessage>
@@ -113,7 +113,7 @@
 
 		配置参数说明：
 		
-		1. immuneHediffs (可选) - 免疫的健康状态定义列表
+		1. immuneHediffs (可选) - 免疫的状态定义列表
 		   示例：
 		   <immuneHediffs>
 			   <li>Malaria</li>
@@ -178,12 +178,10 @@
 		翻译key消息翻译示例：
 		<QING_PsychicImmunity_Message>{PAWN} 对精神波动免疫</QING_PsychicImmunity_Message>
 	-->
-
-
-
-
-		<!-- ===== 通用特性攻击效果组件使用说明 ===== -->
 	<!--
+	    ================================================================================
+		QING_Traits.CompProperties_TraitAttackEffect 通用特性攻击效果组件使用说明
+		================================================================================
 		这套系统允许特性在攻击时自动对目标施加Hediff效果（如酸蚀、烧伤、中毒等）。
 		使用方法：在TraitDef中添加<modExtensions>标签，包含CompProperties_TraitAttackEffect配置。
 	
@@ -259,5 +257,4 @@
 		</li>
 	-->
 	<!-- 攻击时有20%概率施加酸蚀，15%概率施加烧伤 -->
-	
 </Defs>

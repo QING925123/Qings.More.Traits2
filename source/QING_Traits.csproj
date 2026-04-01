@@ -134,10 +134,16 @@
     <Compile Include="Utilities\StackLimitFixer_堆叠限制修复.cs" />
     <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
+    <Compile Include="Utilities\EnvironmentDetector_环境检测工具.cs" />
+    <Compile Include="Utilities\Frameworks_Usage_Example.cs" />
+    <Compile Include="Utilities\BehaviorManager_行为管理工具.cs" />
+    <Compile Include="Utilities\TraitBatchProcessor_特性批量处理器.cs" />
+    <Compile Include="Utilities\EventManager_事件管理器.cs" />
+    <Compile Include="Utilities\TraitCacheSystem_特性缓存系统.cs" />
     
     <!-- JobDrivers工作驱动 -->
     <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
-    <Compile Include="JobDrivers\JobDriver_UseBoneKey.cs" />
+
     
     <!-- QuestNodes任务节点 -->
     <Compile Include="QuestNodes\QuestNode_增强囚犯.cs" />
@@ -169,19 +175,21 @@
     <Compile Include="HediffComps\HediffComp_洞察检测.cs" />
     <Compile Include="HediffComps\HediffComp_医疗组件.cs" />
     <Compile Include="HediffComps\HediffComp_自动修复.cs" />
-    <Compile Include="HediffComps\HediffComp_殉爆.cs" />
-    <Compile Include="HediffComps\HediffComp_QING_GiveHediff_赋予健康状态.cs" />
-    <Compile Include="HediffComps\HediffComp_QING_GiveSufferingPoints_获取苦难点.cs" />
-    <Compile Include="HediffComps\HediffComp_QING_EventCounter_事件计数器.cs" />
+    <Compile Include="HediffComps\HediffComp_死亡效果管理器.cs" />
     <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
     <Compile Include="HediffComps\HediffComp_QING_TraitBond.cs" />
     <Compile Include="HediffComps\HediffComp_伤害触发器.cs" />
     <Compile Include="HediffComps\HediffComp_QING_ResourceRegen.cs" />
+    <Compile Include="HediffComps\HediffComp_事件计数器.cs" />
+    <Compile Include="HediffComps\HediffComp_赋予健康状态.cs" />
     
     <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
     <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
     <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
+    <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
+    <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
+    <Compile Include="Components\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
 
     <!-- HediffCompProperties健康状态组件属性类 -->
     <Compile Include="HediffCompProperties\HediffCompProperties_酸蚀.cs" />
@@ -189,7 +197,8 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_洞察检测.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_医疗组件.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_自动修复.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_殉爆.cs" />
+
+    <Compile Include="HediffCompProperties\HediffCompProperties_死亡效果管理器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_交叉火力网.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
 
@@ -202,11 +211,10 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_清剿令.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveHediff_赋予健康状态.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_QING_GiveSufferingPoints_获取苦难点.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_QING_EventCounter_事件计数器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_羁绊.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_事件计数器.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_赋予健康状态.cs" />
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
@@ -231,6 +239,7 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_音乐共鸣.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_虔信.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_心慈手软.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_物质主义.cs" />
 
     
     <!-- Abilities技能类 -->
@@ -246,6 +255,8 @@
     <Compile Include="Abilities\Ability_随身血浆.cs" />
     <Compile Include="Abilities\Ability_召唤商队.cs" />
     <Compile Include="Abilities\Ability_自我复制.cs" />
+    <Compile Include="Abilities\Ability_基因剥离.cs" />
+
     
     <!-- Traits 特性（保持中文命名） -->
     <Compile Include="Traits\特性 鸿图华构.cs" />
@@ -278,7 +289,9 @@
     <Compile Include="Patches\Patch_技能遗忘速度.cs" />
     <Compile Include="Patches\Patch_技能描述补丁.cs" />
     <Compile Include="Patches\Patch_TraitHediffImmunity特性健康状态免疫补丁.cs" />
-    <Compile Include="Patches\Patch_无泪之眼.cs" />
+
+    <Compile Include="Patches\Patch_情绪化.cs" />
+    <Compile Include="Patches\Patch_肉仆双生妊娠.cs" />
 
     
     <!-- Items物品类 -->
@@ -286,12 +299,24 @@
     <Compile Include="Items\Item_特性提取剂.cs" />
     <Compile Include="Items\Item_特性移除剂.cs" />
     <Compile Include="Items\Item_超凡特性提取剂.cs" />
-    <Compile Include="Items\Item_骨头钥匙.cs" />
-    <Compile Include="Items\Item_忘川茗.cs" />
-    <Compile Include="Items\Item_回声瓶.cs" />
+
     
     <!-- MentalStates精神状态类 -->
     <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
+    
+    <!-- ConditionCheckers 条件检测器系统 -->
+    <Compile Include="ConditionCheckers\ConditionCheckerBase_条件检测器基类.cs" />
+    <Compile Include="ConditionCheckers\IConditionChecker_条件检测器接口.cs" />
+    <Compile Include="ConditionCheckers\ConditionCheckContext_检测上下文.cs" />
+    <Compile Include="ConditionCheckers\ConditionCheckerDef_条件检测器Def.cs" />
+    <Compile Include="ConditionCheckers\ConditionCheckerRegistry_条件检测器注册中心.cs" />
+    <Compile Include="ConditionCheckers\GameComponent_ConditionChecker_条件检测器游戏组件.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTimeChecker_时间累计检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTemperatureChecker_温度检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRoomChecker_房间环境检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNeedChecker_需求状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnThoughtChecker_思想状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnHediffChecker_健康状态检测器.cs" />
     
     <!-- TraitRaritySystem 特性稀有度系统 -->
     <Compile Include="TraitRaritySystem\RarityType.cs" />
@@ -306,52 +331,6 @@
     <Compile Include="ShieldSystem\ShieldResourceType.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategies.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategyFactory.cs" />
-    
-    <!-- Storytellers 叙事者系统 -->
-    <Compile Include="Storytellers\Storytellers_GameComponent_游戏组件.cs" />
-    <Compile Include="Storytellers\StorytellerUtility_工具类.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_奖励事件.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_难度升级袭击.cs" />
-    <Compile Include="Storytellers\Storytellers_IncidentWorker_特殊商队.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_CrowGaze.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_HarvestBetrayal.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_AnimalMadness.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_BuildingSigh.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_MemoryLoss.cs" />
-    <Compile Include="Storytellers\Punishment\Storytellers_IncidentWorker_Punishment_TimeWound.cs" />
-    <Compile Include="Storytellers\Storytellers_Patch_补丁.cs" />
-    <Compile Include="Storytellers\DebugTools_调试工具.cs" />
-    <Compile Include="Storytellers\DebugKeyHandler_快捷键处理.cs" />
-    <Compile Include="Storytellers\SufferingWindow.cs" />
-    <Compile Include="Storytellers\SufferingWindow主窗口类.cs" />
-    <Compile Include="Storytellers\SufferingWindow详情页.cs" />
-    <Compile Include="Storytellers\SufferingWindow兑换页.cs" />
-    <Compile Include="Storytellers\SufferingWindow挑战页.cs" />
-    <Compile Include="Storytellers\SufferingWindow事件页.cs" />
-    <Compile Include="Storytellers\SufferingWindow仪式页.cs" />
-    <Compile Include="Storytellers\SufferingWindow辅助方法.cs" />
-    <Compile Include="Storytellers\QING_MainButtonWorker_QingMing.cs" />
-    <Compile Include="Storytellers\Window_QingMingRewardChoice.cs" />
-    <Compile Include="Storytellers\Letter_QingMingPostponedReward_延后奖励信件.cs" />
-    <Compile Include="Storytellers\SufferingPointEventListener.cs" />
-    
-    <!-- Storytellers 事件监听器系统（重构） -->
-    <Compile Include="Storytellers\ISufferingEventListener.cs" />
-    <Compile Include="Storytellers\SufferingEventContext.cs" />
-    <Compile Include="Storytellers\SufferingEventListenerBase.cs" />
-    <Compile Include="Storytellers\SufferingEventListenerRegistry.cs" />
-    <Compile Include="Storytellers\EventListeners\InjuryEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\DeathEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\IllnessEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\AnimalDeathEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\AnimalSickEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\FamilyLossEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\RaidEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\MechClusterEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\AirstrikeEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\ThreatLevelIncreaseEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\RewardRefusedEventListener.cs" />
-    <Compile Include="Storytellers\EventListeners\RiskyGambleEventListener.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

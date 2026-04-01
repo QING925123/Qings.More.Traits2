@@ -78,7 +78,7 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 狼吞虎咽 - 能力定义 - 范例 -->
+	<!-- 狼吞虎咽 -->
 	<AbilityDef>
 		<defName>Ability_Eat_efficiently</defName>
 		<label>狼吞虎咽</label>
@@ -103,7 +103,6 @@
 		</statBases>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 动词类：施法能力 -->
 			<!-- 施法前摇时间，单位：秒（必需） -->
 			<warmupTime>3</warmupTime>
 			<!-- 施法范围（0表示只能对自己施放） -->
@@ -854,6 +853,75 @@
 		</comps>
 	</AbilityDef>
 	
+	<!-- 凝神静气 -->
+	<AbilityDef>
+		<defName>QING_Ability_ConcentrateCalm</defName>
+		<label>凝神静气</label>
+		<description>呼吸渐缓，杂念消退，周遭声响变得清晰而遥远，自身意念逐渐合一，使自身所有近战攻击附带眩晕效果。</description>
+		<iconPath>UI/Abilities/ConcentrateCalm</iconPath>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
 	
+		<targetRequired>false</targetRequired>
+		<cooldownTicksRange>1200000</cooldownTicksRange>
+		<statBases>
+			<Ability_Duration>150</Ability_Duration>
+		</statBases>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>0</range>
+			<drawAimPie>False</drawAimPie>
+			<warmupTime>4</warmupTime>
+			<requireLineOfSight>false</requireLineOfSight>
+			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+				<!-- 只能对自己施放 -->
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_AbilityGiveHediff">
+				<compClass>CompAbilityEffect_GiveHediff</compClass>
+				<!-- 要给予的状态效果定义 -->
+				<hediffDef>QING_Hediff_PowerfulHeavy</hediffDef>
+				<!-- 仅应用于自身 -->
+				<onlyApplyToSelf>true</onlyApplyToSelf>
+			</li>
+		</comps>
+	</AbilityDef>
+	
+	<!-- 基因剥离技能定义 -->
+	<AbilityDef>
+		<defName>QING_Ability_GeneStrip</defName>
+		<label>基因剥离</label>
+		<description>从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。</description>
+		<iconPath>UI/Abilities/GeneStrip</iconPath>
+		<hostile>false</hostile>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<targetRequired>false</targetRequired>
+		<cooldownTicksRange>480000</cooldownTicksRange>
+		<!-- 施法参数 -->
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>0</range>
+			<drawAimPie>False</drawAimPie>
+			<warmupTime>2.0</warmupTime>
+			<requireLineOfSight>false</requireLineOfSight>
+			<!-- 非中断的自我施法 -->
+			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+			<!-- 目标参数 -->
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+			</targetParams>
+		</verbProperties>
+		<!-- 技能效果组件 -->
+		<comps>
+			<li Class="QING_Traits.CompProperties_AbilityGeneStrip">
+				<showMessage>true</showMessage>
+			</li>
+		</comps>
+	</AbilityDef>
 	
 </Defs>

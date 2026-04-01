@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Defs>
-
 	<!-- 异常特性 -->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>RimWorld_RarityList_UR</defName>
@@ -22,7 +21,6 @@
 		<defName>RimWorld_RarityList_SR</defName>
 		<rarity>SR</rarity>
 		<traitDefNames>
-			
 			<li>Bloodlust</li>
 			<!-- 嗜血 -->
 			<li>Tough</li>
@@ -58,7 +56,6 @@
 		<traitDefNames>
 			<li>ShootingAccuracy</li>
 			<!-- 冷枪手 -->
-			
 			<li>Ascetic</li>
 			<!-- 苦行者 -->
 			<li>Brawler</li>
@@ -98,11 +95,10 @@
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!-- 普通特性 -->
-		<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>RimWorld_RarityList_N</defName>
 		<rarity>N</rarity>
 		<traitDefNames>
-			
 			<li MayRequire="Ludeon.RimWorld.Biotech">Recluse</li>
 			<!-- 隐居者 -->
 			<li>Abrasive</li>
@@ -131,7 +127,6 @@
 			<!-- 纯粹主义 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
-	
 	<!-- 劣等特性 -->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>RimWorld_RarityList_B</defName>
@@ -185,12 +180,7 @@
 			<!-- 慢性子 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
-	
-	
-	
-	
 	<!--============================== Anomaly特性 ==============================-->
-
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>Anomaly_RarityList_SSR</defName>
 		<rarity>SSR</rarity>
@@ -199,7 +189,7 @@
 			<li MayRequire="Ludeon.RimWorld.Anomaly">PerfectMemory</li>
 			<!-- 博闻强识 -->
 			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
-			<!-- 极致体能（异象DLC）-->
+			<!-- 极致体能 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -231,9 +221,4 @@
 			<!-- 痴迷虚空 -->
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
-	
-	
-	
-	
-	
 </Defs>

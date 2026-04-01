@@ -173,7 +173,7 @@
 		<degreeDatas>
 			<li>
 				<label>肉仆</label>
-				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。</description>
+				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt;多胎妊娠&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->

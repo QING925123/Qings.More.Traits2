@@ -360,6 +360,38 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	
+	<!-- ===================== 物质主义 ===================== -->
+	<!-- 白银数量检测心情：根据殖民地白银数量调整心情 -->
+	<ThoughtDef>
+		<defName>QING_WZZY_SilverWealth</defName>
+		<workerClass>QING_Traits.ThoughtWorker_WZZY_Silver</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_WZZY</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0: 白银 < 3000，心情-10 -->
+			<li>
+				<label>财富匮乏</label>
+				<description>殖民地的白银储备太少了！这种贫穷让我感到不安和焦虑。（白银 ＜3000）</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<!-- 阶段1: 白银 3000-10000，心情0 -->
+			<li>
+				<label>财富适中</label>
+				<description>殖民地的白银储备还算过得去，至少不用担心明天吃什么。（3000＜白银 ＜10000）</description>
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+			<!-- 阶段2: 白银 > 10000，心情+5 -->
+			<li>
+				<label>财富充裕</label>
+				<description>看到殖民地拥有如此多的白银，我感到无比满足和安心。（白银 ＞10000）</description>
 
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 
 </Defs>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--=============================================================== Death Effect Manager ==========================================================-->
+	
+	<!-- Death effect type labels -->
+	<QING_DeathEffect_Explosion>Explosion</QING_DeathEffect_Explosion>
+	<QING_DeathEffect_Status>Status</QING_DeathEffect_Status>
+	<QING_DeathEffect_Mood>Mood</QING_DeathEffect_Mood>
+	<QING_DeathEffect_Visual>Visual</QING_DeathEffect_Visual>
+	
+	<!-- Death effect status display -->
+	<QING_DeathEffect_Explosion_Label>Explosion({0} radius, {1} damage)</QING_DeathEffect_Explosion_Label>
+	<QING_DeathEffect_Status_Label>{0}({1} radius)</QING_DeathEffect_Status_Label>
+	<QING_DeathEffect_Mood_Label>{0}(Mood +{1})</QING_DeathEffect_Mood_Label>
+	<QING_DeathEffect_Visual_Label>{0}({1} radius)</QING_DeathEffect_Visual_Label>
+	
+	<!-- Status display prefix -->
+	<QING_DeathEffect_Status_Prefix>On Death: {0}</QING_DeathEffect_Status_Prefix>
+	<QING_DeathEffect_Description>Triggers on death: {0}</QING_DeathEffect_Description>
+	
+	<!-- Error messages -->
+	<QING_DeathEffect_Error_Execution>Death effect execution error</QING_DeathEffect_Error_Execution>
+	<QING_DeathEffect_Error_UnknownEffect>Unknown death effect type</QING_DeathEffect_Error_UnknownEffect>
+</LanguageData>

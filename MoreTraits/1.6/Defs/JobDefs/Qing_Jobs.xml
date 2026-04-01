@@ -29,25 +29,6 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
-  <JobDef>
-    <defName>QING_UseBoneKey</defName>
-    <driverClass>QING_Traits.JobDriver_UseBoneKey</driverClass>
-    <reportString>正在使用骨头钥匙。</reportString>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
-
-  <JobDef>
-    <defName>QING_UseWangchuanTea</defName>
-    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
-    <reportString>正在使用忘川茗。</reportString>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
-
-  <JobDef>
-    <defName>QING_UseEchoVial</defName>
-    <driverClass>QING_Traits.JobDriver_TraitInteract</driverClass>
-    <reportString>正在使用回声瓶。</reportString>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
+  
 
 </Defs>

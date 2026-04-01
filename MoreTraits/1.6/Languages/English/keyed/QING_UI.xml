@@ -36,29 +36,5 @@
 	<!-- 健康状态免疫通知 / Hediff Immunity Notification -->
 	<QING_TraitHediffImmunity_ImmuneMessage>{0} is immune to {1}</QING_TraitHediffImmunity_ImmuneMessage>
 
-	<!-- 技能选择对话框 / Skill Selection Dialog -->
-	<QING_SkillSelect_Header>Using {0} - {1} {2}</QING_SkillSelect_Header>
-	<QING_SkillSelect_Description>Current Level: {0}
-After Use: {1}
-New Passion Level: {2}</QING_SkillSelect_Description>
-	<QING_SkillSelect_NoSelection>Please select a skill</QING_SkillSelect_NoSelection>
-
-	<!-- 忘川茗相关 / Wangchuan Tea Related -->
-	<QING_WangchuanTea_NoValidSkills>Target has no skills level 3 or above</QING_WangchuanTea_NoValidSkills>
-	<QING_WangchuanTea_NoSkills>Target has no skills</QING_WangchuanTea_NoSkills>
-	<QING_WangchuanTea_NoHighLevelSkills>Target has no high enough level skills</QING_WangchuanTea_NoHighLevelSkills>
-	<QING_Message_PrepareUseWangchuanTea>Preparing to use Wangchuan Tea on {0}, affecting their {1} skill</QING_Message_PrepareUseWangchuanTea>
-	<QING_Message_UseWangchuanTeaSuccess>{0} successfully used Wangchuan Tea on {1}
-{2} skill level changed to {3}
-New passion level: {4}</QING_Message_UseWangchuanTeaSuccess>
-
-	<!-- 回声瓶相关 / Echo Vial Related -->
-	<QING_EchoVial_HumanOnly>Can only be used on humans</QING_EchoVial_HumanOnly>
-	<QING_EchoVial_NonHostileOnly>Can only be used on non-hostile targets</QING_EchoVial_NonHostileOnly>
-	<QING_EchoVial_Dead>Target is dead</QING_EchoVial_Dead>
-	<QING_EchoVial_NoMap>Target is not on the map</QING_EchoVial_NoMap>
-	<QING_Message_PrepareUseEchoVial>Preparing to use Echo Vial on {0}</QING_Message_PrepareUseEchoVial>
-	<QING_Message_UseEchoVialSuccess>{0} successfully used Echo Vial on {1}
-An ability-less clone has been created</QING_Message_UseEchoVialSuccess>
-	<QING_Message_UseEchoVialFail>Failed to use Echo Vial</QING_Message_UseEchoVialFail>
+	
 </LanguageData>
