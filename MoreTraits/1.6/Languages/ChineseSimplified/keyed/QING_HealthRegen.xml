@@ -11,4 +11,7 @@
 	<QING_HealthRegen_ValueType_Mood>心情</QING_HealthRegen_ValueType_Mood>
 	<QING_HealthRegen_ValueType_Joy>娱乐</QING_HealthRegen_ValueType_Joy>
 	<QING_HealthRegen_ValueType_Beauty>美感</QING_HealthRegen_ValueType_Beauty>
+	<QING_HealthRegen_ValueType_Outdoors>户外</QING_HealthRegen_ValueType_Outdoors>
+	<QING_HealthRegen_ValueType_Indoors>室内</QING_HealthRegen_ValueType_Indoors>
+	<QING_HealthRegen_ValueType_MechEnergy>机械能量</QING_HealthRegen_ValueType_MechEnergy>
 </LanguageData>

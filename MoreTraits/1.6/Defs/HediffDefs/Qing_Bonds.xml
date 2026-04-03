@@ -1,7 +1,103 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 羁绊生产健康状态组件功能说明（未统一组件） ============================================= -->
-
+<!-- ============================================= 羁绊健康状态组件使用说明============================================= -->
+<!--
+  羁绊组件 (QING_TraitBond) 使用说明
+  
+  一、组件类型
+    1. 多特性模式 (MultiTrait) - 默认模式
+       - 功能：检查多个不同特性的持有者
+       - 特点：每个殖民者只能贡献一个特性
+       - 适用场景：不同特性之间的羁绊
+    
+    2. 单特性模式 (SingleTrait)
+       - 功能：计算单个特性的持有者数量
+       - 特点：统计所有拥有该特性的殖民者
+       - 适用场景：同一特性的多人联动
+  
+  二、基本配置
+  
+  通用参数：
+  - checkIntervalTicks: 检查间隔的游戏刻数（默认5000刻 ≈ 8.33游戏小时）
+  - highlightColor: 已激活特性的高亮颜色（格式：R,G,B）
+  - showMessage: 是否显示消息通知（默认true）
+  
+  阶段配置 (stages)：
+  - minTraitCount: 达到此等级需要的最小特性数量
+  - severity: 达到此等级时的严重度（0-1）
+  - message/messageKey: 达到此等级时显示的消息（message优先于messageKey）
+  - messageType: 消息类型（PositiveEvent/NeutralEvent/NegativeEvent等）
+  - description/descriptionKey: 此等级的描述文本（description优先于descriptionKey）
+  
+  三、多特性模式配置示例
+  
+  <li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+    <mode>MultiTrait</mode>
+    <checkIntervalTicks>5000</checkIntervalTicks>
+    <highlightColor>0,255,0</highlightColor>
+    <bondTraits>
+      <li>TraitDefName1</li>
+      <li>TraitDefName2</li>
+      <li>TraitDefName3</li>
+    </bondTraits>
+    <stages>
+      <li>
+        <minTraitCount>1</minTraitCount>
+        <severity>0</severity>
+        <message>未激活</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+      <li>
+        <minTraitCount>3</minTraitCount>
+        <severity>0.6</severity>
+        <message>已激活！</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+    </stages>
+  </li>
+  
+  四、单特性模式配置示例
+  
+  <li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+    <mode>SingleTrait</mode>
+    <singleTraitDefName>TraitDefName</singleTraitDefName>
+    <checkIntervalTicks>5000</checkIntervalTicks>
+    <highlightColor>255,128,0</highlightColor>
+    <stages>
+      <li>
+        <minTraitCount>1</minTraitCount>
+        <severity>0</severity>
+        <message>未激活</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+      <li>
+        <minTraitCount>3</minTraitCount>
+        <severity>0.333</severity>
+        <message>一级激活！</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+      <li>
+        <minTraitCount>6</minTraitCount>
+        <severity>0.666</severity>
+        <message>二级激活！</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+      <li>
+        <minTraitCount>9</minTraitCount>
+        <severity>1.0</severity>
+        <message>三级激活！</message>
+        <messageType>PositiveEvent</messageType>
+      </li>
+    </stages>
+  </li>
+  
+  五、注意事项
+  - severity值应与HediffDef的stages中的minSeverity对应
+  - 消息通知仅在等级发生变化时显示
+  - 非殖民者不会触发更新，严重度锁定为1
+  - 无地图时，殖民者严重度也锁定为1
+-->
 <Defs>
+	<!-- ==================================================================多特性模式================================================================== -->
 	<!-- 通用羁绊组件示例 - 帝国流亡者羁绊 -->
 	<HediffDef>
 		<defName>QING_EmpireFugitiveResonance</defName>
@@ -19,10 +115,10 @@
 				<highlightColor>0,255,0</highlightColor>
 				<bondTraits>
 					<li>QING_DGTJF_JS</li>
-			        <li>QING_DGTJF_QS</li>
-			        <li>QING_DGTJF_JY</li>
-		        	<li>QING_DGTJF_NC</li>
-		        	<li>QING_DGTJF_NM</li>
+					<li>QING_DGTJF_QS</li>
+					<li>QING_DGTJF_JY</li>
+					<li>QING_DGTJF_NC</li>
+					<li>QING_DGTJF_NM</li>
 				</bondTraits>
 				<stages>
 					<li>
@@ -117,11 +213,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-
-
-
 	<!-- 机械师网络羁绊 -->
-
 	<HediffDef>
 		<defName>QING_MechanistNetworkResonance</defName>
 		<label>机械师网络羁绊</label>
@@ -136,12 +228,12 @@
 			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
 				<checkIntervalTicks>5000</checkIntervalTicks>
 				<highlightColor>0,255,0</highlightColor>
-				<bondTraits>    
+				<bondTraits>
 					<li>QING_CDYS</li>
-			        <li>QING_FKHX</li>
-			        <li>QING_CZHX</li>
-		        	<li>QING_YSXY</li>
-		        	<li>QING_WWTX</li>
+					<li>QING_FKHX</li>
+					<li>QING_CZHX</li>
+					<li>QING_YSXY</li>
+					<li>QING_WWTX</li>
 				</bondTraits>
 				<stages>
 					<li>
@@ -197,7 +289,106 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 交叉火力网 -->
+	<!-- 匠师同盟 -->
+	<HediffDef>
+		<defName>QING_CraftsmanAlliance</defName>
+		<label>匠师同盟</label>
+		<description>当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<!-- 匠师蓝 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+				<highlightColor>0,255,0</highlightColor>
+				<bondTraits>
+					<li>QING_CSCJ</li>
+					<li>QING_CYFS</li>
+					<li>QING_YJZS</li>
+					<li>QING_DQRZ</li>
+					<li>QING_JYFS</li>
+				</bondTraits>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<messageKey>"匠师同盟"已解散。匠师们各自分散，曾经的协作精神暂时熄灭了。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"未激活 (等级一)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.6</severity>
+						<messageKey>"匠师同盟"已激活！三位匠师的技艺相互辉映，为殖民地带来了创造力的火花。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"已激活 (等级二)</descriptionKey>
+					</li>
+					<li>
+						<minTraitCount>5</minTraitCount>
+						<severity>1.0</severity>
+						<messageKey>"匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<descriptionKey>"匠师同盟"已激活 (等级三)</descriptionKey>
+					</li>
+				</stages>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：严重程度 0%-59% - 少于3个不同匠师 -->
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>技艺未聚</label>
+				<!-- 无效果 -->
+			</li>
+			<!-- 阶段1：严重程度 60%-99% - 3-4个不同匠师 -->
+			<li>
+				<label>技艺共鸣</label>
+				<minSeverity>0.6</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!-- 全局工作速度+10% -->
+					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
+					<!-- 普通劳动速度+10% -->
+					<GlobalLearningFactor>0.05</GlobalLearningFactor>
+					<!-- 全局学习系数+5% -->
+				</statOffsets>
+				<statFactors>
+					<ResearchSpeed>1.05</ResearchSpeed>
+					<!-- 研究速度+5% -->
+					<ConstructionSpeed>1.05</ConstructionSpeed>
+					<!-- 建造速度+5% -->
+				</statFactors>
+			</li>
+			<!-- 阶段2：严重程度 100% - 5个不同匠师 -->
+			<li>
+				<label>匠师殿堂（有5%几率制作/制造品质+1）</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+					<!-- 全局工作速度+20% -->
+					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
+					<!-- 普通劳动速度+15% -->
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<!-- 全局学习系数+10% -->
+					<CarryingCapacity>20</CarryingCapacity>
+					<!-- 携带能力+20 -->
+				</statOffsets>
+				<statFactors>
+					<ResearchSpeed>1.1</ResearchSpeed>
+					<!-- 研究速度+10% -->
+					<ConstructionSpeed>1.1</ConstructionSpeed>
+					<!-- 建造速度+10% -->
+					<HackingSpeed>1.1</HackingSpeed>
+					<!-- 破解速度+10% -->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ==================================================================单特性模式================================================================== -->
+	<!-- 交叉火力网 - 使用羁绊组件的SingleTrait模式（新） -->
 	<HediffDef>
 		<defName>QING_CrossfireNetwork</defName>
 		<label>交叉火力网</label>
@@ -209,12 +400,37 @@
 		<everCurableByItem>false</everCurableByItem>
 		<tendable>false</tendable>
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_CrossfireNetwork">
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+				<mode>SingleTrait</mode>
+				<singleTraitDefName>QING_QHFB</singleTraitDefName>
 				<checkIntervalTicks>5000</checkIntervalTicks>
-				<minForStage1>3</minForStage1>
-				<minForStage2>6</minForStage2>
-				<minForStage3>9</minForStage3>
-				<maxForFull>9</maxForFull>
+				<highlightColor>255,128,0</highlightColor>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<message>火力网 未激活</message>
+						<messageType>PositiveEvent</messageType>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.333</severity>
+						<message>交叉火力Ⅰ已激活！3名铅火风暴持有者形成了基础交叉火力网！</message>
+						<messageType>PositiveEvent</messageType>
+					</li>
+					<li>
+						<minTraitCount>6</minTraitCount>
+						<severity>0.666</severity>
+						<message>交叉火力Ⅱ已激活！6名铅火风暴持有者形成了强大的交叉火力网！</message>
+						<messageType>PositiveEvent</messageType>
+					</li>
+					<li>
+						<minTraitCount>9</minTraitCount>
+						<severity>1.0</severity>
+						<message>交叉火力Ⅲ已激活！9名铅火风暴持有者形成了完美的交叉火力网！</message>
+						<messageType>PositiveEvent</messageType>
+					</li>
+				</stages>
 			</li>
 		</comps>
 		<stages>
@@ -295,122 +511,4 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 匠师同盟 -->
-	<HediffDef>
-		<defName>QING_CraftsmanAlliance</defName>
-		<label>匠师同盟</label>
-		<description>当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
-		<!-- 匠师蓝 -->
-		<isBad>false</isBad>
-		<everCurableByItem>false</everCurableByItem>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
-				<checkIntervalTicks>5000</checkIntervalTicks>
-				<highlightColor>0,255,0</highlightColor>
-				<bondTraits>
-				    <li>QING_CSCJ</li>
-					<li>QING_CYFS</li>
-					<li>QING_YJZS</li>
-			        <li>QING_DQRZ</li>
-		        	<li>QING_JYFS</li>
-				</bondTraits>
-				<stages>
-					<li>
-						<minTraitCount>1</minTraitCount>
-						<severity>0</severity>
-						<messageKey>"匠师同盟"已解散。匠师们各自分散，曾经的协作精神暂时熄灭了。</messageKey>
-						<messageType>PositiveEvent</messageType>
-						<descriptionKey>"匠师同盟"未激活 (等级一)</descriptionKey>
-					</li>
-					<li>
-						<minTraitCount>3</minTraitCount>
-						<severity>0.6</severity>
-						<messageKey>"匠师同盟"已激活！三位匠师的技艺相互辉映，为殖民地带来了创造力的火花。</messageKey>
-						<messageType>PositiveEvent</messageType>
-						<descriptionKey>"匠师同盟"已激活 (等级二)</descriptionKey>
-					</li>
-					<li>
-						<minTraitCount>5</minTraitCount>
-						<severity>1.0</severity>
-						<messageKey>"匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。</messageKey>
-						<messageType>PositiveEvent</messageType>
-						<descriptionKey>"匠师同盟"已激活 (等级三)</descriptionKey>
-					</li>
-				</stages>
-			</li>
-		</comps>
-		<stages>
-			<!-- 阶段0：严重程度 0%-59% - 少于3个不同匠师 -->
-			<li>
-				<minSeverity>0</minSeverity>
-				<label>技艺未聚</label>
-				<!-- 无效果 -->
-			</li>
-			<!-- 阶段1：严重程度 60%-99% - 3-4个不同匠师 -->
-			<li>
-				<label>技艺共鸣</label>
-				<minSeverity>0.6</minSeverity>
-				<statOffsets>
-					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
-					<!-- 全局工作速度+10% -->
-					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
-					<!-- 普通劳动速度+10% -->
-					<GlobalLearningFactor>0.05</GlobalLearningFactor>
-					<!-- 全局学习系数+5% -->
-				</statOffsets>
-				<statFactors>
-					<ResearchSpeed>1.05</ResearchSpeed>
-					<!-- 研究速度+5% -->
-					<ConstructionSpeed>1.05</ConstructionSpeed>
-					<!-- 建造速度+5% -->
-				</statFactors>
-			</li>
-			<!-- 阶段2：严重程度 100% - 5个不同匠师 -->
-			<li>
-				<label>匠师殿堂（有5%几率制作/制造品质+1）</label>
-				<minSeverity>1.0</minSeverity>
-				<statOffsets>
-					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
-					<!-- 全局工作速度+20% -->
-					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
-					<!-- 普通劳动速度+15% -->
-					<GlobalLearningFactor>0.1</GlobalLearningFactor>
-					<!-- 全局学习系数+10% -->
-					<CarryingCapacity>20</CarryingCapacity>
-					<!-- 携带能力+20 -->
-				</statOffsets>
-				<statFactors>
-					<ResearchSpeed>1.1</ResearchSpeed>
-					<!-- 研究速度+10% -->
-					<ConstructionSpeed>1.1</ConstructionSpeed>
-					<!-- 建造速度+10% -->
-					<HackingSpeed>1.1</HackingSpeed>
-					<!-- 破解速度+10% -->
-				</statFactors>
-			</li>
-		</stages>
-	</HediffDef>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </Defs>

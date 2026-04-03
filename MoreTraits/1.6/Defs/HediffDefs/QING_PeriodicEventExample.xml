@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+================================================================================
+周期性事件触发组件使用说明
+================================================================================
+
+组件类名：HediffComp_QING_PeriodicEvent
+属性类名：HediffCompProperties_QING_PeriodicEvent
+
+【功能简介】
+这个组件用于为健康状态添加周期性事件触发功能，支持多种事件类型和触发条件。
+
+【使用方法】
+在HediffDef的comps节点中添加以下配置：
+
+<comps>
+  <li Class="QING_Traits.HediffCompProperties_QING_PeriodicEvent">
+    <eventConfigs>
+    在这里添加事件配置 
+    </eventConfigs>
+  </li>
+</comps>
+
+【事件类型（eventType）】
+1. GenerateQuest - 生成随机任务
+2. TriggerIncident - 触发特定事件（如袭击、太阳耀斑等）
+3. SendMessage - 发送消息
+
+【基础配置参数】
+- eventType: 事件类型（必填）
+- intervalTicks: 触发间隔，单位为Tick（60 Tick = 1秒）
+- displayText: 状态面板显示的文本（可选，支持直接写文本）
+- useRandomSelection: 是否使用随机选择模式（默认false）
+- weight: 随机选择时的权重（仅在随机模式下有效）
+
+【GenerateQuest配置参数】
+- generateRandomQuest: 是否生成随机任务（true/false）
+- questPoints: 任务点数（决定任务难度）
+
+【TriggerIncident配置参数】
+- incidentDef: 事件定义的defName（如RaidEnemy、SolarFlare等）
+- incidentPoints: 事件点数（-1表示随机点数，>=0表示固定点数）
+
+【SendMessage配置参数】
+- messageText: 消息文本（支持{PAWN}占位符，会替换为角色名字）
+
+【通用消息配置】
+- showMessage: 事件触发时是否显示消息（true/false）
+- messageText: 消息文本（支持{PAWN}占位符）
+- messageType: 消息类型（如ThreatBig威胁消息、ThreatSmall小威胁等，可选）
+
+【触发条件配置】
+- requiredWeather: 需要的天气（如Rain、SnowGentle、Blizzard等）
+- requiredGameConditions: 需要的游戏条件列表（如Eclipse日食、ToxicFallout毒雨等）
+- requireOutdoor: 需要在室外（true/false）
+- requireIndoor: 需要在室内（true/false）
+- requireDaytime: 需要白天（true/false）
+- requireNighttime: 需要夜晚（true/false）
+
+【使用示例】
+
+示例1：每15天触发一次袭击
+<li>
+  <eventType>TriggerIncident</eventType>
+  <intervalTicks>900000</intervalTicks> 15天 
+  <displayText>你的桀骜不驯引来了袭击：</displayText>
+  <incidentDef>RaidEnemy</incidentDef>
+  <incidentPoints>-1</incidentPoints> -1表示随机点数
+  <showMessage>true</showMessage>
+  <messageText>{PAWN}的桀骜不驯引来了袭击！快跑！</messageText>
+  <messageType>ThreatBig</messageType>
+</li>
+
+示例2：每10天生成一个随机任务
+<li>
+  <eventType>GenerateQuest</eventType>
+  <intervalTicks>600000</intervalTicks>  10天 
+  <displayText>你的冒险精神带来了新机遇：</displayText>
+  <generateRandomQuest>true</generateRandomQuest>
+  <questPoints>1500</questPoints>
+  <showMessage>true</showMessage>
+  <messageText>{PAWN}发现了一个新的任务机会！</messageText>
+</li>
+
+示例3：下雨时触发消息
+<li>
+  <eventType>SendMessage</eventType>
+  <intervalTicks>120000</intervalTicks> 2天 
+  <displayText>天气变化引发你的情绪：</displayText>
+  <requiredWeather>Rain</requiredWeather>
+  <requireOutdoor>true</requireOutdoor>
+  <showMessage>true</showMessage>
+  <messageText>{PAWN}在雨中感受到了大自然的力量。</messageText>
+</li>
+
+示例4：随机选择模式（按权重随机选择事件）
+<li>
+  <eventType>SendMessage</eventType>
+  <intervalTicks>120000</intervalTicks> 2天
+  <displayText>天气变化引发你的情绪：</displayText>
+  <useRandomSelection>true</useRandomSelection>
+  <weight>2.0</weight>
+  <requiredWeather>Rain</requiredWeather>
+  <requireOutdoor>true</requireOutdoor>
+  <showMessage>true</showMessage>
+  <messageText>{PAWN}在雨中感受到了大自然的力量。</messageText>
+</li>
+<li>
+  <eventType>SendMessage</eventType>
+  <intervalTicks>120000</intervalTicks> 
+  <displayText>天气变化引发你的情绪：</displayText>
+  <useRandomSelection>true</useRandomSelection>
+  <weight>1.0</weight>
+  <requiredWeather>SnowGentle</requiredWeather>
+  <requireOutdoor>true</requireOutdoor>
+  <showMessage>true</showMessage>
+  <messageText>{PAWN}在雪中感受到了宁静。</messageText>
+</li>
+
+【注意事项】
+1. intervalTicks的单位是Tick，60 Tick = 1秒，3600 Tick = 1分钟，216000 Tick = 1小时，5184000 Tick = 1天
+2. requiredWeather的值必须是RimWorld中存在的WeatherDef的defName（如Rain、SnowGentle、Blizzard等）
+3. requiredGameConditions的值必须是RimWorld中存在的GameConditionDef的defName（如Eclipse、ToxicFallout等）
+4. incidentDef的值必须是RimWorld中存在的IncidentDef的defName（如RaidEnemy、SolarFlare等）
+5. messageText支持{PAWN}占位符，会自动替换为角色的名字
+6. 随机选择模式下，所有配置必须具有相同的intervalTicks和useRandomSelection=true
+7. 状态面板显示的信息不包含消息内容，只显示事件类型、触发间隔、剩余时间等关键信息
+
+【常见天气定义（WeatherDef）】
+- Clear: 晴天
+- Rain: 雨
+- SnowGentle: 小雪
+- SnowHard: 大雪
+- Blizzard: 暴风雪
+- Fog: 雾
+- Windy: 大风
+- DryThunderstorm: 干雷暴
+- Thunderstorm: 雷暴
+- Flashstorm: 闪电风暴
+- ToxicFallout: 毒雨（游戏条件）
+- HeatWave: 热浪
+- ColdSnap: 寒潮
+
+【常见游戏条件（GameConditionDef）】
+- Eclipse: 日食
+- ToxicFallout: 毒雨
+- VolcanicWinter: 火山冬天
+- HeatWave: 热浪
+- ColdSnap: 寒潮
+- Flashstorm: 闪电风暴
+- SolarFlare: 太阳耀斑
+
+【常见事件定义（IncidentDef）】
+- RaidEnemy: 敌对袭击
+- SolarFlare: 太阳耀斑
+- Tornado: 龙卷风
+- FarmAnimalsWanderIn: 野生动物进入
+- CaravanArrival: 商队到达
+- TravelerGroup: 旅行者到达
+- VisitorGroup: 访客到达
+- RefugeeChase: 难民追逐
+- ShipPartCrash: 飞船部件坠毁
+- ManhunterPack: 疯狂动物群
+
+================================================================================
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_ClearanceOrder</defName>
+		<label>清剿令</label>
+		<description>一纸神秘的通缉令，上面写满了难以理解的密文，不知从何而来</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(0.8, 0.1, 0.1)</defaultLabelColor>
+		<!-- 自定义组件：定期生成任务 -->
+		<comps>
+			<!-- 清剿令任务触发组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEvent">
+				<eventConfigs>
+					<li>
+						<eventType>GenerateQuest</eventType>
+						<intervalTicks>600000</intervalTicks>
+						<!-- 10天 -->
+						<displayText>下一个任务即将译解：</displayText>
+						<generateRandomQuest>true</generateRandomQuest>
+						<questPoints>-1</questPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}通过译解清剿令发现了一个新的任务机会！</messageText>
+					</li>
+				</eventConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 周期性事件触发示例健康状态 -->
+	<HediffDef>
+		<defName>QING_PeriodicEventExample</defName>
+		<label>周期性事件示例</label>
+		<description>一个展示周期性事件触发功能的示例健康状态。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.7, 0.7, 0.7)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEvent">
+				<eventConfigs>
+					<!-- 示例1：每15天触发一次袭击，使用直接文本消息 -->
+					<li>
+						<eventType>TriggerIncident</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 15天 -->
+						<displayText>你的桀骜不驯引来了袭击：</displayText>
+						<incidentDef>RaidEnemy</incidentDef>
+						<!-- 敌对袭击事件 -->
+						<incidentPoints>2000</incidentPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的桀骜不驯引来了袭击！快跑！</messageText>
+						<messageType>ThreatBig</messageType>
+						<!-- 使用大威胁消息类型 -->
+					</li>
+					<!-- 示例2：每10天生成一个随机任务，使用直接文本消息 -->
+					<li>
+						<eventType>GenerateQuest</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 10天 -->
+						<displayText>你的冒险精神带来了新机遇：</displayText>
+						<generateRandomQuest>true</generateRandomQuest>
+						<questPoints>1500</questPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}发现了一个新的任务机会！</messageText>
+					</li>
+					<!-- 示例3：触发特定事件（太阳耀斑），使用直接文本消息 -->
+					<li>
+						<eventType>TriggerIncident</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 20天 -->
+						<displayText>你的能量波动引发了太阳耀斑：</displayText>
+						<incidentDef>SolarFlare</incidentDef>
+						<!-- 太阳耀斑事件 -->
+						<incidentPoints>1000</incidentPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的能量波动引发了太阳耀斑！电子设备可能会受到影响。</messageText>
+						<messageType>ThreatSmall</messageType>
+					</li>
+					<!-- 示例4：随机模式 - 天气相关消息，使用直接文本消息 -->
+					<li>
+						<eventType>SendMessage</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 2天 -->
+						<displayText>天气变化引发你的情绪：</displayText>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>2.0</weight>
+						<requiredWeather>Rain</requiredWeather>
+						<requireOutdoor>true</requireOutdoor>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}在雨中感受到了大自然的力量，心情变得宁静。</messageText>
+					</li>
+					<li>
+						<eventType>SendMessage</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 2天 -->
+						<displayText>天气变化引发你的情绪：</displayText>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>1.0</weight>
+						<requiredWeather>SnowGentle</requiredWeather>
+						<requireOutdoor>true</requireOutdoor>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}在雪中感受到了宁静，仿佛时间都变慢了。</messageText>
+					</li>
+					<!-- 示例5：游戏条件相关 - 日食时触发，使用直接文本消息 -->
+					<li>
+						<eventType>SendMessage</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 1天 -->
+						<displayText>日食激发了你的神秘力量：</displayText>
+						<requiredGameConditions>
+							<li>Eclipse</li>
+							<!-- 日食 -->
+						</requiredGameConditions>
+						<requireDaytime>true</requireDaytime>
+						<!-- 需要白天 -->
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}在日食中感受到了神秘的力量，仿佛与宇宙相连。</messageText>
+					</li>
+					<!-- 示例6：夜晚室内触发消息，使用直接文本消息 -->
+					<li>
+						<eventType>SendMessage</eventType>
+						<intervalTicks>3000</intervalTicks>
+						<!-- 3天 -->
+						<displayText>夜晚的宁静让你感到安全：</displayText>
+						<requireNighttime>true</requireNighttime>
+						<requireIndoor>true</requireIndoor>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}在夜晚的室内感到安全和舒适，准备好好休息。</messageText>
+					</li>
+				</eventConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

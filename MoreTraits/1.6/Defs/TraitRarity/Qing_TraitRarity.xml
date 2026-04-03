@@ -111,6 +111,7 @@ UR:异常#FF3030红
 			<li>QING_TJS</li>
 			<li>QING_GZZD</li>
 			<li>QING_RW</li>
+			<li>QING_MXZ</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 稀有特性 ==============================================================-->
@@ -178,6 +179,7 @@ UR:异常#FF3030红
 			<li>QING_CCS</li>
 			<li>QING_ZRZY</li>
 			<li>QING_JJZ</li>
+			
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 普通特性 ==============================================================-->
@@ -261,6 +263,7 @@ UR:异常#FF3030红
 			<li>QING_SSKJ</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_DWKJ</li>
 			<li>QING_BZ</li>
+			<li>QING_CSYJ</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 </Defs>

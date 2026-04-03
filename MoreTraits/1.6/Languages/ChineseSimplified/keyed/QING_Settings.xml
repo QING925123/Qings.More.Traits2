@@ -72,6 +72,9 @@
 	<!-- 通用 -->
 	<QING_Settings_NotSet>未设置</QING_Settings_NotSet>
 	<QING_Settings_Btn_SetRarity>设置</QING_Settings_Btn_SetRarity>
+	<QING_Settings_Statistics>统计</QING_Settings_Statistics>
+	<QING_Settings_Statistics_Total>总特性数: {0}</QING_Settings_Statistics_Total>
+	<QING_Settings_Statistics_Unset>未设置: {0}</QING_Settings_Statistics_Unset>
 	
 	<!-- 特性选择弹窗 (Dialog_TraitSelect) -->
 	<QING_TraitSelect_Header>使用 &lt;color=#87CEEB&gt;{0}&lt;/color&gt; {1} &lt;color=#FFD700&gt;{2}&lt;/color&gt; 的特性</QING_TraitSelect_Header>
@@ -146,6 +149,11 @@
 	<QING_Settings_General_Title>全局配置</QING_Settings_General_Title>
 	<QING_Settings_DebugLog_Desc>开启后将在控制台输出详细的逻辑运行日志，用于排查问题。</QING_Settings_DebugLog_Desc>
 	
+	<!-- 特性修饰工作台设置 -->
+	<QING_Settings_TraitWorkbench_Title>特性修饰工作台设置</QING_Settings_TraitWorkbench_Title>
+	<QING_Settings_StripApparel>剥离人类衣物</QING_Settings_StripApparel>
+	<QING_Settings_StripApparel_Desc>特性修饰工作台提取人类尸体时是否剥离衣物。开启：衣物会掉落到地上；关闭：衣物随尸体一起销毁。</QING_Settings_StripApparel_Desc>
+	
 	<!-- UI显示设置 -->
 	<QING_Settings_UI_Title>UI显示设置</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
@@ -154,5 +162,13 @@
 	<QING_Settings_UI_ShowConflictingTraits>显示互斥特性</QING_Settings_UI_ShowConflictingTraits>
 	<QING_Settings_UI_ShowSkillForgetRate>显示技能遗忘速度</QING_Settings_UI_ShowSkillForgetRate>
 	<QING_Settings_UI_ShowQingMingBottomTab>显示青茗叙事者标签页</QING_Settings_UI_ShowQingMingBottomTab>
+	<QING_Settings_UI_ShowTraitSortButton>显示特性排序按钮</QING_Settings_UI_ShowTraitSortButton>
+	<QING_Settings_UI_ShowTraitSortButton_Tooltip>在角色界面特性标题旁边显示排序模式切换按钮，支持自动排序和自由拖拽排序</QING_Settings_UI_ShowTraitSortButton_Tooltip>
 	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态、互斥特性和技能遗忘速度信息</QING_Settings_UI_Info>
+
+	<!-- 染色覆盖设置 -->
+	<QING_Settings_ColorOverride_Title>染色覆盖设置</QING_Settings_ColorOverride_Title>
+	<QING_Settings_ForceColorOverride>强制特性染色</QING_Settings_ForceColorOverride>
+	<QING_Settings_ForceColorOverride_Tooltip>开启后，本模组的特性颜色设置将覆盖其他模组（如Trait Rarity Colors）的颜色设置。\n关闭后，其他模组的颜色设置可以覆盖本模组。</QING_Settings_ForceColorOverride_Tooltip>
+	<QING_Settings_ForceColorOverride_Info>• 开启后，本模组的特性稀有度颜色将强制覆盖其他染色模组\n• 关闭后，允许其他染色模组（如Trait Rarity Colors）的颜色设置生效</QING_Settings_ForceColorOverride_Info>
 </LanguageData>

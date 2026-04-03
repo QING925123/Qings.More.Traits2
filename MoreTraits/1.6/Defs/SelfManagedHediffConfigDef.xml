@@ -15,14 +15,15 @@
             这些组件应该实现 ISelfManagedHediffComp 接口，或者在这里配置
         -->
         <selfManagedCompClassNames>
-            <!-- 交叉火力网组件 -->
-            <li>QING_Traits.HediffComp_CrossfireNetwork</li>
+          
             <!-- 奴隶主宰者组件 -->
             <li>QING_Traits.HediffComp_SlaveMasterDominance</li>
             <!-- 通用羁绊组件 -->
             <li>QING_Traits.HediffComp_QING_TraitBond</li>
             <!-- 事件计数器组件 -->
             <li>QING_Traits.HediffComp_QING_EventCounter</li>
+			<!-- 任务组件 -->
+			<li>QING_Traits.HediffComp_QuestProgress</li>
         </selfManagedCompClassNames>
     </QING_Traits.SelfManagedHediffConfigDef>
 </Defs>

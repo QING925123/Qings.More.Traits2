@@ -80,9 +80,7 @@
 	<!-- 鸿图华构 -->
 	<QING_HTHG_LegendaryConstructed>"鸿图华构"者 {0} 建造出了传奇品质的 {1}！</QING_HTHG_LegendaryConstructed>
 	
-	<!-- 清剿令 -->
-	<QING_ClearanceOrder_NextQuestIn>下次译解任务：{0}天后</QING_ClearanceOrder_NextQuestIn>
-	<QING_ClearanceOrder_QuestGenerated>{0}成功破译"清剿令"的密文触发了新任务</QING_ClearanceOrder_QuestGenerated>
+	
 	
 	<!-- 通用生产组件 -->
 	<QING.Production.ProductionMessage>{0} 产出了 {1} x{2}</QING.Production.ProductionMessage>
@@ -160,4 +158,8 @@
 	<QING_GiveHediff_Duration_Permanent>持续时间: 永久</QING_GiveHediff_Duration_Permanent>
 	<QING_GiveHediff_RandomGroup>随机选择组: 每{0}触发一次，剩余{1}</QING_GiveHediff_RandomGroup>
 	<QING_GiveHediff_RandomOption>  {0} (概率: {1}%)</QING_GiveHediff_RandomOption>
+
+	<!-- 任务进度组件翻译 -->
+	<QING.QuestProgress.CurrentProgress>当前进度: {0}/{1}</QING.QuestProgress.CurrentProgress>
+	<QING.QuestProgress.NeededForNextStage>距离下一等级还需要 {0} 个任务</QING.QuestProgress.NeededForNextStage>
 </LanguageData>

@@ -17,20 +17,14 @@ namespace QING_Traits
         /// <summary>护盾材质缓存：key=贴图路径, value=材质</summary>
         private static readonly Dictionary<string, Material> ShieldMaterials = [];
 
-        /// <summary>反射字段缓存</summary>
-        private static readonly FieldInfo pawnField;
-
         /// <summary>上次检查是否有护盾的游戏刻</summary>
         private static int lastShieldCheckTick = -1;
 
         /// <summary>是否有任何Pawn拥有护盾</summary>
         private static bool hasAnyShield = false;
 
-        // 静态构造函数初始化反射缓存
-        static ShieldRendererPatch()
-        {
-            pawnField = typeof(PawnRenderer).GetField("pawn", BindingFlags.NonPublic | BindingFlags.Instance);
-        }
+        /// <summary>护盾渲染距离阈值（平方）</summary>
+        private const float RenderDistanceSquared = 2500f;
 
         /// <summary>后缀补丁：在Pawn渲染后绘制护盾泡泡</summary>
         public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
@@ -41,15 +35,16 @@ namespace QING_Traits
                 return;
             }
 
-            // 获取pawn对象（使用缓存的反射字段）
-            if (pawnField?.GetValue(__instance) is not Pawn pawn || pawn.Dead || !pawn.Spawned)
+            // 获取pawn对象（使用Harmony Traverse避免反射开销）
+            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            if (pawn == null || pawn.Dead || !pawn.Spawned)
             {
                 return;
             }
 
             // 检查距离，太远不渲染
             float distance = (pawn.Position.ToVector3() - Find.Camera.transform.position).MagnitudeHorizontalSquared();
-            if (distance > 2500f)
+            if (distance > RenderDistanceSquared)
             {
                 return;
             }

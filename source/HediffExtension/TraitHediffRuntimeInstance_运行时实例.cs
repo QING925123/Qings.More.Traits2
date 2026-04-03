@@ -172,7 +172,7 @@ namespace QING_Traits
                     {
                         if (!pawn.health.hediffSet.HasHediff(config.hediffDef))
                         {
-                            ApplyToPawn(pawn, config);
+                            ApplyToPawn(pawn, config, isForced);
                         }
                     }
                     else
@@ -238,7 +238,12 @@ namespace QING_Traits
             // 立即赋予模式
             if (config.applyImmediately)
             {
-                if (config.NeedsContinuousCheck)
+                if (isForced)
+                {
+                    // 强制模式：跳过条件检查，直接应用
+                    shouldApply = true;
+                }
+                else if (config.NeedsContinuousCheck)
                 {
                     // 有条件限制，需要检查条件
                     if (CheckConditions(config))
@@ -278,7 +283,12 @@ namespace QING_Traits
                     lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
 
                     // 检查条件
-                    if (config.NeedsContinuousCheck)
+                    if (isForced)
+                    {
+                        // 强制模式：跳过条件检查，直接应用
+                        shouldApply = true;
+                    }
+                    else if (config.NeedsContinuousCheck)
                     {
                         if (CheckConditions(config))
                         {
@@ -299,7 +309,7 @@ namespace QING_Traits
 
             if (shouldApply)
             {
-                ApplyToPawn(pawn, config);
+                ApplyToPawn(pawn, config, isForced);
             }
             else if (shouldRemove)
             {
@@ -312,14 +322,19 @@ namespace QING_Traits
         /// </summary>
         private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, bool isSelfManaged = false)
         {
-            if (pawn.Map == null) return;
+            if (pawn.Map == null && !isForced) return;
 
             bool shouldApply = false;
 
             // 立即赋予模式：默认生效，除非有条件限制且条件不满足
             if (config.applyImmediately)
             {
-                if (config.NeedsContinuousCheck)
+                if (isForced)
+                {
+                    // 强制模式：跳过条件检查，直接应用
+                    shouldApply = true;
+                }
+                else if (config.NeedsContinuousCheck)
                 {
                     // 有条件限制（如征召、天气等），需要检查
                     shouldApply = CheckConditions(config);
@@ -352,7 +367,12 @@ namespace QING_Traits
                     lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
 
                     // 检查条件
-                    if (config.NeedsContinuousCheck)
+                    if (isForced)
+                    {
+                        // 强制模式：跳过条件检查，直接应用
+                        shouldApply = true;
+                    }
+                    else if (config.NeedsContinuousCheck)
                     {
                         shouldApply = CheckConditions(config);
                     }
@@ -366,7 +386,7 @@ namespace QING_Traits
 
             if (shouldApply)
             {
-                ApplyRadiusEffect(config, isSelfManaged);
+                ApplyRadiusEffect(config, isSelfManaged, isForced);
             }
             else if (!isSelfManaged)
             {
@@ -572,9 +592,9 @@ namespace QING_Traits
         /// <summary>
         /// 将状态应用到指定角色
         /// </summary>
-        private void ApplyToPawn(Pawn target, HediffApplicationConfig config)
+        private void ApplyToPawn(Pawn target, HediffApplicationConfig config, bool isForced = false)
         {
-            if (config.hediffDef == null || !IsValidTarget(target, config)) return;
+            if (config.hediffDef == null || !IsValidTarget(target, config, isForced)) return;
 
             // 确定身体部位
             BodyPartRecord part = GetTargetBodyPart(target, config);
@@ -613,6 +633,21 @@ namespace QING_Traits
                     {
                         disappearsComp.ticksToDisappear = config.durationTicks;
                     }
+                }
+
+                // 范围效果自动消失（离开范围后Hediff自动消失）
+                // 当配置了 hediffAutoDisappearTicks > 0 且是范围效果时，确保Hediff有消失组件
+                if (config.hediffAutoDisappearTicks > 0 && config.IsRadiusEffect)
+                {
+                    var disappearsComp = hwc.TryGetComp<HediffComp_Disappears>();
+                    if (disappearsComp == null)
+                    {
+                        // 如果没有现有的消失组件，创建一个新的
+                        disappearsComp = new HediffComp_Disappears { parent = hwc };
+                        hwc.comps.Add(disappearsComp);
+                    }
+                    // 设置消失时间（每次应用时重置）
+                    disappearsComp.ticksToDisappear = config.hediffAutoDisappearTicks;
                 }
 
                 // 如果配置了效果半径或影响盟友/敌人，添加视觉效果组件
@@ -685,8 +720,9 @@ namespace QING_Traits
         /// <summary>
         /// 应用范围/地图全域效果
         /// </summary>
-        private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false)
+        private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false, bool isForced = false)
         {
+            // 检查地图是否可用
             if (pawn.Map == null) return;
 
             float radius = config.affectWholeMap ? 999f : config.effectRadius;
@@ -694,27 +730,56 @@ namespace QING_Traits
             // 先复制一份列表，避免在遍历时集合被修改
             var allPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
 
+            // 判断是否使用自动消失模式
+            bool useAutoDisappear = config.hediffAutoDisappearTicks > 0;
+
             foreach (var target in allPawns)
             {
                 // 检查目标是否仍然有效（可能在之前的迭代中死亡）
                 if (target.Dead || !target.Spawned || target.Map != pawn.Map) continue;
 
                 bool inRange = target.Position.DistanceTo(pawn.Position) <= radius;
-                if (inRange && IsValidTarget(target, config))
+                if (inRange && IsValidTarget(target, config, isForced))
                 {
                     var set = GetAffectedPawnsSet(config.hediffDef);
                     if (!set.Contains(target))
                     {
-                        ApplyToPawn(target, config);
+                        ApplyToPawn(target, config, isForced);
                         set.Add(target);
                     }
+                    else if (useAutoDisappear)
+                    {
+                        // 在自动消失模式下，如果目标仍在范围内，刷新消失时间
+                        RefreshDisappearTime(target, config);
+                    }
                 }
-                else if (IsPawnAffected(target, config.hediffDef) && !isSelfManaged)
+                else if (IsPawnAffected(target, config.hediffDef) && !isSelfManaged && !useAutoDisappear)
                 {
-                    // 对于自管理健康状态，不要移除（由组件自己管理）
+                    // 对于自管理健康状态或自动消失模式，不要移除（由组件自己管理）
+                    // 只有在非自动消失模式下才主动移除
                     RemoveHediffFromPawn(target, config.hediffDef);
                     GetAffectedPawnsSet(config.hediffDef).Remove(target);
                 }
+            }
+        }
+
+        /// <summary>
+        /// 刷新目标的Hediff消失时间（用于自动消失模式）
+        /// </summary>
+        private void RefreshDisappearTime(Pawn target, HediffApplicationConfig config)
+        {
+            if (target?.health?.hediffSet == null || config.hediffDef == null) return;
+
+            var hediff = target.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
+            if (hediff == null) return;
+
+            var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+            if (sourceComp == null || sourceComp.sourcePawn != pawn) return;
+
+            var disappearsComp = hediff.TryGetComp<HediffComp_Disappears>();
+            if (disappearsComp != null)
+            {
+                disappearsComp.ticksToDisappear = config.hediffAutoDisappearTicks;
             }
         }
 
@@ -725,9 +790,12 @@ namespace QING_Traits
         /// <summary>
         /// 验证目标是否有效
         /// </summary>
-        private bool IsValidTarget(Pawn target, HediffApplicationConfig config)
+        private bool IsValidTarget(Pawn target, HediffApplicationConfig config, bool isForced = false)
         {
-            if (target.Dead || !target.Spawned || target.Map != pawn.Map) return false;
+            if (target.Dead || !target.Spawned) return false;
+            
+            // 强制模式下跳过地图检查（用于游戏初始化阶段）
+            if (!isForced && target.Map != pawn.Map) return false;
 
             // 1. 生命阶段过滤
             var stages = config.DevelopmentalStages;

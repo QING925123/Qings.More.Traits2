@@ -214,8 +214,9 @@ namespace QING_Traits
 
         /// <summary>
         /// 后置补丁：在生成配方产品后调整品质
+        /// 修复：将IEnumerable转换为List，避免延迟执行导致品质被覆盖
         /// </summary>
-        public static void Postfix(IEnumerable<Thing> __result, Pawn worker)
+        public static void Postfix(ref IEnumerable<Thing> __result, Pawn worker)
         {
             // 检查工人是否存在
             if (worker == null)
@@ -229,9 +230,14 @@ namespace QING_Traits
                 return;
             }
 
+            // 关键修复：将IEnumerable转换为List，避免延迟执行问题
+            List<Thing> resultList = [.. __result];
+
             // 遍历所有生成的产品
-            foreach (Thing thing in __result)
+            for (int i = 0; i < resultList.Count; i++)
             {
+                Thing thing = resultList[i];
+
                 // 检查物品是否有品质属性（如武器、装备、艺术品等）
                 CompQuality compQuality = thing.TryGetComp<CompQuality>();
                 if (compQuality != null)
@@ -240,6 +246,9 @@ namespace QING_Traits
                     CraftsmanAlliance_QualityPatch.TryImproveQuality(compQuality, worker, thing);
                 }
             }
+
+            // 关键修复：将修改后的列表重新赋值，确保品质修改持久化
+            __result = resultList;
         }
     }
 }

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Periodic Event Trigger Component Translations -->
+  <QING_PeriodicEvent_Title>Periodic Events</QING_PeriodicEvent_Title>
+  <QING_PeriodicEvent_Config>Event Type: {0}\nInterval: {1}\nTime Left: {2}</QING_PeriodicEvent_Config>
+  <QING_PeriodicEvent_RandomGroup>Random Event Group\nInterval: {0}\nTime Left: {1}</QING_PeriodicEvent_RandomGroup>
+  <QING_PeriodicEvent_RandomOption>Event: {0}\nProbability: {1}%</QING_PeriodicEvent_RandomOption>
+  
+  <!-- Event Type Translations -->
+  <QING_PeriodicEvent_Type_GenerateQuest>Generate Quest</QING_PeriodicEvent_Type_GenerateQuest>
+  <QING_PeriodicEvent_Type_TriggerIncident>Trigger Incident</QING_PeriodicEvent_Type_TriggerIncident>
+  <QING_PeriodicEvent_Type_SendMessage>Send Message</QING_PeriodicEvent_Type_SendMessage>
+  <QING_PeriodicEvent_Type_Unknown>Unknown Event Type</QING_PeriodicEvent_Type_Unknown>
+  
+  <!-- Event Specific Info Translations -->
+  <QING_PeriodicEvent_QuestPoints>Quest Points</QING_PeriodicEvent_QuestPoints>
+  <QING_PeriodicEvent_Incident>Incident</QING_PeriodicEvent_Incident>
+  <QING_PeriodicEvent_IncidentPoints>Incident Points</QING_PeriodicEvent_IncidentPoints>
+  <QING_PeriodicEvent_Random>Random</QING_PeriodicEvent_Random>
+  
+  <!-- Condition Info Translations -->
+  <QING_PeriodicEvent_Weather>Weather</QING_PeriodicEvent_Weather>
+  <QING_PeriodicEvent_GameConditions>Game Conditions</QING_PeriodicEvent_GameConditions>
+  <QING_PeriodicEvent_RequireOutdoor>Requires Outdoor</QING_PeriodicEvent_RequireOutdoor>
+  <QING_PeriodicEvent_RequireIndoor>Requires Indoor</QING_PeriodicEvent_RequireIndoor>
+  <QING_PeriodicEvent_RequireDaytime>Requires Daytime</QING_PeriodicEvent_RequireDaytime>
+  <QING_PeriodicEvent_RequireNighttime>Requires Nighttime</QING_PeriodicEvent_RequireNighttime>
+  <QING_PeriodicEvent_NoConditions>No Special Conditions</QING_PeriodicEvent_NoConditions>
+  
+  <!-- Example Message Translations -->
+  <QING_PeriodicEvent_QuestGenerated>{PAWN} has triggered a new quest!</QING_PeriodicEvent_QuestGenerated>
+  <QING_PeriodicEvent_RaidTriggered>{PAWN}'s rebellious nature has attracted a raid!</QING_PeriodicEvent_RaidTriggered>
+  <QING_PeriodicEvent_SolarFlareTriggered>{PAWN} has triggered a solar flare!</QING_PeriodicEvent_SolarFlareTriggered>
+  <QING_PeriodicEvent_RainMessage>{PAWN} feels the power of nature in the rain.</QING_PeriodicEvent_RainMessage>
+  <QING_PeriodicEvent_SnowMessage>{PAWN} feels peace in the snow.</QING_PeriodicEvent_SnowMessage>
+  <QING_PeriodicEvent_EclipseMessage>{PAWN} feels mysterious power during the eclipse.</QING_PeriodicEvent_EclipseMessage>
+  <QING_PeriodicEvent_NightIndoorMessage>{PAWN} feels safe indoors at night.</QING_PeriodicEvent_NightIndoorMessage>
+</LanguageData>

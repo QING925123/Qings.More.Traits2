@@ -140,7 +140,6 @@
    </li>
 -->
 <Defs>
-
 	<HediffDef>
 		<defName>XunBao</defName>
 		<label>殉爆</label>
@@ -160,13 +159,10 @@
 						<explosionSound>Explosion_Bomb</explosionSound>
 						<damageType>Bomb</damageType>
 					</li>
-					
 				</deathEffects>
 			</li>
 		</comps>
 	</HediffDef>
-
-
 	<!-- 示例1：多重死亡效果 - 爆炸 + 状态 -->
 	<HediffDef>
 		<defName>QING_DeathEffect_Multi</defName>
@@ -198,7 +194,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<!-- 示例2：心情效果死亡 -->
 	<HediffDef>
 		<defName>QING_DeathEffect_Mood</defName>
@@ -223,9 +218,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
-
-
 	<!-- 示例4：视觉效果演示 -->
 	<HediffDef>
 		<defName>QING_DeathEffect_VisualDemo</defName>
@@ -262,7 +254,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<!-- 示例4：状态传播效果 -->
 	<HediffDef>
 		<defName>QING_DeathEffect_Plague</defName>

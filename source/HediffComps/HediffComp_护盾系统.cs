@@ -41,6 +41,8 @@ namespace QING_Traits
         public int shieldBrokenTick;
         /// <summary>是否已初始化</summary>
         private bool initializedFromSave;
+        /// <summary>tick计数器：用于控制护盾刷新频率</summary>
+        private int tickCounter;
 
         /// <summary>护盾是否激活</summary>
         public bool IsShieldActive => currentEnergy > 0f;
@@ -79,6 +81,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 每帧更新护盾状态
+        /// 使用tick间隔控制刷新频率，降低性能占用
         /// </summary>
         public override void PostTick()
         {
@@ -96,6 +99,18 @@ namespace QING_Traits
             {
                 return;
             }
+
+            // 增加tick计数器
+            tickCounter++;
+
+            // 检查是否达到刷新间隔
+            if (tickCounter < Props.tickInterval)
+            {
+                return;
+            }
+
+            // 重置tick计数器
+            tickCounter = 0;
 
             // 处理护盾值恢复：冷却结束后，延迟时间过后开始恢复
             if (currentTick >= lastDamageTick + Props.TicksToBeginRecharge)
@@ -118,8 +133,8 @@ namespace QING_Traits
                         return;
                     }
 
-                    // 计算本次消耗的资源值（基于资源消耗速度）
-                    float consumptionAmount = Props.resourceConsumptionSpeed / 60f; // 转换为每刻消耗
+                    // 计算本次消耗的资源值（基于资源消耗速度和tick间隔）
+                    float consumptionAmount = Props.resourceConsumptionSpeed / 60f * Props.tickInterval;
                     bool canConsume = ConsumeResource(consumptionAmount);
 
                     if (canConsume)
@@ -132,8 +147,8 @@ namespace QING_Traits
                 }
                 else
                 {
-                    // 未启用消耗系统时，正常恢复护盾值
-                    float energyToGain = EffectiveEnergyGainPerTick;
+                    // 未启用消耗系统时，正常恢复护盾值（乘以tick间隔保持总恢复量）
+                    float energyToGain = EffectiveEnergyGainPerTick * Props.tickInterval;
                     float newEnergy = Mathf.Min(EnergyMax, currentEnergy + energyToGain);
                     currentEnergy = newEnergy;
                 }
@@ -254,6 +269,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref lastDamageTick, "lastDamageTick", 0);
             Scribe_Values.Look(ref shieldBrokenTick, "shieldBrokenTick", 0);
             Scribe_Values.Look(ref initializedFromSave, "initializedFromSave", false);
+            Scribe_Values.Look(ref tickCounter, "tickCounter", 0);
         }
     }
 

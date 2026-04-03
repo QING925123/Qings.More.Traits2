@@ -177,6 +177,15 @@ namespace QING_Traits
         public int durationTicks = -1;
 
         /// <summary>
+        /// 范围效果Hediff的自动消失时间（Tick数）
+        /// 当目标离开范围后，Hediff会在指定时间后自动消失
+        /// 0 = 不使用自动消失（默认，由框架管理移除）
+        /// >0 = 使用 HediffComp_Disappears 组件自动消失
+        /// 例如：200 = 离开范围后约3.3秒消失
+        /// </summary>
+        public int hediffAutoDisappearTicks = 0;
+
+        /// <summary>
         /// 检查间隔覆盖（Tick数）
         /// -1 = 使用默认检查间隔（默认）
         /// >0 = 使用指定的检查间隔

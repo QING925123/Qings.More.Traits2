@@ -22,6 +22,7 @@ namespace QING_Traits
             public RimWorld.TraitDef Def;
             public TraitDegreeData Data;
             public string Label;
+            public string OriginalLabel;
             public string PlainLabel;
             public string ModSource;
             public string Tooltip;

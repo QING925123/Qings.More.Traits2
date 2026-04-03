@@ -53,6 +53,10 @@ namespace QING_Traits
         /// <summary>资源消耗速度（每秒）：控制护盾恢复时的资源消耗速率</summary>
         public float resourceConsumptionSpeed = 1f;
 
+        // 性能优化
+        /// <summary>护盾刷新间隔（帧数）：控制护盾状态更新的频率，默认15帧（0.25秒）</summary>
+        public int tickInterval = 15;
+
         // 音效
         /// <summary>护盾破裂音效</summary>
         public SoundDef breakSound;

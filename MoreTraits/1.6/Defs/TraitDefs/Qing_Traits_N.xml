@@ -73,7 +73,7 @@
 		<degreeDatas>
 			<li>
 				<label>运维</label>
-				<description>{PAWN_nameDef}作为殖民地最可靠的维护专家，{PAWN_possessive}总能第一时间发现设备的异常征兆，让最顽固的机械重新恢复运转。在大量与机械设备的打交道的过程中，[PAWN_pronoun]不仅能从最细微的振动与声响中预判设备故障，更掌握一种特殊的电磁干预技巧——通过定向高频脉冲，可短暂瘫痪敌对机械的关节伺服系统，使其装甲陷入强直锁死。\n\n&lt;color=#00FF00&gt;【技能】瘫痪机械体的装甲&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}作为殖民地最可靠的维护专家，{PAWN_possessive}总能第一时间发现设备的异常征兆，让最顽固的机械重新恢复运转。在大量与机械设备的打交道的过程中，[PAWN_pronoun]不仅能从最细微的振动与声响中预判设备故障，更掌握一种特殊的电磁干预技巧——通过定向高频脉冲，可短暂瘫痪敌对机械的关节伺服系统，使其装甲陷入强直锁死。\n\n&lt;color=#00FF00&gt;【技能】\n - 瘫痪机械体的装甲&lt;/color&gt;</description>
 				<statOffsets>
 					<MechRepairSpeed>0.25</MechRepairSpeed>
 					<!--机械修理速度-->
@@ -149,7 +149,7 @@
 		<degreeDatas>
 			<li>
 				<label>轻断食</label>
-				<description>{PAWN_nameDef}固执地执行着严苛的进食规律，{PAWN_possessive}胃袋的抗议声成了殖民地最熟悉的背景音。尽管饥饿但{PAWN_pronoun}只能眼巴巴的数着米粒——这种极端节食虽然让{PAWN_nameDef}身形消瘦，却也使{PAWN_possessive}眼底始终萦绕着病态的疲惫。\n\n&lt;color=#00FF00&gt;更少食物诉求，且对饥饿更敏感&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}固执地执行着严苛的进食规律，{PAWN_possessive}胃袋的抗议声成了殖民地最熟悉的背景音。尽管饥饿但{PAWN_pronoun}只能眼巴巴的数着米粒——这种极端节食虽然让{PAWN_nameDef}身形消瘦，却也使{PAWN_possessive}眼底始终萦绕着病态的疲惫。\n\n&lt;color=#00FF00&gt; - 更少食物诉求，且对饥饿更敏感&lt;/color&gt;</description>
 				<statOffsets>
 					<RestRateMultiplier>-0.15</RestRateMultiplier>
 					<!--休息率系数-->
@@ -174,7 +174,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（弄臣）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -224,7 +224,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（军医）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -276,7 +276,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（骑士）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -329,7 +329,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（匠师）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -376,7 +376,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（农民）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -421,7 +421,7 @@
 		<degreeDatas>
 			<li>
 				<label>无情</label>
-				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_possessive}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。\n\n&lt;color=#00FF00&gt;对大多数情绪漠不关心&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_possessive}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。\n\n&lt;color=#00FF00&gt; - 对大多数情绪漠不关心&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>-0.85</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -438,7 +438,7 @@
 		<degreeDatas>
 			<li>
 				<label>热络</label>
-				<description>[PAWN_nameDef]享受与他人交谈互动的时光。[PAWN_pronoun]乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，[PAWN_pronoun]的存在也总能带来一些轻松的声音。\n\n&lt;color=#00FF00&gt;闲下来时会频繁进行社交互动，并放大所有社交影响&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]享受与他人交谈互动的时光。[PAWN_pronoun]乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，[PAWN_pronoun]的存在也总能带来一些轻松的声音。\n\n&lt;color=#00FF00&gt; - 闲下来时会频繁进行社交互动，并放大所有社交影响&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -450,7 +450,7 @@
 		<degreeDatas>
 			<li>
 				<label>不通情理</label>
-				<description>{PAWN_nameDef}对社交活动有着本能的排斥，{PAWN_possessive}眼中节日庆典不过是无意义的噪音。{PAWN_pronoun}对各种情绪始终保持着近乎机械的平静——这种与社会绝缘的特质，意外地成为了{PAWN_nameDef}的心理防弹衣。\n\n&lt;color=#00FF00&gt;对涉及人情世故相关内容不太关心&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对社交活动有着本能的排斥，{PAWN_possessive}眼中节日庆典不过是无意义的噪音。{PAWN_pronoun}对各种情绪始终保持着近乎机械的平静——这种与社会绝缘的特质，意外地成为了{PAWN_nameDef}的心理防弹衣。\n\n&lt;color=#00FF00&gt; - 对涉及人情世故相关内容不太关心&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>-0.25</SocialImpact>
 					<!--社交效果系数-->
@@ -489,6 +489,11 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YGSD</defName>
+		<forcedPassions>
+		
+	        <li>Mining</li>
+			<li>Cooking</li>
+		</forcedPassions>
 		<disabledWorkTags>
 			<li>ManualDumb</li>
 			<!-- 简单劳动 -->
@@ -500,7 +505,7 @@
 		<degreeDatas>
 			<li>
 				<label>眼高手低</label>
-				<description>{PAWN_nameDef}对简单劳动嗤之以鼻，{PAWN_possessive}宁愿发呆也不愿碰清洁工具。但遇到技术性工作时，{PAWN_pronoun}又会突然表现出反常的热情。由于对于高雅娱乐“阅读”的喜爱{PAWN_nameDef}的阅读方式如同扫描仪般高效，这种一目十行的阅读能力能让让{PAWN_nameDef}的知识储备呈几何级增长，同时也会忽略掉很多细节\n\n&lt;color=#00FF00&gt;禁用简单劳动，允许专业工作&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对简单劳动嗤之以鼻，{PAWN_possessive}宁愿发呆也不愿碰清洁工具。但遇到技术性工作时，{PAWN_pronoun}又会突然表现出反常的热情。由于对于高雅娱乐“阅读”的喜爱{PAWN_nameDef}的阅读方式如同扫描仪般高效，这种一目十行的阅读能力能让让{PAWN_nameDef}的知识储备呈几何级增长，同时也会忽略掉很多细节\n\n&lt;color=#00FF00&gt; - 禁用简单劳动，允许专业工作&lt;/color&gt;</description>
 				<statOffsets>
 					<GlobalLearningFactor>-0.2</GlobalLearningFactor>
 					<!-- 全局学习效率 -->
@@ -517,10 +522,11 @@
 	<TraitDef>
 		<defName>QING_ZQWS</defName>
 		<forcedPassions>
-			<li>Construction</li>
-			<li>Crafting</li>
+		
+	        <li>Animals</li>
 			<li>Artistic</li>
 			<li>Medicine</li>
+			<li>Social</li>
 			<li>Intellectual</li>
 		</forcedPassions>
 		<disabledWorkTags>
@@ -534,7 +540,7 @@
 		<degreeDatas>
 			<li>
 				<label>专勤务事</label>
-				<description>{PAWN_nameDef}满足于基础工作带来的简单成就感，{PAWN_possessive}能在重复劳动中找到奇特的韵律感。那些让其他人昏昏欲睡的杂务，{PAWN_pronoun}做起来却像在表演某种禅意仪式。但对专业工作尤为头疼。\n\n&lt;color=#00FF00&gt;禁用专业工作，允许简单工作&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}满足于基础工作带来的简单成就感，{PAWN_possessive}能在重复劳动中找到奇特的韵律感。那些让其他人昏昏欲睡的杂务，{PAWN_pronoun}做起来却像在表演某种禅意仪式。但对专业工作尤为头疼。\n\n&lt;color=#00FF00&gt; - 禁用专业工作，允许简单工作&lt;/color&gt;</description>
 				<statFactors>
 					<WorkSpeedGlobal>1.2</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -547,7 +553,7 @@
 		<degreeDatas>
 			<li>
 				<label>不挑食</label>
-				<description>{PAWN_nameDef}对食物没有任何偏好，{PAWN_possessive}能以同样平静的心态享用豪华盛宴或简陋军粮。这种特质让{PAWN_pronoun}在物资匮乏时成为最可靠的生存者，哪怕只有虫肉甚至是不可名状的莫名事物。\n\n&lt;color=#00FF00&gt;可以在任何地方吃饭，甚至包括在地上吃饭！&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对食物没有任何偏好，{PAWN_possessive}能以同样平静的心态享用豪华盛宴或简陋军粮。这种特质让{PAWN_pronoun}在物资匮乏时成为最可靠的生存者，哪怕只有虫肉甚至是不可名状的莫名事物。\n\n&lt;color=#00FF00&gt; - 可以在任何地方吃饭，甚至包括在地上吃饭！&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -556,7 +562,7 @@
 		<degreeDatas>
 			<li>
 				<label>异类共情</label>
-				<description>{PAWN_nameDef}的情感反应完全违背常理，{PAWN_possessive}会为敌人的阵亡黯然神伤，却对同伴的牺牲无动于衷。当殖民地遭遇外部威胁事件时，[PAWN_nameDef]非但不会感到恐惧，反而会产生一种扭曲的兴奋感。[PAWN_pronoun]会将敌人视为期盼已久的“天兵”——是来“净化”这个令[PAWN_pronoun]厌倦的殖民地、终结这沉闷生活的解脱者。\n\n&lt;color=#00FF00&gt;渴望殖民地被毁灭&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的情感反应完全违背常理，{PAWN_possessive}会为敌人的阵亡黯然神伤，却对同伴的牺牲无动于衷。当殖民地遭遇外部威胁事件时，[PAWN_nameDef]非但不会感到恐惧，反而会产生一种扭曲的兴奋感。[PAWN_pronoun]会将敌人视为期盼已久的“天兵”——是来“净化”这个令[PAWN_pronoun]厌倦的殖民地、终结这沉闷生活的解脱者。\n\n&lt;color=#00FF00&gt; - 渴望殖民地被毁灭&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -565,7 +571,7 @@
 		<degreeDatas>
 			<li>
 				<label>音乐共鸣</label>
-				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt;听音乐会时获得高额心情加成&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt; - 听音乐会时获得高额心情加成&lt;/color&gt;</description>
 				<skillGains>
 					<Artistic>1</Artistic>
 					<Social>1</Social>
@@ -583,7 +589,7 @@
 		<degreeDatas>
 			<li>
 				<label>群居本能</label>
-				<description>{PAWN_nameDef}在集体睡眠中才能获得真正的安宁，{PAWN_possessive}会下意识地数着室友的呼吸声入睡。那些宽敞的独立卧室反而让{PAWN_pronoun}辗转难眠\n\n&lt;color=#00FF00&gt;乐于在多人宿舍休息&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在集体睡眠中才能获得真正的安宁，{PAWN_possessive}会下意识地数着室友的呼吸声入睡。那些宽敞的独立卧室反而让{PAWN_pronoun}辗转难眠\n\n&lt;color=#00FF00&gt; - 乐于在多人宿舍休息&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -592,7 +598,7 @@
 		<degreeDatas>
 			<li>
 				<label>高效进食</label>
-				<description>{PAWN_nameDef}拥有经过优化的咀嚼和吞咽反射，{PAWN_possessive}能在保持营养吸收的前提下快速完成用餐。\n\n&lt;color=#00FF00&gt;【技能】获得长时间超高速进食状态&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有经过优化的咀嚼和吞咽反射，{PAWN_possessive}能在保持营养吸收的前提下快速完成用餐。\n\n&lt;color=#00FF00&gt;【技能】\n - 获得长时间超高速进食状态&lt;/color&gt;</description>
 				<statOffsets>
 					<EatingSpeed>0.15</EatingSpeed>
 					<!-- 进食速度 -->
@@ -612,7 +618,7 @@
 		<degreeDatas>
 			<li>
 				<label>强健体魄</label>
-				<description>{PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。\n\n&lt;color=#00FF00&gt;【状态】免疫常见疾病（流感/疟疾）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。\n\n&lt;color=#00FF00&gt;【状态】\n - 「免疫」常见疾病（流感/疟疾）&lt;/color&gt;</description>
 				<statFactors>
 					<CarryingCapacity>1.2</CarryingCapacity>
 					<!--携带能力-->
@@ -642,7 +648,7 @@
 		<degreeDatas>
 			<li>
 				<label>眷雨者</label>
-				<description>{PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。\n\n&lt;color=#00FF00&gt;在雨雪天气之间期间获得心情加成&lt;/color&gt;
+				<description>{PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。\n\n&lt;color=#00FF00&gt; - 在雨雪天气之间期间获得心情加成&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -656,7 +662,7 @@
 		<degreeDatas>
 			<li>
 				<label>殉爆</label>
-				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】死亡时对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
+				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】\n - 死亡时对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
@@ -685,7 +691,7 @@
 		<degreeDatas>
 			<li>
 				<label>独狼</label>
-				<description>{PAWN_nameDef}的灵魂深处蛰伏着荒野的本能，当殖民地的喧嚣远去时，{PAWN_possessive}在独处时心率会自然降至完美阈值，反之则会心绪不宁\n\n&lt;color=#00FF00&gt;单独行动周围没有其他角色时获得心情加成&lt;/color&gt;
+				<description>{PAWN_nameDef}的灵魂深处蛰伏着荒野的本能，当殖民地的喧嚣远去时，{PAWN_possessive}在独处时心率会自然降至完美阈值，反之则会心绪不宁\n\n&lt;color=#00FF00&gt; - 单独行动周围没有其他角色时获得心情加成&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -700,7 +706,7 @@
 		<degreeDatas>
 			<li>
 				<label>情绪辐振</label>
-				<description>{PAWN_nameDef}具有异常强大的情绪感染力，{PAWN_possessive}精神状态如同辐射源般影响着殖民地内的所有人。当{PAWN_pronoun}愉悦时，整个殖民地都沐浴在温暖氛围中；而一旦陷入低落，空气中都弥漫着压抑的分子。\n\n&lt;color=#00FF00&gt;通过情绪辐振影响整个殖民地。辐振情绪只生效一个，堆叠一次。多个该特性携带者以最低情绪为准，情绪辐振者不相互影响&lt;/color&gt;
+				<description>{PAWN_nameDef}具有异常强大的情绪感染力，{PAWN_possessive}精神状态如同辐射源般影响着殖民地内的所有人。当{PAWN_pronoun}愉悦时，整个殖民地都沐浴在温暖氛围中；而一旦陷入低落，空气中都弥漫着压抑的分子。\n\n&lt;color=#00FF00&gt; - 通过情绪辐振影响整个殖民地。辐振情绪只生效一个，堆叠一次。多个该特性携带者以最低情绪为准，情绪辐振者不相互影响&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -754,7 +760,7 @@
 		<degreeDatas>
 			<li>
 				<label>共生虫巢</label>
-				<description>{PAWN_nameDef}的汗液中含有特殊酶类，在皮肤表面结晶形成虫胶。扫描显示{PAWN_nameDef}的淋巴系统与某种类虫生物形成了共生关系。那些在{PAWN_possessive}后颈皮肤下游动的紫色脉络，实际上是为宿主转换虫胶的生物熔炉——代价是偶尔会听见脑海中响起虫群的嗡鸣。\n\n&lt;color=#00FF00&gt;【状态】每天产生5点虫胶&lt;/color&gt;
+				<description>{PAWN_nameDef}的汗液中含有特殊酶类，在皮肤表面结晶形成虫胶。扫描显示{PAWN_nameDef}的淋巴系统与某种类虫生物形成了共生关系。那些在{PAWN_possessive}后颈皮肤下游动的紫色脉络，实际上是为宿主转换虫胶的生物熔炉——代价是偶尔会听见脑海中响起虫群的嗡鸣。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天产生5点虫胶&lt;/color&gt;
                 </description>
 				<statOffsets>
 					<FilthRate>2.0</FilthRate>
@@ -778,7 +784,7 @@
 		<degreeDatas>
 			<li>
 				<label>深眠者</label>
-				<description>{PAWN_nameDef}拥有惊人的入睡能力，{PAWN_possessive}可以在任何嘈杂或坚硬的环境中立即进入深度睡眠。这种天赋让{PAWN_pronoun}始终保持最佳的精神状态。且在睡眠时可以的到类似“冬眠”一般的代谢能力\n\n&lt;color=#00FF00&gt;无视在地上/炎热/寒冷环境睡眠情绪减益&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有惊人的入睡能力，{PAWN_possessive}可以在任何嘈杂或坚硬的环境中立即进入深度睡眠。这种天赋让{PAWN_pronoun}始终保持最佳的精神状态。且在睡眠时可以的到类似“冬眠”一般的代谢能力\n\n&lt;color=#00FF00&gt; - 无视在地上/炎热/寒冷环境睡眠情绪减益&lt;/color&gt;</description>
 				<statFactors>
 					<BedHungerRateFactor>0.15</BedHungerRateFactor>
 					<!--床上饥饿倍率-->
@@ -791,7 +797,7 @@
 		<degreeDatas>
 			<li>
 				<label>富血者</label>
-				<description>对{PAWN_nameDef}血液携氧能力的基因改造使{PAWN_pronoun}呈现出病态的潮红肤色。{PAWN_possessive}心脏以超出规格的功率泵送血液，每一次搏动都在皮肤下形成可见的动脉波纹。通过基因剪接技术，{PAWN_nameDef}的血细胞获得了适应性抗原能力，能与任何血型完美兼容。{PAWN_possessive}成为真正意义上的"万能供体"，但这种基因工程使{PAWN_pronoun}的免疫系统异常脆弱。\n\n&lt;color=#00FF00&gt;【状态】高血液循环&lt;/color&gt;</description>
+				<description>对{PAWN_nameDef}血液携氧能力的基因改造使{PAWN_pronoun}呈现出病态的潮红肤色。{PAWN_possessive}心脏以超出规格的功率泵送血液，每一次搏动都在皮肤下形成可见的动脉波纹。通过基因剪接技术，{PAWN_nameDef}的血细胞获得了适应性抗原能力，能与任何血型完美兼容。{PAWN_possessive}成为真正意义上的"万能供体"，但这种基因工程使{PAWN_pronoun}的免疫系统异常脆弱。\n\n&lt;color=#00FF00&gt;【状态】\n - 高血液循环&lt;/color&gt;</description>
 				<statOffsets>
 					<ImmunityGainSpeed>-0.5</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
@@ -816,7 +822,7 @@
 		<degreeDatas>
 			<li>
 				<label>温吞</label>
-				<description>[PAWN_nameDef]天生自带一种不具攻击性的温和气场。[PAWN_pronoun]的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但[PAWN_pronoun]偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt;他人对温吞角色看法不为负&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]天生自带一种不具攻击性的温和气场。[PAWN_pronoun]的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但[PAWN_pronoun]偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt; - 他人对温吞角色看法不为负&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -832,7 +838,7 @@
 		<degreeDatas>
 			<li>
 				<label>粗手粗脚</label>
-				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;修理失败时返还75%材料；【状态】“匠师同盟”成员&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员\n - 修理失败时返还75%材料；&lt;/color&gt;</description>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -885,7 +891,7 @@
 		<degreeDatas>
 			<li>
 				<label>无赖</label>
-				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt;攻击时扬尘&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt; - 「命中」扬尘&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>1</Melee>
 				</skillGains>
@@ -929,7 +935,7 @@
 		<degreeDatas>
 			<li>
 				<label>医师学徒</label>
-				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】通过实践提升医学能力&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n - 通过实践提升医学能力&lt;/color&gt;</description>
 				<statFactors>
 					<MedicalTendSpeed>0.85</MedicalTendSpeed>
 					<!-- 治疗速度系数-->
@@ -959,7 +965,7 @@
 		<degreeDatas>
 			<li>
 				<label>物质主义</label>
-				<description>[PAWN_nameDef]认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让[PAWN_possessive]开心的了。\n\n&lt;color=#00FF00&gt;享受交易与物质财富充盈时的愉悦&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让[PAWN_possessive]开心的了。\n\n&lt;color=#00FF00&gt; - 享受交易与物质财富充盈时的愉悦&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -971,7 +977,7 @@
 		<degreeDatas>
 			<li>
 				<label>情绪化</label>
-				<description>[PAWN_nameDef]无法对任何事情保持中立。要么狂喜，要么绝望——[PAWN_possessive]的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt;所有情绪影响翻倍&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]无法对任何事情保持中立。要么狂喜，要么绝望——[PAWN_possessive]的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt; - 所有情绪影响翻倍&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>

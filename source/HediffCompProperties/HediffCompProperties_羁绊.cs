@@ -5,16 +5,41 @@ using System.Collections.Generic;
 namespace QING_Traits
 {
     /// <summary>
+    /// 羁绊模式枚举
+    /// </summary>
+    public enum TraitBondMode
+    {
+        /// <summary>
+        /// 多特性模式：检查多个不同特性的持有者
+        /// </summary>
+        MultiTrait,
+        /// <summary>
+        /// 单特性模式：计算单个特性的持有者数量
+        /// </summary>
+        SingleTrait
+    }
+
+    /// <summary>
     /// 羁绊组件属性
     /// 用于配置基于特性列表的羁绊健康状态
     /// </summary>
     public class HediffCompProperties_QING_TraitBond : HediffCompProperties
     {
         /// <summary>
-        /// 需要检查的特性列表（支持重复）
+        /// 羁绊模式：MultiTrait（多特性）或 SingleTrait（单特性）
+        /// </summary>
+        public TraitBondMode mode = TraitBondMode.MultiTrait;
+
+        /// <summary>
+        /// 需要检查的特性列表（多特性模式使用）
         /// 每个特性在列表中出现一次，就代表需要收集一个该特性的持有者
         /// </summary>
         public List<string> bondTraits = [];
+
+        /// <summary>
+        /// 单特性模式：需要检查的单个特性DefName
+        /// </summary>
+        public string singleTraitDefName = "";
 
         /// <summary>
         /// 检查间隔的游戏刻数（5000刻 ≈ 8.33游戏小时）

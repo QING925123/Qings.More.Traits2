@@ -124,27 +124,31 @@ namespace QING_Traits
             string traitLabel = row.Label;
             string key = $"{row.Def.defName}_{row.Data.degree}";
 
-            // 优先级1：使用自定义颜色
-            // 优先级2：使用稀有度设置的颜色（从稀有度系统获取）
-            // 优先级3：使用原始标签（已有颜色）
-            if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
+            // 只有在启用强制染色时才应用我们的颜色
+            if (Settings.ForceColorOverride)
             {
-                traitLabel = traitLabel.StripTags().Colorize(customColor);
-            }
-            else
-            {
-                // 尝试从稀有度系统获取颜色
-                var rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
-                var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
-                
-                // 检查稀有度是否有自定义颜色
-                var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
-                Color rarityColor = rarityCustomSettings?.customColor ?? rarityDef?.GetColor() ?? Color.white;
-
-                // 如果稀有度有颜色设置，应用颜色
-                if (rarityDef != null)
+                // 优先级1：使用自定义颜色
+                // 优先级2：使用稀有度设置的颜色（从稀有度系统获取）
+                // 优先级3：使用原始标签（已有颜色）
+                if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
                 {
-                    traitLabel = traitLabel.StripTags().Colorize(rarityColor);
+                    traitLabel = traitLabel.StripTags().Colorize(customColor);
+                }
+                else
+                {
+                    // 尝试从稀有度系统获取颜色
+                    var rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
+                    var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+                    
+                    // 检查稀有度是否有自定义颜色
+                    var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
+                    Color rarityColor = rarityCustomSettings?.customColor ?? rarityDef?.GetColor() ?? Color.white;
+
+                    // 如果稀有度有颜色设置，应用颜色
+                    if (rarityDef != null)
+                    {
+                        traitLabel = traitLabel.StripTags().Colorize(rarityColor);
+                    }
                 }
             }
 
@@ -706,23 +710,58 @@ namespace QING_Traits
 
             float cursorX = rect.x;
 
-            // 获取当前稀有度
-            var currentRarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(row.Def, row.Data.degree);
-            var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
-
-            // 显示当前稀有度
-            string rarityLabel = rarityDef?.label ?? "QING_Settings_NotSet".Translate();
-
-            // 优先使用CustomTraitColors中的颜色，否则使用稀有度默认颜色
+            // 获取当前稀有度类型
             string key = $"{row.Def.defName}_{row.Data.degree}";
-            Color rarityColor;
-            if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
+            TraitRaritySystem.RarityType currentRarity;
+            TraitRaritySystem.TraitRarityDef rarityDef = null;
+            
+            // 判断：是否有用户自定义设置
+            bool hasCustomSetting = Settings.CustomTraitRarities.ContainsKey(key);
+            
+            // 获取XML中配置的稀有度（不包含用户自定义）
+            TraitRaritySystem.RarityType xmlRarity = TraitRaritySystem.TraitColorLoader.GetOriginalRarityType(row.Def, row.Data.degree);
+            
+            if (hasCustomSetting)
             {
-                rarityColor = customColor;
+                // 有自定义设置，使用用户设置的稀有度
+                currentRarity = Settings.CustomTraitRarities[key];
+                rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
             }
             else
             {
-                rarityColor = rarityDef?.GetColor() ?? Color.gray;
+                // 没有自定义设置，使用XML中配置的稀有度
+                currentRarity = xmlRarity;
+                if (currentRarity != TraitRaritySystem.RarityType.Unset)
+                {
+                    rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
+                }
+            }
+
+            // 显示当前稀有度标签
+            string rarityLabel;
+            Color rarityColor;
+            
+            if (currentRarity == TraitRaritySystem.RarityType.Unset)
+            {
+                // 未设置状态
+                rarityLabel = "QING_Settings_NotSet".Translate();
+                // 未设置状态：不应用任何自定义颜色，使用特性原始颜色
+                rarityColor = Color.gray; // 默认为灰色
+            }
+            else
+            {
+                // 有等级设置的状态
+                rarityLabel = rarityDef?.label ?? "QING_Settings_NotSet".Translate();
+                
+                // 使用自定义颜色或默认稀有度颜色
+                if (Settings.CustomTraitColors.TryGetValue(key, out Color customColor))
+                {
+                    rarityColor = customColor;
+                }
+                else
+                {
+                    rarityColor = rarityDef?.GetColor() ?? Color.gray;
+                }
             }
 
             Rect labelRect = new(cursorX, rect.y + 6f, colCurrentRarityWidth, 22f);
@@ -731,21 +770,48 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.UpperLeft;
             cursorX += colCurrentRarityWidth + gap;
 
-            // 设置按钮：直接循环切换稀有度
+            // 设置按钮：循环切换稀有度
             Rect setButtonRect = new(cursorX, rect.y + 6f, colSetWidth, 22f);
             if (Widgets.ButtonText(setButtonRect, "QING_Settings_Btn_SetRarity".Translate()))
             {
-                // 循环切换到下一个稀有度：B -> N -> R -> SR -> SSR -> UR -> B
-                var nextRarity = currentRarity switch
+                // 确定下一个稀有度
+                TraitRaritySystem.RarityType nextRarity;
+                
+                if (currentRarity == TraitRaritySystem.RarityType.Unset)
                 {
-                    TraitRaritySystem.RarityType.B => TraitRaritySystem.RarityType.N,
-                    TraitRaritySystem.RarityType.N => TraitRaritySystem.RarityType.R,
-                    TraitRaritySystem.RarityType.R => TraitRaritySystem.RarityType.SR,
-                    TraitRaritySystem.RarityType.SR => TraitRaritySystem.RarityType.SSR,
-                    TraitRaritySystem.RarityType.SSR => TraitRaritySystem.RarityType.UR,
-                    TraitRaritySystem.RarityType.UR => TraitRaritySystem.RarityType.B,
-                    _ => TraitRaritySystem.RarityType.N
-                };
+                    // 当前是未设置，切换到B
+                    nextRarity = TraitRaritySystem.RarityType.B;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.B)
+                {
+                    nextRarity = TraitRaritySystem.RarityType.N;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.N)
+                {
+                    nextRarity = TraitRaritySystem.RarityType.R;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.R)
+                {
+                    nextRarity = TraitRaritySystem.RarityType.SR;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.SR)
+                {
+                    nextRarity = TraitRaritySystem.RarityType.SSR;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.SSR)
+                {
+                    nextRarity = TraitRaritySystem.RarityType.UR;
+                }
+                else if (currentRarity == TraitRaritySystem.RarityType.UR)
+                {
+                    // 当前是UR，切换回未设置（重置）
+                    nextRarity = TraitRaritySystem.RarityType.Unset;
+                }
+                else
+                {
+                    // 其他情况，默认未设置
+                    nextRarity = TraitRaritySystem.RarityType.Unset;
+                }
                 
                 // 应用新的稀有度
                 ApplyRarityToTrait(row.Def, row.Data.degree, nextRarity);

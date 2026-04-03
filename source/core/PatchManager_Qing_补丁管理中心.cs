@@ -40,8 +40,91 @@ public static class Qing_PatchManager
         // 注册事件计数器补丁
         HediffComp_QING_EventCounter.RegisterPatch(harmony);
 
+        // 注册颜色相关补丁 - 只在强制染色开启时应用
+        RegisterColorPatches(harmony);
+
+        // 注册特性排序补丁
+        TraitSortingPatch.Initialize(harmony);
+
         // 初始化苦难点事件监听器 - 现在由 GameComponent_QingMing 管理
         // 不再需要在这里初始化，因为 GameComponent_QingMing 会在游戏运行时初始化
+    }
+
+    /// <summary>
+    /// 注册颜色相关补丁
+    /// </summary>
+    private static void RegisterColorPatches(Harmony harmony)
+    {
+        try
+        {
+            // 检查是否启用了强制染色
+            if (Qing_Mod.Settings != null && !Qing_Mod.Settings.ForceColorOverride)
+            {
+                Log.Message("[QING_Traits] 强制染色未启用，跳过颜色补丁注册");
+                return;
+            }
+
+            Log.Message("[QING_Traits] 强制染色已启用，注册颜色补丁");
+
+            // 注册 Trait.Label 补丁
+            harmony.Patch(
+                AccessTools.Property(typeof(Trait), "Label").GetGetMethod(),
+                postfix: new HarmonyMethod(typeof(Trait_Label_Patch), nameof(Trait_Label_Patch.Postfix))
+            );
+
+            // 注册 Trait.LabelCap 补丁
+            harmony.Patch(
+                AccessTools.Property(typeof(Trait), "LabelCap").GetGetMethod(),
+                postfix: new HarmonyMethod(typeof(Trait_LabelCap_Patch), nameof(Trait_LabelCap_Patch.Postfix))
+            );
+
+            // 注册 TraitDegreeData.LabelCap 补丁
+            harmony.Patch(
+                AccessTools.Property(typeof(TraitDegreeData), "LabelCap").GetGetMethod(),
+                postfix: new HarmonyMethod(typeof(TraitDegreeData_LabelCap_Patch), nameof(TraitDegreeData_LabelCap_Patch.Postfix))
+            );
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[QING_Traits] 颜色补丁注册失败: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// 运行时重新应用颜色补丁（用于设置变更时）
+    /// </summary>
+    public static void ReapplyColorPatches()
+    {
+        try
+        {
+            Harmony harmony = new("Q.M.Patch");
+
+            // 先移除所有颜色补丁
+            harmony.Unpatch(
+                AccessTools.Property(typeof(Trait), "Label").GetGetMethod(),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Property(typeof(Trait), "LabelCap").GetGetMethod(),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Property(typeof(TraitDegreeData), "LabelCap").GetGetMethod(),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+
+            // 重新注册颜色补丁
+            RegisterColorPatches(harmony);
+
+            Log.Message("[QING_Traits] 颜色补丁已重新应用");
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"[QING_Traits] 重新应用颜色补丁失败: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -371,11 +454,48 @@ public static class Qing_PatchManager
         public static void Postfix(Pawn __instance, Map map, bool respawningAfterLoad)
         {
             _ = map;
+            
             // 只处理非重生的情况（第一次出现）
             if (!respawningAfterLoad && __instance.Faction == Faction.OfPlayer)
             {
                 Qing_MessagePatcher.CheckTraitMessages(__instance);
             }
+            
+            // 关键修复：只在游戏进入 Playing 状态后才处理健康状态
+            // 避免在地图生成阶段（如派系领袖生成）时出现空引用异常
+            if (__instance == null || __instance.Dead || __instance.Destroyed)
+            {
+                return;
+            }
+            
+            // 只在游戏进入 Playing 状态后处理
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
+            
+            // 确保角色有基本的初始化（health、story等）
+            if (__instance.health == null || __instance.story == null)
+            {
+                return;
+            }
+            
+            // 注册Pawn到健康状态管理器
+            GameComponent_HediffExtension.RegisterPawn(__instance);
+            
+            // 触发即时检查，确保健康状态立即应用
+            var manager = GameComponent_HediffExtension.GetManager();
+            if (manager != null && manager.RuntimeInstances != null)
+            {
+                var instances = manager.RuntimeInstances.Where(ri => ri != null && ri.pawn == __instance).ToList();
+                foreach (var instance in instances)
+                {
+                    instance?.Tick(true);
+                }
+            }
+            
+            // 清理孤儿技能
+            TraitAbilityUtility.CleanupOrphanedAbilities(__instance);
         }
     }
 
@@ -430,8 +550,8 @@ public static class Qing_PatchManager
 
     /// <summary>
     /// 补丁：特性标签颜色修改
+    /// 注意：此补丁不使用 [HarmonyPatch] 特性，通过 RegisterColorPatches 手动注册
     /// </summary>
-    [HarmonyPatch(typeof(Trait), "Label", MethodType.Getter)]
     public static class Trait_Label_Patch
     {
         public static void Postfix(Trait __instance, ref string __result)
@@ -452,8 +572,8 @@ public static class Qing_PatchManager
 
     /// <summary>
     /// 补丁：特性标签颜色修改（LabelCap）
+    /// 注意：此补丁不使用 [HarmonyPatch] 特性，通过 RegisterColorPatches 手动注册
     /// </summary>
-    [HarmonyPatch(typeof(Trait), "LabelCap", MethodType.Getter)]
     public static class Trait_LabelCap_Patch
     {
         // 额外的UI缓存，用于减少UI刷新时的重复计算
@@ -492,6 +612,107 @@ public static class Qing_PatchManager
                 // 缓存结果
                 labelCapCache[cacheKey] = __result;
             }
+        }
+    }
+
+    /// <summary>
+    /// 补丁：TraitDegreeData.LabelCap 属性颜色修改
+    /// 用于支持 Character Editor 等直接访问 TraitDegreeData.LabelCap 的模组
+    /// 注意：此补丁不使用 [HarmonyPatch] 特性，通过 RegisterColorPatches 手动注册
+    /// </summary>
+    public static class TraitDegreeData_LabelCap_Patch
+    {
+        // 缓存，用于减少重复计算
+        private static readonly Dictionary<string, string> degreeLabelCapCache = [];
+        private static int lastDegreeCacheClearTick = -1;
+
+        public static void Postfix(TraitDegreeData __instance, ref string __result)
+        {
+            // 每500刻（约8秒）清空一次缓存，避免内存占用过高
+            if (GenTicks.TicksGame >= lastDegreeCacheClearTick + 500)
+            {
+                degreeLabelCapCache.Clear();
+                lastDegreeCacheClearTick = GenTicks.TicksGame;
+            }
+
+            // 快速检查设置是否有效
+            if (Qing_Mod.Settings == null || !Qing_Mod.Settings.ForceColorOverride)
+            {
+                return;
+            }
+
+            // 生成缓存键（使用 label 的哈希值作为唯一标识）
+            string cacheKey = $"{__instance.degree}_{__result}";
+
+            // 尝试从缓存中获取结果
+            if (degreeLabelCapCache.TryGetValue(cacheKey, out string cachedResult))
+            {
+                __result = cachedResult;
+                return;
+            }
+
+            // 查找对应的 TraitDef 和 degree
+            TraitDef traitDef = FindTraitDefByDegreeData(__instance);
+            if (traitDef == null)
+            {
+                return;
+            }
+
+            // 生成颜色键
+            string colorKey = $"{traitDef.defName}_{__instance.degree}";
+
+            // 优先级1：检查用户自定义颜色
+            Color color = Color.clear;
+            bool hasColor = false;
+
+            if (Qing_Mod.Settings.CustomTraitColors != null && Qing_Mod.Settings.CustomTraitColors.TryGetValue(colorKey, out Color customColor))
+            {
+                color = customColor;
+                hasColor = true;
+            }
+            else
+            {
+                // 优先级2：使用稀有度颜色
+                TraitRaritySystem.RarityType rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(traitDef, __instance.degree);
+
+                if (rarityType != TraitRaritySystem.RarityType.Unset)
+                {
+                    TraitRaritySystem.TraitRarityDef rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+                    if (rarityDef != null)
+                    {
+                        color = rarityDef.GetColor();
+                        hasColor = true;
+                    }
+                }
+            }
+
+            // 如果找到了颜色，应用它
+            if (hasColor && color != Color.clear)
+            {
+                __result = __result.StripTags().Colorize(color);
+                degreeLabelCapCache[cacheKey] = __result;
+            }
+        }
+
+        /// <summary>
+        /// 根据 TraitDegreeData 查找对应的 TraitDef
+        /// </summary>
+        private static TraitDef FindTraitDefByDegreeData(TraitDegreeData degreeData)
+        {
+            foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
+            {
+                if (traitDef.degreeDatas != null)
+                {
+                    foreach (TraitDegreeData data in traitDef.degreeDatas)
+                    {
+                        if (data == degreeData)
+                        {
+                            return traitDef;
+                        }
+                    }
+                }
+            }
+            return null;
         }
     }
 
@@ -925,7 +1146,14 @@ public static class Qing_PatchManager
         public static Color GetTraitColor(Trait trait)
         {
             // 快速检查设置是否有效
-            if (cachedSettings == null || cachedSettings.CustomTraitColors == null || cachedSettings.CustomTraitColors.Count == 0)
+            if (cachedSettings == null)
+            {
+                return Color.clear;
+            }
+
+            // 如果关闭了强制染色覆盖，直接返回透明色
+            // 让其他模组（如 Trait Rarity Colors）的颜色生效
+            if (!cachedSettings.ForceColorOverride)
             {
                 return Color.clear;
             }
@@ -939,17 +1167,31 @@ public static class Qing_PatchManager
                 return color;
             }
 
-            // 如果缓存中没有，从设置中查找
-            if (!cachedSettings.CustomTraitColors.TryGetValue(key, out color))
+            // 优先级1：先检查用户自定义颜色
+            if (cachedSettings.CustomTraitColors != null && cachedSettings.CustomTraitColors.TryGetValue(key, out color))
             {
-                // 如果设置中也没有，缓存为透明色（表示不需要颜色化）
-                colorCache[key] = Color.clear;
-                return Color.clear;
+                colorCache[key] = color;
+                return color;
             }
 
-            // 找到颜色，存入缓存
-            colorCache[key] = color;
-            return color;
+            // 优先级2：使用稀有度颜色
+            TraitRaritySystem.RarityType rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(trait.def, trait.Degree);
+            
+            // 如果稀有度不是Unset，获取对应的颜色
+            if (rarityType != TraitRaritySystem.RarityType.Unset)
+            {
+                TraitRaritySystem.TraitRarityDef rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+                if (rarityDef != null)
+                {
+                    color = rarityDef.GetColor();
+                    colorCache[key] = color;
+                    return color;
+                }
+            }
+
+            // 如果都没有找到，缓存为透明色
+            colorCache[key] = Color.clear;
+            return Color.clear;
         }
     }
 
@@ -1364,6 +1606,38 @@ public static class Qing_PatchManager
         }
 
         #endregion
+
+        #region 任务结束事件
+
+        /// <summary>
+        /// 任务结束事件
+        /// 参数：quest - 任务实例, outcome - 任务结果
+        /// </summary>
+        public static event Action<Quest, QuestEndOutcome> OnQuestEnd;
+
+        /// <summary>
+        /// 触发任务结束事件
+        /// </summary>
+        public static void TriggerQuestEnd(Quest quest, QuestEndOutcome outcome)
+        {
+            if (OnQuestEnd == null)
+                return;
+
+            foreach (var handler in OnQuestEnd.GetInvocationList())
+            {
+                try
+                {
+                    var handlerAction = (Action<Quest, QuestEndOutcome>)handler;
+                    handlerAction(quest, outcome);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"[QING_EventSystem] 任务结束事件处理错误: {ex}");
+                }
+            }
+        }
+
+        #endregion
     }
 
     #endregion
@@ -1508,6 +1782,22 @@ public static class Qing_PatchManager
                 return true;
 
             return Qing_EventSystem.TriggerHediffAdding(pawn, hediff);
+        }
+    }
+
+    /// <summary>
+    /// 拦截器：任务结束
+    /// </summary>
+    [HarmonyPatch(typeof(Quest), nameof(Quest.End))]
+    public static class Patch_Quest_End
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Quest __instance, QuestEndOutcome outcome)
+        {
+            if (__instance == null)
+                return;
+
+            Qing_EventSystem.TriggerQuestEnd(__instance, outcome);
         }
     }
 

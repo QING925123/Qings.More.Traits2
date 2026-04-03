@@ -60,6 +60,16 @@ namespace QING_Traits
                         // 缓存健康状态
                         CachePawn(pawn);
 
+                        // 触发即时检查（强制模式）确保健康状态立即附加
+                        if (RuntimeInstances != null)
+                        {
+                            var instances = RuntimeInstances.Where(ri => ri?.pawn == pawn).ToList();
+                            foreach (var inst in instances)
+                            {
+                                inst?.Tick(true);
+                            }
+                        }
+
                         // 重新赋予技能（因为之前 abilities 组件可能未初始化）
                         if (pawn.story?.traits != null)
                         {
@@ -91,6 +101,9 @@ namespace QING_Traits
                                 }
                             }
                         }
+
+                        // 清理孤儿技能
+                        TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
                     }
                 }
                 pendingPawns.Clear();
@@ -101,6 +114,15 @@ namespace QING_Traits
 
             // 重新扫描所有角色
             RescanAllPawns();
+
+            // 对所有实例触发即时检查，确保健康状态正确附加
+            if (RuntimeInstances != null)
+            {
+                foreach (var instance in RuntimeInstances)
+                {
+                    instance?.Tick(true);
+                }
+            }
 
             if (RuntimeInstances != null && Qing_Mod.Settings?.ShowDebugLog == true)
                 Log.Message($"[HediffExtension] 初始化完成，当前运行实例数: {RuntimeInstances.Count}");
@@ -134,6 +156,39 @@ namespace QING_Traits
 
             // 重新扫描所有角色
             RescanAllPawns();
+
+            // 对所有实例触发即时检查，确保健康状态正确附加
+            if (RuntimeInstances != null)
+            {
+                foreach (var instance in RuntimeInstances)
+                {
+                    instance?.Tick(true);
+                }
+            }
+
+            // 清理所有角色的孤儿技能
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                var maps = Find.Maps;
+                if (maps != null)
+                {
+                    foreach (var map in maps)
+                    {
+                        if (map?.mapPawns == null) continue;
+
+                        var allPawns = map.mapPawns.AllPawnsSpawned;
+                        if (allPawns == null) continue;
+
+                        foreach (var pawn in allPawns)
+                        {
+                            if (pawn != null)
+                            {
+                                TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
+                            }
+                        }
+                    }
+                }
+            }
 
             if (RuntimeInstances != null && Qing_Mod.Settings?.ShowDebugLog == true)
                 Log.Message($"[HediffExtension] 存档加载完成，当前运行实例数: {RuntimeInstances.Count}");
@@ -376,21 +431,56 @@ namespace QING_Traits
         /// </summary>
         public static void RegisterPawn(Pawn pawn)
         {
+            if (pawn == null || pawn.story?.traits == null) return;
+
             var manager = GetManager();
-            if (manager == null) return;
-
-            // 如果游戏还未进入 Playing 状态，则加入待注册队列
-            if (Current.ProgramState != ProgramState.Playing)
+            
+            // 处理健康状态
+            if (manager != null)
             {
-                if (manager.pendingPawns != null)
-                {
-                    manager.pendingPawns.Add(pawn);
-                }
-                return;
-            }
+                // 通过管理器处理
+                manager.UpdatePawn(pawn);
 
-            // 正常注册流程
-            manager.UpdatePawn(pawn);
+                // 如果游戏还未进入 Playing 状态，仍然加入待注册队列
+                // 确保游戏开始后再次检查
+                if (Current.ProgramState != ProgramState.Playing)
+                {
+                    if (manager.pendingPawns != null)
+                    {
+                        manager.pendingPawns.Add(pawn);
+                    }
+                }
+            }
+            else
+            {
+                // 没有管理器时，直接处理健康状态
+                // 这在角色创建页面很常见，因为Game还未初始化
+                ProcessPawnHealthStates(pawn);
+            }
+        }
+
+        /// <summary>
+        /// 直接处理角色的健康状态
+        /// 用于游戏初始化前的场景，如角色创建页面
+        /// </summary>
+        private static void ProcessPawnHealthStates(Pawn pawn)
+        {
+            if (pawn == null || pawn.story?.traits == null) return;
+
+            var allTraits = pawn.story.traits.allTraits;
+            if (allTraits == null) return;
+
+            foreach (var trait in allTraits)
+            {
+                if (trait == null || trait.Suppressed) continue;
+
+                var ext = trait.def?.GetModExtension<TraitHediffExtension>();
+                if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0) continue;
+
+                // 创建临时实例处理健康状态
+                var tempInstance = new TraitHediffRuntimeInstance(pawn, trait.def, ext);
+                tempInstance.Tick(true); // 强制模式，立即应用
+            }
         }
 
         /// <summary>
@@ -411,11 +501,17 @@ namespace QING_Traits
 
             try
             {
-                var instances = manager.RuntimeInstances.Where(ri => ri?.pawn == killer).ToList();
+                // 确保killer不为null
+                if (killer == null) return;
+
+                var instances = manager.RuntimeInstances.Where(ri => ri != null && ri.pawn != null && ri.pawn == killer).ToList();
                 foreach (var inst in instances)
                 {
-                    inst?.NotifyKilled(victim);
-                    inst?.Tick(true); // 立即触发检查（强制模式）
+                    if (inst != null)
+                    {
+                        inst.NotifyKilled(victim);
+                        inst.Tick(true); // 立即触发检查（强制模式）
+                    }
                 }
             }
             catch (Exception ex)

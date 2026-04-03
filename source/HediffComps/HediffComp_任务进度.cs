@@ -6,15 +6,15 @@ using UnityEngine;
 namespace QING_Traits
 {
     /// <summary>
-    /// 羁绊组件
-    /// 基于特性列表的羁绊健康状态组件
+    /// 任务进度组件
+    /// 根据完成的任务量自动提升健康状态严重度
     /// </summary>
-    public class HediffComp_QING_TraitBond : HediffComp, ISelfManagedHediffComp
+    public class HediffComp_QuestProgress : HediffComp, ISelfManagedHediffComp
     {
         /// <summary>
         /// 组件属性
         /// </summary>
-        public HediffCompProperties_QING_TraitBond Props => (HediffCompProperties_QING_TraitBond)props;
+        public HediffCompProperties_QuestProgress Props => (HediffCompProperties_QuestProgress)props;
 
         /// <summary>
         /// 上次检查的游戏刻
@@ -22,9 +22,9 @@ namespace QING_Traits
         private int lastCheckTick = -1;
 
         /// <summary>
-        /// 当前已激活的特性数量
+        /// 当前完成的任务数量
         /// </summary>
-        private int currentActivatedCount = 0;
+        private int completedQuestsCount = 0;
 
         /// <summary>
         /// 当前等级索引
@@ -43,9 +43,9 @@ namespace QING_Traits
         {
             get
             {
-                int totalTraits = Props.bondTraits.Count;
                 float severityPercent = Mathf.RoundToInt(parent.Severity * 100);
-                return $"({currentActivatedCount}/{totalTraits} {severityPercent}%)";
+                int totalQuests = Props.totalQuests;
+                return $"「{completedQuestsCount}/{totalQuests} {severityPercent}%」";
             }
         }
 
@@ -70,45 +70,17 @@ namespace QING_Traits
                 }
 
                 // 显示当前收集进度
-                int totalTraits = Props.bondTraits.Count;
-                tip += "QING.TraitBond.CurrentProgress".Translate(currentActivatedCount, totalTraits);
+                tip += "QING.QuestProgress.CurrentProgress".Translate(completedQuestsCount, Props.totalQuests);
 
-                // 显示距离下个等级还需要多少特性
+                // 显示距离下个等级还需要多少任务
                 if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
                 {
                     int nextStageIndex = currentStageIndex + 1;
-                    int nextStageMinCount = Props.stages[nextStageIndex].minTraitCount;
-                    int needed = nextStageMinCount - currentActivatedCount;
+                    int nextStageMinCount = GetStageMinQuests(nextStageIndex);
+                    int needed = nextStageMinCount - completedQuestsCount;
                     if (needed > 0)
                     {
-                        tip += "\n" + "QING.TraitBond.NeededForNextStage".Translate(needed);
-                    }
-                }
-
-                // 显示特性列表
-                tip += "\n\n" + "QING.TraitBond.TraitList".Translate();
-                for (int i = 0; i < Props.bondTraits.Count; i++)
-                {
-                    string traitDefName = Props.bondTraits[i];
-                    TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-
-                    if (traitDef != null)
-                    {
-                        string traitLabel = GetTraitLabel(traitDef);
-                        // 只有当特性标签不为空时才添加到列表
-                        if (!string.IsNullOrEmpty(traitLabel))
-                        {
-                            // 检查该特性是否已激活，显示对应的符号
-                            if (IsTraitActivated(traitDefName))
-                            {
-                                traitLabel += " <color={Props.highlightColor}>√</color>";
-                            }
-                            else
-                            {
-                                traitLabel += " ×";
-                            }
-                            tip += $"\n• {traitLabel}";
-                        }
+                        tip += "\n" + "QING.QuestProgress.NeededForNextStage".Translate(needed);
                     }
                 }
 
@@ -117,68 +89,9 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取特性标签
-        /// </summary>
-        private string GetTraitLabel(TraitDef traitDef)
-        {
-            if (traitDef == null)
-                return "";
-
-            // 尝试获取第一个degree的标签
-            if (traitDef.degreeDatas != null && traitDef.degreeDatas.Count > 0)
-            {
-                string label = traitDef.degreeDatas[0].LabelCap;
-                if (!string.IsNullOrEmpty(label))
-                {
-                    return label;
-                }
-            }
-
-            // 如果degree标签为空，使用特性定义的标签
-            string traitLabel = traitDef.LabelCap;
-            
-            // 如果特性标签也为空，使用defName
-            if (string.IsNullOrEmpty(traitLabel))
-            {
-                traitLabel = traitDef.defName;
-            }
-
-            return traitLabel;
-        }
-
-        /// <summary>
-        /// 检查指定特性是否已激活
-        /// </summary>
-        private bool IsTraitActivated(string traitDefName)
-        {
-            if (Pawn?.Map == null || !Pawn.IsColonist)
-                return false;
-
-            var colonists = Pawn.Map.mapPawns.FreeColonists;
-            if (colonists == null)
-                return false;
-
-            TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-            if (traitDef == null)
-                return false;
-
-            // 检查是否有殖民者拥有该特性
-            foreach (var colonist in colonists)
-            {
-                if (colonist?.story?.traits == null)
-                    continue;
-
-                if (colonist.story.traits.HasTrait(traitDef))
-                    return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>
         /// 获取等级描述文本
         /// </summary>
-        private string GetStageDescription(BondStageConfig stage)
+        private string GetStageDescription(QuestStageConfig stage)
         {
             // 优先使用自然语言
             if (!string.IsNullOrEmpty(stage.description))
@@ -225,7 +138,7 @@ namespace QING_Traits
             int checkInterval = Props?.checkIntervalTicks ?? 5000;
             if (Find.TickManager.TicksGame - lastCheckTick > checkInterval || lastCheckTick == -1)
             {
-                UpdateActivatedTraits();
+                UpdateCompletedQuests();
                 UpdateHediffSeverity();
                 CheckStageChanges();
                 lastCheckTick = Find.TickManager.TicksGame;
@@ -233,88 +146,54 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 更新已激活的特性数量
+        /// 更新已完成的任务数量
         /// </summary>
-        private void UpdateActivatedTraits()
+        private void UpdateCompletedQuests()
         {
             // 如果不是殖民者，锁定为1，不进行计算，节约性能
             if (!Pawn.IsColonist)
             {
-                currentActivatedCount = 1;
+                completedQuestsCount = 1;
                 return;
             }
 
-            if (Pawn?.Map == null)
+            // 获取任务追踪器
+            var tracker = GameComponent_QuestTracker.GetTracker();
+            if (tracker != null)
             {
-                // 如果没有地图，但还是殖民者，也锁定为1，不移除状态
-                currentActivatedCount = 1;
-                return;
-            }
-
-            // 获取当前地图的所有殖民者
-            var colonists = Pawn.Map.mapPawns.FreeColonists;
-            if (colonists == null)
-            {
-                currentActivatedCount = 1;
-                return;
-            }
-
-            // 使用HashSet来跟踪已分配的殖民者，确保每个殖民者只贡献一次
-            HashSet<Pawn> assignedColonists = [];
-
-            // 遍历配置的特性列表
-            int activatedCount = 0;
-            for (int i = 0; i < Props.bondTraits.Count; i++)
-            {
-                string traitDefName = Props.bondTraits[i];
-                TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-
-                if (traitDef == null)
-                    continue;
-
-                // 寻找一个未分配的、拥有该特性的殖民者
-                foreach (var colonist in colonists)
+                // 统计成功完成的任务数量
+                int successCount = 0;
+                foreach (var record in tracker.questRecords)
                 {
-                    if (colonist?.story?.traits == null)
-                        continue;
-
-                    // 如果这个殖民者已经被分配过，跳过
-                    if (assignedColonists.Contains(colonist))
-                        continue;
-
-                    // 检查殖民者是否拥有该特性
-                    if (colonist.story.traits.HasTrait(traitDef))
+                    if (record.outcome == QuestEndOutcome.Success)
                     {
-                        activatedCount++;
-                        assignedColonists.Add(colonist);
-                        break; // 每个特性只分配给一个殖民者
+                        successCount++;
                     }
                 }
-            }
-
-            // 计算已激活特性数量
-            currentActivatedCount = activatedCount;
-
-            // 确保至少为1，避免状态被移除
-            if (currentActivatedCount == 0)
-            {
-                currentActivatedCount = 1;
+                completedQuestsCount = successCount;
             }
         }
 
         /// <summary>
-        /// 根据已激活特性数量更新健康状态严重程度
+        /// 根据已完成任务数量更新健康状态严重程度
         /// </summary>
         private void UpdateHediffSeverity()
         {
             if (parent == null)
                 return;
 
-            // 根据 bondTraits 列表中特性的总数计算每个特性对应的严重度百分比
-            float traitSeverityPercent = 1.0f / Props.bondTraits.Count;
+            // 根据stages配置设置严重度
+            float targetSeverity = 0f;
 
-            // 线性计算：已激活特性数量 × 每个特性的严重度百分比
-            float targetSeverity = currentActivatedCount * traitSeverityPercent;
+            // 找到符合当前任务数量的最高等级
+            for (int i = Props.stages.Count - 1; i >= 0; i--)
+            {
+                if (completedQuestsCount >= GetStageMinQuests(i))
+                {
+                    targetSeverity = Props.stages[i].severity;
+                    break;
+                }
+            }
 
             // 确保严重程度在0-1之间
             targetSeverity = Mathf.Clamp(targetSeverity, 0f, 1f);
@@ -327,6 +206,27 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 获取指定等级需要的最小任务数量
+        /// </summary>
+        private int GetStageMinQuests(int stageIndex)
+        {
+            // 如果配置了具体的最小任务数，使用配置的值
+            if (stageIndex >= 0 && stageIndex < Props.stages.Count && Props.stages[stageIndex].minQuests > 0)
+            {
+                return Props.stages[stageIndex].minQuests;
+            }
+            
+            // 否则根据总任务数和阶段数自动计算
+            if (Props.totalQuests > 0 && Props.stages.Count > 0)
+            {
+                int questsPerStage = Props.totalQuests / Props.stages.Count;
+                return (stageIndex + 1) * questsPerStage;
+            }
+            
+            return 0;
+        }
+
+        /// <summary>
         /// 检查等级变化并显示消息
         /// </summary>
         private void CheckStageChanges()
@@ -335,7 +235,7 @@ namespace QING_Traits
             int newStageIndex = -1;
             for (int i = Props.stages.Count - 1; i >= 0; i--)
             {
-                if (currentActivatedCount >= Props.stages[i].minTraitCount)
+                if (completedQuestsCount >= GetStageMinQuests(i))
                 {
                     newStageIndex = i;
                     break;
@@ -403,7 +303,7 @@ namespace QING_Traits
         /// <summary>
         /// 获取等级消息文本
         /// </summary>
-        private string GetStageMessage(BondStageConfig stage)
+        private string GetStageMessage(QuestStageConfig stage)
         {
             // 优先使用自然语言
             if (!string.IsNullOrEmpty(stage.message))
@@ -425,7 +325,7 @@ namespace QING_Traits
         {
             base.CompPostPostAdd(dinfo);
             // 立即更新，避免默认严重度导致的界面错误
-            UpdateActivatedTraits();
+            UpdateCompletedQuests();
             UpdateHediffSeverity();
         }
 
@@ -435,19 +335,15 @@ namespace QING_Traits
         public override void CompExposeData()
         {
             base.CompExposeData();
-            Scribe_Values.Look(ref currentActivatedCount, "currentActivatedCount", 0);
+            Scribe_Values.Look(ref completedQuestsCount, "completedQuestsCount", 0);
             Scribe_Values.Look(ref lastCheckTick, "lastCheckTick", -1);
             Scribe_Values.Look(ref currentStageIndex, "currentStageIndex", -1);
             Scribe_Collections.Look(ref stageMessageShown, "stageMessageShown", LookMode.Value);
 
             // 确保数据在合理范围内
-            if (currentActivatedCount < 0)
+            if (completedQuestsCount < 0)
             {
-                currentActivatedCount = 0;
-            }
-            else if (Props?.bondTraits != null && currentActivatedCount > Props.bondTraits.Count)
-            {
-                currentActivatedCount = Props.bondTraits.Count;
+                completedQuestsCount = 0;
             }
 
             if (currentStageIndex < -1)

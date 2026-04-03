@@ -118,6 +118,7 @@ namespace QING_Traits
                 TraitRaritySystem.RarityType.R => 3f,
                 TraitRaritySystem.RarityType.N => 2f,
                 TraitRaritySystem.RarityType.B => 1f,
+                TraitRaritySystem.RarityType.Unset => 0f,
                 _ => 0f
             };
         }
@@ -185,7 +186,7 @@ namespace QING_Traits
                 Settings.CustomTraitColors.Remove(key);
             }
             
-            // 更新allRows中的Label，移除颜色
+            // 更新allRows中的Label，使用原始标签
             if (allRows != null)
             {
                 int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
@@ -193,8 +194,8 @@ namespace QING_Traits
                 {
                     // 由于TraitRowData是结构体，需要创建新的实例并替换
                     var newRow = allRows[rowIndex];
-                    // 移除颜色标签
-                    newRow.Label = TraitRaritySystem.TraitColorLoader.StripColorTags(newRow.Label);
+                    // 使用原始标签，恢复原始颜色
+                    newRow.Label = newRow.OriginalLabel;
                     allRows[rowIndex] = newRow;
                 }
             }
@@ -213,42 +214,88 @@ namespace QING_Traits
         {
             string key = $"{traitDef.defName}_{degree}";
 
-            // 保存稀有度到自定义字典
-            Settings.CustomTraitRarities[key] = rarityType;
-
-            // 获取稀有度定义
-            var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
-            if (rarityDef == null) return;
-
-            // 获取稀有度自定义设置
-            var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
-
-            // 应用概率
-            float commonality = rarityCustomSettings?.customCommonality ?? rarityDef.commonality;
-            Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), commonality, notify: true);
-
-            // 应用市场价值偏移
-            float marketValueOffset = rarityCustomSettings?.customMarketValueOffset ?? rarityDef.marketValueFactorOffset;
-            Settings.TraitMarketValues[key] = marketValueOffset;
-            Settings.ApplyPriceSettings();
-
-            // 应用颜色：使用新稀有度的颜色（包括自定义颜色）
-            Color color = rarityCustomSettings?.customColor ?? rarityDef.GetColor();
-            Settings.CustomTraitColors[key] = color;
-
-            // 更新allRows中的Label，确保特性设置界面显示正确
-            if (allRows != null)
+            if (rarityType == TraitRaritySystem.RarityType.Unset)
             {
-                int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
-                if (rowIndex >= 0)
+                // 未设置状态：移除所有自定义设置，恢复原始配置
+                
+                // 移除自定义稀有度设置
+                if (Settings.CustomTraitRarities.ContainsKey(key))
                 {
-                    // 由于TraitRowData是结构体，需要创建新的实例并替换
-                    var newRow = allRows[rowIndex];
-                    // 应用颜色到Label
-                    string cleanLabel = TraitRaritySystem.TraitColorLoader.StripColorTags(newRow.Label);
-                    string colorHex = ColorUtility.ToHtmlStringRGB(color);
-                    newRow.Label = $"<color=#{colorHex}>{cleanLabel}</color>";
-                    allRows[rowIndex] = newRow;
+                    Settings.CustomTraitRarities.Remove(key);
+                }
+                
+                // 恢复原始概率值
+                if (Qing_ModSettings.originalCommonalities.TryGetValue(traitDef.degreeDatas.First(d => d.degree == degree), out float originalCommonality))
+                {
+                    Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), originalCommonality, notify: true);
+                }
+                
+                // 移除自定义价格设置
+                if (Settings.TraitMarketValues.ContainsKey(key))
+                {
+                    Settings.TraitMarketValues.Remove(key);
+                    Settings.ApplyPriceSettings();
+                }
+                
+                // 移除自定义颜色设置
+                if (Settings.CustomTraitColors.ContainsKey(key))
+                {
+                    Settings.CustomTraitColors.Remove(key);
+                }
+                
+                // 更新allRows中的Label，使用原始标签
+                if (allRows != null)
+                {
+                    int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
+                    if (rowIndex >= 0)
+                    {
+                        // 由于TraitRowData是结构体，需要创建新的实例并替换
+                        var newRow = allRows[rowIndex];
+                        // 使用原始标签，恢复原始颜色
+                        newRow.Label = newRow.OriginalLabel;
+                        allRows[rowIndex] = newRow;
+                    }
+                }
+            }
+            else
+            {
+                // 保存稀有度到自定义字典
+                Settings.CustomTraitRarities[key] = rarityType;
+
+                // 获取稀有度定义
+                var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
+                if (rarityDef == null) return;
+
+                // 获取稀有度自定义设置
+                var rarityCustomSettings = Settings.RarityCustomSettingsList.FirstOrDefault(r => r.rarityType == rarityType);
+
+                // 应用概率
+                float commonality = rarityCustomSettings?.customCommonality ?? rarityDef.commonality;
+                Settings.SetCommonality(traitDef, traitDef.degreeDatas.First(d => d.degree == degree), commonality, notify: true);
+
+                // 应用市场价值偏移
+                float marketValueOffset = rarityCustomSettings?.customMarketValueOffset ?? rarityDef.marketValueFactorOffset;
+                Settings.TraitMarketValues[key] = marketValueOffset;
+                Settings.ApplyPriceSettings();
+
+                // 应用颜色：使用新稀有度的颜色（包括自定义颜色）
+                Color color = rarityCustomSettings?.customColor ?? rarityDef.GetColor();
+                Settings.CustomTraitColors[key] = color;
+
+                // 更新allRows中的Label，确保特性设置界面显示正确
+                if (allRows != null)
+                {
+                    int rowIndex = allRows.FindIndex(r => r.Def == traitDef && r.Data.degree == degree);
+                    if (rowIndex >= 0)
+                    {
+                        // 由于TraitRowData是结构体，需要创建新的实例并替换
+                        var newRow = allRows[rowIndex];
+                        // 应用颜色到Label
+                        string cleanLabel = TraitRaritySystem.TraitColorLoader.StripColorTags(newRow.Label);
+                        string colorHex = ColorUtility.ToHtmlStringRGB(color);
+                        newRow.Label = $"<color=#{colorHex}>{cleanLabel}</color>";
+                        allRows[rowIndex] = newRow;
+                    }
                 }
             }
 

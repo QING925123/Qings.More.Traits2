@@ -368,7 +368,6 @@ namespace QING_Traits
             listing.Label(label);
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
-            listing.GapLine(4f);
             listing.Gap(10f);
         }
 
@@ -384,7 +383,7 @@ namespace QING_Traits
             Widgets.Label(rect, label);
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
-            Widgets.DrawLineHorizontal(rect.x, rect.yMax + 8f, rect.width);
+            Widgets.DrawLineHorizontal(rect.x, rect.yMax + 4f, rect.width);
         }
 
         /// <summary>
@@ -398,6 +397,21 @@ namespace QING_Traits
             if (string.IsNullOrEmpty(input)) return input;
             if (input.Length <= maxLength) return input;
             return input.Substring(0, maxLength) + "...";
+        }
+
+        /// <summary>
+        /// 应用特性修饰工作台设置
+        /// 动态修改配方的 autoStripCorpses 字段
+        /// </summary>
+        public void ApplyTraitWorkbenchSettings()
+        {
+            // 获取提取人类遗传数据配方
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("QING_ExtractTraitData_Human");
+            if (recipe != null)
+            {
+                // 设置 autoStripCorpses 字段
+                recipe.autoStripCorpses = Settings.StripApparelFromHumanCorpse;
+            }
         }
     }
 }

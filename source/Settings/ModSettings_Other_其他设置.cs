@@ -16,7 +16,7 @@ namespace QING_Traits
         private void DoOtherSettings(Rect inRect)
         {
             // 使用滚动视图
-            Rect viewRect = new(0, 0, inRect.width - 20, 1500); // 增加高度以容纳UI显示设置区域
+            Rect viewRect = new(0, 0, inRect.width - 20, 6000); // 增加高度以容纳所有设置
             Widgets.BeginScrollView(inRect, ref scrollPositionOther, viewRect);
 
             Listing_Standard listing = new();
@@ -25,11 +25,16 @@ namespace QING_Traits
             // 特性通知设置
             DrawSectionHeader(listing, "QING_Settings_Notification_Title".Translate());
 
-            Rect notificationRect = listing.GetRect(50f); // 增加高度以显示完整描述
-            Widgets.DrawHighlightIfMouseover(notificationRect);
+            // 为特性通知设置添加独立区域
+            Rect notificationArea = listing.GetRect(140f);
+            Widgets.DrawMenuSection(notificationArea);
+            Rect innerNotification = notificationArea.ContractedBy(15f, 10f);
+
+            Listing_Standard notificationList = new();
+            notificationList.Begin(innerNotification);
             // 逻辑反转：复选框显示"关闭特性通知"，所以需要反转ShowTraitNotifications的值
             bool disableNotifications = !Settings.ShowTraitNotifications;
-            Widgets.CheckboxLabeled(notificationRect, "    " + "QING_Settings_DisableTraitNotifications".Translate(), ref disableNotifications);
+            notificationList.CheckboxLabeled("    " + "QING_Settings_DisableTraitNotifications".Translate(), ref disableNotifications);
 
             // 检查值是否改变
             if (disableNotifications != !Settings.ShowTraitNotifications)
@@ -37,14 +42,15 @@ namespace QING_Traits
                 Settings.ShowTraitNotifications = !disableNotifications;
                 WriteSettings();
             }
-            TooltipHandler.TipRegion(notificationRect, "QING_Settings_DisableTraitNotifications_Tooltip".Translate());
+            TooltipHandler.TipRegion(notificationArea, "QING_Settings_DisableTraitNotifications_Tooltip".Translate());
 
-            listing.Gap(15f);
+            notificationList.Gap(8f);
             GUI.color = new Color(0.7f, 0.7f, 0.7f);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(listing.GetRect(60f), "QING_Settings_DisableTraitNotifications_Info".Translate());
+            notificationList.Label("QING_Settings_DisableTraitNotifications_Info".Translate());
             Text.Font = GameFont.Small;
             GUI.color = Color.white;
+            notificationList.End();
 
             // 预留更多空间给未来功能
             listing.Gap(30f);
@@ -52,24 +58,31 @@ namespace QING_Traits
             // 特性价格偏移设置
             DrawSectionHeader(listing, "QING_Settings_PriceOffset_Title".Translate());
 
-            Rect priceOffsetRect = listing.GetRect(50f);
-            Widgets.DrawHighlightIfMouseover(priceOffsetRect);
-            Widgets.CheckboxLabeled(priceOffsetRect, "    " + "QING_Settings_DisablePriceOffset".Translate(), ref Settings.DisableTraitPriceOffset);
+            // 为特性价格偏移设置添加独立区域
+            Rect priceOffsetArea = listing.GetRect(140f);
+            Widgets.DrawMenuSection(priceOffsetArea);
+            Rect innerPriceOffset = priceOffsetArea.ContractedBy(15f, 10f);
+
+            Listing_Standard priceOffsetList = new();
+            priceOffsetList.Begin(innerPriceOffset);
+            bool disablePriceOffset = Settings.DisableTraitPriceOffset;
+            priceOffsetList.CheckboxLabeled("    " + "QING_Settings_DisablePriceOffset".Translate(), ref Settings.DisableTraitPriceOffset);
 
             // 检查值是否改变
-            if (Event.current.type == EventType.MouseUp && Mouse.IsOver(priceOffsetRect))
+            if (disablePriceOffset != Settings.DisableTraitPriceOffset)
             {
                 Settings.ApplyPriceSettings();
                 WriteSettings();
             }
-            TooltipHandler.TipRegion(priceOffsetRect, "QING_Settings_DisablePriceOffset_Tooltip".Translate());
+            TooltipHandler.TipRegion(priceOffsetArea, "QING_Settings_DisablePriceOffset_Tooltip".Translate());
 
-            listing.Gap(15f);
+            priceOffsetList.Gap(8f);
             GUI.color = new Color(0.7f, 0.7f, 0.7f);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(listing.GetRect(60f), "QING_Settings_DisablePriceOffset_Info".Translate());
+            priceOffsetList.Label("QING_Settings_DisablePriceOffset_Info".Translate());
             Text.Font = GameFont.Small;
             GUI.color = Color.white;
+            priceOffsetList.End();
 
             listing.Gap(50f);
 
@@ -93,7 +106,7 @@ namespace QING_Traits
             if (Settings.TraitInheritanceEnabled)
             {
                 // 使用菜单区域包裹详细设置
-                Rect detailRect = listing.GetRect(280f);
+                Rect detailRect = listing.GetRect(360f);
                 Widgets.DrawMenuSection(detailRect);
                 Rect innerDetail = detailRect.ContractedBy(15f, 10f);
 
@@ -152,16 +165,16 @@ namespace QING_Traits
                 }
                 TooltipHandler.TipRegion(sharedRect, "QING_Settings_TraitInheritance_Shared_Tooltip".Translate());
 
-                innerListing.End();
+                innerListing.Gap(8f);
 
-                listing.Gap(10f);
-
-                // 说明文字
+                // 说明文字（移到框内）
                 GUI.color = new Color(0.7f, 0.7f, 0.7f);
                 Text.Font = GameFont.Tiny;
-                Widgets.Label(listing.GetRect(80f), "QING_Settings_TraitInheritance_Info".Translate());
+                innerListing.Label("QING_Settings_TraitInheritance_Info".Translate());
                 Text.Font = GameFont.Small;
                 GUI.color = Color.white;
+
+                innerListing.End();
             }
             else
             {
@@ -179,7 +192,7 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
             // 使用菜单区域包裹UI显示设置
-            Rect uiSettingsRect = listing.GetRect(260f);
+            Rect uiSettingsRect = listing.GetRect(550f);
             Widgets.DrawMenuSection(uiSettingsRect);
             Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -250,6 +263,18 @@ namespace QING_Traits
             {
                 WriteSettings();
             }
+            uiListing.Gap(5f);
+
+            // 7. 显示特性排序按钮
+            Rect showTraitSortButtonRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showTraitSortButtonRect);
+            bool showTraitSortButton = Settings.showTraitSortButton;
+            Widgets.CheckboxLabeled(showTraitSortButtonRect, "    " + "QING_Settings_UI_ShowTraitSortButton".Translate(), ref Settings.showTraitSortButton);
+            if (Settings.showTraitSortButton != showTraitSortButton)
+            {
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(showTraitSortButtonRect, "QING_Settings_UI_ShowTraitSortButton_Tooltip".Translate());
 
             uiListing.Gap(8f);
 
@@ -261,6 +286,44 @@ namespace QING_Traits
             GUI.color = Color.white;
 
             uiListing.End();
+
+            listing.Gap(30f);
+
+            // ========== 染色覆盖设置 ==========
+            DrawSectionHeader(listing, "QING_Settings_ColorOverride_Title".Translate());
+
+            // 使用菜单区域包裹染色覆盖设置
+            Rect colorOverrideRect = listing.GetRect(120f);
+            Widgets.DrawMenuSection(colorOverrideRect);
+            Rect innerColorOverrideRect = colorOverrideRect.ContractedBy(15f, 10f);
+
+            Listing_Standard colorOverrideListing = new();
+            colorOverrideListing.Begin(innerColorOverrideRect);
+
+            // 强制特性染色开关
+            Rect forceColorOverrideRect = colorOverrideListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(forceColorOverrideRect);
+            bool forceColorOverride = Settings.ForceColorOverride;
+            Widgets.CheckboxLabeled(forceColorOverrideRect, "    " + "QING_Settings_ForceColorOverride".Translate(), ref Settings.ForceColorOverride);
+            if (Settings.ForceColorOverride != forceColorOverride)
+            {
+                WriteSettings();
+                // 设置变更后重新应用颜色和补丁
+                TraitRaritySystem.TraitColorLoader.ReloadColors();
+                Qing_PatchManager.ReapplyColorPatches();
+            }
+            TooltipHandler.TipRegion(forceColorOverrideRect, "QING_Settings_ForceColorOverride_Tooltip".Translate());
+
+            colorOverrideListing.Gap(8f);
+
+            // 说明文字
+            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            Text.Font = GameFont.Tiny;
+            Widgets.Label(colorOverrideListing.GetRect(40f), "QING_Settings_ForceColorOverride_Info".Translate());
+            Text.Font = GameFont.Small;
+            GUI.color = Color.white;
+
+            colorOverrideListing.End();
 
             listing.Gap(30f);
 

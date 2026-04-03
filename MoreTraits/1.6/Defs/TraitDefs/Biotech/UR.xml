@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>寂灭之蚀</label>
-				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt;攻击时有概率附加一种特殊的“酸蚀”效果&lt;/color&gt;</description>
+				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 命中」有概率附加“酸蚀”效果&lt;/color&gt;</description>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
@@ -13,7 +13,7 @@
 				</statFactors>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
-		</degreeDatas>
+		</degreeDatas> 
 		<!-- 添加攻击效果扩展 -->
 		<modExtensions>
 			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
@@ -47,7 +47,7 @@
 		<degreeDatas>
 			<li>
 				<label>物我同心</label>
-				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
+				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.5</WorkSpeedGlobal>
 					<!--全局工作速度系数-->

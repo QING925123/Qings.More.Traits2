@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- 周期性事件触发组件翻译 -->
+  <QING_PeriodicEvent_Title>周期性事件</QING_PeriodicEvent_Title>
+  <QING_PeriodicEvent_Config>事件类型: {0}\n触发间隔: {1}\n剩余时间: {2}</QING_PeriodicEvent_Config>
+  <QING_PeriodicEvent_RandomGroup>随机事件组\n触发间隔: {0}\n剩余时间: {1}</QING_PeriodicEvent_RandomGroup>
+  <QING_PeriodicEvent_RandomOption>事件: {0}\n概率: {1}%</QING_PeriodicEvent_RandomOption>
+  
+  <!-- 事件类型翻译 -->
+  <QING_PeriodicEvent_Type_GenerateQuest>生成任务</QING_PeriodicEvent_Type_GenerateQuest>
+  <QING_PeriodicEvent_Type_TriggerIncident>触发事件</QING_PeriodicEvent_Type_TriggerIncident>
+  <QING_PeriodicEvent_Type_SendMessage>发送消息</QING_PeriodicEvent_Type_SendMessage>
+  <QING_PeriodicEvent_Type_Unknown>未知事件类型</QING_PeriodicEvent_Type_Unknown>
+  
+  <!-- 事件特定信息翻译 -->
+  <QING_PeriodicEvent_QuestPoints>任务点数</QING_PeriodicEvent_QuestPoints>
+  <QING_PeriodicEvent_Incident>事件</QING_PeriodicEvent_Incident>
+  <QING_PeriodicEvent_IncidentPoints>事件点数</QING_PeriodicEvent_IncidentPoints>
+  <QING_PeriodicEvent_Random>随机</QING_PeriodicEvent_Random>
+  
+  <!-- 条件信息翻译 -->
+  <QING_PeriodicEvent_Weather>天气</QING_PeriodicEvent_Weather>
+  <QING_PeriodicEvent_GameConditions>游戏条件</QING_PeriodicEvent_GameConditions>
+  <QING_PeriodicEvent_RequireOutdoor>需要室外</QING_PeriodicEvent_RequireOutdoor>
+  <QING_PeriodicEvent_RequireIndoor>需要室内</QING_PeriodicEvent_RequireIndoor>
+  <QING_PeriodicEvent_RequireDaytime>需要白天</QING_PeriodicEvent_RequireDaytime>
+  <QING_PeriodicEvent_RequireNighttime>需要夜晚</QING_PeriodicEvent_RequireNighttime>
+  <QING_PeriodicEvent_NoConditions>无特殊条件</QING_PeriodicEvent_NoConditions>
+  
+ 
+</LanguageData>

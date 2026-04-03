@@ -1,4 +1,26 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================= 简易医疗组件使用说明 ============================================= -->
+<!-- 组件名称: QING_SimpleHealing
+     组件类型: HediffCompProperties_QING_SimpleHealing
+     功能说明: 提供自动治疗伤口和重新生长身体部位的功能
+     
+     使用方法:
+     1. 在HediffDef的comps列表中添加该组件
+     2. 配置以下参数:
+        - healWounds: 是否治疗伤口 (true/false)
+        - healWoundsInterval: 治疗伤口的间隔时间（帧数）
+        - healWoundsAmount: 每次治疗的伤口严重程度减少量
+        - healWoundsSequential: 是否按顺序治疗伤口 (true/false)
+        - woundBlacklist: 不治疗的伤口类型列表
+        - tendWounds: 是否自动处理伤口护理 (true/false)
+        - tendQuality: 伤口护理质量 (0-1)
+        - regrowParts: 是否重新生长身体部位 (true/false)
+        - regrowPartsInterval: 重新生长身体部位的间隔时间（帧数）
+        - healthCheckInterval: 健康检查的间隔时间（帧数）
+        - minSeverityThreshold: 最小严重程度阈值
+     
+
+-->
 <!-- ============================================= 简易医疗组件范例 ============================================= -->
 <Defs>
 	<HediffDef>

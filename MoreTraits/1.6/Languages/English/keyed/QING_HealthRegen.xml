@@ -11,4 +11,7 @@
 	<QING_HealthRegen_ValueType_Mood>Mood</QING_HealthRegen_ValueType_Mood>
 	<QING_HealthRegen_ValueType_Joy>Joy</QING_HealthRegen_ValueType_Joy>
 	<QING_HealthRegen_ValueType_Beauty>Beauty</QING_HealthRegen_ValueType_Beauty>
+	<QING_HealthRegen_ValueType_Outdoors>Outdoors</QING_HealthRegen_ValueType_Outdoors>
+	<QING_HealthRegen_ValueType_Indoors>Indoors</QING_HealthRegen_ValueType_Indoors>
+	<QING_HealthRegen_ValueType_MechEnergy>Mech Energy</QING_HealthRegen_ValueType_MechEnergy>
 </LanguageData>

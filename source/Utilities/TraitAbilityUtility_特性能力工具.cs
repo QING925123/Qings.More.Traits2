@@ -61,12 +61,17 @@ namespace QING_Traits
             var traitAbilityDefs = new HashSet<AbilityDef>();
             foreach (var trait in pawn.story.traits.allTraits)
             {
+                if (trait == null || trait.Suppressed) continue;
+                
                 var ext = trait.def.GetModExtension<TraitAbilityExtension>();
                 if (ext?.abilities != null)
                 {
                     foreach (var abilityDef in ext.abilities)
                     {
-                        traitAbilityDefs.Add(abilityDef);
+                        if (abilityDef != null)
+                        {
+                            traitAbilityDefs.Add(abilityDef);
+                        }
                     }
                 }
             }
@@ -75,8 +80,13 @@ namespace QING_Traits
             var abilitiesToCheck = pawn.abilities.abilities;
             int removedCount = 0;
 
+            // 创建要移除的技能列表，避免在遍历过程中修改集合
+            var abilitiesToRemove = new List<AbilityDef>();
+
             foreach (var ability in abilitiesToCheck)
             {
+                if (ability == null || ability.def == null) continue;
+                
                 // 如果这个技能不在当前特性的技能列表中，可能是孤儿技能
                 if (!traitAbilityDefs.Contains(ability.def))
                 {
@@ -86,16 +96,22 @@ namespace QING_Traits
                     {
                         // 引用计数大于0，说明这个技能应该由本mod管理
                         // 但当前没有特性会添加这个技能，说明特性被移除了
-                        // 强制将引用计数归零并移除技能
-                        Qing_TraitManager.ResetAbilityRefCount(pawn, ability.def);
-                        pawn.abilities.RemoveAbility(ability.def);
-                        removedCount++;
-
-                        if (Qing_Mod.Settings.ShowDebugLog)
-                        {
-                            LogUtil.Message($"[孤儿技能清理] 移除了 {pawn.LabelShort} 的孤儿技能: {ability.def.defName}");
-                        }
+                        abilitiesToRemove.Add(ability.def);
                     }
+                }
+            }
+
+            // 执行移除操作
+            foreach (var abilityDef in abilitiesToRemove)
+            {
+                // 强制将引用计数归零并移除技能
+                Qing_TraitManager.ResetAbilityRefCount(pawn, abilityDef);
+                pawn.abilities.RemoveAbility(abilityDef);
+                removedCount++;
+
+                if (Qing_Mod.Settings.ShowDebugLog)
+                {
+                    LogUtil.Message($"[孤儿技能清理] 移除了 {pawn.LabelShort} 的孤儿技能: {abilityDef.defName}");
                 }
             }
 

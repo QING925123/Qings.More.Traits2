@@ -99,6 +99,7 @@
     <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" />
     <Compile Include="core\Qing_TraitManager_特性管理工具.cs" />
     <Compile Include="core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
+    <Compile Include="core\RelationHelper_关系工具类.cs" />
     
     <!-- Settings 设置系统 -->
     <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
@@ -159,8 +160,20 @@
     <Compile Include="HediffExtension\GameComponent_HediffExtension_健康状态管理器.cs" />
     <Compile Include="HediffExtension\TraitHediffRuntimeInstance_运行时实例.cs" />
     
+        <!-- Components 通用组件 -->
+    <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
+    <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
+    <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
+    <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
+    <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
+    <Compile Include="Components\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
+    <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
+    <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
+    <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
+
+    
     <!-- HediffComps健康状态组件类 -->
-    <Compile Include="HediffComps\HediffComp_交叉火力网.cs" />
+
     <Compile Include="HediffComps\HediffComp_奴隶主.cs" />
     <Compile Include="HediffComps\HediffComp_酸蚀.cs" />
     <Compile Include="HediffComps\HediffComp_护盾系统.cs" />
@@ -170,38 +183,28 @@
     <Compile Include="HediffComps\HediffComp_晶化护盾.cs" />
     <Compile Include="HediffComps\HediffComp_精神力恢复.cs" />
     <Compile Include="HediffComps\HediffComp_分身持续时间.cs" />
-    <Compile Include="HediffComps\HediffComp_清剿令.cs" />
     <Compile Include="HediffComps\HediffComp_泰坦之力.cs" />
     <Compile Include="HediffComps\HediffComp_洞察检测.cs" />
     <Compile Include="HediffComps\HediffComp_医疗组件.cs" />
     <Compile Include="HediffComps\HediffComp_自动修复.cs" />
     <Compile Include="HediffComps\HediffComp_死亡效果管理器.cs" />
     <Compile Include="HediffComps\HediffComp_健康恢复.cs" />
-    <Compile Include="HediffComps\HediffComp_QING_TraitBond.cs" />
+    <Compile Include="HediffComps\HediffComp_羁绊.cs" />
     <Compile Include="HediffComps\HediffComp_伤害触发器.cs" />
-    <Compile Include="HediffComps\HediffComp_QING_ResourceRegen.cs" />
     <Compile Include="HediffComps\HediffComp_事件计数器.cs" />
-    <Compile Include="HediffComps\HediffComp_赋予健康状态.cs" />
+    <Compile Include="HediffComps\HediffComp_周期赋予健康状态.cs" />
+    <Compile Include="HediffComps\HediffComp_周期性事件触发.cs" />
+    <Compile Include="HediffComps\HediffComp_任务进度.cs" />
     
-    <!-- Components 通用组件 -->
-    <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
-    <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
-    <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
-    <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
-    <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
-    <Compile Include="Components\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
-
     <!-- HediffCompProperties健康状态组件属性类 -->
     <Compile Include="HediffCompProperties\HediffCompProperties_酸蚀.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_特性Draft视觉效果.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_洞察检测.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_医疗组件.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_自动修复.cs" />
-
     <Compile Include="HediffCompProperties\HediffCompProperties_死亡效果管理器.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_交叉火力网.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
 
+    <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_护盾系统.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_极限超频.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_通用生产组件.cs" />
@@ -209,12 +212,13 @@
     <Compile Include="HediffCompProperties\HediffCompProperties_晶化护盾.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_精神力恢复.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_清剿令.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_羁绊.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_事件计数器.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_赋予健康状态.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_周期赋予健康状态.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_周期性事件触发.cs" />
+    <Compile Include="HediffComps\HediffCompProperties_任务进度.cs" />
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
@@ -240,6 +244,7 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_虔信.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_心慈手软.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_物质主义.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_冒险者.cs" />
 
     
     <!-- Abilities技能类 -->
@@ -288,10 +293,13 @@
     <Compile Include="Patches\Patch_部位血量乘数.cs" />
     <Compile Include="Patches\Patch_技能遗忘速度.cs" />
     <Compile Include="Patches\Patch_技能描述补丁.cs" />
-    <Compile Include="Patches\Patch_TraitHediffImmunity特性健康状态免疫补丁.cs" />
+    <Compile Include="Patches\Patch_特性健康状态免疫补丁.cs" />
 
     <Compile Include="Patches\Patch_情绪化.cs" />
-    <Compile Include="Patches\Patch_肉仆双生妊娠.cs" />
+    <Compile Include="Patches\Patch_肉仆.cs" />
+    <Compile Include="Patches\Patch_强制染色覆盖.cs" />
+    <Compile Include="Patches\Patch_QuestEnd_任务结束补丁.cs" />
+    <Compile Include="Patches\Patch_特性排序.cs" />
 
     
     <!-- Items物品类 -->

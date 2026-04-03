@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- ==================================================== 心情特性 - Thought_Memory 类型 ==================================================== -->
-	
-	
-	
 	<!-- ===================== 心慈手软 ===================== -->
 	<ThoughtDef>
 		<defName>QING_XCSR_KilledHuman</defName>
@@ -23,48 +20,44 @@
 			<li>Bloodlust</li>
 		</nullifyingTraits>
 	</ThoughtDef>
-	
 	<!-- ===================== 异类共情 ===================== -->
-
-  <ThoughtDef>
-    <defName>QING_T_YLGQ_ThreatExcitement</defName>
-    <thoughtClass>Thought_Memory</thoughtClass>
-    <!-- 持续12小时 (0.5天) -->
-    <durationDays>0.5</durationDays>
-    <!-- 最多叠加5层 -->
-    <stackLimit>5</stackLimit>
-    <stages>
-      <li>
-        <label>天兵下凡！</label>
-        <description>感受到威胁的逼近，来了…终于来了！他们带着火焰与秩序降临，要将这丑陋的殖民地彻底净化。多么美妙的毁灭前奏...</description>
-        <baseMoodEffect>8</baseMoodEffect>
-      </li>
-    </stages>
-    <!-- 只有拥有"异类共情"特性的殖民者才会获得此心情 -->
-    <requiredTraits>
-      <li>QING_YLGQ</li>
-    </requiredTraits>
-  </ThoughtDef>
-  
-    <!-- ===================== 热络 ===================== -->
-  <ThoughtDef>
-    <defName>QING_T_WarmColony</defName>
-    <thoughtClass>Thought_Memory</thoughtClass>
-    <durationDays>1</durationDays>
-    <stackLimit>5</stackLimit>
-    <requiredTraits>
-      <li>QING_RL</li>
-    </requiredTraits>
-    <stages>
-      <li>
-        <label>温暖的殖民地</label>
-        <description>与同伴的交流让这个寒冷的世界变得温暖起来。</description>
-        <baseMoodEffect>5</baseMoodEffect>
-      </li>
-    </stages>
-  </ThoughtDef>
-  
-  	<!-- ===================== 手术恐惧 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_YLGQ_ThreatExcitement</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<!-- 持续12小时 (0.5天) -->
+		<durationDays>0.5</durationDays>
+		<!-- 最多叠加5层 -->
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>天兵下凡！</label>
+				<description>感受到威胁的逼近，来了…终于来了！他们带着火焰与秩序降临，要将这丑陋的殖民地彻底净化。多么美妙的毁灭前奏...</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+		<!-- 只有拥有"异类共情"特性的殖民者才会获得此心情 -->
+		<requiredTraits>
+			<li>QING_YLGQ</li>
+		</requiredTraits>
+	</ThoughtDef>
+	<!-- ===================== 热络 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_WarmColony</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>5</stackLimit>
+		<requiredTraits>
+			<li>QING_RL</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>温暖的殖民地</label>
+				<description>与同伴的交流让这个寒冷的世界变得温暖起来。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 手术恐惧 ===================== -->
 	<ThoughtDef>
 		<defName>QING_SSKJ_SurgerySelf</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
@@ -91,7 +84,6 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	
 	<!-- ===================== 灵体捕手特性 ===================== -->
 	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_LTBS_KilledEntity</defName>
@@ -109,8 +101,7 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	
-    <!-- ===================== 老饕 ===================== -->
+	<!-- ===================== 老饕 ===================== -->
 	<ThoughtDef>
 		<defName>QING_LT_TastingWine</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
@@ -124,7 +115,6 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	
 	<!-- ===================== 物质主义 ===================== -->
 	<!-- 交易后的临时心情：+8心情，持续1天，可叠加3次 -->
 	<ThoughtDef>
@@ -144,12 +134,12 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-
 	<!-- ===================== 英勇牺牲 ===================== -->
 	<ThoughtDef>
 		<defName>QING_Thought_DivineIntervention</defName>
 		<label>英勇牺牲</label>
 		<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
+		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>2</durationDays>
 		<stackLimit>1</stackLimit>
 		<showBubble>true</showBubble>
@@ -160,7 +150,42 @@
 				<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
 			</li>
 		</stages>
-		<thoughtClass>Thought_Memory</thoughtClass>
 	</ThoughtDef>
-
+	<!-- ===================== 冒险者 ===================== -->
+	<!-- 任务成功心情：+12心情，持续2天，最多叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_Thought_QuestSuccess</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_MXZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>任务成功的喜悦</label>
+				<description>完成任务带来的成就感让我感到无比兴奋，仿佛获得了新的生命动力。</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 任务失败心情：-18心情，持续3天，最多叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_Thought_QuestFailure</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_MXZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>任务失败的沮丧</label>
+				<description>任务失败让我陷入深深的自我怀疑，仿佛失去了人生的意义。</description>
+				<baseMoodEffect>-18</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

@@ -11,26 +11,6 @@
 	<QING.MechanistNetwork.EMPImmunityTooltip>{0}：达到五级网络后，所有网络成员获得EMP免疫效果，免疫电磁脉冲造成的各种负面状态。</QING.MechanistNetwork.EMPImmunityTooltip>
 	<QING.MechanistNetwork.MaxLevel>网络连接最大化！EMP免疫已激活</QING.MechanistNetwork.MaxLevel>
 	
-	<!-- 交叉火力网羁绊 -->
-	<QING.CrossfireNetwork.MessageStage1>交叉火力Ⅰ已激活！{0}名铅火风暴持有者形成初步火力网</QING.CrossfireNetwork.MessageStage1>
-	<QING.CrossfireNetwork.MessageStage2>交叉火力Ⅱ已激活！{0}名铅火风暴持有者形成密集火力网</QING.CrossfireNetwork.MessageStage2>
-	<QING.CrossfireNetwork.MessageStage3>交叉火力Ⅲ已激活！{0}名铅火风暴持有者形成完美火力网</QING.CrossfireNetwork.MessageStage3>
-	<QING.CrossfireNetwork.MessageDeactivated>交叉火力网已失效</QING.CrossfireNetwork.MessageDeactivated>
-	
-	<!-- 交叉火力网组件提示文本 -->
-	<QING.CrossfireNetwork.TipStage3>交叉火力Ⅲ已激活（完美火力网）</QING.CrossfireNetwork.TipStage3>
-	<QING.CrossfireNetwork.TipStage2>交叉火力Ⅱ已激活（密集火力网）\n距离"三级火力网"还差 {0} 名铅火风暴持有者</QING.CrossfireNetwork.TipStage2>
-	<QING.CrossfireNetwork.TipStage1>交叉火力Ⅰ已激活（初步火力网）\n距离"二级火力网"还差 {0} 名铅火风暴持有者</QING.CrossfireNetwork.TipStage1>
-	<QING.CrossfireNetwork.TipStage0>交叉火力网未激活\n距离"一级火力网"还差 {0} 名铅火风暴持有者</QING.CrossfireNetwork.TipStage0>
-	<QING.CrossfireNetwork.TipCount>当前铅火风暴持有者：{0} 名</QING.CrossfireNetwork.TipCount>
-	<QING.CrossfireNetwork.TipSeverity>火力网密度：{0}%</QING.CrossfireNetwork.TipSeverity>
-	
-	<!-- 交叉火力网状态显示文本 -->
-	<QING.CrossfireNetwork.DisplayStage3> ({0}/{1} 三级)</QING.CrossfireNetwork.DisplayStage3>
-	<QING.CrossfireNetwork.DisplayStage2> ({0}/{1} 二级)</QING.CrossfireNetwork.DisplayStage2>
-	<QING.CrossfireNetwork.DisplayStage1> ({0}/{1} 一级)</QING.CrossfireNetwork.DisplayStage1>
-	<QING.CrossfireNetwork.DisplayStage0> ({0}/{1})</QING.CrossfireNetwork.DisplayStage0>
-
 
 	
 	<!-- 匠师同盟品质提升 -->
@@ -40,6 +20,13 @@
 	<QING.TraitBond.CurrentProgress>当前收集进度: {0}/{1}</QING.TraitBond.CurrentProgress>
 	<QING.TraitBond.NeededForNextStage>距离下个等级还需要 {0} 个特性</QING.TraitBond.NeededForNextStage>
 	<QING.TraitBond.TraitList>特性列表:</QING.TraitBond.TraitList>
+
+	<!-- 单特性模式翻译 -->
+	<QING.TraitBond.SingleTrait.CurrentProgress>当前收集：{0}人</QING.TraitBond.SingleTrait.CurrentProgress>
+	<QING.TraitBond.SingleTrait.NeededForNextStage>还需 {0} 人升级</QING.TraitBond.SingleTrait.NeededForNextStage>
+	<QING.TraitBond.SingleTrait.TraitName>特性：{0}</QING.TraitBond.SingleTrait.TraitName>
+
+	
 
 
 </LanguageData>

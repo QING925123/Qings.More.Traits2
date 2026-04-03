@@ -7,6 +7,11 @@ namespace QING_Traits.TraitRaritySystem
     public enum RarityType
     {
         /// <summary>
+        /// 未设置 - 使用原始配置
+        /// </summary>
+        Unset,
+
+        /// <summary>
         /// 劣等 - 灰色
         /// </summary>
         B,

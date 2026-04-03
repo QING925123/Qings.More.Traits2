@@ -11,7 +11,7 @@
 		<degreeDatas>
 			<li>
 				<label>异构体</label>
-				<description>{PAWN_nameDef}的躯体是流动的物质悖论——上一秒{PAWN_possessive}皮肤可能呈现金属光泽，下一刻就化作半透明凝胶。在极地冰川中{PAWN_pronoun}能安然沉睡，穿越熔岩裂缝时{PAWN_possessive}形体却会蒸腾出彩虹色的相变蒸汽。这具违反热力学定律的身体，仿佛是用不同宇宙的物理规则拼凑而成的活体标本。\n\n&lt;color=#00FF00&gt;具有极端环境抗性，如果你启用了奥德赛DLC同时具备真空环境抗性&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的躯体是流动的物质悖论——上一秒{PAWN_possessive}皮肤可能呈现金属光泽，下一刻就化作半透明凝胶。在极地冰川中{PAWN_pronoun}能安然沉睡，穿越熔岩裂缝时{PAWN_possessive}形体却会蒸腾出彩虹色的相变蒸汽。这具违反热力学定律的身体，仿佛是用不同宇宙的物理规则拼凑而成的活体标本。\n\n&lt;color=#00FF00&gt; - 具有极端环境抗性，如果你启用了奥德赛DLC同时具备真空环境抗性&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>-0.4</MoveSpeed>
 					<!--移动速度(格/秒-->
@@ -43,7 +43,7 @@
 		<degreeDatas>
 			<li>
 				<label>追风逐电</label>
-				<description>[PAWN_nameDef]的运动机能展现出非自然的优化特征。[PAWN_possessive]肌肉的爆发力与协调性、神经反射速度以及运动时的能量代谢效率均远超常规人类生理基准。在全力移动时，[PAWN_pronoun]的身影会因高速而在视觉中留下短暂的滞后影像。\n\n&lt;color=#00FF00&gt;【技能】临时提升运动能力&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的运动机能展现出非自然的优化特征。[PAWN_possessive]肌肉的爆发力与协调性、神经反射速度以及运动时的能量代谢效率均远超常规人类生理基准。在全力移动时，[PAWN_pronoun]的身影会因高速而在视觉中留下短暂的滞后影像。\n\n&lt;color=#00FF00&gt;【技能】\n - 临时提升运动能力&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>2</MoveSpeed>
 					<!--移动速度(格/秒-->
@@ -63,19 +63,19 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-	<li Class="QING_Traits.TraitAbilityExtension">
-		<abilities>
-			<li>Ability_Accelerate</li>
-		</abilities>
-	</li>
-</modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>Ability_Accelerate</li>
+				</abilities>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YRFC</defName>
 		<degreeDatas>
 			<li>
 				<label>隐入凡尘</label>
-				<description>[PAWN_nameDef]拥有一种近乎本能的低调与融入环境的能力。[PAWN_pronoun]的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得[PAWN_pronoun]在人群中常被无意间忽略。只有少数敏锐的观察者能在[PAWN_possessive]偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n&lt;color=#00FF00&gt;极大降低人物价值&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]拥有一种近乎本能的低调与融入环境的能力。[PAWN_pronoun]的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得[PAWN_pronoun]在人群中常被无意间忽略。只有少数敏锐的观察者能在[PAWN_possessive]偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n&lt;color=#00FF00&gt; - 极大降低人物价值&lt;/color&gt;</description>
 				<statFactors>
 					<Mass>0.3</Mass>
 					<!--质量-->
@@ -115,7 +115,7 @@
 		<degreeDatas>
 			<li>
 				<label>悬壶济世</label>
-				<description>[PAWN_nameDef]拥有传奇般的医疗技艺，其手法融合了闪耀世界的先进外科知识与边缘世界积累的丰富临床经验，能够处理从基因腐化到机械植入体排斥反应的各类复杂病例。然而，长期暴露于各种致命病原体与生化危害环境，使[PAWN_possessive]自身的免疫系统处于一种持续消耗的状态，变得比常人更为敏感脆弱。当医疗站因疫情而拥挤时，人们总能看到[PAWN_pronoun]在最前线进行救治，但也比任何人都更清楚自身所要承担的风险。\n\n&lt;color=#00FF00&gt;每象更容易感染疾病；【技能】大范围治疗&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]拥有传奇般的医疗技艺，其手法融合了闪耀世界的先进外科知识与边缘世界积累的丰富临床经验，能够处理从基因腐化到机械植入体排斥反应的各类复杂病例。然而，长期暴露于各种致命病原体与生化危害环境，使[PAWN_possessive]自身的免疫系统处于一种持续消耗的状态，变得比常人更为敏感脆弱。当医疗站因疫情而拥挤时，人们总能看到[PAWN_pronoun]在最前线进行救治，但也比任何人都更清楚自身所要承担的风险。\n\n&lt;color=#00FF00&gt; 【技能】\n - 大范围治疗\n - 每象更容易感染疾病&lt;/color&gt;</description>
 				<randomDiseaseMtbDays>20</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statOffsets>
@@ -175,7 +175,7 @@
 		<degreeDatas>
 			<li>
 				<label>铸山煮海</label>
-				<description>{PAWN_nameDef}掌握着远古采矿技术的秘密，{PAWN_possessive}的等离子钻头能在普通矿工喝杯咖啡的时间里挖穿一整座山脊。殖民地账本上{PAWN_possessive}的采矿记录总是让其他工人既眼红又怀疑——这效率简直像在用机械族的分子瓦解器。\n\n&lt;color=#00FF00&gt;【技能】掌握“采矿命令”技能&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}掌握着远古采矿技术的秘密，{PAWN_possessive}的等离子钻头能在普通矿工喝杯咖啡的时间里挖穿一整座山脊。殖民地账本上{PAWN_possessive}的采矿记录总是让其他工人既眼红又怀疑——这效率简直像在用机械族的分子瓦解器。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“采矿命令”技能&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -212,7 +212,7 @@
 		<degreeDatas>
 			<li>
 				<label>擐甲执锐</label>
-				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt;不会失血（免疫状态，不代表不会流血）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt; - 「免疫」 失血。不会失血（不代表不会流血）&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.35</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -278,7 +278,7 @@
 		<degreeDatas>
 			<li>
 				<label>没石饮羽</label>
-				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。\n\n&lt;color=#00FF00&gt;远程命中敌人削弱其护甲&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。\n\n&lt;color=#00FF00&gt; - 「命中」远程攻击敌人削弱其护甲&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -332,12 +332,12 @@
 	<TraitDef>
 		<defName>QING_JYZS</defName>
 		<forcedPassions>
-	<li>Social</li>
-</forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
 		<degreeDatas>
 			<li>
 				<label>金印紫绶</label>
-				<description>在闪耀世界彻底沉沦之前，[PAWN_nameDef]曾因超凡的治理与协调能力被正式册封为帝国星区总督。[PAWN_possessive]的举止、谈吐乃至决策节奏，都遵循着一套高度程式化的古典官僚与外交礼仪。即便身处最蛮荒的边缘殖民地，[PAWN_pronoun]也本能地维持着那份与周遭环境形成鲜明对比的、近乎刻板的优雅与秩序感。这种特质在应对帝国使节或其他遵循旧世界礼仪的派系时，能发挥出意想不到的沟通优势。\n\n&lt;color=#00FF00&gt;角色价格大幅提升，荣誉点或货币贸易&lt;/color&gt;</description>
+				<description>在闪耀世界彻底沉沦之前，[PAWN_nameDef]曾因超凡的治理与协调能力被正式册封为帝国星区总督。[PAWN_possessive]的举止、谈吐乃至决策节奏，都遵循着一套高度程式化的古典官僚与外交礼仪。即便身处最蛮荒的边缘殖民地，[PAWN_pronoun]也本能地维持着那份与周遭环境形成鲜明对比的、近乎刻板的优雅与秩序感。这种特质在应对帝国使节或其他遵循旧世界礼仪的派系时，能发挥出意想不到的沟通优势。\n\n&lt;color=#00FF00&gt; - 角色价格大幅提升，荣誉点或货币贸易&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>0.35</SocialImpact>
 					<!--社交效果系数-->
@@ -372,7 +372,7 @@
 		<degreeDatas>
 			<li>
 				<label>虚境行者</label>
-				<description>通过深层意识投射，[PAWN_nameDef]的感知永久性地与虚境的一部分建立了直接但脆弱的连接。[PAWN_pronoun]能持续感知到环境中灵能场的波动与流向，如同目睹无形的河流。维系这种超常规感知，需要[PAWN_possessive]提供维系意识锚定所必需的能量，这使其长期处于高消耗的生理负荷状态\n\n&lt;color=#00FF00&gt;【技能】加速其他技能冷却&lt;/color&gt;</description>
+				<description>通过深层意识投射，[PAWN_nameDef]的感知永久性地与虚境的一部分建立了直接但脆弱的连接。[PAWN_pronoun]能持续感知到环境中灵能场的波动与流向，如同目睹无形的河流。维系这种超常规感知，需要[PAWN_possessive]提供维系意识锚定所必需的能量，这使其长期处于高消耗的生理负荷状态\n\n&lt;color=#00FF00&gt;【技能】\n - 加速其他技能冷却&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>-0.2</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
@@ -409,7 +409,7 @@
 		<degreeDatas>
 			<li>
 				<label>行思坐想</label>
-				<description>[PAWN_nameDef]时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。这并非普通的发呆，而是[PAWN_possessive]心智在进行某种高强度的信息处理与。当这种持续的精神负荷最终导致认知过载崩溃时，[PAWN_pronoun]的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图——其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt;仅会陷入悲伤徘徊崩溃，崩溃后有50%概率获得创造灵感&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。这并非普通的发呆，而是[PAWN_possessive]心智在进行某种高强度的信息处理与。当这种持续的精神负荷最终导致认知过载崩溃时，[PAWN_pronoun]的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图——其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt; - 仅会陷入悲伤徘徊崩溃，崩溃后有50%概率获得创造灵感&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>Wander_Sad</li>
@@ -446,7 +446,7 @@
 		<degreeDatas>
 			<li>
 				<label>万无一失</label>
-				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【状态】条件给予精确攻击&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」给予精确攻击&lt;/color&gt;</description>
 				<statOffsets>
 					<MortarMissRadiusFactor>-1</MortarMissRadiusFactor>
 					<!--迫击炮偏移系数-->
@@ -482,13 +482,12 @@
 		<degreeDatas>
 			<li>
 				<label>荷负日月</label>
-				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【状态】根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
+				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【状态】\n - 根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
 				<statFactors>
 					<CarryingCapacity>15</CarryingCapacity>
 					<!--携带能力-->
 					<MaxNutrition>2</MaxNutrition>
 					<!--营养需求-->
-				
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -527,7 +526,7 @@
 		<degreeDatas>
 			<li>
 				<label>合成代谢工艺</label>
-				<description>{PAWN_nameDef}通过技术流程能将任何有机质转化为制作食物所需的营养基材。对{PAWN_nameDef}而言没有什么是不能“回收”的，因此纯粹的、浪费能量的物理暴力是毫无效率的行为。所以{PAWN_possessive}更偏爱用{PAWN_possessive}那能将朽木化作营养膏的独特厨艺，来赢得餐桌上的“和平”。\n\n&lt;color=#00FF00&gt;【状态】心情好时提高屠宰产出（＞90）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}通过技术流程能将任何有机质转化为制作食物所需的营养基材。对{PAWN_nameDef}而言没有什么是不能“回收”的，因此纯粹的、浪费能量的物理暴力是毫无效率的行为。所以{PAWN_possessive}更偏爱用{PAWN_possessive}那能将朽木化作营养膏的独特厨艺，来赢得餐桌上的“和平”。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情好时提高屠宰产出（＞90）&lt;/color&gt;</description>
 				<statOffsets>
 					<ToxicResistance>1.0</ToxicResistance>
 					<!-- 毒素抗性 -->
@@ -569,7 +568,7 @@
 		<degreeDatas>
 			<li>
 				<label>谐振心智</label>
-				<description>[PAWN_nameDef]的意识结构已通过深度神经重构与计算网络完成整合，实现同步化运行。情绪模块被判定为影响认知效率的冗余系统，已在重构过程中被移除或永久静默。[PAWN_possessive]思维过程如今呈现为纯粹、连续的逻辑流，决策完全基于数据与概率分析，不再受任何情感波动或主观偏好影响。这使得[PAWN_pronoun]在需要绝对理性的任务中表现出卓越稳定性，但也永久失去了体验喜怒哀乐的能力。\n\n&lt;color=#00FF00&gt;永久禁用心情&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的意识结构已通过深度神经重构与计算网络完成整合，实现同步化运行。情绪模块被判定为影响认知效率的冗余系统，已在重构过程中被移除或永久静默。[PAWN_possessive]思维过程如今呈现为纯粹、连续的逻辑流，决策完全基于数据与概率分析，不再受任何情感波动或主观偏好影响。这使得[PAWN_pronoun]在需要绝对理性的任务中表现出卓越稳定性，但也永久失去了体验喜怒哀乐的能力。\n\n&lt;color=#00FF00&gt; - 禁用心情&lt;/color&gt;</description>
 				<disablesNeeds>
 					<!--需求禁用-->
 					<li>Mood</li>
@@ -597,7 +596,7 @@
 		<degreeDatas>
 			<li>
 				<label>生命之籽</label>
-				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】掌握“农业命令”技能&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“农业命令”技能&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -648,7 +647,7 @@
 		<degreeDatas>
 			<li>
 				<label>笼禽牧兽</label>
-				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】掌握“动物安抚”技能&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“动物安抚”技能&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -702,7 +701,7 @@
 		<degreeDatas>
 			<li>
 				<label>生体工厂</label>
-				<description>{PAWN_nameDef}被一些激进的科学家改造成了适合圈养的牲畜，这个行走的肉库每时每刻都在进行光合作用般的蛋白质合成，{PAWN_possessive}的每个细胞都是精心设计的营养储存单元。终结{PAWN_pronoun}生命的那一刻，便是开启一座生物工厂之时。\n\n&lt;color=#00FF00&gt;当殖民地中拥有“生体技师”/“数字幽灵”/“技术融合”其中之一特性的殖民者时定时生产皮革和肉类&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}被一些激进的科学家改造成了适合圈养的牲畜，这个行走的肉库每时每刻都在进行光合作用般的蛋白质合成，{PAWN_possessive}的每个细胞都是精心设计的营养储存单元。终结{PAWN_pronoun}生命的那一刻，便是开启一座生物工厂之时。\n\n&lt;color=#00FF00&gt; - 「共鸣」特性：“生体技师”/“数字幽灵”/“技术融合”\n  - 「共鸣奖励」定时生产皮革和肉类&lt;/color&gt;</description>
 				<statFactors>
 					<MeatAmount>25</MeatAmount>
 					<!--可获肉量系数-->
@@ -734,7 +733,7 @@
 		<degreeDatas>
 			<li>
 				<label>弥达斯之心</label>
-				<description>{PAWN_nameDef}对黄金有种近乎宗教般的崇拜。当殖民地金库充盈时，{PAWN_pronoun}会不自觉地散发出某种感染力，使周围同伴都陷入奇妙的愉悦状态。生物扫描显示，研究日志记载："这种效应类似蜂群的信息素传导，但作用对象是智人属生物的情绪中枢。"\n\n&lt;color=#00FF00&gt;根据黄金数量给予所有人心情惩罚和奖励，黄金需要以物品形式存在不能是建筑或者其他途径&lt;/color&gt;
+				<description>{PAWN_nameDef}对黄金有种近乎宗教般的崇拜。当殖民地金库充盈时，{PAWN_pronoun}会不自觉地散发出某种感染力，使周围同伴都陷入奇妙的愉悦状态。生物扫描显示，研究日志记载："这种效应类似蜂群的信息素传导，但作用对象是智人属生物的情绪中枢。"\n\n&lt;color=#00FF00&gt; - 根据黄金数量给予所有人心情惩罚和奖励（黄金需要以物品形式存在不能是建筑或者其他途径）&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<MentalBreakThreshold>0.15</MentalBreakThreshold>
@@ -759,7 +758,7 @@
 		<degreeDatas>
 			<li>
 				<label>密文猎手</label>
-				<description>在一次边缘世界的遗迹探索中，[PAWN_nameDef]于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的[PAWN_nameDef]，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导[PAWN_nameDef]介入某些正在暗中涌动的事件。\n\n&lt;color=#00FF00&gt;【状态】定期译解“密文”获得任务&lt;/color&gt;</description>
+				<description>在一次边缘世界的遗迹探索中，[PAWN_nameDef]于废弃的加密信标内发现了一纸非标准制式的“清剿令”。该文件由一种动态密文系统编写，会定期自我更新部分字段。起初只当作废纸的[PAWN_nameDef]，却在偶然间破译出第一条坐标信息，并循迹成功解决了一小股劫掠者。从此，这份密文便成了其唯一的“任务板”——它从不说明缘由，只提供时间、地点与目标代号，而完成这些谜语般的指令，总能带来意想不到的报酬或情报。没人知道发布者是谁，只知道密文中的任务，似乎总在引导[PAWN_nameDef]介入某些正在暗中涌动的事件。\n\n&lt;color=#00FF00&gt;【状态】\n - 定期译解“密文”获得任务&lt;/color&gt;</description>
 				<statFactors>
 					<ReadingSpeed>1.2</ReadingSpeed>
 					<!-- 阅读速度 -->

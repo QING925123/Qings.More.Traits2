@@ -49,6 +49,16 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         public static void ApplyRaritySettings()
         {
+            // 检查是否启用了强制染色
+            bool applyColor = (Qing_Mod.Settings == null || Qing_Mod.Settings.ForceColorOverride);
+
+            if (!applyColor)
+            {
+                Log.Message("[QING_Traits] 强制染色未启用，恢复原始标签");
+                // 恢复所有特性的原始标签
+                RestoreOriginalLabels();
+            }
+
             // 初始化稀有度定义缓存
             TraitRarityDefCache.Initialize();
 
@@ -147,18 +157,23 @@ namespace QING_Traits.TraitRaritySystem
                             Color color = rarityDef.GetColor();
                             string colorHex = ColorUtility.ToHtmlStringRGB(color);
 
-                            // 为degree标签添加颜色
-                            if (!degreeData.label.NullOrEmpty())
+                            // 为degree标签添加颜色（只在启用强制染色时）
+                            if (applyColor && !degreeData.label.NullOrEmpty())
                             {
-                                // 检查是否已经有颜色标签（避免重复添加）
-                                if (!degreeData.label.StartsWith("<color=", StringComparison.OrdinalIgnoreCase))
+                                // 使用保存的原始标签，而不是当前可能被其他模组修改过的标签
+                                string cleanLabel;
+                                if (Qing_ModSettings.originalLabels.TryGetValue(degreeData, out string savedOriginalLabel))
                                 {
-                                    // 移除可能存在的旧颜色标签
-                                    string cleanLabel = StripColorTags(degreeData.label);
-
-                                    // 添加新的颜色标签
-                                    degreeData.label = $"<color=#{colorHex}>{cleanLabel}</color>";
+                                    cleanLabel = savedOriginalLabel;
                                 }
+                                else
+                                {
+                                    // 如果没有保存的原始标签，则移除当前标签的颜色标签
+                                    cleanLabel = StripColorTags(degreeData.label);
+                                }
+
+                                // 直接添加新的颜色标签（覆盖旧的）
+                                degreeData.label = $"<color=#{colorHex}>{cleanLabel}</color>";
                             }
 
                             // 如果启用了应用commonality，修改原始值记录
@@ -224,20 +239,25 @@ namespace QING_Traits.TraitRaritySystem
                 Color globalColor = globalRarityDef.GetColor();
                 string globalColorHex = ColorUtility.ToHtmlStringRGB(globalColor);
 
-                // 为每个等级的标签添加颜色
+                // 为每个等级的标签添加颜色（只在启用强制染色时）
                 foreach (TraitDegreeData degreeData in traitDef.degreeDatas)
                 {
-                    if (!degreeData.label.NullOrEmpty())
+                    if (applyColor && !degreeData.label.NullOrEmpty())
                     {
-                        // 检查是否已经有颜色标签（避免重复添加）
-                        if (!degreeData.label.StartsWith("<color=", StringComparison.OrdinalIgnoreCase))
+                        // 使用保存的原始标签，而不是当前可能被其他模组修改过的标签
+                        string cleanLabel;
+                        if (Qing_ModSettings.originalLabels.TryGetValue(degreeData, out string savedOriginalLabel))
                         {
-                            // 移除可能存在的旧颜色标签
-                            string cleanLabel = StripColorTags(degreeData.label);
-
-                            // 添加新的颜色标签
-                            degreeData.label = $"<color=#{globalColorHex}>{cleanLabel}</color>";
+                            cleanLabel = savedOriginalLabel;
                         }
+                        else
+                        {
+                            // 如果没有保存的原始标签，则移除当前标签的颜色标签
+                            cleanLabel = StripColorTags(degreeData.label);
+                        }
+
+                        // 直接添加新的颜色标签（覆盖旧的）
+                        degreeData.label = $"<color=#{globalColorHex}>{cleanLabel}</color>";
                     }
                 }
 
@@ -418,13 +438,18 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         /// <param name="traitDef">特性定义</param>
         /// <param name="degree">特性等级</param>
-        /// <returns>稀有度类型，如果未找到则返回RarityType.N</returns>
+        /// <returns>稀有度类型，如果未找到则返回RarityType.Unset</returns>
         public static RarityType GetTraitRarityType(RimWorld.TraitDef traitDef, int degree)
         {
             // 优先级0：用户通过等级设置修改的自定义稀有度（最高优先级）
             string key = $"{traitDef.defName}_{degree}";
             if (Qing_Mod.Settings.CustomTraitRarities.TryGetValue(key, out var customRarity))
             {
+                // 如果用户设置为未设置，则跳过后续检查，直接使用原始配置
+                if (customRarity == RarityType.Unset)
+                {
+                    return GetOriginalRarityType(traitDef, degree);
+                }
                 return customRarity;
             }
 
@@ -463,8 +488,81 @@ namespace QING_Traits.TraitRaritySystem
                 return defaultDef.rarity;
             }
 
-            // 默认返回普通
-            return RarityType.N;
+            // 默认返回未设置
+            return RarityType.Unset;
+        }
+
+        /// <summary>
+        /// 获取特性的原始稀有度类型（跳过用户自定义设置）
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <param name="degree">特性等级</param>
+        /// <returns>稀有度类型，如果未找到则返回RarityType.Unset</returns>
+        public static RarityType GetOriginalRarityType(RimWorld.TraitDef traitDef, int degree)
+        {
+            // 确保缓存已初始化
+            if (listRarityCache == null)
+            {
+                BuildListRarityCache();
+            }
+
+            // 优先级1：特性自己的 TraitRarityExtension
+            TraitRarityExtension extension = traitDef.GetModExtension<TraitRarityExtension>();
+            if (extension != null)
+            {
+                return extension.rarity;
+            }
+
+            // 优先级2：TraitRarityListDef 列表定义
+            if (listRarityCache.TryGetValue(traitDef.defName, out var degreeRarityMap))
+            {
+                // 检查是否有特定degree的稀有度设置
+                if (degreeRarityMap.TryGetValue(degree, out var degreeRarity))
+                {
+                    return degreeRarity.rarity;
+                }
+                // 如果没有特定degree的稀有度，使用默认稀有度（degree为ALL_DEGREES）
+                else if (degreeRarityMap.TryGetValue(ALL_DEGREES, out var defaultRarity))
+                {
+                    return defaultRarity.rarity;
+                }
+            }
+
+            // 优先级3：全局默认设置
+            TraitRarityDefaultDef defaultDef = TraitRarityDefaultDef.GetDefault();
+            if (defaultDef != null)
+            {
+                return defaultDef.rarity;
+            }
+
+            // 默认返回未设置
+            return RarityType.Unset;
+        }
+
+        /// <summary>
+        /// 恢复所有特性的原始标签
+        /// </summary>
+        public static void RestoreOriginalLabels()
+        {
+            try
+            {
+                foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
+                {
+                    foreach (TraitDegreeData degreeData in traitDef.degreeDatas)
+                    {
+                        // 从 originalLabels 字典中恢复原始标签
+                        if (Qing_ModSettings.originalLabels.TryGetValue(degreeData, out string originalLabel))
+                        {
+                            degreeData.label = originalLabel;
+                        }
+                    }
+                }
+                Log.Message("[QING_Traits] 已恢复所有特性的原始标签");
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_Traits] 恢复原始标签失败: {ex.Message}");
+            }
         }
     }
 }

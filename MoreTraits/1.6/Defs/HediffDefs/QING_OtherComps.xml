@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- ============================================= Qing的其他零散组件 ============================================= -->
 <Defs>
-	
 	<HediffDef>
 		<defName>Bloodforge</defName>
 		<label>血淬锻造 - </label>
@@ -192,24 +191,7 @@
 			<li Class="QING_Traits.HediffCompProperties_TitanStrength"/>
 		</comps>
 	</HediffDef>
-	<!-- 清剿令健康状态 -->
-	<HediffDef>
-		<defName>QING_ClearanceOrder</defName>
-		<label>清剿令</label>
-		<description>一纸神秘的通缉令，上面写满了难以理解的密文，不知从何而来</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<defaultLabelColor>(0.8, 0.1, 0.1)</defaultLabelColor>
-		<!-- 自定义组件：定期生成任务 -->
-		<comps>
-			<!-- 清剿令任务触发组件 -->
-			<li Class="QING_Traits.HediffCompProperties_ClearanceOrder">
-				<questIntervalTicks>600000</questIntervalTicks>
-				<!-- 任务触发间隔 -->
-				<sendNotification>true</sendNotification>
-			</li>
-		</comps>
-	</HediffDef>
+	
 	<!-- 洞察健康状态 -->
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_InsightDetection</defName>
@@ -267,45 +249,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 自动修复装备 -->
-	<HediffDef>
-		<defName>QING_AutoRepair_LYCY</defName>
-		<label>镂月裁云</label>
-		<description>指尖轻抚，那些撕裂的纤维便会悄然收拢、弥合，恢复如初的柔软与光泽——仿佛月光重新洒在被风撕破的云上。</description>
-		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
-		<!-- 银辉 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
-				<!-- 是否修复武器 -->
-				<repairWeapons>false</repairWeapons>
-				<!-- 是否修复服装 -->
-				<repairApparel>true</repairApparel>
-				<!-- 每天修复10%耐久 -->
-				<repairPerDay>0.1</repairPerDay>
-			</li>
-		</comps>
-	</HediffDef>
-	<HediffDef>
-		<defName>QING_AutoRepair_TJS</defName>
-		<label>精心调校</label>
-		<description>指缝间操作二三，疲惫的枪膛就会重新绷紧成一支蓄势待发的弦。</description>
-		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
-		<!-- 银辉 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
-				<!-- 是否修复武器 -->
-				<repairWeapons>true</repairWeapons>
-				<!-- 是否修复服装 -->
-				<repairApparel>false</repairApparel>
-				<!-- 每天修复5%耐久 -->
-				<repairPerDay>0.05</repairPerDay>
-			</li>
-		</comps>
-	</HediffDef>
+
 	<!-- 酸蚀状态 -->
 	<HediffDef>
 		<defName>QING_AcidErosion</defName>
@@ -399,51 +343,6 @@
 			<li Class="HediffCompProperties_Disappears">
 				<!-- 36000 tick = 10分钟后自动消失 -->
 				<disappearsAfterTicks>36000</disappearsAfterTicks>
-			</li>
-		</comps>
-	</HediffDef>
-	<!-- 精神力恢复状态 -->
-	<HediffDef>
-		<defName>QING_PsychicRegen</defName>
-		<label>精神澄澈</label>
-		<description>精神与灵能产生共鸣，持续恢复精神力</description>
-		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
-		<!-- 紫色 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<!-- 精神力恢复组件 -->
-			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
-				<!-- 精神力恢复间隔（以帧为单位） -->
-				<regenIntervalTicks>2000</regenIntervalTicks>
-				<!-- 每次恢复的精神力百分比，0.01=1% -->
-				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
-				<!-- 是否只在精神力低于阈值时恢复 -->
-				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
-				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
-				<regenThreshold>0.5</regenThreshold>
-			</li>
-		</comps>
-	</HediffDef>
-	<HediffDef>
-		<defName>QING_PsychicMetabolism</defName>
-		<label>灵能代谢</label>
-		<description>一种被压缩过的灵能阀，可以在低阈值下快速恢复</description>
-		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
-		<!-- 紫色 -->
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<comps>
-			<!-- 精神力恢复组件 -->
-			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
-				<!-- 精神力恢复间隔（以帧为单位） -->
-				<regenIntervalTicks>60</regenIntervalTicks>
-				<!-- 每次恢复的精神力百分比，0.01=1% -->
-				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
-				<!-- 是否只在精神力低于阈值时恢复 -->
-				<onlyRegenBelowThreshold>true</onlyRegenBelowThreshold>
-				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
-				<regenThreshold>0.15</regenThreshold>
 			</li>
 		</comps>
 	</HediffDef>

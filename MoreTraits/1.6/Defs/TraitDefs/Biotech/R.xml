@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>破袭者</label>
-				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt;近战攻击敌人时若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt; - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeDoorDamageFactor MayRequire="Ludeon.RimWorld.Biotech">10</MeleeDoorDamageFactor>
 					<!--对门造成近战伤害乘数-->
@@ -53,7 +53,7 @@
 				<label>血仆</label>
 				<description>
                 {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
-                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【健康状态】在光明中-15%意识，黑暗中+10%意识&lt;/color&gt;
+                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识&lt;/color&gt;
             </description>
 				<statOffsets>
 					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
@@ -100,7 +100,7 @@
 		<degreeDatas>
 			<li>
 				<label>分控核心</label>
-				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;</description>
 				<statOffsets>
 					<MechBandwidth>-3</MechBandwidth>
 					<!--机械带宽-->
@@ -141,7 +141,7 @@
 		<degreeDatas>
 			<li>
 				<label>巢都意识</label>
-				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;</description>
 				<statOffsets>
 					<MechBandwidth>1</MechBandwidth>
 					<!--机械带宽-->
@@ -173,7 +173,7 @@
 		<degreeDatas>
 			<li>
 				<label>肉仆</label>
-				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt;多胎妊娠&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt; - 多胎妊娠&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -200,7 +200,7 @@
 		<degreeDatas>
 			<li>
 				<label>细胞失衡</label>
-				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt;多发性癌症&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt; - 多发性癌症&lt;/color&gt;</description>
 				<statOffsets>
 					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
 					<!--患癌症可能性系数-->
@@ -263,7 +263,7 @@
 		<degreeDatas>
 			<li>
 				<label>罐装实体</label>
-				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt;不会被子弹命中&lt;/color&gt;</description>
+				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt; - 不会被子弹命中&lt;/color&gt;</description>
 				<statOffsets>
 				    <MoveSpeed>-0.35</MoveSpeed>
 					<!--移动速度格每秒-->

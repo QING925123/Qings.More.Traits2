@@ -15,6 +15,61 @@ namespace QING_Traits
     public partial class Qing_Mod
     {
         /// <summary>
+        /// 显示稀有度统计信息
+        /// </summary>
+        private void ShowRarityStatistics()
+        {
+            Dictionary<TraitRaritySystem.RarityType, int> rarityCounts = new();
+            int totalTraits = 0;
+            int unsetTraits = 0;
+            
+            foreach (var row in allRows)
+            {
+                string key = $"{row.Def.defName}_{row.Data.degree}";
+                TraitRaritySystem.RarityType rarity;
+                
+                if (Settings.CustomTraitRarities.TryGetValue(key, out var customRarity))
+                {
+                    rarity = customRarity;
+                }
+                else
+                {
+                    rarity = TraitRaritySystem.TraitColorLoader.GetOriginalRarityType(row.Def, row.Data.degree);
+                }
+                
+                if (rarity == TraitRaritySystem.RarityType.Unset)
+                {
+                    unsetTraits++;
+                }
+                else
+                {
+                    if (!rarityCounts.ContainsKey(rarity))
+                    {
+                        rarityCounts[rarity] = 0;
+                    }
+                    rarityCounts[rarity]++;
+                }
+                
+                totalTraits++;
+            }
+            
+            // 构建消息字符串
+            StringBuilder sb = new();
+            sb.AppendLine("QING_Settings_Statistics_Total".Translate(totalTraits));
+            sb.AppendLine("QING_Settings_Statistics_Unset".Translate(unsetTraits));
+            
+            foreach (var pair in rarityCounts.OrderBy(p => p.Key))
+            {
+                TraitRaritySystem.TraitRarityDef rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(pair.Key);
+                string rarityName = rarityDef?.label ?? pair.Key.ToString();
+                sb.AppendLine($"{rarityName}: {pair.Value}");
+            }
+            
+            // 输出到左上角消息
+            Messages.Message(sb.ToString(), MessageTypeDefOf.NeutralEvent);
+        }
+
+        /// <summary>
         /// 绘制特性设置页面
         /// </summary>
         /// <param name="inRect">绘制区域</param>
@@ -41,6 +96,7 @@ namespace QING_Traits
                             Def = def,
                             Data = data,
                             Label = rawLabel,
+                            OriginalLabel = rawLabel,
                             PlainLabel = rawLabel.StripTags(),
                             ModSource = sourceName,
                             Tooltip = GetDetailedTraitTip(def, data),
@@ -115,6 +171,14 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.UpperLeft;
 
             Rect resetRect = new(headerInner.xMax - 100f, headerInner.y, 100f, 30f);
+            
+            // 统计按钮（与重置按钮平行）
+            Rect statsRect = new(resetRect.x - 90f, headerInner.y, 80f, 30f);
+            if (Widgets.ButtonText(statsRect, "QING_Settings_Statistics".Translate()))
+            {
+                ShowRarityStatistics();
+            }
+            
             if (Widgets.ButtonText(resetRect, "QING_Settings_ResetAll".Translate()))
             {
                 Settings.TraitCommonalities.Clear();
@@ -124,6 +188,18 @@ namespace QING_Traits
                 Settings.ApplySettings();
                 Settings.ApplyPriceSettings();
                 Settings.Write();
+                
+                // 重置所有行的Label为原始标签
+                if (allRows != null)
+                {
+                    for (int i = 0; i < allRows.Count; i++)
+                    {
+                        var row = allRows[i];
+                        row.Label = row.OriginalLabel;
+                        allRows[i] = row;
+                    }
+                }
+                
                 Messages.Message("QING_Settings_ResetAllDone".Translate(), MessageTypeDefOf.NeutralEvent);
             }
 

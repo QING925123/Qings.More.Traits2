@@ -72,6 +72,9 @@
 	<!-- General -->
 	<QING_Settings_NotSet>Not set</QING_Settings_NotSet>
 	<QING_Settings_Btn_SetRarity>Set</QING_Settings_Btn_SetRarity>
+	<QING_Settings_Statistics>Statistics</QING_Settings_Statistics>
+	<QING_Settings_Statistics_Total>Total traits: {0}</QING_Settings_Statistics_Total>
+	<QING_Settings_Statistics_Unset>Not set: {0}</QING_Settings_Statistics_Unset>
 	
 	<!-- 特性选择弹窗 (Dialog_TraitSelect) / Trait Selection Dialog -->
 	<QING_TraitSelect_Header>Use trait from &lt;color=#87CEEB&gt;{0}&lt;/color&gt; {1} &lt;color=#FFD700&gt;{2}&lt;/color&gt;</QING_TraitSelect_Header>
@@ -146,6 +149,11 @@
 	<QING_Settings_General_Title>Global Configuration</QING_Settings_General_Title>
 	<QING_Settings_DebugLog_Desc>When enabled, detailed logic logs will be output to the console for troubleshooting.</QING_Settings_DebugLog_Desc>
 	
+	<!-- Trait Modification Workbench Settings -->
+	<QING_Settings_TraitWorkbench_Title>Trait Modification Workbench Settings</QING_Settings_TraitWorkbench_Title>
+	<QING_Settings_StripApparel>Strip Human Apparel</QING_Settings_StripApparel>
+	<QING_Settings_StripApparel_Desc>Whether to strip apparel when extracting genetic data from human corpses at the trait modification workbench. Enabled: Apparel drops to the ground; Disabled: Apparel is destroyed with the corpse.</QING_Settings_StripApparel_Desc>
+	
 	<!-- UI显示设置 / UI Display Settings -->
 	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
@@ -154,5 +162,13 @@
 	<QING_Settings_UI_ShowConflictingTraits>Show Conflicting Traits</QING_Settings_UI_ShowConflictingTraits>
 	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
 	<QING_Settings_UI_ShowQingMingBottomTab>Show QingMing Storyteller Tab</QING_Settings_UI_ShowQingMingBottomTab>
+	<QING_Settings_UI_ShowTraitSortButton>Show Trait Sort Button</QING_Settings_UI_ShowTraitSortButton>
+	<QING_Settings_UI_ShowTraitSortButton_Tooltip>Show a sort mode toggle button next to the trait title in the character tab, supporting auto sort and free drag-and-drop sorting</QING_Settings_UI_ShowTraitSortButton_Tooltip>
 	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, conflicting trait, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
+
+	<!-- Color Override Settings -->
+	<QING_Settings_ColorOverride_Title>Color Override Settings</QING_Settings_ColorOverride_Title>
+	<QING_Settings_ForceColorOverride>Force Trait Coloring</QING_Settings_ForceColorOverride>
+	<QING_Settings_ForceColorOverride_Tooltip>When enabled, this mod's trait color settings will override other mods' color settings (e.g., Trait Rarity Colors).\nWhen disabled, other mods' color settings can override this mod.</QING_Settings_ForceColorOverride_Tooltip>
+	<QING_Settings_ForceColorOverride_Info>• When enabled, this mod's trait rarity colors will forcefully override other coloring mods\n• When disabled, other coloring mods (e.g., Trait Rarity Colors) can apply their color settings</QING_Settings_ForceColorOverride_Info>
 </LanguageData>

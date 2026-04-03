@@ -23,33 +23,7 @@ namespace QING_Traits
         {
             // 简化内容高度计算，使用足够大的固定值
             // 避免使用临时Listing_Standard导致的重影问题
-            float totalContentHeight = 0f;
-            totalContentHeight += 50f; // 分组1: 全局系统控制
-            totalContentHeight += 20f; // Gap
-            totalContentHeight += 160f; // 分组2: 生存者特性限制
-            totalContentHeight += 20f; // Gap
-            
-            // 特性概率系统：根据最大特性数量计算高度
-            int maxTraitCount = Math.Max(Settings.maxTraitSlots, Math.Max(Settings.BabyTraitsMax, Settings.ChildrenTraitsMax));
-            totalContentHeight += 30f; // 分组标题
-            totalContentHeight += (100f + maxTraitCount * 60f); // 基础内容 + 每个特性条目的高度
-            totalContentHeight += 100f; // 按钮和额外边距
-            totalContentHeight += 20f; // Gap
-            
-            // Biotech年龄分段设置
-            if (ModsConfig.BiotechActive)
-            {
-                totalContentHeight += 250f; // 分组4: Biotech年龄分段设置
-                totalContentHeight += 20f; // Gap
-            }
-            
-            totalContentHeight += 60f; // 提示文本
-
-            // 确保内容高度至少等于视图高度
-            if (totalContentHeight < inRect.height)
-            {
-                totalContentHeight = inRect.height;
-            }
+            float totalContentHeight = 5000f; // 设置为固定大值，确保滚动条范围足够大
 
             // 创建滚动视图
             Rect viewRect = new(0, 0, inRect.width - 16f, totalContentHeight);
@@ -58,21 +32,57 @@ namespace QING_Traits
             float curY = 0f;
 
             // --- 分组 1: 全局系统控制 ---
-            Rect section1Rect = new(0, curY, viewRect.width, 50f);
+            Rect section1Rect = new(0, curY, viewRect.width, 30f);
             DrawSectionHeader(section1Rect, "QING_Settings_General_Title".Translate());
 
-            Rect logRect = new(0, curY + 30f, viewRect.width, 36f);
+            // 为全局系统控制添加独立区域
+            Rect generalArea = new(0, curY + 30f, viewRect.width, 80f);
+            Widgets.DrawMenuSection(generalArea);
+            Rect innerGeneral = generalArea.ContractedBy(15f, 10f);
+
+            Listing_Standard generalList = new();
+            generalList.Begin(innerGeneral);
+            Rect logRect = generalList.GetRect(36f);
             Widgets.DrawHighlightIfMouseover(logRect);
             Widgets.CheckboxLabeled(logRect, "    " + "QING_Settings_DebugLog".Translate(), ref Settings.ShowDebugLog);
             TooltipHandler.TipRegion(logRect, "QING_Settings_DebugLog_Desc".Translate());
+            generalList.End();
 
-            curY += 100f;
+            curY += 130f;
+
+            // --- 分组 1.5: 特性修饰工作台设置 ---
+            Rect section1_5Rect = new(0, curY, viewRect.width, 30f);
+            DrawSectionHeader(section1_5Rect, "QING_Settings_TraitWorkbench_Title".Translate());
+
+            // 为特性修饰工作台设置添加独立区域
+            Rect workbenchArea = new(0, curY + 30f, viewRect.width, 80f);
+            Widgets.DrawMenuSection(workbenchArea);
+            Rect innerWorkbench = workbenchArea.ContractedBy(15f, 10f);
+
+            Listing_Standard workbenchList = new();
+            workbenchList.Begin(innerWorkbench);
+            Rect stripRect = workbenchList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(stripRect);
+            bool oldValue = Settings.StripApparelFromHumanCorpse;
+            Widgets.CheckboxLabeled(stripRect, "    " + "QING_Settings_StripApparel".Translate(), ref Settings.StripApparelFromHumanCorpse);
+            TooltipHandler.TipRegion(stripRect, "QING_Settings_StripApparel_Desc".Translate());
+            
+            // 如果设置发生变化，立即应用并保存
+            if (oldValue != Settings.StripApparelFromHumanCorpse)
+            {
+                ApplyTraitWorkbenchSettings();
+                Settings.Write();
+            }
+            workbenchList.End();
+
+            curY += 130f;
 
             // --- 分组 2: 生存者特性限制 ---
             Rect section2Rect = new(0, curY, viewRect.width, 30f);
             DrawSectionHeader(section2Rect, "QING_Settings_TraitSlots_Title".Translate());
 
-            Rect slotArea = new(0, curY + 30f, viewRect.width, 130f);
+            // 为生存者特性限制添加独立区域
+            Rect slotArea = new(0, curY + 30f, viewRect.width, 150f);
             Widgets.DrawMenuSection(slotArea);
             Rect innerSlot = slotArea.ContractedBy(15f, 10f);
 
@@ -86,16 +96,22 @@ namespace QING_Traits
             if (Settings.maxTraitSlots < Settings.minTraitSlots) Settings.maxTraitSlots = Settings.minTraitSlots;
             inner.End();
 
-            curY += 180f;
+            curY += 200f;
             
             // --- 分组 3: 特性概率系统 ---
             Rect section3Rect = new(0, curY, viewRect.width, 30f);
             DrawSectionHeader(section3Rect, "QING_Settings_TraitWeight_Title".Translate());
-            curY += 40f; // 标题高度 + 间距
+
+            // 为特性概率系统添加独立区域
+            int maxTraitCount = Math.Max(Settings.maxTraitSlots, Math.Max(Settings.BabyTraitsMax, Settings.ChildrenTraitsMax));
+            float weightAreaHeight = 100f + maxTraitCount * 60f + 100f; // 基础内容 + 每个特性条目的高度 + 按钮
+            Rect weightArea = new(0, curY + 30f, viewRect.width, weightAreaHeight);
+            Widgets.DrawMenuSection(weightArea);
+            Rect innerWeight = weightArea.ContractedBy(15f, 10f);
 
             // 创建特性概率系统的内容区域
             Listing_Standard weightList = new Listing_Standard();
-            weightList.Begin(new Rect(0, curY, viewRect.width, viewRect.height - curY));
+            weightList.Begin(innerWeight);
             
             // 权重系统开关
             weightList.CheckboxLabeled("QING_Settings_TraitWeight_Enable".Translate(), ref Settings.EnableTraitWeightSystem);
@@ -177,11 +193,10 @@ namespace QING_Traits
                 GUI.color = Color.white;
             }
             
-            // 结束当前列表并更新curY
-            float weightSystemHeight = weightList.CurHeight;
+            // 结束当前列表
             weightList.End();
             
-            curY += weightSystemHeight + 20f; // 特性概率系统内容高度 + 间距
+            curY += weightAreaHeight + 40f; // 特性概率系统内容高度 + 间距
             
             // 移动年龄分段设置到最下面（提示文本上方）
             // --- 分组 4: Biotech年龄分段设置 ---

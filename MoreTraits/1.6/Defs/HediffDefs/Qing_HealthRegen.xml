@@ -4,6 +4,10 @@
 QING_HealthRegen 健康恢复组件使用说明
 ================================================================================
 
+【重要说明】
+原资源恢复组件（QING_ResourceRegen）已整合到此组件中！
+现在只需要使用健康恢复组件即可满足所有需求恢复场景。
+
 【组件功能】
 这是一个强大的健康状态恢复组件，可以同时恢复角色的多种需求，包括：
 - 食物（Food）
@@ -39,6 +43,21 @@ QING_HealthRegen 健康恢复组件使用说明
      * enabled：是否启用该恢复类型
 
 【XML配置示例】
+
+简化配置（单资源恢复 - 替代原资源恢复组件）：
+<comps>
+  <li Class="QING_Traits.HediffCompProperties_HealthRegen">
+    <regenRate>1.0</regenRate>
+    <checkInterval>120</checkInterval>
+    <regenValues>
+      <li>
+        <valueType>Food</valueType>
+        <regenAmount>0.02</regenAmount>
+        <enabled>true</enabled>
+      </li>
+    </regenValues>
+  </li>
+</comps>
 
 基础配置（恢复食物和休息）：
 <comps>

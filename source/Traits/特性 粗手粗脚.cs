@@ -52,8 +52,13 @@ namespace QING_Traits
                 {
                     // 修理"失败"：返还材料
 
-                    // 获取建筑物（通过反射访问Building属性）
-                    Building building = (Building)AccessTools.Field(typeof(JobDriver_FixBrokenDownBuilding), "building").GetValue(__instance);
+                    // 通过job.targetA获取建筑物（正确的方式）
+                    // 注意：LocalTargetInfo是结构体，不能使用?.操作符
+                    if (__instance.job == null)
+                        return true;
+                    
+                    Building building = __instance.job.targetA.Thing as Building;
+                    
                     // 添加空值检查：确保building和其Map都不为null，避免后续操作引发空引用异常
                     if (building == null || building.Map == null)
                         return true;
@@ -62,16 +67,22 @@ namespace QING_Traits
                     List<Thing> materialsToReturn = [];
 
                     // 从CostList获取建筑的材料成本
-                    if (building.def.costList != null)
+                    if (building.def != null && building.def.costList != null)
                     {
                         foreach (var cost in building.def.costList)
                         {
+                            if (cost == null || cost.thingDef == null)
+                                continue;
+                            
                             float returnCount = cost.count * 0.7f;
                             if (returnCount >= 1f)
                             {
                                 Thing thing = ThingMaker.MakeThing(cost.thingDef);
-                                thing.stackCount = (int)returnCount;
-                                materialsToReturn.Add(thing);
+                                if (thing != null)
+                                {
+                                    thing.stackCount = (int)returnCount;
+                                    materialsToReturn.Add(thing);
+                                }
                             }
                         }
                     }
@@ -79,14 +90,20 @@ namespace QING_Traits
                     // 生成返还的材料
                     if (materialsToReturn.Count > 0)
                     {
+                        if (pawn.Map == null)
+                            return true;
+                        
                         foreach (var material in materialsToReturn)
                         {
-                            GenSpawn.Spawn(material, pawn.Position, pawn.Map);
+                            if (material != null)
+                            {
+                                GenSpawn.Spawn(material, pawn.Position, pawn.Map);
+                            }
                         }
 
                         // 显示返还消息
-                        int totalMaterials = materialsToReturn.Sum(m => m.stackCount);
-                        string message = RepairFailReturnMaterialKey.Translate(pawn.LabelShort, totalMaterials);
+                        int totalMaterials = materialsToReturn.Where(m => m != null).Sum(m => m.stackCount);
+                        string message = RepairFailReturnMaterialKey.Translate(pawn.LabelShortCap, totalMaterials);
                         Messages.Message(message, new LookTargets(pawn), MessageTypeDefOf.NeutralEvent);
 
                         // 显示失败文本
@@ -98,7 +115,10 @@ namespace QING_Traits
                         );
 
                         // 让pawn放下手中的物品
-                        pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing droppedThing, null);
+                        if (pawn.carryTracker != null)
+                        {
+                            pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing droppedThing, null);
+                        }
 
                         // 返回false，阻止原始修理方法执行
                         return false;

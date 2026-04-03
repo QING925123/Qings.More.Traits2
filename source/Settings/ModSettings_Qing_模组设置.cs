@@ -19,6 +19,7 @@ namespace QING_Traits
         public static Dictionary<TraitDegreeData, float> originalCommonalities = [];
         public static Dictionary<TraitDef, float> originalDefCommonalities = []; // 新增：存储 Def 的原始 commonality
         public static Dictionary<TraitDegreeData, float> originalMarketValues = []; // 新增：存储原始价格值
+        public static Dictionary<TraitDegreeData, string> originalLabels = []; // 新增：存储原始标签（无颜色）
 
         // 日志开关
         public bool ShowDebugLog = false;
@@ -76,9 +77,16 @@ namespace QING_Traits
         public bool ShowConflictingTraits = true;                // 是否显示互斥特性 (默认开启)
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
         public bool ShowQingMingBottomTab = true;              // 是否显示青茗叙事者底部标签页 (默认开启)
+        public bool showTraitSortButton = true;                // 是否显示角色界面特性排序按钮 (默认开启)
+
+        // ========== 染色覆盖设置 ==========
+        public bool ForceColorOverride = true;                 // 强制特性染色，覆盖其他mod的颜色设置 (默认开启)
 
         // ========== 事件控制设置 ==========
         public Dictionary<string, bool> EventEnabledStatus = [];  // 事件启用状态字典
+
+        // ========== 特性修饰工作台设置 ==========
+        public bool StripApparelFromHumanCorpse = true; // 是否允许特性修饰工作台剥离人类衣服（默认开启）
 
         // ========== 稀有度系统设置 ==========
         public List<RarityCustomSettings> RarityCustomSettingsList = [];
@@ -135,9 +143,16 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowConflictingTraits, "ShowConflictingTraits", true);
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
             Scribe_Values.Look(ref ShowQingMingBottomTab, "ShowQingMingBottomTab", true);
+            Scribe_Values.Look(ref showTraitSortButton, "showTraitSortButton", true);
+
+            // 染色覆盖设置序列化
+            Scribe_Values.Look(ref ForceColorOverride, "ForceColorOverride", true);
 
             // 事件控制设置序列化
             Scribe_Collections.Look(ref EventEnabledStatus, "EventEnabledStatus", LookMode.Value, LookMode.Value);
+
+            // 特性修饰工作台设置序列化
+            Scribe_Values.Look(ref StripApparelFromHumanCorpse, "StripApparelFromHumanCorpse", true);
 
             // 处理价格字典序列化
             Scribe_Collections.Look(ref TraitMarketValues, "TraitMarketValues", LookMode.Value, LookMode.Value);
@@ -307,6 +322,12 @@ namespace QING_Traits
                         {
                             originalMarketValues[data] = 0f;
                         }
+                    }
+
+                    // 记录原始标签（移除可能存在的颜色标签）
+                    if (!originalLabels.ContainsKey(data))
+                    {
+                        originalLabels[data] = TraitRaritySystem.TraitColorLoader.StripColorTags(data.label);
                     }
                 }
             }
@@ -690,6 +711,8 @@ namespace QING_Traits
                 Settings.ApplySettings();
                 // 应用价格偏移设置
                 Settings.ApplyPriceSettings();
+                // 应用特性修饰工作台设置
+                ApplyTraitWorkbenchSettings();
 
                 if (Settings.ShowDebugLog)
                     Log.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");

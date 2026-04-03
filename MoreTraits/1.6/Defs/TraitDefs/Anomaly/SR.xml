@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵视研究</label>
-				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】清除区域迷雾&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】\n - 清除区域迷雾&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -60,7 +60,7 @@
 		<degreeDatas>
 			<li>
 				<label>牲祭</label>
-				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让烛火变成幽蓝色——这个活体祭品正在缓慢地崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt;携带“亡魂脊柱”（自然刷新时携带）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让烛火变成幽蓝色——这个活体祭品正在缓慢地崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 携带“亡魂脊柱”（自然刷新时携带）&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->

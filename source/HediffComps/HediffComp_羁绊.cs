@@ -43,9 +43,17 @@ namespace QING_Traits
         {
             get
             {
-                int totalTraits = Props.bondTraits.Count;
                 float severityPercent = Mathf.RoundToInt(parent.Severity * 100);
-                return $"({currentActivatedCount}/{totalTraits} {severityPercent}%)";
+                
+                if (Props.mode == TraitBondMode.SingleTrait)
+                {
+                    return $"「{currentActivatedCount}人 {severityPercent}%」";
+                }
+                else
+                {
+                    int totalTraits = Props.bondTraits.Count;
+                    return $"「{currentActivatedCount}/{totalTraits} {severityPercent}%」";
+                }
             }
         }
 
@@ -69,45 +77,76 @@ namespace QING_Traits
                     }
                 }
 
-                // 显示当前收集进度
-                int totalTraits = Props.bondTraits.Count;
-                tip += "QING.TraitBond.CurrentProgress".Translate(currentActivatedCount, totalTraits);
-
-                // 显示距离下个等级还需要多少特性
-                if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
+                if (Props.mode == TraitBondMode.SingleTrait)
                 {
-                    int nextStageIndex = currentStageIndex + 1;
-                    int nextStageMinCount = Props.stages[nextStageIndex].minTraitCount;
-                    int needed = nextStageMinCount - currentActivatedCount;
-                    if (needed > 0)
+                    // 单特性模式：显示收集进度
+                    tip += "QING.TraitBond.SingleTrait.CurrentProgress".Translate(currentActivatedCount);
+
+                    // 显示距离下个等级还需要多少人
+                    if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
                     {
-                        tip += "\n" + "QING.TraitBond.NeededForNextStage".Translate(needed);
+                        int nextStageIndex = currentStageIndex + 1;
+                        int nextStageMinCount = Props.stages[nextStageIndex].minTraitCount;
+                        int needed = nextStageMinCount - currentActivatedCount;
+                        if (needed > 0)
+                        {
+                            tip += "\n" + "QING.TraitBond.SingleTrait.NeededForNextStage".Translate(needed);
+                        }
+                    }
+
+                    // 显示特性名称
+                    if (!string.IsNullOrEmpty(Props.singleTraitDefName))
+                    {
+                        TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(Props.singleTraitDefName);
+                        if (traitDef != null)
+                        {
+                            tip += "\n\n" + "QING.TraitBond.SingleTrait.TraitName".Translate(GetTraitLabel(traitDef));
+                        }
                     }
                 }
-
-                // 显示特性列表
-                tip += "\n\n" + "QING.TraitBond.TraitList".Translate();
-                for (int i = 0; i < Props.bondTraits.Count; i++)
+                else
                 {
-                    string traitDefName = Props.bondTraits[i];
-                    TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+                    // 多特性模式：原有逻辑
+                    // 显示当前收集进度
+                    int totalTraits = Props.bondTraits.Count;
+                    tip += "QING.TraitBond.CurrentProgress".Translate(currentActivatedCount, totalTraits);
 
-                    if (traitDef != null)
+                    // 显示距离下个等级还需要多少特性
+                    if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
                     {
-                        string traitLabel = GetTraitLabel(traitDef);
-                        // 只有当特性标签不为空时才添加到列表
-                        if (!string.IsNullOrEmpty(traitLabel))
+                        int nextStageIndex = currentStageIndex + 1;
+                        int nextStageMinCount = Props.stages[nextStageIndex].minTraitCount;
+                        int needed = nextStageMinCount - currentActivatedCount;
+                        if (needed > 0)
                         {
-                            // 检查该特性是否已激活，显示对应的符号
-                            if (IsTraitActivated(traitDefName))
+                            tip += "\n" + "QING.TraitBond.NeededForNextStage".Translate(needed);
+                        }
+                    }
+
+                    // 显示特性列表
+                    tip += "\n\n" + "QING.TraitBond.TraitList".Translate();
+                    for (int i = 0; i < Props.bondTraits.Count; i++)
+                    {
+                        string traitDefName = Props.bondTraits[i];
+                        TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+
+                        if (traitDef != null)
+                        {
+                            string traitLabel = GetTraitLabel(traitDef);
+                            // 只有当特性标签不为空时才添加到列表
+                            if (!string.IsNullOrEmpty(traitLabel))
                             {
-                                traitLabel += " <color={Props.highlightColor}>√</color>";
+                                // 检查该特性是否已激活，显示对应的符号
+                                if (IsTraitActivated(traitDefName))
+                                {
+                                    traitLabel += " <color={Props.highlightColor}>√</color>";
+                                }
+                                else
+                                {
+                                    traitLabel += " ×";
+                                }
+                                tip += $"\n• {traitLabel}";
                             }
-                            else
-                            {
-                                traitLabel += " ×";
-                            }
-                            tip += $"\n• {traitLabel}";
                         }
                     }
                 }
@@ -259,41 +298,66 @@ namespace QING_Traits
                 return;
             }
 
-            // 使用HashSet来跟踪已分配的殖民者，确保每个殖民者只贡献一次
-            HashSet<Pawn> assignedColonists = [];
-
-            // 遍历配置的特性列表
-            int activatedCount = 0;
-            for (int i = 0; i < Props.bondTraits.Count; i++)
+            if (Props.mode == TraitBondMode.SingleTrait)
             {
-                string traitDefName = Props.bondTraits[i];
-                TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+                // 单特性模式：计算拥有该特性的殖民者数量
+                int activatedCount = 0;
 
-                if (traitDef == null)
-                    continue;
-
-                // 寻找一个未分配的、拥有该特性的殖民者
-                foreach (var colonist in colonists)
+                // 获取目标特性
+                TraitDef targetTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail(Props.singleTraitDefName);
+                if (targetTraitDef != null)
                 {
-                    if (colonist?.story?.traits == null)
-                        continue;
-
-                    // 如果这个殖民者已经被分配过，跳过
-                    if (assignedColonists.Contains(colonist))
-                        continue;
-
-                    // 检查殖民者是否拥有该特性
-                    if (colonist.story.traits.HasTrait(traitDef))
+                    // 统计拥有该特性的殖民者数量
+                    foreach (var colonist in colonists)
                     {
-                        activatedCount++;
-                        assignedColonists.Add(colonist);
-                        break; // 每个特性只分配给一个殖民者
+                        if (colonist?.story?.traits != null && colonist.story.traits.HasTrait(targetTraitDef))
+                        {
+                            activatedCount++;
+                        }
                     }
                 }
-            }
 
-            // 计算已激活特性数量
-            currentActivatedCount = activatedCount;
+                currentActivatedCount = activatedCount;
+            }
+            else
+            {
+                // 多特性模式：原有逻辑
+                // 使用HashSet来跟踪已分配的殖民者，确保每个殖民者只贡献一次
+                HashSet<Pawn> assignedColonists = [];
+
+                // 遍历配置的特性列表
+                int activatedCount = 0;
+                for (int i = 0; i < Props.bondTraits.Count; i++)
+                {
+                    string traitDefName = Props.bondTraits[i];
+                    TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+
+                    if (traitDef == null)
+                        continue;
+
+                    // 寻找一个未分配的、拥有该特性的殖民者
+                    foreach (var colonist in colonists)
+                    {
+                        if (colonist?.story?.traits == null)
+                            continue;
+
+                        // 如果这个殖民者已经被分配过，跳过
+                        if (assignedColonists.Contains(colonist))
+                            continue;
+
+                        // 检查殖民者是否拥有该特性
+                        if (colonist.story.traits.HasTrait(traitDef))
+                        {
+                            activatedCount++;
+                            assignedColonists.Add(colonist);
+                            break; // 每个特性只分配给一个殖民者
+                        }
+                    }
+                }
+
+                // 计算已激活特性数量
+                currentActivatedCount = activatedCount;
+            }
 
             // 确保至少为1，避免状态被移除
             if (currentActivatedCount == 0)
@@ -310,11 +374,18 @@ namespace QING_Traits
             if (parent == null)
                 return;
 
-            // 根据 bondTraits 列表中特性的总数计算每个特性对应的严重度百分比
-            float traitSeverityPercent = 1.0f / Props.bondTraits.Count;
+            // 根据stages配置设置严重度
+            float targetSeverity = 0f;
 
-            // 线性计算：已激活特性数量 × 每个特性的严重度百分比
-            float targetSeverity = currentActivatedCount * traitSeverityPercent;
+            // 找到符合当前数量的最高等级
+            for (int i = Props.stages.Count - 1; i >= 0; i--)
+            {
+                if (currentActivatedCount >= Props.stages[i].minTraitCount)
+                {
+                    targetSeverity = Props.stages[i].severity;
+                    break;
+                }
+            }
 
             // 确保严重程度在0-1之间
             targetSeverity = Mathf.Clamp(targetSeverity, 0f, 1f);

@@ -36,5 +36,8 @@
 	<!-- 健康状态免疫通知 -->
 	<QING_TraitHediffImmunity_ImmuneMessage>{0}免疫了{1}的影响</QING_TraitHediffImmunity_ImmuneMessage>
 
+	<!-- 特性排序 -->
+	<QING_TraitSortButton>特性排序</QING_TraitSortButton>
+	<QING_TraitSortButton_Tooltip>按稀有度等级排序特性：UR > SSR > SR > R > N > B > 未设置，可在“青的更多特性2”设置中的"其他"页面下的"UI显示设置"选项关闭</QING_TraitSortButton_Tooltip>
 
 </LanguageData>

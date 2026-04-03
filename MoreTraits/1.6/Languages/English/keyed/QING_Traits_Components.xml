@@ -80,9 +80,7 @@
 	<!-- 鸿图华构 / Grand Architect -->
 	<QING_HTHG_LegendaryConstructed>"Grand Architect" {0} has constructed a legendary quality {1}!</QING_HTHG_LegendaryConstructed>
 	
-	<!-- 清剿令 / Clearance Order -->
-	<QING_ClearanceOrder_NextQuestIn>Next decryption mission: {0} days</QING_ClearanceOrder_NextQuestIn>
-	<QING_ClearanceOrder_QuestGenerated>{0} successfully decrypted the "Clearance Order" cipher, triggering a new mission</QING_ClearanceOrder_QuestGenerated>
+	
 	
 	<!-- 通用生产组件 / General Production Component -->
 	<QING.Production.ProductionMessage>{0} produced {1} x{2}</QING.Production.ProductionMessage>
@@ -160,4 +158,9 @@
 	<QING_GiveHediff_Duration_Permanent>Duration: Permanent</QING_GiveHediff_Duration_Permanent>
 	<QING_GiveHediff_RandomGroup>Random Selection Group: Triggers every {0}, {1} remaining</QING_GiveHediff_RandomGroup>
 	<QING_GiveHediff_RandomOption>  {0} (Probability: {1}%)</QING_GiveHediff_RandomOption>
+
+	<!-- 任务进度组件翻译 / Quest Progress Component Translation -->
+	<QING.QuestProgress.CurrentProgress>Current progress: {0}/{1}</QING.QuestProgress.CurrentProgress>
+	<QING.QuestProgress.NeededForNextStage>Need {0} more quests for next level</QING.QuestProgress.NeededForNextStage>
+
 </LanguageData>

@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>洞察</label>
-				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt;能够看出“金属怪形”（异象dlc）&lt;/color&gt;</description>
+				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt; - 能够看出“金属怪形”（异象dlc）&lt;/color&gt;</description>
 				<statFactors>
 					<ReadingSpeed>1.1</ReadingSpeed>
 					<!--阅读速度系数-->

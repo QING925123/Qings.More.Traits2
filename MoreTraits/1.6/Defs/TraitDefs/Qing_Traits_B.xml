@@ -157,7 +157,7 @@
 		<degreeDatas>
 			<li>
 				<label>反应迟钝</label>
-				<description>{PAWN_nameDef}的神经传导速度慢得令人焦虑，{PAWN_possessive}需要三秒才能意识到自己被打了耳光。这种天生的迟缓让{PAWN_pronoun}成了恶作剧的永恒目标——当{PAWN_nameDef}终于发出抗议时，捉弄{PAWN_possessive}的人早已笑够了离开。\n\n&lt;color=#00FF00&gt;对很多“感受”没有感觉或者感受延迟&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的神经传导速度慢得令人焦虑，{PAWN_possessive}需要三秒才能意识到自己被打了耳光。这种天生的迟缓让{PAWN_pronoun}成了恶作剧的永恒目标——当{PAWN_nameDef}终于发出抗议时，捉弄{PAWN_possessive}的人早已笑够了离开。\n\n&lt;color=#00FF00&gt; - 对很多“感受”没有感觉或者感受延迟&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>-0.25</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -266,7 +266,7 @@
 		<degreeDatas>
 			<li>
 				<label>痛不堪忍</label>
-				<description>{PAWN_nameDef}的痛觉神经敏感得离谱，{PAWN_possessive}会把纸张划伤哭喊成致命伤。医疗室常备着专门为{PAWN_pronoun}准备的十倍稀释止痛剂——毕竟对{PAWN_nameDef}来说，抽血都堪比截肢手术。\n\n&lt;color=#00FF00&gt;感受疼痛时更加敏感&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的痛觉神经敏感得离谱，{PAWN_possessive}会把纸张划伤哭喊成致命伤。医疗室常备着专门为{PAWN_pronoun}准备的十倍稀释止痛剂——毕竟对{PAWN_nameDef}来说，抽血都堪比截肢手术。\n\n&lt;color=#00FF00&gt; - 感受疼痛时更加敏感&lt;/color&gt;</description>
 				<statOffsets>
 					<PainShockThreshold>-0.5</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
@@ -288,7 +288,7 @@
 		<degreeDatas>
 			<li>
 				<label>伤春悲秋</label>
-				<description>{PAWN_nameDef}会在丰收季对着麦田流泪，{PAWN_possessive}多愁善感到连机械族生锈都能引发 existential 危机。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。\n\n&lt;color=#00FF00&gt;每30mtb天，心情重置为0&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}会在丰收季对着麦田流泪，{PAWN_possessive}多愁善感到连机械族生锈都能引发 existential 危机。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。\n\n&lt;color=#00FF00&gt; - 每30mtb天，心情重置为0&lt;/color&gt;</description>
 				<randomMentalStateMtbDaysMoodCurve>
 					<!--随机心理状态每月情绪变化曲线-->
 					<points>
@@ -355,7 +355,7 @@
 		<degreeDatas>
 			<li>
 				<label>吞咽障碍</label>
-				<description>{PAWN_nameDef}的咽喉肌肉协调性极差，{PAWN_possessive}每口食物都需要反复吞咽多次。那些本该简单的进食过程，对{PAWN_pronoun}而言就像在完成高难度体操动作。\n\n&lt;color=#00FF00&gt;品尝食物味同嚼蜡，很难从食物中获得快感&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的咽喉肌肉协调性极差，{PAWN_possessive}每口食物都需要反复吞咽多次。那些本该简单的进食过程，对{PAWN_pronoun}而言就像在完成高难度体操动作。\n\n&lt;color=#00FF00&gt; - 品尝食物味同嚼蜡，很难从食物中获得快感&lt;/color&gt;</description>
 				<statOffsets>
 					<EatingSpeed>-0.25</EatingSpeed>
 					<!-- 进食速度 -->
@@ -388,7 +388,7 @@
 		<degreeDatas>
 			<li>
 				<label>心慈手软</label>
-				<description>{PAWN_nameDef}的每根神经似乎都与某种道德准则紧密相连。当被迫夺走生命时，{PAWN_possessive}大脑会释放出异常强烈的痛苦信号，其强度相当于常人遭受三级烧伤，这使得{PAWN_pronoun}能切身感受到受害者的临终体验。殖民地医疗日志记载：即使是在自卫情况下，{PAWN_nameDef}战后仍需接受长达数周的心理干预治疗。\n\n&lt;color=#00FF00&gt;杀人时获得高额心情减益&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的每根神经似乎都与某种道德准则紧密相连。当被迫夺走生命时，{PAWN_possessive}大脑会释放出异常强烈的痛苦信号，其强度相当于常人遭受三级烧伤，这使得{PAWN_pronoun}能切身感受到受害者的临终体验。殖民地医疗日志记载：即使是在自卫情况下，{PAWN_nameDef}战后仍需接受长达数周的心理干预治疗。\n\n&lt;color=#00FF00&gt; - 「击杀」获得高额心情减益&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -403,7 +403,7 @@
 		<degreeDatas>
 			<li>
 				<label>奇谈怪论</label>
-				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt;崩溃时针对性侮辱&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt; - 崩溃时针对性侮辱&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>TargetedInsultingSpree</li>
@@ -463,7 +463,7 @@
 		<degreeDatas>
 			<li>
 				<label>手术恐惧</label>
-				<description>[PAWN_nameDef]刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——[PAWN_pronoun]是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让[PAWN_pronoun]瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt;对手术与治疗感到恐惧&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——[PAWN_pronoun]是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让[PAWN_pronoun]瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 对手术与治疗感到恐惧&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -476,6 +476,19 @@
 				<statOffsets>
 					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CSYJ</defName>
+		<degreeDatas>
+			<li>
+				<label>创伤应激</label>
+				<description>[PAWN_nameDef]经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。</description>
+				<statOffsets>
+					<MentalBreakThreshold>0.1</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
 				</statOffsets>
 			</li>
 		</degreeDatas>

@@ -220,9 +220,19 @@ namespace QING_Traits
         /// </summary>
         private void RegenBeauty(float amount)
         {
-            // 美感是环境属性，不是角色需求
-            // 这里可以添加环境美感相关的逻辑，例如角色周围的环境美感提升
-            // 暂时留空，可根据需要扩展
+            if (Pawn.needs != null)
+            {
+                Need_Beauty need = Pawn.needs.TryGetNeed<Need_Beauty>();
+                if (need != null)
+                {
+                    float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                    float newLevel = Mathf.Min(need.CurLevel + regenAmount, need.MaxLevel);
+                    if (newLevel > need.CurLevel)
+                    {
+                        need.CurLevel = newLevel;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -230,8 +240,19 @@ namespace QING_Traits
         /// </summary>
         private void RegenOutdoors(float amount)
         {
-            // 户外是特殊需求，需要角色有对应需求才有效
-            // 暂时留空，可根据需要扩展
+            if (Pawn.needs != null)
+            {
+                Need_Outdoors need = Pawn.needs.TryGetNeed<Need_Outdoors>();
+                if (need != null)
+                {
+                    float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                    float newLevel = Mathf.Min(need.CurLevel + regenAmount, need.MaxLevel);
+                    if (newLevel > need.CurLevel)
+                    {
+                        need.CurLevel = newLevel;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -239,8 +260,19 @@ namespace QING_Traits
         /// </summary>
         private void RegenIndoors(float amount)
         {
-            // 室内是特殊需求，需要角色有对应需求才有效
-            // 暂时留空，可根据需要扩展
+            if (Pawn.needs != null)
+            {
+                Need_Indoors need = Pawn.needs.TryGetNeed<Need_Indoors>();
+                if (need != null)
+                {
+                    float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                    float newLevel = Mathf.Min(need.CurLevel + regenAmount, need.MaxLevel);
+                    if (newLevel > need.CurLevel)
+                    {
+                        need.CurLevel = newLevel;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -248,19 +280,17 @@ namespace QING_Traits
         /// </summary>
         private void RegenMechEnergy(float amount)
         {
-            // 机械能量仅对机械族群有效
-            if (Pawn.RaceProps.IsMechanoid && Pawn.needs != null)
+            if (Pawn.needs != null)
             {
-                // 计算实际恢复量
-                float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
-                
-                // 尝试获取能量需求（使用通用方法避免类型引用问题）
-                var energyNeed = Pawn.needs.AllNeeds.Find(n => n.GetType().Name == "Need_Energy");
-                if (energyNeed != null)
+                Need_MechEnergy need = Pawn.needs.TryGetNeed<Need_MechEnergy>();
+                if (need != null)
                 {
-                    float newLevel = energyNeed.CurLevel + regenAmount;
-                    // 上限检查
-                    energyNeed.CurLevel = Mathf.Min(newLevel, energyNeed.MaxLevel);
+                    float regenAmount = amount * Props.regenRate * Props.checkInterval / 60f;
+                    float newLevel = Mathf.Min(need.CurLevel + regenAmount, need.MaxLevel);
+                    if (newLevel > need.CurLevel)
+                    {
+                        need.CurLevel = newLevel;
+                    }
                 }
             }
         }
@@ -312,6 +342,9 @@ namespace QING_Traits
                 case "Mood": return "QING_HealthRegen_ValueType_Mood".Translate();
                 case "Joy": return "QING_HealthRegen_ValueType_Joy".Translate();
                 case "Beauty": return "QING_HealthRegen_ValueType_Beauty".Translate();
+                case "Outdoors": return "QING_HealthRegen_ValueType_Outdoors".Translate();
+                case "Indoors": return "QING_HealthRegen_ValueType_Indoors".Translate();
+                case "MechEnergy": return "QING_HealthRegen_ValueType_MechEnergy".Translate();
                 default: return valueType;
             }
         }

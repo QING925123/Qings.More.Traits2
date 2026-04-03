@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>要塞协议</label>
-				<description>[PAWN_nameDef]能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n&lt;color=#00FF00&gt;【健康状态】机械师网络成员;需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员\n - 需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobalOffsetMech>-0.75</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->
@@ -58,7 +58,7 @@
 		<degreeDatas>
 			<li>
 				<label>血腥宽恕</label>
-				<description>{PAWN_nameDef}曾是令整个环世界闻风丧胆的血族暴君，{PAWN_possessive}的猩红王座下堆积着无数反抗者的骸骨。直到某次机械族突袭中，{PAWN_pronoun}被俘虏并进行了强制基因重组。如今{PAWN_pronoun}虽失去了往日的嗜血力量，但眼中却闪烁着前所未有的人性光芒。\n\n&lt;color=#00FF00&gt;当成为血族时不再需求死眠&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾是令整个环世界闻风丧胆的血族暴君，{PAWN_possessive}的猩红王座下堆积着无数反抗者的骸骨。直到某次机械族突袭中，{PAWN_pronoun}被俘虏并进行了强制基因重组。如今{PAWN_pronoun}虽失去了往日的嗜血力量，但眼中却闪烁着前所未有的人性光芒。\n\n&lt;color=#00FF00&gt; - 当成为血族时不再需求死眠&lt;/color&gt;</description>
 				<disablesNeeds>
 					<!--需求禁用-->
 					<li>Deathrest</li>

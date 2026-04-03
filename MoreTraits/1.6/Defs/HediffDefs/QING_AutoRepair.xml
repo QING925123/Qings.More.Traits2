@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ============================================= 自动修复装备组件使用说明 ============================================= -->
+
+<Defs>
+		<!-- 自动修复装备 -->
+	<HediffDef>
+		<defName>QING_AutoRepair_LYCY</defName>
+		<label>镂月裁云</label>
+		<description>指尖轻抚，那些撕裂的纤维便会悄然收拢、弥合，恢复如初的柔软与光泽——仿佛月光重新洒在被风撕破的云上。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>false</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>true</repairApparel>
+				<!-- 每天修复10%耐久 -->
+				<repairPerDay>0.1</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_AutoRepair_TJS</defName>
+		<label>精心调校</label>
+		<description>指缝间操作二三，疲惫的枪膛就会重新绷紧成一支蓄势待发的弦。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>true</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>false</repairApparel>
+				<!-- 每天修复5%耐久 -->
+				<repairPerDay>0.05</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>
