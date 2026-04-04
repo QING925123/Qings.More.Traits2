@@ -101,7 +101,7 @@ namespace QING_Traits
                     }
                 }
 
-                // 应用强制热情
+                // 应用强制热情 - 只提升一级热情，而不是直接设置为Major
                 if (newTrait.def.forcedPassions != null && newTrait.def.forcedPassions.Count > 0)
                 {
                     foreach (var skillDef in newTrait.def.forcedPassions)
@@ -109,13 +109,10 @@ namespace QING_Traits
                         if (targetPawn.skills != null)
                         {
                             SkillRecord skill = targetPawn.skills.GetSkill(skillDef);
-                            if (skill != null)
+                            if (skill != null && skill.passion < Passion.Major)
                             {
-                                // 原版的强制热情是添加一层热情，所以我们也添加一层
-                                if (skill.passion < Passion.Major)
-                                {
-                                    skill.passion = Passion.Major;
-                                }
+                                // 只提升一级热情，因为特性本身的forcedPassions已经自动应用了一级
+                                skill.passion++;
                             }
                         }
                     }
@@ -235,11 +232,11 @@ namespace QING_Traits
                     displayColor = customColor;
                 }
 
-                sb.Append("\n\n- ").Append(cleanName.Colorize(displayColor));
+                sb.Append("\n\n- " + cleanName.Colorize(displayColor));
 
                 // 1. 基础描述
                 string desc = t.def.DataAtDegree(t.Degree).description;
-                sb.Append("\n   <i>").Append(LogUtil.FormatDescription(desc)).Append("</i>");
+                sb.Append("\n   <i>" + LogUtil.FormatDescription(desc) + "</i>");
 
                 // 2. 数值加成信息 (仿照 TipString)
                 TraitDegreeData data = t.CurrentData;
@@ -249,7 +246,7 @@ namespace QING_Traits
                 {
                     foreach (var sg in data.skillGains)
                     {
-                        sb.Append("\n   · ").Append(sg.skill.LabelCap).Append(": ").Append(sg.amount.ToStringWithSign());
+                        sb.Append("\n   · " + sg.skill.LabelCap + ": " + sg.amount.ToStringWithSign());
                     }
                 }
 
@@ -258,7 +255,7 @@ namespace QING_Traits
                 {
                     foreach (var offset in data.statOffsets)
                     {
-                        sb.Append("\n   · ").Append(offset.stat.LabelCap).Append(": ").Append(offset.ValueToStringAsOffset);
+                        sb.Append("\n   · " + offset.stat.LabelCap + ": " + offset.ValueToStringAsOffset);
                     }
                 }
 
@@ -267,14 +264,14 @@ namespace QING_Traits
                 {
                     foreach (var factor in data.statFactors)
                     {
-                        sb.Append("\n   · ").Append(factor.stat.LabelCap).Append(": ").Append(factor.ToStringAsFactor);
+                        sb.Append("\n   · " + factor.stat.LabelCap + ": " + factor.ToStringAsFactor);
                     }
                 }
 
                 // 饥饿速率等特殊属性
                 if (!Mathf.Approximately(data.hungerRateFactor, 1f))
                 {
-                    sb.Append("\n   · ").Append("HungerRate".Translate().CapitalizeFirst()).Append(": ").Append(data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor));
+                    sb.Append("\n   · " + "HungerRate".Translate().CapitalizeFirst() + ": " + data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor));
                 }
             }
 

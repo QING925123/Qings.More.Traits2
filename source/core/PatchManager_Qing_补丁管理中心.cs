@@ -164,7 +164,7 @@ public static class Qing_PatchManager
     public static class TraitSet_GainTrait_Patch
     {
         /// <summary>
-        /// 后置补丁：当特性成功添加后立即触发逻辑初始化
+        /// 后置补丁：当特性成功添加后立即触发事件
         /// </summary>
         [HarmonyPostfix]
         public static void GainTrait_Post(Trait trait, Pawn ___pawn, List<Trait> ___allTraits)
@@ -172,14 +172,11 @@ public static class Qing_PatchManager
             _ = ___allTraits;
             if (___pawn == null) return;
 
-            // 1. 处理基于特性的主动技能绑定
-            TraitAbilityUtility.OnTraitAdded(___pawn, trait);
-
-            // 2. 处理基于特性的健康状态绑定（新框架）
-            TraitHediffUtility.OnTraitAdded(___pawn, trait);
-
-            // 3. 处理基于特性的自定义消息
-            Qing_MessagePatcher.OnTraitAdded(___pawn, trait);
+            // 触发特性添加事件
+            if (Qing_EventManager.Instance != null)
+            {
+                Qing_EventManager.Instance.TriggerEvent(new TraitAddedEvent(___pawn, trait));
+            }
         }
     }
 
@@ -190,18 +187,18 @@ public static class Qing_PatchManager
     public static class TraitSet_RemoveTrait_Patch
     {
         /// <summary>
-        /// 后置补丁：当特性移除后，立即销毁对应的运行实例并清理产生的 Hediff
+        /// 后置补丁：当特性移除后，触发事件
         /// </summary>
         [HarmonyPostfix]
         public static void RemoveTrait_Post(Trait trait, Pawn ___pawn)
         {
             if (___pawn == null) return;
 
-            // 1. 处理基于特性的主动技能解绑
-            TraitAbilityUtility.OnTraitRemoved(___pawn, trait);
-
-            // 2. 处理基于特性的健康状态解绑（新框架）
-            TraitHediffUtility.OnTraitRemoved(___pawn, trait);
+            // 触发特性移除事件
+            if (Qing_EventManager.Instance != null)
+            {
+                Qing_EventManager.Instance.TriggerEvent(new TraitRemovedEvent(___pawn, trait));
+            }
         }
     }
 
@@ -217,32 +214,33 @@ public static class Qing_PatchManager
     public static class Pawn_Kill_Patch
     {
         /// <summary>
-        /// 前置补丁：在小人断气的一瞬间进行处理
-        /// 只处理击杀者获得健康状态的逻辑，因为击杀者还活着
+        /// 前置补丁：在小人断气的一瞬间触发事件
         /// </summary>
         [HarmonyPrefix]
         public static void Kill_Pre(Pawn __instance, DamageInfo? dinfo)
         {
             if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
-            // 处理击杀事件通知（击杀者获得健康状态）
-            if (dinfo.HasValue && dinfo.Value.Instigator is Pawn killer && killer != __instance)
+            // 触发殖民者死亡事件
+            Pawn killer = null;
+            if (dinfo.HasValue && dinfo.Value.Instigator is Pawn instigator)
             {
-                GameComponent_HediffExtension.NotifyKill(killer, __instance);
+                killer = instigator;
+            }
+            
+            if (Qing_EventManager.Instance != null)
+            {
+                Qing_EventManager.Instance.TriggerEvent(new PawnKilledEvent(__instance, dinfo, killer));
             }
         }
 
         /// <summary>
         /// 后置补丁：在小人死亡完成后进行处理
-        /// 处理被击杀者的死亡清理逻辑（死后消失效果）
         /// </summary>
         [HarmonyPostfix]
         public static void Kill_Post(Pawn __instance, DamageInfo? dinfo)
         {
-            if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
-
-            // 处理被击杀者的死亡清理逻辑（死后消失效果）
-            Qing_TraitManager.OnPawnDeath(__instance, dinfo);
+            // 事件已在前置补丁中触发
         }
     }
 
@@ -259,8 +257,11 @@ public static class Qing_PatchManager
             _ = __instance;
             if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
 
-            // 调用特性管理工具的处理逻辑
-            Qing_TraitManager.OnPawnResurrected(___pawn);
+            // 触发殖民者复活事件
+            if (Qing_EventManager.Instance != null)
+            {
+                Qing_EventManager.Instance.TriggerEvent(new PawnResurrectedEvent(___pawn));
+            }
         }
     }
 

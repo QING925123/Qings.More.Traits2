@@ -375,7 +375,7 @@ namespace QING_Traits
                     }
                 }
 
-                // 恢复强制热情
+                // 恢复强制热情 - 只提升一级热情，而不是直接设置为Major
                 if (comp.storedForcedPassions != null && comp.storedForcedPassions.Count > 0)
                 {
                     foreach (var skillDef in comp.storedForcedPassions)
@@ -383,13 +383,10 @@ namespace QING_Traits
                         if (targetPawn.skills != null)
                         {
                             SkillRecord skill = targetPawn.skills.GetSkill(skillDef);
-                            if (skill != null)
+                            if (skill != null && skill.passion < Passion.Major)
                             {
-                                // 原版的强制热情是添加一层热情，所以我们也添加一层
-                                if (skill.passion < Passion.Major)
-                                {
-                                    skill.passion = Passion.Major;
-                                }
+                                // 只提升一级热情，因为特性本身的forcedPassions已经自动应用了一级
+                                skill.passion++;
                             }
                         }
                     }

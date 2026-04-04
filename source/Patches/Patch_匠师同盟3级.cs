@@ -103,70 +103,95 @@ namespace QING_Traits
     }
 
     /// <summary>
-    /// 建筑品质提升补丁
+    /// 建筑品质提升补丁 - 静态标记
     /// </summary>
-    [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
     public static class CraftsmanAlliance_BuildingQualityPatch
     {
         /// <summary>
-        /// 后置补丁：在建筑生成后调整品质
+        /// 静态标记：当前是否应该提升建筑品质
         /// </summary>
-        [HarmonyPostfix]
-        private static void SpawnSetup_Postfix(Building __instance, Map map, bool respawningAfterLoad)
+        private static bool shouldBoostQuality = false;
+
+        /// <summary>
+        /// 静态标记：当前的建造者
+        /// </summary>
+        private static Pawn currentWorker = null;
+
+        /// <summary>
+        /// 补丁1：前置补丁 Frame.CompleteConstruction，检查匠师同盟等级
+        /// </summary>
+        [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+        private static class Frame_CompleteConstruction_Patch
         {
-            // 如果是从存档加载，则不处理
-            if (respawningAfterLoad)
+            [HarmonyPrefix]
+            private static void Prefix(Frame __instance, Pawn worker)
             {
-                return;
-            }
+                // 重置标记
+                shouldBoostQuality = false;
+                currentWorker = null;
 
-            // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
-            if (!CraftsmanAlliance_QualityPatch.HasCraftsmanAllianceMaxLevel())
-            {
-                return;
-            }
-
-            // 检查建筑是否有品质组件
-            CompQuality compQuality = __instance.TryGetComp<CompQuality>();
-            if (compQuality == null)
-            {
-                return;
-            }
-
-            // 检查建筑是否属于玩家阵营
-            if (__instance.Faction != Faction.OfPlayer)
-            {
-                return;
-            }
-
-            // 获取建筑周围的玩家角色
-            List<Pawn> nearbyPawns = [];
-            if (map?.mapPawns != null)
-            {
-                foreach (Pawn pawn in map.mapPawns.PawnsInFaction(Faction.OfPlayer))
+                // 检查建造者是否有效
+                if (worker == null)
                 {
-                    if (pawn != null && pawn.Spawned && !pawn.Dead)
-                    {
-                        // 检查角色是否在建筑附近（2格范围内）
-                        if (pawn.Position.InHorDistOf(__instance.Position, 2))
-                        {
-                            nearbyPawns.Add(pawn);
-                        }
-                    }
+                    return;
+                }
+
+                // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
+                if (!CraftsmanAlliance_QualityPatch.HasCraftsmanAllianceMaxLevel())
+                {
+                    return;
+                }
+
+                // 设置标记
+                shouldBoostQuality = true;
+                currentWorker = worker;
+
+                if (Prefs.DevMode)
+                {
+                    Log.Message($"[QING_CraftsmanAlliance] 检测到建造者 {worker.LabelShort}，准备尝试提升建筑品质");
                 }
             }
 
-            // 如果没有找到附近的玩家角色，则不处理
-            if (nearbyPawns.Count == 0)
+            [HarmonyPostfix]
+            private static void Postfix()
             {
-                return;
+                // 建造完成后重置标记，避免影响后续操作
+                shouldBoostQuality = false;
+                currentWorker = null;
             }
+        }
 
-            // 选择一个附近的玩家角色作为工人
-            Pawn worker = nearbyPawns.RandomElement();
+        /// <summary>
+        /// 补丁2：后置补丁 Building.SpawnSetup，在建筑生成后提升品质
+        /// </summary>
+        [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
+        private static class Building_SpawnSetup_Patch
+        {
+            [HarmonyPostfix]
+            private static void Postfix(Building __instance, Map map, bool respawningAfterLoad)
+            {
+                // 如果是从存档加载，或者标记未激活，则不处理
+                if (respawningAfterLoad || !shouldBoostQuality || currentWorker == null)
+                {
+                    return;
+                }
 
-            // 尝试提升品质
-            CraftsmanAlliance_QualityPatch.TryImproveQuality(compQuality, worker, __instance);
+                // 检查建筑是否有品质组件
+                CompQuality compQuality = __instance.TryGetComp<CompQuality>();
+                if (compQuality == null)
+                {
+                    return;
+                }
+
+                // 检查建筑是否属于玩家阵营
+                if (__instance.Faction != Faction.OfPlayer)
+                {
+                    return;
+                }
+
+                // 尝试提升品质
+                CraftsmanAlliance_QualityPatch.TryImproveQuality(compQuality, currentWorker, __instance);
+            }
         }
     }
 

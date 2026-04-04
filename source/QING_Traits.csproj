@@ -100,6 +100,7 @@
     <Compile Include="core\Qing_TraitManager_特性管理工具.cs" />
     <Compile Include="core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
     <Compile Include="core\RelationHelper_关系工具类.cs" />
+    <Compile Include="core\Qing_EventManager_事件管理中心.cs" />
     
     <!-- Settings 设置系统 -->
     <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
@@ -135,8 +136,6 @@
     <Compile Include="Utilities\StackLimitFixer_堆叠限制修复.cs" />
     <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
-    <Compile Include="Utilities\EnvironmentDetector_环境检测工具.cs" />
-    <Compile Include="Utilities\Frameworks_Usage_Example.cs" />
     <Compile Include="Utilities\BehaviorManager_行为管理工具.cs" />
     <Compile Include="Utilities\TraitBatchProcessor_特性批量处理器.cs" />
     <Compile Include="Utilities\EventManager_事件管理器.cs" />
@@ -266,7 +265,6 @@
     
     <!-- Traits 特性（保持中文命名） -->
     <Compile Include="Traits\特性 鸿图华构.cs" />
-    <Compile Include="Traits\特性 制造系统.cs" />
     <Compile Include="Traits\特性 化学极乐.cs" />
     <Compile Include="Traits\特性 老饕.cs" />
     <Compile Include="Traits\特性 贵族子弟.cs" />
@@ -308,6 +306,7 @@
     <Compile Include="Items\Item_特性提取剂.cs" />
     <Compile Include="Items\Item_特性移除剂.cs" />
     <Compile Include="Items\Item_超凡特性提取剂.cs" />
+    <Compile Include="Items\Item_特性突变剂.cs" />
 
     
     <!-- MentalStates精神状态类 -->
@@ -327,6 +326,28 @@
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNeedChecker_需求状态检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnThoughtChecker_思想状态检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnHediffChecker_健康状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnDraftChecker_征召状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnWeatherChecker_天气检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnLightChecker_明暗检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnGameConditionChecker_游戏事件检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonyWealthChecker_殖民地财富检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonyTraitChecker_殖民地特性检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSickChecker_生病状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMoodChecker_心情值检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnLocationChecker_位置检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTimeOfDayChecker_时段检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSeaChecker_海洋检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMountainChecker_山脉检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSeasonChecker_季节检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnFactionChecker_派系检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonistChecker_殖民者检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyPawnChecker_附近角色检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnCombatChecker_战斗状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\ColonyItemChecker_殖民地物品检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMechanitorChecker_机械师检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMetalhorrorChecker_金属怪形检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyAnimalChecker_附近动物检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyMechanoidChecker_附近机械体检测器.cs" />
     
     <!-- TraitRaritySystem 特性稀有度系统 -->
     <Compile Include="TraitRaritySystem\RarityType.cs" />

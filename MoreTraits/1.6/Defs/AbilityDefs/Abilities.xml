@@ -45,7 +45,7 @@
 	<AbilityDef>
 		<defName>QING_Ability_PainGraft</defName>
 		<label>痛楚嫁接</label>
-		<description>创造一个短暂而黑暗的生命连接。在10秒内，[PAWN_nameDef]身上所有的开放性创口、骨折与组织损伤，都会如同被无形的根须吸取一般，沿着这条痛苦的通道，完整地转移至指定的目标生物体内。（50%概率每次转移创造更大的伤口）连接结束时，施术者将获得暂时的洁净之躯，而承接者则将承受双倍的苦痛叠加。（释放技能必须至少有一个“伤口”）</description>
+		<description>创造一个短暂而黑暗的生命连接。在10秒内，将角色身上所有的开放性创口、骨折与组织损伤，都会如同被无形的根须吸取一般，沿着这条痛苦的通道，完整地转移至指定的目标生物体内。（50%概率每次转移创造更大的伤口）连接结束时，施术者将获得暂时的洁净之躯，而承接者则将承受双倍的苦痛叠加。（释放技能必须至少有一个“伤口”）</description>
 		<iconPath>UI/Abilities/PainGraft</iconPath>
 		<!-- 施法者是否需要能进行暴力行为 -->
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -690,12 +690,12 @@
 		</comps>
 	</AbilityDef>
 	<!-- 时空加速技能定义 -->
-	<AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
+	
+	<AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_Ability_TimeAcceleration</defName>
 		<label>时空加速</label>
 		<description>操控时间流，为指定的友方殖民者清除所有技能的冷却时间。让盟友能够立即再次使用他们的能力。</description>
 		<level>4</level>
-		<abilityCategory MayRequire="Ludeon.RimWorld.Royalty">Psychic</abilityCategory>
 		<iconPath>UI/Abilities/TimeAcceleration</iconPath>
 		<cooldownTicksRange>900000</cooldownTicksRange>
 		<!-- 施法者是否需要能进行暴力行为 -->

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -9,111 +8,102 @@ namespace QING_Traits
     /// <summary>
     /// Harmony补丁：为鸿图华构特性添加建筑品质+1效果
     /// </summary>
-    [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
     internal static class 鸿图华构效果
     {
         /// <summary>
-        /// 后置补丁：在建筑生成后调整品质
+        /// 静态标记：当前建造者是否有鸿图华构特性
         /// </summary>
-        [HarmonyPostfix]
-        private static void SpawnSetup_Postfix(Building __instance, Map map, bool respawningAfterLoad)
+        private static bool shouldBoostQuality = false;
+
+        /// <summary>
+        /// 静态标记：当前的建造者（用于记录日志）
+        /// </summary>
+        private static Pawn currentWorker = null;
+
+        /// <summary>
+        /// 补丁1：前置补丁 Frame.CompleteConstruction，检查建造者是否有特性
+        /// </summary>
+        [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+        private static class Frame_CompleteConstruction_Patch
         {
-            // 如果是从存档加载，则不处理
-            if (respawningAfterLoad)
+            [HarmonyPrefix]
+            private static void Prefix(Frame __instance, Pawn worker)
             {
-                return;
-            }
+                // 重置标记
+                shouldBoostQuality = false;
+                currentWorker = null;
 
-            // 检查建筑是否有品质组件
-            CompQuality compQuality = __instance.TryGetComp<CompQuality>();
-            if (compQuality == null)
-            {
-                return;
-            }
-
-            // 检查建筑是否属于玩家阵营
-            if (__instance.Faction != Faction.OfPlayer)
-            {
-                return;
-            }
-
-            // 获取建筑周围的玩家角色
-            List<Pawn> nearbyPawns = [];
-            if (map != null && map.mapPawns != null)
-            {
-                foreach (var pawn in map.mapPawns.PawnsInFaction(Faction.OfPlayer))
+                // 检查建造者是否有效
+                if (worker == null || worker.story == null || worker.story.traits == null)
                 {
-                    if (pawn != null && pawn.Spawned && !pawn.Dead)
+                    return;
+                }
+
+                // 检查建造者是否有鸿图华构特性
+                foreach (Trait trait in worker.story.traits.allTraits)
+                {
+                    if (trait.def == QING_TraitsDefOf.QING_HTHG)
                     {
-                        // 检查角色是否在建筑附近（3格范围内）
-                        if (pawn.Position.InHorDistOf(__instance.Position, 3))
-                        {
-                            nearbyPawns.Add(pawn);
-                        }
+                        shouldBoostQuality = true;
+                        currentWorker = worker;
+                        Log.Message($"[鸿图华构] 检测到建造者 {worker.LabelShort} 有特性，准备提升品质");
+                        break;
                     }
                 }
             }
 
-            // 如果没有找到附近的玩家角色，则不处理
-            if (nearbyPawns.Count == 0)
+            [HarmonyPostfix]
+            private static void Postfix()
             {
-                return;
+                // 建造完成后重置标记，避免影响后续操作
+                shouldBoostQuality = false;
+                currentWorker = null;
             }
+        }
 
-            // 检查这些角色中是否有鸿图华构特性
-            Pawn builderWithTrait = null;
-            foreach (var pawn in nearbyPawns)
+        /// <summary>
+        /// 补丁2：后置补丁 Building.SpawnSetup，在建筑生成后提升品质
+        /// </summary>
+        [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
+        private static class Building_SpawnSetup_Patch
+        {
+            [HarmonyPostfix]
+            private static void Postfix(Building __instance, Map map, bool respawningAfterLoad)
             {
-                if (pawn.story != null && pawn.story.traits != null)
+                // 如果是从存档加载，或者标记未激活，则不处理
+                if (respawningAfterLoad || !shouldBoostQuality || currentWorker == null)
                 {
-                    foreach (Trait trait in pawn.story.traits.allTraits)
+                    return;
+                }
+
+                // 检查建筑是否有品质组件
+                CompQuality compQuality = __instance.TryGetComp<CompQuality>();
+                if (compQuality == null)
+                {
+                    return;
+                }
+
+                // 获取当前品质
+                QualityCategory currentQuality = compQuality.Quality;
+
+                // 如果品质不是传奇（Legendary），则提升一级
+                if (currentQuality < QualityCategory.Legendary)
+                {
+                    QualityCategory newQuality = currentQuality + 1;
+                    compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
+
+                    // 记录日志用于调试
+                    Log.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
+
+                    // 如果制造出传奇品质，发送消息通知玩家
+                    if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled)
                     {
-                        if (trait.def == QING_TraitsDefOf.QING_HTHG)
-                        {
-                            builderWithTrait = pawn;
-                            break;
-                        }
+                        Messages.Message(
+                            "QING_HTHG_LegendaryConstructed".Translate(currentWorker.LabelShort, __instance.LabelCap),
+                            currentWorker,
+                            MessageTypeDefOf.PositiveEvent
+                        );
                     }
-                }
-
-                if (builderWithTrait != null)
-                {
-                    break;
-                }
-            }
-
-            // 如果没有找到拥有鸿图华构特性的角色，则不处理
-            if (builderWithTrait == null)
-            {
-                return;
-            }
-
-            // 获取当前品质
-            QualityCategory currentQuality = compQuality.Quality;
-
-            // 检查建筑的品质是否已经被设置过（如果不是默认值，则可能是被搬运的）
-            if (currentQuality != QualityCategory.Normal && currentQuality != QualityCategory.Good)
-            {
-                return;
-            }
-
-            // 如果品质不是传奇（Legendary），则提升一级
-            if (currentQuality < QualityCategory.Legendary)
-            {
-                QualityCategory newQuality = currentQuality + 1;
-                compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
-
-                // 记录日志用于调试
-                Log.Message($"[鸿图华构] {builderWithTrait.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
-
-                // 如果制造出传奇品质，发送消息通知玩家
-                if (newQuality == QualityCategory.Legendary && builderWithTrait.IsColonistPlayerControlled)
-                {
-                    Messages.Message(
-                        "QING_HTHG_LegendaryConstructed".Translate(builderWithTrait.LabelShort, __instance.LabelCap),
-                        builderWithTrait,
-                        MessageTypeDefOf.PositiveEvent
-                    );
                 }
             }
         }

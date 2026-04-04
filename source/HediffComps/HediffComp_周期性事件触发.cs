@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 using RimWorld;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -217,61 +218,119 @@ namespace QING_Traits
 
         /// <summary>
         /// 检查事件触发条件是否满足
+        /// 使用 ConditionCheckers 框架进行桥接
         /// </summary>
         private bool CheckEventConditions(PeriodicEventConfig config)
         {
-            // 检查天气条件
-            if (config.requiredWeather != null)
+            // ========== 桥接：天气条件检测 ==========
+            if (!CheckWeatherCondition(config)) return false;
+
+            // ========== 桥接：游戏事件检测 ==========
+            if (!CheckGameConditionCondition(config)) return false;
+
+            // ========== 桥接：室内/室外检测 ==========
+            if (!CheckLocationCondition(config)) return false;
+
+            // ========== 桥接：白天/夜晚检测 ==========
+            if (!CheckTimeOfDayCondition(config)) return false;
+
+            return true;
+        }
+
+        #region 桥接检测器方法
+
+        /// <summary>
+        /// 桥接：天气条件检测
+        /// 使用 ConditionCheckers 框架的 PawnWeatherChecker
+        /// </summary>
+        private bool CheckWeatherCondition(PeriodicEventConfig config)
+        {
+            if (config.requiredWeather == null) return true;
+            if (Pawn.Map == null) return false;
+
+            var checker = new PawnWeatherChecker
             {
-                if (Pawn.Map == null || Pawn.Map.weatherManager.curWeather != config.requiredWeather)
-                {
-                    return false;
-                }
+                Mode = PawnWeatherChecker.WeatherCheckMode.SpecificWeather,
+                RequiredWeatherDef = config.requiredWeather
+            };
+            var context = new ConditionCheckContext(Pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：游戏事件检测
+        /// 使用 ConditionCheckers 框架的 PawnGameConditionChecker
+        /// </summary>
+        private bool CheckGameConditionCondition(PeriodicEventConfig config)
+        {
+            if (config.requiredGameConditions == null || config.requiredGameConditions.Count == 0)
+                return true;
+            if (Pawn.Map == null) return false;
+
+            var checker = new PawnGameConditionChecker
+            {
+                RequiredGameConditionDefs = config.requiredGameConditions,
+                RequireAll = true
+            };
+            var context = new ConditionCheckContext(Pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：室内/室外检测
+        /// 使用 ConditionCheckers 框架的 PawnLocationChecker
+        /// </summary>
+        private bool CheckLocationCondition(PeriodicEventConfig config)
+        {
+            if (!config.requireOutdoor && !config.requireIndoor) return true;
+            if (Pawn.Map == null) return false;
+
+            var checker = new PawnLocationChecker();
+            var context = new ConditionCheckContext(Pawn);
+
+            if (config.requireOutdoor)
+            {
+                checker.Mode = PawnLocationChecker.LocationCheckMode.Outdoor;
+                return checker.Check(context);
             }
 
-            // 检查游戏条件
-            if (config.requiredGameConditions != null && config.requiredGameConditions.Count > 0)
+            if (config.requireIndoor)
             {
-                if (Pawn.Map == null)
-                    return false;
-                
-                foreach (var gameConditionDef in config.requiredGameConditions)
-                {
-                    if (!Pawn.Map.gameConditionManager.ConditionIsActive(gameConditionDef))
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            // 检查室内/室外条件
-            if (config.requireOutdoor || config.requireIndoor)
-            {
-                if (Pawn.Map == null)
-                    return false;
-                
-                bool isOutdoor = !Pawn.Position.Roofed(Pawn.Map);
-                if (config.requireOutdoor && !isOutdoor)
-                    return false;
-                if (config.requireIndoor && isOutdoor)
-                    return false;
-            }
-
-            // 检查白天/夜晚条件
-            if (config.requireDaytime || config.requireNighttime)
-            {
-                if (Pawn.Map == null)
-                    return false;
-                
-                bool isDaytime = GenLocalDate.DayPercent(Pawn.Map) >= 0.25f && GenLocalDate.DayPercent(Pawn.Map) <= 0.75f;
-                if (config.requireDaytime && !isDaytime)
-                    return false;
-                if (config.requireNighttime && isDaytime)
-                    return false;
+                checker.Mode = PawnLocationChecker.LocationCheckMode.Indoor;
+                return checker.Check(context);
             }
 
             return true;
         }
+
+        /// <summary>
+        /// 桥接：白天/夜晚检测
+        /// 使用 ConditionCheckers 框架的 PawnTimeOfDayChecker
+        /// </summary>
+        private bool CheckTimeOfDayCondition(PeriodicEventConfig config)
+        {
+            if (!config.requireDaytime && !config.requireNighttime) return true;
+            if (Pawn.Map == null) return false;
+
+            var checker = new PawnTimeOfDayChecker();
+            var context = new ConditionCheckContext(Pawn);
+
+            if (config.requireDaytime)
+            {
+                checker.Mode = PawnTimeOfDayChecker.TimeOfDayMode.Daytime;
+                return checker.Check(context);
+            }
+
+            if (config.requireNighttime)
+            {
+                checker.Mode = PawnTimeOfDayChecker.TimeOfDayMode.Nighttime;
+                return checker.Check(context);
+            }
+
+            return true;
+        }
+
+        #endregion
 
         /// <summary>
         /// 尝试触发事件

@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using System.Linq;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -8,6 +9,15 @@ namespace QING_Traits
     {
         // 缓存弥达斯之心特性定义
         private static readonly TraitDef midasTraitDef;
+
+        // 缓存物品检测器实例
+        private static readonly ColonyItemChecker goldChecker = new()
+        {
+            Mode = ColonyItemCheckMode.HasItem,
+            ItemDefName = "Gold",
+            CheckPlayerHomeOnly = true,
+            CheckSpawnedOnly = false
+        };
 
         // 静态构造函数初始化缓存
         static ThoughtWorker_MidasDesire()
@@ -33,8 +43,12 @@ namespace QING_Traits
             if (!hasMidasColonist)
                 return ThoughtState.Inactive;
 
-            // 计算黄金数量
-            int goldCount = CalculatePureItemGold();
+            // 使用条件检测器框架获取黄金数量
+            var context = new ConditionCheckContext(p);
+            goldChecker.Check(context);
+
+            // 从上下文获取黄金数量
+            int goldCount = context.GetExtraData<int>("itemCount", 0);
 
             // 返回带有当前黄金数量的思绪状态
             return ThoughtState.ActiveAtStage(GetStageIndex(goldCount), goldCount.ToString());
@@ -47,22 +61,6 @@ namespace QING_Traits
             if (goldCount < 1000) return 2;
             if (goldCount < 3000) return 3;
             return 4;
-        }
-
-        private int CalculatePureItemGold()
-        {
-            ThingDef goldDef = ThingDefOf.Gold;
-            int total = 0;
-
-            foreach (Map map in Find.Maps.Where(m => m.IsPlayerHome))
-            {
-                if (map?.listerThings == null) continue;
-
-                total += map.listerThings.ThingsOfDef(goldDef)?
-                    .Where(t => t?.Spawned == true || t?.IsInAnyStorage() == true)
-                    .Sum(t => t.stackCount) ?? 0;
-            }
-            return total;
         }
     }
 }

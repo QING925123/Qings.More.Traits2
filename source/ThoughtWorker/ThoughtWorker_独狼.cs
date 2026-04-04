@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace QING_Traits
 {
@@ -15,8 +16,15 @@ namespace QING_Traits
             if (!p.story.traits.HasTrait(TraitDef.Named("QING_DL")))
                 return ThoughtState.Inactive;
 
-            // 2. 从缓存获取状态
-            bool isAlone = Qing_TraitManager.IsPawnAlone(p);
+            // 2. 检查是否独处
+            if (p.Map == null) return ThoughtState.Inactive;
+
+            var otherColonists = p.Map.mapPawns.FreeColonistsSpawned
+                .Where(col => col != p && col.Position.DistanceTo(p.Position) <= IsolationRadius)
+                .ToList();
+
+            bool isAlone = otherColonists.Count == 0;
+
             return ThoughtState.ActiveAtStage(isAlone ? 0 : 1);
         }
     }

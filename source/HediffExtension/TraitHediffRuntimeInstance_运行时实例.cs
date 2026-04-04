@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using RimWorld;
 using Verse;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -432,122 +433,233 @@ namespace QING_Traits
         /// </summary>
         private bool CheckConditions(HediffApplicationConfig config)
         {
-            // 1. 征召检查
-            if (config.onlyWhenDrafted && !pawn.Drafted) return false;
+            // ========== 桥接：征召状态检测 ==========
+            if (!CheckDraftCondition(config)) return false;
 
             // 2. 地图相关检查
             if (pawn.Map != null)
             {
-                // 天气检查
-                WeatherDef curWeather = pawn.Map.weatherManager.curWeather;
-                if (config.onlyDuringRain && curWeather.rainRate < 0.01f) return false;
-                if (config.onlyDuringClearWeather && (curWeather.rainRate > 0.01f || curWeather.snowRate > 0.01f)) return false;
-                if (config.requiredWeathers != null && !config.requiredWeathers.Contains(curWeather.defName)) return false;
+                // ========== 桥接：天气检测 ==========
+                if (!CheckWeatherCondition(config)) return false;
 
-                // 明暗检查
-                if (config.requireDarkness.HasValue)
-                {
-                    float glow = pawn.Map.glowGrid.GroundGlowAt(pawn.Position);
-                    bool isDark = glow < 0.3f;
-                    if (config.requireDarkness.Value != isDark) return false;
-                }
+                // ========== 桥接：明暗检测 ==========
+                if (!CheckLightCondition(config)) return false;
 
+                // ========== 桥接：游戏事件检测 ==========
+                if (!CheckGameConditionCondition(config)) return false;
 
+                // ========== 桥接：殖民地财富检测 ==========
+                if (!CheckColonyWealthCondition(config)) return false;
 
-                // 4. 游戏事件检查
-                if (config.requiredGameConditions != null && config.requiredGameConditions.Count > 0)
-                {
-                    bool hasAnyCondition = false;
-                    foreach (var conditionDefName in config.requiredGameConditions)
-                    {
-                        GameConditionDef conditionDef = DefDatabase<GameConditionDef>.GetNamed(conditionDefName, false);
-                        if (conditionDef != null && pawn.Map.gameConditionManager.ConditionIsActive(conditionDef))
-                        {
-                            hasAnyCondition = true;
-                            break;
-                        }
-                    }
-                    if (!hasAnyCondition) return false;
-                }
-
-                // 5. 殖民地财富值检查
-                if (config.minColonyWealth >= 0)
-                {
-                    int colonyWealth = (int)pawn.Map.wealthWatcher.WealthTotal;
-                    if (colonyWealth < config.minColonyWealth) return false;
-                }
-
-                // 6. 殖民地特性检查
-                if (config.requiredColonyTraits != null && config.requiredColonyTraits.Count > 0)
-                {
-                    bool hasAnyTrait = false;
-                    foreach (var pawnInColony in pawn.Map.mapPawns.FreeColonists)
-                    {
-                        if (pawnInColony?.story?.traits?.allTraits == null) continue;
-                        foreach (var trait in pawnInColony.story.traits.allTraits)
-                        {
-                            if (config.requiredColonyTraits.Contains(trait.def.defName))
-                            {
-                                hasAnyTrait = true;
-                                break;
-                            }
-                        }
-                        if (hasAnyTrait) break;
-                    }
-                    if (!hasAnyTrait) return false;
-                }
+                // ========== 桥接：殖民地特性检测 ==========
+                if (!CheckColonyTraitCondition(config)) return false;
             }
 
+            // ========== 桥接：生病状态检测 ==========
+            if (!CheckSickCondition(config)) return false;
 
+            // ========== 桥接：健康状态检测 ==========
+            if (!CheckHediffCondition(config)) return false;
 
-            // 8. 生病状态检查
-            if (config.onlyWhenSick)
+            // ========== 桥接：心情值检测 ==========
+            if (!CheckMoodCondition(config)) return false;
+
+            return true;
+        }
+
+        #region 桥接检测器方法
+
+        /// <summary>
+        /// 桥接：征召状态检测
+        /// 使用 ConditionCheckers 框架的 PawnDraftChecker
+        /// </summary>
+        private bool CheckDraftCondition(HediffApplicationConfig config)
+        {
+            if (!config.onlyWhenDrafted) return true;
+
+            var checker = new PawnDraftChecker
             {
-                bool isSick = false;
-                foreach (var hediff in pawn.health.hediffSet.hediffs)
-                {
-                    if (hediff.def.isBad && hediff.Severity > 0)
-                    {
-                        isSick = true;
-                        break;
-                    }
-                }
-                if (!isSick) return false;
+                RequireDrafted = true
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：天气条件检测
+        /// 使用 ConditionCheckers 框架的 PawnWeatherChecker
+        /// </summary>
+        private bool CheckWeatherCondition(HediffApplicationConfig config)
+        {
+            if (pawn.Map == null) return true;
+            if (!config.onlyDuringRain && !config.onlyDuringClearWeather && 
+                (config.requiredWeathers == null || config.requiredWeathers.Count == 0))
+                return true;
+
+            var checker = new PawnWeatherChecker();
+            var context = new ConditionCheckContext(pawn);
+
+            if (config.onlyDuringRain)
+            {
+                checker.Mode = PawnWeatherChecker.WeatherCheckMode.Raining;
+                return checker.Check(context);
             }
 
-            // 9. 健康状态检查
-            if (config.requiredHediffs != null && config.requiredHediffs.Count > 0)
+            if (config.onlyDuringClearWeather)
             {
-                bool hasAllHediffs = true;
-                foreach (var hediffDefName in config.requiredHediffs)
-                {
-                    HediffDef hediffDef = DefDatabase<HediffDef>.GetNamed(hediffDefName, false);
-                    if (hediffDef == null || !pawn.health.hediffSet.HasHediff(hediffDef))
-                    {
-                        hasAllHediffs = false;
-                        break;
-                    }
-                }
-                if (!hasAllHediffs) return false;
+                checker.Mode = PawnWeatherChecker.WeatherCheckMode.Clear;
+                return checker.Check(context);
             }
 
-
-
-            // 11. 心情值范围检查
-            if (config.minMood > -101f || config.maxMood < 101f)
+            if (config.requiredWeathers != null && config.requiredWeathers.Count > 0)
             {
-                if (pawn.needs?.mood != null)
-                {
-                    float moodLevel = pawn.needs.mood.CurLevelPercentage * 100f; // 转换为0到100的范围
-                    if (moodLevel < config.minMood || moodLevel > config.maxMood)
-                    {
-                        return false;
-                    }
-                }
+                checker.Mode = PawnWeatherChecker.WeatherCheckMode.SpecificWeather;
+                checker.RequiredWeathers = config.requiredWeathers;
+                return checker.Check(context);
             }
 
             return true;
         }
+
+        /// <summary>
+        /// 桥接：明暗条件检测
+        /// 使用 ConditionCheckers 框架的 PawnLightChecker
+        /// </summary>
+        private bool CheckLightCondition(HediffApplicationConfig config)
+        {
+            if (pawn.Map == null) return true;
+            if (!config.requireDarkness.HasValue) return true;
+
+            var checker = new PawnLightChecker
+            {
+                RequireDarkness = config.requireDarkness.Value,
+                DarknessThreshold = 0.3f
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：游戏事件检测
+        /// 使用 ConditionCheckers 框架的 PawnGameConditionChecker
+        /// </summary>
+        private bool CheckGameConditionCondition(HediffApplicationConfig config)
+        {
+            if (pawn.Map == null) return true;
+            if (config.requiredGameConditions == null || config.requiredGameConditions.Count == 0)
+                return true;
+
+            var checker = new PawnGameConditionChecker
+            {
+                RequiredGameConditions = config.requiredGameConditions,
+                RequireAll = false
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：殖民地财富检测
+        /// 使用 ConditionCheckers 框架的 PawnColonyWealthChecker
+        /// </summary>
+        private bool CheckColonyWealthCondition(HediffApplicationConfig config)
+        {
+            if (pawn.Map == null) return true;
+            if (config.minColonyWealth < 0) return true;
+
+            var checker = new PawnColonyWealthChecker
+            {
+                MinWealth = config.minColonyWealth,
+                MaxWealth = -1
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：殖民地特性检测
+        /// 使用 ConditionCheckers 框架的 PawnColonyTraitChecker
+        /// </summary>
+        private bool CheckColonyTraitCondition(HediffApplicationConfig config)
+        {
+            if (pawn.Map == null) return true;
+            if (config.requiredColonyTraits == null || config.requiredColonyTraits.Count == 0)
+                return true;
+
+            var checker = new PawnColonyTraitChecker
+            {
+                RequiredTraitDefNames = config.requiredColonyTraits,
+                RequireAll = false
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：生病状态检测
+        /// 使用 ConditionCheckers 框架的 PawnSickChecker
+        /// </summary>
+        private bool CheckSickCondition(HediffApplicationConfig config)
+        {
+            if (!config.onlyWhenSick) return true;
+
+            var checker = new PawnSickChecker
+            {
+                RequireSick = true,
+                MinSeverity = 0f
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：健康状态检测
+        /// 使用 ConditionCheckers 框架的 PawnHediffChecker
+        /// </summary>
+        private bool CheckHediffCondition(HediffApplicationConfig config)
+        {
+            if (config.requiredHediffs == null || config.requiredHediffs.Count == 0)
+                return true;
+
+            var context = new ConditionCheckContext(pawn);
+
+            foreach (var hediffDefName in config.requiredHediffs)
+            {
+                HediffDef hediffDef = DefDatabase<HediffDef>.GetNamed(hediffDefName, false);
+                if (hediffDef == null) continue;
+
+                var checker = new PawnHediffChecker
+                {
+                    TargetHediffDef = hediffDef,
+                    CheckNotExists = false
+                };
+
+                if (!checker.Check(context))
+                    return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 桥接：心情值检测
+        /// 使用 ConditionCheckers 框架的 PawnMoodChecker
+        /// </summary>
+        private bool CheckMoodCondition(HediffApplicationConfig config)
+        {
+            if (config.minMood <= -101f && config.maxMood >= 101f)
+                return true;
+
+            var checker = new PawnMoodChecker
+            {
+                MinMood = config.minMood,
+                MaxMood = config.maxMood
+            };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        #endregion
 
         /// <summary>
         /// 检查击杀效果是否处于活跃期

@@ -3,11 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
     public class ThoughtWorker_AnimalFear : ThoughtWorker
     {
+        // 缓存检测器实例
+        private static readonly PawnNearbyAnimalChecker animalChecker = new()
+        {
+            Mode = NearbyAnimalCheckMode.HasNearbyWildAnimal,
+            DetectionRadius = 10f
+        };
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 检查是否拥有动物恐惧特性
@@ -27,33 +35,14 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 检查附近是否有野生动物
-            if (!NearWildAnimal(p))
+            // 使用条件检测器框架检测附近是否有野生动物
+            var context = new ConditionCheckContext(p);
+            if (animalChecker.Check(context))
             {
-                return ThoughtState.Inactive;
+                return ThoughtState.ActiveAtStage(0);
             }
 
-            return ThoughtState.ActiveAtStage(0);
-        }
-
-        private bool NearWildAnimal(Pawn pawn)
-        {
-            if (!pawn.SpawnedOrAnyParentSpawned)
-            {
-                return false;
-            }
-
-            // 检查10格范围内的所有生物
-            foreach (Pawn otherPawn in GenRadial.RadialDistinctThingsAround(pawn.PositionHeld, pawn.MapHeld, 10f, true).OfType<Pawn>().Distinct<Pawn>())
-            {
-                // 检查是否是野生动物
-                if (otherPawn.RaceProps.Animal && (otherPawn.Faction == null || otherPawn.InAggroMentalState))
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return ThoughtState.Inactive;
         }
     }
 }

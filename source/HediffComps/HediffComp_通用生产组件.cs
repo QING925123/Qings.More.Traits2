@@ -4,6 +4,7 @@ using RimWorld.Planet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -207,18 +208,41 @@ namespace QING_Traits
 
         /// <summary>
         /// 检查生产条件
+        /// 使用 ConditionCheckers 框架进行桥接
         /// </summary>
         private bool CheckProductionCondition(ProductionConfig config)
         {
-            // 根据配置的条件检查
-            return config.productionCondition switch
+            var context = new ConditionCheckContext(parent.pawn);
+
+            switch (config.productionCondition)
             {
-                ProductionCondition.Always => true,
-                ProductionCondition.ColonistOnly => parent.pawn.IsColonist,
-                ProductionCondition.PlayerFactionOnly => parent.pawn.Faction == Faction.OfPlayer,
-                ProductionCondition.NotPrisoner => !parent.pawn.IsPrisoner,
-                _ => true,
-            };
+                case ProductionCondition.Always:
+                    return true;
+
+                case ProductionCondition.ColonistOnly:
+                    var colonistChecker = new PawnColonistChecker
+                    {
+                        Mode = PawnColonistChecker.ColonistCheckMode.IsColonist
+                    };
+                    return colonistChecker.Check(context);
+
+                case ProductionCondition.PlayerFactionOnly:
+                    var factionChecker = new PawnFactionChecker
+                    {
+                        Mode = PawnFactionChecker.FactionCheckMode.PlayerFaction
+                    };
+                    return factionChecker.Check(context);
+
+                case ProductionCondition.NotPrisoner:
+                    var prisonerChecker = new PawnColonistChecker
+                    {
+                        Mode = PawnColonistChecker.ColonistCheckMode.IsNotPrisoner
+                    };
+                    return prisonerChecker.Check(context);
+
+                default:
+                    return true;
+            }
         }
 
         /// <summary>

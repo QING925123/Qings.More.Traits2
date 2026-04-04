@@ -182,7 +182,7 @@
 	<ThingDef ParentName="MechSerumBase">
 		<defName>QING_TraitCopier</defName>
 		<label>特性复制剂</label>
-		<description>一种先进的生物制剂，能够复制目标的特性而不移除原特性。第一次使用会复制目标的一个特性并存储，第二次使用会将复制的特性注入目标角色。对盟友使用会激怒他们。\n\n&lt;color=#00FF00&gt;在复制对象特性时同时复制其特性提供的“强制热情”领域的最大热情，并在注入时获取（如复制特性“A”提供一层射击热情，复制对象如果射击热情为2，那么注入时同样获得2热情）&lt;/color&gt;</description>
+		<description>一种先进的生物制剂，能够复制目标的特性而不移除原特性。第一次使用会复制目标的一个特性并存储，第二次使用会将复制的特性注入目标角色。对盟友使用会激怒他们。</description>
 		<graphicData>
 			<texPath>Things/TraitCopier</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

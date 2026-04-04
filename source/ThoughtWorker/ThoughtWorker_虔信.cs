@@ -2,6 +2,7 @@ using RimWorld;
 using Verse;
 using System.Linq;
 using System.Collections.Generic;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -9,19 +10,34 @@ namespace QING_Traits
     // 参考HVT_Mechaphobe的实现方式，使用CurrentSocialStateInternal检测对方是否是机械师
     public class ThoughtWorker_QING_QX_VsMechanitor : ThoughtWorker
     {
+        // 缓存检测器实例
+        private static readonly PawnMechanitorChecker mechanitorChecker = new()
+        {
+            Mode = MechanitorCheckMode.IsMechanitor
+        };
+
         protected override ThoughtState CurrentSocialStateInternal(Pawn pawn, Pawn other)
         {
-            // 需要Biotech激活，且对方必须是机械师
-            if (!ModsConfig.BiotechActive || other.mechanitor == null)
+            // 需要Biotech激活
+            if (!ModsConfig.BiotechActive)
             {
                 return false;
             }
+
             // 检查双方是否互相认识
             if (!RelationsUtility.PawnsKnowEachOther(pawn, other))
             {
                 return false;
             }
-            return ThoughtState.ActiveDefault;
+
+            // 使用条件检测器框架检测对方是否是机械师
+            var context = new ConditionCheckContext(other);
+            if (mechanitorChecker.Check(context))
+            {
+                return ThoughtState.ActiveDefault;
+            }
+
+            return false;
         }
     }
 
@@ -29,6 +45,12 @@ namespace QING_Traits
     // 参考HVT_Mechaphobe的实现，检测p.mechanitor != null
     public class ThoughtWorker_QING_QX_IsMechanitor : ThoughtWorker
     {
+        // 缓存检测器实例
+        private static readonly PawnMechanitorChecker mechanitorChecker = new()
+        {
+            Mode = MechanitorCheckMode.IsMechanitor
+        };
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 需要Biotech激活
@@ -36,11 +58,14 @@ namespace QING_Traits
             {
                 return ThoughtState.Inactive;
             }
-            // 检测是否拥有机械师能力（植入了机控中枢）
-            if (p.mechanitor != null)
+
+            // 使用条件检测器框架检测是否是机械师
+            var context = new ConditionCheckContext(p);
+            if (mechanitorChecker.Check(context))
             {
                 return ThoughtState.ActiveDefault;
             }
+
             return ThoughtState.Inactive;
         }
     }
@@ -50,6 +75,13 @@ namespace QING_Traits
     // 小于5个：-5心情，小于10个：-10心情，否则：-15心情
     public class ThoughtWorker_QING_QX_NearMechanoids : ThoughtWorker
     {
+        // 缓存检测器实例
+        private static readonly PawnNearbyMechanoidChecker mechanoidChecker = new()
+        {
+            Mode = NearbyMechanoidCheckMode.CountNearbyMechanoids,
+            DetectionRadius = 999f // 检测整个地图
+        };
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 基础检查：Biotech激活、拥有特性、是殖民者、在地图上
@@ -60,36 +92,30 @@ namespace QING_Traits
             {
                 return false;
             }
-            
-            // 计算整个殖民地的机械体数量
-            int mechanoidCount = 0;
-            foreach (Pawn pawn in p.Map.mapPawns.AllPawnsSpawned)
+
+            // 使用条件检测器框架检测机械体数量
+            var context = new ConditionCheckContext(p);
+            if (mechanoidChecker.Check(context))
             {
-                if (pawn.RaceProps.IsMechanoid)
+                // 从上下文获取机械体数量
+                int mechanoidCount = context.GetExtraData<int>("mechanoidCount", 0);
+
+                // 根据机械体数量返回不同阶段
+                if (mechanoidCount < 5)
                 {
-                    mechanoidCount++;
+                    return ThoughtState.ActiveAtStage(0);
+                }
+                else if (mechanoidCount < 10)
+                {
+                    return ThoughtState.ActiveAtStage(1);
+                }
+                else
+                {
+                    return ThoughtState.ActiveAtStage(2);
                 }
             }
-            
-            // 如果没有机械体，不触发
-            if (mechanoidCount == 0)
-            {
-                return false;
-            }
-            
-            // 根据机械体数量返回不同阶段
-            if (mechanoidCount < 5)
-            {
-                return ThoughtState.ActiveAtStage(0);
-            }
-            else if (mechanoidCount < 10)
-            {
-                return ThoughtState.ActiveAtStage(1);
-            }
-            else
-            {
-                return ThoughtState.ActiveAtStage(2);
-            }
+
+            return false;
         }
     }
 }
