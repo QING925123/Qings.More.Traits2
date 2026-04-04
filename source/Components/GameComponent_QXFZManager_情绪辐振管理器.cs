@@ -121,8 +121,11 @@ namespace QING_Traits
 		{
 			if (map == null) return;
 
+			// 安全检查：确保游戏已经完全初始化
+			if (Current.ProgramState != ProgramState.Playing) return;
+
 			var (stage, pawnName) = CalculateQXFZStage(map);
-			int currentTick = Find.TickManager.TicksAbs;
+			int currentTick = GenTicks.TicksAbs;
 
 			// 更新缓存
 			qxfzStates[map] = new QXFZState(stage, pawnName, currentTick);

@@ -1271,22 +1271,22 @@
         <match Class="PatchOperationAdd">
           <xpath>/Defs/ThoughtDef[@ParentName="CharityBase"]/nullifyingTraits</xpath>
           <value>		 
-		    <li>QING_DGTJF_NM</li><!--帝国通缉犯系列-->
-			<li>QING_DGTJF_JS</li>
-			<li>QING_DGTJF_QS</li>
-			<li>QING_DGTJF_JY</li>
-			<li>QING_DGTJF_NC</li>
+		    <li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NM</li><!--帝国通缉犯系列-->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NC</li>
           </value>
         </match>
         <nomatch Class="PatchOperationAdd">
           <xpath>/Defs/ThoughtDef[@ParentName="CharityBase"]</xpath>
           <value>
             <nullifyingTraits>	
-			<li>QING_DGTJF_NM</li><!--帝国通缉犯系列-->
-			<li>QING_DGTJF_JS</li>
-			<li>QING_DGTJF_QS</li>
-			<li>QING_DGTJF_JY</li>
-			<li>QING_DGTJF_NC</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NM</li><!--帝国通缉犯系列-->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NC</li>
             </nullifyingTraits>
           </value>
         </nomatch>
@@ -4439,7 +4439,7 @@
           <xpath>/Defs/ThoughtDef[defName = "KillWithNobleWeapon"]/nullifyingTraits</xpath>
           <value>
 			<li>QING_WSL</li>
-			<li>QING_DGTJF_QS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
           </value>
         </match>
         <nomatch Class="PatchOperationAdd">
@@ -4447,7 +4447,7 @@
           <value>
             <nullifyingTraits>	
 				<li>QING_WSL</li>
-				<li>QING_DGTJF_QS</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
             </nullifyingTraits>
           </value>
         </nomatch>

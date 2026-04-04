@@ -1135,42 +1135,7 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_XYQY</defName>
-		<degreeDatas>
-			<li>
-				<label>星宇契约</label>
-				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n&lt;color=#00FF00&gt;【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）&lt;/color&gt;
-				</description>
-				<statOffsets>
-					<PsychicSensitivity>0.15</PsychicSensitivity>
-					<MeditationFocusGain>0.15</MeditationFocusGain>
-				</statOffsets>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_DGTJF_JS</li>
-			<li>QING_DGTJF_QS</li>
-			<li>QING_DGTJF_JY</li>
-			<li>QING_DGTJF_NM</li>
-			<li>QING_DGTJF_NC</li>
-		</conflictingTraits>
-		<modExtensions>
-			<li Class="QING_Traits.TraitMessageExtension">
-				<messageText>一名帝国的忠诚卫士——"{PAWN}"现身于你卑微的哨站</messageText>
-				<messageKey>QING_XYQY_Message</messageKey>
-				<showOnce>true</showOnce>
-			</li>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>StellarContract</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-	</TraitDef>
+
 	<TraitDef>
 		<defName>QING_XCLS</defName>
 		<degreeDatas>
@@ -1380,15 +1345,7 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_GZZD</defName>
-		<degreeDatas>
-			<li>
-				<label>贵族子弟</label>
-				<description>[PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 获得帝国荣誉+2&lt;/color&gt;</description>
-			</li>
-		</degreeDatas>
-	</TraitDef>
+
 	<TraitDef>
 		<defName>QING_RW</defName>
 		<degreeDatas>

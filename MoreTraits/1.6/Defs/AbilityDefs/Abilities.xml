@@ -51,10 +51,7 @@
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<cooldownTicksRange>600000</cooldownTicksRange>
 		<!-- 10天冷却 = 600,000 ticks -->
-		<statBases>
-			<Ability_EntropyGain>0</Ability_EntropyGain>
-			<Ability_PsyfocusCost>0</Ability_PsyfocusCost>
-		</statBases>
+
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
@@ -290,11 +287,11 @@
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<cooldownTicksRange>180000</cooldownTicksRange>
-		<warmupMote>Mote_WarmupNeuroquake</warmupMote>
+		<warmupMote MayRequire="Ludeon.RimWorld.Royalty">Mote_WarmupNeuroquake</warmupMote>
 		<!-- 神经震荡预热粒子 -->
 		<warmupEffecter>JumpMechWarmupEffect</warmupEffecter>
 		<!-- 机械体跳跃预热效果器 -->
-		<warmupStartSound>Psycast_Neuroquake_CastStart</warmupStartSound>
+		<warmupStartSound MayRequire="Ludeon.RimWorld.Royalty">Psycast_Neuroquake_CastStart</warmupStartSound>
 		<!-- 神经震荡施放开始音效 -->
 		<statBases>
 			<Ability_Duration>300</Ability_Duration>
@@ -693,11 +690,12 @@
 		</comps>
 	</AbilityDef>
 	<!-- 时空加速技能定义 -->
-	<AbilityDef ParentName="PsycastBase">
+	<AbilityDef MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_Ability_TimeAcceleration</defName>
 		<label>时空加速</label>
 		<description>操控时间流，为指定的友方殖民者清除所有技能的冷却时间。让盟友能够立即再次使用他们的能力。</description>
 		<level>4</level>
+		<abilityCategory MayRequire="Ludeon.RimWorld.Royalty">Psychic</abilityCategory>
 		<iconPath>UI/Abilities/TimeAcceleration</iconPath>
 		<cooldownTicksRange>900000</cooldownTicksRange>
 		<!-- 施法者是否需要能进行暴力行为 -->

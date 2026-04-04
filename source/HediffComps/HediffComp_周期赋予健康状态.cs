@@ -239,10 +239,18 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 赋予健康状态
+        /// 赋予健康状态或触发灵感
         /// </summary>
         private void GiveHediff(HediffGiveConfig config)
         {
+            // 优先处理灵感触发
+            if (config.inspirationDef != null)
+            {
+                TriggerInspiration(config);
+                return;
+            }
+
+            // 处理健康状态赋予
             if (config.hediffDef == null)
                 return;
 
@@ -277,9 +285,62 @@ namespace QING_Traits
 
             base.Pawn.health.AddHediff(hediff);
 
-            if (config.showMessage && !config.messageKey.NullOrEmpty())
+            if (config.showMessage)
             {
-                Messages.Message(config.messageKey.Translate(base.Pawn.Named("PAWN")), base.Pawn, MessageTypeDefOf.NeutralEvent);
+                string message;
+                if (!config.messageText.NullOrEmpty())
+                {
+                    // 直接使用自然语言消息
+                    message = config.messageText;
+                }
+                else if (!config.messageKey.NullOrEmpty())
+                {
+                    // 使用翻译key
+                    message = config.messageKey.Translate(base.Pawn.Named("PAWN"));
+                }
+                else
+                {
+                    return;
+                }
+                
+                Messages.Message(message, base.Pawn, MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
+        /// <summary>
+        /// 触发灵感
+        /// </summary>
+        private void TriggerInspiration(HediffGiveConfig config)
+        {
+            if (config.inspirationDef == null)
+                return;
+
+            // 检查概率
+            if (Rand.Value > config.inspirationChance)
+                return;
+
+            // 尝试触发灵感
+            bool success = base.Pawn.mindState.inspirationHandler.TryStartInspiration(config.inspirationDef, null, true);
+
+            if (success && config.showMessage)
+            {
+                string message;
+                if (!config.messageText.NullOrEmpty())
+                {
+                    // 直接使用自然语言消息
+                    message = config.messageText;
+                }
+                else if (!config.messageKey.NullOrEmpty())
+                {
+                    // 使用翻译key
+                    message = config.messageKey.Translate(base.Pawn.Named("PAWN"));
+                }
+                else
+                {
+                    return;
+                }
+                
+                Messages.Message(message, base.Pawn, MessageTypeDefOf.NeutralEvent);
             }
         }
 
@@ -314,7 +375,7 @@ namespace QING_Traits
                 for (int i = 0; i < Props.hediffGiveConfigs.Count; i++)
                 {
                     var config = Props.hediffGiveConfigs[i];
-                    if (config.hediffDef == null || config.useRandomSelection)
+                    if ((config.hediffDef == null && config.inspirationDef == null) || config.useRandomSelection)
                         continue;
 
                     if (!remainingTicksDict.ContainsKey(i))
@@ -324,19 +385,32 @@ namespace QING_Traits
                     float intervalTicks = config.intervalTicks;
 
                     extraInfo += "\n";
-                    extraInfo += "QING_GiveHediff_Config".Translate(
-                        config.hediffDef.LabelCap,
-                        FormatTime(intervalTicks),
-                        FormatTime(remainingTicks)
-                    );
-
-                    if (config.durationTicks > 0)
+                    
+                    if (config.inspirationDef != null)
                     {
-                        extraInfo += "\n  " + "QING_GiveHediff_Duration".Translate(FormatTime(config.durationTicks));
+                        extraInfo += "QING_GiveHediff_InspirationConfig".Translate(
+                            config.inspirationDef.LabelCap,
+                            FormatTime(intervalTicks),
+                            FormatTime(remainingTicks),
+                            (config.inspirationChance * 100f).ToString("F1")
+                        );
                     }
-                    else if (config.durationTicks == -1)
+                    else if (config.hediffDef != null)
                     {
-                        extraInfo += "\n  " + "QING_GiveHediff_Duration_Permanent".Translate();
+                        extraInfo += "QING_GiveHediff_Config".Translate(
+                            config.hediffDef.LabelCap,
+                            FormatTime(intervalTicks),
+                            FormatTime(remainingTicks)
+                        );
+
+                        if (config.durationTicks > 0)
+                        {
+                            extraInfo += "\n  " + "QING_GiveHediff_Duration".Translate(FormatTime(config.durationTicks));
+                        }
+                        else if (config.durationTicks == -1)
+                        {
+                            extraInfo += "\n  " + "QING_GiveHediff_Duration_Permanent".Translate();
+                        }
                     }
                 }
 
@@ -363,24 +437,35 @@ namespace QING_Traits
                     foreach (int index in configIndices)
                     {
                         var config = Props.hediffGiveConfigs[index];
-                        if (config.hediffDef == null)
+                        if (config.hediffDef == null && config.inspirationDef == null)
                             continue;
 
                         float weight = config.weight;
                         float probability = CalculateProbability(configIndices, index);
 
-                        extraInfo += "\n  " + "QING_GiveHediff_RandomOption".Translate(
-                            config.hediffDef.LabelCap,
-                            probability.ToString("F1")
-                        );
-
-                        if (config.durationTicks > 0)
+                        if (config.inspirationDef != null)
                         {
-                            extraInfo += "\n    " + "QING_GiveHediff_Duration".Translate(FormatTime(config.durationTicks));
+                            extraInfo += "\n  " + "QING_GiveHediff_RandomInspirationOption".Translate(
+                                config.inspirationDef.LabelCap,
+                                probability.ToString("F1"),
+                                (config.inspirationChance * 100f).ToString("F1")
+                            );
                         }
-                        else if (config.durationTicks == -1)
+                        else if (config.hediffDef != null)
                         {
-                            extraInfo += "\n    " + "QING_GiveHediff_Duration_Permanent".Translate();
+                            extraInfo += "\n  " + "QING_GiveHediff_RandomOption".Translate(
+                                config.hediffDef.LabelCap,
+                                probability.ToString("F1")
+                            );
+
+                            if (config.durationTicks > 0)
+                            {
+                                extraInfo += "\n    " + "QING_GiveHediff_Duration".Translate(FormatTime(config.durationTicks));
+                            }
+                            else if (config.durationTicks == -1)
+                            {
+                                extraInfo += "\n    " + "QING_GiveHediff_Duration_Permanent".Translate();
+                            }
                         }
                     }
                 }

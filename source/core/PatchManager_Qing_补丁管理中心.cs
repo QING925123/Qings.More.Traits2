@@ -1055,50 +1055,8 @@ public static class Qing_PatchManager
         /// </summary>
         private static void CleanupOrphanedAbilities(Pawn pawn, HashSet<TraitDef> currentTraitDefs)
         {
-            if (pawn.abilities == null) return;
-
-            // 获取所有由特性添加的技能
-            var traitAbilityDefs = new HashSet<AbilityDef>();
-
-            // 收集当前所有特性会添加的技能
-            foreach (var trait in pawn.story.traits.allTraits)
-            {
-                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
-                if (ext?.abilities != null)
-                {
-                    foreach (var abilityDef in ext.abilities)
-                    {
-                        traitAbilityDefs.Add(abilityDef);
-                    }
-                }
-            }
-
-            // 检查并清理孤儿技能
-            int removedCount = 0;
-            var abilitiesToCheck = pawn.abilities.abilities.ToList();
-            
-            foreach (var ability in abilitiesToCheck)
-            {
-                // 检查这个技能是否由特性添加但现在没有对应特性了
-                if (traitAbilityDefs.Contains(ability.def))
-                {
-                    // 这个技能还有对应的特性，保留
-                    continue;
-                }
-
-                // 检查这个技能是否由本mod的特性添加
-                // 这里需要更复杂的逻辑来追踪技能的来源
-                // 暂时先记录日志
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[特性槽位修复] 检测到可能的孤儿技能: {pawn.LabelShort} 的 {ability.def.defName}");
-                }
-            }
-
-            if (removedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[特性槽位修复] 清理了 {pawn.LabelShort} 的 {removedCount} 个孤儿技能");
-            }
+            // 调用公共的清理方法，确保逻辑一致性
+            TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
         }
         
         // 性取向特性定义名称集合

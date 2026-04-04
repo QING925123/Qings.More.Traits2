@@ -12,14 +12,17 @@
   </Operation>
   
   <!-- 添加到帝国贸易商 -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
-    <value>
-      <li Class="StockGenerator_SingleDef">
-        <thingDef>TraitExtractor</thingDef>
-        <countRange>0~1</countRange>
-      </li>
-    </value>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitExtractor</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </match>
   </Operation>
   
   
@@ -35,14 +38,17 @@
   </Operation>
   
   <!-- 添加到帝国贸易商 -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
-    <value>
-      <li Class="StockGenerator_SingleDef">
-        <thingDef>TraitRemover</thingDef>
-        <countRange>0~1</countRange>
-      </li>
-    </value>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitRemover</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      </value>
+    </match>
   </Operation>
   
   

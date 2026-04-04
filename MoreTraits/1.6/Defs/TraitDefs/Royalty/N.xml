@@ -1,6 +1,255 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
+<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DGTJF_NC</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>帝国通缉犯（弄臣）</label>
+				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<statOffsets>
+					<RoyalFavorValue>6</RoyalFavorValue>
+					<!--荣誉点数-->
+					<TradePriceImprovement>0.15</TradePriceImprovement>
+					<!--议价能力系数-->
+					<SocialImpact>-0.2</SocialImpact>
+					<!--社交效果系数-->
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">-0.1</ConversionPower>
+					<!--教化效果系数-->
+				</statOffsets>
+				<statFactors>
+           
+            </statFactors>
+				<skillGains>
+					<Social>2</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Social</li>
+			<!--社交-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_XYQY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DGTJF_JY</defName>
+		<forcedPassions>
+			<li>Medicine</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>帝国通缉犯（军医）</label>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<statOffsets>
+					<RoyalFavorValue>6</RoyalFavorValue>
+					<!--荣誉点数-->
+					<MedicalTendQuality>0.15</MedicalTendQuality>
+					<!--治疗质量系数-->
+					<MedicalSurgerySuccessChance>-0.15</MedicalSurgerySuccessChance>
+					<!--手术成功几率-->
+				</statOffsets>
+				<statFactors>
+					<MedicalTendSpeed>1.15</MedicalTendSpeed>
+					<!--治疗速度系数-->
+				</statFactors>
+				<skillGains>
+					<Medicine>2</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>ManualSkilled</li>
+			<!--专业-->
+			<li>Caring</li>
+			<!--照料-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_DGTJF_NC</li>
+			<li>QING_XYQY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DGTJF_QS</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>帝国通缉犯（骑士）</label>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<statOffsets>
+					<RoyalFavorValue>6</RoyalFavorValue>
+					<!--荣誉点数-->
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<RangedCooldownFactor>0.9</RangedCooldownFactor>
+					<!--远程冷却系数-->
+				</statFactors>
+				<skillGains>
+					<Shooting>1</Shooting>
+					<Melee>1</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_NC</li>
+			<li>QING_XYQY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DGTJF_JS</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<!--禁用工作类型-->
+			<li>Violent</li>
+			<!--暴力-->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>帝国通缉犯（匠师）</label>
+				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<statOffsets>
+					<RoyalFavorValue>6</RoyalFavorValue>
+					<!--荣誉点数-->
+				</statOffsets>
+				<statFactors>
+					<GeneralLaborSpeed>1.15</GeneralLaborSpeed>
+					<!--普通工作速度系数-->
+				</statFactors>
+				<skillGains>
+					<Crafting>2</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Crafting</li>
+			<!--制作-->
+			<li>ManualSkilled</li>
+			<!--专业-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DGTJF_NM</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_NC</li>
+			<li>QING_XYQY</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DGTJF_NM</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>帝国通缉犯（农民）</label>
+				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 寻找逃亡的通缉犯&lt;/color&gt;</description>
+				<statOffsets>
+					<RoyalFavorValue>6</RoyalFavorValue>
+					<!--荣誉点数-->
+				</statOffsets>
+				<statFactors>
+					<DrugHarvestYield>0.75</DrugHarvestYield>
+					<!--植物收获效率系数-->
+					<PlantWorkSpeed>1.25</PlantWorkSpeed>
+					<!--种植速度系数-->
+				</statFactors>
+				<skillGains>
+					<Plants>1</Plants>
+					<Animals>-1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>PlantWork</li>
+			<!--种植-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DGTJF_JS</li>
+			<li>QING_DGTJF_QS</li>
+			<li>QING_DGTJF_JY</li>
+			<li>QING_DGTJF_NC</li>
+			<li>QING_XYQY</li>
+		</conflictingTraits>
+	</TraitDef>
 
 	
 </Defs>

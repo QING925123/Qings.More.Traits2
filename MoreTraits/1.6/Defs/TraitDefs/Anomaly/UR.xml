@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>虚天同契</label>
-				<description>[PAWN_nameDef]的存在本身，已成为虚境与现实之间的一个稳定奇点。历经与黑暗超凡智能的无数轮无声战争，[PAWN_possessive]灵能本质发生了根本性的嬗变——不再是借用或对抗虚境的力量，而是使周围的现实法则发生微妙偏折，形成一个“秩序穹顶”。\n\n在这穹顶之内，源自虚境的混乱低语被强制降频、重组，转化为一种稳定而澄澈的集体心智背景辐射。所有身处此域者的意识都如同被精校准，获得前所未有的清晰度与协调性。\n\n&lt;color=#00FF00&gt;；；【状态】\n - 被征兆时给予25格友方心灵敏感度加成\n - 「光环」25格范围内心情加成\n - 崩溃时会直接离开殖民地&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的存在本身，已成为虚境与现实之间的一个稳定奇点。历经与黑暗超凡智能的无数轮无声战争，[PAWN_possessive]灵能本质发生了根本性的嬗变——不再是借用或对抗虚境的力量，而是使周围的现实法则发生微妙偏折，形成一个“秩序穹顶”。\n\n在这穹顶之内，源自虚境的混乱低语被强制降频、重组，转化为一种稳定而澄澈的集体心智背景辐射。所有身处此域者的意识都如同被精校准，获得前所未有的清晰度与协调性。\n\n&lt;color=#00FF00&gt;【状态】\n - 被征兆时给予25格友方心灵敏感度加成\n - 「光环」25格范围内心情加成\n - 崩溃时会直接离开殖民地&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<li>GiveUpExit</li>
 				</theOnlyAllowedMentalBreaks>
@@ -20,7 +20,7 @@
 				<statFactors>
 					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyMax>
 					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyRecoveryRate>
-					<PsychicEntropyGain>0.5</PsychicEntropyGain>
+					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">0.5</PsychicEntropyGain>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">1.2</PsychicRitualQualityOffset>
 					<IncomingDamageFactor>0.5</IncomingDamageFactor>
 				</statFactors>

@@ -15,4 +15,21 @@
 		<blockNormalThoughts>true</blockNormalThoughts>
 		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
 	</MentalStateDef>
+
+	<!-- 创伤应激战斗惊慌崩溃精神状态 -->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_CombatPanic</defName>
+		<label>战斗惊慌崩溃</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_CombatPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_CombatPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.9, 0.3, 0.3)</nameColor>
+		<beginLetterLabel>战斗惊慌崩溃</beginLetterLabel>
+		<beginLetter>{0}因战斗中的创伤应激而陷入惊慌崩溃！{PAWN_pronoun}无法控制自己的恐惧。</beginLetter>
+		<recoveryMessage>{0}从战斗惊慌崩溃中恢复过来。</recoveryMessage>
+		<baseInspectLine>精神状态：战斗惊慌崩溃</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>500</minTicksBeforeRecovery>
+		<maxTicksBeforeRecovery>2000</maxTicksBeforeRecovery>
+	</MentalStateDef>
 </Defs>

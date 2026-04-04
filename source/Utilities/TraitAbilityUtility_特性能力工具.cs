@@ -87,17 +87,34 @@ namespace QING_Traits
             {
                 if (ability == null || ability.def == null) continue;
                 
-                // 如果这个技能不在当前特性的技能列表中，可能是孤儿技能
-                if (!traitAbilityDefs.Contains(ability.def))
+                // 检查这个技能是否由本mod的特性添加
+                // 1. 检查是否在当前特性的技能列表中
+                bool hasCorrespondingTrait = traitAbilityDefs.Contains(ability.def);
+                
+                // 2. 检查引用计数
+                int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, ability.def);
+                
+                // 3. 检查是否是本mod添加的技能（通过技能defName前缀）
+                bool isOurModAbility = ability.def.defName.StartsWith("QING_");
+                
+                // 情况1：技能在我们的mod能力列表中，但没有对应特性
+                // 情况2：技能有引用计数（由我们mod管理），但没有对应特性
+                // 情况3：技能是我们mod的能力，但没有对应特性
+                if ((isOurModAbility || refCount > 0) && !hasCorrespondingTrait)
                 {
-                    // 检查这个技能是否由本mod的特性添加（通过引用计数）
-                    int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, ability.def);
-                    if (refCount > 0)
+                    // 安全检查：如果该技能由基因强制提供，则不能移除
+                    if (pawn.genes != null && pawn.genes.GenesListForReading.Any(g => g.Active && g.def.abilities != null && g.def.abilities.Contains(ability.def)))
                     {
-                        // 引用计数大于0，说明这个技能应该由本mod管理
-                        // 但当前没有特性会添加这个技能，说明特性被移除了
-                        abilitiesToRemove.Add(ability.def);
+                        continue;
                     }
+                    
+                    // 安全检查：如果是灵能，通常不应由特性移除逻辑直接删除
+                    if (ability.def.IsPsycast)
+                    {
+                        continue;
+                    }
+                    
+                    abilitiesToRemove.Add(ability.def);
                 }
             }
 

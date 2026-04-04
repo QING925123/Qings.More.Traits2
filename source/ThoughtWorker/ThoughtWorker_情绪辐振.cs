@@ -23,7 +23,9 @@ namespace QING_Traits
 
         public override string PostProcessDescription(Pawn pawn, string description)
         {
-            if (pawn.Map == null) return description;
+            // 安全检查：确保游戏已经完全初始化
+            if (pawn.Map == null || Current.ProgramState != ProgramState.Playing)
+                return description;
 
             string radiatingPawnName = Qing_TraitManager.GetQXFZNamer(pawn.Map);
             return description.Formatted(radiatingPawnName, pawn.LabelShort);

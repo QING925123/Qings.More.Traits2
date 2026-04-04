@@ -329,78 +329,8 @@
 			<li>QING_XCSR</li>
 		</conflictingTraits>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_JYZS</defName>
-		<forcedPassions>
-			<li>Social</li>
-		</forcedPassions>
-		<degreeDatas>
-			<li>
-				<label>金印紫绶</label>
-				<description>在闪耀世界彻底沉沦之前，[PAWN_nameDef]曾因超凡的治理与协调能力被正式册封为帝国星区总督。[PAWN_possessive]的举止、谈吐乃至决策节奏，都遵循着一套高度程式化的古典官僚与外交礼仪。即便身处最蛮荒的边缘殖民地，[PAWN_pronoun]也本能地维持着那份与周遭环境形成鲜明对比的、近乎刻板的优雅与秩序感。这种特质在应对帝国使节或其他遵循旧世界礼仪的派系时，能发挥出意想不到的沟通优势。\n\n&lt;color=#00FF00&gt; - 角色价格大幅提升，荣誉点或货币贸易&lt;/color&gt;</description>
-				<statOffsets>
-					<SocialImpact>0.35</SocialImpact>
-					<!--社交效果系数-->
-					<RoyalFavorValue>20</RoyalFavorValue>
-					<!--荣誉点数-->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度格每秒-->
-				</statOffsets>
-				<statFactors>
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">1.1</PsychicEntropyMax>
-					<!--心灵熵阈值-->
-					<PsychicEntropyRecoveryRate>1.1</PsychicEntropyRecoveryRate>
-					<!--心灵熵消散速率-->
-					<PsychicEntropyGain>0.9</PsychicEntropyGain>
-					<!--心灵熵增系数-->
-				</statFactors>
-				<marketValueFactorOffset>5</marketValueFactorOffset>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
-				<rarity>SSR</rarity>
-				<applyMarketValue>false</applyMarketValue>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<li>Social</li>
-		</requiredWorkTags>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_XJXZ</defName>
-		<degreeDatas>
-			<li>
-				<label>虚境行者</label>
-				<description>通过深层意识投射，[PAWN_nameDef]的感知永久性地与虚境的一部分建立了直接但脆弱的连接。[PAWN_pronoun]能持续感知到环境中灵能场的波动与流向，如同目睹无形的河流。维系这种超常规感知，需要[PAWN_possessive]提供维系意识锚定所必需的能量，这使其长期处于高消耗的生理负荷状态\n\n&lt;color=#00FF00&gt;【技能】\n - 加速其他技能冷却&lt;/color&gt;</description>
-				<statOffsets>
-					<MentalBreakThreshold>-0.2</MentalBreakThreshold>
-					<!--崩溃临界值系数-->
-					<PsychicSensitivity>1</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-					<MeditationFocusGain>0.25</MeditationFocusGain>
-					<!--冥想增益系数-->
-				</statOffsets>
-				<statFactors>
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyMax>
-					<!--心灵熵阈值-->
-					<PsychicEntropyRecoveryRate>2</PsychicEntropyRecoveryRate>
-					<!--心灵熵消散速率-->
-					<PsychicEntropyGain>0.3</PsychicEntropyGain>
-					<!--心灵熵增系数-->
-				</statFactors>
-				<hungerRateFactor>2</hungerRateFactor>
-				<!--饥饿率乘数-->
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension">
-				<abilities>
-					<li>QING_Ability_TimeAcceleration</li>
-				</abilities>
-			</li>
-		</modExtensions>
-	</TraitDef>
+	
+	
 	<TraitDef>
 		<defName>QING_XSZX</defName>
 		<forcedPassions>

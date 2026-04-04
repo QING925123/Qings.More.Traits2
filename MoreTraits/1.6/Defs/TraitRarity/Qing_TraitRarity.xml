@@ -45,7 +45,7 @@ UR:异常#FF3030红
 			<li>QING_XXKS</li>
 			<li>QING_HJZR</li>
 			<li>QING_MSYY</li>
-			<li>QING_XJXZ</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XJXZ</li>
 			<li>QING_XSZX</li>
 			<li>QING_WWYS</li>
 			<li>QING_HFRY</li>
@@ -101,7 +101,7 @@ UR:异常#FF3030红
 			<li>QING_HTHC</li>
 			<li>QING_SWGM</li>
 			<li>QING_SJLR</li>
-			<li>QING_XYQY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XYQY</li>
 			<li>QING_XCLS</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YLSG</li>
 			<li>QING_CYGJ</li>
@@ -109,7 +109,7 @@ UR:异常#FF3030红
 			<li>QING_ALTS</li>
 			<li>QING_STJS</li>
 			<li>QING_TJS</li>
-			<li>QING_GZZD</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_GZZD</li>
 			<li>QING_RW</li>
 			<li>QING_MXZ</li>
 		</traitDefNames>
@@ -197,11 +197,11 @@ UR:异常#FF3030红
 			<li>QING_WSBG</li>
 			<li>QING_JP</li>
 			<li>QING_QDS</li>
-			<li>QING_DGTJF_NC</li>
-			<li>QING_DGTJF_JY</li>
-			<li>QING_DGTJF_QS</li>
-			<li>QING_DGTJF_JS</li>
-			<li>QING_DGTJF_NM</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NC</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NM</li>
 			<li>QING_WQ</li>
 			<li>QING_RL</li>
 			<li>QING_BTQL</li>

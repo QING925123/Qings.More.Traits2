@@ -575,7 +575,7 @@
 		<stages>
 			<li>
 				<statOffsets>
-					<MentalBreakThreshold>-0.4</MentalBreakThreshold>
+					<MentalBreakThreshold>-0.2</MentalBreakThreshold>
 					<!--精神崩溃阈值-->
 				</statOffsets>
 			</li>

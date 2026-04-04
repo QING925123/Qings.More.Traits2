@@ -15,13 +15,16 @@
 
 配置参数说明：
 - hediffDef：目标健康状态的DefName
+- inspirationDef：目标灵感的DefName（如果设置，则忽略hediffDef）
 - intervalTicks：触发间隔（Tick），60Tick=1秒，60000Tick=1天
-- durationTicks：持续时间（Tick），-1=永久，0=使用默认持续时间
-- severity：状态严重度，默认为1.0
-- removeOldHediff：是否移除旧状态，true/false
+- durationTicks：持续时间（Tick），-1=永久，0=使用默认持续时间（仅适用于健康状态）
+- severity：状态严重度，默认为1.0（仅适用于健康状态）
+- inspirationChance：触发灵感的概率（0-1之间），默认为1.0（仅适用于灵感触发）
+- removeOldHediff：是否移除旧状态，true/false（仅适用于健康状态）
 - showMessage：是否显示消息，true/false
-- messageKey：消息翻译key（可选）
-- targetBodyPart：目标身体部位DefName（可选）
+- messageKey：消息翻译key（可选，与messageText二选一）
+- messageText：直接显示的消息文本（自然语言，优先于messageKey，可选）
+- targetBodyPart：目标身体部位DefName（可选，仅适用于健康状态）
 - weight：权重（用于随机选择模式），数值越大被选中的概率越高，默认1.0
 - useRandomSelection：是否启用随机选择模式，启用后将与相同间隔时间的其他配置共享计时器并按权重随机选择，默认false
 
@@ -109,6 +112,29 @@
 						<severity>1.0</severity>
 						<removeOldHediff>true</removeOldHediff>
 						<showMessage>false</showMessage>
+					</li>
+				</hediffGiveConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 周期性触发灵感示例 -->
+	<HediffDef>
+		<defName>QING_Hediff_PeriodicInspiration</defName>
+		<label>周期性灵感</label>
+		<description>定期获得创作灵感的能力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+				<hediffGiveConfigs>
+					<li>
+						<inspirationDef>Inspired_Creativity</inspirationDef>
+						<intervalTicks>3000</intervalTicks>
+						<inspirationChance>0.5</inspirationChance>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 获得了创作灵感！</messageText>
 					</li>
 				</hediffGiveConfigs>
 			</li>

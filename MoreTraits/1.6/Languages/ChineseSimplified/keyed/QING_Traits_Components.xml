@@ -158,6 +158,10 @@
 	<QING_GiveHediff_Duration_Permanent>持续时间: 永久</QING_GiveHediff_Duration_Permanent>
 	<QING_GiveHediff_RandomGroup>随机选择组: 每{0}触发一次，剩余{1}</QING_GiveHediff_RandomGroup>
 	<QING_GiveHediff_RandomOption>  {0} (概率: {1}%)</QING_GiveHediff_RandomOption>
+	<!-- 灵感触发相关翻译 -->
+	<QING_GiveHediff_InspirationConfig>{0}: 每{1}触发一次，剩余{2}（触发概率: {3}%）</QING_GiveHediff_InspirationConfig>
+	<QING_GiveHediff_RandomInspirationOption>  {0} (组概率: {1}%，触发概率: {2}%)</QING_GiveHediff_RandomInspirationOption>
+	
 
 	<!-- 任务进度组件翻译 -->
 	<QING.QuestProgress.CurrentProgress>当前进度: {0}/{1}</QING.QuestProgress.CurrentProgress>

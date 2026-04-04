@@ -377,7 +377,7 @@
 					<!--心灵敏感度系数-->
 				</statOffsets>
 				<statFactors>
-					<PsychicEntropyGain>1.5</PsychicEntropyGain>
+					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">1.5</PsychicEntropyGain>
 					<!--心灵熵增系数-->
 				</statFactors>
 			</li>
@@ -485,12 +485,19 @@
 		<degreeDatas>
 			<li>
 				<label>创伤应激</label>
-				<description>[PAWN_nameDef]经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。</description>
+				<description>[PAWN_nameDef]经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。\n\n&lt;color=#00FF00&gt; - 战斗中有概率恐慌&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>0.1</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
 				</statOffsets>
+				<skillGains>
+					<Shooting>3</Shooting>
+					<Melee>3</Melee>
+				</skillGains>
 			</li>
 		</degreeDatas>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 	</TraitDef>
 </Defs>

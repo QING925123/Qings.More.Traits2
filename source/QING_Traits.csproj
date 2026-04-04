@@ -170,6 +170,7 @@
     <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
     <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
     <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
+    <Compile Include="Components\GameComponent_创伤应激管理器.cs" />
 
     
     <!-- HediffComps健康状态组件类 -->
@@ -311,6 +312,7 @@
     
     <!-- MentalStates精神状态类 -->
     <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
+    <Compile Include="MentalStates\MentalState_战斗恐慌.cs" />
     
     <!-- ConditionCheckers 条件检测器系统 -->
     <Compile Include="ConditionCheckers\ConditionCheckerBase_条件检测器基类.cs" />

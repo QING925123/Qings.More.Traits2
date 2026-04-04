@@ -158,6 +158,10 @@
 	<QING_GiveHediff_Duration_Permanent>Duration: Permanent</QING_GiveHediff_Duration_Permanent>
 	<QING_GiveHediff_RandomGroup>Random Selection Group: Triggers every {0}, {1} remaining</QING_GiveHediff_RandomGroup>
 	<QING_GiveHediff_RandomOption>  {0} (Probability: {1}%)</QING_GiveHediff_RandomOption>
+	<!-- 灵感触发相关翻译 / Inspiration Trigger Translations -->
+	<QING_GiveHediff_InspirationConfig>{0}: Triggered every {1}, {2} remaining (Chance: {3}%)</QING_GiveHediff_InspirationConfig>
+	<QING_GiveHediff_RandomInspirationOption>  {0} (Group Probability: {1}%, Trigger Chance: {2}%)</QING_GiveHediff_RandomInspirationOption>
+	
 
 	<!-- 任务进度组件翻译 / Quest Progress Component Translation -->
 	<QING.QuestProgress.CurrentProgress>Current progress: {0}/{1}</QING.QuestProgress.CurrentProgress>

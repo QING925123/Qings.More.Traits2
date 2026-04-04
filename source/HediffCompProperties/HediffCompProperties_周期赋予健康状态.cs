@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
+using RimWorld;
 
 namespace QING_Traits
 {
@@ -34,6 +35,11 @@ namespace QING_Traits
         public HediffDef hediffDef;
 
         /// <summary>
+        /// 要触发的灵感定义（如果设置，则忽略hediffDef）
+        /// </summary>
+        public InspirationDef inspirationDef;
+
+        /// <summary>
         /// 触发间隔（以Tick为单位，60 Tick = 1秒）
         /// </summary>
         public int intervalTicks = 600;
@@ -48,6 +54,11 @@ namespace QING_Traits
         /// 赋予时的严重度
         /// </summary>
         public float severity = 1.0f;
+
+        /// <summary>
+        /// 触发灵感的概率（0-1之间）
+        /// </summary>
+        public float inspirationChance = 1.0f;
 
         /// <summary>
         /// 目标身体部位（可选）
@@ -68,6 +79,11 @@ namespace QING_Traits
         /// 自定义消息文本（翻译key）
         /// </summary>
         public string messageKey;
+
+        /// <summary>
+        /// 直接显示的消息文本（自然语言，优先于messageKey）
+        /// </summary>
+        public string messageText;
 
         /// <summary>
         /// 权重（用于随机选择）
