@@ -2,7 +2,7 @@ using RimWorld;
 using Verse;
 using System.Collections.Generic;
 
-namespace QING_Traits.Utilities
+namespace QING_Traits.CacheSystem
 {
     /// <summary>
     /// 特性缓存系统 - 用于缓存特性检查结果和特性效果计算，提高性能

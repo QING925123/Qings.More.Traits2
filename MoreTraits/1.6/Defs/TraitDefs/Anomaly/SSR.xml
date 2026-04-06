@@ -37,7 +37,7 @@
 		<degreeDatas>
 			<li>
 				<label>镜影师</label>
-				<description>[PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n&lt;color=#00FF00&gt;【技能】\n - 自我复制&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n&lt;color=#00FF00&gt;【技能】\n - 自我复制（不复制能力）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

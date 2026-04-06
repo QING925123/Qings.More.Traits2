@@ -137,12 +137,14 @@
     <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
     <Compile Include="Utilities\BehaviorManager_行为管理工具.cs" />
-    <Compile Include="Utilities\TraitBatchProcessor_特性批量处理器.cs" />
-    <Compile Include="Utilities\EventManager_事件管理器.cs" />
-    <Compile Include="Utilities\TraitCacheSystem_特性缓存系统.cs" />
-    
-    <!-- JobDrivers工作驱动 -->
+
+    <!-- CacheSystem 缓存系统 -->
+    <Compile Include="CacheSystem\TraitCacheSystem_特性缓存系统.cs" />
+    <Compile Include="CacheSystem\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
+    <Compile Include="CacheSystem\TraitBatchProcessor_特性批量处理器.cs" />
+    <Compile Include="CacheSystem\EventManager_事件管理器.cs" />
     <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
+    <Compile Include="InteractionWorkers\InteractionWorker_DS.cs" />
 
     
     <!-- QuestNodes任务节点 -->
@@ -165,10 +167,9 @@
     <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
     <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
     <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
-    <Compile Include="Components\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
+    <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
     <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
     <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
-    <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
     <Compile Include="Components\GameComponent_创伤应激管理器.cs" />
 
     
@@ -245,6 +246,8 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_心慈手软.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_物质主义.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_冒险者.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_社交特性.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_毒舌.cs" />
 
     
     <!-- Abilities技能类 -->
@@ -276,6 +279,7 @@
     <Compile Include="Traits\特性 污骸血脉.cs" />
     <Compile Include="Traits\特性 温吞.cs" />
     <Compile Include="Traits\特性 热络.cs" />
+    <Compile Include="Traits\特性 毒舌.cs" />
     <Compile Include="Traits\特性 生体技师.cs" />
     <Compile Include="Traits\特性 粗手粗脚.cs" />
     <Compile Include="Traits\特性 红颜薄命.cs" />
@@ -348,6 +352,7 @@
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMetalhorrorChecker_金属怪形检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyAnimalChecker_附近动物检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyMechanoidChecker_附近机械体检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSocialTraitChecker_社交特性检测器.cs" />
     
     <!-- TraitRaritySystem 特性稀有度系统 -->
     <Compile Include="TraitRaritySystem\RarityType.cs" />

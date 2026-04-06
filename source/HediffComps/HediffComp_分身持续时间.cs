@@ -15,6 +15,12 @@ namespace QING_Traits
         {
             base.CompPostPostRemoved();
 
+            // 清理克隆体标记，避免内存泄漏
+            if (this.Pawn != null)
+            {
+                CompAbilityEffect_SelfClone.ClonePawnIDs.Remove(this.Pawn.thingIDNumber);
+            }
+
             // 销毁宿主Pawn
             if (this.Pawn != null && !this.Pawn.Destroyed && !this.Pawn.Dead)
             {

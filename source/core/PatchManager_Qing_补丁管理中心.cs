@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
 using Verse;
@@ -574,44 +575,50 @@ public static class Qing_PatchManager
     /// <summary>
     /// 补丁：特性标签颜色修改（LabelCap）
     /// 注意：此补丁不使用 [HarmonyPatch] 特性，通过 RegisterColorPatches 手动注册
+    /// 
+    /// 性能优化：
+    /// 1. 基于对象哈希的永久缓存，避免重复 StripTags + Colorize
+    /// 2. 设置状态缓存，减少每帧属性访问
     /// </summary>
     public static class Trait_LabelCap_Patch
     {
-        // 额外的UI缓存，用于减少UI刷新时的重复计算
-        private static readonly Dictionary<string, string> labelCapCache = [];
-        private static int lastUICacheClearTick = -1;
+        // 最终结果缓存：对象哈希 -> 着色后的完整字符串
+        private static readonly Dictionary<int, string> labelFinalCache = [];
+        
+        // 设置状态缓存
+        private static bool cachedForceColor = false;
+        private static int lastSettingsCheckTick = 0;
 
         public static void Postfix(Trait __instance, ref string __result)
         {
-            // 每500刻（约8秒）清空一次UI缓存，避免内存占用过高
-            if (GenTicks.TicksGame >= lastUICacheClearTick + 500)
+            // 每60tick更新一次设置缓存
+            if (Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
             {
-                labelCapCache.Clear();
-                lastUICacheClearTick = GenTicks.TicksGame;
+                cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
+                lastSettingsCheckTick = Find.TickManager.TicksGame;
+                if (!cachedForceColor) labelFinalCache.Clear();
             }
 
-            // 生成缓存键
-            string cacheKey = $"{__instance.def.defName}_{__instance.Degree}_{__result}";
+            if (!cachedForceColor) return;
 
-            // 尝试从缓存中获取结果
-            if (labelCapCache.TryGetValue(cacheKey, out string cachedResult))
+            // 基于对象引用的快速查找键
+            int objHash = RuntimeHelpers.GetHashCode(__instance);
+
+            // 快速路径：从缓存获取最终结果
+            if (labelFinalCache.TryGetValue(objHash, out string finalResult))
             {
-                __result = cachedResult;
+                __result = finalResult;
                 return;
             }
 
-            // 更新缓存
-            TraitColorCache.UpdateCache();
-
-            // 获取颜色
+            // 获取颜色并应用
             Color color = TraitColorCache.GetTraitColor(__instance);
-
-            // 检查是否需要颜色化（避免透明色的情况）
+            
             if (color != Color.clear)
             {
-                __result = __result.StripTags().Colorize(color);
-                // 缓存结果
-                labelCapCache[cacheKey] = __result;
+                string colored = __result.StripTags().Colorize(color);
+                labelFinalCache[objHash] = colored;
+                __result = colored;
             }
         }
     }
@@ -620,100 +627,110 @@ public static class Qing_PatchManager
     /// 补丁：TraitDegreeData.LabelCap 属性颜色修改
     /// 用于支持 Character Editor 等直接访问 TraitDegreeData.LabelCap 的模组
     /// 注意：此补丁不使用 [HarmonyPatch] 特性，通过 RegisterColorPatches 手动注册
+    /// 
+    /// 性能优化说明：
+    /// 1. 使用静态字典缓存 degreeData -> TraitDef 映射，避免 O(n×m) 遍历
+    /// 2. 缓存着色后的最终结果，避免重复的 StripTags + Colorize 操作
+    /// 3. 快速路径：如果 __result 已包含颜色标签且匹配缓存，直接返回
     /// </summary>
     public static class TraitDegreeData_LabelCap_Patch
     {
-        // 缓存，用于减少重复计算
-        private static readonly Dictionary<string, string> degreeLabelCapCache = [];
-        private static int lastDegreeCacheClearTick = -1;
+        // 最终结果缓存：对象哈希 -> 着色后的完整字符串
+        private static readonly Dictionary<int, string> degreeLabelFinalCache = [];
+        
+        // TraitDegreeData -> TraitDef 映射缓存（避免每次调用都遍历所有Def）
+        private static readonly Dictionary<TraitDegreeData, TraitDef> degreeDataToTraitDefCache = [];
+        private static bool degreeDataCacheInitialized = false;
+
+        // 设置状态缓存（减少每帧属性访问）
+        private static bool cachedForceColor = false;
+        private static int lastSettingsCheckTick = 0;
 
         public static void Postfix(TraitDegreeData __instance, ref string __result)
         {
-            // 每500刻（约8秒）清空一次缓存，避免内存占用过高
-            if (GenTicks.TicksGame >= lastDegreeCacheClearTick + 500)
+            // 每60tick更新一次设置缓存
+            if (Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
             {
-                degreeLabelCapCache.Clear();
-                lastDegreeCacheClearTick = GenTicks.TicksGame;
+                cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
+                lastSettingsCheckTick = Find.TickManager.TicksGame;
+                // 设置变更时清空缓存
+                if (!cachedForceColor) degreeLabelFinalCache.Clear();
             }
 
-            // 快速检查设置是否有效
-            if (Qing_Mod.Settings == null || !Qing_Mod.Settings.ForceColorOverride)
+            // 快速返回：如果强制染色关闭
+            if (!cachedForceColor) return;
+
+            // 生成快速查找键（基于对象引用，稳定唯一）
+            int objHash = RuntimeHelpers.GetHashCode(__instance);
+
+            // 快速路径1：从最终结果缓存获取（O(1)，完全跳过后续逻辑）
+            if (degreeLabelFinalCache.TryGetValue(objHash, out string finalResult))
             {
+                __result = finalResult;
                 return;
             }
 
-            // 生成缓存键（使用 label 的哈希值作为唯一标识）
-            string cacheKey = $"{__instance.degree}_{__result}";
+            // 初始化映射缓存（只执行一次）
+            if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
+            
+            if (!degreeDataToTraitDefCache.TryGetValue(__instance, out TraitDef traitDef)) return;
 
-            // 尝试从缓存中获取结果
-            if (degreeLabelCapCache.TryGetValue(cacheKey, out string cachedResult))
+            // 获取目标颜色
+            Color color = GetTargetColor(traitDef.defName, __instance.degree);
+
+            // 应用颜色并缓存
+            if (color != Color.clear)
             {
-                __result = cachedResult;
-                return;
-            }
-
-            // 查找对应的 TraitDef 和 degree
-            TraitDef traitDef = FindTraitDefByDegreeData(__instance);
-            if (traitDef == null)
-            {
-                return;
-            }
-
-            // 生成颜色键
-            string colorKey = $"{traitDef.defName}_{__instance.degree}";
-
-            // 优先级1：检查用户自定义颜色
-            Color color = Color.clear;
-            bool hasColor = false;
-
-            if (Qing_Mod.Settings.CustomTraitColors != null && Qing_Mod.Settings.CustomTraitColors.TryGetValue(colorKey, out Color customColor))
-            {
-                color = customColor;
-                hasColor = true;
-            }
-            else
-            {
-                // 优先级2：使用稀有度颜色
-                TraitRaritySystem.RarityType rarityType = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(traitDef, __instance.degree);
-
-                if (rarityType != TraitRaritySystem.RarityType.Unset)
-                {
-                    TraitRaritySystem.TraitRarityDef rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);
-                    if (rarityDef != null)
-                    {
-                        color = rarityDef.GetColor();
-                        hasColor = true;
-                    }
-                }
-            }
-
-            // 如果找到了颜色，应用它
-            if (hasColor && color != Color.clear)
-            {
-                __result = __result.StripTags().Colorize(color);
-                degreeLabelCapCache[cacheKey] = __result;
+                string colored = __result.StripTags().Colorize(color);
+                degreeLabelFinalCache[objHash] = colored;
+                __result = colored;
             }
         }
 
         /// <summary>
-        /// 根据 TraitDegreeData 查找对应的 TraitDef
+        /// 获取特性的目标颜色（内联方法避免方法调用开销）
         /// </summary>
-        private static TraitDef FindTraitDefByDegreeData(TraitDegreeData degreeData)
+        private static Color GetTargetColor(string defName, int degree)
         {
+            string colorKey = $"{defName}_{degree}";
+
+            // 优先级1：用户自定义颜色
+            var customColors = Qing_Mod.Settings.CustomTraitColors;
+            if (customColors != null && customColors.TryGetValue(colorKey, out Color customColor))
+                return customColor;
+
+            // 优先级2：稀有度颜色
+            TraitRaritySystem.RarityType rarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(
+                DefDatabase<TraitDef>.GetNamedSilentFail(defName), degree);
+            
+            if (rarity != TraitRaritySystem.RarityType.Unset)
+            {
+                var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarity);
+                return rarityDef?.GetColor() ?? Color.clear;
+            }
+
+            return Color.clear;
+        }
+
+        /// <summary>
+        /// 初始化 TraitDegreeData -> TraitDef 映射缓存
+        /// </summary>
+        private static void InitializeDegreeDataCache()
+        {
+            degreeDataToTraitDefCache.Clear();
+            
             foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
             {
-                if (traitDef.degreeDatas != null)
+                if (traitDef.degreeDatas == null) continue;
+                
+                foreach (TraitDegreeData data in traitDef.degreeDatas)
                 {
-                    foreach (TraitDegreeData data in traitDef.degreeDatas)
-                    {
-                        if (data == degreeData)
-                        {
-                            return traitDef;
-                        }
-                    }
+                    if (!degreeDataToTraitDefCache.ContainsKey(data))
+                        degreeDataToTraitDefCache[data] = traitDef;
                 }
             }
-            return null;
+            
+            degreeDataCacheInitialized = true;
         }
     }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================== 毒舌 ===================== -->
+	<QING_DS_TauntJoy.label>Mocking Others</QING_DS_TauntJoy.label>
+	<QING_DS_TauntJoy.stages.0.description>Mocking others makes me feel so good.</QING_DS_TauntJoy.stages.0.description>
+	
+	<QING_DS_Taunted.label>Insulted</QING_DS_Taunted.label>
+	<QING_DS_Taunted.stages.0.label>Insulted</QING_DS_Taunted.stages.0.label>
+	
+	<QING_DS_TauntedMood.label>Insulted</QING_DS_TauntedMood.label>
+	<QING_DS_TauntedMood.stages.0.label>Insulted</QING_DS_TauntedMood.stages.0.label>
+	<QING_DS_TauntedMood.stages.0.description>I've been directly insulted! What an awful person!</QING_DS_TauntedMood.stages.0.description>
+</LanguageData>

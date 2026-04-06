@@ -166,7 +166,6 @@
 			<li>QING_LT</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_WQ</defName>
 		<degreeDatas>
@@ -241,8 +240,7 @@
 	<TraitDef>
 		<defName>QING_YGSD</defName>
 		<forcedPassions>
-		
-	        <li>Mining</li>
+			<li>Mining</li>
 			<li>Cooking</li>
 		</forcedPassions>
 		<disabledWorkTags>
@@ -273,8 +271,7 @@
 	<TraitDef>
 		<defName>QING_ZQWS</defName>
 		<forcedPassions>
-		
-	        <li>Animals</li>
+			<li>Animals</li>
 			<li>Artistic</li>
 			<li>Medicine</li>
 			<li>Social</li>
@@ -729,6 +726,25 @@
 			<li>
 				<label>情绪化</label>
 				<description>[PAWN_nameDef]无法对任何事情保持中立。要么狂喜，要么绝望——[PAWN_possessive]的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt; - 所有情绪影响翻倍&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_DS</defName>
+		<degreeDatas>
+			<li>
+				<label>毒舌</label>
+				<description>{PAWN_nameDef}总是喜欢用尖锐的语言挖苦别人，虽然有时候只是开玩笑，但往往会伤害到他人的感情。</description>
+				<statOffsets>
+					<NegotiationAbility>-0.1</NegotiationAbility>
+					<!--谈判能力系数-->
+					<TradePriceImprovement>0.1</TradePriceImprovement>
+					<!--议价能力系数-->
+					<SocialImpact>0.05</SocialImpact>
+					<!--社交效果系数-->
+				</statOffsets>
+				<socialFightChanceFactor>1.1</socialFightChanceFactor>
+				<!--社交打架概率-->
 			</li>
 		</degreeDatas>
 	</TraitDef>

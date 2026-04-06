@@ -10,12 +10,6 @@ namespace QING_Traits
     // 参考HVT_Mechaphobe的实现方式，使用CurrentSocialStateInternal检测对方是否是机械师
     public class ThoughtWorker_QING_QX_VsMechanitor : ThoughtWorker
     {
-        // 缓存检测器实例
-        private static readonly PawnMechanitorChecker mechanitorChecker = new()
-        {
-            Mode = MechanitorCheckMode.IsMechanitor
-        };
-
         protected override ThoughtState CurrentSocialStateInternal(Pawn pawn, Pawn other)
         {
             // 需要Biotech激活
@@ -32,7 +26,11 @@ namespace QING_Traits
 
             // 使用条件检测器框架检测对方是否是机械师
             var context = new ConditionCheckContext(other);
-            if (mechanitorChecker.Check(context))
+            var checker = new PawnMechanitorChecker
+            {
+                Mode = MechanitorCheckMode.IsMechanitor
+            };
+            if (checker.Check(context))
             {
                 return ThoughtState.ActiveDefault;
             }
@@ -45,12 +43,6 @@ namespace QING_Traits
     // 参考HVT_Mechaphobe的实现，检测p.mechanitor != null
     public class ThoughtWorker_QING_QX_IsMechanitor : ThoughtWorker
     {
-        // 缓存检测器实例
-        private static readonly PawnMechanitorChecker mechanitorChecker = new()
-        {
-            Mode = MechanitorCheckMode.IsMechanitor
-        };
-
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 需要Biotech激活
@@ -61,7 +53,11 @@ namespace QING_Traits
 
             // 使用条件检测器框架检测是否是机械师
             var context = new ConditionCheckContext(p);
-            if (mechanitorChecker.Check(context))
+            var checker = new PawnMechanitorChecker
+            {
+                Mode = MechanitorCheckMode.IsMechanitor
+            };
+            if (checker.Check(context))
             {
                 return ThoughtState.ActiveDefault;
             }
@@ -75,13 +71,6 @@ namespace QING_Traits
     // 小于5个：-5心情，小于10个：-10心情，否则：-15心情
     public class ThoughtWorker_QING_QX_NearMechanoids : ThoughtWorker
     {
-        // 缓存检测器实例
-        private static readonly PawnNearbyMechanoidChecker mechanoidChecker = new()
-        {
-            Mode = NearbyMechanoidCheckMode.CountNearbyMechanoids,
-            DetectionRadius = 999f // 检测整个地图
-        };
-
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 基础检查：Biotech激活、拥有特性、是殖民者、在地图上
@@ -95,7 +84,12 @@ namespace QING_Traits
 
             // 使用条件检测器框架检测机械体数量
             var context = new ConditionCheckContext(p);
-            if (mechanoidChecker.Check(context))
+            var checker = new PawnNearbyMechanoidChecker
+            {
+                Mode = NearbyMechanoidCheckMode.CountNearbyMechanoids,
+                DetectionRadius = 999f // 检测整个地图
+            };
+            if (checker.Check(context))
             {
                 // 从上下文获取机械体数量
                 int mechanoidCount = context.GetExtraData<int>("mechanoidCount", 0);

@@ -11,6 +11,14 @@ namespace QING_Traits
         {
             if (pawn == null || trait == null) return;
 
+            // 检查是否为克隆体，如果是则跳过技能赋予
+            if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber))
+            {
+                if (Qing_Mod.Settings.ShowDebugLog)
+                    Log.Message($"[TraitAbility] {pawn.LabelShort} 是克隆体，跳过技能赋予");
+                return;
+            }
+
             var ext = trait.def.GetModExtension<TraitAbilityExtension>();
             if (ext == null || ext.abilities == null) return;
 

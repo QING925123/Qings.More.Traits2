@@ -433,6 +433,17 @@ namespace QING_Traits
         /// </summary>
         private bool CheckConditions(HediffApplicationConfig config)
         {
+            // ========== 桥接：ConditionCheckerRegistry 条件检测 ==========
+            if (config.conditionCheckers != null && config.conditionCheckers.Count > 0)
+            {
+                var context = new ConditionCheckContext(pawn);
+                foreach (var checkerId in config.conditionCheckers)
+                {
+                    if (!ConditionCheckerRegistry.Check(checkerId, context))
+                        return false;
+                }
+            }
+
             // ========== 桥接：征召状态检测 ==========
             if (!CheckDraftCondition(config)) return false;
 

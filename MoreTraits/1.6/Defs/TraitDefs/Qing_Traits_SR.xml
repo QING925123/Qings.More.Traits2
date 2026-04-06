@@ -1135,7 +1135,6 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_XCLS</defName>
 		<degreeDatas>
@@ -1345,7 +1344,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_RW</defName>
 		<degreeDatas>
@@ -1380,7 +1378,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_MXZ</defName>
 		<degreeDatas>
@@ -1409,5 +1406,4 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 </Defs>

@@ -9,13 +9,6 @@ namespace QING_Traits
 {
     public class ThoughtWorker_AnimalFear : ThoughtWorker
     {
-        // 缓存检测器实例
-        private static readonly PawnNearbyAnimalChecker animalChecker = new()
-        {
-            Mode = NearbyAnimalCheckMode.HasNearbyWildAnimal,
-            DetectionRadius = 10f
-        };
-
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 检查是否拥有动物恐惧特性
@@ -37,7 +30,12 @@ namespace QING_Traits
 
             // 使用条件检测器框架检测附近是否有野生动物
             var context = new ConditionCheckContext(p);
-            if (animalChecker.Check(context))
+            var checker = new PawnNearbyAnimalChecker
+            {
+                Mode = NearbyAnimalCheckMode.HasNearbyWildAnimal,
+                DetectionRadius = 10f
+            };
+            if (checker.Check(context))
             {
                 return ThoughtState.ActiveAtStage(0);
             }

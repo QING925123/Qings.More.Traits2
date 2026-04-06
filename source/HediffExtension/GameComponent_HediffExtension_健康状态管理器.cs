@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -49,6 +50,9 @@ namespace QING_Traits
         {
             Instance = this;
             base.FinalizeInit();
+
+            // 初始化条件检测器注册中心
+            ConditionCheckerRegistry.Initialize();
 
             // 处理待注册的角色队列（快速开局场景）
             if (pendingPawns != null && pendingPawns.Count > 0)

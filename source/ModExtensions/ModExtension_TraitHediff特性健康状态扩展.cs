@@ -267,6 +267,12 @@ namespace QING_Traits
         /// </summary>
         public int minColonyWealth = -1;
 
+        /// <summary>
+        /// 条件检测器ID列表
+        /// 通过ConditionCheckerRegistry管理的条件检测器
+        /// </summary>
+        public List<string> conditionCheckers = new List<string>();
+
         // ========== 运行时缓存 ==========
 
         private List<DevelopmentalStage> cachedStages;

@@ -234,6 +234,10 @@ UR:异常#FF3030红
 			<li>QING_YSXT</li>
 			<li>QING_WZZY</li>
 			<li>QING_QXH</li>
+			<li>QING_DS</li>
+			<li>QING_FR</li>
+			
+			
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 劣等特性 ==============================================================-->

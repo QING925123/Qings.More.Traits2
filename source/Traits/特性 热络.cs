@@ -8,7 +8,7 @@ namespace QING_Traits
 {
     /// <summary>
     /// 特性：热络
-    /// 1. 增加社交互动频率（7倍）
+    /// 1. 增加社交互动频率（5倍）
     /// 2. 放大社交影响（上限+3，下限-3）
     /// 3. 社交互动时获得"温暖的殖民地"记忆（+5心情，可储存5次）
     /// </summary>
@@ -49,8 +49,8 @@ namespace QING_Traits
         /// </summary>
         public static bool HasReLuoTraitInColony()
         {
-            // 每2000刻（约33秒）检查一次，减少调用频率
-            if (GenTicks.TicksGame < lastReLuoCheckTick + 2000 && lastReLuoCheckTick != -1)
+            // 每2500刻）检查一次，减少调用频率
+            if (GenTicks.TicksGame < lastReLuoCheckTick + 2500 && lastReLuoCheckTick != -1)
             {
                 return hasAnyReLuo;
             }
@@ -76,9 +76,8 @@ namespace QING_Traits
 
             return hasAnyReLuo;
         }
-
         /// <summary>
-        /// 补丁1：增加热络特性的社交互动频率（10倍）
+        /// 补丁1：增加热络特性的社交互动频率（5倍）
         /// </summary>
         [HarmonyPatch(typeof(Pawn_InteractionsTracker), "InteractionsTrackerTickInterval")]
         public static class Pawn_InteractionsTracker_InteractionsTrackerTickInterval_Patch
@@ -182,7 +181,7 @@ namespace QING_Traits
                                     num = 550;
                                     break;
                             }
-                            num = (int)((float)num / 7f);
+                            num = (int)((float)num / 5f);
 
                             // 尝试随机互动
                             bool tryInteractRandomly = false;
@@ -230,40 +229,10 @@ namespace QING_Traits
                 wantsRandomInteractField?.SetValue(__instance, false);
             }
 
-            private const float InteractionRate = 10f;
+            private const float InteractionRate = 5f;
         }
 
-        /// <summary>
-        /// 补丁2：确保其他人对热络角色的看法不为负
-        /// </summary>
-        [HarmonyPatch(typeof(MemoryThoughtHandler), "TryGainMemory",
-        [
-            typeof(Thought_Memory),
-            typeof(Pawn)
-        ])]
-        public static class MemoryThoughtHandler_TryGainMemory_Patch
-        {
-            public static void Postfix(MemoryThoughtHandler __instance, Thought_Memory newThought, Pawn otherPawn)
-            {
-                // 快速检查：如果热络特性定义不存在，直接返回
-                if (reluoTraitDef == null)
-                {
-                    return;
-                }
-
-                // 检查这个思想是否是社交思想
-                if (newThought is Thought_MemorySocial thought_MemorySocial && otherPawn != null)
-                {
-                    // 如果被评价的 pawn 拥有热络特性，且看法为负，则将其设为 0
-                    if (otherPawn.story != null && otherPawn.story.traits != null &&
-                        otherPawn.story.traits.HasTrait(reluoTraitDef) && thought_MemorySocial.opinionOffset < 0)
-                    {
-                        thought_MemorySocial.opinionOffset = 0;
-                    }
-                }
-            }
-        }
-
+        
         /// <summary>
         /// 补丁3：热络特性在社交互动时获得"温暖的殖民地"记忆
         /// 心情+5，可储存5次

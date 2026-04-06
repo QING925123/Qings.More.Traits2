@@ -2,7 +2,7 @@ using Verse;
 using System;
 using System.Collections.Generic;
 
-namespace QING_Traits.Utilities
+namespace QING_Traits.CacheSystem
 {
     /// <summary>
     /// 事件管理器 - 用于管理特性相关的事件，避免重复触发

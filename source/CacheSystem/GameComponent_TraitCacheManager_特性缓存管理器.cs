@@ -1,8 +1,7 @@
 using RimWorld;
 using Verse;
-using QING_Traits.Utilities;
 
-namespace QING_Traits
+namespace QING_Traits.CacheSystem
 {
     /// <summary>
     /// 游戏组件 - 特性缓存管理器
@@ -91,4 +90,3 @@ namespace QING_Traits
         }
     }
 }
-

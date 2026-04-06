@@ -35,6 +35,12 @@ namespace QING_Traits
     public class CompAbilityEffect_SelfClone : CompAbilityEffect
     {
         /// <summary>
+        /// 存储所有克隆体的标记字典
+        /// 用于标识哪些Pawn是克隆体，避免特性赋予能力
+        /// </summary>
+        public static readonly HashSet<int> ClonePawnIDs = new HashSet<int>();
+
+        /// <summary>
         /// 获取组件属性
         /// </summary>
         private new CompProperties_AbilitySelfClone Props => (CompProperties_AbilitySelfClone)this.props;
@@ -170,9 +176,6 @@ namespace QING_Traits
                         clone.health.AddHediff(durationHediff, null, null, null);
                     }
                 }
-
-                // 移除所有Ability能力，防止无限复制
-                clone.abilities?.abilities.Clear();
 
                 // 移除负面hediff
                 if (clone.health != null && clone.health.hediffSet != null)
@@ -332,6 +335,15 @@ namespace QING_Traits
             clone.Notify_DuplicatedFrom(original);
             clone.Drawer.renderer.SetAllGraphicsDirty();
             clone.Notify_DisabledWorkTypesChanged();
+
+            // 标记为克隆体，避免特性赋予能力
+            if (clone != null)
+            {
+                ClonePawnIDs.Add(clone.thingIDNumber);
+            }
+
+            // 移除所有Ability能力，防止无限复制
+            clone.abilities?.abilities.Clear();
         }
 
         /// <summary>

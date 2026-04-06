@@ -10,15 +10,6 @@ namespace QING_Traits
         // 缓存弥达斯之心特性定义
         private static readonly TraitDef midasTraitDef;
 
-        // 缓存物品检测器实例
-        private static readonly ColonyItemChecker goldChecker = new()
-        {
-            Mode = ColonyItemCheckMode.HasItem,
-            ItemDefName = "Gold",
-            CheckPlayerHomeOnly = true,
-            CheckSpawnedOnly = false
-        };
-
         // 静态构造函数初始化缓存
         static ThoughtWorker_MidasDesire()
         {
@@ -45,6 +36,13 @@ namespace QING_Traits
 
             // 使用条件检测器框架获取黄金数量
             var context = new ConditionCheckContext(p);
+            var goldChecker = new ColonyItemChecker
+            {
+                Mode = ColonyItemCheckMode.HasItem,
+                ItemDefName = "Gold",
+                CheckPlayerHomeOnly = true,
+                CheckSpawnedOnly = false
+            };
             goldChecker.Check(context);
 
             // 从上下文获取黄金数量

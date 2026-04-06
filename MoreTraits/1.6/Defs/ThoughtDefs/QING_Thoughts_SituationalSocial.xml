@@ -21,4 +21,19 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- ===================== 毒舌 ===================== -->
+	<!-- 持续存在的社交看法 -->
+	<ThoughtDef>
+		<defName>QING_DS_Opinion</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_DS_Opinion</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>这人的嘴可真毒</label>
+				<description>这个人说话总是那么尖酸刻薄。</description>
+				<baseOpinionOffset>-3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

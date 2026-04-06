@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -8,7 +9,7 @@ using Verse;
 namespace QING_Traits.Patches
 {
     /// <summary>
-    /// 部位血量乘数补丁（稳定优化版）
+    /// 部位血量乘数补丁（性能优化版）
     /// 通过修改 BodyPartDef.GetMaxHealth 的返回值来实现部位血量的动态调整
     /// 设计理念：将"耐打"从减伤机制迁移到部位血量倍率，避免减伤导致的伤口、流血与疼痛表现失真
     /// </summary>
@@ -27,14 +28,25 @@ namespace QING_Traits.Patches
 
         /// <summary>
         /// 全局静态缓存：Pawn ID -> (Factor, LastUpdateTick)
+        /// 使用thingIDNumber作为键，避免Pawn对象被引用导致内存泄漏
         /// </summary>
         private static readonly Dictionary<int, (float Factor, int LastUpdateTick)> globalPawnCache = new();
 
         /// <summary>
         /// 缓存更新间隔（游戏刻）
-        /// 3600 = 约60秒（按60fps计算）
+        /// 用于控制缓存刷新频率，避免频繁计算
         /// </summary>
-        private const int CacheUpdateInterval = 3600;
+        private const int CacheUpdateInterval = 600;
+
+        /// <summary>
+        /// 最小乘数
+        /// </summary>
+        private const float MinFactor = 0.05f;
+
+        /// <summary>
+        /// 最大乘数
+        /// </summary>
+        private const float MaxFactor = 100f;
 
         /// <summary>
         /// 将乘数限制在合理范围内
@@ -45,13 +57,13 @@ namespace QING_Traits.Patches
             {
                 return 1f;
             }
-            if (factor < 0.05f)
+            if (factor < MinFactor)
             {
-                return 0.05f;
+                return MinFactor;
             }
-            if (factor > 100f)
+            if (factor > MaxFactor)
             {
-                return 100f;
+                return MaxFactor;
             }
             return factor;
         }
@@ -201,6 +213,38 @@ namespace QING_Traits.Patches
 
             // 应用乘数到致死阈值
             __result *= factor;
+        }
+
+        /// <summary>
+        /// 补丁：当Pawn的特性发生变化时，清除缓存
+        /// </summary>
+        [HarmonyPatch(typeof(TraitSet), "GainTrait")]
+        [HarmonyPostfix]
+        public static void TraitSet_GainTrait_Postfix(TraitSet __instance, Trait trait)
+        {
+            // 获取Pawn
+            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            if (pawn != null)
+            {
+                // 清除缓存
+                ClearCache(pawn);
+            }
+        }
+
+        /// <summary>
+        /// 补丁：当Pawn的特性被移除时，清除缓存
+        /// </summary>
+        [HarmonyPatch(typeof(TraitSet), "RemoveTrait")]
+        [HarmonyPostfix]
+        public static void TraitSet_RemoveTrait_Postfix(TraitSet __instance, Trait trait)
+        {
+            // 获取Pawn
+            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            if (pawn != null)
+            {
+                // 清除缓存
+                ClearCache(pawn);
+            }
         }
     }
 }

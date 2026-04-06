@@ -46,6 +46,7 @@
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>1</durationDays>
 		<stackLimit>5</stackLimit>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
 		<requiredTraits>
 			<li>QING_RL</li>
 		</requiredTraits>
@@ -185,6 +186,76 @@
 				<label>任务失败的沮丧</label>
 				<description>任务失败让我陷入深深的自我怀疑，仿佛失去了人生的意义。</description>
 				<baseMoodEffect>-18</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 毒舌 ===================== -->
+	<!-- 挖苦别人后的心情提升 -->
+	<ThoughtDef>
+		<defName>QING_DS_TauntJoy</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>0.25</durationDays> <!-- 6小时 -->
+		<stackLimit>15</stackLimit> <!-- 最多叠加15次 -->
+		<requiredTraits>
+			<li>QING_DS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>挖苦别人</label>
+				<description>挖苦别人让我感觉很开心。</description>
+				<baseMoodEffect>3</baseMoodEffect> <!-- 每次提升3点心情 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 辛辣的言辞（好感度高时的正面评价） -->
+	<ThoughtDef>
+		<defName>QING_DS_SarcasticComment</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>0.25</durationDays> <!-- 6小时 -->
+		<stackLimit>3</stackLimit> <!-- 最多叠加3次 -->
+		<stages>
+			<li>
+				<label>辛辣的言辞</label>
+				<description>虽然话很刻薄，但意外地有些道理...</description>
+				<baseMoodEffect>3</baseMoodEffect> <!-- 每次提升3点心情 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 被嘲讽的社交关系影响 -->
+	<ThoughtDef>
+		<defName>QING_DS_Taunted</defName>
+		<thoughtClass>Thought_MemorySocial</thoughtClass>
+		<durationDays>20</durationDays> <!-- 持续20天 -->
+		<stackLimit>300</stackLimit>
+		<stackLimitForSameOtherPawn>10</stackLimitForSameOtherPawn>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<socialTargetDevelopmentalStageFilter>Baby, Child, Adult</socialTargetDevelopmentalStageFilter>
+		<thoughtToMake>QING_DS_TauntedMood</thoughtToMake> <!-- 关联的心情效果 -->
+		<stages>
+			<li>
+				<label>被人侮辱嘲讽</label>
+				<description>被人侮辱嘲讽让我感到很非常难受。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset> <!-- 好感度降低5 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 被嘲讽的心情效果 -->
+	<ThoughtDef>
+		<defName>QING_DS_TauntedMood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays> <!-- 持续2天 -->
+		<stackLimit>10</stackLimit>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<stages>
+			<li>
+				<label>被人嘲讽</label>
+				<description>被人无情嘲讽让我感到很受伤。</description>
+				<baseMoodEffect>-2</baseMoodEffect> <!-- 每次降低2点心情 -->
 			</li>
 		</stages>
 	</ThoughtDef>

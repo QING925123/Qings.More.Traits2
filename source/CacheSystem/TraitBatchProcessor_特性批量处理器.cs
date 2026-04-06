@@ -2,7 +2,7 @@ using RimWorld;
 using Verse;
 using System.Collections.Generic;
 
-namespace QING_Traits.Utilities
+namespace QING_Traits.CacheSystem
 {
     /// <summary>
     /// 特性批量处理器 - 用于批量处理特性效果，减少每帧计算次数
