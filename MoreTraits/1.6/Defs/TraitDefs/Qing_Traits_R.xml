@@ -1352,7 +1352,7 @@
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
-					<SocialImpact>0.2</SocialImpact>
+					<SocialImpact>0.1</SocialImpact>
 					<!--社交效果系数-->
 				</statOffsets>
 				<skillGains>
@@ -1597,4 +1597,29 @@
 			<li>Mining</li>
 		</requiredWorkTags>
 	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_PHK</defName>
+		<forcedPassions>
+			<li>Construction</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>破坏狂</label>
+				<description>{PAWN_nameDef}对“拆东西”有一种近乎病态的快感。墙壁、家具、设备——只要是他能砸的，他都想砸。看着建筑在眼前崩塌，他的脸上会浮现出满足的笑容。</description>
+				<statOffsets>
+					<ConstructSuccessChance>-0.1</ConstructSuccessChance>
+					<!--建造成功几率-->
+					<FixBrokenDownBuildingSuccessChance>-0.1</FixBrokenDownBuildingSuccessChance>
+					<!--修理成功几率-->
+					<QING_BreachDamageFactor>0.3</QING_BreachDamageFactor>
+                    <!-- 建筑伤害乘数 -->  
+				</statOffsets>
+				<skillGains>
+					<Construction>2</Construction>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
 </Defs>

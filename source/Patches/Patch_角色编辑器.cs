@@ -291,6 +291,13 @@ namespace QING_Traits
         /// <param name="__instance">List<Trait> 实例</param>
         public static void ListTrait_Clear_Prefix(object __instance)
         {
+            // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
+            // 避免在非游戏状态下访问可能为 null 的游戏对象
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
+            
             if (__instance is List<Trait> traitList)
             {
                 // 尝试通过反射找到所属的 TraitSet 和 Pawn
@@ -305,38 +312,44 @@ namespace QING_Traits
                         // 但对于 Character Editor 的使用场景，这个方法应该足够
                         
                         // 尝试从当前游戏的所有 pawn 中查找
-                        if (Current.Game != null)
+                        if (Current.Game != null && Current.Game.Maps != null)
                         {
                             // 遍历所有地图
                             foreach (var map in Current.Game.Maps)
                             {
-                                // 遍历地图上的所有 pawn
-                                foreach (var pawn in map.mapPawns.AllPawns)
+                                if (map != null && map.mapPawns != null)
                                 {
-                                    if (pawn.story?.traits != null)
+                                    // 遍历地图上的所有 pawn
+                                    foreach (var pawn in map.mapPawns.AllPawns)
                                     {
-                                        var traitsField = fieldInfo.GetValue(pawn.story.traits);
-                                        if (traitsField == __instance)
+                                        if (pawn != null && pawn.story?.traits != null)
                                         {
-                                            Log.Message($"[角色编辑器] 检测到 allTraits.Clear() 调用: {pawn.LabelShort}");
-                                            
-                                            // 清理所有现有特性的技能和健康状态
-                                            foreach (var trait in traitList.ToList())
+                                            var traitsField = fieldInfo.GetValue(pawn.story.traits);
+                                            if (traitsField == __instance)
                                             {
-                                                Log.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                                                Log.Message($"[角色编辑器] 检测到 allTraits.Clear() 调用: {pawn.LabelShort}");
                                                 
-                                                // 1. 技能解绑
-                                                TraitAbilityUtility.OnTraitRemoved(pawn, trait);
+                                                // 清理所有现有特性的技能和健康状态
+                                                foreach (var trait in traitList.ToList())
+                                                {
+                                                    if (trait != null && trait.def != null)
+                                                    {
+                                                        Log.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                                                        
+                                                        // 1. 技能解绑
+                                                        TraitAbilityUtility.OnTraitRemoved(pawn, trait);
+                                                        
+                                                        // 2. 健康状态解绑（新框架）
+                                                        TraitHediffUtility.OnTraitRemoved(pawn, trait);
+                                                        
+                                                        // 3. 移除强制热情
+                                                        RemoveForcedPassions(pawn, trait);
+                                                    }
+                                                }
                                                 
-                                                // 2. 健康状态解绑（新框架）
-                                                TraitHediffUtility.OnTraitRemoved(pawn, trait);
-                                                
-                                                // 3. 移除强制热情
-                                                RemoveForcedPassions(pawn, trait);
+                                                Log.Message($"[角色编辑器] 清理完成");
+                                                return;
                                             }
-                                            
-                                            Log.Message($"[角色编辑器] 清理完成");
-                                            return;
                                         }
                                     }
                                 }
@@ -362,6 +375,13 @@ namespace QING_Traits
         public static void AddTrait_Postfix(Pawn pawn, TraitDef traitDef, TraitDegreeData degreeData, Trait oldTraitToReplace)
         {
             if (pawn == null) return;
+
+            // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
+            // 避免在非游戏状态下访问可能为 null 的游戏对象
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
 
             // ========== 1. 处理替换与移除逻辑 ==========
             if (oldTraitToReplace != null)
@@ -410,6 +430,13 @@ namespace QING_Traits
         {
             if (pawn != null && t != null)
             {
+                // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
+                // 避免在非游戏状态下访问可能为 null 的游戏对象
+                if (Current.ProgramState != ProgramState.Playing)
+                {
+                    return;
+                }
+                
                 // 1. 技能解绑（TraitAbilityExtension）
                 TraitAbilityUtility.OnTraitRemoved(pawn, t);
 

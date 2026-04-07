@@ -677,8 +677,24 @@ namespace QING_Traits
         private bool isDraggingPasteRarity = false;
         private bool isDraggingResetRow = false;
 
-        private enum SettingsTab { General, Traits, Events, AuthorNote, Other }
+        private enum SettingsTab { General, Traits, Events, Other, AuthorNote }
         private SettingsTab currentTab = SettingsTab.General;
+
+        /// <summary>
+        /// 特性设置页面的子模式 - 用于切换不同的编辑视图
+        /// </summary>
+        public enum TraitEditMode
+        {
+            Probability,  // 概率调节模式（默认）
+            Color,        // 颜色设置模式
+            Price,        // 价格设置模式
+            Rarity        // 稀有度设置模式
+        }
+
+        /// <summary>
+        /// 当前特性编辑模式
+        /// </summary>
+        public TraitEditMode currentTraitEditMode = TraitEditMode.Probability;
 
         // 排序模式
         private enum SortMode { Fixed, RefreshRate, Level, Value }

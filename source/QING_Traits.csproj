@@ -127,7 +127,7 @@
     <!-- Utilities 工具类 -->
     <Compile Include="Utilities\LogUtil_日志工具.cs" />
     <Compile Include="Utilities\MarkdownRenderer_Markdown渲染器.cs" />
-    <Compile Include="Utilities\TraitManager_特性管理器.cs" />
+    <Compile Include="Utilities\QING_PerformanceMonitor_性能监控.cs" />
     <Compile Include="Utilities\TraitAbilityUtility_特性能力工具.cs" />
     <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
     <Compile Include="Utilities\TraitWorker_特性工作框架.cs" />
@@ -139,10 +139,9 @@
     <Compile Include="Utilities\BehaviorManager_行为管理工具.cs" />
 
     <!-- CacheSystem 缓存系统 -->
-    <Compile Include="CacheSystem\TraitCacheSystem_特性缓存系统.cs" />
+    <Compile Include="CacheSystem\QING_TraitCache_通用特性缓存.cs" />
     <Compile Include="CacheSystem\GameComponent_TraitCacheManager_特性缓存管理器.cs" />
-    <Compile Include="CacheSystem\TraitBatchProcessor_特性批量处理器.cs" />
-    <Compile Include="CacheSystem\EventManager_事件管理器.cs" />
+    <Compile Include="CacheSystem\GameComponent_TraitCacheManager_OldNamespace_旧版命名空间.cs" />
     <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
     <Compile Include="InteractionWorkers\InteractionWorker_DS.cs" />
 
@@ -297,6 +296,8 @@
     <Compile Include="Patches\Patch_技能遗忘速度.cs" />
     <Compile Include="Patches\Patch_技能描述补丁.cs" />
     <Compile Include="Patches\Patch_特性健康状态免疫补丁.cs" />
+    <Compile Include="Patches\Patch_伤害乘数.cs" />
+    <Compile Include="Patches\Patch_负重倍率.cs" />
 
     <Compile Include="Patches\Patch_情绪化.cs" />
     <Compile Include="Patches\Patch_肉仆.cs" />

@@ -76,6 +76,52 @@
 			<li>Intellectual</li>
 		</requiredWorkTags>
 	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_PXZ</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>破袭者</label>
+				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt; - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
+				<statOffsets>
+					<MeleeDoorDamageFactor MayRequire="Ludeon.RimWorld.Biotech">10</MeleeDoorDamageFactor>
+					<!--对门造成近战伤害乘数-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Melee>3</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<!-- 添加攻击效果扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>BloodLoss</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0.05</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<!-- 仅对敌人生效 -->
+						<meleeOnly>true</meleeOnly>
+						<ignoreExisting>false</ignoreExisting>
+						<!-- 可以叠加 -->
+						<cooldownTicks>600</cooldownTicks>
+						<!-- 无冷却 -->
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+		</requiredWorkTags>
+	</TraitDef>
 
 	
 </Defs>

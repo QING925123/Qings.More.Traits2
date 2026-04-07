@@ -200,6 +200,9 @@ namespace QING_Traits
                 }
             }
             
+            // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+            Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+            
             // 保存设置
             Settings.Write();
         }
@@ -216,13 +219,10 @@ namespace QING_Traits
 
             if (rarityType == TraitRaritySystem.RarityType.Unset)
             {
-                // 未设置状态：移除所有自定义设置，恢复原始配置
+                // 未设置状态：将自定义稀有度设为Unset（保留key以支持循环切换），恢复其他原始配置
                 
-                // 移除自定义稀有度设置
-                if (Settings.CustomTraitRarities.ContainsKey(key))
-                {
-                    Settings.CustomTraitRarities.Remove(key);
-                }
+                // 将自定义稀有度设置为Unset（而不是删除key，这样才能在循环中正确识别Unset状态）
+                Settings.CustomTraitRarities[key] = TraitRaritySystem.RarityType.Unset;
                 
                 // 恢复原始概率值
                 if (Qing_ModSettings.originalCommonalities.TryGetValue(traitDef.degreeDatas.First(d => d.degree == degree), out float originalCommonality))
@@ -256,6 +256,9 @@ namespace QING_Traits
                         allRows[rowIndex] = newRow;
                     }
                 }
+                
+                // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
             }
             else
             {
@@ -281,6 +284,9 @@ namespace QING_Traits
                 // 应用颜色：使用新稀有度的颜色（包括自定义颜色）
                 Color color = rarityCustomSettings?.customColor ?? rarityDef.GetColor();
                 Settings.CustomTraitColors[key] = color;
+
+                // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
 
                 // 更新allRows中的Label，确保特性设置界面显示正确
                 if (allRows != null)
@@ -374,6 +380,8 @@ namespace QING_Traits
                     }
 
                     Settings.CustomTraitColors[key] = newCol;
+                    // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                    Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }
             }
@@ -494,6 +502,8 @@ namespace QING_Traits
                 if (Settings.CustomTraitColors.ContainsKey(key))
                 {
                     Settings.CustomTraitColors.Remove(key);
+                    // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                    Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
                     changed = true;
                 }
             }

@@ -137,7 +137,7 @@
 				<randomDiseaseMtbDays>5</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statOffsets>
-					<CarryingCapacity>0.5</CarryingCapacity>
+					<CarryingCapacity>-20</CarryingCapacity>
 					<!--携带能力-->
 				</statOffsets>
 			</li>

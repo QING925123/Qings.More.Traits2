@@ -26,10 +26,8 @@ namespace QING_Traits
             if (midasTraitDef == null)
                 return ThoughtState.Inactive;
 
-            // 检查是否有弥达斯之心的殖民者
-            // 每次调用都重新检查，确保及时更新
-            bool hasMidasColonist = PawnsFinder.AllMaps_FreeColonists
-                .Any(pawn => pawn?.story?.traits?.HasTrait(midasTraitDef) == true);
+            // 检查是否有弥达斯之心的殖民者（使用缓存系统优化）
+            bool hasMidasColonist = QING_TraitCache.HasTraitInColony("QING_MDSZX");
 
             if (!hasMidasColonist)
                 return ThoughtState.Inactive;

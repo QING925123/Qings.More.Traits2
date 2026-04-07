@@ -12,8 +12,8 @@ namespace QING_Traits
 
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            // 1. 检查特性
-            if (!p.story.traits.HasTrait(TraitDef.Named("QING_DL")))
+            // 1. 检查特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(p, "QING_DL"))
                 return ThoughtState.Inactive;
 
             // 2. 检查是否独处

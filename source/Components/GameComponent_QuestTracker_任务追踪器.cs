@@ -170,9 +170,8 @@ namespace QING_Traits
             // 遍历所有殖民者
             foreach (var pawn in PawnsFinder.AllMaps_FreeColonistsSpawned)
             {
-                // 检查是否具有任务狂特性
-                var mxzTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_MXZ");
-                if (mxzTraitDef != null && pawn.story?.traits?.HasTrait(mxzTraitDef) == true)
+                // 检查是否具有任务狂特性（使用缓存系统优化，O(1)查找）
+                if (QING_TraitCache.HasTrait(pawn, "QING_MXZ"))
                 {
                     // 检查pawn是否有心情系统
                     if (pawn.needs?.mood?.thoughts?.memories != null)

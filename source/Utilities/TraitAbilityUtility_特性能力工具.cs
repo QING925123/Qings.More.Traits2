@@ -6,6 +6,28 @@ namespace QING_Traits
 {
     public static class TraitAbilityUtility
     {
+        /// <summary>
+        /// 待处理能力赋予队列：存储因 abilities 组件未初始化而延迟处理的Pawn和特性信息
+        /// 用于快速开始等场景下确保能力正确赋予
+        /// </summary>
+        private static readonly List<PendingAbilityData> pendingAbilityPawns = new List<PendingAbilityData>();
+
+        /// <summary>
+        /// 待处理能力数据结构
+        /// </summary>
+        private class PendingAbilityData
+        {
+            public Pawn pawn;
+            public TraitDef traitDef;
+            public int degree;
+
+            public PendingAbilityData(Pawn pawn, TraitDef traitDef, int degree)
+            {
+                this.pawn = pawn;
+                this.traitDef = traitDef;
+                this.degree = degree;
+            }
+        }
 
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
@@ -22,11 +44,15 @@ namespace QING_Traits
             var ext = trait.def.GetModExtension<TraitAbilityExtension>();
             if (ext == null || ext.abilities == null) return;
 
-            // 如果 abilities 组件还未初始化，延迟处理
+            // 如果 abilities 组件还未初始化，加入待处理队列（关键修复）
             if (pawn.abilities == null)
             {
+                // 将该Pawn和特性信息加入待处理队列
+                pendingAbilityPawns.Add(new PendingAbilityData(pawn, trait.def, trait.Degree));
+
                 if (Qing_Mod.Settings.ShowDebugLog)
-                    Log.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，跳过技能赋予");
+                    Log.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，已加入待处理队列（特性: {trait.def.defName}）");
+
                 return;
             }
 
@@ -59,7 +85,89 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 处理待处理能力赋予队列
+        /// 在游戏组件初始化完成后调用，确保快速开始时所有特性能力都能正确赋予
+        /// 性能优化：使用倒序遍历 + RemoveAt(i) 实现 O(n) 复杂度（原方案为 O(n²)）
+        /// </summary>
+        public static void ProcessPendingAbilities()
+        {
+            if (pendingAbilityPawns.Count == 0) return;
+
+            int processedCount = 0;
+
+            // 倒序遍历：允许在遍历过程中安全移除元素，避免 O(n²) 的 List.Remove() 开销
+            for (int i = pendingAbilityPawns.Count - 1; i >= 0; i--)
+            {
+                var data = pendingAbilityPawns[i];
+
+                // 检查Pawn是否有效且已初始化完成
+                if (data.pawn == null || data.pawn.Destroyed || data.pawn.Dead)
+                {
+                    pendingAbilityPawns.RemoveAt(i);
+                    continue;
+                }
+
+                // 检查abilities组件是否已初始化
+                if (data.pawn.abilities == null)
+                {
+                    continue; // 仍未初始化，等待下次处理
+                }
+
+                // 检查特性是否仍然存在
+                if (data.pawn.story?.traits?.allTraits == null)
+                {
+                    pendingAbilityPawns.RemoveAt(i);
+                    continue;
+                }
+
+                // 查找对应的特性实例
+                Trait targetTrait = data.pawn.story.traits.allTraits.FirstOrDefault(t => t.def == data.traitDef && t.Degree == data.degree);
+                if (targetTrait == null)
+                {
+                    pendingAbilityPawns.RemoveAt(i);
+                    continue;
+                }
+
+                // 获取特性能力扩展配置
+                var ext = targetTrait.def.GetModExtension<TraitAbilityExtension>();
+                if (ext == null || ext.abilities == null)
+                {
+                    pendingAbilityPawns.RemoveAt(i);
+                    continue;
+                }
+
+                // 赋予所有能力
+                foreach (var abilityDef in ext.abilities)
+                {
+                    // 检查是否已经拥有该技能（避免重复赋予）
+                    if (data.pawn.abilities.GetAbility(abilityDef) == null)
+                    {
+                        GiveAbility(data.pawn, abilityDef);
+
+                        if (Qing_Mod.Settings.ShowDebugLog)
+                            Log.Message($"[TraitAbility] 延迟赋予成功: {data.pawn.LabelShort} 获得技能 {abilityDef.defName}");
+                    }
+                }
+
+                processedCount++;
+                pendingAbilityPawns.RemoveAt(i); // O(1) 移除，整体复杂度 O(n)
+            }
+
+            if (processedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
+                Log.Message($"[TraitAbility] 待处理队列处理完成: 成功处理 {processedCount} 个角色的能力赋予");
+        }
+
+        /// <summary>
+        /// 清空待处理能力队列（游戏加载或新游戏时调用）
+        /// </summary>
+        public static void ClearPendingAbilities()
+        {
+            pendingAbilityPawns.Clear();
+        }
+
+        /// <summary>
         /// 清理孤儿技能：没有对应特性但由本mod添加的技能
+        /// 性能优化：预构建基因技能集合，将嵌套遍历从 O(技能数×基因数) 降至 O(技能数+基因数)
         /// </summary>
         public static void CleanupOrphanedAbilities(Pawn pawn)
         {
@@ -70,7 +178,7 @@ namespace QING_Traits
             foreach (var trait in pawn.story.traits.allTraits)
             {
                 if (trait == null || trait.Suppressed) continue;
-                
+
                 var ext = trait.def.GetModExtension<TraitAbilityExtension>();
                 if (ext?.abilities != null)
                 {
@@ -79,6 +187,25 @@ namespace QING_Traits
                         if (abilityDef != null)
                         {
                             traitAbilityDefs.Add(abilityDef);
+                        }
+                    }
+                }
+            }
+
+            // 性能优化：预构建活跃基因提供的技能集合（一次性遍历，后续 O(1) 查找）
+            var geneAbilityDefs = new HashSet<AbilityDef>();
+            if (pawn.genes != null)
+            {
+                foreach (var gene in pawn.genes.GenesListForReading)
+                {
+                    if (gene.Active && gene.def.abilities != null)
+                    {
+                        foreach (var geneAbility in gene.def.abilities)
+                        {
+                            if (geneAbility != null)
+                            {
+                                geneAbilityDefs.Add(geneAbility);
+                            }
                         }
                     }
                 }
@@ -94,34 +221,34 @@ namespace QING_Traits
             foreach (var ability in abilitiesToCheck)
             {
                 if (ability == null || ability.def == null) continue;
-                
+
                 // 检查这个技能是否由本mod的特性添加
                 // 1. 检查是否在当前特性的技能列表中
                 bool hasCorrespondingTrait = traitAbilityDefs.Contains(ability.def);
-                
+
                 // 2. 检查引用计数
                 int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, ability.def);
-                
+
                 // 3. 检查是否是本mod添加的技能（通过技能defName前缀）
                 bool isOurModAbility = ability.def.defName.StartsWith("QING_");
-                
+
                 // 情况1：技能在我们的mod能力列表中，但没有对应特性
                 // 情况2：技能有引用计数（由我们mod管理），但没有对应特性
                 // 情况3：技能是我们mod的能力，但没有对应特性
                 if ((isOurModAbility || refCount > 0) && !hasCorrespondingTrait)
                 {
-                    // 安全检查：如果该技能由基因强制提供，则不能移除
-                    if (pawn.genes != null && pawn.genes.GenesListForReading.Any(g => g.Active && g.def.abilities != null && g.def.abilities.Contains(ability.def)))
+                    // 安全检查：如果该技能由基因强制提供，则不能移除（O(1) HashSet 查找）
+                    if (geneAbilityDefs.Contains(ability.def))
                     {
                         continue;
                     }
-                    
+
                     // 安全检查：如果是灵能，通常不应由特性移除逻辑直接删除
                     if (ability.def.IsPsycast)
                     {
                         continue;
                     }
-                    
+
                     abilitiesToRemove.Add(ability.def);
                 }
             }

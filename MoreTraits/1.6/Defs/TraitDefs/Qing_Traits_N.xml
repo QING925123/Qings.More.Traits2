@@ -367,9 +367,12 @@
 			<li>
 				<label>强健体魄</label>
 				<description>{PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。\n\n&lt;color=#00FF00&gt;【状态】\n - 「免疫」常见疾病（流感/疟疾）&lt;/color&gt;</description>
+				<statOffsets>
+			
+				 <CarryingCapacity>20</CarryingCapacity>
+			     <!--携带能力-->
+				</statOffsets>
 				<statFactors>
-					<CarryingCapacity>1.2</CarryingCapacity>
-					<!--携带能力-->
 					<RestFallRateFactor>0.85</RestFallRateFactor>
 				</statFactors>
 			</li>

@@ -175,6 +175,8 @@ namespace QING_Traits
             if (Widgets.ButtonText(new Rect(inRect.width - btnW, footerY, btnW, FooterHeight), "Accept".Translate()))
             {
                 Qing_Mod.Settings.CustomTraitColors[key] = curColor;
+                // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
                 Qing_Mod.Settings.Write();
                 Close();
             }

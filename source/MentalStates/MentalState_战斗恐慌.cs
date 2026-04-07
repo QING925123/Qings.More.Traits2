@@ -113,8 +113,8 @@ namespace QING_Traits.MentalStates
         /// </summary>
         public override bool StateCanOccur(Pawn pawn)
         {
-            // 检查基本条件
-            if (!pawn.Spawned || pawn.story == null || !pawn.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_CSYJ", false)))
+            // 检查基本条件（使用缓存系统优化）
+            if (!pawn.Spawned || !QING_TraitCache.HasTrait(pawn, "QING_CSYJ"))
             {
                 return false;
             }

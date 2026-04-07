@@ -51,6 +51,9 @@ namespace QING_Traits
             Instance = this;
             base.FinalizeInit();
 
+            // 初始化缓存系统（统一性能优化核心）
+            QING_TraitCache.ClearAllCaches();
+
             // 初始化条件检测器注册中心
             ConditionCheckerRegistry.Initialize();
 
@@ -116,8 +119,17 @@ namespace QING_Traits
                     Log.Message($"[HediffExtension] 处理了待注册角色队列");
             }
 
+            // 处理待处理能力赋予队列（关键修复：确保快速开始时所有特性能力都能正确赋予）
+            TraitAbilityUtility.ProcessPendingAbilities();
+
             // 重新扫描所有角色
             RescanAllPawns();
+
+            // 全面能力赋予扫描（关键修复：确保快速开始时所有特性能力都能正确赋予）
+            // 由于快速开始时 ProgramState 尚未进入 Playing，GainTrait 补丁会跳过事件触发
+            // 导致 TraitAbilityUtility.OnTraitAdded 从未被执行，pendingAbilityPawns 队列为空
+            // 因此需要像 RescanAllPawns 一样直接扫描所有 Pawn 来赋予缺失的能力
+            EnsureAllPawnAbilities();
 
             // 对所有实例触发即时检查，确保健康状态正确附加
             if (RuntimeInstances != null)
@@ -140,6 +152,12 @@ namespace QING_Traits
             Instance = this;
             base.StartedNewGame();
 
+            // 清空缓存系统（新游戏开始）
+            QING_TraitCache.ClearAllCaches();
+
+            // 清空待处理能力队列（新游戏开始时重置）
+            TraitAbilityUtility.ClearPendingAbilities();
+
             // 应用价格偏移设置
             Qing_Mod.Settings?.ApplyPriceSettings();
 
@@ -154,6 +172,12 @@ namespace QING_Traits
         {
             Instance = this;
             base.LoadedGame();
+
+            // 清空缓存系统（存档加载后重新开始）
+            QING_TraitCache.ClearAllCaches();
+
+            // 清空待处理能力队列（加载存档时重置，避免残留数据）
+            TraitAbilityUtility.ClearPendingAbilities();
 
             // 应用价格偏移设置
             Qing_Mod.Settings?.ApplyPriceSettings();
@@ -230,6 +254,13 @@ namespace QING_Traits
 
             // 使用间隔检查优化性能
             if (!GenTicks.IsTickInterval(BaseCheckInterval)) return;
+
+            // 定期清理缓存中的无效数据（每60刻清理一次）
+            QING_TraitCache.CleanupInvalidData();
+
+            // 定期全面能力扫描（关键修复：确保快速开始时所有特性能力都能正确赋予）
+            // 即使 FinalizeInit 时 Pawn 未完全初始化，这里会持续尝试直到成功
+            EnsureAllPawnAbilities();
 
             // 确保 RuntimeInstances 不为 null
             if (RuntimeInstances == null)
@@ -316,6 +347,71 @@ namespace QING_Traits
                     RuntimeInstances.Add(new TraitHediffRuntimeInstance(pawn, trait.def, ext));
                 }
             }
+        }
+
+        /// <summary>
+        /// 全面能力赋予扫描：扫描所有地图上的所有Pawn，确保拥有TraitAbilityExtension的特性都正确赋予了对应的能力
+        /// 这是快速开始等场景的最终保障：由于GainTrait补丁在ProgramState非Playing时会跳过事件触发
+        /// 导致OnTraitAdded从未被调用，pendingAbilityPawns队列为空，因此需要直接扫描来赋予缺失的能力
+        /// </summary>
+        public void EnsureAllPawnAbilities()
+        {
+            if (Current.ProgramState != ProgramState.Playing) return;
+
+            var maps = Find.Maps;
+            if (maps == null) return;
+
+            int totalGranted = 0;
+
+            foreach (var map in maps)
+            {
+                if (map?.mapPawns == null) continue;
+
+                var allPawns = map.mapPawns.AllPawnsSpawned;
+                if (allPawns == null) continue;
+
+                foreach (var pawn in allPawns)
+                {
+                    // 跳过无效Pawn
+                    if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
+                    // abilities组件必须已初始化
+                    if (pawn.abilities == null) continue;
+                    // 必须有特性
+                    if (pawn.story?.traits?.allTraits == null) continue;
+
+                    foreach (var trait in pawn.story.traits.allTraits)
+                    {
+                        if (trait == null || trait.Suppressed) continue;
+
+                        var ext = trait.def?.GetModExtension<TraitAbilityExtension>();
+                        if (ext == null || ext.abilities == null) continue;
+
+                        foreach (var abilityDef in ext.abilities)
+                        {
+                            if (abilityDef == null) continue;
+
+                            // 检查是否已经拥有该技能
+                            if (pawn.abilities.GetAbility(abilityDef) == null)
+                            {
+                                // 增加引用计数
+                                Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
+                                // 赋予技能
+                                pawn.abilities.GainAbility(abilityDef);
+                                totalGranted++;
+
+                                if (Qing_Mod.Settings?.ShowDebugLog == true)
+                                    Log.Message($"[HediffExtension.EnsureAbilities] 为 {pawn.LabelShort} 赋予技能: {abilityDef.defName} (来源特性: {trait.def.defName})");
+                            }
+                        }
+                    }
+
+                    // 清理孤儿技能
+                    TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
+                }
+            }
+
+            if (totalGranted > 0 && Qing_Mod.Settings?.ShowDebugLog == true)
+                Log.Message($"[HediffExtension.EnsureAbilities] 全面扫描完成: 共赋予 {totalGranted} 个缺失的能力");
         }
 
         /// <summary>
@@ -470,6 +566,13 @@ namespace QING_Traits
         private static void ProcessPawnHealthStates(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null) return;
+
+            // 在剧本编辑器场景中，完全跳过健康状态处理
+            // 因为此时游戏还没有开始，角色也没有完全初始化
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
 
             var allTraits = pawn.story.traits.allTraits;
             if (allTraits == null) return;

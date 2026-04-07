@@ -54,8 +54,8 @@ namespace QING_Traits
             if (wzzzTraitDef == null)
                 return ThoughtState.Inactive;
 
-            // 检查是否拥有物质主义特性
-            if (p.story?.traits == null || !p.story.traits.HasTrait(wzzzTraitDef))
+            // 检查是否拥有物质主义特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(p, "QING_WZZY"))
                 return ThoughtState.Inactive;
 
             // 计算白银数量（使用缓存优化性能）
@@ -160,9 +160,8 @@ namespace QING_Traits
             if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
                 return;
 
-            // 检查谈判者是否拥有物质主义特性
-            if (playerNegotiator.story?.traits == null || 
-                !playerNegotiator.story.traits.HasTrait(wzzzTraitDef))
+            // 检查谈判者是否拥有物质主义特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(playerNegotiator, "QING_WZZY"))
                 return;
 
             // 检查是否有心情系统

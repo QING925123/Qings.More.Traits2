@@ -15,8 +15,8 @@ namespace QING_Traits
         /// </summary>
         public override float RandomSelectionWeight(Pawn initiator, Pawn recipient)
         {
-            // 检查initiator是否有毒舌特性
-            if (!initiator.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_DS")))
+            // 检查initiator是否有毒舌特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(initiator, "QING_DS"))
                 return 0f;
 
             // 检查两个Pawn是否相互认识

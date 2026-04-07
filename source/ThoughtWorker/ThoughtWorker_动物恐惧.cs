@@ -23,7 +23,8 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            if (!p.story.traits.HasTrait(traitDef))
+            // 检查是否拥有动物恐惧特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(p, "QING_DWKJ"))
             {
                 return ThoughtState.Inactive;
             }

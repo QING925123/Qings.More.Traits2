@@ -43,8 +43,8 @@ namespace QING_Traits
                 return;
             }
 
-            // 检查击杀者是否拥有灵体捕手特性
-            if (!killer.story.traits.HasTrait(ltbsTraitDef))
+            // 检查击杀者是否拥有灵体捕手特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(killer, "QING_LTBS"))
             {
                 return;
             }
@@ -97,8 +97,8 @@ namespace QING_Traits
             // 检查是否是金属恐怖植入物
             if (hediff.def.defName == "MetalhorrorImplant")
             {
-                // 检查角色是否拥有灵体捕手特性
-                if (pawn?.story != null && pawn.story.traits.HasTrait(ltbsTraitDef))
+                // 检查角色是否拥有灵体捕手特性（使用缓存系统优化）
+                if (QING_TraitCache.HasTrait(pawn, "QING_LTBS"))
                 {
                     // 显示已免疫消息
                     Messages.Message("QING_LTBS_ImmuneMessage".Translate(pawn.LabelShort, pawn), MessageTypeDefOf.PositiveEvent);
@@ -161,8 +161,8 @@ namespace QING_Traits
                 return true;
             }
 
-            // 检查是否拥有灵体捕手特性
-            if (pawn.story.traits.HasTrait(ltbsTraitDef))
+            // 检查是否拥有灵体捕手特性（使用缓存系统优化）
+            if (QING_TraitCache.HasTrait(pawn, "QING_LTBS"))
             {
                 // 如果拥有灵体捕手特性，阻止添加金属恐怖植入物
                 return false;

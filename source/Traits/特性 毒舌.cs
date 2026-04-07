@@ -50,7 +50,7 @@ namespace QING_Traits
                     if (__result && __instance != null)
                     {
                         // 获取pawn对象
-                        if (pawnField.GetValue(__instance) is Pawn pawn && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(dsTraitDef))
+                        if (pawnField.GetValue(__instance) is Pawn pawn && QING_TraitCache.HasTrait(pawn, "QING_DS"))
                         {
                             // 检查 pawn.needs 和 pawn.needs.mood 是否存在
                             if (pawn.needs?.mood?.thoughts?.memories != null)

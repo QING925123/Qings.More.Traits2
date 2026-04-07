@@ -715,7 +715,7 @@ namespace QING_Traits
             TraitRaritySystem.RarityType currentRarity;
             TraitRaritySystem.TraitRarityDef rarityDef = null;
             
-            // 判断：是否有用户自定义设置
+            // 判断：是否有用户自定义设置（包括显式设置为Unset的情况）
             bool hasCustomSetting = Settings.CustomTraitRarities.ContainsKey(key);
             
             // 获取XML中配置的稀有度（不包含用户自定义）
@@ -723,9 +723,13 @@ namespace QING_Traits
             
             if (hasCustomSetting)
             {
-                // 有自定义设置，使用用户设置的稀有度
+                // 有自定义设置（包括Unset状态），直接使用用户设置的值
                 currentRarity = Settings.CustomTraitRarities[key];
-                rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
+                // 只有非Unset时才获取稀有度定义
+                if (currentRarity != TraitRaritySystem.RarityType.Unset)
+                {
+                    rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(currentRarity);
+                }
             }
             else
             {
@@ -770,48 +774,36 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.UpperLeft;
             cursorX += colCurrentRarityWidth + gap;
 
-            // 设置按钮：循环切换稀有度
+            // 设置按钮：循环切换稀有度（支持所有等级自由循环）
             Rect setButtonRect = new(cursorX, rect.y + 6f, colSetWidth, 22f);
             if (Widgets.ButtonText(setButtonRect, "QING_Settings_Btn_SetRarity".Translate()))
             {
-                // 确定下一个稀有度
-                TraitRaritySystem.RarityType nextRarity;
+                // 定义完整的等级列表（按循环顺序排列）
+                List<TraitRaritySystem.RarityType> allRarities = new List<TraitRaritySystem.RarityType>
+                {
+                    TraitRaritySystem.RarityType.Unset,
+                    TraitRaritySystem.RarityType.B,
+                    TraitRaritySystem.RarityType.N,
+                    TraitRaritySystem.RarityType.R,
+                    TraitRaritySystem.RarityType.SR,
+                    TraitRaritySystem.RarityType.SSR,
+                    TraitRaritySystem.RarityType.UR
+                };
                 
-                if (currentRarity == TraitRaritySystem.RarityType.Unset)
+                // 找到当前等级在列表中的索引
+                int currentIndex = allRarities.IndexOf(currentRarity);
+                
+                // 安全检查：如果找不到当前等级（理论上不应该发生），从第一个开始
+                if (currentIndex < 0 || currentIndex >= allRarities.Count)
                 {
-                    // 当前是未设置，切换到B
-                    nextRarity = TraitRaritySystem.RarityType.B;
+                    currentIndex = 0;
                 }
-                else if (currentRarity == TraitRaritySystem.RarityType.B)
-                {
-                    nextRarity = TraitRaritySystem.RarityType.N;
-                }
-                else if (currentRarity == TraitRaritySystem.RarityType.N)
-                {
-                    nextRarity = TraitRaritySystem.RarityType.R;
-                }
-                else if (currentRarity == TraitRaritySystem.RarityType.R)
-                {
-                    nextRarity = TraitRaritySystem.RarityType.SR;
-                }
-                else if (currentRarity == TraitRaritySystem.RarityType.SR)
-                {
-                    nextRarity = TraitRaritySystem.RarityType.SSR;
-                }
-                else if (currentRarity == TraitRaritySystem.RarityType.SSR)
-                {
-                    nextRarity = TraitRaritySystem.RarityType.UR;
-                }
-                else if (currentRarity == TraitRaritySystem.RarityType.UR)
-                {
-                    // 当前是UR，切换回未设置（重置）
-                    nextRarity = TraitRaritySystem.RarityType.Unset;
-                }
-                else
-                {
-                    // 其他情况，默认未设置
-                    nextRarity = TraitRaritySystem.RarityType.Unset;
-                }
+                
+                // 计算下一个等级的索引（循环）
+                int nextIndex = (currentIndex + 1) % allRarities.Count;
+                
+                // 获取下一个等级
+                TraitRaritySystem.RarityType nextRarity = allRarities[nextIndex];
                 
                 // 应用新的稀有度
                 ApplyRarityToTrait(row.Def, row.Data.degree, nextRarity);

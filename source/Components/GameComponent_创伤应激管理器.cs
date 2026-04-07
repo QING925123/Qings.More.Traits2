@@ -80,19 +80,13 @@ namespace QING_Traits.Components
         /// </summary>
         private void TryTriggerCombatPanic()
         {
-            // 获取所有拥有创伤应激特性的角色
+            // 获取所有拥有创伤应激特性的角色（使用缓存系统优化）
             List<Pawn> allPawns = PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer).ToList();
-            TraitDef csyjTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_CSYJ");
-
-            if (csyjTraitDef == null)
-            {
-                return;
-            }
 
             foreach (Pawn pawn in allPawns)
             {
-                // 检查角色是否拥有创伤应激特性
-                if (pawn.story == null || !pawn.story.traits.HasTrait(csyjTraitDef))
+                // 检查角色是否拥有创伤应激特性（使用缓存系统优化，O(1)查找）
+                if (!QING_TraitCache.HasTrait(pawn, "QING_CSYJ"))
                 {
                     continue;
                 }

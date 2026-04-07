@@ -1072,11 +1072,17 @@
 		<degreeDatas>
 			<li>
 				<label>活体货舱</label>
-				<description>在{PAWN_nameDef}的脊柱两侧排列着12组晶状体器官，这些来自远古外星科技的生物装置能够极大的提升殖民者的携带能力。殖民地流传着{PAWN_pronoun}曾独自搬空整个机械族突袭点的传说——尽管医疗部坚称那只是某种集体幻觉。\n\n&lt;color=#00FF00&gt; - 无法从事搬运工作&lt;/color&gt;
+				<description>在{PAWN_nameDef}的脊柱两侧排列着多组晶状体器官，这些来自远古外星科技的生物装置能够极大的提升殖民者的携带能力。殖民地流传着{PAWN_pronoun}曾独自搬空整个机械族突袭点的传说——尽管医疗部坚称那只是某种集体幻觉。\n\n&lt;color=#00FF00&gt; - 无法从事搬运工作&lt;/color&gt;
 				</description>
+				<statOffsets>
+			
+				 <CarryingCapacity>75</CarryingCapacity>
+				 <!--携带能力-->
+				 
+				</statOffsets>
 				<statFactors>
-					<CarryingCapacity>5</CarryingCapacity>
-					<!--携带能力-->
+				<QING_CarryingCapacityFactor>2</QING_CarryingCapacityFactor> 
+                 <!-- 负重倍率 -->
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -1283,7 +1289,7 @@
 		<degreeDatas>
 			<li>
 				<label>生体技师</label>
-				<description>[PAWN_nameDef]精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外。对[PAWN_pronoun]而言，身体是一组可实时编辑的加密信息，而[PAWN_pronoun]自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而[PAWN_pronoun]自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
 				<statOffsets>
 					<GlobalLearningFactor>0.05</GlobalLearningFactor>
 					<!--全局学习系数-->

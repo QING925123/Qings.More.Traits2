@@ -75,40 +75,90 @@ namespace QING_Traits
         /// <param name="inRect">绘制区域</param>
         private void DoTraitSettings(Rect inRect)
         {
-            if (allRows == null)
+            // 防御性初始化检查：不仅判断null，还验证数据完整性
+            int expectedCount = DefDatabase<RimWorld.TraitDef>.DefCount;
+            bool needRebuild = allRows == null || allRows.Count == 0;
+            
+            if (!needRebuild && expectedCount > 10 && allRows.Count < expectedCount * 0.5)
             {
-                allRows = [];
-                HashSet<string> sources = [];
+                needRebuild = true;
+                Log.Warning($"[QING_Traits] 特性设置页面数据异常：DefDatabase有{expectedCount}个定义，但allRows只有{allRows.Count}行，触发重建");
+            }
 
-                foreach (RimWorld.TraitDef def in DefDatabase<RimWorld.TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
+            if (needRebuild)
+            {
+                try
                 {
-                    string sourceName = def.modContentPack?.Name ?? "Unknown";
-                    sources.Add(sourceName);
+                    allRows = [];
+                    HashSet<string> sources = [];
+                    int failCount = 0;
 
-                    foreach (var data in def.degreeDatas)
+                    foreach (RimWorld.TraitDef def in DefDatabase<RimWorld.TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
                     {
-                        string rawLabel = !data.label.NullOrEmpty() ? data.label : def.label;
+                        string sourceName = def.modContentPack?.Name ?? "Unknown";
+                        sources.Add(sourceName);
 
-                        Qing_ModSettings.originalCommonalities.TryGetValue(data, out float original);
-
-                        allRows.Add(new TraitRowData
+                        foreach (var data in def.degreeDatas)
                         {
-                            Def = def,
-                            Data = data,
-                            Label = rawLabel,
-                            OriginalLabel = rawLabel,
-                            PlainLabel = rawLabel.StripTags(),
-                            ModSource = sourceName,
-                            Tooltip = GetDetailedTraitTip(def, data),
-                            OriginalCommonality = original
-                        });
+                            try
+                            {
+                                string rawLabel = !data.label.NullOrEmpty() ? data.label : def.label;
+
+                                Qing_ModSettings.originalCommonalities.TryGetValue(data, out float original);
+
+                                allRows.Add(new TraitRowData
+                                {
+                                    Def = def,
+                                    Data = data,
+                                    Label = rawLabel,
+                                    OriginalLabel = rawLabel,
+                                    PlainLabel = rawLabel.StripTags(),
+                                    ModSource = sourceName,
+                                    Tooltip = GetDetailedTraitTip(def, data),
+                                    OriginalCommonality = original
+                                });
+                            }
+                            catch (System.Exception ex)
+                            {
+                                // 单个特性加载失败不影响其他特性，用回退数据填充
+                                // 记录详细错误信息以便调试
+                                Log.Warning($"[QING_Traits] 特性 '{def.defName}' (degree: {data.degree}) 详细提示获取失败: {ex.Message}");
+                                failCount++;
+                                string fallbackLabel = !data.label.NullOrEmpty() ? TraitRaritySystem.TraitColorLoader.StripColorTags(data.label) : def.label;
+                                allRows.Add(new TraitRowData
+                                {
+                                    Def = def,
+                                    Data = data,
+                                    Label = fallbackLabel,
+                                    OriginalLabel = fallbackLabel,
+                                    PlainLabel = fallbackLabel,
+                                    ModSource = sourceName,
+                                    Tooltip = def.description ?? "",
+                                    OriginalCommonality = Qing_ModSettings.originalCommonalities.TryGetValue(data, out float orig) ? orig : 1f
+                                });
+                            }
+                        }
                     }
+
+                    if (failCount > 0)
+                    {
+                        Log.Warning($"[QING_Traits] 特性设置页面：{failCount}个特性的详细提示获取失败，已使用回退数据");
+                    }
+
+                    allRows = [.. allRows
+                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                        .ThenBy(r => r.PlainLabel)];
+                    modSources = [.. sources.OrderBy(s => s)];
+                    modSources.Insert(0, "All");
+
+                    Log.Message($"[QING_Traits] 特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
                 }
-                allRows = [.. allRows
-                    .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
-                    .ThenBy(r => r.PlainLabel)];
-                modSources = [.. sources.OrderBy(s => s)];
-                modSources.Insert(0, "All");
+                catch (System.Exception ex)
+                {
+                    Log.Error($"[QING_Traits] 特性设置页面初始化完全失败！错误: {ex.Message}\n堆栈: {ex.StackTrace}");
+                    if (allRows == null) allRows = [];
+                    if (modSources == null) modSources = ["All"];
+                }
             }
 
             // 处理鼠标释放，结束拖动
@@ -188,6 +238,9 @@ namespace QING_Traits
                 Settings.ApplySettings();
                 Settings.ApplyPriceSettings();
                 Settings.Write();
+                
+                // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
+                Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
                 
                 // 重置所有行的Label为原始标签
                 if (allRows != null)

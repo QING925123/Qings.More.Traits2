@@ -133,6 +133,13 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
 
+            // 在剧本编辑器场景中，完全跳过健康状态处理
+            // 因为此时游戏还没有开始，角色也没有完全初始化
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
+
             // 1. 清理已失效的受影响目标
             CleanupAffectedPawns();
 
@@ -171,7 +178,7 @@ namespace QING_Traits
                     // 对于自管理健康状态，框架不管理生命周期
                     if (isSelfManaged)
                     {
-                        if (!pawn.health.hediffSet.HasHediff(config.hediffDef))
+                        if (pawn.health != null && pawn.health.hediffSet != null && !pawn.health.hediffSet.HasHediff(config.hediffDef))
                         {
                             ApplyToPawn(pawn, config, isForced);
                         }
@@ -719,6 +726,9 @@ namespace QING_Traits
         {
             if (config.hediffDef == null || !IsValidTarget(target, config, isForced)) return;
 
+            // 检查target.health是否为null
+            if (target.health == null || target.health.hediffSet == null) return;
+
             // 确定身体部位
             BodyPartRecord part = GetTargetBodyPart(target, config);
 
@@ -987,7 +997,7 @@ namespace QING_Traits
         /// </summary>
         private void RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
         {
-            if (target?.health?.hediffSet == null || hediffDef == null) return;
+            if (target == null || target.health == null || target.health.hediffSet == null || hediffDef == null) return;
 
             var hediffsToRemove = new List<Hediff>();
 

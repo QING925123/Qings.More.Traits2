@@ -33,6 +33,28 @@ namespace QING_Traits.Patches
         private static readonly Dictionary<int, (float Factor, int LastUpdateTick)> globalPawnCache = new();
 
         /// <summary>
+        /// 快速跳过集合：记录已确认factor=1f（无耐打特性）的Pawn ID
+        /// 对于大多数普通殖民者，可直接O(1)跳过缓存查找和Stat计算
+        /// </summary>
+        private static readonly HashSet<int> confirmedNeutralPawns = new();
+
+        /// <summary>
+        /// 缓存清理访问计数器，每达到CleanupInterval时触发一次抽样清理
+        /// </summary>
+        private static int accessCounter = 0;
+
+        /// <summary>
+        /// 缓存清理触发间隔（访问次数）
+        /// </summary>
+        private const int CleanupInterval = 1000;
+
+        /// <summary>
+        /// 缓存条目最大存活时间（游戏刻），超过此时间未更新的条目将被视为废弃并清理
+        /// 约60000 tick ≈ 1个游戏天（假设60tick/秒）
+        /// </summary>
+        private const int CacheEntryMaxAge = 60000;
+
+        /// <summary>
         /// 缓存更新间隔（游戏刻）
         /// 用于控制缓存刷新频率，避免频繁计算
         /// </summary>
@@ -80,7 +102,22 @@ namespace QING_Traits.Patches
             }
 
             int pawnId = pawn.thingIDNumber;
+
+            // 🚀 超快速路径：已知此Pawn无耐打特性（factor=1f），直接跳过所有计算
+            if (confirmedNeutralPawns.Contains(pawnId))
+            {
+                return 1f;
+            }
+
             int currentTick = GenTicks.TicksGame;
+
+            // 🧹 抽样清理：每CleanupInterval次访问触发一次缓存清理，防止长期游戏内存膨胀
+            accessCounter++;
+            if (accessCounter >= CleanupInterval)
+            {
+                accessCounter = 0;
+                CleanupInvalidEntries(currentTick);
+            }
 
             // 检查缓存是否存在且有效
             if (globalPawnCache.TryGetValue(pawnId, out var cacheEntry))
@@ -97,8 +134,9 @@ namespace QING_Traits.Patches
                 cachedBodyPartMaxHealthFactorStat = DefDatabase<StatDef>.GetNamedSilentFail(StatDefName);
                 if (cachedBodyPartMaxHealthFactorStat == null)
                 {
-                    // 缓存默认值1f
+                    // 缓存默认值1f并标记为中性
                     globalPawnCache[pawnId] = (1f, currentTick);
+                    confirmedNeutralPawns.Add(pawnId);
                     return 1f;
                 }
             }
@@ -112,17 +150,60 @@ namespace QING_Traits.Patches
             // 更新缓存
             globalPawnCache[pawnId] = (factor, currentTick);
 
+            // 根据factor值维护快速跳过集合
+            if (Mathf.Approximately(factor, 1f))
+            {
+                // factor=1f，标记为中性，下次直接跳过
+                confirmedNeutralPawns.Add(pawnId);
+            }
+            else
+            {
+                // factor≠1f，从中性集合中移除（如果之前曾被标记）
+                confirmedNeutralPawns.Remove(pawnId);
+            }
+
             return factor;
         }
 
         /// <summary>
-        /// 清除指定Pawn的缓存
+        /// 清除指定Pawn的缓存（同时清除快速跳过标记）
         /// </summary>
         public static void ClearCache(Pawn pawn)
         {
             if (pawn != null)
             {
-                globalPawnCache.Remove(pawn.thingIDNumber);
+                int id = pawn.thingIDNumber;
+                globalPawnCache.Remove(id);
+                confirmedNeutralPawns.Remove(id);
+            }
+        }
+
+        /// <summary>
+        /// 清理缓存中超过最大存活时间的废弃条目
+        /// 用于防止长期游戏后字典无限膨胀导致内存泄漏
+        /// </summary>
+        /// <param name="currentTick">当前游戏刻</param>
+        private static void CleanupInvalidEntries(int currentTick)
+        {
+            // 计算过期阈值：早于此时间的条目视为废弃
+            int expiryThreshold = currentTick - CacheEntryMaxAge;
+
+            // 收集所有过期的键（避免遍历时修改字典）
+            var toRemove = new List<int>();
+            foreach (var kvp in globalPawnCache)
+            {
+                if (kvp.Value.LastUpdateTick < expiryThreshold)
+                {
+                    toRemove.Add(kvp.Key);
+                }
+            }
+
+            // 批量移除过期条目
+            for (int i = 0; i < toRemove.Count; i++)
+            {
+                int key = toRemove[i];
+                globalPawnCache.Remove(key);
+                confirmedNeutralPawns.Remove(key);
             }
         }
 
@@ -157,8 +238,8 @@ namespace QING_Traits.Patches
             // 应用乘数
             __result *= factor;
 
-            // 向下取整，确保血量为整数
-            __result = (float)Math.Floor((double)__result);
+            // 向下取整，确保血量为整数（使用Unity原生Mathf避免double装箱）
+            __result = Mathf.Floor(__result);
 
             // 确保最小血量为1
             if (__result < 1f)
@@ -166,6 +247,11 @@ namespace QING_Traits.Patches
                 __result = 1f;
             }
         }
+
+        /// <summary>
+        /// 缓存的 Pawn_HealthTracker.pawn 字段信息，避免每次都通过Traverse反射
+        /// </summary>
+        private static FieldInfo cachedPawnField_HealthTracker;
 
         /// <summary>
         /// 补丁：同步修改致死阈值
@@ -180,11 +266,15 @@ namespace QING_Traits.Patches
                 return;
             }
 
-            // 快速路径2：直接访问 pawn 属性
+            // 快速路径2：使用缓存的FieldInfo直接访问pawn字段（比Traverse更轻量）
             Pawn pawn = null;
             try
             {
-                pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                if (cachedPawnField_HealthTracker == null)
+                {
+                    cachedPawnField_HealthTracker = AccessTools.Field(typeof(Pawn_HealthTracker), "pawn");
+                }
+                pawn = cachedPawnField_HealthTracker?.GetValue(__instance) as Pawn;
             }
             catch
             {

@@ -31,7 +31,7 @@
 		<degreeDatas>
 			<li>
 				<label>凡人</label>
-				<description>{PAWN_nameDef}没有什么特别之处。他不是英雄，不是疯子，只是一个普通人——恰巧生活在一个充满不可名状之物的世界里。{PAWN_pronoun}会害怕，会不安，但他不会因此崩溃。因为崩溃解决不了问题，而{PAWN_pronoun}还想活到明天。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。</description>
+				<description>{PAWN_nameDef}没有什么特别之处。他不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。</description>
 				<statOffsets>
 				   <QING_EntityDamageFactor>0.1</QING_EntityDamageFactor>
 					<!-- 实体伤害乘数 -->

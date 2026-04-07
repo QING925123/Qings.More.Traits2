@@ -58,8 +58,16 @@ public static class Qing_PatchManager
     {
         try
         {
+            // 关键修复：在游戏初始化阶段，如果Settings为null，跳过颜色补丁注册
+            // 防止UsefulMarks等mod在静态构造函数中访问时补丁已注册但Settings为null
+            if (Qing_Mod.Settings == null)
+            {
+                Log.Message("[QING_Traits] Settings未初始化，跳过颜色补丁注册");
+                return;
+            }
+            
             // 检查是否启用了强制染色
-            if (Qing_Mod.Settings != null && !Qing_Mod.Settings.ForceColorOverride)
+            if (!Qing_Mod.Settings.ForceColorOverride)
             {
                 Log.Message("[QING_Traits] 强制染色未启用，跳过颜色补丁注册");
                 return;
@@ -173,6 +181,10 @@ public static class Qing_PatchManager
             _ = ___allTraits;
             if (___pawn == null) return;
 
+            // 关键修复：在剧本编辑器等非游戏运行状态下，跳过事件触发
+            // 避免在角色未完全初始化时访问健康状态、技能等系统导致空引用异常
+            if (Current.ProgramState != ProgramState.Playing) return;
+
             // 触发特性添加事件
             if (Qing_EventManager.Instance != null)
             {
@@ -194,6 +206,9 @@ public static class Qing_PatchManager
         public static void RemoveTrait_Post(Trait trait, Pawn ___pawn)
         {
             if (___pawn == null) return;
+
+            // 关键修复：在剧本编辑器等非游戏运行状态下，跳过事件触发
+            if (Current.ProgramState != ProgramState.Playing) return;
 
             // 触发特性移除事件
             if (Qing_EventManager.Instance != null)
@@ -591,8 +606,13 @@ public static class Qing_PatchManager
 
         public static void Postfix(Trait __instance, ref string __result)
         {
-            // 每60tick更新一次设置缓存
-            if (Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
+            // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
+            // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
+            if (Qing_Mod.Settings == null)
+                return;
+            
+            // 每60tick更新一次设置缓存（安全访问TickManager，防止主菜单设置页面崩溃）
+            if (Find.TickManager != null && Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
             {
                 cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
                 lastSettingsCheckTick = Find.TickManager.TicksGame;
@@ -648,8 +668,20 @@ public static class Qing_PatchManager
 
         public static void Postfix(TraitDegreeData __instance, ref string __result)
         {
-            // 每60tick更新一次设置缓存
-            if (Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
+            // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
+            // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
+            if (Qing_Mod.Settings == null)
+                return;
+            
+            // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
+            // 避免在非游戏状态下访问可能为 null 的游戏对象
+            if (Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
+            
+            // 每60tick更新一次设置缓存（安全访问TickManager，防止主菜单设置页面崩溃）
+            if (Find.TickManager != null && Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
             {
                 cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
                 lastSettingsCheckTick = Find.TickManager.TicksGame;
@@ -694,10 +726,14 @@ public static class Qing_PatchManager
         {
             string colorKey = $"{defName}_{degree}";
 
-            // 优先级1：用户自定义颜色
-            var customColors = Qing_Mod.Settings.CustomTraitColors;
-            if (customColors != null && customColors.TryGetValue(colorKey, out Color customColor))
-                return customColor;
+            // 优先级1：用户自定义颜色（添加空值检查）
+            // 修复UsefulMarks兼容性问题：在游戏初始化阶段Qing_Mod.Settings可能为null
+            if (Qing_Mod.Settings != null)
+            {
+                var customColors = Qing_Mod.Settings.CustomTraitColors;
+                if (customColors != null && customColors.TryGetValue(colorKey, out Color customColor))
+                    return customColor;
+            }
 
             // 优先级2：稀有度颜色
             TraitRaritySystem.RarityType rarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(
@@ -719,18 +755,35 @@ public static class Qing_PatchManager
         {
             degreeDataToTraitDefCache.Clear();
             
+            // 防御性检查：确保Def数据库已加载
+            // 防止在游戏初始化阶段DefDatabase<TraitDef>.AllDefs为空或未完全加载
+            if (!DefDatabase<TraitDef>.AllDefs.Any())
+            {
+                degreeDataCacheInitialized = false; // 标记为未初始化，下次再尝试
+                return;
+            }
+            
             foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
             {
-                if (traitDef.degreeDatas == null) continue;
+                if (traitDef?.degreeDatas == null) continue;
                 
                 foreach (TraitDegreeData data in traitDef.degreeDatas)
                 {
-                    if (!degreeDataToTraitDefCache.ContainsKey(data))
+                    if (data != null && !degreeDataToTraitDefCache.ContainsKey(data))
                         degreeDataToTraitDefCache[data] = traitDef;
                 }
             }
             
             degreeDataCacheInitialized = true;
+        }
+
+        /// <summary>
+        /// 清除特性标签颜色缓存
+        /// 当颜色设置变更时调用
+        /// </summary>
+        public static void ClearColorCache()
+        {
+            degreeLabelFinalCache.Clear();
         }
     }
 

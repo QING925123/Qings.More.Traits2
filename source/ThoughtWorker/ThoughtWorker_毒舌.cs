@@ -18,8 +18,8 @@ namespace QING_Traits
             if (pawn == null || other == null)
                 return ThoughtState.Inactive;
 
-            // 检查other是否有毒舌特性
-            if (!other.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_DS")))
+            // 检查other是否有毒舌特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(other, "QING_DS"))
                 return ThoughtState.Inactive;
 
             // 检查两个Pawn是否相互认识

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 
 namespace QING_Traits.ConditionCheckers
@@ -39,35 +40,37 @@ namespace QING_Traits.ConditionCheckers
             if (RequiredTraitDefNames == null || RequiredTraitDefNames.Count == 0)
                 return false;
 
-            HashSet<string> foundTraits = new HashSet<string>();
+            // 使用缓存系统优化：批量检查所有要求的特性
+            var colonyTraits = QING_TraitCache.HasTraitsInColony(RequiredTraitDefNames.ToArray());
 
-            foreach (var pawnInColony in context.Pawn.Map.mapPawns.FreeColonists)
+            if (!RequireAll)
             {
-                if (pawnInColony?.story?.traits?.allTraits == null)
-                    continue;
-
-                foreach (var trait in pawnInColony.story.traits.allTraits)
+                // 满足任意一个即可
+                foreach (var kvp in colonyTraits)
                 {
-                    if (RequiredTraitDefNames.Contains(trait.def.defName))
+                    if (kvp.Value)
                     {
-                        foundTraits.Add(trait.def.defName);
-
-                        if (!RequireAll)
-                        {
-                            context.ResultDetail = $"殖民地拥有特性: {trait.def.label}";
-                            return true;
-                        }
+                        context.ResultDetail = $"殖民地拥有特性: {kvp.Key}";
+                        return true;
                     }
                 }
+                return false;
             }
-
-            if (RequireAll && foundTraits.Count == RequiredTraitDefNames.Count)
+            else
             {
-                context.ResultDetail = "殖民地拥有所有要求的特性";
-                return true;
+                // 需要满足所有
+                bool allFound = colonyTraits.Values.All(v => v);
+                if (allFound)
+                {
+                    context.ResultDetail = "殖民地拥有所有要求的特性";
+                }
+                else
+                {
+                    var missingTraits = colonyTraits.Where(kvp => !kvp.Value).Select(kvp => kvp.Key);
+                    context.ResultDetail = $"殖民地缺少特性: {string.Join(", ", missingTraits)}";
+                }
+                return allFound;
             }
-
-            return false;
         }
     }
 }

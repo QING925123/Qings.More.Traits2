@@ -73,9 +73,9 @@ namespace QING_Traits
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            // 基础检查：Biotech激活、拥有特性、是殖民者、在地图上
+            // 基础检查：Biotech激活、拥有特性、是殖民者、在地图上（使用缓存系统优化）
             if (!ModsConfig.BiotechActive || 
-                !p.story.traits.HasTrait(QING_TraitsDefOf.QING_QX) ||
+                !QING_TraitCache.HasTrait(p, "QING_QX") ||
                 !p.IsColonist ||
                 p.Map == null)
             {

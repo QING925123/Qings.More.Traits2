@@ -13,7 +13,12 @@ namespace QING_Traits
             if (p?.Map == null || !p.IsColonist || p.story?.traits == null)
                 return ThoughtState.Inactive;
 
-            if (!p.story.traits.HasTrait(TraitDef.Named("QING_QTYS")))
+            // 快速检查：使用缓存系统优化殖民地级特性检测
+            if (!QING_TraitCache.HasTraitInColony("QING_QTYS"))
+                return ThoughtState.Inactive;
+
+            // 检查当前Pawn是否拥有此特性
+            if (!QING_TraitCache.HasTrait(p, "QING_QTYS"))
                 return ThoughtState.Inactive;
 
             // 计算殖民地中所有拥有群体意识特性的殖民者（包括自己）
@@ -21,7 +26,7 @@ namespace QING_Traits
                 .Count(pawn =>
                     pawn.IsColonist &&
                     !pawn.Dead &&
-                    pawn.story?.traits.HasTrait(TraitDef.Named("QING_QTYS")) == true);
+                    QING_TraitCache.HasTrait(pawn, "QING_QTYS"));
 
             // 计算其他拥有该特性的殖民者数量（排除自己）
             int otherCount = p.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)
@@ -29,7 +34,7 @@ namespace QING_Traits
                     pawn != p &&
                     pawn.IsColonist &&
                     !pawn.Dead &&
-                    pawn.story?.traits.HasTrait(TraitDef.Named("QING_QTYS")) == true);
+                    QING_TraitCache.HasTrait(pawn, "QING_QTYS"));
 
             // 计算心情等级（需要至少2个特性拥有者才开始计算等级）
             int moodLevel = otherCount > 0 ? Mathf.Min(otherCount, 10) : 0; // 最大10级
@@ -52,7 +57,12 @@ namespace QING_Traits
             if (p?.Map == null || !p.IsColonist || p.story?.traits == null)
                 return baseDesc;
 
-            if (!p.story.traits.HasTrait(TraitDef.Named("QING_QTYS")))
+            // 快速检查：使用缓存系统优化
+            if (!QING_TraitCache.HasTraitInColony("QING_QTYS"))
+                return baseDesc;
+
+            // 检查当前Pawn是否拥有此特性
+            if (!QING_TraitCache.HasTrait(p, "QING_QTYS"))
                 return baseDesc;
 
             // 计算殖民地中所有拥有群体意识特性的殖民者数量
@@ -60,7 +70,7 @@ namespace QING_Traits
                 .Count(pawn =>
                     pawn.IsColonist &&
                     !pawn.Dead &&
-                    pawn.story?.traits.HasTrait(TraitDef.Named("QING_QTYS")) == true);
+                    QING_TraitCache.HasTrait(pawn, "QING_QTYS"));
 
             // 计算其他拥有该特性的殖民者数量（排除自己）
             int otherCount = p.Map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)
@@ -68,7 +78,7 @@ namespace QING_Traits
                     pawn != p &&
                     pawn.IsColonist &&
                     !pawn.Dead &&
-                    pawn.story?.traits.HasTrait(TraitDef.Named("QING_QTYS")) == true);
+                    QING_TraitCache.HasTrait(pawn, "QING_QTYS"));
 
             // 计算心情等级（2个特性拥有者=1级，3个=2级，以此类推）
             int moodLevel = otherCount > 0 ? Mathf.Min(otherCount, 10) : 0;

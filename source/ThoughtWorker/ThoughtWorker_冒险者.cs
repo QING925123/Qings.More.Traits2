@@ -16,8 +16,8 @@ namespace QING_Traits
         /// </summary>
         protected override ThoughtState CurrentStateInternal(Pawn pawn)
         {
-            // 检查角色是否具有冒险者特性
-            if (!pawn.story.traits.HasTrait(QING_TraitsDefOf.QING_MXZ))
+            // 检查角色是否具有冒险者特性（使用缓存系统优化）
+            if (!QING_TraitCache.HasTrait(pawn, "QING_MXZ"))
             {
                 return ThoughtState.Inactive;
             }
@@ -62,7 +62,7 @@ namespace QING_Traits
         /// </summary>
         public static float GetMoodOffset(Pawn pawn)
         {
-            if (!pawn.story.traits.HasTrait(QING_TraitsDefOf.QING_MXZ))
+            if (!QING_TraitCache.HasTrait(pawn, "QING_MXZ"))
             {
                 return 0f;
             }

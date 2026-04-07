@@ -129,8 +129,6 @@
 					<!--环境抗性系数-->
 					<ImmunityGainSpeed>-0.1</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
-					<MoveSpeed>0.15</MoveSpeed>
-					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
 					<DrugSynthesisSpeed>1.05</DrugSynthesisSpeed>
@@ -222,21 +220,19 @@
 					<!--护甲等级系数 热能-->
 					<MeleeHitChance>0.5</MeleeHitChance>
 					<!--近战命中-->
-					<MeleeDodgeChance>1</MeleeDodgeChance>
-					<!--近战闪避，最大值50-->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度格每秒-->
 					<PainShockThreshold>0.3</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 					<ImmunityGainSpeed>0.15</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
 					<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
-					<!--射击精度-->
+					<!--射击精度-->					
+					<MoveSpeed>0.1</MoveSpeed>
+					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
-					<StaggerDurationFactor>0.8</StaggerDurationFactor>
+					<StaggerDurationFactor>0.85</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<IncomingDamageFactor>0.85</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.1</MeleeDamageFactor>
 					<!--近战伤害系数-->
@@ -284,10 +280,10 @@
 					<!--射击精度-->
 					<HuntingStealth>0.5</HuntingStealth>
 					<!--狩猎匿踪系数-->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度格每秒-->
 					<MeleeHitChance>-0.5</MeleeHitChance>
 					<!--近战命中-->
+					<MoveSpeed>0.1</MoveSpeed>
+					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
 					<AimingDelayFactor>0.65</AimingDelayFactor>
@@ -380,6 +376,7 @@
 					<!--迫击炮偏移系数-->
 					<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
 					<!--射击精度-->
+					
 				</statOffsets>
 				<possessions>
 					<ReinforcedBarrel>1~2</ReinforcedBarrel>
@@ -411,9 +408,14 @@
 			<li>
 				<label>荷负日月</label>
 				<description>在部落篝火旁流传的创世神话中，{PAWN_nameDef}的族人世代传颂着背负日月的远古泰坦。当机械族的卫星遮蔽阳光时，{PAWN_pronoun}在祭祀洞穴中获得了神启——现在{PAWN_possessive}肌肉纤维会随着月相变化产生奇异脉动，扛起的钢锭能在沙地上踏出陨石坑般的足迹。\n但同样的这也让[PAWN_possessive]能量消耗变得惊人\n\n&lt;color=#00FF00&gt;【状态】\n - 根据负重提升近战伤害和护甲穿透&lt;/color&gt;</description>
+				<statOffsets>
+				 <CarryingCapacity>150</CarryingCapacity>
+				 <!--携带能力-->
+				 <QING_CarryingCapacityFactor>1</QING_CarryingCapacityFactor> 
+                 <!-- 负重倍率 -->
+				</statOffsets>
 				<statFactors>
-					<CarryingCapacity>15</CarryingCapacity>
-					<!--携带能力-->
+					
 					<MaxNutrition>2</MaxNutrition>
 					<!--营养需求-->
 				</statFactors>
@@ -532,10 +534,10 @@
 				<statOffsets>
 					<ToxicResistance>0.25</ToxicResistance>
 					<!--毒性抵抗系数-->
-					<MoveSpeed>-0.1</MoveSpeed>
-					<!--移动速度格每秒-->
 					<PsychicSensitivity>0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
+					<MoveSpeed>-0.1</MoveSpeed>
+					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
 					<PlantHarvestYield>1.5</PlantHarvestYield>
@@ -554,7 +556,6 @@
 		</degreeDatas>
 		<modExtensions>
 			<li Class="QING_Traits.TraitAbilityExtension">
-				<!-- 技能父类 -->
 				<abilities>
 					<li>FarmingCommand</li>
 				</abilities>

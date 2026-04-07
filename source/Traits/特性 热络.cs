@@ -24,12 +24,6 @@ namespace QING_Traits
         // 缓存热络特性定义
         private static readonly TraitDef reluoTraitDef;
 
-        // 上次检查是否有热络特性的游戏刻
-        private static int lastReLuoCheckTick = -1;
-
-        // 是否有任何殖民者拥有热络特性
-        private static bool hasAnyReLuo = false;
-
         // 静态构造函数初始化反射缓存
         static Trait_ReLuo()
         {
@@ -45,36 +39,11 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查是否有任何殖民者拥有热络特性
+        /// 检查是否有任何殖民者拥有热络特性（使用缓存系统优化）
         /// </summary>
         public static bool HasReLuoTraitInColony()
         {
-            // 每2500刻）检查一次，减少调用频率
-            if (GenTicks.TicksGame < lastReLuoCheckTick + 2500 && lastReLuoCheckTick != -1)
-            {
-                return hasAnyReLuo;
-            }
-
-            lastReLuoCheckTick = GenTicks.TicksGame;
-            hasAnyReLuo = false;
-
-            // 检查所有殖民地中的殖民者
-            foreach (Map map in Find.Maps)
-            {
-                if (!map.IsPlayerHome)
-                    continue;
-
-                foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-                {
-                    if (pawn?.story?.traits != null && pawn.story.traits.HasTrait(reluoTraitDef))
-                    {
-                        hasAnyReLuo = true;
-                        return true;
-                    }
-                }
-            }
-
-            return hasAnyReLuo;
+            return QING_TraitCache.HasTraitInColony("QING_RL");
         }
         /// <summary>
         /// 补丁1：增加热络特性的社交互动频率（5倍）
@@ -103,7 +72,7 @@ namespace QING_Traits
                 }
 
                 // 获取pawn对象（使用缓存的反射字段）
-                if (pawnField.GetValue(__instance) is Pawn pawn && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(reluoTraitDef))
+                if (pawnField.GetValue(__instance) is Pawn pawn && QING_TraitCache.HasTrait(pawn, "QING_RL"))
                 {
                     InteractionsTrackerTick(__instance, delta);
                     return false;
@@ -131,7 +100,7 @@ namespace QING_Traits
                 }
 
                 // 快速检查：如果没有热络特性，直接返回
-                if (!pawn.story.traits.HasTrait(reluoTraitDef))
+                if (!QING_TraitCache.HasTrait(pawn, "QING_RL"))
                 {
                     return;
                 }
@@ -253,7 +222,7 @@ namespace QING_Traits
                     if (__result && __instance != null)
                     {
                         // 获取pawn对象
-                        if (pawnField.GetValue(__instance) is Pawn pawn && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(reluoTraitDef))
+                        if (pawnField.GetValue(__instance) is Pawn pawn && QING_TraitCache.HasTrait(pawn, "QING_RL"))
                         {
                             // 检查 pawn.needs 和 pawn.needs.mood 是否存在
                             if (pawn.needs?.mood?.thoughts?.memories != null)

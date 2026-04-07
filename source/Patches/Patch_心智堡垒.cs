@@ -38,7 +38,7 @@ namespace QING_Traits.Patches
                     return null;
                 }
 
-                if (worker is ThoughtWorker_PsychicDrone && pawn.story != null && pawn.story.traits != null && pawn.story.traits.HasTrait(_traitDef))
+                if (worker is ThoughtWorker_PsychicDrone && QING_TraitCache.HasTrait(pawn, "QING_XZBL"))
                 {
                     return ThoughtState.Inactive;
                 }

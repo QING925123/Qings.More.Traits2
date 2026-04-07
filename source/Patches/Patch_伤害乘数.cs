@@ -22,6 +22,8 @@ namespace QING_Traits.Patches
                 AccessTools.Method(typeof(DamageWorker_AddInjury), nameof(DamageWorker_AddInjury.Apply)),
                 prefix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(HautsDamageWorker_AddInjury_ApplyPrefix))
             );
+            
+            Log.Message("[QING_Traits] 伤害乘数补丁已注册");
         }
         
         /// <summary>
@@ -31,15 +33,22 @@ namespace QING_Traits.Patches
         /// <param name="victim">伤害目标</param>
         public static void HautsDamageWorker_ApplyPrefix(ref DamageInfo dinfo, Thing victim)
         {
-            if (dinfo.Instigator != null && dinfo.Instigator is Pawn p && 
-                victim.def.category == ThingCategory.Building && 
-                victim.def.useHitPoints && 
-                dinfo.Def != DamageDefOf.Mining)
+            Pawn pawn = null;
+            bool flag = false;
+            if (dinfo.Instigator != null)
             {
-                float breachDamageFactor = p.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_BreachDamageFactor);
+                pawn = (dinfo.Instigator as Pawn);
+                if (pawn != null && victim.def.category == ThingCategory.Building && victim.def.useHitPoints)
+                {
+                    flag = (dinfo.Def != DamageDefOf.Mining);
+                }
+            }
+            if (flag && pawn != null)
+            {
+                float breachDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_BreachDamageFactor, true, -1);
                 if (breachDamageFactor != 1f)
                 {
-                    DamageInfo dinfo2 = new DamageInfo(
+                    DamageInfo damageInfo = new DamageInfo(
                         dinfo.Def, 
                         dinfo.Amount * breachDamageFactor, 
                         dinfo.ArmorPenetrationInt, 
@@ -50,9 +59,12 @@ namespace QING_Traits.Patches
                         dinfo.Category, 
                         dinfo.IntendedTarget, 
                         dinfo.InstigatorGuilty, 
-                        dinfo.SpawnFilth
+                        dinfo.SpawnFilth, 
+                        QualityCategory.Normal, 
+                        true, 
+                        false
                     );
-                    dinfo = dinfo2;
+                    dinfo = damageInfo;
                 }
             }
         }
@@ -64,14 +76,23 @@ namespace QING_Traits.Patches
         /// <param name="thing">伤害目标</param>
         public static void HautsDamageWorker_AddInjury_ApplyPrefix(ref DamageInfo dinfo, Thing thing)
         {
-            if (dinfo.Instigator != null && dinfo.Instigator is Pawn p)
+            Pawn pawn = null;
+            bool flag = false;
+            if (dinfo.Instigator != null)
             {
-                if (thing is Pawn p2 && (p2.RaceProps.IsAnomalyEntity || p2.IsMutant))
+                pawn = (dinfo.Instigator as Pawn);
+                flag = (pawn != null);
+            }
+            if (flag && pawn != null)
+            {
+                Pawn pawn2 = thing as Pawn;
+                bool flag3 = pawn2 != null && (pawn2.RaceProps.IsAnomalyEntity || pawn2.IsMutant);
+                if (flag3)
                 {
-                    float entityDamageFactor = p.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_EntityDamageFactor);
+                    float entityDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_EntityDamageFactor, true, -1);
                     if (entityDamageFactor != 1f)
                     {
-                        DamageInfo dinfo2 = new DamageInfo(
+                        DamageInfo damageInfo = new DamageInfo(
                             dinfo.Def, 
                             dinfo.Amount * entityDamageFactor, 
                             dinfo.ArmorPenetrationInt, 
@@ -82,9 +103,12 @@ namespace QING_Traits.Patches
                             dinfo.Category, 
                             dinfo.IntendedTarget, 
                             dinfo.InstigatorGuilty, 
-                            dinfo.SpawnFilth
+                            dinfo.SpawnFilth, 
+                            QualityCategory.Normal, 
+                            true, 
+                            false
                         );
-                        dinfo = dinfo2;
+                        dinfo = damageInfo;
                     }
                 }
             }

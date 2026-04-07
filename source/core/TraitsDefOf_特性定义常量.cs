@@ -49,6 +49,7 @@ namespace QING_Traits
         public static StatDef QING_SkillForgetRateFactor;
         public static StatDef QING_BreachDamageFactor;
         public static StatDef QING_EntityDamageFactor;
+        public static StatDef QING_CarryingCapacityFactor;
 
         static QING_TraitsDefOf()
         {

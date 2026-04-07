@@ -8,8 +8,8 @@ namespace QING_Traits
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            // 1. 情绪辐振者自身不受影响
-            if (p.story?.traits?.HasTrait(TraitDef.Named("QING_QXFZ")) == true)
+            // 1. 情绪辐振者自身不受影响（使用缓存系统优化）
+            if (QING_TraitCache.HasTrait(p, "QING_QXFZ"))
                 return ThoughtState.Inactive;
 
             // 2. 只对友方殖民者生效

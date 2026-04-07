@@ -38,7 +38,7 @@ namespace QING_Traits.Patches
                     return null;
                 }
 
-                if (pawn?.story?.traits?.HasTrait(_traitDef) == true)
+                if (QING_TraitCache.HasTrait(pawn, "QING_QXH"))
                 {
                     return moodOffset * 2f;
                 }

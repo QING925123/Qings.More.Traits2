@@ -75,7 +75,7 @@ namespace QING_Traits.Patches
             for (int i = 0; i < colonists.Count; i++)
             {
                 var pawn = colonists[i];
-                if (pawn?.story?.traits?.HasTrait(_traitDef) == true)
+                if (QING_TraitCache.HasTrait(pawn, "QING_YLGQ"))
                 {
                     ApplyEffects(pawn);
                 }
