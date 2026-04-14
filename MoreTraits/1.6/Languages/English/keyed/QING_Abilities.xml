@@ -108,4 +108,23 @@
 	<QING.WildernessPrayer.WarningMessage>Abnormal fluctuations in the surrounding natural energy...</QING.WildernessPrayer.WarningMessage>
 	<QING.WildernessPrayer.InvalidTarget>A valid target is required</QING.WildernessPrayer.InvalidTarget>
 	<QING.WildernessPrayer.EnemyTarget>Cannot use on enemies</QING.WildernessPrayer.EnemyTarget>
+
+	<!-- 基因剥离技能/Gene Strip Ability -->
+	<QING_GeneStrip_RequireBiotech>Requires Biotech DLC</QING_GeneStrip_RequireBiotech>
+	<QING_GeneStrip_CasterDead>Caster is dead</QING_GeneStrip_CasterDead>
+	<QING_GeneStrip_SelfOnly>Can only be used on self</QING_GeneStrip_SelfOnly>
+	<QING_GeneStrip_NoGeneSystem>Target has no gene system</QING_GeneStrip_NoGeneSystem>
+	<QING_GeneStrip_NoGenes>Target has no genes</QING_GeneStrip_NoGenes>
+	<QING_GeneStrip_Tooltip>Strip your own genes
+Cooldown: 30 days</QING_GeneStrip_Tooltip>
+	<QING_GeneStrip_DialogTitle>Gene Strip for {0}</QING_GeneStrip_DialogTitle>
+	<QING_GeneStrip_Xenogenes>Xenogenes</QING_GeneStrip_Xenogenes>
+	<QING_GeneStrip_Endogenes>Endogenes</QING_GeneStrip_Endogenes>
+	<QING_GeneStrip_GeneCount>Gene count: {0}</QING_GeneStrip_GeneCount>
+	<QING_GeneStrip_NoGenesOfType>No {0} genes</QING_GeneStrip_NoGenesOfType>
+	<QING_GeneStrip_Remove>Remove</QING_GeneStrip_Remove>
+	<QING_GeneStrip_Xenogene>Xenogene</QING_GeneStrip_Xenogene>
+	<QING_GeneStrip_Endogene>Endogene</QING_GeneStrip_Endogene>
+	<QING_GeneStrip_RemovedWithTraits>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits>
+	<QING_GeneStrip_Removed>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed>
 </LanguageData>

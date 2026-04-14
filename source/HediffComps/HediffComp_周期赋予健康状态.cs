@@ -204,7 +204,8 @@ namespace QING_Traits
             if (totalWeight <= 0)
                 return configIndices[0];
 
-            float randomValue = Rand.Value * totalWeight;
+            // 使用联机兼容的确定性随机数，确保联机同步
+            float randomValue = MPSafeRandom.Value(Pawn, "SelectConfigByWeight") * totalWeight;
             float currentWeight = 0f;
 
             foreach (int index in configIndices)
@@ -315,8 +316,8 @@ namespace QING_Traits
             if (config.inspirationDef == null)
                 return;
 
-            // 检查概率
-            if (Rand.Value > config.inspirationChance)
+            // 使用联机兼容的确定性概率判断，确保联机同步
+            if (MPSafeRandom.Chance(config.inspirationChance, Pawn, "TriggerInspiration"))
                 return;
 
             // 尝试触发灵感
@@ -447,6 +448,7 @@ namespace QING_Traits
                         {
                             extraInfo += "\n  " + "QING_GiveHediff_RandomInspirationOption".Translate(
                                 config.inspirationDef.LabelCap,
+                                FormatTime(remainingTicks),
                                 probability.ToString("F1"),
                                 (config.inspirationChance * 100f).ToString("F1")
                             );

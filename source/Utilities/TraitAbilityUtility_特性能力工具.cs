@@ -136,6 +136,15 @@ namespace QING_Traits
                     continue;
                 }
 
+                // 检查是否为克隆体，如果是则跳过技能赋予
+                if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(data.pawn.thingIDNumber))
+                {
+                    if (Qing_Mod.Settings.ShowDebugLog)
+                        Log.Message($"[TraitAbility] {data.pawn.LabelShort} 是克隆体，跳过延迟技能赋予");
+                    pendingAbilityPawns.RemoveAt(i); // 移除待处理项
+                    continue;
+                }
+
                 // 赋予所有能力
                 foreach (var abilityDef in ext.abilities)
                 {
@@ -273,7 +282,7 @@ namespace QING_Traits
             }
         }
 
-        private static void GiveAbility(Pawn pawn, AbilityDef ability)
+        internal static void GiveAbility(Pawn pawn, AbilityDef ability)
         {
             if (ability == null) return;
 
@@ -296,7 +305,7 @@ namespace QING_Traits
             }
         }
 
-        private static void TryRemoveAbility(Pawn pawn, AbilityDef ability)
+        internal static void TryRemoveAbility(Pawn pawn, AbilityDef ability)
         {
             if (ability == null) return;
 

@@ -31,6 +31,11 @@ namespace QING_Traits
             ApplyEffects(dinfo, totalDamageDealt);
         }
 
+        private void ApplyEffects(DamageInfo dinfo, float totalDamageDealt)
+        {
+            throw new NotImplementedException();
+        }
+
         private bool ShouldTrigger(DamageInfo dinfo, float damageDealt)
         {
             Pawn pawn = base.Pawn;
@@ -74,7 +79,7 @@ namespace QING_Traits
             return true;
         }
 
-        private void ApplyEffects(DamageInfo dinfo, float damageDealt)
+        private void ApplyEffects(float damageDealt)
         {
             Pawn pawn = base.Pawn;
             if (pawn == null)
@@ -111,10 +116,7 @@ namespace QING_Traits
                     GiveAbilities(pawn);
                 }
 
-                if (Props.soundOnTrigger != null)
-                {
-                    Props.soundOnTrigger.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map, false));
-                }
+                Props.soundOnTrigger?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map, false));
             }
             catch (Exception ex)
             {
@@ -240,18 +242,51 @@ namespace QING_Traits
                 if (Props == null)
                     return "";
 
-                StringBuilder sb = new StringBuilder();
+                StringBuilder sb = new();
                 
                 sb.AppendLine("QING_DamageTrigger_Title".Translate());
-                
                 sb.AppendLine("QING_DamageTrigger_Threshold".Translate(Props.minDamageThreshold, Props.maxDamageThreshold > 0 ? Props.maxDamageThreshold.ToString() : "+"));
                 
+                // 冷却时间信息
+                if (Props.cooldownTicks > 0)
+                {
+                    float cooldownSeconds = Props.cooldownTicks / 60f;
+                    sb.AppendLine("QING_DamageTrigger_Cooldown".Translate(cooldownSeconds.ToString("F1")));
+                    
+                    // 计算剩余冷却时间
+                    int currentTick = Find.TickManager.TicksGame;
+                    int ticksSinceLastTrigger = currentTick - lastTriggerTick;
+                    int cooldownRemaining = Props.cooldownTicks - ticksSinceLastTrigger;
+                    if (cooldownRemaining > 0)
+                    {
+                        float remainingSeconds = cooldownRemaining / 60f;
+                        sb.AppendLine("QING_DamageTrigger_CooldownStatus".Translate("QING_DamageTrigger_Remaining".Translate(remainingSeconds.ToString("F1"))));
+                    }
+                    else
+                    {
+                        sb.AppendLine("QING_DamageTrigger_CooldownStatus".Translate("QING_DamageTrigger_Ready".Translate()));
+                    }
+                }
+                
+                // 触发次数信息（仅当有次数限制或已触发过时显示）
+                if (Props.maxTriggerCount > 0 || triggerCount > 0)
+                {
+                    sb.AppendLine("QING_DamageTrigger_TriggerCount".Translate(triggerCount));
+                }
+                
+                // 获得状态列表
                 if (Props.hediffsToAdd != null && Props.hediffsToAdd.Count > 0)
                 {
                     sb.AppendLine("QING_DamageTrigger_HediffsToAdd".Translate(Props.hediffsToAdd.Count));
                     foreach (var hediffConfig in Props.hediffsToAdd)
                     {
-                        sb.AppendLine("QING_DamageTrigger_HediffItem".Translate(hediffConfig.hediffDef?.label ?? hediffConfig.hediffDef?.defName ?? "QING_Unknown"));
+                        string durationInfo = "";
+                        if (hediffConfig.durationTicks > 0)
+                        {
+                            float durationSeconds = hediffConfig.durationTicks / 60f;
+                            durationInfo = $" ({durationSeconds:F1}s)";
+                        }
+                        sb.AppendLine("QING_DamageTrigger_HediffItem".Translate((hediffConfig.hediffDef?.label ?? hediffConfig.hediffDef?.defName ?? "QING_Unknown") + durationInfo));
                     }
                 }
                 
@@ -261,7 +296,7 @@ namespace QING_Traits
 
         public override string CompDebugString()
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             
             sb.AppendLine("QING_DamageTrigger:");
             

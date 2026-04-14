@@ -118,12 +118,9 @@ namespace QING_Traits
             Scribe_Values.Look(ref EnableTraitWeightSystem, "EnableTraitWeightSystem", true);
             
             // 初始化概率字典如果为空
-            if (TraitProbabilities == null)
-                TraitProbabilities = [];
-            if (ChildrenTraitProbabilities == null)
-                ChildrenTraitProbabilities = [];
-            if (BabyTraitProbabilities == null)
-                BabyTraitProbabilities = [];
+            TraitProbabilities ??= [];
+            ChildrenTraitProbabilities ??= [];
+            BabyTraitProbabilities ??= [];
             
             Scribe_Collections.Look(ref TraitProbabilities, "TraitProbabilities", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref ChildrenTraitProbabilities, "ChildrenTraitProbabilities", LookMode.Value, LookMode.Value);

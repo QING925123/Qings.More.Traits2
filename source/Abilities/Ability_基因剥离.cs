@@ -137,17 +137,17 @@ namespace QING_Traits
         /// <summary>
         /// 目标角色
         /// </summary>
-        private Pawn targetPawn;
+        private readonly Pawn targetPawn;
 
         /// <summary>
         /// 技能属性
         /// </summary>
-        private CompProperties_AbilityGeneStrip props;
+        private readonly CompProperties_AbilityGeneStrip props;
 
         /// <summary>
         /// 技能实例引用，用于触发冷却
         /// </summary>
-        private Ability ability;
+        private readonly Ability ability;
 
         /// <summary>
         /// 滚动位置
@@ -167,7 +167,7 @@ namespace QING_Traits
         /// <summary>
         /// 窗口初始大小
         /// </summary>
-        public override Vector2 InitialSize => new Vector2(600f, 500f);
+        public override Vector2 InitialSize => new(600f, 500f);
 
         /// <summary>
         /// 构造函数
@@ -214,7 +214,7 @@ namespace QING_Traits
             float buttonWidth = 150f;
 
             // 异种基因按钮 - 使用选中状态高亮
-            Rect xenoButtonRect = new Rect(0f, buttonY, buttonWidth, 30f);
+            Rect xenoButtonRect = new(0f, buttonY, buttonWidth, 30f);
             bool isXenoSelected = this.showXenogenes;
             DrawTabButton(xenoButtonRect, "QING_GeneStrip_Xenogenes".Translate(), isXenoSelected, () =>
             {
@@ -222,7 +222,7 @@ namespace QING_Traits
             });
 
             // 内源基因按钮
-            Rect endoButtonRect = new Rect(buttonWidth + 10f, buttonY, buttonWidth, 30f);
+            Rect endoButtonRect = new(buttonWidth + 10f, buttonY, buttonWidth, 30f);
             bool isEndoSelected = !this.showXenogenes;
             DrawTabButton(endoButtonRect, "QING_GeneStrip_Endogenes".Translate(), isEndoSelected, () =>
             {
@@ -231,17 +231,17 @@ namespace QING_Traits
 
             // 获取当前显示的基因列表
             // 使用 GenesListForReading 并手动筛选，因为 Xenogenes/Endogenes 属性可能不可用
-            List<Gene> allGenes = this.targetPawn.genes.GenesListForReading ?? new List<Gene>();
+            List<Gene> allGenes = this.targetPawn.genes.GenesListForReading ?? [];
             List<Gene> geneList;
             if (this.showXenogenes)
             {
                 // 异种基因：通过检查基因是否在原始异种基因列表中
-                geneList = allGenes.Where(g => this.targetPawn.genes.Xenogenes.Contains(g)).ToList();
+                geneList = [.. allGenes.Where(g => this.targetPawn.genes.Xenogenes.Contains(g))];
             }
             else
             {
                 // 系谱基因：不在异种基因列表中的基因
-                geneList = allGenes.Where(g => !this.targetPawn.genes.Xenogenes.Contains(g)).ToList();
+                geneList = [.. allGenes.Where(g => !this.targetPawn.genes.Xenogenes.Contains(g))];
             }
 
             // 基因数量显示
@@ -249,7 +249,7 @@ namespace QING_Traits
             Widgets.Label(new Rect(0f, buttonY + 35f, inRect.width, 20f), countText);
 
             // 基因列表区域
-            Rect listRect = new Rect(0f, buttonY + 60f, inRect.width, inRect.height - buttonY - 100f);
+            Rect listRect = new(0f, buttonY + 60f, inRect.width, inRect.height - buttonY - 100f);
             DrawGeneList(listRect, geneList);
 
             // 底部关闭按钮
@@ -314,7 +314,7 @@ namespace QING_Traits
             // 计算列表高度
             float rowHeight = 60f;
             float viewHeight = geneList.Count * rowHeight;
-            Rect viewRect = new Rect(0f, 0f, rect.width - 16f, viewHeight);
+            Rect viewRect = new(0f, 0f, rect.width - 16f, viewHeight);
 
             // 开始滚动视图
             Widgets.BeginScrollView(rect, ref this.scrollPosition, viewRect);
@@ -323,7 +323,7 @@ namespace QING_Traits
             Gene geneToRemove = null;
             foreach (Gene gene in geneList)
             {
-                Rect rowRect = new Rect(0f, curY, viewRect.width, rowHeight - 4f);
+                Rect rowRect = new(0f, curY, viewRect.width, rowHeight - 4f);
 
                 // 绘制背景（交替颜色）
                 if (curY % (rowHeight * 2) < rowHeight)
@@ -332,16 +332,16 @@ namespace QING_Traits
                 }
 
                 // 绘制基因图标
-                Rect iconRect = new Rect(4f, curY + 4f, 52f, 52f);
+                Rect iconRect = new(4f, curY + 4f, 52f, 52f);
                 DrawGeneIcon(iconRect, gene);
 
                 // 绘制基因名称
-                Rect labelRect = new Rect(64f, curY + 4f, viewRect.width - 170f, 24f);
+                Rect labelRect = new(64f, curY + 4f, viewRect.width - 170f, 24f);
                 Text.Font = GameFont.Small;
                 Widgets.Label(labelRect, gene.LabelCap);
 
                 // 绘制基因描述
-                Rect descRect = new Rect(64f, curY + 28f, viewRect.width - 170f, 28f);
+                Rect descRect = new(64f, curY + 28f, viewRect.width - 170f, 28f);
                 Text.Font = GameFont.Tiny;
                 string desc = gene.def.description?.Truncate(100) ?? "";
                 GUI.color = Color.gray;
@@ -350,7 +350,7 @@ namespace QING_Traits
                 Text.Font = GameFont.Small;
 
                 // 绘制移除按钮
-                Rect buttonRect = new Rect(viewRect.width - 90f, curY + 15f, 80f, 30f);
+                Rect buttonRect = new(viewRect.width - 90f, curY + 15f, 80f, 30f);
                 if (Widgets.ButtonText(buttonRect, "QING_GeneStrip_Remove".Translate()))
                 {
                     geneToRemove = gene;
@@ -406,7 +406,7 @@ namespace QING_Traits
             bool wasXenogene = this.targetPawn.genes.Xenogenes.Contains(gene);
 
             // 检查基因是否附带特性，如果有则一并移除
-            List<string> removedTraits = new List<string>();
+            List<string> removedTraits = [];
             if (gene.def.forcedTraits != null && gene.def.forcedTraits.Count > 0)
             {
                 foreach (var traitData in gene.def.forcedTraits)
@@ -476,10 +476,7 @@ namespace QING_Traits
             }
 
             // 触发技能冷却
-            if (this.ability != null)
-            {
-                this.ability.StartCooldown(this.ability.def.cooldownTicksRange.RandomInRange);
-            }
+            this.ability?.StartCooldown(this.ability.def.cooldownTicksRange.RandomInRange);
 
             // 关闭对话框
             this.Close();

@@ -825,5 +825,52 @@
 			</li>
 		</stages>
 	</HediffDef>
+	
+		<HediffDef>
+		<defName>QING_Hediff_DexterousWrist</defName>
+		<label>灵巧手腕</label>
+		<description>得益于灵巧的手腕，能够操作非常复杂的结构。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+
+		<stages>
+			<li>
+				
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>0.1</offset>
+					</li>
+				</capMods>
+				
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_DamageImmunity</defName>
+		<label>伤害免疫</label>
+		<description>短时间内对一切伤害免疫</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>
 

@@ -123,14 +123,9 @@ namespace QING_Traits
     /// 环境资源策略（室外/室内）
     /// 处理护盾基于环境类型的充能逻辑
     /// </summary>
-    public class EnvironmentResourceStrategy : IShieldResourceStrategy
+    public class EnvironmentResourceStrategy(bool requireOutdoors) : IShieldResourceStrategy
     {
-        private readonly bool requireOutdoors;
-
-        public EnvironmentResourceStrategy(bool requireOutdoors)
-        {
-            this.requireOutdoors = requireOutdoors;
-        }
+        private readonly bool requireOutdoors = requireOutdoors;
 
         public ShieldResourceType ResourceType => 
             requireOutdoors ? ShieldResourceType.Outdoors : ShieldResourceType.Indoors;

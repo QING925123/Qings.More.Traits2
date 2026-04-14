@@ -1,0 +1,215 @@
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Verse;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// Tick 分组枚举 — 控制 Worker 的周期性事件频率
+    /// </summary>
+    public enum TickGroup
+    {
+        None = 0,
+        Tick = 1,
+        TickRare = 2,
+        TickLong = 3
+    }
+
+    /// <summary>
+    /// Tick 频率控制属性 — 标记 Worker 需要哪种周期的 Tick 事件
+    /// 不标记则默认 None（不接收任何 Tick 事件，节省性能）
+    /// </summary>
+    [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
+    public class TraitWorkerTickAttribute : Attribute
+    {
+        public TickGroup Group { get; }
+
+        public TraitWorkerTickAttribute(TickGroup group)
+        {
+            Group = group;
+        }
+    }
+
+    /// <summary>
+    /// 特性工作器注册中心 — QING_Traits v2.0 核心
+    /// 
+    /// 职责：
+    /// 1. 启动时通过反射扫描所有带 [TraitWorkerFor] 的类并注册
+    /// 2. 维护 TraitDef → Worker 实例的映射表
+    /// 3. 维护按 TickGroup 分组的 Worker 索引（用于高效 Tick 分发）
+    /// 4. 提供查询接口给 Dispatch 层调用
+    /// 
+    /// 设计特点：
+    /// - Attribute 驱动自动注册，无需手动 RegisterWorker 调用
+    /// - 延迟实例化：Worker 在首次查询时才 CreateInstance（启动更快）
+    /// - Tick 分组预索引：避免每次 Tick 遍历全部 Worker
+    /// - 线程安全读取（写入仅在启动时单线程进行）
+    /// </summary>
+    [StaticConstructorOnStartup]
+    public static class TraitWorkerRegistry
+    {
+        private static readonly Dictionary<TraitDef, Lazy<TraitWorkerBase>> _workerMap = new();
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickWorkers = new();
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickRareWorkers = new();
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickLongWorkers = new();
+
+        private static readonly HashSet<Type> _discoveredWorkerTypes = new();
+        private static bool _initialized = false;
+
+        static TraitWorkerRegistry()
+        {
+            Initialize();
+        }
+
+        private static void Initialize()
+        {
+            if (_initialized) return;
+            _initialized = true;
+
+            ScanAndRegisterAll();
+
+            if (Qing_Mod.Settings.ShowDebugLog)
+            {
+                LogRegistrationReport();
+            }
+        }
+
+        /// <summary>
+        /// 扫描所有 TraitWorkerBase 子类，查找 [TraitWorkerFor] 标记并注册
+        /// </summary>
+        private static void ScanAndRegisterAll()
+        {
+            var workerBaseType = typeof(TraitWorkerBase);
+            var allSubclasses = GenTypes.AllSubclassesNonAbstract(workerBaseType);
+
+            foreach (Type type in allSubclasses)
+            {
+                var attr = type.GetCustomAttribute<TraitWorkerForAttribute>();
+                if (attr == null) continue;
+
+                string defName = attr.TraitDefName;
+                _discoveredWorkerTypes.Add(type);
+
+                DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+            }
+
+            foreach (Type type in _discoveredWorkerTypes)
+            {
+                var attr = type.GetCustomAttribute<TraitWorkerForAttribute>();
+                string defName = attr.TraitDefName;
+                TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+
+                if (traitDef == null)
+                {
+                    LogUtil.Warning($"[TraitWorker] Worker {type.Name} 引用了不存在的特性Def: {defName}，跳过注册");
+                    continue;
+                }
+
+                if (_workerMap.ContainsKey(traitDef))
+                {
+                    LogUtil.Warning($"[TraitWorker] 特性 {defName} 已有 Worker 注册，{type.Name} 将覆盖原有注册");
+                }
+
+                var lazyWorker = new Lazy<TraitWorkerBase>(() => CreateWorkerInstance(type), true);
+                _workerMap[traitDef] = lazyWorker;
+
+                var tickAttr = type.GetCustomAttribute<TraitWorkerTickAttribute>();
+                TickGroup tickGroup = tickAttr?.Group ?? TickGroup.None;
+                var entry = (traitDef, lazyWorker);
+
+                switch (tickGroup)
+                {
+                    case TickGroup.Tick:
+                        _tickWorkers.Add(entry);
+                        break;
+                    case TickGroup.TickRare:
+                        _tickRareWorkers.Add(entry);
+                        break;
+                    case TickGroup.TickLong:
+                        _tickLongWorkers.Add(entry);
+                        break;
+                }
+            }
+        }
+
+        private static TraitWorkerBase CreateWorkerInstance(Type workerType)
+        {
+            try
+            {
+                return (TraitWorkerBase)Activator.CreateInstance(workerType);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[TraitWorker] 创建 {workerType.Name} 实例失败: {ex}");
+                return null;
+            }
+        }
+
+        #region 公共查询接口
+
+        /// <summary> 获取指定特性Def对应的工作器实例（延迟创建） </summary>
+        public static TraitWorkerBase GetWorker(TraitDef def)
+        {
+            if (def == null || !_workerMap.TryGetValue(def, out var lazyWorker))
+                return null;
+            return lazyWorker.Value;
+        }
+
+        /// <summary> 检查指定特性Def是否有对应的工作器 </summary>
+        public static bool HasWorker(TraitDef def) => def != null && _workerMap.ContainsKey(def);
+
+        /// <summary> 获取所有已注册的特性Def列表 </summary>
+        public static IEnumerable<TraitDef> AllRegisteredTraits => _workerMap.Keys;
+
+        /// <summary> 获取已注册的工作器总数 </summary>
+        public static int RegisteredCount => _workerMap.Count;
+
+        #region Tick 快速路径（供 GameComponent 使用）
+
+        public static bool HasAnyTickWorkers => _tickWorkers.Count > 0;
+        public static bool HasAnyTickRareWorkers => _tickRareWorkers.Count > 0;
+        public static bool HasAnyTickLongWorkers => _tickLongWorkers.Count > 0;
+
+        #endregion
+
+        #endregion
+
+        #region Tick 分发接口（供 GameComponent 调用）
+
+        /// <summary> 获取需要 Tick 处理的所有 (TraitDef, Worker) 对 </summary>
+        public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickWorkers()
+        {
+            return _tickWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+        }
+
+        /// <summary> 获取需要 TickRare 处理的所有 (TraitDef, Worker) 对 </summary>
+        public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickRareWorkers()
+        {
+            return _tickRareWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+        }
+
+        /// <summary> 获取需要 TickLong 处理的所有 (TraitDef, Worker) 对 </summary>
+        public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickLongWorkers()
+        {
+            return _tickLongWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+        }
+
+        #endregion
+
+        #region 内部工具
+
+        private static void LogRegistrationReport()
+        {
+            LogUtil.Message("=== [QING TraitWorker v2.0] 注册报告 ===");
+            LogUtil.Message($"• 已发现 Worker 类型: {_discoveredWorkerTypes.Count} 个");
+            LogUtil.Message($"• 成功注册: {_workerMap.Count} 个");
+            LogUtil.Message($"• Tick 分发组: Tick={_tickWorkers.Count}, Rare={_tickRareWorkers.Count}, Long={_tickLongWorkers.Count}");
+            LogUtil.Message("======================================");
+        }
+
+        #endregion
+    }
+}

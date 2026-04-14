@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- ============================================= Qing的其他零散组件 ============================================= -->
 <Defs>
+	
 	<HediffDef>
 		<defName>Bloodforge</defName>
 		<label>血淬锻造 - </label>
@@ -191,7 +192,7 @@
 			<li Class="QING_Traits.HediffCompProperties_TitanStrength"/>
 		</comps>
 	</HediffDef>
-	
+
 	<!-- 洞察健康状态 -->
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_InsightDetection</defName>
@@ -249,7 +250,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-
+	
 	<!-- 酸蚀状态 -->
 	<HediffDef>
 		<defName>QING_AcidErosion</defName>
@@ -346,4 +347,5 @@
 			</li>
 		</comps>
 	</HediffDef>
+
 </Defs>

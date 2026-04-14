@@ -160,7 +160,7 @@
 	<QING_GiveHediff_RandomOption>  {0} (Probability: {1}%)</QING_GiveHediff_RandomOption>
 	<!-- 灵感触发相关翻译 / Inspiration Trigger Translations -->
 	<QING_GiveHediff_InspirationConfig>{0}: Triggered every {1}, {2} remaining (Chance: {3}%)</QING_GiveHediff_InspirationConfig>
-	<QING_GiveHediff_RandomInspirationOption>  {0} (Group Probability: {1}%, Trigger Chance: {2}%)</QING_GiveHediff_RandomInspirationOption>
+	<QING_GiveHediff_RandomInspirationOption>  {0} (Remaining: {1}, Group Probability: {2}%, Trigger Chance: {3}%)</QING_GiveHediff_RandomInspirationOption>
 	
 
 	<!-- 任务进度组件翻译 / Quest Progress Component Translation -->

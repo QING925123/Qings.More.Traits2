@@ -1,3 +1,4 @@
+#nullable enable
 using System.Text;
 using HarmonyLib;
 using RimWorld;
@@ -15,24 +16,25 @@ namespace QING_Traits.Patches
             Qing_PatchManager.Qing_EventSystem.OnSkillDescriptionBuilding += OnSkillDescriptionBuilding;
         }
 
-        private static void OnSkillDescriptionBuilding(SkillRecord skill, StringBuilder description)
+        private static string? OnSkillDescriptionBuilding(SkillRecord skill, string description)
         {
             try
             {
                 if (Qing_Mod.Settings == null || !Qing_Mod.Settings.ShowSkillForgetRate)
                 {
-                    return;
+                    return null;
                 }
 
                 Pawn pawn = Traverse.Create(skill).Field("pawn").GetValue<Pawn>();
                 if (pawn == null)
                 {
-                    return;
+                    return null;
                 }
 
                 float forgetRateFactor = pawn.GetStatValue(QING_TraitsDefOf.QING_SkillForgetRateFactor, true);
 
                 StringBuilder stringBuilder = new StringBuilder();
+                stringBuilder.Append(description);
                 stringBuilder.AppendLine();
                 stringBuilder.AppendLine();
 
@@ -61,11 +63,12 @@ namespace QING_Traits.Patches
                     stringBuilder.AppendLine("  - " + "QING_Effect_Normal".Translate());
                 }
 
-                description.Append(stringBuilder.ToString());
+                return stringBuilder.ToString();
             }
             catch (System.Exception ex)
             {
                 Log.Error($"[QING_Traits] 技能描述补丁错误: {ex}");
+                return null;
             }
         }
     }

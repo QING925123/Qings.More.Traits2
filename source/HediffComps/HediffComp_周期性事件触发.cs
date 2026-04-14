@@ -203,7 +203,8 @@ namespace QING_Traits
             if (totalWeight <= 0)
                 return configIndices[0];
 
-            float randomValue = Rand.Value * totalWeight;
+            // 使用联机兼容的确定性随机数，确保联机同步
+            float randomValue = MPSafeRandom.Value(Pawn, "SelectConfigByWeight") * totalWeight;
             float currentWeight = 0f;
 
             foreach (int index in configIndices)
@@ -374,8 +375,8 @@ namespace QING_Traits
             // 生成随机任务
             if (config.generateRandomQuest)
             {
-                // 如果点数为-1，使用随机点数（500-6000之间）
-                float points = config.questPoints >= 0 ? config.questPoints : Rand.Range(500f, 6000f);
+                // 如果点数为-1，使用联机兼容的确定性随机数（500-6000之间）
+                float points = config.questPoints >= 0 ? config.questPoints : MPSafeRandom.Range(500f, 6000f, Pawn, "GenerateQuest");
                 
                 QuestScriptDef questScriptDef = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, Pawn.Map);
 
@@ -410,10 +411,10 @@ namespace QING_Traits
             }
 
             // 创建事件参数
-            IncidentParms parms = new IncidentParms
+            IncidentParms parms = new()
             {
                 target = Pawn.Map,
-                points = config.incidentPoints >= 0 ? config.incidentPoints : Rand.Range(500f, 2000f), // -1表示使用随机点数
+                points = config.incidentPoints >= 0 ? config.incidentPoints : MPSafeRandom.Range(500f, 2000f, Pawn, "TriggerIncident"), // -1表示使用随机点数
                 forced = true // 强制触发，忽略正常的事件选择逻辑
             };
 
@@ -576,8 +577,7 @@ namespace QING_Traits
                     foreach (int index in configIndices)
                     {
                         var config = Props.eventConfigs[index];
-
-                        float weight = config.weight;
+                        _ = config.weight;
                         float probability = CalculateProbability(configIndices, index);
 
                         extraInfo += "\n  " + "QING_PeriodicEvent_RandomOption".Translate(
@@ -602,17 +602,13 @@ namespace QING_Traits
         /// </summary>
         private string GetEventTypeLabel(PeriodicEventType eventType)
         {
-            switch (eventType)
+            return eventType switch
             {
-                case PeriodicEventType.GenerateQuest:
-                    return "QING_PeriodicEvent_Type_GenerateQuest".Translate();
-                case PeriodicEventType.TriggerIncident:
-                    return "QING_PeriodicEvent_Type_TriggerIncident".Translate();
-                case PeriodicEventType.SendMessage:
-                    return "QING_PeriodicEvent_Type_SendMessage".Translate();
-                default:
-                    return "QING_PeriodicEvent_Type_Unknown".Translate();
-            }
+                PeriodicEventType.GenerateQuest => (string)"QING_PeriodicEvent_Type_GenerateQuest".Translate(),
+                PeriodicEventType.TriggerIncident => (string)"QING_PeriodicEvent_Type_TriggerIncident".Translate(),
+                PeriodicEventType.SendMessage => (string)"QING_PeriodicEvent_Type_SendMessage".Translate(),
+                _ => (string)"QING_PeriodicEvent_Type_Unknown".Translate(),
+            };
         }
 
         /// <summary>
@@ -620,7 +616,7 @@ namespace QING_Traits
         /// </summary>
         private void AddEventSpecificInfo(ref string extraInfo, PeriodicEventConfig config, int indentLevel = 1)
         {
-            string indent = new string(' ', indentLevel * 2);
+            string indent = new(' ', indentLevel * 2);
 
             switch (config.eventType)
             {
@@ -662,7 +658,7 @@ namespace QING_Traits
         /// </summary>
         private void AddConditionInfo(ref string extraInfo, PeriodicEventConfig config, int indentLevel = 1)
         {
-            string indent = new string(' ', indentLevel * 2);
+            string indent = new(' ', indentLevel * 2);
             bool hasConditions = false;
 
             if (config.requiredWeather != null)

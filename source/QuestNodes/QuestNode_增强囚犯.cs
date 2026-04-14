@@ -94,14 +94,14 @@ namespace QING_Traits
 
             for (int i = 1; i <= 4; i++)
             {
-                // 第一层随机：给还是不给？
-                if (Rand.Value < giveChance)
+                // 使用联机兼容的确定性随机数，确保联机同步（任务节点使用固定种子）
+                if (MPSafeRandom.Value(null, "EnhancePrisoner_Give") < giveChance)
                 {
                     TraitDef selectedDef = null;
                     string tierLabel = "";
 
-                    // 第二层随机：给什么级别？(SR:60%, SSR:30%, UR:10%)
-                    float tierRoll = Rand.Value;
+                    // 使用联机兼容的确定性随机数，确保联机同步
+                    float tierRoll = MPSafeRandom.Value(null, "EnhancePrisoner_Tier");
 
                     if (tierRoll < 0.6f) // 60% SR
                     {

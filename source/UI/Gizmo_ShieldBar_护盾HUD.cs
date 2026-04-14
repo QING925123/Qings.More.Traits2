@@ -35,7 +35,7 @@ namespace QING_Traits
         private static readonly Texture2D ShieldCooldownTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.6f, 0.2f, 0.2f, 0.8f));
         
         /// <summary>纹理缓存</summary>
-        private static readonly Dictionary<Color, Texture2D> textureCache = new();
+        private static readonly Dictionary<Color, Texture2D> textureCache = [];
 
         /// <summary>
         /// 护盾条Gizmo的构造函数
@@ -305,12 +305,12 @@ namespace QING_Traits
         /// <summary>
         /// 全局缓存：Pawn ID -> 护盾Gizmo列表
         /// </summary>
-        private static readonly Dictionary<int, List<ShieldBarGizmo>> globalGizmoCache = new();
+        private static readonly Dictionary<int, List<ShieldBarGizmo>> globalGizmoCache = [];
 
         /// <summary>
         /// 全局缓存：Pawn ID -> 上次检查的游戏刻
         /// </summary>
-        private static readonly Dictionary<int, int> lastCheckTick = new();
+        private static readonly Dictionary<int, int> lastCheckTick = [];
 
         /// <summary>
         /// 缓存检查间隔（游戏刻）
@@ -355,7 +355,7 @@ namespace QING_Traits
                 lastCheckTick[pawnId] = currentTick;
                 
                 // 查找所有护盾类型的Hediff
-                List<ShieldBarGizmo> newGizmos = new();
+                List<ShieldBarGizmo> newGizmos = [];
                 foreach (Hediff hediff in __instance.health.hediffSet.hediffs)
                 {
                     // 检查是否为护盾类型（不检查Energy，因为护盾被击破后需要显示冷却状态）

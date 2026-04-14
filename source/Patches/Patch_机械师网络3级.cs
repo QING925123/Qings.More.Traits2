@@ -14,10 +14,25 @@ namespace QING_Traits
     /// </summary>
 
     // 用于存储哪些Pawn已经显示过提示
+    // 架构说明：Pawn死亡时的缓存清理通过补丁管理中心的统一 Postfix 触发
     public static class MechanistNetwork_NotificationCache
     {
         public static HashSet<int> pawnsNotified = [];
         public static HashSet<int> pawnsEverReachedMax = [];
+
+        /// <summary>
+        /// 当Pawn死亡时清理相关缓存 - 由补丁管理中心统一调用
+        /// </summary>
+        public static void OnPawnDeath(Pawn pawn)
+        {
+            if (pawn == null) return;
+            try
+            {
+                pawnsNotified.Remove(pawn.thingIDNumber);
+                pawnsEverReachedMax.Remove(pawn.thingIDNumber);
+            }
+            catch { }
+        }
     }
 
     // 删除MechanistNetworkResonance_EMPTick_Patch类，因为已经有AddHediff补丁在处理EMP免疫
@@ -320,25 +335,6 @@ namespace QING_Traits
                     MechanistNetwork_NotificationCache.pawnsNotified.Remove(pawn.thingIDNumber);
                     MechanistNetwork_NotificationCache.pawnsEverReachedMax.Remove(pawn.thingIDNumber);
                 }
-            }
-            catch
-            {
-                // 忽略错误
-            }
-        }
-    }
-
-    // 额外补丁：当Pawn死亡时清理缓存
-    [HarmonyPatch(typeof(Pawn), "Kill")]
-    public static class MechanistNetworkResonance_PawnDeath_Patch
-    {
-        public static void Postfix(Pawn __instance)
-        {
-            try
-            {
-                // 从缓存中移除死亡Pawn的记录
-                MechanistNetwork_NotificationCache.pawnsNotified.Remove(__instance.thingIDNumber);
-                MechanistNetwork_NotificationCache.pawnsEverReachedMax.Remove(__instance.thingIDNumber);
             }
             catch
             {

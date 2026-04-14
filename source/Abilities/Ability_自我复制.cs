@@ -220,7 +220,12 @@ namespace QING_Traits
                         Pawn pawn = duplicator.Duplicate(original);
                         if (pawn != null)
                         {
+                            // 先标记为克隆体，防止能力赋予
                             PostProcessClone(original, pawn);
+                            
+                            // 移除所有Ability能力，防止无限复制
+                            pawn.abilities?.abilities.Clear();
+                            
                             return pawn;
                         }
                     }
@@ -313,6 +318,9 @@ namespace QING_Traits
                 pawn.Name = original.Name;
             }
 
+            // 先标记为克隆体，再复制特性（避免能力赋予）
+            PostProcessClone(original, pawn);
+
             // 复制属性
             CopyStoryAndTraits(original, pawn);
             CopyGenes(original, pawn);
@@ -321,8 +329,6 @@ namespace QING_Traits
             CopySkills(original, pawn);
             CopyHediffs(original, pawn);
             CopyNeeds(original, pawn);
-
-            PostProcessClone(original, pawn);
 
             return pawn;
         }

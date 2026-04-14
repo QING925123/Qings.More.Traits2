@@ -60,6 +60,8 @@ UR:异常#FF3030红
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SZYL</li>
 			<li>QING_MWLS</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_JYS</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SLZ</li>
+			<li>QING_DHLC</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 史诗特性 ==============================================================-->
@@ -113,6 +115,7 @@ UR:异常#FF3030红
 			<li>QING_RW</li>
 			<li>QING_MXZ</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_PXZ</li>
+			<li>QING_GY</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 稀有特性 ==============================================================-->
@@ -172,7 +175,6 @@ UR:异常#FF3030红
 			<li>QING_TLBY</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_FXJZ</li>
 			<li>QING_GJXJ</li>
-			
 			<li>QING_SDZ</li>
 			<li>QING_XDZ</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
@@ -181,8 +183,9 @@ UR:异常#FF3030红
 			<li>QING_ZRZY</li>
 			<li>QING_JJZ</li>
 			<li>QING_PHK</li>
-			
-			
+			<li>QING_JZ</li>
+			<li>QING_SLGM</li>
+			<li>QING_JJH</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 普通特性 ==============================================================-->
@@ -239,8 +242,13 @@ UR:异常#FF3030红
 			<li>QING_QXH</li>
 			<li>QING_DS</li>
 			<li>QING_FR</li>
-			
-			
+			<li>QING_YD</li>
+			<li>QING_XSS</li>
+			<li>QING_RF</li>
+			<li>QING_KG</li>
+			<li>QING_JZS</li>
+			<li>QING_CS</li>
+			<li>QING_LQSW</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 劣等特性 ==============================================================-->

@@ -22,7 +22,7 @@ namespace QING_Traits
         /// 事件触发配置列表
         /// 每个配置定义了一个周期性触发的事件
         /// </summary>
-        public List<PeriodicEventConfig> eventConfigs = new List<PeriodicEventConfig>();
+        public List<PeriodicEventConfig> eventConfigs = [];
     }
 
     /// <summary>
@@ -113,7 +113,7 @@ namespace QING_Traits
         /// 要求的游戏条件列表
         /// 如果设置，只有所有指定的游戏条件都激活时才会触发
         /// </summary>
-        public List<GameConditionDef> requiredGameConditions = new List<GameConditionDef>();
+        public List<GameConditionDef> requiredGameConditions = [];
 
         /// <summary>
         /// 是否要求在室外

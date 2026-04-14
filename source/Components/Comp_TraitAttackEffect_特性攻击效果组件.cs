@@ -126,7 +126,8 @@ namespace QING_Traits
                 }
             }
 
-            if (Rand.Value > config.chance)
+            // 使用联机兼容的确定性概率判断，确保联机同步
+            if (MPSafeRandom.Value(target, "AttackEffectChance") > config.chance)
             {
                 return false;
             }
@@ -419,7 +420,8 @@ namespace QING_Traits
                 }
             }
 
-            if (importantParts.Count > 0 && Rand.Value < 0.7f)
+            // 使用联机兼容的确定性随机数，确保联机同步
+            if (importantParts.Count > 0 && MPSafeRandom.Value(target, "ImportantPartSelect") < 0.7f)
             {
                 return importantParts.RandomElement();
             }

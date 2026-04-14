@@ -67,6 +67,22 @@
 		</stages>
 	</ThoughtDef>
 	<ThoughtDef>
+		<defName>QING_T_SLZ</defName>
+		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
+		<requiredTraits>
+			<li>QING_SLZ</li>
+			<!--饲灵者-->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>无眠之梦......</label>
+				<description>有东西在我体内，我又梦见这个令我痛苦的存在，无法摆脱...令人窒息...</description>
+				<baseMoodEffect>-15</baseMoodEffect>
+				
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef>
 		<defName>QING_T_KQS</defName>
 		<workerClass>ThoughtWorker_IsCarryingRangedWeapon</workerClass>
 		<!-- 持有远程武器 -->

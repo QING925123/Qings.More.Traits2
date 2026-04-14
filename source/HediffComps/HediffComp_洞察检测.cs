@@ -137,10 +137,7 @@ namespace QING_Traits
                         // 如果成功加载了老格式的数据，转换为新格式
                         if (oldKeysList != null && oldValuesList != null && oldKeysList.Count > 0)
                         {
-                            if (this.dailyNotifiedPawns == null)
-                            {
-                                this.dailyNotifiedPawns = [];
-                            }
+                            this.dailyNotifiedPawns ??= [];
 
                             int count = Math.Min(oldKeysList.Count, oldValuesList.Count);
                             for (int i = 0; i < count; i++)

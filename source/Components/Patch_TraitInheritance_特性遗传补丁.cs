@@ -17,10 +17,11 @@ namespace QING_Traits
         /// <summary>
         /// 出生结果处理后的Postfix补丁
         /// </summary>
-        private static void Postfix(Thing __result, RitualOutcomePossibility outcome, float quality, Precept_Ritual ritual,
+        private static void Postfix(Thing __result,
             List<GeneDef> genes, Pawn geneticMother, Thing birtherThing, Pawn father = null,
-            Pawn doctor = null, LordJob_Ritual lordJobRitual = null, RitualRoleAssignments assignments = null,
-            bool preventLetter = false)
+            LordJob_Ritual lordJobRitual = null, RitualRoleAssignments assignments = null,
+            bool preventLetter = false,
+            Pawn surrogate = null)
         {
             // 检查特性遗传功能是否开启
             if (!Qing_Mod.Settings.TraitInheritanceEnabled)

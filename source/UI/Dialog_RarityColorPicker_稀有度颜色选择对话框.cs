@@ -18,7 +18,7 @@ namespace QING_Traits
         private Color textfieldColorBuffer;
         private string previousFocusedControlName;
 
-        private System.Action<Color> onColorSelected;
+        private readonly System.Action<Color> onColorSelected;
 
         private new const float Margin = 10f;
         private const float Spacing = 12f;

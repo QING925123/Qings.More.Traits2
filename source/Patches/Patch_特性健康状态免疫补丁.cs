@@ -19,18 +19,18 @@ namespace QING_Traits.Patches
             Qing_PatchManager.Qing_EventSystem.OnHediffAdding += OnHediffAdding;
         }
 
-        private static bool OnHediffAdding(Pawn pawn, Hediff hediff)
+        private static bool? OnHediffAdding(Pawn pawn, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo)
         {
             try
             {
                 if (hediff == null || pawn == null)
                 {
-                    return true;
+                    return null;
                 }
 
                 if (pawn.story == null || pawn.story.traits == null)
                 {
-                    return true;
+                    return null;
                 }
 
                 foreach (var trait in pawn.story.traits.allTraits)
@@ -52,12 +52,12 @@ namespace QING_Traits.Patches
                     }
                 }
 
-                return true;
+                return null;
             }
             catch (Exception ex)
             {
                 Log.Error($"[QING_Traits] 特性健康状态免疫补丁错误: {ex}");
-                return true;
+                return null;
             }
         }
 

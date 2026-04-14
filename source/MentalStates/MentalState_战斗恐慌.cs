@@ -119,8 +119,8 @@ namespace QING_Traits.MentalStates
                 return false;
             }
 
-            // 敌人只有10%概率触发恐慌（90%概率被阻止）
-            if (pawn.HostileTo(Faction.OfPlayer) && Rand.Chance(0.9f))
+            // 使用联机兼容的确定性概率判断，确保联机同步
+            if (pawn.HostileTo(Faction.OfPlayer) && MPSafeRandom.Chance(0.9f, pawn, "CombatPanicBlock"))
             {
                 return false;
             }

@@ -4,6 +4,7 @@ using System.Reflection;
 using RimWorld;
 using Verse;
 using QING_Traits.ConditionCheckers;
+using System;
 
 namespace QING_Traits
 {
@@ -79,16 +80,34 @@ namespace QING_Traits
 
         /// <summary>
         /// 序列化/反序列化数据（用于存档支持）
+        /// 联机兼容性改进：使用双重序列化策略确保存档和联机同步都能正常工作
         /// </summary>
         public void ExposeData()
         {
+            // 旧格式：直接引用Pawn（保持向后兼容）
             Scribe_References.Look(ref pawn, "pawn");
+
+            // 新格式：使用PawnID存储（联机同步更可靠）
+            int pawnID = -1;
+            if (Scribe.mode == LoadSaveMode.Saving && pawn != null)
+            {
+                pawnID = pawn.thingIDNumber;
+            }
+            Scribe_Values.Look(ref pawnID, "pawnID", -1);
+
             Scribe_Defs.Look(ref traitDef, "traitDef");
             Scribe_Collections.Look(ref appliedOnceHediffs, "appliedOnceHediffs", LookMode.Def);
 
             // extension 不需要序列化，因为它可以从 traitDef 中获取
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                // 修复联机同步问题：如果引用方式读取失败，尝试通过ID查找
+                // 这解决了 "Could not resolve reference to object" 的错误
+                if (pawn == null && pawnID >= 0)
+                {
+                    pawn = FindPawnByID(pawnID);
+                }
+
                 if (traitDef != null)
                 {
                     extension = traitDef.GetModExtension<TraitHediffExtension>();
@@ -98,31 +117,53 @@ namespace QING_Traits
                     extension = null;
                 }
 
-                if (appliedOnceHediffs == null)
+                appliedOnceHediffs ??= [];
+                affectedPawns ??= [];
+                lastKillTicks ??= [];
+                lastIntervalTicks ??= [];
+                lastCheckTicks ??= [];
+                hasShownMessage ??= [];
+            }
+        }
+
+        /// <summary>
+        /// 通过PawnID查找Pawn对象
+        /// 用于在联机同步或引用解析失败时恢复Pawn引用
+        /// </summary>
+        /// <param name="pawnID">Pawn的唯一标识ID</param>
+        /// <returns>找到的Pawn对象，未找到返回null</returns>
+        private static Pawn FindPawnByID(int pawnID)
+        {
+            if (pawnID < 0) return null;
+
+            // 首先在世界Pawn列表中查找（包含已死亡/离开地图的Pawn）
+            try
+            {
+                if (Find.WorldPawns != null)
                 {
-                    appliedOnceHediffs = [];
-                }
-                if (affectedPawns == null)
-                {
-                    affectedPawns = [];
-                }
-                if (lastKillTicks == null)
-                {
-                    lastKillTicks = [];
-                }
-                if (lastIntervalTicks == null)
-                {
-                    lastIntervalTicks = [];
-                }
-                if (lastCheckTicks == null)
-                {
-                    lastCheckTicks = [];
-                }
-                if (hasShownMessage == null)
-                {
-                    hasShownMessage = [];
+                    var worldPawn = Find.WorldPawns.AllPawnsAliveOrDead?.FirstOrDefault(p => p.thingIDNumber == pawnID);
+                    if (worldPawn != null) return worldPawn;
                 }
             }
+            catch { }
+
+            // 如果世界Pawn中找不到，尝试在所有地图中查找
+            try
+            {
+                if (Current.Game != null && Find.Maps != null)
+                {
+                    foreach (var map in Find.Maps)
+                    {
+                        if (map?.mapPawns == null) continue;
+
+                        var mapPawn = map.mapPawns.AllPawnsSpawned?.FirstOrDefault(p => p.thingIDNumber == pawnID);
+                        if (mapPawn != null) return mapPawn;
+                    }
+                }
+            }
+            catch { }
+
+            return null;
         }
 
         /// <summary>
@@ -164,7 +205,7 @@ namespace QING_Traits
                 else if (config.activateOnKill)
                 {
                     // 击杀触发模式
-                    HandleKillTrigger(config, isForced);
+                    HandleKillTrigger(config);
                 }
                 else if (config.IsRadiusEffect)
                 {
@@ -198,10 +239,7 @@ namespace QING_Traits
         /// </summary>
         private void HandleIntervalTrigger(HediffApplicationConfig config)
         {
-            if (lastIntervalTicks == null)
-            {
-                lastIntervalTicks = [];
-            }
+            lastIntervalTicks ??= [];
 
             int currentTick = GenTicks.TicksGame;
 
@@ -271,16 +309,13 @@ namespace QING_Traits
             }
             else
             {
-                if (lastCheckTicks == null)
-                {
-                    lastCheckTicks = [];
-                }
+                lastCheckTicks ??= [];
 
                 // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
                 int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
 
                 // 获取上次检查时间
-                if (!lastCheckTicks.TryGetValue(config.hediffDef, out int lastTick))
+                if (!lastCheckTicks.TryGetValue(config.hediffDef, out _))
                 {
                     lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
                 }
@@ -355,16 +390,13 @@ namespace QING_Traits
             }
             else
             {
-                if (lastCheckTicks == null)
-                {
-                    lastCheckTicks = [];
-                }
+                lastCheckTicks ??= [];
 
                 // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
                 int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
 
                 // 获取上次检查时间
-                if (!lastCheckTicks.TryGetValue(config.hediffDef, out int lastTick))
+                if (!lastCheckTicks.TryGetValue(config.hediffDef, out _))
                 {
                     lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
                 }
@@ -406,7 +438,7 @@ namespace QING_Traits
         /// <summary>
         /// 处理击杀触发效果
         /// </summary>
-        private void HandleKillTrigger(HediffApplicationConfig config, bool isForced)
+        private void HandleKillTrigger(HediffApplicationConfig config)
         {
             bool isActive = IsKillEffectActive(config);
             bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
@@ -1075,10 +1107,7 @@ namespace QING_Traits
         {
             if (extension?.hediffApplications == null) return;
 
-            if (lastKillTicks == null)
-            {
-                lastKillTicks = [];
-            }
+            lastKillTicks ??= [];
 
             foreach (var config in extension.hediffApplications)
             {
@@ -1146,10 +1175,7 @@ namespace QING_Traits
         /// </summary>
         private HashSet<Pawn> GetAffectedPawnsSet(HediffDef def)
         {
-            if (affectedPawns == null)
-            {
-                affectedPawns = [];
-            }
+            affectedPawns ??= [];
             if (!affectedPawns.TryGetValue(def, out var set))
                 affectedPawns[def] = set = [];
             return set;
@@ -1169,10 +1195,7 @@ namespace QING_Traits
         /// </summary>
         private HashSet<Pawn> GetShownMessageSet(HediffDef def)
         {
-            if (hasShownMessage == null)
-            {
-                hasShownMessage = [];
-            }
+            hasShownMessage ??= [];
             if (!hasShownMessage.TryGetValue(def, out var set))
                 hasShownMessage[def] = set = [];
             return set;

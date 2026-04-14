@@ -368,9 +368,10 @@
 				<label>强健体魄</label>
 				<description>{PAWN_nameDef}的肌腱和韧带天生强韧，{PAWN_possessive}肢体能承受比常人更重的负荷而不易疲劳。尽管{PAWN_pronoun}算不上真正的力量型选手，但持久性远超同僚。\n\n&lt;color=#00FF00&gt;【状态】\n - 「免疫」常见疾病（流感/疟疾）&lt;/color&gt;</description>
 				<statOffsets>
-			
-				 <CarryingCapacity>20</CarryingCapacity>
-			     <!--携带能力-->
+					<CarryingCapacity>15</CarryingCapacity>
+					<!--携带能力-->
+					<QING_CarryingCapacityFactor>0.3</QING_CarryingCapacityFactor>
+					<!-- 负重倍率 -->
 				</statOffsets>
 				<statFactors>
 					<RestFallRateFactor>0.85</RestFallRateFactor>
@@ -413,7 +414,7 @@
 		<degreeDatas>
 			<li>
 				<label>殉爆</label>
-				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】\n - 死亡时对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
+				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
@@ -686,7 +687,7 @@
 		<degreeDatas>
 			<li>
 				<label>医师学徒</label>
-				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n - 通过实践提升医学能力&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n -「任务」 通过实践提升医学能力&lt;/color&gt;</description>
 				<statFactors>
 					<MedicalTendSpeed>0.85</MedicalTendSpeed>
 					<!-- 治疗速度系数-->
@@ -741,7 +742,7 @@
 				<statOffsets>
 					<NegotiationAbility>-0.1</NegotiationAbility>
 					<!--谈判能力系数-->
-					<TradePriceImprovement>0.1</TradePriceImprovement>
+					<TradePriceImprovement>0.05</TradePriceImprovement>
 					<!--议价能力系数-->
 					<SocialImpact>0.05</SocialImpact>
 					<!--社交效果系数-->
@@ -750,5 +751,160 @@
 				<!--社交打架概率-->
 			</li>
 		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YD</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>园丁</label>
+				<description>[PAWN_nameDef]把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。[PAWN_possessive]的田地里，连杂草都长得比别人家的庄稼精神。</description>
+				<statFactors>
+					<PlantHarvestYield>1.05</PlantHarvestYield>
+					<!-- 植物收获效率系数-->
+					<PlantWorkSpeed>1.05</PlantWorkSpeed>
+					<!--种植速度系数-->
+				</statFactors>
+				<skillGains>
+					<Plants>1</Plants>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XSS</defName>
+		<forcedPassions>
+			<li>Animals</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>驯兽师</label>
+				<description>[PAWN_nameDef]天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在他面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。</description>
+				<statFactors>
+					<TameAnimalChance>1.05</TameAnimalChance>
+					<!--驯服动物成功率-->
+					<TrainAnimalChance>1.05</TrainAnimalChance>
+					<!--训练动物成功率-->
+					<AnimalsLearningFactor>1.05</AnimalsLearningFactor>
+					<!--驯兽技能学习效率-->
+				</statFactors>
+				<skillGains>
+					<Animals>1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KG</defName>
+		<forcedPassions>
+			<li>Mining</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>矿工</label>
+				<description>[PAWN_nameDef] 对土地有一种特殊的执念。[PAWN_pronoun] 喜欢岩石的味道，喜欢矿镐的回响，喜欢从地下挖出宝藏的那一刻。</description>
+				<statFactors>
+					<MiningSpeed>1.05</MiningSpeed>
+					<!--采矿速度系数-->
+					<MiningYield>1.05</MiningYield>
+					<!--采矿效率系数-->
+					<DeepDrillingSpeed>1.05</DeepDrillingSpeed>
+					<!--钻井操作速度系数-->
+				</statFactors>
+				<skillGains>
+					<Mining>1</Mining>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JZS</defName>
+		<forcedPassions>
+			<li>Construction</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>建筑师</label>
+				<description>[PAWN_nameDef] 的手不仅能盖房子，更能让房子变得坚不可摧。[PAWN_pronoun] 知道哪根柱子承重、哪面墙该加厚、哪个角度最抗冲击。</description>
+				<statFactors>
+					<ConstructSuccessChance>1.05</ConstructSuccessChance>
+					<!--建造成功几率-->
+					<ConstructionSpeed>1.05</ConstructionSpeed>
+					<!--建造速度系数-->
+					<FixBrokenDownBuildingSuccessChance>1.05</FixBrokenDownBuildingSuccessChance>
+					<!--修理成功几率-->
+					<SmoothingSpeed>1.05</SmoothingSpeed>
+					<!--打磨速度系数-->
+				</statFactors>
+				<skillGains>
+					<Construction>1</Construction>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CS</defName>
+		<forcedPassions>
+			<li>Cooking</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>厨师</label>
+				<description>[PAWN_nameDef] 的手不仅能切菜，更能把最普通的食材变成美味。</description>
+				<statFactors>
+					<ButcheryFleshSpeed>1.05</ButcheryFleshSpeed>
+					<!--屠宰速度系数-->
+					<CookSpeed>1.05</CookSpeed>
+					<!--烹饪速度系数-->
+					<FoodPoisonChance>0.8</FoodPoisonChance>
+					<!--食物制作有毒几率-->
+				</statFactors>
+				<skillGains>
+					<Cooking>1</Cooking>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_RF</defName>
+		<degreeDatas>
+			<li>
+				<label>韧肤</label>
+				<description>{PAWN_nameDef}的皮肤比常人更加坚韧。刀割留下浅痕，箭射难以入肉。不是铁，不是石，只是……天生的厚实。</description>
+				<statOffsets>
+					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>0.05</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+					<PainShockThreshold>0.02</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<IncomingDamageFactor>-0.02</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_LQSW</defName>
+		<degreeDatas>
+			<li>
+				<label>灵巧手腕</label>
+				<description>[PAWN_nameDef] 的手腕像装了弹簧一样灵活。手术刀在[PAWN_possessive] 指间翻转，螺丝刀精准地落入螺丝槽，连最细小的零件都逃不过[PAWN_possessive] 的掌控。\n\n&lt;color=#00FF00&gt;【状态】\n - 操作能力+10%&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DexterousWrist</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

@@ -12,14 +12,14 @@ namespace QING_Traits
     public class GameComponent_TraitOrderManager : GameComponent
     {
         // 旧存档中的字段（必须保留以兼容）
-        private Dictionary<string, int> pawnSortModes = new Dictionary<string, int>();
-        private Dictionary<string, List<string>> pawnTraitOrders = new Dictionary<string, List<string>>();
+        private Dictionary<string, int> pawnSortModes = [];
+        private Dictionary<string, List<string>> pawnTraitOrders = [];
 
         public GameComponent_TraitOrderManager()
         {
         }
 
-        public GameComponent_TraitOrderManager(Game game)
+        public GameComponent_TraitOrderManager(Game _)
         {
         }
 

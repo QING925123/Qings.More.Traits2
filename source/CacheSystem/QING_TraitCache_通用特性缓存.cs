@@ -348,7 +348,7 @@ namespace QING_Traits
             }
 
             // 对于非Pawn关联的事件，使用固定key
-            object lookupKey = pawn ?? (object)"__GLOBAL__";
+            _ = pawn ?? (object)"__GLOBAL__";
 
             // Pawn级事件使用Pawn作为key
             if (pawn != null && pawnRecords is Dictionary<Pawn, int> typedDict)

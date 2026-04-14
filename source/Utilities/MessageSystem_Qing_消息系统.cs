@@ -18,6 +18,7 @@ namespace QING_Traits
         public Qing_MessageSystem(Game _)
         {
         }
+
         /// <summary>已显示过消息的角色ID集合</summary>
         private HashSet<string> shownMessagePawns = [];
 
@@ -155,7 +156,23 @@ namespace QING_Traits
             // 只处理非重生的情况（第一次出现）
             if (!respawningAfterLoad && __instance.Faction == Faction.OfPlayer)
             {
-                Qing_MessagePatcher.CheckTraitMessages(__instance);
+                // 延迟执行消息检查，避免在Notify_Spawned()遍历过程中修改集合
+                LongEventHandler.ExecuteWhenFinished(delegate
+                {
+                    try
+                    {
+                        // 检查pawn是否仍然有效
+                        if (__instance == null || __instance.Dead || __instance.Destroyed || __instance.Map == null)
+                        {
+                            return;
+                        }
+                        Qing_MessagePatcher.CheckTraitMessages(__instance);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_Traits] MessageSystem Pawn_SpawnSetup_Patch error: {ex.Message}\n{ex.StackTrace}");
+                    }
+                });
             }
         }
     }

@@ -85,7 +85,7 @@ namespace QING_Traits
             float buttonX = cardRect.x + 420f;
             float buttonY = cardRect.y + 450f;
 
-            Rect buttonRect = new Rect(buttonX, buttonY, buttonWidth, buttonHeight);
+            Rect buttonRect = new(buttonX, buttonY, buttonWidth, buttonHeight);
 
             Widgets.DrawHighlightIfMouseover(buttonRect);
             
@@ -155,10 +155,9 @@ namespace QING_Traits
             // 排序规则：
             // 1. 按稀有度权重降序排列（UR > SSR > SR > R > N > B > 未设置）
             // 2. 相同稀有度按特性等级降序排列
-            List<Trait> sortedTraits = traits
+            List<Trait> sortedTraits = [.. traits
                 .OrderByDescending(t => GetRaritySortWeight(GetRarityForSorting(t.def, t.Degree)))
-                .ThenByDescending(t => t.Degree)
-                .ToList();
+                .ThenByDescending(t => t.Degree)];
 
             // 清空原列表并按新顺序添加
             traits.Clear();

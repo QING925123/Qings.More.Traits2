@@ -7,6 +7,9 @@ using Verse;
 namespace QING_Traits
 {
     // 血淬锻造健康状态组件
+    // 架构说明：击杀监控通过补丁管理中心的统一 Pawn.Kill Postfix 触发
+    // 本类提供 TryProcessKill() 公共静态方法供补丁中心调用
+    // 缓存系统（bloodforgePawnIds）用于快速预检，避免每次击杀都遍历健康状态
     public class HediffComp_Bloodforge : HediffComp
     {
         private int killCount = 0;
@@ -21,82 +24,75 @@ namespace QING_Traits
         public override string CompLabelInBracketsExtra =>
             $"{killCount}/{KillsPerLevel}";
 
-        // 击杀敌人时调用 - 现在接收Pawn参数
+        #region 组件生命周期 - 注册/注销缓存
+
+        public override void CompPostMake()
+        {
+            base.CompPostMake();
+            RegisterBloodforgePawn(parent.pawn);
+        }
+
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            RegisterBloodforgePawn(parent.pawn);
+        }
+
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            UnregisterBloodforgePawn(parent.pawn);
+        }
+
+        #endregion
+
+        #region 击杀处理
+
         public void Notify_Killed(Pawn victim)
         {
             if (victim == null) return;
 
-            // 防止重复计数：检查是否已经处理过这个Pawn
             int victimId = victim.thingIDNumber;
             if (processedPawnIds.Contains(victimId))
-            {
-                LogUtil.Warning($"血淬锻造: 重复检测到Pawn {victim.LabelShort} 的击杀，已跳过");
                 return;
-            }
 
-            // 验证击杀目标是否符合条件
             if (!IsValidKillTarget(victim)) return;
 
-            // 记录已处理的Pawn
             processedPawnIds.Add(victimId);
 
-            // 定期清理，防止内存泄漏
             if (processedPawnIds.Count > 1000)
-            {
                 processedPawnIds.Clear();
-            }
 
             ProcessKillCount();
         }
 
-        // 验证击杀目标是否符合条件
         private bool IsValidKillTarget(Pawn victim)
         {
             if (victim == null) return false;
 
-            // 排除普通动物（允许机械族）
             if (victim.RaceProps.Animal && !victim.RaceProps.IsMechanoid)
-            {
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"血淬锻造: 跳过动物目标 {victim.LabelShort}");
                 return false;
-            }
-
-            // 可以在这里添加更多过滤条件
-            // 比如只允许人类敌人，或者只允许机械族等
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-                LogUtil.Message($"血淬锻造: 接受目标 {victim.LabelShort} (种族:{victim.RaceProps.FleshType})");
 
             return true;
         }
 
-        // 处理击杀计数逻辑
         private void ProcessKillCount()
         {
             killCount++;
-
-            // 更新进度显示
             parent.Severity = (float)killCount / KillsPerLevel;
 
-            // 显示击杀信息提示
             string progressMsg = "QING_Bloodforge_Progress".Translate(killCount, KillsPerLevel);
             Messages.Message(progressMsg, parent.pawn, MessageTypeDefOf.NeutralEvent);
 
-            if (Qing_Mod.Settings.ShowDebugLog)
-                LogUtil.Message($"血淬锻造: {parent.pawn.LabelShort} 击杀计数 {killCount}/{KillsPerLevel}");
-
-            // 检查是否达到升级条件
             if (killCount >= KillsPerLevel)
             {
                 TryUpgradeWeapon();
-                killCount = 0; // 重置计数
-                parent.Severity = 0f; // 重置进度条
-                processedPawnIds.Clear(); // 清理已处理记录
+                killCount = 0;
+                parent.Severity = 0f;
+                processedPawnIds.Clear();
             }
         }
 
-        // 尝试升级武器
         private void TryUpgradeWeapon()
         {
             Pawn pawn = parent.pawn;
@@ -116,7 +112,6 @@ namespace QING_Traits
                 return;
             }
 
-            // 检查当前品质
             if (qualityComp.Quality >= MaxQuality)
             {
                 Messages.Message("QING_Bloodforge_MaxQuality".Translate(weapon.LabelCap, qualityComp.Quality.GetLabel()),
@@ -124,92 +119,135 @@ namespace QING_Traits
                 return;
             }
 
-            // 提升品质
             QualityCategory newQuality = qualityComp.Quality + 1;
             qualityComp.SetQuality(newQuality, ArtGenerationContext.Colony);
 
             Messages.Message("QING_Bloodforge_Success".Translate(pawn.LabelShort, weapon.LabelCap, newQuality.GetLabel()),
                 MessageTypeDefOf.PositiveEvent);
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-                LogUtil.Message($"血淬锻造: {pawn.LabelShort} 武器升级到 {newQuality}");
         }
 
-        // 存档支持
+        #endregion
+
+        #region 存档支持
+
         public override void CompExposeData()
         {
             base.CompExposeData();
             Scribe_Values.Look(ref killCount, "bloodforgeKillCount", 0);
-
-            // 保存/加载已处理的Pawn ID列表
             Scribe_Collections.Look(ref processedPawnIds, "bloodforgeProcessedPawns", LookMode.Value);
 
-            // 读档后更新显示
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 parent.Severity = (float)killCount / KillsPerLevel;
                 processedPawnIds ??= [];
+                RegisterBloodforgePawn(parent.pawn);
             }
         }
-    }
 
-    // 击杀事件监控(Harmony补丁) - 修复版
-    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
-    public static class Pawn_Kill_Patch
-    {
-        // 使用后缀(Postfix)，确保Pawn已经被杀死后再处理
-        private static void Postfix(Pawn __instance, DamageInfo? dinfo)
+        #endregion
+
+        #region 静态缓存系统 - 供补丁管理中心调用
+
+        private static readonly HashSet<int> bloodforgePawnIds = [];
+
+        public static void RegisterBloodforgePawn(Pawn pawn)
         {
+            if (pawn == null || pawn.Destroyed) return;
+
+            lock (bloodforgePawnIds)
+            {
+                int id = pawn.thingIDNumber;
+                if (!bloodforgePawnIds.Contains(id))
+                    bloodforgePawnIds.Add(id);
+            }
+        }
+
+        public static void UnregisterBloodforgePawn(Pawn pawn)
+        {
+            if (pawn == null) return;
+
+            lock (bloodforgePawnIds)
+            {
+                bloodforgePawnIds.Remove(pawn.thingIDNumber);
+            }
+        }
+
+        public static void ClearCache()
+        {
+            lock (bloodforgePawnIds)
+            {
+                bloodforgePawnIds.Clear();
+            }
+        }
+
+        /// <summary>
+        /// 尝试处理血淬锻造击杀 - 由补丁管理中心的 Pawn.Kill Postfix 统一调用
+        /// 使用"缓存优先 + 回退验证"双模式，兼顾性能与可靠性
+        /// </summary>
+        public static void TryProcessKill(Pawn killer, Pawn victim)
+        {
+            if (killer == null || victim == null) return;
+            if (killer.Dead || killer.Destroyed || killer.health == null) return;
+
+            if (victim.RaceProps != null && victim.RaceProps.Animal && !victim.RaceProps.IsMechanoid)
+                return;
+
+            bool inCache = false;
+            lock (bloodforgePawnIds)
+            {
+                inCache = bloodforgePawnIds.Contains(killer.thingIDNumber);
+            }
+
+            if (inCache)
+                ProcessKillFastPath(killer, victim);
+            else
+                ProcessKillWithValidation(killer, victim);
+        }
+
+        private static void ProcessKillFastPath(Pawn killer, Pawn victim)
+        {
+            if (killer.health.hediffSet == null)
+            {
+                UnregisterBloodforgePawn(killer);
+                return;
+            }
+
             try
             {
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"[血淬锻造监听] Pawn.Kill() 被调用 - 目标: {__instance?.LabelShort ?? "null"}");
-
-                // 获取击杀者
-                if (dinfo?.Instigator is not Pawn killer)
+                if (killer.health.hediffSet.GetFirstHediffOfDef(QING_TraitsDefOf.Bloodforge) is not HediffWithComps hediff)
                 {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                        LogUtil.Message($"[血淬锻造监听] 没有击杀者或击杀者不是Pawn");
-                    return;
-                }
-
-                // 排除动物击杀，但允许机械族
-                if (__instance.RaceProps.Animal && !__instance.RaceProps.IsMechanoid)
-                {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                        LogUtil.Message($"[血淬锻造监听] 跳过动物目标: {__instance.LabelShort}");
-                    return;
-                }
-
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"[血淬锻造监听] 检查击杀者 {killer.LabelShort} 是否有血淬锻造");
-
-                // 检查是否有血淬锻造特性
-                if (killer.health?.hediffSet.GetFirstHediffOfDef(QING_TraitsDefOf.Bloodforge) is not HediffWithComps hediff)
-                {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                        LogUtil.Message($"[血淬锻造监听] {killer.LabelShort} 没有血淬锻造状态");
+                    UnregisterBloodforgePawn(killer);
                     return;
                 }
 
                 var comp = hediff.TryGetComp<HediffComp_Bloodforge>();
-                if (comp == null)
-                {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                        LogUtil.Message($"[血淬锻造监听] 血淬锻造状态没有组件");
-                    return;
-                }
-
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"[血淬锻造监听] 通知血淬锻造组件 - 击杀者: {killer.LabelShort}, 目标: {__instance.LabelShort}");
-
-                // 传递victim参数给组件
-                comp.Notify_Killed(__instance);
+                comp?.Notify_Killed(victim);
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"血淬锻造击杀追踪错误: {ex}");
+                LogUtil.Error($"[血淬锻造] 快速路径异常: {ex.Message}");
             }
         }
+
+        private static void ProcessKillWithValidation(Pawn killer, Pawn victim)
+        {
+            if (killer.health.hediffSet == null) return;
+
+            try
+            {
+                if (killer.health.hediffSet.GetFirstHediffOfDef(QING_TraitsDefOf.Bloodforge) is not HediffWithComps hediff) return;
+
+                RegisterBloodforgePawn(killer);
+
+                var comp = hediff.TryGetComp<HediffComp_Bloodforge>();
+                comp?.Notify_Killed(victim);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[血淬锻造] 完整验证路径异常: {ex.Message}");
+            }
+        }
+
+        #endregion
     }
 }

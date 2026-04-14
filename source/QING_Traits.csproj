@@ -96,11 +96,31 @@
     <!-- Core 核心数据 -->
     <Compile Include="core\TraitsDefOf_特性定义常量.cs" />
 
-    <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" />
+    <!-- PatchSystem 补丁系统 -->
+    <Compile Include="core\PatchSystem\IPatchModule_补丁模块接口.cs" />
+    <Compile Include="core\PatchSystem\PatchRegistry_补丁注册中心.cs" />
+    <Compile Include="core\PatchSystem\Kill\PatchManager_Kill_击杀管理.cs" />
+    <Compile Include="core\PatchSystem\Trait\PatchManager_Trait_特性管理.cs" />
+    <Compile Include="core\PatchSystem\Social\PatchManager_Social_社交管理.cs" />
+    <Compile Include="core\PatchSystem\Construction\PatchManager_Construction_建造管理.cs" />
+    <Compile Include="core\PatchSystem\Combat\PatchManager_Combat_战斗管理.cs" />
+    <Compile Include="core\PatchSystem\Crafting\PatchManager_Crafting_制作管理.cs" />
+    <Compile Include="core\PatchSystem\Sorting\PatchManager_Sorting_排序管理.cs" />
+    <Compile Include="core\PatchSystem\UI\PatchManager_UI_界面管理.cs" />
+    <Compile Include="core\PatchSystem\UI\TraitColorCache_特性颜色缓存.cs" />
+    <Compile Include="core\PatchSystem\Event\PatchManager_Event_事件管理.cs" />
+    <Compile Include="core\PatchSystem\Settings\PatchManager_Settings_设置管理.cs" />
+    <Compile Include="core\PatchSystem\TraitSlot\PatchManager_TraitSlot_特性槽位管理.cs" />
+    <Compile Include="core\PatchSystem\Message\PatchManager_Message_消息管理.cs" />
+    <Compile Include="core\PatchSystem\EventSystem\Qing_EventManager_事件管理中心.cs" />
+
+    <!-- <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" /> -->
     <Compile Include="core\Qing_TraitManager_特性管理工具.cs" />
     <Compile Include="core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
+    <Compile Include="core\EventSystem_事件系统.cs" />
+    <Compile Include="core\Compatibility_兼容性.cs" />
     <Compile Include="core\RelationHelper_关系工具类.cs" />
-    <Compile Include="core\Qing_EventManager_事件管理中心.cs" />
+    <Compile Include="core\Qing_EventManager_事件管理中心.cs" /> <!-- 兼容层文件 -->
     
     <!-- Settings 设置系统 -->
     <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
@@ -127,16 +147,30 @@
     <!-- Utilities 工具类 -->
     <Compile Include="Utilities\LogUtil_日志工具.cs" />
     <Compile Include="Utilities\MarkdownRenderer_Markdown渲染器.cs" />
-    <Compile Include="Utilities\QING_PerformanceMonitor_性能监控.cs" />
     <Compile Include="Utilities\TraitAbilityUtility_特性能力工具.cs" />
     <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
-    <Compile Include="Utilities\TraitWorker_特性工作框架.cs" />
-    <Compile Include="Utilities\TraitWorkerManager_特性工作管理器.cs" />
     <Compile Include="Utilities\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
     <Compile Include="Utilities\StackLimitFixer_堆叠限制修复.cs" />
     <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
-    <Compile Include="Utilities\BehaviorManager_行为管理工具.cs" />
+    <Compile Include="Utilities\MPSafeRandom_联机兼容随机数.cs" />
+
+    <!-- Framework 特性工作器框架 v2.0 -->
+    <Compile Include="Framework\TraitWorkerAttribute_特性工作器标记.cs" />
+    <Compile Include="Framework\TraitWorkerBase_特性工作器基类.cs" />
+    <Compile Include="Framework\TraitWorkerRegistry_特性工作器注册中心.cs" />
+    <Compile Include="Framework\TraitWorkerDispatch_特性工作器调度器.cs" />
+    <Compile Include="Framework\Worker_QING_AbilityBase_能力管理基类.cs" />
+
+    <!-- Traits/Workers 特性工作器实现（T1批次） -->
+    <Compile Include="Traits\Workers\Worker_QING_JST_晶蚀体.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_HZWY_荒祖巫医.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_GJXJ_贯甲蓄击.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_CCS_操虫师.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_DYZ_典狱长.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_FHYL_复合医疗.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_YSNS_鹰隼凝视.cs" />
+    <Compile Include="Traits\Workers\Worker_QING_SKJY_烁口金言.cs" />
 
     <!-- CacheSystem 缓存系统 -->
     <Compile Include="CacheSystem\QING_TraitCache_通用特性缓存.cs" />
@@ -163,6 +197,9 @@
         <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
     <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
+    
+    <!-- Patches 补丁 -->
+    <Compile Include="Components\GameComponent_TraitWorkerTicker_特性工作器Tick.cs" />
     <Compile Include="Components\Patch_TraitInheritance_特性遗传补丁.cs" />
     <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
     <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
@@ -292,6 +329,7 @@
     <Compile Include="Patches\Patch_机械师网络3级.cs" />
     <Compile Include="Patches\Patch_灵体捕手.cs" />
     <Compile Include="Patches\Patch_角色编辑器.cs" />
+    <Compile Include="Patches\BodyPartHealthFactorCache.cs" />
     <Compile Include="Patches\Patch_部位血量乘数.cs" />
     <Compile Include="Patches\Patch_技能遗忘速度.cs" />
     <Compile Include="Patches\Patch_技能描述补丁.cs" />

@@ -117,6 +117,32 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Hediff_MindNumbSerum</defName>
+		<label>麻木心智</label>
+		<description>为了对抗寄住在自己体内的非凡存在，会定期为自己注射血清麻痹自我</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+				<hediffGiveConfigs>
+					<li>
+						<hediffDef>MindNumbSerum</hediffDef>
+						<intervalTicks>600000</intervalTicks>
+						<durationTicks>30000</durationTicks>
+						<severity>1.0</severity>
+						<removeOldHediff>true</removeOldHediff>
+						<showMessage>false</showMessage>
+					</li>
+				</hediffGiveConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
 	<!-- 周期性触发灵感示例 -->
 	<HediffDef>
 		<defName>QING_Hediff_PeriodicInspiration</defName>
@@ -131,7 +157,7 @@
 				<hediffGiveConfigs>
 					<li>
 						<inspirationDef>Inspired_Creativity</inspirationDef>
-						<intervalTicks>3000</intervalTicks>
+						<intervalTicks>1000</intervalTicks>
 						<inspirationChance>0.5</inspirationChance>
 						<showMessage>true</showMessage>
 						<messageText>{PAWN} 获得了创作灵感！</messageText>

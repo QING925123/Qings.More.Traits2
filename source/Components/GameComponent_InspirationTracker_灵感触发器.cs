@@ -19,7 +19,7 @@ namespace QING_Traits
         /// <summary>
         /// 可触发的灵感类型列表
         /// </summary>
-        public List<InspirationDef> inspirationDefs = new List<InspirationDef>();
+        public List<InspirationDef> inspirationDefs = [];
 
         /// <summary>
         /// 触发概率（0.0-1.0）
@@ -54,12 +54,12 @@ namespace QING_Traits
         /// <summary>
         /// 灵感触发配置列表
         /// </summary>
-        private List<InspirationTriggerConfig> triggerConfigs = new List<InspirationTriggerConfig>();
+        private readonly List<InspirationTriggerConfig> triggerConfigs = [];
 
         /// <summary>
         /// 上次检测时间记录（特性Def -> 上次检测Tick）
         /// </summary>
-        private Dictionary<TraitDef, int> lastCheckTicks = new Dictionary<TraitDef, int>();
+        private Dictionary<TraitDef, int> lastCheckTicks = [];
 
         /// <summary>
         /// 默认检测间隔（Tick）
@@ -190,8 +190,8 @@ namespace QING_Traits
                         if (moodLevel < 0.5f) continue; // 心情低于50%不触发
                     }
 
-                    // 概率检测
-                    if (!Rand.Chance(config.triggerChance)) continue;
+                    // 使用联机兼容的确定性概率判断，确保联机同步
+                    if (!MPSafeRandom.Chance(config.triggerChance, pawn, "InspirationTrigger")) continue;
 
                     // 随机选择一个灵感类型
                     var inspirationDef = config.inspirationDefs.RandomElementWithFallback();
@@ -233,10 +233,7 @@ namespace QING_Traits
             // lastCheckTicks 也不需要序列化，因为它是临时的检测记录
 
             // 确保字典不为 null
-            if (lastCheckTicks == null)
-            {
-                lastCheckTicks = new Dictionary<TraitDef, int>();
-            }
+            lastCheckTicks ??= [];
         }
 
         /// <summary>
@@ -304,7 +301,7 @@ namespace QING_Traits
             var config = new InspirationTriggerConfig
             {
                 traitDef = traitDef,
-                inspirationDefs = new List<InspirationDef> { inspirationDef },
+                inspirationDefs = [inspirationDef],
                 triggerChance = triggerChance,
                 checkInterval = checkInterval,
                 ignoreMoodRequirement = ignoreMoodRequirement

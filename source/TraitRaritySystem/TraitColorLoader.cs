@@ -66,7 +66,7 @@ namespace QING_Traits.TraitRaritySystem
             BuildListRarityCache();
 
             // 各稀有度统计
-            Dictionary<RarityType, int> rarityCounts = new Dictionary<RarityType, int>
+            Dictionary<RarityType, int> rarityCounts = new()
             {
                 { RarityType.B, 0 },
                 { RarityType.N, 0 },
@@ -328,7 +328,7 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         private static void BuildListRarityCache()
         {
-            listRarityCache = new Dictionary<string, Dictionary<int, (RarityType rarity, bool applyCommonality, bool applyMarketValue)>>();
+            listRarityCache = [];
 
             foreach (TraitRarityListDef listDef in DefDatabase<TraitRarityListDef>.AllDefs)
             {
@@ -377,7 +377,7 @@ namespace QING_Traits.TraitRaritySystem
                     // 如果特性不在缓存中，创建新的字典
                     if (!listRarityCache.ContainsKey(traitDefName))
                     {
-                        listRarityCache[traitDefName] = new Dictionary<int, (RarityType, bool, bool)>();
+                        listRarityCache[traitDefName] = [];
                     }
 
                     // 如果degree为ALL_DEGREES，设置默认稀有度（应用于所有degree）

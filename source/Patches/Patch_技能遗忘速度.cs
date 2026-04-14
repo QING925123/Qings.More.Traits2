@@ -24,13 +24,19 @@ namespace QING_Traits.Patches
         {
             try
             {
-                if (HasVSEMod)
+                if (HasVSEMod || skillRecord == null)
                 {
                     return null;
                 }
 
                 Pawn pawn = Traverse.Create(skillRecord).Field("pawn").GetValue<Pawn>();
                 if (pawn == null)
+                {
+                    return null;
+                }
+
+                // 检查 QING_SkillForgetRateFactor 是否存在
+                if (QING_TraitsDefOf.QING_SkillForgetRateFactor == null)
                 {
                     return null;
                 }

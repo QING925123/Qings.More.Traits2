@@ -190,8 +190,8 @@ namespace QING_Traits
             if (totalWeight <= 0)
                 return configs.RandomElement();
 
-            // 随机选择
-            int randomWeight = Rand.RangeInclusive(1, totalWeight);
+            // 使用联机兼容的确定性随机数，确保联机同步
+            int randomWeight = MPSafeRandom.RangeInclusive(1, totalWeight, Pawn, "ProductionSelect");
             int currentWeight = 0;
 
             foreach (var config in configs)

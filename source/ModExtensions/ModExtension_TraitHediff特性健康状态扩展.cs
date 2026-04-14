@@ -271,7 +271,7 @@ namespace QING_Traits
         /// 条件检测器ID列表
         /// 通过ConditionCheckerRegistry管理的条件检测器
         /// </summary>
-        public List<string> conditionCheckers = new List<string>();
+        public List<string> conditionCheckers = [];
 
         // ========== 运行时缓存 ==========
 

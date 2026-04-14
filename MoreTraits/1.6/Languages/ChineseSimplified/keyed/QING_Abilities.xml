@@ -108,4 +108,40 @@
 	<QING.WildernessPrayer.WarningMessage>周围的自然能量出现了异常的波动...</QING.WildernessPrayer.WarningMessage>
 	<QING.WildernessPrayer.InvalidTarget>需要一个有效的目标</QING.WildernessPrayer.InvalidTarget>
 	<QING.WildernessPrayer.EnemyTarget>不能对敌人使用</QING.WildernessPrayer.EnemyTarget>
+
+	<!-- 基因剥离技能 -->
+	<QING_GeneStrip_RequireBiotech>需要安装生物科技DLC</QING_GeneStrip_RequireBiotech>
+	<QING_GeneStrip_RequireBiotech.english>Requires Biotech DLC</QING_GeneStrip_RequireBiotech.english>
+	<QING_GeneStrip_CasterDead>施法者已死亡</QING_GeneStrip_CasterDead>
+	<QING_GeneStrip_CasterDead.english>Caster is dead</QING_GeneStrip_CasterDead.english>
+	<QING_GeneStrip_SelfOnly>只能对自己使用</QING_GeneStrip_SelfOnly>
+	<QING_GeneStrip_SelfOnly.english>Can only be used on self</QING_GeneStrip_SelfOnly.english>
+	<QING_GeneStrip_NoGeneSystem>目标没有基因系统</QING_GeneStrip_NoGeneSystem>
+	<QING_GeneStrip_NoGeneSystem.english>Target has no gene system</QING_GeneStrip_NoGeneSystem.english>
+	<QING_GeneStrip_NoGenes>目标没有基因</QING_GeneStrip_NoGenes>
+	<QING_GeneStrip_NoGenes.english>Target has no genes</QING_GeneStrip_NoGenes.english>
+	<QING_GeneStrip_Tooltip>剥离自身的基因
+冷却时间: 30天</QING_GeneStrip_Tooltip>
+	<QING_GeneStrip_Tooltip.english>Strip your own genes
+Cooldown: 30 days</QING_GeneStrip_Tooltip.english>
+	<QING_GeneStrip_DialogTitle>{0}的基因剥离</QING_GeneStrip_DialogTitle>
+	<QING_GeneStrip_DialogTitle.english>Gene Strip for {0}</QING_GeneStrip_DialogTitle.english>
+	<QING_GeneStrip_Xenogenes>异种基因</QING_GeneStrip_Xenogenes>
+	<QING_GeneStrip_Xenogenes.english>Xenogenes</QING_GeneStrip_Xenogenes.english>
+	<QING_GeneStrip_Endogenes>内源基因</QING_GeneStrip_Endogenes>
+	<QING_GeneStrip_Endogenes.english>Endogenes</QING_GeneStrip_Endogenes.english>
+	<QING_GeneStrip_GeneCount>基因数量: {0}</QING_GeneStrip_GeneCount>
+	<QING_GeneStrip_GeneCount.english>Gene count: {0}</QING_GeneStrip_GeneCount.english>
+	<QING_GeneStrip_NoGenesOfType>没有{0}基因</QING_GeneStrip_NoGenesOfType>
+	<QING_GeneStrip_NoGenesOfType.english>No {0} genes</QING_GeneStrip_NoGenesOfType.english>
+	<QING_GeneStrip_Remove>移除</QING_GeneStrip_Remove>
+	<QING_GeneStrip_Remove.english>Remove</QING_GeneStrip_Remove.english>
+	<QING_GeneStrip_Xenogene>异种基因</QING_GeneStrip_Xenogene>
+	<QING_GeneStrip_Xenogene.english>Xenogene</QING_GeneStrip_Xenogene.english>
+	<QING_GeneStrip_Endogene>内源基因</QING_GeneStrip_Endogene>
+	<QING_GeneStrip_Endogene.english>Endogene</QING_GeneStrip_Endogene.english>
+	<QING_GeneStrip_RemovedWithTraits>{0}的{1}({2})已被移除，同时移除了相关特性: {3}</QING_GeneStrip_RemovedWithTraits>
+	<QING_GeneStrip_RemovedWithTraits.english>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits.english>
+	<QING_GeneStrip_Removed>{0}的{1}({2})已被移除</QING_GeneStrip_Removed>
+	<QING_GeneStrip_Removed.english>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed.english>
 </LanguageData>

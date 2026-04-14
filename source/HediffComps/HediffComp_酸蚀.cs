@@ -331,7 +331,8 @@ namespace QING_Traits
             // 根据酸蚀严重程度计算组织损伤概率
             float damageChance = (severity - this.Props.tissueDamageMinSeverity) * this.Props.tissueDamageBaseChance;
 
-            if (Rand.Value < damageChance)
+            // 使用联机兼容的确定性概率判断，确保联机同步
+            if (MPSafeRandom.Value(Pawn, "AcidTissueDamage") < damageChance)
             {
                 // 应用组织损伤
                 this.ApplyTissueDamage(pawn, targetPart);
@@ -360,8 +361,8 @@ namespace QING_Traits
             // 如果该部位已经受损严重，则可能直接导致失去
             if (damagePercent < 0.5f)
             {
-                // 根据配置的概率导致肢体失去
-                if (Rand.Value < this.Props.bodyPartLossChance)
+                // 使用联机兼容的确定性概率判断，确保联机同步
+                if (MPSafeRandom.Value(Pawn, "AcidBodyPartLoss") < this.Props.bodyPartLossChance)
                 {
                     this.CauseBodyPartLoss(pawn, bodyPart);
                     return;

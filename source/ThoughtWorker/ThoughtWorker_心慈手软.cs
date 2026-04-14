@@ -1,38 +1,45 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
 namespace QING_Traits
 {
-    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
-    public static class Patch_Pawn_Kill
+    /// <summary>
+    /// 心慈手软特性 - 击杀事件处理器
+    /// 架构说明：通过补丁管理中心的统一 Pawn.Kill Postfix 触发
+    /// 本类提供 TryProcessKill() 公共静态方法供补丁中心调用
+    /// </summary>
+    public static class HeartSoft_KillHandler
     {
-        [HarmonyPostfix]
-        public static void Postfix(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
+        /// <summary>
+        /// 处理心慈手软特性的击杀逻辑 - 由补丁管理中心统一调用
+        /// 当有心慈手软的角色杀死人类时，添加心情惩罚
+        /// </summary>
+        public static void TryProcessKill(Pawn killer, Pawn victim)
         {
             try
             {
-                // 获取击杀者（使用模式匹配）
-                if (dinfo?.Instigator is not Pawn { RaceProps.Humanlike: true } killer) return;
+                // 击杀者必须是人类
+                if (killer?.RaceProps.Humanlike != true) return;
 
-                // 检查被杀者是人类且击杀者有心慈手软特性
-                if (__instance.RaceProps.Humanlike &&
-                    killer.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_XCSR", false)) == true)
+                // 被杀者必须是人类
+                if (victim?.RaceProps.Humanlike != true) return;
+
+                // 检查击杀者是否拥有"心慈手软"特性
+                if (killer.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_XCSR", false)) != true)
+                    return;
+
+                // 添加心情记忆
+                if (ThoughtMaker.MakeThought(ThoughtDef.Named("QING_XCSR_KilledHuman")) is Thought_Memory memory)
                 {
-                    // 添加心情记忆（使用模式匹配）
-                    if (ThoughtMaker.MakeThought(ThoughtDef.Named("QING_XCSR_KilledHuman")) is Thought_Memory memory)
-                    {
-                        killer.needs?.mood?.thoughts?.memories?.TryGainMemory(memory);
-                    }
+                    killer.needs?.mood?.thoughts?.memories?.TryGainMemory(memory);
                 }
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"心慈手软特性错误: {ex}");
+                LogUtil.Error($"[QING_Traits] [心慈手软] 击杀处理异常: {ex}");
             }
         }
     }
-
-
 }

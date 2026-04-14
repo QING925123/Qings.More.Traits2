@@ -48,6 +48,37 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	
+		<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_SLZ</defName>
+		<degreeDatas>
+			<li>
+				<label>饲灵者</label>
+				<description>{PAWN_nameDef}在某次异象事件中，让某种不可名状之物‘住’进了自己的身体。作为代价，{PAWN_pronoun}的瞳孔变成了幽蓝色，皮肤下偶尔有暗影蠕动——但那些实体现在看见{PAWN_pronoun}，就像看见了天敌，但为了对抗这种存在{PAWN_nameDef}付出了太多。\n\n&lt;color=#00FF00&gt;【状态】\n - 非人化\n - 每10天为自己注射思滞血清&lt;/color&gt;</description>
+				<statOffsets>
+					<QING_EntityDamageFactor>1</QING_EntityDamageFactor>
+	                <!-- 实体伤害乘数 -->
+					<MentalBreakThreshold>0.12</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+					
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+		<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Inhumanized</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_MindNumbSerum</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		
+	</TraitDef>
 
 	
 </Defs>

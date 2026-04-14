@@ -124,7 +124,7 @@ namespace QING_Traits
         private static class Frame_CompleteConstruction_Patch
         {
             [HarmonyPrefix]
-            private static void Prefix(Frame __instance, Pawn worker)
+            private static void Prefix(Pawn worker)
             {
                 // 重置标记
                 shouldBoostQuality = false;
@@ -168,7 +168,7 @@ namespace QING_Traits
         private static class Building_SpawnSetup_Patch
         {
             [HarmonyPostfix]
-            private static void Postfix(Building __instance, Map map, bool respawningAfterLoad)
+            private static void Postfix(Building __instance, bool respawningAfterLoad)
             {
                 // 如果是从存档加载，或者标记未激活，则不处理
                 if (respawningAfterLoad || !shouldBoostQuality || currentWorker == null)

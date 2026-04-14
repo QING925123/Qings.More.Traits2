@@ -24,7 +24,7 @@ namespace QING_Traits
         /// <summary>
         /// 恢复值配置列表
         /// </summary>
-        public List<RegenValueConfig> regenValues = new List<RegenValueConfig>();
+        public List<RegenValueConfig> regenValues = [];
 
         /// <summary>
         /// 构造函数
@@ -334,19 +334,19 @@ namespace QING_Traits
         /// </summary>
         private string GetValueTypeName(string valueType)
         {
-            switch (valueType)
+            return valueType switch
             {
-                case "Food": return "QING_HealthRegen_ValueType_Food".Translate();
-                case "Rest": return "QING_HealthRegen_ValueType_Rest".Translate();
-                case "Comfort": return "QING_HealthRegen_ValueType_Comfort".Translate();
-                case "Mood": return "QING_HealthRegen_ValueType_Mood".Translate();
-                case "Joy": return "QING_HealthRegen_ValueType_Joy".Translate();
-                case "Beauty": return "QING_HealthRegen_ValueType_Beauty".Translate();
-                case "Outdoors": return "QING_HealthRegen_ValueType_Outdoors".Translate();
-                case "Indoors": return "QING_HealthRegen_ValueType_Indoors".Translate();
-                case "MechEnergy": return "QING_HealthRegen_ValueType_MechEnergy".Translate();
-                default: return valueType;
-            }
+                "Food" => (string)"QING_HealthRegen_ValueType_Food".Translate(),
+                "Rest" => (string)"QING_HealthRegen_ValueType_Rest".Translate(),
+                "Comfort" => (string)"QING_HealthRegen_ValueType_Comfort".Translate(),
+                "Mood" => (string)"QING_HealthRegen_ValueType_Mood".Translate(),
+                "Joy" => (string)"QING_HealthRegen_ValueType_Joy".Translate(),
+                "Beauty" => (string)"QING_HealthRegen_ValueType_Beauty".Translate(),
+                "Outdoors" => (string)"QING_HealthRegen_ValueType_Outdoors".Translate(),
+                "Indoors" => (string)"QING_HealthRegen_ValueType_Indoors".Translate(),
+                "MechEnergy" => (string)"QING_HealthRegen_ValueType_MechEnergy".Translate(),
+                _ => valueType,
+            };
         }
     }
 }

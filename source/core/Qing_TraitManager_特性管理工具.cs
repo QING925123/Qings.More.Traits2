@@ -11,10 +11,10 @@ namespace QING_Traits
     public static class Qing_TraitManager
     {
         // 技能引用计数管理
-        private static Dictionary<Pawn, Dictionary<AbilityDef, int>> abilityRefCounts = new Dictionary<Pawn, Dictionary<AbilityDef, int>>();
+        private static readonly Dictionary<Pawn, Dictionary<AbilityDef, int>> abilityRefCounts = [];
 
         // 情绪辐振缓存：Map -> (阶段, 情绪辐振者名称, 最后更新帧数)
-        private static Dictionary<Map, (int stage, string pawnName, int lastUpdateTick)> qxfzCache = new Dictionary<Map, (int, string, int)>();
+        private static readonly Dictionary<Map, (int stage, string pawnName, int lastUpdateTick)> qxfzCache = [];
 
         /// <summary>
         /// 当特性被添加时的处理逻辑
@@ -53,7 +53,7 @@ namespace QING_Traits
         /// <summary>
         /// 当角色死亡时的处理逻辑
         /// </summary>
-        public static void OnPawnDeath(Pawn pawn, DamageInfo? dinfo)
+        public static void OnPawnDeath(Pawn pawn)
         {
             if (pawn == null) return;
 
@@ -96,7 +96,7 @@ namespace QING_Traits
 
             if (!abilityRefCounts.TryGetValue(pawn, out var counts))
             {
-                counts = new Dictionary<AbilityDef, int>();
+                counts = [];
                 abilityRefCounts[pawn] = counts;
             }
 
@@ -209,12 +209,12 @@ namespace QING_Traits
             }
 
             // 重新计算
-            var result = CalculateQXFZStage(map);
+            var (stage, pawnName) = CalculateQXFZStage(map);
 
             // 更新缓存
-            qxfzCache[map] = (result.stage, result.pawnName, currentTick);
+            qxfzCache[map] = (stage, pawnName, currentTick);
 
-            return result.stage;
+            return stage;
         }
 
         /// <summary>
@@ -291,12 +291,12 @@ namespace QING_Traits
             }
 
             // 重新计算
-            var result = CalculateQXFZStage(map);
+            var (stage, pawnName) = CalculateQXFZStage(map);
 
             // 更新缓存
-            qxfzCache[map] = (result.stage, result.pawnName, currentTick);
+            qxfzCache[map] = (stage, pawnName, currentTick);
 
-            return result.pawnName;
+            return pawnName;
         }
 
         #endregion

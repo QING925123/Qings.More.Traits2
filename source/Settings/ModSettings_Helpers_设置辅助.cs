@@ -84,7 +84,7 @@ namespace QING_Traits
                 if (Settings.ShowConflictingTraits && def.conflictingTraits != null && def.conflictingTraits.Count > 0)
                 {
                     sb.AppendLine("互斥特性:".Colorize(Color.yellow));
-                    List<string> conflictingLabels = new();
+                    List<string> conflictingLabels = [];
                     foreach (TraitDef conflictingDef in def.conflictingTraits)
                     {
                         if (conflictingDef != null)
@@ -123,16 +123,19 @@ namespace QING_Traits
         private Pawn CreateTemporaryPawn()
         {
             // 创建一个临时的pawn对象
-            Pawn pawn = new();
-            
-            // 设置基本属性
-            pawn.Name = new NameSingle("青茗");
-            pawn.gender = Gender.Male;
-            
+            Pawn pawn = new()
+            {
+                // 设置基本属性
+                Name = new NameSingle("青茗"),
+                gender = Gender.Male
+            };
+
             // 初始化必要的组件
-            pawn.story = new(pawn);
-            pawn.story.traits = new(pawn);
-            
+            pawn.story = new(pawn)
+            {
+                traits = new(pawn)
+            };
+
             // 确保pawn有必要的组件来解析PAWN占位符
             pawn.ageTracker = new(pawn);
             pawn.health = new(pawn);
@@ -142,7 +145,7 @@ namespace QING_Traits
             // 初始化技能系统
             if (pawn.skills != null)
             {
-                pawn.skills.skills = new List<SkillRecord>();
+                pawn.skills.skills = [];
                 foreach (SkillDef skillDef in DefDatabase<SkillDef>.AllDefs)
                 {
                     SkillRecord skillRecord = new(pawn, skillDef);
@@ -284,7 +287,7 @@ namespace QING_Traits
             {
                 sb.AppendLine();
                 sb.AppendLine("免疫:".Colorize(Color.yellow));
-                List<string> hediffLabels = new();
+                List<string> hediffLabels = [];
                 foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
                 {
                     if (hediffDef != null)
@@ -303,7 +306,7 @@ namespace QING_Traits
             {
                 sb.AppendLine();
                 sb.AppendLine("互斥特性:".Colorize(Color.yellow));
-                List<string> conflictingLabels = new();
+                List<string> conflictingLabels = [];
                 foreach (TraitDef conflictingDef in def.conflictingTraits)
                 {
                     if (conflictingDef != null)

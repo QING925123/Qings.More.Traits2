@@ -1,4 +1,5 @@
 ﻿using RimWorld;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -308,10 +309,15 @@ namespace QING_Traits
             }
         }
 
+        private int TendPawnWounds(Pawn targetPawn, Pawn caster)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// 包扎角色的伤口 - 使用环世界的包扎系统
         /// </summary>
-        private int TendPawnWounds(Pawn pawn, Pawn doctor)
+        private int TendPawnWounds(Pawn pawn)
         {
             if (pawn == null || pawn.health == null || pawn.health.hediffSet == null)
                 return 0;

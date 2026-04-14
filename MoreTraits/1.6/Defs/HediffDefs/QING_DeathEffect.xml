@@ -143,7 +143,7 @@
 	<HediffDef>
 		<defName>XunBao</defName>
 		<label>殉爆</label>
-		<description>死亡时会发生剧烈爆炸，造成范围伤害。</description>
+		<description>死亡时会发生爆炸，造成半径为4.5的范围伤害。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -163,11 +163,11 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例1：多重死亡效果 - 爆炸 + 状态 -->
+	
 	<HediffDef>
-		<defName>QING_DeathEffect_Multi</defName>
-		<label>多重死亡效果</label>
-		<description>死亡时触发多种效果：爆炸伤害和状态影响。</description>
+		<defName>QING_Hediff_Martyrdom_HighExplosion</defName>
+		<label>殉爆：高爆</label>
+		<description>死亡时会发生剧烈爆炸，造成半径为2.5范围伤害。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -177,28 +177,61 @@
 				<deathEffects>
 					<!-- 爆炸效果 -->
 					<li Class="QING_Traits.DeathEffect_Explosion">
-						<radius>3.5</radius>
-						<damage>40</damage>
-						<fireChance>0.3</fireChance>
+						<radius>2.5</radius>
+						<damage>120</damage>
+						<fireChance>0.5</fireChance>
 						<explosionSound>Explosion_Bomb</explosionSound>
 						<damageType>Bomb</damageType>
 					</li>
+				</deathEffects>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_Martyrdom_PoisonExplosion</defName>
+		<label>殉爆：毒爆</label>
+		<description>死亡时会发生毒性爆炸，造成半径为5范围低等级伤害。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<deathEffects>
+					<!-- 爆炸效果 -->
+					<li Class="QING_Traits.DeathEffect_Explosion">
+						<radius>5</radius>
+						<damage>15</damage>
+						<fireChance>0.5</fireChance>
+						<explosionSound>Explosion_Bomb</explosionSound>
+						<damageType>Bomb</damageType>
+					</li>
+					<!-- 毒气效果 - 使用Effecter创建动态毒气云 -->
+					<li Class="QING_Traits.DeathEffect_Visual">
+						<effectType>Gas</effectType>
+						<radius>5</radius>
+						<duration>20</duration>
+						<intensity>1.5</intensity>
+						<enabled>true</enabled>
+
+					</li>
 					<!-- 状态效果 -->
 					<li Class="QING_Traits.DeathEffect_Status">
-						<hediffDef>FoodPoisoning</hediffDef>
+						<hediffDef>ToxicBuildup</hediffDef>
 						<radius>5</radius>
-						<severity>0.5</severity>
+						<severity>0.15</severity>
 						<affectEnemiesOnly>true</affectEnemiesOnly>
 					</li>
 				</deathEffects>
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例2：心情效果死亡 -->
+
 	<HediffDef>
-		<defName>QING_DeathEffect_Mood</defName>
-		<label>英勇牺牲</label>
-		<description>死亡时给予友方鼓舞，提升士气。</description>
+		<defName>QING_Hediff_DeathWish</defName>
+		<label>死亡之愿</label>
+		<description>死亡时给予大范围友方鼓舞，提升士气。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -208,52 +241,18 @@
 				<deathEffects>
 					<!-- 心情效果 -->
 					<li Class="QING_Traits.DeathEffect_Mood">
-						<thoughtDef>QING_Thought_DivineIntervention</thoughtDef>
-						<moodOffset>15</moodOffset>
-						<radius>10</radius>
+						<thoughtDef>QING_Thought_DeathWish</thoughtDef>
+						<moodOffset>50</moodOffset>
+						<radius>30</radius>
 						<affectFriendlyOnly>true</affectFriendlyOnly>
-						<durationDays>2</durationDays>
+						<durationDays>10</durationDays>
 					</li>
+					
 				</deathEffects>
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例4：视觉效果演示 -->
-	<HediffDef>
-		<defName>QING_DeathEffect_VisualDemo</defName>
-		<label>毒气释放</label>
-		<description>死亡时释放绿色毒气，并附带泡沫效果。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<scenarioCanAdd>true</scenarioCanAdd>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
-					<!-- 毒气效果 - 使用Effecter创建动态毒气云 -->
-					<li Class="QING_Traits.DeathEffect_Visual">
-						<effectType>Gas</effectType>
-						<radius>4</radius>
-						<duration>8</duration>
-						<intensity>1.5</intensity>
-						<enabled>true</enabled>
-						<!-- 可选：使用Filth替代Effecter -->
-						<!-- <useFilth>true</useFilth> -->
-						<!-- <filthDef>Filth_Slime</filthDef> -->
-					</li>
-					<!-- 泡沫效果 - 使用Filth创建地面泡沫污渍 -->
-					<li Class="QING_Traits.DeathEffect_Visual">
-						<effectType>Foam</effectType>
-						<radius>3</radius>
-						<intensity>1</intensity>
-						<enabled>true</enabled>
-						<!-- 泡沫默认使用Filth_Slime，可自定义 -->
-						<!-- <filthDef>Filth_Slime</filthDef> -->
-					</li>
-				</deathEffects>
-			</li>
-		</comps>
-	</HediffDef>
+	
 	<!-- 示例4：状态传播效果 -->
 	<HediffDef>
 		<defName>QING_DeathEffect_Plague</defName>

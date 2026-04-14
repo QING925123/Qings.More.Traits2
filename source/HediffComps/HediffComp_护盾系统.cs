@@ -189,7 +189,7 @@ namespace QING_Traits
         /// <param name="damageInfo">伤害信息</param>
         /// <param name="damageAmount">伤害量</param>
         /// <returns>是否成功吸收伤害</returns>
-        public bool TryAbsorbDamage(DamageInfo damageInfo, ref float damageAmount)
+        public bool TryAbsorbDamage(DamageInfo _, ref float damageAmount)
         {
             if (Props == null || !IsShieldActive || IsShieldInCooldown)
             {
@@ -213,7 +213,7 @@ namespace QING_Traits
                 Props.absorbSound?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map));
 
                 // 显示受击视觉效果
-                ShowAbsorbEffect(damageInfo);
+                ShowAbsorbEffect();
 
                 return true;
             }
@@ -244,7 +244,7 @@ namespace QING_Traits
         /// 显示吸收伤害的视觉效果
         /// </summary>
         /// <param name="damageInfo">伤害信息</param>
-        private void ShowAbsorbEffect(DamageInfo damageInfo)
+        private void ShowAbsorbEffect()
         {
             // 使用FleckMaker创建闪电发光效果
             FleckMaker.ThrowLightningGlow(pawn.DrawPos, pawn.Map, 0.5f);

@@ -57,10 +57,7 @@ namespace QING_Traits
         /// </summary>
         public static TraitDef GetCachedTraitDef()
         {
-            if (cachedTraitDef == null)
-            {
-                cachedTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail(TraitDefName);
-            }
+            cachedTraitDef ??= DefDatabase<TraitDef>.GetNamedSilentFail(TraitDefName);
             return cachedTraitDef;
         }
 

@@ -151,10 +151,7 @@ namespace QING_Traits.ConditionCheckers
             base.PostLoad();
 
             // 如果没有配置检测器类，创建一个通用的检测器
-            if (checker == null)
-            {
-                checker = CreateDefaultChecker();
-            }
+            checker ??= CreateDefaultChecker();
 
             // 配置检测器属性
             if (checker != null)
@@ -231,8 +228,7 @@ namespace QING_Traits.ConditionCheckers
             // 由于基类属性是virtual的，子类可以重写
             // 这里我们创建一个配置包装器
 
-            var configChecker = checker as ConfigurableConditionChecker;
-            if (configChecker != null)
+            if (checker is ConfigurableConditionChecker configChecker)
             {
                 configChecker.Configure(this);
             }

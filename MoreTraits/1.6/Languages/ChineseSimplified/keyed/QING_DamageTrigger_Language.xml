@@ -12,7 +12,23 @@
   
   <QING_DamageTrigger_HediffItem>    - {0}</QING_DamageTrigger_HediffItem>
   <QING_DamageTrigger_HediffItem.english>    - {0}</QING_DamageTrigger_HediffItem.english>
-  
+
+  <!-- 增强tooltip信息 -->
+  <QING_DamageTrigger_Cooldown>  冷却时间: {0}秒</QING_DamageTrigger_Cooldown>
+  <QING_DamageTrigger_Cooldown.english>  Cooldown: {0}s</QING_DamageTrigger_Cooldown.english>
+
+  <QING_DamageTrigger_CooldownStatus>  冷却状态: {0}</QING_DamageTrigger_CooldownStatus>
+  <QING_DamageTrigger_CooldownStatus.english>  Status: {0}</QING_DamageTrigger_CooldownStatus.english>
+
+  <QING_DamageTrigger_Ready>就绪</QING_DamageTrigger_Ready>
+  <QING_DamageTrigger_Ready.english>Ready</QING_DamageTrigger_Ready.english>
+
+  <QING_DamageTrigger_Remaining>剩余{0}秒</QING_DamageTrigger_Remaining>
+  <QING_DamageTrigger_Remaining.english>{0}s remaining</QING_DamageTrigger_Remaining.english>
+
+  <QING_DamageTrigger_TriggerCount>  已触发: {0}次</QING_DamageTrigger_TriggerCount>
+  <QING_DamageTrigger_TriggerCount.english>  Triggered: {0}x</QING_DamageTrigger_TriggerCount.english>
+
   <QING_Unknown>未知</QING_Unknown>
   <QING_Unknown.english>Unknown</QING_Unknown.english>
 </LanguageData>

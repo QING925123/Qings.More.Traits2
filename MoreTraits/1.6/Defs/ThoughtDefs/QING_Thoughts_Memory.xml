@@ -137,18 +137,16 @@
 	</ThoughtDef>
 	<!-- ===================== 英勇牺牲 ===================== -->
 	<ThoughtDef>
-		<defName>QING_Thought_DivineIntervention</defName>
-		<label>英勇牺牲</label>
-		<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
+		<defName>QING_Thought_DeathWish</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
-		<durationDays>2</durationDays>
-		<stackLimit>1</stackLimit>
 		<showBubble>true</showBubble>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
 		<stages>
 			<li>
-				<baseMoodEffect>30</baseMoodEffect>
-				<label>英勇牺牲</label>
-				<description>同志的牺牲激励了我们，我们将带着他们的意志继续战斗。</description>
+				<label>死亡之愿</label>
+				<description>侍奉亡者的灵魂终归天国，这让我们宽慰许多。</description>
+				<baseMoodEffect>50</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -195,8 +193,10 @@
 		<defName>QING_DS_TauntJoy</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<showBubble>true</showBubble>
-		<durationDays>0.25</durationDays> <!-- 6小时 -->
-		<stackLimit>15</stackLimit> <!-- 最多叠加15次 -->
+		<durationDays>0.25</durationDays>
+		<!-- 6小时 -->
+		<stackLimit>15</stackLimit>
+		<!-- 最多叠加15次 -->
 		<requiredTraits>
 			<li>QING_DS</li>
 		</requiredTraits>
@@ -204,7 +204,8 @@
 			<li>
 				<label>挖苦别人</label>
 				<description>挖苦别人让我感觉很开心。</description>
-				<baseMoodEffect>3</baseMoodEffect> <!-- 每次提升3点心情 -->
+				<baseMoodEffect>3</baseMoodEffect>
+				<!-- 每次提升3点心情 -->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -213,13 +214,16 @@
 		<defName>QING_DS_SarcasticComment</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<showBubble>true</showBubble>
-		<durationDays>0.25</durationDays> <!-- 6小时 -->
-		<stackLimit>3</stackLimit> <!-- 最多叠加3次 -->
+		<durationDays>0.25</durationDays>
+		<!-- 6小时 -->
+		<stackLimit>3</stackLimit>
+		<!-- 最多叠加3次 -->
 		<stages>
 			<li>
 				<label>辛辣的言辞</label>
 				<description>虽然话很刻薄，但意外地有些道理...</description>
-				<baseMoodEffect>3</baseMoodEffect> <!-- 每次提升3点心情 -->
+				<baseMoodEffect>3</baseMoodEffect>
+				<!-- 每次提升3点心情 -->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -227,18 +231,21 @@
 	<ThoughtDef>
 		<defName>QING_DS_Taunted</defName>
 		<thoughtClass>Thought_MemorySocial</thoughtClass>
-		<durationDays>20</durationDays> <!-- 持续20天 -->
+		<durationDays>20</durationDays>
+		<!-- 持续20天 -->
 		<stackLimit>300</stackLimit>
 		<stackLimitForSameOtherPawn>10</stackLimitForSameOtherPawn>
 		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<socialTargetDevelopmentalStageFilter>Baby, Child, Adult</socialTargetDevelopmentalStageFilter>
-		<thoughtToMake>QING_DS_TauntedMood</thoughtToMake> <!-- 关联的心情效果 -->
+		<thoughtToMake>QING_DS_TauntedMood</thoughtToMake>
+		<!-- 关联的心情效果 -->
 		<stages>
 			<li>
 				<label>被人侮辱嘲讽</label>
 				<description>被人侮辱嘲讽让我感到很非常难受。</description>
-				<baseOpinionOffset>-5</baseOpinionOffset> <!-- 好感度降低5 -->
+				<baseOpinionOffset>-5</baseOpinionOffset>
+				<!-- 好感度降低5 -->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -247,7 +254,8 @@
 		<defName>QING_DS_TauntedMood</defName>
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<showBubble>true</showBubble>
-		<durationDays>2</durationDays> <!-- 持续2天 -->
+		<durationDays>2</durationDays>
+		<!-- 持续2天 -->
 		<stackLimit>10</stackLimit>
 		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
@@ -255,7 +263,8 @@
 			<li>
 				<label>被人嘲讽</label>
 				<description>被人无情嘲讽让我感到很受伤。</description>
-				<baseMoodEffect>-2</baseMoodEffect> <!-- 每次降低2点心情 -->
+				<baseMoodEffect>-2</baseMoodEffect>
+				<!-- 每次降低2点心情 -->
 			</li>
 		</stages>
 	</ThoughtDef>

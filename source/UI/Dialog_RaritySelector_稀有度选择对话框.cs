@@ -33,7 +33,7 @@ namespace QING_Traits
             this.doCloseX = true;
         }
 
-        public override Vector2 InitialSize => new Vector2(400f, 450f);
+        public override Vector2 InitialSize => new(400f, 450f);
 
         public override void DoWindowContents(Rect inRect)
         {

@@ -192,7 +192,7 @@ namespace QING_Traits
             
             if (pawn.story.traits.allTraits == null)
             {
-                pawn.story.traits.allTraits = new List<Trait>();
+                pawn.story.traits.allTraits = [];
                 Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 初始化 allTraits 列表");
             }
             

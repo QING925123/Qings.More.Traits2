@@ -18,7 +18,7 @@ namespace QING_Traits.Patches
         /// </summary>
         static Patch_ForceColorOverride()
         {
-            Harmony harmony = new Harmony("Q.M.Patch.ForceColorOverride");
+            Harmony harmony = new("Q.M.Patch.ForceColorOverride");
 
             // 尝试补丁 Trait Rarity Colors 模组的静态构造函数
             // 如果该模组存在，在其执行后重新应用我们的颜色

@@ -239,14 +239,13 @@
 					<!--免疫性获得速度系数-->
 					<InjuryHealingFactor>0.75</InjuryHealingFactor>
 					<!--愈合速度系数-->
-					<MentalBreakThreshold>-0.2</MentalBreakThreshold>
-					<!--崩溃临界值系数-->
+					 
 				</statOffsets>
 				<statFactors>
 					<StaggerDurationFactor>0.5</StaggerDurationFactor>
 					<!--抑止时间系数-->
 					<IncomingDamageFactor>0.5</IncomingDamageFactor>
-					<!--受到伤害乘数-->
+                    <!--受到伤害乘数-->
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
 					<!--全局动摇系数-->
 				</statFactors>
@@ -278,6 +277,8 @@
 			<li>QING_MSYY</li>
 			<li>QING_HJZR</li>
 			<li>QING_XCSR</li>
+			<li>QING_DHLC</li>
+			<li>QING_XDZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>

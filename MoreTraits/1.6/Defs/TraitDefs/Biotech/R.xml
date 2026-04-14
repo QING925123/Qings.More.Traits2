@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
+.
 	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_XP</defName>
@@ -129,7 +129,7 @@
 		<degreeDatas>
 			<li>
 				<label>肉仆</label>
-				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt; - 多胎妊娠&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt; - 多胎妊娠，分娩胎儿数量+1&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -156,7 +156,7 @@
 		<degreeDatas>
 			<li>
 				<label>细胞失衡</label>
-				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt; - 多发性癌症&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt; - 不可抑制的多发性癌症&lt;/color&gt;</description>
 				<statOffsets>
 					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
 					<!--患癌症可能性系数-->

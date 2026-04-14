@@ -1,0 +1,1182 @@
+#nullable enable
+using HarmonyLib;
+using RimWorld;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using Verse;
+using Verse.AI;
+
+namespace QING_Traits.PatchSystem.Event
+{
+    /// <summary>
+    /// 事件管理模块 - 统一处理所有与事件计数器相关的补丁
+    /// 包括：伤害、击杀、吃饭、生病、治疗、建造、社交、采集、研究、睡眠、工作、交易、制作、采矿、修理、烹饪、屠宰等事件
+    /// </summary>
+    public class PatchManager_Event_事件管理 : IPatchModule
+    {
+        public string ModuleName => "Event";
+        public string ModuleDescription => "处理事件计数器相关的补丁，包括各种游戏事件的计数和触发";
+
+        public void Patch(Harmony harmony)
+        {
+            // 注册事件计数器补丁
+            RegisterEventCounterPatches(harmony);
+
+            // 注册匠师同盟补丁
+            RegisterCraftsmanAlliancePatches(harmony);
+
+            // 注册事件系统拦截器补丁
+            RegisterEventSystemPatches(harmony);
+        }
+
+        public void Unpatch(Harmony harmony)
+        {
+            // 移除事件计数器补丁
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
+                HarmonyPatchType.Prefix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
+                    new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), new Type[] { typeof(DestroyMode) }),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), new Type[] { typeof(DamageInfo) }),
+                HarmonyPatchType.Prefix,
+                harmony.Id
+            );
+
+            // 移除匠师同盟补丁
+            harmony.Unpatch(
+                AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+
+            // 移除事件系统拦截器补丁
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Thought), nameof(Thought.MoodOffset)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(ThoughtWorker_PsychicDrone), "CurrentStateInternal"),
+                HarmonyPatchType.Prefix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(SkillUI), "GetSkillDescription"),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(SkillRecord), nameof(SkillRecord.Interval)),
+                HarmonyPatchType.Transpiler,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
+                    new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                HarmonyPatchType.Prefix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Quest), nameof(Quest.End)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+        }
+
+        /// <summary>
+        /// 注册事件计数器补丁
+        /// </summary>
+        private static void RegisterEventCounterPatches(Harmony harmony)
+        {
+            try
+            {
+                // 注册所有补丁（使用统一的后缀方法）
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
+                    prefix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.PreApplyDamagePrefix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Pawn_Kill_Postfix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.IngestedPostfix))
+                );
+                
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
+                        new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.AddHediffPostfix))
+                );
+                
+                // 治疗工作完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_TendPatient_MakeNewToils_Postfix))
+                );
+                
+                // 建造完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Frame_CompleteConstruction_Postfix))
+                );
+                
+                // 采集完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_PlantWork_MakeNewToils_Postfix))
+                );
+                
+                // 研究完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.ResearchManager_FinishProject_Postfix))
+                );
+                
+                // 睡眠和工作完成 - 使用JobDriver基类的Cleanup方法
+                harmony.Patch(
+                    AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_Cleanup_Postfix))
+                );
+                
+                // 交易完成
+                harmony.Patch(
+                    AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Dialog_Trade_Close_Postfix))
+                );
+                
+                // 社交互动完成 - 补丁Pawn_InteractionsTracker.TryInteractWith方法
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith)),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.TryInteractWith_Postfix))
+                );
+                
+                // 采矿完成 - 补丁Thing.Destroy方法，检测可矿物被销毁
+                harmony.Patch(
+                    AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), new Type[] { typeof(DestroyMode) }),
+                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Thing_Destroy_Postfix))
+                );
+                
+                // 采矿伤害记录 - 补丁Thing.TakeDamage方法，记录可矿物受到的伤害
+                harmony.Patch(
+                    AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), new Type[] { typeof(DamageInfo) }),
+                    prefix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Thing_TakeDamage_Prefix))
+                );
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
+            }
+        }
+
+        /// <summary>
+        /// 注册匠师同盟补丁
+        /// </summary>
+        private static void RegisterCraftsmanAlliancePatches(Harmony harmony)
+        {
+            try
+            {
+                // 注册制作品质提升补丁
+                MethodInfo targetMethod = AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts");
+                if (targetMethod != null)
+                {
+                    MethodInfo postfixMethod = AccessTools.Method(typeof(CraftsmanAlliancePatches), nameof(CraftsmanAlliancePatches.Postfix));
+                    if (postfixMethod != null)
+                    {
+                        harmony.Patch(targetMethod, null, new HarmonyMethod(postfixMethod));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_CraftsmanAlliance] 注册补丁失败: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 注册事件系统拦截器补丁
+        /// </summary>
+        private static void RegisterEventSystemPatches(Harmony harmony)
+        {
+            try
+            {
+                // 注册心情值计算补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(Thought), nameof(Thought.MoodOffset)),
+                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Thought_MoodOffset_Postfix))
+                );
+
+                // 注册ThoughtWorker计算补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(ThoughtWorker_PsychicDrone), "CurrentStateInternal"),
+                    prefix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.ThoughtWorker_PsychicDrone_Prefix))
+                );
+
+                // 注册事件执行补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute)),
+                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.IncidentWorker_TryExecute_Postfix))
+                );
+
+                // 注册技能描述构建补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(SkillUI), "GetSkillDescription"),
+                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.SkillUI_GetSkillDescription_Postfix))
+                );
+
+                // 注册技能遗忘速度补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(SkillRecord), nameof(SkillRecord.Interval)),
+                    transpiler: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.SkillRecord_Interval_Transpiler))
+                );
+
+                // 注册Hediff添加补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
+                        new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                    prefix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Pawn_HealthTracker_AddHediff_Prefix))
+                );
+
+                // 注册任务结束补丁
+                harmony.Patch(
+                    AccessTools.Method(typeof(Quest), nameof(Quest.End)),
+                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Quest_End_Postfix))
+                );
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_EventSystem] 注册事件系统拦截器补丁失败: {ex}");
+            }
+        }
+
+        /// <summary>
+        /// 事件计数器补丁类
+        /// </summary>
+        public static class EventCounterPatches
+        {
+            /// <summary>
+            /// PreApplyDamage方法的前缀补丁
+            /// 在应用伤害前检查并递减伤害计数器
+            /// </summary>
+            public static void PreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo)
+            {
+                if (__instance == null || __instance.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表避免集合修改异常
+                var hediffs = __instance.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Damage)
+                    {
+                        counterComp.OnEventTriggered(dinfo.Amount);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Pawn.Kill方法的后缀补丁
+            /// 在击杀敌人时递增击杀计数器
+            /// </summary>
+            public static void Pawn_Kill_Postfix(Pawn __instance, DamageInfo? dinfo)
+            {
+                if (__instance == null)
+                    return;
+
+                // 获取击杀者
+                if (dinfo?.Instigator is not Pawn killer)
+                    return;
+
+                // 检查击杀者是否有事件计数器组件
+                if (killer.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = killer.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Kill)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Ingested方法的后缀补丁
+            /// 在进食时递增吃饭计数器
+            /// </summary>
+            public static void IngestedPostfix(Pawn ingester)
+            {
+                if (ingester == null || ingester.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = ingester.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Eat)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// AddHediff方法的后缀补丁
+            /// 在生病时递增生病计数器
+            /// </summary>
+            public static void AddHediffPostfix(Pawn_HealthTracker __instance, Hediff hediff)
+            {
+                if (__instance == null || hediff == null)
+                    return;
+
+                // 获取Pawn（使用Traverse工具）
+                Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                if (pawn == null || pawn.health?.hediffSet == null)
+                    return;
+
+                // 只计算疾病类健康状态
+                if (!hediff.def.isBad || hediff.def.hediffClass == typeof(Hediff_MissingPart))
+                    return;
+
+                // 创建副本列表
+                var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                foreach (var existingHediff in hediffs)
+                {
+                    var counterComp = existingHediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Sick)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// JobDriver_TendPatient.MakeNewToils方法的后缀补丁
+            /// 在完成医疗工作时递增治疗计数器
+            /// </summary>
+            public static void JobDriver_TendPatient_MakeNewToils_Postfix(JobDriver_TendPatient __instance, ref IEnumerable<Toil> __result)
+            {
+                if (__instance == null || __result == null)
+                    return;
+
+                // 获取工作Pawn
+                Pawn worker = __instance.pawn;
+                if (worker == null || worker.health?.hediffSet == null)
+                    return;
+
+                // 在最后一个Toil添加完成回调
+                var toils = __result.ToList();
+                if (toils.Count > 0)
+                {
+                    var lastToil = toils[toils.Count - 1];
+                    lastToil.AddFinishAction(() =>
+                    {
+                        if (worker.health?.hediffSet == null)
+                            return;
+
+                        // 创建副本列表
+                        var hediffs = worker.health.hediffSet.hediffs.ToList();
+                        foreach (var hediff in hediffs)
+                        {
+                            var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                            if (counterComp != null && counterComp.Props.counterType == CounterType.Heal)
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                        }
+                    });
+                }
+
+                __result = toils;
+            }
+
+            /// <summary>
+            /// Frame.CompleteConstruction方法的后缀补丁
+            /// 在建造完成时递增建造计数器
+            /// </summary>
+            public static void Frame_CompleteConstruction_Postfix(Frame __instance, Pawn worker)
+            {
+                if (__instance == null || worker == null || worker.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = worker.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Build)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// JobDriver_PlantWork.MakeNewToils方法的后缀补丁
+            /// 在采集完成时递增采集计数器
+            /// </summary>
+            public static void JobDriver_PlantWork_MakeNewToils_Postfix(JobDriver_PlantWork __instance, ref IEnumerable<Toil> __result)
+            {
+                if (__instance == null || __result == null)
+                    return;
+
+                // 获取工作Pawn
+                Pawn worker = __instance.pawn;
+                if (worker == null || worker.health?.hediffSet == null)
+                    return;
+
+                // 在最后一个Toil添加完成回调
+                var toils = __result.ToList();
+                if (toils.Count > 0)
+                {
+                    var lastToil = toils[toils.Count - 1];
+                    lastToil.AddFinishAction(() =>
+                    {
+                        if (worker.health?.hediffSet == null)
+                            return;
+
+                        // 创建副本列表
+                        var hediffs = worker.health.hediffSet.hediffs.ToList();
+                        foreach (var hediff in hediffs)
+                        {
+                            var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                            if (counterComp != null && counterComp.Props.counterType == CounterType.Harvest)
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                        }
+                    });
+                }
+
+                __result = toils;
+            }
+
+            /// <summary>
+            /// ResearchManager.FinishProject方法的后缀补丁
+            /// 在完成研究时递增研究计数器
+            /// </summary>
+            public static void ResearchManager_FinishProject_Postfix(ResearchManager __instance, ResearchProjectDef proj)
+            {
+                if (__instance == null || proj == null)
+                    return;
+
+                // 获取当前地图的所有殖民者
+                var map = Find.CurrentMap;
+                if (map == null)
+                    return;
+
+                foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (pawn.health?.hediffSet == null)
+                        continue;
+
+                    // 创建副本列表
+                    var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                    foreach (var hediff in hediffs)
+                    {
+                        var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                        if (counterComp != null && counterComp.Props.counterType == CounterType.Research)
+                        {
+                            counterComp.OnEventTriggered(1);
+                        }
+                    }
+                }
+            }
+
+            /// <summary>
+            /// JobDriver.Cleanup方法的后缀补丁
+            /// 在工作完成时递增相应计数器
+            /// </summary>
+            public static void JobDriver_Cleanup_Postfix(JobDriver __instance, JobCondition condition)
+            {
+                if (__instance == null || condition != JobCondition.Succeeded)
+                    return;
+
+                // 获取Pawn
+                Pawn pawn = __instance.pawn;
+                if (pawn == null || pawn.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp == null)
+                        continue;
+
+                    // 检查睡眠
+                    if (__instance is JobDriver_LayDown && counterComp.Props.counterType == CounterType.Sleep)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                    // 检查DoBill相关工作
+                    else if (__instance is JobDriver_DoBill doBillDriver)
+                    {
+                        // 获取配方
+                        var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
+                        if (bill != null && bill.recipe != null)
+                        {
+                            var workSkill = bill.recipe.workSkill;
+                            string recipeDefName = bill.recipe.defName.ToLower();
+
+                            // 检查制作
+                            if (counterComp.Props.counterType == CounterType.Craft && workSkill != null && workSkill.defName == "Crafting")
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                            // 检查烹饪
+                            else if (counterComp.Props.counterType == CounterType.Cook && workSkill != null && workSkill.defName == "Cooking")
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                            // 检查修理
+                            else if (counterComp.Props.counterType == CounterType.Repair && recipeDefName.Contains("repair"))
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                            // 检查屠宰
+                            else if (counterComp.Props.counterType == CounterType.Butcher && (recipeDefName.Contains("butcher") || recipeDefName.Contains("slaughter")))
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                            // 检查采矿
+                            else if (counterComp.Props.counterType == CounterType.Mine && (workSkill != null && workSkill.defName == "Mining" || recipeDefName.Contains("mine")))
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                            // 检查工作
+                            else if (counterComp.Props.counterType == CounterType.Work)
+                            {
+                                counterComp.OnEventTriggered(1);
+                            }
+                        }
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Dialog_Trade.Close方法的后缀补丁
+            /// 在完成交易时递增交易计数器
+            /// </summary>
+            public static void Dialog_Trade_Close_Postfix(Dialog_Trade __instance)
+            {
+                if (__instance == null)
+                    return;
+
+                // 获取交易谈判者
+                Pawn playerNegotiator = TradeSession.playerNegotiator;
+                if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = playerNegotiator.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Trade)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Pawn_InteractionsTracker.TryInteractWith方法的后缀补丁
+            /// 在社交互动成功时递增社交计数器
+            /// 参考热络特性的实现
+            /// </summary>
+            public static void TryInteractWith_Postfix(Pawn_InteractionsTracker __instance, bool __result, Pawn recipient, InteractionDef intDef)
+            {
+                // 如果社交互动失败，直接返回
+                if (!__result)
+                    return;
+
+                // 获取发起社交的Pawn
+                Pawn initiator = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                if (initiator == null || initiator.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = initiator.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Social)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// 静态字典：记录可矿物最后受到的伤害信息
+            /// </summary>
+            private static readonly Dictionary<Thing, DamageInfo> lastDamageInfo = new();
+
+            /// <summary>
+            /// Thing.Destroy方法的后缀补丁
+            /// 在可矿物被销毁时递增采矿计数器
+            /// </summary>
+            public static void Thing_Destroy_Postfix(Thing __instance, DestroyMode mode)
+            {
+                // 检查是否为可矿物
+                if (__instance == null || !__instance.def.mineable)
+                    return;
+
+                // 从静态字典获取最后攻击者
+                if (!lastDamageInfo.TryGetValue(__instance, out var dinfo))
+                    return;
+
+                // 获取攻击者
+                Pawn? miner = dinfo.Instigator as Pawn;
+                if (miner == null || miner.health?.hediffSet == null)
+                    return;
+
+                // 创建副本列表
+                var hediffs = miner.health.hediffSet.hediffs.ToList();
+                foreach (var hediff in hediffs)
+                {
+                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
+                    if (counterComp != null && counterComp.Props.counterType == CounterType.Mine)
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
+                }
+
+                // 清理字典
+                lastDamageInfo.Remove(__instance);
+            }
+
+            /// <summary>
+            /// Thing.TakeDamage方法的前缀补丁
+            /// 记录可矿物受到的伤害信息（用于采矿计数）
+            /// </summary>
+            public static void Thing_TakeDamage_Prefix(Thing __instance, DamageInfo dinfo)
+            {
+                // 只记录可矿物受到的伤害
+                if (__instance == null || !__instance.def.mineable)
+                    return;
+
+                // 只记录由Pawn造成的伤害
+                if (dinfo.Instigator is not Verse.Pawn)
+                    return;
+
+                // 记录或更新伤害信息
+                lastDamageInfo[__instance] = dinfo;
+            }
+        }
+
+        /// <summary>
+        /// 匠师同盟补丁类
+        /// </summary>
+        public static class CraftsmanAlliancePatches
+        {
+            /// <summary>
+            /// 后置补丁：在生成配方产品后调整品质
+            /// 修复：将IEnumerable转换为List，避免延迟执行导致品质被覆盖
+            /// </summary>
+            public static void Postfix(ref IEnumerable<Thing> __result, Pawn worker)
+            {
+                // 检查工人是否存在
+                if (worker == null)
+                {
+                    return;
+                }
+
+                // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
+                if (!CraftsmanAlliance_QualityPatch.HasCraftsmanAllianceMaxLevel())
+                {
+                    return;
+                }
+
+                // 关键修复：将IEnumerable转换为List，避免延迟执行问题
+                List<Thing> resultList = [.. __result];
+
+                // 遍历所有生成的产品
+                for (int i = 0; i < resultList.Count; i++)
+                {
+                    Thing thing = resultList[i];
+
+                    // 检查物品是否有品质属性（如武器、装备、艺术品等）
+                    CompQuality compQuality = thing.TryGetComp<CompQuality>();
+                    if (compQuality != null)
+                    {
+                        // 尝试提升品质
+                        CraftsmanAlliance_QualityPatch.TryImproveQuality(compQuality, worker, thing);
+                    }
+                }
+
+                // 关键修复：将修改后的列表重新赋值，确保品质修改持久化
+                __result = resultList;
+            }
+        }
+
+        /// <summary>
+        /// 事件系统拦截器补丁类
+        /// </summary>
+        public static class EventSystemPatches
+        {
+            /// <summary>
+            /// 心情值计算补丁
+            /// </summary>
+            public static void Thought_MoodOffset_Postfix(Thought __instance, ref float __result)
+            {
+                if (__result == 0f)
+                    return;
+
+                Pawn pawn = __instance.pawn;
+                if (pawn == null)
+                    return;
+
+                float? modifiedOffset = Qing_EventSystem.TriggerMoodOffsetCalculated(pawn, __instance, __result);
+                if (modifiedOffset.HasValue)
+                {
+                    __result = modifiedOffset.Value;
+                }
+            }
+
+            /// <summary>
+            /// ThoughtWorker计算补丁
+            /// </summary>
+            public static bool ThoughtWorker_PsychicDrone_Prefix(Pawn p, ref ThoughtState __result)
+            {
+                if (p == null)
+                    return true;
+
+                ThoughtState? state = Qing_EventSystem.TriggerThoughtWorkerCalculate(new ThoughtWorker_PsychicDrone(), p);
+                if (state != null)
+                {
+                    __result = state.Value;
+                    return false;
+                }
+                return true;
+            }
+
+            /// <summary>
+            /// 事件执行补丁
+            /// </summary>
+            public static void IncidentWorker_TryExecute_Postfix(IncidentWorker __instance, IncidentParms parms, ref bool __result)
+            {
+                Qing_EventSystem.TriggerIncidentExecuted(__instance, parms, __result);
+            }
+
+            /// <summary>
+            /// 技能描述构建补丁
+            /// </summary>
+            public static void SkillUI_GetSkillDescription_Postfix(SkillRecord sk, ref string __result)
+            {
+                if (sk == null)
+                    return;
+
+                string? modifiedDescription = Qing_EventSystem.TriggerSkillDescriptionBuilding(sk, __result);
+                if (modifiedDescription != null)
+                {
+                    __result = modifiedDescription;
+                }
+            }
+
+            /// <summary>
+            /// 技能遗忘速度补丁
+            /// </summary>
+            public static IEnumerable<CodeInstruction> SkillRecord_Interval_Transpiler(IEnumerable<CodeInstruction> instructions)
+            {
+                List<CodeInstruction> codeInstructions = instructions.ToList();
+                bool foundStloc0 = false;
+
+                MethodInfo triggerMethod = typeof(Qing_EventSystem).GetMethod("TriggerSkillForgetRateCalculated", BindingFlags.Public | BindingFlags.Static);
+                MethodInfo applyMethod = typeof(EventSystemPatches).GetMethod("ApplyForgetRate", BindingFlags.Public | BindingFlags.Static);
+
+                for (int i = 0; i < codeInstructions.Count; i++)
+                {
+                    CodeInstruction instruction = codeInstructions[i];
+                    yield return instruction;
+
+                    if (!foundStloc0 && instruction.opcode == OpCodes.Stloc_0)
+                    {
+                        foundStloc0 = true;
+                        yield return new CodeInstruction(OpCodes.Ldloc_0);
+                        yield return new CodeInstruction(OpCodes.Ldarg_0);
+                        yield return new CodeInstruction(OpCodes.Ldloc_0);
+                        yield return new CodeInstruction(OpCodes.Call, triggerMethod);
+                        yield return new CodeInstruction(OpCodes.Call, applyMethod);
+                        yield return new CodeInstruction(OpCodes.Stloc_0);
+                    }
+                }
+            }
+
+            /// <summary>
+            /// 应用技能遗忘速度修改
+            /// </summary>
+            public static float ApplyForgetRate(float original, float? modified)
+            {
+                return modified ?? original;
+            }
+
+            /// <summary>
+            /// Hediff添加补丁
+            /// </summary>
+            public static bool Pawn_HealthTracker_AddHediff_Prefix(Pawn_HealthTracker __instance, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo, DamageWorker.DamageResult result)
+            {
+                if (__instance == null || hediff == null)
+                    return true;
+
+                Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                if (pawn == null)
+                    return true;
+
+                bool? allow = Qing_EventSystem.TriggerHediffAdding(pawn, hediff, part, dinfo);
+                if (allow.HasValue)
+                {
+                    return allow.Value;
+                }
+                return true;
+            }
+
+            /// <summary>
+            /// 任务结束补丁
+            /// </summary>
+            public static void Quest_End_Postfix(Quest __instance, QuestEndOutcome outcome)
+            {
+                if (__instance == null)
+                    return;
+
+                Qing_EventSystem.TriggerQuestEnd(__instance, outcome);
+            }
+        }
+
+        /// <summary>
+        /// 通用事件系统 - 提供游戏底层事件拦截点
+        /// 允许其他模块注册回调，实现事件驱动的功能扩展
+        /// </summary>
+        public static class Qing_EventSystem
+        {
+            #region 心情系统事件
+
+            /// <summary>
+            /// 心情值计算事件
+            /// 参数：pawn - 角色, thought - 思考实例, moodOffset - 心情值
+            /// 返回值：修改后的心情值（如果返回null则使用原值）
+            /// </summary>
+            public static event Func<Pawn, Thought, float, float?>? OnMoodOffsetCalculated;
+
+            /// <summary>
+            /// 触发心情值计算事件
+            /// </summary>
+            public static float? TriggerMoodOffsetCalculated(Pawn pawn, Thought thought, float moodOffset)
+            {
+                if (OnMoodOffsetCalculated == null)
+                    return null;
+
+                float? result = moodOffset;
+                foreach (var handler in OnMoodOffsetCalculated.GetInvocationList())
+                {
+                    try
+                    {
+                        var handlerFunc = (Func<Pawn, Thought, float, float?>)handler;
+                        result = handlerFunc(pawn, thought, result ?? moodOffset);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_EventSystem] 心情值计算事件处理错误: {ex}");
+                    }
+                }
+
+                if (result.HasValue)
+                {
+                    float dispatchResult = result.Value;
+                    TraitWorkerDispatch.OnMoodOffsetCalculated(pawn, thought, ref dispatchResult);
+                    return dispatchResult;
+                }
+                return result;
+            }
+
+            #endregion
+
+            #region ThoughtWorker事件
+
+            /// <summary>
+            /// ThoughtWorker计算事件
+            /// 参数：worker - ThoughtWorker实例, pawn - 角色
+            /// 返回值：计算后的ThoughtState（如果返回null则使用原值）
+            /// </summary>
+            public static event Func<ThoughtWorker, Pawn, ThoughtState?>? OnThoughtWorkerCalculate;
+
+            /// <summary>
+            /// 触发ThoughtWorker计算事件
+            /// </summary>
+            public static ThoughtState? TriggerThoughtWorkerCalculate(ThoughtWorker worker, Pawn pawn)
+            {
+                if (OnThoughtWorkerCalculate == null)
+                    return null;
+
+                ThoughtState? result = null;
+                foreach (var handler in OnThoughtWorkerCalculate.GetInvocationList())
+                {
+                    try
+                    {
+                        var handlerFunc = (Func<ThoughtWorker, Pawn, ThoughtState?>)handler;
+                        result = handlerFunc(worker, pawn);
+                        if (result != null && result.Value.Active)
+                        {
+                            return result;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_EventSystem] ThoughtWorker计算事件处理错误: {ex}");
+                    }
+                }
+
+                return result;
+            }
+
+            #endregion
+
+            #region 事件执行事件
+
+            /// <summary>
+            /// 事件执行后事件
+            /// 参数：worker - IncidentWorker实例, parms - 事件参数, success - 是否成功执行
+            /// </summary>
+            public static event Action<IncidentWorker, IncidentParms, bool>? OnIncidentExecuted;
+
+            /// <summary>
+            /// 触发事件执行后事件
+            /// </summary>
+            public static void TriggerIncidentExecuted(IncidentWorker worker, IncidentParms parms, bool success)
+            {
+                if (OnIncidentExecuted != null)
+                {
+                    foreach (var handler in OnIncidentExecuted.GetInvocationList())
+                    {
+                        try
+                        {
+                            var handlerAction = (Action<IncidentWorker, IncidentParms, bool>)handler;
+                            handlerAction(worker, parms, success);
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error($"[QING_EventSystem] 事件执行后事件处理错误: {ex}");
+                        }
+                    }
+                }
+            }
+
+            #endregion
+
+            #region 技能相关事件
+
+            /// <summary>
+            /// 技能遗忘速度计算事件
+            /// 参数：skillRecord - 技能记录, forgetRate - 遗忘速度
+            /// 返回值：修改后的遗忘速度（如果返回null则使用原值）
+            /// </summary>
+            public static event Func<SkillRecord, float, float?>? OnSkillForgetRateCalculated;
+
+            /// <summary>
+            /// 触发技能遗忘速度计算事件
+            /// </summary>
+            public static float? TriggerSkillForgetRateCalculated(SkillRecord skillRecord, float forgetRate)
+            {
+                if (OnSkillForgetRateCalculated == null)
+                    return null;
+
+                float? result = forgetRate;
+                foreach (var handler in OnSkillForgetRateCalculated.GetInvocationList())
+                {
+                    try
+                    {
+                        var handlerFunc = (Func<SkillRecord, float, float?>)handler;
+                        result = handlerFunc(skillRecord, result ?? forgetRate);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_EventSystem] 技能遗忘速度计算事件处理错误: {ex}");
+                    }
+                }
+
+                return result;
+            }
+
+            /// <summary>
+            /// 技能描述构建事件
+            /// 参数：skillRecord - 技能记录, description - 描述字符串
+            /// 返回值：修改后的描述字符串（如果返回null则使用原值）
+            /// </summary>
+            public static event Func<SkillRecord, string, string?>? OnSkillDescriptionBuilding;
+
+            /// <summary>
+            /// 触发技能描述构建事件
+            /// </summary>
+            public static string? TriggerSkillDescriptionBuilding(SkillRecord skillRecord, string description)
+            {
+                if (OnSkillDescriptionBuilding == null)
+                    return null;
+
+                string? result = description;
+                foreach (var handler in OnSkillDescriptionBuilding.GetInvocationList())
+                {
+                    try
+                    {
+                        var handlerFunc = (Func<SkillRecord, string, string?>)handler;
+                        result = handlerFunc(skillRecord, result ?? description);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_EventSystem] 技能描述构建事件处理错误: {ex}");
+                    }
+                }
+
+                return result;
+            }
+
+            #endregion
+
+            #region 健康状态相关事件
+
+            /// <summary>
+            /// 健康状态添加前事件
+            /// 参数：pawn - 角色, hediff - 健康状态, part - 身体部位, dinfo - 伤害信息
+            /// 返回值：是否允许添加健康状态（如果返回null则使用原值）
+            /// </summary>
+            public static event Func<Pawn, Hediff, BodyPartRecord, DamageInfo?, bool?>? OnHediffAdding;
+
+            /// <summary>
+            /// 触发健康状态添加前事件
+            /// </summary>
+            public static bool? TriggerHediffAdding(Pawn pawn, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo)
+            {
+                if (OnHediffAdding == null)
+                    return null;
+
+                bool? result = null;
+                foreach (var handler in OnHediffAdding.GetInvocationList())
+                {
+                    try
+                    {
+                        var handlerFunc = (Func<Pawn, Hediff, BodyPartRecord, DamageInfo?, bool?>)handler;
+                        result = handlerFunc(pawn, hediff, part, dinfo);
+                        if (result.HasValue && !result.Value)
+                        {
+                            return false;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Error($"[QING_EventSystem] 健康状态添加前事件处理错误: {ex}");
+                    }
+                }
+
+                return result;
+            }
+
+            #endregion
+
+            #region 任务相关事件
+
+            /// <summary>
+            /// 任务结束事件
+            /// 参数：quest - 任务实例, outcome - 任务结果
+            /// </summary>
+            public static event Action<Quest, QuestEndOutcome>? OnQuestEnd;
+
+            /// <summary>
+            /// 触发任务结束事件
+            /// </summary>
+            public static void TriggerQuestEnd(Quest quest, QuestEndOutcome outcome)
+            {
+                if (OnQuestEnd != null)
+                {
+                    foreach (var handler in OnQuestEnd.GetInvocationList())
+                    {
+                        try
+                        {
+                            var handlerAction = (Action<Quest, QuestEndOutcome>)handler;
+                            handlerAction(quest, outcome);
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.Error($"[QING_EventSystem] 任务结束事件处理错误: {ex}");
+                        }
+                    }
+                }
+            }
+
+            #endregion
+        }
+    }
+}

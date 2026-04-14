@@ -27,7 +27,7 @@ namespace QING_Traits
         /// <summary>
         /// 等级配置列表
         /// </summary>
-        public List<QuestStageConfig> stages = new List<QuestStageConfig>();
+        public List<QuestStageConfig> stages = [];
 
         public HediffCompProperties_QuestProgress()
         {

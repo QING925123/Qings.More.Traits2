@@ -256,7 +256,7 @@ namespace QING_Traits
     [HarmonyPatch(typeof(Thing), nameof(Thing.Destroy))]
     public static class DeathEffect_Thing_Destroy_Patch
     {
-        private static bool Prefix(Thing __instance, DestroyMode mode = DestroyMode.Vanish)
+        private static bool Prefix(Thing __instance)
         {
             // 如果Thing已经被销毁，直接返回false，跳过销毁操作
             if (__instance.Destroyed)

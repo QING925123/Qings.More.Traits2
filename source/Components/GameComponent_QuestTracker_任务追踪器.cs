@@ -11,35 +11,27 @@ namespace QING_Traits
     /// 任务记录结构体
     /// 记录单个任务的结果和剩余有效时间
     /// </summary>
-    public struct QuestRecord : IExposable
+    public struct QuestRecord(QuestEndOutcome outcome, int ticksRemaining, string questDefName = "", int moodModifier = 0) : IExposable
     {
         /// <summary>
         /// 任务结果（成功/失败）
         /// </summary>
-        public QuestEndOutcome outcome;
+        public QuestEndOutcome outcome = outcome;
 
         /// <summary>
         /// 剩余有效时间（Tick数）
         /// </summary>
-        public int ticksRemaining;
+        public int ticksRemaining = ticksRemaining;
 
         /// <summary>
         /// 任务定义名称（用于调试和日志）
         /// </summary>
-        public string questDefName;
+        public string questDefName = questDefName;
 
         /// <summary>
         /// 心情修正值（正数为奖励，负数为惩罚）
         /// </summary>
-        public int moodModifier;
-
-        public QuestRecord(QuestEndOutcome outcome, int ticksRemaining, string questDefName = "", int moodModifier = 0)
-        {
-            this.outcome = outcome;
-            this.ticksRemaining = ticksRemaining;
-            this.questDefName = questDefName;
-            this.moodModifier = moodModifier;
-        }
+        public int moodModifier = moodModifier;
 
         public void ExposeData()
         {
@@ -64,7 +56,7 @@ namespace QING_Traits
         /// <summary>
         /// 任务记录列表
         /// </summary>
-        public List<QuestRecord> questRecords = new List<QuestRecord>();
+        public List<QuestRecord> questRecords = [];
 
         /// <summary>
         /// 上次完成任务后的Tick数
@@ -247,10 +239,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref ticksSinceLastQuestCompleted, "ticksSinceLastQuestCompleted", 0);
 
             // 确保列表不为 null
-            if (questRecords == null)
-            {
-                questRecords = new List<QuestRecord>();
-            }
+            questRecords ??= [];
 
             // 反序列化后更新实例引用
             Instance = this;

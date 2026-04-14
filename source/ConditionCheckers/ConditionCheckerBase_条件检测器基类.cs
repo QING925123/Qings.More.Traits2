@@ -108,7 +108,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 冷却记录：Pawn ID -> 最后触发时间
         /// </summary>
-        protected static readonly Dictionary<string, Dictionary<int, int>> cooldownRecords = new();
+        protected static readonly Dictionary<string, Dictionary<int, int>> cooldownRecords = [];
 
         /// <summary>
         /// 检查是否在冷却中
@@ -138,7 +138,7 @@ namespace QING_Traits.ConditionCheckers
 
             if (!cooldownRecords.TryGetValue(CheckerId, out var pawnRecords))
             {
-                pawnRecords = new Dictionary<int, int>();
+                pawnRecords = [];
                 cooldownRecords[CheckerId] = pawnRecords;
             }
 
@@ -296,7 +296,7 @@ namespace QING_Traits.ConditionCheckers
         public virtual IEnumerable<Pawn> GetTargetPawns()
         {
             if (Current.Game == null || Find.Maps == null)
-                return Enumerable.Empty<Pawn>();
+                return [];
 
             IEnumerable<Pawn> pawns;
 

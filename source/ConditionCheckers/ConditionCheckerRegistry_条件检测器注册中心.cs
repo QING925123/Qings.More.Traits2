@@ -15,7 +15,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 所有注册的检测器：CheckerId -> Checker
         /// </summary>
-        private static readonly Dictionary<string, IConditionChecker> allCheckers = new();
+        private static readonly Dictionary<string, IConditionChecker> allCheckers = [];
 
         /// <summary>
         /// 按检测频率分类的检测器列表
@@ -136,8 +136,8 @@ namespace QING_Traits.ConditionCheckers
         public static List<IConditionChecker> GetCheckersByFrequency(CheckFrequency frequency)
         {
             return checkersByFrequency.TryGetValue(frequency, out var list)
-                ? new List<IConditionChecker>(list)
-                : new List<IConditionChecker>();
+                ? [.. list]
+                : [];
         }
 
         /// <summary>
@@ -145,7 +145,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public static List<IConditionChecker> GetAllCheckers()
         {
-            return new List<IConditionChecker>(allCheckers.Values);
+            return [.. allCheckers.Values];
         }
 
         /// <summary>

@@ -151,7 +151,7 @@ namespace QING_Traits
 
         private List<SkillDef> workingKeys = [];
         private List<int> workingValues = [];
-        private List<SkillDef> workingPassions = [];
+        private readonly List<SkillDef> workingPassions = [];
 
         public override void TryStartUseJob(Pawn pawn, LocalTargetInfo extraTarget, bool forced = false)
         {

@@ -38,7 +38,7 @@ namespace QING_Traits.TraitRaritySystem
         /// 支持格式："TraitDefName" 或 "TraitDefName:degree"
         /// 例如："DrugDesire" 或 "DrugDesire:2"
         /// </summary>
-        public List<string> traitDefNames = new List<string>();
+        public List<string> traitDefNames = [];
 
         /// <summary>
         /// 是否应用稀有度的commonality（默认true）

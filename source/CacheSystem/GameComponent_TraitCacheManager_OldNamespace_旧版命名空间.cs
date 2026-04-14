@@ -14,8 +14,8 @@ namespace QING_Traits
     /// </summary>
     public class GameComponent_TraitCacheManager : GameComponent
     {
-        public List<Pawn> cachedPawns = new List<Pawn>();
-        public Dictionary<string, bool> traitCacheData = new Dictionary<string, bool>();
+        public List<Pawn> cachedPawns = [];
+        public Dictionary<string, bool> traitCacheData = [];
 
         public GameComponent_TraitCacheManager()
         {}
@@ -26,7 +26,7 @@ namespace QING_Traits
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref cachedPawns, "cachedPawns", LookMode.Reference);
-            if (traitCacheData == null) traitCacheData = new Dictionary<string, bool>();
+            traitCacheData ??= [];
         }
 
         public override void FinalizeInit()

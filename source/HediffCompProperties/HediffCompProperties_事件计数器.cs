@@ -56,17 +56,17 @@ namespace QING_Traits
         /// <summary>
         /// 触发效果时给予的健康状态列表
         /// </summary>
-        public List<DamageCounterHediffReward> hediffRewards = new List<DamageCounterHediffReward>();
+        public List<DamageCounterHediffReward> hediffRewards = [];
 
         /// <summary>
         /// 触发效果时给予的特性列表
         /// </summary>
-        public List<DamageCounterTraitReward> traitRewards = new List<DamageCounterTraitReward>();
+        public List<DamageCounterTraitReward> traitRewards = [];
 
         /// <summary>
         /// 触发效果时给予的物品列表
         /// </summary>
-        public List<DamageCounterItemReward> itemRewards = new List<DamageCounterItemReward>();
+        public List<DamageCounterItemReward> itemRewards = [];
 
         /// <summary>
         /// 时间限制（游戏刻）
@@ -76,37 +76,37 @@ namespace QING_Traits
         /// <summary>
         /// 技能奖励列表
         /// </summary>
-        public List<DamageCounterSkillReward> skillRewards = new List<DamageCounterSkillReward>();
+        public List<DamageCounterSkillReward> skillRewards = [];
 
         /// <summary>
         /// 基因奖励列表
         /// </summary>
-        public List<DamageCounterGeneReward> geneRewards = new List<DamageCounterGeneReward>();
+        public List<DamageCounterGeneReward> geneRewards = [];
 
         /// <summary>
         /// 多层计数器配置
         /// </summary>
-        public List<DamageCounterNextStage> nextStages = new List<DamageCounterNextStage>();
+        public List<DamageCounterNextStage> nextStages = [];
 
         /// <summary>
         /// 随机基因奖励列表
         /// </summary>
-        public List<DamageCounterRandomGeneReward> randomGeneRewards = new List<DamageCounterRandomGeneReward>();
+        public List<DamageCounterRandomGeneReward> randomGeneRewards = [];
 
         /// <summary>
         /// 移除特性奖励列表
         /// </summary>
-        public List<DamageCounterRemoveTraitReward> removeTraitRewards = new List<DamageCounterRemoveTraitReward>();
+        public List<DamageCounterRemoveTraitReward> removeTraitRewards = [];
 
         /// <summary>
         /// 触发事件列表
         /// </summary>
-        public List<DamageCounterTriggerEvent> triggerEvents = new List<DamageCounterTriggerEvent>();
+        public List<DamageCounterTriggerEvent> triggerEvents = [];
 
         /// <summary>
         /// 触发天气列表
         /// </summary>
-        public List<DamageCounterTriggerWeather> triggerWeathers = new List<DamageCounterTriggerWeather>();
+        public List<DamageCounterTriggerWeather> triggerWeathers = [];
     }
 
     /// <summary>
@@ -330,7 +330,7 @@ namespace QING_Traits
         /// <summary>
         /// 基因池列表
         /// </summary>
-        public List<GeneDef> genePool = new List<GeneDef>();
+        public List<GeneDef> genePool = [];
 
         /// <summary>
         /// 是否从所有可用基因中随机选择（默认为false）

@@ -160,7 +160,7 @@
 	<QING_GiveHediff_RandomOption>  {0} (概率: {1}%)</QING_GiveHediff_RandomOption>
 	<!-- 灵感触发相关翻译 -->
 	<QING_GiveHediff_InspirationConfig>{0}: 每{1}触发一次，剩余{2}（触发概率: {3}%）</QING_GiveHediff_InspirationConfig>
-	<QING_GiveHediff_RandomInspirationOption>  {0} (组概率: {1}%，触发概率: {2}%)</QING_GiveHediff_RandomInspirationOption>
+	<QING_GiveHediff_RandomInspirationOption>  {0} (剩余: {1}，组概率: {2}%，触发概率: {3}%)</QING_GiveHediff_RandomInspirationOption>
 	
 
 	<!-- 任务进度组件翻译 -->

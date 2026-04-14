@@ -9,6 +9,10 @@ namespace QING_Traits.ConditionCheckers
     /// </summary>
     public class GameComponent_ConditionChecker : GameComponent
     {
+        public GameComponent_ConditionChecker(Game _)
+        {
+        }
+
         /// <summary>
         /// 单例实例
         /// </summary>
@@ -40,21 +44,17 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 自定义检测器上次检测时间：CheckerId -> LastTick
         /// </summary>
-        private Dictionary<string, int> customCheckTicks = new Dictionary<string, int>();
+        private Dictionary<string, int> customCheckTicks = [];
 
         /// <summary>
         /// 检测结果缓存（用于调试）
         /// </summary>
-        private List<CheckResult> recentResults = new List<CheckResult>();
+        private readonly List<CheckResult> recentResults = [];
 
         /// <summary>
         /// 最大缓存结果数量
         /// </summary>
         private const int MaxCachedResults = 100;
-
-        public GameComponent_ConditionChecker(Game game)
-        {
-        }
 
         /// <summary>
         /// 游戏开始时初始化
@@ -240,7 +240,7 @@ namespace QING_Traits.ConditionCheckers
         public List<CheckResult> GetRecentResults(int count = 20)
         {
             if (recentResults.Count <= count)
-                return new List<CheckResult>(recentResults);
+                return [.. recentResults];
 
             int startIndex = recentResults.Count - count;
             return recentResults.GetRange(startIndex, count);

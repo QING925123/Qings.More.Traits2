@@ -139,6 +139,8 @@
 				<statOffsets>
 					<CarryingCapacity>-20</CarryingCapacity>
 					<!--携带能力-->
+					<QING_CarryingCapacityFactor>-0.3</QING_CarryingCapacityFactor>
+					<!-- 负重倍率 -->
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -403,7 +405,7 @@
 		<degreeDatas>
 			<li>
 				<label>奇谈怪论</label>
-				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt; - 崩溃时针对性侮辱&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt; - 「崩溃」针对性侮辱&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>TargetedInsultingSpree</li>

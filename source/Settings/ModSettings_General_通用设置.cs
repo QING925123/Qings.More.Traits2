@@ -110,7 +110,7 @@ namespace QING_Traits
             Rect innerWeight = weightArea.ContractedBy(15f, 10f);
 
             // 创建特性概率系统的内容区域
-            Listing_Standard weightList = new Listing_Standard();
+            Listing_Standard weightList = new();
             weightList.Begin(innerWeight);
             
             // 权重系统开关

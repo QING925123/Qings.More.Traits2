@@ -399,19 +399,20 @@ namespace QING_Traits
                 // 计算伤口严重程度
                 float baseSeverity = wound.Severity;
 
-                // 使用随机算法来决定伤口严重程度
-                // 有70%概率创建更大的伤口，30%概率创建同等伤口
-                float randomFactor = Rand.Value;
+                // 使用联机兼容的确定性随机数，确保联机同步
+                float randomFactor = MPSafeRandom.Value(this.pawn, "WoundSeverity");
                 float severityMultiplier;
 
                 if (randomFactor < 0.5f) // 50%概率：创建更大的伤口
                 {
                     // 伤口严重程度在1倍到2.0倍之间随机
-                    severityMultiplier = Rand.Range(1f, 2.0f);
+                    // 使用联机兼容的确定性随机数，确保联机同步
+                    severityMultiplier = MPSafeRandom.Range(1f, 2.0f, this.pawn, "WoundSevere");
                 }
                 else // 50%概率：创建同等伤口
                 {
-                    severityMultiplier = Rand.Range(0.7f, 1.2f);
+                    // 使用联机兼容的确定性随机数，确保联机同步
+                    severityMultiplier = MPSafeRandom.Range(0.7f, 1.2f, this.pawn, "WoundMild");
                 }
 
                 // 应用最小严重程度乘数，确保伤口足够大

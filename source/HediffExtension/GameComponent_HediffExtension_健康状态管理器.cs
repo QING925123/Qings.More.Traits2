@@ -374,6 +374,8 @@ namespace QING_Traits
                 {
                     // 跳过无效Pawn
                     if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
+                    // 跳过克隆体，避免赋予能力
+                    if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber)) continue;
                     // abilities组件必须已初始化
                     if (pawn.abilities == null) continue;
                     // 必须有特性

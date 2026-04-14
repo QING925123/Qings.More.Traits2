@@ -1,0 +1,139 @@
+using HarmonyLib;
+using RimWorld;
+using System;
+using Verse;
+using QING_Traits.PatchSystem.EventSystem;
+
+namespace QING_Traits.PatchSystem.Kill
+{
+    /// <summary>
+    /// 击杀管理模块 - 统一处理所有与Pawn死亡相关的补丁
+    /// 包括：血淬锻造击杀计数、心慈手软心情惩罚、机械师网络缓存清理
+    /// </summary>
+    public class PatchManager_Kill_击杀管理 : IPatchModule
+    {
+        public string ModuleName => "Kill";
+        public string ModuleDescription => "处理Pawn死亡事件，包括击杀计数、心情惩罚等";
+
+        public void Patch(Harmony harmony)
+        {
+            // 注册 Pawn.Kill 补丁
+            harmony.Patch(
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                prefix: new HarmonyMethod(typeof(Pawn_Kill_Patch), nameof(Pawn_Kill_Patch.Kill_Pre)),
+                postfix: new HarmonyMethod(typeof(Pawn_Kill_Patch), nameof(Pawn_Kill_Patch.Kill_Post))
+            );
+
+            // 注册复活补丁
+            harmony.Patch(
+                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.Notify_Resurrected)),
+                postfix: new HarmonyMethod(typeof(Pawn_Resurrected_Patch), nameof(Pawn_Resurrected_Patch.Postfix))
+            );
+        }
+
+        public void Unpatch(Harmony harmony)
+        {
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                HarmonyPatchType.Prefix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+            harmony.Unpatch(
+                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.Notify_Resurrected)),
+                HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+        }
+
+        /// <summary>
+        /// 补丁：拦截小人的死亡事件
+        /// 用于处理那些标记为"死后消失"的特性效果，以及触发"击杀获得"效果
+        /// </summary>
+        public static class Pawn_Kill_Patch
+        {
+            /// <summary>
+            /// 前置补丁：在小人断气的一瞬间触发事件
+            /// </summary>
+            public static void Kill_Pre(Pawn __instance, DamageInfo? dinfo)
+            {
+                if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
+
+                // 触发殖民者死亡事件
+                Pawn killer = null;
+                if (dinfo.HasValue && dinfo.Value.Instigator is Pawn instigator)
+                {
+                    killer = instigator;
+                }
+
+                Qing_EventManager.Instance?.TriggerEvent(new PawnKilledEvent(__instance, dinfo, killer));
+            }
+
+            /// <summary>
+            /// 后置补丁：在小人死亡完成后进行处理
+            /// 统一入口：所有需要监听 Pawn.Kill 事件的逻辑都在这里分发
+            /// 包括：血淬锻造击杀计数、心慈手软心情惩罚、机械师网络缓存清理
+            /// </summary>
+            public static void Kill_Post(Pawn __instance, DamageInfo? dinfo)
+            {
+                // 入口检查：只检查null
+                // 注意：Postfix执行时Pawn已经被Kill()标记为Destroyed，这是正常行为！
+                if (__instance == null) return;
+
+                // ===== 1. 机械师网络：死亡缓存清理（无需击杀者信息） =====
+                try
+                {
+                    MechanistNetwork_NotificationCache.OnPawnDeath(__instance);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[QING_Traits] [Kill模块] 机械师网络死亡清理异常: {ex.Message}");
+                }
+
+                // 以下逻辑需要击杀者信息
+                if (dinfo == null) return;
+                if (dinfo.Value.Instigator is not Pawn killer) return;
+
+                // ===== 2. 血淬锻造：击杀计数处理 =====
+                try
+                {
+                    HediffComp_Bloodforge.TryProcessKill(killer, __instance);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[QING_Traits] [Kill模块] 血淬锻造击杀处理异常: {ex.Message}");
+                }
+
+                // ===== 3. 心慈手软：杀人心情惩罚 =====
+                try
+                {
+                    HeartSoft_KillHandler.TryProcessKill(killer, __instance);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[QING_Traits] [Kill模块] 心慈手软击杀处理异常: {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 补丁：拦截小人的复活事件
+        /// 用于重新激活死后消失的特性效果
+        /// </summary>
+        public static class Pawn_Resurrected_Patch
+        {
+            public static void Postfix(Pawn_HealthTracker __instance, Pawn ___pawn)
+            {
+                _ = __instance;
+                if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
+
+                // 触发殖民者复活事件
+                Qing_EventManager.Instance?.TriggerEvent(new PawnResurrectedEvent(___pawn));
+            }
+        }
+    }
+}

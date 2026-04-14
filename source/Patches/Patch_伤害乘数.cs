@@ -9,7 +9,7 @@ namespace QING_Traits.Patches
     {
         static Patch_伤害乘数()
         {
-            Harmony harmony = new Harmony("rimworld.qing.traits.damagefactors");
+            Harmony harmony = new("rimworld.qing.traits.damagefactors");
             
             // 对建筑造成的伤害乘数补丁
             harmony.Patch(
@@ -48,7 +48,7 @@ namespace QING_Traits.Patches
                 float breachDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_BreachDamageFactor, true, -1);
                 if (breachDamageFactor != 1f)
                 {
-                    DamageInfo damageInfo = new DamageInfo(
+                    DamageInfo damageInfo = new(
                         dinfo.Def, 
                         dinfo.Amount * breachDamageFactor, 
                         dinfo.ArmorPenetrationInt, 
@@ -85,14 +85,13 @@ namespace QING_Traits.Patches
             }
             if (flag && pawn != null)
             {
-                Pawn pawn2 = thing as Pawn;
-                bool flag3 = pawn2 != null && (pawn2.RaceProps.IsAnomalyEntity || pawn2.IsMutant);
+                bool flag3 = thing is Pawn pawn2 && (pawn2.RaceProps.IsAnomalyEntity || pawn2.IsMutant);
                 if (flag3)
                 {
                     float entityDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_EntityDamageFactor, true, -1);
                     if (entityDamageFactor != 1f)
                     {
-                        DamageInfo damageInfo = new DamageInfo(
+                        DamageInfo damageInfo = new(
                             dinfo.Def, 
                             dinfo.Amount * entityDamageFactor, 
                             dinfo.ArmorPenetrationInt, 

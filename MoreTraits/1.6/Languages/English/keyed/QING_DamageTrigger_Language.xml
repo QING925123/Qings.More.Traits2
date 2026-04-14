@@ -8,6 +8,17 @@
   <QING_DamageTrigger_HediffsToAdd>  Hediffs to gain ({0}):</QING_DamageTrigger_HediffsToAdd>
   
   <QING_DamageTrigger_HediffItem>    - {0}</QING_DamageTrigger_HediffItem>
-  
+
+  <!-- Enhanced tooltip info -->
+  <QING_DamageTrigger_Cooldown>  Cooldown: {0}s</QING_DamageTrigger_Cooldown>
+
+  <QING_DamageTrigger_CooldownStatus>  Status: {0}</QING_DamageTrigger_CooldownStatus>
+
+  <QING_DamageTrigger_Ready>Ready</QING_DamageTrigger_Ready>
+
+  <QING_DamageTrigger_Remaining>{0}s remaining</QING_DamageTrigger_Remaining>
+
+  <QING_DamageTrigger_TriggerCount>  Triggered: {0}x</QING_DamageTrigger_TriggerCount>
+
   <QING_Unknown>Unknown</QING_Unknown>
 </LanguageData>

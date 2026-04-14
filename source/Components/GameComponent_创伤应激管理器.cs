@@ -16,7 +16,7 @@ namespace QING_Traits.Components
         /// <summary>
         /// 拥有创伤应激特性的角色集合
         /// </summary>
-        private HashSet<Pawn> csyjPawns = new HashSet<Pawn>();
+        private HashSet<Pawn> csyjPawns = [];
 
         /// <summary>
         /// 构造函数
@@ -28,7 +28,7 @@ namespace QING_Traits.Components
         /// <summary>
         /// 构造函数
         /// </summary>
-        public GameComponent_CSYJManager(Game game)
+        public GameComponent_CSYJManager(Game _)
         {
         }
 
@@ -37,10 +37,7 @@ namespace QING_Traits.Components
         /// </summary>
         private void Initialize()
         {
-            if (csyjPawns == null)
-            {
-                csyjPawns = new HashSet<Pawn>();
-            }
+            csyjPawns ??= [];
         }
 
         /// <summary>
@@ -81,7 +78,7 @@ namespace QING_Traits.Components
         private void TryTriggerCombatPanic()
         {
             // 获取所有拥有创伤应激特性的角色（使用缓存系统优化）
-            List<Pawn> allPawns = PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer).ToList();
+            List<Pawn> allPawns = [.. PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer)];
 
             foreach (Pawn pawn in allPawns)
             {
@@ -97,8 +94,8 @@ namespace QING_Traits.Components
                     continue;
                 }
 
-                // 随机概率检查（10%）
-                if (!Rand.Chance(0.1f))
+                // 使用联机兼容的确定性概率判断，确保联机同步
+                if (!MPSafeRandom.Chance(0.1f, pawn, "CombatPanicCheck"))
                 {
                     continue;
                 }
@@ -133,7 +130,7 @@ namespace QING_Traits.Components
             }
 
             // 筛选有效的攻击目标
-            List<Thing> validTargets = potentialTargets
+            List<Thing> validTargets = [.. potentialTargets
                 .Where(target =>
                 {
                     // 检查目标是否是有效的
@@ -144,8 +141,7 @@ namespace QING_Traits.Components
                     }
 
                     // 检查目标是否是角色
-                    Pawn targetPawn = targetThing as Pawn;
-                    if (targetPawn != null)
+                    if (targetThing is Pawn targetPawn)
                     {
                         // 角色必须是活的
                         if (targetPawn.Dead || targetPawn.Downed)
@@ -168,8 +164,7 @@ namespace QING_Traits.Components
 
                     return true;
                 })
-                .Select(target => target.Thing)
-                .ToList();
+                .Select(target => target.Thing)];
 
             // 如果有有效的攻击目标，则认为在战斗中
             return validTargets.Count > 0;

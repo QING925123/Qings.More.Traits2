@@ -6,6 +6,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using QING_Traits;
+using QING_Traits.Patches;
 
 namespace QING_Traits
 {
@@ -418,6 +419,9 @@ namespace QING_Traits
                     Qing_MessagePatcher.OnTraitAdded(pawn, newTrait);
                 }
             }
+
+            // 3. 刷新部位血量乘数缓存
+            BodyPartHealthFactorCache.SetFactor(pawn);
         }
 
         /// <summary>
@@ -445,6 +449,9 @@ namespace QING_Traits
 
                 // 3. 移除特性的强制热情
                 RemoveForcedPassions(pawn, t);
+
+                // 4. 清除部位血量乘数缓存
+                BodyPartHealthFactorCache.Clear(pawn);
             }
         }
 

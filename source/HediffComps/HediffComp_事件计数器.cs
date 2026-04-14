@@ -92,7 +92,7 @@ namespace QING_Traits
                 if (Props == null)
                     return "";
 
-                StringBuilder sb = new StringBuilder();
+                StringBuilder sb = new();
                 
                 // 显示剩余计数
                 string counterLabel = GetCounterLabel();
@@ -132,45 +132,27 @@ namespace QING_Traits
         /// </summary>
         private string GetCounterLabel()
         {
-            switch (Props.counterType)
+            return Props.counterType switch
             {
-                case CounterType.Damage:
-                    return "QING_EventCounter_Type_Damage".Translate();
-                case CounterType.Kill:
-                    return "QING_EventCounter_Type_Kill".Translate();
-                case CounterType.Eat:
-                    return "QING_EventCounter_Type_Eat".Translate();
-                case CounterType.Sick:
-                    return "QING_EventCounter_Type_Sick".Translate();
-                case CounterType.Heal:
-                    return "QING_EventCounter_Type_Heal".Translate();
-                case CounterType.Build:
-                    return "QING_EventCounter_Type_Build".Translate();
-                case CounterType.Social:
-                    return "QING_EventCounter_Type_Social".Translate();
-                case CounterType.Harvest:
-                    return "QING_EventCounter_Type_Harvest".Translate();
-                case CounterType.Research:
-                    return "QING_EventCounter_Type_Research".Translate();
-                case CounterType.Sleep:
-                    return "QING_EventCounter_Type_Sleep".Translate();
-                case CounterType.Work:
-                    return "QING_EventCounter_Type_Work".Translate();
-                case CounterType.Trade:
-                    return "QING_EventCounter_Type_Trade".Translate();
-                case CounterType.Craft:
-                    return "QING_EventCounter_Type_Craft".Translate();
-                case CounterType.Mine:
-                    return "QING_EventCounter_Type_Mine".Translate();
-                case CounterType.Repair:
-                    return "QING_EventCounter_Type_Repair".Translate();
-                case CounterType.Cook:
-                    return "QING_EventCounter_Type_Cook".Translate();
-                case CounterType.Butcher:
-                    return "QING_EventCounter_Type_Butcher".Translate();
-                default:
-                    return "";
-            }
+                CounterType.Damage => (string)"QING_EventCounter_Type_Damage".Translate(),
+                CounterType.Kill => (string)"QING_EventCounter_Type_Kill".Translate(),
+                CounterType.Eat => (string)"QING_EventCounter_Type_Eat".Translate(),
+                CounterType.Sick => (string)"QING_EventCounter_Type_Sick".Translate(),
+                CounterType.Heal => (string)"QING_EventCounter_Type_Heal".Translate(),
+                CounterType.Build => (string)"QING_EventCounter_Type_Build".Translate(),
+                CounterType.Social => (string)"QING_EventCounter_Type_Social".Translate(),
+                CounterType.Harvest => (string)"QING_EventCounter_Type_Harvest".Translate(),
+                CounterType.Research => (string)"QING_EventCounter_Type_Research".Translate(),
+                CounterType.Sleep => (string)"QING_EventCounter_Type_Sleep".Translate(),
+                CounterType.Work => (string)"QING_EventCounter_Type_Work".Translate(),
+                CounterType.Trade => (string)"QING_EventCounter_Type_Trade".Translate(),
+                CounterType.Craft => (string)"QING_EventCounter_Type_Craft".Translate(),
+                CounterType.Mine => (string)"QING_EventCounter_Type_Mine".Translate(),
+                CounterType.Repair => (string)"QING_EventCounter_Type_Repair".Translate(),
+                CounterType.Cook => (string)"QING_EventCounter_Type_Cook".Translate(),
+                CounterType.Butcher => (string)"QING_EventCounter_Type_Butcher".Translate(),
+                _ => "",
+            };
         }
 
         /// <summary>
@@ -178,7 +160,7 @@ namespace QING_Traits
         /// </summary>
         private string GetRewardsDescription()
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             
             // 健康状态奖励
             if (Props.hediffRewards != null && Props.hediffRewards.Count > 0)
@@ -342,7 +324,7 @@ namespace QING_Traits
                 
                 harmony.Patch(
                     AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
-                        new Type[] { typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) }),
+                        [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(AddHediffPostfix))
                 );
                 
@@ -390,13 +372,13 @@ namespace QING_Traits
                 
                 // 采矿完成 - 补丁Thing.Destroy方法，检测可矿物被销毁
                 harmony.Patch(
-                    AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), new Type[] { typeof(DestroyMode) }),
+                    AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), [typeof(DestroyMode)]),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Thing_Destroy_Postfix))
                 );
                 
                 // 采矿伤害记录 - 补丁Thing.TakeDamage方法，记录可矿物受到的伤害
                 harmony.Patch(
-                    AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), new Type[] { typeof(DamageInfo) }),
+                    AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)]),
                     prefix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Thing_TakeDamage_Prefix))
                 );
             }
@@ -743,7 +725,7 @@ namespace QING_Traits
         /// 在社交互动成功时递增社交计数器
         /// 参考热络特性的实现
         /// </summary>
-        private static void TryInteractWith_Postfix(Pawn_InteractionsTracker __instance, bool __result, Pawn recipient, InteractionDef intDef)
+        private static void TryInteractWith_Postfix(Pawn_InteractionsTracker __instance, bool __result)
         {
             // 如果社交互动失败，直接返回
             if (!__result)
@@ -770,7 +752,7 @@ namespace QING_Traits
         /// Thing.Destroy方法的后缀补丁
         /// 在可矿物被销毁时递增采矿计数器
         /// </summary>
-        private static void Thing_Destroy_Postfix(Thing __instance, DestroyMode mode)
+        private static void Thing_Destroy_Postfix(Thing __instance)
         {
             // 检查是否为可矿物
             if (__instance == null || !__instance.def.mineable)
@@ -781,8 +763,7 @@ namespace QING_Traits
                 return;
 
             // 获取攻击者
-            Pawn miner = dinfo.Instigator as Pawn;
-            if (miner == null || miner.health?.hediffSet == null)
+            if (dinfo.Instigator is not Pawn miner || miner.health?.hediffSet == null)
                 return;
 
             // 创建副本列表
@@ -803,7 +784,7 @@ namespace QING_Traits
         /// <summary>
         /// 静态字典：记录可矿物最后受到的伤害信息
         /// </summary>
-        private static readonly Dictionary<Thing, DamageInfo> lastDamageInfo = new();
+        private static readonly Dictionary<Thing, DamageInfo> lastDamageInfo = [];
 
         /// <summary>
         /// Thing.TakeDamage方法的前缀补丁
@@ -826,7 +807,7 @@ namespace QING_Traits
         /// <summary>
         /// 当事件触发时调用
         /// </summary>
-        private void OnEventTriggered(float value)
+        public void OnEventTriggered(float value)
         {
             if (Pawn == null || Pawn.Dead)
                 return;
@@ -978,7 +959,7 @@ namespace QING_Traits
 
                 if (!Pawn.story.traits.HasTrait(reward.traitDef))
                 {
-                    Trait trait = new Trait(reward.traitDef, reward.degree);
+                    Trait trait = new(reward.traitDef, reward.degree);
                     Pawn.story.traits.GainTrait(trait);
                     
                     // 显示获得特性的消息
@@ -1009,10 +990,7 @@ namespace QING_Traits
                 if (reward.quality.HasValue)
                 {
                     var compQuality = thing.TryGetComp<CompQuality>();
-                    if (compQuality != null)
-                    {
-                        compQuality.SetQuality(reward.quality.Value, ArtGenerationContext.Colony);
-                    }
+                    compQuality?.SetQuality(reward.quality.Value, ArtGenerationContext.Colony);
                 }
 
                 if (reward.hitPoints.HasValue)
@@ -1064,7 +1042,7 @@ namespace QING_Traits
                     // 显示获得技能的消息
                     if (Props.showMessage)
                     {
-                        string skillMsg = "";
+                        string skillMsg;
                         if (reward.level > 0 && reward.experience > 0)
                         {
                             skillMsg = $"{reward.skillDef.label} (+{reward.level}级, +{reward.experience}经验)";
@@ -1149,12 +1127,11 @@ namespace QING_Traits
                 if (reward.randomFromAll)
                 {
                     // 从所有可用基因中随机选择
-                    availableGenes = DefDatabase<GeneDef>.AllDefs
+                    availableGenes = [.. DefDatabase<GeneDef>.AllDefs
                         .Where(g => !geneSet.HasActiveGene(g) && 
                                    g.displayCategory != null && 
                                    g.biostatCpx < 10 && // 过滤掉复杂度过高的基因
-                                   !g.defName.Contains("Archite")) // 过滤掉超凡基因
-                        .ToList();
+                                   !g.defName.Contains("Archite"))];
                 }
                 else
                 {
@@ -1163,17 +1140,17 @@ namespace QING_Traits
                         continue;
 
                     // 过滤出Pawn没有的基因
-                    availableGenes = reward.genePool.Where(g => !geneSet.HasActiveGene(g)).ToList();
+                    availableGenes = [.. reward.genePool.Where(g => !geneSet.HasActiveGene(g))];
                 }
 
                 if (availableGenes.Count == 0)
                     continue;
 
-                // 随机选择指定数量的基因
+                // 随机选择指定数量的基因（使用联机兼容的确定性随机数）
                 int count = Mathf.Min(reward.count, availableGenes.Count);
                 for (int i = 0; i < count; i++)
                 {
-                    int randomIndex = Rand.Range(0, availableGenes.Count);
+                    int randomIndex = MPSafeRandom.Range(0, availableGenes.Count, Pawn, "GeneReward");
                     var selectedGene = availableGenes[randomIndex];
                     availableGenes.RemoveAt(randomIndex);
 

@@ -348,6 +348,29 @@ namespace QING_Traits
             }
             else if (comp.traitDef != null)
             {
+                // 再次检查特性冲突
+                if (targetPawn.story.traits.HasTrait(comp.traitDef))
+                {
+                    Messages.Message("QING_TraitItem_AlreadyHasTrait".Translate(), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+
+                // 检查冲突特性
+                if (comp.traitDef.conflictingTraits != null && comp.traitDef.conflictingTraits.Count > 0)
+                {
+                    foreach (var conflictingTraitDef in comp.traitDef.conflictingTraits)
+                    {
+                        if (targetPawn.story.traits.HasTrait(conflictingTraitDef))
+                        {
+                            string newTraitLabel = comp.traitDef.DataAtDegree(comp.traitDegree)?.LabelCap ?? comp.traitDef.LabelCap;
+                            Trait conflictingTrait = targetPawn.story.traits.GetTrait(conflictingTraitDef);
+                            string conflictingTraitLabel = conflictingTrait?.CurrentData?.LabelCap ?? conflictingTraitDef.LabelCap;
+                            Messages.Message("QING_TraitItem_ConflictWithTrait".Translate(newTraitLabel, conflictingTraitLabel), MessageTypeDefOf.RejectInput);
+                            return;
+                        }
+                    }
+                }
+
                 // 注入特性
                 Trait newTrait = new(comp.traitDef, comp.traitDegree, false);
                 targetPawn.story.traits.GainTrait(newTrait);

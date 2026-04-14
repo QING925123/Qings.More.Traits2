@@ -111,7 +111,7 @@
 		<degreeDatas>
 			<li>
 				<label>老饕</label>
-				<description>{PAWN_nameDef}的味蕾能尝出雨水年份的差异，{PAWN_possessive}对美食的评断能让部落厨师羞愧流泪。可当{PAWN_pronoun}亲自下厨时，锅铲碰撞声总伴随着焦糊味——这份敏锐的品鉴天赋与糟糕的厨艺，构成了殖民地最可爱的矛盾体。\n\n&lt;color=#00FF00&gt; - 不会醉酒，且更会品味美酒&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的味蕾能尝出雨水年份的差异，{PAWN_possessive}对美食的评断能让部落厨师羞愧流泪。可当{PAWN_pronoun}亲自下厨时，锅铲碰撞声总伴随着焦糊味——这份敏锐的品鉴天赋与糟糕的厨艺，构成了殖民地最可爱的矛盾体。\n\n&lt;color=#00FF00&gt; - 不会醉酒，且更会品味美酒\n - 「崩溃」暴饮暴食&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>CorpseObsession</li>
@@ -221,7 +221,7 @@
 		<degreeDatas>
 			<li>
 				<label>无畏</label>
-				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。</description>
+				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到重大伤害时激发肾上腺素，快速恢复伤口，无惧伤痛&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -229,11 +229,20 @@
 				<statFactors>
 					<StaggerDurationFactor>0</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<IncomingDamageFactor>1.05</IncomingDamageFactor>
+					<IncomingDamageFactor>1.08</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statFactors>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Adrenaline</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
@@ -249,7 +258,7 @@
 					<li>Minimal</li>
 				</allowedMeditationFocusTypes>
 				<statOffsets>
-					<MentalBreakThreshold>-0.15</MentalBreakThreshold>
+					<MentalBreakThreshold>-0.06</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
 					<CrawlSpeed>0.15</CrawlSpeed>
 					<!--爬行速度格每秒-->
@@ -329,29 +338,29 @@
 				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;
 				</description>
 				<statFactors>
-					<GlobalLearningFactor>0.95</GlobalLearningFactor>
+					<GlobalLearningFactor>0.9</GlobalLearningFactor>
 					<!--全局学习系数-->
-					<AnimalGatherYield>0.65</AnimalGatherYield>
+					<AnimalGatherYield>0.6</AnimalGatherYield>
 					<!--动物收集效率-->
 					<AnimalGatherSpeed>1.5</AnimalGatherSpeed>
 					<!--动物收集速度系数-->
-					<PlantHarvestYield>0.65</PlantHarvestYield>
+					<PlantHarvestYield>0.6</PlantHarvestYield>
 					<!-- 植物收获效率系数-->
 					<PlantWorkSpeed>1.5</PlantWorkSpeed>
 					<!--种植速度系数-->
-					<ButcheryMechanoidEfficiency>0.65</ButcheryMechanoidEfficiency>
+					<ButcheryMechanoidEfficiency>0.6</ButcheryMechanoidEfficiency>
 					<!--机械体拆解效率系数-->
 					<ButcheryMechanoidSpeed>1.5</ButcheryMechanoidSpeed>
 					<!--机械体拆解速度系数-->
-					<ButcheryFleshEfficiency>0.65</ButcheryFleshEfficiency>
+					<ButcheryFleshEfficiency>0.6</ButcheryFleshEfficiency>
 					<!--屠宰效率系数-->
 					<ButcheryFleshSpeed>1.5</ButcheryFleshSpeed>
 					<!--屠宰速度系数-->
-					<AnimalGatherYield>0.65</AnimalGatherYield>
+					<AnimalGatherYield>0.6</AnimalGatherYield>
 					<!--动物收集效率系数-->
 					<AnimalGatherSpeed>1.5</AnimalGatherSpeed>
 					<!--动物收集速度系数-->
-					<MiningYield>0.65</MiningYield>
+					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
 					<MiningSpeed>1.5</MiningSpeed>
 					<!--采矿速度系数-->
@@ -735,7 +744,7 @@
 		<degreeDatas>
 			<li>
 				<label>奴隶主</label>
-				<description>{PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远是别人的三倍。\n\n&lt;color=#00FF00&gt;【状态】\n - 提高奴隶们的工作速度&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远比别人多。\n\n&lt;color=#00FF00&gt;【状态】\n - 提高奴隶们的工作速度&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Morbid</li>
@@ -913,7 +922,7 @@
 					<!--射击精度-->
 				</statOffsets>
 				<statFactors>
-					<AimingDelayFactor>0.05</AimingDelayFactor>
+					<AimingDelayFactor>0.1</AimingDelayFactor>
 					<!--瞄准延迟系数-->
 					<RangedCooldownFactor>5</RangedCooldownFactor>
 					<!--远程冷却系数-->
@@ -1050,6 +1059,9 @@
 		</disabledWorkTags>
 		<requiredWorkTags>
 			<li>ManualDumb</li>
+			<li>Caring</li>
+			<li>Cleaning</li>
+			<li>Hauling</li>
 		</requiredWorkTags>
 		<degreeDatas>
 			<li>
@@ -1449,6 +1461,11 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_DGZY</li>
+			<li>QING_DHLC</li>
+
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WYSZ</defName>
@@ -1597,7 +1614,6 @@
 			<li>Mining</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_PHK</defName>
 		<forcedPassions>
@@ -1613,7 +1629,7 @@
 					<FixBrokenDownBuildingSuccessChance>-0.1</FixBrokenDownBuildingSuccessChance>
 					<!--修理成功几率-->
 					<QING_BreachDamageFactor>0.3</QING_BreachDamageFactor>
-                    <!-- 建筑伤害乘数 -->  
+					<!-- 建筑伤害乘数 -->
 				</statOffsets>
 				<skillGains>
 					<Construction>2</Construction>
@@ -1621,5 +1637,91 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-
+	<TraitDef>
+		<defName>QING_JZ</defName>
+		<degreeDatas>
+			<li>
+				<label>健壮</label>
+				<description>{PAWN_nameDef}这位殖民者拥有异于常人的体魄。肌肉结实，骨骼粗壮，背起几倍的负重依然步履稳健。
+				</description>
+				<statOffsets>
+					<CarryingCapacity>35</CarryingCapacity>
+					<!--携带能力-->
+					<QING_CarryingCapacityFactor>1</QING_CarryingCapacityFactor>
+					<!-- 负重倍率 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>ManualDumb</li>
+			<!--简易-->
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SLGM</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>树灵共鸣</label>
+				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。</description>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li>Natural</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<PsychicSensitivity>0.15</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<PlantWorkSpeed>1.5</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">5</PruningSpeed>
+					<!--修剪速度-->
+					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">1.1</PsychicEntropyMax>
+					<!--心灵熵阈值-->
+					<PsychicEntropyRecoveryRate>1.05</PsychicEntropyRecoveryRate>
+					<!--心灵熵消散速率-->
+				</statFactors>
+				<skillGains>
+					<Plants>2</Plants>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>PlantWork</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JJH</defName>
+		<degreeDatas>
+			<li>
+				<label>交际花</label>
+				<description>{PAWN_nameDef}是那种走到哪里都认识几个人、几句话就能交到朋友的人。{PAWN_possessive}的社交网络像蛛网一样四通八达，朋友们总会找机会来拜访——哪怕只是路过，也要停下来打个招呼。\n\n&lt;color=#00FF00&gt;【状态】\n - 定期呼唤访客&lt;/color&gt;</description>
+				<statOffsets>
+					<NegotiationAbility>-0.05</NegotiationAbility>
+					<!--谈判能力系数-->
+					<TradePriceImprovement>-0.15</TradePriceImprovement>
+					<!--议价能力系数-->
+					<SocialImpact>0.15</SocialImpact>
+					<!--社交效果系数-->
+				</statOffsets>
+				<socialFightChanceFactor>0.5</socialFightChanceFactor>
+				<!--社交打架概率-->
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_CallYourFriends</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

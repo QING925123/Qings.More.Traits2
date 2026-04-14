@@ -71,7 +71,7 @@
 		<degreeDatas>
 			<li>
 				<label>满腔热忱</label>
-				<description>{PAWN_nameDef}像永不停歇的溪流般充满活力，{PAWN_possessive}会热情地向铁匠学习打铁、跟农夫请教种地、主动帮厨娘准备饭菜。虽然每件事都做得不甚熟练，但{PAWN_pronoun}脸上永远挂着真挚的笑容。\n\n&lt;color=#00FF00&gt; - 获得所有技能热情。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}像永不停歇的溪流般充满活力，{PAWN_possessive}会热情地向铁匠学习打铁、跟农夫请教种地、主动帮厨娘准备饭菜。虽然每件事都做得不甚熟练，但{PAWN_pronoun}脸上永远挂着真挚的笑容。\n\n&lt;color=#00FF00&gt; - 获得所有技能热情（孩子成长时选择不会获得，孩子有自己的热情成长机制）&lt;/color&gt;</description>
 				<statFactors>
 					<QING_SkillForgetRateFactor>0.85</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
@@ -105,7 +105,7 @@
 		<degreeDatas>
 			<li>
 				<label>实用主义</label>
-				<description>{PAWN_nameDef}曾在无数个街垒战中挥洒热血，最终却只换来熄灭的篝火与破碎的理想。如今{PAWN_pronoun}只相信锻炉的轰鸣与收割机的声响——在{PAWN_possessive}眼中，一颗螺丝钉比千万句口号更有价值。\n\n&lt;color=#00FF00&gt;【状态】\n - 生病或受伤时大幅降低崩溃临界值\n - 忧心忡忡的同时对大量的情绪免疫&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在无数个街垒战中挥洒热血，最终却只换来熄灭的篝火与破碎的理想。如今{PAWN_pronoun}只相信锻炉的轰鸣与收割机的声响——在{PAWN_possessive}眼中，一颗螺丝钉比千万句口号更有价值。\n\n&lt;color=#00FF00&gt;【状态】\n - 生病或受伤时大幅降低崩溃临界值\n - 忧心忡忡的同时对大量的情绪免疫\n - 「崩溃」后行动狂热&lt;/color&gt;</description>
 				<mentalBreakInspirationGainSet>
 					<!--崩溃后激发灵感-->
 					<li>Frenzy_Go</li>
@@ -218,7 +218,7 @@
 				<label>营建之术</label>
 				<description>{PAWN_nameDef}能仅凭目测就搭起最稳固的房梁，{PAWN_possessive}建造的屋舍历经风雨仍屹立不倒。可当屋顶漏雨时，{PAWN_pronoun}宁可拆了重建也不愿修补——在{PAWN_nameDef}眼中，建筑就该像{PAWN_possessive}的性格一样干脆利落。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;</description>
 				<statOffsets>
-					<ConstructSuccessChance>1.0</ConstructSuccessChance>
+					<ConstructSuccessChance>0.5</ConstructSuccessChance>
 					<!--建造成功几率-->
 					<FixBrokenDownBuildingSuccessChance>-0.25</FixBrokenDownBuildingSuccessChance>
 					<!--修理成功几率-->
@@ -348,7 +348,7 @@
 		<degreeDatas>
 			<li>
 				<label>休眠代谢</label>
-				<description>[PAWN_nameDef]的基础代谢率可以自由调节，[PAWN_possessive]在非活动时期会自动进入类似冬眠的状态。{PAWN_possessive}只需短短几刻钟的浅眠，就能让疲惫一扫而空。同时[PAWN_pronoun]的颌骨及消化系统被超凡微械以某种特殊方式改造过，这使得[PAWN_possessive]能在单位时间内一次性吞下数倍于常人的食物量。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“亢进代谢”/“灵能代谢”\n  - 「共鸣代谢」亢进代谢状态/灵能代谢状态&lt;/color&gt;
+				<description>[PAWN_nameDef]的基础代谢率可以自由调节，[PAWN_possessive]在非活动时期会自动进入类似冬眠的状态。{PAWN_possessive}只需短短几刻钟的浅眠，就能让疲惫一扫而空。同时[PAWN_pronoun]的颌骨及消化系统被超凡微械以某种特殊方式改造过，这使得[PAWN_possessive]能在单位时间内一次性吞下数倍于常人的食物量。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“亢进代谢”/“灵能代谢”\n  - 「共鸣奖励」亢进代谢状态/灵能代谢状态&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<RestRateMultiplier>1.75</RestRateMultiplier>
@@ -386,7 +386,7 @@
 		<degreeDatas>
 			<li>
 				<label>亢进代谢</label>
-				<description>得益于某种特殊的古代技术蒙荫[PAWN_nameDef]的细胞线粒体以异常速率运作，[PAWN_possessive]新陈代谢快得像开了涡轮增压，能在感染瘟疫的次日就退烧下地。伤口会在旁人惊讶的目光中快速结痂，这种特殊体质让{PAWN_nameDef}成为疫情中最可靠的照顾者。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“休眠代谢”/“灵能代谢”\n  - 「共鸣代谢」休眠代谢状态/灵能代谢状态&lt;/color&gt;
+				<description>得益于某种特殊的古代技术蒙荫[PAWN_nameDef]的细胞线粒体以异常速率运作，[PAWN_possessive]新陈代谢快得像开了涡轮增压，能在感染瘟疫的次日就退烧下地。伤口会在旁人惊讶的目光中快速结痂，这种特殊体质让{PAWN_nameDef}成为疫情中最可靠的照顾者。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“休眠代谢”/“灵能代谢”\n  - 「共鸣奖励」休眠代谢状态/灵能代谢状态&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<InjuryHealingFactor>1.75</InjuryHealingFactor>
@@ -424,7 +424,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能代谢</label>
-				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣代谢」休眠代谢状态/亢进代谢状态&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态&lt;/color&gt;</description>
 				<statFactors>
 					<PsychicSensitivity>1.3</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -573,7 +573,7 @@
 				<description>集约范式是一种把“榨干每一滴价值”写进肌肉记忆的生产工艺或生存哲学。它的信徒，包括{PAWN_nameDef}本人，相信边缘世界已经瘦得只剩骨缝，想要活下去就得把骨头熬成汤。\n\n他们相信：慢，是让物品“物尽其用”的唯一通道；省下来的残渣，会在某天变成另一张椅子、另一把枪托。\n\n在聚居地，他们最看不惯潮涌范式的“蝗虫”，在集约人眼里简直是在透支明天的氧气\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;
 				</description>
 				<statFactors>
-					<GlobalLearningFactor>0.95</GlobalLearningFactor>
+					<GlobalLearningFactor>0.9</GlobalLearningFactor>
 					<!--全局学习系数-->
 					<AnimalGatherYield>1.65</AnimalGatherYield>
 					<!--动物收集效率-->
@@ -989,6 +989,13 @@
 				<description>{PAWN_nameDef}周身萦绕着令人窒息的灵能力场，{PAWN_possessive}每个眼神都像无形的重锤。当{PAWN_pronoun}出现在战场时，敌方所有人都会不自觉地颤抖。\n\n&lt;color=#00FF00&gt; - 敌人心情-20，最多叠加三次&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>"{PAWN}"的存在让殖民地的所有人感到不安</messageText>
+				<messageKey>QING_LY_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_BX</defName>
@@ -1075,14 +1082,14 @@
 				<description>在{PAWN_nameDef}的脊柱两侧排列着多组晶状体器官，这些来自远古外星科技的生物装置能够极大的提升殖民者的携带能力。殖民地流传着{PAWN_pronoun}曾独自搬空整个机械族突袭点的传说——尽管医疗部坚称那只是某种集体幻觉。\n\n&lt;color=#00FF00&gt; - 无法从事搬运工作&lt;/color&gt;
 				</description>
 				<statOffsets>
-			
-				 <CarryingCapacity>75</CarryingCapacity>
-				 <!--携带能力-->
-				 
+					<CarryingCapacity>75</CarryingCapacity>
+					<!--携带能力-->
+					<QING_CarryingCapacityFactor>0.5</QING_CarryingCapacityFactor>
+					<!-- 负重倍率 -->
 				</statOffsets>
 				<statFactors>
-				<QING_CarryingCapacityFactor>2</QING_CarryingCapacityFactor> 
-                 <!-- 负重倍率 -->
+					<QING_CarryingCapacityFactor>5</QING_CarryingCapacityFactor>
+					<!-- 负重倍率 -->
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -1103,7 +1110,7 @@
 		<degreeDatas>
 			<li>
 				<label>死亡共鸣</label>
-				<description>{PAWN_nameDef}的瞳孔会在战场上游移时反常地扩张。尸臭会让常人呕吐，却让{PAWN_possessive}鼻腔充满某种腐朽的甜味。医疗扫描显示{PAWN_pronoun}的杏仁体在尸体周围会分泌异常多巴胺——就像食腐动物找到腐肉时的神经反应。殖民地记录员注意到，每当处决囚犯后，{PAWN_pronoun}会主动申请清理尸体，并在过程中哼唱走调的歌谣。\n\n&lt;color=#00FF00&gt; - 根据地图上的尸体数量提升心情&lt;/color&gt;
+				<description>尸臭会让常人呕吐，却让{PAWN_nameDef}嗅到某种腐朽的甜味。{PAWN_pronoun}在尸体周围会分泌异常多巴胺——就像食腐动物找到腐肉时的神经反应。每当处决囚犯后，{PAWN_pronoun}会主动申请清理尸体，并在过程中哼唱走调的歌谣。\n\n&lt;color=#00FF00&gt; - 「死亡」给予大范围友方一个长时间的情绪增幅\n - 根据地图上的尸体数量提升心情&lt;/color&gt;
 				</description>
 				<theOnlyAllowedMentalBreaks>
 					<li>CorpseObsession</li>
@@ -1120,6 +1127,16 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DeathWish</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<li>QING_SMZZ</li>
 			<li>QING_LQMS</li>
@@ -1188,7 +1205,7 @@
 		<degreeDatas>
 			<li>
 				<label>迟疑寡决</label>
-				<description>{PAWN_nameDef}的决策过程总像在迷雾中跋涉，明明看见正确的路口若隐若现，双脚却始终在原地画着犹豫的圆。那些该挥刀斩乱麻的时刻，最终都化作了指尖神经质的颤抖。\n\n&lt;color=#00FF00&gt; - 崩溃时锁定“紧张性木僵”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的决策过程总像在迷雾中跋涉，明明看见正确的路口若隐若现，双脚却始终在原地画着犹豫的圆。那些该挥刀斩乱麻的时刻，最终都化作了指尖神经质的颤抖。\n\n&lt;color=#00FF00&gt; - 「崩溃」紧张性木僵&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!-- 允许的唯一精神崩溃类型 -->
 					<li>Catatonic</li>
@@ -1383,6 +1400,10 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			
+			<li>QING_GY</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_MXZ</defName>
@@ -1412,4 +1433,51 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_GY</defName>
+		<degreeDatas>
+			<li>
+				<label>刚毅</label>
+				<description>
+				{PAWN_nameDef}是一个打不倒的人。当每一次重击落在{PAWN_possessive} 身上，{PAWN_pronoun}都会咬着牙站起来——而且站得更稳。\n\n&lt;color=#00FF00&gt; - 受到一定伤害获得短时间免疫&lt;/color&gt;</description>
+				<statOffsets>
+					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<MentalBreakThreshold>0.03</MentalBreakThreshold>
+					<!-- 精神崩溃阈值 -->
+					<PainShockThreshold>0.1</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.95</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<StaggerDurationFactor>0.6</StaggerDurationFactor>
+					<!--抑止时间系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+			<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Fortitude</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			
+			<li>QING_RW</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+
+	</TraitDef>
+	
 </Defs>

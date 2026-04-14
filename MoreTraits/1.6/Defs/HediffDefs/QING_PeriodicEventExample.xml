@@ -191,6 +191,55 @@
 			</li>
 		</comps>
 	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_CallYourFriends</defName>
+		<label>呼朋唤友</label>
+		<description>由于你的好人缘，结识了很多好友，他们会定期来你的殖民地做客</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEvent">
+				<eventConfigs>
+					<li>
+						<eventType>TriggerIncident</eventType>
+						<intervalTicks>480000</intervalTicks>
+						<!-- 8天 -->
+						<displayText>下一次朋友到来事件：</displayText>
+						<incidentDef>VisitorGroup</incidentDef>
+						<incidentPoints>-1</incidentPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的朋友作为访客来到了你的殖民地</messageText>
+					</li>
+				</eventConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+		<HediffDef>
+		<defName>QING_Hediff_DisasterStar</defName>
+		<label>灾星</label>
+		<description>[PAWN_nameDef] 似乎被某种厄运缠身。不是[PAWN_pronoun] 想惹麻烦，而是麻烦总找上[PAWN_pronoun] 。海盗、野兽、掠夺者——它们好像能闻到[PAWN_possessive] 的味道，然后不请自来。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEvent">
+				<eventConfigs>
+					<li>
+						<eventType>TriggerIncident</eventType>
+						<intervalTicks>480000</intervalTicks>
+						<!-- 8天 -->
+						<displayText>下一次袭击：</displayText>
+						<incidentDef>RaidEnemy</incidentDef>
+						<incidentPoints>-1</incidentPoints>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}招来的袭击已至</messageText>
+					</li>
+				</eventConfigs>
+			</li>
+		</comps>
+	</HediffDef>
 	<!-- 周期性事件触发示例健康状态 -->
 	<HediffDef>
 		<defName>QING_PeriodicEventExample</defName>

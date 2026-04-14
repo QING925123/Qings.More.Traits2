@@ -21,7 +21,7 @@ namespace QING_Traits
         /// 健康状态赋予配置列表
         /// 每个配置定义了一个周期性赋予的健康状态
         /// </summary>
-        public List<HediffGiveConfig> hediffGiveConfigs = new List<HediffGiveConfig>();
+        public List<HediffGiveConfig> hediffGiveConfigs = [];
     }
 
     /// <summary>

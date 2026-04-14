@@ -40,7 +40,7 @@ namespace QING_Traits
 		/// <summary>
 		/// 情绪辐振状态缓存：Map -> 状态数据
 		/// </summary>
-		private Dictionary<Map, QXFZState> qxfzStates = [];
+		private readonly Dictionary<Map, QXFZState> qxfzStates = [];
 
 		/// <summary>
 		/// 更新间隔（Tick）

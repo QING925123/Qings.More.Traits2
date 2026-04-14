@@ -57,39 +57,21 @@
 	=======================================
 	-->
 	<HediffDef>
-		<defName>QING_Example_DamageTrigger_Basic</defName>
-		<label>伤害触发器基础范例</label>
-		<description>伤害触发器组件的基础配置范例。</description>
+		<defName>QING_Hediff_Fortitude</defName>
+		<label>刚毅</label>
+		<description>受到大于10点伤害的攻击时给予120ticks的伤害免疫，冷却600ticks</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>5</minDamageThreshold>
-				<!-- 在这里添加你的hediffsToAdd、hediffsToRemove、abilitiesToGive、soundOnTrigger等配置 -->
-			</li>
-		</comps>
-	</HediffDef>
-	<!-- 
-	=======================================
-	范例2：受伤后获得短暂无敌（请替换为你自己的无敌Hediff）
-	=======================================
-	-->
-	<HediffDef>
-		<defName>QING_Example_InvincibleOnHit</defName>
-		<label>受伤无敌</label>
-		<description>受到5点以上伤害时，获得短暂无敌效果，持续60tick。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>5</minDamageThreshold>
+				<minDamageThreshold>10</minDamageThreshold>
+				<cooldownTicks>600</cooldownTicks>
 				<hediffsToAdd>
 					<li>
-						<hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
+						<hediffDef>QING_Hediff_DamageImmunity</hediffDef>
 						<severityToAdd>1</severityToAdd>
-						<durationTicks>0</durationTicks>
+						<durationTicks>120</durationTicks>
 						<stackMode>Refresh</stackMode>
 					</li>
 				</hediffsToAdd>
@@ -97,25 +79,33 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 
-	=======================================
-	范例3：伤害范围触发
-	=======================================
-	-->
+
 	<HediffDef>
-		<defName>QING_Example_HealOnHitRange</defName>
-		<label>范围触发范例</label>
-		<description>受到10-20点伤害时触发效果。</description>
+		<defName>QING_Hediff_Adrenaline</defName>
+		<label>肾上腺素</label>
+		<description>身体在受到重大伤害时会像开了闸一样涌出肾上腺素。心跳加速，血管收缩，血液中的氧气利用率飙升至极限——伤口愈合得比平时快得多。\n受到20-50点伤害时激发“肾上腺素”无惧伤痛，减少疲惫</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.0, 1.0, 0.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>10</minDamageThreshold>
-				<maxDamageThreshold>20</maxDamageThreshold>
+				<minDamageThreshold>20</minDamageThreshold>
+				<maxDamageThreshold>50</maxDamageThreshold>
+				<cooldownTicks>1200</cooldownTicks>
+				<hediffsToAdd>
+					<li>
+						<hediffDef>QING_Hediff_AdrenalineStimulation</hediffDef>
+						<severityToAdd>1</severityToAdd>
+						<durationTicks>300</durationTicks>
+						<stackMode>Refresh</stackMode>
+					</li>
+				</hediffsToAdd>
+				<soundOnTrigger>EnergyShield_AbsorbDamage</soundOnTrigger>
 			</li>
 		</comps>
 	</HediffDef>
+	
+	
 	<!-- 
 	=======================================
 	范例4：基于伤害量计算持续时间
