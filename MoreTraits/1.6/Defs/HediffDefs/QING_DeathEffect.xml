@@ -51,7 +51,7 @@
    - Explosion: 爆炸效果，使用Effecter
    - Smoke: 烟雾效果，默认使用Effecter，可通过useFilth切换为Filth
    - Custom: 自定义效果，需指定effecterDef或filthDef
-   1
+   
    常用Filth定义：Filth_Slime（黏液）、Filth_Ash（灰烬）、Filth_Dirt（泥土）
    常用Effecter定义：ToxGasReleasing（毒气）、Smoke（烟雾）、Explosion（爆炸）
 
