@@ -289,6 +289,18 @@ namespace QING_Traits
                     }
                 }
             }
+
+            // 武器升级奖励
+            if (Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0)
+            {
+                foreach (var reward in Props.weaponUpgradeRewards)
+                {
+                    string slotLabel = reward.targetSlot == WeaponSlot.Primary 
+                        ? "QING_WeaponUpgrade_SlotPrimary".Translate() 
+                        : "QING_WeaponUpgrade_SlotSecondary".Translate();
+                    sb.AppendLine("QING_EventCounter_RewardWeaponUpgrade".Translate(slotLabel, reward.qualityLevels));
+                }
+            }
             
             return sb.ToString();
         }
@@ -306,11 +318,8 @@ namespace QING_Traits
 
             try
             {
-                // 注册所有补丁（使用统一的后缀方法）
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
-                    prefix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(PreApplyDamagePrefix))
-                );
+                // 注意：伤害(Damage)类型的事件已迁移到条件检测系统 PawnRecentlyDamagedChecker
+                // 由 PatchManager_Event_事件管理 统一桥接，此处不再单独注册
                 
                 harmony.Patch(
                     AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
@@ -389,29 +398,9 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// PreApplyDamage方法的前缀补丁
-        /// 在应用伤害前检查并递减伤害计数器
-        /// </summary>
-        private static void PreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo)
-        {
-            if (__instance == null || __instance.health?.hediffSet == null)
-                return;
-
-            // 创建副本列表避免集合修改异常
-            var hediffs = __instance.health.hediffSet.hediffs.ToList();
-            foreach (var hediff in hediffs)
-            {
-                var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                if (counterComp != null && counterComp.Props.counterType == CounterType.Damage)
-                {
-                    counterComp.OnEventTriggered(dinfo.Amount);
-                }
-            }
-        }
-
-        /// <summary>
         /// Pawn.Kill方法的后缀补丁
         /// 在击杀敌人时递增击杀计数器
+        /// 支持击杀目标过滤（白名单/黑名单/动物过滤）
         /// </summary>
         private static void Pawn_Kill_Postfix(Pawn __instance, DamageInfo? dinfo)
         {
@@ -426,6 +415,9 @@ namespace QING_Traits
             if (killer.health?.hediffSet == null)
                 return;
 
+            // 获取受害者（用于过滤检查）
+            Pawn victim = __instance;
+
             // 创建副本列表
             var hediffs = killer.health.hediffSet.hediffs.ToList();
             foreach (var hediff in hediffs)
@@ -433,9 +425,95 @@ namespace QING_Traits
                 var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
                 if (counterComp != null && counterComp.Props.counterType == CounterType.Kill)
                 {
-                    counterComp.OnEventTriggered(1);
+                    // 检查是否为有效的击杀目标
+                    if (counterComp.IsValidKillTarget(victim))
+                    {
+                        counterComp.OnEventTriggered(1);
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// 检查击杀目标是否符合过滤条件（公开方法，供补丁管理中心调用）
+        /// 支持类型开关、白名单、黑名单等多种方式
+        ///
+        /// 过滤优先级（从高到低）：
+        /// 1. 黑名单（killTargetBlacklist）- 绝对拦截，无论其他配置如何
+        /// 2. 白名单（killTargetWhitelist）- 只接受列表中的目标
+        /// 3. 类型开关（countHumans/Animals/Mechanoids）- 分类控制
+        ///
+        /// 类型分类说明：
+        /// - 人类：非动物、非机械的单位（殖民者、敌人、访客等）
+        /// - 动物：所有具有Animal属性的单位（包括普通动物+机械动物）
+        /// - 机械族：纯机械单位（Scyther、Centipede等，不具有Animal属性）
+        /// </summary>
+        /// <param name="victim">被击杀的Pawn</param>
+        /// <returns>true=有效目标可计入，false=无效目标不计入</returns>
+        public bool IsValidKillTarget(Pawn victim)
+        {
+            if (victim == null)
+                return false;
+
+            var props = Props;
+
+            // ════════════════════════════════════════
+            // 第1层：黑名单检查（最高优先级 - 绝对拦截）
+            // ════════════════════════════════════════
+            // 无论类型开关如何配置，黑名单中的目标一律不计入
+            if (props.killTargetBlacklist != null && props.killTargetBlacklist.Count > 0)
+            {
+                foreach (var def in props.killTargetBlacklist)
+                {
+                    if (victim.def == def)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            // ════════════════════════════════════════
+            // 第2层：白名单检查（第二优先级）
+            // ════════════════════════════════════════
+            // 如果配置了白名单，只有列表中的目标才会计入
+            // 注意：白名单会覆盖类型开关的设置
+            if (props.killTargetWhitelist != null && props.killTargetWhitelist.Count > 0)
+            {
+                bool found = false;
+                foreach (var def in props.killTargetWhitelist)
+                {
+                    if (victim.def == def)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+
+                return found;
+            }
+
+            // ════════════════════════════════════════
+            // 第3层：类型开关检查（默认过滤逻辑）
+            // ════════════════════════════════════════
+            // 只有在未配置黑白名单时，才会使用类型开关
+            bool isAnimal = victim.RaceProps.Animal;
+            bool isMechanoid = victim.RaceProps.IsMechanoid;
+
+            // 动物检查（包括普通动物和机械动物）
+            // 机械动物同时具有Animal和IsMechanoid属性，但统一归入"动物"类别
+            if (isAnimal)
+            {
+                return props.countAnimals;
+            }
+
+            // 纯机械族检查（非动物的机械单位）
+            if (isMechanoid)
+            {
+                return props.countMechanoids;
+            }
+
+            // 人类检查（非动物、非机械）
+            return props.countHumans;
         }
 
         /// <summary>
@@ -847,7 +925,8 @@ namespace QING_Traits
                                Props.randomGeneRewards != null && Props.randomGeneRewards.Count > 0 ||
                                Props.removeTraitRewards != null && Props.removeTraitRewards.Count > 0 ||
                                Props.triggerEvents != null && Props.triggerEvents.Count > 0 ||
-                               Props.triggerWeathers != null && Props.triggerWeathers.Count > 0;
+                               Props.triggerWeathers != null && Props.triggerWeathers.Count > 0 ||
+                               Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0;
 
             if (hasAnyReward)
             {
@@ -860,6 +939,7 @@ namespace QING_Traits
                 RemoveTraitRewards();
                 TriggerEvents();
                 TriggerWeathers();
+                GiveWeaponUpgradeRewards();
             }
 
             if (Props.showMessage && !Props.removedMessageKey.NullOrEmpty())
@@ -1270,6 +1350,173 @@ namespace QING_Traits
                 {
                     Messages.Message("QING_EventCounter_TriggeredWeather".Translate(Pawn.Named("PAWN"), reward.weatherDef.label.Named("WEATHER")), Pawn, MessageTypeDefOf.NeutralEvent);
                 }
+            }
+        }
+
+        /// <summary>
+        /// 给予武器升级奖励
+        /// 升级Pawn手中武器的品质
+        /// 
+        /// 消息系统说明：
+        /// - 所有消息均支持通过XML配置自定义翻译key
+        /// - 如果未配置自定义消息，则使用默认的翻译key
+        /// - 这种设计允许不同场景（血淬锻造、工匠之魂等）使用不同的提示文案
+        /// </summary>
+        private void GiveWeaponUpgradeRewards()
+        {
+            if (Props.weaponUpgradeRewards == null || Props.weaponUpgradeRewards.Count == 0)
+                return;
+
+            foreach (var reward in Props.weaponUpgradeRewards)
+            {
+                // 获取目标武器
+                ThingWithComps weapon = GetTargetWeapon(reward.targetSlot);
+                
+                // 获取槽位标签
+                string slotLabel = reward.targetSlot == WeaponSlot.Primary 
+                    ? "QING_WeaponUpgrade_SlotPrimary".Translate() 
+                    : "QING_WeaponUpgrade_SlotSecondary".Translate();
+                
+                // 检查是否有武器
+                if (weapon == null)
+                {
+                    if (Props.showMessage)
+                    {
+                        // 使用自定义消息文本（如果配置了的话）
+                        string message = GetFormattedMessage(reward.noWeaponMessage,
+                            new Dictionary<string, string> { { "PAWN", Pawn.LabelShort }, { "SLOT", slotLabel } });
+                        if (message != null)
+                            Messages.Message(message, Pawn, MessageTypeDefOf.RejectInput);
+                    }
+                    continue;
+                }
+
+                // 检查武器是否有品质组件
+                CompQuality qualityComp = weapon.TryGetComp<CompQuality>();
+                if (qualityComp == null)
+                {
+                    if (Props.showMessage)
+                    {
+                        // 使用自定义消息文本（如果配置了的话）
+                        string message = GetFormattedMessage(reward.cannotImproveMessage,
+                            new Dictionary<string, string> { { "0", weapon.LabelCap } });
+                        if (message != null)
+                            Messages.Message(message, Pawn, MessageTypeDefOf.RejectInput);
+                    }
+                    continue;
+                }
+
+                // 确定最大品质上限
+                QualityCategory maxQ = reward.maxQuality ?? QualityCategory.Legendary;
+
+                // 检查是否已达最大品质
+                if (qualityComp.Quality >= maxQ)
+                {
+                    if (Props.showMessage)
+                    {
+                        // 使用自定义消息文本（如果配置了的话）
+                        string message = GetFormattedMessage(reward.maxQualityMessage,
+                            new Dictionary<string, string> { { "0", weapon.LabelCap }, { "1", qualityComp.Quality.GetLabel() } });
+                        if (message != null)
+                            Messages.Message(message, Pawn, MessageTypeDefOf.NeutralEvent);
+                    }
+                    continue;
+                }
+
+                // 计算目标品质
+                QualityCategory currentQuality = qualityComp.Quality;
+                int targetQualityInt = (int)currentQuality + reward.qualityLevels;
+                
+                // 确保不超过最大品质
+                int maxQualityInt = (int)maxQ;
+                if (targetQualityInt > maxQualityInt)
+                {
+                    targetQualityInt = maxQualityInt;
+                }
+                
+                // 转换回枚举
+                QualityCategory targetQuality = (QualityCategory)targetQualityInt;
+
+                // 在执行升级前保存品质标签（避免SetQuality后获取到错误值）
+                string oldQualityLabel = currentQuality.GetLabel();
+                string newQualityLabel = targetQuality.GetLabel();
+
+                // 执行品质升级
+                qualityComp.SetQuality(targetQuality, ArtGenerationContext.Colony);
+
+                // 显示升级成功消息（使用预存的标签）
+                if (Props.showMessage)
+                {
+                    string message = GetFormattedMessage(reward.successMessage,
+                        new Dictionary<string, string> 
+                        { 
+                            { "PAWN", Pawn.LabelShort }, 
+                            { "WEAPON", weapon.LabelCap }, 
+                            { "OLD_QUALITY", oldQualityLabel },
+                            { "NEW_QUALITY", newQualityLabel },
+                            { "SLOT", slotLabel }
+                        });
+                    if (message != null)
+                        Messages.Message(message, Pawn, MessageTypeDefOf.PositiveEvent);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 获取格式化后的消息文本
+        /// 优先使用自定义消息文本，如果为空则返回空字符串
+        /// </summary>
+        /// <param name="customMessage">自定义消息文本（可为null）</param>
+        /// <param name="parameters">参数字典，用于替换{PARAM}占位符</param>
+        /// <returns>格式化后的最终消息文本，如果customMessage为空则返回null</returns>
+        private string GetFormattedMessage(string customMessage, Dictionary<string, string> parameters)
+        {
+            if (string.IsNullOrEmpty(customMessage))
+                return null;
+            
+            // 使用自定义文本并进行参数替换
+            string result = customMessage;
+            foreach (var param in parameters)
+            {
+                result = result.Replace("{" + param.Key + "}", param.Value);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 获取目标槽位的武器
+        /// </summary>
+        private ThingWithComps GetTargetWeapon(WeaponSlot slot)
+        {
+            if (Pawn?.equipment == null)
+                return null;
+
+            return slot switch
+            {
+                WeaponSlot.Primary => Pawn.equipment.Primary,
+                // 注意：RimWorld 1.6版本可能不支持副手武器
+                // 如果未来版本支持，可以取消下面的注释
+                // WeaponSlot.Secondary => Pawn.equipment.Secondary,
+                _ => null
+            };
+        }
+
+        /// <summary>
+        /// 在健康状态标签中显示当前进度（如"击杀: 45/75"）
+        /// 仅当配置了武器升级奖励时显示详细进度
+        /// </summary>
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                // 只有当配置了武器升级奖励时才显示进度（模仿血淬锻造的行为）
+                if (Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0)
+                {
+                    string counterLabel = GetCounterLabel();
+                    return $"{counterLabel}: {remainingCount}/{Props.maxCount}";
+                }
+                
+                return base.CompLabelInBracketsExtra;
             }
         }
     }

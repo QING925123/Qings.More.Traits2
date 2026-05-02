@@ -10,23 +10,16 @@ namespace QING_Traits
         /// 待处理能力赋予队列：存储因 abilities 组件未初始化而延迟处理的Pawn和特性信息
         /// 用于快速开始等场景下确保能力正确赋予
         /// </summary>
-        private static readonly List<PendingAbilityData> pendingAbilityPawns = new List<PendingAbilityData>();
+        private static readonly List<PendingAbilityData> pendingAbilityPawns = [];
 
         /// <summary>
         /// 待处理能力数据结构
         /// </summary>
-        private class PendingAbilityData
+        private class PendingAbilityData(Pawn pawn, TraitDef traitDef, int degree)
         {
-            public Pawn pawn;
-            public TraitDef traitDef;
-            public int degree;
-
-            public PendingAbilityData(Pawn pawn, TraitDef traitDef, int degree)
-            {
-                this.pawn = pawn;
-                this.traitDef = traitDef;
-                this.degree = degree;
-            }
+            public Pawn pawn = pawn;
+            public TraitDef traitDef = traitDef;
+            public int degree = degree;
         }
 
         public static void OnTraitAdded(Pawn pawn, Trait trait)
@@ -177,6 +170,11 @@ namespace QING_Traits
         /// <summary>
         /// 清理孤儿技能：没有对应特性但由本mod添加的技能
         /// 性能优化：预构建基因技能集合，将嵌套遍历从 O(技能数×基因数) 降至 O(技能数+基因数)
+        /// 
+        /// 修复说明：
+        /// - 原版问题：当 refCount > 0 时即使没有对应特性也不会清理，导致敌人身上残留QING_技能
+        /// - 根本原因：EnsureAllPawnAbilities() 每60tick会累加引用计数，但不会在特性消失时减少
+        /// - 修复后：当 refCount > 0 且 !hasCorrespondingTrait 时，强制重置引用计数并移除技能
         /// </summary>
         public static void CleanupOrphanedAbilities(Pawn pawn)
         {
@@ -241,10 +239,13 @@ namespace QING_Traits
                 // 3. 检查是否是本mod添加的技能（通过技能defName前缀）
                 bool isOurModAbility = ability.def.defName.StartsWith("QING_");
 
-                // 情况1：技能在我们的mod能力列表中，但没有对应特性
-                // 情况2：技能有引用计数（由我们mod管理），但没有对应特性
-                // 情况3：技能是我们mod的能力，但没有对应特性
-                if ((isOurModAbility || refCount > 0) && !hasCorrespondingTrait)
+                // 判断是否为孤儿技能的条件：
+                // - 情况1：技能在我们的mod能力列表中，但没有对应特性
+                // - 情况2：技能有引用计数（由我们mod管理），但没有对应特性
+                // - 情况3：技能是我们mod的能力，但没有对应特性
+                bool isOrphanCandidate = (isOurModAbility || refCount > 0) && !hasCorrespondingTrait;
+
+                if (isOrphanCandidate)
                 {
                     // 安全检查：如果该技能由基因强制提供，则不能移除（O(1) HashSet 查找）
                     if (geneAbilityDefs.Contains(ability.def))
@@ -256,6 +257,22 @@ namespace QING_Traits
                     if (ability.def.IsPsycast)
                     {
                         continue;
+                    }
+
+                    // 【关键修复】当 refCount > 0 但没有对应特性时，说明引用计数是残留数据
+                    // 这通常发生在以下场景：
+                    // 1. 特性被移除/抑制，但 EnsureAllPawnAbilities() 已经累加了引用计数
+                    // 2. 敌人被生成时赋予了技能和引用计数，但后来特性因某种原因消失
+                    // 
+                    // 解决方案：强制重置引用计数为0，然后标记为待移除
+                    if (refCount > 0 && !hasCorrespondingTrait)
+                    {
+                        Qing_TraitManager.ResetAbilityRefCount(pawn, ability.def);
+
+                        if (Qing_Mod.Settings.ShowDebugLog)
+                        {
+                            LogUtil.Message($"[孤儿技能清理] 重置残留引用计数: {pawn.LabelShort} 的 {ability.def.defName} (原count={refCount})");
+                        }
                     }
 
                     abilitiesToRemove.Add(ability.def);
@@ -282,9 +299,22 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 赋予技能（核心方法）
+        /// 
+        /// 修复说明：
+        /// - 增加防御性检查：在赋予技能前验证Pawn状态是否正常
+        /// - 增加调试日志：便于追踪技能赋予的来源和时机
+        /// </summary>
         internal static void GiveAbility(Pawn pawn, AbilityDef ability)
         {
             if (ability == null) return;
+
+            // 防御性检查：确保Pawn的基本组件已初始化
+            if (pawn == null || pawn.abilities == null || pawn.Dead || pawn.Destroyed) return;
+
+            // 防御性检查：确保Pawn有story组件（用于后续的特性验证）
+            if (pawn.story?.traits == null) return;
 
             // 皇权 DLC 适配：如果技能是灵能，且目标没有启灵神经，则赋予 1 级
             if (ModLister.RoyaltyInstalled && ability.IsPsycast)
@@ -302,6 +332,12 @@ namespace QING_Traits
             if (pawn.abilities.GetAbility(ability) == null)
             {
                 pawn.abilities.GainAbility(ability);
+
+                // 调试日志：记录技能赋予信息（仅在调试模式开启时输出）
+                if (Qing_Mod.Settings.ShowDebugLog)
+                {
+                    Log.Message($"[TraitAbility.GiveAbility] 为 {pawn.LabelShort} 赋予技能: {ability.defName}");
+                }
             }
         }
 

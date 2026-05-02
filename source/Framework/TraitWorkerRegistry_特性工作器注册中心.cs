@@ -51,13 +51,20 @@ namespace QING_Traits
     [StaticConstructorOnStartup]
     public static class TraitWorkerRegistry
     {
-        private static readonly Dictionary<TraitDef, Lazy<TraitWorkerBase>> _workerMap = new();
-        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickWorkers = new();
-        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickRareWorkers = new();
-        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickLongWorkers = new();
+        private static readonly Dictionary<TraitDef, Lazy<TraitWorkerBase>> _workerMap = [];
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickWorkers = [];
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickRareWorkers = [];
+        private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickLongWorkers = [];
 
-        private static readonly HashSet<Type> _discoveredWorkerTypes = new();
         private static bool _initialized = false;
+
+        // 优化：反向映射 Worker类型 → TraitDef，消除 GetTrait 中的反射
+        private static readonly Dictionary<Type, TraitDef> _workerTypeToDef = [];
+
+        // 优化：Tick Worker 列表缓存快照，避免每次调用创建新 List
+        private static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> _cachedTickWorkers;
+        private static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> _cachedTickRareWorkers;
+        private static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> _cachedTickLongWorkers;
 
         static TraitWorkerRegistry()
         {
@@ -79,6 +86,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 扫描所有 TraitWorkerBase 子类，查找 [TraitWorkerFor] 标记并注册
+        /// 优化：合并为单次遍历，同时建立反向映射和 Tick 缓存快照
         /// </summary>
         private static void ScanAndRegisterAll()
         {
@@ -90,15 +98,6 @@ namespace QING_Traits
                 var attr = type.GetCustomAttribute<TraitWorkerForAttribute>();
                 if (attr == null) continue;
 
-                string defName = attr.TraitDefName;
-                _discoveredWorkerTypes.Add(type);
-
-                DefDatabase<TraitDef>.GetNamedSilentFail(defName);
-            }
-
-            foreach (Type type in _discoveredWorkerTypes)
-            {
-                var attr = type.GetCustomAttribute<TraitWorkerForAttribute>();
                 string defName = attr.TraitDefName;
                 TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
 
@@ -115,6 +114,9 @@ namespace QING_Traits
 
                 var lazyWorker = new Lazy<TraitWorkerBase>(() => CreateWorkerInstance(type), true);
                 _workerMap[traitDef] = lazyWorker;
+
+                // 优化：建立反向映射 Worker类型 → TraitDef
+                _workerTypeToDef[type] = traitDef;
 
                 var tickAttr = type.GetCustomAttribute<TraitWorkerTickAttribute>();
                 TickGroup tickGroup = tickAttr?.Group ?? TickGroup.None;
@@ -133,6 +135,11 @@ namespace QING_Traits
                         break;
                 }
             }
+
+            // 优化：构建 Tick Worker 缓存快照，后续直接返回避免 GC 分配
+            _cachedTickWorkers = _tickWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+            _cachedTickRareWorkers = _tickRareWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+            _cachedTickLongWorkers = _tickLongWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
         }
 
         private static TraitWorkerBase CreateWorkerInstance(Type workerType)
@@ -179,22 +186,29 @@ namespace QING_Traits
 
         #region Tick 分发接口（供 GameComponent 调用）
 
-        /// <summary> 获取需要 Tick 处理的所有 (TraitDef, Worker) 对 </summary>
+        /// <summary> 获取需要 Tick 处理的所有 (TraitDef, Worker) 对（返回缓存快照） </summary>
         public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickWorkers()
         {
-            return _tickWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+            return _cachedTickWorkers;
         }
 
-        /// <summary> 获取需要 TickRare 处理的所有 (TraitDef, Worker) 对 </summary>
+        /// <summary> 获取需要 TickRare 处理的所有 (TraitDef, Worker) 对（返回缓存快照） </summary>
         public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickRareWorkers()
         {
-            return _tickRareWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+            return _cachedTickRareWorkers;
         }
 
-        /// <summary> 获取需要 TickLong 处理的所有 (TraitDef, Worker) 对 </summary>
+        /// <summary> 获取需要 TickLong 处理的所有 (TraitDef, Worker) 对（返回缓存快照） </summary>
         public static IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> GetTickLongWorkers()
         {
-            return _tickLongWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+            return _cachedTickLongWorkers;
+        }
+
+        /// <summary> 优化：通过 Worker 类型直接获取 TraitDef，消除 GetTrait 中的反射 </summary>
+        public static TraitDef GetTraitDefByWorkerType(Type workerType)
+        {
+            _workerTypeToDef.TryGetValue(workerType, out var def);
+            return def;
         }
 
         #endregion
@@ -204,7 +218,6 @@ namespace QING_Traits
         private static void LogRegistrationReport()
         {
             LogUtil.Message("=== [QING TraitWorker v2.0] 注册报告 ===");
-            LogUtil.Message($"• 已发现 Worker 类型: {_discoveredWorkerTypes.Count} 个");
             LogUtil.Message($"• 成功注册: {_workerMap.Count} 个");
             LogUtil.Message($"• Tick 分发组: Tick={_tickWorkers.Count}, Rare={_tickRareWorkers.Count}, Long={_tickLongWorkers.Count}");
             LogUtil.Message("======================================");

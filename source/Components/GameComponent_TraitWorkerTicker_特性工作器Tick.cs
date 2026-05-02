@@ -21,15 +21,14 @@ namespace QING_Traits
     /// </summary>
     public class GameComponent_TraitWorkerTicker : GameComponent
     {
+        public GameComponent_TraitWorkerTicker(Game game)
+        {
+        }
         private int _tickRareCounter;
         private int _tickLongCounter;
 
         private const int TICK_RARE_INTERVAL = 250;
         private const int TICK_LONG_INTERVAL = 2000;
-
-        public GameComponent_TraitWorkerTicker(Game _)
-        {
-        }
 
         /// <summary>
         /// 每 Tick (60次/秒) 调用 — 高频事件
@@ -46,6 +45,8 @@ namespace QING_Traits
                 !TraitWorkerRegistry.HasAnyTickRareWorkers &&
                 !TraitWorkerRegistry.HasAnyTickLongWorkers)
                 return;
+
+            QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.ClearTraitCacheIfNeeded();
 
             foreach (Map map in Find.Maps)
             {

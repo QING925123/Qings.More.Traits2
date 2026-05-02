@@ -38,4 +38,10 @@
     <QING_EventCounter_GainedSkill>{PAWN}达到计数，技能提升了: {SKILL}</QING_EventCounter_GainedSkill>
     <QING_EventCounter_GainedGene>{PAWN}达到计数，获得了基因: {GENE}</QING_EventCounter_GainedGene>
 
+    <!-- 武器升级基础配置 -->
+    <!-- 注意：武器升级的消息文本应直接在HediffDef的XML中配置，支持{参数}占位符 -->
+    <QING_WeaponUpgrade_SlotPrimary>主手</QING_WeaponUpgrade_SlotPrimary>
+    <QING_WeaponUpgrade_SlotSecondary>副手</QING_WeaponUpgrade_SlotSecondary>
+    <QING_EventCounter_RewardWeaponUpgrade>  - 武器升级({0}): +{1}品质</QING_EventCounter_RewardWeaponUpgrade>
+
 </LanguageData>

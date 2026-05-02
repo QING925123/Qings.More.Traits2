@@ -2,7 +2,7 @@
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
-    <LangVersion>preview</LangVersion>
+    <LangVersion>12.0</LangVersion>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{3737F7F9-69F7-4B92-85BC-EC723F24DA9E}</ProjectGuid>
@@ -117,7 +117,6 @@
     <!-- <Compile Include="core\PatchManager_Qing_补丁管理中心.cs" /> -->
     <Compile Include="core\Qing_TraitManager_特性管理工具.cs" />
     <Compile Include="core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
-    <Compile Include="core\EventSystem_事件系统.cs" />
     <Compile Include="core\Compatibility_兼容性.cs" />
     <Compile Include="core\RelationHelper_关系工具类.cs" />
     <Compile Include="core\Qing_EventManager_事件管理中心.cs" /> <!-- 兼容层文件 -->
@@ -143,6 +142,7 @@
     <Compile Include="UI\Dialog_RaritySelector_稀有度选择对话框.cs" />
     <Compile Include="UI\Gizmo_ShieldBar_护盾HUD.cs" />
     <Compile Include="UI\Patch_ShieldRenderer_护盾渲染.cs" />
+    <Compile Include="UI\Window_QingBase_通用窗口基类.cs" />
     
     <!-- Utilities 工具类 -->
     <Compile Include="Utilities\LogUtil_日志工具.cs" />
@@ -154,6 +154,8 @@
     <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
     <Compile Include="Utilities\MPSafeRandom_联机兼容随机数.cs" />
+    <Compile Include="Utilities\BuildingLinkUtility_建筑联动工具.cs" />
+    <Compile Include="Utilities\ModDetectionUtility_模组检测工具.cs" />
 
     <!-- Framework 特性工作器框架 v2.0 -->
     <Compile Include="Framework\TraitWorkerAttribute_特性工作器标记.cs" />
@@ -161,6 +163,11 @@
     <Compile Include="Framework\TraitWorkerRegistry_特性工作器注册中心.cs" />
     <Compile Include="Framework\TraitWorkerDispatch_特性工作器调度器.cs" />
     <Compile Include="Framework\Worker_QING_AbilityBase_能力管理基类.cs" />
+
+    <!-- Framework 框架扩展 v3.0 新增 -->
+    <Compile Include="Framework\ThingWithDynamicData_动态数据物品基类.cs" />
+    <Compile Include="Framework\Building_ContainerBase_容器建筑基类.cs" />
+    <Compile Include="Framework\JobDriver_EnterContainer_强制进入模板.cs" />
 
     <!-- Traits/Workers 特性工作器实现（T1批次） -->
     <Compile Include="Traits\Workers\Worker_QING_JST_晶蚀体.cs" />
@@ -193,7 +200,13 @@
     <!-- HediffExtension 新框架（独立于旧框架） -->
     <Compile Include="HediffExtension\GameComponent_HediffExtension_健康状态管理器.cs" />
     <Compile Include="HediffExtension\TraitHediffRuntimeInstance_运行时实例.cs" />
-    
+
+    <!-- Hediffs 自定义健康状态基类（Phase 1 新增） -->
+    <Compile Include="Hediffs\QING_HediffBase_通用健康状态基类.cs" />
+    <Compile Include="Hediffs\QING_HediffWithProgress_带进度的健康状态.cs" />
+    <Compile Include="Hediffs\QING_HediffStateMachine_状态机健康状态.cs" />
+    <Compile Include="Hediffs\QING_HediffWithDynamicTrigger_动态触发器包装器.cs" />
+
         <!-- Components 通用组件 -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
     <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
@@ -207,16 +220,19 @@
     <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
     <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
     <Compile Include="Components\GameComponent_创伤应激管理器.cs" />
+    <Compile Include="Components\GameComponent_执念管理器.cs" />
+    <Compile Include="Components\GameComponent_元气管理器.cs" />
 
     
     <!-- HediffComps健康状态组件类 -->
-
+    <Compile Include="HediffComps\HediffComp_动态触发类型枚举.cs" />
+    <Compile Include="HediffComps\HediffComp_动态触发器组件.cs" />
     <Compile Include="HediffComps\HediffComp_奴隶主.cs" />
     <Compile Include="HediffComps\HediffComp_酸蚀.cs" />
+    <Compile Include="HediffComps\HediffComp_执念标记.cs" />
     <Compile Include="HediffComps\HediffComp_护盾系统.cs" />
     <Compile Include="HediffComps\HediffComp_极限超频.cs" />
     <Compile Include="HediffComps\HediffComp_通用生产组件.cs" />
-    <Compile Include="HediffComps\HediffComp_血淬锻造.cs" />
     <Compile Include="HediffComps\HediffComp_晶化护盾.cs" />
     <Compile Include="HediffComps\HediffComp_精神力恢复.cs" />
     <Compile Include="HediffComps\HediffComp_分身持续时间.cs" />
@@ -232,30 +248,32 @@
     <Compile Include="HediffComps\HediffComp_周期赋予健康状态.cs" />
     <Compile Include="HediffComps\HediffComp_周期性事件触发.cs" />
     <Compile Include="HediffComps\HediffComp_任务进度.cs" />
+    <Compile Include="HediffComps\HediffComp_临时消失.cs" />
     
     <!-- HediffCompProperties健康状态组件属性类 -->
+    <Compile Include="HediffCompProperties\HediffCompProperties_动态触发器属性.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_酸蚀.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_特性Draft视觉效果.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_洞察检测.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_医疗组件.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_自动修复.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_死亡效果管理器.cs" />
-
     <Compile Include="HediffCompProperties\HediffCompProperties_奴隶主.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_护盾系统.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_极限超频.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_通用生产组件.cs" />
-    <Compile Include="HediffCompProperties\HediffCompProperties_血淬锻造.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_晶化护盾.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_精神力恢复.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_羁绊.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_执念标记.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_事件计数器.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_周期赋予健康状态.cs" />
     <Compile Include="HediffCompProperties\HediffCompProperties_周期性事件触发.cs" />
-    <Compile Include="HediffComps\HediffCompProperties_任务进度.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_任务进度.cs" />
+    <Compile Include="HediffCompProperties\HediffCompProperties_临时消失.cs" />
     
     <!-- StatParts统计部件 -->
     <Compile Include="StatParts\StatPart_持有者因子.cs" />
@@ -272,6 +290,9 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_灵压.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_独狼.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_眷雨者.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_执念距离.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_执念看法.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_元气看法.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_群体意识.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_虚天同契.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_高温感知.cs" />
@@ -284,6 +305,11 @@
     <Compile Include="ThoughtWorker\ThoughtWorker_冒险者.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_社交特性.cs" />
     <Compile Include="ThoughtWorker\ThoughtWorker_毒舌.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_海洋感知.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_山脉感知.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_季节感知.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_机械师.cs" />
+    <Compile Include="ThoughtWorker\ThoughtWorker_受伤情绪.cs" />
 
     
     <!-- Abilities技能类 -->
@@ -300,6 +326,7 @@
     <Compile Include="Abilities\Ability_召唤商队.cs" />
     <Compile Include="Abilities\Ability_自我复制.cs" />
     <Compile Include="Abilities\Ability_基因剥离.cs" />
+    <Compile Include="Abilities\Ability_病娇执念.cs" />
 
     
     <!-- Traits 特性（保持中文命名） -->
@@ -350,6 +377,7 @@
     <Compile Include="Items\Item_特性移除剂.cs" />
     <Compile Include="Items\Item_超凡特性提取剂.cs" />
     <Compile Include="Items\Item_特性突变剂.cs" />
+    <Compile Include="Items\Item_特性磁盘.cs" />
 
     
     <!-- MentalStates精神状态类 -->
@@ -359,13 +387,16 @@
     <!-- ConditionCheckers 条件检测器系统 -->
     <Compile Include="ConditionCheckers\ConditionCheckerBase_条件检测器基类.cs" />
     <Compile Include="ConditionCheckers\IConditionChecker_条件检测器接口.cs" />
-    <Compile Include="ConditionCheckers\ConditionCheckContext_检测上下文.cs" />
+    <Compile Include="ConditionCheckers\ConditionCheckerContext.cs" />
     <Compile Include="ConditionCheckers\ConditionCheckerDef_条件检测器Def.cs" />
     <Compile Include="ConditionCheckers\ConditionCheckerRegistry_条件检测器注册中心.cs" />
     <Compile Include="ConditionCheckers\GameComponent_ConditionChecker_条件检测器游戏组件.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTimeChecker_时间累计检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTemperatureChecker_温度检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRoomChecker_房间环境检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnGenderMixedChecker_男女混住检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnInjuryChecker_受伤状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRecentlyDamagedChecker_最近受伤检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNeedChecker_需求状态检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnThoughtChecker_思想状态检测器.cs" />
     <Compile Include="ConditionCheckers\BuiltInCheckers\PawnHediffChecker_健康状态检测器.cs" />
@@ -406,6 +437,18 @@
     <Compile Include="ShieldSystem\ShieldResourceType.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategies.cs" />
     <Compile Include="ShieldSystem\ShieldResourceStrategyFactory.cs" />
+    
+    <!-- ConditionCheckers/BuiltInCheckers 内置条件检测器 -->
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnApparelChecker_服装状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMentalStateChecker_精神状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTerrainChecker_地形类型检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnBodyPartChecker_身体部位检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnDietChecker_饮食状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSkillLevelChecker_技能等级检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRelationshipChecker_关系状态检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnEnvironmentHazardChecker_环境危险检测器.cs" />
+    <Compile Include="ConditionCheckers\BuiltInCheckers\ConditionCheckerUtilities_组合条件工具.cs" />
+    
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -114,23 +114,14 @@ namespace QING_Traits.ConditionCheckers
             // 将物品数量存储到上下文中，供调用方使用
             context.SetExtraData("itemCount", count);
 
-            switch (Mode)
+            return Mode switch
             {
-                case ColonyItemCheckMode.CountInRange:
-                    return CheckCountInRange(count, context);
-
-                case ColonyItemCheckMode.CountAboveMin:
-                    return CheckCountAboveMin(count, context);
-
-                case ColonyItemCheckMode.CountBelowMax:
-                    return CheckCountBelowMax(count, context);
-
-                case ColonyItemCheckMode.HasItem:
-                    return CheckHasItem(count, context);
-
-                default:
-                    return false;
-            }
+                ColonyItemCheckMode.CountInRange => CheckCountInRange(count, context),
+                ColonyItemCheckMode.CountAboveMin => CheckCountAboveMin(count, context),
+                ColonyItemCheckMode.CountBelowMax => CheckCountBelowMax(count, context),
+                ColonyItemCheckMode.HasItem => CheckHasItem(count, context),
+                _ => false,
+            };
         }
 
         /// <summary>

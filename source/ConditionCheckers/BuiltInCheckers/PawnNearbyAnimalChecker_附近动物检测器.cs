@@ -80,23 +80,14 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case NearbyAnimalCheckMode.HasNearbyAnimal:
-                    return CheckHasNearbyAnimal(context);
-
-                case NearbyAnimalCheckMode.HasNearbyWildAnimal:
-                    return CheckHasNearbyWildAnimal(context);
-
-                case NearbyAnimalCheckMode.HasNearbyHostileAnimal:
-                    return CheckHasNearbyHostileAnimal(context);
-
-                case NearbyAnimalCheckMode.CountNearbyAnimals:
-                    return CheckCountNearbyAnimals(context);
-
-                default:
-                    return false;
-            }
+                NearbyAnimalCheckMode.HasNearbyAnimal => CheckHasNearbyAnimal(context),
+                NearbyAnimalCheckMode.HasNearbyWildAnimal => CheckHasNearbyWildAnimal(context),
+                NearbyAnimalCheckMode.HasNearbyHostileAnimal => CheckHasNearbyHostileAnimal(context),
+                NearbyAnimalCheckMode.CountNearbyAnimals => CheckCountNearbyAnimals(context),
+                _ => false,
+            };
         }
 
         /// <summary>

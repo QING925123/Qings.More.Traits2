@@ -62,23 +62,14 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case MechanitorCheckMode.IsMechanitor:
-                    return CheckIsMechanitor(context);
-
-                case MechanitorCheckMode.IsNotMechanitor:
-                    return CheckIsNotMechanitor(context);
-
-                case MechanitorCheckMode.HasMechs:
-                    return CheckHasMechs(context);
-
-                case MechanitorCheckMode.CanControlMechs:
-                    return CheckCanControlMechs(context);
-
-                default:
-                    return false;
-            }
+                MechanitorCheckMode.IsMechanitor => CheckIsMechanitor(context),
+                MechanitorCheckMode.IsNotMechanitor => CheckIsNotMechanitor(context),
+                MechanitorCheckMode.HasMechs => CheckHasMechs(context),
+                MechanitorCheckMode.CanControlMechs => CheckCanControlMechs(context),
+                _ => false,
+            };
         }
 
         /// <summary>

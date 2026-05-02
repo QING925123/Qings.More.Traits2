@@ -167,4 +167,56 @@
 	<QING.QuestProgress.CurrentProgress>Current progress: {0}/{1}</QING.QuestProgress.CurrentProgress>
 	<QING.QuestProgress.NeededForNextStage>Need {0} more quests for next level</QING.QuestProgress.NeededForNextStage>
 
+	<!-- 护盾Gizmo交互翻译 / Shield Gizmo Interaction (Reference: Polarisbloc ShieldBelt_II) -->
+	<QING_Shield_Toggle>Toggle Shield</QING_Shield_Toggle>
+	<QING_Shield_ToggleDesc>Enable or disable the shield system</QING_Shield_ToggleDesc>
+	<QING_Shield_ForceReset>Force Reset Shield</QING_Shield_ForceReset>
+	<QING_Shield_ForceResetDesc>Cooldown remaining: {0} sec\nPenalty time: {1} sec\n\nClick to immediately end cooldown, but with additional penalty time</QING_Shield_ForceResetDesc>
+	<QING_Shield_EnabledMsg>{0}'s shield system enabled</QING_Shield_EnabledMsg>
+	<QING_Shield_DisabledMsg>{0}'s shield system disabled</QING_Shield_DisabledMsg>
+	<QING_Shield_ResetMsg>{0} force reset the shield (with penalty)</QING_Shield_ResetMsg>
+
+	<!-- 临时消失组件翻译 / Temporary Duration Component (Reference: Polarisbloc Disappears) -->
+	<QING_TempDuration_Title>⏱ Temporary Effect</QING_TempDuration_Title>
+	<QING_TempDuration_Info>Time Remaining: {0}\nProgress: {1}\nMode: {2}\nStatus: {3}</QING_TempDuration_Info>
+	<QING_TempMode_InstantRemove>Instant Remove</QING_TempMode_InstantRemove>
+	<QING_TempMode_DecaySeverity>Gradual Decay</QING_TempMode_DecaySeverity>
+	<QING_TempMode_StagedDecay>Staged Decay</QING_TempMode_StagedDecay>
+	<QING_TempMode_PauseThenRemove>Pause Then Remove</QING_TempMode_PauseThenRemove>
+	<QING_TempStatus_Paused>Paused</QING_TempStatus_Paused>
+	<QING_TempStatus_Active>Active</QING_TempStatus_Active>
+	<QING_TempDuration_EffectsOnExpire>Expire effects count: {0}</QING_TempDuration_EffectsOnExpire>
+
+	<!-- 特性磁盘翻译 / Trait Disk Translations -->
+	<QING_TraitDisk_InspectInfo>Built-in trait: {0}</QING_TraitDisk_InspectInfo>
+	<QING_TraitDisk_RarityLabel>Rarity: </QING_TraitDisk_RarityLabel>
+	<QING_TraitDisk_BuiltInTraitTitle>Built-in Trait Information</QING_TraitDisk_BuiltInTraitTitle>
+	<QING_TraitDisk_SkillGains>Skill Gains</QING_TraitDisk_SkillGains>
+	<QING_TraitDisk_ConflictWarning>⚠ Conflict warning: Conflicts with the following traits - {0}</QING_TraitDisk_ConflictWarning>
+	<QING_TraitDisk_Error_NoTrait>Error: This disk does not contain valid trait data</QING_TraitDisk_Error_NoTrait>
+	<QING_TraitDisk_AlreadyHasError>{0} already has the {1} trait and cannot acquire it again</QING_TraitDisk_AlreadyHasError>
+	<QING_TraitDisk_ConflictError>{0} conflicts with target's existing traits: {1}\nPlease remove conflicting traits before use</QING_TraitDisk_ConflictError>
+	<QING_TraitDisk_SuccessMessage>{0} used a trait disk and gained a new trait: {1}</QING_TraitDisk_SuccessMessage>
+	<QING_TraitDisk_PrepareMessage>Preparing to use trait disk on {0}</QING_TraitDisk_PrepareMessage>
+	<QING_TraitDisk_MarketValueExplanation>Trait Disk Value: {0} silver</QING_TraitDisk_MarketValueExplanation>
+	
+	<!-- 病娇 (BJ) / Yandere -->
+	<!-- Health status label shown on obsession target -->
+	<QING_BJ.ObsessionLabel>Obsessed by {0}</QING_BJ.ObsessionLabel>
+	<!-- Message when ability is locked due to existing obsession -->
+	<QING_BJ.ObsessionAbilityLocked>{0}'s obsession target is still alive. Cannot use this ability again.</QING_BJ.ObsessionAbilityLocked>
+	<!-- Notification when obsession target dies -->
+	<QING_BJ.ObsessionTargetDied>{0}'s obsession target {1} has died.</QING_BJ.ObsessionTargetDied>
+	<!-- Notification when duplicate obsessions are cleaned up -->
+	<QING_BJ.ObsessionDuplicatesRemoved>{0} had multiple obsession targets. Auto-cleaned.</QING_BJ.ObsessionDuplicatesRemoved>
+	<!-- Message when obsession is successfully applied -->
+	<QING_BJ.ObsessionApplied>{0} has marked {1} as their obsession.</QING_BJ.ObsessionApplied>
+	
+	
+	
+	<!-- Yandere breakdown message -->
+	<QING_BJ.YandereBreakdown>{0} has fallen into murderous rage over {1}'s death!</QING_BJ.YandereBreakdown>
+	
+	<!-- Yandere protective rage message -->
+	<QING_BJ.ProtectiveRage>{0} has entered protective rage over {1}'s injury!</QING_BJ.ProtectiveRage>
 </LanguageData>

@@ -225,5 +225,34 @@ namespace QING_Traits
             Scribe_Values.Look<int>(ref this.lastResetDay, "lastResetDay", 0);
             Scribe_Values.Look<int>(ref this.lastRepairProgress, "lastRepairProgress", 0);
         }
+
+        #region 合并支持（参考Polarisbloc Disappears的CompPostMerged）
+
+        /// <summary>
+        /// 同类型Hediff合并时调用
+        /// 
+        /// 设计意图：
+        /// 当同类型的自动修复Hediff被重复添加时，
+        /// 合并今日已修复额度（取较大值），
+        /// 防止通过重复施加来绕过每日修复限制
+        /// 
+        /// 参考实现：
+        /// Polarisbloc.HediffComp_Disappears.CompPostMerged
+        /// </summary>
+        public override void CompPostMerged(Hediff other)
+        {
+            base.CompPostMerged(other);
+
+            if (other == null) return;
+
+            var otherComp = other.TryGetComp<HediffComp_AutoRepair>();
+            if (otherComp != null)
+            {
+                repairedToday = Mathf.Max(repairedToday, otherComp.repairedToday);
+                lastRepairProgress = Mathf.Max(lastRepairProgress, otherComp.lastRepairProgress);
+            }
+        }
+
+        #endregion
     }
 }

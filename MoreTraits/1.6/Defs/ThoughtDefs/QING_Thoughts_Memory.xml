@@ -268,4 +268,38 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+
+	<ThoughtDef>
+		<defName>QING_Thought_RecentlyInjured</defName>
+		<durationDays>0.25</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+		<validWhileDespawned>false</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_WT</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>刚受了伤</label>
+				<description>好痛……伤口还在隐隐作痛。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+		<ThoughtDef>
+		<defName>QING_BJ_Grief</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>把{0}还给我...</label>
+				<description>
+				骗人的...骗人的骗人的骗人的... {0} 怎么可能会死？ {0} 答应过要永远陪在 {1} 身边的...说谎的人要吞一千根针哦？啊...但是 {0} 已经死了呢...那 {1} 也没有存在的意义了吧？不过没关系... {1} 会把 {0} 找回来的...无论用什么方式...把骨头挖出来也好...把灵魂锁在 {1} 身体里也好... {0} 永远是 {1} 的...即使是死亡，也不能把 {0} 从 {1} 身边带走...</description>
+				<baseMoodEffect>-30</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

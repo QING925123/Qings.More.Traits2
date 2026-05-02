@@ -112,19 +112,13 @@ namespace QING_Traits.Patches
 
             factor = ClampFactor(factor);
 
-            Log.Message("[QING] SetFactor | Pawn=" + (pawn.LabelShortCap ?? "null") + 
-                " | 结果=" + factor.ToString("0.###"));
-
             if (Mathf.Approximately(factor, 1f))
             {
-                bool had = cachedFactors.ContainsKey(pawn);
                 cachedFactors.Remove(pawn);
-                if (had) Log.Message("[QING] -> 因factor=1, 已清除缓存");
             }
             else
             {
                 cachedFactors[pawn] = factor;
-                Log.Message("[QING] -> 已写入缓存");
             }
         }
 

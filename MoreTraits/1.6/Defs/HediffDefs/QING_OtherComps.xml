@@ -1,21 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- ============================================= Qing的其他零散组件 ============================================= -->
 <Defs>
-	
-	<HediffDef>
-		<defName>Bloodforge</defName>
-		<label>血淬锻造 - </label>
-		<description>通过击杀敌人淬炼武器。每击杀一定数量的敌人提升武器品质(最高传奇级)（不包含动物）</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<!-- 不能被治疗 -->
-		<ignoreIllegalLabelCharacterConfigError>True</ignoreIllegalLabelCharacterConfigError>
-		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_Bloodforge"/>
-		</comps>
-	</HediffDef>
+
 	<HediffDef>
 		<defName>QING_CrystalShield</defName>
 		<label>晶化护盾</label>

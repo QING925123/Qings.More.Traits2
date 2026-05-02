@@ -1,7 +1,6 @@
 using HarmonyLib;
 using RimWorld;
 using System;
-using System.Linq;
 using Verse;
 
 namespace QING_Traits.PatchSystem.Message;
@@ -11,14 +10,7 @@ namespace QING_Traits.PatchSystem.Message;
 /// </summary>
 public class PatchManager_Message_消息管理 : IPatchModule
 {
-    /// <summary>
-    /// 模块名称
-    /// </summary>
     public string ModuleName => "Message";
-    
-    /// <summary>
-    /// 模块描述
-    /// </summary>
     public string ModuleDescription => "处理与消息系统相关的补丁，包括角色生成时的特性消息和健康状态管理";
 
     /// <summary>
@@ -27,116 +19,30 @@ public class PatchManager_Message_消息管理 : IPatchModule
     /// <param name="harmony">Harmony实例</param>
     public void Patch(Harmony harmony)
     {
-        // 注册消息系统补丁
-        RegisterMessagePatches(harmony);
-    }
-
-    /// <summary>
-    /// 注册消息系统补丁
-    /// </summary>
-    /// <param name="harmony">Harmony实例</param>
-    private void RegisterMessagePatches(Harmony harmony)
-    {
-        // 注册角色生成时检查特性消息的补丁
-        harmony.Patch(
-            AccessTools.Method(typeof(Pawn), nameof(Pawn.SpawnSetup)),
-            postfix: new HarmonyMethod(typeof(Pawn_SpawnSetup_Patch), nameof(Pawn_SpawnSetup_Patch.Postfix))
-        );
-    }
-
-    /// <summary>
-    /// 补丁：角色生成时检查特性消息
-    /// </summary>
-    public static class Pawn_SpawnSetup_Patch
-    {
-        /// <summary>
-        /// 后置补丁：在角色生成时检查特性消息
-        /// </summary>
-        /// <param name="__instance">生成的角色</param>
-        /// <param name="map">生成的地图</param>
-        /// <param name="respawningAfterLoad">是否是重新加载</param>
-        [HarmonyPostfix]
-        public static void Postfix(Pawn __instance, Map map, bool respawningAfterLoad)
-        {
-            _ = map;
-            
-            // 只处理非重生的情况（第一次出现）
-            if (!respawningAfterLoad && __instance.Faction == Faction.OfPlayer)
-            {
-                Qing_MessagePatcher.CheckTraitMessages(__instance);
-            }
-            
-            // 关键修复：只在游戏进入 Playing 状态后才处理健康状态
-            // 避免在地图生成阶段（如派系领袖生成）时出现空引用异常
-            if (__instance == null || __instance.Dead || __instance.Destroyed)
-            {
-                return;
-            }
-            
-            // 只在游戏进入 Playing 状态后处理
-            if (Current.ProgramState != ProgramState.Playing)
-            {
-                return;
-            }
-            
-            // 确保角色有基本的初始化（health、story等）
-            if (__instance.health == null || __instance.story == null)
-            {
-                return;
-            }
-            
-            // 延迟执行健康状态处理，避免在Notify_Spawned()遍历过程中修改集合
-            // 使用LongEventHandler确保在当前帧所有遍历操作完成后再执行
-            LongEventHandler.ExecuteWhenFinished(delegate
-            {
-                try
-                {
-                    // 检查pawn是否仍然有效
-                    if (__instance == null || __instance.Dead || __instance.Destroyed || __instance.Map == null)
-                    {
-                        return;
-                    }
-                    
-                    // 注册Pawn到健康状态管理器
-                    GameComponent_HediffExtension.RegisterPawn(__instance);
-                    
-                    // 触发即时检查，确保健康状态立即应用
-                    var manager = GameComponent_HediffExtension.GetManager();
-                    if (manager != null && manager.RuntimeInstances != null)
-                    {
-                        var instances = manager.RuntimeInstances.Where(ri => ri != null && ri.pawn == __instance).ToList();
-                        foreach (var instance in instances)
-                        {
-                            instance?.Tick(true);
-                        }
-                    }
-                    
-                    // 清理孤儿技能
-                    TraitAbilityUtility.CleanupOrphanedAbilities(__instance);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error($"[QING_Traits] Pawn_SpawnSetup_Patch error: {ex.Message}\n{ex.StackTrace}");
-                }
-            });
-        }
+        // ⚠️ 此模块不再注册任何补丁！
+        // 
+        // 历史变更记录：
+        // 1. 原来在 SpawnSetup 上注册 postfix（消息+健康状态）
+        //    → 与VTE冲突导致 Collection modified 异常 → 已移除
+        // 2. 尝试用 Transpiler 修补 Notify_Spawned 的 IL
+        //    → 无法找到必要的成员信息（RimWorld内部API不匹配）→ 已移除  
+        // 3. 尝试用 Finalizer 吞掉 Notify_Spawned 的异常
+        //    → IL代码生成失败（方法内部结构特殊）→ 已移除
+        //
+        // 当前方案：
+        // - 所有功能（消息检查 + 健康状态注册 + 技能管理）
+        //   已完全移至 GameComponent_HediffExtension.GameComponentTick()
+        //   通过 DetectAndRegisterNewPawns() 每60tick检测一次新Pawn
+        //
+        // 关于 VTE 的 Collection modified 异常：
+        // 这是 VTE 自身的 bug（SpawnSetup_Patch.Postfix 在 Notify_Spawned 遍历时调用 AddHediff）
+        // 我们已从 SpawnSetup 调用链中完全退出，不再贡献此问题
+        // 由于 Notify_Spawned 方法的特殊性，无法通过 Harmony 安全地修补它
+        // 此异常的后果仅限于"部分Hediff的Spawned回调未被调用"，不影响核心游戏功能
     }
 
     public void Unpatch(Harmony harmony)
     {
-        // 移除消息系统补丁
-        harmony.Unpatch(
-            AccessTools.Method(typeof(Pawn), nameof(Pawn.SpawnSetup)),
-            HarmonyPatchType.Postfix,
-            harmony.Id
-        );
-
-        // 移除健康状态管理补丁
-        harmony.Unpatch(
-            AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
-                [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
-            HarmonyPatchType.Postfix,
-            harmony.Id
-        );
+        // 无需移除任何补丁（当前不注册任何补丁）
     }
 }

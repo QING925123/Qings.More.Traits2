@@ -59,7 +59,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 目标特性列表
         /// </summary>
-        public List<TraitDef> TargetTraits { get; set; } = new List<TraitDef>();
+        public List<TraitDef> TargetTraits { get; set; } = [];
 
         /// <summary>
         /// 特性类型标识符
@@ -74,7 +74,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 特性定义名称包含字符串
         /// </summary>
-        public List<string> TraitDefContains { get; set; } = new List<string>();
+        public List<string> TraitDefContains { get; set; } = [];
 
         /// <summary>
         /// 是否需要同一派系
@@ -146,47 +146,39 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             // 根据检测模式检查特性
-            switch (Mode)
+            return Mode switch
             {
-                case SocialTraitCheckMode.HasSpecificTrait:
-                    return TargetTraits != null && TargetTraits.Any(trait => target.story.traits.HasTrait(trait));
+                SocialTraitCheckMode.HasSpecificTrait => TargetTraits != null && TargetTraits.Any(trait => target.story.traits.HasTrait(trait)),
+                SocialTraitCheckMode.HasAnySocialTrait => target.story.traits.allTraits.Any(),// 检查目标是否拥有任何特性（可以根据需要扩展此逻辑）
+                SocialTraitCheckMode.HasSocialTraitOfType => target.story.traits.allTraits.Any(trait =>
+                {
+                    bool match = false;
 
-                case SocialTraitCheckMode.HasAnySocialTrait:
-                    // 检查目标是否拥有任何特性（可以根据需要扩展此逻辑）
-                    return target.story.traits.allTraits.Any();
+                    // 检查特性类型标识符
+                    if (!string.IsNullOrEmpty(TraitTypeIdentifier) &&
+                        trait.def.defName.Contains(TraitTypeIdentifier))
+                    {
+                        match = true;
+                    }
 
-                case SocialTraitCheckMode.HasSocialTraitOfType:
-                    // 根据配置的特性类型标识符、前缀或包含字符串进行检查
-                    return target.story.traits.allTraits.Any(trait => {
-                        bool match = false;
-                        
-                        // 检查特性类型标识符
-                        if (!string.IsNullOrEmpty(TraitTypeIdentifier) && 
-                            trait.def.defName.Contains(TraitTypeIdentifier))
-                        {
-                            match = true;
-                        }
-                        
-                        // 检查特性定义前缀
-                        if (!match && !string.IsNullOrEmpty(TraitDefPrefix) && 
-                            trait.def.defName.StartsWith(TraitDefPrefix))
-                        {
-                            match = true;
-                        }
-                        
-                        // 检查特性定义包含字符串
-                        if (!match && TraitDefContains != null && TraitDefContains.Any() && 
-                            TraitDefContains.Any(containsStr => trait.def.defName.Contains(containsStr)))
-                        {
-                            match = true;
-                        }
-                        
-                        return match;
-                    });
+                    // 检查特性定义前缀
+                    if (!match && !string.IsNullOrEmpty(TraitDefPrefix) &&
+                        trait.def.defName.StartsWith(TraitDefPrefix))
+                    {
+                        match = true;
+                    }
 
-                default:
-                    return false;
-            }
+                    // 检查特性定义包含字符串
+                    if (!match && TraitDefContains != null && TraitDefContains.Any() &&
+                        TraitDefContains.Any(containsStr => trait.def.defName.Contains(containsStr)))
+                    {
+                        match = true;
+                    }
+
+                    return match;
+                }),// 根据配置的特性类型标识符、前缀或包含字符串进行检查
+                _ => false,
+            };
         }
 
         /// <summary>

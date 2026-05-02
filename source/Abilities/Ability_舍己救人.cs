@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -276,7 +276,7 @@ namespace QING_Traits
 
             foreach (Pawn targetPawn in pawnsInRadius)
             {
-                int woundsTended = TendPawnWounds(targetPawn, caster);
+                int woundsTended = TendPawnWounds(targetPawn);
                 if (woundsTended > 0)
                 {
                     tendedCount++;
@@ -307,11 +307,6 @@ namespace QING_Traits
                     MessageTypeDefOf.PositiveEvent
                 );
             }
-        }
-
-        private int TendPawnWounds(Pawn targetPawn, Pawn caster)
-        {
-            throw new NotImplementedException();
         }
 
         /// <summary>

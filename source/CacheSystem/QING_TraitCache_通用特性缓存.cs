@@ -102,6 +102,12 @@ namespace QING_Traits
         /// </summary>
         private static readonly Dictionary<string, Dictionary<Pawn, int>> eventTriggerRecords = [];
 
+        /// <summary>
+        /// 全局事件节流记录：事件类型 -> 最后触发时间
+        /// 用于 pawn 为 null 的全局事件节流
+        /// </summary>
+        private static readonly Dictionary<string, int> globalEventThrottle = [];
+
         #endregion
 
         // ================================================================
@@ -340,30 +346,32 @@ namespace QING_Traits
 
             int currentTick = GenTicks.TicksGame;
 
-            // 确保事件类型字典存在
+            // 全局事件节流（pawn 为 null）
+            if (pawn == null)
+            {
+                if (globalEventThrottle.TryGetValue(eventKey, out int lastGlobalTick) &&
+                    currentTick - lastGlobalTick < intervalTicks)
+                {
+                    return false;
+                }
+                globalEventThrottle[eventKey] = currentTick;
+                return true;
+            }
+
+            // Pawn 级事件节流
             if (!eventTriggerRecords.TryGetValue(eventKey, out var pawnRecords))
             {
                 pawnRecords = [];
                 eventTriggerRecords[eventKey] = pawnRecords;
             }
 
-            // 对于非Pawn关联的事件，使用固定key
-            _ = pawn ?? (object)"__GLOBAL__";
-
-            // Pawn级事件使用Pawn作为key
-            if (pawn != null && pawnRecords is Dictionary<Pawn, int> typedDict)
+            if (pawnRecords.TryGetValue(pawn, out int lastTick) &&
+                currentTick - lastTick < intervalTicks)
             {
-                if (typedDict.TryGetValue(pawn, out int lastTick) &&
-                    currentTick - lastTick < intervalTicks)
-                {
-                    return false;
-                }
-
-                typedDict[pawn] = currentTick;
-                return true;
+                return false;
             }
 
-            // 全局事件（pawn为null时不应走到这里，但做防御性处理）
+            pawnRecords[pawn] = currentTick;
             return true;
         }
 
@@ -433,6 +441,7 @@ namespace QING_Traits
 
             // 清空事件记录
             eventTriggerRecords.Clear();
+            globalEventThrottle.Clear();
         }
 
         /// <summary>

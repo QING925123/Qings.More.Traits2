@@ -80,23 +80,14 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case NearbyMechanoidCheckMode.HasNearbyMechanoid:
-                    return CheckHasNearbyMechanoid(context);
-
-                case NearbyMechanoidCheckMode.HasNearbyHostileMechanoid:
-                    return CheckHasNearbyHostileMechanoid(context);
-
-                case NearbyMechanoidCheckMode.HasNearbyFriendlyMechanoid:
-                    return CheckHasNearbyFriendlyMechanoid(context);
-
-                case NearbyMechanoidCheckMode.CountNearbyMechanoids:
-                    return CheckCountNearbyMechanoids(context);
-
-                default:
-                    return false;
-            }
+                NearbyMechanoidCheckMode.HasNearbyMechanoid => CheckHasNearbyMechanoid(context),
+                NearbyMechanoidCheckMode.HasNearbyHostileMechanoid => CheckHasNearbyHostileMechanoid(context),
+                NearbyMechanoidCheckMode.HasNearbyFriendlyMechanoid => CheckHasNearbyFriendlyMechanoid(context),
+                NearbyMechanoidCheckMode.CountNearbyMechanoids => CheckCountNearbyMechanoids(context),
+                _ => false,
+            };
         }
 
         /// <summary>

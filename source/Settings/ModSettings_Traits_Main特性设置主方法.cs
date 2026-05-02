@@ -19,7 +19,7 @@ namespace QING_Traits
         /// </summary>
         private void ShowRarityStatistics()
         {
-            Dictionary<TraitRaritySystem.RarityType, int> rarityCounts = new();
+            Dictionary<TraitRaritySystem.RarityType, int> rarityCounts = [];
             int totalTraits = 0;
             int unsetTraits = 0;
             
@@ -156,8 +156,8 @@ namespace QING_Traits
                 catch (System.Exception ex)
                 {
                     Log.Error($"[QING_Traits] 特性设置页面初始化完全失败！错误: {ex.Message}\n堆栈: {ex.StackTrace}");
-                    if (allRows == null) allRows = [];
-                    if (modSources == null) modSources = ["All"];
+                    allRows ??= [];
+                    modSources ??= ["All"];
                 }
             }
 

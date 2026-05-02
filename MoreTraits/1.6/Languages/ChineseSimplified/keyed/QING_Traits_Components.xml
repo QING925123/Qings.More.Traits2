@@ -166,4 +166,57 @@
 	<!-- 任务进度组件翻译 -->
 	<QING.QuestProgress.CurrentProgress>当前进度: {0}/{1}</QING.QuestProgress.CurrentProgress>
 	<QING.QuestProgress.NeededForNextStage>距离下一等级还需要 {0} 个任务</QING.QuestProgress.NeededForNextStage>
+
+	<!-- 护盾Gizmo交互翻译（参考Polarisbloc ShieldBelt_II） -->
+	<QING_Shield_Toggle>切换护盾</QING_Shield_Toggle>
+	<QING_Shield_ToggleDesc>开启或关闭护盾系统</QING_Shield_ToggleDesc>
+	<QING_Shield_ForceReset>强制重置护盾</QING_Shield_ForceReset>
+	<QING_Shield_ForceResetDesc>剩余冷却时间: {0} 秒\n惩罚时间: {1} 秒\n\n点击可立即结束冷却期，但会有额外惩罚时间</QING_Shield_ForceResetDesc>
+	<QING_Shield_EnabledMsg>{0} 的护盾系统已启用</QING_Shield_EnabledMsg>
+	<QING_Shield_DisabledMsg>{0} 的护盾系统已禁用</QING_Shield_DisabledMsg>
+	<QING_Shield_ResetMsg>{0} 强制重置了护盾（带惩罚）</QING_Shield_ResetMsg>
+
+	<!-- 临时消失组件翻译（参考Polarisbloc Disappears） -->
+	<QING_TempDuration_Title>⏱ 临时效果</QING_TempDuration_Title>
+	<QING_TempDuration_Info>剩余时间: {0}\n进度: {1}\n模式: {2}\n状态: {3}</QING_TempDuration_Info>
+	<QING_TempMode_InstantRemove>立即消失</QING_TempMode_InstantRemove>
+	<QING_TempMode_DecaySeverity>逐渐衰减</QING_TempMode_DecaySeverity>
+	<QING_TempMode_StagedDecay>阶梯衰减</QING_TempMode_StagedDecay>
+	<QING_TempMode_PauseThenRemove>暂停后移除</QING_TempMode_PauseThenRemove>
+	<QING_TempStatus_Paused>已暂停</QING_TempStatus_Paused>
+	<QING_TempStatus_Active>运行中</QING_TempStatus_Active>
+	<QING_TempDuration_EffectsOnExpire>到期效果数量: {0}</QING_TempDuration_EffectsOnExpire>
+
+	<!-- 特性磁盘翻译 / Trait Disk Translations -->
+	<QING_TraitDisk_InspectInfo>内置特性：{0}</QING_TraitDisk_InspectInfo>
+	<QING_TraitDisk_RarityLabel>稀有度：</QING_TraitDisk_RarityLabel>
+	<QING_TraitDisk_BuiltInTraitTitle>内置特性信息</QING_TraitDisk_BuiltInTraitTitle>
+	<QING_TraitDisk_SkillGains>技能加成</QING_TraitDisk_SkillGains>
+	<QING_TraitDisk_ConflictWarning>⚠ 冲突警告：与以下特性冲突 - {0}</QING_TraitDisk_ConflictWarning>
+	<QING_TraitDisk_Error_NoTrait>错误：该磁盘未包含有效特性数据</QING_TraitDisk_Error_NoTrait>
+	<QING_TraitDisk_AlreadyHasError>{0}已经拥有 {1} 特性，无法重复获取</QING_TraitDisk_AlreadyHasError>
+	<QING_TraitDisk_ConflictError>{0} 与目标现有的特性冲突：{1}\n请先移除冲突特性后再使用</QING_TraitDisk_ConflictError>
+	<QING_TraitDisk_SuccessMessage>{0} 使用了特性磁盘，获得了新特性：{1}</QING_TraitDisk_SuccessMessage>
+	<QING_TraitDisk_PrepareMessage>准备对 {0} 使用特性磁盘</QING_TraitDisk_PrepareMessage>
+	<QING_TraitDisk_MarketValueExplanation>特性磁盘价值: {0} 银</QING_TraitDisk_MarketValueExplanation>
+	
+	<!-- 病娇 (BJ) / Yandere -->
+	<!-- 被执念者健康状态显示标签 -->
+	<QING_BJ.ObsessionLabel>被{0}执念</QING_BJ.ObsessionLabel>
+	<!-- 技能被禁用时的提示消息 -->
+	<QING_BJ.ObsessionAbilityLocked>{0}的执念目标{0}仍存活，无法再次使用此技能</QING_BJ.ObsessionAbilityLocked>
+	<!-- 执念目标死亡通知消息 -->
+	<QING_BJ.ObsessionTargetDied>{0}的执念目标{1}已死亡</QING_BJ.ObsessionTargetDied>
+	<!-- 去重清理通知消息 -->
+	<QING_BJ.ObsessionDuplicatesRemoved>{0}存在多个执念目标，已自动清理</QING_BJ.ObsessionDuplicatesRemoved>
+	<!-- 执念施加成功消息 -->
+	<QING_BJ.ObsessionApplied>{0}对{1}施加了执念</QING_BJ.ObsessionApplied>
+	
+	
+	
+	<!-- 病娇崩溃消息 -->
+	<QING_BJ.YandereBreakdown>{0}因{1}的死亡而陷入崩溃！</QING_BJ.YandereBreakdown>
+	
+	<!-- 病娇护主狂怒消息 -->
+	<QING_BJ.ProtectiveRage>{0}因{1}受伤而进入狂怒状态！</QING_BJ.ProtectiveRage>
 </LanguageData>

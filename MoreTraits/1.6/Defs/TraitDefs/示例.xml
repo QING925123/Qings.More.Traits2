@@ -50,6 +50,68 @@
 		minColonyWealth        - int         - 默认-1，殖民地最小财富值
 		
 		================================================================================
+		【高级条件检测】
+		================================================================================
+		通过 conditionCheckers 配置高级条件检测，支持海洋、山脉、季节、需求值等复杂条件。
+		
+		conditionCheckers      - List<string>- 条件检测器ID列表，通过ConditionCheckerRegistry管理
+		
+		【海洋检测】
+		- PawnSea_MapHasSea    - 检测地图是否有足够海洋
+		- PawnSea_NearbySea    - 检测角色附近是否有海洋
+		
+		【山脉检测】
+		- PawnMountain_MapHasMountain - 检测地图是否有足够山脉
+		- PawnMountain_NearbyMountain - 检测角色附近是否有山脉
+		
+		【季节检测】
+		- PawnSeason_Spring    - 检测是否为春天
+		- PawnSeason_Summer    - 检测是否为夏天
+		- PawnSeason_Fall      - 检测是否为秋天
+		- PawnSeason_Winter    - 检测是否为冬天
+		- PawnSeason_Warm      - 检测是否为温暖季节（春/夏）
+		- PawnSeason_Cold      - 检测是否为寒冷季节（秋/冬）
+		
+		【需求值检测】
+		- PawnNeed_Hunger      - 检测饥饿需求
+		- PawnNeed_Rest        - 检测休息需求
+		- PawnNeed_Joy         - 检测娱乐需求
+		- PawnNeed_Social      - 检测社交需求
+		- PawnNeed_Beauty      - 检测环境美观需求
+		- PawnNeed_Comfort     - 检测舒适度需求
+		- PawnNeed_Outdoor     - 检测户外活动需求
+		- PawnNeed_Indoor      - 检测室内活动需求
+		
+		【直接XML配置需求值条件】
+		targetNeedDef          - string      - 目标需求定义（NeedDef的defName）
+		minNeedLevel           - float       - 需求值最小值（0-1之间）
+		maxNeedLevel           - float       - 需求值最大值（0-1之间）
+		checkBelowMin          - bool        - 是否检测低于最小值
+		
+		【需求值条件使用示例】
+		 饥饿小于20%时触发 
+		<targetNeedDef>Hunger</targetNeedDef>
+		<minNeedLevel>0.2</minNeedLevel>
+		<checkBelowMin>true</checkBelowMin>
+		
+		休息需求在20%-80%之间时触发 
+		<targetNeedDef>Rest</targetNeedDef>
+		<minNeedLevel>0.2</minNeedLevel>
+		<maxNeedLevel>0.8</maxNeedLevel>
+		
+		娱乐需求高于80%时触发 
+		<targetNeedDef>Joy</targetNeedDef>
+		<minNeedLevel>0.8</minNeedLevel>
+		<maxNeedLevel>1.0</maxNeedLevel>
+		
+		【conditionCheckers使用示例】
+		<conditionCheckers>
+			<li>PawnSea_NearbySea</li>          附近有海洋时生效 
+			<li>PawnSeason_Summer</li>         夏天时生效
+			<li>PawnNeed_Hunger</li>            饥饿时生效 
+		</conditionCheckers>
+		
+		================================================================================
 		【触发模式】
 		================================================================================
 		activateOnKill         - bool        - 默认false，击杀时触发
@@ -111,27 +173,7 @@
 			</li>
 		</modExtensions>
 
-		配置参数说明：
 		
-		1. immuneHediffs (可选) - 免疫的状态定义列表
-		   示例：
-		   <immuneHediffs>
-			   <li>Malaria</li>
-			   <li>Plague</li>
-		   </immuneHediffs>
-
-		2. showImmunityNotification (可选) - 是否显示免疫通知，默认true
-		   示例：<showImmunityNotification>true</showImmunityNotification>
-
-		3. customImmunityMessageText (可选) - 自定义免疫通知消息（直接文本）
-		   优先级最高，支持占位符：{PAWN} - 角色名称
-		   示例：<customImmunityMessageText>{PAWN} 根本不惧怕疾病</customImmunityMessageText>
-
-		4. customImmunityMessage (可选) - 自定义免疫通知消息（翻译key）
-		   优先级低于 customImmunityMessageText，支持占位符：{PAWN} - 角色名称
-		   示例：<customImmunityMessage>QING_CustomImmunityMessage</customImmunityMessage>
-
-		   如果未配置任何自定义消息，则使用默认消息格式：{0}免疫了{1}
 
 		使用示例：
 		
@@ -256,5 +298,5 @@
 			<enemiesOnly>false</enemiesOnly>
 		</li>
 	-->
-	<!-- 攻击时有20%概率施加酸蚀，15%概率施加烧伤 -->
+
 </Defs>

@@ -148,7 +148,7 @@ namespace QING_Traits
                 if (config.useRandomSelection)
                     continue;
 
-                if (config.hediffDef == null)
+                if (config.hediffDef == null && config.inspirationDef == null)
                     continue;
 
                 if (!remainingTicksDict.ContainsKey(i))
@@ -195,27 +195,36 @@ namespace QING_Traits
             if (configIndices == null || configIndices.Count == 0)
                 return -1;
 
+            // 过滤出有效的配置（有 hediffDef 或 inspirationDef）
+            var validConfigIndices = configIndices.Where(index => 
+                Props.hediffGiveConfigs[index].hediffDef != null || 
+                Props.hediffGiveConfigs[index].inspirationDef != null
+            ).ToList();
+
+            if (validConfigIndices.Count == 0)
+                return -1;
+
             float totalWeight = 0f;
-            foreach (int index in configIndices)
+            foreach (int index in validConfigIndices)
             {
                 totalWeight += Props.hediffGiveConfigs[index].weight;
             }
 
             if (totalWeight <= 0)
-                return configIndices[0];
+                return validConfigIndices[0];
 
             // 使用联机兼容的确定性随机数，确保联机同步
             float randomValue = MPSafeRandom.Value(Pawn, "SelectConfigByWeight") * totalWeight;
             float currentWeight = 0f;
 
-            foreach (int index in configIndices)
+            foreach (int index in validConfigIndices)
             {
                 currentWeight += Props.hediffGiveConfigs[index].weight;
                 if (randomValue <= currentWeight)
                     return index;
             }
 
-            return configIndices[configIndices.Count - 1];
+            return validConfigIndices[validConfigIndices.Count - 1];
         }
 
         /// <summary>
@@ -317,7 +326,7 @@ namespace QING_Traits
                 return;
 
             // 使用联机兼容的确定性概率判断，确保联机同步
-            if (MPSafeRandom.Chance(config.inspirationChance, Pawn, "TriggerInspiration"))
+            if (!MPSafeRandom.Chance(config.inspirationChance, Pawn, "TriggerInspiration"))
                 return;
 
             // 尝试触发灵感

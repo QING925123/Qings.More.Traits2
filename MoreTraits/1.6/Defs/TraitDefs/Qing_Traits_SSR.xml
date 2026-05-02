@@ -49,7 +49,7 @@
 					<!--移动速度(格/秒-->
 					<CrawlSpeed>2</CrawlSpeed>
 					<!--爬行速度(格/秒)-->
-					<MeleeDodgeChance>25</MeleeDodgeChance>
+					<MeleeDodgeChance>15</MeleeDodgeChance>
 					<!--近战闪避，最大值50-->
 					<CarryingCapacity>-15</CarryingCapacity>
 					<!--携带能力-->
@@ -173,7 +173,7 @@
 		<degreeDatas>
 			<li>
 				<label>铸山煮海</label>
-				<description>{PAWN_nameDef}掌握着远古采矿技术的秘密，{PAWN_possessive}的等离子钻头能在普通矿工喝杯咖啡的时间里挖穿一整座山脊。殖民地账本上{PAWN_possessive}的采矿记录总是让其他工人既眼红又怀疑——这效率简直像在用机械族的分子瓦解器。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“采矿命令”技能&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}掌握着远古采矿技术的秘密，{PAWN_possessive}的钻头能在普通矿工喝杯咖啡的时间里挖穿一整座山脊。殖民地账本上{PAWN_possessive}的采矿记录总是让其他工人既眼红又怀疑——这效率简直像在用机械族的分子瓦解器。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“采矿命令”技能（文化DLC）&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -191,7 +191,7 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
+		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>MiningCommand</li>
@@ -524,7 +524,7 @@
 		<degreeDatas>
 			<li>
 				<label>生命之籽</label>
-				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“农业命令”技能&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“农业命令”技能（文化DLC）&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -552,7 +552,7 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
+		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>FarmingCommand</li>
@@ -574,7 +574,7 @@
 		<degreeDatas>
 			<li>
 				<label>笼禽牧兽</label>
-				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“动物安抚”技能&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“动物安抚”技能（文化DLC）&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -608,7 +608,7 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
+		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<!-- 技能父类 -->
 				<abilities>
@@ -715,16 +715,14 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_DHLC</defName>
 		<degreeDatas>
 			<li>
 				<label>电荷立场</label>
 				<description>[PAWN_nameDef]使用电荷技术改造了边缘世界的护盾系统。这种无法量产的特殊护盾拥有极快的回复速度且无冷却，且能以较低效率缓慢恢复精神力。但这种护盾一旦被击穿，电荷系统需要长时间重置，期间护盾完全失效。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」离子电荷护盾&lt;/color&gt;</description>
-
 				<statFactors>
-		            <StaggerDurationFactor>1.3</StaggerDurationFactor>
+					<StaggerDurationFactor>1.3</StaggerDurationFactor>
 					<!--抑止时间系数-->
 				</statFactors>
 				<skillGains>
@@ -743,11 +741,55 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
-
 		<conflictingTraits>
 			<li>QING_DGZY</li>
 			<li>QING_XDZ</li>
-
 		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_BJ</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<commonalityFemale>1</commonalityFemale>
+		<degreeDatas>
+			<li>
+				<label>病娇</label>
+				<description>[PAWN_nameDef]的美貌下藏着令人窒息的执念。一旦[PAWN_pronoun]选定了一个目标，整个世界都会为[PAWN_possessive]的爱让路。\n\n&lt;color=#00FF00&gt;【技能】病娇执念\n - 选定一个目标施加病态的执念直至其死亡。\n - ◈ 执念目标越近心情越高，越远越低\n - ◈ 执念目标受伤时获得战斗加成\n - ◈ 执念目标死亡时崩溃（发狂行凶）&lt;/color&gt;
+                </description>
+				<statOffsets>
+					<PawnBeauty>1</PawnBeauty>
+					<!--魅力-->
+					<PainShockThreshold>-0.2</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+					<PsychicSensitivity>1.2</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+					<MentalBreakThreshold>0.06</MentalBreakThreshold>
+					<!-- 崩溃阈值微增 -->
+					<MoveSpeed>0.1</MoveSpeed>
+					<!-- 移动速度 -->
+				</statOffsets>
+				<statFactors>
+					<MeleeDodgeChance>1.20</MeleeDodgeChance>
+					<!-- 近战闪避 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_WT</li>
+			<li>QING_BTQL</li>
+			<li>QING_YQ</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_Obsession</li>
+					<!-- 病娇执念技能 -->
+				</abilities>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

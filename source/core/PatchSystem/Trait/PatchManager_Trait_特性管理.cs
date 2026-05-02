@@ -182,9 +182,14 @@ namespace QING_Traits.PatchSystem.Trait
         {
             public static void Postfix(Pawn pawn, PawnGenerationRequest request)
             {
+                try
+                {
                 // ========== 关键安全检查区域 ==========
-                // 1. 基础空检查
-                if (pawn?.story?.traits == null) return;
+                // 1. 增强的空检查：确保所有必要组件都已初始化
+                if (pawn == null || pawn.story == null || pawn.story.traits == null) return;
+                
+                // 检查ageTracker是否存在（某些特殊Pawn可能没有）
+                if (pawn.ageTracker == null) return;
                 
                 // 2. 状态检查：只在游戏运行状态或允许成人发育阶段处理
                 if (Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult())
@@ -192,7 +197,7 @@ namespace QING_Traits.PatchSystem.Trait
                     return;
                 }
                 
-                // 3. 关键修复：跳过任何有强制特性的Pawn（黑龙公主、Alien Races等特殊角色）
+                // 3. 关键修复：跳过任何有强制特性的Pawn（黑龙公主、Alien Races、VTE等特殊角色）
                 if (HasForcedTraits(pawn))
                 {
                     return;
@@ -290,9 +295,12 @@ namespace QING_Traits.PatchSystem.Trait
                 }
 
                 // 移除所有普通特性，稍后重新生成
+                // 关键修复：使用 RemoveTrait 而非直接 allTraits.Remove
+                // 直接 Remove 不会回退 forcedPassions（热情）和 skillGains（技能等级）
+                // 导致旧特性的技能加成残留，新特性叠加后出现"热情和技能等级不生效"的bug
                 foreach (global::RimWorld.Trait trait in regularTraits)
                 {
-                    pawn.story.traits.allTraits.Remove(trait);
+                    pawn.story.traits.RemoveTrait(trait);
                 }
 
                 // 计算目标特性数量
@@ -309,7 +317,9 @@ namespace QING_Traits.PatchSystem.Trait
                         global::RimWorld.Trait trait = specialTraits[i];
                         if (trait.sourceGene == null)
                         {
-                            pawn.story.traits.allTraits.Remove(trait);
+                            // 关键修复：使用 RemoveTrait 而非直接 allTraits.Remove
+                            // 确保 forcedPassions 和 skillGains 正确回退
+                            pawn.story.traits.RemoveTrait(trait);
                             specialTraits.RemoveAt(i);
                             toRemove--;
                         }
@@ -357,6 +367,13 @@ namespace QING_Traits.PatchSystem.Trait
                         }
                         attempts++;
                     }
+                }
+                }
+                catch (Exception ex)
+                {
+                    // 关键修复：捕获所有异常，防止 TraitSlotFixer 导致 pawn 生成失败
+                    // 异常不能传播出去，否则会导致派系领袖无法生成、快速开始失败等问题
+                    Log.Error($"[QING_Traits] TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex.Message}\n{ex.StackTrace}");
                 }
             }
 

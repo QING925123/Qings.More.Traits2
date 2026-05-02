@@ -21,19 +21,14 @@ namespace QING_Traits
 
         public override void Notify_PawnPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
         {
-            base.Notify_PawnPostApplyDamage(dinfo, dinfo.Amount);
+            base.Notify_PawnPostApplyDamage(dinfo, totalDamageDealt);
 
             if (!ShouldTrigger(dinfo, totalDamageDealt))
             {
                 return;
             }
 
-            ApplyEffects(dinfo, totalDamageDealt);
-        }
-
-        private void ApplyEffects(DamageInfo dinfo, float totalDamageDealt)
-        {
-            throw new NotImplementedException();
+            ApplyEffects(totalDamageDealt);
         }
 
         private bool ShouldTrigger(DamageInfo dinfo, float damageDealt)
@@ -245,7 +240,10 @@ namespace QING_Traits
                 StringBuilder sb = new();
                 
                 sb.AppendLine("QING_DamageTrigger_Title".Translate());
-                sb.AppendLine("QING_DamageTrigger_Threshold".Translate(Props.minDamageThreshold, Props.maxDamageThreshold > 0 ? Props.maxDamageThreshold.ToString() : "+"));
+                sb.AppendLine("QING_DamageTrigger_Threshold".Translate(
+                    Props.minDamageThreshold,
+                    Props.maxDamageThreshold > 0 ? $" - {Props.maxDamageThreshold}" : "+"
+                ));
                 
                 // 冷却时间信息
                 if (Props.cooldownTicks > 0)
@@ -317,7 +315,14 @@ namespace QING_Traits
                 }
             }
             
-            sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold}{(Props.maxDamageThreshold > 0 ? $" - {Props.maxDamageThreshold}" : "+")}");
+            if (Props.maxDamageThreshold > 0)
+            {
+                sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold} - {Props.maxDamageThreshold}");
+            }
+            else
+            {
+                sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold}+");
+            }
             
             if (Props.allowedDamageTypes != null && Props.allowedDamageTypes.Count > 0)
             {

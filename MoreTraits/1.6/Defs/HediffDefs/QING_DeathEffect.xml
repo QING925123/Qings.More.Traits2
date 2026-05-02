@@ -55,89 +55,6 @@
    常用Filth定义：Filth_Slime（黏液）、Filth_Ash（灰烬）、Filth_Dirt（泥土）
    常用Effecter定义：ToxGasReleasing（毒气）、Smoke（烟雾）、Explosion（爆炸）
 
-示例1：死亡爆炸
-   <li Class="QING_Traits.DeathEffect_Explosion">
-       <radius>4.5</radius>
-       <damage>50</damage>
-       <fireChance>0.5</fireChance>
-       <explosionSound>Explosion_Bomb</explosionSound>
-   </li>
-
-示例2：爆炸和火焰
-   <li Class="QING_Traits.DeathEffect_Explosion">
-       <radius>3</radius>
-       <damage>30</damage>
-       <fireChance>0.8</fireChance>
-       <explosionSound>Explosion_Flame</explosionSound>
-   </li>
-
-示例3：死亡给予友方状态
-   <li Class="QING_Traits.DeathEffect_Status">
-       <hediffDef>Regeneration</hediffDef>
-       <radius>8</radius>
-       <severity>0.3</severity>
-       <affectAlliesOnly>true</affectAlliesOnly>
-   </li>
-
-示例4：死亡给予敌方状态
-   <li Class="QING_Traits.DeathEffect_Status">
-       <hediffDef>ToxicBuildup</hediffDef>
-       <radius>6</radius>
-       <severity>0.6</severity>
-       <affectEnemiesOnly>true</affectEnemiesOnly>
-   </li>
-
-示例5：死亡给予友方心情（天兵下凡）
-   <li Class="QING_Traits.DeathEffect_Mood">
-       <thoughtDef>QING_Thought_DivineIntervention</thoughtDef>
-       <moodOffset>15</moodOffset>
-       <radius>12</radius>
-       <affectFriendlyOnly>true</affectFriendlyOnly>
-       <durationDays>2</durationDays>
-   </li>
-
-示例6：死亡释放毒气效果（Effecter动态效果）
-   <li Class="QING_Traits.DeathEffect_Visual">
-       <effectType>Gas</effectType>
-       <radius>4</radius>
-       <duration>8</duration>
-       <intensity>1.5</intensity>
-       <enabled>true</enabled>
-      可选：使用Filth替代Effecter 
-      <useFilth>true</useFilth>
-        <filthDef>Filth_Slime</filthDef>
-   </li>
-
-示例7：死亡释放泡沫效果（Filth地面污渍）
-   <li Class="QING_Traits.DeathEffect_Visual">
-       <effectType>Foam</effectType>
-       <radius>3</radius>
-       <intensity>1</intensity>
-       <enabled>true</enabled>
-      泡沫默认使用Filth，可自定义filth类型 
-       <filthDef>Filth_Slime</filthDef>
-   </li>
-
-示例8：自定义视觉效果
-   <li Class="QING_Traits.DeathEffect_Visual">
-       <effectType>Custom</effectType>
-       <radius>5</radius>
-       <duration>10</duration>
-       <intensity>2</intensity>
-       <enabled>true</enabled>
-     使用自定义Effecter
-       <effecterDef>Smoke</effecterDef>
-   </li>
-   
-   或使用自定义Filth：
-   <li Class="QING_Traits.DeathEffect_Visual">
-       <effectType>Custom</effectType>
-       <radius>3</radius>
-       <intensity>1</intensity>
-       <enabled>true</enabled>
-       <useFilth>true</useFilth>
-       <filthDef>Filth_Ash</filthDef>
-   </li>
 -->
 <Defs>
 	<HediffDef>
@@ -163,7 +80,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_Martyrdom_HighExplosion</defName>
 		<label>殉爆：高爆</label>
@@ -187,7 +103,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_Martyrdom_PoisonExplosion</defName>
 		<label>殉爆：毒爆</label>
@@ -202,7 +117,7 @@
 					<!-- 爆炸效果 -->
 					<li Class="QING_Traits.DeathEffect_Explosion">
 						<radius>5</radius>
-						<damage>15</damage>
+						<damage>5</damage>
 						<fireChance>0.5</fireChance>
 						<explosionSound>Explosion_Bomb</explosionSound>
 						<damageType>Bomb</damageType>
@@ -214,7 +129,6 @@
 						<duration>20</duration>
 						<intensity>1.5</intensity>
 						<enabled>true</enabled>
-
 					</li>
 					<!-- 状态效果 -->
 					<li Class="QING_Traits.DeathEffect_Status">
@@ -227,7 +141,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Hediff_DeathWish</defName>
 		<label>死亡之愿</label>
@@ -247,17 +160,15 @@
 						<affectFriendlyOnly>true</affectFriendlyOnly>
 						<durationDays>10</durationDays>
 					</li>
-					
 				</deathEffects>
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<!-- 示例4：状态传播效果 -->
 	<HediffDef>
-		<defName>QING_DeathEffect_Plague</defName>
-		<label>瘟疫传播</label>
-		<description>死亡时传播瘟疫给周围敌人。</description>
+		<defName>QING_Hediff_ParasiteOutbreak</defName>
+		<label>寄生虫爆发</label>
+		<description>宿主体内的寄生虫在宿主死亡后疯狂繁殖，从尸体中喷涌而出，形成一片致命的孢子云。死亡时，向半径为3.5的范围内角色传播肌肉寄生虫。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -266,10 +177,17 @@
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
 				<deathEffects>
 					<li Class="QING_Traits.DeathEffect_Status">
-						<hediffDef>Plague</hediffDef>
-						<radius>4</radius>
-						<severity>0.8</severity>
-						<affectEnemiesOnly>true</affectEnemiesOnly>
+						<hediffDef>MuscleParasites</hediffDef>
+						<radius>3.5</radius>
+						<severity>0.15</severity>
+						<affectEnemiesOnly>false</affectEnemiesOnly>
+					</li>
+					<li Class="QING_Traits.DeathEffect_Visual">
+						<effectType>Foam</effectType>
+						<radius>3.5</radius>
+						<duration>15</duration>
+						<intensity>1.5</intensity>
+						<enabled>true</enabled>
 					</li>
 				</deathEffects>
 			</li>

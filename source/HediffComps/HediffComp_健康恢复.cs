@@ -304,6 +304,25 @@ namespace QING_Traits
             Scribe_Values.Look(ref _regenTimer, "_regenTimer", 0);
         }
 
+        #region 合并支持
+
+        /// <summary>
+        /// 同类型Hediff合并时调用
+        /// 
+        /// 设计意图：
+        /// 当同类型的恢复Hediff被重复添加时，
+        /// 保持当前状态不变（避免重置计时器）
+        /// 如果未来需要特殊逻辑可在此扩展
+        /// </summary>
+        public override void CompPostMerged(Hediff other)
+        {
+            base.CompPostMerged(other);
+            // 健康恢复组件通常不需要特殊合并行为
+            // 保留此方法以备将来扩展
+        }
+
+        #endregion
+
         /// <summary>
         /// 获取提示文本
         /// </summary>

@@ -34,28 +34,8 @@
 	   - durationBonusHediff: 用于增强持续时间的HediffDef
 	   - durationBonusPerSeverity: 每点严重度增加的持续时间（tick）
 	
-	4. 示例配置：
-	   <hediffsToAdd>
-	     <li>
-	       <hediffDef>你的HediffDef</hediffDef>
-	       <severityToAdd>1</severityToAdd>
-	       <durationTicks>60</durationTicks>
-	       <stackMode>Refresh</stackMode>
-	     </li>
-	   </hediffsToAdd>
-	
-	注意事项：
-	- 所有DefName必须使用英文，不能包含中文字符
-	- durationTicks和durationPerDamage可以同时使用，总持续时间 = durationTicks + 伤害量 × durationPerDamage
-	- 如果Hediff没有HediffComp_Disappears组件，durationTicks参数将无效
-	- stackMode只影响已存在的Hediff，新添加的Hediff不受影响
-	=======================================
 	-->
-	<!-- 
-	=======================================
-	范例1：基础受伤触发模板（无实际效果，仅展示配置结构
-	=======================================
-	-->
+
 	<HediffDef>
 		<defName>QING_Hediff_Fortitude</defName>
 		<label>刚毅</label>
@@ -79,7 +59,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Hediff_Adrenaline</defName>
 		<label>肾上腺素</label>
@@ -104,8 +83,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
-	
 	<!-- 
 	=======================================
 	范例4：基于伤害量计算持续时间

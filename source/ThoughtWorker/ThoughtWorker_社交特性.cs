@@ -14,7 +14,7 @@ namespace QING_Traits
         /// <summary>
         /// 社交特性检测器
         /// </summary>
-        private PawnSocialTraitChecker socialTraitChecker;
+        private readonly PawnSocialTraitChecker socialTraitChecker;
 
         /// <summary>
         /// 构造函数
@@ -92,7 +92,7 @@ namespace QING_Traits
             socialTraitChecker.Mode = SocialTraitCheckMode.HasSocialTraitOfType;
             socialTraitChecker.TraitTypeIdentifier = traitTypeIdentifier;
             socialTraitChecker.TraitDefPrefix = traitDefPrefix;
-            socialTraitChecker.TraitDefContains = traitDefContains ?? new List<string>();
+            socialTraitChecker.TraitDefContains = traitDefContains ?? [];
         }
 
         /// <summary>

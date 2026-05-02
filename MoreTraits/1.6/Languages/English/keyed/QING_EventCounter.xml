@@ -38,4 +38,10 @@
     <QING_EventCounter_GainedSkill>{PAWN} reached count threshold and skill improved: {SKILL}</QING_EventCounter_GainedSkill>
     <QING_EventCounter_GainedGene>{PAWN} reached count threshold and gained gene: {GENE}</QING_EventCounter_GainedGene>
 
+    <!-- Weapon Upgrade Base Configuration -->
+    <!-- Note: Weapon upgrade message texts should be configured directly in HediffDef XML, supports {parameter} placeholders -->
+    <QING_WeaponUpgrade_SlotPrimary>Primary</QING_WeaponUpgrade_SlotPrimary>
+    <QING_WeaponUpgrade_SlotSecondary>Secondary</QING_WeaponUpgrade_SlotSecondary>
+    <QING_EventCounter_RewardWeaponUpgrade>  - Weapon upgrade({0}): +{1} quality</QING_EventCounter_RewardWeaponUpgrade>
+
 </LanguageData>

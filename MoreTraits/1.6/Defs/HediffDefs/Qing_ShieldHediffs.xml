@@ -1,34 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-青的护盾配置说明：
+================================================================================
+青的护盾配置说明（v2.0 - 新增Gizmo交互功能）
+================================================================================
 
-基础属性配置：
+【基础属性配置】
 - energyMax：护盾最大护盾值
 - energyGainPerSecond：每秒恢复的护盾值
 - secondsToBeginRecharge：充能受击冷却（秒）：受到伤害后开始充能的延迟时间
 - damageAbsorbFactor：伤害吸收因子：每点护盾值可吸收的伤害量
 - brokenCooldownSeconds：破损冷却（秒）：护盾破损后开始充能的延迟时间
 
-视觉效果配置：
+【视觉效果配置】
 - shieldGraphicPath：护盾贴图路径
 - uiBackgroundColor：UI颜色：盾条背景颜色
 - uiFillColor：UI颜色：盾条填充颜色
 - showOnlyWhenDrafted：是否只在征兆时显示护盾泡泡
 
-UI间距配置：
+【UI间距配置】
 - uiSpacing：护盾条与其他UI元素的间距（像素）
 - uiWidth：护盾条的最大宽度（像素）
 - uiHeight：护盾条的高度（像素）
 
-消耗系统配置：
+【消耗系统配置】
 - enableConsumption：是否启用消耗系统
 - consumptionType：消耗类型：Food（食物）、Rest（休息）、Comfort（舒适度）、Outdoors（室外）、Indoors（室内）、Joy（娱乐）、Beauty（美观）
 - hitConsumptionAmount：被击中时的消耗值（百分比）
 - resourceConsumptionSpeed：资源消耗速度（每秒）：控制护盾恢复时的资源消耗速率
 
-音效配置：
+【音效配置】
 - breakSound：护盾破裂音效
 - absorbSound：吸收伤害音效
+
+================================================================================
+【新增功能 v2.0】Gizmo交互控制（参考Polarisbloc ShieldBelt_II）
+================================================================================
+
+护盾现在支持玩家通过Gizmo按钮进行交互控制！
+
+【Gizmo配置参数】
+
+1. showGizmo（显示Gizmo按钮）
+   - 类型：bool
+   - 默认值：true
+   - 说明：是否在选中Pawn时显示Gizmo按钮
+   - 示例：<showGizmo>true</showGizmo>
+
+2. allowToggle（允许开关切换）
+   - 类型：bool
+   - 默认值：false
+   - 说明：是否允许通过Gizmo按钮切换护盾启用/禁用状态
+   - 适用场景：需要手动控制的护盾、节省资源消耗
+   - 示例：<allowToggle>true</allowToggle>
+
+3. allowManualReset（允许手动重置）
+   - 类型：bool
+   - 默认值：false（v2.1 新增：默认关闭）
+   - 说明：是否允许在护盾冷却期间强制重置（带惩罚）
+   - 适用场景：紧急战斗需求、战术性快速恢复
+   - 示例：<allowManualReset>true</allowManualReset>
+
+4. manualResetCooldownPenalty（手动重置冷却惩罚）
+   - 类型：int（单位：tick，60tick=1秒）
+   - 默认值：300（5秒）
+   - 说明：手动重置时的额外冷却惩罚时间
+   - 平衡性设计：防止滥用，需要付出额外代价
+   - 惩罚效果：
+     * 立即结束当前冷却期
+     * 应用额外的冷却惩罚时间（默认5秒）
+     * 重置护盾能量为30%（惩罚性恢复）
+     * 播放音效和消息通知
+   - 示例：<manualResetCooldownPenalty>300</manualResetCooldownPenalty>
+   - 推荐惩罚值：
+     * 300 = 5秒（适中惩罚）
+     * 600 = 10秒（严厉惩罚）
+     * 900 = 15秒（非常严厉的惩罚）
+
+5. gizmoIconPath（自定义Gizmo图标）
+   - 类型：string
+   - 默认值：null（使用默认护盾图标）
+   - 说明：自定义Gizmo按钮的图标路径
+   - 示例：<gizmoIconPath>UI/Icons/MyShieldIcon</gizmoIconPath>
+
+6. resetGizmoIconPath（自定义重置按钮图标）
+   - 类型：string
+   - 默认值：null（使用默认违反规则图标）
+   - 说明：自定义手动重置按钮的图标路径
+   - 示例：<resetGizmoIconPath>UI/Icons/ResetShieldIcon</resetGizmoIconPath>
+
+【Gizmo按钮类型】
+
+1. 开关按钮（Command_Toggle）
+   - 显示条件：allowToggle=true
+   - 功能：切换护盾启用/禁用状态
+   - 图标：可自定义或使用默认
+   - 提示信息：
+     * 启用时："切换护盾" / "开启或关闭护盾系统"
+     * 禁用时显示当前状态
+
+2. 强制重置按钮（Command_Action）
+   - 显示条件：allowManualReset=true 且 护盾在冷却中
+   - 功能：立即结束冷却期（带额外惩罚）
+   - 图标：使用游戏内置的"违反规则"图标
+   - 提示信息：
+     * 标签："强制重置护盾"
+     * 描述："剩余冷却时间: X.X 秒\n惩罚时间: X.X 秒\n\n点击可立即结束冷却期，但会有额外惩罚时间"
+   - 效果：
+     * 重置护盾能量为30%（惩罚性恢复）
+     * 应用额外冷却惩罚时间
+     * 播放音效和消息通知
+
+【状态显示 v2.0】CompLabelInBracketsExtra
+在健康面板标签旁显示护盾状态：
+- 🛡{百分比} : 护盾正常且启用中
+- 💤{百分比} : 护盾处于冷却状态
+- ⏸{百分比} : 护盾被手动禁用
+
+示例：🛡100%  或  💤45%  或  ⏸80%
+
+================================================================================
+【XML配置示例】
+
+基础版本（无Gizmo交互）：
+<li Class="QING_Traits.HediffCompProperties_Shield">
+    <energyMax>100</energyMax>
+    <energyGainPerSecond>2</energyGainPerSecond>
+    <brokenCooldownSeconds>300</brokenCooldownSeconds>
+</li>
+
+完整版本（含Gizmo交互）：
+<li Class="QING_Traits.HediffCompProperties_Shield">
+    <energyMax>150</energyMax>
+    <energyGainPerSecond>3</energyGainPerSecond>
+    <brokenCooldownSeconds>600</brokenCooldownSeconds>
+    
+     Gizmo交互配置 
+    <showGizmo>true</showGizmo>
+    <allowToggle>true</allowToggle>
+    <allowManualReset>true</allowManualReset>     启用手动重置（默认关闭） 
+    <manualResetCooldownPenalty>300</manualResetCooldownPenalty>      5秒惩罚 
+    <gizmoIconPath>UI/Shields/ShieldOn</gizmoIconPath>             自定义Gizmo图标 
+    <resetGizmoIconPath>UI/Commands/ResetShield</resetGizmoIconPath> 自定义重置按钮图标 
+</li>
+
+仅允许重置（不允许开关）：
+<li Class="QING_Traits.HediffCompProperties_Shield">
+    <energyMax>200</energyMax>
+    <showGizmo>true</showGizmo>
+    <allowToggle>false</allowToggle>
+    <allowManualReset>true</allowManualReset>     必须显式启用（默认关闭） 
+    <manualResetCooldownPenalty>600</manualResetCooldownPenalty>     0秒惩罚（严厉） 
+    <resetGizmoIconPath>UI/Commands/ResetShield</resetGizmoIconPath> 自定义重置按钮图标 
+</li>
+
+================================================================================
 -->
 <Defs>
 	<!-- 帝国之御 -->
@@ -53,7 +178,6 @@ UI间距配置：
 		</stages>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_Shield">
-				<!-- 基础属性配置 -->
 				<energyMax>300</energyMax>
 				<energyGainPerSecond>2</energyGainPerSecond>
 				<secondsToBeginRecharge>5</secondsToBeginRecharge>
@@ -98,7 +222,6 @@ UI间距配置：
 		</stages>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_Shield">
-				<!-- 基础属性配置 -->
 				<energyMax>20</energyMax>
 				<energyGainPerSecond>0.7</energyGainPerSecond>
 				<secondsToBeginRecharge>1.0</secondsToBeginRecharge>
@@ -126,8 +249,7 @@ UI间距配置：
 			</li>
 		</comps>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_EnergyShield_IonChargeShield</defName>
 		<label>离子电荷护盾</label>
 		<description>一种将简短电荷技术重新编译的新型护盾技术，能够在战斗中不断恢复但是一旦破损需要长时间的重新充能，这种电荷技术不仅能够充当护盾，还能够电刺激人体，缓慢恢复精神力</description>
@@ -144,7 +266,6 @@ UI间距配置：
 		</stages>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_Shield">
-				<!-- 基础属性配置 -->
 				<energyMax>150</energyMax>
 				<energyGainPerSecond>2</energyGainPerSecond>
 				<secondsToBeginRecharge>0</secondsToBeginRecharge>
@@ -210,7 +331,6 @@ UI间距配置：
 				<disappearsAfterTicks>60000</disappearsAfterTicks>
 			</li>
 			<li Class="QING_Traits.HediffCompProperties_Shield">
-				<!-- 基础属性配置 -->
 				<energyMax>100</energyMax>
 				<secondsToBeginRecharge>0.25</secondsToBeginRecharge>
 				<damageAbsorbFactor>4.0</damageAbsorbFactor>

@@ -33,7 +33,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 思想缓存
         /// </summary>
-        private readonly List<Thought> thoughtsCache = new List<Thought>();
+        private readonly List<Thought> thoughtsCache = [];
 
         public override string CheckerId => "PawnThought_" + (TargetThoughtDef?.defName ?? "Unknown");
 

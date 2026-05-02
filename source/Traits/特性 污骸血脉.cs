@@ -69,7 +69,7 @@ namespace QING_Traits
                 lastKillTick = Find.TickManager.TicksGame;
 
                 // 应用回复效果
-                ApplyHealingEffects(killer, victim);
+                ApplyHealingEffects(killer);
 
                 // 显示消息
                 if (Props.showMessage && killer.IsColonistPlayerControlled)
@@ -86,7 +86,7 @@ namespace QING_Traits
         /// <summary>
         /// 应用回复效果
         /// </summary>
-        private void ApplyHealingEffects(Pawn killer, Pawn victim)
+        private void ApplyHealingEffects(Pawn killer)
         {
             try
             {

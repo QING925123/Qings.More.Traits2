@@ -20,7 +20,7 @@ namespace QING_Traits
             );
         }
 
-        private static void OnPawnKilled(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
+        private static void OnPawnKilled(Pawn __instance, DamageInfo? dinfo)
         {
             try
             {

@@ -8,6 +8,7 @@
 	<!-- ===== 稀有特性 ===== -->
 	<TraitDef>
 		<defName>QING_HYBM</defName>
+		<commonalityFemale>1</commonalityFemale>
 		<degreeDatas>
 			<li>
 				<label>红颜簿命</label>
@@ -399,17 +400,17 @@
 				<label>鳞皮</label>
 				<description>{PAWN_nameDef}的皮肤覆盖着细密的鳞片，触感冰凉坚硬。这些鳞片能轻松弹开小刀划砍，在街斗中让{PAWN_objective}占尽便宜。不过约会时对方总被这非人特征吓到——没人想牵一条"人形鱼"的手。\n\n&lt;color=#00FF00&gt;【状态】\n - 定期蜕皮&lt;/color&gt;</description>
 				<statOffsets>
-					<ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+					<ArmorRating_Blunt>0.07</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
-					<ArmorRating_Sharp>0.12</ArmorRating_Sharp>
+					<ArmorRating_Sharp>0.07</ArmorRating_Sharp>
 					<!--护甲等级系数 利器-->
 					<PawnBeauty>-1</PawnBeauty>
 					<!--魅力-->
-					<PainShockThreshold>0.1</PainShockThreshold>
+					<PainShockThreshold>0.05</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 				</statOffsets>
 				<statFactors>
-					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<IncomingDamageFactor>0.85</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statFactors>
 			</li>
@@ -439,20 +440,19 @@
 				<label>晶蚀体</label>
 				<description>根扫描显示，[PAWN_nameDef]的神经与循环系统中共生着一种活性晶态纳米单元。这些单元能够响应其意志，通过接触或短距离投射，在其他生物体表构建临时性的共生晶化矩阵。该矩阵能通过消耗自身晶态能量来抵御外部冲击，并在能量耗尽时，将最后的活性释放转化为一次定向的生物修复刺激，强制闭合目标所有开放创口。\n\n&lt;color=#00FF00&gt;【技能】\n - 可为友方单位投射晶化护盾&lt;/color&gt;</description>
 				<statOffsets>
-					<ArmorRating_Blunt>-0.1</ArmorRating_Blunt>
+					<ArmorRating_Blunt>-0.15</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
-					<ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+					<ArmorRating_Sharp>0.15</ArmorRating_Sharp>
 					<!--护甲等级系数 利器-->
-					<ArmorRating_Heat>-0.25</ArmorRating_Heat>
+					<ArmorRating_Heat>-0.15</ArmorRating_Heat>
 					<!--护甲等级系数 热能-->
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
-					<PainShockThreshold>1</PainShockThreshold>
+					<PainShockThreshold>0.4</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 				</statOffsets>
 				<statFactors>
 					<Flammability>1.5</Flammability>
-					<!-- 易燃性(0=不可燃) -->
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -635,7 +635,7 @@
 				<statFactors>
 					<ButcheryFleshSpeed>1.15</ButcheryFleshSpeed>
 					<!--屠宰速度系数-->
-					<ButcheryFleshEfficiency>1.5</ButcheryFleshEfficiency>
+					<ButcheryFleshEfficiency>1.35</ButcheryFleshEfficiency>
 					<!--屠宰效率系数-->
 				</statFactors>
 				<skillGains>
@@ -658,7 +658,7 @@
 				<label>智力超群</label>
 				<description>{PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」完成5次研究以加速研究&lt;/color&gt;</description>
 				<statOffsets>
-					<GlobalLearningFactor>0.15</GlobalLearningFactor>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
 					<!--全局学习系数-->
 					<WorkSpeedGlobal>-0.15</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -693,9 +693,9 @@
 				<label>运动健将</label>
 				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。\n\n&lt;color=#00FF00&gt;【状态】\n - 「免疫」杰出的身体素质让{PAWN_possessive}对很多疾病免疫&lt;/color&gt;</description>
 				<statOffsets>
-					<MoveSpeed>0.25</MoveSpeed>
+					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
-					<CrawlSpeed>0.25</CrawlSpeed>
+					<CrawlSpeed>0.05</CrawlSpeed>
 					<!--爬行速度格每秒-->
 					<ImmunityGainSpeed>0.1</ImmunityGainSpeed>
 					<!--免疫性获得速度系数-->
@@ -750,9 +750,9 @@
 					<li>Morbid</li>
 				</allowedMeditationFocusTypes>
 				<statOffsets>
-					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.15</ArrestSuccessChance>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.1</ArrestSuccessChance>
 					<!--拘捕成功率-->
-					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.75</SuppressionPower>
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</SuppressionPower>
 					<!--镇压能力乘数-->
 				</statOffsets>
 				<skillGains>
@@ -804,7 +804,7 @@
 					<!--心灵敏感度系数-->
 				</statOffsets>
 				<statFactors>
-					<GeneralLaborSpeed>1.3</GeneralLaborSpeed>
+					<GeneralLaborSpeed>1.2</GeneralLaborSpeed>
 					<!--普通工作速度系数-->
 				</statFactors>
 				<skillGains>
@@ -1464,7 +1464,6 @@
 		<conflictingTraits>
 			<li>QING_DGZY</li>
 			<li>QING_DHLC</li>
-
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1590,7 +1589,7 @@
 				<label>掘金者</label>
 				<description>{PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采矿时总能发现一些黄金！&lt;/color&gt;</description>
 				<statFactors>
-					<MiningYield>0.3</MiningYield>
+					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
 					<MiningSpeed>0.8</MiningSpeed>
 					<!--采矿速度系数-->
@@ -1719,6 +1718,100 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Hediff_CallYourFriends</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JSCSZ</defName>
+		<degreeDatas>
+			<li>
+				<label>寄生虫宿主</label>
+				<description>{PAWN_nameDef}的体内寄居着大量的肌肉寄生虫。活着时寄生虫处于休眠状态，但一旦宿主死亡，寄生虫会迅速繁殖并向外传播，感染附近的所有生物。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」向范围内的角色传播肌肉寄生虫&lt;/color&gt;</description>
+				<theOnlyAllowedMentalBreaks>
+					<li>CorpseObsession</li>
+					<!-- 尸体迷恋 -->
+				</theOnlyAllowedMentalBreaks>
+				<statOffsets>
+					<MoveSpeed>0.15</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>"{PAWN}"的皮下有蠕动的痕迹，周遭的人都说不要靠近"{PAWN}"</messageText>
+				<messageKey>QING_JSCSZ_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ParasiteOutbreak</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XB_GB</defName>
+		<degreeDatas>
+			<li>
+				<label>殉爆：高爆</label>
+				<description>{PAWN_nameDef}在体内植入了高浓度的高爆炸药。这些炸药在{PAWN_pronoun}死亡时能够得到充分释放并对一定范围内的角色造成极为高额的爆炸伤害，所有人都对{PAWN_pronoun}避之不及...\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径2.5格范围内造成伤害为120点的高额爆炸伤害&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<MoveSpeed>0.15</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>"{PAWN}"闻起来有一种刺鼻的枪药味...</messageText>
+				<messageKey>QING_XBGB_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Martyrdom_HighExplosion</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XB_DB</defName>
+		<degreeDatas>
+			<li>
+				<label>殉爆：毒爆</label>
+				<description>{PAWN_nameDef}在体内植入了一种特殊的毒气弹。这些毒气弹能够在爆炸中完整的被释放释放出来，尽管很难造成有效的伤害，但对于哪些没有防毒面具的殖民者而言这类人是最危险的。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径5格范围内造成伤害为5点的小额爆炸伤害，并释放大范围的毒气，造成一次性的毒气伤害&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<MoveSpeed>0.15</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>"{PAWN}"闻起来有一种难闻的药水味...</messageText>
+				<messageKey>QING_XBDB_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Martyrdom_PoisonExplosion</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

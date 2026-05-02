@@ -51,7 +51,6 @@
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<cooldownTicksRange>600000</cooldownTicksRange>
 		<!-- 10天冷却 = 600,000 ticks -->
-
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
@@ -690,8 +689,8 @@
 		</comps>
 	</AbilityDef>
 	<!-- 时空加速技能定义 -->
-	
-	<AbilityDef ParentName="PsycastBase" MayRequire="Ludeon.RimWorld.Royalty">
+	<AbilityDef ParentName="PsycastBase"
+	            MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_Ability_TimeAcceleration</defName>
 		<label>时空加速</label>
 		<description>操控时间流，为指定的友方殖民者清除所有技能的冷却时间。让盟友能够立即再次使用他们的能力。</description>
@@ -709,7 +708,6 @@
 			<Ability_EntropyGain>80</Ability_EntropyGain>
 			<!-- 灵能消耗（必需） -->
 			<Ability_PsyfocusCost>1</Ability_PsyfocusCost>
-			
 		</statBases>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
@@ -748,8 +746,6 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	
-	
 	<!-- 加速能力定义 -->
 	<AbilityDef>
 		<defName>Ability_Accelerate</defName>
@@ -801,7 +797,6 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	
 	<!-- 数字分析技能 -->
 	<AbilityDef>
 		<defName>QING_Ability_DigitalAnalysis</defName>
@@ -850,7 +845,6 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	
 	<!-- 凝神静气 -->
 	<AbilityDef>
 		<defName>QING_Ability_ConcentrateCalm</defName>
@@ -860,7 +854,6 @@
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
 		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
-	
 		<targetRequired>false</targetRequired>
 		<cooldownTicksRange>1200000</cooldownTicksRange>
 		<statBases>
@@ -888,7 +881,6 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	
 	<!-- 基因剥离技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_GeneStrip</defName>
@@ -897,7 +889,7 @@
 		<iconPath>UI/Abilities/GeneStrip</iconPath>
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-        <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<targetRequired>false</targetRequired>
 		<cooldownTicksRange>480000</cooldownTicksRange>
 		<!-- 施法参数 -->
@@ -921,5 +913,54 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	
+	<!-- 病娇执念 -->
+	<AbilityDef>
+		<defName>QING_Ability_Obsession</defName>
+		<label>病娇执念</label>
+		<description>对一个人病态的爱能激发无数潜能。</description>
+		<iconPath>UI/Abilities/Obsession</iconPath>
+		<cooldownTicksRange>0</cooldownTicksRange>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<!-- 动词类：施法能力 -->
+			<warmupTime>1</warmupTime>
+			<!-- 施法前摇时间（秒） -->
+			<range>30</range>
+			<!-- 施法范围（格） -->
+			<targetParams>
+				<canTargetPawns>true</canTargetPawns>
+				<!-- 以殖民者/生物为目标 -->
+				<canTargetBuildings>false</canTargetBuildings>
+				<!-- 以建筑为目标 -->
+				<canTargetItems>false</canTargetItems>
+				<!-- 以物品为目标 -->
+				<mustBeSelectable>true</mustBeSelectable>
+				<!-- 目标必须能被玩家选中 -->
+				<canTargetSelf>true</canTargetSelf>
+				<!-- 可以瞄准自己 -->
+				<canTargetHumans>true</canTargetHumans>
+				<!-- 可以以人类为目标 -->
+				<canTargetAnimals>false</canTargetAnimals>
+				<!-- 以动物为目标 -->
+				<canTargetMechs>false</canTargetMechs>
+				<!-- 以机械体为目标 -->
+				<neverTargetIncapacitated>false</neverTargetIncapacitated>
+				<!-- 从不以丧失行动能力的单位作为目标 -->
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<!-- 执念状态赋予效果器（必须放在锁定组件之前！） -->
+			<!-- 原因：Apply()按XML顺序执行，GiveHediff必须先执行才能创建Hediff -->
+			<li Class="CompProperties_AbilityGiveHediff">
+				<compClass>CompAbilityEffect_GiveHediff</compClass>
+				<hediffDef>QING_Hediff_Obsession</hediffDef>
+			</li>
+			<!-- 病娇执念锁定组件（放在GiveHediff之后） -->
+			<!-- 功能：在Hediff已创建后设置执念来源 + 检测是否已有活跃执念目标 -->
+			<li Class="QING_Traits.CompProperties_AbilityBJ_ObsessionLock">
+				<obsessionHediffDef>QING_Hediff_Obsession</obsessionHediffDef>
+				<lockedMessageKey>QING_BJ.ObsessionAbilityLocked</lockedMessageKey>
+			</li>
+		</comps>
+	</AbilityDef>
 </Defs>

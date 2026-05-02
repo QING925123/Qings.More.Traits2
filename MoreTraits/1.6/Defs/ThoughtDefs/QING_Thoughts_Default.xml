@@ -803,6 +803,9 @@
 		<defName>QING_DWKJ_AnimalNearby</defName>
 		<workerClass>QING_Traits.ThoughtWorker_AnimalFear</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<requiredTraits>
+			<li>QING_DWKJ</li>
+		</requiredTraits>
 		<stages>
 			<li>
 				<label>野生动物恐惧</label>
@@ -812,11 +815,10 @@
 		</stages>
 	</ThoughtDef>
 
-	<!-- ===================== 虔信 ===================== -->
-	<!-- 作为机械师的自我感受 -->
+	<!-- ===================== 成为机械师 ===================== -->
 	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_T_QX_IsMechanitor</defName>
-		<workerClass>QING_Traits.ThoughtWorker_QING_QX_IsMechanitor</workerClass>
+		<workerClass>QING_Traits.ThoughtWorker_MechanitorSensitive</workerClass>
 		<requiredTraits>
 			<li>QING_QX</li>
 		</requiredTraits>
@@ -838,6 +840,7 @@
 		<requiredTraits>
 			<li>QING_SDZ</li>
 		</requiredTraits>
+
 		<stages>
 			<li>
 				<label>宁静阅读</label>
@@ -846,5 +849,118 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+	<!-- ===================== 海洋感知 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_SeaSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SeaSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_HYQH</li>
+		</requiredTraits>
+
+		<stages>
+			<li>
+				<label>海洋的呼唤</label>
+				<description>这片土地靠近海洋，我能感受到大海的气息，心情无比舒畅。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>QING_T_NearbySeaSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_NearbySeaSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_HYQH</li>
+		</requiredTraits>
+
+
+		<stages>
+			<li>
+				<label>海浪的声音</label>
+				<description>我能听到海浪拍打的声音，感受到海风的吹拂，这让我心旷神怡。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 山脉感知 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_MountainSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MountainSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_SMQH</li>
+		</requiredTraits>
+
+
+		<stages>
+			<li>
+				<label>山脉的庇护</label>
+				<description>这片土地有山脉的庇护，让我感到安全和舒适。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+			<li>
+				<label>山岩的气息</label>
+				<description>我能感受到山脉的气息，仿佛与大地融为一体。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 季节感知 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_SpringSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SpringSensitive</workerClass>
+
+		<stages>
+			<li>
+				<label>春回大地</label>
+				<description>春天来了，万物复苏，生机盎然，让我充满活力。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>QING_T_SummerSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SummerSensitive</workerClass>
+	
+		<stages>
+			<li>
+				<label>夏日炎炎</label>
+				<description>夏天的阳光炽热，让我感到充满能量。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>QING_T_FallSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_FallSensitive</workerClass>
+	
+		<stages>
+			<li>
+				<label>秋风萧瑟</label>
+				<description>秋天的风带着一丝凉意，让我感到宁静和思考。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>QING_T_WinterSensitive</defName>
+		<workerClass>QING_Traits.ThoughtWorker_WinterSensitive</workerClass>
+		
+		<stages>
+			<li>
+				<label>冬日暖阳</label>
+				<description>冬天的阳光虽然微弱，但依然温暖，让我感到平静。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+
+
 
 </Defs>

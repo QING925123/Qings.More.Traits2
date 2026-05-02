@@ -74,23 +74,14 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case MetalhorrorCheckMode.SelfInfected:
-                    return CheckSelfInfected(context);
-
-                case MetalhorrorCheckMode.SelfNotInfected:
-                    return CheckSelfNotInfected(context);
-
-                case MetalhorrorCheckMode.NearbyInfected:
-                    return CheckNearbyInfected(context);
-
-                case MetalhorrorCheckMode.CountNearbyInfected:
-                    return CheckCountNearbyInfected(context);
-
-                default:
-                    return false;
-            }
+                MetalhorrorCheckMode.SelfInfected => CheckSelfInfected(context),
+                MetalhorrorCheckMode.SelfNotInfected => CheckSelfNotInfected(context),
+                MetalhorrorCheckMode.NearbyInfected => CheckNearbyInfected(context),
+                MetalhorrorCheckMode.CountNearbyInfected => CheckCountNearbyInfected(context),
+                _ => false,
+            };
         }
 
         /// <summary>

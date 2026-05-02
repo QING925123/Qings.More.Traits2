@@ -779,8 +779,8 @@ namespace QING_Traits
             if (Widgets.ButtonText(setButtonRect, "QING_Settings_Btn_SetRarity".Translate()))
             {
                 // 定义完整的等级列表（按循环顺序排列）
-                List<TraitRaritySystem.RarityType> allRarities = new List<TraitRaritySystem.RarityType>
-                {
+                List<TraitRaritySystem.RarityType> allRarities =
+                [
                     TraitRaritySystem.RarityType.Unset,
                     TraitRaritySystem.RarityType.B,
                     TraitRaritySystem.RarityType.N,
@@ -788,7 +788,7 @@ namespace QING_Traits
                     TraitRaritySystem.RarityType.SR,
                     TraitRaritySystem.RarityType.SSR,
                     TraitRaritySystem.RarityType.UR
-                };
+                ];
                 
                 // 找到当前等级在列表中的索引
                 int currentIndex = allRarities.IndexOf(currentRarity);

@@ -345,14 +345,15 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 获取 Worker 对应的 Trait（优化：通过反向映射字典查询，消除反射）
+        /// </summary>
         private static Trait GetTrait(Pawn pawn, TraitWorkerBase worker)
         {
-            if (pawn?.story?.traits == null) return null;
-            var traits = pawn.story.traits.allTraits;
-            Type workerType = worker.GetType();
-            var attr = workerType.GetCustomAttribute<TraitWorkerForAttribute>();
-            if (attr == null) return null;
-            return traits.FirstOrDefault(t => t?.def?.defName == attr.TraitDefName);
+            if (pawn?.story?.traits == null || worker == null) return null;
+            TraitDef def = TraitWorkerRegistry.GetTraitDefByWorkerType(worker.GetType());
+            if (def == null) return null;
+            return pawn.story.traits.GetTrait(def);
         }
 
         #endregion

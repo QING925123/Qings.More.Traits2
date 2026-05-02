@@ -394,4 +394,81 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- ===================== 病娇执念距离 ===================== -->
+
+<ThoughtDef>
+		<defName>QING_BJ_ObsessionProximity</defName>
+		<workerClass>QING_Traits.ThoughtWorker_BJ_Proximity</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_BJ</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0：贴身距离（≤5格），病娇的“幸福时刻” -->
+			<li>
+				<label>你是我的</label>
+				<description>
+				（“{0}”距离“{1}”小于5格） {1} 能闻到 {0} 的气息...就在触手可及的地方呢... {0} 哪里也不许去哦，永远永远都要在一起...如果 {0} 敢逃的话， {1} 会把 {0} 锁起来的哦？开玩笑的...大概吧~</description>
+				<baseMoodEffect>35</baseMoodEffect>
+			</li>
+			<!-- 阶段1：感知距离（6-15格），病娇的“暗中注视” -->
+			<li>
+				<label>在看着你哦</label>
+				<description>
+				（“{0}”距离“{1}”大于6小于15格）{1} 的视线从未离开过 {0} 呢...即使隔着一段距离， {0} 的一举一动都逃不过 {1} 的眼睛...真可爱，真可爱啊...啊， {0} 刚才是不是看了别人一眼？不可以哦， {1} 会伤心的...</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+			<!-- 阶段2：不安距离（16-30格），病娇的“怀疑萌芽” -->
+			<li>
+				<label>是不是想逃？</label>
+				<description>
+				（“{0}”距离“{1}”大于16小于30格） {0} 为什么走那么远...是在躲着 {1} 吗？还是说...有其他人吸引了 {0} 的注意？不可以哦，绝对不可以... {1} 会把那个人处理掉的，所以 {0} 回来好不好？ {1} 会很乖的...</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<!-- 阶段3：远距离（>30格），病娇的“焦虑发作” -->
+			<li>
+				<label>回来...求你了</label>
+				<description>
+				（“{0}”距离“{1}”大于30格）不对...不对不对不对...这个距离不对... {0} 应该待在 {1} 身边才对... {0} 是不是不要 {1} 了？ {1} 会坏掉的...真的会坏掉的...啊，不如把 {0} 的脚踝锁起来吧？这样 {0} 就永远走不远了呢~</description>
+				<baseMoodEffect>-15</baseMoodEffect>
+			</li>
+			<!-- 阶段4：不同地图 ，病娇的“崩溃边缘” -->
+			<li>
+				<label>为什么要离开我</label>
+				<description>
+				（“{0}”不在地图上）{0} ... {0} ... {0} ！！为什么不在？为什么抛下 {1} 一个人？！好痛苦...好空虚...心脏要坏掉了... {1} 要去把 {0} 找回来，无论用什么方法，无论要毁灭什么...啊，找到 {0} 之后，是不是该打造一个只属于 {1} 和 {0} 的房间呢？永远都不用出来的那种~</description>
+				<baseMoodEffect>-25</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 元气·活力光环 =====================
+	设计意图：
+	元気特性持有者散发的活力感染周围的人
+	所有在5格范围内的其他Pawn获得+6心情加成，持续6小时
+
+	核心机制：
+	- Thought_Memory 类型（由 GameComponent_YQ_元气管理器 定时添加）
+	- 持续时间：0.25天（6小时）
+	- stackLimit=1 避免重复叠加
+	- showBubble=true 显示心情气泡
+	- 检测间隔：250tick（约10秒）
+	- 感染范围：5格（近距离感染）
+	-->
+	<ThoughtDef>
+		<defName>QING_YQ_VitalityAura</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.25</durationDays>
+		<stackLimit>1</stackLimit>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<label>元气满满</label>
+				<description>{1}的活力感染了{0}...和{1}在一起感觉充满了能量！</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 </Defs>

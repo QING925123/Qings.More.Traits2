@@ -11,20 +11,8 @@ namespace QING_Traits
     {
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            // 检查是否拥有动物恐惧特性
-            if (p.story == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            TraitDef traitDef = DefDatabase<TraitDef>.GetNamed("QING_DWKJ", false);
-            if (traitDef == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            // 检查是否拥有动物恐惧特性（使用缓存系统优化）
-            if (!QING_TraitCache.HasTrait(p, "QING_DWKJ"))
+            // 基础检查
+            if (p == null || !p.Spawned || p.Map == null)
             {
                 return ThoughtState.Inactive;
             }

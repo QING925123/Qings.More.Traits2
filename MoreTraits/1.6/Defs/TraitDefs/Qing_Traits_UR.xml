@@ -66,7 +66,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古遗血</label>
-				<description>[PAWN_nameDef]并非自然诞生的生命体，而是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，每一个肌纤维束都蕴含着超越当代认知的爆发力与耐力，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeHitChance>10</MeleeHitChance>
 					<!--近战命中-->
@@ -78,20 +78,19 @@
 					<!-- 近战穿甲倍率 -->
 					<PainShockThreshold>0.15</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
-					<InjuryHealingFactor>0.35</InjuryHealingFactor>
+					<InjuryHealingFactor>0.3</InjuryHealingFactor>
 					<!--愈合速度系数-->
-					<ToxicEnvironmentResistance>-1</ToxicEnvironmentResistance>
-					<!--环境抗性系数-->
-					<ToxicResistance>-1</ToxicResistance>
-					<!--毒性抵抗系数-->
+					
 				</statOffsets>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
 					<!--近战伤害系数-->
-					<AimingDelayFactor>0.95</AimingDelayFactor>
-					<!--瞄准延迟系数-->
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
 					<!--全局动摇系数-->
+					<ToxicEnvironmentResistance>0</ToxicEnvironmentResistance>
+					<!--环境抗性系数-->
+					<ToxicResistance>0</ToxicResistance>
+					<!--毒性抵抗系数-->
 				</statFactors>
 				<skillGains>
 					<Shooting>1</Shooting>
@@ -140,7 +139,7 @@
 				<statOffsets>
 					<ShootingAccuracyPawn>6</ShootingAccuracyPawn>
 					<!--射击精度-->
-					<InjuryHealingFactor>0.6</InjuryHealingFactor>
+					<InjuryHealingFactor>0.3</InjuryHealingFactor>
 					<!--愈合速度系数-->
 				</statOffsets>
 				<statFactors>
@@ -225,7 +224,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国之御</label>
-				<description>[PAWN_nameDef]来自某个被虫群吞噬的闪耀世界，曾是那个闪耀帝国最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩[PAWN_pronoun]一人的声音仍在战术网络中回响。[PAWN_possessive]坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，[PAWN_pronoun]才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n[PAWN_nameDef]的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，[PAWN_pronoun]要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」帝国之御\n - 禁用大部分工作类型&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]来自某个被虫群吞噬的闪耀世界最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩[PAWN_pronoun]一人的声音仍在战术网络中回响。[PAWN_possessive]坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，[PAWN_pronoun]才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n[PAWN_nameDef]的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，[PAWN_pronoun]要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」帝国之御\n - 禁用大部分工作类型&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -239,13 +238,12 @@
 					<!--免疫性获得速度系数-->
 					<InjuryHealingFactor>0.75</InjuryHealingFactor>
 					<!--愈合速度系数-->
-					 
 				</statOffsets>
 				<statFactors>
 					<StaggerDurationFactor>0.5</StaggerDurationFactor>
 					<!--抑止时间系数-->
 					<IncomingDamageFactor>0.5</IncomingDamageFactor>
-                    <!--受到伤害乘数-->
+					<!--受到伤害乘数-->
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
 					<!--全局动摇系数-->
 				</statFactors>

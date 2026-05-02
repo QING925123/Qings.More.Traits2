@@ -36,7 +36,7 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.health?.hediffSet == null)
                 return false;
 
-            List<string> sickHediffs = new List<string>();
+            List<string> sickHediffs = [];
 
             foreach (var hediff in context.Pawn.health.hediffSet.hediffs)
             {

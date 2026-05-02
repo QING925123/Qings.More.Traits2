@@ -7,9 +7,21 @@ namespace QING_Traits.ConditionCheckers
     /// 条件检测器游戏组件
     /// 负责定时触发检测和管理检测器生命周期
     /// </summary>
+    /// <remarks>
+    /// 构造函数
+    /// </remarks>
+    /// <param name="game">游戏实例</param>
+    /// <remarks>
+    /// 构造函数
+    /// </remarks>
+    /// <param name="game">游戏实例</param>
     public class GameComponent_ConditionChecker : GameComponent
     {
-        public GameComponent_ConditionChecker(Game _)
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        /// <param name="game">游戏实例</param>
+        public GameComponent_ConditionChecker(Game game)
         {
         }
 
@@ -100,7 +112,7 @@ namespace QING_Traits.ConditionCheckers
             int currentTick = Find.TickManager.TicksGame;
 
             // 每刻检测（性能敏感，慎用）
-            CheckEveryTick(currentTick);
+            CheckEveryTick();
 
             // 每日检测（60000 ticks）
             CheckDaily(currentTick);
@@ -114,17 +126,18 @@ namespace QING_Traits.ConditionCheckers
             // 自定义间隔检测
             CheckCustom(currentTick);
 
-            // 定期清理冷却记录（每小时）
+            // 定期清理冷却记录和事件记录（每小时）
             if (currentTick % 2500 == 0)
             {
                 ConditionCheckerRegistry.CleanupCooldownRecords();
+                PawnRecentlyDamagedChecker.CleanupExpiredRecords();
             }
         }
 
         /// <summary>
         /// 每刻检测
         /// </summary>
-        private void CheckEveryTick(int currentTick)
+        private void CheckEveryTick()
         {
             var checkers = ConditionCheckerRegistry.GetCheckersByFrequency(CheckFrequency.EveryTick);
             if (checkers.Count == 0)

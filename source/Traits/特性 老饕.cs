@@ -44,7 +44,7 @@ namespace QING_Traits
     public static class Patch_Pawn_HealthTracker_AddHediff
     {
         [HarmonyPrefix]
-        private static bool Prefix(Pawn_HealthTracker __instance, Pawn ___pawn, ref Hediff hediff)
+        private static bool Prefix(Pawn ___pawn, ref Hediff hediff)
         {
             // 检查是否是酒精相关的健康状态
             if ((hediff.def == HediffDefOf.AlcoholHigh || hediff.def == HediffDefOf.Hangover) &&

@@ -39,32 +39,6 @@ namespace QING_Traits
         }
     }
 
-    // 作为机械师的自我感受
-    // 参考HVT_Mechaphobe的实现，检测p.mechanitor != null
-    public class ThoughtWorker_QING_QX_IsMechanitor : ThoughtWorker
-    {
-        protected override ThoughtState CurrentStateInternal(Pawn p)
-        {
-            // 需要Biotech激活
-            if (!ModsConfig.BiotechActive)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            // 使用条件检测器框架检测是否是机械师
-            var context = new ConditionCheckContext(p);
-            var checker = new PawnMechanitorChecker
-            {
-                Mode = MechanitorCheckMode.IsMechanitor
-            };
-            if (checker.Check(context))
-            {
-                return ThoughtState.ActiveDefault;
-            }
-
-            return ThoughtState.Inactive;
-        }
-    }
 
     // 遇到机械体的心情惩罚
     // 基于殖民地机械体总数的三级心情惩罚

@@ -56,11 +56,10 @@ namespace QING_Traits
                     // 注意：LocalTargetInfo是结构体，不能使用?.操作符
                     if (__instance.job == null)
                         return true;
-                    
-                    Building building = __instance.job.targetA.Thing as Building;
-                    
+
+
                     // 添加空值检查：确保building和其Map都不为null，避免后续操作引发空引用异常
-                    if (building == null || building.Map == null)
+                    if (__instance.job.targetA.Thing is not Building building || building.Map == null)
                         return true;
 
                     // 尝试获取材料清单
@@ -115,10 +114,7 @@ namespace QING_Traits
                         );
 
                         // 让pawn放下手中的物品
-                        if (pawn.carryTracker != null)
-                        {
-                            pawn.carryTracker.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing droppedThing, null);
-                        }
+                        pawn.carryTracker?.TryDropCarriedThing(pawn.Position, ThingPlaceMode.Near, out Thing droppedThing, null);
 
                         // 返回false，阻止原始修理方法执行
                         return false;

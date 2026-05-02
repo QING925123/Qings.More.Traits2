@@ -67,6 +67,19 @@ namespace QING_Traits
         /// </summary>
         public float minSeverityThreshold = 0.1f;
 
+        /// <summary>
+        /// 受伤时是否立即护理新伤口（参考Polarisbloc TendPostDamage的事件驱动模式）
+        /// 启用后，当Pawn受到伤害时会立即对刚产生的新伤口进行护理
+        /// 比轮询检测响应更快，减少感染风险
+        /// </summary>
+        public bool tendOnDamage = false;
+
+        /// <summary>
+        /// 受伤护理的质量（0.0-1.0，默认0.8表示80%质量）
+        /// 仅在tendOnDamage启用时生效
+        /// </summary>
+        public float tendOnDamageQuality = 0.8f;
+
         public HediffCompProperties_QING_SimpleHealing()
         {
             this.compClass = typeof(HediffComp_QING_SimpleHealing);

@@ -107,6 +107,73 @@ namespace QING_Traits
         /// 触发天气列表
         /// </summary>
         public List<DamageCounterTriggerWeather> triggerWeathers = [];
+
+        /// <summary>
+        /// 武器升级奖励列表
+        /// 达到计数阈值时升级Pawn手中的武器品质
+        /// </summary>
+        public List<DamageCounterWeaponUpgradeReward> weaponUpgradeRewards = [];
+
+        #region 击杀目标过滤配置（仅对Kill类型生效）
+
+        /// <summary>
+        /// 目标类型独立开关（推荐使用）
+        /// 通过独立的布尔值控制是否计算各类目标的击杀
+        /// </summary>
+
+        /// <summary>
+        /// 是否计算人类的击杀（默认true）
+        /// true = 击杀人类/殖民者/敌人等计入
+        /// false = 不计算人类
+        /// </summary>
+        public bool countHumans = true;
+
+        /// <summary>
+        /// 是否计算所有动物的击杀（包括普通动物+机械动物）（默认false）
+        /// true = 击杀牛、鸡、阿尔法兽、机械公牛、机械犀牛等所有动物都计入
+        /// false = 不计算任何动物（与原版血淬锻造一致）
+        /// 
+        /// 注意：此选项同时影响普通动物和机械动物
+        /// 如果需要排除特定动物种类，请使用黑名单(killTargetBlacklist)
+        /// </summary>
+        public bool countAnimals = false;
+
+        /// <summary>
+        /// 是否计算纯机械族的击杀（非动物的机械单位）（默认true）
+        /// true = 击杀Scyther、Centipede等纯机械族计入
+        /// false = 不计算纯机械族
+        /// 
+        /// 注意：此选项只影响非动物的机械单位
+        /// 机械动物（如机械公牛）受countAnimals控制
+        /// </summary>
+        public bool countMechanoids = true;
+
+        /// <summary>
+        /// 高级过滤：击杀目标白名单（可选）
+        /// 如果配置了，只有列表中的ThingDef会被计入击杀数
+        /// 白名单优先级高于类型开关
+        /// 
+        /// 示例：
+        /// &lt;killTargetWhitelist&gt;
+        ///     &lt;li&gt;Human&lt;/li&gt;  <!-- 只计算人类 -->
+        /// &lt;/killTargetWhitelist&gt;
+        /// </summary>
+        public List<ThingDef> killTargetWhitelist;
+
+        /// <summary>
+        /// 高级过滤：击杀目标黑名单（可选）
+        /// 列表中的ThingDef不会被计入击杀数
+        /// 黑名单优先级最高（绝对拦截）
+        /// 
+        /// 示例：
+        /// &lt;killTargetBlacklist&gt;
+        ///     &lt;li&gt;Cow&lt;/li&gt;  <!-- 排除牛 -->
+        ///     &lt;li&gt;Chicken&lt;/li&gt;  <!-- 排除鸡 -->
+        /// &lt;/killTargetBlacklist&gt;
+        /// </summary>
+        public List<ThingDef> killTargetBlacklist;
+
+        #endregion
     }
 
     /// <summary>
@@ -390,5 +457,88 @@ namespace QING_Traits
         /// 持续时间（游戏刻，默认为60000刻，约25游戏小时）
         /// </summary>
         public int durationTicks = 60000;
+    }
+
+    /// <summary>
+    /// 武器升级奖励配置
+    /// 用于在达到计数阈值时升级Pawn手中的武器品质
+    /// 
+    /// 设计理念：
+    /// - 所有消息字段均为可选，提供灵活的自定义能力
+    /// - 支持直接在XML中写入消息文本（推荐）
+    /// - 如果不配置消息，将使用默认的通用消息
+    /// - 支持为不同场景（血淬锻造、工匠之魂等）定制不同的提示文案
+    /// </summary>
+    public class DamageCounterWeaponUpgradeReward
+    {
+        /// <summary>
+        /// 目标装备位置
+        /// Primary = 主手武器
+        /// Secondary = 副手武器
+        /// </summary>
+        public WeaponSlot targetSlot = WeaponSlot.Primary;
+
+        /// <summary>
+        /// 品质提升等级（默认+1）
+        /// 例如：1 = 提升1个品质等级（普通→优良）
+        /// </summary>
+        public int qualityLevels = 1;
+
+        /// <summary>
+        /// 最大品质上限（可选，默认为Legendary）
+        /// null = 使用QualityCategory.Legendary作为上限
+        /// </summary>
+        public QualityCategory? maxQuality;
+
+        #region 自定义消息配置（可选，直接在XML中写文本）
+        
+        /// <summary>
+        /// 武器升级成功时的自定义消息文本（直接写文本，支持参数替换）
+        /// 可用参数：{PAWN}=Pawn名称, {WEAPON}=武器名称, {OLD_QUALITY}=旧品质, {NEW_QUALITY}=新品质, {SLOT}=槽位名称
+        /// 如果为空，则使用默认消息："PAWN将SLOT武器WEAPON的品质从OLD_QUALITY提升至NEW_QUALITY"
+        /// 
+        /// 示例：
+        /// &lt;successMessage&gt;{PAWN}的战刃饮饱了鲜血，武器进化了！&lt;/successMessage&gt;
+        /// </summary>
+        public string successMessage;
+
+        /// <summary>
+        /// 未装备武器时的自定义消息文本（直接写文本，支持参数替换）
+        /// 可用参数：{PAWN}=Pawn名称, {SLOT}=槽位名称
+        /// 如果为空，则使用默认消息："PAWN的SLOT没有装备武器"
+        /// </summary>
+        public string noWeaponMessage;
+
+        /// <summary>
+        /// 武器无法升级时的自定义消息文本（直接写文本）
+        /// 可用参数：{0}=武器名称
+        /// 如果为空，则使用默认消息："0无法提升品质"
+        /// </summary>
+        public string cannotImproveMessage;
+
+        /// <summary>
+        /// 武器已达最大品质时的自定义消息文本（直接写文本）
+        /// 可用参数：{0}=武器名称, {1}=当前品质标签
+        /// 如果为空，则使用默认消息："0已达到最高品质(1)"
+        /// </summary>
+        public string maxQualityMessage;
+
+        #endregion
+    }
+
+    /// <summary>
+    /// 武器槽位枚举
+    /// </summary>
+    public enum WeaponSlot
+    {
+        /// <summary>
+        /// 主手武器
+        /// </summary>
+        Primary,
+
+        /// <summary>
+        /// 副手武器
+        /// </summary>
+        Secondary
     }
 }

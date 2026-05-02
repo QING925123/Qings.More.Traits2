@@ -22,7 +22,7 @@
 	</ThoughtDef>
 
 	<!-- ===================== 毒舌 ===================== -->
-	<!-- 持续存在的社交看法 -->
+	<!-- 持续存在的社交惩罚 -->
 	<ThoughtDef>
 		<defName>QING_DS_Opinion</defName>
 		<thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -36,4 +36,36 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+	<!-- ===================== 病娇·执念 ===================== -->
+
+	<ThoughtDef>
+		<defName>QING_BJ_ObsessionOpinion</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_BJ_ObsessionOpinion</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>我的挚爱</label>
+				<description> {0} 是 {1} 的一切... {1} 愿意为 {0} 付出一切...</description>
+				<baseOpinionOffset>100</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 元气·亲和力 ===================== -->
+
+	<ThoughtDef>
+		<defName>QING_YQ_VitalityOpinion</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_YQ_VitalityOpinion</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<stages>
+			<li>
+				<label>阳光般的存在</label>
+				<description>{0}就像小太阳一样温暖...{1}忍不住想靠近TA...</description>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 </Defs>

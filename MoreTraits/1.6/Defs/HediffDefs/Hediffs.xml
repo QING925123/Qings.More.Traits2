@@ -825,8 +825,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_DexterousWrist</defName>
 		<label>灵巧手腕</label>
 		<description>得益于灵巧的手腕，能够操作非常复杂的结构。</description>
@@ -835,21 +834,17 @@
 		<tendable>false</tendable>
 		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
 		<!-- 绿色 -->
-
 		<stages>
 			<li>
-				
 				<capMods>
 					<li>
 						<capacity>Manipulation</capacity>
 						<offset>0.1</offset>
 					</li>
 				</capMods>
-				
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_DamageImmunity</defName>
 		<label>伤害免疫</label>
@@ -869,6 +864,63 @@
 					<IncomingDamageFactor>0</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Obsession</defName>
+		<label>被执念</label>
+		<description>被一个具有"病娇"特质的角色执念</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1, 0.75, 0.8)</defaultLabelColor>
+		<!-- 淡粉 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_BJ_执念标记">
+				<!-- 执念标记：用于技能锁定检测、距离心情计算、受伤反应等功能的基础标识 -->
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- ===================== 病娇·护主狂怒 ===================== -->
+	<HediffDef>
+		<defName>QING_Hediff_BJ_ProtectiveRage</defName>
+		<label>谁允许你碰他了！！！</label>
+		<description>我的...挚爱受伤了...杀意沸腾！战斗本能被完全激发！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.15, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>2500</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<!-- 战斗增益属性 -->
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1</MeleeDamageFactor>
+					<!-- 近战伤害倍率 -->
+					<QING_RangedWeaponDamageFactor>1</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+					<MoveSpeed>0.3</MoveSpeed>
+					<!-- 移动速度 +30% -->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.30</offset>
+						<!-- 意识 +10% -->
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.15</offset>
+						<!-- 移动 +5% -->
+					</li>
+				</capMods>
 			</li>
 		</stages>
 	</HediffDef>

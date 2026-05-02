@@ -76,7 +76,6 @@ namespace QING_Traits.Patches
             Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
             if (pawn != null)
             {
-                Log.Message("[QING] GainTrait 触发 | Pawn=" + (pawn.LabelShortCap ?? "null"));
                 BodyPartHealthFactorCache.SetFactor(pawn);
             }
         }
@@ -89,7 +88,6 @@ namespace QING_Traits.Patches
             Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
             if (pawn != null)
             {
-                Log.Message("[QING] RemoveTrait | 清除缓存 | Pawn=" + (pawn.LabelShortCap ?? "null"));
                 BodyPartHealthFactorCache.Clear(pawn);
             }
         }

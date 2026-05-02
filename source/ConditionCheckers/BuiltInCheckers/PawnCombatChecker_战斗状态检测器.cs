@@ -70,23 +70,14 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case CombatCheckMode.InCombat:
-                    return CheckInCombat(context);
-
-                case CombatCheckMode.HasEnemyTargets:
-                    return CheckHasEnemyTargets(context);
-
-                case CombatCheckMode.HasAllyTargets:
-                    return CheckHasAllyTargets(context);
-
-                case CombatCheckMode.IsUnderAttack:
-                    return CheckIsUnderAttack(context);
-
-                default:
-                    return false;
-            }
+                CombatCheckMode.InCombat => CheckInCombat(context),
+                CombatCheckMode.HasEnemyTargets => CheckHasEnemyTargets(context),
+                CombatCheckMode.HasAllyTargets => CheckHasAllyTargets(context),
+                CombatCheckMode.IsUnderAttack => CheckIsUnderAttack(context),
+                _ => false,
+            };
         }
 
         /// <summary>
@@ -112,8 +103,7 @@ namespace QING_Traits.ConditionCheckers
                     continue;
 
                 // 检查目标是否是角色
-                Pawn targetPawn = targetThing as Pawn;
-                if (targetPawn != null)
+                if (targetThing is Pawn targetPawn)
                 {
                     // 角色必须是活的
                     if (targetPawn.Dead || targetPawn.Downed)

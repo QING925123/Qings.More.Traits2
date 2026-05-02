@@ -63,6 +63,20 @@ namespace QING_Traits
         /// <summary>吸收伤害音效</summary>
         public SoundDef absorbSound;
 
+        // Gizmo交互（参考Polarisbloc ShieldBelt_II）
+        /// <summary>是否显示Gizmo按钮（默认true）</summary>
+        public bool showGizmo = true;
+        /// <summary>是否允许手动重置护盾冷却（默认false）</summary>
+        public bool allowManualReset = false;
+        /// <summary>手动重置的额外冷却惩罚时间（秒，默认5秒）</summary>
+        public int manualResetCooldownPenalty = 300;
+        /// <summary>是否允许切换护盾开关（默认false）</summary>
+        public bool allowToggle = false;
+        /// <summary>自定义Gizmo图标路径（可选，为空则使用默认图标）</summary>
+        public string gizmoIconPath;
+        /// <summary>自定义手动重置按钮图标路径（可选，为空则使用默认图标）</summary>
+        public string resetGizmoIconPath;
+
         /// <summary>
         /// 构造函数：设置compClass为HediffComp_Shield
         /// </summary>

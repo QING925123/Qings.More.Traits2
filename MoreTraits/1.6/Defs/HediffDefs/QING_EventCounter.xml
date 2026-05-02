@@ -180,6 +180,109 @@
                     <triggerCount>1</triggerCount>
                 </li>
             </nextStages>
+        
+        ====================================================
+        武器升级奖励配置（weaponUpgradeRewards）
+        ====================================================
+        功能：达到计数阈值时自动升级Pawn手中的武器品质
+        
+        配置说明：
+        - weaponUpgradeRewards是一个列表，可配置多个升级规则
+        - 每个规则独立配置目标槽位、提升幅度、品质上限等
+        
+        每个升级规则（DamageCounterWeaponUpgradeReward）包含：
+        
+        → targetSlot: WeaponSlot枚举
+           Primary   = 主手武器（默认）
+           Secondary = 副手武器（需要游戏版本支持）
+        
+        → qualityLevels: int (默认1)
+           品质提升等级数
+           1 = 提升1级（普通→优良）
+           2 = 提升2级（普通→优秀）
+           
+        → maxQuality: QualityCategory枚举（可选，默认Legendary）
+           最大品质上限：
+           Awful/LPoor/Normal/Good/Excellent/Masterwork/Legendary
+        
+        → successMessage: string (可选，直接写文本)
+           升级成功时的自定义消息
+           支持参数：{PAWN}, {WEAPON}, {OLD_QUALITY}, {NEW_QUALITY}, {SLOT}
+           示例：<successMessage>{PAWN}将{SLOT}武器升级了！</successMessage>
+           
+        → noWeaponMessage: string (可选)
+           未装备武器时的消息
+           支持参数：{PAWN}, {SLOT}
+        
+        → cannotImproveMessage: string (可选)
+           武器无法升级时的消息（无品质组件）
+           支持参数：{0}=武器名称
+        
+        → maxQualityMessage: string (可选)
+           已达最大品质时的消息
+           支持参数：{0}=武器名称, {1}=当前品质
+        
+        使用场景示例：
+        - 血淬锻造：击杀敌人→升级主手武器
+        - 工匠之魂：制作物品→升级工具
+        - 龙脉传承：特殊条件→大幅升级（qualityLevels=2）
+        
+        ====================================================
+        击杀目标过滤配置（仅对Kill类型生效）
+        ====================================================
+        功能：精确控制哪些类型的击杀会计入计数
+
+        类型开关（推荐使用，直观清晰）：
+
+        → countHumans: bool (默认true)
+           是否计算人类的击杀
+           true  = 击杀人类、殖民者、敌人等计入
+           false = 不计算人类
+
+        → countAnimals: bool (默认false)
+           是否计算所有动物的击杀（包括普通动物+机械动物）
+           true  = 击杀牛、鸡、阿尔法兽、机械公牛等所有动物都计入
+           false = 不计算任何动物（与原版血淬锻造一致）
+
+        → countMechanoids: bool (默认true)
+           是否计算纯机械族的击杀（非动物的机械单位）
+           true  = 击杀Scyther、Centipede等纯机械族计入
+           false = 不计算纯机械族
+
+        类型分类说明：
+        - 人类：非动物、非机械的单位（殖民者、敌人、访客等）
+        - 动物：所有具有Animal属性的单位（包括普通动物+机械动物）
+        - 机械族：纯机械单位（Scyther、Centipede等，不具有Animal属性）
+
+        高级过滤（可选）：
+
+        → killTargetWhitelist: List<ThingDef> (可选)
+           白名单：只有列表中的ThingDef会被计入
+           优先级高于类型开关
+           示例：
+           <killTargetWhitelist>
+               <li>Human</li>
+               <li>Human_Mercenary</li>
+           </killTargetWhitelist>
+
+        → killTargetBlacklist: List<ThingDef> (可选)
+           黑名单：列表中的ThingDef不会被计入（绝对拦截）
+           优先级最高
+           示例：
+           <killTargetBlacklist>
+               <li>Cow</li>
+               <li>Chicken</li>
+           </killTargetBlacklist>
+
+        过滤优先级（从高到低）：
+        1. 黑名单（killTargetBlacklist）- 绝对拦截
+        2. 白名单（killTargetWhitelist）- 只接受列表中的目标
+        3. 类型开关 - 分类控制
+
+        常见配置组合：
+        - 经典血淬锻造：countHumans=true, countAnimals=false, countMechanoids=true
+        - 狩猎大师：countAnimals=true, countHumans=false, countMechanoids=false
+        - 纯粹猎手：countHumans=true, countAnimals=false, countMechanoids=false
     -->
 	<HediffDef ParentName="ImplantHediffBase">
 		<defName>QING_Hediff_ShootingCorrection</defName>
@@ -389,11 +492,8 @@
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
 				<counterType>Research</counterType>
 				<maxCount>5</maxCount>
-				<!-- 显示触发消息 -->
 				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 健康状态奖励列表 -->
 				<hediffRewards>
 					<li>
 						<hediffDef>QING_Hediff_ResearchFrenzy</hediffDef>
@@ -416,9 +516,7 @@
 				<counterType>Kill</counterType>
 				<maxCount>35</maxCount>
 				<showMessage>true</showMessage>
-				<!-- 触发后移除当前健康状态 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 随机基因奖励列表 -->
 				<randomGeneRewards>
 					<li>
 						<randomFromAll>true</randomFromAll>
@@ -428,6 +526,41 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+
+	<HediffDef ParentName="ImplantHediffBase">
+		<defName>Bloodforge</defName>
+		<label>血淬锻造</label>
+		<description>通过击杀敌人的鲜血不断淬炼手中的武器，使其变得更加锋利和强大。（最高传奇，且不计算动物击杀）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>75</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<countHumans>true</countHumans>
+				<countAnimals>false</countAnimals>
+				<countMechanoids>true</countMechanoids>
+				<weaponUpgradeRewards>
+					<li>
+						<targetSlot>Primary</targetSlot>
+						<qualityLevels>1</qualityLevels>
+						<maxQuality>Legendary</maxQuality>
+						<successMessage>{PAWN}的战刃饮饱了敌人的鲜血，{SLOT}武器{WEAPON}从{OLD_QUALITY}进化为{NEW_QUALITY}！</successMessage>
+						<noWeaponMessage>{PAWN}渴望战斗，但{SLOT}空空如也，无法进行血淬锻造！</noWeaponMessage>
+						<cannotImproveMessage>{0}已经完美无瑕，无法被鲜血进一步淬炼</cannotImproveMessage>
+						<maxQualityMessage>{0}已达到传奇品质({1})，血淬锻造无法再提升它了</maxQualityMessage>
+					</li>
+				</weaponUpgradeRewards>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	
 	<!-- 示例9：社交计数器 - 社交达人
         配置说明：
         - 计数类型：Social（社交）
@@ -1064,6 +1197,7 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
 
-、
+
 </Defs>

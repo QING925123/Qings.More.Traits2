@@ -18,14 +18,7 @@ namespace QING_Traits
         [HarmonyPostfix]
         private static void MakeRecipeProducts_Postfix(
             ref IEnumerable<Thing> __result,
-            RecipeDef recipeDef,
-            Pawn worker,
-            List<Thing> ingredients,
-            Thing dominantIngredient,
-            IBillGiver billGiver,
-            RimWorld.Precept_ThingStyle precept,
-            Verse.ThingStyleDef style,
-            System.Nullable<int> overrideGraphicIndex)
+            Pawn worker)
         {
             // 检查工人是否拥有巧夺天工特性
             if (worker != null && worker.story != null && worker.story.traits != null)

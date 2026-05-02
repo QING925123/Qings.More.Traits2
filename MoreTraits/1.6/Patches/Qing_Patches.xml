@@ -1,17 +1,194 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!-- 商队类型 -->
+<!--
+
+轨道贸易商（Orbital）
+Orbital_Empire 帝国轨道商 
+Orbital_Exotic 稀有品轨道商 
+Orbital_CombatSupplier 军火商 
+Orbital_PirateMerchant 海盗/奴隶商 
+Orbital_BulkGoods 批发商 
+
+商队贸易商 - 外世界（Caravan_Outlander）
+Caravan_Outlander_Exotic 稀有品商队 
+Caravan_Outlander_PirateMerchant 海盗商队 
+Caravan_Outlander_CombatSupplier 军火商队 
+Caravan_Outlander_BulkGoods 批发商
+
+商队贸易商 - 新部落（Caravan_Neolithic）
+Caravan_Neolithic_WarMerchant 战争商人
+Caravan_Neolithic_Slaver 奴隶贩子
+Caravan_Neolithic_ShamanMerchant 萨满商人
+Caravan_Neolithic_BulkGoods 批发商
+
+商队贸易商 - 帝国（Caravan_Empire）
+Empire_Caravan_TraderGeneral 帝国总商
+Empire_Caravan_TributeCollector 贡金征收官
+
+访客贸易商（Visitor）
+Visitor_Outlander_Standard 外世界访客
+Visitor_Neolithic_Standard 新部落访客
+
+
+-->
+
 <Patch>
-  <!-- 添加到外世界稀有品贸易商 -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
-    <value>
+
+  <!-- 外世界稀有品批发商：一次性添加所有物品（Conditional安全写法） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+      <value>
       <li Class="StockGenerator_SingleDef">
-        <thingDef>TraitExtractor</thingDef>
-        <countRange>0~1</countRange>
+        <thingDef>QING_TraitModificationData</thingDef>
+        <countRange>5~25</countRange>
       </li>
-    </value>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_BulkGoods"]</xpath>
+      <value>
+        <stockGenerators>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitModificationData</thingDef>
+            <countRange>5~25</countRange>
+          </li>
+        </stockGenerators>
+      </value>
+    </nomatch>
+  </Operation>
+
+
+  <!-- 外世界稀有品贸易商：一次性添加所有物品（Conditional安全写法） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitExtractor</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitRemover</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+	  <li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitMutationAgent</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+	  <li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitDisk</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]</xpath>
+      <value>
+        <stockGenerators>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>TraitExtractor</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>TraitRemover</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitMutationAgent</thingDef>
+            <countRange>1~3</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitDisk</thingDef>
+            <countRange>1~3</countRange>
+          </li>
+        </stockGenerators>
+      </value>
+    </nomatch>
+  </Operation>
+
+
+
+  <!-- 轨道稀有品贸易商：一次性添加所有物品（Conditional安全写法） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+      <value>
+	 <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitExtractor</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>TraitRemover</thingDef>
+          <countRange>0~1</countRange>
+        </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitMutationAgent</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitDisk</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Orbital_Exotic"]</xpath>
+      <value>
+        <stockGenerators>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>TraitExtractor</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>TraitRemover</thingDef>
+            <countRange>0~1</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitMutationAgent</thingDef>
+            <countRange>1~3</countRange>
+          </li>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitDisk</thingDef>
+            <countRange>1~3</countRange>
+          </li>
+        </stockGenerators>
+      </value>
+    </nomatch>
   </Operation>
   
-  <!-- 添加到帝国贸易商 -->
+    <!-- 轨道批发商：一次性添加所有物品（Conditional安全写法） -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+      <value>
+        <li Class="StockGenerator_SingleDef">
+          <thingDef>QING_TraitModificationData</thingDef>
+          <countRange>5~25</countRange>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/TraderKindDef[defName="Orbital_BulkGoods"]</xpath>
+      <value>
+        <stockGenerators>
+          <li Class="StockGenerator_SingleDef">
+            <thingDef>QING_TraitModificationData</thingDef>
+            <countRange>5~25</countRange>
+          </li>
+        </stockGenerators>
+      </value>
+    </nomatch>
+  </Operation>
+  
+  
+  
+    <!-- 帝国贸易商：一次性添加所有物品 -->
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]</xpath>
     <match Class="PatchOperationAdd">
@@ -21,41 +198,19 @@
           <thingDef>TraitExtractor</thingDef>
           <countRange>0~1</countRange>
         </li>
-      </value>
-    </match>
-  </Operation>
-  
-  
-    <!-- 添加到外世界稀有品贸易商 -->
-  <Operation Class="PatchOperationAdd">
-    <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
-    <value>
-      <li Class="StockGenerator_SingleDef">
-        <thingDef>TraitRemover</thingDef>
-        <countRange>0~1</countRange>
-      </li>
-    </value>
-  </Operation>
-  
-  <!-- 添加到帝国贸易商 -->
-  <Operation Class="PatchOperationConditional">
-    <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]</xpath>
-    <match Class="PatchOperationAdd">
-      <xpath>/Defs/TraderKindDef[defName="Empire_Caravan_TraderGeneral"]/stockGenerators</xpath>
-      <value>
         <li Class="StockGenerator_SingleDef">
           <thingDef>TraitRemover</thingDef>
           <countRange>0~1</countRange>
         </li>
+		<li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitMutationAgent</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+		<li Class="StockGenerator_SingleDef">
+        <thingDef>QING_TraitDisk</thingDef>
+        <countRange>1~3</countRange>
+      </li>
       </value>
     </match>
   </Operation>
-  
-  
-
-
-  
-  
-  
 </Patch>
-

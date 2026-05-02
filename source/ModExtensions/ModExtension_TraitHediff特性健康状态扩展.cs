@@ -267,6 +267,28 @@ namespace QING_Traits
         /// </summary>
         public int minColonyWealth = -1;
 
+        // ========== 需求值条件 ==========
+
+        /// <summary>
+        /// 目标需求定义（NeedDef的defName）
+        /// </summary>
+        public string targetNeedDef;
+
+        /// <summary>
+        /// 需求值最小值（0-1之间）
+        /// </summary>
+        public float minNeedLevel = -1f;
+
+        /// <summary>
+        /// 需求值最大值（0-1之间）
+        /// </summary>
+        public float maxNeedLevel = 2f;
+
+        /// <summary>
+        /// 是否检测低于最小值（如饥饿、疲惫等）
+        /// </summary>
+        public bool checkBelowMin = false;
+
         /// <summary>
         /// 条件检测器ID列表
         /// 通过ConditionCheckerRegistry管理的条件检测器
@@ -325,7 +347,8 @@ namespace QING_Traits
             (requiredColonyTraits != null && requiredColonyTraits.Count > 0) ||
             minMood > -101f ||
             maxMood < 101f ||
-            minColonyWealth >= 0;
+            minColonyWealth >= 0 ||
+            !string.IsNullOrEmpty(targetNeedDef);
 
         /// <summary>
         /// 是否是范围效果

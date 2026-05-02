@@ -41,7 +41,7 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
             // 注册特性槽位修复与增强补丁
             // 明确指定参数类型，避免模糊匹配
             harmony.Patch(
-                AccessTools.Method(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), new Type[] { typeof(PawnGenerationRequest) }),
+                AccessTools.Method(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), [typeof(PawnGenerationRequest)]),
                 postfix: new HarmonyMethod(typeof(TraitSlotFixer), nameof(TraitSlotFixer.Postfix))
             );
         }
@@ -60,21 +60,36 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         [HarmonyPostfix]
         public static void Postfix(Pawn __result, PawnGenerationRequest request)
         {
-            if (__result?.story?.traits == null || Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult())
+            try
             {
-                return;
-            }
+                // 增强的空检查：确保所有必要组件都已初始化
+                if (__result == null || __result.story == null || __result.story.traits == null)
+                {
+                    return;
+                }
+                
+                // 检查ageTracker是否存在（某些特殊Pawn可能没有）
+                if (__result.ageTracker == null)
+                {
+                    return;
+                }
 
-            // 关键修复：只处理普通Pawn，任何特殊情况都跳过
-            // 避免影响其他mod的特殊特性添加方式（如黑龙公主、Alien Races等）
-            if (!IsNormalPawn(__result))
-            {
-                return;
-            }
+                // 状态检查：只在游戏运行状态或允许成人发育阶段处理
+                if (Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult())
+                {
+                    return;
+                }
 
-            // 获取Pawn的生物年龄（年）
-            int age = __result.ageTracker.AgeBiologicalYears;
-            bool biotechActive = ModsConfig.BiotechActive;
+                // 关键修复：只处理普通Pawn，任何特殊情况都跳过
+                // 避免影响其他mod的特殊特性添加方式（如黑龙公主、Alien Races、VTE等）
+                if (!IsNormalPawn(__result))
+                {
+                    return;
+                }
+
+                // 获取Pawn的生物年龄（年）
+                int age = __result.ageTracker.AgeBiologicalYears;
+                bool biotechActive = ModsConfig.BiotechActive;
             
             // 年龄分段处理
             bool isBaby = age < 1;
@@ -97,8 +112,8 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
             }
 
             // 分类特性：特殊特性（保留）和普通特性（可调整）
-            List<global::RimWorld.Trait> specialTraits = new List<global::RimWorld.Trait>();
-            List<global::RimWorld.Trait> regularTraits = new List<global::RimWorld.Trait>();
+            List<global::RimWorld.Trait> specialTraits = [];
+            List<global::RimWorld.Trait> regularTraits = [];
             
             foreach (global::RimWorld.Trait trait in __result.story.traits.allTraits)
             {
@@ -220,6 +235,16 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
                     }
                     attempts++;
                 }
+            }
+            }
+            catch (Exception ex)
+            {
+                // 关键修复：捕获所有异常，防止 TraitSlotFixer 导致 pawn 生成失败
+                // 这是最重要的修复！异常不能传播出去，否则会导致：
+                // 1. 派系领袖无法生成 → 袭击无法刷出或立刻离开
+                // 2. 快速开始时角色生成失败
+                // 3. 与VTE等mod冲突时崩溃
+                Log.Error($"[QING_Traits] TraitSlotFixer error (pawn generation will continue): {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -397,8 +422,8 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         }
         
         // 性取向特性定义名称集合
-        private static readonly HashSet<string> SexualityTraitDefNames = new HashSet<string>
-        {
+        private static readonly HashSet<string> SexualityTraitDefNames =
+        [
             "Gay",
             "Bisexual",
             "Asexual",
@@ -408,7 +433,7 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
             "BiAce",
             "Faithful",
             "Philanderer"
-        };
+        ];
     }
 
     public void Unpatch(Harmony harmony)
@@ -416,7 +441,7 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         // 移除特性槽位修复补丁
         // 明确指定参数类型，避免模糊匹配
         harmony.Unpatch(
-            AccessTools.Method(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), new Type[] { typeof(PawnGenerationRequest) }),
+            AccessTools.Method(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), [typeof(PawnGenerationRequest)]),
             HarmonyPatchType.Postfix,
             harmony.Id
         );

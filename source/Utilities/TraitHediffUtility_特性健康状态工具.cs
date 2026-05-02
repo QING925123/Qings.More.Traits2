@@ -28,8 +28,8 @@ namespace QING_Traits
             // 注册到新框架管理器
             GameComponent_HediffExtension.RegisterPawn(pawn);
 
-            if (Qing_Mod.Settings.ShowDebugLog)
-                Log.Message($"[HediffExtension] 注册特性健康状态: {pawn.LabelShort} - {trait.def.defName}");
+            // 日志已移除：避免大量重复日志刷屏
+            // 如需调试请使用其他更简洁的日志点
         }
 
         /// <summary>
@@ -51,8 +51,7 @@ namespace QING_Traits
             // 从新框架管理器中注销
             GameComponent_HediffExtension.UnregisterPawn(pawn, trait.def);
 
-            if (Qing_Mod.Settings.ShowDebugLog)
-                Log.Message($"[HediffExtension] 注销特性健康状态: {pawn.LabelShort} - {trait.def.defName}");
+            // 日志已移除：避免大量重复日志刷屏
         }
 
         /// <summary>

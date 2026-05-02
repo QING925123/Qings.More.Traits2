@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- ============================================= 简易医疗组件使用说明 ============================================= -->
-<!-- 组件名称: QING_SimpleHealing
-     组件类型: HediffCompProperties_QING_SimpleHealing
-     功能说明: 提供自动治疗伤口和重新生长身体部位的功能
+<!-- 
+     
+     【核心功能】
+     1. 伤口自动治疗：定期治疗Pawn身上的伤口
+     2. 身体部位再生：重新生长缺失的身体部位
+     3. 受伤即时护理（新增）：受到伤害时立即护理新产生的伤口（事件驱动）
      
      使用方法:
      1. 在HediffDef的comps列表中添加该组件
@@ -19,9 +22,23 @@
         - healthCheckInterval: 健康检查的间隔时间（帧数）
         - minSeverityThreshold: 最小严重程度阈值
      
+     【新增功能 v2.0】受伤即时护理（参考Polarisbloc TendPostDamage）
+     - tendOnDamage: 受伤时是否立即护理新伤口 (true/false，默认false)
+     - tendOnDamageQuality: 受伤护理的质量 (0.0-1.0，默认0.8表示80%质量)
+     
+     工作原理：
+     当Pawn受到伤害时，系统会自动检测5tick内产生的新伤口并立即进行护理。
+     这比传统的轮询检测响应更快，能显著减少感染风险。
+     适用于：战斗医疗兵、自愈型角色、高感染风险场景
+     
+     【状态显示 v2.0】CompLabelInBracketsExtra
+     在健康面板标签旁显示当前状态：
+     - ✅ : 角色完全健康，无需治疗
+     - 🩺{数量} : 正在治疗中的伤口数量
+     - 🔄{数量} : 正在再生的缺失部位数量
+     - 🩺{伤口数} 🔄{部位数} : 同时进行治疗和再生
 
 -->
-<!-- ============================================= 简易医疗组件范例 ============================================= -->
 <Defs>
 	<HediffDef>
 		<defName>QING_LifeSpring</defName>
@@ -35,12 +52,12 @@
 		<!-- 不能被治疗 -->
 		<initialSeverity>1</initialSeverity>
 		<comps>
-			<!-- 简化医疗组件 -->
+			<!-- 简化医疗组件（含v2.0新功能：受伤即时护理） -->
 			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
 				<!-- 治疗伤口配置 -->
 				<healWounds>true</healWounds>
 				<healWoundsInterval>600</healWoundsInterval>
-				<!-- 每x帧治疗一次 -->
+				<!-- 每10秒治疗一次 -->
 				<healWoundsAmount>0.08</healWoundsAmount>
 				<!-- 每次治疗8%的伤口严重程度 -->
 				<healWoundsSequential>false</healWoundsSequential>
@@ -51,7 +68,12 @@
 				<tendWounds>true</tendWounds>
 				<!-- 自动处理伤口护理 -->
 				<tendQuality>0.5</tendQuality>
-				<!-- 护理质量为100% -->
+				<!-- 护理质量为50% -->
+				<!-- 【新增 v2.0】受伤即时护理配置（参考Polarisbloc TendPostDamage） -->
+				<tendOnDamage>true</tendOnDamage>
+				<!-- 受伤时立即护理新伤口：启用 -->
+				<tendOnDamageQuality>0.8</tendOnDamageQuality>
+				<!-- 受伤护理质量：80%（高质量，减少感染风险） -->
 				<!-- 身体部位再生配置 -->
 				<regrowParts>false</regrowParts>
 				<regrowPartsInterval>300</regrowPartsInterval>
@@ -116,7 +138,6 @@
 			<li>
 				<statOffsets>
 					<GlobalLearningFactor>-1</GlobalLearningFactor>
-					<!--全局学习系数-->
 				</statOffsets>
 			</li>
 		</stages>

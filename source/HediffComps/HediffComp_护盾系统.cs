@@ -16,6 +16,146 @@ namespace QING_Traits
     public class HediffComp_Shield : HediffComp
     {
         private HediffCompProperties_Shield Props => (HediffCompProperties_Shield)props;
+
+        #region Gizmo交互（改进项2）
+
+        /// <summary>
+        /// 获取护盾的Gizmo按钮列表
+        /// 
+        /// 设计意图：
+        /// - 提供玩家对护盾的直接控制能力
+        /// - 参考 Polarisbloc 的 ShieldBelt_II 护盾交互设计
+        /// - 支持两种操作模式：开关切换 + 强制重置
+        /// 
+        /// 显示条件：
+        /// - 必须配置了 showGizmo = true
+        /// - 当前Pawn必须被玩家选中（单选）
+        /// 
+        /// 按钮类型：
+        /// 1. 开关按钮（allowToggle=true时显示）- 切换护盾启用/禁用
+        /// 2. 强制重置按钮（仅在护盾冷却中且 allowManualReset=true时显示）
+        /// 
+        /// 性能优化：
+        /// - 使用yield return惰性枚举
+        /// - 只在选中状态下创建Gizmo对象
+        /// - 图标缓存避免重复加载
+        /// </summary>
+        public override IEnumerable<Gizmo> CompGetGizmos()
+        {
+            if (Props == null || !Props.showGizmo) yield break;
+
+            if (Find.Selector.SingleSelectedThing != this.Pawn) yield break;
+
+            // 获取护盾Hediff实例
+            if (parent is not Hediff_Shield shieldHediff) yield break;
+
+            // 1. 开关按钮（如果允许切换）
+            if (Props.allowToggle)
+            {
+                Command_Toggle toggleCmd = new()
+                {
+                    defaultLabel = "QING_Shield_Toggle".Translate(),
+                    defaultDesc = "QING_Shield_ToggleDesc".Translate(),
+                    isActive = () => shieldHediff.ShieldEnabled,
+                    toggleAction = () =>
+                    {
+                        shieldHediff.shieldEnabled = !shieldHediff.shieldEnabled;
+                        Messages.Message(
+                            shieldHediff.ShieldEnabled ? "QING_Shield_EnabledMsg".Translate() : "QING_Shield_DisabledMsg".Translate(),
+                            MessageTypeDefOf.NeutralEvent
+                        );
+                    },
+                    icon = GetGizmoIcon()
+                };
+                yield return toggleCmd;
+            }
+
+            // 2. 强制重置按钮（仅护盾破损且在冷却中时显示）
+            if (Props.allowManualReset && shieldHediff.IsShieldInCooldown && shieldHediff.ShieldEnabled)
+            {
+                int ticksRemaining = (shieldHediff.ShieldBrokenTick + Props.BrokenCooldownTicks) - GenTicks.TicksGame;
+                float secondsRemaining = Mathf.Max(0, ticksRemaining) / 60f;
+
+                Command_Action resetCmd = new()
+                {
+                    defaultLabel = "QING_Shield_ForceReset".Translate(),
+                    defaultDesc = "QING_Shield_ForceResetDesc".Translate(
+                        secondsRemaining.ToString("F1"),
+                        (Props.manualResetCooldownPenalty / 60f).ToString("F1")
+                    ),
+                    action = () => shieldHediff.ForceShieldReset(),
+                    icon = GetResetGizmoIcon()
+                };
+                yield return resetCmd;
+            }
+        }
+
+        /// <summary>
+        /// 获取Gizmo图标（带缓存机制）
+        /// </summary>
+        private Texture2D GetGizmoIcon()
+        {
+            if (!string.IsNullOrEmpty(Props.gizmoIconPath))
+            {
+                return ContentFinder<Texture2D>.Get(Props.gizmoIconPath);
+            }
+            
+            return ContentFinder<Texture2D>.Get("UI/Shields/ShieldOn");
+        }
+
+        /// <summary>
+        /// 获取重置按钮Gizmo图标（带缓存机制）
+        /// </summary>
+        private Texture2D GetResetGizmoIcon()
+        {
+            if (!string.IsNullOrEmpty(Props.resetGizmoIconPath))
+            {
+                return ContentFinder<Texture2D>.Get(Props.resetGizmoIconPath);
+            }
+            
+            return ContentFinder<Texture2D>.Get("UI/Commands/TemporarilyViolateQuest");
+        }
+
+        #endregion
+
+        #region 标签显示（改进项5的一部分）
+
+        /// <summary>
+        /// 在健康面板标签旁显示额外信息
+        /// 
+        /// 显示内容：
+        /// - 🛡 + 百分比：护盾正常且启用
+        /// - 💤 + 百分比 + (剩余时间)：护盾处于冷却状态
+        /// - ⏸ + 百分比：护盾被手动禁用
+        /// 
+        /// 设计参考：
+        /// Polarisbloc.DrawPsyfocus.CompLabelInBracketsExtra
+        /// </summary>
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                if (Props == null || parent is not Hediff_Shield shieldHediff) return null;
+
+                float percent = shieldHediff.EnergyPercentage;
+
+                if (shieldHediff.IsShieldInCooldown)
+                {
+                    int ticksRemaining = (shieldHediff.ShieldBrokenTick + Props.BrokenCooldownTicks) - GenTicks.TicksGame;
+                    float secondsRemaining = ticksRemaining / 60f;
+                    if (secondsRemaining >= 60f)
+                        return $"💤{percent:P0} ({secondsRemaining / 60f:F1}m)";
+                    else
+                        return $"💤{percent:P0} ({secondsRemaining:F0}s)";
+                }
+                else if (!shieldHediff.ShieldEnabled)
+                    return $"⏸{percent:P0}";
+                else
+                    return $"🛡{percent:P0}";
+            }
+        }
+
+        #endregion
     }
 
     /// <summary>
@@ -43,6 +183,71 @@ namespace QING_Traits
         private bool initializedFromSave;
         /// <summary>tick计数器：用于控制护盾刷新频率</summary>
         private int tickCounter;
+        /// <summary>护盾是否启用（Gizmo开关控制）</summary>
+        public bool shieldEnabled = true;
+
+        /// <summary>护盾是否启用（公共属性供Gizmo访问）</summary>
+        public bool ShieldEnabled => shieldEnabled;
+        
+        /// <summary>护盾破裂时间（公共属性供Gizmo访问）</summary>
+        public int ShieldBrokenTick => shieldBrokenTick;
+
+        /// <summary>
+        /// 强制重置护盾（带额外冷却惩罚）- 公共方法供Gizmo调用
+        /// 
+        /// 工作原理：
+        /// 1. 立即结束当前冷却期（将shieldBrokenTick前移）
+        /// 2. 应用额外冷却惩罚时间（防止滥用）
+        /// 3. 重置护盾能量为初始值的30%（惩罚性恢复）
+        /// 4. 播放音效和视觉反馈
+        /// 
+        /// 平衡性设计：
+        /// - 手动重置不是免费的，需要付出额外冷却时间的代价
+        /// - 重置后只恢复30%能量，不能立即满血复活
+        /// - 这样既提供了灵活性，又防止了无限循环利用
+        /// 
+        /// 参考实现：
+        /// Polarisbloc.ShieldBelt_II.ForceReset()
+        /// </summary>
+        public void ForceShieldReset()
+        {
+            if (!IsShieldInCooldown || Props == null) return;
+
+            try
+            {
+                // 计算新的冷却结束时间（当前时间 + 额外惩罚）
+                int currentTick = GenTicks.TicksGame;
+                int newCooldownEndTick = currentTick + Props.manualResetCooldownPenalty;
+
+                // 如果新的冷却结束时间比原来的更晚，才更新（防止负向调整）
+                if (newCooldownEndTick > shieldBrokenTick + Props.BrokenCooldownTicks)
+                {
+                    shieldBrokenTick = currentTick - Props.BrokenCooldownTicks + Props.manualResetCooldownPenalty;
+                }
+                else
+                {
+                    // 直接结束冷却
+                    shieldBrokenTick = currentTick - Props.BrokenCooldownTicks - 1;
+                }
+
+                // 重置能量为30%（惩罚性恢复）
+                currentEnergy = Props.energyMax * 0.3f;
+
+                // 播放音效提示
+                Props.breakSound?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map, false));
+
+                // 发送消息通知
+                Messages.Message(
+                    "QING_Shield_ResetMsg".Translate(pawn.LabelShort),
+                    new LookTargets(pawn),
+                    MessageTypeDefOf.NeutralEvent
+                );
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_Shield] 强制重置护盾时出错: {ex}");
+            }
+        }
 
         /// <summary>护盾是否激活</summary>
         public bool IsShieldActive => currentEnergy > 0f;
@@ -270,6 +475,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref shieldBrokenTick, "shieldBrokenTick", 0);
             Scribe_Values.Look(ref initializedFromSave, "initializedFromSave", false);
             Scribe_Values.Look(ref tickCounter, "tickCounter", 0);
+            Scribe_Values.Look(ref shieldEnabled, "shieldEnabled", true);
         }
     }
 

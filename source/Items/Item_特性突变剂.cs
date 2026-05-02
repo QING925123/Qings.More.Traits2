@@ -189,7 +189,8 @@ namespace QING_Traits
             if (Traits.Count > 0)
             {
                 // 连接所有特性名称，并剥离标签，防止地图乱码
-                string traitLabels = string.Join(", ", Traits.Select(t => t.LabelCap.StripTags()));
+                // 空引用保护：过滤null的Trait和LabelCap，再进行连接
+                string traitLabels = string.Join(", ", Traits.Where(t => t != null && t.LabelCap != null).Select(t => t.LabelCap.StripTags()));
                 return $"{label} ({traitLabels})";
             }
             return label;
@@ -204,8 +205,12 @@ namespace QING_Traits
                 sb.Append("QING_Inspector_MutateSequences".Translate());
                 for (int i = 0; i < Traits.Count; i++)
                 {
-                    // 此处也剥离标签，保持检视栏整洁
-                    sb.Append(Traits[i].LabelCap.StripTags());
+                    // 空引用保护：检查Trait对象和LabelCap是否为null
+                    if (Traits[i] != null && Traits[i].LabelCap != null)
+                    {
+                        // 此处也剥离标签，保持检视栏整洁
+                        sb.Append(Traits[i].LabelCap.StripTags());
+                    }
                     if (i < Traits.Count - 1) sb.Append(", ");
                 }
                 return sb.ToString();
@@ -222,8 +227,11 @@ namespace QING_Traits
 
             foreach (var t in Traits)
             {
+                // 空引用保护：跳过无效的Trait对象
+                if (t == null || t.def == null) continue;
+
                 // 关键修复：剥离标签并支持自定义颜色，防止嵌套冲突
-                string cleanName = t.LabelCap.StripTags();
+                string cleanName = t.LabelCap?.StripTags() ?? t.def.label ?? "Unknown";
                 string key = $"{t.def.defName}_{t.Degree}";
 
                 Color displayColor = new(0.53f, 1f, 0.53f); // 默认淡绿色
@@ -235,43 +243,63 @@ namespace QING_Traits
                 sb.Append("\n\n- " + cleanName.Colorize(displayColor));
 
                 // 1. 基础描述
-                string desc = t.def.DataAtDegree(t.Degree).description;
-                sb.Append("\n   <i>" + LogUtil.FormatDescription(desc) + "</i>");
-
-                // 2. 数值加成信息 (仿照 TipString)
-                TraitDegreeData data = t.CurrentData;
-
-                // 技能加成
-                if (data.skillGains.Count > 0)
+                TraitDegreeData degreeData = t.def.DataAtDegree(t.Degree);
+                if (degreeData != null)
                 {
-                    foreach (var sg in data.skillGains)
+                    string desc = degreeData.description;
+                    if (!string.IsNullOrEmpty(desc))
                     {
-                        sb.Append("\n   · " + sg.skill.LabelCap + ": " + sg.amount.ToStringWithSign());
+                        sb.Append("\n   <i>" + LogUtil.FormatDescription(desc) + "</i>");
                     }
-                }
 
-                // 属性偏移
-                if (data.statOffsets != null)
-                {
-                    foreach (var offset in data.statOffsets)
+                    // 2. 数值加成信息 (仿照 TipString)
+                    TraitDegreeData data = t.CurrentData;
+
+                    // 空引用保护：检查CurrentData是否为null
+                    if (data != null)
                     {
-                        sb.Append("\n   · " + offset.stat.LabelCap + ": " + offset.ValueToStringAsOffset);
-                    }
-                }
+                        // 技能加成
+                        if (data.skillGains != null && data.skillGains.Count > 0)
+                        {
+                            foreach (var sg in data.skillGains)
+                            {
+                                if (sg != null && sg.skill != null)
+                                {
+                                    sb.Append("\n   · " + sg.skill.LabelCap + ": " + sg.amount.ToStringWithSign());
+                                }
+                            }
+                        }
 
-                // 属性系数
-                if (data.statFactors != null)
-                {
-                    foreach (var factor in data.statFactors)
-                    {
-                        sb.Append("\n   · " + factor.stat.LabelCap + ": " + factor.ToStringAsFactor);
-                    }
-                }
+                        // 属性偏移
+                        if (data.statOffsets != null)
+                        {
+                            foreach (var offset in data.statOffsets)
+                            {
+                                if (offset != null && offset.stat != null)
+                                {
+                                    sb.Append("\n   · " + offset.stat.LabelCap + ": " + offset.ValueToStringAsOffset);
+                                }
+                            }
+                        }
 
-                // 饥饿速率等特殊属性
-                if (!Mathf.Approximately(data.hungerRateFactor, 1f))
-                {
-                    sb.Append("\n   · " + "HungerRate".Translate().CapitalizeFirst() + ": " + data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor));
+                        // 属性系数
+                        if (data.statFactors != null)
+                        {
+                            foreach (var factor in data.statFactors)
+                            {
+                                if (factor != null && factor.stat != null)
+                                {
+                                    sb.Append("\n   · " + factor.stat.LabelCap + ": " + factor.ToStringAsFactor);
+                                }
+                            }
+                        }
+
+                        // 饥饿速率等特殊属性
+                        if (!Mathf.Approximately(data.hungerRateFactor, 1f))
+                        {
+                            sb.Append("\n   · " + "HungerRate".Translate().CapitalizeFirst() + ": " + data.hungerRateFactor.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Factor));
+                        }
+                    }
                 }
             }
 

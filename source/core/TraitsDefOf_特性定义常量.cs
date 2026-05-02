@@ -9,7 +9,6 @@ namespace QING_Traits
     {
         // 健康状态
         public static HediffDef SunlightDiscomfort;
-        public static HediffDef Bloodforge;
         public static HediffDef QING_AcidErosion;
 
         public static HediffDef QING_MechanistNetworkResonance;

@@ -30,13 +30,13 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 海洋地形定义集合
         /// </summary>
-        private static readonly HashSet<TerrainDef> SeaTerrain = new()
-        {
+        private static readonly HashSet<TerrainDef> SeaTerrain =
+        [
             TerrainDefOf.WaterMovingChestDeep,
             TerrainDefOf.WaterMovingShallow,
             TerrainDefOf.WaterOceanDeep,
             TerrainDefOf.WaterOceanShallow,
-        };
+        ];
 
         /// <summary>
         /// 检测模式
@@ -66,17 +66,12 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case SeaCheckMode.MapHasSea:
-                    return CheckMapHasSea(context);
-
-                case SeaCheckMode.NearbySea:
-                    return CheckNearbySea(context);
-
-                default:
-                    return false;
-            }
+                SeaCheckMode.MapHasSea => CheckMapHasSea(context),
+                SeaCheckMode.NearbySea => CheckNearbySea(context),
+                _ => false,
+            };
         }
 
         /// <summary>

@@ -54,17 +54,12 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            switch (Mode)
+            return Mode switch
             {
-                case MountainCheckMode.MapHasMountain:
-                    return CheckMapHasMountain(context);
-
-                case MountainCheckMode.NearbyMountain:
-                    return CheckNearbyMountain(context);
-
-                default:
-                    return false;
-            }
+                MountainCheckMode.MapHasMountain => CheckMapHasMountain(context),
+                MountainCheckMode.NearbyMountain => CheckNearbyMountain(context),
+                _ => false,
+            };
         }
 
         /// <summary>

@@ -59,8 +59,8 @@ namespace QING_Traits.PatchSystem.EventSystem
         /// <param name="gameEvent">事件实例</param>
         public void TriggerEvent<T>(T gameEvent) where T : IGameEvent
         {
-            // 检查缓存，避免重复处理
-            string eventKey = $"{gameEvent.GetType().Name}_{gameEvent.GetHashCode()}";
+            // 优化：使用事件自带的确定性去重键，替代不可靠的 GetHashCode()
+            string eventKey = gameEvent.GetDeduplicationKey();
             if (!cacheManager.ShouldProcessEvent(eventKey))
             {
                 return;
@@ -164,6 +164,12 @@ namespace QING_Traits.PatchSystem.EventSystem
     /// </summary>
     public interface IGameEvent
     {
+        /// <summary>
+        /// 获取事件的确定性去重键
+        /// 用于防止同一事件在短时间内被重复处理
+        /// 格式：事件类型_PawnID_关键字段
+        /// </summary>
+        string GetDeduplicationKey();
     }
     
     /// <summary>
@@ -310,6 +316,8 @@ namespace QING_Traits.PatchSystem.EventSystem
     {
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
+
+        public string GetDeduplicationKey() => $"TraitAdded_{Pawn?.ThingID ?? "null"}_{Trait?.def?.defName ?? "null"}";
     }
 
     /// <summary>
@@ -319,6 +327,8 @@ namespace QING_Traits.PatchSystem.EventSystem
     {
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
+
+        public string GetDeduplicationKey() => $"TraitRemoved_{Pawn?.ThingID ?? "null"}_{Trait?.def?.defName ?? "null"}";
     }
 
     /// <summary>
@@ -329,6 +339,8 @@ namespace QING_Traits.PatchSystem.EventSystem
         public Pawn Pawn { get; } = pawn;
         public DamageInfo? DamageInfo { get; } = damageInfo;
         public Pawn Killer { get; } = killer;
+
+        public string GetDeduplicationKey() => $"PawnKilled_{Pawn?.ThingID ?? "null"}";
     }
 
     /// <summary>
@@ -337,6 +349,8 @@ namespace QING_Traits.PatchSystem.EventSystem
     public class PawnResurrectedEvent(Pawn pawn) : IGameEvent
     {
         public Pawn Pawn { get; } = pawn;
+
+        public string GetDeduplicationKey() => $"PawnResurrected_{Pawn?.ThingID ?? "null"}";
     }
 
     /// <summary>
@@ -347,6 +361,8 @@ namespace QING_Traits.PatchSystem.EventSystem
         public Pawn Instigator { get; } = instigator;
         public Pawn Target { get; } = target;
         public DamageWorker.DamageResult DamageResult { get; } = damageResult;
+
+        public string GetDeduplicationKey() => $"MeleeAttack_{Instigator?.ThingID ?? "null"}_{Target?.ThingID ?? "null"}";
     }
 
     /// <summary>
@@ -357,6 +373,8 @@ namespace QING_Traits.PatchSystem.EventSystem
         public Pawn Instigator { get; } = instigator;
         public Pawn Target { get; } = target;
         public DamageWorker.DamageResult DamageResult { get; } = damageResult;
+
+        public string GetDeduplicationKey() => $"RangedAttack_{Instigator?.ThingID ?? "null"}_{Target?.ThingID ?? "null"}";
     }
 
     /// <summary>
@@ -367,6 +385,8 @@ namespace QING_Traits.PatchSystem.EventSystem
         public Pawn Pawn { get; } = pawn;
         public Map Map { get; } = map;
         public bool RespawningAfterLoad { get; } = respawningAfterLoad;
+
+        public string GetDeduplicationKey() => $"PawnSpawned_{Pawn?.ThingID ?? "null"}";
     }
 
     #endregion
@@ -386,6 +406,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                 TraitAbilityUtility.OnTraitAdded(e.Pawn, e.Trait);
                 TraitHediffUtility.OnTraitAdded(e.Pawn, e.Trait);
                 Qing_MessagePatcher.OnTraitAdded(e.Pawn, e.Trait);
+                TraitWorkerDispatch.OnTraitAdded(e.Pawn, e.Trait);
             }
         }
     }
@@ -402,6 +423,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                 // 处理特性移除逻辑
                 TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
                 TraitHediffUtility.OnTraitRemoved(e.Pawn, e.Trait);
+                TraitWorkerDispatch.OnTraitRemoved(e.Pawn, e.Trait);
             }
         }
     }

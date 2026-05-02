@@ -41,7 +41,7 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             // 使用缓存系统优化：批量检查所有要求的特性
-            var colonyTraits = QING_TraitCache.HasTraitsInColony(RequiredTraitDefNames.ToArray());
+            var colonyTraits = QING_TraitCache.HasTraitsInColony([.. RequiredTraitDefNames]);
 
             if (!RequireAll)
             {

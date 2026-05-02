@@ -33,7 +33,7 @@ namespace QING_Traits
         {
             try
             {
-                Log.Message($"[QING.DeathCycle] HandlePawnDestroy 开始 - Pawn: {__instance?.LabelShort ?? "null"}, mode: {mode}");
+                LogUtil.Message($"[QING.DeathCycle] HandlePawnDestroy 开始 - Pawn: {__instance?.LabelShort ?? "null"}, mode: {mode}");
                 
                 if (__instance == null) return;
                 if (__instance.Destroyed) return;
@@ -41,9 +41,9 @@ namespace QING_Traits
                 if (!QING_TraitCache.HasTrait(__instance, "QING_SJXH")) return;
 
                 // 强制处理，移除已处理检查
-                Log.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理: {__instance.LabelShort}");
+                LogUtil.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理: {__instance.LabelShort}");
                 ProcessDeathCycle(__instance);
-                Log.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理完成: {__instance.LabelShort}");
+                LogUtil.Message($"[QING.DeathCycle] HandlePawnDestroy - 处理完成: {__instance.LabelShort}");
             }
             catch (Exception ex)
             {
@@ -51,47 +51,47 @@ namespace QING_Traits
             }
         }
 
-        private static void HandleCorpseSpawn(Corpse __instance, Map map, bool respawningAfterLoad)
+        private static void HandleCorpseSpawn(Corpse __instance, bool respawningAfterLoad)
         {
             try
             {
-                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup 开始 - respawningAfterLoad: {respawningAfterLoad}");
+                LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup 开始 - respawningAfterLoad: {respawningAfterLoad}");
                 
                 if (__instance == null)
                 {
-                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - __instance 为 null");
+                    LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - __instance 为null");
                     return;
                 }
                 if (respawningAfterLoad)
                 {
-                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 存档加载，跳过");
+                    LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 存档加载，跳过");
                     return;
                 }
 
                 var innerPawn = __instance.InnerPawn;
-                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn: {innerPawn?.LabelShort ?? "null"}");
+                LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn: {innerPawn?.LabelShort ?? "null"}");
                 
                 if (innerPawn == null)
                 {
-                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn 为 null");
+                    LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - InnerPawn 为null");
                     return;
                 }
                 if (!innerPawn.RaceProps.Humanlike)
                 {
-                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 不是人类");
+                    LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 不是人类");
                     return;
                 }
                 
-                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - story: {innerPawn.story != null}, traits: {innerPawn.story?.traits != null}");
+                LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - story: {innerPawn.story != null}, traits: {innerPawn.story?.traits != null}");
                 
                 if (!QING_TraitCache.HasTrait(innerPawn, "QING_SJXH"))
                 {
-                    Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 没有死境循环特性");
+                    LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 没有死境循环特性");
                     return;
                 }
 
                 // 强制处理，移除已处理检查
-                Log.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 处理: {innerPawn.LabelShort}");
+                LogUtil.Message($"[QING.DeathCycle] Corpse.SpawnSetup - 处理: {innerPawn.LabelShort}");
                 ProcessDeathCycle(innerPawn);
             }
             catch (Exception ex)
@@ -100,7 +100,7 @@ namespace QING_Traits
             }
         }
 
-        private static void HandleDeathCycle(Pawn __instance, DamageInfo? dinfo, Hediff exactCulprit)
+        private static void HandleDeathCycle(Pawn __instance)
         {
             try
             {
@@ -110,7 +110,7 @@ namespace QING_Traits
                 if (!QING_TraitCache.HasTrait(__instance, "QING_SJXH")) return;
 
                 // 强制处理，移除已处理检查
-                Log.Message($"[QING.DeathCycle] Pawn.Kill - 处理: {__instance.LabelShort}");
+                LogUtil.Message($"[QING.DeathCycle] Pawn.Kill - 处理: {__instance.LabelShort}");
                 ProcessDeathCycle(__instance);
             }
             catch (Exception ex)
@@ -119,7 +119,7 @@ namespace QING_Traits
             }
         }
 
-        private static void Pawn_PreApplyDamage_Postfix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed)
+        private static void Pawn_PreApplyDamage_Postfix(Pawn __instance, ref DamageInfo dinfo)
         {
             try
             {
@@ -130,7 +130,7 @@ namespace QING_Traits
                 if (__instance.Dead)
                 {
                     // 强制处理，移除已处理检查
-                    Log.Message($"[QING.DeathCycle] PreApplyDamage - 处理: {__instance.LabelShort}, 伤害来源: {dinfo.Def?.label ?? "未知"}");
+                    LogUtil.Message($"[QING.DeathCycle] PreApplyDamage - 处理: {__instance.LabelShort}, 伤害来源: {dinfo.Def?.label ?? "未知"}");
                     ProcessDeathCycle(__instance);
                 }
             }
@@ -142,13 +142,13 @@ namespace QING_Traits
 
         private static void ProcessDeathCycle(Pawn pawn)
         {
-            Log.Message($"[QING.DeathCycle] ProcessDeathCycle 开始 - Pawn: {pawn?.LabelShort ?? "null"}");
+            LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle 开始 - Pawn: {pawn?.LabelShort ?? "null"}");
             
             if (pawn == null) return;
             if (!pawn.RaceProps.Humanlike) return;
             if (!QING_TraitCache.HasTrait(pawn, "QING_SJXH")) return;
 
-            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 当前特性数量: {pawn.story.traits.allTraits.Count}");
+            LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle - 当前特性数量: {pawn.story.traits.allTraits.Count}");
 
             var possibleTraits = DefDatabase<TraitDef>.AllDefsListForReading
                 .Where(t =>
@@ -159,11 +159,11 @@ namespace QING_Traits
 
             possibleTraits = [.. possibleTraits.Where(t => t.degreeDatas.Any(d => d.commonality > 0))];
 
-            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 可用特性数量: {possibleTraits.Count}");
+            LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle - 可用特性数量: {possibleTraits.Count}");
 
             if (!possibleTraits.Any())
             {
-                Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 没有可用特性");
+                LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle - 没有可用特性");
                 Messages.Message(
                     NoTraitsAvailableKey.Translate(pawn.LabelShort),
                     pawn,
@@ -186,20 +186,13 @@ namespace QING_Traits
                 traitDisplayName = tempTrait.LabelCap;
             }
 
-            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 添加特性: {newTrait.defName}, degree: {degree}");
+            LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle - 添加特性: {newTrait.defName}, degree: {degree}");
 
             var trait = new Trait(newTrait, degree);
             
-            if (pawn.story.traits.allTraits == null)
-            {
-                pawn.story.traits.allTraits = [];
-                Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 初始化 allTraits 列表");
-            }
-            
-            pawn.story.traits.allTraits.Add(trait);
-            trait.pawn = pawn;
+            pawn.story.traits.GainTrait(trait, false);
 
-            Log.Message($"[QING.DeathCycle] ProcessDeathCycle - 特性添加后数量: {pawn.story.traits.allTraits.Count}");
+            LogUtil.Message($"[QING.DeathCycle] ProcessDeathCycle - 特性添加后数量: {pawn.story.traits.allTraits.Count}");
 
             if (degree != 0)
             {

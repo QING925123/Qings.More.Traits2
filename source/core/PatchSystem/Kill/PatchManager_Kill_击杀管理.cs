@@ -8,7 +8,7 @@ namespace QING_Traits.PatchSystem.Kill
 {
     /// <summary>
     /// 击杀管理模块 - 统一处理所有与Pawn死亡相关的补丁
-    /// 包括：血淬锻造击杀计数、心慈手软心情惩罚、机械师网络缓存清理
+    /// 包括：心慈手软心情惩罚、机械师网络缓存清理
     /// </summary>
     public class PatchManager_Kill_击杀管理 : IPatchModule
     {
@@ -63,7 +63,7 @@ namespace QING_Traits.PatchSystem.Kill
             {
                 if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
-                // 触发殖民者死亡事件
+                // 触发殖民者死亡事件（事件总线）
                 Pawn killer = null;
                 if (dinfo.HasValue && dinfo.Value.Instigator is Pawn instigator)
                 {
@@ -71,12 +71,15 @@ namespace QING_Traits.PatchSystem.Kill
                 }
 
                 Qing_EventManager.Instance?.TriggerEvent(new PawnKilledEvent(__instance, dinfo, killer));
+
+                // 分发到 TraitWorker v2.0 框架
+                TraitWorkerDispatch.OnPawnKilled(__instance, dinfo);
             }
 
             /// <summary>
             /// 后置补丁：在小人死亡完成后进行处理
             /// 统一入口：所有需要监听 Pawn.Kill 事件的逻辑都在这里分发
-            /// 包括：血淬锻造击杀计数、心慈手软心情惩罚、机械师网络缓存清理
+            /// 包括：心慈手软心情惩罚、机械师网络缓存清理
             /// </summary>
             public static void Kill_Post(Pawn __instance, DamageInfo? dinfo)
             {
@@ -98,17 +101,7 @@ namespace QING_Traits.PatchSystem.Kill
                 if (dinfo == null) return;
                 if (dinfo.Value.Instigator is not Pawn killer) return;
 
-                // ===== 2. 血淬锻造：击杀计数处理 =====
-                try
-                {
-                    HediffComp_Bloodforge.TryProcessKill(killer, __instance);
-                }
-                catch (Exception ex)
-                {
-                    LogUtil.Error($"[QING_Traits] [Kill模块] 血淬锻造击杀处理异常: {ex.Message}");
-                }
-
-                // ===== 3. 心慈手软：杀人心情惩罚 =====
+                // ===== 2. 心慈手软：杀人心情惩罚 =====
                 try
                 {
                     HeartSoft_KillHandler.TryProcessKill(killer, __instance);
@@ -131,8 +124,11 @@ namespace QING_Traits.PatchSystem.Kill
                 _ = __instance;
                 if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
 
-                // 触发殖民者复活事件
+                // 触发殖民者复活事件（事件总线）
                 Qing_EventManager.Instance?.TriggerEvent(new PawnResurrectedEvent(___pawn));
+
+                // 分发到 TraitWorker v2.0 框架
+                TraitWorkerDispatch.OnPawnResurrected(___pawn);
             }
         }
     }

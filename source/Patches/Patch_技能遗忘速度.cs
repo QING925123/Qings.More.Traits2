@@ -4,16 +4,25 @@ using Verse;
 using System.Reflection.Emit;
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.Utilities;
 
 namespace QING_Traits.Patches
 {
+    /// <summary>
+    /// 技能遗忘速度补丁
+    /// 当VSE（Vanilla Skills Expanded）未加载时，应用自定义的遗忘速度计算
+    /// </summary>
     [StaticConstructorOnStartup]
     public static class Patch_技能遗忘速度
     {
-        private static bool HasVSEMod => ModsConfig.IsActive("OskarPotocki.VanillaSkillsExpanded");
+        /// <summary>
+        /// VSE是否加载（使用统一的模组检测工具）
+        /// </summary>
+        private static bool HasVSEMod => ModDetectionUtility.IsVSELoaded;
 
         static Patch_技能遗忘速度()
         {
+            // 当VSE未加载时，应用我们的遗忘速度计算
             if (!HasVSEMod)
             {
                 Qing_PatchManager.Qing_EventSystem.OnSkillForgetRateCalculated += OnSkillForgetRateCalculated;
@@ -24,6 +33,7 @@ namespace QING_Traits.Patches
         {
             try
             {
+                // 如果VSE已加载，不处理（VSE有自己的遗忘系统）
                 if (HasVSEMod || skillRecord == null)
                 {
                     return null;

@@ -44,7 +44,7 @@ namespace QING_Traits.ConditionCheckers
             // 优先使用 RequiredGameConditionDefs
             if (RequiredGameConditionDefs != null && RequiredGameConditionDefs.Count > 0)
             {
-                List<string> activeConditions = new List<string>();
+                List<string> activeConditions = [];
 
                 foreach (var conditionDef in RequiredGameConditionDefs)
                 {
@@ -77,7 +77,7 @@ namespace QING_Traits.ConditionCheckers
             if (RequiredGameConditions == null || RequiredGameConditions.Count == 0)
                 return false;
 
-            List<string> activeConditions2 = new List<string>();
+            List<string> activeConditions2 = [];
 
             foreach (var conditionDefName in RequiredGameConditions)
             {

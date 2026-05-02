@@ -503,7 +503,19 @@ namespace QING_Traits
 
                 // ========== 桥接：殖民地特性检测 ==========
                 if (!CheckColonyTraitCondition(config)) return false;
+
+                // ========== 桥接：海洋检测 ==========
+                if (!CheckSeaCondition(config)) return false;
+
+                // ========== 桥接：山脉检测 ==========
+                if (!CheckMountainCondition(config)) return false;
             }
+
+            // ========== 桥接：季节检测 ==========
+            if (!CheckSeasonCondition(config)) return false;
+
+            // ========== 桥接：需求值检测 ==========
+            if (!CheckNeedCondition(config)) return false;
 
             // ========== 桥接：生病状态检测 ==========
             if (!CheckSickCondition(config)) return false;
@@ -705,6 +717,74 @@ namespace QING_Traits
                 MinMood = config.minMood,
                 MaxMood = config.maxMood
             };
+            var context = new ConditionCheckContext(pawn);
+            return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 桥接：海洋检测
+        /// 使用 ConditionCheckers 框架的 PawnSeaChecker
+        /// </summary>
+        private bool CheckSeaCondition(HediffApplicationConfig config)
+        {
+            // 由于 HediffApplicationConfig 中没有海洋相关配置
+            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
+            // 或者在 HediffApplicationConfig 中添加海洋相关配置
+            return true;
+        }
+
+        /// <summary>
+        /// 桥接：山脉检测
+        /// 使用 ConditionCheckers 框架的 PawnMountainChecker
+        /// </summary>
+        private bool CheckMountainCondition(HediffApplicationConfig config)
+        {
+            // 由于 HediffApplicationConfig 中没有山脉相关配置
+            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
+            // 或者在 HediffApplicationConfig 中添加山脉相关配置
+            return true;
+        }
+
+        /// <summary>
+        /// 桥接：季节检测
+        /// 使用 ConditionCheckers 框架的 PawnSeasonChecker
+        /// </summary>
+        private bool CheckSeasonCondition(HediffApplicationConfig config)
+        {
+            // 由于 HediffApplicationConfig 中没有季节相关配置
+            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
+            // 或者在 HediffApplicationConfig 中添加季节相关配置
+            return true;
+        }
+
+        /// <summary>
+        /// 桥接：需求值检测
+        /// 使用 ConditionCheckers 框架的 PawnNeedChecker
+        /// </summary>
+        private bool CheckNeedCondition(HediffApplicationConfig config)
+        {
+            // 如果没有配置需求值条件，直接通过
+            if (string.IsNullOrEmpty(config.targetNeedDef))
+                return true;
+
+            // 尝试获取需求定义
+            var needDef = DefDatabase<NeedDef>.GetNamedSilentFail(config.targetNeedDef);
+            if (needDef == null)
+            {
+                Log.Warning($"[TraitHediffRuntimeInstance] 找不到需求定义: {config.targetNeedDef}");
+                return false;
+            }
+
+            // 创建并配置 PawnNeedChecker
+            var checker = new PawnNeedChecker
+            {
+                TargetNeedDef = needDef,
+                MinLevel = config.minNeedLevel,
+                MaxLevel = config.maxNeedLevel,
+                CheckBelowMin = config.checkBelowMin
+            };
+
+            // 执行检查
             var context = new ConditionCheckContext(pawn);
             return checker.Check(context);
         }

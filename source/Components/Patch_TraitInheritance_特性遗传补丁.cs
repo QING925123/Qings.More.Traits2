@@ -18,10 +18,7 @@ namespace QING_Traits
         /// 出生结果处理后的Postfix补丁
         /// </summary>
         private static void Postfix(Thing __result,
-            List<GeneDef> genes, Pawn geneticMother, Thing birtherThing, Pawn father = null,
-            LordJob_Ritual lordJobRitual = null, RitualRoleAssignments assignments = null,
-            bool preventLetter = false,
-            Pawn surrogate = null)
+            Pawn geneticMother, Pawn father = null)
         {
             // 检查特性遗传功能是否开启
             if (!Qing_Mod.Settings.TraitInheritanceEnabled)

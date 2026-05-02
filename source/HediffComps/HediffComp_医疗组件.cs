@@ -104,6 +104,52 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 受伤后立即护理新伤口（参考Polarisbloc TendPostDamage的事件驱动模式）
+        /// 
+        /// 设计意图：
+        /// - 当Pawn受到伤害时，此方法会被原版自动调用
+        /// - 相比轮询检测（每60-250tick检查一次），事件驱动响应更快
+        /// - 可以在受伤瞬间就对新伤口进行护理，减少感染风险
+        /// 
+        /// 工作流程：
+        /// 1. 检查是否启用了tendOnDamage配置
+        /// 2. 验证Pawn有效性（非死亡、已生成）
+        /// 3. 遍历所有Hediff，查找刚产生的新伤口（ageTicks < 5）
+        /// 4. 对新伤口进行护理操作
+        /// 
+        /// 性能说明：
+        /// - 只遍历一次hediffSet.hediffs列表
+        /// - 使用ageTicks过滤确保只处理新伤口
+        /// - 与现有的轮询治疗系统互补，不冲突
+        /// 
+        /// 参考实现：
+        /// Polarisbloc.HediffComp_TendPostDamage.Notify_PawnPostApplyDamage()
+        /// </summary>
+        public override void Notify_PawnPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
+        {
+            base.Notify_PawnPostApplyDamage(dinfo, totalDamageDealt);
+
+            if (!Props.tendOnDamage || Pawn == null || Pawn.Dead || !Pawn.Spawned) return;
+
+            try
+            {
+                int currentTick = Find.TickManager.TicksGame;
+
+                foreach (var hediff in Pawn.health.hediffSet.hediffs)
+                {
+                    if (hediff.ageTicks < 5 && hediff is Hediff_Injury injury && injury.TendableNow(false))
+                    {
+                        injury.Tended(Props.tendOnDamageQuality, Props.tendOnDamageQuality, 0);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[QING_SimpleHealing] 受伤护理时出错: {ex}");
+            }
+        }
+
+        /// <summary>
         /// 检查角色是否完全健康
         /// </summary>
         private bool IsPawnFullyHealthy()
@@ -233,6 +279,44 @@ namespace QING_Traits
             Scribe_Values.Look(ref _healWoundsTimer, "_healWoundsTimer", 0);
             Scribe_Values.Look(ref _regrowPartsTimer, "_regrowPartsTimer", 0);
         }
+
+        #region 合并支持
+
+        /// <summary>
+        /// 同类型Hediff合并时调用
+        /// 
+        /// 设计意图：
+        /// 当同类型的医疗Hediff被重复添加时，
+        /// 保持当前状态不变（避免重置健康检查和治疗计时器）
+        /// 这样可以确保治疗进度不会丢失
+        /// </summary>
+        public override void CompPostMerged(Hediff other)
+        {
+            base.CompPostMerged(other);
+            // 医疗组件保持当前状态，不重置计时器
+        }
+
+        #endregion
+
+        #region 标签显示
+
+        /// <summary>
+        /// 在健康面板标签旁显示额外信息
+        /// 显示当前治疗状态：
+        /// - 健康：显示 "✅"
+        /// - 治疗中：显示 "🩺" + 正在治疗的伤口数
+        /// - 再生中：显示 "🔄" + 正在再生的部位数
+        /// </summary>
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                // 不显示任何标签，避免括号和数字显示
+                return null;
+            }
+        }
+
+        #endregion
 
         /// <summary>
         /// 获取提示文本

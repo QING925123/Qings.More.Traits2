@@ -2,6 +2,7 @@ using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using QING_Traits.PatchSystem.EventSystem;
 
 namespace QING_Traits
 {
@@ -15,40 +16,6 @@ namespace QING_Traits
 
         // 情绪辐振缓存：Map -> (阶段, 情绪辐振者名称, 最后更新帧数)
         private static readonly Dictionary<Map, (int stage, string pawnName, int lastUpdateTick)> qxfzCache = [];
-
-        /// <summary>
-        /// 当特性被添加时的处理逻辑
-        /// </summary>
-        public static void OnTraitAdded(Pawn pawn, Trait trait)
-        {
-            if (pawn == null) return;
-
-            // 1. 处理基于特性的主动技能绑定
-            TraitAbilityUtility.OnTraitAdded(pawn, trait);
-
-            // 2. 处理基于特性的健康状态绑定（新框架）
-            TraitHediffUtility.OnTraitAdded(pawn, trait);
-
-            // 3. 处理基于特性的自定义消息
-            Qing_MessagePatcher.OnTraitAdded(pawn, trait);
-        }
-
-        /// <summary>
-        /// 当特性被移除时的处理逻辑
-        /// </summary>
-        public static void OnTraitRemoved(Pawn pawn, Trait trait)
-        {
-            if (pawn == null) return;
-
-            // 1. 处理基于特性的主动技能解绑
-            TraitAbilityUtility.OnTraitRemoved(pawn, trait);
-
-            // 2. 处理基于特性的健康状态解绑（新框架）
-            TraitHediffUtility.OnTraitRemoved(pawn, trait);
-
-            // 3. 处理基于特性的自定义消息
-            // 注意：Qing_MessagePatcher 没有 OnTraitRemoved 方法
-        }
 
         /// <summary>
         /// 当角色死亡时的处理逻辑
@@ -75,12 +42,12 @@ namespace QING_Traits
         {
             if (pawn == null) return;
 
-            // 重新应用特性效果
+            // 重新应用特性效果 - 通过事件系统触发
             if (pawn.story?.traits?.allTraits != null)
             {
                 foreach (var trait in pawn.story.traits.allTraits)
                 {
-                    OnTraitAdded(pawn, trait);
+                    Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(pawn, trait));
                 }
             }
         }

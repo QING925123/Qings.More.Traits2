@@ -103,26 +103,15 @@ namespace QING_Traits.ConditionCheckers
             // 获取检测范围内的所有角色
             var nearbyPawns = GetNearbyPawns(context);
 
-            switch (Mode)
+            return Mode switch
             {
-                case NearbyPawnCheckMode.HasNearbyPawn:
-                    return CheckHasNearbyPawn(context, nearbyPawns);
-
-                case NearbyPawnCheckMode.CountNearbyPawns:
-                    return CheckCountNearbyPawns(context, nearbyPawns);
-
-                case NearbyPawnCheckMode.HasNearbyPawnWithTrait:
-                    return CheckHasNearbyPawnWithTrait(context, nearbyPawns);
-
-                case NearbyPawnCheckMode.HasNearbyHostile:
-                    return CheckHasNearbyHostile(context, nearbyPawns);
-
-                case NearbyPawnCheckMode.HasNearbyAlly:
-                    return CheckHasNearbyAlly(context, nearbyPawns);
-
-                default:
-                    return false;
-            }
+                NearbyPawnCheckMode.HasNearbyPawn => CheckHasNearbyPawn(context, nearbyPawns),
+                NearbyPawnCheckMode.CountNearbyPawns => CheckCountNearbyPawns(context, nearbyPawns),
+                NearbyPawnCheckMode.HasNearbyPawnWithTrait => CheckHasNearbyPawnWithTrait(context, nearbyPawns),
+                NearbyPawnCheckMode.HasNearbyHostile => CheckHasNearbyHostile(context, nearbyPawns),
+                NearbyPawnCheckMode.HasNearbyAlly => CheckHasNearbyAlly(context, nearbyPawns),
+                _ => false,
+            };
         }
 
         /// <summary>

@@ -51,7 +51,7 @@
 		<rarityType>R</rarityType>
 		<label>稀有</label>
 		<description>稀有特性，较为少见，通常带有一定的正面效果。</description>
-		<colorHex>#1E90FF</colorHex>
+		<colorHex>#459ef7</colorHex>
 		<commonality>0.2</commonality>
 		<marketValueFactorOffset>0.3</marketValueFactorOffset>
 	</QING_Traits.TraitRaritySystem.TraitRarityDef>
@@ -62,7 +62,7 @@
 		<rarityType>SR</rarityType>
 		<label>史诗</label>
 		<description>史诗特性，罕见且强大的特性。</description>
-		<colorHex>#9B30FF</colorHex>
+		<colorHex>#9c4fd6</colorHex>
 		<commonality>0.1</commonality>
 		<marketValueFactorOffset>0.6</marketValueFactorOffset>
 	</QING_Traits.TraitRaritySystem.TraitRarityDef>
@@ -84,7 +84,7 @@
 		<rarityType>UR</rarityType>
 		<label>异常</label>
 		<description>异常特性，极为罕见，拥有超凡或特殊的能力。</description>
-		<colorHex>#FF3030</colorHex>
+		<colorHex>#d93830</colorHex>
 		<commonality>0.001</commonality>
 		<marketValueFactorOffset>1.5</marketValueFactorOffset>
 	</QING_Traits.TraitRaritySystem.TraitRarityDef>

@@ -58,142 +58,102 @@ namespace QING_Traits
 
         private void ApplyGiftedTraits(Pawn pawn)
         {
-            // 1. 初始化池子，按稀有度分类
-            var allQingDefs = DefDatabase<TraitDef>.AllDefsListForReading
-                .Where(t => t.defName.StartsWith("QING_"))
+            // 1. 构建 SR+ 总池：所有被等级系统识别、commonality > 0、等级为 SR 及以上的特性（不限前缀）
+            var allDefs = DefDatabase<TraitDef>.AllDefsListForReading
+                .Where(t => t.GetGenderSpecificCommonality(Gender.None) > 0)
                 .ToList();
 
-            // UR: <= 0.02
-            var poolUR = allQingDefs.Where(t =>
-            {
-                float c = t.GetGenderSpecificCommonality(Gender.None);
-                return c > 0 && c <= 0.02f;
-            }).ToList();
+            var poolSR = allDefs.Where(t =>
+                TraitRaritySystem.TraitColorLoader.GetTraitRarityType(t, 0) == TraitRaritySystem.RarityType.SR
+            ).ToList();
 
-            // SSR: 0.02 < x <= 0.05
-            var poolSSR = allQingDefs.Where(t =>
-            {
-                float c = t.GetGenderSpecificCommonality(Gender.None);
-                return c > 0.02f && c <= 0.05f;
-            }).ToList();
+            var poolSSR = allDefs.Where(t =>
+                TraitRaritySystem.TraitColorLoader.GetTraitRarityType(t, 0) == TraitRaritySystem.RarityType.SSR
+            ).ToList();
 
-            // SR: 0.05 < x <= 0.15
-            var poolSR = allQingDefs.Where(t =>
-            {
-                float c = t.GetGenderSpecificCommonality(Gender.None);
-                return c > 0.05f && c <= 0.15f;
-            }).ToList();
+            var poolUR = allDefs.Where(t =>
+                TraitRaritySystem.TraitColorLoader.GetTraitRarityType(t, 0) == TraitRaritySystem.RarityType.UR
+            ).ToList();
 
-            // Others: > 0.15 (普通/劣等) - 作为最终保底
-            var poolOthers = allQingDefs.Except(poolUR).Except(poolSSR).Except(poolSR).ToList();
+            // 合并为 SR+ 总池，用于统一抽取
+            var poolAllSRPlus = new List<TraitDef>(poolSR.Count + poolSSR.Count + poolUR.Count);
+            poolAllSRPlus.AddRange(poolSR);
+            poolAllSRPlus.AddRange(poolSSR);
+            poolAllSRPlus.AddRange(poolUR);
 
-            LogUtil.Message($"[QING特性任务] 特性池初始化 - UR: {poolUR.Count}, SSR: {poolSSR.Count}, SR: {poolSR.Count}, Others: {poolOthers.Count}");
+            LogUtil.Message($"[QING特性任务] 特性池初始化（等级体系·SR+） - SR: {poolSR.Count}, SSR: {poolSSR.Count}, UR: {poolUR.Count}, 总计: {poolAllSRPlus.Count}");
 
             List<string> addedTraits = [];
-            float giveChance = 1.0f; // 第一个 100% 给
 
-            for (int i = 1; i <= 4; i++)
+            // 2. 三次判定，递减阈值：100% → 30% → 10%
+            for (int i = 1; i <= 3; i++)
             {
-                // 使用联机兼容的确定性随机数，确保联机同步（任务节点使用固定种子）
-                if (MPSafeRandom.Value(null, "EnhancePrisoner_Give") < giveChance)
+                float giveChance = i switch { 1 => 1.0f, 2 => 0.3f, 3 => 0.1f, _ => throw new NotImplementedException() };
+
+                if (Rand.Value < giveChance)
                 {
-                    TraitDef selectedDef = null;
-                    string tierLabel = "";
-
-                    // 使用联机兼容的确定性随机数，确保联机同步
-                    float tierRoll = MPSafeRandom.Value(null, "EnhancePrisoner_Tier");
-
-                    if (tierRoll < 0.6f) // 60% SR
+                    if (poolAllSRPlus.Count == 0)
                     {
-                        if (poolSR.Count > 0) { selectedDef = poolSR.RandomElement(); tierLabel = "SR"; }
-                        else if (poolSSR.Count > 0) { selectedDef = poolSSR.RandomElement(); tierLabel = "SSR (SR补位)"; }
-                        else if (poolUR.Count > 0) { selectedDef = poolUR.RandomElement(); tierLabel = "UR (SR补位)"; }
-                    }
-                    else if (tierRoll < 0.9f) // 30% SSR
-                    {
-                        if (poolSSR.Count > 0) { selectedDef = poolSSR.RandomElement(); tierLabel = "SSR"; }
-                        else if (poolSR.Count > 0) { selectedDef = poolSR.RandomElement(); tierLabel = "SR (SSR补位)"; }
-                        else if (poolUR.Count > 0) { selectedDef = poolUR.RandomElement(); tierLabel = "UR (SSR补位)"; }
-                    }
-                    else // 10% UR
-                    {
-                        if (poolUR.Count > 0) { selectedDef = poolUR.RandomElement(); tierLabel = "UR"; }
-                        else if (poolSSR.Count > 0) { selectedDef = poolSSR.RandomElement(); tierLabel = "SSR (UR补位)"; }
-                        else if (poolSR.Count > 0) { selectedDef = poolSR.RandomElement(); tierLabel = "SR (UR补位)"; }
+                        LogUtil.Message($"[QING特性任务] 第 {i} 次判定成功但 SR+ 池已空，跳过。");
+                        continue;
                     }
 
-                    // 最终保底机制：如果稀有特性都抽完了，尝试从普通池抽取
-                    if (selectedDef == null && poolOthers.Count > 0)
+                    // 直接从 SR+ 总池中均匀抽取，不再做 tierRoll 二次概率筛选
+                    TraitDef selectedDef = poolAllSRPlus.RandomElement();
+                    string tierLabel = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(selectedDef, 0).ToString();
+
+                    int degree = 0;
+                    if (!selectedDef.degreeDatas.NullOrEmpty())
                     {
-                        selectedDef = poolOthers.RandomElement();
-                        tierLabel = "Common (全保底)";
+                        degree = selectedDef.degreeDatas.RandomElement().degree;
                     }
 
-                    if (selectedDef != null)
+                    Trait trait = new(selectedDef, degree);
+                    pawn.story.traits.GainTrait(trait);
+                    addedTraits.Add($"{trait.LabelCap}({tierLabel})");
+
+                    // 处理强制热情 (forcedPassions)
+                    if (!selectedDef.forcedPassions.NullOrEmpty() && pawn.skills != null)
                     {
-                        // 赋予特性
-                        int degree = 0;
-                        if (!selectedDef.degreeDatas.NullOrEmpty())
+                        foreach (var passionDef in selectedDef.forcedPassions)
                         {
-                            degree = selectedDef.degreeDatas.RandomElement().degree;
-                        }
-
-                        Trait trait = new(selectedDef, degree);
-                        pawn.story.traits.GainTrait(trait);
-                        addedTraits.Add($"{trait.LabelCap}({tierLabel})");
-
-                        // 处理强制热情 (forcedPassions)
-                        if (!selectedDef.forcedPassions.NullOrEmpty() && pawn.skills != null)
-                        {
-                            foreach (var passionDef in selectedDef.forcedPassions)
+                            SkillRecord skillRecord = pawn.skills.GetSkill(passionDef);
+                            if (skillRecord != null)
                             {
-                                SkillRecord skillRecord = pawn.skills.GetSkill(passionDef);
-                                if (skillRecord != null)
-                                {
-                                    skillRecord.passion = Passion.Major;
-                                }
+                                skillRecord.passion = Passion.Major;
                             }
                         }
+                    }
 
-                        // 处理技能增益 (skillGains)
-                        var traitData = trait.CurrentData;
-                        if (traitData != null && traitData.skillGains != null && traitData.skillGains.Count > 0)
+                    // 处理技能增益 (skillGains)
+                    var traitData = trait.CurrentData;
+                    if (traitData != null && traitData.skillGains != null && traitData.skillGains.Count > 0 && pawn.skills != null)
+                    {
+                        foreach (var skillGain in traitData.skillGains)
                         {
-                            foreach (var skillGain in traitData.skillGains)
+                            SkillRecord skill = pawn.skills.GetSkill(skillGain.skill);
+                            if (skill != null)
                             {
-                                if (pawn.skills != null)
-                                {
-                                    SkillRecord skill = pawn.skills.GetSkill(skillGain.skill);
-                                    if (skill != null)
-                                    {
-                                        skill.Level += skillGain.amount;
-                                    }
-                                }
+                                skill.Level += skillGain.amount;
                             }
                         }
-
-                        // 从所有池子中移除已选及其冲突
-                        RemoveFromPool(poolUR, selectedDef);
-                        RemoveFromPool(poolSSR, selectedDef);
-                        RemoveFromPool(poolSR, selectedDef);
-                        RemoveFromPool(poolOthers, selectedDef);
-
-                        LogUtil.Message($"[QING特性任务] 第 {i} 次判定成功 (阈值 {giveChance:P0}) | 稀有度随机: {tierRoll:F2} -> {tierLabel} | 获得: {trait.LabelCap}");
-
-                        giveChance = 0.3f; // 后续几率降低
                     }
-                    else
-                    {
-                        LogUtil.Message($"[QING特性任务] 所有特性池 (包括普通) 已空，无法继续生成。");
-                        break;
-                    }
+
+                    // 从总池和分级池中移除已选及其冲突特性
+                    poolAllSRPlus.RemoveAll(t => t == selectedDef || (!selectedDef.conflictingTraits.NullOrEmpty() && selectedDef.conflictingTraits.Contains(t)));
+                    RemoveFromPool(poolSR, selectedDef);
+                    RemoveFromPool(poolSSR, selectedDef);
+                    RemoveFromPool(poolUR, selectedDef);
+
+                    LogUtil.Message($"[QING特性任务] 第 {i} 次判定成功 (阈值 {giveChance:P0}) -> {tierLabel} | 获得: {trait.LabelCap} | 剩余池: {poolAllSRPlus.Count}");
                 }
                 else
                 {
-                    LogUtil.Message($"[QING特性任务] 第 {i} 次判定失败 (阈值 {giveChance:P0}) -> 结束。");
-                    break;
+                    LogUtil.Message($"[QING特性任务] 第 {i} 次判定失败 (阈值 {giveChance:P0}) -> 跳过。");
                 }
             }
+
+            LogUtil.Message($"[QING特性任务] 增强完成，共附加 {addedTraits.Count} 个特性: {(addedTraits.Count > 0 ? string.Join(", ", addedTraits) : "无")}");
         }
 
         private void RemoveFromPool(List<TraitDef> pool, TraitDef toRemove)

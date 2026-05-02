@@ -2,17 +2,6 @@
 <!--
 赋予健康状态组件功能说明：
 
-功能特点：
-1. 周期性赋予健康状态：可配置多个健康状态的触发间隔
-2. 自定义持续时间：支持设置状态持续时间，-1为永久状态
-3. 智能时间显示：面板显示剩余时间，支持天、小时、秒单位
-4. 多状态配置：同一组件可配置多个不同的健康状态
-5. 状态管理：支持移除旧状态，避免状态叠加
-6. 消息提示：可配置状态赋予时的消息提示
-7. 身体部位指定：可指定状态应用的目标身体部位
-8. 严重度控制：可自定义状态的严重度
-9. 随机选择模式：支持同一时间根据权重随机选择触发不同的健康状态
-
 配置参数说明：
 - hediffDef：目标健康状态的DefName
 - inspirationDef：目标灵感的DefName（如果设置，则忽略hediffDef）
@@ -35,12 +24,6 @@
 - 示例：权重0.5和0.5各占50%概率，权重1.0和2.0分别占33.3%和66.7%概率
 - 未启用随机选择的配置仍然独立计时和触发
 
-时间单位换算：
-- 1秒 = 60 Tick
-- 1分钟 = 3600 Tick
-- 1小时 = 3600 Tick
-- 1天 = 60000 Tick
-- 1周 = 420000 Tick
 -->
 <Defs>
 	<HediffDef>
@@ -117,7 +100,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_Hediff_MindNumbSerum</defName>
 		<label>麻木心智</label>
@@ -142,7 +124,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<!-- 周期性触发灵感示例 -->
 	<HediffDef>
 		<defName>QING_Hediff_PeriodicInspiration</defName>

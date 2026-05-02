@@ -3,13 +3,21 @@ using System.Text;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.Utilities;
 
 namespace QING_Traits.Patches
 {
+    /// <summary>
+    /// 技能描述补丁
+    /// 在技能描述中显示遗忘速度相关信息
+    /// </summary>
     [StaticConstructorOnStartup]
     public static class Patch_技能描述补丁
     {
-        private static bool HasVSEMod => ModsConfig.IsActive("OskarPotocki.VanillaSkillsExpanded");
+        /// <summary>
+        /// VSE是否加载（使用统一的模组检测工具）
+        /// </summary>
+        private static bool HasVSEMod => ModDetectionUtility.IsVSELoaded;
 
         static Patch_技能描述补丁()
         {
@@ -33,11 +41,12 @@ namespace QING_Traits.Patches
 
                 float forgetRateFactor = pawn.GetStatValue(QING_TraitsDefOf.QING_SkillForgetRateFactor, true);
 
-                StringBuilder stringBuilder = new StringBuilder();
+                StringBuilder stringBuilder = new();
                 stringBuilder.Append(description);
                 stringBuilder.AppendLine();
                 stringBuilder.AppendLine();
 
+                // 根据VSE是否加载显示不同的文本
                 if (HasVSEMod)
                 {
                     stringBuilder.AppendLine("QING_ForgetRate_VSE".Translate().AsTipTitle() + ": " + forgetRateFactor.ToStringPercent());

@@ -414,7 +414,7 @@
 		<degreeDatas>
 			<li>
 				<label>殉爆</label>
-				<description>在{PAWN_nameDef}的脊椎末端植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
+				<description>{PAWN_nameDef}的体内植入了微型信标，每当心跳停止就会激活体内炸药。那些与{PAWN_pronoun}并肩作战的同伴们都知道：当{PAWN_possessive}身躯倒下时，真正的危险才刚刚开始...\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」对半径4.5格范围内造成伤害为50点的爆炸伤害&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
@@ -906,5 +906,23 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_HYQH</defName>
+		<degreeDatas>
+			<li>
+				<label>海洋亲和</label>
+				<description>{PAWN_nameDef}与大海有着天生的联系。无论是在海边、船上还是水下，{PAWN_possessive}都能感受到海洋的庇护。海水不会让他们感到不适，反而能治愈身心。\n\n&lt;color=#00FF00&gt;【状态】\n - 处于/靠近海洋环境给予情绪增益&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SMQH</defName>
+		<degreeDatas>
+			<li>
+				<label>山脉亲和</label>
+				<description>{PAWN_nameDef}在山脉中长大，岩石和洞穴对{PAWN_possessive}而言如同家一般熟悉。{PAWN_possessive}能在山中找到食物、避开危险，甚至与岩石产生某种共鸣。\n\n&lt;color=#00FF00&gt;【状态】\n - 处于/靠近山脉环境给予情绪增益&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
 	</TraitDef>
 </Defs>
