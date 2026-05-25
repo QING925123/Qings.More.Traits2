@@ -80,9 +80,25 @@ namespace QING_Traits
             // 查找施法者的执念目标
             Pawn obsessionTarget = FindObsessionTarget(caster);
 
-            // 情况1：没有执念目标 → 允许使用
+            // 情况1：没有执念目标 → 允许使用（但要检查是否是因为目标死亡导致找不到）
             if (obsessionTarget == null)
-                return base.Valid(target, throwMessages);
+            {
+                LogUtil.Message($"[QING_BJ] Valid: 未找到执念目标，施法者={caster.LabelShort}, 技能冷却剩余={parent.CooldownTicksRemaining}");
+                
+                // 如果技能处于冷却状态，可能是因为目标已死亡但冷却未刷新
+                // 主动刷新冷却，让技能可用
+                if (parent.CooldownTicksRemaining > 0)
+                {
+                    LogUtil.Message($"[QING_BJ] Valid: 技能处于冷却状态，强制刷新冷却");
+                    
+                    // 使用统一的工具方法重置冷却（包含标准API+反射双重保险）
+                    AbilityUtility.ForceResetCooldown(parent, "QING_BJ.Valid");
+                }
+                
+                // 直接返回true，允许使用技能
+                // 因为我们已经确认没有执念目标，且已经处理了冷却问题
+                return true;
+            }
 
             // 情况2：有执念目标且存活 → 禁用技能
             if (!obsessionTarget.Dead && !obsessionTarget.Destroyed)
@@ -99,7 +115,8 @@ namespace QING_Traits
 
             // 情况3：有执念目标但已死亡/销毁 → 清理并允许使用
             CleanDeadObsession(caster, obsessionTarget);
-            return base.Valid(target, throwMessages);
+            // 直接返回true，允许使用技能
+            return true;
         }
 
         /// <summary>
@@ -107,6 +124,9 @@ namespace QING_Traits
         /// 遍历地图上所有Pawn，查找被此施法者执念的目标
         /// 
         /// 多病娇支持：每个病娇角色独立查找自己的执念目标，互不影响
+        /// 
+        /// 注意：目标死亡的检测主要由 HediffComp_BJ_执念标记.Notify_PawnDied() 处理
+        /// 此方法主要用于技能使用前的验证
         /// </summary>
         /// <param name="caster">要查找的施法者</param>
         /// <returns>执念目标Pawn，如果没有则返回null</returns>
@@ -212,7 +232,7 @@ namespace QING_Traits
 
             // 确保执念全局管理器已注册并运行
             // 这会在第一次使用技能时激活死亡检测机制
-            var manager = GameComponent_BJ_执念管理器.Instance;
+            _ = GameComponent_BJ_执念管理器.Instance;
 
             // 获取目标和施法者
             Pawn targetPawn = target.Pawn;

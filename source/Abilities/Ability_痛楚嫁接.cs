@@ -48,8 +48,8 @@ namespace QING_Traits
                 return false;
             }
 
-            // 检查目标是否已经有痛楚嫁接效果
-            if (targetPawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed("QING_Hediff_PainGraft")))
+            // 检查目标是否已经有痛楚嫁接效果（使用安全访问方法）
+            if (targetPawn.SafeHasHediff(DefDatabase<HediffDef>.GetNamed("QING_Hediff_PainGraft")))
             {
                 if (throwMessages)
                 {
@@ -58,8 +58,8 @@ namespace QING_Traits
                 return false;
             }
 
-            // 检查施法者是否已经有痛楚嫁接效果
-            if (this.parent.pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed("QING_Hediff_PainGraft")))
+            // 检查施法者是否已经有痛楚嫁接效果（使用安全访问方法）
+            if (this.parent.pawn.SafeHasHediff(DefDatabase<HediffDef>.GetNamed("QING_Hediff_PainGraft")))
             {
                 if (throwMessages)
                 {
@@ -86,7 +86,7 @@ namespace QING_Traits
         /// </summary>
         private bool HasTransferableWounds(Pawn pawn)
         {
-            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
+            foreach (Hediff hediff in pawn.SafeGetHediffs())
             {
                 if (IsTransferableWound(hediff))
                 {
@@ -252,7 +252,13 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 每tick更新
+        /// 每tick更新（性能优化：降低高频操作频率）
+        ///
+        /// 优化策略：
+        /// - 目标有效性检查：每tick执行（安全关键）
+        /// - 连接线维护：每10tick一次（从60次/秒降到6次/秒）
+        /// - 伤口转移：保持原有TRANSFER_INTERVAL（已有间隔）
+        /// - 灵能特效：保持30tick间隔（已有间隔）
         /// </summary>
         public override void Tick()
         {
@@ -273,17 +279,20 @@ namespace QING_Traits
 
             this.tickCounter++;
 
-            // 定期转移伤口
+            // 定期转移伤口（保持原有间隔）
             if (this.tickCounter >= TRANSFER_INTERVAL)
             {
                 this.tickCounter = 0;
                 TransferWounds();
             }
 
-            // 维护连接线特效
-            MaintainConnectionMote();
+            // ✅ 性能优化：连接线维护改为每10tick一次（原为每tick）
+            if (Find.TickManager.TicksGame % 10 == 0)
+            {
+                MaintainConnectionMote();
+            }
 
-            // 显示灵能特效（每30ticks一次）
+            // 显示灵能特效（每30ticks一次，保持不变）
             if (Find.TickManager.TicksGame % 30 == 0 && this.pawn.Map != null)
             {
                 // 使用原版灵能特效
@@ -296,7 +305,6 @@ namespace QING_Traits
                 // 添加微型火花效果表示能量流动
                 if (FleckDefOf.MicroSparks != null)
                 {
-                    // 在连接线中间位置生成火花
                     Vector3 midPoint = (this.pawn.DrawPos + this.targetPawn.DrawPos) * 0.5f;
                     FleckMaker.ThrowMicroSparks(midPoint, this.pawn.Map);
                 }
@@ -348,9 +356,9 @@ namespace QING_Traits
         /// </summary>
         private void TransferWounds()
         {
-            // 收集可转移的伤口
+            // 收集可转移的伤口（使用安全访问方法）
             List<Hediff> woundsToTransfer = [];
-            foreach (Hediff hediff in this.pawn.health.hediffSet.hediffs)
+            foreach (Hediff hediff in this.pawn.SafeGetHediffs())
             {
                 if (IsTransferableWound(hediff))
                 {
@@ -384,8 +392,8 @@ namespace QING_Traits
                 BodyPartRecord targetPart = wound.Part;
                 if (targetPart != null)
                 {
-                    // 检查目标是否拥有这个身体部位
-                    if (!this.targetPawn.health.hediffSet.GetNotMissingParts().Contains(targetPart))
+                    // 检查目标是否拥有这个身体部位（使用安全访问方法）
+                    if (!this.targetPawn.SafeGetNotMissingParts().Contains(targetPart))
                     {
                         // 目标没有这个身体部位，无法转移伤口
                         Log.Warning($"痛楚嫁接：目标没有对应的身体部位 {targetPart.def?.defName ?? "未知"}，跳过伤口转移");
@@ -520,8 +528,8 @@ namespace QING_Traits
             if (partToTransfer == null)
                 return;
 
-            // 检查目标身上该部位是否存在
-            if (this.targetPawn.health.hediffSet.GetNotMissingParts().Contains(partToTransfer))
+            // 检查目标身上该部位是否存在（使用安全访问方法）
+            if (this.targetPawn.SafeGetNotMissingParts().Contains(partToTransfer))
             {
                 // 目标身上该部位存在，可以转移断肢
                 // 使用伤害来移除目标身上的部位

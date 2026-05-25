@@ -336,6 +336,14 @@ namespace QING_Traits.PatchSystem.Event
                 // === 病娇护主狂怒触发检测 ===
                 // 当被执念目标受伤时，给施法者（病娇）添加战斗增益
                 TryTriggerProtectiveRage(__instance, dinfo);
+
+                // === 战斗伦理检测器桥接（新增）===
+                // 将伤害事件分发给所有注册的战斗伦理检测器
+                // 包括：攻击倒地单位、攻击平民、使用不道德武器等
+                if (dinfo.Instigator is Pawn attacker)
+                {
+                    CombatEthicsEventBridge.NotifyDamageDealt(attacker, __instance, dinfo);
+                }
             }
 
             /// <summary>
@@ -389,7 +397,7 @@ namespace QING_Traits.PatchSystem.Event
                 }
 
                 // 检查是否已有增益（如果有则刷新持续时间）
-                var existingRage = caster.health.hediffSet.GetFirstHediffOfDef(rageDef);
+                var existingRage = caster.SafeGetFirstHediffOfDef(rageDef);
                 if (existingRage != null)
                 {
                     // 刷新持续时间：移除旧的再添加新的
@@ -443,8 +451,8 @@ namespace QING_Traits.PatchSystem.Event
                 // 受害者（用于过滤检查）
                 Pawn victim = __instance;
 
-                // 创建副本列表
-                var hediffs = killer.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = killer.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -468,8 +476,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (ingester == null || ingester.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = ingester.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = ingester.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -498,8 +506,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (!hediff.def.isBad || hediff.def.hediffClass == typeof(Hediff_MissingPart))
                     return;
 
-                // 创建副本列表
-                var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = pawn.SafeGetHediffs().ToList();
                 foreach (var existingHediff in hediffs)
                 {
                     var counterComp = existingHediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -534,8 +542,8 @@ namespace QING_Traits.PatchSystem.Event
                         if (worker.health?.hediffSet == null)
                             return;
 
-                        // 创建副本列表
-                        var hediffs = worker.health.hediffSet.hediffs.ToList();
+                        // 创建副本列表（使用安全访问方法）
+                        var hediffs = worker.SafeGetHediffs().ToList();
                         foreach (var hediff in hediffs)
                         {
                             var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -559,8 +567,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (__instance == null || worker == null || worker.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = worker.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = worker.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -595,8 +603,8 @@ namespace QING_Traits.PatchSystem.Event
                         if (worker.health?.hediffSet == null)
                             return;
 
-                        // 创建副本列表
-                        var hediffs = worker.health.hediffSet.hediffs.ToList();
+                        // 创建副本列表（使用安全访问方法）
+                        var hediffs = worker.SafeGetHediffs().ToList();
                         foreach (var hediff in hediffs)
                         {
                             var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -630,8 +638,8 @@ namespace QING_Traits.PatchSystem.Event
                     if (pawn.health?.hediffSet == null)
                         continue;
 
-                    // 创建副本列表
-                    var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                    // 创建副本列表（使用安全访问方法）
+                    var hediffs = pawn.SafeGetHediffs().ToList();
                     foreach (var hediff in hediffs)
                     {
                         var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -657,8 +665,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (pawn == null || pawn.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = pawn.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = pawn.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -729,8 +737,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = playerNegotiator.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = playerNegotiator.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -757,8 +765,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (initiator == null || initiator.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = initiator.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = initiator.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -778,7 +786,7 @@ namespace QING_Traits.PatchSystem.Event
             /// Thing.Destroy方法的后缀补丁
             /// 在可矿物被销毁时递增采矿计数器
             /// </summary>
-            public static void Thing_Destroy_Postfix(Thing __instance, DestroyMode mode)
+            public static void Thing_Destroy_Postfix(Thing __instance)
             {
                 // 检查是否为可矿物
                 if (__instance == null || !__instance.def.mineable)
@@ -792,8 +800,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (dinfo.Instigator is not Pawn miner || miner.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表
-                var hediffs = miner.health.hediffSet.hediffs.ToList();
+                // 创建副本列表（使用安全访问方法）
+                var hediffs = miner.SafeGetHediffs().ToList();
                 foreach (var hediff in hediffs)
                 {
                     var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
@@ -882,22 +890,49 @@ namespace QING_Traits.PatchSystem.Event
             private static int _cacheTick = 0;
             private const int CACHE_CLEAR_INTERVAL = 2500;
 
+            /// <summary>
+            /// ✅ 性能优化v2：全局快速退出标志
+            ///
+            /// 核心思想：
+            /// - 维护一个静态标志，表示"当前是否有任何殖民者拥有 QING_ 特性"
+            /// - 如果没有任何人拥有 QING_ 特性，Postfix 可以在第一步就退出
+            /// - 预期效果：减少 95%+ 的无效调用开销
+            ///
+            /// 更新策略：
+            /// - 每 60 Tick (~1秒) 重新扫描一次所有殖民者
+            /// - 初始值设为 true（保守策略），确保功能不失效
+            /// </summary>
+            private static bool _anyColonistHasQINGTrait = true;  // ✅ 初始值=true，保证功能正常
+            private static int _globalFlagUpdateTick = 0;
+            private const int GLOBAL_FLAG_UPDATE_INTERVAL = 60;  // ~1秒更新一次（更频繁）
+
             #endregion
 
             /// <summary>
-            /// 心情值计算补丁 - 性能优化版
+            /// 心情值计算补丁 - 性能优化v2版
             /// 
-            /// 优化策略：
-            /// 1. 快速路径：提前检查是否有相关特性，无则立即返回
-            /// 2. 缓存机制：缓存Pawn的特性检查结果，避免重复查询
-            /// 3. 减少反射：对于简单逻辑，绕过事件系统直接处理
+            /// 优化策略（三层防御）：
+            /// 第一层：全局快速退出标志（新增）
+            ///   - 如果当前没有任何殖民者拥有 QING_ 特性，立即返回
+            ///   - 预期减少 95%+ 的无效调用
+            ///   
+            /// 第二层：结果值检查（原有）
+            ///   - 如果心情偏移量为0，无需处理
+            ///   
+            /// 第三层：Pawn级别缓存（原有）
+            ///   - 缓存Pawn的特性检查结果，避免重复遍历特性列表
             /// 
             /// 预期效果：
-            /// - 减少90%以上的无效调用
-            /// - 帧时间占比从11.75%降至1%以下
+            /// - 帧时间占比从4.41%降至0.5%以下
             /// </summary>
             public static void Thought_MoodOffset_Postfix(Thought __instance, ref float __result)
             {
+                // ✅ 第一层优化：全局快速退出标志
+                // 如果当前没有任何殖民者拥有 QING_ 特性，直接跳过所有后续逻辑
+                if (!_anyColonistHasQINGTrait)
+                    return;
+
+                // 第二层：结果值检查
                 if (__result == 0f)
                     return;
 
@@ -907,6 +942,7 @@ namespace QING_Traits.PatchSystem.Event
 
                 int pawnHash = pawn.thingIDNumber;
 
+                // 第三层：Pawn级别缓存
                 if (!_traitCache.TryGetValue(pawnHash, out bool hasRelevantTrait))
                 {
                     hasRelevantTrait = CheckHasMoodModifierTraits(pawn);
@@ -924,7 +960,7 @@ namespace QING_Traits.PatchSystem.Event
             }
 
             /// <summary>
-            /// 定期清理特性缓存，防止内存泄漏
+            /// 定期清理特性缓存 + 更新全局标志位
             /// 在 GameComponent_Tick 中调用
             /// </summary>
             public static void ClearTraitCacheIfNeeded()
@@ -935,6 +971,60 @@ namespace QING_Traits.PatchSystem.Event
                     _cacheTick = 0;
                     _traitCache.Clear();
                 }
+
+                // ✅ 性能优化v2：定期更新全局快速退出标志
+                _globalFlagUpdateTick++;
+                if (_globalFlagUpdateTick >= GLOBAL_FLAG_UPDATE_INTERVAL)
+                {
+                    _globalFlagUpdateTick = 0;
+                    UpdateGlobalQINGTraitFlag();
+                }
+            }
+
+            /// <summary>
+            /// ✅ 更新全局 QING_ 特性存在标志
+            /// 
+            /// 扫描所有地图的自由殖民者，检查是否有人拥有 QING_ 前缀的特性
+            /// 如果没有任何人拥有，设置 _anyColonistHasQINGTrait = false
+            /// 这样 Thought_MoodOffset_Postfix 可以在第一步就退出
+            /// </summary>
+            private static void UpdateGlobalQINGTraitFlag()
+            {
+                // 快速检查：如果当前没有加载的地图，直接返回 false
+                if (Find.Maps == null || Find.Maps.Count == 0)
+                {
+                    _anyColonistHasQINGTrait = false;
+                    return;
+                }
+
+                // 遍历所有地图的殖民者
+                for (int m = 0; m < Find.Maps.Count; m++)
+                {
+                    Map map = Find.Maps[m];
+                    if (map?.mapPawns?.FreeColonistsSpawned == null) continue;
+
+                    var colonists = map.mapPawns.FreeColonistsSpawned;
+                    for (int i = 0; i < colonists.Count; i++)
+                    {
+                        Pawn pawn = colonists[i];
+                        if (pawn?.story?.traits?.allTraits == null) continue;
+
+                        var traits = pawn.story.traits.allTraits;
+                        for (int t = 0; t < traits.Count; t++)
+                        {
+                            string? defName = traits[t]?.def?.defName;
+                            if (defName != null && defName.StartsWith("QING_"))
+                            {
+                                // ✅ 找到一个拥有 QING_ 特性的殖民者，立即设置标志并返回
+                                _anyColonistHasQINGTrait = true;
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                // 没有找到任何拥有 QING_ 特性的殖民者
+                _anyColonistHasQINGTrait = false;
             }
 
             /// <summary>
@@ -1081,7 +1171,7 @@ namespace QING_Traits.PatchSystem.Event
             /// <summary>
             /// Hediff添加补丁
             /// </summary>
-            public static bool Pawn_HealthTracker_AddHediff_Prefix(Pawn_HealthTracker __instance, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo, DamageWorker.DamageResult result)
+            public static bool Pawn_HealthTracker_AddHediff_Prefix(Pawn_HealthTracker __instance, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo)
             {
                 if (__instance == null || hediff == null)
                     return true;

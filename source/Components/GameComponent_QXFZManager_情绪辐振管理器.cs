@@ -32,6 +32,11 @@ namespace QING_Traits
 
 	/// <summary>
 	/// 情绪辐振管理器 - 管理情绪辐振状态的缓存和更新
+	/// 
+	/// 性能优化（v2）：
+	/// - 维护每个地图的情绪辐振者列表（避免每次都遍历所有殖民者）
+	/// - 只在列表变化或定期时重新计算阶段
+	/// - 预期性能提升：CalculateQXFZStage调用从O(N)降为O(M)，M为情绪辐振者数量
 	/// </summary>
 	public class GameComponent_QXFZManager : GameComponent
 	{
@@ -43,9 +48,27 @@ namespace QING_Traits
 		private readonly Dictionary<Map, QXFZState> qxfzStates = [];
 
 		/// <summary>
-		/// 更新间隔（Tick）
+		/// ✅ 性能优化：情绪辐振者缓存列表（Map -> 该地图的所有情绪辐振者Pawn集合）
+		/// 避免每次 CalculateQXFZStage 都遍历所有殖民者查找情绪辐振者
 		/// </summary>
-		private const int UpdateInterval = 1000;
+		private readonly Dictionary<Map, List<Pawn>> cachedQXFZPawns = [];
+
+		/// <summary>
+		/// 上次刷新情绪辐振者列表的时间戳
+		/// </summary>
+		private readonly Dictionary<Map, int> lastQXFZListRefreshTicks = [];
+
+		/// <summary>
+		/// 情绪辐振者列表刷新间隔（Tick）
+		/// 500 Tick ≈ 8秒，平衡性能与实时性
+		/// </summary>
+		private const int QXFZ_LIST_REFRESH_INTERVAL = 500;
+
+		/// <summary>
+		/// 更新间隔（Tick）
+		/// 360 Tick ≈ 6秒，确保情绪辐振状态及时更新，避免Thought系统长期使用旧数据
+		/// </summary>
+		private const int UpdateInterval = 360;
 
 		/// <summary>
 		/// 全局单例访问
@@ -124,11 +147,107 @@ namespace QING_Traits
 			// 安全检查：确保游戏已经完全初始化
 			if (Current.ProgramState != ProgramState.Playing) return;
 
-			var (stage, pawnName) = CalculateQXFZStage(map);
+			// ✅ 性能优化：优先使用缓存的情绪辐振者列表
+			var qxfzPawns = GetCachedQXFZPawns(map);
+
+			if (qxfzPawns == null || qxfzPawns.Count == 0)
+			{
+				qxfzStates[map] = new QXFZState(-1, "", GenTicks.TicksAbs);
+				return;
+			}
+
+			// ✅ 修复：计算每个情绪辐振者的阶段，取最严重的（最大值）
+			// 阶段定义：0=温暖(>80%)  1=愉悦(50-80%)  2=沉闷(20-50%)  3=压抑(<20%)  4=崩溃
+			// 数字越大 = 心情越差 = 影响越严重
+			int maxStage = -1;
+			string worstPawnName = "";
+
+			for (int i = 0; i < qxfzPawns.Count; i++)
+			{
+				Pawn pawn = qxfzPawns[i];
+				if (pawn == null) continue;
+				int stage = CalculatePawnQXFZStage(pawn);
+
+				// ✅ 取最大值（最严重的阶段）
+				if (stage > maxStage)
+				{
+					maxStage = stage;
+					worstPawnName = pawn.LabelShort;
+				}
+			}
+
 			int currentTick = GenTicks.TicksAbs;
+			qxfzStates[map] = new QXFZState(maxStage, worstPawnName, currentTick);
+		}
+
+		/// <summary>
+		/// ✅ 性能优化：获取指定地图的情绪辐振者缓存列表
+		/// 
+		/// 工作原理：
+		/// - 如果缓存有效（未过期），直接返回缓存的列表（O(1)）
+		/// - 如果缓存已过期或不存在，重新扫描所有殖民者并更新缓存
+		/// 
+		/// 性能提升：
+		/// - 避免每次 CalculateQXFZStage 都遍历所有殖民者（O(N)）
+		/// - 改为只在缓存过期时才全量扫描，平时直接用缓存（O(M)，M=情绪辐振者数量）
+		/// </summary>
+		private List<Pawn> GetCachedQXFZPawns(Map map)
+		{
+			if (map == null) return null;
+
+			int currentTick = GenTicks.TicksGame;
+
+			// 检查缓存是否存在且未过期
+			if (cachedQXFZPawns.TryGetValue(map, out var cachedList) &&
+			    lastQXFZListRefreshTicks.TryGetValue(map, out int lastRefresh) &&
+			    currentTick - lastRefresh < QXFZ_LIST_REFRESH_INTERVAL)
+			{
+				return cachedList;  // 缓存有效，直接返回
+			}
+
+			// 缓存过期或不存在：重新扫描
+			return RefreshQXFZPawnsCache(map);
+		}
+
+		/// <summary>
+		/// 刷新指定地图的情绪辐振者缓存列表
+		/// </summary>
+		private List<Pawn> RefreshQXFZPawnsCache(Map map)
+		{
+			if (map?.mapPawns == null) return null;
+
+			List<Pawn> qxfzPawns = [];
+			var freeColonists = map.mapPawns.FreeColonistsSpawned;
+			
+			if (freeColonists == null)
+			{
+				cachedQXFZPawns[map] = qxfzPawns;
+				lastQXFZListRefreshTicks[map] = GenTicks.TicksGame;
+				return qxfzPawns;
+			}
+
+			// 扫描所有殖民者，找出拥有 QING_QXFZ 特性的
+			for (int i = 0; i < freeColonists.Count; i++)
+			{
+				Pawn p = freeColonists[i];
+				if (p?.story?.traits?.allTraits == null) continue;
+
+				var traits = p.story.traits.allTraits;
+				for (int t = 0; t < traits.Count; t++)
+				{
+					if (traits[t]?.def?.defName == "QING_QXFZ")
+					{
+						qxfzPawns.Add(p);
+						break;
+					}
+				}
+			}
 
 			// 更新缓存
-			qxfzStates[map] = new QXFZState(stage, pawnName, currentTick);
+			cachedQXFZPawns[map] = qxfzPawns;
+			lastQXFZListRefreshTicks[map] = GenTicks.TicksGame;
+
+			return qxfzPawns;
 		}
 
 		/// <summary>
@@ -165,39 +284,6 @@ namespace QING_Traits
 			// 如果缓存不存在，立即计算
 			UpdateQXFZState(map);
 			return qxfzStates.TryGetValue(map, out var newState) ? newState.pawnName : "someone";
-		}
-
-		/// <summary>
-		/// 计算情绪辐振阶段（取所有情绪辐振者中最低的心情阶段）
-		/// </summary>
-		private (int stage, string pawnName) CalculateQXFZStage(Map map)
-		{
-			if (map == null || map.mapPawns == null) return (-1, "");
-
-			// 获取地图上拥有情绪辐振特性的角色
-			var qxfzPawns = map.mapPawns.FreeColonistsSpawned.Where(p =>
-				p.story?.traits?.allTraits != null &&
-				p.story.traits.allTraits.Any(t => t.def.defName == "QING_QXFZ")
-			).ToList();
-
-			if (qxfzPawns.Count == 0) return (-1, "");
-
-			// 计算每个情绪辐振者的阶段，取最低的
-			int minStage = int.MaxValue;
-			string worstPawnName = "";
-
-			foreach (var pawn in qxfzPawns)
-			{
-				if (pawn == null) continue;
-				int stage = CalculatePawnQXFZStage(pawn);
-				if (stage < minStage)
-				{
-					minStage = stage;
-					worstPawnName = pawn.LabelShort;
-				}
-			}
-
-			return (minStage, worstPawnName);
 		}
 
 		/// <summary>

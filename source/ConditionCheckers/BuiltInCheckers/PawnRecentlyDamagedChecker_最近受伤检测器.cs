@@ -130,18 +130,50 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 清理所有过期的受伤记录（定期调用防止内存泄漏）
+        /// 性能优化：
+        /// 1. 缩短清理窗口至7游戏天，避免长时间运行后字典膨胀
+        /// 2. 清理已死亡/销毁/离开地图的Pawn记录，防止内存泄漏
         /// </summary>
         public static void CleanupExpiredRecords()
         {
+            if (lastDamageRecords.Count == 0)
+                return;
+
             int currentTick = Find.TickManager.TicksGame;
-            int maxAge = 3600000; // 最大保留1游戏年
+            int maxAge = 600000; // 最大保留时间：7游戏天（原为1年，过长会导致内存膨胀）
 
-            var expiredKeys = lastDamageRecords
-                .Where(kv => currentTick - kv.Value.tick > maxAge)
-                .Select(kv => kv.Key)
-                .ToList();
+            var invalidKeys = new List<int>();
 
-            foreach (var key in expiredKeys)
+            foreach (var kv in lastDamageRecords)
+            {
+                int pawnId = kv.Key;
+                int lastTick = kv.Value.tick;
+
+                // 条件1：记录超过最大保留时间
+                bool isExpired = currentTick - lastTick > maxAge;
+
+                // 条件2：Pawn已不在任何玩家地图上（可能已死亡/销毁/离开）
+                bool isPawnGone = true;
+                if (Current.Game != null && Find.Maps != null)
+                {
+                    foreach (var map in Find.Maps)
+                    {
+                        if (map.mapPawns?.AllPawns?.Any(p => p.thingIDNumber == pawnId) == true)
+                        {
+                            isPawnGone = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (isExpired || isPawnGone)
+                {
+                    invalidKeys.Add(pawnId);
+                }
+            }
+
+            // 批量移除无效记录
+            foreach (var key in invalidKeys)
             {
                 lastDamageRecords.Remove(key);
             }

@@ -8,7 +8,6 @@ namespace QING_Traits
     public static class QING_TraitsDefOf
     {
         // 健康状态
-        public static HediffDef SunlightDiscomfort;
         public static HediffDef QING_AcidErosion;
 
         public static HediffDef QING_MechanistNetworkResonance;
@@ -49,6 +48,7 @@ namespace QING_Traits
         public static StatDef QING_BreachDamageFactor;
         public static StatDef QING_EntityDamageFactor;
         public static StatDef QING_CarryingCapacityFactor;
+        public static StatDef QING_MeleeCooldownFactor;
 
         static QING_TraitsDefOf()
         {

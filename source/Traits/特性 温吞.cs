@@ -23,7 +23,6 @@ namespace QING_Traits
 
         [HarmonyPostfix]
         public static void OpinionOf_Postfix(
-            Pawn_RelationsTracker __instance,
             Pawn other,
             ref int __result)
         {

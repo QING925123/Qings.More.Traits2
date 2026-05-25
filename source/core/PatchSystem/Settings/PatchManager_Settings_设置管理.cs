@@ -66,10 +66,7 @@ public class PatchManager_Settings_设置管理 : IPatchModule
             if (craftsmanAllianceType != null)
             {
                 MethodInfo registerMethod = craftsmanAllianceType.GetMethod("RegisterPatch", BindingFlags.Public | BindingFlags.Static);
-                if (registerMethod != null)
-                {
-                    registerMethod.Invoke(null, new object[] { harmony });
-                }
+                registerMethod?.Invoke(null, [harmony]);
             }
         }
         catch (Exception ex)

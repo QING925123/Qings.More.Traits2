@@ -15,26 +15,24 @@ namespace QING_Traits
     /// 2. 封装 IThingHolder 接口的样板代码
     /// 3. 提供通用的处理流水线：接受→检查→开始→Tick进度→完成→产出→清理
     /// 4. 子类只需重写业务相关的虚方法即可完成具体功能
+    /// 5. 支持两种模式：一次性处理模式 / 持续运行模式（如发电机）
     /// 
     /// 使用方式：
     /// 1. 继承 Building_ContainerBase&lt;TSubject&gt; 指定受试者类型（通常是 Pawn 或 Thing）
     /// 2. 重写 CanAccept() 控制谁能进入
     /// 3. 重写 GenerateProducts() 定义产出物
     /// 4. 可选重写 GetProcessingTicks() / CleanupAfterProcessing() 等
+    /// 5. 如需持续运行模式（如发电机），重写 IsContinuousOperation 返回 true
     /// 
     /// 适用场景：
-    /// - 特性训练舱、特性稳定仪、特性融合台
+    /// - 特性训练舱、特性稳定仪、特性融合台（一次性处理）
+    /// - 生体发电机、生体电池（持续运行）
     /// - 基因萃取池、技能强化装置
     /// - 任何需要"放入→处理→产出"流程的建筑
-    /// 
-    /// 参考来源：左爻特性提取机的 Building_TraitExtractor 的设计模式
     /// </summary>
-    public abstract class Building_ContainerBase<TSubject> : Building, IThingHolder where TSubject : Thing
+    public abstract class Building_ContainerBase<TSubject> : Building_Enterable, IThingHolder where TSubject : Thing
     {
         #region 容器系统
-
-        /// <summary> 内部物品持有容器 </summary>
-        protected ThingOwner innerContainer;
 
         /// <summary>
         /// 【子类可设置】最大容量限制
@@ -42,24 +40,66 @@ namespace QING_Traits
         /// </summary>
         protected virtual int MaxCapacity => 1;
 
-        public Building_ContainerBase()
-        {
-            innerContainer = new ThingOwner<Thing>(this, false, LookMode.Deep);
-        }
+        /// <summary>
+        /// 【子类可重写】是否为持续运行模式（如发电机）
+        /// 持续模式：处理不会自动结束，Pawn保持在容器内直到手动弹出
+        /// 一次性模式：处理完成后自动弹出Pawn（默认）
+        /// </summary>
+        protected virtual bool IsContinuousOperation => false;
 
-        #region IThingHolder 接口实现
-
-        public void GetChildHolders(List<IThingHolder> outChildren)
-        {
-            ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
-        }
-
-        public ThingOwner GetDirectlyHeldThings()
-        {
-            return innerContainer;
-        }
+        /// <summary>
+        /// 【子类可重写】持续运行模式下的Tick回调
+        /// 在每次Tick时调用，用于持续输出（如电力）
+        /// </summary>
+        protected virtual void OnContinuousOperationTick() { }
 
         #endregion
+
+        #region IThingHolderWithDrawnPawn 兼容属性（虚属性，子类按需重写）
+
+        /// <summary> 持有Pawn的Y轴绘制偏移（用于渲染） </summary>
+        public virtual float HeldPawnDrawPos_Y => DrawPos.y - 0.08108108f;
+
+        /// <summary> 持有Pawn的身体角度 </summary>
+        public virtual float HeldPawnBodyAngle => Rotation.Opposite.AsAngle;
+
+        /// <summary> 持有Pawn的姿态 </summary>
+        public virtual PawnPosture HeldPawnPosture => PawnPosture.LayingOnGroundNormal;
+
+        /// <summary> Pawn绘制偏移（重写 Building_Enterable 的抽象属性） </summary>
+        public override Vector3 PawnDrawOffset => new(0f, 0.1f, 0.22f);
+
+        #endregion
+
+        #region Building_Enterable 抽象方法实现
+
+        /// <summary>
+        /// 验证是否可以接受该Pawn进入容器
+        /// Building_Enterable 抽象方法的实现
+        /// </summary>
+        public override AcceptanceReport CanAcceptPawn(Pawn pawn)
+        {
+            if (pawn == null) return false;
+            if (innerContainer.Count >= MaxCapacity) return "Occupied".Translate();
+            if (!CanAccept((TSubject)(Thing)pawn)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// 尝试接受Pawn进入容器
+        /// Building_Enterable 抽象方法的实现
+        /// </summary>
+        public override void TryAcceptPawn(Pawn pawn)
+        {
+            if (!CanAcceptPawn(pawn).Accepted) return;
+
+            pawn.DeSpawnOrDeselect(DestroyMode.Vanish);
+            if (innerContainer.TryAddOrTransfer(pawn, true))
+            {
+                selectedPawn = null;
+                TryStartProcessing();
+            }
+        }
 
         #endregion
 
@@ -73,6 +113,9 @@ namespace QING_Traits
 
         /// <summary> 总需处理时间（Tick） </summary>
         protected int totalTicksNeeded = 1000;
+
+        /// <summary> 需求恢复周期计数器（用于持续运行模式下定期恢复容器内Pawn的生理需求） </summary>
+        private int stasisTickCounter;
 
         /// <summary>
         /// 【子类可重写】获取完整处理所需的时间（Tick数）
@@ -102,17 +145,53 @@ namespace QING_Traits
         #region 核心流程方法（模板方法模式）
 
         /// <summary>
-        /// Tick驱动：每帧调用，自动推进处理进度
-        /// 包含电力检查、倒计时、完成触发等逻辑
+        /// 容器Tick逻辑（替代原Tick override）
+        /// 不直接重写Tick()，避免多人联机模组扫描到开放泛型Building_ContainerBase&lt;TSubject&gt;时Harmony补丁失败
+        /// 由具体子类的Tick()显式调用此方法
+        /// 
+        /// 支持两种模式：
+        /// 1. 一次性处理模式：倒计时结束后自动完成并弹出Pawn
+        /// 2. 持续运行模式：持续运行直到手动弹出（如发电机）
         /// </summary>
-        protected override void Tick()
+        protected void DoContainerTick()
         {
-            base.Tick();
 
             if (!isProcessing) return;
 
-            CompPowerTrader power = this.GetComp<CompPowerTrader>();
-            if (power != null && !power.PowerOn) return;
+            // 持续运行模式（如发电机）：优先执行，不受电力检查影响
+            if (IsContinuousOperation)
+            {
+                // 如果没有受试者，停止处理并重置状态
+                if (!HasSubject())
+                {
+                    isProcessing = false;
+                    ticksRemaining = -1;
+                    // 确保电力输出重置为0
+                    CompPowerTrader power = this.GetComp<CompPowerTrader>();
+                    if (power != null)
+                    {
+                        power.PowerOn = false;
+                    }
+                    return;
+                }
+                
+                // 执行持续运行回调（设置电力输出等）
+                OnContinuousOperationTick();
+
+                // 定期恢复容器内Pawn的生理需求（模拟休眠舱效果）
+                stasisTickCounter++;
+                if (stasisTickCounter >= 6000)
+                {
+                    stasisTickCounter = 0;
+                    RestoreOccupantNeeds();
+                }
+
+                return;
+            }
+
+            // 一次性处理模式：需要电力输入
+            CompPowerTrader powerComp = this.GetComp<CompPowerTrader>();
+            if (powerComp != null && !powerComp.PowerOn) return;
 
             if (ticksRemaining > 0)
             {
@@ -202,12 +281,49 @@ namespace QING_Traits
         /// <summary>
         /// 弹出容器内所有内容到交互格
         /// 同时重置处理状态
+        /// 
+        /// 对于持续运行模式的建筑（如发电机），这是手动停止运行的方式
         /// </summary>
         public virtual void EjectAll()
         {
+            // 在弹出前允许子类执行清理逻辑（如移除Hediff、应用惩罚等）
+            OnBeforeEject();
+
             innerContainer.TryDropAll(this.InteractionCell, this.Map, ThingPlaceMode.Near);
             isProcessing = false;
             ticksRemaining = -1;
+            selectedPawn = null;
+        }
+
+        /// <summary>
+        /// 【子类可重写】弹出前的回调
+        /// 用于执行清理逻辑（如移除Stasis Hediff、应用低温休眠症惩罚等）
+        /// </summary>
+        protected virtual void OnBeforeEject() { }
+
+        #endregion
+
+        #region 休眠需求恢复
+
+        /// <summary>
+        /// 恢复容器内Pawn的所有生理需求至满值
+        /// 模拟远古休眠舱的生理冻结效果
+        /// 仅在持续运行模式下定期调用（每6000 Tick一次）
+        /// </summary>
+        protected virtual void RestoreOccupantNeeds()
+        {
+            TSubject subject = GetSubject();
+            if (subject is not Pawn pawn || pawn.needs == null) return;
+
+            List<Need> needs = pawn.needs.AllNeeds;
+            for (int i = 0; i < needs.Count; i++)
+            {
+                Need need = needs[i];
+                if (need != null && need.CurLevel < need.MaxLevel)
+                {
+                    need.CurLevel = need.MaxLevel;
+                }
+            }
         }
 
         #endregion
@@ -302,11 +418,18 @@ namespace QING_Traits
         /// <summary>
         /// 【重要】清理工作 — 在finally块中保证执行
         /// 
-        /// 默认行为：销毁容器内所有内容
-        /// 子类可根据需求改为弹出（TryDropAll）或其他处理
+        /// 默认行为：
+        /// - 持续运行模式：保持Pawn在容器内（不做任何操作）
+        /// - 一次性处理模式：销毁容器内所有内容
+        /// 
+        /// 子类可根据需求重写此方法
         /// </summary>
         protected virtual void CleanupAfterProcessing(TSubject subject)
         {
+            // 持续运行模式不清理，Pawn保持在容器内
+            if (IsContinuousOperation) return;
+            
+            // 一次性处理模式：销毁内容
             innerContainer.ClearAndDestroyContents();
         }
 
@@ -378,22 +501,18 @@ namespace QING_Traits
         /// <summary>
         /// 扩展检视面板信息
         /// 显示处理状态、进度、内容物数量等
+        /// 子类可重写此方法自定义显示内容
         /// </summary>
         public override string GetInspectString()
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             sb.Append(base.GetInspectString());
 
-            if (isProcessing)
+            // 持续运行模式不显示处理进度（避免与子类内容重复）
+            if (isProcessing && !IsContinuousOperation)
             {
                 if (sb.Length > 0) sb.AppendLine();
                 sb.Append("QING_Inspect_Processing".Translate(ProcessingProgress.ToStringPercent()));
-            }
-
-            if (innerContainer.Count > 0)
-            {
-                if (sb.Length > 0) sb.AppendLine();
-                sb.Append("QING_Inspect_SubjectCount".Translate(innerContainer.Count));
             }
 
             return sb.ToString();
@@ -414,6 +533,11 @@ namespace QING_Traits
             Scribe_Values.Look(ref isProcessing, "isProcessing", false);
             Scribe_Values.Look(ref ticksRemaining, "ticksRemaining", -1);
             Scribe_Values.Look(ref totalTicksNeeded, "totalTicksNeeded", 1000);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                selectedPawn = null;
+            }
         }
 
         #endregion

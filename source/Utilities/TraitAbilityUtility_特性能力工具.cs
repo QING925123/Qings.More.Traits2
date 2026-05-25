@@ -268,11 +268,6 @@ namespace QING_Traits
                     if (refCount > 0 && !hasCorrespondingTrait)
                     {
                         Qing_TraitManager.ResetAbilityRefCount(pawn, ability.def);
-
-                        if (Qing_Mod.Settings.ShowDebugLog)
-                        {
-                            LogUtil.Message($"[孤儿技能清理] 重置残留引用计数: {pawn.LabelShort} 的 {ability.def.defName} (原count={refCount})");
-                        }
                     }
 
                     abilitiesToRemove.Add(ability.def);
@@ -286,16 +281,6 @@ namespace QING_Traits
                 Qing_TraitManager.ResetAbilityRefCount(pawn, abilityDef);
                 pawn.abilities.RemoveAbility(abilityDef);
                 removedCount++;
-
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[孤儿技能清理] 移除了 {pawn.LabelShort} 的孤儿技能: {abilityDef.defName}");
-                }
-            }
-
-            if (removedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[孤儿技能清理] 清理了 {pawn.LabelShort} 的 {removedCount} 个孤儿技能");
             }
         }
 
@@ -332,12 +317,6 @@ namespace QING_Traits
             if (pawn.abilities.GetAbility(ability) == null)
             {
                 pawn.abilities.GainAbility(ability);
-
-                // 调试日志：记录技能赋予信息（仅在调试模式开启时输出）
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    Log.Message($"[TraitAbility.GiveAbility] 为 {pawn.LabelShort} 赋予技能: {ability.defName}");
-                }
             }
         }
 

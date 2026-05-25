@@ -65,8 +65,8 @@ namespace QING_Traits
                     Trait fatherTrait = fatherTraits.FirstOrDefault(t => t.def == motherTrait.def);
                     if (fatherTrait != null)
                     {
-                        // 父母共有特性 - 随机选择一方的等级
-                        sharedTraits.Add(Rand.Value < 0.5f ? motherTrait : fatherTrait);
+                        // 使用联机兼容的确定性随机数，确保联机同步
+                        sharedTraits.Add(MPSafeRandom.Value(baby, "TraitInherit") < 0.5f ? motherTrait : fatherTrait);
                     }
                     else
                     {

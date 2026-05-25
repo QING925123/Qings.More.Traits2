@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--================================================================= Abilities ============================================================-->
 	<!-- 晶化护盾技能/Crystal Shield Ability -->
@@ -89,15 +89,32 @@
 	<QING_PortablePlasma_BloodLossInfo>{0} current blood loss: {1}%</QING_PortablePlasma_BloodLossInfo>
 	<QING_PortablePlasma_Tooltip>Immediately removes target's blood loss status\nCooldown: 2 minutes\nCast range: 3 cells</QING_PortablePlasma_Tooltip>
 	
-	<!-- 舍己救人技能/Self Sacrifice Ability -->
-	<QING_SelfSacrifice_CasterDead>Caster is dead</QING_SelfSacrifice_CasterDead>
-	<QING_SelfSacrifice_NotEnoughResources>Rest or food insufficient</QING_SelfSacrifice_NotEnoughResources>
-	<QING_SelfSacrifice_Applied>{0} used Self Sacrifice ability</QING_SelfSacrifice_Applied>
-	<QING_SelfSacrifice_ResourceCost>Consumed {0}% rest and {1}% food</QING_SelfSacrifice_ResourceCost>
-	<QING_SelfSacrifice_PawnTended>{0} emergency bandaged {2} wounds on {1}</QING_SelfSacrifice_PawnTended>
-	<QING_SelfSacrifice_Summary>{0} successfully bandaged {2} wounds on {1} teammates</QING_SelfSacrifice_Summary>
-	<QING_SelfSacrifice_NoTargets>No injured friendly units in range requiring treatment</QING_SelfSacrifice_NoTargets>
-	<QING_SelfSacrifice_Tooltip>Treatment radius: {0} cells\nWound bandaging: {1}%\nTreatment quality: {2}%\nCost: {3}% rest, {4}% food\nCooldown: 4 minutes</QING_SelfSacrifice_Tooltip>
+	<!-- 通用医疗组件/General Heal Component (Reusable) -->
+	<QING_GeneralHeal_CasterDead>Caster is dead</QING_GeneralHeal_CasterDead>
+	<QING_GeneralHeal_NoTargets>No treatable targets in range</QING_GeneralHeal_NoTargets>
+	<QING_GeneralHeal_Applied>{0} used healing ability, treated {1} targets</QING_GeneralHeal_Applied>
+	<QING_GeneralHeal_PawnTended>{0} bandaged {2} wounds on {1}</QING_GeneralHeal_PawnTended>
+	<QING_GeneralHeal_Summary>{0} successfully bandaged {2} wounds on {1} targets</QING_GeneralHeal_Summary>
+	<QING_GeneralHeal_Tooltip>Treatment radius: {0} cells\nWound bandaging: {1}%\nTreatment quality: {2}%\nTargets: {3}</QING_GeneralHeal_Tooltip>
+	<QING_GeneralHeal_FriendlyOnly>Friendly only</QING_GeneralHeal_FriendlyOnly>
+	<QING_GeneralHeal_AllTargets>All targets</QING_GeneralHeal_AllTargets>
+
+	<!-- 通用资源消耗组件（支持9种资源类型）/Universal Resource Cost Component (Supports 9 Resource Types) -->
+	<QING_ResourceCost_CasterDead>Caster is dead</QING_ResourceCost_CasterDead>
+	<QING_ResourceCost_NotEnoughResources>Insufficient resources to cast ability</QING_ResourceCost_NotEnoughResources>
+	<QING_ResourceCost_Applied>{0} consumed resources to cast the ability</QING_ResourceCost_Applied>
+	<QING_ResourceCost_Tooltip>Resource cost: {0}</QING_ResourceCost_Tooltip>
+
+	<!-- Resource Type Names (English) -->
+	<QING_ResourceCost_Food>Food</QING_ResourceCost_Food>
+	<QING_ResourceCost_Rest>Rest</QING_ResourceCost_Rest>
+	<QING_ResourceCost_Comfort>Comfort</QING_ResourceCost_Comfort>
+	<QING_ResourceCost_Mood>Mood</QING_ResourceCost_Mood>
+	<QING_ResourceCost_Joy>Joy</QING_ResourceCost_Joy>
+	<QING_ResourceCost_Beauty>Beauty</QING_ResourceCost_Beauty>
+	<QING_ResourceCost_Outdoors>Outdoors</QING_ResourceCost_Outdoors>
+	<QING_ResourceCost_Indoors>Indoors</QING_ResourceCost_Indoors>
+	<QING_ResourceCost_MechEnergy>Mech Energy</QING_ResourceCost_MechEnergy>
 	
 	<!-- 群体意识/Group Consciousness -->
 	<QING.GroupConsciousness.Stats>Current colony has {0} "Group Consciousness" bearers, reaching resonance level {1}</QING.GroupConsciousness.Stats>
@@ -127,4 +144,10 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip>
 	<QING_GeneStrip_Endogene>Endogene</QING_GeneStrip_Endogene>
 	<QING_GeneStrip_RemovedWithTraits>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits>
 	<QING_GeneStrip_Removed>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed>
+
+	<!-- Plant Mature Ability -->
+	<QING_PlantMature_CompleteMessage>{0} has matured {1} plants instantly!</QING_PlantMature_CompleteMessage>
+	<QING_PlantMature_PartialMessage>{0} has boosted {1} plants' growth by {2}%!</QING_PlantMature_PartialMessage>
+	<QING_PlantMature_SingleMessage>{0} growth increased by {1}%</QING_PlantMature_SingleMessage>
+	<QING_PlantMature_NoPlants>No plants to mature in this area.</QING_PlantMature_NoPlants>
 </LanguageData>

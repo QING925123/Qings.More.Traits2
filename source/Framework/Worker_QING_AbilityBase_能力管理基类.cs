@@ -5,31 +5,6 @@ namespace QING_Traits
 {
     /// <summary>
     /// 能力管理型 Worker 基类 — QING_Traits v2.0
-    /// 
-    /// 职责：
-    /// 为需要赋予/移除灵能能力的特性提供通用的能力管理编排逻辑
-    /// 采用模板方法模式，将"能力赋予/移除"的通用流程封装在基类中，
-    /// 子类只需重写扩展点即可添加特性特有的额外效果
-    /// 
-    /// 设计原则：
-    /// - 底层复用：调用 TraitAbilityUtility 的静态方法进行实际操作（GiveAbility/TryRemoveAbility/CleanupOrphanedAbilities）
-    /// - 模板方法：OnAddTrait/OnRemoveTrait 有默认完整实现，子类按需重写
-    /// - 扩展点明确：每个可自定义的环节都有 protected virtual 方法
-    /// - 零配置：只要 XML 中有 TraitAbilityExtension 且 Worker 继承此类，自动获得完整能力管理能力
-    /// 
-    /// 使用方式：
-    /// [TraitWorkerFor("QING_某个有能力的特性")]
-    /// public class Worker_QING_某特性 : Worker_QING_AbilityBase
-    /// {
-    ///     protected override void OnGrantExtraEffects(Pawn pawn, Trait trait)
-    ///     {
-    ///         // 此特性特有的赋予后效果（如：添加 Hediff、修改状态等）
-    ///     }
-    /// }
-    /// 
-    /// 默认流程：
-    /// OnAddTrait:  克隆体检查 → GrantAbilities → OnGrantExtraEffects → ShowAddedMessage
-    /// OnRemoveTrait: RemoveAbilities → OnRemoveExtraEffects → CleanupOrphanedAbilities
     /// </summary>
     public abstract class Worker_QING_AbilityBase : TraitWorkerBase
     {

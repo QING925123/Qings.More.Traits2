@@ -12,23 +12,13 @@ namespace QING_Traits
     /// 1. 全局定期检测所有执念状态的有效性
     /// 2. 被执念目标死亡时：清理Hediff + 刷新施法者技能
     /// 3. 施法者（病娇）死亡时：清理其施加的所有执念
-    /// 
-    /// 为什么需要GameComponent？
-    /// ─────────────────
-    /// HediffComp的致命缺陷：
-    /// - 附加在被执念目标身上
-    /// - 目标死后组件停止运行
-    /// - CompPostTick永远无法再触发
-    /// - 无法自动检测被执念者已死
-    /// 
-    /// GameComponent的优势：
-    /// - 附加在游戏层面，不依赖任何角色
-    /// - 只要游戏运行就持续工作
-    /// - 可以检测所有地图、所有角色的状态
-    /// - 是唯一可靠的全局状态管理方式
     /// </summary>
     public class GameComponent_BJ_执念管理器 : GameComponent
     {
+        public GameComponent_BJ_执念管理器() { }
+
+        public GameComponent_BJ_执念管理器(Game _) { }
+
         #region 单例模式：自动注册与获取
 
         /// <summary>
@@ -80,10 +70,6 @@ namespace QING_Traits
         /// </summary>
         private HediffDef obsessionDef;
 
-        public GameComponent_BJ_执念管理器(Game game)
-        {
-        }
-
         /// <summary>
         /// 游戏初始化完成时调用
         /// 缓存Hediff定义
@@ -92,8 +78,6 @@ namespace QING_Traits
         {
             base.FinalizeInit();
             obsessionDef = DefDatabase<HediffDef>.GetNamed("QING_Hediff_Obsession", false);
-            
-            LogUtil.Message($"[QING_BJ] 执念管理器初始化完成，Hediff定义: {(obsessionDef != null ? "已找到" : "未找到")}");
         }
 
         /// <summary>
@@ -135,6 +119,9 @@ namespace QING_Traits
         /// 2. 遍历地图上所有Pawn
         /// 3. 查找拥有执念Hediff的Pawn
         /// 4. 检测执念关系的有效性
+        /// 
+        /// 注意：目标死亡的检测主要由 HediffComp_BJ_执念标记.Notify_PawnDied() 处理
+        /// 此方法主要处理一些边缘情况（如施法者死亡但执念仍存在）
         /// </summary>
         private void CheckAllObsessions()
         {
@@ -168,13 +155,6 @@ namespace QING_Traits
                     if (caster == null || caster.Dead || caster.Destroyed)
                     {
                         HandleInvalidCaster(targetPawn, caster);
-                        continue;
-                    }
-
-                    // === 检测：被执念目标已死亡 ===
-                    if (targetPawn.Dead || targetPawn.Destroyed)
-                    {
-                        HandleDeadTarget(caster, targetPawn);
                         continue;
                     }
                 }
@@ -257,17 +237,12 @@ namespace QING_Traits
             if (caster?.abilities == null || caster.Dead || caster.Destroyed)
                 return;
 
-            var abilities = caster.abilities.abilities;
-            for (int i = 0; i < abilities.Count; i++)
+            // 使用统一的工具方法查找并重置冷却（包含标准API+反射双重保险）
+            bool success = AbilityUtility.FindAndResetCooldown(caster, "QING_Ability_Obsession", "QING_BJ.GameComponent");
+            
+            if (success)
             {
-                if (abilities[i].def.defName == "QING_Ability_Obsession")
-                {
-                    abilities[i].StartCooldown(0);
-                    
-                    LogUtil.Message($"[QING_BJ] {caster.LabelShort}的病娇执念技能已刷新");
-                    
-                    break;
-                }
+                LogUtil.Message($"[QING_BJ] {caster.LabelShort}的病娇执念技能已刷新");
             }
         }
 

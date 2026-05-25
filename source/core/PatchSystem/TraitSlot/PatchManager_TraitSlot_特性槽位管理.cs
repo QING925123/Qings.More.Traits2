@@ -92,22 +92,44 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
                 bool biotechActive = ModsConfig.BiotechActive;
             
             // 年龄分段处理
+            // 核心设计原则：
+            //   特性槽位设置(min/max) → 仅影响成人，不影响儿童
+            //   年龄分段设置(NoTraits开关) → 影响儿童/婴儿
+            //   开关关闭时 → 完全不干预，保留原版生成的特性
+            //   开关开启时  → 清空原版特性，按MinMax重生成
             bool isBaby = age < 1;
             bool isChild = age >= 1 && age < 13;
-            bool isAdult = age >= 13;
             
-            // 检查是否需要移除所有特性（针对婴儿和儿童）
             if (biotechActive)
             {
-                if (isBaby && Qing_Mod.Settings.NoTraitsForBabies)
+                // 婴儿处理
+                if (isBaby)
                 {
-                    __result.story.traits.allTraits.Clear();
-                    return;
+                    if (Qing_Mod.Settings.NoTraitsForBabies)
+                    {
+                        __result.story.traits.allTraits.Clear();
+                        // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
+                        // 按 BabyTraitsMin/BabyTraitsMax 范围生成指定数量特性
+                    }
+                    else
+                    {
+                        return;
+                    }
                 }
-                if (isChild && Qing_Mod.Settings.NoTraitsForChildren)
+
+                // 儿童处理
+                else if (isChild)
                 {
-                    __result.story.traits.allTraits.Clear();
-                    return;
+                    if (Qing_Mod.Settings.NoTraitsForChildren)
+                    {
+                        __result.story.traits.allTraits.Clear();
+                        // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
+                        // 按 ChildrenTraitsMin/ChildrenTraitsMax 范围重新生成特性
+                    }
+                    else
+                    {
+                        return;
+                    }
                 }
             }
 
@@ -341,14 +363,11 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         {
             if (pawn?.health?.hediffSet == null || pawn.story?.traits == null) return;
 
-            // 获取当前所有特性
-            var currentTraitDefs = pawn.story.traits.allTraits.Select(t => t.def).ToHashSet();
-
             // 清理孤儿 hediff
-            CleanupOrphanedHediffs(pawn, currentTraitDefs);
+            CleanupOrphanedHediffs(pawn);
 
             // 清理孤儿技能
-            CleanupOrphanedAbilities(pawn, currentTraitDefs);
+            CleanupOrphanedAbilities(pawn);
         }
 
         /// <summary>
@@ -356,7 +375,7 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         /// </summary>
         /// <param name="pawn">要清理的角色</param>
         /// <param name="currentTraitDefs">当前特性定义集合</param>
-        private static void CleanupOrphanedHediffs(Pawn pawn, HashSet<TraitDef> currentTraitDefs)
+        private static void CleanupOrphanedHediffs(Pawn pawn)
         {
             // 收集所有需要移除的 hediff
             var hediffsToRemove = new List<Hediff>();
@@ -415,7 +434,7 @@ public class PatchManager_TraitSlot_特性槽位管理 : IPatchModule
         /// </summary>
         /// <param name="pawn">要清理的角色</param>
         /// <param name="currentTraitDefs">当前特性定义集合</param>
-        private static void CleanupOrphanedAbilities(Pawn pawn, HashSet<TraitDef> currentTraitDefs)
+        private static void CleanupOrphanedAbilities(Pawn pawn)
         {
             // 调用公共的清理方法，确保逻辑一致性
             TraitAbilityUtility.CleanupOrphanedAbilities(pawn);

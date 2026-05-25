@@ -7,6 +7,7 @@ using RimWorld;
 using Verse;
 using QING_Traits;
 using QING_Traits.Patches;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -118,7 +119,7 @@ namespace QING_Traits
         /// 在随机特性前清理所有现有的特性相关技能和健康状态
         /// </summary>
         /// <param name="__instance">EditorUI 实例</param>
-        public static void ARandomTraits_Prefix(object __instance)
+        public static void ARandomTraits_Prefix()
         {
             Log.Message("[角色编辑器] ARandomTraits_Prefix 被调用");
 
@@ -140,8 +141,7 @@ namespace QING_Traits
                             var pawnProperty = AccessTools.Property(apiInstance.GetType(), "Pawn");
                             if (pawnProperty != null)
                             {
-                                Pawn pawn = pawnProperty.GetValue(apiInstance) as Pawn;
-                                if (pawn != null)
+                                if (pawnProperty.GetValue(apiInstance) is Pawn pawn)
                                 {
                                     if (pawn.story?.traits?.allTraits != null)
                                     {
@@ -189,7 +189,7 @@ namespace QING_Traits
         /// AddTrait 前置补丁
         /// 检测随机模式并在第一轮添加前清理所有现有特性
         /// </summary>
-        public static void AddTrait_Prefix(Pawn pawn, TraitDef traitDef, TraitDegreeData degreeData, bool random, bool doChangeSkillValue, Trait oldTraitToReplace)
+        public static void AddTrait_Prefix(Pawn pawn, TraitDef traitDef, bool random)
         {
             if (pawn == null) return;
 

@@ -8,10 +8,6 @@ namespace QING_Traits
     /// <summary>
     /// 元气·活力光环管理器
     ///
-    /// 设计意图：
-    /// 为元气特性持有者提供持续的心情光环效果
-    /// 所有在范围内的其他Pawn都会获得+6心情加成
-    ///
     /// 核心机制：
     /// - 每隔固定时间检测一次
     /// - 只扫描殖民者和囚犯（跳过动物、敌人、访客）
@@ -24,13 +20,8 @@ namespace QING_Traits
     /// - 只遍历相关Pawn（殖民者+囚犯）
     /// - stackLimit=1避免重复添加
     ///
-    /// 关键参数：
-    /// - AURA_RANGE = 5格（元气感染范围）
-    /// - CHECK_INTERVAL = 250ticks（约10秒检测间隔）
-    /// - MOOD_DURATION = 6小时 = 0.25天
-    /// - MOOD_EFFECT = +6
     /// </summary>
-    public class GameComponent_YQ_元气管理器 : GameComponent
+    public class GameComponent_YQ_元气管理器(Game game) : GameComponent
     {
         #region 常量定义
 
@@ -41,18 +32,12 @@ namespace QING_Traits
 
         #region 字段
 
-        private readonly Game game;
+        private readonly Game game = game;
 
         private ThoughtDef vitalityAuraDef;
 
         #endregion
-
         #region 构造函数
-
-        public GameComponent_YQ_元气管理器(Game game)
-        {
-            this.game = game;
-        }
 
         #endregion
 
@@ -108,7 +93,7 @@ namespace QING_Traits
                 if (!QING_TraitCache.HasTrait(vitalitySource, "QING_YQ"))
                     continue;
 
-                ApplyVitalityAuraToNearbyPawns(vitalitySource, map, relevantPawns);
+                ApplyVitalityAuraToNearbyPawns(vitalitySource, relevantPawns);
             }
         }
 
@@ -137,7 +122,7 @@ namespace QING_Traits
             return result;
         }
 
-        private void ApplyVitalityAuraToNearbyPawns(Pawn source, Map map, List<Pawn> relevantPawns)
+        private void ApplyVitalityAuraToNearbyPawns(Pawn source, List<Pawn> relevantPawns)
         {
             IntVec3 centerPos = source.Position;
             float rangeSquared = AURA_RANGE * AURA_RANGE;

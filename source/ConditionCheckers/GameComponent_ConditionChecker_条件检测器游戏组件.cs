@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Verse;
+using System.Linq;
 
 namespace QING_Traits.ConditionCheckers
 {
@@ -7,21 +8,13 @@ namespace QING_Traits.ConditionCheckers
     /// 条件检测器游戏组件
     /// 负责定时触发检测和管理检测器生命周期
     /// </summary>
-    /// <remarks>
-    /// 构造函数
-    /// </remarks>
-    /// <param name="game">游戏实例</param>
-    /// <remarks>
-    /// 构造函数
-    /// </remarks>
-    /// <param name="game">游戏实例</param>
     public class GameComponent_ConditionChecker : GameComponent
     {
-        /// <summary>
-        /// 构造函数
-        /// </summary>
-        /// <param name="game">游戏实例</param>
-        public GameComponent_ConditionChecker(Game game)
+        public GameComponent_ConditionChecker()
+        {
+        }
+
+        public GameComponent_ConditionChecker(Game _)
         {
         }
 
@@ -59,9 +52,17 @@ namespace QING_Traits.ConditionCheckers
         private Dictionary<string, int> customCheckTicks = [];
 
         /// <summary>
-        /// 检测结果缓存（用于调试）
+        /// 上次时段监控时间
         /// </summary>
-        private readonly List<CheckResult> recentResults = [];
+        private int lastTimeOfDayMonitorTick = 0;
+
+        /// <summary>
+        /// 检测结果缓存（用于调试）
+        /// 性能优化：使用Queue<T>替代List<T>
+        /// - Enqueue/Dequeue: O(1) 操作
+        /// - 原List.RemoveAt(0): O(n) 需要移动所有后续元素
+        /// </summary>
+        private readonly Queue<CheckResult> recentResults = new(MaxCachedResults);
 
         /// <summary>
         /// 最大缓存结果数量
@@ -95,8 +96,17 @@ namespace QING_Traits.ConditionCheckers
             lastDailyCheckTick = Find.TickManager.TicksGame;
             lastMonthlyCheckTick = Find.TickManager.TicksGame;
             lastQuarterlyCheckTick = Find.TickManager.TicksGame;
+            lastTimeOfDayMonitorTick = Find.TickManager.TicksGame;
             customCheckTicks.Clear();
             recentResults.Clear();
+
+            // 注册默认的时段检测器到事件桥接器
+            var timeOfDayChecker = ConditionCheckerRegistry.GetChecker<PawnTimeOfDayChecker>("PawnTimeOfDay");
+            if (timeOfDayChecker != null)
+            {
+                TimeOfDayEventBridge.Register(timeOfDayChecker);
+                TimeOfDayEventBridge.ResetState();  // 重置缓存状态
+            }
         }
 
         /// <summary>
@@ -126,6 +136,10 @@ namespace QING_Traits.ConditionCheckers
             // 自定义间隔检测
             CheckCustom(currentTick);
 
+            // 时段变化监控（每60Tick检查一次，约1秒）
+            // 优化：从原来的每Tick全量检测改为低频事件驱动
+            MonitorTimeOfDay(currentTick);
+
             // 定期清理冷却记录和事件记录（每小时）
             if (currentTick % 2500 == 0)
             {
@@ -135,13 +149,48 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
+        /// 时段变化监控
+        /// 每60Tick检查一次时段状态变化（约1秒实时时间）
+        /// 仅在切换瞬间触发事件，平时零开销
+        /// </summary>
+        private void MonitorTimeOfDay(int currentTick)
+        {
+            if (currentTick - lastTimeOfDayMonitorTick < TimeOfDayEventBridge.MONITOR_INTERVAL_TICKS)
+                return;
+
+            lastTimeOfDayMonitorTick = currentTick;
+            TimeOfDayEventBridge.MonitorTick();
+        }
+
+        /// <summary>
         /// 每刻检测
+        /// ⚠️ 性能敏感：此方法每Tick（60次/秒）都会被调用
+        /// 
+        /// ✅ 防护机制：
+        /// - 添加性能警告日志，提醒开发者注意EveryTick检测器的使用
+        /// - 建议只在极端必要的情况下使用EveryTick频率
+        /// - 推荐使用EventDriven或Custom频率替代
         /// </summary>
         private void CheckEveryTick()
         {
             var checkers = ConditionCheckerRegistry.GetCheckersByFrequency(CheckFrequency.EveryTick);
             if (checkers.Count == 0)
                 return;
+
+            // ✅ 性能防护：定期输出警告日志
+            // 每1游戏日（60000 Tick）检查一次，避免日志刷屏
+            if (Find.TickManager.TicksGame % 60000 == 0)
+            {
+                Log.Warning(
+                    $"[QING_Traits Performance] 检测到 {checkers.Count} 个EveryTick频率的条件检测器！\n" +
+                    "这些检测器会每Tick（60次/秒）对所有Pawn执行检测，可能严重影响游戏性能。\n" +
+                    "建议：\n" +
+                    "1. 改用 EventDriven 频率（事件驱动，零开销）\n" +
+                    "2. 或改用 Custom 频率并设置合理的检测间隔\n" +
+                    "3. 确认是否真的需要每Tick检测\n\n" +
+                    $"当前EveryTick检测器列表: {string.Join(", ", checkers.Select(c => c.CheckerId))}"
+                );
+            }
 
             foreach (var checker in checkers)
             {
@@ -232,31 +281,38 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 缓存检测结果
+        /// 使用Queue实现O(1)的入队和出队操作
         /// </summary>
         private void CacheResults(List<CheckResult> results)
         {
             if (results == null || results.Count == 0)
                 return;
 
-            recentResults.AddRange(results);
-
-            // 限制缓存数量
-            while (recentResults.Count > MaxCachedResults)
+            foreach (var result in results)
             {
-                recentResults.RemoveAt(0);
+                // 如果队列已满，移除最旧的记录（O(1)操作）
+                if (recentResults.Count >= MaxCachedResults)
+                {
+                    recentResults.Dequeue();
+                }
+
+                // 添加新记录到队列尾部（O(1)操作）
+                recentResults.Enqueue(result);
             }
         }
 
         /// <summary>
         /// 获取最近的检测结果
+        /// 返回最新的count条记录（从队列末尾向前取）
         /// </summary>
         public List<CheckResult> GetRecentResults(int count = 20)
         {
+            // 如果请求的数量大于等于队列中的数量，直接返回全部
             if (recentResults.Count <= count)
                 return [.. recentResults];
 
-            int startIndex = recentResults.Count - count;
-            return recentResults.GetRange(startIndex, count);
+            // 使用Skip跳过前面的旧记录，只保留最新的count条
+            return [.. recentResults.Skip(recentResults.Count - count)];
         }
 
         /// <summary>

@@ -29,6 +29,18 @@
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 
-  
+  <!--
+    工业营养仓填充任务
+    使用原版 JobDriver_HaulToContainer（与 Android Printer 一致）
+    WorkGiver 检查 TankStatus.Filling，创建 Job 后由原版搬运驱动执行
+    TargetA = 要搬运的物品, TargetB = 目标营养仓
+  -->
+  <JobDef>
+    <defName>QING_FillNutrientTank</defName>
+    <driverClass>JobDriver_HaulToContainer</driverClass>
+    <reportString>hauling TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <suspendable>false</suspendable>
+  </JobDef>
 
 </Defs>

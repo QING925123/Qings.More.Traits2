@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- ============================================= 精神力恢复组件使用说明 ============================================= -->
+<!--
+ <regenIntervalTicks>2000</regenIntervalTicks> 精神力恢复间隔（以帧为单位）			 
+ <psyfocusGainPerInterval>0.01</psyfocusGainPerInterval> 每次恢复的精神力百分比，0.01=1% 		
+ <onlyRegenBelowThreshold>false</onlyRegenBelowThreshold> 是否只在精神力低于阈值时恢复		
+ <regenThreshold>0.5</regenThreshold> 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效
+		
+ -->
 <Defs>
-	<!-- 精神力恢复状态 -->
 	<HediffDef>
 		<defName>QING_PsychicRegen</defName>
 		<label>精神澄澈</label>
 		<description>精神与灵能产生共鸣，持续恢复精神力</description>
 		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
-		<!-- 紫色 -->
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<comps>
-			<!-- 精神力恢复组件 -->
 			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
-				<!-- 精神力恢复间隔（以帧为单位） -->
 				<regenIntervalTicks>2000</regenIntervalTicks>
-				<!-- 每次恢复的精神力百分比，0.01=1% -->
 				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
-				<!-- 是否只在精神力低于阈值时恢复 -->
 				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
-				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
 				<regenThreshold>0.5</regenThreshold>
 			</li>
 		</comps>
@@ -29,19 +29,13 @@
 		<label>灵能代谢</label>
 		<description>一种被压缩过的灵能阀，可以在低阈值下快速恢复</description>
 		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
-		<!-- 紫色 -->
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<comps>
-			<!-- 精神力恢复组件 -->
 			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
-				<!-- 精神力恢复间隔（以帧为单位） -->
 				<regenIntervalTicks>60</regenIntervalTicks>
-				<!-- 每次恢复的精神力百分比，0.01=1% -->
 				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
-				<!-- 是否只在精神力低于阈值时恢复 -->
 				<onlyRegenBelowThreshold>true</onlyRegenBelowThreshold>
-				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
 				<regenThreshold>0.15</regenThreshold>
 			</li>
 		</comps>

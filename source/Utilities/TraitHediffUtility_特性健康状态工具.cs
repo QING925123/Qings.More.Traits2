@@ -15,21 +15,17 @@ namespace QING_Traits
         /// <summary>
         /// 当特性被添加时调用
         /// 将角色注册到新框架的健康状态管理器
+        /// 修复说明：必须传递trait.def给RegisterPawn，实现精确更新避免误清理其他特性的实例
         /// </summary>
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
             if (pawn == null || trait == null) return;
 
-            // 检查是否有 TraitHediffExtension 配置
             var ext = trait.def.GetModExtension<TraitHediffExtension>();
             if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
                 return;
 
-            // 注册到新框架管理器
-            GameComponent_HediffExtension.RegisterPawn(pawn);
-
-            // 日志已移除：避免大量重复日志刷屏
-            // 如需调试请使用其他更简洁的日志点
+            GameComponent_HediffExtension.RegisterPawn(pawn, trait.def);
         }
 
         /// <summary>
@@ -40,18 +36,32 @@ namespace QING_Traits
         {
             if (pawn == null || trait == null) return;
 
-            // 检查是否有 TraitHediffExtension 配置
             var ext = trait.def.GetModExtension<TraitHediffExtension>();
             if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
                 return;
 
-            // 关键修复：直接根据配置移除健康状态，不依赖于运行时实例
+            ResetAppliedOnceForTrait(pawn, trait.def);
             ForceRemoveHediffsByConfig(pawn, ext.hediffApplications);
-
-            // 从新框架管理器中注销
             GameComponent_HediffExtension.UnregisterPawn(pawn, trait.def);
+        }
 
-            // 日志已移除：避免大量重复日志刷屏
+        /// <summary>
+        /// 重置指定特性对应的RuntimeInstance的applyOnce记录
+        /// 确保特性被移除后重新添加时，applyOnce配置的Hediff可以再次被赋予
+        /// </summary>
+        private static void ResetAppliedOnceForTrait(Pawn pawn, TraitDef traitDef)
+        {
+            if (pawn == null || traitDef == null) return;
+
+            var manager = GameComponent_HediffExtension.GetManager();
+            if (manager == null || manager.RuntimeInstances == null) return;
+
+            // 查找该Pawn+特性对应的RuntimeInstance
+            var matchingInstances = manager.RuntimeInstances.Where(ri => ri?.pawn == pawn && ri.traitDef == traitDef);
+            foreach (var inst in matchingInstances)
+            {
+                inst?.ResetAppliedOnceRecords();
+            }
         }
 
         /// <summary>

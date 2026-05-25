@@ -25,9 +25,10 @@ namespace QING_Traits.CacheSystem
         public GameComponent_TraitCacheManager()
         {}
 
-        // 带 Game 参数的构造函数
-        public GameComponent_TraitCacheManager(Game game)
-        {}
+        // 带 Game 参数的构造函数（必须保留以符合GameComponent基类约定）
+        public GameComponent_TraitCacheManager(Game _)
+        {
+        }
 
         public override void ExposeData()
         {

@@ -38,7 +38,7 @@ namespace QING_Traits
         /// 存储所有克隆体的标记字典
         /// 用于标识哪些Pawn是克隆体，避免特性赋予能力
         /// </summary>
-        public static readonly HashSet<int> ClonePawnIDs = new HashSet<int>();
+        public static readonly HashSet<int> ClonePawnIDs = [];
 
         /// <summary>
         /// 获取组件属性
@@ -89,7 +89,7 @@ namespace QING_Traits
             int spawnedCount = 0;
             for (int i = 0; i < Props.cloneCount; i++)
             {
-                if (TrySpawnClone(caster, map, Props.cloneDurationTicks, out Pawn clone))
+                if (TrySpawnClone(caster, map))
                 {
                     spawnedCount++;
                 }
@@ -126,12 +126,12 @@ namespace QING_Traits
         /// <summary>
         /// 尝试生成分身
         /// </summary>
-        private bool TrySpawnClone(Pawn caster, Map map, int lifetimeTicks, out Pawn clone)
+        private bool TrySpawnClone(Pawn caster, Map map)
         {
-            clone = null;
-
             if (caster == null || map == null)
                 return false;
+
+            Pawn clone = null;
 
             // 在施法者附近找生成位置
             if (!CellFinder.TryFindRandomCellNear(

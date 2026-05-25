@@ -69,7 +69,7 @@ namespace QING_Traits
         /// <summary>
         /// 构造函数
         /// </summary>
-        public GameComponent_InspirationTracker(Game game)
+        public GameComponent_InspirationTracker(Game _)
         {
             Instance = this;
             InitializeDefaultConfigs();
@@ -193,8 +193,8 @@ namespace QING_Traits
                     // 使用联机兼容的确定性概率判断，确保联机同步
                     if (!MPSafeRandom.Chance(config.triggerChance, pawn, "InspirationTrigger")) continue;
 
-                    // 随机选择一个灵感类型
-                    var inspirationDef = config.inspirationDefs.RandomElementWithFallback();
+                    // 使用联机兼容的确定性随机选择，确保联机同步
+                    var inspirationDef = MPSafeRandom.SelectFromList(config.inspirationDefs, pawn, "InspirationSelect");
                     if (inspirationDef == null) continue;
 
                     // 尝试触发灵感
@@ -243,11 +243,6 @@ namespace QING_Traits
         {
             base.FinalizeInit();
             Instance = this;
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                Log.Message($"[InspirationTracker] 初始化完成，当前配置数: {triggerConfigs.Count}");
-            }
         }
 
         /// <summary>
@@ -257,11 +252,6 @@ namespace QING_Traits
         {
             base.LoadedGame();
             Instance = this;
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                Log.Message($"[InspirationTracker] 存档加载完成，当前配置数: {triggerConfigs.Count}");
-            }
         }
 
         #region 静态访问方法

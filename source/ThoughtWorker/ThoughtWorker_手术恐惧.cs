@@ -21,6 +21,14 @@ namespace QING_Traits
             Verse.ThingStyleDef style,
             System.Nullable<int> overrideGraphicIndex)
         {
+            // 抑制未使用参数警告 —— Harmony补丁需匹配原方法完整签名
+            _ = __result;
+            _ = ingredients;
+            _ = dominantIngredient;
+            _ = precept;
+            _ = style;
+            _ = overrideGraphicIndex;
+
             try
             {
                 if (worker?.Spawned != true)

@@ -213,26 +213,22 @@ namespace QING_Traits
                 ageList.Begin(innerAge);
                 
                 // 婴儿设置
+                // 开关含义：启用自定义婴儿特性管理（清空原版后按设定数量生成）
                 ageList.CheckboxLabeled("QING_Settings_NoTraitsForBabies".Translate(), ref Settings.NoTraitsForBabies);
-                if (!Settings.NoTraitsForBabies)
+                if (Settings.NoTraitsForBabies)
                 {
                     ageList.Label($"{"QING_Settings_BabyTraitsMin".Translate()}: <color=#88ff88>{Settings.BabyTraitsMin}</color>");
                     Settings.BabyTraitsMin = (int)ageList.Slider(Settings.BabyTraitsMin, 0f, 5f);
-                    ageList.Label($"{"QING_Settings_BabyTraitsMax".Translate()}: <color=#ff8888>{Settings.BabyTraitsMax}</color>");
-                    Settings.BabyTraitsMax = (int)ageList.Slider(Settings.BabyTraitsMax, 1f, 5f);
-                    if (Settings.BabyTraitsMax < Settings.BabyTraitsMin) Settings.BabyTraitsMax = Settings.BabyTraitsMin;
                 }
                 ageList.Gap(12f);
                 
                 // 儿童设置
+                // 开关含义：启用自定义儿童特性管理（清空原版后按设定数量生成）
                 ageList.CheckboxLabeled("QING_Settings_NoTraitsForChildren".Translate(), ref Settings.NoTraitsForChildren);
-                if (!Settings.NoTraitsForChildren)
+                if (Settings.NoTraitsForChildren)
                 {
                     ageList.Label($"{"QING_Settings_ChildrenTraitsMin".Translate()}: <color=#88ff88>{Settings.ChildrenTraitsMin}</color>");
                     Settings.ChildrenTraitsMin = (int)ageList.Slider(Settings.ChildrenTraitsMin, 0f, 8f);
-                    ageList.Label($"{"QING_Settings_ChildrenTraitsMax".Translate()}: <color=#ff8888>{Settings.ChildrenTraitsMax}</color>");
-                    Settings.ChildrenTraitsMax = (int)ageList.Slider(Settings.ChildrenTraitsMax, 1f, 8f);
-                    if (Settings.ChildrenTraitsMax < Settings.ChildrenTraitsMin) Settings.ChildrenTraitsMax = Settings.ChildrenTraitsMin;
                 }
                 
                 ageList.End();

@@ -27,7 +27,7 @@ namespace QING_Traits.PatchSystem.Crafting
         {
             // 移除匠师同盟制作品质提升补丁
             harmony.Unpatch(
-                AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new Type[] { typeof(ThingDef), typeof(ThingDef) }),
+                AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), [typeof(ThingDef), typeof(ThingDef)]),
                 HarmonyPatchType.Postfix,
                 harmony.Id
             );
@@ -41,14 +41,13 @@ namespace QING_Traits.PatchSystem.Crafting
             public static void RegisterPatch(Harmony harmony)
             {
                 harmony.Patch(
-                    AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), new Type[] { typeof(ThingDef), typeof(ThingDef) }),
+                    AccessTools.Method(typeof(ThingMaker), nameof(ThingMaker.MakeThing), [typeof(ThingDef), typeof(ThingDef)]),
                     postfix: new HarmonyMethod(typeof(CraftsmanAlliance_CraftingQualityPatch), nameof(Postfix))
                 );
             }
 
             public static void Postfix(ref Thing __result, ThingDef def, ThingDef stuff)
             {
-                _ = stuff;
                 if (__result == null)
                 {
                     return;

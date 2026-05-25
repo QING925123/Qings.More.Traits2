@@ -173,7 +173,8 @@ namespace QING_Traits
             if (potentialFactions.Count == 0)
                 return null;
 
-            return potentialFactions.RandomElement();
+            // 使用联机兼容的确定性随机选择，确保联机同步
+            return MPSafeRandom.SelectFromList(potentialFactions, parent.pawn, "Caravan_Faction");
         }
 
         /// <summary>
@@ -188,9 +189,11 @@ namespace QING_Traits
             List<TraderKindDef> requestableTraders = [.. faction.def.caravanTraderKinds.Where(tk => tk.requestable)];
 
             if (requestableTraders.Count > 0)
-                return requestableTraders.RandomElement();
+                // 使用联机兼容的确定性随机选择，确保联机同步
+                return MPSafeRandom.SelectFromList(requestableTraders, parent.pawn, "Caravan_Trader");
 
-            return faction.def.caravanTraderKinds.RandomElement();
+            // 使用联机兼容的确定性随机选择，确保联机同步
+            return MPSafeRandom.SelectFromList(faction.def.caravanTraderKinds, parent.pawn, "Caravan_TraderFallback");
         }
 
         /// <summary>

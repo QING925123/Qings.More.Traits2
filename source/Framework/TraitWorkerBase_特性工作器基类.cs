@@ -6,18 +6,6 @@ namespace QING_Traits
 {
     /// <summary>
     /// 特性工作器基类 — QING_Traits v2.0 核心框架
-    /// 
-    /// 设计原则：
-    /// 1. 务实主义 — 只定义经证实可 Hook 的原版事件（每个都有明确的 Harmony 补丁点）
-    /// 2. 分层设计 — Core(高频必接) / Extended(低频已补) / Advanced(按需扩展)
-    /// 3. 零侵入 — 所有方法均为 virtual 空实现，子类按需重写
-    /// 4. 性能优先 — Tick 类事件需要配合 Registry 的 TickGroup 控制频率
-    /// 
-    /// 使用方式：
-    /// 1. 继承此类创建 Worker 子类
-    /// 2. 添加 [TraitWorkerFor("QING_xxx")] 标记关联特性
-    /// 3. 重写需要的事件方法
-    /// 4. 框架自动完成注册和分发
     /// </summary>
     public abstract class TraitWorkerBase
     {
@@ -44,22 +32,16 @@ namespace QING_Traits
 
         /// <summary>
         /// 每 Tick 调用（约60次/秒）
-        /// 警告：此方法性能敏感！仅在有实时需求时重写
-        /// 需要在 Worker 上设置 [TraitWorkerTick(TickGroup.Tick)] 启用
         /// </summary>
         public virtual void Tick(Pawn pawn, Trait trait) { }
 
         /// <summary>
         /// 每 2500 Tick 调用（约1次/游戏小时）
-        /// 适合：周期性状态检查、缓慢积累的效果
-        /// 需要在 Worker 上设置 [TraitWorkerTick(TickGroup.TickRare)] 启用
         /// </summary>
         public virtual void TickRare(Pawn pawn, Trait trait) { }
 
         /// <summary>
         /// 每 60000 Tick 调用（约1次/游戏天）
-        /// 适合：每日结算、长期效果衰减/增长
-        /// 需要在 Worker 上设置 [TraitWorkerTick(TickGroup.TickLong)] 启用
         /// </summary>
         public virtual void TickLong(Pawn pawn, Trait trait) { }
 
@@ -69,8 +51,6 @@ namespace QING_Traits
 
         /// <summary>
         /// Pawn 造成伤害时触发
-        /// Hook: Verb_MeleeAttackDamage.ApplyMeleeDamageToTarget Postfix（近战）
-        /// Hook: Thing.TakeDamage Postfix 过滤远程武器（远程）
         /// </summary>
         public virtual void OnDealDamage(Pawn attacker, Trait trait, Pawn victim, DamageInfo dinfo, bool isMelee) { }
 
@@ -153,16 +133,11 @@ namespace QING_Traits
 
         /// <summary>
         /// Pawn 被招募时触发
-        /// 需要：Patch Pawn.TryRecruit 或相关方法
-        /// 未来扩展点：当前未接入补丁
         /// </summary>
         public virtual void OnRecruited(Pawn recruiter, Trait trait, Pawn recruited) { }
 
         /// <summary>
         /// 关系建立/变更时触发
-        /// 需要：Patch RelationWorker 或直接观察 opinion 变化
-        /// 注意：原版关系系统高度内部化，此事件可能难以完美实现
-        /// 未来扩展点：当前未接入补丁
         /// </summary>
         public virtual void OnRelationshipChanged(Pawn pawn, Trait trait, Pawn other, PawnRelationDef relationDef, bool gained) { }
 

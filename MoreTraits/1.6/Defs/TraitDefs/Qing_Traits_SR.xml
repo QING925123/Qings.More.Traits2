@@ -341,6 +341,56 @@
 		</requiredWorkTags>
 		<conflictingTraits>
 			<li>QING_QKLS</li>
+			<li>QING_GJXM</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YYLS</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Animals</li>
+		</forcedPassions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<li>Hunting</li>
+			<li>Animals</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>幽影猎手</label>
+				<description>{PAWN_nameDef}的脚步声比落叶还轻，{PAWN_possessive}狩猎时会不自觉地调节呼吸频率与环境风声同步。那些被{PAWN_pronoun}盯上的猎物，到死都察觉不到危险来自何方。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」大幅降低远程武器冷却&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+					<!-- 射击精度 -->
+					<HuntingStealth>10</HuntingStealth>
+					<!-- 狩猎隐匿性 -->
+					<MoveSpeed>0.15</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<RestRateMultiplier>-0.1</RestRateMultiplier>
+					<!--休息率系数-->
+				</statOffsets>
+				<skillGains>
+					<Shooting>3</Shooting>
+					<Animals>1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_ShadowState</hediffDef>
+						<!-- 状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_NZZ</li>
+			<li>QING_YYLS</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -839,54 +889,6 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_YYLS</defName>
-		<forcedPassions>
-			<li>Shooting</li>
-			<li>Animals</li>
-		</forcedPassions>
-		<requiredWorkTags>
-			<li>Violent</li>
-			<li>Hunting</li>
-			<li>Animals</li>
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>幽影猎手</label>
-				<description>{PAWN_nameDef}的脚步声比落叶还轻，{PAWN_possessive}狩猎时会不自觉地调节呼吸频率与环境风声同步。那些被{PAWN_pronoun}盯上的猎物，到死都察觉不到危险来自何方。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」大幅降低远程武器冷却&lt;/color&gt;</description>
-				<statOffsets>
-					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
-					<!-- 射击精度 -->
-					<HuntingStealth>10</HuntingStealth>
-					<!-- 狩猎隐匿性 -->
-					<MoveSpeed>0.15</MoveSpeed>
-					<!-- 移动速度(格/秒) -->
-					<RestRateMultiplier>-0.1</RestRateMultiplier>
-					<!--休息率系数-->
-				</statOffsets>
-				<skillGains>
-					<Shooting>3</Shooting>
-					<Animals>1</Animals>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_ShadowState</hediffDef>
-						<!-- 状态定义 -->
-						<requireDarkness>true</requireDarkness>
-						<!-- 黑暗条件 -->
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<conflictingTraits>
-			<li>QING_NZZ</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_ZRTH</defName>
 		<degreeDatas>
 			<li>
@@ -1145,13 +1147,22 @@
 		<degreeDatas>
 			<li>
 				<label>赏金猎人</label>
-				<description>{PAWN_nameDef}是穿梭在星际边缘的职业猎手，神经植入体中永久保存着银河通用赏金协议————每消灭一个敌对目标，{PAWN_pronoun}的生物识别系统就会自动将击杀数据上传至加密频道，由匿名信托账户支付50枚标准银币——这已成为{PAWN_possessive}肌肉记忆般的生存法则。\n\n&lt;color=#00FF00&gt;「击杀」获得奖励（50白银）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是穿梭在星际边缘的职业猎手，神经植入体中永久保存着银河通用赏金协议————每消灭一个敌对目标，{PAWN_pronoun}的生物识别系统就会自动将击杀数据上传至加密频道，由匿名信托账户支付50枚标准银币——这已成为{PAWN_possessive}肌肉记忆般的生存法则。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：\n - 「击杀」奖励50银币&lt;/color&gt;</description>
 				<skillGains>
-					<Shooting>3</Shooting>
+					<Shooting>2</Shooting>
 					<Melee>1</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Bounty</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XCLS</defName>
@@ -1274,7 +1285,7 @@
 				<label>安乐天使</label>
 				<description>[PAWN_nameDef]被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n&lt;color=#00FF00&gt;【技能】\n - 教唆他人“殉爆”&lt;/color&gt;</description>
 				<statOffsets>
-					<HackingSpeed>0.3</HackingSpeed>
+					<HackingSpeed>0.1</HackingSpeed>
 					<!--破解速率-->
 				</statOffsets>
 				<skillGains>
@@ -1303,17 +1314,11 @@
 				<label>生体技师</label>
 				<description>[PAWN_nameDef]精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而[PAWN_pronoun]自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
 				<statOffsets>
-					<GlobalLearningFactor>0.05</GlobalLearningFactor>
-					<!--全局学习系数-->
 					<ResearchSpeed>0.05</ResearchSpeed>
 					<!--研究速度系数-->
-				</statOffsets>
-				<statFactors>
-					<GeneralLaborSpeed>1.05</GeneralLaborSpeed>
-					<!--普通工作速度-->
-					<HackingSpeed>1.05</HackingSpeed>
+					<HackingSpeed>0.05</HackingSpeed>
 					<!--破解速度-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Intellectual>2</Intellectual>
 					<Crafting>3</Crafting>
@@ -1433,7 +1438,7 @@
 			<li>
 				<label>刚毅</label>
 				<description>
-				{PAWN_nameDef}是一个打不倒的人。当每一次重击落在{PAWN_possessive} 身上，{PAWN_pronoun}都会咬着牙站起来——而且站得更稳。\n\n&lt;color=#00FF00&gt; - 受到一定伤害获得短时间伤害免疫&lt;/color&gt;</description>
+				{PAWN_nameDef}是一个打不倒的人。当每一次重击落在{PAWN_possessive} 身上，{PAWN_pronoun}都会咬着牙站起来——而且站得更稳。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到一定伤害获得短时间伤害免疫&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -1479,7 +1484,7 @@
 				<label>超视距</label>
 				<description>殖民地里有人开玩笑说，{PAWN_nameDef}的子弹是用来送信的，不是用来杀人的。但没人能否认，被{PAWN_pronoun}盯上真的很烦——那种“你打不着我，但我一直在打你”的无力感，足以让最冷静的袭击者暴跳如雷。</description>
 				<statFactors>
-					<QING_RangedWeaponDamageFactor>0.3</QING_RangedWeaponDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.4</QING_RangedWeaponDamageFactor>
 					<!-- 远程武器伤害倍率 -->
 					<QING_WeaponRangeFactor>2</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
@@ -1489,6 +1494,9 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_KJST</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YQ</defName>
@@ -1500,18 +1508,104 @@
 				<label>元气</label>
 				<description>
 				{PAWN_nameDef}就像一颗小太阳，浑身上下散发着纯粹的活力与善意。和{PAWN_pronoun}待在一起，连空气都变得轻快起来——没有人能拒绝这种温暖的感染力。\n\n&lt;color=#00FF00&gt; - 所有见到{PAWN_pronoun}的人获得心情加成\n - 所有人不由自主的亲近{PAWN_pronoun}（看法提升）&lt;/color&gt;</description>
-				<statFactors>
+				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
 					<SocialImpact>0.1</SocialImpact>
 					<!--社交效果系数-->
-				</statFactors>
+				</statOffsets>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_WT</li>
 			<li>QING_BTQL</li>
 			<li>QING_BJ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YYMS</defName>
+		<degreeDatas>
+			<li>
+				<label>月影面纱</label>
+				<description>[PAWN_nameDef]的双眼在出生时便被部落月巫用银泪湖的湖水洗涤过。自那以后，[PAWN_possessive]便与月光缔结了不可言说的契约——当月亮升起，[PAWN_pronoun]的瞳孔会泛起银白色的涟漪，世界在[PAWN_possessive]感知中变得清晰、缓慢而温柔。但这份祝福在日光下会化为如同细密的针雨般的诅咒。\n\n&lt;color=#00FF00&gt;【状态】\n - 月纱祝福：夜间23点至凌晨5点拥有旺盛的活力\n - 白天精神倦怠&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_MoonShadowVeil</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_XGZM</li>
+			<li>QING_QKLS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XGZM</defName>
+		<degreeDatas>
+			<li>
+				<label>曦光之冕</label>
+				<description>在[PAWN_nameDef]的部族中，黎明被视为最神圣的时刻。当第一缕阳光刺破地平线，族人便会将新生儿高举过头，让初升之日为其烙下不可磨灭的印记。自那以后，[PAWN_possessive]的生命节律便与太阳的运行同步——日出而作时。\n\n&lt;color=#00FF00&gt;【状态】\n - 曦光祝福：日间6点至凌晨22点拥有旺盛的活力\n - 夜晚精神倦怠&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_CrownOfDawn</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_YYMS</li>
+			<li>QING_AYWZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_XMSH</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>朽木生花</label>
+				<description>[PAWN_nameDef]曾被遗弃在一场瘟疫过后的乱葬岗中，与腐烂的尸体共度了七个日夜。当[PAWN_pronoun]最终爬出尸堆时，发现自己的双手所触之处，枯萎的草木竟抽出了嫩芽。\n\n&lt;color=#00FF00&gt;【技能】\n - 消耗自身有机物（营养值），令小范围植物瞬间成熟\n - 「免疫」肺腐病&lt;/color&gt;</description>
+				<statFactors>
+					<PlantWorkSpeed>1.15</PlantWorkSpeed>
+					<!--种植速度系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_DecayingBirthe</li>
+				</abilities>
+			</li>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>LungRot</li>
+					<!-- 肺腐病 -->
+					
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>PlantWork</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_SLGM</li>
 		</conflictingTraits>
 	</TraitDef>
 </Defs>

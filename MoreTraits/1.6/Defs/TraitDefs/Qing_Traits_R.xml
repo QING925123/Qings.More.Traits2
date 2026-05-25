@@ -8,10 +8,10 @@
 	<!-- ===== 稀有特性 ===== -->
 	<TraitDef>
 		<defName>QING_HYBM</defName>
-		<commonalityFemale>1</commonalityFemale>
+
 		<degreeDatas>
 			<li>
-				<label>红颜簿命</label>
+				<label>红颜薄命</label>
 				<description>{PAWN_nameDef}的容颜如新月生辉，所到之处无不引人驻足。可这份美貌却似带刺的玫瑰——商队首领为{PAWN_pronoun}争风吃醋，嫉妒者暗中加害，连机械族都莫名地对{PAWN_possessive}面容多扫描几秒。{PAWN_nameDef}眼角那颗泪痣，仿佛注定要见证红颜劫数。\n\n&lt;color=#00FF00&gt; - 表白必定成功&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>3</PawnBeauty>
@@ -566,17 +566,15 @@
 		<degreeDatas>
 			<li>
 				<label>阻燃体</label>
-				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。</description>
+				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Flame</li>
 				</allowedMeditationFocusTypes>
-				<statOffsets>
-					<Flammability>-10</Flammability>
-					<!--易燃性系数-->
-				</statOffsets>
 				<statFactors>
-            </statFactors>
+					<Flammability>0</Flammability>
+					<!--易燃性系数-->
+				</statFactors>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
@@ -586,6 +584,16 @@
 		<conflictingTraits>
 			<li>QING_YGT</li>
 		</conflictingTraits>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FlameReborn</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_RC</defName>
@@ -691,7 +699,7 @@
 		<degreeDatas>
 			<li>
 				<label>运动健将</label>
-				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。\n\n&lt;color=#00FF00&gt;【状态】\n - 「免疫」杰出的身体素质让{PAWN_possessive}对很多疾病免疫&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。\n\n&lt;color=#00FF00&gt; - 「免疫」很多常见疾病&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -705,13 +713,32 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_physique_Strong</hediffDef>
-					</li>
-				</hediffApplications>
+			
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>Flu</li>
+					<!-- 流感 -->
+					<li>Malaria</li>
+					<!-- 疟疾 -->
+					<li>SleepingSickness</li>
+					<!-- 昏睡病 -->
+					<li>Plague</li>
+					<!-- 瘟疫 -->
+					<li>WoundInfection</li>
+					<!-- 伤口感染 -->
+					<li>LungRot</li>
+					<!-- 肺病 -->
+					<li>GutWorms</li>
+					<!-- 肠道蠕虫 -->
+					<li>MuscleParasites</li>
+					<!-- 肌肉寄生虫 -->
+					<li>Asthma</li>
+					<!-- 哮喘 -->
+					<li>Cirrhosis</li>
+					<!-- 肝硬化 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -798,7 +825,7 @@
 		<degreeDatas>
 			<li>
 				<label>慧心灵性</label>
-				<description>{PAWN_nameDef}的双眼能捕捉晨露坠落的轨迹与月光流淌的韵律，{PAWN_possessive}灵魂似乎与世间所有灵动之美共鸣。当微风拂过时，{PAWN_pronoun}会不自觉地随之起舞——这种对飘逸之美的极致感知，让{PAWN_nameDef}仿佛来自另一个更优雅的维度。</description>
+				<description>{PAWN_nameDef}的双眼能捕捉晨露坠落的轨迹与月光流淌的韵律，{PAWN_possessive}灵魂似乎与世间所有灵动之美共鸣。当微风拂过时，{PAWN_pronoun}会不自觉地随之起舞——这种对飘逸之美的极致感知，让{PAWN_nameDef}仿佛来自另一个更优雅的维度。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天有3%概率获得一次“创造灵感”&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -812,6 +839,16 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_WisdomSpirituality</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Artistic</li>
@@ -1100,6 +1137,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_AYWZ</li>
+			<li>QING_YYMS</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1126,6 +1164,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_QKLS</li>
+			<li>QING_XGZM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1300,6 +1339,10 @@
 				<applyMarketValue>false</applyMarketValue>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_YXLM</li>
+			<li>QING_YRFC</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YXLM</defName>
@@ -1326,6 +1369,7 @@
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_YRFC</li>
+			<li>QING_DJXM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1664,7 +1708,7 @@
 		<degreeDatas>
 			<li>
 				<label>树灵共鸣</label>
-				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。</description>
+				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n&lt;color=#00FF00&gt;【技能】\n - 促进植物生长&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -1690,6 +1734,16 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_BreathSpiritWood</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_XMSH</li>
+		</conflictingTraits>
 		<requiredWorkTags>
 			<li>PlantWork</li>
 		</requiredWorkTags>
@@ -1812,6 +1866,45 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Hediff_Martyrdom_PoisonExplosion</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_ZJZ</defName>
+		<degreeDatas>
+			<li>
+				<label>宅居者</label>
+                <description>[PAWN_nameDef]深信四面墙壁之内藏着宇宙的全部温柔。[PAWN_pronoun]最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+			<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_WarmthHome</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_SJLZ</defName>
+		<degreeDatas>
+			<li>
+				<label>四季旅者</label>
+				<description>[PAWN_nameDef]的脉搏似乎与这颗星球的同步。[PAWN_pronoun]能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对[PAWN_pronoun]而言不是天气数据，而是一首完整的叙事诗——[PAWN_nameDef]随万物生长而振奋，随草木凋零而忧伤\n\n&lt;color=#00FF00&gt;【状态】\n - 四季状态转换（恒定季节不生效）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+			<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_TravelerSeasons</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

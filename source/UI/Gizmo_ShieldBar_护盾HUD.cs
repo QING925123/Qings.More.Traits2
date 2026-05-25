@@ -297,26 +297,11 @@ namespace QING_Traits
     }
 
     /// <summary>
-    /// 护盾HUD补丁：为Pawn添加护盾条Gizmo（激进优化版）
+    /// 护盾HUD补丁：为Pawn添加护盾条Gizmo
     /// </summary>
     [HarmonyPatch(typeof(Pawn), "GetGizmos")]
     public static class ShieldGizmoPatch
     {
-        /// <summary>
-        /// 全局缓存：Pawn ID -> 护盾Gizmo列表
-        /// </summary>
-        private static readonly Dictionary<int, List<ShieldBarGizmo>> globalGizmoCache = [];
-
-        /// <summary>
-        /// 全局缓存：Pawn ID -> 上次检查的游戏刻
-        /// </summary>
-        private static readonly Dictionary<int, int> lastCheckTick = [];
-
-        /// <summary>
-        /// 缓存检查间隔（游戏刻）
-        /// </summary>
-        private const int CacheCheckInterval = 1800; // 30秒
-
         /// <summary>
         /// GetGizmos方法的后缀补丁：在Pawn的Gizmo列表中添加护盾条
         /// </summary>
@@ -335,59 +320,22 @@ namespace QING_Traits
                 return;
             }
 
-            int pawnId = __instance.thingIDNumber;
-            int currentTick = GenTicks.TicksGame;
-
-            // 检查是否需要更新缓存
-            bool needUpdate = false;
-            if (!lastCheckTick.TryGetValue(pawnId, out int lastTick))
+            // 查找所有护盾类型的Hediff并创建Gizmo
+            List<ShieldBarGizmo> shieldGizmos = [];
+            foreach (Hediff hediff in __instance.health.hediffSet.hediffs)
             {
-                needUpdate = true;
-            }
-            else if (currentTick - lastTick > CacheCheckInterval)
-            {
-                needUpdate = true;
-            }
-
-            // 如果需要更新缓存
-            if (needUpdate)
-            {
-                lastCheckTick[pawnId] = currentTick;
-                
-                // 查找所有护盾类型的Hediff
-                List<ShieldBarGizmo> newGizmos = [];
-                foreach (Hediff hediff in __instance.health.hediffSet.hediffs)
+                // 检查是否为护盾类型（不检查Energy，因为护盾被击破后需要显示冷却状态）
+                if (hediff is Hediff_Shield shieldHediff)
                 {
-                    // 检查是否为护盾类型（不检查Energy，因为护盾被击破后需要显示冷却状态）
-                    if (hediff is Hediff_Shield shieldHediff)
-                    {
-                        ShieldBarGizmo gizmo = new(shieldHediff, __instance);
-                        newGizmos.Add(gizmo);
-                    }
-                }
-
-                // 更新缓存
-                if (newGizmos.Count > 0)
-                {
-                    globalGizmoCache[pawnId] = newGizmos;
-                }
-                else
-                {
-                    globalGizmoCache.Remove(pawnId);
+                    ShieldBarGizmo gizmo = new(shieldHediff, __instance);
+                    shieldGizmos.Add(gizmo);
                 }
             }
 
-            // 如果有缓存的Gizmo，添加到结果中
-            if (globalGizmoCache.TryGetValue(pawnId, out List<ShieldBarGizmo> cachedGizmos))
+            // 如果有护盾Gizmo，添加到结果中
+            if (shieldGizmos.Count > 0)
             {
-                // 更新缓存的护盾值
-                foreach (var gizmo in cachedGizmos)
-                {
-                    gizmo.UpdateCache();
-                }
-
-                // 直接返回缓存的Gizmo，避免创建新列表
-                __result = __result.Concat(cachedGizmos);
+                __result = __result.Concat(shieldGizmos);
             }
         }
     }

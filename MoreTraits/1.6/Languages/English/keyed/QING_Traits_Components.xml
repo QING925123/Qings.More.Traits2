@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--=============================================================== 特性/心情/组件 / Traits/Moods/Components ==========================================================-->
 	
@@ -18,10 +18,6 @@
 	<!-- 赏金猎人 / Bounty Hunter -->
 	<QING.BountyHunter.RewardMessage>Bounty Hunter — {0} received kill reward: 50 silver</QING.BountyHunter.RewardMessage>
 	<QING.BountyHunter.ErrorLog>Bounty Hunter trait error: {0}</QING.BountyHunter.ErrorLog>
-	
-	<!-- 阳光不适 / Sunlight Discomfort -->
-	<QING.SunlightDiscomfort.OutdoorEffect>Outdoor environment during daytime: Consciousness {0}</QING.SunlightDiscomfort.OutdoorEffect>
-	<QING.SunlightDiscomfort.OtherEffect>Other environments: Consciousness {0}</QING.SunlightDiscomfort.OtherEffect>
 	
 	<!-- 晶化护盾 / Crystal Shield -->
 	<QING_CrystalShield.EnergyConsumed>Crystal value consumed: {0}</QING_CrystalShield.EnergyConsumed>
@@ -146,7 +142,11 @@
 	
 	<!-- 简化医疗组件 / Simplified Healing Component -->
 	<QING_SimpleHealing.HealWoundsTip>Wound Healing: Heals every {0}, restoring approximately {1}% of wound severity each time</QING_SimpleHealing.HealWoundsTip>
+	<QING_SimpleHealing.SequentialHealing>→ Sequential healing (heals one wound at a time)</QING_SimpleHealing.SequentialHealing>
+	<QING_SimpleHealing.TendWoundsTip>Auto Tend Wounds: Tend quality {0}%</QING_SimpleHealing.TendWoundsTip>
+	<QING_SimpleHealing.TendOnDamageTip>Instant Tend On Damage: Tend quality {0}%</QING_SimpleHealing.TendOnDamageTip>
 	<QING_SimpleHealing.RegrowPartsTip>Body Part Regeneration: Attempts to regrow a missing body part every {0}</QING_SimpleHealing.RegrowPartsTip>
+	<QING_SimpleHealing.MinSeverityThreshold>Treatment Threshold: Only treats wounds with severity above {0}%</QING_SimpleHealing.MinSeverityThreshold>
 	
 	<!-- 复活后特性恢复 / Trait Restoration After Resurrection -->
 	<QING_Message_ResurrectRestored>{0} has been resurrected. {1}'s trait effects have been reactivated.</QING_Message_ResurrectRestored>
@@ -187,18 +187,7 @@
 	<QING_TempStatus_Active>Active</QING_TempStatus_Active>
 	<QING_TempDuration_EffectsOnExpire>Expire effects count: {0}</QING_TempDuration_EffectsOnExpire>
 
-	<!-- 特性磁盘翻译 / Trait Disk Translations -->
-	<QING_TraitDisk_InspectInfo>Built-in trait: {0}</QING_TraitDisk_InspectInfo>
-	<QING_TraitDisk_RarityLabel>Rarity: </QING_TraitDisk_RarityLabel>
-	<QING_TraitDisk_BuiltInTraitTitle>Built-in Trait Information</QING_TraitDisk_BuiltInTraitTitle>
-	<QING_TraitDisk_SkillGains>Skill Gains</QING_TraitDisk_SkillGains>
-	<QING_TraitDisk_ConflictWarning>⚠ Conflict warning: Conflicts with the following traits - {0}</QING_TraitDisk_ConflictWarning>
-	<QING_TraitDisk_Error_NoTrait>Error: This disk does not contain valid trait data</QING_TraitDisk_Error_NoTrait>
-	<QING_TraitDisk_AlreadyHasError>{0} already has the {1} trait and cannot acquire it again</QING_TraitDisk_AlreadyHasError>
-	<QING_TraitDisk_ConflictError>{0} conflicts with target's existing traits: {1}\nPlease remove conflicting traits before use</QING_TraitDisk_ConflictError>
-	<QING_TraitDisk_SuccessMessage>{0} used a trait disk and gained a new trait: {1}</QING_TraitDisk_SuccessMessage>
-	<QING_TraitDisk_PrepareMessage>Preparing to use trait disk on {0}</QING_TraitDisk_PrepareMessage>
-	<QING_TraitDisk_MarketValueExplanation>Trait Disk Value: {0} silver</QING_TraitDisk_MarketValueExplanation>
+	
 	
 	<!-- 病娇 (BJ) / Yandere -->
 	<!-- Health status label shown on obsession target -->

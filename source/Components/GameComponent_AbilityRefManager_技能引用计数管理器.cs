@@ -1,12 +1,70 @@
-using RimWorld;
 using System.Collections.Generic;
+using RimWorld;
 using Verse;
+using System;
 
 namespace QING_Traits
 {
 	/// <summary>
-	/// 技能引用计数项 - 用于简化序列化的单个条目
+	/// 技能引用计数管理器 - [已废弃] 空壳类
+	///
+	/// 此类仅用于向后兼容旧存档。
+	/// 原来的功能已完全整合到 Qing_TraitManager 静态类（V2.0优化版，使用ConditionalWeakTable自动内存管理）。
+	///
+	/// 为什么保留：
+	/// - 旧存档中可能保存了此GameComponent的实例
+	/// - 删除此类会导致旧存档无法加载
+	/// - 此类现在不做任何事情，仅作为空壳存在
+	///
+	/// 迁移说明：
+	/// - 请使用 QING_Traits.Qing_TraitManager 替代
+	/// - 新版本使用 ConditionalWeakTable 实现自动内存管理，无需手动清理
 	/// </summary>
+	[Obsolete("请使用 QING_Traits.Qing_TraitManager 替代（V2.0 ConditionalWeakTable优化版）", error: false)]
+	public class GameComponent_AbilityRefManager : GameComponent
+	{
+		// 保持与旧版本一致的字段声明（存档兼容性）
+		public List<AbilityRefCountEntry> savedEntries = [];
+
+		// 无参数构造函数（必须保留以满足序列化要求）
+		public GameComponent_AbilityRefManager()
+		{
+			savedEntries = [];
+		}
+
+		// 带 Game 参数的构造函数（必须保留以符合GameComponent基类约定）
+		public GameComponent_AbilityRefManager(Game _)
+		{
+			savedEntries = [];
+		}
+
+		public override void ExposeData()
+		{
+			Scribe_Collections.Look(ref savedEntries, "abilityRefEntries", LookMode.Deep);
+			savedEntries ??= [];
+		}
+
+		public override void FinalizeInit()
+		{
+		}
+
+		public override void LoadedGame()
+		{
+		}
+
+		public override void GameComponentTick()
+		{
+		}
+
+		public override void GameComponentUpdate()
+		{
+		}
+	}
+
+	/// <summary>
+	/// 技能引用计数项 - [已废弃] 仅用于存档兼容性
+	/// </summary>
+	[Obsolete("此类仅用于旧存档兼容，新代码请使用 Qing_TraitManager", error: false)]
 	public class AbilityRefCountEntry : IExposable
 	{
 		public Pawn pawn;
@@ -27,274 +85,6 @@ namespace QING_Traits
 			Scribe_References.Look(ref pawn, "pawn");
 			Scribe_Defs.Look(ref abilityDef, "abilityDef");
 			Scribe_Values.Look(ref count, "count", 0);
-		}
-	}
-
-	/// <summary>
-	/// 技能引用计数管理器 - 管理特性技能的引用计数
-	/// </summary>
-	public class GameComponent_AbilityRefManager : GameComponent
-	{
-		private static GameComponent_AbilityRefManager _instance;
-
-		/// <summary>
-		/// 技能引用计数：Pawn -> (技能定义 -> 引用计数) - 运行时使用
-		/// </summary>
-		private Dictionary<Pawn, Dictionary<AbilityDef, int>> abilityRefCounts = [];
-
-		/// <summary>
-		/// 序列化使用的列表 - 用于存档
-		/// </summary>
-		private List<AbilityRefCountEntry> savedEntries = [];
-
-		/// <summary>
-		/// 全局单例访问
-		/// </summary>
-		public static GameComponent_AbilityRefManager Instance => _instance;
-
-		/// <summary>
-		/// 构造函数
-		/// </summary>
-		public GameComponent_AbilityRefManager(Game game)
-		{
-			if (game == null)
-			{
-				Log.Warning("[AbilityRefManager] game 参数为 null");
-				return;
-			}
-			_instance = this;
-		}
-
-		/// <summary>
-		/// 游戏加载后调用
-		/// </summary>
-		public override void LoadedGame()
-		{
-			base.LoadedGame();
-			_instance = this;
-
-			// 从保存的条目重建字典
-			RebuildDictionaryFromEntries();
-
-			// 清理无效的Pawn引用
-			CleanupInvalidPawns();
-		}
-
-		/// <summary>
-		/// 从保存的条目重建运行时字典
-		/// </summary>
-		private void RebuildDictionaryFromEntries()
-		{
-			abilityRefCounts = [];
-			foreach (var entry in savedEntries)
-			{
-				if (entry.pawn != null && entry.abilityDef != null)
-				{
-					if (!abilityRefCounts.TryGetValue(entry.pawn, out var counts))
-					{
-						counts = [];
-						abilityRefCounts[entry.pawn] = counts;
-					}
-					counts[entry.abilityDef] = entry.count;
-				}
-			}
-			savedEntries = [];
-		}
-
-		/// <summary>
-		/// 从运行时字典构建保存条目
-		/// </summary>
-		private void BuildEntriesFromDictionary()
-		{
-			savedEntries = [];
-			foreach (var pawnKvp in abilityRefCounts)
-			{
-				if (pawnKvp.Key != null)
-				{
-					foreach (var abilityKvp in pawnKvp.Value)
-					{
-						if (abilityKvp.Key != null)
-						{
-							savedEntries.Add(new AbilityRefCountEntry(pawnKvp.Key, abilityKvp.Key, abilityKvp.Value));
-						}
-					}
-				}
-			}
-		}
-
-		/// <summary>
-		/// 序列化/反序列化数据（用于存档支持）
-		/// </summary>
-		public override void ExposeData()
-		{
-			base.ExposeData();
-
-			if (Scribe.mode == LoadSaveMode.Saving)
-			{
-				// 保存时，从字典构建条目列表
-				BuildEntriesFromDictionary();
-			}
-
-			// 序列化条目列表
-			Scribe_Collections.Look(ref savedEntries, "abilityRefEntries", LookMode.Deep);
-
-			// 确保列表不为null
-			savedEntries ??= [];
-
-			// 加载时在LoadedGame中重建字典
-		}
-
-		/// <summary>
-		/// 每帧更新
-		/// </summary>
-		public override void GameComponentTick()
-		{
-			base.GameComponentTick();
-
-			// 每天清理一次无效的Pawn引用（优化性能）
-			if (GenTicks.IsTickInterval(60000))
-			{
-				CleanupInvalidPawns();
-			}
-		}
-
-		/// <summary>
-		/// 增加技能引用计数
-		/// </summary>
-		public void IncrementAbilityRefCount(Pawn pawn, AbilityDef ability)
-		{
-			if (pawn == null || ability == null) return;
-
-			if (!abilityRefCounts.TryGetValue(pawn, out var counts))
-			{
-				counts = [];
-				abilityRefCounts[pawn] = counts;
-			}
-
-			if (counts.TryGetValue(ability, out int count))
-			{
-				counts[ability] = ++count;
-			}
-			else
-			{
-				counts[ability] = 1;
-			}
-		}
-
-		/// <summary>
-		/// 减少技能引用计数
-		/// </summary>
-		/// <returns>返回剩余的引用计数</returns>
-		public int DecrementAbilityRefCount(Pawn pawn, AbilityDef ability)
-		{
-			if (pawn == null || ability == null) return 0;
-
-			if (abilityRefCounts.TryGetValue(pawn, out var counts) && counts.TryGetValue(ability, out int count))
-			{
-				if (--count <= 0)
-				{
-					counts.Remove(ability);
-					if (counts.Count == 0)
-					{
-						abilityRefCounts.Remove(pawn);
-					}
-					return 0;
-				}
-				counts[ability] = count;
-				return count;
-			}
-			return 0;
-		}
-
-		/// <summary>
-		/// 获取技能引用计数
-		/// </summary>
-		public int GetAbilityRefCount(Pawn pawn, AbilityDef ability)
-		{
-			if (pawn == null || ability == null) return 0;
-
-			if (abilityRefCounts.TryGetValue(pawn, out var counts) && counts.TryGetValue(ability, out int count))
-			{
-				return count;
-			}
-			return 0;
-		}
-
-		/// <summary>
-		/// 重置技能引用计数
-		/// </summary>
-		public void ResetAbilityRefCount(Pawn pawn, AbilityDef ability)
-		{
-			if (pawn == null || ability == null) return;
-
-			if (abilityRefCounts.TryGetValue(pawn, out var counts))
-			{
-				counts.Remove(ability);
-				if (counts.Count == 0)
-				{
-					abilityRefCounts.Remove(pawn);
-				}
-			}
-		}
-
-		/// <summary>
-		/// 清理角色的所有技能引用计数
-		/// </summary>
-		public void ClearAbilityRefCounts(Pawn pawn)
-		{
-			if (pawn == null) return;
-
-			abilityRefCounts.Remove(pawn);
-		}
-
-		/// <summary>
-		/// 获取角色的所有技能引用计数
-		/// </summary>
-		public Dictionary<AbilityDef, int> GetAbilityRefCounts(Pawn pawn)
-		{
-			if (pawn == null || !abilityRefCounts.TryGetValue(pawn, out var counts))
-			{
-				return [];
-			}
-			return new Dictionary<AbilityDef, int>(counts);
-		}
-
-		/// <summary>
-		/// 清理无效的Pawn引用
-		/// </summary>
-		private void CleanupInvalidPawns()
-		{
-			if (abilityRefCounts == null) return;
-
-			var pawnsToRemove = new List<Pawn>();
-			foreach (var kvp in abilityRefCounts)
-			{
-				if (kvp.Key == null || kvp.Key.Destroyed || kvp.Key.Dead)
-				{
-					pawnsToRemove.Add(kvp.Key);
-				}
-			}
-
-			foreach (var pawn in pawnsToRemove)
-			{
-				abilityRefCounts.Remove(pawn);
-			}
-		}
-
-		/// <summary>
-		/// 调试：打印所有引用计数
-		/// </summary>
-		public void DebugPrintAllRefCounts()
-		{
-			Log.Message("[AbilityRefManager] 当前引用计数统计:");
-			foreach (var kvp in abilityRefCounts)
-			{
-				Log.Message($"  {kvp.Key?.LabelShort ?? "null"}:");
-				foreach (var abilityKvp in kvp.Value)
-				{
-					Log.Message($"    {abilityKvp.Key?.defName ?? "null"}: {abilityKvp.Value}");
-				}
-			}
 		}
 	}
 }

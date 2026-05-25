@@ -18,12 +18,12 @@ namespace QING_Traits.PatchSystem
         /// <summary>
         /// 已注册的模块列表
         /// </summary>
-        private static readonly List<IPatchModule> registeredModules = new List<IPatchModule>();
+        private static readonly List<IPatchModule> registeredModules = [];
 
         /// <summary>
         /// Harmony实例
         /// </summary>
-        private static Harmony harmony;
+        private static readonly Harmony harmony;
 
         /// <summary>
         /// 静态构造函数 - 在程序集加载时自动执行

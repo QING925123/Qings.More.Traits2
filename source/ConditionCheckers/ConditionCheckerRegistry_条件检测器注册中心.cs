@@ -132,20 +132,23 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 获取指定频率的所有检测器
+        /// 性能优化：直接返回内部列表引用（只读语义）
+        /// 避免每次调用都创建新列表副本，消除高频场景下的GC压力
+        /// 
+        /// ⚠️ 调用者不应修改返回的列表，如需修改请先ToList()
         /// </summary>
         public static List<IConditionChecker> GetCheckersByFrequency(CheckFrequency frequency)
         {
-            return checkersByFrequency.TryGetValue(frequency, out var list)
-                ? [.. list]
-                : [];
+            return checkersByFrequency.TryGetValue(frequency, out var list) ? list : [];
         }
 
         /// <summary>
         /// 获取所有检测器
+        /// 性能优化：直接返回字典Values集合（只读语义）
         /// </summary>
-        public static List<IConditionChecker> GetAllCheckers()
+        public static IEnumerable<IConditionChecker> GetAllCheckers()
         {
-            return [.. allCheckers.Values];
+            return allCheckers.Values;
         }
 
         /// <summary>
@@ -315,6 +318,9 @@ namespace QING_Traits.ConditionCheckers
                 list.Clear();
             }
 
+            // 注册内置检测器（显式注册，确保它们被加载）
+            RegisterBuiltInCheckers();
+
             // 从Def数据库加载检测器
             foreach (var def in DefDatabase<ConditionCheckerDef>.AllDefs)
             {
@@ -324,9 +330,20 @@ namespace QING_Traits.ConditionCheckers
                 }
             }
 
-            initialized = true;
+            // 初始化战斗伦理事件桥接器（新增）
+            // 注册默认的战斗伦理检测器（攻击倒地单位、攻击平民、不道德武器等）
+            CombatEthicsEventBridge.Initialize();
 
-            Log.Message($"[ConditionCheckerRegistry] 初始化完成，已加载 {allCheckers.Count} 个检测器");
+            initialized = true;
+        }
+
+        /// <summary>
+        /// 注册所有内置检测器
+        /// </summary>
+        private static void RegisterBuiltInCheckers()
+        {
+            // 时段检测器
+            Register(new PawnTimeOfDayChecker());
         }
 
         /// <summary>

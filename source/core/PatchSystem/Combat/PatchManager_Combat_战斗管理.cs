@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Verse;
 
 namespace QING_Traits.PatchSystem.Combat;
@@ -28,6 +29,9 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
         // 注册远程攻击效果补丁
         RegisterRangedAttackEffectPatch(harmony);
+
+        // 注册近战冷却倍率补丁
+        RegisterMeleeCooldownFactorPatch(harmony);
     }
 
     public void Unpatch(Harmony harmony)
@@ -64,6 +68,17 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         // 移除远程攻击效果补丁
         harmony.Unpatch(
             AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
+            HarmonyPatchType.Postfix,
+            harmony.Id
+        );
+
+        // 移除近战冷却倍率补丁
+        harmony.Unpatch(
+            AccessTools.Method(typeof(VerbProperties), "AdjustedCooldownTicks",
+            [
+                typeof(Verb),
+                typeof(Pawn)
+            ]),
             HarmonyPatchType.Postfix,
             harmony.Id
         );
@@ -280,6 +295,76 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
             // 尝试应用效果
             tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
+        }
+    }
+
+    /// <summary>
+    /// 注册近战冷却倍率补丁
+    /// Hook原版VerbProperties.AdjustedCooldownTicks方法，在计算完冷却时间后乘以QING_MeleeCooldownFactor因子
+    /// </summary>
+    private static void RegisterMeleeCooldownFactorPatch(Harmony harmony)
+    {
+        harmony.Patch(
+            AccessTools.Method(typeof(VerbProperties), "AdjustedCooldownTicks",
+            [
+                typeof(Verb),
+                typeof(Pawn)
+            ]),
+            postfix: new HarmonyMethod(typeof(MeleeCooldownFactor_Patch), nameof(MeleeCooldownFactor_Patch.Postfix))
+        );
+    }
+
+    /// <summary>
+    /// 补丁：近战冷却倍率功能
+    /// 通过Postfix修改近战攻击的冷却时间，使QING_MeleeCooldownFactor属性生效
+    /// 值小于1时攻击更快（攻速提升），值大于1时攻击更慢（攻速降低）
+    /// 最小冷却时间限制为6tick，防止攻击过快导致异常
+    /// </summary>
+    public static class MeleeCooldownFactor_Patch
+    {
+        public static void Postfix(VerbProperties __instance, Verb ownerVerb, Pawn attacker, ref int __result)
+        {
+            // 消除未使用参数警告（ownerVerb为原版方法参数，保留用于签名匹配）
+            _ = ownerVerb;
+
+            // 仅处理近战攻击
+            if (!__instance.IsMeleeAttack)
+            {
+                return;
+            }
+
+            // 攻击者必须存在
+            if (attacker == null)
+            {
+                return;
+            }
+
+            // 属性定义必须有效
+            if (QING_TraitsDefOf.QING_MeleeCooldownFactor == null)
+            {
+                return;
+            }
+
+            // 获取近战冷却倍率属性值
+            float cooldownFactor = attacker.GetStatValue(QING_TraitsDefOf.QING_MeleeCooldownFactor, true, -1);
+
+            // 值为1时表示无影响，跳过处理
+            if (cooldownFactor == 1f)
+            {
+                return;
+            }
+
+            // 计算修正后的冷却时间（tick）
+            float adjustedTicks = (float)__result * cooldownFactor;
+
+            // 最小冷却时间限制为6tick，防止攻击过快导致异常
+            if (adjustedTicks < 6f)
+            {
+                adjustedTicks = 6f;
+            }
+
+            // 四舍五入取整后写回结果
+            __result = Mathf.RoundToInt(adjustedTicks);
         }
     }
 }

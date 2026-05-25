@@ -59,14 +59,10 @@ namespace QING_Traits.PatchSystem.EventSystem
         /// <param name="gameEvent">事件实例</param>
         public void TriggerEvent<T>(T gameEvent) where T : IGameEvent
         {
-            // 优化：使用事件自带的确定性去重键，替代不可靠的 GetHashCode()
             string eventKey = gameEvent.GetDeduplicationKey();
             if (!cacheManager.ShouldProcessEvent(eventKey))
-            {
                 return;
-            }
-            
-            // 添加到批处理队列
+
             batchProcessor.AddEvent(gameEvent);
         }
         
@@ -76,12 +72,16 @@ namespace QING_Traits.PatchSystem.EventSystem
         public override void GameComponentTick()
         {
             base.GameComponentTick();
-            
-            // 处理批处理队列
+
+            // 处理批处理队列（已有100Tick间隔保护）
             batchProcessor.ProcessBatch();
-            
-            // 清理缓存
-            cacheManager.CleanupCache();
+
+            // 性能优化：从每帧清理降低到每250Tick（约4秒）清理一次
+            // 原问题：CleanupCache()每秒执行60次，使用LINQ全量扫描，造成严重性能瓶颈
+            if (GenTicks.IsTickInterval(250))
+            {
+                cacheManager.CleanupCache();
+            }
         }
         
         /// <summary>
@@ -106,6 +106,16 @@ namespace QING_Traits.PatchSystem.EventSystem
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// 使指定事件键的缓存失效（公开代理方法）
+        /// 用于特性移除时清除对应的添加事件缓存，确保重新添加时不会被去重机制拦截
+        /// </summary>
+        /// <param name="eventKey">需要失效的事件键</param>
+        public void InvalidateEventCache(string eventKey)
+        {
+            cacheManager.InvalidateEventCache(eventKey);
         }
         
         /// <summary>
@@ -252,24 +262,41 @@ namespace QING_Traits.PatchSystem.EventSystem
     
     /// <summary>
     /// 事件缓存管理器
+    /// 
+    /// 性能优化v2：
+    /// - 添加容量保护机制，防止极端场景下缓存无限增长
+    /// - 使用实例级复用数组替代 new List<>()，消除定期GC分配
     /// </summary>
     public class Qing_EventCacheManager
     {
         // 事件缓存字典
         private readonly Dictionary<string, int> eventCache = [];
-        
+
         // 缓存过期时间（刻）
         private readonly int cacheExpiry = 600;
+
+        // 缓存容量上限（超过此值时立即触发清理）
+        // 防止大型战斗+多特性殖民者场景下 eventCache 膨胀到数百条目
+        private const int MaxCacheSize = 128;
+
+        // 清理缓冲区（实例级复用，避免每次 CleanupCache 都分配新 List<string> 对象）
+        // 原问题：每250Tick分配一个小对象 → 长时间运行产生持续GC压力
+        // 解决：预分配固定大小数组，整个生命周期只创建一次
+        private readonly string[] _cleanupBuffer = new string[8];
         
         /// <summary>
         /// 检查事件是否应该处理
+        /// 
+        /// 性能优化v2：增加容量保护机制
+        /// 当缓存条目超过 MaxCacheSize（128）时立即触发清理，
+        /// 防止极端场景（大型战斗+多特性殖民者）导致缓存无限增长
         /// </summary>
         /// <param name="eventKey">事件键</param>
         /// <returns>是否应该处理</returns>
         public bool ShouldProcessEvent(string eventKey)
         {
             int currentTick = Find.TickManager.TicksGame;
-            
+
             // 检查缓存
             if (eventCache.TryGetValue(eventKey, out int lastProcessTick))
             {
@@ -278,23 +305,95 @@ namespace QING_Traits.PatchSystem.EventSystem
                     return false;
                 }
             }
-            
+
             // 更新缓存
             eventCache[eventKey] = currentTick;
+
+            // 容量保护：当缓存条目超过阈值时立即触发强制清理
+            // 触发条件：大型战斗（大量近战/远程攻击事件）+ 多特性殖民者
+            if (eventCache.Count >= MaxCacheSize)
+            {
+                ForceCleanup(currentTick);
+            }
+
             return true;
         }
         
         /// <summary>
         /// 清理过期缓存
+        /// 
+        /// 性能优化v2：使用实例级复用数组替代 new List<>()
+        /// 原问题：每250Tick创建一个新 List<string> 对象 → 长时间运行产生持续GC压力
+        /// 解决：使用预分配的 _cleanupBuffer 数组，整个生命周期只分配一次
         /// </summary>
         public void CleanupCache()
         {
+            if (eventCache.Count == 0) return;
+
             int currentTick = Find.TickManager.TicksGame;
-            var expiredKeys = eventCache.Where(kv => currentTick - kv.Value >= cacheExpiry).Select(kv => kv.Key).ToList();
-            
-            foreach (var key in expiredKeys)
+
+            // 使用实例级复用缓冲区（避免 GC 分配）
+            int removeCount = 0;
+
+            foreach (var kv in eventCache)
             {
-                eventCache.Remove(key);
+                if (currentTick - kv.Value >= cacheExpiry && removeCount < _cleanupBuffer.Length)
+                {
+                    _cleanupBuffer[removeCount++] = kv.Key;
+                }
+            }
+
+            // 批量移除过期的键
+            for (int i = 0; i < removeCount; i++)
+            {
+                eventCache.Remove(_cleanupBuffer[i]);
+            }
+        }
+
+        /// <summary>
+        /// 强制清理过期缓存（内部使用）
+        /// 
+        /// 与 CleanupCache 的区别：
+        /// - 此方法接受外部传入的 currentTick 参数，避免重复获取
+        /// - 由 ShouldProcessEvent 在容量超限时调用
+        /// 
+        /// 使用场景：
+        /// - eventCache 条目数超过 MaxCacheSize（128）时立即触发
+        /// - 防止极端场景下缓存无限增长导致内存占用过高
+        /// </summary>
+        /// <param name="currentTick">当前游戏Tick（由调用方提供）</param>
+        private void ForceCleanup(int currentTick)
+        {
+            int removeCount = 0;
+
+            foreach (var kv in eventCache)
+            {
+                if (currentTick - kv.Value >= cacheExpiry && removeCount < _cleanupBuffer.Length)
+                {
+                    _cleanupBuffer[removeCount++] = kv.Key;
+                }
+            }
+
+            for (int i = 0; i < removeCount; i++)
+            {
+                eventCache.Remove(_cleanupBuffer[i]);
+            }
+        }
+
+        /// <summary>
+        /// 使指定事件键的缓存失效（立即清除）
+        /// 用于特性移除时清除对应的添加事件缓存，确保重新添加时不会被去重机制拦截
+        ///
+        /// 使用场景：
+        /// - 特性被移除后短时间内再次添加，TraitAddedEvent 的去重键相同会被当作重复事件丢弃
+        /// - 在 TraitRemovedEventHandler 中调用，主动清除对应 Pawn+TraitDef 的 TraitAdded 缓存
+        /// </summary>
+        /// <param name="eventKey">需要失效的事件键</param>
+        public void InvalidateEventCache(string eventKey)
+        {
+            if (eventKey != null && eventCache.ContainsKey(eventKey))
+            {
+                eventCache.Remove(eventKey);
             }
         }
         
@@ -420,6 +519,16 @@ namespace QING_Traits.PatchSystem.EventSystem
         {
             if (gameEvent is TraitRemovedEvent e)
             {
+                // 关键修复：清除对应 TraitAdded 事件的去重缓存
+                // 问题根因：Qing_EventCacheManager 的去重机制会在600tick（10秒）内将相同键的事件视为重复
+                // 当用户短时间内 移除→重新添加 同一特性时，TraitAddedEvent 的去重键完全相同
+                // 导致第二次添加的事件被 ShouldProcessEvent 直接返回 false（当作重复事件丢弃）
+                // 结果：健康状态、技能等都不会被赋予，必须存档载入后缓存清空才能恢复
+                //
+                // 修复方式：在移除特性时主动清除该 Pawn+TraitDef 组合的 TraitAdded 缓存记录
+                string addedCacheKey = $"TraitAdded_{e.Pawn?.ThingID}_{e.Trait?.def?.defName}";
+                Qing_EventManager.Instance?.InvalidateEventCache(addedCacheKey);
+
                 // 处理特性移除逻辑
                 TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
                 TraitHediffUtility.OnTraitRemoved(e.Pawn, e.Trait);
@@ -619,7 +728,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                     return;
                 }
                 
-                // 注册Pawn到健康状态管理器
+                // 注册Pawn到健康状态管理器（PawnSpawnedEvent无Trait信息，使用全量注册）
                 GameComponent_HediffExtension.RegisterPawn(e.Pawn);
                 
                 // 触发即时检查，确保健康状态立即应用

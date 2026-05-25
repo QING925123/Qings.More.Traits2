@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--================================================= Mod 设置 (Qing_ModSettings)================================================================ -->
 	<QING_Settings_Category>青的更多特性2 (Qing's More Traits2)</QING_Settings_Category>
@@ -124,11 +124,11 @@
 
 	<!-- Biotech年龄分段设置 -->
 	<QING_Settings_AgeBased_Title>年龄分段特性设置</QING_Settings_AgeBased_Title>
-	<QING_Settings_NoTraitsForBabies>婴儿无随机特性（&lt;1岁）</QING_Settings_NoTraitsForBabies>
-	<QING_Settings_BabyTraitsMin>婴儿最小特性数</QING_Settings_BabyTraitsMin>
+	<QING_Settings_NoTraitsForBabies>启用婴儿特性管理（&lt;1岁）</QING_Settings_NoTraitsForBabies>
+	<QING_Settings_BabyTraitsMin>婴儿生成特性数</QING_Settings_BabyTraitsMin>
 	<QING_Settings_BabyTraitsMax>婴儿最大特性数</QING_Settings_BabyTraitsMax>
-	<QING_Settings_NoTraitsForChildren>儿童无随机特性（1-12岁）</QING_Settings_NoTraitsForChildren>
-	<QING_Settings_ChildrenTraitsMin>儿童最小特性数</QING_Settings_ChildrenTraitsMin>
+	<QING_Settings_NoTraitsForChildren>启用儿童特性管理（1-12岁）</QING_Settings_NoTraitsForChildren>
+	<QING_Settings_ChildrenTraitsMin>儿童生成特性数</QING_Settings_ChildrenTraitsMin>
 	<QING_Settings_ChildrenTraitsMax>儿童最大特性数</QING_Settings_ChildrenTraitsMax>
 
 	<!-- 设置标签页 -->

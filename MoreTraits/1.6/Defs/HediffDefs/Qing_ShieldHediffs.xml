@@ -32,9 +32,6 @@
 - breakSound：护盾破裂音效
 - absorbSound：吸收伤害音效
 
-================================================================================
-【新增功能 v2.0】Gizmo交互控制（参考Polarisbloc ShieldBelt_II）
-================================================================================
 
 护盾现在支持玩家通过Gizmo按钮进行交互控制！
 
@@ -118,40 +115,6 @@
 
 示例：🛡100%  或  💤45%  或  ⏸80%
 
-================================================================================
-【XML配置示例】
-
-基础版本（无Gizmo交互）：
-<li Class="QING_Traits.HediffCompProperties_Shield">
-    <energyMax>100</energyMax>
-    <energyGainPerSecond>2</energyGainPerSecond>
-    <brokenCooldownSeconds>300</brokenCooldownSeconds>
-</li>
-
-完整版本（含Gizmo交互）：
-<li Class="QING_Traits.HediffCompProperties_Shield">
-    <energyMax>150</energyMax>
-    <energyGainPerSecond>3</energyGainPerSecond>
-    <brokenCooldownSeconds>600</brokenCooldownSeconds>
-    
-     Gizmo交互配置 
-    <showGizmo>true</showGizmo>
-    <allowToggle>true</allowToggle>
-    <allowManualReset>true</allowManualReset>     启用手动重置（默认关闭） 
-    <manualResetCooldownPenalty>300</manualResetCooldownPenalty>      5秒惩罚 
-    <gizmoIconPath>UI/Shields/ShieldOn</gizmoIconPath>             自定义Gizmo图标 
-    <resetGizmoIconPath>UI/Commands/ResetShield</resetGizmoIconPath> 自定义重置按钮图标 
-</li>
-
-仅允许重置（不允许开关）：
-<li Class="QING_Traits.HediffCompProperties_Shield">
-    <energyMax>200</energyMax>
-    <showGizmo>true</showGizmo>
-    <allowToggle>false</allowToggle>
-    <allowManualReset>true</allowManualReset>     必须显式启用（默认关闭） 
-    <manualResetCooldownPenalty>600</manualResetCooldownPenalty>     0秒惩罚（严厉） 
-    <resetGizmoIconPath>UI/Commands/ResetShield</resetGizmoIconPath> 自定义重置按钮图标 
-</li>
 
 ================================================================================
 -->
@@ -262,6 +225,10 @@
 		<stages>
 			<li>
 				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<StaggerDurationFactor>-0.3</StaggerDurationFactor>
+					<!--抑止时间系数-->
+				</statOffsets>
 			</li>
 		</stages>
 		<comps>
@@ -273,15 +240,11 @@
 				<damageAbsorbFactor>3</damageAbsorbFactor>
 				<!-- 伤害吸收因子 -->
 				<brokenCooldownSeconds>6000</brokenCooldownSeconds>
-				<!-- 破损冷却（秒） -->
-				<!-- 视觉效果配置 -->
 				<shieldGraphicPath>Things/Mote/EnergyShield_IonChargeShield</shieldGraphicPath>
 				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
 				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
-				<!-- 盾条背景色：灰色 -->
 				<uiFillColor>(0.9, 0.71, 0.13, 1.0)</uiFillColor>
 				<!-- 盾条填充色：金盏花黄 ，不透明 -->
-				<!-- UI间距配置 -->
 				<uiSpacing>5</uiSpacing>
 				<uiWidth>140</uiWidth>
 				<uiHeight>70</uiHeight>
@@ -349,6 +312,49 @@
 				<consumptionType>Rest</consumptionType>
 				<hitConsumptionAmount>2.0</hitConsumptionAmount>
 				<resourceConsumptionSpeed>1.2</resourceConsumptionSpeed>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_BloodSoulArmor</defName>
+		<label>血灵护盾</label>
+		<description>一道由深红色魂质凝聚而成的半透明护盾笼罩着此人。护盾表面不断浮现扭曲的灵能符文，每一次格挡攻击，符文便会短暂地发出幽蓝色的哀嚎——那是被束缚的魂体在替此人承受痛苦。护盾正在缓慢消散，契约的次数也永久减少了一次。</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>1500</energyMax>
+				<energyGainPerSecond>5</energyGainPerSecond>
+				<secondsToBeginRecharge>1</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>4</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>12000</brokenCooldownSeconds>
+				<shieldGraphicPath>Things/Mote/EnergyShield_BloodSoulArmor</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
+				<uiFillColor>(1, 0, 0, 1.0)</uiFillColor>
+				<!-- 盾条填充色 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
 				<!-- 音效配置 -->
 				<breakSound>EnergyShield_Broken</breakSound>
 				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>

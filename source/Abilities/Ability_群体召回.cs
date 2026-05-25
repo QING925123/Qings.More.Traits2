@@ -146,7 +146,8 @@ namespace QING_Traits
                 if (availablePositions.Count == 0)
                     break;
 
-                IntVec3 spawnPos = availablePositions.RandomElement();
+                // 使用联机兼容的确定性随机选择，确保联机同步
+                IntVec3 spawnPos = MPSafeRandom.SelectFromList(availablePositions, parent.pawn, "RecallSpawnPos");
                 availablePositions.Remove(spawnPos);
 
                 TeleportPawn(colonist, spawnPos, map);

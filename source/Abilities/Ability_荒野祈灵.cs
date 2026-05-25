@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -117,8 +117,8 @@ namespace QING_Traits
                 return;
             }
 
-            // 随机治愈1-3个疾病
-            int diseasesToCure = Rand.RangeInclusive(1, Mathf.Min(3, diseases.Count));
+            // 使用联机兼容的确定性随机数，确保联机同步
+            int diseasesToCure = MPSafeRandom.RangeInclusive(1, Mathf.Min(3, diseases.Count), pawn, "PrayerCureCount");
             List<Hediff> diseasesToRemove = [.. diseases.InRandomOrder().Take(diseasesToCure)];
 
             foreach (Hediff disease in diseasesToRemove)
@@ -140,8 +140,8 @@ namespace QING_Traits
             if (map == null)
                 return null;
 
-            // 随机选择一个游戏事件
-            string conditionDefName = PossibleGameConditions.RandomElement();
+            // 使用联机兼容的确定性随机选择，确保联机同步
+            string conditionDefName = MPSafeRandom.SelectFromList(PossibleGameConditions, parent.pawn, "PrayerConditionSelect");
             GameConditionDef conditionDef = DefDatabase<GameConditionDef>.GetNamedSilentFail(conditionDefName);
 
             if (conditionDef == null)
@@ -154,8 +154,8 @@ namespace QING_Traits
             GameCondition condition = GameConditionMaker.MakeCondition(conditionDef);
             condition.startTick = Find.TickManager.TicksGame;
 
-            // 设置持续时间
-            int durationTicks = Rand.RangeInclusive(300000, 600000); // 5-10天
+            // 使用联机兼容的确定性随机数，确保联机同步
+            int durationTicks = MPSafeRandom.RangeInclusive(300000, 600000, parent.pawn, "PrayerConditionDuration"); // 5-10天
             condition.Duration = durationTicks;
 
             // 添加到地图
@@ -188,7 +188,8 @@ namespace QING_Traits
             // 显示触发的环境事件
             if (!string.IsNullOrEmpty(triggeredCondition))
             {
-                int durationDays = Rand.RangeInclusive(1, 3);
+                // 使用联机兼容的确定性随机数，确保联机同步
+                int durationDays = MPSafeRandom.RangeInclusive(1, 3, parent.pawn, "PrayerConditionDisplay");
                 Messages.Message(
                     "QING.WildernessPrayer.ConditionMessage".Translate(triggeredCondition, durationDays),
                     parent.pawn,

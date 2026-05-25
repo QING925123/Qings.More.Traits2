@@ -47,8 +47,8 @@ namespace QING_Traits
                 // 获取修理成功率
                 float successChance = pawn.GetStatValue(StatDefOf.FixBrokenDownBuildingSuccessChance, true, -1);
 
-                // 根据成功率随机决定是否"失败"
-                if (Rand.Value > successChance)
+                // 使用联机兼容的确定性随机数，确保联机同步
+                if (MPSafeRandom.Value(pawn, "CSCJ_FixFail") > successChance)
                 {
                     // 修理"失败"：返还材料
 

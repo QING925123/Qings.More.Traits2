@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--=============================================================== 特性/心情/组件 ==========================================================-->
 	
@@ -18,10 +18,6 @@
 	<!-- 赏金猎人 -->
 	<QING.BountyHunter.RewardMessage>赏金猎人 ——{0} 获得击杀奖励: 50枚银币</QING.BountyHunter.RewardMessage>
 	<QING.BountyHunter.ErrorLog>赏金猎人特性错误: {0}</QING.BountyHunter.ErrorLog>
-	
-	<!-- 阳光不适 -->
-	<QING.SunlightDiscomfort.OutdoorEffect>白天室外环境：意识{0}</QING.SunlightDiscomfort.OutdoorEffect>
-	<QING.SunlightDiscomfort.OtherEffect>其他环境：意识{0}</QING.SunlightDiscomfort.OtherEffect>
 	
 	<!-- 晶化护盾 -->
 	<QING_CrystalShield.EnergyConsumed>晶化值消耗: {0}</QING_CrystalShield.EnergyConsumed>
@@ -146,7 +142,11 @@
 	
 	<!-- 简化医疗组件 -->
 	<QING_SimpleHealing.HealWoundsTip>伤口治疗：每 {0} 治疗一次，每次恢复约 {1}% 的伤口严重程度</QING_SimpleHealing.HealWoundsTip>
+	<QING_SimpleHealing.SequentialHealing>→ 按顺序治疗（每次只治疗一个伤口）</QING_SimpleHealing.SequentialHealing>
+	<QING_SimpleHealing.TendWoundsTip>自动护理伤口：护理质量 {0}%</QING_SimpleHealing.TendWoundsTip>
+	<QING_SimpleHealing.TendOnDamageTip>受伤时立即护理：护理质量 {0}%</QING_SimpleHealing.TendOnDamageTip>
 	<QING_SimpleHealing.RegrowPartsTip>身体部位再生：每 {0} 尝试再生一个缺失的身体部位</QING_SimpleHealing.RegrowPartsTip>
+	<QING_SimpleHealing.MinSeverityThreshold>治疗阈值：仅治疗严重程度高于 {0}% 的伤口</QING_SimpleHealing.MinSeverityThreshold>
 	
 	<!-- 复活后特性恢复 -->
 	<QING_Message_ResurrectRestored>{0} 复活了，{1} 的特性效果已重新激活。</QING_Message_ResurrectRestored>
@@ -187,18 +187,7 @@
 	<QING_TempStatus_Active>运行中</QING_TempStatus_Active>
 	<QING_TempDuration_EffectsOnExpire>到期效果数量: {0}</QING_TempDuration_EffectsOnExpire>
 
-	<!-- 特性磁盘翻译 / Trait Disk Translations -->
-	<QING_TraitDisk_InspectInfo>内置特性：{0}</QING_TraitDisk_InspectInfo>
-	<QING_TraitDisk_RarityLabel>稀有度：</QING_TraitDisk_RarityLabel>
-	<QING_TraitDisk_BuiltInTraitTitle>内置特性信息</QING_TraitDisk_BuiltInTraitTitle>
-	<QING_TraitDisk_SkillGains>技能加成</QING_TraitDisk_SkillGains>
-	<QING_TraitDisk_ConflictWarning>⚠ 冲突警告：与以下特性冲突 - {0}</QING_TraitDisk_ConflictWarning>
-	<QING_TraitDisk_Error_NoTrait>错误：该磁盘未包含有效特性数据</QING_TraitDisk_Error_NoTrait>
-	<QING_TraitDisk_AlreadyHasError>{0}已经拥有 {1} 特性，无法重复获取</QING_TraitDisk_AlreadyHasError>
-	<QING_TraitDisk_ConflictError>{0} 与目标现有的特性冲突：{1}\n请先移除冲突特性后再使用</QING_TraitDisk_ConflictError>
-	<QING_TraitDisk_SuccessMessage>{0} 使用了特性磁盘，获得了新特性：{1}</QING_TraitDisk_SuccessMessage>
-	<QING_TraitDisk_PrepareMessage>准备对 {0} 使用特性磁盘</QING_TraitDisk_PrepareMessage>
-	<QING_TraitDisk_MarketValueExplanation>特性磁盘价值: {0} 银</QING_TraitDisk_MarketValueExplanation>
+	
 	
 	<!-- 病娇 (BJ) / Yandere -->
 	<!-- 被执念者健康状态显示标签 -->

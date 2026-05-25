@@ -147,23 +147,71 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 清理过期的冷却记录
+        /// 性能优化（V2）：
+        /// 1. 缩短清理窗口至7游戏天，避免长时间运行后字典膨胀
+        /// 2. 清理已死亡/销毁/离开地图的Pawn记录，防止内存泄漏
+        /// 3. 【关键优化】预先构建有效Pawn ID集合，将O(n×m×k)降为O(n+m)
+        ///    - 原方案：每条记录遍历所有地图的所有Pawn = 检测器数 × 记录数 × 地图数 × 地图Pawn数
+        ///    - 新方案：预先收集所有有效Pawn ID（1次遍历），后续查找为O(1)
         /// </summary>
         public static void CleanupCooldownRecords()
         {
+            if (cooldownRecords.Count == 0)
+                return;
+
             int currentTick = Find.TickManager.TicksGame;
-            int maxCooldown = 3600000; // 最大冷却时间：1游戏年
+            int maxAge = 600000; // 最大保留时间：7游戏天
+
+            // ✅ 性能优化核心：预先构建当前所有有效Pawn的ID集合
+            // 只需遍历一次所有地图的所有Pawn，后续查找复杂度为O(1)
+            HashSet<int> validPawnIds = [];
+            if (Current.Game != null && Find.Maps != null)
+            {
+                foreach (var map in Find.Maps)
+                {
+                    if (map.mapPawns?.AllPawns != null)
+                    {
+                        foreach (var pawn in map.mapPawns.AllPawns)
+                        {
+                            validPawnIds.Add(pawn.thingIDNumber);
+                        }
+                    }
+                }
+            }
 
             foreach (var checkerId in cooldownRecords.Keys.ToList())
             {
                 var pawnRecords = cooldownRecords[checkerId];
-                var expiredPawns = pawnRecords
-                    .Where(kv => currentTick - kv.Value > maxCooldown)
-                    .Select(kv => kv.Key)
-                    .ToList();
 
-                foreach (var pawnId in expiredPawns)
+                var invalidPawnIds = new List<int>();
+
+                foreach (var kv in pawnRecords)
+                {
+                    int pawnId = kv.Key;
+                    int lastTick = kv.Value;
+
+                    // 条件1：记录超过最大保留时间
+                    bool isExpired = currentTick - lastTick > maxAge;
+
+                    // 条件2：✅ O(1)查找替代原来的O(地图数×地图Pawn数)嵌套遍历
+                    bool isPawnGone = !validPawnIds.Contains(pawnId);
+
+                    if (isExpired || isPawnGone)
+                    {
+                        invalidPawnIds.Add(pawnId);
+                    }
+                }
+
+                // 批量移除无效记录
+                foreach (var pawnId in invalidPawnIds)
                 {
                     pawnRecords.Remove(pawnId);
+                }
+
+                // 如果该检测器的记录已清空，移除外层字典条目以释放内存
+                if (pawnRecords.Count == 0)
+                {
+                    cooldownRecords.Remove(checkerId);
                 }
             }
         }
@@ -292,6 +340,10 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 获取所有需要检测的Pawn
+        /// 性能优化：根据过滤条件选择最优的数据源，避免全量遍历
+        /// - OnlyColonists: 使用PawnsFinder.AllMaps_FreeColonists（已缓存）
+        /// - OnlyPrisoners: 使用PawnsFinder.AllMaps_PrisonersOfColony（已缓存）
+        /// - 默认: 使用PawnsFinder.AllMaps_Spawned（只包含已生成的单位，排除未生成的动物等）
         /// </summary>
         public virtual IEnumerable<Pawn> GetTargetPawns()
         {
@@ -300,22 +352,40 @@ namespace QING_Traits.ConditionCheckers
 
             IEnumerable<Pawn> pawns;
 
-            // 根据过滤条件选择Pawn来源
+            // 根据过滤条件选择最优的Pawn来源
             if (OnlyColonists)
             {
+                // 已优化的数据源：只获取殖民者
                 pawns = PawnsFinder.AllMaps_FreeColonists;
             }
             else if (OnlyPrisoners)
             {
+                // 已优化的数据源：只获取囚犯
                 pawns = PawnsFinder.AllMaps_PrisonersOfColony;
+            }
+            else if (OnlyHumanlike)
+            {
+                // ✅ 性能优化：单次遍历即时过滤，避免LINQ双重Where的延迟执行开销
+                // 原方案：Where(人类过滤).Where(PassesFilter) = 双重遍历 + 两次委托调用
+                // 新方案：单次遍历，同时检查两个条件
+                var filteredPawns = new List<Pawn>();
+                foreach (var p in PawnsFinder.AllMaps_Spawned)
+                {
+                    if (p.RaceProps.Humanlike && PassesFilter(p))
+                    {
+                        filteredPawns.Add(p);
+                    }
+                }
+                return filteredPawns;
             }
             else
             {
-                // 所有地图上的Pawn
-                pawns = Find.Maps.SelectMany(m => m.mapPawns.AllPawns);
+                // 最坏情况：获取所有已生成的单位
+                // 注意：这里不使用AllPawns，因为那包含了大量非活跃单位
+                pawns = PawnsFinder.AllMaps_Spawned;
             }
 
-            // 应用过滤条件
+            // 应用过滤条件（使用LINQ延迟执行，实际遍历时才过滤）
             return pawns.Where(PassesFilter);
         }
 
@@ -341,15 +411,26 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 检查Pawn是否有指定的Thought
+        /// 性能优化：直接遍历thoughts.memories.Memories集合，避免分配临时List
+        /// 原方案每次调用都 new List<Thought>() + GetAllMoodThoughts()，造成GC压力
         /// </summary>
         protected bool HasThought(Pawn pawn, ThoughtDef thoughtDef)
         {
             if (pawn?.needs?.mood?.thoughts == null)
                 return false;
 
-            var thoughts = new List<Thought>();
-            pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughts);
-            return thoughts.Any(t => t.def == thoughtDef);
+            // ✅ 直接遍历底层记忆集合，零内存分配
+            var thoughtMemories = pawn.needs.mood.thoughts.memories;
+            if (thoughtMemories == null)
+                return false;
+
+            foreach (var thought in thoughtMemories.Memories)
+            {
+                if (thought.def == thoughtDef)
+                    return true;
+            }
+
+            return false;
         }
 
         /// <summary>

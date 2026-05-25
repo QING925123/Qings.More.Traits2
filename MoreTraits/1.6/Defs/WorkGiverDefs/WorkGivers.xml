@@ -21,4 +21,25 @@
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
 
+  <!-- 数据包封装机工作给予者 - 让小人AI能够识别并前往数据包封装机执行配方 -->
+  <WorkGiverDef>
+    <defName>QING_DoBillsTraitDataPackEncapsulator</defName>
+    <label>在数据包封装机工作</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <workTags>
+      <li>Intellectual</li>
+    </workTags>
+    <priorityInType>95</priorityInType>
+    <fixedBillGiverDefs>
+      <li>QING_TraitDataPackEncapsulator</li>
+    </fixedBillGiverDefs>
+    <verb>封装数据包</verb>
+    <gerund>封装数据包于</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
 </Defs>

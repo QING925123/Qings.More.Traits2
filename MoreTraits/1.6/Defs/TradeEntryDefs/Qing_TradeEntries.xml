@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================== -->
+  <!-- 数据贸易通讯台 - 兑换条目配置                                          -->
+  <!--                                                                     -->
+  <!-- tab 匹配 QING_TradeTabDef 的 tabKey 字段                            -->
+  <!-- ================================================================== -->
+  
+  <!-- 个人指定的价值公式
+  
+  
+  基础资源：【(商品原价x数量)x1.5】/兑换物原价，四舍五入
+  高级资源资源：【(商品原价x数量)x2】/兑换物原价，四舍五入
+  稀有资源资源：【(商品原价x数量)x2】/兑换物原价，四舍五入（高级材料通常是额外价值附加，换句话说就是随心所欲的压秤）
+
+
+
+  -->
+
+  <!-- ======================== 基础物资 ======================== -->
+  
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Silver_500</defName>
+    <label>兑换白银 x500</label>
+    <thingToReceive>Silver</thingToReceive>
+    <receiveCount>500</receiveCount>
+    <traitDataCost>30</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Wood_500</defName>
+    <label>兑换木材 x500</label>
+    <thingToReceive>WoodLog</thingToReceive>
+    <receiveCount>500</receiveCount>
+    <traitDataCost>36</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Steel_500</defName>
+    <label>兑换钢铁 x500</label>
+    <thingToReceive>Steel</thingToReceive>
+    <receiveCount>500</receiveCount>
+    <traitDataCost>57</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+   <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Cloth_500</defName>
+    <label>兑换布料 x500</label>
+    <thingToReceive>Cloth</thingToReceive>
+    <receiveCount>500</receiveCount>
+    <traitDataCost>45</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef> 
+
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_ComponentIndustrial_10</defName>
+    <label>兑换零部件 x10</label>
+    <thingToReceive>ComponentIndustrial</thingToReceive>
+    <receiveCount>10</receiveCount>
+    <traitDataCost>19</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+   <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_MealSurvivalPack_20</defName>
+    <label>兑换包装生存食品 x20</label>
+    <thingToReceive>MealSurvivalPack</thingToReceive>
+    <receiveCount>20</receiveCount>
+    <traitDataCost>38</traitDataCost>
+    <tab>BasicResources</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+
+
+
+
+  <!-- ======================== 高级材料 ======================== -->
+
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_ComponentSpacer_5</defName>
+    <label>兑换高级零部件 x5</label>
+    <thingToReceive>ComponentSpacer</thingToReceive>
+    <receiveCount>5</receiveCount>
+    <traitDataCost>80</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Gold_100</defName>
+    <label>兑换黄金 x100</label>
+    <thingToReceive>Gold</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>80</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+   <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Hyperweave_100</defName>
+    <label>兑换超织物 x100</label>
+    <thingToReceive>Hyperweave</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>72</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Plasteel_100</defName>
+    <label>兑换玻璃钢 x100</label>
+    <thingToReceive>Plasteel</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>72</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Uranium_100</defName>
+    <label>兑换铀 x100</label>
+    <thingToReceive>Uranium</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>48</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Jade_100</defName>
+    <label>兑换翡翠 x100</label>
+    <thingToReceive>Jade</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>40</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_Neutroamine_100</defName>
+    <label>兑换中性胺 x100</label>
+    <thingToReceive>Neutroamine</thingToReceive>
+    <receiveCount>100</receiveCount>
+    <traitDataCost>48</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+    <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_MedicineIndustrial_20</defName>
+    <label>兑换医药 x20</label>
+    <thingToReceive>MedicineIndustrial</thingToReceive>
+    <receiveCount>10</receiveCount>
+    <traitDataCost>29</traitDataCost>
+    <tab>AdvancedMaterials</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+
+
+ <!-- ======================== 稀有物品 ======================== -->
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_ArchiteCapsule</defName>
+    <label>兑换超凡基因胶囊</label>
+    <thingToReceive>ArchiteCapsule</thingToReceive>
+    <receiveCount>1</receiveCount>
+	<traitDataCost>56</traitDataCost>
+    <advancedDataCost>10</advancedDataCost>
+    <tab>SpecialItems</tab>
+  </QING_Traits.QING_TradeEntryDef> 
+  
+   <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_PsychicAmplifier</defName>
+    <label>兑换启灵神经</label>
+    <thingToReceive>PsychicAmplifier</thingToReceive>
+    <receiveCount>1</receiveCount>
+	<traitDataCost>200</traitDataCost>
+    <advancedDataCost>30</advancedDataCost>
+    <tab>SpecialItems</tab>
+  </QING_Traits.QING_TradeEntryDef> 
+  
+   <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_HealerMechSerum</defName>
+    <label>兑换治愈机械液</label>
+    <thingToReceive>MechSerumHealer</thingToReceive>
+    <receiveCount>1</receiveCount>
+	<traitDataCost>105</traitDataCost>
+    <advancedDataCost>30</advancedDataCost>
+    <tab>SpecialItems</tab>
+  </QING_Traits.QING_TradeEntryDef>
+  
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_ResurrectorMechSerum</defName>
+    <label>兑换复活机械液</label>
+    <thingToReceive>MechSerumResurrector</thingToReceive>
+    <receiveCount>1</receiveCount>
+	<traitDataCost>150</traitDataCost>
+    <advancedDataCost>50</advancedDataCost>
+    <tab>SpecialItems</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+
+
+
+
+
+  <!-- ======================== 其他 ======================== -->
+
+
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_ArchotechTraitExtractor</defName>
+    <label>兑换超凡特性提取剂</label>
+    <thingToReceive>QING_ArchotechTraitExtractor</thingToReceive>
+    <receiveCount>1</receiveCount>
+	<traitDataCost>200</traitDataCost>
+    <advancedDataCost>50</advancedDataCost>
+    <tab>Other</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
+
+
+</Defs>

@@ -132,7 +132,7 @@ namespace QING_Traits
     /// 基因选择对话框
     /// 显示当前角色的所有基因，选择后移除
     /// </summary>
-    public class Dialog_SelectGeneToRemove : Window
+    public class Dialog_SelectGeneToRemove : Window_QingBase
     {
         /// <summary>
         /// 目标角色
@@ -148,11 +148,6 @@ namespace QING_Traits
         /// 技能实例引用，用于触发冷却
         /// </summary>
         private readonly Ability ability;
-
-        /// <summary>
-        /// 滚动位置
-        /// </summary>
-        private Vector2 scrollPosition;
 
         /// <summary>
         /// 当前显示的基因类型（true=异种基因，false=内源基因）
@@ -171,14 +166,13 @@ namespace QING_Traits
 
         /// <summary>
         /// 构造函数
+        /// 标准窗口行为由基类 Window_QingBase 统一处理（forcePause/doCloseX/draggable/resizeable）
         /// </summary>
         public Dialog_SelectGeneToRemove(Pawn pawn, CompProperties_AbilityGeneStrip props, Ability ability) : base()
         {
             this.targetPawn = pawn;
             this.props = props;
             this.ability = ability;
-            this.forcePause = true;
-            this.doCloseX = true;
             this.absorbInputAroundWindow = true;
             this.closeOnClickedOutside = true;
         }

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -140,6 +142,67 @@ namespace QING_Traits
             }
 
             return weights.Length - 1;
+        }
+
+        /// <summary>
+        /// 从列表中确定性随机选择一个元素
+        /// 用于替换 .RandomElement()，确保联机同步
+        /// </summary>
+        /// <typeparam name="T">列表元素类型</typeparam>
+        /// <param name="list">源列表</param>
+        /// <param name="pawn">关联的角色</param>
+        /// <param name="context">调用上下文标识</param>
+        /// <returns>随机选中的元素，列表为空时返回默认值</returns>
+        public static T SelectFromList<T>(IEnumerable<T> list, Pawn pawn, string context = "")
+        {
+            if (list == null) return default;
+            var arrayList = list as IList<T> ?? [.. list];
+            if (arrayList.Count == 0) return default;
+            if (arrayList.Count == 1) return arrayList[0];
+            int index = Range(0, arrayList.Count, pawn, context);
+            return arrayList[index];
+        }
+
+        /// <summary>
+        /// 从列表中按权重确定性随机选择一个元素
+        /// 用于替换 .RandomElementByWeight()，确保联机同步
+        /// </summary>
+        /// <typeparam name="T">列表元素类型</typeparam>
+        /// <param name="list">源列表</param>
+        /// <param name="weightFunc">权重计算函数</param>
+        /// <param name="pawn">关联的角色</param>
+        /// <param name="context">调用上下文标识</param>
+        /// <returns>按权重随机选中的元素</returns>
+        public static T SelectFromListByWeight<T>(IEnumerable<T> list, Func<T, float> weightFunc, Pawn pawn, string context = "")
+        {
+            if (list == null || weightFunc == null) return default;
+            var arrayList = list.ToList();
+            if (arrayList.Count == 0) return default;
+            if (arrayList.Count == 1) return arrayList[0];
+
+            // 计算总权重并构建累计权重数组
+            float totalWeight = 0f;
+            var weights = new float[arrayList.Count];
+            for (int i = 0; i < arrayList.Count; i++)
+            {
+                weights[i] = Math.Max(0f, weightFunc(arrayList[i]));
+                totalWeight += weights[i];
+            }
+
+            if (totalWeight <= 0f) return arrayList[0];
+
+            // 使用确定性随机数在总权重范围内选取
+            float randomValue = Value(pawn, context) * totalWeight;
+            float currentWeight = 0f;
+
+            for (int i = 0; i < arrayList.Count; i++)
+            {
+                currentWeight += weights[i];
+                if (randomValue <= currentWeight)
+                    return arrayList[i];
+            }
+
+            return arrayList[arrayList.Count - 1];
         }
 
         #region 私有方法

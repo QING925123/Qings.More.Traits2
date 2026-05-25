@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--================================================= Mod 设置 (Qing_ModSettings) / Mod Settings ================================================================-->
 	<QING_Settings_Category>Qing's More Traits 2</QING_Settings_Category>
@@ -124,11 +124,11 @@
 
 	<!-- Biotech Age-Based Settings -->
 	<QING_Settings_AgeBased_Title>Age-Based Trait Settings</QING_Settings_AgeBased_Title>
-	<QING_Settings_NoTraitsForBabies>No Random Traits for Babies (&lt;1 year old)</QING_Settings_NoTraitsForBabies>
-	<QING_Settings_BabyTraitsMin>Baby Minimum Traits</QING_Settings_BabyTraitsMin>
+	<QING_Settings_NoTraitsForBabies>Enable Baby Trait Management (&lt;1 year old)</QING_Settings_NoTraitsForBabies>
+	<QING_Settings_BabyTraitsMin>Baby Trait Count</QING_Settings_BabyTraitsMin>
 	<QING_Settings_BabyTraitsMax>Baby Maximum Traits</QING_Settings_BabyTraitsMax>
-	<QING_Settings_NoTraitsForChildren>No Random Traits for Children (1-12 years old)</QING_Settings_NoTraitsForChildren>
-	<QING_Settings_ChildrenTraitsMin>Children Minimum Traits</QING_Settings_ChildrenTraitsMin>
+	<QING_Settings_NoTraitsForChildren>Enable Children Trait Management (1-12 years old)</QING_Settings_NoTraitsForChildren>
+	<QING_Settings_ChildrenTraitsMin>Children Trait Count</QING_Settings_ChildrenTraitsMin>
 	<QING_Settings_ChildrenTraitsMax>Children Maximum Traits</QING_Settings_ChildrenTraitsMax>
 
 	<!-- 设置标签页 / Settings Tabs -->

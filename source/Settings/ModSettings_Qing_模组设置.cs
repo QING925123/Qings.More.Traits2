@@ -567,19 +567,15 @@ namespace QING_Traits
             {
                 if (age < 1)
                 {
-                    // 婴儿
+                    // 婴儿：固定生成数量，无波动
                     if (!NoTraitsForBabies) return 0;
-                    min = BabyTraitsMin;
-                    max = BabyTraitsMax;
-                    probabilities = BabyTraitProbabilities;
+                    return BabyTraitsMin;
                 }
                 else if (age >= 1 && age < 13)
                 {
-                    // 儿童
+                    // 儿童：固定生成数量，无波动
                     if (!NoTraitsForChildren) return 0;
-                    min = ChildrenTraitsMin;
-                    max = ChildrenTraitsMax;
-                    probabilities = ChildrenTraitProbabilities;
+                    return ChildrenTraitsMin;
                 }
                 else
                 {
@@ -611,16 +607,16 @@ namespace QING_Traits
             // 更新概率分布
             UpdateProbabilities(probabilities, min, max);
             
-            // 过滤出在min和max范围内的概率项
+            // 过滤出在min和max范围内且概率>0的项
             var validProbabilities = probabilities
-                .Where(kvp => kvp.Key >= min && kvp.Key <= max)
+                .Where(kvp => kvp.Key >= min && kvp.Key <= max && kvp.Value > 0f)
                 .OrderBy(kvp => kvp.Key)
                 .ToList();
             
             if (validProbabilities.Count == 0)
             {
-                // 如果没有有效概率项，返回最大值
-                return max;
+                // 如果没有有效概率项（全部设为0或超出范围），回退到均匀随机
+                return Rand.RangeInclusive(min, max);
             }
             
             // 使用权重随机选择特性数量

@@ -33,9 +33,14 @@
 	   - soundOnTrigger: 触发时播放的SoundDef
 	   - durationBonusHediff: 用于增强持续时间的HediffDef
 	   - durationBonusPerSeverity: 每点严重度增加的持续时间（tick）
+	   
+
+          
+
+
+
 	
 	-->
-
 	<HediffDef>
 		<defName>QING_Hediff_Fortitude</defName>
 		<label>刚毅</label>
@@ -83,72 +88,74 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 
-	=======================================
-	范例4：基于伤害量计算持续时间
-	=======================================
-	-->
 	<HediffDef>
-		<defName>QING_Example_RageOnHit</defName>
-		<label>伤害量计算时间</label>
-		<description>受伤后效果持续时间 = 伤害 × 10tick。</description>
+		<defName>QING_Hediff_PhaseSegregation</defName>
+		<label>相位偏析</label>
+		<description>一套嵌入皮下的纳米相位场发生器正在待机。当单次承受的伤害超过20点，系统将自动激活修复协议。在此基础上，每额外受到1点伤害“偏析修复”持续时间延长1s。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(1.0, 0.0, 0.0)</defaultLabelColor>
+		<defaultLabelColor>(0.0, 0.6, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>1</minDamageThreshold>
-				<!-- 配置示例：
+				<minDamageThreshold>20</minDamageThreshold>
+				<cooldownTicks>1800</cooldownTicks>
 				<hediffsToAdd>
 					<li>
-						<hediffDef>你的HediffDef</hediffDef>
-						<severityToAdd>1</severityToAdd>
-						<durationTicks>0</durationTicks>
-						<durationPerDamage>10</durationPerDamage>
+						<hediffDef>QING_Hediff_SegregationRepair</hediffDef>
+						<severityToAdd>1.0</severityToAdd>
+						<durationTicks>120</durationTicks>
+						<durationPerDamage>60</durationPerDamage>
 						<stackMode>Refresh</stackMode>
 					</li>
 				</hediffsToAdd>
-				-->
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 
-	=======================================
-	范例5：多次触发限制
-	=======================================
-	-->
 	<HediffDef>
-		<defName>QING_Example_LimitedInvincible</defName>
-		<label>有限触发</label>
-		<description>总共只能触发3次。</description>
+		<defName>QING_Hediff_SoulArmor</defName>
+		<label>铸魂甲衣</label>
+		<description>全身的灵能符文构成了一道无形的屏障契约。当承受超过20点的单次伤害时，符文将自行撕裂虚空，召唤血灵护盾。契约之力正在衰减——剩余次数刻在此人的骨骼上，每一次触发都伴随着一根肋骨碎裂的声音。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.5, 0.5, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>5</minDamageThreshold>
+				<minDamageThreshold>20</minDamageThreshold>
 				<maxTriggerCount>3</maxTriggerCount>
+				<hediffsToAdd>
+					<li>
+						<hediffDef>QING_Hediff_BloodSoulArmor</hediffDef>
+						<severityToAdd>1</severityToAdd>
+						<durationTicks>3000</durationTicks>
+						<stackMode>Accumulate</stackMode>
+					</li>
+				</hediffsToAdd>
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 
-	=======================================
-	范例6：伤害类型黑名单
-	=======================================
-	-->
 	<HediffDef>
-		<defName>QING_Example_BlockHeatDamage</defName>
-		<label>伤害类型过滤</label>
-		<description>热力伤害不触发效果。</description>
+		<defName>QING_Hediff_FlameReborn</defName>
+		<label>烈焰新生</label>
+		<description>火焰带来的不是痛苦，而是狂喜，是新生。（火焰武器伤害）</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(1.0, 0.5, 0.0)</defaultLabelColor>
+		<defaultLabelColor>(1.0, 0.3, 0.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
 				<minDamageThreshold>1</minDamageThreshold>
-				<blockedDamageTypes>
+				<!-- 只有火焰伤害才触发增益 -->
+				<allowedDamageTypes>
 					<li>Burn</li>
-				</blockedDamageTypes>
+					<li>Flame</li>
+				</allowedDamageTypes>
+				<hediffsToAdd>
+					<li>
+						<hediffDef>QING_Hediff_FlameRestoration</hediffDef>
+						<severityToAdd>0.3</severityToAdd>
+						<durationTicks>900</durationTicks>
+						<stackMode>Refresh</stackMode>
+					</li>
+				</hediffsToAdd>
 			</li>
 		</comps>
 	</HediffDef>

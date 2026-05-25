@@ -92,11 +92,21 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 获取检测范围内的机械体
+        /// 性能优化：使用GenRadial.RadialDistinctThingsAround进行空间范围查询
+        /// 相比手动遍历所有Pawn再过滤距离，该方法利用内部空间索引，性能提升显著
         /// </summary>
         private IEnumerable<Pawn> GetNearbyMechanoids(ConditionCheckContext context, bool hostileOnly = false, bool friendlyOnly = false)
         {
-            foreach (Pawn pawn in context.Pawn.Map.mapPawns.AllPawnsSpawned)
+            // 使用GenRadial进行高效的范围查询（利用空间索引）
+            foreach (var thing in GenRadial.RadialDistinctThingsAround(
+                context.Pawn.PositionHeld,
+                context.Pawn.MapHeld,
+                DetectionRadius,
+                true))  // useCenterAsTargetIfPossible=true提升性能
             {
+                if (thing is not Pawn pawn)
+                    continue;
+
                 // 必须是机械体
                 if (!pawn.RaceProps.IsMechanoid)
                     continue;
@@ -107,10 +117,6 @@ namespace QING_Traits.ConditionCheckers
 
                 // 检查是否友方
                 if (friendlyOnly && (pawn.HostileTo(context.Pawn) || pawn.Faction != context.Pawn.Faction))
-                    continue;
-
-                // 检查距离
-                if (!context.Pawn.Position.InHorDistOf(pawn.Position, DetectionRadius))
                     continue;
 
                 yield return pawn;

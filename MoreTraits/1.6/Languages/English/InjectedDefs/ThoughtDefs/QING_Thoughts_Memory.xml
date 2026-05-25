@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!-- ===================== 毒舌 ===================== -->
 	<QING_DS_TauntJoy.label>Mocking Others</QING_DS_TauntJoy.label>
@@ -10,4 +10,9 @@
 	<QING_DS_TauntedMood.label>Insulted</QING_DS_TauntedMood.label>
 	<QING_DS_TauntedMood.stages.0.label>Insulted</QING_DS_TauntedMood.stages.0.label>
 	<QING_DS_TauntedMood.stages.0.description>I've been directly insulted! What an awful person!</QING_DS_TauntedMood.stages.0.description>
+
+	<!-- 宏扫描中继 -->
+	<QING_TraitMacroScannerMood.label>Macro-scan resonance</QING_TraitMacroScannerMood.label>
+	<QING_TraitMacroScannerMood.stages.0.label>Macro-scan resonance</QING_TraitMacroScannerMood.stages.0.label>
+	<QING_TraitMacroScannerMood.stages.0.description>The resonant frequency of the macro scanner brings a sense of tranquility and reassurance, as if the trait factors of the entire colony are resonating in harmony.</QING_TraitMacroScannerMood.stages.0.description>
 </LanguageData>

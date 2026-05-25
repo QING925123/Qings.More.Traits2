@@ -78,8 +78,8 @@ namespace QING_Traits
 
             if (validTraits.Count > 0)
             {
-                // 随机选择一个
-                Trait selectedTraitTemplate = validTraits.RandomElement();
+                // 使用联机兼容的确定性随机选择，确保联机同步
+                Trait selectedTraitTemplate = MPSafeRandom.SelectFromList(validTraits, targetPawn, "Mutator_Trait");
                 Trait newTrait = new(selectedTraitTemplate.def, selectedTraitTemplate.Degree);
 
                 targetPawn.story.traits.GainTrait(newTrait);
@@ -176,7 +176,9 @@ namespace QING_Traits
             {
                 if (allAvailable.Count == 0) break;
 
-                var selected = allAvailable.RandomElementByWeight(x => Qing_Mod.Settings.GetCommonality(x.def, x.data));
+                // 使用联机兼容的确定性权重随机选择，确保联机同步
+                var selected = MPSafeRandom.SelectFromListByWeight(allAvailable,
+                    x => Qing_Mod.Settings.GetCommonality(x.def, x.data), null, "Mutator_Draw3");
                 traits.Add(new Trait(selected.def, selected.data.degree));
 
                 // 为了多样性，移除已选的 TraitDef 及其所有等级，防止抽到同一个特性的不同等级

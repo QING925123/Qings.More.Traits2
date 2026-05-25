@@ -47,23 +47,14 @@ namespace QING_Traits.ConditionCheckers
                 return HasAnyInjury(context);
             }
 
-            switch (CheckMode)
+            return CheckMode switch
             {
-                case InjuryCheckMode.AnyInjury:
-                    return HasAnyInjury(context);
-
-                case InjuryCheckMode.Bleeding:
-                    return HasBleeding(context);
-
-                case InjuryCheckMode.MissingBodyPart:
-                    return HasMissingBodyPart(context);
-
-                case InjuryCheckMode.PermanentInjury:
-                    return HasPermanentInjury(context);
-
-                default:
-                    return false;
-            }
+                InjuryCheckMode.AnyInjury => HasAnyInjury(context),
+                InjuryCheckMode.Bleeding => HasBleeding(context),
+                InjuryCheckMode.MissingBodyPart => HasMissingBodyPart(context),
+                InjuryCheckMode.PermanentInjury => HasPermanentInjury(context),
+                _ => false,
+            };
         }
 
         /// <summary>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- ==================================================== 心情特性 - 默认类型（无明确 thoughtClass） ==================================================== -->
-	<!-- ===================== 常态存在 ===================== -->
+	<!--========================================================== 常态 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_SMZZ</defName>
 		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
@@ -14,7 +14,6 @@
 				<label>大自然与我同在</label>
 				<description>感受自然之息.</description>
 				<baseMoodEffect>5</baseMoodEffect>
-				<!--心情效果-->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -30,7 +29,6 @@
 				<label>诞资圣武</label>
 				<description>身负宏志，不可颓靡!</description>
 				<baseMoodEffect>15</baseMoodEffect>
-				<!--心情效果-->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -46,7 +44,6 @@
 				<label>自娱自乐</label>
 				<description>不用考虑他人的感受真是太好了.</description>
 				<baseMoodEffect>3</baseMoodEffect>
-				<!--心情效果-->
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -66,7 +63,7 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_T_SLZ</defName>
 		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
@@ -82,10 +79,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 持有远程武器 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_KQS</defName>
 		<workerClass>ThoughtWorker_IsCarryingRangedWeapon</workerClass>
-		<!-- 持有远程武器 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
 			<li>QING_KQS</li>
@@ -99,10 +96,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 持有燃烧武器 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_ZRT_Happy</defName>
 		<workerClass>ThoughtWorker_IsCarryingIncendiaryWeapon</workerClass>
-		<!-- 持有燃烧武器 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
 			<li>QING_ZRT</li>
@@ -115,10 +112,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 义肢 - 无肢体 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_NoProsthetic</defName>
 		<workerClass>ThoughtWorker_HasAddedBodyPart</workerClass>
-		<!-- 义肢 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<invert>true</invert>
 		<requiredTraits>
@@ -133,6 +130,7 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 义肢 - 多肢体 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_NeverCheatProsthophileHappy</defName>
 		<workerClass>ThoughtWorker_HasAddedBodyPart</workerClass>
@@ -181,124 +179,106 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 日常晚上 ==========================================================-->
+
+	
 	<ThoughtDef>
-		<defName>QING_T_XXKS02</defName>
+		<defName>QING_T_IsNightGood</defName>
 		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
-		<!-- 日常晚上 -->
 		<requiredTraits>
 			<li>QING_XXKS</li>
+			<li>QING_XP</li>
+			<li>QING_YYMS</li>
+			<!-- 月影面纱 -->
+			<li>QING_AYWZ</li>
 		</requiredTraits>
 		<stages>
 			<li>
-				<label>惬意</label>
-				<description>柔和的月光是让人那么舒服.</description>
-				<baseMoodEffect>5</baseMoodEffect>
+				<label>姣姣如月</label>
+				<description>柔和的月光是让人那么舒服.如此的...惬意...</description>
+				<baseMoodEffect>6</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
+
+	<ThoughtDef>
+		<defName>QING_T_IsNight_Bad</defName>
+		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
+		<requiredTraits>
+			<li>QING_XGZM</li>
+			<!-- 曦光之冕 -->
+			<li>QING_QKLS</li>
+			<!-- 晴空猎手 -->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>月夜寂寥</label>
+				<description>孤寂的夜晚让人心神不宁</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+
 	<ThoughtDef>
 		<defName>QING_T_WSBG</defName>
 		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
-		<!-- 日常晚上 -->
 		<requiredTraits>
-			<li>QING_WSBG</li><!--玩世不恭-->
+			<li>QING_WSBG</li>
+			<!--玩世不恭-->
 		</requiredTraits>
 		<stages>
 			<li>
 				<label>夜生活</label>
-				
 				<description>丰富的夜生活对我是件享受</description>
 				<baseMoodEffect>6</baseMoodEffect>
 				<!--心情效果-->
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
-		<defName>QING_T_XP</defName>
-		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
-		<!-- 日常晚上 -->
-		<requiredTraits>
-			<li>QING_XP</li>
-		</requiredTraits>
-		<stages>
-			<li>
-				<label>美妙夜晚</label>
-				<description>如此的...惬意...</description>
-				<baseMoodEffect>10</baseMoodEffect>
-				<!--心情效果-->
-			</li>
-		</stages>
-	</ThoughtDef>
-		<ThoughtDef>
-		<defName>QING_T_AYWZ</defName>
-		<workerClass>ThoughtWorker_IsNightForNightOwl</workerClass>
-		<!-- 日常晚上 -->
-		<requiredTraits>
-			<li>QING_AYWZ</li>
-		</requiredTraits>
-		<stages>
-			<li>
-				<label>姣姣如月</label>
-				<description>美好的夜晚,令人心旷神怡...</description>
-				<baseMoodEffect>5</baseMoodEffect>
-				<!--心情效果-->
-			</li>
-		</stages>
-	</ThoughtDef>
-
-	<ThoughtDef>
-		<defName>QING_T_XP_DAY</defName>
-		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
-		<!-- 日常白天 -->
-		<requiredTraits>
-			<li>QING_XP</li>
-		</requiredTraits>
-		<stages>
-			<li>
-				<label>我！我受不了！！</label>
-				<description>无法忍受的烈阳.....</description>
-				<baseMoodEffect>-10</baseMoodEffect>
-			</li>
-		</stages>
-	</ThoughtDef>
 	
+	<!--========================================================== 日常白天 ==========================================================-->
 	<ThoughtDef>
-		<defName>QING_T_XXKS</defName>
+		<defName>QING_T_IsDay_Good</defName>
 		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
-		<!-- 日常白天 -->
 		<requiredTraits>
-			<li>QING_XXKS</li>
-		</requiredTraits>
-		<stages>
-			<li>
-				<label>啊！我的眼睛！</label>
-				<description>哪怕已经习惯了烈日骄阳，也难以克服生理上的恐惧.</description>
-				<baseMoodEffect>-5</baseMoodEffect>
-			</li>
-		</stages>
-	</ThoughtDef>
-	
-		<ThoughtDef>
-		<defName>QING_T_QKLS</defName>
-		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
-		<!-- 日常白天 -->
-		<requiredTraits>
+			<li>QING_XGZM</li>
+			<!-- 曦光之冕 -->
 			<li>QING_QKLS</li>
 			<!-- 晴空猎手 -->
 		</requiredTraits>
 		<stages>
 			<li>
-				<label>骄阳似火!</label>
-				<description>美好的白天,令人舒适...</description>
-				<baseMoodEffect>5</baseMoodEffect>
+				<label>骄阳似火</label>
+				<description>美好的阳光,令人舒适...</description>
+				<baseMoodEffect>6</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
 	
 	<ThoughtDef>
+		<defName>QING_T_IsDay_Bad</defName>
+		<workerClass>ThoughtWorker_IsDayForNightOwl</workerClass>
+		<requiredTraits>
+			<li>QING_XP</li>
+			<li>QING_YYMS</li>
+			<!-- 月影面纱 -->
+			<li>QING_XXKS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>烈日炎炎</label>
+				<description>刺眼的阳光，让人身心烦躁...</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+
+	<!--========================================================== 感受疼痛 ==========================================================-->	
+	<ThoughtDef>
 		<defName>QING_T_TJMG</defName>
 		<workerClass>ThoughtWorker_Pain</workerClass>
-		<!-- 感受疼痛 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
@@ -328,10 +308,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
 	<ThoughtDef>
 		<defName>QING_T_DGZY</defName>
 		<workerClass>ThoughtWorker_Pain</workerClass>
-		<!-- 感受疼痛 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
@@ -361,10 +341,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 裸体 - 穿衣 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_CBSZ</defName>
 		<workerClass>ThoughtWorker_NudistNude</workerClass>
-		<!-- 裸体 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<invert>true</invert>
 		<requiredTraits>
@@ -379,6 +359,7 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 裸体 - 无衣 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_HAPPY_CBSZ</defName>
 		<workerClass>ThoughtWorker_NudistNude</workerClass>
@@ -395,10 +376,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 室内 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_XXKS_Indoors</defName>
 		<workerClass>ThoughtWorker_IsIndoorsForUndergrounder</workerClass>
-		<!-- 室内 -->
 		<requiredTraits>
 			<li>QING_XXKS</li>
 			<!--血腥宽恕-->
@@ -411,26 +392,11 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
-		<defName>QING_T_GYYJ</defName>
-		<workerClass>ThoughtWorker_IsUndergroundForUndergrounder</workerClass>
-		<!-- 地层 -->
-		<requiredTraits>
-			<li>QING_GYYJ</li>
-			<!--高效岩掘-->
-		</requiredTraits>
-		<stages>
-			<li>
-				<label>完美地层</label>
-				<description>我钟爱在岩洞中的感觉，比在家里好多了.</description>
-				<baseMoodEffect>5</baseMoodEffect>
-			</li>
-		</stages>
-	</ThoughtDef>
+	<!--========================================================== 户外 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_NZZ</defName>
 		<workerClass>ThoughtWorker_IsOutdoorsForUndergrounder</workerClass>
-		<!-- 户外 -->
+		
 		<requiredTraits>
 			<li>QING_NZZ</li>
 			<!--匿踪者-->
@@ -443,10 +409,27 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 地层 ==========================================================-->
+	<ThoughtDef>
+		<defName>QING_T_GYYJ</defName>
+		<workerClass>ThoughtWorker_IsUndergroundForUndergrounder</workerClass>
+		<requiredTraits>
+			<li>QING_GYYJ</li>
+			<!--高效岩掘-->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>完美地层</label>
+				<description>我钟爱在岩洞中的感觉，比在家里好多了.</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<!--========================================================== 火焰附近 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_ZRT</defName>
 		<workerClass>ThoughtWorker_PyromaniacNearFlames</workerClass>
-		<!-- 火焰附近 -->
 		<stackLimit>3</stackLimit>
 		<requiredTraits>
 			<li>QING_ZRT</li>
@@ -460,10 +443,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 听竖琴  ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_YYGM_Harp</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarp</workerClass>
-		<!-- 听竖琴  -->
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
 			<li>QING_YYGM</li>
@@ -477,10 +460,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 听大键琴 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_YYGM_Harpsichord</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarpsichord</workerClass>
-		<!-- 听大键琴 -->
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
 			<li>QING_YYGM</li>
@@ -494,10 +477,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 听钢琴 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_YYGM_Piano</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToPiano</workerClass>
-		<!-- 听钢琴 -->
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
 			<li>QING_YYGM</li>
@@ -511,10 +494,10 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 需求食物 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_QDS_NeedFood</defName>
 		<workerClass>ThoughtWorker_NeedFood</workerClass>
-		<!-- 需求食物 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
@@ -562,7 +545,6 @@
 	<ThoughtDef>
 		<defName>QING_T_TTYQ_NeedFood</defName>
 		<workerClass>ThoughtWorker_NeedFood</workerClass>
-		<!-- 需求食物  -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
@@ -607,11 +589,11 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 毒尘 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_WHXM_ToxicFallout</defName>
 		<validWhileDespawned>true</validWhileDespawned>
 		<workerClass>ThoughtWorker_ToxicFallout</workerClass>
-		<!-- 毒尘 -->
 		<requiredTraits>
 			<li>QING_WHXM</li>
 			<!--污骸血脉-->
@@ -624,10 +606,9 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-
+    <!--========================================================== 监狱营房 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_QJBN_PrisonBarracks</defName>
-		<!-- 监狱营房 -->
 		<workerClass>ThoughtWorker_PrisonBarracksImpressiveness</workerClass>
 		<requiredTraits>
 			<li>QING_QJBN</li>
@@ -680,9 +661,9 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--========================================================== 集体宿舍 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_QJBN_SleptInBarracks</defName>
-		<!-- 集体宿舍 -->
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
 		<requiredTraits>
@@ -911,12 +892,15 @@
 	<ThoughtDef>
 		<defName>QING_T_SpringSensitive</defName>
 		<workerClass>QING_Traits.ThoughtWorker_SpringSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_SJLZ</li>
+		</requiredTraits>
 
 		<stages>
 			<li>
 				<label>春回大地</label>
 				<description>春天来了，万物复苏，生机盎然，让我充满活力。</description>
-				<baseMoodEffect>8</baseMoodEffect>
+				<baseMoodEffect>6</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -924,12 +908,15 @@
 	<ThoughtDef>
 		<defName>QING_T_SummerSensitive</defName>
 		<workerClass>QING_Traits.ThoughtWorker_SummerSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_SJLZ</li>
+		</requiredTraits>
 	
 		<stages>
 			<li>
 				<label>夏日炎炎</label>
 				<description>夏天的阳光炽热，让我感到充满能量。</description>
-				<baseMoodEffect>5</baseMoodEffect>
+				<baseMoodEffect>4</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -937,12 +924,15 @@
 	<ThoughtDef>
 		<defName>QING_T_FallSensitive</defName>
 		<workerClass>QING_Traits.ThoughtWorker_FallSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_SJLZ</li>
+		</requiredTraits>
 	
 		<stages>
 			<li>
 				<label>秋风萧瑟</label>
 				<description>秋天的风带着一丝凉意，让我感到宁静和思考。</description>
-				<baseMoodEffect>6</baseMoodEffect>
+				<baseMoodEffect>8</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
@@ -950,17 +940,30 @@
 	<ThoughtDef>
 		<defName>QING_T_WinterSensitive</defName>
 		<workerClass>QING_Traits.ThoughtWorker_WinterSensitive</workerClass>
+		<requiredTraits>
+			<li>QING_SJLZ</li>
+		</requiredTraits>
 		
 		<stages>
 			<li>
 				<label>冬日暖阳</label>
-				<description>冬天的阳光虽然微弱，但依然温暖，让我感到平静。</description>
-				<baseMoodEffect>4</baseMoodEffect>
+				<description>冬天微弱的阳光依然温暖，让我感到内心忧郁。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>
 
-
-
+	<!-- 宏扫描中继 - 特性宏扫描站存在时殖民者心情+6 -->
+	<ThoughtDef>
+		<defName>QING_TraitMacroScannerMood</defName>
+		<workerClass>QING_Traits.ThoughtWorker_MacroScannerResonance</workerClass>
+		<stages>
+			<li>
+				<label>宏扫描谐振</label>
+				<description>宏扫描站的谐振频率让人感到宁静与安心，仿佛整个殖民地的特性因子都在和谐共鸣。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 
 </Defs>

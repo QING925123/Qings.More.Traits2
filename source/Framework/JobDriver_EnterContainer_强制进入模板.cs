@@ -14,22 +14,6 @@ namespace QING_Traits
     /// 2. 封装安全的 DeSpawn → TryAdd → 回滚 机制
     /// 3. 自动触发建筑的处理逻辑（TryStartProcessing）
     /// 4. 提供丰富的子类扩展点用于自定义行为
-    /// 
-    /// 核心流程：
-    /// 1. Pawn 预约建筑
-    /// 2. Pawn 走到建筑交互格
-    /// 3. 执行等待动画（可配置时长）
-    /// 4. 关键操作：pawn.DeSpawn() → container.TryAcceptSubject(pawn)
-    /// 5. 成功：建筑自动启动处理（TryStartProcessing）
-    /// 6. 失败：安全回滚 GenSpawn.Spawn(pawn, ...)
-    /// 
-    /// 使用方式：
-    /// 1. 创建具体 JobDef（如 QING_EnterStabilizer）
-    /// 2. 继承 JobDriver_EnterContainer&lt;你的建筑类型&gt;
-    /// 3. 可选重写 CanEnter / GetEnterDuration / OnEnterSuccess 等
-    /// 4. 在建筑的 Gizmo 中创建此 Job 并赋予目标 Pawn
-    /// 
-    /// 参考来源：左爻特性提取机的 JobDriver_EnterExtractor 的设计模式
     /// </summary>
     public abstract class JobDriver_EnterContainer<TBuilding> : JobDriver where TBuilding : Building, IThingHolder
     {
@@ -127,8 +111,7 @@ namespace QING_Traits
                     return;
                 }
 
-                var container = targetBuilding as Building_ContainerBase<Thing>;
-                if (container != null && (container.IsWorking || container.HasSubject()))
+                if (targetBuilding is Building_ContainerBase<Thing> container && (container.IsWorking || container.HasSubject()))
                 {
                     EndJobWith(JobCondition.Incompletable);
                     OnEnterFailed(pawn, targetBuilding, "建筑正在工作或已有受试者");

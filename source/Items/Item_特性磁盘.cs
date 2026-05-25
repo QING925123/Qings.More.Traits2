@@ -64,9 +64,9 @@ namespace QING_Traits
                     return;
                 }
 
-                var (def, data) = candidates.RandomElementByWeight(x =>
-                    Qing_Mod.Settings.GetCommonality(x.def, x.data)
-                );
+                // 使用联机兼容的确定性权重随机选择，确保联机同步
+                var (def, data) = MPSafeRandom.SelectFromListByWeight(candidates,
+                    x => Qing_Mod.Settings.GetCommonality(x.def, x.data), null, "TraitDisk");
 
                 storedTrait = new Trait(def, data.degree);
             }
@@ -325,12 +325,14 @@ namespace QING_Traits
     public class CompUsable_TraitDisk : CompUsable
     {
         /// <summary>
-        /// 发起使用任务 - 只能对自己使用
+        /// 发起使用任务 - 可以对自己或对其他人类目标使用
         /// </summary>
         public override void TryStartUseJob(Pawn pawn, LocalTargetInfo extraTarget, bool forced = false)
         {
-            // 直接使用使用者作为目标
-            Pawn targetPawn = pawn;
+            // 支持对extraTarget指定的目标使用（可以是其他人），如果未指定则对自己使用
+            if (extraTarget.Pawn == null) return;
+
+            Pawn targetPawn = extraTarget.Pawn;
 
             // 前置检查：目标必须是有效的人类角色
             AcceptanceReport acceptanceReport = CanBeUsedBy(targetPawn);
@@ -348,8 +350,8 @@ namespace QING_Traits
                 return;
             }
 
-            // 使用原版UseItem Job进行交互
-            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("UseItem"), this.parent, targetPawn);
+            // 使用自定义Job进行交互，确保CompTargetEffect_TraitDisk.DoEffectOn被调用
+            Job job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("QING_TraitMutate"), this.parent, targetPawn);
             job.count = 1;
             pawn.jobs.TryTakeOrderedJob(job);
 
@@ -361,9 +363,9 @@ namespace QING_Traits
         /// </summary>
         public virtual AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            if (p == null || !p.RaceProps.Humanlike) 
+            if (p == null || !p.RaceProps.Humanlike)
                 return "QING_TraitItem_HumanOnly".Translate();
-            
+
             return true;
         }
     }

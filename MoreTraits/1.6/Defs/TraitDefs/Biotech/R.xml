@@ -27,16 +27,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>SunlightDiscomfort</hediffDef>
-						<!-- 健康状态定义 -->
-						<requireDarkness>false</requireDarkness>
-						<!-- 光明条件 -->
-					</li>
-					<li>
-						<hediffDef>DarknessAdaptation</hediffDef>
-						<!-- 健康状态定义 -->
-						<requireDarkness>true</requireDarkness>
-						<!-- 黑暗条件 -->
+						<hediffDef>QING_Hediff_Photophobia</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
@@ -46,7 +37,6 @@
 			<li>QING_XXKS</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_FKHX</defName>
 		<forcedPassions>
@@ -123,7 +113,6 @@
 			<li>QING_QX</li>
 		</conflictingTraits>
 	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_RP</defName>
 		<degreeDatas>
@@ -150,7 +139,6 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_XBSH</defName>
 		<degreeDatas>
@@ -184,7 +172,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_GZST</defName>
 		<disabledWorkTags>
@@ -221,11 +208,12 @@
 				<label>罐装实体</label>
 				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt; - 不会被子弹命中&lt;/color&gt;</description>
 				<statOffsets>
-				    <MoveSpeed>-0.35</MoveSpeed>
+					<MoveSpeed>-0.35</MoveSpeed>
 					<!--移动速度格每秒-->
 					<MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">35</MechBandwidth>
 					<!--机械带宽-->
-					<QING_RangeDodgeChance>1</QING_RangeDodgeChance> <!-- 子弹闪避几率 -->
+					<QING_RangeDodgeChance>1</QING_RangeDodgeChance>
+					<!-- 子弹闪避几率 -->
 				</statOffsets>
 				<statFactors>
 					<MechFormingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.2</MechFormingSpeed>
@@ -245,6 +233,4 @@
 			<!--制作-->
 		</requiredWorkTags>
 	</TraitDef>
-
-	
 </Defs>

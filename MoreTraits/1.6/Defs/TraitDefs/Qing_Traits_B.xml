@@ -454,6 +454,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_GCZ</li>
+			<li>QING_CSJ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -501,5 +502,23 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_DXG</defName>
+		<degreeDatas>
+			<li>
+				<label>胆小鬼</label>
+				<description>[PAWN_nameDef]一听到警报就腿软。平时还好，但一旦被征召去面对危险，[PAWN_pronoun]的双腿就开始不听使唤——跑不快，也跑不远。[PAWN_pronoun]自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt; - 被征兆时腿软&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Coward</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

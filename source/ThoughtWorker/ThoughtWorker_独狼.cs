@@ -19,11 +19,23 @@ namespace QING_Traits
             // 2. 检查是否独处
             if (p.Map == null) return ThoughtState.Inactive;
 
-            var otherColonists = p.Map.mapPawns.FreeColonistsSpawned
-                .Where(col => col != p && col.Position.DistanceTo(p.Position) <= IsolationRadius)
-                .ToList();
+            // ✅ 性能优化：消除临时List分配
+            // 原问题：.Where().ToList()会创建一个临时的List<Pawn>对象，然后只检查Count
+            // 优化后：使用手动循环计数或Any()，避免内存分配和GC压力
+            // 预期效果：每次调用减少1次堆内存分配
 
-            bool isAlone = otherColonists.Count == 0;
+            var colonists = p.Map.mapPawns.FreeColonistsSpawned;
+            bool isAlone = true;  // 假设独处，直到找到反例
+
+            for (int i = 0; i < colonists.Count; i++)
+            {
+                var col = colonists[i];
+                if (col != p && col.Position.DistanceTo(p.Position) <= IsolationRadius)
+                {
+                    isAlone = false;
+                    break;  // 找到一个就足够了，提前退出
+                }
+            }
 
             return ThoughtState.ActiveAtStage(isAlone ? 0 : 1);
         }

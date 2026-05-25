@@ -98,14 +98,15 @@ namespace QING_Traits
                         continue;
                     }
 
-                    // 直接从 SR+ 总池中均匀抽取，不再做 tierRoll 二次概率筛选
-                    TraitDef selectedDef = poolAllSRPlus.RandomElement();
+                    // 使用联机兼容的确定性随机选择，确保联机同步
+                    TraitDef selectedDef = MPSafeRandom.SelectFromList(poolAllSRPlus, null, "EnhancePrisoner_SRPlus");
                     string tierLabel = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(selectedDef, 0).ToString();
 
                     int degree = 0;
                     if (!selectedDef.degreeDatas.NullOrEmpty())
                     {
-                        degree = selectedDef.degreeDatas.RandomElement().degree;
+                        // 使用联机兼容的确定性随机选择，确保联机同步
+                        degree = MPSafeRandom.SelectFromList(selectedDef.degreeDatas, null, "EnhancePrisoner_Degree").degree;
                     }
 
                     Trait trait = new(selectedDef, degree);

@@ -549,7 +549,7 @@ namespace QING_Traits.ConditionCheckers
             if (AffectingTraitDefs != null && AffectingTraitDefs.Count > 0)
                 return AffectingTraitDefs;
 
-            return new List<TraitDef>();
+            return [];
         }
 
         /// <summary>
@@ -620,10 +620,7 @@ namespace QING_Traits.ConditionCheckers
                 { 
                     ["Medicine"] = "+8 医疗" 
                 },
-                ["Nudist"] = new Dictionary<string, string> 
-                { 
-                    // 裸体主义者不影响技能，但影响心情
-                },
+                ["Nudist"] = [],
                 ["Psychopath"] = new Dictionary<string, string> 
                 { 
                     ["Social"] = "-20 社交（无法社交）" 

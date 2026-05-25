@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
 	<!-- 特性UI显示增强 / Trait UI Display Enhancement -->
 	<QING_Trait_ForcedPassions>Forced Passions</QING_Trait_ForcedPassions>
@@ -39,5 +39,66 @@
 	<!-- 特性排序 / Trait Sorting -->
 	<QING_TraitSortButton>Sort by Level</QING_TraitSortButton>
 	<QING_TraitSortButton_Tooltip>Sort traits by rarity level: UR > SSR > SR > R > N > B > Unset,The "UI Display Settings" option can be turned off under the "Other" page in the "Qing Mod Settings" settings.</QING_TraitSortButton_Tooltip>
+
+	<!-- 容器建筑框架翻译 / Container Building Framework -->
+	<QING_Inspect_Processing>Processing: {0}</QING_Inspect_Processing>
+	<QING_Inspect_SubjectCount>Contents: {0}</QING_Inspect_SubjectCount>
+	<QING_Gizmo_EjectAll>Eject All</QING_Gizmo_EjectAll>
+
+	<!-- ==================== Industrial Nutrient Tank ==================== -->
+	
+	<!-- Status Display -->
+	<QING_NutrientTank_StatusLabel>Nutrient Tank Status</QING_NutrientTank_StatusLabel>
+	<QING_NutrientTank_StatusProducing>Producing: {0} (Progress: {1}%, Remaining: {2} days)</QING_NutrientTank_StatusProducing>
+	<QING_NutrientTank_StatusWaitingExtraction>Waiting for extraction ({0} items)</QING_NutrientTank_StatusWaitingExtraction>
+	<QING_NutrientTank_StatusFilled>Filled: {0}</QING_NutrientTank_StatusFilled>
+	<QING_NutrientTank_StatusEmpty>Idle - Right-click to insert materials</QING_NutrientTank_StatusEmpty>
+	
+	<!-- Product Extraction -->
+	<QING_NutrientTank_ExtractProduct>Extract Product</QING_NutrientTank_ExtractProduct>
+	<QING_NutrientTank_ExtractProductDesc>Extract completed products</QING_NutrientTank_ExtractProductDesc>
+	
+	<!-- Item Insertion -->
+	<QING_NutrientTank_InsertItem>Insert {0}</QING_NutrientTank_InsertItem>
+	<QING_NutrientTank_InsertItemDesc>Haul {0} from storage to the nutrient tank. Stock: {0}, Filled: {1}</QING_NutrientTank_InsertItemDesc>
+	<QING_NutrientTank_NoItemFound>No available {0} found! Ensure items are in storage and not forbidden.</QING_NutrientTank_NoItemFound>
+	
+	<!-- Production Messages -->
+	<QING_NutrientTank_StartProduction>{0} started production: {1}</QING_NutrientTank_StartProduction>
+	<QING_NutrientTank_ProductionComplete>{0} production complete, output: {1}</QING_NutrientTank_ProductionComplete>
+	
+	<!-- Inspect Panel -->
+	<QING_NutrientTank_InspectProducing>Producing: {0} ({1})</QING_NutrientTank_InspectProducing>
+	<QING_NutrientTank_InspectWaiting>Waiting for product extraction</QING_NutrientTank_InspectWaiting>
+	
+	<!-- Recipe Names -->
+	<QING_NutrientTank_RecipeSR>Cultivate SR Trait Data Pack</QING_NutrientTank_RecipeSR>
+	<QING_NutrientTank_RecipeSR_Desc>Use bio-fermentation to upgrade R-level trait data packs to SR-level epic data packs. Takes 10 days.</QING_NutrientTank_RecipeSR_Desc>
+	<QING_NutrientTank_RecipeSSR>Cultivate SSR Trait Data Pack</QING_NutrientTank_RecipeSSR>
+	<QING_NutrientTank_RecipeSSR_Desc>Use advanced bio-fermentation to upgrade SR-level trait data packs to SSR-level legendary data packs. Takes 20 days.</QING_NutrientTank_RecipeSSR_Desc>
+	<QING_NutrientTank_RecipeUR>Cultivate UR Trait Data Pack</QING_NutrientTank_RecipeUR>
+	<QING_NutrientTank_RecipeUR_Desc>Use ultimate bio-fermentation with AI Persona Core as catalyst to upgrade SSR-level trait data packs to UR-level ultimate data packs. Takes 30 days.</QING_NutrientTank_RecipeUR_Desc>
+
+	<!-- Recipe Selection Tab -->
+	<QING_NutrientTank_TabLabel>Recipe</QING_NutrientTank_TabLabel>
+	<QING_NutrientTank_TabTitle>Industrial Nutrient Tank - Recipe Selection</QING_NutrientTank_TabTitle>
+	<QING_NutrientTank_SelectRecipe>Select production recipe:</QING_NutrientTank_SelectRecipe>
+	<QING_NutrientTank_CurrentRecipe>Current Recipe: {0}</QING_NutrientTank_CurrentRecipe>
+	<QING_NutrientTank_MaterialsList>Materials:</QING_NutrientTank_MaterialsList>
+	<QING_NutrientTank_ProductionProgress>Production Progress: {0} ({1} days remaining)</QING_NutrientTank_ProductionProgress>
+	<QING_NutrientTank_MaterialsReady>✓ Materials ready, production will start automatically</QING_NutrientTank_MaterialsReady>
+	<QING_NutrientTank_WaitingMaterials>Waiting for materials...</QING_NutrientTank_WaitingMaterials>
+	<QING_NutrientTank_NoRecipeSelected>No recipe selected - Select a tier in the "Recipe" tab</QING_NutrientTank_NoRecipeSelected>
+	<QING_NutrientTank_CannotSwitch>Cannot switch recipe while producing!</QING_NutrientTank_CannotSwitch>
+
+	<!-- WorkGiver Fail Reason -->
+	<QING_NutrientTank_NoAvailableIngredient>No available materials</QING_NutrientTank_NoAvailableIngredient>
+
+	<!-- Force Fill Button -->
+	<QING_NutrientTank_ForceFill>Force Fill</QING_NutrientTank_ForceFill>
+	<QING_NutrientTank_ForceFillDesc>Order colonists to immediately haul missing materials to the tank.\nMissing: {0}</QING_NutrientTank_ForceFillDesc>
+
+	<!-- Right-Click Menu - Fill Option -->
+	<QING_NutrientTank_FillFloatMenu>Fill industrial nutrient tank</QING_NutrientTank_FillFloatMenu>
 
 </LanguageData>

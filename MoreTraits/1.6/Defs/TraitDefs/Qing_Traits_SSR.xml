@@ -45,9 +45,9 @@
 				<label>追风逐电</label>
 				<description>[PAWN_nameDef]的运动机能展现出非自然的优化特征。[PAWN_possessive]肌肉的爆发力与协调性、神经反射速度以及运动时的能量代谢效率均远超常规人类生理基准。在全力移动时，[PAWN_pronoun]的身影会因高速而在视觉中留下短暂的滞后影像。\n\n&lt;color=#00FF00&gt;【技能】\n - 临时提升运动能力&lt;/color&gt;</description>
 				<statOffsets>
-					<MoveSpeed>2</MoveSpeed>
+					<MoveSpeed>1.75</MoveSpeed>
 					<!--移动速度(格/秒-->
-					<CrawlSpeed>2</CrawlSpeed>
+					<CrawlSpeed>1.75</CrawlSpeed>
 					<!--爬行速度(格/秒)-->
 					<MeleeDodgeChance>15</MeleeDodgeChance>
 					<!--近战闪避，最大值50-->
@@ -55,9 +55,7 @@
 					<!--携带能力-->
 				</statOffsets>
 				<statFactors>
-					<IncomingDamageFactor>0.75</IncomingDamageFactor>
-					<!--受到伤害乘数-->
-					<RestFallRateFactor>1.5</RestFallRateFactor>
+					<RestFallRateFactor>1.25</RestFallRateFactor>
 					<!--疲劳率-->
 				</statFactors>
 			</li>
@@ -501,13 +499,6 @@
 					<!--需求禁用-->
 					<li>Mood</li>
 				</disablesNeeds>
-				<statOffsets>
-					<PsychicSensitivity>-1</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-				</statOffsets>
-				<statFactors>
-                   
-            </statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -721,10 +712,6 @@
 			<li>
 				<label>电荷立场</label>
 				<description>[PAWN_nameDef]使用电荷技术改造了边缘世界的护盾系统。这种无法量产的特殊护盾拥有极快的回复速度且无冷却，且能以较低效率缓慢恢复精神力。但这种护盾一旦被击穿，电荷系统需要长时间重置，期间护盾完全失效。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」离子电荷护盾&lt;/color&gt;</description>
-				<statFactors>
-					<StaggerDurationFactor>1.3</StaggerDurationFactor>
-					<!--抑止时间系数-->
-				</statFactors>
 				<skillGains>
 					<Shooting>-2</Shooting>
 					<Melee>-2</Melee>
@@ -751,7 +738,7 @@
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
-		<commonalityFemale>1</commonalityFemale>
+		
 		<degreeDatas>
 			<li>
 				<label>病娇</label>
@@ -762,16 +749,14 @@
 					<!--魅力-->
 					<PainShockThreshold>-0.2</PainShockThreshold>
 					<!-- 疼痛休克阈值 -->
-					<PsychicSensitivity>1.2</PsychicSensitivity>
-					<!-- 精神敏感度 -->
 					<MentalBreakThreshold>0.06</MentalBreakThreshold>
 					<!-- 崩溃阈值微增 -->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!-- 移动速度 -->
 				</statOffsets>
 				<statFactors>
 					<MeleeDodgeChance>1.20</MeleeDodgeChance>
 					<!-- 近战闪避 -->
+					<PsychicSensitivity>1.2</PsychicSensitivity>
+					<!-- 精神敏感度 -->
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -789,6 +774,51 @@
 					<li>QING_Ability_Obsession</li>
 					<!-- 病娇执念技能 -->
 				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YDJ</defName>
+		<degreeDatas>
+			<li>
+				<label>永动机</label>
+				<description>
+				[PAWN_nameDef]仿佛是一台不知疲倦的机器。会不知疲倦的疯狂工作。\n\n&lt;color=#00FF00&gt;【状态】\n - 非自主工作时降低工作速度&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>0.5</WorkSpeedGlobal>
+					<!-- 全局工作速度 -->
+					<MentalBreakThreshold>0.25</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SelfDriven</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XWZJ</defName>
+		<degreeDatas>
+			<li>
+				<label>相位装甲</label>
+				<description>[PAWN_nameDef]被来自闪耀世界的研究员抓走后，皮下被植入了一层试验性的“相位偏析装甲”。这是一套能将攻击的动能瞬间弥散至平行相位空间的纳米场发生器。当攻击对[PAWN_pronoun]造成损害，这套系统会将伤口组织的受损部分“偏析”出主物质位面，并对相位空间中的“可能躯壳”进行补全。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到伤害时修复自身，受到的伤害越高修复时间越长&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_PhaseSegregation</hediffDef>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>

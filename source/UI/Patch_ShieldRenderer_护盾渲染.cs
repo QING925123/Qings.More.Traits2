@@ -17,6 +17,9 @@ namespace QING_Traits
         /// <summary>护盾材质缓存：key=贴图路径, value=材质</summary>
         private static readonly Dictionary<string, Material> ShieldMaterials = [];
 
+        /// <summary>缓存的PawnRenderer.pawn字段反射引用，避免每帧Traverse.Create开销</summary>
+        private static FieldInfo cachedPawnField_PawnRenderer;
+
         /// <summary>上次检查是否有护盾的游戏刻</summary>
         private static int lastShieldCheckTick = -1;
 
@@ -25,6 +28,16 @@ namespace QING_Traits
 
         /// <summary>护盾渲染距离阈值（平方）</summary>
         private const float RenderDistanceSquared = 2500f;
+
+        /// <summary>动画更新间隔（帧）- 降低动画更新频率以提高性能</summary>
+        private static readonly int AnimationUpdateInterval = 3;
+
+        /// <summary>当前帧计数器</summary>
+        private static int animationFrameCounter;
+
+        /// <summary>缓存的动画参数</summary>
+        private static float cachedPulse;
+        private static float cachedRotation;
 
         /// <summary>后缀补丁：在Pawn渲染后绘制护盾泡泡</summary>
         public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
@@ -35,9 +48,10 @@ namespace QING_Traits
                 return;
             }
 
-            // 获取pawn对象（使用Harmony Traverse避免反射开销）
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-            if (pawn == null || pawn.Dead || !pawn.Spawned)
+            // 获取pawn对象（使用缓存FieldInfo避免每帧Traverse.Create反射开销）
+            if (cachedPawnField_PawnRenderer == null)
+                cachedPawnField_PawnRenderer = AccessTools.Field(typeof(PawnRenderer), "pawn");
+            if (cachedPawnField_PawnRenderer?.GetValue(__instance) is not Pawn pawn || pawn.Dead || !pawn.Spawned)
             {
                 return;
             }
@@ -148,6 +162,21 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 更新动画参数（降低更新频率以提高性能）
+        /// </summary>
+        private static void UpdateAnimationParameters()
+        {
+            animationFrameCounter++;
+            if (animationFrameCounter >= AnimationUpdateInterval)
+            {
+                animationFrameCounter = 0;
+                float time = GenTicks.TicksGame * 0.005f; // 降低动画速度
+                cachedPulse = 1f + Mathf.Sin(time) * 0.08f; // 减小脉动幅度
+                cachedRotation = time * 3f; // 降低旋转速度
+            }
+        }
+
+        /// <summary>
         /// 绘制护盾泡泡
         /// </summary>
         /// <param name="drawLoc">绘制位置</param>
@@ -168,20 +197,18 @@ namespace QING_Traits
                 return;
             }
 
+            // 更新动画参数（按需更新）
+            UpdateAnimationParameters();
+
             // 计算护盾泡泡的位置
             Vector3 position = drawLoc + new Vector3(0f, 0.2f, 0f);
 
             // 根据护盾值计算缩放比例
             float energyPercentage = shield.EnergyPercentage;
 
-            // 添加脉动动画效果
-            float time = GenTicks.TicksGame * 0.01f;
-            float pulse = 1f + Mathf.Sin(time) * 0.1f;
-            float scale = (1.2f + energyPercentage * 0.3f) * pulse;
-
-            // 添加旋转动画效果
-            float rotation = time * 5f;
-            Quaternion quaternion = Quaternion.Euler(0f, rotation, 0f);
+            // 使用缓存的动画参数
+            float scale = (1.2f + energyPercentage * 0.3f) * cachedPulse;
+            Quaternion quaternion = Quaternion.Euler(0f, cachedRotation, 0f);
 
             // 根据护盾值调整透明度
             float alpha = 0.6f + energyPercentage * 0.3f;

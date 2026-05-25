@@ -15,7 +15,7 @@ namespace QING_Traits
     {
         // 使用HashSet来跟踪正在处理的分娩者，避免递归和重复触发
         // 使用Pawn的ThingID作为唯一标识
-        private static HashSet<string> processingPawns = new HashSet<string>();
+        private static readonly HashSet<string> processingPawns = [];
 
         /// <summary>
         /// 分娩后的处理 - 如果有肉仆特性，则生成额外胎儿
@@ -44,7 +44,7 @@ namespace QING_Traits
             RitualRoleAssignments assignments = null)
         {
             // 检查分娩者是否有效
-            if (!(birtherThing is Pawn birther))
+            if (birtherThing is not Pawn birther)
                 return;
 
             // 检查是否有肉仆特性 - 使用正确的API检查特性

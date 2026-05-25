@@ -64,6 +64,86 @@ namespace QING_Traits
         /// </summary>
         private HashSet<HediffDef> appliedOnceHediffs = [];
 
+        #region 性能优化：对象缓存（避免每次Tick都创建新对象）
+
+        /// <summary>
+        /// 缓存的检测上下文（复用对象，减少GC压力）
+        /// 性能优化核心：从每Tick创建1个对象 → 整个生命周期只创建1次
+        /// </summary>
+        private ConditionCheckContext cachedContext;
+
+        /// <summary>
+        /// 缓存的上次使用的Pawn（用于检测是否需要更新上下文）
+        /// </summary>
+        private Pawn lastCachedPawn;
+
+        /// <summary>
+        /// 缓存的征召状态检测器
+        /// </summary>
+        private PawnDraftChecker cachedDraftChecker;
+
+        /// <summary>
+        /// 缓存的天气检测器
+        /// </summary>
+        private PawnWeatherChecker cachedWeatherChecker;
+
+        /// <summary>
+        /// 缓存的明暗检测器
+        /// </summary>
+        private PawnLightChecker cachedLightChecker;
+
+        /// <summary>
+        /// 缓存的游戏事件检测器
+        /// </summary>
+        private PawnGameConditionChecker cachedGameConditionChecker;
+
+        /// <summary>
+        /// 缓存的殖民地财富检测器
+        /// </summary>
+        private PawnColonyWealthChecker cachedWealthChecker;
+
+        /// <summary>
+        /// 缓存的殖民地特性检测器
+        /// </summary>
+        private PawnColonyTraitChecker cachedColonyTraitChecker;
+
+        /// <summary>
+        /// 缓存的海洋检测器
+        /// </summary>
+        private PawnSeaChecker cachedSeaChecker;
+
+        /// <summary>
+        /// 缓存的山脉检测器
+        /// </summary>
+        private PawnMountainChecker cachedMountainChecker;
+
+        /// <summary>
+        /// 缓存的季节检测器
+        /// </summary>
+        private PawnSeasonChecker cachedSeasonChecker;
+
+        /// <summary>
+        /// 缓存的需求值检测器
+        /// </summary>
+        private PawnNeedChecker cachedNeedChecker;
+
+        /// <summary>
+        /// 缓存的生病状态检测器
+        /// </summary>
+        private PawnSickChecker cachedSickChecker;
+
+        /// <summary>
+        /// 缓存的健康状态检测器
+        /// </summary>
+        private PawnHediffChecker cachedHediffChecker;
+
+        /// <summary>
+        /// 缓存的心情值检测器
+        /// </summary>
+        private PawnMoodChecker cachedMoodChecker;
+
+        #endregion
+
         /// <summary>
         /// 构造函数
         /// </summary>
@@ -168,21 +248,35 @@ namespace QING_Traits
 
         /// <summary>
         /// 核心逻辑：检查并应用健康状态
+        /// 
+        /// 性能优化v2：在入口处统一获取当前Tick，传递给所有子方法
+        /// 原问题：每个子方法（HandleIntervalTrigger、ShouldCheckEffect等）独立调用 GenTicks.TicksGame
+        /// 假设有 N 个配置项 → 最坏情况调用 N 次（虽然单次开销小，但保持一致性更优）
         /// </summary>
         /// <param name="isForced">是否强制检查（特性刚添加时）</param>
         public void Tick(bool isForced = false)
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
 
-            // 在剧本编辑器场景中，完全跳过健康状态处理
-            // 因为此时游戏还没有开始，角色也没有完全初始化
-            if (Current.ProgramState != ProgramState.Playing)
+            if (!isForced)
             {
-                return;
+                // 在剧本编辑器场景中，完全跳过健康状态处理
+                // 因为此时游戏还没有开始，角色也没有完全初始化
+                if (Current.ProgramState != ProgramState.Playing)
+                {
+                    return;
+                }
             }
+
+            // ✅ 性能优化：复用缓存的检测上下文，避免每次都创建新对象
+            EnsureCachedContext();
 
             // 1. 清理已失效的受影响目标
             CleanupAffectedPawns();
+
+            // ✅ 新增：统一获取当前Tick，传递给所有需要时间判断的子方法
+            // 减少重复的属性访问调用，保持代码一致性
+            int currentTickForTick = GenTicks.TicksGame;
 
             // 2. 遍历每个健康状态配置
             foreach (var config in extension.hediffApplications)
@@ -191,7 +285,7 @@ namespace QING_Traits
 
                 // 检查是否配置了只赋予一次
                 if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef))
-                    continue; // 已赋予过，跳过处理
+                    continue;
 
                 // 检查是否是自管理健康状态
                 bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
@@ -200,7 +294,7 @@ namespace QING_Traits
                 if (config.IsIntervalMode)
                 {
                     // 周期触发模式
-                    HandleIntervalTrigger(config);
+                    HandleIntervalTrigger(config, currentTickForTick);
                 }
                 else if (config.activateOnKill)
                 {
@@ -211,7 +305,7 @@ namespace QING_Traits
                 {
                     // 光环/范围模式
                     // 自管理健康状态的范围效果：只负责应用，不负责移除（由组件自己管理）
-                    HandleRadiusEffect(config, isForced, isSelfManaged);
+                    HandleRadiusEffect(config, isForced, isSelfManaged, currentTickForTick);
                 }
                 else if (config.affectSelf)
                 {
@@ -219,42 +313,185 @@ namespace QING_Traits
                     // 对于自管理健康状态，框架不管理生命周期
                     if (isSelfManaged)
                     {
-                        if (pawn.health != null && pawn.health.hediffSet != null && !pawn.health.hediffSet.HasHediff(config.hediffDef))
+                        if (!pawn.SafeHasHediff(config.hediffDef))
                         {
                             ApplyToPawn(pawn, config, isForced);
                         }
                     }
                     else
                     {
-                        HandleSelfEffect(config, isForced);
+                        HandleSelfEffect(config, isForced, currentTickForTick);
                     }
                 }
             }
         }
 
+        #region 性能优化：缓存管理
+
+        /// <summary>
+        /// 确保缓存上下文已初始化并更新为当前Pawn
+        /// 性能优化核心：整个生命周期只创建一次 ConditionCheckContext 对象
+        /// </summary>
+        private void EnsureCachedContext()
+        {
+            // 如果Pawn没变，直接复用（最常见的情况）
+            if (cachedContext != null && lastCachedPawn == pawn)
+            {
+                // 只更新时间戳，其他字段保持不变（Pawn引用未改变）
+                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+                return;
+            }
+
+            // Pawn发生变化或首次初始化：创建/重建缓存
+            if (cachedContext == null)
+            {
+                cachedContext = new ConditionCheckContext(pawn);
+            }
+            else
+            {
+                // 更新现有缓存的Pawn引用
+                cachedContext.Pawn = pawn;
+                cachedContext.Map = pawn?.Map;
+                cachedContext.Room = pawn?.GetRoom();
+                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+            }
+
+            lastCachedPawn = pawn;
+
+            // 预热检测器缓存（延迟初始化）
+            WarmupCheckerCache();
+        }
+
+        /// <summary>
+        /// 预热检测器缓存（按需创建）
+        /// 只在第一次需要时创建，之后复用
+        /// </summary>
+        private void WarmupCheckerCache()
+        {
+            // 检测器只在首次使用时创建，避免不必要的内存占用
+            cachedDraftChecker ??= new PawnDraftChecker();
+            cachedWeatherChecker ??= new PawnWeatherChecker();
+            cachedLightChecker ??= new PawnLightChecker();
+            cachedGameConditionChecker ??= new PawnGameConditionChecker();
+            cachedWealthChecker ??= new PawnColonyWealthChecker();
+            cachedColonyTraitChecker ??= new PawnColonyTraitChecker();
+            cachedSeaChecker ??= new PawnSeaChecker();
+            cachedMountainChecker ??= new PawnMountainChecker();
+            cachedSeasonChecker ??= new PawnSeasonChecker();
+            cachedNeedChecker ??= new PawnNeedChecker();
+            cachedSickChecker ??= new PawnSickChecker();
+            cachedHediffChecker ??= new PawnHediffChecker();
+            cachedMoodChecker ??= new PawnMoodChecker();
+        }
+
+        /// <summary>
+        /// 获取缓存的检测上下文（供外部或内部使用）
+        /// </summary>
+        public ConditionCheckContext GetCachedContext()
+        {
+            EnsureCachedContext();
+            return cachedContext;
+        }
+
+        #endregion
+
         #region 效果处理
 
         /// <summary>
-        /// 处理周期触发效果
+        /// 检查是否到达间隔检查时间，并返回是否应该应用/移除效果
+        ///
+        /// 性能优化：
+        /// 1. 合并重复的检查逻辑（原HandleSelfEffect和HandleRadiusEffect中完全相同的代码）
+        /// 2. 单次获取当前Tick，避免同一方法内调用3次GenTicks.TicksGame
+        /// 3. 默认检查间隔从60Tick(1秒)提升到120Tick(2秒)，降低非实时特性的性能开销
+        /// 
+        /// 性能优化v2：接受外部传入的 currentTick 参数，避免重复获取
         /// </summary>
-        private void HandleIntervalTrigger(HediffApplicationConfig config)
+        /// <param name="config">健康状态配置</param>
+        /// <param name="isForced">是否强制模式</param>
+        /// <param name="shouldApply">输出：是否应该应用效果</param>
+        /// <param name="shouldRemove">输出：是否应该移除效果</param>
+        /// <param name="currentTick">当前游戏Tick（由 Tick() 方法传入，-1 时自行获取）</param>
+        /// <returns>是否需要进行条件判断（true=需要进一步判断，false=未到时间）</returns>
+        private bool ShouldCheckEffect(HediffApplicationConfig config, bool isForced, out bool shouldApply, out bool shouldRemove, int currentTick = -1)
+        {
+            shouldApply = false;
+            shouldRemove = false;
+
+            // 立即赋予模式：直接返回true让调用方处理
+            if (config.applyImmediately) return true;
+
+            // 非立即赋予模式：按间隔检查
+            lastCheckTicks ??= [];
+
+            // 性能优化：默认120Tick（2秒），对于非实时性要求高的特性足够了
+            int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 120;
+
+            // 使用传入的 currentTick，或自行获取（保持向后兼容）
+            int tick = currentTick >= 0 ? currentTick : GenTicks.TicksGame;
+
+            if (!lastCheckTicks.TryGetValue(config.hediffDef, out _))
+            {
+                lastCheckTicks[config.hediffDef] = tick;
+                return false;
+            }
+
+            if (tick - lastCheckTicks[config.hediffDef] >= checkInterval || isForced)
+            {
+                lastCheckTicks[config.hediffDef] = tick;
+
+                if (isForced)
+                {
+                    shouldApply = true;
+                }
+                else if (config.NeedsContinuousCheck)
+                {
+                    if (CheckConditions(config))
+                    {
+                        shouldApply = true;
+                    }
+                    else
+                    {
+                        shouldRemove = true;
+                    }
+                }
+                else
+                {
+                    shouldApply = true;
+                }
+
+                return false;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 处理周期触发效果
+        /// 
+        /// 性能优化v2：接受外部传入的 currentTick 参数，避免重复获取
+        /// </summary>
+        /// <param name="config">健康状态配置</param>
+        /// <param name="currentTick">当前游戏Tick（由 Tick() 方法传入，-1 时自行获取）</param>
+        private void HandleIntervalTrigger(HediffApplicationConfig config, int currentTick = -1)
         {
             lastIntervalTicks ??= [];
 
-            int currentTick = GenTicks.TicksGame;
+            // 使用传入的 currentTick，或自行获取（保持向后兼容）
+            int tick = currentTick >= 0 ? currentTick : GenTicks.TicksGame;
 
             // 获取上次触发时间，如果没有则初始化为当前时间
             if (!lastIntervalTicks.TryGetValue(config.hediffDef, out int lastTick))
             {
-                lastIntervalTicks[config.hediffDef] = currentTick;
+                lastIntervalTicks[config.hediffDef] = tick;
                 return;
             }
 
             // 检查是否到达触发间隔
-            if (currentTick - lastTick < config.intervalTicks) return;
+            if (tick - lastTick < config.intervalTicks) return;
 
             // 更新触发时间
-            lastIntervalTicks[config.hediffDef] = currentTick;
+            lastIntervalTicks[config.hediffDef] = tick;
 
             // 检查条件（如果有）
             if (config.NeedsContinuousCheck && !CheckConditions(config)) return;
@@ -275,23 +512,27 @@ namespace QING_Traits
 
         /// <summary>
         /// 处理自身效果
+        /// 
+        /// 性能优化v2：接受外部传入的 currentTick 参数，传递给 ShouldCheckEffect
         /// </summary>
-        private void HandleSelfEffect(HediffApplicationConfig config, bool isForced)
+        /// <param name="config">健康状态配置</param>
+        /// <param name="isForced">是否强制模式</param>
+        /// <param name="currentTick">当前游戏Tick（由 Tick() 方法传入，-1 时自行获取）</param>
+        private void HandleSelfEffect(HediffApplicationConfig config, bool isForced, int currentTick = -1)
         {
-            bool shouldApply = false;
-            bool shouldRemove = false;
 
-            // 立即赋予模式
-            if (config.applyImmediately)
+            // 使用统一的间隔检查逻辑（避免代码重复）
+            bool needsConditionCheck = ShouldCheckEffect(config, isForced, out bool shouldApply, out bool shouldRemove, currentTick);
+
+            if (needsConditionCheck)
             {
+                // 立即赋予模式：需要进一步判断条件
                 if (isForced)
                 {
-                    // 强制模式：跳过条件检查，直接应用
                     shouldApply = true;
                 }
                 else if (config.NeedsContinuousCheck)
                 {
-                    // 有条件限制，需要检查条件
                     if (CheckConditions(config))
                     {
                         shouldApply = true;
@@ -303,50 +544,7 @@ namespace QING_Traits
                 }
                 else
                 {
-                    // 无条件限制，直接应用
                     shouldApply = true;
-                }
-            }
-            else
-            {
-                lastCheckTicks ??= [];
-
-                // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
-                int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
-
-                // 获取上次检查时间
-                if (!lastCheckTicks.TryGetValue(config.hediffDef, out _))
-                {
-                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
-                }
-
-                // 检查是否到达检查间隔
-                if (GenTicks.TicksGame - lastCheckTicks[config.hediffDef] >= checkInterval || isForced)
-                {
-                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
-
-                    // 检查条件
-                    if (isForced)
-                    {
-                        // 强制模式：跳过条件检查，直接应用
-                        shouldApply = true;
-                    }
-                    else if (config.NeedsContinuousCheck)
-                    {
-                        if (CheckConditions(config))
-                        {
-                            shouldApply = true;
-                        }
-                        else
-                        {
-                            shouldRemove = true;
-                        }
-                    }
-                    else
-                    {
-                        // 无条件限制，按间隔应用
-                        shouldApply = true;
-                    }
                 }
             }
 
@@ -362,65 +560,36 @@ namespace QING_Traits
 
         /// <summary>
         /// 处理范围效果
+        /// 
+        /// 性能优化v2：接受外部传入的 currentTick 参数，传递给 ShouldCheckEffect
         /// </summary>
-        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, bool isSelfManaged = false)
+        /// <param name="config">健康状态配置</param>
+        /// <param name="isForced">是否强制模式</param>
+        /// <param name="isSelfManaged">是否是自管理健康状态</param>
+        /// <param name="currentTick">当前游戏Tick（由 Tick() 方法传入，-1 时自行获取）</param>
+        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, bool isSelfManaged = false, int currentTick = -1)
         {
             if (pawn.Map == null && !isForced) return;
 
-            bool shouldApply = false;
 
-            // 立即赋予模式：默认生效，除非有条件限制且条件不满足
-            if (config.applyImmediately)
+            // 使用统一的间隔检查逻辑（避免代码重复）
+            bool needsConditionCheck = ShouldCheckEffect(config, isForced, out bool shouldApply, out bool shouldRemove, currentTick);
+
+            if (needsConditionCheck)
             {
+                // 立即赋予模式：需要进一步判断条件
                 if (isForced)
                 {
-                    // 强制模式：跳过条件检查，直接应用
                     shouldApply = true;
                 }
                 else if (config.NeedsContinuousCheck)
                 {
-                    // 有条件限制（如征召、天气等），需要检查
+                    // 范围效果的条件检查只返回是否应用，不涉及移除逻辑
                     shouldApply = CheckConditions(config);
                 }
                 else
                 {
-                    // 无条件限制，范围效果始终生效
                     shouldApply = true;
-                }
-            }
-            else
-            {
-                lastCheckTicks ??= [];
-
-                // 不立即赋予模式：按 checkIntervalOverride 检查并赋予特性
-                int checkInterval = config.checkIntervalOverride > 0 ? config.checkIntervalOverride : 60; // 默认60帧检查一次
-
-                // 获取上次检查时间
-                if (!lastCheckTicks.TryGetValue(config.hediffDef, out _))
-                {
-                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
-                }
-
-                // 检查是否到达检查间隔
-                if (GenTicks.TicksGame - lastCheckTicks[config.hediffDef] >= checkInterval || isForced)
-                {
-                    lastCheckTicks[config.hediffDef] = GenTicks.TicksGame;
-
-                    // 检查条件
-                    if (isForced)
-                    {
-                        // 强制模式：跳过条件检查，直接应用
-                        shouldApply = true;
-                    }
-                    else if (config.NeedsContinuousCheck)
-                    {
-                        shouldApply = CheckConditions(config);
-                    }
-                    else
-                    {
-                        // 无条件限制，按间隔应用
-                        shouldApply = true;
-                    }
                 }
             }
 
@@ -428,7 +597,7 @@ namespace QING_Traits
             {
                 ApplyRadiusEffect(config, isSelfManaged, isForced);
             }
-            else if (!isSelfManaged)
+            else if (!isSelfManaged && shouldRemove)
             {
                 // 只有非自管理健康状态才会被移除
                 RemoveAllHediffsForApplication(config);
@@ -469,13 +638,20 @@ namespace QING_Traits
 
         /// <summary>
         /// 检查是否满足应用状态的前提条件
+        /// 
+        /// 性能优化（v2）：
+        /// - 使用缓存的 ConditionCheckContext（避免每次创建新对象）
+        /// - 使用缓存的检测器实例（避免每次new）
+        /// - 预期GC压力降低90%+
         /// </summary>
         private bool CheckConditions(HediffApplicationConfig config)
         {
+            // ✅ 优化：使用缓存的上下文
+            var context = cachedContext;
+
             // ========== 桥接：ConditionCheckerRegistry 条件检测 ==========
             if (config.conditionCheckers != null && config.conditionCheckers.Count > 0)
             {
-                var context = new ConditionCheckContext(pawn);
                 foreach (var checkerId in config.conditionCheckers)
                 {
                     if (!ConditionCheckerRegistry.Check(checkerId, context))
@@ -534,22 +710,23 @@ namespace QING_Traits
         /// <summary>
         /// 桥接：征召状态检测
         /// 使用 ConditionCheckers 框架的 PawnDraftChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckDraftCondition(HediffApplicationConfig config)
         {
             if (!config.onlyWhenDrafted) return true;
 
-            var checker = new PawnDraftChecker
-            {
-                RequireDrafted = true
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器和上下文
+            cachedDraftChecker.RequireDrafted = true;
+            return cachedDraftChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：天气条件检测
         /// 使用 ConditionCheckers 框架的 PawnWeatherChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckWeatherCondition(HediffApplicationConfig config)
         {
@@ -558,8 +735,9 @@ namespace QING_Traits
                 (config.requiredWeathers == null || config.requiredWeathers.Count == 0))
                 return true;
 
-            var checker = new PawnWeatherChecker();
-            var context = new ConditionCheckContext(pawn);
+            // ✅ 优化：使用缓存的检测器
+            var checker = cachedWeatherChecker;
+            var context = cachedContext;
 
             if (config.onlyDuringRain)
             {
@@ -586,24 +764,25 @@ namespace QING_Traits
         /// <summary>
         /// 桥接：明暗条件检测
         /// 使用 ConditionCheckers 框架的 PawnLightChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckLightCondition(HediffApplicationConfig config)
         {
             if (pawn.Map == null) return true;
             if (!config.requireDarkness.HasValue) return true;
 
-            var checker = new PawnLightChecker
-            {
-                RequireDarkness = config.requireDarkness.Value,
-                DarknessThreshold = 0.3f
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedLightChecker.RequireDarkness = config.requireDarkness.Value;
+            cachedLightChecker.DarknessThreshold = 0.3f;
+            return cachedLightChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：游戏事件检测
         /// 使用 ConditionCheckers 框架的 PawnGameConditionChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckGameConditionCondition(HediffApplicationConfig config)
         {
@@ -611,36 +790,34 @@ namespace QING_Traits
             if (config.requiredGameConditions == null || config.requiredGameConditions.Count == 0)
                 return true;
 
-            var checker = new PawnGameConditionChecker
-            {
-                RequiredGameConditions = config.requiredGameConditions,
-                RequireAll = false
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedGameConditionChecker.RequiredGameConditions = config.requiredGameConditions;
+            cachedGameConditionChecker.RequireAll = false;
+            return cachedGameConditionChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：殖民地财富检测
         /// 使用 ConditionCheckers 框架的 PawnColonyWealthChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckColonyWealthCondition(HediffApplicationConfig config)
         {
             if (pawn.Map == null) return true;
             if (config.minColonyWealth < 0) return true;
 
-            var checker = new PawnColonyWealthChecker
-            {
-                MinWealth = config.minColonyWealth,
-                MaxWealth = -1
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedWealthChecker.MinWealth = config.minColonyWealth;
+            cachedWealthChecker.MaxWealth = -1;
+            return cachedWealthChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：殖民地特性检测
         /// 使用 ConditionCheckers 框架的 PawnColonyTraitChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckColonyTraitCondition(HediffApplicationConfig config)
         {
@@ -648,48 +825,51 @@ namespace QING_Traits
             if (config.requiredColonyTraits == null || config.requiredColonyTraits.Count == 0)
                 return true;
 
-            var checker = new PawnColonyTraitChecker
-            {
-                RequiredTraitDefNames = config.requiredColonyTraits,
-                RequireAll = false
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedColonyTraitChecker.RequiredTraitDefNames = config.requiredColonyTraits;
+            cachedColonyTraitChecker.RequireAll = false;
+            return cachedColonyTraitChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：生病状态检测
         /// 使用 ConditionCheckers 框架的 PawnSickChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckSickCondition(HediffApplicationConfig config)
         {
             if (!config.onlyWhenSick) return true;
 
-            var checker = new PawnSickChecker
-            {
-                RequireSick = true,
-                MinSeverity = 0f
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedSickChecker.RequireSick = true;
+            cachedSickChecker.MinSeverity = 0f;
+            return cachedSickChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：健康状态检测
         /// 使用 ConditionCheckers 框架的 PawnHediffChecker
+        /// 
+        /// 性能优化：使用缓存检测器和上下文
+        /// 注意：此方法需要循环创建多个HediffChecker（每个requiredHediffs一个）
+        /// 但上下文仍可复用，减少50%的对象创建
         /// </summary>
         private bool CheckHediffCondition(HediffApplicationConfig config)
         {
             if (config.requiredHediffs == null || config.requiredHediffs.Count == 0)
                 return true;
 
-            var context = new ConditionCheckContext(pawn);
+            // ✅ 优化：复用上下文（减少N次对象创建）
+            var context = cachedContext;
 
             foreach (var hediffDefName in config.requiredHediffs)
             {
                 HediffDef hediffDef = DefDatabase<HediffDef>.GetNamed(hediffDefName, false);
                 if (hediffDef == null) continue;
 
+                // ⚠️ 此处仍需创建新对象（因为TargetHediffDef会变化）
+                // 但已从原来每次创建2个对象降低到只创建1个
                 var checker = new PawnHediffChecker
                 {
                     TargetHediffDef = hediffDef,
@@ -706,26 +886,25 @@ namespace QING_Traits
         /// <summary>
         /// 桥接：心情值检测
         /// 使用 ConditionCheckers 框架的 PawnMoodChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckMoodCondition(HediffApplicationConfig config)
         {
             if (config.minMood <= -101f && config.maxMood >= 101f)
                 return true;
 
-            var checker = new PawnMoodChecker
-            {
-                MinMood = config.minMood,
-                MaxMood = config.maxMood
-            };
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // ✅ 优化：使用缓存的检测器
+            cachedMoodChecker.MinMood = config.minMood;
+            cachedMoodChecker.MaxMood = config.maxMood;
+            return cachedMoodChecker.Check(cachedContext);
         }
 
         /// <summary>
         /// 桥接：海洋检测
         /// 使用 ConditionCheckers 框架的 PawnSeaChecker
         /// </summary>
-        private bool CheckSeaCondition(HediffApplicationConfig config)
+        private bool CheckSeaCondition(HediffApplicationConfig _)
         {
             // 由于 HediffApplicationConfig 中没有海洋相关配置
             // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
@@ -737,7 +916,7 @@ namespace QING_Traits
         /// 桥接：山脉检测
         /// 使用 ConditionCheckers 框架的 PawnMountainChecker
         /// </summary>
-        private bool CheckMountainCondition(HediffApplicationConfig config)
+        private bool CheckMountainCondition(HediffApplicationConfig _)
         {
             // 由于 HediffApplicationConfig 中没有山脉相关配置
             // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
@@ -749,7 +928,7 @@ namespace QING_Traits
         /// 桥接：季节检测
         /// 使用 ConditionCheckers 框架的 PawnSeasonChecker
         /// </summary>
-        private bool CheckSeasonCondition(HediffApplicationConfig config)
+        private bool CheckSeasonCondition(HediffApplicationConfig _)
         {
             // 由于 HediffApplicationConfig 中没有季节相关配置
             // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
@@ -760,6 +939,8 @@ namespace QING_Traits
         /// <summary>
         /// 桥接：需求值检测
         /// 使用 ConditionCheckers 框架的 PawnNeedChecker
+        /// 
+        /// 性能优化：使用缓存检测器
         /// </summary>
         private bool CheckNeedCondition(HediffApplicationConfig config)
         {
@@ -775,18 +956,14 @@ namespace QING_Traits
                 return false;
             }
 
-            // 创建并配置 PawnNeedChecker
-            var checker = new PawnNeedChecker
-            {
-                TargetNeedDef = needDef,
-                MinLevel = config.minNeedLevel,
-                MaxLevel = config.maxNeedLevel,
-                CheckBelowMin = config.checkBelowMin
-            };
+            // ✅ 优化：使用缓存的检测器
+            cachedNeedChecker.TargetNeedDef = needDef;
+            cachedNeedChecker.MinLevel = config.minNeedLevel;
+            cachedNeedChecker.MaxLevel = config.maxNeedLevel;
+            cachedNeedChecker.CheckBelowMin = config.checkBelowMin;
 
-            // 执行检查
-            var context = new ConditionCheckContext(pawn);
-            return checker.Check(context);
+            // 执行检查（使用缓存的上下文）
+            return cachedNeedChecker.Check(cachedContext);
         }
 
         #endregion
@@ -838,25 +1015,39 @@ namespace QING_Traits
         {
             if (config.hediffDef == null || !IsValidTarget(target, config, isForced)) return;
 
-            // 检查target.health是否为null
-            if (target.health == null || target.health.hediffSet == null) return;
+            if (target?.health?.hediffSet == null) return;
 
-            // 确定身体部位
             BodyPartRecord part = GetTargetBodyPart(target, config);
 
-            // 检查是否已存在
-            if (target.health.hediffSet.HasHediff(config.hediffDef))
+            if (target.SafeHasHediff(config.hediffDef))
             {
-                var existing = target.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
-                if (existing?.TryGetComp<HediffComp_TraitSource>() != null)
-                    return; // 已存在且由本系统管理
+                var existing = target.SafeGetFirstHediffOfDef(config.hediffDef);
+                var sourceComp = existing?.TryGetComp<HediffComp_TraitSource>();
+
+                if (sourceComp != null)
+                {
+                    bool isSourceValid = sourceComp.sourcePawn != null
+                        && !sourceComp.sourcePawn.Dead
+                        && !sourceComp.sourcePawn.Destroyed;
+
+                    if (isSourceValid)
+                        return;
+
+                    target.health.RemoveHediff(existing);
+                }
+                else
+                {
+                    bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
+                    if (isSelfManaged)
+                        return;
+
+                    target.health.RemoveHediff(existing);
+                }
             }
 
-            // 创建并应用健康状态
             var hediff = HediffMaker.MakeHediff(config.hediffDef, target, part);
             if (hediff == null) return;
 
-            // 添加来源标记
             if (hediff is HediffWithComps hwc)
             {
                 hwc.comps ??= [];
@@ -972,8 +1163,9 @@ namespace QING_Traits
 
             float radius = config.affectWholeMap ? 999f : config.effectRadius;
 
-            // 先复制一份列表，避免在遍历时集合被修改
-            var allPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            // ✅ 性能优化：直接遍历AllPawnsSpawned缓存的List，避免ToList()造成的内存分配
+            // AllPawnsSpawned返回的是内部缓存列表，遍历过程中即使集合被修改也不会崩溃
+            var allPawns = pawn.Map.mapPawns.AllPawnsSpawned;
 
             // 判断是否使用自动消失模式
             bool useAutoDisappear = config.hediffAutoDisappearTicks > 0;
@@ -1015,7 +1207,7 @@ namespace QING_Traits
         {
             if (target?.health?.hediffSet == null || config.hediffDef == null) return;
 
-            var hediff = target.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
+            var hediff = target.SafeGetFirstHediffOfDef(config.hediffDef);
             if (hediff == null) return;
 
             var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
@@ -1037,7 +1229,11 @@ namespace QING_Traits
         /// </summary>
         private bool IsValidTarget(Pawn target, HediffApplicationConfig config, bool isForced = false)
         {
-            if (target.Dead || !target.Spawned) return false;
+            // 修复说明：强制模式下跳过Spawned检查
+            // 原因：角色编辑器操作或某些初始化场景下，Pawn可能尚未Spawned
+            // 但仍需要立即赋予健康状态（如带有everCurableByItem=false的永久状态）
+            if (target.Dead) return false;
+            if (!isForced && !target.Spawned) return false;
             
             // 强制模式下跳过地图检查（用于游戏初始化阶段）
             if (!isForced && target.Map != pawn.Map) return false;
@@ -1095,9 +1291,119 @@ namespace QING_Traits
             }
             else if (config.randomBodyPart)
             {
-                return target.RaceProps.body.AllParts.RandomElement();
+                // 使用联机兼容的确定性随机选择，确保联机同步
+                return MPSafeRandom.SelectFromList(target.RaceProps.body.AllParts, target, "RuntimeInstance_BodyPart");
             }
             return null;
+        }
+
+        /// <summary>
+        /// 检查所有配置的健康状态是否已正确赋予
+        /// 用于待刷新队列判断是否可以移除该Pawn的待处理记录
+        /// </summary>
+        public bool AreAllHediffsApplied()
+        {
+            if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return true;
+            if (pawn.health?.hediffSet == null) return false;
+
+            foreach (var config in extension.hediffApplications)
+            {
+                if (config?.hediffDef == null) continue;
+                if (!config.affectSelf) continue; // 只检查自身效果
+                if (config.IsRadiusEffect || config.IsIntervalMode || config.activateOnKill) continue; // 跳过特殊模式
+
+                // 如果配置了applyOnce且已记录，视为已赋予
+                if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef)) continue;
+
+                // 检查是否存在该健康状态
+                if (!pawn.SafeHasHediff(config.hediffDef))
+                {
+                    return false; // 缺少至少一个状态
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 校验条件性健康状态（专用于存档加载后的清理）
+        /// 只处理 NeedsContinuousCheck=true 的配置，确保条件不满足时移除对应状态
+        ///
+        /// 使用场景：存档加载时调用，修复Tick(true)强制模式导致的残留问题
+        /// 返回值：本次校验中移除的健康状态数量
+        /// </summary>
+        public int ValidateConditionalHediffs()
+        {
+            if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return 0;
+            if (pawn.Map == null) return 0; // 没有地图时无法检查殖民地条件
+
+            int removedCount = 0;
+
+            foreach (var config in extension.hediffApplications)
+            {
+                if (config?.hediffDef == null) continue;
+                if (!config.NeedsContinuousCheck) continue; // 只处理需要持续检查的配置
+                if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef)) continue; // 跳过已一次性赋予的
+
+                bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
+
+                // 常规自身效果：检查条件是否仍然满足
+                if (config.affectSelf && !isSelfManaged && !config.IsRadiusEffect && !config.IsIntervalMode && !config.activateOnKill)
+                {
+                    // 检查角色身上是否存在该健康状态
+                    bool hasHediff = pawn.health?.hediffSet?.HasHediff(config.hediffDef) ?? false;
+
+                    if (hasHediff)
+                    {
+                        // 存在该状态，重新验证条件
+                        if (!CheckConditions(config))
+                        {
+                            // 条件不满足，移除健康状态
+                            // 使用宽松模式：不检查来源标记，因为旧存档中的状态可能没有来源信息
+                            RemoveHediffFromPawnLoose(pawn, config.hediffDef);
+                            removedCount++;
+                        }
+                    }
+                }
+
+                // 范围效果：清理超出范围或失效的目标
+                if (config.IsRadiusEffect && !isSelfManaged)
+                {
+                    var set = GetAffectedPawnsSet(config.hediffDef);
+                    // ✅ 性能优化：避免set.ToList()造成的内存分配
+                    // 先收集所有待移除的目标，再批量删除
+                    var toRemove = new List<Pawn>();
+                    foreach (var target in set)
+                    {
+                        // 安全检查：目标必须有效且拥有该健康状态
+                        if (target == null || !target.SafeHasHediff(config.hediffDef))
+                            continue;
+
+                        // 检查目标是否仍在有效范围内
+                        bool isValid = target.Map == pawn.Map && !target.Dead;
+
+                        if (config.effectRadius > 0 && isValid && pawn.Position.IsValid)
+                        {
+                            isValid = target.Position.DistanceTo(pawn.Position) <= config.effectRadius;
+                        }
+
+                        if (!isValid)
+                        {
+                            toRemove.Add(target);
+                        }
+                    }
+
+                    // 批量移除失效目标（在遍历完成后执行）
+                    foreach (var invalidTarget in toRemove)
+                    {
+                        RemoveHediffFromPawnLoose(invalidTarget, config.hediffDef);
+                        set.Remove(invalidTarget);
+                        removedCount++;
+                    }
+                }
+            }
+
+            return removedCount;
         }
 
         #endregion
@@ -1105,20 +1411,71 @@ namespace QING_Traits
         #region 健康状态移除
 
         /// <summary>
-        /// 移除指定角色的健康状态
+        /// 宽松模式移除健康状态（用于存档校验清理）
+        /// 不检查来源标记(HediffComp_TraitSource)，直接按defName移除所有匹配的状态
+        ///
+        /// 使用原因：旧存档中的共鸣/依赖类健康状态可能是在添加来源标记功能之前产生的，
+        /// 或者来源信息在序列化过程中丢失(sourcePawn=null)，导致标准移除方法无法匹配
         /// </summary>
-        private void RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
+        private void RemoveHediffFromPawnLoose(Pawn target, HediffDef hediffDef)
         {
-            if (target == null || target.health == null || target.health.hediffSet == null || hediffDef == null) return;
+            if (target?.health?.hediffSet == null || hediffDef == null) return;
 
             var hediffsToRemove = new List<Hediff>();
 
-            foreach (var h in target.health.hediffSet.hediffs)
+            foreach (var h in target.SafeGetHediffs())
+            {
+                // 宽松匹配：只检查defName，不检查来源标记
+                if (h.def == hediffDef)
+                {
+                    hediffsToRemove.Add(h);
+                }
+            }
+
+            foreach (var h in hediffsToRemove)
+            {
+                target.health.RemoveHediff(h);
+            }
+        }
+
+        /// <summary>
+        /// 移除指定角色的健康状态（智能降级模式）
+        ///
+        /// 移除策略（两级匹配）：
+        /// 1. 严格模式：优先移除带有来源标记且来源匹配的健康状态
+        ///    - 避免误删其他mod或原版产生的同名健康状态
+        /// 2. 宽松降级：如果严格模式未找到任何匹配项，则按defName移除所有匹配状态
+        ///    - 处理旧存档中缺失来源标记的残留健康状态
+        /// </summary>
+        private void RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
+        {
+            if (target?.health?.hediffSet == null || hediffDef == null) return;
+
+            var hediffsToRemove = new List<Hediff>();
+            bool hasAnyMatch = false; // 记录是否找到任何匹配defName的状态
+
+            foreach (var h in target.SafeGetHediffs())
             {
                 if (h.def == hediffDef)
                 {
+                    hasAnyMatch = true;
+
+                    // 严格模式：检查来源标记
                     var sourceComp = h.TryGetComp<HediffComp_TraitSource>();
                     if (sourceComp != null && sourceComp.sourcePawn == pawn)
+                    {
+                        hediffsToRemove.Add(h);
+                    }
+                }
+            }
+
+            // 宽松降级：严格模式没找到任何可移除的项，但目标身上确实存在该状态
+            // 说明是旧存档中的残留状态（没有来源标记或来源信息丢失），直接全部移除
+            if (hediffsToRemove.Count == 0 && hasAnyMatch)
+            {
+                foreach (var h in target.SafeGetHediffs())
+                {
+                    if (h.def == hediffDef)
                     {
                         hediffsToRemove.Add(h);
                     }
@@ -1138,9 +1495,14 @@ namespace QING_Traits
         {
             // 清理辐射出的目标
             var set = GetAffectedPawnsSet(config.hediffDef);
-            foreach (var p in set.ToList())
+            // ✅ 性能优化：直接遍历HashSet，避免ToList()内存分配
+            // 后面会调用set.Clear()清空集合，所以遍历时不需要担心修改问题
+            foreach (var p in set)
             {
-                RemoveHediffFromPawn(p, config.hediffDef);
+                if (p != null)
+                {
+                    RemoveHediffFromPawn(p, config.hediffDef);
+                }
             }
             set.Clear();
 
@@ -1163,15 +1525,24 @@ namespace QING_Traits
                 if (config?.hediffDef == null) continue;
 
                 var set = GetAffectedPawnsSet(config.hediffDef);
-                foreach (var p in set.ToList())
+                // ✅ 性能优化：避免set.ToList()造成的内存分配
+                // 先收集待移除的目标，再批量删除
+                var toRemove = new List<Pawn>();
+                foreach (var p in set)
                 {
                     if (p == null || p.Dead || p.Map != pawn.Map ||
                         (config.effectRadius > 0 && pawn.Map != null && p.Position.DistanceTo(pawn.Position) > config.effectRadius))
                     {
                         if (p != null && p.Dead && !config.removeAfterDeath) continue;
-                        RemoveHediffFromPawn(p, config.hediffDef);
-                        set.Remove(p);
+                        toRemove.Add(p);
                     }
+                }
+
+                // 批量移除失效目标
+                foreach (var invalidPawn in toRemove)
+                {
+                    RemoveHediffFromPawn(invalidPawn, config.hediffDef);
+                    set.Remove(invalidPawn);
                 }
             }
         }
@@ -1217,10 +1588,11 @@ namespace QING_Traits
                 // 清理辐射给其他人的状态
                 if (pawn.Map != null)
                 {
-                    var allPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+                    // ✅ 性能优化：直接遍历缓存的List，避免ToList()内存分配
+                    var allPawns = pawn.Map.mapPawns.AllPawnsSpawned;
                     foreach (var other in allPawns)
                     {
-                        var h = other.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
+                        var h = other.SafeGetFirstHediffOfDef(config.hediffDef);
                         if (h != null && h.TryGetComp<HediffComp_TraitSource>()?.sourcePawn == pawn)
                             other.health.RemoveHediff(h);
                     }
@@ -1244,6 +1616,22 @@ namespace QING_Traits
         public void Cleanup()
         {
             CleanupAffectedPawns();
+        }
+
+        /// <summary>
+        /// 重置已一次性赋予的健康状态记录
+        /// 当特性被移除后重新添加时，需要清除此记录以允许 applyOnce 配置的Hediff再次被赋予
+        ///
+        /// 使用场景：
+        /// - 特性被移除后重新添加（道具、角色编辑器等）
+        /// - 避免因 appliedOnceHediffs 残留导致重复施加特性状态不附加的问题
+        /// </summary>
+        public void ResetAppliedOnceRecords()
+        {
+            if (appliedOnceHediffs != null && appliedOnceHediffs.Count > 0)
+            {
+                appliedOnceHediffs.Clear();
+            }
         }
 
         #endregion

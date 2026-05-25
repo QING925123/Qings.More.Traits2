@@ -74,11 +74,13 @@ namespace QING_Traits.Components
 
         /// <summary>
         /// 尝试触发战斗惊慌崩溃
+        ///
+        /// 性能优化：直接遍历IEnumerable，避免创建List副本和GC压力
         /// </summary>
         private void TryTriggerCombatPanic()
         {
-            // 获取所有拥有创伤应激特性的角色（使用缓存系统优化）
-            List<Pawn> allPawns = [.. PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer)];
+            // ✅ 性能优化：直接遍历IEnumerable，不创建List副本
+            var allPawns = PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer);
 
             foreach (Pawn pawn in allPawns)
             {

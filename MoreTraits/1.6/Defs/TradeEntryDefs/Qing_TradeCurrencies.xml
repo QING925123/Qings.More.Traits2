@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================== -->
+  <!-- 数据贸易通讯台 - 货币类型配置                                        -->
+  <!--                                                                     -->
+  <!-- order 字段含义：                                                    -->
+  <!--   0 = 第一货币（对应 TradeEntryDef 的 traitDataCost 字段）           -->
+  <!--   1 = 第二货币（对应 TradeEntryDef 的 advancedDataCost 字段）        -->
+  <!--                                                                     -->
+  <!-- 如需更换货币物品，只需修改 thingDef 即可，无需修改任何代码            -->
+  <!-- ================================================================== -->
+
+  <QING_Traits.QING_TradeCurrencyDef>
+    <defName>QING_Currency_TraitData</defName>
+    <label>特性修饰数据</label>
+    <description>用于贸易的第一货币，消耗量对应兑换条目的 traitDataCost 字段</description>
+    <thingDef>QING_TraitModificationData</thingDef>
+    <order>0</order>
+  </QING_Traits.QING_TradeCurrencyDef>
+
+  <QING_Traits.QING_TradeCurrencyDef>
+    <defName>QING_Currency_AdvancedData</defName>
+    <label>高级数据记录</label>
+    <description>用于贸易的第二货币，消耗量对应兑换条目的 advancedDataCost 字段</description>
+    <thingDef>QING_AdvancedDataLogging</thingDef>
+    <order>1</order>
+  </QING_Traits.QING_TradeCurrencyDef>
+
+</Defs>

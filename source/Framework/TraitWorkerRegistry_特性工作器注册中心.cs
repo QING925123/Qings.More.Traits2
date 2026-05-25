@@ -23,30 +23,13 @@ namespace QING_Traits
     /// 不标记则默认 None（不接收任何 Tick 事件，节省性能）
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = false, Inherited = true)]
-    public class TraitWorkerTickAttribute : Attribute
+    public class TraitWorkerTickAttribute(TickGroup group) : Attribute
     {
-        public TickGroup Group { get; }
-
-        public TraitWorkerTickAttribute(TickGroup group)
-        {
-            Group = group;
-        }
+        public TickGroup Group { get; } = group;
     }
 
     /// <summary>
     /// 特性工作器注册中心 — QING_Traits v2.0 核心
-    /// 
-    /// 职责：
-    /// 1. 启动时通过反射扫描所有带 [TraitWorkerFor] 的类并注册
-    /// 2. 维护 TraitDef → Worker 实例的映射表
-    /// 3. 维护按 TickGroup 分组的 Worker 索引（用于高效 Tick 分发）
-    /// 4. 提供查询接口给 Dispatch 层调用
-    /// 
-    /// 设计特点：
-    /// - Attribute 驱动自动注册，无需手动 RegisterWorker 调用
-    /// - 延迟实例化：Worker 在首次查询时才 CreateInstance（启动更快）
-    /// - Tick 分组预索引：避免每次 Tick 遍历全部 Worker
-    /// - 线程安全读取（写入仅在启动时单线程进行）
     /// </summary>
     [StaticConstructorOnStartup]
     public static class TraitWorkerRegistry

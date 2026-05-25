@@ -27,7 +27,7 @@ namespace QING_Traits
         private static class Frame_CompleteConstruction_Patch
         {
             [HarmonyPrefix]
-            private static void Prefix(Frame __instance, Pawn worker)
+            private static void Prefix(Pawn worker)
             {
                 // 重置标记
                 shouldBoostQuality = false;

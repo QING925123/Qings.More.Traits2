@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>寂灭之蚀</label>
-				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 命中」有概率附加“酸蚀”效果&lt;/color&gt;</description>
+				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」附加“酸蚀”效果&lt;/color&gt;</description>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
@@ -20,10 +20,9 @@
 				<hediffEffects>
 					<li>
 						<hediffDefName>QING_AcidErosion</hediffDefName>
-						<chance>0.6</chance>
-						<!-- 60%概率 -->
+						<chance>1</chance>
 						<initialSeverity>0</initialSeverity>
-						<ignoreExisting>false</ignoreExisting>
+						<ignoreExisting>true</ignoreExisting>
 						<!-- 可以叠加 -->
 						<cooldownTicks>0</cooldownTicks>
 						<!-- 无冷却 -->

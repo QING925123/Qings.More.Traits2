@@ -9,6 +9,7 @@
 			<texPath>Things/TraitModificationData</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<resourceReadoutPriority>Middle</resourceReadoutPriority>
 		<stackLimit>150</stackLimit>
 		<useHitPoints>false</useHitPoints>
@@ -19,20 +20,44 @@
 		<thingCategories>
 			<li>ResourcesRaw</li>
 		</thingCategories>
-		<tradeTags>
-			<li>ExoticMisc</li>
-		</tradeTags>
+
+		<tradeability>All</tradeability>
+
 	</ThingDef>
+	
+	<!-- 高级数据记录 -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>QING_AdvancedDataLogging</defName>
+		<label>高级数据记录</label>
+		<description>一份经由特性宏扫描站深度编译的复合特性数据晶片，凝聚了殖民地全体个体特性因子的交叉信息。。</description>
+		<graphicData>
+			<texPath>Things/AdvancedDataLogging</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<stackLimit>350</stackLimit>
+		<useHitPoints>false</useHitPoints>
+		<statBases>
+			<MarketValue>35</MarketValue>
+			<Mass>0.02</Mass>
+		</statBases>
+		<thingCategories>
+			<li>ResourcesRaw</li>
+		</thingCategories>
+
+	</ThingDef>
+	
 	<!-- 特性提取剂 -->
 	<ThingDef ParentName="MechSerumBase">
 		<defName>TraitExtractor</defName>
 		<label>特性提取剂</label>
-		<description>管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。
-可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
+		<description>管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
 		<graphicData>
 			<texPath>Things/TraitExtractor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
@@ -75,10 +100,11 @@
 			<texPath>Things/TraitRemover</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
-			<MarketValue>1500</MarketValue>
+			<MarketValue>800</MarketValue>
 		</statBases>
 		<thingCategories>
 			<li>Drugs</li>
@@ -117,10 +143,11 @@
 			<texPath>Things/TraitMutationAgent</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
-			<MarketValue>1500</MarketValue>
+			<MarketValue>800</MarketValue>
 		</statBases>
 		<thingCategories>
 			<li>Drugs</li>
@@ -150,6 +177,7 @@
 			<texPath>Things/ArchotechTraitExtractor</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
@@ -162,9 +190,7 @@
 		<thingSetMakerTags>
 			<li>RewardStandardMidFreq</li>
 		</thingSetMakerTags>
-		<tradeTags>
-			<li>ExoticMisc</li>
-		</tradeTags>
+
 		<comps>
 			<li Class="CompProperties_Usable">
 				<useJob>UseItem</useJob>
@@ -191,6 +217,7 @@
 			<texPath>Things/TraitCopier</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
@@ -231,17 +258,17 @@
     <defName>QING_TraitDisk</defName>
     <label>特性磁盘</label>
     <description>一种高密度数据存储设备，其中记录了某个特定特性的完整遗传编码。使用后可以将该特性安全地写入任何人类目标体内。由于每个磁盘只能记录单一特性，使用后数据会自动销毁。\n磁盘生成时会随机记录一个特性（刷新率大于0）。</description>
-    
     <graphicData>
       <texPath>Things/TraitDisk</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(0.75, 0.75)</drawSize>
     </graphicData>
-    
+    <drawerType>MapMeshOnly</drawerType>
+
     <stackLimit>1</stackLimit>
     <tradeNeverStack>true</tradeNeverStack>
     <statBases>
-      <MarketValue>2000</MarketValue>
+      <MarketValue>1200</MarketValue>
       <Mass>0.3</Mass>
       <MaxHitPoints>50</MaxHitPoints>
       <Flammability>0.8</Flammability>
@@ -251,7 +278,7 @@
     <thingCategories>
       <li>Drugs</li>
     </thingCategories>
-    
+
     <tradeability>All</tradeability>
     <thingSetMakerTags>
       <li>RewardStandardHighFreq</li>
@@ -261,7 +288,7 @@
       <li>ExoticMisc</li>
       <li>UtilitySpecial</li>
     </tradeTags>
-    
+
     <comps>
       <!-- 数据存储组件：负责存储特性和动态显示（ThingComp） -->
       <li Class="QING_Traits.CompProperties_TraitDisk"/>
@@ -286,5 +313,410 @@
     </comps>
   </ThingDef>
   
-   
+  <!-- 特性数据包B - 劣等 B级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_B</defName>
+    <label>特性数据包·B</label>
+    <description>一份封存了劣等特性因子的数据包。使用时必定赋予目标一个随机劣等B级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>800</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>B</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包N - 普通 N级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_N</defName>
+    <label>特性数据包·N</label>
+    <description>一份封存了普通特性因子的数据包。使用时必定赋予目标一个随机普通N级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_N</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>1800</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>N</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包R - 稀有 R级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_R</defName>
+    <label>特性数据包·R</label>
+    <description>一份封存了稀有特性因子的数据包。使用时必定赋予目标一个随机稀有R级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_R</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>4000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>R</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包SR - 史诗 SR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_SR</defName>
+    <label>特性数据包·SR</label>
+    <description>一份封存了史诗特性因子的数据包。使用时必定赋予目标一个随机史诗SR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_SR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>8000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>SR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包SSR - 传说 SSR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_SSR</defName>
+    <label>特性数据包·SSR</label>
+    <description>一份封存了传说特性因子的数据包。使用时必定赋予目标一个随机传说SSR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_SSR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>16000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>SSR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包UR - 终极 UR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_UR</defName>
+    <label>特性数据包·UR</label>
+    <description>一份封存了终极特性因子的数据包。使用时必定赋予目标一个随机异常UR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_UR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>32000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+    </thingSetMakerTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>UR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 特性培养基 - 工业营养仓的基础培养基质 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>QING_CharacteristicMedia</defName>
+    <label>特性培养基</label>
+    <description>一种富含生物活性因子的特殊培养液，用于工业营养仓中培育和升级特性数据包。它能够为低等级特性因子提供生长所需的营养环境，促进其向更高阶形态演化。</description>
+    <graphicData>
+      <texPath>Things/CharacteristicMedia</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.6, 0.6)</drawSize>
+    </graphicData>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <stackLimit>200</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>50</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>2.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- 特性提纯剂 - 用于诱导特性数据包升级的催化剂，也可对角色使用移除所有特性并给予一个R级特性 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_CharacteristicPurifiers</defName>
+    <label>特性提纯剂</label>
+    <description>一种高纯度的复合型化学试剂，能够精确引导特性因子进行定向重组。作为工业营养仓的关键催化剂，它可以显著提高特性数据包升级的成功率和品质。使用在角色身上时，会移除其所有特性，并随机给予一个稀有(R)级别的特性。对盟友使用会激怒他们。由于对高级数据的深刻理解，使用提纯剂移除特性不会移除技能等级和附加热情。</description>
+    <graphicData>
+      <texPath>Things/CharacteristicPurifiers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.5, 0.5)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>120</MarketValue>
+      <Mass>0.03</Mass>
+      <DeteriorationRate>1.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+      <li>UtilitySpecial</li>
+    </tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitPurifier</compClass>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier"/>
+    </comps>
+  </ThingDef>
+  
 </Defs>

@@ -428,11 +428,11 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 舍己救人技能定义 -->
+	<!-- 舍己救人技能定义 - 使用通用组件架构（资源消耗 + 通用医疗） -->
 	<AbilityDef>
 		<defName>QING_Ability_SelfSacrifice</defName>
 		<label>舍己救人</label>
-		<description>牺牲自己50%的体力和精力,为周围受伤的其他友方角色进行一次大范围但低质量的紧急包扎。</description>
+		<description>牺牲自己50%的饱食度和休息值,为周围受伤的其他友方角色进行一次大范围但低质量的紧急包扎。</description>
 		<iconPath>UI/Abilities/SelfSacrifice</iconPath>
 		<!-- 施法者是否需要能进行暴力行为 -->
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -450,22 +450,42 @@
 				<canTargetItems>false</canTargetItems>
 			</targetParams>
 		</verbProperties>
-		<!-- 自定义技能效果组件 -->
+		<!-- 自定义技能效果组件 - 通用组件架构（可复用设计） -->
 		<comps>
-			<li Class="QING_Traits.CompProperties_AbilitySelfSacrifice">
+			<!-- 组件1: 资源消耗组件（支持9种资源类型的列表式配置） -->
+			<li Class="QING_Traits.CompProperties_AbilityResourceCost">
+				<showMessages>true</showMessages>
+				<resourceCosts>
+					<!-- 消耗50%休息值 -->
+					<li>
+						<resourceType>Rest</resourceType>
+						<costPercent>0.5</costPercent>
+						<enabled>true</enabled>
+					</li>
+					<!-- 消耗50%饱食度 -->
+					<li>
+						<resourceType>Food</resourceType>
+						<costPercent>0.5</costPercent>
+						<enabled>true</enabled>
+					</li>
+				</resourceCosts>
+			</li>
+
+			<!-- 组件2: 通用医疗组件（可复用的范围治疗逻辑） -->
+			<li Class="QING_Traits.CompProperties_AbilityGeneralHeal">
 				<healRadius>3</healRadius>
-				<!-- 半径3格 -->
+				<!-- 治疗半径3格 -->
 				<woundHealPercent>1</woundHealPercent>
 				<!-- 包扎100%伤口 -->
 				<tendQuality>0.3</tendQuality>
-				<!-- 治疗质量 -->
-				<restCostPercent>0.5</restCostPercent>
-				<!-- 休息值消耗50% -->
-				<foodCostPercent>0.5</foodCostPercent>
-				<!-- 饱食度消耗50% -->
+				<!-- 低质量治疗30%（紧急包扎水平） -->
+				<targetFriendlyOnly>true</targetFriendlyOnly>
+				<!-- 仅治疗友方 -->
 				<showMessages>true</showMessages>
 				<showRadius>true</showRadius>
-				<!-- 显示范围 -->
+				<!-- 显示范围指示器 -->
+				<maxTargets>0</maxTargets>
+				<!-- 无数量限制（0=不限制） -->
 			</li>
 		</comps>
 	</AbilityDef>
@@ -891,7 +911,7 @@
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<targetRequired>false</targetRequired>
-		<cooldownTicksRange>480000</cooldownTicksRange>
+		<cooldownTicksRange>150000</cooldownTicksRange>
 		<!-- 施法参数 -->
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
@@ -917,15 +937,15 @@
 	<AbilityDef>
 		<defName>QING_Ability_Obsession</defName>
 		<label>病娇执念</label>
-		<description>对一个人病态的爱能激发无数潜能。</description>
+		<description>对一个人病态的爱能激发无数潜能。（被执念角色存活则无法使用第二次，被执念角色死亡后刷新技能）</description>
 		<iconPath>UI/Abilities/Obsession</iconPath>
-		<cooldownTicksRange>0</cooldownTicksRange>
+		<cooldownTicksRange>600000</cooldownTicksRange>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
 			<warmupTime>1</warmupTime>
 			<!-- 施法前摇时间（秒） -->
-			<range>30</range>
+			<range>5</range>
 			<!-- 施法范围（格） -->
 			<targetParams>
 				<canTargetPawns>true</canTargetPawns>
@@ -946,6 +966,8 @@
 				<!-- 以机械体为目标 -->
 				<neverTargetIncapacitated>false</neverTargetIncapacitated>
 				<!-- 从不以丧失行动能力的单位作为目标 -->
+				<neverTargetHostileFaction>true</neverTargetHostileFaction>
+				<!-- 从不瞄准敌对派系 -->
 			</targetParams>
 		</verbProperties>
 		<comps>
@@ -960,6 +982,82 @@
 			<li Class="QING_Traits.CompProperties_AbilityBJ_ObsessionLock">
 				<obsessionHediffDef>QING_Hediff_Obsession</obsessionHediffDef>
 				<lockedMessageKey>QING_BJ.ObsessionAbilityLocked</lockedMessageKey>
+			</li>
+		</comps>
+	</AbilityDef>
+	<!-- 朽壤催生 - 小范围植物直接成熟 -->
+	<AbilityDef>
+		<defName>QING_Ability_DecayingBirthe</defName>
+		<label>朽壤催生</label>
+		<description>消耗自身80%饱食度（几乎消耗全部，80%为保底释放阈值），令半径2.5格内的所有植物瞬间成熟。</description>
+		<iconPath>UI/Abilities/DecayingBirthe</iconPath>
+		<cooldownTicksRange>600000</cooldownTicksRange>
+		<!-- 10天冷却 -->
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<statBases>
+			<Ability_EffectRadius>2</Ability_EffectRadius>
+		</statBases>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>15</range>
+			<warmupTime>3</warmupTime>
+			<targetParams>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetPlants>true</canTargetPlants>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+			</targetParams>
+		</verbProperties>
+		<comps>
+		<!-- 资源消耗组件 -->
+			<li Class="QING_Traits.CompProperties_AbilityResourceCost">
+				<showMessages>true</showMessages>
+				<resourceCosts>
+					<!-- 消耗80%饱食度 -->
+					<li>
+						<resourceType>Food</resourceType>
+						<costPercent>0.8</costPercent>
+						<enabled>true</enabled>
+					</li>
+				</resourceCosts>
+			</li>
+			<li Class="QING_Traits.CompProperties_AbilityPlantMature">
+				<growthAmount>1</growthAmount>
+				<showMessages>true</showMessages>
+			</li>
+		</comps>
+	</AbilityDef>
+	<!-- 灵木之息 - 大范围植物生长50% -->
+	<AbilityDef>
+		<defName>QING_Ability_BreathSpiritWood</defName>
+		<label>灵木之息</label>
+		<description>深吸一口气，胸腔内传来树灵低沉的回响。当这口气缓缓呼出时，空气中浮现出无数微小的翠绿光粒——那是树灵最纯粹的生命气息。光粒所过之处，草叶舒展、花苞轻颤。半径5格内的植物生长进度跃升50%。</description>
+		<iconPath>UI/Abilities/BreathSpiritWood</iconPath>
+		<cooldownTicksRange>900000</cooldownTicksRange>
+		<!-- 5天冷却 -->
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<statBases>
+			<Ability_EffectRadius>5</Ability_EffectRadius>
+		</statBases>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<range>20</range>
+			<warmupTime>5</warmupTime>
+			<targetParams>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetPlants>true</canTargetPlants>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetBuildings>false</canTargetBuildings>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="QING_Traits.CompProperties_AbilityPlantMature">
+				<growthAmount>0.5</growthAmount>
+				<showMessages>true</showMessages>
 			</li>
 		</comps>
 	</AbilityDef>

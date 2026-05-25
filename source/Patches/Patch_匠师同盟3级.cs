@@ -68,8 +68,8 @@ namespace QING_Traits
                 return false;
             }
 
-            // 使用常量定义的几率提升品质
-            if (Rand.Value < QUALITY_IMPROVE_CHANCE)
+            // 使用联机兼容的确定性随机数，确保联机同步
+            if (MPSafeRandom.Value(worker, "CraftQualityImprove") < QUALITY_IMPROVE_CHANCE)
             {
                 QualityCategory currentQuality = compQuality.Quality;
 
@@ -225,11 +225,6 @@ namespace QING_Traits
 
                 // 手动应用补丁
                 harmony.Patch(targetMethod, null, new HarmonyMethod(postfixMethod));
-
-                if (Prefs.DevMode)
-                {
-                    Log.Message("[QING_CraftsmanAlliance] Crafting quality patch registered successfully");
-                }
             }
             catch (Exception ex)
             {

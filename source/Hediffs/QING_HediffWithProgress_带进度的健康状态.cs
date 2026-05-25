@@ -7,19 +7,6 @@ namespace QING_Traits.Hediffs
 {
     /// <summary>
     /// 带进度条的Hediff基类
-    /// 
-    /// 设计目标：
-    /// 1. 提供标准化的进度值管理（0~MaxValue）
-    /// 2. 内置递减收益算法防止后期数值膨胀（参考Evolutionary Gene）
-    /// 3. 进度变化时自动联动Stage缓存刷新
-    /// 4. 支持归一化访问便于百分比显示和插值计算
-    /// 
-    /// 适用场景：
-    /// - 成长型特性（如：经验积累→能力提升）
-    /// - 蓄力型特性（如：充能→释放技能）
-    /// - 衰减型特性（如：药效递减→消失）
-    /// - 耐久型特性（如：护盾能量→耗尽后冷却）
-    /// 
     /// 继承关系：
     /// QING_HediffBase (父类)
     ///   └── QING_HediffWithProgress (本类)
@@ -32,29 +19,6 @@ namespace QING_Traits.Hediffs
     ///   - 后90%进度 → 获得94.9%效果（后期边际递减）
     ///   - 永远不会超过maxEffect（硬上限保证平衡）
     /// 
-    /// 示例用法：
-    /// public class CombatExperienceHediff : QING_HediffWithProgress
-    /// {
-    ///     public CombatExperienceHediff()
-    ///     {
-    ///         MaxValue = 100f;
-    ///         diminishingExponent = 0.5f;
-    ///     }
-    ///     
-    ///     public void OnDamageDealt(float damage)
-    ///     {
-    ///         AddProgress(damage * 0.1f);
-    ///     }
-    ///     
-    ///     protected override HediffStage CalculateDynamicStage(HediffStage base)
-    ///     {
-    ///         var stage = new HediffStage();
-    ///         float meleeBonus = ApplyDiminishingReturns(Progress, 0.4f);
-    ///         if (meleeBonus > 0.001f)
-    ///             stage.capMods.Add(new PawnCapacityModifier { ... offset = meleeBonus });
-    ///         return stage;
-    ///     }
-    /// }
     /// </summary>
     public abstract class QING_HediffWithProgress : QING_HediffBase
     {
@@ -137,23 +101,6 @@ namespace QING_Traits.Hediffs
 
         /// <summary>
         /// 应用递减收益计算实际效果值
-        /// 
-        /// 算法公式：result = maxEffect × (rawProgress / maxProgress) ^ exponent
-        /// 
-        /// 参数说明：
-        /// - rawProgress: 当前原始进度值（通常传入Progress属性）
-        /// - maxEffect: 该属性的最大可能效果值（如最大加成0.3表示+30%）
-        /// 
-        /// 返回值：
-        /// - 应用递减后的实际效果值（0 ~ maxEffect之间）
-        /// 
-        /// 不同exponent值的特性：
-        /// - 0.3: 强递减（适合高效果特性，快速饱和）
-        /// - 0.5: 中递减（默认，平衡型，平方根曲线）
-        /// - 0.8: 弱递减（接近线性，温和型）
-        /// - 1.0: 无递减（纯线性，不推荐用于长期成长系统）
-        /// 
-        /// 参考来源：Evolutionary Gene模组的diminishingReturnsExponent系统
         /// </summary>
         protected float ApplyDiminishingReturns(float rawProgress, float maxEffect)
         {

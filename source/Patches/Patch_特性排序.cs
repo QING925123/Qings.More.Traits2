@@ -58,7 +58,7 @@ namespace QING_Traits
         /// 后缀补丁：在角色卡片绘制后绘制排序按钮
         /// 优化：缓存设置状态，减少每帧读取
         /// </summary>
-        public static void Postfix(Rect rect, Pawn pawn, Action randomizeCallback, Rect creationRect, bool showName)
+        public static void Postfix(Rect rect, Pawn pawn)
         {
             // 每60tick（约1秒）更新一次设置缓存
             if (Find.TickManager.TicksGame - lastSettingsTick > 60)

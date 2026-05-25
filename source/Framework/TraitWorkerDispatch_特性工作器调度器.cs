@@ -9,23 +9,6 @@ namespace QING_Traits
 {
     /// <summary>
     /// 特性工作器调度器 — QING_Traits v2.0 分发层
-    /// 
-    /// 职责：
-    /// 提供纯静态分发方法，作为事件源（补丁/EventHandler/GameComponent）与 Worker 之间的桥梁
-    /// 
-    /// 设计原则：
-    /// - 零业务逻辑：只负责"找到正确的 Worker 并调用"
-    /// - 安全校验：空检查、状态检查、异常捕获
-    /// - 单行调用：每个方法可在 EventHandler 中一行调用
-    /// - 性能友好：快速路径提前返回，避免不必要的遍历
-    /// 
-    /// 接入方式示例（在现有 EventHandler 中添加一行）：
-    /// 
-    /// // TraitAddedEventHandler.HandleEvent() 中追加：
-    /// TraitWorkerDispatch.OnTraitAdded(e.Pawn, e.Trait);
-    /// 
-    /// // GameComponent.GameComponentTick() 中追加：
-    /// TraitWorkerDispatch.DispatchTick(pawn);
     /// </summary>
     public static class TraitWorkerDispatch
     {

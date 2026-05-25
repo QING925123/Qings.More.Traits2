@@ -47,8 +47,19 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 额外数据字典（用于传递自定义参数）
+        /// 性能优化：延迟初始化，避免每次创建Context都分配空字典
+        /// 只有在真正需要存储额外数据时才创建字典实例
         /// </summary>
-        public Dictionary<string, object> ExtraData { get; set; } = [];
+        private Dictionary<string, object> _extraData;
+
+        /// <summary>
+        /// 获取或创建额外数据字典（延迟初始化）
+        /// </summary>
+        public Dictionary<string, object> ExtraData
+        {
+            get => _extraData ??= [];
+            set => _extraData = value;
+        }
 
         /// <summary>
         /// 检测结果详情（可由检测器填充）
@@ -126,7 +137,8 @@ namespace QING_Traits.ConditionCheckers
                 DamageInfo = DamageInfo,
                 Room = Room,
                 Map = Map,
-                ExtraData = new Dictionary<string, object>(ExtraData),
+                // 只在源对象有数据时才复制字典（避免不必要的分配）
+                ExtraData = _extraData != null ? new Dictionary<string, object>(_extraData) : null,
                 ResultDetail = ResultDetail,
                 IsConditionMet = IsConditionMet
             };

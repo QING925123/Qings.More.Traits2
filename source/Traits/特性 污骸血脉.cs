@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using Verse;
 using RimWorld;
@@ -181,7 +181,6 @@ namespace QING_Traits
                 if (original != null && prefix != null)
                 {
                     harmony.Patch(original, new HarmonyLib.HarmonyMethod(prefix));
-                    Log.Message("污骸血脉特性补丁应用成功");
                 }
                 else
                 {

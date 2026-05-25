@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
 	<!-- 特性UI显示增强 -->
 	<QING_Trait_ForcedPassions>附加热情</QING_Trait_ForcedPassions>
@@ -44,5 +44,66 @@
 
     同时也是由于这个原因基因特性会默认排在最后
 	</QING_TraitSortButton_Tooltip>
+
+	<!-- 容器建筑框架翻译 -->
+	<QING_Inspect_Processing>处理中: {0}</QING_Inspect_Processing>
+	<QING_Inspect_SubjectCount>内容物: {0}</QING_Inspect_SubjectCount>
+	<QING_Gizmo_EjectAll>弹出全部</QING_Gizmo_EjectAll>
+
+	<!-- ==================== 工业营养仓翻译 ==================== -->
+	
+	<!-- 状态显示 -->
+	<QING_NutrientTank_StatusLabel>营养仓状态</QING_NutrientTank_StatusLabel>
+	<QING_NutrientTank_StatusProducing>正在生产: {0} (进度: {1}%, 剩余: {2}天)</QING_NutrientTank_StatusProducing>
+	<QING_NutrientTank_StatusWaitingExtraction>等待取出产品 ({0}件)</QING_NutrientTank_StatusWaitingExtraction>
+	<QING_NutrientTank_StatusFilled>已填入: {0}</QING_NutrientTank_StatusFilled>
+	<QING_NutrientTank_StatusEmpty>空闲 - 右键填入材料开始生产</QING_NutrientTank_StatusEmpty>
+	
+	<!-- 产品取出 -->
+	<QING_NutrientTank_ExtractProduct>取出产品</QING_NutrientTank_ExtractProduct>
+	<QING_NutrientTank_ExtractProductDesc>取出已完成生产的产品</QING_NutrientTank_ExtractProductDesc>
+	
+	<!-- 物品填入 -->
+	<QING_NutrientTank_InsertItem>填入{0}</QING_NutrientTank_InsertItem>
+	<QING_NutrientTank_InsertItemDesc>将{0}从储存区搬运到营养仓。库存: {0}, 已填入: {1}</QING_NutrientTank_InsertItemDesc>
+	<QING_NutrientTank_NoItemFound>未找到可用的{0}！请确保物品在储存区且未被禁止。</QING_NutrientTank_NoItemFound>
+	
+	<!-- 生产消息 -->
+	<QING_NutrientTank_StartProduction>{0}开始生产: {1}</QING_NutrientTank_StartProduction>
+	<QING_NutrientTank_ProductionComplete>{0}生产完成，产出: {1}</QING_NutrientTank_ProductionComplete>
+	
+	<!-- 检查面板 -->
+	<QING_NutrientTank_InspectProducing>生产中: {0} ({1})</QING_NutrientTank_InspectProducing>
+	<QING_NutrientTank_InspectWaiting>等待取出产品</QING_NutrientTank_InspectWaiting>
+	
+	<!-- 配方名称 -->
+	<QING_NutrientTank_RecipeSR>培育SR级特性数据包</QING_NutrientTank_RecipeSR>
+	<QING_NutrientTank_RecipeSR_Desc>利用生物发酵工艺将R级特性数据包培育升级为SR级史诗级数据包。耗时10天。</QING_NutrientTank_RecipeSR_Desc>
+	<QING_NutrientTank_RecipeSSR>培育SSR级特性数据包</QING_NutrientTank_RecipeSSR>
+	<QING_NutrientTank_RecipeSSR_Desc>利用高级生物发酵工艺将SR级特性数据包培育升级为SSR级传说级数据包。耗时20天。</QING_NutrientTank_RecipeSSR_Desc>
+	<QING_NutrientTank_RecipeUR>培育UR级特性数据包</QING_NutrientTank_RecipeUR>
+	<QING_NutrientTank_RecipeUR_Desc>利用终极生物发酵工艺并注入AI人格核心作为催化剂，将SSR级特性数据包培育升级为UR级终极数据包。耗时30天。</QING_NutrientTank_RecipeUR_Desc>
+
+	<!-- 配方选择标签页 -->
+	<QING_NutrientTank_TabLabel>配方</QING_NutrientTank_TabLabel>
+	<QING_NutrientTank_TabTitle>工业营养仓 - 配方选择</QING_NutrientTank_TabTitle>
+	<QING_NutrientTank_SelectRecipe>选择生产配方：</QING_NutrientTank_SelectRecipe>
+	<QING_NutrientTank_CurrentRecipe>当前配方：{0}</QING_NutrientTank_CurrentRecipe>
+	<QING_NutrientTank_MaterialsList>材料清单：</QING_NutrientTank_MaterialsList>
+	<QING_NutrientTank_ProductionProgress>生产进度：{0}（剩余 {1} 天）</QING_NutrientTank_ProductionProgress>
+	<QING_NutrientTank_MaterialsReady>✓ 材料已齐备，即将自动开始生产</QING_NutrientTank_MaterialsReady>
+	<QING_NutrientTank_WaitingMaterials>等待材料填入...</QING_NutrientTank_WaitingMaterials>
+	<QING_NutrientTank_NoRecipeSelected>未选择配方 - 请在"配方"标签页中选择要生产的等级</QING_NutrientTank_NoRecipeSelected>
+	<QING_NutrientTank_CannotSwitch>生产中无法切换配方！</QING_NutrientTank_CannotSwitch>
+
+	<!-- WorkGiver失败原因 -->
+	<QING_NutrientTank_NoAvailableIngredient>没有可用的材料</QING_NutrientTank_NoAvailableIngredient>
+
+	<!-- 强制填充按钮 -->
+	<QING_NutrientTank_ForceFill>强制填充</QING_NutrientTank_ForceFill>
+	<QING_NutrientTank_ForceFillDesc>命令小人立即搬运缺少的材料到营养仓。\n缺少：{0}</QING_NutrientTank_ForceFillDesc>
+
+	<!-- 右键菜单 - 填充选项 -->
+	<QING_NutrientTank_FillFloatMenu>填充工业营养仓</QING_NutrientTank_FillFloatMenu>
 
 </LanguageData>

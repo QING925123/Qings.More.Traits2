@@ -93,11 +93,8 @@ namespace QING_Traits.PatchSystem.Trait
                 _ = ___allTraits;
                 if (___pawn == null) return;
 
-                // 关键修复：在剧本编辑器等非游戏运行状态下，跳过事件触发
-                // 避免在角色未完全初始化时访问健康状态、技能等系统导致空引用异常
                 if (Current.ProgramState != ProgramState.Playing) return;
 
-                // 触发特性添加事件
                 Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(___pawn, trait));
             }
         }
@@ -114,10 +111,8 @@ namespace QING_Traits.PatchSystem.Trait
             {
                 if (___pawn == null) return;
 
-                // 关键修复：在剧本编辑器等非游戏运行状态下，跳过事件触发
                 if (Current.ProgramState != ProgramState.Playing) return;
 
-                // 触发特性移除事件
                 Qing_EventManager.Instance?.TriggerEvent(new TraitRemovedEvent(___pawn, trait));
             }
         }
@@ -215,21 +210,46 @@ namespace QING_Traits.PatchSystem.Trait
                 bool biotechActive = ModsConfig.BiotechActive;
 
                 // 年龄分段处理
+                // 核心设计原则：
+                //   特性槽位设置(min/max) → 仅影响成人，不影响儿童
+                //   年龄分段设置(NoTraits开关) → 影响儿童/婴儿
+                //   开关关闭时 → 完全不干预，保留原版生成的特性
+                //   开关开启时  → 清空原版特性，按MinMax重生成
                 bool isBaby = age < 1;
                 bool isChild = age >= 1 && age < 13;
 
-                // 检查是否需要移除所有特性（针对婴儿和儿童）
                 if (biotechActive)
                 {
-                    if (isBaby && Qing_Mod.Settings.NoTraitsForBabies)
+                    // 婴儿处理
+                    if (isBaby)
                     {
-                        pawn.story.traits.allTraits.Clear();
-                        return;
+                        if (Qing_Mod.Settings.NoTraitsForBabies)
+                        {
+                            pawn.story.traits.allTraits.Clear();
+                            // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
+                            // 按 BabyTraitsMin/BabyTraitsMax 范围生成指定数量特性
+                        }
+                        else
+                        {
+                            // 关闭时不干预，保留原版行为
+                            return;
+                        }
                     }
-                    if (isChild && Qing_Mod.Settings.NoTraitsForChildren)
+
+                    // 儿童处理
+                    else if (isChild)
                     {
-                        pawn.story.traits.allTraits.Clear();
-                        return;
+                        if (Qing_Mod.Settings.NoTraitsForChildren)
+                        {
+                            pawn.story.traits.allTraits.Clear();
+                            // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
+                            // 按 ChildrenTraitsMin/ChildrenTraitsMax 范围重新生成特性
+                        }
+                        else
+                        {
+                            // 关闭时不干预，保留原版行为
+                            return;
+                        }
                     }
                 }
 

@@ -116,19 +116,23 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 获取检测范围内的角色
+        /// 性能优化：使用GenRadial.RadialDistinctThingsAround进行空间范围查询
+        /// 相比手动遍历所有Pawn再过滤距离，该方法利用内部空间索引，性能提升显著
         /// </summary>
         private IEnumerable<Pawn> GetNearbyPawns(ConditionCheckContext context)
         {
-            var allPawns = context.Pawn.Map.mapPawns.AllPawnsSpawned;
-
-            foreach (var pawn in allPawns)
+            // 使用GenRadial进行高效的范围查询（利用空间索引）
+            foreach (var thing in GenRadial.RadialDistinctThingsAround(
+                context.Pawn.PositionHeld,
+                context.Pawn.MapHeld,
+                DetectionRadius,
+                true))  // useCenterAsTargetIfPossible=true提升性能
             {
-                // 排除自己
-                if (ExcludeSelf && pawn == context.Pawn)
+                if (thing is not Pawn pawn)
                     continue;
 
-                // 检查距离
-                if (!context.Pawn.Position.InHorDistOf(pawn.Position, DetectionRadius))
+                // 排除自己
+                if (ExcludeSelf && pawn == context.Pawn)
                     continue;
 
                 // 检查是否是人类

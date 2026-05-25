@@ -346,23 +346,6 @@ namespace QING_Traits.ConditionCheckers
             if (def == null)
                 return false;
 
-            // 常见的攻击性精神状态
-            string[] aggressiveStates =
-            [
-                "Berserk",           // 暴走
-                "Hunter",            // 猎杀
-                "MurderousRage",     // 杀人狂怒
-                "Manhunter",         // 猎人
-                "WanderConfused",    // 困惑游荡（可能具有攻击性）
-                "PanicFlee",         // 恐慌逃跑（通常不具攻击性）
-                "BingingDrugExtreme",// 极端药物滥用
-                "Tantrum",           // 发脾气
-                "TargetedTantrum",   // 针对性发脾气
-                "Catatonic",         // 僵硬状态（不具攻击性）
-                "GiveUpExit",        // 放弃逃离
-                "Surrender"          // 投降
-            ];
-
             // 明确标记为攻击性的状态
             string[] explicitlyAggressive =
             [

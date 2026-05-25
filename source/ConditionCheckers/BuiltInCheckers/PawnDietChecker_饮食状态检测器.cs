@@ -117,7 +117,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 思想缓存（复用对象避免GC）
         /// </summary>
-        private readonly List<Thought> thoughtCache = new List<Thought>();
+        private readonly List<Thought> thoughtCache = [];
 
         #endregion
 
@@ -184,7 +184,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 // 生食相关的思想特征：通常有特定的defName模式
@@ -215,7 +215,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 if (IsCannibalFoodThought(foodThought.def))
@@ -238,7 +238,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 if (IsInsectMeatThought(foodThought.def))
@@ -262,7 +262,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 // 忽略正面情绪的食物
@@ -375,7 +375,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 // 检查食物来源是否匹配目标
@@ -482,13 +482,13 @@ namespace QING_Traits.ConditionCheckers
 
             // 常见的生食思想关键词
             string[] rawFoodKeywords =
-            {
+            [
                 "raw",          // 生食
                 "uncooked",     // 未煮熟
                 "awfulmeal",    // 糟糕餐食
                 "rotten",       // 腐烂
                 "spoiled"       // 变质
-            };
+            ];
 
             return rawFoodKeywords.Any(keyword => defName.Contains(keyword));
         }
@@ -505,13 +505,13 @@ namespace QING_Traits.ConditionCheckers
 
             // 同类相食思想特征
             string[] cannibalKeywords =
-            {
+            [
                 "cannibal",      // 同类相食
                 "humanmeat",     // 人肉
                 "atehumanmeat",  // 吃人肉
                 "rawcannibal",   // 生食人肉
                 "cookcannibal"   // 熟食人肉
-            };
+            ];
 
             return cannibalKeywords.Any(keyword => defName.Contains(keyword));
         }
@@ -527,12 +527,12 @@ namespace QING_Traits.ConditionCheckers
             string defName = def.defName.ToLower();
 
             string[] insectKeywords =
-            {
+            [
                 "insect",        // 昆虫
                 "megaloceras",   // 巨型甲虫
                 "megaspider",    // 巨蛛
                 "insectmeat"     // 昆虫肉
-            };
+            ];
 
             return insectKeywords.Any(keyword => defName.Contains(keyword));
         }
@@ -574,14 +574,14 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten))
+                if (thought is null or not Thought_FoodEaten)
                     continue;
 
                 string defName = thought.def?.defName?.ToLower() ?? "";
 
                 // 肉类食物关键词
                 string[] meatKeywords =
-                {
+                [
                     "meat",      // 肉
                     "steak",     // 牛排
                     "pork",      // 猪肉
@@ -589,7 +589,7 @@ namespace QING_Traits.ConditionCheckers
                     "chicken",   // 鸡肉
                     "fish",      // 鱼
                     "corpse"     // 尸体
-                };
+                ];
 
                 if (meatKeywords.Any(k => defName.Contains(k)))
                     return true;
@@ -608,7 +608,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Thought thought in foodThoughts)
             {
-                if (thought == null || !(thought is Thought_FoodEaten foodThought))
+                if (thought == null || thought is not Thought_FoodEaten foodThought)
                     continue;
 
                 // 精致食物通常有正面的情绪偏移
@@ -618,13 +618,13 @@ namespace QING_Traits.ConditionCheckers
 
                     // 精致食物关键词
                     string[] fineMealKeywords =
-                    {
+                    [
                         "fine",         // 精致
                         "lavish",       // 奢华
                         "gourmet",      // 美食
                         "sumptuous",    // 盛宴
                         "exquisite"     // 极品
-                    };
+                    ];
 
                     if (fineMealKeywords.Any(k => defName.Contains(k)))
                         return true;

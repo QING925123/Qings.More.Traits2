@@ -80,7 +80,6 @@
 					<!--疼痛休克阈值系数-->
 					<InjuryHealingFactor>0.3</InjuryHealingFactor>
 					<!--愈合速度系数-->
-					
 				</statOffsets>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
@@ -105,8 +104,6 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Ancient_War_Protocols</hediffDef>
-						<!-- 状态定义 -->
-						<!-- 是否在击杀时触发（特殊模式） -->
 						<activateOnKill>true</activateOnKill>
 						<durationTicks>100</durationTicks>
 						<customHediffAddedMessage>{PAWN}杀戮正酣.....</customHediffAddedMessage>
@@ -543,6 +540,12 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_PerfectEvolution</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Research</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Eat</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

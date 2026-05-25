@@ -23,10 +23,6 @@ namespace QING_Traits
     /// 3. 重写 GetDataKey() 定义堆叠规则
     /// 4. 重写 GenerateDynamicLabel() 定义显示名称
     /// 5. 可选重写 ApplyToPawn() / CanApplyTo() 等方法
-    /// 
-    /// 适用场景：
-    /// - 特性提取剂/复制剂/移除剂/突变剂
-    /// - 未来：特性核心、基因样本、技能芯片、药剂等任何带数据的消耗品
     /// </summary>
     public abstract class ThingWithDynamicData<TData> : ThingWithComps where TData : class, new()
     {

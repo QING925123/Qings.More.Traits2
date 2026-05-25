@@ -20,11 +20,11 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 检查房间角色类型：是否包含殖民者/囚犯/奴隶等
         /// </summary>
-        public List<PawnKindCheckMode> CheckPawnKinds { get; set; } = new()
-        {
+        public List<PawnKindCheckMode> CheckPawnKinds { get; set; } =
+        [
             PawnKindCheckMode.Colonist,
             PawnKindCheckMode.Prisoner
-        };
+        ];
 
         public override string CheckerId => "PawnGenderMixed";
 
@@ -61,8 +61,7 @@ namespace QING_Traits.ConditionCheckers
                 List<Thing> things = cell.GetThingList(map);
                 foreach (Thing thing in things)
                 {
-                    Pawn pawn = thing as Pawn;
-                    if (pawn == null || pawn.Dead || pawn.Destroyed)
+                    if (thing is not Pawn pawn || pawn.Dead || pawn.Destroyed)
                         continue;
 
                     // 检查角色类型

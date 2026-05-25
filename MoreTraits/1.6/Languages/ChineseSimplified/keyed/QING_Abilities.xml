@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 	<!--================================================================= 能力 ============================================================-->
 	<!-- 晶化护盾技能 -->
@@ -89,15 +89,32 @@
 	<QING_PortablePlasma_BloodLossInfo>{0}当前失血: {1}%</QING_PortablePlasma_BloodLossInfo>
 	<QING_PortablePlasma_Tooltip>立即移除目标的失血状态\n冷却时间: 2分钟\n施法距离: 3格</QING_PortablePlasma_Tooltip>
 	
-	<!-- 舍己救人技能 -->
-	<QING_SelfSacrifice_CasterDead>施法者已死亡</QING_SelfSacrifice_CasterDead>
-	<QING_SelfSacrifice_NotEnoughResources>休息值或饱食度不足</QING_SelfSacrifice_NotEnoughResources>
-	<QING_SelfSacrifice_Applied>{0}使用了舍己救人技能</QING_SelfSacrifice_Applied>
-	<QING_SelfSacrifice_ResourceCost>消耗了{0}%休息值和{1}%饱食度</QING_SelfSacrifice_ResourceCost>
-	<QING_SelfSacrifice_PawnTended>{0}为{1}紧急包扎了{2}处伤口</QING_SelfSacrifice_PawnTended>
-	<QING_SelfSacrifice_Summary>{0}成功为{1}名队友包扎了{2}处伤口</QING_SelfSacrifice_Summary>
-	<QING_SelfSacrifice_NoTargets>范围内没有需要治疗的受伤友方单位</QING_SelfSacrifice_NoTargets>
-	<QING_SelfSacrifice_Tooltip>治疗半径: {0}格\n伤口包扎: {1}%\n治疗质量: {2}%\n消耗: {3}%休息值, {4}%饱食度\n冷却时间: 4分钟</QING_SelfSacrifice_Tooltip>
+	<!-- 舍己救人技能/使用通用医疗组件 -->
+	<QING_GeneralHeal_CasterDead>施法者已死亡</QING_GeneralHeal_CasterDead>
+	<QING_GeneralHeal_NoTargets>范围内没有需要治疗的受伤单位</QING_GeneralHeal_NoTargets>
+	<QING_GeneralHeal_Applied>{0}使用了治疗技能，共治疗了{1}个目标</QING_GeneralHeal_Applied>
+	<QING_GeneralHeal_PawnTended>{0}为{1}包扎了{2}处伤口</QING_GeneralHeal_PawnTended>
+	<QING_GeneralHeal_Summary>{0}成功为{1}名目标包扎了{2}处伤口</QING_GeneralHeal_Summary>
+	<QING_GeneralHeal_Tooltip>治疗半径: {0}格\n伤口包扎: {1}%\n治疗质量: {2}%\n目标: {3}</QING_GeneralHeal_Tooltip>
+	<QING_GeneralHeal_FriendlyOnly>仅友方</QING_GeneralHeal_FriendlyOnly>
+	<QING_GeneralHeal_AllTargets>所有单位</QING_GeneralHeal_AllTargets>
+
+	<!-- 通用资源消耗组件（支持9种资源类型） -->
+	<QING_ResourceCost_CasterDead>施法者已死亡</QING_ResourceCost_CasterDead>
+	<QING_ResourceCost_NotEnoughResources>资源不足，无法释放技能</QING_ResourceCost_NotEnoughResources>
+	<QING_ResourceCost_Applied>{0}消耗了自身资源释放技能</QING_ResourceCost_Applied>
+	<QING_ResourceCost_Tooltip>资源消耗: {0}</QING_ResourceCost_Tooltip>
+
+	<!-- 资源类型名称（中文） -->
+	<QING_ResourceCost_Food>饱食度</QING_ResourceCost_Food>
+	<QING_ResourceCost_Rest>休息值</QING_ResourceCost_Rest>
+	<QING_ResourceCost_Comfort>舒适度</QING_ResourceCost_Comfort>
+	<QING_ResourceCost_Mood>心情值</QING_ResourceCost_Mood>
+	<QING_ResourceCost_Joy>娱乐值</QING_ResourceCost_Joy>
+	<QING_ResourceCost_Beauty>环境美感</QING_ResourceCost_Beauty>
+	<QING_ResourceCost_Outdoors>户外需求</QING_ResourceCost_Outdoors>
+	<QING_ResourceCost_Indoors>室内需求</QING_ResourceCost_Indoors>
+	<QING_ResourceCost_MechEnergy>机械能量</QING_ResourceCost_MechEnergy>
 	
 	<!-- 群体意识 -->
 	<QING.GroupConsciousness.Stats>当前殖民地有{0}个"群体意识"者，达到共鸣{1}级</QING.GroupConsciousness.Stats>
@@ -144,4 +161,10 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip.english>
 	<QING_GeneStrip_RemovedWithTraits.english>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits.english>
 	<QING_GeneStrip_Removed>{0}的{1}({2})已被移除</QING_GeneStrip_Removed>
 	<QING_GeneStrip_Removed.english>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed.english>
+
+	<!-- 植物催熟技能/Plant Mature Ability -->
+	<QING_PlantMature_CompleteMessage>{0}让{1}株植物瞬间成熟！</QING_PlantMature_CompleteMessage>
+	<QING_PlantMature_PartialMessage>{0}促进了{1}株植物生长{2}%！</QING_PlantMature_PartialMessage>
+	<QING_PlantMature_SingleMessage>{0}生长进度增加{1}%</QING_PlantMature_SingleMessage>
+	<QING_PlantMature_NoPlants>该范围内没有可催熟的植物。</QING_PlantMature_NoPlants>
 </LanguageData>

@@ -126,9 +126,9 @@
 	</HediffDef>
 	<!-- 周期性触发灵感示例 -->
 	<HediffDef>
-		<defName>QING_Hediff_PeriodicInspiration</defName>
-		<label>周期性灵感</label>
-		<description>定期获得创作灵感的能力</description>
+		<defName>QING_Hediff_WisdomSpirituality</defName>
+		<label>慧心灵性</label>
+		<description>灵性在心中沉淀，每日都有微小的概率迸发为汹涌的创作冲动。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -138,10 +138,10 @@
 				<hediffGiveConfigs>
 					<li>
 						<inspirationDef>Inspired_Creativity</inspirationDef>
-						<intervalTicks>1000</intervalTicks>
-						<inspirationChance>0.5</inspirationChance>
+						<intervalTicks>60000</intervalTicks>
+						<inspirationChance>0.03</inspirationChance>
 						<showMessage>true</showMessage>
-						<messageText>{PAWN} 获得了创作灵感！</messageText>
+						<messageText>“慧心灵性”的灵性沉淀已满，创作灵感如泉涌般迸发！</messageText>
 					</li>
 				</hediffGiveConfigs>
 			</li>

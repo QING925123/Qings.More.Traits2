@@ -19,6 +19,7 @@
        <severity>0.5</severity>        严重程度 
        <affectEnemiesOnly>true</affectEnemiesOnly> 是否只影响敌人
        <affectAlliesOnly>false</affectAlliesOnly> 是否只影响友方 
+       <affectOrganicsOnly>false</affectOrganicsOnly> 是否只影响有机生物（排除机械族）
    </li>
 
 3. 心情效果 (DeathEffect_Mood)
@@ -136,6 +137,7 @@
 						<radius>5</radius>
 						<severity>0.15</severity>
 						<affectEnemiesOnly>true</affectEnemiesOnly>
+						<affectOrganicsOnly>true</affectOrganicsOnly>
 					</li>
 				</deathEffects>
 			</li>
@@ -181,6 +183,7 @@
 						<radius>3.5</radius>
 						<severity>0.15</severity>
 						<affectEnemiesOnly>false</affectEnemiesOnly>
+						<affectOrganicsOnly>true</affectOrganicsOnly>
 					</li>
 					<li Class="QING_Traits.DeathEffect_Visual">
 						<effectType>Foam</effectType>

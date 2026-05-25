@@ -405,15 +405,24 @@ namespace QING_Traits
         /// <summary>
         /// 应用特性修饰工作台设置
         /// 动态修改配方的 autoStripCorpses 字段
+        /// 同时处理新鲜尸体和腐烂尸体配方
         /// </summary>
         public void ApplyTraitWorkbenchSettings()
         {
-            // 获取提取人类遗传数据配方
-            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("QING_ExtractTraitData_Human");
-            if (recipe != null)
+            // 需要应用设置的配方列表（所有涉及人类尸体的提取配方）
+            string[] targetRecipes =
+            [
+                "QING_ExtractTraitData_Human",   // 新鲜人类尸体
+                "QING_ExtractTraitData_Rotten"    // 腐烂尸体（包含人类）
+            ];
+
+            foreach (string recipeName in targetRecipes)
             {
-                // 设置 autoStripCorpses 字段
-                recipe.autoStripCorpses = Settings.StripApparelFromHumanCorpse;
+                RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeName);
+                if (recipe != null)
+                {
+                    recipe.autoStripCorpses = Settings.StripApparelFromHumanCorpse;
+                }
             }
         }
     }

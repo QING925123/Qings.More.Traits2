@@ -144,8 +144,6 @@ namespace QING_Traits
                 // 手动注册补丁，而不是使用PatchAll()
                 var patchType = typeof(ChemicalBlissDrugImmunityPatch.CompDrug_PrePostIngested_Patch);
                 harmony.CreateClassProcessor(patchType).Patch();
-
-                Log.Message("[青的更多特性] 化学极乐特性补丁已加载：免疫药物成瘾");
             }
             catch (Exception ex)
             {

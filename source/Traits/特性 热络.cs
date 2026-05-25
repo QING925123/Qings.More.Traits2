@@ -166,7 +166,8 @@ namespace QING_Traits
                                 }
                             }
 
-                            if (Rand.MTBEventOccurs((float)num, 1f, 60f) && !tryInteractRandomly && wantsRandomInteractField != null)
+                            // 使用联机兼容的确定性MTB事件，确保联机同步
+                            if (MPSafeRandom.MTBEventOccurs((float)num, 60f, pawn, "RL_RandomInteract") && !tryInteractRandomly && wantsRandomInteractField != null)
                             {
                                 wantsRandomInteractField.SetValue(__instance, true);
                                 return;

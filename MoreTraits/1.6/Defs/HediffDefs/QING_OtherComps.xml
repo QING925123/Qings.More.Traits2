@@ -307,16 +307,16 @@
 		<comps>
 			<!-- 酸蚀效果组件 -->
 			<li Class="QING_Traits.HediffCompProperties_AcidErosion">
-				<!-- 基础伤害值：每秒1点伤害 -->
-				<baseDamage>1</baseDamage>
+				<!-- 基础伤害值：每秒2点伤害 -->
+				<baseDamage>2</baseDamage>
 				<!-- 基于严重程度的伤害倍率：1倍 -->
 				<damageMultiplierPerSeverity>1</damageMultiplierPerSeverity>
-				<!-- 每秒增加的严重程度：0.006 -->
-				<severityPerSecond>0.006</severityPerSecond>
-				<!-- 每次攻击时增加的严重程度：0.006 -->
-				<vanillaSeverityPerAttack>0.006</vanillaSeverityPerAttack>
+				<!-- 每秒增加的严重程度 -->
+				<severityPerSecond>0.008</severityPerSecond>
+				<!-- 每次攻击时增加的严重程度8 -->
+				<vanillaSeverityPerAttack>0.008</vanillaSeverityPerAttack>
 				<!-- 酸蚀自然消退的每秒严重程度降低值：0.002 -->
-				<severityDecayPerSecond>0.002</severityDecayPerSecond>
+				<severityDecayPerSecond>0.004</severityDecayPerSecond>
 				<!-- 开始自然消退前的延迟时间 -->
 				<decayStartDelayTicks>1200</decayStartDelayTicks>
 				<!-- 是否破坏装备：true -->
