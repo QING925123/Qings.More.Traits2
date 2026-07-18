@@ -30,4 +30,19 @@ source/TempProject/bin/
 source/TempProject/obj/
 source/bin/
 source/obj/
+sourceStoryteller/bin/
+sourceStoryteller/obj/
 /参考文档
+
+# 参考Mod源码（不属于本项目）
+可学习mod/
+
+# 暂存文件（临时代码、废弃文件）
+暂存/
+暂存.md
+
+# 构建日志
+build_errors.txt
+
+# 编辑器配置
+.vscode/
