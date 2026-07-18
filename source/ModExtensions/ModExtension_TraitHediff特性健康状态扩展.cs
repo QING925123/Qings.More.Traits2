@@ -5,6 +5,27 @@ using RimWorld;
 namespace QING_Traits
 {
     /// <summary>
+    /// 条件分类：用于事件驱动架构，将配置按触发条件类型分组到不同的事件桶中
+    /// </summary>
+    public enum ConditionCategory
+    {
+        /// <summary>无条件的静态配置（注册时一次性赋予）</summary>
+        Static,
+        /// <summary>征召状态变化时检查</summary>
+        Draft,
+        /// <summary>天气变化时检查</summary>
+        Weather,
+        /// <summary>游戏事件变化时检查</summary>
+        GameCondition,
+        /// <summary>Pawn位置/进出地图时检查（范围效果）</summary>
+        Radius,
+        /// <summary>击杀事件时检查</summary>
+        Kill,
+        /// <summary>需要持续监控的条件（心情/需求值/生病/明暗等），使用低频兜底轮询</summary>
+        Continuous
+    }
+
+    /// <summary>
     /// 特性健康状态扩展：允许在 XML 中配置特性绑定的健康状态
     /// 通过 <modExtensions> 方式配置，与 TraitAbilityExtension 保持统一风格
     /// </summary>
@@ -161,14 +182,6 @@ namespace QING_Traits
         // ========== 健康状态属性 ==========
 
         /// <summary>
-        /// 周期触发间隔（Tick数）
-        /// 0 = 不使用周期触发（默认）
-        /// >0 = 每隔指定Tick数触发一次
-        /// 例如：200 = 每200帧（约3.3秒）触发一次
-        /// </summary>
-        public int intervalTicks = 0;
-
-        /// <summary>
         /// 持续时间（Tick数）
         /// -1 = 永久（默认）
         /// >0 = 指定持续时间
@@ -262,11 +275,6 @@ namespace QING_Traits
         /// </summary>
         public float maxMood = 101f;
 
-        /// <summary>
-        /// 殖民地最小财富值
-        /// </summary>
-        public int minColonyWealth = -1;
-
         // ========== 需求值条件 ==========
 
         /// <summary>
@@ -294,6 +302,12 @@ namespace QING_Traits
         /// 通过ConditionCheckerRegistry管理的条件检测器
         /// </summary>
         public List<string> conditionCheckers = [];
+
+        /// <summary>
+        /// 条件检测器参数列表（支持向检测器传递自定义参数）
+        /// 格式：key-value形式，如mode=inSpace, specificBiome=Orbit等
+        /// </summary>
+        public List<QING_CheckerParameter> checkerParameters;
 
         // ========== 运行时缓存 ==========
 
@@ -326,14 +340,11 @@ namespace QING_Traits
         public bool IsValid => hediffDef != null;
 
         /// <summary>
-        /// 是否是周期触发模式
-        /// </summary>
-        public bool IsIntervalMode => intervalTicks > 0;
-
-        /// <summary>
         /// 是否需要持续检查条件（有条件限制时需要Tick检查）
         /// 注意：范围效果(effectRadius/affectWholeMap)和击杀触发(activateOnKill)不在此列
         /// 它们有独立的处理逻辑
+        ///
+        /// 更新：新增 conditionCheckers 列表判断（支持高级条件检测器）
         /// </summary>
         public bool NeedsContinuousCheck =>
             onlyWhenDrafted ||
@@ -347,12 +358,40 @@ namespace QING_Traits
             (requiredColonyTraits != null && requiredColonyTraits.Count > 0) ||
             minMood > -101f ||
             maxMood < 101f ||
-            minColonyWealth >= 0 ||
-            !string.IsNullOrEmpty(targetNeedDef);
+            !string.IsNullOrEmpty(targetNeedDef) ||
+            (conditionCheckers != null && conditionCheckers.Count > 0);  // 新增：条件检测器列表
 
         /// <summary>
         /// 是否是范围效果
         /// </summary>
         public bool IsRadiusEffect => effectRadius > 0 || affectWholeMap;
+
+        /// <summary>
+        /// 获取该配置的条件分类（用于事件驱动架构的事件桶分配）
+        /// 决定该配置在什么事件触发时才需要被检查
+        /// </summary>
+        public ConditionCategory GetConditionCategory()
+        {
+            if (activateOnKill)
+                return ConditionCategory.Kill;
+
+            if (IsRadiusEffect)
+                return ConditionCategory.Radius;
+
+            if (onlyWhenDrafted)
+                return ConditionCategory.Draft;
+
+            if (onlyDuringRain || onlyDuringClearWeather ||
+                (requiredWeathers != null && requiredWeathers.Count > 0))
+                return ConditionCategory.Weather;
+
+            if (requiredGameConditions != null && requiredGameConditions.Count > 0)
+                return ConditionCategory.GameCondition;
+
+            if (!NeedsContinuousCheck && applyImmediately)
+                return ConditionCategory.Static;
+
+            return ConditionCategory.Continuous;
+        }
     }
 }

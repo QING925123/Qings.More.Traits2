@@ -1,6 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_STKJ</defName>
+		<degreeDatas>
+			<li>
+				<label>实体恐惧</label>
+				<description>{PAWN_nameDef}对实体的不可名状实体有着深层的、近乎本能的恐惧。每当金属怪形、蹒跚者或其他异象实体在附近出现时，{PAWN_pronoun}就会陷入无法控制的恐慌，甚至不惜一切代价攻击它们以消除威胁。\n\n&lt;color=#00FF00&gt; - 遇到异象实体有概率恐慌&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<forcedMentalState>QING_EntityFearPanic</forcedMentalState>
+				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 	
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_JSXCZ</defName>
+		<degreeDatas>
+			<li>
+				<label>祭祀幸存者</label>
+				<description>[PAWN_nameDef]在某处荒野苏醒之后，发现自己的手臂有一串古怪的刻痕，像某种符号。[PAWN_pronoun]不知道那是什么，只知道当虚空撕裂、怪物涌出时，那些印记会发烫。[PAWN_nameDef]多方打探才知道这是某种密教符文，是哪些狂热者在祭祀时为哪些牲祭刻上的，但不知为什么，那些狂热者最后放过了你。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+10&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<statFactors>
+					<QING_EntityDamageFactor>0</QING_EntityDamageFactor>
+					<!-- 实体伤害乘数 -->
+					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0</PsychicRitualQualityOffset>
+					<!-- 心灵仪式效果 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<!-- 祭牲效果扩展：被献祭时获得普通异常研究点数 -->
+		<modExtensions>
+			<li Class="QING_Traits.TraitSacrificeEffectExtension">
+				<enableSacrificeEffects>true</enableSacrificeEffects>
+				<sacrificeEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>AnomalyResearch</rewardType>
+								<anomalyResearchAmount>15</anomalyResearchAmount>
+								<knowledgeCategory>Basic</knowledgeCategory>
+								<target>None</target>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}身上的祭祀符文在消散时释放出暗淡的知识光辉……获得了关于异常现象的珍贵研究资料。</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</sacrificeEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

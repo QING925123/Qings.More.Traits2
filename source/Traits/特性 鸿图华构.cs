@@ -96,7 +96,7 @@ namespace QING_Traits
                     Log.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
 
                     // 如果制造出传奇品质，发送消息通知玩家
-                    if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled)
+                    if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)
                     {
                         Messages.Message(
                             "QING_HTHG_LegendaryConstructed".Translate(currentWorker.LabelShort, __instance.LabelCap),

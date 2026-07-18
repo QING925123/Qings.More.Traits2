@@ -32,4 +32,20 @@
 		<minTicksBeforeRecovery>500</minTicksBeforeRecovery>
 		<maxTicksBeforeRecovery>2000</maxTicksBeforeRecovery>
 	</MentalStateDef>
+
+	<!-- 实体恐惧精神状态（需要Anomaly DLC） -->
+	<MentalStateDef ParentName="BaseMentalState" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_EntityFearPanic</defName>
+		<label>实体恐慌</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_EntityFearPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_EntityFearPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.7, 0.2, 0.8)</nameColor>
+		<beginLetterLabel>实体恐慌</beginLetterLabel>
+		<beginLetter>{0}因附近有异象实体而陷入深层恐慌！{PAWN_pronoun}眼中充满了对那些不可名状之物的原始恐惧。</beginLetter>
+		<recoveryMessage>{0}不再处于实体恐慌状态。</recoveryMessage>
+		<baseInspectLine>精神状态：实体恐慌</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
 </Defs>

@@ -311,6 +311,139 @@
 			</li>
 		</stages>
 	</HediffDef>
+	
+	<!-- 魂灵之月窠 -->
+	<HediffDef>
+		<defName>QING_Hediff_Cradle_of_Souls</defName>
+		<label>魂灵之月窠</label>
+		<description>这位大超主代表着知识、秘密与超自然沟通的力量。与之签订契约的人在夜间将获得研究速度、以及灵能熵节制，反之在白天将被极大削弱。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.7, 0.7, 0.95)</defaultLabelColor>
+		<!-- 淡蓝紫色 -->
+		<initialSeverity>1</initialSeverity>
+		
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnTimeOfDay</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>startHour</key>
+						<value>23</value>
+					</li>
+					<li>
+						<key>endHour</key>
+						<value>5</value>
+					</li>
+					<li>
+						<key>mode</key>
+						<value>night</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+			
+		</comps>
+		
+		<stages>
+			<li>
+				<label>曜日炎炎</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+				    <WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<MoveSpeed>-0.3</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<PsychicSensitivity>0</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<postFactor>0.3</postFactor>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>月华盈盈</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">0.3</PsychicEntropyGain>
+					<!--心灵熵增系数-->
+					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">1.3</PsychicEntropyRecoveryRate>
+					<!--心灵熵消散速率-->
+					<PsychicSensitivity>1.5</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+					<ResearchSpeed>1.5</ResearchSpeed>
+					<!--研究速度-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<!-- ============================================================
+         Odyssey DLC - 太空环境切换
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_GravityAllergy</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>重力过敏</label>
+		<description>长期生活在轨道栖息地的经验让此人能够完美适应太空环境，在真空环境中工作效率显著提升，但在地表环境会感到不适。</description>
+		<defaultLabelColor>(0.2, 0.6, 0.9)</defaultLabelColor>
+		<!-- 深蓝色 -->
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnSpaceHabitat</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>inSpace</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>地表不适</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.3</MoveSpeed>
+					<!-- 移动速度格每秒 -->
+					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+					<!-- 工作速度 -->
+				</statOffsets>
+			</li>
+			<li>
+				<label>轨道适应</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.35</MoveSpeed>
+					<!-- 移动速度格每秒 -->
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<!-- 工作速度 -->
+				</statOffsets>
+
+			</li>
+		</stages>
+	</HediffDef>
 	<!-- ============================================================
          明暗切换
          ============================================================ -->
@@ -380,8 +513,7 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnLocation</conditionCheckerId>
 				<checkerParameters>
-					<li key="requireIndoors"
-					    value="true"/>
+					<li key="requireIndoors" value="true"/>
 				</checkerParameters>
 				<invertCondition>true</invertCondition>
 				<effectDurationTicks>300</effectDurationTicks>
@@ -412,7 +544,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
          示例2：季节性情绪（4阶段版本）
          
@@ -504,10 +635,8 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
-         示例3：雨中漫步者
-         
+         雨季检测
          特性效果：
          - 晴天：正常状态（Stage 0）
          - 下雨时：工作效率提升（Stage 1）
@@ -515,10 +644,10 @@
          检测器：PawnWeather (mode=rain)
          ============================================================ -->
 	<HediffDef>
-		<defName>QING_DynamicTrigger_Example_RainLover</defName>
+		<defName>QING_Hediff_RainyShower</defName>
 		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
-		<label>雨中漫步者</label>
-		<description>喜欢下雨的天气，在雨天会感到特别愉悦和放松。</description>
+		<label>沐雨</label>
+		<description>雨水顺着此人的皮肤滑落，每一滴都如同微小的祝福。在雨天神色流转着湿润的光泽，动作比平时更加流畅而敏捷。</description>
 		<defaultLabelColor>(0.4, 0.6, 0.9)</defaultLabelColor>
 		<initialSeverity>0.5</initialSeverity>
 		<isBad>false</isBad>
@@ -536,21 +665,25 @@
 		</comps>
 		<stages>
 			<li>
-				<label>☀️ 晴天正常</label>
+				<label>干涸</label>
 				<minSeverity>0</minSeverity>
 				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MoveSpeed>0.9</MoveSpeed>
+				</statFactors>
 			</li>
 			<li>
-				<label>🌧️ 雨中惬意(+15%效率)</label>
+				<label>润泽</label>
 				<minSeverity>0.01</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statFactors>
-					<WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+					<MoveSpeed>0.4</MoveSpeed>
+					<WorkSpeedGlobal>1.3</WorkSpeedGlobal>
+					<InjuryHealingFactor>2</InjuryHealingFactor>
 				</statFactors>
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
          示例4：裸体羞耻
          
@@ -597,21 +730,20 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
          示例5：情绪化
          
          特性效果：
-         - 低心情(<30%)：效率大幅下降（Stage 0）
-         - 高心情(>=30%)：效率提升（Stage 1）
+         - 低心情(<50%)：效率大幅下降（Stage 0）
+         - 高心情(>=50%)：效率提升（Stage 1）
          
          检测器：PawnMood (minMood=30)
          心情>=30时conditionMet=true → Stage 1(心情愉悦)
          ============================================================ -->
 	<HediffDef>
-		<defName>QING_DynamicTrigger_Example_MoodSwing</defName>
+		<defName>QING_Hediff_Willful</defName>
 		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
-		<label>情绪化</label>
+		<label>任性</label>
 		<description>情绪波动极大，心情好时工作效率惊人，但一旦低落就会完全提不起劲。</description>
 		<defaultLabelColor>(0.9, 0.7, 0.9)</defaultLabelColor>
 		<initialSeverity>0.5</initialSeverity>
@@ -623,14 +755,14 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnMood</conditionCheckerId>
 				<checkerParameters>
-					<li key="minMood" value="30"/>
+					<li key="minMood" value="50"/>
 				</checkerParameters>
 				<effectDurationTicks>500</effectDurationTicks>
 			</li>
 		</comps>
 		<stages>
 			<li>
-				<label>😢 情绪低落(-20%效率)</label>
+				<label>心情低落</label>
 				<minSeverity>0</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statFactors>
@@ -638,7 +770,7 @@
 				</statFactors>
 			</li>
 			<li>
-				<label>😊 心情愉悦(+15%效率)</label>
+				<label>心情愉悦</label>
 				<minSeverity>0.01</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statFactors>
@@ -647,7 +779,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
          示例6：机械体感应
          
@@ -655,7 +786,7 @@
          - 无机械体附近：正常状态（Stage 0）
          - 附近有机械体(15格内)：进入警觉状态（Stage 1）
          
-         检测器：PawnNearbyMechanoidChecker (mode=any, detectionRadius=15)
+         检测器：PawnNearbyLivingThingChecker (targetKinds=mechanoid, checkMode=hasTarget, detectionRadius=15)
          ============================================================ -->
 	<HediffDef>
 		<defName>QING_DynamicTrigger_Example_MechanoidSense</defName>
@@ -670,9 +801,10 @@
 		<comps>
 			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
 				<triggerType>ConditionChecker</triggerType>
-				<conditionCheckerId>PawnNearbyMechanoidChecker</conditionCheckerId>
+				<conditionCheckerId>PawnNearbyLivingThingChecker</conditionCheckerId>
 				<checkerParameters>
-					<li key="mode" value="any"/>
+					<li key="targetKinds" value="mechanoid"/>
+					<li key="checkMode" value="hasTarget"/>
 					<li key="detectionRadius" value="15"/>
 				</checkerParameters>
 				<effectDurationTicks>400</effectDurationTicks>
@@ -694,5 +826,4 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 </Defs>

@@ -26,30 +26,38 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_Notification_Title".Translate());
 
             // 为特性通知设置添加独立区域
-            Rect notificationArea = listing.GetRect(140f);
+            Rect notificationArea = listing.GetRect(100f);
             Widgets.DrawMenuSection(notificationArea);
             Rect innerNotification = notificationArea.ContractedBy(15f, 10f);
 
             Listing_Standard notificationList = new();
             notificationList.Begin(innerNotification);
-            // 逻辑反转：复选框显示"关闭特性通知"，所以需要反转ShowTraitNotifications的值
-            bool disableNotifications = !Settings.ShowTraitNotifications;
-            notificationList.CheckboxLabeled("    " + "QING_Settings_DisableTraitNotifications".Translate(), ref disableNotifications);
 
-            // 检查值是否改变
+            // 1. 关闭特性通知
+            Rect disableNotificationsRect = notificationList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(disableNotificationsRect);
+            bool disableNotifications = !Settings.ShowTraitNotifications;
+            Widgets.CheckboxLabeled(disableNotificationsRect, "    " + "QING_Settings_DisableTraitNotifications".Translate(), ref disableNotifications);
             if (disableNotifications != !Settings.ShowTraitNotifications)
             {
                 Settings.ShowTraitNotifications = !disableNotifications;
                 WriteSettings();
             }
-            TooltipHandler.TipRegion(notificationArea, "QING_Settings_DisableTraitNotifications_Tooltip".Translate());
+            TooltipHandler.TipRegion(disableNotificationsRect, "QING_Settings_DisableTraitNotifications_Tooltip".Translate());
 
-            notificationList.Gap(8f);
-            GUI.color = new Color(0.7f, 0.7f, 0.7f);
-            Text.Font = GameFont.Tiny;
-            notificationList.Label("QING_Settings_DisableTraitNotifications_Info".Translate());
-            Text.Font = GameFont.Small;
-            GUI.color = Color.white;
+            notificationList.Gap(5f);
+
+            // 2. 提示制作传奇物品
+            Rect showLegendaryRect = notificationList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showLegendaryRect);
+            bool showLegendary = Settings.ShowLegendaryCraftNotifications;
+            Widgets.CheckboxLabeled(showLegendaryRect, "    " + "QING_Settings_ShowLegendaryCraftNotifications".Translate(), ref Settings.ShowLegendaryCraftNotifications);
+            if (showLegendary != Settings.ShowLegendaryCraftNotifications)
+            {
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(showLegendaryRect, "QING_Settings_ShowLegendaryCraftNotifications_Tooltip".Translate());
+
             notificationList.End();
 
             // 预留更多空间给未来功能
@@ -59,29 +67,25 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_PriceOffset_Title".Translate());
 
             // 为特性价格偏移设置添加独立区域
-            Rect priceOffsetArea = listing.GetRect(140f);
+            Rect priceOffsetArea = listing.GetRect(70f);
             Widgets.DrawMenuSection(priceOffsetArea);
             Rect innerPriceOffset = priceOffsetArea.ContractedBy(15f, 10f);
 
             Listing_Standard priceOffsetList = new();
             priceOffsetList.Begin(innerPriceOffset);
-            bool disablePriceOffset = Settings.DisableTraitPriceOffset;
-            priceOffsetList.CheckboxLabeled("    " + "QING_Settings_DisablePriceOffset".Translate(), ref Settings.DisableTraitPriceOffset);
 
-            // 检查值是否改变
+            // 取消特性价格偏移
+            Rect disablePriceOffsetRect = priceOffsetList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(disablePriceOffsetRect);
+            bool disablePriceOffset = Settings.DisableTraitPriceOffset;
+            Widgets.CheckboxLabeled(disablePriceOffsetRect, "    " + "QING_Settings_DisablePriceOffset".Translate(), ref Settings.DisableTraitPriceOffset);
             if (disablePriceOffset != Settings.DisableTraitPriceOffset)
             {
                 Settings.ApplyPriceSettings();
                 WriteSettings();
             }
-            TooltipHandler.TipRegion(priceOffsetArea, "QING_Settings_DisablePriceOffset_Tooltip".Translate());
+            TooltipHandler.TipRegion(disablePriceOffsetRect, "QING_Settings_DisablePriceOffset_Tooltip".Translate());
 
-            priceOffsetList.Gap(8f);
-            GUI.color = new Color(0.7f, 0.7f, 0.7f);
-            Text.Font = GameFont.Tiny;
-            priceOffsetList.Label("QING_Settings_DisablePriceOffset_Info".Translate());
-            Text.Font = GameFont.Small;
-            GUI.color = Color.white;
             priceOffsetList.End();
 
             listing.Gap(50f);

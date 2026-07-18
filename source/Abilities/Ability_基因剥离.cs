@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -47,7 +48,7 @@ namespace QING_Traits
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {
             // 检查Biotech DLC是否激活
-            if (!ModsConfig.BiotechActive)
+            if (!ModDetectionUtility.IsBiotechActive)
             {
                 if (throwMessages)
                 {

@@ -2,6 +2,7 @@
 <Defs>
 	<!-- ==================================================== 心情特性 - 默认类型（无明确 thoughtClass） ==================================================== -->
 	<!--========================================================== 常态 ==========================================================-->
+
 	<ThoughtDef>
 		<defName>QING_T_SMZZ</defName>
 		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
@@ -17,7 +18,7 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_T_DZSW</defName>
 		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
@@ -79,6 +80,21 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_T_XQ</defName>
+		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
+		<requiredTraits>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_XQ</li>
+			<!--先驱-->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>未竟之路</label>
+				<description>先驱者行走在无人踏足的路上，不必回头，不必告别，不必确认。脚步声本身，就是一切。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 	<!--========================================================== 持有远程武器 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_KQS</defName>
@@ -113,13 +129,13 @@
 		</stages>
 	</ThoughtDef>
 	<!--========================================================== 义肢 - 无肢体 ==========================================================-->
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>QING_NoProsthetic</defName>
 		<workerClass>ThoughtWorker_HasAddedBodyPart</workerClass>
 		<validWhileDespawned>true</validWhileDespawned>
 		<invert>true</invert>
 		<requiredTraits>
-			<li>QING_JSRH</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 			<!--技术融合-->
 		</requiredTraits>
 		<stages>
@@ -137,7 +153,7 @@
 		<!-- 义肢 -->
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
-			<li>QING_JSRH</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 			<!--技术融合-->
 		</requiredTraits>
 		<stages>
@@ -190,7 +206,7 @@
 			<li>QING_XP</li>
 			<li>QING_YYMS</li>
 			<!-- 月影面纱 -->
-			<li>QING_AYWZ</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_AYWZ</li>
 		</requiredTraits>
 		<stages>
 			<li>
@@ -207,7 +223,7 @@
 		<requiredTraits>
 			<li>QING_XGZM</li>
 			<!-- 曦光之冕 -->
-			<li>QING_QKLS</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_QKLS</li>
 			<!-- 晴空猎手 -->
 		</requiredTraits>
 		<stages>
@@ -244,7 +260,7 @@
 		<requiredTraits>
 			<li>QING_XGZM</li>
 			<!-- 曦光之冕 -->
-			<li>QING_QKLS</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_QKLS</li>
 			<!-- 晴空猎手 -->
 		</requiredTraits>
 		<stages>
@@ -449,7 +465,7 @@
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarp</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
-			<li>QING_YYGM</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_YYGM</li>
 			<!--音乐共鸣-->
 		</requiredTraits>
 		<stages>
@@ -466,7 +482,7 @@
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarpsichord</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
-			<li>QING_YYGM</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_YYGM</li>
 			<!--音乐共鸣-->
 		</requiredTraits>
 		<stages>
@@ -483,7 +499,7 @@
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToPiano</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
 		<requiredTraits>
-			<li>QING_YYGM</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_YYGM</li>
 			<!--音乐共鸣-->
 		</requiredTraits>
 		<stages>
@@ -796,12 +812,29 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- ===================== 实体恐惧特性（需要Anomaly DLC） ===================== -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_STKJ_EntityNearby</defName>
+		<workerClass>QING_Traits.ThoughtWorker_EntityFear</workerClass>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<requiredTraits>
+			<li>QING_STKJ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>异象实体恐惧</label>
+				<description>附近有那些...东西！金属怪形、蹒跚者、或者更糟的什么。我的皮肤在发麻，每一个细胞都在尖叫着让我逃离。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 	<!-- ===================== 成为机械师 ===================== -->
 	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_T_QX_IsMechanitor</defName>
 		<workerClass>QING_Traits.ThoughtWorker_MechanitorSensitive</workerClass>
 		<requiredTraits>
-			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 		</requiredTraits>
 		<stages>
 			<li>
@@ -854,8 +887,6 @@
 		<requiredTraits>
 			<li>QING_HYQH</li>
 		</requiredTraits>
-
-
 		<stages>
 			<li>
 				<label>海浪的声音</label>
@@ -872,8 +903,6 @@
 		<requiredTraits>
 			<li>QING_SMQH</li>
 		</requiredTraits>
-
-
 		<stages>
 			<li>
 				<label>山脉的庇护</label>
@@ -962,6 +991,60 @@
 				<label>宏扫描谐振</label>
 				<description>宏扫描站的谐振频率让人感到宁静与安心，仿佛整个殖民地的特性因子都在和谐共鸣。</description>
 				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<!-- 测试心情 - 需在设置界面首页开关控制，默认关闭 -->
+	<ThoughtDef>
+		<defName>QING_T_ceshi</defName>
+		<workerClass>QING_Traits.ThoughtWorker_TestMood</workerClass>
+		<stages>
+			<li>
+				<label>测试心情</label>
+				<description>“青的更多特性2”测试用心情，如果误打开，可在选项中关闭.</description>
+				<baseMoodEffect>500</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 太空环境心情（需要 Odyssey DLC） ===================== -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_T_SpaceEnvironment</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SpaceEnvironment</workerClass>
+		<requiredTraits>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_XHZZ</li>
+			<!-- 星海之子 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_ZLGM</li>
+			<!-- 重力过敏 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_FXJZ</li>
+			<!-- 繁星居者 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
+			<!-- 领航员 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
+			<!-- 领航员 -->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>太空环境</label>
+				<description>置身太空环境，感到非常舒适。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+		<ThoughtDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_T_DeepSpaceLonging</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SpaceEnvironment</workerClass>
+		<requiredTraits>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SKJL</li>
+			<!-- 深空眷恋 -->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>深空眷恋</label>
+				<description>流淌的星河，无垠的太空让人心旷神怡。</description>
+				<baseMoodEffect>30</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>

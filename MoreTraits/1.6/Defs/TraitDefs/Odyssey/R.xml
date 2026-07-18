@@ -14,9 +14,9 @@
 		<degreeDatas>
 			<li>
 				<label>繁星居者</label>
-				<description>{PAWN_nameDef}体内流淌着被群星祝福的血脉。基因测序显示其细胞中含有未知的星尘催化剂，当{PAWN_possessive}站在夜空下时，皮肤会隐约泛出银河般的微光。古老的太空传说提及过这类存在——他们能在真空中漫步，因为宇宙本就是他们的故乡。</description>
+				<description>[PAWN_nameDef]是天生的太空住民。[PAWN_pronoun]在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」采矿效率+30%&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
 				<statOffsets>
-					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.9</VacuumResistance>
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
 					<!--真空抗性-->
 					<MiningSpeed>0.1</MiningSpeed>
 					<!--采矿速度系数-->
@@ -29,6 +29,54 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_LowGravityMining</hediffDef>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_SKSW</defName>
+		<degreeDatas>
+			<li>
+				<label>深空思维</label>
+				<description>[PAWN_nameDef]经历过太多亚光速航行，[PAWN_pronoun]的身体似乎已经适应了超长时间的太空旅行。钟慢效应在[PAWN_pronoun]身上体现的远比其他个体身上要敏感的多，尤其是在[PAWN_nameDef]脑子里面。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」不会遗忘知识&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FirmMemory</hediffDef>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	

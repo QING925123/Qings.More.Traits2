@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -210,7 +211,7 @@ namespace QING_Traits
                 return null;
 
             // 检查是否可以使用异常扩展的复制器
-            if (original.RaceProps.Humanlike && ModsConfig.AnomalyActive)
+            if (original.RaceProps.Humanlike && ModDetectionUtility.IsAnomalyActive)
             {
                 GameComponent_PawnDuplicator duplicator = Current.Game?.GetComponent<GameComponent_PawnDuplicator>();
                 if (duplicator != null)
@@ -366,7 +367,7 @@ namespace QING_Traits
 
             foreach (Trait trait in source.story.traits.allTraits)
             {
-                if (!ModsConfig.BiotechActive || trait.sourceGene == null)
+                if (!ModDetectionUtility.IsBiotechActive || trait.sourceGene == null)
                 {
                     destination.story.traits.GainTrait(new Trait(trait.def, trait.Degree, trait.ScenForced), false);
                 }
@@ -378,7 +379,7 @@ namespace QING_Traits
         /// </summary>
         private void CopyGenes(Pawn source, Pawn destination)
         {
-            if (!ModsConfig.BiotechActive || source.genes == null || destination.genes == null)
+            if (!ModDetectionUtility.IsBiotechActive || source.genes == null || destination.genes == null)
                 return;
 
             destination.genes.Xenogenes.Clear();
@@ -440,7 +441,7 @@ namespace QING_Traits
 
             destination.style.beardDef = source.style.beardDef;
 
-            if (ModsConfig.IdeologyActive)
+            if (ModDetectionUtility.IsIdeologyActive)
             {
                 destination.style.BodyTattoo = source.style.BodyTattoo;
                 destination.style.FaceTattoo = source.style.FaceTattoo;

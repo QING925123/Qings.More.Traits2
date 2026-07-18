@@ -40,6 +40,7 @@ namespace QING_Traits
     /// - PawnJobChecker：工作状态检测（是否有工作/是否被强制）
     /// - PawnSickChecker：生病状态检测
     /// - PawnNeedChecker：需求状态检测
+    /// - PawnSpaceHabitatChecker：太空环境检测（Odyssey DLC，检测是否在轨道/真空环境）
     /// - 以及其他30+种检测器...
     ///
     /// 使用示例（XML）：

@@ -337,13 +337,7 @@ namespace QING_Traits.PatchSystem.Event
                 // 当被执念目标受伤时，给施法者（病娇）添加战斗增益
                 TryTriggerProtectiveRage(__instance, dinfo);
 
-                // === 战斗伦理检测器桥接（新增）===
-                // 将伤害事件分发给所有注册的战斗伦理检测器
-                // 包括：攻击倒地单位、攻击平民、使用不道德武器等
-                if (dinfo.Instigator is Pawn attacker)
-                {
-                    CombatEthicsEventBridge.NotifyDamageDealt(attacker, __instance, dinfo);
-                }
+                
             }
 
             /// <summary>
@@ -633,7 +627,10 @@ namespace QING_Traits.PatchSystem.Event
                 if (map == null)
                     return;
 
-                foreach (var pawn in map.mapPawns.FreeColonistsSpawned)
+                // 【防御性修复】创建副本列表再遍历，防止研究完成时触发特性效果（如添加/移除hediff）
+                // 导致 FreeColonistsSpawned 集合被修改而抛出 InvalidOperationException
+                var colonists = map.mapPawns.FreeColonistsSpawned.ToList();
+                foreach (var pawn in colonists)
                 {
                     if (pawn.health?.hediffSet == null)
                         continue;

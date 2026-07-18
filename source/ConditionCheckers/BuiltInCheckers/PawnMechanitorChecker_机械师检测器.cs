@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -56,7 +57,7 @@ namespace QING_Traits.ConditionCheckers
         protected override bool DoCheck(ConditionCheckContext context)
         {
             // 检查Biotech DLC是否激活
-            if (RequireBiotech && !ModsConfig.BiotechActive)
+            if (RequireBiotech && !ModDetectionUtility.IsBiotechActive)
                 return false;
 
             if (context.Pawn == null)

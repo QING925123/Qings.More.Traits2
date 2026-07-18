@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -23,6 +24,9 @@ namespace QING_Traits
 
         // 日志开关
         public bool ShowDebugLog = false;
+
+        // 测试心情开关（默认关闭）
+        public bool EnableTestMood = false;
 
         // 特性槽位设置
         public int minTraitSlots = 2;
@@ -59,6 +63,7 @@ namespace QING_Traits
 
         // 特性通知设置
         public bool ShowTraitNotifications = true; // 是否显示特性通知
+        public bool ShowLegendaryCraftNotifications = true; // 是否显示传奇品质制作/建造消息
 
         // 特性价格偏移设置
         public bool DisableTraitPriceOffset = false; // 是否取消特性价格偏移
@@ -98,12 +103,14 @@ namespace QING_Traits
             base.ExposeData();
             Scribe_Collections.Look(ref TraitCommonalities, "TraitCommonalities", LookMode.Value, LookMode.Value);
             Scribe_Values.Look(ref ShowDebugLog, "ShowDebugLog", false);
+            Scribe_Values.Look(ref EnableTestMood, "EnableTestMood", false);
             Scribe_Values.Look(ref minTraitSlots, "minTraitSlots", 2);
             Scribe_Values.Look(ref maxTraitSlots, "maxTraitSlots", 3);
             Scribe_Values.Look(ref ColorSettingEnabled, "ColorSettingEnabled", false);
             Scribe_Values.Look(ref PriceSettingEnabled, "PriceSettingEnabled", false);
             Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", false);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
+            Scribe_Values.Look(ref ShowLegendaryCraftNotifications, "ShowLegendaryCraftNotifications", true);
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
             
             // 年龄分段特性设置序列化
@@ -563,7 +570,7 @@ namespace QING_Traits
             Dictionary<int, float> probabilities;
             
             // 根据年龄选择对应的设置
-            if (ModsConfig.BiotechActive)
+            if (ModDetectionUtility.IsBiotechActive)
             {
                 if (age < 1)
                 {

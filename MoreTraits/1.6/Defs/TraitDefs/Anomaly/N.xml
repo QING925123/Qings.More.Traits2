@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>洞察</label>
-				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt; - 能够看出“金属怪形”（异象dlc）&lt;/color&gt;</description>
+				<description>能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n&lt;color=#00FF00&gt; - 能够看出“金属怪形”（异象dlc）&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
 				<statFactors>
 					<ReadingSpeed>1.1</ReadingSpeed>
 					<!--阅读速度系数-->
@@ -31,17 +31,52 @@
 		<degreeDatas>
 			<li>
 				<label>凡人</label>
-				<description>{PAWN_nameDef}没有什么特别之处。他不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。</description>
+				<description>{PAWN_nameDef}没有什么特别之处。他不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
 				<statOffsets>
 				   <QING_EntityDamageFactor>0.1</QING_EntityDamageFactor>
 					<!-- 实体伤害乘数 -->
 					<MentalBreakThreshold>0.05</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
 				</statOffsets>
-				
 			</li>
 		</degreeDatas>
 	
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_ZNJP</defName>
+		<degreeDatas>
+			<li>
+				<label>罪孽祭品</label>
+				<description>[PAWN_nameDef]糟糕的人际关系让[PAWN_nameDef]和很多人都有嫌隙，这一切都导致最终[PAWN_nameDef]被推上了狂热的仪式祭典。当然这之前[PAWN_pronoun]做过很多错事，这让[PAWN_pronoun]身边所有人都异常怨恨[PAWN_nameDef]，以致于最终在边缘世界被通缉。\n\n&lt;color=#00FF00&gt; - 「祭牲」所有阵营友好度+3&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
+					<!-- 心灵仪式效果 -->
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+		</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 祭牲效果扩展：被献祭时全部阵营好感度+3 -->
+			<li Class="QING_Traits.TraitSacrificeEffectExtension">
+				<enableSacrificeEffects>true</enableSacrificeEffects>
+				<sacrificeEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>FactionGoodwill</rewardType>
+								<factionGoodwillChange>3</factionGoodwillChange>
+								<affectAllFactions>true</affectAllFactions>
+								<excludePermanentEnemy>true</excludePermanentEnemy>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的罪孽祭品效果触发！所有阵营好感度+3</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</sacrificeEffects>
+			</li>
+		</modExtensions>
 	</TraitDef>
 
 	

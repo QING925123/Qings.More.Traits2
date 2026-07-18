@@ -110,6 +110,113 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         protected static readonly Dictionary<string, Dictionary<int, int>> cooldownRecords = [];
 
+        // ========== 检测结果缓存（性能优化v3） ==========
+        // 核心思想：同一游戏Tick内，对同一Pawn的相同检测器检测结果是确定的
+        // 缓存Tick级别的检测结果，避免同一Tick内重复计算
+        // 典型场景：多个特性配置了相同的检测器，每次Tick都会多次调用Check方法
+
+        /// <summary>
+        /// 检测结果缓存：检测器ID -> (PawnID -> (Tick, 结果))
+        /// 每Tick自动失效，下一Tick重新计算
+        /// </summary>
+        protected static readonly Dictionary<string, Dictionary<int, (int tick, bool result)>> resultCache = [];
+
+        /// <summary>
+        /// 上次清理缓存的Tick
+        /// </summary>
+        private static int lastCacheCleanupTick = -1;
+
+        /// <summary>
+        /// 尝试从缓存获取检测结果
+        /// </summary>
+        /// <param name="pawnId">Pawn ID</param>
+        /// <param name="result">输出：缓存的结果</param>
+        /// <returns>是否命中缓存</returns>
+        protected bool TryGetCachedResult(int pawnId, out bool result)
+        {
+            result = false;
+
+            int currentTick = Find.TickManager?.TicksGame ?? -1;
+            if (currentTick < 0) return false;
+
+            if (!resultCache.TryGetValue(CheckerId, out var pawnCache))
+                return false;
+
+            if (!pawnCache.TryGetValue(pawnId, out var cached))
+                return false;
+
+            // 同一Tick内的缓存有效
+            if (cached.tick == currentTick)
+            {
+                result = cached.result;
+                return true;
+            }
+
+            // 缓存过期，移除
+            pawnCache.Remove(pawnId);
+            return false;
+        }
+
+        /// <summary>
+        /// 保存检测结果到缓存
+        /// </summary>
+        /// <param name="pawnId">Pawn ID</param>
+        /// <param name="result">检测结果</param>
+        protected void CacheResult(int pawnId, bool result)
+        {
+            int currentTick = Find.TickManager?.TicksGame ?? -1;
+            if (currentTick < 0) return;
+
+            if (!resultCache.TryGetValue(CheckerId, out var pawnCache))
+            {
+                pawnCache = [];
+                resultCache[CheckerId] = pawnCache;
+            }
+
+            pawnCache[pawnId] = (currentTick, result);
+        }
+
+        /// <summary>
+        /// 清理过期的结果缓存
+        /// 每游戏天清理一次，移除所有过期的缓存条目
+        /// </summary>
+        public static void CleanupResultCache()
+        {
+            int currentTick = Find.TickManager?.TicksGame ?? -1;
+            if (currentTick < 0) return;
+
+            // 每60000Tick（1游戏天）清理一次
+            if (lastCacheCleanupTick >= 0 && currentTick - lastCacheCleanupTick < 60000)
+                return;
+
+            lastCacheCleanupTick = currentTick;
+
+            // 清理所有过期的缓存条目
+            foreach (var checkerId in resultCache.Keys.ToList())
+            {
+                var pawnCache = resultCache[checkerId];
+                var expiredIds = new List<int>();
+
+                foreach (var kv in pawnCache)
+                {
+                    if (currentTick - kv.Value.tick > 600)  // 超过10秒的缓存直接清理
+                    {
+                        expiredIds.Add(kv.Key);
+                    }
+                }
+
+                foreach (var id in expiredIds)
+                {
+                    pawnCache.Remove(id);
+                }
+
+                if (pawnCache.Count == 0)
+                {
+                    resultCache.Remove(checkerId);
+                }
+            }
+        }
+
         /// <summary>
         /// 检查是否在冷却中
         /// </summary>
@@ -292,6 +399,10 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 执行条件检测（核心方法）
         /// 包含冷却检查、过滤检查和实际检测
+        /// 
+        /// 性能优化v3：添加Tick级结果缓存
+        /// - 同一Tick内对同一Pawn的相同检测器检测结果直接从缓存读取
+        /// - 典型场景：多个特性配置相同检测器时，避免重复计算
         /// </summary>
         public bool Check(ConditionCheckContext context)
         {
@@ -301,17 +412,35 @@ namespace QING_Traits.ConditionCheckers
             if (context?.Pawn == null)
                 return false;
 
+            // ✅ v3优化：优先尝试从缓存读取结果
+            // 同一Tick内对同一Pawn的重复检测直接返回缓存结果
+            int pawnId = context.Pawn.thingIDNumber;
+            if (TryGetCachedResult(pawnId, out bool cachedResult))
+            {
+                context.IsConditionMet = cachedResult;
+                return cachedResult;
+            }
+
             // 检查冷却
             if (IsInCooldown(context.Pawn))
+            {
+                CacheResult(pawnId, false);
                 return false;
+            }
 
             // 检查过滤条件
             if (!PassesFilter(context.Pawn))
+            {
+                CacheResult(pawnId, false);
                 return false;
+            }
 
             // 执行实际检测
             bool result = DoCheck(context);
             context.IsConditionMet = result;
+
+            // ✅ v3优化：将结果写入缓存
+            CacheResult(pawnId, result);
 
             return result;
         }

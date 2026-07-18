@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--========================================================= 道具交互与派系限制 ==========================================================-->
+	<QING_TraitItem_HumanOnly>仅能对人类使用。</QING_TraitItem_HumanOnly>
+	<QING_TraitItem_ColonistOrPrisonerOnly>该物品只能对殖民者或囚犯使用。</QING_TraitItem_ColonistOrPrisonerOnly>
+	<QING_TraitItem_NonHostileOnly>只能对不敌对的目标使用。</QING_TraitItem_NonHostileOnly>
+	<QING_TraitItem_NoValidTraits>目标没有可提取的特性（基因特性不可提取）。</QING_TraitItem_NoValidTraits>
+	<QING_TraitItem_PrepareInject>准备将 {0} 特性注入到 {1}</QING_TraitItem_PrepareInject>
+	<QING_TraitItem_NoTraits>目标没有特性。</QING_TraitItem_NoTraits>
+	<QING_TraitItem_InvalidTarget>无效的目标。</QING_TraitItem_InvalidTarget>
+	<QING_TraitItem_AlreadyHasTrait>目标已有该特性。</QING_TraitItem_AlreadyHasTrait>
+	<QING_TraitItem_ConflictTrait>目标已有同类型的特性（不同等级）。</QING_TraitItem_ConflictTrait>
+	<QING_TraitItem_ConflictWithTrait>{0} 与 {1} 冲突，无法执行注入。</QING_TraitItem_ConflictWithTrait>
+	
+	<!-- 特性提取相关消息 -->
+	<QING_Message_ExtractSuccess>{0} 成功从 {1} 提取了 {2} 特性。</QING_Message_ExtractSuccess>
+	<QING_Message_ExtractFail_NoTrait>提取失败：目标特性已消失。</QING_Message_ExtractFail_NoTrait>
+	
+	<!-- 特性注入相关消息 -->
+	<QING_Message_InjectSuccess>{0} 成功向 {1} 注入了 {2} 特性。</QING_Message_InjectSuccess>
+	
+	<!-- 特性移除相关消息 -->
+	<QING_Message_PrepareRemove>准备移除 {0} 的 {1} 特性。</QING_Message_PrepareRemove>
+	<QING_Message_RemoveSuccess>{0} 成功移除了 {1} 的 {2} 特性。</QING_Message_RemoveSuccess>
+	<QING_Message_RemoveFail_NoTrait>移除失败：特性已不存在。</QING_Message_RemoveFail_NoTrait>
+	
+	<!-- 特性突变相关消息 -->
+	<QING_Message_PrepareMutate>准备对 {0} 使用特性突变剂。</QING_Message_PrepareMutate>
+	<QING_Message_MutateSuccess>{0} 的遗传信息发生突变，获得了特性：{1}</QING_Message_MutateSuccess>
+	<QING_Message_MutateFail_NoSequences>突变剂失效：未检测到遗传序列。</QING_Message_MutateFail_NoSequences>
+	<QING_Message_MutateFail_Stable>{0} 的基因过于稳定，预选的突变序列均已存在或冲突。</QING_Message_MutateFail_Stable>
+	
+	<!-- 超凡提取器相关消息 -->
+	<QING_Message_ArchoLocking>超凡提取器已锁定 {0} 的 {1} 序列，正在解析...</QING_Message_ArchoLocking>
+	<QING_Message_ArchoInjecting>超凡提取器正在向 {0} 注入 {1} 序列...</QING_Message_ArchoInjecting>
+	
+	<!-- 特性突变剂 -->
+	<QING_Inspector_MutateSequences>包含特性序列: </QING_Inspector_MutateSequences>
+	<QING_Inspector_MutatePotentialTitle>该突变剂可能诱发的特性：</QING_Inspector_MutatePotentialTitle>
+	<QING_Inspector_MutateTraitLabel>特性：</QING_Inspector_MutateTraitLabel>
+	
+	<!-- 特性复制剂 -->
+	<QING_Inspector_CopiedTraitLabel>已复制特性：</QING_Inspector_CopiedTraitLabel>
+	<QING_Command_CopyTrait>复制特性</QING_Command_CopyTrait>
+	<QING_Command_CopyTraitDesc>选择一个目标复制特性（不移除原特性）</QING_Command_CopyTraitDesc>
+	<QING_Targeter_CopyTrait>选择一个目标复制特性</QING_Targeter_CopyTrait>
+	<QING_Dialog_CopyTraitHint>点击一个角色选择要复制的特性</QING_Dialog_CopyTraitHint>
+	<QING_Message_CopySuccess>{0} 成功从 {1} 复制了 {2} 特性。</QING_Message_CopySuccess>
+	<QING_Message_CopyFail_NoTrait>复制失败：目标特性已消失。</QING_Message_CopyFail_NoTrait>
+	
+	<!-- 特性磁盘翻译 / Trait Disk Translations -->
+	<QING_TraitDisk_InspectInfo>内置特性：{0}</QING_TraitDisk_InspectInfo>
+	<QING_TraitDisk_RarityLabel>稀有度：</QING_TraitDisk_RarityLabel>
+	<QING_TraitDisk_BuiltInTraitTitle>内置特性信息</QING_TraitDisk_BuiltInTraitTitle>
+	<QING_TraitDisk_SkillGains>技能加成</QING_TraitDisk_SkillGains>
+	<QING_TraitDisk_ConflictWarning>⚠ 冲突警告：与以下特性冲突 - {0}</QING_TraitDisk_ConflictWarning>
+	<QING_TraitDisk_Error_NoTrait>错误：该磁盘未包含有效特性数据</QING_TraitDisk_Error_NoTrait>
+	<QING_TraitDisk_AlreadyHasError>{0}已经拥有 {1} 特性，无法重复获取</QING_TraitDisk_AlreadyHasError>
+	<QING_TraitDisk_ConflictError>{0} 与目标现有的特性冲突：{1}\n请先移除冲突特性后再使用</QING_TraitDisk_ConflictError>
+	<QING_TraitDisk_SuccessMessage>{0} 使用了特性磁盘，获得了新特性：{1}</QING_TraitDisk_SuccessMessage>
+	<QING_TraitDisk_PrepareMessage>准备对 {0} 使用特性磁盘</QING_TraitDisk_PrepareMessage>
+	<QING_TraitDisk_MarketValueExplanation>特性磁盘价值: {0} 银</QING_TraitDisk_MarketValueExplanation>
+	
+	<!-- 描述占位符替换 -->
+	<QING_Placeholder_PawnNameDef>该角色</QING_Placeholder_PawnNameDef>
+	<QING_Placeholder_PawnPronoun>他</QING_Placeholder_PawnPronoun>
+	<QING_Placeholder_PawnPossessive>他的</QING_Placeholder_PawnPossessive>
+	<QING_Placeholder_PawnObjective>他</QING_Placeholder_PawnObjective>
+	<QING_Status_Empty>空</QING_Status_Empty>
+
+	<!-- 特性宏扫描站 / Trait Macro Scanner -->
+	<QING_TraitMacroScanner_Inactive>已停用（其他宏扫描站正在工作）</QING_TraitMacroScanner_Inactive>
+	<QING_TraitMacroScanner_TraitBreakdown>特性总量：{0}（殖民者 {1} | 奴隶/囚犯 {2}）</QING_TraitMacroScanner_TraitBreakdown>
+	<QING_TraitMacroScanner_DailyOutput>每日产出：{0} 份高级数据记录</QING_TraitMacroScanner_DailyOutput>
+	<QING_TraitMacroScanner_NextOutput>下次产出：{0} 小时后</QING_TraitMacroScanner_NextOutput>
+	<QING_TraitMacroScanner_Ready>产出已就绪</QING_TraitMacroScanner_Ready>
+	
+	<!-- 特性数据包 -->
+	<QING_TraitDataPack_RarityInfo>数据包稀有度：{0}</QING_TraitDataPack_RarityInfo>
+	<QING_TraitDataPack_PrepareMessage>准备对 {0} 使用特性数据包</QING_TraitDataPack_PrepareMessage>
+	<QING_TraitDataPack_SuccessMessage>{0} 使用了特性数据包，获得了新特性：{1}</QING_TraitDataPack_SuccessMessage>
+	<QING_TraitDataPack_NoTraitFound>未找到符合该数据包稀有度级别的有效特性。</QING_TraitDataPack_NoTraitFound>
+
+	<!-- 特性提纯剂 -->
+	<QING_TraitPurifier_PrepareMessage>准备对 {0} 使用特性提纯剂</QING_TraitPurifier_PrepareMessage>
+	<QING_TraitPurifier_AllTraitsRemoved>{0} 的所有特性已被移除</QING_TraitPurifier_AllTraitsRemoved>
+	<QING_TraitPurifier_SuccessMessage>{0} 使用了特性提纯剂，获得了新特性：{1}</QING_TraitPurifier_SuccessMessage>
+	<QING_TraitPurifier_NoRTraitFound>{0} 提纯失败：未找到可用的R级特性</QING_TraitPurifier_NoRTraitFound>
+	
+	<!-- 通用动作 -->
+	<QING_Action_Copy>复制</QING_Action_Copy>
+	<QING_Action_Extract>提取</QING_Action_Extract>
+	<QING_Action_Remove>移除</QING_Action_Remove>
+	
+	<!-- 神经接口插槽 / Neural Interface Slot -->
+	<QING_NeuralInterfaceSlot_Label>神经接口插槽</QING_NeuralInterfaceSlot_Label>
+	<QING_NeuralInterfaceSlot_Desc>一种先进的神经接口装置，安装在腰带上。空置时可以从其他角色身上复刻特性，搭载后会让佩戴者获得该特性。脱下装备或手动移除特性后需要等待冷却时间才能再次使用。</QING_NeuralInterfaceSlot_Desc>
+	<QING_Action_CopyTrait>复刻特性</QING_Action_CopyTrait>
+	<QING_Action_CopyTrait_Desc>从其他角色身上复刻一个特性到神经接口插槽</QING_Action_CopyTrait_Desc>
+	<QING_Action_RemoveMappedTrait>移除映射特性</QING_Action_RemoveMappedTrait>
+	<QING_Action_RemoveMappedTrait_Desc>移除当前搭载的特性并进入冷却</QING_Action_RemoveMappedTrait_Desc>
+	<QING_Confirm_RemoveMappedTrait_Title>确认移除特性</QING_Confirm_RemoveMappedTrait_Title>
+	<QING_Confirm_RemoveMappedTrait>确定要移除 {0} 特性吗？移除后将进入 15 天冷却时间。</QING_Confirm_RemoveMappedTrait>
+	<QING_Message_RemoveMappedTraitSuccess>{0} 移除了 {1} 特性，神经接口插槽进入冷却。</QING_Message_RemoveMappedTraitSuccess>
+	<QING_Message_CooldownActive>冷却中，还需等待 {0} 天。</QING_Message_CooldownActive>
+	<QING_Message_NotEmpty>神经接口插槽已搭载特性，无法复刻新特性。</QING_Message_NotEmpty>
+	
+	<!-- 骨头钥匙相关 -->
+	<QING_BoneKey_SufferingPointsGained>获得{0}苦难点</QING_BoneKey_SufferingPointsGained>
+	<QING_BoneKey_SufferingPointsReason>使用骨头钥匙</QING_BoneKey_SufferingPointsReason>
+	<QING_BoneKey_Used>{0}使用了骨头钥匙,触发了苦难事件并获得300苦难点。</QING_BoneKey_Used>
+	
+	<!-- 染血鸦羽相关 -->
+	<QING_BloodyRavenFeather.label>染血鸦羽</QING_BloodyRavenFeather.label>
+	<QING_BloodyRavenFeather.description>从鸦群身上采集的羽毛，染着不祥的血色。这种材料比敲击兽皮革更加坚韧，散发着神秘的黑暗气息。用于制作最高品质的装备。</QING_BloodyRavenFeather.description>
+
+	<!-- 数据包封装机 / Data Pack Encapsulator -->
+	<QING_TraitDataPackEncapsulator.label>数据包封装机</QING_TraitDataPackEncapsulator.label>
+	<QING_TraitDataPackEncapsulator.description>一台专门用于将特性修饰数据封装为标准特性数据包的高精度设备。能够将原始特性数据压缩编码为即插即用的数据包，支持劣等(B)、普通(N)、稀有(R)三个等级的数据包制作。</QING_TraitDataPackEncapsulator.description>
+
+	<!-- 建筑标签页 / Designation Category -->
+	<QING_TraitFacilities.label>特性修饰</QING_TraitFacilities.label>
+
+	<!-- 数据贸易通讯台 / Data Trade Station -->
+	<QING_TraitTradeStation.label>数据贸易通讯台</QING_TraitTradeStation.label>
+	<QING_TraitTradeStation.description>一台连接至特性数据网络的贸易通讯终端。能够扫描殖民地储存区中的特性修饰数据和高级数据记录，并通过专有通讯信道与地下贸易网络建立连接。消耗特性数据可兑换各类物资、稀有品和特性数据包。</QING_TraitTradeStation.description>
+
+	<!-- 数据贸易通讯台 - Gizmo按钮 -->
+	<QING_TraitTradeStation_OpenLabel>打开贸易</QING_TraitTradeStation_OpenLabel>
+	<QING_TraitTradeStation_OpenDesc>打开数据贸易通讯台，查看可兑换的物资列表。</QING_TraitTradeStation_OpenDesc>
+
+	<!-- 数据贸易通讯台 - 窗口 -->
+	<QING_TraitTradeStation_NoMap>没有可用的地图。</QING_TraitTradeStation_NoMap>
+	<QING_TraitTradeStation_NoData>贸易系统未配置，请检查 QING_TradeTabDef 和 QING_TradeCurrencyDef 的 XML 配置。</QING_TraitTradeStation_NoData>
+	<QING_TraitTradeStation_NoBeacon>需要已通电的轨道贸易信标才能进行数据贸易。</QING_TraitTradeStation_NoBeacon>
+
+	<!-- 数据贸易通讯台 - 按钮 -->
+	<QING_TraitTradeStation_Exchange>兑换</QING_TraitTradeStation_Exchange>
+	<QING_TraitTradeStation_NotEnough>数据不足</QING_TraitTradeStation_NotEnough>
+
+	<!-- 数据贸易通讯台 - 消息 -->
+	<QING_TraitTradeStation_ExchangeSuccess>成功兑换 {0} x{1}！</QING_TraitTradeStation_ExchangeSuccess>
+
+	<!-- 生体发电机 / Bio Generator -->
+	<QING_BioGenerator_SelectPawn>选择置入</QING_BioGenerator_SelectPawn>
+	<QING_BioGenerator_SelectPawnDesc>选择一个殖民者将其装入生体发电机，装入后生理需求将被冻结并根据特性稀有度产生电力。</QING_BioGenerator_SelectPawnDesc>
+	<QING_BioGenerator_Eject>弹出</QING_BioGenerator_Eject>
+	<QING_BioGenerator_EjectDesc>将躺在内部的殖民者弹出，移除休眠状态并施加低温休眠症惩罚。</QING_BioGenerator_EjectDesc>
+	<QING_BioGenerator_ColonistOnly>只有殖民者才能使用生体发电机。</QING_BioGenerator_ColonistOnly>
+	<QING_BioGenerator_Occupant>躺入者：{0}</QING_BioGenerator_Occupant>
+	<QING_BioGenerator_PowerOutput>预计电力输出：{0}W</QING_BioGenerator_PowerOutput>
+	<QING_BioGenerator_Empty>空置 - 需要装入殖民者以产生电力</QING_BioGenerator_Empty>
+
+	<!-- 基础生体电池 -->
+	<QING_BasicBioBattery_ColonistOnly>只有殖民者才能使用基础生体电池。</QING_BasicBioBattery_ColonistOnly>
+	<QING_BasicBioBattery_Occupant>躺入者：{0}</QING_BasicBioBattery_Occupant>
+	<QING_BasicBioBattery_PowerOutput>预计电力输出：{0}W</QING_BasicBioBattery_PowerOutput>
+	<QING_BasicBioBattery_Empty>空置 - 需要装入殖民者以产生电力</QING_BasicBioBattery_Empty>
+	<QING_BasicBioBattery_SelectPawn>选择置入</QING_BasicBioBattery_SelectPawn>
+	<QING_BasicBioBattery_SelectPawnDesc>选择一个殖民者装入电池</QING_BasicBioBattery_SelectPawnDesc>
+	<QING_BasicBioBattery_Eject>弹出</QING_BasicBioBattery_Eject>
+	<QING_BasicBioBattery_EjectDesc>将殖民者从电池中弹出</QING_BasicBioBattery_EjectDesc>
+
+	<!-- 生体休眠 Hediff -->
+	<QING_BioGeneratorStasis.label>生体休眠</QING_BioGeneratorStasis.label>
+	<QING_BioGeneratorStasis.description>该角色正处于生物发电机的休眠状态中，所有生理需求已被冻结。</QING_BioGeneratorStasis.description>
+
+	<!-- 共鸣场发生器 -->
+	<QING_ResonanceFieldGenerator.label>共鸣场发生器</QING_ResonanceFieldGenerator.label>
+	<QING_ResonanceFieldGenerator.description>一座高耸的塔状建筑，能够在整个殖民地范围内创建特性共鸣场。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。</QING_ResonanceFieldGenerator.description>
+	<QING_Resonance_InsertSlot>置入插槽</QING_Resonance_InsertSlot>
+	<QING_Resonance_InsertSlotDesc>选择一个神经接口插槽置入共鸣场发生器，开始广播特性给所有殖民者</QING_Resonance_InsertSlotDesc>
+	<QING_Resonance_EjectSlot>弹出插槽</QING_Resonance_EjectSlot>
+	<QING_Resonance_EjectSlotDesc>弹出当前插槽，移除所有殖民者身上的广播特性并进入冷却</QING_Resonance_EjectSlotDesc>
+	<QING_Resonance_Empty>未装入插槽 - 需要置入神经接口插槽以启动广播</QING_Resonance_Empty>
+	<QING_Resonance_InstalledSlot>已安装：{0}</QING_Resonance_InstalledSlot>
+	<QING_Resonance_Broadcasting>正在广播中 - 影响人数：{0}</QING_Resonance_Broadcasting>
+	<QING_Resonance_SlotAlreadyInserted>共鸣场发生器已装有插槽。</QING_Resonance_SlotAlreadyInserted>
+	<QING_Resonance_InsertSuccess>{0} 已被置入共鸣场发生器，特性广播已启动。</QING_Resonance_InsertSuccess>
+	<QING_Resonance_ConfirmEject>确定要弹出插槽吗？当前广播的特性为「{0}」，弹出后所有殖民者将失去该特性，且发生器将进入5天冷却时间。</QING_Resonance_ConfirmEject>
+	<QING_Resonance_EjectSuccess>插槽已弹出，所有殖民者身上的广播特性已被移除。共鸣场发生器进入冷却状态。</QING_Resonance_EjectSuccess>
+	<QING_Resonance_InsertToGenerator>置入共鸣场发生器</QING_Resonance_InsertToGenerator>
+	<QING_Resonance_GeneratorHasSlot>共鸣场发生器已装有插槽</QING_Resonance_GeneratorHasSlot>
+	<QING_Resonance_NoAvailableSlots>没有可用的神经接口插槽</QING_Resonance_NoAvailableSlots>
+	<QING_Resonance_NoAvailableHaulers>没有空闲的殖民者可以搬运</QING_Resonance_NoAvailableHaulers>
+	<QING_Resonance_HaulingStarted>{0} 正在被 {1} 搬运到共鸣场发生器</QING_Resonance_HaulingStarted>
+	<QING_Resonance_MultipleGeneratorsWarning>&lt;color=red&gt;警告：检测到多座共鸣场发生器！所有发生器将不会生效，请只保留一座。&lt;/color&gt;</QING_Resonance_MultipleGeneratorsWarning>
+
+	<!-- 活体数据采集手术 / Live Data Extraction Surgery -->
+	<QING_ExtractLiveData_Success>成功从 {0} 身上采集了活体数据，获得15点特性修饰数据。</QING_ExtractLiveData_Success>
+	<QING_ExtractLiveData_Failed>从 {0} 身上采集活体数据失败，目标存活但受到严重伤害。</QING_ExtractLiveData_Failed>
+</LanguageData>

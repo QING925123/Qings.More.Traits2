@@ -150,4 +150,15 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip>
 	<QING_PlantMature_PartialMessage>{0} has boosted {1} plants' growth by {2}%!</QING_PlantMature_PartialMessage>
 	<QING_PlantMature_SingleMessage>{0} growth increased by {1}%</QING_PlantMature_SingleMessage>
 	<QING_PlantMature_NoPlants>No plants to mature in this area.</QING_PlantMature_NoPlants>
+
+	<!-- Psychic Intervention Ability -->
+	<QING_PsychicIntervention_Applied>{0} used Psychic Intervention on {1}, calming their turbulent emotions</QING_PsychicIntervention_Applied>
+	<QING_PsychicIntervention_Hostile>Cannot use Psychic Intervention on hostile targets</QING_PsychicIntervention_Hostile>
+	<QING_PsychicIntervention_Tooltip>Ends target's mental break\nGrants +20 mood for 3 days\nCooldown: 10 days\nRange: 19.9 cells</QING_PsychicIntervention_Tooltip>
+	<!-- Grant Thought component generic error -->
+	<QING_GrantThought_InvalidConfig>Grant Thought component misconfigured: no valid thoughtDefName specified</QING_GrantThought_InvalidConfig>
+
+	<!-- Spirit Dive Ability -->
+	<QING_AbilityRandomHediff_CasterInvalid>Caster is invalid</QING_AbilityRandomHediff_CasterInvalid>
+	<QING_AbilityRandomHediff_GainMessage>{0} used "{1}" and gained "{2}"</QING_AbilityRandomHediff_GainMessage>
 </LanguageData>

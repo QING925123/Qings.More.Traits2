@@ -23,6 +23,9 @@ namespace QING_Traits
         {
             if (pawn == null || trait == null) return;
             TryDispatch(pawn, trait, w => w.OnAddTrait(pawn, trait));
+
+            if (TraitWorkerRegistry.TraitDefHasAnyTickWorker(trait.def))
+                GameComponent_TraitWorkerTicker.RegisterActivePawn(pawn);
         }
 
         /// <summary>
@@ -33,6 +36,9 @@ namespace QING_Traits
         {
             if (pawn == null || trait == null) return;
             TryDispatch(pawn, trait, w => w.OnRemoveTrait(pawn, trait));
+
+            if (TraitWorkerRegistry.TraitDefHasAnyTickWorker(trait.def))
+                GameComponent_TraitWorkerTicker.ReevaluateActiveStatus(pawn);
         }
 
         /// <summary>

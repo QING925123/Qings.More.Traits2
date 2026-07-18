@@ -64,7 +64,15 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn?.Map == null)
                 return false;
 
-            WeatherDef curWeather = context.Pawn.Map.weatherManager.curWeather;
+            // ✅ v3性能优化：优先使用Map级别天气缓存
+            // 从GameComponent缓存读取，避免每个Pawn都重复访问weatherManager
+            WeatherDef curWeather = GameComponent_HediffExtension.GetMapWeather(context.Pawn.Map);
+
+            // 缓存不可用时回退到直接访问
+            if (curWeather == null)
+            {
+                curWeather = context.Pawn.Map.weatherManager.curWeather;
+            }
 
             switch (Mode)
             {

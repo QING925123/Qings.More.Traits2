@@ -46,6 +46,8 @@
 			<li>ResourcesRaw</li>
 		</thingCategories>
 
+		<tradeability>None</tradeability>
+
 	</ThingDef>
 	
 	<!-- 特性提取剂 -->
@@ -341,9 +343,6 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -397,9 +396,7 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
+
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -453,9 +450,7 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
+
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -509,9 +504,7 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
+
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -565,9 +558,7 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
+
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -621,9 +612,7 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-    <thingSetMakerTags>
-      <li>RewardStandardHighFreq</li>
-    </thingSetMakerTags>
+
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">

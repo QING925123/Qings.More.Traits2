@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       异象DLC联动科技：人牲献祭
+       设计意图：
+       - 放入异象(Anomaly)科技标签页，需要30点基础异常研究
+       - 研究完成后解锁仪式「献祭仪典」
+       - 这是与异象DLC的首次联动内容
+
+       格式参考：Anomaly DLC本体 ResearchProjects_Anomaly.xml
+       使用 knowledgeCost + knowledgeCategory 而非 baseCost
+       ============================================================ -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>QING_HumanSacrifice</defName>
+    <label>人牲献祭</label>
+    <description>以活人之血肉为祭品，换取物质世界的回馈。这是一门被遗忘的黑暗艺术，只有最疯狂或最绝望的殖民者才会尝试。\n\n献祭一个人的灵魂，将其市场价值转化为等量的白银——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。</description>
+    <!-- 放入异象科技标签页 -->
+    <tab>Anomaly</tab>
+    <!-- 前置科技：需要先研究虚空扰动（心灵仪式举办点） -->
+    <prerequisites>
+      <li>BasicPsychicRituals</li>
+    </prerequisites>
+    <!-- 30点基础异常研究（knowledgeCost，不是baseCost！） -->
+    <knowledgeCost>30</knowledgeCost>
+    <!-- 研究类别：Basic（基础）或 Advanced（高级） -->
+    <knowledgeCategory>Basic</knowledgeCategory>
+    <!-- 科技树位置 -->
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+    <!-- 研究描述规则（用于生成研究员对话文本） -->
+    <generalRules>
+      <rulesStrings>
+        <li>subject->human sacrifice</li>
+        <li>subject->blood offering to the void</li>
+        <li>subject_story->studied forbidden rituals on a deathworld cult site</li>
+        <li>subject_story->witnessed a void communion ritual gone wrong</li>
+        <li>subject_story->researched the exchange of life force for material wealth</li>
+        <li>subject_gerund->preparing a human sacrifice</li>
+        <li>subject_gerund->offering life to the void</li>
+      </rulesStrings>
+    </generalRules>
+  </ResearchProjectDef>
+
+</Defs>

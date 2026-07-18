@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--================================================================= 能力 ============================================================-->
+	<!-- 晶化护盾技能 -->
+	<QING_CrystalShield.MustSelectPawn>必须选择一个友方角色</QING_CrystalShield.MustSelectPawn>
+	<QING_CrystalShield.MustTargetFriendly>只能对友方角色使用</QING_CrystalShield.MustTargetFriendly>
+	<QING_CrystalShield.TargetDead>目标已经死亡</QING_CrystalShield.TargetDead>
+	<QING_CrystalShield.AlreadyHasShield>目标已经有晶化护盾效果</QING_CrystalShield.AlreadyHasShield>
+	<QING_CrystalShield.Applied>晶化护盾已施加</QING_CrystalShield.Applied>
+	<QING_CrystalShield.Description>为友方角色施加一个临时的晶化护盾，晶化值100/100</QING_CrystalShield.Description>
+	
+	<!-- 痛楚嫁接技能 -->
+	<PainGraft_NoTarget>必须选择一个生物目标</PainGraft_NoTarget>
+	<PainGraft_TargetAlreadyLinked>目标已经在痛楚嫁接连接中</PainGraft_TargetAlreadyLinked>
+	<PainGraft_CasterAlreadyLinked>你已经在一个痛楚嫁接连接中</PainGraft_CasterAlreadyLinked>
+	<PainGraft_NoWounds>你没有可以转移的伤口</PainGraft_NoWounds>
+	<PainGraft_Started>痛楚嫁接开始</PainGraft_Started>
+	<PainGraft_ConnectionEstablished>痛苦连接建立</PainGraft_ConnectionEstablished>
+	<PainGraft_Ended>痛楚嫁接结束</PainGraft_Ended>
+	<PainGraft_ConnectionBroken>痛苦连接断开</PainGraft_ConnectionBroken>
+	<PainGraft_WoundTransferredMinus>-伤口</PainGraft_WoundTransferredMinus>
+	<PainGraft_WoundTransferredPlus>+伤口</PainGraft_WoundTransferredPlus>
+	<PainGraft_FreshAmputationTransferred>新鲜断肢已转移</PainGraft_FreshAmputationTransferred>
+	<PainGraft_PainStrippedApplied>苦痛剥离已生效</PainGraft_PainStrippedApplied>
+	<PainGraft_PainErosionApplied>苦痛侵蚀已生效</PainGraft_PainErosionApplied>
+	<PainGraft_WoundAmplified>伤口已被放大！</PainGraft_WoundAmplified>
+	<PainGraft_LimbRestored>肢体已恢复</PainGraft_LimbRestored>
+	<PainGraft_LimbLost>肢体已丢失</PainGraft_LimbLost>
+	
+	<!-- 始源驯化技能 -->
+	<QING_PrimalTaming_CasterDead>施法者已死亡</QING_PrimalTaming_CasterDead>
+	<QING_PrimalTaming_TargetDead>目标已死亡</QING_PrimalTaming_TargetDead>
+	<QING_PrimalTaming_DifferentMap>施法者与目标不在同一地图</QING_PrimalTaming_DifferentMap>
+	<QING_PrimalTaming_NotInsect>{0}不是虫族生物</QING_PrimalTaming_NotInsect>
+	<QING_PrimalTaming_AlreadyTamed>{0}已经被驯服</QING_PrimalTaming_AlreadyTamed>
+	<QING_PrimalTaming_Hostile>{0}处于敌对状态，无法驯服</QING_PrimalTaming_Hostile>
+	<QING_PrimalTaming_Success>{0}成功驯服了{1}</QING_PrimalTaming_Success>
+	<QING_PrimalTaming_Mote>已驯服</QING_PrimalTaming_Mote>
+	<QING_PrimalTaming_Tooltip>强制驯服非敌对状态的虫族生物\n范围: {0}格\n</QING_PrimalTaming_Tooltip>
+	
+	<!-- 灵视技能 -->
+	<QING_SpiritSight_CasterDead>施法者已死亡</QING_SpiritSight_CasterDead>
+	<QING_SpiritSight_NoMap>施法者不在地图上</QING_SpiritSight_NoMap>
+	<QING_SpiritSight_InvalidLocation>无效的目标位置</QING_SpiritSight_InvalidLocation>
+	<QING_SpiritSight_Success>{0}使用了灵视，揭示了隐藏区域</QING_SpiritSight_Success>
+	<QING_SpiritSight_Mote>迷雾已散</QING_SpiritSight_Mote>
+	<QING_SpiritSight_Tooltip>清除指定区域的战争迷雾\n揭示半径: {0}格\n</QING_SpiritSight_Tooltip>
+	
+	<!-- 时空加速技能 -->
+	<QING_TimeAcceleration_CasterDead>施法者已死亡</QING_TimeAcceleration_CasterDead>
+	<QING_TimeAcceleration_MustTargetPawn>必须选择一个角色作为目标</QING_TimeAcceleration_MustTargetPawn>
+	<QING_TimeAcceleration_MustTargetFriendly>只能对友方单位使用</QING_TimeAcceleration_MustTargetFriendly>
+	<QING_TimeAcceleration_TargetDead>目标已死亡</QING_TimeAcceleration_TargetDead>
+	<QING_TimeAcceleration_NoAbilities>目标没有技能系统</QING_TimeAcceleration_NoAbilities>
+	<QING_TimeAcceleration_NoCooldowns>目标没有处于冷却中的技能</QING_TimeAcceleration_NoCooldowns>
+	<QING_TimeAcceleration_Success>{0}对{1}使用了时空加速，清除了{2}个技能的冷却</QING_TimeAcceleration_Success>
+	<QING_TimeAcceleration_Mote>时间加速</QING_TimeAcceleration_Mote>
+	<QING_TimeAcceleration_Tooltip>清除目标所有技能的冷却时间\n处于冷却中的技能数: {0}</QING_TimeAcceleration_Tooltip>
+	<QING_TimeAcceleration_TooltipNoCooldown>目标没有处于冷却中的技能</QING_TimeAcceleration_TooltipNoCooldown>
+	
+	<!-- 召唤商队技能 -->
+	<QING_SummonCaravan_CasterDead>施法者已死亡</QING_SummonCaravan_CasterDead>
+	<QING_SummonCaravan_NoMap>施法者不在地图上</QING_SummonCaravan_NoMap>
+	<QING_SummonCaravan_NoFaction>没有找到可用的派系</QING_SummonCaravan_NoFaction>
+	<QING_SummonCaravan_NoTraderKind>{0}没有可用的商队类型</QING_SummonCaravan_NoTraderKind>
+	<QING_SummonCaravan_Failed>召唤商队失败</QING_SummonCaravan_Failed>
+	<QING_SummonCaravan_Success>{0}成功召唤了来自{1}的商队</QING_SummonCaravan_Success>
+	<QING_SummonCaravan_Tooltip>召唤一支随机的友好商队前来交易</QING_SummonCaravan_Tooltip>
+	
+	<!-- 群体召回技能 -->
+	<QING_MassRecall_CasterDead>施法者已死亡</QING_MassRecall_CasterDead>
+	<QING_MassRecall_NoMap>施法者不在地图上</QING_MassRecall_NoMap>
+	<QING_MassRecall_InvalidTarget>无效的目标位置</QING_MassRecall_InvalidTarget>
+	<QING_MassRecall_NoTargets>目标区域内没有可召回的殖民者</QING_MassRecall_NoTargets>
+	<QING_MassRecall_NoSpace>施法者周围没有足够的空间</QING_MassRecall_NoSpace>
+	<QING_MassRecall_Success>{0}成功召回了{1}名殖民者或动物</QING_MassRecall_Success>
+	<QING_MassRecall_Tooltip>召回半径: {0}格\n散布范围: {1}格\n</QING_MassRecall_Tooltip>
+	
+	<!-- 自我复制技能 -->
+	<QING_SelfClone_CasterDead>施法者已死亡</QING_SelfClone_CasterDead>
+	<QING_SelfClone_NoMap>施法者不在地图上</QING_SelfClone_NoMap>
+	<QING_SelfClone_Success>{0}成功复制了{1}个分身</QING_SelfClone_Success>
+	<QING_SelfClone_Tooltip>复制自身生成一个分身</QING_SelfClone_Tooltip>
+	
+	<!-- 随身血浆技能 -->
+	<QING_PortablePlasma_TargetDead>目标已死亡</QING_PortablePlasma_TargetDead>
+	<QING_PortablePlasma_NoBloodLoss>{0}没有失血状态</QING_PortablePlasma_NoBloodLoss>
+	<QING_PortablePlasma_Applied>{0}为{1}使用了随身血浆，移除了失血状态</QING_PortablePlasma_Applied>
+	<QING_PortablePlasma_BloodLossInfo>{0}当前失血: {1}%</QING_PortablePlasma_BloodLossInfo>
+	<QING_PortablePlasma_Tooltip>立即移除目标的失血状态\n冷却时间: 2分钟\n施法距离: 3格</QING_PortablePlasma_Tooltip>
+	
+	<!-- 舍己救人技能/使用通用医疗组件 -->
+	<QING_GeneralHeal_CasterDead>施法者已死亡</QING_GeneralHeal_CasterDead>
+	<QING_GeneralHeal_NoTargets>范围内没有需要治疗的受伤单位</QING_GeneralHeal_NoTargets>
+	<QING_GeneralHeal_Applied>{0}使用了治疗技能，共治疗了{1}个目标</QING_GeneralHeal_Applied>
+	<QING_GeneralHeal_PawnTended>{0}为{1}包扎了{2}处伤口</QING_GeneralHeal_PawnTended>
+	<QING_GeneralHeal_Summary>{0}成功为{1}名目标包扎了{2}处伤口</QING_GeneralHeal_Summary>
+	<QING_GeneralHeal_Tooltip>治疗半径: {0}格\n伤口包扎: {1}%\n治疗质量: {2}%\n目标: {3}</QING_GeneralHeal_Tooltip>
+	<QING_GeneralHeal_FriendlyOnly>仅友方</QING_GeneralHeal_FriendlyOnly>
+	<QING_GeneralHeal_AllTargets>所有单位</QING_GeneralHeal_AllTargets>
+
+	<!-- 通用资源消耗组件（支持9种资源类型） -->
+	<QING_ResourceCost_CasterDead>施法者已死亡</QING_ResourceCost_CasterDead>
+	<QING_ResourceCost_NotEnoughResources>资源不足，无法释放技能</QING_ResourceCost_NotEnoughResources>
+	<QING_ResourceCost_Applied>{0}消耗了自身资源释放技能</QING_ResourceCost_Applied>
+	<QING_ResourceCost_Tooltip>资源消耗: {0}</QING_ResourceCost_Tooltip>
+
+	<!-- 资源类型名称（中文） -->
+	<QING_ResourceCost_Food>饱食度</QING_ResourceCost_Food>
+	<QING_ResourceCost_Rest>休息值</QING_ResourceCost_Rest>
+	<QING_ResourceCost_Comfort>舒适度</QING_ResourceCost_Comfort>
+	<QING_ResourceCost_Mood>心情值</QING_ResourceCost_Mood>
+	<QING_ResourceCost_Joy>娱乐值</QING_ResourceCost_Joy>
+	<QING_ResourceCost_Beauty>环境美感</QING_ResourceCost_Beauty>
+	<QING_ResourceCost_Outdoors>户外需求</QING_ResourceCost_Outdoors>
+	<QING_ResourceCost_Indoors>室内需求</QING_ResourceCost_Indoors>
+	<QING_ResourceCost_MechEnergy>机械能量</QING_ResourceCost_MechEnergy>
+	
+	<!-- 群体意识 -->
+	<QING.GroupConsciousness.Stats>当前殖民地有{0}个"群体意识"者，达到共鸣{1}级</QING.GroupConsciousness.Stats>
+	
+	<!-- 荒野祈灵 -->
+	<QING.WildernessPrayer.HealMessage>{0}对{1}施展了荒野祈灵，伤口得到了包扎</QING.WildernessPrayer.HealMessage>
+	<QING.WildernessPrayer.ConditionMessage>神秘的能量扰动了自然平衡，召唤了&lt;color=#FF3030&gt;{0}&lt;/color&gt;，这个事件将持续一段时间...</QING.WildernessPrayer.ConditionMessage>
+	<QING.WildernessPrayer.WarningMessage>周围的自然能量出现了异常的波动...</QING.WildernessPrayer.WarningMessage>
+	<QING.WildernessPrayer.InvalidTarget>需要一个有效的目标</QING.WildernessPrayer.InvalidTarget>
+	<QING.WildernessPrayer.EnemyTarget>不能对敌人使用</QING.WildernessPrayer.EnemyTarget>
+
+	<!-- 基因剥离技能 -->
+	<QING_GeneStrip_RequireBiotech>需要安装生物科技DLC</QING_GeneStrip_RequireBiotech>
+	<QING_GeneStrip_RequireBiotech.english>Requires Biotech DLC</QING_GeneStrip_RequireBiotech.english>
+	<QING_GeneStrip_CasterDead>施法者已死亡</QING_GeneStrip_CasterDead>
+	<QING_GeneStrip_CasterDead.english>Caster is dead</QING_GeneStrip_CasterDead.english>
+	<QING_GeneStrip_SelfOnly>只能对自己使用</QING_GeneStrip_SelfOnly>
+	<QING_GeneStrip_SelfOnly.english>Can only be used on self</QING_GeneStrip_SelfOnly.english>
+	<QING_GeneStrip_NoGeneSystem>目标没有基因系统</QING_GeneStrip_NoGeneSystem>
+	<QING_GeneStrip_NoGeneSystem.english>Target has no gene system</QING_GeneStrip_NoGeneSystem.english>
+	<QING_GeneStrip_NoGenes>目标没有基因</QING_GeneStrip_NoGenes>
+	<QING_GeneStrip_NoGenes.english>Target has no genes</QING_GeneStrip_NoGenes.english>
+	<QING_GeneStrip_Tooltip>剥离自身的基因
+冷却时间: 30天</QING_GeneStrip_Tooltip>
+	<QING_GeneStrip_Tooltip.english>Strip your own genes
+Cooldown: 30 days</QING_GeneStrip_Tooltip.english>
+	<QING_GeneStrip_DialogTitle>{0}的基因剥离</QING_GeneStrip_DialogTitle>
+	<QING_GeneStrip_DialogTitle.english>Gene Strip for {0}</QING_GeneStrip_DialogTitle.english>
+	<QING_GeneStrip_Xenogenes>异种基因</QING_GeneStrip_Xenogenes>
+	<QING_GeneStrip_Xenogenes.english>Xenogenes</QING_GeneStrip_Xenogenes.english>
+	<QING_GeneStrip_Endogenes>内源基因</QING_GeneStrip_Endogenes>
+	<QING_GeneStrip_Endogenes.english>Endogenes</QING_GeneStrip_Endogenes.english>
+	<QING_GeneStrip_GeneCount>基因数量: {0}</QING_GeneStrip_GeneCount>
+	<QING_GeneStrip_GeneCount.english>Gene count: {0}</QING_GeneStrip_GeneCount.english>
+	<QING_GeneStrip_NoGenesOfType>没有{0}基因</QING_GeneStrip_NoGenesOfType>
+	<QING_GeneStrip_NoGenesOfType.english>No {0} genes</QING_GeneStrip_NoGenesOfType.english>
+	<QING_GeneStrip_Remove>移除</QING_GeneStrip_Remove>
+	<QING_GeneStrip_Remove.english>Remove</QING_GeneStrip_Remove.english>
+	<QING_GeneStrip_Xenogene>异种基因</QING_GeneStrip_Xenogene>
+	<QING_GeneStrip_Xenogene.english>Xenogene</QING_GeneStrip_Xenogene.english>
+	<QING_GeneStrip_Endogene>内源基因</QING_GeneStrip_Endogene>
+	<QING_GeneStrip_Endogene.english>Endogene</QING_GeneStrip_Endogene.english>
+	<QING_GeneStrip_RemovedWithTraits>{0}的{1}({2})已被移除，同时移除了相关特性: {3}</QING_GeneStrip_RemovedWithTraits>
+	<QING_GeneStrip_RemovedWithTraits.english>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits.english>
+	<QING_GeneStrip_Removed>{0}的{1}({2})已被移除</QING_GeneStrip_Removed>
+	<QING_GeneStrip_Removed.english>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed.english>
+
+	<!-- 植物催熟技能/Plant Mature Ability -->
+	<QING_PlantMature_CompleteMessage>{0}让{1}株植物瞬间成熟！</QING_PlantMature_CompleteMessage>
+	<QING_PlantMature_PartialMessage>{0}促进了{1}株植物生长{2}%！</QING_PlantMature_PartialMessage>
+	<QING_PlantMature_SingleMessage>{0}生长进度增加{1}%</QING_PlantMature_SingleMessage>
+	<QING_PlantMature_NoPlants>该范围内没有可催熟的植物。</QING_PlantMature_NoPlants>
+
+	<!-- 心理干预技能/Psychic Intervention Ability -->
+	<QING_PsychicIntervention_Applied>{0}对{1}使用了心理干预，平复了其躁动的情绪</QING_PsychicIntervention_Applied>
+	<QING_PsychicIntervention_Hostile>不能对敌对目标使用心理干预</QING_PsychicIntervention_Hostile>
+	<QING_PsychicIntervention_Tooltip>结束目标精神崩溃\n赋予+20心情，持续3天\n冷却时间: 10天\n射程: 19.9格</QING_PsychicIntervention_Tooltip>
+	<!-- 赋予心情组件通用错误提示 -->
+	<QING_GrantThought_InvalidConfig>赋予心情组件配置错误：未指定有效的thoughtDefName</QING_GrantThought_InvalidConfig>
+
+	<!-- 灵潜技能/Spirit Dive Ability -->
+	<QING_AbilityRandomHediff_CasterInvalid>施法者状态无效</QING_AbilityRandomHediff_CasterInvalid>
+	<QING_AbilityRandomHediff_GainMessage>{0} 释放了「{1}」，获得了「{2}」</QING_AbilityRandomHediff_GainMessage>
+</LanguageData>

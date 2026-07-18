@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -68,7 +69,7 @@ namespace QING_Traits.ConditionCheckers
         protected override bool DoCheck(ConditionCheckContext context)
         {
             // 检查Anomaly DLC是否激活
-            if (RequireAnomaly && !ModsConfig.AnomalyActive)
+            if (RequireAnomaly && !ModDetectionUtility.IsAnomalyActive)
                 return false;
 
             if (context.Pawn == null)

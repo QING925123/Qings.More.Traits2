@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -302,7 +303,7 @@ namespace QING_Traits
             if (pawn.story?.traits == null) return;
 
             // 皇权 DLC 适配：如果技能是灵能，且目标没有启灵神经，则赋予 1 级
-            if (ModLister.RoyaltyInstalled && ability.IsPsycast)
+            if (ModDetectionUtility.IsRoyaltyActive && ability.IsPsycast)
             {
                 if (pawn.GetPsylinkLevel() <= 0)
                 {

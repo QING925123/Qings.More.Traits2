@@ -7,42 +7,16 @@
 -->
 	<!-- ===== 劣等特性 ===== -->
 	<TraitDef>
-		<defName>QING_XTMS</defName>
-		<degreeDatas>
-			<li>
-				<label>先天盲视</label>
-				<description>{PAWN_nameDef}的双眼从未见过光明，{PAWN_possessive}通过指尖的触感与气流的波动构建世界图景。这种与生俱来的黑暗，反而让{PAWN_pronoun}培养出惊人的空间感知力——就像蝙蝠般在虚无中精准导航。</description>
-				<statOffsets>
-					<MeleeHitChance>-8</MeleeHitChance>
-					<!--近战命中-->
-					<ShootingAccuracyPawn>-8</ShootingAccuracyPawn>
-					<!--射击精度-->
-					<PsychicSensitivity>0.15</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-					<MeditationFocusGain MayRequire="Ludeon.RimWorld.Royalty">0.2</MeditationFocusGain>
-					<!--冥想增益系数-->
-				</statOffsets>
-			</li>
-		</degreeDatas>
-		<disabledWorkTags>
-			<li>ManualSkilled</li>
-			<!--专业-->
-		</disabledWorkTags>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_GBZY</defName>
 		<degreeDatas>
 			<li>
 				<label>刚愎自用</label>
 				<description>{PAWN_nameDef}将他人建议统统视为噪音，{PAWN_possessive}决策时散发的傲慢几乎形成实体屏障。当团队陷入危机时，{PAWN_pronoun}依然固执地执行着自己漏洞百出的计划——这种偏执既令人愤怒又莫名令人敬畏。</description>
-				<statOffsets>
-					<LearningRateFactor>-0.9</LearningRateFactor>
-					<!--学习效率-->
-					<MentalBreakThreshold>0.5</MentalBreakThreshold>
-					<!--崩溃临界值系数-->
-				</statOffsets>
 				<statFactors>
-					
+					<LearningRateFactor>0.1</LearningRateFactor>
+					<!--学习效率-->
+					<MentalBreakThreshold>1.5</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
 				</statFactors>
 				<skillGains>
 					<Shooting>2</Shooting>
@@ -85,9 +59,6 @@
 				</statFactors>
 			</li>
 		</degreeDatas>
-		<conflictingTraits>
-			
-		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_MYQX</defName>
@@ -199,9 +170,6 @@
 					<SocialImpact>-0.75</SocialImpact>
 					<!--社交效果系数-->
 				</statOffsets>
-				<statFactors>
-					
-				</statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -219,13 +187,11 @@
 					<!--食物有毒几率-->
 					<PawnBeauty>-2</PawnBeauty>
 					<!--魅力-->
-				</statOffsets>
-				<statFactors>
-					<ButcheryFleshEfficiency>1.1</ButcheryFleshEfficiency>
+					<ButcheryFleshEfficiency>1</ButcheryFleshEfficiency>
 					<!--屠宰速度系数-->
-					<CookSpeed>5</CookSpeed>
+					<CookSpeed>1</CookSpeed>
 					<!--烹饪速度系数-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Cooking>1</Cooking>
 				</skillGains>
@@ -254,9 +220,6 @@
 					<FilthRate>3.0</FilthRate>
 					<!--污物规模-->
 				</statOffsets>
-				<statFactors>
-					<!--乘数因子-->
-				</statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -273,14 +236,11 @@
 					<PainShockThreshold>-0.5</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
 				</statOffsets>
-				<statFactors>
-					
-				</statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_DGZY</li>
-			<li>QING_GTYZ</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 			<li>QING_XTPH</li>
 			<li>QING_WW</li>
 		</conflictingTraits>
@@ -301,14 +261,11 @@
 					<MentalBreakThreshold>0.45</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
 				</statOffsets>
-				<statFactors>
-					
-				</statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_WQ</li>
-			<li>QING_GTYZ</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 			<li>QING_XTPH</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -369,23 +326,6 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_PSLW</defName>
-		<degreeDatas>
-			<li>
-				<label>破碎灵纹</label>
-				<description>{PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_possessive}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。</description>
-				<statOffsets>
-					<PsychicSensitivity>0.2</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-				</statOffsets>
-				<statFactors>
-					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">1.5</PsychicEntropyGain>
-					<!--心灵熵增系数-->
-				</statFactors>
-			</li>
-		</degreeDatas>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_XCSR</defName>
 		<degreeDatas>
 			<li>
@@ -396,43 +336,6 @@
 		<conflictingTraits>
 			<li>Bloodlust</li>
 		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_QTGL</defName>
-		<forcedPassions>
-			<li>Social</li>
-		</forcedPassions>
-		<degreeDatas>
-			<li>
-				<label>奇谈怪论</label>
-				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt; - 「崩溃」针对性侮辱&lt;/color&gt;</description>
-				<theOnlyAllowedMentalBreaks>
-					<!--唯一允许精神崩溃-->
-					<li>TargetedInsultingSpree</li>
-					<!-- 针对性侮辱 -->
-				</theOnlyAllowedMentalBreaks>
-				<statOffsets>
-					<SocialImpact>0.35</SocialImpact>
-					<!--社交效果系数-->
-					<TradePriceImprovement>0.05</TradePriceImprovement>
-					<!--议价能力系数-->
-					<NegotiationAbility>-0.35</NegotiationAbility>
-					<!--谈判能力系数-->
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">-0.15</ConversionPower>
-					<!--教化效果系数-->
-				</statOffsets>
-				<statFactors>
-            
-            </statFactors>
-				<skillGains>
-					<Social>3</Social>
-					<Intellectual>-2</Intellectual>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<requiredWorkTags>
-			<li>Social</li>
-		</requiredWorkTags>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_KJST</defName>

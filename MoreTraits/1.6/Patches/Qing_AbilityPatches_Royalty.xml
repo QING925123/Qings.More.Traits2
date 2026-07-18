@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+皇权DLC能力增强Patch
+设计意图：为Ability_Extreme_overclocking注入Royalty专属的视觉/音效资源
+         （主Def中不包含这些资源，避免未加载Royalty时产生跨引用Warning）
+-->
+<Patch MayRequire="Ludeon.RimWorld.Royalty">
+	<Operation Class="PatchOperationSequence">
+		<success>Always</success>
+		<operations>
+			<!-- DLC存在性检测：仅当Royality已安装时才执行后续所有操作（检测Royalty专属思维Def） -->
+			<li Class="PatchOperationTest">
+				<xpath>/Defs/ThoughtDef[defName = "PsychicHarmonization"]</xpath>
+			</li>
+
+			<!--=============================================================== 皇权DLC能力增强 ===============================================================-->
+
+			<!-- SoundDef存在性检测：确保神经震荡音效资源可用后再注入 -->
+			<li Class="PatchOperationTest">
+				<xpath>/Defs/SoundDef[defName = "Psycast_Neuroquake_CastStart"]</xpath>
+			</li>
+
+			<!-- 极限超频：注入Royalty专属音效和粒子效果 -->
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/AbilityDef[defName = "Ability_Extreme_overclocking"]</xpath>
+				<value>
+					<warmupMote>Mote_WarmupNeuroquake</warmupMote>
+					<!-- 神经震荡预热粒子 -->
+					<warmupStartSound>Psycast_Neuroquake_CastStart</warmupStartSound>
+					<!-- 神经震荡施放开始音效 -->
+				</value>
+			</li>
+
+		</operations>
+	</Operation>
+</Patch>

@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Verse;
 
@@ -14,7 +15,7 @@ namespace QING_Traits.PatchSystem.Combat;
 public class PatchManager_Combat_战斗管理 : IPatchModule
 {
     public string ModuleName => "Combat";
-    public string ModuleDescription => "处理战斗相关事件，包括近战击晕、远程暴击、子弹闪避、攻击效果等";
+    public string ModuleDescription => "处理战斗相关事件，包括近战击晕、远程暴击、子弹闪避、攻击效果、反射子弹等";
 
     public void Patch(Harmony harmony)
     {
@@ -32,6 +33,9 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
         // 注册近战冷却倍率补丁
         RegisterMeleeCooldownFactorPatch(harmony);
+
+        // 注册反射子弹补丁（射弹飞行拦截 + 落地兜底拦截）
+        RegisterProjectileReflectionPatch(harmony);
     }
 
     public void Unpatch(Harmony harmony)
@@ -82,6 +86,14 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             HarmonyPatchType.Postfix,
             harmony.Id
         );
+
+        // 移除反射子弹补丁
+        harmony.Unpatch(
+            AccessTools.Method(typeof(Projectile), "ImpactSomething",
+                [typeof(Thing)]),
+            HarmonyPatchType.Prefix,
+            harmony.Id
+        );
     }
 
     /// <summary>
@@ -91,14 +103,14 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
     {
         harmony.Patch(
             AccessTools.Method(typeof(Verb), "TryStartCastOn",
-            [
-                typeof(LocalTargetInfo),
-                typeof(LocalTargetInfo),
-                typeof(bool),
-                typeof(bool),
-                typeof(bool),
-                typeof(bool)
-            ]),
+[
+               typeof(LocalTargetInfo),
+               typeof(LocalTargetInfo),
+               typeof(bool),
+               typeof(bool),
+               typeof(bool),
+               typeof(bool)
+          ]),
             postfix: new HarmonyMethod(typeof(TryStartCastOn_Patch), nameof(TryStartCastOn_Patch.Postfix))
         );
     }
@@ -138,55 +150,144 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
         /// <summary>
         /// 补丁：近战击晕功能
+        /// 
+        /// 修复说明：
+        /// 原版代码在边缘情况下（如模组添加的特殊生物、非标准Pawn）可能触发NullReferenceException，
+        /// 已增加完整的防御性空值检查链，确保在任何情况下都不会崩溃。
         /// </summary>
         public static class TryStartCastOn_Patch
         {
             public static void Postfix(ref bool __result, ref Verb __instance, LocalTargetInfo castTarg, LocalTargetInfo destTarg, bool surpriseAttack, bool canHitNonTargetPawns, bool preventFriendlyFire, bool nonInterruptingSelfCast)
             {
-                _ = __result;
-                _ = destTarg;
-                _ = surpriseAttack;
-                _ = canHitNonTargetPawns;
-                _ = preventFriendlyFire;
-                _ = nonInterruptingSelfCast;
-                if (__instance.CasterIsPawn && __instance.CasterPawn.story != null)
+                // 整个方法体用try-catch包裹：补丁方法绝不能因为异常而中断游戏流程
+                try
                 {
-                    float stunChance = __instance.CasterPawn.GetStatValue(QING_TraitsDefOf.QING_MeleeStunChance);
-                    // 使用联机兼容的确定性随机数，确保联机同步
-                    if (__instance.IsMeleeAttack && castTarg.Pawn != null && stunChance > MPSafeRandom.Value(__instance.CasterPawn, "MeleeStun"))
+                    // 消除未使用参数警告
+                    _ = __result;
+                    _ = destTarg;
+                    _ = surpriseAttack;
+                    _ = canHitNonTargetPawns;
+                    _ = preventFriendlyFire;
+                    _ = nonInterruptingSelfCast;
+
+                    // ===== 防御性空值检查 =====
+
+                    // 第一层：Verb实例本身不能为空
+                    if (__instance == null)
                     {
-                        castTarg.Pawn.stances.stunner.StunFor(100, null, false, true);
+                        return;
                     }
+
+                    // 第二层：verbProps不能为空（部分模组特殊Verb可能未初始化verbProps，直接访问IsMeleeAttack会抛NRE）
+                    if (__instance.verbProps == null)
+                    {
+                        return;
+                    }
+
+                    // 第三层：必须是Pawn作为施法者，且Pawn实例和story组件必须有效
+                    if (!__instance.CasterIsPawn || __instance.CasterPawn == null || __instance.CasterPawn.story == null)
+                    {
+                        return;
+                    }
+
+                    // 第四层：近战击晕属性定义必须有效（防止statDef未加载导致GetStatValue崩溃）
+                    if (QING_TraitsDefOf.QING_MeleeStunChance == null)
+                    {
+                        return;
+                    }
+
+                    // 第五层：获取击晕几率
+                    float stunChance = __instance.CasterPawn.GetStatValue(QING_TraitsDefOf.QING_MeleeStunChance);
+
+                    // 第六层：必须是近战攻击、目标必须是有效Pawn、且目标必须有stances组件（防止无stances的特殊生物崩溃）
+                    if (!__instance.IsMeleeAttack || castTarg.Pawn == null || castTarg.Pawn.stances == null)
+                    {
+                        return;
+                    }
+
+                    // 第七层：stunner不能为空（理论上stances存在时stunner必存在，但防御性检查更安全）
+                    if (castTarg.Pawn.stances.stunner == null)
+                    {
+                        return;
+                    }
+
+                    // 使用联机兼容的确定性随机数进行概率判定
+                    // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘Pawn（如模组生物）访问thingIDNumber/Map等属性时抛异常
+                    try
+                    {
+                        if (stunChance > MPSafeRandom.Value(__instance.CasterPawn, "MeleeStun"))
+                        {
+                            castTarg.Pawn.stances.stunner.StunFor(100, null, false, true);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // 静默失败，不影响游戏继续运行
+                        Log.WarningOnce($"[QING_Traits] 近战击晕随机判定异常: {ex.Message}", 694201);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 最外层兜底：任何异常都静默失败，绝不能影响原版攻击流程
+                    Log.WarningOnce($"[QING_Traits] TryStartCastOn补丁异常: {ex.Message}", 694200);
                 }
             }
         }
 
         /// <summary>
         /// 补丁：远程暴击和子弹闪避功能
+        ///
+        /// 修复说明：
+        /// 所有MPSafeRandom.Value调用均用try-catch包裹，防止边缘Pawn导致内部异常；
+        /// StatDef有效性检查防止GetStatValue崩溃。
         /// </summary>
         public static class DamageResult_Patch
         {
             public static void Prefix(ref Thing __instance, ref DamageInfo dinfo)
             {
-                // 远程暴击处理
+                // ===== 远程暴击处理 =====
                 if (dinfo.Instigator is Pawn caster && caster.story != null)
                 {
-                    float criticalChance = caster.GetStatValue(QING_TraitsDefOf.QING_RangeCriticalChance);
-                    // 使用联机兼容的确定性随机数，确保联机同步
-                    if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && criticalChance > MPSafeRandom.Value(caster, "RangeCritical"))
+                    // 检查属性定义是否有效
+                    if (QING_TraitsDefOf.QING_RangeCriticalChance != null)
                     {
-                        dinfo.SetAmount(dinfo.Amount * 1.5f);
+                        float criticalChance = caster.GetStatValue(QING_TraitsDefOf.QING_RangeCriticalChance);
+
+                        // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘情况抛异常
+                        try
+                        {
+                            if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && criticalChance > MPSafeRandom.Value(caster, "RangeCritical"))
+                            {
+                                dinfo.SetAmount(dinfo.Amount * 1.5f);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.WarningOnce($"[QING_Traits] 远程暴击随机判定异常: {ex.Message}", 694202);
+                        }
                     }
                 }
 
-                // 子弹闪避处理
+                // ===== 子弹闪避处理 =====
                 if (__instance is Pawn target && target.story != null)
                 {
-                    float rangeDodgeChance = target.GetStatValue(QING_TraitsDefOf.QING_RangeDodgeChance);
-                    // 使用联机兼容的确定性随机数，确保联机同步
-                    if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && rangeDodgeChance > MPSafeRandom.Value(target, "RangeDodge"))
+                    // 检查属性定义是否有效
+                    if (QING_TraitsDefOf.QING_RangeDodgeChance != null)
                     {
-                        dinfo.SetAmount(0);
+                        float rangeDodgeChance = target.GetStatValue(QING_TraitsDefOf.QING_RangeDodgeChance);
+
+                        // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘情况抛异常
+                        try
+                        {
+                            if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && rangeDodgeChance > MPSafeRandom.Value(target, "RangeDodge"))
+                            {
+                                dinfo.SetAmount(0);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Log.WarningOnce($"[QING_Traits] 子弹闪避随机判定异常: {ex.Message}", 694203);
+                        }
                     }
                 }
             }
@@ -253,48 +354,68 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         }
 
         /// <summary>
-        /// 尝试触发Pawn的攻击效果
-        /// </summary>
-        public static void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
+    /// 尝试触发Pawn的攻击效果
+    ///
+    /// 修复说明：
+    /// 整个方法体用try-catch包裹，防止CompProperties_TraitAttackEffect或TryApplyEffects内部抛异常
+    /// 导致整个伤害流程中断（此方法被近战/远程伤害补丁调用，异常会阻断原版伤害逻辑）。
+    /// </summary>
+    public static void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
     {
-        if (instigator == null || target == null)
+        // 用try-catch包裹整个方法体：防止内部任何组件的异常导致伤害流程中断
+        try
         {
-            return;
+            if (instigator == null || target == null)
+            {
+                return;
+            }
+
+            // 检查攻击者是否有特性
+            if (instigator.story?.traits == null)
+            {
+                return;
+            }
+
+            // 遍历所有特性
+            foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
+            {
+                if (trait == null)
+                {
+                    continue;
+                }
+
+                // 获取特性的Def
+                TraitDef traitDef = trait.def;
+                if (traitDef == null)
+                {
+                    continue;
+                }
+
+                // 检查特性是否有CompProperties_TraitAttackEffect扩展
+                CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
+                if (compProps == null)
+                {
+                    continue;
+                }
+
+                // 创建临时组件实例来应用效果
+                CompTraitAttackEffect tempComp = new(compProps);
+
+                // 尝试应用效果（单个特性的效果失败不影响其他特性）
+                try
+                {
+                    tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
+                }
+                catch (Exception ex)
+                {
+                    Log.WarningOnce($"[QING_Traits] 攻击效果应用异常(特性:{traitDef.defName}): {ex.Message}", 694204);
+                }
+            }
         }
-
-        // 检查攻击者是否有特性
-        if (instigator.story?.traits == null)
+        catch (Exception ex)
         {
-            return;
-        }
-
-        // 遍历所有特性
-        foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
-        {
-            if (trait == null)
-            {
-                continue;
-            }
-
-            // 获取特性的Def
-            TraitDef traitDef = trait.def;
-            if (traitDef == null)
-            {
-                continue;
-            }
-
-            // 检查特性是否有CompProperties_TraitAttackEffect扩展
-            CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
-            if (compProps == null)
-            {
-                continue;
-            }
-
-            // 创建临时组件实例来应用效果
-            CompTraitAttackEffect tempComp = new(compProps);
-
-            // 尝试应用效果
-            tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
+            // 静默失败：攻击效果是附加功能，绝不能因为特效异常而阻断原版伤害流程
+            Log.WarningOnce($"[QING_Traits] 攻击效果触发异常: {ex.Message}", 694205);
         }
     }
 
@@ -365,6 +486,119 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
             // 四舍五入取整后写回结果
             __result = Mathf.RoundToInt(adjustedTicks);
+        }
+    }
+
+    // ==================== 反射子弹补丁区域 ====================
+
+    /// <summary>
+    /// 注册反射子弹补丁（命中反弹模式）
+    ///
+    /// 设计说明：
+    /// 本功能采用"命中反弹"机制，而非参考mod的"护盾范围拦截"机制。
+    /// 区别如下：
+    /// - 护盾模式：射弹进入护盾气泡范围即被弹开（需要几何线段-圆交点检测）
+    /// - 命中模式：射弹实际命中Pawn身体时才触发反弹判定（更直观）
+    ///
+    /// 命中模式的优点：
+    /// 1. 不需要护盾渲染/气泡显示
+    /// 2. 反弹点在Pawn身上，视觉上更自然
+    /// 3. 逻辑更简单，性能开销更低
+    ///
+    /// 补丁：ImpactSomething Prefix — 射弹命中目标时触发反射判定
+    /// </summary>
+    private static void RegisterProjectileReflectionPatch(Harmony harmony)
+    {
+        // 只在射弹命中目标的瞬间进行反射判定（命中反弹模式）
+        harmony.Patch(
+            AccessTools.Method(typeof(Projectile), "ImpactSomething"),
+            prefix: new HarmonyMethod(
+                typeof(ProjectileReflection_ImpactPatch),
+                nameof(ProjectileReflection_ImpactPatch.Prefix))
+        );
+    }
+
+    /// <summary>
+    /// 反射子弹 - 命中拦截补丁
+    ///
+    /// 拦截时机：射弹命中某个Thing时（ImpactSomething执行前）
+    /// 只有命中带有反射组件的Pawn时才触发反弹
+    ///
+    /// 工作流程：
+    /// 1. 检查命中目标是否为带反射能力的Pawn
+    /// 2. 进行概率判定（reflectionChance）
+    /// 3. 成功则反弹射弹回攻击者并销毁原弹
+    /// </summary>
+    public static class ProjectileReflection_ImpactPatch
+    {
+        [HarmonyPrefix]
+        public static bool Prefix(Projectile __instance)
+        {
+            // 空值防御
+            if (__instance == null || __instance.Map == null || !__instance.Spawned)
+            {
+                return true;
+            }
+
+            // 获取射弹的预定命中目标（IntendedTarget）
+            // 防御性检查：LocalTargetInfo在目标已销毁/无效时，直接访问.Thing可能抛异常或返回null
+            LocalTargetInfo intendedTargetInfo = __instance.intendedTarget;
+            if (!intendedTargetInfo.IsValid)
+            {
+                return true; // 目标无效（已被销毁等），安全回退到原版逻辑
+            }
+
+            Thing intendedTarget = intendedTargetInfo.Thing;
+
+            // 命中目标不是Pawn，不需要处理反射
+            if (intendedTarget is not Pawn targetPawn)
+            {
+                return true;
+            }
+
+            // 目标已死亡或已销毁，不需要处理
+            if (targetPawn.Dead || targetPawn.Destroyed)
+            {
+                return true;
+            }
+
+            // 尝试获取目标身上的反射子弹组件
+            if (!HediffComp_ProjectileReflection.TryGetReflectionComp(targetPawn, out HediffComp_ProjectileReflection reflectionComp))
+            {
+                return true; // 该Pawn没有反射能力，继续原版逻辑
+            }
+
+            // 获取配置的反射几率
+            float chance = ((HediffCompProperties_ProjectileReflection)reflectionComp.props).reflectionChance;
+
+            // 使用联机兼容的确定性随机数进行概率判定
+            // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘Pawn抛异常
+            try
+            {
+                if (chance <= MPSafeRandom.Value(targetPawn, "ProjectileReflectionImpact"))
+                {
+                    return true; // 概率未通过，继续原版逻辑
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.WarningOnce($"[QING_Traits] 反射子弹随机判定异常: {ex.Message}", 694206);
+                return true; // 随机判定失败，安全回退到原版逻辑（不反弹）
+            }
+
+            // 概率判定通过！执行反弹操作
+            bool reflected = reflectionComp.TryReflectProjectile(__instance);
+
+            if (reflected)
+            {
+                // 反弹成功：销毁原弹（参考幻想乡物流服务，Destroy在TryReflectProjectile之后执行）
+                __instance.Destroy(DestroyMode.Vanish);
+
+                // 阻止原版ImpactSomething执行（不会造成伤害）
+                return false;
+            }
+
+            return true; // 反弹失败，继续原版逻辑
         }
     }
 }

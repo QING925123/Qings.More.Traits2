@@ -73,7 +73,7 @@ namespace QING_Traits
                 }
 
                 // 只有当制造出传奇品质时才发送消息通知玩家
-                if (legendaryCreated && worker.IsColonistPlayerControlled)
+                if (legendaryCreated && worker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)
                 {
                     Messages.Message(
                         "QING_QDTG_LegendaryCrafted".Translate(worker.LabelShort),

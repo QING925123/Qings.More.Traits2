@@ -209,35 +209,6 @@
 		</degreeDatas>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_LNRQ</defName>
-		<degreeDatas>
-			<li>
-				<label>灵能容器</label>
-				<description>{PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。</description>
-				<statFactors>
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">3</PsychicEntropyMax>
-					<!--心灵熵阈值-->
-				</statFactors>
-			</li>
-		</degreeDatas>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_GX</defName>
-		<degreeDatas>
-			<li>
-				<label>寡信</label>
-				<description>{PAWN_nameDef}的信仰就像沙丘上的足迹，每次潮水都会抹去重来。昨天还虔诚跪拜的神像，今天可能就被{PAWN_pronoun}踢到角落——这种精神上的漂泊，让{PAWN_nameDef}成为所有传教士最容易得手的猎物。</description>
-				<statFactors>
-					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">2</CertaintyLossFactor>
-					<!-- 信仰动摇速度 -->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_QX</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_YGSD</defName>
 		<forcedPassions>
 			<li>Mining</li>
@@ -315,24 +286,6 @@
 		</degreeDatas>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_YYGM</defName>
-		<degreeDatas>
-			<li>
-				<label>音乐共鸣</label>
-				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt; - 听音乐会时获得高额心情加成&lt;/color&gt;</description>
-				<skillGains>
-					<Artistic>1</Artistic>
-					<Social>1</Social>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<requiredWorkTags>
-			<li>Artistic</li>
-			<li>Social</li>
-			<!--艺术-->
-		</requiredWorkTags>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_QJBN</defName>
 		<degreeDatas>
 			<li>
@@ -379,7 +332,6 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
 				<!-- 免疫的状态定义列表 -->
 				<immuneHediffs>
@@ -403,10 +355,20 @@
 		<degreeDatas>
 			<li>
 				<label>眷雨者</label>
-				<description>{PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。\n\n&lt;color=#00FF00&gt; - 在雨雪天气之间期间获得心情加成&lt;/color&gt;
+				<description>{PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。\n\n&lt;color=#00FF00&gt;【状态】\n - 在雨中获得能力加成\n - 在雨雪天气之间期间获得心情加成&lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_RainyShower</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<conflictingTraits>
 			<li>QING_XP</li>
 			<li>QING_XXKS</li>
@@ -593,7 +555,7 @@
 		<degreeDatas>
 			<li>
 				<label>粗手粗脚</label>
-				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员\n - 修理失败时返还75%材料；&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员\n - 修理失败时额外返还材料；&lt;/color&gt;</description>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -928,5 +890,26 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-
+	<TraitDef>
+		<defName>QING_QLTT</defName>
+		<degreeDatas>
+			<li>
+				<label>轻灵体态</label>
+				<description>[PAWN_nameDef]的体态轻盈得不像话。当子弹飞来时，[PAWN_possessive]闪避看起来漫不经心，甚至有些优雅，仿佛子弹是自己主动避开了这具身体。</description>
+				<statOffsets>
+					<QING_RangeDodgeChance>0.15</QING_RangeDodgeChance>
+					<!-- 子弹闪避几率 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+		<TraitDef>
+		<defName>QING_RX</defName>
+		<degreeDatas>
+			<li>
+				<label>任性</label>
+				<description>[PAWN_nameDef]的工作节奏完全由心情支配。开心时[PAWN_pronoun]是殖民地最高效的劳力，手上不停嘴里还哼着歌；可一旦心情转阴，[PAWN_possessive]的效率便会断崖式下跌。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情好时提高工作速度（≥50）；心情差时降低工作速度&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

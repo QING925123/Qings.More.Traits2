@@ -199,7 +199,7 @@ namespace QING_Traits.PatchSystem.EventSystem
         private readonly Queue<IGameEvent> eventQueue = new();
         
         // 批处理间隔（刻）
-        private readonly int batchInterval = 100;
+        private readonly int batchInterval = 30;
         
         // 上次批处理时间
         private int lastBatchTick = 0;
@@ -735,10 +735,12 @@ namespace QING_Traits.PatchSystem.EventSystem
                 var manager = GameComponent_HediffExtension.GetManager();
                 if (manager != null && manager.RuntimeInstances != null)
                 {
-                    var instances = manager.RuntimeInstances.Where(ri => ri != null && ri.pawn == e.Pawn).ToList();
-                    foreach (var instance in instances)
+                    if (GameComponent_HediffExtension.TryGetInstancesForPawn(e.Pawn, out var instances))
                     {
-                        instance?.Tick(true);
+                        foreach (var instance in instances)
+                        {
+                            instance?.Tick(true);
+                        }
                     }
                 }
                 

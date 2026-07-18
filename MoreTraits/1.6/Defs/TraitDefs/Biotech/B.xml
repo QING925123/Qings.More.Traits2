@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_DWKJ</defName>
 		<degreeDatas>
 			<li>
 				<label>动物恐惧</label>
-				<description>{PAWN_nameDef}对野生动物有着近乎本能的恐惧。每当有野兽在附近时，{PAWN_pronoun}就会陷入无法控制的恐慌，甚至不惜一切代价攻击它们以消除威胁。{PAWN_pronoun}无法从事任何与动物相关的工作。\n\n&lt;color=#00FF00&gt; - 遇到野生动物有概率恐慌&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对野生动物有着近乎本能的恐惧。每当有野兽在附近时，{PAWN_pronoun}就会陷入无法控制的恐慌，甚至不惜一切代价攻击它们以消除威胁。{PAWN_pronoun}无法从事任何与动物相关的工作。\n\n&lt;color=#00FF00&gt; - 遇到野生动物有概率恐慌&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<forcedMentalState>QING_AnimalFearPanic</forcedMentalState>
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
@@ -14,6 +14,4 @@
 			<li>Animals</li>
 		</disabledWorkTags>
 	</TraitDef>
-
-	
 </Defs>

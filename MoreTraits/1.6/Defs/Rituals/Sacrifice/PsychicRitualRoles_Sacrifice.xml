@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       献祭仪典 - 角色定义（PsychicRitualRoleDef）
+
+       设计意图：
+       - 定义被献祭者角色，用于心灵仪式系统
+       - 允许选择殖民者、囚犯、倒地者、睡眠者作为目标
+       - 不影响仪式力量（applyPowerOffset=false）
+       - 目标丢失时不移除（removeOnLost=false），确保仪式继续
+
+       格式参考：Anomaly DLC 本体 PsychicRitualRoles.xml
+       ============================================================ -->
+
+  <PsychicRitualRoleDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>QING_SacrificeTarget</defName>
+    <label>献祭目标</label>
+    <!-- 英文翻译key: QING_SacrificeTarget.label -->
+    <description>将被献祭给虚空的存在。</description>
+    <!-- 英文翻译key: QING_SacrificeTarget.description -->
+    <allowedCount>1</allowedCount>
+    <!-- 允许的状态：默认、倒地、囚犯、睡眠、文化不愿意 -->
+    <allowedConditions>Default, Downed, Prisoner, Sleeping, IdeoUnwilling</allowedConditions>
+    <!-- 不影响仪式力量计算 -->
+    <applyPowerOffset>false</applyPowerOffset>
+    <!-- 目标丢失时不移除（确保仪式可以继续执行） -->
+    <removeOnLost>false</removeOnLost>
+  </PsychicRitualRoleDef>
+
+</Defs>

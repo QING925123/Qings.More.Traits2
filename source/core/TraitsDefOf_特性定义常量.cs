@@ -35,7 +35,6 @@ namespace QING_Traits
         public static TraitDef QING_WT;
         public static TraitDef QING_CSCJ;
         public static TraitDef QING_SDZ;
-        public static TraitDef QING_QX;
         public static TraitDef QING_QXH;
         public static TraitDef QING_MXZ;
 
@@ -47,6 +46,7 @@ namespace QING_Traits
         public static StatDef QING_SkillForgetRateFactor;
         public static StatDef QING_BreachDamageFactor;
         public static StatDef QING_EntityDamageFactor;
+        public static StatDef QING_MechanoidDamageFactor; // 机械体伤害倍率
         public static StatDef QING_CarryingCapacityFactor;
         public static StatDef QING_MeleeCooldownFactor;
 

@@ -195,284 +195,7 @@
 		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
-	<!-- ==================== 分支二：基因线路 ==================== -->
-	<!-- T1 - 基因库基础 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T1</defName>
-		<label>基因库基础理论</label>
-		<description>解锁基础特性基因库，实现特性包的存储与管理。\n&lt;color=#00FF00&gt;\n ▲ - 未开放 - 。&lt;/color&gt;</description>
-		<baseCost>99999</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<prerequisites>
-			<li>QING_TraitModification_Advanced</li>
-		</prerequisites>
-		<researchViewX>1</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T2 - 基因库升级 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T2</defName>
-		<label>高级基因库技术</label>
-		<description>升级基因库容量，解锁高级基因库。</description>
-		<baseCost>2200</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<prerequisites>
-			<li>QING_GeneTech_T1</li>
-		</prerequisites>
-		<researchViewX>2</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T3 - 基因测序 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T3</defName>
-		<label>特性基因测序学</label>
-		<description>掌握特性基因的深度测序技术，提升基因库效率。</description>
-		<baseCost>2500</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T2</li>
-		</prerequisites>
-		<researchViewX>3</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T4 - 终极档案馆 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T4</defName>
-		<label>终极档案馆工程</label>
-		<description>解锁终极档案馆，实现大规模特性存储与环境增益。</description>
-		<baseCost>2800</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T3</li>
-		</prerequisites>
-		<researchViewX>4</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T5 - 人格数据合成 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T5</defName>
-		<label>人格特性数据合成</label>
-		<description>掌握人格特性数据的合成技术，为飞升做准备。</description>
-		<baseCost>3200</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T4</li>
-		</prerequisites>
-		<researchViewX>5</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T6 - 数据人格核心 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T6</defName>
-		<label>数据人格核心技术</label>
-		<description>合成数据人格核心，解锁高级基因材料。</description>
-		<baseCost>3500</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T5</li>
-		</prerequisites>
-		<researchViewX>6</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T7 - 飞升之座基础 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T7</defName>
-		<label>飞升之座架构</label>
-		<description>构建飞升之座的基础架构，准备超凡进化。</description>
-		<baseCost>4000</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T6</li>
-		</prerequisites>
-		<researchViewX>7</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T8 - 超凡飞升 -->
-	<ResearchProjectDef>
-		<defName>QING_GeneTech_T8</defName>
-		<label>超凡基因飞升</label>
-		<description>基因线路巅峰，解锁飞升之座，实现UR特性的超凡进化。</description>
-		<baseCost>5000</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_GeneTech_T7</li>
-		</prerequisites>
-		<researchViewX>8</researchViewX>
-		<researchViewY>2</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- ==================== 分支三：植入物线路 ==================== -->
-	<!-- T1 - 基础赋能芯片 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T1</defName>
-		<label>特性赋能芯片基础</label>
-		<description>解锁勤勉赋能芯片等基础特性赋能植入体。\n&lt;color=#00FF00&gt;\n ▲ - 未开放 - 。&lt;/color&gt;</description>
-		<baseCost>99999</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<prerequisites>
-			<li>QING_TraitModification_Advanced</li>
-		</prerequisites>
-		<researchViewX>1</researchViewX>
-		<researchViewY>3</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T2 - 防护植入体 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T2</defName>
-		<label>坚韧护盾植入体</label>
-		<description>解锁坚韧护盾植入体，增强持有者的生存能力。</description>
-		<baseCost>2200</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<prerequisites>
-			<li>QING_ImplantTech_T1</li>
-		</prerequisites>
-		<researchViewX>2</researchViewX>
-		<researchViewY>3</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T3 - 聪慧神经接口 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T3</defName>
-		<label>聪慧神经接口技术</label>
-		<description>解锁聪慧神经接口，提升研究能力。</description>
-		<baseCost>2500</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T2</li>
-		</prerequisites>
-		<researchViewX>3</researchViewX>
-		<researchViewY>3</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T4 - 心灵与速度植入体 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T4</defName>
-		<label>高级植入体技术</label>
-		<description>解锁心灵同调植入体与疾风义腿。</description>
-		<baseCost>2800</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T3</li>
-		</prerequisites>
-		<researchViewX>4</researchViewX>
-		<researchViewY>4</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T5 - 特性抑制器基础 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T5</defName>
-		<label>特性抑制器理论</label>
-		<description>掌握特性抑制技术，解锁特性抑制器植入体。</description>
-		<baseCost>3200</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T4</li>
-		</prerequisites>
-		<researchViewX>5</researchViewX>
-		<researchViewY>4</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T6 - 抑制器高级功能 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T6</defName>
-		<label>特性抑制器进阶</label>
-		<description>升级特性抑制器，支持动态调整目标特性。</description>
-		<baseCost>3500</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T5</li>
-		</prerequisites>
-		<researchViewX>6</researchViewX>
-		<researchViewY>4</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T7 - 特性交换协议 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T7</defName>
-		<label>特性交换协议</label>
-		<description>开发个体间特性交换的植入系统。</description>
-		<baseCost>4000</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T6</li>
-		</prerequisites>
-		<researchViewX>7</researchViewX>
-		<researchViewY>4</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<!-- T8 - 终极义体化 -->
-	<ResearchProjectDef>
-		<defName>QING_ImplantTech_T8</defName>
-		<label>终极特性义体化</label>
-		<description>植入物线路巅峰，实现特性与义体的完美融合。</description>
-		<baseCost>5000</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-		<prerequisites>
-			<li>QING_ImplantTech_T7</li>
-		</prerequisites>
-		<researchViewX>8</researchViewX>
-		<researchViewY>4</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
+
 	<!-- ==================== 零散科技分支 ==================== -->
 	<ResearchProjectDef>
 		<defName>QING_HomologousModification</defName>
@@ -491,7 +214,7 @@
 		<researchViewY>0</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
-	<ResearchProjectDef>
+	<ResearchProjectDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_HeterogeneousModification</defName>
 		<label>异源性修饰解析</label>
 		<description>基异源性修饰解析是针对非人型异常实体——包括畸变体、源质聚合物、生态异化个体等残留的特性因子进行系统性剥离与解码的技术。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n提取实体“特性修饰数据”&lt;/color&gt;</description>
@@ -504,8 +227,8 @@
 		<prerequisites>
 			<li>QING_HomologousModification</li>
 		</prerequisites>
-		<researchViewX>1</researchViewX>
-		<researchViewY>0</researchViewY>
+		<researchViewX>0.5</researchViewX>
+		<researchViewY>0.5</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
 	<ResearchProjectDef>
@@ -519,10 +242,25 @@
 			<li>MultiAnalyzer</li>
 		</requiredResearchFacilities>
 		<prerequisites>
-			<li>QING_HeterogeneousModification</li>
+			<li>QING_HomologousModification</li>
 		</prerequisites>
-		<researchViewX>2</researchViewX>
+		<researchViewX>1</researchViewX>
 		<researchViewY>0</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<ResearchProjectDef>
+		<defName>QING_EntryResearch</defName>
+		<label>词条研究</label>
+		<description>&lt;color=#00FF00&gt;青的更多特性全部词条，需要依次打开“mod设置”➡“青的更多特性”➡“作者的话”中看到。&lt;/color&gt;\n&lt;color=#00FF00&gt;\n 无需研究，仅作为提示。&lt;/color&gt;</description>
+		<baseCost>1</baseCost>
+		<techLevel>Ultra</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+
+		<researchViewX>0</researchViewX>
+		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
 </Defs>

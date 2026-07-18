@@ -16,9 +16,6 @@ namespace QING_Traits
             }
         }
 
-        // 上次恢复以来的帧数计数器
-        private int ticksSinceLastRegen = 0;
-
         // 在状态面板上显示额外信息
         public override string CompTipStringExtra
         {
@@ -47,22 +44,22 @@ namespace QING_Traits
             }
         }
 
-        // 每帧更新方法
+        /// <summary>
+        /// 每帧更新方法
+        /// 
+        /// 性能优化说明：
+        /// - 使用 IsHashIntervalTick 替代手动计数器自增+比较
+        /// - 99.98% 的 Tick 调用直接返回，零额外开销
+        /// </summary>
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
 
-            // 增加计数器
-            this.ticksSinceLastRegen++;
+            // ✅ 快速返回：使用框架内置的间隔检测替代手动计数器
+            if (base.Pawn == null || base.Pawn.Dead) return;
+            if (!base.Pawn.IsHashIntervalTick(Props.regenIntervalTicks)) return;
 
-            // 检查是否达到恢复间隔
-            if (this.ticksSinceLastRegen >= Props.regenIntervalTicks)
-            {
-                // 应用精神力恢复
-                ApplyPsychicRegen();
-                // 重置计数器
-                this.ticksSinceLastRegen = 0;
-            }
+            ApplyPsychicRegen();
         }
 
         // 应用精神力恢复

@@ -215,11 +215,10 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
-		<HediffDef>
+	<HediffDef>
 		<defName>QING_Hediff_DisasterStar</defName>
 		<label>灾星</label>
-		<description>[PAWN_nameDef] 似乎被某种厄运缠身。不是[PAWN_pronoun] 想惹麻烦，而是麻烦总找上[PAWN_pronoun] 。海盗、野兽、掠夺者——它们好像能闻到[PAWN_possessive] 的味道，然后不请自来。</description>
+		<description>似乎被某种厄运缠身。不想惹麻烦，但麻烦总找上ta。海盗、野兽、掠夺者——它们好像能闻到ta的味道，然后不请自来。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>

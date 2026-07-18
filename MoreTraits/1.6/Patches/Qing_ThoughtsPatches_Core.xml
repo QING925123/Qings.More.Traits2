@@ -75,9 +75,9 @@
 			<value>
 				<li>QING_WQ</li>
 				<!-- 无情 -->
-				<li>QING_DYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 				<!-- 典狱长 -->
-				<li>QING_NLZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 				<!-- 奴隶主 -->
 			<li>QING_SWGM</li>
 				<!-- 死亡共鸣 -->
@@ -89,9 +89,9 @@
 				<nullifyingTraits>
 					<li>QING_WQ</li>
 					<!-- 无情 -->
-					<li>QING_DYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 					<!-- 典狱长 -->
-					<li>QING_NLZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 					<!-- 奴隶主 -->
 				<li>QING_SWGM</li>
 				<!-- 死亡共鸣 -->
@@ -307,7 +307,7 @@
 				
 				<li>QING_GZST</li>
 				<!-- 罐装实体 -->
-				<li>QING_JSRH</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 				<!-- 技术融合 -->
 				<li>QING_BTS</li>
 					<!-- 不挑食 -->
@@ -328,7 +328,7 @@
 				
 					<li>QING_GZST</li>
 					<!-- 罐装实体 -->
-					<li>QING_JSRH</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 					<!-- 技术融合 -->
 					<li>QING_BTS</li>
 					<!-- 不挑食 -->
@@ -725,7 +725,7 @@
 				<!-- 不通情理 -->
 				<li>QING_BGYX</li>
 				<!-- 不苟言笑 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_FYCD</li>
 				<!-- 反应迟钝 -->
@@ -739,7 +739,7 @@
 					<!-- 不通情理 -->
 					<li>QING_BGYX</li>
 					<!-- 不苟言笑 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_FYCD</li>
 					<!-- 反应迟钝 -->
@@ -757,7 +757,7 @@
 				<!-- 不通情理 -->
 				<li>QING_BGYX</li>
 				<!-- 不苟言笑 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_FYCD</li>
 				<!-- 反应迟钝 -->
@@ -771,7 +771,7 @@
 					<!-- 不通情理 -->
 					<li>QING_BGYX</li>
 					<!-- 不苟言笑 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_FYCD</li>
 					<!-- 反应迟钝 -->
@@ -915,7 +915,7 @@
 			<value>
 			<li>QING_BTS</li>
 					<!-- 不挑食 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_WSBG</li>
 				<!-- 玩世不恭 -->
@@ -928,7 +928,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "AteWithoutTable"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_WSBG</li>
 					<!-- 玩世不恭 -->
@@ -1021,7 +1021,7 @@
 				<!-- 深眠者 -->
 				<li>QING_NZZ</li>
 				<!-- 匿踪者 -->
-				<li>QING_GTYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 				<!-- 钢铁意志 -->
 			</value>
 		</match>
@@ -1033,7 +1033,7 @@
 					<!-- 深眠者 -->
 					<li>QING_NZZ</li>
 					<!-- 匿踪者 -->
-					<li>QING_GTYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 					<!-- 钢铁意志 -->
 				</nullifyingTraits>
 			</value>
@@ -1149,9 +1149,9 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "KnowPrisonerSold"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_NLZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 				<!-- 奴隶主 -->
-				<li>QING_DYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 				<!-- 典狱长 -->
 			</value>
 		</match>
@@ -1159,9 +1159,9 @@
 			<xpath>/Defs/ThoughtDef[defName = "KnowPrisonerSold"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_NLZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 					<!-- 奴隶主 -->
-					<li>QING_DYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 					<!-- 典狱长 -->
 				</nullifyingTraits>
 			</value>
@@ -1435,19 +1435,19 @@
 				<!-- 屠夫 -->
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
 				<li>QING_DGZY</li>
 				<!-- 帝国之御 -->
-			<li>QING_SWGM</li>
+			    <li>QING_SWGM</li>
 				<!-- 死亡共鸣 -->
 				<li>QING_MSYY</li>
 				<!-- 没石饮羽 -->
 				<li>QING_HJZR</li>
 				<!-- 擐甲执锐 -->
-				<li>QING_GJXM</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 				<!-- 裹甲衔枚 -->
 				<li>QING_PXZ</li>
 				<!-- 破袭者 -->
@@ -1465,7 +1465,7 @@
 					<!-- 屠夫 -->
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
@@ -1473,12 +1473,12 @@
 					
 					<!-- 帝国之御 -->
 					<li>QING_SWGM</li>
-				<!-- 死亡共鸣 -->
+				    <!-- 死亡共鸣 -->
 					<li>QING_MSYY</li>
 					<!-- 没石饮羽 -->
 					<li>QING_HJZR</li>
 					<!-- 擐甲执锐 -->
-					<li>QING_GJXM</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 					<!-- 裹甲衔枚 -->
 					<li>QING_PXZ</li>
 					<!-- 破袭者 -->
@@ -1498,7 +1498,7 @@
 			<value>
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
@@ -1509,7 +1509,7 @@
 				<!-- 没石饮羽 -->
 				<li>QING_HJZR</li>
 				<!-- 擐甲执锐 -->
-				<li>QING_GJXM</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 				<!-- 裹甲衔枚 -->
 				<li>QING_WQ</li>
 				<!-- 无情 -->
@@ -1523,7 +1523,7 @@
 				<nullifyingTraits>
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
@@ -1534,7 +1534,7 @@
 					<!-- 没石饮羽 -->
 					<li>QING_HJZR</li>
 					<!-- 擐甲执锐 -->
-					<li>QING_GJXM</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 					<!-- 裹甲衔枚 -->
 					<li>QING_WQ</li>
 					<!-- 无情 -->
@@ -1551,14 +1551,14 @@
 			<xpath>/Defs/ThoughtDef[defName = "WitnessedDeathAlly"]/nullifyingTraits</xpath>
 			<value>
 				
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
 				<li>QING_SWGM</li>
 				<!-- 死亡共鸣 -->
 				
-				<li>QING_GJXM</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 				<!-- 裹甲衔枚 -->
 				<li>QING_WQ</li>
 				<!-- 无情 -->
@@ -1571,14 +1571,14 @@
 			<value>
 				<nullifyingTraits>
 					
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
 					<li>QING_SWGM</li>
-				<!-- 死亡共鸣 -->
+				    <!-- 死亡共鸣 -->
 					
-					<li>QING_GJXM</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 					<!-- 裹甲衔枚 -->
 					<li>QING_WQ</li>
 					<!-- 无情 -->
@@ -1595,7 +1595,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "WitnessedDeathNonAlly"]/nullifyingTraits</xpath>
 			<value>
 				
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
@@ -1612,7 +1612,7 @@
 			<value>
 				<nullifyingTraits>
 				
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
@@ -1848,7 +1848,7 @@
 		<value>
 			<li>QING_TTYM</li>
 			<!-- 听天由命 -->
-			<li>QING_DZSW</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 			<!-- 诞资圣武 -->
 			<li>QING_YLGQ</li>
 			<!-- 异类共情 -->
@@ -1984,7 +1984,7 @@
 			<value>
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
@@ -1994,7 +1994,7 @@
 			
 				<li>QING_PXZ</li>
 				<!-- 破袭者 -->
-				<li>QING_GJXM</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 				<!-- 裹甲衔枚 -->
 				<li>QING_SMZ</li>
 				<!-- 深眠者 -->
@@ -2009,7 +2009,7 @@
 				<nullifyingTraits>
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
@@ -2019,7 +2019,7 @@
 				
 					<li>QING_PXZ</li>
 					<!-- 破袭者 -->
-					<li>QING_GJXM</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GJXM</li>
 					<!-- 裹甲衔枚 -->
 					<li>QING_SMZ</li>
 					<!-- 深眠者 -->
@@ -2097,7 +2097,7 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "Slighted"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_GBZY</li>
 				<!-- 刚愎自用 -->
@@ -2109,7 +2109,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "Slighted"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_GBZY</li>
 					<!-- 刚愎自用 -->
@@ -2127,7 +2127,7 @@
 			<value>
 				<li>QING_XTPH</li>
 				<!-- 心态平和 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 			
 				<li>QING_TTYM</li>
@@ -2140,7 +2140,7 @@
 				<nullifyingTraits>
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				
 					<li>QING_TTYM</li>
@@ -2157,7 +2157,7 @@
 			<value>
 				<li>QING_XTPH</li>
 				<!-- 心态平和 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				
 				<li>QING_TTYM</li>
@@ -2170,7 +2170,7 @@
 				<nullifyingTraits>
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				
 					<li>QING_TTYM</li>
@@ -2188,7 +2188,7 @@
 				<li>QING_XTPH</li>
 				<!-- 心态平和 -->
 				
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 			</value>
 		</match>
@@ -2199,7 +2199,7 @@
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
 				
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				</nullifyingTraits>
 			</value>
@@ -2214,7 +2214,7 @@
 				<li>QING_XTPH</li>
 				<!-- 心态平和 -->
 			
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 			</value>
 		</match>
@@ -2225,7 +2225,7 @@
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
 				
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				</nullifyingTraits>
 			</value>
@@ -2499,7 +2499,7 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "CheatedOnMe"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				
 			</value>
@@ -2508,7 +2508,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "CheatedOnMe"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				
 				</nullifyingTraits>
@@ -2728,7 +2728,7 @@
 			<!-- 重机依赖 -->
 			<li>QING_XSZX</li>
 			<!-- 行思坐想 -->
-			<li>QING_XTMS</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 			<!-- 先天盲视 -->
 			<li>QING_SMZ</li>
 			<!-- 深眠者 -->
@@ -2768,6 +2768,8 @@
 			<!-- 不修边幅 -->
 			<li>QING_SYZY</li>
 			<!-- 实用主义 -->
+			<li>QING_WSL</li>
+			<!-- 无神论 -->
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
@@ -2778,6 +2780,8 @@
 			<!-- 无情 -->
 			<li>QING_SYZY</li>
 			<!-- 实用主义 -->
+			<li>QING_WSL</li>
+			<!-- 无神论 -->
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
@@ -2786,6 +2790,8 @@
 		<value>
 			<li>QING_JP</li>
 			<!-- 洁癖 -->
+			<li>QING_WSL</li>
+			<!-- 无神论 -->
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
@@ -2796,7 +2802,7 @@
 			<value>
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_XHJS</li>
 				<!-- 悬壶济世 -->
@@ -2806,7 +2812,7 @@
 				<!-- 荒祖巫医 -->
 				<li>QING_JRBB</li>
 				<!-- 坚韧不拔 -->
-				<li>QING_GTYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 				<!-- 钢铁意志 -->
 			</value>
 		</match>
@@ -2816,7 +2822,7 @@
 				<nullifyingTraits>
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_XHJS</li>
 					<!-- 悬壶济世 -->
@@ -2826,7 +2832,7 @@
 					<!-- 荒祖巫医 -->
 					<li>QING_JRBB</li>
 					<!-- 坚韧不拔 -->
-					<li>QING_GTYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 					<!-- 钢铁意志 -->
 				</nullifyingTraits>
 			</value>
@@ -2994,7 +3000,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "NeedComfort"]/nullifyingTraits</xpath>
 			<value>
 			
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_SYZY</li>
 				<!-- 实用主义 -->
@@ -3005,7 +3011,7 @@
 			<value>
 				<nullifyingTraits>
 					
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_SYZY</li>
 					<!-- 实用主义 -->
@@ -3053,7 +3059,7 @@
 			<value>
 				<li>QING_SYZY</li>
 				<!-- 实用主义 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
@@ -3067,7 +3073,7 @@
 				<nullifyingTraits>
 					<li>QING_SYZY</li>
 					<!-- 实用主义 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
@@ -3085,7 +3091,7 @@
 			<value>
 				<li>QING_SYZY</li>
 				<!-- 实用主义 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 				<li>QING_HK</li>
 				<!-- 黑客 -->
@@ -3105,7 +3111,7 @@
 				<nullifyingTraits>
 					<li>QING_SYZY</li>
 					<!-- 实用主义 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 					<li>QING_HK</li>
 					<!-- 黑客 -->
@@ -3249,7 +3255,7 @@
 				<!-- 心态平和 -->
 			
 				
-				<li>QING_XTMS</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 				<!-- 先天盲视 -->
 			
 				<li>QING_GZST</li>
@@ -3263,7 +3269,7 @@
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
 				
-					<li>QING_XTMS</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					<!-- 先天盲视 -->
 					
 					<li>QING_GZST</li>
@@ -3279,7 +3285,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "Pretty"]/nullifyingTraits</xpath>
 			<value>
 		
-				<li>QING_XTMS</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 				<!-- 先天盲视 -->
 			</value>
 		</match>
@@ -3288,7 +3294,7 @@
 			<value>
 				<nullifyingTraits>
 				
-					<li>QING_XTMS</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					<!-- 先天盲视 -->
 				</nullifyingTraits>
 			</value>
@@ -3301,7 +3307,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "Ugly"]/nullifyingTraits</xpath>
 			<value>
 		
-				<li>QING_XTMS</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 				<!-- 先天盲视 -->
 			</value>
 		</match>
@@ -3310,7 +3316,7 @@
 			<value>
 				<nullifyingTraits>
 			
-					<li>QING_XTMS</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					<!-- 先天盲视 -->
 				</nullifyingTraits>
 			</value>
@@ -3324,7 +3330,7 @@
 			<value>
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 			</value>
 		</match>
@@ -3334,7 +3340,7 @@
 				<nullifyingTraits>
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				</nullifyingTraits>
 			</value>
@@ -3348,7 +3354,7 @@
 			<value>
 				<li>QING_TTYM</li>
 				<!-- 听天由命 -->
-				<li>QING_DZSW</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				<!-- 诞资圣武 -->
 			</value>
 		</match>
@@ -3358,7 +3364,7 @@
 				<nullifyingTraits>
 					<li>QING_TTYM</li>
 					<!-- 听天由命 -->
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<!-- 诞资圣武 -->
 				</nullifyingTraits>
 			</value>
@@ -3399,9 +3405,9 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "SoldPrisoner"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_NLZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 				<!-- 奴隶主 -->
-				<li>QING_DYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 				<!-- 典狱长 -->
 				<li>QING_WQ</li>
 				<!-- 无情 -->
@@ -3411,9 +3417,9 @@
 			<xpath>/Defs/ThoughtDef[defName = "SoldPrisoner"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_NLZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 					<!-- 奴隶主 -->
-					<li>QING_DYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 					<!-- 典狱长 -->
 					<li>QING_WQ</li>
 					<!-- 无情 -->
@@ -3427,13 +3433,13 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "ExecutedPrisoner"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_DYZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 				<!-- 典狱长 -->
 				<li>QING_XGYX</li>
 				<!-- 先古遗血 -->
 				<li>QING_DGZY</li>
 				<!-- 帝国之御 -->
-				<li>QING_NLZ</li>
+				<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 				<!-- 奴隶主 -->
 				<li>QING_XTPH</li>
 				<!-- 心态平和 -->
@@ -3445,13 +3451,13 @@
 			<xpath>/Defs/ThoughtDef[defName = "ExecutedPrisoner"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_DYZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_DYZ</li>
 					<!-- 典狱长 -->
 					<li>QING_XGYX</li>
 					<!-- 先古遗血 -->
 					<li>QING_DGZY</li>
 					<!-- 帝国之御 -->
-					<li>QING_NLZ</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">QING_NLZ</li>
 					<!-- 奴隶主 -->
 					<li>QING_XTPH</li>
 					<!-- 心态平和 -->
@@ -3566,7 +3572,7 @@
 		<xpath>Defs/ThoughtDef[defName = "Pain"]/nullifyingTraits</xpath>
 		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 疼痛 ++++++++++++++++++++++++++++++++++++++++++++++++-->
 		<value>
-			<li>QING_GTYZ</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 			<!-- 钢铁意志 -->
 			<li>QING_DGZY</li>
 			<!-- 帝国之御 -->
@@ -3720,7 +3726,7 @@
 		<xpath>/Defs/ThoughtDef[defName = "ProsthophileNoProsthetic"]/requiredTraits</xpath>
 		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢亲和-无义肢 ++++++++++++++++++++++++++++++++++++++++++++++++-->
 		<value>
-			<li>QING_JSRH</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 			<!-- 技术融合 -->
 		</value>
 	</Operation>
@@ -3729,7 +3735,7 @@
 		<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]/requiredTraits</xpath>
 		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢排斥-需求 ++++++++++++++++++++++++++++++++++++++++++++++++-->
 		<value>
-			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 				<!-- 虔信 -->
 		</value>
 	</Operation>
@@ -3739,7 +3745,7 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_QX</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 				<!-- 虔信 -->
 			</value>
 		</match>
@@ -3747,7 +3753,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_QX</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 					<!-- 虔信 -->
 				</nullifyingTraits>
 			</value>
@@ -3759,7 +3765,7 @@
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThoughtDef[defName = "ProsthophobeUnhappy"]/nullifyingTraits</xpath>
 			<value>
-				<li>QING_QX</li>
+				<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 				<!-- 虔信 -->
 			</value>
 		</match>
@@ -3767,7 +3773,7 @@
 			<xpath>/Defs/ThoughtDef[defName = "ProsthophobeUnhappy"]</xpath>
 			<value>
 				<nullifyingTraits>
-					<li>QING_QX</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 					<!-- 虔信 -->
 				</nullifyingTraits>
 			</value>

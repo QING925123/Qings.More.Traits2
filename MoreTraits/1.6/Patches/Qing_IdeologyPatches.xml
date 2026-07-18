@@ -233,7 +233,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "WearingDesiredApparel_Soft"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_BXBF</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_YRFC</li>
 						<li>QING_CYJC</li>
 					</value>
@@ -243,7 +243,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_BXBF</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_YRFC</li>
 							<li>QING_CYJC</li>
 						</nullifyingTraits>
@@ -339,14 +339,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Know_Horrible"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Know_Horrible"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -357,14 +357,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Respected"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Respected"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -375,14 +375,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Elevated"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Elevated"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -393,14 +393,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Sublime"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BlindingCeremony_Self_Sublime"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -410,14 +410,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_Blind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_Blind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -427,14 +427,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_Blind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_Blind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -444,14 +444,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_Blind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_Blind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -461,14 +461,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_Blind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_Blind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -478,14 +478,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_Blind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_Blind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -495,14 +495,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_Blind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_Blind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -512,14 +512,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_ArtificialBlind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_ArtificialBlind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -529,14 +529,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_HalfBlind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_HalfBlind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -546,14 +546,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_HalfBlind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_HalfBlind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -563,14 +563,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_HalfBlind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_HalfBlind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -580,14 +580,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_HalfBlind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_HalfBlind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -597,14 +597,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_NonBlind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_NonBlind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -614,14 +614,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_NonBlind"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_NonBlind"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -631,14 +631,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_NonBlind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Respected_NonBlind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -648,14 +648,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_NonBlind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Elevated_NonBlind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -665,14 +665,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_NonBlind_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Blindness_Sublime_NonBlind_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -779,19 +779,19 @@
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThoughtDef[defName = "HasNoProsthetic_Disapproved"]/nullifyingTraits</xpath>
 				<value>
-					<li>QING_TL</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThoughtDef[defName = "HasNoProsthetic_Disapproved_Social"]/nullifyingTraits</xpath>
 				<value>
-					<li>QING_TL</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
 				<xpath>Defs/ThoughtDef[defName = "HasProsthetic_Approved"]/nullifyingTraits</xpath>
 				<value>
-					<li>QING_TL</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 				</value>
 			</li>
 			<!-- Precepts_食人-->
@@ -830,7 +830,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<li>QING_BXBF</li>
 				</value>
 			</li>
@@ -840,7 +840,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<li>QING_BXBF</li>
 				</value>
 			</li>
@@ -858,7 +858,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -867,7 +867,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -884,7 +884,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -893,7 +893,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -917,7 +917,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -926,7 +926,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
@@ -942,7 +942,7 @@
 					<li>QING_BLWH</li>
 					<li>QING_TF</li>
 					<li>QING_WQ</li>
-					<li>QING_DZSW</li>
+					<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					<li>QING_BXBF</li>
 				</value>
 			</li>
@@ -1338,7 +1338,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -1346,7 +1346,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -1374,7 +1374,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent_Social"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -1382,7 +1382,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent_Social"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -1393,7 +1393,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiverity_Abhorrent_AltarSharing"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 						<li>QING_WSL</li>
 					</value>
@@ -1402,7 +1402,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiverity_Abhorrent_AltarSharing"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 							<li>QING_WSL</li>
 						</nullifyingTraits>
@@ -1414,7 +1414,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent_StyleDominance"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 						<li>QING_WSL</li>
 					</value>
@@ -1423,7 +1423,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Abhorrent_StyleDominance"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 							<li>QING_WSL</li>
 						</nullifyingTraits>
@@ -1435,7 +1435,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Horrible"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -1443,7 +1443,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "IdeoDiversity_Horrible"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -1915,14 +1915,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_BlindingLight"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_BlindingLight"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -1932,7 +1932,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_IndoorLight"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						<li>QING_XXKS</li>
 					</value>
 				</match>
@@ -1940,7 +1940,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_IndoorLight"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 							<li>QING_XXKS</li>
 						</nullifyingTraits>
 					</value>
@@ -1951,7 +1951,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_Darklight"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						<li>QING_XXKS</li>
 					</value>
 				</match>
@@ -1959,7 +1959,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "Darklight_Preferred_Darklight"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 							<li>QING_XXKS</li>
 						</nullifyingTraits>
 					</value>
@@ -3196,7 +3196,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "Execution_Know_Respected_Mood"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_WQ</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -3204,7 +3204,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_WQ</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3215,7 +3215,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "NoRecentExecution"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_WQ</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -3223,7 +3223,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_WQ</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3470,14 +3470,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Abhorrent"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Abhorrent"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3572,14 +3572,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Horrible"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Horrible"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3589,14 +3589,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Horrible_Mood"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Horrible_Mood"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3606,14 +3606,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Horrible"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Horrible"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3691,14 +3691,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Disapproved"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Disapproved"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3725,14 +3725,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Disapproved"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Disapproved"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3759,14 +3759,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Slavery_Honorable_SlavesInColony"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Slavery_Honorable_SlavesInColony"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3776,14 +3776,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Slavery_Honorable_NoSlavesInColony"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Slavery_Honorable_NoSlavesInColony"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3793,14 +3793,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Honorable"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Honorable"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3810,14 +3810,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Honorable"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Honorable"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3827,14 +3827,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Honorable"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Honorable"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3844,14 +3844,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Honorable_Mood"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "SoldSlave_Know_Honorable_Mood"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3861,14 +3861,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Honorable"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Honorable"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3878,14 +3878,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Honorable_Mood"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "EnslavedPrisoner_Know_Honorable_Mood"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -3916,8 +3916,8 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "NeedNeuralSupercharge"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_TL</li>
-						<li>QING_QX</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 						<li>QING_LNDX</li>
 						<li>QING_JYZS</li>
 					</value>
@@ -3926,8 +3926,8 @@
 					<xpath>/Defs/ThoughtDef[defName = "NeedNeuralSupercharge"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_TL</li>
-							<li>QING_QX</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 							<li>QING_LNDX</li>
 							<li>QING_JYZS</li>
 						</nullifyingTraits>
@@ -4050,7 +4050,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Know_Prohibited_Mood"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4058,7 +4058,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4069,7 +4069,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Know_Horrible"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4077,7 +4077,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4088,7 +4088,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Know_Horrible_Mood"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4096,7 +4096,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4107,7 +4107,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Disapproved"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4115,7 +4115,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4126,7 +4126,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Know_Disapproved"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4134,7 +4134,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4145,7 +4145,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CutTree_Know_Disapproved_Mood"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_YYPH</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
@@ -4153,7 +4153,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_YYPH</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4382,14 +4382,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleLost"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleLost"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4399,14 +4399,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleEmpty"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleEmpty"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4416,14 +4416,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleApparelRequirementNotMet"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "IdeoRoleApparelRequirementNotMet"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4452,14 +4452,14 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "WasEnslaved"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 					</value>
 				</match>
 				<nomatch Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "WasEnslaved"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						</nullifyingTraits>
 					</value>
 				</nomatch>
@@ -4529,8 +4529,8 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "BiosculpterPleasure"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_TL</li>
-						<li>QING_QX</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 						<li>QING_LNDX</li>
 						<li>QING_JYZS</li>
 					</value>
@@ -4539,8 +4539,8 @@
 					<xpath>/Defs/ThoughtDef[defName = "BiosculpterPleasure"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_TL</li>
-							<li>QING_QX</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 							<li>QING_LNDX</li>
 							<li>QING_JYZS</li>
 						</nullifyingTraits>
@@ -4571,7 +4571,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertAbilityInitiator"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -4579,7 +4579,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertAbilityInitiator"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -4590,7 +4590,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertAbilityRecipient"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -4598,7 +4598,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertAbilityRecipient"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -4609,7 +4609,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Counselled"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -4617,7 +4617,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "Counselled"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -4628,7 +4628,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "CounselFailed"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -4636,7 +4636,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "CounselFailed"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -4647,7 +4647,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "Counselled_MoodBoost"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_SYZY</li>
 					</value>
 				</match>
@@ -4655,7 +4655,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "Counselled_MoodBoost"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_SYZY</li>
 						</nullifyingTraits>
 					</value>
@@ -4727,7 +4727,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "ObservedSkullspike"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_DYZ</li>
 					</value>
 				</match>
@@ -4735,7 +4735,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "ObservedSkullspike"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_DYZ</li>
 						</nullifyingTraits>
 					</value>
@@ -4919,7 +4919,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "TerribleFuneral"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_SYZY</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_XTPH</li>
 						<li>QING_BTQL</li>
 					</value>
@@ -4929,7 +4929,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_SYZY</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_XTPH</li>
 							<li>QING_BTQL</li>
 						</nullifyingTraits>
@@ -4942,7 +4942,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "LacklusterFuneral"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_SYZY</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_XTPH</li>
 						<li>QING_BTQL</li>
 					</value>
@@ -4952,7 +4952,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_SYZY</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_XTPH</li>
 							<li>QING_BTQL</li>
 						</nullifyingTraits>
@@ -4965,7 +4965,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "GoodFuneral"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_SYZY</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_XTPH</li>
 						<li>QING_BTQL</li>
 					</value>
@@ -4975,7 +4975,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_SYZY</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_XTPH</li>
 							<li>QING_BTQL</li>
 						</nullifyingTraits>
@@ -4988,7 +4988,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "HeartwarmingFuneral"]/nullifyingTraits</xpath>
 					<value>
 						<li>QING_SYZY</li>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_XTPH</li>
 						<li>QING_BTQL</li>
 					</value>
@@ -4998,7 +4998,7 @@
 					<value>
 						<nullifyingTraits>
 							<li>QING_SYZY</li>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_XTPH</li>
 							<li>QING_BTQL</li>
 						</nullifyingTraits>
@@ -5563,7 +5563,7 @@
 				<match Class="PatchOperationAdd">
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertIdeoAttemptResentment"]/nullifyingTraits</xpath>
 					<value>
-						<li>QING_DZSW</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 						<li>QING_XTPH</li>
 					</value>
 				</match>
@@ -5571,7 +5571,7 @@
 					<xpath>/Defs/ThoughtDef[defName = "FailedConvertIdeoAttemptResentment"]</xpath>
 					<value>
 						<nullifyingTraits>
-							<li>QING_DZSW</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 							<li>QING_XTPH</li>
 						</nullifyingTraits>
 					</value>
@@ -5605,7 +5605,7 @@
 						<li>QING_BXBF</li>
 						<li>QING_SYZY</li>
 						<li>QING_QSGM</li>
-						<li>QING_XTMS</li>
+						<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 						<li>QING_YW</li>
 					</value>
 				</match>
@@ -5616,7 +5616,7 @@
 							<li>QING_BXBF</li>
 							<li>QING_SYZY</li>
 							<li>QING_QSGM</li>
-							<li>QING_XTMS</li>
+							<li MayRequire="Ludeon.RimWorld.Royalty">QING_XTMS</li>
 							<li>QING_YW</li>
 						</nullifyingTraits>
 					</value>

@@ -29,10 +29,12 @@ namespace QING_Traits
             var manager = GameComponent_HediffExtension.GetManager();
             if (manager == null) return;
 
-            var instances = manager.RuntimeInstances.Where(ri => ri.pawn == pawn).ToList();
-            foreach (var inst in instances)
+            if (GameComponent_HediffExtension.TryGetInstancesForPawn(pawn, out var instances))
             {
-                inst.OnPawnDeath();
+                foreach (var inst in instances)
+                {
+                    inst.OnPawnDeath();
+                }
             }
         }
 

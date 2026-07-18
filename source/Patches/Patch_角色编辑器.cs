@@ -292,9 +292,9 @@ namespace QING_Traits
         /// <param name="__instance">List<Trait> 实例</param>
         public static void ListTrait_Clear_Prefix(object __instance)
         {
-            // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
-            // 避免在非游戏状态下访问可能为 null 的游戏对象
-            if (Current.ProgramState != ProgramState.Playing)
+            // 放宽限制：仅在 Game 或 Maps 无效时直接返回
+            // 允许在选人界面进行特性清理（底层工具类已有空值保护）
+            if (Current.Game == null || Current.Game.Maps == null)
             {
                 return;
             }
@@ -377,12 +377,13 @@ namespace QING_Traits
         {
             if (pawn == null) return;
 
-            // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
-            // 避免在非游戏状态下访问可能为 null 的游戏对象
-            if (Current.ProgramState != ProgramState.Playing)
-            {
-                return;
-            }
+            // 移除 ProgramState 检查，允许在选人界面也进行特性初始化
+            // 所有底层工具类已有完善的空值检查：
+            // - TraitAbilityUtility: abilities==null 时自动加入待处理队列
+            // - TraitHediffUtility: GameComponent 未初始化时直接处理健康状态
+            // - AddForcedPassions: skills==null 时安全跳过
+            // - Qing_MessagePatcher: Current.Game==null 时安全返回
+            // - BodyPartHealthFactorCache: pawn==null 时安全返回
 
             // ========== 1. 处理替换与移除逻辑 ==========
             if (oldTraitToReplace != null)
@@ -434,13 +435,9 @@ namespace QING_Traits
         {
             if (pawn != null && t != null)
             {
-                // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
-                // 避免在非游戏状态下访问可能为 null 的游戏对象
-                if (Current.ProgramState != ProgramState.Playing)
-                {
-                    return;
-                }
-                
+                // 移除 ProgramState 检查，允许在选人界面也进行特性清理
+                // 所有底层工具类已有完善的空值检查
+
                 // 1. 技能解绑（TraitAbilityExtension）
                 TraitAbilityUtility.OnTraitRemoved(pawn, t);
 

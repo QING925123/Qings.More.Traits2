@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 using QING_Traits.ConditionCheckers;
@@ -15,7 +16,7 @@ namespace QING_Traits
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 需要Biotech激活
-            if (!ModsConfig.BiotechActive)
+            if (!ModDetectionUtility.IsBiotechActive)
             {
                 return ThoughtState.Inactive;
             }

@@ -163,4 +163,79 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	<!-- 渴求之器具 -->
+
+	<HediffDef>
+		<defName>QING_Hediff_Instrument_of_Desire</defName>
+		<label>渴求之器具</label>
+		<description>这位大超主代表着对物质、财富和享受的无尽追求。与之签订契约的人将获得生产加成和收入的提升，但人口维护费也会相应增加。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_Production">
+				<!-- 生产模式：随机（根据权重选择配置） -->
+				<productionMode>Random</productionMode>
+				<!-- 多配置列表 -->
+				<configs>
+					<li>
+						<productionType>Item</productionType>
+						<productDef>Gold</productDef>
+						<productCount>50</productCount>
+						<productionIntervalDays>0.3</productionIntervalDays>
+						<productionCondition>ColonistOnly</productionCondition>
+						<showProductionMessage>true</showProductionMessage>
+						<showInTooltip>true</showInTooltip>
+						<weight>1</weight>
+					</li>
+					<li>
+						<productionType>Item</productionType>
+						<productDef>Plasteel</productDef>
+						<productCount>50</productCount>
+						<productionIntervalDays>0.3</productionIntervalDays>
+						<productionCondition>ColonistOnly</productionCondition>
+						<showProductionMessage>true</showProductionMessage>
+						<showInTooltip>true</showInTooltip>
+						<weight>1</weight>
+					</li>
+					<li>
+						<productionType>Item</productionType>
+						<productDef>Silver</productDef>
+						<productCount>500</productCount>
+						<productionIntervalDays>0.3</productionIntervalDays>
+						<productionCondition>ColonistOnly</productionCondition>
+						<showProductionMessage>true</showProductionMessage>
+						<showInTooltip>true</showInTooltip>
+						<weight>1</weight>
+					</li>
+				</configs>
+			</li>
+		</comps>
+		
+		<stages>
+			<li>
+				<statOffsets>
+					<RestFallRateFactor>0.3</RestFallRateFactor>
+					<!-- 休息需求下降速度 -->
+					<JoyFallRateFactor>0.3</JoyFallRateFactor>
+					<!-- 娱乐需求下降速度 -->
+					<InjuryHealingFactor>-0.3</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<RestRateMultiplier>-0.3</RestRateMultiplier>
+					<!--休息率系数-->
+				</statOffsets>
+			</li>
+		</stages>
+
+	</HediffDef>
 </Defs>

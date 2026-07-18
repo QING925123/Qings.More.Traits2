@@ -23,7 +23,7 @@
 					<!--最高舒适温度-->
 					<ComfyTemperatureMin>-273</ComfyTemperatureMin>
 					<!--最低舒适温度-->
-					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">2</VacuumResistance>
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">1</VacuumResistance>
 					<!--真空抗性-->
 				</statOffsets>
 			</li>
@@ -102,7 +102,7 @@
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<li>QING_DZSW</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -129,8 +129,6 @@
 					<!--免疫性获得速度系数-->
 				</statOffsets>
 				<statFactors>
-					<DrugSynthesisSpeed>1.05</DrugSynthesisSpeed>
-					<!--制药速度-->
 					<MedicalOperationSpeed>1.25</MedicalOperationSpeed>
 					<!-- 手术速度系数-->
 					<MedicalTendSpeed>1.25</MedicalTendSpeed>
@@ -192,7 +190,7 @@
 		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
-					<li>MiningCommand</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">MiningCommand</li>
 				</abilities>
 			</li>
 		</modExtensions>
@@ -208,7 +206,7 @@
 		<degreeDatas>
 			<li>
 				<label>擐甲执锐</label>
-				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt; - 「免疫」 失血。不会失血（不代表不会流血）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt; - 「免疫」 失血状态。（不代表不会流血）&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.35</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -218,12 +216,6 @@
 					<!--护甲等级系数 热能-->
 					<MeleeHitChance>0.5</MeleeHitChance>
 					<!--近战命中-->
-					<PainShockThreshold>0.3</PainShockThreshold>
-					<!--疼痛休克阈值系数-->
-					<ImmunityGainSpeed>0.15</ImmunityGainSpeed>
-					<!--免疫性获得速度系数-->
-					<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
-					<!--射击精度-->
 					<MoveSpeed>0.1</MoveSpeed>
 					<!--移动速度格每秒-->
 				</statOffsets>
@@ -282,13 +274,11 @@
 					<!--近战命中-->
 					<MoveSpeed>0.1</MoveSpeed>
 					<!--移动速度格每秒-->
-				</statOffsets>
-				<statFactors>
-					<AimingDelayFactor>0.65</AimingDelayFactor>
+					<AimingDelayFactor>-0.35</AimingDelayFactor>
 					<!--瞄准延迟系数-->
-					<RangedCooldownFactor>0.65</RangedCooldownFactor>
+					<RangedCooldownFactor>-0.35</RangedCooldownFactor>
 					<!--远程冷却系数-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Shooting>5</Shooting>
 					<Melee>-8</Melee>
@@ -410,7 +400,7 @@
 					<!--携带能力-->
 				</statOffsets>
 				<statFactors>
-					<QING_CarryingCapacityFactor>10</QING_CarryingCapacityFactor>
+					<QING_CarryingCapacityFactor>5</QING_CarryingCapacityFactor>
 					<!-- 负重倍率 -->
 					<MaxNutrition>2</MaxNutrition>
 					<!--营养需求-->
@@ -546,7 +536,7 @@
 		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
-					<li>FarmingCommand</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">FarmingCommand</li>
 				</abilities>
 			</li>
 		</modExtensions>
@@ -579,16 +569,12 @@
 					<!--驯兽技能学习效率-->
 					<BondAnimalChanceFactor>0.5</BondAnimalChanceFactor>
 					<!--动物羁绊系数-->
-					<PsychicSensitivity>0.15</PsychicSensitivity>
-					<!--心灵敏感度系数-->
 					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingSpeed>
 					<!--钓鱼速度-->
 					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingYield>
 					<!--钓鱼效率-->
 				</statOffsets>
 				<statFactors>
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">0.7</PsychicEntropyMax>
-					<!--心灵熵阈值-->
 					<AnimalGatherYield>1.75</AnimalGatherYield>
 					<!--动物收集效率-->
 					<AnimalGatherSpeed>1.25</AnimalGatherSpeed>
@@ -603,7 +589,7 @@
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<!-- 技能父类 -->
 				<abilities>
-					<li>AnimalCalm</li>
+					<li MayRequire="Ludeon.RimWorld.Ideology">AnimalCalm</li>
 				</abilities>
 			</li>
 		</modExtensions>
@@ -636,7 +622,7 @@
 						<requiredColonyTraits>
 							<li>QING_STJS</li>
 							<li>QING_SZYL</li>
-							<li>QING_JSRH</li>
+							<li MayRequire="Ludeon.RimWorld.Ideology">QING_JSRH</li>
 						</requiredColonyTraits>
 					</li>
 				</hediffApplications>
@@ -683,11 +669,6 @@
 					<MentalBreakThreshold>1.2</MentalBreakThreshold>
 					<!-- 精神崩溃阈值 -->
 				</statFactors>
-				<skillGains>
-					<Shooting>1</Shooting>
-					<Melee>1</Melee>
-					<Intellectual>2</Intellectual>
-				</skillGains>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -738,7 +719,6 @@
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
-		
 		<degreeDatas>
 			<li>
 				<label>病娇</label>
@@ -783,7 +763,7 @@
 			<li>
 				<label>永动机</label>
 				<description>
-				[PAWN_nameDef]仿佛是一台不知疲倦的机器。会不知疲倦的疯狂工作。\n\n&lt;color=#00FF00&gt;【状态】\n - 非自主工作时降低工作速度&lt;/color&gt;</description>
+				[PAWN_nameDef]仿佛是一台不知疲倦的机器。会不知疲倦的疯狂工作。\n\n&lt;color=#00FF00&gt;【状态】\n -   非自主工作时降低工作速度&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.5</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -817,6 +797,70 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Hediff_PhaseSegregation</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_ZX</defName>
+		<degreeDatas>
+			<li>
+				<label>灾星</label>
+				<description>[PAWN_nameDef]出生在一个被诅咒的星域，一艘满载逃亡者的飞船在途经一颗暗紫色恒星时坠毁，[PAWN_nameDef]迫降在了边缘世界。为了彻底消灭[PAWN_pronoun]，劫掠者的侦察队会在不该出现的时间撞上殖民地外围，虫族会在理应安全的深度掘开地面。但命运似乎也对[PAWN_pronoun]感到亏欠——赋予其远超常人的体魄与战斗本能，仿佛在为那些终将到来的灾祸提前支付补偿。\n\n&lt;color=#00FF00&gt;【状态】\n - 定期招引袭击&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>0.3</WorkSpeedGlobal>
+					<!-- 全局工作速度 -->
+					<QING_RangedWeaponDamageFactor>1.5</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.5</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_BodyPartMaxHealthFactor>3</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DisasterStar</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KXRO</defName>
+		<degreeDatas>
+			<li>
+				<label>空心人偶</label>
+				<description>[PAWN_nameDef]如瓷娃娃般精致，但胸腔里没有心跳声——这不是比喻。任何试图触动[PAWN_pronoun]情绪的努力，都会像往一口枯井里扔石子：等了很久，什么回响都没有。在[PAWN_nameDef]的意识深处，有一道自我铸造的“大门”——这是[PAWN_possessive]在经历无数次精神攻击后，自行构建的心理防御机制。这道大门将[PAWN_pronoun]的全部情绪死死地钉在心底，任何外在的心灵干扰都无法将其拔起。\n\n&lt;color=#00FF00&gt;【状态】\n - 免疫精神崩溃\n - 情绪低于1点时隐身&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>3</PawnBeauty>
+					<!--魅力-->
+				</statOffsets>
+				<statFactors>
+					<SocialImpact>0.5</SocialImpact>
+					<!--社交效果系数-->
+					<PsychicSensitivity>0</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_NoIntention</hediffDef>
+						<targetBodyPart>Heart</targetBodyPart>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_Invisibility</hediffDef>
+						<minMood>0</minMood>
+						<maxMood>1</maxMood>
 					</li>
 				</hediffApplications>
 			</li>

@@ -39,8 +39,8 @@ namespace QING_Traits
             // 缓存反射字段
             pawnField = typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            // 缓存技术融合特性定义
-            technicalFusionTraitDef = TraitDef.Named("QING_JSRH");
+            // 缓存技术融合特性定义（使用安全查找方式，避免Ideology DLC未安装时崩溃）
+            technicalFusionTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_JSRH");
 
             // 缓存EMP相关的Hediff定义
             empDisabledDef = DefDatabase<HediffDef>.GetNamedSilentFail("EMPDisabled");
@@ -159,7 +159,8 @@ namespace QING_Traits
         // 静态构造函数初始化缓存
         static TechnicalFusion_Tooltip_Patch()
         {
-            technicalFusionTraitDef = TraitDef.Named("QING_JSRH");
+            // 缓存技术融合特性定义（使用安全查找方式，避免Ideology DLC未安装时崩溃）
+            technicalFusionTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_JSRH");
         }
 
         /// <summary>

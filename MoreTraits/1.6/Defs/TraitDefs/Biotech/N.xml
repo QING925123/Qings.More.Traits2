@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_ZFYM</defName>
 		<degreeDatas>
 			<li>
 				<label>枝繁叶茂</label>
-				<description>{PAWN_nameDef}的血脉中流淌着强盛的生育力，{PAWN_possessive}后代如同春雨后的竹笋般茁壮成长。部落长老们常说，{PAWN_nameDef}的家族树注定会在这片土地上开枝散叶。</description>
+				<description>{PAWN_nameDef}的血脉中流淌着强盛的生育力，{PAWN_possessive}后代如同春雨后的竹笋般茁壮成长。部落长老们常说，{PAWN_nameDef}的家族树注定会在这片土地上开枝散叶。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statFactors>
 					<Fertility MayRequire="Ludeon.RimWorld.Biotech">2</Fertility>
 					<!--生育率-->
@@ -27,7 +27,7 @@
 		<degreeDatas>
 			<li>
 				<label>残花败柳</label>
-				<description>{PAWN_nameDef}的身体如同遭遇霜冻的花蕾，永远失去了孕育新生命的能力。{PAWN_possessive}眼中时常闪过一抹难以察觉的落寞，就像秋日里最后一片凋零的枯叶。</description>
+				<description>{PAWN_nameDef}的身体如同遭遇霜冻的花蕾，永远失去了孕育新生命的能力。{PAWN_possessive}眼中时常闪过一抹难以察觉的落寞，就像秋日里最后一片凋零的枯叶。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statFactors>
 					<Fertility MayRequire="Ludeon.RimWorld.Biotech">0</Fertility>
 					<!--生育率-->
@@ -39,6 +39,4 @@
 			<li>QING_ZFYM</li>
 		</conflictingTraits>
 	</TraitDef>
-
-	
 </Defs>

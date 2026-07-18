@@ -17,11 +17,12 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 使用条件检测器框架检测附近是否有野生动物
+            // 使用统一生命体条件检测器框架检测附近是否有野生动物
             var context = new ConditionCheckContext(p);
-            var checker = new PawnNearbyAnimalChecker
+            var checker = new PawnNearbyLivingThingChecker
             {
-                Mode = NearbyAnimalCheckMode.HasNearbyWildAnimal,
+                TargetKinds = LivingThingKind.Animal,
+                CheckMode = NearbyLivingThingCheckMode.HasWildTarget,
                 DetectionRadius = 10f
             };
             if (checker.Check(context))

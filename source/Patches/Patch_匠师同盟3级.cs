@@ -86,7 +86,7 @@ namespace QING_Traits
                     }
 
                     // 如果制造出传奇品质，发送消息通知玩家
-                    if (newQuality == QualityCategory.Legendary && worker.IsColonistPlayerControlled)
+                    if (newQuality == QualityCategory.Legendary && worker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)
                     {
                         Messages.Message(
                             "QING_CraftsmanAlliance_LegendaryCrafted".Translate(worker.LabelShort, product.LabelCap),

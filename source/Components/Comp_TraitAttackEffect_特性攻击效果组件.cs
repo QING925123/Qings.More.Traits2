@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -98,6 +99,32 @@ namespace QING_Traits
             if (config.targetBodySize.HasValue)
             {
                 if (Math.Abs(target.BodySize - config.targetBodySize.Value) > 0.1f)
+                {
+                    return false;
+                }
+            }
+
+            // === 文化过滤器 ===
+            // 根据目标与攻击者的文化(Ideo)关系来过滤
+            // 无文化的目标（非人类、野人等）会被自然排除
+            if (config.ideoFilter != IdeoFilterMode.None)
+            {
+                // 目标或攻击者无文化 → 跳过
+                if (target.ideo == null || target.ideo.Ideo == null ||
+                    instigator.ideo == null || instigator.ideo.Ideo == null)
+                {
+                    return false;
+                }
+
+                bool sameIdeo = target.ideo.Ideo == instigator.ideo.Ideo;
+
+                // Different模式：仅对异教徒生效，同信仰者跳过
+                if (config.ideoFilter == IdeoFilterMode.Different && sameIdeo)
+                {
+                    return false;
+                }
+                // Same模式：仅对同信仰者生效，异教徒跳过
+                if (config.ideoFilter == IdeoFilterMode.Same && !sameIdeo)
                 {
                     return false;
                 }
@@ -237,7 +264,7 @@ namespace QING_Traits
         /// <returns>是否免疫</returns>
         private bool CheckGeneImmunity(Pawn target, HediffDef hediffDef)
         {
-            if (!ModsConfig.BiotechActive || target.genes == null)
+            if (!ModDetectionUtility.IsBiotechActive || target.genes == null)
             {
                 return false;
             }

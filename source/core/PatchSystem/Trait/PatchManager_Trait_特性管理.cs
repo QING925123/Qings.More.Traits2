@@ -1,4 +1,5 @@
 using HarmonyLib;
+using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -207,7 +208,7 @@ namespace QING_Traits.PatchSystem.Trait
 
                 // 获取Pawn的生物年龄（年）
                 int age = pawn.ageTracker.AgeBiologicalYears;
-                bool biotechActive = ModsConfig.BiotechActive;
+                bool biotechActive = ModDetectionUtility.IsBiotechActive;
 
                 // 年龄分段处理
                 // 核心设计原则：
@@ -424,7 +425,7 @@ namespace QING_Traits.PatchSystem.Trait
                 }
                 
                 // 检查3：XenotypeDef是否有强制特性（Biotech原版机制）
-                if (ModsConfig.BiotechActive && pawn.genes != null)
+                if (ModDetectionUtility.IsBiotechActive && pawn.genes != null)
                 {
                     foreach (var gene in pawn.genes.GenesListForReading)
                     {

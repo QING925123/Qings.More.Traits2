@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -50,7 +51,7 @@ namespace QING_Traits
             }
 
             // 检查被击杀者是否是异常实体
-            if (!ModsConfig.AnomalyActive || (!victim.RaceProps.IsAnomalyEntity && !victim.IsMutant))
+            if (!ModDetectionUtility.IsAnomalyActive || (!victim.RaceProps.IsAnomalyEntity && !victim.IsMutant))
             {
                 return;
             }

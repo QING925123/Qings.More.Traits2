@@ -18,9 +18,8 @@
 		<comps>
 			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
 				<regenIntervalTicks>2000</regenIntervalTicks>
-				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
+				<psyfocusGainPerInterval>0.005</psyfocusGainPerInterval>
 				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
-				<regenThreshold>0.5</regenThreshold>
 			</li>
 		</comps>
 	</HediffDef>
@@ -33,10 +32,25 @@
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
-				<regenIntervalTicks>60</regenIntervalTicks>
+				<regenIntervalTicks>120</regenIntervalTicks>
 				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
 				<onlyRegenBelowThreshold>true</onlyRegenBelowThreshold>
 				<regenThreshold>0.15</regenThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_SoulDwells</defName>
+		<label>魂寄此身</label>
+		<description>双眼中跳动的紫色火焰，倒映出一个莫名的虚境存在潜藏其中，揭示着昭然的秘密、知识、谎言与疯狂的真相...</description>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<regenIntervalTicks>180</regenIntervalTicks>
+				<psyfocusGainPerInterval>0.2</psyfocusGainPerInterval>
+				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
 			</li>
 		</comps>
 	</HediffDef>

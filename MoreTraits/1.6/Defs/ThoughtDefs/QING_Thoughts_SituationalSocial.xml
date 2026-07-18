@@ -9,7 +9,7 @@
 		<thoughtClass>Thought_SituationalSocial</thoughtClass>
 		<workerClass>QING_Traits.ThoughtWorker_QING_QX_VsMechanitor</workerClass>
 		<requiredTraits>
-			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 		</requiredTraits>
 		<validWhileDespawned>true</validWhileDespawned>
 		<stages>

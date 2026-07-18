@@ -15,7 +15,6 @@
         - Social：计算社交互动的次数
         - Harvest：计算采集植物的次数
         - Research：计算完成研究项目的次数
-        - Sleep：计算睡眠次数
         - Work：计算工作次数
         - Trade：计算交易次数
         - Craft：计算制作物品的次数
@@ -551,7 +550,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_PerfectEvolution_Eat</defName>
 		<label>完美进化 - 进食</label>
@@ -576,8 +574,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
-
 	<HediffDef>
 		<defName>Bloodforge</defName>
 		<label>血淬锻造</label>
@@ -609,7 +605,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_Bounty</defName>
 		<label>赏金</label>
@@ -634,41 +629,67 @@
 		</comps>
 	</HediffDef>
 	
-	
-	
+
+
+	<!-- 世界之喰煞 -->
 	<HediffDef>
-		<defName>QING_SleepMaster</defName>
-		<label>睡眠大师</label>
-		<description>睡眠10次后获得医疗技能提升。</description>
+		<defName>QING_Hediff_Eater_of_Worlds</defName>
+		<label>世界之喰煞</label>
+		<description>这位大超主代表着对战争、毁灭和征服的无限渴望。与之签订契约的人将获得攻击能力的显著提升以及弹射子弹的能力(50%)，但你的攻击会招致更多的袭击。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.6, 0.1, 0.1)</defaultLabelColor>
+		<!-- 暗红色 -->
+		<initialSeverity>1</initialSeverity>
 		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 死亡时立即消失组件 -->
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Sleep（睡眠） -->
-				<counterType>Sleep</counterType>
-				<!-- 触发阈值：10次 -->
-				<maxCount>10</maxCount>
-				<!-- 显示触发消息 -->
+				<counterType>Kill</counterType>
+				<maxCount>30</maxCount>
 				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 时间限制：60000刻（约25游戏小时） -->
-				<timeLimitTicks>60000</timeLimitTicks>
-				<!-- 技能奖励列表 -->
-				<skillRewards>
+				<triggerEvents>
 					<li>
-						<!-- 医疗技能 -->
-						<skillDef>Medicine</skillDef>
-						<!-- 技能等级：+1 -->
-						<level>1</level>
-						<!-- 技能经验：1000 -->
-						<experience>1000</experience>
+						<incidentDef>RaidEnemy</incidentDef>
 					</li>
-				</skillRewards>
+				</triggerEvents>
+			</li>
+			<!-- 反射子弹核心组件 -->
+			<li Class="QING_Traits.HediffCompProperties_ProjectileReflection">
+				<reflectionChance>0.5</reflectionChance>
+				<reflectionScatterFactor>0.25</reflectionScatterFactor>
+				<reflectionDamageMultiplier>1.0</reflectionDamageMultiplier>
+				<reflectionFallbackDistance>60</reflectionFallbackDistance>
+				<reflectionFallbackMissRadius>0.5</reflectionFallbackMissRadius>
 			</li>
 		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+				    <MoveSpeed>1</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<QING_RangedWeaponDamageFactor>2</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">2</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>1.3</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+				
+			</li>
+		</stages>
 	</HediffDef>
+	
 	<!-- 示例2：工作计数器 - 工作狂热
         配置说明：
         - 计数类型：Work（工作）
@@ -708,7 +729,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<!-- 示例4：制作计数器 - 工匠之路（多层计数器）
         配置说明：
         - 计数类型：Craft（制作）
@@ -816,9 +836,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
-	
-	
 	<!-- 示例12：随机基因奖励 - 基因突变
         配置说明：
         - 计数类型：Sick（生病）
@@ -867,7 +884,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<!-- 示例13：移除特性奖励 - 软弱克服
         配置说明：
         - 计数类型：Damage（受击）
@@ -906,42 +922,7 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例14：触发事件奖励 - 战争召唤
-        配置说明：
-        - 计数类型：Kill（击杀）
-        - 触发阈值：20次击杀
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：触发RaidEnemy事件
-    -->
-	<HediffDef>
-		<defName>QING_WarCall</defName>
-		<label>战争召唤</label>
-		<description>击杀20个敌人后，可能会引来更多的敌人。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(1.0, 0.2, 0.2)</defaultLabelColor>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Kill（击杀） -->
-				<counterType>Kill</counterType>
-				<!-- 触发阈值：20次 -->
-				<maxCount>20</maxCount>
-				<!-- 显示触发消息 -->
-				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
-				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 触发事件奖励列表 -->
-				<triggerEvents>
-					<li>
-						<!-- 事件定义 -->
-						<incidentDef>RaidEnemy</incidentDef>
-					</li>
-				</triggerEvents>
-			</li>
-		</comps>
-	</HediffDef>
+
 	<!-- 示例15：触发天气奖励 - 风暴召唤者
         配置说明：
         - 计数类型：Research（研究）
@@ -982,7 +963,4 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
-
-
 </Defs>

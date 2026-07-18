@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Projectile Reflection System -->
+	<!-- Panel Display Text -->
+	<QING_ProjectileReflection_Chance>Reflection chance: {0}%</QING_ProjectileReflection_Chance>
+	<QING_ProjectileReflection_DamageBoost>Reflected damage: {0}%</QING_ProjectileReflection_DamageBoost>
+	<QING_ProjectileReflection_DamageReduce>Reflected damage: {0}%</QING_ProjectileReflection_DamageReduce>
+	<QING_ProjectileReflection_ScatterFactor>Scatter factor: {0}</QING_ProjectileReflection_ScatterFactor>
+	<QING_ProjectileReflection_FallbackDist>Fallback distance: {0}</QING_ProjectileReflection_FallbackDist>
+	<QING_ProjectileReflection_FallbackMissRadius>Fallback miss radius: {0}</QING_ProjectileReflection_FallbackMissRadius>
+</LanguageData>

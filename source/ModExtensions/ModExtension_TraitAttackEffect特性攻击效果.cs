@@ -121,5 +121,32 @@ namespace QING_Traits
         /// 5. 种族免疫（isImmuneToInfections）
         /// </summary>
         public bool isDisease = false;
+
+        // ========== 文化过滤器 ==========
+
+        /// <summary>
+        /// 文化过滤器模式
+        /// 控制是否根据目标的文化(Ideo)来决定是否施加效果
+        /// None = 不检查（默认，兼容旧配置）
+        /// Different = 仅对文化不同的目标施加效果（攻击异教徒）
+        /// Same = 仅对文化相同的目标施加效果（攻击同信仰者）
+        ///
+        /// 注意：此过滤器会自然排除非人类、无文化的目标（如动物、野人等）
+        /// </summary>
+        public IdeoFilterMode ideoFilter = IdeoFilterMode.None;
+    }
+
+    /// <summary>
+    /// 文化过滤器模式枚举
+    /// 用于控制攻击效果是否基于文化差异来过滤目标
+    /// </summary>
+    public enum IdeoFilterMode
+    {
+        /// <summary>不检查文化（默认）</summary>
+        None,
+        /// <summary>仅对文化不同的目标生效</summary>
+        Different,
+        /// <summary>仅对文化相同的目标生效</summary>
+        Same
     }
 }

@@ -68,18 +68,14 @@
 				<label>先古遗血</label>
 				<description>[PAWN_nameDef]是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
-					<MeleeHitChance>10</MeleeHitChance>
+					<MeleeHitChance>5</MeleeHitChance>
 					<!--近战命中-->
-					<MeleeDodgeChance>10</MeleeDodgeChance>
+					<MeleeDodgeChance>5</MeleeDodgeChance>
 					<!--近战闪避，最大值50-->
 					<MeleeArmorPenetration>0.25</MeleeArmorPenetration>
 					<!-- 近战护甲穿透 -->
 					<QING_MeleeWeaponArmorPenetrationFactor>0.25</QING_MeleeWeaponArmorPenetrationFactor>
 					<!-- 近战穿甲倍率 -->
-					<PainShockThreshold>0.15</PainShockThreshold>
-					<!--疼痛休克阈值系数-->
-					<InjuryHealingFactor>0.3</InjuryHealingFactor>
-					<!--愈合速度系数-->
 				</statOffsets>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
@@ -134,10 +130,8 @@
 				<label>先古裔影</label>
 				<description>与那些被冰川封存的近战同类不同，[PAWN_nameDef]是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。[PAWN_pronoun]从未休眠，而是作为一个持续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
-					<ShootingAccuracyPawn>6</ShootingAccuracyPawn>
+					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
 					<!--射击精度-->
-					<InjuryHealingFactor>0.3</InjuryHealingFactor>
-					<!--愈合速度系数-->
 				</statOffsets>
 				<statFactors>
 					<AimingDelayFactor>0.85</AimingDelayFactor>
@@ -229,18 +223,14 @@
 					<!--护甲等级系数 利器-->
 					<ArmorRating_Heat>0.8</ArmorRating_Heat>
 					<!--护甲等级系数 热能-->
-					<PainShockThreshold>0.3</PainShockThreshold>
+					<PainShockThreshold>0.35</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
-					<ImmunityGainSpeed>0.3</ImmunityGainSpeed>
-					<!--免疫性获得速度系数-->
-					<InjuryHealingFactor>0.75</InjuryHealingFactor>
-					<!--愈合速度系数-->
+					<IncomingDamageFactor>-0.3</IncomingDamageFactor>
+					<!--受到伤害乘数-->
 				</statOffsets>
 				<statFactors>
 					<StaggerDurationFactor>0.5</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<IncomingDamageFactor>0.5</IncomingDamageFactor>
-					<!--受到伤害乘数-->
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
 					<!--全局动摇系数-->
 				</statFactors>
@@ -322,12 +312,6 @@
 				<statOffsets>
 					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
-					<CarryingCapacity>10</CarryingCapacity>
-					<!--携带能力-->
-					<ConstructSuccessChance>0.5</ConstructSuccessChance>
-					<!--建造成功几率-->
-					<FixBrokenDownBuildingSuccessChance>0.5</FixBrokenDownBuildingSuccessChance>
-					<!--修理成功几率-->
 				</statOffsets>
 				<statFactors>
 					<SmoothingSpeed>1.3</SmoothingSpeed>
@@ -355,21 +339,22 @@
 		<forcedPassions>
 			<li>Social</li>
 		</forcedPassions>
+		<disabledWorkTags>
+			<li>ManualDumb</li>
+		</disabledWorkTags>
 		<degreeDatas>
 			<li>
 				<label>折冲尊俎</label>
-				<description>[PAWN_nameDef]精通在通讯台前处理复杂的对话协议。多年的经验让[PAWN_pronoun]能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。\n\n对[PAWN_pronoun]而言赢得的补给、缓冲的时间与关键的同盟，其价值不亚于任何一场战斗的胜利，进三退一此谓“蚕食”。\n\n&lt;color=#00FF00&gt;【技能】\n - 群体召回&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]精通在通讯台前处理复杂的对话协议。多年的经验让[PAWN_pronoun]能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。\n\n&lt;color=#00FF00&gt;【技能】\n - 群体召回&lt;/color&gt;</description>
 				<statOffsets>
 					<NegotiationAbility>1</NegotiationAbility>
 					<!--谈判能力系数-->
-					<TradePriceImprovement>0.3</TradePriceImprovement>
+					<TradePriceImprovement>0.2</TradePriceImprovement>
 					<!--议价能力系数-->
 					<SocialImpact>1</SocialImpact>
 					<!--社交效果系数-->
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.3</ConversionPower>
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.15</ConversionPower>
 					<!--教化效果系数-->
-					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.3</ArrestSuccessChance>
-					<!--拘捕成功率-->
 					<PawnBeauty>3</PawnBeauty>
 					<!--魅力-->
 				</statOffsets>
@@ -413,7 +398,7 @@
 				<statOffsets>
 					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
 					<!--全局学习系数-->
-					<WorkSpeedGlobal>-0.15</WorkSpeedGlobal>
+					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
 				</statOffsets>
 			</li>
@@ -422,67 +407,6 @@
 			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
 			<!--极致体能（异象DLC）-->
 			<li>QING_XZXZ</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_DZSW</defName>
-		<forcedPassions>
-			<li>Shooting</li>
-			<li>Melee</li>
-			<li>Construction</li>
-			<li>Mining</li>
-			<li>Cooking</li>
-			<li>Plants</li>
-			<li>Animals</li>
-			<li>Crafting</li>
-			<li>Artistic</li>
-			<li>Medicine</li>
-			<li>Social</li>
-			<li>Intellectual</li>
-		</forcedPassions>
-		<degreeDatas>
-			<li>
-				<label>诞资圣武</label>
-				<description>[PAWN_nameDef]是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分——并非指物质财富，而是其文明巅峰时期关于“卓越人类”理念的活体结晶。[PAWN_pronoun]在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对[PAWN_pronoun]而言并非坠落，对“天授”实质极端现实的压力测试。\n\n[PAWN_possessive]领导力并非源于虚幻的魅力，而是源于其总能更快找到问题核心、并给出可行方案的认知优势。\n\n&lt;color=#00FF00&gt; - 超凡的领袖魅力，不会与任何人发生社交冲突&lt;/color&gt;</description>
-				<statOffsets>
-					<PawnBeauty>3.0</PawnBeauty>
-					<!--魅力-->
-					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.3</PilotingAbility>
-					<!--驾驶能力-->
-				</statOffsets>
-				<socialFightChanceFactor>0</socialFightChanceFactor>
-				<!--社交打架概率-->
-				<skillGains>
-					<Shooting>5</Shooting>
-					<Melee>5</Melee>
-					<Construction>5</Construction>
-					<Mining>5</Mining>
-					<Cooking>5</Cooking>
-					<Plants>5</Plants>
-					<Animals>5</Animals>
-					<Crafting>5</Crafting>
-					<Artistic>5</Artistic>
-					<Medicine>5</Medicine>
-					<Social>5</Social>
-					<Intellectual>5</Intellectual>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<li Class="QING_Traits.TraitMessageExtension">
-				<messageText>伴随着一些流言蜚语，曾经闪耀世界的遗腹子"{PAWN}"决定到你的殖民地观摩一番</messageText>
-				<messageKey>QING_DZSW_Message</messageKey>
-				<showOnce>true</showOnce>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<!--需求工作标签b ;/b-->
-			<li>AllWork</li>
-			<!--全部-->
-		</requiredWorkTags>
-		<conflictingTraits>
-			<li>QING_YRFC</li>
-			<li>QING_XCSR</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -511,48 +435,6 @@
 						<hediffDef>Global_Perception</hediffDef>
 					</li>
 				</hediffApplications>
-			</li>
-		</modExtensions>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_JYZZ</defName>
-		<degreeDatas>
-			<li>
-				<label>基因主宰</label>
-				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因\n【技能】\n - 移除基因&lt;/color&gt;
-                </description>
-				<statFactors>
-					<GlobalLearningFactor>0</GlobalLearningFactor>
-					<!--全局学习系数-->
-					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
-					<!-- 技能遗忘速率 -->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<li Class="QING_Traits.TraitMessageExtension">
-				<messageText>一名被称为“万相之躯”的殖民者"{PAWN}"路过你渺小而无助的卑微营地，对{PAWN}而言，无法随意变化塑性的你同朽木腐草无异！！！</messageText>
-				<messageKey>QING_JYZZ_Message</messageKey>
-				<showOnce>true</showOnce>
-			</li>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_PerfectEvolution</hediffDef>
-					</li>
-					<li>
-						<hediffDef>QING_Hediff_PerfectEvolution_Research</hediffDef>
-					</li>
-					<li>
-						<hediffDef>QING_Hediff_PerfectEvolution_Eat</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-			<li Class="QING_Traits.TraitAbilityExtension">
-				<abilities>
-					<li>QING_Ability_GeneStrip</li>
-				</abilities>
 			</li>
 		</modExtensions>
 	</TraitDef>

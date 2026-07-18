@@ -433,10 +433,10 @@ namespace QING_Traits
         {
             try
             {
-                TraitDef def = TraitDef.Named(traitDefName);
+                // 使用安全查找方式，避免DLC未安装时崩溃
+                TraitDef def = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
                 if (def == null)
                 {
-                    Log.WarningOnce($"[QING_TraitCache] 未找到特性定义: {traitDefName}", traitDefName.GetHashCode());
                     return false;
                 }
 
@@ -465,10 +465,10 @@ namespace QING_Traits
         {
             try
             {
-                HediffDef def = HediffDef.Named(hediffDefName);
+                // 使用安全查找方式，避免DLC未安装时崩溃
+                HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(hediffDefName);
                 if (def == null)
                 {
-                    Log.WarningOnce($"[QING_TraitCache] 未找到健康状态定义: {hediffDefName}", hediffDefName.GetHashCode());
                     return false;
                 }
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_CZHX</defName>
 		<forcedPassions>
 			<li>Crafting</li>
@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>超载核心</label>
-				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【状态】 - 机械师网络成员\n - 【技能】\n使机械体超载工作&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【状态】 - 机械师网络成员\n - 【技能】\n使机械体超载工作&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobalOffsetMech>10</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->
@@ -49,34 +49,9 @@
 			<!--冲突特性-->
 			<li>QING_WWTX</li>
 			<li>QING_YSXY</li>
-			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 		</conflictingTraits>
 	</TraitDef>
-	
-	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
-		<defName>QING_JSRH</defName>
-		<degreeDatas>
-			<li>
-				<label>技术融合</label>
-				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
-				<statOffsets>
-					<BiosculpterOccupantSpeed>5</BiosculpterOccupantSpeed>
-					<!--塑形速度-->
-					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
-					<!--全局工作速度系数-->
-				</statOffsets>
-				<statFactors>
-					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">5.0</GrowthVatOccupantSpeed>
-					<!--培养仓养成系数-->
-				</statFactors>
-			</li>
-		</degreeDatas>
-		<requiredWorkTags>
-			<!--需求技能b ;/b-->
-			<li>Intellectual</li>
-		</requiredWorkTags>
-	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_PXZ</defName>
 		<forcedPassions>
@@ -86,9 +61,9 @@
 		<degreeDatas>
 			<li>
 				<label>破袭者</label>
-				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt; - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
-				<statOffsets>
-					<MeleeDoorDamageFactor MayRequire="Ludeon.RimWorld.Biotech">10</MeleeDoorDamageFactor>
+				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt; - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<statOffsets MayRequire="Ludeon.RimWorld.Biotech">
+					<MeleeDoorDamageFactor>10</MeleeDoorDamageFactor>
 					<!--对门造成近战伤害乘数-->
 				</statOffsets>
 				<skillGains>
@@ -122,6 +97,4 @@
 			<!--暴力-->
 		</requiredWorkTags>
 	</TraitDef>
-
-	
 </Defs>

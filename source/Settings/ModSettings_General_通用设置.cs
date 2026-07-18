@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -36,7 +37,7 @@ namespace QING_Traits
             DrawSectionHeader(section1Rect, "QING_Settings_General_Title".Translate());
 
             // 为全局系统控制添加独立区域
-            Rect generalArea = new(0, curY + 30f, viewRect.width, 80f);
+            Rect generalArea = new(0, curY + 30f, viewRect.width, 120f);
             Widgets.DrawMenuSection(generalArea);
             Rect innerGeneral = generalArea.ContractedBy(15f, 10f);
 
@@ -46,9 +47,15 @@ namespace QING_Traits
             Widgets.DrawHighlightIfMouseover(logRect);
             Widgets.CheckboxLabeled(logRect, "    " + "QING_Settings_DebugLog".Translate(), ref Settings.ShowDebugLog);
             TooltipHandler.TipRegion(logRect, "QING_Settings_DebugLog_Desc".Translate());
+
+            Rect testMoodRect = generalList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(testMoodRect);
+            Widgets.CheckboxLabeled(testMoodRect, "    " + "QING_Settings_TestMood".Translate(), ref Settings.EnableTestMood);
+            TooltipHandler.TipRegion(testMoodRect, "QING_Settings_TestMood_Desc".Translate());
+
             generalList.End();
 
-            curY += 130f;
+            curY += 170f;
 
             // --- 分组 1.5: 特性修饰工作台设置 ---
             Rect section1_5Rect = new(0, curY, viewRect.width, 30f);
@@ -200,7 +207,7 @@ namespace QING_Traits
             
             // 移动年龄分段设置到最下面（提示文本上方）
             // --- 分组 4: Biotech年龄分段设置 ---
-            if (ModsConfig.BiotechActive)
+            if (ModDetectionUtility.IsBiotechActive)
             {
                 Rect section4Rect = new(0, curY, viewRect.width, 30f);
                 DrawSectionHeader(section4Rect, "QING_Settings_AgeBased_Title".Translate());

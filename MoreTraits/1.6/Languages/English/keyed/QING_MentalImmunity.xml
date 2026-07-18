@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits Mental State Immunity System - English Translation
+	      =================================================================-->
+
+	<!-- === Message Text === -->
+	<!-- Shown in message log when immunity triggers: Immune(Source): StateName -->
+	<QING_MentalImmunity.Immune>Immune({0}): {1}</QING_MentalImmunity.Immune>
+
+	<!-- Fallback name for unknown source -->
+	<QING_MentalImmunity.UnknownSource>Unknown Source</QING_MentalImmunity.UnknownSource>
+
+	<!-- === Health Panel Display Text === -->
+	<!-- Panel label prefix: Immune states: ... -->
+	<QING_MentalImmunity.ImmuneStates>Immune states: </QING_MentalImmunity.ImmuneStates>
+	<!-- Fixed text for All mode -->
+	<QING_MentalImmunity.AllImmune>All immune</QING_MentalImmunity.AllImmune>
+	<!-- Fallback text when no states listed -->
+	<QING_MentalImmunity.None>None</QING_MentalImmunity.None>
+</LanguageData>

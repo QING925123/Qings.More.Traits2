@@ -8,7 +8,6 @@
 	<!-- ===== 稀有特性 ===== -->
 	<TraitDef>
 		<defName>QING_HYBM</defName>
-
 		<degreeDatas>
 			<li>
 				<label>红颜薄命</label>
@@ -127,8 +126,6 @@
 				<statFactors>
 					<LifespanFactor>1.1</LifespanFactor>
 					<!--寿命系数-->
-					<CookSpeed>0.1</CookSpeed>
-					<!--烹饪速度系数-->
 				</statFactors>
 				<hungerRateFactor>0.5</hungerRateFactor>
 				<!--饥饿率乘数-->
@@ -172,35 +169,6 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_QX</defName>
-		<degreeDatas>
-			<li>
-				<label>虔信</label>
-				<description>{PAWN_nameDef}跪拜的虔诚震动着殖民地地板。虽然{PAWN_possessive}灵能感知度连一只发光虫都比{PAWN_pronoun}敏感——这丝毫不妨碍{PAWN_nameDef}每天三次的虔诚祈祷。\n\n&lt;color=#00FF00&gt; - 厌恶所有机械体，对机械师看法下降！&lt;/color&gt;</description>
-				<allowedMeditationFocusTypes>
-					<!--冥想类型-->
-					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
-				</allowedMeditationFocusTypes>
-				<statOffsets>
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">2</PsychicEntropyMax>
-					<!--心灵熵阈值-->
-					<PsychicSensitivity>-0.5</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-					<MeditationFocusGain>3.5</MeditationFocusGain>
-					<!--冥想增益系数-->
-				</statOffsets>
-				<statFactors>
-             	
-            </statFactors>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_TL</li>
-			<li>QING_WSL</li>
-			<li>QING_GX</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_WSL</defName>
 		<degreeDatas>
 			<li>
@@ -213,8 +181,8 @@
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<li>QING_QX</li>
-			<li>QING_TL</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -226,12 +194,12 @@
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
+					<IncomingDamageFactor>0.08</IncomingDamageFactor>
+					<!--受到伤害乘数-->
 				</statOffsets>
 				<statFactors>
 					<StaggerDurationFactor>0</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<IncomingDamageFactor>1.08</IncomingDamageFactor>
-					<!--受到伤害乘数-->
 				</statFactors>
 			</li>
 		</degreeDatas>
@@ -291,8 +259,6 @@
 				<statOffsets>
 					<RawNutritionFactor>5.0</RawNutritionFactor>
 					<!--生食营养系数-->
-					<HuntingStealth>0.3</HuntingStealth>
-					<!--狩猎匿踪系数-->
 					<GlobalLearningFactor>-0.35</GlobalLearningFactor>
 					<!--全局学习系数-->
 				</statOffsets>
@@ -341,30 +307,20 @@
 				<statFactors>
 					<GlobalLearningFactor>0.9</GlobalLearningFactor>
 					<!--全局学习系数-->
+					<WorkSpeedGlobal>1.4</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
 					<AnimalGatherYield>0.6</AnimalGatherYield>
 					<!--动物收集效率-->
-					<AnimalGatherSpeed>1.5</AnimalGatherSpeed>
-					<!--动物收集速度系数-->
 					<PlantHarvestYield>0.6</PlantHarvestYield>
 					<!-- 植物收获效率系数-->
-					<PlantWorkSpeed>1.5</PlantWorkSpeed>
-					<!--种植速度系数-->
 					<ButcheryMechanoidEfficiency>0.6</ButcheryMechanoidEfficiency>
 					<!--机械体拆解效率系数-->
-					<ButcheryMechanoidSpeed>1.5</ButcheryMechanoidSpeed>
-					<!--机械体拆解速度系数-->
 					<ButcheryFleshEfficiency>0.6</ButcheryFleshEfficiency>
 					<!--屠宰效率系数-->
-					<ButcheryFleshSpeed>1.5</ButcheryFleshSpeed>
-					<!--屠宰速度系数-->
 					<AnimalGatherYield>0.6</AnimalGatherYield>
 					<!--动物收集效率系数-->
-					<AnimalGatherSpeed>1.5</AnimalGatherSpeed>
-					<!--动物收集速度系数-->
 					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
-					<MiningSpeed>1.5</MiningSpeed>
-					<!--采矿速度系数-->
 				</statFactors>
 				<skillGains>
 					<Construction>1</Construction>
@@ -713,7 +669,6 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			
 			<li Class="QING_Traits.TraitHediffImmunityExtension">
 				<!-- 免疫的状态定义列表 -->
 				<immuneHediffs>
@@ -758,61 +713,6 @@
 		</degreeDatas>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_NLZ</defName>
-		<forcedPassions>
-			<li>Melee</li>
-			<li>Social</li>
-		</forcedPassions>
-		<disabledWorkTags>
-			<!--禁用工作类型-->
-			<li>Caring</li>
-			<!--照料-->
-		</disabledWorkTags>
-		<degreeDatas>
-			<li>
-				<label>奴隶主</label>
-				<description>{PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远比别人多。\n\n&lt;color=#00FF00&gt;【状态】\n - 提高奴隶们的工作速度&lt;/color&gt;</description>
-				<allowedMeditationFocusTypes>
-					<!--冥想类型-->
-					<li>Morbid</li>
-				</allowedMeditationFocusTypes>
-				<statOffsets>
-					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.1</ArrestSuccessChance>
-					<!--拘捕成功率-->
-					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</SuppressionPower>
-					<!--镇压能力乘数-->
-				</statOffsets>
-				<skillGains>
-					<Melee>1</Melee>
-					<Social>2</Social>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_SlaveMasterDominance</hediffDef>
-						<affectWholeMap>true</affectWholeMap>
-						<onlyGiveToSlaves>true</onlyGiveToSlaves>
-						<affectSelf>false</affectSelf>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-		<requiredWorkTags>
-			<!--需求工作标签b ;/b-->
-			<li>Violent</li>
-			<!--暴力-->
-			<li>Social</li>
-			<!--社交-->
-		</requiredWorkTags>
-		<conflictingTraits>
-			<li>QING_DYZ</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_HXLX</defName>
 		<forcedPassions>
 			<li>Artistic</li>
@@ -854,38 +754,6 @@
 			<li>Artistic</li>
 			<!--艺术-->
 		</requiredWorkTags>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_TL</defName>
-		<degreeDatas>
-			<li>
-				<label>通灵</label>
-				<description>{PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n&lt;color=#00FF00&gt; - 获得：自然、虚空、病态、简约、火焰、艺术灵媒&lt;/color&gt;</description>
-				<allowedMeditationFocusTypes>
-					<!--冥想类型-->
-					<li>Natural</li>
-					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
-					<li>Morbid</li>
-					<li>Minimal</li>
-					<li>Flame</li>
-				</allowedMeditationFocusTypes>
-				<statOffsets>
-					<PsychicSensitivity>0.1</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-					<MeditationFocusGain>0.1</MeditationFocusGain>
-					<!--冥想增益系数-->
-					<MentalBreakThreshold>0.15</MentalBreakThreshold>
-					<!--崩溃临界值系数-->
-				</statOffsets>
-				<statFactors>
-             
-            </statFactors>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_WSL</li>
-			<li>QING_QX</li>
-		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_SMGF</defName>
@@ -984,7 +852,7 @@
 					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
-					<ForagedNutritionPerDay>3.0</ForagedNutritionPerDay>
+					<ForagedNutritionPerDay>3</ForagedNutritionPerDay>
 					<!--远行采集量-->
 				</statFactors>
 			</li>
@@ -1075,7 +943,7 @@
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
-			<li>QING_DZSW</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1112,60 +980,6 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_QKLS</defName>
-		<requiredWorkTags>
-			<li>Violent</li>
-			<!-- 暴力 -->
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>晴空猎手</label>
-				<description>当阳光照射在{PAWN_nameDef}的枪管上时，{PAWN_possessive}的射击精度会变得异常可怕——仿佛光线在为子弹导航。但密闭空间里的{PAWN_pronoun}，连五步内的靶子都打不中。</description>
-				<statOffsets>
-					<MeleeHitChanceOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceOutdoorsLitOffset>
-					<!--近战命中 室外光亮偏移-->
-					<ShootingAccuracyOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyOutdoorsLitOffset>
-					<!--射击精度 室外明亮偏移-->
-					<MeleeHitChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">-0.25</MeleeHitChanceOutdoorsDarkOffset>
-					<!--近战命中 室外黑暗偏移-->
-					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">-0.25</ShootingAccuracyOutdoorsDarkOffset>
-					<!--射击精度 室外黑暗偏移-->
-				</statOffsets>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_AYWZ</li>
-			<li>QING_YYMS</li>
-		</conflictingTraits>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_AYWZ</defName>
-		<requiredWorkTags>
-			<li>Violent</li>
-			<!-- 暴力 -->
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>暗影舞者</label>
-				<description>{PAWN_nameDef}的瞳孔在黑暗中会扩张到不可思议的大小，{PAWN_possessive}能感知到子弹划破空气的微妙震颤。可当光线亮起时，{PAWN_pronoun}的动作就会变得像被探照灯锁定的猎物般笨拙。</description>
-				<statOffsets>
-					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.5</MeleeDodgeChanceIndoorsDarkOffset>
-					<!--近战闪避 室内黑暗偏移-->
-					<MeleeDodgeChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.5</MeleeDodgeChanceOutdoorsDarkOffset>
-					<!--近战闪避 室外黑暗偏移-->
-					<MeleeDodgeChanceIndoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">-0.5</MeleeDodgeChanceIndoorsLitOffset>
-					<!--近战闪避 室内明亮偏移-->
-					<MeleeDodgeChanceOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">-0.5</MeleeDodgeChanceOutdoorsLitOffset>
-					<!--近战闪避 室外明亮偏移-->
-				</statOffsets>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_QKLS</li>
-			<li>QING_XGZM</li>
-		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_KRSY</defName>
@@ -1238,25 +1052,6 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
-		<defName>QING_ST</defName>
-		<requiredWorkTags>
-			<li>Social</li>
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>使徒</label>
-				<description>{PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。</description>
-				<statOffsets>
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</ConversionPower>
-					<!--教化效果系数-->
-				</statOffsets>
-				<skillGains>
-					<Social>3</Social>
-				</skillGains>
-			</li>
-		</degreeDatas>
-	</TraitDef>
-	<TraitDef>
 		<defName>QING_XZBL</defName>
 		<degreeDatas>
 			<li>
@@ -1315,7 +1110,7 @@
 		<degreeDatas>
 			<li>
 				<label>群体意识</label>
-				<description>当{PAWN_nameDef}暴露在虫巢灵能场中时，{PAWN_possessive}脑波会自动同步为虫族频率。这种天赋可以同时影响被虫巢改变心智的其他个体，当{PAWN_nameDef}发现志同道合的其他伙伴时，{PAWN_possessive}体内的内啡肽水平就会显著提升。研究显示这种"集体幸福感"最多可同时与10个其他个体产生共鸣。\n\n&lt;color=#00FF00&gt; - 殖民者中每拥有一个其他的“群体意识”特质的拥有者，所有该特质拥有者获得5心情加成，可叠加10次&lt;/color&gt;</description>
+				<description>{PAWN_possessive}脑波会自动同步为虫族频率。这种天赋可以同时影响被虫巢改变心智的其他个体，当{PAWN_nameDef}发现志同道合的其他伙伴时，{PAWN_possessive}体内的内啡肽水平就会显著提升。研究显示这种"集体幸福感"最多可同时与10个其他个体产生共鸣。\n\n&lt;color=#00FF00&gt; - 殖民者中每拥有一个其他的“群体意识”特质的拥有者，所有该特质拥有者获得5心情加成，可叠加10次&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -1528,7 +1323,7 @@
 		<degreeDatas>
 			<li>
 				<label>瘟疫使者</label>
-				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 「命中」远程攻击使目标大概率感染瘟疫、疟疾、感染（10%进度累计）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 「命中」远程攻击使目标大概率（80%）感染瘟疫、疟疾、感染（10%进度累计）&lt;/color&gt;</description>
 				<skillGains>
 					<Medicine>-4</Medicine>
 					<Intellectual>1</Intellectual>
@@ -1592,34 +1387,6 @@
 				<abilities>
 					<li>QING_PrimalTaming</li>
 				</abilities>
-			</li>
-		</modExtensions>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_ZRZY</defName>
-		<degreeDatas>
-			<li>
-				<label>自然之友</label>
-				<description>[PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采收植物快速增长经验&lt;/color&gt;</description>
-				<statFactors>
-					<PlantWorkSpeed>1.1</PlantWorkSpeed>
-					<!--种植速度系数-->
-					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">1.25</PruningSpeed>
-					<!--修剪速度-->
-				</statFactors>
-				<skillGains>
-					<Plants>2</Plants>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_Hediff_FriendsNature</hediffDef>
-					</li>
-				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -1698,54 +1465,6 @@
 		<requiredWorkTags>
 			<li>ManualDumb</li>
 			<!--简易-->
-		</requiredWorkTags>
-	</TraitDef>
-	<TraitDef>
-		<defName>QING_SLGM</defName>
-		<forcedPassions>
-			<li>Plants</li>
-		</forcedPassions>
-		<degreeDatas>
-			<li>
-				<label>树灵共鸣</label>
-				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n&lt;color=#00FF00&gt;【技能】\n - 促进植物生长&lt;/color&gt;</description>
-				<allowedMeditationFocusTypes>
-					<!--冥想类型-->
-					<li>Natural</li>
-				</allowedMeditationFocusTypes>
-				<statOffsets>
-					<PsychicSensitivity>0.15</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-					<MoveSpeed>-0.2</MoveSpeed>
-					<!--移动速度格每秒-->
-				</statOffsets>
-				<statFactors>
-					<PlantWorkSpeed>1.5</PlantWorkSpeed>
-					<!--种植速度系数-->
-					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">5</PruningSpeed>
-					<!--修剪速度-->
-					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">1.1</PsychicEntropyMax>
-					<!--心灵熵阈值-->
-					<PsychicEntropyRecoveryRate>1.05</PsychicEntropyRecoveryRate>
-					<!--心灵熵消散速率-->
-				</statFactors>
-				<skillGains>
-					<Plants>2</Plants>
-				</skillGains>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<li Class="QING_Traits.TraitAbilityExtension">
-				<abilities>
-					<li>QING_Ability_BreathSpiritWood</li>
-				</abilities>
-			</li>
-		</modExtensions>
-		<conflictingTraits>
-			<li>QING_XMSH</li>
-		</conflictingTraits>
-		<requiredWorkTags>
-			<li>PlantWork</li>
 		</requiredWorkTags>
 	</TraitDef>
 	<TraitDef>
@@ -1871,16 +1590,15 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_ZJZ</defName>
 		<degreeDatas>
 			<li>
 				<label>宅居者</label>
-                <description>[PAWN_nameDef]深信四面墙壁之内藏着宇宙的全部温柔。[PAWN_pronoun]最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]深信四面墙壁之内藏着宇宙的全部温柔。[PAWN_pronoun]最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
-			<modExtensions>
+		<modExtensions>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
@@ -1899,7 +1617,7 @@
 				<description>[PAWN_nameDef]的脉搏似乎与这颗星球的同步。[PAWN_pronoun]能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对[PAWN_pronoun]而言不是天气数据，而是一首完整的叙事诗——[PAWN_nameDef]随万物生长而振奋，随草木凋零而忧伤\n\n&lt;color=#00FF00&gt;【状态】\n - 四季状态转换（恒定季节不生效）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
-			<modExtensions>
+		<modExtensions>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>

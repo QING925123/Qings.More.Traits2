@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using RimWorld.Planet;
+using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,7 +27,7 @@ namespace QING_Traits
         public int honorPoints = 3;
 
         // 生产间隔天数（默认1天）
-        public int productionIntervalDays = 1;
+        public float productionIntervalDays = 1f;
 
         // 生产条件（默认：玩家派系）
         public ProductionCondition productionCondition = ProductionCondition.PlayerFactionOnly;
@@ -86,15 +87,15 @@ namespace QING_Traits
                 // 固定模式：为每个配置单独计时
                 foreach (var config in configs)
                 {
-                    configTimers[config] = config.productionIntervalDays * 60000;
+                    configTimers[config] = Mathf.Max(1, Mathf.RoundToInt(config.productionIntervalDays * 60000f));
                 }
             }
             else
             {
                 // 随机模式：使用全局计时器
                 // 取所有配置中最小的生产间隔作为默认值
-                int minInterval = configs.Min(c => c.productionIntervalDays);
-                globalTicksUntilProduction = minInterval * 60000;
+                float minInterval = configs.Min(c => c.productionIntervalDays);
+                globalTicksUntilProduction = Mathf.Max(1, Mathf.RoundToInt(minInterval * 60000f));
             }
         }
 
@@ -135,7 +136,7 @@ namespace QING_Traits
                                 }
 
                                 // 重置计时器
-                                configTimers[config] = config.productionIntervalDays * 60000;
+                                configTimers[config] = Mathf.Max(1, Mathf.RoundToInt(config.productionIntervalDays * 60000f));
                             }
                         }
                     }
@@ -168,8 +169,8 @@ namespace QING_Traits
                         }
 
                         // 重置计时器
-                        int minInterval = configs.Min(c => c.productionIntervalDays);
-                        globalTicksUntilProduction = minInterval * 60000;
+                        float minInterval = configs.Min(c => c.productionIntervalDays);
+                        globalTicksUntilProduction = Mathf.Max(1, Mathf.RoundToInt(minInterval * 60000f));
                     }
                 }
             }
@@ -335,7 +336,7 @@ namespace QING_Traits
                         {
                             // 使用索引作为键，确保稳定性
                             string key = "configTimer_" + i;
-                            Scribe_Values.Look(ref ticks, key, config.productionIntervalDays * 60000);
+                            Scribe_Values.Look(ref ticks, key, Mathf.Max(1, Mathf.RoundToInt(config.productionIntervalDays * 60000f)));
                         }
                     }
                 }
@@ -348,8 +349,8 @@ namespace QING_Traits
                     {
                         var config = configs[i];
                         string key = "configTimer_" + i;
-                        int ticks = config.productionIntervalDays * 60000;
-                        Scribe_Values.Look(ref ticks, key, config.productionIntervalDays * 60000);
+                        int ticks = Mathf.Max(1, Mathf.RoundToInt(config.productionIntervalDays * 60000f));
+                        Scribe_Values.Look(ref ticks, key, ticks);
                         configTimers[config] = ticks;
                     }
                 }
@@ -358,8 +359,8 @@ namespace QING_Traits
             {
                 // 随机模式：保存和加载全局计时器
                 var configs = Props.configs ?? Props.GetLegacyConfigList();
-                int minInterval = configs.Min(c => c.productionIntervalDays);
-                Scribe_Values.Look(ref globalTicksUntilProduction, "globalTicksUntilProduction", minInterval * 60000);
+                float minInterval = configs.Min(c => c.productionIntervalDays);
+                Scribe_Values.Look(ref globalTicksUntilProduction, "globalTicksUntilProduction", Mathf.Max(1, Mathf.RoundToInt(minInterval * 60000f)));
             }
         }
 

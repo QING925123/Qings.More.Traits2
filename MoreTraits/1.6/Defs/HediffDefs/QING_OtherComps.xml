@@ -334,4 +334,45 @@
 		</comps>
 	</HediffDef>
 
+	<!-- 反射子弹状态（示例定义） -->
+	<HediffDef>
+		<defName>QING_ProjectileReflection</defName>
+		<label>子弹反射力场</label>
+		<description>一种特殊的能量场附着于体表，能够将射向自身的常规射弹反弹回攻击者。反弹的射弹以原持有者为发射者，伤害倍率可配置。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.5, 1.0)</defaultLabelColor>
+		<!-- 淡蓝色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<!-- 反射子弹核心组件：配置反射参数 -->
+			<li Class="QING_Traits.HediffCompProperties_ProjectileReflection">
+				<reflectionChance>0.5</reflectionChance>
+				<!-- 反射几率：0~1之间，0.5表示50%几率反弹命中自身的射弹 -->
+				<reflectionScatterFactor>0.25</reflectionScatterFactor>
+				<!-- 散射因子：0=精准反弹朝攻击者，值越大方向越随机，建议0~0.5 -->
+				<reflectionDamageMultiplier>1.0</reflectionDamageMultiplier>
+				<!-- 伤害倍率：1.0=原伤害不变，2.0=双倍伤害，0.5=半伤 -->
+				<reflectionFallbackDistance>60</reflectionFallbackDistance>
+				<!-- 兜底距离：攻击者已死亡/不存在时，克隆弹飞出的格数（建议30~100） -->
+				<reflectionFallbackMissRadius>0.5</reflectionFallbackMissRadius>
+				<!-- 兜底散射半径：找不到攻击者时落点的随机偏差范围（建议0.3~1.0） -->
+			</li>
+			<!-- 倒计时自动消失组件 -->
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>9000</disappearsAfterTicks>
+				<!-- 150秒后自动消失 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 死亡时立即消失组件 -->
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+
 </Defs>

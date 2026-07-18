@@ -301,4 +301,138 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+
+	<ThoughtDef>
+		<defName>QING_Thought_RitualAnxiety</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays>
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>仪式中的焦虑</label>
+				<description>在仪式中感到一种难以言喻的不安，仿佛周围的每个人都在审视我……这种焦虑感如影随形。</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 寡信 - 新的信仰 ==================== -->
+
+	<ThoughtDef>
+		<defName>QING_Thought_NewFaith</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>新的信仰</label>
+				<description>在仪式中找到了新的信仰寄托，内心充满了希望与力量——虽然这份虔诚能持续多久，连{PAWN_nameDef}自己心里都没底。</description>
+				<baseMoodEffect>60</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 心理干预 - 平静心态 ===================== -->
+
+	<ThoughtDef>
+		<defName>QING_PsychicInterventionCalm</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>心理平静</label>
+				<description>经过专业的心理引导与深层安抚后，内心获得了前所未有的宁静与稳定。那些曾经困扰我的焦虑和恐惧仿佛被温柔地抚平了。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 献祭仪典 - 结果心情（4个等级） ===================== -->
+
+
+	<!-- 等级1：糟糕 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_TerribleHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>糟糕的献祭</label>
+				<description>献祭仪式彻底失败了。{PAWN_pronoun}在祭坛前拼命挣扎，虚空似乎完全拒绝了我们的供品……这一切都太可怕了。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级2：平庸 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_LacklusterHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>平庸的献祭</label>
+				<description>献祭仪式勉强完成了，但虚空似乎对此毫无兴趣。白银的产出少得可怜，感觉这次献祭毫无意义。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级3：良好 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GoodHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>4</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>成功的献祭</label>
+				<description>献祭仪式成功完成！虚空的怒火平息了，被献祭者的生命力量化为了大量白银倾泻而下。这是一种令人战栗的力量。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级4：辉煌 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GloriousHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>辉煌的献祭</label>
+				<description>献祭仪式取得了空前的成功！虚空本身都在颤抖！被献祭者的灵魂被彻底吞噬，而作为回报——一笔惊人的财富以白银的形式降临在我们面前！这是来自深渊的馈赠！</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 盛大祭品 ==================== -->
+
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Thought_PerfectConclusion</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>完美落幕</label>
+				<description>{PAWN_nameDef}的献祭是如此的宏大壮美，让每个人都流连忘返。</description>
+				<baseMoodEffect>35</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

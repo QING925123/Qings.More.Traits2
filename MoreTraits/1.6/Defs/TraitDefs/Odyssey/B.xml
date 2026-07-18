@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_ZLGM</defName>
+		<degreeDatas>
+			<li>
+				<label>重力过敏</label>
+				<description>[PAWN_nameDef]曾经生活在轨道空间站上。长期的太空生活让[PAWN_pronoun]在地表时总是浑身不对劲。但一旦进入轨道，在微重力的拥抱中，[PAWN_possessive]身体便舒展开来，动作流畅得如同太空本身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」获得移动速度和效率加成&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<statOffsets>
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.1</VacuumResistance>
+					<!--真空抗性-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_GravityAllergy</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_KGK</defName>
+		<degreeDatas>
+			<li>
+				<label>空竿狂</label>
+				<description>{PAWN_nameDef}热衷于钓鱼，但{PAWN_possessive}并不熟知各种鱼类的习性，无法准确判断最佳的下钩时机和地点。所以即便热情高涨也很难钓上来正经的渔获\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<statOffsets>
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.2</FishingSpeed>
+					<!--钓鱼速度-->
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">-0.3</FishingYield>
+					<!--钓鱼效率-->
+					<MentalBreakThreshold>0.05</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Animals>-1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 
 	
 </Defs>

@@ -1,0 +1,377 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using RimWorld;
+using Verse;
+using QING_Traits.ConditionCheckers;
+using System;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 特性健康状态运行时实例（新框架）
+    /// 每个拥有 TraitHediffExtension 的角色对应一个独立实例
+    /// 负责持续检查条件并管理健康状态的生命周期
+    /// </summary>
+    public partial class TraitHediffRuntimeInstance : IExposable
+    {
+        /// <summary>
+        /// 拥有特性的角色
+        /// </summary>
+        public Pawn pawn;
+
+        /// <summary>
+        /// 特性定义
+        /// </summary>
+        public TraitDef traitDef;
+
+        /// <summary>
+        /// 健康状态扩展配置
+        /// </summary>
+        public TraitHediffExtension extension;
+
+        /// <summary>
+        /// 记录此实例影响的所有角色（用于范围效果）
+        /// Key: HediffDef, Value: 受影响的角色集合
+        /// </summary>
+        private Dictionary<HediffDef, HashSet<Pawn>> affectedPawns = [];
+
+        /// <summary>
+        /// 击杀记录：HediffDef -> 击杀时的游戏Tick
+        /// </summary>
+        private Dictionary<HediffDef, int> lastKillTicks = [];
+
+        /// <summary>
+        /// 周期触发记录：HediffDef -> 上次触发的游戏Tick
+        /// </summary>
+        private Dictionary<HediffDef, int> lastIntervalTicks = [];
+
+        /// <summary>
+        /// 检查间隔记录：HediffDef -> 上次检查的游戏Tick
+        /// 用于 applyImmediately = false 时的周期检查
+        /// </summary>
+        private Dictionary<HediffDef, int> lastCheckTicks = [];
+
+        /// <summary>
+        /// 已显示过消息的目标记录：HediffDef -> 已显示消息的目标集合
+        /// 用于 showMessageOnce 控制
+        /// </summary>
+        private Dictionary<HediffDef, HashSet<Pawn>> hasShownMessage = [];
+
+        /// <summary>
+        /// 已赋予一次的健康状态记录（用于 applyOnce 配置）
+        /// 记录那些配置了 applyOnce = true 且已经成功赋予过的健康状态
+        /// </summary>
+        private HashSet<HediffDef> appliedOnceHediffs = [];
+
+        #region 性能优化：对象缓存（避免每次Tick都创建新对象）
+
+        /// <summary>
+        /// 缓存的检测上下文（复用对象，减少GC压力）
+        /// 性能优化核心：从每Tick创建1个对象 → 整个生命周期只创建1次
+        /// </summary>
+        private ConditionCheckContext cachedContext;
+
+        /// <summary>
+        /// 缓存的上次使用的Pawn（用于检测是否需要更新上下文）
+        /// </summary>
+        private Pawn lastCachedPawn;
+
+        /// <summary>
+        /// 缓存的征召状态检测器
+        /// </summary>
+        private PawnDraftChecker cachedDraftChecker;
+
+        /// <summary>
+        /// 缓存的天气检测器
+        /// </summary>
+        private PawnWeatherChecker cachedWeatherChecker;
+
+        /// <summary>
+        /// 缓存的明暗检测器
+        /// </summary>
+        private PawnLightChecker cachedLightChecker;
+
+        /// <summary>
+        /// 缓存的游戏事件检测器
+        /// </summary>
+        private PawnGameConditionChecker cachedGameConditionChecker;
+
+        /// <summary>
+        /// 缓存的殖民地财富检测器
+        /// </summary>
+        private PawnColonyTraitChecker cachedColonyTraitChecker;
+
+        /// <summary>
+        /// 缓存的海洋检测器
+        /// </summary>
+        private PawnSeaChecker cachedSeaChecker;
+
+        /// <summary>
+        /// 缓存的山脉检测器
+        /// </summary>
+        private PawnMountainChecker cachedMountainChecker;
+
+        /// <summary>
+        /// 缓存的季节检测器
+        /// </summary>
+        private PawnSeasonChecker cachedSeasonChecker;
+
+        /// <summary>
+        /// 缓存的需求值检测器
+        /// </summary>
+        private PawnNeedChecker cachedNeedChecker;
+
+        /// <summary>
+        /// 缓存的生病状态检测器
+        /// </summary>
+        private PawnSickChecker cachedSickChecker;
+
+        /// <summary>
+        /// 缓存的健康状态检测器
+        /// </summary>
+        private PawnHediffChecker cachedHediffChecker;
+
+        /// <summary>
+        /// 缓存的心情值检测器
+        /// </summary>
+        private PawnMoodChecker cachedMoodChecker;
+
+        /// <summary>
+        /// 缓存的太空环境检测器（Odyssey DLC）
+        /// </summary>
+        private PawnSpaceHabitatChecker cachedSpaceHabitatChecker;
+
+        #endregion
+
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        public TraitHediffRuntimeInstance()
+        {
+        }
+
+        public TraitHediffRuntimeInstance(Pawn pawn, TraitDef traitDef, TraitHediffExtension extension)
+        {
+            this.pawn = pawn;
+            this.traitDef = traitDef;
+            this.extension = extension;
+        }
+
+        /// <summary>
+        /// 序列化/反序列化数据（用于存档支持）
+        /// 联机兼容性改进：使用双重序列化策略确保存档和联机同步都能正常工作
+        /// </summary>
+        public void ExposeData()
+        {
+            // 旧格式：直接引用Pawn（保持向后兼容）
+            Scribe_References.Look(ref pawn, "pawn");
+
+            // 新格式：使用PawnID存储（联机同步更可靠）
+            int pawnID = -1;
+            if (Scribe.mode == LoadSaveMode.Saving && pawn != null)
+            {
+                pawnID = pawn.thingIDNumber;
+            }
+            Scribe_Values.Look(ref pawnID, "pawnID", -1);
+
+            Scribe_Defs.Look(ref traitDef, "traitDef");
+            Scribe_Collections.Look(ref appliedOnceHediffs, "appliedOnceHediffs", LookMode.Def);
+
+            // extension 不需要序列化，因为它可以从 traitDef 中获取
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                // 修复联机同步问题：如果引用方式读取失败，尝试通过ID查找
+                // 这解决了 "Could not resolve reference to object" 的错误
+                if (pawn == null && pawnID >= 0)
+                {
+                    pawn = FindPawnByID(pawnID);
+                }
+
+                if (traitDef != null)
+                {
+                    extension = traitDef.GetModExtension<TraitHediffExtension>();
+                }
+                else
+                {
+                    extension = null;
+                }
+
+                appliedOnceHediffs ??= [];
+                affectedPawns ??= [];
+                lastKillTicks ??= [];
+                lastIntervalTicks ??= [];
+                lastCheckTicks ??= [];
+                hasShownMessage ??= [];
+            }
+        }
+
+        /// <summary>
+        /// 通过PawnID查找Pawn对象
+        /// 用于在联机同步或引用解析失败时恢复Pawn引用
+        /// </summary>
+        /// <param name="pawnID">Pawn的唯一标识ID</param>
+        /// <returns>找到的Pawn对象，未找到返回null</returns>
+        private static Pawn FindPawnByID(int pawnID)
+        {
+            if (pawnID < 0) return null;
+
+            // 首先在世界Pawn列表中查找（包含已死亡/离开地图的Pawn）
+            try
+            {
+                if (Find.WorldPawns != null)
+                {
+                    var worldPawn = Find.WorldPawns.AllPawnsAliveOrDead?.FirstOrDefault(p => p.thingIDNumber == pawnID);
+                    if (worldPawn != null) return worldPawn;
+                }
+            }
+            catch { }
+
+            // 如果世界Pawn中找不到，尝试在所有地图中查找
+            try
+            {
+                if (Current.Game != null && Find.Maps != null)
+                {
+                    foreach (var map in Find.Maps)
+                    {
+                        if (map?.mapPawns == null) continue;
+
+                        var mapPawn = map.mapPawns.AllPawnsSpawned?.FirstOrDefault(p => p.thingIDNumber == pawnID);
+                        if (mapPawn != null) return mapPawn;
+                    }
+                }
+            }
+            catch { }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 核心逻辑：检查并应用健康状态
+        /// 
+        /// 性能优化v3（事件驱动架构）：
+        /// - 支持按条件类别过滤处理，避免无关配置的条件检查开销
+        /// - triggerSource=null 时全量检查（兼容旧调用和强制模式）
+        /// - triggerSource有值时只匹配该类别的配置
+        /// </summary>
+        /// <param name="isForced">是否强制检查（特性刚添加时）</param>
+        /// <param name="triggerSource">触发来源分类，null表示全量检查</param>
+        public void Tick(bool isForced = false, ConditionCategory? triggerSource = null)
+        {
+            if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
+
+            if (!isForced)
+            {
+                if (Current.ProgramState != ProgramState.Playing)
+                    return;
+            }
+
+            EnsureCachedContext();
+            CleanupAffectedPawns();
+
+            int currentTickForTick = GenTicks.TicksGame;
+
+            foreach (var config in extension.hediffApplications)
+            {
+                if (config?.hediffDef == null) continue;
+                if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef))
+                    continue;
+
+                // 事件驱动过滤：如果指定了触发来源，跳过不匹配的配置
+                if (triggerSource.HasValue)
+                {
+                    var category = config.GetConditionCategory();
+                    if (category != triggerSource.Value) continue;
+                }
+
+                bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
+
+                if (config.activateOnKill)
+                    HandleKillTrigger(config);
+                else if (config.IsRadiusEffect)
+                    HandleRadiusEffect(config, isForced, isSelfManaged, currentTickForTick);
+                else if (config.affectSelf)
+                {
+                    if (isSelfManaged)
+                    {
+                        if (!pawn.SafeHasHediff(config.hediffDef))
+                            ApplyToPawn(pawn, config, isForced);
+                    }
+                    else
+                    {
+                        HandleSelfEffect(config, isForced, currentTickForTick);
+                    }
+                }
+            }
+        }
+
+        #region 性能优化：缓存管理
+
+        /// <summary>
+        /// 确保缓存上下文已初始化并更新为当前Pawn
+        /// 性能优化核心：整个生命周期只创建一次 ConditionCheckContext 对象
+        /// </summary>
+        private void EnsureCachedContext()
+        {
+            // 如果Pawn没变，直接复用（最常见的情况）
+            if (cachedContext != null && lastCachedPawn == pawn)
+            {
+                // 只更新时间戳，其他字段保持不变（Pawn引用未改变）
+                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+                return;
+            }
+
+            // Pawn发生变化或首次初始化：创建/重建缓存
+            if (cachedContext == null)
+            {
+                cachedContext = new ConditionCheckContext(pawn);
+            }
+            else
+            {
+                // 更新现有缓存的Pawn引用
+                cachedContext.Pawn = pawn;
+                cachedContext.Map = pawn?.Map;
+                cachedContext.Room = pawn?.GetRoom();
+                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+            }
+
+            lastCachedPawn = pawn;
+
+            // 预热检测器缓存（延迟初始化）
+            WarmupCheckerCache();
+        }
+
+        /// <summary>
+        /// 预热检测器缓存（按需创建）
+        /// 只在第一次需要时创建，之后复用
+        /// </summary>
+        private void WarmupCheckerCache()
+        {
+            // 检测器只在首次使用时创建，避免不必要的内存占用
+            cachedDraftChecker ??= new PawnDraftChecker();
+            cachedWeatherChecker ??= new PawnWeatherChecker();
+            cachedLightChecker ??= new PawnLightChecker();
+            cachedGameConditionChecker ??= new PawnGameConditionChecker();
+            cachedColonyTraitChecker ??= new PawnColonyTraitChecker();
+            cachedSeaChecker ??= new PawnSeaChecker();
+            cachedMountainChecker ??= new PawnMountainChecker();
+            cachedSeasonChecker ??= new PawnSeasonChecker();
+            cachedNeedChecker ??= new PawnNeedChecker();
+            cachedSickChecker ??= new PawnSickChecker();
+            cachedHediffChecker ??= new PawnHediffChecker();
+            cachedMoodChecker ??= new PawnMoodChecker();
+            cachedSpaceHabitatChecker ??= new PawnSpaceHabitatChecker();
+        }
+
+        /// <summary>
+        /// 获取缓存的检测上下文（供外部或内部使用）
+        /// </summary>
+        public ConditionCheckContext GetCachedContext()
+        {
+            EnsureCachedContext();
+            return cachedContext;
+        }
+
+        #endregion
+    }
+}

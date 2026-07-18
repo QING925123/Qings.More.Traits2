@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Xml;
+using QING_Traits.Utilities;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -42,7 +43,7 @@ namespace QING_Traits
         /// </summary>
         private void CheckAndNotifyMetalhorrorInfections()
         {
-            if (!ModsConfig.AnomalyActive)
+            if (!ModDetectionUtility.IsAnomalyActive)
             {
                 return;
             }

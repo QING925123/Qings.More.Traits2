@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -361,7 +362,7 @@ namespace QING_Traits
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(ResearchManager_FinishProject_Postfix))
                 );
                 
-                // 睡眠和工作完成 - 使用JobDriver基类的Cleanup方法
+                // 工作完成 - 使用JobDriver基类的Cleanup方法
                 harmony.Patch(
                     AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_Cleanup_Postfix))
@@ -722,13 +723,8 @@ namespace QING_Traits
                 if (counterComp == null)
                     continue;
 
-                // 检查睡眠
-                if (__instance is JobDriver_LayDown && counterComp.Props.counterType == CounterType.Sleep)
-                {
-                    counterComp.OnEventTriggered(1);
-                }
                 // 检查DoBill相关工作
-                else if (__instance is JobDriver_DoBill doBillDriver)
+                if (__instance is JobDriver_DoBill doBillDriver)
                 {
                     // 获取配方
                     var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
@@ -1154,7 +1150,7 @@ namespace QING_Traits
                 return;
 
             // 检查是否有生物技术DLC
-            if (!ModsConfig.BiotechActive)
+            if (!ModDetectionUtility.IsBiotechActive)
                 return;
 
             foreach (var reward in Props.geneRewards)
@@ -1191,7 +1187,7 @@ namespace QING_Traits
                 return;
 
             // 检查是否有生物技术DLC
-            if (!ModsConfig.BiotechActive)
+            if (!ModDetectionUtility.IsBiotechActive)
                 return;
 
             foreach (var reward in Props.randomGeneRewards)

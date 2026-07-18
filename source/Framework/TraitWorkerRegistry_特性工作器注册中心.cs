@@ -163,6 +163,22 @@ namespace QING_Traits
         public static bool HasAnyTickRareWorkers => _tickRareWorkers.Count > 0;
         public static bool HasAnyTickLongWorkers => _tickLongWorkers.Count > 0;
 
+        /// <summary>
+        /// 判断指定特性的任意Worker是否需要 Tick/Rare/Long 周期性分发
+        /// 供事件驱动的 Ticker 判断该Pawn是否需要加入活跃集合
+        /// </summary>
+        public static bool TraitDefHasAnyTickWorker(TraitDef def)
+        {
+            if (def == null) return false;
+            foreach (var entry in _tickWorkers)
+                if (entry.def == def) return true;
+            foreach (var entry in _tickRareWorkers)
+                if (entry.def == def) return true;
+            foreach (var entry in _tickLongWorkers)
+                if (entry.def == def) return true;
+            return false;
+        }
+
         #endregion
 
         #endregion

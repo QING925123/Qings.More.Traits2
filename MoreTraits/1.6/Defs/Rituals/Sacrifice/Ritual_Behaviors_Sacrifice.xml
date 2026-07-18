@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       仪式行为定义：献祭仪典
+       设计意图：
+       - 参考VIE的WickerManBurning行为结构
+       - 角色1：主持者（officiant）— 负责执行献祭仪式
+       - 角色2：祭品（sacrifice）— 被献祭的目标（必死）
+       - 阶段1：将祭品带到祭坛/指定位置
+       - 阶段2：主持者进行献祭演讲，同时执行献杀
+       ============================================================ -->
+  <RitualBehaviorDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>QING_SacrificeRitualBehavior</defName>
+    <!-- 仪式持续时间：约2.5小时（4500 ticks = 75秒 * 60 = 实际游戏时间约2.5h） -->
+    <durationTicks>4500</durationTicks>
+    <workerClass>RitualBehaviorWorker</workerClass>
+    <!-- 观众筛选器：必须愿意观看处决/献祭 -->
+    <spectatorFilter Class="RitualSpectatorFilter_WillWitnessExecution">
+      <description>Spectators must be willing to witness the sacrifice.</description>
+    </spectatorFilter>
+
+    <!-- === 角色定义 === -->
+    <roles>
+      <!-- 角色1：主持者 — 执行献祭的人（任意殖民者均可担任） -->
+      <li Class="RitualRoleTag">
+        <label>officiant</label>
+        <id>officiant</id>
+        <tag>Speech</tag>
+        <required>True</required>
+        <maxCount>1</maxCount>
+        <countsAsParticipant>True</countsAsParticipant>
+      </li>
+
+      <!-- 角色2：祭品 — 被献祭的目标 -->
+      <li Class="RitualRolePrisoner">
+        <label>sacrifice</label>
+        <missingDesc>a sacrifice target</missingDesc>
+        <id>sacrifice</id>
+        <maxCount>1</maxCount>
+        <required>True</required>
+        <countsAsParticipant>False</countsAsParticipant>
+        <!-- 允许流血状态的目标被选为祭品 -->
+        <ignoreBleeding>true</ignoreBleeding>
+      </li>
+    </roles>
+
+    <!-- === 仪式阶段 === -->
+    <stages>
+      <!-- 阶段1：将祭品带到祭坛位置 -->
+      <li Class="RitualStage_InteractWithPrisoner">
+        <defaultDuty>Spectate</defaultDuty>
+        <endTriggers>
+          <li Class="StageEndTrigger_PawnDeliveredOrNotValid"/>
+        </endTriggers>
+        <failTriggers>
+          <li Class="StageFailTrigger_TargetPawnUnreachable">
+            <takerId>officiant</takerId>
+            <takeeId>sacrifice</takeeId>
+            <desc>Sacrifice target is not reachable.</desc>
+          </li>
+        </failTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>officiant</roleId>
+            <dutyDef>DeliverPawnToAltar</dutyDef>
+          </li>
+          <li>
+            <roleId>sacrifice</roleId>
+            <dutyDef>Idle</dutyDef>
+          </li>
+        </roleBehaviors>
+      </li>
+
+      <!-- 阶段2：主持者进行献祭演讲，同时执行献杀 -->
+      <li>
+        <defaultDuty>Spectate</defaultDuty>
+        <endTriggers>
+          <li Class="StageEndTrigger_DurationPercentage">
+            <percentage>1</percentage>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>officiant</roleId>
+            <dutyDef>SpeakOnCellFacingSpectators</dutyDef>
+            <speakerInteraction>Speech_Conversion</speakerInteraction>
+            <customPositions>
+              <li Class="RitualPosition_OnInteractionCell" />
+            </customPositions>
+          </li>
+          <li>
+            <roleId>sacrifice</roleId>
+            <!-- 祭品在献祭过程中躺下（类似处决姿势） -->
+            <dutyDef>LayDownAwake</dutyDef>
+          </li>
+        </roleBehaviors>
+      </li>
+    </stages>
+  </RitualBehaviorDef>
+
+</Defs>

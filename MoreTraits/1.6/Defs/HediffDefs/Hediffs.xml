@@ -46,7 +46,6 @@
 		<defaultLabelColor>(0.95, 0.55, 0.65)</defaultLabelColor>
 		<!-- 浅玫红 -->
 		<tendable>false</tendable>
-		
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
 				<disappearsAfterTicks>600</disappearsAfterTicks>
@@ -176,7 +175,6 @@
 					<li>
 						<capacity>Consciousness</capacity>
 						<postFactor>0.9</postFactor>
-						<!-- 轻微降低意识以平衡效果 -->
 					</li>
 				</capMods>
 			</li>
@@ -251,7 +249,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Ancient_War_Protocols</defName>
 		<label>远古战争协议</label>
@@ -282,7 +279,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>Qing_High_blood_circulation</defName>
 		<label>高血液循环</label>
@@ -529,23 +525,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<HediffDef>
-		<defName>QING_Hediff_Thinkingstretched</defName>
-		<label>思维舒展</label>
-		<description>完全放松的思维，有助于构建思想的宫殿</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
-		<!-- 浅青蓝色 -->
-		<stages>
-			<li>
-				<statFactors>
-					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
-				</statFactors>
-			</li>
-		</stages>
-	</HediffDef>
+
 	<HediffDef>
 		<defName>QING_Hediff_Environmentaladaptation</defName>
 		<label>环境适应</label>
@@ -831,7 +811,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Hediff_Blindness</defName>
 		<label>盲视</label>
@@ -853,5 +832,165 @@
 			</li>
 		</stages>
 	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_BLOODH</defName>
+		<label>高血量测试</label>
+		<description>测试高肢体血量</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<stages>
+			<li>
+				<statOffsets>
+					<QING_BodyPartMaxHealthFactor>5</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Invisibility</defName>
+		<label>隐身</label>
+		<description>其他人观察不到</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<!-- 核心隐身组件 -->
+			<li Class="HediffCompProperties_Invisibility">
+				<visibleToPlayer>true</visibleToPlayer>
+				<!-- 玩家能看到半透明效果 -->
+			</li>
+			<!-- 死亡时消失 -->
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Belief</defName>
+		<label>崇信</label>
+		<description>我受到了先知的指引...</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">1</CertaintyLossFactor>
+					<!--全局动摇系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_AbsolutePunishment</defName>
+		<label>绝罚</label>
+		<description>被一个文化团体针对，驱逐，排斥。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1,0,0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<IncomingDamageFactor>0.35</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+		
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.1</offset>
+					</li>
+				</capMods>
+			
+				<painFactor>2</painFactor>
+              </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_WanderingStars</defName>
+		<label>徜徉星海</label>
+		<description>对群星的渴望激励着我们每一个人。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.2</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_LowGravityMining</defName>
+		<label>低重力采掘</label>
+		<description>在低重力下采掘矿物，非常轻松！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+			    <statOffsets>
+					<MiningYield>0.3</MiningYield>
+					<!--采矿效率系数-->
+				</statOffsets>
+              </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_FirmMemory</defName>
+		<label>牢固记忆</label>
+		<description>不会遗忘任何知识。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+			    <statFactors>
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
+				</statFactors>
+              </li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_MechanicalNemesis</defName>
+		<label>机械克星</label>
+		<description>针对不同机械族的设计，进行有效的精准攻击。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+			    <statOffsets>
+					<QING_MechanoidDamageFactor>0.5</QING_MechanoidDamageFactor> 
+	                 <!-- 机械体伤害乘数 -->
+				</statOffsets>
+
+              </li>
+		</stages>
+	</HediffDef>
+	
 </Defs>
 

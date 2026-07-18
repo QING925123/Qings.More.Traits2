@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>寂灭之蚀</label>
-				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」附加“酸蚀”效果&lt;/color&gt;</description>
+				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」附加“酸蚀”效果&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
@@ -13,7 +13,7 @@
 				</statFactors>
 				<marketValueFactorOffset>1</marketValueFactorOffset>
 			</li>
-		</degreeDatas> 
+		</degreeDatas>
 		<!-- 添加攻击效果扩展 -->
 		<modExtensions>
 			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
@@ -36,7 +36,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
 		<defName>QING_WWTX</defName>
 		<forcedPassions>
@@ -46,7 +45,7 @@
 		<degreeDatas>
 			<li>
 				<label>物我同心</label>
-				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;</description>
+				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.5</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -102,9 +101,49 @@
 			<!--冲突-->
 			<li>QING_CZHX</li>
 			<li>QING_YSXY</li>
-			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 		</conflictingTraits>
 	</TraitDef>
-
-	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_JYZZ</defName>
+		<degreeDatas>
+			<li>
+				<label>基因主宰</label>
+				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因\n【技能】\n - 移除基因&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;
+                </description>
+				<statFactors>
+					<GlobalLearningFactor>0</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一名被称为“万相之躯”的殖民者"{PAWN}"路过你渺小而无助的卑微营地，对{PAWN}而言，无法随意变化塑性的你同朽木腐草无异！！！</messageText>
+				<messageKey>QING_JYZZ_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_PerfectEvolution</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Research</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Eat</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_GeneStrip</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

@@ -166,6 +166,9 @@
 					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
 					<MoveSpeed>0.2</MoveSpeed>
 					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+					<RestFallRateFactor>-0.1</RestFallRateFactor>
+					<InjuryHealingFactor>0.05</InjuryHealingFactor>
+					<!--愈合速度系数-->
 				</statOffsets>
 				<capMods>
 					<li>
@@ -173,9 +176,7 @@
 						<offset>0.15</offset>
 					</li>
 				</capMods>
-				<disablesNeeds>
-					<li>Rest</li>
-				</disablesNeeds>
+
 			</li>
 			<li>
 				<label>✩称号:千炼之锋✩</label>
@@ -189,6 +190,13 @@
 					<IncomingDamageFactor>-0.08</IncomingDamageFactor>
 					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
 					<PainShockThreshold>0.1</PainShockThreshold>
+					<RestFallRateFactor>-0.2</RestFallRateFactor>
+					<MaxNutrition>-0.2</MaxNutrition>
+					<InjuryHealingFactor>0.05</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.05</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+
 				</statOffsets>
 				<capMods>
 					<li>
@@ -196,10 +204,7 @@
 						<offset>0.18</offset>
 					</li>
 				</capMods>
-				<disablesNeeds>
-					<li>Rest</li>
-					<li>Food</li>
-				</disablesNeeds>
+				
 			</li>
 			<li>
 				<label>✩称号:史诗铭刻✩</label>
@@ -215,6 +220,14 @@
 					<PainShockThreshold>0.2</PainShockThreshold>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.1</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.1</QING_RangedWeaponDamageFactor>
+					<RestFallRateFactor>-0.3</RestFallRateFactor>
+					<MaxNutrition>-0.3</MaxNutrition>
+					<JoyFallRateFactor>-0.3</JoyFallRateFactor>
+					<InjuryHealingFactor>0.15</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+					
 				</statOffsets>
 				<capMods>
 					<li>
@@ -222,11 +235,7 @@
 						<offset>0.2</offset>
 					</li>
 				</capMods>
-				<disablesNeeds>
-					<li>Rest</li>
-					<li>Food</li>
-					<li>Comfort</li>
-				</disablesNeeds>
+
 			</li>
 			<li>
 				<label>✩称号:不朽主宰✩</label>
@@ -242,6 +251,13 @@
 					<PainShockThreshold>0.3</PainShockThreshold>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.2</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.2</QING_RangedWeaponDamageFactor>
+					<RestFallRateFactor>-0.4</RestFallRateFactor>
+					<MaxNutrition>-0.4</MaxNutrition>
+					<JoyFallRateFactor>-0.4</JoyFallRateFactor>
+					<InjuryHealingFactor>0.3</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.3</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
 				</statOffsets>
 				<capMods>
 					<li>
@@ -249,12 +265,7 @@
 						<offset>0.25</offset>
 					</li>
 				</capMods>
-				<disablesNeeds>
-					<li>Rest</li>
-					<li>Food</li>
-					<li>Comfort</li>
-					<li>Joy</li>
-				</disablesNeeds>
+
 			</li>
 		</stages>
 	</HediffDef>

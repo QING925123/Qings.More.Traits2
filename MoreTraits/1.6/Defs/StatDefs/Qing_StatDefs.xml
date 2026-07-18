@@ -14,8 +14,9 @@
 9. <QING_SkillForgetRateFactor>1</QING_SkillForgetRateFactor> 技能遗忘速率
 10. <QING_BreachDamageFactor>1</QING_BreachDamageFactor> 建筑伤害乘数
 11. <QING_EntityDamageFactor>1</QING_EntityDamageFactor> 实体伤害乘数
-12. <QING_CarryingCapacityFactor>1</QING_CarryingCapacityFactor> 负重倍率
-13. <QING_MeleeCooldownFactor>1</QING_MeleeCooldownFactor> 近战冷却倍率
+12. <QING_MechanoidDamageFactor>1</QING_MechanoidDamageFactor> 机械体伤害乘数（新增）
+13. <QING_CarryingCapacityFactor>1</QING_CarryingCapacityFactor> 负重倍率
+14. <QING_MeleeCooldownFactor>1</QING_MeleeCooldownFactor> 近战冷却倍率
 
 
 这些属性通过StatPart系统应用到角色和武器上，允许角色特性直接影响战斗、生存和工作性能。
@@ -228,6 +229,25 @@
         <showOnAnimals>false</showOnAnimals>           
         <showOnMechanoids>true</showOnMechanoids>   
         <showOnEntities>false</showOnEntities>         
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 对机械族造成的伤害乘数 -->
+    <!-- 此属性影响对机械族造成的伤害，值大于1时增加伤害，小于1时减少伤害 -->
+    <StatDef>
+        <defName>QING_MechanoidDamageFactor</defName>
+        <label>机械体伤害乘数</label>
+        <description>对机械族造成的伤害乘数.</description>
+        <category>PawnCombat</category>
+        <defaultBaseValue>1</defaultBaseValue>
+        <minValue>0</minValue>
+        <hideAtValue>1</hideAtValue>
+        <displayPriorityInCategory>3342</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>true</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
         <scenarioRandomizable>true</scenarioRandomizable>
     </StatDef>
 

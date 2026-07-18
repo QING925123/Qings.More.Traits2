@@ -1,6 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_XHZZ</defName>
+		<degreeDatas>
+			<li>
+				<label>星海之子</label>
+				<description>[PAWN_nameDef]的眼底沉着一整片星海。这片星海，是[PAWN_pronoun]生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」「光环」殖民者意识+20%&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_WanderingStars</hediffDef>
+						<affectSelf>true</affectSelf>
+						<affectWholeMap>true</affectWholeMap>
+						<affectAllies>true</affectAllies>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 
-
+	</TraitDef>
 	
 </Defs>

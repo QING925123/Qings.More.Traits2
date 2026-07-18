@@ -286,12 +286,8 @@
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<cooldownTicksRange>180000</cooldownTicksRange>
-		<warmupMote MayRequire="Ludeon.RimWorld.Royalty">Mote_WarmupNeuroquake</warmupMote>
-		<!-- 神经震荡预热粒子 -->
 		<warmupEffecter>JumpMechWarmupEffect</warmupEffecter>
 		<!-- 机械体跳跃预热效果器 -->
-		<warmupStartSound MayRequire="Ludeon.RimWorld.Royalty">Psycast_Neuroquake_CastStart</warmupStartSound>
-		<!-- 神经震荡施放开始音效 -->
 		<statBases>
 			<Ability_Duration>300</Ability_Duration>
 		</statBases>
@@ -470,7 +466,6 @@
 					</li>
 				</resourceCosts>
 			</li>
-
 			<!-- 组件2: 通用医疗组件（可复用的范围治疗逻辑） -->
 			<li Class="QING_Traits.CompProperties_AbilityGeneralHeal">
 				<healRadius>3</healRadius>
@@ -1011,7 +1006,7 @@
 			</targetParams>
 		</verbProperties>
 		<comps>
-		<!-- 资源消耗组件 -->
+			<!-- 资源消耗组件 -->
 			<li Class="QING_Traits.CompProperties_AbilityResourceCost">
 				<showMessages>true</showMessages>
 				<resourceCosts>
@@ -1058,6 +1053,105 @@
 			<li Class="QING_Traits.CompProperties_AbilityPlantMature">
 				<growthAmount>0.5</growthAmount>
 				<showMessages>true</showMessages>
+			</li>
+		</comps>
+	</AbilityDef>
+	<!--  心理干预技能定义 -->
+	<AbilityDef>
+		<defName>QING_Ability_PsychicIntervention</defName>
+		<label>心理干预</label>
+		<description>通过精密的心理引导技术，强行将处于精神崩溃边缘或已经崩溃的目标拉回理智。立即结束目标当前的精神崩溃状态，并通过深层心理安抚赋予其持续的心理稳定感。\n\n&lt;color=#00FF00&gt;结束精神崩溃 + 目标获得+20心情，持续3天&lt;/color&gt;</description>
+		<iconPath>UI/Abilities/PsychicIntervention</iconPath>
+		<hostile>false</hostile>
+		<!-- 施法者无需具备暴力能力 -->
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<!-- 冷却时间：10天 = 600,000 ticks -->
+		<cooldownTicksRange>600000~600000</cooldownTicksRange>
+		<!-- 非征召状态下也可使用 -->
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>5</warmupTime>
+			<range>10</range>
+			<targetParams>
+				<canTargetLocations>false</canTargetLocations>
+				<canTargetSelf>true</canTargetSelf>
+				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetItems>false</canTargetItems>
+			</targetParams>
+		</verbProperties>
+		<!-- 自定义技能效果组件：两个独立组件组合 -->
+		<comps>
+			<!-- 组件一：解除精神崩溃（纯行为组件，无需配置） -->
+			<li Class="QING_Traits.CompProperties_AbilityEndMentalBreak">
+				<compClass>QING_Traits.CompAbilityEffect_EndMentalBreak</compClass>
+			</li>
+			<!-- 组件二：赋予心情记忆（可配置thoughtDefName） -->
+			<li Class="QING_Traits.CompProperties_AbilityGrantThought">
+				<compClass>QING_Traits.CompAbilityEffect_GrantThought</compClass>
+				<!-- 指定要赋予的ThoughtDef名称 -->
+				<thoughtDefName>QING_PsychicInterventionCalm</thoughtDefName>
+			</li>
+		</comps>
+	</AbilityDef>
+	<!-- 灵潜 -->
+	<AbilityDef>
+		<defName>QING_Ability_SpiritDive</defName>
+		<label>灵潜</label>
+		<description>将意识沉入无垠的虚境，与潜藏在冥冥之中的某种力量建立短暂的连接。这种连接是不稳定的——每次潜入都会带回不同的馈赠。\n\n&lt;color=#00FF00&gt;随机获得来自群星中的一个“超主”增益。&lt;/color&gt;</description>
+		<iconPath>UI/Abilities/SpiritDive</iconPath>
+		<!-- 是否为敌对能力（必需，false=对自身有益） -->
+		<hostile>false</hostile>
+		<!-- 施法者是否需要能进行暴力行为 -->
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<!-- 是否在非征召时显示Gizmo -->
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<!-- 是否在非征召时禁用Gizmo -->
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<!-- 是否需要目标 -->
+		<targetRequired>false</targetRequired>
+		<cooldownTicksRange>1800000</cooldownTicksRange>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<!-- 施法前摇时间，单位：秒（必需） -->
+			<warmupTime>60</warmupTime>
+			<!-- 施法范围（0表示只能对自己施放） -->
+			<range>0</range>
+			<!-- 不绘制瞄准饼图 -->
+			<drawAimPie>false</drawAimPie>
+			<!-- 不需要视线 -->
+			<requireLineOfSight>false</requireLineOfSight>
+			<!-- 非中断的自我施法 -->
+			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+			<!-- 目标参数 -->
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+				<!-- 只能对自己施放 -->
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="QING_Traits.CompProperties_AbilityRandomHediff">
+				<showMessages>true</showMessages>
+				<gainMessageKey>QING_AbilityRandomHediff_GainMessage</gainMessageKey>
+				<hediffEntries>
+					<li>
+						<hediffDefName>QING_Hediff_Instrument_of_Desire</hediffDefName>
+						<chance>0.25</chance>
+					</li>
+					<li>
+						<hediffDefName>QING_Hediff_Composer_of_Strands</hediffDefName>
+						<chance>0.25</chance>
+					</li>
+					<li>
+						<hediffDefName>QING_Hediff_Eater_of_Worlds</hediffDefName>
+						<chance>0.25</chance>
+					</li>
+					<li>
+						<hediffDefName>QING_Hediff_Cradle_of_Souls</hediffDefName>
+						<chance>0.25</chance>
+					</li>
+				</hediffEntries>
 			</li>
 		</comps>
 	</AbilityDef>

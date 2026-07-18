@@ -1,6 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
-
-	
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_QTGL</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>奇谈怪论</label>
+				<description>{PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n&lt;color=#00FF00&gt; - 「崩溃」针对性侮辱&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<theOnlyAllowedMentalBreaks>
+					<!--唯一允许精神崩溃-->
+					<li>TargetedInsultingSpree</li>
+					<!-- 针对性侮辱 -->
+				</theOnlyAllowedMentalBreaks>
+				<statOffsets>
+					<SocialImpact>0.35</SocialImpact>
+					<!--社交效果系数-->
+					<TradePriceImprovement>0.05</TradePriceImprovement>
+					<!--议价能力系数-->
+					<NegotiationAbility>-0.35</NegotiationAbility>
+					<!--谈判能力系数-->
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">-0.15</ConversionPower>
+					<!--教化效果系数-->
+				</statOffsets>
+				<skillGains>
+					<Social>3</Social>
+					<Intellectual>-2</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_RTJL</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>认同焦虑</label>
+				<description>{PAWN_nameDef}每到一处殖民地，都感觉如芒在背。无论{PAWN_pronoun}参与什么活动或者聚会，都无法感到欣喜，且这种情绪会在殖民地中蔓延。\n\n&lt;color=#00FF00&gt; - 「仪轨」降低所有人的心情&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<statOffsets>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">-0.25</CertaintyLossFactor>
+					<!-- 信仰动摇速度 -->
+					<MentalBreakThreshold>0.05</MentalBreakThreshold>
+					<!-- 精神崩溃阈值 -->
+					<MoveSpeed>0.1</MoveSpeed>
+					<!-- 移动速度 -->
+				</statOffsets>
+				<skillGains>
+					<Social>1</Social>
+					<Intellectual>1</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<cooldownTicks>-1</cooldownTicks>
+						<rewards>
+							<li>
+								<rewardType>Mood</rewardType>
+								<target>AllParticipants</target>
+								<thoughtDef>QING_Thought_RitualAnxiety</thoughtDef>
+								<moodDurationDays>2</moodDurationDays>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的焦虑在仪式中蔓延开来，让每个人都感到一丝莫名的不安。</messageText>
+						<messageType>Negative</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+	</TraitDef>
 </Defs>

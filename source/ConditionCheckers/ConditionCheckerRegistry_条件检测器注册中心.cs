@@ -330,9 +330,7 @@ namespace QING_Traits.ConditionCheckers
                 }
             }
 
-            // 初始化战斗伦理事件桥接器（新增）
-            // 注册默认的战斗伦理检测器（攻击倒地单位、攻击平民、不道德武器等）
-            CombatEthicsEventBridge.Initialize();
+            
 
             initialized = true;
         }

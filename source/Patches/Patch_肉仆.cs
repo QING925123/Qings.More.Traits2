@@ -47,8 +47,8 @@ namespace QING_Traits
             if (birtherThing is not Pawn birther)
                 return;
 
-            // 检查是否有肉仆特性 - 使用正确的API检查特性
-            if (birther?.story?.traits?.HasTrait(TraitDef.Named("QING_RP")) != true)
+            // 检查是否有肉仆特性 - 使用安全查找方式（肉仆特性依赖Biotech DLC）
+            if (birther?.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamedSilentFail("QING_RP")) != true)
                 return;
 
             // 获取分娩者的唯一标识

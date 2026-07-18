@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       仪式结果效果定义：献祭仪典
+       设计意图：
+       - 使用自定义Worker类处理核心逻辑：
+         1. 计算被献祭者的市场价值
+         2. 生成等量白银（ThingDefOf.Silver）
+         3. 杀死被献祭者
+         4. 消耗35个活铁（Bioferrite）
+         5. 给参与者施加心情效果
+       - 结果质量影响心情效果强度
+       - 参考 VIE WickerManBurning 的 outcomeChances 结构
+       ============================================================ -->
+  <RitualOutcomeEffectDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>QING_SacrificeOutcome</defName>
+    <description>A colonist or prisoner will be sacrificed to the void, killing them in the process. Their market value is converted into silver. Depending on ritual quality, participants will get between {MINMOOD} and {MAXMOOD} mood for {MOODDAYS} days.</description>
+    <!-- 自定义Worker类：处理献祭核心逻辑 -->
+    <workerClass>QING_Traits.RitualOutcomeEffectWorker_HumanSacrifice</workerClass>
+
+    <!-- === 质量影响因素 === -->
+    <comps>
+      <!-- 参与人数影响质量 -->
+      <li Class="RitualOutcomeComp_ParticipantCount">
+        <label>participant count</label>
+        <curve>
+          <points>
+            <li>(1, 0.18)</li>
+            <li>(4, 0.40)</li>
+            <li>(7, 0.65)</li>
+            <li>(10, 0.80)</li>
+          </points>
+        </curve>
+      </li>
+      <!-- 主持者的社交冲击力影响质量 -->
+      <li Class="RitualOutcomeComp_PawnStatScaled">
+        <label>{PAWN_labelShort}'s social impact</label>
+        <labelAbstract>speaker's social impact</labelAbstract>
+        <roleId>officiant</roleId>
+        <statDef>SocialImpact</statDef>
+        <curve>
+          <points>
+            <li>(0.2, 0.0)</li>
+            <li>(0.6, 0.2)</li>
+            <li>(1.0, 0.3)</li>
+            <li>(1.5, 0.4)</li>
+          </points>
+        </curve>
+      </li>
+    </comps>
+
+    <!-- === 结果等级（根据质量随机判定）=== -->
+    <outcomeChances>
+      <!-- 等级1：糟糕 — 献祭失败，效果大打折扣 -->
+      <li>
+        <label>Terrible</label>
+        <chance>0.05</chance>
+        <memory>QING_TerribleHumanSacrifice</memory>
+        <description>The {0} was terrible! The sacrifice struggled violently and the void rejected our offering.</description>
+        <positivityIndex>-2</positivityIndex>
+      </li>
+      <!-- 等级2：平庸 — 基础效果，白银产出略低 -->
+      <li>
+        <label>Lackluster</label>
+        <chance>0.15</chance>
+        <memory>QING_LacklusterHumanSacrifice</memory>
+        <description>The {0} was lackluster. The sacrifice was offered but the void barely acknowledged it.</description>
+        <positivityIndex>-1</positivityIndex>
+      </li>
+      <!-- 等级3：良好 — 标准效果，完整白银产出 -->
+      <li>
+        <label>Good</label>
+        <chance>0.6</chance>
+        <memory>QING_GoodHumanSacrifice</memory>
+        <description>The {0} was good. The sacrifice's life force was fully absorbed by the void, and silver rained down upon us.</description>
+        <positivityIndex>1</positivityIndex>
+      </li>
+      <!-- 等级4：辉煌 — 效果翻倍，额外奖励 -->
+      <li>
+        <label>Glorious</label>
+        <chance>0.2</chance>
+        <memory>QING_GloriousHumanSacrifice</memory>
+        <description>The {0} was glorious! The void itself seemed to tremble as the sacrifice's soul was claimed. A fortune in silver has been granted!</description>
+        <positivityIndex>2</positivityIndex>
+      </li>
+    </outcomeChances>
+  </RitualOutcomeEffectDef>
+
+</Defs>

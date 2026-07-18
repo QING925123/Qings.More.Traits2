@@ -1,3 +1,4 @@
+using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
 
@@ -22,7 +23,7 @@ namespace QING_Traits
             {
                 hasCheckedTrait = true;
                 // 检查异象DLC是否加载
-                if (ModsConfig.AnomalyActive)
+                if (ModDetectionUtility.IsAnomalyActive)
                 {
                     cachedXTTQTrait = DefDatabase<TraitDef>.GetNamedSilentFail("QING_XTTQ");
                 }

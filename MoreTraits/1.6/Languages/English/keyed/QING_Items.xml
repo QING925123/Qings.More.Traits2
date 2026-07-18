@@ -185,4 +185,8 @@
 	<QING_Resonance_NoAvailableHaulers>No available haulers</QING_Resonance_NoAvailableHaulers>
 	<QING_Resonance_HaulingStarted>{0} is being hauled to the resonance field generator by {1}</QING_Resonance_HaulingStarted>
 	<QING_Resonance_MultipleGeneratorsWarning>&lt;color=red&gt;⚠ Warning: Multiple resonance field generators detected! None will function. Please keep only one.&lt;/color&gt;</QING_Resonance_MultipleGeneratorsWarning>
+
+	<!-- Live Data Extraction Surgery -->
+	<QING_ExtractLiveData_Success>Successfully extracted live data from {0}, obtained 15 trait modification data.</QING_ExtractLiveData_Success>
+	<QING_ExtractLiveData_Failed>Failed to extract live data from {0}, the subject survived but suffered severe damage.</QING_ExtractLiveData_Failed>
 </LanguageData>

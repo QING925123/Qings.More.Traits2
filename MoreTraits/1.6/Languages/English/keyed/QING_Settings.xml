@@ -89,7 +89,9 @@
 	
 	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
 	<QING_Settings_DisablePriceOffset>Disable Trait Price Offset</QING_Settings_DisablePriceOffset>
-	<QING_Settings_DisablePriceOffset_Tooltip>• When enabled, all traits' marketValueFactorOffset will be set to 0, removing price bonuses and penalties</QING_Settings_DisablePriceOffset_Tooltip>
+	<QING_Settings_DisablePriceOffset_Tooltip>• When enabled, all traits' marketValueFactorOffset will be set to 0, removing price bonuses and penalties.
+
+• Price offsets can help balance trait strength, but may not suit everyone. Disabling price offsets removes all price bonuses and penalties from traits.</QING_Settings_DisablePriceOffset_Tooltip>
 	<QING_Settings_DisablePriceOffset_Info>• Price offsets can help balance trait strength, but may not suit everyone. Disabling price offsets removes all price bonuses and penalties from traits.</QING_Settings_DisablePriceOffset_Info>
 	
 	<!-- 特性槽位设置 / Trait Slot Settings -->
@@ -143,11 +145,23 @@
 	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
+	<QING_Settings_DisableTraitNotifications_Tooltip>When enabled, trait messages including custom health and skill notifications will no longer appear.
+
+When disabled, the following messages will no longer appear:
+• Custom hediff added messages
+• Custom skill added messages
+• Trait holder notification messages</QING_Settings_DisableTraitNotifications_Tooltip>
+	<QING_Settings_ShowLegendaryCraftNotifications>Notify on Legendary Craft</QING_Settings_ShowLegendaryCraftNotifications>
+	<QING_Settings_ShowLegendaryCraftNotifications_Tooltip>When disabled, no longer shows legendary quality item messages triggered by Grand Architecture, Craftsmanship, and Craftsman Alliance Level 3</QING_Settings_ShowLegendaryCraftNotifications_Tooltip>
 	
 	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
 	<QING_Settings_PriceOffset_Title>Trait Price Offset Settings</QING_Settings_PriceOffset_Title>
 	<QING_Settings_General_Title>Global Configuration</QING_Settings_General_Title>
 	<QING_Settings_DebugLog_Desc>When enabled, detailed logic logs will be output to the console for troubleshooting.</QING_Settings_DebugLog_Desc>
+
+	<!-- Test Mood Settings -->
+	<QING_Settings_TestMood>Enable Test Mood</QING_Settings_TestMood>
+	<QING_Settings_TestMood_Desc>When enabled, all colonists receive a +500 mood test mood effect. For development testing only. Disabled by default.</QING_Settings_TestMood_Desc>
 	
 	<!-- Trait Modification Workbench Settings -->
 	<QING_Settings_TraitWorkbench_Title>Trait Modification Workbench Settings</QING_Settings_TraitWorkbench_Title>

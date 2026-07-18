@@ -89,7 +89,7 @@
 		</products>
 	</RecipeDef>
 	<!--=========================== 提取实体数据 ===========================-->
-	<RecipeDef ParentName="QING_TraitRecipeBase">
+	<RecipeDef ParentName="QING_TraitRecipeBase" MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_ExtractTraitData_Entity</defName>
 		<label>提取实体遗传数据</label>
 		<description>通过对新鲜实体尸体进行分子扫描，提取通用的特性修饰数据，实体尸体必须新鲜。</description>
@@ -458,7 +458,7 @@
 	<RecipeDef ParentName="QING_TraitRecipeBase">
 		<defName>QING_MakeCharacteristicMedia</defName>
 		<label>生产特性培养基</label>
-		<description>利用数据记录中的一些新奇发现，通过结合营养膏能够生产出一种新奇的特殊培养基</description>
+		<description>利用数据记录中的一些新奇发现，通过结合中性胺能够生产出一种新奇的特殊培养基</description>
 		<jobString>正在生产高级特性培养基</jobString>
 		<workAmount>1200</workAmount>
 		<ingredients>
@@ -473,10 +473,10 @@
 			<li>
 				<filter>
 					<thingDefs>
-						<li>MealNutrientPaste</li>
+						<li>Luciferium</li>
 					</thingDefs>
 				</filter>
-				<count>50</count>
+				<count>1</count>
 			</li>
 			<li>
 				<filter>
@@ -498,7 +498,7 @@
 	<RecipeDef ParentName="QING_TraitRecipeBase">
 		<defName>QING_MakeCharacteristicPurifiers</defName>
 		<label>生产特性提纯剂</label>
-		<description>特性提纯剂是一种复合型药剂，能够通过对数据记录的重新组合提炼出更加纯粹的生物特质架构。</description>
+		<description>特性提纯剂是一种复合型药剂，能够通过对数据记录的重新组合提炼出更加纯粹的生物特质架构。（由于原版的小体积架构，实际需求为30黄金）</description>
 		<jobString>正在制作特性提纯剂</jobString>
 		<workAmount>2000</workAmount>
 		<ingredients>
@@ -524,7 +524,8 @@
 						<li>Gold</li>
 					</thingDefs>
 				</filter>
-				<count>30</count>
+				<!-- 黄金属于smallVolume物品(单位体积0.1)，count按体积计算，3体积=30个黄金 -->
+				<count>3</count>
 			</li>
 		</ingredients>
 		<researchPrerequisite>QING_TraitTech_T4</researchPrerequisite>

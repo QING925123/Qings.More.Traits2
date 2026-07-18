@@ -395,10 +395,17 @@ namespace QING_Traits
                 return EvaluateMood(pawn);
             }
 
-            // 附近机械体检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnNearbyMechanoidChecker")
+            // 太空环境检测器：直接创建实例，从Props读取参数
+            if (checkerId == "PawnSpaceHabitat")
             {
-                return EvaluateNearbyMechanoid(pawn);
+                return EvaluateSpaceHabitat(pawn);
+            }
+
+            // 附近生命体检测器（统一版）：支持检测人类/动物/机械体
+            // 兼容旧ID "PawnNearbyMechanoidChecker"，新代码请使用 "PawnNearbyLivingThingChecker"
+            if (checkerId == "PawnNearbyMechanoidChecker" || checkerId == "PawnNearbyLivingThingChecker")
+            {
+                return EvaluateNearbyLivingThing(pawn);
             }
 
             if (!ConditionCheckerRegistry.HasChecker(checkerId))
@@ -766,12 +773,14 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 评估附近机械体检测器：创建PawnNearbyMechanoidChecker实例，从Props.checkerParameters配置属性后调用
-        /// 支持参数：mode(any/hostile/friendly/count), detectionRadius(格数), minCount, maxCount
+        /// 评估太空环境检测器：创建PawnSpaceHabitatChecker实例，从Props.checkerParameters配置属性后调用
+        /// 支持参数：
+        /// - mode: 检测模式 (inSpace/onSurface, 默认inSpace)
+        /// - specificBiome: 特定biome匹配（可选，如"Orbit"）
         /// </summary>
-        private bool EvaluateNearbyMechanoid(Pawn pawn)
+        private bool EvaluateSpaceHabitat(Pawn pawn)
         {
-            var checker = new PawnNearbyMechanoidChecker();
+            var checker = new PawnSpaceHabitatChecker();
             var context = new ConditionCheckContext(pawn);
 
             if (Props.checkerParameters != null)
@@ -784,26 +793,15 @@ namespace QING_Traits
                     switch (param.key)
                     {
                         case "mode":
-                            checker.Mode = param.value switch
+                            checker.Mode = param.value?.ToLowerInvariant() switch
                             {
-                                "any" or "hasNearby" => NearbyMechanoidCheckMode.HasNearbyMechanoid,
-                                "hostile" => NearbyMechanoidCheckMode.HasNearbyHostileMechanoid,
-                                "friendly" => NearbyMechanoidCheckMode.HasNearbyFriendlyMechanoid,
-                                "count" => NearbyMechanoidCheckMode.CountNearbyMechanoids,
-                                _ => NearbyMechanoidCheckMode.HasNearbyMechanoid
+                                "inspace" or "space" => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace,
+                                "onsurface" or "surface" or "ground" => PawnSpaceHabitatChecker.SpaceCheckMode.OnSurface,
+                                _ => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace
                             };
                             break;
-                        case "detectionRadius":
-                            if (float.TryParse(param.value, out float radius))
-                                checker.DetectionRadius = radius;
-                            break;
-                        case "minCount":
-                            if (int.TryParse(param.value, out int minCnt))
-                                checker.MinCount = minCnt;
-                            break;
-                        case "maxCount":
-                            if (int.TryParse(param.value, out int maxCnt))
-                                checker.MaxCount = maxCnt;
+                        case "specificBiome":
+                            checker.SpecificBiomeDefName = param.value;
                             break;
                     }
                 }
@@ -811,6 +809,169 @@ namespace QING_Traits
 
             return checker.Check(context);
         }
+
+        /// <summary>
+        /// 评估附近生命体检测器（统一版）：创建PawnNearbyLivingThingChecker实例，从Props.checkerParameters配置属性后调用
+        /// 替代原来的 PawnNearbyMechanoidChecker / PawnNearbyAnimalChecker / PawnNearbyPawnChecker
+        ///
+        /// 支持参数：
+        /// - targetKinds: 目标类型 (humanlike/animal/mechanoid/all, 默认all)
+        /// - checkMode: 检测模式 (hasTarget/countTargets/hasHostileTarget/hasFriendlyTarget/hasWildTarget/hasTargetWithTrait, 默认hasTarget)
+        /// - detectionRadius: 检测半径格数 (默认10)
+        /// - minCount: 最小数量 (默认1)
+        /// - maxCount: 最大数量 (-1=无限制)
+        /// - hostileMode: 敌对过滤 (any/hostileOnly/nonHostile/sameFactionOnly, 默认any)
+        /// - requireWild: 是否要求野生动物 (true/false, 默认false)
+        /// - traitDefs: 需要的特性Def名称列表 (逗号分隔, 用于hasTargetWithTrait模式)
+        ///
+        /// 向后兼容：旧参数 mode/hostile/friendly 仍被支持并自动映射到新参数体系
+        /// </summary>
+        private bool EvaluateNearbyLivingThing(Pawn pawn)
+        {
+            var checker = new PawnNearbyLivingThingChecker();
+            var context = new ConditionCheckContext(pawn);
+
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key))
+                        continue;
+
+                    switch (param.key)
+                    {
+                        // === 新版统一参数 ===
+
+                        case "targetKinds":
+                            // 解析目标类型（支持逗号分隔的组合值）
+                            checker.TargetKinds = ParseTargetKinds(param.value);
+                            break;
+
+                        case "checkMode":
+                            checker.CheckMode = ParseCheckMode(param.value);
+                            break;
+
+                        case "hostileMode":
+                            checker.HostileMode = ParseHostileMode(param.value);
+                            break;
+
+                        case "requireWild":
+                            if (bool.TryParse(param.value, out bool wild))
+                                checker.RequireWild = wild;
+                            break;
+
+                        case "traitDefs":
+                            // 逗号分隔的特性Def名称列表
+                            checker.RequiredTraitDefNames = [.. param.value
+                                .Split(',')
+                                .Select(s => s.Trim())
+                                .Where(s => s.Length > 0)];
+                            break;
+
+                        // === 通用参数（新旧通用） ===
+
+                        case "detectionRadius":
+                            if (float.TryParse(param.value, out float radius))
+                                checker.DetectionRadius = radius;
+                            break;
+
+                        case "minCount":
+                            if (int.TryParse(param.value, out int minCnt))
+                                checker.MinCount = minCnt;
+                            break;
+
+                        case "maxCount":
+                            if (int.TryParse(param.value, out int maxCnt))
+                                checker.MaxCount = maxCnt;
+                            break;
+
+                        // === 向后兼容：旧版机械体检测器参数 ===
+
+                        case "mode":
+                            // 旧版mode映射到新版checkMode + hostileMode
+                            (checker.CheckMode, checker.HostileMode) = param.value switch
+                            {
+                                "any" or "hasNearby" => (NearbyLivingThingCheckMode.HasTarget, HostileFilterMode.Any),
+                                "hostile" => (NearbyLivingThingCheckMode.HasHostileTarget, HostileFilterMode.Any),
+                                "friendly" => (NearbyLivingThingCheckMode.HasFriendlyTarget, HostileFilterMode.Any),
+                                "count" => (NearbyLivingThingCheckMode.CountTargets, HostileFilterMode.Any),
+                                _ => (NearbyLivingThingCheckMode.HasTarget, HostileFilterMode.Any)
+                            };
+                            // 旧ID默认目标类型为机械体
+                            if (checker.TargetKinds == LivingThingKind.All)
+                                checker.TargetKinds = LivingThingKind.Mechanoid;
+                            break;
+                    }
+                }
+            }
+
+            return checker.Check(context);
+        }
+
+        #region 参数解析工具方法
+
+        /// <summary>
+        /// 解析目标类型字符串为 LivingThingKind 枚举
+        /// 支持单个值或逗号分隔的组合值
+        /// </summary>
+        private static LivingThingKind ParseTargetKinds(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+                return LivingThingKind.All;
+
+            LivingThingKind result = LivingThingKind.None;
+            var parts = value.Split(',');
+
+            foreach (var part in parts)
+            {
+                string trimmed = part.Trim().ToLowerInvariant();
+                result |= trimmed switch
+                {
+                    "humanlike" or "human" or "pawn" => LivingThingKind.Humanlike,
+                    "animal" or "creature" => LivingThingKind.Animal,
+                    "mechanoid" or "mech" => LivingThingKind.Mechanoid,
+                    "all" or "any" => LivingThingKind.All,
+                    _ => LivingThingKind.None
+                };
+            }
+
+            // 如果解析结果为空，默认返回All
+            return result == LivingThingKind.None ? LivingThingKind.All : result;
+        }
+
+        /// <summary>
+        /// 解析检测模式字符串为 NearbyLivingThingCheckMode 枚举
+        /// </summary>
+        private static NearbyLivingThingCheckMode ParseCheckMode(string value)
+        {
+            return value?.ToLowerInvariant() switch
+            {
+                "hastarget" or "hasnearby" or "has" or "any" => NearbyLivingThingCheckMode.HasTarget,
+                "counttargets" or "count" => NearbyLivingThingCheckMode.CountTargets,
+                "hastargetwithtrait" or "withtrait" or "trait" => NearbyLivingThingCheckMode.HasTargetWithTrait,
+                "hashostiletarget" or "hostile" => NearbyLivingThingCheckMode.HasHostileTarget,
+                "hasfriendlytarget" or "friendly" => NearbyLivingThingCheckMode.HasFriendlyTarget,
+                "haswildtarget" or "wild" => NearbyLivingThingCheckMode.HasWildTarget,
+                _ => NearbyLivingThingCheckMode.HasTarget
+            };
+        }
+
+        /// <summary>
+        /// 解析敌对性过滤模式字符串为 HostileFilterMode 枚举
+        /// </summary>
+        private static HostileFilterMode ParseHostileMode(string value)
+        {
+            return value?.ToLowerInvariant() switch
+            {
+                "any" or "none" => HostileFilterMode.Any,
+                "hostileonly" or "hostile" => HostileFilterMode.HostileOnly,
+                "nonhostile" or "neutral" => HostileFilterMode.NonHostile,
+                "samefactiononly" or "samefaction" or "ally" => HostileFilterMode.SameFactionOnly,
+                _ => HostileFilterMode.Any
+            };
+        }
+
+        #endregion
 
         private bool EvaluateMultipleCheckers(Pawn pawn)
         {

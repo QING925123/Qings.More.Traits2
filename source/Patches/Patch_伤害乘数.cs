@@ -70,7 +70,7 @@ namespace QING_Traits.Patches
         }
         
         /// <summary>
-        /// 对非自然实体造成的伤害乘数补丁
+        /// 对非自然实体和机械族造成的伤害乘数补丁
         /// </summary>
         /// <param name="dinfo">伤害信息</param>
         /// <param name="thing">伤害目标</param>
@@ -85,32 +85,54 @@ namespace QING_Traits.Patches
             }
             if (flag && pawn != null)
             {
-                bool flag3 = thing is Pawn pawn2 && (pawn2.RaceProps.IsAnomalyEntity || pawn2.IsMutant);
-                if (flag3)
+                // 检测1：异常实体和突变体
+                bool isEntity = thing is Pawn pawn2 && (pawn2.RaceProps.IsAnomalyEntity || pawn2.IsMutant);
+                if (isEntity)
                 {
                     float entityDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_EntityDamageFactor, true, -1);
                     if (entityDamageFactor != 1f)
                     {
-                        DamageInfo damageInfo = new(
-                            dinfo.Def, 
-                            dinfo.Amount * entityDamageFactor, 
-                            dinfo.ArmorPenetrationInt, 
-                            -dinfo.Angle, 
-                            dinfo.Instigator, 
-                            dinfo.HitPart, 
-                            dinfo.Weapon, 
-                            dinfo.Category, 
-                            dinfo.IntendedTarget, 
-                            dinfo.InstigatorGuilty, 
-                            dinfo.SpawnFilth, 
-                            QualityCategory.Normal, 
-                            true, 
-                            false
-                        );
-                        dinfo = damageInfo;
+                        ModifyDamageInfo(ref dinfo, entityDamageFactor);
+                    }
+                }
+                
+                // 检测2：机械族
+                bool isMechanoid = thing is Pawn pawn3 && pawn3.RaceProps.IsMechanoid;
+                if (isMechanoid)
+                {
+                    float mechanoidDamageFactor = pawn.GetStatValue(QING_Traits.QING_TraitsDefOf.QING_MechanoidDamageFactor, true, -1);
+                    if (mechanoidDamageFactor != 1f)
+                    {
+                        ModifyDamageInfo(ref dinfo, mechanoidDamageFactor);
                     }
                 }
             }
+        }
+        
+        /// <summary>
+        /// 修改伤害信息的辅助方法（优化代码复用）
+        /// </summary>
+        /// <param name="dinfo">原始伤害信息</param>
+        /// <param name="factor">伤害倍率</param>
+        private static void ModifyDamageInfo(ref DamageInfo dinfo, float factor)
+        {
+            DamageInfo damageInfo = new(
+                dinfo.Def, 
+                dinfo.Amount * factor, 
+                dinfo.ArmorPenetrationInt, 
+                -dinfo.Angle, 
+                dinfo.Instigator, 
+                dinfo.HitPart, 
+                dinfo.Weapon, 
+                dinfo.Category, 
+                dinfo.IntendedTarget, 
+                dinfo.InstigatorGuilty, 
+                dinfo.SpawnFilth, 
+                QualityCategory.Normal, 
+                true, 
+                false
+            );
+            dinfo = damageInfo;
         }
     }
 }

@@ -21,7 +21,7 @@ namespace QING_Traits
         public int honorPoints = 3;
 
         // 生产间隔天数（默认1天）- 向后兼容
-        public int productionIntervalDays = 1;
+        public float productionIntervalDays = 1f;
 
         // 生产条件（默认：玩家派系）- 向后兼容
         public ProductionCondition productionCondition = ProductionCondition.PlayerFactionOnly;

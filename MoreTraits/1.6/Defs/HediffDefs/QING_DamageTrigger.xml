@@ -91,13 +91,13 @@
 	<HediffDef>
 		<defName>QING_Hediff_PhaseSegregation</defName>
 		<label>相位偏析</label>
-		<description>一套嵌入皮下的纳米相位场发生器正在待机。当单次承受的伤害超过20点，系统将自动激活修复协议。在此基础上，每额外受到1点伤害“偏析修复”持续时间延长1s。</description>
+		<description>一套嵌入皮下的纳米相位场发生器正在待机。当单次承受的伤害超过15点，系统将自动激活修复协议。在此基础上，每额外受到1点伤害“偏析修复”持续时间延长1s。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.0, 0.6, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>20</minDamageThreshold>
+				<minDamageThreshold>15</minDamageThreshold>
 				<cooldownTicks>1800</cooldownTicks>
 				<hediffsToAdd>
 					<li>

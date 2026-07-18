@@ -8,11 +8,11 @@
 		<degreeDatas>
 			<li>
 				<label>渔夫</label>
-				<description>{PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_possessive}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收杆都能带回令人满意的收获。</description>
+				<description>{PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_possessive}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收杆都能带回令人满意的收获。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
 				<statOffsets>
-					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingSpeed>
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.2</FishingSpeed>
 					<!--钓鱼速度-->
-					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.3</FishingYield>
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.2</FishingYield>
 					<!--钓鱼效率-->
 				</statOffsets>
 				<skillGains>
@@ -21,7 +21,33 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+			
 	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_DF</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>大副</label>
+				<description>[PAWN_nameDef]曾在太空驾驶模拟舱里泡掉几千个小时就为了一次完美的启航。当{PAWN_pronoun}满怀期待的登上你重力飞船时心潮澎湃期待着未来必有一番作为。但天公不作美，{PAWN_pronoun}驾驶的飞船受到乱流干扰不幸坠落在了边缘世界。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<statOffsets>
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.15</PilotingAbility>
+					<!--驾驶能力-->
+					
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>1</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+			
+	</TraitDef>
+	
+
 
 	
 </Defs>
