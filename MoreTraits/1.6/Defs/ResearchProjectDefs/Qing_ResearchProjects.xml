@@ -251,14 +251,9 @@
 	<ResearchProjectDef>
 		<defName>QING_EntryResearch</defName>
 		<label>词条研究</label>
-		<description>&lt;color=#00FF00&gt;青的更多特性全部词条，需要依次打开“mod设置”➡“青的更多特性”➡“作者的话”中看到。&lt;/color&gt;\n&lt;color=#00FF00&gt;\n 无需研究，仅作为提示。&lt;/color&gt;</description>
-		<baseCost>1</baseCost>
-		<techLevel>Ultra</techLevel>
-		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
-		<requiredResearchFacilities>
-			<li>MultiAnalyzer</li>
-		</requiredResearchFacilities>
-
+		<description>由此科技你可以获得一份“青的更多特性说明书”，以便于你了解更全面的模组信息。\n&lt;color=#00FF00&gt;\n ▲ 获取道具：\n青的更多特性说明书&lt;/color&gt;</description>
+		<baseCost>50</baseCost>
+		<techLevel>Neolithic</techLevel>
 		<researchViewX>0</researchViewX>
 		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>

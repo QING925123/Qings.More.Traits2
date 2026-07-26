@@ -86,11 +86,11 @@ namespace QING_Traits
         {
             base.CompPostTick(ref severityAdjustment);
 
-            // 每60帧检查一次（避免每帧都检查）
-            if (Find.TickManager.TicksGame % 60 == 0)
-            {
-                UpdateSeverityBasedOnCarryWeight();
-            }
+            // 使用 IsHashIntervalTick 替代 TicksGame % 60，获得天然错峰
+            if (!Pawn.IsHashIntervalTick(60))
+                return;
+
+            UpdateSeverityBasedOnCarryWeight();
         }
 
         // 当pawn被生成时也更新

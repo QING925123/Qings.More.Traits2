@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Verse;
 using Verse.AI;
@@ -143,7 +143,7 @@ namespace QING_Traits
                 else
                 {
                     GenSpawn.Spawn(pawn, targetBuilding.InteractionCell, map);
-                    Log.Error($"[QING] JobDriver_EnterContainer: 强制进入失败，已回滚 Pawn: {pawn.NameShortColored}");
+                    LogUtil.Error($"[QING] JobDriver_EnterContainer: 强制进入失败，已回滚 Pawn: {pawn.NameShortColored}");
                     EndJobWith(JobCondition.Incompletable);
                     OnEnterFailed(pawn, targetBuilding, "容器拒绝接受");
                 }

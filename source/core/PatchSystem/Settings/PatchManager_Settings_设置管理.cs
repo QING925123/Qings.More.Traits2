@@ -29,9 +29,6 @@ public class PatchManager_Settings_设置管理 : IPatchModule
     {
         // 注册ModSettings相关补丁
         RegisterModSettingsPatches(harmony);
-
-        // 注册匠师同盟制作品质提升补丁
-        RegisterCraftsmanAlliancePatches(harmony);
     }
 
     /// <summary>
@@ -51,28 +48,6 @@ public class PatchManager_Settings_设置管理 : IPatchModule
             AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait)),
             prefix: new HarmonyMethod(typeof(TraitSet_GainTrait_Setting_Patch), nameof(TraitSet_GainTrait_Setting_Patch.Prefix))
         );
-    }
-
-    /// <summary>
-    /// 注册匠师同盟制作品质提升补丁
-    /// </summary>
-    /// <param name="harmony">Harmony实例</param>
-    private void RegisterCraftsmanAlliancePatches(Harmony harmony)
-    {
-        try
-        {
-            // 尝试获取匠师同盟补丁的注册方法
-            Type craftsmanAllianceType = Type.GetType("QING_Traits.CraftsmanAlliance_CraftingQualityPatch");
-            if (craftsmanAllianceType != null)
-            {
-                MethodInfo registerMethod = craftsmanAllianceType.GetMethod("RegisterPatch", BindingFlags.Public | BindingFlags.Static);
-                registerMethod?.Invoke(null, [harmony]);
-            }
-        }
-        catch (Exception ex)
-        {
-            Log.Error($"[QING_Traits] 注册匠师同盟补丁失败: {ex.Message}");
-        }
     }
 
     /// <summary>
@@ -100,7 +75,7 @@ public class PatchManager_Settings_设置管理 : IPatchModule
                 qingSettings.ApplyPriceSettings();
 
                 if (qingSettings.ShowDebugLog)
-                    Log.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
+                    LogUtil.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
             }
         }
     }

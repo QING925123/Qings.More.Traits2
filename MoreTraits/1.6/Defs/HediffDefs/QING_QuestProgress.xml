@@ -1,4 +1,44 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_QuestProgress 任务进度组件
+	================================================================================
+	根据完成任务数量，动态调整 Hediff 严重度与称号等级。
+
+	【基础配置】
+	totalQuests               int        - 达到最高等级所需总任务数 [50]
+	checkIntervalTicks        int        - 检查间隔（tick）[2000]
+	showMessage               bool       - 等级变化时是否显示消息 [true]
+
+	【阶段配置（stages）】
+	stages                    List(QuestStageConfig) - 等级阶段列表
+	  每个阶段：
+	    minQuests               int    - 达到此等级的最小任务数量
+	    severity                float  - 达到此等级时的严重度 0~1
+	    description             string - 等级描述文本
+	    message                 string - 等级晋升消息
+
+	注意：severity 值应与 HediffDef 中 stages 的 minSeverity 对应。
+
+	配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QuestProgress">
+		<totalQuests>50</totalQuests>
+		<checkIntervalTicks>2000</checkIntervalTicks>
+		<showMessage>true</showMessage>
+		<stages>
+			<li>
+				<minQuests>5</minQuests>
+				<severity>0.1</severity>
+				<description>完成5个任务，踏上冒险之路</description>
+				<message>称号 - 初出茅庐</message>
+			</li>
+			<li>
+				<minQuests>10</minQuests>
+				<severity>0.2</severity>
+			</li>
+		</stages>
+	</li>
+-->
 <Defs>
 	<HediffDef>
 		<defName>QING_Hediff_QuestProgress</defName>

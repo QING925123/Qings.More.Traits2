@@ -242,6 +242,15 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 组件被移除时调用 - 清理全局状态
+        /// </summary>
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            BondStageState.RemovePawn(Pawn, parent.def.defName);
+        }
+
+        /// <summary>
         /// 初始化等级消息状态
         /// </summary>
         private void InitializeStageMessages()
@@ -424,6 +433,9 @@ namespace QING_Traits
 
                 currentStageIndex = newStageIndex;
             }
+
+            // 更新全局状态追踪器（每次检查都更新，确保状态最新）
+            BondStageState.UpdateStage(Pawn, parent.def.defName, currentStageIndex, parent.Severity);
         }
 
         /// <summary>
@@ -498,6 +510,8 @@ namespace QING_Traits
             // 立即更新，避免默认严重度导致的界面错误
             UpdateActivatedTraits();
             UpdateHediffSeverity();
+            // 同步到全局状态追踪器
+            BondStageState.UpdateStage(Pawn, parent.def.defName, currentStageIndex, parent.Severity);
         }
 
         /// <summary>

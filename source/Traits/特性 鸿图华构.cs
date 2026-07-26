@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -46,7 +46,7 @@ namespace QING_Traits
                     {
                         shouldBoostQuality = true;
                         currentWorker = worker;
-                        Log.Message($"[鸿图华构] 检测到建造者 {worker.LabelShort} 有特性，准备提升品质");
+                        LogUtil.Message($"[鸿图华构] 检测到建造者 {worker.LabelShort} 有特性，准备提升品质");
                         break;
                     }
                 }
@@ -93,7 +93,7 @@ namespace QING_Traits
                     compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
 
                     // 记录日志用于调试
-                    Log.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
+                    LogUtil.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
 
                     // 如果制造出传奇品质，发送消息通知玩家
                     if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)

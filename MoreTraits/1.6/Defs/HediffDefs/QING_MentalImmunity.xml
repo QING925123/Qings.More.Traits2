@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_MentalImmunity 精神状态免疫组件
+	================================================================================
+	Hediff 存在期间，Pawn 获得对应的精神状态免疫效果。
+
+	【配置参数】
+	immunityMode              QING_MentalImmunityMode - 免疫模式 [All]
+	  All       - 免疫全部精神状态（无需填写mentalStates列表）
+	  Blacklist - 仅免疫 mentalStates 列表中指定的状态
+	mentalStates              List(MentalStateDef) - 精神状态列表（Blacklist模式用）
+	showImmunityMote          bool         - 免疫时显示飘字特效 [true]
+	moteColor                 Color        - 飘字颜色 R,G,B ["0.2,1.0,0.3"]（绿色）
+	moteDuration              float        - 飘字持续时间（秒）[3.5]
+
+	配置示例（全部免疫）：
+	<li Class="QING_Traits.HediffCompProperties_MentalImmunity">
+		<immunityMode>All</immunityMode>
+		<showImmunityMote>true</showImmunityMote>
+	</li>
+
+	配置示例（黑名单免疫）：
+	<li Class="QING_Traits.HediffCompProperties_MentalImmunity">
+		<immunityMode>Blacklist</immunityMode>
+		<mentalStates>
+			<li>PanicFlee</li>
+			<li>FireStartingSpree</li>
+		</mentalStates>
+	</li>
+-->
 <Defs>
-	<!-- ============================================================
-	     QING_Traits - 精神状态免疫组件 范例Hediff定义
-	     Mental State Immunity Component - Example HediffDefs
-	     ============================================================ -->
 	<!-- ============================================================
 	     模式1：默认模式（All）- 免疫全部精神状态
 	     适用场景：超能力护盾、绝对理智状态等

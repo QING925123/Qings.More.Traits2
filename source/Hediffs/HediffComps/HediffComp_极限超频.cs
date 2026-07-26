@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Verse;
 using RimWorld;
 
@@ -32,7 +32,7 @@ namespace QING_Traits
                 // 使用翻译键的日志（可选）
                 if (Prefs.DevMode)
                 {
-                    Log.Message("HediffExplodeOnEnd_LogMessage".Translate(
+                    LogUtil.Message("HediffExplodeOnEnd_LogMessage".Translate(
                         pawn.LabelCap,
                         Props.damageAmount.ToString("F0"),
                         Props.DamageDef.label

@@ -82,7 +82,7 @@ namespace QING_Traits
 		{
 			if (game == null)
 			{
-				Log.Warning("[QXFZManager] game 参数为 null");
+				LogUtil.Warning("[QXFZManager] game 参数为 null");
 				return;
 			}
 			_instance = this;
@@ -110,17 +110,24 @@ namespace QING_Traits
 			// 不保存qxfzStates字典，因为它只是缓存数据，加载后会重新计算
 		}
 
+		#region 统一调度器入口
+
 		/// <summary>
-		/// 每帧更新
+		/// 由 UnifiedTickScheduler 每360tick调用
+		/// 替代原来的 GameComponentTick
 		/// </summary>
-		public override void GameComponentTick()
+		public static void DoTick()
 		{
-			base.GameComponentTick();
+			Current.Game?.GetComponent<GameComponent_QXFZManager>()?.DoTickInternal();
+		}
 
-			// 使用间隔检查优化性能
-			if (!GenTicks.IsTickInterval(UpdateInterval)) return;
+		#endregion
 
-			// 定期更新所有地图的情绪辐振状态
+		/// <summary>
+		/// 内部Tick逻辑
+		/// </summary>
+		private void DoTickInternal()
+		{
 			UpdateAllQXFZStates();
 		}
 

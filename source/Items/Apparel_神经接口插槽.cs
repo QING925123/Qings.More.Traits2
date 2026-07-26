@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -395,7 +395,7 @@ namespace QING_Traits
             {
                 if (Qing_Mod.Settings.ShowDebugLog)
                 {
-                    Log.Message($"[神经接口插槽] {targetPawn.LabelShort} 已有特性 {this.traitDef.defName}，跳过应用");
+                    LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 已有特性 {this.traitDef.defName}，跳过应用");
                 }
                 return;
             }
@@ -409,7 +409,7 @@ namespace QING_Traits
                     {
                         if (Qing_Mod.Settings.ShowDebugLog)
                         {
-                            Log.Message($"[神经接口插槽] {targetPawn.LabelShort} 有冲突特性 {conflictingDef.defName}，跳过应用");
+                            LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 有冲突特性 {conflictingDef.defName}，跳过应用");
                         }
                         return;
                     }
@@ -466,7 +466,7 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[神经接口插槽] {targetPawn.LabelShort} 获得了特性 {newTrait.LabelCap}");
+                LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 获得了特性 {newTrait.LabelCap}");
             }
         }
 
@@ -486,7 +486,7 @@ namespace QING_Traits
             {
                 if (Qing_Mod.Settings.ShowDebugLog)
                 {
-                    Log.Message($"[神经接口插槽] {targetPawn.LabelShort} 没有特性 {this.traitDef.defName}，跳过移除");
+                    LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 没有特性 {this.traitDef.defName}，跳过移除");
                 }
                 return;
             }
@@ -526,7 +526,7 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[神经接口插槽] {targetPawn.LabelShort} 移除了特性 {traitToRemove.LabelCap}");
+                LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 移除了特性 {traitToRemove.LabelCap}");
             }
         }
 
@@ -576,7 +576,7 @@ namespace QING_Traits
         {
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[神经接口插槽] {wearer.LabelShort} 穿上了装备");
+                LogUtil.Message($"[神经接口插槽] {wearer.LabelShort} 穿上了装备");
             }
 
             // 如果已搭载特性，立即应用
@@ -593,7 +593,7 @@ namespace QING_Traits
         {
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[神经接口插槽] {wearer.LabelShort} 脱下了装备");
+                LogUtil.Message($"[神经接口插槽] {wearer.LabelShort} 脱下了装备");
             }
 
             // 如果已搭载特性，移除特性（传递 wearer 参数，因为 this.Wearer 此时已经为 null）

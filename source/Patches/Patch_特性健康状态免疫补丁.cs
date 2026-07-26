@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using Verse;
 using System;
@@ -56,7 +56,7 @@ namespace QING_Traits.Patches
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 特性健康状态免疫补丁错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 特性健康状态免疫补丁错误: {ex}");
                 return null;
             }
         }

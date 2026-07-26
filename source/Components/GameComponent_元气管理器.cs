@@ -41,16 +41,25 @@ namespace QING_Traits
 
         #endregion
 
-        #region GameComponent 接口
+        #region 统一调度器入口
 
-        public override void GameComponentTick()
+        /// <summary>
+        /// 由 UnifiedTickScheduler 每250tick调用
+        /// 替代原来的 GameComponentTick
+        /// </summary>
+        public static void DoTick()
         {
-            base.GameComponentTick();
+            Current.Game?.GetComponent<GameComponent_YQ_元气管理器>()?.DoTickInternal();
+        }
 
+        #endregion
+
+        /// <summary>
+        /// 内部Tick逻辑
+        /// </summary>
+        private void DoTickInternal()
+        {
             if (Current.Game == null || Find.TickManager == null)
-                return;
-
-            if (Find.TickManager.TicksGame % CHECK_INTERVAL != 0)
                 return;
 
             if (vitalityAuraDef == null)
@@ -62,8 +71,6 @@ namespace QING_Traits
 
             CheckAllMapsForVitalityAura();
         }
-
-        #endregion
 
         #region 核心逻辑
 
@@ -155,7 +162,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.ErrorOnce($"[QING_Traits] 元气光环应用失败: {ex.Message}", 987654321);
+                LogUtil.ErrorOnce($"[QING_Traits] 元气光环应用失败: {ex.Message}", 987654321);
             }
         }
 

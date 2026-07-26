@@ -9,10 +9,16 @@ using Verse;
 namespace QING_Traits
 {
     /// <summary>
-    /// 数字幽灵特性 - 仿生体效率加成系统
+    /// 数字幽灵特性 - 仿生体效率加成系统 (V3.1 精简稳健版)
+    ///
     /// 设计意图：每有1件仿生体，所有仿生体效率+2%，最高40%
-    /// 显示值为实际值的2倍，因为实际计算会被执行两次
-    /// 优化版本：修复重复计算、简化闪烁、大幅提升性能
+    ///
+    /// V3.1 优化说明：
+    /// - 移除所有全局计数器/轮询机制，直接用逐人 HasTrait 检查（够快）
+    /// - 合并仿生体部件判断 + 全局仿生体计数 两次 hediff 遍历为一次
+    /// - 简化 IsValidPawn，移除 pawn.Map 访问（触发内部查找）
+    /// - 清理补丁直接调用 CleanupCache（内部已判空），无条件开销仅一次自增
+    /// - 修复 Character Editor 等外部工具添加特性不生效的问题
     /// </summary>
     public static class DigitalGhostTrait
     {
@@ -37,11 +43,6 @@ namespace QING_Traits
         // 缓存TraitDef，避免每次查询DefDatabase
         private static TraitDef cachedTraitDef;
 
-        // 全局特性存在标记，用于快速检查殖民地是否有任何角色拥有此特性
-        private static bool? _hasAnyDigitalGhostTrait;
-        private static int _lastCheckTick = -1;
-        private const int CheckInterval = 600; // 每10秒检查一次
-
         /// <summary>
         /// 缓存条目结构
         /// </summary>
@@ -62,37 +63,6 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查殖民地是否有任何角色拥有数字幽灵特性
-        /// </summary>
-        public static bool HasAnyDigitalGhostTrait()
-        {
-            // 检查是否需要更新状态
-            if (!_hasAnyDigitalGhostTrait.HasValue || Find.TickManager.TicksGame - _lastCheckTick >= CheckInterval)
-            {
-                _lastCheckTick = Find.TickManager.TicksGame;
-                TraitDef traitDef = GetCachedTraitDef();
-                if (traitDef == null)
-                {
-                    _hasAnyDigitalGhostTrait = false;
-                    return false;
-                }
-
-                // 检查所有殖民地Pawn
-                bool found = false;
-                foreach (Pawn pawn in PawnsFinder.AllMaps_FreeColonistsAndPrisoners)
-                {
-                    if (pawn?.story?.traits != null && pawn.story.traits.HasTrait(traitDef))
-                    {
-                        found = true;
-                        break;
-                    }
-                }
-                _hasAnyDigitalGhostTrait = found;
-            }
-            return _hasAnyDigitalGhostTrait.Value;
-        }
-
-        /// <summary>
         /// 检查角色是否拥有数字幽灵特性
         /// </summary>
         public static bool HasDigitalGhostTrait(Pawn pawn)
@@ -109,11 +79,11 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查Pawn是否有效（避免计算已销毁的角色）
+        /// 检查Pawn是否有效
         /// </summary>
         public static bool IsValidPawn(Pawn pawn)
         {
-            return pawn != null && !pawn.Destroyed && pawn.Map != null;
+            return pawn != null && !pawn.Destroyed && !pawn.Dead;
         }
 
         /// <summary>
@@ -130,7 +100,6 @@ namespace QING_Traits
             // 检查缓存是否有效
             if (Cache.TryGetValue(pawnId, out BionicCacheEntry entry))
             {
-                // 缓存未过期且Pawn健康状态未改变，直接返回缓存值
                 if (currentTime - entry.CacheTime < CacheDuration)
                 {
                     return entry.BionicCount;
@@ -143,10 +112,8 @@ namespace QING_Traits
 
             foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
             {
-                // 检查hediff是否为仿生体植入物且有身体部位
                 if (hediff.def != null && hediff.def.countsAsAddedPartOrImplant && hediff.Part != null)
                 {
-                    // 确保每个身体部位只统计一次
                     if (!processedParts.Contains(hediff.Part))
                     {
                         count++;
@@ -155,7 +122,6 @@ namespace QING_Traits
                 }
             }
 
-            // 计算效率加成
             float bonus = CalculateEfficiencyBonus(count);
 
             // 更新缓存
@@ -172,15 +138,13 @@ namespace QING_Traits
             if (pawn == null)
                 return 0f;
 
-            // 直接调用GetBionicCount获取最新的仿生体数量和效率加成
-            // 这样可以确保缓存被更新，并且返回的是最新的效率加成
             int count = GetBionicCount(pawn);
             return CalculateEfficiencyBonus(count);
         }
 
         /// <summary>
         /// 计算效率加成
-        /// 公式：min(仿生体数量 * 1%, 30%)
+        /// 公式：min(仿生体数量 * 2%, 40%)
         /// </summary>
         public static float CalculateEfficiencyBonus(int bionicCount)
         {
@@ -204,12 +168,14 @@ namespace QING_Traits
         /// </summary>
         public static void CleanupCache()
         {
+            if (Cache.Count == 0)
+                return;
+
             List<int> toRemove = [];
             float currentTime = Time.time;
 
             foreach (var kvp in Cache)
             {
-                // 移除过期超过10秒的缓存
                 if (currentTime - kvp.Value.CacheTime > 10f)
                 {
                     toRemove.Add(kvp.Key);
@@ -226,14 +192,22 @@ namespace QING_Traits
     /// <summary>
     /// Harmony补丁：修改仿生体部件效率计算
     /// 目标：PawnCapacityUtility.CalculatePartEfficiency
+    ///
+    /// V3.1 优化：
+    /// - 无全局计数器/轮询，直接逐人 HasTrait 检查（足够高效）
+    /// - 合并仿生体部件判断 + 全局仿生体计数 两次遍历为一次
+    /// - 简化基础校验（移除 pawn.Map 访问）
+    /// - 内联 hediff 循环，使用 for 替代 foreach
     /// </summary>
     [HarmonyPatch(typeof(PawnCapacityUtility), "CalculatePartEfficiency")]
     public static class DigitalGhost_Efficiency_Patch
     {
         // 防止重复应用加成的标记
         private static readonly HashSet<string> AppliedBonus = [];
+
         // 上次清理时间
         private static int lastCleanupTick = 0;
+
         // 清理间隔（10秒）
         private const int CleanupInterval = 600;
 
@@ -258,38 +232,38 @@ namespace QING_Traits
             if (__result <= 0f)
                 return;
 
-            // 全局特性存在检查：如果殖民地中没有任何角色拥有数字幽灵特性，直接返回
-            if (!DigitalGhostTrait.HasAnyDigitalGhostTrait())
-                return;
-
             // 定期清理AppliedBonus集合
             CleanupAppliedBonus();
 
             // 基础校验
-            if (diffSet?.pawn == null || part == null)
+            Pawn pawn = diffSet?.pawn;
+            if (pawn == null || pawn.Destroyed || pawn.Dead || part == null)
                 return;
 
-            Pawn pawn = diffSet.pawn;
-
-            // 性能优化：只处理有效角色
-            if (!DigitalGhostTrait.IsValidPawn(pawn))
-                return;
-
-            // 检查是否拥有数字幽灵特性
+            // 检查是否拥有数字幽灵特性（快速：TraitDef已缓存）
             if (!DigitalGhostTrait.HasDigitalGhostTrait(pawn))
                 return;
 
-            // 快速检查该部件是否为仿生体植入物
-            bool isBionic = false;
+            // 一次遍历：同时完成"本部件是否为仿生体"和"全局仿生体计数"
             List<Hediff> hediffs = diffSet.hediffs;
-            for (int i = 0; i < hediffs.Count; i++)
+            bool isBionic = false;
+            int bionicCount = 0;
+            HashSet<BodyPartRecord> processedParts = null;
+
+            for (int i = 0, len = hediffs.Count; i < len; i++)
             {
                 Hediff hediff = hediffs[i];
-                if (hediff != null && hediff.Part == part && hediff.def != null && hediff.def.countsAsAddedPartOrImplant)
-                {
+                if (hediff?.def == null || hediff.Part == null)
+                    continue;
+                if (!hediff.def.countsAsAddedPartOrImplant)
+                    continue;
+
+                if (hediff.Part == part)
                     isBionic = true;
-                    break;
-                }
+
+                processedParts ??= [];
+                if (processedParts.Add(hediff.Part))
+                    bionicCount++;
             }
 
             // 如果不是仿生体，不应用加成
@@ -302,7 +276,7 @@ namespace QING_Traits
                 return;
 
             // 应用效率加成（使用加算，不是乘算）
-            float bonus = DigitalGhostTrait.GetEfficiencyBonus(pawn);
+            float bonus = DigitalGhostTrait.CalculateEfficiencyBonus(bionicCount);
             // 确保加成不超过最大上限
             __result += bonus;
 
@@ -329,16 +303,11 @@ namespace QING_Traits
         /// </summary>
         public static void Postfix(Pawn pawn, BodyPartRecord part, ref string __result)
         {
-            // 全局特性存在检查：如果殖民地中没有任何角色拥有数字幽灵特性，直接返回
-            if (!DigitalGhostTrait.HasAnyDigitalGhostTrait())
-                return;
-
             // 基础校验
             if (pawn?.story?.traits == null || part == null)
                 return;
 
-            // 性能优化：只处理有效角色
-            if (!DigitalGhostTrait.IsValidPawn(pawn))
+            if (pawn.Destroyed || pawn.Dead)
                 return;
 
             // 检查是否拥有数字幽灵特性
@@ -350,10 +319,10 @@ namespace QING_Traits
             if (pawn.health?.hediffSet?.hediffs != null)
             {
                 List<Hediff> hediffs = pawn.health.hediffSet.hediffs;
-                for (int i = 0; i < hediffs.Count; i++)
+                for (int i = 0, len = hediffs.Count; i < len; i++)
                 {
                     Hediff hediff = hediffs[i];
-                    if (hediff != null && hediff.Part == part && hediff.def != null && hediff.def.countsAsAddedPartOrImplant)
+                    if (hediff?.Part == part && hediff.def != null && hediff.def.countsAsAddedPartOrImplant)
                     {
                         isBionic = true;
                         break;
@@ -394,10 +363,9 @@ namespace QING_Traits
         }
     }
 
-
-
     /// <summary>
     /// 定期清理缓存的补丁
+    /// CleanupCache 内部已判断 Cache.Count == 0，无缓存时近乎零开销
     /// </summary>
     [HarmonyPatch(typeof(TickManager), "DoSingleTick")]
     public static class DigitalGhost_Cleanup_Patch
@@ -406,7 +374,6 @@ namespace QING_Traits
 
         public static void Postfix()
         {
-            // 每600tick（约10秒游戏时间）清理一次缓存
             tickCounter++;
             if (tickCounter >= 600)
             {

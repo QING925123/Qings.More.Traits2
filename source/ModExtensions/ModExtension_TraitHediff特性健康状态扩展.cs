@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Verse;
 using RimWorld;
 
@@ -23,6 +25,25 @@ namespace QING_Traits
         Kill,
         /// <summary>需要持续监控的条件（心情/需求值/生病/明暗等），使用低频兜底轮询</summary>
         Continuous
+    }
+
+    /// <summary>
+    /// 统一的检查器调用配置
+    /// 由 HediffApplicationConfig.GetCheckerConfigs() 从快捷字段解析生成
+    /// 包含检测器ID和可选参数，供 TraitHediffRuntimeInstance 遍历执行
+    /// </summary>
+    public class CheckerConfig
+    {
+        /// <summary>
+        /// 检测器ID（对应 ConditionCheckerRegistry 中注册的 CheckerId）
+        /// </summary>
+        public string CheckerId;
+
+        /// <summary>
+        /// 可选参数列表（key-value形式）
+        /// 用于参数化检测器（如 PawnMood 的 minMood/maxMood 等）
+        /// </summary>
+        public List<QING_CheckerParameter> Parameters;
     }
 
     /// <summary>
@@ -392,6 +413,227 @@ namespace QING_Traits
                 return ConditionCategory.Static;
 
             return ConditionCategory.Continuous;
+        }
+
+        /// <summary>
+        /// 获取该配置涉及的所有条件类别（用于多桶注册）
+        /// 当配置同时有多种条件类型时（如 onlyWhenDrafted + effectRadius），
+        /// 需要同时注册到多个事件桶中，确保所有相关事件都能触发检查
+        /// </summary>
+        public List<ConditionCategory> GetAllConditionCategories()
+        {
+            var categories = new List<ConditionCategory>();
+
+            if (activateOnKill)
+            {
+                categories.Add(ConditionCategory.Kill);
+                return categories;
+            }
+
+            if (IsRadiusEffect)
+                categories.Add(ConditionCategory.Radius);
+
+            if (onlyWhenDrafted)
+                categories.Add(ConditionCategory.Draft);
+
+            if (onlyDuringRain || onlyDuringClearWeather ||
+                (requiredWeathers != null && requiredWeathers.Count > 0))
+                categories.Add(ConditionCategory.Weather);
+
+            if (requiredGameConditions != null && requiredGameConditions.Count > 0)
+                categories.Add(ConditionCategory.GameCondition);
+
+            if (categories.Count == 0)
+            {
+                if (!NeedsContinuousCheck && applyImmediately)
+                    categories.Add(ConditionCategory.Static);
+                else
+                    categories.Add(ConditionCategory.Continuous);
+            }
+            else if (NeedsContinuousCheck)
+            {
+                if (!categories.Contains(ConditionCategory.Continuous))
+                    categories.Add(ConditionCategory.Continuous);
+            }
+
+            return categories;
+        }
+
+        // ========== 统一检测器解析 ==========
+
+        /// <summary>
+        /// 缓存的检测器解析结果（惰性初始化，只计算一次）
+        /// 将快捷字段（onlyWhenDrafted、minMood等）统一映射为 CheckerConfig 列表
+        /// 同时保留 conditionCheckers 通用路径
+        /// </summary>
+        private List<CheckerConfig> _resolvedConfigs;
+
+        /// <summary>
+        /// 获取所有条件检测器调用配置（含快捷字段映射）
+        /// 缓存结果，首次调用后不再重复计算
+        ///
+        /// 统一路径的好处：
+        /// - CheckConditions() 只需一次循环遍历，无需分支判断
+        /// - 新增条件只需在映射逻辑中加一行
+        /// - 调试时所有检测器对注册中心可见
+        /// </summary>
+        public List<CheckerConfig> GetCheckerConfigs()
+        {
+            if (_resolvedConfigs != null) return _resolvedConfigs;
+
+            _resolvedConfigs = [];
+
+            // ===== 1) 通用路径：conditionCheckers 原样加入 =====
+            if (conditionCheckers != null)
+            {
+                foreach (var id in conditionCheckers)
+                {
+                    _resolvedConfigs.Add(new CheckerConfig
+                    {
+                        CheckerId = id,
+                        // 太空环境检测器的参数来自 checkerParameters，随 conditionCheckers 同步传递
+                        Parameters = id == "PawnSpaceHabitat" ? checkerParameters : null
+                    });
+                }
+            }
+
+            // ===== 2) 快捷字段 → 合成 CheckerConfig =====
+            // 如果通用路径已包含相同检测器，跳过快捷字段（避免重复检查）
+
+            // 2a) 征召状态
+            if (onlyWhenDrafted && !ContainsChecker("PawnDraft"))
+                _resolvedConfigs.Add(new CheckerConfig { CheckerId = "PawnDraft" });
+
+            // 2b) 天气条件
+            TryAddWeatherConfig();
+
+            // 2c) 明暗条件
+            if (requireDarkness.HasValue && !ContainsChecker("PawnLight"))
+                _resolvedConfigs.Add(new CheckerConfig
+                {
+                    CheckerId = "PawnLight",
+                    Parameters = [new QING_CheckerParameter { key = "requireDarkness", value = requireDarkness.Value.ToString() }]
+                });
+
+            // 2d) 游戏事件
+            if (requiredGameConditions is { Count: > 0 } && !ContainsChecker("PawnGameCondition"))
+            {
+                var gcParams = new List<QING_CheckerParameter>();
+                foreach (var gc in requiredGameConditions)
+                    gcParams.Add(new QING_CheckerParameter { key = "requiredGameCondition", value = gc });
+                _resolvedConfigs.Add(new CheckerConfig { CheckerId = "PawnGameCondition", Parameters = gcParams });
+            }
+
+            // 2e) 心情值
+            if ((minMood > -101f || maxMood < 101f) && !ContainsChecker("PawnMood"))
+                _resolvedConfigs.Add(new CheckerConfig
+                {
+                    CheckerId = "PawnMood",
+                    Parameters =
+                    [
+                        new QING_CheckerParameter { key = "minMood", value = minMood.ToString("F0") },
+                        new QING_CheckerParameter { key = "maxMood", value = maxMood.ToString("F0") }
+                    ]
+                });
+
+            // 2f) 生病状态
+            if (onlyWhenSick && !ContainsChecker("PawnSick"))
+                _resolvedConfigs.Add(new CheckerConfig { CheckerId = "PawnSick" });
+
+            // 2g) 健康状态（每个 requiredHediff 生成独立的检测器配置）
+            if (requiredHediffs is { Count: > 0 })
+            {
+                foreach (var h in requiredHediffs)
+                {
+                    string hid = "PawnHediff_" + h;
+                    if (!ContainsChecker(hid))
+                    {
+                        _resolvedConfigs.Add(new CheckerConfig
+                        {
+                            CheckerId = hid,
+                            Parameters = [new QING_CheckerParameter { key = "hediffDefName", value = h }]
+                        });
+                    }
+                }
+            }
+
+            // 2h) 殖民地特性
+            if (requiredColonyTraits is { Count: > 0 } && !ContainsChecker("PawnColonyTrait"))
+            {
+                var ctParams = new List<QING_CheckerParameter>();
+                foreach (var ct in requiredColonyTraits)
+                    ctParams.Add(new QING_CheckerParameter { key = "requiredTrait", value = ct });
+                _resolvedConfigs.Add(new CheckerConfig { CheckerId = "PawnColonyTrait", Parameters = ctParams });
+            }
+
+            // 2i) 需求值
+            if (!string.IsNullOrEmpty(targetNeedDef) && !ContainsChecker("PawnNeed_" + targetNeedDef))
+                _resolvedConfigs.Add(new CheckerConfig
+                {
+                    CheckerId = "PawnNeed_" + targetNeedDef,
+                    Parameters =
+                    [
+                        new QING_CheckerParameter { key = "targetNeedDef", value = targetNeedDef },
+                        new QING_CheckerParameter { key = "minNeedLevel", value = minNeedLevel.ToString("F2") },
+                        new QING_CheckerParameter { key = "maxNeedLevel", value = maxNeedLevel.ToString("F2") },
+                        new QING_CheckerParameter { key = "checkBelowMin", value = checkBelowMin.ToString() }
+                    ]
+                });
+
+            return _resolvedConfigs;
+        }
+
+        /// <summary>
+        /// 辅助检查：指定检测器ID是否已存在于已解析列表中
+        /// 避免通用路径和快捷字段重复注册同一检测器
+        /// </summary>
+        private bool ContainsChecker(string checkerId)
+        {
+            if (_resolvedConfigs == null) return false;
+            for (int i = 0; i < _resolvedConfigs.Count; i++)
+            {
+                if (_resolvedConfigs[i].CheckerId == checkerId)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 辅助方法：尝试添加天气检测器配置
+        /// 将 onlyDuringRain / onlyDuringClearWeather / requiredWeathers 三个快捷字段
+        /// 统一转换为 PawnWeather 检测器的参数
+        /// </summary>
+        private void TryAddWeatherConfig()
+        {
+            if (ContainsChecker("PawnWeather")) return;
+
+            // 没有配置任何天气条件，跳过
+            if (!onlyDuringRain && !onlyDuringClearWeather &&
+                (requiredWeathers == null || requiredWeathers.Count == 0))
+                return;
+
+            var weatherParams = new List<QING_CheckerParameter>();
+
+            if (onlyDuringRain)
+            {
+                weatherParams.Add(new QING_CheckerParameter { key = "mode", value = "Raining" });
+            }
+            else if (onlyDuringClearWeather)
+            {
+                weatherParams.Add(new QING_CheckerParameter { key = "mode", value = "Clear" });
+            }
+            else if (requiredWeathers is { Count: > 0 })
+            {
+                weatherParams.Add(new QING_CheckerParameter { key = "mode", value = "SpecificWeather" });
+                foreach (var w in requiredWeathers)
+                    weatherParams.Add(new QING_CheckerParameter { key = "requiredWeather", value = w });
+            }
+
+            _resolvedConfigs.Add(new CheckerConfig
+            {
+                CheckerId = "PawnWeather",
+                Parameters = weatherParams
+            });
         }
     }
 }

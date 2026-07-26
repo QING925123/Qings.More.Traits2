@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using UnityEngine;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.PatchSystem.UI
 {
@@ -86,18 +87,18 @@ namespace QING_Traits.PatchSystem.UI
                 // 防止UsefulMarks等mod在静态构造函数中访问时补丁已注册但Settings为null
                 if (Qing_Mod.Settings == null)
                 {
-                    Log.Message("[QING_Traits] Settings未初始化，跳过颜色补丁注册");
+                    LogUtil.Message("[QING_Traits] Settings未初始化，跳过颜色补丁注册");
                     return;
                 }
                 
                 // 检查是否启用了强制染色
                 if (!Qing_Mod.Settings.ForceColorOverride)
                 {
-                    Log.Message("[QING_Traits] 强制染色未启用，跳过颜色补丁注册");
+                    LogUtil.Message("[QING_Traits] 强制染色未启用，跳过颜色补丁注册");
                     return;
                 }
 
-                Log.Message("[QING_Traits] 强制染色已启用，注册颜色补丁");
+                LogUtil.Message("[QING_Traits] 强制染色已启用，注册颜色补丁");
 
                 // 注册 Trait.Label 补丁
                 harmony.Patch(
@@ -119,7 +120,7 @@ namespace QING_Traits.PatchSystem.UI
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 颜色补丁注册失败: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 颜色补丁注册失败: {ex.Message}");
             }
         }
 
@@ -152,15 +153,34 @@ namespace QING_Traits.PatchSystem.UI
                 // 重新注册颜色补丁
                 RegisterColorPatches(harmony);
 
-                // 清除颜色缓存
-                TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                // 清除所有颜色缓存
+                ClearAllColorCaches();
 
-                Log.Message("[QING_Traits] 颜色补丁已重新应用");
+                LogUtil.Message("[QING_Traits] 颜色补丁已重新应用");
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 重新应用颜色补丁失败: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 重新应用颜色补丁失败: {ex.Message}");
             }
+        }
+
+        /// <summary>
+        /// 清除所有颜色相关缓存
+        /// 当颜色设置变更时调用，确保所有UI都能立即显示新颜色
+        /// </summary>
+        public static void ClearAllColorCaches()
+        {
+            // 清除 Trait.Label 补丁的缓存
+            // 注意：Trait_Label_Patch 没有缓存，每次都重新计算
+
+            // 清除 Trait.LabelCap 补丁的缓存（角色面板等主要显示路径）
+            Trait_LabelCap_Patch.ClearColorCache();
+
+            // 清除 TraitDegreeData.LabelCap 补丁的缓存
+            TraitDegreeData_LabelCap_Patch.ClearColorCache();
+
+            // 清除 TraitColorCache 缓存
+            TraitColorCache.ClearCache();
         }
 
         /// <summary>
@@ -182,9 +202,10 @@ namespace QING_Traits.PatchSystem.UI
                     // 存档加载时重新应用设置
                     qingSettings.ApplySettings();
                     qingSettings.ApplyPriceSettings();
+                    qingSettings.ApplyColorSettings();
 
                     if (qingSettings.ShowDebugLog)
-                        Log.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
+                        LogUtil.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
                 }
             }
         }
@@ -219,6 +240,74 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static class Trait_LabelCap_Patch
         {
+            #region ICacheManager 桥接实现
+
+            /// <summary>
+            /// ICacheManager 接口实现的嵌套类
+            /// 桥接静态缓存类与统一缓存管理接口
+            /// </summary>
+            private class CacheManagerImpl : ICacheManager
+            {
+                /// <summary>
+                /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+                /// </summary>
+                public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+                public string CacheName => "TraitLabelCapCache";
+
+                public int ItemCount => labelFinalCache?.Count ?? 0;
+
+                public long HitCount => _hitCount;
+
+                public long MissCount => _missCount;
+
+                public double HitRate
+                {
+                    get
+                    {
+                        long total = _hitCount + _missCount;
+                        return total == 0 ? 0 : (double)_hitCount / total;
+                    }
+                }
+
+                public void Initialize()
+                {
+                    // 这个缓存是懒加载的，不需要主动初始化
+                }
+
+                public void Clear()
+                {
+                    labelFinalCache?.Clear();
+                }
+
+                public void Refresh()
+                {
+                    Clear();
+                }
+
+                public void ResetStatistics()
+                {
+                    _hitCount = 0;
+                    _missCount = 0;
+                }
+            }
+
+            #endregion
+
+            #region 统计字段
+
+            /// <summary>
+            /// 缓存命中次数
+            /// </summary>
+            private static long _hitCount = 0;
+
+            /// <summary>
+            /// 缓存未命中次数
+            /// </summary>
+            private static long _missCount = 0;
+
+            #endregion
+
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
             private static readonly Dictionary<int, string> labelFinalCache = [];
             
@@ -249,10 +338,12 @@ namespace QING_Traits.PatchSystem.UI
                 // 快速路径：从缓存获取最终结果
                 if (labelFinalCache.TryGetValue(objHash, out string finalResult))
                 {
+                    _hitCount++;
                     __result = finalResult;
                     return;
                 }
 
+                _missCount++;
                 // 获取颜色并应用
                 Color color = TraitColorCache.GetTraitColor(__instance);
                 
@@ -262,6 +353,15 @@ namespace QING_Traits.PatchSystem.UI
                     labelFinalCache[objHash] = colored;
                     __result = colored;
                 }
+            }
+
+            /// <summary>
+            /// 清除特性标签颜色缓存
+            /// 当颜色设置变更时调用
+            /// </summary>
+            public static void ClearColorCache()
+            {
+                labelFinalCache.Clear();
             }
         }
 
@@ -276,6 +376,76 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static class TraitDegreeData_LabelCap_Patch
         {
+            #region ICacheManager 桥接实现
+
+            /// <summary>
+            /// ICacheManager 接口实现的嵌套类
+            /// 桥接静态缓存类与统一缓存管理接口
+            /// </summary>
+            private class CacheManagerImpl : ICacheManager
+            {
+                /// <summary>
+                /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+                /// </summary>
+                public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+                public string CacheName => "TraitDegreeLabelCapCache";
+
+                public int ItemCount => degreeLabelFinalCache?.Count ?? 0;
+
+                public long HitCount => _hitCount;
+
+                public long MissCount => _missCount;
+
+                public double HitRate
+                {
+                    get
+                    {
+                        long total = _hitCount + _missCount;
+                        return total == 0 ? 0 : (double)_hitCount / total;
+                    }
+                }
+
+                public void Initialize()
+                {
+                    // 这个缓存是懒加载的，不需要主动初始化
+                }
+
+                public void Clear()
+                {
+                    degreeLabelFinalCache?.Clear();
+                    degreeDataToTraitDefCache?.Clear();
+                    degreeDataCacheInitialized = false;
+                }
+
+                public void Refresh()
+                {
+                    Clear();
+                }
+
+                public void ResetStatistics()
+                {
+                    _hitCount = 0;
+                    _missCount = 0;
+                }
+            }
+
+            #endregion
+
+            #region 统计字段
+
+            /// <summary>
+            /// 缓存命中次数
+            /// </summary>
+            private static long _hitCount = 0;
+
+            /// <summary>
+            /// 缓存未命中次数
+            /// </summary>
+            private static long _missCount = 0;
+
+            #endregion
+
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
             private static readonly Dictionary<int, string> degreeLabelFinalCache = [];
             
@@ -319,10 +489,12 @@ namespace QING_Traits.PatchSystem.UI
                 // 快速路径1：从最终结果缓存获取（O(1)，完全跳过后续逻辑）
                 if (degreeLabelFinalCache.TryGetValue(objHash, out string finalResult))
                 {
+                    _hitCount++;
                     __result = finalResult;
                     return;
                 }
 
+                _missCount++;
                 // 初始化映射缓存（只执行一次）
                 if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
                 
@@ -405,6 +577,8 @@ namespace QING_Traits.PatchSystem.UI
             public static void ClearColorCache()
             {
                 degreeLabelFinalCache.Clear();
+                degreeDataToTraitDefCache.Clear();
+                degreeDataCacheInitialized = false;
             }
         }
 
@@ -414,6 +588,11 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static class Trait_TipString_Patch
         {
+            /// <summary>
+            /// 缓存所有WorkTags枚举值，避免Enum.GetValues每次分配数组
+            /// </summary>
+            private static readonly WorkTags[] CachedWorkTags = (WorkTags[])Enum.GetValues(typeof(WorkTags));
+
             /// <summary>
             /// 特性提示字符串的后置补丁
             /// </summary>
@@ -474,7 +653,7 @@ namespace QING_Traits.PatchSystem.UI
                     sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
 
                     // 遍历所有可能的WorkTags值
-                    foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
+                    foreach (WorkTags workTag in CachedWorkTags)
                     {
                         if (workTag != WorkTags.None && traitDef.disabledWorkTags.HasFlag(workTag))
                         {
@@ -503,20 +682,15 @@ namespace QING_Traits.PatchSystem.UI
                         }
                         sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle());
 
-                        // 收集所有有效的健康状态标签
-                        List<string> hediffLabels = [];
+                        // 直接写入StringBuilder，避免中间List分配
                         foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
                         {
                             if (hediffDef != null)
                             {
-                                hediffLabels.Add(hediffDef.LabelCap);
+                                if (sb.Length > 0 && sb[sb.Length - 1] != '\n')
+                                    sb.AppendLine();
+                                sb.Append(hediffDef.LabelCap);
                             }
-                        }
-
-                        // 用顿号连接并单行显示，前面加上" - "
-                        if (hediffLabels.Count > 0)
-                        {
-                            sb.AppendLine(" - " + string.Join("、", hediffLabels));
                         }
                     }
                 }
@@ -535,8 +709,8 @@ namespace QING_Traits.PatchSystem.UI
                     }
                     sb.AppendLine("QING_Trait_ConflictingTraits".Translate().AsTipTitle());
 
-                    // 收集所有有效的互斥特性标签
-                    List<string> conflictingLabels = [];
+                    // 直接写入StringBuilder，避免中间List分配
+                    bool firstConflict = true;
                     foreach (TraitDef conflictingDef in traitDef.conflictingTraits)
                     {
                         if (conflictingDef != null)
@@ -547,7 +721,9 @@ namespace QING_Traits.PatchSystem.UI
                                 string label = conflictingDef.degreeDatas[0].LabelCap;
                                 if (!string.IsNullOrEmpty(label))
                                 {
-                                    conflictingLabels.Add(label);
+                                    if (!firstConflict) sb.AppendLine();
+                                    sb.Append(" - " + label);
+                                    firstConflict = false;
                                     continue;
                                 }
                             }
@@ -561,17 +737,10 @@ namespace QING_Traits.PatchSystem.UI
                                 traitLabel = conflictingDef.defName;
                             }
 
-                            if (!string.IsNullOrEmpty(traitLabel))
-                            {
-                                conflictingLabels.Add(traitLabel);
-                            }
+                            if (!firstConflict) sb.AppendLine();
+                            sb.Append(" - " + traitLabel);
+                            firstConflict = false;
                         }
-                    }
-
-                    // 用顿号连接并单行显示，前面加上" - "
-                    if (conflictingLabels.Count > 0)
-                    {
-                        sb.AppendLine(" - " + string.Join("、", conflictingLabels));
                     }
                 }
 

@@ -44,7 +44,7 @@
 		<degreeDatas>
 			<li>
 				<label>分控核心</label>
-				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<MechBandwidth>-3</MechBandwidth>
 					<!--机械带宽-->
@@ -85,7 +85,7 @@
 		<degreeDatas>
 			<li>
 				<label>巢都意识</label>
-				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<MechBandwidth>1</MechBandwidth>
 					<!--机械带宽-->
@@ -230,5 +230,31 @@
 			<li>Crafting</li>
 			<!--制作-->
 		</requiredWorkTags>
+	</TraitDef>
+
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_WHXM</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>污骸血脉</label>
+				<description>在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」回复2%饱食度、休息值。\n - 处于污染地貌中提升心情，反之降低心情。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<skillGains>
+					<Shooting>-2</Shooting>
+					<Melee>-2</Melee>
+				</skillGains>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<ToxicResistance>0.85</ToxicResistance>
+					<!-- 毒素抗性 -->
+					<ToxicEnvironmentResistance>0.85</ToxicEnvironmentResistance>
+					<!-- 环境污染抗性 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
 	</TraitDef>
 </Defs>

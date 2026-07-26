@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -33,7 +33,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] Message check error for {pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"[QING_Traits] Message check error for {pawn.LabelShort}: {ex.Message}");
                 }
             }
 
@@ -118,7 +118,7 @@ namespace QING_Traits
                         if (pawn.Faction == Faction.OfPlayer)
                         {
                             try { Qing_MessagePatcher.CheckTraitMessages(pawn); }
-                            catch (Exception ex) { Log.Error($"[QING_Traits] Message check error: {ex.Message}"); }
+                            catch (Exception ex) { LogUtil.Error($"[QING_Traits] Message check error: {ex.Message}"); }
                         }
 
                         if (pawn.story.traits.allTraits.Count == 0) continue;

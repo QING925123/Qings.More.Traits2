@@ -50,7 +50,7 @@ namespace QING_Traits
         /// Value: 上次显示时的游戏tick
         /// 用于防止同一状态频繁刷屏
         /// </summary>
-        private static readonly Dictionary<Pair<Pawn, string>, int> 冷却字典 = new Dictionary<Pair<Pawn, string>, int>();
+        private static readonly Dictionary<Pair<Pawn, string>, int> 冷却字典 = [];
 
         // ----------------------------------------------------------------
         //  初始化方法
@@ -149,7 +149,7 @@ namespace QING_Traits
         public static void 清理过期缓存()
         {
             int 当前Tick = Find.TickManager.TicksGame;
-            List<Pair<Pawn, string>> 过期列表 = new List<Pair<Pawn, string>>();
+            List<Pair<Pawn, string>> 过期列表 = [];
 
             foreach (var entry in 冷却字典)
             {

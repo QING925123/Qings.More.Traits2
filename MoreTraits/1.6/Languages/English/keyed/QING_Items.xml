@@ -189,4 +189,8 @@
 	<!-- Live Data Extraction Surgery -->
 	<QING_ExtractLiveData_Success>Successfully extracted live data from {0}, obtained 15 trait modification data.</QING_ExtractLiveData_Success>
 	<QING_ExtractLiveData_Failed>Failed to extract live data from {0}, the subject survived but suffered severe damage.</QING_ExtractLiveData_Failed>
+
+	<!-- Glossary Book -->
+	<QING_GlossaryBook_ReadLabel>Read</QING_GlossaryBook_ReadLabel>
+	<QING_GlossaryBook_ReadDesc>Open the glossary book to view term explanations and mod info</QING_GlossaryBook_ReadDesc>
 </LanguageData>

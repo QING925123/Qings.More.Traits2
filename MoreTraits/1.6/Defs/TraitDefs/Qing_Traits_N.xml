@@ -3,7 +3,7 @@
 	<!-- 
 额外说明：无
 
-
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
 -->
 	<!-- ===== 普通特性 ===== -->
 	<TraitDef>
@@ -166,23 +166,7 @@
 			<li>QING_LT</li>
 		</conflictingTraits>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_WQ</defName>
-		<degreeDatas>
-			<li>
-				<label>无情</label>
-				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_possessive}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。\n\n&lt;color=#00FF00&gt; - 对大多数情绪漠不关心&lt;/color&gt;</description>
-				<statOffsets>
-					<PsychicSensitivity>-0.85</PsychicSensitivity>
-					<!--心灵敏感度系数-->
-				</statOffsets>
-			</li>
-		</degreeDatas>
-		<conflictingTraits>
-			<li>QING_SCBQ</li>
-			<li>QING_RL</li>
-		</conflictingTraits>
-	</TraitDef>
+
 	<TraitDef>
 		<defName>QING_RL</defName>
 		<degreeDatas>
@@ -200,7 +184,7 @@
 		<degreeDatas>
 			<li>
 				<label>不通情理</label>
-				<description>{PAWN_nameDef}对社交活动有着本能的排斥，{PAWN_possessive}眼中节日庆典不过是无意义的噪音。{PAWN_pronoun}对各种情绪始终保持着近乎机械的平静——这种与社会绝缘的特质，意外地成为了{PAWN_nameDef}的心理防弹衣。\n\n&lt;color=#00FF00&gt; - 对涉及人情世故相关内容不太关心&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对社交活动有着本能的排斥，{PAWN_possessive}眼中节日庆典不过是无意义的噪音。{PAWN_pronoun}对各种情绪始终保持着近乎机械的平静——这种与社会绝缘的特质，意外地成为了{PAWN_nameDef}的心理防弹衣。\n\n&lt;color=#00FF00&gt; - 对涉及人情世故相关内容不太关心\n - 不会参加聚会或其他集体社交活动&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>-0.25</SocialImpact>
 					<!--社交效果系数-->
@@ -555,7 +539,7 @@
 		<degreeDatas>
 			<li>
 				<label>粗手粗脚</label>
-				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员\n - 修理失败时额外返还材料；&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟\n - 修理失败时额外返还材料；&lt;/color&gt;</description>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -608,7 +592,7 @@
 		<degreeDatas>
 			<li>
 				<label>无赖</label>
-				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt; - 「命中」扬尘&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」时给予状态扬尘&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>1</Melee>
 				</skillGains>
@@ -697,6 +681,15 @@
 				<description>[PAWN_nameDef]无法对任何事情保持中立。要么狂喜，要么绝望——[PAWN_possessive]的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt; - 所有情绪影响翻倍&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WQ</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>Global</mode>
+				<multiplier>2.0</multiplier>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_DS</defName>
@@ -725,7 +718,7 @@
 		<degreeDatas>
 			<li>
 				<label>园丁</label>
-				<description>[PAWN_nameDef]把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。[PAWN_possessive]的田地里，连杂草都长得比别人家的庄稼精神。</description>
+				<description>[PAWN_nameDef]把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。[PAWN_possessive]的田地里，连杂草都长得比别人家的庄稼精神。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<PlantHarvestYield>1.05</PlantHarvestYield>
 					<!-- 植物收获效率系数-->
@@ -737,6 +730,15 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_NatureSpiritResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XSS</defName>
@@ -746,7 +748,7 @@
 		<degreeDatas>
 			<li>
 				<label>驯兽师</label>
-				<description>[PAWN_nameDef]天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在他面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。</description>
+				<description>[PAWN_nameDef]天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在他面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<TameAnimalChance>1.05</TameAnimalChance>
 					<!--驯服动物成功率-->
@@ -760,6 +762,15 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_NatureSpiritResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_KG</defName>
@@ -911,5 +922,131 @@
 				<description>[PAWN_nameDef]的工作节奏完全由心情支配。开心时[PAWN_pronoun]是殖民地最高效的劳力，手上不停嘴里还哼着歌；可一旦心情转阴，[PAWN_possessive]的效率便会断崖式下跌。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情好时提高工作速度（≥50）；心情差时降低工作速度&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Willful</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_SSZY</defName>
+		<degreeDatas>
+			<li>
+				<label>素食主义</label>
+				<description>{PAWN_nameDef}喜欢素食，认为素食主义是一种生活方式，旨在避免食用动物及其制品，同时关注健康、伦理和环境保护。\n\n&lt;color=#00FF00&gt; - 食用素食时给予情绪增益，食用荤食给予情绪减益。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_RSZY</li>
+			<li>QING_MSJSJ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_RSZY</defName>
+		<degreeDatas>
+			<li>
+				<label>肉食主义</label>
+				<description>{PAWN_nameDef}喜欢荤食，肉食主义是以偏好食用动物肉类为核心的饮食文化，与素食主义相对。其核心在于将肉类作为主要食物来源，提倡通过合理选择低脂高蛋白肉类控制体重，保持健康。\n\n&lt;color=#00FF00&gt; - 食用荤食时给予情绪增益，食用素食给予情绪减益。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_SSZY</li>
+			<li>QING_MSJSJ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_MSJSJ</defName>
+		<degreeDatas>
+			<li>
+				<label>美食鉴赏家</label>
+				<description>[PAWN_nameDef]吃东西时同时也是在鉴赏。[PAWN_pronoun]的味蕾像被天使亲吻过，一口精心烹调的奢侈餐能让[PAWN_pronoun]高兴得哼出一整天的歌。但如果胆敢给[PAWN_pronoun]端上一碗不新鲜的食物，那副表情活像被人往嘴里塞了一把泥土。\n\n&lt;color=#00FF00&gt; - 食用食物情绪增益减益翻倍。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_SSZY</li>
+			<li>QING_RSZY</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>PerThought</mode>
+				<perThoughtEntries>
+					<li><thoughtDef>AteLavishMeal</thoughtDef><multiplier>2.0</multiplier></li>
+					<li><thoughtDef>AteFineMeal</thoughtDef><multiplier>2.0</multiplier></li>
+					<li><thoughtDef>AteNutrientPasteMeal</thoughtDef><multiplier>2.0</multiplier></li>
+					<li><thoughtDef>AteRawFood</thoughtDef><multiplier>2.0</multiplier></li>
+					<li><thoughtDef>AteCorpse</thoughtDef><multiplier>2.0</multiplier></li>
+				</perThoughtEntries>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_XY</defName>
+		<degreeDatas>
+			<li>
+				<label>性瘾</label>
+				<description>[PAWN_nameDef]的欲望像一口永远填不满的井。[PAWN_pronoun]需要频繁的亲密接触来维持心理平衡，独处太久会让[PAWN_pronoun]变得焦躁、易怒、无法专注。在[PAWN_possessive]看来，这不是放纵，是一种生理需求——就像饿了要吃饭，渴了要喝水。\n\n&lt;color=#00FF00&gt; - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_XLD</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XLD</defName>
+		<degreeDatas>
+			<li>
+				<label>性冷淡</label>
+				<description>[PAWN_nameDef]对那档子事提不起半分兴趣。[PAWN_pronoun]完全理解不了其中的意义。在这个欲望横流的环世界里，[PAWN_pronoun]的冷淡反倒成了一种难得的清净。\n\n&lt;color=#00FF00&gt; - 不会主动求爱，不会主动分手，只与配偶亲密。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_XY</li>
+		</conflictingTraits>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_ZLSM</defName>
+		<degreeDatas>
+			<li>
+				<label>主流审美</label>
+				<description>{PAWN_nameDef}坚信人靠衣装马靠鞍。{PAWN_pronoun}对服装品质有着近乎偏执的追求——穿着华丽时神采飞扬，穿着破烂时垂头丧气。在{PAWN_possessive}看来，衣着不仅是遮羞布，更是身份与品味的象征。\n\n&lt;color=#00FF00&gt; - 服装平均品质越高，心情越好；品质越低，心情越差&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_FZLSM</li>
+			<li>Ascetic</li>
+		</conflictingTraits>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_FZLSM</defName>
+		<degreeDatas>
+			<li>
+				<label>非主流审美</label>
+				<description>{PAWN_nameDef}对主流审美嗤之以鼻。{PAWN_pronoun}认为破烂的衣物才有灵魂，奢华的服饰不过是庸俗的枷锁。越破旧、越粗糙的衣服，越能让{PAWN_possessive}感受到自由与真实。\n\n&lt;color=#00FF00&gt; - 服装平均品质越低，心情越好；品质越高，心情越差&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_ZLSM</li>
+		</conflictingTraits>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_RXC</defName>
+		<degreeDatas>
+			<li>
+				<label>热心肠</label>
+				<description>{PAWN_nameDef}心中燃着一团温暖他人的火焰。每天都会主动找殖民地中关系最疏远的同伴谈心，用真诚融化隔阂。被{PAWN_possessive}关照过的人，心头总会涌上一股暖意。\n\n&lt;color=#00FF00&gt; - 每天自动寻找殖民地中关系最差的角色进行一次“深谈”互动，并尝试建立友谊。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_BTQL</li>
+		</conflictingTraits>
+	</TraitDef>
+
 </Defs>

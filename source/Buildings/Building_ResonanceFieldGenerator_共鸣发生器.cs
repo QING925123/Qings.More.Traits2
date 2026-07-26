@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -272,7 +272,7 @@ namespace QING_Traits
             {
                 if (Qing_Mod.Settings.ShowDebugLog)
                 {
-                    Log.Message($"[共鸣场发生器] {pawn.LabelShort} 已有特性 {this.activeTraitDef.defName}，跳过");
+                    LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 已有特性 {this.activeTraitDef.defName}，跳过");
                 }
                 return;
             }
@@ -285,7 +285,7 @@ namespace QING_Traits
                     {
                         if (Qing_Mod.Settings.ShowDebugLog)
                         {
-                            Log.Message($"[共鸣场发生器] {pawn.LabelShort} 有冲突特性 {conflictingDef.defName}，跳过");
+                            LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 有冲突特性 {conflictingDef.defName}，跳过");
                         }
                         return;
                     }
@@ -301,7 +301,7 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[共鸣场发生器] {pawn.LabelShort} 获得了广播特性 {newTrait.LabelCap}");
+                LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 获得了广播特性 {newTrait.LabelCap}");
             }
         }
 
@@ -391,7 +391,7 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
-                Log.Message($"[共鸣场发生器] {pawn.LabelShort} 移除了广播特性 {traitToRemove.LabelCap}");
+                LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 移除了广播特性 {traitToRemove.LabelCap}");
             }
         }
 

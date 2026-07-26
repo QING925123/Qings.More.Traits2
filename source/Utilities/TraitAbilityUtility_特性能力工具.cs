@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
@@ -31,7 +31,7 @@ namespace QING_Traits
             if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber))
             {
                 if (Qing_Mod.Settings.ShowDebugLog)
-                    Log.Message($"[TraitAbility] {pawn.LabelShort} 是克隆体，跳过技能赋予");
+                    LogUtil.Message($"[TraitAbility] {pawn.LabelShort} 是克隆体，跳过技能赋予");
                 return;
             }
 
@@ -45,7 +45,7 @@ namespace QING_Traits
                 pendingAbilityPawns.Add(new PendingAbilityData(pawn, trait.def, trait.Degree));
 
                 if (Qing_Mod.Settings.ShowDebugLog)
-                    Log.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，已加入待处理队列（特性: {trait.def.defName}）");
+                    LogUtil.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，已加入待处理队列（特性: {trait.def.defName}）");
 
                 return;
             }
@@ -134,7 +134,7 @@ namespace QING_Traits
                 if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(data.pawn.thingIDNumber))
                 {
                     if (Qing_Mod.Settings.ShowDebugLog)
-                        Log.Message($"[TraitAbility] {data.pawn.LabelShort} 是克隆体，跳过延迟技能赋予");
+                        LogUtil.Message($"[TraitAbility] {data.pawn.LabelShort} 是克隆体，跳过延迟技能赋予");
                     pendingAbilityPawns.RemoveAt(i); // 移除待处理项
                     continue;
                 }
@@ -148,7 +148,7 @@ namespace QING_Traits
                         GiveAbility(data.pawn, abilityDef);
 
                         if (Qing_Mod.Settings.ShowDebugLog)
-                            Log.Message($"[TraitAbility] 延迟赋予成功: {data.pawn.LabelShort} 获得技能 {abilityDef.defName}");
+                            LogUtil.Message($"[TraitAbility] 延迟赋予成功: {data.pawn.LabelShort} 获得技能 {abilityDef.defName}");
                     }
                 }
 
@@ -157,7 +157,7 @@ namespace QING_Traits
             }
 
             if (processedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
-                Log.Message($"[TraitAbility] 待处理队列处理完成: 成功处理 {processedCount} 个角色的能力赋予");
+                LogUtil.Message($"[TraitAbility] 待处理队列处理完成: 成功处理 {processedCount} 个角色的能力赋予");
         }
 
         /// <summary>

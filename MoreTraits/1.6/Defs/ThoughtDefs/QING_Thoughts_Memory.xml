@@ -435,4 +435,98 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+
+	<!-- ===================== 食用素食 ===================== -->
+	<ThoughtDef>
+		<defName>QING_SSZY_AteGood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_SSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>合胃口的素食</label>
+				<description>素食让我身心舒畅！</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<ThoughtDef>
+		<defName>QING_RSZY_AteBad</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_RSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>被迫食素</label>
+				<description>没有肉的日子简直难以忍受！</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+
+
+	<!-- ===================== 肉食荤食 ===================== -->
+	<ThoughtDef>
+		<defName>QING_RSZY_AteGood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_RSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>合胃口的肉食</label>
+				<description>肉食才是真正的美味！</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<ThoughtDef>
+		<defName>QING_SSZY_AteBad</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_SSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>被迫食荤</label>
+				<description>我吃了肉…这让我感到恶心和愧疚。</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 热心肠 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_WarmHeart</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+		<stages>
+			<li>
+				<label>被热心肠关怀</label>
+				<description>被热心的同伴真诚关怀后，心中涌起一股暖意。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 </Defs>

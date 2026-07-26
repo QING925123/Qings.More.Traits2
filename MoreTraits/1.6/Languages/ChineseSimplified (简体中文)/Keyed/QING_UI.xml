@@ -106,4 +106,51 @@
 	<!-- 右键菜单 - 填充选项 -->
 	<QING_NutrientTank_FillFloatMenu>填充工业营养仓</QING_NutrientTank_FillFloatMenu>
 
+	<!-- ==================== 词条说明书窗口 ==================== -->
+	<QING_GlossaryBook_Title>青的更多特性 · 说明书</QING_GlossaryBook_Title>
+	<QING_GlossaryBook_SidebarTitle>目 录</QING_GlossaryBook_SidebarTitle>
+	<QING_GlossaryBook_Prev>上一页</QING_GlossaryBook_Prev>
+	<QING_GlossaryBook_Next>下一页</QING_GlossaryBook_Next>
+	<QING_GlossaryBook_Home>目录</QING_GlossaryBook_Home>
+	<QING_GlossaryBook_Placeholder>此页面正在编写中…</QING_GlossaryBook_Placeholder>
+
+	<!-- ==================== 说明书目录标签 ==================== -->
+	<QING_Glossary_Ch1_Welcome>一、欢迎与总览</QING_Glossary_Ch1_Welcome>
+	<QING_Glossary_Ch1_Author>作者的话</QING_Glossary_Ch1_Author>
+	<QING_Glossary_Ch1_Status>Mod 状态（版本/DLC 检测）</QING_Glossary_Ch1_Status>
+
+	<QING_Glossary_Ch2_Traits>二、特性图鉴（核心模块）</QING_Glossary_Ch2_Traits>
+	<QING_Glossary_Ch2_Rarity>等级速览表</QING_Glossary_Ch2_Rarity>
+	<QING_Glossary_Ch2_ByRarity>按等级浏览</QING_Glossary_Ch2_ByRarity>
+	<QING_Glossary_Ch2_Console>MOD 控制台操作说明</QING_Glossary_Ch2_Console>
+
+	<QING_Glossary_Ch3_Glossary>三、机制库与词条库</QING_Glossary_Ch3_Glossary>
+	<QING_Glossary_Ch3_Tags>机制库详解</QING_Glossary_Ch3_Tags>
+	<QING_Glossary_Ch3_Common>通用词条</QING_Glossary_Ch3_Common>
+	<QING_Glossary_Ch3_Common_Attributes>新增属性</QING_Glossary_Ch3_Common_Attributes>
+	<QING_Glossary_Ch3_Dlc>DLC 专属词条</QING_Glossary_Ch3_Dlc>
+	<QING_Glossary_Ch3_Royalty>皇权：「晋衔」「降衔」</QING_Glossary_Ch3_Royalty>
+	<QING_Glossary_Ch3_Ideology>文化：「仪轨」</QING_Glossary_Ch3_Ideology>
+	<QING_Glossary_Ch3_Biotech>生物科技：（预留）</QING_Glossary_Ch3_Biotech>
+	<QING_Glossary_Ch3_Anomaly>异象：「祭牲」</QING_Glossary_Ch3_Anomaly>
+	<QING_Glossary_Ch3_Odyssey>奥德赛：「逐星」</QING_Glossary_Ch3_Odyssey>
+
+	<QING_Glossary_Ch4_Lore>四、背景与世界观</QING_Glossary_Ch4_Lore>
+	<QING_Glossary_Ch4_Baseline>环世界原版基调</QING_Glossary_Ch4_Baseline>
+	<QING_Glossary_Ch4_Shroud>虚境概念（群星引用说明）</QING_Glossary_Ch4_Shroud>
+
+	<QING_Glossary_Ch5_Gameplay>五、操作与实战</QING_Glossary_Ch5_Gameplay>
+	<QING_Glossary_Ch5_HowTo>如何获取特性</QING_Glossary_Ch5_HowTo>
+	<QING_Glossary_Ch5_QA>常见问题（Q&amp;A）</QING_Glossary_Ch5_QA>
+
+	<QING_Glossary_Ch6_Updates>六、更新与版本</QING_Glossary_Ch6_Updates>
+	<QING_Glossary_Ch6_Announce>更新公告</QING_Glossary_Ch6_Announce>
+
+	<QING_Glossary_Ch7_Feedback>七、作者与反馈</QING_Glossary_Ch7_Feedback>
+	<QING_Glossary_Ch7_Authors>作者与反馈渠道</QING_Glossary_Ch7_Authors>
+	<QING_Glossary_Ch7_Survey>调查问卷入口</QING_Glossary_Ch7_Survey>
+
+	<!-- ==================== 词条研究完成空投 ==================== -->
+	<QING_EntryResearch.BookDropped>「青的更多特性说明书」已通过空投送达殖民地。</QING_EntryResearch.BookDropped>
+
 </LanguageData>

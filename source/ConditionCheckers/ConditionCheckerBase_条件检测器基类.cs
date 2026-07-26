@@ -19,6 +19,20 @@ namespace QING_Traits.ConditionCheckers
         public abstract string CheckerId { get; }
 
         /// <summary>
+        /// 获取结果缓存键（包含检测器参数）
+        /// 修复（v3.1）：原缓存仅用 CheckerId 作为key，导致同一Pawn在同一Tick内
+        /// 被不同参数的同类型检测器检查时，结果会错误复用。
+        /// 例如：minMood=0 的宽松配置先检查返回true并缓存，
+        /// minMood=90 的严格配置再检查时直接读缓存true，绕过了心情条件。
+        ///
+        /// 默认实现返回 CheckerId（保持向后兼容）。
+        /// 参数化检测器（如心情、需求值、天气等）应重写此方法，
+        /// 将关键参数拼接到缓存键中，确保不同参数的检测结果独立缓存。
+        /// </summary>
+        /// <returns>用于结果缓存的唯一键</returns>
+        public virtual string GetCacheKey() => CheckerId;
+
+        /// <summary>
         /// 检测器显示名称
         /// </summary>
         public virtual string Label => CheckerId;
@@ -139,7 +153,9 @@ namespace QING_Traits.ConditionCheckers
             int currentTick = Find.TickManager?.TicksGame ?? -1;
             if (currentTick < 0) return false;
 
-            if (!resultCache.TryGetValue(CheckerId, out var pawnCache))
+            // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
+            // 确保不同参数的同类型检测器有独立的缓存命名空间
+            if (!resultCache.TryGetValue(GetCacheKey(), out var pawnCache))
                 return false;
 
             if (!pawnCache.TryGetValue(pawnId, out var cached))
@@ -167,10 +183,12 @@ namespace QING_Traits.ConditionCheckers
             int currentTick = Find.TickManager?.TicksGame ?? -1;
             if (currentTick < 0) return;
 
-            if (!resultCache.TryGetValue(CheckerId, out var pawnCache))
+            // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
+            string cacheKey = GetCacheKey();
+            if (!resultCache.TryGetValue(cacheKey, out var pawnCache))
             {
                 pawnCache = [];
-                resultCache[CheckerId] = pawnCache;
+                resultCache[cacheKey] = pawnCache;
             }
 
             pawnCache[pawnId] = (currentTick, result);
@@ -225,7 +243,9 @@ namespace QING_Traits.ConditionCheckers
             if (pawn == null || CooldownTicks <= 0)
                 return false;
 
-            if (!cooldownRecords.TryGetValue(CheckerId, out var pawnRecords))
+            // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
+            // 确保不同参数的同类型检测器有独立的冷却记录
+            if (!cooldownRecords.TryGetValue(GetCacheKey(), out var pawnRecords))
                 return false;
 
             if (!pawnRecords.TryGetValue(pawn.thingIDNumber, out int lastTriggerTick))
@@ -243,10 +263,12 @@ namespace QING_Traits.ConditionCheckers
             if (pawn == null)
                 return;
 
-            if (!cooldownRecords.TryGetValue(CheckerId, out var pawnRecords))
+            // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
+            string cacheKey = GetCacheKey();
+            if (!cooldownRecords.TryGetValue(cacheKey, out var pawnRecords))
             {
                 pawnRecords = [];
-                cooldownRecords[CheckerId] = pawnRecords;
+                cooldownRecords[cacheKey] = pawnRecords;
             }
 
             pawnRecords[pawn.thingIDNumber] = Find.TickManager.TicksGame;
@@ -366,7 +388,12 @@ namespace QING_Traits.ConditionCheckers
                 if (pawn.story?.traits == null)
                     return false;
 
-                bool hasRequiredTrait = RequiredTraits.Any(t => pawn.story.traits.HasTrait(t));
+                bool hasRequiredTrait = false;
+                for (int i = 0; i < RequiredTraits.Count; i++)
+                {
+                    if (pawn.story.traits.HasTrait(RequiredTraits[i]))
+                    { hasRequiredTrait = true; break; }
+                }
                 if (!hasRequiredTrait)
                     return false;
             }
@@ -376,7 +403,12 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (pawn.story?.traits != null)
                 {
-                    bool hasForbiddenTrait = ForbiddenTraits.Any(t => pawn.story.traits.HasTrait(t));
+                    bool hasForbiddenTrait = false;
+                    for (int i = 0; i < ForbiddenTraits.Count; i++)
+                    {
+                        if (pawn.story.traits.HasTrait(ForbiddenTraits[i]))
+                        { hasForbiddenTrait = true; break; }
+                    }
                     if (hasForbiddenTrait)
                         return false;
                 }
@@ -511,10 +543,17 @@ namespace QING_Traits.ConditionCheckers
             {
                 // 最坏情况：获取所有已生成的单位
                 // 注意：这里不使用AllPawns，因为那包含了大量非活跃单位
-                pawns = PawnsFinder.AllMaps_Spawned;
+                // 手动过滤而非LINQ Where，避免每次调用分配枚举器
+                var filteredPawns = new List<Pawn>();
+                foreach (var p in PawnsFinder.AllMaps_Spawned)
+                {
+                    if (PassesFilter(p))
+                        filteredPawns.Add(p);
+                }
+                return filteredPawns;
             }
 
-            // 应用过滤条件（使用LINQ延迟执行，实际遍历时才过滤）
+            // 应用过滤条件
             return pawns.Where(PassesFilter);
         }
 

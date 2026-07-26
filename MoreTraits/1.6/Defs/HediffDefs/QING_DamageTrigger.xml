@@ -1,46 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+	================================================================================
+	HediffCompProperties_DamageTrigger 伤害触发器组件
+	================================================================================
+	监听角色受到的伤害，根据配置的条件触发各种效果（添加/移除Hediff、给予Ability等）。
+
+	【触发条件】
+	minDamageThreshold        float        - 最小伤害阈值 [5]
+	maxDamageThreshold        float        - 最大伤害阈值，0=无限制 [0]
+	allowedDamageTypes        List(DamageDef) - 允许的伤害类型白名单，空=不限制
+	blockedDamageTypes        List(DamageDef) - 禁止的伤害类型黑名单
+	maxTriggerCount           int          - 最大触发次数，0=无限制 [0]
+	cooldownTicks             int          - 冷却时间（tick），0=无冷却 [0]
+
+	【触发效果】
+	hediffsToAdd              List(HediffToAddConfig) - 要添加的Hediff列表
+	  每项配置：
+	    hediffDef               HediffDef - 要添加的Hediff定义（必填）
+	    severityToAdd           float     - 添加的严重度 [1.0]
+	    durationTicks           int       - 持续时间（tick），0=永久 [0]
+	    durationPerDamage       float     - 每点伤害额外增加的持续时间（tick）[0]
+	    stackMode               StackMode - 堆叠方式 [Refresh]
+	      Refresh   - 刷新：重置已有Hediff的持续时间和严重度
+	      Accumulate- 累加：在已有严重度上叠加
+	      Reset     - 重置：只重置持续时间，不修改严重度
+	hediffsToRemove           List(HediffDef) - 要移除的Hediff列表
+	abilitiesToGive           List(AbilityDef) - 要添加的Ability列表
+	soundOnTrigger            SoundDef    - 触发时播放的音效
+	durationBonusHediff       HediffDef   - 用于延长持续时间的参考Hediff
+	durationBonusPerSeverity  float       - 参考Hediff每点严重度额外增加的时间（tick）[0]
+
+	配置示例（受到>10伤害时触发，添加持续120tick的伤害免疫）：
+	<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
+		<minDamageThreshold>10</minDamageThreshold>
+		<cooldownTicks>600</cooldownTicks>
+		<hediffsToAdd>
+			<li>
+				<hediffDef>QING_Hediff_DamageImmunity</hediffDef>
+				<severityToAdd>1</severityToAdd>
+				<durationTicks>120</durationTicks>
+				<stackMode>Refresh</stackMode>
+			</li>
+		</hediffsToAdd>
+	</li>
+-->
 <Defs>
-	<!-- 
-	=======================================
-	伤害触发器组件使用说明
-	=======================================
-	
-	组件类名：QING_Traits.HediffCompProperties_DamageTrigger
-	组件功能：监听角色受到的伤害，根据配置的条件触发各种效果
-	
-	配置方法：
-	1. 在HediffDef的comps节点中添加组件：
-	   <li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-	   
-	2. 配置触发条件：
-	   - minDamageThreshold: 最小伤害阈值（默认5）
-	   - maxDamageThreshold: 最大伤害阈值（0表示无限制）
-	   - allowedDamageTypes: 允许的伤害类型列表（白名单）
-	   - blockedDamageTypes: 禁止的伤害类型列表（黑名单）
-	   - maxTriggerCount: 最大触发次数（0表示无限制）
-	   - cooldownTicks: 冷却时间（tick，0表示无冷却）
-	
-	3. 配置触发效果：
-	   - hediffsToAdd: 要添加的Hediff列表
-	     * hediffDef: HediffDef的DefName
-	     * severityToAdd: 要添加的严重度
-	     * durationTicks: 持续时间（tick，0表示永久）
-	     * durationPerDamage: 每点伤害增加的持续时间（tick）
-	     * stackMode: 堆叠方式：Refresh（刷新）、Accumulate（累加）、Reset（重置）
-	   
-	   - hediffsToRemove: 要移除的HediffDef列表
-	   - abilitiesToGive: 要添加的AbilityDef列表
-	   - soundOnTrigger: 触发时播放的SoundDef
-	   - durationBonusHediff: 用于增强持续时间的HediffDef
-	   - durationBonusPerSeverity: 每点严重度增加的持续时间（tick）
-	   
-
-          
-
-
-
-	
-	-->
 	<HediffDef>
 		<defName>QING_Hediff_Fortitude</defName>
 		<label>刚毅</label>
@@ -156,65 +160,6 @@
 						<stackMode>Refresh</stackMode>
 					</li>
 				</hediffsToAdd>
-			</li>
-		</comps>
-	</HediffDef>
-	<!-- 
-	=======================================
-	范例7：堆叠方式 - 累加
-	=======================================
-	-->
-	<HediffDef>
-		<defName>QING_Example_StackAdd</defName>
-		<label>累加范例</label>
-		<description>每次受伤都会累加严重性。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.0, 0.8, 0.8)</defaultLabelColor>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>1</minDamageThreshold>
-				<cooldownTicks>0</cooldownTicks>
-				<!-- 配置示例：
-				<hediffsToAdd>
-					<li>
-						<hediffDef>你的HediffDef</hediffDef>
-						<severityToAdd>0.1</severityToAdd>
-						<durationTicks>0</durationTicks>
-						<stackMode>Accumulate</stackMode>
-					</li>
-				</hediffsToAdd>
-				-->
-			</li>
-		</comps>
-	</HediffDef>
-	<!-- 
-	=======================================
-	范例8：其他Hediff延长时间增强
-	=======================================
-	-->
-	<HediffDef>
-		<defName>QING_Example_BonusDuration</defName>
-		<label>时间祝福增强</label>
-		<description>如果角色有其他Hediff，每次触发时延长时间。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.0, 0.5, 1.0)</defaultLabelColor>
-		<isBad>false</isBad>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>5</minDamageThreshold>
-				<!-- 配置示例：
-				<hediffsToAdd>
-					<li>
-						<hediffDef>你的HediffDef</hediffDef>
-						<severityToAdd>1</severityToAdd>
-						<durationTicks>60</durationTicks>
-						<stackMode>Refresh</stackMode>
-					</li>
-				</hediffsToAdd>
-				<durationBonusHediff>你的增强HediffDef</durationBonusHediff>
-				<durationBonusPerSeverity>200</durationBonusPerSeverity>
-				-->
 			</li>
 		</comps>
 	</HediffDef>

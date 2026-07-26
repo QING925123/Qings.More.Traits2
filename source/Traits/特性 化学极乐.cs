@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -64,7 +64,7 @@ namespace QING_Traits
                 // 如果没有找到合适的插入点，记录警告
                 if (!patched)
                 {
-                    Log.Warning("[青的更多特性] 化学极乐特性补丁：未找到合适的IL代码插入点，药物成瘾免疫可能未生效");
+                    LogUtil.Warning("[青的更多特性] 化学极乐特性补丁：未找到合适的IL代码插入点，药物成瘾免疫可能未生效");
                 }
             }
         }
@@ -85,7 +85,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[青的更多特性] 化学极乐特性检查出错: {ex}");
+                LogUtil.Error($"[青的更多特性] 化学极乐特性检查出错: {ex}");
                 return false;
             }
         }
@@ -113,7 +113,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[青的更多特性] 化学极乐特性检查出错: {ex}");
+                LogUtil.Error($"[青的更多特性] 化学极乐特性检查出错: {ex}");
                 return false;
             }
         }
@@ -147,7 +147,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[青的更多特性] 化学极乐特性补丁加载失败: {ex}");
+                LogUtil.Error($"[青的更多特性] 化学极乐特性补丁加载失败: {ex}");
             }
         }
     }

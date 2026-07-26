@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +31,7 @@ namespace QING_Traits.PatchSystem.EventSystem
         {
             if (game == null)
             {
-                Log.Warning("[Qing_EventManager] game 参数为 null");
+                LogUtil.Warning("[Qing_EventManager] game 参数为 null");
                 return;
             }
             Instance = this;
@@ -102,7 +102,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
+                        LogUtil.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
                     }
                 }
             }
@@ -243,7 +243,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                         }
                         catch (Exception ex)
                         {
-                            Log.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
+                            LogUtil.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
                         }
                     }
                 }

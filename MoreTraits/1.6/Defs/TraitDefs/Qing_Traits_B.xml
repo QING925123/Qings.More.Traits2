@@ -3,7 +3,7 @@
 	<!-- 
 额外说明：无
 
-
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
 -->
 	<!-- ===== 劣等特性 ===== -->
 	<TraitDef>
@@ -424,4 +424,52 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_JXKJ</defName>
+		<degreeDatas>
+			<li>
+				<label>机械恐惧</label>
+				<description>[PAWN_nameDef]对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让[PAWN_possessive]心跳失控、手心冒汗。\n\n&lt;color=#00FF00&gt;【状态】\n - 附近有机械体时属性降低（15格）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Mechanophobia</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_DQP</defName>
+		<degreeDatas>
+			<li>
+				<label>盗窃癖</label>
+				<description>[PAWN_nameDef]的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，[PAWN_pronoun]的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈餐的钱。\n\n&lt;color=#00FF00&gt; - 时不时的盗窃殖民地的钱财&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_CZLY</defName>
+		<degreeDatas>
+			<li>
+				<label>餐桌礼仪</label>
+				<description>[PAWN_nameDef]对"在哪里吃饭"这件事有着近乎偏执的讲究。[PAWN_pronoun]无法忍受蹲在地上、靠在墙边或是站在冷风里解决一顿饭——那不是在进食，那是在苟活。一张干净的桌子、一把稳当的椅子，才是[PAWN_pronoun]认为一个人应当保有的最低尊严。\n\n&lt;color=#00FF00&gt; - 不在餐桌吃饭情绪减益翻五倍&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>PerThought</mode>
+				<perThoughtEntries>
+					<li><thoughtDef>AteWithoutTable</thoughtDef><multiplier>5.0</multiplier></li>
+				</perThoughtEntries>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+
 </Defs>

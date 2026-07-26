@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -26,10 +25,19 @@ namespace QING_Traits.Patches
     /// - Pawn_HealthTracker.RemoveHediff：健康状态移除
     ///
     /// CE兼容补丁已迁移至 Patch_角色编辑器.cs 统一管理
+    /// 
+    /// 优化说明：
+    /// - 使用 FieldRef 替代 FieldInfo / Traverse，消除装箱开销，提升性能
     /// </summary>
     [HarmonyPatch]
     public static class Patch_BodyPartHealthFactor
     {
+        // 使用 FieldRef 替代 FieldInfo / Traverse，性能更好，类型安全
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+        private static readonly AccessTools.FieldRef<TraitSet, Pawn> traitSetPawnRef =
+            AccessTools.FieldRefAccess<TraitSet, Pawn>("pawn");
+
         #region 核心补丁
 
         [HarmonyPatch(typeof(BodyPartDef), "GetMaxHealth")]
@@ -53,15 +61,13 @@ namespace QING_Traits.Patches
             }
         }
 
-        private static FieldInfo cachedPawnField_HealthTracker;
-
         [HarmonyPatch(typeof(Pawn_HealthTracker), "get_LethalDamageThreshold")]
         [HarmonyPostfix]
         public static void Pawn_HealthTracker_LethalDamageThreshold_Postfix(Pawn_HealthTracker __instance, ref float __result)
         {
             if (__result <= 0f || __instance == null) return;
 
-            Pawn pawn = GetPawnFromHealthTracker(__instance);
+            Pawn pawn = healthTrackerPawnRef(__instance);
 
             if (pawn == null) return;
 
@@ -80,7 +86,7 @@ namespace QING_Traits.Patches
         [HarmonyPostfix]
         public static void TraitSet_GainTrait_Postfix(TraitSet __instance)
         {
-            Pawn pawn = GetPawnFromTraitSet(__instance);
+            Pawn pawn = traitSetPawnRef(__instance);
 
             if (pawn != null)
             {
@@ -93,7 +99,7 @@ namespace QING_Traits.Patches
         [HarmonyPostfix]
         public static void TraitSet_RemoveTrait_Postfix(TraitSet __instance)
         {
-            Pawn pawn = GetPawnFromTraitSet(__instance);
+            Pawn pawn = traitSetPawnRef(__instance);
 
             if (pawn != null)
             {
@@ -116,7 +122,7 @@ namespace QING_Traits.Patches
         [HarmonyPostfix]
         public static void Pawn_HealthTracker_AddHediff_Postfix(Pawn_HealthTracker __instance)
         {
-            Pawn pawn = GetPawnFromHealthTracker(__instance);
+            Pawn pawn = healthTrackerPawnRef(__instance);
 
             if (pawn != null)
             {
@@ -129,50 +135,11 @@ namespace QING_Traits.Patches
         [HarmonyPostfix]
         public static void Pawn_HealthTracker_RemoveHediff_Postfix(Pawn_HealthTracker __instance)
         {
-            Pawn pawn = GetPawnFromHealthTracker(__instance);
+            Pawn pawn = healthTrackerPawnRef(__instance);
 
             if (pawn != null)
             {
                 BodyPartHealthFactorCache.Invalidate(pawn);
-            }
-        }
-
-        #endregion
-
-        #region 辅助方法
-
-        /// <summary>
-        /// 从 HealthTracker 实例中获取关联的 Pawn
-        /// 使用缓存的 FieldInfo 避免重复反射查找
-        /// </summary>
-        private static Pawn GetPawnFromHealthTracker(Pawn_HealthTracker healthTracker)
-        {
-            try
-            {
-                if (cachedPawnField_HealthTracker == null)
-                    cachedPawnField_HealthTracker = AccessTools.Field(typeof(Pawn_HealthTracker), "pawn");
-
-                return cachedPawnField_HealthTracker?.GetValue(healthTracker) as Pawn;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        /// 从 TraitSet 实例中获取关联的 Pawn
-        /// 使用 Traverse 工具安全地访问私有字段
-        /// </summary>
-        private static Pawn GetPawnFromTraitSet(TraitSet traitSet)
-        {
-            try
-            {
-                return Traverse.Create(traitSet).Field("pawn").GetValue<Pawn>();
-            }
-            catch
-            {
-                return null;
             }
         }
 

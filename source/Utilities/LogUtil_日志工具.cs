@@ -2,10 +2,20 @@ using Verse;
 
 namespace QING_Traits
 {
+    /// <summary>
+    /// 统一日志工具类
+    /// - Message 级别：受 ShowDebugLog 开关控制，用于调试信息
+    /// - Warning / Error / ErrorOnce 级别：始终输出，用于警告和错误
+    /// </summary>
     public static class LogUtil
     {
         private const string Prefix = "[青的更多特性]";
 
+        // ================ Message（受调试开关控制） ================
+
+        /// <summary>
+        /// 输出调试日志（受 ShowDebugLog 开关控制）
+        /// </summary>
         public static void Message(string text)
         {
             if (Qing_Mod.Settings != null && Qing_Mod.Settings.ShowDebugLog)
@@ -14,19 +24,71 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 输出带模块名的调试日志（受 ShowDebugLog 开关控制）
+        /// </summary>
+        /// <param name="moduleName">模块名，用于定位日志来源</param>
+        /// <param name="text">日志内容</param>
+        public static void Message(string moduleName, string text)
+        {
+            if (Qing_Mod.Settings != null && Qing_Mod.Settings.ShowDebugLog)
+            {
+                Log.Message($"{Prefix} [{moduleName}] {text}");
+            }
+        }
+
+        // ================ Warning（始终输出） ================
+
+        /// <summary>
+        /// 输出警告日志（始终输出）
+        /// </summary>
         public static void Warning(string text)
         {
             Log.Warning($"{Prefix} {text}");
         }
 
+        /// <summary>
+        /// 输出带模块名的警告日志（始终输出）
+        /// </summary>
+        public static void Warning(string moduleName, string text)
+        {
+            Log.Warning($"{Prefix} [{moduleName}] {text}");
+        }
+
+        // ================ Error（始终输出） ================
+
+        /// <summary>
+        /// 输出错误日志（始终输出）
+        /// </summary>
         public static void Error(string text)
         {
             Log.Error($"{Prefix} {text}");
         }
 
+        /// <summary>
+        /// 输出带模块名的错误日志（始终输出）
+        /// </summary>
+        public static void Error(string moduleName, string text)
+        {
+            Log.Error($"{Prefix} [{moduleName}] {text}");
+        }
+
+        // ================ ErrorOnce（始终输出） ================
+
+        /// <summary>
+        /// 输出一次性错误日志（始终输出，相同 key 只输出一次）
+        /// </summary>
         public static void ErrorOnce(string text, int key)
         {
             Log.ErrorOnce($"{Prefix} {text}", key);
+        }
+
+        /// <summary>
+        /// 输出带模块名的一次性错误日志（始终输出，相同 key 只输出一次）
+        /// </summary>
+        public static void ErrorOnce(string moduleName, string text, int key)
+        {
+            Log.ErrorOnce($"{Prefix} [{moduleName}] {text}", key);
         }
 
         /// <summary>

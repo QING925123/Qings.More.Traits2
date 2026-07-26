@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -150,7 +150,7 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings?.ShowDebugLog == true)
             {
-                Log.Message($"[QuestTracker] 记录任务: {questDefName}, 结果: {outcome}, 持续时间: {duration} Tick");
+                LogUtil.Message($"[QuestTracker] 记录任务: {questDefName}, 结果: {outcome}, 持续时间: {duration} Tick");
             }
         }
 

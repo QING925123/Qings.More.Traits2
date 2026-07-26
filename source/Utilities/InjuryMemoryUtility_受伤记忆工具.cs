@@ -17,7 +17,7 @@ namespace QING_Traits
     {
         /// <summary>
         /// 受伤记忆心情Def名称
-        /// </private>
+        /// </summary>
         private const string InjuryThoughtDefName = "QING_Thought_RecentlyInjured";
 
         /// <summary>
@@ -41,9 +41,6 @@ namespace QING_Traits
                 return;
 
             // 给Pawn的记忆槽中添加一条记忆
-            // RimWorld原生的记忆系统会自动处理：
-            /// - stackLimit: 同种记忆最多叠加几条
-            /// - durationDays: 每条记忆持续多久后自动消失
             pawn.needs.mood.thoughts.memories.TryGainMemory(thoughtDef);
         }
     }

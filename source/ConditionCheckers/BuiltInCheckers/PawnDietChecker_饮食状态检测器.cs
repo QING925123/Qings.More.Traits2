@@ -6,6 +6,31 @@ using Verse;
 namespace QING_Traits.ConditionCheckers
 {
     /// <summary>
+    /// 食物类型分类
+    /// 与原版 FoodKind 一一对应，提供更语义化的命名
+    /// </summary>
+    public enum FoodCategory
+    {
+        /// <summary>
+        /// 未知/混合（无法判断是纯荤还是纯素）
+        /// 例如：动物产品（奶、蛋）、混合餐点等
+        /// </summary>
+        Unknown,
+
+        /// <summary>
+        /// 荤食（肉类、尸体、鱼肉等）
+        /// 对应原版 FoodKind.Meat
+        /// </summary>
+        Meat,
+
+        /// <summary>
+        /// 素食（蔬果、植物、菌类等）
+        /// 对应原版 FoodKind.NonMeat
+        /// </summary>
+        Vegetarian
+    }
+
+    /// <summary>
     /// 饮食状态检测模式
     /// 定义饮食检测的各种维度
     /// </summary>
@@ -55,8 +80,17 @@ namespace QING_Traits.ConditionCheckers
     /// <summary>
     /// Pawn饮食状态检测器
     /// 检测Pawn的饮食习惯和营养状态，包括生食、同类相食、低质量食物等维度
-    /// 参考 Geneva Checklist 的 CrimeChecker_DietViolated 实现（深度扫描 Thought_FoodEaten）
-    /// 可用于特性系统（如"美食家" - 低质量食物时心情崩溃）和苦难点系统（如连续3天生食=坏血病风险）
+    ///
+    /// 核心设计原则：
+    /// - 检测逻辑统一在此处，外部系统（特性补丁、动态触发器等）统一调用
+    /// - 提供静态工具方法（如 GetFoodCategory）供事件驱动场景直接使用
+    /// - 同时支持轮询模式（ConditionChecker 接口）供动态触发器使用
+    ///
+    /// 食物类型判断使用原版 FoodUtility.GetFoodKind() API，这是最可靠的方式：
+    /// - 生肉/鱼 → FoodKind.Meat → Meat
+    /// - 蔬果/植物 → FoodKind.NonMeat → Vegetarian
+    /// - 烹饪餐点 → 递归检查 CompIngredients 成分
+    /// - 无法判断（空成分/动物产品）→ FoodKind.Any → Unknown
     /// </summary>
     public class PawnDietChecker : ConditionCheckerBase
     {
@@ -140,11 +174,67 @@ namespace QING_Traits.ConditionCheckers
 
         public override string Description => "检测Pawn的饮食习惯和营养状态";
 
+        /// <summary>
+        /// 饮食检测器默认使用事件驱动模式
+        /// 冷却设为0，确保事件触发时能立即响应
+        /// </summary>
+        public override int CooldownTicks => 0;
+
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         #endregion
 
-        #region 核心检测逻辑
+        #region 静态工具方法（供外部事件驱动场景直接调用）
+
+        /// <summary>
+        /// 判断食物属于荤食还是素食
+        ///
+        /// 使用原版 FoodUtility.GetFoodKind() API 检测，这是最可靠的方式：
+        /// - 生肉/鱼 → FoodKind.Meat → Meat
+        /// - 蔬果/植物 → FoodKind.NonMeat → Vegetarian
+        /// - 烹饪餐点 → 递归检查 CompIngredients 成分
+        /// - 无法判断（空成分/动物产品）→ FoodKind.Any → Unknown
+        ///
+        /// 参考：The Sims Traits 的 Vegan 特性也使用此 API
+        /// </summary>
+        /// <param name="food">食物物品</param>
+        /// <returns>食物分类（Meat/Vegetarian/Unknown）</returns>
+        public static FoodCategory GetFoodCategory(Thing food)
+        {
+            if (food == null)
+                return FoodCategory.Unknown;
+
+            return FoodUtility.GetFoodKind(food) switch
+            {
+                FoodKind.Meat => FoodCategory.Meat,
+                FoodKind.NonMeat => FoodCategory.Vegetarian,
+                _ => FoodCategory.Unknown
+            };
+        }
+
+        /// <summary>
+        /// 检查食物是否为荤食
+        /// </summary>
+        /// <param name="food">食物物品</param>
+        /// <returns>true=荤食，false=非荤食（素食或未知）</returns>
+        public static bool IsMeatFood(Thing food)
+        {
+            return GetFoodCategory(food) == FoodCategory.Meat;
+        }
+
+        /// <summary>
+        /// 检查食物是否为素食
+        /// </summary>
+        /// <param name="food">食物物品</param>
+        /// <returns>true=素食，false=非素食（荤食或未知）</returns>
+        public static bool IsVegetarianFood(Thing food)
+        {
+            return GetFoodCategory(food) == FoodCategory.Vegetarian;
+        }
+
+        #endregion
+
+        #region 核心检测逻辑（轮询模式）
 
         protected override bool DoCheck(ConditionCheckContext context)
         {
@@ -318,11 +408,11 @@ namespace QING_Traits.ConditionCheckers
         {
             // 方法1：检查是否有营养不良Hediff
             HediffDef malnutritionDef = DefDatabase<HediffDef>.GetNamedSilentFail("Malnutrition");
-            
+
             if (malnutritionDef != null)
             {
                 Hediff malnutrition = context.Pawn.health?.hediffSet?.GetFirstHediffOfDef(malnutritionDef);
-                
+
                 if (malnutrition != null)
                 {
                     context.ResultDetail = $"营养不良: {malnutrition.Severity:F2}";
@@ -332,13 +422,13 @@ namespace QING_Traits.ConditionCheckers
 
             // 方法2：基于饥饿程度和时间判断
             Need foodNeed = context.Pawn.needs?.TryGetNeed(NeedDefOf.Food);
-            
+
             if (foodNeed != null && foodNeed.CurLevel < MalnourishedThreshold)
             {
                 // 进一步检查是否长期处于低饥饿状态
                 // 通过检查是否有饥饿相关思想来辅助判断
                 var foodThoughts = GetFoodRelatedThoughts(context);
-                
+
                 bool hasHungerThought = foodThoughts.Any(t =>
                 {
                     if (t == null || t.def == null) return false;
@@ -362,7 +452,7 @@ namespace QING_Traits.ConditionCheckers
         private bool CheckAteSpecificFood(ConditionCheckContext context)
         {
             var targetFoods = GetTargetFoodDefs();
-            
+
             if (targetFoods.Count == 0)
             {
                 context.ResultDetail = "未配置目标食物类型";
@@ -466,7 +556,7 @@ namespace QING_Traits.ConditionCheckers
                 return thoughtCache;
 
             context.Pawn.needs.mood.thoughts.GetAllMoodThoughts(thoughtCache);
-            
+
             return thoughtCache;
         }
 
@@ -546,14 +636,14 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             // 通过多种方式判断食物来源
-            
+
             // 方式1：直接比较def名称
             if (foodThought.def?.defName?.Contains(targetFood.defName) ?? false)
                 return true;
 
             // 方式2：检查食物的sourceDef（如果可访问）
             // 注意：这可能需要反射或访问内部字段
-            
+
             // 方式3：通过标签模糊匹配
             if (targetFood.label != null &&
                 foodThought.def != null &&

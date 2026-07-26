@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -126,7 +126,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[青的更多特性] 粗手粗脚特性补丁出错: {ex}");
+                LogUtil.Error($"[青的更多特性] 粗手粗脚特性补丁出错: {ex}");
                 return true;
             }
         }

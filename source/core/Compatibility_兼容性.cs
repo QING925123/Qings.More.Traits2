@@ -202,9 +202,17 @@ namespace QING_Traits
             /// </summary>
             public static void ClearColorCache()
             {
-                // 调用新系统的颜色缓存清理方法
-                QING_Traits.PatchSystem.UI.TraitColorCache.UpdateCache();
+                // 调用新系统的清除所有颜色缓存方法
+                QING_Traits.PatchSystem.UI.PatchManager_UI_界面管理.ClearAllColorCaches();
             }
+        }
+
+        /// <summary>
+        /// 清除所有颜色缓存
+        /// </summary>
+        public static void ClearAllColorCaches()
+        {
+            QING_Traits.PatchSystem.UI.PatchManager_UI_界面管理.ClearAllColorCaches();
         }
 
         /// <summary>

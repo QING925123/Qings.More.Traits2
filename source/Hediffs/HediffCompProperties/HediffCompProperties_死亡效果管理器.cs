@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Verse;
 using RimWorld;
 using System.Collections.Generic;
@@ -188,7 +188,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 爆炸效果执行错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 爆炸效果执行错误: {ex}");
             }
             finally
             {
@@ -383,13 +383,13 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_Traits] 心情效果影响pawn错误: {ex}");
+                        LogUtil.Error($"[QING_Traits] 心情效果影响pawn错误: {ex}");
                     }
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 心情效果总体执行错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 心情效果总体执行错误: {ex}");
             }
         }
         
@@ -493,7 +493,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 视觉效果总体执行错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 视觉效果总体执行错误: {ex}");
             }
         }
         
@@ -504,7 +504,7 @@ namespace QING_Traits
         {
             try
             {
-                Log.Message($"[QING_Traits] 视觉效果：配置信息 - 类型={effectType}, 半径={radius}, 持续时间={duration}, 使用Filth={useFilth}, effecterDef={effecterDef}, filthDef={filthDef}");
+                LogUtil.Message($"[QING_Traits] 视觉效果：配置信息 - 类型={effectType}, 半径={radius}, 持续时间={duration}, 使用Filth={useFilth}, effecterDef={effecterDef}, filthDef={filthDef}");
                 
                 switch (effectType.ToLower())
                 {
@@ -537,16 +537,16 @@ namespace QING_Traits
                         else if (!string.IsNullOrEmpty(effecterDef))
                             CreateEffecterRange(position, map, effecterDef);
                         else
-                            Log.Warning("[QING_Traits] 视觉效果：Custom类型需要指定effecterDef或filthDef");
+                            LogUtil.Warning("[QING_Traits] 视觉效果：Custom类型需要指定effecterDef或filthDef");
                         break;
                     default:
-                        Log.Message($"[QING_Traits] 视觉效果：未知效果类型: {effectType}");
+                        LogUtil.Message($"[QING_Traits] 视觉效果：未知效果类型: {effectType}");
                         break;
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 创建视觉效果错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 创建视觉效果错误: {ex}");
             }
         }
         
@@ -557,12 +557,12 @@ namespace QING_Traits
         {
             try
             {
-                Log.Message($"[QING_Traits] 视觉效果：在范围 {radius} 内创建 Effecter '{effecterDefName}'");
+                LogUtil.Message($"[QING_Traits] 视觉效果：在范围 {radius} 内创建 Effecter '{effecterDefName}'");
                 
                 EffecterDef effecterDef = DefDatabase<EffecterDef>.GetNamed(effecterDefName, false);
                 if (effecterDef == null)
                 {
-                    Log.Warning($"[QING_Traits] 视觉效果：未找到 Effecter '{effecterDefName}'，使用粒子效果替代");
+                    LogUtil.Warning($"[QING_Traits] 视觉效果：未找到 Effecter '{effecterDefName}'，使用粒子效果替代");
                     // 使用粒子效果作为备选
                     CreateParticleEffect(position, map);
                     return;
@@ -588,11 +588,11 @@ namespace QING_Traits
                         break;
                 }
                 
-                Log.Message($"[QING_Traits] 视觉效果：成功创建 {effectCount} 个 Effecter 效果");
+                LogUtil.Message($"[QING_Traits] 视觉效果：成功创建 {effectCount} 个 Effecter 效果");
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 创建 Effecter 范围效果错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 创建 Effecter 范围效果错误: {ex}");
             }
         }
         
@@ -603,12 +603,12 @@ namespace QING_Traits
         {
             try
             {
-                Log.Message($"[QING_Traits] 视觉效果：在位置 {position} 创建 Effecter '{effecterDefName}'");
+                LogUtil.Message($"[QING_Traits] 视觉效果：在位置 {position} 创建 Effecter '{effecterDefName}'");
                 
                 EffecterDef effecterDef = DefDatabase<EffecterDef>.GetNamed(effecterDefName, false);
                 if (effecterDef == null)
                 {
-                    Log.Warning($"[QING_Traits] 视觉效果：未找到 Effecter '{effecterDefName}'，使用粒子效果替代");
+                    LogUtil.Warning($"[QING_Traits] 视觉效果：未找到 Effecter '{effecterDefName}'，使用粒子效果替代");
                     CreateParticleEffect(position, map);
                     return;
                 }
@@ -618,12 +618,12 @@ namespace QING_Traits
                 effect.Trigger(new TargetInfo(position, map), new TargetInfo(position, map));
                 map.effecterMaintainer.AddEffecterToMaintain(effect, position, (int)(duration * 60));
                 
-                Log.Message($"[QING_Traits] 视觉效果：成功创建 Effecter 效果");
+                LogUtil.Message($"[QING_Traits] 视觉效果：成功创建 Effecter 效果");
 
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 创建 Effecter 单点效果错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 创建 Effecter 单点效果错误: {ex}");
             }
         }
         
@@ -634,12 +634,12 @@ namespace QING_Traits
         {
             try
             {
-                Log.Message($"[QING_Traits] 视觉效果：在范围 {radius} 内创建 Filth '{filthDefName}'");
+                LogUtil.Message($"[QING_Traits] 视觉效果：在范围 {radius} 内创建 Filth '{filthDefName}'");
                 
                 ThingDef filthDef = DefDatabase<ThingDef>.GetNamed(filthDefName, false);
                 if (filthDef == null)
                 {
-                    Log.Warning($"[QING_Traits] 视觉效果：未找到 Filth '{filthDefName}'，使用粒子效果替代");
+                    LogUtil.Warning($"[QING_Traits] 视觉效果：未找到 Filth '{filthDefName}'，使用粒子效果替代");
                     CreateParticleEffect(position, map);
                     return;
                 }
@@ -661,11 +661,11 @@ namespace QING_Traits
                         break;
                 }
                 
-                Log.Message($"[QING_Traits] 视觉效果：成功创建 {effectCount} 个 Filth 效果");
+                LogUtil.Message($"[QING_Traits] 视觉效果：成功创建 {effectCount} 个 Filth 效果");
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 创建 Filth 效果错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 创建 Filth 效果错误: {ex}");
             }
         }
         
@@ -687,11 +687,11 @@ namespace QING_Traits
                     }
                 }
                 
-                Log.Message($"[QING_Traits] 视觉效果：创建了 {particleCount} 个粒子效果作为备选");
+                LogUtil.Message($"[QING_Traits] 视觉效果：创建了 {particleCount} 个粒子效果作为备选");
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 创建粒子效果错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 创建粒子效果错误: {ex}");
             }
         }
         

@@ -17,9 +17,9 @@ namespace QING_Traits
             List<Thing> ingredients,
             Thing dominantIngredient,
             IBillGiver billGiver,
-            RimWorld.Precept_ThingStyle precept,
-            Verse.ThingStyleDef style,
-            System.Nullable<int> overrideGraphicIndex)
+            Precept_ThingStyle precept,
+            ThingStyleDef style,
+            int? overrideGraphicIndex)
         {
             // 抑制未使用参数警告 —— Harmony补丁需匹配原方法完整签名
             _ = __result;

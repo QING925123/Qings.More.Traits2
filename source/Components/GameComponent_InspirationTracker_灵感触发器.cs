@@ -113,32 +113,38 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings?.ShowDebugLog == true)
             {
-                Log.Message($"[InspirationTracker] 注册灵感触发配置: {config.traitDef.defName}, 概率: {config.triggerChance}");
+                LogUtil.Message($"[InspirationTracker] 注册灵感触发配置: {config.traitDef.defName}, 概率: {config.triggerChance}");
             }
         }
 
-        /// <summary>
-        /// 每帧更新
-        /// </summary>
-        public override void GameComponentTick()
-        {
-            base.GameComponentTick();
+        #region 统一调度器入口
 
-            // 只在游戏运行时处理
+        /// <summary>
+        /// 由 UnifiedTickScheduler 每500tick调用
+        /// 内部通过 ShouldCheck 自行判断 per-config 间隔
+        /// </summary>
+        public static void DoTick()
+        {
+            Current.Game?.GetComponent<GameComponent_InspirationTracker>()?.DoTickInternal();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 内部Tick逻辑（从 GameComponentTick 抽取）
+        /// </summary>
+        private void DoTickInternal()
+        {
             if (Current.ProgramState != ProgramState.Playing) return;
 
-            // 遍历所有配置进行检测
             foreach (var config in triggerConfigs)
             {
                 if (config?.traitDef == null) continue;
 
-                // 检查是否到达检测间隔
                 if (!ShouldCheck(config)) continue;
 
-                // 更新检测时间
                 lastCheckTicks[config.traitDef] = GenTicks.TicksGame;
 
-                // 执行灵感触发检测
                 ProcessInspirationTrigger(config);
             }
         }
@@ -218,7 +224,7 @@ namespace QING_Traits
 
             if (success && Qing_Mod.Settings?.ShowDebugLog == true)
             {
-                Log.Message($"[InspirationTracker] 为 {pawn.LabelShort} 触发灵感: {inspirationDef.defName}");
+                LogUtil.Message($"[InspirationTracker] 为 {pawn.LabelShort} 触发灵感: {inspirationDef.defName}");
             }
         }
 

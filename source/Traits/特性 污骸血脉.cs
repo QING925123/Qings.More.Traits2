@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using Verse;
 using RimWorld;
@@ -104,7 +104,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"污骸血脉效果应用失败: {ex.Message}");
+                LogUtil.Error($"污骸血脉效果应用失败: {ex.Message}");
             }
         }
 
@@ -134,7 +134,7 @@ namespace QING_Traits
                     need.CurLevelPercentage = Mathf.Min(need.CurLevelPercentage + Props.healPercentPerKill, 1f);
                 }
 
-                Log.Message($"污骸血脉: {pawn.LabelShort} 的{needType}回复了{healAmount:F2}点");
+                LogUtil.Message($"污骸血脉: {pawn.LabelShort} 的{needType}回复了{healAmount:F2}点");
             }
         }
 
@@ -184,12 +184,12 @@ namespace QING_Traits
                 }
                 else
                 {
-                    Log.Warning("无法找到Pawn.Kill方法进行补丁");
+                    LogUtil.Warning("无法找到Pawn.Kill方法进行补丁");
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"污骸血脉特性补丁失败: {ex.Message}");
+                LogUtil.Error($"污骸血脉特性补丁失败: {ex.Message}");
             }
         }
 
@@ -231,7 +231,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"污骸血脉击杀处理错误: {ex.Message}");
+                LogUtil.Error($"污骸血脉击杀处理错误: {ex.Message}");
             }
         }
 

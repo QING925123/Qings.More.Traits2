@@ -63,6 +63,21 @@ namespace QING_Traits
         /// <summary>吸收伤害音效</summary>
         public SoundDef absorbSound;
 
+        // ==================== 破裂奖励系统（向前兼容，不配置则无效果） ====================
+
+        /// <summary>
+        /// 护盾破裂时触发的奖励列表（可选，留空或未配置则不触发任何破裂效果）
+        /// 完全复用 QING_TraitRewardExecutor 通用奖励系统，支持 Custom/Hediff/Mood/SpawnItem 等所有类型
+        /// 推荐使用 Custom 类型配合 customEffectId：
+        ///   - QING_ExtinguishExplosion: 灭火泡沫爆炸（扑灭火焰 + 生成泡沫污渍）
+        ///   - QING_SmokeExplosion: 致盲烟雾爆炸（干扰敌人瞄准）
+        ///   - QING_EmpExplosion: EMP爆炸（瘫痪机械族与护盾）
+        /// </summary>
+        public List<TraitRewardConfig> onBreakRewards;
+
+        /// <summary>是否已配置破裂奖励（用于UI显示判断，避免空列表的误显示）</summary>
+        public bool HasBreakRewards => onBreakRewards != null && onBreakRewards.Count > 0;
+
         // Gizmo交互（参考Polarisbloc ShieldBelt_II）
         /// <summary>是否显示Gizmo按钮（默认true）</summary>
         public bool showGizmo = true;

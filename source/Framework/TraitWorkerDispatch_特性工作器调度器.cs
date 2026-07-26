@@ -45,6 +45,7 @@ namespace QING_Traits
         /// 分发 Pawn 生成事件
         /// 调用时机：Pawn.SpawnSetup Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnPawnSpawned(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null) return;
@@ -117,6 +118,7 @@ namespace QING_Traits
         /// 分发造成伤害事件
         /// 调用时机：近战/远程攻击造成伤害后的 Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnDealDamage(Pawn attacker, Pawn victim, DamageInfo dinfo, bool isMelee)
         {
             if (attacker == null || attacker.story?.traits == null) return;
@@ -127,6 +129,7 @@ namespace QING_Traits
         /// 分发受到伤害事件
         /// 调用时机：Thing.TakeDamage Postfix，totalDamageDealt > 0
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnTakeDamage(Pawn pawn, DamageInfo dinfo, float damageTaken)
         {
             if (pawn == null || pawn.story?.traits == null) return;
@@ -141,6 +144,7 @@ namespace QING_Traits
         /// 分发获得 Hediff 事件
         /// 调用时机：Pawn_HealthTracker.AddHediff Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnGainHediff(Pawn pawn, Hediff hediff)
         {
             if (pawn == null || pawn.story?.traits == null || hediff == null) return;
@@ -151,6 +155,7 @@ namespace QING_Traits
         /// 分发移除 Hediff 事件
         /// 调用时机：Pawn_HealthTracker.RemoveHediff Postfix（需新建补丁）
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnRemoveHediff(Pawn pawn, Hediff hediff)
         {
             if (pawn == null || pawn.story?.traits == null || hediff == null) return;
@@ -165,6 +170,7 @@ namespace QING_Traits
         /// 分发技能经验间隔事件
         /// 调用时机：SkillRecord.Interval Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnSkillInterval(Pawn pawn, SkillDef skill, bool isDecay)
         {
             if (pawn == null || pawn.story?.traits == null || skill == null) return;
@@ -208,6 +214,7 @@ namespace QING_Traits
         /// 分发地图事件执行事件
         /// 调用时机：IncidentWorker.TryExecute Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnIncidentExecuted(Map map, IncidentDef incidentDef)
         {
             if (map == null || incidentDef == null) return;
@@ -226,6 +233,7 @@ namespace QING_Traits
         /// 分发任务结束事件
         /// 调用时机：Quest.End Postfix
         /// </summary>
+        [Obsolete("尚未接入补丁")]
         public static void OnQuestEnd(Quest quest)
         {
             if (quest == null) return;

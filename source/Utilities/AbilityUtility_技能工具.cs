@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System.Reflection;
 using Verse;
 
@@ -58,12 +58,12 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    Log.Warning($"[{logPrefix}] 反射重置cooldown失败: {ex.Message}");
+                    LogUtil.Warning($"[{logPrefix}] 反射重置cooldown失败: {ex.Message}");
                 }
             }
             else
             {
-                Log.Warning($"[{logPrefix}] 无法获取Ability.cooldown字段信息");
+                LogUtil.Warning($"[{logPrefix}] 无法获取Ability.cooldown字段信息");
             }
         }
 

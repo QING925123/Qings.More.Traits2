@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System.Collections.Generic;
 using Verse;
 
@@ -291,7 +291,7 @@ namespace QING_Traits
         {
             if (obsessionSource == null || obsessionSource.Destroyed || obsessionSource.Dead)
             {
-                Log.Warning($"[QING_BJ] 无法通知施法者：施法者无效");
+                LogUtil.Warning($"[QING_BJ] 无法通知施法者：施法者无效");
                 return;
             }
 
@@ -369,7 +369,7 @@ namespace QING_Traits
             
             if (griefDef == null)
             {
-                Log.Error($"[QING_BJ] 无法找到丧亲之痛ThoughtDef: QING_BJ_Grief");
+                LogUtil.Error($"[QING_BJ] 无法找到丧亲之痛ThoughtDef: QING_BJ_Grief");
                 return;
             }
 
@@ -399,7 +399,7 @@ namespace QING_Traits
             MentalStateDef murderousRageDef = DefDatabase<MentalStateDef>.GetNamedSilentFail("MurderousRage");
             if (murderousRageDef == null)
             {
-                Log.Warning($"[QING_BJ] 无法找到MurderousRage定义，跳过精神崩溃触发");
+                LogUtil.Warning($"[QING_BJ] 无法找到MurderousRage定义，跳过精神崩溃触发");
                 return;
             }
 
@@ -428,7 +428,7 @@ namespace QING_Traits
             }
             else
             {
-                Log.Warning($"[QING_BJ] {obsessionSource.LabelShort}未能进入杀意狂怒状态");
+                LogUtil.Warning($"[QING_BJ] {obsessionSource.LabelShort}未能进入杀意狂怒状态");
             }
         }
 

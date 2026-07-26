@@ -140,7 +140,7 @@ namespace QING_Traits
             HediffDef obsessionDef = HediffDef.Named(Props.obsessionHediffDef);
             if (obsessionDef == null)
             {
-                Log.Error($"[QING_BJ] 无法找到执念Hediff定义: {Props.obsessionHediffDef}");
+                LogUtil.Error($"[QING_BJ] 无法找到执念Hediff定义: {Props.obsessionHediffDef}");
                 return null;
             }
 
@@ -214,7 +214,7 @@ namespace QING_Traits
                 );
             }
 
-            Log.Message($"[QING_BJ] {caster.LabelShort}的执念目标{deadTarget.LabelShort}已死亡，技能冷却已刷新");
+            LogUtil.Message($"[QING_BJ] {caster.LabelShort}的执念目标{deadTarget.LabelShort}已死亡，技能冷却已刷新");
         }
 
         /// <summary>
@@ -247,6 +247,16 @@ namespace QING_Traits
             {
                 // 设置执念来源为施法者
                 markComp.SetObsessionSource(caster);
+
+                // 立即刷新施法者的情境心情缓存
+                // 原因：病娇距离心情（ThoughtWorker_BJ_Proximity）是情境心情，
+                // 默认每100tick才重新计算一次。
+                // 如果不主动刷新，释放技能后需要等约1.67秒才会显示距离心情。
+                // 存读档后生效也是因为加载时心情系统会重新初始化。
+                if (caster.needs?.mood?.thoughts?.situational != null)
+                {
+                    caster.needs.mood.thoughts.situational.Notify_SituationalThoughtsDirty();
+                }
 
                 // 可选：发送确认消息（仅对玩家阵营角色）
                 if (caster.Faction == Faction.OfPlayer)

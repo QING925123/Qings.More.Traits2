@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 
 namespace QING_Traits
@@ -43,7 +43,7 @@ namespace QING_Traits
             {
                 return strategy;
             }
-            Log.Warning($"[QING_Traits] 未找到资源类型 {resourceType} 的处理策略");
+            LogUtil.Warning($"[QING_Traits] 未找到资源类型 {resourceType} 的处理策略");
             return null;
         }
 

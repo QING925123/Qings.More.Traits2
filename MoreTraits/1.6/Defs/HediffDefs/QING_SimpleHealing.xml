@@ -1,43 +1,65 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 简易医疗组件使用说明 ============================================= -->
-<!-- 
-     
-     【核心功能】
-     1. 伤口自动治疗：定期治疗Pawn身上的伤口
-     2. 身体部位再生：重新生长缺失的身体部位
-     3. 受伤即时护理（新增）：受到伤害时立即护理新产生的伤口（事件驱动）
-     
-     使用方法:
-     1. 在HediffDef的comps列表中添加该组件
-     2. 配置以下参数:
-        - healWounds: 是否治疗伤口 (true/false)
-        - healWoundsInterval: 治疗伤口的间隔时间（帧数）
-        - healWoundsAmount: 每次治疗的伤口严重程度减少量
-        - healWoundsSequential: 是否按顺序治疗伤口 (true/false)
-        - woundBlacklist: 不治疗的伤口类型列表
-        - tendWounds: 是否自动处理伤口护理 (true/false)
-        - tendQuality: 伤口护理质量 (0-1)
-        - regrowParts: 是否重新生长身体部位 (true/false)
-        - regrowPartsInterval: 重新生长身体部位的间隔时间（帧数）
-        - healthCheckInterval: 健康检查的间隔时间（帧数）
-        - minSeverityThreshold: 最小严重程度阈值
-     
-     【新增功能 v2.0】受伤即时护理（参考Polarisbloc TendPostDamage）
-     - tendOnDamage: 受伤时是否立即护理新伤口 (true/false，默认false)
-     - tendOnDamageQuality: 受伤护理的质量 (0.0-1.0，默认0.8表示80%质量)
-     
-     工作原理：
-     当Pawn受到伤害时，系统会自动检测5tick内产生的新伤口并立即进行护理。
-     这比传统的轮询检测响应更快，能显著减少感染风险。
-     适用于：战斗医疗兵、自愈型角色、高感染风险场景
-     
-     【状态显示 v2.0】CompLabelInBracketsExtra
-     在健康面板标签旁显示当前状态：
-     - ✅ : 角色完全健康，无需治疗
-     - 🩺{数量} : 正在治疗中的伤口数量
-     - 🔄{数量} : 正在再生的缺失部位数量
-     - 🩺{伤口数} 🔄{部位数} : 同时进行治疗和再生
+<!--
+	================================================================================
+	HediffCompProperties_QING_SimpleHealing 简易医疗组件
+	================================================================================
+	定期治疗伤口、再生身体部位，以及在受到伤害时即时护理。
 
+	【基础配置】
+	healWounds                bool       - 是否治疗伤口 [true]
+	healWoundsInterval        int        - 治疗伤口间隔（tick）[600]
+	healWoundsAmount          float      - 每次治疗的伤口严重度减少量 [0.1]
+	healWoundsSequential      bool       - 是否按顺序逐个治疗伤口 [false]
+	woundBlacklist            List(string) - 不治疗的伤口类型黑名单
+
+	【伤口护理】
+	tendWounds                bool       - 是否自动处理伤口护理 [true]
+	tendQuality               float      - 伤口护理质量 0~1 [0.5]
+
+	【受伤即时护理（v2.0+，事件驱动）】
+	tendOnDamage              bool       - 受伤时是否立即护理新伤口 [false]
+	tendOnDamageQuality       float      - 受伤护理质量 0~1 [0.8]
+	工作原理：Pawn受到伤害时自动检测5tick内产生的新伤口并立即护理，
+	          比轮询检测响应更快，显著减少感染风险。
+
+	【身体部位再生】
+	regrowParts               bool       - 是否再生缺失的身体部位 [false]
+	regrowPartsInterval       int        - 再生尝试间隔（tick）[60000]
+
+	【健康检查】
+	healthCheckInterval       int        - 健康检查间隔（tick）[180]
+	minSeverityThreshold      float      - 最小严重程度阈值 [0.1]
+
+	【状态显示】
+	健康面板标签旁显示当前状态：
+	  健康：角色完全健康，无需治疗
+	  治疗中{数量}：正在治疗中的伤口数量
+	  再生中{数量}：正在再生的缺失部位数量
+
+	最小配置模板（仅治疗伤口）：
+	<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+		<healWounds>true</healWounds>
+		<healWoundsInterval>600</healWoundsInterval>
+		<healWoundsAmount>0.1</healWoundsAmount>
+		<tendWounds>true</tendWounds>
+		<tendQuality>0.5</tendQuality>
+	</li>
+
+	含再生和即时护理的完整配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+		<healWounds>true</healWounds>
+		<healWoundsInterval>600</healWoundsInterval>
+		<healWoundsAmount>0.1</healWoundsAmount>
+		<healWoundsSequential>false</healWoundsSequential>
+		<tendWounds>true</tendWounds>
+		<tendQuality>0.5</tendQuality>
+		<tendOnDamage>true</tendOnDamage>
+		<tendOnDamageQuality>0.5</tendOnDamageQuality>
+		<regrowParts>true</regrowParts>
+		<regrowPartsInterval>300</regrowPartsInterval>
+		<healthCheckInterval>180</healthCheckInterval>
+		<minSeverityThreshold>0.1</minSeverityThreshold>
+	</li>
 -->
 <Defs>
 	<HediffDef>

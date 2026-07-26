@@ -81,4 +81,17 @@
 	</TraitDef>
 
 	
+	<!-- ======== 无信者 ======== -->
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_WXZ</defName>
+		<degreeDatas>
+			<li>
+				<label>无信者</label>
+				<description>{PAWN_nameDef}的内心没有真正属于自己的信仰。每隔数日，{PAWN_pronoun}就会下意识地观察周围人信仰什么——然后默默将自己的文化调整成跟大部分人一样。这种精神上的随波逐流让{PAWN_nameDef}永远无法真正坚定地站在任何立场上。\n\n&lt;color=#00FF00&gt; - 每5天自动将文化转变为殖民地主流文化。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<skillGains>
+					<Social>1</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

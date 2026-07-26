@@ -7,8 +7,16 @@ namespace QING_Traits.ConditionCheckers
 {
     /// <summary>
     /// Pawn受伤状态检测器
-    /// 检测Pawn是否有伤口、流血等受伤状态
+    /// 检测Pawn是否有伤口、流血等物理受伤状态
     /// 学习自Geneva Checklist的思路
+    /// 
+    /// ✅ 优化说明：
+    /// 原实现使用 isBad + defName字符串匹配，范围不准确且脆弱
+    /// 现改用明确的类型判断：
+    /// - 物理伤害：Hediff_Injury（割伤、擦伤、骨折等）
+    /// - 缺肢：Hediff_MissingPart
+    /// - 永久伤：使用 Hediff_Injury.isPermanent 属性判断
+    /// 与 RimWorld 原版的受伤概念保持一致
     /// </summary>
     public class PawnInjuryChecker : ConditionCheckerBase
     {
@@ -58,7 +66,8 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 检查是否有任何受伤
+        /// 检查是否有任何物理受伤
+        /// 包括：物理伤害(Hediff_Injury) + 缺肢(Hediff_MissingPart)
         /// </summary>
         private bool HasAnyInjury(ConditionCheckContext context)
         {
@@ -69,9 +78,18 @@ namespace QING_Traits.ConditionCheckers
                 if (hediff == null || hediff.def == null)
                     continue;
 
-                if (IsInjuryType(hediff))
+                if (IsPhysicalInjury(hediff))
                 {
                     injuries.Add(hediff.def.label);
+                }
+            }
+
+            // 加上缺肢
+            foreach (Hediff_MissingPart missingPart in context.Pawn.health.hediffSet.GetMissingPartsCommonAncestors())
+            {
+                if (missingPart?.Part?.def != null)
+                {
+                    injuries.Add("缺失" + missingPart.Part.def.label);
                 }
             }
 
@@ -89,16 +107,11 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool HasBleeding(ConditionCheckContext context)
         {
-            foreach (Hediff hediff in context.Pawn.health.hediffSet.hediffs)
+            // 使用原版缓存属性，性能更好
+            if (context.Pawn.health.hediffSet.BleedRateTotal > 0f)
             {
-                if (hediff == null)
-                    continue;
-
-                if (hediff.Bleeding)
-                {
-                    context.ResultDetail = $"流血中: {hediff.def?.label ?? "未知"}";
-                    return true;
-                }
+                context.ResultDetail = $"流血中 (总流血速率: {context.Pawn.health.hediffSet.BleedRateTotal:F2})";
+                return true;
             }
 
             return false;
@@ -131,6 +144,7 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// 检查是否有永久伤
+        /// 使用 Hediff_Injury.isPermanent 属性判断，而不是脆弱的 defName 字符串匹配
         /// </summary>
         private bool HasPermanentInjury(ConditionCheckContext context)
         {
@@ -141,11 +155,8 @@ namespace QING_Traits.ConditionCheckers
                 if (hediff == null || hediff.def == null)
                     continue;
 
-                if (hediff.def.isBad && hediff.def.defName.Contains("Permanent"))
-                {
-                    permanentInjuries.Add(hediff.def.label);
-                }
-                else if (hediff is Hediff_Injury injury && injury.def.isBad)
+                // 只检查物理伤害类型的永久伤
+                if (hediff is Hediff_Injury injury && injury.IsPermanent())
                 {
                     permanentInjuries.Add(hediff.def.label);
                 }
@@ -161,27 +172,17 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 判断是否为受伤类型的Hediff
+        /// 判断是否为物理受伤类型的Hediff
+        /// 只算物理伤害(Hediff_Injury)，不算疾病、毒素、成瘾等
         /// </summary>
-        private bool IsInjuryType(Hediff hediff)
+        private bool IsPhysicalInjury(Hediff hediff)
         {
             if (hediff.def == null)
                 return false;
 
-            // 检查是否为坏的Hediff
-            if (!hediff.def.isBad)
-                return false;
-
-            // 检查是否为伤害相关
-            if (hediff.def.hediffClass == typeof(Hediff_Injury) ||
-                hediff.def.hediffClass == typeof(Hediff_MissingPart))
-                return true;
-
-            // 检查是否为伤口相关
-            if (hediff.def.defName.Contains("Injury") ||
-                hediff.def.defName.Contains("Wound") ||
-                hediff.def.defName.Contains("Cut") ||
-                hediff.def.defName.Contains("Bruise"))
+            // 只算物理伤害类型
+            // 注意：Hediff_MissingPart 通过 GetMissingPartsCommonAncestors 单独处理
+            if (hediff is Hediff_Injury)
                 return true;
 
             return false;
@@ -194,12 +195,12 @@ namespace QING_Traits.ConditionCheckers
     public enum InjuryCheckMode
     {
         /// <summary>
-        /// 任何受伤
+        /// 任何物理受伤（伤害+缺肢）
         /// </summary>
         AnyInjury,
 
         /// <summary>
-        /// 流血
+        /// 流血中
         /// </summary>
         Bleeding,
 

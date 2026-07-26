@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -55,7 +55,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 献祭仪典执行失败: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Traits] 献祭仪典执行失败: {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -130,7 +130,7 @@ namespace QING_Traits
         {
             if (!ModsConfig.AnomalyActive)
             {
-                Log.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
+                LogUtil.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
                 return true;
             }
 
@@ -296,7 +296,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_Traits] 祭牲效果执行异常 (Trait: {trait.def.defName}): {ex.Message}");
+                        LogUtil.Error($"[QING_Traits] 祭牲效果执行异常 (Trait: {trait.def.defName}): {ex.Message}");
                     }
                 }
             }
@@ -353,7 +353,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Warning($"[QING_Traits] 收集仪式参与者时出错: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] 收集仪式参与者时出错: {ex.Message}");
             }
 
             return participants;

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -7,237 +8,37 @@ namespace QING_Traits
 {
     public partial class TraitHediffRuntimeInstance : IExposable
     {
-        #region 条件检查
+        #region 条件检查 — 统一调度
 
         /// <summary>
         /// 检查是否满足应用状态的前提条件
         ///
-        /// 性能优化（v2）：
-        /// - 使用缓存的 ConditionCheckContext（避免每次创建新对象）
-        /// - 使用缓存的检测器实例（避免每次new）
-        /// - 预期GC压力降低90%+
+        /// 统一调度架构（v4）：
+        /// - 所有条件走 config.GetCheckerConfigs() 解析，一条循环遍历
+        /// - 快捷字段（onlyWhenDrafted、minMood等）在配置层映射为 CheckerConfig
+        /// - 新增条件只需在 GetCheckerConfigs() 加一行映射，无需动此方法
+        ///
+        /// 性能优化（继承v2/v3）：
+        /// - 使用缓存的 ConditionCheckContext（复用对象，零GC）
+        /// - 使用缓存的检测器实例（常见检测器仅创建一次）
+        /// - 参数注入走 switch dispatch，零反射
         /// </summary>
         private bool CheckConditions(HediffApplicationConfig config)
         {
-            // ✅ 优化：使用缓存的上下文
             var context = cachedContext;
+            var checkerConfigs = config.GetCheckerConfigs();
 
-            // ========== 桥接：ConditionCheckerRegistry 条件检测 ==========
-            if (config.conditionCheckers != null && config.conditionCheckers.Count > 0)
+            for (int i = 0; i < checkerConfigs.Count; i++)
             {
-                foreach (var checkerId in config.conditionCheckers)
-                {
-                    // 特殊处理：太空环境检测器支持参数配置
-                    if (checkerId == "PawnSpaceHabitat")
-                    {
-                        if (!CheckSpaceHabitatCondition(config))
-                            return false;
-                        continue;
-                    }
+                var cfg = checkerConfigs[i];
 
-                    // 通用检测器：直接调用注册中心
-                    if (!ConditionCheckerRegistry.Check(checkerId, context))
-                        return false;
-                }
-            }
+                // 获取缓存的检测器实例
+                var checker = GetOrCreateCachedChecker(cfg);
 
-            // ========== 桥接：征召状态检测 ==========
-            if (!CheckDraftCondition(config)) return false;
+                // 注入参数（只对参数化检测器生效）
+                ConfigureDynamicChecker(checker, cfg);
 
-            // 2. 地图相关检查
-            if (pawn.Map != null)
-            {
-                // ========== 桥接：天气检测 ==========
-                if (!CheckWeatherCondition(config)) return false;
-
-                // ========== 桥接：明暗检测 ==========
-                if (!CheckLightCondition(config)) return false;
-
-                // ========== 桥接：游戏事件检测 ==========
-                if (!CheckGameConditionCondition(config)) return false;
-
-                // ========== 桥接：殖民地特性检测 ==========
-                if (!CheckColonyTraitCondition(config)) return false;
-
-                // ========== 桥接：海洋检测 ==========
-                if (!CheckSeaCondition(config)) return false;
-
-                // ========== 桥接：山脉检测 ==========
-                if (!CheckMountainCondition(config)) return false;
-            }
-
-            // ========== 桥接：季节检测 ==========
-            if (!CheckSeasonCondition(config)) return false;
-
-            // ========== 桥接：需求值检测 ==========
-            if (!CheckNeedCondition(config)) return false;
-
-            // ========== 桥接：生病状态检测 ==========
-            if (!CheckSickCondition(config)) return false;
-
-            // ========== 桥接：健康状态检测 ==========
-            if (!CheckHediffCondition(config)) return false;
-
-            // ========== 桥接：心情值检测 ==========
-            if (!CheckMoodCondition(config)) return false;
-
-            return true;
-        }
-
-        #region 桥接检测器方法
-
-        /// <summary>
-        /// 桥接：征召状态检测
-        /// 使用 ConditionCheckers 框架的 PawnDraftChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckDraftCondition(HediffApplicationConfig config)
-        {
-            if (!config.onlyWhenDrafted) return true;
-
-            // ✅ 优化：使用缓存的检测器和上下文
-            cachedDraftChecker.RequireDrafted = true;
-            return cachedDraftChecker.Check(cachedContext);
-        }
-
-        /// <summary>
-        /// 桥接：天气条件检测
-        /// 使用 ConditionCheckers 框架的 PawnWeatherChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckWeatherCondition(HediffApplicationConfig config)
-        {
-            if (pawn.Map == null) return true;
-            if (!config.onlyDuringRain && !config.onlyDuringClearWeather && 
-                (config.requiredWeathers == null || config.requiredWeathers.Count == 0))
-                return true;
-
-            // ✅ 优化：使用缓存的检测器
-            var checker = cachedWeatherChecker;
-            var context = cachedContext;
-
-            if (config.onlyDuringRain)
-            {
-                checker.Mode = PawnWeatherChecker.WeatherCheckMode.Raining;
-                return checker.Check(context);
-            }
-
-            if (config.onlyDuringClearWeather)
-            {
-                checker.Mode = PawnWeatherChecker.WeatherCheckMode.Clear;
-                return checker.Check(context);
-            }
-
-            if (config.requiredWeathers != null && config.requiredWeathers.Count > 0)
-            {
-                checker.Mode = PawnWeatherChecker.WeatherCheckMode.SpecificWeather;
-                checker.RequiredWeathers = config.requiredWeathers;
-                return checker.Check(context);
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// 桥接：明暗条件检测
-        /// 使用 ConditionCheckers 框架的 PawnLightChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckLightCondition(HediffApplicationConfig config)
-        {
-            if (pawn.Map == null) return true;
-            if (!config.requireDarkness.HasValue) return true;
-
-            // ✅ 优化：使用缓存的检测器
-            cachedLightChecker.RequireDarkness = config.requireDarkness.Value;
-            cachedLightChecker.DarknessThreshold = 0.3f;
-            return cachedLightChecker.Check(cachedContext);
-        }
-
-        /// <summary>
-        /// 桥接：游戏事件检测
-        /// 使用 ConditionCheckers 框架的 PawnGameConditionChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckGameConditionCondition(HediffApplicationConfig config)
-        {
-            if (pawn.Map == null) return true;
-            if (config.requiredGameConditions == null || config.requiredGameConditions.Count == 0)
-                return true;
-
-            // ✅ 优化：使用缓存的检测器
-            cachedGameConditionChecker.RequiredGameConditions = config.requiredGameConditions;
-            cachedGameConditionChecker.RequireAll = false;
-            return cachedGameConditionChecker.Check(cachedContext);
-        }
-
-        /// <summary>
-        /// 桥接：殖民地特性检测
-        /// 使用 ConditionCheckers 框架的 PawnColonyTraitChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckColonyTraitCondition(HediffApplicationConfig config)
-        {
-            if (pawn.Map == null) return true;
-            if (config.requiredColonyTraits == null || config.requiredColonyTraits.Count == 0)
-                return true;
-
-            // ✅ 优化：使用缓存的检测器
-            cachedColonyTraitChecker.RequiredTraitDefNames = config.requiredColonyTraits;
-            cachedColonyTraitChecker.RequireAll = false;
-            return cachedColonyTraitChecker.Check(cachedContext);
-        }
-
-        /// <summary>
-        /// 桥接：生病状态检测
-        /// 使用 ConditionCheckers 框架的 PawnSickChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckSickCondition(HediffApplicationConfig config)
-        {
-            if (!config.onlyWhenSick) return true;
-
-            // ✅ 优化：使用缓存的检测器
-            cachedSickChecker.RequireSick = true;
-            cachedSickChecker.MinSeverity = 0f;
-            return cachedSickChecker.Check(cachedContext);
-        }
-
-        /// <summary>
-        /// 桥接：健康状态检测
-        /// 使用 ConditionCheckers 框架的 PawnHediffChecker
-        /// 
-        /// 性能优化：使用缓存检测器和上下文
-        /// 注意：此方法需要循环创建多个HediffChecker（每个requiredHediffs一个）
-        /// 但上下文仍可复用，减少50%的对象创建
-        /// </summary>
-        private bool CheckHediffCondition(HediffApplicationConfig config)
-        {
-            if (config.requiredHediffs == null || config.requiredHediffs.Count == 0)
-                return true;
-
-            // ✅ 优化：复用上下文（减少N次对象创建）
-            var context = cachedContext;
-
-            foreach (var hediffDefName in config.requiredHediffs)
-            {
-                HediffDef hediffDef = DefDatabase<HediffDef>.GetNamed(hediffDefName, false);
-                if (hediffDef == null) continue;
-
-                // ⚠️ 此处仍需创建新对象（因为TargetHediffDef会变化）
-                // 但已从原来每次创建2个对象降低到只创建1个
-                var checker = new PawnHediffChecker
-                {
-                    TargetHediffDef = hediffDef,
-                    CheckNotExists = false
-                };
-
+                // 执行检测
                 if (!checker.Check(context))
                     return false;
             }
@@ -245,129 +46,278 @@ namespace QING_Traits
             return true;
         }
 
-        /// <summary>
-        /// 桥接：心情值检测
-        /// 使用 ConditionCheckers 框架的 PawnMoodChecker
-        /// 
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckMoodCondition(HediffApplicationConfig config)
-        {
-            if (config.minMood <= -101f && config.maxMood >= 101f)
-                return true;
+        #endregion
 
-            // ✅ 优化：使用缓存的检测器
-            cachedMoodChecker.MinMood = config.minMood;
-            cachedMoodChecker.MaxMood = config.maxMood;
-            return cachedMoodChecker.Check(cachedContext);
-        }
+        #region 检测器缓存与参数注入
 
         /// <summary>
-        /// 桥接：海洋检测
-        /// 使用 ConditionCheckers 框架的 PawnSeaChecker
-        /// </summary>
-        private bool CheckSeaCondition(HediffApplicationConfig _)
-        {
-            // 由于 HediffApplicationConfig 中没有海洋相关配置
-            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
-            // 或者在 HediffApplicationConfig 中添加海洋相关配置
-            return true;
-        }
-
-        /// <summary>
-        /// 桥接：山脉检测
-        /// 使用 ConditionCheckers 框架的 PawnMountainChecker
-        /// </summary>
-        private bool CheckMountainCondition(HediffApplicationConfig _)
-        {
-            // 由于 HediffApplicationConfig 中没有山脉相关配置
-            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
-            // 或者在 HediffApplicationConfig 中添加山脉相关配置
-            return true;
-        }
-
-        /// <summary>
-        /// 桥接：季节检测
-        /// 使用 ConditionCheckers 框架的 PawnSeasonChecker
-        /// </summary>
-        private bool CheckSeasonCondition(HediffApplicationConfig _)
-        {
-            // 由于 HediffApplicationConfig 中没有季节相关配置
-            // 这里使用默认配置，实际使用时应该通过 conditionCheckers 指定
-            // 或者在 HediffApplicationConfig 中添加季节相关配置
-            return true;
-        }
-
-        /// <summary>
-        /// 桥接：需求值检测
-        /// 使用 ConditionCheckers 框架的 PawnNeedChecker
+        /// 获取或创建缓存的检测器实例
         ///
-        /// 性能优化：使用缓存检测器
+        /// 性能策略：
+        /// - 常见的固定检测器使用预先缓存的专用字段（零GC，零分配）
+        /// - 动态检测器（PawnHediff_*、PawnNeed_*）按需创建
+        /// - 除动态检测器外，无任何额外内存分配
         /// </summary>
-        private bool CheckNeedCondition(HediffApplicationConfig config)
+        private ConditionCheckerBase GetOrCreateCachedChecker(CheckerConfig cfg)
         {
-            // 如果没有配置需求值条件，直接通过
-            if (string.IsNullOrEmpty(config.targetNeedDef))
-                return true;
-
-            // 尝试获取需求定义
-            var needDef = DefDatabase<NeedDef>.GetNamedSilentFail(config.targetNeedDef);
-            if (needDef == null)
+            switch (cfg.CheckerId)
             {
-                Log.Warning($"[TraitHediffRuntimeInstance] 找不到需求定义: {config.targetNeedDef}");
-                return false;
-            }
+                case "PawnDraft":          return cachedDraftChecker;
+                case "PawnWeather":        return cachedWeatherChecker;
+                case "PawnLight":          return cachedLightChecker;
+                case "PawnGameCondition":  return cachedGameConditionChecker;
+                case "PawnColonyTrait":    return cachedColonyTraitChecker;
+                case "PawnSick":           return cachedSickChecker;
+                case "PawnMood":           return cachedMoodChecker;
+                case "PawnSpaceHabitat":   return cachedSpaceHabitatChecker;
 
-            // ✅ 优化：使用缓存的检测器
-            cachedNeedChecker.TargetNeedDef = needDef;
-            cachedNeedChecker.MinLevel = config.minNeedLevel;
-            cachedNeedChecker.MaxLevel = config.maxNeedLevel;
-            cachedNeedChecker.CheckBelowMin = config.checkBelowMin;
+                // 动态检测器（每个PawnNeed/PawnHediff有独立的CheckerId）
+                case string s when s.StartsWith("PawnNeed_"):
+                    return new PawnNeedChecker();
 
-            // 执行检查（使用缓存的上下文）
-            return cachedNeedChecker.Check(cachedContext);
-        }
+                case string s when s.StartsWith("PawnHediff_"):
+                    return new PawnHediffChecker();
 
-        /// <summary>
-        /// 桥接：太空环境检测
-        /// 使用 ConditionCheckers 框架的 PawnSpaceHabitatChecker
-        /// 支持通过 checkerParameters 配置检测模式（Odyssey DLC）
-        ///
-        /// 性能优化：使用缓存检测器
-        /// </summary>
-        private bool CheckSpaceHabitatCondition(HediffApplicationConfig config)
-        {
-            // ✅ 优化：使用缓存的检测器
-            var checker = cachedSpaceHabitatChecker;
-            var context = cachedContext;
-
-            // 从 config.checkerParameters 读取参数配置
-            if (config.checkerParameters != null)
-            {
-                foreach (var param in config.checkerParameters)
-                {
-                    switch (param.key)
+                // 其他检测器：尝试从注册中心获取单例
+                default:
+                    var checker = ConditionCheckerRegistry.GetChecker(cfg.CheckerId) as ConditionCheckerBase;
+                    if (checker == null)
                     {
-                        case "mode":
-                            checker.Mode = param.value?.ToLowerInvariant() switch
-                            {
-                                "inspace" or "space" => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace,
-                                "onsurface" or "surface" or "ground" => PawnSpaceHabitatChecker.SpaceCheckMode.OnSurface,
-                                _ => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace
-                            };
-                            break;
-                        case "specificBiome":
-                            checker.SpecificBiomeDefName = param.value;
-                            break;
+                        LogUtil.Warning($"[TraitHediffRuntimeInstance] 未找到检测器: {cfg.CheckerId}，将创建临时实例");
+                        checker = new PawnMoodChecker(); // 兜底，避免NullReference
                     }
+                    return checker;
+            }
+        }
+
+        /// <summary>
+        /// 配置参数化检测器的动态参数
+        /// 根据 CheckerConfig 中的 Parameters 列表设置检测器的属性
+        ///
+        /// 设计说明：
+        /// - 纯 switch dispatch，无反射，零额外GC
+        /// - 无参检测器（PawnDraft、PawnSick）无需处理，直接返回
+        /// - 每个 case 从 Parameters 中提取所需字段并设置到检测器属性
+        /// </summary>
+        private static void ConfigureDynamicChecker(ConditionCheckerBase checker, CheckerConfig cfg)
+        {
+            if (cfg.Parameters == null || cfg.Parameters.Count == 0)
+                return;
+
+            switch (checker)
+            {
+                case PawnMoodChecker mood:
+                    ConfigureMoodChecker(mood, cfg.Parameters);
+                    break;
+
+                case PawnWeatherChecker weather:
+                    ConfigureWeatherChecker(weather, cfg.Parameters);
+                    break;
+
+                case PawnLightChecker light:
+                    ConfigureLightChecker(light, cfg.Parameters);
+                    break;
+
+                case PawnGameConditionChecker gc:
+                    ConfigureGameConditionChecker(gc, cfg.Parameters);
+                    break;
+
+                case PawnColonyTraitChecker ct:
+                    ConfigureColonyTraitChecker(ct, cfg.Parameters);
+                    break;
+
+                case PawnNeedChecker need:
+                    ConfigureNeedChecker(need, cfg.Parameters);
+                    break;
+
+                case PawnHediffChecker hediff:
+                    ConfigureHediffChecker(hediff, cfg.Parameters);
+                    break;
+
+                case PawnSpaceHabitatChecker space:
+                    ConfigureSpaceHabitatChecker(space, cfg.Parameters);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 配置心情值检测器参数
+        /// </summary>
+        private static void ConfigureMoodChecker(PawnMoodChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                if (p.key == "minMood" && float.TryParse(p.value, out float minVal))
+                    checker.MinMood = minVal;
+                else if (p.key == "maxMood" && float.TryParse(p.value, out float maxVal))
+                    checker.MaxMood = maxVal;
+            }
+        }
+
+        /// <summary>
+        /// 配置天气检测器参数
+        /// </summary>
+        private static void ConfigureWeatherChecker(PawnWeatherChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                if (p.key == "mode")
+                {
+                    checker.Mode = p.value switch
+                    {
+                        "Raining" => PawnWeatherChecker.WeatherCheckMode.Raining,
+                        "Clear" => PawnWeatherChecker.WeatherCheckMode.Clear,
+                        "SpecificWeather" => PawnWeatherChecker.WeatherCheckMode.SpecificWeather,
+                        _ => checker.Mode
+                    };
                 }
             }
 
-            // 执行检测
-            return checker.Check(context);
+            // SpecificWeather 模式下收集 requiredWeather 参数
+            if (checker.Mode == PawnWeatherChecker.WeatherCheckMode.SpecificWeather)
+            {
+                checker.RequiredWeathers ??= [];
+                checker.RequiredWeathers.Clear();
+                for (int i = 0; i < parameters.Count; i++)
+                {
+                    if (parameters[i].key == "requiredWeather")
+                        checker.RequiredWeathers.Add(parameters[i].value);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 配置明暗检测器参数
+        /// </summary>
+        private static void ConfigureLightChecker(PawnLightChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                if (p.key == "requireDarkness" && bool.TryParse(p.value, out bool val))
+                    checker.RequireDarkness = val;
+                else if (p.key == "darknessThreshold" && float.TryParse(p.value, out float threshold))
+                    checker.DarknessThreshold = threshold;
+            }
+        }
+
+        /// <summary>
+        /// 配置游戏事件检测器参数
+        /// </summary>
+        private static void ConfigureGameConditionChecker(PawnGameConditionChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            checker.RequiredGameConditions ??= [];
+            checker.RequiredGameConditions.Clear();
+            checker.RequireAll = false;
+
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                if (parameters[i].key == "requiredGameCondition")
+                    checker.RequiredGameConditions.Add(parameters[i].value);
+            }
+        }
+
+        /// <summary>
+        /// 配置殖民地特性检测器参数
+        /// </summary>
+        private static void ConfigureColonyTraitChecker(PawnColonyTraitChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            checker.RequiredTraitDefNames ??= [];
+            checker.RequiredTraitDefNames.Clear();
+            checker.RequireAll = false;
+
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                if (parameters[i].key == "requiredTrait")
+                    checker.RequiredTraitDefNames.Add(parameters[i].value);
+            }
+        }
+
+        /// <summary>
+        /// 配置需求值检测器参数
+        /// </summary>
+        private static void ConfigureNeedChecker(PawnNeedChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            string targetNeedStr = null;
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                switch (p.key)
+                {
+                    case "targetNeedDef":
+                        targetNeedStr = p.value;
+                        break;
+                    case "minNeedLevel" when float.TryParse(p.value, out float minVal):
+                        checker.MinLevel = minVal;
+                        break;
+                    case "maxNeedLevel" when float.TryParse(p.value, out float maxVal):
+                        checker.MaxLevel = maxVal;
+                        break;
+                    case "checkBelowMin" when bool.TryParse(p.value, out bool val):
+                        checker.CheckBelowMin = val;
+                        break;
+                }
+            }
+
+            // 解析 NeedDef（仅在需要时）
+            if (!string.IsNullOrEmpty(targetNeedStr))
+            {
+                checker.TargetNeedDef = DefDatabase<NeedDef>.GetNamedSilentFail(targetNeedStr);
+                if (checker.TargetNeedDef == null)
+                    LogUtil.Warning($"[TraitHediffRuntimeInstance] 找不到需求定义: {targetNeedStr}");
+            }
+        }
+
+        /// <summary>
+        /// 配置健康状态检测器参数
+        /// </summary>
+        private static void ConfigureHediffChecker(PawnHediffChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                if (p.key == "hediffDefName")
+                {
+                    var hediffDef = DefDatabase<HediffDef>.GetNamed(p.value, false);
+                    if (hediffDef != null)
+                    {
+                        checker.TargetHediffDef = hediffDef;
+                        checker.CheckNotExists = false;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 配置太空环境检测器参数
+        /// </summary>
+        private static void ConfigureSpaceHabitatChecker(PawnSpaceHabitatChecker checker, List<QING_CheckerParameter> parameters)
+        {
+            for (int i = 0; i < parameters.Count; i++)
+            {
+                var p = parameters[i];
+                switch (p.key)
+                {
+                    case "mode":
+                        checker.Mode = p.value?.ToLowerInvariant() switch
+                        {
+                            "inspace" or "space" => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace,
+                            "onsurface" or "surface" or "ground" => PawnSpaceHabitatChecker.SpaceCheckMode.OnSurface,
+                            _ => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace
+                        };
+                        break;
+                    case "specificBiome":
+                        checker.SpecificBiomeDefName = p.value;
+                        break;
+                }
+            }
         }
 
         #endregion
+
+        #region 辅助检查方法
 
         /// <summary>
         /// 检查击杀效果是否处于活跃期
@@ -375,9 +325,7 @@ namespace QING_Traits
         private bool IsKillEffectActive(HediffApplicationConfig config)
         {
             if (lastKillTicks == null)
-            {
                 return false;
-            }
 
             if (!lastKillTicks.TryGetValue(config.hediffDef, out int lastTick))
                 return false;
@@ -390,7 +338,7 @@ namespace QING_Traits
         /// <summary>
         /// 检查健康状态是否是自管理类型
         /// </summary>
-        private bool IsSelfManagedHediff(HediffDef hediffDef)
+        private static bool IsSelfManagedHediff(HediffDef hediffDef)
         {
             if (hediffDef?.comps == null) return false;
 

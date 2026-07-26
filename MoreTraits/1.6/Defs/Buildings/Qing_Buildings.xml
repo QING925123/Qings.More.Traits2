@@ -586,8 +586,8 @@
 						<productionDuration>600000</productionDuration><!-- 10天 = 600000 ticks -->
 						<ingredients>
 							<li><thingDef>QING_TraitDataPack_R</thingDef><count>3</count></li>
-							<li><thingDef>QING_CharacteristicMedia</thingDef><count>5</count></li>
-							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>3</count></li>
+							<li><thingDef>QING_CharacteristicMedia</thingDef><count>2</count></li>
+							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>1</count></li>
 							<li><thingDef>QING_AdvancedDataLogging</thingDef><count>10</count></li>
 						</ingredients>
 					</li>
@@ -601,8 +601,8 @@
 						<productionDuration>1200000</productionDuration><!-- 20天 = 1200000 ticks -->
 						<ingredients>
 							<li><thingDef>QING_TraitDataPack_SR</thingDef><count>3</count></li>
-							<li><thingDef>QING_CharacteristicMedia</thingDef><count>8</count></li>
-							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>3</count></li>
+							<li><thingDef>QING_CharacteristicMedia</thingDef><count>6</count></li>
+							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>2</count></li>
 							<li><thingDef>QING_AdvancedDataLogging</thingDef><count>15</count></li>
 						</ingredients>
 					</li>

@@ -24,8 +24,9 @@ namespace QING_Traits
         // 缓存技术融合特性定义
         private static readonly TraitDef technicalFusionTraitDef;
 
-        // 反射字段缓存
-        private static readonly FieldInfo pawnField;
+        // 使用 FieldRef 替代 FieldInfo，消除装箱开销，性能更好
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
 
         // 上次检查是否有技术融合特性的游戏刻
         private static int lastTechnicalFusionCheckTick = -1;
@@ -36,9 +37,6 @@ namespace QING_Traits
         // 静态构造函数初始化缓存
         static TechnicalFusion_EMPImmunity_Patch()
         {
-            // 缓存反射字段
-            pawnField = typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.NonPublic | BindingFlags.Instance);
-
             // 缓存技术融合特性定义（使用安全查找方式，避免Ideology DLC未安装时崩溃）
             technicalFusionTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_JSRH");
 
@@ -94,14 +92,8 @@ namespace QING_Traits
                     return true;
                 }
 
-                // 快速检查：如果反射字段不可用，直接返回
-                if (pawnField == null)
-                {
-                    return true;
-                }
-
-                // 获取Pawn对象（使用缓存的反射字段）
-                Pawn pawn = pawnField.GetValue(__instance) as Pawn;
+                // 获取Pawn对象（使用 FieldRef，性能更好）
+                Pawn pawn = pawnRef(__instance);
                 if (pawn?.story?.traits == null)
                 {
                     return true;

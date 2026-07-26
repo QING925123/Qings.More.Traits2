@@ -3,7 +3,7 @@
 	<!-- 
 额外说明：无
 
-
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
 -->
 	<!-- ===== 史诗特性 ===== -->
 	<TraitDef>
@@ -98,7 +98,7 @@
 		<degreeDatas>
 			<li>
 				<label>大巧若拙</label>
-				<description>{PAWN_nameDef}的工艺手法看似笨拙，却总能化腐朽为神奇。{PAWN_possessive}用生满老茧的双手打造出的器具，连最资深的工匠都难以模仿其中的精髓\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的工艺手法看似笨拙，却总能化腐朽为神奇。{PAWN_possessive}用生满老茧的双手打造出的器具，连最资深的工匠都难以模仿其中的精髓\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -170,7 +170,7 @@
 		<degreeDatas>
 			<li>
 				<label>营建之术</label>
-				<description>{PAWN_nameDef}能仅凭目测就搭起最稳固的房梁，{PAWN_possessive}建造的屋舍历经风雨仍屹立不倒。可当屋顶漏雨时，{PAWN_pronoun}宁可拆了重建也不愿修补——在{PAWN_nameDef}眼中，建筑就该像{PAWN_possessive}的性格一样干脆利落。\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}能仅凭目测就搭起最稳固的房梁，{PAWN_possessive}建造的屋舍历经风雨仍屹立不倒。可当屋顶漏雨时，{PAWN_pronoun}宁可拆了重建也不愿修补——在{PAWN_nameDef}眼中，建筑就该像{PAWN_possessive}的性格一样干脆利落。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟&lt;/color&gt;</description>
 				<statOffsets>
 					<ConstructSuccessChance>0.35</ConstructSuccessChance>
 					<!--建造成功几率-->
@@ -445,7 +445,7 @@
 		<degreeDatas>
 			<li>
 				<label>集约范式</label>
-				<description>集约范式是一种把“榨干每一滴价值”写进肌肉记忆的生产工艺或生存哲学。它的信徒，包括{PAWN_nameDef}本人，相信边缘世界已经瘦得只剩骨缝，想要活下去就得把骨头熬成汤。\n\n他们相信：慢，是让物品“物尽其用”的唯一通道；省下来的残渣，会在某天变成另一张椅子、另一把枪托。\n\n在聚居地，他们最看不惯潮涌范式的“蝗虫”，在集约人眼里简直是在透支明天的氧气\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;
+				<description>集约范式是一种把“榨干每一滴价值”写进肌肉记忆的生产工艺或生存哲学。它的信徒，包括{PAWN_nameDef}本人，相信边缘世界已经瘦得只剩骨缝，想要活下去就得把骨头熬成汤。\n\n他们相信：慢，是让物品“物尽其用”的唯一通道；省下来的残渣，会在某天变成另一张椅子、另一把枪托。\n\n在聚居地，他们最看不惯潮涌范式的“蝗虫”，在集约人眼里简直是在透支明天的氧气\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟&lt;/color&gt;
 				</description>
 				<statFactors>
 					<GlobalLearningFactor>0.9</GlobalLearningFactor>
@@ -624,7 +624,7 @@
 		<degreeDatas>
 			<li>
 				<label>铅火风暴</label>
-				<description>[PAWN_nameDef]将霰弹枪的使用技巧推向了某种极致。[PAWN_possessive]在射击瞬间同步施加的独特推力，配合精确的控枪手法，能在特定距离内形成高度集中的弹丸散布。处于这个致命范围内的目标，其身体组织会遭到毁灭性的同步冲击与撕裂。清理战场时，经常需要根据墙体或地面上留下的、由血雾和铅屑共同构成的破坏痕迹，来还原当时的目标位置与姿态。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」同“铅火风暴”组建火力网\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]将霰弹枪的使用技巧推向了某种极致。[PAWN_possessive]在射击瞬间同步施加的独特推力，配合精确的控枪手法，能在特定距离内形成高度集中的弹丸散布。处于这个致命范围内的目标，其身体组织会遭到毁灭性的同步冲击与撕裂。清理战场时，经常需要根据墙体或地面上留下的、由血雾和铅屑共同构成的破坏痕迹，来还原当时的目标位置与姿态。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」交叉火力网\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -666,7 +666,7 @@
 		<degreeDatas>
 			<li>
 				<label>自然调和</label>
-				<description>长期迁徙生活让{PAWN_nameDef}进化出惊人的适应力，{PAWN_possessive}的血管会根据外界温度自主收缩扩张。无论是极地勘探还是沙漠建设，{PAWN_pronoun}都能立即适应当地气候。\n\n&lt;color=#00FF00&gt; - 「命中」近战攻击敌人时有概率附加“烧伤”和“冻伤”&lt;/color&gt;</description>
+				<description>长期迁徙生活让{PAWN_nameDef}进化出惊人的适应力，{PAWN_possessive}的血管会根据外界温度自主收缩扩张。无论是极地勘探还是沙漠建设，{PAWN_pronoun}都能立即适应当地气候。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人时有概率附加“烧伤”和“冻伤”&lt;/color&gt;</description>
 				<statOffsets>
 					<ComfyTemperatureMax>35</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1345,7 +1345,7 @@
 		<degreeDatas>
 			<li>
 				<label>朽木生花</label>
-				<description>[PAWN_nameDef]曾被遗弃在一场瘟疫过后的乱葬岗中，与腐烂的尸体共度了七个日夜。当[PAWN_pronoun]最终爬出尸堆时，发现自己的双手所触之处，枯萎的草木竟抽出了嫩芽。\n\n&lt;color=#00FF00&gt;【技能】\n - 消耗自身有机物（营养值），令小范围植物瞬间成熟\n - 「免疫」肺腐病&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]曾被遗弃在一场瘟疫过后的乱葬岗中，与腐烂的尸体共度了七个日夜。当[PAWN_pronoun]最终爬出尸堆时，发现自己的双手所触之处，枯萎的草木竟抽出了嫩芽。\n\n&lt;color=#00FF00&gt;【技能】\n - 消耗自身有机物（营养值），令小范围植物瞬间成熟\n - 「免疫」肺腐病\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<PlantWorkSpeed>1.15</PlantWorkSpeed>
 					<!--种植速度系数-->
@@ -1367,7 +1367,15 @@
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
 			</li>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_NatureSpiritResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
 		</modExtensions>
+
 		<requiredWorkTags>
 			<li>PlantWork</li>
 		</requiredWorkTags>
@@ -1412,6 +1420,9 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_PCC</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
 		<degreeDatas>
 			<li>
 				<label>破城槌</label>
@@ -1423,4 +1434,39 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
+	<TraitDef>
+	    <forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<defName>QING_JXZ</defName>
+		<degreeDatas>
+			<li>
+				<label>缴械者</label>
+				<description>[PAWN_nameDef]非常善于近战的格斗擒拿技巧。能够在战斗中准确识别敌人的攻击空挡并击落敌人的武器。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器。（必须为人类）&lt;/color&gt;</description>
+				<skillGains>
+					<Melee>3</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>DropEquipment</effectType>
+						<chance>0.15</chance>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+						<targetRaceDefs>
+							<li>Human</li>
+						</targetRaceDefs>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+
 </Defs>

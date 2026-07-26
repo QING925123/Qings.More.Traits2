@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.Utilities
 {
@@ -113,9 +114,11 @@ namespace QING_Traits.Utilities
             // 从缓存中查找
             if (modCache.TryGetValue(normalizedId, out bool isLoaded))
             {
+                _hitCount++;
                 return isLoaded;
             }
 
+            _missCount++;
             // 缓存中没有，进行检测并缓存结果
             bool result = DetectMod(normalizedId);
             modCache[normalizedId] = result;
@@ -214,7 +217,7 @@ namespace QING_Traits.Utilities
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 模组缓存初始化失败: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 模组缓存初始化失败: {ex.Message}");
             }
         }
 
@@ -302,10 +305,93 @@ namespace QING_Traits.Utilities
             }
             catch (Exception ex)
             {
-                Log.Warning($"[QING_Traits] 检测模组 {normalizedId} 时发生错误: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] 检测模组 {normalizedId} 时发生错误: {ex.Message}");
                 return false;
             }
         }
+
+        #endregion
+
+        #region ICacheManager 桥接（接入统一缓存注册中心）
+
+        /// <summary>
+        /// 内部桥接实现，将静态 ModDetectionUtility 接入统一缓存管理体系
+        /// 通过反射被 CacheRegistry 自动发现并注册
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            /// <summary>
+            /// 缓存名称（用于调试输出）
+            /// </summary>
+            public string CacheName => "ModDetectionUtility_模组检测缓存";
+
+            /// <summary>
+            /// 缓存项数量
+            /// </summary>
+            public int ItemCount => modCache?.Count ?? 0;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            /// <summary>
+            /// 单例实例
+            /// </summary>
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            /// <summary>
+            /// 初始化缓存
+            /// </summary>
+            public void Initialize()
+            {
+                EnsureCacheInitialized();
+            }
+
+            /// <summary>
+            /// 清空所有缓存
+            /// </summary>
+            public void Clear()
+            {
+                ClearCache();
+            }
+
+            /// <summary>
+            /// 刷新所有缓存
+            /// </summary>
+            public void Refresh()
+            {
+                RefreshCache();
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中次数
+        /// </summary>
+        private static long _missCount = 0;
 
         #endregion
 
@@ -328,21 +414,21 @@ namespace QING_Traits.Utilities
         {
             EnsureCacheInitialized();
 
-            Log.Message("[QING_Traits] === 模组检测工具调试信息 ===");
-            Log.Message($"[QING_Traits] 缓存状态: {(cacheInitialized ? "已初始化" : "未初始化")}");
-            Log.Message($"[QING_Traits] 缓存模组数量: {modCache?.Count ?? 0}");
+            LogUtil.Message("[QING_Traits] === 模组检测工具调试信息 ===");
+            LogUtil.Message($"[QING_Traits] 缓存状态: {(cacheInitialized ? "已初始化" : "未初始化")}");
+            LogUtil.Message($"[QING_Traits] 缓存模组数量: {modCache?.Count ?? 0}");
 
-            Log.Message("[QING_Traits] DLC状态:");
-            Log.Message($"  - Biotech: {IsBiotechActive}");
-            Log.Message($"  - Royalty: {IsRoyaltyActive}");
-            Log.Message($"  - Ideology: {IsIdeologyActive}");
-            Log.Message($"  - Anomaly: {IsAnomalyActive}");
+            LogUtil.Message("[QING_Traits] DLC状态:");
+            LogUtil.Message($"  - Biotech: {IsBiotechActive}");
+            LogUtil.Message($"  - Royalty: {IsRoyaltyActive}");
+            LogUtil.Message($"  - Ideology: {IsIdeologyActive}");
+            LogUtil.Message($"  - Anomaly: {IsAnomalyActive}");
 
-            Log.Message("[QING_Traits] 已联动Mod状态:");
-            Log.Message($"  - Vanilla Skills Expanded: {IsVSELoaded}");
-            Log.Message($"  - Character Editor: {IsCharacterEditorLoaded}");
+            LogUtil.Message("[QING_Traits] 已联动Mod状态:");
+            LogUtil.Message($"  - Vanilla Skills Expanded: {IsVSELoaded}");
+            LogUtil.Message($"  - Character Editor: {IsCharacterEditorLoaded}");
 
-            Log.Message("[QING_Traits] === 调试信息结束 ===");
+            LogUtil.Message("[QING_Traits] === 调试信息结束 ===");
         }
 
         #endregion

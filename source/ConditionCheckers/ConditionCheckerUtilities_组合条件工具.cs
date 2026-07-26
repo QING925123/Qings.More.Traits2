@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -74,7 +74,7 @@ namespace QING_Traits.ConditionCheckers
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 检测器 {checker.CheckerId} 执行异常: {ex.Message}");
+                    LogUtil.Error($"[QING_Traits] 检测器 {checker.CheckerId} 执行异常: {ex.Message}");
                     results.Add((checker, false));
                 }
             }
@@ -497,7 +497,7 @@ namespace QING_Traits.ConditionCheckers
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 注册检测器失败: {checker.CheckerId} - {ex.Message}");
+                    LogUtil.Error($"[QING_Traits] 注册检测器失败: {checker.CheckerId} - {ex.Message}");
                 }
             }
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -60,7 +60,7 @@ namespace QING_Traits
 
                 if (candidates.Count == 0)
                 {
-                    Log.Warning("[QING_Traits] 特性磁盘生成失败：没有找到符合条件的特性候选");
+                    LogUtil.Warning("[QING_Traits] 特性磁盘生成失败：没有找到符合条件的特性候选");
                     return;
                 }
 
@@ -72,7 +72,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 特性磁盘生成异常: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 特性磁盘生成异常: {ex.Message}");
             }
         }
 
@@ -503,7 +503,7 @@ namespace QING_Traits
                 historical: true
             );
 
-            Log.Message("[QING_Traits] 特性磁盘使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
+            LogUtil.Message("[QING_Traits] 特性磁盘使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         /// <summary>

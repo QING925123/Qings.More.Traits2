@@ -1,61 +1,78 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 死亡效果管理器使用说明 ============================================= -->
-<!-- 
-死亡效果管理器使用方法：
+<!--
+	================================================================================
+	HediffCompProperties_DeathEffectManager 死亡效果管理器组件
+	================================================================================
+	角色死亡时触发一系列效果（爆炸、施加Hediff、心情、视觉特效等）。
 
-1. 爆炸效果 (DeathEffect_Explosion)
-   <li Class="QING_Traits.DeathEffect_Explosion">
-       <radius>3.5</radius>        爆炸半径 
-       <damage>40</damage>        爆炸伤害 
-       <fireChance>0.3</fireChance> 起火概率
-       <explosionSound>Explosion_Bomb</explosionSound>  爆炸音效
-       <damageType>Bomb</damageType>  伤害类型
-   </li>
+	【顶层配置】
+	deathEffects              List(DeathEffectBase) - 死亡效果列表
+	statusLabel               string     - 自定义面板状态文本，空=自动生成
 
-2. 状态效果 (DeathEffect_Status)
-   <li Class="QING_Traits.DeathEffect_Status">
-       <hediffDef>ToxicBuildup</hediffDef>  状态定义
-       <radius>5</radius>               影响半径 
-       <severity>0.5</severity>        严重程度 
-       <affectEnemiesOnly>true</affectEnemiesOnly> 是否只影响敌人
-       <affectAlliesOnly>false</affectAlliesOnly> 是否只影响友方 
-       <affectOrganicsOnly>false</affectOrganicsOnly> 是否只影响有机生物（排除机械族）
-   </li>
+	支持以下效果类型，每个效果可选的公共字段：
+	  label                     string   - 效果类型标签（用于状态显示）
 
-3. 心情效果 (DeathEffect_Mood)
-   <li Class="QING_Traits.DeathEffect_Mood">
-       <thoughtDef>QING_Thought_DivineIntervention</thoughtDef> 心情定义 
-       <moodOffset>10</moodOffset>        心情偏移值 
-       <radius>10</radius>                 影响半径 
-       <affectFriendlyOnly>true</affectFriendlyOnly>  是否只影响友方 
-       <durationDays>1</durationDays>    持续时间（天） 
-   </li>
+	【爆炸效果 DeathEffect_Explosion】
+	radius                    float      - 爆炸半径 [3]
+	damage                    int        - 爆炸伤害 [30]
+	fireChance                float      - 起火概率 0~1 [0]
+	explosionSound            SoundDef   - 爆炸音效
+	damageType                DamageDef  - 伤害类型，默认Bomb
 
-4. 视觉效果 (DeathEffect_Visual)
-   基础配置：
-   <li Class="QING_Traits.DeathEffect_Visual">
-       <effectType>Gas</effectType>      效果类型：Gas, Foam, Explosion, Smoke, Custom
-       <radius>3</radius>                效果半径（格）
-       <duration>5</duration>           持续时间（秒，仅对Effecter有效）
-       <intensity>1</intensity>          效果强度（影响粒子数量）
-       <enabled>true</enabled>           是否启用效果
-   </li>
-   
-   高级配置（可选）：
-   <useFilth>false</useFilth>           是否使用Filth（地面污渍）效果
-   <effecterDef>ToxGasReleasing</effecterDef>  自定义Effecter定义名称
-   <filthDef>Filth_Slime</filthDef>     自定义Filth定义名称
-   
-   效果类型说明：
-   - Gas: 毒气效果，默认使用Effecter，可通过useFilth切换为Filth
-   - Foam: 泡沫效果，默认使用Filth（黏液）
-   - Explosion: 爆炸效果，使用Effecter
-   - Smoke: 烟雾效果，默认使用Effecter，可通过useFilth切换为Filth
-   - Custom: 自定义效果，需指定effecterDef或filthDef
-   
-   常用Filth定义：Filth_Slime（黏液）、Filth_Ash（灰烬）、Filth_Dirt（泥土）
-   常用Effecter定义：ToxGasReleasing（毒气）、Smoke（烟雾）、Explosion（爆炸）
+	【状态效果 DeathEffect_Status】- 范围内角色施加Hediff
+	hediffDef                 HediffDef  - 要施加的Hediff定义（必填）
+	radius                    float      - 影响半径 [5]
+	severity                  float      - 严重度 [0.5]
+	affectEnemiesOnly         bool       - 仅影响敌人 [false]
+	affectAlliesOnly          bool       - 仅影响友方 [false]
+	affectOrganicsOnly        bool       - 仅影响有机生物（排除机械族）[false]
 
+	【心情效果 DeathEffect_Mood】- 范围内角色添加心情想法
+	thoughtDef                ThoughtDef - 心情想法定义（必填）
+	moodOffset                int        - 心情偏移值 [10]
+	radius                    float      - 影响半径 [10]
+	affectFriendlyOnly        bool       - 仅影响友方 [true]
+	durationDays              int        - 持续时间（天）[1]
+
+	【视觉效果 DeathEffect_Visual】
+	effectType                string     - 效果类型 [Gas]
+	  Gas     - 毒气，默认Effecter，useFilth=true切换为Filth
+	  Foam    - 泡沫，默认Filth
+	  Explosion- 爆炸，默认使用Effecter
+	  Smoke   - 烟雾，默认Effecter，useFilth=true切换为Filth
+	  Custom  - 自定义，需指定effecterDef或filthDef
+	radius                    float      - 效果半径 [3]
+	duration                  float      - 持续时间（秒），仅Effecter有效 [5]
+	intensity                 float      - 效果强度，影响粒子/Filth数量 [1]
+	color                     string     - 效果颜色 R,G,B,A ["1.0,1.0,1.0,1.0"]
+	enabled                   bool       - 是否启用 [false]
+	effecterDef               string     - 自定义Effecter定义名（Custom模式用）
+	filthDef                  string     - 自定义Filth定义名（Custom模式用）
+	useFilth                  bool       - 是否使用Filth替代Effecter [false]
+
+	配置示例（死亡时爆炸 + 毒气 + 施加中毒状态）：
+	<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+		<deathEffects>
+			<li Class="QING_Traits.DeathEffect_Explosion">
+				<radius>4.5</radius>
+				<damage>50</damage>
+				<fireChance>0.5</fireChance>
+				<damageType>Bomb</damageType>
+			</li>
+			<li Class="QING_Traits.DeathEffect_Status">
+				<hediffDef>ToxicBuildup</hediffDef>
+				<radius>5</radius>
+				<severity>0.15</severity>
+				<affectEnemiesOnly>true</affectEnemiesOnly>
+			</li>
+			<li Class="QING_Traits.DeathEffect_Visual">
+				<effectType>Gas</effectType>
+				<radius>5</radius>
+				<duration>20</duration>
+				<enabled>true</enabled>
+			</li>
+		</deathEffects>
+	</li>
 -->
 <Defs>
 	<HediffDef>

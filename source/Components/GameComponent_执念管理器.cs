@@ -90,23 +90,27 @@ namespace QING_Traits
             destroyed = false;
         }
 
-        /// <summary>
-        /// 每个游戏tick调用
-        /// 按固定间隔执行执念状态检测
-        /// </summary>
-        public override void GameComponentTick()
-        {
-            base.GameComponentTick();
+        #region 统一调度器入口
 
-            // 安全检查：定义必须存在
+        /// <summary>
+        /// 由 UnifiedTickScheduler 每2500tick调用
+        /// 替代原来的 GameComponentTick
+        /// </summary>
+        public static void DoTick()
+        {
+            Current.Game?.GetComponent<GameComponent_BJ_执念管理器>()?.DoTickInternal();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 内部Tick逻辑
+        /// </summary>
+        private void DoTickInternal()
+        {
             if (obsessionDef == null)
                 return;
 
-            // 按固定间隔检测
-            if (Find.TickManager.TicksGame % CHECK_INTERVAL != 0)
-                return;
-
-            // 执行全局执念状态检测
             CheckAllObsessions();
         }
 

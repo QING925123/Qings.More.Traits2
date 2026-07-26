@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -156,13 +156,13 @@ namespace QING_Traits
                         // 输出调试日志
                         if (Qing_Mod.Settings.ShowDebugLog)
                         {
-                            Log.Message($"[QING_Traits] 特性遗传: {baby.Name} 遗传了特性 {trait.Label}");
+                            LogUtil.Message($"[QING_Traits] 特性遗传: {baby.Name} 遗传了特性 {trait.Label}");
                         }
                     }
                 }
                 catch (System.Exception ex)
                 {
-                    Log.Warning($"[QING_Traits] 特性遗传失败: {trait.def.defName} - {ex.Message}");
+                    LogUtil.Warning($"[QING_Traits] 特性遗传失败: {trait.def.defName} - {ex.Message}");
                 }
             }
         }

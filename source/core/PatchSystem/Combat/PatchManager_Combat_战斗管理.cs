@@ -312,7 +312,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 if (__instance.CasterPawn != null && target.Thing is Pawn targetPawn)
                 {
                     // 尝试触发攻击效果
-                    TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true);
+                    TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true, __result.totalDamageDealt);
                 }
             }
         }
@@ -348,7 +348,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                     }
 
                     // 尝试触发攻击效果
-                    TryTriggerAttackEffect(instigatorPawn, targetPawn, false);
+                    TryTriggerAttackEffect(instigatorPawn, targetPawn, false, __result.totalDamageDealt);
                 }
             }
         }
@@ -360,7 +360,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
     /// 整个方法体用try-catch包裹，防止CompProperties_TraitAttackEffect或TryApplyEffects内部抛异常
     /// 导致整个伤害流程中断（此方法被近战/远程伤害补丁调用，异常会阻断原版伤害逻辑）。
     /// </summary>
-    public static void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
+    public static void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack, float damageAmount = 0f)
     {
         // 用try-catch包裹整个方法体：防止内部任何组件的异常导致伤害流程中断
         try
@@ -404,7 +404,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 // 尝试应用效果（单个特性的效果失败不影响其他特性）
                 try
                 {
-                    tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
+                    tempComp.TryApplyEffects(target, instigator, isMeleeAttack, damageAmount);
                 }
                 catch (Exception ex)
                 {

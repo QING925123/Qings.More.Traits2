@@ -45,9 +45,9 @@
 		<degreeDatas>
 			<li>
 				<label>物我同心</label>
-				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 机械师网络成员&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
-					<WorkSpeedGlobal>-0.5</WorkSpeedGlobal>
+					<WorkSpeedGlobal>-0.6</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
 					<WorkSpeedGlobalOffsetMech>0.45</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->
@@ -145,5 +145,46 @@
 				</abilities>
 			</li>
 		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_SZMY</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>始祖末裔</label>
+				<description>[PAWN_nameDef]是始祖血脉的最后一条分支。当血猎舰队攻破血族最后的堡垒时，[PAWN_pronoun]的兄弟姐妹们一个接一个地在黎明中被烧成灰烬。始祖在最后一刻将自己的心脏挖出来塞进了[PAWN_possessive]的胸膛，一颗跳动了上万年的古老心脏，承载着一个濒危种族的全部希望。然后，始祖把[PAWN_pronoun]推进了逃生舱，自己在堡垒的大门前化为了灰烬。[PAWN_pronoun]在这颗边缘世界上醒来时，新的征程开始了。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人回复3点基础生命值 + 「命中」造成伤害25%的额外生命值。（单次攻击最多回复25点生命值）\n - 如果自身为血族每次攻击获得1点血原质。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<skillGains>
+					<Melee>6</Melee>
+					<Medicine>4</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>LifeSteal</effectType>
+						<lifeStealMode>Mixed</lifeStealMode>
+						<lifeStealFlatAmount>3</lifeStealFlatAmount>
+						<lifeStealDamagePercent>0.25</lifeStealDamagePercent>
+						<lifeStealMaxPerHit>25</lifeStealMaxPerHit>
+						<lifeStealHemogenFlatAmount>1</lifeStealHemogenFlatAmount>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+					</li>
+				</hediffEffects>
+			</li>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一位始祖末裔的伟大血脉"{PAWN}"降临了你的殖民地</messageText>
+				<messageKey>QING_XueMo_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 	</TraitDef>
 </Defs>

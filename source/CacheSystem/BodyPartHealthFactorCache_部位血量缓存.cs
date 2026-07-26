@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
 using RimWorld;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.Patches
 {
@@ -30,6 +31,81 @@ namespace QING_Traits.Patches
     /// </summary>
     public static class BodyPartHealthFactorCache
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 桥接静态缓存类与统一缓存管理接口
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            public string CacheName => "BodyPartHealthFactorCache";
+
+            // ConditionalWeakTable 无法直接获取数量，返回有效因子计数
+            public int ItemCount => _validFactorCount;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            public void Initialize()
+            {
+                // 懒加载，首次使用时自动初始化
+            }
+
+            public void Clear()
+            {
+                // V2.1 优化：使用版本号机制实现逻辑清空
+                // 虽然 ConditionalWeakTable 没有 Clear 方法，
+                // 但通过版本号 +1，可以让所有已有条目下次访问时自动重建
+                // 旧条目会在 Pawn 被 GC 回收时自动清理
+                _cacheVersion++;
+                _hasAnyCachedFactors = false;
+                _validFactorCount = 0;
+            }
+
+            public void Refresh()
+            {
+                Clear();
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中次数
+        /// </summary>
+        private static long _missCount = 0;
+
+        #endregion
+
         #region 常量定义
 
         private const float MinFactor = 0.05f;
@@ -51,6 +127,12 @@ namespace QING_Traits.Patches
             public float Value = 1f;
 
             public bool Initialized;
+
+            /// <summary>
+            /// 缓存版本号，用于全局清缓存
+            /// 与全局 _cacheVersion 不匹配时视为失效
+            /// </summary>
+            public int Version;
         }
 
         /// <summary>
@@ -75,6 +157,13 @@ namespace QING_Traits.Patches
         /// </summary>
         private static int _validFactorCount;
 
+        /// <summary>
+        /// 全局缓存版本号
+        /// Clear 时版本号 +1，所有已有缓存条目自动失效
+        /// 解决 ConditionalWeakTable 无法 Clear 的问题
+        /// </summary>
+        private static int _cacheVersion = 0;
+
         public static bool HasAnyCachedFactors => _hasAnyCachedFactors;
 
         #endregion
@@ -92,16 +181,44 @@ namespace QING_Traits.Patches
         {
             factor = 1f;
 
-            if (pawn == null || pawn.Destroyed) return false;
+            if (pawn == null) return false;
+
+            // 🛠️ 修复计数器漂移：检测已销毁/已死的 Pawn，清理缓存计数器
+            if (pawn.Destroyed)
+            {
+                if (FactorCache.TryGetValue(pawn, out var destroyedCache) && destroyedCache.Initialized)
+                {
+                    if (!Mathf.Approximately(ClampFactor(destroyedCache.Value), 1f))
+                    {
+                        _validFactorCount--;
+                    }
+                    destroyedCache.Initialized = false;
+                    destroyedCache.Value = 1f;
+                    _hasAnyCachedFactors = _validFactorCount > 0;
+                }
+                return false;
+            }
 
             var cache = FactorCache.GetOrCreateValue(pawn);
 
-            if (!cache.Initialized)
+            // 版本号不匹配说明缓存已被全局清空，需要重新计算
+            bool versionMatch = cache.Version == _cacheVersion;
+
+            if (cache.Initialized && versionMatch)
             {
+                _hitCount++;
+            }
+            else
+            {
+                _missCount++;
+                float oldValue = cache.Value;
+                bool wasInitialized = cache.Initialized && versionMatch;
+
                 cache.Value = CalculateFactor(pawn);
                 cache.Initialized = true;
+                cache.Version = _cacheVersion;
 
-                UpdateValidFactorCount(cache.Value, wasPreviouslyInitialized: false);
+                UpdateValidFactorCountForSet(cache.Value, oldValue, wasInitialized);
             }
 
             factor = ClampFactor(cache.Value);
@@ -134,11 +251,12 @@ namespace QING_Traits.Patches
 
             var cache = FactorCache.GetOrCreateValue(pawn);
 
-            bool wasInitialized = cache.Initialized;
+            bool wasInitialized = cache.Initialized && cache.Version == _cacheVersion;
             float oldValue = cache.Value;
 
             cache.Value = CalculateFactor(pawn);
             cache.Initialized = true;
+            cache.Version = _cacheVersion;
 
             UpdateValidFactorCountForSet(cache.Value, oldValue, wasInitialized);
         }
@@ -153,7 +271,7 @@ namespace QING_Traits.Patches
             {
                 var cache = FactorCache.GetOrCreateValue(pawn);
 
-                if (cache.Initialized && !Mathf.Approximately(ClampFactor(cache.Value), 1f))
+                if (cache.Initialized && cache.Version == _cacheVersion && !Mathf.Approximately(ClampFactor(cache.Value), 1f))
                 {
                     _validFactorCount--;
                 }

@@ -67,7 +67,7 @@ namespace QING_Traits
         /// <returns>找到的所有匹配建筑列表（可能为空但不会为null）</returns>
         public static List<T> FindAdjacentBuildings<T>(Thing center) where T : Building
         {
-            List<T> results = new List<T>();
+            List<T> results = [];
             if (center == null || center.Map == null) return results;
 
             foreach (IntVec3 cell in GenAdj.CellsAdjacent8Way(center))

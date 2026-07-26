@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>超载核心</label>
-				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【状态】 - 机械师网络成员\n - 【技能】\n使机械体超载工作&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【状态】 - 「羁绊」机械师网络\n - 【技能】\n使机械体超载工作&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobalOffsetMech>10</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->

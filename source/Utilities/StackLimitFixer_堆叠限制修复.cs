@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -51,13 +51,13 @@ namespace QING_Traits
                             targetMethod,
                             postfix: new HarmonyMethod(typeof(StackLimitFixer), nameof(OgreStack_Postfix))
                         );
-                        Log.Message("[QING_Traits] Detected OgreStack. Applied compatibility patch to prevent item stacking.");
+                        LogUtil.Message("[QING_Traits] Detected OgreStack. Applied compatibility patch to prevent item stacking.");
                     }
                 }
             }
             catch (Exception ex)
             {
-                Log.Warning($"[QING_Traits] Failed to patch OgreStack: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] Failed to patch OgreStack: {ex.Message}");
             }
         }
 
@@ -85,7 +85,7 @@ namespace QING_Traits
 
             if (anyChanged)
             {
-                Log.Message($"[QING_Traits] Stack limits enforced to 1 by {source}.");
+                LogUtil.Message($"[QING_Traits] Stack limits enforced to 1 by {source}.");
             }
         }
     }

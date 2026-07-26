@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -30,7 +30,7 @@ namespace QING_Traits.PatchSystem
         /// </summary>
         static PatchRegistry()
         {
-            Log.Message("[QING PatchRegistry] 开始初始化...");
+            LogUtil.Message("[QING PatchRegistry] 开始初始化...");
             harmony = new Harmony("Q.M.Patch");
 
             // 自动发现并注册所有补丁模块
@@ -40,7 +40,7 @@ namespace QING_Traits.PatchSystem
             harmony.PatchAll();
             
             // 输出补丁注册信息
-            Log.Message("[QING PatchRegistry] 已自动注册所有 Harmony 补丁");
+            LogUtil.Message("[QING PatchRegistry] 已自动注册所有 Harmony 补丁");
         }
 
         /// <summary>
@@ -72,15 +72,15 @@ namespace QING_Traits.PatchSystem
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[PatchRegistry] 创建模块实例失败 {type.Name}: {ex.Message}");
+                        LogUtil.Error($"[PatchRegistry] 创建模块实例失败 {type.Name}: {ex.Message}");
                     }
                 }
 
-                Log.Message($"[PatchRegistry] 成功注册 {registeredModules.Count} 个补丁模块");
+                LogUtil.Message($"[PatchRegistry] 成功注册 {registeredModules.Count} 个补丁模块");
             }
             catch (Exception ex)
             {
-                Log.Error($"[PatchRegistry] 发现模块时出错: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 发现模块时出错: {ex.Message}");
             }
         }
 
@@ -99,7 +99,7 @@ namespace QING_Traits.PatchSystem
 
                 if (Qing_Mod.Settings?.ShowDebugLog == true)
                 {
-                    Log.Message($"[PatchRegistry] 已注册模块: {module.ModuleName}");
+                    LogUtil.Message($"[PatchRegistry] 已注册模块: {module.ModuleName}");
                 }
             }
         }
@@ -119,7 +119,7 @@ namespace QING_Traits.PatchSystem
 
                 if (Qing_Mod.Settings?.ShowDebugLog == true)
                 {
-                    Log.Message($"[PatchRegistry] 已反注册模块: {module.ModuleName}");
+                    LogUtil.Message($"[PatchRegistry] 已反注册模块: {module.ModuleName}");
                 }
             }
         }

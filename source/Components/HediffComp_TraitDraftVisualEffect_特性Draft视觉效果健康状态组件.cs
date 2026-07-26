@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -261,7 +261,7 @@ namespace QING_Traits
             }
             catch (System.Exception ex)
             {
-                Log.Error($"创建特性征召连接线失败: {ex.Message}");
+                LogUtil.Error($"创建特性征召连接线失败: {ex.Message}");
             }
         }
 

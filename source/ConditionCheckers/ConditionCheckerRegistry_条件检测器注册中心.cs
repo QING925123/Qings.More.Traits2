@@ -46,19 +46,19 @@ namespace QING_Traits.ConditionCheckers
         {
             if (checker == null)
             {
-                Log.Warning("[ConditionCheckerRegistry] 尝试注册空的检测器");
+                LogUtil.Warning("[ConditionCheckerRegistry] 尝试注册空的检测器");
                 return false;
             }
 
             if (string.IsNullOrEmpty(checker.CheckerId))
             {
-                Log.Warning("[ConditionCheckerRegistry] 检测器ID不能为空");
+                LogUtil.Warning("[ConditionCheckerRegistry] 检测器ID不能为空");
                 return false;
             }
 
             if (allCheckers.ContainsKey(checker.CheckerId))
             {
-                Log.Warning($"[ConditionCheckerRegistry] 检测器ID '{checker.CheckerId}' 已存在，将被覆盖");
+                LogUtil.Warning($"[ConditionCheckerRegistry] 检测器ID '{checker.CheckerId}' 已存在，将被覆盖");
                 Unregister(checker.CheckerId);
             }
 
@@ -182,7 +182,7 @@ namespace QING_Traits.ConditionCheckers
             var checker = GetChecker(checkerId);
             if (checker == null)
             {
-                Log.Warning($"[ConditionCheckerRegistry] 未找到检测器: {checkerId}");
+                LogUtil.Warning($"[ConditionCheckerRegistry] 未找到检测器: {checkerId}");
                 return false;
             }
 
@@ -342,6 +342,12 @@ namespace QING_Traits.ConditionCheckers
         {
             // 时段检测器
             Register(new PawnTimeOfDayChecker());
+
+            // 饮食状态检测器（注册默认模式，其他模式通过动态参数创建）
+            Register(new PawnDietChecker());
+
+            // 环境污染检测器（Biotech DLC）
+            Register(new PawnPollutionChecker());
         }
 
         /// <summary>

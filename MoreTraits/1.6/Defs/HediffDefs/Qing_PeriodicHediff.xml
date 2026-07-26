@@ -1,29 +1,50 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-赋予健康状态组件功能说明：
+	================================================================================
+	HediffCompProperties_QING_GiveHediff 周期赋予健康状态/灵感组件
+	================================================================================
+	周期性为 Pawn 赋予指定的健康状态或灵感。
 
-配置参数说明：
-- hediffDef：目标健康状态的DefName
-- inspirationDef：目标灵感的DefName（如果设置，则忽略hediffDef）
-- intervalTicks：触发间隔（Tick），60Tick=1秒，60000Tick=1天
-- durationTicks：持续时间（Tick），-1=永久，0=使用默认持续时间（仅适用于健康状态）
-- severity：状态严重度，默认为1.0（仅适用于健康状态）
-- inspirationChance：触发灵感的概率（0-1之间），默认为1.0（仅适用于灵感触发）
-- removeOldHediff：是否移除旧状态，true/false（仅适用于健康状态）
-- showMessage：是否显示消息，true/false
-- messageKey：消息翻译key（可选，与messageText二选一）
-- messageText：直接显示的消息文本（自然语言，优先于messageKey，可选）
-- targetBodyPart：目标身体部位DefName（可选，仅适用于健康状态）
-- weight：权重（用于随机选择模式），数值越大被选中的概率越高，默认1.0
-- useRandomSelection：是否启用随机选择模式，启用后将与相同间隔时间的其他配置共享计时器并按权重随机选择，默认false
+	【配置参数】
+	hediffGiveConfigs         List(HediffGiveConfig) - 赋予配置列表
 
-随机选择模式说明：
-- 当多个配置设置相同的intervalTicks且useRandomSelection=true时，它们会组成一个随机选择组
-- 同组配置共享一个计时器，计时器到期时根据权重随机选择一个配置触发
-- 权重计算：单个配置的概率 = 该配置权重 / 组内总权重
-- 示例：权重0.5和0.5各占50%概率，权重1.0和2.0分别占33.3%和66.7%概率
-- 未启用随机选择的配置仍然独立计时和触发
+	每项配置：
+	  基础
+	  hediffDef                 HediffDef    - 要赋予的健康状态定义（与inspirationDef二选一）
+	  inspirationDef            InspirationDef - 要触发的灵感定义（设置后忽略hediffDef）
+	  intervalTicks             int          - 触发间隔（tick）[600]
 
+	  状态参数
+	  durationTicks             int          - 持续时间，-1=永久 [ -1]
+	  severity                  float        - 严重度 [1.0]
+	  targetBodyPart            BodyPartDef  - 目标身体部位（可选）
+	  removeOldHediff           bool         - 赋予前移除旧的同名状态 [true]
+
+	  灵感参数
+	  inspirationChance         float        - 触发灵感概率 0~1 [1.0]
+
+	  消息
+	  showMessage               bool         - 触发时显示消息 [false]
+	  messageKey                string       - 消息翻译key（与messageText二选一）
+	  messageText               string       - 直接文本消息（优先级高于messageKey）
+
+	  随机选择
+	  useRandomSelection        bool         - 启用随机选择模式 [false]
+	  weight                    float        - 随机权重，数值越高概率越大 [1.0]
+
+	配置示例（每1天随机赋予一种药剂状态）：
+	<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
+		<hediffGiveConfigs>
+			<li>
+				<hediffDef>Mysteriouspotion_HeartEnergyPotion</hediffDef>
+				<intervalTicks>60000</intervalTicks>
+				<durationTicks>60000</durationTicks>
+				<severity>1.0</severity>
+				<removeOldHediff>true</removeOldHediff>
+				<useRandomSelection>true</useRandomSelection>
+			</li>
+		</hediffGiveConfigs>
+	</li>
 -->
 <Defs>
 	<HediffDef>

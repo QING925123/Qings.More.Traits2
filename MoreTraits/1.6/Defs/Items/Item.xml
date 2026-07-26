@@ -37,5 +37,36 @@
     </stuffProps>
   </ThingDef>
   
+  	<!-- 青的更多特性说明书 -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>QING_GlossaryBook</defName>
+		<label>青的更多特性说明书</label>
+		<description>一本详尽的模组说明书，包含特性图鉴、词条词典、背景设定及作者信息。\n\n内含完整目录导航，助你快速查阅所需内容。</description>
+		<graphicData>
+			<texPath>Things/GlossaryBook</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(0.8, 0.8)</drawSize>
+		</graphicData>
+
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<useHitPoints>false</useHitPoints>
+		<statBases>
+			<MarketValue>1</MarketValue>
+			<Mass>0.5</Mass>
+			<Flammability>0</Flammability>
+		</statBases>
+
+		<thingCategories>
+			<li>Books</li>
+		</thingCategories>
+		<tradeability>None</tradeability>
+
+		<!-- 自定义组件：提供「阅读」Gizmo -->
+		<comps>
+			<li Class="QING_Traits.CompProperties_GlossaryBook"/>
+		</comps>
+	</ThingDef>
    
 </Defs>

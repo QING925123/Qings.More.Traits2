@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.TraitRaritySystem
 {
@@ -9,6 +10,75 @@ namespace QING_Traits.TraitRaritySystem
     /// </summary>
     public static class TraitRarityDefCache
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 桥接静态缓存类与统一缓存管理接口
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            public string CacheName => "TraitRarityDefCache";
+
+            public int ItemCount => cache?.Count ?? 0;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            public void Initialize()
+            {
+                TraitRarityDefCache.Initialize();
+            }
+
+            public void Clear()
+            {
+                TraitRarityDefCache.Clear();
+            }
+
+            public void Refresh()
+            {
+                Clear();
+                Initialize();
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中次数
+        /// </summary>
+        private static long _missCount = 0;
+
+        #endregion
+
         /// <summary>
         /// 稀有度类型到定义的映射缓存
         /// </summary>
@@ -56,9 +126,11 @@ namespace QING_Traits.TraitRaritySystem
             // 尝试从缓存获取
             if (cache.TryGetValue(rarity, out TraitRarityDef def))
             {
+                _hitCount++;
                 return def;
             }
 
+            _missCount++;
             // 如果缓存中没有，尝试重新查找（可能动态添加了新的定义）
             foreach (TraitRarityDef d in DefDatabase<TraitRarityDef>.AllDefs)
             {

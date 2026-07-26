@@ -6,7 +6,7 @@
 		<degreeDatas>
 			<li>
 				<label>先驱</label>
-				<description>[PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」触发文化改革（仅在演进模式下生效）&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」触发文化改革（仅在演进模式下生效）\n - 远程「命中」敌人8次，触发一次造成25点爆炸伤害的落雷。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -35,6 +35,31 @@
 						<messageType>Positive</messageType>
 					</li>
 				</ritualEffects>
+			</li>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>QING_ThunderMark</hediffDefName>
+						<chance>1.0</chance>
+						<rangedOnly>true</rangedOnly>
+						<enemiesOnly>true</enemiesOnly>
+						<!-- 阈值模式：远程攻击8次后触发 -->
+						<hitCountThreshold>8</hitCountThreshold>
+						<!-- 触发时造成25点Bomb伤害 -->
+						<triggerDamage>25</triggerDamage>
+						<triggerDamageDef>Bomb</triggerDamageDef>
+						<!-- 单体落雷，不溅射 -->
+						<triggerExplosionRadius>0</triggerExplosionRadius>
+						<!-- 视觉特效：天雷+闪光+火花 -->
+						<triggerLightningStrike>true</triggerLightningStrike>
+						<triggerFleckDef>ExplosionFlash</triggerFleckDef>
+						<triggerFleckScale>8</triggerFleckScale>
+						<triggerSparks>true</triggerSparks>
+						<triggerSmoke>false</triggerSmoke>
+						<!-- 重置计数器，可循环触发 -->
+						<resetHitCounter>true</resetHitCounter>
+					</li>
+				</hediffEffects>
 			</li>
 		</modExtensions>
 

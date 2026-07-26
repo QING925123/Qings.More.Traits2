@@ -189,4 +189,8 @@
 	<!-- 活体数据采集手术 / Live Data Extraction Surgery -->
 	<QING_ExtractLiveData_Success>成功从 {0} 身上采集了活体数据，获得15点特性修饰数据。</QING_ExtractLiveData_Success>
 	<QING_ExtractLiveData_Failed>从 {0} 身上采集活体数据失败，目标存活但受到严重伤害。</QING_ExtractLiveData_Failed>
+
+	<!-- 青的更多特性说明书 / Glossary Book -->
+	<QING_GlossaryBook_ReadLabel>阅读</QING_GlossaryBook_ReadLabel>
+	<QING_GlossaryBook_ReadDesc>打开「青的更多特性说明书」，查看词条说明与模组信息</QING_GlossaryBook_ReadDesc>
 </LanguageData>

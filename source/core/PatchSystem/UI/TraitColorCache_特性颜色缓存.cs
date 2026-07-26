@@ -2,6 +2,7 @@ using RimWorld;
 using Verse;
 using System.Collections.Generic;
 using UnityEngine;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.PatchSystem.UI
 {
@@ -10,6 +11,77 @@ namespace QING_Traits.PatchSystem.UI
     /// </summary>
     public static class TraitColorCache
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 桥接静态缓存类与统一缓存管理接口
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            public string CacheName => "TraitColorCache";
+
+            public int ItemCount => traitColorCache?.Count ?? 0;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            public void Initialize()
+            {
+                UpdateCache();
+            }
+
+            public void Clear()
+            {
+                traitColorCache?.Clear();
+                cacheInitialized = false;
+                lastCacheUpdateTick = 0;
+            }
+
+            public void Refresh()
+            {
+                Clear();
+                UpdateCache();
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中次数
+        /// </summary>
+        private static long _missCount = 0;
+
+        #endregion
+
         /// <summary>
         /// 特性颜色缓存
         /// </summary>
@@ -41,15 +113,35 @@ namespace QING_Traits.PatchSystem.UI
             }
             catch (System.Exception ex)
             {
-                Verse.Log.Warning($"[QING_Traits] 颜色缓存初始化失败: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] 颜色缓存初始化失败: {ex.Message}");
                 traitColorCache = [];
             }
+        }
+
+        /// <summary>
+        /// 清除颜色缓存
+        /// 当颜色设置变更时调用，确保下次访问时重新计算颜色
+        /// </summary>
+        public static void ClearCache()
+        {
+            traitColorCache?.Clear();
+            cacheInitialized = false;
+            lastCacheUpdateTick = 0;
         }
 
         /// <summary>
         /// 更新缓存
         /// </summary>
         public static void UpdateCache()
+        {
+            UpdateCache(false);
+        }
+
+        /// <summary>
+        /// 更新缓存
+        /// </summary>
+        /// <param name="forceUpdate">是否强制更新，忽略时间间隔限制</param>
+        public static void UpdateCache(bool forceUpdate)
         {
             try
             {
@@ -63,7 +155,7 @@ namespace QING_Traits.PatchSystem.UI
                 if (Find.TickManager != null)
                 {
                     currentTick = Find.TickManager.TicksGame;
-                    if (currentTick - lastCacheUpdateTick < CACHE_UPDATE_INTERVAL && cacheInitialized)
+                    if (!forceUpdate && currentTick - lastCacheUpdateTick < CACHE_UPDATE_INTERVAL && cacheInitialized)
                         canUpdate = false;
                 }
                 else
@@ -86,18 +178,27 @@ namespace QING_Traits.PatchSystem.UI
                         if (traitDef == null || string.IsNullOrEmpty(traitDef.defName))
                             continue;
 
-                        // 尝试获取特性的颜色配置
-                        Color color = GetTraitDefColor(traitDef);
-                        if (color != Color.clear)
+                        if (traitDef.degreeDatas == null || traitDef.degreeDatas.Count == 0)
+                            continue;
+
+                        // 为每个degree缓存颜色
+                        foreach (var degreeData in traitDef.degreeDatas)
                         {
-                            traitColorCache[traitDef.defName] = color;
+                            if (degreeData == null) continue;
+
+                            string key = $"{traitDef.defName}_{degreeData.degree}";
+                            Color color = GetTraitDefColorInternal(traitDef, degreeData.degree);
+                            if (color != Color.clear)
+                            {
+                                traitColorCache[key] = color;
+                            }
                         }
                     }
                 }
                 catch (System.Exception ex)
                 {
                     // 捕获DefDatabase不可用的异常
-                    Verse.Log.Warning($"[QING_Traits] 无法访问DefDatabase: {ex.Message}");
+                    LogUtil.Warning($"[QING_Traits] 无法访问DefDatabase: {ex.Message}");
                 }
 
                 // 更新缓存状态
@@ -110,7 +211,7 @@ namespace QING_Traits.PatchSystem.UI
             catch (System.Exception ex)
             {
                 // 捕获异常，防止设置页面崩溃
-                Verse.Log.Warning($"[QING_Traits] 颜色缓存更新失败: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] 颜色缓存更新失败: {ex.Message}");
             }
         }
 
@@ -122,13 +223,25 @@ namespace QING_Traits.PatchSystem.UI
             if (trait == null || trait.def == null)
                 return Color.clear;
 
-            return GetTraitDefColor(trait.def);
+            return GetTraitDefColor(trait.def, trait.Degree);
         }
 
         /// <summary>
-        /// 获取特性定义的颜色
+        /// 获取特性定义的颜色（使用第一个degree的颜色）
         /// </summary>
         public static Color GetTraitDefColor(TraitDef traitDef)
+        {
+            if (traitDef == null)
+                return Color.clear;
+
+            int degree = traitDef.degreeDatas?.Count > 0 ? traitDef.degreeDatas[0].degree : 0;
+            return GetTraitDefColor(traitDef, degree);
+        }
+
+        /// <summary>
+        /// 获取特性定义指定degree的颜色
+        /// </summary>
+        public static Color GetTraitDefColor(TraitDef traitDef, int degree)
         {
             if (traitDef == null)
                 return Color.clear;
@@ -138,25 +251,23 @@ namespace QING_Traits.PatchSystem.UI
                 // 确保缓存字典已初始化
                 traitColorCache ??= [];
 
+                string key = $"{traitDef.defName}_{degree}";
+
                 // 先尝试从缓存获取
-                if (traitColorCache.TryGetValue(traitDef.defName, out Color cachedColor))
+                if (traitColorCache.TryGetValue(key, out Color cachedColor))
                 {
+                    _hitCount++;
                     return cachedColor;
                 }
 
+                _missCount++;
                 // 从特性定义中获取颜色
-                Color color = Color.clear;
-                // 暂时使用默认颜色，后续可以扩展为从特性定义中获取
-                // if (traitDef is QING_TraitDef qingTraitDef && qingTraitDef.colorOverride.HasValue)
-                // {
-                //     color = qingTraitDef.colorOverride.Value;
-                // }
-                // 这里可以添加其他颜色获取逻辑
+                Color color = GetTraitDefColorInternal(traitDef, degree);
 
                 // 缓存结果
                 if (color != Color.clear)
                 {
-                    traitColorCache[traitDef.defName] = color;
+                    traitColorCache[key] = color;
                 }
 
                 return color;
@@ -164,9 +275,44 @@ namespace QING_Traits.PatchSystem.UI
             catch (System.Exception ex)
             {
                 // 捕获异常，防止设置页面崩溃
-                Verse.Log.Warning($"[QING_Traits] 获取特性颜色失败: {ex.Message}");
+                LogUtil.Warning($"[QING_Traits] 获取特性颜色失败: {ex.Message}");
                 return Color.clear;
             }
+        }
+
+        /// <summary>
+        /// 内部方法：获取特性定义指定degree的颜色（不经过缓存）
+        /// 优先级：用户自定义颜色 > 稀有度颜色
+        /// </summary>
+        private static Color GetTraitDefColorInternal(TraitDef traitDef, int degree)
+        {
+            if (traitDef == null)
+                return Color.clear;
+
+            string key = $"{traitDef.defName}_{degree}";
+
+            // 优先级1：用户自定义颜色
+            if (Qing_Mod.Settings != null)
+            {
+                var customColors = Qing_Mod.Settings.CustomTraitColors;
+                if (customColors != null && customColors.TryGetValue(key, out Color customColor))
+                {
+                    return customColor;
+                }
+            }
+
+            // 优先级2：稀有度颜色
+            TraitRaritySystem.RarityType rarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(traitDef, degree);
+            if (rarity != TraitRaritySystem.RarityType.Unset)
+            {
+                var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarity);
+                if (rarityDef != null)
+                {
+                    return rarityDef.GetColor();
+                }
+            }
+
+            return Color.clear;
         }
     }
 }

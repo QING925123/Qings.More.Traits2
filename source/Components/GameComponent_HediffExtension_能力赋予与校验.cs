@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -98,7 +98,7 @@ namespace QING_Traits
                                     
                                     // 记录警告：发现可能的孤儿技能（不在这里处理，交给CleanupOrphanedAbilities统一清理）
                                     if (Qing_Mod.Settings?.ShowDebugLog == true)
-                                        Log.Warning($"[HediffExtension.EnsureAbilities] 检测到孤儿技能: {pawn.LabelShort} 拥有 {abilityDef.defName}，但来源特性 {trait.def.defName} 已不存在或被抑制");
+                                        LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到孤儿技能: {pawn.LabelShort} 拥有 {abilityDef.defName}，但来源特性 {trait.def.defName} 已不存在或被抑制");
                                 }
                             }
                         }
@@ -110,7 +110,7 @@ namespace QING_Traits
             }
             
             if (totalOrphanDetected > 0 && Qing_Mod.Settings?.ShowDebugLog == true)
-                Log.Warning($"[HediffExtension.EnsureAbilities] 检测到 {totalOrphanDetected} 个孤儿技能（将由CleanupOrphanedAbilities清理）");
+                LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到 {totalOrphanDetected} 个孤儿技能（将由CleanupOrphanedAbilities清理）");
         }
     }
 }

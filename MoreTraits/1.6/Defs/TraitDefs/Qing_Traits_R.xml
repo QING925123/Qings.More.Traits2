@@ -3,7 +3,7 @@
 	<!-- 
 额外说明：无
 
-
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
 -->
 	<!-- ===== 稀有特性 ===== -->
 	<TraitDef>
@@ -15,9 +15,9 @@
 				<statOffsets>
 					<PawnBeauty>3</PawnBeauty>
 					<!--魅力-->
-					<SocialImpact>0.2</SocialImpact>
+					<SocialImpact>0.15</SocialImpact>
 					<!--社交效果系数-->
-					<TradePriceImprovement>0.15</TradePriceImprovement>
+					<TradePriceImprovement>0.1</TradePriceImprovement>
 					<!--议价能力系数-->
 				</statOffsets>
 				<statFactors>
@@ -50,11 +50,11 @@
 					<li>Morbid</li>
 				</allowedMeditationFocusTypes>
 				<statFactors>
-					<DrugSynthesisSpeed>1.75</DrugSynthesisSpeed>
+					<DrugSynthesisSpeed>1.35</DrugSynthesisSpeed>
 					<!--制药速度系数-->
-					<DrugHarvestYield>1.25</DrugHarvestYield>
+					<DrugHarvestYield>1.15</DrugHarvestYield>
 					<!--成瘾品作物系数-->
-					<DrugSellPriceImprovement>1.25</DrugSellPriceImprovement>
+					<DrugSellPriceImprovement>1.15</DrugSellPriceImprovement>
 					<!--成瘾品交易价格改善-->
 				</statFactors>
 				<disallowedMentalStates>
@@ -302,7 +302,7 @@
 		<degreeDatas>
 			<li>
 				<label>潮涌范式</label>
-				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【状态】\n - “匠师同盟”成员&lt;/color&gt;
+				<description>"潮涌范式"一种把“先做完再完美”当成人生信条的生活生产哲学。这些被边缘世界的残酷折磨透了的可怜虫，包括{PAWN_nameDef}在内都认为只有活下去才是最重要的，速度优先于质量甚至只有速度才是最重要的，因为在边缘世界你不知道是不是下一刻灾难就会登门。\n\n在聚居地，他们最受不了集约范式的“化石”：那些蹲在地里数叶片、把肉牛的饲料配比写到小数点后三位的家伙，在潮涌人眼里是被算盘拴住脚踝的活标本\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟&lt;/color&gt;
 				</description>
 				<statFactors>
 					<GlobalLearningFactor>0.9</GlobalLearningFactor>
@@ -435,24 +435,21 @@
 		<degreeDatas>
 			<li>
 				<label>赤膊上阵</label>
-				<description>每当战斗爆发时，{PAWN_nameDef}就会疯狂撕扯自己的衣物，在高温蒸汽般的体表散热中发出野兽般的嚎叫。这种原始威慑能让敌人动摇，但{PAWN_possessive}裸露皮肤在流弹横飞的战场上就像活靶子。</description>
-				<statOffsets>
-					<MoveSpeed>0.2</MoveSpeed>
-					<!--移动速度格每秒-->
-					<MeleeDodgeChance>1</MeleeDodgeChance>
-					<!--近战闪避，最大值50-->
-				</statOffsets>
-				<statFactors>
-					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
-					<!--近战伤害系数-->
-					<IncomingDamageFactor>1.15</IncomingDamageFactor>
-					<!--受到伤害乘数-->
-				</statFactors>
+				<description>每当战斗爆发时，{PAWN_nameDef}就会疯狂撕扯自己的衣物，在高温蒸汽般的体表散热中发出野兽般的嚎叫。这种原始威慑能让敌人动摇，但{PAWN_possessive}裸露皮肤在流弹横飞的战场上就像活靶子。\n\n&lt;color=#00FF00&gt;【状态】\n - 赤裸身体时获得强化&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>2</Melee>
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_UnchainedBattle</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
@@ -475,9 +472,6 @@
 					<TrainAnimalChance>0.15</TrainAnimalChance>
 					<!--训练动物成功率-->
 				</statOffsets>
-				<statFactors>
-          
-            </statFactors>
 			</li>
 		</degreeDatas>
 		<requiredWorkTags>
@@ -729,11 +723,9 @@
 				<statOffsets>
 					<PsychicSensitivity>0.1</PsychicSensitivity>
 					<!--心灵敏感度系数-->
-				</statOffsets>
-				<statFactors>
-					<GeneralLaborSpeed>1.2</GeneralLaborSpeed>
+					<GeneralLaborSpeed>0.2</GeneralLaborSpeed>
 					<!--普通工作速度系数-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Artistic>2</Artistic>
 				</skillGains>
@@ -793,13 +785,11 @@
 				<statOffsets>
 					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
 					<!--射击精度-->
-				</statOffsets>
-				<statFactors>
-					<AimingDelayFactor>0.75</AimingDelayFactor>
+					<AimingDelayFactor>-0.15</AimingDelayFactor>
 					<!--瞄准延迟系数-->
-					<RangedCooldownFactor>0.95</RangedCooldownFactor>
+					<RangedCooldownFactor>-0.5</RangedCooldownFactor>
 					<!--远程冷却系数-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Shooting>1</Shooting>
 				</skillGains>
@@ -827,7 +817,7 @@
 					<!--射击精度-->
 				</statOffsets>
 				<statFactors>
-					<AimingDelayFactor>0.1</AimingDelayFactor>
+					<AimingDelayFactor>0.2</AimingDelayFactor>
 					<!--瞄准延迟系数-->
 					<RangedCooldownFactor>5</RangedCooldownFactor>
 					<!--远程冷却系数-->
@@ -1080,31 +1070,7 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_WHXM</defName>
-		<requiredWorkTags>
-			<li>Violent</li>
-			<!-- 暴力 -->
-		</requiredWorkTags>
-		<degreeDatas>
-			<li>
-				<label>污骸血脉</label>
-				<description>在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」回复2%饱食度、休息值&lt;/color&gt;</description>
-				<skillGains>
-					<Shooting>-2</Shooting>
-					<Melee>-2</Melee>
-				</skillGains>
-				<statOffsets>
-					<MoveSpeed>0.1</MoveSpeed>
-					<!-- 移动速度(格/秒) -->
-					<ToxicResistance>0.85</ToxicResistance>
-					<!-- 毒素抗性 -->
-					<ToxicEnvironmentResistance>0.85</ToxicEnvironmentResistance>
-					<!-- 环境污染抗性 -->
-				</statOffsets>
-			</li>
-		</degreeDatas>
-	</TraitDef>
+
 	<TraitDef>
 		<defName>QING_QTYS</defName>
 		<degreeDatas>
@@ -1203,7 +1169,7 @@
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
-					<SocialImpact>0.1</SocialImpact>
+					<SocialImpact>0.05</SocialImpact>
 					<!--社交效果系数-->
 				</statOffsets>
 				<skillGains>
@@ -1276,9 +1242,13 @@
 				<statOffsets>
 					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
-					<ReadingSpeed>0.3</ReadingSpeed>
+					<ReadingSpeed>0.2</ReadingSpeed>
 					<!--阅读速度系数-->
 				</statOffsets>
+				<skillGains>
+				    <Shooting>-1</Shooting>
+					<Melee>-2</Melee>
+				</skillGains>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -1323,7 +1293,7 @@
 		<degreeDatas>
 			<li>
 				<label>瘟疫使者</label>
-				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 「命中」远程攻击使目标大概率（80%）感染瘟疫、疟疾、感染（10%进度累计）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 远程攻击「命中」使目标大概率（80%）感染瘟疫、疟疾、感染（10%进度累计）&lt;/color&gt;</description>
 				<skillGains>
 					<Medicine>-4</Medicine>
 					<Intellectual>1</Intellectual>
@@ -1372,7 +1342,7 @@
 				<skillGains>
 					<!-- 技能熟练度 -->
 					<Animals>2</Animals>
-					<Social>-5</Social>
+					<Social>-8</Social>
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -1623,6 +1593,132 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>QING_Hediff_TravelerSeasons</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+		<TraitDef>
+		<defName>QING_WQ</defName>
+		<degreeDatas>
+			<li>
+				<label>无情</label>
+				<description>{PAWN_nameDef}的情感中枢如同被切除的肿瘤，{PAWN_possessive}目睹死亡时的平静比任何惨叫都可怕。在这残酷的环世界里，{PAWN_pronoun}的冷漠反而成了最完美的生存策略。\n\n&lt;color=#00FF00&gt; - 对大多数情绪漠不关心，所有情绪影响减半。&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicSensitivity>-0.85</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>Global</mode>
+				<multiplier>0.5</multiplier>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_SCBQ</li>
+			<li>QING_RL</li>
+			<li>QING_QXH</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XLZY</defName>
+		<degreeDatas>
+			<li>
+				<label>享乐主义</label>
+				<description>{PAWN_nameDef}将追求快乐和避免痛苦为人生目标的哲学思想。\n\n&lt;color=#00FF00&gt; - 娱乐情绪增益，减益1.5倍。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>PerThought</mode>
+				<perThoughtEntries>
+					<li><thoughtDef>NeedJoy</thoughtDef><multiplier>1.5</multiplier></li>
+					<li><thoughtDef>AttendedParty</thoughtDef><multiplier>1.5</multiplier></li>
+					<li><thoughtDef>JoyActivityInImpressiveRecRoom</thoughtDef><multiplier>1.5</multiplier></li>
+				</perThoughtEntries>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_KGMX</defName>
+		<degreeDatas>
+			<li>
+				<label>刻骨铭心</label>
+				<description>[PAWN_nameDef]的心里对有所难忘的以及都刻骨铭心。所有的思绪和情感都在胸口堆积，发酵成更浓烈的东西。\n\n&lt;color=#00FF00&gt; - 所有记忆类情绪影响时长翻倍。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>Global</mode>
+				<durationMultiplier>2.0</durationMultiplier>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_XLZ</defName>
+		<forcedPassions>
+			<li>Melee</li>
+			<li>Shooting</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>血猎者</label>
+				<description>[PAWN_nameDef]的存在只有一个目的——猎杀血族。[PAWN_pronoun]的血液经过某种古老的仪式改造，对血族来说既是致命的毒药，也是无法抗拒的诱惑。每一次与血族近身交战，[PAWN_possessive]的攻击都能撕裂那些不死的躯体，从他们的伤口中汲取力量反哺自身。\n\n&lt;color=#00FF00&gt; - 攻击「命中」敌人造成伤害时回复伤害量10%的生命值。&lt;/color&gt;</description>
+				<statOffsets>
+					<AimingDelayFactor>-0.05</AimingDelayFactor>
+					<!--瞄准延迟系数-->
+				</statOffsets>
+				<skillGains>
+				    <Shooting>1</Shooting>
+					<Melee>1</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>LifeSteal</effectType>
+						<lifeStealMode>DamagePercent</lifeStealMode>
+						<lifeStealDamagePercent>0.1</lifeStealDamagePercent>
+						<enemiesOnly>true</enemiesOnly>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+
+	<TraitDef>
+		<defName>QING_XZLH</defName>
+		<degreeDatas>
+			<li>
+				<label>幸灾乐祸</label>
+				<description>{PAWN_nameDef}总是用{PAWN_possessive}人的痛苦来填补自己内心的空虚。每当周围的人精神崩溃时，{PAWN_nameDef}就会感到由衷的愉悦。但当一切平静时，反而会让{PAWN_nameDef}感到索然无味。\n\n&lt;color=#00FF00&gt;【状态】\n - 每有一人精神崩溃：心情+10（上限+50），移速与工作效率提升\n - 无人崩溃时：心情-10，移速与工作效率降低&lt;/color&gt;</description>
+				<statOffsets>
+					<MoveSpeed>-0.3</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>0.90</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>Kind</li>
+			<li>Psychopath</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FollowingOtherMisfortune</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

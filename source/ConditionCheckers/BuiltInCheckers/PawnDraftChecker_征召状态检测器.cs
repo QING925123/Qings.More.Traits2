@@ -16,11 +16,21 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnDraft";
 
+        public override string GetCacheKey()
+        {
+            return $"PawnDraft_{RequireDrafted}";
+        }
+
         public override string Label => "征召状态检测";
 
         public override string Description => "检测Pawn是否处于征召状态";
 
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
+
+        /// <summary>
+        /// 禁用冷却机制：征召状态变化需要立即响应，事件驱动架构已保证触发时机
+        /// </summary>
+        public override int CooldownTicks => 0;
 
         public override bool OnlyColonists => true;
 

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,7 +57,7 @@ namespace QING_Traits
             // 检查是否已经在处理中（防止递归和重复触发）
             if (processingPawns.Contains(pawnId))
             {
-                Log.Message($"[QING_Traits] 肉仆双生妊娠 - {birther.LabelShort} 已经在处理中，跳过");
+                LogUtil.Message($"[QING_Traits] 肉仆双生妊娠 - {birther.LabelShort} 已经在处理中，跳过");
                 return;
             }
 
@@ -66,7 +66,7 @@ namespace QING_Traits
                 // 标记为处理中
                 processingPawns.Add(pawnId);
 
-                Log.Message($"[QING_Traits] 肉仆双生妊娠触发 - {birther.LabelShort} 正在生下额外的胎儿");
+                LogUtil.Message($"[QING_Traits] 肉仆双生妊娠触发 - {birther.LabelShort} 正在生下额外的胎儿");
 
                 // 获取当前孩子数量，用于验证
                 int childCountBefore = geneticMother.relations.Children.Count();
@@ -93,17 +93,17 @@ namespace QING_Traits
                     Pawn secondChild = geneticMother.relations.Children.LastOrDefault();
                     if (secondChild != null)
                     {
-                        Log.Message($"[QING_Traits] 肉仆双生妊娠成功 - 第二个孩子 {secondChild.LabelShort} 出生，母亲 {geneticMother.LabelShort} 现在有 {childCountAfter} 个孩子");
+                        LogUtil.Message($"[QING_Traits] 肉仆双生妊娠成功 - 第二个孩子 {secondChild.LabelShort} 出生，母亲 {geneticMother.LabelShort} 现在有 {childCountAfter} 个孩子");
                     }
                 }
                 else
                 {
-                    Log.Warning($"[QING_Traits] 肉仆双生妊娠 - 未能检测到第二个孩子出生");
+                    LogUtil.Warning($"[QING_Traits] 肉仆双生妊娠 - 未能检测到第二个孩子出生");
                 }
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[QING_Traits] 肉仆双生妊娠处理出错: {ex}");
+                LogUtil.Error($"[QING_Traits] 肉仆双生妊娠处理出错: {ex}");
             }
             finally
             {

@@ -58,18 +58,25 @@ namespace QING_Traits.Components
             base.LoadedGame();
         }
 
-        /// <summary>
-        /// 每帧更新
-        /// </summary>
-        public override void GameComponentTick()
-        {
-            base.GameComponentTick();
+        #region 统一调度器入口
 
-            // 每500帧检查一次（约8秒）
-            if (Find.TickManager.TicksGame % 500 == 0)
-            {
-                TryTriggerCombatPanic();
-            }
+        /// <summary>
+        /// 由 UnifiedTickScheduler 每500tick调用
+        /// 替代原来的 GameComponentTick
+        /// </summary>
+        public static void DoTick()
+        {
+            Current.Game?.GetComponent<GameComponent_CSYJManager>()?.DoTickInternal();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 内部Tick逻辑
+        /// </summary>
+        private void DoTickInternal()
+        {
+            TryTriggerCombatPanic();
         }
 
         /// <summary>

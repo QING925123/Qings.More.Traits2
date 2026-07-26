@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -57,7 +57,7 @@ namespace QING_Traits.Patches
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 异类共情特性补丁错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 异类共情特性补丁错误: {ex}");
             }
         }
 

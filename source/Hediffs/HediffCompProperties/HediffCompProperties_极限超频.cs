@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Verse;
 using RimWorld;
 
@@ -41,7 +41,7 @@ namespace QING_Traits
                     resolvedDamageDef = DefDatabase<DamageDef>.GetNamedSilentFail(damageDefName);
                     if (resolvedDamageDef == null)
                     {
-                        Log.Warning($"HediffCompProperties_ExplodeOnEnd: 无法找到DamageDef '{damageDefName}'，使用默认的Burn");
+                        LogUtil.Warning($"HediffCompProperties_ExplodeOnEnd: 无法找到DamageDef '{damageDefName}'，使用默认的Burn");
                         resolvedDamageDef = DamageDefOf.Burn;
                     }
                 }
@@ -63,7 +63,7 @@ namespace QING_Traits
                 resolvedDamageDef = DefDatabase<DamageDef>.GetNamedSilentFail(damageDefName);
                 if (resolvedDamageDef == null)
                 {
-                    Log.Warning($"HediffCompProperties_ExplodeOnEnd: 无法找到DamageDef '{damageDefName}'，使用默认的Burn");
+                    LogUtil.Warning($"HediffCompProperties_ExplodeOnEnd: 无法找到DamageDef '{damageDefName}'，使用默认的Burn");
                     resolvedDamageDef = DamageDefOf.Burn;
                 }
             }

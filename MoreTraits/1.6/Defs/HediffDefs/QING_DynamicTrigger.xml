@@ -1,89 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ═══════════════════════════════════════════════════════════════
-     QING_DynamicTrigger 动态触发器组件 - XML配置示例与使用说明
-     ═══════════════════════════════════════════════════════════════
+<!--
+	================================================================================
+	QING_HediffCompProperties_DynamicTrigger 动态触发器组件
+	================================================================================
+	Hediff 根据实时条件动态切换 Stage，实现情境化效果。
+	条件满足时进入 Stage 1（触发状态），条件不满足时退回 Stage 0（默认状态）。
 
-【组件类名】
-- HediffClass: QING_Traits.Hediffs.QING_HediffWithDynamicTrigger
-- CompClass: QING_Traits.QING_HediffCompProperties_DynamicTrigger
+	注意：HediffDef 的 hediffClass 必须设置为
+	QING_Traits.Hediffs.QING_HediffWithDynamicTrigger
 
-【功能简介】
-动态触发器组件允许Hediff根据实时条件动态切换Stage，实现特性的情境化效果。
-核心机制：条件满足时设置效果结束时间窗口，窗口内返回Stage 1，过期后返回Stage 0。
+	【触发条件】
+	triggerType               QING_DynamicTriggerType - 触发类型（必填）
+	  None              - 禁用
+	  ConditionChecker  - 桥接ConditionChecker检测器体系
+	invertCondition            bool         - 反转条件结果 [false]
+	conditionCheckerId         string       - 单个检测器ID（ConditionChecker模式用）
+	conditionCheckerIds        List(string) - 多个检测器ID列表
+	conditionLogic             QING_ConditionLogic - 多条件逻辑 [And]
+	  And - 全部满足  Or - 满足任一即可
+	checkerParameters          List(QING_CheckerParameter) - 检测器参数（key-value）
 
-【triggerType 触发类型】
-支持2种触发类型：
-1. None             - 禁用（不触发任何检测）
-2. ConditionChecker  - 桥接条件检测器（统一使用ConditionChecker体系）
+	常用条件检测器ID（conditionCheckerId）：
+	  时段/明暗    PawnTimeOfDay（时段）     PawnLight（明暗）
+	  天气/环境    PawnWeather（天气）       PawnTemperature（温度）
+	  战斗/征召    PawnDraft（征召状态）     PawnCombat（战斗状态）
+	  心情/状态    PawnMood（心情值）        PawnSick（生病状态）
+	  位置/房间    PawnLocation（室内/室外）  PawnRoom（房间环境）
+	  需求         PawnNeed_Hunger（饥饿）   PawnNeed_Rest（休息）
+	               PawnNeed_Joy（娱乐）      PawnNeed_Social（社交）
+	  地貌         PawnSea_NearbySea（附近海洋）  PawnMountain_NearbyMountain（附近山脉）
+	               PawnSea_MapHasSea（地图海洋）   PawnMountain_MapHasMountain（地图山脉）
+	  季节         PawnSeason_Spring（春）   PawnSeason_Summer（夏）
+	               PawnSeason_Fall（秋）     PawnSeason_Winter（冬）
+	  太空         PawnSpaceHabitat（太空环境，Odyssey DLC，参数mode=inspace/onsurface）
+	  社交         PawnRelationship（关系状态）     PawnSocialTrait（社交特性）
+	  技能         PawnSkillLevel（技能等级）       PawnColonyWealth（殖民地财富）
+	  殖民地       PawnColonyTrait（殖民地特性）     PawnColonistCount（殖民者数量）
+	  健康         PawnHediff（特定Hediff）          PawnInjury（受伤状态）
+	               PawnRecentlyDamaged（最近受伤）   PawnMentalState（精神状态）
+	  ↑ 各检测器支持的 checkerParameters 参数请查阅对应源码注释
 
-【ConditionChecker 检测器体系】
-所有触发条件都通过 ConditionChecker 统一管理，支持 40+ 种检测器。
+	【时间控制】
+	effectDurationTicks        int          - 效果持续时间（tick）[2500]
+	cooldownTicks              int          - 冷却时间（tick），触发后多久内不重复触发 [0]
 
-【XML配置参数】
-- triggerType        : 触发类型（必填）
-- invertCondition    : 是否反转条件结果（默认false）
-- conditionCheckerId : 单个条件检测器ID（triggerType=ConditionChecker时使用）
-- conditionCheckerIds: 多个条件检测器ID列表（支持组合检测）
-- conditionLogic     : 多条件逻辑（And/Or，默认And）
-- checkerParameters  : 传递给检测器的参数列表（key-value形式）
-- effectDurationTicks: 效果持续时间（tick，默认2500）
-- cooldownTicks      : 冷却时间（tick，默认0，触发后多久内不再触发）
-- requireDrafted     : 前置条件：必须征召中（默认false）
-- requireNotDrafted  : 前置条件：必须非征召（默认false）
+	【多阶段模式（multiStage）】
+	multiStageMode             bool         - 启用多阶段模式 [false]
+	  true  = 检测器返回int索引，直接映射到Hediff Stage
+	  false = 二阶段逻辑（条件满足→Stage 1 / 不满足→Stage 0）
+	stageCount                 int          - 多阶段模式下的最大阶段数 [2]
 
-【条件检测器完整列表（40+种）】
+	【过滤条件】
+	requireDrafted             bool         - 前置条件：必须征召中 [false]
+	requireNotDrafted          bool         - 前置条件：必须非征召 [false]
 
+	最小配置模板（使用ConditionChecker检测明暗条件）：
+	<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+		<triggerType>ConditionChecker</triggerType>
+		<conditionCheckerId>PawnLight</conditionCheckerId>
+		<checkerParameters>
+			<li>
+				<key>requireDarkness</key>
+				<value>true</value>
+			</li>
+		</checkerParameters>
+		<effectDurationTicks>600</effectDurationTicks>
+	</li>
 
-【Stage设计规范】
-- Stage 0 : 默认/未触发状态（条件不满足或时间窗口过期）
-- Stage 1 : 触发状态（条件满足且在时间窗口内）
-
-【最小配置模板】
-<comps>
-    <li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
-        <triggerType>PlayerForced</triggerType>
-        <effectDurationTicks>2500</effectDurationTicks>
-    </li>
-</comps>
-
-【高级配置模板（使用条件检测器）】
-<comps>
-    <li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
-        <triggerType>ConditionChecker</triggerType>
-        <conditionCheckerId>PawnLight</conditionCheckerId>
-        <checkerParameters>
-            <li>
-                <key>requireDarkness</key>
-                <value>true</value>
-            </li>
-        </checkerParameters>
-        <effectDurationTicks>600</effectDurationTicks>
-    </li>
-</comps>
-
-【多条件组合检测】
-<comps>
-    <li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
-        <triggerType>ConditionChecker</triggerType>
-        <conditionCheckerIds>
-            <li>PawnLight</li>
-            <li>PawnTimeOfDay</li>
-        </conditionCheckerIds>
-        <conditionLogic>And</conditionLogic>  同时满足 
-        <effectDurationTicks>600</effectDurationTicks>
-    </li>
-</comps>
-
-【注意事项】
-1. HediffClass必须使用QING_HediffWithDynamicTrigger才能正确生效
-2. effectDurationTicks提供"惯性"效果，避免状态频繁跳变
-3. 条件检测每60tick执行一次，高频路径无GC分配
-4. invertCondition可反转判断结果，实现"条件不满足时触发"逻辑
-5. 参数传递支持两种格式：
-   - 简写格式: <li key="paramName" value="paramValue"/>
-   - 子元素格式: <li><key>paramName</key><value>paramValue</value></li>
-
-══════════════════════════════════════════════════════════════ -->
+	多条件组合检测（同时满足黑暗 + 夜间）：
+	<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+		<triggerType>ConditionChecker</triggerType>
+		<conditionCheckerIds>
+			<li>PawnLight</li>
+			<li>PawnTimeOfDay</li>
+		</conditionCheckerIds>
+		<conditionLogic>And</conditionLogic>
+		<effectDurationTicks>600</effectDurationTicks>
+	</li>
+-->
 <Defs>
 	<!-- ============================================================
           强制工作
@@ -513,9 +507,12 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnLocation</conditionCheckerId>
 				<checkerParameters>
-					<li key="requireIndoors" value="true"/>
+					<li>
+						<key>requireIndoors</key>
+						<value>true</value>
+					</li>
 				</checkerParameters>
-				<invertCondition>true</invertCondition>
+				<invertCondition>false</invertCondition>
 				<effectDurationTicks>300</effectDurationTicks>
 			</li>
 		</comps>
@@ -545,7 +542,7 @@
 		</stages>
 	</HediffDef>
 	<!-- ============================================================
-         示例2：季节性情绪（4阶段版本）
+         季节性情绪（4阶段版本）
          
          特性效果（多阶段模式）：
          - Stage 0 (春季)：春困 -5%效率
@@ -658,7 +655,10 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnWeather</conditionCheckerId>
 				<checkerParameters>
-					<li key="mode" value="rain"/>
+					<li>
+						<key>mode</key>
+						<value>rain</value>
+					</li>
 				</checkerParameters>
 				<effectDurationTicks>600</effectDurationTicks>
 			</li>
@@ -684,55 +684,9 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- ============================================================
-         示例4：裸体羞耻
-         
-         特性效果：
-         - 穿衣：正常状态（Stage 0）
-         - 裸体：感到羞耻，效率下降（Stage 1）
-         
-         检测器：PawnApparel (mode=naked)
-         裸体时conditionMet=true → Stage 1
-         ============================================================ -->
-	<HediffDef>
-		<defName>QING_DynamicTrigger_Example_NakedShame</defName>
-		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
-		<label>裸体羞耻</label>
-		<description>对裸露身体感到极度不适，没有穿衣服时会因为羞耻而无法集中精力工作。</description>
-		<defaultLabelColor>(1.0, 0.8, 0.9)</defaultLabelColor>
-		<initialSeverity>0.5</initialSeverity>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<everCurableByItem>false</everCurableByItem>
-		<comps>
-			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
-				<triggerType>ConditionChecker</triggerType>
-				<conditionCheckerId>PawnApparel</conditionCheckerId>
-				<checkerParameters>
-					<li key="mode" value="naked"/>
-				</checkerParameters>
-				<effectDurationTicks>300</effectDurationTicks>
-			</li>
-		</comps>
-		<stages>
-			<li>
-				<label>👔 衣着得体</label>
-				<minSeverity>0</minSeverity>
-				<becomeVisible>true</becomeVisible>
-			</li>
-			<li>
-				<label>😳 裸体羞耻(-20%效率)</label>
-				<minSeverity>0.01</minSeverity>
-				<becomeVisible>true</becomeVisible>
-				<statFactors>
-					<WorkSpeedGlobal>0.8</WorkSpeedGlobal>
-				</statFactors>
-			</li>
-		</stages>
-	</HediffDef>
-	<!-- ============================================================
-         示例5：情绪化
-         
+	
+		<!-- ============================================================
+
          特性效果：
          - 低心情(<50%)：效率大幅下降（Stage 0）
          - 高心情(>=50%)：效率提升（Stage 1）
@@ -755,9 +709,12 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnMood</conditionCheckerId>
 				<checkerParameters>
-					<li key="minMood" value="50"/>
+					<li>
+						<key>minMood</key>
+						<value>50</value>
+					</li>
 				</checkerParameters>
-				<effectDurationTicks>500</effectDurationTicks>
+				<effectDurationTicks>300</effectDurationTicks>
 			</li>
 		</comps>
 		<stages>
@@ -779,20 +736,83 @@
 			</li>
 		</stages>
 	</HediffDef>
+	
 	<!-- ============================================================
-         示例6：机械体感应
          
          特性效果：
+         - 穿衣：（Stage 0）
+         - 裸体：（Stage 1）
+         
+         检测器：PawnApparel (mode=naked)
+         裸体时conditionMet=true → Stage 1
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_UnchainedBattle</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>无拘战魂</label>
+		<description>只有脱下沉重束缚感的衣服才能真正获得自由（包括帽子）</description>
+		<defaultLabelColor>(1.0, 0.8, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnApparel</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>naked</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>束手束脚</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度格每秒-->
+					<MeleeDodgeChance>-1</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+				</statOffsets>
+			</li>
+			<li>
+				<label>无拘无束</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1</MoveSpeed>
+					<!--移动速度格每秒-->
+					<MeleeDodgeChance>1</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ============================================================ 
+         特性效果：
          - 无机械体附近：正常状态（Stage 0）
-         - 附近有机械体(15格内)：进入警觉状态（Stage 1）
+         - 附近有机械体(15格内)：（Stage 1）
          
          检测器：PawnNearbyLivingThingChecker (targetKinds=mechanoid, checkMode=hasTarget, detectionRadius=15)
          ============================================================ -->
 	<HediffDef>
-		<defName>QING_DynamicTrigger_Example_MechanoidSense</defName>
+		<defName>QING_Hediff_Mechanophobia</defName>
 		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
-		<label>机械体感应</label>
-		<description>能够感知到附近的机械体存在，当检测到威胁时会进入高度警觉状态。</description>
+		<label>恐惧机械体</label>
+		<description>能够敏锐感知到附近的机械体存在，当感到附近有机械体时会陷入战栗。</description>
 		<defaultLabelColor>(0.8, 0.9, 1.0)</defaultLabelColor>
 		<initialSeverity>0.5</initialSeverity>
 		<isBad>false</isBad>
@@ -803,25 +823,157 @@
 				<triggerType>ConditionChecker</triggerType>
 				<conditionCheckerId>PawnNearbyLivingThingChecker</conditionCheckerId>
 				<checkerParameters>
-					<li key="targetKinds" value="mechanoid"/>
-					<li key="checkMode" value="hasTarget"/>
-					<li key="detectionRadius" value="15"/>
+					<li>
+						<key>targetKinds</key>
+						<value>mechanoid</value>
+					</li>
+					<li>
+						<key>checkMode</key>
+						<value>hasTarget</value>
+					</li>
+					<li>
+						<key>detectionRadius</key>
+						<value>15</value>
+					</li>
 				</checkerParameters>
-				<effectDurationTicks>400</effectDurationTicks>
+				<effectDurationTicks>300</effectDurationTicks>
 			</li>
 		</comps>
 		<stages>
 			<li>
-				<label>😌 放松状态</label>
+				<label>放松</label>
 				<minSeverity>0</minSeverity>
 				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<WorkSpeedGlobal>0.03</WorkSpeedGlobal>
+				</statOffsets>
 			</li>
 			<li>
-				<label>⚠️ 机械体警戒(+20%效率)</label>
+				<label>战栗</label>
 				<minSeverity>0.01</minSeverity>
 				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+				    <ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<MeleeHitChance>-2</MeleeHitChance>
+					<!--近战命中-->
+					<MoveSpeed>0.5</MoveSpeed>
+					<!--移动速度格每秒-->
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ============================================================
+         幸灾乐祸 — 判断殖民地崩溃人数
+        
+         检测器：PawnColonyMentalStateCount (multiStageMode=true, stageCount=6)
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_FollowingOtherMisfortune</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>幸灾乐祸</label>
+		<description>幸灾乐祸的人的情绪与周围人的苦难息息相关。当他人遭遇不幸时，此人会感到莫名的愉悦，工作效率和近战远程伤害也随之提升。但当一切平静时，反而会感到索然无味。</description>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnColonyMentalStateCount</conditionCheckerId>
+				<multiStageMode>true</multiStageMode>
+				<stageCount>6</stageCount>
+				<effectDurationTicks>240</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>索然无味</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>0.90</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<label>幸灾乐祸Ⅰ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.3</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.1</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.05</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.05</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.02</minSeverity>
+				<label>幸灾乐祸Ⅱ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.6</MoveSpeed>
+				</statOffsets>
 				<statFactors>
 					<WorkSpeedGlobal>1.2</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.15</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.03</minSeverity>
+				<label>幸灾乐祸Ⅲ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.9</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.3</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.25</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.04</minSeverity>
+				<label>幸灾乐祸Ⅳ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1.2</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.4</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.35</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.35</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.05</minSeverity>
+				<label>幸灾乐祸Ⅴ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1.5</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.5</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.45</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.45</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
 				</statFactors>
 			</li>
 		</stages>

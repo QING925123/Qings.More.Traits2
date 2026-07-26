@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Verse;
+using QING_Traits.CacheSystem;
 using QING_Traits.PatchSystem.EventSystem;
 
 namespace QING_Traits
@@ -12,6 +13,73 @@ namespace QING_Traits
     /// </summary>
     public static class Qing_TraitManager
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 桥接静态缓存类与统一缓存管理接口
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            public string CacheName => "Qing_TraitManager";
+
+            public int ItemCount => qxfzCache.Count;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            public void Initialize()
+            {
+                // 懒加载，首次使用时自动初始化
+            }
+
+            public void Clear()
+            {
+                qxfzCache.Clear();
+                // abilityRefCounts 是 ConditionalWeakTable，由 GC 自动管理
+                // 存档加载时 Pawn 对象会被重新创建，旧引用自动失效/回收
+            }
+
+            public void Refresh()
+            {
+                Clear();
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中次数
+        /// </summary>
+        private static long _missCount = 0;
+
+        #endregion
+
         // 技能引用计数管理（V2.0优化：使用ConditionalWeakTable实现自动内存管理）
         private static readonly ConditionalWeakTable<Pawn, Dictionary<AbilityDef, int>> abilityRefCounts = new();
 
@@ -159,9 +227,11 @@ namespace QING_Traits
             // 检查缓存是否存在且未过期
             if (qxfzCache.TryGetValue(map, out var cached) && currentTick - cached.lastUpdateTick < updateInterval)
             {
+                _hitCount++;
                 return cached.stage;
             }
 
+            _missCount++;
             // 重新计算
             var (stage, pawnName) = CalculateQXFZStage(map);
 

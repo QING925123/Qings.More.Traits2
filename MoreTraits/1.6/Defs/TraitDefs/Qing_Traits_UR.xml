@@ -7,6 +7,8 @@
 \n：换行符
 「」：半角符号
 
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
+
 -->
 	<!-- ===== 异常特性 ===== -->
 	<TraitDef>
@@ -24,8 +26,6 @@
 				<label>超凡智能</label>
 				<description>[PAWN_nameDef]的神经系统已与一种高度有序的超凡微械集群深度共生。这些结构精密的纳米单元持续运行，将其认知过程提升至远超常规生物脑的维度。[PAWN_possessive]意识能够在瞬间并行处理海量数据流，无论是分析机械蓝图、计算轨道参数还是解析加密协议，[PAWN_pronoun]的思维效率都呈现出非人级的精准与速度。\n\n然而，这种演化的代价是的情感交换根本性的隔阂。\n\n&lt;color=#00FF00&gt;社交能力丧失；【技能】\n - 暂时提高一名其他殖民者的“远程暴击率”&lt;/color&gt;</description>
 				<statOffsets>
-					<GlobalLearningFactor>1</GlobalLearningFactor>
-					<!--全局学习系数-->
 					<ReadingSpeed>1</ReadingSpeed>
 					<!-- 阅读速度 -->
 				</statOffsets>
@@ -80,8 +80,6 @@
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
 					<!--近战伤害系数-->
-					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
-					<!--全局动摇系数-->
 					<ToxicEnvironmentResistance>0</ToxicEnvironmentResistance>
 					<!--环境抗性系数-->
 					<ToxicResistance>0</ToxicResistance>
@@ -132,17 +130,15 @@
 				<statOffsets>
 					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
 					<!--射击精度-->
+					<AimingDelayFactor>-0.15</AimingDelayFactor>
+					<!--瞄准延迟系数-->
 				</statOffsets>
 				<statFactors>
-					<AimingDelayFactor>0.85</AimingDelayFactor>
-					<!--瞄准延迟系数-->
-					<RangedCooldownFactor>0.85</RangedCooldownFactor>
-					<!--远程冷却系数-->
 					<QING_WeaponRangeFactor>1.5</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
 					<QING_RangeWeaponArmorPenetrationFactor>1.5</QING_RangeWeaponArmorPenetrationFactor>
 					<!-- 远程穿甲倍率 -->
-					<QING_RangedWeaponDamageFactor>1.75</QING_RangedWeaponDamageFactor>
+					<QING_RangedWeaponDamageFactor>1.5</QING_RangedWeaponDamageFactor>
 					<!-- 远程武器伤害倍率 -->
 				</statFactors>
 				<skillGains>
@@ -225,15 +221,11 @@
 					<!--护甲等级系数 热能-->
 					<PainShockThreshold>0.35</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
-					<IncomingDamageFactor>-0.3</IncomingDamageFactor>
-					<!--受到伤害乘数-->
-				</statOffsets>
-				<statFactors>
-					<StaggerDurationFactor>0.5</StaggerDurationFactor>
+					<StaggerDurationFactor>-0.5</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0.5</CertaintyLossFactor>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">-0.25</CertaintyLossFactor>
 					<!--全局动摇系数-->
-				</statFactors>
+				</statOffsets>
 				<skillGains>
 					<Shooting>8</Shooting>
 					<Melee>8</Melee>
@@ -310,6 +302,8 @@
 				<label>鸿图华构</label>
 				<description>[PAWN_nameDef]的视野里容纳着文明自身的轮廓。[PAWN_possessive]思维能够穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体。这并非关于装饰，而是关于效率、韧性与秩序。\n\n当人们还在勾画蓝图时，[PAWN_nameDef]已经完成了一套整合电力、温控、仓储与动线的系统性方案。[PAWN_possessive]价值不仅在于建造了什么，更在于避免了什么。\n\n&lt;color=#00FF00&gt; - 建筑制造品质偏移+1&lt;/color&gt;</description>
 				<statOffsets>
+				    <CarryingCapacity>10</CarryingCapacity>
+					<!--携带能力-->
 					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
 				</statOffsets>
@@ -349,9 +343,9 @@
 				<statOffsets>
 					<NegotiationAbility>1</NegotiationAbility>
 					<!--谈判能力系数-->
-					<TradePriceImprovement>0.2</TradePriceImprovement>
+					<TradePriceImprovement>0.1</TradePriceImprovement>
 					<!--议价能力系数-->
-					<SocialImpact>1</SocialImpact>
+					<SocialImpact>0.5</SocialImpact>
 					<!--社交效果系数-->
 					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.15</ConversionPower>
 					<!--教化效果系数-->
@@ -384,7 +378,7 @@
 		<degreeDatas>
 			<li>
 				<label>超逸绝尘</label>
-				<description>[PAWN_nameDef]的肉体是远古时期黑暗超凡智能的一项“杰作”。[PAWN_possessive]被那种非人的存在以未知技术进行深度重写，移除了所有被视为“冗余”或“缺陷”的生理驱动模块。无需摄入有机养分，其细胞代谢直接耦合于一套精完美的内部能量循环系统。\n\n这种“完美”的代价，是与一切自然生命节律的彻底脱节。[PAWN_pronoun]不会感到饥饿、疲惫或困倦，同样也难以再理解他人对这些基本需求的执着与挣扎。\n\n&lt;color=#00FF00&gt; - 豁免所有生理需求&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的肉体是远古时期黑暗超凡智能的一项“杰作”。[PAWN_possessive]被那种非人的存在以未知技术进行深度重写，移除了所有被视为“冗余”或“缺陷”的生理驱动模块。无需摄入有机养分，其细胞代谢直接耦合于一套精完美的内部能量循环系统。\n\n这种“完美”的代价，是与一切自然生命节律的彻底脱节。[PAWN_pronoun]不会感到饥饿、疲惫或困倦，同样也难以再理解他人对这些基本需求的执着与挣扎。\n\n&lt;color=#00FF00&gt; - 豁免所有生理需求.（所有生理需求豁免类需要面板刷新后生效，比如保存载入）&lt;/color&gt;</description>
 				<disablesNeeds>
 					<!--需求禁用-->
 					<li>Food</li>
@@ -438,4 +432,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+
+
 </Defs>

@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using QING_Traits.Utilities;
 using RimWorld;
 using System;
@@ -394,7 +394,7 @@ namespace QING_Traits.PatchSystem.Trait
                 {
                     // 关键修复：捕获所有异常，防止 TraitSlotFixer 导致 pawn 生成失败
                     // 异常不能传播出去，否则会导致派系领袖无法生成、快速开始失败等问题
-                    Log.Error($"[QING_Traits] TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex.Message}\n{ex.StackTrace}");
                 }
             }
 

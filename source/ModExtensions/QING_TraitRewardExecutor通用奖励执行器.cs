@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -84,7 +84,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 奖励执行异常 (类型: {reward.rewardType}): {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] 奖励执行异常 (类型: {reward.rewardType}): {ex.Message}\n{ex.StackTrace}");
                 }
             }
         }
@@ -174,7 +174,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 奖励执行异常 (类型: {reward.rewardType}): {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] 奖励执行异常 (类型: {reward.rewardType}): {ex.Message}\n{ex.StackTrace}");
                 }
             }
         }
@@ -214,7 +214,7 @@ namespace QING_Traits
             ThoughtDef thoughtDef = DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef);
             if (thoughtDef == null)
             {
-                Log.Warning($"[QING_Traits] 未找到 ThoughtDef: {reward.thoughtDef}");
+                LogUtil.Warning($"[QING_Traits] 未找到 ThoughtDef: {reward.thoughtDef}");
                 return;
             }
 
@@ -289,7 +289,7 @@ namespace QING_Traits
             IncidentDef incident = DefDatabase<IncidentDef>.GetNamedSilentFail(reward.incidentDef);
             if (incident == null)
             {
-                Log.Warning($"[QING_Traits] 未找到 IncidentDef: {reward.incidentDef}");
+                LogUtil.Warning($"[QING_Traits] 未找到 IncidentDef: {reward.incidentDef}");
                 return;
             }
 
@@ -343,7 +343,7 @@ namespace QING_Traits
 
                 if (developmentObj == null)
                 {
-                    Log.Warning("[QING_Traits] 无法找到 Ideo.development 字段");
+                    LogUtil.Warning("[QING_Traits] 无法找到 Ideo.development 字段");
                     return;
                 }
 
@@ -364,7 +364,7 @@ namespace QING_Traits
 
                 if (pointsField == null)
                 {
-                    Log.Warning("[QING_Traits] 无法找到 development.points 字段");
+                    LogUtil.Warning("[QING_Traits] 无法找到 development.points 字段");
                     return;
                 }
 
@@ -377,7 +377,7 @@ namespace QING_Traits
 
                 pointsField.SetValue(developmentObj, newPoints);
 
-                Log.Message($"[QING_Traits] 发展点数变化: {oldPoints} → {newPoints} (+{reward.developmentPoints}) | " +
+                LogUtil.Message($"[QING_Traits] 发展点数变化: {oldPoints} → {newPoints} (+{reward.developmentPoints}) | " +
                            $"文化: {ideo.name} | 改革所需: {pointsNeededForReform} | 可改革: {canReform}");
 
                 if (canReform)
@@ -391,7 +391,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 发展点数奖励执行异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Traits] 发展点数奖励执行异常: {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -436,14 +436,14 @@ namespace QING_Traits
 
                             if (oldLevel != skill.Level)
                             {
-                                Log.Message($"[QING_Traits] 技能提升: {target.LabelShort} - {skillDef.label} " +
+                                LogUtil.Message($"[QING_Traits] 技能提升: {target.LabelShort} - {skillDef.label} " +
                                           $"{oldLevel} → {skill.Level} (+{amount})");
                             }
                         }
                     }
                     catch (Exception ex)
                     {
-                        Log.Warning($"[QING_Traits] 技能提升异常 ({skillDef?.defName ?? "unknown"}): {ex.Message}");
+                        LogUtil.Warning($"[QING_Traits] 技能提升异常 ({skillDef?.defName ?? "unknown"}): {ex.Message}");
                     }
                 }
 
@@ -455,7 +455,7 @@ namespace QING_Traits
         {
             if (!ModsConfig.AnomalyActive)
             {
-                Log.Warning("[QING_Traits] 异常研究点数奖励执行失败：Anomaly DLC 未激活！");
+                LogUtil.Warning("[QING_Traits] 异常研究点数奖励执行失败：Anomaly DLC 未激活！");
                 return;
             }
 
@@ -480,7 +480,7 @@ namespace QING_Traits
                 Find.ResearchManager.ApplyKnowledge(categoryDef, amount);
 
                 string categoryName = categoryDef.label.CapitalizeFirst();
-                Log.Message($"[QING_Traits] 异常研究点数: +{amount} {categoryName}" +
+                LogUtil.Message($"[QING_Traits] 异常研究点数: +{amount} {categoryName}" +
                           (traitHolder != null ? $" (来源: {traitHolder.LabelShort})" : ""));
 
                 if (traitHolder != null)
@@ -493,7 +493,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 异常研究点数奖励执行异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Traits] 异常研究点数奖励执行异常: {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -501,7 +501,7 @@ namespace QING_Traits
         {
             if (map == null)
             {
-                Log.Warning("[QING_Traits] 植物催熟奖励执行失败：地图为空！");
+                LogUtil.Warning("[QING_Traits] 植物催熟奖励执行失败：地图为空！");
                 return;
             }
 
@@ -566,7 +566,7 @@ namespace QING_Traits
                 }
             }
 
-            Log.Message($"[QING_Traits] 植物催熟(半径{radius}格): 处理 {totalCount} 株植物，{maturedCount} 株完全成熟" +
+            LogUtil.Message($"[QING_Traits] 植物催熟(半径{radius}格): 处理 {totalCount} 株植物，{maturedCount} 株完全成熟" +
                       (traitHolder != null ? $" (来源: {traitHolder.LabelShort})" : ""));
 
             if (traitHolder != null && totalCount > 0)
@@ -615,7 +615,7 @@ namespace QING_Traits
                 }
             }
 
-            Log.Message($"[QING_Traits] 植物催熟(全图): 处理 {totalCount} 株植物，{maturedCount} 株完全成熟" +
+            LogUtil.Message($"[QING_Traits] 植物催熟(全图): 处理 {totalCount} 株植物，{maturedCount} 株完全成熟" +
                       (traitHolder != null ? $" (来源: {traitHolder.LabelShort})" : ""));
 
             if (traitHolder != null && totalCount > 0)
@@ -668,7 +668,7 @@ namespace QING_Traits
                 );
             }
 
-            Log.Message($"[QING_Traits] 阵营好感度变化: 影响 {affectedCount} 个阵营, 变化量 {goodwillChange}");
+            LogUtil.Message($"[QING_Traits] 阵营好感度变化: 影响 {affectedCount} 个阵营, 变化量 {goodwillChange}");
         }
 
         private static void ExecuteAbilityCooldownRefreshReward(TraitRewardConfig reward, Pawn traitHolder)
@@ -687,7 +687,7 @@ namespace QING_Traits
 
             if (refreshedCount > 0)
             {
-                Log.Message($"[QING_Traits] 技能冷却已刷新 (Pawn: {traitHolder.LabelShort}, 刷新数量: {refreshedCount})");
+                LogUtil.Message($"[QING_Traits] 技能冷却已刷新 (Pawn: {traitHolder.LabelShort}, 刷新数量: {refreshedCount})");
             }
         }
 
@@ -701,7 +701,7 @@ namespace QING_Traits
             if (restoreAmount > 0f)
             {
                 traitHolder.psychicEntropy.OffsetPsyfocusDirectly(restoreAmount);
-                Log.Message($"[QING_Traits] 精神力已恢复 (Pawn: {traitHolder.LabelShort}, 恢复量: {(restoreAmount * 100f):F1}%)");
+                LogUtil.Message($"[QING_Traits] 精神力已恢复 (Pawn: {traitHolder.LabelShort}, 恢复量: {(restoreAmount * 100f):F1}%)");
             }
         }
 
@@ -743,8 +743,134 @@ namespace QING_Traits
                         }
                     }
                     break;
+
+                // ==================== 护盾破裂专属效果 ====================
+
+                case "QING_ExtinguishExplosion":
+                    // 灭火泡沫爆炸：扑灭范围内火焰 + 生成泡沫污渍
+                    ExecuteExtinguishExplosion(traitHolder, reward.radius > 0f ? reward.radius : 3f);
+                    break;
+
+                case "QING_SmokeExplosion":
+                    // 致盲烟雾爆炸：释放遮蔽烟雾，干扰敌人瞄准
+                    ExecuteSmokeExplosion(traitHolder, reward.radius > 0f ? reward.radius : 3f);
+                    break;
+
+                case "QING_EmpExplosion":
+                    // EMP爆炸：瘫痪机械族与能量护盾
+                    ExecuteEmpExplosion(traitHolder, reward.radius > 0f ? reward.radius : 3f);
+                    break;
             }
         }
+
+        #region ==================== 护盾破裂专属效果实现 ====================
+
+        /// <summary>
+        /// 灭火泡沫爆炸：扑灭范围内火焰，并在地面留下灭火泡沫污渍
+        /// 参考：Vanya_ShieldBelt 的 fireFoamBurster 实现
+        /// </summary>
+        /// <param name="pawn">触发爆炸的Pawn（通常是护盾持有者）</param>
+        /// <param name="radius">爆炸半径（格）</param>
+        private static void ExecuteExtinguishExplosion(Pawn pawn, float radius)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.MapHeld == null)
+            {
+                LogUtil.Warning("[QING_Traits] 灭火泡沫爆炸执行失败：Pawn 未生成或地图为空");
+                return;
+            }
+
+            try
+            {
+                GenExplosion.DoExplosion(
+                    center: pawn.PositionHeld,
+                    map: pawn.MapHeld,
+                    radius: radius,
+                    damType: DamageDefOf.Extinguish,
+                    instigator: pawn,
+                    damAmount: 9999,                    // 高伤害确保扑灭所有火焰
+                    armorPenetration: -1f,
+                    explosionSound: DamageDefOf.Extinguish.soundExplosion,
+                    postExplosionSpawnThingDef: ThingDefOf.Filth_FireFoam,
+                    postExplosionSpawnChance: 1f,
+                    postExplosionSpawnThingCount: 2);
+
+                LogUtil.Message($"[QING_Traits] 灭火泡沫爆炸：位置 {pawn.PositionHeld}, 半径 {radius:F1}");
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_Traits] 灭火泡沫爆炸执行异常: {ex.Message}\n{ex.StackTrace}");
+            }
+        }
+
+        /// <summary>
+        /// 致盲烟雾爆炸：释放 BlindSmoke 气体，遮蔽视野干扰敌人瞄准
+        /// 参考：Vanya_ShieldBelt 的 breakWithSmoke 实现
+        /// </summary>
+        /// <param name="pawn">触发爆炸的Pawn</param>
+        /// <param name="radius">爆炸半径（格）</param>
+        private static void ExecuteSmokeExplosion(Pawn pawn, float radius)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.MapHeld == null)
+            {
+                LogUtil.Warning("[QING_Traits] 烟雾爆炸执行失败：Pawn 未生成或地图为空");
+                return;
+            }
+
+            try
+            {
+                GenExplosion.DoExplosion(
+                    center: pawn.PositionHeld,
+                    map: pawn.MapHeld,
+                    radius: radius,
+                    damType: DamageDefOf.Smoke,
+                    instigator: pawn,
+                    damAmount: -1,                       // -1 表示使用 DamageDef 默认值
+                    armorPenetration: -1f,
+                    postExplosionGasType: GasType.BlindSmoke,
+                    postExplosionGasAmount: 255,
+                    screenShakeFactor: 0f);              // 烟雾不震屏
+
+                LogUtil.Message($"[QING_Traits] 致盲烟雾爆炸：位置 {pawn.PositionHeld}, 半径 {radius:F1}");
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_Traits] 烟雾爆炸执行异常: {ex.Message}\n{ex.StackTrace}");
+            }
+        }
+
+        /// <summary>
+        /// EMP爆炸：对范围内机械族与能量护盾造成伤害与瘫痪
+        /// </summary>
+        /// <param name="pawn">触发爆炸的Pawn</param>
+        /// <param name="radius">爆炸半径（格）</param>
+        private static void ExecuteEmpExplosion(Pawn pawn, float radius)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.MapHeld == null)
+            {
+                LogUtil.Warning("[QING_Traits] EMP爆炸执行失败：Pawn 未生成或地图为空");
+                return;
+            }
+
+            try
+            {
+                GenExplosion.DoExplosion(
+                    center: pawn.PositionHeld,
+                    map: pawn.MapHeld,
+                    radius: radius,
+                    damType: DamageDefOf.EMP,
+                    instigator: pawn,
+                    damAmount: 30,
+                    armorPenetration: -1f);
+
+                LogUtil.Message($"[QING_Traits] EMP爆炸：位置 {pawn.PositionHeld}, 半径 {radius:F1}");
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_Traits] EMP爆炸执行异常: {ex.Message}\n{ex.StackTrace}");
+            }
+        }
+
+        #endregion
 
         #endregion
 
@@ -828,7 +954,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning($"[QING_Traits] 消息通知异常: {ex.Message}");
+                    LogUtil.Warning($"[QING_Traits] 消息通知异常: {ex.Message}");
                 }
                 return;
             }
@@ -846,7 +972,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning($"[QING_Traits] 信件通知异常: {ex.Message}");
+                    LogUtil.Warning($"[QING_Traits] 信件通知异常: {ex.Message}");
                 }
             }
         }
@@ -874,7 +1000,7 @@ namespace QING_Traits
         {
             if (ritual == null)
             {
-                Log.Warning("[QING_Traits] 仪式效果执行器收到 null ritual");
+                LogUtil.Warning("[QING_Traits] 仪式效果执行器收到 null ritual");
                 return;
             }
 
@@ -970,7 +1096,7 @@ namespace QING_Traits
         {
             if (pawn == null)
             {
-                Log.Warning("[QING_Traits] 职位效果执行器收到 null pawn");
+                LogUtil.Warning("[QING_Traits] 职位效果执行器收到 null pawn");
                 return;
             }
 
@@ -979,7 +1105,7 @@ namespace QING_Traits
 
             TitleChangeType changeType = DetermineTitleChangeType(prevTitle, newTitle);
             if (changeType == TitleChangeType.Promotion)
-                Log.Message($"[QING_Traits] 职位晋升检测: {pawn.LabelShort} - {prevTitle?.label ?? "无"} → {newTitle?.label ?? "无"}");
+                LogUtil.Message($"[QING_Traits] 职位晋升检测: {pawn.LabelShort} - {prevTitle?.label ?? "无"} → {newTitle?.label ?? "无"}");
 
             TryExecuteTitleEffectsForPawn(pawn, changeType, newTitle);
         }

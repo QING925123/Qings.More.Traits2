@@ -62,10 +62,20 @@ namespace QING_Traits
         private Dictionary<ConditionCategory, HashSet<TraitHediffRuntimeInstance>> eventBuckets;
 
         /// <summary>
-        /// 兜底轮询间隔（Tick）— 仅用于Continuous和Radius类别的低频检查
-        /// 600Tick = 10秒，平衡响应速度与性能
+        /// 兜底轮询间隔（Tick）
+        /// 用于处理 Continuous / Radius / GameCondition 桶的常规检查
+        /// 
+        /// 注意：每个实例内部还有 ShouldCheckEffect 的 60/180 tick 节流，
+        /// 因此缩短此间隔只会降低"最坏情况延迟"，不会显著增加性能开销
+        /// 原值 600 tick（10秒）导致体感上像"卡 bug"，现调整为 60 tick（1秒）
         /// </summary>
-        private const int FallbackPollInterval = 600;
+        private const int FallbackPollInterval = 60;
+
+        /// <summary>
+        /// 所有ConditionCategory值（缓存数组，避免Enum.GetValues每调用分配）
+        /// </summary>
+        private static readonly ConditionCategory[] AllConditionCategories =
+            (ConditionCategory[])Enum.GetValues(typeof(ConditionCategory));
 
         /// <summary>
         /// 上次兜底轮询时间
@@ -147,20 +157,24 @@ namespace QING_Traits
             pendingPawns ??= [];
         }
 
+        #region 统一调度器入口
+
         /// <summary>
-        /// 每帧更新（v3.0 事件驱动版）
-        /// 
-        /// 执行策略：
-        /// 1. 每60Tick: 检测新Spawn的Pawn + 缓存清理
-        /// 2. 每600Tick: 兜底轮询(Continuous+Radius) + 能力扫描 + 天气变化检测
-        /// 3. 其他类别(Draft/Weather/GameCond/Kill): 由外部事件钩子触发
+        /// 由 UnifiedTickScheduler 每60tick调用
+        /// 替代原来的 GameComponentTick
         /// </summary>
-        public override void GameComponentTick()
+        public static void DoTick()
         {
-            base.GameComponentTick();
+            Current.Game?.GetComponent<GameComponent_HediffExtension>()?.DoTickInternal();
+        }
 
-            if (!GenTicks.IsTickInterval(60)) return;
+        #endregion
 
+        /// <summary>
+        /// 内部Tick逻辑（从 GameComponentTick 抽取）
+        /// </summary>
+        private void DoTickInternal()
+        {
             QING_TraitCache.CleanupInvalidData();
 
             // v3.0优化：新Pawn注册已改为事件驱动（SpawnSetup Postfix → RegisterSinglePawn）
@@ -220,9 +234,9 @@ namespace QING_Traits
         public void RebuildEventBuckets()
         {
             eventBuckets = [];
-            foreach (var cat in Enum.GetValues(typeof(ConditionCategory)).Cast<ConditionCategory>())
+            for (int i = 0; i < AllConditionCategories.Length; i++)
             {
-                eventBuckets[cat] = [];
+                eventBuckets[AllConditionCategories[i]] = [];
             }
 
             if (runtimeInstances == null) return;
@@ -233,9 +247,12 @@ namespace QING_Traits
                 foreach (var config in instance.extension.hediffApplications)
                 {
                     if (config?.hediffDef == null) continue;
-                    var category = config.GetConditionCategory();
-                    if (eventBuckets.TryGetValue(category, out var bucket))
-                        bucket.Add(instance);
+                    var categories = config.GetAllConditionCategories();
+                    foreach (var category in categories)
+                    {
+                        if (eventBuckets.TryGetValue(category, out var bucket))
+                            bucket.Add(instance);
+                    }
                 }
             }
         }
@@ -251,15 +268,18 @@ namespace QING_Traits
             foreach (var config in instance.extension.hediffApplications)
             {
                 if (config?.hediffDef == null) continue;
-                var category = config.GetConditionCategory();
-                if (eventBuckets.TryGetValue(category, out var bucket))
-                    bucket.Add(instance);
+                var categories = config.GetAllConditionCategories();
+                foreach (var category in categories)
+                {
+                    if (eventBuckets.TryGetValue(category, out var bucket))
+                        bucket.Add(instance);
+                }
 
                 // Static类：注册时立即执行一次
-                if (category == ConditionCategory.Static)
+                if (categories.Contains(ConditionCategory.Static))
                 {
                     try { instance.Tick(true, ConditionCategory.Static); }
-                    catch (Exception ex) { Log.Error($"[QING_Traits] Static tick error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Static tick error: {ex.Message}"); }
                 }
             }
         }
@@ -278,7 +298,9 @@ namespace QING_Traits
         /// <summary>
         /// 处理指定事件桶中的所有实例
         /// </summary>
-        public void ProcessEventBucket(ConditionCategory category)
+        /// <param name="category">条件类别</param>
+        /// <param name="isForced">是否强制检查（跳过检查间隔）</param>
+        public void ProcessEventBucket(ConditionCategory category, bool isForced = false)
         {
             if (eventBuckets == null || !eventBuckets.TryGetValue(category, out var bucket) || bucket.Count == 0)
                 return;
@@ -289,11 +311,50 @@ namespace QING_Traits
 
                 try
                 {
-                    instance.Tick(false, category);
+                    instance.Tick(isForced, category);
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[QING_Traits] EventBucket({category}) error for {instance.pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"[QING_Traits] EventBucket({category}) error for {instance.pawn.LabelShort}: {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 触发全量健康状态检查（公共静态接口）
+        /// 当殖民地特性发生变化时调用，通知所有角色重新检查条件
+        /// 例如：添加新的代谢特性角色后，其他代谢特性角色应该立即更新状态
+        /// 
+        /// 修复（v3.2）：
+        /// 1. 直接遍历所有 RuntimeInstances，不依赖事件桶，避免事件桶未初始化或遗漏的问题
+        /// 2. 使用强制模式（isForced=true），跳过检查间隔限制
+        /// 原问题：非强制模式下受 60tick/180tick 的检查间隔限制，
+        ///       导致殖民地特性变化时已有角色不会立即更新状态
+        /// </summary>
+        public static void TriggerFullHediffCheck()
+        {
+            var mgr = GetManager();
+            if (mgr?.RuntimeInstances == null || mgr.RuntimeInstances.Count == 0) return;
+
+            // 主动失效殖民地缓存，确保 CheckConditions 获取最新数据
+            // 避免因缓存过期（600 tick 间隔）导致条件检查使用陈旧数据
+            QING_TraitCache.InvalidateColonyCache();
+
+            // 直接遍历所有运行时实例，使用强制模式立即重新检查所有条件
+            // 不依赖事件桶，确保所有角色都能同步更新
+            foreach (var instance in mgr.RuntimeInstances)
+            {
+                if (instance == null || instance.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
+                    continue;
+
+                try
+                {
+                    // 强制模式 + 不指定 triggerSource → 全量检查所有配置
+                    instance.Tick(true);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[QING_Traits] Full hediff check error for {instance.pawn.LabelShort}: {ex.Message}");
                 }
             }
         }
@@ -313,8 +374,10 @@ namespace QING_Traits
                 foreach (var inst in bucket)
                 {
                     if (inst?.pawn != pawn) continue;
-                    try { inst.Tick(false, ConditionCategory.Draft); }
-                    catch (Exception ex) { Log.Error($"[QING_Traits] Draft event error: {ex.Message}"); }
+                    // 修复：使用强制模式，确保征召状态变化时立即响应
+                    // 非强制模式受检查间隔限制（60/180 tick），会导致快速征召/取消征召时状态残留
+                    try { inst.Tick(true, ConditionCategory.Draft); }
+                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Draft event error: {ex.Message}"); }
                 }
             }
         }
@@ -341,7 +404,7 @@ namespace QING_Traits
                 {
                     if (inst?.pawn != pawn) continue;
                     try { inst.Tick(true, ConditionCategory.Radius); }
-                    catch (Exception ex) { Log.Error($"[QING_Traits] Radius map-change error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Radius map-change error: {ex.Message}"); }
                 }
             }
         }
@@ -399,9 +462,12 @@ namespace QING_Traits
 
         /// <summary>
         /// 清理无效实例
+        /// 修复：当角色死亡/销毁时，触发全量检查通知其他依赖殖民地特性的角色重新评估条件
         /// </summary>
         private void CleanupInvalidInstances(int currentTick)
         {
+            bool anyRemoved = false;
+
             for (int i = RuntimeInstances.Count - 1; i >= 0; i--)
             {
                 var instance = RuntimeInstances[i];
@@ -417,8 +483,17 @@ namespace QING_Traits
                         if (instances.Count == 0)
                             runtimeInstancesIndex.Remove(instance.pawn);
                     }
+                    anyRemoved = true;
                     continue;
                 }
+            }
+
+            // 当有实例因角色死亡/销毁被移除时，通知所有其他角色重新检查殖民地级条件
+            // 例如：亢进代谢角色死亡后，休眠代谢角色应立即失去 Hypermetabolism 状态
+            if (anyRemoved)
+            {
+                QING_TraitCache.InvalidateColonyCache();
+                TriggerFullHediffCheck();
             }
         }
 
@@ -437,7 +512,9 @@ namespace QING_Traits
             if (currentWeather != lastWeatherDef)
             {
                 lastWeatherDef = currentWeather;
-                ProcessEventBucket(ConditionCategory.Weather);
+                // 修复：使用强制模式，确保天气变化时立即响应
+                // 非强制模式受检查间隔限制，会导致天气变化后状态不能立即更新
+                ProcessEventBucket(ConditionCategory.Weather, isForced: true);
             }
         }
 

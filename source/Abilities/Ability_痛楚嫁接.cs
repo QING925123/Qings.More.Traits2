@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -205,7 +205,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"创建痛楚嫁接连接线失败: {ex.Message}");
+                LogUtil.Error($"创建痛楚嫁接连接线失败: {ex.Message}");
             }
         }
     }
@@ -396,7 +396,7 @@ namespace QING_Traits
                     if (!this.targetPawn.SafeGetNotMissingParts().Contains(targetPart))
                     {
                         // 目标没有这个身体部位，无法转移伤口
-                        Log.Warning($"痛楚嫁接：目标没有对应的身体部位 {targetPart.def?.defName ?? "未知"}，跳过伤口转移");
+                        LogUtil.Warning($"痛楚嫁接：目标没有对应的身体部位 {targetPart.def?.defName ?? "未知"}，跳过伤口转移");
                         return;
                     }
                 }
@@ -513,7 +513,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"痛楚嫁接转移伤口时出错: {ex.Message}");
+                LogUtil.Error($"痛楚嫁接转移伤口时出错: {ex.Message}");
             }
         }
 

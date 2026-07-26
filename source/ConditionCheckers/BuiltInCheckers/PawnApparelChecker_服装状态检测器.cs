@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -39,7 +40,43 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 服装总覆盖度是否低于阈值
         /// </summary>
-        ApparelCoverageBelowThreshold
+        ApparelCoverageBelowThreshold,
+
+        /// <summary>
+        /// 服装耐久度是否低于阈值（破损/磨损检测）
+        /// 参考原版 ThoughtWorker_ApparelDamaged
+        /// </summary>
+        ApparelDamagedBelowThreshold,
+
+        /// <summary>
+        /// 是否穿着死人的衣服
+        /// 参考原版 ThoughtWorker_DeadMansApparel
+        /// </summary>
+        WearingDeadMansApparel,
+
+        /// <summary>
+        /// 是否穿着性别不匹配的服装
+        /// 参考原版 ThoughtWorker_WrongApparelGender
+        /// </summary>
+        WearingWrongGenderApparel,
+
+        /// <summary>
+        /// 服装平均品质是否低于指定等级
+        /// 参考 Fashionable Trait mod 的计算方式
+        /// </summary>
+        ApparelAverageQualityBelowThreshold,
+
+        /// <summary>
+        /// 服装总价值是否低于阈值
+        /// 计算所有穿着衣物的市场价值总和
+        /// </summary>
+        ApparelTotalValueBelowThreshold,
+
+        /// <summary>
+        /// 是否穿着带有指定标签的服装
+        /// 检测 apparel.tags 中是否包含目标标签
+        /// </summary>
+        WearingApparelWithTag
     }
 
     /// <summary>
@@ -88,6 +125,36 @@ namespace QING_Traits.ConditionCheckers
         public float CoverageThreshold { get; set; } = 0.3f;
 
         /// <summary>
+        /// 耐久度阈值（0.0-1.0）（用于 ApparelDamagedBelowThreshold 模式）
+        /// 最低耐久度百分比低于此值时触发检测通过
+        /// 参考原版：0.5=磨损, 0.2=破烂
+        /// </summary>
+        public float DurabilityThreshold { get; set; } = 0.5f;
+
+        /// <summary>
+        /// 平均品质阈值（用于 ApparelAverageQualityBelowThreshold 模式）
+        /// 平均品质低于此值时触发检测通过
+        /// </summary>
+        public QualityCategory AverageQualityThreshold { get; set; } = QualityCategory.Normal;
+
+        /// <summary>
+        /// 总价值阈值（用于 ApparelTotalValueBelowThreshold 模式）
+        /// 服装总市场价值低于此值时触发检测通过
+        /// </summary>
+        public float TotalValueThreshold { get; set; } = 100f;
+
+        /// <summary>
+        /// 目标服装标签（用于 WearingApparelWithTag 模式）
+        /// 检测是否穿着带有此标签的服装
+        /// </summary>
+        public string TargetApparelTag { get; set; }
+
+        /// <summary>
+        /// 目标服装标签列表（备用，优先级低于 TargetApparelTag）
+        /// </summary>
+        public List<string> TargetApparelTags { get; set; }
+
+        /// <summary>
         /// 思想Def缓存（用于 PoorApparel 模式）
         /// 从 ThoughtGroupDef 中获取负面服装思想列表
         /// </summary>
@@ -112,12 +179,44 @@ namespace QING_Traits.ConditionCheckers
             ApparelCheckMode.WearingSpecificApparel => "指定服装检测",
             ApparelCheckMode.ApparelQualityBelowThreshold => "服装品质检测",
             ApparelCheckMode.ApparelCoverageBelowThreshold => "服装覆盖度检测",
+            ApparelCheckMode.ApparelDamagedBelowThreshold => "服装耐久度检测",
+            ApparelCheckMode.WearingDeadMansApparel => "死人衣服检测",
+            ApparelCheckMode.WearingWrongGenderApparel => "性别不匹配服装检测",
+            ApparelCheckMode.ApparelAverageQualityBelowThreshold => "服装平均品质检测",
+            ApparelCheckMode.ApparelTotalValueBelowThreshold => "服装总价值检测",
+            ApparelCheckMode.WearingApparelWithTag => "服装标签检测",
             _ => "服装状态检测"
         };
 
         public override string Description => "检测Pawn的服装穿戴状态";
 
+        /// <summary>
+        /// 重写缓存键：将模式和关键参数拼接到缓存键中
+        /// 修复（v3.1）：原缓存仅用 CheckerId 作为key，导致同一Pawn在同一Tick内
+        /// 被不同参数的同类型检测器检查时结果错误复用。
+        /// </summary>
+        public override string GetCacheKey()
+        {
+            return Mode switch
+            {
+                ApparelCheckMode.ApparelQualityBelowThreshold => $"PawnApparel_{Mode}_{MinQualityThreshold}",
+                ApparelCheckMode.ApparelCoverageBelowThreshold => $"PawnApparel_{Mode}_{CoverageThreshold:F2}",
+                ApparelCheckMode.ApparelDamagedBelowThreshold => $"PawnApparel_{Mode}_{DurabilityThreshold:F2}",
+                ApparelCheckMode.ApparelAverageQualityBelowThreshold => $"PawnApparel_{Mode}_{AverageQualityThreshold}",
+                ApparelCheckMode.ApparelTotalValueBelowThreshold => $"PawnApparel_{Mode}_{TotalValueThreshold:F0}",
+                ApparelCheckMode.WearingSpecificApparel => $"PawnApparel_{Mode}_{TargetApparelDef?.defName ?? string.Join(",", TargetApparelDefNames ?? [])}",
+                ApparelCheckMode.WearingApparelWithTag => $"PawnApparel_{Mode}_{TargetApparelTag ?? string.Join(",", TargetApparelTags ?? [])}",
+                _ => CheckerId
+            };
+        }
+
         public override CheckFrequency Frequency => CheckFrequency.Daily;
+
+        /// <summary>
+        /// 禁用冷却机制：服装变化需要实时响应，事件驱动架构已有间隔控制
+        /// 符合项目约定：所有内置检测器 CooldownTicks 设为 0
+        /// </summary>
+        public override int CooldownTicks => 0;
 
         #endregion
 
@@ -140,6 +239,12 @@ namespace QING_Traits.ConditionCheckers
                 ApparelCheckMode.WearingSpecificApparel => CheckWearingSpecific(context),
                 ApparelCheckMode.ApparelQualityBelowThreshold => CheckQualityBelow(context),
                 ApparelCheckMode.ApparelCoverageBelowThreshold => CheckCoverageBelow(context),
+                ApparelCheckMode.ApparelDamagedBelowThreshold => CheckDamagedBelow(context),
+                ApparelCheckMode.WearingDeadMansApparel => CheckDeadMansApparel(context),
+                ApparelCheckMode.WearingWrongGenderApparel => CheckWrongGenderApparel(context),
+                ApparelCheckMode.ApparelAverageQualityBelowThreshold => CheckAverageQualityBelow(context),
+                ApparelCheckMode.ApparelTotalValueBelowThreshold => CheckTotalValueBelow(context),
+                ApparelCheckMode.WearingApparelWithTag => CheckWearingApparelWithTag(context),
                 _ => false
             };
         }
@@ -361,6 +466,266 @@ namespace QING_Traits.ConditionCheckers
             return false;
         }
 
+        /// <summary>
+        /// 检测Pawn的最低服装耐久度是否低于阈值
+        /// 参考原版 ThoughtWorker_ApparelDamaged
+        /// </summary>
+        private bool CheckDamagedBelow(ConditionCheckContext context)
+        {
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装（耐久度视为合格）";
+                return false;
+            }
+
+            // 找出耐久度最低的服装
+            float minDurability = 1f;
+            Apparel worstApparel = null;
+
+            foreach (Apparel apparel in wornApparel)
+            {
+                if (apparel == null)
+                    continue;
+
+                // 跳过不使用生命值的物品，或设置了不关心破损的服装
+                if (!apparel.def.useHitPoints || apparel.def.apparel?.careIfDamaged == false)
+                    continue;
+
+                float durability = apparel.MaxHitPoints > 0 ? (float)apparel.HitPoints / apparel.MaxHitPoints : 1f;
+
+                if (durability < minDurability)
+                {
+                    minDurability = durability;
+                    worstApparel = apparel;
+                }
+            }
+
+            // 比较耐久度
+            if (minDurability < DurabilityThreshold)
+            {
+                context.ResultDetail = $"最低服装耐久度: {minDurability * 100:F1}% (阈值: {DurabilityThreshold * 100:F1}%), 最差物品: {worstApparel?.def.label ?? "未知"}";
+                return true;
+            }
+
+            context.ResultDetail = $"最低服装耐久度: {minDurability * 100:F1}% (符合要求)";
+            return false;
+        }
+
+        /// <summary>
+        /// 检测Pawn是否穿着死人的衣服
+        /// 参考原版 ThoughtWorker_DeadMansApparel
+        /// </summary>
+        private bool CheckDeadMansApparel(ConditionCheckContext context)
+        {
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装";
+                return false;
+            }
+
+            int deadMansCount = 0;
+            Apparel firstDeadMansApparel = null;
+
+            foreach (Apparel apparel in wornApparel)
+            {
+                if (apparel == null)
+                    continue;
+
+                // 检查是否是死人衣服，且该服装关心是否被尸体穿过
+                if (apparel.WornByCorpse && apparel.def.apparel?.careIfWornByCorpse != false)
+                {
+                    deadMansCount++;
+                    if (firstDeadMansApparel == null)
+                        firstDeadMansApparel = apparel;
+                }
+            }
+
+            if (deadMansCount > 0)
+            {
+                context.ResultDetail = $"穿着 {deadMansCount} 件死人衣服: {firstDeadMansApparel?.def.label ?? "未知"}";
+                return true;
+            }
+
+            context.ResultDetail = "未穿着死人衣服";
+            return false;
+        }
+
+        /// <summary>
+        /// 检测Pawn是否穿着性别不匹配的服装
+        /// 参考原版 ThoughtWorker_WrongApparelGender
+        /// </summary>
+        private bool CheckWrongGenderApparel(ConditionCheckContext context)
+        {
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装";
+                return false;
+            }
+
+            Gender pawnGender = context.Pawn.gender;
+            int wrongGenderCount = 0;
+            Apparel firstWrongApparel = null;
+
+            foreach (Apparel apparel in wornApparel)
+            {
+                if (apparel?.def?.apparel == null)
+                    continue;
+
+                Gender apparelGender = apparel.def.apparel.gender;
+                
+                // 无性别限制或Pawn无性别，跳过
+                if (apparelGender == Gender.None || pawnGender == Gender.None)
+                    continue;
+
+                if (apparelGender != pawnGender)
+                {
+                    wrongGenderCount++;
+                    if (firstWrongApparel == null)
+                        firstWrongApparel = apparel;
+                }
+            }
+
+            if (wrongGenderCount > 0)
+            {
+                context.ResultDetail = $"穿着 {wrongGenderCount} 件性别不匹配服装: {firstWrongApparel?.def.label ?? "未知"}";
+                return true;
+            }
+
+            context.ResultDetail = "所有服装性别匹配";
+            return false;
+        }
+
+        /// <summary>
+        /// 检测Pawn的平均服装品质是否低于阈值
+        /// 参考 Fashionable Trait mod 的计算方式
+        /// </summary>
+        private bool CheckAverageQualityBelow(ConditionCheckContext context)
+        {
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装（视为平均品质不合格）";
+                return true;
+            }
+
+            int validClothesCount = 0;
+            int totalQuality = 0;
+
+            for (int i = 0; i < wornApparel.Count; i++)
+            {
+                Apparel apparel = wornApparel[i];
+                if (apparel == null)
+                    continue;
+
+                // 只计算有品质的服装
+                if (apparel.TryGetQuality(out QualityCategory quality))
+                {
+                    validClothesCount++;
+                    totalQuality += (int)quality;
+                }
+            }
+
+            if (validClothesCount == 0)
+            {
+                context.ResultDetail = "没有有品质的服装（视为平均品质不合格）";
+                return true;
+            }
+
+            float averageQuality = (float)totalQuality / validClothesCount;
+            QualityCategory avgCategory = (QualityCategory)Math.Round(averageQuality);
+
+            if (avgCategory < AverageQualityThreshold)
+            {
+                context.ResultDetail = $"平均服装品质: {avgCategory} ({averageQuality:F2}) (阈值: {AverageQualityThreshold}), 有效服装数: {validClothesCount}";
+                return true;
+            }
+
+            context.ResultDetail = $"平均服装品质: {avgCategory} ({averageQuality:F2}) (符合要求)";
+            return false;
+        }
+
+        /// <summary>
+        /// 检测Pawn的服装总价值是否低于阈值
+        /// 计算所有穿着衣物的市场价值总和
+        /// </summary>
+        private bool CheckTotalValueBelow(ConditionCheckContext context)
+        {
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装（总价值为0）";
+                return 0f < TotalValueThreshold;
+            }
+
+            float totalValue = 0f;
+
+            foreach (Apparel apparel in wornApparel)
+            {
+                if (apparel == null)
+                    continue;
+
+                totalValue += apparel.MarketValue;
+            }
+
+            if (totalValue < TotalValueThreshold)
+            {
+                context.ResultDetail = $"服装总价值: {totalValue:F2} (阈值: {TotalValueThreshold:F2})";
+                return true;
+            }
+
+            context.ResultDetail = $"服装总价值: {totalValue:F2} (符合要求)";
+            return false;
+        }
+
+        /// <summary>
+        /// 检测Pawn是否穿着带有指定标签的服装
+        /// 检查 apparel.tags 中是否包含目标标签
+        /// </summary>
+        private bool CheckWearingApparelWithTag(ConditionCheckContext context)
+        {
+            var targetTags = GetTargetApparelTags();
+            
+            if (targetTags == null || targetTags.Count == 0)
+            {
+                context.ResultDetail = "未配置目标服装标签";
+                return false;
+            }
+
+            var wornApparel = context.Pawn.apparel.WornApparel;
+            
+            if (wornApparel == null || wornApparel.Count == 0)
+            {
+                context.ResultDetail = "未穿着任何服装";
+                return false;
+            }
+
+            foreach (Apparel apparel in wornApparel)
+            {
+                if (apparel?.def?.apparel?.tags == null)
+                    continue;
+
+                foreach (string tag in apparel.def.apparel.tags)
+                {
+                    if (targetTags.Contains(tag))
+                    {
+                        context.ResultDetail = $"穿着带标签 '{tag}' 的服装: {apparel.def.label}";
+                        return true;
+                    }
+                }
+            }
+
+            context.ResultDetail = $"未穿着带指定标签的服装";
+            return false;
+        }
+
         #endregion
 
         #region 辅助方法
@@ -385,6 +750,33 @@ namespace QING_Traits.ConditionCheckers
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// 获取目标服装标签列表
+        /// 优先使用直接配置，其次使用列表配置
+        /// </summary>
+        private List<string> GetTargetApparelTags()
+        {
+            var tags = new List<string>();
+
+            if (!TargetApparelTag.NullOrEmpty())
+            {
+                tags.Add(TargetApparelTag);
+            }
+
+            if (TargetApparelTags != null && TargetApparelTags.Count > 0)
+            {
+                foreach (string tag in TargetApparelTags)
+                {
+                    if (!tag.NullOrEmpty() && !tags.Contains(tag))
+                    {
+                        tags.Add(tag);
+                    }
+                }
+            }
+
+            return tags;
         }
 
         /// <summary>

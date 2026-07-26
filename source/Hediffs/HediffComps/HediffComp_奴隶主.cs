@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 using UnityEngine;
 
@@ -138,7 +138,7 @@ namespace QING_Traits
 
             if (cachedSlaveMasterTrait == null)
             {
-                Log.Warning($"QING_Traits: 未找到奴隶主特性Def: {SLAVE_MASTER_TRAIT}");
+                LogUtil.Warning($"QING_Traits: 未找到奴隶主特性Def: {SLAVE_MASTER_TRAIT}");
             }
         }
 

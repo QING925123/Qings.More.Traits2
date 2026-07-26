@@ -76,6 +76,9 @@
 	<!-- 鸿图华构 / Grand Architect -->
 	<QING_HTHG_LegendaryConstructed>"Grand Architect" {0} has constructed a legendary quality {1}!</QING_HTHG_LegendaryConstructed>
 	
+	<!-- 盗窃癖 / Kleptomaniac -->
+	<QING_DQP_TheftMessage>{0} stole {1} silver from the colony due to kleptomania</QING_DQP_TheftMessage>
+	
 	
 	
 	<!-- 通用生产组件 / General Production Component -->
@@ -176,7 +179,28 @@
 	<QING_Shield_DisabledMsg>{0}'s shield system disabled</QING_Shield_DisabledMsg>
 	<QING_Shield_ResetMsg>{0} force reset the shield (with penalty)</QING_Shield_ResetMsg>
 
-	<!-- 临时消失组件翻译 / Temporary Duration Component (Reference: Polarisbloc Disappears) -->
+	<!-- Shield Break Effect Translations (v3.0 new) -->
+	<QING_Shield_BreakEffects>Break Effects</QING_Shield_BreakEffects>
+	<QING_Shield_ExtinguishExplosion>Extinguish Explosion (Radius {0})</QING_Shield_ExtinguishExplosion>
+	<QING_Shield_SmokeExplosion>Blind Smoke Explosion (Radius {0})</QING_Shield_SmokeExplosion>
+	<QING_Shield_EmpExplosion>EMP Explosion (Radius {0})</QING_Shield_EmpExplosion>
+	<QING_Shield_ConvertRitualIdeo>Convert to Ritual Ideo</QING_Shield_ConvertRitualIdeo>
+	<QING_Shield_GiveRandomInspiration>Gain Random Inspiration</QING_Shield_GiveRandomInspiration>
+	<QING_Shield_CustomEffect>Custom Effect: {0}</QING_Shield_CustomEffect>
+	<QING_Shield_ApplyHediff>Apply Hediff: {0}</QING_Shield_ApplyHediff>
+	<QING_Shield_MoodEffect>Mood: {0} (x{1})</QING_Shield_MoodEffect>
+	<QING_Shield_SpawnItem>Spawn Item: {0} x{1}</QING_Shield_SpawnItem>
+	<QING_Shield_TriggerIncident>Trigger Incident: {0}</QING_Shield_TriggerIncident>
+	<QING_Shield_RestorePsyfocus>Restore Psyfocus</QING_Shield_RestorePsyfocus>
+	<QING_Shield_RefreshCooldown>Refresh Ability Cooldown</QING_Shield_RefreshCooldown>
+	<QING_Shield_FactionGoodwill>Faction Goodwill {0}</QING_Shield_FactionGoodwill>
+	<QING_Shield_DevelopmentPoints>Development Points +{0}</QING_Shield_DevelopmentPoints>
+	<QING_Shield_SkillBoost>Skill Boost +{0}</QING_Shield_SkillBoost>
+	<QING_Shield_AnomalyResearch>Anomaly Research +{0}</QING_Shield_AnomalyResearch>
+	<QING_Shield_PlantMature>Plant Mature (Radius {0})</QING_Shield_PlantMature>
+	<QING_Shield_Unknown>Unknown</QING_Shield_Unknown>
+
+	<!-- Temporary Duration Component Translations (Reference: Polarisbloc Disappears) -->
 	<QING_TempDuration_Title>⏱ Temporary Effect</QING_TempDuration_Title>
 	<QING_TempDuration_Info>Time Remaining: {0}\nProgress: {1}\nMode: {2}\nStatus: {3}</QING_TempDuration_Info>
 	<QING_TempMode_InstantRemove>Instant Remove</QING_TempMode_InstantRemove>
@@ -208,4 +232,15 @@
 	
 	<!-- Yandere protective rage message -->
 	<QING_BJ.ProtectiveRage>{0} has entered protective rage over {1}'s injury!</QING_BJ.ProtectiveRage>
+
+	<!-- 缴械者打落武器消息 -->
+	<QING_DisarmedByAttacker>{PAWN_labelShort} disarmed {VICTIM_labelShort}, knocking off their {WEAPON_labelShort}!</QING_DisarmedByAttacker>
+
+	<!-- Wuxinzhe - Ideo conversion message -->
+	<QING_WXZ.ConvertToMajority>{PAWN_nameDef}'s faith wavered again — after observing the beliefs of those around {PAWN_objective}, {PAWN_pronoun} silently adjusted {PAWN_possessive} own culture to match the colony's mainstream.</QING_WXZ.ConvertToMajority>
+
+	<!-- Jijin Sixiang - Created new ideo message -->
+	<QING_JJSX.CreatedNewIdeo>{PAWN_nameDef}'s mind exploded with radical thoughts! {PAWN_pronoun} constructed a brand new ideology and fanatically adopted it as {PAWN_possessive} own faith.</QING_JJSX.CreatedNewIdeo>
+
+	
 </LanguageData>

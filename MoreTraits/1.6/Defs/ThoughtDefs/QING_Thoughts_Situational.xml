@@ -471,4 +471,207 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- ===================== 主流审美 ===================== -->
+	<ThoughtDef>
+		<defName>QING_ZLSM_ApparelQualityMood</defName>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_ApparelQualityMood</workerClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_ZLSM</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0：裸体 -->
+			<li>
+				<label>一丝不挂</label>
+				<description>没衣服穿……这简直是一种羞辱。</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+			<!-- 阶段1：极差品质 -->
+			<li>
+				<label>衣着寒酸</label>
+				<description>这衣服也太破了！穿出去简直是丢人现眼……我宁愿裹着毯子出门。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+			<!-- 阶段2：劣质品质 -->
+			<li>
+				<label>衣着粗糙</label>
+				<description>这衣服的做工也太差了吧……针脚歪歪扭扭，料子粗糙得扎皮肤。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<!-- 阶段3：普通品质 -->
+			<li>
+				<label>衣着平平</label>
+				<description>普普通通的衣服，说不上好也说不上坏。唉，凑合穿吧……</description>
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+			<!-- 阶段4：良好品质 -->
+			<li>
+				<label>衣着得体</label>
+				<description>衣服质量还不错，穿在身上挺舒服的。虽然不算特别好，但也过得去了。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<!-- 阶段5：优秀品质 -->
+			<li>
+				<label>衣着精致</label>
+				<description>这件衣服做工真不错！针脚细密，料子上乘，穿出去感觉整个人都精神了。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+			<!-- 阶段6：大师品质 -->
+			<li>
+				<label>衣着华丽</label>
+				<description>看看这精致的刺绣、这顺滑的面料……穿上它，我就是殖民地最靓的仔！</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+			<!-- 阶段7：传说品质 -->
+			<li>
+				<label>衣着非凡</label>
+				<description>传说中的神级服饰！每一针每一线都蕴含着匠人的灵魂……穿上它，连呼吸都变得优雅了。</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 非主流审美 ===================== -->
+	<ThoughtDef>
+		<defName>QING_FZLSM_ApparelQualityMood</defName>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_ApparelQualityMood</workerClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_FZLSM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>回归本真</label>
+				<description>不穿衣服的感觉真好……无拘无束，回归自然。这才是人类最本真的状态嘛。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+			<li>
+				<label>衣着自由</label>
+				<description>破破烂烂的衣服才最棒！每一个洞都是自由的勋章，每一根线头都是叛逆的宣言——这才是真正的艺术！</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+			<li>
+				<label>衣着狂野</label>
+				<description>瞧瞧这粗糙的针脚、这廉价的料子……太有个性了！我喜欢这种不羁的感觉！</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+			<li>
+				<label>衣着随性</label>
+				<description>普普通通的衣服，自在舒适，不用小心翼翼的。这才是生活该有的样子嘛。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+			<li>
+				<label>衣着尚可</label>
+				<description>还行吧，不算太好也不算太烂。勉强能接受的程度。</description>
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+			<li>
+				<label>好衣别扭</label>
+				<description>衣服质量倒是不错，但是太"正经"了……穿着总觉得哪里不对劲。</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+			<li>
+				<label>锦衣束缚</label>
+				<description>这么好的衣服，穿出去都不敢随便坐了……真麻烦，还是破衣服自在。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+			<li>
+				<label>华服枷锁</label>
+				<description>这衣服也太精致了吧？穿在身上浑身不自在，像被金丝牢笼困住了一样……庸俗，太庸俗了！</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_HBZY_PollutionMood</defName>
+		<workerClass>QING_Traits.ThoughtWorker_Environmentalist</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_HBZY</li>
+		</requiredTraits>
+		<stages>
+			<!-- 阶段0：洁净环境 -->
+			<li>
+				<label>洁净地貌</label>
+				<description>这片地貌没有被污染过，让我感到身心舒适。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+			<!-- 阶段1：污染环境 -->
+			<li>
+				<label>污染地貌</label>
+				<description>受污染的地貌，让我喘不过气。</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_WHXM_PollutionMood</defName>
+		<workerClass>QING_Traits.ThoughtWorker_Environmentalist</workerClass>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_WHXM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>洁净地貌</label>
+				<description>这片土地没有被污染，这让我感到这无比痛苦。</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+			<li>
+				<label>污染地貌</label>
+				<description>这片土地已经被污染了，让我感到无比舒适。</description>
+				<baseMoodEffect>24</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 幸灾乐祸 ===================== -->
+	<ThoughtDef>
+		<defName>QING_XZLH_Thought</defName>
+		<thoughtClass>Thought_Situational</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_FollowingOtherMisfortune</workerClass>
+		<requiredTraits>
+			<li>QING_XZLH</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>索然无味</label>
+				<description>今天殖民地一片宁静——无聊透了。</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+			</li>
+			<li>
+				<label>幸灾乐祸Ⅰ</label>
+				<description>有个人崩溃了！这让我心情大好。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+			<li>
+				<label>幸灾乐祸Ⅱ</label>
+				<description>已经有两个人崩溃了，今天真是个美好的一天。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+			<li>
+				<label>幸灾乐祸Ⅲ</label>
+				<description>第三个人也崩溃了——这场闹剧太精彩了！</description>
+				<baseMoodEffect>30</baseMoodEffect>
+			</li>
+			<li>
+				<label>幸灾乐祸Ⅳ</label>
+				<description>第四个人的崩溃像礼花一样绚烂，我真想开瓶香槟。</description>
+				<baseMoodEffect>40</baseMoodEffect>
+			</li>
+			<li>
+				<label>幸灾乐祸Ⅴ</label>
+				<description>第五个人崩溃了——这就是我活着的意义。</description>
+				<baseMoodEffect>50</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 </Defs>

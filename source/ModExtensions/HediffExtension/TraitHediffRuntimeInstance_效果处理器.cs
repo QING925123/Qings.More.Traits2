@@ -30,11 +30,30 @@ namespace QING_Traits
             shouldApply = false;
             shouldRemove = false;
 
-            // 强制模式：直接应用，跳过间隔检查
+            // 强制模式：跳过间隔检查，但仍需对有持续条件的配置执行条件判断
+            // 修复（v3.1）：原逻辑在强制模式下直接 shouldApply=true，
+            // 导致天赋异禀、合成代谢工艺等心情条件配置在特性刚添加时无视心情条件直接赋予Hediff
             if (isForced)
             {
-                shouldApply = true;
-                return !config.applyImmediately || !config.NeedsContinuousCheck;
+                // 非持续条件类（静态配置）：直接应用
+                if (!config.NeedsContinuousCheck)
+                {
+                    shouldApply = true;
+                    return false;
+                }
+
+                // 持续条件类：必须执行条件检查
+                // 例如心情>=90才触发的天赋异禀，在强制模式下也要先检查心情值
+                if (CheckConditions(config))
+                {
+                    shouldApply = true;
+                }
+                else
+                {
+                    // 条件不满足：移除已有的Hediff（处理特性重新添加场景下残留的旧状态）
+                    shouldRemove = true;
+                }
+                return false;
             }
 
             // 统一使用 lastCheckTicks 字典管理检查间隔
@@ -142,10 +161,25 @@ namespace QING_Traits
 
             if (needsConditionCheck)
             {
-                // 立即赋予模式：需要进一步判断条件
+                // 修复（v3.1）：强制模式下也必须检查持续条件
+                // 原 isForced 分支直接 shouldApply=true，导致心情条件等被绕过
                 if (isForced)
                 {
-                    shouldApply = true;
+                    if (config.NeedsContinuousCheck)
+                    {
+                        if (CheckConditions(config))
+                        {
+                            shouldApply = true;
+                        }
+                        else
+                        {
+                            shouldRemove = true;
+                        }
+                    }
+                    else
+                    {
+                        shouldApply = true;
+                    }
                 }
                 else if (config.NeedsContinuousCheck)
                 {
@@ -194,32 +228,44 @@ namespace QING_Traits
 
             if (needsConditionCheck)
             {
-                // 立即赋予模式：需要进一步判断条件
                 if (isForced)
                 {
-                    shouldApply = true;
-                    shouldRemove = false;  // 明确设置
-                }
-                else if (config.NeedsContinuousCheck)
-                {
-                    // ✅ 关键修复：对于需要持续检查的范围效果（如onlyWhenDrafted），
-                    // 每次都执行完整的条件判断，明确设置shouldApply和shouldRemove的布尔值
-                    // 避免隐式false导致的逻辑短路问题
-                    if (CheckConditions(config))
+                    if (config.NeedsContinuousCheck)
                     {
-                        shouldApply = true;
-                        shouldRemove = false;  // 条件满足，应用效果
+                        if (CheckConditions(config))
+                        {
+                            shouldApply = true;
+                            shouldRemove = false;
+                        }
+                        else
+                        {
+                            shouldApply = false;
+                            shouldRemove = true;
+                        }
                     }
                     else
                     {
-                        shouldApply = false;   // 明确不应用
-                        shouldRemove = true;   // 条件不满足，必须移除
+                        shouldApply = true;
+                        shouldRemove = false;
+                    }
+                }
+                else if (config.NeedsContinuousCheck)
+                {
+                    if (CheckConditions(config))
+                    {
+                        shouldApply = true;
+                        shouldRemove = false;
+                    }
+                    else
+                    {
+                        shouldApply = false;
+                        shouldRemove = true;
                     }
                 }
                 else
                 {
                     shouldApply = true;
-                    shouldRemove = false;  // 明确设置
+                    shouldRemove = false;
                 }
             }
 

@@ -9,8 +9,8 @@ namespace QING_Traits
     // 注意：此特性需要异象DLC
     public class ThoughtWorker_XuTianTongQi : ThoughtWorker
     {
-        // 常量：最大生效距离（25格）
-        private const float MaxDistance = 25f;
+        // 常量：最大生效距离（15格）
+        private const float MaxDistance = 15f;
 
         // 缓存特性定义，避免重复查找
         private static TraitDef cachedXTTQTrait = null;

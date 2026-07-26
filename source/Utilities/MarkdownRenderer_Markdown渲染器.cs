@@ -64,6 +64,11 @@ namespace QING_Traits
         // 点击链接回调
         public static Action<string> OnLinkClicked;
 
+        /// <summary>
+        /// 正文基准字体等级（由 Window_GlossaryBook 的字体缩放按钮控制）
+        /// </summary>
+        public static GameFont BodyFont { get; set; } = GameFont.Small;
+
         // ============ 解析入口 ============
 
         public static List<MarkdownLine> Parse(string text)
@@ -493,6 +498,9 @@ namespace QING_Traits
 
         public static float Render(Rect rect, List<MarkdownLine> lines, ref Vector2 scrollPos)
         {
+            // 使用 BodyFont 作为正文基准字体（由外部字体缩放按钮控制）
+            Text.Font = BodyFont;
+
             float totalHeight = 0f;
             foreach (var line in lines)
                 totalHeight += EstimateHeight(line, rect.width - 25f);
@@ -572,13 +580,15 @@ namespace QING_Traits
             Text.Font = font;
             GUI.color = color;
 
-            float h = Text.CalcHeight(StripMarkup(text), width);
+            string richText = ConvertToUnityRichText(text);
+            float h = Text.CalcHeight(richText, width);
             Rect r = new(0, curY, width, h);
 
-            DrawRichText(r, text);
+            Widgets.Label(r, richText);
+            DrawRichTextLinks(r, text);
 
             curY += h + spacing;
-            Text.Font = GameFont.Small;
+            Text.Font = BodyFont;
             GUI.color = Color.white;
         }
 
@@ -588,7 +598,8 @@ namespace QING_Traits
             float barWidth = 4f;
             float contentWidth = width - padLeft - barWidth - 10f;
 
-            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+            string richText = ConvertToUnityRichText(text);
+            float h = Text.CalcHeight(richText, contentWidth);
 
             // 左边框
             Rect barRect = new(padLeft, curY, barWidth, h + 10f);
@@ -598,7 +609,8 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(padLeft + barWidth + 8f, curY + 5f, contentWidth, h);
-            DrawRichText(textRect, text);
+            Widgets.Label(textRect, richText);
+            DrawRichTextLinks(textRect, text);
 
             curY += h + 15f;
         }
@@ -609,7 +621,8 @@ namespace QING_Traits
             float bulletSize = 6f;
             float contentWidth = width - indent - bulletSize - 10f;
 
-            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+            string richText = ConvertToUnityRichText(text);
+            float h = Text.CalcHeight(richText, contentWidth);
 
             // 圆点
             Rect bulletRect = new(indent, curY + 6f, bulletSize, bulletSize);
@@ -619,7 +632,8 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(indent + bulletSize + 8f, curY, contentWidth, h);
-            DrawRichText(textRect, text);
+            Widgets.Label(textRect, richText);
+            DrawRichTextLinks(textRect, text);
 
             curY += Mathf.Max(h, 24f);
         }
@@ -633,26 +647,69 @@ namespace QING_Traits
             if (cols == 0) cols = 1;
 
             float cellPadding = 8f;
-            float rowHeight = 32f;
-
-            // 计算表格总高度
-            float tableHeight = rows * rowHeight;
+            float minRowHeight = 32f;
 
             // 表格边界
             float tableX = 0f;
             float tableY = curY;
             float tableW = width;
-            float tableH = tableHeight;
 
             // 计算列宽
             float cellWidth = tableW / cols;
 
+            // === 第一遍：计算每行所需高度 ===
+            float[] rowHeights = new float[rows];
+            for (int i = 0; i < line.TableCells.Count; i++)
+            {
+                var cell = line.TableCells[i];
+                int row = i / cols;
+                int col = i % cols;
+
+                // 计算当前单元格可用宽度
+                float cellW = cellWidth;
+                if (col == cols - 1)
+                {
+                    cellW = tableW - col * cellWidth;
+                }
+
+                float contentW = cellW - cellPadding * 2f;
+                if (contentW < 0) contentW = 0;
+
+                // 根据文本内容计算实际所需高度（支持自动换行）
+                float textH = Text.CalcHeight(StripMarkup(cell.Text), contentW);
+                float cellH = textH + 10f; // 上下各5px padding
+
+                rowHeights[row] = Mathf.Max(rowHeights[row], cellH);
+            }
+
+            // 确保最小行高
+            for (int i = 0; i < rows; i++)
+            {
+                rowHeights[i] = Mathf.Max(rowHeights[i], minRowHeight);
+            }
+
+            // 计算表格总高度
+            float tableHeight = 0f;
+            for (int i = 0; i < rows; i++)
+            {
+                tableHeight += rowHeights[i];
+            }
+
             // 绘制表格背景
             GUI.color = new Color(0.15f, 0.15f, 0.2f, 0.8f);
-            GUI.DrawTexture(new Rect(tableX, tableY, tableW, tableH), BaseContent.WhiteTex);
+            GUI.DrawTexture(new Rect(tableX, tableY, tableW, tableHeight), BaseContent.WhiteTex);
             GUI.color = Color.white;
 
-            // 绘制表格
+            // === 第二遍：绘制单元格 ===
+            // 计算每行的起始Y坐标
+            float[] rowStartY = new float[rows];
+            float currentY = tableY;
+            for (int i = 0; i < rows; i++)
+            {
+                rowStartY[i] = currentY;
+                currentY += rowHeights[i];
+            }
+
             for (int i = 0; i < line.TableCells.Count; i++)
             {
                 var cell = line.TableCells[i];
@@ -661,9 +718,9 @@ namespace QING_Traits
 
                 // 计算单元格位置
                 float cellX = tableX + col * cellWidth;
-                float cellY = tableY + row * rowHeight;
+                float cellY = rowStartY[row];
                 float cellW = cellWidth;
-                
+
                 // 对于最后一列，确保不超出表格
                 if (col == cols - 1)
                 {
@@ -674,10 +731,10 @@ namespace QING_Traits
                 float contentX = cellX + cellPadding;
                 float contentY = cellY + 5f;
                 float contentW = cellW - cellPadding * 2f;
-                float contentH = rowHeight - 10f;
-                
+                float contentH = rowHeights[row] - 10f;
+
                 if (contentW < 0) contentW = 0;
-                
+
                 Rect cellRect = new(contentX, contentY, contentW, contentH);
 
                 // 表头
@@ -685,7 +742,7 @@ namespace QING_Traits
                 {
                     // 表头背景 - 更深的颜色
                     GUI.color = new Color(0.1f, 0.15f, 0.25f, 0.95f);
-                    GUI.DrawTexture(new Rect(cellX, cellY, cellW, rowHeight), BaseContent.WhiteTex);
+                    GUI.DrawTexture(new Rect(cellX, cellY, cellW, rowHeights[row]), BaseContent.WhiteTex);
                     GUI.color = Color.white;
 
                     // 表头文字
@@ -697,10 +754,15 @@ namespace QING_Traits
                 }
                 else
                 {
-                    // 普通单元格
+                    // 普通单元格（支持富文本和自动换行）
                     Text.Anchor = cell.Alignment;
-                    Text.Font = GameFont.Small;
-                    DrawRichText(cellRect, cell.Text);
+                    Text.Font = BodyFont;
+                    string cellRichText = ConvertToUnityRichText(cell.Text);
+                    Widgets.Label(cellRect, cellRichText);
+                    if (ContainsLinkMarkup(cell.Text))
+                    {
+                        DrawRichTextLinks(cellRect, cell.Text);
+                    }
                 }
 
                 // 恢复默认设置
@@ -710,26 +772,30 @@ namespace QING_Traits
 
             // 绘制边框
             GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.8f);
-            Widgets.DrawBox(new Rect(tableX, tableY, tableW, tableH));
-            
-            // 绘制列分隔线 - 简化逻辑
+            Widgets.DrawBox(new Rect(tableX, tableY, tableW, tableHeight));
+
+            // 绘制列分隔线
             for (int col = 1; col < cols; col++)
             {
                 float x = tableX + col * cellWidth;
                 if (x < tableW)
                 {
-                    Widgets.DrawLineVertical(x, tableY, tableH);
+                    Widgets.DrawLineVertical(x, tableY, tableHeight);
                 }
             }
-            
-            // 绘制行分隔线 - 简化逻辑
+
+            // 绘制行分隔线（基于动态行高计算Y位置）
+            float lineY = tableY;
             for (int row = 1; row < rows; row++)
             {
-                float y = tableY + row * rowHeight;
-                Widgets.DrawLineHorizontal(tableX, y, tableX + tableW);
+                lineY += rowHeights[row - 1];
+                Widgets.DrawLineHorizontal(tableX, lineY, tableX + tableW);
             }
-            
+
             GUI.color = Color.white;
+
+            // 恢复基准字体
+            Text.Font = BodyFont;
 
             curY += tableHeight + 15f;
         }
@@ -768,12 +834,68 @@ namespace QING_Traits
 
         private static void RenderRichText(string text, ref float curY, float width)
         {
-            float h = Text.CalcHeight(StripMarkup(text), width);
+            // 转换为 Unity 富文本，用 Widgets.Label 渲染（原生支持中文/日文等无空格文字换行）
+            string richText = ConvertToUnityRichText(text);
+            float h = Text.CalcHeight(richText, width);
             Rect r = new(0, curY, width, h);
 
-            DrawRichText(r, text);
+            Widgets.Label(r, richText);
+
+            // 链接点击检测（在已渲染的文本上叠加不可见按钮）
+            DrawRichTextLinks(r, text);
 
             curY += h + 4f;
+        }
+
+        /// <summary>
+        /// 在已渲染的文本上检测链接点击（仅处理 IsLink 的词，不重复渲染文字）
+        /// </summary>
+        private static void DrawRichTextLinks(Rect textRect, string text)
+        {
+            var parts = ParseRichTextParts(text);
+            float x = textRect.x;
+            float y = textRect.y;
+            float maxY = y;
+
+            foreach (var part in parts)
+            {
+                // 无论是否链接都要跟踪文字位置，否则链接按钮位置会错位
+                string[] words = part.Text.Split([' '], StringSplitOptions.RemoveEmptyEntries);
+                for (int i = 0; i < words.Length; i++)
+                {
+                    string word = words[i];
+                    if (i > 0) word = " " + word;
+
+                    Vector2 size = Text.CalcSize(word);
+
+                    if (x + size.x > textRect.xMax)
+                    {
+                        if (x > textRect.x)
+                        {
+                            x = textRect.x;
+                            y = maxY + Text.LineHeight;
+                            maxY = y;
+                        }
+                    }
+
+                    // 只有链接才创建可点击区域
+                    if (part.IsLink)
+                    {
+                        Rect wordRect = new(x, y, size.x, size.y);
+
+                        if (Widgets.ButtonInvisible(wordRect))
+                        {
+                            OnLinkClicked?.Invoke(part.LinkUrl);
+                            try { Application.OpenURL(part.LinkUrl); } catch { }
+                        }
+                        if (Mouse.IsOver(wordRect))
+                            Widgets.DrawHighlight(wordRect);
+                    }
+
+                    x += size.x;
+                    maxY = Mathf.Max(maxY, y + size.y);
+                }
+            }
         }
 
         private static void RenderOrderedList(MarkdownLine line, ref float curY, float width, int level)
@@ -782,7 +904,8 @@ namespace QING_Traits
             float numberSize = 20f;
             float contentWidth = width - indent - numberSize - 10f;
 
-            float h = Text.CalcHeight(StripMarkup(line.Text), contentWidth);
+            string richText = ConvertToUnityRichText(line.Text);
+            float h = Text.CalcHeight(richText, contentWidth);
 
             // 数字
             Rect numberRect = new(indent, curY, numberSize, h);
@@ -794,7 +917,8 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(indent + numberSize + 8f, curY, contentWidth, h);
-            DrawRichText(textRect, line.Text);
+            Widgets.Label(textRect, richText);
+            DrawRichTextLinks(textRect, line.Text);
 
             curY += Mathf.Max(h, 24f);
         }
@@ -805,7 +929,8 @@ namespace QING_Traits
             float checkboxSize = 16f;
             float contentWidth = width - indent - checkboxSize - 10f;
 
-            float h = Text.CalcHeight(StripMarkup(text), contentWidth);
+            string richText = ConvertToUnityRichText(text);
+            float h = Text.CalcHeight(richText, contentWidth);
 
             // 复选框
             Rect checkboxRect = new(indent, curY + 2f, checkboxSize, checkboxSize);
@@ -820,7 +945,8 @@ namespace QING_Traits
 
             // 文本
             Rect textRect = new(indent + checkboxSize + 8f, curY, contentWidth, h);
-            DrawRichText(textRect, text);
+            Widgets.Label(textRect, richText);
+            DrawRichTextLinks(textRect, text);
 
             curY += Mathf.Max(h, 24f);
         }
@@ -863,7 +989,7 @@ namespace QING_Traits
             }
 
             // 恢复默认设置
-            Text.Font = GameFont.Small;
+            Text.Font = BodyFont;
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
 
@@ -886,96 +1012,99 @@ namespace QING_Traits
 
             foreach (var part in parts)
             {
-                // 检查是否为emoji
-                bool isEmoji = ContainsEmoji(part.Text);
-
-                StringBuilder richText = new();
-
-                // 添加颜色（如果有）
-                if (part.HasCustomColor)
+                // 将部分文本按空格拆分成单词
+                string[] words = part.Text.Split([' '], StringSplitOptions.RemoveEmptyEntries);
+                for (int wordIndex = 0; wordIndex < words.Length; wordIndex++)
                 {
-                    string hex = ColorToHex(part.Color);
-                    richText.Append($"<color=#{hex}>");
-                }
-                else if (part.IsLink)
-                {
-                    // 链接使用固定颜色
-                    richText.Append("<color=#4D9AFF>");
-                }
-
-                // 添加样式
-                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
-                {
-                    richText.Append("<b>");
-                }
-                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
-                {
-                    richText.Append("<i>");
-                }
-
-
-                // 添加文本
-                richText.Append(part.Text);
-
-                // 关闭标签（逆序）
-                if (part.IsLink && !isEmoji)
-                {
-                    richText.Append("</u>");
-                }
-                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
-                {
-                    richText.Append("</i>");
-                }
-                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
-                {
-                    richText.Append("</b>");
-                }
-
-                if (part.HasCustomColor || part.IsLink)
-                {
-                    richText.Append("</color>");
-                }
-
-                // 计算尺寸
-                Vector2 size = Text.CalcSize(richText.ToString());
-
-                // emoji可能需要更大的空间
-                if (isEmoji)
-                {
-                    size = new Vector2(Text.LineHeight, Text.LineHeight);
-                }
-
-                // 换行处理
-                if (x + size.x > rect.xMax && x > rect.x)
-                {
-                    x = rect.x;
-                    y = maxY + Text.LineHeight;
-                    maxY = y;
-                }
-
-                Rect partRect = new(x, y, size.x, size.y);
-
-                // 绘制
-                Widgets.Label(partRect, richText.ToString());
-
-                // 链接点击检测
-                if (part.IsLink && !isEmoji)
-                {
-                    if (Widgets.ButtonInvisible(partRect))
+                    string word = words[wordIndex];
+                    // 如果不是第一个单词，在单词前添加空格
+                    if (wordIndex > 0)
                     {
-                        OnLinkClicked?.Invoke(part.LinkUrl);
-                        try { Application.OpenURL(part.LinkUrl); } catch { }
+                        word = " " + word;
                     }
 
-                    // 悬停效果
-                    if (Mouse.IsOver(partRect))
-                    {
-                        Widgets.DrawHighlight(partRect);
-                    }
-                }
+                    StringBuilder richText = new();
 
-                x += size.x;
-                maxY = Mathf.Max(maxY, y + size.y);
+                    // 添加颜色（如果有）
+                    if (part.HasCustomColor)
+                    {
+                        string hex = ColorToHex(part.Color);
+                        richText.Append($"<color=#{hex}>");
+                    }
+                    else if (part.IsLink)
+                    {
+                        // 链接使用固定颜色
+                        richText.Append("<color=#4D9AFF>");
+                    }
+
+                    // 添加样式
+                    if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                    {
+                        richText.Append("<b>");
+                    }
+                    if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                    {
+                        richText.Append("<i>");
+                    }
+
+                    // 添加单词文本
+                    richText.Append(word);
+
+                    // 关闭标签（逆序）
+                    if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                    {
+                        richText.Append("</i>");
+                    }
+                    if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                    {
+                        richText.Append("</b>");
+                    }
+
+                    if (part.HasCustomColor || part.IsLink)
+                    {
+                        richText.Append("</color>");
+                    }
+
+                    // 计算单词尺寸
+                    Vector2 size = Text.CalcSize(richText.ToString());
+
+                    // 换行处理
+                    if (x + size.x > rect.xMax)
+                    {
+                        // 如果当前不是行首，则换行
+                        if (x > rect.x)
+                        {
+                            x = rect.x;
+                            y = maxY + Text.LineHeight;
+                            maxY = y;
+                        }
+                        // 如果当前是行首但单词仍然超宽，则允许超出（无法换行）
+                    }
+
+                    Rect wordRect = new(x, y, size.x, size.y);
+
+                    // 绘制单词
+                    Widgets.Label(wordRect, richText.ToString());
+
+                    // 链接点击检测（整个部分共享同一个链接URL）
+                    if (part.IsLink)
+                    {
+                        if (Widgets.ButtonInvisible(wordRect))
+                        {
+                            OnLinkClicked?.Invoke(part.LinkUrl);
+                            try { Application.OpenURL(part.LinkUrl); } catch { }
+                        }
+
+                        // 悬停效果
+                        if (Mouse.IsOver(wordRect))
+                        {
+                            Widgets.DrawHighlight(wordRect);
+                        }
+                    }
+
+                    x += size.x;
+                    maxY = Mathf.Max(maxY, y + size.y);
+                }
             }
 
             Text.Font = oldFont;
@@ -1163,25 +1292,58 @@ namespace QING_Traits
                    c == '\uE200' || c == '\uE201';
         }
 
-        private static bool ContainsEmoji(string text)
+        private static bool ContainsLinkMarkup(string text)
         {
-            if (string.IsNullOrEmpty(text)) return false;
+            return text.Contains("\uE100");
+        }
 
-            foreach (char c in text)
+        private static string ConvertToUnityRichText(string text)
+        {
+            var parts = ParseRichTextParts(text);
+            var sb = new StringBuilder();
+            foreach (var part in parts)
             {
-                // emoji Unicode范围
-                if ((c >= 0x1F600 && c <= 0x1F64F) || // 表情符号
-                    (c >= 0x1F300 && c <= 0x1F5FF) || // 符号和图形
-                    (c >= 0x1F680 && c <= 0x1F6FF) || // 交通和地图符号
-                    (c >= 0x1F900 && c <= 0x1F9FF) || // 补充符号
-                    (c >= 0x2600 && c <= 0x26FF) || // 杂项符号
-                    (c >= 0x2700 && c <= 0x27BF) || // 装饰符号
-                    (c >= 0xFE00 && c <= 0xFE0F))     // 变体选择器
+                // 添加颜色（如果有）
+                if (part.HasCustomColor)
                 {
-                    return true;
+                    string hex = ColorToHex(part.Color);
+                    sb.Append($"<color=#{hex}>");
+                }
+                else if (part.IsLink)
+                {
+                    // 链接使用固定颜色
+                    sb.Append("<color=#4D9AFF>");
+                }
+
+                // 添加样式
+                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                {
+                    sb.Append("<b>");
+                }
+                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                {
+                    sb.Append("<i>");
+                }
+
+                // 添加文本
+                sb.Append(part.Text);
+
+                // 关闭标签（逆序）
+                if (part.Style == InlineStyle.Italic || part.Style == InlineStyle.BoldItalic)
+                {
+                    sb.Append("</i>");
+                }
+                if (part.Style == InlineStyle.Bold || part.Style == InlineStyle.BoldItalic)
+                {
+                    sb.Append("</b>");
+                }
+
+                if (part.HasCustomColor || part.IsLink)
+                {
+                    sb.Append("</color>");
                 }
             }
-            return false;
+            return sb.ToString();
         }
 
         private static int GetIndentLevel(string line)
@@ -1249,37 +1411,57 @@ namespace QING_Traits
             switch (line.Type)
             {
                 case MarkdownLineType.Header1:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 12f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 12f;
                 case MarkdownLineType.Header2:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 8f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 8f;
                 case MarkdownLineType.Header3:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 6f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 6f;
                 case MarkdownLineType.Header4:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 5f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 5f;
                 case MarkdownLineType.Header5:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 4f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 4f;
                 case MarkdownLineType.Header6:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 3f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 3f;
                 case MarkdownLineType.Blockquote:
-                    return Text.CalcHeight(StripMarkup(line.Text), width - 30f) + 15f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 30f) + 15f;
                 case MarkdownLineType.BulletList:
-                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
                 case MarkdownLineType.OrderedList:
-                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
                 case MarkdownLineType.TaskList:
-                    return Mathf.Max(Text.CalcHeight(StripMarkup(line.Text), width - 40f), 24f);
+                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
                 case MarkdownLineType.CodeBlock:
                     string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
                     return lines.Length * Text.LineHeight + 35f; // 25f for header + 10f padding
                 case MarkdownLineType.Table:
-                    int rows = int.Parse(line.Text) + 1;
-                    return rows * 30f + 10f;
+                    int tRows = int.Parse(line.Text) + 1;
+                    int tCols = line.TableCells.Count / tRows;
+                    if (tCols == 0) tCols = 1;
+                    float tCellW = width / tCols;
+                    float minRowH = 32f;
+                    float[] tRowHs = new float[tRows];
+                    for (int i = 0; i < line.TableCells.Count; i++)
+                    {
+                        int row = i / tCols;
+                        int col = i % tCols;
+                        float cw = tCellW;
+                        if (col == tCols - 1)
+                            cw = width - col * tCellW;
+                        float cwContent = cw - 16f;
+                        if (cwContent < 0) cwContent = 0;
+                        float textH = Text.CalcHeight(StripMarkup(line.TableCells[i].Text), cwContent);
+                        tRowHs[row] = Mathf.Max(tRowHs[row], textH + 10f);
+                    }
+                    float tTotal = 0f;
+                    for (int i = 0; i < tRows; i++)
+                        tTotal += Mathf.Max(tRowHs[i], minRowH);
+                    return tTotal + 15f;
                 case MarkdownLineType.HorizontalRule:
                     return 16f;
                 case MarkdownLineType.Image:
                     return 200f; // 预估高度
                 case MarkdownLineType.Text:
-                    return Text.CalcHeight(StripMarkup(line.Text), width) + 4f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 4f;
                 case MarkdownLineType.Empty:
                     return 10f;
                 default:

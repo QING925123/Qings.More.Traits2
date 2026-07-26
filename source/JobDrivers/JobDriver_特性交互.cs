@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -85,7 +85,7 @@ namespace QING_Traits
 
                         if (!effected)
                         {
-                            Log.Warning($"[QING] JobDriver_TraitInteract executed but no CompTargetEffect found on {item}.");
+                            LogUtil.Warning($"[QING] JobDriver_TraitInteract executed but no CompTargetEffect found on {item}.");
                         }
                     }
                 },

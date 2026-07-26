@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -123,7 +123,7 @@ namespace QING_Traits
 
             if (candidates.Count == 0)
             {
-                Log.Warning("[QING_Traits] 特性提纯剂生成失败：未找到R级特性候选");
+                LogUtil.Warning("[QING_Traits] 特性提纯剂生成失败：未找到R级特性候选");
                 return null;
             }
 
@@ -223,7 +223,7 @@ namespace QING_Traits
                 historical: true
             );
 
-            Log.Message("[QING_Traits] 特性提纯剂使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
+            LogUtil.Message("[QING_Traits] 特性提纯剂使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         private void SyncSkillGains(Pawn target, Trait trait)

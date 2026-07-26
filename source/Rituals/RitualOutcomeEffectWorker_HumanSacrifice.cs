@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -62,7 +62,7 @@ namespace QING_Traits
             // === 安全守卫 ===
             if (jobRitual == null || jobRitual.Map == null)
             {
-                Log.Warning("[QING_Traits] 献祭仪典: ritual或map为null");
+                LogUtil.Warning("[QING_Traits] 献祭仪典: ritual或map为null");
                 return;
             }
 
@@ -76,7 +76,7 @@ namespace QING_Traits
             Pawn sacrificeTarget = jobRitual.PawnWithRole("sacrifice");
             if (sacrificeTarget == null || sacrificeTarget.Dead)
             {
-                Log.Warning("[QING_Traits] 献祭仪典: 未找到被献祭目标或目标已死亡");
+                LogUtil.Warning("[QING_Traits] 献祭仪典: 未找到被献祭目标或目标已死亡");
                 Messages.Message(
                     "QING_Letter_Sacrifice_NoTarget".Translate(),
                     MessageTypeDefOf.RejectInput);
@@ -125,7 +125,7 @@ namespace QING_Traits
                 jobRitual.selectedTarget);
 
             // === 日志记录 ===
-            Log.Message($"[QING_Traits] 献祭仪典完成 | 目标: {sacrificeTarget.LabelShort} | " +
+            LogUtil.Message($"[QING_Traits] 献祭仪典完成 | 目标: {sacrificeTarget.LabelShort} | " +
                        $"市场价值: {marketValue:F0} | 白银产出: {silverAmount} | " +
                        $"结果等级: {outcome.label} | 倍率: {multiplier}x");
         }
@@ -237,7 +237,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 处死献祭目标失败: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 处死献祭目标失败: {ex.Message}");
                 // 强制回退：直接设置Dead状态
                 if (!target.Dead)
                 {
@@ -255,14 +255,14 @@ namespace QING_Traits
             // Anomaly DLC未加载时跳过
             if (!ModsConfig.AnomalyActive)
             {
-                Log.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
+                LogUtil.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
                 return true;
             }
 
             ThingDef bioferriteDef = DefDatabase<ThingDef>.GetNamedSilentFail(BIOFERRITE_DEF_NAME);
             if (bioferriteDef == null)
             {
-                Log.Error($"[QING_Traits] 无法找到 ThingDef: {BIOFERRITE_DEF_NAME}");
+                LogUtil.Error($"[QING_Traits] 无法找到 ThingDef: {BIOFERRITE_DEF_NAME}");
                 return false;
             }
 
@@ -270,7 +270,7 @@ namespace QING_Traits
 
             if (totalAvailable < BIOFERRITE_COST)
             {
-                Log.Message($"[QING_Traits] 活铁不足: 需要{BIOFERRITE_COST}, 当前{totalAvailable}");
+                LogUtil.Message($"[QING_Traits] 活铁不足: 需要{BIOFERRITE_COST}, 当前{totalAvailable}");
                 return false;
             }
 
@@ -289,7 +289,7 @@ namespace QING_Traits
 
             if (remainingToConsume > 0)
             {
-                Log.Warning($"[QING_Traits] 活铁扣除不完整: 还差{remainingToConsume}");
+                LogUtil.Warning($"[QING_Traits] 活铁扣除不完整: 还差{remainingToConsume}");
                 return false;
             }
 

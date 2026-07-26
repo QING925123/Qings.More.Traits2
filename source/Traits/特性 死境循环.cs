@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -44,7 +44,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING.DeathCycle] HandlePawnDestroy处理出错: {ex}");
+                LogUtil.Error($"[QING.DeathCycle] HandlePawnDestroy处理出错: {ex}");
             }
         }
 
@@ -64,7 +64,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING.DeathCycle] Corpse.SpawnSetup处理出错: {ex}");
+                LogUtil.Error($"[QING.DeathCycle] Corpse.SpawnSetup处理出错: {ex}");
             }
         }
 
@@ -81,7 +81,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING.DeathCycle] Pawn.Kill处理出错: {ex}");
+                LogUtil.Error($"[QING.DeathCycle] Pawn.Kill处理出错: {ex}");
             }
         }
 
@@ -102,7 +102,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING.DeathCycle] PreApplyDamage处理出错: {ex}");
+                LogUtil.Error($"[QING.DeathCycle] PreApplyDamage处理出错: {ex}");
             }
         }
 

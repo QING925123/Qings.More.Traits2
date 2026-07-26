@@ -1,0 +1,203 @@
+using System;
+using System.Collections.Generic;
+using Verse;
+using QING_Traits.Components;
+using QING_Traits.ConditionCheckers;
+
+namespace QING_Traits
+{
+    /// <summary>
+    /// 统一Tick调度器 — 全项目唯一的 GameComponentTick 入口
+    ///
+    /// 核心设计：
+    /// 1. 所有周期性任务通过 Register(interval, action) 注册到此调度器
+    /// 2. 调度器按间隔分组，使用 GenTicks.IsTickInterval 判断是否触发
+    /// 3. 桶内不设 IsBucketFrame 筛选 —— per-Pawn 的逻辑在回调内部用 IsHashIntervalTick 错峰
+    /// 4. per-Game 的逻辑（如缓存清理）不需要错峰，直接执行
+    ///
+    /// 注册时机：
+    /// - 在 StartedNewGame / LoadedGame 中完成所有注册（此时其他 GameComponent 已就绪）
+    /// - 不使用 [StaticConstructorOnStartup]，因为那时 Game 可能未初始化
+    ///
+    /// 性能优化（v2 — 桶数组）：
+    /// - 注册完成后将字典转换为扁平数组，消除 foreach 字典枚举器的 GC 分配
+    /// - 每帧用 for 循环遍历数组，零分配
+    /// </summary>
+    public class GameComponent_UnifiedTickScheduler : GameComponent
+    {
+        /// <summary>
+        /// 按间隔分组的回调注册表（注册阶段使用）
+        /// </summary>
+        private readonly Dictionary<int, List<Action>> tickGroups = [];
+
+        /// <summary>
+        /// 扁平化的桶数组（Tick阶段使用，零分配遍历）
+        /// 注册完成后由 BuildBuckets 填充
+        /// </summary>
+        private TickBucket[] _buckets = [];
+
+        /// <summary>
+        /// 是否已完成初始化注册
+        /// </summary>
+        private bool registrationsDone = false;
+
+        /// <summary>
+        /// 桶结构：间隔 + 该间隔的所有回调
+        /// </summary>
+        private struct TickBucket
+        {
+            public int Interval;
+            public Action[] Actions;
+        }
+
+        #region 构造函数
+
+        public GameComponent_UnifiedTickScheduler()
+        {
+        }
+
+        public GameComponent_UnifiedTickScheduler(Game _)
+        {
+        }
+
+        #endregion
+
+        #region 公开注册接口
+
+        /// <summary>
+        /// 注册一个周期性回调任务
+        /// </summary>
+        /// <param name="intervalTicks">触发间隔（游戏Tick数），如60=1秒, 250=约4秒, 2500=约42秒, 60000=1游戏天</param>
+        /// <param name="action">要执行的回调</param>
+        public static void Register(int intervalTicks, Action action)
+        {
+            if (intervalTicks <= 0 || action == null) return;
+
+            var scheduler = Current.Game?.GetComponent<GameComponent_UnifiedTickScheduler>();
+            if (scheduler == null) return;
+
+            if (!scheduler.tickGroups.TryGetValue(intervalTicks, out var list))
+            {
+                list = [];
+                scheduler.tickGroups[intervalTicks] = list;
+            }
+            list.Add(action);
+        }
+
+        #endregion
+
+        #region 生命周期
+
+        public override void StartedNewGame()
+        {
+            base.StartedNewGame();
+            PerformRegistrations();
+        }
+
+        public override void LoadedGame()
+        {
+            base.LoadedGame();
+            PerformRegistrations();
+        }
+
+        /// <summary>
+        /// 在此完成所有子系统的注册
+        /// 此时其他 GameComponent 已通过 StartedNewGame/LoadedGame 完成初始化
+        /// </summary>
+        private void PerformRegistrations()
+        {
+            if (registrationsDone) return;
+            registrationsDone = true;
+
+            // === 60t 频段（约1秒）===
+            // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
+            Register(60, GameComponent_TraitWorkerTicker.DoTick);
+            // HediffExtension 环境缓存更新
+            Register(60, GameComponent_HediffExtension.DoTick);
+            // ConditionChecker 的 EveryTick 检测（如有）和时段监控
+            Register(60, GameComponent_ConditionChecker.DoTick60);
+
+            // === 250t 频段（约4秒）===
+            // 元气·活力光环
+            Register(250, GameComponent_YQ_元气管理器.DoTick);
+
+            // === 360t 频段（约6秒）===
+            // 情绪辐振状态更新（原 UpdateInterval = 360）
+            Register(360, GameComponent_QXFZManager.DoTick);
+
+            // === 500t 频段（约8秒）===
+            // 创伤应激管理器
+            Register(500, GameComponent_CSYJManager.DoTick);
+            // 灵感触发器（per-config间隔内部自行判断）
+            Register(500, GameComponent_InspirationTracker.DoTick);
+
+            // === 2500t 频段（约42秒，1游戏小时）===
+            // 执念管理器
+            Register(2500, GameComponent_BJ_执念管理器.DoTick);
+
+            // === 60000t 频段（1游戏天）===
+            // 冷却记录清理（PeriodicEventCooldown 过期条目清理）
+            Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries);
+
+            if (Qing_Mod.Settings.ShowDebugLog)
+            {
+                LogUtil.Message($"[UnifiedTickScheduler] 注册完成，共 {tickGroups.Count} 个频段");
+            }
+
+            // 将字典转换为扁平数组，消除后续Tick阶段的GC分配
+            BuildBuckets();
+        }
+
+        /// <summary>
+        /// 将注册表字典转换为扁平数组
+        /// 后续 GameComponentTick 中直接 for 循环遍历数组，零GC分配
+        /// </summary>
+        private void BuildBuckets()
+        {
+            _buckets = new TickBucket[tickGroups.Count];
+            int index = 0;
+            foreach (var kv in tickGroups)
+            {
+                _buckets[index++] = new TickBucket
+                {
+                    Interval = kv.Key,
+                    Actions = [.. kv.Value]
+                };
+            }
+        }
+
+        #endregion
+
+        #region 核心调度
+
+        public override void GameComponentTick()
+        {
+            int bucketCount = _buckets.Length;
+            if (bucketCount == 0) return;
+
+            // 遍历扁平桶数组，零GC分配
+            for (int b = 0; b < bucketCount; b++)
+            {
+                int interval = _buckets[b].Interval;
+
+                // 使用 GenTicks.IsTickInterval 判断该频段是否应该触发
+                if (!GenTicks.IsTickInterval(interval)) continue;
+
+                Action[] actions = _buckets[b].Actions;
+                for (int i = 0; i < actions.Length; i++)
+                {
+                    try
+                    {
+                        actions[i]?.Invoke();
+                    }
+                    catch (Exception ex)
+                    {
+                        LogUtil.Error($"[UnifiedTickScheduler] 间隔{interval}t的任务执行异常: {ex}");
+                    }
+                }
+            }
+        }
+
+        #endregion
+    }
+}

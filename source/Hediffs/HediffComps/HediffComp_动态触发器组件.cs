@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 using QING_Traits.ConditionCheckers;
 
@@ -53,6 +54,26 @@ namespace QING_Traits
 
         private const int FAR_PAST_TICK = -1000000;
         private const int CHECK_INTERVAL = 60;
+
+        // ═══════════════════════════════════════════════════════════
+        // 性能优化：检测器实例缓存
+        // 在初始化时一次性创建并配置好检测器，避免每60tick重复new和参数配置
+        // ═══════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// 缓存的单检测器实例（仅 conditionCheckerId 模式使用）
+        /// </summary>
+        private IConditionChecker cachedSingleChecker;
+
+        /// <summary>
+        /// 缓存的多检测器实例数组（仅 conditionCheckerIds 模式使用）
+        /// </summary>
+        private IConditionChecker[] cachedMultiCheckers;
+
+        /// <summary>
+        /// 检测器是否已初始化
+        /// </summary>
+        private bool checkersInitialized;
 
         // ═══════════════════════════════════════════════════════════
         // 多阶段模式状态字段
@@ -131,7 +152,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING DynamicTrigger] 初始化异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 初始化异常 ({GetDebugLabel()}): {ex.Message}");
             }
         }
 
@@ -218,7 +239,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING DynamicTrigger] Tick异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] Tick异常 ({GetDebugLabel()}): {ex.Message}");
             }
         }
 
@@ -246,7 +267,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING DynamicTrigger] 序列化异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 序列化异常 ({GetDebugLabel()}): {ex.Message}");
             }
         }
 
@@ -265,7 +286,7 @@ namespace QING_Traits
                     return EvaluateConditionChecker(pawn);
 
                 default:
-                    Log.Warning($"[QING DynamicTrigger] 未知的触发类型: {Props.triggerType}");
+                    LogUtil.Warning($"[QING DynamicTrigger] 未知的触发类型: {Props.triggerType}");
                     return false;
             }
         }
@@ -312,6 +333,13 @@ namespace QING_Traits
                 return EvaluateSeasonAsInt(pawn);
             }
 
+            // 殖民地精神崩溃计数：返回0~5的阶段索引
+            // 用于"幸灾乐祸"等需要根据殖民地崩溃人数切换阶段的特性
+            if (checkerId == "PawnColonyMentalStateCount")
+            {
+                return EvaluateColonyMentalStateCount(pawn);
+            }
+
             // 其他检测器暂不支持多阶段，回退到bool
             bool result = EvaluateSingleChecker(pawn, checkerId);
             return result ? 1 : 0;
@@ -329,130 +357,556 @@ namespace QING_Traits
                 return EvaluateSingleChecker(pawn, Props.conditionCheckerId);
             }
 
-            Log.Warning($"[QING DynamicTrigger] triggerType=ConditionChecker 但未指定检测器ID ({GetDebugLabel()})");
+            LogUtil.Warning($"[QING DynamicTrigger] triggerType=ConditionChecker 但未指定检测器ID ({GetDebugLabel()})");
             return false;
         }
 
         /// <summary>
-        /// 评估单个条件检测器
-        /// 直接创建检测器实例并从Props.checkerParameters配置参数后调用
-        /// 因为注册中心的单例共享模式会导致参数传递不可靠
+        /// 确保检测器实例已初始化并缓存
+        /// 性能优化：在首次调用时创建并配置检测器，后续直接复用
         /// </summary>
-        private bool EvaluateSingleChecker(Pawn pawn, string checkerId)
+        private void EnsureCheckersInitialized()
         {
-            // 时段检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnTimeOfDay")
+            if (checkersInitialized) return;
+
+            // 单检测器模式
+            if (!string.IsNullOrEmpty(Props.conditionCheckerId))
             {
-                return EvaluateTimeOfDay(pawn);
+                cachedSingleChecker = CreateConfiguredChecker(Props.conditionCheckerId);
+            }
+            // 多检测器模式
+            else if (Props.conditionCheckerIds != null && Props.conditionCheckerIds.Count > 0)
+            {
+                cachedMultiCheckers = new IConditionChecker[Props.conditionCheckerIds.Count];
+                for (int i = 0; i < Props.conditionCheckerIds.Count; i++)
+                {
+                    cachedMultiCheckers[i] = CreateConfiguredChecker(Props.conditionCheckerIds[i]);
+                }
             }
 
-            // 明暗检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnLight")
-            {
-                return EvaluateLight(pawn);
-            }
-
-            // 位置检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnLocation")
-            {
-                return EvaluateLocation(pawn);
-            }
-
-            // 征召状态检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnDraft")
-            {
-                return EvaluateDraft(pawn);
-            }
-
-            // 工作状态检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnJob")
-            {
-                return EvaluateJob(pawn);
-            }
-
-            // 季节检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnSeason")
-            {
-                return EvaluateSeason(pawn);
-            }
-
-            // 天气检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnWeather")
-            {
-                return EvaluateWeather(pawn);
-            }
-
-            // 服装/裸体检测器：直接创建实例，从Props读取参数
-            // 注意：PawnApparelChecker的CheckerId是动态的("PawnApparel_" + Mode)，所以用StartsWith匹配
-            if (checkerId == "PawnApparel" || checkerId.StartsWith("PawnApparel_"))
-            {
-                return EvaluateApparel(pawn);
-            }
-
-            // 心情值检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnMood")
-            {
-                return EvaluateMood(pawn);
-            }
-
-            // 太空环境检测器：直接创建实例，从Props读取参数
-            if (checkerId == "PawnSpaceHabitat")
-            {
-                return EvaluateSpaceHabitat(pawn);
-            }
-
-            // 附近生命体检测器（统一版）：支持检测人类/动物/机械体
-            // 兼容旧ID "PawnNearbyMechanoidChecker"，新代码请使用 "PawnNearbyLivingThingChecker"
-            if (checkerId == "PawnNearbyMechanoidChecker" || checkerId == "PawnNearbyLivingThingChecker")
-            {
-                return EvaluateNearbyLivingThing(pawn);
-            }
-
-            if (!ConditionCheckerRegistry.HasChecker(checkerId))
-            {
-                Log.Warning($"[QING DynamicTrigger] 未找到检测器: {checkerId}");
-                return false;
-            }
-
-            var context = CreateCheckerContext(pawn);
-            return ConditionCheckerRegistry.Check(checkerId, context);
+            checkersInitialized = true;
         }
 
         /// <summary>
-        /// 评估明暗检测器：创建PawnLightChecker实例，从Props.checkerParameters配置属性后调用
+        /// 根据checkerId创建并配置检测器实例
+        /// 对于支持从Props.checkerParameters配置的内建检测器，直接配置属性
+        /// 对于注册中心中的检测器，创建默认实例
         /// </summary>
-        private bool EvaluateLight(Pawn pawn)
+        private IConditionChecker CreateConfiguredChecker(string checkerId)
+        {
+            if (string.IsNullOrEmpty(checkerId)) return null;
+
+            // 以下为内建检测器，直接创建并从Props配置参数
+            switch (checkerId)
+            {
+                case "PawnTimeOfDay":
+                    return CreateTimeOfDayChecker();
+                case "PawnLight":
+                    return CreateLightChecker();
+                case "PawnLocation":
+                    return CreateLocationChecker();
+                case "PawnDraft":
+                    return CreateDraftChecker();
+                case "PawnJob":
+                    return CreateJobChecker();
+                case "PawnSeason":
+                    return CreateSeasonChecker();
+                case "PawnWeather":
+                    return CreateWeatherChecker();
+                case "PawnApparel":
+                case string s when s.StartsWith("PawnApparel_"):
+                    return CreateApparelChecker();
+                case "PawnMood":
+                    return CreateMoodChecker();
+                case "PawnSpaceHabitat":
+                    return CreateSpaceHabitatChecker();
+                case "PawnNearbyMechanoidChecker":
+                case "PawnNearbyLivingThingChecker":
+                    return CreateNearbyLivingThingChecker();
+                case "PawnDiet":
+                case string s when s.StartsWith("PawnDiet_"):
+                    return CreateDietChecker(checkerId);
+                default:
+                    // 注册中心中的检测器，创建默认实例（参数通过Context传递）
+                    if (ConditionCheckerRegistry.HasChecker(checkerId))
+                    {
+                        return ConditionCheckerRegistry.GetChecker(checkerId);
+                    }
+                    return null;
+            }
+        }
+
+        /// <summary>
+        /// 创建并配置明暗检测器
+        /// </summary>
+        private PawnLightChecker CreateLightChecker()
         {
             var checker = new PawnLightChecker();
-            var context = new ConditionCheckContext(pawn);
-
-            // 从Props.checkerParameters读取配置参数并设置到检测器属性
             if (Props.checkerParameters != null)
             {
                 foreach (var param in Props.checkerParameters)
                 {
-                    if (param == null || string.IsNullOrEmpty(param.key))
-                        continue;
-
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
                     switch (param.key)
                     {
                         case "requireDarkness":
                             if (bool.TryParse(param.value, out bool requireDark))
-                            {
                                 checker.RequireDarkness = requireDark;
-                            }
                             break;
                         case "darknessThreshold":
                             if (float.TryParse(param.value, out float threshold))
-                            {
                                 checker.DarknessThreshold = threshold;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置时段检测器
+        /// </summary>
+        private PawnTimeOfDayChecker CreateTimeOfDayChecker()
+        {
+            var checker = new PawnTimeOfDayChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "mode":
+                            if (param.value == "night")
+                                checker.Mode = PawnTimeOfDayChecker.TimeOfDayMode.Nighttime;
+                            else if (param.value == "day")
+                                checker.Mode = PawnTimeOfDayChecker.TimeOfDayMode.Daytime;
+                            break;
+                        case "startHour":
+                            if (int.TryParse(param.value, out int startH))
+                            {
+                                checker.DaytimeStartPercent = startH / 24f;
+                                checker.UseCustomHours = true;
+                            }
+                            break;
+                        case "endHour":
+                            if (int.TryParse(param.value, out int endH))
+                            {
+                                checker.DaytimeEndPercent = endH / 24f;
+                                checker.UseCustomHours = true;
                             }
                             break;
                     }
                 }
             }
+            return checker;
+        }
 
+        /// <summary>
+        /// 创建并配置位置检测器
+        /// </summary>
+        private PawnLocationChecker CreateLocationChecker()
+        {
+            var checker = new PawnLocationChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "requireIndoors":
+                            if (bool.TryParse(param.value, out bool requireIndoors))
+                                checker.Mode = requireIndoors
+                                    ? PawnLocationChecker.LocationCheckMode.Indoor
+                                    : PawnLocationChecker.LocationCheckMode.Outdoor;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置征召状态检测器
+        /// </summary>
+        private PawnDraftChecker CreateDraftChecker()
+        {
+            var checker = new PawnDraftChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "requireDrafted":
+                            if (bool.TryParse(param.value, out bool requireDrafted))
+                                checker.RequireDrafted = requireDrafted;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置工作状态检测器
+        /// </summary>
+        private PawnJobChecker CreateJobChecker()
+        {
+            var checker = new PawnJobChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "requireJob":
+                            if (bool.TryParse(param.value, out bool requireJob))
+                                checker.RequireJob = requireJob;
+                            break;
+                        case "requirePlayerForced":
+                            if (bool.TryParse(param.value, out bool requirePlayerForced))
+                                checker.RequirePlayerForced = requirePlayerForced;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置季节检测器
+        /// </summary>
+        private PawnSeasonChecker CreateSeasonChecker()
+        {
+            var checker = new PawnSeasonChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "requiredSeason":
+                            checker.RequiredSeason = param.value switch
+                            {
+                                "spring" => Season.Spring,
+                                "summer" => Season.Summer,
+                                "fall" => Season.Fall,
+                                "winter" => Season.Winter,
+                                _ => Season.Spring
+                            };
+                            break;
+                        case "checkWarmSeason":
+                            if (bool.TryParse(param.value, out bool warm))
+                                checker.CheckWarmSeason = warm;
+                            break;
+                        case "checkColdSeason":
+                            if (bool.TryParse(param.value, out bool cold))
+                                checker.CheckColdSeason = cold;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置天气检测器
+        /// </summary>
+        private PawnWeatherChecker CreateWeatherChecker()
+        {
+            var checker = new PawnWeatherChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "mode":
+                            checker.Mode = param.value switch
+                            {
+                                "rain" or "raining" => PawnWeatherChecker.WeatherCheckMode.Raining,
+                                "clear" => PawnWeatherChecker.WeatherCheckMode.Clear,
+                                "specific" => PawnWeatherChecker.WeatherCheckMode.SpecificWeather,
+                                _ => PawnWeatherChecker.WeatherCheckMode.Raining
+                            };
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置服装/裸体检测器
+        /// </summary>
+        private PawnApparelChecker CreateApparelChecker()
+        {
+            var checker = new PawnApparelChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "mode":
+                            checker.Mode = param.value switch
+                            {
+                                "naked" => ApparelCheckMode.Naked,
+                                "poorApparel" => ApparelCheckMode.PoorApparel,
+                                "missingApparel" => ApparelCheckMode.MissingApparelOnBodyPart,
+                                "specificApparel" => ApparelCheckMode.WearingSpecificApparel,
+                                "qualityBelow" => ApparelCheckMode.ApparelQualityBelowThreshold,
+                                "coverageBelow" => ApparelCheckMode.ApparelCoverageBelowThreshold,
+                                _ => ApparelCheckMode.Naked
+                            };
+                            break;
+                        case "coverageThreshold":
+                            if (float.TryParse(param.value, out float coverage))
+                                checker.CoverageThreshold = coverage;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置心情值检测器
+        /// </summary>
+        private PawnMoodChecker CreateMoodChecker()
+        {
+            var checker = new PawnMoodChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "minMood":
+                            if (float.TryParse(param.value, out float min))
+                                checker.MinMood = min;
+                            break;
+                        case "maxMood":
+                            if (float.TryParse(param.value, out float max))
+                                checker.MaxMood = max;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置太空环境检测器
+        /// </summary>
+        private PawnSpaceHabitatChecker CreateSpaceHabitatChecker()
+        {
+            var checker = new PawnSpaceHabitatChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "mode":
+                            checker.Mode = param.value?.ToLowerInvariant() switch
+                            {
+                                "inspace" or "space" => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace,
+                                "onsurface" or "surface" or "ground" => PawnSpaceHabitatChecker.SpaceCheckMode.OnSurface,
+                                _ => PawnSpaceHabitatChecker.SpaceCheckMode.InSpace
+                            };
+                            break;
+                        case "specificBiome":
+                            checker.SpecificBiomeDefName = param.value;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置饮食状态检测器
+        /// 支持从 checkerId 中解析模式（如 PawnDiet_Starving），也支持从 checkerParameters 配置
+        /// </summary>
+        private PawnDietChecker CreateDietChecker(string checkerId)
+        {
+            var checker = new PawnDietChecker();
+
+            // 先尝试从 checkerId 后缀解析模式（格式：PawnDiet_ModeName）
+            if (!string.IsNullOrEmpty(checkerId) && checkerId.StartsWith("PawnDiet_"))
+            {
+                string modeStr = checkerId.Substring("PawnDiet_".Length);
+                if (System.Enum.TryParse<DietCheckMode>(modeStr, true, out var parsedMode))
+                {
+                    checker.Mode = parsedMode;
+                }
+            }
+
+            // 再从 checkerParameters 配置（参数优先级高于ID解析）
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "mode":
+                            checker.Mode = param.value?.ToLowerInvariant() switch
+                            {
+                                "aterawfood" or "rawfood" or "raw" => DietCheckMode.AteRawFood,
+                                "atecannibalfood" or "cannibal" => DietCheckMode.AteCannibalFood,
+                                "ateinsectmeat" or "insect" => DietCheckMode.AteInsectMeat,
+                                "atelowqualityfood" or "lowquality" => DietCheckMode.AteLowQualityFood,
+                                "starving" or "hungry" => DietCheckMode.Starving,
+                                "malnourished" or "malnutrition" => DietCheckMode.Malnourished,
+                                "atespecificfoodtype" or "specificfood" => DietCheckMode.AteSpecificFoodType,
+                                "violateddietaryrestriction" or "dietviolation" or "violation" => DietCheckMode.ViolatedDietaryRestriction,
+                                _ => checker.Mode
+                            };
+                            break;
+                        case "maxFoodMoodOffset":
+                            if (float.TryParse(param.value, out float maxOffset))
+                                checker.MaxFoodMoodOffset = maxOffset;
+                            break;
+                        case "starvationThreshold":
+                            if (float.TryParse(param.value, out float starveThresh))
+                                checker.StarvationThreshold = starveThresh;
+                            break;
+                        case "malnourishedThreshold":
+                            if (float.TryParse(param.value, out float malnThresh))
+                                checker.MalnourishedThreshold = malnThresh;
+                            break;
+                        case "timeWindow":
+                            if (int.TryParse(param.value, out int window))
+                                checker.TimeWindow = window;
+                            break;
+                        case "ignoreCannibalThoughts":
+                            if (bool.TryParse(param.value, out bool ignoreCann))
+                                checker.IgnoreCannibalThoughts = ignoreCann;
+                            break;
+                        case "targetFoodDefs":
+                            checker.TargetFoodDefNames = [.. param.value
+                                .Split(',')
+                                .Select(s => s.Trim())
+                                .Where(s => s.Length > 0)];
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 创建并配置附近生命体检测器
+        /// </summary>
+        private PawnNearbyLivingThingChecker CreateNearbyLivingThingChecker()
+        {
+            var checker = new PawnNearbyLivingThingChecker();
+            if (Props.checkerParameters != null)
+            {
+                foreach (var param in Props.checkerParameters)
+                {
+                    if (param == null || string.IsNullOrEmpty(param.key)) continue;
+                    switch (param.key)
+                    {
+                        case "targetKinds":
+                            checker.TargetKinds = ParseTargetKinds(param.value);
+                            break;
+                        case "checkMode":
+                            checker.CheckMode = ParseCheckMode(param.value);
+                            break;
+                        case "hostileMode":
+                            checker.HostileMode = ParseHostileMode(param.value);
+                            break;
+                        case "requireWild":
+                            if (bool.TryParse(param.value, out bool wild))
+                                checker.RequireWild = wild;
+                            break;
+                        case "traitDefs":
+                            checker.RequiredTraitDefNames = [.. param.value
+                                .Split(',')
+                                .Select(s => s.Trim())
+                                .Where(s => s.Length > 0)];
+                            break;
+                        case "detectionRadius":
+                            if (float.TryParse(param.value, out float radius))
+                                checker.DetectionRadius = radius;
+                            break;
+                        case "minCount":
+                            if (int.TryParse(param.value, out int minCnt))
+                                checker.MinCount = minCnt;
+                            break;
+                        case "maxCount":
+                            if (int.TryParse(param.value, out int maxCnt))
+                                checker.MaxCount = maxCnt;
+                            break;
+                        case "mode":
+                            (checker.CheckMode, checker.HostileMode) = param.value switch
+                            {
+                                "any" or "hasNearby" => (NearbyLivingThingCheckMode.HasTarget, HostileFilterMode.Any),
+                                "hostile" => (NearbyLivingThingCheckMode.HasHostileTarget, HostileFilterMode.Any),
+                                "friendly" => (NearbyLivingThingCheckMode.HasFriendlyTarget, HostileFilterMode.Any),
+                                "count" => (NearbyLivingThingCheckMode.CountTargets, HostileFilterMode.Any),
+                                _ => (NearbyLivingThingCheckMode.HasTarget, HostileFilterMode.Any)
+                            };
+                            if (checker.TargetKinds == LivingThingKind.All)
+                                checker.TargetKinds = LivingThingKind.Mechanoid;
+                            break;
+                    }
+                }
+            }
+            return checker;
+        }
+
+        /// <summary>
+        /// 评估单个条件检测器（使用缓存的检测器实例）
+        /// 性能优化：检测器在初始化时创建并配置，Tick时直接复用，零GC分配
+        /// </summary>
+        private bool EvaluateSingleChecker(Pawn pawn, string checkerId)
+        {
+            // 确保检测器已初始化
+            EnsureCheckersInitialized();
+
+            // 季节检测器多阶段模式特殊处理
+            if (checkerId == "PawnSeason" && Props.multiStageMode)
+            {
+                return EvaluateSeason(pawn);
+            }
+
+            // 使用缓存的单检测器
+            var checker = cachedSingleChecker;
+            if (checker == null)
+            {
+                if (!ConditionCheckerRegistry.HasChecker(checkerId))
+                {
+                    LogUtil.Warning($"[QING DynamicTrigger] 未找到检测器: {checkerId}");
+                    return false;
+                }
+                checker = ConditionCheckerRegistry.GetChecker(checkerId);
+            }
+
+            var context = CreateCheckerContext(pawn);
             return checker.Check(context);
+        }
+
+        /// <summary>
+        /// 评估明暗检测器：使用缓存的检测器实例
+        /// </summary>
+        private bool EvaluateLight(Pawn pawn)
+        {
+            EnsureCheckersInitialized();
+            var context = new ConditionCheckContext(pawn);
+            return cachedSingleChecker?.Check(context) ?? false;
         }
 
         /// <summary>
@@ -662,6 +1116,56 @@ namespace QING_Traits
                 Season.Winter => 3,
                 _ => 0
             };
+        }
+
+        /// <summary>
+        /// 评估殖民地精神崩溃计数（多阶段模式）
+        /// 扫描殖民地中正在精神崩溃的自由殖民者数量，返回0~5的阶段索引
+        /// 0 = 无人崩溃（索然无味/属性降低）
+        /// 1~5 = 对应人数的增益阶段，5封顶
+        /// </summary>
+        private int EvaluateColonyMentalStateCount(Pawn pawn)
+        {
+            // 性能过滤：只对玩家派系生效，敌对方不浪费殖民地扫描
+            if (pawn.Faction != Faction.OfPlayer)
+                return 0;
+
+            int count = 0;
+
+            // 地图场景：扫描地图上的自由殖民者
+            if (pawn.Map != null)
+            {
+                List<Pawn> colonists = pawn.Map.mapPawns.FreeColonists;
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn p = colonists[i];
+                    if (p != pawn && p.InMentalState)
+                    {
+                        count++;
+                        if (count >= 5) return 5;
+                    }
+                }
+            }
+            // 远征队场景：扫描商队成员
+            else if (pawn.IsCaravanMember())
+            {
+                Caravan caravan = pawn.GetCaravan();
+                if (caravan != null)
+                {
+                    List<Pawn> pawns = caravan.PawnsListForReading;
+                    for (int i = 0; i < pawns.Count; i++)
+                    {
+                        Pawn p = pawns[i];
+                        if (p.IsFreeColonist && p != pawn && p.InMentalState)
+                        {
+                            count++;
+                            if (count >= 5) return 5;
+                        }
+                    }
+                }
+            }
+
+            return count;
         }
 
         /// <summary>
@@ -975,33 +1479,31 @@ namespace QING_Traits
 
         private bool EvaluateMultipleCheckers(Pawn pawn)
         {
+            // 确保检测器已初始化并缓存
+            EnsureCheckersInitialized();
+
             var context = CreateCheckerContext(pawn);
+            var checkers = cachedMultiCheckers;
+
+            if (checkers == null || checkers.Length == 0)
+                return false;
 
             if (Props.conditionLogic == QING_ConditionLogic.Or)
             {
-                foreach (var checkerId in Props.conditionCheckerIds)
+                foreach (var checker in checkers)
                 {
-                    if (ConditionCheckerRegistry.HasChecker(checkerId))
+                    if (checker != null && checker.Check(context))
                     {
-                        if (ConditionCheckerRegistry.Check(checkerId, context))
-                        {
-                            return true;
-                        }
+                        return true;
                     }
                 }
                 return false;
             }
             else
             {
-                foreach (var checkerId in Props.conditionCheckerIds)
+                foreach (var checker in checkers)
                 {
-                    if (!ConditionCheckerRegistry.HasChecker(checkerId))
-                    {
-                        Log.Warning($"[QING DynamicTrigger] 未找到检测器: {checkerId}");
-                        return false;
-                    }
-
-                    if (!ConditionCheckerRegistry.Check(checkerId, context))
+                    if (checker == null || !checker.Check(context))
                     {
                         return false;
                     }
@@ -1047,12 +1549,12 @@ namespace QING_Traits
         {
             if (Props.triggerType == QING_DynamicTriggerType.None)
             {
-                Log.Warning($"[QING DynamicTrigger] triggerType为None，组件将不会触发任何效果 ({GetDebugLabel()})");
+                LogUtil.Warning($"[QING DynamicTrigger] triggerType为None，组件将不会触发任何效果 ({GetDebugLabel()})");
             }
 
             if (Props.effectDurationTicks < 0)
             {
-                Log.Warning($"[QING DynamicTrigger] effectDurationTicks不能为负数，已重置为0 ({GetDebugLabel()})");
+                LogUtil.Warning($"[QING DynamicTrigger] effectDurationTicks不能为负数，已重置为0 ({GetDebugLabel()})");
                 Props.effectDurationTicks = 0;
             }
         }
@@ -1081,7 +1583,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING DynamicTrigger] 初始检测异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 初始检测异常 ({GetDebugLabel()}): {ex.Message}");
             }
         }
 

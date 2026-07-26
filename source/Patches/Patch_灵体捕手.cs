@@ -73,6 +73,10 @@ namespace QING_Traits
         // 缓存特性定义 - 设置为只读
         private static readonly TraitDef ltbsTraitDef;
 
+        // 使用 FieldRef 替代 Traverse，性能更好
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+
         // 静态构造函数初始化缓存
         static Patch_Pawn_HealthTracker_AddHediff_LTBS()
         {
@@ -92,8 +96,8 @@ namespace QING_Traits
                 return true;
             }
 
-            // 获取Pawn对象
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            // 获取Pawn对象（使用 FieldRef，性能更好）
+            Pawn pawn = pawnRef(__instance);
 
             // 检查是否是金属恐怖植入物
             if (hediff.def.defName == "MetalhorrorImplant")
@@ -128,6 +132,10 @@ namespace QING_Traits
         private static readonly TraitDef ltbsTraitDef;
         private static readonly HediffDef metalhorrorImplantDef;
 
+        // 使用 FieldRef 替代 Traverse，性能更好
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+
         // 静态构造函数初始化缓存
         static Patch_Pawn_AddHediff_LTBS()
         {
@@ -155,8 +163,8 @@ namespace QING_Traits
                 return true;
             }
 
-            // 获取Pawn对象
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            // 获取Pawn对象（使用 FieldRef，性能更好）
+            Pawn pawn = pawnRef(__instance);
             if (pawn?.story?.traits == null)
             {
                 return true;

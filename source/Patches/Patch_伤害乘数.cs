@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -23,7 +23,7 @@ namespace QING_Traits.Patches
                 prefix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(HautsDamageWorker_AddInjury_ApplyPrefix))
             );
             
-            Log.Message("[QING_Traits] 伤害乘数补丁已注册");
+            LogUtil.Message("[QING_Traits] 伤害乘数补丁已注册");
         }
         
         /// <summary>

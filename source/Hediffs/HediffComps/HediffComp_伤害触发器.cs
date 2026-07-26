@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -115,7 +115,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 伤害触发器应用效果时出错: {ex}");
+                LogUtil.Error($"[QING_Traits] 伤害触发器应用效果时出错: {ex}");
             }
         }
 

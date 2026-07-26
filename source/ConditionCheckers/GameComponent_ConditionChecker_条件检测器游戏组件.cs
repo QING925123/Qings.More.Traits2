@@ -109,69 +109,64 @@ namespace QING_Traits.ConditionCheckers
             }
         }
 
-        /// <summary>
-        /// 每刻执行
-        /// </summary>
-        public override void GameComponentTick()
-        {
-            base.GameComponentTick();
+        #region 统一调度器入口
 
-            if (Current.Game == null || Find.TickManager == null)
-                return;
+        /// <summary>
+        /// 由 UnifiedTickScheduler 每60tick调用
+        /// 负责：EveryTick检测器 + 自定义间隔检测器 + 时段监控
+        /// </summary>
+        public static void DoTick60()
+        {
+            var instance = Instance;
+            if (instance == null) return;
 
             int currentTick = Find.TickManager.TicksGame;
 
-            // 每刻检测（性能敏感，慎用）
-            CheckEveryTick();
+            // 高频检测（EveryTick 语义，实际每60t执行一次）
+            // 重命名为 HighFrequency 以反映真实调用频率
+            instance.CheckHighFrequency();
 
-            // 每日检测（60000 ticks）
-            CheckDaily(currentTick);
+            // 自定义间隔检测器（内部自行判断间隔）
+            instance.CheckCustom(currentTick);
 
-            // 每月检测（900000 ticks）
-            CheckMonthly(currentTick);
-
-            // 每季度检测（3600000 ticks）
-            CheckQuarterly(currentTick);
-
-            // 自定义间隔检测
-            CheckCustom(currentTick);
-
-            // 时段变化监控（每60Tick检查一次，约1秒）
-            // 优化：从原来的每Tick全量检测改为低频事件驱动
-            MonitorTimeOfDay(currentTick);
-
-            // 定期清理冷却记录和事件记录（每小时）
-            if (currentTick % 2500 == 0)
-            {
-                ConditionCheckerRegistry.CleanupCooldownRecords();
-                PawnRecentlyDamagedChecker.CleanupExpiredRecords();
-            }
+            // 时段变化监控
+            instance.MonitorTimeOfDay(currentTick);
         }
 
         /// <summary>
-        /// 时段变化监控
-        /// 每60Tick检查一次时段状态变化（约1秒实时时间）
-        /// 仅在切换瞬间触发事件，平时零开销
+        /// 由 UnifiedTickScheduler 每2500tick（约1游戏小时）调用
+        /// 负责：冷却记录清理 + 事件记录清理 + 结果缓存清理
         /// </summary>
-        private void MonitorTimeOfDay(int currentTick)
+        public static void DoTick2500()
         {
-            if (currentTick - lastTimeOfDayMonitorTick < TimeOfDayEventBridge.MONITOR_INTERVAL_TICKS)
-                return;
-
-            lastTimeOfDayMonitorTick = currentTick;
-            TimeOfDayEventBridge.MonitorTick();
+            ConditionCheckerRegistry.CleanupCooldownRecords();
+            PawnRecentlyDamagedChecker.CleanupExpiredRecords();
+            ConditionCheckerBase.CleanupResultCache();
         }
 
         /// <summary>
-        /// 每刻检测
-        /// ⚠️ 性能敏感：此方法每Tick（60次/秒）都会被调用
-        /// 
-        /// ✅ 防护机制：
-        /// - 添加性能警告日志，提醒开发者注意EveryTick检测器的使用
-        /// - 建议只在极端必要的情况下使用EveryTick频率
-        /// - 推荐使用EventDriven或Custom频率替代
+        /// 由 UnifiedTickScheduler 每60000tick（约1游戏天）调用
+        /// 负责：Daily/Monthly/Quarterly 条件检测
         /// </summary>
-        private void CheckEveryTick()
+        public static void DoTickDaily()
+        {
+            var instance = Instance;
+            if (instance == null) return;
+
+            int currentTick = Find.TickManager.TicksGame;
+
+            instance.CheckDaily(currentTick);
+            instance.CheckMonthly(currentTick);
+            instance.CheckQuarterly(currentTick);
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 高频检测（每60tick执行一次，对应原 EveryTick 语义）
+        /// ⚠️ 实际调用频率为60t一次，非真正的"每Tick"
+        /// </summary>
+        private void CheckHighFrequency()
         {
             var checkers = ConditionCheckerRegistry.GetCheckersByFrequency(CheckFrequency.EveryTick);
             if (checkers.Count == 0)
@@ -181,9 +176,9 @@ namespace QING_Traits.ConditionCheckers
             // 每1游戏日（60000 Tick）检查一次，避免日志刷屏
             if (Find.TickManager.TicksGame % 60000 == 0)
             {
-                Log.Warning(
+                LogUtil.Warning(
                     $"[QING_Traits Performance] 检测到 {checkers.Count} 个EveryTick频率的条件检测器！\n" +
-                    "这些检测器会每Tick（60次/秒）对所有Pawn执行检测，可能严重影响游戏性能。\n" +
+                    "这些检测器会每60Tick对所有Pawn执行检测（实际为每60tick一次），可能严重影响游戏性能。\n" +
                     "建议：\n" +
                     "1. 改用 EventDriven 频率（事件驱动，零开销）\n" +
                     "2. 或改用 Custom 频率并设置合理的检测间隔\n" +
@@ -200,6 +195,20 @@ namespace QING_Traits.ConditionCheckers
                 var results = ConditionCheckerRegistry.CheckForAllPawns(checker.CheckerId);
                 CacheResults(results);
             }
+        }
+
+        /// <summary>
+        /// 时段变化监控
+        /// 每60Tick检查一次时段状态变化（约1秒实时时间）
+        /// 仅在切换瞬间触发事件，平时零开销
+        /// </summary>
+        private void MonitorTimeOfDay(int currentTick)
+        {
+            if (currentTick - lastTimeOfDayMonitorTick < TimeOfDayEventBridge.MONITOR_INTERVAL_TICKS)
+                return;
+
+            lastTimeOfDayMonitorTick = currentTick;
+            TimeOfDayEventBridge.MonitorTick();
         }
 
         /// <summary>

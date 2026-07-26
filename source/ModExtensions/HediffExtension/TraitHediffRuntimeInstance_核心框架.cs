@@ -278,10 +278,11 @@ namespace QING_Traits
                     continue;
 
                 // 事件驱动过滤：如果指定了触发来源，跳过不匹配的配置
+                // 修复：使用 GetAllConditionCategories() 检查所有相关类别，确保多条件配置能被正确触发
                 if (triggerSource.HasValue)
                 {
-                    var category = config.GetConditionCategory();
-                    if (category != triggerSource.Value) continue;
+                    var categories = config.GetAllConditionCategories();
+                    if (!categories.Contains(triggerSource.Value)) continue;
                 }
 
                 bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);

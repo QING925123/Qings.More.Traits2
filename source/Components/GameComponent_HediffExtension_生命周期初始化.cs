@@ -2,6 +2,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 using QING_Traits.ConditionCheckers;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -15,8 +16,11 @@ namespace QING_Traits
             Instance = this;
             base.FinalizeInit();
 
-            // 初始化缓存系统（统一性能优化核心）
-            QING_TraitCache.ClearAllCaches();
+            // 初始化缓存注册中心（自动发现所有 ICacheManager 实现并注册）
+            CacheRegistry.EnsureInitialized();
+
+            // 清空所有缓存（统一生命周期管理）
+            CacheRegistry.ClearAllCaches();
 
             // 初始化条件检测器注册中心
             ConditionCheckerRegistry.Initialize();
@@ -83,7 +87,11 @@ namespace QING_Traits
             TraitAbilityUtility.ProcessPendingAbilities();
 
             // 重新扫描所有角色（内部会调用RebuildEventBuckets重建事件桶）
+            // 修复：新游戏开始时 FinalizeInit 阶段 ProgramState 尚未进入 Playing，
+            // RescanAllPawns 会因 ProgramState 检查而提前返回，导致 eventBuckets 未初始化。
+            // 此处补充调用 RebuildEventBuckets 确保事件桶正确填充，使 Continuous/Draft 等桶能正常轮询。
             RescanAllPawns();
+            RebuildEventBuckets();
 
             // 全面能力赋予扫描（关键修复：确保快速开始时所有特性能力都能正确赋予）
             // 由于快速开始时 ProgramState 尚未进入 Playing，GainTrait 补丁会跳过事件触发
@@ -99,6 +107,9 @@ namespace QING_Traits
                     instance?.Tick(true);
                 }
             }
+
+            // 输出缓存统计信息（调试用）
+            CacheRegistry.LogCacheStatistics();
         }
 
         /// <summary>
@@ -109,8 +120,11 @@ namespace QING_Traits
             Instance = this;
             base.StartedNewGame();
 
-            // 清空缓存系统（新游戏开始）
-            QING_TraitCache.ClearAllCaches();
+            // 确保缓存注册中心已初始化
+            CacheRegistry.EnsureInitialized();
+
+            // 清空所有缓存（新游戏开始，统一生命周期管理）
+            CacheRegistry.ClearAllCaches();
 
             // 清空待处理能力队列（新游戏开始时重置）
             TraitAbilityUtility.ClearPendingAbilities();
@@ -127,8 +141,11 @@ namespace QING_Traits
             Instance = this;
             base.LoadedGame();
 
-            // 清空缓存系统（存档加载后重新开始）
-            QING_TraitCache.ClearAllCaches();
+            // 确保缓存注册中心已初始化
+            CacheRegistry.EnsureInitialized();
+
+            // 清空所有缓存（存档加载后重新开始，统一生命周期管理）
+            CacheRegistry.ClearAllCaches();
 
             // 清空待处理能力队列（加载存档时重置，避免残留数据）
             TraitAbilityUtility.ClearPendingAbilities();

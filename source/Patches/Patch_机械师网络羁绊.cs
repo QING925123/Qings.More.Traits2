@@ -52,21 +52,16 @@ namespace QING_Traits
         private static readonly HediffDef shortCircuitDef;
         private static readonly HediffDef psychicShockDef;
 
-        // 反射字段缓存
-        private static readonly FieldInfo pawnField;
+        // 羁绊 DefName 常量
+        private const string BondDefName = "QING_MechanistNetworkResonance";
 
-        // 上次检查是否有机械师网络状态的游戏刻
-        private static int lastNetworkCheckTick = -1;
-
-        // 是否有任何殖民者拥有机械师网络状态
-        private static bool hasAnyNetworkResonance = false;
+        // 使用 FieldRef 替代 FieldInfo，消除装箱开销，性能更好
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
 
         // 静态构造函数初始化缓存
         static MechanistNetworkResonance_EMPAdd_Patch()
         {
-            // 缓存反射字段
-            pawnField = typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.NonPublic | BindingFlags.Instance);
-
             // 缓存Hediff定义
             networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
             empDisabledDef = DefDatabase<HediffDef>.GetNamedSilentFail("EMPDisabled");
@@ -76,72 +71,27 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查是否有任何殖民者拥有机械师网络状态
-        /// </summary>
-        private static bool HasAnyNetworkResonance()
-        {
-            // 每1000刻（约16秒）检查一次
-            if (GenTicks.TicksGame < lastNetworkCheckTick + 1000 && lastNetworkCheckTick != -1)
-            {
-                return hasAnyNetworkResonance;
-            }
-
-            lastNetworkCheckTick = GenTicks.TicksGame;
-            hasAnyNetworkResonance = false;
-
-            // 检查所有殖民地中的殖民者
-            foreach (Map map in Find.Maps)
-            {
-                if (!map.IsPlayerHome)
-                    continue;
-
-                foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-                {
-                    if (pawn?.health?.hediffSet != null && networkResonanceDef != null)
-                    {
-                        var networkResonance = pawn.health.hediffSet.GetFirstHediffOfDef(networkResonanceDef);
-                        if (networkResonance != null)
-                        {
-                            hasAnyNetworkResonance = true;
-                            return true;
-                        }
-                    }
-                }
-            }
-
-            return hasAnyNetworkResonance;
-        }
-
-        /// <summary>
         /// 前缀方法：在添加Hediff前检查是否为EMP相关状态
         /// </summary>
         public static bool Prefix(Pawn_HealthTracker __instance, Hediff hediff)
         {
             try
             {
-                // 快速检查：如果没有任何殖民者拥有机械师网络状态，直接返回
-                if (!HasAnyNetworkResonance() || networkResonanceDef == null)
+                // 快速检查：如果没有任何殖民者达到机械师网络三级，直接返回
+                if (!BondStageState.IsSeverityAtLeast(BondDefName, 1.0f) || networkResonanceDef == null)
                 {
                     return true;
                 }
 
-                // 快速检查：如果反射字段不可用，直接返回
-                if (pawnField == null)
+                // 获取Pawn对象（使用 FieldRef，性能更好）
+                Pawn pawn = pawnRef(__instance);
+                if (pawn == null)
                 {
                     return true;
                 }
 
-                // 获取Pawn对象（使用缓存的反射字段）
-                Pawn pawn = pawnField.GetValue(__instance) as Pawn;
-                if (pawn?.health?.hediffSet == null)
-                {
-                    return true;
-                }
-
-                // 检查Pawn是否拥有机械师网络羁绊状态且严重程度达到100%
-                Hediff networkResonance = pawn.health.hediffSet.GetFirstHediffOfDef(networkResonanceDef);
-
-                if (networkResonance == null || networkResonance.Severity < 1.0f)
+                // 通过全局状态检查该Pawn是否达到三级
+                if (!BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
                 {
                     return true;
                 }
@@ -189,14 +139,8 @@ namespace QING_Traits
     [HarmonyPatch(typeof(HealthCardUtility), "GetTooltip")]
     public static class MechanistNetworkResonance_Tooltip_Patch
     {
-        // 缓存Hediff定义
-        private static readonly HediffDef networkResonanceDef;
-
-        // 静态构造函数初始化缓存
-        static MechanistNetworkResonance_Tooltip_Patch()
-        {
-            networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
-        }
+        // 羁绊 DefName 常量
+        private const string BondDefName = "QING_MechanistNetworkResonance";
 
         /// <summary>
         /// 后缀方法：在工具提示中添加EMP免疫信息
@@ -204,15 +148,13 @@ namespace QING_Traits
         public static void Postfix(Pawn pawn, ref string __result)
         {
             // 1. 基础检查
-            if (pawn?.health?.hediffSet == null || networkResonanceDef == null)
+            if (pawn == null)
             {
                 return;
             }
 
-            // 2. 检查Pawn是否拥有机械师网络羁绊状态且严重程度达到100%
-            Hediff networkResonance = pawn.health.hediffSet.GetFirstHediffOfDef(networkResonanceDef);
-
-            if (networkResonance == null || networkResonance.Severity < 1.0f)
+            // 2. 通过全局状态检查该Pawn是否达到三级
+            if (!BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
             {
                 return;
             }
@@ -223,9 +165,10 @@ namespace QING_Traits
             sb.AppendLine();
 
             // 添加网络羁绊EMP免疫说明
+            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(BondDefName);
             sb.Append("<color=#33CCFF>" +
                 "QING.MechanistNetwork.EMPImmunityTooltip".Translate(
-                    networkResonance.LabelCap
+                    def?.LabelCap ?? "Mechanist Network"
                 ) + "</color>");
 
             __result = sb.ToString();
@@ -303,14 +246,14 @@ namespace QING_Traits
         // 缓存Hediff定义
         private static readonly HediffDef networkResonanceDef;
 
-        // 反射字段缓存
-        private static readonly FieldInfo pawnField;
+        // 使用 FieldRef 替代 FieldInfo，性能更好
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
 
         // 静态构造函数初始化缓存
         static MechanistNetworkResonance_HediffRemoved_Patch()
         {
             networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
-            pawnField = typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.NonPublic | BindingFlags.Instance);
         }
 
         public static void Postfix(Pawn_HealthTracker __instance, Hediff hediff)
@@ -323,13 +266,8 @@ namespace QING_Traits
                     return;
                 }
 
-                // 快速检查：如果反射字段不可用，直接返回
-                if (pawnField == null)
-                {
-                    return;
-                }
-
-                if (pawnField.GetValue(__instance) is Pawn pawn)
+                Pawn pawn = pawnRef(__instance);
+                if (pawn != null)
                 {
                     // 从缓存中移除该Pawn的记录
                     MechanistNetwork_NotificationCache.pawnsNotified.Remove(pawn.thingIDNumber);
@@ -350,14 +288,8 @@ namespace QING_Traits
     [HarmonyPatch(typeof(HediffComp_ReactOnDamage), "Notify_PawnPostApplyDamage")]
     public static class MechanistNetwork_ReactOnDamage_Patch
     {
-        // 缓存Hediff定义
-        private static readonly HediffDef networkResonanceDef;
-
-        // 静态构造函数初始化缓存
-        static MechanistNetwork_ReactOnDamage_Patch()
-        {
-            networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
-        }
+        // 羁绊 DefName 常量
+        private const string BondDefName = "QING_MechanistNetworkResonance";
 
         /// <summary>
         /// 前缀方法：在HediffComp_ReactOnDamage反应前检查是否为EMP伤害
@@ -372,12 +304,6 @@ namespace QING_Traits
                     return true;
                 }
 
-                // 快速检查：如果机械师网络羁绊状态定义不存在，直接返回
-                if (networkResonanceDef == null)
-                {
-                    return true;
-                }
-
                 // 获取Pawn对象
                 Pawn pawn = __instance.parent?.pawn;
                 if (pawn == null || pawn.Dead || pawn.Destroyed)
@@ -385,9 +311,8 @@ namespace QING_Traits
                     return true;
                 }
 
-                // 检查Pawn是否拥有机械师网络羁绊状态且严重程度达到100%
-                Hediff networkResonance = pawn.health?.hediffSet?.GetFirstHediffOfDef(networkResonanceDef);
-                if (networkResonance != null && networkResonance.Severity >= 1.0f)
+                // 通过全局状态检查该Pawn是否达到三级
+                if (BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
                 {
                     // 显示EMP免疫提示
                     MoteMaker.ThrowText(pawn.DrawPos, pawn.Map,
@@ -412,14 +337,8 @@ namespace QING_Traits
     [HarmonyPatch(typeof(StunHandler), "Notify_DamageApplied")]
     public static class MechanistNetwork_StunHandler_Patch
     {
-        // 缓存Hediff定义
-        private static readonly HediffDef networkResonanceDef;
-
-        // 静态构造函数初始化缓存
-        static MechanistNetwork_StunHandler_Patch()
-        {
-            networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
-        }
+        // 羁绊 DefName 常量
+        private const string BondDefName = "QING_MechanistNetworkResonance";
 
         /// <summary>
         /// 后缀方法：在眩晕效果应用后检查是否需要移除
@@ -434,21 +353,14 @@ namespace QING_Traits
                     return;
                 }
 
-                // 快速检查：如果机械师网络羁绊状态定义不存在，直接返回
-                if (networkResonanceDef == null)
-                {
-                    return;
-                }
-
                 // 获取Pawn对象
                 if (__instance.parent is not Pawn pawn || pawn.Dead || pawn.Destroyed)
                 {
                     return;
                 }
 
-                // 检查Pawn是否拥有机械师网络羁绊状态且严重程度达到100%
-                Hediff networkResonance = pawn.health?.hediffSet?.GetFirstHediffOfDef(networkResonanceDef);
-                if (networkResonance != null && networkResonance.Severity >= 1.0f)
+                // 通过全局状态检查该Pawn是否达到三级
+                if (BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
                 {
                     // 移除眩晕效果
                     __instance.StopStun();

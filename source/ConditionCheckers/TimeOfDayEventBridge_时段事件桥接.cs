@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -231,7 +231,7 @@ namespace QING_Traits.ConditionCheckers
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"[TimeOfDayEventBridge] 检测器 '{checker.CheckerId}' 处理时段事件时出错: {ex}");
+                    LogUtil.Error($"[TimeOfDayEventBridge] 检测器 '{checker.CheckerId}' 处理时段事件时出错: {ex}");
                 }
             }
         }
@@ -328,7 +328,7 @@ namespace QING_Traits.ConditionCheckers
         {
             if (EnableDebugLogging)
             {
-                Log.Message($"[TimeOfDayEventBridge:DEBUG] {message}");
+                LogUtil.Message($"[TimeOfDayEventBridge:DEBUG] {message}");
             }
         }
 

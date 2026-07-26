@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -39,12 +39,12 @@ namespace QING_Traits.Patches
 
                 if (Qing_Mod.Settings?.ShowDebugLog == true)
                 {
-                    Log.Message($"[Patch_QuestEnd] 任务结束: {questName}, 结果: {outcome}");
+                    LogUtil.Message($"[Patch_QuestEnd] 任务结束: {questName}, 结果: {outcome}");
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] Patch_QuestEnd 错误: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Traits] Patch_QuestEnd 错误: {ex.Message}\n{ex.StackTrace}");
             }
         }
     }

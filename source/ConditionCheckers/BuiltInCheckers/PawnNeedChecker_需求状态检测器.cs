@@ -35,6 +35,11 @@ namespace QING_Traits.ConditionCheckers
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
+        /// <summary>
+        /// 禁用冷却机制：需求值变化需要实时响应，桥接方法已有60/180tick间隔控制
+        /// </summary>
+        public override int CooldownTicks => 0;
+
         protected override bool DoCheck(ConditionCheckContext context)
         {
             if (TargetNeedDef == null || context.Pawn?.needs == null)

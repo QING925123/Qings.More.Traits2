@@ -1,4 +1,4 @@
-using Verse;
+﻿using Verse;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -74,7 +74,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_Traits] 死亡效果执行错误 (效果: {effect.label}): {ex}");
+                        LogUtil.Error($"[QING_Traits] 死亡效果执行错误 (效果: {effect.label}): {ex}");
                     }
                     index++;
                 }
@@ -83,7 +83,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 死亡效果管理器执行错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 死亡效果管理器执行错误: {ex}");
                 if (parent?.pawn != null)
                 {
                     DeathEffectTracker.EndExecution(parent.pawn.thingIDNumber);

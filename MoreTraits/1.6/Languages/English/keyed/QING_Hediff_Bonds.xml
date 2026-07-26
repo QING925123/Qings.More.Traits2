@@ -34,4 +34,13 @@
 
 
 	
+	
+	<!-- 自然之灵羁绊 / Nature Spirit Bond -->
+	<QING.NatureSpiritResonance.Stage0>Nature Spirit resonance not activated</QING.NatureSpiritResonance.Stage0>
+	<QING.NatureSpiritResonance.Desc.Stage0>Wilderness Whisper (Stage 1)</QING.NatureSpiritResonance.Desc.Stage0>
+	<QING.NatureSpiritResonance.Stage1>Eco-Resonance activated! Three different nature spirits resonate within the colony!</QING.NatureSpiritResonance.Stage1>
+	<QING.NatureSpiritResonance.Desc.Stage1>Eco-Resonance activated (Stage 2)</QING.NatureSpiritResonance.Desc.Stage1>
+	<QING.NatureSpiritResonance.Stage2>Nature Overlord awakened! Five different nature spirits form a complete ecological cycle! Global plant growth speed +20%!</QING.NatureSpiritResonance.Stage2>
+	<QING.NatureSpiritResonance.Desc.Stage2>Nature Overlord awakened (Stage 3)</QING.NatureSpiritResonance.Desc.Stage2>
+	
 </LanguageData>

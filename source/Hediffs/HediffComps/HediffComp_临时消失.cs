@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -394,7 +394,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_TemporaryDuration] 触发到期效果时出错: {ex}");
+                LogUtil.Error($"[QING_TemporaryDuration] 触发到期效果时出错: {ex}");
             }
         }
 

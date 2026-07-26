@@ -143,16 +143,92 @@ namespace QING_Traits
                 {
                     int ticksRemaining = (shieldHediff.ShieldBrokenTick + Props.BrokenCooldownTicks) - GenTicks.TicksGame;
                     float secondsRemaining = ticksRemaining / 60f;
-                    if (secondsRemaining >= 60f)
-                        return $"💤{percent:P0} ({secondsRemaining / 60f:F1}m)";
-                    else
-                        return $"💤{percent:P0} ({secondsRemaining:F0}s)";
+                    // 冷却中：显示"冷却"前缀 + 百分比 + 剩余秒数
+                    return $"冷却 {percent:P0} ({secondsRemaining:F0}s)";
                 }
                 else if (!shieldHediff.ShieldEnabled)
-                    return $"⏸{percent:P0}";
+                    // 已禁用：显示"禁用"前缀 + 百分比
+                    return $"禁用 {percent:P0}";
                 else
-                    return $"🛡{percent:P0}";
+                    // 正常状态：直接显示百分比
+                    return $"{percent:P0}";
             }
+        }
+
+        #endregion
+
+        #region 破裂效果提示（v3.0 新增）
+
+        /// <summary>
+        /// 在健康面板的提示框中显示护盾的破裂效果摘要
+        /// 
+        /// 设计意图：
+        /// - 仅当配置了 onBreakRewards 才显示，未配置则返回 null（完全向前兼容）
+        /// - 列出每种奖励的效果描述，让玩家清楚护盾破裂会触发什么
+        /// - 使用翻译 key 支持中英文切换
+        /// </summary>
+        public override string CompTipStringExtra
+        {
+            get
+            {
+                // 未配置破裂奖励则不显示任何内容
+                if (Props?.HasBreakRewards != true) return null;
+                if (parent is not Hediff_Shield shieldHediff) return null;
+
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine();
+                // 纯文字标题，去掉 emoji 表情
+                sb.AppendLine("QING_Shield_BreakEffects".Translate());
+
+                int idx = 1;
+                foreach (var reward in Props.onBreakRewards)
+                {
+                    if (reward == null || !reward.IsValid) continue;
+                    string desc = GetRewardDescription(reward);
+                    if (!string.IsNullOrEmpty(desc))
+                    {
+                        // 纯文本序号，去掉艺术字颜色样式
+                        sb.AppendLine($"  {idx++}. {desc}");
+                    }
+                }
+
+                return sb.Length > 0 ? sb.ToString().TrimEnd() : null;
+            }
+        }
+
+        /// <summary>
+        /// 生成单个奖励的人类可读描述
+        /// 用于在健康面板提示框中展示，全部通过翻译 key 支持中英文切换
+        /// </summary>
+        private string GetRewardDescription(TraitRewardConfig reward)
+        {
+            // 默认半径：reward.radius 为 0 时使用 3 格作为显示值
+            float radius = reward.radius > 0f ? reward.radius : 3f;
+
+            return reward.rewardType switch
+            {
+                TraitRewardType.Custom => reward.customEffectId switch
+                {
+                    "QING_ExtinguishExplosion" => "QING_Shield_ExtinguishExplosion".Translate(radius.ToString("F1")),
+                    "QING_SmokeExplosion" => "QING_Shield_SmokeExplosion".Translate(radius.ToString("F1")),
+                    "QING_EmpExplosion" => "QING_Shield_EmpExplosion".Translate(radius.ToString("F1")),
+                    "QING_ConvertToRitualIdeo" => "QING_Shield_ConvertRitualIdeo".Translate(),
+                    "QING_GiveRandomInspiration" => "QING_Shield_GiveRandomInspiration".Translate(),
+                    _ => "QING_Shield_CustomEffect".Translate(reward.customEffectId)
+                },
+                TraitRewardType.Hediff => "QING_Shield_ApplyHediff".Translate(reward.hediffDef?.label ?? "QING_Shield_Unknown".Translate()),
+                TraitRewardType.Mood => "QING_Shield_MoodEffect".Translate(reward.thoughtDef ?? "QING_Shield_Unknown".Translate(), reward.moodMultiplier.ToString()),
+                TraitRewardType.SpawnItem => "QING_Shield_SpawnItem".Translate(reward.thingDef?.label ?? "QING_Shield_Unknown".Translate(), reward.stackCount.ToString()),
+                TraitRewardType.Incident => "QING_Shield_TriggerIncident".Translate(reward.incidentDef ?? "QING_Shield_Unknown".Translate()),
+                TraitRewardType.PsyfocusRestore => "QING_Shield_RestorePsyfocus".Translate(),
+                TraitRewardType.AbilityCooldownRefresh => "QING_Shield_RefreshCooldown".Translate(),
+                TraitRewardType.FactionGoodwill => "QING_Shield_FactionGoodwill".Translate(reward.factionGoodwillChange > 0 ? "+" + reward.factionGoodwillChange : reward.factionGoodwillChange.ToString()),
+                TraitRewardType.DevelopmentPoints => "QING_Shield_DevelopmentPoints".Translate(reward.developmentPoints.ToString()),
+                TraitRewardType.SkillBoost => "QING_Shield_SkillBoost".Translate(reward.skillBoostAmount.ToString()),
+                TraitRewardType.AnomalyResearch => "QING_Shield_AnomalyResearch".Translate(reward.anomalyResearchAmount.ToString()),
+                TraitRewardType.PlantMatureAll => "QING_Shield_PlantMature".Translate(radius.ToString("F1")),
+                _ => reward.rewardType.ToString()
+            };
         }
 
         #endregion
@@ -181,8 +257,6 @@ namespace QING_Traits
         public int shieldBrokenTick;
         /// <summary>是否已初始化</summary>
         private bool initializedFromSave;
-        /// <summary>tick计数器：用于控制护盾刷新频率</summary>
-        private int tickCounter;
         /// <summary>护盾是否启用（Gizmo开关控制）</summary>
         public bool shieldEnabled = true;
 
@@ -245,7 +319,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Shield] 强制重置护盾时出错: {ex}");
+                LogUtil.Error($"[QING_Shield] 强制重置护盾时出错: {ex}");
             }
         }
 
@@ -305,17 +379,11 @@ namespace QING_Traits
                 return;
             }
 
-            // 增加tick计数器
-            tickCounter++;
-
-            // 检查是否达到刷新间隔
-            if (tickCounter < Props.tickInterval)
+            // 使用 IsHashIntervalTick 替代手动计数器，获得天然错峰
+            if (pawn == null || !pawn.IsHashIntervalTick(Props.tickInterval))
             {
                 return;
             }
-
-            // 重置tick计数器
-            tickCounter = 0;
 
             // 处理护盾值恢复：冷却结束后，延迟时间过后开始恢复
             if (currentTick >= lastDamageTick + Props.TicksToBeginRecharge)
@@ -441,7 +509,45 @@ namespace QING_Traits
                 // 显示破裂视觉效果
                 ShowBreakEffect();
 
+                // 触发破裂奖励效果（向前兼容：未配置 onBreakRewards 则直接返回，不执行任何操作）
+                OnShieldBroken();
+
                 return true;
+            }
+        }
+
+        /// <summary>
+        /// 护盾破裂时触发的奖励效果
+        /// 
+        /// 设计意图：
+        /// - 通过 QING_TraitRewardExecutor 通用奖励系统执行破裂奖励列表
+        /// - 支持灭火泡沫、致盲烟雾、EMP爆炸等专属效果，以及 Hediff/Mood/SpawnItem 等任意奖励组合
+        /// - 完全向前兼容：未配置 onBreakRewards 则直接返回，不影响现有护盾行为
+        /// - 每次破裂都会触发，无独立冷却（按需求设计）
+        /// </summary>
+        private void OnShieldBroken()
+        {
+            // 防御性空值检查：未配置奖励则直接返回
+            if (Props?.onBreakRewards == null || Props.onBreakRewards.Count == 0) return;
+
+            // Pawn 必须已生成且有地图，否则爆炸/生成类效果会失败
+            if (pawn == null || !pawn.Spawned || pawn.MapHeld == null) return;
+
+            try
+            {
+                // 委托给通用奖励执行器：
+                // - traitHolder = 护盾持有者（用于 Self 目标解析、Custom 效果位置等）
+                // - organizer = null（护盾破裂无组织者概念）
+                // - map = Pawn 当前所在地图
+                QING_TraitRewardExecutor.ExecuteRewardList(
+                    Props.onBreakRewards,
+                    traitHolder: pawn,
+                    organizer: null,
+                    map: pawn.MapHeld);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_Shield] 护盾破裂奖励执行异常: {ex.Message}\n{ex.StackTrace}");
             }
         }
 
@@ -474,7 +580,6 @@ namespace QING_Traits
             Scribe_Values.Look(ref lastDamageTick, "lastDamageTick", 0);
             Scribe_Values.Look(ref shieldBrokenTick, "shieldBrokenTick", 0);
             Scribe_Values.Look(ref initializedFromSave, "initializedFromSave", false);
-            Scribe_Values.Look(ref tickCounter, "tickCounter", 0);
             Scribe_Values.Look(ref shieldEnabled, "shieldEnabled", true);
         }
     }

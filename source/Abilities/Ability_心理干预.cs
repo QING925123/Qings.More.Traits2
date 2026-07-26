@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -208,7 +208,7 @@ namespace QING_Traits
             ThoughtDef thoughtDef = ResolvedThoughtDef;
             if (thoughtDef == null)
             {
-                Log.Warning($"[QING_Traits] GrantThought: 无法找到ThoughtDef '{Props.thoughtDefName}'，请检查XML配置");
+                LogUtil.Warning($"[QING_Traits] GrantThought: 无法找到ThoughtDef '{Props.thoughtDefName}'，请检查XML配置");
                 return;
             }
 

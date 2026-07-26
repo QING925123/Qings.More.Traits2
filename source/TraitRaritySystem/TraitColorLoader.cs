@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -54,7 +54,7 @@ namespace QING_Traits.TraitRaritySystem
 
             if (!applyColor)
             {
-                Log.Message("[QING_Traits] 强制染色未启用，恢复原始标签");
+                LogUtil.Message("[QING_Traits] 强制染色未启用，恢复原始标签");
                 // 恢复所有特性的原始标签
                 RestoreOriginalLabels();
             }
@@ -143,7 +143,7 @@ namespace QING_Traits.TraitRaritySystem
                             TraitRarityDef rarityDef = TraitRarityDefCache.GetRarityDef(degreeRarityToUse);
                             if (rarityDef == null)
                             {
-                                Log.Warning($"[QING_Traits] 特性 {traitDef.defName} degree {degreeData.degree} 的稀有度 {degreeRarityToUse} 没有找到对应的TraitRarityDef定义");
+                                LogUtil.Warning($"[QING_Traits] 特性 {traitDef.defName} degree {degreeData.degree} 的稀有度 {degreeRarityToUse} 没有找到对应的TraitRarityDef定义");
                                 continue;
                             }
 
@@ -228,7 +228,7 @@ namespace QING_Traits.TraitRaritySystem
                 TraitRarityDef globalRarityDef = TraitRarityDefCache.GetRarityDef(rarityToUse);
                 if (globalRarityDef == null)
                 {
-                    Log.Warning($"[QING_Traits] 特性 {traitDef.defName} 的稀有度 {rarityToUse} 没有找到对应的TraitRarityDef定义");
+                    LogUtil.Warning($"[QING_Traits] 特性 {traitDef.defName} 的稀有度 {rarityToUse} 没有找到对应的TraitRarityDef定义");
                     continue;
                 }
 
@@ -318,7 +318,7 @@ namespace QING_Traits.TraitRaritySystem
             statsLog += $" SSR级{rarityCounts[RarityType.SSR]}个";
             statsLog += $" UR级{rarityCounts[RarityType.UR]}个";
             statsLog += $"，跳过{skippedCount}个未设置的特性。";
-            Log.Message(statsLog);
+            LogUtil.Message(statsLog);
         }
 
         /// <summary>
@@ -557,11 +557,11 @@ namespace QING_Traits.TraitRaritySystem
                         }
                     }
                 }
-                Log.Message("[QING_Traits] 已恢复所有特性的原始标签");
+                LogUtil.Message("[QING_Traits] 已恢复所有特性的原始标签");
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 恢复原始标签失败: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 恢复原始标签失败: {ex.Message}");
             }
         }
     }

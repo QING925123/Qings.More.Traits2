@@ -140,6 +140,8 @@ namespace QING_Traits
             {
                 Qing_Mod.Settings.CustomTraitColors[key] = curColor;
                 Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                Qing_Mod.Settings.ApplyColorSettings();
                 Qing_Mod.Settings.Write();
                 Close();
             }

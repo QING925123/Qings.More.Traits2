@@ -446,6 +446,80 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 应用颜色设置
+        /// 将 CustomTraitColors 中的用户自定义颜色直接应用到 degreeData.label 上
+        /// 确保颜色修改即时生效，无需重启游戏
+        /// </summary>
+        public void ApplyColorSettings()
+        {
+            EnsureInitialized();
+
+            foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
+            {
+                if (def?.degreeDatas == null) continue;
+
+                foreach (var data in def.degreeDatas)
+                {
+                    if (data == null) continue;
+
+                    string key = $"{def.defName}_{data.degree}";
+
+                    // 获取基础标签（移除所有颜色标签）
+                    string baseLabel;
+                    if (originalLabels.TryGetValue(data, out string savedOriginalLabel))
+                    {
+                        baseLabel = savedOriginalLabel;
+                    }
+                    else
+                    {
+                        baseLabel = TraitRaritySystem.TraitColorLoader.StripColorTags(data.label);
+                    }
+
+                    // 检查是否有用户自定义颜色
+                    bool hasCustomColor = CustomTraitColors.TryGetValue(key, out Color customColor);
+
+                    if (hasCustomColor)
+                    {
+                        // 有自定义颜色：应用自定义颜色
+                        string colorHex = ColorUtility.ToHtmlStringRGB(customColor);
+                        data.label = $"<color=#{colorHex}>{baseLabel}</color>";
+                    }
+                    else
+                    {
+                        // 没有自定义颜色：使用稀有度系统的颜色
+                        // 先尝试获取稀有度
+                        TraitRaritySystem.RarityType rarity = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(def, data.degree);
+                        if (rarity != TraitRaritySystem.RarityType.Unset)
+                        {
+                            var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarity);
+                            if (rarityDef != null)
+                            {
+                                Color rarityColor = rarityDef.GetColor();
+                                string colorHex = ColorUtility.ToHtmlStringRGB(rarityColor);
+                                data.label = $"<color=#{colorHex}>{baseLabel}</color>";
+                            }
+                            else
+                            {
+                                // 稀有度定义不存在，恢复原始标签
+                                data.label = baseLabel;
+                            }
+                        }
+                        else
+                        {
+                            // 没有稀有度设置，恢复原始标签
+                            data.label = baseLabel;
+                        }
+                    }
+                }
+            }
+
+            // 清除所有颜色缓存，确保下次访问时使用新颜色
+            Qing_PatchManager.ClearAllColorCaches();
+            // 强制刷新 TraitColorCache，确保补丁路径也使用最新颜色
+            PatchSystem.UI.TraitColorCache.UpdateCache(true);
+        }
+
         public float GetCommonality(TraitDef def, TraitDegreeData data)
         {
             // 优先从设置中获取，保证 UI 响应即时修改
@@ -731,7 +805,7 @@ namespace QING_Traits
                 ApplyTraitWorkbenchSettings();
 
                 if (Settings.ShowDebugLog)
-                    Log.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");
+                    LogUtil.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");
             });
         }
 

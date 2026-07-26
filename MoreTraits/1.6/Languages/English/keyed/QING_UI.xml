@@ -101,4 +101,51 @@
 	<!-- Right-Click Menu - Fill Option -->
 	<QING_NutrientTank_FillFloatMenu>Fill industrial nutrient tank</QING_NutrientTank_FillFloatMenu>
 
+	<!-- ==================== Glossary Book Window ==================== -->
+	<QING_GlossaryBook_Title>Qing's More Traits · Manual</QING_GlossaryBook_Title>
+	<QING_GlossaryBook_SidebarTitle>Contents</QING_GlossaryBook_SidebarTitle>
+	<QING_GlossaryBook_Prev>Previous</QING_GlossaryBook_Prev>
+	<QING_GlossaryBook_Next>Next</QING_GlossaryBook_Next>
+	<QING_GlossaryBook_Home>Home</QING_GlossaryBook_Home>
+	<QING_GlossaryBook_Placeholder>This page is being written…</QING_GlossaryBook_Placeholder>
+
+	<!-- ==================== Glossary Book Sidebar Labels ==================== -->
+	<QING_Glossary_Ch1_Welcome>1. Welcome &amp; Overview</QING_Glossary_Ch1_Welcome>
+	<QING_Glossary_Ch1_Author>Author's Note </QING_Glossary_Ch1_Author>
+	<QING_Glossary_Ch1_Status>Mod Status (Version/DLC Check)</QING_Glossary_Ch1_Status>
+
+	<QING_Glossary_Ch2_Traits>2. Trait Gallery (Core Module)</QING_Glossary_Ch2_Traits>
+	<QING_Glossary_Ch2_Rarity>Rarity Overview</QING_Glossary_Ch2_Rarity>
+	<QING_Glossary_Ch2_ByRarity>Browse by Rarity</QING_Glossary_Ch2_ByRarity>
+	<QING_Glossary_Ch2_Console>MOD Console Guide</QING_Glossary_Ch2_Console>
+
+	<QING_Glossary_Ch3_Glossary>3. Mechanism Library &amp; Glossary</QING_Glossary_Ch3_Glossary>
+	<QING_Glossary_Ch3_Tags>Mechanism Detail</QING_Glossary_Ch3_Tags>
+	<QING_Glossary_Ch3_Common>Common Glossary</QING_Glossary_Ch3_Common>
+	<QING_Glossary_Ch3_Common_Attributes>New Attributes</QING_Glossary_Ch3_Common_Attributes>
+	<QING_Glossary_Ch3_Dlc>DLC-Specific Glossary</QING_Glossary_Ch3_Dlc>
+	<QING_Glossary_Ch3_Royalty>Royalty: 「Bestow」「Remove Title」</QING_Glossary_Ch3_Royalty>
+	<QING_Glossary_Ch3_Ideology>Ideology: 「Ritual」</QING_Glossary_Ch3_Ideology>
+	<QING_Glossary_Ch3_Biotech>Biotech: (Reserved)</QING_Glossary_Ch3_Biotech>
+	<QING_Glossary_Ch3_Anomaly>Anomaly: 「Sacrifice」</QING_Glossary_Ch3_Anomaly>
+	<QING_Glossary_Ch3_Odyssey>Odyssey: 「Starchaser」</QING_Glossary_Ch3_Odyssey>
+
+	<QING_Glossary_Ch4_Lore>4. Background &amp; Lore</QING_Glossary_Ch4_Lore>
+	<QING_Glossary_Ch4_Baseline>RimWorld Baseline Tone</QING_Glossary_Ch4_Baseline>
+	<QING_Glossary_Ch4_Shroud>Shroud Concept (Stellaris Reference)</QING_Glossary_Ch4_Shroud>
+
+	<QING_Glossary_Ch5_Gameplay>5. Gameplay &amp; Operation</QING_Glossary_Ch5_Gameplay>
+	<QING_Glossary_Ch5_HowTo>How to Obtain Traits</QING_Glossary_Ch5_HowTo>
+	<QING_Glossary_Ch5_QA>FAQ (Q&amp;A)</QING_Glossary_Ch5_QA>
+
+	<QING_Glossary_Ch6_Updates>6. Updates &amp; Versions</QING_Glossary_Ch6_Updates>
+	<QING_Glossary_Ch6_Announce>Patch Notes</QING_Glossary_Ch6_Announce>
+
+	<QING_Glossary_Ch7_Feedback>7. Authors &amp; Feedback</QING_Glossary_Ch7_Feedback>
+	<QING_Glossary_Ch7_Authors>Authors &amp; Contact</QING_Glossary_Ch7_Authors>
+	<QING_Glossary_Ch7_Survey>Survey</QING_Glossary_Ch7_Survey>
+
+	<!-- ==================== Research Complete ==================== -->
+	<QING_EntryResearch.BookDropped>\"Qing's More Traits Manual\" has been delivered via drop pod.</QING_EntryResearch.BookDropped>
+
 </LanguageData>

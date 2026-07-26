@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using Verse;
@@ -118,7 +118,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 异常安全：打印错误日志但不崩溃，放行原方法
-                Log.ErrorOnce(
+                LogUtil.ErrorOnce(
                     string.Format("[QING_Traits] 精神状态免疫补丁执行异常: {0}", ex),
                     83475233
                 );

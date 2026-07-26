@@ -33,12 +33,12 @@ namespace QING_Traits
                     __result = true;
 
                     // 调试日志（开发时使用，发布时可移除）
-                    // Log.Message($"[青的更多特性] {pawn.LabelShort} 拥有生体技师特性，可以使用生物编码武器: {thing.Label}");
+                    // LogUtil.Message($"[青的更多特性] {pawn.LabelShort} 拥有生体技师特性，可以使用生物编码武器: {thing.Label}");
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"[青的更多特性] 生体技师特性补丁出错: {ex}");
+                LogUtil.Error($"[青的更多特性] 生体技师特性补丁出错: {ex}");
             }
         }
     }

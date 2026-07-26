@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -39,7 +39,7 @@ namespace QING_Traits
                         harmony.Patch(addTraitOriginal, 
                             prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(AddTrait_Prefix)),
                             postfix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(AddTrait_Postfix)));
-                        Log.Message("[QING] Character Editor 'AddTrait' full compatibility patch applied.");
+                        LogUtil.Message("[QING] Character Editor 'AddTrait' full compatibility patch applied.");
                     }
 
                     // 2. 修补 RemoveTrait 方法（前置补丁）
@@ -47,12 +47,12 @@ namespace QING_Traits
                     if (removeTraitOriginal != null)
                     {
                         harmony.Patch(removeTraitOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(RemoveTrait_Prefix)));
-                        Log.Message("[QING] Character Editor 'RemoveTrait' full compatibility patch applied.");
+                        LogUtil.Message("[QING] Character Editor 'RemoveTrait' full compatibility patch applied.");
                     }
                 }
                 else
                 {
-                    Log.Warning("[QING] Could not find TraitTool type");
+                    LogUtil.Warning("[QING] Could not find TraitTool type");
                 }
 
                 // 3. 直接修补 CEditor.EditorUI.BlockBio.ARandomTraits 方法（前置补丁）
@@ -67,7 +67,7 @@ namespace QING_Traits
                         if (aRandomTraitsOriginal != null)
                         {
                             harmony.Patch(aRandomTraitsOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ARandomTraits_Prefix)));
-                            Log.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied.");
+                            LogUtil.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied.");
                         }
                         else
                         {
@@ -77,25 +77,25 @@ namespace QING_Traits
                             if (aRandomTraitsOriginal != null)
                             {
                                 harmony.Patch(aRandomTraitsOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ARandomTraits_Prefix)));
-                                Log.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied (using BindingFlags).");
+                                LogUtil.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied (using BindingFlags).");
                             }
                             else
                             {
-                                Log.Warning("[QING] Could not find ARandomTraits method in CEditor+EditorUI+BlockBio");
+                                LogUtil.Warning("[QING] Could not find ARandomTraits method in CEditor+EditorUI+BlockBio");
                                 // 列出所有方法
                                 var methods = blockBioType.GetMethods(BindingFlags.NonPublic | BindingFlags.Instance);
-                                Log.Warning($"[QING] Available methods in CEditor+EditorUI+BlockBio: {string.Join(", ", methods.Select(m => m.Name).Distinct())}");
+                                LogUtil.Warning($"[QING] Available methods in CEditor+EditorUI+BlockBio: {string.Join(", ", methods.Select(m => m.Name).Distinct())}");
                             }
                         }
                     }
                     else
                     {
-                        Log.Warning("[QING] Could not find CEditor+EditorUI+BlockBio type");
+                        LogUtil.Warning("[QING] Could not find CEditor+EditorUI+BlockBio type");
                     }
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning($"[QING] Failed to patch ARandomTraits: {ex}");
+                    LogUtil.Warning($"[QING] Failed to patch ARandomTraits: {ex}");
                 }
 
                 // 4. 修补 List<Trait>.Clear 方法（前置补丁）
@@ -105,7 +105,7 @@ namespace QING_Traits
                 if (clearMethod != null)
                 {
                     harmony.Patch(clearMethod, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ListTrait_Clear_Prefix)));
-                    Log.Message("[QING] List<Trait>.Clear compatibility patch applied.");
+                    LogUtil.Message("[QING] List<Trait>.Clear compatibility patch applied.");
                 }
             }
             catch (Exception ex)
@@ -121,7 +121,7 @@ namespace QING_Traits
         /// <param name="__instance">EditorUI 实例</param>
         public static void ARandomTraits_Prefix()
         {
-            Log.Message("[角色编辑器] ARandomTraits_Prefix 被调用");
+            LogUtil.Message("[角色编辑器] ARandomTraits_Prefix 被调用");
 
             // 使用反射获取 CEditor.API.Pawn
             try
@@ -145,12 +145,12 @@ namespace QING_Traits
                                 {
                                     if (pawn.story?.traits?.allTraits != null)
                                     {
-                                        Log.Message($"[角色编辑器] 随机特性前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
+                                        LogUtil.Message($"[角色编辑器] 随机特性前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
 
                                         // 清理所有现有特性的技能和健康状态
                                         foreach (var trait in pawn.story.traits.allTraits.ToList())
                                         {
-                                            Log.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                                            LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
 
                                             // 1. 技能解绑
                                             TraitAbilityUtility.OnTraitRemoved(pawn, trait);
@@ -162,14 +162,14 @@ namespace QING_Traits
                                             RemoveForcedPassions(pawn, trait);
                                         }
 
-                                        Log.Message("[角色编辑器] 清理完成");
+                                        LogUtil.Message("[角色编辑器] 清理完成");
                                     }
 
                                     // 额外清理：直接重置所有技能和健康状态
                                     // 确保即使特性被清除后，残留的技能和状态也被清理
                                     ResetAllSkillsAndHediffs(pawn);
 
-                                    Log.Message("[角色编辑器] 随机模式清理完成");
+                                    LogUtil.Message("[角色编辑器] 随机模式清理完成");
                                 }
                             }
                         }
@@ -178,7 +178,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Warning($"[QING] Failed to handle ARandomTraits_Prefix: {ex}");
+                LogUtil.Warning($"[QING] Failed to handle ARandomTraits_Prefix: {ex}");
             }
         }
 
@@ -201,16 +201,16 @@ namespace QING_Traits
                 {
                     _lastRandomPawn = pawn;
 
-                    Log.Message($"[角色编辑器] 检测到随机模式开始: {pawn.LabelShort}");
+                    LogUtil.Message($"[角色编辑器] 检测到随机模式开始: {pawn.LabelShort}");
 
                     // 清理所有现有特性的技能和健康状态
                     if (pawn.story?.traits?.allTraits != null)
                     {
-                        Log.Message($"[角色编辑器] 随机模式前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
+                        LogUtil.Message($"[角色编辑器] 随机模式前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
 
                         foreach (var trait in pawn.story.traits.allTraits.ToList())
                         {
-                            Log.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                            LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
 
                             // 1. 技能解绑
                             TraitAbilityUtility.OnTraitRemoved(pawn, trait);
@@ -222,14 +222,14 @@ namespace QING_Traits
                             RemoveForcedPassions(pawn, trait);
                         }
 
-                        Log.Message("[角色编辑器] 特性清理完成");
+                        LogUtil.Message("[角色编辑器] 特性清理完成");
                     }
 
                     // 额外清理：直接重置所有技能和健康状态
                     // 确保即使特性被清除后，残留的技能和状态也被清理
                     ResetAllSkillsAndHediffs(pawn);
 
-                    Log.Message("[角色编辑器] 随机模式清理完成");
+                    LogUtil.Message("[角色编辑器] 随机模式清理完成");
                 }
             }
             else if (!random)
@@ -247,7 +247,7 @@ namespace QING_Traits
         {
             if (pawn == null) return;
 
-            Log.Message($"[角色编辑器] 重置所有技能和健康状态: {pawn.LabelShort}");
+            LogUtil.Message($"[角色编辑器] 重置所有技能和健康状态: {pawn.LabelShort}");
 
             // 1. 重置所有技能等级
             if (pawn.skills != null)
@@ -259,7 +259,7 @@ namespace QING_Traits
                     // 重置热情为无
                     skill.passion = Passion.None;
                 }
-                Log.Message("[角色编辑器] 技能重置完成");
+                LogUtil.Message("[角色编辑器] 技能重置完成");
             }
 
             // 2. 移除所有健康状态
@@ -281,7 +281,7 @@ namespace QING_Traits
                     }
                     catch { }
                 }
-                Log.Message($"[角色编辑器] 移除了 {hediffsToRemove.Count} 个健康状态");
+                LogUtil.Message($"[角色编辑器] 移除了 {hediffsToRemove.Count} 个健康状态");
             }
         }
 
@@ -328,14 +328,14 @@ namespace QING_Traits
                                             var traitsField = fieldInfo.GetValue(pawn.story.traits);
                                             if (traitsField == __instance)
                                             {
-                                                Log.Message($"[角色编辑器] 检测到 allTraits.Clear() 调用: {pawn.LabelShort}");
+                                                LogUtil.Message($"[角色编辑器] 检测到 allTraits.Clear() 调用: {pawn.LabelShort}");
                                                 
                                                 // 清理所有现有特性的技能和健康状态
                                                 foreach (var trait in traitList.ToList())
                                                 {
                                                     if (trait != null && trait.def != null)
                                                     {
-                                                        Log.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                                                        LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
                                                         
                                                         // 1. 技能解绑
                                                         TraitAbilityUtility.OnTraitRemoved(pawn, trait);
@@ -348,7 +348,7 @@ namespace QING_Traits
                                                     }
                                                 }
                                                 
-                                                Log.Message($"[角色编辑器] 清理完成");
+                                                LogUtil.Message($"[角色编辑器] 清理完成");
                                                 return;
                                             }
                                         }
@@ -360,7 +360,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning($"[QING] Failed to handle List<Trait>.Clear: {ex}");
+                    LogUtil.Warning($"[QING] Failed to handle List<Trait>.Clear: {ex}");
                 }
             }
         }

@@ -3,7 +3,7 @@
 	<!-- 
 额外说明：无
 
-
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
 -->
 	<!-- ===== 传说特性 ===== -->
 	<TraitDef>
@@ -264,7 +264,7 @@
 		<degreeDatas>
 			<li>
 				<label>没石饮羽</label>
-				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。\n\n&lt;color=#00FF00&gt; - 「命中」远程攻击敌人削弱其护甲&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在边境哨站的射击比赛中连续十二个季度卫冕冠军，{PAWN_possessive}的箭矢能精准射穿机械族的视觉传感器，子弹可以穿过沙暴命中三百米外的劫掠者。无论是原始部落的长弓还是精密制造的电荷步枪，在{PAWN_pronoun}手中都如同肢体的延伸。\n\n&lt;color=#00FF00&gt; - 远程攻击「命中」敌人削弱其护甲&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -505,7 +505,7 @@
 		<degreeDatas>
 			<li>
 				<label>生命之籽</label>
-				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“农业命令”技能（文化DLC）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]似乎本身就是这片土地的一部分。在[PAWN_pronoun]的照料下，植物的生长节奏会变得更加稳健，根系会扎得更深，果实也更为饱满。[PAWN_possessive]能读懂叶片的卷曲所传递的缺水信号，能感知土壤中养分流动的细微变化。当[PAWN_pronoun]将种子埋入土地时，那动作不像是在播种，更像是在完成一个自然早已安排好的步骤。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“农业命令”技能（文化DLC）\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -533,11 +533,19 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
+		<modExtensions>
 			<li Class="QING_Traits.TraitAbilityExtension">
-				<abilities>
+				<abilities MayRequire="Ludeon.RimWorld.Ideology">
 					<li MayRequire="Ludeon.RimWorld.Ideology">FarmingCommand</li>
 				</abilities>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_NatureSpiritResonance</hediffDef>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 		<requiredWorkTags>
@@ -555,7 +563,7 @@
 		<degreeDatas>
 			<li>
 				<label>笼禽牧兽</label>
-				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握“动物安抚”技能（文化DLC）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让[PAWN_pronoun]能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。[PAWN_pronoun]并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握"动物安抚"技能（文化DLC）\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -585,14 +593,22 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions MayRequire="Ludeon.RimWorld.Ideology">
+		<modExtensions>
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<!-- 技能父类 -->
-				<abilities>
+				<abilities MayRequire="Ludeon.RimWorld.Ideology">
 					<li MayRequire="Ludeon.RimWorld.Ideology">AnimalCalm</li>
 				</abilities>
 			</li>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_NatureSpiritResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
 		</modExtensions>
+
 		<requiredWorkTags>
 			<li>Animals</li>
 		</requiredWorkTags>
@@ -836,7 +852,7 @@
 		<degreeDatas>
 			<li>
 				<label>空心人偶</label>
-				<description>[PAWN_nameDef]如瓷娃娃般精致，但胸腔里没有心跳声——这不是比喻。任何试图触动[PAWN_pronoun]情绪的努力，都会像往一口枯井里扔石子：等了很久，什么回响都没有。在[PAWN_nameDef]的意识深处，有一道自我铸造的“大门”——这是[PAWN_possessive]在经历无数次精神攻击后，自行构建的心理防御机制。这道大门将[PAWN_pronoun]的全部情绪死死地钉在心底，任何外在的心灵干扰都无法将其拔起。\n\n&lt;color=#00FF00&gt;【状态】\n - 免疫精神崩溃\n - 情绪低于1点时隐身&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]如瓷娃娃般精致，但胸腔里没有心跳。任何试图触动[PAWN_pronoun]情绪的努力，都会失效。这是[PAWN_possessive]在经历无数次精神攻击后，自行构建的心理防御机制。\n\n&lt;color=#00FF00&gt;【状态】\n - 免疫精神崩溃\n - 情绪低于1点时隐身&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>3</PawnBeauty>
 					<!--魅力-->
@@ -865,5 +881,113 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+	    <forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<defName>QING_JXDS</defName>
+		<degreeDatas>
+			<li>
+				<label>缴械大师</label>
+				<description>[PAWN_nameDef]是远近闻名的近战格斗大师。[PAWN_pronoun]的眼睛能瞬间捕捉到敌人护甲的每一处接缝、每一个脆弱的连接点——然后精准攻击。敌人在[PAWN_pronoun]面前撑不了多久就会发现自己花大价钱弄来的护甲变成了无用之物。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器或随机护甲。（必须为人类，且装备不能为锁定状态）&lt;/color&gt;</description>
+				<skillGains>
+					<Melee>5</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>DropRandomEquipment</effectType>
+						<chance>0.15</chance>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+						<targetRaceDefs>
+							<li>Human</li>
+						</targetRaceDefs>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_XZJS</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>血之眷属</label>
+				<description>不知什么时候开始[PAWN_pronoun]的皮肤开始变得苍白，嘴唇却愈发鲜红，像是刚刚饮过什么。黑夜让[PAWN_pronoun]感到前所未有的清醒，而正午的阳光则开始像针一样扎在皮肤上。直到某天在自己身上发现了两个微不可见的并排圆孔。\n\n&lt;color=#00FF00&gt;【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识\n - 近战攻击「命中」敌人每次固定回复5点生命值。&lt;/color&gt;</description>
+				<skillGains>
+					<Melee>2</Melee>
+					<Medicine>1</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>LifeSteal</effectType>
+						<lifeStealMode>FlatAmount</lifeStealMode>
+						<lifeStealFlatAmount>5</lifeStealFlatAmount>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+					</li>
+				</hediffEffects>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Photophobia</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_ZJS</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>重击手</label>
+				<description>[PAWN_nameDef]的每一击都蕴含着千钧之力。[PAWN_pronoun]的拳头或武器仿佛有了自己的意志，一旦命中，敌人就会像断线的风筝一样飞出去，连站稳的机会都没有。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击退1格并眩晕1秒。&lt;/color&gt;</description>
+				<skillGains>
+					<Melee>5</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>Knockback</effectType>
+						<chance>0.15</chance>
+						<knockbackDistance>1</knockbackDistance>
+						<knockbackStunTicks>60</knockbackStunTicks>
+						<knockbackAwayFromAttacker>true</knockbackAwayFromAttacker>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
 	</TraitDef>
 </Defs>

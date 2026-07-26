@@ -1,4 +1,4 @@
-using QING_Traits.Utilities;
+﻿using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -196,7 +196,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] Failed to spawn clone: {ex}");
+                LogUtil.Error($"[QING_Traits] Failed to spawn clone: {ex}");
                 clone?.Destroy(DestroyMode.Vanish);
                 return false;
             }
@@ -232,7 +232,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        Log.Warning("[QING_Traits] Failed to use Anomaly duplicator: " + ex.Message);
+                        LogUtil.Warning("[QING_Traits] Failed to use Anomaly duplicator: " + ex.Message);
                     }
                 }
             }
@@ -600,7 +600,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    Log.Warning("[QING_Traits] Failed to wear apparel on clone: " + ex.Message);
+                    LogUtil.Warning("[QING_Traits] Failed to wear apparel on clone: " + ex.Message);
                 }
             }
         }

@@ -1,107 +1,85 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 羁绊健康状态组件使用说明============================================= -->
 <!--
-  羁绊组件 (QING_TraitBond) 使用说明
-  
-  一、组件类型
-    1. 多特性模式 (MultiTrait) - 默认模式
-       - 功能：检查多个不同特性的持有者
-       - 特点：每个殖民者只能贡献一个特性
-       - 适用场景：不同特性之间的羁绊
-    
-    2. 单特性模式 (SingleTrait)
-       - 功能：计算单个特性的持有者数量
-       - 特点：统计所有拥有该特性的殖民者
-       - 适用场景：同一特性的多人联动
-  
-  二、基本配置
-  
-  通用参数：
-  - checkIntervalTicks: 检查间隔的游戏刻数（默认5000刻 ≈ 8.33游戏小时）
-  - highlightColor: 已激活特性的高亮颜色（格式：R,G,B）
-  - showMessage: 是否显示消息通知（默认true）
-  
-  阶段配置 (stages)：
-  - minTraitCount: 达到此等级需要的最小特性数量
-  - severity: 达到此等级时的严重度（0-1）
-  - message/messageKey: 达到此等级时显示的消息（message优先于messageKey）
-  - messageType: 消息类型（PositiveEvent/NeutralEvent/NegativeEvent等）
-  - description/descriptionKey: 此等级的描述文本（description优先于descriptionKey）
-  
-  三、多特性模式配置示例
-  
-  <li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
-    <mode>MultiTrait</mode>
-    <checkIntervalTicks>5000</checkIntervalTicks>
-    <highlightColor>0,255,0</highlightColor>
-    <bondTraits>
-      <li>TraitDefName1</li>
-      <li>TraitDefName2</li>
-      <li>TraitDefName3</li>
-    </bondTraits>
-    <stages>
-      <li>
-        <minTraitCount>1</minTraitCount>
-        <severity>0</severity>
-        <message>未激活</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-      <li>
-        <minTraitCount>3</minTraitCount>
-        <severity>0.6</severity>
-        <message>已激活！</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-    </stages>
-  </li>
-  
-  四、单特性模式配置示例
-  
-  <li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
-    <mode>SingleTrait</mode>
-    <singleTraitDefName>TraitDefName</singleTraitDefName>
-    <checkIntervalTicks>5000</checkIntervalTicks>
-    <highlightColor>255,128,0</highlightColor>
-    <stages>
-      <li>
-        <minTraitCount>1</minTraitCount>
-        <severity>0</severity>
-        <message>未激活</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-      <li>
-        <minTraitCount>3</minTraitCount>
-        <severity>0.333</severity>
-        <message>一级激活！</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-      <li>
-        <minTraitCount>6</minTraitCount>
-        <severity>0.666</severity>
-        <message>二级激活！</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-      <li>
-        <minTraitCount>9</minTraitCount>
-        <severity>1.0</severity>
-        <message>三级激活！</message>
-        <messageType>PositiveEvent</messageType>
-      </li>
-    </stages>
-  </li>
-  
-  五、注意事项
-  - severity值应与HediffDef的stages中的minSeverity对应
-  - 消息通知仅在等级发生变化时显示
-  - 非殖民者不会触发更新，严重度锁定为1
-  - 无地图时，殖民者严重度也锁定为1
+	================================================================================
+	HediffCompProperties_QING_TraitBond 羁绊组件
+	================================================================================
+	根据殖民地中特定特性的持有者数量，动态调整 Hediff 严重度。
+
+	【模式】
+	mode                      TraitBondMode - 羁绊模式 [MultiTrait]
+	  MultiTrait  - 多特性模式：检查多个不同特性的持有者，每人只能贡献一个
+	  SingleTrait - 单特性模式：统计单个特性的持有者数量
+
+	【通用参数】
+	checkIntervalTicks        int        - 检查间隔（tick）[5000]
+	showMessage               bool       - 等级变化时是否显示消息 [true]
+	highlightColor            string     - 激活时高亮颜色 R,G,B ["0,255,0"]
+
+	【模式专用参数】
+	MultiTrait 模式：
+	  bondTraits              List(string) - 需要检查的特性 defName 列表
+
+	SingleTrait 模式：
+	  singleTraitDefName      string     - 需要检查的单个特性 defName
+
+	【阶段配置（stages）】
+	stages                    List(BondStageConfig) - 等级阶段列表
+	  每个阶段：
+	    minTraitCount           int    - 达到此等级的最小特性数量
+	    severity                float  - 达到此等级时的严重度 0~1
+	    message                 string - 消息文本（自然语言，优先级高于messageKey）
+	    messageKey              string - 消息翻译key
+	    messageType             MessageTypeDef - 消息类型
+	    description             string - 等级描述（自然语言，优先级高于descriptionKey）
+	    descriptionKey          string - 等级描述翻译key
+
+	注意：severity 值应与 HediffDef 中 stages 的 minSeverity 对应。
+
+	多特性模式配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+		<mode>MultiTrait</mode>
+		<checkIntervalTicks>5000</checkIntervalTicks>
+		<bondTraits>
+			<li>TraitDefName1</li>
+			<li>TraitDefName2</li>
+		</bondTraits>
+		<stages>
+			<li>
+				<minTraitCount>1</minTraitCount>
+				<severity>0</severity>
+			</li>
+			<li>
+				<minTraitCount>3</minTraitCount>
+				<severity>0.6</severity>
+				<messageKey>羁绊已激活</messageKey>
+				<messageType>PositiveEvent</messageType>
+			</li>
+		</stages>
+	</li>
+
+	单特性模式配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+		<mode>SingleTrait</mode>
+		<singleTraitDefName>QING_QHFB</singleTraitDefName>
+		<checkIntervalTicks>5000</checkIntervalTicks>
+		<stages>
+			<li>
+				<minTraitCount>1</minTraitCount>
+				<severity>0</severity>
+			</li>
+			<li>
+				<minTraitCount>3</minTraitCount>
+				<severity>0.333</severity>
+			</li>
+		</stages>
+	</li>
 -->
 <Defs>
 	<!-- ==================================================================多特性模式================================================================== -->
 	<!-- 通用羁绊组件示例 - 帝国流亡者羁绊 -->
 	<HediffDef>
 		<defName>QING_EmpireFugitiveResonance</defName>
-		<label>帝国流亡者羁绊</label>
+		<label>帝国流亡者</label>
 		<description>当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.7, 0.55, 0.3)</defaultLabelColor>
@@ -216,7 +194,7 @@
 	<!-- 机械师网络羁绊 -->
 	<HediffDef>
 		<defName>QING_MechanistNetworkResonance</defName>
-		<label>机械师网络羁绊</label>
+		<label>机械师网络</label>
 		<description>当殖民地中聚集了不同身份的机械师网络成员时，将会形成某种机械意识的共同体。他们之间的网络连接会带来特殊加成\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名机械师/五名机械师特性拥有者可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
@@ -508,6 +486,103 @@
 						<offset>0.2</offset>
 					</li>
 				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 自然之灵羁绊 -->
+	<HediffDef>
+		<defName>QING_NatureSpiritResonance</defName>
+		<label>自然之灵羁绊</label>
+		<description>当殖民地中聚集了大自然宠爱的孩子们时，自然的力量会在他们的共鸣中苏醒。荒野不再只是生存的背景，而成为真正的盟友。\n\n&lt;color=#00FF00&gt;当殖民地中有任意不同的三名自然之子/五名自然之子可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.85, 0.3)</defaultLabelColor>
+		<!-- 自然绿 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_TraitBond">
+				<checkIntervalTicks>5000</checkIntervalTicks>
+				<highlightColor>0,255,0</highlightColor>
+				<bondTraits>
+					<li>QING_SMZZ</li>
+					<li>QING_LQMS</li>
+					<li>QING_XMSH</li>
+					<li>QING_YD</li>
+					<li>QING_XSS</li>
+				</bondTraits>
+				<stages>
+					<li>
+						<minTraitCount>1</minTraitCount>
+						<severity>0</severity>
+						<message>自然之灵共鸣未激活</message>
+						<messageType>PositiveEvent</messageType>
+						<description>荒野低语（等级一）</description>
+					</li>
+					<li>
+						<minTraitCount>3</minTraitCount>
+						<severity>0.6</severity>
+						<message>自然之灵已苏醒！三种不同的自然之力在殖民地中产生共鸣！</message>
+						<messageType>PositiveEvent</messageType>
+						<description>生态共鸣已激活（等级二）</description>
+					</li>
+					<li>
+						<minTraitCount>5</minTraitCount>
+						<severity>1.0</severity>
+						<message>自然之灵已全面觉醒！五种不同的自然之力在殖民地中形成完整生态循环！全局植物生长速度提升20%！</message>
+						<messageType>PositiveEvent</messageType>
+						<description>自然之灵已全面觉醒（等级三）</description>
+					</li>
+				</stages>
+			</li>
+		</comps>
+		<stages>
+			<!-- 阶段0：严重程度 0%-59% - 少于3个不同自然之子 -->
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>自然之灵Ⅰ</label>
+				<!-- 无效果 -->
+			</li>
+			<!-- 阶段1：严重程度 60%-99% - 3-4个不同自然之子 -->
+			<li>
+				<label>自然之灵Ⅱ</label>
+				<minSeverity>0.60</minSeverity>
+				<statOffsets>
+					<PlantWorkSpeed>0.05</PlantWorkSpeed>
+					<!-- 种植速度 -->
+					<PlantHarvestYield>0.05</PlantHarvestYield>
+					<!-- 收获产量 -->
+					<AnimalGatherSpeed>0.05</AnimalGatherSpeed>
+					<!-- 动物收集速度 -->
+					<AnimalGatherYield>0.05</AnimalGatherYield>
+					<!-- 动物收集效率 -->
+				</statOffsets>
+				<statFactors>
+					<ForagedNutritionPerDay>1.1</ForagedNutritionPerDay>
+					<!--远行采集量-->
+				</statFactors>
+
+			</li>
+			<!-- 阶段2：严重程度 100% - 5个不同自然之子 -->
+			<li>
+				<label>自然之灵Ⅲ（全局植物生长速度+20%，不叠加）</label>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<PlantWorkSpeed>0.1</PlantWorkSpeed>
+					<!-- 种植速度 -->
+					<PlantHarvestYield>0.1</PlantHarvestYield>
+					<!-- 收获产量 -->
+					<AnimalGatherSpeed>0.1</AnimalGatherSpeed>
+					<!-- 动物收集速度 -->
+					<AnimalGatherYield>0.1</AnimalGatherYield>
+					<!-- 动物收集效率 -->
+					<InjuryHealingFactor>0.15</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+				</statOffsets>
+				<statFactors>
+					<ForagedNutritionPerDay>1.2</ForagedNutritionPerDay>
+					<!--远行采集量-->
+				</statFactors>
 			</li>
 		</stages>
 	</HediffDef>

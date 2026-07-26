@@ -1,288 +1,116 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+	================================================================================
+	HediffCompProperties_QING_EventCounter 事件计数器组件
+	================================================================================
+	基于特定事件类型进行计数，达到指定次数后触发奖励或行为。
+
+	【基础配置】
+	counterType               CounterType - 计数类型 [Damage]
+	  Damage   - 受击次数
+	  Kill     - 击杀次数
+	  Eat      - 进食次数
+	  Sick     - 生病次数
+	  Heal     - 治疗其他殖民者次数
+	  Build    - 建造完成次数
+	  Social   - 社交互动次数
+	  Harvest  - 采集植物次数
+	  Research - 完成研究项目次数
+	  Sleep    - 睡眠次数
+	  Work     - 工作次数
+	  Trade    - 交易次数
+	  Craft    - 制作物品次数
+	  Mine     - 采矿次数
+	  Repair   - 修理次数
+	  Cook     - 烹饪次数
+	  Butcher  - 屠宰次数
+	maxCount                  int         - 触发阈值 [5]
+	showMessage               bool        - 达到阈值时显示系统消息 [false]
+	removedMessageKey         string      - 计数归零时的消息翻译key
+	countMessageKey           string      - 每次计数时的消息翻译key
+	removeOnTrigger           bool        - 触发后是否移除Hediff [true]
+	timeLimitTicks            int         - 超时时间（tick），0=无限制 [0]
+
+	【奖励类型】各奖励为独立列表，可同时配置多种
+
+	[hediffRewards] 健康状态奖励
+	hediffDef                 HediffDef   - 要给予的Hediff定义（必填）
+	severity                  float       - 严重度 [1.0]
+	durationTicks             int         - 持续时间，-1=永久 [ -1]
+	targetBodyPart            BodyPartDef - 目标身体部位（可选）
+	removeOldHediff           bool        - 是否移除旧的同名Hediff [true]
+
+	[traitRewards] 特性奖励
+	traitDef                  TraitDef    - 要给予的特性定义（必填）
+	degree                    int         - 特性等级 [0]
+
+	[itemRewards] 物品奖励
+	itemDef                   ThingDef    - 物品定义（必填）
+	count                     int         - 数量 [1]
+	quality                   QualityCategory - 品质（可选）
+	hitPoints                 int         - 耐久度（可选）
+
+	[skillRewards] 技能奖励
+	skillDef                  SkillDef    - 技能定义（必填）
+	level                     int         - 技能等级 [1]
+	experience                int         - 技能经验 [0]
+
+	[geneRewards] 基因奖励（需Biotech DLC）
+	geneDef                   GeneDef     - 基因定义（必填）
+
+	[randomGeneRewards] 随机基因奖励
+	genePool                  List(GeneDef) - 基因池列表
+	randomFromAll             bool        - 从所有可用基因中随机 [false]
+	count                     int         - 随机选择数量 [1]
+
+	[removeTraitRewards] 移除特性
+	traitDef                  TraitDef    - 要移除的特性定义（必填）
+	degree                    int         - 特性等级 [0]
+
+	[triggerEvents] 触发事件
+	incidentDef               IncidentDef - 事件定义（必填）
+	parms                     IncidentParms - 事件参数（可选）
+
+	[triggerWeathers] 触发天气
+	weatherDef                WeatherDef  - 天气定义（必填）
+	durationTicks             int         - 持续时间（tick）[60000]
+
+	[weaponUpgradeRewards] 武器升级
+	targetSlot                WeaponSlot  - 目标槽位 [Primary]
+	  Primary（主手）Secondary（副手）
+	qualityLevels             int         - 品质提升等级数 [1]
+	maxQuality                QualityCategory - 最大品质上限，默认Legendary
+	successMessage            string      - 升级成功消息（支持{PAWN}{WEAPON}等）
+	noWeaponMessage           string      - 未装备武器消息
+	cannotImproveMessage      string      - 无法升级消息
+	maxQualityMessage         string      - 已达最大品质消息
+
+	[nextStages] 多层计数器
+	nextHediffDef             HediffDef   - 下一阶段Hediff定义（必填）
+	triggerCount              int         - 触发条件 [1]
+
+	【击杀目标过滤（仅Kill类型）】
+	countHumans               bool        - 计算人类击杀 [true]
+	countAnimals              bool        - 计算动物击杀 [false]
+	countMechanoids           bool        - 计算纯机械族击杀 [true]
+	killTargetWhitelist       List(ThingDef) - 白名单（高于类型开关）
+	killTargetBlacklist       List(ThingDef) - 黑名单（绝对拦截）
+
+	配置示例（击杀3次后给予精确射击状态，可重复触发）：
+	<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+		<counterType>Kill</counterType>
+		<maxCount>3</maxCount>
+		<showMessage>true</showMessage>
+		<removeOnTrigger>false</removeOnTrigger>
+		<hediffRewards>
+			<li>
+				<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
+				<severity>1.0</severity>
+			</li>
+		</hediffRewards>
+	</li>
+-->
 <Defs>
-	<!-- 
-        事件计数器组件 (QING_EventCounter) 配置说明
-        ===========================================
-        功能：基于特定事件类型进行计数，达到指定次数后触发奖励或行为
-        
-        支持计数类型（共17种）：
-        - Damage：计算受到的攻击次数
-        - Kill：计算击杀的敌人数量
-        - Eat：计算进食次数
-        - Sick：计算生病次数
-        - Heal：计算治疗其他殖民者的次数
-        - Build：计算完成建造的次数
-        - Social：计算社交互动的次数
-        - Harvest：计算采集植物的次数
-        - Research：计算完成研究项目的次数
-        - Work：计算工作次数
-        - Trade：计算交易次数
-        - Craft：计算制作物品的次数
-        - Mine：计算采矿次数
-        - Repair：计算修理次数
-        - Cook：计算烹饪次数
-        - Butcher：计算屠宰次数
-        
-        支持奖励类型（共9种）：
-        - 健康状态奖励 (hediffRewards)：给予临时或永久的健康状态
-        - 特性奖励 (traitRewards)：给予永久特性
-        - 物品奖励 (itemRewards)：给予物品
-        - 技能奖励 (skillRewards)：提升技能等级和经验
-        - 基因奖励 (geneRewards)：给予指定基因（需要Biotech DLC）
-        - 随机基因奖励 (randomGeneRewards)：从基因池中随机选择基因给予（需要Biotech DLC）
-          - genePool：指定的基因池列表
-          - randomFromAll：是否从所有可用基因中随机选择（默认为false）
-          - count：随机选择数量（默认为1）
-        - 移除特性奖励 (removeTraitRewards)：移除指定的特性
-        - 触发事件奖励 (triggerEvents)：触发特定的事件
-        - 触发天气奖励 (triggerWeathers)：触发特定的天气
-        
-        支持触发后行为：
-        - removeOnTrigger=true：触发后移除当前健康状态
-        - removeOnTrigger=false：触发后重置计数器，可重复触发
-        
-        高级配置功能：
-        - 时间限制 (timeLimitTicks)：设置超时时间，超时后计数器归零
-        - 多层计数器 (nextStages)：支持计数器链式触发，一个完成后自动开启下一个
-        
-        
-        - maxCount：触发阈值（必需）
-          - 整数类型，达到此次数时触发奖励或行为
-        
-        - showMessage：显示提示信息（可选，默认：false）
-          - true：达到阈值时显示系统消息
-          - false：不显示消息
-        
-        - removeOnTrigger：触发后行为（可选，默认：false）
-          - true：触发后移除当前健康状态
-          - false：触发后重置计数器，可重复触发
-        
-        - timeLimitTicks：时间限制（可选，默认：0）
-          - 整数类型，以游戏刻为单位
-          - 0：无时间限制
-          - >0：超时后计数器归零
-          - 60000刻 ≈ 25游戏小时
-          - 120000刻 ≈ 50游戏小时
-        
-        - hediffRewards：健康状态奖励列表（可选）
-          - 可配置多个健康状态奖励
-          - 每个奖励包含：
-            - hediffDef：健康状态定义名称
-            - severity：严重程度（通常为1.0）
-            - durationTicks：持续时间（以游戏刻为单位，可选）
-              - -1：永久
-              - 0：使用默认持续时间
-              - >0：指定持续时间
-        
-        - traitRewards：特性奖励列表（可选）
-          - 可配置多个特性奖励
-          - 每个奖励包含：
-            - traitDef：特性定义名称
-            - degree：特性等级（通常为0）
-        
-        - itemRewards：物品奖励列表（可选）
-          - 可配置多个物品奖励
-          - 每个奖励包含：
-            - itemDef：物品定义名称
-            - count：物品数量
-        
-        - skillRewards：技能奖励列表（可选）
-          - 可配置多个技能奖励
-          - 每个奖励包含：
-            - skillDef：技能定义名称（如：Medicine, Construction, Crafting等）
-            - level：技能等级提升（可选，默认：0）
-            - experience：技能经验（可选，默认：0）
-          - 示例：
-            <skillRewards>
-                <li>
-                    <skillDef>Medicine</skillDef>
-                    <level>1</level>
-                    <experience>1000</experience>
-                </li>
-            </skillRewards>
-        
-        - geneRewards：基因奖励列表（可选）
-          - 可配置多个基因奖励
-          - 每个奖励包含：
-            - geneDef：基因定义名称（需要Biotech DLC）
-          - 示例：
-            <geneRewards>
-                <li>
-                    <geneDef>Learning_Fast</geneDef>
-                </li>
-            </geneRewards>
-        
-        - randomGeneRewards：随机基因奖励列表（可选）
-          - 从基因池中随机选择基因给予
-          - 每个奖励包含：
-            - genePool：基因池列表（需要Biotech DLC）
-            - count：随机选择数量（默认为1）
-          - 示例：
-            <randomGeneRewards>
-                <li>
-                    <genePool>
-                        <li>Learning_Fast</li>
-                        <li>Melee_Strong</li>
-                        <li>MoveSpeed_Fast</li>
-                    </genePool>
-                    <count>1</count>
-                </li>
-            </randomGeneRewards>
-        
-        - removeTraitRewards：移除特性奖励列表（可选）
-          - 可配置多个要移除的特性
-          - 每个奖励包含：
-            - traitDef：要移除的特性定义名称
-            - degree：特性的等级（通常为0）
-          - 示例：
-            <removeTraitRewards>
-                <li>
-                    <traitDef>Wimp</traitDef>
-                    <degree>0</degree>
-                </li>
-            </removeTraitRewards>
-        
-        - triggerEvents：触发事件列表（可选）
-          - 可配置多个要触发的事件
-          - 每个事件包含：
-            - incidentDef：事件定义名称
-            - parms：事件参数（可选）
-          - 示例：
-            <triggerEvents>
-                <li>
-                    <incidentDef>RaidEnemy</incidentDef>
-                </li>
-            </triggerEvents>
-        
-        - triggerWeathers：触发天气列表（可选）
-          - 可配置多个要触发的天气
-          - 每个天气包含：
-            - weatherDef：天气定义名称
-            - durationTicks：持续时间（游戏刻，默认为60000刻，约25游戏小时）
-          - 示例：
-            <triggerWeathers>
-                <li>
-                    <weatherDef>Flashstorm</weatherDef>
-                    <durationTicks>60000</durationTicks>
-                </li>
-            </triggerWeathers>
-        
-        - nextStages：多层计数器配置（可选）
-          - 可配置多个下一阶段
-          - 每个阶段包含：
-            - nextHediffDef：下一阶段的健康状态定义
-            - triggerCount：触发条件（通常为1）
-          - 示例：
-            <nextStages>
-                <li>
-                    <nextHediffDef>QING_CraftingExpert</nextHediffDef>
-                    <triggerCount>1</triggerCount>
-                </li>
-            </nextStages>
-        
-        ====================================================
-        武器升级奖励配置（weaponUpgradeRewards）
-        ====================================================
-        功能：达到计数阈值时自动升级Pawn手中的武器品质
-        
-        配置说明：
-        - weaponUpgradeRewards是一个列表，可配置多个升级规则
-        - 每个规则独立配置目标槽位、提升幅度、品质上限等
-        
-        每个升级规则（DamageCounterWeaponUpgradeReward）包含：
-        
-        → targetSlot: WeaponSlot枚举
-           Primary   = 主手武器（默认）
-           Secondary = 副手武器（需要游戏版本支持）
-        
-        → qualityLevels: int (默认1)
-           品质提升等级数
-           1 = 提升1级（普通→优良）
-           2 = 提升2级（普通→优秀）
-           
-        → maxQuality: QualityCategory枚举（可选，默认Legendary）
-           最大品质上限：
-           Awful/LPoor/Normal/Good/Excellent/Masterwork/Legendary
-        
-        → successMessage: string (可选，直接写文本)
-           升级成功时的自定义消息
-           支持参数：{PAWN}, {WEAPON}, {OLD_QUALITY}, {NEW_QUALITY}, {SLOT}
-           示例：<successMessage>{PAWN}将{SLOT}武器升级了！</successMessage>
-           
-        → noWeaponMessage: string (可选)
-           未装备武器时的消息
-           支持参数：{PAWN}, {SLOT}
-        
-        → cannotImproveMessage: string (可选)
-           武器无法升级时的消息（无品质组件）
-           支持参数：{0}=武器名称
-        
-        → maxQualityMessage: string (可选)
-           已达最大品质时的消息
-           支持参数：{0}=武器名称, {1}=当前品质
-        
-        使用场景示例：
-        - 血淬锻造：击杀敌人→升级主手武器
-        - 工匠之魂：制作物品→升级工具
-        - 龙脉传承：特殊条件→大幅升级（qualityLevels=2）
-        
-        ====================================================
-        击杀目标过滤配置（仅对Kill类型生效）
-        ====================================================
-        功能：精确控制哪些类型的击杀会计入计数
-
-        类型开关（推荐使用，直观清晰）：
-
-        → countHumans: bool (默认true)
-           是否计算人类的击杀
-           true  = 击杀人类、殖民者、敌人等计入
-           false = 不计算人类
-
-        → countAnimals: bool (默认false)
-           是否计算所有动物的击杀（包括普通动物+机械动物）
-           true  = 击杀牛、鸡、阿尔法兽、机械公牛等所有动物都计入
-           false = 不计算任何动物（与原版血淬锻造一致）
-
-        → countMechanoids: bool (默认true)
-           是否计算纯机械族的击杀（非动物的机械单位）
-           true  = 击杀Scyther、Centipede等纯机械族计入
-           false = 不计算纯机械族
-
-        类型分类说明：
-        - 人类：非动物、非机械的单位（殖民者、敌人、访客等）
-        - 动物：所有具有Animal属性的单位（包括普通动物+机械动物）
-        - 机械族：纯机械单位（Scyther、Centipede等，不具有Animal属性）
-
-        高级过滤（可选）：
-
-        → killTargetWhitelist: List<ThingDef> (可选)
-           白名单：只有列表中的ThingDef会被计入
-           优先级高于类型开关
-           示例：
-           <killTargetWhitelist>
-               <li>Human</li>
-               <li>Human_Mercenary</li>
-           </killTargetWhitelist>
-
-        → killTargetBlacklist: List<ThingDef> (可选)
-           黑名单：列表中的ThingDef不会被计入（绝对拦截）
-           优先级最高
-           示例：
-           <killTargetBlacklist>
-               <li>Cow</li>
-               <li>Chicken</li>
-           </killTargetBlacklist>
-
-        过滤优先级（从高到低）：
-        1. 黑名单（killTargetBlacklist）- 绝对拦截
-        2. 白名单（killTargetWhitelist）- 只接受列表中的目标
-        3. 类型开关 - 分类控制
-
-        常见配置组合：
-        - 经典血淬锻造：countHumans=true, countAnimals=false, countMechanoids=true
-        - 狩猎大师：countAnimals=true, countHumans=false, countMechanoids=false
-        - 纯粹猎手：countHumans=true, countAnimals=false, countMechanoids=false
-    -->
 	<HediffDef>
 		<defName>QING_Hediff_ShootingCorrection</defName>
 		<label>射击校正</label>

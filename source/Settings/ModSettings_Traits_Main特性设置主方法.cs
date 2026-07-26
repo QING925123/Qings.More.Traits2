@@ -82,7 +82,7 @@ namespace QING_Traits
             if (!needRebuild && expectedCount > 10 && allRows.Count < expectedCount * 0.5)
             {
                 needRebuild = true;
-                Log.Warning($"[QING_Traits] 特性设置页面数据异常：DefDatabase有{expectedCount}个定义，但allRows只有{allRows.Count}行，触发重建");
+                LogUtil.Warning($"[QING_Traits] 特性设置页面数据异常：DefDatabase有{expectedCount}个定义，但allRows只有{allRows.Count}行，触发重建");
             }
 
             if (needRebuild)
@@ -122,7 +122,7 @@ namespace QING_Traits
                             {
                                 // 单个特性加载失败不影响其他特性，用回退数据填充
                                 // 记录详细错误信息以便调试
-                                Log.Warning($"[QING_Traits] 特性 '{def.defName}' (degree: {data.degree}) 详细提示获取失败: {ex.Message}");
+                                LogUtil.Warning($"[QING_Traits] 特性 '{def.defName}' (degree: {data.degree}) 详细提示获取失败: {ex.Message}");
                                 failCount++;
                                 string fallbackLabel = !data.label.NullOrEmpty() ? TraitRaritySystem.TraitColorLoader.StripColorTags(data.label) : def.label;
                                 allRows.Add(new TraitRowData
@@ -142,7 +142,7 @@ namespace QING_Traits
 
                     if (failCount > 0)
                     {
-                        Log.Warning($"[QING_Traits] 特性设置页面：{failCount}个特性的详细提示获取失败，已使用回退数据");
+                        LogUtil.Warning($"[QING_Traits] 特性设置页面：{failCount}个特性的详细提示获取失败，已使用回退数据");
                     }
 
                     allRows = [.. allRows
@@ -151,11 +151,11 @@ namespace QING_Traits
                     modSources = [.. sources.OrderBy(s => s)];
                     modSources.Insert(0, "All");
 
-                    Log.Message($"[QING_Traits] 特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
+                    LogUtil.Message($"[QING_Traits] 特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
                 }
                 catch (System.Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 特性设置页面初始化完全失败！错误: {ex.Message}\n堆栈: {ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] 特性设置页面初始化完全失败！错误: {ex.Message}\n堆栈: {ex.StackTrace}");
                     allRows ??= [];
                     modSources ??= ["All"];
                 }
@@ -237,6 +237,8 @@ namespace QING_Traits
                 Settings.CustomTraitRarities.Clear();
                 Settings.ApplySettings();
                 Settings.ApplyPriceSettings();
+                // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                Settings.ApplyColorSettings();
                 Settings.Write();
                 
                 // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中

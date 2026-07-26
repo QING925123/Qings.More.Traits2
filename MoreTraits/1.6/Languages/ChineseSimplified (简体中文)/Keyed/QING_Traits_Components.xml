@@ -76,6 +76,9 @@
 	<!-- 鸿图华构 -->
 	<QING_HTHG_LegendaryConstructed>"鸿图华构"者 {0} 建造出了传奇品质的 {1}！</QING_HTHG_LegendaryConstructed>
 	
+	<!-- 盗窃癖 -->
+	<QING_DQP_TheftMessage>{0}因盗窃癖发作偷窃了殖民地的{1}白银</QING_DQP_TheftMessage>
+	
 	
 	
 	<!-- 通用生产组件 -->
@@ -176,6 +179,27 @@
 	<QING_Shield_DisabledMsg>{0} 的护盾系统已禁用</QING_Shield_DisabledMsg>
 	<QING_Shield_ResetMsg>{0} 强制重置了护盾（带惩罚）</QING_Shield_ResetMsg>
 
+	<!-- 护盾破裂效果翻译（v3.0 新增） -->
+	<QING_Shield_BreakEffects>破裂效果</QING_Shield_BreakEffects>
+	<QING_Shield_ExtinguishExplosion>灭火泡沫爆炸（半径 {0}）</QING_Shield_ExtinguishExplosion>
+	<QING_Shield_SmokeExplosion>致盲烟雾爆炸（半径 {0}）</QING_Shield_SmokeExplosion>
+	<QING_Shield_EmpExplosion>EMP爆炸（半径 {0}）</QING_Shield_EmpExplosion>
+	<QING_Shield_ConvertRitualIdeo>转换为仪式文化</QING_Shield_ConvertRitualIdeo>
+	<QING_Shield_GiveRandomInspiration>获得随机灵感</QING_Shield_GiveRandomInspiration>
+	<QING_Shield_CustomEffect>自定义效果: {0}</QING_Shield_CustomEffect>
+	<QING_Shield_ApplyHediff>施加状态: {0}</QING_Shield_ApplyHediff>
+	<QING_Shield_MoodEffect>心情: {0} (x{1})</QING_Shield_MoodEffect>
+	<QING_Shield_SpawnItem>生成物品: {0} x{1}</QING_Shield_SpawnItem>
+	<QING_Shield_TriggerIncident>触发事件: {0}</QING_Shield_TriggerIncident>
+	<QING_Shield_RestorePsyfocus>恢复精神力</QING_Shield_RestorePsyfocus>
+	<QING_Shield_RefreshCooldown>刷新技能冷却</QING_Shield_RefreshCooldown>
+	<QING_Shield_FactionGoodwill>阵营好感度 {0}</QING_Shield_FactionGoodwill>
+	<QING_Shield_DevelopmentPoints>发展点数 +{0}</QING_Shield_DevelopmentPoints>
+	<QING_Shield_SkillBoost>技能提升 +{0}</QING_Shield_SkillBoost>
+	<QING_Shield_AnomalyResearch>异常研究 +{0}</QING_Shield_AnomalyResearch>
+	<QING_Shield_PlantMature>植物催熟 (半径 {0})</QING_Shield_PlantMature>
+	<QING_Shield_Unknown>未知</QING_Shield_Unknown>
+
 	<!-- 临时消失组件翻译（参考Polarisbloc Disappears） -->
 	<QING_TempDuration_Title>⏱ 临时效果</QING_TempDuration_Title>
 	<QING_TempDuration_Info>剩余时间: {0}\n进度: {1}\n模式: {2}\n状态: {3}</QING_TempDuration_Info>
@@ -208,4 +232,15 @@
 	
 	<!-- 病娇护主狂怒消息 -->
 	<QING_BJ.ProtectiveRage>{0}因{1}受伤而进入狂怒状态！</QING_BJ.ProtectiveRage>
+
+	<!-- 缴械者打落武器消息 -->
+	<QING_DisarmedByAttacker>{PAWN_labelShort}缴械了{VICTIM_labelShort}，打落了其装备的{WEAPON_labelShort}！</QING_DisarmedByAttacker>
+
+	<!-- 无信者 - 文化转换消息 -->
+	<QING_WXZ.ConvertToMajority>{PAWN_nameDef}的信念再度动摇——在观察了周围人的信仰后，{PAWN_pronoun}默默将自己的文化调整为了殖民地的主流文化。</QING_WXZ.ConvertToMajority>
+
+	<!-- 激进思想 - 创造新意识形态消息 -->
+	<QING_JJSX.CreatedNewIdeo>{PAWN_nameDef}的思想在深渊中炸裂！{PAWN_pronoun}构建了一套全新的意识形态，并狂热地将其作为自己的信仰。</QING_JJSX.CreatedNewIdeo>
+
+	
 </LanguageData>

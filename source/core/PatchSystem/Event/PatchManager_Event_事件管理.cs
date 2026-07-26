@@ -1,5 +1,6 @@
 #nullable enable
 using HarmonyLib;
+using QING_Traits;
 using QING_Traits.ConditionCheckers;
 using RimWorld;
 using System;
@@ -234,7 +235,7 @@ namespace QING_Traits.PatchSystem.Event
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
+                LogUtil.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
             }
         }
 
@@ -258,7 +259,7 @@ namespace QING_Traits.PatchSystem.Event
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_CraftsmanAlliance] 注册补丁失败: {ex.Message}");
+                LogUtil.Error($"[QING_CraftsmanAlliance] 注册补丁失败: {ex.Message}");
             }
         }
 
@@ -315,7 +316,7 @@ namespace QING_Traits.PatchSystem.Event
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_EventSystem] 注册事件系统拦截器补丁失败: {ex}");
+                LogUtil.Error($"[QING_EventSystem] 注册事件系统拦截器补丁失败: {ex}");
             }
         }
 
@@ -324,6 +325,12 @@ namespace QING_Traits.PatchSystem.Event
         /// </summary>
         public static class EventCounterPatches
         {
+            // 使用 FieldRef 替代 Traverse，消除反射开销，性能更好
+            private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
+                AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+            private static readonly AccessTools.FieldRef<Pawn_InteractionsTracker, Pawn> interactionsTrackerPawnRef =
+                AccessTools.FieldRefAccess<Pawn_InteractionsTracker, Pawn>("pawn");
+
             /// <summary>
             /// PreApplyDamage方法的前缀补丁
             /// 桥接到条件检测系统的公共伤害事件库
@@ -386,7 +393,7 @@ namespace QING_Traits.PatchSystem.Event
                 HediffDef rageDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_Hediff_BJ_ProtectiveRage");
                 if (rageDef == null)
                 {
-                    Log.Warning($"[QING_BJ] 无法找到护主狂怒Hediff定义: QING_Hediff_BJ_ProtectiveRage");
+                    LogUtil.Warning($"[QING_BJ] 无法找到护主狂怒Hediff定义: QING_Hediff_BJ_ProtectiveRage");
                     return;
                 }
 
@@ -406,7 +413,7 @@ namespace QING_Traits.PatchSystem.Event
                     obsessionMark.lastRageTriggerTime = Find.TickManager.TicksGame;
 
                     // 日志输出
-                    Log.Message($"[QING_BJ] 🔥 {caster.LabelShort}因{target.LabelShort}受伤而进入护主狂怒状态！");
+                    LogUtil.Message($"[QING_BJ] 🔥 {caster.LabelShort}因{target.LabelShort}受伤而进入护主狂怒状态！");
 
                     // 发送消息通知（仅限玩家阵营）
                     if (caster.Faction == Faction.OfPlayer)
@@ -491,13 +498,15 @@ namespace QING_Traits.PatchSystem.Event
                 if (__instance == null || hediff == null)
                     return;
 
-                // 获取Pawn（使用Traverse工具）
-                Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                // 获取Pawn（使用 FieldRef，性能更好）
+                Pawn pawn = healthTrackerPawnRef(__instance);
                 if (pawn == null || pawn.health?.hediffSet == null)
                     return;
 
-                // 只计算疾病类健康状态
-                if (!hediff.def.isBad || hediff.def.hediffClass == typeof(Hediff_MissingPart))
+                // 只计算真正的疾病类健康状态（会引发生病想法的）
+                // 原实现使用 isBad 判断范围过宽（包括伤口、毒素、成瘾等）
+                // 现改用 makesSickThought，与 RimWorld 原版 ThoughtWorker_Sick 保持一致
+                if (!hediff.def.makesSickThought)
                     return;
 
                 // 创建副本列表（使用安全访问方法）
@@ -757,8 +766,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (!__result)
                     return;
 
-                // 获取发起社交的Pawn
-                Pawn initiator = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                // 获取发起社交的Pawn（使用 FieldRef，性能更好）
+                Pawn initiator = interactionsTrackerPawnRef(__instance);
                 if (initiator == null || initiator.health?.hediffSet == null)
                     return;
 
@@ -849,7 +858,7 @@ namespace QING_Traits.PatchSystem.Event
                 }
 
                 // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
-                if (!CraftsmanAlliance_QualityPatch.HasCraftsmanAllianceMaxLevel())
+                if (!BondStageState.IsSeverityAtLeast("QING_CraftsmanAlliance", 1.0f))
                 {
                     return;
                 }
@@ -881,6 +890,10 @@ namespace QING_Traits.PatchSystem.Event
         /// </summary>
         public static class EventSystemPatches
         {
+            // 使用 FieldRef 替代 Traverse，消除反射开销，性能更好
+            private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
+                AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+
             #region 性能优化：特性缓存
 
             private static readonly Dictionary<int, bool> _traitCache = [];
@@ -1173,7 +1186,7 @@ namespace QING_Traits.PatchSystem.Event
                 if (__instance == null || hediff == null)
                     return true;
 
-                Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+                Pawn pawn = healthTrackerPawnRef(__instance);
                 if (pawn == null)
                     return true;
 
@@ -1230,7 +1243,7 @@ namespace QING_Traits.PatchSystem.Event
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_EventSystem] 心情值计算事件处理错误: {ex}");
+                        LogUtil.Error($"[QING_EventSystem] 心情值计算事件处理错误: {ex}");
                     }
                 }
 
@@ -1276,7 +1289,7 @@ namespace QING_Traits.PatchSystem.Event
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_EventSystem] ThoughtWorker计算事件处理错误: {ex}");
+                        LogUtil.Error($"[QING_EventSystem] ThoughtWorker计算事件处理错误: {ex}");
                     }
                 }
 
@@ -1309,7 +1322,7 @@ namespace QING_Traits.PatchSystem.Event
                         }
                         catch (Exception ex)
                         {
-                            Log.Error($"[QING_EventSystem] 事件执行后事件处理错误: {ex}");
+                            LogUtil.Error($"[QING_EventSystem] 事件执行后事件处理错误: {ex}");
                         }
                     }
                 }
@@ -1344,7 +1357,7 @@ namespace QING_Traits.PatchSystem.Event
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_EventSystem] 技能遗忘速度计算事件处理错误: {ex}");
+                        LogUtil.Error($"[QING_EventSystem] 技能遗忘速度计算事件处理错误: {ex}");
                     }
                 }
 
@@ -1376,7 +1389,7 @@ namespace QING_Traits.PatchSystem.Event
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_EventSystem] 技能描述构建事件处理错误: {ex}");
+                        LogUtil.Error($"[QING_EventSystem] 技能描述构建事件处理错误: {ex}");
                     }
                 }
 
@@ -1416,7 +1429,7 @@ namespace QING_Traits.PatchSystem.Event
                     }
                     catch (Exception ex)
                     {
-                        Log.Error($"[QING_EventSystem] 健康状态添加前事件处理错误: {ex}");
+                        LogUtil.Error($"[QING_EventSystem] 健康状态添加前事件处理错误: {ex}");
                     }
                 }
 
@@ -1449,7 +1462,7 @@ namespace QING_Traits.PatchSystem.Event
                         }
                         catch (Exception ex)
                         {
-                            Log.Error($"[QING_EventSystem] 任务结束事件处理错误: {ex}");
+                            LogUtil.Error($"[QING_EventSystem] 任务结束事件处理错误: {ex}");
                         }
                     }
                 }

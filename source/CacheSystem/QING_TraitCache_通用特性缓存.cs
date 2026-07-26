@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -33,11 +34,86 @@ namespace QING_Traits
     /// </summary>
     public static class QING_TraitCache
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 桥接静态缓存类与统一缓存管理接口
+        /// 通过 CacheRegistry 的反射自动发现（查找 Instance 静态属性）
+        /// </summary>
+        private class CacheManagerImpl : ICacheManager
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+
+            public string CacheName => "QING_TraitCache";
+
+            public int ItemCount =>
+                traitExistenceCache.Count +
+                hediffExistenceCache.Count +
+                genericValueCache.Count +
+                eventTriggerRecords.Count;
+
+            public long HitCount => _hitCount;
+
+            public long MissCount => _missCount;
+
+            public double HitRate
+            {
+                get
+                {
+                    long total = _hitCount + _missCount;
+                    return total == 0 ? 0 : (double)_hitCount / total;
+                }
+            }
+
+            public void Initialize()
+            {
+                // 懒加载，首次使用时自动初始化
+                // 如需预热可调用 WarmupCache()
+            }
+
+            public void Clear()
+            {
+                ClearAllCaches();
+            }
+
+            public void Refresh()
+            {
+                ClearAllCaches();
+                // 下次访问时自动重建
+            }
+
+            public void ResetStatistics()
+            {
+                _hitCount = 0;
+                _missCount = 0;
+            }
+        }
+
+        #endregion
+
+        #region 统计字段
+
+        /// <summary>
+        /// 缓存命中总次数
+        /// </summary>
+        private static long _hitCount = 0;
+
+        /// <summary>
+        /// 缓存未命中总次数
+        /// </summary>
+        private static long _missCount = 0;
+
+        #endregion
+
         #region 配置常量
 
         private const int COLONY_CACHE_INTERVAL = 600;
 
-        private const int PAWN_CACHE_INTERVAL = 120;
+        private const int PAWN_CACHE_INTERVAL = 600;
 
         private const int VALUE_CACHE_INTERVAL = 60;
 
@@ -73,7 +149,20 @@ namespace QING_Traits
             public int tick;
 
             public bool Initialized;
+
+            /// <summary>
+            /// 缓存版本号，用于全局清缓存
+            /// 与全局 _pawnCacheVersion 不匹配时视为失效
+            /// </summary>
+            public int Version;
         }
+
+        /// <summary>
+        /// Pawn级缓存全局版本号
+        /// Clear 时版本号 +1，所有已有 Pawn 缓存条目自动失效
+        /// 解决 ConditionalWeakTable 无法 Clear 的问题
+        /// </summary>
+        private static int _pawnCacheVersion = 0;
 
         #endregion
 
@@ -86,10 +175,20 @@ namespace QING_Traits
         #region 私有字段 - 事件节流（V2.0优化：内层使用ConditionalWeakTable）
 
         /// <summary>
-        /// 事件触发记录：事件类型 -> (Pawn -> 最后触发时间)
-        /// 使用ConditionalWeakTable自动清理无效的Pawn引用
+        /// 事件节流外层条目包装 - 记录最后访问时间以支持清理
         /// </summary>
-        private static readonly Dictionary<string, ConditionalWeakTable<Pawn, TickRecord>> eventTriggerRecords = [];
+        private sealed class EventTriggerEntry
+        {
+            public ConditionalWeakTable<Pawn, TickRecord> Records = new();
+            public int LastAccessTick;
+        }
+
+        /// <summary>
+        /// 事件触发记录：事件类型 -> (Pawn -> 最后触发时间 + 最后访问时间)
+        /// 使用ConditionalWeakTable自动清理无效的Pawn引用
+        /// EventTriggerEntry 包装了 CWT + 最后访问时间，支持 CleanupEventRecords 清理
+        /// </summary>
+        private static readonly Dictionary<string, EventTriggerEntry> eventTriggerRecords = [];
 
         /// <summary>
         /// 时间戳记录包装类（用于ConditionalWeakTable的值类型要求）
@@ -121,8 +220,12 @@ namespace QING_Traits
             EnsureColonyCacheUpdated();
 
             if (traitExistenceCache.TryGetValue(traitDefName, out bool cached))
+            {
+                _hitCount++;
                 return cached;
+            }
 
+            _missCount++;
             bool exists = CheckTraitExistenceInColony(traitDefName);
             traitExistenceCache[traitDefName] = exists;
             return exists;
@@ -140,25 +243,6 @@ namespace QING_Traits
             }
 
             return results;
-        }
-
-        #endregion
-
-        #region 公共接口 - 殖民地级健康状态查询
-
-        public static bool HasHediffInColony(string hediffDefName)
-        {
-            if (string.IsNullOrEmpty(hediffDefName))
-                return false;
-
-            EnsureColonyCacheUpdated();
-
-            if (hediffExistenceCache.TryGetValue(hediffDefName, out bool cached))
-                return cached;
-
-            bool exists = CheckHediffExistenceInColony(hediffDefName);
-            hediffExistenceCache[hediffDefName] = exists;
-            return exists;
         }
 
         #endregion
@@ -181,28 +265,24 @@ namespace QING_Traits
 
             var cache = pawnTraitCache.GetOrCreateValue(pawn);
 
-            if (cache.Initialized && currentTick - cache.tick < PAWN_CACHE_INTERVAL)
+            // 版本号匹配 且 初始化 且 未过期，才尝试从缓存取
+            bool versionMatch = cache.Version == _pawnCacheVersion;
+            if (versionMatch && cache.Initialized && currentTick - cache.tick < PAWN_CACHE_INTERVAL)
             {
                 if (cache.traits.TryGetValue(traitDefName, out bool result))
+                {
+                    _hitCount++;
                     return result;
+                }
             }
 
+            _missCount++;
             TraitDef def = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
             bool hasTrait = def != null && pawn.story.traits.HasTrait(def);
 
             UpdatePawnTraitCache(pawn, traitDefName, hasTrait, currentTick);
 
             return hasTrait;
-        }
-
-        public static void InvalidateForPawn(Pawn pawn)
-        {
-            if (pawn == null) return;
-
-            if (pawnTraitCache.TryGetValue(pawn, out var cache))
-            {
-                cache.Initialized = false;
-            }
         }
 
         #endregion
@@ -224,20 +304,16 @@ namespace QING_Traits
             if (genericValueCache.TryGetValue(cacheKey, out var cached) &&
                 currentTick - cached.tick < interval)
             {
+                _hitCount++;
                 return (T)cached.value;
             }
 
+            _missCount++;
             T result = calculator();
 
             genericValueCache[cacheKey] = (result, currentTick);
 
             return result;
-        }
-
-        public static void InvalidateCachedValue(string cacheKey)
-        {
-            if (!string.IsNullOrEmpty(cacheKey))
-                genericValueCache.Remove(cacheKey);
         }
 
         #endregion
@@ -247,6 +323,11 @@ namespace QING_Traits
         // ================================================================
 
         #region 公共接口 - 事件节流
+
+        /// <summary>
+        /// 事件节流外层条目最大空闲时间（25000 tick ≈ 7 in-game 分钟）
+        /// </summary>
+        private const int EVENT_TRIGGER_CLEANUP_THRESHOLD = 25000;
 
         public static bool CanTrigger(string eventKey, Pawn pawn = null, int intervalTicks = 60)
         {
@@ -266,30 +347,34 @@ namespace QING_Traits
                 return true;
             }
 
-            if (!eventTriggerRecords.TryGetValue(eventKey, out var pawnRecords))
+            if (!eventTriggerRecords.TryGetValue(eventKey, out var entry))
             {
-                pawnRecords = new ConditionalWeakTable<Pawn, TickRecord>();
-                eventTriggerRecords[eventKey] = pawnRecords;
+                entry = new EventTriggerEntry();
+                eventTriggerRecords[eventKey] = entry;
             }
 
-            if (pawnRecords.TryGetValue(pawn, out var record) &&
-                currentTick - record.tick < intervalTicks)
+            // 更新最后访问时间
+            entry.LastAccessTick = currentTick;
+
+            // 修复：区分"首次记录"和"已过期更新"
+            // ConditionalWeakTable.Add 对已存在的 key 会抛 ArgumentException，
+            // 因此已存在记录时必须直接更新 tick 字段，而不能再次 Add。
+            if (entry.Records.TryGetValue(pawn, out var record))
             {
-                return false;
+                // 仍在节流间隔内：拒绝触发
+                if (currentTick - record.tick < intervalTicks)
+                {
+                    return false;
+                }
+
+                // 已过期：更新 tick，允许触发
+                record.tick = currentTick;
+                return true;
             }
 
-            pawnRecords.Add(pawn, new TickRecord { tick = currentTick });
+            // 首次记录：Add 新条目
+            entry.Records.Add(pawn, new TickRecord { tick = currentTick });
             return true;
-        }
-
-        /// <summary>
-        /// 清理空的事件记录条目（V2.0简化版）
-        /// 由于使用了ConditionalWeakTable，无需手动清理无效Pawn
-        /// 只需清理已经没有任何记录的外层key
-        /// </summary>
-        public static void CleanupEventRecords()
-        {
-
         }
 
         #endregion
@@ -316,60 +401,38 @@ namespace QING_Traits
 
             eventTriggerRecords.Clear();
             globalEventThrottle.Clear();
+
+            // V2.1 优化：Pawn 级缓存使用版本号机制实现逻辑清空
+            // ConditionalWeakTable 没有 Clear 方法，
+            // 通过版本号 +1 让所有已有条目下次访问时自动重建
+            _pawnCacheVersion++;
         }
 
         /// <summary>
-        /// 清理所有缓存中无效的数据（V2.0简化版）
-        /// 由于使用了ConditionalWeakTable，大部分数据会自动管理
-        /// 此方法仅作为安全网保留
+        /// 清理所有缓存中无效的数据
+        /// ConditionalWeakTable 内层由 GC 自动管理，
+        /// 此处仅需定期清理长时间未访问的事件节流外层条目
         /// </summary>
         public static void CleanupInvalidData()
         {
+            const int CLEANUP_INTERVAL = 60000;  // 约1游戏天
+            const int EVENT_CLEANUP_THRESHOLD = 25000;
 
-        }
+            int currentTick = GenTicks.TicksGame;
 
-        public static void WarmupCache(
-            IEnumerable<string> traitDefNames = null,
-            IEnumerable<string> hediffDefNames = null)
-        {
-            needsForcedColonyUpdate = true;
-            ForceUpdateColonyCaches();
+            // 使用 lastColonyUpdateTick 作为门控，避免新增字段
+            if (lastColonyUpdateTick != -1 &&
+                currentTick < lastColonyUpdateTick + CLEANUP_INTERVAL)
+                return;
 
-            if (traitDefNames != null)
+            var staleKeys = new List<string>(eventTriggerRecords.Count);
+            foreach (var kvp in eventTriggerRecords)
             {
-                foreach (var defName in traitDefNames.Where(d => !string.IsNullOrEmpty(d)))
-                {
-                    if (!traitExistenceCache.ContainsKey(defName))
-                        traitExistenceCache[defName] = CheckTraitExistenceInColony(defName);
-                }
+                if (currentTick - kvp.Value.LastAccessTick >= EVENT_CLEANUP_THRESHOLD)
+                    staleKeys.Add(kvp.Key);
             }
-
-            if (hediffDefNames != null)
-            {
-                foreach (var defName in hediffDefNames.Where(d => !string.IsNullOrEmpty(d)))
-                {
-                    if (!hediffExistenceCache.ContainsKey(defName))
-                        hediffExistenceCache[defName] = CheckHediffExistenceInColony(defName);
-                }
-            }
-        }
-
-        #endregion
-
-        // ================================================================
-        // 第六部分：调试与统计
-        // ================================================================
-
-        #region 公共接口 - 调试工具
-
-        public static string GetStatistics()
-        {
-            return $"[QING_TraitCache V2.0] " +
-                   $"殖民地特性缓存: {traitExistenceCache.Count}项 | " +
-                   $"殖民地健康状态缓存: {hediffExistenceCache.Count}项 | " +
-                   $"泛型值缓存: {genericValueCache.Count}项 | " +
-                   $"事件记录组: {eventTriggerRecords.Count}个 | " +
-                   $"上次殖民地更新: {lastColonyUpdateTick}tick";
+            for (int i = 0; i < staleKeys.Count; i++)
+                eventTriggerRecords.Remove(staleKeys[i]);
         }
 
         #endregion
@@ -420,6 +483,13 @@ namespace QING_Traits
         {
             var cache = pawnTraitCache.GetOrCreateValue(pawn);
 
+            // 版本号不匹配时，清空旧的 traits 字典，避免残留旧版本数据
+            if (cache.Version != _pawnCacheVersion)
+            {
+                cache.traits.Clear();
+                cache.Version = _pawnCacheVersion;
+            }
+
             cache.traits[traitDefName] = hasTrait;
             cache.tick = tick;
             cache.Initialized = true;
@@ -456,7 +526,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_TraitCache] 检查特性存在性出错 ({traitDefName}): {ex.Message}");
+                LogUtil.Error($"[QING_TraitCache] 检查特性存在性出错 ({traitDefName}): {ex.Message}");
                 return false;
             }
         }
@@ -488,7 +558,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_TraitCache] 检查健康状态存在性出错 ({hediffDefName}): {ex.Message}");
+                LogUtil.Error($"[QING_TraitCache] 检查健康状态存在性出错 ({hediffDefName}): {ex.Message}");
                 return false;
             }
         }

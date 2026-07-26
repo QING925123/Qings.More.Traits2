@@ -20,6 +20,10 @@ namespace QING_Traits.Patches
         /// </summary>
         private static bool HasVSEMod => ModDetectionUtility.IsVSELoaded;
 
+        // 使用 FieldRef 替代 Traverse，性能更好
+        private static readonly AccessTools.FieldRef<SkillRecord, Pawn> pawnRef =
+            AccessTools.FieldRefAccess<SkillRecord, Pawn>("pawn");
+
         static Patch_技能遗忘速度()
         {
             // 当VSE未加载时，应用我们的遗忘速度计算
@@ -39,7 +43,7 @@ namespace QING_Traits.Patches
                     return null;
                 }
 
-                Pawn pawn = Traverse.Create(skillRecord).Field("pawn").GetValue<Pawn>();
+                Pawn pawn = pawnRef(skillRecord);
                 if (pawn == null)
                 {
                     return null;
@@ -56,7 +60,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[QING_Traits] 技能遗忘速度补丁错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 技能遗忘速度补丁错误: {ex}");
                 return null;
             }
         }

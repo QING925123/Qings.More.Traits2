@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -67,7 +67,7 @@ namespace QING_Traits.Hediffs
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING HediffStateMachine] OnExitState异常 ({oldState}->{newState}): {ex}");
+                LogUtil.Error($"[QING HediffStateMachine] OnExitState异常 ({oldState}->{newState}): {ex}");
             }
 
             currentState = newState;
@@ -79,7 +79,7 @@ namespace QING_Traits.Hediffs
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING HediffStateMachine] OnEnterState异常 ({oldState}->{newState}): {ex}");
+                LogUtil.Error($"[QING HediffStateMachine] OnEnterState异常 ({oldState}->{newState}): {ex}");
             }
 
             InvalidateStageCache();
@@ -245,7 +245,7 @@ namespace QING_Traits.Hediffs
                 }
                 else
                 {
-                    Log.Warning($"[QING HediffMachine] 存档中包含无效状态值{stateInt}，重置为Idle");
+                    LogUtil.Warning($"[QING HediffMachine] 存档中包含无效状态值{stateInt}，重置为Idle");
                     SetStateDirectly(StateType.Idle, 0);
                 }
             }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using RimWorld;
@@ -369,16 +369,16 @@ namespace QING_Traits
                 {
                     var prefixMethod = typeof(TraitMutationAgent_StackingPatch).GetMethod("CanStackWith_Prefix", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
                     harmony.Patch(originalMethod, prefix: new HarmonyMethod(prefixMethod));
-                    Log.Message("[QING_Traits] TraitMutationAgent stacking patch applied successfully.");
+                    LogUtil.Message("[QING_Traits] TraitMutationAgent stacking patch applied successfully.");
                 }
                 else
                 {
-                    Log.Warning("[QING_Traits] Could not find Thing.CanStackWith method to patch.");
+                    LogUtil.Warning("[QING_Traits] Could not find Thing.CanStackWith method to patch.");
                 }
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[QING_Traits] Failed to apply TraitMutationAgent stacking patch: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] Failed to apply TraitMutationAgent stacking patch: {ex.Message}");
             }
         }
 

@@ -24,11 +24,24 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnColonyTrait";
 
+        public override string GetCacheKey()
+        {
+            string traitKey = RequiredTraitDefNames != null && RequiredTraitDefNames.Count > 0
+                ? string.Join("_", RequiredTraitDefNames)
+                : "none";
+            return $"PawnColonyTrait_{RequireAll}_{traitKey}";
+        }
+
         public override string Label => "殖民地特性检测";
 
         public override string Description => "检测殖民地中是否存在拥有指定特性的角色";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
+
+        /// <summary>
+        /// 禁用冷却机制：殖民地特性变化需要实时响应，桥接方法已有60/180tick间隔控制
+        /// </summary>
+        public override int CooldownTicks => 0;
 
         public override bool OnlyColonists => true;
 

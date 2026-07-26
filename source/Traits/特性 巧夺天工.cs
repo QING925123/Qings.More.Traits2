@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -61,7 +61,7 @@ namespace QING_Traits
                             compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
 
                             // 记录日志用于调试
-                            Log.Message($"[巧夺天工] {worker.LabelShort} 将 {thing.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
+                            LogUtil.Message($"[巧夺天工] {worker.LabelShort} 将 {thing.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
 
                             // 检查是否制造出传奇品质
                             if (newQuality == QualityCategory.Legendary)

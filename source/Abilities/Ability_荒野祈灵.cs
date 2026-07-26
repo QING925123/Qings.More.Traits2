@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -52,7 +52,7 @@ namespace QING_Traits
 
             if (target.Pawn == null)
             {
-                Log.Error("QING.WildernessPrayer.TargetNullError".Translate());
+                LogUtil.Error("QING.WildernessPrayer.TargetNullError".Translate());
                 return;
             }
 
@@ -93,7 +93,7 @@ namespace QING_Traits
 
             if (Prefs.DevMode)
             {
-                Log.Message("QING.WildernessPrayer.WoundsHealed".Translate(pawn.LabelShort, wounds.Count));
+                LogUtil.Message("QING.WildernessPrayer.WoundsHealed".Translate(pawn.LabelShort, wounds.Count));
             }
         }
 
@@ -112,7 +112,7 @@ namespace QING_Traits
             {
                 if (Prefs.DevMode)
                 {
-                    Log.Message("QING.WildernessPrayer.NoCurableDiseases".Translate(pawn.LabelShort));
+                    LogUtil.Message("QING.WildernessPrayer.NoCurableDiseases".Translate(pawn.LabelShort));
                 }
                 return;
             }
@@ -126,7 +126,7 @@ namespace QING_Traits
                 pawn.health.RemoveHediff(disease);
                 if (Prefs.DevMode)
                 {
-                    Log.Message("QING.WildernessPrayer.DiseaseCured".Translate(pawn.LabelShort, disease.Label));
+                    LogUtil.Message("QING.WildernessPrayer.DiseaseCured".Translate(pawn.LabelShort, disease.Label));
                 }
             }
         }
@@ -146,7 +146,7 @@ namespace QING_Traits
 
             if (conditionDef == null)
             {
-                Log.Error("QING.WildernessPrayer.ConditionDefNotFound".Translate(conditionDefName));
+                LogUtil.Error("QING.WildernessPrayer.ConditionDefNotFound".Translate(conditionDefName));
                 return null;
             }
 
@@ -164,7 +164,7 @@ namespace QING_Traits
             if (Prefs.DevMode)
             {
                 int days = durationTicks / 60000;
-                Log.Message("QING.WildernessPrayer.ConditionTriggered".Translate(conditionDef.label, days));
+                LogUtil.Message("QING.WildernessPrayer.ConditionTriggered".Translate(conditionDef.label, days));
             }
 
             return conditionDef.label;

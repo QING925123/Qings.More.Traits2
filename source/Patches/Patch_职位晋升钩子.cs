@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -31,7 +31,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    Log.Error($"[QING_Traits] 职位晋升钩子异常: {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] 职位晋升钩子异常: {ex.Message}\n{ex.StackTrace}");
                 }
             }
         }

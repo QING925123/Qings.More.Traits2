@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -45,7 +45,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                Log.Error($"[QING_Traits] 心智堡垒特性补丁错误: {ex}");
+                LogUtil.Error($"[QING_Traits] 心智堡垒特性补丁错误: {ex}");
             }
 
             return null;

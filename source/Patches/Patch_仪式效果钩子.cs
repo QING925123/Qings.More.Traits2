@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -58,7 +58,7 @@ namespace QING_Traits
                 catch (System.Exception ex)
                 {
                     // 补丁层异常不应影响原版功能，仅记录错误日志
-                    Log.Error($"[QING_Traits] 仪式效果钩子异常: {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"[QING_Traits] 仪式效果钩子异常: {ex.Message}\n{ex.StackTrace}");
                 }
             }
         }

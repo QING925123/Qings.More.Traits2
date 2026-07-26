@@ -26,7 +26,7 @@ namespace QING_Traits.HarmonyPatches
                 // 将成功率强制设置为1.0（100%）
                 __result = 1.0f;
                 // 可选：记录日志以便调试
-                // Log.Message($"[红颜薄命] {initiator.NameShortColored} 的表白被强制设为成功。");
+                // LogUtil.Message($"[红颜薄命] {initiator.NameShortColored} 的表白被强制设为成功。");
             }
         }
     }

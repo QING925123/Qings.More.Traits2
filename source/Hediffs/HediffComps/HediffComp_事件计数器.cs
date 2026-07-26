@@ -18,6 +18,11 @@ namespace QING_Traits
     /// </summary>
     public class HediffComp_QING_EventCounter : HediffComp
     {
+        // 使用 FieldRef 替代 Traverse，消除反射开销，提升性能
+        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
+            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
+        private static readonly AccessTools.FieldRef<Pawn_InteractionsTracker, Pawn> interactionsTrackerPawnRef =
+            AccessTools.FieldRefAccess<Pawn_InteractionsTracker, Pawn>("pawn");
         /// <summary>
         /// 获取组件属性
         /// </summary>
@@ -313,7 +318,7 @@ namespace QING_Traits
         {
             if (harmony == null)
             {
-                Log.Error("[QING_EventCounter] Harmony实例为null，无法注册补丁");
+                LogUtil.Error("[QING_EventCounter] Harmony实例为null，无法注册补丁");
                 return;
             }
 
@@ -394,7 +399,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
+                LogUtil.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
             }
         }
 
@@ -547,13 +552,15 @@ namespace QING_Traits
             if (__instance == null || hediff == null)
                 return;
 
-            // 获取Pawn（使用Traverse工具）
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            // 获取Pawn（使用 FieldRef，性能更好）
+            Pawn pawn = healthTrackerPawnRef(__instance);
             if (pawn == null || pawn.health?.hediffSet == null)
                 return;
 
-            // 只计算疾病类健康状态
-            if (!hediff.def.isBad || hediff.def.hediffClass == typeof(Hediff_MissingPart))
+            // 只计算真正的疾病类健康状态（会引发生病想法的）
+            // 原实现使用 isBad 判断范围过宽（包括伤口、毒素、成瘾等）
+            // 现改用 makesSickThought，与 RimWorld 原版 ThoughtWorker_Sick 保持一致
+            if (!hediff.def.makesSickThought)
                 return;
 
             // 创建副本列表
@@ -805,8 +812,8 @@ namespace QING_Traits
             if (!__result)
                 return;
 
-            // 获取发起社交的Pawn
-            Pawn initiator = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
+            // 获取发起社交的Pawn（使用 FieldRef，性能更好）
+            Pawn initiator = interactionsTrackerPawnRef(__instance);
             if (initiator == null || initiator.health?.hediffSet == null)
                 return;
 

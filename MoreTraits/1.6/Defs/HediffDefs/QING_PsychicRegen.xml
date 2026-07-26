@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 精神力恢复组件使用说明 ============================================= -->
 <!--
- <regenIntervalTicks>2000</regenIntervalTicks> 精神力恢复间隔（以帧为单位）			 
- <psyfocusGainPerInterval>0.01</psyfocusGainPerInterval> 每次恢复的精神力百分比，0.01=1% 		
- <onlyRegenBelowThreshold>false</onlyRegenBelowThreshold> 是否只在精神力低于阈值时恢复		
- <regenThreshold>0.5</regenThreshold> 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效
-		
- -->
+	================================================================================
+	CompProperties_QING_PsychicRegen 精神力恢复组件
+	================================================================================
+	周期性恢复角色的精神力（Psyfocus），需 Royalty DLC。
+
+	【配置参数】
+	regenIntervalTicks         int    - 恢复间隔（tick）[60]
+	psyfocusGainPerInterval    float  - 每次恢复的精神力百分比 [0.01]
+	onlyRegenBelowThreshold    bool   - 仅在精神力低于阈值时恢复 [false]
+	regenThreshold             float  - 精神力恢复阈值，仅onlyRegenBelowThreshold=true时生效 [0.5]
+
+	配置示例（每2000tick恢复0.5%精神力）：
+	<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+		<regenIntervalTicks>2000</regenIntervalTicks>
+		<psyfocusGainPerInterval>0.005</psyfocusGainPerInterval>
+		<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+	</li>
+-->
 <Defs>
 	<HediffDef>
 		<defName>QING_PsychicRegen</defName>

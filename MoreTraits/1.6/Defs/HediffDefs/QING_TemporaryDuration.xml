@@ -1,292 +1,86 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- ============================================= 临时消失组件使用说明 ============================================= -->
-<!-- 组件名称: QING_TemporaryDuration
-     组件类型: HediffCompProperties_TemporaryDuration
-     功能说明: 提供时间限制型Hediff的自动过期功能，支持多种消失模式和到期效果
-     
-     【核心功能】
-     1. 时间限制：Hediff在指定时间后自动过期或衰减
-     2. 多种消失模式：支持即时移除、严重度衰减、阶梯衰减、暂停后移除
-     3. 到期效果：支持在过期时触发其他Hediff或效果
-     4. 暂停机制：未征召时可暂停倒计时（适合战斗专用Buff）
-     5. 状态显示：在健康面板显示剩余时间倒计时
-     6. 合并优化：同类型Hediff合并时自动取最大剩余时间
-     
-     使用方法:
-     在HediffDef的comps列表中添加该组件并配置参数：
-     
-     【必需参数】
-     - durationTicks: 持续时间（tick），0=不消失
-       常用值：
-       * 2500 = 约42秒（短期战斗Buff）
-       * 6000 = 约1.7分钟（短期状态效果）
-       * 25000 = 约7小时（中期效果）
-       * 60000 = 约16.7小时（长期特性增强）
-     
-     【可选参数】
-     - disappearMode: 消失模式（默认InstantRemove）
-       * InstantRemove: 到期立即移除（最简单）
-       * DecaySeverity: 逐渐降低严重度直到自然消失
-       * StagedDecay: 阶梯式衰减，越接近结束衰减越快
-       * PauseThenRemove: 先暂停效果（降低严重度），最后移除
-     
-     - severityDecayRate: 严重度衰减速率（每tick），仅DecaySeverity有效
-       默认0.001，表示每tick减少0.1%严重度
-     
-     - removeOnExpire: 到期时是否移除自身（默认true）
-     
-     - effectsOnExpire: 到期时触发的效果列表（可选）
-     
-     - pauseWhenUndrafted: 是否在未征召时暂停计时（默认false）
-     
-     - showCountdownLabel: 是否显示倒计时标签（默认true）
-     
-     【高级参数】严重度同步进度系统
-     
-     - syncSeverityToProgress: 是否将严重度与时间进度强制同步（默认false）
-       启用后严重度完全由时间进度控制，Hediff的stage切换将与倒计时精准联动
-       启用后会覆盖disappearMode中所有修改严重度的逻辑（severityDecayRate等失效）
-       
-     - syncCurveType: 严重度同步曲线类型（仅syncSeverityToProgress=true时生效，默认Linear）
-       控制严重度随时间进度的变化曲线形状：
-       
-       ┌────────────┬──────────────────┬───────────────────────────────────┐
-       │ 曲线类型    │ 公式              │ 行为特征                           │
-       ├────────────┼──────────────────┼───────────────────────────────────┤
-       │ Linear     │ 1 - progress      │ 匀速下降，通用场景                 │
-       │ EarlyStrong│ (1-progress)²     │ 前期满效果后期骤降（护盾/持久Buff）│
-       │ LateStrong │ 1 - progress²     │ 前期快速下降后期趋缓（药效/中毒）   │
-       │ Step       │ 分4段阶梯         │ 每25%切换一次阶段（离散状态转换）   │
-       └────────────┴──────────────────┴───────────────────────────────────┘
-       
-       各曲线数值对照表：
-       ┌──────────┬────────┬───────────┬──────────┬──────────┐
-       │ 时间进度 │ Linear │ EarlyStr. │ LateStr. │ Step     │
-       ├──────────┼────────┼───────────┼──────────┼──────────┤
-       │   0%     │  1.00  │   1.00    │   1.00   │   1.00   │
-       │  25%     │  0.75  │   0.56    │   0.94   │   0.75   │
-       │  50%     │  0.50  │   0.25    │   0.75   │   0.50   │
-       │  75%     │  0.25  │   0.06    │   0.44   │   0.25   │
-       │ 100%     │  0.00  │   0.00    │   0.00   │   0.00   │
-       └──────────┴────────┴───────────┴──────────┴──────────┘
-     
-     【状态显示】CompLabelInBracketsExtra + CompShouldRemove
-     在健康面板显示：
-     - ⏱️{剩余时间}: 显示格式化的剩余时间（如 "2.5h"、"30m"、"15s"）
-     - 当时间即将耗尽时显示红色警告
-     
-     【合并行为】CompPostMerged
-     当同类型Hediff合并时：
-     - 自动取两个Hediff中较大的剩余时间
-     - 防止通过重复施加来延长持续时间（防作弊）
+<!--
+	================================================================================
+	HediffCompProperties_TemporaryDuration 临时消失组件
+	================================================================================
+	提供时间限制型Hediff的自动过期功能，支持多种消失模式和到期效果。
 
-【XML配置示例】
+	注意：HediffDef 的 hediffClass 必须设置为 HediffWithComps
 
-═══════════════════════════════════════════════════════════════
-范例1：基础版本（简单计时器，到期立即移除）
-适用场景：临时Buff、药物效果、短期增益
-═══════════════════════════════════════════════════════════════
+	【基础配置】
+	durationTicks             int        - 持续时间（tick），0=不消失 [2500]
+	                          常用值：2500=42秒（短期Buff）、6000=1.7分钟、
+	                          25000=7小时（中期）、60000=16.7小时（长期）
 
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>2500</durationTicks>
-    持续时间：约42秒 
-    <disappearMode>InstantRemove</disappearMode>
-    消失模式：立即移除
-    <removeOnExpire>true</removeOnExpire>
-    到期后移除 
-    <showCountdownLabel>true</showCountdownLabel>
-    显示倒计时
-</li>
+	disappearMode             DisappearMode - 消失模式 [InstantRemove]
+	  InstantRemove  - 到期立即移除
+	  DecaySeverity  - 严重度逐渐衰减直到自然消失
+	  StagedDecay    - 阶梯式衰减，越接近结束衰减越快
+	  PauseThenRemove - 先降低严重度暂停效果，最后移除
 
-═══════════════════════════════════════════════════════════════
-范例2：衰减版本（严重度逐渐降低）
-适用场景：渐进式减弱的效果、自然消退的状态
-═══════════════════════════════════════════════════════════════
+	severityDecayRate         float      - 严重度衰减速率（每tick），仅DecaySeverity生效 [0.001]
+	removeOnExpire            bool       - 到期时是否移除自身 [true]
+	effectsOnExpire           List       - 到期时触发的Hediff效果列表（可选）
+	pauseWhenUndrafted        bool       - 未征召时暂停计时 [false]
+	showCountdownLabel        bool       - 显示倒计时标签 [true]
 
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>60000</durationTicks>
-     持续时间：约16.7小时 
-    <disappearMode>DecaySeverity</disappearMode>
-     消失模式：严重度衰减 
-    <severityDecayRate>0.0005</severityDecayRate>
-     衰减速率：每tick减少0.05%严重度
-    <removeOnExpire>true</removeOnExpire>
-     严重度降至0后自动移除 
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
+	【严重度同步进度系统】
+	syncSeverityToProgress    bool       - 将严重度与时间进度强制同步 [false]
+	                          启用后severity由时间进度控制，覆盖disappearMode的严重度逻辑
+	syncCurveType             SyncCurveType - 同步曲线类型 [Linear]
+	  Linear       - 匀速下降（通用场景），severity = 1 - progress
+	  EarlyStrong  - 前期满效果后期骤降（护盾/持久Buff），severity = (1-progress)²
+	  LateStrong   - 前期快速后期趋缓（药效/中毒），severity = 1 - progress²
+	  Step         - 分4段阶梯，每25%切换一次阶段
 
-═══════════════════════════════════════════════════════════════
-范例3：阶梯衰减版本（紧迫感效果）
-适用场景：需要营造紧迫感的效果、限时挑战、危机状态
-═══════════════════════════════════════════════════════════════
+	【状态显示】
+	健康面板标签旁显示格式化剩余时间（2.5h、30m、15s），时间即将耗尽时红色警告。
 
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>25000</durationTicks>
-    持续时间：约7小时 
-    <disappearMode>StagedDecay</disappearMode>
-    消失模式：阶梯衰减 
-    阶段说明：
-         剩余75%以上：正常衰减
-         剩余50%-75%：加速1.5倍
-         剩余25%-50%：加速2倍
-         剩余25%以下：加速3倍（紧迫感） 
-    <removeOnExpire>true</removeOnExpire>
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
+	【合并行为】
+	同类型Hediff合并时自动取较大的剩余时间，防止重复施加延长持续时间。
 
-═══════════════════════════════════════════════════════════════
-范例4：暂停后移除版本（预警式效果）
-适用场景：需要提前预警的效果、缓冲期结束、准备阶段
-═══════════════════════════════════════════════════════════════
+	最小配置模板（基础计时器，到期移除）：
+	<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
+		<durationTicks>2500</durationTicks>
+		<disappearMode>InstantRemove</disappearMode>
+		<removeOnExpire>true</removeOnExpire>
+		<showCountdownLabel>true</showCountdownLabel>
+	</li>
 
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>15000</durationTicks>
-     持续时间：约4.2小时
-    <disappearMode>PauseThenRemove</disappearMode>
-    消失模式：暂停后移除
-    行为说明：
-         前80%时间：正常运作
-         后20%时间：严重度大幅降低（效果暂停）
-         时间耗尽：完全移除 
-    <removeOnExpire>true</removeOnExpire>
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
+	战斗专用配置（未征召时暂停）：
+	<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
+		<durationTicks>6000</durationTicks>
+		<disappearMode>InstantRemove</disappearMode>
+		<removeOnExpire>true</removeOnExpire>
+		<pauseWhenUndrafted>true</pauseWhenUndrafted>
+		<showCountdownLabel>true</showCountdownLabel>
+	</li>
 
-═══════════════════════════════════════════════════════════════
-范例5：战斗专用版本（未征召时暂停）
-适用场景：战斗狂暴、战斗增益、征召后才生效的能力
-═══════════════════════════════════════════════════════════════
+	严重度同步进度配置（精确控制Stage切换）：
+	<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
+		<durationTicks>25000</durationTicks>
+		<disappearMode>InstantRemove</disappearMode>
+		<syncSeverityToProgress>true</syncSeverityToProgress>
+		<syncCurveType>EarlyStrong</syncCurveType>
+		<removeOnExpire>true</removeOnExpire>
+		<showCountdownLabel>true</showCountdownLabel>
+	</li>
 
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>6000</durationTicks>
-     持续时间：约1.7分钟（仅在战斗中计算）
-    <disappearMode>InstantRemove</disappearMode>
-    <pauseWhenUndrafted>true</pauseWhenUndrafted>
-     未征召时暂停计时 
-     说明：
-         Pawn征召时：正常倒计时
-         Pawn未征召：时间冻结，不消耗
-         适用场景：战斗专用Buff，退出战斗后保留剩余时间 
-    <removeOnExpire>true</removeOnExpire>
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
-
-═══════════════════════════════════════════════════════════════
-范例6：到期触发效果版本（连锁反应）
-适用场景：Buff结束后施加Debuff、状态转换、多阶段效果
-═══════════════════════════════════════════════════════════════
-
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>30000</durationTicks>
-    持续时间：约8.3小时
-    <disappearMode>InstantRemove</disappearMode>
-    <removeOnExpire>true</removeOnExpire>
-    
-    到期时触发的效果列表
-    <effectsOnExpire>
-        <li>
-            <hediffDef>QING_ExhaustionDebuff</hediffDef>
-            施加虚弱Debuff 
-            <severity>0.8</severity>
-            Debuff严重度80% 
-        </li>
-        <li>
-            <hediffDef>QING_CooldownMarker</hediffDef>
-          添加冷却标记 
-            <severity>1.0</severity>
-        </li>
-    </effectsOnExpire>
-    
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
-
-═══════════════════════════════════════════════════════════════
-范例7：完整配置版本（展示所有功能）
-适用场景：复杂的临时效果系统、需要精细控制的行为
-═══════════════════════════════════════════════════════════════
-
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    基础时间配置 
-    <durationTicks>45000</durationTicks>
-    持续时间：约12.5小时 
-    
-    消失模式配置 
-    <disappearMode>StagedDecay</disappearMode>
-    阶梯衰减模式 
-    <severityDecayRate>0.0008</severityDecayRate>
-    基础衰减速率
-    
-    移除配置 
-    <removeOnExpire>true</removeOnExpire>
-    到期后移除 
-    
-    战斗专用配置 
-    <pauseWhenUndrafted>false</pauseWhenUndrafted>
-    不暂停（全局生效） 
-    
-    UI显示配置
-    <showCountdownLabel>true</showCountdownLabel>
-    显示倒计时 
-    
-    到期效果配置 
-    <effectsOnExpire>
-        <li>
-            <hediffDef>QING_AfterEffect</hediffDef>
-            <severity>0.5</severity>
-        </li>
-    </effectsOnExpire>
-</li>
-
-【与原版HediffComp_Disappears的区别】
-
-原版 HediffComp_Disappears：
-✅ 仅支持固定时间后移除
-❌ 不支持多种消失模式
-❌ 不支持到期回调效果
-❌ 不支持暂停/继续功能
-❌ 不支持UI倒计时显示
-❌ 不支持合并优化
-
-本组件 HediffComp_TemporaryDuration：
-✅ 支持4种消失模式（即时/衰减/阶梯/暂停）
-✅ 支持到期自定义回调效果
-✅ 支持未征召时暂停计时
-✅ 支持健康面板倒计时显示
-✅ 内置CompPostMerged防作弊优化
-✅ 完全兼容原版API
-✅ 支持严重度同步进度系统（4种曲线：Linear/EarlyStrong/LateStrong/Step）
-
-═══════════════════════════════════════════════════════════════
-范例8：严重度同步进度版本（精确控制stage切换）
-适用场景：需要按时间精确控制效果阶段、护盾充能、多阶段状态转换
-═══════════════════════════════════════════════════════════════
-
-<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
-    <durationTicks>25000</durationTicks>
-    持续时间：约7小时 
-    <disappearMode>InstantRemove</disappearMode>
-    消失模式（同步模式下仅控制倒计时和移除行为）
-    
-    严重度同步配置 
-    <syncSeverityToProgress>true</syncSeverityToProgress>
-    启用严重度同步 
-    <syncCurveType>EarlyStrong</syncCurveType>
-     曲线类型：前强后弱
-     可选值：
-     * Linear:      匀速下降（通用）
-     * EarlyStrong: 前期满效果后期骤降（推荐用于护盾/Buff）
-     * LateStrong:  前期快速后期趋缓（药效/中毒）
-     * Step:        阶梯式分段（离散阶段转换）
-    
-    <removeOnExpire>true</removeOnExpire>
-    <showCountdownLabel>true</showCountdownLabel>
-</li>
-
-配合HediffDef的stages使用示例（以minSeverity触发不同阶段）：
-- minSeverity=0.75 → EarlyStrong下约前29%时间触发
-- minSeverity=0.50 → EarlyStrong下约前50%时间触发
-- minSeverity=0.25 → EarlyStrong下约前71%时间触发
-
+	带到期触发效果的完整配置：
+	<li Class="QING_Traits.HediffCompProperties_TemporaryDuration">
+		<durationTicks>45000</durationTicks>
+		<disappearMode>StagedDecay</disappearMode>
+		<severityDecayRate>0.0008</severityDecayRate>
+		<removeOnExpire>true</removeOnExpire>
+		<pauseWhenUndrafted>false</pauseWhenUndrafted>
+		<showCountdownLabel>true</showCountdownLabel>
+		<effectsOnExpire>
+			<li>
+				<hediffDef>QING_ExhaustionDebuff</hediffDef>
+				<severity>0.8</severity>
+			</li>
+		</effectsOnExpire>
+	</li>
 -->
 <Defs>
 	<!-- ═══════════════════════════════════════════════════════════════

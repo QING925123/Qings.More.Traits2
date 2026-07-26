@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -145,7 +145,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_SimpleHealing] 受伤护理时出错: {ex}");
+                LogUtil.Error($"[QING_SimpleHealing] 受伤护理时出错: {ex}");
             }
         }
 

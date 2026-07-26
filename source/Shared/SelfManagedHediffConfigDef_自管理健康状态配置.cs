@@ -1,4 +1,4 @@
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -70,7 +70,7 @@ namespace QING_Traits
                 }
                 else
                 {
-                    Log.Warning($"[QING_Traits] 无法在 SelfManagedHediffConfigDef '{defName}' 中解析类型: {typeName}");
+                    LogUtil.Warning($"[QING_Traits] 无法在 SelfManagedHediffConfigDef '{defName}' 中解析类型: {typeName}");
                 }
             }
         }

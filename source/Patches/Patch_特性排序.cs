@@ -1,4 +1,4 @@
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -32,7 +32,7 @@ namespace QING_Traits
                 Type characterCardUtilityType = AccessTools.TypeByName("CharacterCardUtility");
                 if (characterCardUtilityType == null)
                 {
-                    Log.Warning("[QING_Traits] 找不到 CharacterCardUtility 类型，跳过特性排序补丁");
+                    LogUtil.Warning("[QING_Traits] 找不到 CharacterCardUtility 类型，跳过特性排序补丁");
                     return;
                 }
 
@@ -45,12 +45,12 @@ namespace QING_Traits
                 }
                 else
                 {
-                    Log.Warning("[QING_Traits] 找不到 CharacterCardUtility.DrawCharacterCard 方法，特性排序功能已禁用");
+                    LogUtil.Warning("[QING_Traits] 找不到 CharacterCardUtility.DrawCharacterCard 方法，特性排序功能已禁用");
                 }
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] 初始化特性排序补丁时出错: {ex.Message}");
+                LogUtil.Error($"[QING_Traits] 初始化特性排序补丁时出错: {ex.Message}");
             }
         }
 

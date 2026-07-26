@@ -1,45 +1,59 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
-通用生产健康状态组件功能说明：
+	================================================================================
+	HediffCompProperties_Production 通用生产组件
+	================================================================================
+	定期生产物品或授予荣誉，支持单配置（向后兼容）和多配置（Fixed/Random）模式。
 
-【功能特点】
-1. 支持两种生产类型：生产物品(ProductionType.Item)和授予荣誉(ProductionType.Honor)
-2. 可配置生产间隔天数、产物数量、荣誉点数等参数
-3. 支持四种生产条件：总是生产、仅殖民者、仅玩家派系、非囚犯
-4. 支持两种生产模式：
-   - Fixed(固定模式)：所有配置都会按各自的间隔独立生产
-   - Random(随机模式)：每次生产时根据权重随机选择一个配置执行
-5. 支持多配置系统，可在单个健康状态中定义多个生产配置
-6. 支持权重系统，在随机模式下控制各配置的出现概率
-7. 支持生产消息显示和工具提示显示
-8. 自动保存和加载生产计时器状态，存档读档不会丢失进度
+	【基础参数】（单配置模式，向后兼容，与多配置模式下每个ProductionConfig共用）
+	productionType            ProductionType - 生产类型 [Item]
+	  Item  - 生产物品（需配置productDef）  Honor - 授予荣誉（需配置honorPoints）
+	productDef                ThingDef       - 产物定义（Item类型必填）
+	productCount              int            - 产物数量 [5]
+	honorPoints               int            - 荣誉点数（Honor类型必填）[3]
+	productionIntervalDays    float          - 生产间隔（天）[1]
+	productionCondition       ProductionCondition - 生产条件 [PlayerFactionOnly]
+	  Always / ColonistOnly / PlayerFactionOnly / NotPrisoner
+	showProductionMessage     bool           - 显示生产消息 [true]
+	showInTooltip             bool           - 工具提示中显示 [true]
 
-【配置参数说明】
+	【高级参数】（多配置模式）
+	productionMode            ProductionMode - 生产模式 [Fixed]
+	  Fixed  - 所有配置独立生产
+	  Random - 每次根据权重随机选择一个配置
+	configs                   List(ProductionConfig) - 配置列表
+	  每项包含以上所有基础参数，另加：
+	  weight                    int   - 随机权重（Random模式用）[1]
 
-【基础参数】(单配置模式，向后兼容)
-- productionType: 生产类型
-  * Item: 生产物品
-  * Honor: 授予荣誉
-- productDef: 产物Def(生产物品时必填)，例如：InsectJelly、Meat_Human
-- productCount: 产物数量(默认5)
-- honorPoints: 荣誉点数(生产荣誉时必填，默认3)
-- productionIntervalDays: 生产间隔天数(默认1天)
-- productionCondition: 生产条件(默认PlayerFactionOnly)
-  * Always: 总是生产
-  * ColonistOnly: 仅殖民者
-  * PlayerFactionOnly: 仅玩家派系
-  * NotPrisoner: 非囚犯
-- showProductionMessage: 是否显示生产消息(默认true)
-- showInTooltip: 是否在工具提示中显示(默认true)
+	单配置示例（每1天生产5虫胶）：
+	<li Class="QING_Traits.HediffCompProperties_Production">
+		<productionType>Item</productionType>
+		<productDef>InsectJelly</productDef>
+		<productCount>5</productCount>
+		<productionIntervalDays>1</productionIntervalDays>
+		<productionCondition>ColonistOnly</productionCondition>
+	</li>
 
-【高级参数】(多配置模式)
-- productionMode: 生产模式
-  * Fixed: 固定模式，所有配置独立生产
-  * Random: 随机模式，每次根据权重随机选择一个配置
-- configs: 配置列表，包含多个ProductionConfig
-  * 每个ProductionConfig包含上述所有基础参数
-  * weight: 随机权重(默认1)，权重越高被选中的概率越大
-
+	多配置Random示例（每天50%概率产100人肉，50%概率产50人皮）：
+	<li Class="QING_Traits.HediffCompProperties_Production">
+		<productionMode>Random</productionMode>
+		<configs>
+			<li>
+				<productionType>Item</productionType>
+				<productDef>Meat_Human</productDef>
+				<productCount>100</productCount>
+				<productionIntervalDays>1</productionIntervalDays>
+				<weight>2</weight>
+			</li>
+			<li>
+				<productionType>Item</productionType>
+				<productDef>Leather_Human</productDef>
+				<productCount>50</productCount>
+				<productionIntervalDays>1</productionIntervalDays>
+				<weight>2</weight>
+			</li>
+		</configs>
+	</li>
 -->
 <Defs>
 	<HediffDef>

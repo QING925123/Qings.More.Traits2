@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -271,7 +271,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                Log.Error($"[QING_Traits] NotifyKill error: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Traits] NotifyKill error: {ex.Message}\n{ex.StackTrace}");
             }
         }
 

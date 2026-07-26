@@ -202,6 +202,8 @@ namespace QING_Traits
             
             // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
             Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+            // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+            Settings.ApplyColorSettings();
             
             // 保存设置
             Settings.Write();
@@ -259,6 +261,8 @@ namespace QING_Traits
                 
                 // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
                 Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                Settings.ApplyColorSettings();
             }
             else
             {
@@ -287,6 +291,8 @@ namespace QING_Traits
 
                 // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
                 Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                Settings.ApplyColorSettings();
 
                 // 更新allRows中的Label，确保特性设置界面显示正确
                 if (allRows != null)
@@ -382,6 +388,8 @@ namespace QING_Traits
                     Settings.CustomTraitColors[key] = newCol;
                     // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
                     Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                    // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                    Settings.ApplyColorSettings();
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }
             }
@@ -504,6 +512,8 @@ namespace QING_Traits
                     Settings.CustomTraitColors.Remove(key);
                     // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
                     Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
+                    // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
+                    Settings.ApplyColorSettings();
                     changed = true;
                 }
             }

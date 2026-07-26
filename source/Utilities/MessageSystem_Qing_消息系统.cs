@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -13,16 +13,12 @@ namespace QING_Traits
     /// 青的自定义消息系统 - 独立的消息管理系统
     /// </summary>
     /// <remarks>保存数据的构造函数</remarks>
-    public class Qing_MessageSystem : GameComponent
+    /// <remarks>构造函数</remarks>
+    public class Qing_MessageSystem(Game game) : GameComponent
     {
         /// <summary>游戏实例</summary>
-        private readonly Game game;
+        private readonly Game game = game;
 
-        /// <summary>构造函数</summary>
-        public Qing_MessageSystem(Game game)
-        {
-            this.game = game;
-        }
         /// <summary>游戏开始时的初始化</summary>
         public override void StartedNewGame()
         {
@@ -192,7 +188,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 如果角色编辑器未安装，忽略异常
-                Log.Message($"[QING_Traits] 角色编辑器未安装或版本不兼容: {ex.Message}");
+                LogUtil.Message($"[QING_Traits] 角色编辑器未安装或版本不兼容: {ex.Message}");
             }
         }
 
