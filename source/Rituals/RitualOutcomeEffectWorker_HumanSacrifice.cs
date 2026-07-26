@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -265,7 +266,7 @@ namespace QING_Traits
                 return false;
             }
 
-            int totalAvailable = map.resourceCounter.GetCount(bioferriteDef);
+            int totalAvailable = map.listerThings.ThingsOfDef(bioferriteDef).Sum(t => t.stackCount);
 
             if (totalAvailable < BIOFERRITE_COST)
             {
