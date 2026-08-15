@@ -1,39 +1,30 @@
 using System.Collections.Generic;
-using UnityEngine;
 using Verse;
-using RimWorld;
 
 namespace QING_Traits
 {
+    /// <summary>
+    /// 伤害触发器配置属性（已统一至通用奖励系统）
+    /// 保留：伤害阈值/黑白名单/触发次数/冷却 等条件字段
+    /// 效果统一使用 rewards (List(TraitRewardConfig))
+    /// </summary>
     public class HediffCompProperties_DamageTrigger : HediffCompProperties
     {
-        public HediffCompProperties_DamageTrigger()
-        {
-            this.compClass = typeof(HediffComp_DamageTrigger);
-        }
-
+        // ====== 触发条件 ======
         public float minDamageThreshold = 5f;
-
         public float maxDamageThreshold = 0f;
-
         public List<DamageDef> allowedDamageTypes;
-
         public List<DamageDef> blockedDamageTypes;
-
         public int maxTriggerCount = 0;
-
         public int cooldownTicks = 0;
 
-        public List<HediffToAddConfig> hediffsToAdd;
+        // ====== 触发效果（统一通用奖励） ======
+        /// <summary>命中条件后执行的奖励列表，支持所有 TraitRewardType</summary>
+        public List<TraitRewardConfig> rewards = [];
 
-        public List<HediffDef> hediffsToRemove;
-
-        public List<AbilityDef> abilitiesToGive;
-
-        public SoundDef soundOnTrigger;
-
-        public HediffDef durationBonusHediff;
-
-        public float durationBonusPerSeverity = 0f;
+        public HediffCompProperties_DamageTrigger()
+        {
+            compClass = typeof(HediffComp_DamageTrigger);
+        }
     }
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- ==================== 词条研究（原版主科技树） ==================== -->
+	<!-- 设计意图：该科技原本位于自建「特性修饰」研究页，现迁入原版主科技树（Main 页）。
+	     位置：与「精神叶冲调」(PsychoidBrewing) 同列（X=2.00）下方一格，
+	     与「干肉饼」(Pemmican) 同一水平行（Y=1.40）平行。 -->
+	<ResearchProjectDef>
+		<defName>QING_EntryResearch</defName>
+		<label>词条研究</label>
+		<description>由此科技你可以获得一份"青的更多特性说明书"，以便于你了解更全面的模组信息。\n&lt;color=#00FF00&gt;\n ▲ 获取道具：\n青的更多特性说明书&lt;/color&gt;</description>
+		<baseCost>50</baseCost>
+		<techLevel>Neolithic</techLevel>
+		<researchViewX>2.00</researchViewX>
+		<researchViewY>1.40</researchViewY>
+		<tab>Main</tab>
+	</ResearchProjectDef>
+</Defs>

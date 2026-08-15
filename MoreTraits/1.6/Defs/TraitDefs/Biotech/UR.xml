@@ -109,7 +109,7 @@
 		<degreeDatas>
 			<li>
 				<label>基因主宰</label>
-				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因\n【技能】\n - 移除基因&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;
+				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因（已排除外貌类基因）\n【技能】\n - 移除基因&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;
                 </description>
 				<statFactors>
 					<GlobalLearningFactor>0</GlobalLearningFactor>

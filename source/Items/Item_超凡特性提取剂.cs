@@ -59,13 +59,13 @@ namespace QING_Traits
 
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            if (p == null || !p.RaceProps.Humanlike) return "仅能对人类使用";
+            if (p == null || !p.RaceProps.Humanlike) return "QING_TraitItem_HumanOnly".Translate();
 
             // 超凡版不进行普通版的外交检查，但保留基本特性检查
             if (this.traitDef == null)
             {
                 if (p.story?.traits?.allTraits == null || p.story.traits.allTraits.Count == 0)
-                    return "目标没有特性";
+                    return "QING_TraitItem_NoTraits".Translate();
             }
             return true;
         }

@@ -117,22 +117,20 @@
 				<randomDiseaseMtbDays>20</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statOffsets>
-					<MedicalSurgerySuccessChance>0.5</MedicalSurgerySuccessChance>
+					<MedicalSurgerySuccessChance>0.35</MedicalSurgerySuccessChance>
 					<!--手术成功几率-->
-					<MedicalTendQuality>0.5</MedicalTendQuality>
+					<MedicalTendQuality>0.35</MedicalTendQuality>
 					<!--治疗质量系数-->
-					<ToxicResistance>-0.5</ToxicResistance>
-					<!--毒性抵抗系数-->
-					<ToxicEnvironmentResistance>-0.5</ToxicEnvironmentResistance>
-					<!--环境抗性系数-->
-					<ImmunityGainSpeed>-0.1</ImmunityGainSpeed>
-					<!--免疫性获得速度系数-->
+					<MedicalOperationSpeed>0.25</MedicalOperationSpeed>
+					<!-- 手术速度系数-->
+					<MedicalTendSpeed>0.25</MedicalTendSpeed>
+					<!-- 治疗速度系数-->
 				</statOffsets>
 				<statFactors>
-					<MedicalOperationSpeed>1.25</MedicalOperationSpeed>
-					<!-- 手术速度系数-->
-					<MedicalTendSpeed>1.25</MedicalTendSpeed>
-					<!-- 治疗速度系数-->
+					<ToxicEnvironmentResistance>0.5</ToxicEnvironmentResistance>
+					<!--环境抗性系数-->
+					<ImmunityGainSpeed>0.8</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
 				</statFactors>
 				<skillGains>
 					<Medicine>8</Medicine>
@@ -216,8 +214,6 @@
 					<!--护甲等级系数 热能-->
 					<MeleeHitChance>0.5</MeleeHitChance>
 					<!--近战命中-->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度格每秒-->
 				</statOffsets>
 				<statFactors>
 					<StaggerDurationFactor>0.85</StaggerDurationFactor>
@@ -272,8 +268,6 @@
 					<!--狩猎匿踪系数-->
 					<MeleeHitChance>-0.5</MeleeHitChance>
 					<!--近战命中-->
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度格每秒-->
 					<AimingDelayFactor>-0.35</AimingDelayFactor>
 					<!--瞄准延迟系数-->
 					<RangedCooldownFactor>-0.35</RangedCooldownFactor>
@@ -358,7 +352,7 @@
 		<degreeDatas>
 			<li>
 				<label>万无一失</label>
-				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。这种近乎偏执的严谨使[PAWN_pronoun]的远程打击呈现出异乎寻常的可靠性，弹着点与预定目标的偏差常被控制在厘米级别。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」给予精确攻击&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」给予精确攻击&lt;/color&gt;</description>
 				<statOffsets>
 					<MortarMissRadiusFactor>-1</MortarMissRadiusFactor>
 					<!--迫击炮偏移系数-->
@@ -738,7 +732,7 @@
 		<degreeDatas>
 			<li>
 				<label>病娇</label>
-				<description>[PAWN_nameDef]的美貌下藏着令人窒息的执念。一旦[PAWN_pronoun]选定了一个目标，整个世界都会为[PAWN_possessive]的爱让路。\n\n&lt;color=#00FF00&gt;【技能】病娇执念\n - 选定一个目标施加病态的执念直至其死亡。\n - ◈ 执念目标越近心情越高，越远越低\n - ◈ 执念目标受伤时获得战斗加成\n - ◈ 执念目标死亡时崩溃（发狂行凶）&lt;/color&gt;
+				<description>[PAWN_nameDef]的美貌下藏着令人窒息的执念。一旦[PAWN_pronoun]选定了一个目标，整个世界都会为[PAWN_possessive]的爱让路。\n\n&lt;color=#00FF00&gt;【技能】病娇执念\n - 选定一个目标施加病态的执念直至其死亡。\n - ◈ 执念目标越近心情越高，越远越低\n - ◈ 执念目标受伤时获得战斗加成\n - ◈ 执念目标死亡时「崩溃」发狂行凶&lt;/color&gt;
                 </description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
@@ -989,5 +983,35 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_FWZQ</defName>
+		<degreeDatas>
+			<li>
+				<label>符文之躯</label>
+				<description>[PAWN_nameDef]的皮肤上烙满了某种早已失传的防御符文。这些让人痛苦的刻痕如活物般缓慢呼吸，每隔一段时间便重新充盈黯淡的辉光。当致命的利刃或弹丸触身的刹那，符文会骤然绽出一道龟裂似的光纹，将那足以毙命的创伤生生截停——随后如烧尽的符纸般剥落，等待下一次苏醒。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」7，次数6，每2小时渐进恢复+1，冷却5天。&lt;/color&gt;</description>
+				<statOffsets>
+				    <IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<PawnBeauty>-1</PawnBeauty>
+					<!--魅力-->
+					<ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DefenseRune</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 	</TraitDef>
 </Defs>

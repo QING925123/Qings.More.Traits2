@@ -16,6 +16,14 @@
 	<!-- 匠师同盟品质提升 -->
 	<QING.CraftsmanAlliance.LegendaryCrafted>因匠师同盟技术交流，{0} 制作出了传奇物品 {1}！</QING.CraftsmanAlliance.LegendaryCrafted>
 	
+	<!-- 自然精灵共鸣/Nature Spirit Resonance（分阶段显示文本） -->
+	<QING.NatureSpiritResonance.Stage0>自然精灵共鸣未激活</QING.NatureSpiritResonance.Stage0>
+	<QING.NatureSpiritResonance.Desc.Stage0>荒野私语（第一阶段）</QING.NatureSpiritResonance.Desc.Stage0>
+	<QING.NatureSpiritResonance.Stage1>生态共鸣已激活！殖民地内三种不同自然精灵产生共鸣！</QING.NatureSpiritResonance.Stage1>
+	<QING.NatureSpiritResonance.Desc.Stage1>生态共鸣启动（第二阶段）</QING.NatureSpiritResonance.Desc.Stage1>
+	<QING.NatureSpiritResonance.Stage2>自然霸主觉醒！五种自然精灵构筑起完整的生态循环！全球植物生长速度+20%！</QING.NatureSpiritResonance.Stage2>
+	<QING.NatureSpiritResonance.Desc.Stage2>自然霸主觉醒（第三阶段）</QING.NatureSpiritResonance.Desc.Stage2>
+
 	<!-- 通用羁绊组件 -->
 	<QING.TraitBond.CurrentProgress>当前收集进度: {0}/{1}</QING.TraitBond.CurrentProgress>
 	<QING.TraitBond.NeededForNextStage>距离下个等级还需要 {0} 个特性</QING.TraitBond.NeededForNextStage>
@@ -25,6 +33,9 @@
 	<QING.TraitBond.SingleTrait.CurrentProgress>当前收集：{0}人</QING.TraitBond.SingleTrait.CurrentProgress>
 	<QING.TraitBond.SingleTrait.NeededForNextStage>还需 {0} 人升级</QING.TraitBond.SingleTrait.NeededForNextStage>
 	<QING.TraitBond.SingleTrait.TraitName>特性：{0}</QING.TraitBond.SingleTrait.TraitName>
+	<!-- 方括号内快捷显示（玩家可见） -->
+	<QING.TraitBond.SingleTrait.BracketLabel>「{0}人 {1}%」</QING.TraitBond.SingleTrait.BracketLabel>
+	<QING.TraitBond.MultiTrait.BracketLabel>「{0}/{1} {2}%」</QING.TraitBond.MultiTrait.BracketLabel>
 
 	
 

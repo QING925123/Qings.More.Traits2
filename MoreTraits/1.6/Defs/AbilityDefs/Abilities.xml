@@ -1,5 +1,144 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+	<!--
+		================================================================================
+		QING_AbilityDef 自定义技能定义（自研技能释放框架）
+		================================================================================
+		继承原版 AbilityDef，仿照 VPE 的"目标模式 + 效果扩展"架构，解决原版
+		CompProperties_AbilityGiveHediff 目标规则死板、无法堆叠、无观感反馈的问题。
+		技能根节点使用 <QING_Traits.QING_AbilityDef> 标签；运行时能力类默认为 QING_Ability。
+
+		【目标模式】
+		targetMode            QING_AbilityTargetMode - 目标模式 [Self]
+		  可选值：
+		    None              - 完全遵循原版 verbProperties.targetParams 行为
+		    Self              - 自动以自身为目标（无需圈选，对应"对自身释放"）
+		    Pawn              - 圈选任意一个小人（可通过 targetParams 限制含自身/敌我）
+		    Location          - 圈选地图上的一个位置
+		    AoE               - 圈选位置 + radius 半径范围影响
+		radius                float  - AoE 影响半径（格），0=不使用范围影响 [0]
+		displayRadius         float  - 显示用范围圈半径（格），仅预览提示用，不触发原版 AoE [0]
+		castTimeTicks         int    - 施法前摇时间（tick），0=沿用 verbProperties.warmupTime [0]
+		durationTimeTicks     int    - 状态持续时长（tick），0=沿用 statBases.Ability_Duration [0]
+		showRadiusRing        bool   - 施法预览是否绘制范围环 [true]
+
+		【字段映射（PostLoad 自动完成，无需手动配置原版字段）】
+		targetMode=Self → 自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true（施法前摇读秒圈）
+		radius>0         → 自动写入 statBases.Ability_EffectRadius
+		castTimeTicks>0  → 自动写入 verbProperties.warmupTime（秒）
+		durationTimeTicks>0 → 自动写入 statBases.Ability_Duration（秒）
+		showAimPieOnSelfCast bool - 对自身释放时是否显示施法前摇读秒圈 [true]
+
+		【效果扩展（modExtensions，可堆叠多个）】
+		效果逻辑通过 modExtensions 挂载，由 QING_Ability 在施法时按 XML 顺序驱动：
+		QING_AbilityExtension_Hediff - 施加/移除状态（核心）
+		QING_AbilityExtension_Message - 施法消息
+		QING_AbilityExtension_Sound   - 施法音效
+		QING_AbilityExtension_Visual  - 粒子/光泽特效
+		QING_AbilityExtension         - 扩展基类，可按需继承自定义效果
+
+		【时间换算】
+		60 ticks = 1秒    600 ticks = 10秒    3600 ticks = 1分钟    60000 ticks = 1游戏日
+
+		QING_AbilityExtension_Hediff 状态效果扩展参数：
+		hediff                  HediffDef  - 要施加/移除的状态定义（必填）
+		bodyPartToApply         BodyPartDef - 指定身体部位，null=全身 [null]
+		severity                float   - 初始严重度，-1=使用 HediffDef 默认 [ -1]
+		applyToCaster           bool    - 是否施加到施法者自身 [false]
+		applyToSelfOnly         bool    - 仅影响施法者自身（忽略圈选目标）[false]
+		radiusOverride          float   - 覆盖 AoE 半径（格），0=使用技能 radius [0]
+		stackMode               HediffStackMode - 堆叠模式 [Refresh]
+		  可选值：Refresh（刷新重建）Accumulate（累加严重度）Reset（只重置剩余时间）
+		removeOnApply           bool    - true=执行移除该状态而非施加 [false]
+		durationMultiplier      StatDef - 按目标该属性缩放持续时间（如 PsychicSensitivity）[null]
+		durationMultiplierFromCaster bool - true=按施法者属性缩放 [false]
+		targetFriendlyOnly      bool    - 范围内仅影响友军 [false]
+		targetEnemiesOnly       bool    - 范围内仅影响敌人 [false]
+		targetOrganicOnly       bool    - 仅影响有机生物（排除机械族）[false]
+		recordSource            bool    - 记录来源标记（HediffComp_TraitSource）[true]
+		showMessage             bool    - 施法成功后弹出消息 [false]
+		messageKey              string  - 自定义消息翻译key（留空用通用key）[""]
+		showMessageToPlayerOnly bool    - 仅向玩家阵营显示消息 [true]
+
+		QING_AbilityExtension_Message 消息扩展参数：
+		messageText             string  - 消息文本（支持 {PAWN}/{ABILITY} 占位符）[""]
+		messageKey              string  - 翻译key（优先使用）[""]
+		messageType             string  - NeutralEvent/PositiveEvent/NegativeEvent [NeutralEvent]
+		showToPlayerOnly        bool    - 仅向玩家阵营显示 [true]
+		attachToCaster          bool    - 消息附着在施法者头上 [false]
+
+		QING_AbilityExtension_Sound 音效扩展参数：
+		soundDef                SoundDef - 要播放的音效（必填）
+		playOnCaster            bool     - true=施法者身上，false=目标处 [true]
+
+		QING_AbilityExtension_Visual 特效扩展参数：
+		effectType              string - Glow/MetaIcon/Sparks/Smoke/AirPuff [Glow]
+		scale                   float  - 特效缩放 [1]
+		alsoOnCaster            bool   - 施法者身上也生成一份 [false]
+
+		完整配置示例（对自身释放的增益技能）：
+		<QING_Traits.QING_AbilityDef>
+			<defName>QING_Example_SelfBuff</defName>
+			<label>示例：奔涌之力</label>
+			<description>激发肌肉潜能，大幅提升移动速度。</description>
+			<iconPath>UI/Abilities/Accelerate</iconPath>
+			<targetMode>Self</targetMode>
+			<durationTimeTicks>6000</durationTimeTicks>
+			<castTimeTicks>60</castTimeTicks>
+			<cooldownTicksRange>120000</cooldownTicksRange>
+			<verbProperties>
+				<verbClass>Verb_CastAbility</verbClass>
+				<warmupTime>1</warmupTime>
+				<range>0</range>
+			</verbProperties>
+			<modExtensions>
+				<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+					<hediff>QING_Example_SpeedBuff</hediff>
+					<applyToCaster>true</applyToCaster>
+					<showMessage>true</showMessage>
+				</li>
+				<li Class="QING_Traits.QING_AbilityExtension_Message">
+					<messageText>力量涌上四肢！</messageText>
+					<messageType>PositiveEvent</messageType>
+				</li>
+				<li Class="QING_Traits.QING_AbilityExtension_Visual">
+					<effectType>Glow</effectType>
+				</li>
+			</modExtensions>
+		</QING_Traits.QING_AbilityDef>
+
+		AoE 范围减益示例（对范围内所有敌人施加负面状态）：
+		<QING_Traits.QING_AbilityDef>
+			<defName>QING_Example_AoEDebuff</defName>
+			<label>示例：恐慌迷雾</label>
+			<description>释放一片迷雾，使范围内的敌人行动迟缓。</description>
+			<iconPath>UI/Abilities/占位符</iconPath>
+			<targetMode>AoE</targetMode>
+			<radius>5</radius>
+			<durationTimeTicks>3000</durationTimeTicks>
+			<castTimeTicks>120</castTimeTicks>
+			<cooldownTicksRange>300000</cooldownTicksRange>
+			<verbProperties>
+				<verbClass>Verb_CastAbility</verbClass>
+				<warmupTime>2</warmupTime>
+				<range>20</range>
+			</verbProperties>
+			<modExtensions>
+				<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+					<hediff>QING_Example_SlowDebuff</hediff>
+					<targetEnemiesOnly>true</targetEnemiesOnly>
+				</li>
+				<li Class="QING_Traits.QING_AbilityExtension_Sound">
+					<soundDef>Psycast_Skip_Exit</soundDef>
+				</li>
+				<li Class="QING_Traits.QING_AbilityExtension_Visual">
+					<effectType>Smoke</effectType>
+					<scale>2</scale>
+				</li>
+			</modExtensions>
+		</QING_Traits.QING_AbilityDef>
+	-->
+
 	<!-- 晶化护盾技能定义 -->
 	<AbilityDef>
 		<defName>QING_CrystalShield</defName>
@@ -74,8 +213,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 狼吞虎咽 -->
-	<AbilityDef>
+	<!-- 狼吞虎咽（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>Ability_Eat_efficiently</defName>
 		<label>狼吞虎咽</label>
 		<description>激发身体的潜能，暂时进入高效进食状态，大幅提升进食速度。（仅能对自己释放）</description>
@@ -89,42 +228,33 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 是否需要目标 -->
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true） -->
+		<targetMode>Self</targetMode>
+		<!-- 状态持续时长：300秒 = 18000 ticks（等价于原 Ability_Duration=300） -->
+		<durationTimeTicks>18000</durationTimeTicks>
+		<!-- 施法前摇：3秒 = 180 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>180</castTimeTicks>
+		<!-- 冷却时间：3分钟 = 180000 ticks -->
 		<cooldownTicksRange>180000</cooldownTicksRange>
-		<!-- 冷却时间 -->
-		<statBases>
-			<!-- 能力基础持续时间，单位：秒（必需） -->
-			<Ability_Duration>300</Ability_Duration>
-		</statBases>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 施法前摇时间，单位：秒（必需） -->
-			<warmupTime>3</warmupTime>
 			<!-- 施法范围（0表示只能对自己施放） -->
 			<range>0</range>
-			<!-- 不绘制瞄准饼图 -->
-			<drawAimPie>false</drawAimPie>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<!-- 不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 只能对自己施放 -->
-			</targetParams>
 		</verbProperties>
-		<comps>
-			<li Class="CompProperties_AbilityGiveHediff">
-				<compClass>CompAbilityEffect_GiveHediff</compClass>
-				<!-- 要给予的状态效果定义 -->
-				<hediffDef>Hediff_Eat_efficiently</hediffDef>
-				<!-- 仅应用于自身 -->
-				<onlyApplyToSelf>true</onlyApplyToSelf>
+		<!-- 效果扩展：施加状态到施法者自身 -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+				<hediff>Hediff_Eat_efficiently</hediff>
+				<!-- 施加到施法者自身 -->
+				<applyToCaster>true</applyToCaster>
 			</li>
-		</comps>
-	</AbilityDef>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 致命锁定 -->
 	<AbilityDef>
 		<defName>Ability_FatalLock</defName>
@@ -211,8 +341,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 荒野祈灵技能定义 -->
-	<AbilityDef ParentName="AbilityTouchBase">
+	<!-- 荒野祈灵技能定义（QING_ 框架改造：可指向任意目标，含自身/动物/他人） -->
+	<QING_Traits.QING_AbilityDef ParentName="AbilityTouchBase">
 		<defName>WildernessPrayer</defName>
 		<label>荒野祈灵</label>
 		<description>通过长时间的、遵循古调的吟唱，尝试与荒野中无形的原始"力量"进行交流与交换。完成仪式后，一股纯粹的生命力将注入目标体内，强制激活其自愈机制并修复大部分创伤。然而，这种与荒野的直接交涉极不稳定，总会引动周围环境的剧烈失衡——天空可能毫无征兆地降下酸雨，致命的毒雾从地缝中喷涌而出，或是一阵蕴含放射性尘埃的风暴席卷而来。每一次治愈，都意味着必须承受荒野随之投来的、不可预测的"回响"。\n\n&lt;color=#00FF00&gt;包扎全部伤口，随机治愈1-3个疾病（原版），然后触发一个环境事件（偏负面/原版）&lt;/color&gt;</description>
@@ -229,10 +359,15 @@
 		<!-- 凝血模板粒子 -->
 		<warmupEffecter>Coagulate</warmupEffecter>
 		<warmupStartSound>Coagulate_Cast</warmupStartSound>
+		<!-- 目标模式：可指向任意目标（含自身/动物/他人），触摸施法 -->
+		<targetMode>Pawn</targetMode>
+		<!-- 施法前摇：50秒 = 3000 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>3000</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbilityTouch</verbClass>
-			<warmupTime>50</warmupTime>
-			<!-- 很长的施法时间 -->
+			<!-- 触摸施法 -->
+			<!-- range=-1 关闭原版默认射程圈（触摸施法需走到目标面前，不显示射程范围） -->
+			<range>-1</range>
 			<!-- 自定义目标参数（补充父类的默认设置） -->
 			<targetParams>
 				<canTargetSelf>true</canTargetSelf>
@@ -241,13 +376,13 @@
 				<!-- 其他设置可以从父类继承，如canTargetBuildings=false等 -->
 			</targetParams>
 		</verbProperties>
-		<!-- 技能效果组件 -->
+		<!-- 技能效果组件（自定义荒野祈灵逻辑，QING_Ability 先跑原版 comps 再跑扩展，兼容保留） -->
 		<comps>
 			<li Class="CompProperties_AbilityGiveHediff">
 				<compClass>QING_Traits.CompAbilityEffect_WildernessPrayer</compClass>
 			</li>
 		</comps>
-	</AbilityDef>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 严刑拷打技能定义 -->
 	<AbilityDef ParentName="AbilityTouchBase">
 		<defName>TortureInterrogation</defName>
@@ -424,8 +559,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 舍己救人技能定义 - 使用通用组件架构（资源消耗 + 通用医疗） -->
-	<AbilityDef>
+	<!-- 舍己救人技能定义（QING_ 框架改造：以自身为中心的范围治疗，通用医疗组件已排除自身） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SelfSacrifice</defName>
 		<label>舍己救人</label>
 		<description>牺牲自己50%的饱食度和休息值,为周围受伤的其他友方角色进行一次大范围但低质量的紧急包扎。</description>
@@ -437,14 +572,16 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 施法参数 - 对自己施放 -->
+		<!-- 目标模式：以自身为中心（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
+		<!-- 施法前摇：15秒 = 900 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>900</castTimeTicks>
+		<!-- 显示用范围圈：与通用医疗组件的 healRadius=3 保持一致（仅预览提示，不影响实际逻辑） -->
+		<displayRadius>3</displayRadius>
+		<!-- 施法参数 - 对自己施放（range=0 关闭原版默认射程圈，防止悬停时出现多余的 3x3 圈） -->
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<warmupTime>15.0</warmupTime>
-			<targetParams>
-				<canTargetBuildings>false</canTargetBuildings>
-				<canTargetItems>false</canTargetItems>
-			</targetParams>
+			<range>0</range>
 		</verbProperties>
 		<!-- 自定义技能效果组件 - 通用组件架构（可复用设计） -->
 		<comps>
@@ -466,7 +603,7 @@
 					</li>
 				</resourceCosts>
 			</li>
-			<!-- 组件2: 通用医疗组件（可复用的范围治疗逻辑） -->
+			<!-- 组件2: 通用医疗组件（可复用的范围治疗逻辑，以自身为中心，已排除自身） -->
 			<li Class="QING_Traits.CompProperties_AbilityGeneralHeal">
 				<healRadius>3</healRadius>
 				<!-- 治疗半径3格 -->
@@ -483,7 +620,7 @@
 				<!-- 无数量限制（0=不限制） -->
 			</li>
 		</comps>
-	</AbilityDef>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 群体召回技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_MassRecall</defName>
@@ -524,8 +661,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 召唤商队技能定义 -->
-	<AbilityDef>
+	<!-- 召唤商队技能定义（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SummonCaravan</defName>
 		<label>召唤商队</label>
 		<description>通过私有频段,随机召唤一支友好的商队前来交易。商队将从地图边缘出现并走向你的基地。</description>
@@ -536,39 +673,32 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 是否需要目标 -->
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
 		<!-- 冷却时间 -->
 		<cooldownTicksRange>800000</cooldownTicksRange>
+		<!-- 施法前摇：5秒 = 300 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>300</castTimeTicks>
 		<!-- 施法参数 -->
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 动词类：施法能力 -->
-			<!-- 施法前摇时间，单位：秒（必需） -->
-			<warmupTime>5</warmupTime>
 			<!-- 施法范围（0表示只能对自己施放） -->
 			<range>0</range>
-			<!-- 不绘制瞄准饼图 -->
-			<drawAimPie>false</drawAimPie>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<!-- 不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 只能对自己施放 -->
-			</targetParams>
 		</verbProperties>
-		<!-- 自定义技能效果组件 -->
+		<!-- 自定义技能效果组件（召唤商队逻辑，QING_Ability 先跑原版 comps 再跑扩展，兼容保留） -->
 		<comps>
 			<li Class="QING_Traits.CompProperties_AbilitySummonCaravan">
 				<showMessages>true</showMessages>
 			</li>
 		</comps>
-	</AbilityDef>
-	<!-- 自我复制技能定义 -->
-	<AbilityDef>
+	</QING_Traits.QING_AbilityDef>
+	<!-- 自我复制技能定义（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SelfClone</defName>
 		<label>镜影</label>
 		<description>通过神秘的灵能技术，复制自身生成一个分身。分身将继承你的所有属性、技能和装备，持续一段时间后消亡。</description>
@@ -579,29 +709,24 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 是否需要目标 -->
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true） -->
+		<targetMode>Self</targetMode>
 		<!-- 冷却时间: 10天 = 600000 ticks -->
 		<cooldownTicksRange>600000</cooldownTicksRange>
-		<!-- 施法参数 -->
+		<!-- 施法前摇：2秒 = 120 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>120</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 施法前摇时间 -->
-			<warmupTime>2</warmupTime>
 			<!-- 施法范围(0表示只能对自己施放,不需要选定目标) -->
 			<range>0</range>
-			<!-- 不绘制瞄准饼图 -->
-			<drawAimPie>false</drawAimPie>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<!-- 不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-			</targetParams>
 		</verbProperties>
-		<!-- 自定义技能效果组件 -->
+		<!-- 自定义技能效果组件：分身生成逻辑较复杂（复制装备/基因/外观等），
+		     保留原版 comp 即可（QING_Ability 先跑原版 comps 再跑扩展，两者兼容） -->
 		<comps>
 			<li Class="QING_Traits.CompProperties_AbilitySelfClone">
 				<cloneDurationTicks>12500</cloneDurationTicks>
@@ -610,7 +735,15 @@
 				<!-- 分身数量: 1个 -->
 			</li>
 		</comps>
-	</AbilityDef>
+		<!-- 效果扩展：追加观感反馈（分身出现时的视觉特效） -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Visual">
+				<effectType>Glow</effectType>
+				<scale>2</scale>
+				<alsoOnCaster>true</alsoOnCaster>
+			</li>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 始源驯化技能定义 -->
 	<AbilityDef>
 		<defName>QING_PrimalTaming</defName>
@@ -761,8 +894,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 加速能力定义 -->
-	<AbilityDef>
+	<!-- 加速能力定义（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>Ability_Accelerate</defName>
 		<label>加速</label>
 		<description>激发身体的潜能，暂时进入高速状态，临时提升速度</description>
@@ -775,43 +908,33 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 是否需要目标 -->
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
+		<!-- 冷却时间：约3.7分钟 = 220000 ticks -->
 		<cooldownTicksRange>220000</cooldownTicksRange>
-		<!-- 冷却时间 -->
-		<statBases>
-			<!-- 能力基础持续时间，单位：秒（必需） -->
-			<Ability_Duration>200</Ability_Duration>
-		</statBases>
+		<!-- 状态持续时长：200秒 = 12000 ticks（等价于原 Ability_Duration=200） -->
+		<durationTimeTicks>12000</durationTimeTicks>
+		<!-- 施法前摇：3秒 = 180 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>180</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 动词类：施法能力 -->
-			<!-- 施法前摇时间，单位：秒（必需） -->
-			<warmupTime>3</warmupTime>
 			<!-- 施法范围（0表示只能对自己施放） -->
 			<range>0</range>
-			<!-- 不绘制瞄准饼图 -->
-			<drawAimPie>false</drawAimPie>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<!-- 不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 只能对自己施放 -->
-			</targetParams>
 		</verbProperties>
-		<comps>
-			<li Class="CompProperties_AbilityGiveHediff">
-				<compClass>CompAbilityEffect_GiveHediff</compClass>
-				<!-- 要给予的状态效果定义 -->
-				<hediffDef>QING_Accelerate</hediffDef>
-				<!-- 仅应用于自身 -->
-				<onlyApplyToSelf>true</onlyApplyToSelf>
+		<!-- 效果扩展：施加状态到施法者自身 -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+				<hediff>QING_Accelerate</hediff>
+				<!-- 施加到施法者自身 -->
+				<applyToCaster>true</applyToCaster>
 			</li>
-		</comps>
-	</AbilityDef>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 数字分析技能 -->
 	<AbilityDef>
 		<defName>QING_Ability_DigitalAnalysis</defName>
@@ -860,8 +983,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 凝神静气 -->
-	<AbilityDef>
+	<!-- 凝神静气（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_ConcentrateCalm</defName>
 		<label>凝神静气</label>
 		<description>呼吸渐缓，杂念消退，周遭声响变得清晰而遥远，自身意念逐渐合一，使自身所有近战攻击附带眩晕效果。</description>
@@ -869,35 +992,31 @@
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
 		<displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
 		<cooldownTicksRange>1200000</cooldownTicksRange>
-		<statBases>
-			<Ability_Duration>150</Ability_Duration>
-		</statBases>
+		<!-- 状态持续时长：150秒 = 9000 ticks（等价于原 Ability_Duration=150） -->
+		<durationTimeTicks>9000</durationTimeTicks>
+		<!-- 施法前摇：4秒 = 240 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>240</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<range>0</range>
-			<drawAimPie>False</drawAimPie>
-			<warmupTime>4</warmupTime>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 只能对自己施放 -->
-			</targetParams>
 		</verbProperties>
-		<comps>
-			<li Class="CompProperties_AbilityGiveHediff">
-				<compClass>CompAbilityEffect_GiveHediff</compClass>
-				<!-- 要给予的状态效果定义 -->
-				<hediffDef>QING_Hediff_PowerfulHeavy</hediffDef>
-				<!-- 仅应用于自身 -->
-				<onlyApplyToSelf>true</onlyApplyToSelf>
+		<!-- 效果扩展：施加状态到施法者自身 -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+				<hediff>QING_Hediff_PowerfulHeavy</hediff>
+				<!-- 施加到施法者自身 -->
+				<applyToCaster>true</applyToCaster>
 			</li>
-		</comps>
-	</AbilityDef>
-	<!-- 基因剥离技能定义 -->
-	<AbilityDef>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
+	<!-- 基因剥离技能定义（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_GeneStrip</defName>
 		<label>基因剥离</label>
 		<description>从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。</description>
@@ -905,29 +1024,27 @@
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
 		<cooldownTicksRange>150000</cooldownTicksRange>
+		<!-- 施法前摇：2秒 = 120 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>120</castTimeTicks>
 		<!-- 施法参数 -->
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<range>0</range>
-			<drawAimPie>False</drawAimPie>
-			<warmupTime>2.0</warmupTime>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-			</targetParams>
 		</verbProperties>
-		<!-- 技能效果组件 -->
+		<!-- 技能效果组件（自定义基因剥离逻辑，QING_Ability 先跑原版 comps 再跑扩展，兼容保留） -->
 		<comps>
 			<li Class="QING_Traits.CompProperties_AbilityGeneStrip">
 				<showMessage>true</showMessage>
 			</li>
 		</comps>
-	</AbilityDef>
+	</QING_Traits.QING_AbilityDef>
 	<!-- 病娇执念 -->
 	<AbilityDef>
 		<defName>QING_Ability_Obsession</defName>
@@ -1095,8 +1212,8 @@
 			</li>
 		</comps>
 	</AbilityDef>
-	<!-- 灵潜 -->
-	<AbilityDef>
+	<!-- 灵潜（QING_ 框架改造：对自身释放） -->
+	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SpiritDive</defName>
 		<label>灵潜</label>
 		<description>将意识沉入无垠的虚境，与潜藏在冥冥之中的某种力量建立短暂的连接。这种连接是不稳定的——每次潜入都会带回不同的馈赠。\n\n&lt;color=#00FF00&gt;随机获得来自群星中的一个“超主”增益。&lt;/color&gt;</description>
@@ -1109,27 +1226,22 @@
 		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
 		<!-- 是否在非征召时禁用Gizmo -->
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-		<!-- 是否需要目标 -->
-		<targetRequired>false</targetRequired>
+		<!-- 目标模式：对自身释放（自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true） -->
+		<targetMode>Self</targetMode>
 		<cooldownTicksRange>1800000</cooldownTicksRange>
+		<!-- 施法前摇：60秒 = 3600 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>3600</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<!-- 施法前摇时间，单位：秒（必需） -->
-			<warmupTime>60</warmupTime>
 			<!-- 施法范围（0表示只能对自己施放） -->
 			<range>0</range>
-			<!-- 不绘制瞄准饼图 -->
-			<drawAimPie>false</drawAimPie>
+			<!-- 施法前摇读秒圈由框架自动开启（targetMode=Self 时 drawAimPie=true），无需手动配置 -->
 			<!-- 不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
 			<!-- 非中断的自我施法 -->
 			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
-			<!-- 目标参数 -->
-			<targetParams>
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 只能对自己施放 -->
-			</targetParams>
 		</verbProperties>
+		<!-- 技能效果组件（自定义随机状态逻辑，QING_Ability 先跑原版 comps 再跑扩展，兼容保留） -->
 		<comps>
 			<li Class="QING_Traits.CompProperties_AbilityRandomHediff">
 				<showMessages>true</showMessages>
@@ -1154,5 +1266,51 @@
 				</hediffEntries>
 			</li>
 		</comps>
-	</AbilityDef>
+	</QING_Traits.QING_AbilityDef>
+	
+		
+	<QING_Traits.QING_AbilityDef>
+		<defName>QING_Ability_BattleSpiritActivation</defName>
+		<label>战意激发</label>
+		<description>激发自身身体潜能，短暂进入战狂状态，在一定时间内提高自身所有伤害，以及造成的近战伤害。</description>
+		<level>0</level>
+		<iconPath>UI/Abilities/BattleSpiritActivation</iconPath>
+		<hostile>false</hostile>
+		<!-- 施法者是否需要能进行暴力行为 -->
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<targetMode>Self</targetMode>
+		<durationTimeTicks>12000</durationTimeTicks>
+		<castTimeTicks>180</castTimeTicks>
+		<!-- 冷却时间 -->
+		<cooldownTicksRange>60000</cooldownTicksRange>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<!-- 施法范围（0表示只能对自己施放） -->
+			<range>0</range>
+			<!-- 不需要视线 -->
+			<requireLineOfSight>false</requireLineOfSight>
+			<!-- 非中断的自我施法 -->
+			<nonInterruptingSelfCast>true</nonInterruptingSelfCast>
+		</verbProperties>
+		<!-- 效果扩展：施加状态到施法者自身 -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+				<hediff>QING_Hediff_Berserker</hediff>
+				<!-- 施加到施法者自身 -->
+				<applyToCaster>true</applyToCaster>
+			</li>
+			<li Class="QING_Traits.QING_AbilityExtension_MentalBreak">
+				<!-- 崩溃类型：狂暴（Berserk，原版精神状态） -->
+				<mentalStateDef>Berserk</mentalStateDef>
+				<!-- 对施法者自身触发 -->
+				<applyToCaster>true</applyToCaster>
+				<!-- 触发成功后弹出消息 -->
+				<showMessage>true</showMessage>
+			</li>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
+
+
 </Defs>

@@ -27,5 +27,13 @@
   <QING_PeriodicEvent_RequireNighttime>需要夜晚</QING_PeriodicEvent_RequireNighttime>
   <QING_PeriodicEvent_NoConditions>无特殊条件</QING_PeriodicEvent_NoConditions>
   
+  <!-- 周期性触发的消息类事件（SendMessage）文本 -->
+  <QING_PeriodicEvent_QuestGenerated>{PAWN}触发了一项新任务！</QING_PeriodicEvent_QuestGenerated>
+  <QING_PeriodicEvent_RaidTriggered>{PAWN}桀骜不驯的特质引来了一场袭击！</QING_PeriodicEvent_RaidTriggered>
+  <QING_PeriodicEvent_SolarFlareTriggered>{PAWN}引发了一场太阳耀斑！</QING_PeriodicEvent_SolarFlareTriggered>
+  <QING_PeriodicEvent_RainMessage>{PAWN}在雨中感受到了自然的力量。</QING_PeriodicEvent_RainMessage>
+  <QING_PeriodicEvent_SnowMessage>{PAWN}在雪中感到了安宁。</QING_PeriodicEvent_SnowMessage>
+  <QING_PeriodicEvent_EclipseMessage>{PAWN}在日蚀期间感受到了神秘的力量。</QING_PeriodicEvent_EclipseMessage>
+  <QING_PeriodicEvent_NightIndoorMessage>{PAWN}在夜晚的室内感到安心。</QING_PeriodicEvent_NightIndoorMessage>
  
 </LanguageData>

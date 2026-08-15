@@ -119,6 +119,7 @@
 		<validWhileDespawned>true</validWhileDespawned>
 		<requiredTraits>
 			<li>QING_ZRT</li>
+			<li>QING_SHZ</li>
 		</requiredTraits>
 		<stages>
 			<li>
@@ -147,7 +148,7 @@
 		</stages>
 	</ThoughtDef>
 	<!--========================================================== 义肢 - 多肢体 ==========================================================-->
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>QING_NeverCheatProsthophileHappy</defName>
 		<workerClass>ThoughtWorker_HasAddedBodyPart</workerClass>
 		<!-- 义肢 -->
@@ -450,6 +451,8 @@
 		<requiredTraits>
 			<li>QING_ZRT</li>
 			<!--阻燃体-->
+			<li>QING_SHZ</li>
+			<!--颂火者-->
 		</requiredTraits>
 		<stages>
 			<li>
@@ -460,7 +463,7 @@
 		</stages>
 	</ThoughtDef>
 	<!--========================================================== 听竖琴  ==========================================================-->
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_T_YYGM_Harp</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarp</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
@@ -477,7 +480,7 @@
 		</stages>
 	</ThoughtDef>
 	<!--========================================================== 听大键琴 ==========================================================-->
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_T_YYGM_Harpsichord</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToHarpsichord</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
@@ -494,7 +497,7 @@
 		</stages>
 	</ThoughtDef>
 	<!--========================================================== 听钢琴 ==========================================================-->
-	<ThoughtDef>
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_T_YYGM_Piano</defName>
 		<workerClass>QING_Traits.ThoughtWorker_ListeningToPiano</workerClass>
 		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>

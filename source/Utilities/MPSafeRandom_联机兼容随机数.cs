@@ -208,6 +208,22 @@ namespace QING_Traits
         #region 私有方法
 
         /// <summary>
+        /// P0修复：跨进程稳定的字符串哈希方法（替代string.GetHashCode，后者在不同进程/平台/启动间可能不同）
+        /// 参考MP-Race-Compatibility-Plus的DeterministicStringHash实现
+        /// </summary>
+        private static int DeterministicStringHash(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return 0;
+            int hash = 0;
+            unchecked
+            {
+                for (int i = 0; i < value.Length; i++)
+                    hash = Gen.HashCombineInt(hash, value[i]); // 使用RimWorld的Gen.HashCombineInt保证跨端一致
+            }
+            return hash;
+        }
+
+        /// <summary>
         /// 生成确定性种子
         /// 组合：当前Tick + PawnID + 上下文哈希
         /// 确保相同条件下的结果一致性
@@ -216,19 +232,19 @@ namespace QING_Traits
         {
             unchecked
             {
-                // 使用当前游戏Tick作为基础
-                int hash = GenTicks.TicksGame.GetHashCode();
+                // 使用当前游戏Tick作为基础（int本身的GetHashCode就是它自己，直接用值更干净）
+                int hash = GenTicks.TicksGame;
 
                 // 混入Pawn的ID（如果存在）
                 if (pawn != null)
                 {
-                    hash = hash * 31 + pawn.thingIDNumber.GetHashCode();
+                    hash = hash * 31 + pawn.thingIDNumber;
                 }
 
-                // 混入上下文字符串（区分不同调用点）
+                // 混入上下文字符串（区分不同调用点）—— P0修复：使用跨进程稳定哈希
                 if (!string.IsNullOrEmpty(context))
                 {
-                    hash = hash * 31 + context.GetHashCode();
+                    hash = hash * 31 + DeterministicStringHash(context);
                 }
 
                 // 确保种子不为0（System.Random(0)会产生固定序列）

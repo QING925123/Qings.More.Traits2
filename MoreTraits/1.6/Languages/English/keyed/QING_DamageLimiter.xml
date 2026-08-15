@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== 飘字（Mote）默认文案 ==================== -->
+  <QING_DamageLimiter_Mote_MaxLimit>Max Cap!</QING_DamageLimiter_Mote_MaxLimit>
+  <QING_DamageLimiter_Mote_MinLimit>Min Floor!</QING_DamageLimiter_Mote_MinLimit>
+  <QING_DamageLimiter_Mote_ChargeRecovery>+1 Charge</QING_DamageLimiter_Mote_ChargeRecovery>
+
+  <!-- ==================== Hediff 名后括号内短显示（Label in brackets） ==================== -->
+  <!-- 最大限伤：{0} = 数值 -->
+  <QING_DamageLimiter_Label_MaxCap>Max≤{0}</QING_DamageLimiter_Label_MaxCap>
+  <!-- 最小限伤：{0} = 数值 -->
+  <QING_DamageLimiter_Label_MinFloor>Min≥{0}</QING_DamageLimiter_Label_MinFloor>
+  <!-- 大冷却：{0} = 剩余天数 -->
+  <QING_DamageLimiter_Label_BigCooldown>CD {0}</QING_DamageLimiter_Label_BigCooldown>
+  <!-- 小冷却：{0} = 剩余秒数 -->
+  <QING_DamageLimiter_Label_SmallCooldown>sCD {0}</QING_DamageLimiter_Label_SmallCooldown>
+  <!-- 最大限伤次数：{0} = 剩余 / {1} = 总次数 -->
+  <QING_DamageLimiter_Label_Charges>{0}/{1}</QING_DamageLimiter_Label_Charges>
+  <!-- 最小限伤次数（独立池）：{0} = 剩余 / {1} = 总次数 -->
+  <QING_DamageLimiter_Label_MinCharges>Min {0}/{1}</QING_DamageLimiter_Label_MinCharges>
+  <!-- 最大限伤渐进恢复：{0} = 剩余小时数 -->
+  <QING_DamageLimiter_Label_Recovering>{0} regen</QING_DamageLimiter_Label_Recovering>
+  <!-- 最小限伤渐进恢复：{0} = 剩余小时数 -->
+  <QING_DamageLimiter_Label_MinRecovering>Min {0} regen</QING_DamageLimiter_Label_MinRecovering>
+
+  <!-- ==================== Tooltip details (only shows configured content) ==================== -->
+
+  <!-- Block 1: Max cap / Min floor (shown only when configured) -->
+  <QING_DamageLimiter_Tip_MaxCap>Max Cap: Damage ≤ {0}</QING_DamageLimiter_Tip_MaxCap>
+  <QING_DamageLimiter_Tip_MinFloor>Min Floor: Damage ≥ {0}</QING_DamageLimiter_Tip_MinFloor>
+
+  <!-- Block 2: Charges (shown only for configured pools with limited charges) -->
+  <QING_DamageLimiter_Tip_MaxCharges>Max Cap Charges: {0} / {1}</QING_DamageLimiter_Tip_MaxCharges>
+  <QING_DamageLimiter_Tip_MinCharges>Min Floor Charges: {0} / {1} (Separate)</QING_DamageLimiter_Tip_MinCharges>
+
+  <!-- Block 3: Current status (not shown when ready) -->
+  <QING_DamageLimiter_Tip_Status_BigCooldown>On Cooldown</QING_DamageLimiter_Tip_Status_BigCooldown>
+  <QING_DamageLimiter_Tip_Status_SmallCooldown>Short CD</QING_DamageLimiter_Tip_Status_SmallCooldown>
+  <QING_DamageLimiter_Tip_Status_Cooldown_Remaining>  └─ Time remaining: {0}</QING_DamageLimiter_Tip_Status_Cooldown_Remaining>
+  <QING_DamageLimiter_Tip_Status_Recovering>Regenerating charges</QING_DamageLimiter_Tip_Status_Recovering>
+  <QING_DamageLimiter_Tip_Status_Recovering_MaxNext>  ├─ Next max-cap charge in: {0}</QING_DamageLimiter_Tip_Status_Recovering_MaxNext>
+  <QING_DamageLimiter_Tip_Status_Recovering_MaxEvery>  └─ Every {0} recover 1 charge</QING_DamageLimiter_Tip_Status_Recovering_MaxEvery>
+  <QING_DamageLimiter_Tip_Status_Recovering_MinNext>  ├─ Next min-floor charge in: {0}</QING_DamageLimiter_Tip_Status_Recovering_MinNext>
+  <QING_DamageLimiter_Tip_Status_Recovering_MinEvery>  └─ Every {0} recover 1 charge</QING_DamageLimiter_Tip_Status_Recovering_MinEvery>
+
+  <!-- Block 4: Damage filter -->
+  <QING_DamageLimiter_Tip_Filter_Title>Damage Filter</QING_DamageLimiter_Tip_Filter_Title>
+  <QING_DamageLimiter_Tip_Filter_Whitelist>  ├─ Whitelist only: {0}</QING_DamageLimiter_Tip_Filter_Whitelist>
+  <QING_DamageLimiter_Tip_Filter_Blacklist>  └─ Blacklist excluded: {0}</QING_DamageLimiter_Tip_Filter_Blacklist>
+
+  <!-- Block 5: Expire action -->
+  <QING_DamageLimiter_Tip_Expire_Title>Expire Action</QING_DamageLimiter_Tip_Expire_Title>
+  <QING_DamageLimiter_Tip_Expire_None>None</QING_DamageLimiter_Tip_Expire_None>
+  <QING_DamageLimiter_Tip_Expire_CooldownDays>Cooldown {0}</QING_DamageLimiter_Tip_Expire_CooldownDays>
+  <QING_DamageLimiter_Tip_Expire_RemoveTraits>Remove traits: {0}</QING_DamageLimiter_Tip_Expire_RemoveTraits>
+  <QING_DamageLimiter_Tip_Expire_GiveAndCleanup>Give hediffs then cleanup</QING_DamageLimiter_Tip_Expire_GiveAndCleanup>
+  <QING_DamageLimiter_Tip_Expire_RemoveSelf>Remove this hediff</QING_DamageLimiter_Tip_Expire_RemoveSelf>
+  <QING_DamageLimiter_Tip_Expire_FinalRemoveSelf>Final: remove this hediff</QING_DamageLimiter_Tip_Expire_FinalRemoveSelf>
+  <QING_DamageLimiter_Tip_Expire_GiveHediffs>Give: {0}</QING_DamageLimiter_Tip_Expire_GiveHediffs>
+
+</LanguageData>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Verse;
 using QING_Traits.Components;
 using QING_Traits.ConditionCheckers;
+using QING_Traits.EventSystem;
 
 namespace QING_Traits
 {
@@ -135,9 +136,17 @@ namespace QING_Traits
             // 执念管理器
             Register(2500, GameComponent_BJ_执念管理器.DoTick);
 
+            // === 5000t 频段（约8.3游戏小时）===
+            // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）
+            GlobalBondScanCache.RegisterToScheduler();
+            // 注：RegisterToScheduler 内部已自行执行 Register(5000t, ...)
+            // 同时会调用 BondStageState.ClearAll() 清理静态字典（P1：防止存档污染）
+
             // === 60000t 频段（1游戏天）===
             // 冷却记录清理（PeriodicEventCooldown 过期条目清理）
             Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries);
+            // 事件触发框架：冷却记录清理（EventTriggerState 过期条目清理）
+            Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns);
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {

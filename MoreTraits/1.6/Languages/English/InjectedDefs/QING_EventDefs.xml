@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ============================================================
+	     QING_EventDef 英文翻译（DefInjected 机制）
+	     中文默认写在 Def 的 XML（MoreTraits/1.6/Defs/EventDefs/QING_EventDefs.xml），
+	     英文玩家通过本文件覆盖对应 Def 字段显示英文。
+	     占位符：{PAWN_nameDef} / {PAWN_label}
+	     ============================================================ -->
+
+	<!-- 结婚事件 -->
+	<QING_Event_Marriage.label>Marriage</QING_Event_Marriage.label>
+	<QING_Event_Marriage.description>Personality shift after the wedding: 50% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Marriage.description>
+	<QING_Event_Marriage.choiceTitle>Marriage changes {PAWN_nameDef}</QING_Event_Marriage.choiceTitle>
+	<QING_Event_Marriage.choiceText>After tying the knot, {PAWN_nameDef} feels their personality quietly shifting.</QING_Event_Marriage.choiceText>
+
+	<!-- 亲人离世事件 -->
+	<QING_Event_FamilyDied.label>Death of a Family Member</QING_Event_FamilyDied.label>
+	<QING_Event_FamilyDied.description>Personality shift after the death of a loved one: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_FamilyDied.description>
+	<QING_Event_FamilyDied.choiceTitle>The death of a loved one changes {PAWN_nameDef}</QING_Event_FamilyDied.choiceTitle>
+	<QING_Event_FamilyDied.choiceText>The loss of a loved one hits {PAWN_nameDef} hard. After the grief, their personality quietly shifts.</QING_Event_FamilyDied.choiceText>
+
+	<!-- 初为人母事件 -->
+	<QING_Event_Birth.label>Becoming a Mother</QING_Event_Birth.label>
+	<QING_Event_Birth.description>Personality shift after giving birth: 100% chance for the mother to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Biotech DLC).</QING_Event_Birth.description>
+	<QING_Event_Birth.choiceTitle>New life changes {PAWN_nameDef}</QING_Event_Birth.choiceTitle>
+	<QING_Event_Birth.choiceText>The baby's cries pierce the room. Holding this tiny life, {PAWN_nameDef} feels something quietly reshaping within.</QING_Event_Birth.choiceText>
+
+	<!-- 死而复生事件 -->
+	<QING_Event_Resurrected.label>Back from the Dead</QING_Event_Resurrected.label>
+	<QING_Event_Resurrected.description>Personality shift after resurrection: 20% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Resurrected.description>
+	<QING_Event_Resurrected.choiceTitle>Between life and death, {PAWN_nameDef} changed</QING_Event_Resurrected.choiceTitle>
+	<QING_Event_Resurrected.choiceText>Opening their eyes again, {PAWN_nameDef} cannot say what they saw between life and death. Some things will never be the same.</QING_Event_Resurrected.choiceText>
+
+	<!-- 首次受封骑士事件 -->
+	<QING_Event_KnightTitle.label>Knighted</QING_Event_KnightTitle.label>
+	<QING_Event_KnightTitle.description>Personality shift after first being knighted: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Royalty DLC).</QING_Event_KnightTitle.description>
+	<QING_Event_KnightTitle.choiceTitle>The title of Knight changes {PAWN_nameDef}</QING_Event_KnightTitle.choiceTitle>
+	<QING_Event_KnightTitle.choiceText>As the relic is bestowed, {PAWN_nameDef} hears the Empire's acclaim. From now on, they are no longer just themselves — but a Knight of the Empire.</QING_Event_KnightTitle.choiceText>
+</LanguageData>

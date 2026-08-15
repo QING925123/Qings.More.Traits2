@@ -306,9 +306,8 @@ namespace QING_Traits
             int remaining = TicksUntilNextOutput;
             if (remaining > 0)
             {
-                float remainingHours = remaining / 2500f;
                 sb.Append("\n");
-                sb.Append("QING_TraitMacroScanner_NextOutput".Translate(remainingHours.ToString("F1")));
+                sb.Append("QING_TraitMacroScanner_NextOutput".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(remaining)));
             }
             else
             {

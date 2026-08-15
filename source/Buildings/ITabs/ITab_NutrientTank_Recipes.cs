@@ -128,11 +128,10 @@ namespace QING_Traits
                 if (tank.IsProducing)
                 {
                     float progress = tank.ProgressPercent;
-                    float daysLeft = (selectedRecipe.productionDuration * (1f - progress)) / 60000f;
 
                     listing.Label("QING_NutrientTank_ProductionProgress".Translate(
                         (progress * 100f).ToString("F0") + "%",
-                        daysLeft.ToString("F1")));
+                        TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(selectedRecipe.productionDuration * (1f - progress))));
 
                     // 进度条
                     Rect barRect = listing.GetRect(24f);

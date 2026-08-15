@@ -41,10 +41,20 @@
     <QING_EventCounter_GainedGene>{PAWN} reached count threshold and gained gene: {GENE}</QING_EventCounter_GainedGene>
     <QING_EventCounter_GainedRandomGene>{PAWN} reached count threshold and gained random gene: {GENE}</QING_EventCounter_GainedRandomGene>
 
+    <!-- Remove Trait / Trigger Event & Weather (reward actions + notifications) -->
+    <QING_EventCounter_RemoveTrait>  - Remove trait: {0}</QING_EventCounter_RemoveTrait>
+    <QING_EventCounter_RemovedTrait>{PAWN} reached count threshold and removed trait: {TRAIT}</QING_EventCounter_RemovedTrait>
+    <QING_EventCounter_TriggerEvent>  - Trigger incident: {0}</QING_EventCounter_TriggerEvent>
+    <QING_EventCounter_TriggeredEvent>{PAWN} reached count threshold and triggered incident: {INCIDENT}</QING_EventCounter_TriggeredEvent>
+    <QING_EventCounter_TriggerWeather>  - Trigger weather: {0}</QING_EventCounter_TriggerWeather>
+    <QING_EventCounter_TriggeredWeather>{PAWN} reached count threshold and triggered weather: {WEATHER}</QING_EventCounter_TriggeredWeather>
+
     <!-- Weapon Upgrade Base Configuration -->
     <!-- Note: Weapon upgrade message texts should be configured directly in HediffDef XML, supports {parameter} placeholders -->
     <QING_WeaponUpgrade_SlotPrimary>Primary</QING_WeaponUpgrade_SlotPrimary>
     <QING_WeaponUpgrade_SlotSecondary>Secondary</QING_WeaponUpgrade_SlotSecondary>
     <QING_EventCounter_RewardWeaponUpgrade>  - Weapon upgrade({0}): +{1} quality</QING_EventCounter_RewardWeaponUpgrade>
+    <!-- Next stage reward (NextStage universal type) -->
+    <QING_EventCounter_RewardNextStage>  - Next stage: → {0}</QING_EventCounter_RewardNextStage>
 
 </LanguageData>

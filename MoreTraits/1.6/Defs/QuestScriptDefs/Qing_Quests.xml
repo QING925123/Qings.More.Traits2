@@ -1,45 +1,63 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
+  <!-- ================================================================
+       任务变体·一：解救特殊囚犯（保底 SR）
+       保底 1 个 SR+ 特性，最多抽取 3 个（100% / 30% / 10%）
+       定位：入门级常规解救 · 阵地：标准哨所
+       ================================================================ -->
   <QuestScriptDef>
     <defName>QING_Quest_GiftedPrisoner</defName>
-    <rootSelectionWeight>1.0</rootSelectionWeight>
+    <!-- 显示名/描述仅供设置页"任务"列表展示，不影响游戏内任务实际生成名（由 questNameRules 决定） -->
+    <label>解救&lt;color=#9C30FF&gt;特殊囚犯&lt;/color&gt;</label>
+    <description>击败守卫并解救一名身怀稀有生物特性的囚犯，对方会出于感激加入你的殖民地。该个体至少携带一个史诗级别以上(SR)级特性。</description>
+    <rootSelectionWeight>0.6</rootSelectionWeight>
     <rootMinPoints>0</rootMinPoints>
     <defaultChallengeRating>3</defaultChallengeRating>
     <expireDaysRange allowViolentQuests="true">10~20</expireDaysRange>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->我们拦截到了一段加密通讯。[siteFaction_name] 的人正囚禁着一名被他们称为“[gifted_nameFull]”的个体。据信此人携带有一种极其罕见的“生物特性”，具有极高的科研或实战价值。&#xA;&#xA;目前的关押地点位于 [site_label]。如果你能成功击溃在那里的守卫并解救 [gifted_nameDef]，[gifted_pronoun] 会出于感激加入你的殖民地。</li>
+        <li>questDescription->我们拦截到一段来自 [siteFaction_name] 的加密通讯。情报显示，被囚禁于 [site_label] 的“[gifted_nameFull]”身上寄宿着至少一个史诗(SR)级的生物特性，血脉中或许还潜藏着更多——传说(SSR)乃至异常(UR)级的特征也并非不可能。&#xA;&#xA;档案评估：该个体至少携带 1 个特性，最多有机会获得 3 个。若能击溃那里的守卫并解救 [gifted_nameDef]，[gifted_pronoun] 将出于感激加入你的殖民地。</li>
+        <li>questDescription->我们的内线传来了消息：[siteFaction_name] 最近在 [site_label] 关押了一个来历不凡的囚犯——[gifted_nameFull]。据称此人天生携带至少一个史诗(SR)级生物特性，体内甚至可能埋藏着更高稀有度的潜力。&#xA;&#xA;内线评估：该个体至少可挖出 1 个特性，运气好的话最多能获得 3 个。若能救出 [gifted_nameDef]，[gifted_pronoun] 愿意以加入殖民地作为回报。</li>
+        <li>questDescription->殖民地研究院提交了一份评估报告：根据遥感扫描，[site_label] 的 [siteFaction_name] 据点内存在一个高价值个体——[gifted_nameFull]。数据分析显示其携带至少一个史诗(SR)级生物特性，并有一定概率伴随更多稀有特性。&#xA;&#xA;研究院评估：该个体至少携带 1 个特性，最多有机会获得 3 个。建议派遣小队前往解救，成功后 [gifted_nameDef] 有望成为殖民地的重要成员。</li>
       </rulesStrings>
     </questDescriptionRules>
     <questNameRules>
       <rulesStrings>
-        <li>questName->解救天赋异禀者：[gifted_nameDef]</li>
-        <li>questName->罕见特性：[gifted_nameDef]</li>
-        <li>questName->[gifted_nameDef]的求救</li>
+        <li>questName->解救&lt;color=#9C30FF&gt;天赋异禀者&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->囚笼中的&lt;color=#9C30FF&gt;稀世之才&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->[gifted_nameDef] 的求救信号</li>
+        <li>questName->情报：&lt;color=#9C30FF&gt;天才&lt;/color&gt;身陷囹圄</li>
+        <li>questName->越狱协助：[gifted_nameDef]</li>
+        <li>questName->被觊觎的&lt;color=#9C30FF&gt;天赋&lt;/color&gt;：[gifted_nameDef]</li>
       </rulesStrings>
     </questNameRules>
     <root Class="QuestNode_Sequence">
       <nodes>
+        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
+        <li Class="QuestNode_Multiply">
+          <value1>$points</value1>
+          <value2>2.0</value2>
+          <storeAs>points</storeAs>
+        </li>
         <li Class="QuestNode_GetMap" />
 
         <!-- 1. 寻找敌对派系 -->
-        <li Class="QuestNode_GetFaction">
+        <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
           <allowEnemy>true</allowEnemy>
           <allowNeutral>false</allowNeutral>
           <allowAlly>false</allowAlly>
           <storeAs>enemyFaction</storeAs>
+          <minTechLevel>Industrial</minTechLevel>
         </li>
 
-        <!-- (已移除) 手动生成小人逻辑 -->
-
-        <!-- 3. 定义地点：哨所 + 监狱 -->
+        <!-- 3. 定义地点：标准哨所 + 监狱 -->
         <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
           <storeAs>sitePartDefs</storeAs>
           <storeFactionAs>siteFaction</storeFactionAs>
           <sitePartsTags>
-            <li><tag>Outpost</tag></li>
-            <li><tag>PrisonerWillingToJoin</tag></li>
+            <li><tag>QING_Site_Outpost</tag></li>
+            <li><tag>QING_Site_PrisonerCenter</tag></li>
           </sitePartsTags>
         </li>
 
@@ -65,10 +83,279 @@
           <tile>$siteTile</tile>
         </li>
 
-        <!-- 新增：增强已生成的囚犯 -->
+        <!-- 增强已生成的囚犯：保底 SR+，至多 3 次抽取 -->
         <li Class="QING_Traits.QuestNode_EnhancePrisoner">
           <site>$site</site>
           <storeAs>gifted</storeAs>
+          <minTier>SR</minTier>
+          <rollChances>
+            <li>1.0</li>
+            <li>0.3</li>
+            <li>0.1</li>
+          </rollChances>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <!-- 7. 绑定奖励与解救加入逻辑 -->
+        <li Class="QuestNode_AddPawnReward">
+          <pawn>$gifted</pawn>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <rewardDetailsHidden>true</rewardDetailsHidden>
+        </li>
+
+        <!-- 8. 成功反馈 -->
+        <li Class="QuestNode_Signal">
+          <inSignal>gifted.LeftMap</inSignal>
+          <node Class="QuestNode_End">
+            <outcome>Success</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <!-- 9. 超时失败 -->
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(15,30)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ================================================================
+       任务变体·二：解救特殊囚犯（保底 SSR）
+       保底 1 个 SSR+ 特性，最多抽取 2 个（100% / 20% 追加 UR）
+       定位：进阶·敌营秘密实验室 · 阵地：强化哨所 + 炮塔
+       ================================================================ -->
+  <QuestScriptDef>
+    <defName>QING_Quest_GiftedPrisoner_SSR</defName>
+    <label>解救&lt;color=#FFA600&gt;特殊囚犯&lt;/color&gt;</label>
+    <description>从敌人的秘密基地中解救一名身怀传说(SSR)级生物特性的改造体囚犯，对方会出于感激加入你的殖民地。该个体至少携带一个传说级别以上(SSR)级特性。</description>
+    <rootSelectionWeight>0.1</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <defaultChallengeRating>5</defaultChallengeRating>
+    <expireDaysRange allowViolentQuests="true">12~18</expireDaysRange>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->一份标注着「绝密」的实验室档案流入了我们的情报网：在 [siteFaction_name] 位于 [site_label] 的秘密基地中，封存着一个代号为“[gifted_nameFull]”的传说级改造体。据传其躯体内寄宿着至少一个传说(SSR)级生物特性，更深处甚至可能潜藏着异常(UR)级的奇迹。&#xA;&#xA;档案评估：该个体至少携带 1 个特性，最多有机会获得 2 个。此基地守备严密，请务必做好万全准备。若成功解救，[gifted_nameDef] 将出于感激加入你的殖民地。</li>
+        <li>questDescription->一名从 [siteFaction_name] 实验室叛逃的研究员向我们的代表递交了证词：他们曾在 [site_label] 的秘密基地参与过一项围绕 [gifted_nameFull] 展开的改造项目，成果是至少一个传说(SSR)级生物特性，其数据在异常(UR)级方向也显示出了可能性。&#xA;&#xA;研究员评估：该个体至少携带 1 个特性，最多有机会获得 2 个。基地守备森严，建议多带人手。解救成功后，[gifted_nameDef] 会出于感激加入你的殖民地。</li>
+        <li>questDescription->我们在黑市花大价钱买到了一条情报：有人正在 [site_label] 兜售一份“传说级改造体”的关押坐标，目标直指 [gifted_nameFull]。情报显示该个体携带至少一个传说(SSR)级生物特性，其体内存在异常(UR)级的潜质。&#xA;&#xA;情报评估：该个体至少携带 1 个特性，最多有机会获得 2 个。消息称该基地防卫严密，但高风险往往伴随高回报。成功解救后，[gifted_nameDef] 将加入你的殖民地。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->代号「&lt;color=#FFA600&gt;传说&lt;/color&gt;」：[gifted_nameDef]</li>
+        <li>questName->被封存的&lt;color=#FFA600&gt;奇迹&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->&lt;color=#FFA600&gt;传说之躯&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->实验室深处的机密：[gifted_nameDef]</li>
+        <li>questName->回收行动：目标 [gifted_nameDef]</li>
+        <li>questName->&lt;color=#FFA600&gt;传说&lt;/color&gt;不灭：[gifted_nameDef]</li>
+      </rulesStrings>
+    </questNameRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
+        <li Class="QuestNode_Multiply">
+          <value1>$points</value1>
+          <value2>2.0</value2>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="QuestNode_GetMap" />
+
+        <!-- 1. 寻找敌对派系 -->
+        <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
+          <allowEnemy>true</allowEnemy>
+          <allowNeutral>false</allowNeutral>
+          <allowAlly>false</allowAlly>
+          <storeAs>enemyFaction</storeAs>
+          <minTechLevel>Industrial</minTechLevel>
+        </li>
+
+        <!-- 3. 定义地点：强化哨所 + 炮塔 + 监狱 -->
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>QING_Site_Outpost_Strong</tag></li>
+            <li><tag>QING_Site_Turrets</tag></li>
+            <li><tag>QING_Site_PrisonerCenter</tag></li>
+          </sitePartsTags>
+        </li>
+
+        <!-- 4. 获取地点格子 -->
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <!-- 5. 整合参数 -->
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <li Class="QuestNode_GenerateSite">
+          <storeAs>site</storeAs>
+          <sitePartsParams>$sitePartsParams</sitePartsParams>
+          <faction>$siteFaction</faction>
+          <tile>$siteTile</tile>
+        </li>
+
+        <!-- 增强已生成的囚犯：保底 SSR+，至多 2 次抽取（20% 追加 UR） -->
+        <li Class="QING_Traits.QuestNode_EnhancePrisoner">
+          <site>$site</site>
+          <storeAs>gifted</storeAs>
+          <minTier>SSR</minTier>
+          <rollChances>
+            <li>1.0</li>
+            <li>0.2</li>
+          </rollChances>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <!-- 7. 绑定奖励与解救加入逻辑 -->
+        <li Class="QuestNode_AddPawnReward">
+          <pawn>$gifted</pawn>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <rewardDetailsHidden>true</rewardDetailsHidden>
+        </li>
+
+        <!-- 8. 成功反馈 -->
+        <li Class="QuestNode_Signal">
+          <inSignal>gifted.LeftMap</inSignal>
+          <node Class="QuestNode_End">
+            <outcome>Success</outcome>
+            <sendStandardLetter>true</sendStandardLetter>
+          </node>
+        </li>
+
+        <!-- 9. 超时失败 -->
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(15,30)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+
+        <li Class="QuestNode_NoWorldObject">
+          <worldObject>$site</worldObject>
+          <node Class="QuestNode_End" />
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ================================================================
+       任务变体·三：解救特殊囚犯（保底 UR）
+       保底必然 1 个 UR 特性（池子极小，不再追加）
+       定位：稀有·最高警戒下的异常级究极样本 · 阵地：重兵要塞 + 炮塔
+       ================================================================ -->
+  <QuestScriptDef>
+    <defName>QING_Quest_GiftedPrisoner_UR</defName>
+    <label>解救&lt;color=#FF3030&gt;特殊囚犯&lt;/color&gt;</label>
+    <description>突破重兵把守的绝密设施，解救一名身怀异常(UR)级生物特性的究极样本囚犯，对方会出于感激加入你的殖民地。该个体必然携带一个异常(UR)级特性。</description>
+    <rootSelectionWeight>0.01</rootSelectionWeight>
+    <rootMinPoints>1000</rootMinPoints>
+    <defaultChallengeRating>6</defaultChallengeRating>
+    <expireDaysRange allowViolentQuests="true">15~25</expireDaysRange>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->我们的深空监听站截获了一段高度加密的信号，其内容直指 [siteFaction_name] 位于 [site_label] 的绝密设施。那里关押着一个在全部档案中仅存孤例的个体——[gifted_nameFull]。情报确认：其体内必然寄宿着至少一个异常(UR)级生物特性，这是穷尽整颗行星都难以再现的究极样本。&#xA;&#xA;该设施处于最高警戒状态，守卫力量远超寻常。若你能突破防线将其带回，[gifted_nameDef] 将出于感激加入你的殖民地。</li>
+        <li>questDescription->潜伏在 [siteFaction_name] 高层的探员冒着暴露风险送出密报：[site_label] 的绝密设施内关押着 [gifted_nameFull]——一个在全部档案中仅存孤例的个体。探员确认，其体内必然寄宿着至少一个异常(UR)级生物特性，这是价值无法估量的究极样本。&#xA;&#xA;密报警告：该设施处于最高警戒状态，守卫规模非同寻常。若你能突破防线将其带回，[gifted_nameDef] 将出于感激加入你的殖民地。</li>
+        <li>questDescription->我们的天眼网络在例行扫描中锁定了一处异常信号源：[siteFaction_name] 位于 [site_label] 的设施对内部信息实施了最高级别的屏蔽，这种保密等级在整个行星历史上都极为罕见。联合分析确认，那里关押着 [gifted_nameFull]——一个必然携带至少一个异常(UR)级生物特性的究极样本。&#xA;&#xA;分析报告：该设施守备力量远超寻常，行动风险极高。若能成功解救，[gifted_nameDef] 将出于感激加入你的殖民地。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->深渊中的&lt;color=#FF3030&gt;奇迹&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->唯一的&lt;color=#FF3030&gt;异常&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->&lt;color=#FF3030&gt;究极样本&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->异常信号源：[gifted_nameDef]</li>
+        <li>questName->最高警戒：劫出 [gifted_nameDef]</li>
+        <li>questName->深空&lt;color=#FF3030&gt;奇迹&lt;/color&gt;：[gifted_nameDef]</li>
+      </rulesStrings>
+    </questNameRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
+        <li Class="QuestNode_Multiply">
+          <value1>$points</value1>
+          <value2>2.0</value2>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="QuestNode_GetMap" />
+
+        <!-- 1. 寻找敌对派系 -->
+        <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
+          <allowEnemy>true</allowEnemy>
+          <allowNeutral>false</allowNeutral>
+          <allowAlly>false</allowAlly>
+          <storeAs>enemyFaction</storeAs>
+          <minTechLevel>Industrial</minTechLevel>
+        </li>
+
+        <!-- 3. 定义地点：重兵要塞 + 炮塔 + 监狱 -->
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>QING_Site_Outpost_Fortress</tag></li>
+            <li><tag>QING_Site_Turrets</tag></li>
+            <li><tag>QING_Site_PrisonerCenter</tag></li>
+          </sitePartsTags>
+        </li>
+
+        <!-- 4. 获取地点格子 -->
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <!-- 5. 整合参数 -->
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <li Class="QuestNode_GenerateSite">
+          <storeAs>site</storeAs>
+          <sitePartsParams>$sitePartsParams</sitePartsParams>
+          <faction>$siteFaction</faction>
+          <tile>$siteTile</tile>
+        </li>
+
+        <!-- 增强已生成的囚犯：保底 UR，仅 1 次抽取 -->
+        <li Class="QING_Traits.QuestNode_EnhancePrisoner">
+          <site>$site</site>
+          <storeAs>gifted</storeAs>
+          <minTier>UR</minTier>
+          <rollChances>
+            <li>1.0</li>
+          </rollChances>
         </li>
 
         <li Class="QuestNode_SpawnWorldObjects">

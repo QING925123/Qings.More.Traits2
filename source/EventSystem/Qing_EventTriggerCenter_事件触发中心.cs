@@ -1,0 +1,321 @@
+using System;
+using System.Collections.Generic;
+using Verse;
+using RimWorld;
+
+namespace QING_Traits.EventSystem
+{
+    /// <summary>
+    /// 事件触发中心（Qing_EventTriggerCenter）
+    ///
+    /// 【定位】
+    /// 事件触发框架的统一入口。未来的事件补丁（EventPatches/ 文件夹）拦截游戏原生事件后，
+    /// 只需要调用本中心一行代码即可触发对应的 QING_EventDef 并发放奖励。
+    ///
+    /// 【事件补丁标准写法】（模板见 EventPatches/EventPatches_开发模板.cs）
+    ///     [HarmonyPatch(typeof(XXX), "YYY")]
+    ///     public static class Patch_结婚事件
+    ///     {
+    ///         public static void Postfix(Pawn a, Pawn b)
+    ///         {
+    ///             Qing_EventTriggerCenter.TryTrigger(a, "QING.Event.Marriage");
+    ///             Qing_EventTriggerCenter.TryTrigger(b, "QING.Event.Marriage");
+    ///         }
+    ///     }
+    ///
+    /// 【触发流程】
+    ///     1. 按 key 查 DefDatabase&lt;QING_EventDef&gt;（查不到 → 日志警告，放行）
+    ///     2. 检查 enabled 总开关
+    ///     3. 概率判定（MPSafeRandom.Chance，联机确定性）
+    ///     4. 冷却判定（GameComponent_EventTriggerState）
+    ///     5. 每人一生一次判定（oncePerPawn）
+    ///     6. 执行奖励列表（QING_TraitRewardExecutor.ExecuteRewardList，桥接通用奖励执行器）
+    ///     7. 发送通知（信函/浮动消息）
+    ///     8. 记录触发状态（冷却 + 每人一次）
+    /// </summary>
+    public static class Qing_EventTriggerCenter
+    {
+        /// <summary>
+        /// 事件 Def 缓存：key → QING_EventDef
+        /// 首次触发时构建，之后 O(1) 查询，避免每次遍历 DefDatabase 做字符串比较
+        /// （QING_EventDef 是静态 Def，运行期不会新增，缓存一次即可）
+        /// </summary>
+        private static Dictionary<string, QING_EventDef> defCache;
+
+        /// <summary>
+        /// 按 key 查询事件 Def（带缓存）
+        /// </summary>
+        private static QING_EventDef GetEventDef(string eventKey)
+        {
+            if (defCache == null)
+            {
+                defCache = [];
+                foreach (var def in DefDatabase<QING_EventDef>.AllDefs)
+                {
+                    // 防御：key 为空或重复时跳过，避免缓存冲突
+                    if (!string.IsNullOrEmpty(def.key) && !defCache.ContainsKey(def.key))
+                    {
+                        defCache[def.key] = def;
+                    }
+                }
+            }
+            return defCache.TryGetValue(eventKey, out var result) ? result : null;
+        }
+
+        /// <summary>
+        /// 简化触发入口：目标小人同时作为 traitHolder 与 organizer，地图自动从 Pawn 获取
+        /// 适用于绝大多数单目标事件（结婚、出生、家人死亡、招募、复活等）
+        /// </summary>
+        /// <param name="pawn">事件涉及的小人</param>
+        /// <param name="eventKey">事件标识（对应 QING_EventDef.key）</param>
+        /// <returns>是否成功触发</returns>
+        public static bool TryTrigger(Pawn pawn, string eventKey)
+        {
+            if (pawn == null) return false;
+            return TryTrigger(pawn, pawn, pawn.MapHeld, eventKey);
+        }
+
+        /// <summary>
+        /// 完整触发入口：可分别指定 traitHolder（奖励持有者）与 organizer（发起者）与地图
+        /// 适用于事件涉及多个角色、且需要区分发起者与受益者的场景
+        /// （例如"A 的家人去世"事件里，traitHolder 是 A，organizer 可传事件发起者或同为 A）
+        /// </summary>
+        /// <param name="traitHolder">奖励持有者（奖励 target=Self/AllColonists 等的解析基准）</param>
+        /// <param name="organizer">组织/发起者（奖励 target=Organizer/AllParticipants 等用）</param>
+        /// <param name="map">地图上下文（奖励 target=AllColonists 等用；可传 null 自动兜底）</param>
+        /// <param name="eventKey">事件标识（对应 QING_EventDef.key）</param>
+        /// <returns>是否成功触发</returns>
+        public static bool TryTrigger(Pawn traitHolder, Pawn organizer, Map map, string eventKey)
+        {
+            // ---- 0. 空值防护 ----
+            if (traitHolder == null || string.IsNullOrEmpty(eventKey)) return false;
+
+            // ---- 1. 查找事件 Def（走缓存，O(1)） ----
+            QING_EventDef eventDef = GetEventDef(eventKey);
+            if (eventDef == null)
+            {
+                LogUtil.Warning($"[QING_EventSystem] 未找到事件定义: {eventKey}");
+                return false;
+            }
+
+            // ---- 2. 总开关 ----
+            if (!eventDef.enabled) return false;
+
+            // ---- 2.1 DLC 要求拦截：所需 DLC 未激活时直接不触发（防御，避免依赖缺失）----
+            // 注意：ModsConfig.IsActive 只认完整 packageId（如 "Ludeon.RimWorld.Biotech"），
+            // XML 里配的短名（"Biotech"/"Royalty"）必须经 IsDlcActive 映射后才能正确判断。
+            if (!eventDef.requiredDlc.NullOrEmpty() && !IsDlcActive(eventDef.requiredDlc)) return false;
+
+            // ---- 2.5 设置页面的"事件控制"开关（Qing_Mod 设置 → 事件控制 → 游戏事件/QING事件）
+            //      未在设置中操作过的事件默认启用（IsEventEnabled 默认 true）；
+            //      Settings 空时视为启用（防御，不阻断事件）
+            if (Qing_Mod.Settings?.IsEventEnabled(eventDef.defName) == false) return false;
+
+            // ---- 3. 概率判定（联机确定性随机） ----
+            if (!MPSafeRandom.Chance(eventDef.chance, traitHolder, "Event_" + eventDef.defName)) return false;
+
+            // ---- 4. 冷却判定 ----
+            if (eventDef.cooldownTicks > 0 && !EventTriggerStateUtility.CanTrigger(eventKey, traitHolder)) return false;
+
+            // ---- 5. 每人一生一次判定 ----
+            if (eventDef.oncePerPawn && EventTriggerStateUtility.HasTriggeredOnce(eventKey, traitHolder)) return false;
+
+            // ---- 6. 特性三选一流程（发信可延迟，替代固定 rewards） ----
+            if (eventDef.useTraitChoices)
+            {
+                return TrySendTraitChoiceLetter(eventDef, traitHolder, eventKey);
+            }
+
+            // ---- 6b. 执行奖励列表（普通流程，桥接通用奖励执行器） ----
+            Map effectiveMap = map ?? traitHolder.MapHeld;
+            QING_TraitRewardExecutor.ExecuteRewardList(
+                eventDef.rewards,
+                traitHolder,
+                organizer ?? traitHolder,
+                effectiveMap);
+
+            // ---- 7. 发送通知（信函优先，其次浮动消息；两者均为翻译 key） ----
+            SendEventNotification(eventDef, traitHolder);
+
+            // ---- 8. 记录触发状态 ----
+            RecordTriggerState(eventDef, eventKey, traitHolder);
+
+            if (Qing_Mod.Settings?.ShowDebugLog == true)
+            {
+                LogUtil.Message($"[QING_EventSystem] 事件触发: {eventKey} → {traitHolder.LabelShort}");
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 特性三选一流程：抽取候选 → 发一封信（可延迟）→ 玩家点开弹窗选择
+        /// 发信即记录触发状态（锁定冷却/每人一次），防止重复发信
+        /// </summary>
+        private static bool TrySendTraitChoiceLetter(QING_EventDef eventDef, Pawn pawn, string eventKey)
+        {
+            // ---- 抽取候选特性（全特性/commonality 权重，支持白名单限定池） ----
+            var choices = Qing_EventTraitChoicesHelper.GenerateCandidates(
+                pawn, eventDef.traitChoicesCount, eventDef.choiceOnlyQINGTraits, eventDef.choiceTraitPool);
+            if (choices.Count == 0)
+            {
+                LogUtil.Warning($"[QING_EventSystem] 事件 {eventKey} 无可选特性候选（commonality 均为0或与现有特性冲突）");
+                return false;
+            }
+
+            // ---- 发信即锁定触发状态（冷却 + 每人一生一次） ----
+            RecordTriggerState(eventDef, eventKey, pawn);
+
+            // ---- 随机选择模式（设置勾选）：不弹三选一对话框，直接随机发放并发结果信 ----
+            if (Qing_Mod.Settings?.RandomTraitSelection == true)
+            {
+                return ExecuteRandomTraitSelection(eventDef, pawn, choices);
+            }
+
+            // ---- 信封标题与正文（直接文本：默认中文写于 Def XML，英文由 InjectedDefs 覆盖；
+            //      Formatted 只替换 {PAWN_nameDef} 等占位符，不做 key 翻译） ----
+            string title = eventDef.choiceTitle.NullOrEmpty()
+                ? ""
+                : new TaggedString(eventDef.choiceTitle).Formatted(pawn.Named("PAWN")).Resolve();
+            string text = eventDef.choiceText.NullOrEmpty()
+                ? ""
+                : new TaggedString(eventDef.choiceText).Formatted(pawn.Named("PAWN")).Resolve();
+
+            // ---- 创建并发送信件 ----
+            var letter = QING_EventTraitLetter.Create(pawn, choices, eventKey, eventDef.choiceAllowCancel, title, text);
+            if (letter == null) return false;
+
+            Find.LetterStack.ReceiveLetter(letter);
+
+            if (Qing_Mod.Settings?.ShowDebugLog == true)
+            {
+                LogUtil.Message($"[QING_EventSystem] 事件触发(特性三选一): {eventKey} → {pawn.LabelShort}，候选 {choices.Count} 个");
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 随机选择模式：设置勾选"随机选择"后，不再弹三选一对话框，
+        /// 直接从候选里随机选一个特性发放（桥接通用奖励执行器），
+        /// 并发一封信告知玩家事件后获得了什么特性。
+        /// </summary>
+        private static bool ExecuteRandomTraitSelection(QING_EventDef eventDef, Pawn pawn, List<Trait> choices)
+        {
+            try
+            {
+                // ---- 随机选一个候选（联机确定性随机） ----
+                var chosen = MPSafeRandom.SelectFromList(choices, pawn, "EventRandom_" + eventDef.defName);
+                if (chosen?.def == null) return false;
+
+                // ---- 桥接通用奖励执行器发放特性 ----
+                var rewards = new List<TraitRewardConfig>
+                {
+                    new() {
+                        rewardType = TraitRewardType.TraitGive,
+                        target = TraitRewardTarget.Self,
+                        traitDef = chosen.def,
+                        traitDegree = chosen.Degree
+                    }
+                };
+                QING_TraitRewardExecutor.ExecuteRewardListSimple(rewards, pawn);
+
+                // ---- 发结果信：复用每事件的 choiceTitle/choiceText（美化文案），无需额外编辑 ----
+                // 标题 = choiceTitle（为空时回退事件 label）
+                // 正文 = choiceText + "获得特性：XXX"
+                string title = eventDef.choiceTitle.NullOrEmpty()
+                    ? (eventDef.label.NullOrEmpty() ? eventDef.defName : eventDef.label)
+                    : new TaggedString(eventDef.choiceTitle).Formatted(pawn.Named("PAWN")).Resolve();
+
+                string text = eventDef.choiceText.NullOrEmpty()
+                    ? ""
+                    : new TaggedString(eventDef.choiceText).Formatted(pawn.Named("PAWN")).Resolve();
+                string gainedLine = "QING_Event_RandomTraitGained".Translate(chosen.LabelCap);
+
+                text = text.NullOrEmpty() ? gainedLine : text + "\n\n" + gainedLine;
+
+                // 使用原版正面蓝信，展示事件结果
+                Find.LetterStack.ReceiveLetter(title, text, LetterDefOf.PositiveEvent, new LookTargets(pawn));
+
+                if (Qing_Mod.Settings?.ShowDebugLog == true)
+                {
+                    LogUtil.Message($"[QING_EventSystem] 事件触发(随机选择): {eventDef.key} → {pawn.LabelShort} 获得特性 {chosen.LabelCap}");
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_EventSystem] 事件随机选择执行异常: {ex.Message}\n{ex.StackTrace}");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 记录事件触发状态（冷却 + 每人一生一次）
+        /// </summary>
+        private static void RecordTriggerState(QING_EventDef eventDef, string eventKey, Pawn pawn)
+        {
+            if (eventDef.cooldownTicks > 0)
+            {
+                EventTriggerStateUtility.SetCooldown(eventKey, pawn, eventDef.cooldownTicks);
+            }
+            if (eventDef.oncePerPawn)
+            {
+                EventTriggerStateUtility.RecordOnce(eventKey, pawn);
+            }
+        }
+
+        /// <summary>
+        /// 事件通知发送（翻译 key 语义，符合项目本地化规范）
+        /// 优先发送信函（letterTitleKey + letterTextKey），否则发送浮动消息（messageText 视为翻译 key）
+        /// </summary>
+        private static void SendEventNotification(QING_EventDef eventDef, Pawn pawn)
+        {
+            if (eventDef == null || pawn == null) return;
+
+            try
+            {
+                // ---- 信函分支：letterTitleKey + letterTextKey 均在 Keyed 文件中定义 ----
+                if (!string.IsNullOrEmpty(eventDef.letterTitleKey) && !string.IsNullOrEmpty(eventDef.letterTextKey))
+                {
+                    QING_TraitRewardExecutor.SendNotification(
+                        null, null, pawn, eventDef.letterTitleKey, eventDef.letterTextKey, eventDef.defName);
+                    return;
+                }
+
+                // ---- 浮动消息分支：messageText 是翻译 key，显示时自动本地化 ----
+                if (!string.IsNullOrEmpty(eventDef.messageText))
+                {
+                    string localized = eventDef.messageText.Translate(pawn.Named("PAWN")).Resolve();
+                    Messages.Message(localized, new LookTargets(pawn),
+                        QING_TraitRewardExecutor.ResolveMessageType(eventDef.messageType));
+                }
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning($"[QING_EventSystem] 事件通知发送异常: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// 判断指定 DLC 是否激活（兼容短名与完整 packageId）
+        /// 短名映射：Biotech/Royalty/Ideology/Anomaly/Odyssey → Ludeon.RimWorld.XXX
+        /// （ModsConfig.IsActive 只认完整 packageId，直接传 "Biotech" 会永远返回 false，
+        ///   导致 requiredDlc 配置的事件被静默拦截）
+        /// </summary>
+        private static bool IsDlcActive(string dlcId)
+        {
+            if (dlcId.NullOrEmpty()) return true;
+
+            string packageId = dlcId switch
+            {
+                "Biotech" => "Ludeon.RimWorld.Biotech",
+                "Royalty" => "Ludeon.RimWorld.Royalty",
+                "Ideology" => "Ludeon.RimWorld.Ideology",
+                "Anomaly" => "Ludeon.RimWorld.Anomaly",
+                "Odyssey" => "Ludeon.RimWorld.Odyssey",
+                _ => dlcId
+            };
+            return ModsConfig.IsActive(packageId);
+        }
+    }
+}

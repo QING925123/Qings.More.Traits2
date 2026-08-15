@@ -10,6 +10,187 @@ using Verse.AI;
 
 namespace QING_Traits
 {
+    #region P0修复：护盾联机同步基础设施（纯反射桥接，编译期无MP强依赖）
+    /// <summary>
+    /// 反射桥接：动态访问Multiplayer模组的API，即使玩家未安装MP也可正常编译运行
+    /// 参考：MP-Race-Compatibility-Plus 的 MpRuntimeInfo 符号解析思路
+    /// </summary>
+    internal static class ShieldMpBridge
+    {
+        private static bool _initialized;
+        private static bool _mpEnabled;
+
+        // MP API 反射缓存（按 rwmt/Multiplayer 源码的精确路径）
+        private static System.Reflection.PropertyInfo _piEnabled;           // Multiplayer.API.MP.enabled
+        private static System.Reflection.PropertyInfo _piIsInMultiplayer;   // Multiplayer.API.MP.IsInMultiplayer
+        private static System.Reflection.PropertyInfo _piIsExecutingSync;   // Multiplayer.API.MP.IsExecutingSyncCommand
+        private static System.Reflection.MethodInfo _miRegisterSyncMethod;  // Multiplayer.API.MP.RegisterSyncMethod<...>(...)
+        private static Type _syncWorkerType;                                // SyncWorker（RegisterSyncMethod的返回类型）
+        private static System.Reflection.MethodInfo _miSetContext;          // syncWorker.SetContext(SyncContext)
+        private static System.Reflection.MethodInfo _miCancelIfAnyArgNull;  // syncWorker.CancelIfAnyArgNull()
+        private static object _syncContextCurrentMap;                       // SyncContext.CurrentMap 枚举值（=1）
+
+        /// <summary>延迟一次性初始化：检测MP程序集是否存在，并缓存符号引用</summary>
+        private static void EnsureInitialized()
+        {
+            if (_initialized) return;
+            _initialized = true;
+
+            try
+            {
+                // 1. 定位MP核心类型：Multiplayer.API.MP
+                Type mpType = null;
+                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    mpType = asm.GetType("Multiplayer.API.MP", throwOnError: false);
+                    if (mpType != null) break;
+                }
+                if (mpType == null) return; // 玩家未安装MP模组，静默跳过
+
+                // 2. 反射取属性/方法
+                _piEnabled = mpType.GetProperty("enabled", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+                _piIsInMultiplayer = mpType.GetProperty("IsInMultiplayer", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+                _piIsExecutingSync = mpType.GetProperty("IsExecutingSyncCommand", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+
+                // RegisterSyncMethod 是泛型方法，我们取它的所有泛型定义，后续通过MakeGenericMethod来构造具体签名
+                foreach (var mi in mpType.GetMethods(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public))
+                {
+                    if (mi.Name == "RegisterSyncMethod" && mi.IsGenericMethodDefinition)
+                    {
+                        var parms = mi.GetParameters();
+                        // 我们需要的是参数是 Delegate 的那个重载（MP官方推荐，避免方法签名匹配歧义）
+                        if (parms.Length == 1 && parms[0].ParameterType == typeof(Delegate))
+                        {
+                            _miRegisterSyncMethod = mi;
+                            break;
+                        }
+                    }
+                }
+
+                // 3. 定位返回类型 SyncWorker 及其链式配置方法
+                _syncWorkerType = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(a => a.GetType("Multiplayer.API.SyncWorker", throwOnError: false))
+                    .FirstOrDefault(t => t != null);
+                if (_syncWorkerType != null)
+                {
+                    _miSetContext = _syncWorkerType.GetMethod("SetContext", [Type.GetType("Multiplayer.API.SyncContext, Multiplayer") ?? typeof(int)]);
+                    _miCancelIfAnyArgNull = _syncWorkerType.GetMethod("CancelIfAnyArgNull", Type.EmptyTypes);
+                }
+
+                // 4. SyncContext 枚举值：CurrentMap = 1（MP源码定义，是最常用的上下文）
+                Type syncContextType = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(a => a.GetType("Multiplayer.API.SyncContext", throwOnError: false))
+                    .FirstOrDefault(t => t != null);
+                if (syncContextType != null)
+                    _syncContextCurrentMap = Enum.ToObject(syncContextType, 1); // 1 = CurrentMap
+
+                // 5. 检测一次 MP.enabled（确认API真的可用）
+                if (_piEnabled != null)
+                    _mpEnabled = true;
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning($"[QING_Shield_MP] 桥接初始化失败（不影响单机）: {ex.Message}");
+                _mpEnabled = false;
+            }
+        }
+
+        /// <summary>玩家是否安装了 Multiplayer 模组</summary>
+        public static bool Enabled { get { EnsureInitialized(); return _mpEnabled; } }
+
+        /// <summary>当前是否在联机会话中</summary>
+        public static bool IsInMultiplayer
+        {
+            get
+            {
+                EnsureInitialized();
+                try { return _piIsInMultiplayer?.GetValue(null) is true; } catch { return false; }
+            }
+        }
+
+        /// <summary>当前是否正在重放同步命令（用于防止重入同步）</summary>
+        public static bool IsExecutingSyncCommand
+        {
+            get
+            {
+                EnsureInitialized();
+                try { return _piIsExecutingSync?.GetValue(null) is true; } catch { return false; }
+            }
+        }
+
+        /// <summary>
+        /// 注册一个同步方法（静态方法）。失败时静默降级，不影响单机运行。
+        /// </summary>
+        /// <param name="methodDelegate">要注册的静态方法委托（必须是Action/Action{T}/Action{T1,T2}...）</param>
+        public static void RegisterSyncMethod(Delegate methodDelegate)
+        {
+            EnsureInitialized();
+            if (!_mpEnabled || _miRegisterSyncMethod == null || methodDelegate == null) return;
+
+            try
+            {
+                // 构造具体泛型方法：RegisterSyncMethod<委托类型>(Delegate)
+                Type delegateType = methodDelegate.GetType();
+                var genericMi = _miRegisterSyncMethod.MakeGenericMethod(delegateType);
+                object syncWorker = genericMi.Invoke(null, [methodDelegate]);
+
+                // 链式配置：.SetContext(SyncContext.CurrentMap).CancelIfAnyArgNull()
+                if (syncWorker != null)
+                {
+                    if (_miSetContext != null && _syncContextCurrentMap != null)
+                        syncWorker = _miSetContext.Invoke(syncWorker, [_syncContextCurrentMap]);
+                    if (syncWorker != null && _miCancelIfAnyArgNull != null)
+                        _miCancelIfAnyArgNull.Invoke(syncWorker, null);
+                }
+
+                LogUtil.Message($"[QING_Shield_MP] 同步方法注册成功: {methodDelegate.Method.Name}");
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning($"[QING_Shield_MP] 同步方法注册失败（不影响单机）: {methodDelegate.Method.Name} -> {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>护盾的联机同步动作方法（必须是静态方法，便于MP序列化调用）</summary>
+    internal static class ShieldSyncedActions
+    {
+        /// <summary>联机同步：切换护盾启用/禁用</summary>
+        public static void ToggleShield(Hediff_Shield shield)
+        {
+            if (shield == null) return;
+            shield.shieldEnabled = !shield.shieldEnabled;
+            Messages.Message(
+                shield.ShieldEnabled ? "QING_Shield_EnabledMsg".Translate() : "QING_Shield_DisabledMsg".Translate(),
+                MessageTypeDefOf.NeutralEvent
+            );
+        }
+
+        /// <summary>联机同步：强制重置护盾冷却</summary>
+        public static void ForceResetShield(Hediff_Shield shield)
+        {
+            shield?.ForceShieldReset();
+        }
+    }
+
+    /// <summary>
+    /// 启动时注册护盾的联机同步方法
+    /// （RimWorld特性：StaticConstructorOnStartup会在所有Def加载完成后自动调用静态构造函数）
+    /// </summary>
+    [StaticConstructorOnStartup]
+    internal static class HediffCompShieldMpSyncBootstrap
+    {
+        static HediffCompShieldMpSyncBootstrap()
+        {
+            if (!ShieldMpBridge.Enabled) return; // 没装MP直接跳过
+
+            // 注册两个同步动作（委托签名必须与上面的静态方法严格对应）
+            ShieldMpBridge.RegisterSyncMethod(new Action<Hediff_Shield>(ShieldSyncedActions.ToggleShield));
+            ShieldMpBridge.RegisterSyncMethod(new Action<Hediff_Shield>(ShieldSyncedActions.ForceResetShield));
+        }
+    }
+    #endregion
+
     /// <summary>
     /// 护盾组件：实现护盾的核心逻辑
     /// </summary>
@@ -17,7 +198,7 @@ namespace QING_Traits
     {
         private HediffCompProperties_Shield Props => (HediffCompProperties_Shield)props;
 
-        #region Gizmo交互（改进项2）
+        #region Gizmo交互（改进项2 + P0联机兼容修复）
 
         /// <summary>
         /// 获取护盾的Gizmo按钮列表
@@ -39,6 +220,10 @@ namespace QING_Traits
         /// - 使用yield return惰性枚举
         /// - 只在选中状态下创建Gizmo对象
         /// - 图标缓存避免重复加载
+        /// 
+        /// P0联机兼容：
+        /// - 单机/同步重放中：直接本地执行
+        /// - 联机点击：调用ShieldSyncedActions静态方法（已通过MP.RegisterSyncMethod注册广播）
         /// </summary>
         public override IEnumerable<Gizmo> CompGetGizmos()
         {
@@ -59,11 +244,19 @@ namespace QING_Traits
                     isActive = () => shieldHediff.ShieldEnabled,
                     toggleAction = () =>
                     {
-                        shieldHediff.shieldEnabled = !shieldHediff.shieldEnabled;
-                        Messages.Message(
-                            shieldHediff.ShieldEnabled ? "QING_Shield_EnabledMsg".Translate() : "QING_Shield_DisabledMsg".Translate(),
-                            MessageTypeDefOf.NeutralEvent
-                        );
+                        // P0联机兼容守卫：联机且非同步重放中 → 走同步广播；否则本地直接执行
+                        if (ShieldMpBridge.Enabled && ShieldMpBridge.IsInMultiplayer && !ShieldMpBridge.IsExecutingSyncCommand)
+                        {
+                            ShieldSyncedActions.ToggleShield(shieldHediff);
+                        }
+                        else
+                        {
+                            shieldHediff.shieldEnabled = !shieldHediff.shieldEnabled;
+                            Messages.Message(
+                                shieldHediff.ShieldEnabled ? "QING_Shield_EnabledMsg".Translate() : "QING_Shield_DisabledMsg".Translate(),
+                                MessageTypeDefOf.NeutralEvent
+                            );
+                        }
                     },
                     icon = GetGizmoIcon()
                 };
@@ -74,16 +267,26 @@ namespace QING_Traits
             if (Props.allowManualReset && shieldHediff.IsShieldInCooldown && shieldHediff.ShieldEnabled)
             {
                 int ticksRemaining = (shieldHediff.ShieldBrokenTick + Props.BrokenCooldownTicks) - GenTicks.TicksGame;
-                float secondsRemaining = Mathf.Max(0, ticksRemaining) / 60f;
 
                 Command_Action resetCmd = new()
                 {
                     defaultLabel = "QING_Shield_ForceReset".Translate(),
                     defaultDesc = "QING_Shield_ForceResetDesc".Translate(
-                        secondsRemaining.ToString("F1"),
-                        (Props.manualResetCooldownPenalty / 60f).ToString("F1")
+                        TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(Mathf.Max(0, ticksRemaining)),
+                        TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(Props.manualResetCooldownPenalty)
                     ),
-                    action = () => shieldHediff.ForceShieldReset(),
+                    action = () =>
+                    {
+                        // P0联机兼容守卫：联机且非同步重放中 → 走同步广播；否则本地直接执行
+                        if (ShieldMpBridge.Enabled && ShieldMpBridge.IsInMultiplayer && !ShieldMpBridge.IsExecutingSyncCommand)
+                        {
+                            ShieldSyncedActions.ForceResetShield(shieldHediff);
+                        }
+                        else
+                        {
+                            shieldHediff.ForceShieldReset();
+                        }
+                    },
                     icon = GetResetGizmoIcon()
                 };
                 yield return resetCmd;
@@ -142,13 +345,12 @@ namespace QING_Traits
                 if (shieldHediff.IsShieldInCooldown)
                 {
                     int ticksRemaining = (shieldHediff.ShieldBrokenTick + Props.BrokenCooldownTicks) - GenTicks.TicksGame;
-                    float secondsRemaining = ticksRemaining / 60f;
-                    // 冷却中：显示"冷却"前缀 + 百分比 + 剩余秒数
-                    return $"冷却 {percent:P0} ({secondsRemaining:F0}s)";
+                    // 冷却中：显示"冷却"前缀 + 百分比 + 剩余时间
+                    return "QING_Shield_Label_Cooldown".Translate(percent.ToString("P0"), TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(Mathf.Max(0, ticksRemaining)));
                 }
                 else if (!shieldHediff.ShieldEnabled)
                     // 已禁用：显示"禁用"前缀 + 百分比
-                    return $"禁用 {percent:P0}";
+                    return "QING_Shield_Label_Disabled".Translate(percent.ToString("P0"));
                 else
                     // 正常状态：直接显示百分比
                     return $"{percent:P0}";
@@ -173,7 +375,7 @@ namespace QING_Traits
             {
                 // 未配置破裂奖励则不显示任何内容
                 if (Props?.HasBreakRewards != true) return null;
-                if (parent is not Hediff_Shield shieldHediff) return null;
+                if (parent is not Hediff_Shield) return null;
 
                 var sb = new System.Text.StringBuilder();
                 sb.AppendLine();

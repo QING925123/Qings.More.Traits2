@@ -100,7 +100,7 @@ namespace QING_Traits
         /// 【可选重写】获取右键菜单的选项标签文字
         /// 默认："将 {this.Label} 使用于..."
         /// </summary>
-        protected virtual string GetFloatMenuLabel() => $"将 {this.Label} 使用于...";
+        protected virtual string GetFloatMenuLabel() => "QING_ItemFloatMenu_ApplyTo".Translate(this.Label);
 
         #endregion
 
@@ -188,14 +188,14 @@ namespace QING_Traits
                     if (!CanApplyTo(p))
                     {
                         string reason = GetCannotApplyReason(p);
-                        suffix = string.IsNullOrEmpty(reason) ? " (无法使用)" : $" ({reason})";
+                        suffix = string.IsNullOrEmpty(reason) ? "QING_ItemFloatMenu_CannotUse".Translate() : $" ({reason})";
                     }
 
                     pawnOptions.Add(new FloatMenuOption($"{p.NameShortColored}{suffix}", delegate
                     {
                         if (!CanApplyTo(p))
                         {
-                            Messages.Message(GetCannotApplyReason(p) ?? "无法对该单位使用。",
+                            Messages.Message(GetCannotApplyReason(p) ?? "QING_Message_CannotApplyToPawn".Translate(),
                                 MessageTypeDefOf.RejectInput, false);
                             return;
                         }

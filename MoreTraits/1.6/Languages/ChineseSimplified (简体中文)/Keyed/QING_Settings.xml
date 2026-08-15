@@ -142,6 +142,12 @@
 	
 	<!-- 事件控制设置 -->
 	<QING_Settings_Events_NoEvents>暂未找到本Mod添加的事件</QING_Settings_Events_NoEvents>
+
+	<!-- 事件控制二级标签页：任务 / 游戏事件 -->
+	<QING_Settings_Events_Tab_Tasks>任务</QING_Settings_Events_Tab_Tasks>
+	<QING_Settings_Events_Tab_GameEvents>游戏事件</QING_Settings_Events_Tab_GameEvents>
+	<QING_Settings_Tasks_NoTasks>暂未找到本Mod添加的任务</QING_Settings_Tasks_NoTasks>
+	<QING_Settings_Task_Tooltip>启用或禁用此任务。\n关闭后，该任务将不再被游戏生成触发。</QING_Settings_Task_Tooltip>
 	
 	<!-- 特性通知设置 -->
 	<QING_Settings_Notification_Title>特性通知设置</QING_Settings_Notification_Title>
@@ -185,4 +191,22 @@
 	<QING_Settings_ForceColorOverride>强制特性染色</QING_Settings_ForceColorOverride>
 	<QING_Settings_ForceColorOverride_Tooltip>开启后，本模组的特性颜色设置将覆盖其他模组（如Trait Rarity Colors）的颜色设置。\n关闭后，其他模组的颜色设置可以覆盖本模组。</QING_Settings_ForceColorOverride_Tooltip>
 	<QING_Settings_ForceColorOverride_Info>• 开启后，本模组的特性稀有度颜色将强制覆盖其他染色模组\n• 关闭后，允许其他染色模组（如Trait Rarity Colors）的颜色设置生效</QING_Settings_ForceColorOverride_Info>
+
+	<!-- ========== 事件触发框架设置 ========== -->
+	<QING_Settings_RandomTraitSelection>事件特性随机选择</QING_Settings_RandomTraitSelection>
+	<QING_Settings_RandomTraitSelection_Desc>开启后，事件触发获得的特性不再弹出三选一对话框，而是直接随机获得一个特性并发信告知（这有利于部分喜欢沉浸的玩家）。默认关闭。</QING_Settings_RandomTraitSelection_Desc>
+
+	<!-- 限伤系统 -->
+	<QING_Settings_ShowLimitDamageMote>限伤飘字显示</QING_Settings_ShowLimitDamageMote>
+	<QING_Settings_ShowLimitDamageMote_Desc>是否显示限伤触发、次数恢复时的头顶飘字。关闭后所有限伤相关飘字不再显示。默认开启。</QING_Settings_ShowLimitDamageMote_Desc>
+
+	<!-- ========== 事件触发框架：随机选择结果信 ========== -->
+	<QING_Event_RandomTraitGained>获得特性：{0}</QING_Event_RandomTraitGained>
+
+	<!-- ========== 事件触发框架：三选一弹窗按钮 ========== -->
+	<QING_Event_Delay>延迟</QING_Event_Delay>
+	<QING_Event_Delay_Desc>延迟选择：关闭弹窗，信件保留，可稍后再打开选择。</QING_Event_Delay_Desc>
+
+	<!-- ========== 事件触发框架：三选一弹窗通用选择提示（仅三选一弹窗显示） ========== -->
+	<QING_Event_ChooseTraitPrompt>请选择其中一种性格特质，它将伴随 {PAWN_nameDef} 今后的生活。</QING_Event_ChooseTraitPrompt>
 </LanguageData>

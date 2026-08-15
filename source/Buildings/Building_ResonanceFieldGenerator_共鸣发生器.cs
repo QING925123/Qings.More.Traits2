@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -61,31 +61,46 @@ namespace QING_Traits
         public bool IsBroadcasting => this.isBroadcasting && !IsOnCooldown && this.HasSlot && this.HasStoredTrait() && IsOnlyActiveGenerator();
 
         /// <summary>
-        /// 检查是否是唯一活跃的共鸣场发生器（地图上只能有一座生效）
+        /// 检查是否是全局唯一活跃的共鸣场发生器（所有殖民地/所有地图合计只能有一座生效）
+        /// 遍历 Find.Maps 全部地图，防止多殖民地场景下多台发生器同时广播导致特性无法正确移除
         /// </summary>
         private bool IsOnlyActiveGenerator()
         {
             if (this.Map == null || !this.Spawned) return false;
+            if (Find.Maps == null || Find.Maps.Count == 0) return false;
 
-            int activeCount = 0;
-            foreach (var building in this.Map.listerBuildings.AllBuildingsColonistOfDef(ThingDef.Named("QING_ResonanceFieldGenerator")))
+            int globalActiveCount = 0;
+            ThingDef generatorDef = ThingDef.Named("QING_ResonanceFieldGenerator");
+
+            // 遍历所有地图（所有殖民地），统计全局活跃发生器数量
+            foreach (Map map in Find.Maps)
             {
-                if (building is Building_ResonanceFieldGenerator gen && gen.Spawned && !gen.Destroyed && gen.HasSlot && !gen.IsOnCooldown)
+                if (map == null || map.listerBuildings == null) continue;
+
+                foreach (var building in map.listerBuildings.AllBuildingsColonistOfDef(generatorDef))
                 {
-                    activeCount++;
-                    if (activeCount > 1) return false;
+                    if (building is Building_ResonanceFieldGenerator gen
+                        && gen.Spawned
+                        && !gen.Destroyed
+                        && gen.HasSlot
+                        && !gen.IsOnCooldown)
+                    {
+                        globalActiveCount++;
+                        // 超过1台直接返回，无需继续统计
+                        if (globalActiveCount > 1) return false;
+                    }
                 }
             }
-            return activeCount == 1;
+            return globalActiveCount == 1;
         }
 
-        public float CooldownRemainingDays
+        public long CooldownRemainingTicks
         {
             get
             {
-                if (!IsOnCooldown) return 0f;
+                if (!IsOnCooldown) return 0L;
                 long ticksRemaining = (long)(CooldownDays * 60000L) - (Find.TickManager.TicksGame - this.lastEjectTick);
-                return Mathf.Max(0f, ticksRemaining / 60000f);
+                return Math.Max(0L, ticksRemaining);
             }
         }
 
@@ -126,7 +141,7 @@ namespace QING_Traits
             }
             if (this.IsOnCooldown)
             {
-                Messages.Message("QING_Message_CooldownActive".Translate(this.CooldownRemainingDays.ToString("F1")), MessageTypeDefOf.RejectInput);
+                Messages.Message("QING_Message_CooldownActive".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(this.CooldownRemainingTicks)), MessageTypeDefOf.RejectInput);
                 return false;
             }
             neuralSlot.DeSpawn();
@@ -461,7 +476,7 @@ namespace QING_Traits
 
                 if (this.IsOnCooldown)
                 {
-                    insertCmd.Disable("QING_Message_CooldownActive".Translate(this.CooldownRemainingDays.ToString("F1")));
+                    insertCmd.Disable("QING_Message_CooldownActive".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(this.CooldownRemainingTicks)));
                 }
 
                 yield return insertCmd;
@@ -492,7 +507,12 @@ namespace QING_Traits
                 mapObjectTargetsMustBeAutoAttackable = false,
                 validator = target =>
                 {
-                    return target.Thing is Apparel_NeuralInterfaceSlot slot && slot.Spawned && !slot.Destroyed;
+                    // 限制：只能选择【当前地图】上生成且未被销毁的神经接口插槽
+                    // 防止多殖民地场景下，殖民地2的发生器误选到殖民地1的插槽导致跨地图搬运报错
+                    if (target.Thing is not Apparel_NeuralInterfaceSlot slot) return false;
+                    if (!slot.Spawned || slot.Destroyed) return false;
+                    if (slot.Map != this.Map) return false;
+                    return true;
                 }
             };
 
@@ -507,13 +527,62 @@ namespace QING_Traits
 
         private void TryStartHaulJob(Apparel_NeuralInterfaceSlot slot)
         {
-            Pawn hauler = null;
-            foreach (Pawn p in PawnsFinder.AllMaps_FreeColonists)
+            // ============ 防御性空值和地图一致性检查 ============
+            if (slot == null || slot.Destroyed || !slot.Spawned)
             {
-                if (p.Spawned && !p.Dead && !p.Downed)
+                Messages.Message("QING_Resonance_SlotInvalid".Translate(), MessageTypeDefOf.RejectInput);
+                return;
+            }
+            if (this.Map == null || slot.Map != this.Map)
+            {
+                // 插槽不在当前地图，强行派活会导致预订失败红字
+                Messages.Message("QING_Resonance_SlotNotOnCurrentMap".Translate(), MessageTypeDefOf.RejectInput);
+                return;
+            }
+
+            // ============ 仅从【本地图】选择可用搬运工（禁止跨殖民地派工）============
+            Pawn hauler = null;
+            if (this.Map.mapPawns?.FreeColonistsSpawned != null)
+            {
+                // 第一优先级：找一个既能到达插槽又能到达发生器（容器）的小人
+                foreach (Pawn p in this.Map.mapPawns.FreeColonistsSpawned)
                 {
-                    hauler = p;
-                    break;
+                    if (p == null || p.Dead || p.Downed) continue;
+                    // HaulToContainer 需要小人既能到取货点（slot），也能到放货点（this 容器建筑的交互格）
+                    bool canReachSlot = p.CanReach(slot, PathEndMode.ClosestTouch, Danger.Deadly);
+                    bool canReachContainer = p.CanReach(this, PathEndMode.InteractionCell, Danger.Deadly);
+                    bool canReserveSlot = p.CanReserve(slot, 1, -1, null, false);
+                    bool canReserveContainer = p.CanReserve(this, 1, -1, null, false);
+                    if (canReachSlot && canReachContainer && canReserveSlot && canReserveContainer)
+                    {
+                        hauler = p;
+                        break;
+                    }
+                }
+
+                // 第二优先级：没找到完全满足的，退一步找能预订两个目标的即可
+                if (hauler == null)
+                {
+                    foreach (Pawn p in this.Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (p == null || p.Dead || p.Downed) continue;
+                        if (p.CanReserve(slot, 1, -1, null, false) && p.CanReserve(this, 1, -1, null, false))
+                        {
+                            hauler = p;
+                            break;
+                        }
+                    }
+                }
+
+                // 第三优先级：再退一步，只要本地图有空闲小人就先用（最后一道兜底）
+                if (hauler == null)
+                {
+                    foreach (Pawn p in this.Map.mapPawns.FreeColonistsSpawned)
+                    {
+                        if (p == null || p.Dead || p.Downed) continue;
+                        hauler = p;
+                        break;
+                    }
                 }
             }
 
@@ -523,11 +592,20 @@ namespace QING_Traits
                 return;
             }
 
+            // ============ 创建搬运任务：用 TryTakeOrderedJob，但已通过上方预检查避免预订失败红字 ============
             Job job = JobMaker.MakeJob(JobDefOf.HaulToContainer, slot, this);
             job.count = 1;
 
-            hauler.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), false);
-            Messages.Message("QING_Resonance_HaulingStarted".Translate(slot.LabelCap, hauler.LabelShort), MessageTypeDefOf.TaskCompletion);
+            // TryTakeOrderedJob 返回 false 时给出友好提示，而不是让底层 TryMakePreToilReservations 炸 Warning
+            bool accepted = hauler.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), false);
+            if (accepted)
+            {
+                Messages.Message("QING_Resonance_HaulingStarted".Translate(slot.LabelCap, hauler.LabelShort), MessageTypeDefOf.TaskCompletion);
+            }
+            else
+            {
+                Messages.Message("QING_Resonance_HaulStartFailed".Translate(hauler.LabelShort, slot.LabelCap), MessageTypeDefOf.RejectInput);
+            }
         }
 
         #endregion
@@ -553,7 +631,7 @@ namespace QING_Traits
                 Apparel_NeuralInterfaceSlot slot = GetSlot();
 
                 if (sb.Length > 0) sb.AppendLine();
-                sb.Append("QING_Resonance_InstalledSlot".Translate(slot?.LabelCap ?? "未知"));
+                sb.Append("QING_Resonance_InstalledSlot".Translate(slot?.LabelCap ?? "QING_Resonance_UnknownSlot".Translate()));
 
                 if (slot != null && !slot.IsEmpty)
                 {
@@ -582,7 +660,7 @@ namespace QING_Traits
             if (this.IsOnCooldown)
             {
                 sb.AppendLine();
-                sb.Append("QING_Message_CooldownActive".Translate(this.CooldownRemainingDays.ToString("F1")));
+                sb.Append("QING_Message_CooldownActive".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(this.CooldownRemainingTicks)));
             }
 
             // 检测多建筑警告

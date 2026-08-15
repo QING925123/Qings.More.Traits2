@@ -72,7 +72,7 @@
 	<QING_TraitMacroScanner_Inactive>已停用（其他宏扫描站正在工作）</QING_TraitMacroScanner_Inactive>
 	<QING_TraitMacroScanner_TraitBreakdown>特性总量：{0}（殖民者 {1} | 奴隶/囚犯 {2}）</QING_TraitMacroScanner_TraitBreakdown>
 	<QING_TraitMacroScanner_DailyOutput>每日产出：{0} 份高级数据记录</QING_TraitMacroScanner_DailyOutput>
-	<QING_TraitMacroScanner_NextOutput>下次产出：{0} 小时后</QING_TraitMacroScanner_NextOutput>
+	<QING_TraitMacroScanner_NextOutput>下次产出：{0} 后</QING_TraitMacroScanner_NextOutput>
 	<QING_TraitMacroScanner_Ready>产出已就绪</QING_TraitMacroScanner_Ready>
 	
 	<!-- 特性数据包 -->
@@ -102,7 +102,7 @@
 	<QING_Confirm_RemoveMappedTrait_Title>确认移除特性</QING_Confirm_RemoveMappedTrait_Title>
 	<QING_Confirm_RemoveMappedTrait>确定要移除 {0} 特性吗？移除后将进入 15 天冷却时间。</QING_Confirm_RemoveMappedTrait>
 	<QING_Message_RemoveMappedTraitSuccess>{0} 移除了 {1} 特性，神经接口插槽进入冷却。</QING_Message_RemoveMappedTraitSuccess>
-	<QING_Message_CooldownActive>冷却中，还需等待 {0} 天。</QING_Message_CooldownActive>
+	<QING_Message_CooldownActive>冷却中，还需等待 {0}。</QING_Message_CooldownActive>
 	<QING_Message_NotEmpty>神经接口插槽已搭载特性，无法复刻新特性。</QING_Message_NotEmpty>
 	
 	<!-- 骨头钥匙相关 -->
@@ -185,6 +185,13 @@
 	<QING_Resonance_NoAvailableHaulers>没有空闲的殖民者可以搬运</QING_Resonance_NoAvailableHaulers>
 	<QING_Resonance_HaulingStarted>{0} 正在被 {1} 搬运到共鸣场发生器</QING_Resonance_HaulingStarted>
 	<QING_Resonance_MultipleGeneratorsWarning>&lt;color=red&gt;警告：检测到多座共鸣场发生器！所有发生器将不会生效，请只保留一座。&lt;/color&gt;</QING_Resonance_MultipleGeneratorsWarning>
+	<!-- 多殖民地搬运失败原因 -->
+	<QING_Resonance_SlotInvalid>神经接口插槽无效（已被销毁或未生成）。</QING_Resonance_SlotInvalid>
+	<QING_Resonance_SlotNotOnCurrentMap>该神经接口插槽不在当前殖民地，无法跨殖民地置入。</QING_Resonance_SlotNotOnCurrentMap>
+	<QING_Resonance_HaulStartFailed>{0} 无法搬运 {1}，请尝试选择其他殖民者或稍后再试。</QING_Resonance_HaulStartFailed>
+	<!-- 腰带增强模式（T5.1 神经接口精准适配科技） -->
+	<QING_Slot_EnhancedMode>（增强型）</QING_Slot_EnhancedMode>
+	<QING_Slot_EnhancedModeActivated>增强模式已激活：仅移除腰带赋予的特性，不误伤天生特性</QING_Slot_EnhancedModeActivated>
 
 	<!-- 活体数据采集手术 / Live Data Extraction Surgery -->
 	<QING_ExtractLiveData_Success>成功从 {0} 身上采集了活体数据，获得15点特性修饰数据。</QING_ExtractLiveData_Success>
@@ -193,4 +200,8 @@
 	<!-- 青的更多特性说明书 / Glossary Book -->
 	<QING_GlossaryBook_ReadLabel>阅读</QING_GlossaryBook_ReadLabel>
 	<QING_GlossaryBook_ReadDesc>打开「青的更多特性说明书」，查看词条说明与模组信息</QING_GlossaryBook_ReadDesc>
+
+	<!-- 可堆叠状态演示：层级触发消息 -->
+	<QING_StackMark_Level3>{0} 的战斗印记叠层达到第 3 层，战斗本能开始觉醒！</QING_StackMark_Level3>
+	<QING_StackMark_Level5>{0} 的战斗印记叠层达到满层！战神之力完全苏醒！</QING_StackMark_Level5>
 </LanguageData>

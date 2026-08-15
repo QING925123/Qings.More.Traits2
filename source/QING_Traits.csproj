@@ -115,6 +115,14 @@
     <Compile Include="Abilities\Ability_植物催熟.cs" />
     <Compile Include="Abilities\Ability_随机状态.cs" />
 
+    <!-- QING_ 自研技能释放框架（仿 VPE 架构，继承原版 AbilityDef/Ability） -->
+    <Compile Include="Abilities\AbilityDef_QING_自定义技能定义.cs" />
+    <Compile Include="Abilities\Ability_QING_自定义技能基类.cs" />
+    <Compile Include="Abilities\AbilityExtension_QING_效果扩展基类.cs" />
+    <Compile Include="Abilities\AbilityExtension_QING_状态效果.cs" />
+    <Compile Include="Abilities\AbilityExtension_QING_消息特效.cs" />
+    <Compile Include="Abilities\AbilityExtension_QING_精神崩溃.cs" />
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Buildings 建筑 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -142,6 +150,7 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="CacheSystem\BodyPartHealthFactorCache_部位血量缓存.cs" />
     <Compile Include="CacheSystem\CacheRegistry_缓存注册中心.cs" />
+    <Compile Include="CacheSystem\GlobalBondScanCache_羁绊全局扫描缓存.cs" />
     <Compile Include="CacheSystem\ICacheManager_缓存管理器接口.cs" />
     <Compile Include="CacheSystem\QING_TraitCache_通用特性缓存.cs" />
 
@@ -267,6 +276,21 @@
     <Compile Include="Defs\QING_TradeTabDef.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- EventSystem 事件触发框架 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="EventSystem\QING_EventDef_事件定义.cs" />
+    <Compile Include="EventSystem\Qing_EventTriggerCenter_事件触发中心.cs" />
+    <Compile Include="EventSystem\GameComponent_EventTriggerState_事件触发状态.cs" />
+    <Compile Include="EventSystem\Qing_EventTraitChoicesHelper_候选生成器.cs" />
+    <Compile Include="EventSystem\QING_EventTraitLetter_事件信.cs" />
+    <Compile Include="EventSystem\Dialog_EventTraitChoices_事件三选一弹窗.cs" />
+    <Compile Include="EventSystem\QING_EventTriggerNodeDef_触发节点定义.cs" />
+    <Compile Include="EventSystem\PatchManager_EventTriggerNodes_节点补丁管理器.cs" />
+
+    <!-- EventSystem/EventPatches（预置节点未覆盖的特殊事件补丁） -->
+    <Compile Include="EventSystem\EventPatches\EventPatches_开发模板.cs" />
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Framework 框架 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="Framework\Building_ContainerBase_容器建筑基类.cs" />
@@ -284,17 +308,16 @@
     <Compile Include="Hediffs\QING_HediffStateMachine_状态机健康状态.cs" />
     <Compile Include="Hediffs\QING_HediffWithDynamicTrigger_动态触发器包装器.cs" />
     <Compile Include="Hediffs\QING_HediffWithProgress_带进度的健康状态.cs" />
+    <Compile Include="Hediffs\Hediff_QING_Level_可堆叠层级健康状态.cs" />
 
     <!-- Hediffs/HediffCompProperties -->
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_临时消失.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_事件计数器.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_任务进度.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_动态触发器属性.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_医疗组件.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_周期性事件触发.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_周期赋予健康状态.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_周期性效果.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_奴隶主.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_执念标记.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_护盾系统.cs" />
@@ -307,13 +330,14 @@
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_精神力恢复.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_羁绊.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_自动修复.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_通用生产组件.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_酸蚀.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_精神状态免疫.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_反射子弹.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_限伤系统.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_QING_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_QING_LevelTrigger_层级触发效果.cs" />
 
     <!-- Hediffs/HediffComps -->
-    <Compile Include="Hediffs\HediffComps\HediffComp_临时消失.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_事件计数器.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_任务进度.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_伤害触发器.cs" />
@@ -322,10 +346,8 @@
     <Compile Include="Hediffs\HediffComps\HediffComp_动态触发器组件.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_动态触发类型枚举.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_医疗组件.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_周期性事件触发.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_周期赋予健康状态.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_周期性效果.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_奴隶主.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_通用生产组件.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_酸蚀.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_精神力恢复.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_自动修复.cs" />
@@ -339,6 +361,9 @@
     <Compile Include="Hediffs\HediffComps\HediffComp_羁绊.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_反射子弹.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_精神状态免疫.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_限伤系统.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_QING_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_QING_LevelTrigger_层级触发效果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- InteractionWorkers 交互工作者 -->
@@ -395,7 +420,6 @@
     <Compile Include="Patches\Patch_任务结束.cs" />
     <Compile Include="Patches\Patch_职位晋升钩子.cs" />
     <Compile Include="Patches\Patch_伤害乘数.cs" />
-    <Compile Include="Patches\Patch_匠师同盟羁绊.cs" />
     <Compile Include="Patches\Patch_嗜读者读书奖励.cs" />
     <Compile Include="Patches\Patch_宏扫描中继.cs" />
     <Compile Include="Patches\Patch_异类共情.cs" />
@@ -418,11 +442,23 @@
     <Compile Include="Patches\Patch_负重倍率.cs" />
     <Compile Include="Patches\Patch_部位血量乘数.cs" />
     <Compile Include="Patches\Patch_研究完成发放说明书.cs" />
+    <Compile Include="Patches\Patch_限伤系统.cs" />
+    <Compile Include="Patches\Patch_旧存档迁移_鳞质革.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="QuestNodes\QuestNode_增强囚犯.cs" />
+    <Compile Include="QuestNodes\QING_QuestNode_GetFaction_Advanced_高级派系选择节点.cs" />
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- SiteGenSteps 地图生成步骤（任务阵地） -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="SiteGenSteps\QING_GenStep_Outpost_Elite_精锐哨所生成器.cs" />
+    <Compile Include="SiteGenSteps\QING_GenStep_PrisonerCenter_中心监狱生成器.cs" />
+    <Compile Include="SiteGenSteps\QING_GenStep_PrisonerFog_监狱迷雾恢复生成器.cs" />
+    <Compile Include="SiteGenSteps\QING_EliteEquipmentUtility_精锐守卫装备工具.cs" />
+    <Compile Include="SiteGenSteps\QING_SitePartWorker_Turrets_炮塔翻倍工作器.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Recipes 配方 -->
@@ -572,6 +608,7 @@
     <Compile Include="Utilities\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
     <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
     <Compile Include="Utilities\ImmunityUtility_免疫工具类.cs" />
+    <Compile Include="Utilities\TranslationFormatUtility_翻译格式化工具.cs" />
 
   
 

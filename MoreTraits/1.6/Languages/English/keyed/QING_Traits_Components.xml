@@ -165,6 +165,8 @@
 	<QING_GiveHediff_InspirationConfig>{0}: Triggered every {1}, {2} remaining (Chance: {3}%)</QING_GiveHediff_InspirationConfig>
 	<QING_GiveHediff_RandomInspirationOption>  {0} (Remaining: {1}, Group Probability: {2}%, Trigger Chance: {3}%)</QING_GiveHediff_RandomInspirationOption>
 	
+	<!-- Periodic Effect component translations moved to QING_PeriodicEffect.xml -->
+	
 
 	<!-- 任务进度组件翻译 / Quest Progress Component Translation -->
 	<QING.QuestProgress.CurrentProgress>Current progress: {0}/{1}</QING.QuestProgress.CurrentProgress>
@@ -174,7 +176,7 @@
 	<QING_Shield_Toggle>Toggle Shield</QING_Shield_Toggle>
 	<QING_Shield_ToggleDesc>Enable or disable the shield system</QING_Shield_ToggleDesc>
 	<QING_Shield_ForceReset>Force Reset Shield</QING_Shield_ForceReset>
-	<QING_Shield_ForceResetDesc>Cooldown remaining: {0} sec\nPenalty time: {1} sec\n\nClick to immediately end cooldown, but with additional penalty time</QING_Shield_ForceResetDesc>
+	<QING_Shield_ForceResetDesc>Cooldown remaining: {0}\nPenalty time: {1}\n\nClick to immediately end cooldown, but with additional penalty time</QING_Shield_ForceResetDesc>
 	<QING_Shield_EnabledMsg>{0}'s shield system enabled</QING_Shield_EnabledMsg>
 	<QING_Shield_DisabledMsg>{0}'s shield system disabled</QING_Shield_DisabledMsg>
 	<QING_Shield_ResetMsg>{0} force reset the shield (with penalty)</QING_Shield_ResetMsg>
@@ -199,17 +201,6 @@
 	<QING_Shield_AnomalyResearch>Anomaly Research +{0}</QING_Shield_AnomalyResearch>
 	<QING_Shield_PlantMature>Plant Mature (Radius {0})</QING_Shield_PlantMature>
 	<QING_Shield_Unknown>Unknown</QING_Shield_Unknown>
-
-	<!-- Temporary Duration Component Translations (Reference: Polarisbloc Disappears) -->
-	<QING_TempDuration_Title>⏱ Temporary Effect</QING_TempDuration_Title>
-	<QING_TempDuration_Info>Time Remaining: {0}\nProgress: {1}\nMode: {2}\nStatus: {3}</QING_TempDuration_Info>
-	<QING_TempMode_InstantRemove>Instant Remove</QING_TempMode_InstantRemove>
-	<QING_TempMode_DecaySeverity>Gradual Decay</QING_TempMode_DecaySeverity>
-	<QING_TempMode_StagedDecay>Staged Decay</QING_TempMode_StagedDecay>
-	<QING_TempMode_PauseThenRemove>Pause Then Remove</QING_TempMode_PauseThenRemove>
-	<QING_TempStatus_Paused>Paused</QING_TempStatus_Paused>
-	<QING_TempStatus_Active>Active</QING_TempStatus_Active>
-	<QING_TempDuration_EffectsOnExpire>Expire effects count: {0}</QING_TempDuration_EffectsOnExpire>
 
 	
 	

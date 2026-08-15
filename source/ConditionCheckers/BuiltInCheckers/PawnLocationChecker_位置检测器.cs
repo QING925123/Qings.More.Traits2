@@ -5,7 +5,7 @@ namespace QING_Traits.ConditionCheckers
     /// <summary>
     /// Pawn位置检测器
     /// 检测Pawn是否在室内或室外
-    /// 对应 HediffComp_QING_PeriodicEvent 的 requireOutdoor/requireIndoor 条件
+    /// 对应 HediffComp_QING_PeriodicEffect 的 requireOutdoor/requireIndoor 条件
     /// </summary>
     public class PawnLocationChecker : ConditionCheckerBase
     {

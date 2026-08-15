@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Periodic Effect Component Translations (unified: periodic event / give hediff / production) -->
+<LanguageData>
+  <QING_PeriodicEffect_Title>Periodic Effect</QING_PeriodicEffect_Title>
+  <QING_PeriodicEffect_Config>{0}\n  Period: {1}, Remaining: {2}</QING_PeriodicEffect_Config>
+  <QING_PeriodicEffect_ConditionLine>  Conditions: {0}</QING_PeriodicEffect_ConditionLine>
+  <QING_PeriodicEffect_RandomGroup>Random Effect Group: Period {0}, Remaining {1}</QING_PeriodicEffect_RandomGroup>
+  <QING_PeriodicEffect_RandomOption>  {0}: Probability {1}%</QING_PeriodicEffect_RandomOption>
+  <QING_PeriodicEffect_Unknown>Unknown Effect</QING_PeriodicEffect_Unknown>
+  <QING_PeriodicEffect_HonorLabel>{0} Empire Honor</QING_PeriodicEffect_HonorLabel>
+  <QING_PeriodicEffect_Condition_Outdoor>Outdoor Only</QING_PeriodicEffect_Condition_Outdoor>
+  <QING_PeriodicEffect_Condition_Indoor>Indoor Only</QING_PeriodicEffect_Condition_Indoor>
+  <QING_PeriodicEffect_Condition_Daytime>Daytime Only</QING_PeriodicEffect_Condition_Daytime>
+  <QING_PeriodicEffect_Condition_Nighttime>Nighttime Only</QING_PeriodicEffect_Condition_Nighttime>
+  <QING_PeriodicEffect_Condition_Weather>Weather: {0}</QING_PeriodicEffect_Condition_Weather>
+  <QING_PeriodicEffect_Condition_GameCondition>Condition: {0}</QING_PeriodicEffect_Condition_GameCondition>
+  <QING_PeriodicEffect_Condition_Colonist>Colonist Only</QING_PeriodicEffect_Condition_Colonist>
+  <QING_PeriodicEffect_Condition_PlayerFaction>Player Faction Only</QING_PeriodicEffect_Condition_PlayerFaction>
+  <QING_PeriodicEffect_Condition_NotPrisoner>Not Prisoner</QING_PeriodicEffect_Condition_NotPrisoner>
+  <QING_PeriodicEffect_Reward_Mood>Mood</QING_PeriodicEffect_Reward_Mood>
+  <QING_PeriodicEffect_Reward_Explosion>Explosion</QING_PeriodicEffect_Reward_Explosion>
+  <QING_PeriodicEffect_Reward_Heal>Heal</QING_PeriodicEffect_Reward_Heal>
+  <QING_PeriodicEffect_Reward_Remove>Remove: {0}</QING_PeriodicEffect_Reward_Remove>
+</LanguageData>

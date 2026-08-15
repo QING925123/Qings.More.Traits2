@@ -95,7 +95,7 @@
 	<QING_Confirm_RemoveMappedTrait_Title>Confirm Trait Removal</QING_Confirm_RemoveMappedTrait_Title>
 	<QING_Confirm_RemoveMappedTrait>Are you sure you want to remove the {0} trait? After removal, a 15-day cooldown will begin.</QING_Confirm_RemoveMappedTrait>
 	<QING_Message_RemoveMappedTraitSuccess>{0} removed the {1} trait. The neural interface slot is now in cooldown.</QING_Message_RemoveMappedTraitSuccess>
-	<QING_Message_CooldownActive>In cooldown, {0} days remaining.</QING_Message_CooldownActive>
+	<QING_Message_CooldownActive>In cooldown, {0} remaining.</QING_Message_CooldownActive>
 	<QING_Message_NotEmpty>Neural interface slot already has a trait. Cannot replicate a new trait.</QING_Message_NotEmpty>
 	
 	<!-- 骨头钥匙相关 / Bone Key Related -->
@@ -118,7 +118,7 @@
 	<QING_TraitMacroScanner_Inactive>Inactive (another macro scanner is working)</QING_TraitMacroScanner_Inactive>
 	<QING_TraitMacroScanner_TraitBreakdown>Trait total: {0} (Colonists {1} | Captives {2})</QING_TraitMacroScanner_TraitBreakdown>
 	<QING_TraitMacroScanner_DailyOutput>Daily output: {0} Advanced Data Log(s)</QING_TraitMacroScanner_DailyOutput>
-	<QING_TraitMacroScanner_NextOutput>Next output: {0} hours</QING_TraitMacroScanner_NextOutput>
+	<QING_TraitMacroScanner_NextOutput>Next output: {0}</QING_TraitMacroScanner_NextOutput>
 	<QING_TraitMacroScanner_Ready>Output ready</QING_TraitMacroScanner_Ready>
 
 	<!-- 数据贸易通讯台 / Data Trade Station -->
@@ -185,6 +185,13 @@
 	<QING_Resonance_NoAvailableHaulers>No available haulers</QING_Resonance_NoAvailableHaulers>
 	<QING_Resonance_HaulingStarted>{0} is being hauled to the resonance field generator by {1}</QING_Resonance_HaulingStarted>
 	<QING_Resonance_MultipleGeneratorsWarning>&lt;color=red&gt;⚠ Warning: Multiple resonance field generators detected! None will function. Please keep only one.&lt;/color&gt;</QING_Resonance_MultipleGeneratorsWarning>
+	<!-- Multi-colony haul failure reasons -->
+	<QING_Resonance_SlotInvalid>Neural interface slot is invalid (destroyed or not spawned).</QING_Resonance_SlotInvalid>
+	<QING_Resonance_SlotNotOnCurrentMap>This neural interface slot is not on the current colony; cross-colony insertion is not allowed.</QING_Resonance_SlotNotOnCurrentMap>
+	<QING_Resonance_HaulStartFailed>{0} is unable to haul {1}. Please try another colonist or try again later.</QING_Resonance_HaulStartFailed>
+	<!-- Enhanced Neural Slot (Tech T5.1: Precise Neural Interface Adaptation) -->
+	<QING_Slot_EnhancedMode>(Enhanced)</QING_Slot_EnhancedMode>
+	<QING_Slot_EnhancedModeActivated>Enhanced mode active: only removes traits granted by this belt, innate traits are preserved</QING_Slot_EnhancedModeActivated>
 
 	<!-- Live Data Extraction Surgery -->
 	<QING_ExtractLiveData_Success>Successfully extracted live data from {0}, obtained 15 trait modification data.</QING_ExtractLiveData_Success>
@@ -193,4 +200,8 @@
 	<!-- Glossary Book -->
 	<QING_GlossaryBook_ReadLabel>Read</QING_GlossaryBook_ReadLabel>
 	<QING_GlossaryBook_ReadDesc>Open the glossary book to view term explanations and mod info</QING_GlossaryBook_ReadDesc>
+
+	<!-- Stackable State Demo: Level Trigger Messages -->
+	<QING_StackMark_Level3>{0}'s Stack Mark has reached level 3 - combat instincts awaken!</QING_StackMark_Level3>
+	<QING_StackMark_Level5>{0}'s Stack Mark has reached max level - the power of the war god fully awakens!</QING_StackMark_Level5>
 </LanguageData>

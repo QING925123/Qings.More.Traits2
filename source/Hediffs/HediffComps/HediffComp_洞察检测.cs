@@ -79,7 +79,7 @@ namespace QING_Traits
                 // 记录通知时间和发送消息
                 this.dailyNotifiedPawns[otherPawn.thingIDNumber] = currentDay;
 
-                Messages.Message(this.Pawn.LabelShort + "猜测" + otherPawn.LabelShort + "有金属怪形感染", this.Pawn, MessageTypeDefOf.NeutralEvent);
+                Messages.Message("QING_Insight_SuspectShambler".Translate(this.Pawn.LabelShort, otherPawn.LabelShort), this.Pawn, MessageTypeDefOf.NeutralEvent);
 
                 break;
             }

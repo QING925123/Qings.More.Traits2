@@ -9,13 +9,13 @@
   
   <QING_DamageTrigger_HediffItem>    - {0}</QING_DamageTrigger_HediffItem>
 
-  <QING_DamageTrigger_Cooldown>  冷却时间: {0}秒</QING_DamageTrigger_Cooldown>
+  <QING_DamageTrigger_Cooldown>  冷却时间: {0}</QING_DamageTrigger_Cooldown>
   
   <QING_DamageTrigger_CooldownStatus>  冷却状态: {0}</QING_DamageTrigger_CooldownStatus>
  
   <QING_DamageTrigger_Ready>就绪</QING_DamageTrigger_Ready>
  
-  <QING_DamageTrigger_Remaining>剩余{0}秒</QING_DamageTrigger_Remaining>
+  <QING_DamageTrigger_Remaining>剩余{0}</QING_DamageTrigger_Remaining>
 
   <QING_DamageTrigger_TriggerCount>  触发次数: {0}/{1}{2}</QING_DamageTrigger_TriggerCount>
 
@@ -31,5 +31,8 @@
   <QING_DamageTrigger_BlockedDamageTypes>  禁止伤害类型:</QING_DamageTrigger_BlockedDamageTypes>
   
   <QING_DamageTrigger_DamageTypeItem>    - {0}</QING_DamageTrigger_DamageTypeItem>
+
+  <!-- 通用奖励列表标题（{0}=奖励数量） -->
+  <QING_DamageTrigger_RewardsHeader>  触发奖励 ({0}):</QING_DamageTrigger_RewardsHeader>
 
 </LanguageData>

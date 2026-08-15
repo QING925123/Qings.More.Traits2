@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================
+       任务专用阵地组件（自定义 SitePartDef / GenStepDef 变体）
+       供「解救特殊囚犯」系列任务使用：
+       - 监狱组件强制生成在地图中心，哨所/炮塔围绕其展开（攻坚核心结构）
+       - 各哨所按保底档位配置不同规模与守卫强度
+       - 高保底任务（UR）守卫穿甲并使用精锐武器
+       注意：原版 Turrets / PrisonerWillingToJoin 定义没有 Name 属性，
+             无法用 ParentName 继承，需完整复制。
+       ================================================================ -->
+
+  <!-- ══════════════ 监狱组件（强制中心） ══════════════ -->
+  <SitePartDef>
+    <defName>QING_Site_PrisonerCenter</defName>
+    <label>中心监狱</label>
+    <description>被敌人严密看管的核心监狱，囚犯被关押在地图中心的牢房中。</description>
+    <workerClass>SitePartWorker_PrisonerWillingToJoin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Prisoner</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>6</forceExitAndRemoveMapCountdownDurationDays>
+    <requiresFaction>true</requiresFaction>
+    <increasesPopulation>true</increasesPopulation>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>QING_Site_PrisonerCenter</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 监狱生成步骤：order 300 先于哨所(400)，在地图中心设置 RectOfInterest -->
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonerCenter</defName>
+    <linkWithSite>QING_Site_PrisonerCenter</linkWithSite>
+    <order>300</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonerCenter" />
+  </GenStepDef>
+
+  <!-- 监狱迷雾恢复：在所有建筑/守卫/炮塔生成完毕后（order 1500）重新为监狱上迷雾，
+       避免哨所/炮塔生成时的解雾导致囚犯房间暴露 -->
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonerFog</defName>
+    <linkWithSite>QING_Site_PrisonerCenter</linkWithSite>
+    <order>1500</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonerFog" />
+  </GenStepDef>
+
+  <!-- ══════════════ 一档：标准哨所（SR 任务） ══════════════ -->
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_Outpost</defName>
+    <label>标准哨所</label>
+    <description>一座被敌对势力看守的普通哨所。</description>
+    <minThreatPoints>300</minThreatPoints>
+    <arrivedLetter>这座哨所戒备平平，只有少量守卫在巡逻。看来他们对这里的防守并不上心。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_Outpost</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Outpost</defName>
+    <linkWithSite>QING_Site_Outpost</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost">
+      <size>16</size>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_OutpostPower</defName>
+    <linkWithSite>QING_Site_Outpost</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <!-- ══════════════ 二档：强化哨所（SSR 任务） ══════════════ -->
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_Outpost_Strong</defName>
+    <label>强化哨所</label>
+    <description>一座守卫严密的武装据点，配备了防御炮塔。</description>
+    <minThreatPoints>800</minThreatPoints>
+    <arrivedLetter>这座据点戒备森严，守卫数量远超寻常，四周还架设着自动炮塔。想要潜入绝非易事。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_Outpost_Strong</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Outpost_Strong</defName>
+    <linkWithSite>QING_Site_Outpost_Strong</linkWithSite>
+    <order>400</order>
+    <!-- SSR 强化哨所守卫同样穿甲：使用精锐生成器 -->
+    <genStep Class="QING_Traits.QING_GenStep_Outpost_Elite">
+      <size>20</size>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Outpost_StrongPower</defName>
+    <linkWithSite>QING_Site_Outpost_Strong</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <!-- ══════════════ 三档：重兵要塞（UR 任务，守卫穿甲） ══════════════ -->
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_Outpost_Fortress</defName>
+    <label>重兵要塞</label>
+    <description>一座由重兵把守的军事要塞，防御工事完备。</description>
+    <minThreatPoints>1500</minThreatPoints>
+    <arrivedLetter>这是一座真正的军事要塞！重型炮塔林立，精锐守卫密布，防线层层叠叠。这不是常规力量能够轻易撼动的目标。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_Outpost_Fortress</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Outpost_Fortress</defName>
+    <linkWithSite>QING_Site_Outpost_Fortress</linkWithSite>
+    <order>400</order>
+    <genStep Class="QING_Traits.QING_GenStep_Outpost_Elite">
+      <size>24</size>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Outpost_FortressPower</defName>
+    <linkWithSite>QING_Site_Outpost_Fortress</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <!-- ══════════════ 防御炮塔阵地（SSR / UR 任务共用） ══════════════ -->
+  <SitePartDef>
+    <defName>QING_Site_Turrets</defName>
+    <label>防御炮塔</label>
+    <description>一组用于防御的自动炮塔。</description>
+    <workerClass>QING_Traits.QING_SitePartWorker_Turrets</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Turrets</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <minFactionTechLevel>Industrial</minFactionTechLevel>
+    <arrivedLetter>这片区域布满了敌人的自动炮塔。</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <minThreatPoints>300</minThreatPoints>
+    <tags>
+      <li>QING_Site_Turrets</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_Turrets</defName>
+    <linkWithSite>QING_Site_Turrets</linkWithSite>
+    <order>420</order>
+    <genStep Class="GenStep_Turrets">
+      <widthRange><min>3</min><max>4</max></widthRange>
+      <guardsCountRange><min>1</min><max>1</max></guardsCountRange>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_TurretsPower</defName>
+    <linkWithSite>QING_Site_Turrets</linkWithSite>
+    <order>421</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+</Defs>

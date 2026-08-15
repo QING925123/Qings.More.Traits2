@@ -528,10 +528,9 @@ namespace QING_Traits
             // 显示生产状态
             if (IsProducing)
             {
-                float daysLeft = (SelectedRecipe.productionDuration - productionProgress) / 60000f;
                 result += "QING_NutrientTank_InspectProducing".Translate(
                     (ProgressPercent * 100f).ToString("F0") + "%",
-                    daysLeft.ToString("F1"));
+                    TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(SelectedRecipe.productionDuration - productionProgress));
             }
             else if (CheckAllMaterialsReady())
             {

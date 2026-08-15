@@ -85,7 +85,7 @@
 	<QING_NutrientTank_SelectRecipe>Select production recipe:</QING_NutrientTank_SelectRecipe>
 	<QING_NutrientTank_CurrentRecipe>Current Recipe: {0}</QING_NutrientTank_CurrentRecipe>
 	<QING_NutrientTank_MaterialsList>Materials:</QING_NutrientTank_MaterialsList>
-	<QING_NutrientTank_ProductionProgress>Production Progress: {0} ({1} days remaining)</QING_NutrientTank_ProductionProgress>
+	<QING_NutrientTank_ProductionProgress>Production Progress: {0} ({1} remaining)</QING_NutrientTank_ProductionProgress>
 	<QING_NutrientTank_MaterialsReady>✓ Materials ready, production will start automatically</QING_NutrientTank_MaterialsReady>
 	<QING_NutrientTank_WaitingMaterials>Waiting for materials...</QING_NutrientTank_WaitingMaterials>
 	<QING_NutrientTank_NoRecipeSelected>No recipe selected - Select a tier in the "Recipe" tab</QING_NutrientTank_NoRecipeSelected>
@@ -146,6 +146,61 @@
 	<QING_Glossary_Ch7_Survey>Survey</QING_Glossary_Ch7_Survey>
 
 	<!-- ==================== Research Complete ==================== -->
-	<QING_EntryResearch.BookDropped>\"Qing's More Traits Manual\" has been delivered via drop pod.</QING_EntryResearch.BookDropped>
+	<QING_EntryResearch.BookDropped>"Qing's More Traits Manual" has been delivered via drop pod.</QING_EntryResearch.BookDropped>
+
+	<!-- ==================== Item Context Menu ==================== -->
+	<QING_ItemFloatMenu_ApplyTo>Apply {0} to...</QING_ItemFloatMenu_ApplyTo>
+	<QING_ItemFloatMenu_CannotUse> (unusable)</QING_ItemFloatMenu_CannotUse>
+	<QING_Message_CannotApplyToPawn>Cannot be applied to this pawn.</QING_Message_CannotApplyToPawn>
+
+	<!-- ==================== Enter Container Fail Reasons ==================== -->
+	<QING_EnterFail_BuildingDestroyed>Building destroyed</QING_EnterFail_BuildingDestroyed>
+	<QING_EnterFail_ConditionNotMet>Conditions not met</QING_EnterFail_ConditionNotMet>
+	<QING_EnterFail_IsWorkingOrOccupied>Building is working or already has a subject</QING_EnterFail_IsWorkingOrOccupied>
+	<QING_EnterFail_ContainerRejected>Container rejected entry</QING_EnterFail_ContainerRejected>
+
+	<!-- ==================== Settings Message ==================== -->
+	<QING_Settings_RarityNotFound>Rarity not found: {0}</QING_Settings_RarityNotFound>
+
+	<!-- ==================== Shield System Labels ==================== -->
+	<QING_Shield_Label_Cooldown>Cooldown {0} ({1})</QING_Shield_Label_Cooldown>
+	<QING_Shield_Label_Disabled>Disabled {0}</QING_Shield_Label_Disabled>
+
+	<!-- ==================== Insight Detection Message ==================== -->
+	<QING_Insight_SuspectShambler>{0} suspects {1} of being a shambler infection</QING_Insight_SuspectShambler>
+
+	<!-- ==================== Time Format Units ==================== -->
+	<QING_TimeUnit_Days>{0}d</QING_TimeUnit_Days>
+	<QING_TimeUnit_Hours>{0}h</QING_TimeUnit_Hours>
+	<QING_TimeUnit_Minutes>{0}m</QING_TimeUnit_Minutes>
+	<QING_TimeUnit_Seconds>{0}s</QING_TimeUnit_Seconds>
+	<QING_TimeUnit_Ticks>{0}t</QING_TimeUnit_Ticks>
+
+	<!-- ==================== Resonance Generator Inspect Panel ==================== -->
+	<QING_Resonance_UnknownSlot>Unknown</QING_Resonance_UnknownSlot>
+
+	<!-- ==================== Glossary Trait Browser ==================== -->
+	<!-- Column Headers -->
+	<QING_Glossary_Col_Rarity>Rarity</QING_Glossary_Col_Rarity>
+	<QING_Glossary_Col_TraitName>Trait Name</QING_Glossary_Col_TraitName>
+	<QING_Glossary_Col_Source>Source</QING_Glossary_Col_Source>
+	<!-- Filter Buttons -->
+	<QING_Glossary_Filter_All>All</QING_Glossary_Filter_All>
+	<QING_Glossary_Filter_Unset>Unset</QING_Glossary_Filter_Unset>
+	<QING_Glossary_Filter_AllMods>All Mods</QING_Glossary_Filter_AllMods>
+	<!-- Searchbox Placeholder -->
+	<QING_Glossary_SearchPlaceholder>Search trait names…</QING_Glossary_SearchPlaceholder>
+	<!-- Font Size Buttons -->
+	<QING_Glossary_Font_Small>S</QING_Glossary_Font_Small>
+	<QING_Glossary_Font_Medium>M</QING_Glossary_Font_Medium>
+	<QING_Glossary_Font_Large>L</QING_Glossary_Font_Large>
+	<!-- Statistics Info -->
+	<QING_Glossary_StatsInfo>{0} shown / {1} total (incl. uncategorized) | Rarity configured: {2}</QING_Glossary_StatsInfo>
+	<!-- Tooltip Titles -->
+	<QING_Glossary_Tip_ConflictingTraits>Conflicting traits:</QING_Glossary_Tip_ConflictingTraits>
+	<QING_Glossary_Tip_Source>Source</QING_Glossary_Tip_Source>
+	<QING_Glossary_Tip_ForcedPassions>Forced passions:</QING_Glossary_Tip_ForcedPassions>
+	<QING_Glossary_Tip_DisabledWork>Disabled work:</QING_Glossary_Tip_DisabledWork>
+	<QING_Glossary_Tip_ImmuneHediffs>Immune to:</QING_Glossary_Tip_ImmuneHediffs>
 
 </LanguageData>

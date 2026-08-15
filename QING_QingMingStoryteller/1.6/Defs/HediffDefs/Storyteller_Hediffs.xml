@@ -33,17 +33,23 @@
 		<defaultLabelColor>(0.87, 0.27, 0.48)</defaultLabelColor>
 		<!-- 乌鸦紫 -->
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_GiveHediff">
-				<hediffGiveConfigs>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
 					<li>
-						<hediffDef>Stab</hediffDef>
 						<intervalTicks>60000</intervalTicks>
-						<severity>0.5</severity>
-						<targetBodyPart>Heart</targetBodyPart>
 						<showMessage>true</showMessage>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Stab</hediffDef>
+								<hediffSeverity>0.5</hediffSeverity>
+								<hediffTargetBodyPart>Heart</hediffTargetBodyPart>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
 					</li>
-
-				</hediffGiveConfigs>
+				</effectConfigs>
 			</li>
 		</comps>
 	</HediffDef>

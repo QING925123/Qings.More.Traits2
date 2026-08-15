@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 	================================================================================
-	HediffCompProperties_QING_EventCounter 事件计数器组件
+	HediffCompProperties_QING_EventCounter 事件计数器组件（已统一至通用奖励系统）
 	================================================================================
-	基于特定事件类型进行计数，达到指定次数后触发奖励或行为。
+	基于特定事件类型进行计数，达到指定次数后触发「通用奖励列表 rewards」。
+	效果全部由 QING_TraitRewardExecutor 执行，支持所有 TraitRewardType。
 
 	【基础配置】
 	counterType               CounterType - 计数类型 [Damage]
@@ -28,73 +29,38 @@
 	showMessage               bool        - 达到阈值时显示系统消息 [false]
 	removedMessageKey         string      - 计数归零时的消息翻译key
 	countMessageKey           string      - 每次计数时的消息翻译key
-	removeOnTrigger           bool        - 触发后是否移除Hediff [true]
+	removeOnTrigger           bool        - 触发后是否移除Hediff [true]，false=重新计数
 	timeLimitTicks            int         - 超时时间（tick），0=无限制 [0]
 
-	【奖励类型】各奖励为独立列表，可同时配置多种
+	【触发效果（统一通用奖励 rewards）】
+	rewards                   List(TraitRewardConfig) - 达到计数阈值后执行的奖励列表
 
-	[hediffRewards] 健康状态奖励
-	hediffDef                 HediffDef   - 要给予的Hediff定义（必填）
-	severity                  float       - 严重度 [1.0]
-	durationTicks             int         - 持续时间，-1=永久 [ -1]
-	targetBodyPart            BodyPartDef - 目标身体部位（可选）
-	removeOldHediff           bool        - 是否移除旧的同名Hediff [true]
-
-	[traitRewards] 特性奖励
-	traitDef                  TraitDef    - 要给予的特性定义（必填）
-	degree                    int         - 特性等级 [0]
-
-	[itemRewards] 物品奖励
-	itemDef                   ThingDef    - 物品定义（必填）
-	count                     int         - 数量 [1]
-	quality                   QualityCategory - 品质（可选）
-	hitPoints                 int         - 耐久度（可选）
-
-	[skillRewards] 技能奖励
-	skillDef                  SkillDef    - 技能定义（必填）
-	level                     int         - 技能等级 [1]
-	experience                int         - 技能经验 [0]
-
-	[geneRewards] 基因奖励（需Biotech DLC）
-	geneDef                   GeneDef     - 基因定义（必填）
-
-	[randomGeneRewards] 随机基因奖励
-	genePool                  List(GeneDef) - 基因池列表
-	randomFromAll             bool        - 从所有可用基因中随机 [false]
-	count                     int         - 随机选择数量 [1]
-
-	[removeTraitRewards] 移除特性
-	traitDef                  TraitDef    - 要移除的特性定义（必填）
-	degree                    int         - 特性等级 [0]
-
-	[triggerEvents] 触发事件
-	incidentDef               IncidentDef - 事件定义（必填）
-	parms                     IncidentParms - 事件参数（可选）
-
-	[triggerWeathers] 触发天气
-	weatherDef                WeatherDef  - 天气定义（必填）
-	durationTicks             int         - 持续时间（tick）[60000]
-
-	[weaponUpgradeRewards] 武器升级
-	targetSlot                WeaponSlot  - 目标槽位 [Primary]
-	  Primary（主手）Secondary（副手）
-	qualityLevels             int         - 品质提升等级数 [1]
-	maxQuality                QualityCategory - 最大品质上限，默认Legendary
-	successMessage            string      - 升级成功消息（支持{PAWN}{WEAPON}等）
-	noWeaponMessage           string      - 未装备武器消息
-	cannotImproveMessage      string      - 无法升级消息
-	maxQualityMessage         string      - 已达最大品质消息
-
-	[nextStages] 多层计数器
-	nextHediffDef             HediffDef   - 下一阶段Hediff定义（必填）
-	triggerCount              int         - 触发条件 [1]
+	    常用类型速查：
+	      • Hediff（对自身施加Hediff）  target=Self
+	          hediffDef               HediffDef   - 要施加的Hediff（必填）
+	          hediffSeverity          float       - 严重度 [1.0]
+	          hediffDuration          int         - 持续时间(tick)，-1=不设置(按def默认) [-1]
+	          hediffRemoveOldHediff   bool        - 添加前先移除同名Hediff [true，事件计数器原版默认]
+	      • SpawnItem 掉落物品（生成在自身附近）
+	          thingDef / stackCount / spawnItemQualityOverride / spawnItemHitPointsOverride
+	      • SkillBoost 技能提升
+	          targetSkills（List(SkillDef名)）/ skillBoostAmount
+	          skillIsExperience：true=加经验，false=加等级
+	      • GeneGive 给予指定基因（需Biotech）
+	      • GeneRandom 随机基因（需Biotech）
+          geneRandomFromAll（true=全库随机）/ genePool / geneRandomCount
+          geneExcludeAppearance（true=排除发色/肤色/发型/体型等外貌类基因）
+	      • TraitGive 给予特性    traitDef / traitDegree
+	      • TraitRemove 移除特性  traitDef / traitDegree
+	      • Incident 触发事件     incidentDef（字符串Def名）/ incidentChance
+	      • Weather 切换天气      weatherDef
+	      • WeaponUpgrade 升级武器品质（血淬锻造）
+	          weaponSlot / weaponQualityLevels / weaponMaxQuality
+	          weaponSuccessMessage / weaponNoWeaponMessage / weaponCannotImproveMessage / weaponMaxQualityMessage
+	      • NextStage 切换到下一阶段Hediff  nextStageHediffDef
 
 	【击杀目标过滤（仅Kill类型）】
-	countHumans               bool        - 计算人类击杀 [true]
-	countAnimals              bool        - 计算动物击杀 [false]
-	countMechanoids           bool        - 计算纯机械族击杀 [true]
-	killTargetWhitelist       List(ThingDef) - 白名单（高于类型开关）
-	killTargetBlacklist       List(ThingDef) - 黑名单（绝对拦截）
+	countHumans / countAnimals / countMechanoids / killTargetWhitelist / killTargetBlacklist
 
 	配置示例（击杀3次后给予精确射击状态，可重复触发）：
 	<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
@@ -102,12 +68,15 @@
 		<maxCount>3</maxCount>
 		<showMessage>true</showMessage>
 		<removeOnTrigger>false</removeOnTrigger>
-		<hediffRewards>
+		<rewards>
 			<li>
+				<rewardType>Hediff</rewardType>
+				<target>Self</target>
 				<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
-				<severity>1.0</severity>
+				<hediffSeverity>1.0</hediffSeverity>
+				<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
 			</li>
-		</hediffRewards>
+		</rewards>
 	</li>
 -->
 <Defs>
@@ -125,12 +94,15 @@
 				<maxCount>3</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<hediffRewards>
+				<rewards>
 					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
 						<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
-						<severity>1.0</severity>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
 					</li>
-				</hediffRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -179,12 +151,13 @@
 				<maxCount>12</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<itemRewards>
+				<rewards>
 					<li>
-						<itemDef>MealLavish</itemDef>
-						<count>1</count>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>MealLavish</thingDef>
+						<stackCount>1</stackCount>
 					</li>
-				</itemRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -202,12 +175,15 @@
 				<maxCount>15</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<hediffRewards>
+				<rewards>
 					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
 						<hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
-						<severity>1.0</severity>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
 					</li>
-				</hediffRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -250,12 +226,13 @@
 				<maxCount>1</maxCount>
 				<showMessage>false</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<itemRewards>
+				<rewards>
 					<li>
-						<itemDef>Gold</itemDef>
-						<count>1</count>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>Gold</thingDef>
+						<stackCount>1</stackCount>
 					</li>
-				</itemRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -273,13 +250,17 @@
 				<maxCount>35</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<skillRewards>
+				<rewards>
 					<li>
-						<skillDef>Plants</skillDef>
-						<level>0</level>
-						<experience>800</experience>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Plants</li>
+						</targetSkills>
+						<skillBoostAmount>800</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
 					</li>
-				</skillRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -297,13 +278,15 @@
 				<maxCount>300</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>true</removeOnTrigger>
-				<hediffRewards>
+				<rewards>
 					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
 						<hediffDef>QING_Hediff_MedicalMastery</hediffDef>
-						<severity>1.0</severity>
-						<durationTicks>0</durationTicks>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
 					</li>
-				</hediffRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -321,12 +304,16 @@
 				<maxCount>5</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<hediffRewards>
+				<rewards>
 					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
 						<hediffDef>QING_Hediff_ResearchFrenzy</hediffDef>
-						<durationTicks>30000</durationTicks>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffDuration>30000</hediffDuration>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
 					</li>
-				</hediffRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -345,12 +332,15 @@
 				<maxCount>35</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<randomGeneRewards>
+				<rewards>
 					<li>
-						<randomFromAll>true</randomFromAll>
-						<count>1</count>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
 					</li>
-				</randomGeneRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -369,12 +359,15 @@
 				<maxCount>3</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<randomGeneRewards>
+				<rewards>
 					<li>
-						<randomFromAll>true</randomFromAll>
-						<count>1</count>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
 					</li>
-				</randomGeneRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -393,12 +386,15 @@
 				<maxCount>50</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<randomGeneRewards>
+				<rewards>
 					<li>
-						<randomFromAll>true</randomFromAll>
-						<count>1</count>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
 					</li>
-				</randomGeneRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -419,17 +415,18 @@
 				<countHumans>true</countHumans>
 				<countAnimals>false</countAnimals>
 				<countMechanoids>true</countMechanoids>
-				<weaponUpgradeRewards>
+				<rewards>
 					<li>
-						<targetSlot>Primary</targetSlot>
-						<qualityLevels>1</qualityLevels>
-						<maxQuality>Legendary</maxQuality>
-						<successMessage>{PAWN}的战刃饮饱了敌人的鲜血，{SLOT}武器{WEAPON}从{OLD_QUALITY}进化为{NEW_QUALITY}！</successMessage>
-						<noWeaponMessage>{PAWN}渴望战斗，但{SLOT}空空如也，无法进行血淬锻造！</noWeaponMessage>
-						<cannotImproveMessage>{0}已经完美无瑕，无法被鲜血进一步淬炼</cannotImproveMessage>
-						<maxQualityMessage>{0}已达到传奇品质({1})，血淬锻造无法再提升它了</maxQualityMessage>
+						<rewardType>WeaponUpgrade</rewardType>
+						<weaponSlot>Primary</weaponSlot>
+						<weaponQualityLevels>1</weaponQualityLevels>
+						<weaponMaxQuality>Legendary</weaponMaxQuality>
+						<weaponSuccessMessage>{PAWN}的战刃饮饱了敌人的鲜血，{SLOT}武器{WEAPON}从{OLD_QUALITY}进化为{NEW_QUALITY}！</weaponSuccessMessage>
+						<weaponNoWeaponMessage>{PAWN}渴望战斗，但{SLOT}空空如也，无法进行血淬锻造！</weaponNoWeaponMessage>
+						<weaponCannotImproveMessage>{0}已经完美无瑕，无法被鲜血进一步淬炼</weaponCannotImproveMessage>
+						<weaponMaxQualityMessage>{0}已达到传奇品质({1})，血淬锻造无法再提升它了</weaponMaxQualityMessage>
 					</li>
-				</weaponUpgradeRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -447,16 +444,17 @@
 				<maxCount>1</maxCount>
 				<showMessage>false</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<itemRewards>
+				<rewards>
 					<li>
-						<itemDef>Silver</itemDef>
-						<count>50</count>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>Silver</thingDef>
+						<stackCount>50</stackCount>
 					</li>
-				</itemRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
-	
+
 
 
 	<!-- 世界之喰煞 -->
@@ -484,11 +482,13 @@
 				<maxCount>30</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<triggerEvents>
+				<rewards>
 					<li>
+						<rewardType>Incident</rewardType>
 						<incidentDef>RaidEnemy</incidentDef>
+						<incidentChance>1.0</incidentChance>
 					</li>
-				</triggerEvents>
+				</rewards>
 			</li>
 			<!-- 反射子弹核心组件 -->
 			<li Class="QING_Traits.HediffCompProperties_ProjectileReflection">
@@ -513,11 +513,11 @@
 					<IncomingDamageFactor>1.3</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statFactors>
-				
+
 			</li>
 		</stages>
 	</HediffDef>
-	
+
 	<!-- 示例2：工作计数器 - 工作狂热
         配置说明：
         - 计数类型：Work（工作）
@@ -543,17 +543,28 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 技能奖励列表 -->
-				<skillRewards>
+				<!-- 技能奖励：+2级 -->
+				<rewards>
 					<li>
-						<!-- 建造技能 -->
-						<skillDef>Construction</skillDef>
-						<!-- 技能等级：+2 -->
-						<level>2</level>
-						<!-- 技能经验：2000 -->
-						<experience>2000</experience>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Construction</li>
+						</targetSkills>
+						<skillBoostAmount>2</skillBoostAmount>
+						<skillIsExperience>false</skillIsExperience>
 					</li>
-				</skillRewards>
+					<!-- 技能经验：+2000 -->
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Construction</li>
+						</targetSkills>
+						<skillBoostAmount>2000</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
+					</li>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -562,8 +573,7 @@
         - 计数类型：Craft（制作）
         - 触发阈值：10次制作
         - 显示消息：是
-        - 触发后行为：移除并进入下一阶段
-        - 下一阶段：QING_CraftingExpert
+        - 触发后行为：移除并进入下一阶段（NextStage 奖励，通用系统补全了原版未生效的阶段切换）
         - 奖励：制作技能 +1级 + 1000经验
     -->
 	<HediffDef>
@@ -583,26 +593,33 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后移除当前健康状态 -->
 				<removeOnTrigger>true</removeOnTrigger>
-				<!-- 技能奖励列表 -->
-				<skillRewards>
+				<rewards>
+					<!-- 技能奖励：制作 +1级 -->
 					<li>
-						<!-- 制作技能 -->
-						<skillDef>Crafting</skillDef>
-						<!-- 技能等级：+1 -->
-						<level>1</level>
-						<!-- 技能经验：1000 -->
-						<experience>1000</experience>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>1</skillBoostAmount>
+						<skillIsExperience>false</skillIsExperience>
 					</li>
-				</skillRewards>
-				<!-- 多层计数器配置 -->
-				<nextStages>
+					<!-- 技能经验：+1000 -->
 					<li>
-						<!-- 下一阶段健康状态 -->
-						<nextHediffDef>QING_CraftingExpert</nextHediffDef>
-						<!-- 触发条件：1次 -->
-						<triggerCount>1</triggerCount>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>1000</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
 					</li>
-				</nextStages>
+					<!-- 阶段切换：进入工匠专家 -->
+					<li>
+						<rewardType>NextStage</rewardType>
+						<nextStageHediffDef>QING_CraftingExpert</nextStageHediffDef>
+					</li>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -624,26 +641,33 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后移除当前健康状态 -->
 				<removeOnTrigger>true</removeOnTrigger>
-				<!-- 技能奖励列表 -->
-				<skillRewards>
+				<rewards>
+					<!-- 技能奖励：制作 +2级 -->
 					<li>
-						<!-- 制作技能 -->
-						<skillDef>Crafting</skillDef>
-						<!-- 技能等级：+2 -->
-						<level>2</level>
-						<!-- 技能经验：2000 -->
-						<experience>2000</experience>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>2</skillBoostAmount>
+						<skillIsExperience>false</skillIsExperience>
 					</li>
-				</skillRewards>
-				<!-- 多层计数器配置 -->
-				<nextStages>
+					<!-- 技能经验：+2000 -->
 					<li>
-						<!-- 下一阶段健康状态 -->
-						<nextHediffDef>QING_CraftingMaster</nextHediffDef>
-						<!-- 触发条件：1次 -->
-						<triggerCount>1</triggerCount>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>2000</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
 					</li>
-				</nextStages>
+					<!-- 阶段切换：进入工匠大师 -->
+					<li>
+						<rewardType>NextStage</rewardType>
+						<nextStageHediffDef>QING_CraftingMaster</nextStageHediffDef>
+					</li>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -691,12 +715,13 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 随机基因奖励列表 -->
-				<randomGeneRewards>
+				<!-- 随机基因奖励（从基因池） -->
+				<rewards>
 					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
 						<!-- 基因池（需要Biotech DLC） -->
 						<!-- 注意：以下基因定义仅为示例，实际使用时请替换为游戏中实际存在的基因定义 -->
-						<!-- 示例：QING_Ageless（不朽基因） -->
 						<genePool>
 							<li>QING_Ageless</li>
 							<!-- 其他可能的基因定义示例（需要根据实际游戏环境替换）：
@@ -706,9 +731,9 @@
 							-->
 						</genePool>
 						<!-- 随机选择数量：1个 -->
-						<count>1</count>
+						<geneRandomCount>1</geneRandomCount>
 					</li>
-				</randomGeneRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -738,15 +763,15 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后移除当前健康状态 -->
 				<removeOnTrigger>true</removeOnTrigger>
-				<!-- 移除特性奖励列表 -->
-				<removeTraitRewards>
+				<!-- 移除特性奖励 -->
+				<rewards>
 					<li>
-						<!-- 要移除的特性 -->
+						<rewardType>TraitRemove</rewardType>
+						<target>Self</target>
 						<traitDef>Wimp</traitDef>
-						<!-- 特性等级 -->
-						<degree>0</degree>
+						<traitDegree>0</traitDegree>
 					</li>
-				</removeTraitRewards>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
@@ -778,16 +803,16 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 触发天气奖励列表 -->
-				<triggerWeathers>
+				<!-- 触发天气奖励（Weather 类型） -->
+				<rewards>
 					<li>
-						<!-- 天气定义 -->
+						<rewardType>Weather</rewardType>
 						<!-- 注意：以下天气定义仅为示例，实际使用时请替换为游戏中实际存在的天气定义 -->
 						<!-- 示例：Flashstorm（闪电风暴） -->
 						<!-- <weatherDef>Flashstorm</weatherDef> -->
 						<!-- 实际使用时取消注释并替换为正确的天气定义 -->
 					</li>
-				</triggerWeathers>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>

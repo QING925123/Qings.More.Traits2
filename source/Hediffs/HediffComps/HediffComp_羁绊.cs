@@ -2,12 +2,21 @@ using RimWorld;
 using Verse;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Text;
 
 namespace QING_Traits
 {
     /// <summary>
     /// 羁绊组件
     /// 基于特性列表的羁绊健康状态组件
+    ///
+    /// 【性能优化 v2.0 — 2026-08-08】
+    /// 1. UpdateActivatedTraits 不再独立扫描全地图，改为查询 GlobalBondScanCache 全局缓存
+    ///    复杂度从 M × N² 降为 N（M=羁绊种类，N=殖民者数）
+    /// 2. 新增 _cachedTraitActivatedMap：本地缓存多特性模式的激活标记
+    ///    UI悬停时直接查询本地缓存，不再每次重算分配算法
+    /// 3. CompTipStringExtra 改用 StringBuilder，消除字符串拼接的 GC 分配
+    /// 4. IsTraitActivated 方法废弃，改为查 _cachedTraitActivatedMap
     /// </summary>
     public class HediffComp_QING_TraitBond : HediffComp, ISelfManagedHediffComp
     {
@@ -36,6 +45,22 @@ namespace QING_Traits
         /// </summary>
         private List<bool> stageMessageShown = [];
 
+        // ================================================================
+        // v2.0 新增：UI本地缓存（解决悬停重复计算问题 — P1优化）
+        // ================================================================
+
+        /// <summary>
+        /// 多特性模式下每个特性的激活标记（true=√, false=×）
+        /// 由 UpdateActivatedTraits 同步写入，CompTipStringExtra 直接读取
+        /// 彻底消除 UI 悬停时的全地图扫描
+        /// </summary>
+        private Dictionary<string, bool> _cachedTraitActivatedMap = [];
+
+        /// <summary>
+        /// 单特性模式下的激活人数缓存（和 currentActivatedCount 值相同，单独存一份用于逻辑一致性）
+        /// </summary>
+        private int _cachedSingleTraitCount = 0;
+
         /// <summary>
         /// 组件标签 - 显示当前进度
         /// </summary>
@@ -44,27 +69,28 @@ namespace QING_Traits
             get
             {
                 float severityPercent = Mathf.RoundToInt(parent.Severity * 100);
-                
+
                 if (Props.mode == TraitBondMode.SingleTrait)
                 {
-                    return $"「{currentActivatedCount}人 {severityPercent}%」";
+                    return "QING.TraitBond.SingleTrait.BracketLabel".Translate(currentActivatedCount, severityPercent);
                 }
                 else
                 {
                     int totalTraits = Props.bondTraits.Count;
-                    return $"「{currentActivatedCount}/{totalTraits} {severityPercent}%」";
+                    return "QING.TraitBond.MultiTrait.BracketLabel".Translate(currentActivatedCount, totalTraits, severityPercent);
                 }
             }
         }
 
         /// <summary>
-        /// 组件描述
+        /// 组件描述（P1优化：使用 StringBuilder 消除 GC 分配；多特性√×直接读本地缓存）
         /// </summary>
         public override string CompTipStringExtra
         {
             get
             {
-                string tip = "";
+                // 使用 StringBuilder 预分配容量，消除字符串拼接的GC分配
+                StringBuilder sb = new(512);
 
                 // 显示当前等级描述
                 if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count)
@@ -73,24 +99,26 @@ namespace QING_Traits
                     string descText = GetStageDescription(stage);
                     if (!string.IsNullOrEmpty(descText))
                     {
-                        tip += descText + "\n\n";
+                        sb.Append(descText);
+                        sb.Append("\n\n");
                     }
                 }
 
                 if (Props.mode == TraitBondMode.SingleTrait)
                 {
                     // 单特性模式：显示收集进度
-                    tip += "QING.TraitBond.SingleTrait.CurrentProgress".Translate(currentActivatedCount);
+                    sb.Append("QING.TraitBond.SingleTrait.CurrentProgress".Translate(_cachedSingleTraitCount));
 
                     // 显示距离下个等级还需要多少人
                     if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
                     {
                         int nextStageIndex = currentStageIndex + 1;
                         int nextStageMinCount = Props.stages[nextStageIndex].minTraitCount;
-                        int needed = nextStageMinCount - currentActivatedCount;
+                        int needed = nextStageMinCount - _cachedSingleTraitCount;
                         if (needed > 0)
                         {
-                            tip += "\n" + "QING.TraitBond.SingleTrait.NeededForNextStage".Translate(needed);
+                            sb.Append('\n');
+                            sb.Append("QING.TraitBond.SingleTrait.NeededForNextStage".Translate(needed));
                         }
                     }
 
@@ -100,16 +128,16 @@ namespace QING_Traits
                         TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(Props.singleTraitDefName);
                         if (traitDef != null)
                         {
-                            tip += "\n\n" + "QING.TraitBond.SingleTrait.TraitName".Translate(GetTraitLabel(traitDef));
+                            sb.Append("\n\n");
+                            sb.Append("QING.TraitBond.SingleTrait.TraitName".Translate(GetTraitLabel(traitDef)));
                         }
                     }
                 }
                 else
                 {
-                    // 多特性模式：原有逻辑
-                    // 显示当前收集进度
+                    // 多特性模式：原有逻辑 — √× 标记从本地缓存读取，不再扫描全图
                     int totalTraits = Props.bondTraits.Count;
-                    tip += "QING.TraitBond.CurrentProgress".Translate(currentActivatedCount, totalTraits);
+                    sb.Append("QING.TraitBond.CurrentProgress".Translate(currentActivatedCount, totalTraits));
 
                     // 显示距离下个等级还需要多少特性
                     if (currentStageIndex >= 0 && currentStageIndex < Props.stages.Count - 1)
@@ -119,12 +147,15 @@ namespace QING_Traits
                         int needed = nextStageMinCount - currentActivatedCount;
                         if (needed > 0)
                         {
-                            tip += "\n" + "QING.TraitBond.NeededForNextStage".Translate(needed);
+                            sb.Append('\n');
+                            sb.Append("QING.TraitBond.NeededForNextStage".Translate(needed));
                         }
                     }
 
-                    // 显示特性列表
-                    tip += "\n\n" + "QING.TraitBond.TraitList".Translate();
+                    // 显示特性列表 — P1优化：√× 直接查 _cachedTraitActivatedMap，零GC零扫描
+                    sb.Append("\n\n");
+                    sb.Append("QING.TraitBond.TraitList".Translate());
+
                     for (int i = 0; i < Props.bondTraits.Count; i++)
                     {
                         string traitDefName = Props.bondTraits[i];
@@ -133,25 +164,27 @@ namespace QING_Traits
                         if (traitDef != null)
                         {
                             string traitLabel = GetTraitLabel(traitDef);
-                            // 只有当特性标签不为空时才添加到列表
                             if (!string.IsNullOrEmpty(traitLabel))
                             {
-                                // 检查该特性是否已激活，显示对应的符号
-                                if (IsTraitActivated(traitDefName))
+                                // ✅ 从本地缓存查激活状态，不再触发全地图扫描
+                                bool activated = _cachedTraitActivatedMap.TryGetValue(traitDefName, out bool a) && a;
+
+                                if (activated)
                                 {
-                                    traitLabel += " <color={Props.highlightColor}>√</color>";
+                                    traitLabel += $" <color={Props.highlightColor}>√</color>";
                                 }
                                 else
                                 {
                                     traitLabel += " ×";
                                 }
-                                tip += $"\n• {traitLabel}";
+                                sb.Append("\n• ");
+                                sb.Append(traitLabel);
                             }
                         }
                     }
                 }
 
-                return tip;
+                return sb.ToString();
             }
         }
 
@@ -175,7 +208,7 @@ namespace QING_Traits
 
             // 如果degree标签为空，使用特性定义的标签
             string traitLabel = traitDef.LabelCap;
-            
+
             // 如果特性标签也为空，使用defName
             if (string.IsNullOrEmpty(traitLabel))
             {
@@ -186,32 +219,16 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查指定特性是否已激活
+        /// 【v2.0 已废弃】旧的 IsTraitActivated 方法 — 每次悬停都会扫全图
+        /// 保留空壳防止编译错误（XML反射/外部Mod如果有调用不会炸），内部直接查缓存
         /// </summary>
         private bool IsTraitActivated(string traitDefName)
         {
-            if (Pawn?.Map == null || !Pawn.IsColonist)
+            // 防御性：如果缓存未初始化（刚AddHediff时的极短窗口），返回保守值false
+            if (_cachedTraitActivatedMap == null)
                 return false;
 
-            var colonists = Pawn.Map.mapPawns.FreeColonists;
-            if (colonists == null)
-                return false;
-
-            TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-            if (traitDef == null)
-                return false;
-
-            // 检查是否有殖民者拥有该特性
-            foreach (var colonist in colonists)
-            {
-                if (colonist?.story?.traits == null)
-                    continue;
-
-                if (colonist.story.traits.HasTrait(traitDef))
-                    return true;
-            }
-
-            return false;
+            return _cachedTraitActivatedMap.TryGetValue(traitDefName, out bool activated) && activated;
         }
 
         /// <summary>
@@ -263,13 +280,13 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 每帧更新方法
+        /// 每帧更新方法（v2.0：Hediff本身不再扫描全图，改成查全局缓存）
         /// </summary>
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
 
-            // 定期检查
+            // 定期检查（保留原来的节流机制，避免同一轮里不同Hediff因tick相位不同而反复调用全局缓存）
             int checkInterval = Props?.checkIntervalTicks ?? 5000;
             if (Find.TickManager.TicksGame - lastCheckTick > checkInterval || lastCheckTick == -1)
             {
@@ -281,7 +298,17 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 更新已激活的特性数量
+        /// v2.0 更新已激活的特性数量
+        ///
+        /// 【优化前】
+        ///   每个Hediff独立扫一遍全地图殖民者，O(M×N²)
+        ///   并且每次分配都new HashSet，GC压力很大
+        ///
+        /// 【优化后】
+        ///   查询 GlobalBondScanCache 全局缓存：
+        ///   - SingleTrait：GetTraitCount(map, traitDefName) → O(1) 字典查询
+        ///   - MultiTrait：GetMultiTraitResult(map, bondTraits) → 同图同羁绊共享计算结果
+        ///   同步写入本地 UI 缓存（_cachedTraitActivatedMap / _cachedSingleTraitCount）
         /// </summary>
         private void UpdateActivatedTraits()
         {
@@ -289,83 +316,46 @@ namespace QING_Traits
             if (!Pawn.IsColonist)
             {
                 currentActivatedCount = 1;
+                _cachedSingleTraitCount = 1;
                 return;
             }
 
-            if (Pawn?.Map == null)
+            Map map = Pawn?.Map;
+            if (map == null)
             {
                 // 如果没有地图，但还是殖民者，也锁定为1，不移除状态
                 currentActivatedCount = 1;
-                return;
-            }
-
-            // 获取当前地图的所有殖民者
-            var colonists = Pawn.Map.mapPawns.FreeColonists;
-            if (colonists == null)
-            {
-                currentActivatedCount = 1;
+                _cachedSingleTraitCount = 1;
                 return;
             }
 
             if (Props.mode == TraitBondMode.SingleTrait)
             {
-                // 单特性模式：计算拥有该特性的殖民者数量
-                int activatedCount = 0;
-
-                // 获取目标特性
-                TraitDef targetTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail(Props.singleTraitDefName);
-                if (targetTraitDef != null)
-                {
-                    // 统计拥有该特性的殖民者数量
-                    foreach (var colonist in colonists)
-                    {
-                        if (colonist?.story?.traits != null && colonist.story.traits.HasTrait(targetTraitDef))
-                        {
-                            activatedCount++;
-                        }
-                    }
-                }
-
-                currentActivatedCount = activatedCount;
+                // 单特性模式：查询全局缓存 → 拥有该特性的殖民者数量（O(1)）
+                int count = GlobalBondScanCache.GetTraitCount(map, Props.singleTraitDefName);
+                _cachedSingleTraitCount = count;
+                currentActivatedCount = count;
             }
             else
             {
-                // 多特性模式：原有逻辑
-                // 使用HashSet来跟踪已分配的殖民者，确保每个殖民者只贡献一次
-                HashSet<Pawn> assignedColonists = [];
+                // 多特性模式：查询全局缓存 → 激活数 + 每个特性的激活标记
+                // 同一地图、同一份bondTraits只会算一次分配，所有Hediff共享结果
+                var result = GlobalBondScanCache.GetMultiTraitResult(map, Props.bondTraits);
 
-                // 遍历配置的特性列表
-                int activatedCount = 0;
-                for (int i = 0; i < Props.bondTraits.Count; i++)
+                // 更新激活数
+                currentActivatedCount = result.ActivatedCount;
+
+                // 同步写入本地UI缓存（深拷贝 activatedMap，避免外部缓存被清时UI读到脏引用）
+                _cachedTraitActivatedMap ??= new Dictionary<string, bool>(Props.bondTraits.Count);
+                _cachedTraitActivatedMap.Clear();
+
+                if (result.TraitActivatedMap != null)
                 {
-                    string traitDefName = Props.bondTraits[i];
-                    TraitDef traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-
-                    if (traitDef == null)
-                        continue;
-
-                    // 寻找一个未分配的、拥有该特性的殖民者
-                    foreach (var colonist in colonists)
+                    foreach (var kv in result.TraitActivatedMap)
                     {
-                        if (colonist?.story?.traits == null)
-                            continue;
-
-                        // 如果这个殖民者已经被分配过，跳过
-                        if (assignedColonists.Contains(colonist))
-                            continue;
-
-                        // 检查殖民者是否拥有该特性
-                        if (colonist.story.traits.HasTrait(traitDef))
-                        {
-                            activatedCount++;
-                            assignedColonists.Add(colonist);
-                            break; // 每个特性只分配给一个殖民者
-                        }
+                        _cachedTraitActivatedMap[kv.Key] = kv.Value;
                     }
                 }
-
-                // 计算已激活特性数量
-                currentActivatedCount = activatedCount;
             }
 
             // 确保至少为1，避免状态被移除
@@ -455,7 +445,7 @@ namespace QING_Traits
                 return;
 
             string messageText = GetStageMessage(stage);
-            
+
             if (string.IsNullOrEmpty(messageText))
                 return;
 
@@ -502,12 +492,12 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 当组件被添加到健康状态时调用
+        /// 当组件被添加到健康状态时调用 — 立即拉取全局缓存，避免默认严重度导致的界面错误
         /// </summary>
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
-            // 立即更新，避免默认严重度导致的界面错误
+            // 立即更新（从全局缓存拉取，本身很快）
             UpdateActivatedTraits();
             UpdateHediffSeverity();
             // 同步到全局状态追踪器
@@ -556,8 +546,12 @@ namespace QING_Traits
                 }
             }
 
-            // 重置检查时间，确保加载后立即重新计算
+            // 重置检查时间，确保加载后立即重新计算（拉取最新全局缓存）
             lastCheckTick = -1;
+
+            // v2.0 新增：加载后立刻重建本地UI缓存（防止刚加载完悬停时缓存为空显示×）
+            // 实际的数值重建会在下一次 UpdateActivatedTraits（lastCheckTick=-1 会立刻触发）时发生
+            _cachedTraitActivatedMap ??= [];
         }
     }
 }

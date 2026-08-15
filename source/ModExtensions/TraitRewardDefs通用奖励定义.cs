@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 using RimWorld;
+using UnityEngine;
 
 namespace QING_Traits
 {
@@ -21,7 +22,28 @@ namespace QING_Traits
         PlantMatureAll,
         FactionGoodwill,
         AbilityCooldownRefresh,
-        PsyfocusRestore
+        PsyfocusRestore,
+        // ===== 健康状态组件扩展奖励类型 =====
+        HediffRemove,        // 移除指定Hediff
+        Explosion,           // 通用爆炸效果
+        AbilityGive,         // 给予能力
+        SoundPlay,           // 播放音效
+        VisualEffect,        // 视觉效果(Effecter/Filth/Fleck)
+        HediffInRadius,      // 范围内施加Hediff(带阵营筛选)
+        MoodInRadius,        // 范围内施加心情(带阵营筛选)
+        Heal,                // 治疗/恢复生命值
+        HemogenGain,         // 获得血源质
+        // ===== 事件计数器扩展奖励类型 =====
+        TraitGive,           // 给予特性(Trait)
+        TraitRemove,         // 移除特性(Trait)
+        GeneGive,            // 给予指定基因(需Biotech)
+        GeneRandom,          // 随机基因(从基因池/全库随机抽取，需Biotech)
+        Weather,             // 切换地图天气
+        WeaponUpgrade,       // 升级手中武器品质(血淬锻造)
+        NextStage,           // 切换到下一阶段Hediff(工匠之路等多层计数器)
+        // ===== 周期性效果组件扩展奖励类型 =====
+        Inspiration,         // 触发灵感(整合自周期赋予健康状态组件)
+        Honor                // 授予帝国荣誉(整合自通用生产组件)
     }
 
     public enum TraitRewardTarget
@@ -32,7 +54,13 @@ namespace QING_Traits
         AllParticipants,
         AllColonists,
         Slaves,
-        Prisoners
+        Prisoners,
+        // ===== 健康状态组件扩展目标类型 =====
+        NearbyEnemies,       // 范围内的敌人
+        NearbyAllies,        // 范围内的友军
+        NearbyPawns,         // 范围内所有小人
+        Attacker,            // 伤害来源(攻击者) - 需调用方注入上下文
+        LastAttacker         // 最近一次攻击者 - 需调用方注入上下文
     }
 
     public enum ItemSpawnPosition
@@ -40,6 +68,31 @@ namespace QING_Traits
         NearOrganizer,
         NearTraitHolder,
         RandomColonyMap
+    }
+
+    /// <summary>
+    /// Hediff 奖励堆叠模式（Hediff 类型用）
+    /// 【旧伤害触发器迁移】Refresh/Accumulate/Reset 三态行为，兼容原版
+    /// </summary>
+    public enum HediffStackMode
+    {
+        /// <summary>刷新：如果已有该Hediff，重置严重度+重置剩余持续时间；否则新建【默认】</summary>
+        Refresh,
+        /// <summary>累加：如果已有该Hediff，只在严重度上叠加；否则新建</summary>
+        Accumulate,
+        /// <summary>重置：如果已有该Hediff，只重置剩余持续时间，不碰严重度；否则新建</summary>
+        Reset
+    }
+
+    /// <summary>
+    /// 武器槽位枚举（通用奖励 WeaponUpgrade 用，原 HediffCompProperties_事件计数器 中的同名枚举搬入这里）
+    /// </summary>
+    public enum WeaponUpgradeSlot
+    {
+        /// <summary>主手武器</summary>
+        Primary,
+        /// <summary>副手武器</summary>
+        Secondary
     }
 
     #endregion
@@ -51,31 +104,60 @@ namespace QING_Traits
         public TraitRewardType rewardType;
         public TraitRewardTarget target = TraitRewardTarget.AllParticipants;
 
+        // ===== Hediff 类型字段 =====
         public HediffDef hediffDef;
         public int hediffDuration = -1;
         public float hediffSeverity = -1f;
+        /// <summary>（Hediff类型用）堆叠模式：Refresh/Accumulate/Reset，默认Refresh，兼容旧伤害触发器</summary>
+        public HediffStackMode hediffStackMode = HediffStackMode.Refresh;
+        /// <summary>（Hediff类型用）每点实际受伤量额外延长的持续时间（tick），默认0=关闭【伤害触发器专属，仪式/护盾等场景通常用不到】</summary>
+        public float hediffDurationPerDamage = 0f;
+        /// <summary>（Hediff类型用）用于延长持续时间的参考Hediff，默认null=关闭【伤害触发器PhaseSegregation用】</summary>
+        public HediffDef hediffDurationBonusHediff;
+        /// <summary>（Hediff类型用）参考Hediff每点严重度额外增加的tick数，默认0</summary>
+        public float hediffDurationBonusPerSeverity = 0f;
+        /// <summary>（Hediff类型用）目标身体部位，默认null=全身【事件计数器专属】</summary>
+        public BodyPartDef hediffTargetBodyPart;
+        /// <summary>（Hediff类型用）添加前是否先移除同名Hediff（按BodyPart过滤）再新建。
+        /// 【注意】默认false=走 hediffStackMode 三态复用逻辑（伤害触发器已迁移XML行为依赖此默认值，勿改）；
+        /// 事件计数器原版 removeOldHediff 默认true，迁移XML时需显式设置为 true。</summary>
+        public bool hediffRemoveOldHediff = false;
 
         public string thoughtDef;
         public float moodDurationDays = 1f;
         public float moodMultiplier = 1f;
 
+        // ===== SpawnItem 类型字段 =====
         public ThingDef thingDef;
         public int stackCount = 1;
         public ItemSpawnPosition spawnPosition = ItemSpawnPosition.NearOrganizer;
         public float spawnRadius = 5f;
+        /// <summary>（仪式系统遗留，仅对Book默认生效）默认QualityCategory.Masterwork，新代码推荐使用 spawnItemQualityOverride 显示覆盖</summary>
         public QualityCategory quality = QualityCategory.Masterwork;
+        /// <summary>（SpawnItem类型用）显式覆盖物品品质，默认null=不设置（与事件计数器itemRewards.quality语义一致）【事件计数器专属】</summary>
+        public QualityCategory? spawnItemQualityOverride;
+        /// <summary>（SpawnItem类型用）显式覆盖物品耐久度，默认null=不设置【事件计数器专属】</summary>
+        public int? spawnItemHitPointsOverride;
 
         public string customEffectId;
         public Dictionary<string, string> customParameters;
 
+        // ===== Incident 类型字段 =====
         public string incidentDef;
         public float incidentChance = 1.0f;
         public string incidentCategory;
+        /// <summary>（Incident类型用）自定义事件参数，可选；默认null=使用DefaultParmsNow(incidentCategory, map)【事件计数器专属】</summary>
+        public IncidentParms incidentParms;
+        /// <summary>（Incident类型用）事件触发点数，-1=使用默认不覆盖；&gt;0 时覆盖parms.points【周期性效果组件整合】</summary>
+        public float incidentPoints = -1f;
 
         public int developmentPoints = 20;
 
+        // ===== SkillBoost 类型字段 =====
         public int skillBoostAmount = 1;
         public List<string> targetSkills;
+        /// <summary>（SkillBoost类型用）true=把skillBoostAmount当作经验值调用Learn(amount,direct:true)；false=直接Level+=amount【默认false】【事件计数器专属】</summary>
+        public bool skillIsExperience = false;
 
         public float anomalyResearchAmount = 10f;
         public string knowledgeCategory = "Basic";
@@ -87,6 +169,132 @@ namespace QING_Traits
         public int factionGoodwillChange = 3;
         public bool affectAllFactions = true;
         public bool excludePermanentEnemy = true;
+
+        // ===== HediffRemove 专用 =====
+        /// <summary>要移除的HediffDef（HediffRemove类型用）</summary>
+        public HediffDef hediffDefToRemove;
+
+        // ===== Explosion 专用 =====
+        /// <summary>爆炸伤害类型（Explosion类型用，默认Bomb）</summary>
+        public DamageDef explosionDamageType;
+        /// <summary>爆炸伤害量（Explosion类型用，默认30）</summary>
+        public int explosionDamage = 30;
+        /// <summary>爆炸半径（Explosion类型用，默认3格）</summary>
+        public float explosionRadius = 3f;
+        /// <summary>爆炸起火概率（Explosion类型用，0-1，默认0）</summary>
+        public float explosionFireChance = 0f;
+        /// <summary>爆炸音效（Explosion类型用，可选）</summary>
+        public SoundDef explosionSoundDef;
+
+        // ===== AbilityGive 专用 =====
+        /// <summary>要给予的能力Def列表（AbilityGive类型用）</summary>
+        public List<AbilityDef> abilitiesToGive;
+
+        // ===== SoundPlay 专用 =====
+        /// <summary>要播放的音效Def（SoundPlay类型用）</summary>
+        public SoundDef soundDef;
+
+        // ===== VisualEffect 专用 =====
+        /// <summary>视觉效果类型：Gas/Foam/Explosion/Smoke/Custom（VisualEffect类型用）</summary>
+        public string visualEffectType = "Gas";
+        /// <summary>视觉效果半径（VisualEffect类型用，默认3格）</summary>
+        public float visualEffectRadius = 3f;
+        /// <summary>视觉效果持续时间（秒，仅Effecter有效，VisualEffect类型用）</summary>
+        public float visualEffectDuration = 5f;
+        /// <summary>视觉效果强度：影响粒子/污渍数量（VisualEffect类型用）</summary>
+        public float visualEffectIntensity = 1f;
+        /// <summary>是否使用Filth地面污渍（VisualEffect类型用，false=用Effecter）</summary>
+        public bool visualEffectUseFilth = false;
+        /// <summary>自定义EffecterDef名称（VisualEffect类型为Custom时用）</summary>
+        public string visualEffectEffecterDefName;
+        /// <summary>自定义FilthDef名称（VisualEffect类型为Custom时用）</summary>
+        public string visualEffectFilthDefName;
+        /// <summary>视觉效果颜色RGBA字符串（VisualEffect类型用，如"1,0,0,0.6"）</summary>
+        public string visualEffectColor = "1,1,1,1";
+
+        // ===== HediffInRadius / MoodInRadius / NearbyXxx目标 共用 =====
+        /// <summary>搜索半径格数（HediffInRadius/MoodInRadius/NearbyXxx目标用，默认5格）</summary>
+        public float targetRadius = 5f;
+        /// <summary>只影响敌人（范围内效果用，默认false）</summary>
+        public bool affectEnemiesOnly = false;
+        /// <summary>只影响友军（范围内效果用，默认false）</summary>
+        public bool affectAlliesOnly = false;
+        /// <summary>只影响有机生物（排除机械族，范围内效果用，默认false）</summary>
+        public bool affectOrganicsOnly = false;
+        /// <summary>是否包含自己（范围内效果用，默认false）</summary>
+        public bool affectIncludeSelf = false;
+
+        // ===== Heal 专用 =====
+        /// <summary>治疗固定生命值（Heal类型用，与healPercentOfMax取较大者或叠加）</summary>
+        public float healAmount = 0f;
+        /// <summary>按最大生命百分比治疗（Heal类型用，0-1，如0.1=10%最大HP）</summary>
+        public float healPercentOfMax = 0f;
+        /// <summary>是否自动治疗所有伤口（Heal类型用， Tend injuries）</summary>
+        public bool healTendWounds = false;
+
+        // ===== HemogenGain 专用 =====
+        /// <summary>固定血源质点数（HemogenGain类型用，UI显示点数，内部×0.01转float）</summary>
+        public float hemogenAmount = 0f;
+        /// <summary>按最大血源质百分比获得（HemogenGain类型用，0-1）</summary>
+        public float hemogenPercentOfMax = 0f;
+
+        // ===== TraitGive / TraitRemove 共用（事件计数器专属）=====
+        /// <summary>（TraitGive/TraitRemove类型用）目标特性Def</summary>
+        public TraitDef traitDef;
+        /// <summary>（TraitGive/TraitRemove类型用）特性Degree，通常0或1【默认0】</summary>
+        public int traitDegree = 0;
+
+        // ===== GeneGive 专用（事件计数器专属）=====
+        /// <summary>（GeneGive类型用）要给予的基因Def</summary>
+        public GeneDef geneDef;
+
+        // ===== GeneRandom 专用（事件计数器专属）=====
+        /// <summary>（GeneRandom类型用）候选基因池；当geneRandomFromAll=false时必填</summary>
+        public List<GeneDef> genePool;
+        /// <summary>（GeneRandom类型用）true=忽略genePool，从全游戏库随机；false=仅在genePool中随机【默认false】</summary>
+        public bool geneRandomFromAll = false;
+        /// <summary>（GeneRandom类型用）随机抽取的数量【默认1】</summary>
+        public int geneRandomCount = 1;
+        /// <summary>（GeneRandom类型用）true=排除外貌类基因（发色/肤色/发型/体型等 Cosmetic 分类）【默认false】</summary>
+        public bool geneExcludeAppearance = false;
+
+        // ===== Weather 专用（事件计数器专属）=====
+        /// <summary>（Weather类型用）目标天气Def</summary>
+        public WeatherDef weatherDef;
+        /// <summary>（Weather类型用）持续时间（tick），默认60000（约25小时）。具体持续由 RimWorld 天气管理器决定。</summary>
+        public int weatherDurationTicks = 60000;
+
+        // ===== WeaponUpgrade 专用（事件计数器专属·血淬锻造）=====
+        /// <summary>（WeaponUpgrade类型用）目标槽位 Primary/Secondary【默认Primary】</summary>
+        public WeaponUpgradeSlot weaponSlot = WeaponUpgradeSlot.Primary;
+        /// <summary>（WeaponUpgrade类型用）品质提升等级数，默认+1【默认1】</summary>
+        public int weaponQualityLevels = 1;
+        /// <summary>（WeaponUpgrade类型用）品质上限，默认Legendary（null=Legendary）</summary>
+        public QualityCategory? weaponMaxQuality;
+        /// <summary>（WeaponUpgrade类型用）成功消息，支持占位符 {PAWN}/{WEAPON}/{OLD_QUALITY}/{NEW_QUALITY}/{SLOT}；为空则使用默认</summary>
+        public string weaponSuccessMessage;
+        /// <summary>（WeaponUpgrade类型用）无武器提示；支持占位符 {PAWN}/{SLOT}；为空则使用默认</summary>
+        public string weaponNoWeaponMessage;
+        /// <summary>（WeaponUpgrade类型用）武器不可升级提示；支持占位符 {0}=武器名；为空则使用默认</summary>
+        public string weaponCannotImproveMessage;
+        /// <summary>（WeaponUpgrade类型用）已到品质上限提示；支持占位符 {0}=武器名 {1}=当前品质；为空则使用默认</summary>
+        public string weaponMaxQualityMessage;
+
+        // ===== NextStage 专用（事件计数器专属·多层计数器阶段切换）=====
+        /// <summary>（NextStage类型用）下一阶段 HediffDef；达到计数阈值时 AddHediff</summary>
+        public HediffDef nextStageHediffDef;
+        /// <summary>（NextStage类型用）预留：连续触发多少次才切换阶段，默认1【当前版本始终=1】</summary>
+        public int nextStageTriggerCount = 1;
+
+        // ===== Inspiration 专用（周期性效果组件整合）=====
+        /// <summary>（Inspiration类型用）要触发的灵感Def</summary>
+        public InspirationDef inspirationDef;
+        /// <summary>（Inspiration类型用）触发灵感概率 0~1，默认1.0</summary>
+        public float inspirationChance = 1.0f;
+
+        // ===== Honor 专用（周期性效果组件整合）=====
+        /// <summary>（Honor类型用）授予的帝国荣誉点数，默认3</summary>
+        public int honorPoints = 3;
 
         public bool IsValid
         {
@@ -106,6 +314,27 @@ namespace QING_Traits
                     TraitRewardType.FactionGoodwill => factionGoodwillChange != 0,
                     TraitRewardType.AbilityCooldownRefresh => true,
                     TraitRewardType.PsyfocusRestore => true,
+                    // ===== 健康状态组件扩展奖励类型验证 =====
+                    TraitRewardType.HediffRemove => hediffDefToRemove != null,
+                    TraitRewardType.Explosion => explosionRadius > 0f,
+                    TraitRewardType.AbilityGive => abilitiesToGive != null && abilitiesToGive.Count > 0,
+                    TraitRewardType.SoundPlay => soundDef != null,
+                    TraitRewardType.VisualEffect => visualEffectRadius > 0f,
+                    TraitRewardType.HediffInRadius => hediffDef != null && targetRadius > 0f,
+                    TraitRewardType.MoodInRadius => !string.IsNullOrEmpty(thoughtDef) && targetRadius > 0f,
+                    TraitRewardType.Heal => healAmount > 0f || healPercentOfMax > 0f || healTendWounds,
+                    TraitRewardType.HemogenGain => hemogenAmount > 0f || hemogenPercentOfMax > 0f,
+                    // ===== 事件计数器扩展奖励类型验证 =====
+                    TraitRewardType.TraitGive => traitDef != null,
+                    TraitRewardType.TraitRemove => traitDef != null,
+                    TraitRewardType.GeneGive => geneDef != null,
+                    TraitRewardType.GeneRandom => (geneRandomFromAll) || (genePool != null && genePool.Count > 0),
+                    TraitRewardType.Weather => weatherDef != null,
+                    TraitRewardType.WeaponUpgrade => true,   // 总是有效，槽位没有武器是运行时判定，配置本身合法
+                    TraitRewardType.NextStage => nextStageHediffDef != null,
+                    // ===== 周期性效果组件扩展奖励类型验证 =====
+                    TraitRewardType.Inspiration => inspirationDef != null,
+                    TraitRewardType.Honor => honorPoints > 0,
                     _ => false
                 };
             }
@@ -118,11 +347,11 @@ namespace QING_Traits
 
     public interface ITraitRewardEffectConfig
     {
-        List<TraitRewardConfig> rewards { get; }
-        string letterTitleKey { get; }
-        string letterTextKey { get; }
-        string messageText { get; }
-        string messageType { get; }
+        List<TraitRewardConfig> Rewards { get; }
+        string LetterTitleKey { get; }
+        string LetterTextKey { get; }
+        string MessageText { get; }
+        string MessageType { get; }
         bool IsValid { get; }
         int GetEffectiveCooldown(int fallbackGlobalCooldown);
     }
@@ -147,11 +376,11 @@ namespace QING_Traits
             return fallbackGlobalCooldown;
         }
 
-        string ITraitRewardEffectConfig.letterTitleKey => letterTitleKey;
-        string ITraitRewardEffectConfig.letterTextKey => letterTextKey;
-        string ITraitRewardEffectConfig.messageText => messageText;
-        string ITraitRewardEffectConfig.messageType => messageType;
-        List<TraitRewardConfig> ITraitRewardEffectConfig.rewards => rewards;
+        string ITraitRewardEffectConfig.LetterTitleKey => letterTitleKey;
+        string ITraitRewardEffectConfig.LetterTextKey => letterTextKey;
+        string ITraitRewardEffectConfig.MessageText => messageText;
+        string ITraitRewardEffectConfig.MessageType => messageType;
+        List<TraitRewardConfig> ITraitRewardEffectConfig.Rewards => rewards;
     }
 
     #endregion
@@ -182,21 +411,8 @@ namespace QING_Traits
             Scribe_Defs.Look(ref traitDef, "traitDef");
             Scribe_Values.Look(ref configIndex, "configIndex", -1);
             Scribe_Values.Look(ref lastTriggerTick, "lastTriggerTick", -1);
-            Scribe_Values.Look(ref cooldownDuration, "cooldownDuration", -1);
+            Scribe_Values.Look(ref cooldownDuration, "cooldownDuration", 0);
         }
-
-        public bool IsOffCooldown => GenTicks.TicksGame - lastTriggerTick >= cooldownDuration;
-
-        public int RemainingTicks
-        {
-            get
-            {
-                var elapsed = GenTicks.TicksGame - lastTriggerTick;
-                return Math.Max(0, cooldownDuration - elapsed);
-            }
-        }
-
-        public string CooldownKey => $"{traitDef?.defName ?? "null"}|{configIndex}";
     }
 
     #endregion

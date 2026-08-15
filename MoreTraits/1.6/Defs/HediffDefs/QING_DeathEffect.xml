@@ -3,78 +3,61 @@
 	================================================================================
 	HediffCompProperties_DeathEffectManager 死亡效果管理器组件
 	================================================================================
-	角色死亡时触发一系列效果（爆炸、施加Hediff、心情、视觉特效等）。
+	角色死亡时通过「通用奖励执行器」触发一系列效果。
+	所有奖励类型与其他组件（护盾系统、伤害触发器、周期性事件等）完全统一。
 
 	【顶层配置】
-	deathEffects              List(DeathEffectBase) - 死亡效果列表
+	rewards                   List(TraitRewardConfig) - 死亡时触发的奖励列表
 	statusLabel               string     - 自定义面板状态文本，空=自动生成
 
-	支持以下效果类型，每个效果可选的公共字段：
-	  label                     string   - 效果类型标签（用于状态显示）
+	【常用奖励类型速查（死亡场景推荐）】
 
-	【爆炸效果 DeathEffect_Explosion】
-	radius                    float      - 爆炸半径 [3]
-	damage                    int        - 爆炸伤害 [30]
-	fireChance                float      - 起火概率 0~1 [0]
-	explosionSound            SoundDef   - 爆炸音效
-	damageType                DamageDef  - 伤害类型，默认Bomb
+	  ① 爆炸 Explosion
+	    explosionRadius           float      - 爆炸半径 [3]
+	    explosionDamage           int        - 爆炸伤害 [30]
+	    explosionFireChance       float      - 起火概率 0~1 [0]
+	    explosionSoundDef         SoundDef   - 爆炸音效（可选）
+	    explosionDamageType       DamageDef  - 伤害类型，默认Bomb
 
-	【状态效果 DeathEffect_Status】- 范围内角色施加Hediff
-	hediffDef                 HediffDef  - 要施加的Hediff定义（必填）
-	radius                    float      - 影响半径 [5]
-	severity                  float      - 严重度 [0.5]
-	affectEnemiesOnly         bool       - 仅影响敌人 [false]
-	affectAlliesOnly          bool       - 仅影响友方 [false]
-	affectOrganicsOnly        bool       - 仅影响有机生物（排除机械族）[false]
+	  ② 范围内施加Hediff HediffInRadius（替代旧 DeathEffect_Status）
+	    hediffDef                 HediffDef  - 要施加的Hediff定义（必填）
+	    hediffSeverity            float      - 严重度 [-1=不设置]
+	    hediffDuration            int        - tick持续时间（需Hediff支持Disappears组件）[-1]
+	    targetRadius              float      - 搜索半径 [5]
+	    affectEnemiesOnly         bool       - 仅影响敌人 [false]
+	    affectAlliesOnly          bool       - 仅影响友军 [false]
+	    affectOrganicsOnly        bool       - 仅影响有机生物（排除机械族）[false]
+	    affectIncludeSelf         bool       - 是否包含自己 [false]
 
-	【心情效果 DeathEffect_Mood】- 范围内角色添加心情想法
-	thoughtDef                ThoughtDef - 心情想法定义（必填）
-	moodOffset                int        - 心情偏移值 [10]
-	radius                    float      - 影响半径 [10]
-	affectFriendlyOnly        bool       - 仅影响友方 [true]
-	durationDays              int        - 持续时间（天）[1]
+	  ③ 范围内施加心情 MoodInRadius（替代旧 DeathEffect_Mood）
+	    thoughtDef                string     - ThoughtDef名称（必填）
+	    moodMultiplier            float      - 心情强度倍率 [1.0]
+	    targetRadius              float      - 搜索半径 [5]
+	    affectEnemiesOnly         bool       - 仅影响敌人 [false]
+	    affectAlliesOnly          bool       - 仅影响友军 [false]
+	    affectOrganicsOnly        bool       - 仅影响有机生物 [false]
+	    affectIncludeSelf         bool       - 是否包含自己 [false]
 
-	【视觉效果 DeathEffect_Visual】
-	effectType                string     - 效果类型 [Gas]
-	  Gas     - 毒气，默认Effecter，useFilth=true切换为Filth
-	  Foam    - 泡沫，默认Filth
-	  Explosion- 爆炸，默认使用Effecter
-	  Smoke   - 烟雾，默认Effecter，useFilth=true切换为Filth
-	  Custom  - 自定义，需指定effecterDef或filthDef
-	radius                    float      - 效果半径 [3]
-	duration                  float      - 持续时间（秒），仅Effecter有效 [5]
-	intensity                 float      - 效果强度，影响粒子/Filth数量 [1]
-	color                     string     - 效果颜色 R,G,B,A ["1.0,1.0,1.0,1.0"]
-	enabled                   bool       - 是否启用 [false]
-	effecterDef               string     - 自定义Effecter定义名（Custom模式用）
-	filthDef                  string     - 自定义Filth定义名（Custom模式用）
-	useFilth                  bool       - 是否使用Filth替代Effecter [false]
+	  ④ 视觉效果 VisualEffect（替代旧 DeathEffect_Visual）
+	    visualEffectType          string     - Gas/Foam/Explosion/Smoke/Custom [Gas]
+	    visualEffectRadius        float      - 效果半径 [3]
+	    visualEffectDuration      float      - 持续时间（秒，仅Effecter有效）[5]
+	    visualEffectIntensity     float      - 效果强度，影响粒子/污渍数量 [1]
+	    visualEffectUseFilth      bool       - 是否使用Filth地面污渍替代Effecter [false]
+	    visualEffectEffecterDefName string   - 自定义EffecterDef名（Custom模式用）
+	    visualEffectFilthDefName  string     - 自定义FilthDef名（Custom模式用）
 
-	配置示例（死亡时爆炸 + 毒气 + 施加中毒状态）：
-	<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-		<deathEffects>
-			<li Class="QING_Traits.DeathEffect_Explosion">
-				<radius>4.5</radius>
-				<damage>50</damage>
-				<fireChance>0.5</fireChance>
-				<damageType>Bomb</damageType>
-			</li>
-			<li Class="QING_Traits.DeathEffect_Status">
-				<hediffDef>ToxicBuildup</hediffDef>
-				<radius>5</radius>
-				<severity>0.15</severity>
-				<affectEnemiesOnly>true</affectEnemiesOnly>
-			</li>
-			<li Class="QING_Traits.DeathEffect_Visual">
-				<effectType>Gas</effectType>
-				<radius>5</radius>
-				<duration>20</duration>
-				<enabled>true</enabled>
-			</li>
-		</deathEffects>
-	</li>
+	  其他可用奖励（死亡后可直接触发，无需额外配置）：
+	    SpawnItem          掉落物品（装备、资源、书籍等）
+	    Heal               治疗/恢复（目标选友军可实现"死亡治疗友军"效果）
+	    SoundPlay          播放一次性音效
+	    AbilityGive        授予永久能力
+	    HemogenGain        获得血源质（需Biotech+Hemogenic）
+	    HediffRemove       移除指定Hediff
+	    ...以及所有通用奖励类型
 -->
 <Defs>
+	<!-- ============ 1. XunBao 殉爆 ============ -->
 	<HediffDef>
 		<defName>XunBao</defName>
 		<label>殉爆</label>
@@ -85,19 +68,22 @@
 		<scenarioCanAdd>true</scenarioCanAdd>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
+				<rewards>
 					<!-- 爆炸效果 -->
-					<li Class="QING_Traits.DeathEffect_Explosion">
-						<radius>4.5</radius>
-						<damage>50</damage>
-						<fireChance>0.5</fireChance>
-						<explosionSound>Explosion_Bomb</explosionSound>
-						<damageType>Bomb</damageType>
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>4.5</explosionRadius>
+						<explosionDamage>50</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
 					</li>
-				</deathEffects>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
+
+	<!-- ============ 2. 殉爆：高爆 ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_Martyrdom_HighExplosion</defName>
 		<label>殉爆：高爆</label>
@@ -108,58 +94,66 @@
 		<scenarioCanAdd>true</scenarioCanAdd>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
-					<!-- 爆炸效果 -->
-					<li Class="QING_Traits.DeathEffect_Explosion">
-						<radius>2.5</radius>
-						<damage>120</damage>
-						<fireChance>0.5</fireChance>
-						<explosionSound>Explosion_Bomb</explosionSound>
-						<damageType>Bomb</damageType>
+				<rewards>
+					<!-- 剧烈爆炸效果 -->
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>2.5</explosionRadius>
+						<explosionDamage>120</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
 					</li>
-				</deathEffects>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
+
+	<!-- ============ 3. 殉爆：毒爆 ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_Martyrdom_PoisonExplosion</defName>
 		<label>殉爆：毒爆</label>
-		<description>死亡时会发生毒性爆炸，造成半径为5范围低等级伤害。</description>
+		<description>死亡时会发生毒性爆炸，造成半径为5范围低等级伤害并释放毒气。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<scenarioCanAdd>true</scenarioCanAdd>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
-					<!-- 爆炸效果 -->
-					<li Class="QING_Traits.DeathEffect_Explosion">
-						<radius>5</radius>
-						<damage>5</damage>
-						<fireChance>0.5</fireChance>
-						<explosionSound>Explosion_Bomb</explosionSound>
-						<damageType>Bomb</damageType>
+				<rewards>
+					<!-- ① 轻度爆炸拉开伤害 -->
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>5</explosionRadius>
+						<explosionDamage>5</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
 					</li>
-					<!-- 毒气效果 - 使用Effecter创建动态毒气云 -->
-					<li Class="QING_Traits.DeathEffect_Visual">
-						<effectType>Gas</effectType>
-						<radius>5</radius>
-						<duration>20</duration>
-						<intensity>1.5</intensity>
-						<enabled>true</enabled>
+					<!-- ② 毒气视觉效果（释放动态毒气云） -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Gas</visualEffectType>
+						<visualEffectRadius>5</visualEffectRadius>
+						<visualEffectDuration>20</visualEffectDuration>
+						<visualEffectIntensity>1.5</visualEffectIntensity>
 					</li>
-					<!-- 状态效果 -->
-					<li Class="QING_Traits.DeathEffect_Status">
+					<!-- ③ 给范围内敌人+有机生物叠加毒素积累 -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
 						<hediffDef>ToxicBuildup</hediffDef>
-						<radius>5</radius>
-						<severity>0.15</severity>
+						<hediffSeverity>0.15</hediffSeverity>
+						<targetRadius>5</targetRadius>
 						<affectEnemiesOnly>true</affectEnemiesOnly>
 						<affectOrganicsOnly>true</affectOrganicsOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
 					</li>
-				</deathEffects>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
+
+	<!-- ============ 4. 死亡之愿 ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_DeathWish</defName>
 		<label>死亡之愿</label>
@@ -170,20 +164,21 @@
 		<scenarioCanAdd>true</scenarioCanAdd>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
-					<!-- 心情效果 -->
-					<li Class="QING_Traits.DeathEffect_Mood">
+				<rewards>
+					<!-- 范围内友方获得鼓舞心情记忆 -->
+					<li>
+						<rewardType>MoodInRadius</rewardType>
 						<thoughtDef>QING_Thought_DeathWish</thoughtDef>
-						<moodOffset>50</moodOffset>
-						<radius>30</radius>
-						<affectFriendlyOnly>true</affectFriendlyOnly>
-						<durationDays>10</durationDays>
+						<targetRadius>30</targetRadius>
+						<affectAlliesOnly>true</affectAlliesOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
 					</li>
-				</deathEffects>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例4：状态传播效果 -->
+
+	<!-- ============ 5. 寄生虫爆发 ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_ParasiteOutbreak</defName>
 		<label>寄生虫爆发</label>
@@ -194,22 +189,25 @@
 		<scenarioCanAdd>true</scenarioCanAdd>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
-				<deathEffects>
-					<li Class="QING_Traits.DeathEffect_Status">
+				<rewards>
+					<!-- ① 给范围内有机生物叠加肌肉寄生虫 -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
 						<hediffDef>MuscleParasites</hediffDef>
-						<radius>3.5</radius>
-						<severity>0.15</severity>
-						<affectEnemiesOnly>false</affectEnemiesOnly>
+						<hediffSeverity>0.15</hediffSeverity>
+						<targetRadius>3.5</targetRadius>
 						<affectOrganicsOnly>true</affectOrganicsOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
 					</li>
-					<li Class="QING_Traits.DeathEffect_Visual">
-						<effectType>Foam</effectType>
-						<radius>3.5</radius>
-						<duration>15</duration>
-						<intensity>1.5</intensity>
-						<enabled>true</enabled>
+					<!-- ② 泡沫污渍视觉效果 -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Foam</visualEffectType>
+						<visualEffectRadius>3.5</visualEffectRadius>
+						<visualEffectDuration>15</visualEffectDuration>
+						<visualEffectIntensity>1.5</visualEffectIntensity>
 					</li>
-				</deathEffects>
+				</rewards>
 			</li>
 		</comps>
 	</HediffDef>

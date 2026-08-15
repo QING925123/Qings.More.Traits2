@@ -142,6 +142,12 @@
 	
 	<!-- 事件控制设置 / Event Control Settings -->
 	<QING_Settings_Events_NoEvents>No events added by this mod found</QING_Settings_Events_NoEvents>
+
+	<!-- 事件控制二级标签页 / Event Control Sub-Tabs -->
+	<QING_Settings_Events_Tab_Tasks>Tasks</QING_Settings_Events_Tab_Tasks>
+	<QING_Settings_Events_Tab_GameEvents>Game Events</QING_Settings_Events_Tab_GameEvents>
+	<QING_Settings_Tasks_NoTasks>No tasks added by this mod found</QING_Settings_Tasks_NoTasks>
+	<QING_Settings_Task_Tooltip>Enable or disable this task.\nWhen disabled, the task will no longer be generated.</QING_Settings_Task_Tooltip>
 	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
@@ -185,4 +191,22 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_ForceColorOverride>Force Trait Coloring</QING_Settings_ForceColorOverride>
 	<QING_Settings_ForceColorOverride_Tooltip>When enabled, this mod's trait color settings will override other mods' color settings (e.g., Trait Rarity Colors).\nWhen disabled, other mods' color settings can override this mod.</QING_Settings_ForceColorOverride_Tooltip>
 	<QING_Settings_ForceColorOverride_Info>• When enabled, this mod's trait rarity colors will forcefully override other coloring mods\n• When disabled, other coloring mods (e.g., Trait Rarity Colors) can apply their color settings</QING_Settings_ForceColorOverride_Info>
+
+	<!-- ========== Event Trigger Framework settings ========== -->
+	<QING_Settings_RandomTraitSelection>Random trait selection for events</QING_Settings_RandomTraitSelection>
+	<QING_Settings_RandomTraitSelection_Desc>When enabled, event-gained traits no longer show the three-choice dialog. A random trait is granted directly and a letter is sent to inform you.（This benefits some players who enjoy immersion.） Disabled by default.</QING_Settings_RandomTraitSelection_Desc>
+
+	<!-- 限伤系统 / Damage Limiter -->
+	<QING_Settings_ShowLimitDamageMote>Damage limiter motes</QING_Settings_ShowLimitDamageMote>
+	<QING_Settings_ShowLimitDamageMote_Desc>Show floating text when damage limiting triggers or charges recover. When disabled, all damage-limiter motes are hidden.</QING_Settings_ShowLimitDamageMote_Desc>
+
+	<!-- ========== Event Trigger Framework: random selection result letter ========== -->
+	<QING_Event_RandomTraitGained>Gained trait: {0}</QING_Event_RandomTraitGained>
+
+	<!-- ========== Event Trigger Framework: trait choice dialog buttons ========== -->
+	<QING_Event_Delay>Delay</QING_Event_Delay>
+	<QING_Event_Delay_Desc>Delay the choice: closes the dialog and keeps the letter so you can choose later.</QING_Event_Delay_Desc>
+
+	<!-- ========== Event Trigger Framework: common trait-choice prompt (shown in the 3-choice dialog only) ========== -->
+	<QING_Event_ChooseTraitPrompt>Choose one of the traits below — it will stay with {PAWN_nameDef} for the rest of their life.</QING_Event_ChooseTraitPrompt>
 </LanguageData>

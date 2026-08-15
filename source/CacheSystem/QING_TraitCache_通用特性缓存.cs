@@ -245,6 +245,29 @@ namespace QING_Traits
             return results;
         }
 
+        /// <summary>
+        /// 检查殖民地中是否存在指定健康状态（Hediff）
+        /// 与 HasTraitInColony 对称，供 YaOpt 等外部 Mod 通过反射调用
+        /// </summary>
+        public static bool HasHediffInColony(string hediffDefName)
+        {
+            if (string.IsNullOrEmpty(hediffDefName))
+                return false;
+
+            EnsureColonyCacheUpdated();
+
+            if (hediffExistenceCache.TryGetValue(hediffDefName, out bool cached))
+            {
+                _hitCount++;
+                return cached;
+            }
+
+            _missCount++;
+            bool exists = CheckHediffExistenceInColony(hediffDefName);
+            hediffExistenceCache[hediffDefName] = exists;
+            return exists;
+        }
+
         #endregion
 
         // ================================================================
@@ -406,6 +429,38 @@ namespace QING_Traits
             // ConditionalWeakTable 没有 Clear 方法，
             // 通过版本号 +1 让所有已有条目下次访问时自动重建
             _pawnCacheVersion++;
+        }
+
+        /// <summary>
+        /// [向后兼容存根] 使指定 Pawn 的缓存条目失效
+        /// 供 Yet another Optimizer (YaOpt) 等外部 Mod 通过反射调用
+        ///
+        /// V2.0 缓存重构后不再需要手动管理单个 Pawn 的缓存，
+        /// 此处将该 Pawn 的缓存条目标记为版本号不匹配，下次访问时自动重建。
+        /// </summary>
+        /// <param name="pawn">目标角色</param>
+        public static void InvalidateForPawn(Pawn pawn)
+        {
+            if (pawn == null)
+                return;
+
+            // 通过 ConditionalWeakTable 获取缓存条目（不存在则创建空条目）
+            var cache = pawnTraitCache.GetOrCreateValue(pawn);
+            // 将版本号设为与全局版本号不匹配，使其下次访问时自动失效并重建
+            cache.Version = _pawnCacheVersion - 1;
+            cache.Initialized = false;
+        }
+
+        /// <summary>
+        /// [向后兼容存根] 清理事件触发记录
+        /// 供 Yet another Optimizer (YaOpt) 等外部 Mod 通过反射调用
+        ///
+        /// V2.0 重构后统一由 CleanupInvalidData 负责清理工作，
+        /// 此处直接转发调用以保持 API 兼容性。
+        /// </summary>
+        public static void CleanupEventRecords()
+        {
+            CleanupInvalidData();
         }
 
         /// <summary>

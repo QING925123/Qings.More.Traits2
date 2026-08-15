@@ -23,16 +23,16 @@ namespace QING_Traits
         private const float SectionIndent = 16f;
 
         // 新配色方案：铜金/灰蓝主调
-        private static readonly Color AccentColor = new Color(0.7f, 0.55f, 0.3f);
-        private static readonly Color AccentLight = new Color(0.85f, 0.7f, 0.4f);
-        private static readonly Color AccentDark = new Color(0.5f, 0.4f, 0.2f);
-        private static readonly Color PanelBgColor = new Color(0.06f, 0.06f, 0.08f, 0.95f);
-        private static readonly Color SidebarBgColor = new Color(0.09f, 0.09f, 0.11f, 0.9f);
-        private static readonly Color ContentBgColor = new Color(0.07f, 0.07f, 0.09f, 0.92f);
-        private static readonly Color SeparatorColor = new Color(0.3f, 0.25f, 0.2f, 0.4f);
-        private static readonly Color ScrollbarThumbColor = new Color(0.35f, 0.3f, 0.2f, 0.7f);
-        private static readonly Color ScrollbarTrackColor = new Color(0f, 0f, 0f, 0.1f);
-        private static readonly Color HoverHighlightColor = new Color(0.25f, 0.2f, 0.15f, 0.5f);
+        private static readonly Color AccentColor = new(0.7f, 0.55f, 0.3f);
+        private static readonly Color AccentLight = new(0.85f, 0.7f, 0.4f);
+        private static readonly Color AccentDark = new(0.5f, 0.4f, 0.2f);
+        private static readonly Color PanelBgColor = new(0.06f, 0.06f, 0.08f, 0.95f);
+        private static readonly Color SidebarBgColor = new(0.09f, 0.09f, 0.11f, 0.9f);
+        private static readonly Color ContentBgColor = new(0.07f, 0.07f, 0.09f, 0.92f);
+        private static readonly Color SeparatorColor = new(0.3f, 0.25f, 0.2f, 0.4f);
+        private static readonly Color ScrollbarThumbColor = new(0.35f, 0.3f, 0.2f, 0.7f);
+        private static readonly Color ScrollbarTrackColor = new(0f, 0f, 0f, 0.1f);
+        private static readonly Color HoverHighlightColor = new(0.25f, 0.2f, 0.15f, 0.5f);
 
         // ==================== 状态 ====================
         private string currentPageId = "ch1_author";
@@ -155,7 +155,7 @@ namespace QING_Traits
             string mark = "♦";
             Text.Font = GameFont.Tiny;
             Vector2 size = Text.CalcSize(mark);
-            Color markColor = new Color(AccentLight.r, AccentLight.g, AccentLight.b, 0.7f);
+            Color markColor = new(AccentLight.r, AccentLight.g, AccentLight.b, 0.7f);
 
             GUI.color = markColor;
             Widgets.Label(new Rect(inRect.x + 6f, inRect.y + 6f, size.x, size.y), mark);
@@ -169,9 +169,9 @@ namespace QING_Traits
         private void DrawTitleAccent(Rect rect)
         {
             float third = rect.width / 3f;
-            Rect left = new Rect(rect.x, rect.y, third, rect.height);
-            Rect mid = new Rect(rect.x + third, rect.y, third, rect.height);
-            Rect right = new Rect(rect.x + 2 * third, rect.y, third, rect.height);
+            Rect left = new(rect.x, rect.y, third, rect.height);
+            Rect mid = new(rect.x + third, rect.y, third, rect.height);
+            Rect right = new(rect.x + 2 * third, rect.y, third, rect.height);
 
             GUI.color = new Color(AccentColor.r, AccentColor.g, AccentColor.b, 0.6f);
             GUI.DrawTexture(left, BaseContent.WhiteTex);
@@ -363,13 +363,13 @@ namespace QING_Traits
             float cx = titleRowRect.x + 4f;
             Text.Font = GameFont.Tiny;
             GUI.color = new Color(0.65f, 0.55f, 0.45f);
-            Widgets.Label(new Rect(cx, titleRowRect.y, rarityWidth, titleRowRect.height), "等级");
+            Widgets.Label(new Rect(cx, titleRowRect.y, rarityWidth, titleRowRect.height), "QING_Glossary_Col_Rarity".Translate());
             cx += rarityWidth;
             float nameW = titleRowRect.width - rarityWidth - sourceWidth - 10f;
-            Widgets.Label(new Rect(cx, titleRowRect.y, nameW, titleRowRect.height), "特性名称");
+            Widgets.Label(new Rect(cx, titleRowRect.y, nameW, titleRowRect.height), "QING_Glossary_Col_TraitName".Translate());
             cx += nameW;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(cx, titleRowRect.y, sourceWidth, titleRowRect.height), "来源");
+            Widgets.Label(new Rect(cx, titleRowRect.y, sourceWidth, titleRowRect.height), "QING_Glossary_Col_Source".Translate());
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = FontLevels[fontSizeLevel];
@@ -459,7 +459,7 @@ namespace QING_Traits
                     if (r != RarityType.Unset) setCount++;
                 }
             }
-            Widgets.Label(infoRect, $"共 {browserFilteredEntries.Count} 个 / 总计 {totalCount} 条(含未分类) | 已配置稀有度: {setCount}");
+            Widgets.Label(infoRect, "QING_Glossary_StatsInfo".Translate(browserFilteredEntries.Count, totalCount, setCount));
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = bodyFont;
@@ -479,7 +479,7 @@ namespace QING_Traits
             float btnY = rect.y + (rect.height - btnH) / 2f;
             float x = rect.x + 4f;
 
-            string[] rarityLabels = ["全部", "B", "N", "R", "SR", "SSR", "UR"];
+            string[] rarityLabels = ["QING_Glossary_Filter_All".Translate(), "B", "N", "R", "SR", "SSR", "UR"];
             for (int i = 0; i < rarityLabels.Length; i++)
             {
                 int idx = i - 1;
@@ -504,7 +504,7 @@ namespace QING_Traits
             Rect unsetBtnRect = new(x, btnY, 40f, btnH);
             bool isUnsetActive = browserRarityFilter == -2;
             GUI.color = isUnsetActive ? Color.gray : new Color(0.25f, 0.25f, 0.3f);
-            if (Widgets.ButtonText(unsetBtnRect, "未分类"))
+            if (Widgets.ButtonText(unsetBtnRect, "QING_Glossary_Filter_Unset".Translate()))
             {
                 browserRarityFilter = -2;
                 browserNeedsRefresh = true;
@@ -519,7 +519,7 @@ namespace QING_Traits
             string sourceLabel = browserModFilter.Length > 18 ? browserModFilter.Substring(0, 18) + "…" : browserModFilter;
             if (Widgets.ButtonText(sourceRect, $"  {sourceLabel}"))
             {
-                var options = new List<FloatMenuOption> { new FloatMenuOption("All", () => { browserModFilter = "All"; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }) };
+                var options = new List<FloatMenuOption> { new("QING_Glossary_Filter_AllMods".Translate(), () => { browserModFilter = "All"; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }) };
                 foreach (var s in browserModSources)
                     options.Add(new FloatMenuOption(s, () => { browserModFilter = s; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }));
                 Find.WindowStack.Add(new FloatMenu(options));
@@ -546,7 +546,7 @@ namespace QING_Traits
             {
                 Text.Anchor = TextAnchor.MiddleLeft;
                 GUI.color = new Color(0.4f, 0.4f, 0.45f);
-                Widgets.Label(new Rect(searchRect.x + 4f, searchRect.y, searchRect.width - 4f, searchRect.height), "搜索特性名称…");
+                Widgets.Label(new Rect(searchRect.x + 4f, searchRect.y, searchRect.width - 4f, searchRect.height), "QING_Glossary_SearchPlaceholder".Translate());
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;
             }
@@ -638,7 +638,7 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.MiddleCenter;
             GUI.color = new Color(0.5f, 0.5f, 0.6f);
             Text.Font = GameFont.Tiny;
-            string[] fontLabels = ["小", "中", "大"];
+            string[] fontLabels = ["QING_Glossary_Font_Small".Translate(), "QING_Glossary_Font_Medium".Translate(), "QING_Glossary_Font_Large".Translate()];
             if (Widgets.ButtonText(fontLabelRect, fontLabels[fontSizeLevel], false, false))
                 fontSizeLevel = 1;
             Text.Font = GameFont.Small;
@@ -746,7 +746,7 @@ namespace QING_Traits
 
         private static Texture2D SolidColorTexture(Color color)
         {
-            Texture2D tex = new Texture2D(1, 1);
+            Texture2D tex = new(1, 1);
             tex.SetPixel(0, 0, color);
             tex.Apply();
             return tex;
@@ -762,7 +762,7 @@ namespace QING_Traits
                 string name = def.modContentPack?.Name ?? "Unknown";
                 if (name != "Unknown") sources.Add(name);
             }
-            browserModSources = sources.OrderBy(s => s).ToList();
+            browserModSources = [.. sources.OrderBy(s => s)];
         }
 
         private void RefreshBrowserFilter()
@@ -873,12 +873,12 @@ namespace QING_Traits
                     {
                         sb.AppendLine();
                         sb.AppendLine();
-                        sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                        sb.AppendLine("QING_Glossary_Tip_ConflictingTraits".Translate().Colorize(Color.yellow));
                         var labels = def.conflictingTraits.Where(c => c != null).Select(GetConflictTraitLabel).Where(l => !string.IsNullOrEmpty(l));
                         sb.AppendLine($"  - {string.Join("、", labels)}");
                     }
                     sb.AppendLine();
-                    sb.AppendLine($"<color=#888888>来源: {modName} | {def.defName}</color>");
+                    sb.AppendLine($"<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>");
                     return sb.ToString();
                 }
             }
@@ -918,13 +918,13 @@ namespace QING_Traits
             if (def.forcedPassions?.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("附加热情:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Glossary_Tip_ForcedPassions".Translate().Colorize(Color.yellow));
                 foreach (var s in def.forcedPassions) sb.AppendLine($"  - {s.LabelCap}");
             }
             if (def.disabledWorkTags != WorkTags.None)
             {
                 sb.AppendLine();
-                sb.AppendLine("禁用工作:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Glossary_Tip_DisabledWork".Translate().Colorize(Color.yellow));
                 foreach (WorkTags tag in Enum.GetValues(typeof(WorkTags)))
                     if (tag != WorkTags.None && def.disabledWorkTags.HasFlag(tag))
                         sb.AppendLine($"  - {("WorkTag_" + tag).Translate()}");
@@ -933,18 +933,18 @@ namespace QING_Traits
             if (imm?.immuneHediffs?.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("免疫:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Glossary_Tip_ImmuneHediffs".Translate().Colorize(Color.yellow));
                 sb.AppendLine($"  - {string.Join("、", imm.immuneHediffs.Where(h => h != null).Select(h => h.LabelCap))}");
             }
             if (def.conflictingTraits?.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Glossary_Tip_ConflictingTraits".Translate().Colorize(Color.yellow));
                 var labels = def.conflictingTraits.Where(c => c != null).Select(GetConflictTraitLabel).Where(l => !string.IsNullOrEmpty(l));
                 sb.AppendLine($"  - {string.Join("、", labels)}");
             }
             sb.AppendLine();
-            sb.AppendLine($"<color=#888888>来源: {modName} | {def.defName}</color>");
+            sb.AppendLine($"<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>");
             return sb.ToString();
         }
 
@@ -958,7 +958,7 @@ namespace QING_Traits
             p.skills = new(p);
             if (p.skills != null)
             {
-                p.skills.skills = new List<SkillRecord>();
+                p.skills.skills = [];
                 foreach (SkillDef sd in DefDatabase<SkillDef>.AllDefs)
                     p.skills.skills.Add(new SkillRecord(p, sd));
             }

@@ -356,10 +356,12 @@
 				<label>鳞皮</label>
 				<description>{PAWN_nameDef}的皮肤覆盖着细密的鳞片，触感冰凉坚硬。这些鳞片能轻松弹开小刀划砍，在街斗中让{PAWN_objective}占尽便宜。不过约会时对方总被这非人特征吓到——没人想牵一条"人形鱼"的手。\n\n&lt;color=#00FF00&gt;【状态】\n - 定期蜕皮&lt;/color&gt;</description>
 				<statOffsets>
-					<ArmorRating_Blunt>0.07</ArmorRating_Blunt>
+					<ArmorRating_Blunt>0.03</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
-					<ArmorRating_Sharp>0.07</ArmorRating_Sharp>
+					<ArmorRating_Sharp>0.03</ArmorRating_Sharp>
 					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>-0.03</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
 					<PawnBeauty>-1</PawnBeauty>
 					<!--魅力-->
 					<PainShockThreshold>0.05</PainShockThreshold>
@@ -425,6 +427,43 @@
 		<conflictingTraits>
 			<li>QING_LP</li>
 			<li>QING_YGT</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JZK</defName>
+		<degreeDatas>
+			<li>
+				<label>甲质壳</label>
+				<description>[PAWN_nameDef]体表覆着一层软质虫类甲壳，厚实且粗糙，敲上去会发出闷闷的响声。这层壳会主动吸收冲击，把任何一次重击的伤害都限制在一种可接受的程度，一些凌厉的攻击诸如刀刃、虫爪轮番上阵，最多也就留下几道白印。[PAWN_pronoun]这身壳比动力装甲还省心，就是夏天有点闷。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」6，次数5，冷却3&lt;/color&gt;</description>
+				<statOffsets>
+					<ArmorRating_Blunt>0.07</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.03</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>-0.07</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+					<PawnBeauty>-2</PawnBeauty>
+					<!--魅力-->
+					<PainShockThreshold>0.05</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ChitinShell</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_LP</li>
+			<li>QING_JST</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>

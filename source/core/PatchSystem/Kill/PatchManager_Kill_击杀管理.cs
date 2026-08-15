@@ -3,6 +3,7 @@ using RimWorld;
 using System;
 using Verse;
 using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventSystem;
 
 namespace QING_Traits.PatchSystem.Kill
 {
@@ -129,6 +130,11 @@ namespace QING_Traits.PatchSystem.Kill
 
                 // 分发到 TraitWorker v2.0 框架
                 TraitWorkerDispatch.OnPawnResurrected(___pawn);
+
+                // 触发"死而复生"特性获得事件（节点框架：概率/冷却/每人一次/奖励由 XML 的 QING_EventDef 控制）
+                // Notify_Resurrected 是原版所有复活路径（复活药水/仪式等）的统一回调，
+                // 比拦截 JobDriver_Resurrect 更可靠（2026-08-13 修复）
+                PatchManager_EventTriggerNodes.TriggerNodes(QING_EventTriggerNodeType.Resurrected, [___pawn]);
             }
         }
     }

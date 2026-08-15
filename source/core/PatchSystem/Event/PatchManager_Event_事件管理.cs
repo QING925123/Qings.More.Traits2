@@ -27,9 +27,6 @@ namespace QING_Traits.PatchSystem.Event
             // 注册事件计数器补丁
             RegisterEventCounterPatches(harmony);
 
-            // 注册匠师同盟补丁
-            RegisterCraftsmanAlliancePatches(harmony);
-
             // 注册事件系统拦截器补丁
             RegisterEventSystemPatches(harmony);
         }
@@ -101,13 +98,6 @@ namespace QING_Traits.PatchSystem.Event
             harmony.Unpatch(
                 AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)]),
                 HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-
-            // 移除匠师同盟补丁
-            harmony.Unpatch(
-                AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
-                HarmonyPatchType.Postfix,
                 harmony.Id
             );
 
@@ -236,30 +226,6 @@ namespace QING_Traits.PatchSystem.Event
             catch (Exception ex)
             {
                 LogUtil.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
-            }
-        }
-
-        /// <summary>
-        /// 注册匠师同盟补丁
-        /// </summary>
-        private static void RegisterCraftsmanAlliancePatches(Harmony harmony)
-        {
-            try
-            {
-                // 注册制作品质提升补丁
-                MethodInfo targetMethod = AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts");
-                if (targetMethod != null)
-                {
-                    MethodInfo postfixMethod = AccessTools.Method(typeof(CraftsmanAlliancePatches), nameof(CraftsmanAlliancePatches.Postfix));
-                    if (postfixMethod != null)
-                    {
-                        harmony.Patch(targetMethod, null, new HarmonyMethod(postfixMethod));
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                LogUtil.Error($"[QING_CraftsmanAlliance] 注册补丁失败: {ex.Message}");
             }
         }
 
@@ -837,51 +803,6 @@ namespace QING_Traits.PatchSystem.Event
 
                 // 记录或更新伤害信息
                 lastDamageInfo[__instance] = dinfo;
-            }
-        }
-
-        /// <summary>
-        /// 匠师同盟补丁类
-        /// </summary>
-        public static class CraftsmanAlliancePatches
-        {
-            /// <summary>
-            /// 后置补丁：在生成配方产品后调整品质
-            /// 修复：将IEnumerable转换为List，避免延迟执行导致品质被覆盖
-            /// </summary>
-            public static void Postfix(ref IEnumerable<Thing> __result, Pawn worker)
-            {
-                // 检查工人是否存在
-                if (worker == null)
-                {
-                    return;
-                }
-
-                // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
-                if (!BondStageState.IsSeverityAtLeast("QING_CraftsmanAlliance", 1.0f))
-                {
-                    return;
-                }
-
-                // 关键修复：将IEnumerable转换为List，避免延迟执行问题
-                List<Thing> resultList = [.. __result];
-
-                // 遍历所有生成的产品
-                for (int i = 0; i < resultList.Count; i++)
-                {
-                    Thing thing = resultList[i];
-
-                    // 检查物品是否有品质属性（如武器、装备、艺术品等）
-                    CompQuality compQuality = thing.TryGetComp<CompQuality>();
-                    if (compQuality != null)
-                    {
-                        // 尝试提升品质
-                        CraftsmanAlliance_QualityPatch.TryImproveQuality(compQuality, worker, thing);
-                    }
-                }
-
-                // 关键修复：将修改后的列表重新赋值，确保品质修改持久化
-                __result = resultList;
             }
         }
 

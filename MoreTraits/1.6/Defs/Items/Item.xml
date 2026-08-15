@@ -1,42 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-	<!-- 鳞质革 - 强化版蜥蜴皮材料 -->
-  <ThingDef ParentName="LeatherBase">
-    <defName>QING_ScaleLeather</defName>
-    <label>鳞质革</label>
-    <description>一种特殊的鳞质皮革，表面覆盖着坚硬的鳞片结构。相比普通蜥蜴皮，鳞质革具有更强的抗切割能力，适合制作防护装备。</description>
-    <graphicData>
-      <texPath>Things/Item/Resource/Leather</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
-      <color>(70,130,110)</color>
-    </graphicData>
-    <statBases>
-      <Beauty>-3</Beauty>
-      <MaxHitPoints>70</MaxHitPoints>
-      <DeteriorationRate>2</DeteriorationRate>
-      <Mass>0.04</Mass>
-      <Flammability>0.9</Flammability>
-      <MarketValue>3.5</MarketValue>
-      <StuffPower_Armor_Sharp>1.55</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.35</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>1.6</StuffPower_Armor_Heat>
-      <StuffPower_Insulation_Cold>14</StuffPower_Insulation_Cold>
-      <StuffPower_Insulation_Heat>14</StuffPower_Insulation_Heat>
-    </statBases>
-    <stuffProps>
-      <categories>
-        <li>Leathery</li>
-      </categories>
-      <commonality>0.04</commonality>
-      <statFactors>
-        <MaxHitPoints>1.15</MaxHitPoints>
-        <Beauty>1.1</Beauty>
-      </statFactors>
-      <canSuggestUseDefaultStuff>true</canSuggestUseDefaultStuff>
-      <color>(70,130,110)</color>
-    </stuffProps>
-  </ThingDef>
-  
   	<!-- 青的更多特性说明书 -->
 	<ThingDef ParentName="ResourceBase">
 		<defName>QING_GlossaryBook</defName>

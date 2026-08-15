@@ -31,6 +31,9 @@
 	<QING.TraitBond.SingleTrait.CurrentProgress>Current: {0} pawns</QING.TraitBond.SingleTrait.CurrentProgress>
 	<QING.TraitBond.SingleTrait.NeededForNextStage>{0} more pawns needed to upgrade</QING.TraitBond.SingleTrait.NeededForNextStage>
 	<QING.TraitBond.SingleTrait.TraitName>Trait: {0}</QING.TraitBond.SingleTrait.TraitName>
+	<!-- In-brackets quick label (player visible) -->
+	<QING.TraitBond.SingleTrait.BracketLabel>[{0}p {1}%]</QING.TraitBond.SingleTrait.BracketLabel>
+	<QING.TraitBond.MultiTrait.BracketLabel>[{0}/{1} {2}%]</QING.TraitBond.MultiTrait.BracketLabel>
 
 
 	

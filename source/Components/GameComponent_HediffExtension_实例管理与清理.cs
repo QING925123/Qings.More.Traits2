@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -37,6 +37,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 移除角色的所有运行时实例（移除特性时调用）
+        /// 修复：增加 UnregisterFromEventBuckets 调用，防止已移除实例残留在事件桶中
         /// </summary>
         public void RemovePawn(Pawn pawn, TraitDef traitDef = null)
         {
@@ -48,6 +49,9 @@ namespace QING_Traits
                 if (inst?.pawn == pawn && (traitDef == null || inst.traitDef == traitDef))
                 {
                     CleanupInstance(inst);
+                    // ✅ 核心修复：从事件桶中注销，避免已移除的实例仍被事件触发
+                    // 原代码缺少这一步，导致特性移除后事件桶仍持有引用，存在潜在隐患
+                    UnregisterFromEventBuckets(inst);
                     RuntimeInstances.RemoveAt(i);
 
                     // ✅ V2.0优化：从ConditionalWeakTable索引中移除
@@ -70,30 +74,71 @@ namespace QING_Traits
         /// 修复说明：改为无条件移除，不再依赖sourceComp来源匹配
         /// 原因：某些边缘情况下sourcePawn可能为null或引用丢失，
         ///       导致旧的条件过滤无法匹配到需要清理的Hediff
+        /// 
+        /// 新增修复（共鸣机制）：增加按 sourceTraitDef 匹配的兜底清理，
+        ///       确保移除休眠代谢等特性时，通过共鸣获得的亢进代谢状态等被彻底清理
         /// </summary>
         private void CleanupInstance(TraitHediffRuntimeInstance instance)
         {
-            if (instance?.extension?.hediffApplications == null) return;
+            if (instance == null) return;
 
-            foreach (var config in instance.extension.hediffApplications)
+            var pawn = instance.pawn;
+            var traitDef = instance.traitDef;
+
+            if (instance.extension?.hediffApplications != null)
             {
-                if (config?.hediffDef == null) continue;
-
-                if (config.affectSelf && instance.pawn?.health?.hediffSet != null)
+                foreach (var config in instance.extension.hediffApplications)
                 {
-                    var hediffsToRemove = instance.pawn.health.hediffSet.hediffs
-                        .Where(h => h.def == config.hediffDef)
-                        .ToList();
+                    if (config?.hediffDef == null) continue;
 
-                    foreach (var hediff in hediffsToRemove)
+                    if (config.affectSelf && pawn?.health?.hediffSet != null)
                     {
-                        instance.pawn.health.RemoveHediff(hediff);
+                        var hediffsToRemove = pawn.health.hediffSet.hediffs
+                            .Where(h => h.def == config.hediffDef)
+                            .ToList();
+
+                        foreach (var hediff in hediffsToRemove)
+                        {
+                            pawn.health.RemoveHediff(hediff);
+                        }
+                    }
+
+                    if (config.effectRadius > 0 || config.affectWholeMap)
+                    {
+                        CleanupRadiusEffectsUnconditional(pawn, config);
+                    }
+                }
+            }
+
+            // ✅ 核心修复：按来源标记兜底清理（共鸣机制专用）
+            // 扫描 pawn 身上所有带有 HediffComp_TraitSource 的 hediff，
+            // 只要 sourceTraitDef == 本实例的 traitDef 就移除
+            // 这确保了：即使配置列表中没有列出该 hediffDef（如共鸣获得的状态），
+            // 只要是通过本特性赋予的（有来源标记），就会被彻底清理
+            if (pawn?.health?.hediffSet != null && traitDef != null)
+            {
+                var sourceMarkedHediffs = new List<Hediff>();
+                foreach (var hediff in pawn.health.hediffSet.hediffs)
+                {
+                    if (hediff == null) continue;
+
+                    var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+                    if (sourceComp != null && sourceComp.sourceTraitDef == traitDef)
+                    {
+                        sourceMarkedHediffs.Add(hediff);
                     }
                 }
 
-                if (config.effectRadius > 0 || config.affectWholeMap)
+                foreach (var hediff in sourceMarkedHediffs)
                 {
-                    CleanupRadiusEffectsUnconditional(instance.pawn, config);
+                    pawn.health.RemoveHediff(hediff);
+                }
+
+                if (Qing_Mod.Settings.ShowDebugLog && sourceMarkedHediffs.Count > 0)
+                {
+                    LogUtil.Message($"[HediffExtension] CleanupInstance来源标记兜底：" +
+                                  $"移除了 {pawn.LabelShort} 身上 {sourceMarkedHediffs.Count} 个" +
+                                  $"来自特性[{traitDef.defName}]的健康状态");
                 }
             }
         }

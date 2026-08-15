@@ -128,39 +128,22 @@
 
 	<!-- 基因剥离技能 -->
 	<QING_GeneStrip_RequireBiotech>需要安装生物科技DLC</QING_GeneStrip_RequireBiotech>
-	<QING_GeneStrip_RequireBiotech.english>Requires Biotech DLC</QING_GeneStrip_RequireBiotech.english>
 	<QING_GeneStrip_CasterDead>施法者已死亡</QING_GeneStrip_CasterDead>
-	<QING_GeneStrip_CasterDead.english>Caster is dead</QING_GeneStrip_CasterDead.english>
 	<QING_GeneStrip_SelfOnly>只能对自己使用</QING_GeneStrip_SelfOnly>
-	<QING_GeneStrip_SelfOnly.english>Can only be used on self</QING_GeneStrip_SelfOnly.english>
 	<QING_GeneStrip_NoGeneSystem>目标没有基因系统</QING_GeneStrip_NoGeneSystem>
-	<QING_GeneStrip_NoGeneSystem.english>Target has no gene system</QING_GeneStrip_NoGeneSystem.english>
 	<QING_GeneStrip_NoGenes>目标没有基因</QING_GeneStrip_NoGenes>
-	<QING_GeneStrip_NoGenes.english>Target has no genes</QING_GeneStrip_NoGenes.english>
 	<QING_GeneStrip_Tooltip>剥离自身的基因
 冷却时间: 30天</QING_GeneStrip_Tooltip>
-	<QING_GeneStrip_Tooltip.english>Strip your own genes
-Cooldown: 30 days</QING_GeneStrip_Tooltip.english>
 	<QING_GeneStrip_DialogTitle>{0}的基因剥离</QING_GeneStrip_DialogTitle>
-	<QING_GeneStrip_DialogTitle.english>Gene Strip for {0}</QING_GeneStrip_DialogTitle.english>
 	<QING_GeneStrip_Xenogenes>异种基因</QING_GeneStrip_Xenogenes>
-	<QING_GeneStrip_Xenogenes.english>Xenogenes</QING_GeneStrip_Xenogenes.english>
 	<QING_GeneStrip_Endogenes>内源基因</QING_GeneStrip_Endogenes>
-	<QING_GeneStrip_Endogenes.english>Endogenes</QING_GeneStrip_Endogenes.english>
 	<QING_GeneStrip_GeneCount>基因数量: {0}</QING_GeneStrip_GeneCount>
-	<QING_GeneStrip_GeneCount.english>Gene count: {0}</QING_GeneStrip_GeneCount.english>
 	<QING_GeneStrip_NoGenesOfType>没有{0}基因</QING_GeneStrip_NoGenesOfType>
-	<QING_GeneStrip_NoGenesOfType.english>No {0} genes</QING_GeneStrip_NoGenesOfType.english>
 	<QING_GeneStrip_Remove>移除</QING_GeneStrip_Remove>
-	<QING_GeneStrip_Remove.english>Remove</QING_GeneStrip_Remove.english>
 	<QING_GeneStrip_Xenogene>异种基因</QING_GeneStrip_Xenogene>
-	<QING_GeneStrip_Xenogene.english>Xenogene</QING_GeneStrip_Xenogene.english>
 	<QING_GeneStrip_Endogene>内源基因</QING_GeneStrip_Endogene>
-	<QING_GeneStrip_Endogene.english>Endogene</QING_GeneStrip_Endogene.english>
 	<QING_GeneStrip_RemovedWithTraits>{0}的{1}({2})已被移除，同时移除了相关特性: {3}</QING_GeneStrip_RemovedWithTraits>
-	<QING_GeneStrip_RemovedWithTraits.english>{0}'s {1} ({2}) has been removed, along with related traits: {3}</QING_GeneStrip_RemovedWithTraits.english>
 	<QING_GeneStrip_Removed>{0}的{1}({2})已被移除</QING_GeneStrip_Removed>
-	<QING_GeneStrip_Removed.english>{0}'s {1} ({2}) has been removed</QING_GeneStrip_Removed.english>
 
 	<!-- 植物催熟技能/Plant Mature Ability -->
 	<QING_PlantMature_CompleteMessage>{0}让{1}株植物瞬间成熟！</QING_PlantMature_CompleteMessage>
@@ -176,6 +159,17 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip.english>
 	<QING_GrantThought_InvalidConfig>赋予心情组件配置错误：未指定有效的thoughtDefName</QING_GrantThought_InvalidConfig>
 
 	<!-- 灵潜技能/Spirit Dive Ability -->
-	<QING_AbilityRandomHediff_CasterInvalid>施法者状态无效</QING_AbilityRandomHediff_CasterInvalid>
-	<QING_AbilityRandomHediff_GainMessage>{0} 释放了「{1}」，获得了「{2}」</QING_AbilityRandomHediff_GainMessage>
+        <QING_AbilityRandomHediff_CasterInvalid>施法者状态无效</QING_AbilityRandomHediff_CasterInvalid>
+        <QING_AbilityRandomHediff_GainMessage>{0} 释放了「{1}」，获得了「{2}」</QING_AbilityRandomHediff_GainMessage>
+
+        <!-- ============================================================
+             QING_ 自研技能释放框架（QING_AbilityDef + QING_AbilityExtension）
+             通用翻译 key，供所有使用新框架的技能复用
+        ============================================================ -->
+        <!-- 通用：状态扩展施加成功（{0}=施法者 {1}=技能名 {2}=状态名） -->
+        <QING_AbilityHediff_Applied>{0} 使用了「{1}」，获得了「{2}」</QING_AbilityHediff_Applied>
+        <!-- 通用：状态扩展移除成功 -->
+        <QING_AbilityHediff_Removed>{0} 使用了「{1}」，移除了「{2}」</QING_AbilityHediff_Removed>
+        <!-- 通用：精神崩溃扩展触发成功（{0}=施法者 {1}=技能名 {2}=崩溃类型） -->
+        <QING_AbilityMentalBreak_Triggered>{0} 使用了「{1}」，陷入了「{2}」崩溃！</QING_AbilityMentalBreak_Triggered>
 </LanguageData>

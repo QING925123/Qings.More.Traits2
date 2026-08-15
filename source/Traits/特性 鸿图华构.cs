@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -52,10 +52,12 @@ namespace QING_Traits
                 }
             }
 
-            [HarmonyPostfix]
-            private static void Postfix()
+            [HarmonyFinalizer]
+            private static void Finalizer()
             {
-                // 建造完成后重置标记，避免影响后续操作
+                // 收尾补丁：无论建造成功与否都会执行，重置标记
+                // 使用 Finalizer 而非 Postfix，防止方法抛异常时静态标记泄漏，
+                // 避免误给后续无关建筑提升品质
                 shouldBoostQuality = false;
                 currentWorker = null;
             }
@@ -70,40 +72,55 @@ namespace QING_Traits
             [HarmonyPostfix]
             private static void Postfix(Building __instance, bool respawningAfterLoad)
             {
-                // 如果是从存档加载，或者标记未激活，则不处理
-                if (respawningAfterLoad || !shouldBoostQuality || currentWorker == null)
+                // 防御：从存档加载、标记未激活、实例为空时直接跳过
+                if (respawningAfterLoad || !shouldBoostQuality || currentWorker == null || __instance == null)
                 {
                     return;
                 }
 
-                // 检查建筑是否有品质组件
-                CompQuality compQuality = __instance.TryGetComp<CompQuality>();
-                if (compQuality == null)
+                // 防御：玩家阵营尚未初始化时跳过（避免早期加载阶段误判）
+                if (Faction.OfPlayer == null || __instance.Faction != Faction.OfPlayer)
                 {
                     return;
                 }
 
-                // 获取当前品质
-                QualityCategory currentQuality = compQuality.Quality;
-
-                // 如果品质不是传奇（Legendary），则提升一级
-                if (currentQuality < QualityCategory.Legendary)
+                try
                 {
-                    QualityCategory newQuality = currentQuality + 1;
-                    compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
-
-                    // 记录日志用于调试
-                    LogUtil.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
-
-                    // 如果制造出传奇品质，发送消息通知玩家
-                    if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)
+                    // 检查建筑是否有品质组件
+                    CompQuality compQuality = __instance.TryGetComp<CompQuality>();
+                    if (compQuality == null)
                     {
-                        Messages.Message(
-                            "QING_HTHG_LegendaryConstructed".Translate(currentWorker.LabelShort, __instance.LabelCap),
-                            currentWorker,
-                            MessageTypeDefOf.PositiveEvent
-                        );
+                        return;
                     }
+
+                    // 获取当前品质
+                    QualityCategory currentQuality = compQuality.Quality;
+
+                    // 如果品质不是传奇（Legendary），则提升一级
+                    if (currentQuality < QualityCategory.Legendary)
+                    {
+                        QualityCategory newQuality = currentQuality + 1;
+                        compQuality.SetQuality(newQuality, ArtGenerationContext.Colony);
+
+                        // 记录日志用于调试
+                        LogUtil.Message($"[鸿图华构] {currentWorker.LabelShort} 将 {__instance.LabelCap} 的品质从 {currentQuality} 提升到 {newQuality}");
+
+                        // 如果制造出传奇品质，发送消息通知玩家（防御：设置可能未初始化）
+                        if (newQuality == QualityCategory.Legendary && currentWorker.IsColonistPlayerControlled
+                            && (Qing_Mod.Settings?.ShowLegendaryCraftNotifications ?? false))
+                        {
+                            Messages.Message(
+                                "QING_HTHG_LegendaryConstructed".Translate(currentWorker.LabelShort, __instance.LabelCap),
+                                currentWorker,
+                                MessageTypeDefOf.PositiveEvent
+                            );
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 防御：Building.SpawnSetup 是建筑生成核心路径，本补丁异常不应中断建筑生成
+                    LogUtil.Warning($"[鸿图华构] 建筑品质提升异常：{ex.Message}");
                 }
             }
         }

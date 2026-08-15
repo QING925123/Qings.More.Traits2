@@ -378,9 +378,9 @@
 				<label>复合医疗</label>
 				<description>[PAWN_nameDef]坚持一套极为精细甚至堪称冗余的医疗流程。[PAWN_pronoun]不仅随身携带自行制备的专用血浆与生物凝胶，更会在每次治疗中严格执行包括微观清创、组织分层缝合与再生因子导入在内的多重步骤。这使其救治耗时远超常规医疗，但接受其完整治疗的伤员，愈后组织几乎能完全恢复原生状态，不留痕迹。速度与完美，[PAWN_pronoun]永远选择后者。\n\n&lt;color=#00FF00&gt;【技能】\n - 随身携带血浆为患者止血&lt;/color&gt;</description>
 				<statOffsets>
-					<MedicalSurgerySuccessChance>0.6</MedicalSurgerySuccessChance>
+					<MedicalSurgerySuccessChance>0.5</MedicalSurgerySuccessChance>
 					<!--手术成功几率-->
-					<MedicalTendQuality>0.6</MedicalTendQuality>
+					<MedicalTendQuality>0.5</MedicalTendQuality>
 					<!--治疗质量系数-->
 				</statOffsets>
 				<statFactors>
@@ -666,7 +666,7 @@
 		<degreeDatas>
 			<li>
 				<label>自然调和</label>
-				<description>长期迁徙生活让{PAWN_nameDef}进化出惊人的适应力，{PAWN_possessive}的血管会根据外界温度自主收缩扩张。无论是极地勘探还是沙漠建设，{PAWN_pronoun}都能立即适应当地气候。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人时有概率附加“烧伤”和“冻伤”&lt;/color&gt;</description>
+				<description>长期迁徙生活让{PAWN_nameDef}进化出惊人的适应力，{PAWN_possessive}的血管会根据外界温度自主收缩扩张。无论是极地勘探还是沙漠建设，{PAWN_pronoun}都能立即适应当地气候。\n\n&lt;color=#00FF00&gt; - 「命中」敌人时有概率附加“烧伤”和“冻伤”&lt;/color&gt;</description>
 				<statOffsets>
 					<ComfyTemperatureMax>35</ComfyTemperatureMax>
 					<!--最高舒适温度-->
@@ -1426,7 +1426,7 @@
 		<degreeDatas>
 			<li>
 				<label>破城槌</label>
-				<description>十二岁那年，[PAWN_pronoun]第一次用拳头砸穿了邻居家的预制板墙壁——不是为了打架，而是为了在拥挤的贫民窟里给自己多辟出一格可以躺下的空间。从那天起，[PAWN_nameDef]就意识到————墙壁？那只是用来欺骗自己“安全”的东西。</description>
+				<description>十二岁那年，为了在拥挤的贫民窟里给自己多辟出一格可以躺下的空间[PAWN_pronoun]第一次用拳头砸穿了邻居家的预制板墙壁。从那天起，[PAWN_nameDef]就意识到—没有哪堵墙能拦住[PAWN_pronoun]。</description>
 				<statFactors>
 					<QING_BreachDamageFactor>2</QING_BreachDamageFactor>
 					<!-- 建筑伤害乘数 -->
@@ -1442,7 +1442,7 @@
 		<degreeDatas>
 			<li>
 				<label>缴械者</label>
-				<description>[PAWN_nameDef]非常善于近战的格斗擒拿技巧。能够在战斗中准确识别敌人的攻击空挡并击落敌人的武器。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器。（必须为人类）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]非常善于近战的格斗擒拿技巧。能够在战斗中准确识别敌人的攻击空挡并击落敌人的武器。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器。（目标必须为人类）&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>3</Melee>
 				</skillGains>
@@ -1461,6 +1461,100 @@
 						</targetRaceDefs>
 					</li>
 				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_SHZ</defName>
+		<disabledWorkTags>
+			<!-- 禁用工作类型 -->
+			<li>Firefighting</li>
+			<!-- 灭火 -->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>颂火者</label>
+				<description>[PAWN_nameDef]对火焰的迷恋深入骨髓。[PAWN_pronoun]会花上整个下午盯着篝火里跳跃的火舌，嘴里念叨着自创的赞歌，仿佛那些噼啪声是神明的回应。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」12，反击火焰伤害，受伤越高反伤越高\n - 「崩溃」纵火狂\n - 「命中」敌人附加火焰伤害。&lt;/color&gt;</description>
+				<theOnlyAllowedMentalBreaks>
+					<!--唯一允许精神崩溃-->
+					<li>FireStartingSpree</li>
+					<!-- 纵火狂 -->
+				</theOnlyAllowedMentalBreaks>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li>Flame</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<ComfyTemperatureMax>200</ComfyTemperatureMax>
+					<!--最高舒适温度-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+
+		<conflictingTraits>
+			<li>QING_JYZ</li>
+		</conflictingTraits>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_OdeFlame</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>Burn</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0.25</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<randomBodyPart>true</randomBodyPart>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef>
+		<defName>QING_KZS</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>狂战士</label>
+				<description>受伤让[PAWN_nameDef]兴奋，兴奋让[PAWN_pronoun]忘记受伤。这个循环一旦启动，唯一能停下来的办法是[PAWN_pronoun]周围再也没有能动的活物，或者[PAWN_pronoun]自己先一步躺平。两种结局都让殖民地的人松了口气，只是后一种要额外花很多纱布。\n\n&lt;color=#00FF00&gt;【技能】\n - 进入“狂暴”状态并大幅提高近战伤害以及自身所受到的伤害\n - 「崩溃」狂暴&lt;/color&gt;</description>
+				<theOnlyAllowedMentalBreaks>
+					<!--唯一允许精神崩溃-->
+					<li>Berserk</li>
+					<!-- 狂暴 -->
+				</theOnlyAllowedMentalBreaks>
+				<statOffsets>
+					<MeleeHitChance>5</MeleeHitChance>
+					<!--近战命中-->
+					<MentalBreakThreshold>0.1</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+					<StaggerDurationFactor>-0.2</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					
+				</statOffsets>
+				<skillGains>
+					<Shooting>-3</Shooting>
+					<Melee>5</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_BattleSpiritActivation</li>
+				</abilities>
 			</li>
 		</modExtensions>
 		<requiredWorkTags>

@@ -15,9 +15,8 @@ namespace QING_Traits.PatchSystem.Construction
 
         public void Patch(Harmony harmony)
         {
-            // 匠师同盟和鸿图华构的补丁需要单独处理
-            // 这里只注册框架，具体实现保留在原文件中
-            // 未来可以迁移到这里
+            // 匠师同盟建筑品质提升补丁已统一归入 Crafting 模块（PatchManager_Crafting_制作管理）
+            // 鸿图华构的补丁需要单独处理
         }
 
         public void Unpatch(Harmony harmony)

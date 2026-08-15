@@ -848,8 +848,11 @@
 					<QING_BodyPartMaxHealthFactor>5</QING_BodyPartMaxHealthFactor>
 					<!-- 肢体血量 -->
 				</statOffsets>
+				<hungerRateFactor>0.9</hungerRateFactor>
+				<!--饥饿率乘数-->
 			</li>
 		</stages>
+		
 	</HediffDef>
 	<HediffDef>
 		<defName>QING_Hediff_Invisibility</defName>
@@ -893,6 +896,12 @@
 		<defaultLabelColor>(1,0,0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>1600</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
 		<stages>
 			<li>
 				<statOffsets>
@@ -922,6 +931,7 @@
 		<!-- 不能被治疗 -->
 		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
 		<!-- 浅青蓝色 -->
+		
 		<stages>
 			<li>
 				<capMods>
@@ -991,6 +1001,126 @@
               </li>
 		</stages>
 	</HediffDef>
-	
+
+	<!-- ═══════════════════════════════════════════════════════════ -->
+	<!-- 可堆叠状态演示：战斗印记（添加同特性则+1层，上限5层）      -->
+	<!-- hediffClass=Hediff_QING_Level：用整数 level 记录层数，     -->
+	<!-- Severity 每 tick 同步为 level，stages 按层数逐级生效，     -->
+	<!-- 健康标签显示为「战斗印记·叠层演示xN」                      -->
+	<!-- 叠层入口：Hediff_QING_Level.AddOrIncrease(pawn, def)       -->
+	<!-- ═══════════════════════════════════════════════════════════ -->
+	<HediffDef>
+		<defName>QING_Hediff_StackMark</defName>
+		<label>战斗印记·叠层演示</label>
+		<description>可堆叠状态演示：层数 1~5 逐级叠加，健康标签显示为「战斗印记·叠层演示xN」，层数越高战斗加成越强。每层持续 2 天，到时自动 -1 层；达到第 3 层、第 5 层时会触发特殊效果。叠层入口：Hediff_QING_Level.AddOrIncrease(pawn, def)。</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
+		<!-- 翠绿 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>5</maxSeverity>
+		<!-- 层数上限：5 层 -->
+		<levelIsQuantity>true</levelIsQuantity>
+		<!-- 数量语义：标签直接显示 xN -->
+		<comps>
+			<!-- 层级衰减计时器：每层持续 2 天（120000 tick），到时 -1 层并重置；
+			     升层时重置计时（每层独立计时）；健康标签显示剩余时间 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
+				<ticksPerLevel>120000</ticksPerLevel>
+				<showRemainingTime>true</showRemainingTime>
+				<resetTimerOnLevelUp>true</resetTimerOnLevelUp>
+			</li>
+			<!-- 层级触发效果：达到指定层级触发一次奖励（桥接通用奖励系统 QING_TraitRewardExecutor） -->
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTrigger">
+				<triggers>
+					<!-- 3 层：只发消息。奖励可在此处配置（rewards 走通用奖励系统，支持任意 TraitRewardType） -->
+					<li>
+						<level>3</level>
+						<triggerOnce>true</triggerOnce>
+						<messageKey>QING_StackMark_Level3</messageKey>
+						<messageType>PositiveEvent</messageType>
+					</li>
+					<!-- 5 层（满）：触发战斗灵感 + 触发消息 -->
+					<li>
+						<level>5</level>
+						<triggerOnce>true</triggerOnce>
+						<messageKey>QING_StackMark_Level5</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<rewards>
+							<li>
+								<rewardType>Inspiration</rewardType>
+								<target>Self</target>
+								<inspirationDef>Frenzy_Shoot</inspirationDef>
+								<inspirationChance>1</inspirationChance>
+							</li>
+						</rewards>
+					</li>
+				</triggers>
+			</li>
+		</comps>
+		<stages>
+			<!-- 1 层 -->
+			<li>
+				<minSeverity>1</minSeverity>
+				<label>一层</label>
+				<statOffsets>
+					<MeleeDamageFactor>0.03</MeleeDamageFactor>
+					<!-- 近战伤害 +3% -->
+				</statOffsets>
+			</li>
+			<!-- 2 层 -->
+			<li>
+				<minSeverity>2</minSeverity>
+				<label>二层</label>
+				<statOffsets>
+					<MeleeDamageFactor>0.06</MeleeDamageFactor>
+					<!-- 近战伤害 +6% -->
+					<MeleeDodgeChance>0.03</MeleeDodgeChance>
+					<!-- 近战闪避 +3% -->
+				</statOffsets>
+			</li>
+			<!-- 3 层 -->
+			<li>
+				<minSeverity>3</minSeverity>
+				<label>三层</label>
+				<statOffsets>
+					<MeleeDamageFactor>0.09</MeleeDamageFactor>
+					<!-- 近战伤害 +9% -->
+					<MeleeDodgeChance>0.06</MeleeDodgeChance>
+					<!-- 近战闪避 +6% -->
+				</statOffsets>
+			</li>
+			<!-- 4 层 -->
+			<li>
+				<minSeverity>4</minSeverity>
+				<label>四层</label>
+				<statOffsets>
+					<MeleeDamageFactor>0.12</MeleeDamageFactor>
+					<!-- 近战伤害 +12% -->
+					<MeleeDodgeChance>0.09</MeleeDodgeChance>
+					<!-- 近战闪避 +9% -->
+					<MoveSpeed>0.05</MoveSpeed>
+					<!-- 移速 +5% -->
+				</statOffsets>
+			</li>
+			<!-- 5 层（满） -->
+			<li>
+				<minSeverity>5</minSeverity>
+				<label>五层（满）</label>
+				<statOffsets>
+					<MeleeDamageFactor>0.15</MeleeDamageFactor>
+					<!-- 近战伤害 +15% -->
+					<MeleeDodgeChance>0.12</MeleeDodgeChance>
+					<!-- 近战闪避 +12% -->
+					<MoveSpeed>0.10</MoveSpeed>
+					<!-- 移速 +10% -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
 </Defs>
 

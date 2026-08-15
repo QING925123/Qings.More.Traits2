@@ -26,7 +26,7 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_Notification_Title".Translate());
 
             // 为特性通知设置添加独立区域
-            Rect notificationArea = listing.GetRect(100f);
+            Rect notificationArea = listing.GetRect(145f);
             Widgets.DrawMenuSection(notificationArea);
             Rect innerNotification = notificationArea.ContractedBy(15f, 10f);
 
@@ -57,6 +57,19 @@ namespace QING_Traits
                 WriteSettings();
             }
             TooltipHandler.TipRegion(showLegendaryRect, "QING_Settings_ShowLegendaryCraftNotifications_Tooltip".Translate());
+
+            notificationList.Gap(5f);
+
+            // 3. 限伤飘字显示
+            Rect limitMoteRect = notificationList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(limitMoteRect);
+            bool showLimitMote = Settings.ShowLimitDamageMote;
+            Widgets.CheckboxLabeled(limitMoteRect, "    " + "QING_Settings_ShowLimitDamageMote".Translate(), ref Settings.ShowLimitDamageMote);
+            if (showLimitMote != Settings.ShowLimitDamageMote)
+            {
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(limitMoteRect, "QING_Settings_ShowLimitDamageMote_Desc".Translate());
 
             notificationList.End();
 

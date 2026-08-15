@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -20,10 +20,15 @@ namespace QING_Traits
             ref IEnumerable<Thing> __result,
             Pawn worker)
         {
-            // 检查工人是否拥有巧夺天工特性
-            if (worker != null && worker.story != null && worker.story.traits != null)
+            // 防御：工人或产物集合为空时直接跳过，避免集合展开时 NRE
+            if (worker == null || worker.story == null || worker.story.traits == null || __result == null)
             {
-                // 正确的方式：遍历所有特性检查是否包含巧夺天工
+                return;
+            }
+
+            try
+            {
+                // 检查工人是否拥有巧夺天工特性
                 bool hasQDTG = false;
                 foreach (Trait trait in worker.story.traits.allTraits)
                 {
@@ -46,6 +51,12 @@ namespace QING_Traits
                 for (int i = 0; i < resultList.Count; i++)
                 {
                     Thing thing = resultList[i];
+
+                    // 防御：跳过空物品
+                    if (thing == null)
+                    {
+                        continue;
+                    }
 
                     // 检查物品是否有品质属性（如武器、装备、艺术品等）
                     CompQuality compQuality = thing.TryGetComp<CompQuality>();
@@ -72,8 +83,9 @@ namespace QING_Traits
                     }
                 }
 
-                // 只有当制造出传奇品质时才发送消息通知玩家
-                if (legendaryCreated && worker.IsColonistPlayerControlled && Qing_Mod.Settings.ShowLegendaryCraftNotifications)
+                // 只有当制造出传奇品质时才发送消息通知玩家（防御：设置可能未初始化）
+                if (legendaryCreated && worker.IsColonistPlayerControlled
+                    && (Qing_Mod.Settings?.ShowLegendaryCraftNotifications ?? false))
                 {
                     Messages.Message(
                         "QING_QDTG_LegendaryCrafted".Translate(worker.LabelShort),
@@ -83,6 +95,11 @@ namespace QING_Traits
                 }
 
                 __result = resultList;
+            }
+            catch (Exception ex)
+            {
+                // 防御：本补丁挂在 GenRecipe.MakeRecipeProducts 后置，异常不应破坏制作流程
+                LogUtil.Warning($"[巧夺天工] 制作品质提升补丁执行异常（不影响产物）：{ex.Message}");
             }
         }
     }

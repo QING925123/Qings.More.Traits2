@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+================================================================================
+                    HediffCompProperties_DamageLimiter 配置速查表
+================================================================================
+
+在 Pawn.PreApplyDamage 阶段对「实际吃到的伤害」做「最大限伤 / 最小限伤」
+截断。可与其他 HediffComp 自由组合。
+
+注意：
+- hediffClass 必须设置为 HediffWithComps（或其子类）
+- 护盾在更早的阶段结算。被护盾完全吸收的伤害不会到达本组件，属于正常逻辑
+- 同一个 Pawn 上多个限伤组件同时生效时，最终伤害取所有组件截断的交集
+
+════════════════════════════════════════════════════════════════════════════
+                           【A. 核心限伤参数】
+════════════════════════════════════════════════════════════════════════════
+  maxDamagePerHit          float   最大限伤（单次伤害上限）。0=不启用 [0]
+  minDamagePerHit          float   最小限伤（单次伤害下限）。0=不启用 [0]
+  chargesConsumedOnMaxLimit int     每次触发最大限伤消耗几次次数 [1]
+  chargesConsumedOnMinLimit int     每次触发最小限伤消耗几次次数 [1]
+
+════════════════════════════════════════════════════════════════════════════
+                         【B. 次数限制（-1=无限）】
+════════════════════════════════════════════════════════════════════════════
+  totalCharges             int     最大限伤总次数 [-1]
+                                   · separateChargesForMinLimit=false 时，最小限伤共用它
+  separateChargesForMinLimit bool   最小限伤是否使用独立次数池 [false]
+  totalChargesForMin        int     最小限伤总次数（仅独立池时生效）[-1]
+
+════════════════════════════════════════════════════════════════════════════
+                       【C. 冷却机制（0=不启用）】
+════════════════════════════════════════════════════════════════════════════
+  cooldownMode              enum    冷却模式 [AfterChargesExhausted]
+    AfterChargesExhausted         — 所有次数用完后才进入大冷却
+    PerTriggerAndAfterExhausted   — 每次触发有小冷却 + 用完后大冷却
+    PeriodicResetCharges          — 每隔 cooldownTicks 强制刷新全部次数
+
+  cooldownTicks             int     大冷却时长。60000 tick = 1 天 [0]
+  cooldownTicksPerTrigger   int     每次触发后的小冷却时长 [0]
+
+════════════════════════════════════════════════════════════════════════════
+                 【D. 次数渐进恢复（0=不启用，冷却期间不恢复）】
+════════════════════════════════════════════════════════════════════════════
+  chargeRecoveryIntervalTicks        int   最大限伤每多少 tick 恢复 1 次 [0]
+                                            · 2500 tick = 1 小时
+                                            · 15000 tick = 6 小时
+                                            · 次数已满时不再消耗计时
+  chargeRecoveryIntervalTicksForMin  int   最小限伤渐进恢复间隔（仅独立池）[0]
+  showMoteOnChargeRecovery           bool  次数 +1 时是否头顶飘字 [true]
+  moteTextChargeRecovery             string 次数恢复飘字内容 ["次数+1"]
+
+════════════════════════════════════════════════════════════════════════════
+                    【E. 到期行为（次数用尽/冷却结束）】
+════════════════════════════════════════════════════════════════════════════
+  expireAction              enum    [DoNothing]
+    DoNothing                  — 冷却结束后自动恢复全部次数（默认）
+    RemoveTraits               — 移除指定特性（traitDefNamesToRemove）
+    RemoveParentHediff         — 移除整个宿主 Hediff
+    GiveHediffsAndCleanup      — 添加指定 Hediff 后清理（可配合自毁）
+
+  traitDefNamesToRemove         List<string>  到期要移除的 Trait 名
+  hediffDefNamesToGiveOnExpire  List<string>  到期要添加的 HediffDef 名
+  expireRewards                 List<TraitRewardConfig>  到期执行的通用奖励列表（可选，优先于
+                                            hediffDefNamesToGiveOnExpire / traitDefNamesToRemove）
+                                            统一走 QING_TraitRewardExecutor，支持 Hediff / TraitRemove /
+                                            Mood / SpawnItem 等全部奖励类型
+  removeParentHediffOnExpire    bool     到期移除整个宿主 Hediff [false]
+  removeThisCompOnlyOnExpire    bool     到期只禁用本Comp（保留宿主）[false]
+  expireMessageKey              string   到期发送的消息翻译Key（空=不发）
+
+════════════════════════════════════════════════════════════════════════════
+                【F. 资源消耗（触发限伤时消耗，深化扩展）】
+════════════════════════════════════════════════════════════════════════════
+  写在 <resourceCost> 节点内：
+    resourceType            string   资源类型
+      "Psyfocus"                — 灵熵（Royalty DLC 灵能专注）
+      "SeverityOf:{DefName}"    — 以指定 Hediff 的 Severity 当资源池
+    costPerLimitedDamage    float    每「限掉1点伤害」消耗多少资源
+    failIfInsufficient      bool     true=资源不足直接禁止限伤；false=软失败（耗到0为止）
+
+════════════════════════════════════════════════════════════════════════════
+                      【G. 联动效果（深化扩展）】
+════════════════════════════════════════════════════════════════════════════
+  reflectDamageHediffToAttacker     string   - 限伤时反弹给攻击者的 HediffDef 名
+  reflectDamageSeverityPerDamage    float    - 每「限掉1点伤害」给攻击者叠的 Severity
+  giveHediffToSelfOnTrigger         string   - 每次限伤成功时给自己叠加的 HediffDef 名
+  giveHediffToSelfSeverityPerTrigger float   - 每次触发叠加的 Severity 量 [0]
+                                               （叠层兼容模式开启时取整为层数）
+  giveHediffToSelfUseLevelStack     bool     - 叠层兼容模式 [false]
+                                               true = 目标状态为可堆叠层级状态
+                                               （Hediff_QING_Level），每次触发 +N 层，
+                                               走叠层组件统一入口（AddOrIncrease），
+                                               正确触发叠层计时器 / 层级触发效果；
+                                               false = 按普通 Hediff 加严重度处理（默认）
+
+════════════════════════════════════════════════════════════════════════════
+                    【H. 伤害/部位过滤】
+════════════════════════════════════════════════════════════════════════════
+  onlyWorkForDamageDefs     List<string>   白名单（空=全部生效）
+  excludeDamageDefs         List<string>   黑名单（优先级高于白名单）
+  onlyWorkForBodyPartTags   List<string>   只对这些 BodyPartTag 的部位生效（空=全身）
+
+════════════════════════════════════════════════════════════════════════════
+                      【I. 界面显示】
+════════════════════════════════════════════════════════════════════════════
+  showInLabel               bool     标签括号里显示数值/次数/冷却 [true]
+  showMoteOnTrigger         bool     触发限伤时头顶飘字 [true]
+  moteTextMax               string   最大限伤触发飘字 ["最大限伤"]
+  moteTextMin               string   最小限伤触发飘字 ["最小限伤"]
+  showMoteOnChargeRecovery  bool     次数渐进恢复+1时头顶飘字 [true]
+  moteTextChargeRecovery    string   次数恢复飘字内容 ["次数+1"]
+
+================================================================================
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_Fragile</defName>
+		<label>易碎</label>
+		<description>身体非常脆弱，看起来摇摇欲坠。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.88, 0.92, 0.98)</defaultLabelColor>
+		<!-- 月白 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最小限伤 -->
+				<minDamagePerHit>3</minDamagePerHit>
+				<!-- 最小限伤独立池 -->
+				<separateChargesForMinLimit>true</separateChargesForMinLimit>
+				<!-- 最小限伤总次数 -->
+				<totalChargesForMin>-1</totalChargesForMin>
+				<!-- 触发后是否飘字 -->
+				<showMoteOnTrigger>false</showMoteOnTrigger> 
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_ChitinShell</defName>
+		<label>甲质壳</label>
+		<description>虫类甲壳覆盖在体表，厚实且带着昆虫外壳特有的油亮光泽。但甲壳并非无敌，一旦承受过量后需要时间重新硬化，但在那之前，[PAWN_pronoun]很难被放倒。火焰除外，这玩意儿导热比想象中快</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.98, 0.75, 0.2)</defaultLabelColor>
+		<!-- 蒲公英黄 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最大限伤 6 -->
+				<maxDamagePerHit>6</maxDamagePerHit>
+				<!-- 共 5 次机会 -->
+				<totalCharges>5</totalCharges>
+				<!-- 次数用尽后冷却 -->
+				<cooldownMode>AfterChargesExhausted</cooldownMode>
+				<cooldownTicks>180000</cooldownTicks>
+				<!-- 只拦远程/近战伤害，不拦火焰 -->
+				<onlyWorkForDamageDefs>
+					<li>Bullet</li>
+					<li>BulletSharp</li>
+					<li>MeleeBlunt</li>
+					<li>MeleeSharp</li>
+				</onlyWorkForDamageDefs>
+				<excludeDamageDefs>
+					<li>Flame</li>
+				</excludeDamageDefs>
+				<!-- 飘字提示 -->
+				<showInLabel>true</showInLabel>
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMax>甲质壳限伤：6</moteTextMax>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<makeImmuneTo>
+					<!-- 免疫疾病列表 -->
+					<li>MuscleParasites</li>
+				</makeImmuneTo>
+			</li>
+		</stages>
+
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_Hediff_InsectMolt</defName>
+		<label>虫蜕</label>
+		<description>一种终生保持活化的虫族表皮，这种迟缓的更新会保证拥有者的皮肤每天都有完美的状态。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.9, 0.4)</defaultLabelColor>
+		<!-- 金黄色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<maxDamagePerHit>3</maxDamagePerHit>
+				<totalCharges>2</totalCharges>
+				<!-- 周期刷新 -->
+				<cooldownMode>PeriodicResetCharges</cooldownMode>
+				<cooldownTicks>60000</cooldownTicks>
+				<showInLabel>true</showInLabel>
+				<!-- 飘字提示 -->
+				<showInLabel>true</showInLabel>
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMax>虫蜕限伤：3</moteTextMax>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<makeImmuneTo>
+					<!-- 免疫疾病列表 -->
+					<li>MuscleParasites</li>
+				</makeImmuneTo>
+			</li>
+		</stages>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_DefenseRune</defName>
+		<label>防御符文</label>
+		<description>镌刻在手腕内侧的古老符文，在受到攻击时这道符文能将所受伤害压制到7点以内，最多积累6道符文之力。每2小时符文会自行修复一道（冷却期间停止修复）。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.8, 0.95)</defaultLabelColor>
+		<!-- 冰蓝 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最大限伤 7 -->
+				<maxDamagePerHit>7</maxDamagePerHit>
+				<!-- 总共 6 次 -->
+				<totalCharges>6</totalCharges>
+				<!-- 次数用尽后冷却 -->
+				<cooldownMode>AfterChargesExhausted</cooldownMode>
+				<cooldownTicks>300000</cooldownTicks>
+				<!-- 渐进恢复 -->
+				<chargeRecoveryIntervalTicks>5000</chargeRecoveryIntervalTicks>
+				<!-- 渐进恢复次数 +1 时飘字 -->
+				<showMoteOnChargeRecovery>true</showMoteOnChargeRecovery>
+				<moteTextChargeRecovery>符文+1</moteTextChargeRecovery>
+
+				<showInLabel>true</showInLabel>
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMax>符文限伤：7</moteTextMax>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_OdeFlame</defName>
+		<label>烈焰颂歌</label>
+		<description>古老的烈焰颂歌会驭使火焰之灵帮助持有者将受到的重击会被压制到12点以下；与此同时，颂歌会将被压制的伤害以灼烧能量反弹回攻击者，伤害越高反噬越烈。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.4, 0.4)</defaultLabelColor>
+		<!-- 血红 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最大限伤 12 -->
+				<maxDamagePerHit>12</maxDamagePerHit>
+				<!-- 反伤攻击者：叠灼伤 Hediff -->
+				<reflectDamageHediffToAttacker>Burn</reflectDamageHediffToAttacker>
+				<!-- 攻击者 Burn Severity + 0.5 -->
+				<reflectDamageSeverityPerDamage>0.5</reflectDamageSeverityPerDamage>
+				<!-- 只对近战/子弹反伤 -->
+				<onlyWorkForDamageDefs>
+					<li>Bullet</li>
+					<li>BulletSharp</li>
+					<li>MeleeBlunt</li>
+					<li>MeleeSharp</li>
+				</onlyWorkForDamageDefs>
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMax>烈焰颂歌!</moteTextMax>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_Berserker</defName>
+		<label>狂战印记</label>
+		<description>狂战士血脉觉醒，大幅提高所造成的近战伤害，同时所受到的伤害不会低于4点。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.2, 0.2)</defaultLabelColor>
+		<!-- 深红 -->
+		
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+		    <li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>3000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最小限伤 4（保底伤害） -->
+				<minDamagePerHit>4</minDamagePerHit>
+				<!-- 最小限伤使用独立次数池（这里设 -1 即无限次保底） -->
+				<separateChargesForMinLimit>true</separateChargesForMinLimit>
+				<totalChargesForMin>-1</totalChargesForMin>
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMin>最小限伤4</moteTextMin>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<MeleeDamageFactor>0.5</MeleeDamageFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ========================================================================= -->
+	<!-- 示例 5：一次性传奇护符（到期行为综合演示）                               -->
+	<!--          最大限伤 4，3 次机会，每次小冷却 2 分钟                          -->
+	<!--          用完给虚弱 Debuff 并自毁                                          -->
+	<!-- ========================================================================= -->
+	<HediffDef>
+		<defName>QING_Limit_OneTimeLegend</defName>
+		<label>传奇护符·神眷</label>
+		<description>传说中由神祇亲手铭刻的一次性护符。能将3次致命伤害压缩到微不足道的4点。但神力过于沉重，每次触发后需要2分钟稳定；3次全部用尽后，护符会化为碎片，持有者会因神力过载陷入虚弱。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
+		<!-- 传奇金色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最大限伤 4 -->
+				<maxDamagePerHit>4</maxDamagePerHit>
+				<!-- 只有 3 次 -->
+				<totalCharges>3</totalCharges>
+				<!-- 每次触发有小冷却 + 用完后大冷却 -->
+				<cooldownMode>PerTriggerAndAfterExhausted</cooldownMode>
+				<!-- 小冷却 2 分钟 = 7200 tick -->
+				<cooldownTicksPerTrigger>7200</cooldownTicksPerTrigger>
+				<!-- 大冷却 1 天（到期直接自毁，主要用于保险兜底） -->
+				<cooldownTicks>60000</cooldownTicks>
+
+				<!-- 到期：给虚弱Debuff + 移除本状态（效果走通用奖励系统） -->
+				<expireRewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>QING_LegendaryOverload</hediffDef>
+					</li>
+				</expireRewards>
+				<removeParentHediffOnExpire>true</removeParentHediffOnExpire>
+
+				<showMoteOnTrigger>true</showMoteOnTrigger>
+				<moteTextMax>神眷!</moteTextMax>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<MeleeDodgeChance>0.05</MeleeDodgeChance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ========================================================================= -->
+	<!-- 配套 Debuff：传奇护符过载（示例 5 到期时自动给予）                       -->
+	<!-- ========================================================================= -->
+	<HediffDef>
+		<defName>QING_LegendaryOverload</defName>
+		<label>神力过载</label>
+		<description>传奇护符用尽后，残留的神力在体内暴走，造成沉重的虚弱与疲惫。1天后自然消退。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.8)</defaultLabelColor>
+		<!-- 暗紫 -->
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<!-- 1 天后自动消失 -->
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>神力过载·重度</label>
+				<minSeverity>0.0</minSeverity>
+				<statOffsets>
+					<MoveSpeed>-0.40</MoveSpeed>
+					<WorkSpeedGlobal>-0.50</WorkSpeedGlobal>
+					<MeleeDamageFactor>-0.30</MeleeDamageFactor>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>1.20</IncomingDamageFactor>
+				</statFactors>
+				<painFactor>1.5</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ========================================================================= -->
+	<!-- 示例 6：成长护符（限伤叠层印记 · 渐进成长）                              -->
+	<!--          每次成功最大限伤 → 叠 1 层「战斗印记」（叠层组件）              -->
+	<!--          印记层数越高 → 躲闪/伤害/速度/护甲加成越高                       -->
+	<!--          叠层走 Hediff_QING_Level 统一入口（+N 层），非加严重度，         -->
+	<!--          正确触发叠层计时器（每层独立计时）与层级触发效果（3/5 层）       -->
+	<!-- ========================================================================= -->
+	<HediffDef>
+		<defName>QING_Limit_GrowthCharm</defName>
+		<label>成长护符</label>
+		<description>一枚仍在觉醒中的神秘护符。它既能将伤害压制到8点以内，又会记录下每一次被触发的战斗经验。每成功拦截一次伤害，护符就凝结一层印记——当印记累积足够多时，真正的力量才会苏醒。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
+		<!-- 翠绿 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
+				<!-- 最大限伤 8 -->
+				<maxDamagePerHit>8</maxDamagePerHit>
+				<!-- 无限次数，无冷却 -->
+				<totalCharges>-1</totalCharges>
+				<!-- 每次成功最大限伤 → 叠 1 层战斗印记（叠层兼容模式） -->
+				<giveHediffToSelfOnTrigger>QING_Hediff_StackMark</giveHediffToSelfOnTrigger>
+				<giveHediffToSelfSeverityPerTrigger>1</giveHediffToSelfSeverityPerTrigger>
+				<!-- true=叠层状态（Hediff_QING_Level），走叠层组件 +1 层，非加严重度 -->
+				<giveHediffToSelfUseLevelStack>true</giveHediffToSelfUseLevelStack>
+				<showInLabel>true</showInLabel>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+
+
+
+</Defs>

@@ -883,6 +883,14 @@ namespace QING_Traits
                 return EvaluateSeason(pawn);
             }
 
+            // 殖民地崩溃计数多阶段模式特殊处理（与PawnSeason一致）
+            // 该检测器没有对应的独立检测器类，阶段细分由EvaluateConditionCheckerAsInt处理
+            // 初始检查时只需判断"是否有人崩溃"，避免走入注册中心产生无效警告
+            if (checkerId == "PawnColonyMentalStateCount" && Props.multiStageMode)
+            {
+                return EvaluateColonyMentalStateCount(pawn) > 0;
+            }
+
             // 使用缓存的单检测器
             var checker = cachedSingleChecker;
             if (checker == null)

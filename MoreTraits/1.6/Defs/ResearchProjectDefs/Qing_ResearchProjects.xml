@@ -177,6 +177,24 @@
 		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
+	<!-- T5.EnhancedSlot - 神经接口精准适配（腰带升级科技，独立于生体发电T5.1） -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T5_EnhancedSlot</defName>
+		<label>神经接口精准适配</label>
+		<description>早期的神经接口技术在切断数据链路时采用简单粗暴的“全局擦除”策略——无论佩戴者的特性是天生自带、后天获得还是由腰带投射，只要与插槽映射的特性匹配就会被一并清除。这种设计虽然稳定可靠，却会造成佩戴者本源性状的不可逆丢失。精准适配技术通过引入“特性来源标记寄存器”，对腰带投射的每一个特性因子写入独立的标记。\n&lt;color=#00FF00&gt;\n ▲ 解锁装备效果：\n神经接口插槽（腰带）：增强模式激活——手动移除映射特性或脱下腰带时，仅移除腰带自身赋予的特性，不再误伤角色天生自带的同名特性。&lt;/color&gt;</description>
+		<baseCost>2500</baseCost>
+		<techLevel>Ultra</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T5</li>
+		</prerequisites>
+		<researchViewX>5.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
 	<!-- T8 - 共鸣场技术 -->
 	<ResearchProjectDef>
 		<defName>QING_TraitTech_T6</defName>
@@ -246,16 +264,6 @@
 		</prerequisites>
 		<researchViewX>1</researchViewX>
 		<researchViewY>0</researchViewY>
-		<tab>QING_TraitModificationTab</tab>
-	</ResearchProjectDef>
-	<ResearchProjectDef>
-		<defName>QING_EntryResearch</defName>
-		<label>词条研究</label>
-		<description>由此科技你可以获得一份“青的更多特性说明书”，以便于你了解更全面的模组信息。\n&lt;color=#00FF00&gt;\n ▲ 获取道具：\n青的更多特性说明书&lt;/color&gt;</description>
-		<baseCost>50</baseCost>
-		<techLevel>Neolithic</techLevel>
-		<researchViewX>0</researchViewX>
-		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
 </Defs>

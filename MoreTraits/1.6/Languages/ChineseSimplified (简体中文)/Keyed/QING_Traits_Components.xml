@@ -165,6 +165,8 @@
 	<QING_GiveHediff_InspirationConfig>{0}: 每{1}触发一次，剩余{2}（触发概率: {3}%）</QING_GiveHediff_InspirationConfig>
 	<QING_GiveHediff_RandomInspirationOption>  {0} (剩余: {1}，组概率: {2}%，触发概率: {3}%)</QING_GiveHediff_RandomInspirationOption>
 	
+	<!-- 周期性效果组件翻译已移至独立文件 QING_PeriodicEffect.xml -->
+	
 
 	<!-- 任务进度组件翻译 -->
 	<QING.QuestProgress.CurrentProgress>当前进度: {0}/{1}</QING.QuestProgress.CurrentProgress>
@@ -174,7 +176,7 @@
 	<QING_Shield_Toggle>切换护盾</QING_Shield_Toggle>
 	<QING_Shield_ToggleDesc>开启或关闭护盾系统</QING_Shield_ToggleDesc>
 	<QING_Shield_ForceReset>强制重置护盾</QING_Shield_ForceReset>
-	<QING_Shield_ForceResetDesc>剩余冷却时间: {0} 秒\n惩罚时间: {1} 秒\n\n点击可立即结束冷却期，但会有额外惩罚时间</QING_Shield_ForceResetDesc>
+	<QING_Shield_ForceResetDesc>剩余冷却时间: {0}\n惩罚时间: {1}\n\n点击可立即结束冷却期，但会有额外惩罚时间</QING_Shield_ForceResetDesc>
 	<QING_Shield_EnabledMsg>{0} 的护盾系统已启用</QING_Shield_EnabledMsg>
 	<QING_Shield_DisabledMsg>{0} 的护盾系统已禁用</QING_Shield_DisabledMsg>
 	<QING_Shield_ResetMsg>{0} 强制重置了护盾（带惩罚）</QING_Shield_ResetMsg>
@@ -199,17 +201,6 @@
 	<QING_Shield_AnomalyResearch>异常研究 +{0}</QING_Shield_AnomalyResearch>
 	<QING_Shield_PlantMature>植物催熟 (半径 {0})</QING_Shield_PlantMature>
 	<QING_Shield_Unknown>未知</QING_Shield_Unknown>
-
-	<!-- 临时消失组件翻译（参考Polarisbloc Disappears） -->
-	<QING_TempDuration_Title>⏱ 临时效果</QING_TempDuration_Title>
-	<QING_TempDuration_Info>剩余时间: {0}\n进度: {1}\n模式: {2}\n状态: {3}</QING_TempDuration_Info>
-	<QING_TempMode_InstantRemove>立即消失</QING_TempMode_InstantRemove>
-	<QING_TempMode_DecaySeverity>逐渐衰减</QING_TempMode_DecaySeverity>
-	<QING_TempMode_StagedDecay>阶梯衰减</QING_TempMode_StagedDecay>
-	<QING_TempMode_PauseThenRemove>暂停后移除</QING_TempMode_PauseThenRemove>
-	<QING_TempStatus_Paused>已暂停</QING_TempStatus_Paused>
-	<QING_TempStatus_Active>运行中</QING_TempStatus_Active>
-	<QING_TempDuration_EffectsOnExpire>到期效果数量: {0}</QING_TempDuration_EffectsOnExpire>
 
 	
 	

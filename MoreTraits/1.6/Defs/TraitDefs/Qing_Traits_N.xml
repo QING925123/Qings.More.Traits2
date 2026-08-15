@@ -356,6 +356,7 @@
 		<conflictingTraits>
 			<li>QING_XP</li>
 			<li>QING_XXKS</li>
+			<li>QING_SHZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1046,6 +1047,39 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_BTQL</li>
+		</conflictingTraits>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_CT</defName>
+		<degreeDatas>
+			<li>
+				<label>虫蜕</label>
+				<description>每天清晨，[PAWN_nameDef]都会在床边留下一副完整的虫壳，干巴巴的，一碰就碎。新的甲壳在夜里已经长好，紧紧贴在身上，循环往复。殖民地的人会把这些旧壳捡去垫狗窝，据说效果不错，除了不保温。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」3，次数2，每日刷新&lt;/color&gt;</description>
+				<statOffsets>
+					<ArmorRating_Heat>-0.07</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+					<PawnBeauty>-1</PawnBeauty>
+					<!--魅力-->
+					<PainShockThreshold>0.05</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ChitinShell</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_LP</li>
+			<li>QING_JZK</li>
+			<li>QING_JST</li>
 		</conflictingTraits>
 	</TraitDef>
 

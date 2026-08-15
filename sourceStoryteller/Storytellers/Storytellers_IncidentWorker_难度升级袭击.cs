@@ -1,6 +1,7 @@
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
+using QING_Traits;
 
 namespace QING_Storytellers
 {
@@ -29,6 +30,12 @@ namespace QING_Storytellers
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
+            // 检查设置中是否启用此事件（学习自 VEE：事件开关必须真正生效）
+            if (!Qing_Mod.Settings.IsEventEnabled("QING_Incident_QingMingDifficultyRaid"))
+            {
+                return true;
+            }
+
             Map map = parms.target as Map;
             if (map == null)
                 return false;

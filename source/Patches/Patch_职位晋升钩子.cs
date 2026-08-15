@@ -1,6 +1,7 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.EventSystem;
 
 namespace QING_Traits
 {
@@ -22,6 +23,15 @@ namespace QING_Traits
 
                 try
                 {
+                    // ---- 首次获得骑士爵位：触发特性获得事件（QING.Event.KnightTitle）----
+                    // 判定：此前无爵位（或为更低爵位），新爵位恰好是骑士（Knight）。
+                    // 事件的概率/冷却/每人一次/奖励/文案均由 XML 的 QING_EventDef 控制。
+                    if (newTitle != null && newTitle.defName == "Knight" &&
+                        (prevTitle == null || prevTitle.seniority < newTitle.seniority))
+                    {
+                        Qing_EventTriggerCenter.TryTrigger(__instance.pawn, "QING.Event.KnightTitle");
+                    }
+
                     QING_TraitRewardExecutor.OnTitleChanged(
                         __instance.pawn, 
                         faction, 

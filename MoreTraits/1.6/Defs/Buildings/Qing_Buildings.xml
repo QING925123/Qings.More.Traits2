@@ -638,7 +638,7 @@
 	<ThingDef ParentName="BuildingBase">
 		<defName>QING_ResonanceFieldGenerator</defName>
 		<label>共鸣场发生器</label>
-		<description>一座高耸的塔状建筑，能够在整个殖民地范围内创建"特性共鸣场"。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。\n&lt;color=#00FF00&gt;同一时间只能由一个共鸣发生器生效，弹出神经插槽时会移除拥有这个特性的角色的特性&lt;/color&gt;</description>
+		<description>一座高耸的塔状建筑，能够在整个殖民地范围内创建"特性共鸣场"。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。\n&lt;color=#00FF00&gt;同一时间只能由一个共鸣发生器生效，弹出神经插槽时不会移除原版拥有这个特性的角色的特性&lt;/color&gt;</description>
 		<thingClass>QING_Traits.Building_ResonanceFieldGenerator</thingClass>
 		<tickerType>Rare</tickerType>
 		<graphicData>

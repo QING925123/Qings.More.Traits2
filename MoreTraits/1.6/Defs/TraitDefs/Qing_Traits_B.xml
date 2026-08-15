@@ -203,8 +203,6 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_CWNG</defName>
-		<!--关联Thoughts_QING.xml-->
-		<!--出现概率-->
 		<disabledWorkTags>
 			<!--禁用工作类型-->
 			<li>Cleaning</li>
@@ -411,7 +409,7 @@
 		<degreeDatas>
 			<li>
 				<label>胆小鬼</label>
-				<description>[PAWN_nameDef]一听到警报就腿软。平时还好，但一旦被征召去面对危险，[PAWN_pronoun]的双腿就开始不听使唤——跑不快，也跑不远。[PAWN_pronoun]自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt; - 被征兆时腿软&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]一听到警报就腿软。平时还好，但一旦被征召去面对危险，[PAWN_pronoun]的双腿就开始不听使唤——跑不快，也跑不远。[PAWN_pronoun]自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt;【状态】\n -被征兆时腿软&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -453,7 +451,7 @@
 		</degreeDatas>
 	</TraitDef>
 	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_CZLY</defName>
 		<degreeDatas>
 			<li>
@@ -467,6 +465,26 @@
 				<perThoughtEntries>
 					<li><thoughtDef>AteWithoutTable</thoughtDef><multiplier>5.0</multiplier></li>
 				</perThoughtEntries>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_YS</defName>
+		<degreeDatas>
+			<li>
+				<label>易碎</label>
+				<description>[PAWN_nameDef]从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让[PAWN_pronoun]感到莫大的痛苦，只有在安全的地方才能让[PAWN_pronoun]安心。\n\n&lt;color=#00FF00&gt;【状态】\n -「最小限伤」3&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Fragile</hediffDef>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>

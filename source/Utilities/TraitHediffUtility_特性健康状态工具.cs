@@ -43,11 +43,18 @@ namespace QING_Traits
             if (pawn == null || trait == null) return;
 
             var ext = trait.def.GetModExtension<TraitHediffExtension>();
-            if (ext == null || ext.hediffApplications == null || ext.hediffApplications.Count == 0)
-                return;
+            bool hasHediffExtension = ext != null && ext.hediffApplications != null && ext.hediffApplications.Count > 0;
 
-            ResetAppliedOnceForTrait(pawn, trait.def);
-            ForceRemoveHediffsByConfig(pawn, ext.hediffApplications);
+            if (hasHediffExtension)
+            {
+                ResetAppliedOnceForTrait(pawn, trait.def);
+                ForceRemoveHediffsByConfig(pawn, ext.hediffApplications, trait.def);
+            }
+
+            // 无论是否有 hediffApplications 配置，都执行按来源标记的兜底清理
+            // 因为某些共鸣状态可能是通过该特性间接赋予的，sourceTraitDef 会指向该特性
+            CleanupHediffsBySourceTrait(pawn, trait.def);
+
             GameComponent_HediffExtension.UnregisterPawn(pawn, trait.def);
 
             // 关键修复：当移除的特性可能影响其他角色的条件检查时，
@@ -55,6 +62,10 @@ namespace QING_Traits
             // 例如：移除亢进代谢后，殖民地的休眠代谢角色应该立即失去Hypermetabolism状态
             QING_TraitCache.InvalidateColonyCache();
             GameComponent_HediffExtension.TriggerFullHediffCheck();
+
+            // 二次兜底清理：TriggerFullHediffCheck 过程中可能意外把某些状态加回来，
+            // 或者其他角色的检查产生了新的边缘状态，这里再次按来源标记扫描确保彻底清理
+            CleanupHediffsBySourceTrait(pawn, trait.def);
         }
 
         /// <summary>
@@ -79,8 +90,10 @@ namespace QING_Traits
         /// <summary>
         /// 强制移除指定配置的健康状态
         /// 不依赖于运行时实例或 HediffComp_TraitSource
+        /// 修复：增加 sourceTraitDef 参数，结合按来源标记的兜底清理，
+        ///       确保通过特性共鸣获得的状态在特性移除时被彻底清理
         /// </summary>
-        private static void ForceRemoveHediffsByConfig(Pawn pawn, List<HediffApplicationConfig> configs)
+        private static void ForceRemoveHediffsByConfig(Pawn pawn, List<HediffApplicationConfig> configs, TraitDef sourceTraitDef = null)
         {
             if (pawn?.health?.hediffSet == null || configs == null) return;
 
@@ -94,9 +107,22 @@ namespace QING_Traits
             var hediffsToRemove = new List<Hediff>();
             foreach (var hediff in pawn.health.hediffSet.hediffs)
             {
+                // 1. 按 hediffDef 匹配（原有逻辑）
                 if (hediffDefsToRemove.Contains(hediff.def))
                 {
                     hediffsToRemove.Add(hediff);
+                    continue;
+                }
+
+                // 2. 按来源标记兜底匹配（新增逻辑）
+                // 如果 sourceTraitDef 有值，检查该 hediff 是否是通过这个特性赋予的
+                if (sourceTraitDef != null)
+                {
+                    var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+                    if (sourceComp != null && sourceComp.sourceTraitDef == sourceTraitDef)
+                    {
+                        hediffsToRemove.Add(hediff);
+                    }
                 }
             }
 
@@ -108,7 +134,45 @@ namespace QING_Traits
 
             if (Qing_Mod.Settings.ShowDebugLog && hediffsToRemove.Count > 0)
             {
-                LogUtil.Message($"[HediffExtension] 强制移除了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个健康状态");
+                LogUtil.Message($"[HediffExtension] 强制移除了 {pawn.LabelShort} 的 {hediffsToRemove.Count} 个健康状态" +
+                              (sourceTraitDef != null ? $"（含来源特性:{sourceTraitDef.defName}兜底清理）" : ""));
+            }
+        }
+
+        /// <summary>
+        /// 按来源标记清理所有由指定特性赋予的健康状态
+        /// 核心修复：解决移除本体特性时，共鸣获得的状态未被清理的问题
+        /// 原理：所有通过 TraitHediffExtension 赋予的 Hediff 都会附加 HediffComp_TraitSource 组件，
+        ///       记录 sourceTraitDef = 来源特性定义，这里按此标记扫描并清理
+        /// </summary>
+        private static void CleanupHediffsBySourceTrait(Pawn pawn, TraitDef traitDef)
+        {
+            if (pawn?.health?.hediffSet == null || traitDef == null) return;
+
+            var hediffsToRemove = new List<Hediff>();
+
+            // 扫描 pawn 身上所有 hediff，查找来源标记匹配的
+            foreach (var hediff in pawn.health.hediffSet.hediffs)
+            {
+                if (hediff == null) continue;
+
+                var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+                if (sourceComp != null && sourceComp.sourceTraitDef == traitDef)
+                {
+                    hediffsToRemove.Add(hediff);
+                }
+            }
+
+            // 批量移除匹配的健康状态
+            foreach (var hediff in hediffsToRemove)
+            {
+                pawn.health.RemoveHediff(hediff);
+            }
+
+            if (Qing_Mod.Settings.ShowDebugLog && hediffsToRemove.Count > 0)
+            {
+                LogUtil.Message($"[HediffExtension] 来源标记兜底清理：移除了 {pawn.LabelShort} 身上 {hediffsToRemove.Count} 个" +
+                              $"来自特性[{traitDef.defName}]的健康状态");
             }
         }
 

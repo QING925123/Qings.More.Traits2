@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Verse;
 using Verse.AI;
@@ -100,21 +100,21 @@ namespace QING_Traits
                 if (targetBuilding == null || targetBuilding.Destroyed)
                 {
                     EndJobWith(JobCondition.Incompletable);
-                    OnEnterFailed(pawn, targetBuilding, "建筑已销毁");
+                    OnEnterFailed(pawn, targetBuilding, "QING_EnterFail_BuildingDestroyed".Translate());
                     return;
                 }
 
                 if (!CanEnter(pawn, targetBuilding))
                 {
                     EndJobWith(JobCondition.Incompletable);
-                    OnEnterFailed(pawn, targetBuilding, "条件不满足");
+                    OnEnterFailed(pawn, targetBuilding, "QING_EnterFail_ConditionNotMet".Translate());
                     return;
                 }
 
                 if (targetBuilding is Building_ContainerBase<Thing> container && (container.IsWorking || container.HasSubject()))
                 {
                     EndJobWith(JobCondition.Incompletable);
-                    OnEnterFailed(pawn, targetBuilding, "建筑正在工作或已有受试者");
+                    OnEnterFailed(pawn, targetBuilding, "QING_EnterFail_IsWorkingOrOccupied".Translate());
                     return;
                 }
 
@@ -145,7 +145,7 @@ namespace QING_Traits
                     GenSpawn.Spawn(pawn, targetBuilding.InteractionCell, map);
                     LogUtil.Error($"[QING] JobDriver_EnterContainer: 强制进入失败，已回滚 Pawn: {pawn.NameShortColored}");
                     EndJobWith(JobCondition.Incompletable);
-                    OnEnterFailed(pawn, targetBuilding, "容器拒绝接受");
+                    OnEnterFailed(pawn, targetBuilding, "QING_EnterFail_ContainerRejected".Translate());
                 }
             };
 

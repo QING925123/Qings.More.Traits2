@@ -10,13 +10,13 @@
   <QING_DamageTrigger_HediffItem>    - {0}</QING_DamageTrigger_HediffItem>
 
   <!-- Enhanced tooltip info -->
-  <QING_DamageTrigger_Cooldown>  Cooldown: {0}s</QING_DamageTrigger_Cooldown>
+  <QING_DamageTrigger_Cooldown>  Cooldown: {0}</QING_DamageTrigger_Cooldown>
 
   <QING_DamageTrigger_CooldownStatus>  Status: {0}</QING_DamageTrigger_CooldownStatus>
 
   <QING_DamageTrigger_Ready>Ready</QING_DamageTrigger_Ready>
 
-  <QING_DamageTrigger_Remaining>{0}s remaining</QING_DamageTrigger_Remaining>
+  <QING_DamageTrigger_Remaining>{0} remaining</QING_DamageTrigger_Remaining>
 
   <QING_DamageTrigger_TriggerCount>  Trigger Count: {0}/{1}{2}</QING_DamageTrigger_TriggerCount>
   
@@ -32,5 +32,8 @@
   <QING_DamageTrigger_BlockedDamageTypes>  Blocked damage types:</QING_DamageTrigger_BlockedDamageTypes>
   
   <QING_DamageTrigger_DamageTypeItem>    - {0}</QING_DamageTrigger_DamageTypeItem>
+
+  <!-- Header for unified rewards list ({0}=count) -->
+  <QING_DamageTrigger_RewardsHeader>  Trigger rewards ({0}):</QING_DamageTrigger_RewardsHeader>
 
 </LanguageData>

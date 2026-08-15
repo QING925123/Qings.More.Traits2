@@ -1,16 +1,16 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using UnityEngine;
 using Verse;
 using Verse.Sound;
 
 namespace QING_Traits
 {
     /// <summary>
-    /// 伤害触发器组件：监听角色受到的伤害，根据条件触发各种效果
+    /// 伤害触发器组件（已统一至通用奖励系统）
+    /// 监听角色受到的伤害，根据配置的条件触发通用奖励列表
     /// </summary>
     public class HediffComp_DamageTrigger : HediffComp
     {
@@ -74,13 +74,13 @@ namespace QING_Traits
             return true;
         }
 
+        /// <summary>
+        /// 应用效果 - 直接调用通用奖励执行器，将 totalDamageDealt 传入供 hediffDurationPerDamage 计算
+        /// </summary>
         private void ApplyEffects(float damageDealt)
         {
             Pawn pawn = base.Pawn;
-            if (pawn == null)
-            {
-                return;
-            }
+            if (pawn == null) return;
 
             try
             {
@@ -88,138 +88,14 @@ namespace QING_Traits
                 lastTriggerTick = currentTick;
                 triggerCount++;
 
-                int bonusDurationTicks = CalculateBonusDuration(pawn);
-
-                if (Props.hediffsToAdd != null && Props.hediffsToAdd.Count > 0)
-                {
-                    foreach (var hediffToAdd in Props.hediffsToAdd)
-                    {
-                        AddHediff(pawn, hediffToAdd, damageDealt, bonusDurationTicks);
-                    }
-                }
-
-                if (Props.hediffsToRemove != null && Props.hediffsToRemove.Count > 0)
-                {
-                    foreach (HediffDef hediffDef in Props.hediffsToRemove)
-                    {
-                        RemoveHediff(pawn, hediffDef);
-                    }
-                }
-
-                if (Props.abilitiesToGive != null && Props.abilitiesToGive.Count > 0)
-                {
-                    GiveAbilities(pawn);
-                }
-
-                Props.soundOnTrigger?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map, false));
+                // ===== 统一入口：所有效果交给通用奖励执行器 =====
+                // 把此次实际伤害传入供 Hediff 奖励的 hediffDurationPerDamage 与 hediffDurationBonusPerSeverity 使用
+                // traitHolder = organizer = pawn（默认目标 Self/友军/敌人 从pawn展开搜索）
+                QING_TraitRewardExecutor.ExecuteRewardListSimple(Props.rewards, pawn, damageDealt);
             }
             catch (Exception ex)
             {
                 LogUtil.Error($"[QING_Traits] 伤害触发器应用效果时出错: {ex}");
-            }
-        }
-
-        private int CalculateBonusDuration(Pawn pawn)
-        {
-            if (Props.durationBonusHediff == null)
-            {
-                return 0;
-            }
-
-            Hediff bonusHediff = pawn.health.hediffSet.GetFirstHediffOfDef(Props.durationBonusHediff);
-            if (bonusHediff != null && Props.durationBonusPerSeverity > 0)
-            {
-                return Mathf.RoundToInt(bonusHediff.Severity * Props.durationBonusPerSeverity);
-            }
-
-            return 0;
-        }
-
-        private void AddHediff(Pawn pawn, HediffToAddConfig config, float damageDealt, int bonusDurationTicks)
-        {
-            if (config.hediffDef == null)
-            {
-                return;
-            }
-
-            Hediff existingHediff = pawn.health.hediffSet.GetFirstHediffOfDef(config.hediffDef);
-
-            int durationTicks = config.durationTicks;
-            if (config.durationPerDamage > 0)
-            {
-                durationTicks += Mathf.RoundToInt(damageDealt * config.durationPerDamage);
-            }
-            durationTicks += bonusDurationTicks;
-
-            if (existingHediff != null)
-            {
-                switch (config.stackMode)
-                {
-                    case StackMode.Refresh:
-                        if (existingHediff is HediffWithComps hediffWithComps)
-                        {
-                            var disappearsComp = hediffWithComps.TryGetComp<HediffComp_Disappears>();
-                            if (disappearsComp != null)
-                            {
-                                disappearsComp.ticksToDisappear = durationTicks;
-                            }
-                        }
-                        break;
-
-                    case StackMode.Accumulate:
-                        existingHediff.Severity += config.severityToAdd;
-                        break;
-
-                    case StackMode.Reset:
-                        existingHediff.Severity = config.severityToAdd;
-                        break;
-                }
-            }
-            else
-            {
-                Hediff newHediff = HediffMaker.MakeHediff(config.hediffDef, pawn);
-                newHediff.Severity = config.severityToAdd;
-
-                if (durationTicks > 0 && newHediff is HediffWithComps newHediffWithComps)
-                {
-                    var disappearsComp = newHediffWithComps.TryGetComp<HediffComp_Disappears>();
-                    if (disappearsComp != null)
-                    {
-                        disappearsComp.ticksToDisappear = durationTicks;
-                    }
-                }
-
-                pawn.health.AddHediff(newHediff);
-            }
-        }
-
-        private void RemoveHediff(Pawn pawn, HediffDef hediffDef)
-        {
-            if (hediffDef == null)
-            {
-                return;
-            }
-
-            Hediff hediffToRemove = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
-            if (hediffToRemove != null)
-            {
-                pawn.health.RemoveHediff(hediffToRemove);
-            }
-        }
-
-        private void GiveAbilities(Pawn pawn)
-        {
-            if (pawn.abilities == null)
-            {
-                return;
-            }
-
-            foreach (AbilityDef abilityDef in Props.abilitiesToGive)
-            {
-                if (abilityDef != null && !pawn.abilities.abilities.Any(a => a.def == abilityDef))
-                {
-                    pawn.abilities.GainAbility(abilityDef);
-                }
             }
         }
 
@@ -234,48 +110,43 @@ namespace QING_Traits
         {
             get
             {
-                if (Props == null)
-                    return "";
+                if (Props == null) return "";
 
                 StringBuilder sb = new();
-                
+
                 sb.AppendLine("QING_DamageTrigger_Title".Translate());
                 sb.AppendLine("QING_DamageTrigger_Threshold".Translate(
                     Props.minDamageThreshold,
                     Props.maxDamageThreshold > 0 ? $" - {Props.maxDamageThreshold}" : "+"
                 ));
-                
+
                 // 冷却时间信息
                 if (Props.cooldownTicks > 0)
                 {
-                    float cooldownSeconds = Props.cooldownTicks / 60f;
-                    sb.AppendLine("QING_DamageTrigger_Cooldown".Translate(cooldownSeconds.ToString("F1")));
-                    
-                    // 计算剩余冷却时间
+                    sb.AppendLine("QING_DamageTrigger_Cooldown".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(Props.cooldownTicks)));
+
                     int currentTick = Find.TickManager.TicksGame;
                     int ticksSinceLastTrigger = currentTick - lastTriggerTick;
                     int cooldownRemaining = Props.cooldownTicks - ticksSinceLastTrigger;
                     if (cooldownRemaining > 0)
                     {
-                        float remainingSeconds = cooldownRemaining / 60f;
-                        sb.AppendLine("QING_DamageTrigger_CooldownStatus".Translate("QING_DamageTrigger_Remaining".Translate(remainingSeconds.ToString("F1"))));
+                        sb.AppendLine("QING_DamageTrigger_CooldownStatus".Translate("QING_DamageTrigger_Remaining".Translate(TranslationFormatUtility_翻译格式化工具.FormatTicks_GiveHediffStyle(cooldownRemaining))));
                     }
                     else
                     {
                         sb.AppendLine("QING_DamageTrigger_CooldownStatus".Translate("QING_DamageTrigger_Ready".Translate()));
                     }
                 }
-                
-                // 触发次数信息（仅当有次数限制时显示）
+
+                // 触发次数信息
                 if (Props.maxTriggerCount > 0)
                 {
-                    // 显示格式: 当前次数/最大次数（已失效）
                     bool isExhausted = triggerCount >= Props.maxTriggerCount;
                     string status = isExhausted ? "QING_DamageTrigger_Exhausted".Translate() : "";
                     sb.AppendLine("QING_DamageTrigger_TriggerCount".Translate(triggerCount, Props.maxTriggerCount, status));
                 }
-                
-                // 允许的伤害类型（白名单）
+
+                // 允许/禁止伤害类型
                 if (Props.allowedDamageTypes != null && Props.allowedDamageTypes.Count > 0)
                 {
                     sb.AppendLine("QING_DamageTrigger_AllowedDamageTypes".Translate());
@@ -284,8 +155,6 @@ namespace QING_Traits
                         sb.AppendLine("QING_DamageTrigger_DamageTypeItem".Translate(damageType?.label ?? damageType?.defName ?? "QING_Unknown"));
                     }
                 }
-                
-                // 禁止的伤害类型（黑名单）
                 if (Props.blockedDamageTypes != null && Props.blockedDamageTypes.Count > 0)
                 {
                     sb.AppendLine("QING_DamageTrigger_BlockedDamageTypes".Translate());
@@ -294,35 +163,99 @@ namespace QING_Traits
                         sb.AppendLine("QING_DamageTrigger_DamageTypeItem".Translate(damageType?.label ?? damageType?.defName ?? "QING_Unknown"));
                     }
                 }
-                
-                // 获得状态列表
-                if (Props.hediffsToAdd != null && Props.hediffsToAdd.Count > 0)
+
+                // 奖励列表展示（复用死亡效果管理器的 Status Label 翻译，减少重复）
+                if (Props.rewards != null && Props.rewards.Count > 0)
                 {
-                    sb.AppendLine("QING_DamageTrigger_HediffsToAdd".Translate(Props.hediffsToAdd.Count));
-                    foreach (var hediffConfig in Props.hediffsToAdd)
+                    sb.AppendLine("QING_DamageTrigger_RewardsHeader".Translate(Props.rewards.Count));
+                    foreach (var reward in Props.rewards)
                     {
-                        string durationInfo = "";
-                        if (hediffConfig.durationTicks > 0)
+                        if (reward == null || !reward.IsValid) continue;
+                        var label = GetRewardShortLabel(reward);
+                        if (!label.NullOrEmpty())
                         {
-                            float durationSeconds = hediffConfig.durationTicks / 60f;
-                            durationInfo = $" ({durationSeconds:F1}s)";
+                            sb.AppendLine("QING_DamageTrigger_HediffItem".Translate(label));
                         }
-                        sb.AppendLine("QING_DamageTrigger_HediffItem".Translate((hediffConfig.hediffDef?.label ?? hediffConfig.hediffDef?.defName ?? "QING_Unknown") + durationInfo));
                     }
                 }
-                
+
                 return sb.ToString().TrimEndNewlines();
+            }
+        }
+
+        /// <summary>
+        /// 小工具：根据奖励类型生成紧凑状态标签
+        /// 逻辑与死亡效果管理器的 GetRewardLabel 保持一致，以复用翻译
+        /// </summary>
+        private static string GetRewardShortLabel(TraitRewardConfig reward)
+        {
+            switch (reward.rewardType)
+            {
+                case TraitRewardType.Explosion:
+                    return "QING_DeathEffect_Explosion_Label".Translate(
+                        reward.explosionRadius.ToString("F1"),
+                        reward.explosionDamage.ToString());
+
+                case TraitRewardType.HediffInRadius:
+                    return "QING_DeathEffect_Status_Label".Translate(
+                        reward.hediffDef?.label ?? "Unknown",
+                        reward.targetRadius.ToString("F1"));
+
+                case TraitRewardType.MoodInRadius:
+                    return "QING_DeathEffect_Mood_Label".Translate(
+                        DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef)?.label ?? "Unknown",
+                        reward.moodMultiplier);
+
+                case TraitRewardType.VisualEffect:
+                    return "QING_DeathEffect_Visual_Label".Translate(
+                        reward.visualEffectType ?? "Gas",
+                        reward.visualEffectRadius.ToString("F1"));
+
+                case TraitRewardType.Hediff:
+                    string hediffName = reward.hediffDef?.label ?? reward.hediffDef?.defName ?? "Unknown";
+                    string dur = reward.hediffDuration > 0
+                        ? $" ({reward.hediffDuration / 60f:F1}s)"
+                        : "";
+                    string mode = reward.hediffStackMode != HediffStackMode.Refresh
+                        ? $" [{reward.hediffStackMode}]"
+                        : "";
+                    return hediffName + dur + mode;
+
+                case TraitRewardType.HediffRemove:
+                    return "-" + (reward.hediffDefToRemove?.label ?? reward.hediffDefToRemove?.defName ?? "Unknown");
+
+                case TraitRewardType.AbilityGive:
+                    int abilityCount = reward.abilitiesToGive?.Count ?? 0;
+                    return abilityCount > 0
+                        ? $"Ability+ ×{abilityCount}"
+                        : "Ability+";
+
+                case TraitRewardType.SoundPlay:
+                    return "\u266A " + (reward.soundDef?.label ?? "Sound");
+
+                case TraitRewardType.SpawnItem:
+                    return reward.thingDef != null
+                        ? $"Drop:{reward.thingDef.label}×{reward.stackCount}"
+                        : "DropItem";
+
+                case TraitRewardType.Heal:
+                    return "Heal";
+
+                case TraitRewardType.HemogenGain:
+                    return "Hemogen";
+
+                default:
+                    return null;
             }
         }
 
         public override string CompDebugString()
         {
             StringBuilder sb = new();
-            
+
             sb.AppendLine("QING_DamageTrigger:");
-            
             sb.AppendLine($"  触发次数: {triggerCount}{(Props.maxTriggerCount > 0 ? $" / {Props.maxTriggerCount}" : "")}");
-            
+
             if (Props.cooldownTicks > 0)
             {
                 int currentTick = Find.TickManager.TicksGame;
@@ -334,96 +267,42 @@ namespace QING_Traits
                 }
                 else
                 {
-                    sb.AppendLine($"  冷却: 就绪");
+                    sb.AppendLine("  冷却: 就绪");
                 }
             }
-            
+
             if (Props.maxDamageThreshold > 0)
-            {
                 sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold} - {Props.maxDamageThreshold}");
-            }
             else
-            {
                 sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold}+");
-            }
-            
+
             if (Props.allowedDamageTypes != null && Props.allowedDamageTypes.Count > 0)
-            {
                 sb.AppendLine($"  允许伤害类型: {string.Join(", ", Props.allowedDamageTypes.Select(d => d.label))}");
-            }
-            
+
             if (Props.blockedDamageTypes != null && Props.blockedDamageTypes.Count > 0)
-            {
                 sb.AppendLine($"  禁止伤害类型: {string.Join(", ", Props.blockedDamageTypes.Select(d => d.label))}");
-            }
-            
-            if (Props.hediffsToAdd != null && Props.hediffsToAdd.Count > 0)
+
+            // 奖励调试明细
+            if (Props.rewards != null && Props.rewards.Count > 0)
             {
-                sb.AppendLine($"  获得状态 ({Props.hediffsToAdd.Count}):");
-                foreach (var hediffConfig in Props.hediffsToAdd)
+                sb.AppendLine($"  奖励列表 ({Props.rewards.Count}):");
+                int idx = 0;
+                foreach (var r in Props.rewards)
                 {
-                    string durationInfo = "";
-                    if (hediffConfig.durationTicks > 0)
+                    idx++;
+                    if (r == null) { sb.AppendLine($"    [{idx}] (null)"); continue; }
+                    var shortLabel = GetRewardShortLabel(r);
+                    string extras = "";
+                    if (r.rewardType == TraitRewardType.Hediff)
                     {
-                        durationInfo = $", 持续: {hediffConfig.durationTicks} ticks";
-                        if (hediffConfig.durationPerDamage > 0)
-                        {
-                            durationInfo += $" + {hediffConfig.durationPerDamage} × 伤害";
-                        }
+                        if (r.hediffDurationPerDamage > 0f) extras += $", durationPerDamage={r.hediffDurationPerDamage}";
+                        if (r.hediffDurationBonusHediff != null) extras += $", bonusHediff={r.hediffDurationBonusHediff.defName}×{r.hediffDurationBonusPerSeverity}";
                     }
-                    else if (hediffConfig.durationPerDamage > 0)
-                    {
-                        durationInfo = $", 持续: {hediffConfig.durationPerDamage} × 伤害";
-                    }
-                    sb.AppendLine($"    - {hediffConfig.hediffDef?.label ?? hediffConfig.hediffDef?.defName ?? "未知"} (严重度: {hediffConfig.severityToAdd}, 堆叠: {hediffConfig.stackMode}{durationInfo})");
+                    sb.AppendLine($"    [{idx}] {r.rewardType}: {shortLabel ?? "(invalid)"}{extras}");
                 }
             }
-            
-            if (Props.hediffsToRemove != null && Props.hediffsToRemove.Count > 0)
-            {
-                sb.AppendLine($"  移除状态 ({Props.hediffsToRemove.Count}):");
-                foreach (var hediffDef in Props.hediffsToRemove)
-                {
-                    sb.AppendLine($"    - {hediffDef?.label ?? hediffDef?.defName ?? "未知"}");
-                }
-            }
-            
-            if (Props.abilitiesToGive != null && Props.abilitiesToGive.Count > 0)
-            {
-                sb.AppendLine($"  获得能力 ({Props.abilitiesToGive.Count}):");
-                foreach (var abilityDef in Props.abilitiesToGive)
-                {
-                    sb.AppendLine($"    - {abilityDef?.label ?? abilityDef?.defName ?? "未知"}");
-                }
-            }
-            
-            if (Props.soundOnTrigger != null)
-            {
-                sb.AppendLine($"  触发音效: {Props.soundOnTrigger.label}");
-            }
-            
-            if (Props.durationBonusHediff != null)
-            {
-                sb.AppendLine($"  时间增强: {Props.durationBonusHediff?.label ?? Props.durationBonusHediff?.defName ?? "未知"} (+{Props.durationBonusPerSeverity} ticks/严重度)");
-            }
-            
+
             return sb.ToString().TrimEnd();
         }
-    }
-
-    public enum StackMode
-    {
-        Refresh,
-        Accumulate,
-        Reset
-    }
-
-    public class HediffToAddConfig
-    {
-        public HediffDef hediffDef;
-        public float severityToAdd = 1f;
-        public int durationTicks = 0;
-        public float durationPerDamage = 0f;
-        public StackMode stackMode = StackMode.Refresh;
     }
 }

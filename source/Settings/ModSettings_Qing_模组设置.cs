@@ -21,6 +21,7 @@ namespace QING_Traits
         public static Dictionary<TraitDef, float> originalDefCommonalities = []; // 新增：存储 Def 的原始 commonality
         public static Dictionary<TraitDegreeData, float> originalMarketValues = []; // 新增：存储原始价格值
         public static Dictionary<TraitDegreeData, string> originalLabels = []; // 新增：存储原始标签（无颜色）
+        public static Dictionary<QuestScriptDef, float> originalQuestWeights = []; // 记录本Mod任务（QuestScriptDef）的原始选择权重，用于开关恢复
 
         // 日志开关
         public bool ShowDebugLog = false;
@@ -65,6 +66,12 @@ namespace QING_Traits
         public bool ShowTraitNotifications = true; // 是否显示特性通知
         public bool ShowLegendaryCraftNotifications = true; // 是否显示传奇品质制作/建造消息
 
+        // ========== 限伤系统设置 ==========
+        public bool ShowLimitDamageMote = true; // 限伤飘字显示（默认开启；关闭后限伤触发/次数恢复的头顶飘字全部不显示）
+
+        // ========== 事件触发框架设置 ==========
+        public bool RandomTraitSelection = false; // 事件特性随机选择：勾选后不再弹三选一对话框，直接随机获得特性并发信告知（默认关闭）
+
         // 特性价格偏移设置
         public bool DisableTraitPriceOffset = false; // 是否取消特性价格偏移
 
@@ -90,6 +97,9 @@ namespace QING_Traits
         // ========== 事件控制设置 ==========
         public Dictionary<string, bool> EventEnabledStatus = [];  // 事件启用状态字典
 
+        // ========== 任务控制设置 ==========
+        public Dictionary<string, bool> TaskEnabledStatus = [];   // 任务启用状态字典（默认开启，关闭后任务不再触发）
+
         // ========== 特性修饰工作台设置 ==========
         public bool StripApparelFromHumanCorpse = true; // 是否允许特性修饰工作台剥离人类衣服（默认开启）
 
@@ -111,6 +121,9 @@ namespace QING_Traits
             Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", false);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
             Scribe_Values.Look(ref ShowLegendaryCraftNotifications, "ShowLegendaryCraftNotifications", true);
+            // 限伤系统设置序列化
+            Scribe_Values.Look(ref ShowLimitDamageMote, "ShowLimitDamageMote", true);
+            Scribe_Values.Look(ref RandomTraitSelection, "RandomTraitSelection", false);
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
             
             // 年龄分段特性设置序列化
@@ -154,6 +167,9 @@ namespace QING_Traits
 
             // 事件控制设置序列化
             Scribe_Collections.Look(ref EventEnabledStatus, "EventEnabledStatus", LookMode.Value, LookMode.Value);
+
+            // 任务控制设置序列化
+            Scribe_Collections.Look(ref TaskEnabledStatus, "TaskEnabledStatus", LookMode.Value, LookMode.Value);
 
             // 特性修饰工作台设置序列化
             Scribe_Values.Look(ref StripApparelFromHumanCorpse, "StripApparelFromHumanCorpse", true);
@@ -203,6 +219,7 @@ namespace QING_Traits
             TraitCommonalities ??= [];
             TraitMarketValues ??= [];
             EventEnabledStatus ??= [];
+            TaskEnabledStatus ??= [];
         }
 
         /// <summary>
@@ -226,12 +243,79 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取所有本Mod的事件定义
+        /// 获取所有本Mod的事件定义（按来源Mod分组排序，便于UI分组展示）
         /// </summary>
         public static List<IncidentDef> GetAllModEvents()
         {
             return [..DefDatabase<IncidentDef>.AllDefsListForReading
-                .Where(def => def.defName.StartsWith("QING_"))];
+                .Where(def => def.defName.StartsWith("QING_"))
+                .OrderBy(def => def.modContentPack?.Name)
+                .ThenBy(def => def.defName)];
+        }
+
+        /// <summary>
+        /// 获取所有本Mod的自定义事件（QING_EventDef，事件触发框架用）
+        /// 用于事件控制页面的"QING 事件"分组展示与开关控制
+        /// </summary>
+        public static List<QING_Traits.EventSystem.QING_EventDef> GetAllQingEvents()
+        {
+            return [..DefDatabase<QING_Traits.EventSystem.QING_EventDef>.AllDefsListForReading
+                .OrderBy(def => def.defName)];
+        }
+
+        /// <summary>
+        /// 检查任务是否启用
+        /// </summary>
+        public bool IsTaskEnabled(string taskDefName)
+        {
+            if (TaskEnabledStatus.TryGetValue(taskDefName, out bool enabled))
+            {
+                return enabled;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 设置任务启用状态
+        /// </summary>
+        public void SetTaskEnabled(string taskDefName, bool enabled)
+        {
+            TaskEnabledStatus[taskDefName] = enabled;
+        }
+
+        /// <summary>
+        /// 获取所有本Mod的任务定义（QuestScriptDef）
+        /// </summary>
+        public static List<QuestScriptDef> GetAllModTasks()
+        {
+            return [..DefDatabase<QuestScriptDef>.AllDefsListForReading
+                .Where(def => def.defName.StartsWith("QING_"))
+                .OrderBy(def => def.defName)];
+        }
+
+        /// <summary>
+        /// 应用任务设置（学习自 Vanilla Events Expanded：直接修改 Def 数据实现开关）
+        /// 禁用 → 将 rootSelectionWeight 置 0，原版自然任务选择器（NaturalRandomQuestChooser）将不再选中该任务；
+        /// 启用 → 恢复记录的原始权重。
+        /// 需在 DefDatabase 加载完成后调用（Mod 初始化 / WriteSettings / UI 切换时）。
+        /// </summary>
+        public void ApplyTaskSettings()
+        {
+            EnsureInitialized();
+            foreach (QuestScriptDef quest in DefDatabase<QuestScriptDef>.AllDefs)
+            {
+                if (!quest.defName.StartsWith("QING_")) continue;
+
+                if (IsTaskEnabled(quest.defName))
+                {
+                    if (originalQuestWeights.TryGetValue(quest, out float originalWeight))
+                        quest.rootSelectionWeight = originalWeight;
+                }
+                else
+                {
+                    quest.rootSelectionWeight = 0f;
+                }
+            }
         }
 
         /// <summary>
@@ -335,6 +419,16 @@ namespace QING_Traits
                     }
                 }
             }
+
+            // 记录本Mod任务（QuestScriptDef）的原始选择权重，用于任务开关恢复
+            foreach (QuestScriptDef quest in DefDatabase<QuestScriptDef>.AllDefs)
+            {
+                if (!originalQuestWeights.ContainsKey(quest))
+                {
+                    originalQuestWeights[quest] = quest.rootSelectionWeight;
+                }
+            }
+
             initialized = true;
         }
 
@@ -755,6 +849,12 @@ namespace QING_Traits
         private SettingsTab currentTab = SettingsTab.General;
 
         /// <summary>
+        /// 事件控制页面的二级标签页 - 任务 / 游戏事件
+        /// </summary>
+        private enum EventsSubTab { Tasks, GameEvents }
+        private EventsSubTab currentEventsSubTab = EventsSubTab.Tasks;
+
+        /// <summary>
         /// 特性设置页面的子模式 - 用于切换不同的编辑视图
         /// </summary>
         public enum TraitEditMode
@@ -777,6 +877,7 @@ namespace QING_Traits
         private Vector2 scrollPositionAuthor;
         private Vector2 scrollPositionOther;
         private Vector2 scrollPositionEvents;
+        private Vector2 scrollPositionTasks;
 
         public Qing_Mod(ModContentPack content) : base(content)
         {
@@ -804,12 +905,25 @@ namespace QING_Traits
                 // 应用特性修饰工作台设置
                 ApplyTraitWorkbenchSettings();
 
+                // 应用任务开关设置（禁用任务将其 rootSelectionWeight 置 0，不再被游戏生成）
+                Settings.ApplyTaskSettings();
+
                 if (Settings.ShowDebugLog)
                     LogUtil.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");
             });
         }
 
         public override string SettingsCategory() => "QING_Settings_Category".Translate();
+
+        /// <summary>
+        /// 设置窗口关闭时调用（学习自 Vanilla Events Expanded：DefsAlterer.DoAlteration 在 WriteSettings 时执行）
+        /// 确保任务开关的修改在关闭设置窗口时立即生效，无需重启游戏
+        /// </summary>
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            Settings?.ApplyTaskSettings();
+        }
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
@@ -841,29 +955,264 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 绘制事件控制设置页面
+        /// 绘制事件控制设置页面（含 任务 / 游戏事件 二级标签页）
         /// </summary>
         private void DoEventsSettings(Rect inRect)
         {
+            // 二级标签页：任务 / 游戏事件
+            float tabHeight = 40f;
+            Rect subTabRect = new(inRect.x, inRect.y, inRect.width, tabHeight);
+            List<TabRecord> subTabs =
+            [
+                new TabRecord("QING_Settings_Events_Tab_Tasks".Translate(), () => currentEventsSubTab = EventsSubTab.Tasks, currentEventsSubTab == EventsSubTab.Tasks),
+                new TabRecord("QING_Settings_Events_Tab_GameEvents".Translate(), () => currentEventsSubTab = EventsSubTab.GameEvents, currentEventsSubTab == EventsSubTab.GameEvents)
+            ];
+            TabDrawer.DrawTabs(subTabRect, subTabs);
+
+            // 内容区：紧贴标签栏下方（与主标签页相同的布局手法）
+            Rect contentRect = new(inRect.x, subTabRect.yMax - 15f, inRect.width, inRect.height - tabHeight + 15f);
+
+            if (currentEventsSubTab == EventsSubTab.Tasks)
+                DoTasksSettings(contentRect);
+            else
+                DoGameEventsSettings(contentRect);
+        }
+
+        /// <summary>
+        /// 绘制任务列表（本Mod的 QuestScriptDef），行高按描述文本长度自适应，保证描述完整显示
+        /// </summary>
+        private void DoTasksSettings(Rect inRect)
+        {
+            var allModTasks = Qing_ModSettings.GetAllModTasks();
+            if (allModTasks == null || allModTasks.Count == 0)
+            {
+                Widgets.Label(inRect, "QING_Settings_Tasks_NoTasks".Translate());
+                return;
+            }
+
+            // 计算总高度：每个任务一行，行高由标题 + 自动换行后的描述高度决定
+            float rowWidth = inRect.width - 20f;
+            float totalHeight = 0f;
+            foreach (var questDef in allModTasks)
+            {
+                totalHeight += GetTaskRowHeight(questDef, rowWidth) + 5f;
+            }
+
+            Rect viewRect = new(0f, 0f, rowWidth, totalHeight);
+            Widgets.BeginScrollView(inRect, ref scrollPositionTasks, viewRect);
+
+            float y = 0f;
+            foreach (var questDef in allModTasks)
+            {
+                float rowHeight = GetTaskRowHeight(questDef, rowWidth);
+                Rect rowRect = new(0f, y, rowWidth, rowHeight);
+                DrawTaskRow(rowRect, questDef);
+                y += rowHeight + 5f;
+            }
+
+            Widgets.EndScrollView();
+        }
+
+        /// <summary>
+        /// 计算任务行高度（标题区 + 自动换行后的描述高度 + 底部留白），确保描述不被截断
+        /// </summary>
+        private float GetTaskRowHeight(QuestScriptDef questDef, float rowWidth)
+        {
+            float descWidth = rowWidth - 45f; // 与描述绘制宽度保持一致
+            float descHeight = 0f;
+            if (!string.IsNullOrEmpty(questDef.description))
+            {
+                descHeight = Text.CalcHeight(questDef.description, descWidth);
+            }
+            // 标题区 30 + 描述高度 + 底部留白 5，最小行高 50
+            return Mathf.Max(50f, 30f + descHeight + 5f);
+        }
+
+        /// <summary>
+        /// 绘制单个任务行
+        /// </summary>
+        private void DrawTaskRow(Rect rowRect, QuestScriptDef questDef)
+        {
+            // 背景
+            if (Mouse.IsOver(rowRect))
+            {
+                Widgets.DrawHighlight(rowRect);
+            }
+
+            // 悬停提示
+            TooltipHandler.TipRegion(rowRect, "QING_Settings_Task_Tooltip".Translate());
+
+            // 任务启用开关
+            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            bool isEnabled = Settings.IsTaskEnabled(questDef.defName);
+            bool newEnabled = isEnabled;
+            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            if (newEnabled != isEnabled)
+            {
+                Settings.SetTaskEnabled(questDef.defName, newEnabled);
+                // 立即生效：禁用后任务不再被游戏自然任务选择器生成
+                Settings.ApplyTaskSettings();
+            }
+
+            // 任务名称
+            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            Widgets.Label(labelRect, questDef.LabelCap);
+
+            // 任务描述（自动换行，占满剩余行高，确保完整显示）
+            if (!string.IsNullOrEmpty(questDef.description))
+            {
+                Rect descRect = new(rowRect.x + 40f, rowRect.y + 30f, rowRect.width - 45f, rowRect.height - 35f);
+                GUI.color = Color.grey;
+                Widgets.Label(descRect, questDef.description);
+                GUI.color = Color.white;
+            }
+        }
+
+        /// <summary>
+        /// 绘制游戏事件列表（按来源Mod分组展示，学习自 Vanilla Events Expanded）
+        /// 包含：原版事件系统（IncidentDef）+ 本Mod自定义事件框架（QING_EventDef）
+        /// </summary>
+        private void DoGameEventsSettings(Rect inRect)
+        {
             var allModEvents = Qing_ModSettings.GetAllModEvents();
-            if (allModEvents == null || allModEvents.Count == 0)
+            var allQingEvents = Qing_ModSettings.GetAllQingEvents();
+            bool hasIncidents = allModEvents != null && allModEvents.Count > 0;
+            bool hasQingEvents = allQingEvents != null && allQingEvents.Count > 0;
+
+            if (!hasIncidents && !hasQingEvents)
             {
                 Widgets.Label(inRect, "QING_Settings_Events_NoEvents".Translate());
                 return;
             }
 
-            Rect viewRect = new(0f, 0f, inRect.width - 20f, allModEvents.Count * 50f);
+            // 计算总行高：每个事件一行 + 每个来源Mod一个分组标题 + QING事件分组标题
+            const float rowHeight = 50f;
+            const float headerHeight = 26f;
+            float totalHeight = 0f;
+            if (hasIncidents)
+            {
+                string lastMod = null;
+                foreach (var incidentDef in allModEvents)
+                {
+                    string modName = incidentDef.modContentPack?.Name ?? "QING_Traits";
+                    if (lastMod != modName)
+                    {
+                        totalHeight += headerHeight;
+                        lastMod = modName;
+                    }
+                    totalHeight += rowHeight;
+                }
+            }
+            if (hasQingEvents)
+            {
+                foreach (var qingEvent in allQingEvents)
+                {
+                    totalHeight += GetQingEventRowHeight(qingEvent, inRect.width - 20f) + 5f;
+                }
+            }
+
+            Rect viewRect = new(0f, 0f, inRect.width - 20f, totalHeight);
             Widgets.BeginScrollView(inRect, ref scrollPositionEvents, viewRect);
 
             float y = 0f;
-            foreach (var incidentDef in allModEvents)
+
+            // ---- 原版事件系统（IncidentDef） ----
+            if (hasIncidents)
             {
-                Rect rowRect = new(0f, y, viewRect.width, 45f);
-                DrawEventRow(rowRect, incidentDef);
-                y += 50f;
+                string groupMod = null;
+                foreach (var incidentDef in allModEvents)
+                {
+                    string modName = incidentDef.modContentPack?.Name ?? "QING_Traits";
+                    if (groupMod != modName)
+                    {
+                        // 分组标题（来源Mod名称）
+                        Rect headerRect = new(0f, y, viewRect.width, headerHeight);
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = Color.grey;
+                        Text.Anchor = TextAnchor.MiddleCenter;
+                        Widgets.Label(headerRect, modName);
+                        Text.Anchor = TextAnchor.UpperLeft;
+                        GUI.color = Color.white;
+                        Text.Font = GameFont.Small;
+                        y += headerHeight;
+                        groupMod = modName;
+                    }
+
+                    Rect rowRect = new(0f, y, viewRect.width, 45f);
+                    DrawEventRow(rowRect, incidentDef);
+                    y += rowHeight;
+                }
+            }
+
+            // ---- 本Mod自定义事件框架（QING_EventDef，直接平铺，不设分组标题） ----
+            if (hasQingEvents)
+            {
+                foreach (var qingEvent in allQingEvents)
+                {
+                    float qingRowHeight = GetQingEventRowHeight(qingEvent, viewRect.width);
+                    Rect rowRect = new(0f, y, viewRect.width, qingRowHeight);
+                    DrawQingEventRow(rowRect, qingEvent);
+                    y += qingRowHeight + 5f;
+                }
             }
 
             Widgets.EndScrollView();
+        }
+
+        /// <summary>
+        /// 绘制单个自定义事件行（QING_EventDef，事件触发框架）
+        /// 布局对齐任务列表：开关 + 标题 + 描述（描述自动换行，行高动态）
+        /// 开关状态复用 EventEnabledStatus（与 IncidentDef 事件同一套开关数据）
+        /// </summary>
+        private void DrawQingEventRow(Rect rowRect, QING_Traits.EventSystem.QING_EventDef eventDef)
+        {
+            if (eventDef == null) return;
+
+            // 背景
+            if (Mouse.IsOver(rowRect))
+            {
+                Widgets.DrawHighlight(rowRect);
+            }
+
+            // 事件启用开关
+            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            bool isEnabled = Settings.IsEventEnabled(eventDef.defName);
+            bool newEnabled = isEnabled;
+            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            if (newEnabled != isEnabled)
+            {
+                Settings.SetEventEnabled(eventDef.defName, newEnabled);
+            }
+
+            // 事件名称（label 为空时回退到 defName）
+            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            string displayLabel = !eventDef.label.NullOrEmpty() ? eventDef.label : eventDef.defName;
+            Widgets.Label(labelRect, displayLabel);
+
+            // 事件描述（可选，自动换行，行高已由 GetQingEventRowHeight 动态计算）
+            if (!string.IsNullOrEmpty(eventDef.description))
+            {
+                Rect descRect = new(rowRect.x + 40f, rowRect.y + 30f, rowRect.width - 45f, rowRect.height - 35f);
+                GUI.color = Color.grey;
+                Widgets.Label(descRect, eventDef.description);
+                GUI.color = Color.white;
+            }
+        }
+
+        /// <summary>
+        /// 计算自定义事件行高度（标题区 + 自动换行后的描述高度 + 底部留白），
+        /// 与任务列表 GetTaskRowHeight 保持一致，保证描述完整显示不被截断
+        /// </summary>
+        private float GetQingEventRowHeight(QING_Traits.EventSystem.QING_EventDef eventDef, float rowWidth)
+        {
+            float descWidth = rowWidth - 45f; // 与描述绘制宽度保持一致
+            float descHeight = 0f;
+            if (!string.IsNullOrEmpty(eventDef.description))
+            {
+                descHeight = Text.CalcHeight(eventDef.description, descWidth);
+            }
+            // 标题区 30 + 描述高度 + 底部留白 5，最小行高 50
+            return Mathf.Max(50f, 30f + descHeight + 5f);
         }
 
         /// <summary>

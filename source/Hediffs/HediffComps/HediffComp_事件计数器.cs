@@ -14,7 +14,8 @@ namespace QING_Traits
 {
     /// <summary>
     /// 事件计数器组件
-    /// 计数各种事件（受击、击杀、吃饭、生病等）的次数,达到阈值后触发配置的效果
+    /// 计数各种事件（受击、击杀、吃饭、生病等）的次数,达到阈值后通过通用奖励执行器触发配置的效果（rewards）
+    /// 已统一至通用奖励系统：效果全部由 QING_TraitRewardExecutor 执行，本组件只负责计数与触发
     /// </summary>
     public class HediffComp_QING_EventCounter : HediffComp
     {
@@ -74,7 +75,7 @@ namespace QING_Traits
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            
+
             // 检查时间限制
             if (Props.timeLimitTicks > 0)
             {
@@ -99,36 +100,26 @@ namespace QING_Traits
                     return "";
 
                 StringBuilder sb = new();
-                
+
                 // 显示剩余计数
                 string counterLabel = GetCounterLabel();
                 sb.AppendLine("QING_EventCounter_Remaining".Translate(counterLabel, remainingCount, Props.maxCount));
-                
-                // 检查是否有奖励
-                bool hasRewards = (Props.hediffRewards != null && Props.hediffRewards.Count > 0) ||
-                                  (Props.traitRewards != null && Props.traitRewards.Count > 0) ||
-                                  (Props.itemRewards != null && Props.itemRewards.Count > 0) ||
-                                  (Props.skillRewards != null && Props.skillRewards.Count > 0) ||
-                                  (Props.geneRewards != null && Props.geneRewards.Count > 0) ||
-                                  (Props.randomGeneRewards != null && Props.randomGeneRewards.Count > 0) ||
-                                  (Props.removeTraitRewards != null && Props.removeTraitRewards.Count > 0) ||
-                                  (Props.triggerEvents != null && Props.triggerEvents.Count > 0) ||
-                                  (Props.triggerWeathers != null && Props.triggerWeathers.Count > 0);
-                
-                if (hasRewards)
+
+                // 检查是否有奖励（统一判断 rewards）
+                if (Props.rewards != null && Props.rewards.Count > 0)
                 {
                     sb.AppendLine();
                     sb.AppendLine("QING_EventCounter_Rewards".Translate());
-                    
+
                     // 显示即将获得的奖励
                     string rewards = GetRewardsDescription();
                     sb.Append(rewards);
                 }
-                
+
                 // 始终显示循环信息
                 sb.AppendLine();
                 sb.Append(Props.removeOnTrigger ? "QING_EventCounter_LoopNo".Translate() : "QING_EventCounter_LoopYes".Translate());
-                
+
                 return sb.ToString().TrimEndNewlines();
             }
         }
@@ -162,153 +153,114 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取奖励描述
+        /// 获取奖励描述（统一遍历 rewards 列表，复用事件计数器原有翻译key）
         /// </summary>
         private string GetRewardsDescription()
         {
             StringBuilder sb = new();
-            
-            // 健康状态奖励
-            if (Props.hediffRewards != null && Props.hediffRewards.Count > 0)
+
+            if (Props.rewards == null)
+                return sb.ToString();
+
+            foreach (var reward in Props.rewards)
             {
-                foreach (var reward in Props.hediffRewards)
+                if (reward == null || !reward.IsValid)
+                    continue;
+
+                switch (reward.rewardType)
                 {
-                    if (reward.hediffDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_RewardHediff".Translate(reward.hediffDef.label));
-                    }
-                }
-            }
-            
-            // 特性奖励
-            if (Props.traitRewards != null && Props.traitRewards.Count > 0)
-            {
-                foreach (var reward in Props.traitRewards)
-                {
-                    if (reward.traitDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_RewardTrait".Translate(reward.traitDef.label));
-                    }
-                }
-            }
-            
-            // 物品奖励
-            if (Props.itemRewards != null && Props.itemRewards.Count > 0)
-            {
-                foreach (var reward in Props.itemRewards)
-                {
-                    if (reward.itemDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_RewardItem".Translate(reward.itemDef.label, reward.count));
-                    }
-                }
-            }
-            
-            // 技能奖励
-            if (Props.skillRewards != null && Props.skillRewards.Count > 0)
-            {
-                foreach (var reward in Props.skillRewards)
-                {
-                    if (reward.skillDef != null)
-                    {
-                        // 构建技能奖励描述
-                        string skillDesc = reward.skillDef.label;
-                        if (reward.level > 0 && reward.experience > 0)
-                        {
-                            skillDesc += $" (+{reward.level}级, +{reward.experience}经验)";
-                        }
-                        else if (reward.level > 0)
-                        {
-                            skillDesc += $" (+{reward.level}级)";
-                        }
-                        else if (reward.experience > 0)
-                        {
-                            skillDesc += $" (+{reward.experience}经验)";
-                        }
+                    case TraitRewardType.Hediff:
+                        if (reward.hediffDef != null)
+                            sb.AppendLine("QING_EventCounter_RewardHediff".Translate(reward.hediffDef.label));
+                        break;
+
+                    case TraitRewardType.TraitGive:
+                        if (reward.traitDef != null)
+                            sb.AppendLine("QING_EventCounter_RewardTrait".Translate(reward.traitDef.label));
+                        break;
+
+                    case TraitRewardType.SpawnItem:
+                        if (reward.thingDef != null)
+                            sb.AppendLine("QING_EventCounter_RewardItem".Translate(reward.thingDef.label, reward.stackCount));
+                        break;
+
+                    case TraitRewardType.SkillBoost:
+                        string skillDesc = BuildSkillDescription(reward);
                         sb.AppendLine("QING_EventCounter_RewardSkill".Translate(skillDesc));
-                    }
-                }
-            }
-            
-            // 基因奖励
-            if (Props.geneRewards != null && Props.geneRewards.Count > 0)
-            {
-                foreach (var reward in Props.geneRewards)
-                {
-                    if (reward.geneDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_RewardGene".Translate(reward.geneDef.label));
-                    }
+                        break;
+
+                    case TraitRewardType.GeneGive:
+                        if (reward.geneDef != null)
+                            sb.AppendLine("QING_EventCounter_RewardGene".Translate(reward.geneDef.label));
+                        break;
+
+                    case TraitRewardType.GeneRandom:
+                        if (reward.geneRandomFromAll)
+                        {
+                            sb.AppendLine("QING_EventCounter_RewardRandomGeneFromAll".Translate(reward.geneRandomCount));
+                        }
+                        else if (reward.genePool != null && reward.genePool.Count > 0)
+                        {
+                            sb.AppendLine("QING_EventCounter_RewardRandomGene".Translate(reward.geneRandomCount, reward.genePool.Count));
+                        }
+                        break;
+
+                    case TraitRewardType.TraitRemove:
+                        if (reward.traitDef != null)
+                            sb.AppendLine("QING_EventCounter_RemoveTrait".Translate(reward.traitDef.label));
+                        break;
+
+                    case TraitRewardType.Incident:
+                        if (!string.IsNullOrEmpty(reward.incidentDef))
+                        {
+                            var incidentDef = DefDatabase<IncidentDef>.GetNamedSilentFail(reward.incidentDef);
+                            if (incidentDef != null)
+                                sb.AppendLine("QING_EventCounter_TriggerEvent".Translate(incidentDef.label));
+                        }
+                        break;
+
+                    case TraitRewardType.Weather:
+                        if (reward.weatherDef != null)
+                            sb.AppendLine("QING_EventCounter_TriggerWeather".Translate(reward.weatherDef.label));
+                        break;
+
+                    case TraitRewardType.WeaponUpgrade:
+                        string slotLabel = reward.weaponSlot == WeaponUpgradeSlot.Primary
+                            ? "QING_WeaponUpgrade_SlotPrimary".Translate()
+                            : "QING_WeaponUpgrade_SlotSecondary".Translate();
+                        sb.AppendLine("QING_EventCounter_RewardWeaponUpgrade".Translate(slotLabel, reward.weaponQualityLevels));
+                        break;
+
+                    case TraitRewardType.NextStage:
+                        if (reward.nextStageHediffDef != null)
+                            sb.AppendLine("QING_EventCounter_RewardNextStage".Translate(reward.nextStageHediffDef.label));
+                        break;
                 }
             }
 
-            // 随机基因奖励
-            if (Props.randomGeneRewards != null && Props.randomGeneRewards.Count > 0)
-            {
-                foreach (var reward in Props.randomGeneRewards)
-                {
-                    if (reward.randomFromAll)
-                    {
-                        // 从所有基因中随机选择
-                        sb.AppendLine("QING_EventCounter_RewardRandomGeneFromAll".Translate(reward.count));
-                    }
-                    else if (reward.genePool != null && reward.genePool.Count > 0)
-                    {
-                        // 从基因池中选择
-                        sb.AppendLine("QING_EventCounter_RewardRandomGene".Translate(reward.count, reward.genePool.Count));
-                    }
-                }
-            }
-
-            // 移除特性奖励
-            if (Props.removeTraitRewards != null && Props.removeTraitRewards.Count > 0)
-            {
-                foreach (var reward in Props.removeTraitRewards)
-                {
-                    if (reward.traitDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_RemoveTrait".Translate(reward.traitDef.label));
-                    }
-                }
-            }
-
-            // 触发事件奖励
-            if (Props.triggerEvents != null && Props.triggerEvents.Count > 0)
-            {
-                foreach (var reward in Props.triggerEvents)
-                {
-                    if (reward.incidentDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_TriggerEvent".Translate(reward.incidentDef.label));
-                    }
-                }
-            }
-
-            // 触发天气奖励
-            if (Props.triggerWeathers != null && Props.triggerWeathers.Count > 0)
-            {
-                foreach (var reward in Props.triggerWeathers)
-                {
-                    if (reward.weatherDef != null)
-                    {
-                        sb.AppendLine("QING_EventCounter_TriggerWeather".Translate(reward.weatherDef.label));
-                    }
-                }
-            }
-
-            // 武器升级奖励
-            if (Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0)
-            {
-                foreach (var reward in Props.weaponUpgradeRewards)
-                {
-                    string slotLabel = reward.targetSlot == WeaponSlot.Primary 
-                        ? "QING_WeaponUpgrade_SlotPrimary".Translate() 
-                        : "QING_WeaponUpgrade_SlotSecondary".Translate();
-                    sb.AppendLine("QING_EventCounter_RewardWeaponUpgrade".Translate(slotLabel, reward.qualityLevels));
-                }
-            }
-            
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// 构建技能奖励描述文本（与旧 GiveSkillRewards 的展示格式一致）
+        /// </summary>
+        private string BuildSkillDescription(TraitRewardConfig reward)
+        {
+            string skillName = "?";
+            if (reward.targetSkills != null && reward.targetSkills.Count > 0)
+            {
+                var sdef = DefDatabase<SkillDef>.GetNamedSilentFail(reward.targetSkills[0]);
+                if (sdef != null) skillName = sdef.label;
+            }
+            else
+            {
+                skillName = "ALL";
+            }
+
+            string suffix = reward.skillIsExperience
+                ? $" (+{reward.skillBoostAmount}经验)"
+                : $" (+{reward.skillBoostAmount}级)";
+            return skillName + suffix;
         }
 
         /// <summary>
@@ -326,71 +278,71 @@ namespace QING_Traits
             {
                 // 注意：伤害(Damage)类型的事件已迁移到条件检测系统 PawnRecentlyDamagedChecker
                 // 由 PatchManager_Event_事件管理 统一桥接，此处不再单独注册
-                
+
                 harmony.Patch(
                     AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Pawn_Kill_Postfix))
                 );
-                
+
                 harmony.Patch(
                     AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(IngestedPostfix))
                 );
-                
+
                 harmony.Patch(
-                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
+                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
                         [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(AddHediffPostfix))
                 );
-                
+
                 // 治疗工作完成
                 harmony.Patch(
                     AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_TendPatient_MakeNewToils_Postfix))
                 );
-                
+
                 // 建造完成
                 harmony.Patch(
                     AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Frame_CompleteConstruction_Postfix))
                 );
-                
+
                 // 采集完成
                 harmony.Patch(
                     AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_PlantWork_MakeNewToils_Postfix))
                 );
-                
+
                 // 研究完成
                 harmony.Patch(
                     AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(ResearchManager_FinishProject_Postfix))
                 );
-                
+
                 // 工作完成 - 使用JobDriver基类的Cleanup方法
                 harmony.Patch(
                     AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(JobDriver_Cleanup_Postfix))
                 );
-                
+
                 // 交易完成
                 harmony.Patch(
                     AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Dialog_Trade_Close_Postfix))
                 );
-                
+
                 // 社交互动完成 - 补丁Pawn_InteractionsTracker.TryInteractWith方法
                 harmony.Patch(
                     AccessTools.Method(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith)),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(TryInteractWith_Postfix))
                 );
-                
+
                 // 采矿完成 - 补丁Thing.Destroy方法，检测可矿物被销毁
                 harmony.Patch(
                     AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), [typeof(DestroyMode)]),
                     postfix: new HarmonyMethod(typeof(HediffComp_QING_EventCounter), nameof(Thing_Destroy_Postfix))
                 );
-                
+
                 // 采矿伤害记录 - 补丁Thing.TakeDamage方法，记录可矿物受到的伤害
                 harmony.Patch(
                     AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)]),
@@ -913,36 +865,24 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 触发效果
+        /// 触发效果（统一走通用奖励执行器）
         /// </summary>
         private void TriggerEffects()
         {
             if (Pawn?.health?.hediffSet == null || parent == null)
                 return;
 
-            bool hasAnyReward = Props.hediffRewards != null && Props.hediffRewards.Count > 0 ||
-                               Props.traitRewards != null && Props.traitRewards.Count > 0 ||
-                               Props.itemRewards != null && Props.itemRewards.Count > 0 ||
-                               Props.skillRewards != null && Props.skillRewards.Count > 0 ||
-                               Props.geneRewards != null && Props.geneRewards.Count > 0 ||
-                               Props.randomGeneRewards != null && Props.randomGeneRewards.Count > 0 ||
-                               Props.removeTraitRewards != null && Props.removeTraitRewards.Count > 0 ||
-                               Props.triggerEvents != null && Props.triggerEvents.Count > 0 ||
-                               Props.triggerWeathers != null && Props.triggerWeathers.Count > 0 ||
-                               Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0;
-
-            if (hasAnyReward)
+            // ===== 统一入口：所有奖励交给通用奖励执行器（traitHolder=organizer=Pawn，目标Self默认解析为自身） =====
+            try
             {
-                GiveHediffRewards();
-                GiveTraitRewards();
-                GiveItemRewards();
-                GiveSkillRewards();
-                GiveGeneRewards();
-                GiveRandomGeneRewards();
-                RemoveTraitRewards();
-                TriggerEvents();
-                TriggerWeathers();
-                GiveWeaponUpgradeRewards();
+                if (Props.rewards != null && Props.rewards.Count > 0)
+                {
+                    QING_TraitRewardExecutor.ExecuteRewardListSimple(Props.rewards, Pawn);
+                }
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[QING_EventCounter] 触发效果时出错: {ex}");
             }
 
             if (Props.showMessage && !Props.removedMessageKey.NullOrEmpty())
@@ -963,562 +903,21 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 给予健康状态奖励
-        /// </summary>
-        private void GiveHediffRewards()
-        {
-            if (Props.hediffRewards == null || Props.hediffRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.hediffRewards)
-            {
-                if (reward.hediffDef == null)
-                    continue;
-
-                BodyPartRecord part = null;
-                if (reward.targetBodyPart != null)
-                {
-                    part = Pawn.RaceProps.body.AllParts.FirstOrDefault(x => x.def == reward.targetBodyPart);
-                }
-
-                if (reward.removeOldHediff)
-                {
-                    RemoveOldHediff(reward.hediffDef, part);
-                }
-
-                var hediff = HediffMaker.MakeHediff(reward.hediffDef, Pawn, part);
-                hediff.Severity = reward.severity;
-
-                if (reward.durationTicks > 0)
-                {
-                    hediff.TryGetComp<HediffComp_Disappears>()?.SetDuration(reward.durationTicks);
-                }
-                else if (reward.durationTicks == -1)
-                {
-                    var disappearsComp = hediff.TryGetComp<HediffComp_Disappears>();
-                    if (disappearsComp != null)
-                    {
-                        disappearsComp.ticksToDisappear = int.MaxValue;
-                    }
-                }
-
-                Pawn.health.AddHediff(hediff);
-                
-                // 显示获得健康状态的消息
-                if (Props.showMessage)
-                {
-                    Messages.Message("QING_EventCounter_GainedHediff".Translate(Pawn.Named("PAWN"), reward.hediffDef.label.Named("HEDIFF")), Pawn, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 移除旧的同名健康状态
-        /// </summary>
-        private void RemoveOldHediff(HediffDef hediffDef, BodyPartRecord part)
-        {
-            var oldHediffs = Pawn.health.hediffSet.hediffs
-                .Where(h => h.def == hediffDef && (part == null || h.Part == part))
-                .ToList();
-
-            foreach (var oldHediff in oldHediffs)
-            {
-                Pawn.health.RemoveHediff(oldHediff);
-            }
-        }
-
-        /// <summary>
-        /// 给予特性奖励
-        /// </summary>
-        private void GiveTraitRewards()
-        {
-            if (Props.traitRewards == null || Props.traitRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.traitRewards)
-            {
-                if (reward.traitDef == null)
-                    continue;
-
-                if (!Pawn.story.traits.HasTrait(reward.traitDef))
-                {
-                    Trait trait = new(reward.traitDef, reward.degree);
-                    Pawn.story.traits.GainTrait(trait);
-                    
-                    // 显示获得特性的消息
-                    if (Props.showMessage)
-                    {
-                        Messages.Message("QING_EventCounter_GainedTrait".Translate(Pawn.Named("PAWN"), reward.traitDef.label.Named("TRAIT")), Pawn, MessageTypeDefOf.PositiveEvent);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 给予物品奖励
-        /// </summary>
-        private void GiveItemRewards()
-        {
-            if (Props.itemRewards == null || Props.itemRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.itemRewards)
-            {
-                if (reward.itemDef == null)
-                    continue;
-
-                Thing thing = ThingMaker.MakeThing(reward.itemDef);
-                thing.stackCount = reward.count;
-
-                if (reward.quality.HasValue)
-                {
-                    var compQuality = thing.TryGetComp<CompQuality>();
-                    compQuality?.SetQuality(reward.quality.Value, ArtGenerationContext.Colony);
-                }
-
-                if (reward.hitPoints.HasValue)
-                {
-                    thing.HitPoints = reward.hitPoints.Value;
-                }
-
-                GenSpawn.Spawn(thing, Pawn.PositionHeld, Pawn.MapHeld);
-                
-                // 显示获得物品的消息
-                if (Props.showMessage)
-                {
-                    Messages.Message("QING_EventCounter_GainedItem".Translate(Pawn.Named("PAWN"), reward.itemDef.label.Named("ITEM"), reward.count.Named("COUNT")), Pawn, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 给予技能奖励
-        /// </summary>
-        private void GiveSkillRewards()
-        {
-            if (Props.skillRewards == null || Props.skillRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.skillRewards)
-            {
-                if (reward.skillDef == null)
-                    continue;
-
-                var skill = Pawn.skills?.GetSkill(reward.skillDef);
-                if (skill != null)
-                {
-                    // 增加技能等级
-                    if (reward.level > 0)
-                    {
-                        for (int i = 0; i < reward.level; i++)
-                        {
-                            skill.Level++;
-                        }
-                    }
-
-                    // 增加技能经验
-                    if (reward.experience > 0)
-                    {
-                        skill.Learn(reward.experience, direct: true);
-                    }
-
-                    // 显示获得技能的消息
-                    if (Props.showMessage)
-                    {
-                        string skillMsg;
-                        if (reward.level > 0 && reward.experience > 0)
-                        {
-                            skillMsg = $"{reward.skillDef.label} (+{reward.level}级, +{reward.experience}经验)";
-                        }
-                        else if (reward.level > 0)
-                        {
-                            skillMsg = $"{reward.skillDef.label} (+{reward.level}级)";
-                        }
-                        else if (reward.experience > 0)
-                        {
-                            skillMsg = $"{reward.skillDef.label} (+{reward.experience}经验)";
-                        }
-                        else
-                        {
-                            skillMsg = reward.skillDef.label;
-                        }
-                        Messages.Message("QING_EventCounter_GainedSkill".Translate(Pawn.Named("PAWN"), skillMsg.Named("SKILL")), Pawn, MessageTypeDefOf.PositiveEvent);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 给予基因奖励
-        /// </summary>
-        private void GiveGeneRewards()
-        {
-            if (Props.geneRewards == null || Props.geneRewards.Count == 0)
-                return;
-
-            // 检查是否有生物技术DLC
-            if (!ModDetectionUtility.IsBiotechActive)
-                return;
-
-            foreach (var reward in Props.geneRewards)
-            {
-                if (reward.geneDef == null)
-                    continue;
-
-                // 获取基因集
-                var geneSet = Pawn.genes;
-                if (geneSet == null)
-                    continue;
-
-                // 检查是否已经有这个基因
-                if (geneSet.HasActiveGene(reward.geneDef))
-                    continue;
-
-                // 添加基因
-                geneSet.AddGene(reward.geneDef, false);
-
-                // 显示获得基因的消息
-                if (Props.showMessage)
-                {
-                    Messages.Message("QING_EventCounter_GainedGene".Translate(Pawn.Named("PAWN"), reward.geneDef.label.Named("GENE")), Pawn, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 给予随机基因奖励
-        /// </summary>
-        private void GiveRandomGeneRewards()
-        {
-            if (Props.randomGeneRewards == null || Props.randomGeneRewards.Count == 0)
-                return;
-
-            // 检查是否有生物技术DLC
-            if (!ModDetectionUtility.IsBiotechActive)
-                return;
-
-            foreach (var reward in Props.randomGeneRewards)
-            {
-                // 获取基因集
-                var geneSet = Pawn.genes;
-                if (geneSet == null)
-                    continue;
-
-                List<GeneDef> availableGenes;
-
-                // 根据配置选择基因来源
-                if (reward.randomFromAll)
-                {
-                    // 从所有可用基因中随机选择
-                    availableGenes = [.. DefDatabase<GeneDef>.AllDefs
-                        .Where(g => !geneSet.HasActiveGene(g) && 
-                                   g.displayCategory != null && 
-                                   g.biostatCpx < 10 && // 过滤掉复杂度过高的基因
-                                   !g.defName.Contains("Archite"))];
-                }
-                else
-                {
-                    // 从指定的基因池中选择
-                    if (reward.genePool == null || reward.genePool.Count == 0)
-                        continue;
-
-                    // 过滤出Pawn没有的基因
-                    availableGenes = [.. reward.genePool.Where(g => !geneSet.HasActiveGene(g))];
-                }
-
-                if (availableGenes.Count == 0)
-                    continue;
-
-                // 随机选择指定数量的基因（使用联机兼容的确定性随机数）
-                int count = Mathf.Min(reward.count, availableGenes.Count);
-                for (int i = 0; i < count; i++)
-                {
-                    int randomIndex = MPSafeRandom.Range(0, availableGenes.Count, Pawn, "GeneReward");
-                    var selectedGene = availableGenes[randomIndex];
-                    availableGenes.RemoveAt(randomIndex);
-
-                    // 添加基因
-                    geneSet.AddGene(selectedGene, false);
-
-                    // 显示获得随机基因的消息
-                    if (Props.showMessage)
-                    {
-                        Messages.Message("QING_EventCounter_GainedRandomGene".Translate(Pawn.Named("PAWN"), selectedGene.label.Named("GENE")), Pawn, MessageTypeDefOf.PositiveEvent);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 移除特性奖励
-        /// </summary>
-        private void RemoveTraitRewards()
-        {
-            if (Props.removeTraitRewards == null || Props.removeTraitRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.removeTraitRewards)
-            {
-                if (reward.traitDef == null)
-                    continue;
-
-                // 检查Pawn是否有这个特性
-                var trait = Pawn.story.traits.allTraits.FirstOrDefault(t => t.def == reward.traitDef && t.Degree == reward.degree);
-                if (trait != null)
-                {
-                    // 移除特性
-                    Pawn.story.traits.RemoveTrait(trait);
-
-                    // 显示移除特性的消息
-                    if (Props.showMessage)
-                    {
-                        Messages.Message("QING_EventCounter_RemovedTrait".Translate(Pawn.Named("PAWN"), reward.traitDef.label.Named("TRAIT")), Pawn, MessageTypeDefOf.NeutralEvent);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 触发事件
-        /// </summary>
-        private void TriggerEvents()
-        {
-            if (Props.triggerEvents == null || Props.triggerEvents.Count == 0)
-                return;
-
-            foreach (var reward in Props.triggerEvents)
-            {
-                if (reward.incidentDef == null)
-                    continue;
-
-                // 获取当前地图
-                var map = Pawn.MapHeld;
-                if (map == null)
-                    continue;
-
-                // 创建事件参数
-                IncidentParms parms = reward.parms;
-                if (parms == null)
-                {
-                    parms = new IncidentParms
-                    {
-                        target = map,
-                        forced = true
-                    };
-                }
-                else
-                {
-                    // 确保目标地图正确
-                    parms.target = map;
-                    parms.forced = true;
-                }
-
-                // 尝试触发事件
-                if (reward.incidentDef.Worker.CanFireNow(parms))
-                {
-                    reward.incidentDef.Worker.TryExecute(parms);
-
-                    // 显示触发事件的消息
-                    if (Props.showMessage)
-                    {
-                        Messages.Message("QING_EventCounter_TriggeredEvent".Translate(Pawn.Named("PAWN"), reward.incidentDef.label.Named("EVENT")), Pawn, MessageTypeDefOf.NeutralEvent);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 触发天气
-        /// </summary>
-        private void TriggerWeathers()
-        {
-            if (Props.triggerWeathers == null || Props.triggerWeathers.Count == 0)
-                return;
-
-            foreach (var reward in Props.triggerWeathers)
-            {
-                if (reward.weatherDef == null)
-                    continue;
-
-                // 获取当前地图
-                var map = Pawn.MapHeld;
-                if (map == null)
-                    continue;
-
-                // 触发天气
-                map.weatherManager.TransitionTo(reward.weatherDef);
-
-                // 显示触发天气的消息
-                if (Props.showMessage)
-                {
-                    Messages.Message("QING_EventCounter_TriggeredWeather".Translate(Pawn.Named("PAWN"), reward.weatherDef.label.Named("WEATHER")), Pawn, MessageTypeDefOf.NeutralEvent);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 给予武器升级奖励
-        /// 升级Pawn手中武器的品质
-        /// 
-        /// 消息系统说明：
-        /// - 所有消息均支持通过XML配置自定义翻译key
-        /// - 如果未配置自定义消息，则使用默认的翻译key
-        /// - 这种设计允许不同场景（血淬锻造、工匠之魂等）使用不同的提示文案
-        /// </summary>
-        private void GiveWeaponUpgradeRewards()
-        {
-            if (Props.weaponUpgradeRewards == null || Props.weaponUpgradeRewards.Count == 0)
-                return;
-
-            foreach (var reward in Props.weaponUpgradeRewards)
-            {
-                // 获取目标武器
-                ThingWithComps weapon = GetTargetWeapon(reward.targetSlot);
-                
-                // 获取槽位标签
-                string slotLabel = reward.targetSlot == WeaponSlot.Primary 
-                    ? "QING_WeaponUpgrade_SlotPrimary".Translate() 
-                    : "QING_WeaponUpgrade_SlotSecondary".Translate();
-                
-                // 检查是否有武器
-                if (weapon == null)
-                {
-                    if (Props.showMessage)
-                    {
-                        // 使用自定义消息文本（如果配置了的话）
-                        string message = GetFormattedMessage(reward.noWeaponMessage,
-                            new Dictionary<string, string> { { "PAWN", Pawn.LabelShort }, { "SLOT", slotLabel } });
-                        if (message != null)
-                            Messages.Message(message, Pawn, MessageTypeDefOf.RejectInput);
-                    }
-                    continue;
-                }
-
-                // 检查武器是否有品质组件
-                CompQuality qualityComp = weapon.TryGetComp<CompQuality>();
-                if (qualityComp == null)
-                {
-                    if (Props.showMessage)
-                    {
-                        // 使用自定义消息文本（如果配置了的话）
-                        string message = GetFormattedMessage(reward.cannotImproveMessage,
-                            new Dictionary<string, string> { { "0", weapon.LabelCap } });
-                        if (message != null)
-                            Messages.Message(message, Pawn, MessageTypeDefOf.RejectInput);
-                    }
-                    continue;
-                }
-
-                // 确定最大品质上限
-                QualityCategory maxQ = reward.maxQuality ?? QualityCategory.Legendary;
-
-                // 检查是否已达最大品质
-                if (qualityComp.Quality >= maxQ)
-                {
-                    if (Props.showMessage)
-                    {
-                        // 使用自定义消息文本（如果配置了的话）
-                        string message = GetFormattedMessage(reward.maxQualityMessage,
-                            new Dictionary<string, string> { { "0", weapon.LabelCap }, { "1", qualityComp.Quality.GetLabel() } });
-                        if (message != null)
-                            Messages.Message(message, Pawn, MessageTypeDefOf.NeutralEvent);
-                    }
-                    continue;
-                }
-
-                // 计算目标品质
-                QualityCategory currentQuality = qualityComp.Quality;
-                int targetQualityInt = (int)currentQuality + reward.qualityLevels;
-                
-                // 确保不超过最大品质
-                int maxQualityInt = (int)maxQ;
-                if (targetQualityInt > maxQualityInt)
-                {
-                    targetQualityInt = maxQualityInt;
-                }
-                
-                // 转换回枚举
-                QualityCategory targetQuality = (QualityCategory)targetQualityInt;
-
-                // 在执行升级前保存品质标签（避免SetQuality后获取到错误值）
-                string oldQualityLabel = currentQuality.GetLabel();
-                string newQualityLabel = targetQuality.GetLabel();
-
-                // 执行品质升级
-                qualityComp.SetQuality(targetQuality, ArtGenerationContext.Colony);
-
-                // 显示升级成功消息（使用预存的标签）
-                if (Props.showMessage)
-                {
-                    string message = GetFormattedMessage(reward.successMessage,
-                        new Dictionary<string, string> 
-                        { 
-                            { "PAWN", Pawn.LabelShort }, 
-                            { "WEAPON", weapon.LabelCap }, 
-                            { "OLD_QUALITY", oldQualityLabel },
-                            { "NEW_QUALITY", newQualityLabel },
-                            { "SLOT", slotLabel }
-                        });
-                    if (message != null)
-                        Messages.Message(message, Pawn, MessageTypeDefOf.PositiveEvent);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 获取格式化后的消息文本
-        /// 优先使用自定义消息文本，如果为空则返回空字符串
-        /// </summary>
-        /// <param name="customMessage">自定义消息文本（可为null）</param>
-        /// <param name="parameters">参数字典，用于替换{PARAM}占位符</param>
-        /// <returns>格式化后的最终消息文本，如果customMessage为空则返回null</returns>
-        private string GetFormattedMessage(string customMessage, Dictionary<string, string> parameters)
-        {
-            if (string.IsNullOrEmpty(customMessage))
-                return null;
-            
-            // 使用自定义文本并进行参数替换
-            string result = customMessage;
-            foreach (var param in parameters)
-            {
-                result = result.Replace("{" + param.Key + "}", param.Value);
-            }
-            return result;
-        }
-
-        /// <summary>
-        /// 获取目标槽位的武器
-        /// </summary>
-        private ThingWithComps GetTargetWeapon(WeaponSlot slot)
-        {
-            if (Pawn?.equipment == null)
-                return null;
-
-            return slot switch
-            {
-                WeaponSlot.Primary => Pawn.equipment.Primary,
-                // 注意：RimWorld 1.6版本可能不支持副手武器
-                // 如果未来版本支持，可以取消下面的注释
-                // WeaponSlot.Secondary => Pawn.equipment.Secondary,
-                _ => null
-            };
-        }
-
-        /// <summary>
         /// 在健康状态标签中显示当前进度（如"击杀: 45/75"）
-        /// 仅当配置了武器升级奖励时显示详细进度
+        /// 仅当配置了武器升级奖励时显示详细进度（保持血淬锻造原行为）
         /// </summary>
         public override string CompLabelInBracketsExtra
         {
             get
             {
-                // 只有当配置了武器升级奖励时才显示进度（模仿血淬锻造的行为）
-                if (Props.weaponUpgradeRewards != null && Props.weaponUpgradeRewards.Count > 0)
+                bool hasWeaponUpgrade = Props.rewards != null &&
+                                        Props.rewards.Any(r => r != null && r.rewardType == TraitRewardType.WeaponUpgrade);
+                if (hasWeaponUpgrade)
                 {
                     string counterLabel = GetCounterLabel();
                     return $"{counterLabel}: {remainingCount}/{Props.maxCount}";
                 }
-                
+
                 return base.CompLabelInBracketsExtra;
             }
         }

@@ -7,14 +7,14 @@ namespace QING_Traits
     /// <summary>
     /// 说明书的单页定义
     /// </summary>
-    public class BookPage
+    public class BookPage(string id, string label, int depth, string parentId = null, string pageType = null, string labelKey = null)
     {
-        public string id;                 // 唯一标识，同时也是 md 文件名（不含扩展名）
-        public string label;              // 显示名称（中文硬编码，兼容旧代码）
-        public string labelKey;           // 翻译 key（非 null 时优先使用 Translate()，支持多语言）
-        public int depth;                 // 缩进层级（0=章, 1=节, 2=小节）
-        public string parentId;           // 父页面 ID
-        public string pageType;           // 页面类型：null/md=普通md页, trait_gallery=特性一览
+        public string id = id;                 // 唯一标识，同时也是 md 文件名（不含扩展名）
+        public string label = label;              // 显示名称（中文硬编码，兼容旧代码）
+        public string labelKey = labelKey;           // 翻译 key（非 null 时优先使用 Translate()，支持多语言）
+        public int depth = depth;                 // 缩进层级（0=章, 1=节, 2=小节）
+        public string parentId = parentId;           // 父页面 ID
+        public string pageType = pageType;           // 页面类型：null/md=普通md页, trait_gallery=特性一览
         public List<BookPage> children = []; // 子页面
 
         /// <summary>是否为章节标题页（无独立 md，自动生成子页面列表）</summary>
@@ -25,16 +25,6 @@ namespace QING_Traits
 
         /// <summary>获取本地化显示名称</summary>
         public string DisplayLabel => labelKey != null ? labelKey.Translate() : label;
-
-        public BookPage(string id, string label, int depth, string parentId = null, string pageType = null, string labelKey = null)
-        {
-            this.id = id;
-            this.label = label;
-            this.depth = depth;
-            this.parentId = parentId;
-            this.pageType = pageType;
-            this.labelKey = labelKey;
-        }
     }
 
     /// <summary>

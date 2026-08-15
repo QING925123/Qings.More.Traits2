@@ -159,6 +159,17 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip>
 	<QING_GrantThought_InvalidConfig>Grant Thought component misconfigured: no valid thoughtDefName specified</QING_GrantThought_InvalidConfig>
 
 	<!-- Spirit Dive Ability -->
-	<QING_AbilityRandomHediff_CasterInvalid>Caster is invalid</QING_AbilityRandomHediff_CasterInvalid>
-	<QING_AbilityRandomHediff_GainMessage>{0} used "{1}" and gained "{2}"</QING_AbilityRandomHediff_GainMessage>
+        <QING_AbilityRandomHediff_CasterInvalid>Caster is invalid</QING_AbilityRandomHediff_CasterInvalid>
+        <QING_AbilityRandomHediff_GainMessage>{0} used "{1}" and gained "{2}"</QING_AbilityRandomHediff_GainMessage>
+
+        <!-- ============================================================
+             QING_ 自研技能释放框架（QING_AbilityDef + QING_AbilityExtension）
+             通用翻译 key，供所有使用新框架的技能复用
+        ============================================================ -->
+        <!-- 通用：状态扩展施加成功（{0}=施法者 {1}=技能名 {2}=状态名） -->
+        <QING_AbilityHediff_Applied>{0} used "{1}", applying "{2}"</QING_AbilityHediff_Applied>
+        <!-- 通用：状态扩展移除成功 -->
+        <QING_AbilityHediff_Removed>{0} used "{1}", removing "{2}"</QING_AbilityHediff_Removed>
+        <!-- 通用：精神崩溃扩展触发成功（{0}=施法者 {1}=技能名 {2}=崩溃类型） -->
+        <QING_AbilityMentalBreak_Triggered>{0} used "{1}" and broke down into a "{2}" mental state!</QING_AbilityMentalBreak_Triggered>
 </LanguageData>

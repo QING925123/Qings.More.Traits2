@@ -480,7 +480,7 @@ namespace QING_Traits
             }
             else
             {
-                if (showFailureMessage) Messages.Message("未找到对应的稀有度：" + input, MessageTypeDefOf.RejectInput, false);
+                if (showFailureMessage) Messages.Message("QING_Settings_RarityNotFound".Translate(input), MessageTypeDefOf.RejectInput, false);
             }
         }
 

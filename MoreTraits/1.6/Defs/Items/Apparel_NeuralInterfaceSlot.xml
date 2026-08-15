@@ -4,7 +4,7 @@
 	<ThingDef>
 		<defName>QING_NeuralInterfaceSlot</defName>
 		<label>神经接口插槽</label>
-		<description>一种先进的神经接口装置，安装在腰带上。空置时可以从其他角色身上复刻特性，搭载后会让佩戴者获得该特性。移除映射特性后需要等待 15 天冷却时间才能再次使用。&lt;color=#00FF00&gt;！！！如果对有该特性的角色佩戴脱下时会移除该特性&lt;/color&gt;</description>
+		<description>一种先进的神经接口装置，安装在腰带上。空置时可以从其他角色身上复刻特性，搭载后会让佩戴者获得该特性。移除映射特性后需要等待 15 天冷却时间才能再次使用。&lt;color=#00FF00&gt;！！！未完成精准适配科技前，如果对有该特性的角色佩戴脱下时会移除该特性&lt;/color&gt;</description>
 		<thingClass>QING_Traits.Apparel_NeuralInterfaceSlot</thingClass>
 		<category>Item</category>
 		<drawerType>MapMeshOnly</drawerType>

@@ -36,8 +36,8 @@ namespace QING_Traits
             Rect section1Rect = new(0, curY, viewRect.width, 30f);
             DrawSectionHeader(section1Rect, "QING_Settings_General_Title".Translate());
 
-            // 为全局系统控制添加独立区域
-            Rect generalArea = new(0, curY + 30f, viewRect.width, 120f);
+            // 为全局系统控制添加独立区域（3 个开关项，高度按内容收缩）
+            Rect generalArea = new(0, curY + 30f, viewRect.width, 165f);
             Widgets.DrawMenuSection(generalArea);
             Rect innerGeneral = generalArea.ContractedBy(15f, 10f);
 
@@ -53,9 +53,17 @@ namespace QING_Traits
             Widgets.CheckboxLabeled(testMoodRect, "    " + "QING_Settings_TestMood".Translate(), ref Settings.EnableTestMood);
             TooltipHandler.TipRegion(testMoodRect, "QING_Settings_TestMood_Desc".Translate());
 
+            // 事件触发框架：特性随机选择（勾选后不再弹三选一对话框，直接随机获得并发信告知）
+            Rect randomTraitRect = generalList.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(randomTraitRect);
+            Widgets.CheckboxLabeled(randomTraitRect, "    " + "QING_Settings_RandomTraitSelection".Translate(), ref Settings.RandomTraitSelection);
+            TooltipHandler.TipRegion(randomTraitRect, "QING_Settings_RandomTraitSelection_Desc".Translate());
+
+            // 限伤飘字显示开关已迁移至"其他"页面的特性通知设置区块
+
             generalList.End();
 
-            curY += 170f;
+            curY += 215f;
 
             // --- 分组 1.5: 特性修饰工作台设置 ---
             Rect section1_5Rect = new(0, curY, viewRect.width, 30f);
