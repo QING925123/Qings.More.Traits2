@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ============================================================
+	     QING_WaterStriding 水面行走状态组 英文翻译（DefInjected 机制）
+	     中文默认写在 Def 的 XML（MoreTraits/1.6/Defs/HediffDefs/QING_WaterStriding.xml），
+	     英文玩家通过本文件覆盖对应 Def 字段显示英文。
+	     ⚠ 目录名必须是 DefInjected（原版 LoadedLanguage 硬编码），
+	       写成 InjectedDefs 不会生效。
+	     ⚠ 本文件目前按「只补翻译键、暂不补译文」的要求建立：
+	       键位已全部就位，值暂时沿用中文原文占位，效果与「不写本文件」一致。
+	       翻译时直接把值替换成英文即可。
+	       请勿把值清空，空值会让英文环境显示空白名称与空白描述。
+	     ============================================================ -->
+
+	<!-- ===== 原始 def：水域亲和（特性「踏波 QING_TB」引用） ===== -->
+	<QING_Hediff_WaterAffinity.label>水域亲和</QING_Hediff_WaterAffinity.label>
+	<QING_Hediff_WaterAffinity.description>足尖轻踏水面如履平地，在浅水区域移动几乎不损失速度，也不会因为泡水而心情低落。</QING_Hediff_WaterAffinity.description>
+
+	<!-- ===== B 劣等：惧水 ===== -->
+	<QING_Hediff_Hydrophobia.label>惧水</QING_Hediff_Hydrophobia.label>
+	<QING_Hediff_Hydrophobia.description>水一没过脚踝，双腿就像灌了铅，每一步都沉重得让人心慌。泡在水里的每一分钟，都在消耗心神。</QING_Hediff_Hydrophobia.description>
+
+	<!-- ===== N 普通：防水皮肤 ===== -->
+	<QING_Hediff_WaterproofSkin.label>防水皮肤</QING_Hediff_WaterproofSkin.label>
+	<QING_Hediff_WaterproofSkin.description>皮肤表面像覆了一层极薄的蜡，水珠滚落时不留痕迹。涉水时脚步不会比旁人更快，但湿透带来的黏腻与低落，永远不会落在身上。</QING_Hediff_WaterproofSkin.description>
+
+	<!-- ===== R 稀有：泥沼漫步 ===== -->
+	<QING_Hediff_MarshStrider.label>泥沼漫步</QING_Hediff_MarshStrider.label>
+	<QING_Hediff_MarshStrider.description>泥浆没过小腿，步子却像走在夯实的土路上。代价是这样趟水比平时更耗费体力，也更容易饿。</QING_Hediff_MarshStrider.description>
+
+	<!-- ===== SR 史诗：急流疾行 ===== -->
+	<QING_Hediff_TorrentCharge.label>急流疾行</QING_Hediff_TorrentCharge.label>
+	<QING_Hediff_TorrentCharge.description>劈开水面一路疾行，水花从身侧炸开，脚步在浅水里比在平地上还要快。代价是上岸时浑身上下没有一处是干的。</QING_Hediff_TorrentCharge.description>
+
+	<!-- ===== SSR 传说：踏波无痕 ===== -->
+	<QING_Hediff_TideTrace.label>踏波无痕</QING_Hediff_TideTrace.label>
+	<QING_Hediff_TideTrace.description>水在脚边自行让开一条路，每一步都像踏在看不见的桥面上。无论浅滩还是急流，速度与呼吸都比平时更稳，走过之后连裤脚都不曾湿透。</QING_Hediff_TideTrace.description>
+
+	<!-- ===== 范例：深流之佑（暂未挂载特性） ===== -->
+	<QING_Hediff_DeepCurrentGrace.label>深流之佑</QING_Hediff_DeepCurrentGrace.label>
+	<QING_Hediff_DeepCurrentGrace.description>只有站在真正深的水里，这份从容才显出来。脚踝以下的浅水，对这份天赋毫无意义。</QING_Hediff_DeepCurrentGrace.description>
+</LanguageData>

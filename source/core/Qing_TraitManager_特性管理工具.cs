@@ -88,22 +88,14 @@ namespace QING_Traits
 
         /// <summary>
         /// 当角色死亡时的处理逻辑
+        /// 委托给 GameComponent_HediffExtension.NotifyPawnDeath：
+        /// 统一处理 hediff 清理 + 实例引用移除，避免死引用残留并写入存档
         /// </summary>
         public static void OnPawnDeath(Pawn pawn)
         {
             if (pawn == null) return;
 
-            // 处理新框架的健康状态清理
-            var manager = GameComponent_HediffExtension.GetManager();
-            if (manager == null) return;
-
-            if (GameComponent_HediffExtension.TryGetInstancesForPawn(pawn, out var instances))
-            {
-                foreach (var inst in instances)
-                {
-                    inst.OnPawnDeath();
-                }
-            }
+            GameComponent_HediffExtension.NotifyPawnDeath(pawn);
         }
 
         /// <summary>

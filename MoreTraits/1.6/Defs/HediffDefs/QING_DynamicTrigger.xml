@@ -305,7 +305,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<!-- 魂灵之月窠 -->
 	<HediffDef>
 		<defName>QING_Hediff_Cradle_of_Souls</defName>
@@ -318,7 +317,6 @@
 		<defaultLabelColor>(0.7, 0.7, 0.95)</defaultLabelColor>
 		<!-- 淡蓝紫色 -->
 		<initialSeverity>1</initialSeverity>
-		
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
 				<disappearsAfterTicks>300000</disappearsAfterTicks>
@@ -344,16 +342,14 @@
 				</checkerParameters>
 				<effectDurationTicks>300</effectDurationTicks>
 			</li>
-			
 		</comps>
-		
 		<stages>
 			<li>
 				<label>曜日炎炎</label>
 				<minSeverity>0</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
-				    <WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
 					<MoveSpeed>-0.3</MoveSpeed>
 				</statOffsets>
 				<statFactors>
@@ -384,7 +380,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<!-- ============================================================
          Odyssey DLC - 太空环境切换
          ============================================================ -->
@@ -434,7 +429,6 @@
 					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
 					<!-- 工作速度 -->
 				</statOffsets>
-
 			</li>
 		</stages>
 	</HediffDef>
@@ -677,22 +671,15 @@
 				<minSeverity>0.01</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statFactors>
-					<MoveSpeed>0.4</MoveSpeed>
+					<MoveSpeed>1.3</MoveSpeed>
 					<WorkSpeedGlobal>1.3</WorkSpeedGlobal>
 					<InjuryHealingFactor>2</InjuryHealingFactor>
 				</statFactors>
 			</li>
 		</stages>
 	</HediffDef>
-	
-		<!-- ============================================================
-
-         特性效果：
-         - 低心情(<50%)：效率大幅下降（Stage 0）
-         - 高心情(>=50%)：效率提升（Stage 1）
-         
-         检测器：PawnMood (minMood=30)
-         心情>=30时conditionMet=true → Stage 1(心情愉悦)
+	<!-- ============================================================
+         情绪检测
          ============================================================ -->
 	<HediffDef>
 		<defName>QING_Hediff_Willful</defName>
@@ -736,7 +723,48 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
+	<HediffDef>
+		<defName>QING_Hediff_Rebellion</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>逆反</label>
+		<description>情绪波动极大，心情差时工作效率惊人，但一旦高昂就会完全提不起劲。</description>
+		<defaultLabelColor>(0.9, 0.7, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnMood</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>minMood</key>
+						<value>50</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>心情愉悦</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+			<li>
+				<label>心情低落</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>0.8</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
 	<!-- ============================================================
          
          特性效果：
@@ -800,7 +828,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================ 
          特性效果：
          - 无机械体附近：正常状态（Stage 0）
@@ -853,7 +880,7 @@
 				<minSeverity>0.01</minSeverity>
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
-				    <ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
 					<!--射击精度-->
 					<MeleeHitChance>-2</MeleeHitChance>
 					<!--近战命中-->
@@ -864,7 +891,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<!-- ============================================================
          幸灾乐祸 — 判断殖民地崩溃人数
         

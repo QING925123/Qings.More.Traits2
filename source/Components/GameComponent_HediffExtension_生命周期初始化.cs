@@ -22,6 +22,10 @@ namespace QING_Traits
             // 清空所有缓存（统一生命周期管理）
             CacheRegistry.ClearAllCaches();
 
+            // 清空攻击效果组件的静态运行时状态
+            // 原因：thingIDNumber 在新存档中会重用，旧存档残留的命中计数/冷却会串味
+            CompTraitAttackEffect.ResetRuntimeState();
+
             // 初始化条件检测器注册中心
             ConditionCheckerRegistry.Initialize();
 
@@ -126,6 +130,10 @@ namespace QING_Traits
             // 清空所有缓存（新游戏开始，统一生命周期管理）
             CacheRegistry.ClearAllCaches();
 
+            // 清空攻击效果组件的静态运行时状态
+            // 原因：thingIDNumber 在新存档中会重用，旧存档残留的命中计数/冷却会串味
+            CompTraitAttackEffect.ResetRuntimeState();
+
             // 清空待处理能力队列（新游戏开始时重置）
             TraitAbilityUtility.ClearPendingAbilities();
 
@@ -146,6 +154,10 @@ namespace QING_Traits
 
             // 清空所有缓存（存档加载后重新开始，统一生命周期管理）
             CacheRegistry.ClearAllCaches();
+
+            // 清空攻击效果组件的静态运行时状态
+            // 原因：thingIDNumber 在新存档中会重用，旧存档残留的命中计数/冷却会串味
+            CompTraitAttackEffect.ResetRuntimeState();
 
             // 清空待处理能力队列（加载存档时重置，避免残留数据）
             TraitAbilityUtility.ClearPendingAbilities();

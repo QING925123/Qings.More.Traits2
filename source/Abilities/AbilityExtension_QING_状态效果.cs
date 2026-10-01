@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -114,13 +115,8 @@ namespace QING_Traits
             // 4. 施加/移除成功后的消息反馈（可选）
             if (showMessage && targets.Count > 0)
             {
-                ShowResultMessage(ability, targets[0]);
+                ShowResultMessage(ability);
             }
-        }
-
-        private void ShowResultMessage(QING_Ability ability, Pawn pawn)
-        {
-            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -326,9 +322,15 @@ namespace QING_Traits
                 switch (stackMode)
                 {
                     case HediffStackMode.Accumulate:
-                        // 累加：在已有严重度基础上叠加（无上限）
+                        // 累加：在已有严重度基础上叠加
                         float add = severity >= 0f ? severity : existing.Severity;
-                        existing.Severity += add;
+                        // 防御：限制到 HediffDef.maxSeverity，避免 severity 无限膨胀导致数值/性能异常
+                        float newSeverity = existing.Severity + add;
+                        if (hediff.maxSeverity > 0f)
+                        {
+                            newSeverity = Mathf.Min(newSeverity, hediff.maxSeverity);
+                        }
+                        existing.Severity = newSeverity;
                         return;
                     case HediffStackMode.Reset:
                         // 重置：只刷新剩余时间，不碰严重度

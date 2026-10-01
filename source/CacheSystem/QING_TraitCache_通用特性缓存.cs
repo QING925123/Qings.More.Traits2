@@ -121,13 +121,44 @@ namespace QING_Traits
 
         #region 私有字段 - 殖民地级缓存
 
-        private static readonly Dictionary<string, bool> traitExistenceCache = [];
+        /// <summary>
+        /// 殖民地级缓存条目：结果 + 写入 tick
+        /// 
+        /// V2.2 优化：改为 per-key 时间戳惰性失效。
+        /// 旧实现是"每 600 tick 就把所有已缓存 key 全部重扫一遍"（O(K×N)，K=key 数、N=殖民地人数），
+        /// 而且很多 key 当前根本没有调用方；现在只在某个 key 真正被访问且已过期时才重算它自己。
+        /// </summary>
+        private struct ColonyCacheEntry
+        {
+            public bool exists;
+            public int tick;
+        }
 
-        private static readonly Dictionary<string, bool> hediffExistenceCache = [];
+        private static readonly Dictionary<string, ColonyCacheEntry> traitExistenceCache = [];
 
-        private static int lastColonyUpdateTick = -1;
+        private static readonly Dictionary<string, ColonyCacheEntry> hediffExistenceCache = [];
 
-        private static bool needsForcedColonyUpdate = false;
+        /// <summary>
+        /// DefName → TraitDef 引用解析缓存
+        /// 只缓存解析成功的项（Defs 尚未加载时不会把 null 永久缓存进去）
+        /// </summary>
+        private static readonly Dictionary<string, TraitDef> traitDefRefCache = [];
+
+        /// <summary>
+        /// 事件节流清理用的临时键缓冲（静态复用，避免每次清理都分配 List）
+        /// </summary>
+        private static readonly List<string> staleEventKeyBuffer = [];
+
+        /// <summary>
+        /// 上次清理事件节流条目的 tick（-1 表示尚未清理过）
+        /// 
+        /// 修复说明：旧实现复用 lastColonyUpdateTick 作为清理门控，
+        /// 但该字段每次 ForceUpdateColonyCaches 都会被推进到当前 tick，
+        /// 而殖民地缓存每 600 tick 就会刷新一次，
+        /// 导致 `currentTick &lt; lastColonyUpdateTick + 60000` 恒为真，清理逻辑实际上永远不会执行。
+        /// 现在使用独立的门控字段。
+        /// </summary>
+        private static int lastCleanupTick = -1;
 
         #endregion
 
@@ -212,29 +243,41 @@ namespace QING_Traits
 
         #region 公共接口 - 殖民地级特性查询
 
+        /// <summary>
+        /// 查询殖民地中是否存在拥有指定特性的角色
+        /// 
+        /// V2.2：per-key 惰性失效 —— 只有当前这个 key 过期时才重算它，
+        /// 不再有任何"全量重扫"路径。
+        /// </summary>
         public static bool HasTraitInColony(string traitDefName)
         {
             if (string.IsNullOrEmpty(traitDefName))
                 return false;
 
-            EnsureColonyCacheUpdated();
+            int currentTick = GenTicks.TicksGame;
 
-            if (traitExistenceCache.TryGetValue(traitDefName, out bool cached))
+            if (traitExistenceCache.TryGetValue(traitDefName, out ColonyCacheEntry entry) &&
+                currentTick - entry.tick < COLONY_CACHE_INTERVAL)
             {
                 _hitCount++;
-                return cached;
+                return entry.exists;
             }
 
             _missCount++;
             bool exists = CheckTraitExistenceInColony(traitDefName);
-            traitExistenceCache[traitDefName] = exists;
+            traitExistenceCache[traitDefName] = new ColonyCacheEntry { exists = exists, tick = currentTick };
             return exists;
         }
 
+        /// <summary>
+        /// 批量查询（逐个走 HasTraitInColony 的惰性缓存）
+        /// </summary>
         public static Dictionary<string, bool> HasTraitsInColony(params string[] traitDefNames)
         {
             var results = new Dictionary<string, bool>();
-            EnsureColonyCacheUpdated();
+
+            if (traitDefNames == null)
+                return results;
 
             foreach (var defName in traitDefNames)
             {
@@ -254,17 +297,18 @@ namespace QING_Traits
             if (string.IsNullOrEmpty(hediffDefName))
                 return false;
 
-            EnsureColonyCacheUpdated();
+            int currentTick = GenTicks.TicksGame;
 
-            if (hediffExistenceCache.TryGetValue(hediffDefName, out bool cached))
+            if (hediffExistenceCache.TryGetValue(hediffDefName, out ColonyCacheEntry entry) &&
+                currentTick - entry.tick < COLONY_CACHE_INTERVAL)
             {
                 _hitCount++;
-                return cached;
+                return entry.exists;
             }
 
             _missCount++;
             bool exists = CheckHediffExistenceInColony(hediffDefName);
-            hediffExistenceCache[hediffDefName] = exists;
+            hediffExistenceCache[hediffDefName] = new ColonyCacheEntry { exists = exists, tick = currentTick };
             return exists;
         }
 
@@ -276,36 +320,43 @@ namespace QING_Traits
 
         #region 公共接口 - Pawn级特性查询
 
+        /// <summary>
+        /// Pawn级特性查询
+        /// 
+        /// V2.2 优化：
+        /// 原实现走 ConditionalWeakTable + 字符串字典 + 600 tick 过期，
+        /// 最后依然要做一次 DefDatabase&lt;TraitDef&gt;.GetNamedSilentFail 字符串解析。
+        /// 但原版 pawn.story.traits.HasTrait(TraitDef) 本身就是一次很短的列表引用比较，
+        /// 角色只有几个特性时，它比整套缓存机制更快，
+        /// 也不存在"缓存过期期间读到旧状态"的问题。
+        /// 
+        /// 因此现在只保留一层「DefName → TraitDef 引用」解析缓存（消除重复字符串查找），
+        /// 特性判断直接交给原版 API。
+        /// 需要跨 Pawn 的聚合查询时请用 HasTraitInColony —— 那才是缓存真正有价值的地方。
+        /// </summary>
         public static bool HasTrait(Pawn pawn, string traitDefName)
         {
-            if (pawn == null || string.IsNullOrEmpty(traitDefName))
+            if (pawn?.story?.traits == null || string.IsNullOrEmpty(traitDefName))
                 return false;
 
-            if (pawn.story?.traits == null)
-                return false;
-
-            int currentTick = GenTicks.TicksGame;
-
-            var cache = pawnTraitCache.GetOrCreateValue(pawn);
-
-            // 版本号匹配 且 初始化 且 未过期，才尝试从缓存取
-            bool versionMatch = cache.Version == _pawnCacheVersion;
-            if (versionMatch && cache.Initialized && currentTick - cache.tick < PAWN_CACHE_INTERVAL)
+            // 解析缓存命中：直接拿引用
+            if (traitDefRefCache.TryGetValue(traitDefName, out TraitDef def))
             {
-                if (cache.traits.TryGetValue(traitDefName, out bool result))
-                {
-                    _hitCount++;
-                    return result;
-                }
+                _hitCount++;
+            }
+            else
+            {
+                _missCount++;
+                def = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
+
+                // 只缓存解析成功的项：若 Defs 还未加载完成，
+                // 缓存 null 会导致该特性永久判定为不存在
+                if (def != null)
+                    traitDefRefCache[traitDefName] = def;
             }
 
-            _missCount++;
-            TraitDef def = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
-            bool hasTrait = def != null && pawn.story.traits.HasTrait(def);
-
-            UpdatePawnTraitCache(pawn, traitDefName, hasTrait, currentTick);
-
-            return hasTrait;
+            // 原版 API：一次列表引用比较，开销极低且永远即时准确
+            return def != null && pawn.story.traits.HasTrait(def);
         }
 
         #endregion
@@ -410,15 +461,17 @@ namespace QING_Traits
 
         public static void InvalidateColonyCache()
         {
-            needsForcedColonyUpdate = true;
+            // V2.2：直接清空两个殖民地级字典（O(K)），下次访问对应 key 时按需重算；
+            // 比旧的"打标记后全量重扫所有 key"（O(K×N)）便宜得多
+            traitExistenceCache.Clear();
+            hediffExistenceCache.Clear();
         }
 
         public static void ClearAllCaches()
         {
             traitExistenceCache.Clear();
             hediffExistenceCache.Clear();
-            lastColonyUpdateTick = -1;
-            needsForcedColonyUpdate = false;
+            lastCleanupTick = -1;
 
             genericValueCache.Clear();
 
@@ -475,19 +528,24 @@ namespace QING_Traits
 
             int currentTick = GenTicks.TicksGame;
 
-            // 使用 lastColonyUpdateTick 作为门控，避免新增字段
-            if (lastColonyUpdateTick != -1 &&
-                currentTick < lastColonyUpdateTick + CLEANUP_INTERVAL)
+            // 使用独立的 lastCleanupTick 做门控
+            // 修复：旧实现用 lastColonyUpdateTick 门控，而该字段每次殖民地缓存刷新都会被推进到当前 tick，
+            // 门控条件恒为真，导致事件节流条目实际上永远不会被清理
+            if (lastCleanupTick != -1 &&
+                currentTick - lastCleanupTick < CLEANUP_INTERVAL)
                 return;
 
-            var staleKeys = new List<string>(eventTriggerRecords.Count);
+            lastCleanupTick = currentTick;
+
+            // 复用静态缓冲，避免每次清理都分配一个 List
+            staleEventKeyBuffer.Clear();
             foreach (var kvp in eventTriggerRecords)
             {
                 if (currentTick - kvp.Value.LastAccessTick >= EVENT_CLEANUP_THRESHOLD)
-                    staleKeys.Add(kvp.Key);
+                    staleEventKeyBuffer.Add(kvp.Key);
             }
-            for (int i = 0; i < staleKeys.Count; i++)
-                eventTriggerRecords.Remove(staleKeys[i]);
+            for (int i = 0; i < staleEventKeyBuffer.Count; i++)
+                eventTriggerRecords.Remove(staleEventKeyBuffer[i]);
         }
 
         #endregion
@@ -496,44 +554,32 @@ namespace QING_Traits
         // 私有实现方法
         // ================================================================
 
-        #region 私有方法 - 殖民地级缓存更新
+        #region 私有方法 - 殖民地级缓存更新（V2.2 已改为惰性失效）
 
-        private static void EnsureColonyCacheUpdated()
-        {
-            int currentTick = GenTicks.TicksGame;
-
-            bool shouldUpdate = needsForcedColonyUpdate ||
-                               lastColonyUpdateTick == -1 ||
-                               currentTick >= lastColonyUpdateTick + COLONY_CACHE_INTERVAL;
-
-            if (shouldUpdate)
-                ForceUpdateColonyCaches();
-        }
-
-        private static void ForceUpdateColonyCaches()
-        {
-            if (traitExistenceCache.Count > 0)
-            {
-                var keys = traitExistenceCache.Keys.ToList();
-                foreach (var key in keys)
-                    traitExistenceCache[key] = CheckTraitExistenceInColony(key);
-            }
-
-            if (hediffExistenceCache.Count > 0)
-            {
-                var keys = hediffExistenceCache.Keys.ToList();
-                foreach (var key in keys)
-                    hediffExistenceCache[key] = CheckHediffExistenceInColony(key);
-            }
-
-            lastColonyUpdateTick = GenTicks.TicksGame;
-            needsForcedColonyUpdate = false;
-        }
+        // 说明：原 EnsureColonyCacheUpdated / ForceUpdateColonyCaches 已被移除。
+        //
+        // 旧逻辑会在每次到期时对所有"已缓存 key"重新执行一次殖民地扫描
+        // （CheckTraitExistenceInColony / CheckHediffExistenceInColony 内部
+        //   会遍历所有 IsPlayerHome 地图的 FreeColonistsSpawned），
+        // 复杂度 O(K×N)，而且与"这个 key 当前是否真的有人在查询"完全无关，
+        // 未被查询的 key 也会被反复重扫。
+        //
+        // 现在改为 per-key 时间戳惰性失效：哪个 key 被访问且过期了，才重算哪一个
+        // （见 HasTraitInColony / HasHediffInColony）。
+        // 需要整体立即失效时调用 InvalidateColonyCache()，只做一次 O(K) 清空。
 
         #endregion
 
         #region 私有方法 - Pawn级缓存更新
 
+        /// <summary>
+        /// [保留方法] 写入 Pawn 级特性缓存
+        /// 
+        /// V2.2 起 HasTrait 已改为直接调用原版 pawn.story.traits.HasTrait(TraitDef)，
+        /// 不再经过 CWT 缓存层，因此本方法目前没有内部调用方。
+        /// 保留它是为了兼容可能通过反射访问本类型的第三方 Mod（例如 YaOpt）；
+        /// 若确认无人使用，可在后续版本中删除。
+        /// </summary>
         private static void UpdatePawnTraitCache(Pawn pawn, string traitDefName, bool hasTrait, int tick)
         {
             var cache = pawnTraitCache.GetOrCreateValue(pawn);

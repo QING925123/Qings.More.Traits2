@@ -185,7 +185,9 @@ namespace QING_Traits
             {
                 Pawn pawn = _snapshotPool[i];
 
-                if (pawn == null || pawn.Dead || pawn.Destroyed || !pawn.Spawned)
+                // 统一走全局离图冻结闸门：离图/死亡/销毁的角色移出活跃集合
+                // 回图时由 SpawnSetup → ReevaluateActiveStatus 重新注册
+                if (!pawn.IsMountActive())
                 {
                     activeTickPawns.Remove(pawn);
                     continue;

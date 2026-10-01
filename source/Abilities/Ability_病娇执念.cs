@@ -248,6 +248,10 @@ namespace QING_Traits
                 // 设置执念来源为施法者
                 markComp.SetObsessionSource(caster);
 
+                // 同步写入执念反向索引（病娇 → 目标）
+                // 这样情境心情/社交看法的查询可以 O(1) 命中，无需再全图扫描
+                GameComponent_BJ_执念管理器.RegisterObsession(caster, targetPawn);
+
                 // 立即刷新施法者的情境心情缓存
                 // 原因：病娇距离心情（ThoughtWorker_BJ_Proximity）是情境心情，
                 // 默认每100tick才重新计算一次。

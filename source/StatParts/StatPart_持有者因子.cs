@@ -31,6 +31,13 @@ namespace QING_Traits
         /// <param name="val">当前属性值，会被修改</param>
         public override void TransformValue(StatRequest req, ref float val)
         {
+            // 自引用保险：万一某个 StatDef 误把本 StatPart 挂到了 statDef 自己身上，
+            // pawn.GetStatValue(statDef) 会再次回到这里形成无限递归（栈溢出崩溃）。
+            // 原版的 StatPart 基类提供 parentStat 字段记录"当前挂在哪个 StatDef 上"，
+            // 这里据此直接短路，配置错误时最多是因子不生效，而不是崩游戏。
+            if (parentStat != null && parentStat == statDef)
+                return;
+
             Pawn pawn = GetPawnFromRequest(req);
             if (pawn == null) return;
 

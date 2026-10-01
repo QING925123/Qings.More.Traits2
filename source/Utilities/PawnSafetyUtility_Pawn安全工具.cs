@@ -94,5 +94,33 @@ namespace QING_Traits
         }
 
         #endregion
+
+        #region 离图冻结闸门
+
+        /// <summary>
+        /// mod 扩展挂载闸门：角色是否真实存在于某张地图上
+        ///
+        /// 判定口径（严格）：
+        ///   生效 → Spawned && Map != null 且未死亡/未销毁
+        ///   冻结 → 远征商队 / 世界Pawn / 被装入容器·冷冻舱·基因库 / 尸体·墓碑内 / 已死亡
+        ///
+        /// 设计意图：
+        ///   原版 Pawn.Tick() → health.HealthTick() → HediffComp.CompPostTick() 仅对地图上的角色执行，
+        ///   因此 HediffComp 的周期逻辑在离图时天然冻结；
+        ///   但本 mod 自身的调度层（TraitHediffRuntimeInstance.Tick、事件桶、世界Pawn兜底扫描）
+        ///   此前未做判定，会导致离图角色仍被挂载/刷新/触发。本方法作为这些入口的唯一判定点。
+        ///
+        /// 冻结语义：挂载状态保留在角色身上，不刷新、不触发、不移除；回图后由 SpawnSetup 事件恢复。
+        /// </summary>
+        public static bool IsMountActive(this Pawn pawn)
+        {
+            return pawn != null
+                && !pawn.Dead
+                && !pawn.Destroyed
+                && pawn.Spawned
+                && pawn.Map != null;
+        }
+
+        #endregion
     }
 }

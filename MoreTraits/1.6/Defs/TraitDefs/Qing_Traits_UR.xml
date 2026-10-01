@@ -66,7 +66,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古遗血</label>
-				<description>[PAWN_nameDef]是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 附近的敌人越多，获得的增益越强。&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeHitChance>5</MeleeHitChance>
 					<!--近战命中-->
@@ -97,11 +97,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Ancient_War_Protocols</hediffDef>
-						<activateOnKill>true</activateOnKill>
-						<durationTicks>100</durationTicks>
-						<customHediffAddedMessage>{PAWN}杀戮正酣.....</customHediffAddedMessage>
-						<!-- 效果触发时的消息 -->
+						<hediffDef>QING_Hediff_LoneArmy</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
@@ -156,7 +152,7 @@
 						<!-- 状态定义 -->
 						<!-- 是否在击杀时触发（特殊模式） -->
 						<activateOnKill>true</activateOnKill>
-						<durationTicks>100</durationTicks>
+						<durationTicks>200</durationTicks>
 						<customHediffAddedMessage>{PAWN}杀戮正酣.....</customHediffAddedMessage>
 						<!-- 效果触发时的消息 -->
 					</li>
@@ -271,16 +267,16 @@
 				<statOffsets>
 					<CarryingCapacity>10</CarryingCapacity>
 					<!--携带能力-->
+					<GeneralLaborSpeed>-0.4</GeneralLaborSpeed>
+					<!--普通工作速度-->
 				</statOffsets>
 				<statFactors>
-					<GeneralLaborSpeed>0.6</GeneralLaborSpeed>
-					<!--普通工作速度-->
-					<RestFallRateFactor>1.2</RestFallRateFactor>
+					<RestFallRateFactor>1.4</RestFallRateFactor>
 					<!--疲劳率-->
 				</statFactors>
 				<skillGains>
-					<Crafting>5</Crafting>
-					<Artistic>5</Artistic>
+					<Crafting>3</Crafting>
+					<Artistic>3</Artistic>
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -302,21 +298,17 @@
 				<label>鸿图华构</label>
 				<description>[PAWN_nameDef]的视野里容纳着文明自身的轮廓。[PAWN_possessive]思维能够穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体。这并非关于装饰，而是关于效率、韧性与秩序。\n\n当人们还在勾画蓝图时，[PAWN_nameDef]已经完成了一套整合电力、温控、仓储与动线的系统性方案。[PAWN_possessive]价值不仅在于建造了什么，更在于避免了什么。\n\n&lt;color=#00FF00&gt; - 建筑制造品质偏移+1&lt;/color&gt;</description>
 				<statOffsets>
-				    <CarryingCapacity>10</CarryingCapacity>
+					<CarryingCapacity>10</CarryingCapacity>
 					<!--携带能力-->
 					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
 				</statOffsets>
 				<statFactors>
-					<SmoothingSpeed>1.3</SmoothingSpeed>
-					<!--打磨工作速度-->
-					<ConstructionSpeed>1.3</ConstructionSpeed>
-					<!--建造工作速度-->
-					<RestFallRateFactor>1.6</RestFallRateFactor>
+					<RestFallRateFactor>1.4</RestFallRateFactor>
 					<!--疲劳率-->
 				</statFactors>
 				<skillGains>
-					<Construction>7</Construction>
+					<Construction>6</Construction>
 				</skillGains>
 			</li>
 		</degreeDatas>
@@ -432,6 +424,4 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-
-
 </Defs>

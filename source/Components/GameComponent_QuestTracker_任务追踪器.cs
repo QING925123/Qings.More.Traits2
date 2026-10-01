@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -57,6 +57,18 @@ namespace QING_Traits
         /// 任务记录列表
         /// </summary>
         public List<QuestRecord> questRecords = [];
+
+        /// <summary>
+        /// 殖民地累计成功任务数（只增不减）
+        /// 作为「个人任务进度」的全局时间轴：某个pawn的个人进度 = 本值 - 该pawn的进度基线
+        /// 这样新生/复制特性的pawn不会继承殖民地历史战功
+        /// </summary>
+        public int totalSuccessCount = 0;
+
+        /// <summary>
+        /// 只读访问：殖民地累计成功任务数
+        /// </summary>
+        public int TotalSuccessCount => totalSuccessCount;
 
         /// <summary>
         /// 上次完成任务后的Tick数
@@ -141,6 +153,12 @@ namespace QING_Traits
 
             var record = new QuestRecord(outcome, duration, questDefName, moodMod);
             questRecords.Add(record);
+
+            // 成功任务递增全局时间轴计数（只增不减，供个人任务进度换算使用）
+            if (outcome == QuestEndOutcome.Success)
+            {
+                totalSuccessCount++;
+            }
 
             // 重置上次完成任务后的计数器
             ticksSinceLastQuestCompleted = 0;
@@ -237,9 +255,20 @@ namespace QING_Traits
 
             Scribe_Collections.Look(ref questRecords, "questRecords", LookMode.Deep);
             Scribe_Values.Look(ref ticksSinceLastQuestCompleted, "ticksSinceLastQuestCompleted", 0);
+            Scribe_Values.Look(ref totalSuccessCount, "totalSuccessCount", 0);
 
             // 确保列表不为 null
             questRecords ??= [];
+
+            // 旧存档迁移（幂等）：旧存档没有 totalSuccessCount 字段，载入后为 0，
+            // 但 questRecords 中保存着完整的任务历史，因此用历史成功条数回填。
+            // 若不回填，旧存档中的冒险者会被判定为「基线 = 0 - 已有进度」，
+            // 导致已经拿到的称号进度被清空。
+            int historicalSuccessCount = questRecords.Count(r => r.outcome == QuestEndOutcome.Success);
+            if (historicalSuccessCount > totalSuccessCount)
+            {
+                totalSuccessCount = historicalSuccessCount;
+            }
 
             // 反序列化后更新实例引用
             Instance = this;

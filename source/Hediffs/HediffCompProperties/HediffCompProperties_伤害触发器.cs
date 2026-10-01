@@ -11,7 +11,9 @@ namespace QING_Traits
     public class HediffCompProperties_DamageTrigger : HediffCompProperties
     {
         // ====== 触发条件 ======
-        public float minDamageThreshold = 5f;
+        /// <summary>最小伤害阈值，0=不限制（受击即触发）[0]</summary>
+        public float minDamageThreshold = 0f;
+        /// <summary>最大伤害阈值，0=无限制 [0]</summary>
         public float maxDamageThreshold = 0f;
         public List<DamageDef> allowedDamageTypes;
         public List<DamageDef> blockedDamageTypes;

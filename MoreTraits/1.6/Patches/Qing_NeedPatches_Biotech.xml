@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<!--
+	================================================================================
+	需求挂载系统 · 原版充电站兼容补丁
+	================================================================================
+	设计意图：
+	需求挂载机制允许通过特性把原版 MechEnergy（机械体能量）需求挂到人类等非机械体身上。
+	但原版充电站在 Building_MechCharger.IsCompatibleWithCharger() 中硬编码了物种白名单，
+	只有「机械体 + 带 OverseerSubject + 有 mechWeightClass」的种族才能使用，
+	导致非机械体掉电后提示「没有合适的充电站」，无法被搬运过去充电。
+
+	本补丁给原版两个充电站的 ThingDef 追加 ModExtension_QING_MechCharger，
+	由 C# 侧的 Building_MechCharger_IsCompatibleWithCharger_Patch 读取该扩展并放行非机械体种族。
+
+	安全边界：
+	  1. 使用 PatchOperationConditional 做存在性判断，未安装生物科技 DLC 时静默跳过，不会报错；
+	  2. 只放行「物种白名单」一道判定，供电、废料已满、被占用等仍由原版逻辑负责；
+	  3. 只有本文件显式声明的充电站才生效，其他模组的充电站完全不受影响。
+	================================================================================
+	-->
+	<!--============================= 小型机械充电站（轻型机械体） =============================-->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="BasicRecharger"]</xpath>
+		<match Class="PatchOperationAddModExtension">
+			<xpath>Defs/ThingDef[defName="BasicRecharger"]</xpath>
+			<value>
+				<li Class="QING_Traits.ModExtension_QING_MechCharger">
+					<!-- 允许非机械体种族使用本充电站 -->
+					<allowNonMechanoid>true</allowNonMechanoid>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+	<!--============================= 大型机械充电站（中/重/超重型机械体） =============================-->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="StandardRecharger"]</xpath>
+		<match Class="PatchOperationAddModExtension">
+			<xpath>Defs/ThingDef[defName="StandardRecharger"]</xpath>
+			<value>
+				<li Class="QING_Traits.ModExtension_QING_MechCharger">
+					<!-- 允许非机械体种族使用本充电站 -->
+					<allowNonMechanoid>true</allowNonMechanoid>
+				</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

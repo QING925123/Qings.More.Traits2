@@ -17,8 +17,7 @@
 	  Social   - 社交互动次数
 	  Harvest  - 采集植物次数
 	  Research - 完成研究项目次数
-	  Sleep    - 睡眠次数
-	  Work     - 工作次数
+	  Sleep    - 入睡次数（每次入睡计一次，床铺/地面/死亡休眠均有效；由组件侧检测，不依赖补丁）
 	  Trade    - 交易次数
 	  Craft    - 制作物品次数
 	  Mine     - 采矿次数
@@ -454,9 +453,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
-
-
 	<!-- 世界之喰煞 -->
 	<HediffDef>
 		<defName>QING_Hediff_Eater_of_Worlds</defName>
@@ -503,7 +499,7 @@
 			<li>
 				<minSeverity>0</minSeverity>
 				<statOffsets>
-				    <MoveSpeed>1</MoveSpeed>
+					<MoveSpeed>1</MoveSpeed>
 				</statOffsets>
 				<statFactors>
 					<QING_RangedWeaponDamageFactor>2</QING_RangedWeaponDamageFactor>
@@ -513,69 +509,96 @@
 					<IncomingDamageFactor>1.3</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statFactors>
-
 			</li>
 		</stages>
 	</HediffDef>
-
-	<!-- 示例2：工作计数器 - 工作狂热
-        配置说明：
-        - 计数类型：Work（工作）
-        - 触发阈值：20次工作
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：建造技能 +2级 + 2000经验
-    -->
 	<HediffDef>
-		<defName>QING_WorkFrenzy</defName>
-		<label>工作狂热</label>
-		<description>工作20次后获得建造技能提升。</description>
+		<defName>QING_Hediff_PracticeMakesPerfect</defName>
+		<label>熟能生巧</label>
+		<description>每次制作完成，额外获得50制作经验。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Work（工作） -->
-				<counterType>Work</counterType>
-				<!-- 触发阈值：20次 -->
-				<maxCount>20</maxCount>
-				<!-- 显示触发消息 -->
-				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
+				<counterType>Craft</counterType>
+				<maxCount>1</maxCount>
+				<showMessage>false</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 技能奖励：+2级 -->
 				<rewards>
 					<li>
 						<rewardType>SkillBoost</rewardType>
 						<target>Self</target>
 						<targetSkills>
-							<li>Construction</li>
+							<li>Crafting</li>
 						</targetSkills>
-						<skillBoostAmount>2</skillBoostAmount>
-						<skillIsExperience>false</skillIsExperience>
-					</li>
-					<!-- 技能经验：+2000 -->
-					<li>
-						<rewardType>SkillBoost</rewardType>
-						<target>Self</target>
-						<targetSkills>
-							<li>Construction</li>
-						</targetSkills>
-						<skillBoostAmount>2000</skillBoostAmount>
+						<skillBoostAmount>50</skillBoostAmount>
 						<skillIsExperience>true</skillIsExperience>
 					</li>
 				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 示例4：制作计数器 - 工匠之路（多层计数器）
-        配置说明：
-        - 计数类型：Craft（制作）
-        - 触发阈值：10次制作
-        - 显示消息：是
-        - 触发后行为：移除并进入下一阶段（NextStage 奖励，通用系统补全了原版未生效的阶段切换）
-        - 奖励：制作技能 +1级 + 1000经验
-    -->
+	<HediffDef>
+		<defName>QING_Hediff_GeneMutation</defName>
+		<label>基因突变</label>
+		<description>不稳定的基因序列会在每次微生物入侵或者病毒植入中发生变化。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.9)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Sick</counterType>
+				<maxCount>5</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FlawlessShot</defName>
+		<label>无暇射击</label>
+		<description>在击杀30名敌人后。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>30</maxCount>
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 移除特性奖励 -->
+				<rewards>
+					<li>
+						<rewardType>TraitGive</rewardType>
+						<target>Self</target>
+						<traitDef>QING_KB_SR</traitDef>
+						<traitDegree>0</traitDegree>
+					</li>
+					<li>
+						<rewardType>TraitRemove</rewardType>
+						<target>Self</target>
+						<traitDef>QING_WXSS</traitDef>
+						<traitDegree>0</traitDegree>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
 	<HediffDef>
 		<defName>QING_CraftingMastery</defName>
 		<label>工匠之路</label>
@@ -688,129 +711,51 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- 示例12：随机基因奖励 - 基因突变
-        配置说明：
-        - 计数类型：Sick（生病）
-        - 触发阈值：5次生病
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：从基因池中随机选择1个基因
-        注意：以下基因定义仅为示例，实际使用时请替换为游戏中实际存在的基因定义
-    -->
+	<!-- ==================== 跨组件奖励示例（通用奖励系统全类型演示） ==================== -->
+	<!--
+		【示例说明】
+		通用奖励系统重构后，所有奖励类型均已成为平级的「通用基础奖励」。
+		事件计数器组件不再局限于自身原生的奖励类型，可直接使用其他组件
+		（健康状态组件等）的奖励类型，全程仅需 XML 配置：
+		  • Heal / VisualEffect / HediffInRadius —— 原「健康状态组件」专属
+	-->
 	<HediffDef>
-		<defName>QING_GeneMutation</defName>
-		<label>基因突变</label>
-		<description>生病5次后可能获得随机基因突变。</description>
+		<defName>QING_Hediff_CrossRewardBattle</defName>
+		<label>浴血战神</label>
+		<description>演示通用奖励系统跨组件能力的示例状态：每承受10次伤害，自动治疗伤口、释放战斗气息，并向周围敌人施加毒素。</description>
 		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.6, 0.3, 0.9)</defaultLabelColor>
+		<defaultLabelColor>(0.9, 0.3, 0.2)</defaultLabelColor>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Sick（生病） -->
-				<counterType>Sick</counterType>
-				<!-- 触发阈值：5次 -->
-				<maxCount>5</maxCount>
-				<!-- 显示触发消息 -->
-				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
-				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 随机基因奖励（从基因池） -->
-				<rewards>
-					<li>
-						<rewardType>GeneRandom</rewardType>
-						<target>Self</target>
-						<!-- 基因池（需要Biotech DLC） -->
-						<!-- 注意：以下基因定义仅为示例，实际使用时请替换为游戏中实际存在的基因定义 -->
-						<genePool>
-							<li>QING_Ageless</li>
-							<!-- 其他可能的基因定义示例（需要根据实际游戏环境替换）：
-							<li>Melee_Strong</li>
-							<li>MoveSpeed_Fast</li>
-							<li>Immunity_Strong</li>
-							-->
-						</genePool>
-						<!-- 随机选择数量：1个 -->
-						<geneRandomCount>1</geneRandomCount>
-					</li>
-				</rewards>
-			</li>
-		</comps>
-	</HediffDef>
-	<!-- 示例13：移除特性奖励 - 软弱克服
-        配置说明：
-        - 计数类型：Damage（受击）
-        - 触发阈值：10次受击
-        - 显示消息：是
-        - 触发后行为：移除（一次性）
-        - 奖励：移除Wimp（软弱）特性
-    -->
-	<HediffDef>
-		<defName>QING_OvercomeWimp</defName>
-		<label>克服软弱</label>
-		<description>受到10次攻击后，克服了软弱的心理。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Damage（受击） -->
 				<counterType>Damage</counterType>
-				<!-- 触发阈值：10次 -->
 				<maxCount>10</maxCount>
-				<!-- 显示触发消息 -->
 				<showMessage>true</showMessage>
-				<!-- 触发后移除当前健康状态 -->
-				<removeOnTrigger>true</removeOnTrigger>
-				<!-- 移除特性奖励 -->
-				<rewards>
-					<li>
-						<rewardType>TraitRemove</rewardType>
-						<target>Self</target>
-						<traitDef>Wimp</traitDef>
-						<traitDegree>0</traitDegree>
-					</li>
-				</rewards>
-			</li>
-		</comps>
-	</HediffDef>
-
-	<!-- 示例15：触发天气奖励 - 风暴召唤者
-        配置说明：
-        - 计数类型：Research（研究）
-        - 触发阈值：10项研究
-        - 显示消息：是
-        - 触发后行为：重置计数器（可重复触发）
-        - 奖励：触发Flashstorm（闪电风暴）天气，持续60000刻（约25游戏小时）
-        注意：以下天气定义仅为示例，实际使用时请替换为游戏中实际存在的天气定义
-    -->
-	<HediffDef>
-		<defName>QING_StormCaller</defName>
-		<label>风暴召唤者</label>
-		<description>完成10项研究后，可能会引发一场闪电风暴。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.5, 0.5, 1.0)</defaultLabelColor>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Research（研究） -->
-				<counterType>Research</counterType>
-				<!-- 触发阈值：10项 -->
-				<maxCount>10</maxCount>
-				<!-- 显示触发消息 -->
-				<showMessage>true</showMessage>
-				<!-- 触发后重置计数器，可重复触发 -->
 				<removeOnTrigger>false</removeOnTrigger>
-				<!-- 触发天气奖励（Weather 类型） -->
 				<rewards>
+					<!-- ① 治疗自身（原健康状态组件专属 Heal） -->
 					<li>
-						<rewardType>Weather</rewardType>
-						<!-- 注意：以下天气定义仅为示例，实际使用时请替换为游戏中实际存在的天气定义 -->
-						<!-- 示例：Flashstorm（闪电风暴） -->
-						<!-- <weatherDef>Flashstorm</weatherDef> -->
-						<!-- 实际使用时取消注释并替换为正确的天气定义 -->
+						<rewardType>Heal</rewardType>
+						<target>Self</target>
+						<healPercentOfMax>0.1</healPercentOfMax>
+					</li>
+					<!-- ② 释放战斗气息（原健康状态组件专属 VisualEffect） -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Smoke</visualEffectType>
+						<visualEffectRadius>3</visualEffectRadius>
+						<visualEffectDuration>5</visualEffectDuration>
+						<visualEffectIntensity>1</visualEffectIntensity>
+					</li>
+					<!-- ③ 向周围敌人施加毒素（原健康状态组件专属 HediffInRadius） -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
+						<hediffDef>ToxicBuildup</hediffDef>
+						<hediffSeverity>0.1</hediffSeverity>
+						<targetRadius>4</targetRadius>
+						<affectEnemiesOnly>true</affectEnemiesOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
 					</li>
 				</rewards>
 			</li>

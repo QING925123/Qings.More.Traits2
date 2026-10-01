@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 通用范围计数组件翻译 -->
+  <QING_RangeCounter_Title>Range Counter</QING_RangeCounter_Title>
+
+  <!-- Entry header: {0} = target type, {1} = current count (count is greyed out when below threshold) -->
+  <QING_RangeCounter_EntryHeader>{0} · {1}</QING_RangeCounter_EntryHeader>
+
+  <QING_RangeCounter_LabelInBrackets>{0} {1}</QING_RangeCounter_LabelInBrackets>
+
+  <!-- Progress only: current / cap. No per-tier bonus table. -->
+  <QING_RangeCounter_ProgressLevel>Level  {0} / {1} ({2})</QING_RangeCounter_ProgressLevel>
+
+  <QING_RangeCounter_ProgressStage>Stage  {0} / {1} ({2})</QING_RangeCounter_ProgressStage>
+
+  <QING_RangeCounter_StageFallback>Tier {0}</QING_RangeCounter_StageFallback>
+
+  <!-- Linear mode: current accumulated bonus only -->
+  <QING_RangeCounter_CurrentBonus>Current bonus  {0}</QING_RangeCounter_CurrentBonus>
+
+  <!-- 目标类型标签 -->
+  <QING_RangeCounter_Type_Corpses>Corpses</QING_RangeCounter_Type_Corpses>
+
+  <QING_RangeCounter_Type_Enemies>Enemies</QING_RangeCounter_Type_Enemies>
+
+  <QING_RangeCounter_Type_Prisoners>Prisoners</QING_RangeCounter_Type_Prisoners>
+
+  <QING_RangeCounter_Type_Colonists>Colonists</QING_RangeCounter_Type_Colonists>
+
+  <QING_RangeCounter_Type_Allies>Allies</QING_RangeCounter_Type_Allies>
+
+  <QING_RangeCounter_Type_AllPawns>Pawns</QING_RangeCounter_Type_AllPawns>
+
+  <!-- Range counter example: transition message (shared by both edges, so keep it neutral). {0} = pawn name -->
+  <QING_RangeDemo_PhalanxShift>The allies around {0} crossed the eight-person threshold.</QING_RangeDemo_PhalanxShift>
+
+</LanguageData>

@@ -257,4 +257,33 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-</Defs>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_BYWC</defName>
+		<degreeDatas>
+			<li>
+				<label>变异温床</label>
+				<description>[PAWN_nameDef]体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——[PAWN_pronoun]永远不知道自己明天会变成什么。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<skillGains>
+					<Medicine>-6</Medicine>
+				</skillGains>
+				<statOffsets>
+					<ImmunityGainSpeed>-0.2</ImmunityGainSpeed>
+					<!-- 免疫力获得速度 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Mutation</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		</TraitDef>
+
+
+	</Defs>

@@ -42,4 +42,28 @@
     <prioritizeSustains>true</prioritizeSustains>
   </WorkGiverDef>
 
+  <!-- 索引型基因库升级施工：搬运升级材料并现场建造（归属建造工作类型） -->
+  <WorkGiverDef>
+    <defName>QING_UpgradeIndexGeneBank</defName>
+    <label>升级基因库（索引型）</label>
+    <giverClass>QING_Traits.WorkGiver_UpgradeIndexGeneBank</giverClass>
+    <workType>Construction</workType>
+    <priorityInType>90</priorityInType>
+    <verb>升级</verb>
+    <gerund>正在升级</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- 索引型基因库「升级中」标记：只能通过建筑 gizmo 下单/取消（取消需退还材料） -->
+  <DesignationDef>
+    <defName>QING_UpgradeIndexGeneBank</defName>
+    <texturePath>Things/Building/Misc/Genebank/Genebank_south</texturePath>
+    <targetType>Thing</targetType>
+    <removeIfBuildingDespawned>true</removeIfBuildingDespawned>
+    <designateCancelable>false</designateCancelable>
+  </DesignationDef>
+
 </Defs>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_QING_Hovering 悬浮组件
+	================================================================================
+	让佩戴者在所有「可通行地形」上无视地形的移动消耗，并提供对应的状态显示。
+
+	【实现原理】
+	复用原版 Pawn_PathFollower.GetPawnCellBaseCostOverride 通道：
+		GetPawnCellBaseCostOverride(Pawn, IntVec3)
+		  → PathGrid.CalculatedCostAt(c, ..., baseCostOverride)
+	该通道**只顶替地形 pathCost 这一项**，因此原版的建筑代价、
+	地形 tag 移速修正、积雪/沙尘、双门惩罚、450 上限、紧急度倍率全部保留。
+
+	【与 Alpha Genes 的 AG_Hover 的差异】
+	AG_Hover 由 VEF 在 CostToMoveIntoCell 上直接覆写寻路结果，
+	会导致悬停单位永远以最高速移动、无视建筑与紧急度倍率。
+	本组件不采用该写法，行为更贴近原版规则。
+
+	【不可通行地形硬锁】
+	原版在读取覆盖值**之前**就对 Impassable（墙体 / 深水 / 山体）
+	直接 return 10000，故「悬浮」无法穿墙或跨深水（与 AG_Hover 一致）。
+
+	【配置参数】
+	hoverCellCost   int   - 地形格子被顶替后的移动代价，越小走得越快 [1]
+	                        参考基准：普通土地 13 / 浅水 30 / 深水 300
+	                        <= 0 为无效配置，运行时会回退为 1 并输出警告
+
+	【配置示例】
+	<li Class="QING_Traits.HediffCompProperties_QING_Hovering">
+		<hoverCellCost>1</hoverCellCost>
+	</li>
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_Hovering</defName>
+		<label>悬浮</label>
+		<description>身体仿佛摆脱了地形的束缚，无论踩在泥沼、雪原还是碎石上，脚步都不再被拖慢。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.85, 0.90, 1.0)</defaultLabelColor>
+		<!-- 冷银白 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_Hovering">
+				<hoverCellCost>1</hoverCellCost>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

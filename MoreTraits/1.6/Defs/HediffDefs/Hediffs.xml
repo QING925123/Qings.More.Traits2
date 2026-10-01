@@ -108,7 +108,6 @@
 			<li>
 				<minSeverity>0</minSeverity>
 				<painFactor>2</painFactor>
-				<!-- 疼痛阈值减半 -->
 			</li>
 		</stages>
 	</HediffDef>
@@ -169,7 +168,6 @@
 			<li>
 				<statOffsets>
 					<EatingSpeed>10.0</EatingSpeed>
-					<!-- +1000% 进食速度 -->
 				</statOffsets>
 				<capMods>
 					<li>
@@ -458,17 +456,22 @@
 		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
 		<!-- 浅青蓝色 -->
 		<stages>
-			<li>
+		    <li>
+				<statFactors>
+					<QING_BodyPartMaxHealthFactor>2</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statFactors>
 				<disablesNeeds>
 					<li>MechEnergy</li>
 				</disablesNeeds>
 			</li>
 		</stages>
+		
 	</HediffDef>
 	<HediffDef>
 		<defName>QING_Hediff_Clenchingteeth</defName>
 		<label>咬紧牙关...</label>
-		<description>嗯...我现在感觉不太好，但是现在到了关键时刻，疾病与伤也许会降低我的效率，但不会摧毁意志！</description>
+		<description>嗯...我现在感觉不太好，但是现在到了关键时刻，疾病与伤痛也许会降低我的效率，但不会摧毁意志！</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -525,7 +528,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Hediff_Environmentaladaptation</defName>
 		<label>环境适应</label>
@@ -678,7 +680,7 @@
 				<capMods>
 					<li>
 						<capacity>Consciousness</capacity>
-						<offset>-0.5</offset>
+						<offset>-0.4</offset>
 					</li>
 				</capMods>
 				<makeImmuneTo>
@@ -766,7 +768,6 @@
 		<!-- 淡粉 -->
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_BJ_执念标记">
-				<!-- 执念标记：用于技能锁定检测、距离心情计算、受伤反应等功能的基础标识 -->
 			</li>
 		</comps>
 	</HediffDef>
@@ -787,25 +788,20 @@
 		<stages>
 			<li>
 				<minSeverity>0</minSeverity>
-				<!-- 战斗增益属性 -->
 				<statOffsets>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.5</MeleeDamageFactor>
 					<!-- 近战伤害倍率 -->
 					<QING_RangedWeaponDamageFactor>0.5</QING_RangedWeaponDamageFactor>
-					<!-- 远程武器伤害倍率 -->
 					<MoveSpeed>0.3</MoveSpeed>
-					<!-- 移动速度 +30% -->
 				</statOffsets>
 				<capMods>
 					<li>
 						<capacity>Consciousness</capacity>
 						<offset>0.30</offset>
-						<!-- 意识 +10% -->
 					</li>
 					<li>
 						<capacity>Moving</capacity>
 						<offset>0.15</offset>
-						<!-- 移动 +5% -->
 					</li>
 				</capMods>
 			</li>
@@ -852,7 +848,6 @@
 				<!--饥饿率乘数-->
 			</li>
 		</stages>
-		
 	</HediffDef>
 	<HediffDef>
 		<defName>QING_Hediff_Invisibility</defName>
@@ -864,7 +859,6 @@
 			<!-- 核心隐身组件 -->
 			<li Class="HediffCompProperties_Invisibility">
 				<visibleToPlayer>true</visibleToPlayer>
-				<!-- 玩家能看到半透明效果 -->
 			</li>
 			<!-- 死亡时消失 -->
 			<li Class="HediffCompProperties_DisappearsOnDeath"/>
@@ -908,19 +902,16 @@
 					<IncomingDamageFactor>0.35</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 				</statOffsets>
-		
 				<capMods>
 					<li>
 						<capacity>Consciousness</capacity>
 						<offset>-0.1</offset>
 					</li>
 				</capMods>
-			
 				<painFactor>2</painFactor>
-              </li>
+			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_WanderingStars</defName>
 		<label>徜徉星海</label>
@@ -931,7 +922,6 @@
 		<!-- 不能被治疗 -->
 		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
 		<!-- 浅青蓝色 -->
-		
 		<stages>
 			<li>
 				<capMods>
@@ -943,7 +933,6 @@
 			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_LowGravityMining</defName>
 		<label>低重力采掘</label>
@@ -955,14 +944,13 @@
 		<everCurableByItem>false</everCurableByItem>
 		<stages>
 			<li>
-			    <statOffsets>
+				<statOffsets>
 					<MiningYield>0.3</MiningYield>
 					<!--采矿效率系数-->
 				</statOffsets>
-              </li>
+			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_FirmMemory</defName>
 		<label>牢固记忆</label>
@@ -974,14 +962,13 @@
 		<everCurableByItem>false</everCurableByItem>
 		<stages>
 			<li>
-			    <statFactors>
+				<statFactors>
 					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
 				</statFactors>
-              </li>
+			</li>
 		</stages>
 	</HediffDef>
-	
 	<HediffDef>
 		<defName>QING_Hediff_MechanicalNemesis</defName>
 		<label>机械克星</label>
@@ -993,134 +980,171 @@
 		<everCurableByItem>false</everCurableByItem>
 		<stages>
 			<li>
-			    <statOffsets>
-					<QING_MechanoidDamageFactor>0.5</QING_MechanoidDamageFactor> 
-	                 <!-- 机械体伤害乘数 -->
+				<statOffsets>
+					<QING_MechanoidDamageFactor>0.5</QING_MechanoidDamageFactor>
+					<!-- 机械体伤害乘数 -->
 				</statOffsets>
-
-              </li>
+			</li>
 		</stages>
 	</HediffDef>
-
-	<!-- ═══════════════════════════════════════════════════════════ -->
-	<!-- 可堆叠状态演示：战斗印记（添加同特性则+1层，上限5层）      -->
-	<!-- hediffClass=Hediff_QING_Level：用整数 level 记录层数，     -->
-	<!-- Severity 每 tick 同步为 level，stages 按层数逐级生效，     -->
-	<!-- 健康标签显示为「战斗印记·叠层演示xN」                      -->
-	<!-- 叠层入口：Hediff_QING_Level.AddOrIncrease(pawn, def)       -->
-	<!-- ═══════════════════════════════════════════════════════════ -->
 	<HediffDef>
-		<defName>QING_Hediff_StackMark</defName>
-		<label>战斗印记·叠层演示</label>
-		<description>可堆叠状态演示：层数 1~5 逐级叠加，健康标签显示为「战斗印记·叠层演示xN」，层数越高战斗加成越强。每层持续 2 天，到时自动 -1 层；达到第 3 层、第 5 层时会触发特殊效果。叠层入口：Hediff_QING_Level.AddOrIncrease(pawn, def)。</description>
-		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
-		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
-		<!-- 翠绿 -->
-		<isBad>false</isBad>
+		<defName>QING_Hediff_SoulDissipates</defName>
+		<label>魂灵消散</label>
+		<description>魂灵的力量被用尽后，残留的力量在体内暴走，造成沉重的虚弱与疲惫。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.8)</defaultLabelColor>
+		<!-- 暗紫 -->
+		<isBad>true</isBad>
 		<tendable>false</tendable>
-		<scenarioCanAdd>false</scenarioCanAdd>
 		<initialSeverity>1</initialSeverity>
-		<minSeverity>0</minSeverity>
-		<maxSeverity>5</maxSeverity>
-		<!-- 层数上限：5 层 -->
-		<levelIsQuantity>true</levelIsQuantity>
-		<!-- 数量语义：标签直接显示 xN -->
 		<comps>
-			<!-- 层级衰减计时器：每层持续 2 天（120000 tick），到时 -1 层并重置；
-			     升层时重置计时（每层独立计时）；健康标签显示剩余时间 -->
-			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
-				<ticksPerLevel>120000</ticksPerLevel>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>180000</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
-				<resetTimerOnLevelUp>true</resetTimerOnLevelUp>
-			</li>
-			<!-- 层级触发效果：达到指定层级触发一次奖励（桥接通用奖励系统 QING_TraitRewardExecutor） -->
-			<li Class="QING_Traits.HediffCompProperties_QING_LevelTrigger">
-				<triggers>
-					<!-- 3 层：只发消息。奖励可在此处配置（rewards 走通用奖励系统，支持任意 TraitRewardType） -->
-					<li>
-						<level>3</level>
-						<triggerOnce>true</triggerOnce>
-						<messageKey>QING_StackMark_Level3</messageKey>
-						<messageType>PositiveEvent</messageType>
-					</li>
-					<!-- 5 层（满）：触发战斗灵感 + 触发消息 -->
-					<li>
-						<level>5</level>
-						<triggerOnce>true</triggerOnce>
-						<messageKey>QING_StackMark_Level5</messageKey>
-						<messageType>PositiveEvent</messageType>
-						<rewards>
-							<li>
-								<rewardType>Inspiration</rewardType>
-								<target>Self</target>
-								<inspirationDef>Frenzy_Shoot</inspirationDef>
-								<inspirationChance>1</inspirationChance>
-							</li>
-						</rewards>
-					</li>
-				</triggers>
 			</li>
 		</comps>
 		<stages>
-			<!-- 1 层 -->
 			<li>
-				<minSeverity>1</minSeverity>
-				<label>一层</label>
+				<label>魂灵消散·虚弱</label>
+				<minSeverity>0.0</minSeverity>
 				<statOffsets>
-					<MeleeDamageFactor>0.03</MeleeDamageFactor>
-					<!-- 近战伤害 +3% -->
+					<MoveSpeed>-0.50</MoveSpeed>
+					<WorkSpeedGlobal>-0.50</WorkSpeedGlobal>
+					<MeleeDamageFactor>-0.50</MeleeDamageFactor>
 				</statOffsets>
-			</li>
-			<!-- 2 层 -->
-			<li>
-				<minSeverity>2</minSeverity>
-				<label>二层</label>
-				<statOffsets>
-					<MeleeDamageFactor>0.06</MeleeDamageFactor>
-					<!-- 近战伤害 +6% -->
-					<MeleeDodgeChance>0.03</MeleeDodgeChance>
-					<!-- 近战闪避 +3% -->
-				</statOffsets>
-			</li>
-			<!-- 3 层 -->
-			<li>
-				<minSeverity>3</minSeverity>
-				<label>三层</label>
-				<statOffsets>
-					<MeleeDamageFactor>0.09</MeleeDamageFactor>
-					<!-- 近战伤害 +9% -->
-					<MeleeDodgeChance>0.06</MeleeDodgeChance>
-					<!-- 近战闪避 +6% -->
-				</statOffsets>
-			</li>
-			<!-- 4 层 -->
-			<li>
-				<minSeverity>4</minSeverity>
-				<label>四层</label>
-				<statOffsets>
-					<MeleeDamageFactor>0.12</MeleeDamageFactor>
-					<!-- 近战伤害 +12% -->
-					<MeleeDodgeChance>0.09</MeleeDodgeChance>
-					<!-- 近战闪避 +9% -->
-					<MoveSpeed>0.05</MoveSpeed>
-					<!-- 移速 +5% -->
-				</statOffsets>
-			</li>
-			<!-- 5 层（满） -->
-			<li>
-				<minSeverity>5</minSeverity>
-				<label>五层（满）</label>
-				<statOffsets>
-					<MeleeDamageFactor>0.15</MeleeDamageFactor>
-					<!-- 近战伤害 +15% -->
-					<MeleeDodgeChance>0.12</MeleeDodgeChance>
-					<!-- 近战闪避 +12% -->
-					<MoveSpeed>0.10</MoveSpeed>
-					<!-- 移速 +10% -->
-				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>1.20</IncomingDamageFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.50</offset>
+					</li>
+				</capMods>
+				<painFactor>1.5</painFactor>
 			</li>
 		</stages>
 	</HediffDef>
-
+	<HediffDef>
+		<defName>QING_Hediff_Weak</defName>
+		<label>虚弱</label>
+		<description>角色行动力大幅下降，攻击与技能伤害削减，且移动速度减缓，但所受治疗效果也会同步降低。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<InjuryHealingFactor>-0.3</InjuryHealingFactor>
+					<!--愈合速度系数-->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<!-- 意识能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<!-- 血液过滤能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Breathing</capacity>
+						<!-- 呼吸能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Hearing</capacity>
+						<!-- 听力能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<!-- 移动能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<!-- 操作能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Sight</capacity>
+						<!-- 视力能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Talking</capacity>
+						<!-- 语言能力 -->
+						<offset>-0.30</offset>
+					</li>
+				</capMods>
+				<painFactor>1.2</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_HedgehogSpikes</defName>
+		<label>尖刺创伤</label>
+		<description>被刺猬状武装扎伤，伤口持续渗血。</description>
+		<!-- 用 Hediff_Injury 才能产生失血效果（bleedRate 在 injuryProps 中配置） -->
+		<hediffClass>Hediff_Injury</hediffClass>
+		<defaultLabelColor>(0.6, 0.2, 0.1)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>true</tendable>
+		<initialSeverity>1</initialSeverity>
+		<!-- 失血速率：每点严重度每秒损失的血量 -->
+		<injuryProps>
+			<bleedRate>1.2</bleedRate>
+		</injuryProps>
+		<!-- 一段时间后自然愈合 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>3600</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+	
+		
+	<HediffDef>
+		<defName>QING_Hediff_Numb</defName>
+		<label>麻木</label>
+		<description>麻木无感，几乎感觉不到疼痛</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<stages>
+			<li>
+				<painFactor>0.5</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_Painless</defName>
+		<label>无痛症</label>
+		<description>一种感觉到不到痛觉的疾病。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<painFactor>0</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	
 </Defs>
 

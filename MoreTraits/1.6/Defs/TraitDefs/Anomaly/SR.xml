@@ -60,7 +60,7 @@
 		<degreeDatas>
 			<li>
 				<label>牲祭</label>
-				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 【状态】遭受重击时激发血灵护盾，最多三次\n - 携带“亡魂脊柱”（自然刷新时携带）\n - 「祭牲」仪式执行者获得全技能+1&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 【状态】\n - 「受击」≥20时激发血灵护盾，最多三次\n - 携带“亡魂脊柱”（自然刷新时携带）\n - 「祭牲」仪式执行者获得全技能+1&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>0.05</PsychicSensitivity>
 					<!--心灵敏感度系数-->

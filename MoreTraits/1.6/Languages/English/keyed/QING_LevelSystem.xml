@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== Level system shared strings (formula-generated / continuous curve) ==================== -->
+
+  <!-- Stage label for formula-generated stages: {0} = stage number (1-based) -->
+  <QING_LevelStage_Label>Tier {0}</QING_LevelStage_Label>
+
+  <!-- Continuous curve mode: header line of the tooltip -->
+  <QING_Level_ContinuousHeader>Current effect</QING_Level_ContinuousHeader>
+
+  <!-- Continuous curve mode: one stat line. {0} = stat label, {1} = current value -->
+  <QING_Level_ContinuousLine>{0}: {1}</QING_Level_ContinuousLine>
+
+  <!-- ==================== Level example strings (QING_LevelStack.xml) ==================== -->
+
+  <!-- Example 3 · Formula growth: message when max tier is reached. {0} = pawn name -->
+  <QING_LevelDemo_FormulaMax>{0}'s combat insight has peaked - the formula-grown trait has reached max tier!</QING_LevelDemo_FormulaMax>
+
+  <!-- Example 4 · Curve growth: milestone message. {0} = pawn name -->
+  <QING_LevelDemo_CurveMilestone>{0}'s curve-grown trait passed tier 10 - gains begin to slow.</QING_LevelDemo_CurveMilestone>
+
+</LanguageData>

@@ -15,7 +15,7 @@ namespace QING_Traits.PatchSystem.Event
 {
     /// <summary>
     /// 事件管理模块 - 统一处理所有与事件计数器相关的补丁
-    /// 包括：伤害、击杀、吃饭、生病、治疗、建造、社交、采集、研究、睡眠、工作、交易、制作、采矿、修理、烹饪、屠宰等事件
+    /// 包括：伤害、击杀、吃饭、生病、治疗、建造、社交、采集、研究、睡眠、交易、制作、采矿、修理、烹饪、屠宰等事件
     /// </summary>
     public class PatchManager_Event_事件管理 : IPatchModule
     {
@@ -193,7 +193,8 @@ namespace QING_Traits.PatchSystem.Event
                     postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.ResearchManager_FinishProject_Postfix))
                 );
                 
-                // 睡眠和工作完成 - 使用JobDriver基类的Cleanup方法
+                // DoBill类工作完成（制作/烹饪/修理/屠宰/采矿）- 使用JobDriver基类的Cleanup方法
+                // 睡眠（Sleep）由 HediffComp_QING_EventCounter 组件侧自行检测，不在此注册
                 harmony.Patch(
                     AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
                     postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_Cleanup_Postfix))
@@ -625,7 +626,9 @@ namespace QING_Traits.PatchSystem.Event
 
             /// <summary>
             /// JobDriver.Cleanup方法的后缀补丁
-            /// 在工作完成时递增相应计数器
+            /// 在DoBill类工作（制作/烹饪/修理/屠宰/采矿）完成时递增相应计数器
+            /// 注意：睡眠（Sleep）不在此处处理，由 HediffComp_QING_EventCounter 在组件侧检测"入睡"上升沿，
+            /// 因为原版 JobDriver_LayDown 的任务永远不会以 JobCondition.Succeeded 结束
             /// </summary>
             public static void JobDriver_Cleanup_Postfix(JobDriver __instance, JobCondition condition)
             {
@@ -645,13 +648,8 @@ namespace QING_Traits.PatchSystem.Event
                     if (counterComp == null)
                         continue;
 
-                    // 检查睡眠
-                    if (__instance is JobDriver_LayDown && counterComp.Props.counterType == CounterType.Sleep)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
                     // 检查DoBill相关工作
-                    else if (__instance is JobDriver_DoBill doBillDriver)
+                    if (__instance is JobDriver_DoBill doBillDriver)
                     {
                         // 获取配方
                         var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
@@ -682,11 +680,6 @@ namespace QING_Traits.PatchSystem.Event
                             }
                             // 检查采矿
                             else if (counterComp.Props.counterType == CounterType.Mine && (workSkill != null && workSkill.defName == "Mining" || recipeDefName.Contains("mine")))
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                            // 检查工作
-                            else if (counterComp.Props.counterType == CounterType.Work)
                             {
                                 counterComp.OnEventTriggered(1);
                             }

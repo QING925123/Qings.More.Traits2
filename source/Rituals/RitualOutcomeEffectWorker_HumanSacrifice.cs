@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -78,7 +78,7 @@ namespace QING_Traits
             {
                 LogUtil.Warning("[QING_Traits] 献祭仪典: 未找到被献祭目标或目标已死亡");
                 Messages.Message(
-                    "QING_Letter_Sacrifice_NoTarget".Translate(),
+                    "QING_SacrificeTargetInvalid".Translate(),
                     MessageTypeDefOf.RejectInput);
                 return;
             }
@@ -87,7 +87,7 @@ namespace QING_Traits
             if (!TryConsumeBioferrite(map))
             {
                 Messages.Message(
-                    "QING_Letter_Sacrifice_NoBioferrite".Translate(BIOFERRITE_COST),
+                    "QING_BioferriteInsufficient".Translate(),
                     MessageTypeDefOf.RejectInput);
                 return;
             }
@@ -276,7 +276,10 @@ namespace QING_Traits
 
             int remainingToConsume = BIOFERRITE_COST;
 
-            var bioferriteThings = map.listerThings.ThingsOfDef(bioferriteDef);
+            // 注意：ThingsOfDef 返回的是 ListerThings 内部缓存 List 的引用而非副本。
+            // 若直接在遍历中销毁物品（SplitOff 清空整堆会触发移除），会修改正在枚举的
+            // 集合导致 "Collection was modified" 异常，因此先复制为快照再操作。
+            var bioferriteThings = map.listerThings.ThingsOfDef(bioferriteDef).ToList();
             foreach (var thing in bioferriteThings)
             {
                 if (thing == null || thing.Destroyed) continue;

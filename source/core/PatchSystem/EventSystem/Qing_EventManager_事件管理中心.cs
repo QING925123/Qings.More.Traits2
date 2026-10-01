@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -626,7 +626,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                 }
                 
                 // 创建临时组件实例来应用效果
-                CompTraitAttackEffect tempComp = new(compProps);
+                CompTraitAttackEffect tempComp = CompTraitAttackEffect.GetFor(compProps);
                 
                 // 尝试应用效果
                 tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
@@ -687,7 +687,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                 }
                 
                 // 创建临时组件实例来应用效果
-                CompTraitAttackEffect tempComp = new(compProps);
+                CompTraitAttackEffect tempComp = CompTraitAttackEffect.GetFor(compProps);
                 
                 // 尝试应用效果
                 tempComp.TryApplyEffects(target, instigator, isMeleeAttack);

@@ -21,8 +21,30 @@ namespace QING_Traits
     {
         /// <summary>
         /// 便捷访问：强转 def 为 QING_AbilityDef，便于读取 targetMode/radius 等扩展字段。
+        /// 使用 safe cast：存档损坏导致 def 类型不符时返回 null 而非抛 InvalidCastException。
         /// </summary>
-        public QING_AbilityDef QDef => (QING_AbilityDef)def;
+        public QING_AbilityDef QDef => def as QING_AbilityDef;
+
+        /// <summary>
+        /// 无参构造：仅供存档反序列化（Scribe）使用。
+        /// 原版 Ability 同样保留无参构造，缺少时 Scribe 无法实例化对象。
+        /// </summary>
+        public QING_Ability()
+        {
+        }
+
+        /// <summary>
+        /// 存档反序列化构造（关键修复）：
+        /// 原版 Pawn_AbilityTracker.ExposeData 通过
+        /// Scribe_Collections.Look(ref abilities, "abilities", LookMode.Deep, pawn)
+        /// 保存/加载技能列表，加载时以 ctorArg=pawn 调用 Activator.CreateInstance(type, pawn)。
+        /// 缺少此构造函数会导致 MissingMethodException（Constructor not found），
+        /// 使技能反序列化失败并在 abilities 列表留下 null，进而引发连锁 NRE 崩溃。
+        /// </summary>
+        /// <param name="pawn">施法者</param>
+        public QING_Ability(Pawn pawn) : base(pawn)
+        {
+        }
 
         /// <summary>
         /// 原版反射构造：Ability(Pawn, AbilityDef)。
@@ -47,26 +69,86 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 缓存的扩展列表（首次访问时构建）。
+        /// [Unsaved] 防止被 Scribe 序列化（扩展列表由 def 提供，无需存档）；
+        /// 原实现每次 getter 都 new List + 全量遍历，会造成不必要的 GC 压力。
+        /// </summary>
+        [Unsaved(false)]
+        private List<QING_AbilityExtension> qingExtensionsCache;
+
+        /// <summary>
         /// 获取 def.modExtensions 中所有 QING_AbilityExtension 扩展（保持 XML 顺序）。
         /// 原版 Def 只提供 GetModExtension&lt;T&gt;()（返回单个），这里自行遍历以支持"多扩展堆叠"。
+        /// 惰性缓存：首次访问构建后直接复用（def 在存档加载后才有效，首次访问发生在运行期，安全）。
         /// </summary>
         public List<QING_AbilityExtension> QINGExtensions
         {
             get
             {
-                List<QING_AbilityExtension> result = [];
-                if (def == null || def.modExtensions == null)
+                if (qingExtensionsCache == null)
                 {
-                    return result;
-                }
-                for (int i = 0; i < def.modExtensions.Count; i++)
-                {
-                    if (def.modExtensions[i] is QING_AbilityExtension ext)
+                    qingExtensionsCache = [];
+                    if (def != null && def.modExtensions != null)
                     {
-                        result.Add(ext);
+                        for (int i = 0; i < def.modExtensions.Count; i++)
+                        {
+                            if (def.modExtensions[i] is QING_AbilityExtension ext)
+                            {
+                                qingExtensionsCache.Add(ext);
+                            }
+                        }
                     }
                 }
-                return result;
+                return qingExtensionsCache;
+            }
+        }
+
+        /// <summary>
+        /// 施法可用性门禁（原版 UI/施法流程会调用）。
+        /// 流程：
+        /// 1. 先执行原版判定（冷却/倒地等），不通过直接返回原版原因。
+        /// 2. 遍历扩展的 IsEnabledForPawn（施法者状态门禁）：任一扩展拒绝则拒绝施法。
+        /// 3. 全部通过则放行。
+        /// </summary>
+        public override AcceptanceReport CanCast
+        {
+            get
+            {
+                // 先走原版判定（冷却/倒地/资源等）
+                AcceptanceReport baseReport = base.CanCast;
+                if (!baseReport.Accepted)
+                {
+                    return baseReport;
+                }
+
+                // 再叠加扩展的施法者状态门禁
+                List<QING_AbilityExtension> extensions = QINGExtensions;
+                for (int i = 0; i < extensions.Count; i++)
+                {
+                    QING_AbilityExtension ext = extensions[i];
+                    if (ext == null)
+                    {
+                        continue;
+                    }
+                    try
+                    {
+                        if (!ext.IsEnabledForPawn(this, out string reason))
+                        {
+                            // 无原因说明时直接拒绝（避免空文本提示）
+                            if (reason.NullOrEmpty())
+                            {
+                                return false;
+                            }
+                            return (AcceptanceReport)reason;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // 门禁扩展异常不阻塞施法，记录后继续（保持原有可用性）
+                        LogUtil.Error($"[QING_Ability] IsEnabledForPawn 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                    }
+                }
+                return true;
             }
         }
 
@@ -74,7 +156,8 @@ namespace QING_Traits
         /// 施法激活入口（原版 Verb_CastAbility.TryCastShot 会调用本方法）。
         /// 
         /// 流程：
-        /// 1. 先调用 base.Activate：执行原版 comps 机制（如果有），并触发 PreActivate（冷却/日志/使用次数）。
+        /// 0. 先执行扩展目标校验拦截链（ValidateTarget）：任一扩展拒绝目标则放弃施法，不消耗资源。
+        /// 1. 调用 base.Activate：执行原版 comps 机制（如果有），并触发 PreActivate（冷却/日志/使用次数）。
         /// 2. 遍历 modExtensions 中的 QING_AbilityExtension，逐个执行 Apply（按 XML 书写顺序）。
         /// 
         /// 这样的叠加方式保证：既有原版 comps 兼容（现有技能不受影响），又能享受 QING_ 扩展堆叠。
@@ -84,6 +167,31 @@ namespace QING_Traits
         /// <returns>是否施法成功</returns>
         public override bool Activate(LocalTargetInfo target, LocalTargetInfo dest)
         {
+            // 施法前目标校验拦截链：任一扩展拒绝该目标则放弃施法（在 base.Activate 之前，避免消耗资源）
+            List<QING_AbilityExtension> extensions = QINGExtensions;
+            for (int i = 0; i < extensions.Count; i++)
+            {
+                QING_AbilityExtension ext = extensions[i];
+                if (ext == null)
+                {
+                    continue;
+                }
+                try
+                {
+                    if (!ext.ValidateTarget(this, target, false))
+                    {
+                        if (Qing_Mod.Settings?.ShowDebugLog == true)
+                            LogUtil.Message($"[QING_Ability] 施法被扩展拦截: defName={def?.defName}, ext={ext.GetType().Name}");
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 校验扩展异常不阻塞施法，记录后继续（保持原有行为）
+                    LogUtil.Error($"[QING_Ability] ValidateTarget 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                }
+            }
+
             bool result = base.Activate(target, dest);
 
             // 防御性检查：def 必须存在且已成功加载
@@ -94,7 +202,6 @@ namespace QING_Traits
             }
 
             // 依次驱动所有 QING 效果扩展
-            List<QING_AbilityExtension> extensions = QINGExtensions;
             if (extensions == null || extensions.Count == 0)
             {
                 return result;
@@ -114,7 +221,7 @@ namespace QING_Traits
                 catch (Exception ex)
                 {
                     // 单个扩展异常不影响其他扩展执行
-                    LogUtil.Error($"[QING_Ability] 扩展执行异常: defName={def.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                    LogUtil.Error($"[QING_Ability] 扩展执行异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
                 }
             }
 

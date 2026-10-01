@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 
 
-	总计：302			
+	总计：308			
 -->
 	<!--============================================================== 异常特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -27,7 +27,10 @@
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_SZMY</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_HJXY</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_XQ</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_ZLZ</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_XHZZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YYXH</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WJYS</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 传说特性 ==============================================================-->
@@ -72,6 +75,9 @@
 			<li>QING_XZJS</li>
 			<li>QING_ZJS</li>
 			<li>QING_FWZQ</li>
+			<li>QING_MHDZ</li>
+	
+			<li>QING_TBWH</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 史诗特性 ==============================================================-->
@@ -138,9 +144,14 @@
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_JGGZ</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SKJL</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YYJHT</li>
 			<li>QING_JXZ</li>
 			<li>QING_SHZ</li>
 			<li>QING_KZS</li>
+			<li>QING_WXSS</li>
+			<li>QING_MHSZ</li>
+
+			<li>QING_JLJX</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 稀有特性 ==============================================================-->
@@ -221,12 +232,21 @@
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_WSGZ</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_WMXM</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SKSW</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_TZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SXDN</li>
 			<li>QING_WQ</li>
 			<li>QING_XLZY</li>
 			<li>QING_KGMX</li>
 			<li>QING_XLZ</li>
 			<li>QING_XZLH</li>
 			<li>QING_JZK</li>
+			<li>QING_SNSQ</li>
+			<li>QING_BMTZ</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_BYWC</li>
+			<li>QING_TB</li>
+			<li>QING_WTZ</li>
+			<li>QING_XF</li>
+			
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 普通特性 ==============================================================-->
@@ -249,7 +269,6 @@
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_QS</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JS</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NM</li>
-			
 			<li>QING_RL</li>
 			<li>QING_BTQL</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNRQ</li>
@@ -308,6 +327,14 @@
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_WXZ</li>
 			<li>QING_RXC</li>
 			<li>QING_CT</li>
+			<li>QING_NF</li>
+			<li>QING_LHSS</li>
+			<li>QING_TW</li>
+			<li>QING_YX</li>
+			<li>QING_CKKJ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_NZT</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_RHZQ</li>
+			<li>QING_MM</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== 劣等特性 ==============================================================-->
@@ -336,6 +363,7 @@
 			<li>QING_KJST</li>
 			<li>QING_SSKJ</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_DWKJ</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_YYT</li>
 			<li>QING_BZ</li>
 			<li>QING_CSYJ</li>
 			<li>QING_DXG</li>
@@ -347,8 +375,11 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_ZLGM</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_JJSX</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_KGK</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 			<li>QING_CZLY</li>
 			<li>QING_YS</li>
+			<li>QING_RZ</li>
+			<li>QING_JS</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 </Defs>

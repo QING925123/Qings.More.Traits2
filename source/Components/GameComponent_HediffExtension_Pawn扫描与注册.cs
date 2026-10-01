@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -55,42 +55,14 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 低频兜底：扫描未注册的世界Pawn（caravan中的角色）
-        /// 
-        /// v3.0优化说明：
-        /// 地图上的Pawn已通过 SpawnSetup 事件驱动注册，无需轮询
-        /// 只有世界Pawn（不在任何地图上的caravan角色）需要定期兜底扫描
-        /// 因为它们不经过 SpawnSetup/DeSpawn 流程
-        /// </summary>
-        private void ScanUnregisteredWorldPawns()
-        {
-            if (Find.WorldPawns?.AllPawnsAliveOrDead == null) return;
-
-            foreach (var worldPawn in Find.WorldPawns.AllPawnsAliveOrDead)
-            {
-                if (worldPawn == null || worldPawn.Dead || worldPawn.Destroyed) continue;
-                if (worldPawn.Spawned) continue; // 已在地图上，由SpawnSetup处理
-                if (worldPawn.story?.traits == null) continue;
-
-                bool alreadyRegistered = runtimeInstancesIndex.TryGetValue(worldPawn, out _);
-
-                if (!alreadyRegistered && worldPawn.story.traits.allTraits.Count > 0)
-                {
-                    CachePawn(worldPawn);
-
-                    if (runtimeInstancesIndex.TryGetValue(worldPawn, out var newInstancesSet))
-                    {
-                        foreach (var inst in newInstancesSet)
-                            inst?.Tick(true);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
         /// 检测并注册新Spawn的Pawn（保留兼容性，供 RescanAllPawns 等场景使用）
         /// v3.0后仅用于初始化阶段的全量扫描（FinalizeInit/LoadedGame）
-        /// 正常运行时由 RegisterSinglePawn(事件驱动) + ScanUnregisteredWorldPawns(兜底) 替代
+        /// 正常运行时由 RegisterSinglePawn(事件驱动) 替代
+        ///
+        /// 注：原 ScanUnregisteredWorldPawns 兜底扫描已移除。
+        ///     全局离图冻结闸门（PawnSafetyUtility.IsMountActive）生效后，
+        ///     不在任何地图上的角色（商队/世界Pawn）一律不挂载，
+        ///     回图时由 SpawnSetup 事件触发 RegisterSinglePawn 正常挂载。
         /// </summary>
         private void DetectAndRegisterNewPawns()
         {
@@ -135,8 +107,6 @@ namespace QING_Traits
                     }
                 }
             }
-
-            ScanUnregisteredWorldPawns();
         }
 
         /// <summary>

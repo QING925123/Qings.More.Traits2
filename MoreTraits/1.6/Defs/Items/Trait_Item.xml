@@ -223,7 +223,7 @@
 		<stackLimit>1</stackLimit>
 		<tradeNeverStack>true</tradeNeverStack>
 		<statBases>
-			<MarketValue>3500</MarketValue>
+			<MarketValue>4500</MarketValue>
 		</statBases>
 		<thingCategories>
 			<li>Drugs</li>
@@ -653,7 +653,7 @@
     <useHitPoints>true</useHitPoints>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
-      <MarketValue>50</MarketValue>
+      <MarketValue>80</MarketValue>
       <Mass>0.05</Mass>
       <DeteriorationRate>2.0</DeteriorationRate>
     </statBases>
@@ -680,7 +680,7 @@
     <useHitPoints>true</useHitPoints>
     <statBases>
       <MaxHitPoints>50</MaxHitPoints>
-      <MarketValue>120</MarketValue>
+      <MarketValue>450</MarketValue>
       <Mass>0.03</Mass>
       <DeteriorationRate>1.5</DeteriorationRate>
     </statBases>

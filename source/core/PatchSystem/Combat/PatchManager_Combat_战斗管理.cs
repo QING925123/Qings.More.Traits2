@@ -399,7 +399,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 }
 
                 // 创建临时组件实例来应用效果
-                CompTraitAttackEffect tempComp = new(compProps);
+                CompTraitAttackEffect tempComp = CompTraitAttackEffect.GetFor(compProps);
 
                 // 尝试应用效果（单个特性的效果失败不影响其他特性）
                 try

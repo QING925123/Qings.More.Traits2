@@ -260,6 +260,11 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
 
+            // ✅ 全局离图冻结：角色不在任何地图上时，挂载 / 刷新 / 移除全部冻结
+            //    回图后由 SpawnSetup → RegisterSinglePawn → Tick(true) 立即恢复
+            //    注：HediffComp 的周期逻辑本就依赖原版 Pawn.Tick()，离图时天然不执行
+            if (!pawn.IsMountActive()) return;
+
             if (!isForced)
             {
                 if (Current.ProgramState != ProgramState.Playing)
@@ -295,8 +300,19 @@ namespace QING_Traits
                 {
                     if (isSelfManaged)
                     {
-                        if (!pawn.SafeHasHediff(config.hediffDef))
-                            ApplyToPawn(pawn, config, isForced);
+                        // 修复（共鸣联动）：自管理健康状态若配置了附加条件（NeedsContinuousCheck），
+                        // 也必须遵守条件检查（如生体工厂 QING_STGC 的 requiredColonyTraits 共鸣联动）。
+                        // 原逻辑直接 ApplyToPawn 无条件附加，导致殖民地无联动特性时也错误触发共鸣状态。
+                        // 无条件配置的自管理状态保持原行为（直接附加，由组件自行管理生命周期）。
+                        if (config.NeedsContinuousCheck)
+                        {
+                            HandleSelfEffect(config, isForced, currentTickForTick);
+                        }
+                        else
+                        {
+                            if (!pawn.SafeHasHediff(config.hediffDef))
+                                ApplyToPawn(pawn, config, isForced);
+                        }
                     }
                     else
                     {

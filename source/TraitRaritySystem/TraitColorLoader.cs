@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
@@ -425,9 +425,9 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         public static void ReloadColors()
         {
-            // 清除缓存
+            // 清除缓存（置空引用而非就地Clear，避免与GUI绘制期间读取交错）
             TraitRarityDefCache.Clear();
-            listRarityCache?.Clear();
+            listRarityCache = null;
 
             // 重新应用颜色
             ApplyRaritySettings();

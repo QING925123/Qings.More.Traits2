@@ -97,13 +97,20 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 加载后处理：把便捷字段映射到原版 AbilityDef 字段，使原版 UI/冷却/时长机制直接生效。
+        /// 解析期字段规整（1.6 加载时序警告：此处严禁跨查其他 Def！）。
         /// 
-        /// 映射规则：
+        /// RimWorld 1.6 中 PostLoad 由 DirectXmlToObjectNew 的源生成解析器在
+        /// "逐节点 XML 解析期" 立即调用（调用堆栈：DefFromNodeNew → ParseAndReturnDef → PostLoad）。
+        /// 此刻全部 Def 尚未解析入库，任何 DefDatabase.GetNamed* 查询其他类型 Def 都必然返回 null
+        /// （旧代码在此查询 Ability_Duration/Ability_EffectRadius，导致每次启动刷 4 条 null 警告，
+        /// 且 statBases 静默写入失败）。
+        /// 
+        /// 因此这里只做"不依赖其他 Def"的规整：
         /// 1. targetMode=Self → 自动以自身为目标（targetRequired=false + canTargetSelf=true）
-        /// 2. radius &gt; 0 → 写入 statBases.Ability_EffectRadius（原版 HasAreaOfEffect 依赖它）
-        /// 3. castTimeTicks &gt; 0 → 写入 verbProperties.warmupTime（单位秒）
-        /// 4. durationTimeTicks &gt; 0 → 写入 statBases.Ability_Duration（单位秒）
+        /// 2. castTimeTicks &gt; 0 → 写入 verbProperties.warmupTime（单位秒）
+        /// 
+        /// 需要跨查 StatDef 的映射（radius / durationTimeTicks → statBases）
+        /// 已迁移到 ResolveReferences()（全部 Def 入库并完成跨引用回填后才执行）。
         /// </summary>
         public override void PostLoad()
         {
@@ -137,22 +144,43 @@ namespace QING_Traits
                 }
             }
 
-            // AoE 半径：写入原版 Ability_EffectRadius，让原版 AoE 目标展开机制生效
-            if (radius > 0f)
-            {
-                SetStatBase(StatDefOf.Ability_EffectRadius, radius);
-            }
-
             // 施法前摇：写入 verbProperties.warmupTime（秒）
+            // 仅涉及本 Def 自身字段，不跨查其他 Def，可安全在解析期执行
             if (castTimeTicks > 0)
             {
                 verbProperties.warmupTime = castTimeTicks / 60f;
+            }
+        }
+
+        /// <summary>
+        /// 引用解析阶段的 statBases 映射（跨 Def 查询的官方安全时机）。
+        /// 
+        /// 由 DefDatabase&lt;T&gt;.ResolveAllReferences 在 PlayDataLoader.DoPlayLoad 流程中
+        /// "全部 Def 入库 → XML 跨引用回填 → DefOf 重绑定" 完成之后统一调用，
+        /// 此时从 DefDatabase 查询任何 StatDef 都必然有效。
+        /// 
+        /// 映射规则：
+        /// 1. radius &gt; 0 → 写入 statBases.Ability_EffectRadius（原版 HasAreaOfEffect 依赖它）
+        /// 2. durationTimeTicks &gt; 0 → 写入 statBases.Ability_Duration（单位秒）
+        /// 
+        /// 此时 XML 手写的 &lt;statBases&gt; 已完成跨引用回填，SetStatBase 的
+        /// "同名覆盖、否则新增"逻辑可与手写配置正确共存。
+        /// 框架会对 DefDatabase&lt;QING_AbilityDef&gt; 单独解析一次，不会与 AbilityDef 基类重复执行。
+        /// </summary>
+        public override void ResolveReferences()
+        {
+            base.ResolveReferences();
+
+            // AoE 半径：写入原版 Ability_EffectRadius，让原版 AoE 目标展开机制生效
+            if (radius > 0f)
+            {
+                SetStatBase(DefDatabase<StatDef>.GetNamedSilentFail("Ability_EffectRadius"), radius);
             }
 
             // 持续时长：写入原版 Ability_Duration（秒）
             if (durationTimeTicks > 0)
             {
-                SetStatBase(StatDefOf.Ability_Duration, durationTimeTicks / 60f);
+                SetStatBase(DefDatabase<StatDef>.GetNamedSilentFail("Ability_Duration"), durationTimeTicks / 60f);
             }
         }
 

@@ -143,23 +143,31 @@
 
 	<!-- 生体发电机 / Bio Generator -->
 	<QING_BioGenerator_SelectPawn>Select Colonist</QING_BioGenerator_SelectPawn>
-	<QING_BioGenerator_SelectPawnDesc>Select a colonist to be loaded into the bio generator. While inside, physiological needs are suspended and power is generated based on trait rarity.</QING_BioGenerator_SelectPawnDesc>
+	<QING_BioGenerator_SelectPawnDesc>Select a colonist, prisoner or slave to be loaded into the bio generator. While inside, physiological needs are suspended and power is generated based on trait rarity. Prisoners and downed pawns cannot walk in by themselves and must be carried by a hauler.</QING_BioGenerator_SelectPawnDesc>
 	<QING_BioGenerator_Eject>Eject</QING_BioGenerator_Eject>
 	<QING_BioGenerator_EjectDesc>Eject the colonist inside, removing stasis and applying cryptosleep sickness.</QING_BioGenerator_EjectDesc>
-	<QING_BioGenerator_ColonistOnly>Only colonists can use the bio generator.</QING_BioGenerator_ColonistOnly>
+	<QING_BioGenerator_ColonistOnly>Only colonists, colony prisoners or slaves can use the bio generator.</QING_BioGenerator_ColonistOnly>
 	<QING_BioGenerator_Occupant>Occupant: {0}</QING_BioGenerator_Occupant>
 	<QING_BioGenerator_PowerOutput>Estimated Power Output: {0}W</QING_BioGenerator_PowerOutput>
-	<QING_BioGenerator_Empty>Empty - Load a colonist to generate power</QING_BioGenerator_Empty>
+	<QING_BioGenerator_Empty>Empty - Load a colonist, prisoner or slave to generate power</QING_BioGenerator_Empty>
+	<QING_BioGenerator_WaitingForCarrier>Waiting for a hauler to load {0} into the generator</QING_BioGenerator_WaitingForCarrier>
+	<QING_BioGenerator_CancelLoad>Cancel Load</QING_BioGenerator_CancelLoad>
+	<QING_BioGenerator_CancelLoadDesc>Cancel the currently selected pawn. If a hauler is already on the way, it will be aborted immediately and the pawn will be put down.</QING_BioGenerator_CancelLoadDesc>
+	<QING_BioGenerator_LoadCancelled>The selected pawn has been cancelled</QING_BioGenerator_LoadCancelled>
 
 	<!-- Basic Bio Battery -->
-	<QING_BasicBioBattery_ColonistOnly>Only colonists can use the basic bio battery.</QING_BasicBioBattery_ColonistOnly>
+	<QING_BasicBioBattery_ColonistOnly>Only colonists, colony prisoners or slaves can use the basic bio battery.</QING_BasicBioBattery_ColonistOnly>
 	<QING_BasicBioBattery_Occupant>Occupant: {0}</QING_BasicBioBattery_Occupant>
 	<QING_BasicBioBattery_PowerOutput>Estimated Power Output: {0}W</QING_BasicBioBattery_PowerOutput>
-	<QING_BasicBioBattery_Empty>Empty - Load a colonist to generate power</QING_BasicBioBattery_Empty>
+	<QING_BasicBioBattery_Empty>Empty - Load a colonist, prisoner or slave to generate power</QING_BasicBioBattery_Empty>
 	<QING_BasicBioBattery_SelectPawn>Select Pawn</QING_BasicBioBattery_SelectPawn>
-	<QING_BasicBioBattery_SelectPawnDesc>Select a colonist to load into the battery</QING_BasicBioBattery_SelectPawnDesc>
+	<QING_BasicBioBattery_SelectPawnDesc>Select a colonist, prisoner or slave to load into the battery. Prisoners and downed pawns cannot walk in by themselves and must be carried by a hauler.</QING_BasicBioBattery_SelectPawnDesc>
 	<QING_BasicBioBattery_Eject>Eject</QING_BasicBioBattery_Eject>
 	<QING_BasicBioBattery_EjectDesc>Eject the colonist from the battery</QING_BasicBioBattery_EjectDesc>
+	<QING_BasicBioBattery_WaitingForCarrier>Waiting for a hauler to load {0} into the battery</QING_BasicBioBattery_WaitingForCarrier>
+	<QING_BasicBioBattery_CancelLoad>Cancel Load</QING_BasicBioBattery_CancelLoad>
+	<QING_BasicBioBattery_CancelLoadDesc>Cancel the currently selected pawn. If a hauler is already on the way, it will be aborted immediately and the pawn will be put down.</QING_BasicBioBattery_CancelLoadDesc>
+	<QING_BasicBioBattery_LoadCancelled>The selected pawn has been cancelled</QING_BasicBioBattery_LoadCancelled>
 
 	<!-- Bio Stasis Hediff -->
 	<QING_BioGeneratorStasis.label>Bio Stasis</QING_BioGeneratorStasis.label>
@@ -201,7 +209,7 @@
 	<QING_GlossaryBook_ReadLabel>Read</QING_GlossaryBook_ReadLabel>
 	<QING_GlossaryBook_ReadDesc>Open the glossary book to view term explanations and mod info</QING_GlossaryBook_ReadDesc>
 
-	<!-- Stackable State Demo: Level Trigger Messages -->
-	<QING_StackMark_Level3>{0}'s Stack Mark has reached level 3 - combat instincts awaken!</QING_StackMark_Level3>
-	<QING_StackMark_Level5>{0}'s Stack Mark has reached max level - the power of the war god fully awakens!</QING_StackMark_Level5>
+	<!-- Everlasting Starlight / Stardust: level trigger messages -->
+	<QING_Stardust_Level3>{0}'s gathered stardust has condensed to level 3 - the starlight power awakens!</QING_Stardust_Level3>
+	<QING_Stardust_Level5>{0}'s gathered stardust has reached full condensation - the glory of the old world rekindles!</QING_Stardust_Level5>
 </LanguageData>

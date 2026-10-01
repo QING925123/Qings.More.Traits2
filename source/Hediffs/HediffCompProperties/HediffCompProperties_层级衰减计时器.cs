@@ -28,7 +28,17 @@ namespace QING_Traits
         public IntRange ticksPerLevel = new IntRange(60000, 60000);
 
         /// <summary>
+        /// 升层后「延迟多久才开始逐层衰减」（tick，60=1秒 2500=1小时 60000=1天）。
+        /// IntRange：支持固定值（单数字）或随机区间（min~max），每次升层重新抽取。
+        /// 语义：延迟期间不消耗 ticksPerLevel，延迟结束后才开始本层倒计时。
+        /// 用于表达「脱战后一段时间才开始掉层」这类战斗态衰减。
+        /// 默认 0 = 立即开始倒计时（保持旧行为，现有 XML 无需改动）。
+        /// </summary>
+        public IntRange decayDelayTicks = new IntRange(0, 0);
+
+        /// <summary>
         /// 是否在健康标签括号中显示剩余时间（默认 true）
+        /// 显示的是「延迟 + 本层剩余」的总时长。
         /// </summary>
         public bool showRemainingTime = true;
 

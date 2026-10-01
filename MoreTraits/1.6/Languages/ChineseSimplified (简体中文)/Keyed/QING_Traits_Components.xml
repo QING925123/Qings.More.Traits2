@@ -183,24 +183,7 @@
 
 	<!-- 护盾破裂效果翻译（v3.0 新增） -->
 	<QING_Shield_BreakEffects>破裂效果</QING_Shield_BreakEffects>
-	<QING_Shield_ExtinguishExplosion>灭火泡沫爆炸（半径 {0}）</QING_Shield_ExtinguishExplosion>
-	<QING_Shield_SmokeExplosion>致盲烟雾爆炸（半径 {0}）</QING_Shield_SmokeExplosion>
-	<QING_Shield_EmpExplosion>EMP爆炸（半径 {0}）</QING_Shield_EmpExplosion>
-	<QING_Shield_ConvertRitualIdeo>转换为仪式文化</QING_Shield_ConvertRitualIdeo>
-	<QING_Shield_GiveRandomInspiration>获得随机灵感</QING_Shield_GiveRandomInspiration>
-	<QING_Shield_CustomEffect>自定义效果: {0}</QING_Shield_CustomEffect>
-	<QING_Shield_ApplyHediff>施加状态: {0}</QING_Shield_ApplyHediff>
-	<QING_Shield_MoodEffect>心情: {0} (x{1})</QING_Shield_MoodEffect>
-	<QING_Shield_SpawnItem>生成物品: {0} x{1}</QING_Shield_SpawnItem>
-	<QING_Shield_TriggerIncident>触发事件: {0}</QING_Shield_TriggerIncident>
-	<QING_Shield_RestorePsyfocus>恢复精神力</QING_Shield_RestorePsyfocus>
-	<QING_Shield_RefreshCooldown>刷新技能冷却</QING_Shield_RefreshCooldown>
-	<QING_Shield_FactionGoodwill>阵营好感度 {0}</QING_Shield_FactionGoodwill>
-	<QING_Shield_DevelopmentPoints>发展点数 +{0}</QING_Shield_DevelopmentPoints>
-	<QING_Shield_SkillBoost>技能提升 +{0}</QING_Shield_SkillBoost>
-	<QING_Shield_AnomalyResearch>异常研究 +{0}</QING_Shield_AnomalyResearch>
-	<QING_Shield_PlantMature>植物催熟 (半径 {0})</QING_Shield_PlantMature>
-	<QING_Shield_Unknown>未知</QING_Shield_Unknown>
+	<!-- 奖励类型词条已统一移入 QING_RewardLabels.xml -->
 
 	
 	

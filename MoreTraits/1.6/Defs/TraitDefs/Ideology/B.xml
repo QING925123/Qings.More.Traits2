@@ -81,7 +81,7 @@
 			<li>Social</li>
 		</requiredWorkTags>
 	</TraitDef>
-	<!-- ======== 激进思想 ======== -->
+
 	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>QING_JJSX</defName>
 		<forcedPassions>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 using Verse.Sound;
 using RimWorld;
 
@@ -23,7 +24,22 @@ namespace QING_Traits
         {
             if (rewards == null || selfPawn == null) return;
             Map map = selfPawn.Spawned ? selfPawn.MapHeld : null;
-            ExecuteRewardList(rewards, selfPawn, selfPawn, map, damageAmount);
+            ExecuteRewardList(rewards, selfPawn, selfPawn, map, damageAmount, null);
+        }
+
+        /// <summary>
+        /// 简化版奖励执行入口（带攻击者上下文）：健康状态组件专用
+        /// 在 ExecuteRewardListSimple 基础上注入 attacker，供 rewards 中 target=Attacker/LastAttacker 使用
+        /// </summary>
+        /// <param name="rewards">奖励配置列表</param>
+        /// <param name="selfPawn">自身Pawn（作为traitHolder和organizer）</param>
+        /// <param name="attacker">伤害来源Pawn（可为null，null时 Attacker 目标解析为空）</param>
+        /// <param name="damageAmount">可选：上下文实际伤害量（伤害触发器传入，用于hediffDurationPerDamage计算；其余场景传0或省略即可）</param>
+        public static void ExecuteRewardListSimpleWithAttacker(List<TraitRewardConfig> rewards, Pawn selfPawn, Pawn attacker, float damageAmount = 0f)
+        {
+            if (rewards == null || selfPawn == null) return;
+            Map map = selfPawn.Spawned ? selfPawn.MapHeld : null;
+            ExecuteRewardList(rewards, selfPawn, selfPawn, map, damageAmount, null, attacker);
         }
 
         /// <summary>
@@ -34,7 +50,7 @@ namespace QING_Traits
         /// <param name="organizer">组织/发起者pawn</param>
         /// <param name="map">地图实例</param>
         /// <param name="damageAmount">可选：上下文实际伤害量（伤害触发器专属；其余场景传0即可）</param>
-        public static void ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f)
+        public static void ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f, IEnumerable<Pawn> ritualParticipants = null, Pawn attacker = null)
         {
             if (rewards == null) return;
 
@@ -50,7 +66,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var targets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteHediffReward(reward, targets, traitHolder, damageAmount);
                             break;
 
@@ -58,7 +74,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var moodTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteMoodReward(reward, moodTargets);
                             break;
 
@@ -79,7 +95,7 @@ namespace QING_Traits
                                 ? []
                                 : ResolveTargets(reward.target, traitHolder, organizer, map,
                                     reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                    reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteSkillBoostReward(reward, skillTargets);
                             break;
 
@@ -107,12 +123,11 @@ namespace QING_Traits
                             ExecuteCustomReward(reward, traitHolder);
                             break;
 
-                        // ===== 健康状态组件扩展奖励类型分支 =====
                         case TraitRewardType.HediffRemove:
                             if (reward.target == TraitRewardTarget.None) break;
                             var removeTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteHediffRemoveReward(reward, removeTargets);
                             break;
 
@@ -124,7 +139,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var abilityTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteAbilityGiveReward(reward, abilityTargets);
                             break;
 
@@ -148,7 +163,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var healTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteHealReward(reward, healTargets);
                             break;
 
@@ -156,16 +171,15 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var hemoTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteHemogenGainReward(reward, hemoTargets);
                             break;
 
-                        // ===== 事件计数器扩展奖励类型分支 =====
                         case TraitRewardType.TraitGive:
                             if (reward.target == TraitRewardTarget.None) break;
                             var traitTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteTraitGiveReward(reward, traitTargets);
                             break;
 
@@ -173,7 +187,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var traitRemoveTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteTraitRemoveReward(reward, traitRemoveTargets);
                             break;
 
@@ -181,7 +195,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var geneTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteGeneGiveReward(reward, geneTargets);
                             break;
 
@@ -189,7 +203,7 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var geneRandomTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteGeneRandomReward(reward, geneRandomTargets);
                             break;
 
@@ -205,12 +219,11 @@ namespace QING_Traits
                             ExecuteNextStageReward(reward, traitHolder);
                             break;
 
-                        // ===== 周期性效果组件扩展奖励类型 =====
                         case TraitRewardType.Inspiration:
                             if (reward.target == TraitRewardTarget.None) break;
                             var inspTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteInspirationReward(reward, inspTargets);
                             break;
 
@@ -218,235 +231,21 @@ namespace QING_Traits
                             if (reward.target == TraitRewardTarget.None) break;
                             var honorTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
+                                reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteHonorReward(reward, honorTargets);
                             break;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    LogUtil.Error($"[QING_Traits] 奖励执行异常 (类型: {reward.rewardType}): {ex.Message}\n{ex.StackTrace}");
-                }
-            }
-        }
 
-        /// <summary>
-        /// 带完整参与者列表的奖励执行重载
-        /// 当 target=AllParticipants 时，使用传入的 participants 列表而非默认推断
-        /// </summary>
-        public static void ExecuteRewardListWithParticipants(
-            List<TraitRewardConfig> rewards,
-            Pawn traitHolder,
-            Pawn organizer,
-            Map map,
-            List<Pawn> ritualParticipants)
-        {
-            if (rewards == null) return;
-
-            foreach (var reward in rewards)
-            {
-                if (reward == null || !reward.IsValid) continue;
-
-                try
-                {
-                    switch (reward.rewardType)
-                    {
-                        case TraitRewardType.Hediff:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var targets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteHediffReward(reward, targets);
+                        // ===== 尸体/死亡类奖励（死亡效果管理器专用场景，其余组件调用时同样安全）=====
+                        // 这两者都以「尸体」为唯一资源，谁先消耗谁生效，后来者静默跳过：
+                        //   CorpseRise 经 ResurrectionUtility.TryResurrect 消耗尸体（corpse.InnerPawn=null + Destroy）
+                        //   Divide     末尾 corpse.Destroy()
+                        // 因此同一奖励列表里两者共存不会冲突，但推荐把 CorpseRise 写在 Divide 之前。
+                        case TraitRewardType.CorpseRise:
+                            ExecuteCorpseRiseReward(reward, traitHolder);
                             break;
 
-                        case TraitRewardType.Mood:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var moodTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteMoodReward(reward, moodTargets);
-                            break;
-
-                        case TraitRewardType.SpawnItem:
-                            ExecuteSpawnItemReward(reward, traitHolder, organizer, map);
-                            break;
-
-                        case TraitRewardType.Incident:
-                            ExecuteIncidentReward(reward, map);
-                            break;
-
-                        case TraitRewardType.DevelopmentPoints:
-                            ExecuteDevelopmentPointsReward(reward, traitHolder);
-                            break;
-
-                        case TraitRewardType.SkillBoost:
-                            var skillTargets = reward.target == TraitRewardTarget.None
-                                ? []
-                                : (reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                    ? ritualParticipants
-                                    : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                        reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                        reward.affectOrganicsOnly, reward.affectIncludeSelf));
-                            ExecuteSkillBoostReward(reward, skillTargets);
-                            break;
-
-                        case TraitRewardType.AnomalyResearch:
-                            ExecuteAnomalyResearchReward(reward, traitHolder);
-                            break;
-
-                        case TraitRewardType.PlantMatureAll:
-                            ExecutePlantMatureAllReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.FactionGoodwill:
-                            ExecuteFactionGoodwillReward(reward);
-                            break;
-
-                        case TraitRewardType.AbilityCooldownRefresh:
-                            ExecuteAbilityCooldownRefreshReward(traitHolder);
-                            break;
-
-                        case TraitRewardType.PsyfocusRestore:
-                            ExecutePsyfocusRestoreReward(traitHolder);
-                            break;
-
-                        case TraitRewardType.Custom:
-                            ExecuteCustomReward(reward, traitHolder);
-                            break;
-
-                        // ===== 健康状态组件扩展奖励类型分支 =====
-                        case TraitRewardType.HediffRemove:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var removeTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteHediffRemoveReward(reward, removeTargets);
-                            break;
-
-                        case TraitRewardType.Explosion:
-                            ExecuteExplosionReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.AbilityGive:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var abilityTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteAbilityGiveReward(reward, abilityTargets);
-                            break;
-
-                        case TraitRewardType.SoundPlay:
-                            ExecuteSoundPlayReward(reward, traitHolder);
-                            break;
-
-                        case TraitRewardType.VisualEffect:
-                            ExecuteVisualEffectReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.HediffInRadius:
-                            ExecuteHediffInRadiusReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.MoodInRadius:
-                            ExecuteMoodInRadiusReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.Heal:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var healTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteHealReward(reward, healTargets);
-                            break;
-
-                        case TraitRewardType.HemogenGain:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var hemoTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteHemogenGainReward(reward, hemoTargets);
-                            break;
-
-                        // ===== 事件计数器扩展奖励类型分支 =====
-                        case TraitRewardType.TraitGive:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var traitTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteTraitGiveReward(reward, traitTargets);
-                            break;
-
-                        case TraitRewardType.TraitRemove:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var traitRemoveTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteTraitRemoveReward(reward, traitRemoveTargets);
-                            break;
-
-                        case TraitRewardType.GeneGive:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var geneTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteGeneGiveReward(reward, geneTargets);
-                            break;
-
-                        case TraitRewardType.GeneRandom:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var geneRandomTargets = reward.target == TraitRewardTarget.AllParticipants && ritualParticipants != null
-                                ? ritualParticipants
-                                : ResolveTargets(reward.target, traitHolder, organizer, map,
-                                    reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                    reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteGeneRandomReward(reward, geneRandomTargets);
-                            break;
-
-                        case TraitRewardType.Weather:
-                            ExecuteWeatherReward(reward, traitHolder, map);
-                            break;
-
-                        case TraitRewardType.WeaponUpgrade:
-                            ExecuteWeaponUpgradeReward(reward, traitHolder);
-                            break;
-
-                        case TraitRewardType.NextStage:
-                            ExecuteNextStageReward(reward, traitHolder);
-                            break;
-
-                        // ===== 周期性效果组件扩展奖励类型 =====
-                        case TraitRewardType.Inspiration:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var inspTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
-                                reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteInspirationReward(reward, inspTargets);
-                            break;
-
-                        case TraitRewardType.Honor:
-                            if (reward.target == TraitRewardTarget.None) break;
-                            var honorTargets = ResolveTargets(reward.target, traitHolder, organizer, map,
-                                reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
-                                reward.affectOrganicsOnly, reward.affectIncludeSelf);
-                            ExecuteHonorReward(reward, honorTargets);
+                        case TraitRewardType.Divide:
+                            ExecuteDivideReward(reward, traitHolder);
                             break;
                     }
                 }
@@ -470,15 +269,15 @@ namespace QING_Traits
         {
             if (reward.hediffDef == null || targets == null) return;
 
-            // ===== 目标身体部位解析（事件计数器专属；null=全身） =====
-            BodyPartRecord targetBodyPart = null;
-            if (reward.hediffTargetBodyPart != null && targets.Count > 0)
+            // ===== 固定身体部位解析（配置了 hediffTargetBodyPart 且非随机模式时生效；null=全身） =====
+            BodyPartRecord fixedBodyPart = null;
+            if (!reward.hediffRandomBodyPart && reward.hediffTargetBodyPart != null && targets.Count > 0)
             {
                 // 用第一个活着的目标解析 BodyPartRecord（身体结构同种族内一致）
                 foreach (var firstAlive in targets)
                 {
                     if (firstAlive == null || firstAlive.Dead || firstAlive.RaceProps?.body == null) continue;
-                    targetBodyPart = firstAlive.RaceProps.body.AllParts.FirstOrDefault(p => p.def == reward.hediffTargetBodyPart);
+                    fixedBodyPart = firstAlive.RaceProps.body.AllParts.FirstOrDefault(p => p.def == reward.hediffTargetBodyPart);
                     break;
                 }
             }
@@ -502,6 +301,11 @@ namespace QING_Traits
             foreach (var target in targets)
             {
                 if (target == null || target.Dead || target.health == null) continue;
+
+                // ===== 部位解析：随机模式按目标各自随机一个部位，否则沿用固定部位 =====
+                BodyPartRecord targetBodyPart = reward.hediffRandomBodyPart
+                    ? PickRandomBodyPart(target, reward.hediffRandomBodyPartOuterOnly)
+                    : fixedBodyPart;
 
                 // 查找已有同名Hediff（按BodyPart过滤：配置了部位则要求匹配该部位）
                 Hediff existingHediff = null;
@@ -584,6 +388,31 @@ namespace QING_Traits
 
                 target.health.AddHediff(newHediff);
             }
+        }
+
+        /// <summary>
+        /// 为指定目标随机抽取一个身体部位（蓄水池抽样，零 List 分配）。
+        /// outerOnly=true 时只从外部部位中抽取（排除内脏/大脑等）；始终排除已缺失的部位。
+        /// 无可用部位时返回 null（退化为全身）。
+        /// </summary>
+        private static BodyPartRecord PickRandomBodyPart(Pawn pawn, bool outerOnly)
+        {
+            if (pawn?.RaceProps?.body == null || pawn.health?.hediffSet == null) return null;
+
+            BodyPartRecord picked = null;
+            int seen = 0;
+            foreach (BodyPartRecord part in pawn.RaceProps.body.AllParts)
+            {
+                // 只取外部部位（排除内脏/大脑等）
+                if (outerOnly && part.depth != BodyPartDepth.Outside) continue;
+                // 排除已缺失的部位
+                if (pawn.health.hediffSet.PartIsMissing(part)) continue;
+
+                seen++;
+                // 蓄水池抽样：以 1/seen 的概率替换已选中的部位
+                if (Rand.Range(0, seen) == 0) picked = part;
+            }
+            return picked;
         }
 
         private static void ExecuteMoodReward(TraitRewardConfig reward, List<Pawn> targets)
@@ -733,12 +562,17 @@ namespace QING_Traits
             }
             else
             {
+                // 优先使用显式配置的类别；未配置则使用事件自身类别（而非固定 ThreatSmall）
+                // 说明：非威胁类事件（如 VisitorGroup 的 FactionArrival）其类别 needsParmsPoints=false，
+                //       DefaultParmsNow 不会填充点数（保持 -1），事件便会走原版自带逻辑（点数<0 时使用自带点数曲线），
+                //       避免误用随财富膨胀的 DefaultThreatPointsNow 导致后期访客上百。
                 IncidentCategoryDef categoryDef = null;
                 if (!string.IsNullOrEmpty(reward.incidentCategory))
                 {
                     categoryDef = DefDatabase<IncidentCategoryDef>.GetNamedSilentFail(reward.incidentCategory);
                 }
-                categoryDef ??= IncidentCategoryDefOf.ThreatSmall;
+                // 事件自身类别可能为 null，兜底 ThreatSmall 防止 DefaultParmsNow 空引用
+                categoryDef ??= incident.category ?? IncidentCategoryDefOf.ThreatSmall;
 
                 incidentParms = StorytellerUtility.DefaultParmsNow(categoryDef, map);
             }
@@ -747,6 +581,12 @@ namespace QING_Traits
             if (reward.incidentPoints > 0f)
             {
                 incidentParms.points = reward.incidentPoints;
+            }
+
+            // 点数上限：防止后期殖民地财富膨胀导致事件规模失控（如访客上百人），-1=不限制
+            if (reward.incidentPointsMax > 0f && incidentParms.points > reward.incidentPointsMax)
+            {
+                incidentParms.points = reward.incidentPointsMax;
             }
 
             Find.Storyteller.TryFire(new FiringIncident(incident, null, incidentParms));
@@ -1196,7 +1036,7 @@ namespace QING_Traits
                     }
                     break;
 
-                // ==================== 护盾破裂专属效果 ====================
+                // ==================== 通用自定义效果（原护盾破裂专属，任意组件可通过 Custom 奖励使用） ====================
 
                 case "QING_ExtinguishExplosion":
                     // 灭火泡沫爆炸：扑灭范围内火焰 + 生成泡沫污渍
@@ -1212,7 +1052,50 @@ namespace QING_Traits
                     // EMP爆炸：瘫痪机械族与能量护盾
                     ExecuteEmpExplosion(traitHolder, reward.radius > 0f ? reward.radius : 3f);
                     break;
+
+                case "QING_GenerateRandomQuest":
+                    // 清剿令(密文猎手)：生成一个自然随机任务
+                    ExecuteGenerateRandomQuestReward(reward, traitHolder);
+                    break;
             }
+        }
+
+        /// <summary>
+        /// 生成自然随机任务奖励（清剿令/密文猎手专用 Custom 效果）
+        /// 复用原版自然随机任务选择器：从全库（原版+DLC+本Mod投放）按权重抽取一个可运行任务，
+        /// 生成后任务系统会自动弹出"任务到达"信件（QuestUtility 内部处理，无需额外 UI 文本）。
+        /// </summary>
+        private static void ExecuteGenerateRandomQuestReward(TraitRewardConfig reward, Pawn traitHolder)
+        {
+            // 防御性空值检查：持有者必须存在且位于某个地图上
+            if (traitHolder == null || traitHolder.MapHeld == null) return;
+
+            Map map = traitHolder.MapHeld;
+
+            // 任务点数：默认取当前叙事者威胁点数，与自然随机任务难度曲线一致
+            float points = reward.questPoints > 0f
+                ? reward.questPoints
+                : StorytellerUtility.DefaultThreatPointsNow(map);
+
+            // 从自然随机任务池中按权重选择一个当前可运行的任务（含本Mod投放任务；关闭开关的任务权重为0不会被选中）
+            QuestScriptDef chosen = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, map);
+            if (chosen == null)
+            {
+                LogUtil.Warning("[QING_Traits] 清剿令译解：当前没有可生成的自然随机任务，本次触发落空。");
+                return;
+            }
+
+            // 生成任务并加入任务管理器
+            Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(chosen, points);
+            if (quest == null) return;
+
+            // 非隐藏任务且定义允许时，发送"任务到达"信件（原版机制，自动本地化）
+            if (!quest.hidden && chosen.sendAvailableLetter)
+            {
+                QuestUtility.SendLetterQuestAvailable(quest);
+            }
+
+            LogUtil.Message($"[QING_Traits] 清剿令译解成功：为殖民地生成了随机任务 {chosen.defName} (points={points:F0})");
         }
 
         #endregion
@@ -1364,6 +1247,8 @@ namespace QING_Traits
 
         /// <summary>
         /// 播放音效奖励：在指定目标位置播放一次性音效
+        /// 【防御】sustainer（持续音效）不能直接 PlayOneShot（原版会报错）。
+        ///         改用 TrySpawnSustainer：创建时会先播放其 sustainStartSound（如果有），随后立即 End 主体，等效一次性反馈音。
         /// </summary>
         private static void ExecuteSoundPlayReward(TraitRewardConfig reward, Pawn traitHolder)
         {
@@ -1371,8 +1256,19 @@ namespace QING_Traits
 
             try
             {
+                TargetInfo targetInfo = new TargetInfo(traitHolder.Position, traitHolder.MapHeld, false);
+
+                // 持续音效不能作为 one-shot 播放
+                if (reward.soundDef.sustain)
+                {
+                    Sustainer sustainer = reward.soundDef.TrySpawnSustainer(SoundInfo.InMap(targetInfo, MaintenanceType.PerFrame));
+                    // 一次性反馈场景不需要持续主体：创建即已播放 start 音效，立刻结束主体即可
+                    sustainer?.End();
+                    return;
+                }
+
                 // 参考HediffComp_伤害触发器 / 护盾系统：直接传 TargetInfo 即可
-                reward.soundDef.PlayOneShot(new TargetInfo(traitHolder.Position, traitHolder.MapHeld, false));
+                reward.soundDef.PlayOneShot(targetInfo);
             }
             catch (Exception ex)
             {
@@ -1545,7 +1441,7 @@ namespace QING_Traits
                     if (things[i] is not Pawn p) continue;
                     if (p == null || p.Dead) continue;
                     if (!reward.affectIncludeSelf && p == traitHolder) continue;
-                    if (reward.affectOrganicsOnly && p.RaceProps.IsMechanoid) continue;
+                    if (!PassesOrganicsFilter(p, reward.affectOrganicsOnly)) continue;
 
                     bool shouldAffect = true;
                     bool isEnemy = p.Faction != null && p.Faction.HostileTo(Faction.OfPlayer);
@@ -1814,11 +1710,44 @@ namespace QING_Traits
                 {
                     Trait trait = new(reward.traitDef, reward.traitDegree);
                     target.story.traits.GainTrait(trait);
+
+                    // 技能等级：原版 TraitSet.GainTrait 不处理 skillGains。
+                    // 原版只在两处显式应用：生成期（PawnGenerator.FinalLevelOfSkill 把它算进初始等级公式）
+                    // 与成长时刻（ChoiceLetter_GrowthMoment 在 GainTrait 之后调用 ApplySkillGainFromTrait）。
+                    // 运行期通过事件/奖励获得特性，必须与"成长时刻"保持一致，否则特性标注的技能加成不生效，
+                    // 而移除侧（特性移除剂/特性提取剂/角色编辑器）会照常扣减，表现为"删除时倒扣本来有的技能等级"。
+                    TraitUtility.ApplySkillGainFromTrait(target, trait);
+
+                    // 强制热情：原版同样不由 GainTrait 处理，这里与模组既有约定保持一致
+                    // （角色编辑器补丁 / 特性提取剂均为"只提升一层热情，上限 Major"）
+                    ApplyForcedPassions(target, trait);
+
                     LogUtil.Message($"[QING_Traits] 特性获得: {target.LabelShort} - {reward.traitDef.label} (degree={reward.traitDegree})");
                 }
                 catch (Exception ex)
                 {
                     LogUtil.Warning($"[QING_Traits] 特性给予异常 ({target?.LabelShort ?? "null"}): {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 为目标应用特性配置的强制热情（forcedPassions）。
+        /// 规则与角色编辑器补丁的 AddForcedPassions 保持一致：
+        /// 只提升一层热情、上限 Passion.Major，避免覆盖玩家已有的更高热情。
+        /// </summary>
+        private static void ApplyForcedPassions(Pawn pawn, Trait trait)
+        {
+            if (pawn?.skills == null || trait?.def?.forcedPassions == null) return;
+
+            foreach (var skillDef in trait.def.forcedPassions)
+            {
+                if (skillDef == null) continue;
+
+                SkillRecord skill = pawn.skills.GetSkill(skillDef);
+                if (skill != null && skill.passion < Passion.Major)
+                {
+                    skill.passion++;
                 }
             }
         }
@@ -2245,7 +2174,9 @@ namespace QING_Traits
             bool affectEnemiesOnly = false,
             bool affectAlliesOnly = false,
             bool affectOrganicsOnly = false,
-            bool affectIncludeSelf = false)
+            bool affectIncludeSelf = false,
+            IEnumerable<Pawn> ritualParticipants = null,
+            Pawn attacker = null)
         {
             var result = new List<Pawn>();
 
@@ -2265,10 +2196,19 @@ namespace QING_Traits
                     break;
 
                 case TraitRewardTarget.AllParticipants:
-                    if (traitHolder != null)
-                        result.Add(traitHolder);
-                    if (organizer != null && organizer != traitHolder)
-                        result.Add(organizer);
+                    // 如果有仪式参与者列表，则包含所有参与者
+                    if (ritualParticipants != null && ritualParticipants.Any())
+                    {
+                        result.AddRange(ritualParticipants.Where(p => p != null && !p.Dead));
+                    }
+                    else
+                    {
+                        // 回退逻辑：只包含特性持有者和组织者
+                        if (traitHolder != null)
+                            result.Add(traitHolder);
+                        if (organizer != null && organizer != traitHolder)
+                            result.Add(organizer);
+                    }
                     break;
 
                 case TraitRewardTarget.AllColonists:
@@ -2306,9 +2246,16 @@ namespace QING_Traits
                     break;
 
                 case TraitRewardTarget.Attacker:
+                    // 攻击者：由调用方（如伤害触发器）注入，此处返回该攻击者
+                    // 应用 affectOrganicsOnly：排除机械族等无机生命（酸血反伤不应让机械体中毒）
+                    if (attacker != null && !attacker.Dead && PassesOrganicsFilter(attacker, affectOrganicsOnly))
+                        result.Add(attacker);
+                    break;
+
                 case TraitRewardTarget.LastAttacker:
-                    // 注：Attacker/LastAttacker 需调用方通过上下文注入，
-                    // 此处返回空列表，实际使用时请调用 ResolveTargetsWithAttacker 重载
+                    // 最近一次攻击者：同攻击者上下文（伤害触发器等场景下与本次攻击者一致）
+                    if (attacker != null && !attacker.Dead && PassesOrganicsFilter(attacker, affectOrganicsOnly))
+                        result.Add(attacker);
                     break;
             }
 
@@ -2346,7 +2293,7 @@ namespace QING_Traits
                     if (things[i] is not Pawn p) continue;
                     if (p == null || p.Dead) continue;
                     if (!includeSelf && p == centerPawn) continue;
-                    if (organicsOnly && p.RaceProps.IsMechanoid) continue;
+                    if (!PassesOrganicsFilter(p, organicsOnly)) continue;
 
                     bool isHostileToPlayer = p.Faction != null && p.Faction.HostileTo(playerFaction);
                     bool isAllyToPlayer = p.Faction != null && !p.Faction.HostileTo(playerFaction) && p.Faction != playerFaction;
@@ -2361,9 +2308,312 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 有机生物过滤：organicsOnly 为 true 时排除无机生命（机械族等，RaceProps.IsFlesh 为 false）。
+        /// 统一供范围目标与 Attacker/LastAttacker 目标使用。
+        /// </summary>
+        private static bool PassesOrganicsFilter(Pawn pawn, bool organicsOnly)
+        {
+            if (!organicsOnly) return true;
+            if (pawn?.RaceProps == null) return true;
+            return pawn.RaceProps.IsFlesh;
+        }
+
         #endregion
 
         #region ==================== 工具方法 ====================
+
+        /// <summary>
+        /// 解析特性在界面上的显示名称（供奖励描述与日志共用）
+        /// RimWorld 的特性名称存放在 degreeDatas 中，TraitDef 顶层 label 常常为空，
+        /// 直接读取 traitDef.label 会让奖励描述显示空白，故按 degree 取标签，
+        /// 并依次回退到首个 degree 标签 / Def.LabelCap（label 为空时返回 defName，保证不出现空白）
+        /// </summary>
+        /// <param name="traitDef">特性定义</param>
+        /// <param name="degree">特性等级（degreeDatas 中的 degree 值）</param>
+        /// <returns>用于显示的特性名称，无法解析时返回 null</returns>
+        private static string GetTraitDisplayLabel(TraitDef traitDef, int degree)
+        {
+            if (traitDef == null)
+                return null;
+
+            // 优先按配置的 degree 精确匹配，找不到则退回第一个 degree 数据
+            if (!traitDef.degreeDatas.NullOrEmpty())
+            {
+                TraitDegreeData data = traitDef.degreeDatas.FirstOrDefault(d => d.degree == degree)
+                                       ?? traitDef.degreeDatas[0];
+                if (data != null && !data.label.NullOrEmpty())
+                    return data.label;
+            }
+
+            // 最终回退：Def.LabelCap（label 为空时返回 defName，保证不出现空白）
+            return traitDef.LabelCap;
+        }
+
+        /// <summary>
+        /// 生成单个奖励的统一短标签（所有组件共用，词条统一收敛于 QING_RewardLabels.xml）
+        /// 新增奖励类型时只需在此补充一个 case，所有组件（伤害触发/事件计数/周期效果/护盾/死亡效果等）自动生效，
+        /// 无需再到各组件修改标签逻辑。
+        /// 返回 null 表示该类型不在状态栏展示（如 SoundPlay 纯反馈音效）。
+        /// </summary>
+        public static string GetRewardLabel(TraitRewardConfig reward)
+        {
+            if (reward == null || !reward.IsValid) return null;
+
+            switch (reward.rewardType)
+            {
+                // ===== 施加状态（Hediff）=====
+                case TraitRewardType.Hediff:
+                {
+                    string hediffName = reward.hediffDef?.label ?? reward.hediffDef?.defName ?? "QING_Unknown".Translate();
+                    string suffix = "";
+                    // 动态时长后缀（秒）
+                    if (reward.hediffDuration > 0)
+                        suffix += (string)"QING_RewardLabel_HediffDuration".Translate((reward.hediffDuration / 60f).ToString("F0"));
+                    // 非默认堆叠模式后缀
+                    if (reward.hediffStackMode != HediffStackMode.Refresh)
+                    {
+                        string modeLabel = reward.hediffStackMode switch
+                        {
+                            HediffStackMode.Accumulate => (string)"QING_RewardLabel_StackMode_Accumulate".Translate(),
+                            HediffStackMode.Reset => (string)"QING_RewardLabel_StackMode_Reset".Translate(),
+                            _ => (string)"QING_RewardLabel_StackMode_Refresh".Translate()
+                        };
+                        suffix += (string)"QING_RewardLabel_HediffStackMode".Translate(modeLabel);
+                    }
+                    return (string)"QING_RewardLabel_Hediff".Translate(hediffName) + suffix;
+                }
+
+                // ===== 心情（Mood）=====
+                case TraitRewardType.Mood:
+                {
+                    string thoughtLabel = !reward.thoughtDef.NullOrEmpty()
+                        ? DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef)?.label ?? reward.thoughtDef
+                        : "QING_Unknown".Translate();
+                    return (string)"QING_RewardLabel_Mood".Translate(thoughtLabel, reward.moodMultiplier);
+                }
+
+                // ===== 获得物品（SpawnItem）=====
+                case TraitRewardType.SpawnItem:
+                    return reward.thingDef != null
+                        ? (string)"QING_RewardLabel_SpawnItem".Translate(reward.thingDef.label, reward.stackCount)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 触发事件（Incident）=====
+                case TraitRewardType.Incident:
+                {
+                    string incidentLabel = !reward.incidentDef.NullOrEmpty()
+                        ? DefDatabase<IncidentDef>.GetNamedSilentFail(reward.incidentDef)?.label ?? reward.incidentDef
+                        : (string)"QING_Unknown".Translate();
+                    return (string)"QING_RewardLabel_Incident".Translate(incidentLabel);
+                }
+
+                // ===== 自定义效果（Custom）=====
+                case TraitRewardType.Custom:
+                {
+                    float radius = reward.radius > 0f ? reward.radius : 3f;
+                    return reward.customEffectId switch
+                    {
+                        "QING_ExtinguishExplosion" => (string)"QING_RewardLabel_Custom_ExtinguishExplosion".Translate(radius.ToString("F0")),
+                        "QING_SmokeExplosion" => (string)"QING_RewardLabel_Custom_SmokeExplosion".Translate(radius.ToString("F0")),
+                        "QING_EmpExplosion" => (string)"QING_RewardLabel_Custom_EmpExplosion".Translate(radius.ToString("F0")),
+                        "QING_ConvertToRitualIdeo" => (string)"QING_RewardLabel_Custom_ConvertToRitualIdeo".Translate(),
+                        "QING_GiveRandomInspiration" => (string)"QING_RewardLabel_Custom_GiveRandomInspiration".Translate(),
+                        _ => (string)"QING_RewardLabel_Custom".Translate(reward.customEffectId)
+                    };
+                }
+
+                // ===== 文化发展点数 =====
+                case TraitRewardType.DevelopmentPoints:
+                    return (string)"QING_RewardLabel_DevelopmentPoints".Translate(reward.developmentPoints);
+
+                // ===== 技能提升（SkillBoost）=====
+                case TraitRewardType.SkillBoost:
+                {
+                    string skillName = (string)"QING_RewardLabel_SkillAll".Translate();
+                    if (reward.targetSkills != null && reward.targetSkills.Count > 0)
+                    {
+                        var skillDef = DefDatabase<SkillDef>.GetNamedSilentFail(reward.targetSkills[0]);
+                        if (skillDef != null) skillName = skillDef.label;
+                    }
+                    return (string)"QING_RewardLabel_SkillBoost".Translate(skillName + " +" + reward.skillBoostAmount);
+                }
+
+                // ===== 异常研究 =====
+                case TraitRewardType.AnomalyResearch:
+                    return (string)"QING_RewardLabel_AnomalyResearch".Translate(reward.anomalyResearchAmount);
+
+                // ===== 植物催熟 =====
+                case TraitRewardType.PlantMatureAll:
+                    return reward.radius > 0f
+                        ? (string)"QING_RewardLabel_PlantMatureRadius".Translate(reward.radius.ToString("F0"))
+                        : (string)"QING_RewardLabel_PlantMature".Translate();
+
+                // ===== 阵营好感 =====
+                case TraitRewardType.FactionGoodwill:
+                    return (string)"QING_RewardLabel_FactionGoodwill".Translate(
+                        reward.factionGoodwillChange > 0 ? "+" + reward.factionGoodwillChange : reward.factionGoodwillChange.ToString());
+
+                // ===== 刷新技能冷却 =====
+                case TraitRewardType.AbilityCooldownRefresh:
+                    return (string)"QING_RewardLabel_AbilityCooldownRefresh".Translate();
+
+                // ===== 恢复精神力 =====
+                case TraitRewardType.PsyfocusRestore:
+                    return (string)"QING_RewardLabel_PsyfocusRestore".Translate();
+
+                // ===== 移除状态（HediffRemove）=====
+                case TraitRewardType.HediffRemove:
+                    return reward.hediffDefToRemove != null
+                        ? (string)"QING_RewardLabel_HediffRemove".Translate(reward.hediffDefToRemove.label)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 爆炸（Explosion）=====
+                case TraitRewardType.Explosion:
+                    return (string)"QING_RewardLabel_Explosion".Translate(
+                        reward.explosionRadius.ToString("F0"),
+                        reward.explosionDamage);
+
+                // ===== 授予能力（AbilityGive）=====
+                case TraitRewardType.AbilityGive:
+                    return reward.abilitiesToGive != null && reward.abilitiesToGive.Count > 0
+                        ? (string)"QING_RewardLabel_AbilityGive".Translate(reward.abilitiesToGive.Count)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 播放音效（SoundPlay）：纯反馈，不展示 =====
+                case TraitRewardType.SoundPlay:
+                    return null;
+
+                // ===== 视觉效果（VisualEffect）=====
+                case TraitRewardType.VisualEffect:
+                    return (string)"QING_RewardLabel_VisualEffect".Translate(
+                        reward.visualEffectType ?? "Gas",
+                        reward.visualEffectRadius.ToString("F0"));
+
+                // ===== 范围施加状态（HediffInRadius）=====
+                case TraitRewardType.HediffInRadius:
+                    return reward.hediffDef != null
+                        ? (string)"QING_RewardLabel_HediffInRadius".Translate(reward.hediffDef.label, reward.targetRadius.ToString("F0"))
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 范围施加心情（MoodInRadius）=====
+                case TraitRewardType.MoodInRadius:
+                {
+                    string thoughtLabel = !reward.thoughtDef.NullOrEmpty()
+                        ? DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef)?.label ?? reward.thoughtDef
+                        : (string)"QING_Unknown".Translate();
+                    return (string)"QING_RewardLabel_MoodInRadius".Translate(thoughtLabel, reward.moodMultiplier);
+                }
+
+                // ===== 治疗（Heal）=====
+                case TraitRewardType.Heal:
+                    return (string)"QING_RewardLabel_Heal".Translate();
+
+                // ===== 获得血源质（HemogenGain）=====
+                case TraitRewardType.HemogenGain:
+                    if (reward.hemogenAmount > 0f)
+                        return (string)"QING_RewardLabel_Hemogen".Translate(reward.hemogenAmount);
+                    if (reward.hemogenPercentOfMax > 0f)
+                        return (string)"QING_RewardLabel_HemogenPercent".Translate((reward.hemogenPercentOfMax * 100f).ToString("F0"));
+                    return (string)"QING_RewardLabel_Hemogen".Translate(reward.hemogenAmount);
+
+                // ===== 给予特性（TraitGive）=====
+                case TraitRewardType.TraitGive:
+                {
+                    // 特性名取自 degreeDatas，避免顶层 label 为空时描述出现空白
+                    string traitLabel = GetTraitDisplayLabel(reward.traitDef, reward.traitDegree);
+                    return !traitLabel.NullOrEmpty()
+                        ? (string)"QING_RewardLabel_TraitGive".Translate(traitLabel)
+                        : (string)"QING_Unknown".Translate();
+                }
+
+                // ===== 移除特性（TraitRemove）=====
+                case TraitRewardType.TraitRemove:
+                {
+                    // 特性名取自 degreeDatas，避免顶层 label 为空时描述出现空白
+                    string traitLabel = GetTraitDisplayLabel(reward.traitDef, reward.traitDegree);
+                    return !traitLabel.NullOrEmpty()
+                        ? (string)"QING_RewardLabel_TraitRemove".Translate(traitLabel)
+                        : (string)"QING_Unknown".Translate();
+                }
+
+                // ===== 给予基因（GeneGive）=====
+                case TraitRewardType.GeneGive:
+                    return reward.geneDef != null
+                        ? (string)"QING_RewardLabel_GeneGive".Translate(reward.geneDef.label)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 随机基因（GeneRandom）=====
+                case TraitRewardType.GeneRandom:
+                    return (string)"QING_RewardLabel_GeneRandom".Translate(reward.geneRandomCount);
+
+                // ===== 切换天气（Weather）=====
+                case TraitRewardType.Weather:
+                    return reward.weatherDef != null
+                        ? (string)"QING_RewardLabel_Weather".Translate(reward.weatherDef.label)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 武器升级（WeaponUpgrade）=====
+                case TraitRewardType.WeaponUpgrade:
+                {
+                    string slotLabel = reward.weaponSlot == WeaponUpgradeSlot.Secondary
+                        ? (string)"QING_RewardLabel_WeaponSlotSecondary".Translate()
+                        : (string)"QING_RewardLabel_WeaponSlotPrimary".Translate();
+                    return (string)"QING_RewardLabel_WeaponUpgrade".Translate(slotLabel, reward.weaponQualityLevels);
+                }
+
+                // ===== 进入下一阶段（NextStage）=====
+                case TraitRewardType.NextStage:
+                    return reward.nextStageHediffDef != null
+                        ? (string)"QING_RewardLabel_NextStage".Translate(reward.nextStageHediffDef.label)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 触发灵感（Inspiration）=====
+                case TraitRewardType.Inspiration:
+                    return reward.inspirationDef != null
+                        ? (string)"QING_RewardLabel_Inspiration".Translate(reward.inspirationDef.label)
+                        : (string)"QING_Unknown".Translate();
+
+                // ===== 授予帝国荣誉（Honor）=====
+                case TraitRewardType.Honor:
+                    return (string)"QING_RewardLabel_Honor".Translate(reward.honorPoints);
+
+                // ===== 尸体复苏（CorpseRise）=====
+                case TraitRewardType.CorpseRise:
+                {
+                    string modeLabel = reward.corpseRiseMode switch
+                    {
+                        CorpseRiseMode.Resurrect => (string)"QING_RewardLabel_CorpseRise_Resurrect".Translate(),
+                        CorpseRiseMode.Mutant => (string)"QING_RewardLabel_CorpseRise_Mutant".Translate(
+                            DefDatabase<MutantDef>.GetNamedSilentFail(reward.corpseRiseMutantDefName)?.label
+                            ?? reward.corpseRiseMutantDefName
+                            ?? "???"),
+                        _ => (string)"QING_RewardLabel_CorpseRise_Shambler".Translate()
+                    };
+
+                    // 延时后缀（秒），仅在配置了 corpseRiseDelayTicks 时展示
+                    string delaySuffix = reward.corpseRiseDelayTicks > 0
+                        ? (string)"QING_RewardLabel_CorpseRise_Delay".Translate(
+                            (reward.corpseRiseDelayTicks / 60f).ToString("F0"))
+                        : "";
+
+                    return (string)"QING_RewardLabel_CorpseRise".Translate(modeLabel) + delaySuffix;
+                }
+
+                // ===== 死亡分裂（Divide）=====
+                case TraitRewardType.Divide:
+                {
+                    string kindLabel = GetFirstResolvedPawnKindLabel(reward);
+                    string countLabel = reward.dividePawnCount.min == reward.dividePawnCount.max
+                        ? reward.dividePawnCount.min.ToString()
+                        : reward.dividePawnCount.min + "~" + reward.dividePawnCount.max;
+                    return (string)"QING_RewardLabel_Divide".Translate(kindLabel, countLabel);
+                }
+
+                default:
+                    return reward.rewardType.ToString();
+            }
+        }
 
         public static void SendNotification(
             string messageText,
@@ -2484,11 +2734,11 @@ namespace QING_Traits
 
             foreach (var pawn in allPawnsToCheck)
             {
-                TryExecuteRitualEffectsForPawn(pawn, organizer, ritualDefName, map);
+                TryExecuteRitualEffectsForPawn(pawn, organizer, ritualDefName, map, allPawnsToCheck);
             }
         }
 
-        private static void TryExecuteRitualEffectsForPawn(Pawn pawn, Pawn organizer, string ritualDefName, Map map)
+        private static void TryExecuteRitualEffectsForPawn(Pawn pawn, Pawn organizer, string ritualDefName, Map map, IEnumerable<Pawn> allParticipants = null)
         {
             if (pawn == null || pawn.Dead || pawn.story?.traits == null)
                 return;
@@ -2505,7 +2755,7 @@ namespace QING_Traits
                     if (!config.IsValid) continue;
                     if (!config.MatchesRitual(ritualDefName)) continue;
 
-                    ExecuteRewardList(config.rewards, pawn, organizer, map);
+                    ExecuteRewardList(config.rewards, pawn, organizer, map, 0f, allParticipants);
                     SendNotification(config.messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, ritualDefName);
                 }
             }
@@ -2601,6 +2851,442 @@ namespace QING_Traits
                     SendNotification(messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, newTitle?.label ?? "");
                 }
             }
+        }
+
+        #endregion
+
+        #region ==================== 尸体/死亡类奖励执行器（CorpseRise / Divide） ====================
+        // ==================================================================================
+        // 一、尸体复苏 CorpseRise —— 死亡后站起来
+        // ----------------------------------------------------------------------------------
+        // 【设计要点】
+        //  1. 触发时刻：HediffComp_DeathEffectManager.Notify_PawnDied。此时 pawn.Spawned == false，
+        //     但 pawn.PositionHeld / MapHeld 仍有效，且 pawn.Corpse 已经落图。
+        //  2. 「尸体是唯一资源」零冲突机制：复活由 ResurrectionUtility.TryResurrect 完成，
+        //     它内部会先执行 corpse.InnerPawn = null; corpse.Destroy()，
+        //     因此任何后来者只要检查 corpse?.InnerPawn == null 就会自然跳过 ——
+        //     与 Alpha Genes 的 raise shambler 等第三方同类效果天然不叠加（原版 GasUtility 同款写法）。
+        //  3. 无 DLC 安全：Anomaly 未激活时 Shambler / Mutant 模式静默跳过，绝不写红字；
+        //     所有 Def 引用一律用 defName 字符串 + GetNamedSilentFail 运行期解析。
+        // ==================================================================================
+
+        /// <summary>
+        /// 执行「尸体复苏」奖励（通用奖励 CorpseRise 入口）
+        /// </summary>
+        /// <param name="reward">奖励配置</param>
+        /// <param name="traitHolder">死亡的角色（本奖励固定作用于死者本人）</param>
+        public static void ExecuteCorpseRiseReward(TraitRewardConfig reward, Pawn traitHolder)
+        {
+            if (reward == null || !reward.IsValid || traitHolder == null) return;
+
+            CorpseRiseParams parms = CorpseRiseParams.FromConfig(reward);
+            if (parms == null) return;
+
+            // 地图与位置：优先取尸体（世界远行队等情况没有地图，直接跳过）
+            Map map = traitHolder.Corpse?.MapHeld ?? traitHolder.MapHeld ?? traitHolder.Map;
+            if (map == null) return;
+
+            // 延时复苏：交给统一 Tick 调度器驱动的队列，尸体先静置一段时间再站起来
+            if (reward.corpseRiseDelayTicks > 0)
+            {
+                GameComponent_QINGCorpseRiseManager.Enqueue(traitHolder, parms, reward.corpseRiseDelayTicks);
+                return;
+            }
+
+            DoCorpseRise(traitHolder, parms);
+        }
+
+        /// <summary>
+        /// 真正执行复苏（延时队列到点后也会调用这里，保证逻辑只有一份）
+        /// </summary>
+        /// <param name="pawn">待复苏的角色</param>
+        /// <param name="parms">复苏参数快照</param>
+        /// <returns>true 表示已处理（复苏成功或本来就无需处理）；false 表示被守卫拦下</returns>
+        internal static bool DoCorpseRise(Pawn pawn, CorpseRiseParams parms)
+        {
+            if (pawn == null || parms == null) return false;
+
+            // 【守卫 0】角色已经活着（例如被别的效果救活）→ 视为处理完毕
+            if (!pawn.Dead) return true;
+
+            // 【守卫 1】第三方冲突黑名单：身上有指定 Hediff 时主动退让
+            if (parms.skipIfHediff != null && parms.skipIfHediff.Count > 0 && pawn.health?.hediffSet != null)
+            {
+                for (int i = 0; i < parms.skipIfHediff.Count; i++)
+                {
+                    string hediffName = parms.skipIfHediff[i];
+                    if (string.IsNullOrEmpty(hediffName)) continue;
+                    HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(hediffName);
+                    if (hediffDef != null && pawn.health.hediffSet.HasHediff(hediffDef))
+                    {
+                        if (Qing_Mod.Settings?.ShowDebugLog == true)
+                            LogUtil.Message($"[CorpseRise] {pawn.LabelShort} 命中冲突黑名单 {hediffName}，跳过复苏");
+                        return false;
+                    }
+                }
+            }
+
+            // 【守卫 2】尸体是唯一资源：已被别人消耗 / 未落图 → 静默跳过（零冲突的核心）
+            Corpse corpse = pawn.Corpse;
+            if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null) return false;
+            if (corpse.MapHeld == null) return false;
+
+            // 【守卫 3】模式环境可用性（缺 DLC 时静默跳过，不报错）
+            if (!IsCorpseRiseModeAvailable(parms, pawn)) return false;
+
+            bool success = false;
+            switch (parms.mode)
+            {
+                case CorpseRiseMode.Resurrect:
+                    {
+                        // 普通原位复活：不留后遗症，核心功能任何环境可用
+                        success = ResurrectionUtility.TryResurrect(pawn, new ResurrectionParams
+                        {
+                            noLord = true,
+                            removeDiedThoughts = false,
+                            invisibleStun = true
+                        });
+                        break;
+                    }
+                case CorpseRiseMode.Mutant:
+                    {
+                        // 先原位复活，再整体变异为指定变异体
+                        MutantDef mutantDef = string.IsNullOrEmpty(parms.mutantDefName)
+                            ? null
+                            : DefDatabase<MutantDef>.GetNamedSilentFail(parms.mutantDefName);
+                        if (mutantDef == null) return false;
+
+                        success = ResurrectionUtility.TryResurrect(pawn, new ResurrectionParams
+                        {
+                            noLord = true,
+                            removeDiedThoughts = false
+                        });
+
+                        // 变异体会自行处理装备与腐烂度（原版 SetFreshPawnAsMutant 行为）
+                        if (success) MutantUtility.SetFreshPawnAsMutant(pawn, mutantDef);
+                        break;
+                    }
+                default:
+                    {
+                        // 复苏为蹒跚者：走原版 MutantUtility，自带升起动画、音效与特效
+                        // 原版 GasUtility 同款防重：已经是蹒跚者/变异体时不动手
+                        if (ModsConfig.AnomalyActive
+                            && !pawn.health.hediffSet.HasHediff(HediffDefOf.Shambler)
+                            && MutantUtility.CanResurrectAsShambler(corpse, parms.ignoreIndoors))
+                        {
+                            Faction shamblerFaction = ResolveCorpseRiseFaction(parms, pawn);
+                            MutantUtility.ResurrectAsShambler(pawn, parms.lifespanTicks, shamblerFaction);
+                            success = true;
+                        }
+                        break;
+                    }
+            }
+
+            if (!success) return false;
+
+            // 附加奖励：额外基因（需 Biotech）
+            if (!string.IsNullOrEmpty(parms.extraGeneName) && ModsConfig.BiotechActive && pawn.genes != null)
+            {
+                GeneDef geneDef = DefDatabase<GeneDef>.GetNamedSilentFail(parms.extraGeneName);
+                if (geneDef != null) pawn.genes.AddGene(geneDef, true);
+            }
+
+            // 阵营归属：Shambler 模式已在 ResurrectAsShambler 内部处理，这里只兜底其余模式
+            if (parms.mode != CorpseRiseMode.Shambler)
+            {
+                Faction faction = ResolveCorpseRiseFaction(parms, pawn);
+                if (faction != null && pawn.Faction != faction) pawn.SetFaction(faction);
+            }
+
+            if (Qing_Mod.Settings?.ShowDebugLog == true)
+                LogUtil.Message($"[CorpseRise] {pawn.LabelShort} 已按 {parms.mode} 模式复苏");
+
+            return true;
+        }
+
+        /// <summary>
+        /// 判断某种复苏模式在当前环境下是否可用（缺 DLC / 缺 Def 时返回 false，由调用方静默跳过）
+        /// </summary>
+        private static bool IsCorpseRiseModeAvailable(CorpseRiseParams parms, Pawn pawn)
+        {
+            // 强制要求 Anomaly 时统一拦截
+            if (parms.requireAnomaly && !ModsConfig.AnomalyActive) return false;
+
+            switch (parms.mode)
+            {
+                case CorpseRiseMode.Resurrect:
+                    return true;                        // 核心功能，任何环境可用
+                case CorpseRiseMode.Mutant:
+                    if (!ModsConfig.AnomalyActive) return false;
+                    return !string.IsNullOrEmpty(parms.mutantDefName)
+                           && DefDatabase<MutantDef>.GetNamedSilentFail(parms.mutantDefName) != null;
+                default:
+                    return ModsConfig.AnomalyActive;    // Shambler 模式依赖 Anomaly
+            }
+        }
+
+        /// <summary>
+        /// 解析复苏后的阵营归属
+        /// </summary>
+        /// <param name="parms">复苏参数</param>
+        /// <param name="pawn">死者</param>
+        /// <returns>目标阵营；返回 null 表示「交给原版处理」</returns>
+        private static Faction ResolveCorpseRiseFaction(CorpseRiseParams parms, Pawn pawn)
+        {
+            switch (parms.factionMode)
+            {
+                case CorpseRiseFaction.TraitHolder:
+                    return pawn?.Faction;
+                case CorpseRiseFaction.Player:
+                    return Faction.OfPlayer;
+                case CorpseRiseFaction.Hostile:
+                    return FindRandomHostileFaction(pawn?.Faction ?? Faction.OfPlayer);
+                case CorpseRiseFaction.FactionDef:
+                    {
+                        if (string.IsNullOrEmpty(parms.factionDefName)) return null;
+                        FactionDef factionDef = DefDatabase<FactionDef>.GetNamedSilentFail(parms.factionDefName);
+                        return factionDef == null ? null : Find.FactionManager.FirstFactionOfDef(factionDef);
+                    }
+                default:
+                    return null;    // Default：蹒跚者走 MutantDef.defaultFaction，其余保持原阵营
+            }
+        }
+
+        /// <summary>
+        /// 随机挑一个与参照阵营敌对的派系（用于「分裂为敌对阵营的老鼠」这类配置）
+        /// </summary>
+        private static Faction FindRandomHostileFaction(Faction against)
+        {
+            Faction reference = against ?? Faction.OfPlayer;
+            if (reference == null || Find.FactionManager == null) return null;
+
+            List<Faction> candidates = [];
+            foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
+            {
+                if (faction == null || faction.IsPlayer || faction.defeated) continue;
+                if (faction.HostileTo(reference)) candidates.Add(faction);
+            }
+
+            return candidates.Count > 0 ? candidates.RandomElement() : null;
+        }
+
+        // ==================================================================================
+        // 二、死亡分裂 Divide —— 死亡时炸出一群角色
+        // ----------------------------------------------------------------------------------
+        // 镜像原版 Verse/DeathActionWorker_Divide 的实现，但解除了「只能挂在 RaceProps.deathAction」
+        // 的限制，改为可挂在特性 / 基因 / Hediff 上的通用奖励。
+        // 分裂体阵营可配置：TraitHolder（与死者同阵营，原版行为）/ Entities（血肉兽阵营，
+        // 与所有人敌对 = 不分敌我）/ Player / Hostile（随机敌对派系，例如海盗）/ FactionDef。
+        // ==================================================================================
+
+        /// <summary>
+        /// 执行「死亡分裂」奖励（通用奖励 Divide 入口）
+        /// </summary>
+        public static void ExecuteDivideReward(TraitRewardConfig reward, Pawn deadPawn)
+        {
+            if (reward == null || !reward.IsValid || deadPawn == null) return;
+
+            // 无 DLC 安全：要求 Anomaly 时直接跳过；未要求也会在飞扑/爆浆处自动降级
+            if (reward.divideRequireAnomaly && !ModsConfig.AnomalyActive) return;
+
+            // 尸体是唯一资源：已被复活等效果消耗则静默跳过
+            Corpse corpse = deadPawn.Corpse;
+            if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null) return;
+
+            Map map = corpse.MapHeld;
+            if (map == null) return;
+            IntVec3 position = corpse.PositionHeld;
+
+            // 解析分裂体种类（缺失本体/DLC 的 defName 会被静默剔除）
+            List<PawnKindDef> randomKinds = ResolvePawnKindList(reward.dividePawnKindOptions);
+            List<PawnKindDef> forcedKinds = ResolvePawnKindList(reward.dividePawnKindAdditionalForced);
+            if (randomKinds.Count == 0 && forcedKinds.Count == 0) return;
+
+            Faction faction = ResolveDivideFaction(reward, deadPawn);
+            List<Pawn> spawnedChildren = [];
+
+            // ① 随机部分（原版 dividePawnCount + dividePawnKindOptions）
+            if (randomKinds.Count > 0)
+            {
+                int count = Mathf.Max(1, reward.dividePawnCount.RandomInRange);
+                for (int i = 0; i < count; i++)
+                {
+                    Pawn child = GenerateDivideChild(randomKinds.RandomElement(), faction, deadPawn);
+                    if (child == null) continue;
+                    SpawnDivideChild(child, deadPawn, position, map, reward.divideSpawnAsFlyer);
+                    spawnedChildren.Add(child);
+                }
+            }
+
+            // ② 必定生成部分（原版 dividePawnKindAdditionalForced）
+            for (int i = 0; i < forcedKinds.Count; i++)
+            {
+                Pawn child = GenerateDivideChild(forcedKinds[i], faction, deadPawn);
+                if (child == null) continue;
+                SpawnDivideChild(child, deadPawn, position, map, reward.divideSpawnAsFlyer);
+                spawnedChildren.Add(child);
+            }
+
+            // ③ 视觉：血肉爆浆（无 Anomaly 时降级为普通血污，绝不报错）
+            if (reward.divideMeatSplatter)
+            {
+                int filthCount = Mathf.Max(1, reward.divideFilthCount.RandomInRange);
+                if (ModsConfig.AnomalyActive)
+                {
+                    FleshbeastUtility.MeatSplatter(filthCount, position, map, FleshbeastUtility.ExplosionSizeFor(deadPawn));
+                    FilthMaker.TryMakeFilth(position, map, ThingDefOf.Filth_TwistedFlesh);
+                }
+                else
+                {
+                    for (int i = 0; i < filthCount; i++)
+                        FilthMaker.TryMakeFilth(position, map, ThingDefOf.Filth_Blood);
+                }
+            }
+
+            // ④ 消耗尸体（与「尸体复苏」互斥的机制根据：谁先动手谁生效）
+            if (reward.divideDestroyCorpse && !corpse.Destroyed) corpse.Destroy();
+
+            // ⑤ 敌对阵营且开启开关时，补建袭击 Lord
+            //    【注意】死亡触发点已过 Pawn.Kill 的 Notify_PawnLost，GetLord() 恒为 null，
+            //    原版 Divide 依赖的 prevLord 在此场景不可得，因此必须自己新建。
+            if (reward.divideJoinAssaultLord && spawnedChildren.Count > 0
+                && faction != null && !faction.IsPlayer && map.lordManager != null)
+            {
+                LordMaker.MakeNewLord(faction, new LordJob_AssaultColony(faction), map, spawnedChildren);
+            }
+
+            if (Qing_Mod.Settings?.ShowDebugLog == true)
+                LogUtil.Message($"[Divide] {deadPawn.LabelShort} 死亡分裂出 {spawnedChildren.Count} 个分裂体（阵营 {faction?.Name ?? "无"}）");
+        }
+
+        /// <summary>
+        /// 解析分裂体阵营归属
+        /// </summary>
+        private static Faction ResolveDivideFaction(TraitRewardConfig reward, Pawn deadPawn)
+        {
+            switch (reward.divideFaction)
+            {
+                case DivideFaction.Entities:
+                    // 血肉兽的传统归属：实体阵营，与所有人类派系敌对（即「不分敌我」）
+                    return ModsConfig.AnomalyActive ? Faction.OfEntities : deadPawn?.Faction;
+                case DivideFaction.Player:
+                    return Faction.OfPlayer;
+                case DivideFaction.Hostile:
+                    return FindRandomHostileFaction(deadPawn?.Faction ?? Faction.OfPlayer) ?? deadPawn?.Faction;
+                case DivideFaction.FactionDef:
+                    {
+                        if (string.IsNullOrEmpty(reward.divideFactionDefName)) return deadPawn?.Faction;
+                        FactionDef factionDef = DefDatabase<FactionDef>.GetNamedSilentFail(reward.divideFactionDefName);
+                        Faction faction = factionDef == null ? null : Find.FactionManager.FirstFactionOfDef(factionDef);
+                        return faction ?? deadPawn?.Faction;
+                    }
+                default:
+                    return deadPawn?.Faction;    // 与死者同阵营（原版行为）
+            }
+        }
+
+        /// <summary>
+        /// 把 defName 字符串列表解析成 PawnKindDef 列表（静默剔除解析失败的项）
+        /// 【为何用字符串】XML 里直接写 Def 引用时，未安装对应 DLC/Mod 的玩家会在
+        /// Def 加载阶段直接报红字；字符串 + GetNamedSilentFail 可以完全静默降级。
+        /// </summary>
+        private static List<PawnKindDef> ResolvePawnKindList(List<string> defNames)
+        {
+            List<PawnKindDef> result = [];
+            if (defNames == null) return result;
+
+            for (int i = 0; i < defNames.Count; i++)
+            {
+                string defName = defNames[i];
+                if (string.IsNullOrEmpty(defName)) continue;
+
+                PawnKindDef kindDef = DefDatabase<PawnKindDef>.GetNamedSilentFail(defName);
+                if (kindDef != null) result.Add(kindDef);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 生成一个分裂体角色（与原版 Divide 相同的生成参数）
+        /// </summary>
+        private static Pawn GenerateDivideChild(PawnKindDef kindDef, Faction faction, Pawn parent)
+        {
+            if (kindDef == null) return null;
+
+            try
+            {
+                PawnGenerationRequest request = new PawnGenerationRequest(
+                    kindDef,
+                    faction,
+                    PawnGenerationContext.NonPlayer,
+                    forceGenerateNewPawn: true,
+                    allowDead: false,
+                    allowDowned: false,
+                    canGeneratePawnRelations: true,
+                    mustBeCapableOfViolence: false,
+                    fixedBiologicalAge: 0f);
+
+                return PawnGenerator.GeneratePawn(request);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[Divide] 生成分裂体 {kindDef.defName} 失败: {ex}");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 把分裂体放到地图上（飞扑入场 / 记录母体来源）
+        /// </summary>
+        private static void SpawnDivideChild(Pawn child, Pawn parent, IntVec3 position, Map map, bool asFlyer)
+        {
+            if (child == null || map == null) return;
+
+            GenSpawn.Spawn(child, position, map, WipeMode.VanishOrMoveAside);
+
+            // 记录「从谁身上分裂出来」，供检视面板显示（Anomaly 专属组件，缺失时自动跳过）
+            CompInspectStringEmergence emergence = child.TryGetComp<CompInspectStringEmergence>();
+            if (emergence != null) emergence.sourcePawn = parent;
+
+            // 飞扑入场：血肉兽式跳跃出场（无 Anomaly 时退化为原地生成）
+            if (asFlyer && ModsConfig.AnomalyActive)
+            {
+                try { FleshbeastUtility.SpawnPawnAsFlyer(child, map, position); }
+                catch (Exception ex) { LogUtil.Error($"[Divide] 飞扑入场失败: {ex}"); }
+            }
+        }
+
+        /// <summary>
+        /// 取第一个能解析出的分裂体名称，用于状态标签显示
+        /// </summary>
+        private static string GetFirstResolvedPawnKindLabel(TraitRewardConfig reward)
+        {
+            if (reward == null) return "";
+
+            string raw = FirstNonEmpty(reward.dividePawnKindOptions);
+            PawnKindDef kindDef = string.IsNullOrEmpty(raw) ? null : DefDatabase<PawnKindDef>.GetNamedSilentFail(raw);
+            if (kindDef != null) return kindDef.LabelCap.ToString();
+
+            raw = FirstNonEmpty(reward.dividePawnKindAdditionalForced);
+            kindDef = string.IsNullOrEmpty(raw) ? null : DefDatabase<PawnKindDef>.GetNamedSilentFail(raw);
+            if (kindDef != null) return kindDef.LabelCap.ToString();
+
+            // 未安装对应 DLC/Mod 时退回 defName 原文，至少不显示空白
+            return raw ?? "";
+        }
+
+        /// <summary>
+        /// 取列表中第一个非空字符串
+        /// </summary>
+        private static string FirstNonEmpty(List<string> list)
+        {
+            if (list == null) return null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(list[i])) return list[i];
+            }
+            return null;
         }
 
         #endregion

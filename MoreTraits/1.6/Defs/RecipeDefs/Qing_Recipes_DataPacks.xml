@@ -137,5 +137,125 @@
       <QING_TraitDataPack_R>1</QING_TraitDataPack_R>
     </products>
   </RecipeDef>
+  
+    <!--=========================== 制作特性数据包·Bx3 ===========================-->
+
+  <RecipeDef ParentName="QING_TraitDataPackRecipeBase">
+    <defName>QING_CraftTraitDataPack_Bx3</defName>
+    <label>制作特性数据包·B x 3</label>
+    <description>将收集到的特性修饰数据封装为劣等级别的特性数据包。使用时赋予目标一个随机的B级特性。</description>
+    <jobString>正在制作特性数据包·B。</jobString>
+    <workAmount>1800</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_TraitModificationData</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_AdvancedDataLogging</li>
+          </thingDefs>
+        </filter>
+        <count>6</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineIndustrial</li>
+          </thingDefs>
+        </filter><!-- 医药 -->
+        <count>3</count>
+      </li>
+    </ingredients>
+    <researchPrerequisite>QING_TraitTech_T3_1</researchPrerequisite>
+    <products>
+      <QING_TraitDataPack_B>3</QING_TraitDataPack_B>
+    </products>
+  </RecipeDef>
+
+  <!--=========================== 制作特性数据包·Nx3 ===========================-->
+
+  <RecipeDef ParentName="QING_TraitDataPackRecipeBase">
+    <defName>QING_CraftTraitDataPack_Nx3</defName>
+    <label>制作特性数据包·N x 3</label>
+    <description>将收集到的特性修饰数据封装为普通级别的特性数据包。使用时赋予目标一个随机的N级特性。</description>
+    <jobString>正在制作特性数据包·N。</jobString>
+    <workAmount>3600</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_AdvancedDataLogging</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_TraitDataPack_B</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineIndustrial</li>
+          </thingDefs>
+        </filter><!-- 医药 -->
+        <count>3</count>
+      </li>
+    </ingredients>
+    <researchPrerequisite>QING_TraitTech_T3_1</researchPrerequisite>
+    <products>
+      <QING_TraitDataPack_N>3</QING_TraitDataPack_N>
+    </products>
+  </RecipeDef>
+
+  <!--=========================== 制作特性数据包·Rx3 ===========================-->
+
+  <RecipeDef ParentName="QING_TraitDataPackRecipeBase">
+    <defName>QING_CraftTraitDataPack_Rx3</defName>
+    <label>制作特性数据包·R x 3</label>
+    <description>将收集到的特性修饰数据封装为稀有级别的特性数据包。使用时赋予目标一个随机的R级特性。</description>
+    <jobString>正在制作特性数据包·R。</jobString>
+    <workAmount>6000</workAmount>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_AdvancedDataLogging</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>QING_TraitDataPack_N</li>
+          </thingDefs>
+        </filter>
+        <count>9</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineIndustrial</li>
+          </thingDefs>
+        </filter><!-- 医药 -->
+        <count>3</count>
+      </li>
+    </ingredients>
+    <researchPrerequisite>QING_TraitTech_T3_1</researchPrerequisite>
+    <products>
+      <QING_TraitDataPack_R>3</QING_TraitDataPack_R>
+    </products>
+  </RecipeDef>
 
 </Defs>

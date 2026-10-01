@@ -48,7 +48,8 @@ namespace QING_Traits.PatchSystem.UI
 
             public void Clear()
             {
-                traitColorCache?.Clear();
+                // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+                traitColorCache = [];
                 cacheInitialized = false;
                 lastCacheUpdateTick = 0;
             }
@@ -124,7 +125,8 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static void ClearCache()
         {
-            traitColorCache?.Clear();
+            // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+            traitColorCache = [];
             cacheInitialized = false;
             lastCacheUpdateTick = 0;
         }
@@ -145,9 +147,6 @@ namespace QING_Traits.PatchSystem.UI
         {
             try
             {
-                // 确保缓存字典已初始化
-                traitColorCache ??= [];
-
                 // 检查是否需要更新缓存
                 bool canUpdate = true;
                 int currentTick = 0;
@@ -167,8 +166,9 @@ namespace QING_Traits.PatchSystem.UI
                 if (!canUpdate)
                     return;
 
-                // 清空缓存
-                traitColorCache.Clear();
+                // 本地构建新的缓存字典，构建完成后再原子替换共享引用
+                // 避免就地Clear+重建导致：绘制期间若发生重入/交错读取，字典状态被破坏
+                var newCache = new Dictionary<string, Color>();
 
                 try
                 {
@@ -190,7 +190,7 @@ namespace QING_Traits.PatchSystem.UI
                             Color color = GetTraitDefColorInternal(traitDef, degreeData.degree);
                             if (color != Color.clear)
                             {
-                                traitColorCache[key] = color;
+                                newCache[key] = color;
                             }
                         }
                     }
@@ -200,6 +200,9 @@ namespace QING_Traits.PatchSystem.UI
                     // 捕获DefDatabase不可用的异常
                     LogUtil.Warning($"[QING_Traits] 无法访问DefDatabase: {ex.Message}");
                 }
+
+                // 原子替换共享引用（读取方捕获的旧引用不受影响）
+                traitColorCache = newCache;
 
                 // 更新缓存状态
                 cacheInitialized = true;
@@ -248,13 +251,13 @@ namespace QING_Traits.PatchSystem.UI
 
             try
             {
-                // 确保缓存字典已初始化
-                traitColorCache ??= [];
+                // 捕获局部引用后再读/写，避免与缓存重建（换引用）操作交错
+                var cache = traitColorCache ??= [];
 
                 string key = $"{traitDef.defName}_{degree}";
 
                 // 先尝试从缓存获取
-                if (traitColorCache.TryGetValue(key, out Color cachedColor))
+                if (cache.TryGetValue(key, out Color cachedColor))
                 {
                     _hitCount++;
                     return cachedColor;
@@ -264,10 +267,10 @@ namespace QING_Traits.PatchSystem.UI
                 // 从特性定义中获取颜色
                 Color color = GetTraitDefColorInternal(traitDef, degree);
 
-                // 缓存结果
+                // 缓存结果（写入局部引用，若缓存已被替换则写入孤儿字典，无副作用）
                 if (color != Color.clear)
                 {
-                    traitColorCache[key] = color;
+                    cache[key] = color;
                 }
 
                 return color;

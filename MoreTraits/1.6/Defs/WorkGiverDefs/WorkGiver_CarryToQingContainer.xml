@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--
+		生体类容器建筑的"搬运 Pawn 入仓"工作分配器
+		设计意图：对齐原版基因提取仓（WorkGiver_CarryToGeneExtractor）的交互体验。
+		当玩家通过建筑的"选择置入"Gizmo 指定了囚犯 / 倒地者这类无法自行走入的 Pawn 后，
+		本工作分配器会驱动殖民者使用原版 JobDefOf.CarryToBuilding 将其搬运进建筑。
+		工作类型为 Hauling（搬运），玩家可通过工作优先级与活动区域进行控制。
+	-->
+
+	<!-- 生体发电机 -->
+	<WorkGiverDef>
+		<defName>QING_CarryToBioGenerator</defName>
+		<label>搬运至生体发电机</label>
+		<gerund>搬运至</gerund>
+		<verb>装入发电机</verb>
+		<giverClass>QING_Traits.WorkGiver_CarryToBioGenerator</giverClass>
+		<workType>Hauling</workType>
+		<priorityInType>90</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<!-- 机械体不参与搬运活体目标 -->
+		<canBeDoneByMechs>false</canBeDoneByMechs>
+	</WorkGiverDef>
+
+	<!-- 基础生体电池 -->
+	<WorkGiverDef>
+		<defName>QING_CarryToBioBattery</defName>
+		<label>搬运至基础生体电池</label>
+		<gerund>搬运至</gerund>
+		<verb>装入电池</verb>
+		<giverClass>QING_Traits.WorkGiver_CarryToBioBattery</giverClass>
+		<workType>Hauling</workType>
+		<priorityInType>90</priorityInType>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+		<!-- 机械体不参与搬运活体目标 -->
+		<canBeDoneByMechs>false</canBeDoneByMechs>
+	</WorkGiverDef>
+</Defs>

@@ -399,38 +399,11 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 生成单个奖励的人类可读描述
-        /// 用于在健康面板提示框中展示，全部通过翻译 key 支持中英文切换
+        /// 生成单个奖励的统一描述（收敛至 QING_TraitRewardExecutor.GetRewardLabel，词条见 QING_RewardLabels.xml）
         /// </summary>
         private string GetRewardDescription(TraitRewardConfig reward)
         {
-            // 默认半径：reward.radius 为 0 时使用 3 格作为显示值
-            float radius = reward.radius > 0f ? reward.radius : 3f;
-
-            return reward.rewardType switch
-            {
-                TraitRewardType.Custom => reward.customEffectId switch
-                {
-                    "QING_ExtinguishExplosion" => "QING_Shield_ExtinguishExplosion".Translate(radius.ToString("F1")),
-                    "QING_SmokeExplosion" => "QING_Shield_SmokeExplosion".Translate(radius.ToString("F1")),
-                    "QING_EmpExplosion" => "QING_Shield_EmpExplosion".Translate(radius.ToString("F1")),
-                    "QING_ConvertToRitualIdeo" => "QING_Shield_ConvertRitualIdeo".Translate(),
-                    "QING_GiveRandomInspiration" => "QING_Shield_GiveRandomInspiration".Translate(),
-                    _ => "QING_Shield_CustomEffect".Translate(reward.customEffectId)
-                },
-                TraitRewardType.Hediff => "QING_Shield_ApplyHediff".Translate(reward.hediffDef?.label ?? "QING_Shield_Unknown".Translate()),
-                TraitRewardType.Mood => "QING_Shield_MoodEffect".Translate(reward.thoughtDef ?? "QING_Shield_Unknown".Translate(), reward.moodMultiplier.ToString()),
-                TraitRewardType.SpawnItem => "QING_Shield_SpawnItem".Translate(reward.thingDef?.label ?? "QING_Shield_Unknown".Translate(), reward.stackCount.ToString()),
-                TraitRewardType.Incident => "QING_Shield_TriggerIncident".Translate(reward.incidentDef ?? "QING_Shield_Unknown".Translate()),
-                TraitRewardType.PsyfocusRestore => "QING_Shield_RestorePsyfocus".Translate(),
-                TraitRewardType.AbilityCooldownRefresh => "QING_Shield_RefreshCooldown".Translate(),
-                TraitRewardType.FactionGoodwill => "QING_Shield_FactionGoodwill".Translate(reward.factionGoodwillChange > 0 ? "+" + reward.factionGoodwillChange : reward.factionGoodwillChange.ToString()),
-                TraitRewardType.DevelopmentPoints => "QING_Shield_DevelopmentPoints".Translate(reward.developmentPoints.ToString()),
-                TraitRewardType.SkillBoost => "QING_Shield_SkillBoost".Translate(reward.skillBoostAmount.ToString()),
-                TraitRewardType.AnomalyResearch => "QING_Shield_AnomalyResearch".Translate(reward.anomalyResearchAmount.ToString()),
-                TraitRewardType.PlantMatureAll => "QING_Shield_PlantMature".Translate(radius.ToString("F1")),
-                _ => reward.rewardType.ToString()
-            };
+            return QING_TraitRewardExecutor.GetRewardLabel(reward);
         }
 
         #endregion

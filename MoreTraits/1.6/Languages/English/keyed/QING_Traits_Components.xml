@@ -183,24 +183,7 @@
 
 	<!-- Shield Break Effect Translations (v3.0 new) -->
 	<QING_Shield_BreakEffects>Break Effects</QING_Shield_BreakEffects>
-	<QING_Shield_ExtinguishExplosion>Extinguish Explosion (Radius {0})</QING_Shield_ExtinguishExplosion>
-	<QING_Shield_SmokeExplosion>Blind Smoke Explosion (Radius {0})</QING_Shield_SmokeExplosion>
-	<QING_Shield_EmpExplosion>EMP Explosion (Radius {0})</QING_Shield_EmpExplosion>
-	<QING_Shield_ConvertRitualIdeo>Convert to Ritual Ideo</QING_Shield_ConvertRitualIdeo>
-	<QING_Shield_GiveRandomInspiration>Gain Random Inspiration</QING_Shield_GiveRandomInspiration>
-	<QING_Shield_CustomEffect>Custom Effect: {0}</QING_Shield_CustomEffect>
-	<QING_Shield_ApplyHediff>Apply Hediff: {0}</QING_Shield_ApplyHediff>
-	<QING_Shield_MoodEffect>Mood: {0} (x{1})</QING_Shield_MoodEffect>
-	<QING_Shield_SpawnItem>Spawn Item: {0} x{1}</QING_Shield_SpawnItem>
-	<QING_Shield_TriggerIncident>Trigger Incident: {0}</QING_Shield_TriggerIncident>
-	<QING_Shield_RestorePsyfocus>Restore Psyfocus</QING_Shield_RestorePsyfocus>
-	<QING_Shield_RefreshCooldown>Refresh Ability Cooldown</QING_Shield_RefreshCooldown>
-	<QING_Shield_FactionGoodwill>Faction Goodwill {0}</QING_Shield_FactionGoodwill>
-	<QING_Shield_DevelopmentPoints>Development Points +{0}</QING_Shield_DevelopmentPoints>
-	<QING_Shield_SkillBoost>Skill Boost +{0}</QING_Shield_SkillBoost>
-	<QING_Shield_AnomalyResearch>Anomaly Research +{0}</QING_Shield_AnomalyResearch>
-	<QING_Shield_PlantMature>Plant Mature (Radius {0})</QING_Shield_PlantMature>
-	<QING_Shield_Unknown>Unknown</QING_Shield_Unknown>
+	<!-- Reward type labels unified in QING_RewardLabels.xml -->
 
 	
 	

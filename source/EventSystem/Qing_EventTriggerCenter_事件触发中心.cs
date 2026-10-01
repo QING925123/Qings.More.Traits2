@@ -24,6 +24,7 @@ namespace QING_Traits.EventSystem
     ///     }
     ///
     /// 【触发流程】
+    ///     0. 空值防护 + 自由殖民者过滤（IsFreeColonist：NPC/访客/盟友/奴隶/囚犯一律不触发）
     ///     1. 按 key 查 DefDatabase&lt;QING_EventDef&gt;（查不到 → 日志警告，放行）
     ///     2. 检查 enabled 总开关
     ///     3. 概率判定（MPSafeRandom.Chance，联机确定性）
@@ -90,6 +91,13 @@ namespace QING_Traits.EventSystem
             // ---- 0. 空值防护 ----
             if (traitHolder == null || string.IsNullOrEmpty(eventKey)) return false;
 
+            // ---- 0.5 只对"我们的自由殖民者"触发（中央防线）----
+            // 全工程所有事件（节点类/骑士爵位等）都汇聚到本入口，在此统一过滤：
+            // 非殖民者（NPC/访客/盟友/奴隶/囚犯等）一律不触发，避免"不认识的 NPC 弹窗选特性"。
+            // IsFreeColonist = 玩家派系 + 人类 + HostFaction==null（排除奴隶/任务寄宿者等），
+            // 这正是"我们的殖民者"的原版判定。
+            if (!traitHolder.IsFreeColonist) return false;
+
             // ---- 1. 查找事件 Def（走缓存，O(1)） ----
             QING_EventDef eventDef = GetEventDef(eventKey);
             if (eventDef == null)
@@ -132,7 +140,9 @@ namespace QING_Traits.EventSystem
                 eventDef.rewards,
                 traitHolder,
                 organizer ?? traitHolder,
-                effectiveMap);
+                effectiveMap,
+                0f,
+                null);
 
             // ---- 7. 发送通知（信函优先，其次浮动消息；两者均为翻译 key） ----
             SendEventNotification(eventDef, traitHolder);

@@ -15,7 +15,7 @@
 					<!--机械工作速度偏移-->
 				</statOffsets>
 				<statFactors>
-					<MechBandwidth>0.1</MechBandwidth>
+					<MechBandwidth>0.15</MechBandwidth>
 					<!--机械带宽-->
 				</statFactors>
 				<!--市场价值增益-->

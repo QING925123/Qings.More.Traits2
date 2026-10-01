@@ -43,4 +43,16 @@
     <suspendable>false</suspendable>
   </JobDef>
 
+  <!--
+    索引型基因库升级任务
+    TargetA = 基因库建筑（必有）
+    TargetB = 要搬运交付的材料堆（仅搬料模式存在；纯施工模式只有 TargetA）
+  -->
+  <JobDef>
+    <defName>QING_UpgradeIndexGeneBank</defName>
+    <driverClass>QING_Traits.JobDriver_UpgradeIndexGeneBank</driverClass>
+    <reportString>正在升级 TargetA。</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

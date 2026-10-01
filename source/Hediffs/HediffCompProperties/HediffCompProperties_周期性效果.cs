@@ -86,6 +86,25 @@ namespace QING_Traits
         /// </summary>
         public bool requireNighttime = false;
 
+        /// <summary>
+        /// 是否要求站在水地形上（需要 Pawn 已生成且在地图内）
+        /// 与 requireDryTerrain 同时配置时二者互斥，永远不会触发
+        /// </summary>
+        public bool requireWaterTerrain = false;
+
+        /// <summary>
+        /// 是否要求站在干燥地形上（非水地形）
+        /// </summary>
+        public bool requireDryTerrain = false;
+
+        /// <summary>
+        /// 水域深度过滤条件（仅 requireWaterTerrain = true 时生效）
+        ///   - AnyWater   ：任意水域
+        ///   - ShallowOnly：仅浅水
+        ///   - DeepOnly   ：仅深水
+        /// </summary>
+        public WaterDepthFilter waterDepthFilter = WaterDepthFilter.AnyWater;
+
         // ===== 身份触发条件（来自通用生产组件）=====
 
         /// <summary>

@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+================================================================================
+    Hediff_QING_Level 可堆叠层级状态 配置速查 & 范例集
+================================================================================
+
+【总览】层级系统 = 宿主类 + 可选组件 + 档位来源，三层结构
+  宿主类    Hediff_QING_Level              用整数 level 记录层数，Severity 每 tick 同步为 level
+  可选组件  HediffCompProperties_QING_LevelTimer    逐层衰减计时（每层耗尽则 -1 层）
+            HediffCompProperties_QING_LevelTrigger  达到指定层级触发一次奖励 / 消息
+  档位来源  一、手写 stages                             XML 直接写多档 minSeverity（最直观）
+            二、ModExtension_QING_LevelStageFormula   启动期按公式烘焙 stages（适合指数成长 / 几十层）
+            三、ModExtension_QING_ContinuousStage     运行时按曲线算动态 Stage（平滑 / 收益递减）
+            注意：来源二与来源三互斥；来源三开启后 XML 手写 stages 失效（以曲线为准）。
+
+────────────────────────────────────────────────────────────────────────────────
+【宿主 Hediff_QING_Level 关键字段】
+  hediffClass        必填 QING_Traits.Hediff_QING_Level，否则层级机制不生效
+  minSeverity        建议 0；与 maxSeverity 一起限定层数区间
+  maxSeverity        层数上限；不写即无上限（ChangeLevel 在区间内自动钳制）
+  initialSeverity    新加时的初始层数，建议 >=1（=0 会被 ShouldRemove 立刻移除）
+  levelIsQuantity    true 时健康标签显示为「名称xN」（数量语义）
+  标签格式          def.label + "x" + level + 组件括号信息（如剩余时间）
+  自动移除          level 降到 0 时 ShouldRemove 返回 true，无需手动 Remove
+
+【叠层入口（C#，唯一推荐方式）】
+  Hediff_QING_Level.AddOrIncrease(pawn, def, amount)   已有则 +amount 层，没有则新建并设为 amount 层
+  hediff.ChangeLevel(+1 / -1)                          手动增减（自动钳制、自动通知监听组件）
+  hediff.SetLevelTo(n)                                 直接设定层数
+  任何系统（限伤 / 伤害触发 / 物品 / 能力…）叠层都应走 AddOrIncrease，
+  这样才会正确触发「衰减计时器重置」与「层级触发效果」。
+  反例：直接改 severity 不会改变 level，也不会触发任何层级回调。
+
+────────────────────────────────────────────────────────────────────────────────
+【组件一：HediffCompProperties_QING_LevelTimer 逐层衰减计时器】
+  配置字段：
+    ticksPerLevel        每层持续时间。IntRange：单值或随机区间（如 90000~150000）。
+                         换算：60 = 1 秒，2500 = 1 小时，60000 = 1 天。
+    decayDelayTicks      升层后「延迟多久才开始倒计时」。IntRange。
+                         用于表达「脱战后一段时间才开始掉层」；默认 0 = 立即倒计时（旧行为）。
+    showRemainingTime    健康标签括号内显示剩余时间（延迟 + 本层剩余），默认 true。
+    resetTimerOnLevelUp  true  = 每层独立计时（升层后本层重新计时，默认）
+                         false = 升层不重置，按固定节奏持续掉层
+  运行机制：延迟阶段只递减 decayDelayTicks，不消耗本层时长；延迟结束后才开始本层倒计时；
+            本层耗尽 → ChangeLevel(-1) → 未归零则重置计时；归零则由宿主自动移除。
+  前提：宿主必须是 Hediff_QING_Level，其它 Hediff 挂载后计时器不会工作。
+
+【组件二：HediffCompProperties_QING_LevelTrigger 层级触发效果】
+  配置字段（triggers 为列表，可配多条）：
+    level           达到该层数（大于等于）时触发
+    triggerOnce     true = 该层级只触发一次（已触发记录随存档保存）；false = 每次重新达到都触发
+    messageKey      可选：触发消息的翻译 key（{0} = 小人名，留空则不发消息）
+    messageType     可选：消息类型，默认 NeutralEvent（如 PositiveEvent / NegativeEvent）
+    rewards         可选：通用奖励列表，走 QING_TraitRewardExecutor
+                     支持 rewardType：Hediff / Mood / SpawnItem / Inspiration / Honor / Heal 等
+                     例：rewardType=Mood 时需同时配 thoughtDef、moodMultiplier、moodDurationDays
+  注意：仅在「层数上升」时判定；降层不算「达到」；小人未上场（Spawned=false）时跳过奖励与消息。
+
+────────────────────────────────────────────────────────────────────────────────
+【档位来源二：ModExtension_QING_LevelStageFormula 公式烘焙档位】
+  启动期一次性生成 stages 写入 def，之后走原版 StatWorker 路径，零运行时开销。约束：
+    · def 必须没有手写 stages（有则跳过并打警告）
+    · 与 ContinuousStage 互斥（同时配以曲线为准）
+  配置字段：
+    stageCount       生成的档位数量
+    startSeverity    第 1 档 minSeverity
+    severityStep     每档 minSeverity 间距
+    labelKey         档位名翻译 key，默认 QING_LevelStage_Label（{0} = 档位序号）
+    statFormulas     属性公式列表，每条：
+        stat            目标属性（如 MeleeDamageFactor）
+        operation       Offset = 写 statOffsets；Factor = 写 statFactors
+        baseValue       第 1 档数值
+        growthType      Linear / Exponential / Diminishing
+        growthPerStage  Linear = 每档增量；Exponential = 每档乘数（1.05 即每档 +5%）；
+                        Diminishing = 总增幅（按曲线铺到最后一档）
+        curvePower      Diminishing 专用：递减陡峭度，越大越早趋近上限
+        useCap          是否启用上下限保护
+        cap             限值；增长时护上限、衰减时护下限（方向按成长方向自动判断）
+
+【档位来源三：ModExtension_QING_ContinuousStage 连续曲线】
+  运行时按曲线算动态 Stage，平滑且可分属性配曲线。配置字段：
+    fallbackMaxLevel  def.maxSeverity 未配置时的归一化兜底上限
+    stats             曲线属性列表，每条：
+        stat（或）capacity   stat = 改属性；capacity = 改能力（如 Consciousness，写进 capMods）
+        operation            Offset / Factor（capacity 恒为加法偏移）
+        curveType            Linear / Sqrt / Log / Diminishing
+        valueAtZero          层数为 0 时的数值
+        valueAtMax           到达归一化上限时的数值
+        curvePower           Diminishing 专用
+        maxLevelOverride     本条属性专用「到顶层数」（0 = 跟随 def.maxSeverity）
+  归一化上限优先级：maxLevelOverride → def.maxSeverity → fallbackMaxLevel → 1
+  【无上限递减模式】capacity 配 unitValue + unitCount（不写 valueAtZero / valueAtMax）：
+        value = unitValue × (层数 / unitCount) ^ curvePower
+        curvePower 小于 1 即为「收益递减且无上限」；例：每 3 层 +1% 意识 → unitCount=3, unitValue=0.01
+  说明：曲线模式下悬浮提示会追加「连续层级效果」，逐条列出各属性当前数值；
+        相关文案 key 见 Languages/…/Keyed/QING_LevelSystem.xml。
+
+================================================================================
+  范例一：战斗印记     手写 stages + 逐层衰减 + 层级触发（最基础完整配置，已被限伤护符引用）
+  范例二：战斗专注     脱战延迟衰减 + 关闭升层重置（演示 decayDelayTicks / resetTimerOnLevelUp）
+  范例三：公式成长     公式烘焙档位（指数成长 + 上限保护）
+  范例四：曲线成长     连续曲线（平滑曲线 + 每属性独立到顶层数 + 能力型）
+================================================================================
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_Stardust</defName>
+		<label>星尘</label>
+		<description>逸散的星尘在体内缓缓聚拢，每积累 5 点凝聚为 1 层，层层强化宿主；第三层时额外获得一层“致命规避”，第五层时额外获得约10是的伤害免疫；星尘也会随时间自行消散。</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
+		<!-- 翠绿 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<!-- 星尘计数上限：5 层 × 每层 5 点 = 25（此处 level 记录的是「星尘点数」而非层数） -->
+		<maxSeverity>25</maxSeverity>
+		<levelIsQuantity>true</levelIsQuantity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
+				<ticksPerLevel>900</ticksPerLevel>
+				<showRemainingTime>true</showRemainingTime>
+				<resetTimerOnLevelUp>true</resetTimerOnLevelUp>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTrigger">
+				<triggers>
+					<li>
+						<level>15</level>
+						<triggerOnce>true</triggerOnce>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<level>25</level>
+						<triggerOnce>true</triggerOnce>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>QING_Hediff_DamageImmunity</hediffDef>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffDuration>600</hediffDuration>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+				</triggers>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>星尘汇聚·无</label>
+			</li>
+			<!-- 5 点星尘 → 第 1 层 -->
+			<li>
+				<minSeverity>5</minSeverity>
+				<label>星尘汇聚·Ⅰ</label>
+				<statOffsets>
+					<StaggerDurationFactor>-0.2</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<InjuryHealingFactor>0.1</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<MoveSpeed>0.2</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>10</minSeverity>
+				<label>星尘汇聚·Ⅱ</label>
+				<statOffsets>
+					<StaggerDurationFactor>-0.4</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<IncomingDamageFactor>-0.2</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<InjuryHealingFactor>0.2</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<MoveSpeed>0.4</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>15</minSeverity>
+				<label>星尘汇聚·Ⅲ</label>
+				<statOffsets>
+					<StaggerDurationFactor>-0.6</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<IncomingDamageFactor>-0.3</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<InjuryHealingFactor>0.3</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<MoveSpeed>0.8</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>20</minSeverity>
+				<label>星尘汇聚·Ⅳ</label>
+				<statOffsets>
+					<StaggerDurationFactor>-0.8</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<IncomingDamageFactor>-0.4</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<InjuryHealingFactor>0.4</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<MoveSpeed>1.6</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>25</minSeverity>
+				<label>星尘汇聚·Ⅴ（满）</label>
+				<statOffsets>
+					<StaggerDurationFactor>-1</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<IncomingDamageFactor>-0.5</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<InjuryHealingFactor>0.5</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<MoveSpeed>3.2</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ═══════════════════ 范例二：战斗专注（脱战延迟衰减 + 关闭升层重置） ═══════════════════
+	     演示「脱战后一段时间才开始掉层」：decayDelayTicks = 6~12 小时随机，
+	     本层时长 1 天；resetTimerOnLevelUp = false 表示升层不重置计时，掉层节奏固定。 -->
+	<HediffDef>
+		<defName>QING_Hediff_CombatFocus</defName>
+		<label>战斗专注</label>
+		<description>连续的交火让[PAWN_nameDef]进入高度专注状态，[PAWN_pronoun]的每一次出手都更加精准。脱离战斗片刻后，这种专注才会慢慢消退。</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(1.0, 0.85, 0.4)</defaultLabelColor>
+		<!-- 暖金 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>5</maxSeverity>
+		<!-- 最高 5 层 -->
+		<levelIsQuantity>true</levelIsQuantity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
+				<!-- 每层持续 1 天（60000 tick） -->
+				<ticksPerLevel>60000</ticksPerLevel>
+				<!-- 升层后先静默 6~12 小时（15000~30000 tick）才开始本层倒计时，表达「脱战延迟」 -->
+				<decayDelayTicks>15000~30000</decayDelayTicks>
+				<showRemainingTime>true</showRemainingTime>
+				<!-- 升层不重置计时：掉层节奏固定为「每层 1 天」，叠加只提高上限层数 -->
+				<resetTimerOnLevelUp>false</resetTimerOnLevelUp>
+			</li>
+		</comps>
+		<stages>
+			<!-- 1 层 -->
+			<li>
+				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+					<!-- 射击精度 +1 -->
+					<MeleeHitChance>1</MeleeHitChance>
+					<!-- 近战命中 +1 -->
+				</statOffsets>
+			</li>
+			<!-- 2 层 -->
+			<li>
+				<minSeverity>2</minSeverity>
+				<statOffsets>
+					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+					<MeleeHitChance>2</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.98</IncomingDamageFactor>
+					<!-- 受到伤害 ×0.98 -->
+				</statFactors>
+			</li>
+			<!-- 3 层 -->
+			<li>
+				<minSeverity>3</minSeverity>
+				<statOffsets>
+					<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+					<MeleeHitChance>3</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.96</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<!-- 4 层 -->
+			<li>
+				<minSeverity>4</minSeverity>
+				<statOffsets>
+					<ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+					<MeleeHitChance>4</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.94</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<!-- 5 层（满） -->
+			<li>
+				<minSeverity>5</minSeverity>
+				<statOffsets>
+					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+					<MeleeHitChance>5</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>0.92</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ═══════════════════ 范例三：公式成长（ModExtension_QING_LevelStageFormula） ═══════════════════
+	     刻意不写 stages：由公式扩展在启动期烘焙出 20 档。
+	     三种成长类型各演示一条：指数（每层 ×1.05）、线性（每层 +0.01）、递减（总增幅 -0.4）。 -->
+	<HediffDef>
+		<defName>QING_Hediff_FormulaGrowth</defName>
+		<label>公式成长</label>
+		<description>随着经验不断累积，[PAWN_nameDef]的战斗本能以指数方式觉醒——只是每一层的收益都比上一层略少一点，最终趋于稳定。</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(0.95, 0.6, 0.3)</defaultLabelColor>
+		<!-- 橙 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>20</maxSeverity>
+		<!-- 与下方 stageCount 保持一致：20 档 -->
+		<levelIsQuantity>true</levelIsQuantity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
+				<ticksPerLevel>120000</ticksPerLevel>
+				<showRemainingTime>true</showRemainingTime>
+				<resetTimerOnLevelUp>true</resetTimerOnLevelUp>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTrigger">
+				<triggers>
+					<!-- 满 20 层：消息 + 通用奖励（Heal 类型示例，可换成任意 TraitRewardType） -->
+					<li>
+						<level>20</level>
+						<triggerOnce>true</triggerOnce>
+						<messageKey>QING_LevelDemo_FormulaMax</messageKey>
+						<messageType>PositiveEvent</messageType>
+						<rewards>
+							<li>
+								<rewardType>Heal</rewardType>
+								<target>Self</target>
+								<healAmount>5</healAmount>
+							</li>
+						</rewards>
+					</li>
+				</triggers>
+			</li>
+		</comps>
+		<!-- 公式烘焙：注意不要同时写 stages，否则公式扩展会跳过并打警告 -->
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_QING_LevelStageFormula">
+				<stageCount>20</stageCount>
+				<startSeverity>1</startSeverity>
+				<severityStep>1</severityStep>
+				<!-- 档位名走默认 key QING_LevelStage_Label（{0}层），可自定义 -->
+				<labelKey>QING_LevelStage_Label</labelKey>
+				<statFormulas>
+					<!-- 指数成长：第 n 档 = 0.03 × 1.05^n，封顶 0.3 -->
+					<li>
+						<stat>MeleeDamageFactor</stat>
+						<operation>Offset</operation>
+						<baseValue>0.03</baseValue>
+						<growthType>Exponential</growthType>
+						<growthPerStage>1.05</growthPerStage>
+						<useCap>true</useCap>
+						<cap>0.3</cap>
+					</li>
+					<!-- 线性成长：第 n 档 = 0.01 + 0.01×n，封顶 0.2 -->
+					<li>
+						<stat>MoveSpeed</stat>
+						<operation>Offset</operation>
+						<baseValue>0.01</baseValue>
+						<growthType>Linear</growthType>
+						<growthPerStage>0.01</growthPerStage>
+						<useCap>true</useCap>
+						<cap>0.2</cap>
+					</li>
+					<!-- 递减成长：从 1.0 总降 0.4（铺到最后一档），下限 0.6 -->
+					<li>
+						<stat>IncomingDamageFactor</stat>
+						<operation>Factor</operation>
+						<baseValue>1.0</baseValue>
+						<growthType>Diminishing</growthType>
+						<growthPerStage>-0.4</growthPerStage>
+						<curvePower>3</curvePower>
+						<useCap>true</useCap>
+						<cap>0.6</cap>
+					</li>
+				</statFormulas>
+			</li>
+		</modExtensions>
+	</HediffDef>
+	<!-- ═══════════════════ 范例四：曲线成长（ModExtension_QING_ContinuousStage） ═══════════════════
+	     不写 stages：运行时按曲线算动态 Stage。三条配置分别演示：
+	       ① 乘算属性 + Diminishing 曲线（承伤 1.0 → 0.5，30 层到顶）
+	       ② 加算属性 + Sqrt 曲线（移速 0 → 0.6，12 层就到顶）
+	       ③ 能力（capMods）+ Log 曲线（意识 0 → +30%，20 层到顶）
+	     注意：曲线模式与公式模式互斥；此模式下 XML 手写 stages 不生效。 -->
+	<HediffDef>
+		<defName>QING_Hediff_CurveGrowth</defName>
+		<label>曲线成长</label>
+		<description>[PAWN_nameDef]的力量并非阶梯式跃升，而是如潮水般平滑上涨。越是接近极限，每一分增长越是艰难。</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(0.55, 0.8, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>30</maxSeverity>
+		<levelIsQuantity>true</levelIsQuantity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTimer">
+				<ticksPerLevel>90000</ticksPerLevel>
+				<!-- 每层 1.5 天 -->
+				<showRemainingTime>true</showRemainingTime>
+				<resetTimerOnLevelUp>true</resetTimerOnLevelUp>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_QING_LevelTrigger">
+				<triggers>
+					<!-- 10 层里程碑：只发消息，不配 rewards（演示「仅提示」用法） -->
+					<li>
+						<level>10</level>
+						<triggerOnce>true</triggerOnce>
+						<messageKey>QING_LevelDemo_CurveMilestone</messageKey>
+						<messageType>NeutralEvent</messageType>
+					</li>
+				</triggers>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_QING_ContinuousStage">
+				<fallbackMaxLevel>10</fallbackMaxLevel>
+				<stats>
+					<!-- ① 乘算属性 + 递减曲线：0 层 1.0，30 层降到 0.5（30 层到顶） -->
+					<li>
+						<stat>IncomingDamageFactor</stat>
+						<operation>Factor</operation>
+						<curveType>Diminishing</curveType>
+						<valueAtZero>1.0</valueAtZero>
+						<valueAtMax>0.5</valueAtMax>
+						<curvePower>3</curvePower>
+						<maxLevelOverride>30</maxLevelOverride>
+					</li>
+					<!-- ② 加算属性 + 平方根曲线：0 → +0.6 移速，12 层就到顶，之后不再增长 -->
+					<li>
+						<stat>MoveSpeed</stat>
+						<operation>Offset</operation>
+						<curveType>Sqrt</curveType>
+						<valueAtZero>0</valueAtZero>
+						<valueAtMax>0.6</valueAtMax>
+						<maxLevelOverride>12</maxLevelOverride>
+					</li>
+					<!-- ③ 能力型（capMods）+ 对数曲线：意识 +0 → +30%，20 层到顶 -->
+					<li>
+						<capacity>Consciousness</capacity>
+						<curveType>Log</curveType>
+						<valueAtZero>0</valueAtZero>
+						<valueAtMax>0.3</valueAtMax>
+						<maxLevelOverride>20</maxLevelOverride>
+					</li>
+				</stats>
+			</li>
+		</modExtensions>
+	</HediffDef>
+</Defs>

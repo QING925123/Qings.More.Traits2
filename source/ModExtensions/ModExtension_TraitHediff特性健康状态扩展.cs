@@ -114,6 +114,15 @@ namespace QING_Traits
         public bool onlyAffectMechanoids = false;
 
         /// <summary>
+        /// 目标过滤：仅影响由本特性持有者控制的机械体
+        /// true = 目标必须是机械族，且其监工（原版 Overseer 关系）就是特性持有者本人。
+        /// 用于"该角色控制的机械体获得某状态"的特性：
+        /// 非本人控制的机械体（无主机械体、其他机械师的机械体）既不会被赋予，也会在失效后被移除。
+        /// 判定实现在 TraitHediffRuntimeInstance.IsValidTarget 中。
+        /// </summary>
+        public bool onlyOwnedMechanoids = false;
+
+        /// <summary>
         /// 目标过滤：是否影响盟友
         /// </summary>
         public bool affectAllies = false;

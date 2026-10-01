@@ -4,13 +4,8 @@
     <!-- 事件计数器组件通用翻译 -->
     <QING_EventCounter_Remaining>剩余{0}: {1}/{2}</QING_EventCounter_Remaining>
     <QING_EventCounter_Rewards>达到计数将获得:</QING_EventCounter_Rewards>
-    <QING_EventCounter_RewardHediff>  - 状态: {0}</QING_EventCounter_RewardHediff>
-    <QING_EventCounter_RewardTrait>  - 特性: {0}</QING_EventCounter_RewardTrait>
-    <QING_EventCounter_RewardItem>  - 物品: {0} x{1}</QING_EventCounter_RewardItem>
-    <QING_EventCounter_RewardSkill>  - 技能: {0}</QING_EventCounter_RewardSkill>
-    <QING_EventCounter_RewardGene>  - 基因: {0}</QING_EventCounter_RewardGene>
-    <QING_EventCounter_RewardRandomGeneFromAll>  - 随机基因(全池): x{0}</QING_EventCounter_RewardRandomGeneFromAll>
-    <QING_EventCounter_RewardRandomGene>  - 随机基因(从{1}个中选): x{0}</QING_EventCounter_RewardRandomGene>
+    <!-- 通用奖励行（内容由 QING_RewardLabels.xml 统一提供） -->
+    <QING_EventCounter_RewardLine>  - {0}</QING_EventCounter_RewardLine>
     <QING_EventCounter_LoopYes>循环：是</QING_EventCounter_LoopYes>
     <QING_EventCounter_LoopNo>循环：否</QING_EventCounter_LoopNo>
 
@@ -25,7 +20,6 @@
     <QING_EventCounter_Type_Harvest>采集次数</QING_EventCounter_Type_Harvest>
     <QING_EventCounter_Type_Research>研究次数</QING_EventCounter_Type_Research>
     <QING_EventCounter_Type_Sleep>睡眠次数</QING_EventCounter_Type_Sleep>
-    <QING_EventCounter_Type_Work>工作次数</QING_EventCounter_Type_Work>
     <QING_EventCounter_Type_Trade>交易次数</QING_EventCounter_Type_Trade>
     <QING_EventCounter_Type_Craft>制作次数</QING_EventCounter_Type_Craft>
     <QING_EventCounter_Type_Mine>采矿次数</QING_EventCounter_Type_Mine>
@@ -41,20 +35,15 @@
     <QING_EventCounter_GainedGene>{PAWN}达到计数，获得了基因: {GENE}</QING_EventCounter_GainedGene>
     <QING_EventCounter_GainedRandomGene>{PAWN}达到计数，获得了随机基因: {GENE}</QING_EventCounter_GainedRandomGene>
 
-    <!-- 移除特性/触发事件（奖励动作）和已发生通知 -->
-    <QING_EventCounter_RemoveTrait>  - 移除特性: {0}</QING_EventCounter_RemoveTrait>
+    <!-- 奖励动作已发生通知 -->
     <QING_EventCounter_RemovedTrait>{PAWN}达到计数，移除了特性: {TRAIT}</QING_EventCounter_RemovedTrait>
-    <QING_EventCounter_TriggerEvent>  - 触发事件: {0}</QING_EventCounter_TriggerEvent>
     <QING_EventCounter_TriggeredEvent>{PAWN}达到计数，触发了事件: {INCIDENT}</QING_EventCounter_TriggeredEvent>
-    <QING_EventCounter_TriggerWeather>  - 触发天气: {0}</QING_EventCounter_TriggerWeather>
     <QING_EventCounter_TriggeredWeather>{PAWN}达到计数，触发了天气变化: {WEATHER}</QING_EventCounter_TriggeredWeather>
 
     <!-- 武器升级基础配置 -->
     <!-- 注意：武器升级的消息文本应直接在HediffDef的XML中配置，支持{参数}占位符 -->
     <QING_WeaponUpgrade_SlotPrimary>主手</QING_WeaponUpgrade_SlotPrimary>
     <QING_WeaponUpgrade_SlotSecondary>副手</QING_WeaponUpgrade_SlotSecondary>
-    <QING_EventCounter_RewardWeaponUpgrade>  - 武器升级({0}): +{1}品质</QING_EventCounter_RewardWeaponUpgrade>
-    <!-- 阶段切换奖励（NextStage 通用类型） -->
-    <QING_EventCounter_RewardNextStage>  - 阶段: → {0}</QING_EventCounter_RewardNextStage>
+    <!-- 通用奖励行内容由 QING_RewardLabels.xml 统一提供 -->
 
 </LanguageData>

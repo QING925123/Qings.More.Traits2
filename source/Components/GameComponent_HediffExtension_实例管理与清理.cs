@@ -322,18 +322,44 @@ namespace QING_Traits
 
         /// <summary>
         /// 通知角色死亡
+        /// 修复：死亡时立即移除该角色的所有运行时实例，避免死引用残留并写入存档
+        /// 原逻辑只调用了 OnPawnDeath 清理 hediff，实例本身要等每60tick的 CleanupInvalidInstances 才被移除，
+        /// 若角色死亡后立即保存游戏，Scribe_References 会把无法解析的死引用写进存档导致读档报错
         /// </summary>
         public static void NotifyPawnDeath(Pawn pawn)
         {
             var manager = GetManager();
             if (manager?.RuntimeInstances == null) return;
 
+            // 1. 先执行各实例的死亡清理（清理 removeAfterDeath 配置的范围内效果）
             if (manager.runtimeInstancesIndex.TryGetValue(pawn, out var instances))
             {
                 foreach (var inst in instances)
                 {
-                    inst?.OnPawnDeath();
+                    try { inst?.OnPawnDeath(); }
+                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] OnPawnDeath error: {ex.Message}"); }
                 }
+            }
+
+            // 2. 移除该 pawn 的所有实例引用（含事件桶与索引），防止死引用写入存档
+            bool removed = false;
+            for (int i = manager.RuntimeInstances.Count - 1; i >= 0; i--)
+            {
+                var inst = manager.RuntimeInstances[i];
+                if (inst?.pawn == pawn)
+                {
+                    manager.UnregisterFromEventBuckets(inst);
+                    manager.RuntimeInstances.RemoveAt(i);
+                    removed = true;
+                }
+            }
+            manager.runtimeInstancesIndex.Remove(pawn);
+
+            // 3. 与 CleanupInvalidInstances 保持一致：殖民地缓存失效 + 全量检查
+            if (removed)
+            {
+                QING_TraitCache.InvalidateColonyCache();
+                TriggerFullHediffCheck();
             }
         }
 

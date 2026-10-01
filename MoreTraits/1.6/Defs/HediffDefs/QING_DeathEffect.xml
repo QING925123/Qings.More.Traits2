@@ -55,6 +55,46 @@
 	    HemogenGain        获得血源质（需Biotech+Hemogenic）
 	    HediffRemove       移除指定Hediff
 	    ...以及所有通用奖励类型
+
+	  ===== 死亡专属奖励（死亡效果管理器场景推荐）=====
+
+	  ⑤ 尸体复苏 CorpseRise（死亡后站起来）
+	    corpseRiseMode          Shambler/Resurrect/Mutant   - 复苏模式 [Shambler]
+	                              Shambler  = 复活为蹒跚者（需异象DLC，自带升起动画/音效）
+	                              Resurrect= 原位复活，不留后遗症（任何环境可用）
+	                              Mutant   = 复活并立即变异为指定变异体（需异象DLC）
+	    corpseRiseMutantDefName string      - Mutant 模式的变异体 defName（字符串，缺DLC静默跳过）
+	    corpseRiseLifespanTicks int         - 蹒跚者存活 tick，-1=永久 [-1]
+	    corpseRiseDelayTicks    int         - 延时 tick，0=立即，180≈3秒 [0]
+	    corpseRiseFaction       Default/TraitHolder/Player/Hostile/FactionDef [Default]
+	    corpseRiseFactionDefName string     - FactionDef 模式的阵营 defName
+	    corpseRiseIgnoreIndoors bool        - 忽略室内限制（室内也能复苏）[true]
+	    corpseRiseExtraGeneName string      - 复苏后附加的基因 defName（需Biotech）
+	    corpseRiseSkipIfHediff  List(string)- 冲突黑名单：身上有这些 Hediff 时跳过复苏
+	    corpseRiseRequireAnomaly bool       - 强制要求异象DLC [false=按模式自动判定]
+
+	  ⑥ 死亡分裂 Divide（死亡时炸出一群角色）
+	    dividePawnKindOptions      List(string) - 随机分裂体种类 defName 列表（必需其一）
+	    dividePawnKindAdditionalForced List(string) - 必定生成的分裂体种类（每种各1只）
+	    dividePawnCount         IntRange    - 随机分裂体数量区间 [1~1]
+	    divideFaction           TraitHolder/Entities/Player/Hostile/FactionDef [TraitHolder]
+	                              TraitHolder = 与死者同阵营（原版行为）
+	                              Entities    = 实体阵营，与所有人敌对（不分敌我，需异象DLC）
+	                              Hostile     = 随机敌对派系（如海盗），分裂体立刻敌对
+	    divideFactionDefName    string      - FactionDef 模式的阵营 defName
+	    divideSpawnAsFlyer      bool        - 飞扑入场（血肉兽式跳跃，需异象DLC）[true]
+	    divideMeatSplatter      bool        - 血肉爆浆特效与污渍（无DLC降级为普通血污）[true]
+	    divideFilthCount        IntRange    - 爆浆污渍数量区间 [1~2]
+	    divideDestroyCorpse     bool        - 分裂后销毁尸体 [true]
+	    divideRequireAnomaly    bool        - 未装异象DLC 时整条奖励跳过 [false]
+	    divideJoinAssaultLord   bool        - 敌对阵营时自动组建袭击小队 [false]
+
+	    【零冲突说明】CorpseRise 与 Divide 都以「尸体」为唯一资源：
+	      复活经 ResurrectionUtility.TryResurrect 内部销毁尸体；
+	      Divide 结束时按 divideDestroyCorpse 销毁尸体。
+	      后执行的一方发现 corpse.InnerPawn == null 会静默跳过，
+	      因此与阿尔法基因等第三方「死亡复活」效果也能共存，不会重复触发。
+	      同一奖励列表里建议把 CorpseRise 写在 Divide 之前。
 -->
 <Defs>
 	<!-- ============ 1. XunBao 殉爆 ============ -->
@@ -206,6 +246,190 @@
 						<visualEffectRadius>3.5</visualEffectRadius>
 						<visualEffectDuration>15</visualEffectDuration>
 						<visualEffectIntensity>1.5</visualEffectIntensity>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<!-- ==================== 跨组件奖励示例（通用奖励系统全类型演示） ==================== -->
+	<!--
+		【示例说明】
+		通用奖励系统重构后，所有奖励类型均已成为平级的「通用基础奖励」。
+		死亡效果组件不再局限于爆炸/范围状态等原生类型，可直接使用其他组件的
+		奖励类型，全程仅需 XML 配置：
+		  • SpawnItem / FactionGoodwill —— 原「基础」类型
+		  • Weather —— 原「事件计数器」专属
+	-->
+	<HediffDef>
+		<defName>QING_Hediff_CrossRewardDeath</defName>
+		<label>英灵馈赠</label>
+		<description>演示通用奖励系统跨组件能力的示例状态：死亡时掉落物资、提升阵营好感，并引来一场悼念之雨。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- ① 掉落物资（原基础类型 SpawnItem，生成在死者附近） -->
+					<li>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>MedicineIndustrial</thingDef>
+						<stackCount>5</stackCount>
+					</li>
+					<!-- ② 阵营好感（原基础类型 FactionGoodwill，全阵营提升） -->
+					<li>
+						<rewardType>FactionGoodwill</rewardType>
+						<factionGoodwillChange>5</factionGoodwillChange>
+					</li>
+					<!-- ③ 悼念之雨（原事件计数器专属 Weather） -->
+					<li>
+						<rewardType>Weather</rewardType>
+						<weatherDef>Rain</weatherDef>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- ==================================================================================
+	     ============ 尸体复苏 / 死亡分裂 范例（CorpseRise & Divide）============
+	     ==================================================================================
+	     【无 DLC 安全】所有 PawnKindDef / MutantDef / FactionDef 均以 defName 字符串配置，
+	     未安装对应 DLC 或 Mod 时由执行器静默跳过（DefDatabase.GetNamedSilentFail），
+	     不会在加载阶段产生红字报错。
+
+	     【范例 A】死亡分裂：血肉兽（不分敌我）
+	       世界观：躯体被异象扰动，死后炸成一堆不受任何派系控制的血肉兽。
+	       关键配置：divideFaction = Entities（实体阵营，与所有人类派系敌对）。
+
+	     【范例 B】死亡分裂：10 只敌对阵营的老鼠
+	       世界观：尸体化作鼠群四散，属于敌对派系。
+	       关键配置：dividePawnCount = 10~10（固定10只）、divideFaction = Hostile。
+
+	     【范例 C】死亡复苏：尸变蹒跚者（延时 3 秒）
+	       世界观：尸体抽搐片刻后重新站起，成为蹒跚者。
+	       关键配置：corpseRiseMode = Shambler、corpseRiseDelayTicks = 180（≈3秒）。
+
+	     【范例 D】死亡复苏：原位复活（纯核心，无 DLC）
+	       世界观：命不该绝，当场爬起来。
+	       关键配置：corpseRiseMode = Resurrect（不依赖任何 DLC）。
+	     ================================================================================== -->
+
+	<!-- ============ 范例 A：死亡分裂：血肉兽（不分敌我）============ -->
+	<HediffDef>
+		<defName>QING_Hediff_DivideFleshbeast</defName>
+		<label>畸变分裂：血肉兽</label>
+		<description>死亡时躯体炸裂，从残骸中爬出数只血肉兽。它们不属于任何人类派系，见谁咬谁。\n\n（未启用《异象》DLC 时，本效果静默失效，不会报错。）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>Divide</rewardType>
+						<!-- 候选分裂体种类（可填任意 PawnKindDef 的 defName） -->
+						<dividePawnKindOptions>
+							<li>Fingerspike</li>
+							<li>Trispike</li>
+						</dividePawnKindOptions>
+						<!-- 随机生成数量区间 -->
+						<dividePawnCount>1~2</dividePawnCount>
+						<!-- 实体阵营：与所有人类派系敌对 = 不分敌我 -->
+						<divideFaction>Entities</divideFaction>
+						<!-- 血肉兽式飞扑出场 -->
+						<divideSpawnAsFlyer>true</divideSpawnAsFlyer>
+						<divideMeatSplatter>true</divideMeatSplatter>
+						<divideFilthCount>2~4</divideFilthCount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<!-- ============ 范例 B：死亡分裂：10 只敌对阵营的老鼠 ============ -->
+	<HediffDef>
+		<defName>QING_Hediff_DivideHostileRats</defName>
+		<label>尸体裂鼠</label>
+		<description>死亡时躯体炸裂，化作 10 只敌对派系的老鼠四散奔逃，它们会攻击视野内的一切目标。\n\n（仅使用核心内容，不依赖任何 DLC。）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>Divide</rewardType>
+						<dividePawnKindOptions>
+							<li>Rat</li>
+						</dividePawnKindOptions>
+						<!-- 固定 10 只 -->
+						<dividePawnCount>10~10</dividePawnCount>
+						<!-- 随机一个与死者敌对的派系（如海盗） -->
+						<divideFaction>Hostile</divideFaction>
+						<!-- 老鼠不飞扑，直接原地出现 -->
+						<divideSpawnAsFlyer>false</divideSpawnAsFlyer>
+						<divideMeatSplatter>true</divideMeatSplatter>
+						<divideFilthCount>2~4</divideFilthCount>
+						<!-- 分裂后销毁尸体（与复活类效果互斥的机制根据） -->
+						<divideDestroyCorpse>true</divideDestroyCorpse>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<!-- ============ 范例 C：死亡复苏：尸变蹒跚者（延时 3 秒）============ -->
+	<HediffDef>
+		<defName>QING_Hediff_CorpseRiseShambler</defName>
+		<label>尸变：蹒跚者</label>
+		<description>死亡后约 3 秒，尸体会抽搐着重新站起，化作蹒跚者游荡。\n\n（需要《异象》DLC；未启用时本效果静默失效，不会报错。）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>CorpseRise</rewardType>
+						<!-- 复活为蹒跚者（自带 5~10 秒升起动画、音效与特效） -->
+						<corpseRiseMode>Shambler</corpseRiseMode>
+						<!-- 尸体先躺 180t（约3秒）再站起来，玩家能看见「尸变」的过程 -->
+						<corpseRiseDelayTicks>180</corpseRiseDelayTicks>
+						<!-- 永久存在（-1）；若想让它一段时间后自行消散，可填 60000（约1天） -->
+						<corpseRiseLifespanTicks>-1</corpseRiseLifespanTicks>
+						<!-- Default：交给原版决定阵营（蹒跚者走其默认阵营） -->
+						<corpseRiseFaction>Default</corpseRiseFaction>
+						<!-- 室内死亡也能复苏 -->
+						<corpseRiseIgnoreIndoors>true</corpseRiseIgnoreIndoors>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<!-- ============ 范例 D：死亡复苏：原位复活（纯核心，无 DLC）============ -->
+	<HediffDef>
+		<defName>QING_Hediff_CorpseRiseResurrect</defName>
+		<label>命不该绝</label>
+		<description>死亡后约 2 秒原地复活，不留任何后遗症。\n\n（仅使用核心内容，不依赖任何 DLC。）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>CorpseRise</rewardType>
+						<corpseRiseMode>Resurrect</corpseRiseMode>
+						<corpseRiseDelayTicks>120</corpseRiseDelayTicks>
+						<!-- 复活后保持原阵营 -->
+						<corpseRiseFaction>TraitHolder</corpseRiseFaction>
 					</li>
 				</rewards>
 			</li>

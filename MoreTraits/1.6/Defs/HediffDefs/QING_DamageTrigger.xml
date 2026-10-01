@@ -7,7 +7,7 @@
 	已完全统一至 TraitRewardConfig，所有 TraitRewardType 立即可用。
 
 	【触发条件】
-	minDamageThreshold        float        - 最小伤害阈值 [5]
+	minDamageThreshold        float        - 最小伤害阈值，0=不限制（受击即触发）[0]
 	maxDamageThreshold        float        - 最大伤害阈值，0=无限制 [0]
 	allowedDamageTypes        List(DamageDef) - 允许的伤害类型白名单，空=不限制
 	blockedDamageTypes        List(DamageDef) - 禁止的伤害类型黑名单
@@ -19,11 +19,20 @@
 
 	    常用类型速查：
 	      • Hediff（对目标施加Hediff）
-	          target                  TraitRewardTarget - 目标类型（默认 Self 对自己生效）
+	          target                  TraitRewardTarget - 目标类型
+	                                                      Self=对自己生效【默认】
+	                                                      Attacker=对伤害来源生效（需受击触发场景，自动注入攻击者）
+	                                                      LastAttacker=对最近一次攻击者生效（同受击触发场景）
+	                                                      NearbyEnemies/NearbyAllies/NearbyPawns=范围内目标
 	          hediffDef               HediffDef - 要施加的 Hediff（必填）
 	          hediffSeverity          float   - 严重度 [-1=按Hediff默认]
 	          hediffDuration          int     - 基础持续时间(tick)，0/-1=永久或按组件默认 [-1]
 	          hediffStackMode         HediffStackMode - 堆叠模式 Refresh / Accumulate / Reset
+	          affectOrganicsOnly      bool    - 只对有机生物生效，机械族等无机生命免疫 [false]
+	                                           （Attacker / NearbyXxx 等所有目标类型均生效）
+		          hediffTargetBodyPart    BodyPartDef - 固定挂载部位，null=全身
+		          hediffRandomBodyPart    bool - 随机挂载部位（每个目标各自随机，优先于 hediffTargetBodyPart）[false]
+		          hediffRandomBodyPartOuterOnly bool - 随机时只从外部部位选取（排除内脏/大脑/缺失部位）[true]
 	          hediffDurationPerDamage float   - 【专属】每点实际受伤量额外延长tick（相位偏析等场景）
 	          hediffDurationBonusHediff HediffDef - 【专属】用于延长时长的参考Hediff
 	          hediffDurationBonusPerSeverity float - 【专属】参考Hediff每严重度延长的tick
@@ -40,18 +49,22 @@
 	      • HemogenGain 血源质
 	      ...以及所有通用奖励类型
 
-	配置示例（受到>10伤害时触发，给自己添加持续120tick的伤害免疫 + 播放音效）：
+	【不配置阈值 = 受击即触发】
+	若完全不配置 minDamageThreshold/maxDamageThreshold，则组件在受到任意伤害时立即触发，
+	此时 UI 提示仅展示已配置的内容（如冷却/次数/伤害类型/奖励列表），不会显示阈值行。
+
+	配置示例（受击即触发，反伤刺猬：给攻击者叠尖刺状态 + 播放音效）：
 	<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-		<minDamageThreshold>10</minDamageThreshold>
-		<cooldownTicks>600</cooldownTicks>
 		<rewards>
 			<li>
 				<rewardType>Hediff</rewardType>
-				<target>Self</target>
-				<hediffDef>QING_Hediff_DamageImmunity</hediffDef>
+				<target>Attacker</target>
+				<hediffDef>QING_Hediff_HedgehogSpikes</hediffDef>
 				<hediffSeverity>1</hediffSeverity>
-				<hediffDuration>120</hediffDuration>
+				<hediffDuration>600</hediffDuration>
 				<hediffStackMode>Refresh</hediffStackMode>
+			随机挂载部位（尖刺不一定只扎到躯干）
+			<hediffRandomBodyPart>true</hediffRandomBodyPart>
 			</li>
 			<li>
 				<rewardType>SoundPlay</rewardType>
@@ -61,11 +74,10 @@
 	</li>
 -->
 <Defs>
-	<!-- ============ 1. 刚毅 Fortitude ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_Fortitude</defName>
 		<label>刚毅</label>
-		<description>受到大于10点伤害的攻击时给予120ticks的伤害免疫，冷却600ticks</description>
+		<description>性格坚强，意志坚定，不屈不挠，在面对困难和压力面前保持坚定和勇敢。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -91,7 +103,6 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 2. 肾上腺素 Adrenaline ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_Adrenaline</defName>
 		<label>肾上腺素</label>
@@ -122,7 +133,6 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 3. 相位偏析 PhaseSegregation ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_PhaseSegregation</defName>
 		<label>相位偏析</label>
@@ -141,7 +151,7 @@
 						<hediffDef>QING_Hediff_SegregationRepair</hediffDef>
 						<hediffSeverity>1.0</hediffSeverity>
 						<hediffDuration>120</hediffDuration>
-						<!-- 每点实际伤害延长60tick(1s) -->
+	
 						<hediffDurationPerDamage>60</hediffDurationPerDamage>
 						<hediffStackMode>Refresh</hediffStackMode>
 					</li>
@@ -150,7 +160,6 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 4. 铸魂甲衣 SoulArmor ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_SoulArmor</defName>
 		<label>铸魂甲衣</label>
@@ -169,7 +178,7 @@
 						<hediffDef>QING_Hediff_BloodSoulArmor</hediffDef>
 						<hediffSeverity>1</hediffSeverity>
 						<hediffDuration>3000</hediffDuration>
-						<!-- Accumulate：多次触发严重度叠加 -->
+					
 						<hediffStackMode>Accumulate</hediffStackMode>
 					</li>
 				</rewards>
@@ -177,7 +186,6 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 5. 烈焰新生 FlameReborn ============ -->
 	<HediffDef>
 		<defName>QING_Hediff_FlameReborn</defName>
 		<label>烈焰新生</label>
@@ -188,7 +196,7 @@
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
 				<minDamageThreshold>1</minDamageThreshold>
-				<!-- 只有火焰伤害才触发增益 -->
+
 				<allowedDamageTypes>
 					<li>Burn</li>
 					<li>Flame</li>
@@ -207,11 +215,10 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 6. 狂战士反击 BerserkerRage（新增示例：爆炸+音效+心情） ============ -->
 	<HediffDef>
-		<defName>QING_Hediff_BerserkerRage</defName>
-		<label>狂战士反击</label>
-		<description>承受猛烈一击时，以自身为中心震开小型范围爆炸，同时进入愤怒战斗狂热并播放反击音效。</description>
+		<defName>QING_Hediff_LambsBlood</defName>
+		<label>羊羔血</label>
+		<description>来自爆炸羊的特殊血液，会在承受猛烈一击时，以自身为中心震开小型范围爆炸，同时进入愤怒的状态。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.1, 0.1)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -220,24 +227,21 @@
 				<minDamageThreshold>8</minDamageThreshold>
 				<cooldownTicks>600</cooldownTicks>
 				<rewards>
-					<!-- 反击小爆炸 -->
 					<li>
 						<rewardType>Explosion</rewardType>
-						<explosionRadius>3.5</explosionRadius>
-						<explosionDamage>15</explosionDamage>
+						<explosionRadius>1.5</explosionRadius>
+						<explosionDamage>10</explosionDamage>
 						<explosionDamageType>Bomb</explosionDamageType>
 						<explosionFireChance>0.2</explosionFireChance>
 					</li>
-					<!-- 叠上战斗狂热 -->
 					<li>
 						<rewardType>Hediff</rewardType>
 						<target>Self</target>
 						<hediffDef>QING_Hediff_AdrenalineStimulation</hediffDef>
 						<hediffSeverity>1</hediffSeverity>
-						<hediffDuration>300</hediffDuration>
+						<hediffDuration>1200</hediffDuration>
 						<hediffStackMode>Refresh</hediffStackMode>
 					</li>
-					<!-- 反击音效 -->
 					<li>
 						<rewardType>SoundPlay</rewardType>
 						<soundDef>EnergyShield_AbsorbDamage</soundDef>
@@ -247,33 +251,99 @@
 		</comps>
 	</HediffDef>
 
-	<!-- ============ 7. 受击自愈 DamageHealer（新增示例：Heal+治疗音效） ============ -->
 	<HediffDef>
-		<defName>QING_Hediff_DamageHealer</defName>
-		<label>受击自愈</label>
-		<description>受伤时立刻回复10点生命值、自动治疗伤口，配合治疗音效带来强大的前线续航。\n（提示：如需移除特定Hediff，请在rewards中追加HediffRemove并填入真实存在的HediffDef，如肌肉寄生虫MuscleParasites等）</description>
+		<defName>QING_Hediff_PayloadCrystal</defName>
+		<label>载荷晶体</label>
+		<description>载荷晶体在破裂时会释放纳米物质，受伤时立刻回复15点生命值、并自动治疗伤口,并进入虚弱一小段时间。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.2, 1.0, 0.4)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
-				<minDamageThreshold>5</minDamageThreshold>
-				<cooldownTicks>1200</cooldownTicks>
+				<minDamageThreshold>15</minDamageThreshold>
+				<cooldownTicks>600</cooldownTicks>
 				<rewards>
-					<!-- 治疗10生命+自动治疗伤口 -->
 					<li>
 						<rewardType>Heal</rewardType>
 						<target>Self</target>
-						<healAmount>10</healAmount>
+						<healAmount>15</healAmount>
 						<healTendWounds>true</healTendWounds>
 					</li>
-					<!-- 治疗音效 -->
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>QING_Hediff_Weak</hediffDef>
+						<hediffSeverity>1</hediffSeverity>
+						<hediffDuration>300</hediffDuration>
+						<hediffStackMode>Refresh</hediffStackMode>
+					</li>
 					<li>
 						<rewardType>SoundPlay</rewardType>
-						<soundDef>Pawn_CrackBlock_Handle</soundDef>
+						<soundDef>Tend_Start</soundDef>
 					</li>
 				</rewards>
 			</li>
 		</comps>
 	</HediffDef>
-</Defs>
+
+		<HediffDef>
+			<defName>QING_Hediff_Ironmane</defName>
+			<label>铁鬃</label>
+			<description>体表生长出锐利的尖刺，任何胆敢攻击你的敌人都会被尖刺扎伤。</description>
+			<hediffClass>HediffWithComps</hediffClass>
+			<defaultLabelColor>(0.6, 0.4, 0.2)</defaultLabelColor>
+			<isBad>false</isBad>
+			<comps>
+				<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
+				
+					<cooldownTicks>180</cooldownTicks>
+					<rewards>
+				
+						<li>
+							<rewardType>Hediff</rewardType>
+							<target>Attacker</target>
+							<hediffDef>PorcupineQuill</hediffDef>
+							<hediffSeverity>1</hediffSeverity>
+							<hediffStackMode>Refresh</hediffStackMode>
+							<hediffRandomBodyPart>true</hediffRandomBodyPart>
+						</li>
+					
+						<li>
+							<rewardType>SoundPlay</rewardType>
+							<soundDef>EnergyShield_AbsorbDamage</soundDef>
+						</li>
+					</rewards>
+				</li>
+			</comps>
+		</HediffDef>
+
+
+		<HediffDef>
+			<defName>QING_Hediff_VenomGland</defName>
+			<label>毒腺</label>
+			<description>一个蕴含着特殊毒素的腺体，任何攻击你的敌人都将被逐渐被毒素侵蚀。</description>
+			<hediffClass>HediffWithComps</hediffClass>
+			<defaultLabelColor>(0.4, 0.8, 0.2)</defaultLabelColor>
+			<isBad>false</isBad>
+			<comps>
+				<li Class="QING_Traits.HediffCompProperties_DamageTrigger">
+					<cooldownTicks>180</cooldownTicks>
+					<rewards>
+						<li>
+							<rewardType>Hediff</rewardType>
+							<target>Attacker</target>
+							<hediffDef>ToxicBuildup</hediffDef>
+							<hediffSeverity>0.05</hediffSeverity>
+							<hediffStackMode>Accumulate</hediffStackMode>
+							<!-- 只对有机生物生效：机械族等无机生命免疫，不会中毒 -->
+							<affectOrganicsOnly>true</affectOrganicsOnly>
+						</li>
+						<li>
+							<rewardType>SoundPlay</rewardType>
+							<soundDef>EnergyShield_AbsorbDamage</soundDef>
+						</li>
+					</rewards>
+				</li>
+			</comps>
+		</HediffDef>
+	</Defs>

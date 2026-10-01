@@ -73,7 +73,7 @@
 		<degreeDatas>
 			<li>
 				<label>隐入凡尘</label>
-				<description>[PAWN_nameDef]拥有一种近乎本能的低调与融入环境的能力。[PAWN_pronoun]的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得[PAWN_pronoun]在人群中常被无意间忽略。只有少数敏锐的观察者能在[PAWN_possessive]偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n&lt;color=#00FF00&gt; - 极大降低人物价值&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]拥有一种近乎本能的低调与融入环境的能力。[PAWN_pronoun]的举止模式、衣着选择甚至呼吸节奏都下意识地遵循着不引人注目的原则，使得[PAWN_pronoun]在人群中常被无意间忽略。只有少数敏锐的观察者能在[PAWN_possessive]偶尔流露的眼神或简洁的言语中，察觉到一种与边缘世界粗粝氛围格格不入的、沉淀已久的深邃认知。\n\n&lt;color=#00FF00&gt; - 极大降低人物价值（价值影响需要打开角色详细信息面板或设置界面的价值影响页面获知）&lt;/color&gt;</description>
 				<statFactors>
 					<Mass>0.3</Mass>
 					<!--质量-->
@@ -173,9 +173,9 @@
 					<!--全局工作速度系数-->
 				</statOffsets>
 				<statFactors>
-					<DeepDrillingSpeed>1.75</DeepDrillingSpeed>
+					<DeepDrillingSpeed>1.5</DeepDrillingSpeed>
 					<!--钻井操作速度系数-->
-					<MiningSpeed>1.75</MiningSpeed>
+					<MiningSpeed>1.5</MiningSpeed>
 					<!--采矿速度系数-->
 					<MiningYield>1.25</MiningYield>
 					<!--采矿效率系数-->
@@ -309,6 +309,11 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XSZX</defName>
+		<disabledWorkTags>
+			<!-- 禁用工作类型 -->
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</disabledWorkTags>
 		<forcedPassions>
 			<li>Crafting</li>
 		</forcedPassions>
@@ -352,7 +357,7 @@
 		<degreeDatas>
 			<li>
 				<label>万无一失</label>
-				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」给予精确攻击&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的射击遵循一套自我构建的精密计算体系。[PAWN_possessive]会在开火前系统性考量风速、湿度、重力系数乃至天体运行带来的细微影响，将射击参数校准至理论上的绝对精确。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：击杀一定敌人给予精确攻击&lt;/color&gt;</description>
 				<statOffsets>
 					<MortarMissRadiusFactor>-1</MortarMissRadiusFactor>
 					<!--迫击炮偏移系数-->
@@ -602,7 +607,6 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
-
 		<requiredWorkTags>
 			<li>Animals</li>
 		</requiredWorkTags>
@@ -762,7 +766,6 @@
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>QING_Ability_Obsession</li>
-					<!-- 病娇执念技能 -->
 				</abilities>
 			</li>
 		</modExtensions>
@@ -773,7 +776,7 @@
 			<li>
 				<label>永动机</label>
 				<description>
-				[PAWN_nameDef]仿佛是一台不知疲倦的机器。会不知疲倦的疯狂工作。\n\n&lt;color=#00FF00&gt;【状态】\n -   非自主工作时降低工作速度&lt;/color&gt;</description>
+				[PAWN_nameDef]仿佛是一台不知疲倦的机器。会不知疲倦的疯狂工作。\n\n&lt;color=#00FF00&gt;【状态】\n - 非自主工作时降低工作速度&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.5</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -798,7 +801,7 @@
 		<degreeDatas>
 			<li>
 				<label>相位装甲</label>
-				<description>[PAWN_nameDef]被来自闪耀世界的研究员抓走后，皮下被植入了一层试验性的“相位偏析装甲”。这是一套能将攻击的动能瞬间弥散至平行相位空间的纳米场发生器。当攻击对[PAWN_pronoun]造成损害，这套系统会将伤口组织的受损部分“偏析”出主物质位面，并对相位空间中的“可能躯壳”进行补全。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到伤害时修复自身，受到的伤害越高修复时间越长&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]被来自闪耀世界的研究员抓走后，皮下被植入了一层试验性的“相位偏析装甲”。这是一套能将攻击的动能瞬间弥散至平行相位空间的纳米场发生器。当攻击对[PAWN_pronoun]造成损害，这套系统会将伤口组织的受损部分“偏析”出主物质位面，并对相位空间中的“可能躯壳”进行补全。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥15修复自身，受到的伤害越高修复时间越长&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -877,7 +880,7 @@
 		</modExtensions>
 	</TraitDef>
 	<TraitDef>
-	    <forcedPassions>
+		<forcedPassions>
 			<li>Melee</li>
 		</forcedPassions>
 		<defName>QING_JXDS</defName>
@@ -909,7 +912,6 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_XZJS</defName>
 		<forcedPassions>
@@ -950,7 +952,6 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_ZJS</defName>
 		<forcedPassions>
@@ -984,15 +985,14 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_FWZQ</defName>
 		<degreeDatas>
 			<li>
 				<label>符文之躯</label>
 				<description>[PAWN_nameDef]的皮肤上烙满了某种早已失传的防御符文。这些让人痛苦的刻痕如活物般缓慢呼吸，每隔一段时间便重新充盈黯淡的辉光。当致命的利刃或弹丸触身的刹那，符文会骤然绽出一道龟裂似的光纹，将那足以毙命的创伤生生截停——随后如烧尽的符纸般剥落，等待下一次苏醒。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」7，次数6，每2小时渐进恢复+1，冷却5天。&lt;/color&gt;</description>
 				<statOffsets>
-				    <IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
 					<!--受到伤害乘数-->
 					<PawnBeauty>-1</PawnBeauty>
 					<!--魅力-->
@@ -1013,5 +1013,56 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_MHDZ</defName>
+		<disabledWorkTags>
+			<li>Caring</li>
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>冥河渡者</label>
+				<description>[PAWN_nameDef]能够沟通现世与往世，行走于生死两界之间。[PAWN_pronoun]能够同每一具倒下的躯体建立某种联系，这些联系会在灵魂身上取走一些力量。作为交换，这些亡者在渡过冥河之时会容易一些.\n\n&lt;color=#00FF00&gt;【状态】\n - 周围30范围内每3具尸体会增加+1%意识。&lt;/color&gt;</description>
+				<statOffsets>
+					<InjuryHealingFactor>0.2</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SoulFerry</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_TBWH</defName>
+		<degreeDatas>
+			<li>
+				<label>踏波无痕</label>
+				<description>[PAWN_nameDef]踩上水面时，水会在[PAWN_pronoun]脚边自行让开一条路。无论浅滩还是急流，每一步都像踏在看不见的桥面上，连呼吸的节奏都比平时更稳。同行的人常常要小跑才能跟上[PAWN_pronoun]，而[PAWN_pronoun]甚至连裤脚都没有湿。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_TideTrace</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_JS</li>
+			<li>QING_JLJX</li>
+			<li>QING_TB</li>
+		</conflictingTraits>
 	</TraitDef>
 </Defs>

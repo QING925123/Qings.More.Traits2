@@ -156,7 +156,7 @@ namespace QING_Traits
             /// 
             /// 判定条件（满足任一即可）：
             /// 1. 好感度 ≥ 80
-            /// 2. 存在朋友/恋人/配偶/羁绊等直接关系
+            /// 2. 存在恋人/配偶/羁绊等直接关系
             /// </summary>
             private static bool IsAlreadyCloseFriend(Pawn pawn, Pawn target)
             {
@@ -165,8 +165,10 @@ namespace QING_Traits
                     return true;
 
                 // 存在直接亲密关系
-                if (pawn.relations.DirectRelationExists(PawnRelationDefOf.Friend, target))
-                    return true;
+                // 注意：原版 PawnRelationDefOf 并没有"朋友(Friend)"这个 Def
+                // （"朋友"只是基于好感度的概念，不是 DirectRelation），
+                // 上面的好感度阈值判断已经覆盖了"密友"语义，
+                // 因此这里只检查真实存在的关系 Def：恋人 / 配偶 / 羁绊
                 if (pawn.relations.DirectRelationExists(PawnRelationDefOf.Lover, target))
                     return true;
                 if (pawn.relations.DirectRelationExists(PawnRelationDefOf.Spouse, target))

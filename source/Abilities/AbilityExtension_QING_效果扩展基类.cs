@@ -31,6 +31,7 @@ namespace QING_Traits
         /// <summary>
         /// 圈选目标时的合法性校验（可选重写）。
         /// 默认返回 true；子类可通过此钩子在施法前拦截非法目标（如：目标已死亡/已带同状态）。
+        /// 注意：该钩子由 QING_Ability.Activate 在施法入口统一调用，校验失败将拒绝施法。
         /// </summary>
         /// <param name="ability">施法者能力实例</param>
         /// <param name="target">待校验目标</param>
@@ -38,6 +39,20 @@ namespace QING_Traits
         /// <returns>true 允许施法，false 拒绝</returns>
         public virtual bool ValidateTarget(QING_Ability ability, LocalTargetInfo target, bool throwMessages = false)
         {
+            return true;
+        }
+
+        /// <summary>
+        /// 施法者状态门禁（可选重写）：施法前检查"施法者自身"是否允许施法。
+        /// 类似 VPE 的 IsEnabledForPawn：在技能可用性判定（CanCast）被调用，
+        /// 用于拦截倒地、死亡、施法冲突、资源不足等施法者侧的非法状态。
+        /// </summary>
+        /// <param name="ability">施法者能力实例</param>
+        /// <param name="reason">拒绝原因（显示给玩家），无原因可留空</param>
+        /// <returns>true 允许施法，false 拒绝</returns>
+        public virtual bool IsEnabledForPawn(QING_Ability ability, out string reason)
+        {
+            reason = string.Empty;
             return true;
         }
 

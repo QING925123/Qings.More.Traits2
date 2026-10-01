@@ -1,6 +1,4 @@
 using RimWorld;
-using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace QING_Traits
@@ -19,6 +17,15 @@ namespace QING_Traits
     /// │ >30格或同地图│ -12      │ "太远了...无法呼吸..."     │
     /// │ 不同地图     │ -20      │ "TA不在这里...心好痛..."   │
     /// └─────────────┴──────────┴────────────────────────────┘
+    /// 
+    /// V2.2 性能与正确性优化：
+    /// 1. 目标查找从"每次全图遍历 Find.Maps × mapPawns.AllPawns"改为
+    ///    向 GameComponent_BJ_执念管理器 做 O(1) 反向索引查询（内部带兜底重扫）
+    ///    情境心情每 100 tick 重算一次，大殖民地时原实现是明显的热点
+    /// 2. 移除实例字段 cachedTargetName
+    ///    ThoughtWorker 实例是 ThoughtDef 级别的共享单例（ThoughtDef.Worker 只创建一次），
+    ///    用实例字段缓存"当前查验的目标名"会被多个病娇互相覆盖，
+    ///    导致需求面板显示别人的名字。现在改为 PostProcessDescription 时按需 O(1) 查询。
     /// </summary>
     public class ThoughtWorker_BJ_Proximity : ThoughtWorker
     {
@@ -41,38 +48,19 @@ namespace QING_Traits
 
         #endregion
 
-        #region 目标名字缓存
-
-        /// <summary>
-        /// 缓存当前检测到的执念目标名字
-        /// 用于 PostProcessDescription 动态替换描述中的占位符
-        /// 
-        /// 为什么需要缓存？
-        /// - CurrentStateInternal 先执行，负责查找目标和计算心情阶段
-        /// - PostProcessDescription 后执行，负责格式化描述文本
-        /// - 需要在两次调用之间传递目标信息
-        /// </summary>
-        private string cachedTargetName = "";
-
-        #endregion
-
         protected override ThoughtState CurrentStateInternal(Pawn pawn)
         {
             // 1. 检查是否有病娇特性
             if (!QING_TraitCache.HasTrait(pawn, "QING_BJ"))
                 return ThoughtState.Inactive;
 
-            // 2. 查找执念目标
-            Pawn target = FindObsessionTarget(pawn);
+            // 2. 查找执念目标（O(1) 索引查询，未命中时由管理器兜底重扫）
+            Pawn target = GameComponent_BJ_执念管理器.GetObsessionTarget(pawn);
             if (target == null)
             {
                 // 没有执念目标 → 无效（可能技能还没使用过）
-                cachedTargetName = "";
                 return ThoughtState.Inactive;
             }
-
-            // 缓存目标名字供 PostProcessDescription 使用
-            cachedTargetName = target.LabelShort;
 
             // 3. 计算距离并返回对应的心情阶段
             return CalculateMoodStage(pawn, target);
@@ -82,9 +70,13 @@ namespace QING_Traits
         /// 后处理描述文本 - 动态替换占位符为实际名字
         /// 
         /// 工作流程：
-        /// 1. RimWorld 调用 CurrentStateInternal → 返回心情阶段 + 缓存目标名字
-        /// 2. RimWorld 调用此方法 → 用缓存的名字格式化描述
+        /// 1. RimWorld 调用 CurrentStateInternal → 返回心情阶段
+        /// 2. RimWorld 调用此方法 → 按需查询执念目标名并格式化描述
         /// 3. 最终显示："{PAWN_nameDef}的心跳因**小明**的靠近而加速..."
+        /// 
+        /// 注意：这里不再使用实例字段缓存名字。
+        /// ThoughtWorker 实例在同一个 ThoughtDef 上是共享的，
+        /// 实例字段会被同时存在的多个病娇互相覆盖（共享可变状态 bug）。
         /// 
         /// 占位符说明：
         /// {0} → 执念目标的名字（如"小明"）
@@ -92,67 +84,16 @@ namespace QING_Traits
         /// </summary>
         public override string PostProcessDescription(Pawn pawn, string description)
         {
-            // 安全检查：确保有有效的目标名字
-            if (string.IsNullOrEmpty(cachedTargetName))
+            // 按需 O(1) 查询：索引命中时只是一次弱引用表查找 + 少量校验
+            Pawn target = GameComponent_BJ_执念管理器.GetObsessionTarget(pawn);
+
+            // 安全检查：没有目标或名字为空时，原样返回描述
+            if (target == null || string.IsNullOrEmpty(target.LabelShort))
                 return description;
 
             // 使用 Formatted 方法替换 {0} 和 {1}
-            return description.Formatted(cachedTargetName, pawn.LabelShort);
+            return description.Formatted(target.LabelShort, pawn.LabelShort);
         }
-
-        #region 核心逻辑：查找执念目标
-
-        /// <summary>
-        /// 查找指定病娇角色的执念目标
-        /// 遍历所有地图上的Pawn，查找被此角色执念的目标
-        /// 
-        /// 多病娇支持：每个病娇角色独立查找自己的执念目标
-        /// </summary>
-        /// <param name="caster">要查找的病娇角色</param>
-        /// <returns>执念目标Pawn，如果没有则返回null</returns>
-        private Pawn FindObsessionTarget(Pawn caster)
-        {
-            if (caster?.Map == null)
-                return null;
-
-            // 获取执念Hediff定义
-            HediffDef obsessionDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_Hediff_Obsession");
-            if (obsessionDef == null)
-                return null;
-
-            // 遍历所有地图查找执念目标
-            List<Map> maps = Find.Maps;
-            for (int m = 0; m < maps.Count; m++)
-            {
-                Map map = maps[m];
-                if (map == null) continue;
-
-                List<Pawn> allPawns = map.mapPawns.AllPawns;
-                for (int i = 0; i < allPawns.Count; i++)
-                {
-                    Pawn potentialTarget = allPawns[i];
-
-                    // 安全检查：确保目标有健康系统
-                    if (potentialTarget?.health?.hediffSet == null)
-                        continue;
-
-                    // 跳过没有执念Hediff的Pawn
-                    if (!potentialTarget.health.hediffSet.HasHediff(obsessionDef))
-                        continue;
-
-                    // 获取执念标记组件（使用静态方法，内部已做安全检查）
-                    var markComp = HediffComp_BJ_执念标记.GetObsessionMark(potentialTarget);
-                    if (markComp?.ObsessionSource != caster)
-                        continue;
-
-                    return potentialTarget;  // 找到了！
-                }
-            }
-
-            return null;  // 没有找到
-        }
-
-        #endregion
 
         #region 核心逻辑：计算心情阶段
 

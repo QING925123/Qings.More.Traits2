@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -77,12 +77,9 @@ namespace QING_Traits
             // 2. 获取施法者（用于处决）
             Pawn invoker = ritual.assignments.FirstAssignedPawn(invokerRole);
 
-            // 3. 消耗活铁
-            if (!TryConsumeBioferrite(map))
-            {
-                Messages.Message("QING_BioferriteInsufficient".Translate(), MessageTypeDefOf.RejectInput);
-                return;
-            }
+            // 3. 活铁消耗说明：XML 中 requiredOffering(35) 已由仪式框架在收集/施法阶段
+            //    自动从主持者手中消耗（GatherOfferings → ConsumeRequiredOffering），
+            //    此处不再重复扣除，只负责执行献祭效果。
 
             // 4. 获取市场价值（直接使用Pawn.MarketValue，已包含装备、植入物等）
             float marketValue = sacrificeTarget.MarketValue;
@@ -121,43 +118,6 @@ namespace QING_Traits
                 return ritual.assignments.FirstAssignedPawn(targetRole);
             }
             return null; // 必须有targetRole
-        }
-
-        /// <summary>
-        /// 尝试消耗活铁
-        /// </summary>
-        private bool TryConsumeBioferrite(Map map)
-        {
-            if (!ModsConfig.AnomalyActive)
-            {
-                LogUtil.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
-                return true;
-            }
-
-            int bioferriteNeeded = 35;
-            ThingDef bioferriteDef = ThingDef.Named("Bioferrite");
-
-            // 查找所有可用的活铁堆
-            List<Thing> allBioferrite = map.listerThings.ThingsOfDef(bioferriteDef);
-            int totalAvailable = allBioferrite.Sum(t => t.stackCount);
-
-            if (totalAvailable < bioferriteNeeded)
-            {
-                return false;
-            }
-
-            // 消耗活铁（从各个堆中取）
-            int remaining = bioferriteNeeded;
-            foreach (Thing stack in allBioferrite)
-            {
-                if (remaining <= 0) break;
-
-                int toTake = Math.Min(stack.stackCount, remaining);
-                stack.SplitOff(toTake).Destroy();
-                remaining -= toTake;
-            }
-
-            return true;
         }
 
         /// <summary>
@@ -291,7 +251,7 @@ namespace QING_Traits
 
                     try
                     {
-                        QING_TraitRewardExecutor.ExecuteRewardListWithParticipants(config.rewards, victim, organizer, map, allRitualParticipants);
+                        QING_TraitRewardExecutor.ExecuteRewardList(config.rewards, victim, organizer, map, 0f, allRitualParticipants);
                         QING_TraitRewardExecutor.SendNotification(config.messageText, config.messageType, victim, config.letterTitleKey, config.letterTextKey);
                     }
                     catch (Exception ex)

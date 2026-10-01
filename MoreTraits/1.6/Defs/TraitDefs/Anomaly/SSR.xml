@@ -93,7 +93,6 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
-	<!-- 祭牲效果扩展 -->
 		<modExtensions>
 			<li Class="QING_Traits.TraitSacrificeEffectExtension">
 				<enableSacrificeEffects>true</enableSacrificeEffects>

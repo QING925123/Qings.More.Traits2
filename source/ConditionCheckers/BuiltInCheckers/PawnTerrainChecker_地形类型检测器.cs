@@ -45,7 +45,18 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 站在特殊地形上（如桥梁、道路等）
         /// </summary>
-        OnSpecialTerrain
+        OnSpecialTerrain,
+
+        /// <summary>
+        /// 站在浅水地形上（可通行水域）
+        /// 注意：新枚举值一律追加在末尾，避免插入中间导致既有存档的枚举数值漂移
+        /// </summary>
+        OnShallowWater,
+
+        /// <summary>
+        /// 站在深水地形上（不可通行水域）
+        /// </summary>
+        OnDeepWater
     }
 
     /// <summary>
@@ -111,6 +122,15 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public float DetectionRadius { get; set; } = 0f;
 
+        /// <summary>
+        /// 水域深度过滤条件（用于 OnWater 模式）
+        ///
+        /// 说明：
+        ///   - OnWater 模式默认 AnyWater（任意水域），可通过此字段收窄为仅浅水 / 仅深水
+        ///   - OnShallowWater / OnDeepWater 模式已明确指定水深，忽略此字段
+        /// </summary>
+        public WaterDepthFilter WaterFilter { get; set; } = WaterDepthFilter.AnyWater;
+
         #endregion
 
         #region 基础属性
@@ -126,6 +146,9 @@ namespace QING_Traits.ConditionCheckers
             TerrainCheckMode.TerrainFertilityCheck => "地形肥沃度检测",
             TerrainCheckMode.OnWater => "水面地形检测",
             TerrainCheckMode.OnSpecialTerrain => "特殊地形检测",
+            // 新增条目使用翻译 key，保证英文环境下能正确显示
+            TerrainCheckMode.OnShallowWater => "QING_Terrain_ShallowWater".Translate(),
+            TerrainCheckMode.OnDeepWater => "QING_Terrain_DeepWater".Translate(),
             _ => "地形类型检测"
         };
 
@@ -155,7 +178,9 @@ namespace QING_Traits.ConditionCheckers
                 TerrainCheckMode.OnFlammableTerrain => CheckFlammableTerrain(context, cellsToCheck),
                 TerrainCheckMode.OnRoughTerrain => CheckRoughTerrain(context, cellsToCheck),
                 TerrainCheckMode.TerrainFertilityCheck => CheckFertility(context, cellsToCheck),
-                TerrainCheckMode.OnWater => CheckOnWater(context, cellsToCheck),
+                TerrainCheckMode.OnWater => CheckWater(context, cellsToCheck, WaterFilter),
+                TerrainCheckMode.OnShallowWater => CheckWater(context, cellsToCheck, WaterDepthFilter.ShallowOnly),
+                TerrainCheckMode.OnDeepWater => CheckWater(context, cellsToCheck, WaterDepthFilter.DeepOnly),
                 TerrainCheckMode.OnSpecialTerrain => CheckSpecialTerrain(context, cellsToCheck),
                 _ => false
             };
@@ -325,9 +350,15 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 检测Pawn是否站在水面上（深水区域）
+        /// 检测Pawn是否站在符合指定水深要求的水格上
+        ///
+        /// 统一经由 QING_TerrainUtility 判定，与「水面行走」等机制共用同一套水域识别规则，
+        /// 避免各机制对「什么是深水」的理解出现漂移。
         /// </summary>
-        private bool CheckOnWater(ConditionCheckContext context, List<IntVec3> cells)
+        /// <param name="context">检测上下文</param>
+        /// <param name="cells">待检测的格子列表</param>
+        /// <param name="filter">水域深度过滤条件（AnyWater / ShallowOnly / DeepOnly）</param>
+        private bool CheckWater(ConditionCheckContext context, List<IntVec3> cells, WaterDepthFilter filter)
         {
             Map map = context.Pawn.Map;
 
@@ -335,17 +366,23 @@ namespace QING_Traits.ConditionCheckers
             {
                 TerrainDef terrain = map.terrainGrid.TerrainAt(cell);
 
-                if (terrain != null && terrain.IsWater)
-                {
-                    // 进一步检查水深（如果可用）
-                    float depth = GetWaterDepth(map, cell);
-                    
-                    context.ResultDetail = $"站在水面上: {terrain.label} (深度: {depth:F2}m)";
-                    return true;
-                }
+                if (!QING_TerrainUtility.MatchesWaterFilter(terrain, filter))
+                    continue;
+
+                // 判定成功：补充深度描述，便于调试时确认命中的是哪一类水域
+                string depthTag = QING_TerrainUtility.IsDeepWater(terrain) ? "深水" : "浅水";
+                float depth = GetWaterDepth(map, cell);
+
+                context.ResultDetail = $"站在水面上: {terrain.label} ({depthTag}, 深度: {depth:F2}m)";
+                return true;
             }
 
-            context.ResultDetail = "未站在水面上";
+            context.ResultDetail = filter switch
+            {
+                WaterDepthFilter.ShallowOnly => "未站在浅水上",
+                WaterDepthFilter.DeepOnly => "未站在深水上",
+                _ => "未站在水面上"
+            };
             return false;
         }
 

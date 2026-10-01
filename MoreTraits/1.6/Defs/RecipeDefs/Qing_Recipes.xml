@@ -18,8 +18,8 @@
 	<!--=========================== 提取动物数据 ===========================-->
 	<RecipeDef ParentName="QING_TraitRecipeBase">
 		<defName>QING_ExtractTraitData_Animal</defName>
-		<label>提取动物遗传数据</label>
-		<description>通过对新鲜动物尸体进行分子扫描，提取基础的特性修饰数据，动物尸体必须新鲜。</description>
+		<label>提取动物遗传数据（x1）</label>
+		<description>通过对新鲜动物尸体进行分子扫描，提取基础的特性修饰数据，一次能够提取出1点修饰数据。</description>
 		<jobString>正在扫描尸体数据。</jobString>
 		<!-- 动物尸体工作量较少 -->
 		<workAmount>600</workAmount>
@@ -47,86 +47,11 @@
 			<QING_TraitModificationData>1</QING_TraitModificationData>
 		</products>
 	</RecipeDef>
-	<!--=========================== 提取人类数据 ===========================-->
-	<RecipeDef ParentName="QING_TraitRecipeBase">
-		<!-- 内部标识名 -->
-		<defName>QING_ExtractTraitData_Human</defName>
-		<!-- 显示名称 -->
-		<label>提取人类遗传数据</label>
-		<!-- 描述文本 -->
-		<description>通过对新鲜人类尸体进行分子扫描，提取珍贵的特性修饰数据，人类尸体必须新鲜。</description>
-		<!-- 工作时显示的任务文本 -->
-		<jobString>正在扫描尸体数据。</jobString>
-		<!-- 所需工作量（游戏刻） -->
-		<workAmount>1000</workAmount>
-		<!-- 所需材料列表 -->
-		<ingredients>
-			<li>
-				<filter>
-					<categories>
-						<!-- 材料类别：人类尸体 -->
-						<li>CorpsesHumanlike</li>
-					</categories>
-				</filter>
-				<count>1</count>
-			</li>
-		</ingredients>
-		<!-- 材料筛选条件 -->
-		<fixedIngredientFilter>
-			<categories>
-				<li>CorpsesHumanlike</li>
-			</categories>
-			<!-- 不允许腐烂的尸体 -->
-			<specialFiltersToDisallow>
-				<li>AllowRotten</li>
-			</specialFiltersToDisallow>
-		</fixedIngredientFilter>
-		<!-- 研究前提：同源性修饰反演 -->
-		<researchPrerequisite>QING_HomologousModification</researchPrerequisite>
-		<!-- 产出物：3个特性修改数据 -->
-		<products>
-			<QING_TraitModificationData>3</QING_TraitModificationData>
-		</products>
-	</RecipeDef>
-	<!--=========================== 提取实体数据 ===========================-->
-	<RecipeDef ParentName="QING_TraitRecipeBase" MayRequire="Ludeon.RimWorld.Anomaly">
-		<defName>QING_ExtractTraitData_Entity</defName>
-		<label>提取实体遗传数据</label>
-		<description>通过对新鲜实体尸体进行分子扫描，提取通用的特性修饰数据，实体尸体必须新鲜。</description>
-		<jobString>正在扫描实体数据。</jobString>
-		<!-- 工作量适中 -->
-		<workAmount>800</workAmount>
-		<ingredients>
-			<li>
-				<filter>
-					<categories>
-						<!-- 材料类别：异常DLC实体尸体 -->
-						<li>CorpsesEntity</li>
-					</categories>
-				</filter>
-				<count>1</count>
-			</li>
-		</ingredients>
-		<fixedIngredientFilter>
-			<categories>
-				<li>CorpsesEntity</li>
-			</categories>
-			<specialFiltersToDisallow>
-				<li>AllowRotten</li>
-			</specialFiltersToDisallow>
-		</fixedIngredientFilter>
-		<!-- 研究前提：异源性修饰解析 -->
-		<researchPrerequisite>QING_HeterogeneousModification</researchPrerequisite>
-		<!-- 产出：2个特性修改数据 -->
-		<products>
-			<QING_TraitModificationData>2</QING_TraitModificationData>
-		</products>
-	</RecipeDef>
 	<!--=========================== 提取腐烂尸体数据 ===========================-->
 	<RecipeDef ParentName="QING_TraitRecipeBase">
 		<defName>QING_ExtractTraitData_Rotten</defName>
-		<label>提取腐尸遗传数据</label>
-		<description>从腐烂的尸体中提取残留的遗传数据，由于组织降解严重，产出较少。</description>
+		<label>提取腐尸遗传数据（x1）</label>
+		<description>从腐烂的尸体中提取残留的遗传数据，由于组织降解严重，产出较少，一次能够提取出1点修饰数据。</description>
 		<jobString>正在提取腐烂尸体数据。</jobString>
 		<!-- 工作量适中，处理腐烂物需要额外小心 -->
 		<workAmount>700</workAmount>
@@ -160,6 +85,112 @@
 		<products>
 			<QING_TraitModificationData>1</QING_TraitModificationData>
 		</products>
+	</RecipeDef>
+	<!--=========================== 提取实体数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_ExtractTraitData_Entity</defName>
+		<label>提取实体遗传数据（x2）</label>
+		<description>通过对新鲜实体尸体进行分子扫描，提取通用的特性修饰数据，一次能够提取出2点修饰数据。</description>
+		<jobString>正在扫描实体数据。</jobString>
+		<!-- 工作量适中 -->
+		<workAmount>800</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：异常DLC实体尸体 -->
+						<li>CorpsesEntity</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesEntity</li>
+			</categories>
+			<specialFiltersToDisallow>
+				<li>AllowRotten</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 研究前提：异源性修饰解析 -->
+		<researchPrerequisite>QING_HeterogeneousModification</researchPrerequisite>
+		<!-- 产出：2个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>2</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+
+
+	<!--=========================== 提取人类数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<!-- 内部标识名 -->
+		<defName>QING_ExtractTraitData_Human</defName>
+		<!-- 显示名称 -->
+		<label>提取人类遗传数据（x3）</label>
+		<!-- 描述文本 -->
+		<description>通过对新鲜人类尸体进行分子扫描，提取珍贵的特性修饰数据，一次能够提取出3点修饰数据。</description>
+		<!-- 工作时显示的任务文本 -->
+		<jobString>正在扫描尸体数据。</jobString>
+		<!-- 所需工作量（游戏刻） -->
+		<workAmount>1000</workAmount>
+		<!-- 所需材料列表 -->
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：人类尸体 -->
+						<li>CorpsesHumanlike</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<!-- 材料筛选条件 -->
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesHumanlike</li>
+			</categories>
+			<!-- 不允许腐烂的尸体 -->
+			<specialFiltersToDisallow>
+				<li>AllowRotten</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 研究前提：同源性修饰反演 -->
+		<researchPrerequisite>QING_HomologousModification</researchPrerequisite>
+		<!-- 产出物：3个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>3</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+
+	<!--=========================== 拆解高级数据记录 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_DisassembleAdvancedDataLogging</defName>
+		<label>拆解高级数据记录（x8）</label>
+		<description>将经由宏扫描站编译的高级数据记录逆向拆解，还原为基础的特性修饰数据，一次能够提取出8点修饰数据。</description>
+		<jobString>正在拆解高级数据记录。</jobString>
+		<!-- 拆解工作量较小 -->
+		<workAmount>300</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<!-- 研究前提：特性扫描工程 -->
+		<researchPrerequisite>QING_TraitTech_T2</researchPrerequisite>
+		<!-- 产出：8个特性修饰数据 -->
+		<products>
+			<QING_TraitModificationData>8</QING_TraitModificationData>
+		</products>
+		<skillRequirements>
+			<Intellectual>6</Intellectual>
+		</skillRequirements>
 	</RecipeDef>
 	<!--=========================== 生产特性突变剂 ===========================-->
 	<RecipeDef ParentName="QING_TraitRecipeBase">
@@ -325,7 +356,7 @@
 						<li>QING_AdvancedDataLogging</li>
 					</thingDefs>
 				</filter>
-				<count>10</count>
+				<count>15</count>
 			</li>
 			<!-- 需要中性胺 -->
 			<li>
@@ -334,7 +365,7 @@
 						<li>Neutroamine</li>
 					</thingDefs>
 				</filter>
-				<count>30</count>
+				<count>50</count>
 			</li>
 			<li>
 				<filter>
@@ -350,6 +381,15 @@
 				<filter>
 					<thingDefs>
 						<li>TraitExtractor</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<!-- 需要特性移除剂 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>TraitRemover</li>
 					</thingDefs>
 				</filter>
 				<count>1</count>
@@ -425,34 +465,7 @@
 			</categories>
 		</fixedIngredientFilter>
 	</RecipeDef>
-	<!--=========================== 拆解高级数据记录 ===========================-->
-	<RecipeDef ParentName="QING_TraitRecipeBase">
-		<defName>QING_DisassembleAdvancedDataLogging</defName>
-		<label>拆解高级数据记录</label>
-		<description>将经由宏扫描站编译的高级数据记录逆向拆解，还原为基础的特性修饰数据。每份高级数据记录可拆解出8份特性修饰数据。</description>
-		<jobString>正在拆解高级数据记录。</jobString>
-		<!-- 拆解工作量较小 -->
-		<workAmount>300</workAmount>
-		<ingredients>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>QING_AdvancedDataLogging</li>
-					</thingDefs>
-				</filter>
-				<count>1</count>
-			</li>
-		</ingredients>
-		<!-- 研究前提：特性扫描工程 -->
-		<researchPrerequisite>QING_TraitTech_T2</researchPrerequisite>
-		<!-- 产出：8个特性修饰数据 -->
-		<products>
-			<QING_TraitModificationData>8</QING_TraitModificationData>
-		</products>
-		<skillRequirements>
-			<Intellectual>6</Intellectual>
-		</skillRequirements>
-	</RecipeDef>
+
 	
 		<!--=========================== 生产特性培养基 ===========================-->
 	<RecipeDef ParentName="QING_TraitRecipeBase">

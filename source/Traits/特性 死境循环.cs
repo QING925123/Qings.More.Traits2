@@ -116,9 +116,12 @@ namespace QING_Traits
                 .Where(t =>
                     t != TraitDef.Named("QING_SJXH") &&
                     !pawn.story.traits.HasTrait(t) &&
-                    t.degreeDatas != null && t.degreeDatas.Count > 0)
+                    t.degreeDatas != null && t.degreeDatas.Count > 0 &&
+                    // 额外过滤：排除空白特性（defName以QING_KB_开头）
+                    !t.defName.StartsWith("QING_KB_"))
                 .ToList();
 
+            // 过滤：只选择至少有一个等级commonality>0的特性
             possibleTraits = [.. possibleTraits.Where(t => t.degreeDatas.Any(d => d.commonality > 0))];
 
             if (!possibleTraits.Any())
@@ -139,12 +142,24 @@ namespace QING_Traits
 
             if (newTrait.degreeDatas != null && newTrait.degreeDatas.Count > 0)
             {
-                // 使用联机兼容的确定性随机选择，确保联机同步
-                var degreeData = MPSafeRandom.SelectFromList(newTrait.degreeDatas, pawn, "DeathCycle_Degree");
-                degree = degreeData.degree;
+                // 过滤：只选择commonality>0的等级，避免选择特殊特性
+                var validDegreeDatas = newTrait.degreeDatas.Where(d => d.commonality > 0).ToList();
+                
+                if (validDegreeDatas.Count > 0)
+                {
+                    // 使用联机兼容的确定性随机选择，确保联机同步
+                    var degreeData = MPSafeRandom.SelectFromList(validDegreeDatas, pawn, "DeathCycle_Degree");
+                    degree = degreeData.degree;
 
-                var tempTrait = new Trait(newTrait, degree);
-                traitDisplayName = tempTrait.LabelCap;
+                    var tempTrait = new Trait(newTrait, degree);
+                    traitDisplayName = tempTrait.LabelCap;
+                }
+                else
+                {
+                    // 如果没有有效的等级（所有等级commonality=0），使用默认等级0
+                    degree = 0;
+                    traitDisplayName = newTrait.LabelCap;
+                }
             }
 
             var trait = new Trait(newTrait, degree);

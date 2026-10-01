@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Threading;
 using UnityEngine;
 using Verse;
 using QING_Traits.CacheSystem;
@@ -83,6 +84,10 @@ namespace QING_Traits.PatchSystem.UI
         {
             try
             {
+                // 记录UI主线程ID：颜色补丁注册/重应用均在主线程执行，
+                // 供补丁内的 IsOnUiThread() 守卫判断，屏蔽后台线程（如RimTalk）的并发写入
+                _uiThreadId = Thread.CurrentThread.ManagedThreadId;
+
                 // 关键修复：在游戏初始化阶段，如果Settings为null，跳过颜色补丁注册
                 // 防止UsefulMarks等mod在静态构造函数中访问时补丁已注册但Settings为null
                 if (Qing_Mod.Settings == null)
@@ -184,6 +189,41 @@ namespace QING_Traits.PatchSystem.UI
         }
 
         /// <summary>
+        /// 节流错误日志：用于GUI绘制栈内的补丁兜底
+        /// 同类异常最多每5秒记录一次，避免异常刷屏影响日志可读性
+        /// </summary>
+        private static float _lastPatchErrorLogTime = -100f;
+        private static void LogPatchError(string context, Exception ex)
+        {
+            if (Time.realtimeSinceStartup - _lastPatchErrorLogTime < 5f) return;
+            _lastPatchErrorLogTime = Time.realtimeSinceStartup;
+            LogUtil.Error($"[QING_Traits] {context} 异常已拦截（防止GUI绘制栈崩溃）：{ex}");
+        }
+
+        /// <summary>
+        /// UI主线程ID缓存。
+        /// 颜色补丁的静态缓存字典并非线程安全结构，只允许UI主线程读写；
+        /// RimTalkMoodReactions等模组会在后台线程读取 Trait.LabelCap / TraitDegreeData.LabelCap，
+        /// 并发 set_Item 会撕裂 Dictionary 内部数组导致 NullReferenceException。
+        /// </summary>
+        private static int _uiThreadId;
+
+        /// <summary>
+        /// 判断当前调用是否运行在UI主线程（无参调用、零GC分配）。
+        /// 兜底逻辑：若线程ID尚未记录（补丁注册前首次被调用），将首个调用线程视为主线程。
+        /// </summary>
+        private static bool IsOnUiThread()
+        {
+            int id = _uiThreadId;
+            if (id == 0)
+            {
+                id = Thread.CurrentThread.ManagedThreadId;
+                _uiThreadId = id;
+            }
+            return Thread.CurrentThread.ManagedThreadId == id;
+        }
+
+        /// <summary>
         /// 补丁：在 ModSettings 读取完成后应用设置
         /// 注意：主要的设置应用逻辑已移至 Qing_Mod 构造函数中的 LongEventHandler.ExecuteWhenFinished()
         /// 此补丁作为备用，确保在存档加载时也能正确应用设置
@@ -217,16 +257,25 @@ namespace QING_Traits.PatchSystem.UI
         {
             public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
             {
-                // 更新缓存
-                TraitColorCache.UpdateCache();
-
-                // 获取颜色
-                Color color = TraitColorCache.GetTraitColor(__instance);
-
-                // 检查是否需要颜色化（避免透明色的情况）
-                if (color != Color.clear)
+                // 兜底保护：此补丁运行在GUI绘制栈内，任何异常都会导致IMGUI状态失衡并逐帧刷屏
+                try
                 {
-                    __result = __result.StripTags().Colorize(color);
+                    // 更新缓存
+                    TraitColorCache.UpdateCache();
+
+                    // 获取颜色
+                    Color color = TraitColorCache.GetTraitColor(__instance);
+
+                    // 检查是否需要颜色化（避免透明色的情况）
+                    if (color != Color.clear)
+                    {
+                        __result = __result.StripTags().Colorize(color);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // 拦截异常，绝不抛出GUI绘制栈（节流记录，避免刷屏）
+                    LogPatchError(nameof(Trait_Label_Patch), ex);
                 }
             }
         }
@@ -277,7 +326,8 @@ namespace QING_Traits.PatchSystem.UI
 
                 public void Clear()
                 {
-                    labelFinalCache?.Clear();
+                    // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+                    labelFinalCache = [];
                 }
 
                 public void Refresh()
@@ -309,49 +359,70 @@ namespace QING_Traits.PatchSystem.UI
             #endregion
 
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
-            private static readonly Dictionary<int, string> labelFinalCache = [];
+            // 注意：不就地Clear，清空时直接替换新字典引用（防止GUI绘制期间读写竞态）
+            private static Dictionary<int, string> labelFinalCache = [];
             
-            // 设置状态缓存
+            // 设置状态缓存（使用真实时间，避免游戏暂停时TicksGame不走导致重检失效）
             private static bool cachedForceColor = false;
-            private static int lastSettingsCheckTick = 0;
+            private static float lastSettingsCheckRealTime = 0f;
 
             public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
             {
-                // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
-                // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
-                if (Qing_Mod.Settings == null)
-                    return;
-                
-                // 每60tick更新一次设置缓存（安全访问TickManager，防止主菜单设置页面崩溃）
-                if (Find.TickManager != null && Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
+                // 兜底保护：此补丁运行在GUI绘制栈内，任何异常都会导致IMGUI状态失衡并逐帧刷屏
+                try
                 {
-                    cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
-                    lastSettingsCheckTick = Find.TickManager.TicksGame;
-                    if (!cachedForceColor) labelFinalCache.Clear();
+                    // 跨线程保护：颜色缓存字典非线程安全，只允许UI主线程读写。
+                    // RimTalk等模组会在后台线程读取 Trait.LabelCap，若在此着色会与主线程并发
+                    // 写字典，撕裂Dictionary内部结构抛NullReferenceException，故后台线程直接跳过着色。
+                    if (!IsOnUiThread())
+                        return;
+
+                    // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
+                    // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
+                    if (Qing_Mod.Settings == null)
+                        return;
+
+                    // 每1秒（真实时间）检查一次设置缓存
+                    // 使用真实时间而非TicksGame：游戏暂停时TicksGame不走，会导致设置变更后缓存不刷新
+                    if (Time.realtimeSinceStartup - lastSettingsCheckRealTime > 1f)
+                    {
+                        cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
+                        lastSettingsCheckRealTime = Time.realtimeSinceStartup;
+                        // 关闭强制染色时，直接替换新字典（而非就地Clear，避免读写竞态）
+                        if (!cachedForceColor) labelFinalCache = [];
+                    }
+
+                    if (!cachedForceColor) return;
+
+                    // 基于对象引用的快速查找键
+                    int objHash = RuntimeHelpers.GetHashCode(__instance);
+
+                    // 捕获局部引用后再读，避免与清空（换引用）操作交错
+                    var finalCache = labelFinalCache;
+
+                    // 快速路径：从缓存获取最终结果
+                    if (finalCache.TryGetValue(objHash, out string finalResult))
+                    {
+                        _hitCount++;
+                        __result = finalResult;
+                        return;
+                    }
+
+                    _missCount++;
+                    // 获取颜色并应用
+                    Color color = TraitColorCache.GetTraitColor(__instance);
+
+                    if (color != Color.clear)
+                    {
+                        string colored = __result.StripTags().Colorize(color);
+                        finalCache[objHash] = colored;
+                        __result = colored;
+                    }
                 }
-
-                if (!cachedForceColor) return;
-
-                // 基于对象引用的快速查找键
-                int objHash = RuntimeHelpers.GetHashCode(__instance);
-
-                // 快速路径：从缓存获取最终结果
-                if (labelFinalCache.TryGetValue(objHash, out string finalResult))
+                catch (Exception ex)
                 {
-                    _hitCount++;
-                    __result = finalResult;
-                    return;
-                }
-
-                _missCount++;
-                // 获取颜色并应用
-                Color color = TraitColorCache.GetTraitColor(__instance);
-                
-                if (color != Color.clear)
-                {
-                    string colored = __result.StripTags().Colorize(color);
-                    labelFinalCache[objHash] = colored;
-                    __result = colored;
+                    // 拦截异常，绝不抛出GUI绘制栈（节流记录，避免刷屏）
+                    LogPatchError(nameof(Trait_LabelCap_Patch), ex);
                 }
             }
 
@@ -361,7 +432,7 @@ namespace QING_Traits.PatchSystem.UI
             /// </summary>
             public static void ClearColorCache()
             {
-                labelFinalCache.Clear();
+                labelFinalCache = [];
             }
         }
 
@@ -413,8 +484,9 @@ namespace QING_Traits.PatchSystem.UI
 
                 public void Clear()
                 {
-                    degreeLabelFinalCache?.Clear();
-                    degreeDataToTraitDefCache?.Clear();
+                    // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+                    degreeLabelFinalCache = [];
+                    degreeDataToTraitDefCache = [];
                     degreeDataCacheInitialized = false;
                 }
 
@@ -447,68 +519,91 @@ namespace QING_Traits.PatchSystem.UI
             #endregion
 
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
-            private static readonly Dictionary<int, string> degreeLabelFinalCache = [];
-            
+            // 注意：不就地Clear，清空时直接替换新字典引用（防止GUI绘制期间读写竞态）
+            private static Dictionary<int, string> degreeLabelFinalCache = [];
+
             // TraitDegreeData -> TraitDef 映射缓存（避免每次调用都遍历所有Def）
-            private static readonly Dictionary<TraitDegreeData, TraitDef> degreeDataToTraitDefCache = [];
+            private static Dictionary<TraitDegreeData, TraitDef> degreeDataToTraitDefCache = [];
             private static bool degreeDataCacheInitialized = false;
 
-            // 设置状态缓存（减少每帧属性访问）
+            // 设置状态缓存（使用真实时间，避免游戏暂停时TicksGame不走导致重检失效）
             private static bool cachedForceColor = false;
-            private static int lastSettingsCheckTick = 0;
+            private static float lastSettingsCheckRealTime = 0f;
 
             public static void Postfix(TraitDegreeData __instance, ref string __result)
             {
-                // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
-                // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
-                if (Qing_Mod.Settings == null)
-                    return;
-                
-                // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
-                // 避免在非游戏状态下访问可能为 null 的游戏对象
-                if (Current.ProgramState != ProgramState.Playing)
+                // 兜底保护：此补丁运行在GUI绘制栈内，任何异常都会导致IMGUI状态失衡并逐帧刷屏
+                try
                 {
-                    return;
+                    // 跨线程保护：颜色缓存字典非线程安全，只允许UI主线程读写。
+                    // 崩溃日志确认：RimTalkMoodReactions的后台任务经 Trait.LabelCap →
+                    // TraitDegreeData.LabelCap 进入本补丁，与主线程并发写字典导致
+                    // Dictionary.TryInsert 抛NullReferenceException，后台线程直接跳过着色。
+                    if (!IsOnUiThread())
+                        return;
+
+                    // 关键修复：在游戏初始化阶段，如果Settings为null，直接返回
+                    // 防止UsefulMarks等mod在初始化阶段访问时抛出NullReferenceException
+                    if (Qing_Mod.Settings == null)
+                        return;
+
+                    // 关键修复：在剧本编辑器等非游戏运行状态下，直接返回
+                    // 避免在非游戏状态下访问可能为 null 的游戏对象
+                    if (Current.ProgramState != ProgramState.Playing)
+                    {
+                        return;
+                    }
+
+                    // 每1秒（真实时间）检查一次设置缓存
+                    // 使用真实时间而非TicksGame：游戏暂停时TicksGame不走，会导致设置变更后缓存不刷新
+                    if (Time.realtimeSinceStartup - lastSettingsCheckRealTime > 1f)
+                    {
+                        cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
+                        lastSettingsCheckRealTime = Time.realtimeSinceStartup;
+                        // 关闭强制染色时，直接替换新字典（而非就地Clear，避免读写竞态）
+                        if (!cachedForceColor) degreeLabelFinalCache = [];
+                    }
+
+                    // 快速返回：如果强制染色关闭
+                    if (!cachedForceColor) return;
+
+                    // 生成快速查找键（基于对象引用，稳定唯一）
+                    int objHash = RuntimeHelpers.GetHashCode(__instance);
+
+                    // 捕获局部引用后再读，避免与清空（换引用）操作交错
+                    var finalCache = degreeLabelFinalCache;
+
+                    // 快速路径1：从最终结果缓存获取（O(1)，完全跳过后续逻辑）
+                    if (finalCache.TryGetValue(objHash, out string finalResult))
+                    {
+                        _hitCount++;
+                        __result = finalResult;
+                        return;
+                    }
+
+                    _missCount++;
+                    // 初始化映射缓存（只执行一次；构建失败会保留未初始化状态，下次重试）
+                    if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
+
+                    // 捕获局部引用后再读，避免与重建（换引用）操作交错
+                    var mappingCache = degreeDataToTraitDefCache;
+                    if (!mappingCache.TryGetValue(__instance, out TraitDef traitDef)) return;
+
+                    // 获取目标颜色
+                    Color color = GetTargetColor(traitDef.defName, __instance.degree);
+
+                    // 应用颜色并缓存
+                    if (color != Color.clear)
+                    {
+                        string colored = __result.StripTags().Colorize(color);
+                        finalCache[objHash] = colored;
+                        __result = colored;
+                    }
                 }
-                
-                // 每60tick更新一次设置缓存（安全访问TickManager，防止主菜单设置页面崩溃）
-                if (Find.TickManager != null && Find.TickManager.TicksGame - lastSettingsCheckTick > 60)
+                catch (Exception ex)
                 {
-                    cachedForceColor = Qing_Mod.Settings?.ForceColorOverride == true;
-                    lastSettingsCheckTick = Find.TickManager.TicksGame;
-                    // 设置变更时清空缓存
-                    if (!cachedForceColor) degreeLabelFinalCache.Clear();
-                }
-
-                // 快速返回：如果强制染色关闭
-                if (!cachedForceColor) return;
-
-                // 生成快速查找键（基于对象引用，稳定唯一）
-                int objHash = RuntimeHelpers.GetHashCode(__instance);
-
-                // 快速路径1：从最终结果缓存获取（O(1)，完全跳过后续逻辑）
-                if (degreeLabelFinalCache.TryGetValue(objHash, out string finalResult))
-                {
-                    _hitCount++;
-                    __result = finalResult;
-                    return;
-                }
-
-                _missCount++;
-                // 初始化映射缓存（只执行一次）
-                if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
-                
-                if (!degreeDataToTraitDefCache.TryGetValue(__instance, out TraitDef traitDef)) return;
-
-                // 获取目标颜色
-                Color color = GetTargetColor(traitDef.defName, __instance.degree);
-
-                // 应用颜色并缓存
-                if (color != Color.clear)
-                {
-                    string colored = __result.StripTags().Colorize(color);
-                    degreeLabelFinalCache[objHash] = colored;
-                    __result = colored;
+                    // 拦截异常，绝不抛出GUI绘制栈（节流记录，避免刷屏）
+                    LogPatchError(nameof(TraitDegreeData_LabelCap_Patch), ex);
                 }
             }
 
@@ -546,28 +641,41 @@ namespace QING_Traits.PatchSystem.UI
             /// </summary>
             private static void InitializeDegreeDataCache()
             {
-                degreeDataToTraitDefCache.Clear();
-                
-                // 防御性检查：确保Def数据库已加载
-                // 防止在游戏初始化阶段DefDatabase<TraitDef>.AllDefs为空或未完全加载
-                if (!DefDatabase<TraitDef>.AllDefs.Any())
+                try
                 {
-                    degreeDataCacheInitialized = false; // 标记为未初始化，下次再尝试
-                    return;
-                }
-                
-                foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
-                {
-                    if (traitDef?.degreeDatas == null) continue;
-                    
-                    foreach (TraitDegreeData data in traitDef.degreeDatas)
+                    // 本地构建新的映射，构建完成后再原子替换共享引用
+                    // 避免就地Clear+重建导致：GUI绘制期间若发生重入/交错读取，字典状态被破坏
+                    var newMapping = new Dictionary<TraitDegreeData, TraitDef>();
+
+                    // 防御性检查：确保Def数据库已加载
+                    // 防止在游戏初始化阶段DefDatabase<TraitDef>.AllDefs为空或未完全加载
+                    if (!DefDatabase<TraitDef>.AllDefs.Any())
                     {
-                        if (data != null && !degreeDataToTraitDefCache.ContainsKey(data))
-                            degreeDataToTraitDefCache[data] = traitDef;
+                        degreeDataCacheInitialized = false; // 标记为未初始化，下次再尝试
+                        return;
                     }
+
+                    foreach (TraitDef traitDef in DefDatabase<TraitDef>.AllDefs)
+                    {
+                        if (traitDef?.degreeDatas == null) continue;
+
+                        foreach (TraitDegreeData data in traitDef.degreeDatas)
+                        {
+                            if (data != null && !newMapping.ContainsKey(data))
+                                newMapping[data] = traitDef;
+                        }
+                    }
+
+                    // 原子替换引用（读取方捕获的旧引用不受影响）
+                    degreeDataToTraitDefCache = newMapping;
+                    degreeDataCacheInitialized = true;
                 }
-                
-                degreeDataCacheInitialized = true;
+                catch (Exception ex)
+                {
+                    // DefDatabase 可能尚未完全加载或正在被其他mod修改，保留未初始化状态下次重试
+                    degreeDataCacheInitialized = false;
+                    LogPatchError("InitializeDegreeDataCache", ex);
+                }
             }
 
             /// <summary>
@@ -576,8 +684,9 @@ namespace QING_Traits.PatchSystem.UI
             /// </summary>
             public static void ClearColorCache()
             {
-                degreeLabelFinalCache.Clear();
-                degreeDataToTraitDefCache.Clear();
+                // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+                degreeLabelFinalCache = [];
+                degreeDataToTraitDefCache = [];
                 degreeDataCacheInitialized = false;
             }
         }

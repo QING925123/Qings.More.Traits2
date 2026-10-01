@@ -143,23 +143,31 @@
 
 	<!-- 生体发电机 / Bio Generator -->
 	<QING_BioGenerator_SelectPawn>选择置入</QING_BioGenerator_SelectPawn>
-	<QING_BioGenerator_SelectPawnDesc>选择一个殖民者将其装入生体发电机，装入后生理需求将被冻结并根据特性稀有度产生电力。</QING_BioGenerator_SelectPawnDesc>
+	<QING_BioGenerator_SelectPawnDesc>选择一个殖民者、囚犯或奴隶装入生体发电机。装入后生理需求将被冻结并根据特性稀有度产生电力。囚犯与倒地者无法自行走入，需要由搬运工抱进去。</QING_BioGenerator_SelectPawnDesc>
 	<QING_BioGenerator_Eject>弹出</QING_BioGenerator_Eject>
 	<QING_BioGenerator_EjectDesc>将躺在内部的殖民者弹出，移除休眠状态并施加低温休眠症惩罚。</QING_BioGenerator_EjectDesc>
-	<QING_BioGenerator_ColonistOnly>只有殖民者才能使用生体发电机。</QING_BioGenerator_ColonistOnly>
+	<QING_BioGenerator_ColonistOnly>只有殖民者、本殖民地囚犯或奴隶才能使用生体发电机。</QING_BioGenerator_ColonistOnly>
 	<QING_BioGenerator_Occupant>躺入者：{0}</QING_BioGenerator_Occupant>
 	<QING_BioGenerator_PowerOutput>预计电力输出：{0}W</QING_BioGenerator_PowerOutput>
-	<QING_BioGenerator_Empty>空置 - 需要装入殖民者以产生电力</QING_BioGenerator_Empty>
+	<QING_BioGenerator_Empty>空置 - 需要装入殖民者、囚犯或奴隶以产生电力</QING_BioGenerator_Empty>
+	<QING_BioGenerator_WaitingForCarrier>等待搬运工将 {0} 送入发电机</QING_BioGenerator_WaitingForCarrier>
+	<QING_BioGenerator_CancelLoad>取消装载</QING_BioGenerator_CancelLoad>
+	<QING_BioGenerator_CancelLoadDesc>取消当前已选中的装入目标。若搬运工已在路上，会立刻中止并放下目标。</QING_BioGenerator_CancelLoadDesc>
+	<QING_BioGenerator_LoadCancelled>装入目标已被取消</QING_BioGenerator_LoadCancelled>
 
 	<!-- 基础生体电池 -->
-	<QING_BasicBioBattery_ColonistOnly>只有殖民者才能使用基础生体电池。</QING_BasicBioBattery_ColonistOnly>
+	<QING_BasicBioBattery_ColonistOnly>只有殖民者、本殖民地囚犯或奴隶才能使用基础生体电池。</QING_BasicBioBattery_ColonistOnly>
 	<QING_BasicBioBattery_Occupant>躺入者：{0}</QING_BasicBioBattery_Occupant>
 	<QING_BasicBioBattery_PowerOutput>预计电力输出：{0}W</QING_BasicBioBattery_PowerOutput>
-	<QING_BasicBioBattery_Empty>空置 - 需要装入殖民者以产生电力</QING_BasicBioBattery_Empty>
+	<QING_BasicBioBattery_Empty>空置 - 需要装入殖民者、囚犯或奴隶以产生电力</QING_BasicBioBattery_Empty>
 	<QING_BasicBioBattery_SelectPawn>选择置入</QING_BasicBioBattery_SelectPawn>
-	<QING_BasicBioBattery_SelectPawnDesc>选择一个殖民者装入电池</QING_BasicBioBattery_SelectPawnDesc>
+	<QING_BasicBioBattery_SelectPawnDesc>选择一个殖民者、囚犯或奴隶装入电池。囚犯与倒地者无法自行走入，需要由搬运工抱进去。</QING_BasicBioBattery_SelectPawnDesc>
 	<QING_BasicBioBattery_Eject>弹出</QING_BasicBioBattery_Eject>
 	<QING_BasicBioBattery_EjectDesc>将殖民者从电池中弹出</QING_BasicBioBattery_EjectDesc>
+	<QING_BasicBioBattery_WaitingForCarrier>等待搬运工将 {0} 送入电池</QING_BasicBioBattery_WaitingForCarrier>
+	<QING_BasicBioBattery_CancelLoad>取消装载</QING_BasicBioBattery_CancelLoad>
+	<QING_BasicBioBattery_CancelLoadDesc>取消当前已选中的装入目标。若搬运工已在路上，会立刻中止并放下目标。</QING_BasicBioBattery_CancelLoadDesc>
+	<QING_BasicBioBattery_LoadCancelled>装入目标已被取消</QING_BasicBioBattery_LoadCancelled>
 
 	<!-- 生体休眠 Hediff -->
 	<QING_BioGeneratorStasis.label>生体休眠</QING_BioGeneratorStasis.label>
@@ -201,7 +209,7 @@
 	<QING_GlossaryBook_ReadLabel>阅读</QING_GlossaryBook_ReadLabel>
 	<QING_GlossaryBook_ReadDesc>打开「青的更多特性说明书」，查看词条说明与模组信息</QING_GlossaryBook_ReadDesc>
 
-	<!-- 可堆叠状态演示：层级触发消息 -->
-	<QING_StackMark_Level3>{0} 的战斗印记叠层达到第 3 层，战斗本能开始觉醒！</QING_StackMark_Level3>
-	<QING_StackMark_Level5>{0} 的战斗印记叠层达到满层！战神之力完全苏醒！</QING_StackMark_Level5>
+	<!-- 永耀星辉 / 星尘：层级触发消息 -->
+	<QING_Stardust_Level3>{0} 收集的星尘凝聚至第 3 层，星辉之力开始觉醒！</QING_Stardust_Level3>
+	<QING_Stardust_Level5>{0} 收集的星尘已凝聚满层！旧世界的荣光在体内重燃！</QING_Stardust_Level5>
 </LanguageData>

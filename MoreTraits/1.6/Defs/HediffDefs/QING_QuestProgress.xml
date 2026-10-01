@@ -315,4 +315,93 @@
 			</li>
 		</stages>
 	</HediffDef>
+
+	<!-- ==================== 跨组件组合示例（QuestProgress + 通用奖励系统） ==================== -->
+	<!--
+		【示例说明】
+		任务进度组件本身是「阶段制」（按任务数量提升严重度），不含 rewards 字段。
+		通用奖励系统重构后，可将「周期性效果组件」与任务进度组件组合到同一个
+		HediffDef 上，让阶段成长的同时周期发放跨组件奖励，全程仅需 XML 配置：
+		  • Heal —— 原「健康状态组件」专属（由周期效果组件发放）
+	-->
+	<HediffDef>
+		<defName>QING_Hediff_QuestRewardDemo</defName>
+		<label>荣耀之路</label>
+		<description>演示「组件组合 + 通用奖励」能力的示例状态：任务进度组件提供成长阶段，周期性效果组件每天发放一次治疗奖励。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.7, 1.0)</defaultLabelColor>
+		<comps>
+			<!-- ① 任务进度组件：按任务数量提升阶段 -->
+			<li Class="QING_Traits.HediffCompProperties_QuestProgress">
+				<totalQuests>30</totalQuests>
+				<checkIntervalTicks>2000</checkIntervalTicks>
+				<showMessage>true</showMessage>
+				<stages>
+					<li>
+						<minQuests>10</minQuests>
+						<severity>0.5</severity>
+						<message>✩称号 - 任务新星✩</message>
+					</li>
+					<li>
+						<minQuests>20</minQuests>
+						<severity>0.8</severity>
+						<message>✩称号 - 任务大师✩</message>
+					</li>
+					<li>
+						<minQuests>30</minQuests>
+						<severity>1.0</severity>
+						<message>✩称号 - 传奇佣兵✩</message>
+					</li>
+				</stages>
+			</li>
+			<!-- ② 周期性效果组件：每天发放跨组件奖励（原健康状态组件专属 Heal） -->
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<rewards>
+							<li>
+								<rewardType>Heal</rewardType>
+								<target>Self</target>
+								<healPercentOfMax>0.1</healPercentOfMax>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+		<!-- 游戏内阶段（minSeverity 与上方 QuestStageConfig.severity 对应） -->
+		<stages>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.05</GlobalLearningFactor>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.5</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.8</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.15</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.2</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
 </Defs>

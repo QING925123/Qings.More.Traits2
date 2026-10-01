@@ -27,6 +27,13 @@ namespace QING_Traits
         private int completedQuestsCount = 0;
 
         /// <summary>
+        /// 个人进度基线：该pawn获得本特性时，殖民地累计成功任务数的快照
+        /// 个人进度 = 殖民地累计成功任务数 - 本基线
+        /// -1 表示尚未初始化（新获得特性、或旧存档首次载入时懒初始化）
+        /// </summary>
+        private int baselineQuestCount = -1;
+
+        /// <summary>
         /// 当前等级索引
         /// </summary>
         private int currentStageIndex = -1;
@@ -150,6 +157,22 @@ namespace QING_Traits
         /// </summary>
         private void UpdateCompletedQuests()
         {
+            // 获取「殖民地累计成功任务数」，它只增不减，作为个人进度的全局时间轴
+            var tracker = GameComponent_QuestTracker.GetTracker();
+            int globalSuccessCount = tracker?.TotalSuccessCount ?? 0;
+
+            // 懒初始化进度基线（整个生命周期只执行一次）
+            //  · 新获得特性的pawn：completedQuestsCount 为默认值 0
+            //    → 基线 = 当前全局值 → 个人进度从 0 开始（不再继承殖民地历史战功）
+            //  · 旧存档载入：completedQuestsCount 是存档中记录的旧进度
+            //    → 基线 = 全局值 - 旧进度 → 已获得的进度原样保留，不会掉称号
+            // 之所以放在这里而不是 CompPostMake，是为了避开读档时
+            // CompPostMake 与 CompExposeData 的调用顺序不确定导致的进度清零
+            if (baselineQuestCount < 0)
+            {
+                baselineQuestCount = Mathf.Max(0, globalSuccessCount - completedQuestsCount);
+            }
+
             // 如果不是殖民者，锁定为1，不进行计算，节约性能
             if (!Pawn.IsColonist)
             {
@@ -157,21 +180,8 @@ namespace QING_Traits
                 return;
             }
 
-            // 获取任务追踪器
-            var tracker = GameComponent_QuestTracker.GetTracker();
-            if (tracker != null)
-            {
-                // 统计成功完成的任务数量
-                int successCount = 0;
-                foreach (var record in tracker.questRecords)
-                {
-                    if (record.outcome == QuestEndOutcome.Success)
-                    {
-                        successCount++;
-                    }
-                }
-                completedQuestsCount = successCount;
-            }
+            // 个人进度 = 全局时间轴 - 自己的基线，并保证不为负数
+            completedQuestsCount = Mathf.Max(0, globalSuccessCount - baselineQuestCount);
         }
 
         /// <summary>
@@ -333,6 +343,8 @@ namespace QING_Traits
         {
             base.CompExposeData();
             Scribe_Values.Look(ref completedQuestsCount, "completedQuestsCount", 0);
+            // 个人进度基线（旧存档中没有该字段，载入为 -1，由 UpdateCompletedQuests 懒初始化完成迁移）
+            Scribe_Values.Look(ref baselineQuestCount, "baselineQuestCount", -1);
             Scribe_Values.Look(ref lastCheckTick, "lastCheckTick", -1);
             Scribe_Values.Look(ref currentStageIndex, "currentStageIndex", -1);
             Scribe_Collections.Look(ref stageMessageShown, "stageMessageShown", LookMode.Value);

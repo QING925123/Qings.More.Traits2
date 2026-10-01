@@ -34,5 +34,6 @@
 
   <!-- 通用奖励列表标题（{0}=奖励数量） -->
   <QING_DamageTrigger_RewardsHeader>  触发奖励 ({0}):</QING_DamageTrigger_RewardsHeader>
+  <!-- 通用奖励类型词条已统一移入 QING_RewardLabels.xml -->
 
 </LanguageData>

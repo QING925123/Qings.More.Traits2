@@ -123,8 +123,16 @@ namespace QING_Traits.TraitRaritySystem
                 Initialize();
             }
 
+            // 捕获局部引用后再读/写，避免与清空（换引用）操作交错
+            var currentCache = cache;
+            if (currentCache == null)
+            {
+                Initialize();
+                currentCache = cache;
+            }
+
             // 尝试从缓存获取
-            if (cache.TryGetValue(rarity, out TraitRarityDef def))
+            if (currentCache.TryGetValue(rarity, out TraitRarityDef def))
             {
                 _hitCount++;
                 return def;
@@ -136,7 +144,8 @@ namespace QING_Traits.TraitRaritySystem
             {
                 if (d.rarityType == rarity)
                 {
-                    cache[rarity] = d;
+                    // 写入局部引用（若缓存已被替换则写入孤儿字典，无副作用）
+                    currentCache[rarity] = d;
                     return d;
                 }
             }
@@ -149,7 +158,8 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         public static void Clear()
         {
-            cache?.Clear();
+            // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+            cache = [];
             initialized = false;
         }
 
@@ -164,7 +174,9 @@ namespace QING_Traits.TraitRaritySystem
                 Initialize();
             }
 
-            return cache.Values;
+            // 捕获局部引用，避免枚举期间被换引用影响
+            var currentCache = cache;
+            return currentCache != null ? currentCache.Values : [];
         }
     }
 }

@@ -14,4 +14,38 @@
 			<li>Animals</li>
 		</disabledWorkTags>
 	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+			<disabledWorkTags>
+			
+			<li>Caring</li>
+			<!-- 照料 -->
+		
+		</disabledWorkTags>
+		<defName>QING_YYT</defName>
+		<degreeDatas>
+			<li>
+				<label>疫源体</label>
+				<description>[PAWN_nameDef]的身体像一个病原体培养皿，各种疾病在[PAWN_pronoun]体内进进出出，而[PAWN_pronoun]的基因在跟它们的拉锯战中变得越来越“杂”。好消息是，[PAWN_pronoun]会在生病后基因突变。坏消息是，[PAWN_pronoun]几乎什么病都会得。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+				<randomDiseaseMtbDays>20</randomDiseaseMtbDays>
+				<!--随机疾病每月变化-->
+				<statFactors>
+				   <ImmunityGainSpeed>0.95</ImmunityGainSpeed>
+					<!-- 免疫力获得速度 -->
+				</statFactors>
+
+			</li>
+		</degreeDatas>
+				<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_GeneMutation</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+
+	</TraitDef>
 </Defs>

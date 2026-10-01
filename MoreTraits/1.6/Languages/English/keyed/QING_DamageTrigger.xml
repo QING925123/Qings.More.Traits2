@@ -35,5 +35,6 @@
 
   <!-- Header for unified rewards list ({0}=count) -->
   <QING_DamageTrigger_RewardsHeader>  Trigger rewards ({0}):</QING_DamageTrigger_RewardsHeader>
+  <!-- Generic reward type labels have been moved to QING_RewardLabels.xml -->
 
 </LanguageData>

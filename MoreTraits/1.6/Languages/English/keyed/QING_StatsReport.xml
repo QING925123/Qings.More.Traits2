@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== Stats report: factor from holder ==================== -->
+  <!--
+    Used by: source/StatParts/StatPart_持有者因子.cs line 77
+             Fallback text of ExplanationPart (when no specific trait provider is found)
+    Placeholder: {0} = factor percentage read from the holder pawn (e.g. 120%)
+  -->
+  <QING_StatsReport_FactorFromHolder>Factor from holder: x{0}</QING_StatsReport_FactorFromHolder>
+
+</LanguageData>

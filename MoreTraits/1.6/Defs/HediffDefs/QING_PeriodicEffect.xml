@@ -24,7 +24,7 @@
 	  rewards                 List(TraitRewardConfig) - 触发时执行的奖励列表
 	    Hediff       - 赋予健康状态（hediffDef/hediffDuration/hediffSeverity/hediffTargetBodyPart/hediffRemoveOldHediff）
 	    Inspiration  - 触发灵感（inspirationDef/inspirationChance）
-	    Incident     - 触发事件（incidentDef/incidentPoints）
+	    Incident     - 触发事件（incidentDef/incidentPoints/incidentPointsMax）
 	    SpawnItem    - 生成物品（thingDef/stackCount）
 	    Honor        - 授予帝国荣誉（honorPoints）
 	    Mood/Heal/Explosion/... 其他全部奖励类型
@@ -226,7 +226,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
 	<!-- ==================== 周期事件触发（原 QING_PeriodicEvent.xml） ==================== -->
 	<HediffDef>
 		<defName>QING_ClearanceOrder</defName>
@@ -245,6 +244,12 @@
 						<displayText>下一个任务即将译解：</displayText>
 						<showMessage>true</showMessage>
 						<messageText>{PAWN}通过译解清剿令发现了一个新的任务机会！</messageText>
+						<rewards>
+							<li>
+								<rewardType>Custom</rewardType>
+								<customEffectId>QING_GenerateRandomQuest</customEffectId>
+							</li>
+						</rewards>
 					</li>
 				</effectConfigs>
 			</li>
@@ -270,7 +275,9 @@
 							<li>
 								<rewardType>Incident</rewardType>
 								<incidentDef>VisitorGroup</incidentDef>
-								<incidentPoints>-1</incidentPoints>
+								<!-- 固定 300 点：约十余名访客；3000 为兜底上限，防止后期财富膨胀导致规模失控 -->
+								<incidentPoints>300</incidentPoints>
+								<incidentPointsMax>3000</incidentPointsMax>
 							</li>
 						</rewards>
 					</li>
@@ -306,102 +313,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	<!-- 周期性效果示例健康状态 -->
-	<HediffDef>
-		<defName>QING_PeriodicEventExample</defName>
-		<label>周期性效果示例</label>
-		<description>一个展示周期性效果组件功能的示例健康状态。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.7, 0.7, 0.7)</defaultLabelColor>
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
-				<effectConfigs>
-					<!-- 示例1：触发一次袭击，使用直接文本消息 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>你的桀骜不驯引来了袭击：</displayText>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}的桀骜不驯引来了袭击！快跑！</messageText>
-						<messageType>ThreatBig</messageType>
-						<!-- 使用大威胁消息类型 -->
-						<rewards>
-							<li>
-								<rewardType>Incident</rewardType>
-								<incidentDef>RaidEnemy</incidentDef>
-								<incidentPoints>2000</incidentPoints>
-							</li>
-						</rewards>
-					</li>
-					<!-- 示例2：发送消息 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>你的冒险精神带来了新机遇：</displayText>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}发现了一个新的任务机会！</messageText>
-					</li>
-					<!-- 示例3：触发特定事件（太阳耀斑），使用直接文本消息 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>你的能量波动引发了太阳耀斑：</displayText>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}的能量波动引发了太阳耀斑！电子设备可能会受到影响。</messageText>
-						<messageType>ThreatSmall</messageType>
-						<rewards>
-							<li>
-								<rewardType>Incident</rewardType>
-								<incidentDef>SolarFlare</incidentDef>
-								<incidentPoints>1000</incidentPoints>
-							</li>
-						</rewards>
-					</li>
-					<!-- 示例4：随机模式 - 天气相关消息 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>天气变化引发你的情绪：</displayText>
-						<useRandomSelection>true</useRandomSelection>
-						<weight>2.0</weight>
-						<requiredWeather>Rain</requiredWeather>
-						<requireOutdoor>true</requireOutdoor>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}在雨中感受到了大自然的力量，心情变得宁静。</messageText>
-					</li>
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>天气变化引发你的情绪：</displayText>
-						<useRandomSelection>true</useRandomSelection>
-						<weight>1.0</weight>
-						<requiredWeather>SnowGentle</requiredWeather>
-						<requireOutdoor>true</requireOutdoor>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}在雪中感受到了宁静，仿佛时间都变慢了。</messageText>
-					</li>
-					<!-- 示例5：游戏条件相关 - 日食时触发 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>日食激发了你的神秘力量：</displayText>
-						<requiredGameConditions>
-							<li>Eclipse</li>
-							<!-- 日食 -->
-						</requiredGameConditions>
-						<requireDaytime>true</requireDaytime>
-						<!-- 需要白天 -->
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}在日食中感受到了神秘的力量，仿佛与宇宙相连。</messageText>
-					</li>
-					<!-- 示例6：夜晚室内触发消息 -->
-					<li>
-						<intervalTicks>3000</intervalTicks>
-						<displayText>夜晚的宁静让你感到安全：</displayText>
-						<requireNighttime>true</requireNighttime>
-						<requireIndoor>true</requireIndoor>
-						<showMessage>true</showMessage>
-						<messageText>{PAWN}在夜晚的室内感到安全和舒适，准备好好休息。</messageText>
-					</li>
-				</effectConfigs>
-			</li>
-		</comps>
-	</HediffDef>
-
 	<!-- ==================== 通用生产（原 QING_Production.xml） ==================== -->
 	<HediffDef>
 		<defName>SymbioticHive</defName>
@@ -489,6 +400,34 @@
 			</li>
 		</comps>
 	</HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_SheetProduction</defName>
+		<label>板材生产</label>
+		<description>通过复杂的生物合成，定期生产逆重板</description>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>180000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了逆重板 ×5</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>GravlitePanel</thingDef>
+								<stackCount>5</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
 	<HediffDef>
 		<defName>QING_Hediff_Humanfleshfactory</defName>
 		<label>生体工厂</label>
@@ -536,7 +475,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-	
 	<!-- 渴求之器具 -->
 	<HediffDef>
 		<defName>QING_Hediff_Instrument_of_Desire</defName>
@@ -606,7 +544,6 @@
 				</effectConfigs>
 			</li>
 		</comps>
-		
 		<stages>
 			<li>
 				<statOffsets>
@@ -622,4 +559,94 @@
 			</li>
 		</stages>
 	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_StrangeBacteria</defName>
+		<label>奇异菌群</label>
+		<description>周身覆盖着复杂的菌群生态，能够持续性的恢复生命值。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.0, 0.53, 0.74)</defaultLabelColor>
+		<!-- 青蓝 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<!-- 每天 -->
+						<rewards>
+							<li>
+								<rewardType>Heal</rewardType>
+								<target>Self</target>
+								<healPercentOfMax>0.5</healPercentOfMax>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_ShiningStars</defName>
+		<label>闪耀星辰</label>
+		<description>与行星磁场产生的奇特共鸣，能够使区域范围内的电磁场发生变化。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.92, 0.23)</defaultLabelColor>
+		<!-- 明黄 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>180000</intervalTicks>
+						<displayText>你的能量波动引发了太阳耀斑：</displayText>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的能量波动引发了太阳耀斑！电子设备可能会受到影响。</messageText>
+						<messageType>ThreatSmall</messageType>
+						<rewards>
+							<li>
+								<rewardType>Incident</rewardType>
+								<incidentDef>ThrumboPasses</incidentDef>
+								<incidentPoints>6000</incidentPoints>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_Hediff_Mutation</defName>
+		<label>异变</label>
+		<description>不稳定的基因结构会导致基因组定期发生不可控的变异。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.92, 0.23)</defaultLabelColor>
+		<!-- 明黄 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>600000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 发生了基因变异！</messageText>
+						<rewards>
+							<li>
+								<rewardType>GeneRandom</rewardType>
+								<target>Self</target>
+								<geneRandomFromAll>true</geneRandomFromAll>
+								<geneRandomCount>1</geneRandomCount>
+								<geneExcludeAppearance>true</geneExcludeAppearance>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+
+
 </Defs>

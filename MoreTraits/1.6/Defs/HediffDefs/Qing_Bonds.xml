@@ -250,8 +250,10 @@
 				<label>三级网络</label>
 				<minSeverity>0.6</minSeverity>
 				<statOffsets>
-					<MechBandwidth>5</MechBandwidth>
+					<MechBandwidth>10</MechBandwidth>
 					<!--机械带宽-->
+					<WorkSpeedGlobalOffsetMech>0.1</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
 				</statOffsets>
 			</li>
 			<!-- 阶段2：严重程度 100% - 5个不同机械师网络成员 -->
@@ -259,10 +261,14 @@
 				<label>五级网络（免疫EMP）</label>
 				<minSeverity>1.0</minSeverity>
 				<statOffsets>
-					<MechBandwidth>10</MechBandwidth>
+					<MechBandwidth>20</MechBandwidth>
 					<!--机械带宽-->
-					<WorkSpeedGlobalOffsetMech>0.1</WorkSpeedGlobalOffsetMech>
+					<WorkSpeedGlobalOffsetMech>0.2</WorkSpeedGlobalOffsetMech>
 					<!--机械工作速度偏移-->
+					<MechControlGroups>3</MechControlGroups>
+					<!--机械控制组-->
+					<MechRemoteRepairDistance>0.5</MechRemoteRepairDistance>
+					<!--机械远程修理距离-->
 				</statOffsets>
 			</li>
 		</stages>
@@ -327,17 +333,14 @@
 				<minSeverity>0.6</minSeverity>
 				<statOffsets>
 					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
-					<!-- 全局工作速度+10% -->
 					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
-					<!-- 普通劳动速度+10% -->
 					<GlobalLearningFactor>0.05</GlobalLearningFactor>
-					<!-- 全局学习系数+5% -->
 				</statOffsets>
 				<statFactors>
 					<ResearchSpeed>1.05</ResearchSpeed>
-					<!-- 研究速度+5% -->
+		
 					<ConstructionSpeed>1.05</ConstructionSpeed>
-					<!-- 建造速度+5% -->
+			
 				</statFactors>
 			</li>
 			<!-- 阶段2：严重程度 100% - 5个不同匠师 -->
@@ -346,21 +349,21 @@
 				<minSeverity>1.0</minSeverity>
 				<statOffsets>
 					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
-					<!-- 全局工作速度+20% -->
+	
 					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
-					<!-- 普通劳动速度+15% -->
+			
 					<GlobalLearningFactor>0.1</GlobalLearningFactor>
-					<!-- 全局学习系数+10% -->
+			
 					<CarryingCapacity>20</CarryingCapacity>
-					<!-- 携带能力+20 -->
+			
 				</statOffsets>
 				<statFactors>
 					<ResearchSpeed>1.1</ResearchSpeed>
-					<!-- 研究速度+10% -->
+			
 					<ConstructionSpeed>1.1</ConstructionSpeed>
-					<!-- 建造速度+10% -->
+			
 					<HackingSpeed>1.1</HackingSpeed>
-					<!-- 破解速度+10% -->
+			
 				</statFactors>
 			</li>
 		</stages>

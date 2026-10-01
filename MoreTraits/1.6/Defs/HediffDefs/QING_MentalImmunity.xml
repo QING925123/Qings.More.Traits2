@@ -30,14 +30,7 @@
 	</li>
 -->
 <Defs>
-	<!-- ============================================================
-	     模式1：默认模式（All）- 免疫全部精神状态
-	     适用场景：超能力护盾、绝对理智状态等
-	     配置说明：
-	       - immunityMode: All（免疫全部，无需填写mentalStates列表）
-	       - showImmunityMote: 开启飘字特效
-	     面板显示：免疫精神状态: 全部免疫
-	     ============================================================ -->
+
 	<HediffDef>
 		<defName>QING_Hediff_NoIntention</defName>
 		<label>无心</label>
@@ -61,16 +54,7 @@
 			</li>
 		</stages>
 	</HediffDef>
-	<!-- ============================================================
-	     模式2：黑名单模式（Blacklist）- 仅免疫名单中的状态
-	     适用场景：针对性免疫特定负面状态
-	     配置说明：
-	       - immunityMode: Blacklist（仅免疫mentalStates列表中的状态）
-	       - mentalStates: BerserkTrance(狂暴恍惚), PanicFlee(恐慌逃窜), FireStartingSpree(纵火冲动)
-	       - showImmunityMote: 开启飘字特效
-	     其余未列出的精神状态正常触发
-	     面板显示：免疫精神状态: 狂暴恍惚, 恐慌逃窜, 纵火冲动
-	     ============================================================ -->
+
 	<HediffDef>
 		<defName>QING_MentalImmunity_Example_Blacklist</defName>
 		<label>情绪稳定剂</label>

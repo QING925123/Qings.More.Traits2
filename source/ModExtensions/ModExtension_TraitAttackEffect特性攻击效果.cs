@@ -317,6 +317,16 @@ namespace QING_Traits
         /// 仅 effectType == Knockback 时有效
         /// </summary>
         public bool knockbackShowFleck = true;
+
+        // ========== 点火效果配置 ==========
+
+        /// <summary>
+        /// 火焰大小
+        /// 仅 effectType == IgniteFire 时有效
+        /// 参考实用特性模组"炎噬"的 FlameFireSize = 0.6
+        /// 数值越大火焰越旺，伤害和蔓延速度越快
+        /// </summary>
+        public float fireSize = 0.6f;
     }
 
     /// <summary>
@@ -352,6 +362,9 @@ namespace QING_Traits
 
         /// <summary>击退：将目标推开一定距离并附加眩晕</summary>
         Knockback,
+
+        /// <summary>点火：让目标着火（原版 Fire 附着物机制，参考实用特性模组"炎噬"）</summary>
+        IgniteFire,
     }
 
     /// <summary>

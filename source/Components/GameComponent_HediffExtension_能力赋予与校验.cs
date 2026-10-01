@@ -62,6 +62,11 @@ namespace QING_Traits
                     if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber)) continue;
                     // abilities组件必须已初始化
                     if (pawn.abilities == null) continue;
+                    // 防御：清理 abilities 列表中的 null 元素（原版遍历无 null 防御，会连锁崩溃）
+                    if (pawn.abilities.abilities != null)
+                    {
+                        pawn.abilities.abilities.RemoveAll(a => a == null);
+                    }
                     // 必须有特性
                     if (pawn.story?.traits?.allTraits == null) continue;
 
@@ -76,30 +81,43 @@ namespace QING_Traits
                         {
                             if (abilityDef == null) continue;
 
-                            // 检查是否已经拥有该技能
-                            var existingAbility = pawn.abilities.GetAbility(abilityDef);
-                            if (existingAbility == null)
+                            try
                             {
-                                // 技能不存在 → 赋予技能并增加引用计数
-                                Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
-                                // 赋予技能
-                                pawn.abilities.GainAbility(abilityDef);
-                                totalGranted++;
-                            }
-                            else
-                            {
-                                // 技能已存在 → 验证该技能是否仍然合法（来源特性是否真实存在且未抑制）
-                                bool traitStillExists = pawn.story?.traits?.allTraits?.Any(t =>
-                                    t != null && !t.Suppressed && t.def == trait.def) ?? false;
-
-                                if (!traitStillExists)
+                                // 防御性检查：确保 abilities 组件和内部列表有效
+                                if (pawn.abilities?.abilities == null) continue;
+                                
+                                // 检查是否已经拥有该技能（添加异常处理）
+                                var existingAbility = pawn.abilities.GetAbility(abilityDef);
+                                if (existingAbility == null)
                                 {
-                                    totalOrphanDetected++;
-                                    
-                                    // 记录警告：发现可能的孤儿技能（不在这里处理，交给CleanupOrphanedAbilities统一清理）
-                                    if (Qing_Mod.Settings?.ShowDebugLog == true)
-                                        LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到孤儿技能: {pawn.LabelShort} 拥有 {abilityDef.defName}，但来源特性 {trait.def.defName} 已不存在或被抑制");
+                                    // 技能不存在 → 赋予技能并增加引用计数
+                                    Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
+                                    // 赋予技能
+                                    pawn.abilities.GainAbility(abilityDef);
+                                    totalGranted++;
                                 }
+                                else
+                                {
+                                    // 技能已存在 → 验证该技能是否仍然合法（来源特性是否真实存在且未抑制）
+                                    bool traitStillExists = pawn.story?.traits?.allTraits?.Any(t =>
+                                        t != null && !t.Suppressed && t.def == trait.def) ?? false;
+
+                                    if (!traitStillExists)
+                                    {
+                                        totalOrphanDetected++;
+                                        
+                                        // 记录警告：发现可能的孤儿技能（不在这里处理，交给CleanupOrphanedAbilities统一清理）
+                                        if (Qing_Mod.Settings?.ShowDebugLog == true)
+                                            LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到孤儿技能: {pawn.LabelShort} 拥有 {abilityDef.defName}，但来源特性 {trait.def.defName} 已不存在或被抑制");
+                                    }
+                                }
+                            }
+                            catch (System.NullReferenceException ex)
+                            {
+                                // 捕获原版 GetAbility() 可能抛出的空引用异常
+                                if (Qing_Mod.Settings?.ShowDebugLog == true)
+                                    LogUtil.Warning($"[HediffExtension.EnsureAbilities] 获取技能 {abilityDef.defName} 时发生异常: {ex.Message}，跳过该技能检查");
+                                continue;
                             }
                         }
                     }

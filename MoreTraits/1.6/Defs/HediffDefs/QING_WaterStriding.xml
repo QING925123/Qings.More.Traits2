@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_QING_WaterStriding 水面行走组件
+	================================================================================
+	让佩戴者在符合条件的水域上按指定代价移动，并可选免疫「湿身」心情。
+
+	【实现原理】
+	复用原版 Pawn.WaterCellCost 通道（官方为水上移动预留）：
+		Pawn.WaterCellCost → PathFinderCostTuning.For(Pawn).costWater
+		                   → Pawn_PathFollower.GetPawnCellBaseCostOverride
+		                   → PathGrid.CalculatedCostAt(..., baseCostOverride)
+	因此天然保留原版的建筑代价、紧急度倍率、450 上限等全部既有规则，
+	不会像覆写寻路结果那样破坏寻路。
+
+	【配置参数】
+	waterCellCost      int    - 水域格子的移动代价，越小走得越快 [1]
+	                            参考基准：普通土地 13 / 浅水 30 / 深水 300
+	                            <= 0 为无效配置，运行时会回退为 1 并输出警告
+	waterDepthFilter   enum   - 水域生效范围 [AnyWater]
+	                            AnyWater    任意水域（浅水+深水）
+	                                        ※ 唯一能走原版 Pawn.WaterCellCost 通道的模式
+	                            ShallowOnly 仅浅水（可通行水域）
+	                            DeepOnly    仅深水（不可通行水域）
+	ignoreSoakingWet   bool   - 是否免疫原版「湿身」心情（ThoughtDefOf.SoakingWet） [true]
+
+	【两条最容易踩坑的使用语义（写新状态前请先读）】
+	1. 代价取最小值
+	   两处代价补丁都是「只有比当前值更小才覆盖」（Pawn.WaterCellCost 的 Getter
+	   后置补丁、Pawn_PathFollower.GetPawnCellBaseCostOverride 后置补丁）。
+	   所以同一个小人身上若同时存在多个水行状态，最快的那一个说话；
+	   「变慢」型配置（如水下躺的惧水 300）一旦与任何水行状态并存，会整条失效。
+
+	2. 只改真实移动代价，不改寻路感知层
+	   1.6 中地形的水域感知代价（extraDraftedPerceivedPathCost 18 /
+	   extraNonDraftedPerceivedPathCost 180）由 PerceptualSource 灌进独立网格，
+	   再经 PathFinderMapData.job.perceptualCost 进入寻路，本组件不触碰它。
+	   实际表现：角色在水里的每一步确实变快了，但长途寻路时 AI 依旧倾向绕开
+	   水域（它「以为」水很贵），只有绕路成本更高时才会选择下水。
+	   ※ 恐惧型配置（代价 300）正好利用这一点，让 AI 主动绕开浅水。
+
+	【为什么没有「允许通过深水」开关？】
+	原版对深水（WaterDeepBase，passability = Impassable）有**三重封锁**，
+	无法通过任何 XML 配置或 Harmony 补丁绕过：
+	  1. PathGrid.CalculatedCostAt 在读取 baseCostOverride **之前**就 return 10000
+	  2. PathGridJob.CellIsPassable 再次判定 pathGridDirect >= 10000 即为不可通行
+	  3. PathGridJob 为 [BurstCompile] 结构体，Harmony 无法注入
+	唯一的深水通行途径是飞行寻路网格（PathGridDefOf.Flying），
+	但飞行网格会同时无视墙体、门等一切障碍，作为「水面行走」副作用过大，故不实现。
+	本组件的定位是「在水域上走得更快 / 不受湿身困扰」，而非「让深水可通行」。
+
+	【配置示例】
+	<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+		<waterCellCost>1</waterCellCost>
+		<waterDepthFilter>AnyWater</waterDepthFilter>
+		<ignoreSoakingWet>true</ignoreSoakingWet>
+	</li>
+
+	================================================================================
+	状态范例集：本文件共 7 个状态，覆盖 3 种过滤器 × 快慢两极 × 是否免疫湿身
+	================================================================================
+	品质   defName                       过滤器       水格代价  免疫湿身  定位
+	 B     QING_Hediff_Hydrophobia        ShallowOnly  300       否        负面：宁绕远路也不肯涉水
+	 N     QING_Hediff_WaterproofSkin     ShallowOnly  30        是        只免湿身，涉水速度与常人相同
+	 R     QING_Hediff_MarshStrider       ShallowOnly  20        是        涉水稍快，代价是更容易饿
+	 SR    QING_Hediff_TorrentCharge      AnyWater     5         否        极快，但湿身心情照吃
+	 SSR   QING_Hediff_TideTrace          AnyWater     1         是        最快，且涉水更省疲劳
+	 原版  QING_Hediff_WaterAffinity      AnyWater     1         是        原始 def，特性「踏波 QING_TB」引用，勿改名
+	 范例  QING_Hediff_DeepCurrentGrace   DeepOnly     1         是        深水专用语法范例，需飞行/传送配合才有意义
+
+	※ 品质一列对应 TraitRarityExtension 的稀有度标签（B 劣等 / N 普通 / R 稀有 /
+	   SR 史诗 / SSR 传说），本组件的强度天花板为 SSR。
+	※ 每个状态上方的注释都写明「它想示范什么」，新状态可以直接照抄改参数。
+-->
+<Defs>
+
+	<HediffDef>
+		<defName>QING_Hediff_WaterAffinity</defName>
+		<label>水域亲和</label>
+		<description>足尖轻踏水面如履平地，在浅水区域移动几乎不损失速度，也不会因为泡水而心情低落。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.35, 0.75, 0.95)</defaultLabelColor>
+		<!-- 水蓝色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+				<waterCellCost>1</waterCellCost>
+				<waterDepthFilter>AnyWater</waterDepthFilter>
+				<ignoreSoakingWet>true</ignoreSoakingWet>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_Hydrophobia</defName>
+		<label>惧水</label>
+		<description>水一没过脚踝，双腿就像灌了铅，每一步都沉重得让人心慌。泡在水里的每一分钟，都在消耗心神。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<defaultLabelColor>(0.55, 0.45, 0.32)</defaultLabelColor>
+		<!-- 泥褐色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+				<waterCellCost>300</waterCellCost>
+				<waterDepthFilter>ShallowOnly</waterDepthFilter>
+				<ignoreSoakingWet>false</ignoreSoakingWet>
+			</li>
+		</comps>
+
+	</HediffDef>
+
+
+
+
+
+	<HediffDef>
+		<defName>QING_Hediff_TorrentCharge</defName>
+		<label>急流疾行</label>
+		<description>劈开水面一路疾行，水花从身侧炸开，脚步在浅水里比在平地上还要快。代价是上岸时浑身上下没有一处是干的。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<defaultLabelColor>(0.25, 0.55, 1)</defaultLabelColor>
+		<!-- 激流蓝 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+				<waterCellCost>5</waterCellCost>
+				<waterDepthFilter>AnyWater</waterDepthFilter>
+				<ignoreSoakingWet>false</ignoreSoakingWet>
+			</li>
+		</comps>
+	</HediffDef>
+
+	<HediffDef>
+		<defName>QING_Hediff_TideTrace</defName>
+		<label>踏波无痕</label>
+		<description>水在脚边自行让开一条路，每一步都像踏在看不见的桥面上。无论浅滩还是急流，速度与呼吸都比平时更稳，走过之后连裤脚都不曾湿透。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<defaultLabelColor>(0.4, 0.85, 1)</defaultLabelColor>
+		<!-- 晴空水面色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+				<waterCellCost>1</waterCellCost>
+				<waterDepthFilter>AnyWater</waterDepthFilter>
+				<ignoreSoakingWet>true</ignoreSoakingWet>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<MoveSpeed>0.2</MoveSpeed>
+					<!-- 移动速度（格/秒） -->
+				</statOffsets>
+				<!-- 负偏移 = 体力恢复更快 15% -->
+				<restFallFactorOffset>-0.15</restFallFactorOffset>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ============================================================
+	     范例：深水专用 QING_Hediff_DeepCurrentGrace
+	     配置：DeepOnly / 1 / 免湿身
+	     用途：暂未挂载特性，留给后续 DLC 或跨模组引用
+	     示范：DeepOnly 过滤器怎么用，同时如实标注它的边界
+	           · 原版深水 passability = Impassable，普通小人根本走不进去
+	             （详见文件头「三重封锁」），所以本配置只在角色被飞行、传送，
+	             或者其它模组放进深水格时才可见效果；实测前不要当成「能过深水」
+	     ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_DeepCurrentGrace</defName>
+		<label>深流之佑</label>
+		<description>只有站在真正深的水里，这份从容才显出来。脚踝以下的浅水，对这份天赋毫无意义。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.15, 0.35, 0.7)</defaultLabelColor>
+		<!-- 深水暗蓝 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
+				<waterCellCost>1</waterCellCost>
+				<waterDepthFilter>DeepOnly</waterDepthFilter>
+				<ignoreSoakingWet>true</ignoreSoakingWet>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

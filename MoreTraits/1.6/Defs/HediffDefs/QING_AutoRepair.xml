@@ -62,4 +62,27 @@
 			</li>
 		</comps>
 	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_ArtifactSpiritBlessing</defName>
+		<label>器灵祝福</label>
+		<description>潜藏在器物中的魂灵，能够保护器物不被损毁，每天都能够恢复全部穿着的武器装备15%耐久。</description>
+		<defaultLabelColor>(0.95, 0.35, 0.2)</defaultLabelColor>
+		<!-- 金红 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+	    	<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>100</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>true</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>true</repairApparel>
+				<repairPerDay>0.15</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
 </Defs>

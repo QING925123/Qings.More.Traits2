@@ -92,6 +92,8 @@
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>
 		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
 		<useHitPoints>true</useHitPoints>
 		<!-- 基础属性 -->
 		<statBases>
@@ -241,6 +243,8 @@
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>
 		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
 		<useHitPoints>true</useHitPoints>
 		<!-- 基础属性 -->
 		<statBases>
@@ -309,6 +313,8 @@
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>
 		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
 		<useHitPoints>true</useHitPoints>
 		<!-- 基础属性 -->
 		<statBases>
@@ -446,6 +452,8 @@
 		<castEdgeShadows>true</castEdgeShadows>
 		<altitudeLayer>Building</altitudeLayer>
 		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
 		<useHitPoints>true</useHitPoints>
 		<!-- 基础属性 -->
 		<statBases>
@@ -488,7 +496,7 @@
 		<!-- 建造成本 -->
 		<costList>
 			<Plasteel>80</Plasteel>
-			<ComponentSpacer>3</ComponentSpacer>
+			<ComponentSpacer>1</ComponentSpacer>
 			<Gold>30</Gold>
 		</costList>
 	</ThingDef>
@@ -689,6 +697,197 @@
 			<Gold>100</Gold>
 			<NanostructuringChip>2</NanostructuringChip>
 			<QING_AdvancedDataLogging>20</QING_AdvancedDataLogging>
+		</costList>
+	</ThingDef>
+
+	<!-- ================================================================ -->
+	<!-- 基因库（索引型）QING_IndexGeneBank                                -->
+	<!-- 大型基因库建筑：4x8 不可通行，继承原版基因库全部行为，              -->
+	<!-- 通过 gizmo 下单升级容量（1→5级），小人携料施工，材料逐级可配       -->
+	<!-- ================================================================ -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_IndexGeneBank</defName>
+		<label>基因库（索引型）</label>
+		<description>一座占地庞大的自动化基因索引库，能够分类、冷藏并快速检索海量基因包。与普通基因库一样，放在基因组装器附近即可为异种胚组装提供基因；通电时可防止基因包老化变质并缓慢修复。\n\n库体预留了五级索引阵列扩展位：通过下方的升级指令下达扩建订单，殖民者会运来材料并现场施工，每升一级其容量和耗电量将会翻倍，最高五级。</description>
+		<thingClass>QING_Traits.Building_QING_IndexGeneBank</thingClass>
+		<tickerType>Rare</tickerType>
+
+		<!-- 图形数据：8x4 大型建筑，多方向贴图（west 缺失时引擎自动镜像 east） -->
+		<graphicData>
+			<texPath>Building/IndexGeneBank</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(8,4)</drawSize>
+			<shadowData>
+				<!-- 阴影体积 = 占地尺寸 × 0.85（与原版基因库一致），8宽×4高 -->
+				<volume>(6.8, 0.4, 3.4)</volume>
+			</shadowData>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<canOverlapZones>false</canOverlapZones>
+		<selectable>true</selectable>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+
+		<!-- 建筑标签（与原版基因库一致：实验室房间、生物技术标签） -->
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+			<buildingTags>
+				<li>Biotech</li>
+			</buildingTags>
+			<workTableRoomRole>Laboratory</workTableRoomRole>
+		</building>
+
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<WorkToBuild>20000</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>80</Mass>
+			<SellPriceFactor>0.7</SellPriceFactor>
+		</statBases>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<filthLeaving>Filth_RubbleBuilding</filthLeaving>
+
+		<!-- 占地 8x4（宽8 × 高4），不可通行 -->
+		<size>(8,4)</size>
+		<!-- 原版仅有 Light/Medium/Heavy 三档承重（不存在 HeavyHeavy） -->
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+
+		<!-- 分类与交互：归入本 Mod「特性修饰」建造页签 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>70</pathCost>
+		<hasInteractionCell>true</hasInteractionCell>
+		<!-- 交互格：紧贴建筑南侧长边正前方一格。
+		     算法：Thing.Position 是建筑中心格，占用矩形最小格 z = Position.z - (高-1)/2，
+		     故南侧相邻格偏移 = -((高-1)/2 + 1)；8宽×4高 → -(1+1) = -2（旋转后引擎自动换算） -->
+		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<surfaceType>Item</surfaceType>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+
+		<!-- 研究前置：基因线 G1「跨源基因索引重构」 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_G1</li>
+		</researchPrerequisites>
+
+		<!-- 放置时显示与基因组装器的连接虚线 -->
+		<placeWorkers>
+			<li>PlaceWorker_ShowFacilitiesConnections</li>
+		</placeWorkers>
+
+		<!-- 内容标签页（原版基因库标签页，通过组件类型自动适配） -->
+		<inspectorTabs>
+			<li>ITab_ContentsGenepackHolder</li>
+		</inspectorTabs>
+
+		<!-- 被摧毁时掉出内部基因包 -->
+		<leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+
+		<!-- 可搬迁 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+
+		<descriptionHyperlinks>
+			<ThingDef>Genepack</ThingDef>
+			<ThingDef>GeneAssembler</ThingDef>
+		</descriptionHyperlinks>
+
+		<uiOrder>2101</uiOrder>
+
+		<!-- 组件 -->
+		<comps>
+			<li Class="CompProperties_Forbiddable" />
+
+			<!-- 基因包容器 + 五级升级配置（自定义类，继承原版容器属性） -->
+			<!-- 容量从32起步每级翻倍：32/64/128/256/512；maxCapacity 填满级512作兜底 -->
+			<!-- 电力400W起步每级翻倍：400/800/1600/3200/6400W（运行时写入电力组件） -->
+			<li Class="QING_Traits.CompProperties_QING_IndexGeneBank">
+				<maxCapacity>512</maxCapacity>
+				<baseCapacity>32</baseCapacity>
+				<basePowerConsumption>400</basePowerConsumption>
+				<upgrades>
+					<!-- 1级 → 2级：容量64，电力800W -->
+					<li>
+						<capacity>64</capacity>
+						<workTicks>2000</workTicks>
+						<constructionSkill>6</constructionSkill>
+						<cost>
+							<Steel>200</Steel>
+							<QING_TraitModificationData>80</QING_TraitModificationData>
+							<ComponentIndustrial>4</ComponentIndustrial>
+						</cost>
+					</li>
+					<!-- 2级 → 3级：容量128，电力1600W -->
+					<li>
+						<capacity>128</capacity>
+						<workTicks>4000</workTicks>
+						<constructionSkill>8</constructionSkill>
+						<cost>
+							<Plasteel>120</Plasteel>
+							<QING_TraitModificationData>160</QING_TraitModificationData>
+							<ComponentSpacer>4</ComponentSpacer>
+						</cost>
+					</li>
+					<!-- 3级 → 4级：容量256，电力3200W -->
+					<li>
+						<capacity>256</capacity>
+						<workTicks>6000</workTicks>
+						<constructionSkill>10</constructionSkill>
+						<cost>
+							<Plasteel>250</Plasteel>
+							<QING_TraitModificationData>240</QING_TraitModificationData>
+							<QING_AdvancedDataLogging>80</QING_AdvancedDataLogging>
+							<ComponentSpacer>8</ComponentSpacer>
+							<Gold>50</Gold>
+						</cost>
+					</li>
+					<!-- 4级 → 5级（满级）：容量512，电力6400W -->
+					<li>
+						<capacity>512</capacity>
+						<workTicks>8000</workTicks>
+						<constructionSkill>12</constructionSkill>
+						<cost>
+							<Plasteel>400</Plasteel>
+							<ComponentSpacer>12</ComponentSpacer>
+							<QING_TraitModificationData>320</QING_TraitModificationData>
+							<QING_AdvancedDataLogging>160</QING_AdvancedDataLogging>
+							<Gold>100</Gold>
+							<SignalChip>2</SignalChip>
+						</cost>
+					</li>
+				</upgrades>
+			</li>
+
+			<!-- 电力消耗：XML 默认400W（1级初始值），升级后由组件按等级动态覆写 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>400</basePowerConsumption>
+			</li>
+
+			<!-- 设施组件：被附近（15格）的基因组装器连接，提供库内基因 -->
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>100</maxSimultaneous>
+				<maxDistance>15</maxDistance>
+				<showMaxSimultaneous>false</showMaxSimultaneous>
+			</li>
+
+			<!-- 可拉闸 -->
+			<li Class="CompProperties_Flickable" />
+		</comps>
+
+		<!-- 建造成本 -->
+		<costList>
+			<Steel>400</Steel>
+			<Plasteel>150</Plasteel>
+			<QING_TraitModificationData>80</QING_TraitModificationData>
+			<ComponentSpacer>6</ComponentSpacer>
+			<SignalChip>1</SignalChip>
 		</costList>
 	</ThingDef>
 </Defs>

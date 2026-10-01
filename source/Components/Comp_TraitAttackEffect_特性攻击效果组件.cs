@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using QING_Traits.Utilities;
 using RimWorld;
 using UnityEngine;
@@ -14,8 +15,12 @@ namespace QING_Traits
     /// 支持命中计数累计 → 达到阈值后触发特殊效果（如落雷）
     /// </summary>
     /// <remarks>
-    /// 注意：此组件在 PatchManager_Combat_战斗管理 中每次攻击都 new 新实例，
-    /// 因此计数器和冷却字典必须使用 static 才能在多次攻击间共享状态。
+    /// 实例生命周期说明：
+    /// 旧实现由 PatchManager_Combat / Qing_EventManager 在每次攻击时 new 一个新实例，
+    /// 因此计数器和冷却字典必须使用 static 才能在多次攻击之间共享状态。
+    /// V2.2 起外部调用点统一通过 GetFor(props) 复用实例（组件本身无状态，只有只读 props），
+    /// 但静态字典的设计依然保留——它承担的是"跨角色、跨战斗的计数/冷却状态"，
+    /// 并新增了时间戳清理与切存档重置，避免长期存档中字典无限增长与跨存档串味。
     /// </remarks>
     /// <param name="props">配置属性</param>
     public class CompTraitAttackEffect(CompProperties_TraitAttackEffect props)
@@ -23,22 +28,114 @@ namespace QING_Traits
         #region 静态计数器（跨实例共享）
 
         /// <summary>
+        /// 计数器条目：命中次数 + 最后更新时间
+        /// 
+        /// 为什么要记录时间戳？
+        /// 旧实现只有 count，条目一旦写入就永远不会被回收；
+        /// key 里含 thingIDNumber，长期存档下字典会随战斗次数持续增长。
+        /// 记录时间戳后即可定期清理长期不活跃的条目。
+        /// </summary>
+        private struct CounterEntry
+        {
+            public int count;
+            public int tick;
+        }
+
+        /// <summary>
+        /// 冷却条目：上次触发 tick + 冷却时长
+        /// 
+        /// 记录冷却时长是为了在清理时判断"何时可以安全丢弃"，
+        /// 避免清理掉一个仍在生效的长冷却记录导致冷却提前失效。
+        /// </summary>
+        private struct CooldownEntry
+        {
+            public int lastTick;
+            public int cooldown;
+        }
+
+        /// <summary>
         /// 全局命中计数器
         /// Key: (攻击者ID, 目标ID, 效果标识)
-        /// Value: 当前累计命中次数
+        /// Value: 当前累计命中次数 + 最后更新 tick
         ///
         /// 使用静态字典确保跨实例的计数持续累加
-        /// （因为 TryTriggerAttackEffect 每次攻击都 new CompTraitAttackEffect）
+        /// （外部调用点通过 GetFor 复用同一实例，但状态依然设计为静态共享）
         /// </summary>
-        private static readonly Dictionary<(int attackerId, int targetId, string effectKey), int> globalHitCounters = [];
+        private static readonly Dictionary<(int attackerId, int targetId, string effectKey), CounterEntry> globalHitCounters = [];
 
         /// <summary>
         /// 全局冷却记录
         /// Key: (攻击者ID, 目标ID, 效果标识)
-        /// Value: 上次施加效果的tick
+        /// Value: 上次施加效果的tick + 冷却时长
         /// 同样使用 static 解决实例不持久的问题
         /// </summary>
-        private static readonly Dictionary<(int attackerId, int targetId, string effectKey), int> globalCooldowns = [];
+        private static readonly Dictionary<(int attackerId, int targetId, string effectKey), CooldownEntry> globalCooldowns = [];
+
+        /// <summary>
+        /// 闲置条目清理阈值（tick）
+        /// 2500 tick ≈ 游戏内 1 小时；超过该时间未更新的计数/冷却条目视为可回收
+        /// </summary>
+        private const int STALE_ENTRY_TICKS = 2500;
+
+        /// <summary>
+        /// 上次执行清理的 tick（-1 表示尚未清理过）
+        /// </summary>
+        private static int lastCleanupTick = -1;
+
+        /// <summary>
+        /// 清理用的临时键缓冲（静态复用，避免每次清理都分配 List）
+        /// </summary>
+        private static readonly List<(int attackerId, int targetId, string effectKey)> staleKeyBuffer = [];
+
+        /// <summary>
+        /// 组件实例缓存
+        /// 
+        /// 优化说明：
+        /// 原实现每次攻击都会 new 一个 CompTraitAttackEffect（战斗中每秒可能数十次），
+        /// 而本组件是无状态处理器（只有只读的 props 字段），
+        /// 因此按 Def 上的 CompProperties 单例对象缓存并复用实例，消除这部分战斗期 GC 压力。
+        /// </summary>
+        private static readonly Dictionary<CompProperties_TraitAttackEffect, CompTraitAttackEffect> instanceCache
+            = new Dictionary<CompProperties_TraitAttackEffect, CompTraitAttackEffect>(RefComparer.Instance);
+
+        /// <summary>
+        /// 引用相等比较器（net472 没有 ReferenceEqualityComparer）
+        /// 保证字典键按对象身份比较，而不是按值比较
+        /// </summary>
+        private sealed class RefComparer : IEqualityComparer<CompProperties_TraitAttackEffect>
+        {
+            public static readonly RefComparer Instance = new RefComparer();
+
+            public bool Equals(CompProperties_TraitAttackEffect a, CompProperties_TraitAttackEffect b)
+            {
+                return ReferenceEquals(a, b);
+            }
+
+            public int GetHashCode(CompProperties_TraitAttackEffect obj)
+            {
+                return RuntimeHelpers.GetHashCode(obj);
+            }
+        }
+
+        /// <summary>
+        /// 获取（或创建）指定配置对应的处理器实例
+        /// 供 PatchManager_Combat / Qing_EventManager 等外部调用点复用
+        /// </summary>
+        /// <param name="props">特性上的攻击效果配置（Def 级单例对象）</param>
+        /// <returns>可复用的处理器实例；props 为 null 时返回 null</returns>
+        public static CompTraitAttackEffect GetFor(CompProperties_TraitAttackEffect props)
+        {
+            if (props == null)
+                return null;
+
+            if (!instanceCache.TryGetValue(props, out CompTraitAttackEffect comp))
+            {
+                comp = new CompTraitAttackEffect(props);
+                instanceCache[props] = comp;
+            }
+
+            return comp;
+        }
 
         /// <summary>
         /// 获取或递增命中计数器
@@ -46,10 +143,11 @@ namespace QING_Traits
         private int GetAndIncrementHitCounter(int attackerId, int targetId, string effectKey)
         {
             var key = (attackerId, targetId, effectKey);
-            globalHitCounters.TryGetValue(key, out int count);
-            count++;
-            globalHitCounters[key] = count;
-            return count;
+            globalHitCounters.TryGetValue(key, out CounterEntry entry);
+            entry.count++;
+            entry.tick = Find.TickManager.TicksGame;
+            globalHitCounters[key] = entry;
+            return entry.count;
         }
 
         /// <summary>
@@ -67,14 +165,83 @@ namespace QING_Traits
         {
             if (cooldownTicks <= 0) return true; // 无冷却
 
+            int now = Find.TickManager.TicksGame;
             var key = (attackerId, targetId, effectKey);
-            if (globalCooldowns.TryGetValue(key, out int lastTick))
+
+            if (globalCooldowns.TryGetValue(key, out CooldownEntry entry))
             {
-                if (Find.TickManager.TicksGame - lastTick < cooldownTicks)
+                if (now - entry.lastTick < cooldownTicks)
                     return false; // 冷却中
             }
-            globalCooldowns[key] = Find.TickManager.TicksGame;
+
+            globalCooldowns[key] = new CooldownEntry { lastTick = now, cooldown = cooldownTicks };
             return true;
+        }
+
+        /// <summary>
+        /// 清理长期闲置的计数/冷却条目
+        /// 
+        /// 门控：每 STALE_ENTRY_TICKS 最多真正执行一次，因此可以放心地在每次攻击时调用。
+        /// 这是修复"静态字典只写不删、长期存档持续增长"问题的核心。
+        /// </summary>
+        public static void CleanupStaleState()
+        {
+            int now = Find.TickManager?.TicksGame ?? 0;
+
+            // 门控：避免每次攻击都遍历字典
+            if (lastCleanupTick >= 0 && now - lastCleanupTick < STALE_ENTRY_TICKS)
+                return;
+
+            lastCleanupTick = now;
+
+            // 1. 清理闲置的命中计数
+            if (globalHitCounters.Count > 0)
+            {
+                staleKeyBuffer.Clear();
+                foreach (var kvp in globalHitCounters)
+                {
+                    if (now - kvp.Value.tick >= STALE_ENTRY_TICKS)
+                        staleKeyBuffer.Add(kvp.Key);
+                }
+
+                for (int i = 0; i < staleKeyBuffer.Count; i++)
+                    globalHitCounters.Remove(staleKeyBuffer[i]);
+            }
+
+            // 2. 清理已经失效的冷却记录
+            if (globalCooldowns.Count > 0)
+            {
+                staleKeyBuffer.Clear();
+                foreach (var kvp in globalCooldowns)
+                {
+                    // 冷却时长可能远大于闲置阈值（例如整天的技能冷却），
+                    // 取两者较大值作为"可安全丢弃"的门槛，确保清理不会让冷却提前失效
+                    int keepTicks = kvp.Value.cooldown > STALE_ENTRY_TICKS
+                        ? kvp.Value.cooldown
+                        : STALE_ENTRY_TICKS;
+
+                    if (now - kvp.Value.lastTick >= keepTicks)
+                        staleKeyBuffer.Add(kvp.Key);
+                }
+
+                for (int i = 0; i < staleKeyBuffer.Count; i++)
+                    globalCooldowns.Remove(staleKeyBuffer[i]);
+            }
+        }
+
+        /// <summary>
+        /// 重置全部运行时静态状态
+        /// 
+        /// 由 GameComponent_HediffExtension 在 新游戏 / 读档 时调用：
+        /// thingIDNumber 在新存档中会被重用，若不清理，
+        /// 旧存档残留的命中计数与冷却会"串味"到新存档的同 ID 角色身上。
+        /// </summary>
+        public static void ResetRuntimeState()
+        {
+            globalHitCounters.Clear();
+            globalCooldowns.Clear();
+            staleKeyBuffer.Clear();
+            lastCleanupTick = -1;
         }
 
         #endregion
@@ -100,6 +267,10 @@ namespace QING_Traits
             {
                 return false;
             }
+
+            // 顺手清理长期闲置的计数/冷却条目（内部有 2500 tick 门控，开销可忽略）
+            // 修复：静态字典原本只写不删，长期存档下会持续增长
+            CleanupStaleState();
 
             bool anyEffectApplied = false;
 
@@ -197,6 +368,24 @@ namespace QING_Traits
                             catch (Exception ex)
                             {
                                 Log.WarningOnce($"[QING_Traits] 击退效果异常: {ex.Message}", 694210);
+                            }
+                            break;
+
+                        case TraitAttackEffectType.IgniteFire:
+                            // ===== 点火模式：让目标着火（原版火焰机制） =====
+                            try
+                            {
+                                if (MPSafeRandom.Value(target, "IgniteFire") <= config.chance)
+                                {
+                                    if (TryIgniteFire(target, instigator, config))
+                                    {
+                                        anyEffectApplied = true;
+                                    }
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                Log.WarningOnce($"[QING_Traits] 点火效果异常: {ex.Message}", 694211);
                             }
                             break;
 
@@ -1159,6 +1348,41 @@ namespace QING_Traits
                 FleckMaker.ThrowAirPuffUp(target.DrawPos, target.Map);
             }
 
+            return true;
+        }
+
+        /// <summary>
+        /// 点火效果：让目标着火（原版火焰机制）
+        ///
+        /// 调用原版 FireUtility.TryAttachFire：
+        /// - 给目标挂上一个 Fire 附着物（ThingDefOf.Fire），火焰大小由 fireSize 控制
+        /// - 原版 API 内部已自动处理：
+        ///   1. CanEverAttachFire 检查（不可燃目标自动跳过）
+        ///   2. 已着火检查（目标已着火时不会重复叠加）
+        ///   3. 对 Pawn 会中断其当前任务并计入"着火次数"记录
+        /// - 参考实用特性模组"炎噬"（PP_FlameTouch）的实现方式
+        /// </summary>
+        /// <param name="target">被点火的目标</param>
+        /// <param name="instigator">攻击者（点火者）</param>
+        /// <param name="config">效果配置</param>
+        /// <returns>是否成功触发点火</returns>
+        private bool TryIgniteFire(Pawn target, Pawn instigator, HediffEffectConfig config)
+        {
+            // ========== 基础防御性检查 ==========
+            if (target == null || target.Dead)
+            {
+                return false;
+            }
+
+            // 目标必须已生成且在地图上（否则无法附着 Fire）
+            if (!target.Spawned || target.Map == null)
+            {
+                return false;
+            }
+
+            // ========== 执行点火 ==========
+            // 原版 API 内部已检查可燃性和是否已着火，这里直接调用
+            FireUtility.TryAttachFire(target, config.fireSize, instigator);
             return true;
         }
     }

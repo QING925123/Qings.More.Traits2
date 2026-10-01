@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 语言符号：
+[PAWN_nameDef]：角色姓名
+[PAWN_pronoun]：宾格代词（如“他/她/它”）
+[PAWN_possessive]：所有格代词（如“他的/她的/它的”）
+\n：换行符
+「」：半角符号
+
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
+
+-->
+	<TraitDef>
+		<defName>QING_KB_UR</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•异常</label>
+				<description>用于特殊场景的空白&lt;color=#d93830&gt;异常&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>UR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KB_SSR</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•传说</label>
+				<description>用于特殊场景的空白&lt;color=#FFA500&gt;传说&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SSR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KB_SR</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•史诗</label>
+				<description>用于特殊场景的空白&lt;color=#9c4fd6&gt;史诗&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SR</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KB_R</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•稀有</label>
+				<description>用于特殊场景的空白&lt;color=#459ef7&gt;稀有&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>R</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KB_N</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•普通</label>
+				<description>用于特殊场景的空白&lt;color=#FFFFFF&gt;普通&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>N</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_KB_B</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>空白特性•劣等</label>
+				<description>用于特殊场景的空白&lt;color=#8B8989&gt;劣等&lt;/color&gt;特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>B</rarity>
+				<applyCommonality>false</applyCommonality>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CSTX</defName>
+		<commonality>0</commonality>
+		<degreeDatas>
+			<li>
+				<label>测试特性</label>
+				<description>用于特殊场景的测试特性，通常用于测试新的机制或者词条，一般不可通过常规手段获得，也不推荐任何人主动添加，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                </description>
+
+				<enablesNeeds>
+					<li>MechEnergy</li>
+				</enablesNeeds>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			
+		</modExtensions>
+	</TraitDef>
+</Defs>

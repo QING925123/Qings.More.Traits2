@@ -211,7 +211,7 @@
 		<degreeDatas>
 			<li>
 				<label>烹龙绘凤</label>
-				<description>{PAWN_nameDef}的厨艺早已闻名遐迩，{PAWN_possessive}的灶台前总是飘荡着令人垂涎的香气。从乡野野菜到山珍海味，经{PAWN_pronoun}巧手调理都能化作人间至味。只是长年品尝美味佳肴，让{PAWN_nameDef}的身形日渐丰腴。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」获得额外食物&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的厨艺早已闻名遐迩，{PAWN_possessive}的灶台前总是飘荡着令人垂涎的香气。从乡野野菜到山珍海味，经{PAWN_pronoun}巧手调理都能化作人间至味。只是长年品尝美味佳肴，让{PAWN_nameDef}的身形日渐丰腴。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：烹饪一定次数获得额外食物&lt;/color&gt;</description>
 				<statOffsets>
 					<FoodPoisonChance>-0.75</FoodPoisonChance>
 					<!--食物有毒几率-->
@@ -809,7 +809,7 @@
 		<degreeDatas>
 			<li>
 				<label>饕餮引擎</label>
-				<description>{PAWN_nameDef}的胃部连接着亚空间口袋，{PAWN_possessive}单次进食可摄入常人一周的口粮。这些能量会被高效储存在量子态脂肪细胞中，让{PAWN_pronoun}持续运作数十日不需停歇，但一旦被满足食欲便会不停的工作\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」状态“狼吞虎咽”\n  - 「共鸣奖励」\n不会疲倦和无聊，同时进一步提高身体机能&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的胃部连接着亚空间口袋，{PAWN_possessive}单次进食可摄入常人一周的口粮。这些能量会被高效储存在量子态脂肪细胞中，让{PAWN_pronoun}持续运作数十日不需停歇，但一旦被满足食欲便会不停的工作\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」状态“狼吞虎咽”\n  - 「共鸣奖励」\n不会疲倦和无聊，同时进一步提高身体机能。&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>2</WorkSpeedGlobal>
 					<!-- 全局工作速度 -->
@@ -847,7 +847,7 @@
 		<degreeDatas>
 			<li>
 				<label>活体货舱</label>
-				<description>在{PAWN_nameDef}的脊柱两侧排列着多组晶状体器官，这些来自远古外星科技的生物装置能够极大的提升殖民者的携带能力。殖民地流传着{PAWN_pronoun}曾独自搬空整个机械族突袭点的传说——尽管医疗部坚称那只是某种集体幻觉。\n\n&lt;color=#00FF00&gt; - 无法从事搬运工作&lt;/color&gt;
+				<description>在[PAWN_nameDef]的脊柱两侧排列着多组晶状体器官，这些来自闪耀科技的生物装置能够极大的提升殖民者的携带能力。这些成排的晶状体器官在受到大量伤害时，晶状器官会瞬间破裂把其中储存的纳米修复物质沫全喷到伤口上快速复原身体。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥15恢复15生命值，同时削弱自身，冷却10s。&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<CarryingCapacity>75</CarryingCapacity>
@@ -861,6 +861,16 @@
 				</statFactors>
 			</li>
 		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_PayloadCrystal</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
 		<requiredWorkTags>
 			<li>ManualDumb</li>
 			<!--简易-->
@@ -916,7 +926,7 @@
 		<degreeDatas>
 			<li>
 				<label>赏金猎人</label>
-				<description>{PAWN_nameDef}是穿梭在星际边缘的职业猎手，神经植入体中永久保存着银河通用赏金协议————每消灭一个敌对目标，{PAWN_pronoun}的生物识别系统就会自动将击杀数据上传至加密频道，由匿名信托账户支付50枚标准银币——这已成为{PAWN_possessive}肌肉记忆般的生存法则。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：\n - 「击杀」奖励50白银&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是穿梭在星际边缘的职业猎手，神经植入体中永久保存着银河通用赏金协议————每消灭一个敌对目标，{PAWN_pronoun}的生物识别系统就会自动将击杀数据上传至加密频道，由匿名信托账户支付50枚标准银币——这已成为{PAWN_possessive}肌肉记忆般的生存法则。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：「击杀」奖励50白银&lt;/color&gt;</description>
 				<skillGains>
 					<Shooting>2</Shooting>
 					<Melee>1</Melee>
@@ -938,7 +948,7 @@
 		<degreeDatas>
 			<li>
 				<label>血淬猎手</label>
-				<description>{PAWN_nameDef}的神经接入仓残留着古代武士氏族的神经刻印，每终结一定数量的生命就会激发一次锻造协议。受害者临终分泌的肾上腺素在神秘力场中结晶，逐步重构着武器的分子结构。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：\n - 「击杀」75个非动物单位升级手中的武器&lt;/color&gt;
+				<description>{PAWN_nameDef}的神经接入仓残留着古代武士氏族的神经刻印，每终结一定数量的生命就会激发一次锻造协议。受害者临终分泌的肾上腺素在神秘力场中结晶，逐步重构着武器的分子结构。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：「击杀」75个非动物单位升级手中的武器&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
@@ -1141,7 +1151,7 @@
 		<degreeDatas>
 			<li>
 				<label>刃舞</label>
-				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」每受到十五次伤害，提供一次伤害规避能力&lt;/color&gt;</description>
+				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每受到十五次伤害，提供一次伤害规避能力&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_RangeDodgeChance>0.9</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->
@@ -1207,7 +1217,7 @@
 			<li>
 				<label>刚毅</label>
 				<description>
-				{PAWN_nameDef}是一个打不倒的人。当每一次重击落在{PAWN_possessive} 身上，{PAWN_pronoun}都会咬着牙站起来——而且站得更稳。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到一定伤害获得短时间伤害免疫&lt;/color&gt;</description>
+				{PAWN_nameDef}是一个打不倒的人。当每一次重击落在{PAWN_possessive} 身上，{PAWN_pronoun}都会咬着牙站起来——而且站得更稳。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥10受到一定伤害获得短时间伤害免疫&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -1375,7 +1385,6 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
-
 		<requiredWorkTags>
 			<li>PlantWork</li>
 		</requiredWorkTags>
@@ -1435,7 +1444,7 @@
 		</degreeDatas>
 	</TraitDef>
 	<TraitDef>
-	    <forcedPassions>
+		<forcedPassions>
 			<li>Melee</li>
 		</forcedPassions>
 		<defName>QING_JXZ</defName>
@@ -1467,7 +1476,6 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_SHZ</defName>
 		<disabledWorkTags>
@@ -1494,7 +1502,6 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
-
 		<conflictingTraits>
 			<li>QING_JYZ</li>
 		</conflictingTraits>
@@ -1520,7 +1527,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_KZS</defName>
 		<forcedPassions>
@@ -1542,7 +1548,6 @@
 					<!-- 崩溃临界值 -->
 					<StaggerDurationFactor>-0.2</StaggerDurationFactor>
 					<!--抑止时间系数-->
-					
 				</statOffsets>
 				<skillGains>
 					<Shooting>-3</Shooting>
@@ -1561,6 +1566,86 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_WXSS</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>无暇射手</label>
+				<description>[PAWN_nameDef]是黄金时代“无瑕计划”成品之一。这项计划的目的很明确：在短时间内制造出足够多的完美“样品”，用于应对那些必须速战速决的战役。每一名无瑕射手都被设计成在极短时间内爆发出远超常规士兵的射击能力，然后在战役结束后自然退场——无论以何种方式。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀一定敌人后，耗竭为“空白特性”。&lt;/color&gt;</description>
+				<statFactors>
+					<QING_WeaponRangeFactor>3</QING_WeaponRangeFactor>
+					<!-- 射程倍率 -->
+					<QING_RangedWeaponDamageFactor>3</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FlawlessShot</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_MHSZ</defName>
+		<disabledWorkTags>
+			<li>Caring</li>
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>冥魂使者</label>
+				<description>[PAWN_nameDef]的瞳孔里游弋着一层极淡的灰雾，像黎明前最后一缕未散的冥河潮气。每一具倒在[PAWN_pronoun]近旁的尸体，都会从残骸中溢出一缕旁人看不见的魂息，无声地汇入[PAWN_possessive]意识深处。\n\n&lt;color=#00FF00&gt;【状态】\n - 周围30范围内每5具尸体会增加一级的死亡领域等级，最高五级，每级的死亡领域会为冥魂使者带来一定强化。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_RealmDeath</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
 
-
+	<TraitDef>
+		<defName>QING_JLJX</defName>
+		<degreeDatas>
+			<li>
+				<label>急流疾行</label>
+				<description>[PAWN_nameDef]涉水时从不绕路，而是直接劈开水面往前冲。水花从[PAWN_pronoun]身侧炸开，脚步在浅水里比在平地上还要快。[PAWN_pronoun]并不在意浑身湿透这件事，上岸后甩甩手就继续赶路。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗极低，甚至可以快过陆地。&lt;/color&gt;</description>
+				<statOffsets>
+					<MoveSpeed>0.15</MoveSpeed>
+					<!-- 移动速度（格/秒） -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_TorrentCharge</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_JS</li>
+			<li>QING_TBWH</li>
+			<li>QING_TB</li>
+		</conflictingTraits>
+	</TraitDef>
 </Defs>

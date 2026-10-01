@@ -21,6 +21,7 @@
 		affectEveryone          bool        - 是否影响所有人 [false]
 		affectAnimals           bool        - 是否影响动物 [false]
 		onlyAffectMechanoids    bool        - 仅影响机械族 [false]
+		onlyOwnedMechanoids     bool        - 仅影响本特性持有者控制的机械体（原版Overseer关系判定）[false]
 		onlyGiveToPrisoners     bool        - 仅给囚犯 [false]
 		onlyGiveToSlaves        bool        - 仅给奴隶 [false]
 		dontGiveToPrisoners     bool        - 不给囚犯 [false]
@@ -102,7 +103,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitHediffImmunityExtension 特性状态免疫组件
@@ -128,7 +128,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		CompProperties_TraitAttackEffect 通用特性攻击效果组件
@@ -143,6 +142,7 @@
 		    DropRandomEquipment   - 随机打落武器或一件非绑定护甲
 		    LifeSteal             - 吸血：造成伤害后回复自身生命值
 		    Knockback             - 击退：将目标推开并附加眩晕
+		    IgniteFire            - 点火：让目标着火（原版火焰机制）
 		chance                float  - 触发概率 0~1（必填）[1.0]
 		meleeOnly             bool   - 仅近战生效 [false]
 		rangedOnly            bool   - 仅远程生效 [false]
@@ -189,6 +189,10 @@
 		knockbackAwayFromAttacker bool - 仅向远离攻击者方向击退 [true]
 		knockbackShowFleck        bool - 显示气浪特效 [true]
 
+		【IgniteFire 专用参数】
+		fireSize                  float - 火焰大小 [0.6]
+		  数值越大火焰越旺，伤害和蔓延速度越快。
+
 		HediffEffect 效果示例：
 		<li>
 			<effectType>HediffEffect</effectType>
@@ -229,8 +233,17 @@
 				<li>Human</li>
 			</targetRaceDefs>
 		</li>
-	-->
 
+		IgniteFire 点火效果示例（炎噬，让目标着火）：
+		<li>
+			<effectType>IgniteFire</effectType>
+			<fireSize>0.6</fireSize>
+			<chance>0.2</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+			<cooldownTicks>600</cooldownTicks>
+		</li>
+	-->
 	<!--
 		================================================================================
 		TraitRitualEffectExtension 特性仪式效果扩展组件（Ideology DLC）
@@ -303,7 +316,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitSacrificeEffectExtension 特性祭牲效果扩展组件（Anomaly DLC）
@@ -354,7 +366,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitTitleEffectExtension 特性职位晋升效果扩展组件（Royalty DLC）
@@ -402,7 +413,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitAbilityExtension 特性能力扩展
@@ -424,7 +434,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitMessageExtension 特性消息扩展
@@ -444,7 +453,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		ModExtension_TraitMoodModifier 特性心情倍率/持续时间/免疫
@@ -502,7 +510,6 @@
 			</li>
 		</modExtensions>
 	-->
-
 	<!--
 		================================================================================
 		TraitRarityExtension 特性稀有度扩展

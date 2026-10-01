@@ -28,7 +28,7 @@ namespace QING_Traits
                 return;
             }
 
-            ApplyEffects(totalDamageDealt);
+            ApplyEffects(dinfo, totalDamageDealt);
         }
 
         private bool ShouldTrigger(DamageInfo dinfo, float damageDealt)
@@ -76,8 +76,9 @@ namespace QING_Traits
 
         /// <summary>
         /// 应用效果 - 直接调用通用奖励执行器，将 totalDamageDealt 传入供 hediffDurationPerDamage 计算
+        /// 同时注入攻击者上下文，使 rewards 中 target=Attacker/LastAttacker 可解析到本次伤害来源
         /// </summary>
-        private void ApplyEffects(float damageDealt)
+        private void ApplyEffects(DamageInfo dinfo, float damageDealt)
         {
             Pawn pawn = base.Pawn;
             if (pawn == null) return;
@@ -88,10 +89,13 @@ namespace QING_Traits
                 lastTriggerTick = currentTick;
                 triggerCount++;
 
+                // 提取攻击者（伤害来源），用于 Attacker/LastAttacker 目标解析
+                Pawn attacker = dinfo.Instigator as Pawn;
+
                 // ===== 统一入口：所有效果交给通用奖励执行器 =====
                 // 把此次实际伤害传入供 Hediff 奖励的 hediffDurationPerDamage 与 hediffDurationBonusPerSeverity 使用
                 // traitHolder = organizer = pawn（默认目标 Self/友军/敌人 从pawn展开搜索）
-                QING_TraitRewardExecutor.ExecuteRewardListSimple(Props.rewards, pawn, damageDealt);
+                QING_TraitRewardExecutor.ExecuteRewardListSimpleWithAttacker(Props.rewards, pawn, attacker, damageDealt);
             }
             catch (Exception ex)
             {
@@ -115,10 +119,15 @@ namespace QING_Traits
                 StringBuilder sb = new();
 
                 sb.AppendLine("QING_DamageTrigger_Title".Translate());
-                sb.AppendLine("QING_DamageTrigger_Threshold".Translate(
-                    Props.minDamageThreshold,
-                    Props.maxDamageThreshold > 0 ? $" - {Props.maxDamageThreshold}" : "+"
-                ));
+
+                // 阈值信息：仅当配置了阈值时才显示（未配置=受击即触发，无需展示阈值）
+                if (Props.minDamageThreshold > 0 || Props.maxDamageThreshold > 0)
+                {
+                    sb.AppendLine("QING_DamageTrigger_Threshold".Translate(
+                        Props.minDamageThreshold,
+                        Props.maxDamageThreshold > 0 ? $" - {Props.maxDamageThreshold}" : "+"
+                    ));
+                }
 
                 // 冷却时间信息
                 if (Props.cooldownTicks > 0)
@@ -165,14 +174,23 @@ namespace QING_Traits
                 }
 
                 // 奖励列表展示（复用死亡效果管理器的 Status Label 翻译，减少重复）
+                // 先收集实际可显示的标签，SoundPlay 等纯反馈型奖励不展示，Header 计数与实际行数保持一致
                 if (Props.rewards != null && Props.rewards.Count > 0)
                 {
-                    sb.AppendLine("QING_DamageTrigger_RewardsHeader".Translate(Props.rewards.Count));
+                    List<string> displayLabels = new();
                     foreach (var reward in Props.rewards)
                     {
                         if (reward == null || !reward.IsValid) continue;
                         var label = GetRewardShortLabel(reward);
                         if (!label.NullOrEmpty())
+                        {
+                            displayLabels.Add(label);
+                        }
+                    }
+                    if (displayLabels.Count > 0)
+                    {
+                        sb.AppendLine("QING_DamageTrigger_RewardsHeader".Translate(displayLabels.Count));
+                        foreach (var label in displayLabels)
                         {
                             sb.AppendLine("QING_DamageTrigger_HediffItem".Translate(label));
                         }
@@ -184,69 +202,12 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 小工具：根据奖励类型生成紧凑状态标签
-        /// 逻辑与死亡效果管理器的 GetRewardLabel 保持一致，以复用翻译
+        /// 小工具：生成奖励紧凑状态标签（统一走通用奖励词条 QING_RewardLabels.xml）
+        /// 逻辑已收敛至 QING_TraitRewardExecutor.GetRewardLabel，各组件无需各自维护 switch
         /// </summary>
         private static string GetRewardShortLabel(TraitRewardConfig reward)
         {
-            switch (reward.rewardType)
-            {
-                case TraitRewardType.Explosion:
-                    return "QING_DeathEffect_Explosion_Label".Translate(
-                        reward.explosionRadius.ToString("F1"),
-                        reward.explosionDamage.ToString());
-
-                case TraitRewardType.HediffInRadius:
-                    return "QING_DeathEffect_Status_Label".Translate(
-                        reward.hediffDef?.label ?? "Unknown",
-                        reward.targetRadius.ToString("F1"));
-
-                case TraitRewardType.MoodInRadius:
-                    return "QING_DeathEffect_Mood_Label".Translate(
-                        DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef)?.label ?? "Unknown",
-                        reward.moodMultiplier);
-
-                case TraitRewardType.VisualEffect:
-                    return "QING_DeathEffect_Visual_Label".Translate(
-                        reward.visualEffectType ?? "Gas",
-                        reward.visualEffectRadius.ToString("F1"));
-
-                case TraitRewardType.Hediff:
-                    string hediffName = reward.hediffDef?.label ?? reward.hediffDef?.defName ?? "Unknown";
-                    string dur = reward.hediffDuration > 0
-                        ? $" ({reward.hediffDuration / 60f:F1}s)"
-                        : "";
-                    string mode = reward.hediffStackMode != HediffStackMode.Refresh
-                        ? $" [{reward.hediffStackMode}]"
-                        : "";
-                    return hediffName + dur + mode;
-
-                case TraitRewardType.HediffRemove:
-                    return "-" + (reward.hediffDefToRemove?.label ?? reward.hediffDefToRemove?.defName ?? "Unknown");
-
-                case TraitRewardType.AbilityGive:
-                    int abilityCount = reward.abilitiesToGive?.Count ?? 0;
-                    return abilityCount > 0
-                        ? $"Ability+ ×{abilityCount}"
-                        : "Ability+";
-
-                case TraitRewardType.SoundPlay:
-                    return "\u266A " + (reward.soundDef?.label ?? "Sound");
-
-                case TraitRewardType.SpawnItem:
-                    return reward.thingDef != null
-                        ? $"Drop:{reward.thingDef.label}×{reward.stackCount}"
-                        : "DropItem";
-
-                case TraitRewardType.Heal:
-                    return "Heal";
-
-                case TraitRewardType.HemogenGain:
-                    return "Hemogen";
-
-                default:
-                    return null;
-            }
+            return QING_TraitRewardExecutor.GetRewardLabel(reward);
         }
 
         public override string CompDebugString()
@@ -271,10 +232,17 @@ namespace QING_Traits
                 }
             }
 
-            if (Props.maxDamageThreshold > 0)
-                sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold} - {Props.maxDamageThreshold}");
+            if (Props.minDamageThreshold > 0 || Props.maxDamageThreshold > 0)
+            {
+                if (Props.maxDamageThreshold > 0)
+                    sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold} - {Props.maxDamageThreshold}");
+                else
+                    sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold}+");
+            }
             else
-                sb.AppendLine($"  伤害阈值: {Props.minDamageThreshold}+");
+            {
+                sb.AppendLine("  伤害阈值: 无（受击即触发）");
+            }
 
             if (Props.allowedDamageTypes != null && Props.allowedDamageTypes.Count > 0)
                 sb.AppendLine($"  允许伤害类型: {string.Join(", ", Props.allowedDamageTypes.Select(d => d.label))}");

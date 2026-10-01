@@ -187,4 +187,48 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
+	
+		<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+			<defName>QING_WJYS</defName>
+			<degreeDatas>
+				<li>
+					<label>万机一枢</label>
+					<description>万机如轮，一枢为心。[PAWN_nameDef]将自己的血肉拆开，把骨骼替换，把神经抽出来一根根接进钢铁的调度核心。从那天起，[PAWN_nameDef]可以如臂挥使这些机械体，机械不再需要命令，它们行动如一，它们意志如一，它们共享同一个心跳。\n\n&lt;color=#00FF00&gt;【状态】\n - 由[PAWN_nameDef]控制的机械体无需补充能量且生命值翻倍。\n - 需求能量而非饮食。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#2A7FFF&gt;☣生物科技 (Biotech) DLC &lt;/color&gt;</description>
+					<disablesNeeds>
+					<!--需求禁用-->
+					<li>Food</li>
+				</disablesNeeds>
+				<enablesNeeds>
+					<li>MechEnergy</li>
+				</enablesNeeds>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.35</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<MechFormingSpeed>0.25</MechFormingSpeed>
+					<!--机械培育速度-->
+					<MechBandwidth>15</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+				</li>
+			</degreeDatas>
+			<modExtensions>
+				<li Class="QING_Traits.TraitHediffExtension">
+					<hediffApplications>
+						<li>
+							<hediffDef>QING_Hediff_Builtinenergy</hediffDef>
+							<affectSelf>false</affectSelf>
+							<affectWholeMap>true</affectWholeMap>
+							<onlyAffectMechanoids>true</onlyAffectMechanoids>
+							<onlyOwnedMechanoids>true</onlyOwnedMechanoids>
+							<checkIntervalOverride>600</checkIntervalOverride>
+						</li>
+					</hediffApplications>
+				</li>
+			</modExtensions>
+			<conflictingTraits>
+			<!--冲突-->
+			<li>QING_WWTX</li>
+		</conflictingTraits>
+		</TraitDef>
+		
 </Defs>

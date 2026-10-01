@@ -127,19 +127,13 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最小限伤 -->
 				<minDamagePerHit>3</minDamagePerHit>
-				<!-- 最小限伤独立池 -->
 				<separateChargesForMinLimit>true</separateChargesForMinLimit>
-				<!-- 最小限伤总次数 -->
 				<totalChargesForMin>-1</totalChargesForMin>
-				<!-- 触发后是否飘字 -->
-				<showMoteOnTrigger>false</showMoteOnTrigger> 
+				<showMoteOnTrigger>false</showMoteOnTrigger>
 			</li>
 		</comps>
 	</HediffDef>
-
-
 	<HediffDef>
 		<defName>QING_Hediff_ChitinShell</defName>
 		<label>甲质壳</label>
@@ -153,14 +147,10 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最大限伤 6 -->
 				<maxDamagePerHit>6</maxDamagePerHit>
-				<!-- 共 5 次机会 -->
 				<totalCharges>5</totalCharges>
-				<!-- 次数用尽后冷却 -->
 				<cooldownMode>AfterChargesExhausted</cooldownMode>
 				<cooldownTicks>180000</cooldownTicks>
-				<!-- 只拦远程/近战伤害，不拦火焰 -->
 				<onlyWorkForDamageDefs>
 					<li>Bullet</li>
 					<li>BulletSharp</li>
@@ -170,7 +160,6 @@
 				<excludeDamageDefs>
 					<li>Flame</li>
 				</excludeDamageDefs>
-				<!-- 飘字提示 -->
 				<showInLabel>true</showInLabel>
 				<showMoteOnTrigger>true</showMoteOnTrigger>
 				<moteTextMax>甲质壳限伤：6</moteTextMax>
@@ -179,14 +168,11 @@
 		<stages>
 			<li>
 				<makeImmuneTo>
-					<!-- 免疫疾病列表 -->
 					<li>MuscleParasites</li>
 				</makeImmuneTo>
 			</li>
 		</stages>
-
 	</HediffDef>
-
 	<HediffDef>
 		<defName>QING_Hediff_InsectMolt</defName>
 		<label>虫蜕</label>
@@ -201,11 +187,9 @@
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
 				<maxDamagePerHit>3</maxDamagePerHit>
 				<totalCharges>2</totalCharges>
-				<!-- 周期刷新 -->
 				<cooldownMode>PeriodicResetCharges</cooldownMode>
 				<cooldownTicks>60000</cooldownTicks>
 				<showInLabel>true</showInLabel>
-				<!-- 飘字提示 -->
 				<showInLabel>true</showInLabel>
 				<showMoteOnTrigger>true</showMoteOnTrigger>
 				<moteTextMax>虫蜕限伤：3</moteTextMax>
@@ -214,14 +198,11 @@
 		<stages>
 			<li>
 				<makeImmuneTo>
-					<!-- 免疫疾病列表 -->
 					<li>MuscleParasites</li>
 				</makeImmuneTo>
 			</li>
 		</stages>
 	</HediffDef>
-
-
 	<HediffDef>
 		<defName>QING_Hediff_DefenseRune</defName>
 		<label>防御符文</label>
@@ -234,27 +215,19 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最大限伤 7 -->
 				<maxDamagePerHit>7</maxDamagePerHit>
-				<!-- 总共 6 次 -->
 				<totalCharges>6</totalCharges>
-				<!-- 次数用尽后冷却 -->
 				<cooldownMode>AfterChargesExhausted</cooldownMode>
 				<cooldownTicks>300000</cooldownTicks>
-				<!-- 渐进恢复 -->
 				<chargeRecoveryIntervalTicks>5000</chargeRecoveryIntervalTicks>
-				<!-- 渐进恢复次数 +1 时飘字 -->
 				<showMoteOnChargeRecovery>true</showMoteOnChargeRecovery>
 				<moteTextChargeRecovery>符文+1</moteTextChargeRecovery>
-
 				<showInLabel>true</showInLabel>
 				<showMoteOnTrigger>true</showMoteOnTrigger>
 				<moteTextMax>符文限伤：7</moteTextMax>
 			</li>
 		</comps>
 	</HediffDef>
-
-
 	<HediffDef>
 		<defName>QING_Hediff_OdeFlame</defName>
 		<label>烈焰颂歌</label>
@@ -267,13 +240,9 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最大限伤 12 -->
 				<maxDamagePerHit>12</maxDamagePerHit>
-				<!-- 反伤攻击者：叠灼伤 Hediff -->
 				<reflectDamageHediffToAttacker>Burn</reflectDamageHediffToAttacker>
-				<!-- 攻击者 Burn Severity + 0.5 -->
 				<reflectDamageSeverityPerDamage>0.5</reflectDamageSeverityPerDamage>
-				<!-- 只对近战/子弹反伤 -->
 				<onlyWorkForDamageDefs>
 					<li>Bullet</li>
 					<li>BulletSharp</li>
@@ -285,8 +254,6 @@
 			</li>
 		</comps>
 	</HediffDef>
-
-
 	<HediffDef>
 		<defName>QING_Hediff_Berserker</defName>
 		<label>狂战印记</label>
@@ -294,19 +261,18 @@
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.9, 0.2, 0.2)</defaultLabelColor>
 		<!-- 深红 -->
-		
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<initialSeverity>1</initialSeverity>
 		<comps>
-		    <li Class="HediffCompProperties_Disappears">
+			<li Class="HediffCompProperties_Disappears">
 				<disappearsAfterTicks>3000</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最小限伤 4（保底伤害） -->
+
 				<minDamagePerHit>4</minDamagePerHit>
-				<!-- 最小限伤使用独立次数池（这里设 -1 即无限次保底） -->
+			
 				<separateChargesForMinLimit>true</separateChargesForMinLimit>
 				<totalChargesForMin>-1</totalChargesForMin>
 				<showMoteOnTrigger>true</showMoteOnTrigger>
@@ -322,16 +288,10 @@
 			</li>
 		</stages>
 	</HediffDef>
-
-	<!-- ========================================================================= -->
-	<!-- 示例 5：一次性传奇护符（到期行为综合演示）                               -->
-	<!--          最大限伤 4，3 次机会，每次小冷却 2 分钟                          -->
-	<!--          用完给虚弱 Debuff 并自毁                                          -->
-	<!-- ========================================================================= -->
 	<HediffDef>
-		<defName>QING_Limit_OneTimeLegend</defName>
-		<label>传奇护符·神眷</label>
-		<description>传说中由神祇亲手铭刻的一次性护符。能将3次致命伤害压缩到微不足道的4点。但神力过于沉重，每次触发后需要2分钟稳定；3次全部用尽后，护符会化为碎片，持有者会因神力过载陷入虚弱。</description>
+		<defName>QING_Hediff_SoulPossession</defName>
+		<label>魂灵附身</label>
+		<description>在魂灵被激发后，能够同其眷属建立连结，进而帮助被其附身者获得强大的力量。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
 		<!-- 传奇金色 -->
@@ -340,89 +300,42 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最大限伤 4 -->
-				<maxDamagePerHit>4</maxDamagePerHit>
-				<!-- 只有 3 次 -->
-				<totalCharges>3</totalCharges>
-				<!-- 每次触发有小冷却 + 用完后大冷却 -->
+				<maxDamagePerHit>1</maxDamagePerHit>
+				<totalCharges>10</totalCharges>
 				<cooldownMode>PerTriggerAndAfterExhausted</cooldownMode>
-				<!-- 小冷却 2 分钟 = 7200 tick -->
-				<cooldownTicksPerTrigger>7200</cooldownTicksPerTrigger>
-				<!-- 大冷却 1 天（到期直接自毁，主要用于保险兜底） -->
-				<cooldownTicks>60000</cooldownTicks>
-
-				<!-- 到期：给虚弱Debuff + 移除本状态（效果走通用奖励系统） -->
+				<cooldownTicks>300000</cooldownTicks>
 				<expireRewards>
 					<li>
 						<rewardType>Hediff</rewardType>
 						<target>Self</target>
-						<hediffDef>QING_LegendaryOverload</hediffDef>
+						<hediffDef>QING_Hediff_SoulDissipates</hediffDef>
+					</li>
+					<li>
+						<rewardType>HediffRemove</rewardType>
+						<target>Self</target>
+						<hediffDefToRemove>QING_Hediff_ArtifactSpiritBlessing</hediffDefToRemove>
 					</li>
 				</expireRewards>
 				<removeParentHediffOnExpire>true</removeParentHediffOnExpire>
-
 				<showMoteOnTrigger>true</showMoteOnTrigger>
-				<moteTextMax>神眷!</moteTextMax>
+				<moteTextMax>魂灵御体!</moteTextMax>
 			</li>
 		</comps>
 		<stages>
 			<li>
 				<minSeverity>0</minSeverity>
 				<statOffsets>
-					<MeleeDodgeChance>0.05</MeleeDodgeChance>
+					<MeleeDodgeChance>1</MeleeDodgeChance>
+					<PainShockThreshold>0.2</PainShockThreshold>
 				</statOffsets>
 			</li>
 		</stages>
 	</HediffDef>
 
-	<!-- ========================================================================= -->
-	<!-- 配套 Debuff：传奇护符过载（示例 5 到期时自动给予）                       -->
-	<!-- ========================================================================= -->
 	<HediffDef>
-		<defName>QING_LegendaryOverload</defName>
-		<label>神力过载</label>
-		<description>传奇护符用尽后，残留的神力在体内暴走，造成沉重的虚弱与疲惫。1天后自然消退。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<defaultLabelColor>(0.6, 0.3, 0.8)</defaultLabelColor>
-		<!-- 暗紫 -->
-		<isBad>true</isBad>
-		<tendable>false</tendable>
-		<initialSeverity>1</initialSeverity>
-		<comps>
-			<!-- 1 天后自动消失 -->
-			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>60000</disappearsAfterTicks>
-				<showRemainingTime>true</showRemainingTime>
-			</li>
-		</comps>
-		<stages>
-			<li>
-				<label>神力过载·重度</label>
-				<minSeverity>0.0</minSeverity>
-				<statOffsets>
-					<MoveSpeed>-0.40</MoveSpeed>
-					<WorkSpeedGlobal>-0.50</WorkSpeedGlobal>
-					<MeleeDamageFactor>-0.30</MeleeDamageFactor>
-				</statOffsets>
-				<statFactors>
-					<IncomingDamageFactor>1.20</IncomingDamageFactor>
-				</statFactors>
-				<painFactor>1.5</painFactor>
-			</li>
-		</stages>
-	</HediffDef>
-
-	<!-- ========================================================================= -->
-	<!-- 示例 6：成长护符（限伤叠层印记 · 渐进成长）                              -->
-	<!--          每次成功最大限伤 → 叠 1 层「战斗印记」（叠层组件）              -->
-	<!--          印记层数越高 → 躲闪/伤害/速度/护甲加成越高                       -->
-	<!--          叠层走 Hediff_QING_Level 统一入口（+N 层），非加严重度，         -->
-	<!--          正确触发叠层计时器（每层独立计时）与层级触发效果（3/5 层）       -->
-	<!-- ========================================================================= -->
-	<HediffDef>
-		<defName>QING_Limit_GrowthCharm</defName>
-		<label>成长护符</label>
-		<description>一枚仍在觉醒中的神秘护符。它既能将伤害压制到8点以内，又会记录下每一次被触发的战斗经验。每成功拦截一次伤害，护符就凝结一层印记——当印记累积足够多时，真正的力量才会苏醒。</description>
+		<defName>QING_Hediff_ScatteredStardust</defName>
+		<label>飘散星尘</label>
+		<description>逸散的星尘守护着宿主。每次替宿主拦下伤害，都会凝出一粒星尘；星尘不断累积，每 5 粒凝聚成 1 层并强化宿主，但也会随时间缓缓消散。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
 		<!-- 翠绿 -->
@@ -431,25 +344,13 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DamageLimiter">
-				<!-- 最大限伤 8 -->
-				<maxDamagePerHit>8</maxDamagePerHit>
-				<!-- 无限次数，无冷却 -->
+				<maxDamagePerHit>3</maxDamagePerHit>
 				<totalCharges>-1</totalCharges>
-				<!-- 每次成功最大限伤 → 叠 1 层战斗印记（叠层兼容模式） -->
-				<giveHediffToSelfOnTrigger>QING_Hediff_StackMark</giveHediffToSelfOnTrigger>
+				<giveHediffToSelfOnTrigger>QING_Hediff_Stardust</giveHediffToSelfOnTrigger>
 				<giveHediffToSelfSeverityPerTrigger>1</giveHediffToSelfSeverityPerTrigger>
-				<!-- true=叠层状态（Hediff_QING_Level），走叠层组件 +1 层，非加严重度 -->
 				<giveHediffToSelfUseLevelStack>true</giveHediffToSelfUseLevelStack>
 				<showInLabel>true</showInLabel>
 			</li>
 		</comps>
-		<stages>
-			<li>
-				<minSeverity>0</minSeverity>
-			</li>
-		</stages>
 	</HediffDef>
-
-
-
 </Defs>

@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Building name level suffix (shown from level 2) -->
+  <QING_IndexGeneBank_LevelSuffix> MK{0}</QING_IndexGeneBank_LevelSuffix>
+
+  <!-- Gizmo: upgrade button -->
+  <QING_IndexGeneBank_UpgradeGizmo>Upgrade to MK{0}</QING_IndexGeneBank_UpgradeGizmo>
+  <QING_IndexGeneBank_UpgradeGizmoMax>Index array (MK{0} · max)</QING_IndexGeneBank_UpgradeGizmoMax>
+  <QING_IndexGeneBank_MaxLevel>Maximum level ({0}) reached. No further upgrades possible.</QING_IndexGeneBank_MaxLevel>
+  <QING_IndexGeneBank_MissingMaterials>Missing upgrade materials</QING_IndexGeneBank_MissingMaterials>
+
+  <!-- Upgrade button tooltip -->
+  <QING_IndexGeneBank_UpgradeDescCapacity>Genepack capacity: {0} → {1}</QING_IndexGeneBank_UpgradeDescCapacity>
+  <QING_IndexGeneBank_UpgradeDescPower>Power consumption: {0}W → {1}W (doubled)</QING_IndexGeneBank_UpgradeDescPower>
+  <QING_IndexGeneBank_UpgradeDescSkill>Construction skill required: {0}</QING_IndexGeneBank_UpgradeDescSkill>
+  <QING_IndexGeneBank_UpgradeDescCost>Materials required (map stock / needed):</QING_IndexGeneBank_UpgradeDescCost>
+
+  <!-- Gizmo: cancel upgrade -->
+  <QING_IndexGeneBank_CancelGizmo>Cancel upgrade</QING_IndexGeneBank_CancelGizmo>
+  <QING_IndexGeneBank_CancelGizmoDesc>Cancel this expansion order. All delivered materials will be dropped beside the building; nothing is lost.</QING_IndexGeneBank_CancelGizmoDesc>
+
+  <!-- Messages -->
+  <QING_IndexGeneBank_RejectNoMaterials>Not enough materials to start the upgrade:{0}</QING_IndexGeneBank_RejectNoMaterials>
+  <QING_IndexGeneBank_OrderPlaced>Expansion order placed for the index gene bank (target: MK{0}). Colonists will haul the materials over and construct it on site.</QING_IndexGeneBank_OrderPlaced>
+  <QING_IndexGeneBank_UpgradeComplete>Expansion complete! The index gene bank has been upgraded to MK{0}; genepack capacity is now {1}.</QING_IndexGeneBank_UpgradeComplete>
+  <QING_IndexGeneBank_UpgradeMote>MK{0}!</QING_IndexGeneBank_UpgradeMote>
+
+  <!-- Inspector pane -->
+  <QING_IndexGeneBank_CurrentLevel>Index array level: {0}/{1}</QING_IndexGeneBank_CurrentLevel>
+  <QING_IndexGeneBank_WaitingMaterials>Awaiting expansion materials (delivered/needed):</QING_IndexGeneBank_WaitingMaterials>
+</LanguageData>

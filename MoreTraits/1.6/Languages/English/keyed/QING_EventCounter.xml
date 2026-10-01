@@ -4,13 +4,8 @@
     <!-- Event Counter Component General Translations -->
     <QING_EventCounter_Remaining>Remaining {0}: {1}/{2}</QING_EventCounter_Remaining>
     <QING_EventCounter_Rewards>Rewards on count threshold:</QING_EventCounter_Rewards>
-    <QING_EventCounter_RewardHediff>  - Hediff: {0}</QING_EventCounter_RewardHediff>
-    <QING_EventCounter_RewardTrait>  - Trait: {0}</QING_EventCounter_RewardTrait>
-    <QING_EventCounter_RewardItem>  - Item: {0} x{1}</QING_EventCounter_RewardItem>
-    <QING_EventCounter_RewardSkill>  - Skill: {0}</QING_EventCounter_RewardSkill>
-    <QING_EventCounter_RewardGene>  - Gene: {0}</QING_EventCounter_RewardGene>
-    <QING_EventCounter_RewardRandomGeneFromAll>  - Random gene(all pool): x{0}</QING_EventCounter_RewardRandomGeneFromAll>
-    <QING_EventCounter_RewardRandomGene>  - Random gene(from {1}): x{0}</QING_EventCounter_RewardRandomGene>
+    <!-- 通用奖励行（内容由 QING_RewardLabels.xml 统一提供） -->
+    <QING_EventCounter_RewardLine>  - {0}</QING_EventCounter_RewardLine>
     <QING_EventCounter_LoopYes>Loop: Yes</QING_EventCounter_LoopYes>
     <QING_EventCounter_LoopNo>Loop: No</QING_EventCounter_LoopNo>
 
@@ -25,7 +20,6 @@
     <QING_EventCounter_Type_Harvest>harvests</QING_EventCounter_Type_Harvest>
     <QING_EventCounter_Type_Research>research projects</QING_EventCounter_Type_Research>
     <QING_EventCounter_Type_Sleep>sleeps</QING_EventCounter_Type_Sleep>
-    <QING_EventCounter_Type_Work>work</QING_EventCounter_Type_Work>
     <QING_EventCounter_Type_Trade>trades</QING_EventCounter_Type_Trade>
     <QING_EventCounter_Type_Craft>crafts</QING_EventCounter_Type_Craft>
     <QING_EventCounter_Type_Mine>mines</QING_EventCounter_Type_Mine>
@@ -41,20 +35,15 @@
     <QING_EventCounter_GainedGene>{PAWN} reached count threshold and gained gene: {GENE}</QING_EventCounter_GainedGene>
     <QING_EventCounter_GainedRandomGene>{PAWN} reached count threshold and gained random gene: {GENE}</QING_EventCounter_GainedRandomGene>
 
-    <!-- Remove Trait / Trigger Event & Weather (reward actions + notifications) -->
-    <QING_EventCounter_RemoveTrait>  - Remove trait: {0}</QING_EventCounter_RemoveTrait>
+    <!-- Reward action notifications -->
     <QING_EventCounter_RemovedTrait>{PAWN} reached count threshold and removed trait: {TRAIT}</QING_EventCounter_RemovedTrait>
-    <QING_EventCounter_TriggerEvent>  - Trigger incident: {0}</QING_EventCounter_TriggerEvent>
     <QING_EventCounter_TriggeredEvent>{PAWN} reached count threshold and triggered incident: {INCIDENT}</QING_EventCounter_TriggeredEvent>
-    <QING_EventCounter_TriggerWeather>  - Trigger weather: {0}</QING_EventCounter_TriggerWeather>
     <QING_EventCounter_TriggeredWeather>{PAWN} reached count threshold and triggered weather: {WEATHER}</QING_EventCounter_TriggeredWeather>
 
     <!-- Weapon Upgrade Base Configuration -->
     <!-- Note: Weapon upgrade message texts should be configured directly in HediffDef XML, supports {parameter} placeholders -->
     <QING_WeaponUpgrade_SlotPrimary>Primary</QING_WeaponUpgrade_SlotPrimary>
     <QING_WeaponUpgrade_SlotSecondary>Secondary</QING_WeaponUpgrade_SlotSecondary>
-    <QING_EventCounter_RewardWeaponUpgrade>  - Weapon upgrade({0}): +{1} quality</QING_EventCounter_RewardWeaponUpgrade>
-    <!-- Next stage reward (NextStage universal type) -->
-    <QING_EventCounter_RewardNextStage>  - Next stage: → {0}</QING_EventCounter_RewardNextStage>
+    <!-- Reward line contents unified in QING_RewardLabels.xml -->
 
 </LanguageData>

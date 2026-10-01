@@ -151,6 +151,29 @@ namespace QING_Traits
         {
             base.ExposeData();
 
+            // 存档保存前过滤掉无效实例（pawn 已死亡/销毁/null）
+            // 修复：原逻辑中角色死亡后实例要等每60tick的 CleanupInvalidInstances 才被移除，
+            //       若角色死亡后立即保存游戏，Scribe_References 会把无法解析的死引用写进存档，
+            //       读档时产生大量 "Could not resolve reference to object with loadID Thing_HumanXXX" 错误
+            if (Scribe.mode == LoadSaveMode.Saving && runtimeInstances != null)
+            {
+                for (int i = runtimeInstances.Count - 1; i >= 0; i--)
+                {
+                    var inst = runtimeInstances[i];
+                    if (inst == null || inst.pawn == null || inst.pawn.Dead || inst.pawn.Destroyed)
+                    {
+                        runtimeInstances.RemoveAt(i);
+                        UnregisterFromEventBuckets(inst);
+                        if (inst?.pawn != null && runtimeInstancesIndex.TryGetValue(inst.pawn, out var idxSet))
+                        {
+                            idxSet.Remove(inst);
+                            if (idxSet.Count == 0)
+                                runtimeInstancesIndex.Remove(inst.pawn);
+                        }
+                    }
+                }
+            }
+
             Scribe_Collections.Look(ref runtimeInstances, "RuntimeInstances", LookMode.Deep);
 
             runtimeInstances ??= [];
@@ -214,15 +237,15 @@ namespace QING_Traits
             // 天气变化检测 → 触发 Weather 桶
             DetectWeatherChange();
 
-            // 兜底轮询：处理 Continuous + Radius + GameCondition 桶 + 世界Pawn扫描
+            // 兜底轮询：处理 Continuous + Radius + GameCondition 桶
+            // 注：原 ScanUnregisteredWorldPawns 世界Pawn兜底扫描已移除——
+            //     全局离图冻结闸门生效后，离图角色一律不挂载，回图由 SpawnSetup 事件负责
             if (currentTick - lastFallbackPollTick >= FallbackPollInterval)
             {
                 lastFallbackPollTick = currentTick;
                 ProcessEventBucket(ConditionCategory.Continuous);
                 ProcessEventBucket(ConditionCategory.Radius);
                 ProcessEventBucket(ConditionCategory.GameCondition);
-                // 世界Pawn（caravan角色）不经过SpawnSetup，需要定期兜底扫描
-                ScanUnregisteredWorldPawns();
             }
         }
 
@@ -308,6 +331,9 @@ namespace QING_Traits
             foreach (var instance in bucket)
             {
                 if (instance == null || instance.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed) continue;
+
+                // ✅ 全局离图冻结：不在任何地图上的角色直接跳过（不挂载/不刷新/不移除）
+                if (!instance.pawn.IsMountActive()) continue;
 
                 try
                 {

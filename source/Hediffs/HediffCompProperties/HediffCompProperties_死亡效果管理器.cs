@@ -61,41 +61,11 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 根据奖励类型生成对应状态标签
+        /// 生成奖励统一状态标签（收敛至 QING_TraitRewardExecutor.GetRewardLabel，词条见 QING_RewardLabels.xml）
         /// </summary>
         private static string GetRewardLabel(TraitRewardConfig reward)
         {
-            return reward.rewardType switch
-            {
-                // 爆炸：显示 半径+伤害
-                TraitRewardType.Explosion => (string)"QING_DeathEffect_Explosion_Label".Translate(
-                                        reward.explosionRadius.ToString("F1"),
-                                        reward.explosionDamage.ToString()),
-                // 范围内Hediff：显示 Hediff名+半径
-                TraitRewardType.HediffInRadius => (string)"QING_DeathEffect_Status_Label".Translate(
-                                        reward.hediffDef?.label ?? "Unknown",
-                                        reward.targetRadius.ToString("F1")),
-                // 范围内心情：显示 Thought名+倍率
-                TraitRewardType.MoodInRadius => (string)"QING_DeathEffect_Mood_Label".Translate(
-                                        (DefDatabase<ThoughtDef>.GetNamedSilentFail(reward.thoughtDef)?.label ?? "Unknown"),
-                                        reward.moodMultiplier),
-                // 视觉效果：显示 类型+半径
-                TraitRewardType.VisualEffect => (string)"QING_DeathEffect_Visual_Label".Translate(
-                                        reward.visualEffectType ?? "Gas",
-                                        reward.visualEffectRadius.ToString("F1")),
-                // 掉落物品：物品名×数量
-                TraitRewardType.SpawnItem => reward.thingDef != null
-                                        ? $"Drop:{reward.thingDef.label}×{reward.stackCount}"
-                                        : "DropItem",
-                TraitRewardType.Heal => "Heal",
-                TraitRewardType.SoundPlay => reward.soundDef != null ? $"Sound:{reward.soundDef.label}" : "Sound",
-                TraitRewardType.AbilityGive => "GiveAbility",
-                TraitRewardType.HemogenGain => "Hemogen",
-                TraitRewardType.Hediff => reward.hediffDef != null ? reward.hediffDef.label : "Hediff",
-                TraitRewardType.Mood => "Mood",
-                // 其余类型统一显示类型名
-                _ => null,
-            };
+            return QING_TraitRewardExecutor.GetRewardLabel(reward);
         }
     }
 }

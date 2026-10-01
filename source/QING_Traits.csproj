@@ -131,12 +131,15 @@
     <Compile Include="Buildings\Building_ResonanceFieldGenerator_共鸣发生器.cs" />
     <Compile Include="Buildings\Building_TraitTradeStation_数据贸易通讯台.cs" />
     <Compile Include="Buildings\Building_IndustrialNutrientTank_工业营养仓.cs" />
+    <Compile Include="Buildings\Building_QING_IndexGeneBank_索引型基因库.cs" />
 
     <!-- Buildings/ITabs -->
     <Compile Include="Buildings\ITabs\ITab_NutrientTank_Recipes.cs" />
 
     <!-- Buildings/WorkGivers -->
+    <Compile Include="Buildings\WorkGivers\WorkGiver_CarryToQingContainer.cs" />
     <Compile Include="Buildings\WorkGivers\WorkGiver_FillNutrientTank.cs" />
+    <Compile Include="Buildings\WorkGivers\WorkGiver_UpgradeIndexGeneBank.cs" />
 
     <!-- Buildings/BuildingsComps -->
     <Compile Include="Buildings\BuildingsComps\BuildingsComps_BasicBioBattery.cs" />
@@ -144,6 +147,8 @@
     <Compile Include="Buildings\BuildingsComps\BuildingsComps_TraitMacroScanner.cs" />
     <Compile Include="Buildings\BuildingsComps\CompProperties_IndustrialNutrientTank.cs" />
     <Compile Include="Buildings\BuildingsComps\CompIndustrialNutrientTank.cs" />
+    <Compile Include="Buildings\BuildingsComps\CompProperties_QING_IndexGeneBank.cs" />
+    <Compile Include="Buildings\BuildingsComps\Comp_QING_IndexGeneBank.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- CacheSystem 缓存系统 -->
@@ -164,6 +169,7 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
     <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
+    <Compile Include="Components\GameComponent_CSCJRefundTracker_返还记录管理器.cs" />
     <Compile Include="Components\GameComponent_HediffExtension_Pawn扫描与注册.cs" />
     <Compile Include="Components\GameComponent_HediffExtension_实例管理与清理.cs" />
     <Compile Include="Components\GameComponent_HediffExtension_核心框架.cs" />
@@ -173,6 +179,7 @@
     <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
     <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
     <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
+    <Compile Include="Components\GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs" />
     <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
     <Compile Include="Components\GameComponent_TraitWorkerTicker_特性工作器Tick.cs" />
     <Compile Include="Components\GameComponent_元气管理器.cs" />
@@ -261,6 +268,7 @@
     <Compile Include="Core\PatchSystem\EventSystem\Qing_EventManager_事件管理中心.cs" />
     <Compile Include="Core\PatchSystem\Kill\PatchManager_Kill_击杀管理.cs" />
     <Compile Include="Core\PatchSystem\Message\PatchManager_Message_消息管理.cs" />
+    <Compile Include="Core\PatchSystem\Need\PatchManager_Need_需求管理.cs" />
     <Compile Include="Core\PatchSystem\Settings\PatchManager_Settings_设置管理.cs" />
     <Compile Include="Core\PatchSystem\Social\PatchManager_Social_社交管理.cs" />
     <Compile Include="Core\PatchSystem\Sorting\PatchManager_Sorting_排序管理.cs" />
@@ -308,7 +316,9 @@
     <Compile Include="Hediffs\QING_HediffStateMachine_状态机健康状态.cs" />
     <Compile Include="Hediffs\QING_HediffWithDynamicTrigger_动态触发器包装器.cs" />
     <Compile Include="Hediffs\QING_HediffWithProgress_带进度的健康状态.cs" />
-    <Compile Include="Hediffs\Hediff_QING_Level_可堆叠层级健康状态.cs" />
+    <Compile Include="Hediffs\QING_Hediff_可堆叠层级健康状态.cs" />
+    <Compile Include="Hediffs\Hediff_QING_SeverityContinuous_严重度连续状态.cs" />
+    <Compile Include="Hediffs\QING_LevelStageFormulaApplier_层级公式生成器.cs" />
 
     <!-- Hediffs/HediffCompProperties -->
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_事件计数器.cs" />
@@ -334,8 +344,11 @@
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_精神状态免疫.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_反射子弹.cs" />
     <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_限伤系统.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_QING_LevelTimer_层级衰减计时器.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_QING_LevelTrigger_层级触发效果.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_层级衰减计时器.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_层级触发效果.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_范围计数.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_水面行走.cs" />
+    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_悬浮.cs" />
 
     <!-- Hediffs/HediffComps -->
     <Compile Include="Hediffs\HediffComps\HediffComp_事件计数器.cs" />
@@ -362,8 +375,11 @@
     <Compile Include="Hediffs\HediffComps\HediffComp_反射子弹.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_精神状态免疫.cs" />
     <Compile Include="Hediffs\HediffComps\HediffComp_限伤系统.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_QING_LevelTimer_层级衰减计时器.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_QING_LevelTrigger_层级触发效果.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_层级衰减计时器.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_层级触发效果.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_范围计数.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_水面行走.cs" />
+    <Compile Include="Hediffs\HediffComps\HediffComp_悬浮.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- InteractionWorkers 交互工作者 -->
@@ -388,10 +404,15 @@
     <!-- JobDrivers 工作驱动 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
+    <Compile Include="JobDrivers\JobDriver_UpgradeIndexGeneBank.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ModExtensions 模组扩展 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="ModExtensions\ModExtension_QING_ContinuousStage_连续层级扩展.cs" />
+    <Compile Include="ModExtensions\ModExtension_QING_HideInUI_内部状态隐藏.cs" />
+    <Compile Include="ModExtensions\ModExtension_QING_LevelStageFormula_层级公式扩展.cs" />
+    <Compile Include="ModExtensions\ModExtension_QING_MechCharger_充电站兼容.cs" />
     <Compile Include="ModExtensions\ModExtension_TraitAbility特性能力扩展.cs" />
     <Compile Include="ModExtensions\ModExtension_TraitAttackEffect特性攻击效果.cs" />
     <Compile Include="ModExtensions\ModExtension_TraitHediffImmunity特性健康状态免疫.cs" />
@@ -444,6 +465,13 @@
     <Compile Include="Patches\Patch_研究完成发放说明书.cs" />
     <Compile Include="Patches\Patch_限伤系统.cs" />
     <Compile Include="Patches\Patch_旧存档迁移_鳞质革.cs" />
+    <Compile Include="Patches\Patch_技能列表空引用防护.cs" />
+    <Compile Include="Patches\Patch_武器特性空引用防御.cs" />
+    <Compile Include="Patches\Patch_兽耳屋勤工兼容.cs" />
+    <Compile Include="Patches\Patch_基因库动态容量.cs" />
+    <Compile Include="Patches\Patch_隐藏内部健康状态.cs" />
+    <Compile Include="Patches\Patch_水面行走.cs" />
+    <Compile Include="Patches\Patch_悬浮.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
@@ -572,6 +600,7 @@
     <Compile Include="Traits\特性 污骸血脉.cs" />
     <Compile Include="Traits\特性 温吞.cs" />
     <Compile Include="Traits\特性 热络.cs" />
+    <Compile Include="Traits\特性 热心肠.cs" />
     <Compile Include="Traits\特性 生体技师.cs" />
     <Compile Include="Traits\特性 粗手粗脚.cs" />
     <Compile Include="Traits\特性 红颜薄命.cs" />
@@ -609,6 +638,7 @@
     <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
     <Compile Include="Utilities\ImmunityUtility_免疫工具类.cs" />
     <Compile Include="Utilities\TranslationFormatUtility_翻译格式化工具.cs" />
+    <Compile Include="Utilities\QING_TerrainUtility_水域地形工具.cs" />
 
   
 

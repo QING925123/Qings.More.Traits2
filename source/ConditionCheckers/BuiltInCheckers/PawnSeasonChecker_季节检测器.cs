@@ -33,6 +33,35 @@ namespace QING_Traits.ConditionCheckers
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
+        /// <summary>
+        /// 禁用冷却机制（与项目其它检测器约定保持一致）
+        /// 季节检测依赖每 Tick 的实时状态，若保留默认 60000 Tick 冷却，
+        /// 动态触发系统在某个季节条件成立后会加锁，导致同一小人的所有季节判定被阻塞 1 游戏日。
+        /// </summary>
+        public override int CooldownTicks => 0;
+
+        /// <summary>
+        /// 结果缓存键（修复四季心情同时显示的问题）
+        /// 基类默认实现仅使用 CheckerId（恒为 "PawnSeason"），
+        /// 导致「春/夏/秋/冬」四个参数不同的检测共用同一缓存键：
+        /// 同一 Tick 内第一个成立的季节把缓存写成 true，
+        /// 其余季节命中缓存后同样返回 true，于是四季心情全部挂在同一小人身上。
+        /// 这里将判定参数拼入缓存键，保证不同季节/温冷检测结果相互独立。
+        /// </summary>
+        public override string GetCacheKey()
+        {
+            // 温暖季节检测（春/夏）
+            if (CheckWarmSeason)
+                return "PawnSeason_Warm";
+
+            // 寒冷季节检测（秋/冬）
+            if (CheckColdSeason)
+                return "PawnSeason_Cold";
+
+            // 指定单一季节检测
+            return "PawnSeason_" + RequiredSeason;
+        }
+
         protected override bool DoCheck(ConditionCheckContext context)
         {
             if (context.Pawn?.MapHeld == null)

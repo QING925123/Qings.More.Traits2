@@ -1,7 +1,5 @@
-using System;
-using System.Collections.Generic;
-using Verse;
 using RimWorld;
+using Verse;
 
 namespace QING_Traits
 {
@@ -13,7 +11,7 @@ namespace QING_Traits
     /// 
     /// 核心机制：
     /// - 检测当前Pawn是否是病娇
-    /// - 检测其他Pawn是否被当前病娇标记为执念目标
+    /// - 检测 otherPawn 是否是当前病娇的执念目标
     /// - 如果是 → 返回+100看法
     /// 
     /// 适用场景：
@@ -25,17 +23,17 @@ namespace QING_Traits
     /// 不能使用 CurrentStateInternal()，否则会抛出 NotImplementedException
     /// 
     /// 占位符说明：
-    /// {0} → 执念目标名字（由RimWorld自动替换为otherPawn）
-    /// {1} → 病娇自己的名字（由RimWorld自动替换为pawn）
+    /// {0} → 执念目标名字（如"小明"）
+    /// {1} → 病娇自己的名字（如"小红"）
+    /// 
+    /// V2.2 优化：
+    /// 1. 改为向 GameComponent_BJ_执念管理器 做 O(1) 反向索引查询，
+    ///    不再每次遍历目标身上的全部 Hediff，也不再每次调用 HediffDef.Named()
+    /// 2. 移除实例字段 cachedTargetName（ThoughtWorker 是 ThoughtDef 级共享单例，
+    ///    实例字段会被多个病娇互相覆盖，导致描述里显示别人的名字）
     /// </summary>
     public class ThoughtWorker_BJ_ObsessionOpinion : ThoughtWorker
     {
-        #region 目标名字缓存
-
-        private string cachedTargetName = "";
-
-        #endregion
-
         /// <summary>
         /// 社交看法状态检测 - 必须实现此方法！
         /// 
@@ -57,55 +55,32 @@ namespace QING_Traits
             if (otherPawn == null || otherPawn == pawn)
                 return ThoughtState.Inactive;
 
-            // 3. 检查otherPawn是否有被pawn执念的标记
-            HediffComp_BJ_执念标记 marker = FindObsessionMarker(otherPawn, pawn);
-            if (marker != null)
+            // 3. O(1) 查询本病的执念目标，判断是否就是正在社交的这个对象
+            Pawn target = GameComponent_BJ_执念管理器.GetObsessionTarget(pawn);
+            if (target != null && target == otherPawn)
             {
-                // 缓存目标名字供 PostProcessDescription 使用
-                cachedTargetName = otherPawn.LabelShort;
                 return ThoughtState.ActiveAtStage(0);
             }
 
-            // 无执念标记 → 不触发
-            cachedTargetName = "";
+            // 无执念关系 → 不触发
             return ThoughtState.Inactive;
         }
 
         /// <summary>
         /// 后处理描述文本 - 动态替换占位符为实际名字
+        /// 
+        /// 注意：PostProcessDescription 只会收到 pawn 与 description，
+        /// 拿不到 otherPawn，因此这里按需查询"该病娇的执念目标"。
+        /// 语义上二者等价：能被替换进来的名字本来就是执念目标的名字。
         /// </summary>
         public override string PostProcessDescription(Pawn pawn, string description)
         {
-            if (string.IsNullOrEmpty(cachedTargetName))
+            Pawn target = GameComponent_BJ_执念管理器.GetObsessionTarget(pawn);
+
+            if (target == null || string.IsNullOrEmpty(target.LabelShort))
                 return description;
 
-            return description.Formatted(cachedTargetName, pawn.LabelShort);
+            return description.Formatted(target.LabelShort, pawn.LabelShort);
         }
-
-        #region 辅助方法
-
-        /// <summary>
-        /// 查找指定目标身上的执念标记组件
-        /// 验证该标记是否属于指定的病娇角色
-        /// </summary>
-        private HediffComp_BJ_执念标记 FindObsessionMarker(Pawn target, Pawn yandere)
-        {
-            if (target?.health?.hediffSet == null)
-                return null;
-
-            foreach (Hediff hediff in target.health.hediffSet.hediffs)
-            {
-                if (hediff?.def != HediffDef.Named("QING_Hediff_Obsession"))
-                    continue;
-
-                var comp = hediff.TryGetComp<HediffComp_BJ_执念标记>();
-                if (comp?.ObsessionSource == yandere)
-                    return comp;
-            }
-
-            return null;
-        }
-
-        #endregion
     }
 }

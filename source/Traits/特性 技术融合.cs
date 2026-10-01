@@ -8,6 +8,47 @@ using System.Reflection;
 namespace QING_Traits
 {
     /// <summary>
+    /// 技术融合EMP免疫提示节流器
+    /// 一次EMP命中会经过多条补丁链路（ReactOnDamage、AddHediff），
+    /// 若各处都直接弹字，会出现同一小人同一次命中弹出多条提示的问题。
+    /// 这里做「同一个小人 + 短冷却」的节流，保证一次命中只提示一次。
+    /// </summary>
+    internal static class TechnicalFusion_EMPImmunityNotify
+    {
+        // 同一小人的提示冷却（30刻 ≈ 0.5秒），足以覆盖一次EMP命中的多条回调
+        private const int MoteCooldownTicks = 30;
+
+        // 上一次弹提示的小人与游戏刻
+        private static Pawn lastPawn;
+        private static int lastTick = -9999;
+
+        /// <summary>
+        /// 尝试弹出EMP免疫提示；同一个小人在冷却期内重复调用会被忽略
+        /// </summary>
+        public static void TryShow(Pawn pawn)
+        {
+            // 防御性空值检查：没有地图无法确定飘字位置
+            if (pawn == null || pawn.Map == null)
+            {
+                return;
+            }
+
+            int now = GenTicks.TicksGame;
+
+            // 同一个小人且仍在冷却期内，直接忽略
+            if (pawn == lastPawn && now - lastTick < MoteCooldownTicks)
+            {
+                return;
+            }
+
+            lastPawn = pawn;
+            lastTick = now;
+
+            MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "QING.TechnicalFusion.EMPImmunity".Translate(), Color.cyan);
+        }
+    }
+
+    /// <summary>
     /// 技术融合特性 - EMP免疫补丁
     /// 为拥有技术融合特性的殖民者提供仿生体EMP免疫功能
     /// </summary>
@@ -28,12 +69,6 @@ namespace QING_Traits
         private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
             AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
 
-        // 上次检查是否有技术融合特性的游戏刻
-        private static int lastTechnicalFusionCheckTick = -1;
-
-        // 是否有任何殖民者拥有技术融合特性
-        private static bool hasAnyTechnicalFusion = false;
-
         // 静态构造函数初始化缓存
         static TechnicalFusion_EMPImmunity_Patch()
         {
@@ -47,88 +82,43 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查是否有任何殖民者拥有技术融合特性
-        /// </summary>
-        private static bool HasAnyTechnicalFusionTrait()
-        {
-            // 每1000刻（约16秒）检查一次
-            if (GenTicks.TicksGame < lastTechnicalFusionCheckTick + 1000 && lastTechnicalFusionCheckTick != -1)
-            {
-                return hasAnyTechnicalFusion;
-            }
-
-            lastTechnicalFusionCheckTick = GenTicks.TicksGame;
-            hasAnyTechnicalFusion = false;
-
-            // 检查所有殖民地中的殖民者
-            foreach (Map map in Find.Maps)
-            {
-                if (!map.IsPlayerHome)
-                    continue;
-
-                foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-                {
-                    if (pawn?.story?.traits != null && technicalFusionTraitDef != null && pawn.story.traits.HasTrait(technicalFusionTraitDef))
-                    {
-                        hasAnyTechnicalFusion = true;
-                        return true;
-                    }
-                }
-            }
-
-            return hasAnyTechnicalFusion;
-        }
-
-        /// <summary>
         /// 前缀方法：在添加Hediff前检查是否为EMP相关状态
         /// </summary>
         public static bool Prefix(Pawn_HealthTracker __instance, Hediff hediff)
         {
             try
             {
-                // 快速检查：如果没有任何殖民者拥有技术融合特性，直接返回
-                if (!HasAnyTechnicalFusionTrait() || technicalFusionTraitDef == null)
+                // 步骤1：最廉价的过滤，先判断本次添加的Hediff是否属于技术融合要免疫的EMP类状态。
+                // 必须放在最前面：对无关Hediff（如其他模组的Hediff_Morgantune）直接放行，
+                // 绝不能触发任何全图扫描，否则会在其他模组遍历殖民者列表时重入修改该复用列表，
+                // 导致对方抛出 InvalidOperationException: Collection was modified。
+                HediffDef def = hediff?.def;
+                if (def == null || technicalFusionTraitDef == null)
                 {
                     return true;
                 }
 
-                // 获取Pawn对象（使用 FieldRef，性能更好）
+                bool isEMP = (empDisabledDef != null && def == empDisabledDef)
+                          || (brainShockDef != null && def == brainShockDef)
+                          || (psychicShockDef != null && def == psychicShockDef);
+
+                if (!isEMP)
+                {
+                    return true;
+                }
+
+                // 步骤2：仅对命中EMP的Hediff，检查目标小人自身是否拥有技术融合特性。
+                // 只读取该小人自己的TraitSet，不做全图殖民者遍历，从根源上杜绝集合重入冲突。
                 Pawn pawn = pawnRef(__instance);
-                if (pawn?.story?.traits == null)
+                if (pawn?.story?.traits == null || !pawn.story.traits.HasTrait(technicalFusionTraitDef))
                 {
                     return true;
                 }
 
-                // 检查是否拥有技术融合特性
-                if (!pawn.story.traits.HasTrait(technicalFusionTraitDef))
-                {
-                    return true;
-                }
+                // 显示EMP免疫提示（带节流，避免同一次命中弹多条）
+                TechnicalFusion_EMPImmunityNotify.TryShow(pawn);
 
-                // 检查是否为EMP相关状态
-                bool isEMP = false;
-
-                // 检查EMPDisabled状态（仿生体EMP失效）
-                if (empDisabledDef != null && hediff.def == empDisabledDef)
-                    isEMP = true;
-
-                // 检查BrainShock状态（脑部冲击）
-                if (brainShockDef != null && hediff.def == brainShockDef)
-                    isEMP = true;
-
-                // 检查PsychicShock状态（心灵冲击）
-                if (psychicShockDef != null && hediff.def == psychicShockDef)
-                    isEMP = true;
-
-                // 如果是EMP相关状态，阻止添加并显示提示
-                if (isEMP)
-                {
-                    // 显示EMP免疫提示
-                    MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "QING.TechnicalFusion.EMPImmunity".Translate(), Color.cyan);
-                    return false; // 阻止添加Hediff
-                }
-
-                return true;
+                return false; // 阻止添加Hediff
             }
             catch
             {
@@ -250,8 +240,8 @@ namespace QING_Traits
                 // 检查是否拥有技术融合特性
                 if (pawn.story?.traits != null && pawn.story.traits.HasTrait(technicalFusionTraitDef))
                 {
-                    // 显示EMP免疫提示
-                    MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "QING.TechnicalFusion.EMPImmunity".Translate(), Color.cyan);
+                    // 显示EMP免疫提示（带节流，避免同一次命中弹多条）
+                    TechnicalFusion_EMPImmunityNotify.TryShow(pawn);
                     return false; // 阻止HediffComp_ReactOnDamage反应
                 }
 

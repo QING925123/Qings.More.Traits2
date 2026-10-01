@@ -29,6 +29,21 @@ namespace QING_Traits
             // 2. 机械族过滤
             if (config.onlyAffectMechanoids && !target.RaceProps.IsMechanoid) return false;
 
+            // 2.1 机械体归属过滤：仅影响"本特性持有者控制的机械体"
+            //     归属判定使用原版 Overseer 关系（等价于 pawn.mechanitor.OverseenPawns 的全体下属机械体）
+            //     非机械族、或监工不是本人（无主机械体、其他机械师的机械体）一律不生效
+            if (config.onlyOwnedMechanoids)
+            {
+                // 生物科技未激活时不存在机械师体系，直接不生效
+                if (!ModsConfig.BiotechActive) return false;
+                if (!target.RaceProps.IsMechanoid) return false;
+                if (target.GetOverseer() != pawn) return false;
+
+                // 归属判定已经足够严格，直接放行；
+                // 同时避免后续"仅给囚犯/奴隶"等分支把非本人控制的机械体误判为有效目标
+                return true;
+            }
+
             // 3. 奴隶/囚犯特殊处理
             bool isPrisoner = target.IsPrisonerOfColony;
             bool isSlave = target.IsSlaveOfColony;

@@ -117,6 +117,8 @@ namespace QING_Traits
             Register(60, GameComponent_HediffExtension.DoTick);
             // ConditionChecker 的 EveryTick 检测（如有）和时段监控
             Register(60, GameComponent_ConditionChecker.DoTick60);
+            // 尸体复苏延时队列（通用奖励 CorpseRise 的 corpseRiseDelayTicks &gt; 0 场景）
+            Register(60, GameComponent_QINGCorpseRiseManager.DoTick);
 
             // === 250t 频段（约4秒）===
             // 元气·活力光环

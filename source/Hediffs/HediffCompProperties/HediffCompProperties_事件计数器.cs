@@ -142,11 +142,8 @@ namespace QING_Traits
         /// <summary>研究次数</summary>
         Research,
 
-        /// <summary>睡眠次数</summary>
+        /// <summary>睡眠次数（入睡次数，检测原版 JobDriver.asleep 的上升沿）</summary>
         Sleep,
-
-        /// <summary>工作次数</summary>
-        Work,
 
         /// <summary>交易次数</summary>
         Trade,

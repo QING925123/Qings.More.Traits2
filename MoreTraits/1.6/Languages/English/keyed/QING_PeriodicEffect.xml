@@ -7,7 +7,6 @@
   <QING_PeriodicEffect_RandomGroup>Random Effect Group: Period {0}, Remaining {1}</QING_PeriodicEffect_RandomGroup>
   <QING_PeriodicEffect_RandomOption>  {0}: Probability {1}%</QING_PeriodicEffect_RandomOption>
   <QING_PeriodicEffect_Unknown>Unknown Effect</QING_PeriodicEffect_Unknown>
-  <QING_PeriodicEffect_HonorLabel>{0} Empire Honor</QING_PeriodicEffect_HonorLabel>
   <QING_PeriodicEffect_Condition_Outdoor>Outdoor Only</QING_PeriodicEffect_Condition_Outdoor>
   <QING_PeriodicEffect_Condition_Indoor>Indoor Only</QING_PeriodicEffect_Condition_Indoor>
   <QING_PeriodicEffect_Condition_Daytime>Daytime Only</QING_PeriodicEffect_Condition_Daytime>
@@ -17,8 +16,10 @@
   <QING_PeriodicEffect_Condition_Colonist>Colonist Only</QING_PeriodicEffect_Condition_Colonist>
   <QING_PeriodicEffect_Condition_PlayerFaction>Player Faction Only</QING_PeriodicEffect_Condition_PlayerFaction>
   <QING_PeriodicEffect_Condition_NotPrisoner>Not Prisoner</QING_PeriodicEffect_Condition_NotPrisoner>
-  <QING_PeriodicEffect_Reward_Mood>Mood</QING_PeriodicEffect_Reward_Mood>
-  <QING_PeriodicEffect_Reward_Explosion>Explosion</QING_PeriodicEffect_Reward_Explosion>
-  <QING_PeriodicEffect_Reward_Heal>Heal</QING_PeriodicEffect_Reward_Heal>
-  <QING_PeriodicEffect_Reward_Remove>Remove: {0}</QING_PeriodicEffect_Reward_Remove>
+  <!-- Terrain conditions (water / dry ground) -->
+  <QING_PeriodicEffect_Condition_Water>Water Only</QING_PeriodicEffect_Condition_Water>
+  <QING_PeriodicEffect_Condition_ShallowWater>Shallow Water Only</QING_PeriodicEffect_Condition_ShallowWater>
+  <QING_PeriodicEffect_Condition_DeepWater>Deep Water Only</QING_PeriodicEffect_Condition_DeepWater>
+  <QING_PeriodicEffect_Condition_Dry>Dry Ground Only</QING_PeriodicEffect_Condition_Dry>
+  <!-- Reward type labels unified in QING_RewardLabels.xml -->
 </LanguageData>

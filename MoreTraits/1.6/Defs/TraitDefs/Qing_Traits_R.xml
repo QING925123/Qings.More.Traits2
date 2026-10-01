@@ -190,7 +190,7 @@
 		<degreeDatas>
 			<li>
 				<label>无畏</label>
-				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到重大伤害时激发肾上腺素，快速恢复伤口，无惧伤痛&lt;/color&gt;</description>
+				<description>有人问{PAWN_nameDef}如何能在枪林弹雨中保持镇定。{PAWN_pronoun}只是擦了擦染血的刀刃说：“死？我在机械族围城时被炸飞过半个脑袋，现在不还在这儿修空调？”比起恐惧，{PAWN_nameDef}更关心今晚的口粮配给够不够热。\n\n&lt;color=#00FF00&gt;【状态】\n - 20≤「受击」≤50时激发肾上腺素，快速恢复伤口，无惧伤痛&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.2</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -555,7 +555,7 @@
 		<degreeDatas>
 			<li>
 				<label>阻燃体</label>
-				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 受到火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Flame</li>
@@ -586,6 +586,10 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_RC</defName>
+		<disabledWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</disabledWorkTags>
 		<degreeDatas>
 			<li>
 				<label>肉畜</label>
@@ -653,7 +657,7 @@
 		<degreeDatas>
 			<li>
 				<label>智力超群</label>
-				<description>{PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」完成5次研究以加速研究&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：完成5次研究以加速研究&lt;/color&gt;</description>
 				<statOffsets>
 					<GlobalLearningFactor>0.1</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -713,14 +717,6 @@
 					<!-- 昏睡病 -->
 					<li>Plague</li>
 					<!-- 瘟疫 -->
-					<li>WoundInfection</li>
-					<!-- 伤口感染 -->
-					<li>LungRot</li>
-					<!-- 肺病 -->
-					<li>GutWorms</li>
-					<!-- 肠道蠕虫 -->
-					<li>MuscleParasites</li>
-					<!-- 肌肉寄生虫 -->
 					<li>Asthma</li>
 					<!-- 哮喘 -->
 					<li>Cirrhosis</li>
@@ -824,9 +820,9 @@
 				<statOffsets>
 					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
 					<!--射击精度-->
-					<AimingDelayFactor>-0.15</AimingDelayFactor>
+					<AimingDelayFactor>0.15</AimingDelayFactor>
 					<!--瞄准延迟系数-->
-					<RangedCooldownFactor>-0.5</RangedCooldownFactor>
+					<RangedCooldownFactor>-0.25</RangedCooldownFactor>
 					<!--远程冷却系数-->
 				</statOffsets>
 				<skillGains>
@@ -856,7 +852,7 @@
 					<!--射击精度-->
 				</statOffsets>
 				<statFactors>
-					<AimingDelayFactor>0.2</AimingDelayFactor>
+					<AimingDelayFactor>0.15</AimingDelayFactor>
 					<!--瞄准延迟系数-->
 					<RangedCooldownFactor>5</RangedCooldownFactor>
 					<!--远程冷却系数-->
@@ -1109,7 +1105,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_QTYS</defName>
 		<degreeDatas>
@@ -1198,6 +1193,10 @@
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_TLBY</defName>
+		<disabledWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</disabledWorkTags>
 		<requiredWorkTags>
 			<li>Social</li>
 		</requiredWorkTags>
@@ -1285,7 +1284,7 @@
 					<!--阅读速度系数-->
 				</statOffsets>
 				<skillGains>
-				    <Shooting>-1</Shooting>
+					<Shooting>-1</Shooting>
 					<Melee>-2</Melee>
 				</skillGains>
 			</li>
@@ -1332,7 +1331,7 @@
 		<degreeDatas>
 			<li>
 				<label>瘟疫使者</label>
-				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 远程攻击「命中」使目标大概率（80%）感染瘟疫、疟疾、感染（10%进度累计）&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]以播散瘟疫为乐。[PAWN_pronoun]在从事医疗工作时，曾秘密收藏了一些充满未知病原体的小罐，只要将箭头或者子弹在这些小罐中沾染一下，这些投射物进入人体便会将经过筛选的活性病原体复合物就会将内部的变种菌株与酶类混合物释放至伤口组织及周边环境，并作为新的传染源向周围扩散。\n\n&lt;color=#00FF00&gt; - 远程攻击「命中」使目标大概率（70%）感染瘟疫、疟疾、感染（5%进度累计）&lt;/color&gt;</description>
 				<skillGains>
 					<Medicine>-4</Medicine>
 					<Intellectual>1</Intellectual>
@@ -1345,22 +1344,22 @@
 				<hediffEffects>
 					<li>
 						<hediffDefName>Plague</hediffDefName>
-						<chance>0.8</chance>
-						<initialSeverity>0.1</initialSeverity>
+						<chance>0.7</chance>
+						<initialSeverity>0.05</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
 					<li>
 						<hediffDefName>Flu</hediffDefName>
-						<chance>0.8</chance>
-						<initialSeverity>0.1</initialSeverity>
+						<chance>0.7</chance>
+						<initialSeverity>0.05</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
 					<li>
 						<hediffDefName>Malaria</hediffDefName>
-						<chance>0.8</chance>
-						<initialSeverity>0.1</initialSeverity>
+						<chance>0.7</chance>
+						<initialSeverity>0.05</initialSeverity>
 						<rangedOnly>true</rangedOnly>
 						<isDisease>true</isDisease>
 					</li>
@@ -1407,7 +1406,7 @@
 		<degreeDatas>
 			<li>
 				<label>掘金者</label>
-				<description>{PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采矿时总能发现一些黄金！&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：采矿时总能发现一些黄金！&lt;/color&gt;</description>
 				<statFactors>
 					<MiningYield>0.6</MiningYield>
 					<!--采矿效率系数-->
@@ -1637,7 +1636,7 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_WQ</defName>
 		<degreeDatas>
 			<li>
@@ -1659,6 +1658,7 @@
 			<li>QING_SCBQ</li>
 			<li>QING_RL</li>
 			<li>QING_QXH</li>
+			<li>QING_RXC</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1673,15 +1673,23 @@
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
 				<mode>PerThought</mode>
 				<perThoughtEntries>
-					<li><thoughtDef>NeedJoy</thoughtDef><multiplier>1.5</multiplier></li>
-					<li><thoughtDef>AttendedParty</thoughtDef><multiplier>1.5</multiplier></li>
-					<li><thoughtDef>JoyActivityInImpressiveRecRoom</thoughtDef><multiplier>1.5</multiplier></li>
+					<li>
+						<thoughtDef>NeedJoy</thoughtDef>
+						<multiplier>1.5</multiplier>
+					</li>
+					<li>
+						<thoughtDef>AttendedParty</thoughtDef>
+						<multiplier>1.5</multiplier>
+					</li>
+					<li>
+						<thoughtDef>JoyActivityInImpressiveRecRoom</thoughtDef>
+						<multiplier>1.5</multiplier>
+					</li>
 				</perThoughtEntries>
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_KGMX</defName>
 		<degreeDatas>
 			<li>
@@ -1696,7 +1704,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_XLZ</defName>
 		<forcedPassions>
@@ -1712,7 +1719,7 @@
 					<!--瞄准延迟系数-->
 				</statOffsets>
 				<skillGains>
-				    <Shooting>1</Shooting>
+					<Shooting>1</Shooting>
 					<Melee>1</Melee>
 				</skillGains>
 			</li>
@@ -1733,8 +1740,6 @@
 			<li>Violent</li>
 		</requiredWorkTags>
 	</TraitDef>
-
-
 	<TraitDef>
 		<defName>QING_XZLH</defName>
 		<degreeDatas>
@@ -1763,4 +1768,123 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_SNSQ</defName>
+		<degreeDatas>
+			<li>
+				<label>熟能生巧</label>
+				<description>相同的事情，[PAWN_nameDef]每做一遍就能咂摸出新味道。成品刚落地，[PAWN_pronoun]脑子里就会自动冒出好几个改进方案，手艺蹭蹭往上涨，拦都拦不住。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每次制作物品额外获得50点手工经验。&lt;/color&gt;</description>
+				<statOffsets>
+					<GeneralLaborSpeed>0.05</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statOffsets>
+				<skillGains>
+					<Crafting>2</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_PracticeMakesPerfect</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Crafting</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_BMTZ</defName>
+		<degreeDatas>
+			<li>
+				<label>爆免体质</label>
+				<description>[PAWN_nameDef]天生跟爆炸不对付，爆炸也懒得找[PAWN_pronoun]麻烦。硝烟散尽，[PAWN_pronoun]还站在原地，连眉毛都没焦。于此同时，[PAWN_nameDef]似乎对其他任何伤害都很敏感。\n\n&lt;color=#00FF00&gt; - 「免疫」爆炸伤害。&lt;/color&gt;</description>
+				<statFactors>
+					<IncomingDamageFactor>1.2</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>Shredded</li>
+					<!-- 炸伤 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_TB</defName>
+		<degreeDatas>
+			<li>
+				<label>踏波</label>
+				<description>[PAWN_nameDef]踏进水里的时候，水面的波纹会从[PAWN_pronoun]脚边散开，像在给[PAWN_pronoun]让路。水没到膝盖，[PAWN_pronoun]照样大步流星；水漫过腰际，[PAWN_pronoun]的动作也只是稍微放慢了一点。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域行走不会降低移速，同时不会获得“湿身”减益。&lt;/color&gt;</description>
+				<statFactors>
+					<MoveSpeed>0.1</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_WaterAffinity</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_JS</li>
+			<li>QING_TBWH</li>
+			<li>QING_JLJX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_WTZ</defName>
+		<degreeDatas>
+			<li>
+				<label>无痛症</label>
+				<description>[PAWN_nameDef]在成长过程中得到了一种奇特的疾病“无痛症”，从此[PAWN_nameDef]的身体是一座没有警报器的堡垒。好处是[PAWN_pronoun]永远不会因为疼痛而倒下；坏处是[PAWN_pronoun]也永远不会因为疼痛而停手。\n\n&lt;color=#00FF00&gt;【状态】\n - 感觉不到疼痛。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Painless</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XF</defName>
+		<degreeDatas>
+			<li>
+				<label>悬浮</label>
+				<description>[PAWN_nameDef]的脚掌离地半寸，泥沼、雪原、碎石都没能让[PAWN_pronoun]的脚步慢下来。乍看之下[PAWN_pronoun]只是在走路，但踏过的地方连脚印都浅了几分。\n\n&lt;color=#00FF00&gt;【状态】\n - 无视所有可通行地形的移动消耗（无法穿墙或跨越深水）。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Hovering</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
 </Defs>

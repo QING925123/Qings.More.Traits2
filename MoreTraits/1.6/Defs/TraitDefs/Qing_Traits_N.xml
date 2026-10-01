@@ -69,6 +69,10 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
+		<disabledWorkTags>
+			<li>Artistic</li>
+			<!-- 艺术 -->
+		</disabledWorkTags>
 		<defName>QING_YW</defName>
 		<degreeDatas>
 			<li>
@@ -115,6 +119,10 @@
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
+		<disabledWorkTags>
+			<li>ManualDumb</li>
+			<!-- 简单劳动 -->
+		</disabledWorkTags>
 		<defName>QING_JP</defName>
 		<degreeDatas>
 			<li>
@@ -166,7 +174,6 @@
 			<li>QING_LT</li>
 		</conflictingTraits>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_RL</defName>
 		<degreeDatas>
@@ -534,13 +541,17 @@
 			<!--热情-->
 			<li>Construction</li>
 		</forcedPassions>
+		<disabledWorkTags>
+			<li>Artistic</li>
+			<!-- 艺术 -->
+		</disabledWorkTags>
 		<requiredWorkTags>
 			<li>Constructing</li>
 		</requiredWorkTags>
 		<degreeDatas>
 			<li>
 				<label>粗手粗脚</label>
-				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟\n - 修理失败时额外返还材料；&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟\n - 修理失败时额外返还材料（每轮损坏仅回收一次）；&lt;/color&gt;</description>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -637,7 +648,7 @@
 		<degreeDatas>
 			<li>
 				<label>医师学徒</label>
-				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n -「任务」 通过实践提升医学能力&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n -「任务」：通过治疗他人永久提升医学能力&lt;/color&gt;</description>
 				<statFactors>
 					<MedicalTendSpeed>0.85</MedicalTendSpeed>
 					<!-- 治疗速度系数-->
@@ -915,7 +926,7 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_RX</defName>
 		<degreeDatas>
 			<li>
@@ -932,6 +943,30 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_NF</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_NF</defName>
+		<degreeDatas>
+			<li>
+				<label>逆反</label>
+				<description>[PAWN_nameDef]干活全看心情，但方向和正常人完全拧着来。心情越好，[PAWN_pronoun]越觉得手头的事没意思，效率低得能让工头怀疑人生；一旦心情糟透了，[PAWN_pronoun]反而憋着一股劲，把活干得又快又狠，仿佛在跟手里的工具较劲。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情差时提高工作速度（≤50）；心情好时降低工作速度&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Rebellion</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_RX</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_SSZY</defName>
@@ -975,16 +1010,30 @@
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
 				<mode>PerThought</mode>
 				<perThoughtEntries>
-					<li><thoughtDef>AteLavishMeal</thoughtDef><multiplier>2.0</multiplier></li>
-					<li><thoughtDef>AteFineMeal</thoughtDef><multiplier>2.0</multiplier></li>
-					<li><thoughtDef>AteNutrientPasteMeal</thoughtDef><multiplier>2.0</multiplier></li>
-					<li><thoughtDef>AteRawFood</thoughtDef><multiplier>2.0</multiplier></li>
-					<li><thoughtDef>AteCorpse</thoughtDef><multiplier>2.0</multiplier></li>
+					<li>
+						<thoughtDef>AteLavishMeal</thoughtDef>
+						<multiplier>2.0</multiplier>
+					</li>
+					<li>
+						<thoughtDef>AteFineMeal</thoughtDef>
+						<multiplier>2.0</multiplier>
+					</li>
+					<li>
+						<thoughtDef>AteNutrientPasteMeal</thoughtDef>
+						<multiplier>2.0</multiplier>
+					</li>
+					<li>
+						<thoughtDef>AteRawFood</thoughtDef>
+						<multiplier>2.0</multiplier>
+					</li>
+					<li>
+						<thoughtDef>AteCorpse</thoughtDef>
+						<multiplier>2.0</multiplier>
+					</li>
 				</perThoughtEntries>
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_XY</defName>
 		<degreeDatas>
@@ -1009,7 +1058,6 @@
 			<li>QING_XY</li>
 		</conflictingTraits>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_ZLSM</defName>
 		<degreeDatas>
@@ -1023,7 +1071,6 @@
 			<li>Ascetic</li>
 		</conflictingTraits>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_FZLSM</defName>
 		<degreeDatas>
@@ -1036,7 +1083,6 @@
 			<li>QING_ZLSM</li>
 		</conflictingTraits>
 	</TraitDef>
-
 	<TraitDef>
 		<defName>QING_RXC</defName>
 		<degreeDatas>
@@ -1047,10 +1093,10 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_BTQL</li>
+			<li>QING_WQ</li>
 		</conflictingTraits>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_CT</defName>
 		<degreeDatas>
 			<li>
@@ -1082,5 +1128,117 @@
 			<li>QING_JST</li>
 		</conflictingTraits>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_LHSS</defName>
+		<degreeDatas>
+			<li>
+				<label>硫磺水手</label>
+				<description>[PAWN_nameDef]在海上做海员期间喝过用爆炸羊羊奶酿的烈酒，那酒至今还在[PAWN_possessive]血管里点灯。血一冒出来就炸成硫磺火，让自己和敌人感受痛苦，当然也有传言[PAWN_nameDef]是和爆炸羊发生了一些特殊关系导致的。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」大于等于5，对周围和自身造成一次伤害为10点的爆炸伤害，并激发肾上腺素&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>-1</PawnBeauty>
+					<!--魅力-->
+					<BondAnimalChanceFactor>0.3</BondAnimalChanceFactor>
+					<!--动物羁绊系数-->
+				</statOffsets>
+				<skillGains>
+					<Animals>-1</Animals>
+					<Melee>1</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_LambsBlood</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_TW</defName>
+		<degreeDatas>
+			<li>
+				<label>铁胃</label>
+				<description>殖民地的剩菜经常神秘消失，后来大家发现全进了[PAWN_nameDef]的肚子。[PAWN_pronoun]吃变质食物从不出事，连打嗝都带着理直气壮。\n\n&lt;color=#00FF00&gt; - 「免疫」食物中毒&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>FoodPoisoning</li>
+					<!-- 食物中毒 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_YX</defName>
+		<degreeDatas>
+			<li>
+				<label>异香</label>
+				<description>[PAWN_nameDef]散发着一股若有若无的异香，像某种热带花的余韵。人闻着心安，虫子闻着丧胆，寄生虫干脆连门都不进。\n\n&lt;color=#00FF00&gt; - 「免疫」寄生虫感染&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>1</PawnBeauty>
+					<!--魅力-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>GutWorms</li>
+					<!-- 肠道寄生虫 -->
+					<li>MuscleParasites</li>
+					<!-- 肌肉寄生虫 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CKKJ</defName>
+		<degreeDatas>
+			<li>
+				<label>创口抗菌</label>
+				<description>[PAWN_nameDef]受伤后从不需要担心伤口发炎。细菌在[PAWN_possessive]伤口里活不过一晚上，细菌钻进去就死，再深的伤口也长得干干净净。但这并不意味着不会感染其他疾病\n\n&lt;color=#00FF00&gt; - 「免疫」伤口感染&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li>WoundInfection</li>
+					<!-- 伤口感染 -->
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_MM</defName>
+		<degreeDatas>
+			<li>
+				<label>麻木</label>
+				<description>[PAWN_nameDef]的整个神经系统都被一层厚厚的麻木包裹着，很难感觉到疼痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 疼痛减半。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Numb</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
 
 </Defs>

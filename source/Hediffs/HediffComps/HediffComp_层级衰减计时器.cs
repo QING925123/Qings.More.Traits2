@@ -22,6 +22,12 @@ namespace QING_Traits
         /// <summary>当前计时器剩余 tick</summary>
         private int ticksRemaining;
 
+        /// <summary>
+        /// 延迟衰减剩余 tick（decayDelayTicks）。
+        /// 大于 0 时处于「延迟阶段」：只递减本值，不消耗 ticksRemaining。
+        /// </summary>
+        private int delayRemaining;
+
         /// <summary>当前这一层的总时长（用于存档还原）</summary>
         private int currentDuration;
 
@@ -43,6 +49,13 @@ namespace QING_Traits
             if (!(parent is Hediff_QING_Level levelHediff)) return;
             if (levelHediff.level <= 0) return;
 
+            // 延迟阶段：先静默等待 decayDelayTicks，期间不消耗本层时长
+            if (delayRemaining > 0)
+            {
+                delayRemaining--;
+                return;
+            }
+
             ticksRemaining--;
             if (ticksRemaining > 0) return;
 
@@ -57,14 +70,17 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 健康标签括号内显示当前层剩余时间（如「12时」）
+        /// 健康标签括号内显示当前层剩余时间（如「12时」）。
+        /// 显示的是「延迟 + 本层剩余」的总时长，即该层真正会衰减掉的剩余时间。
         /// </summary>
         public override string CompLabelInBracketsExtra
         {
             get
             {
                 if (!Props.showRemainingTime) return null;
-                return ticksRemaining.ToStringTicksToPeriod(
+                int remaining = ticksRemaining + delayRemaining;
+                if (remaining < 0) remaining = 0;
+                return remaining.ToStringTicksToPeriod(
                     allowSeconds: true, shortForm: true, canUseDecimals: true,
                     allowYears: true, false);
             }
@@ -83,10 +99,12 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 重置计时器：为本层重新抽取时长
+        /// 重置计时器：重新抽取「延迟时长」与「本层时长」。
+        /// 延迟为 0 时行为与旧版本完全一致。
         /// </summary>
         private void ResetTimer()
         {
+            delayRemaining = Props.decayDelayTicks.RandomInRange;
             currentDuration = Props.ticksPerLevel.RandomInRange;
             ticksRemaining = currentDuration;
         }
@@ -96,6 +114,7 @@ namespace QING_Traits
         {
             base.CompExposeData();
             Scribe_Values.Look(ref ticksRemaining, "ticksRemaining", 0);
+            Scribe_Values.Look(ref delayRemaining, "delayRemaining", 0);
             Scribe_Values.Look(ref currentDuration, "currentDuration", 0);
         }
     }

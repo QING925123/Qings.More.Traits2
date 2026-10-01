@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 通用范围计数组件翻译 -->
+  <QING_RangeCounter_Title>范围计数</QING_RangeCounter_Title>
+
+  <!-- 条目标题：{0} = 目标类型，{1} = 当前计数（未达标时计数会被染灰，不再加文字提示） -->
+  <QING_RangeCounter_EntryHeader>{0} · {1}</QING_RangeCounter_EntryHeader>
+
+  <QING_RangeCounter_LabelInBrackets>{0} {1}</QING_RangeCounter_LabelInBrackets>
+
+  <!-- 档位进度：只报「当前 / 上限」，不再罗列每一档的加成 -->
+  <QING_RangeCounter_ProgressLevel>层级  {0} / {1}（{2}）</QING_RangeCounter_ProgressLevel>
+
+  <QING_RangeCounter_ProgressStage>阶段  {0} / {1}（{2}）</QING_RangeCounter_ProgressStage>
+
+  <QING_RangeCounter_StageFallback>第 {0} 档</QING_RangeCounter_StageFallback>
+
+  <!-- 线性模式：只报当前累计加成 -->
+  <QING_RangeCounter_CurrentBonus>当前加成  {0}</QING_RangeCounter_CurrentBonus>
+
+  <!-- 目标类型标签 -->
+  <QING_RangeCounter_Type_Corpses>尸体</QING_RangeCounter_Type_Corpses>
+
+  <QING_RangeCounter_Type_Enemies>敌人</QING_RangeCounter_Type_Enemies>
+
+  <QING_RangeCounter_Type_Prisoners>囚犯</QING_RangeCounter_Type_Prisoners>
+
+  <QING_RangeCounter_Type_Colonists>殖民者</QING_RangeCounter_Type_Colonists>
+
+  <QING_RangeCounter_Type_Allies>盟友</QING_RangeCounter_Type_Allies>
+
+  <QING_RangeCounter_Type_AllPawns>所有人</QING_RangeCounter_Type_AllPawns>
+
+  <!-- 范围计数范例专用：跃迁消息（达标/失去两个方向共用，故写中性描述）。{0} = 小人名 -->
+  <QING_RangeDemo_PhalanxShift>{0} 身边的军阵人数跨过了八人门槛。</QING_RangeDemo_PhalanxShift>
+
+</LanguageData>

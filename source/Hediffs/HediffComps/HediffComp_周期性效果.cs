@@ -467,6 +467,7 @@ namespace QING_Traits
             if (!CheckWeatherCondition(config)) return false;
             if (!CheckGameConditionCondition(config)) return false;
             if (!CheckLocationCondition(config)) return false;
+            if (!CheckTerrainCondition(config)) return false;
             if (!CheckTimeOfDayCondition(config)) return false;
             if (!CheckPawnCondition(config)) return false;
 
@@ -538,6 +539,37 @@ namespace QING_Traits
                 locationChecker.Mode = PawnLocationChecker.LocationCheckMode.Indoor;
                 return locationChecker.Check(context);
             }
+
+            return true;
+        }
+
+        /// <summary>
+        /// 地形条件检测（水域 / 干燥地形）
+        ///
+        /// 统一使用 QING_TerrainUtility 判定水域，与「水面行走」等机制共用同一套规则。
+        /// 仅在配置了 requireWaterTerrain 或 requireDryTerrain 时生效，
+        /// 未配置时零开销直接返回 true。
+        /// </summary>
+        private bool CheckTerrainCondition(PeriodicEffectConfig config)
+        {
+            if (!config.requireWaterTerrain && !config.requireDryTerrain)
+                return true;
+
+            // 未生成（如在空投舱/远行队中）时无法取地形，视为不满足
+            if (Pawn.Map == null || !Pawn.Spawned || !Pawn.Position.InBounds(Pawn.Map))
+                return false;
+
+            TerrainDef terrain = Pawn.Position.GetTerrain(Pawn.Map);
+            bool isWater = QING_TerrainUtility.IsWater(terrain);
+
+            // 干燥地形要求：非水即通过
+            if (config.requireDryTerrain && isWater)
+                return false;
+
+            // 水域要求：需同时满足水深过滤条件
+            if (config.requireWaterTerrain
+                && !QING_TerrainUtility.MatchesWaterFilter(terrain, config.waterDepthFilter))
+                return false;
 
             return true;
         }
@@ -719,6 +751,21 @@ namespace QING_Traits
             if (config.requireNighttime)
                 conditions.Add("QING_PeriodicEffect_Condition_Nighttime".Translate());
 
+            // 地形条件：水域按深度细分为「需水域 / 需浅水 / 需深水」
+            if (config.requireWaterTerrain)
+            {
+                string waterKey = config.waterDepthFilter switch
+                {
+                    WaterDepthFilter.ShallowOnly => "QING_PeriodicEffect_Condition_ShallowWater",
+                    WaterDepthFilter.DeepOnly => "QING_PeriodicEffect_Condition_DeepWater",
+                    _ => "QING_PeriodicEffect_Condition_Water"
+                };
+                conditions.Add(waterKey.Translate());
+            }
+
+            if (config.requireDryTerrain)
+                conditions.Add("QING_PeriodicEffect_Condition_Dry".Translate());
+
             switch (config.pawnCondition)
             {
                 case PawnConditionRequirement.ColonistOnly:
@@ -763,28 +810,11 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 根据奖励类型生成对应标签（统一走翻译key，避免硬编码英文）
+        /// 生成奖励统一标签（收敛至 QING_TraitRewardExecutor.GetRewardLabel，词条见 QING_RewardLabels.xml）
         /// </summary>
         private static string GetRewardLabel(TraitRewardConfig reward)
         {
-            return reward.rewardType switch
-            {
-                TraitRewardType.Hediff => reward.hediffDef != null ? reward.hediffDef.label : "Hediff",
-                TraitRewardType.Incident => !reward.incidentDef.NullOrEmpty()
-                    ? DefDatabase<IncidentDef>.GetNamedSilentFail(reward.incidentDef)?.label ?? reward.incidentDef
-                    : "Incident",
-                TraitRewardType.Inspiration => reward.inspirationDef != null ? reward.inspirationDef.label : "Inspiration",
-                TraitRewardType.SpawnItem => reward.thingDef != null ? $"{reward.thingDef.label}×{reward.stackCount}" : "Item",
-                TraitRewardType.Honor => (string)"QING_PeriodicEffect_HonorLabel".Translate(reward.honorPoints),
-                TraitRewardType.Mood => (string)"QING_PeriodicEffect_Reward_Mood".Translate(),
-                TraitRewardType.HediffRemove => reward.hediffDefToRemove != null
-                    ? (string)"QING_PeriodicEffect_Reward_Remove".Translate(reward.hediffDefToRemove.label)
-                    : "Remove",
-                TraitRewardType.Weather => reward.weatherDef != null ? reward.weatherDef.label : "Weather",
-                TraitRewardType.Explosion => (string)"QING_PeriodicEffect_Reward_Explosion".Translate(),
-                TraitRewardType.Heal => (string)"QING_PeriodicEffect_Reward_Heal".Translate(),
-                _ => reward.rewardType.ToString(),
-            };
+            return QING_TraitRewardExecutor.GetRewardLabel(reward);
         }
 
         /// <summary>

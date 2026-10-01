@@ -16,6 +16,10 @@
 	  5. QING.Event.KnightTitle  - 首次受封骑士：100% 获得随机特性（每人一生一次，需 Royalty）
 	       ※ 该事件无节点实例：由 Patch_职位晋升钩子 监听 OnPostTitleChanged 直接 TryTrigger
 
+	  ※【触发对象限制】所有事件仅对玩家派系的自由殖民者触发
+	      （IsFreeColonist 判定，NPC/访客/盟友/奴隶/囚犯一律不触发，不弹窗）
+	      过滤在 Qing_EventTriggerCenter.TryTrigger 中央统一执行（2026-08-19 新增）
+
 	【字段说明】
 	key                 string      - 事件唯一标识，必须与代码中 TryTrigger 传入的 key 一致
 	                                   约定格式：QING.Event.事件名

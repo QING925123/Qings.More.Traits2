@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>星海之子</label>
-				<description>[PAWN_nameDef]的眼底沉着一整片星海。这片星海，是[PAWN_pronoun]生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」「光环」殖民者意识+20%&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
+				<description>[PAWN_nameDef]的眼底沉着一整片星海。这片星海，是[PAWN_pronoun]生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」：「光环」殖民者意识+20%&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
 				</description>
 			</li>
 		</degreeDatas>
@@ -31,7 +31,47 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
-
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YYXH</defName>
+		<disabledWorkTags>
+			<li>PlantWork</li>
+			<!-- 种植 -->
+			<li>Cooking</li>
+			<!-- 烹饪 -->
+			<li>Animals</li>
+			<!-- 动物 -->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>永耀星辉</label>
+				<description>当闪耀世界陨落时，它的光并没有完全熄灭，而是散成了无数细碎的残辉“星尘”，飘散在宇宙的浩渺中。而[PAWN_nameDef]作为闪耀世界的孑遗，自认为有义务帮助收集这些遗散的闪耀世界的遗产重燃“旧世界的荣光”。这些被收集的“星尘”能够在[PAWN_pronoun]体内一点一点地重新聚拢，并强化[PAWN_nameDef]自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」：「最大限伤」：3，每次拦截伤害凝出 1 点“星尘”；每 5 点“星尘”凝聚为 1 层并强化自身；星尘每 600 刻（约 10 秒）自行消散 1 点。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
+				</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ScatteredStardust</hediffDef>
+						<affectSelf>true</affectSelf>
+						<affectWholeMap>true</affectWholeMap>
+						<affectAllies>true</affectAllies>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+	   </modExtensions>
 	</TraitDef>
 	
 </Defs>

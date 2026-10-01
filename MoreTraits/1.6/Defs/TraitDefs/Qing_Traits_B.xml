@@ -147,9 +147,6 @@
 					<ComfyTemperatureMin>-5</ComfyTemperatureMin>
 					<!--最低舒适温度-->
 				</statOffsets>
-				<statFactors>
-					
-				</statFactors>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -393,6 +390,8 @@
 				<statOffsets>
 					<MentalBreakThreshold>0.1</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
+					<PainShockThreshold>-0.15</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
 				</statOffsets>
 				<skillGains>
 					<Shooting>3</Shooting>
@@ -440,7 +439,6 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_DQP</defName>
 		<degreeDatas>
@@ -450,7 +448,6 @@
 			</li>
 		</degreeDatas>
 	</TraitDef>
-	
 	<TraitDef>
 		<defName>QING_CZLY</defName>
 		<degreeDatas>
@@ -463,13 +460,15 @@
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
 				<mode>PerThought</mode>
 				<perThoughtEntries>
-					<li><thoughtDef>AteWithoutTable</thoughtDef><multiplier>5.0</multiplier></li>
+					<li>
+						<thoughtDef>AteWithoutTable</thoughtDef>
+						<multiplier>5.0</multiplier>
+					</li>
 				</perThoughtEntries>
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
-		<TraitDef>
+	<TraitDef>
 		<defName>QING_YS</defName>
 		<degreeDatas>
 			<li>
@@ -488,6 +487,57 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	
+	<TraitDef>
+		<disabledWorkTags>
+			<li>Intellectual</li>
+			<!-- 智力 -->
+		</disabledWorkTags>
+		<defName>QING_RZ</defName>
+		<degreeDatas>
+			<li>
+				<label>弱智</label>
+				<description>[PAWN_nameDef]的脑袋像是实心的，知识灌进去大半会漏出来。读书看报对[PAWN_pronoun]来说是酷刑，算数更是一团乱麻。可[PAWN_pronoun]活得轻松，烦恼在[PAWN_possessive]脑子里待不住\n\n&lt;color=#00FF00&gt;【状态】\n - 痴呆&lt;/color&gt;</description>
+				<statOffsets>
+					<MentalBreakThreshold>-0.3</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Dementia</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
 
+	<TraitDef>
+		<defName>QING_JS</defName>
+		<degreeDatas>
+			<li>
+				<label>惧水</label>
+				<description>[PAWN_nameDef]对水有一种说不清的抵触。溪流、浅滩、雨后的积水，只要水能没过脚踝，[PAWN_pronoun]的脚步就会立刻沉下来，宁可绕远路也不肯直接淌过去。被逼下水时，[PAWN_pronoun]会全程绷着肩膀，上岸以后还要很久才能缓过来。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Hydrophobia</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+
+			<li>QING_JLJX</li>
+			<li>QING_TBWH</li>
+			<li>QING_TB</li>
+		</conflictingTraits>
+	</TraitDef>
 </Defs>

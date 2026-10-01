@@ -80,8 +80,7 @@
 		</modExtensions>
 	</TraitDef>
 
-	
-	<!-- ======== 无信者 ======== -->
+
 	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
 		<defName>QING_WXZ</defName>
 		<degreeDatas>

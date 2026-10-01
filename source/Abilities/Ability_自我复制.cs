@@ -1,4 +1,4 @@
-﻿using QING_Traits.Utilities;
+using QING_Traits.Utilities;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -224,8 +224,14 @@ namespace QING_Traits
                             // 先标记为克隆体，防止能力赋予
                             PostProcessClone(original, pawn);
                             
-                            // 移除所有Ability能力，防止无限复制
-                            pawn.abilities?.abilities.Clear();
+                            // 安全清空技能列表：先清理 null 脏数据，Clear 后通知缓存失效
+                            // （直接 Clear() 不会使 AllAbilitiesForReading 的缓存失效，可能导致残留引用）
+                            if (pawn.abilities != null)
+                            {
+                                pawn.abilities.abilities.RemoveAll(a => a == null);
+                                pawn.abilities.abilities.Clear();
+                                pawn.abilities.Notify_TemporaryAbilitiesChanged();
+                            }
                             
                             return pawn;
                         }
@@ -349,8 +355,14 @@ namespace QING_Traits
                 ClonePawnIDs.Add(clone.thingIDNumber);
             }
 
-            // 移除所有Ability能力，防止无限复制
-            clone.abilities?.abilities.Clear();
+            // 安全清空技能列表：先清理 null 脏数据，Clear 后通知缓存失效
+            // （直接 Clear() 不会使 AllAbilitiesForReading 的缓存失效，可能导致残留引用）
+            if (clone.abilities != null)
+            {
+                clone.abilities.abilities.RemoveAll(a => a == null);
+                clone.abilities.abilities.Clear();
+                clone.abilities.Notify_TemporaryAbilitiesChanged();
+            }
         }
 
         /// <summary>

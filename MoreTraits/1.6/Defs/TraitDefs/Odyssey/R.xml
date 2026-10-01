@@ -78,6 +78,73 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YYJHT</defName>
+		<degreeDatas>
+			<li>
+				<label>厌氧菌合体</label>
+				<description>[PAWN_nameDef]在一次太空实验中被一群变异的厌氧菌附着，久而久之形成了一种其他的共生状态。这些厌氧菌在有大气的星球上，毫无反应，但一旦[PAWN_pronoun]暴露在太空环境中，这些小家伙立刻精神抖擞地开始修补宿主。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」每天恢复50%生命值&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<hungerRateFactor>1.15</hungerRateFactor>
+				<!-- 饥饿速率 -->
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_StrangeBacteria</hediffDef>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_TZ</defName>
+		<degreeDatas>
+			<li>
+				<label>铁鬃</label>
+				<description>[PAWN_nameDef]为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击[PAWN_pronoun]的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」对攻击者造成豪猪刺反击。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
+				</description>
+				<statOffsets>
+					<PawnBeauty>-1</PawnBeauty>
+					<!--魅力-->
+					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>-0.15</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+				</statOffsets>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Ironmane</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+
+	</TraitDef>
+	
+
+
 
 	
 </Defs>

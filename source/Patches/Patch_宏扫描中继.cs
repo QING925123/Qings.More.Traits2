@@ -20,6 +20,27 @@ namespace QING_Traits
         private static readonly ThingDef _scannerDef;
 
         /// <summary>
+        /// 宏扫描中继科技的 ResearchProjectDef 引用缓存
+        /// 
+        /// 性能优化说明：
+        /// CompPowerTrader.PowerOutput 的 getter 会被电网系统每 tick 对每个用电设备读取，
+        /// 属于典型的热路径。原实现在科技未完成期间每次调用都要执行
+        /// DefDatabase&lt;ResearchProjectDef&gt;.GetNamedSilentFail("QING_TraitTech_T2_1")
+        /// （一次字符串哈希 + 字典查找），长期运行下累积开销不可忽略。
+        /// 现在改为只解析一次并缓存引用，命中后仅做一次引用比较 + IsFinished 判定。
+        /// </summary>
+        private static ResearchProjectDef _researchDef;
+
+        /// <summary>
+        /// 科技Def是否已完成解析
+        /// 
+        /// 注意：只有解析到非 null 的对象时才置为 true。
+        /// 若在 Defs 尚未加载完成时把 null 当作"已解析"缓存下来，
+        /// 会导致科技永远判定为不存在、减半效果永久失效。
+        /// </summary>
+        private static bool _researchDefResolved;
+
+        /// <summary>
         /// CompPowerTrader.PowerOutput getter 的后缀补丁
         /// 当父建筑是特性宏扫描站且科技已完成时，电力消耗减半
         /// </summary>
@@ -44,10 +65,18 @@ namespace QING_Traits
         /// </summary>
         private static bool IsResearchCompleted()
         {
+            // 科技完成是单向的，一旦完成就永久短路，后续调用零开销
             if (_researchCompleted == true) return true;
 
-            ResearchProjectDef research = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("QING_TraitTech_T2_1");
-            if (research != null && research.IsFinished)
+            // 首次（或尚未成功解析时）解析并缓存 Def 引用，只做一次字符串查找
+            if (!_researchDefResolved)
+            {
+                _researchDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("QING_TraitTech_T2_1");
+                _researchDefResolved = _researchDef != null;
+            }
+
+            // 引用比较 + 完成状态判断，均为极低成本操作
+            if (_researchDef != null && _researchDef.IsFinished)
             {
                 _researchCompleted = true;
                 return true;

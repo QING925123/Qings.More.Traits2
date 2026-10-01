@@ -65,4 +65,51 @@
 
 	</TraitDef>
 	
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_ZLZ</defName>
+		<degreeDatas>
+			<li>
+				<label>驻灵者</label>
+				<description>从记事起，[PAWN_nameDef]身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n&lt;color=#00FF00&gt; - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。\n - 「共鸣」状态：“器灵祝福”\n  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<statFactors>
+					<PsychicSensitivity>1.15</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<MoveSpeed>0.85</MoveSpeed>
+				</statFactors>
+			</li>
+		</degreeDatas>
+
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<hediffDef>QING_Hediff_ArtifactSpiritBlessing</hediffDef>
+								<target>AllParticipants</target>
+								<hediffDuration>120000</hediffDuration>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的魂灵萦绕在仪式周围，让每个人都感受到一种特殊的“活力”</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SoulPossession</hediffDef>
+						<requiredHediffs>
+							<li>QING_Hediff_ArtifactSpiritBlessing</li>
+						</requiredHediffs>
+					</li>
+				</hediffApplications>
+			</li>
+
+		</modExtensions>
+
+	</TraitDef>
+	
 </Defs>

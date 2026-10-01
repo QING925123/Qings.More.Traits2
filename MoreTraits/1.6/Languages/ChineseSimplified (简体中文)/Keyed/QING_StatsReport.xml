@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== 属性面板：持有者因子说明 ==================== -->
+  <!--
+    使用位置：source/StatParts/StatPart_持有者因子.cs 第 77 行
+              ExplanationPart 的兜底文案（遍历特性未找到具体提供者时显示）
+    占位符：{0} = 从持有者身上读取到的因子百分比（例：120%）
+  -->
+  <QING_StatsReport_FactorFromHolder>持有者因子：x{0}</QING_StatsReport_FactorFromHolder>
+
+</LanguageData>
