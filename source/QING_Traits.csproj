@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -96,564 +96,564 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Abilities 技能 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Abilities\Ability_严刑拷打.cs" />
-    <Compile Include="Abilities\Ability_召唤商队.cs" />
-    <Compile Include="Abilities\Ability_基因剥离.cs" />
-    <Compile Include="Abilities\Ability_始源驯化.cs" />
-    <Compile Include="Abilities\Ability_时空加速.cs" />
-    <Compile Include="Abilities\Ability_晶化护盾.cs" />
-    <Compile Include="Abilities\Ability_灵视.cs" />
-    <Compile Include="Abilities\Ability_心理干预.cs" />
-    <Compile Include="Abilities\Ability_病娇执念.cs" />
-    <Compile Include="Abilities\Ability_痛楚嫁接.cs" />
-    <Compile Include="Abilities\Ability_群体召回.cs" />
-    <Compile Include="Abilities\Ability_自我复制.cs" />
-    <Compile Include="Abilities\Ability_资源消耗.cs" />
-    <Compile Include="Abilities\Ability_通用医疗.cs" />
-    <Compile Include="Abilities\Ability_荒野祈灵.cs" />
-    <Compile Include="Abilities\Ability_随身血浆.cs" />
-    <Compile Include="Abilities\Ability_植物催熟.cs" />
-    <Compile Include="Abilities\Ability_随机状态.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_TortureInterrogation_严刑拷打.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_SummonCaravan_召唤商队.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_GeneStrip_基因剥离.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_PrimalTaming_始源驯化.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_TimeAcceleration_时空加速.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_CrystalShield_晶化护盾.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_SpiritSight_灵视.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_EndMentalBreak_心理干预.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_BJ_ObsessionLock_病娇执念.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_PainGraft_痛楚嫁接.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_MassRecall_群体召回.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_SelfClone_自我复制.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_ResourceCost_资源消耗.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_GeneralHeal_通用医疗.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_WildernessPrayer_荒野祈灵.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_PortablePlasma_随身血浆.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_PlantMature_植物催熟.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_RandomHediff_随机状态.cs" />
 
     <!-- QING_ 自研技能释放框架（仿 VPE 架构，继承原版 AbilityDef/Ability） -->
-    <Compile Include="Abilities\AbilityDef_QING_自定义技能定义.cs" />
-    <Compile Include="Abilities\Ability_QING_自定义技能基类.cs" />
-    <Compile Include="Abilities\AbilityExtension_QING_效果扩展基类.cs" />
-    <Compile Include="Abilities\AbilityExtension_QING_状态效果.cs" />
-    <Compile Include="Abilities\AbilityExtension_QING_消息特效.cs" />
-    <Compile Include="Abilities\AbilityExtension_QING_精神崩溃.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityDef_自定义技能定义.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\Ability_自定义技能基类.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_效果扩展基类.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_Hediff_状态效果.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_Message_消息特效.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_MentalBreak_精神崩溃.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Buildings 建筑 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Buildings\Building_BasicBioBattery_基础生体电池.cs" />
-    <Compile Include="Buildings\Building_BioGenerator_生体发电机.cs" />
-    <Compile Include="Buildings\Building_ResonanceFieldGenerator_共鸣发生器.cs" />
-    <Compile Include="Buildings\Building_TraitTradeStation_数据贸易通讯台.cs" />
-    <Compile Include="Buildings\Building_IndustrialNutrientTank_工业营养仓.cs" />
-    <Compile Include="Buildings\Building_QING_IndexGeneBank_索引型基因库.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_BasicBioBattery_基础生体电池.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_BioGenerator_生体发电机.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_ResonanceFieldGenerator_共鸣发生器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_TraitTradeStation_数据贸易通讯台.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_IndustrialNutrientTank_工业营养仓.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_IndexGeneBank_索引型基因库.cs" />
 
     <!-- Buildings/ITabs -->
-    <Compile Include="Buildings\ITabs\ITab_NutrientTank_Recipes.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\ITabs 面板\ITab_NutrientTank_Recipes_营养仓配方面板.cs" />
 
     <!-- Buildings/WorkGivers -->
-    <Compile Include="Buildings\WorkGivers\WorkGiver_CarryToQingContainer.cs" />
-    <Compile Include="Buildings\WorkGivers\WorkGiver_FillNutrientTank.cs" />
-    <Compile Include="Buildings\WorkGivers\WorkGiver_UpgradeIndexGeneBank.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\WorkGivers 工作分配\WorkGiver_CarryToQingContainer_搬运至容器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\WorkGivers 工作分配\WorkGiver_FillNutrientTank_填充营养仓.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\WorkGivers 工作分配\WorkGiver_UpgradeIndexGeneBank_升级索引基因库.cs" />
 
     <!-- Buildings/BuildingsComps -->
-    <Compile Include="Buildings\BuildingsComps\BuildingsComps_BasicBioBattery.cs" />
-    <Compile Include="Buildings\BuildingsComps\BuildingsComps_BioGenerator.cs" />
-    <Compile Include="Buildings\BuildingsComps\BuildingsComps_TraitMacroScanner.cs" />
-    <Compile Include="Buildings\BuildingsComps\CompProperties_IndustrialNutrientTank.cs" />
-    <Compile Include="Buildings\BuildingsComps\CompIndustrialNutrientTank.cs" />
-    <Compile Include="Buildings\BuildingsComps\CompProperties_QING_IndexGeneBank.cs" />
-    <Compile Include="Buildings\BuildingsComps\Comp_QING_IndexGeneBank.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\CompBasicBioBattery_基础生体电池.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\CompBioGenerator_生体发电机.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\Comp_TraitMacroScanner_特性宏扫描器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\CompProperties_IndustrialNutrientTank_工业营养仓属性.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\CompIndustrialNutrientTank_工业营养仓.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\CompProperties_IndexGeneBank_索引型基因库属性.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Comps 组件\Comp_IndexGeneBank_索引型基因库.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- CacheSystem 缓存系统 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="CacheSystem\BodyPartHealthFactorCache_部位血量缓存.cs" />
-    <Compile Include="CacheSystem\CacheRegistry_缓存注册中心.cs" />
-    <Compile Include="CacheSystem\GlobalBondScanCache_羁绊全局扫描缓存.cs" />
-    <Compile Include="CacheSystem\ICacheManager_缓存管理器接口.cs" />
-    <Compile Include="CacheSystem\QING_TraitCache_通用特性缓存.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\BodyPartHealthFactorCache_部位血量缓存.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\CacheRegistry_缓存注册中心.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\GlobalBondScanCache_羁绊全局扫描缓存.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\ICacheManager_缓存管理器接口.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\TraitCache_通用特性缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- BookSystem 说明书系统 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="BookSystem\BookPageDef_页面定义.cs" />
+    <Compile Include="4 ContentDefs 内容定义\BookSystem 书籍系统\BookPage_页面定义.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Components 组件 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Components\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
-    <Compile Include="Components\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
-    <Compile Include="Components\GameComponent_CSCJRefundTracker_返还记录管理器.cs" />
-    <Compile Include="Components\GameComponent_HediffExtension_Pawn扫描与注册.cs" />
-    <Compile Include="Components\GameComponent_HediffExtension_实例管理与清理.cs" />
-    <Compile Include="Components\GameComponent_HediffExtension_核心框架.cs" />
-    <Compile Include="Components\GameComponent_HediffExtension_生命周期初始化.cs" />
-    <Compile Include="Components\GameComponent_HediffExtension_能力赋予与校验.cs" />
-    <Compile Include="Components\GameComponent_PeriodicEventCooldown_周期性事件冷却管理器.cs" />
-    <Compile Include="Components\GameComponent_InspirationTracker_灵感触发器.cs" />
-    <Compile Include="Components\GameComponent_QXFZManager_情绪辐振管理器.cs" />
-    <Compile Include="Components\GameComponent_QuestTracker_任务追踪器.cs" />
-    <Compile Include="Components\GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs" />
-    <Compile Include="Components\GameComponent_TraitOrderManager_特性排序管理器.cs" />
-    <Compile Include="Components\GameComponent_TraitWorkerTicker_特性工作器Tick.cs" />
-    <Compile Include="Components\GameComponent_元气管理器.cs" />
-    <Compile Include="Components\GameComponent_创伤应激管理器.cs" />
-    <Compile Include="Components\GameComponent_执念管理器.cs" />
-    <Compile Include="Components\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果健康状态组件.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Comp_TraitAttackEffect_特性攻击效果组件.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_AbilityRefManager_技能引用计数管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_CSCJRefundTracker_返还记录管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_Pawn扫描与注册.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_实例管理与清理.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_主框架.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_生命周期初始化.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_能力赋予与校验.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PeriodicEventCooldown_周期性事件冷却管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_InspirationTracker_灵感触发器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QXFZManager_情绪辐振管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QuestTracker_任务追踪器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitOrder 特性排序\GameComponent_TraitOrderManager_特性排序管理器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitWorkers 工作器\GameComponent_TraitWorkerTicker_工作器Tick驱动.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_YQ_元气管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_CSYJManager_创伤应激管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_BJ_执念管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ConditionCheckers 条件检测器 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="ConditionCheckers\ConditionCheckerBase_条件检测器基类.cs" />
-    <Compile Include="ConditionCheckers\ConditionCheckerContext.cs" />
-    <Compile Include="ConditionCheckers\ConditionCheckerDef_条件检测器Def.cs" />
-    <Compile Include="ConditionCheckers\ConditionCheckerRegistry_条件检测器注册中心.cs" />
-    <Compile Include="ConditionCheckers\ConditionCheckerUtilities_组合条件工具.cs" />
-    <Compile Include="ConditionCheckers\GameComponent_ConditionChecker_条件检测器游戏组件.cs" />
-    <Compile Include="ConditionCheckers\IConditionChecker_条件检测器接口.cs" />
-    <Compile Include="ConditionCheckers\TimeOfDayEventBridge_时段事件桥接.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\ConditionCheckerBase_条件检测器基类.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\ConditionCheckContext_条件检测上下文.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\ConditionCheckerDef_条件检测器Def.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\ConditionCheckerRegistry_条件检测器注册中心.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\ConditionCheckerUtilities_组合条件工具.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\GameComponent_ConditionChecker_条件检测器游戏组件.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\IConditionChecker_条件检测器接口.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\TimeOfDayEventBridge_时段事件桥接.cs" />
 
     <!-- ConditionCheckers/BuiltInCheckers -->
-    <Compile Include="ConditionCheckers\BuiltInCheckers\ColonyItemChecker_殖民地物品检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnApparelChecker_服装状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnBodyPartChecker_身体部位检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonistChecker_殖民者检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonyTraitChecker_殖民地特性检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnColonyWealthChecker_殖民地财富检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnCombatChecker_战斗状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnDietChecker_饮食状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnDraftChecker_征召状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnEnvironmentHazardChecker_环境危险检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnFactionChecker_派系检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnGameConditionChecker_游戏事件检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnGenderMixedChecker_男女混住检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnHediffChecker_健康状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnInjuryChecker_受伤状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnJobChecker_工作状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnLightChecker_明暗检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnLocationChecker_位置检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMechanitorChecker_机械师检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMentalStateChecker_精神状态检测器.cs" />
-    <Compile Include="MentalStates\MentalState_动物恐惧恐慌.cs" />
-    <Compile Include="MentalStates\MentalState_战斗恐慌.cs" />
-    <Compile Include="MentalStates\MentalState_实体恐惧恐慌.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMetalhorrorChecker_金属怪形检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMoodChecker_心情值检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnMountainChecker_山脉检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNearbyLivingThingChecker_附近生命体检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnNeedChecker_需求状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRecentlyDamagedChecker_最近受伤检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRelationshipChecker_关系状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnRoomChecker_房间环境检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSeaChecker_海洋检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnPollutionChecker_环境污染检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSeasonChecker_季节检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSickChecker_生病状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSkillLevelChecker_技能等级检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSocialTraitChecker_社交特性检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTemperatureChecker_温度检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTerrainChecker_地形类型检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnThoughtChecker_思想状态检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTimeChecker_时间累计检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnTimeOfDayChecker_时段检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnSpaceHabitatChecker_太空环境检测器.cs" />
-    <Compile Include="ConditionCheckers\BuiltInCheckers\PawnWeatherChecker_天气检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\ColonyItemChecker_殖民地物品检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnApparelChecker_服装状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnBodyPartChecker_身体部位检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnColonistChecker_殖民者检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnColonyTraitChecker_殖民地特性检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnColonyWealthChecker_殖民地财富检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnCombatChecker_战斗状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnDietChecker_饮食状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnDraftChecker_征召状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnEnvironmentHazardChecker_环境危险检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnFactionChecker_派系检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnGameConditionChecker_游戏事件检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnGenderMixedChecker_男女混住检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnHediffChecker_健康状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnInjuryChecker_受伤状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnJobChecker_工作状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnLightChecker_明暗检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnLocationChecker_位置检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMechanitorChecker_机械师检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMentalStateChecker_精神状态检测器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_AnimalFearPanic_动物恐惧恐慌.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_CombatPanic_战斗恐慌.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_EntityFearPanic_实体恐惧恐慌.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMetalhorrorChecker_金属怪形检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMoodChecker_心情值检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMountainChecker_山脉检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnNearbyLivingThingChecker_附近生命体检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnNeedChecker_需求状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnRecentlyDamagedChecker_最近受伤检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnRelationshipChecker_关系状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnRoomChecker_房间环境检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSeaChecker_海洋检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnPollutionChecker_环境污染检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSeasonChecker_季节检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSickChecker_生病状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSkillLevelChecker_技能等级检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSocialTraitChecker_社交特性检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnTemperatureChecker_温度检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnTerrainChecker_地形类型检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnThoughtChecker_思想状态检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnTimeChecker_时间累计检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnTimeOfDayChecker_时段检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnSpaceHabitatChecker_太空环境检测器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnWeatherChecker_天气检测器.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Core 核心 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Core\Compatibility_兼容性.cs" />
-    <Compile Include="Core\GameComponent_QingTraits_Dummy_虚拟组件.cs" />
-    <Compile Include="Core\GameComponent_UnifiedTickScheduler_统一Tick调度器.cs" />
-    <Compile Include="Core\Qing_EventManager_事件管理中心.cs" />
-    <Compile Include="Core\Qing_TraitManager_特性管理工具.cs" />
-    <Compile Include="Core\RelationHelper_关系工具类.cs" />
-    <Compile Include="Core\TickIntervalHelper_Tick间隔辅助.cs" />
-    <Compile Include="Core\TraitsDefOf_特性定义常量.cs" />
+    <Compile Include="0 Framework 框架\Compatibility 兼容性\Compatibility_兼容性.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_QingTraits_虚拟组件.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_UnifiedTickScheduler_统一Tick调度器.cs" />
+    <Compile Include="0 Framework 框架\EventBus 事件总线\EventManager_旧存档兼容层.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitManager_特性管理工具.cs" />
+    <Compile Include="1 Utils 工具\Common 通用\RelationHelper_关系工具类.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\TickIntervalHelper_Tick间隔辅助.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitsDefOf_特性定义常量.cs" />
 
     <!-- Core/PatchSystem -->
-    <Compile Include="Core\PatchSystem\IPatchModule_补丁模块接口.cs" />
-    <Compile Include="Core\PatchSystem\PatchRegistry_补丁注册中心.cs" />
-    <Compile Include="Core\PatchSystem\Apparel\PatchManager_Apparel_装备管理.cs" />
-    <Compile Include="Core\PatchSystem\Combat\PatchManager_Combat_战斗管理.cs" />
-    <Compile Include="Core\PatchSystem\Construction\PatchManager_Construction_建造管理.cs" />
-    <Compile Include="Core\PatchSystem\Crafting\PatchManager_Crafting_制作管理.cs" />
-    <Compile Include="Core\PatchSystem\Event\PatchManager_Event_事件管理.cs" />
-    <Compile Include="Core\PatchSystem\EventSystem\Qing_EventManager_事件管理中心.cs" />
-    <Compile Include="Core\PatchSystem\Kill\PatchManager_Kill_击杀管理.cs" />
-    <Compile Include="Core\PatchSystem\Message\PatchManager_Message_消息管理.cs" />
-    <Compile Include="Core\PatchSystem\Need\PatchManager_Need_需求管理.cs" />
-    <Compile Include="Core\PatchSystem\Settings\PatchManager_Settings_设置管理.cs" />
-    <Compile Include="Core\PatchSystem\Social\PatchManager_Social_社交管理.cs" />
-    <Compile Include="Core\PatchSystem\Sorting\PatchManager_Sorting_排序管理.cs" />
-    <Compile Include="Core\PatchSystem\Trait\PatchManager_Trait_特性管理.cs" />
-    <Compile Include="Core\PatchSystem\UI\PatchManager_UI_界面管理.cs" />
-    <Compile Include="Core\PatchSystem\UI\TraitColorCache_特性颜色缓存.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\IPatchModule_补丁模块接口.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PatchRegistry_补丁注册中心.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Apparel_装备管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Combat_战斗管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Construction_建造管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Crafting_制作管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs" />
+    <Compile Include="0 Framework 框架\EventBus 事件总线\EventManager_语义事件总线.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Kill_击杀管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Message_消息管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Need_需求管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Settings_设置管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Social_社交管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Sorting_排序管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Trait_特性管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_UI_界面管理.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\TraitColorCache_特性颜色缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Defs 定义 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Defs\QING_TradeCurrencyDef.cs" />
-    <Compile Include="Defs\QING_TradeEntryDef.cs" />
-    <Compile Include="Defs\QING_TradeTabDef.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Trade 贸易\TradeCurrencyDef_贸易货币定义.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Trade 贸易\TradeEntryDef_贸易兑换条目定义.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Trade 贸易\TradeTabDef_贸易标签页定义.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- EventSystem 事件触发框架 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="EventSystem\QING_EventDef_事件定义.cs" />
-    <Compile Include="EventSystem\Qing_EventTriggerCenter_事件触发中心.cs" />
-    <Compile Include="EventSystem\GameComponent_EventTriggerState_事件触发状态.cs" />
-    <Compile Include="EventSystem\Qing_EventTraitChoicesHelper_候选生成器.cs" />
-    <Compile Include="EventSystem\QING_EventTraitLetter_事件信.cs" />
-    <Compile Include="EventSystem\Dialog_EventTraitChoices_事件三选一弹窗.cs" />
-    <Compile Include="EventSystem\QING_EventTriggerNodeDef_触发节点定义.cs" />
-    <Compile Include="EventSystem\PatchManager_EventTriggerNodes_节点补丁管理器.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\EventDef_事件定义.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\EventTriggerCenter_事件触发中心.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\GameComponent_EventTriggerState_事件触发状态.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\EventTraitChoicesHelper_候选生成器.cs" />
+    <Compile Include="5 UI 界面\Letters 信件\EventTraitLetter_事件信.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_EventTraitChoices_事件三选一弹窗.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\EventTriggerNodeDef_触发节点定义.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\PatchManager_EventTriggerNodes_节点补丁管理器.cs" />
 
     <!-- EventSystem/EventPatches（预置节点未覆盖的特殊事件补丁） -->
-    <Compile Include="EventSystem\EventPatches\EventPatches_开发模板.cs" />
+    <Compile Include="0 Framework 框架\EventTrigger 事件触发\EventPatches_开发模板.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Framework 框架 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Framework\Building_ContainerBase_容器建筑基类.cs" />
-    <Compile Include="Framework\JobDriver_EnterContainer_强制进入模板.cs" />
-    <Compile Include="Framework\ThingWithDynamicData_动态数据物品基类.cs" />
-    <Compile Include="Framework\TraitWorkerAttribute_特性工作器标记.cs" />
-    <Compile Include="Framework\TraitWorkerBase_特性工作器基类.cs" />
-    <Compile Include="Framework\TraitWorkerDispatch_特性工作器调度器.cs" />
-    <Compile Include="Framework\TraitWorkerRegistry_特性工作器注册中心.cs" />
+    <Compile Include="0 Framework 框架\Infrastructure 基建\Building_ContainerBase_容器建筑基类.cs" />
+    <Compile Include="0 Framework 框架\Infrastructure 基建\JobDriver_EnterContainer_强制进入容器.cs" />
+    <Compile Include="0 Framework 框架\Infrastructure 基建\ThingWithDynamicData_动态数据物品基类.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitWorkers 工作器\TraitWorkerForAttribute_工作器标记.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitWorkers 工作器\TraitWorkerBase_工作器基类.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitWorkers 工作器\TraitWorkerDispatch_工作器调度器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitWorkers 工作器\TraitWorkerRegistry_工作器注册中心.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Hediffs 健康状态 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Hediffs\QING_HediffBase_通用健康状态基类.cs" />
-    <Compile Include="Hediffs\QING_HediffStateMachine_状态机健康状态.cs" />
-    <Compile Include="Hediffs\QING_HediffWithDynamicTrigger_动态触发器包装器.cs" />
-    <Compile Include="Hediffs\QING_HediffWithProgress_带进度的健康状态.cs" />
-    <Compile Include="Hediffs\QING_Hediff_可堆叠层级健康状态.cs" />
-    <Compile Include="Hediffs\Hediff_QING_SeverityContinuous_严重度连续状态.cs" />
-    <Compile Include="Hediffs\QING_LevelStageFormulaApplier_层级公式生成器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffBase_通用健康状态基类.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffStateMachine_状态机健康状态.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffWithDynamicTrigger_动态触发器包装器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffWithProgress_带进度的健康状态.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_Level_可堆叠层级健康状态.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_SeverityContinuous_严重度连续状态.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\LevelStageFormulaApplier_层级公式生成器.cs" />
 
     <!-- Hediffs/HediffCompProperties -->
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_事件计数器.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_任务进度.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_伤害触发器.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_分身持续时间.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_动态触发器属性.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_医疗组件.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_周期性效果.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_奴隶主.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_执念标记.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_护盾系统.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_晶化护盾.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_极限超频.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_死亡效果管理器.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_泰坦之力.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_洞察检测.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_特性Draft视觉效果.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_精神力恢复.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_羁绊.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_自动修复.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_酸蚀.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_精神状态免疫.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_反射子弹.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_限伤系统.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_层级衰减计时器.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_层级触发效果.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_范围计数.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_水面行走.cs" />
-    <Compile Include="Hediffs\HediffCompProperties\HediffCompProperties_悬浮.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_EventCounter_事件计数器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_QuestProgress_任务进度.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_DamageTrigger_伤害触发器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_CloneDuration_分身持续时间.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_DynamicTrigger_动态触发器属性.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_SimpleHealing_医疗组件.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_PeriodicEffect_周期性效果.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_SlaveMasterDominance_奴隶主.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_BJ_执念标记.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_Shield_护盾系统.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_CrystalShield_晶化护盾.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_ExplodeOnEnd_极限超频.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_DeathEffectManager_死亡效果管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_TitanStrength_泰坦之力.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_InsightDetection_洞察检测.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_TraitDraftVisualEffect_特性Draft视觉效果.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\CompProperties_PsychicRegen_精神力恢复.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_TraitBond_羁绊.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_AutoRepair_自动修复.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_AcidErosion_酸蚀.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_MentalImmunity_精神状态免疫.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_ProjectileReflection_反射子弹.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_DamageLimiter_限伤系统.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_LevelTrigger_层级触发效果.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_RangeCounter_范围计数.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_WaterStriding_水面行走.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_Hovering_悬浮.cs" />
 
     <!-- Hediffs/HediffComps -->
-    <Compile Include="Hediffs\HediffComps\HediffComp_事件计数器.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_任务进度.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_伤害触发器.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_健康恢复.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_分身持续时间.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_动态触发器组件.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_动态触发类型枚举.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_医疗组件.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_周期性效果.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_奴隶主.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_酸蚀.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_精神力恢复.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_自动修复.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_死亡效果管理器.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_洞察检测.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_执念标记.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_护盾系统.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_晶化护盾.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_极限超频.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_泰坦之力.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_羁绊.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_反射子弹.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_精神状态免疫.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_限伤系统.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_层级衰减计时器.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_层级触发效果.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_范围计数.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_水面行走.cs" />
-    <Compile Include="Hediffs\HediffComps\HediffComp_悬浮.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_EventCounter_事件计数器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_QuestProgress_任务进度.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_DamageTrigger_伤害触发器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_HealthRegen_健康恢复.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_CloneDuration_分身持续时间.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_DynamicTrigger_动态触发器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\DynamicTriggerType_动态触发类型枚举.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_SimpleHealing_医疗组件.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_PeriodicEffect_周期性效果.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_SlaveMasterDominance_奴隶主.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_AcidErosion_酸蚀.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_PsychicRegen_精神力恢复.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_AutoRepair_自动修复.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_DeathEffectManager_死亡效果管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_InsightDetection_洞察检测.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_BJ_执念标记.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_Shield_护盾系统.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_CrystalShield_晶化护盾.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_ExplodeOnEnd_极限超频.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TitanStrength_泰坦之力.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TraitBond_羁绊.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_ProjectileReflection_反射子弹.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_MentalImmunity_精神状态免疫.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_DamageLimiter_限伤系统.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_LevelTrigger_层级触发效果.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_RangeCounter_范围计数.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_WaterStriding_水面行走.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_Hovering_悬浮.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- InteractionWorkers 交互工作者 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="InteractionWorkers\InteractionWorker_DS_毒舌.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Interactions 社交互动\InteractionWorker_毒舌.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Items 物品 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Items\Apparel_神经接口插槽.cs" />
-    <Compile Include="Items\Item_特性复制剂.cs" />
-    <Compile Include="Items\Item_特性提取剂.cs" />
-    <Compile Include="Items\Item_特性提纯剂.cs" />
-    <Compile Include="Items\Item_特性数据包.cs" />
-    <Compile Include="Items\Item_特性磁盘.cs" />
-    <Compile Include="Items\Item_特性移除剂.cs" />
-    <Compile Include="Items\Item_特性突变剂.cs" />
-    <Compile Include="Items\Item_超凡特性提取剂.cs" />
-    <Compile Include="Items\Item_词条手册.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Apparel_NeuralInterfaceSlot_神经接口插槽.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitCopier_特性复制剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitsAccess_特性提取剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitPurifier_特性提纯剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitDataPack_特性数据包.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitDisk_特性磁盘.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitRemoval_特性移除剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitMutation_特性突变剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_ArchotechTraitsAccess_超凡特性提取剂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_GlossaryBook_词条手册.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- JobDrivers 工作驱动 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="JobDrivers\JobDriver_特性交互.cs" />
-    <Compile Include="JobDrivers\JobDriver_UpgradeIndexGeneBank.cs" />
+    <Compile Include="4 ContentDefs 内容定义\JobDrivers 任务驱动\JobDriver_特性交互.cs" />
+    <Compile Include="4 ContentDefs 内容定义\JobDrivers 任务驱动\JobDriver_UpgradeIndexGeneBank.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ModExtensions 模组扩展 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="ModExtensions\ModExtension_QING_ContinuousStage_连续层级扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_QING_HideInUI_内部状态隐藏.cs" />
-    <Compile Include="ModExtensions\ModExtension_QING_LevelStageFormula_层级公式扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_QING_MechCharger_充电站兼容.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitAbility特性能力扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitAttackEffect特性攻击效果.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitHediffImmunity特性健康状态免疫.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitHediff特性健康状态扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitMessage特性消息.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitMoodModifier_特性心情倍率.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitRitualEffect仪式效果扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitSacrificeEffect祭牲效果扩展.cs" />
-    <Compile Include="ModExtensions\ModExtension_TraitTitleEffect职位晋升扩展.cs" />
-    <Compile Include="ModExtensions\TraitRewardDefs通用奖励定义.cs" />
-    <Compile Include="ModExtensions\QING_TraitRewardExecutor通用奖励执行器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_ContinuousStage_连续层级扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_HideInUI_内部状态隐藏.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_LevelStageFormula_层级公式扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_MechCharger_充电站兼容.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitAbility_特性能力扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitAttackEffect_特性攻击效果.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitHediffImmunity_特性健康状态免疫.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitHediff_特性健康状态扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitMessage_特性消息.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitMoodModifier_特性心情倍率.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitRitualEffect_仪式效果扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitSacrificeEffect_祭牲效果扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitTitleEffect_职位晋升扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardDefs_通用奖励定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_通用奖励执行器.cs" />
 
     <!-- ModExtensions/HediffExtension -->
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_核心框架.cs" />
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_条件检查.cs" />
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_效果处理器.cs" />
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_Hediff应用.cs" />
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_Hediff移除与事件.cs" />
-    <Compile Include="ModExtensions\HediffExtension\TraitHediffRuntimeInstance_目标验证与校验.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_主框架.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_条件检查.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_效果处理器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_Hediff应用.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_Hediff移除与事件.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_目标验证与校验.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Patches 补丁 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Patches\Patch_事件监听器.cs" />
-    <Compile Include="Patches\Patch_仪式效果钩子.cs" />
-    <Compile Include="Patches\Patch_任务结束.cs" />
-    <Compile Include="Patches\Patch_职位晋升钩子.cs" />
-    <Compile Include="Patches\Patch_伤害乘数.cs" />
-    <Compile Include="Patches\Patch_嗜读者读书奖励.cs" />
-    <Compile Include="Patches\Patch_宏扫描中继.cs" />
-    <Compile Include="Patches\Patch_异类共情.cs" />
-    <Compile Include="Patches\Patch_强制染色覆盖.cs" />
-    <Compile Include="Patches\Patch_心智堡垒.cs" />
-    <Compile Include="Patches\Patch_技能描述补丁.cs" />
-    <Compile Include="Patches\Patch_技能遗忘速度.cs" />
-    <Compile Include="Patches\Patch_机械师网络羁绊.cs" />
-    <Compile Include="Patches\Patch_灵体捕手.cs" />
-    <Compile Include="Patches\Patch_特性心情统一修正.cs" />
-    <Compile Include="Patches\Patch_特性食物心情.cs" />
-    <Compile Include="Patches\Patch_特性健康状态免疫补丁.cs" />
-    <Compile Include="Patches\Patch_特性排序.cs" />
-    <Compile Include="Patches\Patch_特性遗传补丁.cs" />
-    <Compile Include="Patches\Patch_生体发电机输出.cs" />
-    <Compile Include="Patches\Patch_精神状态免疫补丁.cs" />
-    <Compile Include="Patches\Patch_肉仆.cs" />
-    <Compile Include="Patches\Patch_自然之灵羁绊.cs" />
-    <Compile Include="Patches\Patch_角色编辑器.cs" />
-    <Compile Include="Patches\Patch_负重倍率.cs" />
-    <Compile Include="Patches\Patch_部位血量乘数.cs" />
-    <Compile Include="Patches\Patch_研究完成发放说明书.cs" />
-    <Compile Include="Patches\Patch_限伤系统.cs" />
-    <Compile Include="Patches\Patch_旧存档迁移_鳞质革.cs" />
-    <Compile Include="Patches\Patch_技能列表空引用防护.cs" />
-    <Compile Include="Patches\Patch_武器特性空引用防御.cs" />
-    <Compile Include="Patches\Patch_兽耳屋勤工兼容.cs" />
-    <Compile Include="Patches\Patch_基因库动态容量.cs" />
-    <Compile Include="Patches\Patch_隐藏内部健康状态.cs" />
-    <Compile Include="Patches\Patch_水面行走.cs" />
-    <Compile Include="Patches\Patch_悬浮.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_事件监听器.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_仪式效果钩子.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_任务结束.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_职位晋升钩子.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_伤害乘数.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_嗜读者读书奖励.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_宏扫描中继.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_异类共情.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_强制染色覆盖.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_心智堡垒.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_技能描述.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_技能遗忘速度.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_机械师网络羁绊.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_灵体捕手.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性心情统一修正.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性食物心情.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性健康状态免疫.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性排序.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性遗传.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_生体发电机输出.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_精神状态免疫.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_肉仆.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_自然之灵羁绊.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_角色编辑器.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_负重倍率.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_部位血量乘数.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_研究完成发放说明书.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_限伤系统.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_旧存档迁移_鳞质革.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_技能列表空引用防护.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_武器特性空引用防御.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_兽耳屋勤工兼容.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_基因库动态容量.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="QuestNodes\QuestNode_增强囚犯.cs" />
-    <Compile Include="QuestNodes\QING_QuestNode_GetFaction_Advanced_高级派系选择节点.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_EnhancePrisoner_增强囚犯.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_GetFaction_Advanced_高级派系选择.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- SiteGenSteps 地图生成步骤（任务阵地） -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="SiteGenSteps\QING_GenStep_Outpost_Elite_精锐哨所生成器.cs" />
-    <Compile Include="SiteGenSteps\QING_GenStep_PrisonerCenter_中心监狱生成器.cs" />
-    <Compile Include="SiteGenSteps\QING_GenStep_PrisonerFog_监狱迷雾恢复生成器.cs" />
-    <Compile Include="SiteGenSteps\QING_EliteEquipmentUtility_精锐守卫装备工具.cs" />
-    <Compile Include="SiteGenSteps\QING_SitePartWorker_Turrets_炮塔翻倍工作器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\GenStep_Outpost_Elite_精锐哨所生成器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\GenStep_PrisonerCenter_中心监狱生成器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\GenStep_PrisonerFog_监狱迷雾恢复生成器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\EliteEquipmentUtility_精锐守卫装备工具.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\SitePartWorker_Turrets_炮塔翻倍工作器.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Recipes 配方 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Recipes\Recipe_活体采集手术.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Recipes 配方\Recipe_ExtractLiveData_活体采集手术.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Rituals 仪式 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Rituals\PsychicRitualDef_HumanSacrifice.cs" />
-    <Compile Include="Rituals\PsychicRitualWorker_HumanSacrifice.cs" />
-    <Compile Include="Rituals\RitualOutcomeEffectWorker_HumanSacrifice.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Rituals 仪式\PsychicRitualDef_HumanSacrifice_人祭仪式定义.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Rituals 仪式\PsychicRitualToil_HumanSacrifice_人祭仪轨.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Rituals 仪式\RitualOutcomeEffectWorker_HumanSacrifice_人祭结果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Shared 共享组件 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Shared\BondStageState.cs" />
-    <Compile Include="Shared\HediffComp_TraitSource_来源标记.cs" />
-    <Compile Include="Shared\ISelfManagedHediffComp_自管理接口.cs" />
-    <Compile Include="Shared\SelfManagedHediffConfigDef_自管理健康状态配置.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Bonds 羁绊\BondStageState_羁绊阶级状态.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Bonds 羁绊\HediffComp_TraitSource_来源标记.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Bonds 羁绊\ISelfManagedHediffComp_自管理接口.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Bonds 羁绊\SelfManagedHediffConfigDef_自管理健康状态配置.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Settings 设置 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Settings\ModSettings_AuthorNote_作者说明.cs" />
-    <Compile Include="Settings\ModSettings_General_通用设置.cs" />
-    <Compile Include="Settings\ModSettings_Helpers_设置辅助.cs" />
-    <Compile Include="Settings\ModSettings_Other_其他设置.cs" />
-    <Compile Include="Settings\ModSettings_Qing_模组设置.cs" />
-    <Compile Include="Settings\ModSettings_Traits_Data特性设置数据类.cs" />
-    <Compile Include="Settings\ModSettings_Traits_Main特性设置主方法.cs" />
-    <Compile Include="Settings\ModSettings_Traits_Operations特性设置操作.cs" />
-    <Compile Include="Settings\ModSettings_Traits_Row特性设置行绘制.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_AuthorNote_作者说明.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_General_通用设置.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Helpers_设置辅助.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Other_其他设置.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_模组设置.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Data_特性设置数据类.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Main_特性设置主方法.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Operations_特性设置操作.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Row_特性设置行绘制.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ShieldSystem 护盾系统 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="ShieldSystem\ShieldResourceStrategies.cs" />
-    <Compile Include="ShieldSystem\ShieldResourceStrategyFactory.cs" />
-    <Compile Include="ShieldSystem\ShieldResourceType.cs" />
+    <Compile Include="4 ContentDefs 内容定义\ShieldSystem 护盾系统\ShieldResourceStrategies_护盾资源策略集合.cs" />
+    <Compile Include="4 ContentDefs 内容定义\ShieldSystem 护盾系统\ShieldResourceStrategyFactory_护盾资源策略工厂.cs" />
+    <Compile Include="4 ContentDefs 内容定义\ShieldSystem 护盾系统\ShieldResourceType_护盾资源类型.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- StatParts 统计部件 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="StatParts\StatPart_持有者因子.cs" />
+    <Compile Include="4 ContentDefs 内容定义\StatParts 统计部件\StatPart_FactorFromHolder_持有者因子.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Stats 统计 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Stats\SkillForgetRateFactor_技能遗忘速度.cs" />
+    <Compile Include="4 ContentDefs 内容定义\StatParts 统计部件\SkillForgetRateFactor_技能遗忘速度.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ThoughtWorker 思想工作者 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="ThoughtWorker\ThoughtWorker_低温感知.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_元气看法.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_动物恐惧.cs" />
-    <Compile Include="Utilities\InjuryMemoryUtility_受伤记忆工具.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_嗜读者.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_季节感知.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_宏扫描中继.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_实体恐惧.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_山脉感知.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_弥达斯之心.cs" />
-    <Compile Include="Utilities\HeartSoft_KillHandler_心慈手软.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_情绪辐振.cs" />
-    <Compile Include="Patches\Patch_手术恐惧.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_执念看法.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_执念距离.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_机械师.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_死亡共鸣.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_毒舌.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_海洋感知.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_灵压.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_物质主义.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_独狼.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_眷雨者.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_群体意识.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_虔信.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_虚天同契.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_音乐共鸣.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_太空环境.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_高温感知.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_测试心情.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_服装品质心情.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_环保主义者.cs" />
-    <Compile Include="ThoughtWorker\ThoughtWorker_幸灾乐祸.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_LowTemperatureSensitive_低温感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_YQ_VitalityOpinion_元气看法.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_AnimalFear_动物恐惧.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\InjuryMemoryUtility_受伤记忆工具.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_BookwormReading_嗜读者.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_SeasonSensitive_季节感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_MacroScannerResonance_宏扫描中继.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_EntityFear_实体恐惧.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_MountainSensitive_山脉感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_MidasDesire_弥达斯之心.cs" />
+    <Compile Include="1 Utils 工具\Common 通用\HeartSoft_KillHandler_心慈手软.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_QXFZ_情绪辐振.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_手术恐惧.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_BJ_ObsessionOpinion_执念看法.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_BJ_Proximity_执念距离.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_MechanitorSensitive_机械师感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_DeathResonance_死亡共鸣.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_DS_Opinion_毒舌看法.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_SeaSensitive_海洋感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_Reiatsu_灵压.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_WZZY_Silver_物质主义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_LoneWolf_独狼.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_RainLover_眷雨者.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_GroupConsciousness_群体意识.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_QX_虔信.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_XuTianTongQi_虚天同契.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_ListeningTo_音乐共鸣.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_SpaceEnvironment_太空环境.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_HighTemperatureSensitive_高温感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_TestMood_测试心情.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_ApparelQualityMood_服装品质心情.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_Environmentalist_环保主义者.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_FollowingOtherMisfortune_幸灾乐祸.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- TraitRaritySystem 特性稀有度系统 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="TraitRaritySystem\RarityType.cs" />
-    <Compile Include="TraitRaritySystem\TraitColorLoader.cs" />
-    <Compile Include="TraitRaritySystem\TraitRarityListDef.cs" />
-    <Compile Include="TraitRaritySystem\TraitRarityDef.cs" />
-    <Compile Include="TraitRaritySystem\TraitRarityDefaultDef.cs" />
-    <Compile Include="TraitRaritySystem\TraitRarityExtension.cs" />
-    <Compile Include="TraitRaritySystem\TraitRarityDefCache.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\RarityType_稀有度类型.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitColorLoader_特性颜色加载器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityListDef_稀有度列表定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityDef_稀有度定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityDefaultDef_默认稀有度定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityExtension_稀有度扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityDefCache_稀有度缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Traits 特性定义 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Traits\特性 化学极乐.cs" />
-    <Compile Include="Traits\特性 听天由命.cs" />
-    <Compile Include="Traits\特性 巧夺天工.cs" />
-    <Compile Include="Traits\特性 技术融合.cs" />
-    <Compile Include="Traits\特性 数字幽灵.cs" />
-    <Compile Include="Traits\特性 死境循环.cs" />
-    <Compile Include="Traits\特性 毒舌.cs" />
-    <Compile Include="Traits\特性 盗窃癖.cs" />
-    <Compile Include="Traits\特性 污骸血脉.cs" />
-    <Compile Include="Traits\特性 温吞.cs" />
-    <Compile Include="Traits\特性 热络.cs" />
-    <Compile Include="Traits\特性 热心肠.cs" />
-    <Compile Include="Traits\特性 生体技师.cs" />
-    <Compile Include="Traits\特性 粗手粗脚.cs" />
-    <Compile Include="Traits\特性 红颜薄命.cs" />
-    <Compile Include="Traits\特性 老饕.cs" />
-    <Compile Include="Traits\特性 贵族子弟.cs" />
-    <Compile Include="Traits\特性 鸿图华构.cs" />
-    <Compile Include="Traits\特性 性瘾.cs" />
-    <Compile Include="Traits\特性 性冷淡.cs" />
-    <Compile Include="Traits\特性 不通情理.cs" />
-    <Compile Include="Traits\特性 无信者.cs" />
-    <Compile Include="Traits\特性 激进思想.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\ChemicalBlissUtility_化学极乐.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\NoEscapePatch_听天由命.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_巧夺天工.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TechnicalFusion_技术融合.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\DigitalGhostTrait_数字幽灵.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\DeathCyclePatcher_死境循环.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_DS_毒舌.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_DQP_盗窃癖.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\CompWuHaiXueMai_污骸血脉.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\HarmonyPatch_WT_温吞.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_ReLuo_热络.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_ReXinChang_热心肠.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_生体技师.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_粗手粗脚.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_红颜薄命.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_老饕.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_贵族子弟.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_鸿图华构.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_SexAddict_性瘾.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_Frigid_性冷淡.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_BuTongQingLi_不通情理.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_WuXinZhe_无信者.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_JiJinSiXiang_激进思想.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- UI 界面 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="UI\ColorUIUtility_Qing_颜色控制组件.cs" />
-    <Compile Include="UI\Gizmo_ShieldBar_护盾HUD.cs" />
-    <Compile Include="UI\Patch_ShieldRenderer_护盾渲染.cs" />
+    <Compile Include="5 UI 界面\Common 通用\ColorUIUtility_颜色控制组件.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Gizmo_ShieldBar_护盾HUD.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Patch_ShieldRenderer_护盾渲染.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Utilities 工具类 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Utilities\AbilityUtility_技能工具.cs" />
-    <Compile Include="Utilities\AcidErosionUtility_酸蚀工具.cs" />
-    <Compile Include="Utilities\BuildingLinkUtility_建筑联动工具.cs" />
-    <Compile Include="Utilities\LogUtil_日志工具.cs" />
-    <Compile Include="Utilities\MPSafeRandom_联机兼容随机数.cs" />
-    <Compile Include="Utilities\MarkdownRenderer_Markdown渲染器.cs" />
-    <Compile Include="Utilities\MessageSystem_Qing_消息系统.cs" />
-    <Compile Include="Utilities\ModDetectionUtility_模组检测工具.cs" />
-    <Compile Include="Utilities\PawnSafetyUtility_Pawn安全工具.cs" />
-    <Compile Include="Utilities\StackLimitFixer_堆叠限制修复.cs" />
-    <Compile Include="Utilities\TraitAbilityUtility_特性能力工具.cs" />
-    <Compile Include="Utilities\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
-    <Compile Include="Utilities\TraitHediffUtility_特性健康状态工具.cs" />
-    <Compile Include="Utilities\ImmunityUtility_免疫工具类.cs" />
-    <Compile Include="Utilities\TranslationFormatUtility_翻译格式化工具.cs" />
-    <Compile Include="Utilities\QING_TerrainUtility_水域地形工具.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\AbilityUtility_技能工具.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\AcidErosionUtility_酸蚀工具.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\BuildingLinkUtility_建筑联动工具.cs" />
+    <Compile Include="1 Utils 工具\Logging 日志与诊断\LogUtil_日志工具.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\MPSafeRandom_联机兼容随机数.cs" />
+    <Compile Include="1 Utils 工具\TerrainVisual 地形与视觉\MarkdownRenderer_Markdown渲染器.cs" />
+    <Compile Include="1 Utils 工具\Logging 日志与诊断\MessageSystem_消息系统.cs" />
+    <Compile Include="1 Utils 工具\Detection 检测\ModDetectionUtility_模组检测工具.cs" />
+    <Compile Include="1 Utils 工具\Detection 检测\PawnSafetyUtility_Pawn安全工具.cs" />
+    <Compile Include="1 Utils 工具\Common 通用\StackLimitFixer_堆叠限制修复.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\TraitAbilityUtility_特性能力工具.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Visual 视觉\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\TraitHediffUtility_特性健康状态工具.cs" />
+    <Compile Include="1 Utils 工具\Common 通用\ImmunityUtility_免疫工具.cs" />
+    <Compile Include="1 Utils 工具\Text 文本\TranslationFormatUtility_翻译格式化工具.cs" />
+    <Compile Include="1 Utils 工具\TerrainVisual 地形与视觉\TerrainUtility_水域地形工具.cs" />
 
   
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Windows 窗口 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="Windows\Dialog_ColorPresetList_颜色预设对话框.cs" />
-    <Compile Include="Windows\Dialog_RarityColorPicker_稀有度颜色选择对话框.cs" />
-    <Compile Include="Windows\Dialog_RaritySelector_稀有度选择对话框.cs" />
-    <Compile Include="Windows\Dialog_SkillSelect_技能选择对话框.cs" />
-    <Compile Include="Windows\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
-    <Compile Include="Windows\Dialog_TraitSelect_特性选择对话框.cs" />
-    <Compile Include="Windows\Window_QingBase_通用窗口基类.cs" />
-    <Compile Include="Windows\Window_TraitTradeStation_贸易窗口.cs" />
-    <Compile Include="Windows\Window_GlossaryBook_词条手册窗口.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_ColorPresetList_颜色预设对话框.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_RarityColorPicker_稀有度颜色选择对话框.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_RaritySelector_稀有度选择对话框.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_SkillSelect_技能选择对话框.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
+    <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitSelect_特性选择对话框.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_QingBase_通用窗口基类.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_TraitTradeStation_贸易窗口.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_GlossaryBook_词条手册窗口.cs" />
 
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

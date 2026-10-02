@@ -176,8 +176,15 @@ namespace QING_Storytellers
                     }
                 }
 
-                // 移除所有Ability能力，防止无限复制
-                clone.abilities?.abilities.Clear();
+                // 移除所有能力，防止分身再次使用「自我复制」形成指数级增长
+                // 修复：补上 null 脏数据清理与缓存失效通知，与技能版分身 CompAbilityEffect_SelfClone 保持一致
+                //   （直接 Clear() 不会使 AllAbilitiesForReading 的缓存失效，可能残留引用导致分身仍能施法）
+                if (clone.abilities?.abilities != null)
+                {
+                    clone.abilities.abilities.RemoveAll(a => a == null);
+                    clone.abilities.abilities.Clear();
+                    clone.abilities.Notify_TemporaryAbilitiesChanged();
+                }
 
                 // 移除负面hediff
                 if (clone.health != null && clone.health.hediffSet != null)
@@ -273,12 +280,27 @@ namespace QING_Storytellers
 
         /// <summary>
         /// 后处理克隆体
+        /// 修复：补齐「克隆体标记」步骤，与技能版分身 CompAbilityEffect_SelfClone.PostProcessClone 行为对齐。
+        /// 原缺陷：回声瓶分身没有被登记进 ClonePawnIDs，导致
+        ///   GameComponent_HediffExtension.EnsureAllPawnAbilities() 每 60 tick 会重新给分身赋予特性能力
+        ///   （分身由原版复制器生成，story.traits 已被一并复制，因此它带着和本体一样的特性），
+        ///   其中就包含「自我复制」，于是清空能力的努力被抵消，分身可以继续复制、复制体再复制，形成指数级增长。
+        /// 标记会在 QING_EchoCloneDuration 上的 HediffComp_CloneDuration 到期销毁分身时自动清除。
         /// </summary>
         private void PostProcessClone(Pawn original, Pawn clone)
         {
+            // 防御：调用方虽已判空，此处仍做一次保护，避免克隆失败时写出空引用
+            if (clone == null)
+                return;
+
             clone.Notify_DuplicatedFrom(original);
             clone.Drawer.renderer.SetAllGraphicsDirty();
             clone.Notify_DisabledWorkTypesChanged();
+
+            // 标记为克隆体：特性能力赋予逻辑（GameComponent_HediffExtension）与特性能力工具
+            // （TraitAbilityUtility）都会跳过该标记，从而避免分身重新获得特性能力。
+            // 使用全限定名是因为本文件位于 QING_Storytellers 命名空间，未引入 QING_Traits。
+            QING_Traits.CompAbilityEffect_SelfClone.ClonePawnIDs.Add(clone.thingIDNumber);
         }
 
         /// <summary>

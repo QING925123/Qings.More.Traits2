@@ -43,7 +43,7 @@ Visitor_Neolithic_Standard 新部落访客
       <value>
       <li Class="StockGenerator_SingleDef">
         <thingDef>QING_TraitModificationData</thingDef>
-        <countRange>5~25</countRange>
+        <countRange>12~18</countRange>
       </li>
       </value>
     </match>
@@ -53,7 +53,7 @@ Visitor_Neolithic_Standard 新部落访客
         <stockGenerators>
           <li Class="StockGenerator_SingleDef">
             <thingDef>QING_TraitModificationData</thingDef>
-            <countRange>5~25</countRange>
+            <countRange>12~18</countRange>
           </li>
         </stockGenerators>
       </value>
@@ -169,7 +169,7 @@ Visitor_Neolithic_Standard 新部落访客
       <value>
         <li Class="StockGenerator_SingleDef">
           <thingDef>QING_TraitModificationData</thingDef>
-          <countRange>5~25</countRange>
+          <countRange>12~18</countRange>
         </li>
       </value>
     </match>
@@ -179,7 +179,7 @@ Visitor_Neolithic_Standard 新部落访客
         <stockGenerators>
           <li Class="StockGenerator_SingleDef">
             <thingDef>QING_TraitModificationData</thingDef>
-            <countRange>5~25</countRange>
+            <countRange>12~18</countRange>
           </li>
         </stockGenerators>
       </value>

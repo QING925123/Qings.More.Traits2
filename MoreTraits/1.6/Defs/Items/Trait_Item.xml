@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
+	<!--
+	  物品配置速查 · 需求 → 原版手段对照（均为原版机制）
+	  ── 贸易字段（ThingDef）
+	  商队卖给你: tradeability=Buyable/All   玩家卖给商队: Sellable/All   禁交易: None
+	  ※ Sellable=玩家卖给商人；Buyable=商人卖给你（语义反直觉）
+	  商人货架(卖给玩家): tradeTags=ExoticMisc(稀有杂项)/Artifact(神器)/Serum(血清)
+	  商人收购(玩家卖出): tradeTags=UtilitySpecial；普通物品另靠 BuyExpensiveSimple(单价≥15 且非武器/衣物/药品)
+	  进宝箱/奖励/掉落: thingSetMakerTags=RewardStandardHighFreq(高频)/MidFreq(中频)/LowFreq(低频)/TradeShipExotic(贸易船)
+	  按大类抓货: thingCategories(Drugs/ResourcesRaw)   不进商队: PlayerAcquirable=false
+	  ※ 商队"卖几个"由 TraderKindDef 的 StockGenerator 决定，写不进物品本身，只能在 Patches 里补
+	  ※ MechSerumBase 子类已自带 techLevel=Ultra 与 tradeTags=ExoticMisc；XML 列表是追加式继承，
+	    所以子物品声明 tradeTags 时必须写 Inherit="false" 覆盖，否则会出现重复的 ExoticMisc
+	  ── 本项目特性等级（rarity 取值）
+	  B劣等 -30% / N普通 无 / R稀有 +30% / SR史诗 +60% / SSR传说 +100% / UR异常 +150%
+	-->
 	<!-- 特性修饰数据 -->
 	<ThingDef ParentName="ResourceBase">
 		<defName>QING_TraitModificationData</defName>
@@ -22,6 +37,8 @@
 		</thingCategories>
 
 		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
+		<!-- 稀有度标签：有意留空 —— 普通原料，靠 thingCategories=ResourcesRaw 大类 + Qing_Patches.xml 补丁进批发商 -->
 
 	</ThingDef>
 	
@@ -47,6 +64,8 @@
 		</thingCategories>
 
 		<tradeability>None</tradeability>
+		<!-- 贸易行为：None=完全禁交易（mod 内部中间产物，不进任何商人货架） -->
+		<!-- 稀有度标签：有意留空（不可交易物品无需标签） -->
 
 	</ThingDef>
 	
@@ -69,12 +88,17 @@
 			<li>Drugs</li>
 		</thingCategories>
 		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
 		</thingSetMakerTags>
-		<tradeTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
 			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
 			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
 		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Usable">
@@ -114,10 +138,14 @@
 		<tradeability>All</tradeability>
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
 		</thingSetMakerTags>
-		<tradeTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
 			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
 			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
 		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Usable">
@@ -154,6 +182,19 @@
 		<thingCategories>
 			<li>Drugs</li>
 		</thingCategories>
+		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出（父类 MechSerumBase 未定义，此处显式补齐） -->
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Usable">
 				<useJob>UseItem</useJob>
@@ -189,9 +230,20 @@
 			<li>Drugs</li>
 		</thingCategories>
 		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
 		<thingSetMakerTags>
 			<li>RewardStandardMidFreq</li>
+			<!-- 任务奖励池：中频 -->
 		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+			<li>Artifact</li>
+			<!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+		</tradeTags>
 
 		<comps>
 			<li Class="CompProperties_Usable">
@@ -229,12 +281,17 @@
 			<li>Drugs</li>
 		</thingCategories>
 		<tradeability>Buyable</tradeability>
+		<!-- 贸易行为：Buyable=仅商人卖给你（玩家不能卖给它），保持原设计 -->
 		<thingSetMakerTags>
 			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
 		</thingSetMakerTags>
-		<tradeTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
 			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
 			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买（受 tradeability=Buyable 限制，玩家不可卖出） -->
 		</tradeTags>
 		<comps>
 			<li Class="CompProperties_Usable">
@@ -282,13 +339,19 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
     <thingSetMakerTags>
       <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
       <li>TradeShipExotic</li>
+      <!-- 贸易船稀有品池 -->
     </thingSetMakerTags>
-    <tradeTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
       <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
       <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
     </tradeTags>
 
     <comps>
@@ -343,6 +406,16 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -396,7 +469,16 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -450,7 +532,18 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买（R 级起让玩家可回售） -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -504,7 +597,20 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardMidFreq</li>
+      <!-- 任务奖励池：中频 -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -558,7 +664,20 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -612,7 +731,20 @@
     </thingCategories>
 
     <tradeability>All</tradeability>
-
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
 
     <comps>
       <li Class="QING_Traits.CompProperties_TraitDataPack">
@@ -660,9 +792,13 @@
     <thingCategories>
       <li>ResourcesRaw</li>
     </thingCategories>
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出（父类 ResourceBase 未定义，此处显式补齐） -->
     <tradeTags>
       <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售（保持原设计） -->
     </tradeTags>
+    <!-- 奖励池标签：有意留空 —— 普通原料，不进任务奖励池 -->
   </ThingDef>
 
   <!-- 特性提纯剂 - 用于诱导特性数据包升级的催化剂，也可对角色使用移除所有特性并给予一个R级特性 -->
@@ -688,9 +824,17 @@
       <li>Drugs</li>
     </thingCategories>
     <tradeability>All</tradeability>
-    <tradeTags>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
       <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
       <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
     </tradeTags>
     <comps>
       <li Class="CompProperties_Usable">
