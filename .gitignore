@@ -26,12 +26,8 @@ Desktop.ini
 *.log
 
 # Project
-source/TempProject/bin/
-source/TempProject/obj/
 source/bin/
 source/obj/
-sourceStoryteller/bin/
-sourceStoryteller/obj/
 /参考文档
 
 # 参考Mod源码（不属于本项目）
@@ -46,3 +42,6 @@ build_errors.txt
 
 # 编辑器配置
 .vscode/
+
+# 备份文件（归档目录中的 .bak 仅保留在本地，不纳入版本库）
+*.bak

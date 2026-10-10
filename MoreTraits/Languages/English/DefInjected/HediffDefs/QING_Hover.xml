@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 身体仿佛摆脱了地形的束缚，无论踩在泥沼、雪原还是碎石上，脚步都不再被拖慢。 -->
+	<QING_Hediff_Hovering.description>Their body seems freed from the terrain beneath it. Whether wading through mire, snow or rubble, their steps are no longer dragged down.</QING_Hediff_Hovering.description>
+	<!-- EN: 悬浮 -->
+	<QING_Hediff_Hovering.label>Hovering</QING_Hediff_Hovering.label>
+</LanguageData>

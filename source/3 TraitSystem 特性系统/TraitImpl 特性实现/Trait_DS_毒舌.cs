@@ -3,6 +3,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using System.Reflection;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -35,6 +36,7 @@ namespace QING_Traits
         /// 每次挖苦别人获得+1心情，持续6小时，最多叠加5次
         /// </summary>
         [HarmonyPatch(typeof(Pawn_InteractionsTracker), "TryInteractRandomly")]
+        [QingPatchOwner("Trait")]
         public static class Pawn_InteractionsTracker_TryInteractRandomly_Patch
         {
             public static void Postfix(Pawn_InteractionsTracker __instance, bool __result)

@@ -336,13 +336,16 @@ namespace QING_Traits
 
         /// <summary>
         /// 「最大限伤」触发时的飘字内容
+        /// 留空（默认）即回退到 Keyed 翻译 key QING_DamageLimiter_Mote_MaxLimit，
+        /// 由 HediffComp_DamageLimiter.InternalOnMaxLimited 的空值分支处理
         /// </summary>
-        public string moteTextMax = "最大限伤";
+        public string moteTextMax = null;
 
         /// <summary>
         /// 「最小限伤」触发时的飘字内容
+        /// 留空（默认）即回退到 Keyed 翻译 key QING_DamageLimiter_Mote_MinLimit
         /// </summary>
-        public string moteTextMin = "最小限伤";
+        public string moteTextMin = null;
 
         /// <summary>
         /// 次数渐进恢复 +1 时是否飘字
@@ -352,8 +355,9 @@ namespace QING_Traits
 
         /// <summary>
         /// 次数渐进恢复飘字内容（{0}会替换为恢复后的剩余次数）
+        /// 留空（默认）即回退到 Keyed 翻译 key QING_DamageLimiter_Mote_ChargeRecovery
         /// </summary>
-        public string moteTextChargeRecovery = "次数+1";
+        public string moteTextChargeRecovery = null;
 
         /// <summary>
         /// 默认构造：告诉 RimWorld 这个 Props 对应哪个 Comp 类

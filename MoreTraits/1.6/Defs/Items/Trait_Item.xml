@@ -851,5 +851,61 @@
       <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier"/>
     </comps>
   </ThingDef>
+
+  <!-- 分子重组枪 - 抽取目标全部特性并永久移除目标；二次使用注入特性后销毁；不可交易，仅出现在低频奖励池 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_MolecularReassemblyGun</defName>
+    <label>分子重组枪</label>
+    <description>一件将物质解构与重组技术发挥到极致的实验性武器。对目标扣下扳机后，它会将目标的全部特性模板完整解析并封存进枪内的数据核心，随后目标的身体结构将被彻底拆解移除——这不是死亡，而是存在层面的抹除。再次对另一名角色扣下扳机，可将封存的全部特性连同技能加成与附加热情一并注入其体内；注入完成后枪体因数据过载而永久损毁。对盟友使用会被视为敌对行为。</description>
+
+    <graphicData>
+      <texPath>Things/MolecularReassemblyGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>6000</MarketValue>
+      <Mass>1.0</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>None</tradeability>
+    <!-- 贸易行为：None=完全不可交易（买入/卖出均禁止） -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（最稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：清空父类 MechSerumBase 的 ExoticMisc，配合 tradeability=None 彻底禁交易 -->
+    </tradeTags>
+
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompMolecularReassemblyGun</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_MolecularReassemblyGun">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+      </li>
+    </comps>
+  </ThingDef>
   
 </Defs>

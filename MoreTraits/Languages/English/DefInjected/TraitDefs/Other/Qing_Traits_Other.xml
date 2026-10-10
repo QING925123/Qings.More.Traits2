@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 用于特殊场景的测试特性，通常用于测试新的机制或者词条，一般不可通过常规手段获得，也不推荐任何人主动添加，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_CSTX.degreeDatas.0.description>A test trait for special cases, generally used to test new mechanics or entries. Not normally obtainable, and not recommended for anyone to add deliberately. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_CSTX.degreeDatas.0.description>
+	<!-- EN: 测试特性 -->
+	<QING_CSTX.degreeDatas.0.label>Test Trait</QING_CSTX.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#8B8989›劣等‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_B.degreeDatas.0.description>A blank &lt;color=#8B8989&gt;Poor&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_B.degreeDatas.0.description>
+	<!-- EN: 空白特性•劣等 -->
+	<QING_KB_B.degreeDatas.0.label>Blank Trait • Poor</QING_KB_B.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#FFFFFF›普通‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_N.degreeDatas.0.description>A blank &lt;color=#FFFFFF&gt;Normal&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_N.degreeDatas.0.description>
+	<!-- EN: 空白特性•普通 -->
+	<QING_KB_N.degreeDatas.0.label>Blank Trait • Normal</QING_KB_N.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#459ef7›稀有‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_R.degreeDatas.0.description>A blank &lt;color=#459ef7&gt;Rare&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_R.degreeDatas.0.description>
+	<!-- EN: 空白特性•稀有 -->
+	<QING_KB_R.degreeDatas.0.label>Blank Trait • Rare</QING_KB_R.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#9c4fd6›史诗‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_SR.degreeDatas.0.description>A blank &lt;color=#9c4fd6&gt;Epic&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_SR.degreeDatas.0.description>
+	<!-- EN: 空白特性•史诗 -->
+	<QING_KB_SR.degreeDatas.0.label>Blank Trait • Epic</QING_KB_SR.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#FFA500›传说‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_SSR.degreeDatas.0.description>A blank &lt;color=#FFA500&gt;Legendary&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_SSR.degreeDatas.0.description>
+	<!-- EN: 空白特性•传说 -->
+	<QING_KB_SSR.degreeDatas.0.label>Blank Trait • Legendary</QING_KB_SSR.degreeDatas.0.label>
+	<!-- EN: 用于特殊场景的空白‹color=#d93830›异常‹/color›特性，一般不可通过常规手段获得，通常而言继承所属级别的稀有度与价值区间，但自然刷新率为0.
+                 -->
+	<QING_KB_UR.degreeDatas.0.description>A blank &lt;color=#d93830&gt;Anomalous&lt;/color&gt; trait for special cases. Not normally obtainable. It inherits the rarity and value range of its tier, but its natural spawn rate is 0.</QING_KB_UR.degreeDatas.0.description>
+	<!-- EN: 空白特性•异常 -->
+	<QING_KB_UR.degreeDatas.0.label>Blank Trait • Anomalous</QING_KB_UR.degreeDatas.0.label>
+</LanguageData>

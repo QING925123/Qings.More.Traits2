@@ -161,7 +161,9 @@ namespace QING_Traits
             Apparel_NeuralInterfaceSlot slot = GetSlot();
             if (slot == null) return;
 
-            string traitLabel = "无";
+            // 玩家可见：该文本会作为参数塞进 QING_Resonance_ConfirmEject 的确认框，
+            // 因此本身也必须走翻译 key，否则英文玩家会看到「无」
+            string traitLabel = "QING_Resonance_NoneLabel".Translate();
             if (!slot.IsEmpty)
             {
                 TraitDegreeData data = slot.traitDef.DataAtDegree(slot.traitDegree);
@@ -173,7 +175,9 @@ namespace QING_Traits
                 () =>
                 {
                     StopBroadcasting();
-                    this.innerContainer.TryDropAll(this.InteractionCell, this.Map, ThingPlaceMode.Near);
+                    // 已移除操作点：InteractionCell 在无操作点时会动态解析相邻格，此处统一改为建筑格，
+                    // 配合 ThingPlaceMode.Near 自动向外寻找合法落点，保证任意方向弹出都不丢东西
+                    this.innerContainer.TryDropAll(this.Position, this.Map, ThingPlaceMode.Near);
                     this.lastEjectTick = Find.TickManager.TicksGame;
                     this.isBroadcasting = false;
                     ClearActiveTraitData();
@@ -548,9 +552,11 @@ namespace QING_Traits
                 foreach (Pawn p in this.Map.mapPawns.FreeColonistsSpawned)
                 {
                     if (p == null || p.Dead || p.Downed) continue;
-                    // HaulToContainer 需要小人既能到取货点（slot），也能到放货点（this 容器建筑的交互格）
+                    // HaulToContainer 需要小人既能到取货点（slot），也能到放货点（本建筑）
                     bool canReachSlot = p.CanReach(slot, PathEndMode.ClosestTouch, Danger.Deadly);
-                    bool canReachContainer = p.CanReach(this, PathEndMode.InteractionCell, Danger.Deadly);
+                    // 已移除操作点：可达性判定改为 Touch（任意相邻格即可），
+                    // 与 JobDriver_HaulToContainer 内部的 PathEndMode.Touch 保持一致
+                    bool canReachContainer = p.CanReach(this, PathEndMode.Touch, Danger.Deadly);
                     bool canReserveSlot = p.CanReserve(slot, 1, -1, null, false);
                     bool canReserveContainer = p.CanReserve(this, 1, -1, null, false);
                     if (canReachSlot && canReachContainer && canReserveSlot && canReserveContainer)

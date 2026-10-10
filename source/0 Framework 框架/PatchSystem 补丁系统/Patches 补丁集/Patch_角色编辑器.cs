@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -24,7 +24,16 @@ namespace QING_Traits
         /// </summary>
         static CharacterEditorPatch()
         {
-            var harmony = new Harmony("QING.Traits.CharacterEditorPatch");
+            // 走总线申请分线通道：目标类型来自 Character Editor 模组，
+            // 运行时才能确定其是否在场，属于外部 Mod 兼容场景。
+            // 通道 ID 已由 "QING.Traits.CharacterEditorPatch" 对齐为
+            // "QING_Traits.CharacterEditorPatch"，与同一目标 Mod 的另一条通道
+            // QING_Traits.CharacterEditorMessagePatch 前缀统一。
+            var harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                "QING_Traits.CharacterEditorPatch",
+                QING_Traits.PatchSystem.PatchFallbackReason.ExternalModCompat,
+                "Patch_角色编辑器.cs",
+                "CharacterEditor");
 
             try
             {

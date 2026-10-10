@@ -80,7 +80,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (context.Pawn.mechanitor != null)
             {
-                context.ResultDetail = "角色是机械师";
                 return true;
             }
             return false;
@@ -93,7 +92,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (context.Pawn.mechanitor == null)
             {
-                context.ResultDetail = "角色不是机械师";
                 return true;
             }
             return false;
@@ -110,7 +108,6 @@ namespace QING_Traits.ConditionCheckers
             // 检查是否使用了带宽（表示有控制的机械体）
             if (context.Pawn.mechanitor.UsedBandwidth > 0)
             {
-                context.ResultDetail = $"角色拥有控制的机械体（使用带宽: {context.Pawn.mechanitor.UsedBandwidth}）";
                 return true;
             }
 
@@ -129,7 +126,6 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn.mechanitor.TotalBandwidth > context.Pawn.mechanitor.UsedBandwidth)
             {
                 float availableBandwidth = context.Pawn.mechanitor.TotalBandwidth - context.Pawn.mechanitor.UsedBandwidth;
-                context.ResultDetail = $"角色可以控制更多机械体（可用带宽: {availableBandwidth}）";
                 return true;
             }
 

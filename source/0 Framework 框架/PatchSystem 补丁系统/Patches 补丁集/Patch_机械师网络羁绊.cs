@@ -5,6 +5,8 @@ using Verse;
 using System.Text;
 using System.Collections.Generic;
 using System.Reflection;
+using QING_Traits.PatchSystem;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -33,6 +35,59 @@ namespace QING_Traits
             }
             catch { }
         }
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// 缓存管理器单例（供 CacheRegistry 通过反射发现）
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "MechanistNetworkNotify";
+
+            public override int ItemCount => pawnsNotified.Count + pawnsEverReachedMax.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 两个集合存的都是 Pawn.thingIDNumber（本存档内唯一）
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：142 —— Pawn 级通知标记，须在羁绊扫描缓存（120）之后清
+            /// </summary>
+            public override int ClearPriority => 142;
+
+            /// <summary>
+            /// 状态存储型：这两个集合是「通知去重记号」，不是缓存查找结果，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空机械师网络共鸣的通知去重记号
+        ///
+        /// 为什么必须清：
+        /// 两个集合按 Pawn.thingIDNumber 记录「已推送过共鸣通知」/「曾经达到过满强度」，
+        /// 而 thingIDNumber 只在单个存档内唯一 —— 新开一档或读档后，
+        /// 新 Pawn 的 ID 会与旧记录重合，导致：
+        ///   pawnsNotified 撞号 → 该 Pawn 永远收不到共鸣提示（通知静默失效）；
+        ///   pawnsEverReachedMax 撞号 → 该 Pawn 被当成「已经提示过一次」，同样收不到提示。
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// </summary>
+        public static void ClearAll()
+        {
+            pawnsNotified.Clear();
+            pawnsEverReachedMax.Clear();
+        }
     }
 
     // 删除MechanistNetworkResonance_EMPTick_Patch类，因为已经有AddHediff补丁在处理EMP免疫
@@ -43,6 +98,7 @@ namespace QING_Traits
     [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff", [
         typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)
     ])]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetworkResonance_EMPAdd_Patch
     {
         // 缓存Hediff定义
@@ -137,6 +193,7 @@ namespace QING_Traits
 
     // 工具提示补丁，在健康面板显示EMP免疫信息
     [HarmonyPatch(typeof(HealthCardUtility), "GetTooltip")]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetworkResonance_Tooltip_Patch
     {
         // 羁绊 DefName 常量
@@ -177,6 +234,7 @@ namespace QING_Traits
 
     // 主要补丁：当状态达到100%时给予视觉反馈（只显示一次）
     [HarmonyPatch(typeof(Hediff), "Severity", MethodType.Setter)]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetworkResonance_SeverityChange_Patch
     {
         // 缓存Hediff定义
@@ -241,6 +299,7 @@ namespace QING_Traits
 
     // 额外补丁：当Pawn死亡或状态移除时清理缓存
     [HarmonyPatch(typeof(Pawn_HealthTracker), "RemoveHediff")]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetworkResonance_HediffRemoved_Patch
     {
         // 缓存Hediff定义
@@ -286,6 +345,7 @@ namespace QING_Traits
     /// 这是EMP免疫的主要实现方式
     /// </summary>
     [HarmonyPatch(typeof(HediffComp_ReactOnDamage), "Notify_PawnPostApplyDamage")]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetwork_ReactOnDamage_Patch
     {
         // 羁绊 DefName 常量
@@ -335,6 +395,7 @@ namespace QING_Traits
     /// 补丁6：阻止EMP伤害触发眩晕效果
     /// </summary>
     [HarmonyPatch(typeof(StunHandler), "Notify_DamageApplied")]
+    [QingPatchOwner("Hediff")]
     public static class MechanistNetwork_StunHandler_Patch
     {
         // 羁绊 DefName 常量

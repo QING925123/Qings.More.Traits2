@@ -26,7 +26,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnTime_" + CheckMode.ToString();
 
-        public override string Label => $"时间检测: {CheckMode}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 

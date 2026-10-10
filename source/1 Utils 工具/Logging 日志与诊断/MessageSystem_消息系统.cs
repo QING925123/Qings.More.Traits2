@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -178,7 +178,13 @@ namespace QING_Traits
                     var addTraitMethod = AccessTools.Method(traitToolType, "AddTrait");
                     if (addTraitMethod != null)
                     {
-                        new Harmony("QING_Traits.CharacterEditorMessagePatch").Patch(
+                        // 走总线申请分线通道：目标类型来自 Character Editor 模组，
+                        // 运行时才能确定其是否在场，属于外部 Mod 兼容场景
+                        QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                            "QING_Traits.CharacterEditorMessagePatch",
+                            QING_Traits.PatchSystem.PatchFallbackReason.ExternalModCompat,
+                            "MessageSystem_消息系统.cs",
+                            "CharacterEditor").Patch(
                             original: addTraitMethod,
                             postfix: new HarmonyMethod(typeof(CharacterEditorCompatibilityPatch), nameof(AddTrait_Postfix))
                         );

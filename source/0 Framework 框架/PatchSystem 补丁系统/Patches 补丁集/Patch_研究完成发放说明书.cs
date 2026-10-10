@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -11,6 +12,7 @@ namespace QING_Traits
     /// 因为科技研究无法退回，所以只需监听一次 FinishProject 调用即可避免重复发放。
     /// </summary>
     [HarmonyPatch(typeof(ResearchManager), nameof(ResearchManager.FinishProject))]
+    [QingPatchOwner("Event")]
     internal static class Patch_研究完成发放说明书
     {
         /// <summary>

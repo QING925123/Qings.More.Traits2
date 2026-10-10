@@ -31,10 +31,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnSick";
 
-        public override string Label => "生病状态检测";
-
-        public override string Description => "检测Pawn是否处于生病状态（拥有疾病类健康状态）";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -57,7 +53,6 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (isSick)
                     {
-                        context.ResultDetail = "Pawn生病中";
                         return true;
                     }
                     return false;
@@ -66,7 +61,6 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (!isSick)
                     {
-                        context.ResultDetail = "Pawn健康状态良好";
                         return true;
                     }
                     return false;
@@ -86,7 +80,6 @@ namespace QING_Traits.ConditionCheckers
 
                     if (RequireSick)
                     {
-                        context.ResultDetail = $"Pawn生病中: {hediff.def.label} (严重度: {hediff.Severity:F2})";
                         return true;
                     }
                 }
@@ -96,7 +89,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (sickHediffs.Count == 0)
                 {
-                    context.ResultDetail = "Pawn健康状态良好";
                     return true;
                 }
                 return false;

@@ -49,10 +49,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnSpaceHabitat";
 
-        public override string Label => "太空环境检测";
-
-        public override string Description => "检测Pawn是否在太空/轨道环境（Odyssey DLC）";
-
         public override CheckFrequency Frequency => CheckFrequency.Custom;
 
         /// <summary>
@@ -73,13 +69,11 @@ namespace QING_Traits.ConditionCheckers
             // Odyssey DLC引入了重力舰和轨道栖息地系统
             if (!ModsConfig.OdysseyActive)
             {
-                context.ResultDetail = "Odyssey DLC未激活，无法检测太空环境";
                 return false;
             }
 
             if (context.Pawn?.Map == null)
             {
-                context.ResultDetail = "Pawn不在任何地图上";
                 return false;
             }
 
@@ -95,7 +89,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (biome == null)
             {
-                context.ResultDetail = "地图没有biome定义";
                 return false;
             }
 
@@ -117,19 +110,15 @@ namespace QING_Traits.ConditionCheckers
                 case SpaceCheckMode.InSpace:
                     if (isInSpace)
                     {
-                        context.ResultDetail = $"Pawn在太空环境（biome: {biomeName})";
                         return true;
                     }
-                    context.ResultDetail = $"Pawn在地表环境（biome: {biomeName})";
                     return false;
 
                 case SpaceCheckMode.OnSurface:
                     if (!isInSpace)
                     {
-                        context.ResultDetail = $"Pawn在地表环境（biome: {biomeName})";
                         return true;
                     }
-                    context.ResultDetail = $"Pawn在太空环境（biome: {biomeName})";
                     return false;
 
                 default:

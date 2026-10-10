@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.QING_TradeEntryDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 兑换超凡基因胶囊 -->
+	<QING_Trade_ArchiteCapsule.label>Exchange: Archite Gene Capsule</QING_Trade_ArchiteCapsule.label>
+	<!-- EN: 兑换超凡特性提取剂 -->
+	<QING_Trade_ArchotechTraitExtractor.label>Exchange: Archotech Trait Extractor</QING_Trade_ArchotechTraitExtractor.label>
+	<!-- EN: 兑换布料 x500 -->
+	<QING_Trade_Cloth_500.label>Exchange: Cloth x500</QING_Trade_Cloth_500.label>
+	<!-- EN: 兑换零部件 x10 -->
+	<QING_Trade_ComponentIndustrial_10.label>Exchange: Components x10</QING_Trade_ComponentIndustrial_10.label>
+	<!-- EN: 兑换高级零部件 x5 -->
+	<QING_Trade_ComponentSpacer_5.label>Exchange: Advanced Components x5</QING_Trade_ComponentSpacer_5.label>
+	<!-- EN: 兑换黄金 x100 -->
+	<QING_Trade_Gold_100.label>Exchange: Gold x100</QING_Trade_Gold_100.label>
+	<!-- EN: 兑换治愈机械液 -->
+	<QING_Trade_HealerMechSerum.label>Exchange: Healer Mech Serum</QING_Trade_HealerMechSerum.label>
+	<!-- EN: 兑换超织物 x100 -->
+	<QING_Trade_Hyperweave_100.label>Exchange: Hyperweave x100</QING_Trade_Hyperweave_100.label>
+	<!-- EN: 兑换翡翠 x100 -->
+	<QING_Trade_Jade_100.label>Exchange: Jade x100</QING_Trade_Jade_100.label>
+	<!-- EN: 兑换包装生存食品 x20 -->
+	<QING_Trade_MealSurvivalPack_20.label>Exchange: Packaged Survival Meals x20</QING_Trade_MealSurvivalPack_20.label>
+	<!-- EN: 兑换医药 x20 -->
+	<QING_Trade_MedicineIndustrial_20.label>Exchange: Medicine x20</QING_Trade_MedicineIndustrial_20.label>
+	<!-- EN: 兑换分子重组枪 -->
+	<QING_Trade_MolecularReassemblyGun.label>Exchange: Molecular Reassembly Gun</QING_Trade_MolecularReassemblyGun.label>
+	<!-- EN: 兑换中性胺 x100 -->
+	<QING_Trade_Neutroamine_100.label>Exchange: Neutroamine x100</QING_Trade_Neutroamine_100.label>
+	<!-- EN: 兑换玻璃钢 x100 -->
+	<QING_Trade_Plasteel_100.label>Exchange: Plasteel x100</QING_Trade_Plasteel_100.label>
+	<!-- EN: 兑换启灵神经 -->
+	<QING_Trade_PsychicAmplifier.label>Exchange: Psychic Amplifier</QING_Trade_PsychicAmplifier.label>
+	<!-- EN: 兑换复活机械液 -->
+	<QING_Trade_ResurrectorMechSerum.label>Exchange: Resurrector Mech Serum</QING_Trade_ResurrectorMechSerum.label>
+	<!-- EN: 兑换白银 x500 -->
+	<QING_Trade_Silver_500.label>Exchange: Silver x500</QING_Trade_Silver_500.label>
+	<!-- EN: 兑换钢铁 x500 -->
+	<QING_Trade_Steel_500.label>Exchange: Steel x500</QING_Trade_Steel_500.label>
+	<!-- EN: 兑换铀 x100 -->
+	<QING_Trade_Uranium_100.label>Exchange: Uranium x100</QING_Trade_Uranium_100.label>
+	<!-- EN: 兑换木材 x500 -->
+	<QING_Trade_Wood_500.label>Exchange: Wood x500</QING_Trade_Wood_500.label>
+</LanguageData>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的信仰就像沙丘上的足迹，每次潮水都会抹去重来。昨天还虔诚跪拜的神像，今天可能就被{PAWN_pronoun}踢到角落——这种精神上的漂泊，让{PAWN_nameDef}成为所有传教士最容易得手的猎物。\n\n‹color=#00FF00› - 「仪轨」改变信仰获得高额心情加成‹/color› -->
+	<QING_GX.degreeDatas.0.description>{PAWN_nameDef}'s faith is like footprints on a dune, erased by every tide. The idol {PAWN_pronoun} knelt before yesterday may be kicked into a corner today - and this spiritual drifting makes {PAWN_nameDef} the easiest prey any missionary could ask for.\n\n&lt;color=#00FF00&gt; - "Ritual" high mood bonus from changing faith&lt;/color&gt;</QING_GX.degreeDatas.0.description>
+	<!-- EN: 寡信 -->
+	<QING_GX.degreeDatas.0.label>Fickle Faith</QING_GX.degreeDatas.0.label>
+	<!-- EN: 在经历了与内心漫长的拉锯后，{PAWN_nameDef}终于为{PAWN_pronoun}那漂泊的信仰找到了新的起点。 -->
+	<QING_GX.modExtensions.0.ritualEffects.0.messageText>After a long inner struggle, {PAWN_nameDef} has finally found a new starting point for {PAWN_possessive} wandering faith.</QING_GX.modExtensions.0.ritualEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}的内心没有真正属于自己的信仰。每隔数日，{PAWN_pronoun}就会下意识地观察周围人信仰什么——然后默默将自己的文化调整成跟大部分人一样。这种精神上的随波逐流让{PAWN_nameDef}永远无法真正坚定地站在任何立场上。\n\n‹color=#00FF00› - 每5天自动将文化转变为殖民地主流文化。‹/color› -->
+	<QING_WXZ.degreeDatas.0.description>{PAWN_nameDef} holds no faith truly {PAWN_possessive} own. Every few days {PAWN_pronoun} instinctively observes what those around {PAWN_pronoun} believe - then quietly reshapes {PAWN_possessive} own culture to match the majority. This spiritual drift means {PAWN_nameDef} can never truly stand firm on any position.\n\n&lt;color=#00FF00&gt; - Automatically converts to the colony's dominant culture every 5 days.&lt;/color&gt;</QING_WXZ.degreeDatas.0.description>
+	<!-- EN: 无信者 -->
+	<QING_WXZ.degreeDatas.0.label>Unbeliever</QING_WXZ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在[PAWN_nameDef]身上了。\n\n‹color=#00FF00› - 「仪轨」获得200白银‹/color› -->
+	<QING_XYR.degreeDatas.0.description>[PAWN_nameDef] is the sort of person who trips over money in the street. Whatever the gathering, {PAWN_pronoun} somehow finds silver after it ends. Some people are just born lucky.\n\n&lt;color=#00FF00&gt; - "Ritual" grants 200 silver&lt;/color&gt;</QING_XYR.degreeDatas.0.description>
+	<!-- EN: 幸运儿 -->
+	<QING_XYR.degreeDatas.0.label>Fortune's Favourite</QING_XYR.degreeDatas.0.label>
+	<!-- EN: 在仪式散场后，{PAWN_pronoun}神奇的在角落发现了一些银币。 -->
+	<QING_XYR.modExtensions.0.ritualEffects.0.messageText>After the ritual broke up, {PAWN_pronoun} miraculously found some silver coins in a corner.</QING_XYR.modExtensions.0.ritualEffects.0.messageText>
+</LanguageData>

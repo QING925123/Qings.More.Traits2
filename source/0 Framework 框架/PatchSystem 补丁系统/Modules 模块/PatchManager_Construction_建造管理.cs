@@ -11,7 +11,11 @@ namespace QING_Traits.PatchSystem.Construction
     public class PatchManager_Construction_建造管理 : IPatchModule
     {
         public string ModuleName => "Construction";
-        public string ModuleDescription => "处理建造相关事件，包括建筑完成、建筑生成等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {

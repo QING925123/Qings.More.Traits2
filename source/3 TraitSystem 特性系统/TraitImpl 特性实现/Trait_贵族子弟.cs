@@ -2,10 +2,12 @@ using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
     [HarmonyPatch(typeof(Pawn_RoyaltyTracker), "GainFavor")]
+    [QingPatchOwner("Trait")]
     public static class Patch_Pawn_RoyaltyTracker_GainFavor
     {
         [HarmonyPrefix]

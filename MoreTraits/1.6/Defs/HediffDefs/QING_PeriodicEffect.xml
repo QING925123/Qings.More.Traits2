@@ -298,6 +298,10 @@
 					<li>
 						<intervalTicks>480000</intervalTicks>
 						<!-- 8天 -->
+						<!-- 提前预警：触发前 60000 tick（1 游戏天）用原版红信提示「灾星袭击 即将到来 剩余时间1天」 -->
+						<warningLeadTicks>60000</warningLeadTicks>
+						<warningKey>QING_PeriodicEffect_DisasterStar_Warning</warningKey>
+						<warningType>ThreatBig</warningType>
 						<displayText>下一次袭击：</displayText>
 						<showMessage>true</showMessage>
 						<messageText>{PAWN}招来的袭击已至</messageText>

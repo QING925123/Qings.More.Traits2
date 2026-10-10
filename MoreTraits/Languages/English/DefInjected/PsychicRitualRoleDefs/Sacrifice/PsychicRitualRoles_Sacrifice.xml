@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     PsychicRitualRoleDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 将被献祭给虚空的存在。 -->
+	<QING_SacrificeTarget.description>The one who will be sacrificed to the void.</QING_SacrificeTarget.description>
+	<!-- EN: 献祭目标 -->
+	<QING_SacrificeTarget.label>Sacrifice Target</QING_SacrificeTarget.label>
+</LanguageData>

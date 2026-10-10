@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!--================================================= Trait compatibility (unlock source) tags ==================================================-->
+	<!-- Shared prefix -->
+	<QING_CompatTag_Prefix>Unlocked by: </QING_CompatTag_Prefix>
+	<!-- Tag names per DLC / linked Mod (key suffix matches CompatTagExtension.tagGroup) -->
+	<QING_CompatTag_Anomaly>◉ Anomaly DLC</QING_CompatTag_Anomaly>
+	<QING_CompatTag_Royalty>♚ Royalty DLC</QING_CompatTag_Royalty>
+	<QING_CompatTag_Biotech>☣ Biotech DLC</QING_CompatTag_Biotech>
+	<QING_CompatTag_Ideology>✝ Ideology DLC</QING_CompatTag_Ideology>
+	<QING_CompatTag_Odyssey>✦ Odyssey DLC</QING_CompatTag_Odyssey>
+	<!-- Example: custom linked tag (non-DLC) -->
+	<QING_CompatTag_QingMing>QingMing</QING_CompatTag_QingMing>
+</LanguageData>

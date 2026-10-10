@@ -159,7 +159,7 @@
 		<!-- 图形数据 - 占地2x2，视觉高度2x4 -->
 		<graphicData>
 			<texPath>Building/TraitMacroScanner</texPath>
-			<graphicClass>Graphic_Multi</graphicClass>
+			<graphicClass>Graphic_Single</graphicClass>
 			<shaderType>CutoutComplex</shaderType>
 			<drawSize>(3.5,3.5)</drawSize>
 			<drawOffset>(0,0,0.7)</drawOffset><!-- 绘制偏移量 -->
@@ -362,6 +362,70 @@
 			<!-- 黄金 -->
 		</costList>
 	</ThingDef>
+	<!-- 特性监视控制台 - 与建筑交互打开特性监视窗口，按 殖民者/敌人/访客 分类查看角色特性 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitMonitorConsole</defName>
+		<label>特性监视控制台</label>
+		<description>一台持续扫描周边生物特征信号的监视终端。可实时汇总地图上的殖民者、敌人与访客，并列出各自携带的特性。点击条目可将镜头快速定位到对应目标。</description>
+		<thingClass>QING_Traits.Building_TraitMonitorConsole</thingClass>
+		<graphicData>
+			<texPath>Building/TraitMonitorConsole</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>1200</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>15</Mass>
+		</statBases>
+		<!-- 建筑尺寸 1x1 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>QING_TraitTech_T1_1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件：300W，无电时交互按钮禁用 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>40</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>2</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<Steel>150</Steel>
+			<!-- 钢铁 -->
+			<Gold>20</Gold>
+			<!-- 黄金 -->
+		</costList>
+	</ThingDef>
 	<!-- 生体发电机 - 殖民者躺入后根据特性稀有度提供电力，生理需求被冻结 -->
 	<ThingDef ParentName="BuildingBase">
 		<defName>QING_BioGenerator</defName>
@@ -372,7 +436,7 @@
 		<!-- 图形数据 - 占地3x3 -->
 		<graphicData>
 			<texPath>Building/BioGenerator</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
+			<graphicClass>Graphic_Multi</graphicClass>
 			<drawSize>(3,3)</drawSize>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
@@ -390,13 +454,11 @@
 		</statBases>
 		<!-- 建筑尺寸 3x3，殖民者中间位置 -->
 		<size>(3,3)</size>
-		<!-- 分类与交互设置 -->
+		<!-- 分类与交互设置（已移除操作点：本建筑支持从任意相邻方向进入） -->
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
 		<rotatable>false</rotatable>
-		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
 		<surfaceType>Item</surfaceType>
 		<!-- 建造技能要求 -->
 		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>
@@ -416,7 +478,7 @@
 				<basePowerConsumption>0</basePowerConsumption>
 				<transmitsPower>true</transmitsPower>
 				<shortCircuitInRain>false</shortCircuitInRain>
-				<maxOutput>20000</maxOutput>
+				<maxOutput>25000</maxOutput>
 			</li>
 		</comps>
 		<!-- 建造成本 -->
@@ -469,8 +531,7 @@
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
 		<rotatable>false</rotatable>
-		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<!-- 已移除操作点：本建筑支持从任意相邻方向进入 -->
 		<surfaceType>Item</surfaceType>
 		<!-- 建造技能要求 -->
 		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
@@ -553,9 +614,7 @@
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
 		<pathCost>70</pathCost>
-		<!-- 交互格设置 - 小人站在建筑前方操作 -->
-		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<!-- 已移除操作点：填料走原版 HaulToContainer（内部 PathEndMode.Touch），弹出/产出均落在建筑周边 -->
 		<!-- 建造技能要求 -->
 		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
 		<!-- 研究前提 - 特性培养工程 (T4) -->
@@ -677,8 +736,7 @@
 		<passability>Impassable</passability>
 		<pathCost>70</pathCost>
 		<rotatable>false</rotatable>
-		<hasInteractionCell>true</hasInteractionCell>
-		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<!-- 已移除操作点：插槽可从任意相邻方向搬入，弹出落在建筑周边 -->
 		<surfaceType>Item</surfaceType>
 		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>
 		<researchPrerequisites>
@@ -761,11 +819,7 @@
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
 		<pathCost>70</pathCost>
-		<hasInteractionCell>true</hasInteractionCell>
-		<!-- 交互格：紧贴建筑南侧长边正前方一格。
-		     算法：Thing.Position 是建筑中心格，占用矩形最小格 z = Position.z - (高-1)/2，
-		     故南侧相邻格偏移 = -((高-1)/2 + 1)；8宽×4高 → -(1+1) = -2（旋转后引擎自动换算） -->
-		<interactionCellOffset>(0,0,-2)</interactionCellOffset>
+		<!-- 已移除操作点：本建筑支持从任意相邻方向搬运材料与施工 -->
 		<surfaceType>Item</surfaceType>
 		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
 

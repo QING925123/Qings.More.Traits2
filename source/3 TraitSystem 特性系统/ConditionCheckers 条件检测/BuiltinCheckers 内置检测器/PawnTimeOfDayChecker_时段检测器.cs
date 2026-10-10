@@ -62,10 +62,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnTimeOfDay";
 
-        public override string Label => "时段检测";
-
-        public override string Description => "检测当前是否处于配置的时段内";
-
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
         public override int CooldownTicks => 0;

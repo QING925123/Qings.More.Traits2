@@ -137,21 +137,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnSkillLevel_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            SkillLevelCheckMode.SkillAboveThreshold => "技能等级超阈检测",
-            SkillLevelCheckMode.SkillBelowThreshold => "技能等级低阈检测",
-            SkillLevelCheckMode.AverageSkillLevel => "平均技能等级检测",
-            SkillLevelCheckMode.HasPassionForSkill => "技能热情检测",
-            SkillLevelCheckMode.SkillDisabled => "技能禁用检测",
-            SkillLevelCheckMode.SkillImproving => "技能提升检测",
-            SkillLevelCheckMode.ExpertInField => "领域专家检测",
-            SkillLevelCheckMode.SkillAffectedByTrait => "特性影响检测",
-            _ => "技能等级检测"
-        };
-
-        public override string Description => "检测Pawn的技能水平和状态";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         #endregion
@@ -194,7 +179,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetSkills.Count == 0)
             {
-                context.ResultDetail = "未配置目标技能";
                 return false;
             }
 
@@ -212,11 +196,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (aboveThresholdSkills.Count > 0)
             {
-                context.ResultDetail = $"技能等级超过阈值: {string.Join(", ", aboveThresholdSkills.Select(s => $"{s.name}({s.level})"))} (阈值: {LevelThreshold})";
                 return true;
             }
 
-            context.ResultDetail = $"无技能超过阈值 {LevelThreshold}";
             return false;
         }
 
@@ -229,7 +211,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetSkills.Count == 0)
             {
-                context.ResultDetail = "未配置目标技能";
                 return false;
             }
 
@@ -247,11 +228,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (belowThresholdSkills.Count > 0)
             {
-                context.ResultDetail = $"技能等级低于阈值: {string.Join(", ", belowThresholdSkills.Select(s => $"{s.name}({s.level})"))} (阈值: {LevelThreshold})";
                 return true;
             }
 
-            context.ResultDetail = $"所有技能不低于阈值 {LevelThreshold}";
             return false;
         }
 
@@ -271,7 +250,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (skillCount == 0)
             {
-                context.ResultDetail = "无技能数据";
                 return false;
             }
 
@@ -279,11 +257,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (averageLevel >= AverageLevelThreshold)
             {
-                context.ResultDetail = $"平均技能等级: {averageLevel:F1} (阈值: {AverageLevelThreshold:F1}) ✓";
                 return true;
             }
 
-            context.ResultDetail = $"平均技能等级: {averageLevel:F1} (阈值: {AverageLevelThreshold:F1}) ✗";
             return false;
         }
 
@@ -296,7 +272,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetSkills.Count == 0)
             {
-                context.ResultDetail = "未配置目标技能";
                 return false;
             }
 
@@ -314,14 +289,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (passionateSkills.Count > 0)
             {
-                context.ResultDetail = $"有热情的技能: {string.Join(", ", passionateSkills.Select(s =>
-                    s.passion == 2 ? $"{s.name}(大热情)" :
-                    s.passion == 1 ? $"{s.name}(小热情)" : s.name
-                ))}";
                 return true;
             }
 
-            context.ResultDetail = "目标技能无热情";
             return false;
         }
 
@@ -347,11 +317,9 @@ namespace QING_Traits.ConditionCheckers
 
                 if (disabledSkills.Count > 0)
                 {
-                    context.ResultDetail = $"存在被禁用的技能: {string.Join(", ", disabledSkills)}";
                     return true;
                 }
 
-                context.ResultDetail = "无被禁用的技能";
                 return false;
             }
 
@@ -362,12 +330,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (skill != null && skill.TotallyDisabled)
                 {
-                    context.ResultDetail = $"技能被禁用: {skillDef.label}";
                     return true;
                 }
             }
 
-            context.ResultDetail = "目标技能未被禁用";
             return false;
         }
 
@@ -382,7 +348,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetSkills.Count == 0)
             {
-                context.ResultDetail = "未配置目标技能";
                 return false;
             }
 
@@ -411,11 +376,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (improvingSkills.Count > 0)
             {
-                context.ResultDetail = $"技能正在提升: {string.Join(", ", improvingSkills)}";
                 return true;
             }
 
-            context.ResultDetail = "目标技能近期无显著提升";
             return false;
         }
 
@@ -427,7 +390,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (FieldSkills == null || FieldSkills.Count == 0)
             {
-                context.ResultDetail = "未配置专家领域技能";
                 return false;
             }
 
@@ -454,11 +416,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (allExpert)
             {
-                context.ResultDetail = $"领域专家！所有技能达标: {string.Join(", ", expertLevels.Select(s => $"{s.name}({s.level})"))} (要求: ≥{ExpertMinimumLevel})";
                 return true;
             }
 
-            context.ResultDetail = $"非领域专家: {string.Join(", ", expertLevels.Select(s => $"{s.name}({s.level})"))} (要求: ≥{ExpertMinimumLevel})";
             return false;
         }
 
@@ -472,11 +432,12 @@ namespace QING_Traits.ConditionCheckers
 
             if (context.Pawn.story?.traits == null)
             {
-                context.ResultDetail = "无特性信息";
                 return false;
             }
 
-            var affectedSkills = new List<(string trait, string skill, string effect)>();
+            // 原先是 List<(string trait, string skill, string effect)>，但其内容从未被读取（只用到 .Count），
+            // 其中存的中文技能增益描述属于死数据；改为纯计数
+            int affectedSkillCount = 0;
 
             foreach (Trait trait in context.Pawn.story.traits.allTraits)
             {
@@ -487,26 +448,18 @@ namespace QING_Traits.ConditionCheckers
                 // 检查该特性是否影响任何目标技能
                 foreach (SkillDef skillDef in targetSkills.Count > 0 ? targetSkills : DefDatabase<SkillDef>.AllDefsListForReading)
                 {
-                    string effectDescription = AnalyzeTraitEffectOnSkill(trait.def, skillDef);
-
-                    if (!string.IsNullOrEmpty(effectDescription))
+                    if (HasKnownTraitEffect(trait.def, skillDef))
                     {
-                        affectedSkills.Add((
-                            trait.def.label,
-                            skillDef.label,
-                            effectDescription
-                        ));
+                        affectedSkillCount++;
                     }
                 }
             }
 
-            if (affectedSkills.Count > 0)
+            if (affectedSkillCount > 0)
             {
-                context.ResultDetail = $"特性影响技能: {string.Join("; ", affectedSkills.Select(a => $"{a.trait}->{a.skill}: {a.effect}"))}";
                 return true;
             }
 
-            context.ResultDetail = "目标技能未受特性影响";
             return false;
         }
 
@@ -553,13 +506,14 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 分析特性对技能的影响
-        /// 返回影响的描述字符串，如果无影响则返回null
+        /// 判断特性是否对指定技能有已知影响
+        /// 原先返回中文增益描述字符串供 context.ResultDetail 使用，该消费者已删除，
+        /// 故改为只判断有无影响，并去掉全部中文值（属于死数据）
         /// </summary>
-        private static string AnalyzeTraitEffectOnSkill(TraitDef traitDef, SkillDef skillDef)
+        private static bool HasKnownTraitEffect(TraitDef traitDef, SkillDef skillDef)
         {
             if (traitDef == null || skillDef == null)
-                return null;
+                return false;
 
             // 常见的特性-技能影响关系
             // 这里列出一些常见的硬编码关系
@@ -568,91 +522,40 @@ namespace QING_Traits.ConditionCheckers
             // 检查特性的 skillOffsets（如果可访问）
             // 由于这是内部字段，我们使用已知的关系映射
 
-            var knownEffects = new Dictionary<string, Dictionary<string, string>>
+            var knownSkillSets = new Dictionary<string, HashSet<string>>
             {
-                ["FastLearner"] = new Dictionary<string, string> 
-                { 
-                    ["*"] = "+100% 全局学习速度" 
-                },
-                ["TooSmart"] = new Dictionary<string, string> 
-                { 
-                    ["*"] = "-70% 全局学习速度" 
-                },
-                ["Brawler"] = new Dictionary<string, string> 
-                { 
-                    ["Melee"] = "+7 近战", 
-                    ["Shooting"] = "-8 射击" 
-                },
-                ["ShootingAccuracy"] = new Dictionary<string, string> 
-                { 
-                    ["Shooting"] = "+6 射击" 
-                },
-                ["CarefulShooter"] = new Dictionary<string, string> 
-                { 
-                    ["Shooting"] = "+4 射击", 
-                    ["Melee"] = "-3 近战" 
-                },
-                ["Beautiful"] = new Dictionary<string, string> 
-                { 
-                    ["Social"] = "+6 社交" 
-                },
-                ["Clever"] = new Dictionary<string, string> 
-                { 
-                    ["Intellectual"] = "+6 研究" 
-                },
-                ["HardWorker"] = new Dictionary<string, string> 
-                { 
-                    ["*"] = "+全局工作效率" 
-                },
-                ["Lazy"] = new Dictionary<string, string> 
-                { 
-                    ["*"] = "-全局工作效率" 
-                },
-                ["Industriousness"] = new Dictionary<string, string> 
-                { 
-                    ["*"] = "+手工/建造/种植效率" 
-                },
-                ["GreenThumb"] = new Dictionary<string, string> 
-                { 
-                    ["Plants"] = "+8 种植" 
-                },
-                ["SurgicalAbility"] = new Dictionary<string, string> 
-                { 
-                    ["Medicine"] = "+8 医疗" 
-                },
-                ["Nudist"] = [],
-                ["Psychopath"] = new Dictionary<string, string> 
-                { 
-                    ["Social"] = "-20 社交（无法社交）" 
-                },
-                ["Bloodlust"] = new Dictionary<string, string> 
-                { 
-                    ["Melee"] = "+4 近战" 
-                },
-                ["Cannibal"] = new Dictionary<string, string> 
-                { 
-                    ["Cooking"] = "+4 烹饪" 
-                }
+                // "*" 表示影响全局学习速度或全局工作效率
+                ["FastLearner"] = new HashSet<string> { "*" },
+                ["TooSmart"] = new HashSet<string> { "*" },
+                ["Brawler"] = new HashSet<string> { "Melee", "Shooting" },
+                ["ShootingAccuracy"] = new HashSet<string> { "Shooting" },
+                ["CarefulShooter"] = new HashSet<string> { "Shooting", "Melee" },
+                ["Beautiful"] = new HashSet<string> { "Social" },
+                ["Clever"] = new HashSet<string> { "Intellectual" },
+                ["HardWorker"] = new HashSet<string> { "*" },
+                ["Lazy"] = new HashSet<string> { "*" },
+                ["Industriousness"] = new HashSet<string> { "*" },
+                ["GreenThumb"] = new HashSet<string> { "Plants" },
+                ["SurgicalAbility"] = new HashSet<string> { "Medicine" },
+                // Nudist 原为空字典，表示不影响任何技能，保持同样的语义
+                ["Nudist"] = new HashSet<string>(),
+                ["Psychopath"] = new HashSet<string> { "Social" },
+                ["Bloodlust"] = new HashSet<string> { "Melee" },
+                ["Cannibal"] = new HashSet<string> { "Cooking" }
             };
 
-            // 查找已知效果
-            if (knownEffects.TryGetValue(traitDef.defName, out var skillEffects))
+            // 查找已知关系：命中通配 "*" 或命中具体技能 defName 即视为有影响
+            if (knownSkillSets.TryGetValue(traitDef.defName, out HashSet<string> skills))
             {
-                if (skillEffects.TryGetValue("*", out var globalEffect))
+                if (skills.Contains("*") || skills.Contains(skillDef.defName))
                 {
-                    return globalEffect;
-                }
-
-                if (skillEffects.TryGetValue(skillDef.defName, out var specificEffect))
-                {
-                    return specificEffect;
+                    return true;
                 }
             }
 
-            // 如果没有找到已知关系，尝试通过反射检查（可选）
-            // 这里简化处理，不进行复杂反射
+            // 如果没有找到已知关系，简化处理，不进行复杂反射
 
-            return null;
+            return false;
         }
 
         #endregion

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--========================================================= Sacrifice Ritual - Psychic Ritual Translations ==========================================================-->
+
+	<!-- === Role Names -> 已迁移至 DefInjected/PsychicRitualRoleDefs/QING_RitualSacrifice.xml === -->
+
+	<!-- === Letters & Messages === -->
+	<!-- {0}=victim name, {1}=market value, {2}=quality %, {3}=silver amount, {4}=ritual name -->
+	<QING_SacrificeComplete_Label>Sacrifice Complete</QING_SacrificeComplete_Label>
+	<QING_SacrificeComplete_Text>{0} has been offered to the void through the sacrifice ritual.\n\nDue to the {4}'s ritual quality of {2}%, {0}'s market value ({1} silver) has been transformed into {3} silver.</QING_SacrificeComplete_Text>
+
+	<!-- Clickable notification for spawned silver: click the message to jump to and highlight the silver -->
+	<!-- {0}=silver amount -->
+	<QING_SacrificeSilverSpawned>The void answered the sacrifice: {0} silver has descended at the ritual site.</QING_SacrificeSilverSpawned>
+
+	<!-- Sacrifice complete letter body (used by the Ideology ritual outcome worker) -->
+	<!-- {0}=victim name, {1}=silver amount, {2}=outcome label -->
+	<QING_Letter_SacrificeComplete_Text>{0} has been offered to the void in the sacrifice ritual, and {1} silver has descended at the ritual site.\n\nOutcome: {2}</QING_Letter_SacrificeComplete_Text>
+
+	<!-- === Error Messages === -->
+	<QING_SacrificeTargetInvalid>Sacrifice failed: No valid sacrifice target found.</QING_SacrificeTargetInvalid>
+	<QING_BioferriteInsufficient>Sacrifice failed: Not enough bioferrite! Need 35 bioferrite.</QING_BioferriteInsufficient>
+
+	<!-- === Anomaly Research Points Reward Message === -->
+	<!-- {0}=source pawn name, {1}=points, {2}=knowledge category (Basic/Advanced) -->
+	<QING_AnomalyResearch>{0}'s anomaly knowledge has been awakened! Gained {1} {2} anomaly research points.</QING_AnomalyResearch>
+
+	<!-- === Plant Mature All Reward Message === -->
+	<!-- {0}=source pawn name, {1}=total plants processed, {2}=fully matured count -->
+	<QING_PlantMatureAll_Message>{0}'s blood seeps into the earth... {1} plants across the colony were accelerated, with {2} reaching full maturity!</QING_PlantMatureAll_Message>
+
+	<!-- === Faction Goodwill Change Reward Message === -->
+	<!-- {0}=number of affected factions, {1}=goodwill change (e.g. +3) -->
+	<QING_FactionGoodwill_Message>The resonance of the sacrifice spreads... {0} factions' goodwill {1}!</QING_FactionGoodwill_Message>
+</LanguageData>

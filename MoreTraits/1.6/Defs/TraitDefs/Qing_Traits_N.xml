@@ -1239,6 +1239,25 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	<TraitDef>
+		<defName>QING_SBSQ</defName>
+		<degreeDatas>
+			<li>
+				<label>尸爆鼠群</label>
+				<description>[PAWN_nameDef]的躯壳早就是一间被人偷偷住进去的旅馆。那些东西在肋骨之间安了家，啃着内脏，安静地等着宿主倒下的那一刻。心跳一旦停止，躯体会从内部炸开，十只满怀敌意的老鼠从血泊里窜出来，撕咬视野中的一切。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，化作 10 只敌对派系的老鼠，攻击视野内一切目标&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DivideHostileRats</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
 
 
 </Defs>

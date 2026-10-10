@@ -55,10 +55,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnSea";
 
-        public override string Label => "海洋检测";
-
-        public override string Description => "检测地图或角色附近是否有海洋";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -87,7 +83,6 @@ namespace QING_Traits.ConditionCheckers
                     seaTiles++;
                     if (seaTiles >= RequiredSeaTiles)
                     {
-                        context.ResultDetail = $"地图海洋tiles数量: {seaTiles}";
                         return true;
                     }
                 }
@@ -107,7 +102,6 @@ namespace QING_Traits.ConditionCheckers
                     var terrain = context.Pawn.Map.terrainGrid.TerrainAt(cell);
                     if (SeaTerrain.Contains(terrain))
                     {
-                        context.ResultDetail = "角色附近有海洋";
                         return true;
                     }
                 }

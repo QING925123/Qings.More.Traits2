@@ -5,6 +5,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -51,6 +52,62 @@ namespace QING_Traits
         /// 用于防止同一状态频繁刷屏
         /// </summary>
         private static readonly Dictionary<Pair<Pawn, string>, int> 冷却字典 = [];
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让冷却字典接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 为什么必须清：
+        ///   1. 键里含 Pawn 引用 → 旧存档的 Pawn 会被本字典一直强引用，无法被 GC 回收；
+        ///   2. 读档后 TickManager.TicksGame 会回退，`当前Tick - 上次显示Tick` 长期为负，
+        ///      「过期清理」条件永不成立，条目会永久留存（相当于慢性内存泄漏）。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "MentalImmunityCooldown";
+
+            public override int ItemCount => 冷却字典.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 记录的是「本存档内某 Pawn 上次飘字时刻」
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：130 —— 纯记录型字典，无依赖，靠后即可
+            /// </summary>
+            public override int ClearPriority => 130;
+
+            /// <summary>
+            /// 状态存储型缓存：只记录「上次飘字 tick」，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAllCooldowns();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空全部飘字冷却记录
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// 清空不会造成副作用：下一次触发时只是可能立即飘字一次，属预期行为。
+        /// </summary>
+        public static void ClearAllCooldowns()
+        {
+            冷却字典.Clear();
+        }
 
         // ----------------------------------------------------------------
         //  初始化方法

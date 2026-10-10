@@ -19,7 +19,11 @@ namespace QING_Traits.PatchSystem.Trait
     public class PatchManager_Trait_特性管理 : IPatchModule
     {
         public string ModuleName => "Trait";
-        public string ModuleDescription => "处理特性相关事件，包括特性添加/移除、槽位修复、颜色等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {
@@ -353,8 +357,8 @@ namespace QING_Traits.PatchSystem.Trait
                     pawn.story.traits.RemoveTrait(trait);
                 }
 
-                // 计算目标特性数量
-                int targetTraits = Qing_Mod.Settings.PickTraitCount(age);
+                // 计算目标特性数量（联机兼容：把 pawn 传进去作为确定性随机种子）
+                int targetTraits = Qing_Mod.Settings.PickTraitCount(age, pawn);
 
                 // 调整特殊特性数量（如果超过目标）
                 int specialCount = specialTraits.Count;

@@ -7,6 +7,7 @@ using Verse;
 using Verse.Sound;
 using HarmonyLib;
 using Verse.AI;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -763,6 +764,7 @@ namespace QING_Traits
     /// 伤害拦截补丁：拦截伤害并尝试用护盾吸收
     /// </summary>
     [HarmonyPatch(typeof(Pawn), "PreApplyDamage")]
+    [QingPatchOwner("Shield")]
     public static class ShieldDamagePatch
     {
         static ShieldDamagePatch()

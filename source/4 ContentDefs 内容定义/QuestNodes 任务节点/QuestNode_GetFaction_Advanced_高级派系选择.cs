@@ -81,9 +81,14 @@ namespace QING_Traits
 
         private bool TryFindFaction(out Faction faction, Slate slate)
         {
-            return (from x in Find.FactionManager.GetFactions(allowHidden: true)
+            // 联机兼容：原版 TryRandomElement 走全局 Rand，会破坏联机同步。
+            // 任务生成阶段没有角色可作种子，故传 null（种子退化为 tick + context，两端仍然一致）；
+            // 同一 tick 内 TestRunInt 与 RunInt 会得到同一个派系，恰好保证「判定与生成」结果一致。
+            List<Faction> candidates = (from x in Find.FactionManager.GetFactions(allowHidden: true)
                 where IsGoodFaction(x, slate)
-                select x).TryRandomElement(out faction);
+                select x).ToList();
+            faction = MPSafeRandom.SelectFromList(candidates, null, "QuestGetFactionAdvanced");
+            return faction != null;
         }
 
         private bool IsGoodFaction(Faction faction, Slate slate)

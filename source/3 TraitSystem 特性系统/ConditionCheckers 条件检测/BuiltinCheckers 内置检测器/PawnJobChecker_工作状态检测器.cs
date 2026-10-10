@@ -37,10 +37,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnJob";
 
-        public override string Label => "工作状态检测";
-
-        public override string Description => "检测Pawn当前是否有工作或是否被强制工作";
-
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -55,7 +51,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (hasJob)
                     return false;
-                context.ResultDetail = "Pawn处于闲置状态";
                 return true;
             }
 
@@ -66,13 +61,11 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (job.playerForced && !context.Pawn.Drafted)
                 {
-                    context.ResultDetail = "Pawn被玩家强制工作中";
                     return true;
                 }
                 return false;
             }
 
-            context.ResultDetail = "Pawn有工作";
             return true;
         }
     }

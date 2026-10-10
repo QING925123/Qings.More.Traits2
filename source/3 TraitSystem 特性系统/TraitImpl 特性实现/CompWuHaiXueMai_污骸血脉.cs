@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using Verse;
 using RimWorld;
@@ -171,8 +171,14 @@ namespace QING_Traits
         {
             try
             {
-                // 使用Harmony进行补丁
-                var harmony = new HarmonyLib.Harmony("QING_Traits.WuHaiXueMai");
+                // 走总线申请分线通道。原因判定（见 PatchFallbackReason 的判定顺序）：
+                // 本类是 [StaticConstructorOnStartup] 里用反射手工 harmony.Patch 打补丁的，
+                // 不经 [HarmonyPatch] 装配器，生命周期与主干那批补丁类不同步，
+                // 需要能单独摘除而不波及主干。
+                var harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                    "QING_Traits.WuHaiXueMai",
+                    QING_Traits.PatchSystem.PatchFallbackReason.IndependentLifecycle,
+                    "CompWuHaiXueMai_污骸血脉.cs");
 
                 // 补丁击杀事件
                 var original = typeof(Pawn).GetMethod("Kill", [typeof(DamageInfo?), typeof(Hediff)]);

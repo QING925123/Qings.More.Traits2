@@ -42,6 +42,18 @@ namespace QING_Traits.CacheSystem
         int ItemCount { get; }
 
         /// <summary>
+        /// 缓存作用域（数据来源类型）
+        /// 决定按作用域清除（CacheRegistry.ClearByScope）时是否命中本缓存
+        /// </summary>
+        CacheScope Scope { get; }
+
+        /// <summary>
+        /// 清理优先级：数值越小越先清除
+        /// 用于让 CacheRegistry 的清理顺序确定化（语义见 QingCacheManagerBase.ClearPriority）
+        /// </summary>
+        int ClearPriority { get; }
+
+        /// <summary>
         /// 缓存命中次数
         /// </summary>
         long HitCount { get; }
@@ -56,6 +68,15 @@ namespace QING_Traits.CacheSystem
         /// 无访问时返回 0
         /// </summary>
         double HitRate { get; }
+
+        /// <summary>
+        /// 本缓存是否产生有意义的命中 / 未命中统计
+        ///
+        /// 返回 false 表示这是「状态存储型」缓存：数据由业务代码写入，
+        /// 读取时不存在「命中缓存」与「重算」的二选一，因此不打点，命中率也没有意义。
+        /// 设置面板据此显示「状态存储」，而不是把 0% 当成真实命中率展示。
+        /// </summary>
+        bool TracksStatistics { get; }
 
         /// <summary>
         /// 重置统计数据

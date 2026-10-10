@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>破碎灵纹</label>
-				<description>{PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_possessive}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_possessive}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。</description>
 				<statOffsets>
 					<PsychicSensitivity>0.2</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -25,7 +25,7 @@
 		<degreeDatas>
 			<li>
 				<label>先天盲视</label>
-				<description>{PAWN_nameDef}的双眼从未见过光明，{PAWN_possessive}通过指尖的触感与气流的波动构建世界图景。这种与生俱来的黑暗，反而让{PAWN_pronoun}培养出惊人的空间感知力——就像蝙蝠般在虚无中精准导航。\n\n&lt;color=#00FF00&gt;【状态】\n - 盲视&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双眼从未见过光明，{PAWN_possessive}通过指尖的触感与气流的波动构建世界图景。这种与生俱来的黑暗，反而让{PAWN_pronoun}培养出惊人的空间感知力——就像蝙蝠般在虚无中精准导航。\n\n&lt;color=#00FF00&gt;【状态】\n - 盲视&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>0.15</PsychicSensitivity>
 					<!--心灵敏感度系数-->

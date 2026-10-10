@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -20,6 +21,7 @@ namespace QING_Traits.Patches
     /// 绝大多数 def 没有 modExtensions，直接 return，不进泛型查询，无 GC 分配。
     /// </summary>
     [HarmonyPatch(typeof(Hediff), nameof(Hediff.Visible), MethodType.Getter)]
+    [QingPatchOwner("Hediff")]
     public static class Patch_隐藏内部健康状态
     {
         /// <summary>

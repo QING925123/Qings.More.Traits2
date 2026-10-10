@@ -2,6 +2,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -9,6 +10,7 @@ namespace QING_Traits
     /// 生体技师特性补丁 - 允许使用生物编码武器
     /// </summary>
     [HarmonyPatch(typeof(CompBiocodable), "IsBiocodedFor")]
+    [QingPatchOwner("Trait")]
     public static class CompBiocodable_IsBiocodedFor_Patch
     {
         /// <summary>

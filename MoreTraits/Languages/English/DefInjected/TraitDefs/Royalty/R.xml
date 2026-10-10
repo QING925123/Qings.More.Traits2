@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]出身于一个帝国中的家世显赫的贵族家庭，从小到大都有着各种仆役与侍从相伴。但随着{PAWN_pronoun}的逐渐长大，家族传承到{PAWN_pronoun}这一代时早已没落，除了尊贵的头衔一无所有，[PAWN_nameDef]决心改变这一切，于是来到了边缘世界，打算大展拳脚。\n\n‹color=#00FF00› - 「晋衔」获得1500白银‹/color› -->
+	<QING_MYGZ.degreeDatas.0.description>[PAWN_nameDef] was born into a prestigious noble house of the Empire, attended by servants and retainers from childhood on. But as {PAWN_pronoun} grew, the family declined; by {PAWN_possessive} generation nothing remained but an honoured title. Determined to change all that, [PAWN_nameDef] came to the rimworld to make {PAWN_possessive} mark.\n\n&lt;color=#00FF00&gt; - "Promotion" grants 1500 silver&lt;/color&gt;</QING_MYGZ.degreeDatas.0.description>
+	<!-- EN: 名誉贵胄 -->
+	<QING_MYGZ.degreeDatas.0.label>Noble in Name Only</QING_MYGZ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]晋衔为{TITLE_label}，获得帝国赏赐的1500白银！ -->
+	<QING_MYGZ.modExtensions.0.titleEffects.0.messageText>[PAWN_nameDef] is promoted to {TITLE_label}, and receives 1500 silver as an Imperial grant!</QING_MYGZ.modExtensions.0.titleEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}跪拜的虔诚震动着殖民地地板。虽然{PAWN_possessive}灵能感知度连一只发光虫都比{PAWN_pronoun}敏感——这丝毫不妨碍{PAWN_nameDef}每天三次的虔诚祈祷。\n\n‹color=#00FF00› - 厌恶所有机械体，对机械师看法下降！‹/color› -->
+	<QING_QX.degreeDatas.0.description>The fervour of {PAWN_nameDef}'s kneeling shakes the colony floor. {PAWN_possessive} psychic sensitivity is so low that even a glowworm is more attuned than {PAWN_pronoun} - which does not stop {PAWN_nameDef} from praying devoutly three times a day.\n\n&lt;color=#00FF00&gt; - Detests all mechanoids; opinion of mechanitors drops!&lt;/color&gt;</QING_QX.degreeDatas.0.description>
+	<!-- EN: 虔信 -->
+	<QING_QX.degreeDatas.0.label>Devotion</QING_QX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n‹color=#00FF00› - 获得：自然、虚空、病态、简约、火焰、艺术灵媒‹/color› -->
+	<QING_TL.degreeDatas.0.description>{PAWN_nameDef} can hear the sighs of steel and the murmuring of grass and trees; objects {PAWN_possessive} hands have touched retain a psychic echo. In {PAWN_possessive} eyes, even the circuitry of mechanoids carries a primal spirit - and this perception leaves {PAWN_nameDef} living permanently inside a spiritual storm no ordinary person could comprehend.\n\n&lt;color=#00FF00&gt; - Gains: Nature, Void, Morbid, Minimalist, Flame, and Art mediumship&lt;/color&gt;</QING_TL.degreeDatas.0.description>
+	<!-- EN: 通灵 -->
+	<QING_TL.degreeDatas.0.label>Spirit Medium</QING_TL.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]这位昔日的贵族已决心彻底告别了头衔与特权。繁文缛节的礼仪让[PAWN_pronoun]顿悟：浮华终有尽时，唯有真才实学方能立足于世。只有卸下身份枷锁后，他的学习能力与适应力才能得到全面提升。\n\n‹color=#00FF00› - 「降衔」全技能+2。‹/color› -->
+	<QING_WMXM.degreeDatas.0.description>[PAWN_nameDef], once a noble, has resolved to renounce title and privilege for good. The endless ceremonial ritual brought {PAWN_pronoun} a sudden insight: pomp ends eventually, and only real ability lets a person stand in the world. Only after shedding the shackles of rank can {PAWN_possessive} learning capacity and adaptability improve across the board.\n\n&lt;color=#00FF00&gt; - "Renounce title" +2 to all skills.&lt;/color&gt;</QING_WMXM.degreeDatas.0.description>
+	<!-- EN: 完美谢幕 -->
+	<QING_WMXM.degreeDatas.0.label>Flawless Curtain Call</QING_WMXM.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]卸下了{TITLE_label}的头衔，在告别仪式的洗礼下，所有技能都得到了提升！ -->
+	<QING_WMXM.modExtensions.0.titleEffects.0.messageText>[PAWN_nameDef] has laid down the title of {TITLE_label}. Baptized by the farewell ceremony, every skill has improved!</QING_WMXM.modExtensions.0.titleEffects.0.messageText>
+	<!-- EN: [PAWN_nameDef]出身于一个帝国中的外交官世家。到了[PAWN_nameDef]这一代，家族几代人攒下来的珍贵的外交函电、过期条约和用多种语言写的敕令在如今的帝国中已经毫无意义，超光速通讯替代了手写信函，人工智能替代了措辞推敲。迷茫的[PAWN_pronoun]只有一箱泛黄的帝国档案，但幸运的是在连篇累牍的卷重角落[PAWN_nameDef]发现了一处叫“边缘世界”的星宇还未被帝国征服，为了重振家族[PAWN_nameDef]决心冒险一试。\n\n‹color=#00FF00› - 「晋衔」获得五本大师级别的书。‹/color› -->
+	<QING_WSGZ.degreeDatas.0.description>[PAWN_nameDef] comes from a long line of Imperial diplomats. By {PAWN_possessive} generation, the family's treasured diplomatic correspondence, expired treaties, and multilingual edicts had become meaningless in the modern Empire - FTL comms replaced handwritten letters, and artificial intelligence replaced the weighing of words. All the bewildered {PAWN_pronoun} had left was a crate of yellowed Imperial archives. But luckily, in a corner of that endless pile of scrolls, [PAWN_nameDef] found a star system called the "rimworld" that the Empire had never conquered. To restore the family name, [PAWN_nameDef] resolved to take the gamble.\n\n&lt;color=#00FF00&gt; - "Promotion" grants five masterwork books.&lt;/color&gt;</QING_WSGZ.degreeDatas.0.description>
+	<!-- EN: 文书贵胄 -->
+	<QING_WSGZ.degreeDatas.0.label>Scribal Noble</QING_WSGZ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]晋衔为{TITLE_label}，家族的古籍收藏为{PAWN_nameDef}带来了五本珍贵的大师书籍！ -->
+	<QING_WSGZ.modExtensions.0.titleEffects.0.messageText>[PAWN_nameDef] is promoted to {TITLE_label}, and the family's collection of antiquarian texts brings five precious masterwork books!</QING_WSGZ.modExtensions.0.titleEffects.0.messageText>
+</LanguageData>

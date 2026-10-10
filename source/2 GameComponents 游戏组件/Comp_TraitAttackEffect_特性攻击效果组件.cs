@@ -907,10 +907,12 @@ namespace QING_Traits
             // 使用联机兼容的确定性随机数，确保联机同步
             if (importantParts.Count > 0 && MPSafeRandom.Value(target, "ImportantPartSelect") < 0.7f)
             {
-                return importantParts.RandomElement();
+                // 联机兼容：替换 RandomElement（context 与上面的概率判定区分开，避免同 tick 同种子）
+                return MPSafeRandom.SelectFromList(importantParts, target, "ImportantPartPick");
             }
 
-            return availableParts.RandomElement();
+            // 联机兼容：替换 RandomElement
+            return MPSafeRandom.SelectFromList(availableParts, target, "AvailablePartPick");
         }
 
         /// <summary>
@@ -986,8 +988,8 @@ namespace QING_Traits
                 return false;
             }
 
-            // 随机选择一件
-            Thing selected = droppableItems.RandomElement();
+            // 随机选择一件（联机兼容：替换 RandomElement）
+            Thing selected = MPSafeRandom.SelectFromList(droppableItems, target, "DropRandomEquipmentPick");
 
             bool dropped = false;
             Thing droppedThing = null;
@@ -1134,7 +1136,8 @@ namespace QING_Traits
             float remainingHeal = healAmount;
 
             // 随机选择一个伤口开始治疗（优先治疗随机伤口，模拟"吸血优先愈合某处"）
-            Hediff_Injury selectedInjury = healableInjuries.RandomElement();
+            // 联机兼容：替换 RandomElement，用施血者作为种子
+            Hediff_Injury selectedInjury = MPSafeRandom.SelectFromList(healableInjuries, instigator, "LifeStealInjuryPick");
             if (selectedInjury != null)
             {
                 float beforeSeverity = selectedInjury.Severity;
@@ -1321,7 +1324,7 @@ namespace QING_Traits
 
             // ========== 执行击退 ==========
             // 随机选一个格子（使用确定性随机，联机兼容）
-            IntVec3 destination = validCells.RandomElement();
+            IntVec3 destination = MPSafeRandom.SelectFromList(validCells, target, "KnockbackCellPick");
 
             // 记录旧位置用于特效
             _ = target.Position;

@@ -1,0 +1,149 @@
+# 批 15：ThoughtDefs\QING_Thoughts_Situational.xml（148 条）
+LoneWolfSocial.stages.0.description	{PAWN_nameDef}'s heart resonates with the pulse of the earth.
+LoneWolfSocial.stages.0.label	Enjoying Solitude
+LoneWolfSocial.stages.1.description	The presence of other humans around {PAWN_objective} is irritating.
+LoneWolfSocial.stages.1.label	Hating the Crowd
+QING_BJ_ObsessionProximity.stages.0.description	("{0}" is less than 5 tiles from "{1}")\n        {1} can smell {0}... so close, just within reach... {0} is not allowed to go anywhere, we will be together forever and ever... if {0} dares to run away, {1} will lock {0} up, okay? Just kidding... probably~
+QING_BJ_ObsessionProximity.stages.0.label	You Are Mine
+QING_BJ_ObsessionProximity.stages.1.description	("{0}" is more than 6 and less than 15 tiles from "{1}")\n        {1}'s gaze has never left {0}... even at a distance, {0}'s every move cannot escape {1}'s eyes... so cute, so cute... ah, did {0} just glance at someone else? That is not allowed, {1} will be sad...
+QING_BJ_ObsessionProximity.stages.1.label	Watching You
+QING_BJ_ObsessionProximity.stages.2.description	("{0}" is more than 16 and less than 30 tiles from "{1}")\n        Why is {0} going so far... hiding from {1}? Or... has someone else caught {0}'s attention? That is not allowed, absolutely not... {1} will deal with that person, so will {0} come back? {1} will be good...
+QING_BJ_ObsessionProximity.stages.2.label	Trying to Escape?
+QING_BJ_ObsessionProximity.stages.3.description	("{0}" is more than 30 tiles from "{1}")\n        No... no no no... this distance is wrong... {0} should be at {1}'s side... has {0} abandoned {1}? {1} will break... truly break... ah, maybe {1} should chain {0}'s ankles? Then {0} could never walk far~
+QING_BJ_ObsessionProximity.stages.3.label	Come Back... Please
+QING_BJ_ObsessionProximity.stages.4.description	("{0}" is not on the map)\n        {0}... {0}... {0}!! Why are you not here? Why leave {1} alone?! It hurts... so empty... my heart is breaking... {1} will go and find {0}, by any method, destroying anything... ah, once {0} is found, should {1} build a room that belongs only to {1} and {0}? The kind one never has to leave~
+QING_BJ_ObsessionProximity.stages.4.label	Why Leave Me
+QING_FZLSM_ApparelQualityMood.stages.0.description	Wearing nothing feels wonderful... free and unbound, returning to nature. This is humanity's truest state.
+QING_FZLSM_ApparelQualityMood.stages.0.label	Back to Nature
+QING_FZLSM_ApparelQualityMood.stages.1.description	Tattered rags are the best! Every hole is a medal of freedom, every loose thread a declaration of rebellion - this is true art!
+QING_FZLSM_ApparelQualityMood.stages.1.label	Free-Dressing
+QING_FZLSM_ApparelQualityMood.stages.2.description	Look at these crude stitches, this cheap fabric... so much character! I love this unbridled feeling!
+QING_FZLSM_ApparelQualityMood.stages.2.label	Wildly Dressed
+QING_FZLSM_ApparelQualityMood.stages.3.description	Plain clothes, comfortable and easy, no need to be careful. This is how life should be.
+QING_FZLSM_ApparelQualityMood.stages.3.label	Casually Dressed
+QING_FZLSM_ApparelQualityMood.stages.4.description	Not bad, I suppose - neither great nor terrible. Barely acceptable.
+QING_FZLSM_ApparelQualityMood.stages.4.label	Decently Dressed
+QING_FZLSM_ApparelQualityMood.stages.5.description	The clothing is good quality, but too "proper"... wearing it always feels somehow off.
+QING_FZLSM_ApparelQualityMood.stages.5.label	Fine Clothes, Wrong Fit
+QING_FZLSM_ApparelQualityMood.stages.6.description	With clothes this fine, I dare not sit anywhere casually... such a bother. Rags are freer.
+QING_FZLSM_ApparelQualityMood.stages.6.label	Caged by Fine Clothes
+QING_FZLSM_ApparelQualityMood.stages.7.description	Is this clothing not far too exquisite? It feels wrong all over, like being trapped in a golden cage... vulgar, utterly vulgar!
+QING_FZLSM_ApparelQualityMood.stages.7.label	Shackles of Splendour
+QING_HBZY_PollutionMood.stages.0.description	This terrain is unpolluted, and it puts both my body and mind at ease.
+QING_HBZY_PollutionMood.stages.0.label	Clean Terrain
+QING_HBZY_PollutionMood.stages.1.description	Polluted terrain leaves me breathless.
+QING_HBZY_PollutionMood.stages.1.label	Polluted Terrain
+QING_LY_Thought.stages.0.description	Detected the psychic pressure pulse of 1 hostile psychic unit; nerve endings prickle. This oppressive feeling from the void makes sitting still impossible.
+QING_LY_Thought.stages.0.label	Psychic Pressure Overwhelm (Weak)
+QING_LY_Thought.stages.1.description	The psychic pressure of 2 hostile psychic units resonates together, like an invisible hand around the throat. Every movement costs extra willpower to overcome the trembling.
+QING_LY_Thought.stages.1.label	Psychic Pressure Overwhelm (Moderate)
+QING_LY_Thought.stages.2.description	A composite field formed by 3 or more psychic pressure sources makes the air thick as glue. Vision warps, and the void's shrieking echoes ceaselessly at my ear.
+QING_LY_Thought.stages.2.label	Psychic Pressure Overwhelm (Strong)
+QING_MDSZX_Thought.stages.0.description	{PAWN_nameDef} is anxious for having only a little gold.
+QING_MDSZX_Thought.stages.0.label	✦Gold Craving ({0}/200)✦
+QING_MDSZX_Thought.stages.1.description	The colony's current amount of gold leaves {PAWN_nameDef} uneasy...
+QING_MDSZX_Thought.stages.1.label	✦Gold Anticipation ({0}/500)✦
+QING_MDSZX_Thought.stages.2.description	Seeing a wealth of gold, {PAWN_nameDef} smiles - but wants more!
+QING_MDSZX_Thought.stages.2.label	✦Gold Delight ({0}/1000)✦
+QING_MDSZX_Thought.stages.3.description	The glittering gold elates the entire colony!
+QING_MDSZX_Thought.stages.3.label	✦Golden Splendour ({0}/3000)✦
+QING_MDSZX_Thought.stages.4.description	An enormous amount of gold! {PAWN_nameDef} thinks this place is practically the kingdom of Midas!
+QING_MDSZX_Thought.stages.4.label	✦Golden Paradise ({0})✦
+QING_QTYS_Thought.stages.0.description	Vaguely sensing the pulse of the collective consciousness, like a faint heartbeat from afar.
+QING_QTYS_Thought.stages.0.label	First Resonance
+QING_QTYS_Thought.stages.1.description	Thought begins to resonate with the collective rhythm; every decision carries a strange sense of coordination.
+QING_QTYS_Thought.stages.1.label	Mental Synchrony
+QING_QTYS_Thought.stages.2.description	The connections between the collective's thought nodes are clearly perceivable; information flows through the nerves like points of light.
+QING_QTYS_Thought.stages.2.label	Consciousness Network
+QING_QTYS_Thought.stages.3.description	Companions' intentions are understood without words, as if sharing the same cerebral cortex.
+QING_QTYS_Thought.stages.3.label	Thought Resonance
+QING_QTYS_Thought.stages.4.description	Individual consciousness gradually merges into the collective torrent; every action brims with power beyond the self.
+QING_QTYS_Thought.stages.4.label	Collective Will
+QING_QTYS_Thought.stages.5.description	Thought waves are perfectly synchronised, allowing complex group coordination in an instant.
+QING_QTYS_Thought.stages.5.label	Mind Resonance
+QING_QTYS_Thought.stages.6.description	With eyes closed, a three-dimensional network woven from threads of thought is visible, every node clearly discernible.
+QING_QTYS_Thought.stages.6.label	Extrasensory Link
+QING_QTYS_Thought.stages.7.description	Memory and dream begin to merge; skill fragments can be drawn freely from the collective knowledge base.
+QING_QTYS_Thought.stages.7.label	Collective Unconscious
+QING_QTYS_Thought.stages.8.description	The boundary between individual and collective vanishes entirely, merging into a super-organism of consciousness like an organ.
+QING_QTYS_Thought.stages.8.label	Hive Mind
+QING_QTYS_Thought.stages.9.description	A state of thought that breaks through material limits, perceiving the past and future of all collective members at once.
+QING_QTYS_Thought.stages.9.label	Hyperdimensional Consciousness
+QING_QXFZEffect.stages.0.description	Because of the mood radiator - {0}'s mood is excellent (mood > 80%), {1} feels the colony atmosphere grow warm and positive.
+QING_QXFZEffect.stages.0.label	Mood Resonance (Warm)
+QING_QXFZEffect.stages.1.description	Because of the mood radiator - {0}'s mood is good (50% < mood < 80%), {1} feels the colony atmosphere is pleasant and relaxed.
+QING_QXFZEffect.stages.1.label	Mood Resonance (Cheerful)
+QING_QXFZEffect.stages.2.description	Because of the mood radiator - {0}'s mood is low (20% < mood < 50%), {1} feels the colony atmosphere is dull and flat.
+QING_QXFZEffect.stages.2.label	Mood Resonance (Dull)
+QING_QXFZEffect.stages.3.description	Because of the mood radiator - {0}'s mood is despondent (mood < 20%), {1} feels the colony atmosphere is somewhat oppressive.
+QING_QXFZEffect.stages.3.label	Mood Resonance (Oppressive)
+QING_QXFZEffect.stages.4.description	Because of the mood radiator - {0} has suffered a mental break, and {1} feels the colony atmosphere is deeply oppressive.
+QING_QXFZEffect.stages.4.label	Mood Resonance (Broken)
+QING_SWGM_Thought.stages.0.description	(1-4 corpses) The death around this character brings a peculiar pleasure.
+QING_SWGM_Thought.stages.0.label	Death Delight (Weak)
+QING_SWGM_Thought.stages.1.description	(5-9 corpses) The growing number of corpses excites this character.
+QING_SWGM_Thought.stages.1.label	Death Excitement (Moderate)
+QING_SWGM_Thought.stages.2.description	(10-14 corpses) The abundance of corpses gives this character intense pleasure.
+QING_SWGM_Thought.stages.2.label	Death Ecstasy (Strong)
+QING_SWGM_Thought.stages.3.description	(15+ corpses) Mountains of corpses bring this character to a mental climax.
+QING_SWGM_Thought.stages.3.label	Dead Silence Bliss (Extreme)
+QING_T_HighTemperatureSensitive1.stages.0.description	The ambient temperature is warm and comfortable, leaving one relaxed and cheerful.
+QING_T_HighTemperatureSensitive1.stages.0.label	Warm
+QING_T_HighTemperatureSensitive2.stages.0.description	The ambient temperature is too high, leaving one unbearably hot.
+QING_T_HighTemperatureSensitive2.stages.0.label	Boiling Hot
+QING_T_LowTemperatureSensitive1.stages.0.description	The ambient temperature is pleasant, leaving one comfortable and at ease.
+QING_T_LowTemperatureSensitive1.stages.0.label	Cool
+QING_T_LowTemperatureSensitive2.stages.0.description	The ambient temperature is too low, leaving one cold and uncomfortable.
+QING_T_LowTemperatureSensitive2.stages.0.label	Freezing Cold
+QING_T_QX_NearMechanoids.stages.0.description	Our colony has god-blaspheming mechanoids?!
+QING_T_QX_NearMechanoids.stages.0.label	A Few Mechanoids
+QING_T_QX_NearMechanoids.stages.1.description	Good heavens! Our colony has reached an utterly hopeless state!
+QING_T_QX_NearMechanoids.stages.1.label	A Moderate Number of Mechanoids
+QING_T_QX_NearMechanoids.stages.2.description	These god-blaspheming hunks of metal make me want to vomit!
+QING_T_QX_NearMechanoids.stages.2.label	Many Mechanoids
+QING_WHXM_PollutionMood.stages.0.description	This land is unpolluted, and that pains me immensely.
+QING_WHXM_PollutionMood.stages.0.label	Clean Terrain
+QING_WHXM_PollutionMood.stages.1.description	This land has been polluted, and that comforts me immensely.
+QING_WHXM_PollutionMood.stages.1.label	Polluted Terrain
+QING_WZZY_SilverWealth.stages.0.description	The colony's silver reserves are far too small! This poverty leaves me uneasy and anxious. (silver < 3000)
+QING_WZZY_SilverWealth.stages.0.label	Lacking Wealth
+QING_WZZY_SilverWealth.stages.1.description	The colony's silver reserves are passable - at least there is no worry about tomorrow's meal. (3000 < silver < 10000)
+QING_WZZY_SilverWealth.stages.1.label	Moderate Wealth
+QING_WZZY_SilverWealth.stages.2.description	Seeing the colony hold so much silver fills me with contentment and reassurance. (silver > 10000)
+QING_WZZY_SilverWealth.stages.2.label	Abundant Wealth
+QING_XZLH_Thought.stages.0.description	The colony is peaceful today - utterly boring.
+QING_XZLH_Thought.stages.0.label	Utterly Bland
+QING_XZLH_Thought.stages.1.description	Someone had a breakdown! That lifts my spirits enormously.
+QING_XZLH_Thought.stages.1.label	Schadenfreude I
+QING_XZLH_Thought.stages.2.description	Two people have broken down already - what a beautiful day.
+QING_XZLH_Thought.stages.2.label	Schadenfreude II
+QING_XZLH_Thought.stages.3.description	A third person broke down too - this farce is magnificent!
+QING_XZLH_Thought.stages.3.label	Schadenfreude III
+QING_XZLH_Thought.stages.4.description	The fourth breakdown is as splendid as fireworks; I could open a bottle of champagne.
+QING_XZLH_Thought.stages.4.label	Schadenfreude IV
+QING_XZLH_Thought.stages.5.description	The fifth person broke down - this is the meaning of my existence.
+QING_XZLH_Thought.stages.5.label	Schadenfreude V
+QING_YQ_VitalityAura.stages.0.description	{1}'s vitality has spread to {0}... being with {1} feels full of energy!
+QING_YQ_VitalityAura.stages.0.label	Full of Vigour
+QING_ZLSM_ApparelQualityMood.stages.0.description	Nothing to wear... this is simply humiliating.
+QING_ZLSM_ApparelQualityMood.stages.0.label	Stark Naked
+QING_ZLSM_ApparelQualityMood.stages.1.description	These clothes are far too tattered! Wearing them out is embarrassing... I would rather go out wrapped in a blanket.
+QING_ZLSM_ApparelQualityMood.stages.1.label	Shabbily Dressed
+QING_ZLSM_ApparelQualityMood.stages.2.description	The workmanship of these clothes is dreadful... crooked stitches, and fabric so coarse it scratches the skin.
+QING_ZLSM_ApparelQualityMood.stages.2.label	Coarsely Dressed
+QING_ZLSM_ApparelQualityMood.stages.3.description	Plain clothes - neither good nor bad. Ah, they will do...
+QING_ZLSM_ApparelQualityMood.stages.3.label	Plainly Dressed
+QING_ZLSM_ApparelQualityMood.stages.4.description	The clothing quality is decent and quite comfortable. Not especially good, but acceptable.
+QING_ZLSM_ApparelQualityMood.stages.4.label	Properly Dressed
+QING_ZLSM_ApparelQualityMood.stages.5.description	This garment is finely made! Tight stitching, excellent fabric - wearing it makes me feel sharp.
+QING_ZLSM_ApparelQualityMood.stages.5.label	Finely Dressed
+QING_ZLSM_ApparelQualityMood.stages.6.description	Look at this exquisite embroidery, this smooth fabric... wearing it, I am the finest sight in the colony!
+QING_ZLSM_ApparelQualityMood.stages.6.label	Gorgeously Dressed
+QING_ZLSM_ApparelQualityMood.stages.7.description	A legendary, god-tier garment! Every stitch and thread holds a craftsman's soul... wearing it, even my breathing turns elegant.
+QING_ZLSM_ApparelQualityMood.stages.7.label	Extraordinarily Dressed
+RainLoverMood.stages.0.description	The rhythm of the rain calms {PAWN_nameDef}, and {PAWN_pronoun} finds a strange, harmonious resonance with it.
+RainLoverMood.stages.0.label	Solace of Rain
+RainLoverMood.stages.1.description	{PAWN_nameDef} longs to hear raindrops on the roof; the current weather leaves {PAWN_objective} somewhat restless.
+RainLoverMood.stages.1.label	Longing for Rain
+Thought_XuTianTongQi.stages.0.description	A special presence brings those around a pleasant state of mind, as if heaven and earth resonate together.
+Thought_XuTianTongQi.stages.0.label	Void-Heaven Resonance

@@ -43,10 +43,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnMountain";
 
-        public override string Label => "山脉检测";
-
-        public override string Description => "检测地图或角色附近是否有山脉";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -75,7 +71,6 @@ namespace QING_Traits.ConditionCheckers
                     mountainTiles++;
                     if (mountainTiles >= RequiredMountainTiles)
                     {
-                        context.ResultDetail = $"地图山脉tiles数量: {mountainTiles}";
                         return true;
                     }
                 }
@@ -94,7 +89,6 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (context.Pawn.Map.roofGrid.RoofAt(cell) == RoofDefOf.RoofRockThick)
                     {
-                        context.ResultDetail = "角色附近有山脉";
                         return true;
                     }
                 }

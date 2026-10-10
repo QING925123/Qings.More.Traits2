@@ -27,10 +27,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnSeason";
 
-        public override string Label => "季节检测";
-
-        public override string Description => "检测当前季节是否满足条件";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -74,7 +70,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (currentSeason == Season.Spring || currentSeason == Season.Summer)
                 {
-                    context.ResultDetail = $"当前季节: {GetSeasonLabel(currentSeason)} (温暖季节)";
                     return true;
                 }
                 return false;
@@ -85,7 +80,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (currentSeason == Season.Fall || currentSeason == Season.Winter)
                 {
-                    context.ResultDetail = $"当前季节: {GetSeasonLabel(currentSeason)} (寒冷季节)";
                     return true;
                 }
                 return false;
@@ -94,27 +88,13 @@ namespace QING_Traits.ConditionCheckers
             // 检测特定季节
             if (currentSeason == RequiredSeason)
             {
-                context.ResultDetail = $"当前季节: {GetSeasonLabel(currentSeason)}";
                 return true;
             }
 
             return false;
         }
 
-        /// <summary>
-        /// 获取季节的中文名称
-        /// </summary>
-        private static string GetSeasonLabel(Season season)
-        {
-            return season switch
-            {
-                Season.Spring => "春天",
-                Season.Summer => "夏天",
-                Season.Fall => "秋天",
-                Season.Winter => "冬天",
-                Season.Undefined => "未知",
-                _ => "未知"
-            };
-        }
+        // 原 GetSeasonLabel(Season) 方法只返回中文字符串供 context.ResultDetail 使用，
+        // 全项目已无任何调用方，且其消费者已被清理，故一并删除
     }
 }

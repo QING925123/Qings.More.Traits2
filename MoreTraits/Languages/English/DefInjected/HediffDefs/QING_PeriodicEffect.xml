@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 下一个任务即将译解： -->
+	<QING_ClearanceOrder.comps.0.effectConfigs.0.displayText>Next quest about to be deciphered:</QING_ClearanceOrder.comps.0.effectConfigs.0.displayText>
+	<!-- EN: {PAWN}通过译解清剿令发现了一个新的任务机会！ -->
+	<QING_ClearanceOrder.comps.0.effectConfigs.0.messageText>{PAWN} deciphered the Clearance Order and found a new quest opportunity!</QING_ClearanceOrder.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 一纸神秘的通缉令，上面写满了难以理解的密文，不知从何而来 -->
+	<QING_ClearanceOrder.description>A mysterious wanted notice, covered in incomprehensible cipher text, its origin unknown.</QING_ClearanceOrder.description>
+	<!-- EN: 清剿令 -->
+	<QING_ClearanceOrder.label>Clearance Order</QING_ClearanceOrder.label>
+	<!-- EN: 下一次朋友到来事件： -->
+	<QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.displayText>Next friend visit event:</QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.displayText>
+	<!-- EN: {PAWN}的朋友作为访客来到了你的殖民地 -->
+	<QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.messageText>{PAWN}'s friend has arrived at your colony as a visitor</QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 由于你的好人缘，结识了很多好友，他们会定期来你的殖民地做客 -->
+	<QING_Hediff_CallYourFriends.description>Thanks to your good nature, you have made many friends, and they come to visit your colony regularly.</QING_Hediff_CallYourFriends.description>
+	<!-- EN: 呼朋唤友 -->
+	<QING_Hediff_CallYourFriends.label>Calling All Friends</QING_Hediff_CallYourFriends.label>
+	<!-- EN: 下一次袭击： -->
+	<QING_Hediff_DisasterStar.comps.0.effectConfigs.0.displayText>Next raid:</QING_Hediff_DisasterStar.comps.0.effectConfigs.0.displayText>
+	<!-- EN: {PAWN}招来的袭击已至 -->
+	<QING_Hediff_DisasterStar.comps.0.effectConfigs.0.messageText>The raid {PAWN} drew in has arrived</QING_Hediff_DisasterStar.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 似乎被某种厄运缠身。不想惹麻烦，但麻烦总找上ta。海盗、野兽、掠夺者——它们好像能闻到ta的味道，然后不请自来。 -->
+	<QING_Hediff_DisasterStar.description>Seems to be dogged by some kind of ill fortune. No wish to cause trouble, yet trouble always finds them. Pirates, beasts, raiders - they seem able to smell them out, and arrive uninvited.</QING_Hediff_DisasterStar.description>
+	<!-- EN: 灾星 -->
+	<QING_Hediff_DisasterStar.label>Jinx</QING_Hediff_DisasterStar.label>
+	<!-- EN: {PAWN} 产出了人肉 ×100 -->
+	<QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.0.messageText>{PAWN} produced human meat x100</QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.0.messageText>
+	<!-- EN: {PAWN} 产出了人皮 ×50 -->
+	<QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.1.messageText>{PAWN} produced human leather x50</QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.1.messageText>
+	<!-- EN: 每天有50%概率生产100人肉或者50人皮 -->
+	<QING_Hediff_Humanfleshfactory.description>Each day there is a 50% chance of producing 100 human meat or 50 human leather.</QING_Hediff_Humanfleshfactory.description>
+	<!-- EN: 生体工厂 -->
+	<QING_Hediff_Humanfleshfactory.label>Biological Factory</QING_Hediff_Humanfleshfactory.label>
+	<!-- EN: {PAWN} 产出了黄金 ×50 -->
+	<QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.0.messageText>{PAWN} produced gold x50</QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.0.messageText>
+	<!-- EN: {PAWN} 产出了塑钢 ×50 -->
+	<QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.1.messageText>{PAWN} produced plasteel x50</QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.1.messageText>
+	<!-- EN: {PAWN} 产出了白银 ×500 -->
+	<QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.2.messageText>{PAWN} produced silver x500</QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.2.messageText>
+	<!-- EN: 这位大超主代表着对物质、财富和享受的无尽追求。与之签订契约的人将获得生产加成和收入的提升，但人口维护费也会相应增加。 -->
+	<QING_Hediff_Instrument_of_Desire.description>This Overlord embodies the endless pursuit of material goods, wealth and pleasure. Those who sign a pact with it gain production bonuses and higher income, but population upkeep costs rise accordingly.</QING_Hediff_Instrument_of_Desire.description>
+	<!-- EN: 渴求之器具 -->
+	<QING_Hediff_Instrument_of_Desire.label>Vessel of Craving</QING_Hediff_Instrument_of_Desire.label>
+	<!-- EN: 为了对抗寄住在自己体内的非凡存在，会定期为自己注射血清麻痹自我 -->
+	<QING_Hediff_MindNumbSerum.description>To fight the extraordinary presence dwelling within, regularly injects serum to numb the self.</QING_Hediff_MindNumbSerum.description>
+	<!-- EN: 麻木心智 -->
+	<QING_Hediff_MindNumbSerum.label>Numbed Mind</QING_Hediff_MindNumbSerum.label>
+	<!-- EN: {PAWN} 发生了基因变异！ -->
+	<QING_Hediff_Mutation.comps.0.effectConfigs.0.messageText>{PAWN} has undergone gene mutation!</QING_Hediff_Mutation.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 不稳定的基因结构会导致基因组定期发生不可控的变异。 -->
+	<QING_Hediff_Mutation.description>The unstable gene structure causes the genome to mutate uncontrollably at regular intervals.</QING_Hediff_Mutation.description>
+	<!-- EN: 异变 -->
+	<QING_Hediff_Mutation.label>Mutation</QING_Hediff_Mutation.label>
+	<!-- EN: 药研师每天会调配各种不同的药剂对自身进行强化，有时是生理机能的短暂爆发，有时是感官维度的异常拓展也有时是神经系统的深度抑制。 -->
+	<QING_Hediff_Mysteriouspotion.description>Each day the potion-brewer mixes various draughts to empower the self: sometimes a brief surge of physiology, sometimes an abnormal expansion of the senses, and sometimes a deep suppression of the nervous system.</QING_Hediff_Mysteriouspotion.description>
+	<!-- EN: 神秘药剂 -->
+	<QING_Hediff_Mysteriouspotion.label>Mysterious Potion</QING_Hediff_Mysteriouspotion.label>
+	<!-- EN: 一种纯净的超凡微械赋予的无与伦比的生命力 -->
+	<QING_Hediff_Renewal.description>Unparalleled vitality granted by a pure strain of archite microbots.</QING_Hediff_Renewal.description>
+	<!-- EN: 焕新 -->
+	<QING_Hediff_Renewal.label>Renewal</QING_Hediff_Renewal.label>
+	<!-- EN: {PAWN} 产出了逆重板 ×5 -->
+	<QING_Hediff_SheetProduction.comps.0.effectConfigs.0.messageText>{PAWN} produced gravplate x5</QING_Hediff_SheetProduction.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 通过复杂的生物合成，定期生产逆重板 -->
+	<QING_Hediff_SheetProduction.description>Regularly produces gravplates through complex biosynthesis.</QING_Hediff_SheetProduction.description>
+	<!-- EN: 板材生产 -->
+	<QING_Hediff_SheetProduction.label>Plate Production</QING_Hediff_SheetProduction.label>
+	<!-- EN: 你的能量波动引发了太阳耀斑： -->
+	<QING_Hediff_ShiningStars.comps.0.effectConfigs.0.displayText>Your energy fluctuations have triggered a solar flare:</QING_Hediff_ShiningStars.comps.0.effectConfigs.0.displayText>
+	<!-- EN: {PAWN}的能量波动引发了太阳耀斑！电子设备可能会受到影响。 -->
+	<QING_Hediff_ShiningStars.comps.0.effectConfigs.0.messageText>{PAWN}'s energy fluctuations have triggered a solar flare! Electronic devices may be affected.</QING_Hediff_ShiningStars.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 与行星磁场产生的奇特共鸣，能够使区域范围内的电磁场发生变化。 -->
+	<QING_Hediff_ShiningStars.description>A strange resonance with the planet's magnetic field, able to alter the electromagnetic field across an area.</QING_Hediff_ShiningStars.description>
+	<!-- EN: 闪耀星辰 -->
+	<QING_Hediff_ShiningStars.label>Shining Stars</QING_Hediff_ShiningStars.label>
+	<!-- EN: 周身覆盖着复杂的菌群生态，能够持续性的恢复生命值。 -->
+	<QING_Hediff_StrangeBacteria.description>Covered in a complex microbial ecosystem, continuously restoring health.</QING_Hediff_StrangeBacteria.description>
+	<!-- EN: 奇异菌群 -->
+	<QING_Hediff_StrangeBacteria.label>Strange Flora</QING_Hediff_StrangeBacteria.label>
+	<!-- EN: “慧心灵性”的灵性沉淀已满，创作灵感如泉涌般迸发！ -->
+	<QING_Hediff_WisdomSpirituality.comps.0.effectConfigs.0.messageText>The spiritual reservoir of "Spirit-Bright Wisdom" is full, and creative inspiration bursts forth like a spring!</QING_Hediff_WisdomSpirituality.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 灵性在心中沉淀，每日都有微小的概率迸发为汹涌的创作冲动。 -->
+	<QING_Hediff_WisdomSpirituality.description>Spirituality settles within, each day carrying a small chance of bursting into an overwhelming creative urge.</QING_Hediff_WisdomSpirituality.description>
+	<!-- EN: 慧心灵性 -->
+	<QING_Hediff_WisdomSpirituality.label>Spirit-Bright Wisdom</QING_Hediff_WisdomSpirituality.label>
+	<!-- EN: {PAWN} 产出了蜥蜴皮 ×10 -->
+	<QING_Molting.comps.0.effectConfigs.0.messageText>{PAWN} produced lizard skin x10</QING_Molting.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 定期产出蜥蜴皮 -->
+	<QING_Molting.description>Regularly produces lizard skin.</QING_Molting.description>
+	<!-- EN: 蜕皮 -->
+	<QING_Molting.label>Molting</QING_Molting.label>
+	<!-- EN: {PAWN} 获得了 3 点帝国荣誉 -->
+	<StellarContract.comps.0.effectConfigs.0.messageText>{PAWN} gained 3 Imperial honour</StellarContract.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 与星际帝国签订的神秘契约，定期为持有者带来帝国荣誉 -->
+	<StellarContract.description>A mysterious contract with the interstellar empire, regularly bringing Imperial honour to its holder.</StellarContract.description>
+	<!-- EN: 星宇契约 -->
+	<StellarContract.label>Stellar Contract</StellarContract.label>
+	<!-- EN: {PAWN} 产出了虫胶 ×5 -->
+	<SymbioticHive.comps.0.effectConfigs.0.messageText>{PAWN} produced insect jelly x5</SymbioticHive.comps.0.effectConfigs.0.messageText>
+	<!-- EN: 与宿主共生的特殊虫巢，会定期产生虫胶 -->
+	<SymbioticHive.description>A special hive symbiotic with its host, regularly producing insect jelly.</SymbioticHive.description>
+	<!-- EN: 共生虫巢 -->
+	<SymbioticHive.label>Symbiotic Hive</SymbioticHive.label>
+</LanguageData>

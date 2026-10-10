@@ -92,7 +92,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (MetalhorrorUtility.IsInfected(context.Pawn))
             {
-                context.ResultDetail = "角色已感染金属怪形";
                 return true;
             }
             return false;
@@ -105,7 +104,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (!MetalhorrorUtility.IsInfected(context.Pawn))
             {
-                context.ResultDetail = "角色未感染金属怪形";
                 return true;
             }
             return false;
@@ -132,7 +130,6 @@ namespace QING_Traits.ConditionCheckers
 
                 if (MetalhorrorUtility.IsInfected(otherPawn))
                 {
-                    context.ResultDetail = $"附近有感染金属怪形的角色: {otherPawn.LabelShort}";
                     return true;
                 }
             }
@@ -169,7 +166,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (infectedCount >= MinInfectedCount)
             {
-                context.ResultDetail = $"附近有 {infectedCount} 人感染金属怪形";
                 return true;
             }
 

@@ -1,0 +1,278 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- 特性UI显示增强 / Trait UI Display Enhancement -->
+	<QING_Trait_ForcedPassions>Forced Passions</QING_Trait_ForcedPassions>
+	<QING_Trait_DisabledWorkTags>Disabled Work</QING_Trait_DisabledWorkTags>
+	<QING_Trait_DisabledNeeds>Disabled Needs</QING_Trait_DisabledNeeds>
+	<QING_Trait_ImmuneHediffs>Immune</QING_Trait_ImmuneHediffs>
+	<QING_Trait_ConflictingTraits>Conflicting Traits</QING_Trait_ConflictingTraits>
+
+	<!-- WorkTags 翻译 / WorkTags Translation -->
+	<WorkTag_Commoner>Commoner Work</WorkTag_Commoner>
+	<WorkTag_Violent>Violent</WorkTag_Violent>
+	<WorkTag_PlantWork>Plant Work</WorkTag_PlantWork>
+	<WorkTag_Mining>Mining</WorkTag_Mining>
+	<WorkTag_Cooking>Cooking</WorkTag_Cooking>
+	<WorkTag_Animals>Animals</WorkTag_Animals>
+	<WorkTag_Artistic>Artistic</WorkTag_Artistic>
+	<WorkTag_Social>Social</WorkTag_Social>
+	<WorkTag_Intellectual>Intellectual</WorkTag_Intellectual>
+	<WorkTag_Caring>Caring</WorkTag_Caring>
+	<WorkTag_Crafting>Crafting</WorkTag_Crafting>
+	<WorkTag_Firefighting>Firefighting</WorkTag_Firefighting>
+	<WorkTag_Hauling>Hauling</WorkTag_Hauling>
+	<WorkTag_Cleaning>Cleaning</WorkTag_Cleaning>
+	<WorkTag_Hunting>Hunting</WorkTag_Hunting>
+	<WorkTag_Constructing>Constructing</WorkTag_Constructing>
+	<WorkTag_ManualSkilled>Manual Skilled</WorkTag_ManualSkilled>
+	<WorkTag_ManualDumb>Manual Dumb</WorkTag_ManualDumb>
+
+	<!-- UI显示设置 / UI Display Settings -->
+	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
+	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
+	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work</QING_Settings_UI_ShowDisabledWorkTags>
+	<QING_Settings_UI_Info>Controls whether to show forced passions and disabled work info in trait tooltips</QING_Settings_UI_Info>
+
+	<!-- 健康状态免疫通知 / Hediff Immunity Notification -->
+	<QING_TraitHediffImmunity_ImmuneMessage>{0} is immune to {1}</QING_TraitHediffImmunity_ImmuneMessage>
+
+	<!-- 特性排序 / Trait Sorting -->
+	<QING_TraitSortButton>Trait Sorting</QING_TraitSortButton>
+	<QING_TraitSort_None>No Sorting</QING_TraitSort_None>
+	<QING_TraitSort_HighToLow>Rarity: High to Low</QING_TraitSort_HighToLow>
+	<QING_TraitSort_LowToHigh>Rarity: Low to High</QING_TraitSort_LowToHigh>
+	<QING_TraitSort_Current>Current: {0}</QING_TraitSort_Current>
+	<QING_TraitSort_Manual>Manual Sorting</QING_TraitSort_Manual>
+	<QING_TraitManual_Title>Manual Sorting - {0}</QING_TraitManual_Title>
+	<QING_TraitManual_Hint>Click the ▲▼ buttons on the right to move a trait up or down.</QING_TraitManual_Hint>
+	<QING_TraitManual_AutoWarn>Auto sorting is active; manual changes will be overridden. Choose "Manual Sorting" from the button menu first.</QING_TraitManual_AutoWarn>
+	<QING_TraitSortButton_Tooltip>Configure how traits are ordered on character cards. Click to choose a rule; all pawns and newly gained traits will follow it automatically. This button can be turned off under "UI Display Settings" on the "Other" page of Qing Mod Settings.</QING_TraitSortButton_Tooltip>
+
+	<!-- 容器建筑框架翻译 / Container Building Framework -->
+	<QING_Inspect_Processing>Processing: {0}</QING_Inspect_Processing>
+	<QING_Inspect_SubjectCount>Contents: {0}</QING_Inspect_SubjectCount>
+	<QING_Gizmo_EjectAll>Eject All</QING_Gizmo_EjectAll>
+
+	<!-- ==================== Industrial Nutrient Tank ==================== -->
+	
+	<!-- Status Display -->
+	<QING_NutrientTank_StatusLabel>Nutrient Tank Status</QING_NutrientTank_StatusLabel>
+	<QING_NutrientTank_StatusProducing>Producing: {0} (Progress: {1}%, Remaining: {2} days)</QING_NutrientTank_StatusProducing>
+	<QING_NutrientTank_StatusWaitingExtraction>Waiting for extraction ({0} items)</QING_NutrientTank_StatusWaitingExtraction>
+	<QING_NutrientTank_StatusFilled>Filled: {0}</QING_NutrientTank_StatusFilled>
+	<QING_NutrientTank_StatusEmpty>Idle - Right-click to insert materials</QING_NutrientTank_StatusEmpty>
+	
+	<!-- Product Extraction -->
+	<QING_NutrientTank_ExtractProduct>Extract Product</QING_NutrientTank_ExtractProduct>
+	<QING_NutrientTank_ExtractProductDesc>Extract completed products</QING_NutrientTank_ExtractProductDesc>
+	
+	<!-- Item Insertion -->
+	<QING_NutrientTank_InsertItem>Insert {0}</QING_NutrientTank_InsertItem>
+	<QING_NutrientTank_InsertItemDesc>Haul {0} from storage to the nutrient tank. Stock: {0}, Filled: {1}</QING_NutrientTank_InsertItemDesc>
+	<QING_NutrientTank_NoItemFound>No available {0} found! Ensure items are in storage and not forbidden.</QING_NutrientTank_NoItemFound>
+	
+	<!-- Production Messages -->
+	<QING_NutrientTank_StartProduction>{0} started production: {1}</QING_NutrientTank_StartProduction>
+	<QING_NutrientTank_ProductionComplete>{0} production complete, output: {1}</QING_NutrientTank_ProductionComplete>
+	
+	<!-- Inspect Panel -->
+	<QING_NutrientTank_InspectProducing>Producing: {0} ({1})</QING_NutrientTank_InspectProducing>
+	<QING_NutrientTank_InspectWaiting>Waiting for product extraction</QING_NutrientTank_InspectWaiting>
+	
+	<!-- Recipe Names -->
+	<QING_NutrientTank_RecipeSR>Cultivate SR Trait Data Pack</QING_NutrientTank_RecipeSR>
+	<QING_NutrientTank_RecipeSR_Desc>Use bio-fermentation to upgrade R-level trait data packs to SR-level epic data packs. Takes 10 days.</QING_NutrientTank_RecipeSR_Desc>
+	<QING_NutrientTank_RecipeSSR>Cultivate SSR Trait Data Pack</QING_NutrientTank_RecipeSSR>
+	<QING_NutrientTank_RecipeSSR_Desc>Use advanced bio-fermentation to upgrade SR-level trait data packs to SSR-level legendary data packs. Takes 20 days.</QING_NutrientTank_RecipeSSR_Desc>
+	<QING_NutrientTank_RecipeUR>Cultivate UR Trait Data Pack</QING_NutrientTank_RecipeUR>
+	<QING_NutrientTank_RecipeUR_Desc>Use ultimate bio-fermentation with AI Persona Core as catalyst to upgrade SSR-level trait data packs to UR-level ultimate data packs. Takes 30 days.</QING_NutrientTank_RecipeUR_Desc>
+
+	<!-- Recipe Selection Tab -->
+	<QING_NutrientTank_TabLabel>Recipe</QING_NutrientTank_TabLabel>
+	<QING_NutrientTank_TabTitle>Industrial Nutrient Tank - Recipe Selection</QING_NutrientTank_TabTitle>
+	<QING_NutrientTank_SelectRecipe>Select production recipe:</QING_NutrientTank_SelectRecipe>
+	<QING_NutrientTank_CurrentRecipe>Current Recipe: {0}</QING_NutrientTank_CurrentRecipe>
+	<QING_NutrientTank_MaterialsList>Materials:</QING_NutrientTank_MaterialsList>
+	<QING_NutrientTank_ProductionProgress>Production Progress: {0} ({1} remaining)</QING_NutrientTank_ProductionProgress>
+	<QING_NutrientTank_MaterialsReady>✓ Materials ready, production will start automatically</QING_NutrientTank_MaterialsReady>
+	<QING_NutrientTank_WaitingMaterials>Waiting for materials...</QING_NutrientTank_WaitingMaterials>
+	<QING_NutrientTank_NoRecipeSelected>No recipe selected - Select a tier in the "Recipe" tab</QING_NutrientTank_NoRecipeSelected>
+	<QING_NutrientTank_CannotSwitch>Cannot switch recipe while producing!</QING_NutrientTank_CannotSwitch>
+
+	<!-- WorkGiver Fail Reason -->
+	<QING_NutrientTank_NoAvailableIngredient>No available materials</QING_NutrientTank_NoAvailableIngredient>
+
+	<!-- Force Fill Button -->
+	<QING_NutrientTank_ForceFill>Force Fill</QING_NutrientTank_ForceFill>
+	<QING_NutrientTank_ForceFillDesc>Order colonists to immediately haul missing materials to the tank.\nMissing: {0}</QING_NutrientTank_ForceFillDesc>
+
+	<!-- Right-Click Menu - Fill Option -->
+	<QING_NutrientTank_FillFloatMenu>Fill industrial nutrient tank</QING_NutrientTank_FillFloatMenu>
+
+	<!-- ==================== Glossary Book Window ==================== -->
+	<QING_GlossaryBook_Title>Qing's More Traits · Manual</QING_GlossaryBook_Title>
+	<QING_GlossaryBook_SidebarTitle>Contents</QING_GlossaryBook_SidebarTitle>
+	<QING_GlossaryBook_Prev>Previous</QING_GlossaryBook_Prev>
+	<QING_GlossaryBook_Next>Next</QING_GlossaryBook_Next>
+	<QING_GlossaryBook_Home>Home</QING_GlossaryBook_Home>
+	<QING_GlossaryBook_Placeholder>This page is being written…</QING_GlossaryBook_Placeholder>
+
+	<!-- ==================== Glossary Book Sidebar Labels ==================== -->
+	<QING_Glossary_Ch1_Welcome>1. Welcome &amp; Overview</QING_Glossary_Ch1_Welcome>
+	<QING_Glossary_Ch1_Author>Author's Note </QING_Glossary_Ch1_Author>
+	<QING_Glossary_Ch1_Status>Mod Status (Version/DLC Check)</QING_Glossary_Ch1_Status>
+
+	<QING_Glossary_Ch2_Traits>2. Trait Gallery (Core Module)</QING_Glossary_Ch2_Traits>
+	<QING_Glossary_Ch2_Rarity>Rarity Overview</QING_Glossary_Ch2_Rarity>
+	<QING_Glossary_Ch2_ByRarity>Browse by Rarity</QING_Glossary_Ch2_ByRarity>
+	<QING_Glossary_Ch2_Console>MOD Console Guide</QING_Glossary_Ch2_Console>
+
+	<QING_Glossary_Ch3_Glossary>3. Mechanism Library &amp; Glossary</QING_Glossary_Ch3_Glossary>
+	<QING_Glossary_Ch3_Tags>Mechanism Detail</QING_Glossary_Ch3_Tags>
+	<QING_Glossary_Ch3_Common>Common Glossary</QING_Glossary_Ch3_Common>
+	<QING_Glossary_Ch3_Common_Attributes>New Attributes</QING_Glossary_Ch3_Common_Attributes>
+	<QING_Glossary_Ch3_Dlc>DLC-Specific Glossary</QING_Glossary_Ch3_Dlc>
+	<QING_Glossary_Ch3_Royalty>Royalty: 「Promotion」「Renounce title」</QING_Glossary_Ch3_Royalty>
+	<QING_Glossary_Ch3_Ideology>Ideology: 「Ritual」</QING_Glossary_Ch3_Ideology>
+	<QING_Glossary_Ch3_Biotech>Biotech: (Reserved)</QING_Glossary_Ch3_Biotech>
+	<QING_Glossary_Ch3_Anomaly>Anomaly: 「Sacrifice」</QING_Glossary_Ch3_Anomaly>
+	<QING_Glossary_Ch3_Odyssey>Odyssey: 「Star-Chaser」</QING_Glossary_Ch3_Odyssey>
+
+	<QING_Glossary_Ch4_Lore>4. Background &amp; Lore</QING_Glossary_Ch4_Lore>
+	<QING_Glossary_Ch4_Baseline>RimWorld Baseline Tone</QING_Glossary_Ch4_Baseline>
+	<QING_Glossary_Ch4_Shroud>Shroud Concept (Stellaris Reference)</QING_Glossary_Ch4_Shroud>
+
+	<QING_Glossary_Ch5_Gameplay>5. Gameplay &amp; Operation</QING_Glossary_Ch5_Gameplay>
+	<QING_Glossary_Ch5_HowTo>How to Obtain Traits</QING_Glossary_Ch5_HowTo>
+	<QING_Glossary_Ch5_QA>FAQ (Q&amp;A)</QING_Glossary_Ch5_QA>
+
+	<QING_Glossary_Ch6_Updates>6. Updates &amp; Versions</QING_Glossary_Ch6_Updates>
+	<QING_Glossary_Ch6_Announce>Patch Notes</QING_Glossary_Ch6_Announce>
+
+	<QING_Glossary_Ch7_Feedback>7. Authors &amp; Feedback</QING_Glossary_Ch7_Feedback>
+	<QING_Glossary_Ch7_Authors>Authors &amp; Contact</QING_Glossary_Ch7_Authors>
+	<QING_Glossary_Ch7_Survey>Survey</QING_Glossary_Ch7_Survey>
+
+	<!-- ==================== Research Complete ==================== -->
+	<QING_EntryResearch.BookDropped>"Qing's More Traits Manual" has been delivered via drop pod.</QING_EntryResearch.BookDropped>
+
+	<!-- ==================== Item Context Menu ==================== -->
+	<QING_ItemFloatMenu_ApplyTo>Apply {0} to...</QING_ItemFloatMenu_ApplyTo>
+	<QING_ItemFloatMenu_CannotUse> (unusable)</QING_ItemFloatMenu_CannotUse>
+	<QING_Message_CannotApplyToPawn>Cannot be applied to this pawn.</QING_Message_CannotApplyToPawn>
+
+	<!-- ==================== Enter Container Fail Reasons ==================== -->
+	<QING_EnterFail_BuildingDestroyed>Building destroyed</QING_EnterFail_BuildingDestroyed>
+	<QING_EnterFail_ConditionNotMet>Conditions not met</QING_EnterFail_ConditionNotMet>
+	<QING_EnterFail_IsWorkingOrOccupied>Building is working or already has a subject</QING_EnterFail_IsWorkingOrOccupied>
+	<QING_EnterFail_ContainerRejected>Container rejected entry</QING_EnterFail_ContainerRejected>
+
+	<!-- ==================== Settings Message ==================== -->
+	<QING_Settings_RarityNotFound>Rarity not found: {0}</QING_Settings_RarityNotFound>
+
+	<!-- ==================== Shield System Labels ==================== -->
+	<QING_Shield_Label_Cooldown>Cooldown {0} ({1})</QING_Shield_Label_Cooldown>
+	<QING_Shield_Label_Disabled>Disabled {0}</QING_Shield_Label_Disabled>
+
+	<!-- ==================== Insight Detection Message ==================== -->
+	<QING_Insight_SuspectShambler>{0} suspects {1} of being a shambler infection</QING_Insight_SuspectShambler>
+
+	<!-- ==================== Time Format Units ==================== -->
+	<QING_TimeUnit_Days>{0}d</QING_TimeUnit_Days>
+	<QING_TimeUnit_Hours>{0}h</QING_TimeUnit_Hours>
+	<QING_TimeUnit_Minutes>{0}m</QING_TimeUnit_Minutes>
+	<QING_TimeUnit_Seconds>{0}s</QING_TimeUnit_Seconds>
+	<QING_TimeUnit_Ticks>{0}t</QING_TimeUnit_Ticks>
+
+	<!-- ==================== Resonance Generator Inspect Panel ==================== -->
+	<QING_Resonance_UnknownSlot>Unknown</QING_Resonance_UnknownSlot>
+
+	<!-- ==================== Glossary Trait Browser ==================== -->
+	<!-- Column Headers -->
+	<QING_Glossary_Col_Rarity>Rarity</QING_Glossary_Col_Rarity>
+	<QING_Glossary_Col_TraitName>Trait Name</QING_Glossary_Col_TraitName>
+	<QING_Glossary_Col_Source>Source</QING_Glossary_Col_Source>
+	<!-- Filter Buttons -->
+	<QING_Glossary_Filter_All>All</QING_Glossary_Filter_All>
+	<QING_Glossary_Filter_Unset>Unset</QING_Glossary_Filter_Unset>
+	<QING_Glossary_Filter_AllMods>All Mods</QING_Glossary_Filter_AllMods>
+	<!-- Searchbox Placeholder -->
+	<QING_Glossary_SearchPlaceholder>Search trait names…</QING_Glossary_SearchPlaceholder>
+	<!-- Font Size Buttons -->
+	<QING_Glossary_Font_Small>S</QING_Glossary_Font_Small>
+	<QING_Glossary_Font_Medium>M</QING_Glossary_Font_Medium>
+	<QING_Glossary_Font_Large>L</QING_Glossary_Font_Large>
+	<!-- Statistics Info -->
+	<QING_Glossary_StatsInfo>{0} shown / {1} total (incl. uncategorized) | Rarity configured: {2}</QING_Glossary_StatsInfo>
+	<!-- Tooltip Titles -->
+	<QING_Glossary_Tip_ConflictingTraits>Conflicting traits:</QING_Glossary_Tip_ConflictingTraits>
+	<QING_Glossary_Tip_Source>Source</QING_Glossary_Tip_Source>
+	<QING_Glossary_Tip_ForcedPassions>Forced passions:</QING_Glossary_Tip_ForcedPassions>
+	<QING_Glossary_Tip_DisabledWork>Disabled work:</QING_Glossary_Tip_DisabledWork>
+	<QING_Glossary_Tip_ImmuneHediffs>Immune to:</QING_Glossary_Tip_ImmuneHediffs>
+
+	<!-- ===== Trait Monitor Console ===== -->
+	<!-- Building interaction button -->
+	<QING_TraitMonitorConsole_OpenLabel>Open trait monitor</QING_TraitMonitorConsole_OpenLabel>
+	<QING_TraitMonitorConsole_OpenDesc>Open the trait monitor console to browse traits of colonists, enemies and visitors on the current map by category. Click an entry to jump to the target.</QING_TraitMonitorConsole_OpenDesc>
+	<QING_TraitMonitorConsole_NoPower>No power</QING_TraitMonitorConsole_NoPower>
+	<!-- Window title and tabs -->
+	<QING_TraitMonitorConsole_Title>Trait Monitor Console</QING_TraitMonitorConsole_Title>
+	<QING_TraitMonitorConsole_Tab_Colonists>Colonists</QING_TraitMonitorConsole_Tab_Colonists>
+	<QING_TraitMonitorConsole_Tab_Enemies>Enemies</QING_TraitMonitorConsole_Tab_Enemies>
+	<QING_TraitMonitorConsole_Tab_Visitors>Visitors</QING_TraitMonitorConsole_Tab_Visitors>
+	<!-- List and empty states -->
+	<QING_TraitMonitorConsole_Empty>No targets in this category</QING_TraitMonitorConsole_Empty>
+	<QING_TraitMonitorConsole_NoMap>No map available</QING_TraitMonitorConsole_NoMap>
+	<QING_TraitMonitorConsole_TraitsPrefix>Traits: </QING_TraitMonitorConsole_TraitsPrefix>
+	<QING_TraitMonitorConsole_NoTraits>none</QING_TraitMonitorConsole_NoTraits>
+	<!-- Hotkey -->
+	<QING_TraitMonitorConsole_EditHotkey>Edit hotkey</QING_TraitMonitorConsole_EditHotkey>
+	<QING_TraitMonitorConsole_HotkeyLabel>Hotkey: {0}</QING_TraitMonitorConsole_HotkeyLabel>
+	<!-- Filters & sorting -->
+	<QING_TraitMonitorConsole_Filter_All>All</QING_TraitMonitorConsole_Filter_All>
+	<QING_TraitMonitorConsole_Filter_Unset>Unset</QING_TraitMonitorConsole_Filter_Unset>
+	<QING_TraitMonitorConsole_Sort_Name>Name ↓</QING_TraitMonitorConsole_Sort_Name>
+	<QING_TraitMonitorConsole_Sort_Rarity>Rarity ↓</QING_TraitMonitorConsole_Sort_Rarity>
+	<QING_TraitMonitorConsole_SearchPlaceholder>Search name or trait…</QING_TraitMonitorConsole_SearchPlaceholder>
+	<QING_TraitMonitorConsole_NoMatch>No pawns match the current filters</QING_TraitMonitorConsole_NoMatch>
+	<!-- Markers -->
+	<QING_TraitMonitorConsole_MarkTip>Click to mark this pawn. Marks are saved with the game and shown above the pawn on the map.</QING_TraitMonitorConsole_MarkTip>
+	<QING_TraitMonitorConsole_UnmarkTip>Click to remove the mark</QING_TraitMonitorConsole_UnmarkTip>
+	<QING_TraitMonitorConsole_MarkCount>({0} marked)</QING_TraitMonitorConsole_MarkCount>
+	<QING_TraitMonitorConsole_ClearMarks>Clear marks</QING_TraitMonitorConsole_ClearMarks>
+	<QING_TraitMonitorConsole_ClearMarksConfirm>Confirm?</QING_TraitMonitorConsole_ClearMarksConfirm>
+	<QING_TraitMonitorConsole_MarkedOnMap>{0} marked pawns on this map</QING_TraitMonitorConsole_MarkedOnMap>
+	<!-- Signal state -->
+	<QING_TraitMonitorConsole_NoPowerLabel>No power</QING_TraitMonitorConsole_NoPowerLabel>
+	<QING_TraitMonitorConsole_NoPowerDesc>The console has no power and cannot run its scanning array. Connect it to a power grid to resume monitoring.</QING_TraitMonitorConsole_NoPowerDesc>
+	<QING_TraitMonitorConsole_NoPowerBanner>Signal lost - console has no power. The data below is the last snapshot before the outage.</QING_TraitMonitorConsole_NoPowerBanner>
+	<QING_TraitMonitorConsole_SignalLost>Signal lost - the console has been destroyed.</QING_TraitMonitorConsole_SignalLost>
+	<!-- Building Def -> 已迁移至 DefInjected/ThingDefs/QING_Buildings_Items.xml -->
+	<!-- ==================== Phase 5: key-ified player-visible hardcoded Chinese ==================== -->
+
+	<!-- Carry capacity patch: explanation line in the vanilla stat detail panel (leading spaces match the vanilla list) -->
+	<QING_CarryCapacity_Explanation>    - Carry capacity: {0} ({1} → {2})</QING_CarryCapacity_Explanation>
+
+	<!-- Shield HUD: cooldown hint drawn on the shield bar -->
+	<QING_Gizmo_ShieldCooldown>Cooling down</QING_Gizmo_ShieldCooldown>
+
+	<!-- Skill select dialog: list row "Skill (Level N)" -->
+	<QING_SkillSelect_LevelFormat>{0} (Level {1})</QING_SkillSelect_LevelFormat>
+
+	<!-- Resonance field generator: placeholder shown when the slot is empty -->
+	<QING_Resonance_NoneLabel>None</QING_Resonance_NoneLabel>
+
+	<!-- Manual window: section header page table of contents -->
+	<QING_GlossaryBook_NoSubpages>(No subpages)</QING_GlossaryBook_NoSubpages>
+	<QING_GlossaryBook_ContainsFollowing>This section contains:</QING_GlossaryBook_ContainsFollowing>
+
+	<!-- ==================== Nearby living thing checker: the 6 formerly missing keys ==================== -->
+	<QING_NearbyLivingThing_HasTarget>A target was detected nearby</QING_NearbyLivingThing_HasTarget>
+	<QING_NearbyLivingThing_CountTargets>{0} nearby targets (allowed range {1}~{2})</QING_NearbyLivingThing_CountTargets>
+	<QING_NearbyLivingThing_HasTargetWithTrait>Nearby target with trait detected: {0}</QING_NearbyLivingThing_HasTargetWithTrait>
+	<QING_NearbyLivingThing_HasHostileTarget>Hostile target detected: {0}</QING_NearbyLivingThing_HasHostileTarget>
+	<QING_NearbyLivingThing_HasFriendlyTarget>Friendly target detected: {0}</QING_NearbyLivingThing_HasFriendlyTarget>
+	<QING_NearbyLivingThing_HasWildTarget>Wild animal detected: {0}</QING_NearbyLivingThing_HasWildTarget>
+
+</LanguageData>

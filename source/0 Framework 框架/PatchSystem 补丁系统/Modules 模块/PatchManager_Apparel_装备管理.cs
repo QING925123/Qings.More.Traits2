@@ -11,7 +11,11 @@ namespace QING_Traits.PatchSystem.Apparel
     public class PatchManager_Apparel_装备管理 : IPatchModule
     {
         public string ModuleName => "Apparel";
-        public string ModuleDescription => "处理装备穿上/脱下事件，用于神经接口插槽等装备效果";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using QING_Traits.PatchSystem;
 using Verse;
 
 namespace QING_Traits.EventSystem
@@ -131,6 +132,7 @@ namespace QING_Traits.EventSystem
         /// 婚礼完成：新郎 + 新娘
         /// </summary>
         [HarmonyPatch(typeof(MarriageCeremonyUtility), nameof(MarriageCeremonyUtility.Married))]
+        [QingPatchOwner("Event")]
         public static class NodePatch_Marriage
         {
             public static void Postfix(Pawn firstPawn, Pawn secondPawn)
@@ -151,6 +153,7 @@ namespace QING_Traits.EventSystem
         /// Prepare 在 PatchAll 时机的求值可能导致补丁未应用；DLC 依赖由 XML requiredDlc 兜底。
         /// </summary>
         [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
+        [QingPatchOwner("Event")]
         public static class NodePatch_Birth
         {
             public static void Postfix(Thing __result, Thing birtherThing, Pawn geneticMother)
@@ -178,6 +181,7 @@ namespace QING_Traits.EventSystem
         /// 运行时 O(1) 查找；未命中（绝大多数记忆）直接短路返回，零额外开销。
         /// </summary>
         [HarmonyPatch(typeof(IndividualThoughtToAdd), "Add")]
+        [QingPatchOwner("Event")]
         public static class NodePatch_FamilyDied
         {
             /// <summary>

@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 对机械体的核心进行超频，使其全局工作速度+1000%，状态结束后会摧毁该机械体 -->
+	<Hediff_Extreme_overclocking.description>Overclocks a mechanoid's core, granting +1000% global work speed. The mechanoid is destroyed when the effect ends.</Hediff_Extreme_overclocking.description>
+	<!-- EN: 极限超频 -->
+	<Hediff_Extreme_overclocking.label>Extreme Overclocking</Hediff_Extreme_overclocking.label>
+	<!-- EN: 强酸性物质正在侵蚀身体组织，造成持续伤害并逐渐破坏护甲（衣着）。一段时间后会导致死亡。 -->
+	<QING_AcidErosion.description>Strong acid is eroding body tissue, dealing continuous damage and gradually destroying armour (apparel). Death follows after some time.</QING_AcidErosion.description>
+	<!-- EN: 酸蚀 -->
+	<QING_AcidErosion.label>Acid Erosion</QING_AcidErosion.label>
+	<!-- EN: 轻微酸蚀 -->
+	<QING_AcidErosion.stages.0.label>Minor Acid Erosion</QING_AcidErosion.stages.0.label>
+	<!-- EN: 中度酸蚀 -->
+	<QING_AcidErosion.stages.1.label>Moderate Acid Erosion</QING_AcidErosion.stages.1.label>
+	<!-- EN: 重度酸蚀 -->
+	<QING_AcidErosion.stages.2.label>Severe Acid Erosion</QING_AcidErosion.stages.2.label>
+	<!-- EN: 这是一个临时的分身，将在一段时间后消亡。 -->
+	<QING_CloneDuration.description>This is a temporary clone that will perish after some time.</QING_CloneDuration.description>
+	<!-- EN: 分身存在 -->
+	<QING_CloneDuration.label>Clone Present</QING_CloneDuration.label>
+	<!-- EN: 一种临时的晶态能量结构附着于体表。该护盾不具备传统能量屏障的伤害吸收功能，其作用机制为：当载体受到物理或能量伤害时，护盾会释放受激晶化粒子直接作用于创口，通过消耗自身储存的特殊能量来暂时“冻结”并稳定伤势，防止组织进一步崩解。\n\n当护盾能量最终耗尽时，所有被临时晶化的创面将同步发生定向能量释放，触发一次受控的、高强度生物刺激，促使伤口在瞬间完成基础组织重构与愈合。该过程剧烈且消耗巨大，通常仅能生效一次。 -->
+	<QING_CrystalShield.description>A temporary crystalline energy structure clings to the body's surface. This shield does not absorb damage the way conventional energy barriers do; its mechanism is this - when the bearer takes physical or energy damage, the shield releases stimulated crystallised particles directly into the wound, spending its own stored special energy to temporarily "freeze" and stabilise the injury, preventing tissue from breaking down further.\n\nWhen the shield's energy finally runs out, every temporarily crystallised wound releases a synchronised, directed burst of energy, triggering a controlled, high-intensity biological stimulus that drives the wound through basic tissue reconstruction and healing in an instant. The process is violent and enormously costly, and usually works only once.</QING_CrystalShield.description>
+	<!-- EN: 晶化护盾 -->
+	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
+	<!-- EN: 敏锐的洞察力，能够察觉到隐藏在表象之下的真相。 -->
+	<QING_InsightDetection.description>Keen insight that perceives the truth hidden beneath appearances.</QING_InsightDetection.description>
+	<!-- EN: 洞察 -->
+	<QING_InsightDetection.label>Insight</QING_InsightDetection.label>
+	<!-- EN: 一种特殊的能量场附着于体表，能够将射向自身的常规射弹反弹回攻击者。反弹的射弹以原持有者为发射者，伤害倍率可配置。 -->
+	<QING_ProjectileReflection.description>A special energy field clinging to the body, capable of bouncing ordinary projectiles fired at the bearer back at the attacker. Reflected projectiles treat the original bearer as the shooter, with a configurable damage multiplier.</QING_ProjectileReflection.description>
+	<!-- EN: 子弹反射力场 -->
+	<QING_ProjectileReflection.label>Projectile Reflection Field</QING_ProjectileReflection.label>
+	<!-- EN: 根据殖民地中奴隶主的数量获得统治力加成 -->
+	<QING_SlaveMasterDominance.description>Gains a dominance bonus based on the number of slave drivers in the colony.</QING_SlaveMasterDominance.description>
+	<!-- EN: 奴隶主宰者 -->
+	<QING_SlaveMasterDominance.label>Slave Mastery</QING_SlaveMasterDominance.label>
+	<!-- EN: 无支配 -->
+	<QING_SlaveMasterDominance.stages.0.label>No Dominance</QING_SlaveMasterDominance.stages.0.label>
+	<!-- EN: 初级支配 -->
+	<QING_SlaveMasterDominance.stages.1.label>Basic Dominance</QING_SlaveMasterDominance.stages.1.label>
+	<!-- EN: 中级支配 -->
+	<QING_SlaveMasterDominance.stages.2.label>Intermediate Dominance</QING_SlaveMasterDominance.stages.2.label>
+	<!-- EN: 高级支配 -->
+	<QING_SlaveMasterDominance.stages.3.label>Advanced Dominance</QING_SlaveMasterDominance.stages.3.label>
+	<!-- EN: 专家支配 -->
+	<QING_SlaveMasterDominance.stages.4.label>Expert Dominance</QING_SlaveMasterDominance.stages.4.label>
+	<!-- EN: 完全支配 -->
+	<QING_SlaveMasterDominance.stages.5.label>Total Dominance</QING_SlaveMasterDominance.stages.5.label>
+	<!-- EN: 通过超常的负重训练，角色获得了泰坦般的力量。负重越高，力量越强。(每携带30kg，提升一级) -->
+	<QING_TitanStrength.description>Through extraordinary weight training, the character has gained titan-like strength. The heavier the load, the greater the strength. (One level per 30kg carried)</QING_TitanStrength.description>
+	<!-- EN: 泰坦之力 -->
+	<QING_TitanStrength.label>Titan Strength</QING_TitanStrength.label>
+	<!-- EN: 泰坦之力 I -->
+	<QING_TitanStrength.stages.0.label>Titan Strength I</QING_TitanStrength.stages.0.label>
+	<!-- EN: 泰坦之力 II -->
+	<QING_TitanStrength.stages.1.label>Titan Strength II</QING_TitanStrength.stages.1.label>
+	<!-- EN: 泰坦之力 III -->
+	<QING_TitanStrength.stages.2.label>Titan Strength III</QING_TitanStrength.stages.2.label>
+	<!-- EN: 泰坦之力 IV -->
+	<QING_TitanStrength.stages.3.label>Titan Strength IV</QING_TitanStrength.stages.3.label>
+</LanguageData>

@@ -1,8 +1,10 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using QING_Traits.CacheSystem;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -11,11 +13,66 @@ namespace QING_Traits
     /// 通过拦截PregnancyUtility.ApplyBirthOutcome方法，在分娩完成后触发第二次分娩
     /// </summary>
     [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
+    [QingPatchOwner("Trait")]
     public static class Patch_肉仆双生妊娠
     {
         // 使用HashSet来跟踪正在处理的分娩者，避免递归和重复触发
         // 使用Pawn的ThingID作为唯一标识
         private static readonly HashSet<string> processingPawns = [];
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让分娩处理标记接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 本集合的 Add / Remove 本身是配对的（finally 里移除），正常流程不会残留；
+        /// 接入统一清理是为了防住「极端情况下进程被中断、或 Remove 未执行」的兜底，
+        /// 并让所有静态状态在同一处被枚举与观测（设置面板可见）。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "TwinsProcessingMark";
+
+            public override int ItemCount => processingPawns.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 标记的是本存档内正在分娩的 Pawn
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：140 —— 纯处理标记
+            /// </summary>
+            public override int ClearPriority => 140;
+
+            /// <summary>
+            /// 状态存储型缓存：重入保护记号集合（防止同一母体被重复处理），没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空分娩处理标记
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// </summary>
+        public static void ClearAll()
+        {
+            processingPawns.Clear();
+        }
 
         /// <summary>
         /// 分娩后的处理 - 如果有肉仆特性，则生成额外胎儿

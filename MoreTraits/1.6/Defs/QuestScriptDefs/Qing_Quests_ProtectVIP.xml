@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================
+       任务：保护贵宾
+       ================================================================
+       一名身怀稀有特性、暂不属于玩家阵营的贵宾前来殖民地休整。
+       在贵宾暂住期间，会按其仇家派系的配置，触发固定波次的定制敌袭
+       （敌人组成 / 附加特性 / 武器均由 QING_GuardTeamDef 描述）。
+       暂住到期后：50% 概率贵宾直接加入殖民地；否则致谢离开，
+       并在离开后空投一个 SSR 特性数据包作为谢礼。
+       贵宾死亡 / 被绑架 / 被逮捕 / 被流放 → 任务失败。
+       ================================================================ -->
+  <QuestScriptDef>
+    <defName>QING_Quest_ProtectVIP</defName>
+    <label>保护&lt;color=#FFA500&gt;贵宾&lt;/color&gt;</label>
+    <description>接待一名身怀传说(SSR)级特性、暂不属于你阵营的贵宾，在对方休整期间抵挡其仇家发起的定制敌袭。贵宾到期后有一定概率加入你的殖民地；即便不加入，也会在离开后空投一份丰厚谢礼。</description>
+    <rootSelectionWeight>0.5</rootSelectionWeight>
+    <rootMinPoints>250</rootMinPoints>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange>4~8</expireDaysRange>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->保护&lt;color=#FFA500&gt;贵宾&lt;/color&gt;：[vip_nameDef]</li>
+        <li>questName->[vip_nameDef] 的避难请求</li>
+        <li>questName->为 [vip_nameDef] 站岗</li>
+        <li>questName->贵客临门：[vip_nameDef]</li>
+        <li>questName->挡下追兵：守护 [vip_nameDef]</li>
+      </rulesStrings>
+    </questNameRules>
+
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->一位名叫 [vip_nameFull] 的贵宾前来 [map_definite] 请求暂住。此人身份不凡，身上至少携带一个传说(SSR)级以上的生物特性，却不属于任何一方阵营——[vip_pronoun] 只想在这里休整一段时间。&#xA;&#xA;麻烦在于：[enemyFaction_name] 的追兵不会善罢甘休，他们会派出专门定制的杀手小队发动袭击。请守住你的殖民地，护住 [vip_nameDef] 直到其恢复。&#xA;&#xA;事后 [vip_pronoun] 有几率感激地加入你的殖民地；就算不愿留下，[vip_pronoun] 也会在离开后空投一份谢礼。&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;追兵将在 [firstWaveDelayTicks_duration] 后抵达。</li>
+        <li>questDescription->[vip_nameFull] 敲开了殖民地的大门。据 [vip_pronoun] 自述，自己被 [enemyFaction_name] 一路追杀，只求在我们的围墙内喘息几日——谁能想到，这位落魄的来客竟身怀传说(SSR)级生物特性。作为回报，[vip_pronoun] 愿意在暂住期间尽己所能。&#xA;&#xA;情报提醒：[enemyFaction_name] 的追兵装备特殊、来势汹汹，绝非寻常劫掠。若你能顶住他们的进攻、平安送走 [vip_nameDef]，[vip_pronoun] 或许会就此留下。&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;追兵将在 [firstWaveDelayTicks_duration] 后抵达。</li>
+        <li>questDescription->殖民地的访客名单上多了一位不同寻常的名字——[vip_nameFull]。此人身上寄宿着至少一个传说(SSR)级生物特性，却因得罪了 [enemyFaction_name] 而流离失所，希望暂时寄居于此。&#xA;&#xA;风险提示：追兵会为此地带来数波量身定制的袭击。守住防线，[vip_nameDef] 就有可能成为殖民地的一员；即便无缘同行，谢礼也绝不会让你失望。&#xA;&#xA;[QING_guardPreview]&#xA;&#xA;追兵将在 [firstWaveDelayTicks_duration] 后抵达。</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <!-- 取得玩家地图 -->
+        <li Class="QuestNode_GetMap" />
+
+        <!-- 选出敌对派系（工业级以上），作为追兵归属 -->
+        <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
+          <allowEnemy>true</allowEnemy>
+          <allowNeutral>false</allowNeutral>
+          <allowAlly>false</allowAlly>
+          <storeAs>enemyFaction</storeAs>
+          <minTechLevel>Industrial</minTechLevel>
+        </li>
+
+        <!-- 保护贵宾根节点 -->
+        <li Class="QING_Traits.QuestNode_Root_ProtectVIP">
+          <!-- 贵宾 -->
+          <vipKind>Villager</vipKind>
+          <vipMinTier>SSR</vipMinTier>
+          <vipRollChances>
+            <li>1.0</li>
+            <li>0.3</li>
+          </vipRollChances>
+
+          <!-- 暂住与敌袭节奏 -->
+          <stayDays>8~15</stayDays>
+          <firstWaveDelayDays>2~3</firstWaveDelayDays>
+          <waveIntervalDays>2~4</waveIntervalDays>
+          <waveTeams>
+            <li>QING_GuardTeam_Martyr</li>
+            <li>QING_GuardTeam_Sniper</li>
+          </waveTeams>
+
+          <!-- 追兵派系（来自上方节点） -->
+          <enemyFaction>$enemyFaction</enemyFaction>
+
+          <!-- 结局：50% 加入；否则致谢离开并空投 SSR 数据包 -->
+          <joinChance>0.5</joinChance>
+          <rewardThingDef>QING_TraitDataPack_SSR</rewardThingDef>
+          <rewardCount>1</rewardCount>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

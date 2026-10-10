@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     MentalStateDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 精神状态：野兽恐慌 -->
+	<QING_AnimalFearPanic.baseInspectLine>Mental state: Wildlife Panic</QING_AnimalFearPanic.baseInspectLine>
+	<!-- EN: {0}因附近有野生动物而陷入恐慌！{PAWN_pronoun}被恐惧攫住，浑身僵硬、无法思考。 -->
+	<QING_AnimalFearPanic.beginLetter>{0} has fallen into panic because of nearby wild animals! {PAWN_pronoun} is seized by terror - frozen stiff and unable to think.</QING_AnimalFearPanic.beginLetter>
+	<!-- EN: 野兽恐慌 -->
+	<QING_AnimalFearPanic.beginLetterLabel>Wildlife Panic</QING_AnimalFearPanic.beginLetterLabel>
+	<!-- EN: 野兽恐慌 -->
+	<QING_AnimalFearPanic.label>Wildlife Panic</QING_AnimalFearPanic.label>
+	<!-- EN: {0}不再处于野兽恐慌状态。 -->
+	<QING_AnimalFearPanic.recoveryMessage>{0} is no longer in a wildlife panic state.</QING_AnimalFearPanic.recoveryMessage>
+	<!-- EN: 精神状态：战斗惊慌崩溃 -->
+	<QING_CombatPanic.baseInspectLine>Mental state: Combat Panic Breakdown</QING_CombatPanic.baseInspectLine>
+	<!-- EN: {0}因战斗中的创伤应激而陷入惊慌崩溃！{PAWN_pronoun}无法控制自己的恐惧。 -->
+	<QING_CombatPanic.beginLetter>{0} has fallen into a panic breakdown from combat trauma! {PAWN_pronoun} cannot control the fear.</QING_CombatPanic.beginLetter>
+	<!-- EN: 战斗惊慌崩溃 -->
+	<QING_CombatPanic.beginLetterLabel>Combat Panic Breakdown</QING_CombatPanic.beginLetterLabel>
+	<!-- EN: 战斗惊慌崩溃 -->
+	<QING_CombatPanic.label>Combat Panic Breakdown</QING_CombatPanic.label>
+	<!-- EN: {0}从战斗惊慌崩溃中恢复过来。 -->
+	<QING_CombatPanic.recoveryMessage>{0} has recovered from a combat panic breakdown.</QING_CombatPanic.recoveryMessage>
+
+	<!-- ===== QING_CommonPanic：供未来新增恐慌使用的通用 Def ===== -->
+	<!-- EN: 精神状态：惊恐发作 -->
+	<QING_CommonPanic.baseInspectLine>Mental state: Panic Attack</QING_CommonPanic.baseInspectLine>
+	<!-- EN: {0}被某种本能让{PAWN_pronoun}陷入了无法自控的恐慌！ -->
+	<QING_CommonPanic.beginLetter>{0} has been driven into an uncontrollable panic by some primal instinct!</QING_CommonPanic.beginLetter>
+	<!-- EN: 惊恐发作 -->
+	<QING_CommonPanic.beginLetterLabel>Panic Attack</QING_CommonPanic.beginLetterLabel>
+	<!-- EN: 惊恐发作 -->
+	<QING_CommonPanic.label>Panic Attack</QING_CommonPanic.label>
+	<!-- EN: {0}从惊恐发作中缓了过来。 -->
+	<QING_CommonPanic.recoveryMessage>{0} has calmed down from the panic attack.</QING_CommonPanic.recoveryMessage>
+
+	<!-- ===== QING_ConfinementPanic：幽闭恐慌 ===== -->
+	<!-- EN: 精神状态：幽闭恐慌 -->
+	<QING_ConfinementPanic.baseInspectLine>Mental state: Claustrophobic Panic</QING_ConfinementPanic.baseInspectLine>
+	<!-- EN: {0}被困在狭小的空间里！{PAWN_pronoun}觉得四壁正在向内逼近，几乎喘不过气。 -->
+	<QING_ConfinementPanic.beginLetter>{0} is trapped in a cramped space! {PAWN_pronoun} feels the walls pressing inward, hardly able to breathe.</QING_ConfinementPanic.beginLetter>
+	<!-- EN: 幽闭恐慌 -->
+	<QING_ConfinementPanic.beginLetterLabel>Claustrophobic Panic</QING_ConfinementPanic.beginLetterLabel>
+	<!-- EN: 幽闭恐慌 -->
+	<QING_ConfinementPanic.label>Claustrophobic Panic</QING_ConfinementPanic.label>
+	<!-- EN: {0}不再处于幽闭恐慌状态。 -->
+	<QING_ConfinementPanic.recoveryMessage>{0} is no longer in a claustrophobic panic state.</QING_ConfinementPanic.recoveryMessage>
+
+	<!-- EN: 精神状态：实体恐慌 -->
+	<QING_EntityFearPanic.baseInspectLine>Mental state: Entity Panic</QING_EntityFearPanic.baseInspectLine>
+	<!-- EN: {0}因附近有异象实体而陷入深层恐慌！{PAWN_pronoun}眼中充满了对那些不可名状之物的原始恐惧。 -->
+	<QING_EntityFearPanic.beginLetter>{0} has fallen into deep panic because of a nearby anomalous entity! {PAWN_pronoun}'s eyes are filled with primal terror of things unnameable.</QING_EntityFearPanic.beginLetter>
+	<!-- EN: 实体恐慌 -->
+	<QING_EntityFearPanic.beginLetterLabel>Entity Panic</QING_EntityFearPanic.beginLetterLabel>
+	<!-- EN: 实体恐慌 -->
+	<QING_EntityFearPanic.label>Entity Panic</QING_EntityFearPanic.label>
+	<!-- EN: {0}不再处于实体恐慌状态。 -->
+	<QING_EntityFearPanic.recoveryMessage>{0} is no longer in an entity panic state.</QING_EntityFearPanic.recoveryMessage>
+
+	<!-- ===== QING_FireFearPanic：火焰恐慌 ===== -->
+	<!-- EN: 精神状态：火焰恐慌 -->
+	<QING_FireFearPanic.baseInspectLine>Mental state: Fire Panic</QING_FireFearPanic.baseInspectLine>
+	<!-- EN: {0}因附近的火焰而陷入恐慌！{PAWN_pronoun}的瞳孔骤然紧缩，本能地想远离那跳动的光。 -->
+	<QING_FireFearPanic.beginLetter>{0} has fallen into panic because of nearby flames! {PAWN_pronoun}'s pupils narrow, and {PAWN_pronoun} instinctively shrinks away from the dancing light.</QING_FireFearPanic.beginLetter>
+	<!-- EN: 火焰恐慌 -->
+	<QING_FireFearPanic.beginLetterLabel>Fire Panic</QING_FireFearPanic.beginLetterLabel>
+	<!-- EN: 火焰恐慌 -->
+	<QING_FireFearPanic.label>Fire Panic</QING_FireFearPanic.label>
+	<!-- EN: {0}不再处于火焰恐慌状态。 -->
+	<QING_FireFearPanic.recoveryMessage>{0} is no longer in a fire panic state.</QING_FireFearPanic.recoveryMessage>
+</LanguageData>

@@ -127,7 +127,11 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			
+			<!-- 范例：非 DLC 联动场景手动声明兼容标签（tagGroup 对应语言 key QING_CompatTag_QingMing） -->
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>QingMing</tagGroup>
+				<colorHex>33CCCC</colorHex>
+			</li>
 		</modExtensions>
 	</TraitDef>
 </Defs>

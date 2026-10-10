@@ -42,10 +42,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnFaction";
 
-        public override string Label => "派系检测";
-
-        public override string Description => "检测Pawn是否属于指定派系";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -58,7 +54,6 @@ namespace QING_Traits.ConditionCheckers
                 case FactionCheckMode.PlayerFaction:
                     if (context.Pawn.Faction == Faction.OfPlayer)
                     {
-                        context.ResultDetail = "Pawn属于玩家派系";
                         return true;
                     }
                     return false;
@@ -66,7 +61,6 @@ namespace QING_Traits.ConditionCheckers
                 case FactionCheckMode.NotPlayerFaction:
                     if (context.Pawn.Faction != Faction.OfPlayer)
                     {
-                        context.ResultDetail = "Pawn不属于玩家派系";
                         return true;
                     }
                     return false;
@@ -81,7 +75,6 @@ namespace QING_Traits.ConditionCheckers
 
                     if (context.Pawn.Faction?.def == requiredFactionDef)
                     {
-                        context.ResultDetail = $"Pawn属于派系: {context.Pawn.Faction.Name}";
                         return true;
                     }
                     return false;

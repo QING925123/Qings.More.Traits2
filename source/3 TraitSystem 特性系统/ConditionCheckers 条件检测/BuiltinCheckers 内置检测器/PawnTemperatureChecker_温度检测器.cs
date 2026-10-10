@@ -25,7 +25,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnTemperature";
 
-        public override string Label => "温度检测";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -46,20 +45,18 @@ namespace QING_Traits.ConditionCheckers
 
             if (CheckUncomfortable && isUncomfortable)
             {
-                string reason = isTooHot ? "过热" : "过冷";
-                context.ResultDetail = $"温度: {temperature:F1}°C, 舒适范围: {comfortableRange.min:F1}~{comfortableRange.max:F1}°C ({reason})";
+                // 原先此处有一个只赋值、从不读取的 reason 局部变量
+                // （其下游唯一的消费者 context.ResultDetail 已删除），已清理
                 return true;
             }
 
             if (CheckTooHot && isTooHot)
             {
-                context.ResultDetail = $"温度: {temperature:F1}°C, 舒适上限: {comfortableRange.max:F1}°C (过热)";
                 return true;
             }
 
             if (CheckTooCold && isTooCold)
             {
-                context.ResultDetail = $"温度: {temperature:F1}°C, 舒适下限: {comfortableRange.min:F1}°C (过冷)";
                 return true;
             }
 

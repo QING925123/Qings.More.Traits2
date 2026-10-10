@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 每次死亡都会让身体发生不可思议的变化：随机获得一个新特性。可能觉醒新能力，也可能产生严重缺陷——没人知道下一次濒死会让宿主变成什么样。 -->
+	<QING_DeathEffect_DeathCycle.description>Each death brings an unbelievable change to the body: a random new trait. A new ability may awaken, or a severe defect may appear — nobody knows what the next brush with death will make of its host.</QING_DeathEffect_DeathCycle.description>
+	<!-- EN: 死境循环 -->
+	<QING_DeathEffect_DeathCycle.label>Death's Edge Cycle</QING_DeathEffect_DeathCycle.label>
+	<!-- EN: 死亡后短时间内，身体会释放出大量的超凡微械短时间内让角色复活，且不留任何后遗症。 -->
+	<QING_Hediff_CorpseRiseResurrect.description>A short time after death, the body releases a great surge of archotech micromachines that bring the character back to life, leaving no lasting effects.</QING_Hediff_CorpseRiseResurrect.description>
+	<!-- EN: 命不该绝 -->
+	<QING_Hediff_CorpseRiseResurrect.label>Not Meant to Die</QING_Hediff_CorpseRiseResurrect.label>
+	<!-- EN: 被某种特殊物质改变，死亡后约 5 秒，尸体会抽搐着重新站起，化作蹒跚者游荡。 -->
+	<QING_Hediff_CorpseRiseShambler.description>Changed by some peculiar substance. About 5 seconds after death, the corpse twitches back to its feet and wanders as a shambler.</QING_Hediff_CorpseRiseShambler.description>
+	<!-- EN: 尸变：蹒跚者 -->
+	<QING_Hediff_CorpseRiseShambler.label>Reanimation: Shambler</QING_Hediff_CorpseRiseShambler.label>
+	<!-- EN: 演示通用奖励系统跨组件能力的示例状态：死亡时掉落物资、提升阵营好感，并引来一场悼念之雨。 -->
+	<QING_Hediff_CrossRewardDeath.description>A demonstration hediff showing the generic reward system's cross-component capability: on death it drops supplies, raises faction goodwill, and calls down a rain of mourning.</QING_Hediff_CrossRewardDeath.description>
+	<!-- EN: 英灵馈赠 -->
+	<QING_Hediff_CrossRewardDeath.label>Hero's Bequest</QING_Hediff_CrossRewardDeath.label>
+	<!-- EN: 死亡时给予大范围友方鼓舞，提升士气。 -->
+	<QING_Hediff_DeathWish.description>On death, grants a wide-area inspiration to allies, raising their morale.</QING_Hediff_DeathWish.description>
+	<!-- EN: 死亡之愿 -->
+	<QING_Hediff_DeathWish.label>Death Wish</QING_Hediff_DeathWish.label>
+	<!-- EN: 死亡时躯体炸裂，从残骸中爬出1-2只不属于任何派系的血肉兽，攻击所有见到的目标。 -->
+	<QING_Hediff_DivideFleshbeast.description>On death the body bursts apart, and 1-2 fleshbeasts crawl out of the remains. They belong to no faction and attack everything they see.</QING_Hediff_DivideFleshbeast.description>
+	<!-- EN: 畸变分裂：血肉兽 -->
+	<QING_Hediff_DivideFleshbeast.label>Divide: Fleshbeasts</QING_Hediff_DivideFleshbeast.label>
+	<!-- EN: 死亡时躯体炸裂，化作 10 只敌对派系的老鼠四散奔逃，它们会攻击视野内的一切目标。 -->
+	<QING_Hediff_DivideHostileRats.description>On death the body bursts apart and becomes 10 rats of a hostile faction that scatter in all directions, attacking anything in sight.</QING_Hediff_DivideHostileRats.description>
+	<!-- EN: 尸爆鼠群 -->
+	<QING_Hediff_DivideHostileRats.label>Corpse-Burst Rat Swarm</QING_Hediff_DivideHostileRats.label>
+	<!-- EN: 死亡时会发生剧烈爆炸，造成半径为2.5范围伤害。 -->
+	<QING_Hediff_Martyrdom_HighExplosion.description>On death, a violent explosion deals damage in a 2.5-tile radius.</QING_Hediff_Martyrdom_HighExplosion.description>
+	<!-- EN: 殉爆：高爆 -->
+	<QING_Hediff_Martyrdom_HighExplosion.label>Martyrdom: High Explosive</QING_Hediff_Martyrdom_HighExplosion.label>
+	<!-- EN: 死亡时会发生毒性爆炸，造成半径为5范围低等级伤害并释放毒气。 -->
+	<QING_Hediff_Martyrdom_PoisonExplosion.description>On death, a toxic explosion deals low-tier damage in a 5-tile radius and releases poison gas.</QING_Hediff_Martyrdom_PoisonExplosion.description>
+	<!-- EN: 殉爆：毒爆 -->
+	<QING_Hediff_Martyrdom_PoisonExplosion.label>Martyrdom: Toxic</QING_Hediff_Martyrdom_PoisonExplosion.label>
+	<!-- EN: 宿主体内的寄生虫在宿主死亡后疯狂繁殖，从尸体中喷涌而出，形成一片致命的孢子云。死亡时，向半径为3.5的范围内角色传播肌肉寄生虫。 -->
+	<QING_Hediff_ParasiteOutbreak.description>The parasites inside the host breed wildly once the host dies, bursting out of the corpse in a lethal cloud of spores. On death, spreads muscle parasites to characters within a 3.5-tile radius.</QING_Hediff_ParasiteOutbreak.description>
+	<!-- EN: 寄生虫爆发 -->
+	<QING_Hediff_ParasiteOutbreak.label>Parasite Outbreak</QING_Hediff_ParasiteOutbreak.label>
+	<!-- EN: 死亡时会发生爆炸，造成半径为4.5的范围伤害。 -->
+	<XunBao.description>On death, an explosion deals damage in a 4.5-tile radius.</XunBao.description>
+	<!-- EN: 殉爆 -->
+	<XunBao.label>Martyrdom</XunBao.label>
+</LanguageData>

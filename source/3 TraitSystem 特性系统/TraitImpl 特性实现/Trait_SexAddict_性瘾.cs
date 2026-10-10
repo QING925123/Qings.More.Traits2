@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -21,6 +22,7 @@ namespace QING_Traits
         /// 补丁1：性瘾 - 求爱概率 ×3
         /// </summary>
         [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight")]
+        [QingPatchOwner("Trait")]
         public static class RomanceAttempt_RandomSelectionWeight_Patch
         {
             [HarmonyPostfix]
@@ -42,6 +44,7 @@ namespace QING_Traits
         /// 补丁2：性瘾 - 分手概率 ×3
         /// </summary>
         [HarmonyPatch(typeof(InteractionWorker_Breakup), "RandomSelectionWeight")]
+        [QingPatchOwner("Trait")]
         public static class Breakup_RandomSelectionWeight_Patch
         {
             [HarmonyPostfix]
@@ -63,6 +66,7 @@ namespace QING_Traits
         /// 补丁3：性瘾 - 做爱冷却时间 ÷3
         /// </summary>
         [HarmonyPatch(typeof(JobDriver_Lovin), "GenerateRandomMinTicksToNextLovin")]
+        [QingPatchOwner("Trait")]
         public static class GenerateRandomMinTicksToNextLovin_Patch
         {
             [HarmonyPostfix]
@@ -85,6 +89,7 @@ namespace QING_Traits
         /// 绕过 GetPartnerInMyBed 的关系检查，同床的任何人都可作为配偶
         /// </summary>
         [HarmonyPatch(typeof(LovePartnerRelationUtility), "GetPartnerInMyBed")]
+        [QingPatchOwner("Trait")]
         public static class GetPartnerInMyBed_Patch
         {
             [HarmonyPostfix]

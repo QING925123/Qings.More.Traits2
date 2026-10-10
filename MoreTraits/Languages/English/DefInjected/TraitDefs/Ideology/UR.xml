@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n‹color=#00FF00› - 「仪轨」触发文化改革（仅在演进模式下生效）\n - 远程「命中」敌人8次，触发一次造成25点爆炸伤害的落雷。‹/color› -->
+	<QING_XQ.degreeDatas.0.description>[PAWN_nameDef] stands at the edge of the old faith; looking back, there is nothing but the flickering glow of countless fires. Such is the fate of the pioneer - walking always at the very front, never able to see the faces of those who follow step by step behind.\n\n&lt;color=#00FF00&gt; - "Ritual" triggers a cultural reform (only in Fluid ideology mode)\n - 8 ranged "hits" on enemies trigger a lightning strike dealing 25 explosive damage.&lt;/color&gt;</QING_XQ.degreeDatas.0.description>
+	<!-- EN: 先驱 -->
+	<QING_XQ.degreeDatas.0.label>Pioneer</QING_XQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}作为先驱参与仪式，让文化产生了飞跃性的进展！ -->
+	<QING_XQ.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s participation in the ritual as a pioneer has driven a leap forward in the culture!</QING_XQ.modExtensions.0.ritualEffects.0.messageText>
+	<!-- EN: 从记事起，[PAWN_nameDef]身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n‹color=#00FF00› - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。\n - 「共鸣」状态：“器灵祝福”\n  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。‹/color› -->
+	<QING_ZLZ.degreeDatas.0.description>For as long as {PAWN_pronoun} can remember, a small companion only {PAWN_pronoun} can see has followed [PAWN_nameDef] around. It loves to circle the crowd during rituals; once a ritual begins, it quietly creeps to each participant's feet, re-stringing snapped bowstrings and hammering out dented pauldrons, as busy as a little craftsman at a market fair.\n\n&lt;color=#00FF00&gt; - "Ritual" all participants receive the "Tool Spirit" blessing, steadily restoring weapon and apparel durability for a time.\n - "Resonance" state: "Tool Spirit Blessing"\n  - "Resonance reward" spirit possession, "Max damage per hit" 1, 10 uses, 5-day cooldown. On shattering, enters "Spirit Weakness" and loses its "Tool Spirit Blessing".&lt;/color&gt;</QING_ZLZ.degreeDatas.0.description>
+	<!-- EN: 驻灵者 -->
+	<QING_ZLZ.degreeDatas.0.label>Spirit-Keeper</QING_ZLZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的魂灵萦绕在仪式周围，让每个人都感受到一种特殊的“活力” -->
+	<QING_ZLZ.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s spirit circles the ritual, letting everyone feel a special kind of "vitality".</QING_ZLZ.modExtensions.0.ritualEffects.0.messageText>
+</LanguageData>

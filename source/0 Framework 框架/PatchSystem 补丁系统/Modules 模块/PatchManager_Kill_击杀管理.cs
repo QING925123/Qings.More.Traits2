@@ -14,7 +14,11 @@ namespace QING_Traits.PatchSystem.Kill
     public class PatchManager_Kill_击杀管理 : IPatchModule
     {
         public string ModuleName => "Kill";
-        public string ModuleDescription => "处理Pawn死亡事件，包括击杀计数、心情惩罚等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {

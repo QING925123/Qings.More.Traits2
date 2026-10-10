@@ -30,10 +30,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnGameCondition";
 
-        public override string Label => "游戏事件检测";
-
-        public override string Description => "检测当前地图是否处于指定的游戏事件/条件中";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -59,7 +55,6 @@ namespace QING_Traits.ConditionCheckers
 
                         if (!RequireAll)
                         {
-                            context.ResultDetail = $"活跃的游戏事件: {conditionDef.label}";
                             return true;
                         }
                     }
@@ -71,7 +66,6 @@ namespace QING_Traits.ConditionCheckers
 
                 if (RequireAll && activeConditions.Count == RequiredGameConditionDefs.Count)
                 {
-                    context.ResultDetail = $"活跃的游戏事件: {string.Join(", ", activeConditions)}";
                     return true;
                 }
 
@@ -93,7 +87,6 @@ namespace QING_Traits.ConditionCheckers
 
                     if (!RequireAll)
                     {
-                        context.ResultDetail = $"活跃的游戏事件: {conditionDef.label}";
                         return true;
                     }
                 }
@@ -105,7 +98,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (RequireAll && activeConditions2.Count == RequiredGameConditions.Count)
             {
-                context.ResultDetail = $"活跃的游戏事件: {string.Join(", ", activeConditions2)}";
                 return true;
             }
 

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.PsychicRitualDef_HumanSacrifice 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 以活人之血肉为祭品，通过心灵仪式将其生命力量转化为物质财富。被献祭者的市场价值将转化为白银降临——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。 -->
+	<QING_HumanSacrificeRitual.description>Offer the living flesh and blood of a person, and through a psychic ritual convert their life force into material wealth. The sacrificed one's market value becomes silver descending upon us - this is the void's most direct temptation to mortals.\n\nWarning: this ritual will kill the sacrificed person.</QING_HumanSacrificeRitual.description>
+	<!-- EN: 人牲献祭 -->
+	<QING_HumanSacrificeRitual.label>Human Sacrifice</QING_HumanSacrificeRitual.label>
+	<!-- EN: 根据仪式质量，将获得相当于被献祭者市场价值 25%~300% 的白银。\n\n被献祭者将在仪式中死亡。 -->
+	<QING_HumanSacrificeRitual.outcomeDescription>Depending on ritual quality, receive silver equal to 25%-300% of the sacrificed person's market value.\n\nThe sacrificed person will die during the ritual.</QING_HumanSacrificeRitual.outcomeDescription>
+</LanguageData>

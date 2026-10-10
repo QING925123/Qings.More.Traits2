@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- 周期性效果组件翻译（统一整合：周期事件/赋予健康状态/通用生产） -->
+<LanguageData>
+  <QING_PeriodicEffect_Title>周期性效果</QING_PeriodicEffect_Title>
+  <QING_PeriodicEffect_Config>{0}\n  周期：{1}，剩余：{2}</QING_PeriodicEffect_Config>
+  <QING_PeriodicEffect_ConditionLine>  条件：{0}</QING_PeriodicEffect_ConditionLine>
+  <QING_PeriodicEffect_RandomGroup>随机效果组：周期 {0}，剩余 {1}</QING_PeriodicEffect_RandomGroup>
+  <QING_PeriodicEffect_RandomOption>  {0}：概率 {1}%</QING_PeriodicEffect_RandomOption>
+  <QING_PeriodicEffect_Unknown>未知效果</QING_PeriodicEffect_Unknown>
+  <QING_PeriodicEffect_Condition_Outdoor>需室外</QING_PeriodicEffect_Condition_Outdoor>
+  <QING_PeriodicEffect_Condition_Indoor>需室内</QING_PeriodicEffect_Condition_Indoor>
+  <QING_PeriodicEffect_Condition_Daytime>需白天</QING_PeriodicEffect_Condition_Daytime>
+  <QING_PeriodicEffect_Condition_Nighttime>需夜晚</QING_PeriodicEffect_Condition_Nighttime>
+  <QING_PeriodicEffect_Condition_Weather>天气：{0}</QING_PeriodicEffect_Condition_Weather>
+  <QING_PeriodicEffect_Condition_GameCondition>事件：{0}</QING_PeriodicEffect_Condition_GameCondition>
+  <QING_PeriodicEffect_Condition_Colonist>仅殖民者</QING_PeriodicEffect_Condition_Colonist>
+  <QING_PeriodicEffect_Condition_PlayerFaction>仅玩家派系</QING_PeriodicEffect_Condition_PlayerFaction>
+  <QING_PeriodicEffect_Condition_NotPrisoner>非囚犯</QING_PeriodicEffect_Condition_NotPrisoner>
+  <!-- 地形条件（水域 / 干燥地形） -->
+  <QING_PeriodicEffect_Condition_Water>需水域</QING_PeriodicEffect_Condition_Water>
+  <QING_PeriodicEffect_Condition_ShallowWater>需浅水</QING_PeriodicEffect_Condition_ShallowWater>
+  <QING_PeriodicEffect_Condition_DeepWater>需深水</QING_PeriodicEffect_Condition_DeepWater>
+  <QING_PeriodicEffect_Condition_Dry>需干燥地形</QING_PeriodicEffect_Condition_Dry>
+  <!-- 奖励类型词条已统一移入 QING_RewardLabels.xml -->
+  <!-- 灾星特性：袭击到来前的提前预警（{0} = 剩余时间，如「1天」） -->
+  <QING_PeriodicEffect_DisasterStar_Warning>灾星袭击 即将到来 剩余时间{0}</QING_PeriodicEffect_DisasterStar_Warning>
+</LanguageData>

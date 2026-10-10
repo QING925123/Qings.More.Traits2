@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>通灵</label>
-				<description>{PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n&lt;color=#00FF00&gt; - 获得：自然、虚空、病态、简约、火焰、艺术灵媒&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n&lt;color=#00FF00&gt; - 获得：自然、虚空、病态、简约、火焰、艺术灵媒&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -33,7 +33,7 @@
 		<degreeDatas>
 			<li>
 				<label>虔信</label>
-				<description>{PAWN_nameDef}跪拜的虔诚震动着殖民地地板。虽然{PAWN_possessive}灵能感知度连一只发光虫都比{PAWN_pronoun}敏感——这丝毫不妨碍{PAWN_nameDef}每天三次的虔诚祈祷。\n\n&lt;color=#00FF00&gt; - 厌恶所有机械体，对机械师看法下降！&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}跪拜的虔诚震动着殖民地地板。虽然{PAWN_possessive}灵能感知度连一只发光虫都比{PAWN_pronoun}敏感——这丝毫不妨碍{PAWN_nameDef}每天三次的虔诚祈祷。\n\n&lt;color=#00FF00&gt; - 厌恶所有机械体，对机械师看法下降！&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -62,7 +62,7 @@
 		<degreeDatas>
 			<li>
 				<label>名誉贵胄</label>
-				<description>[PAWN_nameDef]出身于一个帝国中的家世显赫的贵族家庭，从小到大都有着各种仆役与侍从相伴。但随着{PAWN_pronoun}的逐渐长大，家族传承到{PAWN_pronoun}这一代时早已没落，除了尊贵的头衔一无所有，[PAWN_nameDef]决心改变这一切，于是来到了边缘世界，打算大展拳脚。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得1500白银&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]出身于一个帝国中的家世显赫的贵族家庭，从小到大都有着各种仆役与侍从相伴。但随着{PAWN_pronoun}的逐渐长大，家族传承到{PAWN_pronoun}这一代时早已没落，除了尊贵的头衔一无所有，[PAWN_nameDef]决心改变这一切，于是来到了边缘世界，打算大展拳脚。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得1500白银&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>0.1</SocialImpact>
 					<!--社交效果系数-->
@@ -96,7 +96,7 @@
 		<degreeDatas>
 			<li>
 				<label>文书贵胄</label>
-				<description>[PAWN_nameDef]出身于一个帝国中的外交官世家。到了[PAWN_nameDef]这一代，家族几代人攒下来的珍贵的外交函电、过期条约和用多种语言写的敕令在如今的帝国中已经毫无意义，超光速通讯替代了手写信函，人工智能替代了措辞推敲。迷茫的[PAWN_pronoun]只有一箱泛黄的帝国档案，但幸运的是在连篇累牍的卷重角落[PAWN_nameDef]发现了一处叫“边缘世界”的星宇还未被帝国征服，为了重振家族[PAWN_nameDef]决心冒险一试。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得五本大师级别的书。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]出身于一个帝国中的外交官世家。到了[PAWN_nameDef]这一代，家族几代人攒下来的珍贵的外交函电、过期条约和用多种语言写的敕令在如今的帝国中已经毫无意义，超光速通讯替代了手写信函，人工智能替代了措辞推敲。迷茫的[PAWN_pronoun]只有一箱泛黄的帝国档案，但幸运的是在连篇累牍的卷重角落[PAWN_nameDef]发现了一处叫“边缘世界”的星宇还未被帝国征服，为了重振家族[PAWN_nameDef]决心冒险一试。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得五本大师级别的书。&lt;/color&gt;</description>
 				<statOffsets>
 					<ResearchSpeed>0.1</ResearchSpeed>
 					<!--研究速度-->
@@ -131,7 +131,7 @@
 		<degreeDatas>
 			<li>
 				<label>完美谢幕</label>
-				<description>[PAWN_nameDef]这位昔日的贵族已决心彻底告别了头衔与特权。繁文缛节的礼仪让[PAWN_pronoun]顿悟：浮华终有尽时，唯有真才实学方能立足于世。只有卸下身份枷锁后，他的学习能力与适应力才能得到全面提升。\n\n&lt;color=#00FF00&gt; - 「退衔」全技能+2。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]这位昔日的贵族已决心彻底告别了头衔与特权。繁文缛节的礼仪让[PAWN_pronoun]顿悟：浮华终有尽时，唯有真才实学方能立足于世。只有卸下身份枷锁后，他的学习能力与适应力才能得到全面提升。\n\n&lt;color=#00FF00&gt; - 「降衔」全技能+2。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

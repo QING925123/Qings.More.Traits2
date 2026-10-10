@@ -16,37 +16,38 @@ namespace QING_Traits.PatchSystem.UI
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
             /// <summary>
             /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
             /// </summary>
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "TraitColorCache";
+            public override string CacheName => "TraitColorCache";
 
-            public int ItemCount => traitColorCache?.Count ?? 0;
+            public override int ItemCount => traitColorCache?.Count ?? 0;
 
-            public long HitCount => _hitCount;
+            /// <summary>
+            /// 作用域：Settings
+            /// 颜色数据本身来自 Def，但「是否启用自定义染色 / 覆盖规则」由模组设置决定，
+            /// 因此设置变更时应当重建（原先是在 ModSettings 里手工调 UpdateCache(true)，
+            /// 现在可以统一走 CacheRegistry.ClearByScope(CacheScope.Settings) 或 ClearByName）。
+            /// </summary>
+            public override CacheScope Scope => CacheScope.Settings;
 
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 清理优先级：20 —— 属于配置派生层，早于 GameState 层清理
+            /// </summary>
+            public override int ClearPriority => 20;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
-
-            public void Initialize()
+            public override void Initialize()
             {
                 UpdateCache();
             }
 
-            public void Clear()
+            public override void Clear()
             {
                 // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
                 traitColorCache = [];
@@ -54,32 +55,12 @@ namespace QING_Traits.PatchSystem.UI
                 lastCacheUpdateTick = 0;
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 Clear();
                 UpdateCache();
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 
@@ -259,11 +240,11 @@ namespace QING_Traits.PatchSystem.UI
                 // 先尝试从缓存获取
                 if (cache.TryGetValue(key, out Color cachedColor))
                 {
-                    _hitCount++;
+                    CacheManagerImpl.Instance.RecordHit();
                     return cachedColor;
                 }
 
-                _missCount++;
+                CacheManagerImpl.Instance.RecordMiss();
                 // 从特性定义中获取颜色
                 Color color = GetTraitDefColorInternal(traitDef, degree);
 

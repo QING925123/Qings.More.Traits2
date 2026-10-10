@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- ===================================================================
+       QuestScriptDef 英文翻译（DefInjected 机制）：保护贵宾
+       =================================================================== -->
+
+  <!-- EN: 保护‹color=#FFA500›贵宾‹/color› -->
+  <QING_Quest_ProtectVIP.label>Protect the &lt;color=#FFA500&gt;VIP&lt;/color&gt;</QING_Quest_ProtectVIP.label>
+  <!-- EN: 接待一名身怀传说(SSR)级特性、暂不属于你阵营的贵宾... -->
+  <QING_Quest_ProtectVIP.description>Host a VIP who bears a Legendary (SSR) tier trait and belongs to no faction of yours, and hold off the customized attacks their enemies send while they rest. When the stay ends, the VIP may join your colony; even if not, they will drop a generous reward after leaving.</QING_Quest_ProtectVIP.description>
+
+  <QING_Quest_ProtectVIP.questNameRules.rulesStrings.0>questName-&gt;Protect the &lt;color=#FFA500&gt;VIP&lt;/color&gt;: [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.0>
+  <QING_Quest_ProtectVIP.questNameRules.rulesStrings.1>questName-&gt;[vip_nameDef]'s plea for shelter</QING_Quest_ProtectVIP.questNameRules.rulesStrings.1>
+  <QING_Quest_ProtectVIP.questNameRules.rulesStrings.2>questName-&gt;Standing guard for [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.2>
+  <QING_Quest_ProtectVIP.questNameRules.rulesStrings.3>questName-&gt;A guest of honor: [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.3>
+  <QING_Quest_ProtectVIP.questNameRules.rulesStrings.4>questName-&gt;Hold the line: defend [vip_nameDef]</QING_Quest_ProtectVIP.questNameRules.rulesStrings.4>
+
+  <QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.0>questDescription-&gt;A VIP named [vip_nameFull] has come to [map_definite] to ask for lodging. This person is of no ordinary standing, carrying at least one Legendary (SSR) tier biological trait, yet belongs to no faction - [vip_pronoun] simply wishes to rest here for a while.\n\nThe trouble is that [enemyFaction_name] will not let it go, and will send specially customized squads of killers to attack. Hold your colony and shield [vip_nameDef] until they recover.\n\nAfterwards [vip_pronoun] may gratefully join your colony; and even if unwilling to stay, [vip_pronoun] will drop a reward after leaving.\n\n[QING_guardPreview]\n\nThe pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.0>
+  <QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.1>questDescription-&gt;[vip_nameFull] has knocked at the colony gates. By [vip_pronoun] own account, [vip_pronoun] has been hunted all the way here by [enemyFaction_name], asking only for a few days' breath inside our walls - hardly what one would expect of a guest bearing a Legendary (SSR) tier biological trait. In return, [vip_pronoun] is willing to help as much as possible during the stay.\n\nIntelligence warning: the pursuers from [enemyFaction_name] are specially equipped and come in force - far beyond an ordinary raid. If you can withstand their attacks and send [vip_nameDef] off safely, [vip_pronoun] may choose to stay.\n\n[QING_guardPreview]\n\nThe pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.1>
+  <QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.2>questDescription-&gt;A most unusual name has been added to the colony's visitor list - [vip_nameFull]. This individual harbours at least one Legendary (SSR) tier biological trait, yet has been left homeless after offending [enemyFaction_name], and hopes to take shelter here for a time.\n\nRisk warning: their pursuers will bring several waves of tailor-made attacks to this place. Hold the line and [vip_nameDef] may become a member of the colony; and even if not, the reward will not disappoint.\n\n[QING_guardPreview]\n\nThe pursuers will arrive in [firstWaveDelayTicks_duration].</QING_Quest_ProtectVIP.questDescriptionRules.rulesStrings.2>
+
+</LanguageData>

@@ -4,6 +4,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -27,6 +28,90 @@ namespace QING_Traits
         // ========== 防重复处理标记 ==========
         // 记录正在/已被反弹处理的射弹，防止FlightPatch和ImpactPatch双重拦截同一颗弹
         private static readonly HashSet<int> reflectingProjectiles = new HashSet<int>();
+
+        #region 原版字段访问器（FieldRef 缓存）
+
+        // ========== 缓存的字段访问器 ==========
+        // 此前每次都用 Traverse.Create(...).Field("...") 读写，问题有两个：
+        //   1. Traverse.Create + Field(name) 每次调用都要重建整条反射链（名查找 + FieldInfo 解析）；
+        //   2. GetValue/SetValue 对值类型 QualityCategory 会装箱。
+        // 而这段代码位于「子弹命中 / 被拦截」路径上，战斗里每颗弹都会走一次。
+        // 改用 Harmony 的 FieldRef：静态构造时解析一次，之后就是委托调用，
+        // 且委托返回字段的 ref（读写都不装箱）—— 与本项目其它补丁（Patch_部位血量乘数 等）保持同一范式。
+        //
+        // 字段访问级别（Verse.Projectile，1.6 原版）：
+        //   protected Thing equipment;                           ← 需要反射
+        //   protected ThingDef equipmentDef;                      ← 原版已提供 public 属性 EquipmentDef，无需反射
+        //   protected QualityCategory equipmentQuality;           ← 需要反射，且是值类型
+
+        /// <summary>射弹的来源装备（原版 protected Thing equipment）</summary>
+        private static readonly AccessTools.FieldRef<Projectile, Thing> equipmentRef =
+            AccessTools.FieldRefAccess<Projectile, Thing>("equipment");
+
+        /// <summary>射弹来源装备的 ThingDef（原版 protected ThingDef equipmentDef，这里只用于写回）</summary>
+        private static readonly AccessTools.FieldRef<Projectile, ThingDef> equipmentDefRef =
+            AccessTools.FieldRefAccess<Projectile, ThingDef>("equipmentDef");
+
+        /// <summary>射弹来源装备的品质（原版 protected QualityCategory equipmentQuality）</summary>
+        private static readonly AccessTools.FieldRef<Projectile, QualityCategory> equipmentQualityRef =
+            AccessTools.FieldRefAccess<Projectile, QualityCategory>("equipmentQuality");
+
+        #endregion
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让反射标记接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 为什么必须清：本集合「成功反弹时刻意不移除」以标记该弹已处理过，
+        /// 因此条目只增不减；键是射弹的 thingIDNumber，读档后新射弹可能复用同一个号，
+        /// 会被误判为「已处理」而完全不反弹。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "ProjectileReflectionMark";
+
+            public override int ItemCount => reflectingProjectiles.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 标记的是本存档内已处理过的射弹
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：139 —— 纯标记集合
+            /// </summary>
+            public override int ClearPriority => 139;
+
+            /// <summary>
+            /// 状态存储型缓存：只记录「这颗弹丸已判定过反射」，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空反射标记
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// 不会造成副作用：飞行中的射弹在读档后本就全部重建。
+        /// </summary>
+        public static void ClearAll()
+        {
+            reflectingProjectiles.Clear();
+        }
 
         // ========== 属性访问 ==========
 
@@ -244,12 +329,13 @@ namespace QING_Traits
                 }
             }
 
-            // 使用Traverse反射获取Projectile的私有字段
-            // 这些字段在原版中是internal/private的，需要通过反射访问
-            // 参考：幻想乡物流服务 ReflectShieldUtility 中的相同做法
-            Thing equipment = Traverse.Create(projectile).Field("equipment").GetValue<Thing>();
-            ThingDef equipmentDef = Traverse.Create(projectile).Field("equipmentDef").GetValue<ThingDef>();
-            QualityCategory equipmentQuality = Traverse.Create(projectile).Field("equipmentQuality").GetValue<QualityCategory>();
+            // 获取原弹的来源装备信息（供克隆弹继承）
+            // equipmentDef 原版有 public 属性 EquipmentDef，直接读，不需要反射；
+            // equipment / equipmentQuality 是 protected 字段，用静态缓存的 FieldRef 读取
+            // （零反射链重建、零装箱，见文件顶部 #region 原版字段访问器）
+            Thing equipment = equipmentRef(projectile);
+            ThingDef equipmentDef = projectile.EquipmentDef;
+            QualityCategory equipmentQuality = equipmentQualityRef(projectile);
 
             // 构建目标信息：优先使用实体目标，否则使用格子目标
             LocalTargetInfo targetInfo = (targetThing != null)
@@ -269,9 +355,9 @@ namespace QING_Traits
             );
 
             // 将装备相关字段复制到克隆弹上
-            // 使用Traverse设置内部字段（比FieldRef更可靠地支持setter操作）
-            Traverse.Create(reflectedProjectile).Field("equipmentDef").SetValue(equipmentDef);
-            Traverse.Create(reflectedProjectile).Field("equipmentQuality").SetValue(equipmentQuality);
+            // FieldRef 的委托返回字段的 ref，可直接赋值 —— 省掉 Traverse 的反射链重建与 QualityCategory 装箱
+            equipmentDefRef(reflectedProjectile) = equipmentDef;
+            equipmentQualityRef(reflectedProjectile) = equipmentQuality;
         }
 
         // ========== 健康状态面板显示 ==========

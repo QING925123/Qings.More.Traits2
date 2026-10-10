@@ -10,7 +10,11 @@ namespace QING_Traits.Patches
     {
         static Patch_负重倍率()
         {
-            Harmony harmony = new("rimworld.qing.traits.carryingcapacity");
+            // 直接从总线取主干通道实例。
+            // 历史上这里自建 Harmony("rimworld.qing.traits.carryingcapacity")，命名前缀不符合
+            // Q.M.Patch.* 规范，且卸载时要单独点名；现已迁回主干——
+            // 补丁行为一字未改，只是归属与卸载粒度统一到了总线。
+            Harmony harmony = QING_Traits.PatchSystem.PatchRegistry.MainHarmony;
             
             // 负重倍率补丁
             harmony.Patch(
@@ -48,7 +52,12 @@ namespace QING_Traits.Patches
                     explanation.AppendLine();
                 }
                 
-                explanation.Append("    - 负重倍率: " + capacityFactor.ToStringPercent() + " (" + originalCapacity.ToStringMass() + " → " + finalCapacity.ToStringMass() + ")");
+                // 玩家可见：这一行会渲染进原版 Stat 详情面板的解释区，
+                // 因此走 Keyed 翻译 key（中英双语见 Languages\*\Keyed\QING_UI.xml）
+                explanation.Append("QING_CarryCapacity_Explanation".Translate(
+                    capacityFactor.ToStringPercent(),
+                    originalCapacity.ToStringMass(),
+                    finalCapacity.ToStringMass()));
             }
         }
     }

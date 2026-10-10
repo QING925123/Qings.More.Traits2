@@ -6,7 +6,7 @@
 		<degreeDatas>
 			<li>
 				<label>先驱</label>
-				<description>[PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」触发文化改革（仅在演进模式下生效）\n - 远程「命中」敌人8次，触发一次造成25点爆炸伤害的落雷。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」触发文化改革（仅在演进模式下生效）\n - 远程「命中」敌人8次，触发一次造成25点爆炸伤害的落雷。&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -70,7 +70,7 @@
 		<degreeDatas>
 			<li>
 				<label>驻灵者</label>
-				<description>从记事起，[PAWN_nameDef]身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n&lt;color=#00FF00&gt; - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。\n - 「共鸣」状态：“器灵祝福”\n  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>从记事起，[PAWN_nameDef]身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n&lt;color=#00FF00&gt; - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。\n - 「共鸣」状态：“器灵祝福”\n  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。&lt;/color&gt;</description>
 				<statFactors>
 					<PsychicSensitivity>1.15</PsychicSensitivity>
 					<!--心灵敏感度系数-->

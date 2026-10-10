@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n‹color=#00FF00› - 获得帝国荣誉+2‹/color› -->
+	<QING_GZZD.degreeDatas.0.description>[PAWN_nameDef] was once granted a low-ranking noble title by the rimworld branch of the Empire for some contribution or other. {PAWN_possessive} manner still carries that detached elegance, and it makes {PAWN_pronoun} more readily recognized within the Imperial system.\n\n&lt;color=#00FF00&gt; - +2 Imperial honour&lt;/color&gt;</QING_GZZD.degreeDatas.0.description>
+	<!-- EN: 贵族子弟 -->
+	<QING_GZZD.degreeDatas.0.label>Noble Scion</QING_GZZD.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但[PAWN_pronoun]本人，还没有任何头衔。为了证明自己[PAWN_nameDef]来到了边缘世界接受考验。\n\n‹color=#00FF00› - 「晋衔」获得2枚“反粒子弹头”‹/color› -->
+	<QING_JGGZ.degreeDatas.0.description>[PAWN_nameDef] was born into a military noble house of the Empire. Portraits of ancestors laden with battle honours line the side gallery of the family's throne room, their names bright as morning stars - but {PAWN_pronoun}, personally, holds no title at all. To prove {PAWN_pronoun}self, [PAWN_nameDef] came to the rimworld to face the trial.\n\n&lt;color=#00FF00&gt; - "Promotion" grants 2 antigrain warheads&lt;/color&gt;</QING_JGGZ.degreeDatas.0.description>
+	<!-- EN: 军功贵胄 -->
+	<QING_JGGZ.degreeDatas.0.label>Decorated Bloodline</QING_JGGZ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]获得了帝国嘉奖——2枚反粒子弹头！ -->
+	<QING_JGGZ.modExtensions.0.titleEffects.0.messageText>[PAWN_nameDef] receives an Imperial commendation - 2 antigrain warheads!</QING_JGGZ.modExtensions.0.titleEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n‹color=#00FF00›【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态‹/color› -->
+	<QING_LNDX.degreeDatas.0.description>{PAWN_nameDef} comes from a dream world where psychic power is daily sustenance; what flows in {PAWN_possessive} veins is not blood but liquefied psychic current. When {PAWN_pronoun} channels psychic power, phantoms surface around {PAWN_pronoun} - but this unique constitution also makes {PAWN_nameDef} a delicate psychic vessel, one that could crack at any moment under too much pressure.\n\n&lt;color=#00FF00&gt;【Status】\n - Rapid psychic power recovery at low thresholds\n - "Resonance" traits "Dormant Metabolism" / "Hyperactive Metabolism"\n  - "Resonance reward" Dormant Metabolism state / Hyperactive Metabolism state&lt;/color&gt;</QING_LNDX.degreeDatas.0.description>
+	<!-- EN: 灵能代谢 -->
+	<QING_LNDX.degreeDatas.0.label>Psychic Metabolism</QING_LNDX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_possessive}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n‹color=#00FF00›【状态】\n - 自然恢复精神力‹/color› -->
+	<QING_XLCM.degreeDatas.0.description>{PAWN_nameDef}'s senses are as keen as exposed nerve endings. {PAWN_pronoun} hears the resentments colonists never speak aloud, senses the lingering memories of corpses in the freezer, and on stormy nights even claims to touch "the whisper of the stars".\n\n&lt;color=#00FF00&gt;【Status】\n - Naturally regenerates psychic power&lt;/color&gt;</QING_XLCM.degreeDatas.0.description>
+	<!-- EN: 心灵超敏 -->
+	<QING_XLCM.degreeDatas.0.label>Psychic Hypersensitivity</QING_XLCM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n‹color=#00FF00›【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）‹/color›
+				 -->
+	<QING_XYQY.degreeDatas.0.description>An ancient oath of fealty runs in {PAWN_nameDef}'s blood. The Imperial beacon implanted in {PAWN_possessive} central nervous system receives, once every cycle, a validity authentication sent by the Empire's Star Chamber through {PAWN_possessive} pineal gland to the rimworld - a reward for warriors who serve the Empire faithfully. Weapons {PAWN_pronoun} has touched always carry a golden glow, as though the Emperor himself were watching from the far end of the Astronomican.\n\n&lt;color=#00FF00&gt;【Status】\n - Gains 3 honour per quadrum (used for title promotion)&lt;/color&gt;</QING_XYQY.degreeDatas.0.description>
+	<!-- EN: 星宇契约 -->
+	<QING_XYQY.degreeDatas.0.label>Astral Covenant</QING_XYQY.degreeDatas.0.label>
+	<!-- EN: 一名帝国的忠诚卫士——"{PAWN}"现身于你卑微的哨站 -->
+	<QING_XYQY.modExtensions.0.messageText>A loyal guardian of the Empire - "{PAWN}" - has appeared at your humble outpost.</QING_XYQY.modExtensions.0.messageText>
+</LanguageData>

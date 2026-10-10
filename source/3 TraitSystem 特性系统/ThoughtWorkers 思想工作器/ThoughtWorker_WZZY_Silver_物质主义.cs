@@ -2,6 +2,8 @@ using HarmonyLib;
 using RimWorld;
 using System.Linq;
 using Verse;
+using QING_Traits.CacheSystem;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -34,6 +36,58 @@ namespace QING_Traits
         private static int lastSilverCheckTick = -1;
         private static int cachedSilverCount = 0;
         private const int CacheInterval = 2500; // 每2500刻（约42秒）更新一次缓存
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让白银数量缓存接入 CacheRegistry 的统一生命周期
+        ///
+        /// 为什么必须清：lastSilverCheckTick 保存的是上一个存档的 TicksGame。
+        /// 读入一个 tick 更小的存档后，`TicksGame - lastSilverCheckTick >= CacheInterval`
+        /// 会长期为假，于是心情一直按旧存档的白银数量判定（可能持续显示错误的心情）。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "SilverCountCache";
+
+            public override int ItemCount => lastSilverCheckTick < 0 ? 0 : 1;
+
+            /// <summary>
+            /// 作用域：GameState —— 缓存的是本存档殖民地白银数量
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：146 —— 纯数值缓存
+            /// </summary>
+            public override int ClearPriority => 146;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 复位白银数量缓存
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用。
+        /// lastSilverCheckTick 复位为 -1（本类约定的「尚未检查」哨兵），
+        /// 使下一次读取立刻重新统计，而不是继续沿用旧值。
+        /// </summary>
+        public static void ClearAll()
+        {
+            lastSilverCheckTick = -1;
+            cachedSilverCount = 0;
+        }
 
         // 静态构造函数初始化缓存
         static ThoughtWorker_WZZY_Silver()
@@ -86,8 +140,11 @@ namespace QING_Traits
             // 检查缓存是否有效
             if (GenTicks.TicksGame < lastSilverCheckTick + CacheInterval && lastSilverCheckTick != -1)
             {
+                CacheManagerImpl.Instance.RecordHit();
                 return cachedSilverCount;
             }
+
+            CacheManagerImpl.Instance.RecordMiss();
 
             // 更新缓存
             lastSilverCheckTick = GenTicks.TicksGame;
@@ -129,6 +186,7 @@ namespace QING_Traits
     /// 效果：交易完成后获得 +8 心情，持续1天，可叠加3次
     /// </summary>
     [HarmonyPatch(typeof(Dialog_Trade), nameof(Dialog_Trade.Close))]
+    [QingPatchOwner("Trait")]
     public static class Dialog_Trade_Close_Patch
     {
         // 缓存物质主义特性定义

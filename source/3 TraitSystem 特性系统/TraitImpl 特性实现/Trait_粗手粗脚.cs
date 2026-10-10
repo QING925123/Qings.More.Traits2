@@ -5,6 +5,7 @@ using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -22,6 +23,7 @@ namespace QING_Traits
     /// - 失败时建筑仍然是损坏状态，工作分配器会立刻再派同一份活，因此必须限制返还次数
     /// </summary>
     [HarmonyPatch]
+    [QingPatchOwner("Trait")]
     public static class 粗手粗脚效果补丁
     {
         // 翻译键
@@ -172,6 +174,7 @@ namespace QING_Traits
     /// 若不在这里清除，这栋建筑修好后再损坏就永远无法返还了。
     /// </summary>
     [HarmonyPatch(typeof(CompBreakdownable), nameof(CompBreakdownable.Notify_Repaired))]
+    [QingPatchOwner("Trait")]
     public static class 粗手粗脚返还记录清除补丁
     {
         /// <summary>

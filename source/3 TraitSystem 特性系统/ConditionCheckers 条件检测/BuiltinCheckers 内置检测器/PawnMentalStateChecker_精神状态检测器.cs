@@ -102,19 +102,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnMentalState_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            MentalStateCheckMode.InAnyMentalState => "精神状态检测",
-            MentalStateCheckMode.InSpecificMentalState => "特定精神状态检测",
-            MentalStateCheckMode.NotInMentalState => "无精神状态检测",
-            MentalStateCheckMode.MentalBreakImminent => "即将崩溃检测",
-            MentalStateCheckMode.MentalBreakRiskAboveThreshold => "崩溃风险检测",
-            MentalStateCheckMode.RecentMentalBreak => "近期崩溃历史检测",
-            _ => "精神状态检测"
-        };
-
-        public override string Description => "检测Pawn的精神状态和心理健康状况";
-
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
         #endregion
@@ -160,11 +147,9 @@ namespace QING_Traits.ConditionCheckers
                 if (NonAggressiveOnly && IsAggressiveMentalState(context.Pawn.MentalStateDef))
                     return false;
 
-                context.ResultDetail = $"Pawn处于精神状态: {context.Pawn.MentalStateDef?.label ?? "未知"}";
                 return true;
             }
 
-            context.ResultDetail = "Pawn未处于精神状态";
             return false;
         }
 
@@ -175,7 +160,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (!context.Pawn.InMentalState)
             {
-                context.ResultDetail = "Pawn未处于精神状态";
                 return false;
             }
 
@@ -183,17 +167,14 @@ namespace QING_Traits.ConditionCheckers
 
             if (targetDef == null)
             {
-                context.ResultDetail = "未配置目标精神状态";
                 return false;
             }
 
             if (context.Pawn.MentalStateDef == targetDef)
             {
-                context.ResultDetail = $"Pawn处于目标精神状态: {targetDef.label}";
                 return true;
             }
 
-            context.ResultDetail = $"Pawn处于其他精神状态: {context.Pawn.MentalStateDef?.label ?? "未知"} (目标: {targetDef.label})";
             return false;
         }
 
@@ -204,11 +185,9 @@ namespace QING_Traits.ConditionCheckers
         {
             if (!context.Pawn.InMentalState)
             {
-                context.ResultDetail = "Pawn未处于精神状态（符合条件）";
                 return true;
             }
 
-            context.ResultDetail = $"Pawn处于精神状态: {context.Pawn.MentalStateDef?.label ?? "未知"}";
             return false;
         }
 
@@ -221,7 +200,6 @@ namespace QING_Traits.ConditionCheckers
             // 如果已经在精神状态中，不算"即将崩溃"
             if (context.Pawn.InMentalState)
             {
-                context.ResultDetail = "Pawn已处于精神状态";
                 return false;
             }
 
@@ -234,7 +212,6 @@ namespace QING_Traits.ConditionCheckers
             // 心情低于20%视为危险信号
             if (moodLevel > 0.2f)
             {
-                context.ResultDetail = $"心情水平: {moodLevel * 100:F1}% (相对安全)";
                 return false;
             }
 
@@ -244,11 +221,9 @@ namespace QING_Traits.ConditionCheckers
             // 风险超过50%视为即将崩溃
             if (breakRisk >= 0.5f)
             {
-                context.ResultDetail = $"即将精神崩溃！心情: {moodLevel * 100:F1}%, 风险: {breakRisk * 100:F1}%";
                 return true;
             }
 
-            context.ResultDetail = $"心情较低但尚未临界: {moodLevel * 100:F1}%, 风险: {breakRisk * 100:F1}%";
             return false;
         }
 
@@ -261,11 +236,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (breakRisk >= BreakRiskThreshold)
             {
-                context.ResultDetail = $"精神崩溃风险: {breakRisk * 100:F1}% (阈值: {BreakRiskThreshold * 100:F1}%)";
                 return true;
             }
 
-            context.ResultDetail = $"精神崩溃风险: {breakRisk * 100:F1}% (安全)";
             return false;
         }
 
@@ -294,7 +267,6 @@ namespace QING_Traits.ConditionCheckers
                 {
                     // 计算思想持续时间（简化处理：假设思想存在即表示近期发生）
                     // 更精确的方式需要访问思想的时间戳，但这需要反射或Harmony
-                    context.ResultDetail = $"近期有精神崩溃记录: {thought.def.label}";
                     return true;
                 }
             }
@@ -303,11 +275,9 @@ namespace QING_Traits.ConditionCheckers
             // 通过Record系统查询
             if (HasRecentMentalBreakRecord(context.Pawn, currentTick))
             {
-                context.ResultDetail = $"在最近 {(RecentBreakTimeWindow / 60000):F1} 天内有精神崩溃记录";
                 return true;
             }
 
-            context.ResultDetail = $"近期无精神崩溃记录（时间窗口: {RecentBreakTimeWindow / 60000:F1} 天）";
             return false;
         }
 

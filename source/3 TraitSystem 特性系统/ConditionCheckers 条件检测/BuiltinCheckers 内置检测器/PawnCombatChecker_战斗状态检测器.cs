@@ -123,7 +123,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (validTargetCount >= MinEnemyCount)
             {
-                context.ResultDetail = $"在战斗中，附近有 {validTargetCount} 个有效目标";
                 return true;
             }
 
@@ -163,7 +162,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (enemyCount >= MinEnemyCount)
             {
-                context.ResultDetail = $"附近有 {enemyCount} 个敌方目标";
                 return true;
             }
 
@@ -200,7 +198,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (allyCount > 0)
             {
-                context.ResultDetail = $"附近有 {allyCount} 个友方目标";
                 return true;
             }
 
@@ -217,7 +214,6 @@ namespace QING_Traits.ConditionCheckers
             if (context.Pawn.records?.GetValue(RecordDefOf.DamageTaken) > 0)
             {
                 // 简化判断：如果角色有受到伤害记录，认为可能被攻击
-                context.ResultDetail = "角色可能正在被攻击";
                 return true;
             }
 

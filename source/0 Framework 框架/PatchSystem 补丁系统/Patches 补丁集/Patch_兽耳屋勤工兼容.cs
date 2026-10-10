@@ -50,7 +50,16 @@ namespace QING_Traits.Patches
                 }
 
                 // 注册后置补丁，过滤无效的 DoBill 工作
-                var harmony = new Harmony("Q.M.Patch.HardworkingKzCompat");
+                // 走总线申请分线通道：目标类型来自兽耳屋勤工模组，
+                // 运行时才能确定其是否在场，属于外部 Mod 兼容场景。
+                // 通道 ID 已由 "Q.M.Patch.HardworkingKzCompat" 对齐为
+                // "QING_Traits.HardworkingKzCompat"，分线通道统一使用 QING_Traits.* 前缀
+                //（Q.M.Patch.* 保留给主干本体）。
+                var harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                    "QING_Traits.HardworkingKzCompat",
+                    QING_Traits.PatchSystem.PatchFallbackReason.ExternalModCompat,
+                    "Patch_兽耳屋勤工兼容.cs",
+                    HardworkingKzPackageId);
                 harmony.Patch(tryGiveJob,
                     postfix: new HarmonyMethod(typeof(Patch_HardworkingKzCompatibility), nameof(TryGiveJob_Postfix)));
 

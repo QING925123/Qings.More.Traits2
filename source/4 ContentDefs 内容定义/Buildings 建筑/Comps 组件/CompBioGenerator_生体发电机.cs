@@ -9,8 +9,8 @@ namespace QING_Traits
     /// </summary>
     public class CompProperties_BioGenerator : CompProperties_Power
     {
-        /// <summary>最大输出功率（W）</summary>
-        public float maxOutput = 20000f;
+        /// <summary>最大输出功率（W）：与建筑类常量 MaxPowerOutput 保持一致，统一为 25000W</summary>
+        public float maxOutput = 25000f;
         
         public CompProperties_BioGenerator()
         {

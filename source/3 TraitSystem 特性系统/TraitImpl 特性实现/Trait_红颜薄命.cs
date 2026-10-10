@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.HarmonyPatches
 {
@@ -9,6 +10,7 @@ namespace QING_Traits.HarmonyPatches
     /// </summary>
     [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt))]
     [HarmonyPatch("SuccessChance")]
+    [QingPatchOwner("Trait")]
     public static class Patch_InteractionWorkerRomanceAttempt_SuccessChance
     {
         /// <summary>

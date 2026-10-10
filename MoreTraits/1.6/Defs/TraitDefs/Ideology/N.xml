@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>寡信</label>
-				<description>{PAWN_nameDef}的信仰就像沙丘上的足迹，每次潮水都会抹去重来。昨天还虔诚跪拜的神像，今天可能就被{PAWN_pronoun}踢到角落——这种精神上的漂泊，让{PAWN_nameDef}成为所有传教士最容易得手的猎物。\n\n&lt;color=#00FF00&gt; - 「仪轨」改变信仰获得高额心情加成&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的信仰就像沙丘上的足迹，每次潮水都会抹去重来。昨天还虔诚跪拜的神像，今天可能就被{PAWN_pronoun}踢到角落——这种精神上的漂泊，让{PAWN_nameDef}成为所有传教士最容易得手的猎物。\n\n&lt;color=#00FF00&gt; - 「仪轨」改变信仰获得高额心情加成&lt;/color&gt;</description>
 				<statFactors>
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">2</CertaintyLossFactor>
 					<!-- 信仰动摇速度 -->
@@ -48,7 +48,7 @@
 		<degreeDatas>
 			<li>
 				<label>幸运儿</label>
-				<description>[PAWN_nameDef]就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在[PAWN_nameDef]身上了。\n\n&lt;color=#00FF00&gt; - 「仪轨」获得200白银&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在[PAWN_nameDef]身上了。\n\n&lt;color=#00FF00&gt; - 「仪轨」获得200白银&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -86,7 +86,7 @@
 		<degreeDatas>
 			<li>
 				<label>无信者</label>
-				<description>{PAWN_nameDef}的内心没有真正属于自己的信仰。每隔数日，{PAWN_pronoun}就会下意识地观察周围人信仰什么——然后默默将自己的文化调整成跟大部分人一样。这种精神上的随波逐流让{PAWN_nameDef}永远无法真正坚定地站在任何立场上。\n\n&lt;color=#00FF00&gt; - 每5天自动将文化转变为殖民地主流文化。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的内心没有真正属于自己的信仰。每隔数日，{PAWN_pronoun}就会下意识地观察周围人信仰什么——然后默默将自己的文化调整成跟大部分人一样。这种精神上的随波逐流让{PAWN_nameDef}永远无法真正坚定地站在任何立场上。\n\n&lt;color=#00FF00&gt; - 每5天自动将文化转变为殖民地主流文化。&lt;/color&gt;</description>
 				<skillGains>
 					<Social>1</Social>
 				</skillGains>

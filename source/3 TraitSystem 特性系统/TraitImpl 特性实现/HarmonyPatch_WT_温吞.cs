@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -10,6 +11,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Pawn_RelationsTracker))]
     [HarmonyPatch("OpinionOf")]
+    [QingPatchOwner("Trait")]
     public static class HarmonyPatch_QING_WT_Opinion
     {
         [HarmonyPrefix]

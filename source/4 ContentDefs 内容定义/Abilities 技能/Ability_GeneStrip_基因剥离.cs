@@ -471,7 +471,13 @@ namespace QING_Traits
             }
 
             // 触发技能冷却
-            this.ability?.StartCooldown(this.ability.def.cooldownTicksRange.RandomInRange);
+            // 联机兼容：原 IntRange.RandomInRange 内部是 Rand.RangeInclusive，改为确定性随机
+            if (this.ability != null)
+            {
+                IntRange cooldownRange = this.ability.def.cooldownTicksRange;
+                this.ability.StartCooldown(MPSafeRandom.RangeInclusive(
+                    cooldownRange.min, cooldownRange.max, this.targetPawn, "GeneStripCooldown"));
+            }
 
             // 关闭对话框
             this.Close();

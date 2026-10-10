@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -634,13 +634,6 @@ namespace QING_Traits
                 if (injury.IsTended())
                     return false;
 
-                return true;
-            }
-
-            // 也转移骨折
-            if (hediff.def.hediffClass == typeof(Hediff_Injury) &&
-                (hediff.def.defName.Contains("Fracture") || hediff.def.defName.Contains("骨折")))
-            {
                 return true;
             }
 

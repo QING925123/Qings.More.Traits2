@@ -22,7 +22,11 @@ namespace QING_Traits.PatchSystem.Need
     {
         public string ModuleName => "Need";
 
-        public string ModuleDescription => "处理需求挂载相关补丁，放行被原版硬编码门控拦截的特性需求";
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
+
 
         /// <summary>
         /// 非机械体的自充电启动阈值（占 MaxLevel 的比例）。

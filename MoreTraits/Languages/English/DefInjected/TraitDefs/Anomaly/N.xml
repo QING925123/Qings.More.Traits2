@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 能够捕捉最细微的异常——墙面上几乎不可见的划痕、人群中转瞬即逝的表情变化、机械运转时的异响。这种敏锐的观察力让{PAWN_pronoun}总能在其他人意识到问题前就发现端倪。\n\n‹color=#00FF00› - 能够看出“金属怪形”（异象dlc）‹/color› -->
+	<QING_DC.degreeDatas.0.description>Able to catch the faintest anomalies - a nearly invisible scratch on a wall, a fleeting change of expression in a crowd, an odd note in the hum of machinery. This sharp observation means {PAWN_pronoun} always notices something is wrong before anyone else does.\n\n&lt;color=#00FF00&gt; - Can spot metalhorrors (Anomaly DLC)&lt;/color&gt;</QING_DC.degreeDatas.0.description>
+	<!-- EN: 洞察 -->
+	<QING_DC.degreeDatas.0.label>Insight</QING_DC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}没有什么特别之处。他不是英雄，不是疯子，会害怕，会不安。只是一个普通人恰巧生活在一个充满不可名状之物的世界里。{PAWN_nameDef}见过太多怪事了。尸鬼？见过。异教仪式？经历过。不可名状的低语？听多了也就习惯了。在边缘世界，活得够久的人都会变成这样——什么都吓不倒他们了。 -->
+	<QING_FR.degreeDatas.0.description>There is nothing special about {PAWN_nameDef}. Not a hero, not a madman. {PAWN_pronoun} gets scared. {PAWN_pronoun} gets uneasy. Just an ordinary person who happens to live in a world full of unnameable things. {PAWN_nameDef} has seen too much. Ghouls? Seen them. Cult rituals? Lived through one. Unnameable whispers? Hear them often enough and you get used to it. On the rimworld, everyone who lives long enough ends up like this - nothing frightens them anymore.</QING_FR.degreeDatas.0.description>
+	<!-- EN: 凡人 -->
+	<QING_FR.degreeDatas.0.label>Ordinary Person</QING_FR.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]糟糕的人际关系让[PAWN_nameDef]和很多人都有嫌隙，这一切都导致最终[PAWN_nameDef]被推上了狂热的仪式祭典。当然这之前[PAWN_pronoun]做过很多错事，这让[PAWN_pronoun]身边所有人都异常怨恨[PAWN_nameDef]，以致于最终在边缘世界被通缉。\n\n‹color=#00FF00› - 「祭牲」所有阵营友好度+3‹/color› -->
+	<QING_ZNJP.degreeDatas.0.description>[PAWN_nameDef]'s terrible relationships left {PAWN_pronoun} at odds with nearly everyone, and it ended with {PAWN_pronoun} being dragged onto the altar of a fanatic ritual. Not that {PAWN_pronoun} was innocent - {PAWN_pronoun} had done a great many wrongs, and everyone around {PAWN_pronoun} resented {PAWN_pronoun} deeply for it. In the end, {PAWN_pronoun} was wanted across the rimworld.\n\n&lt;color=#00FF00&gt; - "Sacrifice" +3 goodwill with all factions&lt;/color&gt;</QING_ZNJP.degreeDatas.0.description>
+	<!-- EN: 罪孽祭品 -->
+	<QING_ZNJP.degreeDatas.0.label>Sinful Offering</QING_ZNJP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的罪孽祭品效果触发！所有阵营好感度+3 -->
+	<QING_ZNJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s sinful offering takes effect! +3 goodwill with all factions.</QING_ZNJP.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: [PAWN_nameDef]的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。\n\n‹color=#00FF00›【属性】\n - 移动速度 +0.15 格/秒\n\n【状态】\n - 「死亡」尸体重新站起，化为蹒跚者\n - 触发后移除本状态与该特性‹/color› -->
+	<QING_SBZQ.degreeDatas.0.description>[PAWN_nameDef]'s death is only a brief pause. Once the heart stops, something older than will takes the body back over and lifts it off the ground - by then it recognises no one, it only knows how to bite.\n\n&lt;color=#00FF00&gt;[Attribute]\n - Movement speed +0.15 cells/second\n\n[State]\n - On death, the corpse rises again as a shambler\n - This state and this trait are both removed once it triggers&lt;/color&gt;</QING_SBZQ.degreeDatas.0.description>
+	<!-- EN: 尸变之躯 -->
+	<QING_SBZQ.degreeDatas.0.label>Walking Corpse</QING_SBZQ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。\n\n‹color=#00FF00›【属性】\n - 移动速度 +0.15 格/秒\n\n【状态】\n - 「死亡」躯体炸裂，爬出1~2只血肉兽。‹/color› -->
+	<QING_XRLB.degreeDatas.0.description>[PAWN_nameDef]'s body stopped being simple flesh long ago - it is a vessel packed full of unformed young. Something else breathes beneath the skin, waiting quietly for the moment the host falls. When it comes, they tear their way out to find flesh of their own.\n\n&lt;color=#00FF00&gt;[Attribute]\n - Movement speed +0.15 cells/second\n\n[State]\n - On death, the body bursts apart and 1-2 fleshbeasts crawl out.&lt;/color&gt;</QING_XRLB.degreeDatas.0.description>
+	<!-- EN: 血肉裂变 -->
+	<QING_XRLB.degreeDatas.0.label>Splitting Flesh</QING_XRLB.degreeDatas.0.label>
+</LanguageData>

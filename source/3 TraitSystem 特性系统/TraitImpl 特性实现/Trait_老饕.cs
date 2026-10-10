@@ -2,10 +2,12 @@ using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
     [HarmonyPatch(typeof(Thing), "Ingested")]
+    [QingPatchOwner("Trait")]
     public static class Patch_Thing_Ingested
     {
         [HarmonyPostfix]
@@ -41,6 +43,7 @@ namespace QING_Traits
         typeof(DamageWorker.DamageResult)
     ])
     ]
+    [QingPatchOwner("Trait")]
     public static class Patch_Pawn_HealthTracker_AddHediff
     {
         [HarmonyPrefix]
@@ -58,6 +61,7 @@ namespace QING_Traits
     }
 
     [HarmonyPatch(typeof(Hediff_Alcohol), "HangoverSusceptible")]
+    [QingPatchOwner("Trait")]
     public static class Patch_Hediff_Alcohol_HangoverSusceptible
     {
         [HarmonyPostfix]

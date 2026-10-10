@@ -36,38 +36,44 @@ namespace QING_Traits.Patches
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
             /// <summary>
             /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
             /// </summary>
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "BodyPartHealthFactorCache";
+            public override string CacheName => "BodyPartHealthFactorCache";
 
             // ConditionalWeakTable 无法直接获取数量，返回有效因子计数
-            public int ItemCount => _validFactorCount;
+            public override int ItemCount => _validFactorCount;
 
-            public long HitCount => _hitCount;
+            /// <summary>
+            /// 作用域：部位血量因子取决于角色的特性 / 健康状态，随存档变化
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
 
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 清理优先级：100（GameState 类缓存的默认层级）
+            /// </summary>
+            public override int ClearPriority => 100;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
+            /// <summary>
+            /// 方案 A：关闭命中率统计打点
+            /// 本缓存是「值存储型」——每次查询都应命中，命中率没有意义；
+            /// 且它挂在 BodyPartDef.GetMaxHealth 这个超高频方法上，
+            /// 热路径里的 RecordHit / RecordMiss 属于纯浪费（参考 BioGeneratorOutputCache 的同类做法）。
+            /// </summary>
+            public override bool TracksStatistics => false;
 
-            public void Initialize()
+            public override void Initialize()
             {
                 // 懒加载，首次使用时自动初始化
             }
 
-            public void Clear()
+            public override void Clear()
             {
                 // V2.1 优化：使用版本号机制实现逻辑清空
                 // 虽然 ConditionalWeakTable 没有 Clear 方法，
@@ -78,31 +84,11 @@ namespace QING_Traits.Patches
                 _validFactorCount = 0;
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 Clear();
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 
@@ -113,6 +99,181 @@ namespace QING_Traits.Patches
         private const float MaxFactor = 100f;
 
         private const string StatDefName = "QING_BodyPartMaxHealthFactor";
+
+        #endregion
+
+        #region Def 预筛（方案 A 核心）
+
+        /// <summary>
+        /// 会修改 QING_BodyPartMaxHealthFactor 的特性集合
+        /// 只有任一 degreeData 的 statOffsets 声明了该 stat 的 TraitDef 才在集合里（当前工程仅 R 档 1 个 + SSR 档 1 个）
+        /// </summary>
+        private static HashSet<TraitDef> _relevantTraits;
+
+        /// <summary>
+        /// 会修改 QING_BodyPartMaxHealthFactor 的健康状态集合
+        /// 只有任一 stage 的 statOffsets / statFactors 声明了该 stat 的 HediffDef 才在集合里
+        /// </summary>
+        private static HashSet<HediffDef> _relevantHediffs;
+
+        /// <summary>Def 索引是否已构建（懒加载，首次访问时构建）</summary>
+        private static bool _defIndexReady;
+
+        /// <summary>全游戏是否存在任何使用该 stat 的 Def（最廉价的全局门）</summary>
+        private static bool _anyDefUsesStat;
+
+        /// <summary>
+        /// 全局最廉价门：全游戏没有任何 Def 使用该 stat 时返回 false，补丁可直接 return，实现近乎零开销
+        /// 首次访问会触发一次性 Def 索引构建
+        /// </summary>
+        public static bool AnyDefUsesStat
+        {
+            get
+            {
+                EnsureDefIndex();
+                return _anyDefUsesStat;
+            }
+        }
+
+        /// <summary>
+        /// 判断某个特性是否属于「会改该 stat」的集合（供事件失效过滤使用）
+        /// </summary>
+        public static bool IsRelevantTrait(TraitDef def)
+        {
+            if (def == null) return false;
+
+            EnsureDefIndex();
+
+            return _relevantTraits.Contains(def);
+        }
+
+        /// <summary>
+        /// 判断某个健康状态是否属于「会改该 stat」的集合（供事件失效过滤使用）
+        /// </summary>
+        public static bool IsRelevantHediff(HediffDef def)
+        {
+            if (def == null) return false;
+
+            EnsureDefIndex();
+
+            return _relevantHediffs.Contains(def);
+        }
+
+        /// <summary>
+        /// per-pawn 快速判定：该角色身上是否挂了任何「相关 Def」
+        ///
+        /// 只有返回 true 的角色才进入后面的精算 + 缓存；
+        /// 动物、袭击者、机械体、以及所有不带相关状态的角色都会在这里廉价返回。
+        /// 全程无分配、无 GC，可安全用于 GetMaxHealth 这类超高频方法。
+        /// </summary>
+        public static bool PawnHasAnyRelevantDef(Pawn pawn)
+        {
+            EnsureDefIndex();
+
+            if (!_anyDefUsesStat || pawn == null) return false;
+
+            // ① 特性：通常只有 2~6 个，HashSet 引用级比较，命中即返回
+            var traits = pawn.story?.traits?.allTraits;
+            if (traits != null)
+            {
+                for (int i = 0; i < traits.Count; i++)
+                {
+                    if (traits[i]?.def != null && _relevantTraits.Contains(traits[i].def))
+                        return true;
+                }
+            }
+
+            // ② 健康状态：全局确实存在相关 HediffDef 时才扫该角色的 hediff 列表，
+            //    且先按 def 预筛（避免为无关 hediff 调用 CurStage）。命中即短路。
+            if (_relevantHediffs.Count > 0)
+            {
+                var hediffs = pawn.health?.hediffSet?.hediffs;
+                if (hediffs != null)
+                {
+                    for (int i = 0; i < hediffs.Count; i++)
+                    {
+                        if (hediffs[i]?.def != null && _relevantHediffs.Contains(hediffs[i].def))
+                            return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// 一次性构建 Def 索引。采用懒加载：首次热路径调用发生在游戏内，此时 Defs 必已加载完毕，
+        /// 可避免静态构造期访问 DefDatabase 的初始化顺序问题。
+        /// </summary>
+        private static void EnsureDefIndex()
+        {
+            if (_defIndexReady) return;
+
+            _defIndexReady = true;   // 先置位，防止重入（构建期间若被再次调用即为空集合，逻辑安全）
+
+            _relevantTraits = [];
+            _relevantHediffs = [];
+
+            foreach (TraitDef td in DefDatabase<TraitDef>.AllDefsListForReading)
+            {
+                if (TraitDefModifiesStat(td))
+                    _relevantTraits.Add(td);
+            }
+
+            foreach (HediffDef hd in DefDatabase<HediffDef>.AllDefsListForReading)
+            {
+                if (HediffDefModifiesStat(hd))
+                    _relevantHediffs.Add(hd);
+            }
+
+            _anyDefUsesStat = _relevantTraits.Count > 0 || _relevantHediffs.Count > 0;
+        }
+
+        /// <summary>判断某特性的任一 degreeData 是否声明了该 stat</summary>
+        private static bool TraitDefModifiesStat(TraitDef def)
+        {
+            var degrees = def?.degreeDatas;
+            if (degrees == null) return false;
+
+            for (int i = 0; i < degrees.Count; i++)
+            {
+                if (HasStatRef(degrees[i]?.statOffsets))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>判断某 hediff 的任一 stage 是否声明了该 stat（加法或乘法）</summary>
+        private static bool HediffDefModifiesStat(HediffDef def)
+        {
+            var stages = def?.stages;
+            if (stages == null) return false;
+
+            for (int i = 0; i < stages.Count; i++)
+            {
+                HediffStage stage = stages[i];
+                if (stage == null) continue;
+
+                if (HasStatRef(stage.statOffsets) || HasStatRef(stage.statFactors))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>判断一组 StatModifier 里是否有条目指向该 stat</summary>
+        private static bool HasStatRef(List<StatModifier> mods)
+        {
+            if (mods == null) return false;
+
+            for (int i = 0; i < mods.Count; i++)
+            {
+                if (mods[i].stat?.defName == StatDefName) return true;
+            }
+
+            return false;
+        }
 
         #endregion
 
@@ -184,7 +345,9 @@ namespace QING_Traits.Patches
             if (pawn == null) return false;
 
             // 🛠️ 修复计数器漂移：检测已销毁/已死的 Pawn，清理缓存计数器
-            if (pawn.Destroyed)
+            // 说明：原实现只判 pawn.Destroyed，与本注释声明的「已死」不一致 ——
+            // 死亡但尚未销毁的 Pawn 会一直占着 _validFactorCount，导致 HasAnyCachedFactors 误报 true
+            if (pawn.Destroyed || pawn.Dead)
             {
                 if (FactorCache.TryGetValue(pawn, out var destroyedCache) && destroyedCache.Initialized)
                 {
@@ -202,23 +365,20 @@ namespace QING_Traits.Patches
             var cache = FactorCache.GetOrCreateValue(pawn);
 
             // 版本号不匹配说明缓存已被全局清空，需要重新计算
+            // 方案 A：此处原本的 RecordHit / RecordMiss 已移除（TracksStatistics=false），热路径不再记账
             bool versionMatch = cache.Version == _cacheVersion;
 
-            if (cache.Initialized && versionMatch)
+            if (!cache.Initialized || !versionMatch)
             {
-                _hitCount++;
-            }
-            else
-            {
-                _missCount++;
+                // 进入本分支说明必然「未初始化」或「版本不匹配」，
+                // 因此旧的初始化状态恒为 false，无需再额外计算 wasInitialized
                 float oldValue = cache.Value;
-                bool wasInitialized = cache.Initialized && versionMatch;
 
                 cache.Value = CalculateFactor(pawn);
                 cache.Initialized = true;
                 cache.Version = _cacheVersion;
 
-                UpdateValidFactorCountForSet(cache.Value, oldValue, wasInitialized);
+                UpdateValidFactorCountForSet(cache.Value, oldValue, false);
             }
 
             factor = ClampFactor(cache.Value);

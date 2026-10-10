@@ -134,7 +134,8 @@ namespace QING_Traits
                 if (isSelected) GUI.color = new Color(0.8f, 0.95f, 1f);
                 else GUI.color = new Color(0.8f, 0.8f, 0.8f);
 
-                string skillText = $"{skill.def.label} (等级 {skill.Level})";
+                // 玩家可见：技能列表行「技能名（等级 N）」，走 Keyed 翻译 key
+                string skillText = "QING_SkillSelect_LevelFormat".Translate(skill.def.label, skill.Level);
                 Widgets.Label(labelRect, skillText);
 
                 GUI.color = Color.white;

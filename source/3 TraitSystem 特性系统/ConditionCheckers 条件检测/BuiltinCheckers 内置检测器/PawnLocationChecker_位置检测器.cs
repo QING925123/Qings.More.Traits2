@@ -32,10 +32,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnLocation";
 
-        public override string Label => "位置检测";
-
-        public override string Description => "检测Pawn是否在室内或室外";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -50,7 +46,6 @@ namespace QING_Traits.ConditionCheckers
                 case LocationCheckMode.Outdoor:
                     if (isOutdoor)
                     {
-                        context.ResultDetail = "Pawn在室外";
                         return true;
                     }
                     return false;
@@ -58,7 +53,6 @@ namespace QING_Traits.ConditionCheckers
                 case LocationCheckMode.Indoor:
                     if (!isOutdoor)
                     {
-                        context.ResultDetail = "Pawn在室内";
                         return true;
                     }
                     return false;

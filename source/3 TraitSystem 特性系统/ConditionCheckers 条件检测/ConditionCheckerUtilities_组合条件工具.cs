@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.ConditionCheckers
 {
@@ -363,6 +364,56 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public const int CacheValidityTicks = 1000;
 
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让条件检测结果缓存接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 为什么必须清：缓存键由「检测器ID + Pawn.ThingID + TicksGame/缓存窗口」拼成，
+        /// 其中 ThingID 与 tick 段都只在单个存档内唯一 ——
+        /// 读档后新存档完全可能拼出相同的键，从而命中上一个存档的检测结论。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "ConditionResultCache";
+
+            public override int ItemCount => resultCache.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 缓存的是本存档内的条件检测结论
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：141 —— 纯查询缓存，无依赖
+            /// </summary>
+            public override int ClearPriority => 141;
+
+            public override void Clear()
+            {
+                ClearAllResultCache();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空全部条件检测结果缓存
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// _cacheCleanupBuffer 是纯复用缓冲区，不含跨存档数据，无需清空。
+        /// </summary>
+        public static void ClearAllResultCache()
+        {
+            resultCache.Clear();
+        }
+
         /// <summary>
         /// 带缓存的检测方法
         /// 如果缓存有效且未过期，直接返回缓存结果
@@ -384,12 +435,16 @@ namespace QING_Traits.ConditionCheckers
                 // 如果缓存未过期
                 if (currentTick - cached.tick < cacheTTL)
                 {
+                    CacheManagerImpl.Instance.RecordHit();
                     return cached.result;
                 }
 
                 // 过期则移除
                 resultCache.Remove(cacheKey);
             }
+
+            // 走到这里说明缓存缺失或已过期，都要重新检测 → 记为未命中
+            CacheManagerImpl.Instance.RecordMiss();
 
             // 执行实际检测
             bool result = checker.Check(context);

@@ -137,23 +137,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnTerrain_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            TerrainCheckMode.OnSpecificTerrain => "特定地形检测",
-            TerrainCheckMode.OnWetTerrain => "潮湿地形检测",
-            TerrainCheckMode.OnFlammableTerrain => "可燃地形检测",
-            TerrainCheckMode.OnRoughTerrain => "粗糙地形检测",
-            TerrainCheckMode.TerrainFertilityCheck => "地形肥沃度检测",
-            TerrainCheckMode.OnWater => "水面地形检测",
-            TerrainCheckMode.OnSpecialTerrain => "特殊地形检测",
-            // 新增条目使用翻译 key，保证英文环境下能正确显示
-            TerrainCheckMode.OnShallowWater => "QING_Terrain_ShallowWater".Translate(),
-            TerrainCheckMode.OnDeepWater => "QING_Terrain_DeepWater".Translate(),
-            _ => "地形类型检测"
-        };
-
-        public override string Description => "检测Pawn所站立位置的地形类型和属性";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         #endregion
@@ -199,7 +182,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetDefs == null || targetDefs.Count == 0)
             {
-                context.ResultDetail = "未配置目标地形";
                 return false;
             }
 
@@ -211,12 +193,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (terrain != null && targetDefs.Contains(terrain))
                 {
-                    context.ResultDetail = $"站在目标地形上: {terrain.label}";
                     return true;
                 }
             }
 
-            context.ResultDetail = $"未站在目标地形上（目标: {string.Join(", ", targetDefs.Select(t => t.label))}）";
             return false;
         }
 
@@ -234,12 +214,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (terrain != null && (terrain.IsWater || terrain.IsSoil))
                 {
-                    context.ResultDetail = $"站在潮湿地形上: {terrain.label} (水位: {(terrain.IsWater ? "有水" : "土壤")})";
                     return true;
                 }
             }
 
-            context.ResultDetail = "未站在潮湿地形上";
             return false;
         }
 
@@ -257,12 +235,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (terrain != null && terrain.Flammable())
                 {
-                    context.ResultDetail = $"站在可燃地形上: {terrain.label}（有火灾风险）";
                     return true;
                 }
             }
 
-            context.ResultDetail = "未站在可燃地形上";
             return false;
         }
 
@@ -287,12 +263,10 @@ namespace QING_Traits.ConditionCheckers
                 // 超过阈值则视为粗糙
                 if (pathCost > SpeedPenaltyThreshold * 10f)  // 基准值调整
                 {
-                    context.ResultDetail = $"站在粗糙地形上: {terrain.label} (移速代价: {pathCost:F1}, 阈值: {SpeedPenaltyThreshold * 10f:F1})";
                     return true;
                 }
             }
 
-            context.ResultDetail = "未站在粗糙地形上";
             return false;
         }
 
@@ -328,11 +302,9 @@ namespace QING_Traits.ConditionCheckers
                 // 检测低肥沃度（贫瘠土地）
                 if (maxFertility < MinFertility && maxFertility > 0)
                 {
-                    context.ResultDetail = $"地形肥沃度低: {maxFertility:F2} (阈值: {MinFertility:F2}), 地形: {bestTerrain?.label ?? "未知"}";
                     return true;
                 }
 
-                context.ResultDetail = $"地形肥沃度正常: {maxFertility:F2} (最低要求: {MinFertility:F2})";
                 return false;
             }
             else
@@ -340,11 +312,9 @@ namespace QING_Traits.ConditionCheckers
                 // 检测高肥沃度（肥沃土地）
                 if (maxFertility >= MinFertility && maxFertility <= MaxFertility)
                 {
-                    context.ResultDetail = $"地形肥沃度符合要求: {maxFertility:F2} (范围: {MinFertility:F2}-{MaxFertility:F2}), 地形: {bestTerrain?.label ?? "未知"}";
                     return true;
                 }
 
-                context.ResultDetail = $"地形肥沃度不符合: {maxFertility:F2} (要求: {MinFertility:F2}-{MaxFertility:F2})";
                 return false;
             }
         }
@@ -369,20 +339,11 @@ namespace QING_Traits.ConditionCheckers
                 if (!QING_TerrainUtility.MatchesWaterFilter(terrain, filter))
                     continue;
 
-                // 判定成功：补充深度描述，便于调试时确认命中的是哪一类水域
-                string depthTag = QING_TerrainUtility.IsDeepWater(terrain) ? "深水" : "浅水";
-                float depth = GetWaterDepth(map, cell);
-
-                context.ResultDetail = $"站在水面上: {terrain.label} ({depthTag}, 深度: {depth:F2}m)";
+                // 原先此处有两个只赋值、从不读取的局部变量
+                // （depthTag 中文描述与 depth 水深值），其下游消费者 context.ResultDetail 已删除，故一并清理
                 return true;
             }
 
-            context.ResultDetail = filter switch
-            {
-                WaterDepthFilter.ShallowOnly => "未站在浅水上",
-                WaterDepthFilter.DeepOnly => "未站在深水上",
-                _ => "未站在水面上"
-            };
             return false;
         }
 
@@ -410,12 +371,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (isSpecial)
                 {
-                    context.ResultDetail = $"站在特殊地形上: {terrain.label}";
                     return true;
                 }
             }
 
-            context.ResultDetail = "未站在特殊地形上";
             return false;
         }
 
@@ -478,29 +437,8 @@ namespace QING_Traits.ConditionCheckers
             return null;
         }
 
-        /// <summary>
-        /// 获取指定位置的近似水深
-        /// 基于地形的扩展信息估算
-        /// </summary>
-        private static float GetWaterDepth(Map map, IntVec3 cell)
-        {
-            TerrainDef terrain = map.terrainGrid.TerrainAt(cell);
-            
-            if (terrain == null)
-                return 0f;
-
-            // 常见水深估算
-            return terrain.defName switch
-            {
-                "WaterShallow" or "WaterOceanShallow" => 0.5f,
-                "WaterMovingShallow" => 0.6f,
-                "WaterDeep" or "WaterOceanDeep" => 2.0f,
-                "WaterMovingChestDeep" => 1.8f,
-                "MarshyTerrain" => 0.3f,
-                "Terrain_Mud" => 0.2f,
-                _ => terrain.IsWater ? 1.0f : 0f
-            };
-        }
+        // 原 GetWaterDepth(Map, IntVec3) 方法只把水深估算值返回给已删除的 context.ResultDetail，
+        // 全项目已无任何调用方，故一并删除
 
         /// <summary>
         /// 判断是否为特殊地形

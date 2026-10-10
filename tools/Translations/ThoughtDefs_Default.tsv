@@ -1,0 +1,187 @@
+# 批 14：ThoughtDefs\QING_Thoughts_Default.xml（186 条）
+QING_DWKJ_AnimalNearby.stages.0.description	Wild animals nearby! I must destroy them, or they will destroy me first!
+QING_DWKJ_AnimalNearby.stages.0.label	Fear of Wildlife
+QING_HAPPY_CBSZ.stages.0.description	Finally, a chance for a good, satisfying fight!
+QING_HAPPY_CBSZ.stages.0.label	Bare-Chested Charge
+QING_NeverCheatProsthophileHappy.stages.0.description	The techno-fusionist has gained an external part, laying new groundwork for mechanical fusion.
+QING_NeverCheatProsthophileHappy.stages.0.label	Initial Fusion
+QING_NeverCheatProsthophileHappy.stages.1.description	The techno-fusionist has gained a second external part, and is beginning to grow used to this strange sensation.
+QING_NeverCheatProsthophileHappy.stages.1.label	Advanced Fusion
+QING_NeverCheatProsthophileHappy.stages.2.description	The techno-fusionist has gained a third external part, and feels a transcendent vitality beyond organic life.
+QING_NeverCheatProsthophileHappy.stages.2.label	Machine Resonance
+QING_NeverCheatProsthophileHappy.stages.3.description	The techno-fusionist has gained a fourth external part, forming a subtle resonance with machines.
+QING_NeverCheatProsthophileHappy.stages.3.label	Resonant Mind
+QING_NeverCheatProsthophileHappy.stages.4.description	The techno-fusionist has gained a fifth external part, and is now indistinguishable from these machines.
+QING_NeverCheatProsthophileHappy.stages.4.label	One With the Machine
+QING_NeverCheatProsthophileHappy.stages.5.description	The techno-fusionist's fusion with yet more mechanical components has achieved a higher form of symbiosis!
+QING_NeverCheatProsthophileHappy.stages.5.label	Mechanical Ascension!
+QING_NoProsthetic.stages.0.description	Longs to have more technological parts
+QING_NoProsthetic.stages.0.label	Flesh and Blood
+QING_STKJ_EntityNearby.stages.0.description	Those... things are nearby! Metalhorrors, shamblers, or something worse. My skin crawls, and every cell is screaming at me to flee.
+QING_STKJ_EntityNearby.stages.0.label	Fear of Anomalous Entities
+QING_T_BTQL.stages.0.description	Not having to consider anyone else's feelings is wonderful.
+QING_T_BTQL.stages.0.label	Entertaining Oneself
+QING_T_CBSZ.stages.0.description	Maybe I dislike wearing clothes, but it doesn't matter either way.
+QING_T_CBSZ.stages.0.label	Bare-Chested Wearer Clothed
+QING_T_ceshi.stages.0.description	Test mood for "Qing's More Traits 2". If enabled by mistake, it can be turned off in the options.
+QING_T_ceshi.stages.0.label	Test Mood
+QING_T_DeepSpaceLonging.stages.0.description	The flowing river of stars, the boundless void of space - it puts the heart at ease.
+QING_T_DeepSpaceLonging.stages.0.label	Deep Space Longing
+QING_T_DGZY.stages.0.description	As an iron wall of the empire, {PAWN_nameDef} pays these trifling wounds no mind.
+QING_T_DGZY.stages.0.label	Unfazed by Pain
+QING_T_DGZY.stages.1.description	This pain reminds me of a bad past, but I will never let such things happen again.
+QING_T_DGZY.stages.1.label	Unfazed by Pain
+QING_T_DGZY.stages.2.description	My will has been tempered in blood and fire until nothing can break it - no wound can bring me down!
+QING_T_DGZY.stages.2.label	Blood-Red Glory
+QING_T_DGZY.stages.3.description	No one can bring me down now! Not an insect tide, not a sea of bodies!
+QING_T_DGZY.stages.3.label	Imperial Aegis!
+QING_T_DZSW.stages.0.description	Burdened with grand ambition, I cannot let myself falter!
+QING_T_DZSW.stages.0.label	Born to War
+QING_T_FallSensitive.stages.0.description	The autumn wind carries a touch of chill, bringing me calm and reflection.
+QING_T_FallSensitive.stages.0.label	Soughing Autumn Wind
+QING_T_GYYJ.stages.0.description	I adore the feeling of being in a cave - far better than being at home.
+QING_T_GYYJ.stages.0.label	Perfect Stratum
+QING_T_IsDay_Bad.stages.0.description	The glaring sunlight sets both body and mind on edge...
+QING_T_IsDay_Bad.stages.0.label	Blazing Sun
+QING_T_IsDay_Good.stages.0.description	Lovely sunlight, so pleasant...
+QING_T_IsDay_Good.stages.0.label	Radiant Sunshine
+QING_T_IsNight_Bad.stages.0.description	The lonely night leaves the mind uneasy.
+QING_T_IsNight_Bad.stages.0.label	Lonely Moonlit Night
+QING_T_IsNightGood.stages.0.description	The soft moonlight is so comforting. So... pleasant...
+QING_T_IsNightGood.stages.0.label	Fair as the Moon
+QING_T_KQS.stages.0.description	I have obtained a ranged weapon, and it feels so right.
+QING_T_KQS.stages.0.label	Well-Handled
+QING_T_MountainSensitive.stages.0.description	This land is sheltered by mountains, making me feel safe and at ease.
+QING_T_MountainSensitive.stages.0.label	Shelter of the Mountains
+QING_T_MountainSensitive.stages.1.description	I can feel the breath of the mountains, as if I were one with the earth.
+QING_T_MountainSensitive.stages.1.label	Breath of the Mountains
+QING_T_NearbySeaSensitive.stages.0.description	I can hear the waves breaking and feel the sea breeze, and it lifts my spirits.
+QING_T_NearbySeaSensitive.stages.0.label	Sound of the Waves
+QING_T_NZZ.stages.0.description	I prefer being outside to being cooped up indoors.
+QING_T_NZZ.stages.0.label	Fresh Air
+QING_T_QDS_NeedFood.stages.0.description	A little hungry, but I can hold out...
+QING_T_QDS_NeedFood.stages.0.label	A Little Hungry
+QING_T_QDS_NeedFood.stages.1.description	My stomach is making small protests, but for this slim waist I can endure!
+QING_T_QDS_NeedFood.stages.1.label	Stomach Growling
+QING_T_QDS_NeedFood.stages.2.description	Little stars are drifting before my eyes... though they say that is proof the fat is burning!
+QING_T_QDS_NeedFood.stages.2.label	Seeing Stars
+QING_T_QDS_NeedFood.stages.3.description	I feel like I am about to... float away... my stomach is a black hole now...
+QING_T_QDS_NeedFood.stages.3.label	Hunger Hallucinations
+QING_T_QDS_NeedFood.stages.4.description	Ah... my legs are a bit weak... that must be the sound of fat weeping!
+QING_T_QDS_NeedFood.stages.4.label	Weak Limbs
+QING_T_QDS_NeedFood.stages.5.description	My soul is floating up... I am having a conversation with the cake in the fridge...
+QING_T_QDS_NeedFood.stages.5.label	Out-of-Body Experience
+QING_T_QDS_NeedFood.stages.6.description	Everything looks like food... even the colony dog looks delicious...
+QING_T_QDS_NeedFood.stages.6.label	Atavism
+QING_T_QJBN_PrisonBarracks.stages.0.description	This communal barracks is worse than a prisoner-of-war camp - even the air tastes of mould.
+QING_T_QJBN_PrisonBarracks.stages.0.label	Dreadful Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.1.description	The conditions are crude, but at least I can hear my companions breathing.
+QING_T_QJBN_PrisonBarracks.stages.1.label	Crude Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.4.description	Neat bunks, snoring rising and falling - this is a reassuring environment.
+QING_T_QJBN_PrisonBarracks.stages.4.label	Cozy Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.5.description	The warm communal atmosphere reminds me of recruit camp - even my dreams are steady.
+QING_T_QJBN_PrisonBarracks.stages.5.label	Comfortable Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.6.description	The fine bunk beds are arranged like works of art - every night is a sleepover party!
+QING_T_QJBN_PrisonBarracks.stages.6.label	Luxurious Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.7.description	Is this really a prison? It rivals a noble school's dormitory - I would not even want to escape.
+QING_T_QJBN_PrisonBarracks.stages.7.label	Opulent Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.8.description	Every detail is flawless; the warmth of communal life has made me forget how precious freedom is.
+QING_T_QJBN_PrisonBarracks.stages.8.label	Dreamlike Prison Barracks
+QING_T_QJBN_PrisonBarracks.stages.9.description	This is the very temple of communal living! I would gladly be a prisoner here forever.
+QING_T_QJBN_PrisonBarracks.stages.9.label	Heavenly Prison Barracks
+QING_T_QJBN_SleptInBarracks.stages.0.description	Forced to spend the night in a filthy communal barracks - even breathing is full of sweat and mould.
+QING_T_QJBN_SleptInBarracks.stages.0.label	Dreadful Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.1.description	Crammed onto a crude communal bunk, at least I can feel my companions' body warmth.
+QING_T_QJBN_SleptInBarracks.stages.1.label	Crude Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.2.description	Falling asleep to rising and falling snores - this communal life is not bad at all.
+QING_T_QJBN_SleptInBarracks.stages.2.label	Ordinary Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.3.description	In the tidy communal barracks, everyone's steady breathing is like a lullaby.
+QING_T_QJBN_SleptInBarracks.stages.3.label	Comfortable Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.4.description	Warmth flows between the fine bunk beds; this sense of communal safety is irreplaceable.
+QING_T_QJBN_SleptInBarracks.stages.4.label	Cozy Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.5.description	Lying in a barracks that rivals a star hotel - even my roommates' sleep-talk seems adorable.
+QING_T_QJBN_SleptInBarracks.stages.5.label	Luxurious Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.6.description	Waking in such opulent communal surroundings, even sharing space becomes a pleasure.
+QING_T_QJBN_SleptInBarracks.stages.6.label	Opulent Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.7.description	Last night felt like a shared dream; this communal warmth makes me want to stay.
+QING_T_QJBN_SleptInBarracks.stages.7.label	Dreamlike Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.8.description	This is simply the most perfect communal sleep I have ever had - I hope every night is like this.
+QING_T_QJBN_SleptInBarracks.stages.8.label	Heavenly Communal Sleep
+QING_T_QJBN_SleptInBarracks.stages.9.description	Waking in such a perfect communal environment, even my soul feels full and content.
+QING_T_QJBN_SleptInBarracks.stages.9.label	Blissful Communal Sleep
+QING_T_QJBN_SleptInBedroom.stages.0.description	Forced to spend the night in an empty single room - the silence keeps me tossing and turning.
+QING_T_QJBN_SleptInBedroom.stages.0.label	Lonely Single Cell
+QING_T_QJBN_SleptInBedroom.stages.3.description	The room is finely furnished, but sleeping alone still feels wrong.
+QING_T_QJBN_SleptInBedroom.stages.3.label	Fine Single Cell
+QING_T_QJBN_SleptInBedroom.stages.4.description	The luxurious bedroom only magnifies the loneliness; how I wish I could hear my companions breathing.
+QING_T_QJBN_SleptInBedroom.stages.4.label	Luxurious Single Cell
+QING_T_QJBN_SleptInBedroom.stages.5.description	Lying on an opulent bed, yet unable to sleep for the lack of communal company.
+QING_T_QJBN_SleptInBedroom.stages.5.label	Opulent Solitude
+QING_T_QJBN_SleptInBedroom.stages.6.description	This room is suffocatingly perfect; without the warmth of communal life, even the finest bed is cold.
+QING_T_QJBN_SleptInBedroom.stages.6.label	Utter Solitude
+QING_T_QJBN_SleptInBedroom.stages.7.description	Such a perfect private space, yet it makes me miss the communal bunks of the barracks.
+QING_T_QJBN_SleptInBedroom.stages.7.label	Heavenly Cage
+QING_T_QJBN_SleptInBedroom.stages.8.description	It is like sleeping on a cloud, but the emptiness of solitude lingers.
+QING_T_QJBN_SleptInBedroom.stages.8.label	Dreamlike Solitude
+QING_T_QJBN_SleptInBedroom.stages.9.description	This is probably the most perfect single bedroom in the world - a shame I loathe being alone.
+QING_T_QJBN_SleptInBedroom.stages.9.label	Blissful Prison Cell
+QING_T_QX_IsMechanitor.stages.0.description	How did I sink to this...
+QING_T_QX_IsMechanitor.stages.0.label	Forced to Be a Mechanitor
+QING_T_SDZ_Reading.stages.0.description	Immersed in a sea of books, the rhythm of words brings the mind calm and contentment.
+QING_T_SDZ_Reading.stages.0.label	Peaceful Reading
+QING_T_SeaSensitive.stages.0.description	This land lies close to the ocean; I can feel the breath of the sea, and my spirits soar.
+QING_T_SeaSensitive.stages.0.label	Call of the Ocean
+QING_T_SLZ.stages.0.description	There is something inside me. I dream again of this agonizing presence, inescapable... suffocating...
+QING_T_SLZ.stages.0.label	Sleepless Dream......
+QING_T_SMZZ.stages.0.description	Feeling the breath of nature.
+QING_T_SMZZ.stages.0.label	Nature Is With Me
+QING_T_SpaceEnvironment.stages.0.description	Being in a space environment feels very comfortable.
+QING_T_SpaceEnvironment.stages.0.label	Space Environment
+QING_T_SpringSensitive.stages.0.description	Spring has come; all things revive, full of life, filling me with vigour.
+QING_T_SpringSensitive.stages.0.label	Spring Returns to the Land
+QING_T_SummerSensitive.stages.0.description	The summer sun is blazing, and it fills me with energy.
+QING_T_SummerSensitive.stages.0.label	Blazing Summer
+QING_T_SYZY.stages.0.description	Life in this cruel world demands strength.
+QING_T_SYZY.stages.0.label	Anxious
+QING_T_TJMG.stages.0.description	{PAWN_nameDef} feels searing agony!
+QING_T_TJMG.stages.0.label	Ah! What Is This?
+QING_T_TJMG.stages.1.description	{PAWN_nameDef} cannot endure pain of this magnitude!
+QING_T_TJMG.stages.1.label	Unbearable Pain
+QING_T_TJMG.stages.2.description	{PAWN_nameDef} suffers immense, indescribable agony!
+QING_T_TJMG.stages.2.label	Inexpressible Agony
+QING_T_TJMG.stages.3.description	The pain {PAWN_nameDef} feels has reached an unbearable pitch.
+QING_T_TJMG.stages.3.label	Heart-Rending Agony
+QING_T_TTYQ_NeedFood.stages.0.description	Feeling mildly hungry and in need of food.
+QING_T_TTYQ_NeedFood.stages.0.label	Mild Hunger (Minor)
+QING_T_TTYQ_NeedFood.stages.1.description	Persistent hunger is starting to affect the body.
+QING_T_TTYQ_NeedFood.stages.1.label	Mild Hunger (Severe)
+QING_T_TTYQ_NeedFood.stages.2.description	Marked hunger is beginning to scatter my focus.
+QING_T_TTYQ_NeedFood.stages.2.label	Moderate Hunger (Minor)
+QING_T_TTYQ_NeedFood.stages.3.description	My stomach cramps constantly; I urgently need food for energy.
+QING_T_TTYQ_NeedFood.stages.3.label	Moderate Hunger (Severe)
+QING_T_TTYQ_NeedFood.stages.4.description	Lack of food brings limb weakness and dizziness.
+QING_T_TTYQ_NeedFood.stages.4.label	Severe Hunger (Minor)
+QING_T_TTYQ_NeedFood.stages.5.description	Severe hunger has brought confusion and hallucinations.
+QING_T_TTYQ_NeedFood.stages.5.label	Severe Hunger (Moderate)
+QING_T_TTYQ_NeedFood.stages.6.description	A state of extreme starvation that may threaten life.
+QING_T_TTYQ_NeedFood.stages.6.label	Severe Hunger (Severe)
+QING_T_WHXM_ToxicFallout.stages.0.description	While others flee, {PAWN_nameDef} breathes deeply at the thickest of the toxic cloud. {PAWN_possessive} mutated senses read deadly toxins as sweet blossom.
+QING_T_WHXM_ToxicFallout.stages.0.label	Decayed Paradise
+QING_T_WinterSensitive.stages.0.description	The weak winter sunlight is still warm, yet it leaves me melancholy.
+QING_T_WinterSensitive.stages.0.label	Warm Winter Sun
+QING_T_WSBG.stages.0.description	A rich night life is a pleasure to me.
+QING_T_WSBG.stages.0.label	Night Life
+QING_T_XQ.stages.0.description	The pioneer walks a road no one has trodden - no need to look back, to say farewell, to confirm. The sound of footsteps itself is everything.
+QING_T_XQ.stages.0.label	The Unfinished Road
+QING_T_YYGM_Harp.stages.0.description	The harp's timbre flows like a clear spring, calming the mind.
+QING_T_YYGM_Harp.stages.0.label	Appreciating the Harp
+QING_T_YYGM_Harpsichord.stages.0.description	The harpsichord's baroque timbre carries classical elegance and precision.
+QING_T_YYGM_Harpsichord.stages.0.label	Appreciating the Harpsichord
+QING_T_YYGM_Piano.stages.0.description	The piano's rich harmony and broad range bring an unmatched musical pleasure.
+QING_T_YYGM_Piano.stages.0.label	Appreciating the Piano
+QING_T_ZRT.stages.0.description	I feel no fear of these flames at all.
+QING_T_ZRT.stages.0.label	Raging Flames
+QING_T_ZRT_Happy.stages.0.description	Holding an incendiary weapon feels wonderful.
+QING_T_ZRT_Happy.stages.0.label	Just My Style
+QING_XXKS_Indoors.stages.0.description	Being indoors puts me far more at ease.
+QING_XXKS_Indoors.stages.0.label	Shade

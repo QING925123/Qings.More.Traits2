@@ -1,4 +1,5 @@
 using QING_Traits.Utilities;
+using QING_Traits.CacheSystem;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -43,6 +44,56 @@ namespace QING_Traits
         /// 用于标识哪些Pawn是克隆体，避免特性赋予能力
         /// </summary>
         public static readonly HashSet<int> ClonePawnIDs = [];
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// 缓存管理器单例（供 CacheRegistry 通过反射发现）
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "SelfCloneMark";
+
+            public override int ItemCount => ClonePawnIDs.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 存的是本存档内的分身 Pawn ID
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：143 —— 分身标记，与其它 Pawn 级标记同组
+            /// </summary>
+            public override int ClearPriority => 143;
+
+            /// <summary>
+            /// 状态存储型：这是「该 Pawn 是分身」的标记集合，不是缓存查找结果，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空分身标记
+        ///
+        /// 为什么必须清：ClonePawnIDs 按 Pawn.thingIDNumber 记录分身身份，
+        /// 被三处 Contains 判定用来跳过能力赋予（TraitAbilityUtility:31/:134、
+        /// GameComponent_HediffExtension_能力赋予与校验:62）。
+        /// thingIDNumber 只在单个存档内唯一，读档 / 开新档后新 Pawn 撞号会被误判为分身，
+        /// 从而莫名失去本应赋予的能力。由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// </summary>
+        public static void ClearAll()
+        {
+            ClonePawnIDs.Clear();
+        }
 
         /// <summary>
         /// 获取组件属性

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 身体在受到重大伤害时会像开了闸一样涌出肾上腺素。心跳加速，血管收缩，血液中的氧气利用率飙升至极限——伤口愈合得比平时快得多。\n受到20-50点伤害时激发“肾上腺素”无惧伤痛，减少疲惫 -->
+	<QING_Hediff_Adrenaline.description>When the body takes serious damage, adrenaline pours out as though a gate had opened. The heart races, blood vessels constrict, and oxygen use in the blood spikes to its limit - wounds heal far faster than usual.\nTaking 20-50 damage triggers "Adrenaline": pain is ignored and fatigue is reduced.</QING_Hediff_Adrenaline.description>
+	<!-- EN: 肾上腺素 -->
+	<QING_Hediff_Adrenaline.label>Adrenaline</QING_Hediff_Adrenaline.label>
+	<!-- EN: 火焰带来的不是痛苦，而是狂喜，是新生。（火焰武器伤害） -->
+	<QING_Hediff_FlameReborn.description>Fire brings not pain, but ecstasy - and rebirth. (Fire weapon damage)</QING_Hediff_FlameReborn.description>
+	<!-- EN: 烈焰新生 -->
+	<QING_Hediff_FlameReborn.label>Flame Rebirth</QING_Hediff_FlameReborn.label>
+	<!-- EN: 性格坚强，意志坚定，不屈不挠，在面对困难和压力面前保持坚定和勇敢。 -->
+	<QING_Hediff_Fortitude.description>A strong character and an unyielding will - staying firm and brave in the face of hardship and pressure.</QING_Hediff_Fortitude.description>
+	<!-- EN: 刚毅 -->
+	<QING_Hediff_Fortitude.label>Fortitude</QING_Hediff_Fortitude.label>
+	<!-- EN: 体表生长出锐利的尖刺，任何胆敢攻击你的敌人都会被尖刺扎伤。 -->
+	<QING_Hediff_Ironmane.description>Sharp spines grow from the body; any enemy who dares attack you is stabbed by them.</QING_Hediff_Ironmane.description>
+	<!-- EN: 铁鬃 -->
+	<QING_Hediff_Ironmane.label>Iron Bristles</QING_Hediff_Ironmane.label>
+	<!-- EN: 来自爆炸羊的特殊血液，会在承受猛烈一击时，以自身为中心震开小型范围爆炸，同时进入愤怒的状态。 -->
+	<QING_Hediff_LambsBlood.description>Special blood from a boomalope. When struck by a heavy blow, it detonates a small explosion centred on the bearer while sending them into a rage.</QING_Hediff_LambsBlood.description>
+	<!-- EN: 羊羔血 -->
+	<QING_Hediff_LambsBlood.label>Lamb's Blood</QING_Hediff_LambsBlood.label>
+	<!-- EN: 载荷晶体在破裂时会释放纳米物质，受伤时立刻回复15点生命值、并自动治疗伤口,并进入虚弱一小段时间。 -->
+	<QING_Hediff_PayloadCrystal.description>The payload crystal releases nanomaterials when it cracks; on injury it immediately restores 15 health, automatically tends the wound, and leaves the bearer weakened for a short time.</QING_Hediff_PayloadCrystal.description>
+	<!-- EN: 载荷晶体 -->
+	<QING_Hediff_PayloadCrystal.label>Payload Crystal</QING_Hediff_PayloadCrystal.label>
+	<!-- EN: 一套嵌入皮下的纳米相位场发生器正在待机。当单次承受的伤害超过15点，系统将自动激活修复协议。在此基础上，每额外受到1点伤害“偏析修复”持续时间延长1s。 -->
+	<QING_Hediff_PhaseSegregation.description>A subcutaneous nano phase-field generator stands by. When a single hit exceeds 15 damage, the system automatically activates its repair protocol. On top of that, every 1 point of extra damage taken extends the duration of "Segregation Repair" by 1s.</QING_Hediff_PhaseSegregation.description>
+	<!-- EN: 相位偏析 -->
+	<QING_Hediff_PhaseSegregation.label>Phase Segregation</QING_Hediff_PhaseSegregation.label>
+	<!-- EN: 全身的灵能符文构成了一道无形的屏障契约。当承受超过20点的单次伤害时，符文将自行撕裂虚空，召唤血灵护盾。契约之力正在衰减——剩余次数刻在此人的骨骼上，每一次触发都伴随着一根肋骨碎裂的声音。 -->
+	<QING_Hediff_SoulArmor.description>Psychic runes across the body form an invisible barrier pact. When a single hit exceeds 20 damage, the runes tear open the void of their own accord and summon a blood soul shield. The pact's power is waning - the remaining charges are carved into this person's bones, and each trigger comes with the sound of a rib cracking.</QING_Hediff_SoulArmor.description>
+	<!-- EN: 铸魂甲衣 -->
+	<QING_Hediff_SoulArmor.label>Soul-Forged Armour</QING_Hediff_SoulArmor.label>
+	<!-- EN: 一个蕴含着特殊毒素的腺体，任何攻击你的敌人都将被逐渐被毒素侵蚀。 -->
+	<QING_Hediff_VenomGland.description>A gland holding a special toxin; any enemy who attacks you is gradually eroded by the poison.</QING_Hediff_VenomGland.description>
+	<!-- EN: 毒腺 -->
+	<QING_Hediff_VenomGland.label>Venom Gland</QING_Hediff_VenomGland.label>
+</LanguageData>

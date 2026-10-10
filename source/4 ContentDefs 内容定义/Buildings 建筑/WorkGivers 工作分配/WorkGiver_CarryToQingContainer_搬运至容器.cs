@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace QING_Traits
 {
@@ -23,6 +24,44 @@ namespace QING_Traits
     /// </summary>
     public abstract class WorkGiver_CarryToQingContainer : WorkGiver_CarryToBuilding
     {
+        /// <summary>
+        /// 允许从任意方向接近容器建筑。
+        ///
+        /// 原版 WorkGiver_CarryToBuilding 固定使用 PathEndMode.InteractionCell，
+        /// 会要求搬运工必须能到达建筑的操作点；这里改为 Touch（任意相邻格即可），
+        /// 与 JobDriver_CarryToBuilding 的自由进入补丁保持一致。
+        /// </summary>
+        public override PathEndMode PathEndMode => PathEndMode.Touch;
+
+        /// <summary>
+        /// 重写可达性判定：逻辑与原版 WorkGiver_CarryToBuilding.HasJobOnThing 完全一致，
+        /// 仅把"检查能否到达操作点"改为"检查能否到达任意相邻格"（PathEndMode.Touch）。
+        /// </summary>
+        public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
+        {
+            // 与原版的唯一差异：InteractionCell → Touch
+            if (!pawn.CanReserveAndReach(t, PathEndMode.Touch, Danger.Deadly, 1, -1, null, forced))
+            {
+                return false;
+            }
+            if (pawn.Map.designationManager.DesignationOn(t, DesignationDefOf.Deconstruct) != null)
+            {
+                return false;
+            }
+            if (t is not Building_Enterable { SelectedPawn: var selectedPawn } building_Enterable)
+            {
+                return false;
+            }
+            if (selectedPawn == null || selectedPawn.Map != pawn.Map || !building_Enterable.CanAcceptPawn(selectedPawn))
+            {
+                return false;
+            }
+            if (selectedPawn.IsPrisonerOfColony || selectedPawn.Downed || !selectedPawn.health.capacities.CapableOf(PawnCapacityDefOf.Moving) || (def.workType != null && selectedPawn.WorkTypeIsDisabled(def.workType)))
+            {
+                return pawn.CanReserveAndReach(selectedPawn, PathEndMode.OnCell, Danger.Deadly, 1, -1, null, forced);
+            }
+            return false;
+        }
     }
 
     /// <summary> 生体发电机 - 搬运已选中的殖民者 / 囚犯 / 奴隶入仓 </summary>

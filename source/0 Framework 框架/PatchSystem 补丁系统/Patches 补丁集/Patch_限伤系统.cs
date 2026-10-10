@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -24,6 +25,7 @@ namespace QING_Traits.Patches
     /// → 保证「多个限伤Comp叠加」结果唯一，不依赖遍历顺序
     /// </summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.PreApplyDamage))]
+    [QingPatchOwner("Combat")]
     public static class Patch_限伤系统
     {
         [HarmonyPriority(Priority.Last)]

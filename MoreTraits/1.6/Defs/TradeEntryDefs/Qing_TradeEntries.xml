@@ -216,6 +216,17 @@
     <tab>Other</tab>
   </QING_Traits.QING_TradeEntryDef>
 
+  <!-- 分子重组枪 - 抽取目标全部特性并永久移除目标，二次使用注入特性后销毁 -->
+  <QING_Traits.QING_TradeEntryDef>
+    <defName>QING_Trade_MolecularReassemblyGun</defName>
+    <label>兑换分子重组枪</label>
+    <thingToReceive>QING_MolecularReassemblyGun</thingToReceive>
+    <receiveCount>1</receiveCount>
+    <traitDataCost>600</traitDataCost>
+    <advancedDataCost>200</advancedDataCost>
+    <tab>Other</tab>
+  </QING_Traits.QING_TradeEntryDef>
+
 
 
 </Defs>

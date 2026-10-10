@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThoughtDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 骗人的...骗人的！！骗人的！！！！骗人的！！！！ {0} 怎么可能会死？ {0} 答应过要永远陪在 {1} 身边的...说谎的人要吞一千根针哦？啊...但是 {0} 已经死了呢...那 {1} 也没有存在的意义了吧？不过没关系... {1} 会把 {0} 找回来的...无论用什么方式...把骨头挖出来也好...把灵魂锁在 {1} 身体里也好... {0} 永远是 {1} 的...即使是死亡，也不能把 {0} 从 {1} 身边带走... -->
+	<QING_BJ_Grief.stages.0.description>Lies... lies!! Lies!!!! Lies!!!!! How could {0} possibly die? {0} promised to stay by {1}'s side forever... liars must swallow a thousand needles, you know? Ah... but {0} is already dead... then {1} has no reason to exist either, right? But it is fine... {1} will bring {0} back... by any means... digging out the bones... locking the soul inside {1}'s body... {0} will always be {1}'s... not even death can take {0} away from {1}...</QING_BJ_Grief.stages.0.description>
+	<!-- EN: 把{0}还给我... -->
+	<QING_BJ_Grief.stages.0.label>Give {0} Back to Me...</QING_BJ_Grief.stages.0.label>
+	<!-- EN: 虽然话很刻薄，但意外地有些道理... -->
+	<QING_DS_SarcasticComment.stages.0.description>The words are harsh, but unexpectedly there is some truth to them...</QING_DS_SarcasticComment.stages.0.description>
+	<!-- EN: 辛辣的言辞 -->
+	<QING_DS_SarcasticComment.stages.0.label>Biting Words</QING_DS_SarcasticComment.stages.0.label>
+	<!-- EN: 被人侮辱嘲讽让我感到很非常难受。 -->
+	<QING_DS_Taunted.stages.0.description>Being insulted and mocked makes me feel truly awful.</QING_DS_Taunted.stages.0.description>
+	<!-- EN: 被人侮辱嘲讽 -->
+	<QING_DS_Taunted.stages.0.label>Insulted</QING_DS_Taunted.stages.0.label>
+	<!-- EN: 被人无情嘲讽让我感到很受伤。 -->
+	<QING_DS_TauntedMood.stages.0.description>I've been directly insulted! What an awful person!</QING_DS_TauntedMood.stages.0.description>
+	<!-- EN: 被人嘲讽 -->
+	<QING_DS_TauntedMood.stages.0.label>Insulted</QING_DS_TauntedMood.stages.0.label>
+	<!-- EN: 挖苦别人让我感觉很开心。 -->
+	<QING_DS_TauntJoy.stages.0.description>Mocking others makes me feel so good.</QING_DS_TauntJoy.stages.0.description>
+	<!-- EN: 挖苦别人 -->
+	<QING_DS_TauntJoy.stages.0.label>Mocking Others</QING_DS_TauntJoy.stages.0.label>
+	<!-- EN: 献祭仪式取得了空前的成功！虚空本身都在颤抖！被献祭者的灵魂被彻底吞噬，而作为回报——一笔惊人的财富以白银的形式降临在我们面前！这是来自深渊的馈赠！ -->
+	<QING_GloriousHumanSacrifice.stages.0.description>The sacrifice ritual was an unprecedented success! The void itself trembles! The offered one's soul was utterly devoured, and in return - a stunning fortune descended upon us in the form of silver! This is a gift from the abyss!</QING_GloriousHumanSacrifice.stages.0.description>
+	<!-- EN: 辉煌的献祭 -->
+	<QING_GloriousHumanSacrifice.stages.0.label>Glorious Sacrifice</QING_GloriousHumanSacrifice.stages.0.label>
+	<!-- EN: 献祭仪式成功完成！虚空的怒火平息了，被献祭者的生命力量化为了大量白银倾泻而下。这是一种令人战栗的力量。 -->
+	<QING_GoodHumanSacrifice.stages.0.description>The sacrifice ritual was completed successfully! The void's wrath has subsided, and the offered one's life force poured down as a great quantity of silver. This is a chilling power.</QING_GoodHumanSacrifice.stages.0.description>
+	<!-- EN: 成功的献祭 -->
+	<QING_GoodHumanSacrifice.stages.0.label>Successful Sacrifice</QING_GoodHumanSacrifice.stages.0.label>
+	<!-- EN: 献祭仪式勉强完成了，但虚空似乎对此毫无兴趣。白银的产出少得可怜，感觉这次献祭毫无意义。 -->
+	<QING_LacklusterHumanSacrifice.stages.0.description>The sacrifice ritual barely completed, but the void seemed utterly uninterested. The silver yield was pitiful - it felt as though this sacrifice was pointless.</QING_LacklusterHumanSacrifice.stages.0.description>
+	<!-- EN: 平庸的献祭 -->
+	<QING_LacklusterHumanSacrifice.stages.0.label>Mediocre Sacrifice</QING_LacklusterHumanSacrifice.stages.0.label>
+	<!-- EN: 这杯酒的口感真是美妙绝伦！每一滴都蕴含着酿酒师的匠心与岁月的沉淀，让我陶醉不已。 -->
+	<QING_LT_TastingWine.stages.0.description>The taste of this wine is simply exquisite! Every drop holds the winemaker's craft and the settling of years, leaving me enchanted.</QING_LT_TastingWine.stages.0.description>
+	<!-- EN: 品味美酒 -->
+	<QING_LT_TastingWine.stages.0.label>Savour the Wine</QING_LT_TastingWine.stages.0.label>
+	<!-- EN: 又一个异常实体被消灭了。我的双手天生就是为了处理这些实体而存在的。 -->
+	<QING_LTBS_KilledEntity.stages.0.description>Another anomalous entity destroyed. My hands were born to deal with these entities.</QING_LTBS_KilledEntity.stages.0.description>
+	<!-- EN: 捕杀实体！ -->
+	<QING_LTBS_KilledEntity.stages.0.label>Entity Hunt!</QING_LTBS_KilledEntity.stages.0.label>
+	<!-- EN: 经过专业的心理引导与深层安抚后，内心获得了前所未有的宁静与稳定。那些曾经困扰我的焦虑和恐惧仿佛被温柔地抚平了。 -->
+	<QING_PsychicInterventionCalm.stages.0.description>After professional psychic guidance and deep reassurance, my inner self has found an unprecedented calm and stability. The anxieties and fears that once troubled me seem gently smoothed away.</QING_PsychicInterventionCalm.stages.0.description>
+	<!-- EN: 心理平静 -->
+	<QING_PsychicInterventionCalm.stages.0.label>Inner Calm</QING_PsychicInterventionCalm.stages.0.label>
+	<!-- EN: 没有肉的日子简直难以忍受！ -->
+	<QING_RSZY_AteBad.stages.0.description>Days without meat are simply unbearable!</QING_RSZY_AteBad.stages.0.description>
+	<!-- EN: 被迫食素 -->
+	<QING_RSZY_AteBad.stages.0.label>Forced Vegetarianism</QING_RSZY_AteBad.stages.0.label>
+	<!-- EN: 肉食才是真正的美味！ -->
+	<QING_RSZY_AteGood.stages.0.description>Meat is the only true delicacy!</QING_RSZY_AteGood.stages.0.description>
+	<!-- EN: 合胃口的肉食 -->
+	<QING_RSZY_AteGood.stages.0.label>Satisfying Meat</QING_RSZY_AteGood.stages.0.label>
+	<!-- EN: 看到手术器械和医疗手法在他人身上操作，让我想起了那些在屠宰场一样殖民地的可怕的记忆。 -->
+	<QING_SSKJ_SurgeryOther.stages.0.description>Seeing surgical instruments and medical procedures worked on another person reminds me of those terrifying memories from the slaughterhouse-like colony.</QING_SSKJ_SurgeryOther.stages.0.description>
+	<!-- EN: 目睹手术 -->
+	<QING_SSKJ_SurgeryOther.stages.0.label>Witnessing Surgery</QING_SSKJ_SurgeryOther.stages.0.label>
+	<!-- EN: 那冰冷的手术器械触碰到我的皮肤时，我仿佛又回到了那个屠宰场一样的殖民地...恐惧像潮水般淹没了我。 -->
+	<QING_SSKJ_SurgerySelf.stages.0.description>When that cold surgical instrument touched my skin, I felt as if I were back in that slaughterhouse of a colony... fear flooded over me like a tide.</QING_SSKJ_SurgerySelf.stages.0.description>
+	<!-- EN: 手术的噩梦 -->
+	<QING_SSKJ_SurgerySelf.stages.0.label>Surgical Nightmare</QING_SSKJ_SurgerySelf.stages.0.label>
+	<!-- EN: 我吃了肉…这让我感到恶心和愧疚。 -->
+	<QING_SSZY_AteBad.stages.0.description>I ate meat... it makes me feel sick and guilty.</QING_SSZY_AteBad.stages.0.description>
+	<!-- EN: 被迫食荤 -->
+	<QING_SSZY_AteBad.stages.0.label>Forced to Eat Meat</QING_SSZY_AteBad.stages.0.label>
+	<!-- EN: 素食让我身心舒畅！ -->
+	<QING_SSZY_AteGood.stages.0.description>Vegetarian food puts both my body and mind at ease!</QING_SSZY_AteGood.stages.0.description>
+	<!-- EN: 合胃口的素食 -->
+	<QING_SSZY_AteGood.stages.0.label>Satisfying Vegetarian Food</QING_SSZY_AteGood.stages.0.label>
+	<!-- EN: 与同伴的交流让这个寒冷的世界变得温暖起来。 -->
+	<QING_T_WarmColony.stages.0.description>Talking with companions makes this cold world feel warm.</QING_T_WarmColony.stages.0.description>
+	<!-- EN: 温暖的殖民地 -->
+	<QING_T_WarmColony.stages.0.label>Warm Colony</QING_T_WarmColony.stages.0.label>
+	<!-- EN: 被热心的同伴真诚关怀后，心中涌起一股暖意。 -->
+	<QING_T_WarmHeart.stages.0.description>After sincere care from a warm-hearted companion, warmth wells up in my heart.</QING_T_WarmHeart.stages.0.description>
+	<!-- EN: 被热心肠关怀 -->
+	<QING_T_WarmHeart.stages.0.label>Cared For by a Warm Heart</QING_T_WarmHeart.stages.0.label>
+	<!-- EN: 感受到威胁的逼近，来了…终于来了！他们带着火焰与秩序降临，要将这丑陋的殖民地彻底净化。多么美妙的毁灭前奏... -->
+	<QING_T_YLGQ_ThreatExcitement.stages.0.description>I sense the threat approaching - it comes... at last it comes! They descend with fire and order, to purify this ugly colony utterly. What a magnificent prelude to destruction...</QING_T_YLGQ_ThreatExcitement.stages.0.description>
+	<!-- EN: 天兵下凡！ -->
+	<QING_T_YLGQ_ThreatExcitement.stages.0.label>Heavenly Host Descends!</QING_T_YLGQ_ThreatExcitement.stages.0.label>
+	<!-- EN: 献祭仪式彻底失败了。{PAWN_pronoun}在祭坛前拼命挣扎，虚空似乎完全拒绝了我们的供品……这一切都太可怕了。 -->
+	<QING_TerribleHumanSacrifice.stages.0.description>The sacrifice ritual failed utterly. {PAWN_pronoun} struggled desperately before the altar, and the void seemed to reject our offering entirely... it was all too terrible.</QING_TerribleHumanSacrifice.stages.0.description>
+	<!-- EN: 糟糕的献祭 -->
+	<QING_TerribleHumanSacrifice.stages.0.label>Dreadful Sacrifice</QING_TerribleHumanSacrifice.stages.0.label>
+	<!-- EN: 侍奉亡者的灵魂终归天国，这让我们宽慰许多。 -->
+	<QING_Thought_DeathWish.stages.0.description>The soul that served the dead has returned to heaven at last; that comforts us greatly.</QING_Thought_DeathWish.stages.0.description>
+	<!-- EN: 死亡之愿 -->
+	<QING_Thought_DeathWish.stages.0.label>Death Wish</QING_Thought_DeathWish.stages.0.label>
+	<!-- EN: 在仪式中找到了新的信仰寄托，内心充满了希望与力量——虽然这份虔诚能持续多久，连{PAWN_nameDef}自己心里都没底。 -->
+	<QING_Thought_NewFaith.stages.0.description>Finding a new anchor of faith in the ritual fills the heart with hope and strength - though how long this devotion will last, even {PAWN_nameDef} has no idea.</QING_Thought_NewFaith.stages.0.description>
+	<!-- EN: 新的信仰 -->
+	<QING_Thought_NewFaith.stages.0.label>New Faith</QING_Thought_NewFaith.stages.0.label>
+	<!-- EN: {PAWN_nameDef}的献祭是如此的宏大壮美，让每个人都流连忘返。 -->
+	<QING_Thought_PerfectConclusion.stages.0.description>{PAWN_nameDef}'s sacrifice was so grand and magnificent that everyone lingered, unable to look away.</QING_Thought_PerfectConclusion.stages.0.description>
+	<!-- EN: 完美落幕 -->
+	<QING_Thought_PerfectConclusion.stages.0.label>Flawless Curtain Call</QING_Thought_PerfectConclusion.stages.0.label>
+	<!-- EN: 任务失败让我陷入深深的自我怀疑，仿佛失去了人生的意义。 -->
+	<QING_Thought_QuestFailure.stages.0.description>The quest's failure plunges me into deep self-doubt, as if I have lost the meaning of life.</QING_Thought_QuestFailure.stages.0.description>
+	<!-- EN: 任务失败的沮丧 -->
+	<QING_Thought_QuestFailure.stages.0.label>Quest Failure Despair</QING_Thought_QuestFailure.stages.0.label>
+	<!-- EN: 完成任务带来的成就感让我感到无比兴奋，仿佛获得了新的生命动力。 -->
+	<QING_Thought_QuestSuccess.stages.0.description>The sense of achievement from completing the quest excites me immensely, as if I have gained a new drive for life.</QING_Thought_QuestSuccess.stages.0.description>
+	<!-- EN: 任务成功的喜悦 -->
+	<QING_Thought_QuestSuccess.stages.0.label>Quest Success Joy</QING_Thought_QuestSuccess.stages.0.label>
+	<!-- EN: 好痛……伤口还在隐隐作痛。 -->
+	<QING_Thought_RecentlyInjured.stages.0.description>It hurts... the wound still throbs.</QING_Thought_RecentlyInjured.stages.0.description>
+	<!-- EN: 刚受了伤 -->
+	<QING_Thought_RecentlyInjured.stages.0.label>Recently Injured</QING_Thought_RecentlyInjured.stages.0.label>
+	<!-- EN: 在仪式中感到一种难以言喻的不安，仿佛周围的每个人都在审视我……这种焦虑感如影随形。 -->
+	<QING_Thought_RitualAnxiety.stages.0.description>An indescribable unease during the ritual, as if everyone around is scrutinising me... this anxiety follows me everywhere.</QING_Thought_RitualAnxiety.stages.0.description>
+	<!-- EN: 仪式中的焦虑 -->
+	<QING_Thought_RitualAnxiety.stages.0.label>Ritual Anxiety</QING_Thought_RitualAnxiety.stages.0.label>
+	<!-- EN: 又完成了一笔交易！这种讨价还价、互利互惠的感觉真是太棒了。 -->
+	<QING_WZZY_TradeJoy.stages.0.description>Another deal closed! This haggling and mutual benefit feels wonderful.</QING_WZZY_TradeJoy.stages.0.description>
+	<!-- EN: 交易快感 -->
+	<QING_WZZY_TradeJoy.stages.0.label>Trade Thrill</QING_WZZY_TradeJoy.stages.0.label>
+	<!-- EN: 这罪恶感太沉重了...为什么要让我做这种事？ -->
+	<QING_XCSR_KilledHuman.stages.0.description>This guilt is too heavy... why was I made to do such a thing?</QING_XCSR_KilledHuman.stages.0.description>
+	<!-- EN: 夺走生命 -->
+	<QING_XCSR_KilledHuman.stages.0.label>Taking a Life</QING_XCSR_KilledHuman.stages.0.label>
+
+	<!-- ===================================================================
+	     以下键在源 Def XML 里找不到对应节点，属于人工补充的既有内容，
+	     由脚本原样保留。确认不再需要后再手工删除。
+	     =================================================================== -->
+	<QING_DS_TauntJoy.label>Mocking Others</QING_DS_TauntJoy.label>
+	<QING_DS_Taunted.label>Insulted</QING_DS_Taunted.label>
+	<QING_DS_TauntedMood.label>Insulted</QING_DS_TauntedMood.label>
+	<QING_TraitMacroScannerMood.label>Macro-scan resonance</QING_TraitMacroScannerMood.label>
+</LanguageData>

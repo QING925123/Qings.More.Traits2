@@ -2,12 +2,14 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using QING_Traits.EventSystem;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
     public static class Patch_职位晋升钩子
     {
         [HarmonyPatch(typeof(Pawn_RoyaltyTracker), "OnPostTitleChanged")]
+        [QingPatchOwner("Event")]
         public static class Patch_OnPostTitleChanged_Postfix
         {
             private static void Postfix(Pawn_RoyaltyTracker __instance, 

@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -9,7 +9,11 @@ namespace QING_Traits.Patches
     {
         static Patch_伤害乘数()
         {
-            Harmony harmony = new("rimworld.qing.traits.damagefactors");
+            // 直接从总线取主干通道实例。
+            // 历史上这里自建 Harmony("rimworld.qing.traits.damagefactors")，命名前缀不符合
+            // Q.M.Patch.* 规范，且卸载时要单独点名；现已迁回主干——
+            // 补丁行为一字未改，只是归属与卸载粒度统一到了总线。
+            Harmony harmony = QING_Traits.PatchSystem.PatchRegistry.MainHarmony;
             
             // 对建筑造成的伤害乘数补丁
             harmony.Patch(

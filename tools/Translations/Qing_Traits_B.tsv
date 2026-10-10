@@ -1,0 +1,56 @@
+# TraitDef 英文翻译 —— 源文件 MoreTraits/1.6/Languages/English/DefInjected/TraitDefs/Qing_Traits_B.xml
+# 格式：翻译键 <TAB> 英文译文
+# 约定：{PAWN_nameDef}/{PAWN_possessive}/{PAWN_pronoun} 与 [PAWN_xxx] 都是游戏占位符，原样保留；
+#       \n\n 是字面换行转义，<color=#00FF00>…</color> 是富文本，均原样保留。
+QING_BXBF.degreeDatas.0.description	{PAWN_nameDef}'s kitchen is a biolab, and the stains on {PAWN_possessive} apron have grown into an ecosystem of their own. When {PAWN_pronoun} serves a meal, people always find a little surprise in it — last week's fingernail clippings, or yesterday's hair sample.
+QING_BXBF.degreeDatas.0.label	Slovenly
+QING_BZ.degreeDatas.0.description	[PAWN_nameDef] always learns things half a beat behind everyone else. Complex procedures slip away moments after being taught, and yesterday's instructions must be repeated today. It isn't laziness — information just doesn't stick, like water poured into a leaky bucket.
+QING_BZ.degreeDatas.0.label	Clumsy
+QING_CSYJ.degreeDatas.0.description	[PAWN_nameDef] survived a brutal war, and is now painfully sensitive to the sound of gunfire and the smell of propellant.\n\n<color=#00FF00> - May panic during combat</color>
+QING_CSYJ.degreeDatas.0.label	Shell Shocked
+QING_CWNG.degreeDatas.0.description	{PAWN_nameDef} is filthy and has no interest whatsoever in cleaning up, a habit that earns constant complaints. {PAWN_nameDef} also generates far more filth than anyone else.
+QING_CWNG.degreeDatas.0.label	Filth Magnet
+QING_CZLY.degreeDatas.0.description	[PAWN_nameDef] is nearly obsessive about where {PAWN_pronoun} eats. Squatting on the ground, leaning against a wall, or standing in a cold wind to force down a meal is unbearable — that isn't eating, that's merely surviving. A clean table and a steady chair are, to {PAWN_pronoun}, the minimum dignity a person should keep.\n\n<color=#00FF00> - Mood penalty for eating without a table is five times worse</color>
+QING_CZLY.degreeDatas.0.label	Table Manners
+QING_DQP.degreeDatas.0.description	[PAWN_nameDef]'s fingers seem blessed by some ancestral grave-robber's charm, forever straying toward other people's purses. Late at night, a few coins that don't belong to {PAWN_pronoun} tend to turn up in {PAWN_possessive} bedroll — and the victims can never work out why, in a colony this wealthy, they still can't afford a single lavish meal.\n\n<color=#00FF00> - Occasionally steals silver from the colony</color>
+QING_DQP.degreeDatas.0.label	Kleptomaniac
+QING_DXG.degreeDatas.0.description	[PAWN_nameDef]'s knees turn to jelly at the sound of an alarm. Normally {PAWN_pronoun} is fine, but the moment {PAWN_pronoun} is drafted into danger, {PAWN_possessive} legs stop obeying — can't run fast, can't run far. {PAWN_pronoun} knows how shameful it looks, and still can't help it.\n\n<color=#00FF00>【Status】\n - Legs give out when drafted</color>
+QING_DXG.degreeDatas.0.label	Coward
+QING_FYCD.degreeDatas.0.description	{PAWN_nameDef}'s nerve signals travel at an agonizing crawl — it takes a full three seconds to notice {PAWN_pronoun} has been slapped. That innate slowness makes {PAWN_pronoun} the eternal target of pranks: by the time {PAWN_nameDef} finally protests, the prankster has long since laughed and walked away.\n\n<color=#00FF00> - Many sensations are delayed or not felt at all</color>
+QING_FYCD.degreeDatas.0.label	Sluggish Reflexes
+QING_GBZY.degreeDatas.0.description	{PAWN_nameDef} treats all advice as noise, and the arrogance radiating from {PAWN_possessive} decisions is nearly a physical barrier. When the team falls into crisis, {PAWN_pronoun} keeps stubbornly executing a plan riddled with holes — a pigheadedness that is both infuriating and strangely awe-inspiring.
+QING_GBZY.degreeDatas.0.label	Obstinate
+QING_JPLJ.degreeDatas.0.description	{PAWN_nameDef}'s muscle fibers play host to microscopic mechanical worms. They devour fatigue compounds while draining {PAWN_possessive} life force. This strange symbiosis lets {PAWN_pronoun} burst into astonishing productivity for short stretches — but the collapse that follows drops {PAWN_nameDef} like a puppet with its strings cut.
+QING_JPLJ.degreeDatas.0.label	Easily Exhausted
+QING_JS.degreeDatas.0.description	[PAWN_nameDef] has an inexplicable aversion to water. Streams, shallows, puddles after rain — anywhere the water passes the ankle, {PAWN_possessive} steps immediately turn heavy, and {PAWN_pronoun} would rather take a long detour than wade through. Forced into water, {PAWN_pronoun} spends the whole crossing with shoulders clenched and takes a long while to recover on dry land.\n\n<color=#00FF00>【Status】\n - Movement speed drops sharply in shallow water; pathfinding avoids shallows. Wetness still applies.</color>
+QING_JS.degreeDatas.0.label	Aquaphobic
+QING_JXKJ.degreeDatas.0.description	[PAWN_nameDef] harbors a bone-deep terror of mechanoids. The faintest whine of a mechanical joint or the red flicker of a sensor is enough to send {PAWN_possessive} heart racing and palms sweating.\n\n<color=#00FF00>【Status】\n - Stats reduced when mechanoids are nearby (15 tiles)</color>
+QING_JXKJ.degreeDatas.0.label	Mechanophobia
+QING_KJST.degreeDatas.0.description	[PAWN_nameDef] suffers from a rare neurological spatial-perception disorder. {PAWN_pronoun} struggles to judge the true position and motion of mid- to long-range targets, throwing {PAWN_possessive} aim badly off and sharply reducing effective range with ranged weapons.
+QING_KJST.degreeDatas.0.label	Spatial Disorientation
+QING_MBSD.degreeDatas.0.description	To {PAWN_nameDef}, written words writhe into crawling ants. {PAWN_possessive} reading disorder turns even the simplest manual into gibberish. Fortunately the colony has no shortage of work that requires no thinking — by the time {PAWN_pronoun} mixed up poison and nutrient paste for the thousandth time, everyone had learned to label every container with pictures.
+QING_MBSD.degreeDatas.0.label	Illiterate
+QING_MYQX.degreeDatas.0.description	{PAWN_nameDef}'s lymphatic system is riddled with hollows left by a strange childhood illness. The slightest breeze sets off {PAWN_possessive} immune alarms. When plague strikes, {PAWN_pronoun} is always the first to fall and the last to recover — the pathogens that keep mutating inside {PAWN_nameDef} baffle even medical AIs.
+QING_MYQX.degreeDatas.0.label	Immunodeficiency
+QING_QSGM.degreeDatas.0.description	{PAWN_nameDef}'s appearance makes people recoil on instinct — {PAWN_possessive} skin is covered in suspicious patches, and a whole dynasty of fleas lives in {PAWN_possessive} hair. Even the mangiest stray dog tucks its tail and flees when {PAWN_pronoun} comes near.
+QING_QSGM.degreeDatas.0.label	Grubby
+QING_QYBY.degreeDatas.0.description	{PAWN_nameDef}'s wounds develop into chronic conditions on their own. {PAWN_possessive} immune system seems to have deleted the recovery routine. The medics have given up treating {PAWN_pronoun} and instead built a separate warehouse for {PAWN_possessive} medical records — after all, a scratch can rot into gangrene that demands amputation.
+QING_QYBY.degreeDatas.0.label	Festering Wounds
+QING_RZ.degreeDatas.0.description	[PAWN_nameDef]'s head seems to be solid — most knowledge poured in leaks straight back out. Reading is torture and arithmetic is hopeless chaos. Yet {PAWN_pronoun} lives light: worries simply can't stay in {PAWN_possessive} head.\n\n<color=#00FF00>【Status】\n - Dementia</color>
+QING_RZ.degreeDatas.0.label	Simple-Minded
+QING_SCBQ.degreeDatas.0.description	{PAWN_nameDef} weeps at the wheat fields during harvest. {PAWN_possessive} melancholia runs so deep that even a rusting mechanoid can trigger an existential crisis. While others celebrate, {PAWN_pronoun} sits in a corner composing sonnets on the impermanence of life.\n\n<color=#00FF00> - Mood resets to zero every 30 mtb days</color>
+QING_SCBQ.degreeDatas.0.label	Melancholic
+QING_SSKJ.degreeDatas.0.description	[PAWN_nameDef] recently escaped from a colony that was little more than a slaughterhouse. Behind its calm surface, every wanderer who stumbled in was dismembered, sorted, and reused — {PAWN_pronoun} is one of the few who crawled out of that pile of meat, but never out of the memory. Now the cold glint of any surgical instrument throws {PAWN_pronoun} back into that blood-soaked shed: heart pounding, cold sweat soaking {PAWN_possessive} back.\n\n<color=#00FF00> - Fearful of surgery and medical treatment</color>
+QING_SSKJ.degreeDatas.0.label	Scalpel Phobia
+QING_STBQ.degreeDatas.0.description	{PAWN_nameDef} regards labor as the most detestable of torments — even tying {PAWN_possessive} own shoes is a task for an attendant. When the colony works together, {PAWN_pronoun} hides in the shade, elegantly dabbing nonexistent sweat from a pampered brow. This also weakens {PAWN_nameDef}'s immune system, leaving {PAWN_pronoun} easy prey for disease.
+QING_STBQ.degreeDatas.0.label	Pampered
+QING_TBKR.degreeDatas.0.description	{PAWN_nameDef}'s pain receptors are absurdly sensitive — a paper cut is wailed over as a mortal wound. The infirmary keeps a tenfold-diluted analgesic on hand just for {PAWN_pronoun}, because to {PAWN_nameDef} a blood draw rivals an amputation.\n\n<color=#00FF00> - Feels pain far more acutely</color>
+QING_TBKR.degreeDatas.0.label	Pain Intolerant
+QING_TYZA.degreeDatas.0.description	{PAWN_nameDef}'s throat muscles coordinate poorly — every mouthful has to be swallowed several times. What should be a simple meal feels to {PAWN_pronoun} like performing a difficult gymnastics routine.\n\n<color=#00FF00> - Food tastes like wax; little pleasure is gained from eating</color>
+QING_TYZA.degreeDatas.0.label	Dysphagia
+QING_WSHD.degreeDatas.0.description	{PAWN_nameDef} has always been a hothouse flower — unable to bear the blazing sun or the winter wind, and comfortable only indoors where temperature and humidity stay constant.
+QING_WSHD.degreeDatas.0.label	Hothouse Flower
+QING_XCSR.degreeDatas.0.description	Every nerve in {PAWN_nameDef} seems wired to some moral code. When forced to take a life, {PAWN_possessive} brain releases an abnormal surge of pain signals, equivalent in intensity to third-degree burns — letting {PAWN_pronoun} experience the victim's final moments firsthand. The colony medical log notes that even in self-defense, {PAWN_nameDef} requires weeks of psychological intervention afterward.\n\n<color=#00FF00> - Large mood penalty for killing</color>
+QING_XCSR.degreeDatas.0.label	Tenderhearted
+QING_YS.degreeDatas.0.description	[PAWN_nameDef] has been frail since childhood, bruising at the slightest knock. Even a passing branch or a flying pebble causes {PAWN_pronoun} great pain; only in a safe place can {PAWN_pronoun} feel at ease.\n\n<color=#00FF00>【Status】\n - Minimum damage limit 3</color>
+QING_YS.degreeDatas.0.label	Fragile

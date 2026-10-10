@@ -1153,7 +1153,7 @@
 				<label>刃舞</label>
 				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每受到十五次伤害，提供一次伤害规避能力&lt;/color&gt;</description>
 				<statOffsets>
-					<QING_RangeDodgeChance>0.9</QING_RangeDodgeChance>
+					<QING_RangeDodgeChance>0.8</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->
 					<IncomingDamageFactor>0.2</IncomingDamageFactor>
 					<!--受到伤害乘数-->
@@ -1620,15 +1620,18 @@
 		</modExtensions>
 	</TraitDef>
 
+
+
 	<TraitDef>
-		<defName>QING_JLJX</defName>
+		<defName>QING_MBGJ</defName>
 		<degreeDatas>
 			<li>
-				<label>急流疾行</label>
-				<description>[PAWN_nameDef]涉水时从不绕路，而是直接劈开水面往前冲。水花从[PAWN_pronoun]身侧炸开，脚步在浅水里比在平地上还要快。[PAWN_pronoun]并不在意浑身湿透这件事，上岸后甩甩手就继续赶路。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗极低，甚至可以快过陆地。&lt;/color&gt;</description>
+				<label>命不该绝</label>
+				<description>[PAWN_nameDef]的死亡从来不是终点。当心跳停止、血液冷却，藏在血管里的那些超凡微械会重新通电，把散去的意识一点点缝回躯壳——不留疤痕，不留后遗症，就像什么都没发生过。只是这份恩典只兑现一次。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」约 2 秒后原地复活，不留任何后遗症\n - 触发后移除本状态与该特性&lt;/color&gt;</description>
 				<statOffsets>
-					<MoveSpeed>0.15</MoveSpeed>
-					<!-- 移动速度（格/秒） -->
+					<IncomingDamageFactor>0.15</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+		
 				</statOffsets>
 			</li>
 		</degreeDatas>
@@ -1637,14 +1640,33 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_TorrentCharge</hediffDef>
+						<hediffDef>QING_Hediff_CorpseRiseResurrect</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+		<TraitDef>
+		<defName>QING_TBWH</defName>
+		<degreeDatas>
+			<li>
+				<label>踏波无痕</label>
+				<description>[PAWN_nameDef]踩上水面时，水会在[PAWN_pronoun]脚边自行让开一条路。无论浅滩还是急流，每一步都像踏在看不见的桥面上，连呼吸的节奏都比平时更稳。同行的人常常要小跑才能跟上[PAWN_pronoun]，而[PAWN_pronoun]甚至连裤脚都没有湿。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_TideTrace</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_JS</li>
-			<li>QING_TBWH</li>
 			<li>QING_TB</li>
 		</conflictingTraits>
 	</TraitDef>

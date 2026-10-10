@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n‹color=#00FF00›【技能】\n - 自我复制（不复制能力）‹/color› -->
+	<QING_JYS.degreeDatas.0.description>[PAWN_nameDef] has mastered an ancient and uncanny technique that creates a "mirror double" identical to {PAWN_pronoun}. The double cannot wield {PAWN_possessive} abilities, but perfectly copies {PAWN_possessive} movements and outline - sowing confusion in enemies' sight and senses, or lending a hand with {PAWN_possessive} work.\n\n&lt;color=#00FF00&gt;【Skills】\n - Self-replication (does not copy abilities)&lt;/color&gt;</QING_JYS.degreeDatas.0.description>
+	<!-- EN: 镜影师 -->
+	<QING_JYS.degreeDatas.0.label>Mirrorsmith</QING_JYS.degreeDatas.0.label>
+	<!-- EN: 与那些得到霍拉克斯祝福的人不同[PAWN_nameDef]从小便体弱多病，常常能够梦到一些光怪陆离的其他梦境，这些梦境之中似乎有什么锁链在锁缚着[PAWN_nameDef]，每次从梦中惊醒都会一身冷汗。随着[PAWN_nameDef]的逐渐成长，{PAWN_pronoun}渐渐感觉到有什么东西在呼唤着{PAWN_pronoun}。\n\n‹color=#00FF00› - 「祭牲」仪式参与者获得一层“死亡回避”‹/color› -->
+	<QING_QYJP.degreeDatas.0.description>Unlike those blessed by Horax, [PAWN_nameDef] was frail and sickly from childhood, and often dreamed strange, lurid dreams in which something seemed to bind {PAWN_pronoun} in chains. Every time {PAWN_pronoun} woke from them in a cold sweat. As [PAWN_nameDef] grew, {PAWN_pronoun} gradually felt that something was calling out to {PAWN_pronoun}.\n\n&lt;color=#00FF00&gt; - "Sacrifice" ritual participants gain one charge of "death refusal"&lt;/color&gt;</QING_QYJP.degreeDatas.0.description>
+	<!-- EN: 契约祭品 -->
+	<QING_QYJP.degreeDatas.0.label>Contract Offering</QING_QYJP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的献祭，获得了霍拉克斯的热情回应。 -->
+	<QING_QYJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s sacrifice received an enthusiastic response from Horax.</QING_QYJP.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}在某次异象事件中，让某种不可名状之物‘住’进了自己的身体。作为代价，{PAWN_pronoun}的瞳孔变成了幽蓝色，皮肤下偶尔有暗影蠕动——但那些实体现在看见{PAWN_pronoun}，就像看见了天敌，但为了对抗这种存在{PAWN_nameDef}付出了太多。\n\n‹color=#00FF00›【状态】\n - 非人化\n - 每10天为自己注射思滞血清‹/color› -->
+	<QING_SLZ.degreeDatas.0.description>During an anomaly event, {PAWN_nameDef} let something unnameable "move in" to {PAWN_possessive} own body. As the price, {PAWN_possessive} pupils turned deep blue, and shadows occasionally writhe beneath {PAWN_possessive} skin - but those entities now look at {PAWN_pronoun} the way they would a natural predator. Still, resisting such a being has cost {PAWN_nameDef} far too much.\n\n&lt;color=#00FF00&gt;【Status】\n - Dehumanized\n - Injects {PAWN_pronoun}self with mind-numb serum every 10 days&lt;/color&gt;</QING_SLZ.degreeDatas.0.description>
+	<!-- EN: 饲灵者 -->
+	<QING_SLZ.degreeDatas.0.label>Spirit-Feeder</QING_SLZ.degreeDatas.0.label>
+	<!-- EN: 霍拉克斯的低语缠绕着{PAWN_nameDef}的梦境，这种不应存在于现实维度的低语，在[PAWN_nameDef]的血液中留下了刻痕。当[PAWN_pronoun]的躯体受损时，伤口深处便会浮现出蠕动着的、半透明的阴影丝络。它们像拥有自我意识般编织着血肉，修复过程伴随着潮湿的粘腻声响和短暂显现的异形特征——皮肤下翻涌的鳞状纹理，指节间滑过的触须虚影，或在眼角一闪而过的非人虹光。\n\n‹color=#00FF00›【状态】\n - 获得食尸鬼一般的再生能力‹/color›
+                 -->
+	<QING_XDED.degreeDatas.0.description>Horax's whispers coil through {PAWN_nameDef}'s dreams. Whispers that should not exist in this dimension have left their marks in {PAWN_nameDef}'s blood. When {PAWN_possessive} body is damaged, writhing, half-transparent shadow filaments surface deep in the wound. As though self-aware, they weave the flesh back together - the process accompanied by wet, sticky sounds and brief flashes of alien features: scaly textures churning beneath the skin, phantom tendrils sliding between finger joints, or a non-human iridescence flickering past the corner of {PAWN_possessive} eye.\n\n&lt;color=#00FF00&gt;【Status】\n - Gains ghoul-like regeneration&lt;/color&gt;</QING_XDED.degreeDatas.0.description>
+	<!-- EN: 亵渎恩典 -->
+	<QING_XDED.degreeDatas.0.label>Profane Grace</QING_XDED.degreeDatas.0.label>
+	<!-- EN: 霍拉克斯之眼正在注视"{PAWN}"..... -->
+	<QING_XDED.modExtensions.0.messageText>The eye of Horax is watching "{PAWN}".....</QING_XDED.modExtensions.0.messageText>
+</LanguageData>

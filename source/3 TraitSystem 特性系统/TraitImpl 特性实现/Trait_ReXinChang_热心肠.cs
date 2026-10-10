@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -59,6 +60,7 @@ namespace QING_Traits
         /// 用 IsHashIntervalTick 控制为每天（60000 帧）执行一次
         /// </summary>
         [HarmonyPatch(typeof(Pawn_InteractionsTracker), "InteractionsTrackerTickInterval")]
+        [QingPatchOwner("Trait")]
         public static class InteractionsTrackerTickInterval_Patch
         {
             /// <summary>

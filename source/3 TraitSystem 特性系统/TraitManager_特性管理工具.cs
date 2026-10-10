@@ -18,65 +18,47 @@ namespace QING_Traits
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            /// <summary>
+            /// 单例实例（必须是 public static 且类型实现 ICacheManager，供 CacheRegistry 反射发现）
+            /// 业务代码通过 Instance.RecordHit() / Instance.RecordMiss() 打点统计
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "Qing_TraitManager";
+            public override string CacheName => "Qing_TraitManager";
 
-            public int ItemCount => qxfzCache.Count;
+            public override int ItemCount => qxfzCache.Count;
 
-            public long HitCount => _hitCount;
+            /// <summary>
+            /// 作用域：情绪辐振缓存依赖地图 / 角色状态，随存档变化
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
 
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 清理优先级：100（GameState 类缓存的默认层级）
+            /// </summary>
+            public override int ClearPriority => 100;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
-
-            public void Initialize()
+            public override void Initialize()
             {
                 // 懒加载，首次使用时自动初始化
             }
 
-            public void Clear()
+            public override void Clear()
             {
                 qxfzCache.Clear();
                 // abilityRefCounts 是 ConditionalWeakTable，由 GC 自动管理
                 // 存档加载时 Pawn 对象会被重新创建，旧引用自动失效/回收
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 Clear();
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 
@@ -219,11 +201,11 @@ namespace QING_Traits
             // 检查缓存是否存在且未过期
             if (qxfzCache.TryGetValue(map, out var cached) && currentTick - cached.lastUpdateTick < updateInterval)
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return cached.stage;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             // 重新计算
             var (stage, pawnName) = CalculateQXFZStage(map);
 

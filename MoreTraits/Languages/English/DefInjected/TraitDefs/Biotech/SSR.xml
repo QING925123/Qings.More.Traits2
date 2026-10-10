@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}曾是令整个环世界闻风丧胆的血族暴君，{PAWN_possessive}的猩红王座下堆积着无数反抗者的骸骨。直到某次机械族突袭中，{PAWN_pronoun}被俘虏并进行了强制基因重组。如今{PAWN_pronoun}虽失去了往日的嗜血力量，但眼中却闪烁着前所未有的人性光芒。\n\n‹color=#00FF00› - 当成为血族时不再需求死眠‹/color› -->
+	<QING_XXKS.degreeDatas.0.description>{PAWN_nameDef} was once a vampire tyrant whose name terrified the whole rimworld; the bones of countless rebels were piled beneath {PAWN_possessive} crimson throne. Then, during a mechanoid raid, {PAWN_pronoun} was captured and forcibly regeneered. Today {PAWN_pronoun} has lost the bloodthirsty power of old - but a glimmer of humanity unlike anything before now shines in {PAWN_possessive} eyes.\n\n&lt;color=#00FF00&gt; - No longer requires deathrest when a sanguophage&lt;/color&gt;</QING_XXKS.degreeDatas.0.description>
+	<!-- EN: 血腥宽恕 -->
+	<QING_XXKS.degreeDatas.0.label>Bloody Absolution</QING_XXKS.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n‹color=#00FF00›【状态】\n - 「羁绊」机械师网络\n - 需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力‹/color› -->
+	<QING_YSXY.degreeDatas.0.description>[PAWN_nameDef] can activate a "fortress protocol" on a mechanoid, deploying a power-hungry honeycomb composite shield. The shield reliably withstands heavy fire, including orbital strikes - but its overloaded operation severely interferes with the neural sync signal between mechanitor and mechanoid, sharply reducing control precision and response speed.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network\n - Requires the mechanitor to have the vanilla implant "remote shield module" to unlock the enhanced ability&lt;/color&gt;</QING_YSXY.degreeDatas.0.description>
+	<!-- EN: 要塞协议 -->
+	<QING_YSXY.degreeDatas.0.label>Fortress Protocol</QING_YSXY.degreeDatas.0.label>
+</LanguageData>

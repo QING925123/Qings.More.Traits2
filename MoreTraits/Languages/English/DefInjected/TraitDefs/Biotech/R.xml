@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——[PAWN_pronoun]永远不知道自己明天会变成什么。\n\n‹color=#00FF00›【状态】\n - 周期性获得随机基因‹/color› -->
+	<QING_BYWC.degreeDatas.0.description>The gene sequence inside [PAWN_nameDef] is unstable; every so often something random leaks out. Sometimes it's a good thing, sometimes it's a bad thing. The only certainty is this - {PAWN_pronoun} never knows what {PAWN_pronoun} will be tomorrow.\n\n&lt;color=#00FF00&gt;【Status】\n - Periodically gains a random gene&lt;/color&gt;</QING_BYWC.degreeDatas.0.description>
+	<!-- EN: 变异温床 -->
+	<QING_BYWC.degreeDatas.0.label>Mutation Breeding Ground</QING_BYWC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n‹color=#00FF00›【状态】\n - 「羁绊」机械师网络‹/color› -->
+	<QING_CDYS.degreeDatas.0.description>{PAWN_nameDef}'s brain can process multiple mechanoid data streams in parallel, and the swarm {PAWN_pronoun} commands displays an uncanny coordination. Signal losses that ought to occur seem erased in {PAWN_possessive} case, as though by some kind of hive intelligence.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network&lt;/color&gt;</QING_CDYS.degreeDatas.0.description>
+	<!-- EN: 巢都意识 -->
+	<QING_CDYS.degreeDatas.0.label>Hive Consciousness</QING_CDYS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n‹color=#00FF00›【状态】\n - 「羁绊」机械师网络‹/color› -->
+	<QING_FKHX.degreeDatas.0.description>{PAWN_nameDef}'s mechanoid control unit has split into multiple sub-processors. {PAWN_pronoun} can drive more mechanoids at once, but every command must travel through a lengthy frequency-division channel.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network&lt;/color&gt;</QING_FKHX.degreeDatas.0.description>
+	<!-- EN: 分控核心 -->
+	<QING_FKHX.degreeDatas.0.label>Split Control Core</QING_FKHX.degreeDatas.0.label>
+	<!-- EN: 在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n‹color=#00FF00› - 不会被子弹命中‹/color› -->
+	<QING_GZST.degreeDatas.0.description>Under the pallid lights of some hidden laboratory, {PAWN_nameDef}'s brain tissue was extracted whole and suspended in nutrient fluid, fully converted into a gestalt control hub. Today {PAWN_possessive} mechanical shell is driven by a computing array - not by free will.\n\n&lt;color=#00FF00&gt; - Cannot be hit by bullets&lt;/color&gt;</QING_GZST.degreeDatas.0.description>
+	<!-- EN: 罐装实体 -->
+	<QING_GZST.degreeDatas.0.label>Canned Entity</QING_GZST.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n‹color=#00FF00› - 多胎妊娠，分娩胎儿数量+1‹/color› -->
+	<QING_RP.degreeDatas.0.description>{PAWN_nameDef} was once an ordinary person, until a gene-smuggling ring captured {PAWN_pronoun}. {PAWN_possessive} body was remade into a highly efficient living incubation vessel.\n\n&lt;color=#00FF00&gt; - Multiple pregnancy; +1 fetus per birth&lt;/color&gt;</QING_RP.degreeDatas.0.description>
+	<!-- EN: 肉仆 -->
+	<QING_RP.degreeDatas.0.label>Flesh Servant</QING_RP.degreeDatas.0.label>
+	<!-- EN: 在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n‹color=#00FF00› - 「击杀」回复2%饱食度、休息值。\n - 处于污染地貌中提升心情，反之降低心情。‹/color› -->
+	<QING_WHXM.degreeDatas.0.description>[PAWN_nameDef] grew up between rubbish heaps and chemical waste pools, and {PAWN_possessive} metabolism was long ago reshaped by that brutal environment. {PAWN_possessive} lungs are lined with overgrown filter tissue, and {PAWN_possessive} liver breaks down most synthetic toxins - toxic smog is little more than faintly irritating air to {PAWN_pronoun}. Stranger still, when [PAWN_nameDef] ends a life, some primal predatory instinct triggers, squeezing a brief satisfaction out of {PAWN_possessive} adrenal glands and nerve endings and converting it into the physiological reward {PAWN_pronoun} needs to survive.\n\n&lt;color=#00FF00&gt; - "Killing" restores 2% food and rest.\n - Increased mood on polluted terrain; decreased mood otherwise.&lt;/color&gt;</QING_WHXM.degreeDatas.0.description>
+	<!-- EN: 污骸血脉 -->
+	<QING_WHXM.degreeDatas.0.label>Waste-Blooded</QING_WHXM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n‹color=#00FF00› - 不可抑制的多发性癌症‹/color› -->
+	<QING_XBSH.degreeDatas.0.description>{PAWN_nameDef}'s metabolism is extraordinarily active, letting {PAWN_objective} complete three times an ordinary person's workload in a fraction of the time. But the price is tissue fluid constantly seeping from {PAWN_possessive} skin, and fingernails falling out for no reason - doctors warn that this state could turn cancerous at any moment.\n\n&lt;color=#00FF00&gt; - Uncontrollable multiple cancers&lt;/color&gt;</QING_XBSH.degreeDatas.0.description>
+	<!-- EN: 细胞失衡 -->
+	<QING_XBSH.degreeDatas.0.label>Cellular Imbalance</QING_XBSH.degreeDatas.0.label>
+	<!-- EN: 
+                {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
+                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n‹color=#00FF00›【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识‹/color›
+                 -->
+	<QING_XP.degreeDatas.0.description>\n                {PAWN_nameDef} is a stunted descendant of the sanguophages; {PAWN_possessive} blood need is weak but still requires regular topping up.\n                {PAWN_pronoun} moves sluggishly by day and is somewhat livelier at night, with mild discomfort in sunlight.\n\n&lt;color=#00FF00&gt;【Status】\n - "Light" -15% consciousness\n - "Darkness" +10% consciousness&lt;/color&gt;\n</QING_XP.degreeDatas.0.description>
+	<!-- EN: 血仆 -->
+	<QING_XP.degreeDatas.0.label>Blood Thrall</QING_XP.degreeDatas.0.label>
+</LanguageData>

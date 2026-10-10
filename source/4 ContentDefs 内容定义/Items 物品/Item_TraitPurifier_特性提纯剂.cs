@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -136,6 +136,10 @@ namespace QING_Traits
 
         /// <summary>
         /// 收集有效的R级特性候选
+        ///
+        /// 稀有度判定统一走 TraitColorLoader.GetTraitRarityType，
+        /// 与角色界面染色 / 排序按钮 / 数据包使用同一套逻辑（含用户自定义稀有度、degree 精确匹配）。
+        /// 此前使用私有 IsTraitOfRarity 与 UI 判定不一致，且忽略自定义稀有度。
         /// </summary>
         private List<(TraitDef def, TraitDegreeData data)> CollectValidRTraitCandidates()
         {
@@ -145,8 +149,8 @@ namespace QING_Traits
             {
                 foreach (var degreeData in traitDef.degreeDatas)
                 {
-                    // 检查稀有度是否为R
-                    if (!IsTraitOfRarity(traitDef, degreeData, RarityType.R)) continue;
+                    // 检查稀有度是否为R（统一判定入口）
+                    if (TraitColorLoader.GetTraitRarityType(traitDef, degreeData.degree) != RarityType.R) continue;
 
                     // 检查commonality > 0
                     float comm = Qing_Mod.Settings.GetCommonality(traitDef, degreeData);
@@ -157,51 +161,6 @@ namespace QING_Traits
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// 判断特性是否为指定稀有度
-        /// </summary>
-        private bool IsTraitOfRarity(TraitDef traitDef, TraitDegreeData degreeData, RarityType targetRarity)
-        {
-            // 优先级1：特性的 TraitRarityExtension
-            var extension = traitDef.GetModExtension<TraitRarityExtension>();
-            if (extension != null)
-            {
-                return extension.rarity == targetRarity;
-            }
-
-            // 优先级2：TraitRarityListDef
-            var rarityLists = DefDatabase<TraitRarityListDef>.AllDefs;
-            foreach (var list in rarityLists)
-            {
-                foreach (var entry in list.traitDefNames)
-                {
-                    string[] parts = entry.Split(':');
-                    if (parts[0] != traitDef.defName) continue;
-
-                    if (parts.Length >= 2)
-                    {
-                        if (int.TryParse(parts[1], out int degree) && degree == degreeData.degree)
-                        {
-                            return list.rarity == targetRarity;
-                        }
-                    }
-                    else
-                    {
-                        return list.rarity == targetRarity;
-                    }
-                }
-            }
-
-            // 优先级3：全局默认稀有度
-            var defaultDef = TraitRarityDefaultDef.GetDefault();
-            if (defaultDef != null)
-            {
-                return defaultDef.rarity == targetRarity;
-            }
-
-            return false;
         }
 
         /// <summary>

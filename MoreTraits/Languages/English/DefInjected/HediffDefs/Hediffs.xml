@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 感官神经呈现出一种罕见的超敏化状态。 -->
+	<Global_Perception.description>The sensory nerves enter a rare state of hypersensitivity.</Global_Perception.description>
+	<!-- EN: 全域感知 -->
+	<Global_Perception.label>Global Perception</Global_Perception.label>
+	<!-- EN: 通过“超凡智能”的精密数据分析，找到针对单位个体的攻击点位。 -->
+	<Hediff_DigitalAnalysis.description>Precise data analysis by the archotech locates the attack points of an individual unit.</Hediff_DigitalAnalysis.description>
+	<!-- EN: 数字分析 -->
+	<Hediff_DigitalAnalysis.label>Digital Analysis</Hediff_DigitalAnalysis.label>
+	<!-- EN: 将暂时进入大快朵颐状态，进食效率急剧提升，能够以近乎不雅观的速度快速清空餐盘。不过，这种超常的专注与速度会对心智造成轻微负担。 -->
+	<Hediff_Eat_efficiently.description>Temporarily enters a feasting state; eating efficiency rises sharply, clearing a plate at an almost indecorous speed. This extraordinary focus and speed place a slight strain on the mind.</Hediff_Eat_efficiently.description>
+	<!-- EN: 狼吞虎咽 -->
+	<Hediff_Eat_efficiently.label>Wolfing Down</Hediff_Eat_efficiently.label>
+	<!-- EN: 对敌人的护甲造成某种“熔毁”效果，降低敌方的护甲 -->
+	<Hediff_Electronic_ArmorPenetration.description>Inflicts a kind of melting effect on enemy armour, reducing it.</Hediff_Electronic_ArmorPenetration.description>
+	<!-- EN: 护甲破穿 -->
+	<Hediff_Electronic_ArmorPenetration.label>Armour Breach</Hediff_Electronic_ArmorPenetration.label>
+	<!-- EN: 对机械体的电机施加强而有力的点子干扰，使其护甲受到某种“熔毁”效果，大幅降低移动速度 -->
+	<Hediff_Electronic_shackles.description>Applies powerful electronic interference to a mechanoid's motors, melting its armour and sharply reducing its movement speed.</Hediff_Electronic_shackles.description>
+	<!-- EN: 电子枷锁 -->
+	<Hediff_Electronic_shackles.label>Electronic Shackles</Hediff_Electronic_shackles.label>
+	<!-- EN: 被特殊能力锁定，护甲系统受到干扰，受到伤50%。 -->
+	<Hediff_FatalLock.description>Locked on by a special ability. The armour system is disrupted and takes 50% damage.</Hediff_FatalLock.description>
+	<!-- EN: 致命锁定 -->
+	<Hediff_FatalLock.label>Fatal Lock</Hediff_FatalLock.label>
+	<!-- EN: 殖民地中拥有一位好老师，让孩子们能够更快地从学习活动中获得成长。 -->
+	<LearningBoost.description>Having a good teacher in the colony lets children grow faster from learning activities.</LearningBoost.description>
+	<!-- EN: 学习热忱 -->
+	<LearningBoost.label>Learning Zeal</LearningBoost.label>
+	<!-- EN: 粘稠如松脂，入喉后四肢动作以及思维变得迟缓。 -->
+	<Mysteriouspotion_AmberDew.description>Viscous as pine resin; once swallowed, movement and thought alike slow down.</Mysteriouspotion_AmberDew.description>
+	<!-- EN: 琥珀凝露 -->
+	<Mysteriouspotion_AmberDew.label>Amber Dew</Mysteriouspotion_AmberDew.label>
+	<!-- EN: 液体呈金属光泽，饮下后皮肤泛起淡淡的灰色，肌肉密度暂时增加，能承受更强冲击以及能够势大力沉的重击敌人。 -->
+	<Mysteriouspotion_Leadashmixture.description>The liquid has a metallic sheen. Once drunk, the skin takes on a faint grey cast and muscle density temporarily rises, letting the drinker withstand stronger impacts and strike enemies with crushing force.</Mysteriouspotion_Leadashmixture.description>
+	<!-- EN: 铅灰合剂 -->
+	<Mysteriouspotion_Leadashmixture.label>Lead-Ash Mixture</Mysteriouspotion_Leadashmixture.label>
+	<!-- EN: 对体能进行压榨，进行一个临时的加速 -->
+	<QING_Accelerate.description>Squeezes the body's stamina for a temporary burst of speed.</QING_Accelerate.description>
+	<!-- EN: 加速 -->
+	<QING_Accelerate.label>Acceleration</QING_Accelerate.label>
+	<!-- EN: 每次成功击杀都会触发其生理系统的战术回馈，暂时提升各项战斗效能，并保证不会在战斗中崩溃。 -->
+	<QING_Ancient_War_Protocols.description>Every successful kill triggers a tactical feedback loop in the physiology, temporarily boosting all combat effectiveness and ensuring the bearer will not break in battle.</QING_Ancient_War_Protocols.description>
+	<!-- EN: 远古战争协议 -->
+	<QING_Ancient_War_Protocols.label>Ancient War Protocols</QING_Ancient_War_Protocols.label>
+	<!-- EN: 内心暗中期待殖民地被终结，刻意放慢自己的脚步和手中的动作，为“解放者”做一些微不足道的小贡献... -->
+	<QING_H_YLGQ_Sloth.description>Secretly hoping the colony will be finished off, deliberately slowing both steps and hands, making some trifling contribution to the "liberators"...</QING_H_YLGQ_Sloth.description>
+	<!-- EN: 消极怠惰 -->
+	<QING_H_YLGQ_Sloth.label>Sullen Idleness</QING_H_YLGQ_Sloth.label>
+	<!-- EN: 被一个文化团体针对，驱逐，排斥。 -->
+	<QING_Hediff_AbsolutePunishment.description>Targeted, driven out and shunned by a cultural group.</QING_Hediff_AbsolutePunishment.description>
+	<!-- EN: 绝罚 -->
+	<QING_Hediff_AbsolutePunishment.label>Anathema</QING_Hediff_AbsolutePunishment.label>
+	<!-- EN: 我受到了先知的指引... -->
+	<QING_Hediff_Belief.description>I have been guided by the Prophet...</QING_Hediff_Belief.description>
+	<!-- EN: 崇信 -->
+	<QING_Hediff_Belief.label>Reverence</QING_Hediff_Belief.label>
+	<!-- EN: 我的...挚爱受伤了...杀意沸腾！战斗本能被完全激发！ -->
+	<QING_Hediff_BJ_ProtectiveRage.description>My... beloved is hurt... Murderous intent boils over! Combat instinct fully unleashed!</QING_Hediff_BJ_ProtectiveRage.description>
+	<!-- EN: 谁允许你碰他了！！！ -->
+	<QING_Hediff_BJ_ProtectiveRage.label>Who gave you permission to touch him?!</QING_Hediff_BJ_ProtectiveRage.label>
+	<!-- EN: 视觉中枢被完全破坏，无法产生视觉 -->
+	<QING_Hediff_Blindness.description>The visual cortex is completely destroyed, making sight impossible.</QING_Hediff_Blindness.description>
+	<!-- EN: 盲视 -->
+	<QING_Hediff_Blindness.label>Blindness</QING_Hediff_Blindness.label>
+	<!-- EN: 测试高肢体血量 -->
+	<QING_Hediff_BLOODH.description>Test - high limb hit points.</QING_Hediff_BLOODH.description>
+	<!-- EN: 高血量测试 -->
+	<QING_Hediff_BLOODH.label>High HP Test</QING_Hediff_BLOODH.label>
+	<!-- EN: 该机械体通过能源内置与精巧的能量回收装置，几乎不需要补充能量 -->
+	<QING_Hediff_Builtinenergy.description>With a built-in power source and an ingenious energy-recovery system, this mechanoid barely needs refuelling.</QING_Hediff_Builtinenergy.description>
+	<!-- EN: 内置能源 -->
+	<QING_Hediff_Builtinenergy.label>Built-in Power</QING_Hediff_Builtinenergy.label>
+	<!-- EN: 嗯...我现在感觉不太好，但是现在到了关键时刻，疾病与伤痛也许会降低我的效率，但不会摧毁意志！ -->
+	<QING_Hediff_Clenchingteeth.description>Hngh... I do not feel well, but this is the critical moment. Sickness and pain may slow me down, but they will not break my will!</QING_Hediff_Clenchingteeth.description>
+	<!-- EN: 咬紧牙关... -->
+	<QING_Hediff_Clenchingteeth.label>Gritting Teeth...</QING_Hediff_Clenchingteeth.label>
+	<!-- EN: 短时间内对一切伤害免疫 -->
+	<QING_Hediff_DamageImmunity.description>Immune to all damage for a short time.</QING_Hediff_DamageImmunity.description>
+	<!-- EN: 伤害免疫 -->
+	<QING_Hediff_DamageImmunity.label>Damage Immunity</QING_Hediff_DamageImmunity.label>
+	<!-- EN: 得益于灵巧的手腕，能够操作非常复杂的结构。 -->
+	<QING_Hediff_DexterousWrist.description>Deft wrists allow the manipulation of highly complex structures.</QING_Hediff_DexterousWrist.description>
+	<!-- EN: 灵巧手腕 -->
+	<QING_Hediff_DexterousWrist.label>Dexterous Wrists</QING_Hediff_DexterousWrist.label>
+	<!-- EN: 一种通过自由调节休眠优化代谢率的状态 -->
+	<QING_Hediff_Dormantmetabolism.description>A state that optimises metabolic rate through freely adjustable dormancy.</QING_Hediff_Dormantmetabolism.description>
+	<!-- EN: 休眠代谢 -->
+	<QING_Hediff_Dormantmetabolism.label>Dormant Metabolism</QING_Hediff_Dormantmetabolism.label>
+	<!-- EN: 终于能够满足了... -->
+	<QING_Hediff_Enjoydelicious.description>At last, satisfaction...</QING_Hediff_Enjoydelicious.description>
+	<!-- EN: 大快朵颐 -->
+	<QING_Hediff_Enjoydelicious.label>Feasting</QING_Hediff_Enjoydelicious.label>
+	<!-- EN: 舒适的环境让人感觉不到倦怠 -->
+	<QING_Hediff_Environmentaladaptation.description>A comfortable environment leaves no room for fatigue.</QING_Hediff_Environmentaladaptation.description>
+	<!-- EN: 环境适应 -->
+	<QING_Hediff_Environmentaladaptation.label>Environmental Adaptation</QING_Hediff_Environmentaladaptation.label>
+	<!-- EN: 不会遗忘任何知识。 -->
+	<QING_Hediff_FirmMemory.description>No knowledge is ever forgotten.</QING_Hediff_FirmMemory.description>
+	<!-- EN: 牢固记忆 -->
+	<QING_Hediff_FirmMemory.label>Firm Memory</QING_Hediff_FirmMemory.label>
+	<!-- EN: 被刺猬状武装扎伤，伤口持续渗血。 -->
+	<QING_Hediff_HedgehogSpikes.description>Wounded by hedgehog-like armament; the wound keeps bleeding.</QING_Hediff_HedgehogSpikes.description>
+	<!-- EN: 尖刺创伤 -->
+	<QING_Hediff_HedgehogSpikes.label>Spike Trauma</QING_Hediff_HedgehogSpikes.label>
+	<!-- EN: 一种通过线粒体的快速爆发提高代谢率的状态 -->
+	<QING_Hediff_Hypermetabolism.description>A state that raises metabolic rate through rapid mitochondrial bursts.</QING_Hediff_Hypermetabolism.description>
+	<!-- EN: 亢进代谢 -->
+	<QING_Hediff_Hypermetabolism.label>Hypermetabolism</QING_Hediff_Hypermetabolism.label>
+	<!-- EN: 其他人观察不到 -->
+	<QING_Hediff_Invisibility.description>Others cannot see the bearer.</QING_Hediff_Invisibility.description>
+	<!-- EN: 隐身 -->
+	<QING_Hediff_Invisibility.label>Invisibility</QING_Hediff_Invisibility.label>
+	<!-- EN: 在低重力下采掘矿物，非常轻松！ -->
+	<QING_Hediff_LowGravityMining.description>Mining under low gravity is a breeze!</QING_Hediff_LowGravityMining.description>
+	<!-- EN: 低重力采掘 -->
+	<QING_Hediff_LowGravityMining.label>Low-Gravity Mining</QING_Hediff_LowGravityMining.label>
+	<!-- EN: 针对不同机械族的设计，进行有效的精准攻击。 -->
+	<QING_Hediff_MechanicalNemesis.description>Delivers precise, effective strikes tailored to the design of different mechanoid types.</QING_Hediff_MechanicalNemesis.description>
+	<!-- EN: 机械克星 -->
+	<QING_Hediff_MechanicalNemesis.label>Mechanoid Nemesis</QING_Hediff_MechanicalNemesis.label>
+	<!-- EN: 医疗专精状态，大幅提升治疗能力。 -->
+	<QING_Hediff_MedicalMastery.description>A state of medical mastery that greatly improves healing ability.</QING_Hediff_MedicalMastery.description>
+	<!-- EN: 医疗专精 -->
+	<QING_Hediff_MedicalMastery.label>Medical Mastery</QING_Hediff_MedicalMastery.label>
+	<!-- EN: 麻木无感，几乎感觉不到疼痛 -->
+	<QING_Hediff_Numb.description>Numbed and unfeeling; pain is barely perceptible.</QING_Hediff_Numb.description>
+	<!-- EN: 麻木 -->
+	<QING_Hediff_Numb.label>Numbness</QING_Hediff_Numb.label>
+	<!-- EN: 被一个具有"病娇"特质的角色执念 -->
+	<QING_Hediff_Obsession.description>Obsessed over by a character with the "Yandere" trait.</QING_Hediff_Obsession.description>
+	<!-- EN: 被执念 -->
+	<QING_Hediff_Obsession.label>Obsessed Over</QING_Hediff_Obsession.label>
+	<!-- EN: 承受了过多的痛苦，疼痛阈值显著降低 -->
+	<QING_Hediff_PainErosion.description>Having endured too much pain, the pain threshold drops markedly.</QING_Hediff_PainErosion.description>
+	<!-- EN: 苦痛侵蚀 -->
+	<QING_Hediff_PainErosion.label>Pain Erosion</QING_Hediff_PainErosion.label>
+	<!-- EN: 一个黑暗的生命连接正在转移伤口和痛苦 -->
+	<QING_Hediff_PainGraft.description>A dark life-link is transferring wounds and suffering.</QING_Hediff_PainGraft.description>
+	<!-- EN: 痛楚嫁接连接 -->
+	<QING_Hediff_PainGraft.label>Pain-Graft Link</QING_Hediff_PainGraft.label>
+	<!-- EN: 一种感觉到不到痛觉的疾病。 -->
+	<QING_Hediff_Painless.description>A condition in which pain cannot be felt.</QING_Hediff_Painless.description>
+	<!-- EN: 无痛症 -->
+	<QING_Hediff_Painless.label>Analgesia</QING_Hediff_Painless.label>
+	<!-- EN: 痛苦被转移后，的意识变得异常清晰 -->
+	<QING_Hediff_PainStripped.description>With the pain transferred away, consciousness becomes unnaturally clear.</QING_Hediff_PainStripped.description>
+	<!-- EN: 苦痛剥离 -->
+	<QING_Hediff_PainStripped.label>Pain Stripped</QING_Hediff_PainStripped.label>
+	<!-- EN: 双臂沉坠，步伐减缓，每一击都带起破风声。 -->
+	<QING_Hediff_PowerfulHeavy.description>Both arms hang heavy, the stride slows, and every blow comes with a whipping gust.</QING_Hediff_PowerfulHeavy.description>
+	<!-- EN: 势大力沉 -->
+	<QING_Hediff_PowerfulHeavy.label>Crushing Weight</QING_Hediff_PowerfulHeavy.label>
+	<!-- EN: 对肉类进行细致的工序处理能够极大的提升事物的利用率 -->
+	<QING_Hediff_Processing.description>Careful processing of meat greatly improves material utilisation.</QING_Hediff_Processing.description>
+	<!-- EN: 工序处理 -->
+	<QING_Hediff_Processing.label>Processing</QING_Hediff_Processing.label>
+	<!-- EN: 短时间内进入研究狂热状态，提升科研能力。 -->
+	<QING_Hediff_ResearchFrenzy.description>Enters a research frenzy for a short time, boosting research ability.</QING_Hediff_ResearchFrenzy.description>
+	<!-- EN: 研究狂热 -->
+	<QING_Hediff_ResearchFrenzy.label>Research Frenzy</QING_Hediff_ResearchFrenzy.label>
+	<!-- EN: 在黑夜中魅影，是多么的惬意 -->
+	<QING_Hediff_ShadowNight.description>To haunt the darkness as a phantom - how serene.</QING_Hediff_ShadowNight.description>
+	<!-- EN: 黑夜之影 -->
+	<QING_Hediff_ShadowNight.label>Shadow of the Night</QING_Hediff_ShadowNight.label>
+	<!-- EN: 魂灵的力量被用尽后，残留的力量在体内暴走，造成沉重的虚弱与疲惫。 -->
+	<QING_Hediff_SoulDissipates.description>Once the power of the soul is spent, the residue runs wild within the body, leaving a heavy weakness and exhaustion.</QING_Hediff_SoulDissipates.description>
+	<!-- EN: 魂灵消散 -->
+	<QING_Hediff_SoulDissipates.label>Soul Dissipation</QING_Hediff_SoulDissipates.label>
+	<!-- EN: 魂灵消散·虚弱 -->
+	<QING_Hediff_SoulDissipates.stages.0.label>Soul Dissipation - Weakness</QING_Hediff_SoulDissipates.stages.0.label>
+	<!-- EN: 对群星的渴望激励着我们每一个人。 -->
+	<QING_Hediff_WanderingStars.description>The longing for the stars inspires every one of us.</QING_Hediff_WanderingStars.description>
+	<!-- EN: 徜徉星海 -->
+	<QING_Hediff_WanderingStars.label>Wandering the Star Sea</QING_Hediff_WanderingStars.label>
+	<!-- EN: 角色行动力大幅下降，攻击与技能伤害削减，且移动速度减缓，但所受治疗效果也会同步降低。 -->
+	<QING_Hediff_Weak.description>The character's mobility drops sharply, attack and ability damage are reduced, and movement slows - though incoming healing is likewise reduced.</QING_Hediff_Weak.description>
+	<!-- EN: 虚弱 -->
+	<QING_Hediff_Weak.label>Weakness</QING_Hediff_Weak.label>
+	<!-- EN: 呈现出一种特殊的高血液循环能力 -->
+	<Qing_High_blood_circulation.description>Displays an unusual capacity for high blood circulation.</Qing_High_blood_circulation.description>
+	<!-- EN: 高血液循环 -->
+	<Qing_High_blood_circulation.label>High Blood Circulation</Qing_High_blood_circulation.label>
+	<!-- EN: 来自霍拉克斯的恩典，通过超常的生命力，伤口能够以惊人的速度愈合。 -->
+	<QING_Regeneration.description>A grace from Horax: through extraordinary vitality, wounds heal at astonishing speed.</QING_Regeneration.description>
+	<!-- EN: 亵渎恩典 -->
+	<QING_Regeneration.label>Profane Grace</QING_Regeneration.label>
+	<!-- EN: 灵体已失去真正的“血肉”，失去与之相关的温度与重量，也正一点点失去被视作“人类”的资格。霍拉克斯的馈赠从不无偿——每一次愈合，都是对残余人性的一次稀释 -->
+	<QING_Regeneration_LT.description>The spirit form has lost true flesh and blood, and with them the warmth and weight that belong to a body, and is little by little losing the right to be counted as human. Horax's gifts are never free - every healing dilutes what humanity remains.</QING_Regeneration_LT.description>
+	<!-- EN: 灵体 -->
+	<QING_Regeneration_LT.label>Spirit Form</QING_Regeneration_LT.label>
+	<!-- EN: 扬起的沙子对视觉产生负面影响 -->
+	<QING_SandInEyes.description>Kicked-up sand impairs vision.</QING_SandInEyes.description>
+	<!-- EN: 扬尘 -->
+	<QING_SandInEyes.label>Blown Sand</QING_SandInEyes.label>
+	<!-- EN: 在最暗的环境中，与阴影融为一体，远程武器的冷却时间大幅缩短。 -->
+	<QING_ShadowState.description>In the darkest surroundings, merged with shadow, ranged weapon cooldown is greatly shortened.</QING_ShadowState.description>
+	<!-- EN: 潜影 -->
+	<QING_ShadowState.label>Lurking Shadow</QING_ShadowState.label>
+	<!-- EN: 精神与虚空产生共鸣，可以更清晰地感知精神能量流动，极大提高了心灵敏感性 -->
+	<VoidCalling.description>The mind resonates with the void, perceiving the flow of psychic energy more clearly and greatly raising psychic sensitivity.</VoidCalling.description>
+	<!-- EN: 虚空唤灵 -->
+	<VoidCalling.label>Void Calling</VoidCalling.label>
+</LanguageData>

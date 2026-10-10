@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}热衷于钓鱼，但{PAWN_possessive}并不熟知各种鱼类的习性，无法准确判断最佳的下钩时机和地点。所以即便热情高涨也很难钓上来正经的渔获 -->
+	<QING_KGK.degreeDatas.0.description>{PAWN_nameDef} is passionate about fishing, but knows little of the habits of various fish and cannot judge the best time or place to cast. So despite {PAWN_possessive} enthusiasm, {PAWN_pronoun} rarely lands a decent catch.</QING_KGK.degreeDatas.0.description>
+	<!-- EN: 空竿狂 -->
+	<QING_KGK.degreeDatas.0.label>Empty Hook Enthusiast</QING_KGK.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]的神经系统像一根没接地的天线，专门接收恒星最暴躁的那部分信号。只要[PAWN_pronoun]在殖民地上，太阳就仿佛被激怒了一样，耀斑一场接一场。或许没能直接影响天体运行，只是能够在局部范围内使电离信号更加敏感。\n\n‹color=#00FF00›【状态】\n - 每3天触发一场太阳耀斑。‹/color› -->
+	<QING_YBDT.degreeDatas.0.description>[PAWN_nameDef]'s nervous system is like an ungrounded antenna, tuned specifically to the star's most violent emissions. As long as [PAWN_pronoun] is on the map, the sun seems enraged - flare after flare. Whether this truly affects celestial mechanics is unclear; at minimum, {PAWN_pronoun} makes local ionospheric signals far more sensitive.\n\n&lt;color=#00FF00&gt;【Status】\n - Triggers a solar flare every 3 days.&lt;/color&gt;</QING_YBDT.degreeDatas.0.description>
+	<!-- EN: 耀斑导体 -->
+	<QING_YBDT.degreeDatas.0.label>Flare Conductor</QING_YBDT.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]曾经生活在轨道空间站上。长期的太空生活让[PAWN_pronoun]在地表时总是浑身不对劲。但一旦进入轨道，在微重力的拥抱中，[PAWN_possessive]身体便舒展开来，动作流畅得如同太空本身。\n\n‹color=#00FF00›【状态】\n - 「逐星」获得移动速度和效率加成‹/color› -->
+	<QING_ZLGM.degreeDatas.0.description>[PAWN_nameDef] once lived aboard an orbital station. Years in space leave {PAWN_pronoun} feeling wrong in every way planetside. But once in orbit, cradled by microgravity, {PAWN_possessive} body unfolds and moves as fluidly as space itself.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" grants movement speed and efficiency bonuses&lt;/color&gt;</QING_ZLGM.degreeDatas.0.description>
+	<!-- EN: 重力过敏 -->
+	<QING_ZLGM.degreeDatas.0.label>Gravity Sickness</QING_ZLGM.degreeDatas.0.label>
+</LanguageData>

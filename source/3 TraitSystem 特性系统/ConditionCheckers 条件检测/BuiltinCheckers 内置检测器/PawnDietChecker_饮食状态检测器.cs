@@ -159,21 +159,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnDiet_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            DietCheckMode.AteRawFood => "生食检测",
-            DietCheckMode.AteCannibalFood => "同类相食检测",
-            DietCheckMode.AteInsectMeat => "昆虫肉检测",
-            DietCheckMode.AteLowQualityFood => "低质量食物检测",
-            DietCheckMode.Starving => "饥饿状态检测",
-            DietCheckMode.Malnourished => "营养不良检测",
-            DietCheckMode.AteSpecificFoodType => "特定食物类型检测",
-            DietCheckMode.ViolatedDietaryRestriction => "饮食违规检测",
-            _ => "饮食状态检测"
-        };
-
-        public override string Description => "检测Pawn的饮食习惯和营养状态";
-
         /// <summary>
         /// 饮食检测器默认使用事件驱动模式
         /// 冷却设为0，确保事件触发时能立即响应
@@ -280,12 +265,10 @@ namespace QING_Traits.ConditionCheckers
                 // 生食相关的思想特征：通常有特定的defName模式
                 if (IsRawFoodThought(foodThought.def))
                 {
-                    context.ResultDetail = $"Pawn生食: {foodThought.def.label} (情绪偏移: {foodThought.MoodOffset():F0})";
                     return true;
                 }
             }
 
-            context.ResultDetail = "Pawn未生食";
             return false;
         }
 
@@ -297,7 +280,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (IgnoreCannibalThoughts)
             {
-                context.ResultDetail = "已忽略同类相食检测";
                 return false;
             }
 
@@ -310,12 +292,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (IsCannibalFoodThought(foodThought.def))
                 {
-                    context.ResultDetail = $"Pawn同类相食: {foodThought.def.label} (情绪偏移: {foodThought.MoodOffset():F0})";
                     return true;
                 }
             }
 
-            context.ResultDetail = "Pawn未同类相食";
             return false;
         }
 
@@ -333,12 +313,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (IsInsectMeatThought(foodThought.def))
                 {
-                    context.ResultDetail = $"Pawn食用昆虫肉: {foodThought.def.label} (情绪偏移: {foodThought.MoodOffset():F0})";
                     return true;
                 }
             }
 
-            context.ResultDetail = "Pawn未食用昆虫肉";
             return false;
         }
 
@@ -366,12 +344,10 @@ namespace QING_Traits.ConditionCheckers
                 // 检查是否低于质量阈值
                 if (foodThought.MoodOffset() <= MaxFoodMoodOffset)
                 {
-                    context.ResultDetail = $"食用低质量食物: {foodThought.def.label} (情绪偏移: {foodThought.MoodOffset():F0}, 阈值: {MaxFoodMoodOffset:F0})";
                     return true;
                 }
             }
 
-            context.ResultDetail = $"食物质量正常（阈值: {MaxFoodMoodOffset:F0}）";
             return false;
         }
 
@@ -384,7 +360,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (foodNeed == null)
             {
-                context.ResultDetail = "无食物需求（可能是机械体）";
                 return false;
             }
 
@@ -392,11 +367,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (foodLevel < StarvationThreshold)
             {
-                context.ResultDetail = $"Pawn饥饿: 食物需求 {foodLevel:F2} (阈值: {StarvationThreshold:F2})";
                 return true;
             }
 
-            context.ResultDetail = $"Pawn不饥饿: 食物需求 {foodLevel:F2}";
             return false;
         }
 
@@ -415,7 +388,6 @@ namespace QING_Traits.ConditionCheckers
 
                 if (malnutrition != null)
                 {
-                    context.ResultDetail = $"营养不良: {malnutrition.Severity:F2}";
                     return true;
                 }
             }
@@ -437,12 +409,10 @@ namespace QING_Traits.ConditionCheckers
 
                 if (hasHungerThought)
                 {
-                    context.ResultDetail = $"营养不良迹象: 食物需求 {foodNeed.CurLevel:F2}, 有饥饿思想";
                     return true;
                 }
             }
 
-            context.ResultDetail = "营养状况正常";
             return false;
         }
 
@@ -455,7 +425,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (targetFoods.Count == 0)
             {
-                context.ResultDetail = "未配置目标食物类型";
                 return false;
             }
 
@@ -481,11 +450,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (eatenFoods.Count > 0)
             {
-                context.ResultDetail = $"近期吃过目标食物: {string.Join(", ", eatenFoods)}";
                 return true;
             }
 
-            context.ResultDetail = $"未吃过目标食物: {string.Join(", ", targetFoods.Select(f => f.label))}";
             return false;
         }
 
@@ -498,11 +465,12 @@ namespace QING_Traits.ConditionCheckers
             // 检查特性中的饮食限制
             if (context.Pawn.story?.traits == null)
             {
-                context.ResultDetail = "无特性信息";
                 return false;
             }
 
-            var violations = new List<string>();
+            // 原先是 List<string> violations，但其内容从未被读取（只用到 .Count），
+            // 其中的中文违规描述属于死数据；改为纯计数，顺带免去每次检测的列表分配
+            int violationCount = 0;
 
             foreach (Trait trait in context.Pawn.story.traits.allTraits)
             {
@@ -511,7 +479,7 @@ namespace QING_Traits.ConditionCheckers
                     case "Vegetarian":
                         // 素食者：检查是否吃了肉
                         if (AteMeat(context))
-                            violations.Add("素食者吃肉");
+                            violationCount++;
                         break;
 
                     case "Cannibal":
@@ -521,7 +489,7 @@ namespace QING_Traits.ConditionCheckers
                     case "Ascetic":
                         // 苦行主义者：检查是否吃了精致食物
                         if (AteFineMeal(context))
-                            violations.Add("苦行主义吃精致食物");
+                            violationCount++;
                         break;
 
                     case "Gourmand":
@@ -530,13 +498,11 @@ namespace QING_Traits.ConditionCheckers
                 }
             }
 
-            if (violations.Count > 0)
+            if (violationCount > 0)
             {
-                context.ResultDetail = $"饮食违规: {string.Join(", ", violations)}";
                 return true;
             }
 
-            context.ResultDetail = "饮食符合限制";
             return false;
         }
 

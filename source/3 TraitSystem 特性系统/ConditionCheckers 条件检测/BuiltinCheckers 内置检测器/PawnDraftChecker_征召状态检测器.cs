@@ -21,10 +21,6 @@ namespace QING_Traits.ConditionCheckers
             return $"PawnDraft_{RequireDrafted}";
         }
 
-        public override string Label => "征召状态检测";
-
-        public override string Description => "检测Pawn是否处于征召状态";
-
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
         /// <summary>
@@ -45,7 +41,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (isDrafted)
                 {
-                    context.ResultDetail = "Pawn处于征召状态";
                     return true;
                 }
                 return false;
@@ -54,7 +49,6 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (!isDrafted)
                 {
-                    context.ResultDetail = "Pawn未处于征召状态";
                     return true;
                 }
                 return false;

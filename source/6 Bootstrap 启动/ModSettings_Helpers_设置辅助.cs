@@ -14,13 +14,19 @@ namespace QING_Traits
     {
         /// <summary>
         /// 随机获取一个特性的等级（根据权重）
+        /// 联机兼容：内部改用确定性随机（MPSafeRandom），不再使用 Rand / RandomElementByWeight。
         /// </summary>
         /// <param name="def">特性定义</param>
+        /// <param name="pawn">关联角色（可选）；传入后种子区分度更高，同一 tick 内多次抽取也不会退化为同值</param>
         /// <returns>特性等级</returns>
-        public static int GetRandomDegree(TraitDef def)
+        public static int GetRandomDegree(TraitDef def, Pawn pawn = null)
         {
-            if (def.degreeDatas.Count <= 1) return def.degreeDatas.Count > 0 ? def.degreeDatas[0].degree : 0;
-            return def.degreeDatas.RandomElementByWeight(d => d.commonality).degree;
+            if (def?.degreeDatas == null || def.degreeDatas.Count == 0) return 0;
+            if (def.degreeDatas.Count == 1) return def.degreeDatas[0].degree;
+            // 联机兼容：替换 RandomElementByWeight
+            TraitDegreeData picked = MPSafeRandom.SelectFromListByWeight(
+                def.degreeDatas, d => d.commonality, pawn, "RandomTraitDegree");
+            return picked?.degree ?? def.degreeDatas[0].degree;
         }
 
         /// <summary>
@@ -83,7 +89,7 @@ namespace QING_Traits
                 // 添加互斥特性信息
                 if (Settings.ShowConflictingTraits && def.conflictingTraits != null && def.conflictingTraits.Count > 0)
                 {
-                    sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                    sb.AppendLine("QING_Settings_Tip_Conflicting".Translate().Colorize(Color.yellow));
                     List<string> conflictingLabels = [];
                     foreach (TraitDef conflictingDef in def.conflictingTraits)
                     {
@@ -98,7 +104,7 @@ namespace QING_Traits
                     }
                     if (conflictingLabels.Count > 0)
                     {
-                        sb.AppendLine($"- {string.Join("、", conflictingLabels)}");
+                        sb.AppendLine($"- {string.Join("QING_Settings_ListSeparator".Translate(), conflictingLabels)}");
                     }
                     sb.AppendLine();
                 }
@@ -126,7 +132,7 @@ namespace QING_Traits
             Pawn pawn = new()
             {
                 // 设置基本属性
-                Name = new NameSingle("青茗"),
+                Name = new NameSingle("QING_Placeholder_PawnNameDef".Translate()),
                 gender = Gender.Male
             };
 
@@ -259,7 +265,7 @@ namespace QING_Traits
             if (def.forcedPassions != null && def.forcedPassions.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("附加热情:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Settings_Tip_ForcedPassions".Translate().Colorize(Color.yellow));
                 foreach (var skillDef in def.forcedPassions)
                 {
                     sb.AppendLine($"  - {skillDef.LabelCap}");
@@ -270,7 +276,7 @@ namespace QING_Traits
             if (def.disabledWorkTags != WorkTags.None)
             {
                 sb.AppendLine();
-                sb.AppendLine("禁用工作:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Settings_Tip_DisabledWork".Translate().Colorize(Color.yellow));
                 foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
                 {
                     if (workTag != WorkTags.None && def.disabledWorkTags.HasFlag(workTag))
@@ -286,7 +292,7 @@ namespace QING_Traits
             if (immunityExtension != null && immunityExtension.immuneHediffs != null && immunityExtension.immuneHediffs.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("免疫:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Settings_Tip_Immune".Translate().Colorize(Color.yellow));
                 List<string> hediffLabels = [];
                 foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
                 {
@@ -297,7 +303,7 @@ namespace QING_Traits
                 }
                 if (hediffLabels.Count > 0)
                 {
-                    sb.AppendLine($"  - {string.Join("、", hediffLabels)}");
+                    sb.AppendLine($"  - {string.Join("QING_Settings_ListSeparator".Translate(), hediffLabels)}");
                 }
             }
 
@@ -305,7 +311,7 @@ namespace QING_Traits
             if (Settings.ShowConflictingTraits && def.conflictingTraits != null && def.conflictingTraits.Count > 0)
             {
                 sb.AppendLine();
-                sb.AppendLine("互斥特性:".Colorize(Color.yellow));
+                sb.AppendLine("QING_Settings_Tip_Conflicting".Translate().Colorize(Color.yellow));
                 List<string> conflictingLabels = [];
                 foreach (TraitDef conflictingDef in def.conflictingTraits)
                 {
@@ -320,7 +326,7 @@ namespace QING_Traits
                 }
                 if (conflictingLabels.Count > 0)
                 {
-                    sb.AppendLine($"- {string.Join("、", conflictingLabels)}");
+                    sb.AppendLine($"- {string.Join("QING_Settings_ListSeparator".Translate(), conflictingLabels)}");
                 }
             }
 

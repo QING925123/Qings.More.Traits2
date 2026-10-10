@@ -43,8 +43,9 @@ namespace QING_Traits
             if (pawn.Ideo.classicMode) return;
 
             // 生成全新的随机意识形态
+            // 联机兼容：替换 RandomElement，确保两端抽到同一个文化基础
             Ideo newIdeo = IdeoGenerator.MakeIdeo(
-                DefDatabase<IdeoFoundationDef>.AllDefs.RandomElement()
+                MPSafeRandom.SelectFromList(DefDatabase<IdeoFoundationDef>.AllDefs, pawn, "JJSX_IdeoFoundation")
             );
             if (newIdeo == null) return;
 

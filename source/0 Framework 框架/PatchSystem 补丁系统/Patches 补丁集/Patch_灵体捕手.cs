@@ -5,10 +5,12 @@ using HarmonyLib;
 using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
     [HarmonyPatch(typeof(PawnDiedOrDownedThoughtsUtility), "GetThoughts")]
+    [QingPatchOwner("Trait")]
     public static class Patch_PawnDiedOrDownedThoughtsUtility_GetThoughts
     {
         // 缓存特性定义 - 设置为只读
@@ -68,6 +70,7 @@ namespace QING_Traits
         typeof(DamageInfo?),
         typeof(DamageWorker.DamageResult)
     ])]
+    [QingPatchOwner("Trait")]
     public static class Patch_Pawn_HealthTracker_AddHediff_LTBS
     {
         // 缓存特性定义 - 设置为只读
@@ -126,6 +129,7 @@ namespace QING_Traits
         typeof(DamageInfo?),
         typeof(DamageWorker.DamageResult)
     ])]
+    [QingPatchOwner("Trait")]
     public static class Patch_Pawn_AddHediff_LTBS
     {
         // 缓存定义 - 设置为只读

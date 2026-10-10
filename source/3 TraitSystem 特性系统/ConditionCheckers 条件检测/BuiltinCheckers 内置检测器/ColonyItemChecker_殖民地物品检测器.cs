@@ -189,7 +189,6 @@ namespace QING_Traits.ConditionCheckers
             if (MaxCount > 0 && count > MaxCount)
                 return false;
 
-            context.ResultDetail = $"{cachedItemDef.LabelCap} 数量: {count}（范围: {MinCount}-{MaxCount}）";
             return true;
         }
 
@@ -200,7 +199,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (count > MinCount)
             {
-                context.ResultDetail = $"{cachedItemDef.LabelCap} 数量: {count}（大于 {MinCount}）";
                 return true;
             }
             return false;
@@ -216,7 +214,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (count < MaxCount)
             {
-                context.ResultDetail = $"{cachedItemDef.LabelCap} 数量: {count}（小于 {MaxCount}）";
                 return true;
             }
             return false;
@@ -229,7 +226,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (count > 0)
             {
-                context.ResultDetail = $"拥有 {cachedItemDef.LabelCap}: {count}";
                 return true;
             }
             return false;

@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     AbilityDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 向一名友方单位施加神圣烙印，暂时强化其信念与生理极限。若该单位在烙印持续期间死亡，其身躯将化为一次受控的圣洁殉爆，对周围敌人造成火焰与精神冲击。这并非对生命的剥夺，而是对“牺牲”的赋形——将终末的痛苦，升华为最后的祷言。 -->
+	<Ability_Divine_Guidance.description>Place a sacred brand on a friendly unit, temporarily strengthening their faith and physiological limits. If that unit dies while the brand persists, their body becomes a single controlled holy martyrdom, dealing fire and psychic shock to nearby enemies. This is not the taking of a life, but the giving of form to "sacrifice" - sublimating the agony of the end into a final prayer.</Ability_Divine_Guidance.description>
+	<!-- EN: “神圣指引” -->
+	<Ability_Divine_Guidance.label>"Divine Guidance"</Ability_Divine_Guidance.label>
+	<!-- EN: 在中等距离内锁定一个目标，向目标机械体发射一枚特制的高聚合电磁脉冲弹头。弹头接触装甲后会迅速释放定向电磁乱流，并不直接破坏机械体内部电路，而是使其外部所有可动关节处的伺服电机与液压系统陷入持续数秒的强直性锁死状态，模拟出“装甲瘫痪”的效果。 -->
+	<Ability_Electromagnetic_pulse_signal.description>Lock onto a target at medium range and fire a special high-convergence electromagnetic pulse warhead at a mechanoid. On contact with armour, the warhead rapidly releases a directed electromagnetic surge; rather than directly damaging the mechanoid's internal circuitry, it locks every servo motor and hydraulic system at its external moving joints into rigid tetanus for several seconds, simulating the effect of "armour paralysis".</Ability_Electromagnetic_pulse_signal.description>
+	<!-- EN: 电磁脉冲信号 -->
+	<Ability_Electromagnetic_pulse_signal.label>Electromagnetic Pulse Signal</Ability_Electromagnetic_pulse_signal.label>
+	<!-- EN: 对一个机械体进行超频，之后对机械体造成完全毁伤。 -->
+	<Ability_Extreme_overclocking.description>Overclock a mechanoid, then inflict complete destruction upon it.</Ability_Extreme_overclocking.description>
+	<!-- EN: 极限超频 -->
+	<Ability_Extreme_overclocking.label>Extreme Overclocking</Ability_Extreme_overclocking.label>
+	<!-- EN: 锁定一个目标，使其承受伤害+50%。只能对40格外的目标使用，最大距离60格。 -->
+	<Ability_FatalLock.description>Lock onto a target, causing them to take +50% damage. Can only be used on targets 40 tiles away or more, up to a maximum of 60 tiles.</Ability_FatalLock.description>
+	<!-- EN: 致命锁定 -->
+	<Ability_FatalLock.label>Fatal Lock</Ability_FatalLock.label>
+	<!-- EN: 深吸一口气，胸腔内传来树灵低沉的回响。当这口气缓缓呼出时，空气中浮现出无数微小的翠绿光粒——那是树灵最纯粹的生命气息。光粒所过之处，草叶舒展、花苞轻颤。半径5格内的植物生长进度跃升50%。 -->
+	<QING_Ability_BreathSpiritWood.description>Draw a deep breath, and a deep echo of the spirit-wood resonates within the chest. As the breath is slowly released, countless tiny emerald motes surface in the air - the purest life-breath of the spirit-wood. Where the motes pass, blades of grass unfurl and flower buds tremble. Plant growth within a 5-tile radius jumps by 50%.</QING_Ability_BreathSpiritWood.description>
+	<!-- EN: 灵木之息 -->
+	<QING_Ability_BreathSpiritWood.label>Breath of Spirit Wood</QING_Ability_BreathSpiritWood.label>
+	<!-- EN: 消耗自身80%饱食度（几乎消耗全部，80%为保底释放阈值），令半径2.5格内的所有植物瞬间成熟。 -->
+	<QING_Ability_DecayingBirthe.description>Consume 80% of your own satiety (nearly all of it; 80% is the minimum threshold for casting) to instantly mature all plants within a 2.5-tile radius.</QING_Ability_DecayingBirthe.description>
+	<!-- EN: 朽壤催生 -->
+	<QING_Ability_DecayingBirthe.label>Decayed Soil Quickening</QING_Ability_DecayingBirthe.label>
+	<!-- EN: 通过超凡智能对战场形势的准确分析，以及一名友方角色或自身看破地方弱点的能力。 -->
+	<QING_Ability_DigitalAnalysis.description>Through an archotech intelligence's precise analysis of the battlefield, a friendly character, or oneself, see through the enemy's weaknesses.</QING_Ability_DigitalAnalysis.description>
+	<!-- EN: 数字分析 -->
+	<QING_Ability_DigitalAnalysis.label>Digital Analysis</QING_Ability_DigitalAnalysis.label>
+	<!-- EN: 将指定区域半径4.5格内的所有殖民者单位瞬间传送至施法者身边。（请预留足够多的空间） -->
+	<QING_Ability_MassRecall.description>Instantly teleport all colonist units within a 4.5-tile radius of the designated area to the caster's side. (Please reserve enough space.)</QING_Ability_MassRecall.description>
+	<!-- EN: 群体召回 -->
+	<QING_Ability_MassRecall.label>Mass Recall</QING_Ability_MassRecall.label>
+	<!-- EN: 对一个人病态的爱能激发无数潜能。（被执念角色存活则无法使用第二次，被执念角色死亡后刷新技能） -->
+	<QING_Ability_Obsession.description>Morbid love for a single person can awaken untold potential. (Cannot be used a second time while the obsession target lives; the ability resets when the target dies.)</QING_Ability_Obsession.description>
+	<!-- EN: 病娇执念 -->
+	<QING_Ability_Obsession.label>Yandere Obsession</QING_Ability_Obsession.label>
+	<!-- EN: 创造一个短暂而黑暗的生命连接。在10秒内，将角色身上所有的开放性创口、骨折与组织损伤，都会如同被无形的根须吸取一般，沿着这条痛苦的通道，完整地转移至指定的目标生物体内。（50%概率每次转移创造更大的伤口）连接结束时，施术者将获得暂时的洁净之躯，而承接者则将承受双倍的苦痛叠加。（释放技能必须至少有一个“伤口”） -->
+	<QING_Ability_PainGraft.description>Create a brief, dark link of life. Within 10 seconds, every open wound, fracture and tissue injury on the caster is drawn along this channel of pain - as if siphoned by unseen roots - and transferred whole into the designated target creature. (A 50% chance each transfer creates an even greater wound.) When the link ends the caster gains a temporarily unblemished body, while the recipient bears a doubled burden of agony. (At least one "wound" is required to cast.)</QING_Ability_PainGraft.description>
+	<!-- EN: 痛楚嫁接 -->
+	<QING_Ability_PainGraft.label>Pain Graft</QING_Ability_PainGraft.label>
+	<!-- EN: 为失血的角色快速注入血浆，暂时解决目标失血状态。 -->
+	<QING_Ability_PortablePlasma.description>Quickly infuse a blood-deprived character with plasma, temporarily resolving the target's blood loss.</QING_Ability_PortablePlasma.description>
+	<!-- EN: 随身血浆 -->
+	<QING_Ability_PortablePlasma.label>Portable Plasma</QING_Ability_PortablePlasma.label>
+	<!-- EN: 通过精密的心理引导技术，强行将处于精神崩溃边缘或已经崩溃的目标拉回理智。立即结束目标当前的精神崩溃状态，并通过深层心理安抚赋予其持续的心理稳定感。\n\n‹color=#00FF00›结束精神崩溃 + 目标获得+20心情，持续3天‹/color› -->
+	<QING_Ability_PsychicIntervention.description>Through precise psychological guidance techniques, forcibly draw a target on the brink of - or already in - a mental break back to reason. Immediately ends the target's current mental break and, through deep psychological soothing, grants them a lasting sense of stability.\n\n&lt;color=#00FF00&gt;Ends mental break + target gains +20 mood for 3 days&lt;/color&gt;</QING_Ability_PsychicIntervention.description>
+	<!-- EN: 心理干预 -->
+	<QING_Ability_PsychicIntervention.label>Psychic Intervention</QING_Ability_PsychicIntervention.label>
+	<!-- EN: 透过灵体的眼睛，看穿虚幻的迷雾。在指定位置清除半径3格范围内的战争迷雾，揭示隐藏的地形、建筑和敌人。（备注：主要是建筑迷雾） -->
+	<QING_Ability_SpiritSight.description>See through the mists of illusion with the eyes of a spirit. Clear the fog of war within a 3-tile radius of the designated location, revealing hidden terrain, buildings and enemies. (Note: mainly architectural fog.)</QING_Ability_SpiritSight.description>
+	<!-- EN: 灵视 -->
+	<QING_Ability_SpiritSight.label>Spirit Sight</QING_Ability_SpiritSight.label>
+	<!-- EN: 操控时间流，为指定的友方殖民者清除所有技能的冷却时间。让盟友能够立即再次使用他们的能力。 -->
+	<QING_Ability_TimeAcceleration.description>Manipulate the flow of time to clear all ability cooldowns for the designated friendly colonist, letting allies use their abilities again immediately.</QING_Ability_TimeAcceleration.description>
+	<!-- EN: 时空加速 -->
+	<QING_Ability_TimeAcceleration.label>Time Acceleration</QING_Ability_TimeAcceleration.label>
+	<!-- EN: 为指定的友方角色施加一个临时的晶化护盾，晶化值100/100。只要不被打破就不会消失，晶化值归零后治愈目标全部伤口。 -->
+	<QING_CrystalShield.description>A temporary crystalline energy structure clings to the body's surface. This shield does not absorb damage the way conventional energy barriers do; its mechanism is this - when the bearer takes physical or energy damage, the shield releases stimulated crystallised particles directly into the wound, spending its own stored special energy to temporarily "freeze" and stabilise the injury, preventing tissue from breaking down further.\n\nWhen the shield's energy finally runs out, every temporarily crystallised wound releases a synchronised, directed burst of energy, triggering a controlled, high-intensity biological stimulus that drives the wound through basic tissue reconstruction and healing in an instant. The process is violent and enormously costly, and usually works only once.</QING_CrystalShield.description>
+	<!-- EN: 晶化护盾 -->
+	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
+	<!-- EN: 通过心灵共鸣与虫族建立连接，强制驯服非敌对状态的虫族生物。此技能利用了古老的生物信号，能够绕过常规的驯服难度限制，直接与虫族的原始本能沟通。 -->
+	<QING_PrimalTaming.description>Form a link with insectoids through psychic resonance, forcibly taming non-hostile insectoid creatures. This ability exploits ancient biological signals, bypassing normal taming difficulty limits to communicate directly with the insectoids' primal instincts.</QING_PrimalTaming.description>
+	<!-- EN: 始源驯化 -->
+	<QING_PrimalTaming.label>Primal Taming</QING_PrimalTaming.label>
+	<!-- EN: 对死忠囚犯进行长时间的严刑拷打，清除其死忠状态。 -->
+	<TortureInterrogation.description>Subject an unwavering-loyalty prisoner to prolonged torture, removing their unwavering loyalty.</TortureInterrogation.description>
+	<!-- EN: 严刑拷打 -->
+	<TortureInterrogation.label>Torture Interrogation</TortureInterrogation.label>
+</LanguageData>

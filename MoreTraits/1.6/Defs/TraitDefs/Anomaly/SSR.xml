@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>亵渎恩典</label>
-				<description>霍拉克斯的低语缠绕着{PAWN_nameDef}的梦境，这种不应存在于现实维度的低语，在[PAWN_nameDef]的血液中留下了刻痕。当[PAWN_pronoun]的躯体受损时，伤口深处便会浮现出蠕动着的、半透明的阴影丝络。它们像拥有自我意识般编织着血肉，修复过程伴随着潮湿的粘腻声响和短暂显现的异形特征——皮肤下翻涌的鳞状纹理，指节间滑过的触须虚影，或在眼角一闪而过的非人虹光。\n\n&lt;color=#00FF00&gt;【状态】\n - 获得食尸鬼一般的再生能力&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;
+				<description>霍拉克斯的低语缠绕着{PAWN_nameDef}的梦境，这种不应存在于现实维度的低语，在[PAWN_nameDef]的血液中留下了刻痕。当[PAWN_pronoun]的躯体受损时，伤口深处便会浮现出蠕动着的、半透明的阴影丝络。它们像拥有自我意识般编织着血肉，修复过程伴随着潮湿的粘腻声响和短暂显现的异形特征——皮肤下翻涌的鳞状纹理，指节间滑过的触须虚影，或在眼角一闪而过的非人虹光。\n\n&lt;color=#00FF00&gt;【状态】\n - 获得食尸鬼一般的再生能力&lt;/color&gt;
                 </description>
 				<statOffsets>
 					<ImmunityGainSpeed>-0.1</ImmunityGainSpeed>
@@ -37,7 +37,7 @@
 		<degreeDatas>
 			<li>
 				<label>镜影师</label>
-				<description>[PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n&lt;color=#00FF00&gt;【技能】\n - 自我复制（不复制能力）&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]掌握一种古老而诡谲的技法，能够创造出一个与自身无异的“镜影分身”。这些分身不能掌握[PAWN_possessive]的能力，却能完美复制[PAWN_possessive]的动作与轮廓，能够在敌人视觉与感知中制造混乱或辅助自己工作。\n\n&lt;color=#00FF00&gt;【技能】\n - 自我复制（不复制能力）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -54,7 +54,7 @@
 		<degreeDatas>
 			<li>
 				<label>饲灵者</label>
-				<description>{PAWN_nameDef}在某次异象事件中，让某种不可名状之物‘住’进了自己的身体。作为代价，{PAWN_pronoun}的瞳孔变成了幽蓝色，皮肤下偶尔有暗影蠕动——但那些实体现在看见{PAWN_pronoun}，就像看见了天敌，但为了对抗这种存在{PAWN_nameDef}付出了太多。\n\n&lt;color=#00FF00&gt;【状态】\n - 非人化\n - 每10天为自己注射思滞血清&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在某次异象事件中，让某种不可名状之物‘住’进了自己的身体。作为代价，{PAWN_pronoun}的瞳孔变成了幽蓝色，皮肤下偶尔有暗影蠕动——但那些实体现在看见{PAWN_pronoun}，就像看见了天敌，但为了对抗这种存在{PAWN_nameDef}付出了太多。\n\n&lt;color=#00FF00&gt;【状态】\n - 非人化\n - 每10天为自己注射思滞血清&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_EntityDamageFactor>1</QING_EntityDamageFactor>
 	                <!-- 实体伤害乘数 -->
@@ -84,7 +84,7 @@
 		<degreeDatas>
 			<li>
 				<label>契约祭品</label>
-				<description>与那些得到霍拉克斯祝福的人不同[PAWN_nameDef]从小便体弱多病，常常能够梦到一些光怪陆离的其他梦境，这些梦境之中似乎有什么锁链在锁缚着[PAWN_nameDef]，每次从梦中惊醒都会一身冷汗。随着[PAWN_nameDef]的逐渐成长，{PAWN_pronoun}渐渐感觉到有什么东西在呼唤着{PAWN_pronoun}。\n\n&lt;color=#00FF00&gt; - 「祭牲」仪式参与者获得一层“死亡回避”&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>与那些得到霍拉克斯祝福的人不同[PAWN_nameDef]从小便体弱多病，常常能够梦到一些光怪陆离的其他梦境，这些梦境之中似乎有什么锁链在锁缚着[PAWN_nameDef]，每次从梦中惊醒都会一身冷汗。随着[PAWN_nameDef]的逐渐成长，{PAWN_pronoun}渐渐感觉到有什么东西在呼唤着{PAWN_pronoun}。\n\n&lt;color=#00FF00&gt; - 「祭牲」仪式参与者获得一层“死亡回避”&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->

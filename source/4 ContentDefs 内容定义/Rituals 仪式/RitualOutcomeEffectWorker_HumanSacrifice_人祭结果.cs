@@ -193,6 +193,8 @@ namespace QING_Traits
                 target.health.killedByRitual = true;
 
                 // 循环施加火焰伤害直到死亡（参考VIE WickerManBurning）
+                // 联机兼容：循环内会多次抽取衣物，用递增 index 保证每轮抽到不同衣物
+                int clothingPickIndex = 0;
                 do
                 {
                     // 创建战斗日志条目
@@ -223,8 +225,12 @@ namespace QING_Traits
                     target.TakeDamage(dinfo).AssociateWithLog(logEntry);
 
                     // 同时烧毁一件衣物（增加视觉效果）
-                    if (target.apparel != null &&
-                        target.apparel.WornApparel.TryRandomElement(out Apparel clothing))
+                    // 联机兼容：替换 TryRandomElement，确保两端烧毁同一件衣物
+                    Apparel clothing = target.apparel == null
+                        ? null
+                        : MPSafeRandom.SelectFromList(
+                            target.apparel.WornApparel, target, "HumanSacrificeBurnApparel", ++clothingPickIndex);
+                    if (clothing != null)
                     {
                         clothing.TakeDamage(new DamageInfo(
                             DamageDefOf.Flame, 10f, 0f, -1f,

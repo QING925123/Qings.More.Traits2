@@ -1,7 +1,9 @@
 #nullable enable
 using HarmonyLib;
 using QING_Traits;
+using QING_Traits.CacheSystem;
 using QING_Traits.ConditionCheckers;
+using QING_Traits.PatchSystem.EventSystem;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -20,7 +22,11 @@ namespace QING_Traits.PatchSystem.Event
     public class PatchManager_Event_事件管理 : IPatchModule
     {
         public string ModuleName => "Event";
-        public string ModuleDescription => "处理事件计数器相关的补丁，包括各种游戏事件的计数和触发";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {
@@ -416,23 +422,9 @@ namespace QING_Traits.PatchSystem.Event
                 if (killer.health?.hediffSet == null)
                     return;
 
-                // 受害者（用于过滤检查）
-                Pawn victim = __instance;
-
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = killer.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Kill)
-                    {
-                        // 击杀目标过滤检查
-                        if (counterComp.IsValidKillTarget(victim))
-                        {
-                            counterComp.OnEventTriggered(1);
-                        }
-                    }
-                }
+                // 派发到语义事件总线：补丁只负责识别「发生了一次击杀」这一语义，
+                // 计数器遍历与击杀目标过滤（白名单 / 黑名单 / 类型开关）统一交给 PawnCounterEventHandler
+                Qing_EventDispatch.NotifyCounter(killer, CounterType.Kill, 1f, __instance);
             }
 
             /// <summary>
@@ -444,16 +436,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (ingester == null || ingester.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = ingester.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Eat)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(ingester, CounterType.Eat);
             }
 
             /// <summary>
@@ -476,16 +460,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (!hediff.def.makesSickThought)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = pawn.SafeGetHediffs().ToList();
-                foreach (var existingHediff in hediffs)
-                {
-                    var counterComp = existingHediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Sick)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(pawn, CounterType.Sick);
             }
 
             /// <summary>
@@ -509,19 +485,8 @@ namespace QING_Traits.PatchSystem.Event
                     var lastToil = toils[toils.Count - 1];
                     lastToil.AddFinishAction(() =>
                     {
-                        if (worker.health?.hediffSet == null)
-                            return;
-
-                        // 创建副本列表（使用安全访问方法）
-                        var hediffs = worker.SafeGetHediffs().ToList();
-                        foreach (var hediff in hediffs)
-                        {
-                            var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                            if (counterComp != null && counterComp.Props.counterType == CounterType.Heal)
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                        }
+                        // 派发到语义事件总线（延迟到 toil 结束、治疗真正生效之后才计数）
+                        Qing_EventDispatch.NotifyCounter(worker, CounterType.Heal);
                     });
                 }
 
@@ -537,16 +502,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (__instance == null || worker == null || worker.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = worker.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Build)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(worker, CounterType.Build);
             }
 
             /// <summary>
@@ -570,19 +527,8 @@ namespace QING_Traits.PatchSystem.Event
                     var lastToil = toils[toils.Count - 1];
                     lastToil.AddFinishAction(() =>
                     {
-                        if (worker.health?.hediffSet == null)
-                            return;
-
-                        // 创建副本列表（使用安全访问方法）
-                        var hediffs = worker.SafeGetHediffs().ToList();
-                        foreach (var hediff in hediffs)
-                        {
-                            var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                            if (counterComp != null && counterComp.Props.counterType == CounterType.Harvest)
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                        }
+                        // 派发到语义事件总线（延迟到 toil 结束、采集真正生效之后才计数）
+                        Qing_EventDispatch.NotifyCounter(worker, CounterType.Harvest);
                     });
                 }
 
@@ -611,16 +557,8 @@ namespace QING_Traits.PatchSystem.Event
                     if (pawn.health?.hediffSet == null)
                         continue;
 
-                    // 创建副本列表（使用安全访问方法）
-                    var hediffs = pawn.SafeGetHediffs().ToList();
-                    foreach (var hediff in hediffs)
-                    {
-                        var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                        if (counterComp != null && counterComp.Props.counterType == CounterType.Research)
-                        {
-                            counterComp.OnEventTriggered(1);
-                        }
-                    }
+                    // 派发到语义事件总线：研究完成视为全体殖民者各自的研究事件
+                    Qing_EventDispatch.NotifyCounter(pawn, CounterType.Research);
                 }
             }
 
@@ -640,52 +578,51 @@ namespace QING_Traits.PatchSystem.Event
                 if (pawn == null || pawn.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = pawn.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp == null)
-                        continue;
+                // 先解析出本次 DoBill 工作对应的计数器类型（无法归类则为 null）
+                CounterType? resolvedType = ResolveDoBillCounterType(__instance);
+                if (!resolvedType.HasValue)
+                    return;
 
-                    // 检查DoBill相关工作
-                    if (__instance is JobDriver_DoBill doBillDriver)
-                    {
-                        // 获取配方
-                        var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
-                        if (bill != null && bill.recipe != null)
-                        {
-                            var workSkill = bill.recipe.workSkill;
-                            string recipeDefName = bill.recipe.defName.ToLower();
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(pawn, resolvedType.Value);
+            }
 
-                            // 检查制作
-                            if (counterComp.Props.counterType == CounterType.Craft && workSkill != null && workSkill.defName == "Crafting")
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                            // 检查烹饪
-                            else if (counterComp.Props.counterType == CounterType.Cook && workSkill != null && workSkill.defName == "Cooking")
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                            // 检查修理
-                            else if (counterComp.Props.counterType == CounterType.Repair && recipeDefName.Contains("repair"))
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                            // 检查屠宰
-                            else if (counterComp.Props.counterType == CounterType.Butcher && (recipeDefName.Contains("butcher") || recipeDefName.Contains("slaughter")))
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                            // 检查采矿
-                            else if (counterComp.Props.counterType == CounterType.Mine && (workSkill != null && workSkill.defName == "Mining" || recipeDefName.Contains("mine")))
-                            {
-                                counterComp.OnEventTriggered(1);
-                            }
-                        }
-                    }
-                }
+            /// <summary>
+            /// 解析 DoBill 类工作（制作 / 烹饪 / 修理 / 屠宰 / 采矿）对应的计数器类型。
+            /// 判定规则与改造前逐条保持一致：
+            /// 仅当 bill 与 recipe 均存在时才归类；Crafting 技能 → 制作、Cooking 技能 → 烹饪、
+            /// 配方名含 repair → 修理、含 butcher/slaughter → 屠宰、Mining 技能或配方名含 mine → 采矿。
+            /// 睡眠（Sleep）不在此处处理，由 HediffComp_QING_EventCounter 在组件侧检测「入睡」上升沿，
+            /// 因为原版 JobDriver_LayDown 的任务永远不会以 JobCondition.Succeeded 结束。
+            /// </summary>
+            private static CounterType? ResolveDoBillCounterType(JobDriver jobDriver)
+            {
+                if (jobDriver is not JobDriver_DoBill doBillDriver)
+                    return null;
+
+                var bill = doBillDriver.BillGiver?.BillStack?.Bills?.FirstOrDefault();
+                if (bill?.recipe == null)
+                    return null;
+
+                var workSkill = bill.recipe.workSkill;
+                string recipeDefName = bill.recipe.defName.ToLower();
+
+                if (workSkill != null && workSkill.defName == "Crafting")
+                    return CounterType.Craft;
+
+                if (workSkill != null && workSkill.defName == "Cooking")
+                    return CounterType.Cook;
+
+                if (recipeDefName.Contains("repair"))
+                    return CounterType.Repair;
+
+                if (recipeDefName.Contains("butcher") || recipeDefName.Contains("slaughter"))
+                    return CounterType.Butcher;
+
+                if ((workSkill != null && workSkill.defName == "Mining") || recipeDefName.Contains("mine"))
+                    return CounterType.Mine;
+
+                return null;
             }
 
             /// <summary>
@@ -702,16 +639,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = playerNegotiator.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Trade)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(playerNegotiator, CounterType.Trade);
             }
 
             /// <summary>
@@ -730,16 +659,8 @@ namespace QING_Traits.PatchSystem.Event
                 if (initiator == null || initiator.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = initiator.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Social)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(initiator, CounterType.Social);
             }
 
             /// <summary>
@@ -747,37 +668,82 @@ namespace QING_Traits.PatchSystem.Event
             /// </summary>
             private static readonly Dictionary<Thing, DamageInfo> lastDamageInfo = [];
 
+            #region ICacheManager 桥接实现
+
+            /// <summary>
+            /// ICacheManager 接口实现的嵌套类
+            /// 让采矿伤害记录接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+            ///
+            /// 为什么必须清：字典键是 Thing 引用，残留会让整个旧地图无法被 GC 回收
+            /// （读档丢弃地图时不会触发 Thing.Destroy，补丁本身的清理只能覆盖「被摧毁」这一条路径）。
+            /// </summary>
+            private sealed class CacheManagerImpl : QingCacheManagerBase
+            {
+                /// <summary>
+                /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+                /// </summary>
+                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+                public override string CacheName => "MiningDamageRecord";
+
+                public override int ItemCount => lastDamageInfo.Count;
+
+                /// <summary>
+                /// 作用域：GameState —— 记录的是本存档内矿物最后被谁打过
+                /// </summary>
+                public override CacheScope Scope => CacheScope.GameState;
+
+                /// <summary>
+                /// 清理优先级：132 —— 记录型字典，无依赖
+                /// </summary>
+                public override int ClearPriority => 132;
+
+                /// <summary>
+                /// 状态存储型缓存：只记录「谁被我挖过」，没有命中率概念
+                /// </summary>
+                public override bool TracksStatistics => false;
+
+                public override void Clear()
+                {
+                    lastDamageInfo.Clear();
+                }
+            }
+
+            #endregion
+
             /// <summary>
             /// Thing.Destroy方法的后缀补丁
             /// 在可矿物被销毁时递增采矿计数器
             /// </summary>
             public static void Thing_Destroy_Postfix(Thing __instance)
             {
-                // 检查是否为可矿物
-                if (__instance == null || !__instance.def.mineable)
+                if (__instance == null)
                     return;
 
-                // 从静态字典获取最后攻击者
-                if (!lastDamageInfo.TryGetValue(__instance, out var dinfo))
+                // 先把记录摘掉，再判其它条件
+                // 原因：字典是 static，不随存档释放；而下面任何一个 return 都会让记录永久残留。
+                // 地图卸载 / 读档丢弃旧地图时并不一定触发 Thing.Destroy，
+                // 残留的 Thing 引用会一直阻止整个旧地图对象被 GC 回收（这就是真实的内存泄漏路径）
+                bool hadRecord = lastDamageInfo.TryGetValue(__instance, out DamageInfo dinfo);
+                if (hadRecord)
+                {
+                    lastDamageInfo.Remove(__instance);
+                }
+
+                // 检查是否为可矿物
+                if (!__instance.def.mineable)
+                    return;
+
+                // 没有记录则无从判断攻击者
+                if (!hadRecord)
                     return;
 
                 // 获取攻击者
                 if (dinfo.Instigator is not Pawn miner || miner.health?.hediffSet == null)
                     return;
 
-                // 创建副本列表（使用安全访问方法）
-                var hediffs = miner.SafeGetHediffs().ToList();
-                foreach (var hediff in hediffs)
-                {
-                    var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                    if (counterComp != null && counterComp.Props.counterType == CounterType.Mine)
-                    {
-                        counterComp.OnEventTriggered(1);
-                    }
-                }
-
-                // 清理字典
-                lastDamageInfo.Remove(__instance);
+                // 派发到语义事件总线
+                Qing_EventDispatch.NotifyCounter(miner, CounterType.Mine);
             }
 
             /// <summary>
@@ -832,6 +798,54 @@ namespace QING_Traits.PatchSystem.Event
 
             #endregion
 
+            #region ICacheManager 桥接实现
+
+            /// <summary>
+            /// ICacheManager 接口实现的嵌套类
+            /// 让心情补丁的两层静态状态接入 CacheRegistry 的统一生命周期（读档 / 开新档时复位）
+            ///
+            /// 为什么必须清：_traitCache 的键是 pawn.thingIDNumber，
+            /// 而 thingIDNumber 只在单个存档内唯一 —— 读档后新存档的 Pawn 可能复用同一个号，
+            /// 于是「是否有 QING_ 特性」会读到上一个存档的结论，导致心情偏移漏算或错算。
+            /// </summary>
+            private sealed class CacheManagerImpl : QingCacheManagerBase
+            {
+                /// <summary>
+                /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+                /// </summary>
+                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+                public override string CacheName => "MoodTraitCache";
+
+                public override int ItemCount => _traitCache.Count;
+
+                /// <summary>
+                /// 作用域：GameState —— 缓存的是本存档 Pawn 的特性检查结果
+                /// </summary>
+                public override CacheScope Scope => CacheScope.GameState;
+
+                /// <summary>
+                /// 清理优先级：133 —— 紧跟采矿记录之后
+                /// </summary>
+                public override int ClearPriority => 133;
+
+                public override void Clear()
+                {
+                    _traitCache.Clear();
+
+                    // 计数器一并归零：它们只是「距离上次清理过了多少次调用」的自增计数，
+                    // 归零只会让下一次清理提前，不会漏清
+                    _cacheTick = 0;
+                    _globalFlagUpdateTick = 0;
+
+                    // 全局标志复位为 true（保守策略）：宁可多算一次，也不能因为
+                    // 上一个存档里「没人有 QING_ 特性」而让新存档的心情补丁被整体跳过
+                    _anyColonistHasQINGTrait = true;
+                }
+            }
+
+            #endregion
+
             /// <summary>
             /// 心情值计算补丁 - 性能优化v2版
             /// 
@@ -869,8 +883,13 @@ namespace QING_Traits.PatchSystem.Event
                 // 第三层：Pawn级别缓存
                 if (!_traitCache.TryGetValue(pawnHash, out bool hasRelevantTrait))
                 {
+                    CacheManagerImpl.Instance.RecordMiss();
                     hasRelevantTrait = CheckHasMoodModifierTraits(pawn);
                     _traitCache[pawnHash] = hasRelevantTrait;
+                }
+                else
+                {
+                    CacheManagerImpl.Instance.RecordHit();
                 }
 
                 if (!hasRelevantTrait)
@@ -1127,6 +1146,18 @@ namespace QING_Traits.PatchSystem.Event
         /// <summary>
         /// 通用事件系统 - 提供游戏底层事件拦截点
         /// 允许其他模块注册回调，实现事件驱动的功能扩展
+        ///
+        /// 【通道定位（波次四正式确立的「分线通道」）】
+        /// 本类是本项目的分线：**拦截型事件**专用通道。判定标准只有一条 —— 事件是否需要改写原版行为？
+        /// - 需要改写原版返回值、短路原方法、改写 IL（心情偏移修正、ThoughtWorker 否决、AddHediff 拦截、
+        ///   技能描述改写、遗忘速度 IL 注入）→ 走本类。因为这里的回调签名是 Func&lt;..., T?&gt;，
+        ///   有返回值出口，能把改写结果写回原方法。
+        /// - 只是通知「发生了什么」（进食、击杀、建造、交易等计数）→ 走总线 Qing_EventManager，
+        ///   统一入口为 Qing_EventDispatch.NotifyCounter。
+        ///
+        /// 之所以两条通道不能合并：IEventHandler.HandleEvent 的签名是
+        /// void HandleEvent(IGameEvent gameEvent)，没有任何返回值出口，装不下「拦截并改写」的语义；
+        /// 反过来 Func 型回调也进不了总线的批处理与去重体系。各司其职，不要互相搬运。
         /// </summary>
         public static class Qing_EventSystem
         {

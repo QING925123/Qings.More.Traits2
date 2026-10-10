@@ -9,7 +9,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵视研究</label>
-				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】\n - 清除区域迷雾&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n&lt;color=#00FF00&gt;【技能】\n - 清除区域迷雾&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -60,7 +60,7 @@
 		<degreeDatas>
 			<li>
 				<label>牲祭</label>
-				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 【状态】\n - 「受击」≥20时激发血灵护盾，最多三次\n - 携带“亡魂脊柱”（自然刷新时携带）\n - 「祭牲」仪式执行者获得全技能+1&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n&lt;color=#00FF00&gt; - 【状态】\n - 「受击」≥20时激发血灵护盾，最多三次\n - 携带“亡魂脊柱”（自然刷新时携带）\n - 「祭牲」仪式执行者获得全技能+1&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>0.05</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -119,7 +119,7 @@
 		<degreeDatas>
 			<li>
 				<label>禁忌文库</label>
-				<description>[PAWN_nameDef]的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在[PAWN_possessive]的记忆里，只在等一个时机。当[PAWN_nameDef]被献祭的那一刻，那些知识就会涌现出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+25，高级异象研究点数+25&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在[PAWN_possessive]的记忆里，只在等一个时机。当[PAWN_nameDef]被献祭的那一刻，那些知识就会涌现出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+25，高级异象研究点数+25&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -179,7 +179,7 @@
 		<degreeDatas>
 			<li>
 				<label>丰饶祭品</label>
-				<description>在[PAWN_nameDef]被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n&lt;color=#00FF00&gt; - 「祭牲」催熟献祭点附近半径40格的所有作物&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#CC2233&gt;◉异象 (Anomaly) DLC &lt;/color&gt;</description>
+				<description>在[PAWN_nameDef]被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n&lt;color=#00FF00&gt; - 「祭牲」催熟献祭点附近半径40格的所有作物&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->

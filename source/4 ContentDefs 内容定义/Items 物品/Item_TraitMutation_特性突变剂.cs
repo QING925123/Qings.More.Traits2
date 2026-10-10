@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using RimWorld;
@@ -361,7 +361,14 @@ namespace QING_Traits
         {
             try
             {
-                var harmony = new Harmony("QING_Traits.MutationAgentStacking");
+                // 走总线申请分线通道。原因判定（见 PatchFallbackReason 的判定顺序）：
+                // 本补丁属于物品侧（内容定义模块），由该模块自行 [StaticConstructorOnStartup]
+                // 手工装配，不经 [HarmonyPatch] 装配器，
+                // 生命周期与主干那批补丁类不同步，需要能单独摘除。
+                var harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                    "QING_Traits.MutationAgentStacking",
+                    QING_Traits.PatchSystem.PatchFallbackReason.IndependentLifecycle,
+                    "Item_TraitMutation_特性突变剂.cs");
                 
                 // 修补 Thing.CanStackWith 方法
                 var originalMethod = typeof(Thing).GetMethod("CanStackWith", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
@@ -383,46 +390,97 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 前缀补丁：在 CanStackWith 执行前检查是否为特性突变剂
-        /// 如果两个物品都是特性突变剂且特性组合不同，则阻止堆叠
+        /// 目标物品的 defName 常量，避免在热路径（CanStackWith 会被 UI 与作业系统高频调用）中重复写字符串字面量。
+        /// </summary>
+        private const string MutationAgentDefName = "QING_TraitMutationAgent";
+
+        /// <summary>
+        /// 前缀补丁：在 CanStackWith 执行前检查是否为特性突变剂。
+        /// 
+        /// 设计原则（重要）：
+        /// - 本补丁只负责「相同特性组合的突变剂才允许堆叠」这一条额外规则；
+        /// - 凡是无法确定的输入（null、缺组件、特性数据缺失），一律【交还原版】处理，
+        ///   绝不越权写出 __result，避免把原版行为覆盖成错误结果。
+        /// 
+        /// 防御性说明：
+        /// 1. Thing.CanStackWith 是 virtual 方法，除原版 JobDriver_DoBill 外，
+        ///    其他 Mod（如 CommonSense）与 UI 路径都可能调用，甚至传入 null（原版该方法
+        ///    第一行就摸 other.Destroyed，本身不判空）。旧实现缺少 null 检查，
+        ///    一旦被外部以 null 调用就会抛出 NullReferenceException，污染整条调用链，
+        ///    因此这里必须先判空，再判断是否为我们的物品。
+        /// 2. comp.Traits 在极端情况下（损坏存档、Scribe_Collections 反序列化失败）可能为 null，
+        ///    旧实现在 traits1.Count 处会直接抛空引用。
+        /// 3. 列表元素理论上不为 null，但仍逐项判空，避免取 t1.def 时炸掉。
         /// </summary>
         public static bool CanStackWith_Prefix(Thing __instance, Thing other, ref bool __result)
         {
-            // 检查是否为特性突变剂
-            if (__instance.def.defName != "QING_TraitMutationAgent" || other.def.defName != "QING_TraitMutationAgent")
+            // ── 第 0 层：实例判空 ──
+            // __instance 为 null 说明调用方本身就异常，交还原版（原版会自行抛错或返回 false）；
+            // other 为 null 则原版第一行 other.Destroyed 就会 NRE，但那是原版行为，
+            // 不是我们该替它接管的地方 —— 我们的职责是「不要成为新的崩溃源」。
+            if (__instance == null || other == null)
             {
-                // 不是特性突变剂，让原方法继续执行
                 return true;
             }
 
-            // 获取两个物品的特性组件
+            // ── 第 1 层：只处理自己的物品 ──
+            // 注意顺序：先拿 def 引用再取 defName，任一步为 null 都直接退出，
+            // 保证「不是突变剂」这条不变量在任何异常数据下都成立。
+            ThingDef selfDef = __instance.def;
+            ThingDef otherDef = other.def;
+            if (selfDef == null || otherDef == null)
+            {
+                return true;
+            }
+
+            // 任一不是突变剂 → 与原版逻辑无冲突，直接交还原版
+            // （原版 def != other.def 时本就会返回 false，无需我们插手）
+            if (selfDef.defName != MutationAgentDefName || otherDef.defName != MutationAgentDefName)
+            {
+                return true;
+            }
+
+            // ── 第 2 层：取特性组件 ──
             var comp1 = __instance.TryGetComp<CompMutationTraits>();
             var comp2 = other.TryGetComp<CompMutationTraits>();
 
-            // 如果任一组件为空，让原方法处理
+            // 组件缺失（Def 配置错误 / 物品被特殊方式创建）→ 交还原版，避免覆盖成错误结果
             if (comp1 == null || comp2 == null)
             {
                 return true;
             }
 
-            // 比较特性组合是否相同
+            // ── 第 3 层：取特性列表 ──
             var traits1 = comp1.Traits;
             var traits2 = comp2.Traits;
 
-            // 如果特性数量不同，肯定不能堆叠
+            // 特性数据缺失 → 无法比较，交还原版（原版按 def/Stuff 比较，行为可预期）
+            if (traits1 == null || traits2 == null)
+            {
+                return true;
+            }
+
+            // ── 第 4 层：数量不同 → 必然不能堆叠 ──
+            // 这里可以安全接管：数量不同是确定性结论，与原版返回 false 一致。
             if (traits1.Count != traits2.Count)
             {
                 __result = false;
                 return false; // 跳过原方法
             }
 
-            // 比较每个特性是否相同
+            // ── 第 5 层：逐项比较 ──
             for (int i = 0; i < traits1.Count; i++)
             {
                 var t1 = traits1[i];
                 var t2 = traits2[i];
 
-                // 如果特性定义或等级不同，则不能堆叠
+                // 元素为 null（损坏存档）→ 无法判定，交还原版，宁可堆叠也不误判
+                if (t1 == null || t2 == null)
+                {
+                    return true;
+                }
+
+                // 特性定义或等级不同 → 不能堆叠
                 if (t1.def != t2.def || t1.Degree != t2.Degree)
                 {
                     __result = false;
@@ -430,7 +488,7 @@ namespace QING_Traits
                 }
             }
 
-            // 特性组合完全相同，可以堆叠（让原方法继续执行）
+            // 特性组合完全相同 → 交还原版执行正常的堆叠判定（def / Stuff / 遗物等检查）
             return true;
         }
     }

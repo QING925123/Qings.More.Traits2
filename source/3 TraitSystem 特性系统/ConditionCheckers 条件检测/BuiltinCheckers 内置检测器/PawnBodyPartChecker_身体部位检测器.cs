@@ -130,20 +130,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnBodyPart_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            BodyPartCheckMode.MissingBodyPart => "身体部位缺失检测",
-            BodyPartCheckMode.HasProsthetic => "义肢检测",
-            BodyPartCheckMode.BodyPartInjured => "身体部位受伤检测",
-            BodyPartCheckMode.HasOldInjury => "旧伤检测",
-            BodyPartCheckMode.BodyPartHealthy => "身体健康检测",
-            BodyPartCheckMode.HediffSeverityAboveThreshold => "伤害严重度检测",
-            BodyPartCheckMode.HasSpecificHediffType => "特定Hediff类型检测",
-            _ => "身体部位检测"
-        };
-
-        public override string Description => "检测Pawn的身体部位状态和健康状况";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         #endregion
@@ -186,7 +172,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetParts.Count == 0)
             {
-                context.ResultDetail = "未配置目标身体部位";
                 return false;
             }
 
@@ -210,12 +195,10 @@ namespace QING_Traits.ConditionCheckers
                 // 要求所有部位都缺失
                 if (missingParts.Count == targetParts.Count)
                 {
-                    context.ResultDetail = $"所有目标部位都已缺失: {string.Join(", ", missingParts.Select(p => p.label))}";
                     return true;
                 }
                 
                 var presentParts = targetParts.Except(missingParts).Select(p => p.label);
-                context.ResultDetail = $"部分部位仍存在: {string.Join(", ", presentParts)}";
                 return false;
             }
             else
@@ -223,11 +206,9 @@ namespace QING_Traits.ConditionCheckers
                 // 任一部位缺失即通过
                 if (missingParts.Count > 0)
                 {
-                    context.ResultDetail = $"缺失身体部位: {string.Join(", ", missingParts.Select(p => p.label))}";
                     return true;
                 }
 
-                context.ResultDetail = $"所有目标部位完好: {string.Join(", ", targetParts.Select(p => p.label))}";
                 return false;
             }
         }
@@ -249,11 +230,9 @@ namespace QING_Traits.ConditionCheckers
 
                 if (hasAnyProsthetic)
                 {
-                    context.ResultDetail = "Pawn拥有义肢";
                     return true;
                 }
 
-                context.ResultDetail = "Pawn无义肢";
                 return false;
             }
 
@@ -277,11 +256,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (foundProsthetics.Count > 0)
             {
-                context.ResultDetail = $"拥有义肢: {string.Join(", ", foundProsthetics)}";
                 return true;
             }
 
-            context.ResultDetail = $"未拥有目标义肢: {string.Join(", ", prosthetics.Select(p => p.label))}";
             return false;
         }
 
@@ -294,7 +271,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetParts.Count == 0)
             {
-                context.ResultDetail = "未配置目标身体部位";
                 return false;
             }
 
@@ -324,11 +300,9 @@ namespace QING_Traits.ConditionCheckers
                 // 要求所有部位都受伤
                 if (injuredParts.Select(ip => ip.part).Distinct().Count() >= targetParts.Count)
                 {
-                    context.ResultDetail = $"所有目标部位都已受伤: {string.Join(", ", injuredParts.Select(ip => $"{ip.part.label}({ip.severity:F2})"))}";
                     return true;
                 }
 
-                context.ResultDetail = "并非所有目标部位都受伤";
                 return false;
             }
             else
@@ -336,11 +310,9 @@ namespace QING_Traits.ConditionCheckers
                 // 任一部位受伤即通过
                 if (injuredParts.Count > 0)
                 {
-                    context.ResultDetail = $"身体部位受伤: {string.Join(", ", injuredParts.Select(ip => $"{ip.part.label}({ip.severity:F2})"))}";
                     return true;
                 }
 
-                context.ResultDetail = "目标部位无受伤";
                 return false;
             }
         }
@@ -374,11 +346,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (oldInjuries.Count > 0)
             {
-                context.ResultDetail = $"有旧伤: {string.Join(", ", oldInjuries.Select(oi => $"{oi.part?.label ?? "未知"}({oi.severity:F2})"))}";
                 return true;
             }
 
-            context.ResultDetail = "无旧伤记录";
             return false;
         }
 
@@ -399,11 +369,9 @@ namespace QING_Traits.ConditionCheckers
 
                 if (!hasAnyInjury)
                 {
-                    context.ResultDetail = "身体完全健康（无任何伤害）";
                     return true;
                 }
 
-                context.ResultDetail = "身体有伤害";
                 return false;
             }
 
@@ -425,11 +393,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (unhealthyParts.Count == 0)
             {
-                context.ResultDetail = $"所有目标部位健康: {string.Join(", ", targetParts.Select(p => p.label))}";
                 return true;
             }
 
-            context.ResultDetail = $"不健康的部位: {string.Join(", ", unhealthyParts.Select(p => p.label))}";
             return false;
         }
 
@@ -445,11 +411,9 @@ namespace QING_Traits.ConditionCheckers
             if (severeHediffs.Count > 0)
             {
                 var top3 = severeHediffs.OrderByDescending(h => h.Severity).Take(3);
-                context.ResultDetail = $"存在高严重度Hediff: {string.Join(", ", top3.Select(h => $"{h.def.label}({h.Severity:F2})"))}";
                 return true;
             }
 
-            context.ResultDetail = $"无超过阈值的Hediff (阈值: {MinInjurySeverity:F2}-{MaxInjurySeverity:F2})";
             return false;
         }
 
@@ -462,7 +426,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (targetTypes.Count == 0)
             {
-                context.ResultDetail = "未配置目标Hediff类型";
                 return false;
             }
 
@@ -482,11 +445,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (foundTypes.Count > 0)
             {
-                context.ResultDetail = $"存在目标Hediff类型: {string.Join(", ", foundTypes)}";
                 return true;
             }
 
-            context.ResultDetail = $"不存在目标Hediff类型: {string.Join(", ", targetTypes.Select(t => t.label))}";
             return false;
         }
 

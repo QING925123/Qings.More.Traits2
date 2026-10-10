@@ -37,7 +37,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnInjury_" + CheckMode.ToString();
 
-        public override string Label => $"受伤检测: {CheckMode}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -71,7 +70,9 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool HasAnyInjury(ConditionCheckContext context)
         {
-            List<string> injuries = [];
+            // 原先是 List<string> injuries，但其内容从未被读取（只用到 .Count），
+            // 其中的中文描述（如「缺失」前缀）属于死数据；改为纯计数，顺带免去每 Tick 的列表分配
+            int injuryCount = 0;
 
             foreach (Hediff hediff in context.Pawn.health.hediffSet.hediffs)
             {
@@ -80,7 +81,7 @@ namespace QING_Traits.ConditionCheckers
 
                 if (IsPhysicalInjury(hediff))
                 {
-                    injuries.Add(hediff.def.label);
+                    injuryCount++;
                 }
             }
 
@@ -89,13 +90,12 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (missingPart?.Part?.def != null)
                 {
-                    injuries.Add("缺失" + missingPart.Part.def.label);
+                    injuryCount++;
                 }
             }
 
-            if (injuries.Count >= MinInjuryCount)
+            if (injuryCount >= MinInjuryCount)
             {
-                context.ResultDetail = $"受伤: {string.Join(", ", injuries.Take(3))} (共{injuries.Count}处)";
                 return true;
             }
 
@@ -110,7 +110,6 @@ namespace QING_Traits.ConditionCheckers
             // 使用原版缓存属性，性能更好
             if (context.Pawn.health.hediffSet.BleedRateTotal > 0f)
             {
-                context.ResultDetail = $"流血中 (总流血速率: {context.Pawn.health.hediffSet.BleedRateTotal:F2})";
                 return true;
             }
 
@@ -135,7 +134,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (missingParts.Count >= MinInjuryCount)
             {
-                context.ResultDetail = $"缺失身体部位: {string.Join(", ", missingParts.Take(3))} (共{missingParts.Count}处)";
                 return true;
             }
 
@@ -164,7 +162,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (permanentInjuries.Count >= MinInjuryCount)
             {
-                context.ResultDetail = $"永久伤: {string.Join(", ", permanentInjuries.Take(3))} (共{permanentInjuries.Count}处)";
                 return true;
             }
 

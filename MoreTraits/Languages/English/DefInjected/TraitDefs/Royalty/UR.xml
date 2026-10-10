@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分——并非指物质财富，而是其文明巅峰时期关于“卓越人类”理念的活体结晶。[PAWN_pronoun]在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对[PAWN_pronoun]而言并非坠落，对“天授”实质极端现实的压力测试。\n\n‹color=#00FF00› - 超凡的领袖魅力，不会与任何人发生社交冲突‹/color› -->
+	<QING_DZSW.degreeDatas.0.description>[PAWN_nameDef] is a posthumous child of the fallen glitter world, a living fragment of the Empire's grandest legacy - not its material wealth, but the very idea of the "exceptional human" crystallized at the peak of its civilization. Before birth {PAWN_pronoun} underwent the most precise embryonic optimization and neural potential development; {PAWN_possessive} genome was compiled with learning adaptability and physiological coordination far beyond the ordinary. Exile to the rimworld is no fall for {PAWN_pronoun} - merely a stress test of "god-given" gifts against brutal reality.\n\n&lt;color=#00FF00&gt; - Superb leadership charisma; never gets into social conflicts&lt;/color&gt;</QING_DZSW.degreeDatas.0.description>
+	<!-- EN: 诞资圣武 -->
+	<QING_DZSW.degreeDatas.0.label>Born Exceptional</QING_DZSW.degreeDatas.0.label>
+	<!-- EN: 伴随着一些流言蜚语，曾经闪耀世界的遗腹子"{PAWN}"决定到你的殖民地观摩一番 -->
+	<QING_DZSW.modExtensions.0.messageText>Amid rumours and whispers, a posthumous child of the fallen glitter world - "{PAWN}" - has decided to come and observe your colony.</QING_DZSW.modExtensions.0.messageText>
+	<!-- EN: 虚境裂隙曾毫无征兆地在[PAWN_nameDef]的世界上撕开一道裂口。当大多数人在尖叫与混乱中逃离时，[PAWN_nameDef]却鬼使神差地将手伸进了那道紫色的深渊，裂隙在那一瞬间闭合了。再次醒来时，[PAWN_nameDef]的瞳孔深处多了一抹永不熄灭的紫色微光。一个来自虚境的古老的不羁魂灵寄居在了[PAWN_possessive]体内。但凡人血肉之躯太脆弱了，根本承受不住虚境无穷无尽的力量。每一次心跳都在灼烧神经，每一次呼吸都在透支生命。\n\n‹color=#00FF00›【状态】\n - 无穷无尽的灵能\n 【技能】\n - 通过祈求呼唤某位虚境"超主"的注意\n - 渴求之器具\n - 生命之织缕\n - 世界之喰煞\n - 魂灵之月窠\n但同时会受到四位“超主”的限制，每一种赐福都是独特的‹/color› -->
+	<QING_HJXY.degreeDatas.0.description>An anomaly rift once tore open over [PAWN_nameDef]'s world without warning. While most fled in screaming chaos, [PAWN_nameDef] reached into that violet abyss as if possessed - and the rift closed in that very instant. When {PAWN_pronoun} woke again, a violet glimmer that would never go out had settled deep in {PAWN_possessive} pupils. An ancient, unruly soul from the void now dwells within {PAWN_possessive} body. But mortal flesh is far too fragile to bear the void's endless power. Every heartbeat scorches the nerves. Every breath overspends a life.\n\n&lt;color=#00FF00&gt;【Status】\n - Endless psychic power\n 【Skills】\n - Invoke a void "Overlord" to draw their attention\n - Vessel of Craving\n - Weave of Life\n - Devourer of Worlds\n - Moon-Nest of Souls\nBut {PAWN_pronoun} is also bound by all four "Overlords", and each blessing is unique&lt;/color&gt;</QING_HJXY.degreeDatas.0.description>
+	<!-- EN: 魂寄虚渊 -->
+	<QING_HJXY.degreeDatas.0.label>Soul Lodged in the Void</QING_HJXY.degreeDatas.0.label>
+	<!-- EN: 一名被放逐的流浪者"{PAWN}"前来，让几乎所有殖民者都感到内心悸动... -->
+	<QING_HJXY.modExtensions.0.messageText>An exiled wanderer, "{PAWN}", has arrived - and nearly every colonist feels a strange stirring within...</QING_HJXY.modExtensions.0.messageText>
+</LanguageData>

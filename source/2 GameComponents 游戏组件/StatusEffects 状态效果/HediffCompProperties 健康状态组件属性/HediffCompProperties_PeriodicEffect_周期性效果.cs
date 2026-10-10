@@ -134,6 +134,30 @@ namespace QING_Traits
         /// </summary>
         public MessageTypeDef messageType;
 
+        // ===== 提前预警 =====
+
+        /// <summary>
+        /// 提前预警时间（tick）。大于 0 时，剩余时间降到该值会发送一次预警消息；0 表示不预警。
+        /// 例：intervalTicks = 480000（8 游戏天）+ warningLeadTicks = 60000（1 游戏天）→ 触发前 1 天发出提示。
+        /// 每轮计时只预警一次，触发后自动复位，进入下一轮。
+        /// </summary>
+        public int warningLeadTicks = 0;
+
+        /// <summary>
+        /// 预警消息翻译key（支持 {0} 占位符，填入剩余时间）
+        /// </summary>
+        public string warningKey;
+
+        /// <summary>
+        /// 预警消息原文（支持 {PAWN} / {0} 占位符；与 warningKey 二选一，此字段优先）
+        /// </summary>
+        public string warningText;
+
+        /// <summary>
+        /// 预警消息类型，null 表示使用 ThreatBig（原版红色警报样式）
+        /// </summary>
+        public MessageTypeDef warningType;
+
         // ===== 面板显示 =====
 
         /// <summary>

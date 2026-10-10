@@ -1,0 +1,55 @@
+# 批 20：QING_AbilityDef(20) + QING_TradeEntryDef(19) + MentalStateDef(15)
+Ability_Accelerate.description	Stir the body's latent potential, entering a temporary high-speed state that boosts movement speed.
+Ability_Accelerate.label	Accelerate
+Ability_Eat_efficiently.description	Stir the body's latent potential, entering a temporary efficient-feeding state that greatly increases eating speed. (Self-cast only.)
+Ability_Eat_efficiently.label	Wolfing Down
+QING_Ability_BattleSpiritActivation.description	Stir your own physical potential, briefly entering a battle-frenzy state that raises all damage dealt and melee damage for a time.
+QING_Ability_BattleSpiritActivation.label	Battle Spirit Activation
+QING_Ability_ConcentrateCalm.description	Breathing slows, stray thoughts fade, surrounding sounds grow clear yet distant, and the mind gradually becomes one - granting all your melee attacks a stunning effect.
+QING_Ability_ConcentrateCalm.label	Concentrated Calm
+QING_Ability_GeneStrip.description	Remove a chosen gene from yourself. You may choose to remove a xenogene or an endogene. This is irreversible - the gene is permanently lost once removed.
+QING_Ability_GeneStrip.label	Gene Strip
+QING_Ability_SelfClone.description	Through mysterious psychic technology, replicate yourself to create a clone. The clone inherits all your stats, skills and equipment, and perishes after a time.
+QING_Ability_SelfClone.label	Mirror Image
+QING_Ability_SelfSacrifice.description	Sacrifice 50% of your own satiety and rest to perform a large-area but low-quality emergency bandaging for nearby injured friendly characters.
+QING_Ability_SelfSacrifice.label	Self-Sacrifice
+QING_Ability_SpiritDive.description	Sink your consciousness into the boundless void and form a brief link with some power lurking in the unseen. The link is unstable - each dive brings back a different gift.\n\n<color=#00FF00>Randomly gain one "Overlord" boon from the stars.</color>
+QING_Ability_SpiritDive.label	Spirit Dive
+QING_Ability_SummonCaravan.description	Through a private frequency, randomly summon a friendly caravan to trade. The caravan appears from the map edge and heads for your base.
+QING_Ability_SummonCaravan.label	Summon Caravan
+WildernessPrayer.description	Through prolonged chanting that follows ancient tones, attempt to commune and bargain with the formless primal "power" of the wilderness. When the ritual completes, a surge of pure life force is injected into the target, forcibly activating their self-healing mechanism and mending most of their wounds. Yet this direct negotiation with the wilderness is highly unstable, always stirring violent imbalance in the surrounding environment - acid rain may fall from a clear sky without warning, deadly toxic fog may surge up from cracks in the earth, or a storm laden with radioactive dust may sweep in. Every healing means bearing the wilderness's unpredictable "echo" cast back in return.\n\n<color=#00FF00>Bandages all wounds, randomly cures 1-3 diseases (vanilla), then triggers an environmental event (generally negative / vanilla)</color>
+WildernessPrayer.label	Wilderness Prayer
+QING_Trade_ArchiteCapsule.label	Exchange: Archite Gene Capsule
+QING_Trade_ArchotechTraitExtractor.label	Exchange: Archotech Trait Extractor
+QING_Trade_Cloth_500.label	Exchange: Cloth x500
+QING_Trade_ComponentIndustrial_10.label	Exchange: Components x10
+QING_Trade_ComponentSpacer_5.label	Exchange: Advanced Components x5
+QING_Trade_Gold_100.label	Exchange: Gold x100
+QING_Trade_HealerMechSerum.label	Exchange: Healer Mech Serum
+QING_Trade_Hyperweave_100.label	Exchange: Hyperweave x100
+QING_Trade_Jade_100.label	Exchange: Jade x100
+QING_Trade_MealSurvivalPack_20.label	Exchange: Packaged Survival Meals x20
+QING_Trade_MedicineIndustrial_20.label	Exchange: Medicine x20
+QING_Trade_Neutroamine_100.label	Exchange: Neutroamine x100
+QING_Trade_Plasteel_100.label	Exchange: Plasteel x100
+QING_Trade_PsychicAmplifier.label	Exchange: Psychic Amplifier
+QING_Trade_ResurrectorMechSerum.label	Exchange: Resurrector Mech Serum
+QING_Trade_Silver_500.label	Exchange: Silver x500
+QING_Trade_Steel_500.label	Exchange: Steel x500
+QING_Trade_Uranium_100.label	Exchange: Uranium x100
+QING_Trade_Wood_500.label	Exchange: Wood x500
+QING_AnimalFearPanic.baseInspectLine	Mental state: Panic Flee
+QING_AnimalFearPanic.beginLetter	{0} has fallen into panic because of nearby wild animals! {PAWN_pronoun} is desperately fleeing these terrifying creatures.
+QING_AnimalFearPanic.beginLetterLabel	Panic Flee
+QING_AnimalFearPanic.label	Panic Flee
+QING_AnimalFearPanic.recoveryMessage	{0} is no longer in a panic flee state.
+QING_CombatPanic.baseInspectLine	Mental state: Combat Panic Breakdown
+QING_CombatPanic.beginLetter	{0} has fallen into a panic breakdown from combat trauma! {PAWN_pronoun} cannot control the fear.
+QING_CombatPanic.beginLetterLabel	Combat Panic Breakdown
+QING_CombatPanic.label	Combat Panic Breakdown
+QING_CombatPanic.recoveryMessage	{0} has recovered from a combat panic breakdown.
+QING_EntityFearPanic.baseInspectLine	Mental state: Entity Panic
+QING_EntityFearPanic.beginLetter	{0} has fallen into deep panic because of a nearby anomalous entity! {PAWN_pronoun}'s eyes are filled with primal terror of things unnameable.
+QING_EntityFearPanic.beginLetterLabel	Entity Panic
+QING_EntityFearPanic.label	Entity Panic
+QING_EntityFearPanic.recoveryMessage	{0} is no longer in an entity panic state.

@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.EventSystem.QING_EventDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 孩子响亮的啼哭穿透产房。{PAWN_nameDef} 抱着这个小小的生命，感觉自己的心被什么悄悄重塑了。 -->
+	<QING_Event_Birth.choiceText>The baby's cries pierce the room. Holding this tiny life, {PAWN_nameDef} feels something quietly reshaping within.</QING_Event_Birth.choiceText>
+	<!-- EN: 新生改变了{PAWN_nameDef} -->
+	<QING_Event_Birth.choiceTitle>New life changes {PAWN_nameDef}</QING_Event_Birth.choiceTitle>
+	<!-- EN: 顺利分娩后性格变化：母亲100%触发，信封三选一获得随机特性（每人一生一次，需生物科技DLC） -->
+	<QING_Event_Birth.description>Personality shift after giving birth: 100% chance for the mother to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Biotech DLC).</QING_Event_Birth.description>
+	<!-- EN: 初为人母 -->
+	<QING_Event_Birth.label>Becoming a Mother</QING_Event_Birth.label>
+	<!-- EN: 至亲的离世让{PAWN_nameDef} 深受打击。悲痛过后，性格也在不知不觉中发生了转变。 -->
+	<QING_Event_FamilyDied.choiceText>The loss of a loved one hits {PAWN_nameDef} hard. After the grief, their personality quietly shifts.</QING_Event_FamilyDied.choiceText>
+	<!-- EN: 亲人的离世改变了{PAWN_nameDef} -->
+	<QING_Event_FamilyDied.choiceTitle>The death of a loved one changes {PAWN_nameDef}</QING_Event_FamilyDied.choiceTitle>
+	<!-- EN: 亲人离世后性格变化：5%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_FamilyDied.description>Personality shift after the death of a loved one: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_FamilyDied.description>
+	<!-- EN: 亲人离世 -->
+	<QING_Event_FamilyDied.label>Death of a Family Member</QING_Event_FamilyDied.label>
+	<!-- EN: 圣物加身的那一刻，{PAWN_nameDef} 听见帝国的高呼。从今往后，{PAWN_pronoun} 不再只是自己，还是一名帝国的骑士。 -->
+	<QING_Event_KnightTitle.choiceText>As the relic is bestowed, {PAWN_nameDef} hears the Empire's acclaim. From now on, they are no longer just themselves — but a Knight of the Empire.</QING_Event_KnightTitle.choiceText>
+	<!-- EN: 骑士爵位改变了{PAWN_nameDef} -->
+	<QING_Event_KnightTitle.choiceTitle>The title of Knight changes {PAWN_nameDef}</QING_Event_KnightTitle.choiceTitle>
+	<!-- EN: 首次受封骑士后性格变化：100%触发，信封三选一获得随机特性（每人一生一次，需皇权DLC） -->
+	<QING_Event_KnightTitle.description>Personality shift after first being knighted: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Royalty DLC).</QING_Event_KnightTitle.description>
+	<!-- EN: 受封骑士 -->
+	<QING_Event_KnightTitle.label>Knighted</QING_Event_KnightTitle.label>
+	<!-- EN: 新婚燕尔，生活翻开了新的一页。在婚姻的滋养下，{PAWN_nameDef} 感觉到自己的性格正在悄然转变。 -->
+	<QING_Event_Marriage.choiceText>After tying the knot, {PAWN_nameDef} feels their personality quietly shifting.</QING_Event_Marriage.choiceText>
+	<!-- EN: 婚姻改变了{PAWN_nameDef} -->
+	<QING_Event_Marriage.choiceTitle>Marriage changes {PAWN_nameDef}</QING_Event_Marriage.choiceTitle>
+	<!-- EN: 婚礼后性格转变：50%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_Marriage.description>Personality shift after the wedding: 50% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Marriage.description>
+	<!-- EN: 结婚 -->
+	<QING_Event_Marriage.label>Marriage</QING_Event_Marriage.label>
+	<!-- EN: 再一次睁开眼，{PAWN_nameDef} 说不清自己在生死之间看到了什么，只觉得有些东西从此不一样了。 -->
+	<QING_Event_Resurrected.choiceText>Opening their eyes again, {PAWN_nameDef} cannot say what they saw between life and death. Some things will never be the same.</QING_Event_Resurrected.choiceText>
+	<!-- EN: 生死之间改变了{PAWN_nameDef} -->
+	<QING_Event_Resurrected.choiceTitle>Between life and death, {PAWN_nameDef} changed</QING_Event_Resurrected.choiceTitle>
+	<!-- EN: 死而复生的体验改变性格：20%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_Resurrected.description>Personality shift after resurrection: 20% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Resurrected.description>
+	<!-- EN: 死而复生 -->
+	<QING_Event_Resurrected.label>Back from the Dead</QING_Event_Resurrected.label>
+</LanguageData>

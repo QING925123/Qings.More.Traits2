@@ -24,6 +24,38 @@ namespace QING_Traits
         /// </summary>
         public string statusLabel = null;
 
+        /// <summary>
+        /// 触发后是否移除本状态（一次性开关）。
+        ///
+        /// true  = 死亡效果执行完毕后，把本 Hediff 从角色身上移除；
+        ///         复活/复苏类效果因此只生效一次，不会出现
+        ///         「死后复活 → 再死 → 再复活」的无限循环。
+        /// false = 保留状态（原行为）。
+        ///
+        /// XML 写法：&lt;removeSelfOnTrigger&gt;true&lt;/removeSelfOnTrigger&gt;
+        /// </summary>
+        public bool removeSelfOnTrigger = false;
+
+        /// <summary>
+        /// 触发后是否移除「挂载本 Hediff 的来源特性」（一次性开关）。
+        ///
+        /// true  = 死亡效果执行完毕后，把当初挂载本 Hediff 的那个特性从角色身上移除。
+        ///         适用场景：特性赋予的是一次性尸变 / 畸变效果 —— 效果既已触发，
+        ///         特性本身就不该继续留在角色身上（例如死亡化为蹒跚者，若特性保留，
+        ///         复活后可能再次尸变）。
+        ///         移除特性时，特性框架会自动收回它挂载的全部 Hediff，
+        ///         与本开关形成双重保险（幂等）。
+        /// false = 保留特性（原行为）。
+        ///
+        /// 【来源如何确定】特性系统在挂载 Hediff 时会动态注入 HediffComp_TraitSource，
+        /// 其 sourceTraitDef 精确记录来源特性，因此只移除真正挂载本 Hediff 的那一个特性，
+        /// 不会误伤其他特性；若来源标记缺失（旧存档 / 被非特性途径挂载），
+        /// 则退化为遍历角色特性、反查其 TraitHediffExtension 是否挂载了本 Hediff。
+        ///
+        /// XML 写法：&lt;removeSourceTraitOnTrigger&gt;true&lt;/removeSourceTraitOnTrigger&gt;
+        /// </summary>
+        public bool removeSourceTraitOnTrigger = false;
+
         public HediffCompProperties_DeathEffectManager()
         {
             compClass = typeof(HediffComp_DeathEffectManager);

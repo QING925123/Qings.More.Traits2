@@ -1,0 +1,124 @@
+# 批 11：TraitDefs\Qing_Traits_N.xml（121 条）
+# 格式：翻译键 <TAB> 英文译文 [<TAB> 文件限定（可省略）]
+
+QING_BGYX.degreeDatas.0.description	When {PAWN_nameDef} keeps a straight face and declares that {PAWN_pronoun} never laughs, {PAWN_possessive} mouth twitches suspiciously all the same. When a joke is told, {PAWN_pronoun} is always the first to turn away - but judging by those violently shaking shoulders, this "master of seriousness" is struggling hard to hold it in.
+QING_BGYX.degreeDatas.0.label	Straight-Faced
+QING_BTQL.degreeDatas.0.description	{PAWN_nameDef} instinctively recoils from social activity: in {PAWN_possessive} eyes a festival is nothing but meaningless noise. {PAWN_pronoun} keeps an almost mechanical calm through every mood - and this insulation from society has turned out, unexpectedly, to be {PAWN_nameDef}'s psychological body armour.\n\n<color=#00FF00> - Cares little about matters of social obligation\n - Will not attend parties or other group social activities</color>
+QING_BTQL.degreeDatas.0.label	Socially Oblivious
+QING_BTS.degreeDatas.0.description	{PAWN_nameDef} has no preference in food at all, savouring a lavish feast or a plain ration pack with the same composure. This makes {PAWN_pronoun} the most dependable survivor when supplies run short - even on insect meat, or things nameless and unnameable.\n\n<color=#00FF00> - Can eat anywhere, even on the ground!</color>
+QING_BTS.degreeDatas.0.label	Unfussy Eater
+QING_CKKJ.degreeDatas.0.description	[PAWN_nameDef] never has to worry about a wound going septic. Bacteria do not last a night inside [PAWN_possessive] flesh: they get in, they die, and even a deep wound heals clean. That does not mean other diseases cannot take hold, though.\n\n<color=#00FF00> - "Immunity" to wound infection</color>
+QING_CKKJ.degreeDatas.0.label	Wound Antisepsis
+QING_CS.degreeDatas.0.description	[PAWN_nameDef]'s hands do more than chop: they turn the plainest ingredients into something delicious.
+QING_CS.degreeDatas.0.label	Cook
+QING_CSCJ.degreeDatas.0.description	[PAWN_nameDef] repairs conservatively, habitually preserving every reusable part during a teardown. The over-caution costs efficiency and success rate, but even when a repair fails, [PAWN_pronoun] still strips out most of the core components intact for recovery, so nothing is wasted outright.\n\n<color=#00FF00>【Status】\n - "Bond": Craftsmen's Alliance\n - Repairs that fail return extra materials (recovered once per breakdown);</color>
+QING_CSCJ.degreeDatas.0.label	Heavy-Handed
+QING_CT.degreeDatas.0.description	Every morning [PAWN_nameDef] leaves a complete insect shell beside the bed, dry and brittle to the touch. A new carapace has already grown overnight, clinging tight to the body, over and over. Colonists collect the old shells to line dog beds - said to work well, except that they do not hold warmth.\n\n<color=#00FF00>【Status】\n - "Max damage per hit" 3, 2 uses, refreshes daily</color>
+QING_CT.degreeDatas.0.label	Insect Molt
+QING_DL.degreeDatas.0.description	{PAWN_nameDef}'s soul has a dormant wilderness instinct. When the noise of the colony fades, {PAWN_possessive} heart rate drops of its own accord to a perfect threshold alone; otherwise {PAWN_pronoun} grows restless.\n\n<color=#00FF00> - Gains a mood bonus when acting alone with no other characters nearby</color>
+QING_DL.degreeDatas.0.label	Lone Wolf
+QING_DS.degreeDatas.0.description	{PAWN_nameDef} likes to cut others down with a sharp tongue. Sometimes it is only a joke, but feelings get hurt all the same.
+QING_DS.degreeDatas.0.label	Sharp-Tongued
+QING_FXZ.degreeDatas.0.description	Genetic modification of {PAWN_nameDef}'s blood oxygen capacity leaves {PAWN_pronoun} with a sickly flushed complexion. {PAWN_possessive} heart pumps blood at more than spec, every beat sending a visible arterial ripple under the skin. Through gene splicing {PAWN_nameDef}'s blood cells gained adaptive antigens, perfectly compatible with any blood type. {PAWN_pronoun} is a true "universal donor" - but that engineering left {PAWN_possessive} immune system unusually frail.\n\n<color=#00FF00>【Status】\n - High blood circulation</color>
+QING_FXZ.degreeDatas.0.label	Blood-Rich
+QING_FZLSM.degreeDatas.0.description	{PAWN_nameDef} scorns mainstream taste. To {PAWN_pronoun}, only ragged clothing has a soul; finery is merely a vulgar shackle. The more worn and coarse the garment, the more freedom and truth {PAWN_pronoun} feels in it.\n\n<color=#00FF00> - Lower average apparel quality means better mood; higher quality means worse mood</color>
+QING_FZLSM.degreeDatas.0.label	Countercultural Taste
+QING_GCZ.degreeDatas.0.description	[PAWN_nameDef] has exceptional spatial awareness and ballistic prediction. Before firing, [PAWN_pronoun] quickly estimates target distance, wind speed and the pull of gravity, trimming the firing parameters accordingly so a ranged weapon keeps its reach even in broken terrain.
+QING_GCZ.degreeDatas.0.label	Observer
+QING_GSCC.degreeDatas.0.description	Special enzymes in {PAWN_nameDef}'s sweat crystallise on the skin as insect jelly. Scans show {PAWN_nameDef}'s lymphatic system in symbiosis with some insectile organism. The purple veins swimming beneath the skin of {PAWN_possessive} nape are in fact a biological furnace converting jelly for the host - at the cost of occasionally hearing the hive's hum inside {PAWN_possessive} head.\n\n<color=#00FF00>【Status】\n - Produces 5 insect jelly per day</color>
+QING_GSCC.degreeDatas.0.label	Symbiotic Hive
+QING_GXJS.degreeDatas.0.description	{PAWN_nameDef}'s chewing and swallowing reflexes are optimised, letting {PAWN_pronoun} finish a meal quickly without losing any nutrition.\n\n<color=#00FF00>【Skills】\n - Gains a long-lasting ultra-fast eating state</color>
+QING_GXJS.degreeDatas.0.label	Efficient Eating
+QING_HLSY.degreeDatas.0.description	{PAWN_pronoun} stays nimble even in ice and snow; the insulation of {PAWN_possessive} subcutaneous fat rivals a polar bear's, and the bitter wind can do no more than condense {PAWN_possessive} breath into tiny ice crystals. This innate cold resistance makes {PAWN_pronoun} the obvious choice for polar survey work.
+QING_HLSY.degreeDatas.0.label	Cold Adaptation
+QING_HYQH.degreeDatas.0.description	{PAWN_nameDef} has a natural bond with the sea. By the shore, aboard a ship or under the water, {PAWN_pronoun} feels the ocean's protection. Salt water brings {PAWN_pronoun} no discomfort - it mends body and mind instead.\n\n<color=#00FF00>【Status】\n - Grants a mood bonus in or near an ocean environment</color>
+QING_HYQH.degreeDatas.0.label	Ocean Affinity
+QING_JP.degreeDatas.0.description	{PAWN_nameDef}'s sensitivity to filth borders on pathological anxiety. This extreme fixation on cleanliness is eating away at {PAWN_possessive} sanity, bit by bit.
+QING_JP.degreeDatas.0.label	Neat Freak
+QING_JYZ.degreeDatas.0.description	{PAWN_nameDef} is always the first to catch the scent of rain. As the lead-grey clouds gather, {PAWN_pronoun} sets the work aside and stands quietly at the window. The rhythm of raindrops on the roof loosens {PAWN_possessive} taut nerves, like parched ground greeting long-awaited rain.\n\n<color=#00FF00>【Status】\n - Gains an ability bonus in rain\n - Gains a mood bonus during rain and snow</color>
+QING_JYZ.degreeDatas.0.label	Pluviophile
+QING_JZDM.degreeDatas.0.description	{PAWN_nameDef}'s mortar shells always land eerily close together; some uncanny intuition lets {PAWN_pronoun} correct for wind drift. Shells that should scatter at random, in {PAWN_possessive} hands, fall as though drawn by an invisible gravity toward the same patch of ground.
+QING_JZDM.degreeDatas.0.label	Precision Barrage
+QING_JZS.degreeDatas.0.description	[PAWN_nameDef]'s hands do more than raise a building - they make it unbreakable. [PAWN_pronoun] knows which post carries the load, which wall needs thickening, which angle best resists impact.
+QING_JZS.degreeDatas.0.label	Architect
+QING_KG.degreeDatas.0.description	[PAWN_nameDef] has a particular fixation on the earth. [PAWN_pronoun] loves the smell of rock, the ring of the pick, the moment treasure comes up out of the ground.
+QING_KG.degreeDatas.0.label	Miner
+QING_LBSW.degreeDatas.0.description	[PAWN_nameDef]'s synapses show abnormal short-term plasticity: knowledge goes in efficiently, and what [PAWN_pronoun] does not use slips away just as readily.
+QING_LBSW.degreeDatas.0.label	Fluid Mind
+QING_LHSS.degreeDatas.0.description	While serving as a sailor [PAWN_nameDef] drank a spirit brewed from boomrat milk, and that drink still burns a lamp in [PAWN_possessive] veins. The moment blood comes out it flashes into sulphur fire, hurting [PAWN_pronoun] and the enemy alike - though rumour has it the real cause was some special relationship with a boomrat.\n\n<color=#00FF00>【Status】\n - When "Being hit" >= 5, deals 10 points of explosive damage to surroundings and self, and triggers adrenaline</color>
+QING_LHSS.degreeDatas.0.label	Sulphur Sailor
+QING_LQSW.degreeDatas.0.description	[PAWN_nameDef]'s wrists are springy as loaded mechanisms. A scalpel flips between [PAWN_possessive] fingers, a screwdriver drops into its slot exactly, and the smallest component cannot escape [PAWN_possessive] grip.\n\n<color=#00FF00>【Status】\n - Manipulation +10%</color>
+QING_LQSW.degreeDatas.0.label	Dexterous Wrists
+QING_MM.degreeDatas.0.description	[PAWN_nameDef]'s whole nervous system is wrapped in a thick numbness, and pain barely registers.\n\n<color=#00FF00>【Status】\n - Pain halved.</color>
+QING_MM.degreeDatas.0.label	Numbness
+QING_MSJSJ.degreeDatas.0.description	For [PAWN_nameDef], eating is also appraisal. [PAWN_possessive] palate has been kissed by an angel: one well-cooked luxury meal has [PAWN_pronoun] humming all day. But dare to set a bowl of stale food before [PAWN_pronoun] and the look on [PAWN_possessive] face is that of a mouth stuffed with dirt.\n\n<color=#00FF00> - Mood bonuses and penalties from food are doubled.</color>
+QING_MSJSJ.degreeDatas.0.label	Food Connoisseur
+QING_NF.degreeDatas.0.description	[PAWN_nameDef] works entirely by mood - but wired exactly backwards. The better [PAWN_pronoun] feels, the less point [PAWN_pronoun] sees in the job at hand, at an efficiency that makes the foreman question [PAWN_possessive] life; when the mood turns black, [PAWN_pronoun] instead burns with a grudge and works fast and fierce, as if fighting the tool in [PAWN_possessive] hands.\n\n<color=#00FF00>【Status】\n - Works faster when mood is low (<= 50); works slower when mood is high</color>
+QING_NF.degreeDatas.0.label	Contrarian
+QING_QDS.degreeDatas.0.description	{PAWN_nameDef} keeps stubbornly to a harsh eating regimen; the protests of {PAWN_possessive} stomach are the colony's most familiar background noise. Hungry, {PAWN_pronoun} can only count rice grains and watch - and this extreme fasting leaves {PAWN_nameDef} gaunt, with a sickly weariness haunting {PAWN_possessive} eyes.\n\n<color=#00FF00> - Needs less food, but is more sensitive to hunger</color>
+QING_QDS.degreeDatas.0.label	Intermittent Fasting
+QING_QJBN.degreeDatas.0.description	{PAWN_nameDef} finds true peace only in communal sleep, counting the breathing of {PAWN_possessive} roommates until {PAWN_pronoun} drops off. A spacious private bedroom only leaves {PAWN_pronoun} tossing.\n\n<color=#00FF00> - Happy resting in a shared barracks</color>
+QING_QJBN.degreeDatas.0.label	Herd Instinct
+QING_QJTP.degreeDatas.0.description	{PAWN_nameDef}'s tendons and ligaments are naturally tough: {PAWN_possessive} limbs bear a heavier load than most without tiring. Not a true strength athlete, perhaps, but {PAWN_pronoun} outlasts every colleague.\n\n<color=#00FF00> - "Immunity" to common diseases (flu / malaria)</color>
+QING_QJTP.degreeDatas.0.label	Robust Constitution
+QING_QLTT.degreeDatas.0.description	[PAWN_nameDef] is absurdly light on [PAWN_possessive] feet. When bullets come, [PAWN_possessive] dodge looks careless, even elegant - as though the rounds chose to avoid that body of their own accord.
+QING_QLTT.degreeDatas.0.label	Airy Physique
+QING_QXFZ.degreeDatas.0.description	{PAWN_nameDef} has an abnormally powerful emotional charge; {PAWN_possessive} state of mind radiates through the whole colony like a source of radiation. When {PAWN_pronoun} is happy, the entire settlement basks in warmth; when {PAWN_pronoun} sinks, oppression hangs in the very air.\n\n<color=#00FF00> - Affects the whole colony through mood radiation. Only one radiated mood applies and it stacks once. With several bearers, the lowest mood governs, and radiated moods do not affect each other</color>
+QING_QXFZ.degreeDatas.0.label	Mood Radiation
+QING_QXH.degreeDatas.0.description	[PAWN_nameDef] cannot stay neutral about anything. Either ecstasy or despair - [PAWN_possessive] moods swing forever between the two extremes.\n\n<color=#00FF00> - All mood effects doubled</color>
+QING_QXH.degreeDatas.0.label	Emotional
+QING_RF.degreeDatas.0.description	{PAWN_nameDef}'s skin is tougher than most. A blade leaves a shallow mark, an arrow struggles to bite. Not iron, not stone - just... naturally thick.
+QING_RF.degreeDatas.0.label	Tough Skin
+QING_RL.degreeDatas.0.description	[PAWN_nameDef] enjoys time spent talking with others. [PAWN_pronoun] gladly opens a conversation, shares small talk, and reads the other's mood keenly enough to answer it. Even in the dull routine of colony life, [PAWN_possessive] presence always brings some lighter sound.\n\n<color=#00FF00> - Socialises often when idle, and amplifies all social effects</color>
+QING_RL.degreeDatas.0.label	Sociable
+QING_RSZY.degreeDatas.0.description	{PAWN_nameDef} prefers meat. Carnism is a dietary culture centred on eating animal flesh, the counterpart of vegetarianism. Its core is meat as the primary food source, urging a sensible selection of low-fat, high-protein cuts to keep weight and health in hand.\n\n<color=#00FF00> - Eating meat grants a mood bonus; eating vegetarian food grants a mood penalty.</color>
+QING_RSZY.degreeDatas.0.label	Carnism
+QING_RX.degreeDatas.0.description	[PAWN_nameDef]'s work pace is ruled entirely by mood. Happy, [PAWN_pronoun] is the colony's most efficient labourer, hands never still and a tune on [PAWN_possessive] lips; let the mood turn, and efficiency falls off a cliff.\n\n<color=#00FF00>【Status】\n - Works faster when mood is high (>= 50); works slower when mood is low</color>
+QING_RX.degreeDatas.0.label	Willful
+QING_RXC.degreeDatas.0.description	{PAWN_nameDef} carries a fire for warming others. Every day {PAWN_pronoun} seeks out the most distant colonist for a talk, melting the barrier with sincerity. Anyone who has received {PAWN_possessive} care feels a warmth rise in the chest.\n\n<color=#00FF00> - Each day automatically seeks the colonist with the worst relations for a "deep talk", and tries to build a friendship.</color>
+QING_RXC.degreeDatas.0.label	Warm-Hearted
+QING_SMQH.degreeDatas.0.description	{PAWN_nameDef} grew up among mountains, and rock and cave are as familiar as home. {PAWN_pronoun} can find food in the hills, avoid its dangers, and even strike some resonance with the stone.\n\n<color=#00FF00>【Status】\n - Grants a mood bonus in or near a mountain environment</color>
+QING_SMQH.degreeDatas.0.label	Mountain Affinity
+QING_SMZ.degreeDatas.0.description	{PAWN_nameDef} can fall asleep astonishingly fast, dropping into deep sleep in any noisy or hard environment. The gift keeps {PAWN_pronoun} in peak condition - and while sleeping {PAWN_pronoun} gains a hibernation-like metabolism.\n\n<color=#00FF00> - Ignores the mood penalties of sleeping on the ground, in heat or in cold</color>
+QING_SMZ.degreeDatas.0.label	Deep Sleeper
+QING_SSZY.degreeDatas.0.description	{PAWN_nameDef} prefers plant food, holding vegetarianism to be a way of life: avoiding animals and their products while attending to health, ethics and the protection of the environment.\n\n<color=#00FF00> - Eating vegetarian food grants a mood bonus; eating meat grants a mood penalty.</color>
+QING_SSZY.degreeDatas.0.label	Vegetarianism
+QING_TW.degreeDatas.0.description	The colony's leftovers kept vanishing mysteriously, until everyone learned they had all gone into [PAWN_nameDef]'s stomach. [PAWN_pronoun] never suffers from spoiled food, and even [PAWN_possessive] burps sound self-righteous.\n\n<color=#00FF00> - "Immunity" to food poisoning</color>
+QING_TW.degreeDatas.0.label	Iron Stomach
+QING_WL.degreeDatas.0.description	[PAWN_nameDef]'s practical fighting skill was honed in countless street brawls and pit fights. When a proper battle stalls, [PAWN_pronoun] scoops a precise handful of sand, grit or whatever is to hand from the ground and throws it straight into the opponent's eyes.\n\n<color=#00FF00> - A melee attack that "hits" inflicts the Dust Cloud condition</color>
+QING_WL.degreeDatas.0.label	Scrapper
+QING_WSBG.degreeDatas.0.description	{PAWN_nameDef} comes of a distinguished house, and {PAWN_pronoun} pursues pleasure the way others need oxygen. While an ordinary colonist is content with simple amusement, {PAWN_pronoun} plans more opulent evening banquets - and the hollow look behind the fine clothes and good wine betrays a weariness and a hunger that came with birth.
+QING_WSBG.degreeDatas.0.label	Cynical Epicurean
+QING_WT.degreeDatas.0.description	[PAWN_nameDef] carries a naturally unaggressive, gentle air. [PAWN_possessive] manner keeps a slow rhythm and neutral wording, rarely provoking dislike or wariness. Poor at forging close bonds, [PAWN_pronoun] nonetheless lets slip an occasional word of approval or concern - so a group tends to file [PAWN_pronoun] away as harmless and easy to get along with.\n\n<color=#00FF00> - Others' opinions of this mild character never go negative</color>
+QING_WT.degreeDatas.0.label	Mild-Mannered
+QING_WZZY.degreeDatas.0.description	[PAWN_nameDef] holds that spending itself is a pleasure. Every new purchase brings satisfaction: nothing makes [PAWN_pronoun] happier than owning something expensive.\n\n<color=#00FF00> - Enjoys the pleasure of trade and of abundant material wealth</color>
+QING_WZZY.degreeDatas.0.label	Materialism
+QING_XB.degreeDatas.0.description	A micro-beacon is implanted in {PAWN_nameDef}; when the heartbeat stops, the explosives inside arm. Every comrade who has fought beside {PAWN_pronoun} knows that when {PAWN_possessive} body falls, the real danger has only begun...\n\n<color=#00FF00>【Status】\n - "Death": deals 50 points of explosive damage within a 4.5-tile radius</color>
+QING_XB.degreeDatas.0.label	Deathburst
+QING_XB.modExtensions.0.messageText	"{PAWN}" smells of gunpowder...
+QING_XLD.degreeDatas.0.description	[PAWN_nameDef] has not the least interest in that sort of thing. [PAWN_pronoun] simply cannot see the point. In a rimworld awash with desire, that coldness becomes a rare kind of peace.\n\n<color=#00FF00> - Will not initiate romance or a breakup, and is intimate only with a spouse.</color>
+QING_XLD.degreeDatas.0.label	Asexual
+QING_XSS.degreeDatas.0.description	[PAWN_nameDef] was born knowing how to deal with animals. A fierce bear, a cunning fox, a loyal dog - all turn docile before [PAWN_pronoun]. The beasts seem to sense it: this one can be trusted.\n\n<color=#00FF00>【Status】\n - "Bond": Nature Spirit</color>
+QING_XSS.degreeDatas.0.label	Beast Tamer
+QING_XY.degreeDatas.0.description	[PAWN_nameDef]'s desire is a well that can never be filled. [PAWN_pronoun] needs frequent intimacy to stay balanced; too long alone makes [PAWN_pronoun] restless, irritable and unable to concentrate. To [PAWN_possessive] mind this is no indulgence but a physiological need - hungry, you eat; thirsty, you drink.\n\n<color=#00FF00> - Romances and breakups at triple frequency, shorter lovin' cooldown\n - On a double bed, may be intimate with anyone sharing it (not limited to lovers)</color>
+QING_XY.degreeDatas.0.label	Hypersexual
+QING_YD.degreeDatas.0.description	[PAWN_nameDef] tends every metre of farmland as though it were a garden. Weeding, fertilising, watering - not one step slighted. In [PAWN_possessive] fields, even the weeds look healthier than other people's crops.\n\n<color=#00FF00>【Status】\n - "Bond": Nature Spirit</color>
+QING_YD.degreeDatas.0.label	Gardener
+QING_YGSD.degreeDatas.0.description	{PAWN_nameDef} scorns unskilled labour, and would sooner stare into space than pick up a cleaning tool. Confront {PAWN_pronoun} with technical work, however, and the enthusiasm turns oddly fierce. From a taste for the refined recreation of "reading", {PAWN_nameDef} reads like a scanner: the ability to take in ten lines at a glance grows {PAWN_possessive} knowledge by leaps - and skips a great many details.\n\n<color=#00FF00> - Unskilled labour disabled, skilled work allowed</color>
+QING_YGSD.degreeDatas.0.label	Lofty Ambitions
+QING_YLGQ.degreeDatas.0.description	{PAWN_nameDef}'s emotional responses run wholly against reason: {PAWN_pronoun} grieves over an enemy's death yet is unmoved by a comrade's sacrifice. When the colony faces an external threat, [PAWN_nameDef] feels not fear but a twisted excitement. [PAWN_pronoun] sees the enemy as long-awaited "heavenly soldiers" - come to "purify" this colony [PAWN_pronoun] has grown tired of, the liberators who will end this dreary life.\n\n<color=#00FF00> - Longs for the colony to be destroyed</color>
+QING_YLGQ.degreeDatas.0.label	Alien Empathy
+QING_YRSY.degreeDatas.0.description	{PAWN_pronoun} moves freely even in a scorching desert; {PAWN_possessive} sweat glands regulate as well as a camel's, and the venomous noon sun can do no more than lend {PAWN_possessive} skin a healthy sheen. Heat tolerance written into the genes makes {PAWN_pronoun} the best choice for work in high temperature.
+QING_YRSY.degreeDatas.0.label	Heat Adaptation
+QING_YSXT.degreeDatas.0.description	[PAWN_nameDef] opens "The Rimworld First Aid Manual" at page one. The technique is rough and the hands are clumsy, but every bandage laid down adds precious experience.\n\n<color=#00FF00>【Status】\n - "Quest": permanently improve medical skill by treating others</color>
+QING_YSXT.degreeDatas.0.label	Apprentice Physician
+QING_YW.degreeDatas.0.description	As the colony's most dependable maintenance expert, {PAWN_nameDef} is always first to catch the warning signs in a machine and set the most stubborn mechanism running again. From long handling of equipment [PAWN_pronoun] can not only predict a fault from the faintest vibration or sound, but has mastered a particular electromagnetic technique: a directed high-frequency pulse that briefly paralyses an enemy mechanoid's joint servos, locking its armour rigid.\n\n<color=#00FF00>【Skills】\n - Paralyses mechanoid armour</color>
+QING_YW.degreeDatas.0.label	Maintainer
+QING_YX.degreeDatas.0.description	[PAWN_nameDef] gives off a faint strange fragrance, like the lingering note of some tropical flower. It calms people, terrifies insects, and parasites will not even come in the door.\n\n<color=#00FF00> - "Immunity" to parasite infection</color>
+QING_YX.degreeDatas.0.label	Strange Fragrance
+QING_ZLSM.degreeDatas.0.description	{PAWN_nameDef} firmly believes that clothes make the man. {PAWN_pronoun} pursues apparel quality with something like obsession - magnificent in finery, downcast in rags. To {PAWN_possessive} mind, clothing is not merely cover but a symbol of standing and taste.\n\n<color=#00FF00> - Higher average apparel quality means better mood; lower quality means worse mood</color>
+QING_ZLSM.degreeDatas.0.label	Mainstream Taste
+QING_ZQWS.degreeDatas.0.description	{PAWN_nameDef} is content with the simple satisfaction of basic work, finding a curious rhythm in repetitive labour. The chores that put others to sleep are, in {PAWN_possessive} hands, a kind of zen ritual. Skilled work, on the other hand, is a headache.\n\n<color=#00FF00> - Skilled work disabled, unskilled work allowed</color>
+QING_ZQWS.degreeDatas.0.label	Devoted to Drudgery
+QING_ZZSW.degreeDatas.0.description	{PAWN_nameDef}'s mind works differently from most, dropping into deep focus at work within moments. Laboratory colleagues have noticed that {PAWN_possessive} research always runs ahead of schedule, and that whatever {PAWN_pronoun} studies, {PAWN_possessive} learning grows fast.
+QING_ZZSW.degreeDatas.0.label	Focused Mind

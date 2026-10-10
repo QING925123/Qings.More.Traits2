@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -8,6 +9,7 @@ namespace QING_Traits.Patches
     /// 听天由命特性补丁：禁止越狱功能
     ///summary>
     [HarmonyPatch]
+    [QingPatchOwner("Trait")]
     public static class NoEscapePatch
     {
         ///summary>

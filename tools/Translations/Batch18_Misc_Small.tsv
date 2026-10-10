@@ -1,0 +1,63 @@
+# 批 18：TraitRarityDef(12) + GeneDef(7) + WorkGiverDef(16) + JobDef(5) + QING_TradeCurrencyDef(4) + QING_TradeTabDef(4) + PsychicRitualDef(3) + ResearchTabDef(3) + ResearchProjectDef(4) + ThingDefs(4)
+QING_Rarity_B.description	Poor traits, usually carrying negative effects or penalties.
+QING_Rarity_B.label	Poor
+QING_Rarity_N.description	Normal traits, a common trait category.
+QING_Rarity_N.label	Normal
+QING_Rarity_R.description	Rare traits - less common, usually carrying some positive effect.
+QING_Rarity_R.label	Rare
+QING_Rarity_SR.description	Epic traits - rare and powerful.
+QING_Rarity_SR.label	Epic
+QING_Rarity_SSR.description	Legendary traits - extremely rare, possessing mighty abilities.
+QING_Rarity_SSR.label	Legendary
+QING_Rarity_UR.description	Anomalous traits - exceedingly rare, possessing transcendent or unusual abilities.
+QING_Rarity_UR.label	Anomalous
+QING_Ageless.description	Carriers of this gene have been remade by dark archotech gene-craft: the cellular ageing process is reset and metabolic errors are continuously cleared. Their biological ageing is extended almost indefinitely, and peak physiological condition is maintained.
+QING_Ageless.label	Immortal
+QING_Ageless.labelShortAdj	Immortal
+QING_Ageless.symbolPack.prefixSymbols.0.symbol	Immortal
+QING_Ageless.symbolPack.prefixSymbols.1.symbol	Eternal
+QING_Ageless.symbolPack.prefixSymbols.2.symbol	Everlasting
+QING_Ageless.symbolPack.prefixSymbols.3.symbol	Imperishable
+QING_DoBillsTraitDataPackEncapsulator.gerund	encapsulating data packs at
+QING_DoBillsTraitDataPackEncapsulator.label	Do bills at data pack encapsulator
+QING_DoBillsTraitDataPackEncapsulator.verb	encapsulate data packs
+QING_DoBillsTraitModificationWorkbench.gerund	crafting trait serums at
+QING_DoBillsTraitModificationWorkbench.label	Do bills at trait modification workbench
+QING_DoBillsTraitModificationWorkbench.verb	craft trait serums
+QING_UpgradeIndexGeneBank.gerund	upgrading
+QING_UpgradeIndexGeneBank.label	Upgrade gene bank (index type)
+QING_UpgradeIndexGeneBank.verb	upgrade
+QING_CarryToBioBattery.gerund	hauling to
+QING_CarryToBioBattery.label	Haul to basic bio battery
+QING_CarryToBioBattery.verb	load battery
+QING_CarryToBioGenerator.gerund	hauling to
+QING_CarryToBioGenerator.label	Haul to bio generator
+QING_CarryToBioGenerator.verb	load generator
+QING_WorkGiver_FillNutrientTank.label	Fill industrial nutrient tank
+QING_TraitExtract.reportString	Extracting trait from TargetB.
+QING_TraitInject.reportString	Injecting trait into TargetB.
+QING_TraitMutate.reportString	Inducing trait mutation in TargetB.
+QING_TraitRemove.reportString	Removing trait from TargetB.
+QING_UpgradeIndexGeneBank.reportString	Upgrading TargetA.
+QING_Currency_AdvancedData.description	The second trade currency; consumption corresponds to the advancedDataCost field of exchange entries.
+QING_Currency_AdvancedData.label	Advanced Data Records
+QING_Currency_TraitData.description	The first trade currency; consumption corresponds to the traitDataCost field of exchange entries.
+QING_Currency_TraitData.label	Trait Modification Data
+QING_Tab_AdvancedMaterials.label	Advanced Materials
+QING_Tab_BasicResources.label	Basic Resources
+QING_Tab_Other.label	Other
+QING_Tab_SpecialItems.label	Special Items
+QING_HumanSacrificeRitual.description	Offer the living flesh and blood of a person, and through a psychic ritual convert their life force into material wealth. The sacrificed one's market value becomes silver descending upon us - this is the void's most direct temptation to mortals.\n\nWarning: this ritual will kill the sacrificed person.
+QING_HumanSacrificeRitual.label	Human Sacrifice
+QING_HumanSacrificeRitual.outcomeDescription	Depending on ritual quality, receive silver equal to 25%-300% of the sacrificed person's market value.\n\nThe sacrificed person will die during the ritual.
+QING_TraitModificationTab.generalDescription	Study trait modification technology in depth to unlock more trait-related items, buildings and equipment.
+QING_TraitModificationTab.generalTitle	Trait Modification Research
+QING_TraitModificationTab.label	Trait Modification
+QING_HumanSacrifice.description	Offer the living flesh and blood of a person in exchange for the material world's bounty. This is a forgotten dark art, attempted only by the most crazed or desperate colonists.\n\nSacrifice a person's soul, converting their market value into an equal amount of silver - this is the void's most direct temptation to mortals.\n\nWarning: this ritual will kill the sacrificed person.
+QING_HumanSacrifice.label	Human Sacrifice
+QING_EntryResearch.description	With this technology you can obtain a "Qing's More Traits Manual" to help you understand the mod's information more fully.\n<color=#00FF00>\n ▲ Item acquired:\nQing's More Traits Manual</color>
+QING_EntryResearch.label	Glossary Research
+QING_NeuralInterfaceSlot.description	An advanced neural interface device, worn on the belt. When empty it can copy a trait from another character; once loaded, the wearer gains that trait. After removing the mapped trait, a 15-day cooldown must pass before it can be used again.<color=#00FF00>!!! Before the precise adaptation technology is researched, equipping and then removing it on a character who has that trait will remove the trait</color>
+QING_NeuralInterfaceSlot.label	Neural Interface Slot
+QING_GlossaryBook.description	A detailed manual for the mod, containing a trait compendium, a glossary, background lore and author information.\n\nIncludes full table-of-contents navigation to help you find what you need quickly.
+QING_GlossaryBook.label	Qing's More Traits Manual

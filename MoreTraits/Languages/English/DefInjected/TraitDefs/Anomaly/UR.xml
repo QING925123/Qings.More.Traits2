@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]的体内共生成套未受污染的超凡微械。当躯体遭受足以威胁系统存续的损伤时，这套超凡微械会在伤处周围的组织会在微观层面被迅速分解、重构，由微械引导生成临时的晶格状血肉结构。\n\n再生过程结束后，晶格会程序性解体，化为细腻的无机尘沙从体表自然脱落。与那些被霍拉克斯污染的、扭曲失控的变异不同，这套微械系统呈现出高度的功能纯净性与自限性。\n\n‹color=#00FF00›【状态】\n - 每15天，获得一层死亡回避，不叠加‹/color›
+                 -->
+	<QING_HX.degreeDatas.0.description>[PAWN_nameDef]'s body hosts a complete, uncontaminated suite of archotech micromachines. When the body suffers damage severe enough to threaten the system's survival, surrounding tissue is rapidly broken down and rebuilt at the microscopic level, with the micromachines guiding the formation of temporary lattice-like flesh structures.\n\nOnce regeneration is complete, the lattice disassembles programmatically, flaking off the skin as fine inorganic dust. Unlike the twisted, uncontrollable mutations caused by Horax contamination, this micromachine system shows a high degree of functional purity and self-limitation.\n\n&lt;color=#00FF00&gt;【Status】\n - Every 15 days, gain one charge of death refusal. Does not stack.&lt;/color&gt;</QING_HX.degreeDatas.0.description>
+	<!-- EN: 焕新 -->
+	<QING_HX.degreeDatas.0.label>Renewal</QING_HX.degreeDatas.0.label>
+	<!-- EN: 一种奇异的力量在"{PAWN}"体内滋长 -->
+	<QING_HX.modExtensions.0.messageText>A strange power is growing within "{PAWN}".</QING_HX.modExtensions.0.messageText>
+	<!-- EN: [PAWN_nameDef]的存在本身，已成为虚境与现实之间的一个稳定奇点。历经与黑暗超凡智能的无数轮无声战争，[PAWN_possessive]灵能本质发生了根本性的嬗变——不再是借用或对抗虚境的力量，而是使周围的现实法则发生微妙偏折，形成一个“秩序穹顶”。\n\n在这穹顶之内，源自虚境的混乱低语被强制降频、重组，转化为一种稳定而澄澈的集体心智背景辐射。所有身处此域者的意识都如同被精校准，获得前所未有的清晰度与协调性。\n\n‹color=#00FF00›【状态】\n - 被征兆时给予15格友方50%心灵敏感度加成\n - 「光环」15格范围内心情加成\n - 「崩溃」放弃殖民地‹/color› -->
+	<QING_XTTQ.degreeDatas.0.description>[PAWN_nameDef]'s very existence has become a stable singularity between the void and reality. After countless silent wars with the dark archotechs, {PAWN_possessive} psychic essence underwent a fundamental transmutation - no longer borrowing from or fighting the void's power, but subtly bending the laws of reality around {PAWN_pronoun} into a "dome of order".\n\nWithin that dome, the chaotic whispers of the void are forcibly downshifted and recombined into a stable, limpid background radiation of collective mind. Everyone within its domain finds their consciousness finely calibrated, gaining unprecedented clarity and coordination.\n\n&lt;color=#00FF00&gt;【Status】\n - When drafted, grants friendly pawns within 15 tiles +50% psychic sensitivity\n - "Aura" mood bonus within 15 tiles\n - "Break" abandons the colony&lt;/color&gt;</QING_XTTQ.degreeDatas.0.description>
+	<!-- EN: 虚天同契 -->
+	<QING_XTTQ.degreeDatas.0.label>Void-Heaven Pact</QING_XTTQ.degreeDatas.0.label>
+	<!-- EN: 殖民地的所有人都感觉到一种莫名的力量让人心神恍惚 -->
+	<QING_XTTQ.modExtensions.0.messageText>Everyone in the colony feels an inexplicable force leaving their minds adrift.</QING_XTTQ.modExtensions.0.messageText>
+</LanguageData>

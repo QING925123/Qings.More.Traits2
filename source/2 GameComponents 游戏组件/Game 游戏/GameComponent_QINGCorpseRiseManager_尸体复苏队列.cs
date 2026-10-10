@@ -19,6 +19,16 @@ namespace QING_Traits
     /// 【零冲突】到点执行时统一走 QING_TraitRewardExecutor.DoCorpseRise，
     /// 该方法内部会检查 corpse.InnerPawn == null —— 尸体若已被其它效果（复活、分裂、
     /// 第三方 Mod 的蹒跚者）消耗，则自动放弃，不会出现「凭空复活」。
+    ///
+    /// 【关键陷阱 · 严禁回退】永远不要用 pawn.Destroyed 判断「角色是否还有效」。
+    /// 原版 Thing.Destroyed == (mapIndexOrState == -2 || mapIndexOrState == -3)，
+    /// 而 Pawn.Kill 的时序是：SetDead → 生成尸体并落图 → base.Kill()
+    /// （Thing.Kill → Destroy(KillFinalize)，把 mapIndexOrState 置为 -2）
+    /// → 最后才调用 health.hediffSet.Notify_PawnDied（本组件的触发点）。
+    /// 因此每个死亡角色的 pawn.Destroyed 恒为 true（它作为尸体/世界角色仍然有效）。
+    /// 一旦用它做过滤，所有延时复苏请求都会在死亡后的第一个 60t 检查点被误删，
+    /// 表现即为「复活 / 复活为蹒跚者完全没效果，且无任何报错」。
+    /// 角色是否还能复苏，一律交给 corpse / corpse.InnerPawn 判断。
     /// </summary>
     public class GameComponent_QINGCorpseRiseManager : GameComponent
     {
@@ -106,8 +116,12 @@ namespace QING_Traits
                     continue;
                 }
 
-                // ① 失效清理：角色被销毁 / 已经活着 / 尸体没了 → 直接移除
-                if (request.pawn == null || request.pawn.Destroyed || !request.pawn.Dead)
+                // ① 失效清理：角色引用为空 / 已经复活（不再 Dead）→ 直接移除
+                // 【重要】此处绝不能判定 request.pawn.Destroyed！
+                // 死亡角色在 Thing 语义下 Destroyed 恒为 true（见类注释），
+                // 用它过滤会把每一条待复苏请求在第一个 60t 检查点误删。
+                // 角色是否还有效，交给下面的「尸体是唯一资源」检查来判断。
+                if (request.pawn == null || !request.pawn.Dead)
                 {
                     pendingRequests.RemoveAt(i);
                     continue;
@@ -144,10 +158,12 @@ namespace QING_Traits
             // 读档后列表可能为 null（老存档没有这个字段），补一个空表
             pendingRequests ??= [];
 
-            // 加载阶段先做一次快速清理，避免无效请求堆积
+            // 加载阶段先做一次快速清理，避免无效请求堆积。
+            // 【重要】只丢空引用；不可用 pawn.Destroyed 过滤（原因见类注释：
+            // 死亡角色 Destroyed 恒为 true，会把有效请求在读档瞬间全部清空）。
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                pendingRequests.RemoveAll(r => r == null || r.pawn == null || r.pawn.Destroyed);
+                pendingRequests.RemoveAll(r => r == null || r.pawn == null);
             }
         }
     }

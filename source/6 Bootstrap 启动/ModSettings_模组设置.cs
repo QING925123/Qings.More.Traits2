@@ -11,6 +11,25 @@ using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>
+    /// 特性排序模式（由角色界面“特性排序设置”按钮控制的全局设置）
+    /// </summary>
+    public enum TraitSortMode
+    {
+        /// <summary> 不排序：保持特性原始获得顺序（普通 → 被抑制 → 基因来源） </summary>
+        None = 0,
+
+        /// <summary> 等级由高到低：UR > SSR > SR > R > N > B > 未设置 </summary>
+        RarityHighToLow = 1,
+
+        /// <summary> 等级由低到高：未设置 > B > N > R > SR > SSR > UR </summary>
+        RarityLowToHigh = 2,
+
+        // 追加在末尾，避免改动已有枚举数值影响旧存档/旧设置
+        /// <summary> 手动排序：不自动排序，玩家可在拖拽窗口中自行调整顺序 </summary>
+        Manual = 3
+    }
+
     public class Qing_ModSettings : ModSettings
     {
         // 存储的是绝对值 Commonality
@@ -88,8 +107,9 @@ namespace QING_Traits
         public bool ShowImmuneHediffs = true;                  // 是否显示免疫健康状态 (默认开启)
         public bool ShowConflictingTraits = true;                // 是否显示互斥特性 (默认开启)
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
-        public bool ShowQingMingBottomTab = true;              // 是否显示青茗叙事者底部标签页 (默认开启)
         public bool showTraitSortButton = true;                // 是否显示角色界面特性排序按钮 (默认开启)
+        public TraitSortMode traitSortMode = TraitSortMode.None; // 特性排序模式（不排序/等级由高到低/等级由低到高）
+        public bool ShowTraitCompatTags = true;                // 是否显示「解锁于：DLC/联动Mod」标签 (默认开启)
 
         // ========== 染色覆盖设置 ==========
         public bool ForceColorOverride = true;                 // 强制特性染色，覆盖其他mod的颜色设置 (默认开启)
@@ -159,8 +179,9 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowImmuneHediffs, "ShowImmuneHediffs", true);
             Scribe_Values.Look(ref ShowConflictingTraits, "ShowConflictingTraits", true);
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
-            Scribe_Values.Look(ref ShowQingMingBottomTab, "ShowQingMingBottomTab", true);
             Scribe_Values.Look(ref showTraitSortButton, "showTraitSortButton", true);
+            Scribe_Values.Look(ref traitSortMode, "traitSortMode", TraitSortMode.None);
+            Scribe_Values.Look(ref ShowTraitCompatTags, "ShowTraitCompatTags", true);
 
             // 染色覆盖设置序列化
             Scribe_Values.Look(ref ForceColorOverride, "ForceColorOverride", true);
@@ -731,8 +752,11 @@ namespace QING_Traits
 
         /// <summary>
         /// 根据概率分布选择特性数量
+        /// 联机兼容：内部随机全部改为确定性随机（MPSafeRandom），种子绑定正在生成的角色。
         /// </summary>
-        public int PickTraitCount(int age)
+        /// <param name="age">角色年龄</param>
+        /// <param name="pawn">正在生成的角色（可选）；传入后同 tick 内多次抽取也不会退化为同值</param>
+        public int PickTraitCount(int age, Pawn pawn = null)
         {
             int min, max;
             Dictionary<int, float> probabilities;
@@ -776,7 +800,8 @@ namespace QING_Traits
             // 如果禁用权重系统，使用简单随机
             if (!EnableTraitWeightSystem)
             {
-                return Rand.RangeInclusive(min, max);
+                // 联机兼容：替换 Rand.RangeInclusive
+                return MPSafeRandom.RangeInclusive(min, max, pawn, "PickTraitCountUnweighted");
             }
             
             // 更新概率分布
@@ -791,11 +816,13 @@ namespace QING_Traits
             if (validProbabilities.Count == 0)
             {
                 // 如果没有有效概率项（全部设为0或超出范围），回退到均匀随机
-                return Rand.RangeInclusive(min, max);
+                // 联机兼容：替换 Rand.RangeInclusive（context 与上面分支区分开）
+                return MPSafeRandom.RangeInclusive(min, max, pawn, "PickTraitCountNoValidProb");
             }
             
             // 使用权重随机选择特性数量
-            float randomValue = Rand.Value;
+            // 联机兼容：替换 Rand.Value
+            float randomValue = MPSafeRandom.Value(pawn, "PickTraitCountWeighted");
             float cumulativeProbability = 0f;
             
             foreach (var kvp in validProbabilities)
@@ -923,6 +950,16 @@ namespace QING_Traits
         {
             base.WriteSettings();
             Settings?.ApplyTaskSettings();
+
+            // ✅ 设置类缓存统一失效（CacheScope.Settings）
+            // 关闭设置窗口是本模组唯一会「改变静态设置缓存」的时机，例如：
+            //   - TraitSortSettingsCache：排序按钮显示开关
+            //   - ModDetectionUtility_模组检测缓存：模组检测结果
+            // 之所以集中放在这里、而不是写进每个控件，是为了避免拖动滑块时反复重建昂贵缓存
+            // （模组检测缓存重建需要重扫全部已加载程序集）。
+            // 用完全限定名调用，避免本文件为一行代码新增 using。
+            QING_Traits.CacheSystem.CacheRegistry.EnsureInitialized();
+            QING_Traits.CacheSystem.CacheRegistry.ClearByScope(QING_Traits.CacheSystem.CacheScope.Settings);
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}天生就带着支离破碎的灵魂屏障，{PAWN_possessive}能感知到常人无法察觉的千万重灵魂低语。但这份"天赋"同样让{PAWN_pronoun}在释放灵力时的神经如同被亿万根灵能钢针穿刺。 -->
+	<QING_PSLW.degreeDatas.0.description>{PAWN_nameDef} was born with a shattered soul barrier, able to perceive ten thousand layered soul-whispers that ordinary people cannot. But this "gift" also makes {PAWN_possessive} nerves feel as though pierced by countless psychic needles whenever {PAWN_pronoun} channels psychic power.</QING_PSLW.degreeDatas.0.description>
+	<!-- EN: 破碎灵纹 -->
+	<QING_PSLW.degreeDatas.0.label>Shattered Soul-Script</QING_PSLW.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的双眼从未见过光明，{PAWN_possessive}通过指尖的触感与气流的波动构建世界图景。这种与生俱来的黑暗，反而让{PAWN_pronoun}培养出惊人的空间感知力——就像蝙蝠般在虚无中精准导航。\n\n‹color=#00FF00›【状态】\n - 盲视‹/color› -->
+	<QING_XTMS.degreeDatas.0.description>{PAWN_nameDef}'s eyes have never seen light; {PAWN_pronoun} builds a picture of the world through fingertips and shifts in the air. Born into this darkness, {PAWN_pronoun} has developed astonishing spatial awareness - navigating the void as precisely as a bat.\n\n&lt;color=#00FF00&gt;【Status】\n - Blind&lt;/color&gt;</QING_XTMS.degreeDatas.0.description>
+	<!-- EN: 先天盲视 -->
+	<QING_XTMS.degreeDatas.0.label>Congenital Blindness</QING_XTMS.degreeDatas.0.label>
+</LanguageData>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的身体如同遭遇霜冻的花蕾，永远失去了孕育新生命的能力。{PAWN_possessive}眼中时常闪过一抹难以察觉的落寞，就像秋日里最后一片凋零的枯叶。 -->
+	<QING_CHBL.degreeDatas.0.description>{PAWN_nameDef}'s body is like a bud struck by frost, forever stripped of the ability to bear new life. A faint, barely visible loneliness flickers in {PAWN_possessive} eyes, like the last withered leaf of autumn.</QING_CHBL.degreeDatas.0.description>
+	<!-- EN: 残花败柳 -->
+	<QING_CHBL.degreeDatas.0.label>Withered Bloom</QING_CHBL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的血管里流淌着对自然的热爱与敬畏。{PAWN_possessive}脚踏洁净大地时，心灵会与自然共鸣而充满活力；但{PAWN_pronoun}无法容忍肮脏的污染——污染地形的毒素不仅侵蚀{PAWN_possessive}的肺，更腐蚀{PAWN_possessive}的灵魂。\n\n‹color=#00FF00› - 处于污染地貌降低心情，反之提高心情。‹/color› -->
+	<QING_HBZY.degreeDatas.0.description>Love and reverence for nature run in {PAWN_nameDef}'s veins. Standing on clean ground, {PAWN_possessive} spirit resonates with the natural world and fills with vitality. But {PAWN_pronoun} cannot tolerate filth and pollution - the toxins of polluted terrain eat at {PAWN_possessive} lungs, and corrode {PAWN_possessive} very soul.\n\n&lt;color=#00FF00&gt; - Lowered mood on polluted terrain, raised mood otherwise.&lt;/color&gt;</QING_HBZY.degreeDatas.0.description>
+	<!-- EN: 环保主义者 -->
+	<QING_HBZY.degreeDatas.0.label>Environmentalist</QING_HBZY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的血脉中流淌着强盛的生育力，{PAWN_possessive}后代如同春雨后的竹笋般茁壮成长。部落长老们常说，{PAWN_nameDef}的家族树注定会在这片土地上开枝散叶。 -->
+	<QING_ZFYM.degreeDatas.0.description>Vigorous fertility runs in {PAWN_nameDef}'s blood; {PAWN_possessive} descendants sprout like bamboo after spring rain. The tribal elders often say {PAWN_nameDef}'s family tree is destined to spread its branches across this land.</QING_ZFYM.degreeDatas.0.description>
+	<!-- EN: 枝繁叶茂 -->
+	<QING_ZFYM.degreeDatas.0.label>Fruitful Line</QING_ZFYM.degreeDatas.0.label>
+</LanguageData>

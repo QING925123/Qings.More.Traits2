@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     WorkGiverDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 封装数据包于 -->
+	<QING_DoBillsTraitDataPackEncapsulator.gerund>encapsulating data packs at</QING_DoBillsTraitDataPackEncapsulator.gerund>
+	<!-- EN: 在数据包封装机工作 -->
+	<QING_DoBillsTraitDataPackEncapsulator.label>Do bills at data pack encapsulator</QING_DoBillsTraitDataPackEncapsulator.label>
+	<!-- EN: 封装数据包 -->
+	<QING_DoBillsTraitDataPackEncapsulator.verb>encapsulate data packs</QING_DoBillsTraitDataPackEncapsulator.verb>
+	<!-- EN: 制作特性药剂于 -->
+	<QING_DoBillsTraitModificationWorkbench.gerund>crafting trait serums at</QING_DoBillsTraitModificationWorkbench.gerund>
+	<!-- EN: 在特性修饰工作台工作 -->
+	<QING_DoBillsTraitModificationWorkbench.label>Do bills at trait modification workbench</QING_DoBillsTraitModificationWorkbench.label>
+	<!-- EN: 制作特性药剂 -->
+	<QING_DoBillsTraitModificationWorkbench.verb>craft trait serums</QING_DoBillsTraitModificationWorkbench.verb>
+	<!-- EN: 正在升级 -->
+	<QING_UpgradeIndexGeneBank.gerund>upgrading</QING_UpgradeIndexGeneBank.gerund>
+	<!-- EN: 升级基因库（索引型） -->
+	<QING_UpgradeIndexGeneBank.label>Upgrade gene bank (index type)</QING_UpgradeIndexGeneBank.label>
+	<!-- EN: 升级 -->
+	<QING_UpgradeIndexGeneBank.verb>upgrade</QING_UpgradeIndexGeneBank.verb>
+</LanguageData>

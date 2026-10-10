@@ -135,6 +135,8 @@ namespace QING_Traits.PatchSystem.EventSystem
                 Instance.RegisterHandler<MeleeAttackEvent>(new MeleeAttackEventHandler());
                 Instance.RegisterHandler<RangedAttackEvent>(new RangedAttackEventHandler());
                 Instance.RegisterHandler<PawnSpawnedEvent>(new PawnSpawnedEventHandler());
+                // 波次四新增：计数器事件 —— 进食/击杀/建造/交易等 16 类事件计数统一在此处理
+                Instance.RegisterHandler<PawnCounterEvent>(new PawnCounterEventHandler());
             }
         }
         

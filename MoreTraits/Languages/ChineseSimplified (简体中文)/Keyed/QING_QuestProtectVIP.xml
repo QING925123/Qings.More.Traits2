@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- 保护贵宾任务：信件与任务面板文本 -->
+
+  <QING_QuestProtectVIP_ArriveLabel>贵宾抵达</QING_QuestProtectVIP_ArriveLabel>
+  <QING_QuestProtectVIP_ArriveText>{PAWN_nameDef} 已在 {MAP_definite} 暂住下来，{PAWN_pronoun} 会停留一段时间休整。麻烦在于，{PAWN_possessive} 的仇家很快就会找上门来。</QING_QuestProtectVIP_ArriveText>
+
+  <QING_QuestProtectVIP_WaveLabel>贵宾的追兵来袭</QING_QuestProtectVIP_WaveLabel>
+  <QING_QuestProtectVIP_WaveText>{FACTION_name} 派出的追兵已经抵达，他们的目标是贵宾 {PAWN_nameDef}。请挡住他们。</QING_QuestProtectVIP_WaveText>
+
+  <QING_QuestProtectVIP_ThanksLabel>贵宾致谢离开</QING_QuestProtectVIP_ThanksLabel>
+  <QING_QuestProtectVIP_ThanksText>休整已毕，{PAWN_nameDef} 向你郑重道谢，随后动身离开。{PAWN_pronoun} 承诺会记得这份恩情。</QING_QuestProtectVIP_ThanksText>
+
+  <QING_QuestProtectVIP_JoinedLabel>贵宾加入殖民地</QING_QuestProtectVIP_JoinedLabel>
+  <QING_QuestProtectVIP_JoinedText>{PAWN_nameDef} 被你的庇护所打动，决定留下来，正式加入你的殖民地。</QING_QuestProtectVIP_JoinedText>
+
+  <QING_QuestProtectVIP_RewardLabel>贵宾的谢礼</QING_QuestProtectVIP_RewardLabel>
+  <QING_QuestProtectVIP_RewardText>离开之后，贵宾兑现了承诺——一批谢礼被空投到了殖民地附近。</QING_QuestProtectVIP_RewardText>
+
+  <QING_QuestProtectVIP_Delay>贵宾离开</QING_QuestProtectVIP_Delay>
+  <QING_QuestProtectVIP_DelayTip>贵宾将在此日期结束暂住，并决定去留</QING_QuestProtectVIP_DelayTip>
+
+  <!-- 敌人规模预览（任务描述中的 [QING_guardPreview]） -->
+  <QING_QuestProtectVIP_PreviewWavesHeader>追兵预计分为 {0} 波来袭，其构成如下：</QING_QuestProtectVIP_PreviewWavesHeader>
+  <QING_QuestProtectVIP_PreviewWaveLabel>第 {0} 波：</QING_QuestProtectVIP_PreviewWaveLabel>
+
+</LanguageData>

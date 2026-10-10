@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n‹color=#00FF00› - 「命中」附加“酸蚀”效果‹/color› -->
+	<QING_JMZS.degreeDatas.0.description>Through deep analysis of the "Outsider" collective's gene laboratory, [PAWN_nameDef] successfully internalized and fused a gene granting a unique "acid erosion" ability. This is no simple corrosion, but a self-replicating reactive catalytic enzyme - it spreads silently between metal lattices and seeks out cracks in the cell walls of organic tissue. Armour develops honeycomb pitting within seconds, and wounds in living tissue fester on and on.\n\n&lt;color=#00FF00&gt; - "Hits" apply an "acid erosion" effect&lt;/color&gt;</QING_JMZS.degreeDatas.0.description>
+	<!-- EN: 寂灭之蚀 -->
+	<QING_JMZS.degreeDatas.0.label>Entropic Etching</QING_JMZS.degreeDatas.0.label>
+	<!-- EN: 殖民地的成员因为"{PAWN}"的到来感到不安 -->
+	<QING_JMZS.modExtensions.1.messageText>The colony's members are uneasy at the arrival of "{PAWN}".</QING_JMZS.modExtensions.1.messageText>
+	<!-- EN: [PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n‹color=#00FF00›【状态】\n - 「任务」收集基因源质突变基因（已排除外貌类基因）\n【技能】\n - 移除基因‹/color›
+                 -->
+	<QING_JYZZ.degreeDatas.0.description>[PAWN_nameDef]'s genome is like unshaped clay, mouldable at will. Enhancing physique, altering appearance, acquiring new abilities - all mere thoughts away. But this also means {PAWN_pronoun} cannot improve {PAWN_possessive} own body through ordinary learning.\n\n&lt;color=#00FF00&gt;【Status】\n - "Quest" collect genepacks with mutated genes (appearance genes excluded)\n【Skills】\n - Remove gene&lt;/color&gt;</QING_JYZZ.degreeDatas.0.description>
+	<!-- EN: 基因主宰 -->
+	<QING_JYZZ.degreeDatas.0.label>Gene Sovereign</QING_JYZZ.degreeDatas.0.label>
+	<!-- EN: 一名被称为“万相之躯”的殖民者"{PAWN}"路过你渺小而无助的卑微营地，对{PAWN}而言，无法随意变化塑性的你同朽木腐草无异！！！ -->
+	<QING_JYZZ.modExtensions.0.messageText>A colonist known as the "Myriad-Form Body", "{PAWN}", passes by your small and helpless camp. To {PAWN}, a being who cannot freely reshape themself, you are nothing but rotten wood and dead grass!!!</QING_JYZZ.modExtensions.0.messageText>
+	<!-- EN: [PAWN_nameDef]是始祖血脉的最后一条分支。当血猎舰队攻破血族最后的堡垒时，[PAWN_pronoun]的兄弟姐妹们一个接一个地在黎明中被烧成灰烬。始祖在最后一刻将自己的心脏挖出来塞进了[PAWN_possessive]的胸膛，一颗跳动了上万年的古老心脏，承载着一个濒危种族的全部希望。然后，始祖把[PAWN_pronoun]推进了逃生舱，自己在堡垒的大门前化为了灰烬。[PAWN_pronoun]在这颗边缘世界上醒来时，新的征程开始了。\n\n‹color=#00FF00› - 近战攻击「命中」敌人回复3点基础生命值 + 「命中」造成伤害25%的额外生命值。（单次攻击最多回复25点生命值）\n - 如果自身为血族每次攻击获得1点血原质。‹/color› -->
+	<QING_SZMY.degreeDatas.0.description>[PAWN_nameDef] is the last branch of the progenitor's bloodline. When the blood-hunt fleet broke the vampires' final fortress, {PAWN_possessive} brothers and sisters were burned to ash one by one at dawn. At the last moment the progenitor tore out their own heart and pressed it into {PAWN_possessive} chest - an ancient heart that had beaten for ten thousand years, carrying all the hope of a dying race. Then the progenitor shoved {PAWN_pronoun} into an escape pod and turned to ash before the fortress gate. When {PAWN_pronoun} awoke on this rimworld, a new journey began.\n\n&lt;color=#00FF00&gt; - Melee "hits" restore 3 base HP, plus extra HP equal to 25% of damage dealt. (Max 25 HP restored per attack)\n - If a sanguophage, gain 1 hemogen per attack.&lt;/color&gt;</QING_SZMY.degreeDatas.0.description>
+	<!-- EN: 始祖末裔 -->
+	<QING_SZMY.degreeDatas.0.label>Progenitor's Heir</QING_SZMY.degreeDatas.0.label>
+	<!-- EN: 一位始祖末裔的伟大血脉"{PAWN}"降临了你的殖民地 -->
+	<QING_SZMY.modExtensions.1.messageText>A scion of the progenitor's great bloodline, "{PAWN}", has descended upon your colony.</QING_SZMY.modExtensions.1.messageText>
+	<!-- EN: 万机如轮，一枢为心。[PAWN_nameDef]将自己的血肉拆开，把骨骼替换，把神经抽出来一根根接进钢铁的调度核心。从那天起，[PAWN_nameDef]可以如臂挥使这些机械体，机械不再需要命令，它们行动如一，它们意志如一，它们共享同一个心跳。\n\n‹color=#00FF00›【状态】\n - 由[PAWN_nameDef]控制的机械体无需补充能量且生命值翻倍。\n - 需求能量而非饮食。‹/color› -->
+	<QING_WJYS.degreeDatas.0.description>Ten thousand machines like wheels, one hub at the heart. [PAWN_nameDef] took apart {PAWN_possessive} own flesh, replaced the bones, drew out the nerves one by one and wired them into a steel command core. From that day on, {PAWN_pronoun} commands these mechanoids as easily as {PAWN_possessive} own limbs. They no longer need orders - they act as one, will as one, share a single heartbeat.\n\n&lt;color=#00FF00&gt;【Status】\n - Mechanoids controlled by [PAWN_nameDef] need no recharging and have double hit points.\n - Requires energy instead of food.&lt;/color&gt;</QING_WJYS.degreeDatas.0.description>
+	<!-- EN: 万机一枢 -->
+	<QING_WJYS.degreeDatas.0.label>Myriad Machines, One Hub</QING_WJYS.degreeDatas.0.label>
+	<!-- EN: 在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n‹color=#00FF00›【状态】\n - 「羁绊」机械师网络‹/color› -->
+	<QING_WWTX.degreeDatas.0.description>To [PAWN_nameDef], the biological design of the human body is full of inefficiency and redundancy. {PAWN_pronoun} voluntarily underwent a long and painful series of systematic replacement surgeries, substituting precision machinery for the organic limbs and senses {PAWN_pronoun} deemed "sources of failure". What was left on the operating table was not only the remains of biological tissue, but {PAWN_possessive} complete renunciation of {PAWN_possessive} own human physiology.\n\nIn years of symbiosis with machines, [PAWN_nameDef] gradually grew used to their "language". To {PAWN_pronoun}, their communication is far less efficient than clear command code or a properly calibrated sync frequency.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network&lt;/color&gt;</QING_WWTX.degreeDatas.0.description>
+	<!-- EN: 物我同心 -->
+	<QING_WWTX.degreeDatas.0.label>Machine Communion</QING_WWTX.degreeDatas.0.label>
+</LanguageData>

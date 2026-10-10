@@ -12,9 +12,8 @@ namespace QING_Traits
     /// QING_Traits 通用缓存系统 - 统一的性能优化核心（V2.0 优化版）
     ///
     /// 核心改进：
-    /// 1. Pawn级缓存使用 ConditionalWeakTable 实现自动内存管理
-    /// 2. 事件节流使用 ConditionalWeakTable 自动清理无效Pawn引用
-    /// 3. 移除手动CleanupInvalidData的O(n)遍历开销
+    /// 1. 事件节流使用 ConditionalWeakTable 自动清理无效Pawn引用
+    /// 2. 移除手动CleanupInvalidData的O(n)遍历开销
     ///
     /// 设计目标：
     /// 1. 殖民地级特性/健康状态存在性检查（高频优化）
@@ -39,73 +38,51 @@ namespace QING_Traits
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// 通过 CacheRegistry 的反射自动发现（查找 Instance 静态属性）
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
             /// <summary>
             /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
             /// </summary>
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "QING_TraitCache";
+            public override string CacheName => "QING_TraitCache";
 
-            public int ItemCount =>
+            public override int ItemCount =>
                 traitExistenceCache.Count +
                 hediffExistenceCache.Count +
                 genericValueCache.Count +
                 eventTriggerRecords.Count;
 
-            public long HitCount => _hitCount;
+            /// <summary>
+            /// 作用域：GameState —— 存在性缓存与事件节流记录都跟角色 / 殖民地状态绑定
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
 
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 清理优先级：110 —— 依赖层数少于羁绊全局扫描（120），先于它重建
+            /// </summary>
+            public override int ClearPriority => 110;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
-
-            public void Initialize()
+            public override void Initialize()
             {
                 // 懒加载，首次使用时自动初始化
                 // 如需预热可调用 WarmupCache()
             }
 
-            public void Clear()
+            public override void Clear()
             {
                 ClearAllCaches();
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 ClearAllCaches();
                 // 下次访问时自动重建
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中总次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中总次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 
@@ -162,40 +139,11 @@ namespace QING_Traits
 
         #endregion
 
-        #region 私有字段 - Pawn级缓存（V2.0优化：ConditionalWeakTable）
-
-        /// <summary>
-        /// Pawn级特性检查缓存 - 使用ConditionalWeakTable实现自动内存管理
-        /// 当Pawn被GC回收时，对应的缓存条目会自动移除
-        /// </summary>
-        private static readonly ConditionalWeakTable<Pawn, CachedPawnTraitData> pawnTraitCache = new();
-
-        /// <summary>
-        /// Pawn级特性缓存内部数据结构
-        /// </summary>
-        private sealed class CachedPawnTraitData
-        {
-            public Dictionary<string, bool> traits = [];
-
-            public int tick;
-
-            public bool Initialized;
-
-            /// <summary>
-            /// 缓存版本号，用于全局清缓存
-            /// 与全局 _pawnCacheVersion 不匹配时视为失效
-            /// </summary>
-            public int Version;
-        }
-
-        /// <summary>
-        /// Pawn级缓存全局版本号
-        /// Clear 时版本号 +1，所有已有 Pawn 缓存条目自动失效
-        /// 解决 ConditionalWeakTable 无法 Clear 的问题
-        /// </summary>
-        private static int _pawnCacheVersion = 0;
-
-        #endregion
+        // 说明：V2.2 起 HasTrait 已改为直接调用原版 pawn.story.traits.HasTrait(TraitDef)，
+        // 本模组不再维护 Pawn 级特性缓存层。
+        // 原先这里的 pawnTraitCache（ConditionalWeakTable）、CachedPawnTraitData（值类型）
+        // 与 _pawnCacheVersion（全局版本号）三个成员，写入方只剩兼容存根、读取方为零，
+        // 属于「看起来有缓存、实际不生效」的纯冗余，已在本轮清理中整体删除。
 
         #region 私有字段 - 泛型值缓存
 
@@ -259,11 +207,11 @@ namespace QING_Traits
             if (traitExistenceCache.TryGetValue(traitDefName, out ColonyCacheEntry entry) &&
                 currentTick - entry.tick < COLONY_CACHE_INTERVAL)
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return entry.exists;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             bool exists = CheckTraitExistenceInColony(traitDefName);
             traitExistenceCache[traitDefName] = new ColonyCacheEntry { exists = exists, tick = currentTick };
             return exists;
@@ -302,11 +250,11 @@ namespace QING_Traits
             if (hediffExistenceCache.TryGetValue(hediffDefName, out ColonyCacheEntry entry) &&
                 currentTick - entry.tick < COLONY_CACHE_INTERVAL)
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return entry.exists;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             bool exists = CheckHediffExistenceInColony(hediffDefName);
             hediffExistenceCache[hediffDefName] = new ColonyCacheEntry { exists = exists, tick = currentTick };
             return exists;
@@ -342,11 +290,11 @@ namespace QING_Traits
             // 解析缓存命中：直接拿引用
             if (traitDefRefCache.TryGetValue(traitDefName, out TraitDef def))
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
             }
             else
             {
-                _missCount++;
+                CacheManagerImpl.Instance.RecordMiss();
                 def = DefDatabase<TraitDef>.GetNamedSilentFail(traitDefName);
 
                 // 只缓存解析成功的项：若 Defs 还未加载完成，
@@ -378,11 +326,11 @@ namespace QING_Traits
             if (genericValueCache.TryGetValue(cacheKey, out var cached) &&
                 currentTick - cached.tick < interval)
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return (T)cached.value;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             T result = calculator();
 
             genericValueCache[cacheKey] = (result, currentTick);
@@ -477,31 +425,22 @@ namespace QING_Traits
 
             eventTriggerRecords.Clear();
             globalEventThrottle.Clear();
-
-            // V2.1 优化：Pawn 级缓存使用版本号机制实现逻辑清空
-            // ConditionalWeakTable 没有 Clear 方法，
-            // 通过版本号 +1 让所有已有条目下次访问时自动重建
-            _pawnCacheVersion++;
         }
 
         /// <summary>
-        /// [向后兼容存根] 使指定 Pawn 的缓存条目失效
-        /// 供 Yet another Optimizer (YaOpt) 等外部 Mod 通过反射调用
+        /// [向后兼容存根] 使指定 Pawn 的缓存失效
+        /// 供 Yet another Optimizer (YaOpt) 等外部 Mod 通过反射调用。
+        /// 保留 public 签名是为了不打断第三方 Mod 的反射调用链。
         ///
-        /// V2.0 缓存重构后不再需要手动管理单个 Pawn 的缓存，
-        /// 此处将该 Pawn 的缓存条目标记为版本号不匹配，下次访问时自动重建。
+        /// 实现说明：V2.2 起 HasTrait 已直接查询原版 pawn.story.traits.HasTrait，
+        /// 本模组不存在任何 Pawn 级特性缓存，因此「使某个 Pawn 失效」天然成立。
+        /// 旧实现会写入一张没有任何读取方的 ConditionalWeakTable，
+        /// 纯属白跑一次分配，现已改为空实现。
         /// </summary>
-        /// <param name="pawn">目标角色</param>
+        /// <param name="pawn">目标角色（保留参数以兼容既有调用方）</param>
         public static void InvalidateForPawn(Pawn pawn)
         {
-            if (pawn == null)
-                return;
-
-            // 通过 ConditionalWeakTable 获取缓存条目（不存在则创建空条目）
-            var cache = pawnTraitCache.GetOrCreateValue(pawn);
-            // 将版本号设为与全局版本号不匹配，使其下次访问时自动失效并重建
-            cache.Version = _pawnCacheVersion - 1;
-            cache.Initialized = false;
+            // 有意为空：详见上方注释
         }
 
         /// <summary>
@@ -570,33 +509,10 @@ namespace QING_Traits
 
         #endregion
 
-        #region 私有方法 - Pawn级缓存更新
-
-        /// <summary>
-        /// [保留方法] 写入 Pawn 级特性缓存
-        /// 
-        /// V2.2 起 HasTrait 已改为直接调用原版 pawn.story.traits.HasTrait(TraitDef)，
-        /// 不再经过 CWT 缓存层，因此本方法目前没有内部调用方。
-        /// 保留它是为了兼容可能通过反射访问本类型的第三方 Mod（例如 YaOpt）；
-        /// 若确认无人使用，可在后续版本中删除。
-        /// </summary>
-        private static void UpdatePawnTraitCache(Pawn pawn, string traitDefName, bool hasTrait, int tick)
-        {
-            var cache = pawnTraitCache.GetOrCreateValue(pawn);
-
-            // 版本号不匹配时，清空旧的 traits 字典，避免残留旧版本数据
-            if (cache.Version != _pawnCacheVersion)
-            {
-                cache.traits.Clear();
-                cache.Version = _pawnCacheVersion;
-            }
-
-            cache.traits[traitDefName] = hasTrait;
-            cache.tick = tick;
-            cache.Initialized = true;
-        }
-
-        #endregion
+        // 说明：原先的私有方法 UpdatePawnTraitCache(Pawn, string, bool, int) 已删除。
+        // 它是 private，没有任何内部调用方；第三方 Mod 也无法通过常规反射调用私有成员；
+        // 且它写入的 ConditionalWeakTable（pawnTraitCache）没有任何读取方。
+        // 三个条件叠加 → 纯死代码，留着只会误导后续维护者。
 
         #region 私有方法 - 实际检查逻辑
 

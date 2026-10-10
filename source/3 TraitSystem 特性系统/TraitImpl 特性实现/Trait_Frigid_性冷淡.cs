@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -18,6 +19,7 @@ namespace QING_Traits
         /// 补丁1：性冷淡 - 永远不主动求爱
         /// </summary>
         [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight")]
+        [QingPatchOwner("Trait")]
         public static class RomanceAttempt_RandomSelectionWeight_Patch
         {
             [HarmonyPostfix]
@@ -39,6 +41,7 @@ namespace QING_Traits
         /// 补丁2：性冷淡 - 绝不主动分手
         /// </summary>
         [HarmonyPatch(typeof(InteractionWorker_Breakup), "RandomSelectionWeight")]
+        [QingPatchOwner("Trait")]
         public static class Breakup_RandomSelectionWeight_Patch
         {
             [HarmonyPostfix]
@@ -61,6 +64,7 @@ namespace QING_Traits
         /// 无配偶时完全拒绝做爱行为
         /// </summary>
         [HarmonyPatch(typeof(JobGiver_DoLovin), "TryGiveJob")]
+        [QingPatchOwner("Trait")]
         public static class JobGiver_DoLovin_TryGiveJob_Patch
         {
             [HarmonyPrefix]

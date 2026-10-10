@@ -36,6 +36,7 @@ namespace QING_Traits
         // ===== 特性/基因类奖励 =====
         TraitGive,           // 给予特性(Trait)
         TraitRemove,         // 移除特性(Trait)
+        TraitRandom,         // 随机特性(从特性池/全库随机抽取并给予，死亡循环等场景用)
         GeneGive,            // 给予指定基因(需Biotech)
         GeneRandom,          // 随机基因(从基因池/全库随机抽取，需Biotech)
         // ===== 环境/成长类奖励 =====
@@ -305,6 +306,20 @@ namespace QING_Traits
         /// <summary>（TraitGive/TraitRemove类型用）特性Degree，通常0或1【默认0】</summary>
         public int traitDegree = 0;
 
+        // ===== TraitRandom 专用（随机特性）=====
+        /// <summary>（TraitRandom类型用）候选特性池；当traitRandomFromAll=false时必填</summary>
+        public List<TraitDef> traitRandomPool;
+        /// <summary>（TraitRandom类型用）true=忽略traitRandomPool，从全游戏特性库随机；false=仅在traitRandomPool中随机【默认false】</summary>
+        public bool traitRandomFromAll = false;
+        /// <summary>（TraitRandom类型用）随机抽取并给予的特性数量【默认1】</summary>
+        public int traitRandomCount = 1;
+        /// <summary>（TraitRandom类型用）需要排除的特性defName列表，常用于排除提供本奖励的特性自身（如死境循环的QING_SJXH）</summary>
+        public List<string> traitRandomExcludeDefNames;
+        /// <summary>（TraitRandom类型用）true=排除defName以QING_KB_开头的空白特性（模组内部约定）【默认true】</summary>
+        public bool traitRandomExcludeBlankTraits = true;
+        /// <summary>（TraitRandom类型用）联机同步随机的上下文标识；同一事件内多轮抽取时由执行器自动追加轮次序号【默认TraitRandom】</summary>
+        public string traitRandomSalt = "TraitRandom";
+
         // ===== GeneGive 专用 =====
         /// <summary>（GeneGive类型用）要给予的基因Def</summary>
         public GeneDef geneDef;
@@ -446,6 +461,8 @@ namespace QING_Traits
                     // ===== 特性/基因类奖励验证 =====
                     TraitRewardType.TraitGive => traitDef != null,
                     TraitRewardType.TraitRemove => traitDef != null,
+                    // TraitRandom：候选来源至少有一处可用（全库开关打开，或显式配置了候选池）
+                    TraitRewardType.TraitRandom => traitRandomFromAll || (traitRandomPool != null && traitRandomPool.Count > 0),
                     TraitRewardType.GeneGive => geneDef != null,
                     TraitRewardType.GeneRandom => (geneRandomFromAll) || (genePool != null && genePool.Count > 0),
                     TraitRewardType.Weather => weatherDef != null,

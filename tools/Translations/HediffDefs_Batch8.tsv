@@ -1,0 +1,170 @@
+# 批 8：HediffDefs\Hediffs.xml（68 条）+ HediffDefs\QING_DynamicTrigger.xml（99 条）
+# 格式：翻译键 <TAB> 英文译文 [<TAB> 文件限定（可省略）]
+
+Global_Perception.description	The sensory nerves enter a rare state of hypersensitivity.
+Global_Perception.label	Global Perception
+Hediff_DigitalAnalysis.description	Precise data analysis by the archotech locates the attack points of an individual unit.
+Hediff_DigitalAnalysis.label	Digital Analysis
+Hediff_Eat_efficiently.description	Temporarily enters a feasting state; eating efficiency rises sharply, clearing a plate at an almost indecorous speed. This extraordinary focus and speed place a slight strain on the mind.
+Hediff_Eat_efficiently.label	Wolfing Down
+Hediff_Electronic_ArmorPenetration.description	Inflicts a kind of melting effect on enemy armour, reducing it.
+Hediff_Electronic_ArmorPenetration.label	Armour Breach
+Hediff_Electronic_shackles.description	Applies powerful electronic interference to a mechanoid's motors, melting its armour and sharply reducing its movement speed.
+Hediff_Electronic_shackles.label	Electronic Shackles
+Hediff_FatalLock.description	Locked on by a special ability. The armour system is disrupted and takes 50% damage.
+Hediff_FatalLock.label	Fatal Lock
+LearningBoost.description	Having a good teacher in the colony lets children grow faster from learning activities.
+LearningBoost.label	Learning Zeal
+Mysteriouspotion_AmberDew.description	Viscous as pine resin; once swallowed, movement and thought alike slow down.
+Mysteriouspotion_AmberDew.label	Amber Dew
+Mysteriouspotion_Leadashmixture.description	The liquid has a metallic sheen. Once drunk, the skin takes on a faint grey cast and muscle density temporarily rises, letting the drinker withstand stronger impacts and strike enemies with crushing force.
+Mysteriouspotion_Leadashmixture.label	Lead-Ash Mixture
+QING_Accelerate.description	Squeezes the body's stamina for a temporary burst of speed.
+QING_Accelerate.label	Acceleration
+QING_Ancient_War_Protocols.description	Every successful kill triggers a tactical feedback loop in the physiology, temporarily boosting all combat effectiveness and ensuring the bearer will not break in battle.
+QING_Ancient_War_Protocols.label	Ancient War Protocols
+QING_H_YLGQ_Sloth.description	Secretly hoping the colony will be finished off, deliberately slowing both steps and hands, making some trifling contribution to the "liberators"...
+QING_H_YLGQ_Sloth.label	Sullen Idleness
+QING_Hediff_AbsolutePunishment.description	Targeted, driven out and shunned by a cultural group.
+QING_Hediff_AbsolutePunishment.label	Anathema
+QING_Hediff_Belief.description	I have been guided by the Prophet...
+QING_Hediff_Belief.label	Reverence
+QING_Hediff_BJ_ProtectiveRage.description	My... beloved is hurt... Murderous intent boils over! Combat instinct fully unleashed!
+QING_Hediff_BJ_ProtectiveRage.label	Who gave you permission to touch him?!
+QING_Hediff_Blindness.description	The visual cortex is completely destroyed, making sight impossible.
+QING_Hediff_Blindness.label	Blindness
+QING_Hediff_BLOODH.description	Test - high limb hit points.
+QING_Hediff_BLOODH.label	High HP Test
+QING_Hediff_Builtinenergy.description	With a built-in power source and an ingenious energy-recovery system, this mechanoid barely needs refuelling.
+QING_Hediff_Builtinenergy.label	Built-in Power
+QING_Hediff_Clenchingteeth.description	Hngh... I do not feel well, but this is the critical moment. Sickness and pain may slow me down, but they will not break my will!
+QING_Hediff_Clenchingteeth.label	Gritting Teeth...
+QING_Hediff_DamageImmunity.description	Immune to all damage for a short time.
+QING_Hediff_DamageImmunity.label	Damage Immunity
+QING_Hediff_DexterousWrist.description	Deft wrists allow the manipulation of highly complex structures.
+QING_Hediff_DexterousWrist.label	Dexterous Wrists
+QING_Hediff_Dormantmetabolism.description	A state that optimises metabolic rate through freely adjustable dormancy.
+QING_Hediff_Dormantmetabolism.label	Dormant Metabolism
+QING_Hediff_Enjoydelicious.description	At last, satisfaction...
+QING_Hediff_Enjoydelicious.label	Feasting
+QING_Hediff_Environmentaladaptation.description	A comfortable environment leaves no room for fatigue.
+QING_Hediff_Environmentaladaptation.label	Environmental Adaptation
+QING_Hediff_FirmMemory.description	No knowledge is ever forgotten.
+QING_Hediff_FirmMemory.label	Firm Memory
+QING_Hediff_HedgehogSpikes.description	Wounded by hedgehog-like armament; the wound keeps bleeding.
+QING_Hediff_HedgehogSpikes.label	Spike Trauma
+QING_Hediff_Hypermetabolism.description	A state that raises metabolic rate through rapid mitochondrial bursts.
+QING_Hediff_Hypermetabolism.label	Hypermetabolism
+QING_Hediff_Invisibility.description	Others cannot see the bearer.
+QING_Hediff_Invisibility.label	Invisibility
+QING_Hediff_LowGravityMining.description	Mining under low gravity is a breeze!
+QING_Hediff_LowGravityMining.label	Low-Gravity Mining
+QING_Hediff_MechanicalNemesis.description	Delivers precise, effective strikes tailored to the design of different mechanoid types.
+QING_Hediff_MechanicalNemesis.label	Mechanoid Nemesis
+QING_Hediff_MedicalMastery.description	A state of medical mastery that greatly improves healing ability.
+QING_Hediff_MedicalMastery.label	Medical Mastery
+QING_Hediff_Numb.description	Numbed and unfeeling; pain is barely perceptible.
+QING_Hediff_Numb.label	Numbness
+QING_Hediff_Obsession.description	Obsessed over by a character with the "Yandere" trait.
+QING_Hediff_Obsession.label	Obsessed Over
+QING_Hediff_PainErosion.description	Having endured too much pain, the pain threshold drops markedly.
+QING_Hediff_PainErosion.label	Pain Erosion
+QING_Hediff_PainGraft.description	A dark life-link is transferring wounds and suffering.
+QING_Hediff_PainGraft.label	Pain-Graft Link
+QING_Hediff_Painless.description	A condition in which pain cannot be felt.
+QING_Hediff_Painless.label	Analgesia
+QING_Hediff_PainStripped.description	With the pain transferred away, consciousness becomes unnaturally clear.
+QING_Hediff_PainStripped.label	Pain Stripped
+QING_Hediff_PowerfulHeavy.description	Both arms hang heavy, the stride slows, and every blow comes with a whipping gust.
+QING_Hediff_PowerfulHeavy.label	Crushing Weight
+QING_Hediff_Processing.description	Careful processing of meat greatly improves material utilisation.
+QING_Hediff_Processing.label	Processing
+QING_Hediff_ResearchFrenzy.description	Enters a research frenzy for a short time, boosting research ability.
+QING_Hediff_ResearchFrenzy.label	Research Frenzy
+QING_Hediff_ShadowNight.description	To haunt the darkness as a phantom - how serene.
+QING_Hediff_ShadowNight.label	Shadow of the Night
+QING_Hediff_SoulDissipates.description	Once the power of the soul is spent, the residue runs wild within the body, leaving a heavy weakness and exhaustion.
+QING_Hediff_SoulDissipates.label	Soul Dissipation
+QING_Hediff_SoulDissipates.stages.0.label	Soul Dissipation - Weakness
+QING_Hediff_WanderingStars.description	The longing for the stars inspires every one of us.
+QING_Hediff_WanderingStars.label	Wandering the Star Sea
+QING_Hediff_Weak.description	The character's mobility drops sharply, attack and ability damage are reduced, and movement slows - though incoming healing is likewise reduced.
+QING_Hediff_Weak.label	Weakness
+Qing_High_blood_circulation.description	Displays an unusual capacity for high blood circulation.
+Qing_High_blood_circulation.label	High Blood Circulation
+QING_Regeneration.description	A grace from Horax: through extraordinary vitality, wounds heal at astonishing speed.
+QING_Regeneration.label	Profane Grace
+QING_Regeneration_LT.description	The spirit form has lost true flesh and blood, and with them the warmth and weight that belong to a body, and is little by little losing the right to be counted as human. Horax's gifts are never free - every healing dilutes what humanity remains.
+QING_Regeneration_LT.label	Spirit Form
+QING_SandInEyes.description	Kicked-up sand impairs vision.
+QING_SandInEyes.label	Blown Sand
+QING_ShadowState.description	In the darkest surroundings, merged with shadow, ranged weapon cooldown is greatly shortened.
+QING_ShadowState.label	Lurking Shadow
+VoidCalling.description	The mind resonates with the void, perceiving the flow of psychic energy more clearly and greatly raising psychic sensitivity.
+VoidCalling.label	Void Calling
+QING_Hediff_Coward.description	Becomes timid in combat, with unsteady steps.
+QING_Hediff_Coward.label	Coward
+QING_Hediff_Coward.stages.0.label	Easy Stride
+QING_Hediff_Coward.stages.1.label	Weak Knees
+QING_Hediff_Cradle_of_Souls.description	This Overlord embodies knowledge, secrets and the power of supernatural communication. Those who sign a pact with it gain research speed and psychic entropy regulation at night, but are greatly weakened during the day.
+QING_Hediff_Cradle_of_Souls.label	Moon-Nest of Souls
+QING_Hediff_Cradle_of_Souls.stages.0.label	Blazing Sun
+QING_Hediff_Cradle_of_Souls.stages.1.label	Full Moonlight
+QING_Hediff_CrownOfDawn.description	Warm sunlight seems to flow through this one's veins, and the skin carries a faint golden sheen. (During daytime hours (6:00-22:00) the mind is sharper and work efficiency rises markedly. Listless at night.)
+QING_Hediff_CrownOfDawn.label	Crown of Dawn
+QING_Hediff_CrownOfDawn.stages.0.label	Dawn's Blessing
+QING_Hediff_CrownOfDawn.stages.1.label	Mental Lassitude
+QING_Hediff_FollowingOtherMisfortune.description	The mood of the schadenfreude-driven is bound to the suffering of those around them. When others meet misfortune, they feel an inexplicable delight, and work efficiency plus melee and ranged damage rise with it. But when all is calm, everything tastes bland.
+QING_Hediff_FollowingOtherMisfortune.label	Schadenfreude
+QING_Hediff_FollowingOtherMisfortune.stages.0.label	Bland
+QING_Hediff_FollowingOtherMisfortune.stages.1.label	Schadenfreude Ⅰ
+QING_Hediff_FollowingOtherMisfortune.stages.2.label	Schadenfreude Ⅱ
+QING_Hediff_FollowingOtherMisfortune.stages.3.label	Schadenfreude Ⅲ
+QING_Hediff_FollowingOtherMisfortune.stages.4.label	Schadenfreude Ⅳ
+QING_Hediff_FollowingOtherMisfortune.stages.5.label	Schadenfreude Ⅴ
+QING_Hediff_GravityAllergy.description	Long experience living in orbital habitats lets this one adapt perfectly to space: work efficiency rises markedly in vacuum, but the surface feels uncomfortable.
+QING_Hediff_GravityAllergy.label	Gravity Sickness
+QING_Hediff_GravityAllergy.stages.0.label	Surface Discomfort
+QING_Hediff_GravityAllergy.stages.1.label	Orbital Acclimation
+QING_Hediff_Mechanophobia.description	Acutely aware of nearby mechanoids; trembling sets in whenever one is sensed close by.
+QING_Hediff_Mechanophobia.label	Mechanophobia
+QING_Hediff_Mechanophobia.stages.0.label	Relaxed
+QING_Hediff_Mechanophobia.stages.1.label	Trembling
+QING_Hediff_MoonShadowVeil.description	A faint silver halo surrounds this one, as though the moonlight itself were paving the way. (During night hours (23:00-5:00) the mind is sharper and work efficiency rises markedly. Listless by day.)
+QING_Hediff_MoonShadowVeil.label	Moon-Shadow Veil
+QING_Hediff_MoonShadowVeil.stages.0.label	Sunlit Lassitude
+QING_Hediff_MoonShadowVeil.stages.1.label	Moonveil Blessing
+QING_Hediff_Photophobia.description	A wonderful darkness sharpens the senses, but light is a torment: any light source erodes environmental adaptation.
+QING_Hediff_Photophobia.label	Photophobia
+QING_Hediff_Photophobia.stages.0.label	Light Discomfort
+QING_Hediff_Photophobia.stages.1.label	Dark Acclimation
+QING_Hediff_RainyShower.description	Rain slips down this one's skin, every drop like a small blessing. On rainy days a damp lustre plays across the features, and movement is smoother and quicker than usual.
+QING_Hediff_RainyShower.label	Rain-Bathed
+QING_Hediff_RainyShower.stages.0.label	Parched
+QING_Hediff_RainyShower.stages.1.label	Moistened
+QING_Hediff_Rebellion.description	Extreme mood swings: when spirits are low, work efficiency is astonishing, but once they rise, all drive vanishes.
+QING_Hediff_Rebellion.label	Rebellious
+QING_Hediff_Rebellion.stages.0.label	In Good Spirits
+QING_Hediff_Rebellion.stages.1.label	In Low Spirits
+QING_Hediff_SelfDriven.description	Works earnestly only at tasks of one's own choosing; forced labour breeds passive resistance and a sharp drop in work efficiency. (There is usually a minimum threshold.)
+QING_Hediff_SelfDriven.label	Self-Driven
+QING_Hediff_SelfDriven.stages.0.label	Working Independently
+QING_Hediff_SelfDriven.stages.1.label	Working Under Duress!
+QING_Hediff_TravelerSeasons.description	Highly sensitive to the changing seasons, with a different bearing in each. (Has no effect under permanent seasons; treated as the starting season.)
+QING_Hediff_TravelerSeasons.label	Traveler of Seasons
+QING_Hediff_TravelerSeasons.stages.0.label	Spring's First Bud
+QING_Hediff_TravelerSeasons.stages.1.label	Midsummer Vigour
+QING_Hediff_TravelerSeasons.stages.2.label	Autumn Stillness
+QING_Hediff_TravelerSeasons.stages.3.label	Winter Dormancy
+QING_Hediff_UnchainedBattle.description	True freedom comes only from shedding heavy, restrictive clothing (hats included).
+QING_Hediff_UnchainedBattle.label	Unchained Battle-Spirit
+QING_Hediff_UnchainedBattle.stages.0.label	Shackled
+QING_Hediff_UnchainedBattle.stages.1.label	Unshackled
+QING_Hediff_WarmthHome.description	Very sensitive to surroundings: at ease indoors, anxious and restless outdoors.
+QING_Hediff_WarmthHome.label	Warmth of Home
+QING_Hediff_WarmthHome.stages.0.label	Outdoor Anxiety
+QING_Hediff_WarmthHome.stages.1.label	Indoor Comfort
+QING_Hediff_Willful.description	Extreme mood swings: in good spirits, work efficiency is astonishing, but once spirits sink, all drive vanishes.
+QING_Hediff_Willful.label	Willful
+QING_Hediff_Willful.stages.0.label	In Low Spirits
+QING_Hediff_Willful.stages.1.label	In Good Spirits

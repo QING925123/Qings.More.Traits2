@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 using System.Reflection;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -12,9 +13,21 @@ namespace QING_Traits
     /// </summary>
     [StaticConstructorOnStartup]
     [HarmonyPatch(typeof(PawnRenderer), "RenderPawnAt")]
+    [QingPatchOwner("Shield")]
     public static class ShieldRendererPatch
     {
         /// <summary>护盾材质缓存：key=贴图路径, value=材质</summary>
+        /// <summary>
+        /// 护盾材质缓存（Key = 贴图路径）
+        ///
+        /// 三条设计约束（勿随手改）：
+        ///   1. 键是贴图路径，数量 = 护盾贴图种类数，天然有限，不会无界增长；
+        ///   2. 材质来自 MaterialPool.MatFrom —— 那是**原版对象池**，同一路径的材质
+        ///      可能被原版其它绘制代码共用，所以绝不能在这里 Destroy，
+        ///      销毁池中材质会让其它使用者的贴图变粉 / 报错；
+        ///   3. 因此它不接入缓存注册中心清理：它是纯资源索引、不持有游戏状态，
+        ///      跨存档复用同一份池材质正是 MaterialPool 的设计意图。
+        /// </summary>
         private static readonly Dictionary<string, Material> ShieldMaterials = [];
 
         /// <summary>缓存的PawnRenderer.pawn字段反射引用，避免每帧Traverse.Create开销</summary>

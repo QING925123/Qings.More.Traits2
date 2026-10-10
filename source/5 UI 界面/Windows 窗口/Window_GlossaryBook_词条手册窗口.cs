@@ -56,6 +56,30 @@ namespace QING_Traits
         private List<string> browserModSources = [];
         private float browserFadeAlpha = 1f;
 
+        #region 特性 tooltip 缓存（避免每帧为每行重建完整 Pawn）
+
+        // 旧实现：每帧、每行都**立即**调用 GetTraitFullTooltip →
+        // CreateTemporaryPawnForTooltip 会 new 一个完整 Pawn（story / ageTracker / health /
+        // needs / skills（遍历 DefDatabase<SkillDef>.AllDefs 逐个 new SkillRecord）/ abilities /
+        // ideo / genes / psychicEntropy + HediffSet），再跑 trait.TipString(pawn)。
+        // 一屏十几行 × 每帧 = 每帧十几次 Pawn 构造，是词条手册卡顿的主因。
+        //
+        // 现在改为三段式：
+        //   ①TooltipHandler 用惰性取词器 —— 只有鼠标悬停在该行时才求值；
+        //   ②求值结果按 (Def, 等级, 来源模组) 缓存 —— 反复悬停同一行不再重算；
+        //   ③占位 Pawn 惰性创建一次后复用（TipString 只读不写，复用安全）。
+
+        /// <summary>特性完整 tooltip 缓存（Key = 特性 Def + 等级 + 来源模组名）</summary>
+        private readonly Dictionary<(TraitDef def, int degree, string modName), string> traitTooltipCache = [];
+
+        /// <summary>tooltip 专用的占位 Pawn（惰性创建后复用）</summary>
+        private Pawn tooltipPlaceholderPawn;
+
+        /// <summary>缓存条目上限：超过则整体清空，避免长时间游玩后无界增长</summary>
+        private const int TraitTooltipCacheLimit = 512;
+
+        #endregion
+
         private GUIStyle customVerticalScrollbar;
         private GUIStyle customVerticalScrollbarThumb;
 
@@ -331,7 +355,8 @@ namespace QING_Traits
             Rect titleRect = new(innerRect.x, y, innerRect.width, 28f);
             Text.Font = GameFont.Small;
             GUI.color = new Color(0.8f, 0.75f, 0.65f);
-            Widgets.Label(titleRect, page.label);
+            // 玩家可见：标题栏统一用 DisplayLabel，保证切到英文时标题也跟着翻译
+            Widgets.Label(titleRect, page.DisplayLabel);
             GUI.color = Color.white;
             Text.Font = FontLevels[fontSizeLevel];
             y = titleRect.yMax + 3f;
@@ -423,11 +448,18 @@ namespace QING_Traits
                 rx += rarityWidth;
 
                 string displayName = entry.degreeData.LabelCap;
-                string tooltip = GetTraitFullTooltip(entry.def, entry.degreeData, entry.modName);
                 Rect nameRect = new(rx, curY + 2f, nameW, 30f);
                 Text.Anchor = TextAnchor.MiddleLeft;
                 Widgets.Label(nameRect, displayName);
-                TooltipHandler.TipRegion(nameRect, tooltip);
+                // 惰性取词器：只有鼠标悬停在该行时才构建 tooltip（原实现每帧每行都构建）。
+                // 闭包捕获的是「本轮局部副本」，避免循环变量在下一轮被改写；
+                // uniqueId 用「特性 shortHash + 等级」组合，保证悬停位置稳定、不同行不互相串扰。
+                TraitDef tooltipDef = entry.def;
+                TraitDegreeData tooltipData = entry.degreeData;
+                string tooltipModName = entry.modName;
+                TooltipHandler.TipRegion(nameRect,
+                    () => GetTraitFullTooltip(tooltipDef, tooltipData, tooltipModName),
+                    Gen.HashCombineInt(tooltipDef.shortHash, tooltipData.degree));
                 Text.Anchor = TextAnchor.UpperLeft;
                 rx += nameW;
 
@@ -688,15 +720,17 @@ namespace QING_Traits
 
         private static List<MarkdownLine> GenerateTocContent(BookPage chapter)
         {
+            // 玩家可见：标题与目录项一律改用 DisplayLabel（内部走 labelKey.Translate()），
+            // 否则 BookPage 构造函数里写死的中文 label 会直接暴露给英文玩家
             if (chapter.children.Count == 0)
-                return MarkdownRenderer.Parse($"# {chapter.label}\n\n（暂无子页面）");
+                return MarkdownRenderer.Parse($"# {chapter.DisplayLabel}\n\n{"QING_GlossaryBook_NoSubpages".Translate()}");
 
-            string md = $"# {chapter.label}\n\n**本部分包含以下内容：**\n\n";
+            string md = $"# {chapter.DisplayLabel}\n\n**{"QING_GlossaryBook_ContainsFollowing".Translate()}**\n\n";
             foreach (var child in chapter.children)
             {
-                md += $"{(child.depth == 2 ? "  " : "")}- **{child.label}**\n";
+                md += $"{(child.depth == 2 ? "  " : "")}- **{child.DisplayLabel}**\n";
                 foreach (var grandchild in child.children)
-                    md += $"    - {grandchild.label}\n";
+                    md += $"    - {grandchild.DisplayLabel}\n";
             }
             return MarkdownRenderer.Parse(md);
         }
@@ -857,11 +891,44 @@ namespace QING_Traits
             };
         }
 
+        /// <summary>
+        /// 获取特性完整 tooltip（带缓存）。
+        /// 由 TooltipHandler 的惰性取词器调用 —— 鼠标不悬停就不会进这里。
+        /// </summary>
         private string GetTraitFullTooltip(TraitDef def, TraitDegreeData data, string modName)
+        {
+            // 防御：Def 可能因模组重载而失效，此时不缓存，直接走兜底文案
+            if (def == null || data == null)
+            {
+                return BuildFallbackGlossaryDescription(def, data, modName);
+            }
+
+            var key = (def, data.degree, modName ?? "");
+            if (traitTooltipCache.TryGetValue(key, out string cached))
+            {
+                return cached;
+            }
+
+            string result = BuildTraitFullTooltip(def, data, modName);
+
+            // 简单容量控制：到达上限先整体清空（模组重载 Def 后旧条目也会因此失效）
+            if (traitTooltipCache.Count >= TraitTooltipCacheLimit)
+            {
+                traitTooltipCache.Clear();
+            }
+
+            traitTooltipCache[key] = result;
+            return result;
+        }
+
+        /// <summary>
+        /// 实际构建逻辑（原 GetTraitFullTooltip 的方法体，仅在缓存未命中时执行）。
+        /// </summary>
+        private string BuildTraitFullTooltip(TraitDef def, TraitDegreeData data, string modName)
         {
             try
             {
-                Pawn pawn = CreateTemporaryPawnForTooltip();
+                Pawn pawn = GetTooltipPlaceholderPawn();
                 Trait trait = new(def, data.degree, false);
                 string tip = trait.TipString(pawn);
                 if (!string.IsNullOrEmpty(tip) && tip.Trim().Length >= 10)
@@ -888,6 +955,13 @@ namespace QING_Traits
 
         private static string BuildFallbackGlossaryDescription(TraitDef def, TraitDegreeData data, string modName)
         {
+            // 防御：Def 或等级数据缺失时（模组重载 Def 导致引用失效等）不要往下走，
+            // 否则 data.description / def.forcedPassions / def.disabledWorkTags 会抛 NullReferenceException
+            if (def == null || data == null)
+            {
+                return def?.description ?? data?.description ?? "";
+            }
+
             System.Text.StringBuilder sb = new();
             string desc = data.description ?? def.description ?? "";
             sb.Append(FormatGlossaryDescription(desc));
@@ -968,6 +1042,19 @@ namespace QING_Traits
             try { p.genes = new(p); } catch { }
             p.psychicEntropy = new(p);
             return p;
+        }
+
+        /// <summary>
+        /// 惰性获取 tooltip 占位 Pawn：首次调用创建，之后一直复用。
+        /// 只在 UI 线程的 tooltip 取词路径上调用，无需加锁。
+        /// </summary>
+        private Pawn GetTooltipPlaceholderPawn()
+        {
+            if (tooltipPlaceholderPawn == null)
+            {
+                tooltipPlaceholderPawn = CreateTemporaryPawnForTooltip();
+            }
+            return tooltipPlaceholderPawn;
         }
 
         private static string FormatGlossaryDescription(string input) =>

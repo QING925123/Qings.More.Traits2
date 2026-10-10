@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -188,7 +188,15 @@ namespace QING_Traits
 
         /// <summary>
         /// 收集指定稀有度的有效特性候选
-        /// 过滤条件：稀有度匹配、commonality>0、目标未拥有
+        /// 过滤条件：稀有度匹配、commonality>0、目标未拥有、与目标现有特性不冲突
+        ///
+        /// 关键修复：
+        /// 1. 稀有度判定统一走 TraitColorLoader.GetTraitRarityType，
+        ///    与角色界面染色 / 排序按钮使用同一套逻辑（含用户自定义稀有度、degree 精确匹配），
+        ///    避免此前私有 IsTraitOfRarity 与 UI 判定不一致导致“SR 包刷出 R 级特性”。
+        /// 2. 在候选阶段就剔除与目标冲突的特性。
+        ///    此前不冲突过滤，导致抽中冲突特性后 DoEffectOn 才 abort —— 高等级池（如 UR 仅 22 个且互斥极多）
+        ///    会因此频繁抽空，表现为“UR 数据包刷不出超凡智能/超逸绝尘”。
         /// </summary>
         private List<(TraitDef def, TraitDegreeData data)> CollectValidTraitCandidates(RarityType rarity, Pawn targetPawn)
         {
@@ -198,8 +206,8 @@ namespace QING_Traits
             {
                 foreach (var degreeData in traitDef.degreeDatas)
                 {
-                    // 检查稀有度是否匹配
-                    if (!IsTraitOfRarity(traitDef, degreeData, rarity)) continue;
+                    // 检查稀有度是否匹配（统一判定入口，含用户自定义稀有度）
+                    if (TraitColorLoader.GetTraitRarityType(traitDef, degreeData.degree) != rarity) continue;
 
                     // 检查commonality > 0
                     float comm = Qing_Mod.Settings.GetCommonality(traitDef, degreeData);
@@ -213,60 +221,15 @@ namespace QING_Traits
                         if (existing != null) continue;
                     }
 
+                    // 候选阶段就过滤冲突特性，避免抽中即失败
+                    var candidateTrait = new Trait(traitDef, degreeData.degree);
+                    if (CheckConflict(targetPawn, candidateTrait).hasConflict) continue;
+
                     result.Add((traitDef, degreeData));
                 }
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// 判断特性是否为指定稀有度
-        /// 使用与TraitColorLoader相同的优先级判断逻辑
-        /// </summary>
-        private bool IsTraitOfRarity(TraitDef traitDef, TraitDegreeData degreeData, RarityType targetRarity)
-        {
-            // 优先级1：特性的 TraitRarityExtension
-            var extension = traitDef.GetModExtension<TraitRarityExtension>();
-            if (extension != null)
-            {
-                return extension.rarity == targetRarity;
-            }
-
-            // 优先级2：TraitRarityListDef
-            var rarityLists = DefDatabase<TraitRarityListDef>.AllDefs;
-            foreach (var list in rarityLists)
-            {
-                // 检查所有的traitDefNames，看是否有此特性
-                foreach (var entry in list.traitDefNames)
-                {
-                    string[] parts = entry.Split(':');
-                    if (parts[0] != traitDef.defName) continue;
-
-                    // 如果有指定degree
-                    if (parts.Length >= 2)
-                    {
-                        if (int.TryParse(parts[1], out int degree) && degree == degreeData.degree)
-                        {
-                            return list.rarity == targetRarity;
-                        }
-                    }
-                    else
-                    {
-                        // 没有指定degree，应用于所有degree
-                        return list.rarity == targetRarity;
-                    }
-                }
-            }
-
-            // 优先级3：全局默认稀有度
-            var defaultDef = TraitRarityDefaultDef.GetDefault();
-            if (defaultDef != null)
-            {
-                return defaultDef.rarity == targetRarity;
-            }
-
-            return false;
         }
 
         private (bool hasConflict, string conflictNames) CheckConflict(Pawn target, Trait targetTrait)

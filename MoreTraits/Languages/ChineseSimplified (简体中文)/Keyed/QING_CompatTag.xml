@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!--================================================= 特性兼容（解锁来源）标签 ==================================================-->
+	<!-- 统一前缀 -->
+	<QING_CompatTag_Prefix>解锁于：</QING_CompatTag_Prefix>
+	<!-- 各 DLC / 联动 Mod 的标签名（key 后缀与 CompatTagExtension.tagGroup 对应） -->
+	<QING_CompatTag_Anomaly>◉异象 (Anomaly) DLC</QING_CompatTag_Anomaly>
+	<QING_CompatTag_Royalty>♚皇权 (Royalty) DLC</QING_CompatTag_Royalty>
+	<QING_CompatTag_Biotech>☣生物科技 (Biotech) DLC</QING_CompatTag_Biotech>
+	<QING_CompatTag_Ideology>✝文化 (Ideology) DLC</QING_CompatTag_Ideology>
+	<QING_CompatTag_Odyssey>✦奥德赛 (Odyssey) DLC</QING_CompatTag_Odyssey>
+	<!-- 范例：自定义联动标签（非 DLC） -->
+	<QING_CompatTag_QingMing>青茗</QING_CompatTag_QingMing>
+</LanguageData>

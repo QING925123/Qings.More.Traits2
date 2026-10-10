@@ -14,7 +14,11 @@ namespace QING_Traits.PatchSystem.Crafting
     public class PatchManager_Crafting_制作管理 : IPatchModule
     {
         public string ModuleName => "Crafting";
-        public string ModuleDescription => "处理制作相关事件，包括匠师同盟制作品质提升等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {

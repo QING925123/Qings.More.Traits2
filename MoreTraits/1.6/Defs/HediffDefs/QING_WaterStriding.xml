@@ -57,13 +57,10 @@
 	</li>
 
 	================================================================================
-	状态范例集：本文件共 7 个状态，覆盖 3 种过滤器 × 快慢两极 × 是否免疫湿身
+	状态范例集：覆盖 3 种过滤器 × 快慢两极 × 是否免疫湿身
 	================================================================================
 	品质   defName                       过滤器       水格代价  免疫湿身  定位
 	 B     QING_Hediff_Hydrophobia        ShallowOnly  300       否        负面：宁绕远路也不肯涉水
-	 N     QING_Hediff_WaterproofSkin     ShallowOnly  30        是        只免湿身，涉水速度与常人相同
-	 R     QING_Hediff_MarshStrider       ShallowOnly  20        是        涉水稍快，代价是更容易饿
-	 SR    QING_Hediff_TorrentCharge      AnyWater     5         否        极快，但湿身心情照吃
 	 SSR   QING_Hediff_TideTrace          AnyWater     1         是        最快，且涉水更省疲劳
 	 原版  QING_Hediff_WaterAffinity      AnyWater     1         是        原始 def，特性「踏波 QING_TB」引用，勿改名
 	 范例  QING_Hediff_DeepCurrentGrace   DeepOnly     1         是        深水专用语法范例，需飞行/传送配合才有意义
@@ -112,32 +109,8 @@
 				<ignoreSoakingWet>false</ignoreSoakingWet>
 			</li>
 		</comps>
-
 	</HediffDef>
 
-
-
-
-
-	<HediffDef>
-		<defName>QING_Hediff_TorrentCharge</defName>
-		<label>急流疾行</label>
-		<description>劈开水面一路疾行，水花从身侧炸开，脚步在浅水里比在平地上还要快。代价是上岸时浑身上下没有一处是干的。</description>
-		<hediffClass>HediffWithComps</hediffClass>
-		<isBad>false</isBad>
-		<tendable>false</tendable>
-		<scenarioCanAdd>true</scenarioCanAdd>
-		<initialSeverity>1</initialSeverity>
-		<defaultLabelColor>(0.25, 0.55, 1)</defaultLabelColor>
-		<!-- 激流蓝 -->
-		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_WaterStriding">
-				<waterCellCost>5</waterCellCost>
-				<waterDepthFilter>AnyWater</waterDepthFilter>
-				<ignoreSoakingWet>false</ignoreSoakingWet>
-			</li>
-		</comps>
-	</HediffDef>
 
 	<HediffDef>
 		<defName>QING_Hediff_TideTrace</defName>

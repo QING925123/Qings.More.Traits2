@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {0}已经完美无瑕，无法被鲜血进一步淬炼 -->
+	<Bloodforge.comps.0.rewards.0.weaponCannotImproveMessage>{0} is already flawless and cannot be further tempered in blood.</Bloodforge.comps.0.rewards.0.weaponCannotImproveMessage>
+	<!-- EN: {0}已达到传奇品质({1})，血淬锻造无法再提升它了 -->
+	<Bloodforge.comps.0.rewards.0.weaponMaxQualityMessage>{0} has already reached legendary quality ({1}); Bloodforge cannot improve it further.</Bloodforge.comps.0.rewards.0.weaponMaxQualityMessage>
+	<!-- EN: {PAWN}渴望战斗，但{SLOT}空空如也，无法进行血淬锻造！ -->
+	<Bloodforge.comps.0.rewards.0.weaponNoWeaponMessage>{PAWN} yearns for battle, but {SLOT} is empty - Bloodforge cannot proceed!</Bloodforge.comps.0.rewards.0.weaponNoWeaponMessage>
+	<!-- EN: {PAWN}的战刃饮饱了敌人的鲜血，{SLOT}武器{WEAPON}从{OLD_QUALITY}进化为{NEW_QUALITY}！ -->
+	<Bloodforge.comps.0.rewards.0.weaponSuccessMessage>{PAWN}'s blade drinks deep of enemy blood; the weapon {WEAPON} in {SLOT} evolves from {OLD_QUALITY} to {NEW_QUALITY}!</Bloodforge.comps.0.rewards.0.weaponSuccessMessage>
+	<!-- EN: 通过击杀敌人的鲜血不断淬炼手中的武器，使其变得更加锋利和强大。（最高传奇，且不计算动物击杀） -->
+	<Bloodforge.description>Tempering the weapon in hand with the blood of slain enemies, making it ever sharper and stronger. (Legendary at most, and animal kills do not count)</Bloodforge.description>
+	<!-- EN: 血淬锻造 -->
+	<Bloodforge.label>Bloodforge</Bloodforge.label>
+	<!-- EN: 子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。（实际为免疫一次伤害） -->
+	<Hediff_Electronic_FatalAvoidance.description>Bullets graze the ear, blades halt a hair's breadth away - as though luck itself stood at your side. (In practice, immune to one instance of damage)</Hediff_Electronic_FatalAvoidance.description>
+	<!-- EN: 致命规避 -->
+	<Hediff_Electronic_FatalAvoidance.label>Fatal Avoidance</Hediff_Electronic_FatalAvoidance.label>
+	<!-- EN: 再制作60个物品后成为工匠大师。 -->
+	<QING_Hediff_CraftingExpert.description>Craft 60 more items to become a Master Craftsman.</QING_Hediff_CraftingExpert.description>
+	<!-- EN: 工匠专家 -->
+	<QING_Hediff_CraftingExpert.label>Crafting Expert</QING_Hediff_CraftingExpert.label>
+	<!-- EN: 工匠之路的终极阶段，你已经成为了制作大师。 -->
+	<QING_Hediff_CraftingMaster.description>The final stage of the artisan's path - you have become a master craftsman.</QING_Hediff_CraftingMaster.description>
+	<!-- EN: 工匠大师 -->
+	<QING_Hediff_CraftingMaster.label>Master Craftsman</QING_Hediff_CraftingMaster.label>
+	<!-- EN: 制作30个物品后进入下一阶段。 -->
+	<QING_Hediff_CraftingMastery.description>Craft 30 items to advance to the next stage.</QING_Hediff_CraftingMastery.description>
+	<!-- EN: 工匠之路 -->
+	<QING_Hediff_CraftingMastery.label>Artisan's Path</QING_Hediff_CraftingMastery.label>
+	<!-- EN: 通过击杀人类敌人获得奖励 -->
+	<QING_Hediff_Bounty.description>Earn rewards by slaying human enemies.</QING_Hediff_Bounty.description>
+	<!-- EN: 赏金 -->
+	<QING_Hediff_Bounty.label>Bounty</QING_Hediff_Bounty.label>
+	<!-- EN: 演示通用奖励系统跨组件能力的示例状态：每承受10次伤害，自动治疗伤口、释放战斗气息，并向周围敌人施加毒素。 -->
+	<QING_Hediff_CrossRewardBattle.description>A demonstration state for the generic reward system's cross-component capability: every 10 instances of damage taken, wounds are automatically healed, battle aura is released, and toxin is applied to nearby enemies.</QING_Hediff_CrossRewardBattle.description>
+	<!-- EN: 浴血战神 -->
+	<QING_Hediff_CrossRewardBattle.label>Blood-Drenched Champion</QING_Hediff_CrossRewardBattle.label>
+	<!-- EN: 这位大超主代表着对战争、毁灭和征服的无限渴望。与之签订契约的人将获得攻击能力的显著提升以及弹射子弹的能力(50%)，但你的攻击会招致更多的袭击。 -->
+	<QING_Hediff_Eater_of_Worlds.description>This Overlord embodies the endless hunger for war, destruction and conquest. Those who sign a pact with it gain a marked boost to attack power and the ability to ricochet bullets (50%), but your aggression draws more raids.</QING_Hediff_Eater_of_Worlds.description>
+	<!-- EN: 世界之喰煞 -->
+	<QING_Hediff_Eater_of_Worlds.label>Devourer of Worlds</QING_Hediff_Eater_of_Worlds.label>
+	<!-- EN: 在击杀30名敌人后。 -->
+	<QING_Hediff_FlawlessShot.description>After killing 30 enemies.</QING_Hediff_FlawlessShot.description>
+	<!-- EN: 无暇射击 -->
+	<QING_Hediff_FlawlessShot.label>Flawless Shot</QING_Hediff_FlawlessShot.label>
+	<!-- EN: 烹饪12次后获得一份豪华食物。 -->
+	<QING_Hediff_FoodWasteProcessing.description>After cooking 12 times, receive one lavish meal.</QING_Hediff_FoodWasteProcessing.description>
+	<!-- EN: 厨余加工 -->
+	<QING_Hediff_FoodWasteProcessing.label>Kitchen Scrap Processing</QING_Hediff_FoodWasteProcessing.label>
+	<!-- EN: 采集35个植物后，获得额外的技能经验。 -->
+	<QING_Hediff_FriendsNature.description>After harvesting 35 plants, gain extra skill experience.</QING_Hediff_FriendsNature.description>
+	<!-- EN: 自然之友 -->
+	<QING_Hediff_FriendsNature.label>Friend of Nature</QING_Hediff_FriendsNature.label>
+	<!-- EN: 不稳定的基因序列会在每次微生物入侵或者病毒植入中发生变化。 -->
+	<QING_Hediff_GeneMutation.description>The unstable gene sequence shifts with every microbial incursion or viral implant.</QING_Hediff_GeneMutation.description>
+	<!-- EN: 基因突变 -->
+	<QING_Hediff_GeneMutation.label>Gene Mutation</QING_Hediff_GeneMutation.label>
+	<!-- EN: 治疗300次后，永久获得医疗专精增益。 -->
+	<QING_Hediff_HealersHeart.description>After 300 treatments, permanently gain the Medical Mastery bonus.</QING_Hediff_HealersHeart.description>
+	<!-- EN: 医者之心 -->
+	<QING_Hediff_HealersHeart.label>Healer's Heart</QING_Hediff_HealersHeart.label>
+	<!-- EN: 采集矿物时会着重收集黄金 -->
+	<QING_Hediff_MinerSoul.description>Focuses on collecting gold when mining.</QING_Hediff_MinerSoul.description>
+	<!-- EN: 淘金热 -->
+	<QING_Hediff_MinerSoul.label>Gold Rush</QING_Hediff_MinerSoul.label>
+	<!-- EN: 通过进食转化基因源质，进行随机突变。 -->
+	<QING_Hediff_PerfectEvolution_Eat.description>Converts gene source-material through eating, triggering random mutation.</QING_Hediff_PerfectEvolution_Eat.description>
+	<!-- EN: 完美进化 - 进食 -->
+	<QING_Hediff_PerfectEvolution_Eat.label>Perfect Evolution - Feeding</QING_Hediff_PerfectEvolution_Eat.label>
+	<!-- EN: 通过研究派生基因源质，进行随机突变。 -->
+	<QING_Hediff_PerfectEvolution_Research.description>Derives gene source-material through research, triggering random mutation.</QING_Hediff_PerfectEvolution_Research.description>
+	<!-- EN: 完美进化 - 启灵 -->
+	<QING_Hediff_PerfectEvolution_Research.label>Perfect Evolution - Inspiration</QING_Hediff_PerfectEvolution_Research.label>
+	<!-- EN: 每次制作完成，额外获得50制作经验。 -->
+	<QING_Hediff_PracticeMakesPerfect.description>Each completed craft grants an extra 50 crafting experience.</QING_Hediff_PracticeMakesPerfect.description>
+	<!-- EN: 熟能生巧 -->
+	<QING_Hediff_PracticeMakesPerfect.label>Practice Makes Perfect</QING_Hediff_PracticeMakesPerfect.label>
+	<!-- EN: 通过不断的射击校正获得了一次极为精确的射击 -->
+	<QING_Hediff_PrecisionShooting.description>Continuous firing correction has produced one exceptionally precise shot.</QING_Hediff_PrecisionShooting.description>
+	<!-- EN: 精确射击 -->
+	<QING_Hediff_PrecisionShooting.label>Precision Shot</QING_Hediff_PrecisionShooting.label>
+	<!-- EN: 通过精巧的战斗技艺在刀刃中旋转腾挪 -->
+	<QING_Hediff_QING_BladeDance.description>Weaving and twisting among blades through exquisite combat technique.</QING_Hediff_QING_BladeDance.description>
+	<!-- EN: 刃舞 -->
+	<QING_Hediff_QING_BladeDance.label>Blade Dance</QING_Hediff_QING_BladeDance.label>
+	<!-- EN: 完成5项研究后，获得研究加速效果。 -->
+	<QING_Hediff_ScholarWisdom.description>After completing 5 research projects, gain a research speed bonus.</QING_Hediff_ScholarWisdom.description>
+	<!-- EN: 学者智慧 -->
+	<QING_Hediff_ScholarWisdom.label>Scholar's Wisdom</QING_Hediff_ScholarWisdom.label>
+	<!-- EN: 通过对敌人的击杀不断校正弹道 -->
+	<QING_Hediff_ShootingCorrection.description>Ballistics are continually corrected through kills.</QING_Hediff_ShootingCorrection.description>
+	<!-- EN: 射击校正 -->
+	<QING_Hediff_ShootingCorrection.label>Firing Correction</QING_Hediff_ShootingCorrection.label>
+	<!-- EN: 通过击杀敌人收集基因源质，进行随机突变。 -->
+	<QING_PerfectEvolution.description>Collects gene source-material by slaying enemies, triggering random mutation.</QING_PerfectEvolution.description>
+	<!-- EN: 完美进化 - 杀戮 -->
+	<QING_PerfectEvolution.label>Perfect Evolution - Killing</QING_PerfectEvolution.label>
+</LanguageData>

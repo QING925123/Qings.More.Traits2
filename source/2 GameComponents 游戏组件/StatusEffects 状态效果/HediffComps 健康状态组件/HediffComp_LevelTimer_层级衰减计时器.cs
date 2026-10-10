@@ -104,8 +104,13 @@ namespace QING_Traits
         /// </summary>
         private void ResetTimer()
         {
-            delayRemaining = Props.decayDelayTicks.RandomInRange;
-            currentDuration = Props.ticksPerLevel.RandomInRange;
+            // 联机兼容：IntRange.RandomInRange 内部是 Rand.RangeInclusive，会破坏联机同步，
+            // 改为确定性随机，种子绑定宿主角色（parent.pawn），两端抽到同一组时长。
+            Pawn pawn = parent?.pawn;
+            delayRemaining = MPSafeRandom.RangeInclusive(
+                Props.decayDelayTicks.min, Props.decayDelayTicks.max, pawn, "LevelDecayDelay");
+            currentDuration = MPSafeRandom.RangeInclusive(
+                Props.ticksPerLevel.min, Props.ticksPerLevel.max, pawn, "LevelDuration");
             ticksRemaining = currentDuration;
         }
 

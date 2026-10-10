@@ -37,7 +37,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnThought_" + (TargetThoughtDef?.defName ?? "Unknown");
 
-        public override string Label => $"思想检测: {TargetThoughtDef?.label ?? "未知"}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -66,7 +65,6 @@ namespace QING_Traits.ConditionCheckers
             if (moodOffset < MinMoodOffset || moodOffset > MaxMoodOffset)
                 return false;
 
-            context.ResultDetail = $"Thought: {TargetThoughtDef.label}, 情绪偏移: {moodOffset:F0}";
             return true;
         }
     }

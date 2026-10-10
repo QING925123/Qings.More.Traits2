@@ -87,7 +87,8 @@ namespace QING_Traits
                 return false;
             });
 
-            yield return Toils_Goto.GotoThing(BuildingInd, PathEndMode.InteractionCell);
+            // 容器建筑已移除 def 级"操作点"，改用 Touch：走到任意相邻格即可进入
+            yield return Toils_Goto.GotoThing(BuildingInd, PathEndMode.Touch);
 
             Toil enter = Toils_General.Wait(GetEnterDuration());
             enter.WithProgressBarToilDelay(BuildingInd);
@@ -142,7 +143,9 @@ namespace QING_Traits
                 }
                 else
                 {
-                    GenSpawn.Spawn(pawn, targetBuilding.InteractionCell, map);
+                    // 注意：容器建筑已移除操作点，InteractionCell 会是 IntVec3.Invalid，
+                    // 回滚落点改用建筑自身所在格
+                    GenSpawn.Spawn(pawn, targetBuilding.Position, map);
                     LogUtil.Error($"[QING] JobDriver_EnterContainer: 强制进入失败，已回滚 Pawn: {pawn.NameShortColored}");
                     EndJobWith(JobCondition.Incompletable);
                     OnEnterFailed(pawn, targetBuilding, "QING_EnterFail_ContainerRejected".Translate());

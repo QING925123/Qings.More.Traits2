@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThingDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 一台简化版的生物发电设备。殖民者躺入后将产生稳定的300W电力输出，生理需求被冻结。 -->
+	<QING_BasicBioBattery.description>A simplified biological power generation device. A colonist lying inside produces a steady 300W output, with physiological needs suspended.</QING_BasicBioBattery.description>
+	<!-- EN: 基础生体电池 -->
+	<QING_BasicBioBattery.label>Basic Bio Battery</QING_BasicBioBattery.label>
+	<!-- EN: 一台将生物特性能量转化为电力的高科技设备。殖民者可躺入其中，设备会扫描并提取殖民者特性中的潜在能量转化为电力输出。躺在其中时，所有生理需求将被冻结，类似远古休眠仓的效果。特性稀有度越高，电力输出越大。\n\n‹color=#00FF00›每个特性的发电量：\nB:-100W，N:100W，R:200W，SR:600W，SSR:1800W，UR:5400W。最大输出上限25000W。‹/color› -->
+	<QING_BioGenerator.description>A high-tech device that converts biological trait energy into electricity. A colonist can lie inside; the device scans and extracts the latent energy in the colonist's traits and converts it into power output. While inside, all physiological needs are suspended, similar to an ancient cryptosleep casket. The rarer the trait, the greater the power output.\n\n&lt;color=#00FF00&gt;Power per trait:\nB: -100W, N: 100W, R: 200W, SR: 600W, SSR: 1800W, UR: 5400W. Maximum output cap 25000W.&lt;/color&gt;</QING_BioGenerator.description>
+	<!-- EN: 生体发电机 -->
+	<QING_BioGenerator.label>Bio Generator</QING_BioGenerator.label>
+	<!-- EN: 一座占地庞大的自动化基因索引库，能够分类、冷藏并快速检索海量基因包。与普通基因库一样，放在基因组装器附近即可为异种胚组装提供基因；通电时可防止基因包老化变质并缓慢修复。\n\n库体预留了五级索引阵列扩展位：通过下方的升级指令下达扩建订单，殖民者会运来材料并现场施工，每升一级其容量和耗电量将会翻倍，最高五级。 -->
+	<QING_IndexGeneBank.description>A vast automated gene index library that can categorise, cold-store and rapidly retrieve huge numbers of gene packs. Like an ordinary gene bank, placing it near a gene assembler provides genes for xenogerm assembly; when powered it prevents gene packs from ageing and spoiling and slowly repairs them.\n\nThe library reserves expansion slots for a five-tier index array: issue an expansion order through the upgrade command below, and colonists will haul materials over and build on site. Each level doubles its capacity and power draw, up to five levels.</QING_IndexGeneBank.description>
+	<!-- EN: 基因库（索引型） -->
+	<QING_IndexGeneBank.label>Gene Bank (Index Type)</QING_IndexGeneBank.label>
+	<!-- EN: 一台大型工业级生物反应器，能够通过精密的生物发酵工艺将低等级特性数据包培育升级为更高等级的数据包。打开"配方"标签页选择要生产的等级，小人会自动搬运所需材料填入仓内。材料齐备后自动开始生产，无需人工操作。支持SR/SSR/UR三个等级的数据包培育。 -->
+	<QING_IndustrialNutrientTank.description>A large industrial-grade bioreactor that can cultivate and upgrade low-tier trait data packs into higher-tier ones through a precise biofermentation process. Open the "Bills" tab to choose the tier to produce, and colonists will automatically haul the required materials into the tank. Production begins automatically once materials are complete, with no manual operation needed. Supports cultivating data packs of the SR/SSR/UR tiers.</QING_IndustrialNutrientTank.description>
+	<!-- EN: 工业营养仓 -->
+	<QING_IndustrialNutrientTank.label>Industrial Nutrient Tank</QING_IndustrialNutrientTank.label>
+	<!-- EN: 一座高耸的塔状建筑，能够在整个殖民地范围内创建"特性共鸣场"。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。\n‹color=#00FF00›同一时间只能由一个共鸣发生器生效，弹出神经插槽时不会移除原版拥有这个特性的角色的特性‹/color› -->
+	<QING_ResonanceFieldGenerator.description>A towering tower structure capable of creating a "trait resonance field" across the entire colony. When a neural interface slot containing a trait is inserted into the generator, the device broadcasts that trait to every colonist's nervous system. After ejecting the slot, all colonists will lose the trait and a 5-day cooldown will begin.</QING_ResonanceFieldGenerator.description>
+	<!-- EN: 共鸣场发生器 -->
+	<QING_ResonanceFieldGenerator.label>Resonance Field Generator</QING_ResonanceFieldGenerator.label>
+	<!-- EN: 一台精密的生物数据合成设备，能够自动从环境中提取生物能量并转化为特性修饰数据。每日自动产出1单位特性修饰数据。 -->
+	<QING_TraitDataGenerator.description>A precise biological data synthesis device that automatically extracts bio-energy from the environment and converts it into trait modification data. Automatically produces 1 unit of trait modification data per day.</QING_TraitDataGenerator.description>
+	<!-- EN: 数据生成站 -->
+	<QING_TraitDataGenerator.label>Data Generation Station</QING_TraitDataGenerator.label>
+	<!-- EN: 一台专门用于将特性修饰数据封装为标准特性数据包的高精度设备。能够将原始特性数据压缩编码为即插即用的数据包，支持劣等(B)、普通(N)、稀有(R)三个等级的数据包制作。 -->
+	<QING_TraitDataPackEncapsulator.description>A high-precision device designed to encapsulate trait modification data into standardized trait data packs. It compresses and encodes raw trait data into plug-and-play data packs, supporting the crafting of Basic (B), Normal (N), and Rare (R) tier data packs.</QING_TraitDataPackEncapsulator.description>
+	<!-- EN: 数据包封装机 -->
+	<QING_TraitDataPackEncapsulator.label>Data Pack Encapsulator</QING_TraitDataPackEncapsulator.label>
+	<!-- EN: 一台大型量子共振扫描设备，能够持续监测殖民地所有成员（殖民者，囚犯，奴隶）的特性因子波动，并将交叉数据编译为高级数据记录。每15个特性每日可产出1份高级数据记录。注意：同一殖民地内多个宏扫描站无法同时工作，仅有一台会保持活跃。\n\n‹color=#FFA500›⚠ 性能优化说明：本设备的特性数据统计和产出逻辑均为每日执行一次（约每24小时更新一次），检视面板显示的特性数量可能存在最长1天的延迟。这是为了最大化游戏性能而做的设计取舍。‹/color› -->
+	<QING_TraitMacroScanner.description>A large quantum resonance scanning device that continuously monitors the trait factor fluctuations of all colony members (colonists, prisoners, slaves) and compiles the cross-referenced data into advanced data records. Every 15 traits yields 1 advanced data record per day. Note: multiple macro scanner stations in the same colony cannot work at once - only one will remain active.\n\n&lt;color=#FFA500&gt;⚠ Performance note: this device's trait data tally and production logic both run once per day (updated roughly every 24 hours), so the trait count shown in the inspect pane may lag by up to 1 day. This is a deliberate design trade-off to maximise game performance.&lt;/color&gt;</QING_TraitMacroScanner.description>
+	<!-- EN: 特性宏扫描站 -->
+	<QING_TraitMacroScanner.label>Trait Macro Scanner Station</QING_TraitMacroScanner.label>
+	<!-- EN: 一个专门用于生物取样、遗传数据分析和高级药剂合成的高科技工作站。其内部配备了高精度的分子扫描仪和微型化学工厂，能够将生物遗骸转化为珍贵的遗传数据，并进一步合成为各种特性药剂。 -->
+	<QING_TraitModificationWorkbench.description>A high-tech workstation dedicated to biological sampling, genetic data analysis and advanced serum synthesis. Fitted internally with high-precision molecular scanners and a micro chemical factory, it can convert biological remains into precious genetic data and further synthesise it into various trait serums.</QING_TraitModificationWorkbench.description>
+	<!-- EN: 特性修饰工作台 -->
+	<QING_TraitModificationWorkbench.label>Trait Modification Workbench</QING_TraitModificationWorkbench.label>
+	<!-- EN: 一台持续扫描周边生物特征信号的监视终端。可实时汇总地图上的殖民者、敌人与访客，并列出各自携带的特性。点击条目可将镜头快速定位到对应目标。 -->
+	<QING_TraitMonitorConsole.description>A surveillance terminal that continuously scans nearby biosignature signals. It summarizes colonists, enemies and visitors on the map in real time and lists the traits each of them carries. Click an entry to quickly jump the camera to the target.</QING_TraitMonitorConsole.description>
+	<!-- EN: 特性监视控制台 -->
+	<QING_TraitMonitorConsole.label>Trait Monitor Console</QING_TraitMonitorConsole.label>
+	<!-- EN: 一台连接至特性数据网络的贸易通讯终端。能够扫描殖民地储存区中的特性修饰数据和高级数据记录，并通过专有通讯信道与地下贸易网络建立连接。消耗特性数据可兑换各类物资、稀有品和特性数据包。 -->
+	<QING_TraitTradeStation.description>A trade communications terminal connected to the trait data network. It scans the colony's storage areas for Trait Modification Data and Advanced Data Logs, establishes a connection with an underground trade network via proprietary communication channels. Consume trait data to exchange for various supplies, rare items, and trait data packs.</QING_TraitTradeStation.description>
+	<!-- EN: 数据贸易通讯台 -->
+	<QING_TraitTradeStation.label>Data Trade Station</QING_TraitTradeStation.label>
+</LanguageData>

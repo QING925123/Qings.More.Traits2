@@ -1172,7 +1172,7 @@
 		<degreeDatas>
 			<li>
 				<label>死境循环</label>
-				<description>每当{PAWN_nameDef}的达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n&lt;color=#00FF00&gt; - 每当该角色死亡时获得一个随机的新特性\n - 「免疫」复活病&lt;/color&gt;
+				<description>每当{PAWN_nameDef}达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」随机获得一个新特性。\n - 「免疫」复活病&lt;/color&gt;
                 </description>
 			</li>
 		</degreeDatas>
@@ -1188,6 +1188,20 @@
 					<!-- 复活昏迷 -->
 				</immuneHediffs>
 				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+			<!-- 死亡效果：每次死亡随机获得一个新特性（由死亡效果管理器托管触发） -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_DeathEffect_DeathCycle</hediffDef>
+						<!-- 特性获得时立即挂载 -->
+						<applyImmediately>true</applyImmediately>
+						<!-- applyOnce=false：只要特性还在，状态消失后会重新赋予（与原 DeathCyclePatcher 的无状态行为一致） -->
+						<applyOnce>false</applyOnce>
+						<!-- 只影响持有者自身 -->
+						<affectSelf>true</affectSelf>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>
@@ -1826,10 +1840,10 @@
 			<li>
 				<label>踏波</label>
 				<description>[PAWN_nameDef]踏进水里的时候，水面的波纹会从[PAWN_pronoun]脚边散开，像在给[PAWN_pronoun]让路。水没到膝盖，[PAWN_pronoun]照样大步流星；水漫过腰际，[PAWN_pronoun]的动作也只是稍微放慢了一点。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域行走不会降低移速，同时不会获得“湿身”减益。&lt;/color&gt;</description>
-				<statFactors>
-					<MoveSpeed>0.1</MoveSpeed>
-					<!--移动速度(格/秒-->
-				</statFactors>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+					<!-- 移动速度（格/秒） -->
+				</statOffsets>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1845,7 +1859,6 @@
 		<conflictingTraits>
 			<li>QING_JS</li>
 			<li>QING_TBWH</li>
-			<li>QING_JLJX</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1867,24 +1880,9 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	<TraitDef>
-		<defName>QING_XF</defName>
-		<degreeDatas>
-			<li>
-				<label>悬浮</label>
-				<description>[PAWN_nameDef]的脚掌离地半寸，泥沼、雪原、碎石都没能让[PAWN_pronoun]的脚步慢下来。乍看之下[PAWN_pronoun]只是在走路，但踏过的地方连脚印都浅了几分。\n\n&lt;color=#00FF00&gt;【状态】\n - 无视所有可通行地形的移动消耗（无法穿墙或跨越深水）。&lt;/color&gt;</description>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_Hediff_Hovering</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-	</TraitDef>
+
+	
+	
+
 
 </Defs>

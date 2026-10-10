@@ -34,6 +34,30 @@ namespace QING_Traits
         /// <summary>各条目的数量缓存（Key=条目索引，供 UI 显示，避免每帧扫描）</summary>
         private readonly Dictionary<int, int> cachedCounts = [];
 
+        #region 扫描期复用缓冲（消除每次触发的容器分配）
+
+        // 每次达到检查间隔都会跑一次「收集 → 扫描 → 处理」。
+        // 旧实现每轮都 new 出 toProcess(List) + counts(Dictionary) + need(字典) + （每种目标类型一个）List<float>，
+        // 而这些容器的生命周期只有一轮 —— 改为实例字段复用后，稳态下这条路径零分配。
+        //
+        // 注意：以下是「单轮临时状态」，不可重入。目前只有 CompPostTick 一处驱动，
+        // 且 ProcessEntry 的奖励回调不会再触发本组件的扫描，因此实例字段是安全的
+        // （即便重入，另一个 hediff 实例用的是它自己的缓冲，不会互相踩）。
+
+        /// <summary>本轮需要处理的条目（复用缓冲）</summary>
+        private readonly List<(int index, RangeCountEntry entry)> toProcessBuffer = [];
+
+        /// <summary>本轮各 (目标类型, 半径) 的计数结果（复用缓冲）</summary>
+        private readonly Dictionary<(RangeCountTargetType, float), int> countsBuffer = [];
+
+        /// <summary>各目标类型本轮需要扫描的半径列表（复用缓冲；值列表每轮清空后继续用）</summary>
+        private readonly Dictionary<RangeCountTargetType, List<float>> needRadiiBuffer = [];
+
+        /// <summary>本轮真正用到的目标类型（用于区分「上一轮残留的键」与「本轮需要扫描」）</summary>
+        private readonly List<RangeCountTargetType> usedTargetTypesBuffer = [];
+
+        #endregion
+
         #region 生命周期
 
         public override void CompPostMake()
@@ -59,23 +83,23 @@ namespace QING_Traits
             if (Props.entries == null || Props.entries.Count == 0) return;
 
             // ===== 1. 收集本次需要处理的条目（各条目独立节流间隔） =====
-            List<(int index, RangeCountEntry entry)> toProcess = [];
+            toProcessBuffer.Clear();
             for (int i = 0; i < Props.entries.Count; i++)
             {
                 RangeCountEntry entry = Props.entries[i];
                 if (entry == null) continue;
                 if (!pawn.IsHashIntervalTick(entry.checkIntervalTicks)) continue;
-                toProcess.Add((i, entry));
+                toProcessBuffer.Add((i, entry));
             }
-            if (toProcess.Count == 0) return;
+            if (toProcessBuffer.Count == 0) return;
 
-            // ===== 2. 合并扫描：一次遍历填充所有需要 (类型, 半径) 的计数 =====
-            Dictionary<(RangeCountTargetType, float), int> counts = CollectCounts(pawn, toProcess);
+            // ===== 2. 合并扫描：一次遍历填充所有需要 (类型, 半径) 的计数（结果写入 countsBuffer） =====
+            CollectCounts(pawn, toProcessBuffer);
 
             // ===== 3. 逐个条目处理（层级应用 + 跃迁奖励），并写入缓存 =====
-            foreach ((int index, RangeCountEntry entry) in toProcess)
+            foreach ((int index, RangeCountEntry entry) in toProcessBuffer)
             {
-                int count = counts.TryGetValue((entry.targetType, entry.radius), out int c) ? c : 0;
+                int count = countsBuffer.TryGetValue((entry.targetType, entry.radius), out int c) ? c : 0;
                 ProcessEntry(index, entry, pawn, count);
             }
         }
@@ -118,101 +142,112 @@ namespace QING_Traits
         ///   · 囚犯/殖民者走各自专用集合
         ///   · Enemies/Allies/AllPawns 共用一次 AllPawnsSpawned 遍历
         /// </summary>
-        private Dictionary<(RangeCountTargetType, float), int> CollectCounts(
-            Pawn pawn, List<(int index, RangeCountEntry entry)> toProcess)
+        private void CollectCounts(Pawn pawn, List<(int index, RangeCountEntry entry)> toProcess)
         {
             Map map = pawn.Map;
             IntVec3 center = pawn.Position;
 
-            var counts = new Dictionary<(RangeCountTargetType, float), int>();
+            // ===== 复用缓冲：先清空（消除「每轮新建容器」的分配） =====
+            countsBuffer.Clear();
+            usedTargetTypesBuffer.Clear();
+            // 半径列表全部清空后继续复用；本轮到底用哪些类型由 usedTargetTypesBuffer 记录，
+            // 因此字典里残留的旧键不会被误判成「本轮需要扫描」
+            foreach (KeyValuePair<RangeCountTargetType, List<float>> kv in needRadiiBuffer)
+            {
+                kv.Value.Clear();
+            }
 
-            // 收集需要扫描的 (类型 → 半径列表)
-            Dictionary<RangeCountTargetType, List<float>> need = [];
+            // ===== 收集需要扫描的 (类型 → 半径列表) =====
+            // 同一 (类型, 半径) 只登记一次，由 radii.Contains 保证去重
             foreach ((_, RangeCountEntry entry) in toProcess)
             {
-                var key = (entry.targetType, entry.radius);
-                if (counts.ContainsKey(key)) continue;
-
-                if (!need.TryGetValue(entry.targetType, out List<float> radii))
+                if (!needRadiiBuffer.TryGetValue(entry.targetType, out List<float> radii))
                 {
                     radii = [];
-                    need[entry.targetType] = radii;
+                    needRadiiBuffer[entry.targetType] = radii;
+                }
+                if (!usedTargetTypesBuffer.Contains(entry.targetType))
+                {
+                    usedTargetTypesBuffer.Add(entry.targetType);
                 }
                 if (!radii.Contains(entry.radius)) radii.Add(entry.radius);
             }
 
             // ===== 尸体：listerThings 一次遍历 =====
-            if (need.TryGetValue(RangeCountTargetType.Corpses, out List<float> corpseRadii))
+            if (usedTargetTypesBuffer.Contains(RangeCountTargetType.Corpses))
             {
+                List<float> corpseRadii = needRadiiBuffer[RangeCountTargetType.Corpses];
                 foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse))
                 {
                     if (t == null || !t.Spawned) continue;
                     for (int i = 0; i < corpseRadii.Count; i++)
                     {
                         if (!t.Position.InHorDistOf(center, corpseRadii[i])) continue;
-                        counts[(RangeCountTargetType.Corpses, corpseRadii[i])] =
-                            counts.TryGetValue((RangeCountTargetType.Corpses, corpseRadii[i]), out int cc) ? cc + 1 : 1;
+                        countsBuffer[(RangeCountTargetType.Corpses, corpseRadii[i])] =
+                            countsBuffer.TryGetValue((RangeCountTargetType.Corpses, corpseRadii[i]), out int cc) ? cc + 1 : 1;
                     }
                 }
             }
 
             // ===== 囚犯 / 殖民者：各自专用集合 =====
-            FillDedicated(pawn, map, center, counts, need,
+            FillDedicated(pawn, map, center,
                 RangeCountTargetType.Prisoners, map.mapPawns.PrisonersOfColonySpawned);
-            FillDedicated(pawn, map, center, counts, need,
+            FillDedicated(pawn, map, center,
                 RangeCountTargetType.Colonists, map.mapPawns.FreeColonistsSpawned);
 
             // ===== Enemies / Allies / AllPawns：共用一次 AllPawnsSpawned 遍历 =====
-            bool scanEnemies = need.ContainsKey(RangeCountTargetType.Enemies);
-            bool scanAllies = need.ContainsKey(RangeCountTargetType.Allies);
-            bool scanAllPawns = need.ContainsKey(RangeCountTargetType.AllPawns);
+            bool scanEnemies = usedTargetTypesBuffer.Contains(RangeCountTargetType.Enemies);
+            bool scanAllies = usedTargetTypesBuffer.Contains(RangeCountTargetType.Allies);
+            bool scanAllPawns = usedTargetTypesBuffer.Contains(RangeCountTargetType.AllPawns);
             if (scanEnemies || scanAllies || scanAllPawns)
             {
+                List<float> eRadii = scanEnemies ? needRadiiBuffer[RangeCountTargetType.Enemies] : null;
+                List<float> aRadii = scanAllies ? needRadiiBuffer[RangeCountTargetType.Allies] : null;
+                List<float> pRadii = scanAllPawns ? needRadiiBuffer[RangeCountTargetType.AllPawns] : null;
+
                 foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
                 {
                     if (p == pawn || p.Dead) continue;
 
-                    if (scanEnemies && need.TryGetValue(RangeCountTargetType.Enemies, out List<float> eRadii))
+                    if (scanEnemies)
                     {
                         bool hostile = p.HostileTo(pawn);
                         for (int i = 0; i < eRadii.Count; i++)
                         {
                             if (hostile && p.Position.InHorDistOf(center, eRadii[i]))
                             {
-                                counts[(RangeCountTargetType.Enemies, eRadii[i])] =
-                                    counts.TryGetValue((RangeCountTargetType.Enemies, eRadii[i]), out int ec) ? ec + 1 : 1;
+                                countsBuffer[(RangeCountTargetType.Enemies, eRadii[i])] =
+                                    countsBuffer.TryGetValue((RangeCountTargetType.Enemies, eRadii[i]), out int ec) ? ec + 1 : 1;
                             }
                         }
                     }
 
-                    if (scanAllies && need.TryGetValue(RangeCountTargetType.Allies, out List<float> aRadii))
+                    if (scanAllies)
                     {
                         bool friendly = !p.HostileTo(pawn) && !p.IsPrisonerOfColony;
                         for (int i = 0; i < aRadii.Count; i++)
                         {
                             if (friendly && p.Position.InHorDistOf(center, aRadii[i]))
                             {
-                                counts[(RangeCountTargetType.Allies, aRadii[i])] =
-                                    counts.TryGetValue((RangeCountTargetType.Allies, aRadii[i]), out int ac) ? ac + 1 : 1;
+                                countsBuffer[(RangeCountTargetType.Allies, aRadii[i])] =
+                                    countsBuffer.TryGetValue((RangeCountTargetType.Allies, aRadii[i]), out int ac) ? ac + 1 : 1;
                             }
                         }
                     }
 
-                    if (scanAllPawns && need.TryGetValue(RangeCountTargetType.AllPawns, out List<float> pRadii))
+                    if (scanAllPawns)
                     {
                         for (int i = 0; i < pRadii.Count; i++)
                         {
                             if (p.Position.InHorDistOf(center, pRadii[i]))
                             {
-                                counts[(RangeCountTargetType.AllPawns, pRadii[i])] =
-                                    counts.TryGetValue((RangeCountTargetType.AllPawns, pRadii[i]), out int pc) ? pc + 1 : 1;
+                                countsBuffer[(RangeCountTargetType.AllPawns, pRadii[i])] =
+                                    countsBuffer.TryGetValue((RangeCountTargetType.AllPawns, pRadii[i]), out int pc) ? pc + 1 : 1;
                             }
                         }
                     }
                 }
             }
-
-            return counts;
         }
 
         /// <summary>
@@ -220,12 +255,12 @@ namespace QING_Traits
         /// </summary>
         private void FillDedicated(
             Pawn pawn, Map map, IntVec3 center,
-            Dictionary<(RangeCountTargetType, float), int> counts,
-            Dictionary<RangeCountTargetType, List<float>> need,
             RangeCountTargetType type, List<Pawn> collection)
         {
-            if (!need.TryGetValue(type, out List<float> radii)) return;
+            if (!usedTargetTypesBuffer.Contains(type)) return;
             if (collection == null) return;
+
+            List<float> radii = needRadiiBuffer[type];
 
             foreach (Pawn p in collection)
             {
@@ -233,8 +268,8 @@ namespace QING_Traits
                 for (int i = 0; i < radii.Count; i++)
                 {
                     if (!p.Position.InHorDistOf(center, radii[i])) continue;
-                    counts[(type, radii[i])] =
-                        counts.TryGetValue((type, radii[i]), out int c) ? c + 1 : 1;
+                    countsBuffer[(type, radii[i])] =
+                        countsBuffer.TryGetValue((type, radii[i]), out int c) ? c + 1 : 1;
                 }
             }
         }

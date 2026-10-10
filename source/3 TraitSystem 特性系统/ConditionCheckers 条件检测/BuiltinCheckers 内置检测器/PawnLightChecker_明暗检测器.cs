@@ -36,10 +36,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnLight";
 
-        public override string Label => "明暗检测";
-
-        public override string Description => "检测Pawn当前位置的光照强度";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -62,20 +58,16 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (isDark)
                 {
-                    context.ResultDetail = $"光照强度: {glow:F2} (黑暗环境, 阈值: {DarknessThreshold:F2})";
                     return true;
                 }
-                context.ResultDetail = $"光照强度: {glow:F2} (明亮环境, 阈值: {DarknessThreshold:F2})";
                 return false;
             }
             else
             {
                 if (!isDark)
                 {
-                    context.ResultDetail = $"光照强度: {glow:F2} (明亮环境, 阈值: {DarknessThreshold:F2})";
                     return true;
                 }
-                context.ResultDetail = $"光照强度: {glow:F2} (黑暗环境, 阈值: {DarknessThreshold:F2})";
                 return false;
             }
         }

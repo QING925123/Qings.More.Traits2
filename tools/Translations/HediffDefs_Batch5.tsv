@@ -1,0 +1,64 @@
+# 批 5：HediffDefs 8 个小文件（59 条）
+#   QING_HealthRegen(4) QING_MentalImmunity(4) QING_AutoRepair(6) QING_PsychicRegen(6)
+#   QING_SimpleHealing(8) QING_DamageDefs(9) QING_WaterStriding(10) QING_ShieldHediffs(12)
+# 格式：翻译键 <TAB> 英文译文  ；# 开头为注释
+
+QING_Hediff_AdrenalineStimulation.description	A massive surge of adrenaline floods the body - pain is ignored, the heart races, and wounds close far faster.
+QING_Hediff_AdrenalineStimulation.label	Adrenaline Surge
+QING_Hediff_Composer_of_Strands.description	This Great Overlord embodies the power of nature, life, and evolution. Those who sign a pact with it gain faster healing, greater fertility, and a longer lifespan.
+QING_Hediff_Composer_of_Strands.label	Weave of Life
+QING_Hediff_NoIntention.description	A hollow heart that feels no emotion.
+QING_Hediff_NoIntention.label	Empty Heart
+QING_MentalImmunity_Example_Blacklist.description	Effectively suppresses specific extreme emotional swings, preventing the pawn from going berserk or breaking down.
+QING_MentalImmunity_Example_Blacklist.label	Mood Stabilizer
+QING_AutoRepair_LYCY.description	A light touch of the fingertips and the torn fibres quietly draw together and knit shut, regaining their former softness and sheen - as though moonlight were falling again on clouds torn open by the wind.
+QING_AutoRepair_LYCY.label	Moon-Carved, Cloud-Cut
+QING_AutoRepair_TJS.description	A few motions between the fingers, and a weary barrel tightens back into a bowstring ready to loose.
+QING_AutoRepair_TJS.label	Fine-Tuned
+QING_Hediff_ArtifactSpiritBlessing.description	A spirit lurking within the object protects it from destruction, restoring 15% durability each day to all worn apparel and equipped weapons.
+QING_Hediff_ArtifactSpiritBlessing.label	Artifact Spirit Blessing
+QING_Hediff_SoulDwells.description	Purple flames dance in the eyes, mirroring some nameless entity of the void lurking within - revealing secrets plain to see, knowledge, lies, and the truth of madness...
+QING_Hediff_SoulDwells.label	Soul Dwells Within
+QING_PsychicMetabolism.description	A compressed psychic valve that recovers quickly even at low thresholds.
+QING_PsychicMetabolism.label	Psychic Metabolism
+QING_PsychicRegen.description	Mind and psychic power resonate, continuously restoring psychic energy.
+QING_PsychicRegen.label	Clarity of Mind
+Mysteriouspotion_ScarletBloodBrewing.description	After drinking, the veins flush faintly red, the heart races, the mind goes hazy - and wounds clot markedly faster.
+Mysteriouspotion_ScarletBloodBrewing.label	Scarlet Blood Brew
+QING_Hediff_FlameRestoration.description	Stimulated by fire damage, the body triggers its own repair functions.
+QING_Hediff_FlameRestoration.label	Flame Restoration
+QING_Hediff_OrganRegeneration.description	Implanted repair nanomachines work slowly inside the flesh servant, rebuilding missing or damaged organs. The process takes a great deal of time, attempting to restore 10% organ durability each day.
+QING_Hediff_OrganRegeneration.label	Organ Regeneration
+QING_Hediff_SegregationRepair.description	Phase segregation armour running in overload. Damaged tissue is temporarily swapped for intact copies from a parallel phase; wounds heal in reverse, against all natural law, and missing limbs re-solidify amid pixelated flickering. Repair speed is proportional to the total damage taken in this instance. (Scars are not repaired.)
+QING_Hediff_SegregationRepair.label	Segregation Repair
+QING_AcidBurn.comps.0.labelSolidTendedWell	tended
+QING_AcidBurn.comps.0.labelTendedWell	tended
+QING_AcidBurn.comps.0.labelTendedWellInner	tended
+QING_AcidBurn.comps.1.permanentLabel	Acid Burn Scar
+QING_AcidBurn.description	A chemical burn caused by corrosive substances, with tissue still being continuously destroyed.
+QING_AcidBurn.label	Acid Burn
+QING_AcidBurn.stages.0.label	Minor Acid Burn
+QING_AcidBurn.stages.1.label	Moderate Acid Burn
+QING_AcidBurn.stages.2.label	Severe Acid Burn
+QING_Hediff_DeepCurrentGrace.description	This composure only shows itself in truly deep water. Shallow water below the ankles means nothing to this gift.
+QING_Hediff_DeepCurrentGrace.label	Deep Current's Grace
+QING_Hediff_Hydrophobia.description	The moment water rises past the ankles, the legs feel filled with lead and every step is heavy enough to induce panic. Every minute spent soaking in water drains the mind.
+QING_Hediff_Hydrophobia.label	Aquaphobia
+QING_Hediff_TideTrace.description	Water parts of its own accord at the feet, and every step lands as though on an unseen bridge. Shallow flats or raging currents, speed and breathing both stay steadier than usual - and after passing through, not even the trouser cuffs are wet.
+QING_Hediff_TideTrace.label	Traceless Wave-Walking
+QING_Hediff_TorrentCharge.description	Cleaving through the water at a sprint, spray bursting up on either side - strides come faster in the shallows than on dry land. The price is that nothing is dry when stepping ashore.
+QING_Hediff_TorrentCharge.label	Torrent Charge
+QING_Hediff_WaterAffinity.description	Toes skim the water's surface as though on solid ground; movement through shallow water loses almost no speed, and being soaked no longer dampens the mood.
+QING_Hediff_WaterAffinity.label	Water Affinity
+Mysteriouspotion_HeartEnergyPotion.description	After drinking, a faint purple radiance surrounds the body, letting the drinker block incoming damage with their own energy (rest).
+Mysteriouspotion_HeartEnergyPotion.label	Heart Energy Potion
+QING_EnergyShield_CJHD.description	A half-finished shield generator prised from deep inside an ancient ruin, its casing still bearing mineral crystal veins that were never fully polished. Its energy capacity is only a fifth of a standard shield - thin enough to feel unsafe - yet it holds an anomalous property that defies modern engineering: each time it overloads and collapses, the shattered energy lattice reassembles itself at astonishing speed, re-erecting that fragile, stubborn glimmer within seconds.
+QING_EnergyShield_CJHD.label	Crystal Remnant Barrier
+QING_EnergyShield_DGZY.description	The Imperial Aegis is an advanced personal energy shield system derived from glitter-world technology and designed for battlefield survival. It is more than a simple protective device - it is a complete energy field management system that dynamically adjusts its defensive strategy to the wielder's combat style and battlefield conditions.
+QING_EnergyShield_DGZY.label	Imperial Aegis
+QING_EnergyShield_HolySanctuary.description	A shield generator built from the relic of an ancient monastery. The instant the shield is broken, the holy fire sealed within pours out - quenching nearby flames, shrouding allies in sacred smoke, and releasing an EMP pulse that paralyses nearby mechanoids. But each rupture drains the relic's energy, and a long recharge is needed before it can be roused again.
+QING_EnergyShield_HolySanctuary.label	Holy Sanctuary
+QING_EnergyShield_IonChargeShield.description	A new shield technology built by recompiling charge-field techniques. It regenerates continuously in combat, but once broken it needs a long recharge. This charge technique serves not only as a shield - it also electrically stimulates the body, slowly restoring psychic energy.
+QING_EnergyShield_IonChargeShield.label	Ion Charge Shield
+QING_Hediff_BloodSoulArmor.description	A translucent shield of deep-crimson soul-matter surrounds this person. Twisted psychic runes surface continuously on its face; with each blocked attack the runes briefly wail in ghostly blue - bound souls suffering in this person's place. The shield is slowly dissipating, and one use of the pact has been permanently spent.
+QING_Hediff_BloodSoulArmor.label	Blood Soul Shield

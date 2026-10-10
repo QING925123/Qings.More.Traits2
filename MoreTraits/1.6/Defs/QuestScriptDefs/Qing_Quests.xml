@@ -141,7 +141,7 @@
        ================================================================ -->
   <QuestScriptDef>
     <defName>QING_Quest_GiftedPrisoner_SSR</defName>
-    <label>解救&lt;color=#FFA600&gt;特殊囚犯&lt;/color&gt;</label>
+    <label>解救&lt;color=#FFA500&gt;特殊囚犯&lt;/color&gt;</label>
     <description>从敌人的秘密基地中解救一名身怀传说(SSR)级生物特性的改造体囚犯，对方会出于感激加入你的殖民地。该个体至少携带一个传说级别以上(SSR)级特性。</description>
     <rootSelectionWeight>0.1</rootSelectionWeight>
     <rootMinPoints>300</rootMinPoints>
@@ -156,12 +156,12 @@
     </questDescriptionRules>
     <questNameRules>
       <rulesStrings>
-        <li>questName->代号「&lt;color=#FFA600&gt;传说&lt;/color&gt;」：[gifted_nameDef]</li>
-        <li>questName->被封存的&lt;color=#FFA600&gt;奇迹&lt;/color&gt;：[gifted_nameDef]</li>
-        <li>questName->&lt;color=#FFA600&gt;传说之躯&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->代号「&lt;color=#FFA500&gt;传说&lt;/color&gt;」：[gifted_nameDef]</li>
+        <li>questName->被封存的&lt;color=#FFA500&gt;奇迹&lt;/color&gt;：[gifted_nameDef]</li>
+        <li>questName->&lt;color=#FFA500&gt;传说之躯&lt;/color&gt;：[gifted_nameDef]</li>
         <li>questName->实验室深处的机密：[gifted_nameDef]</li>
         <li>questName->回收行动：目标 [gifted_nameDef]</li>
-        <li>questName->&lt;color=#FFA600&gt;传说&lt;/color&gt;不灭：[gifted_nameDef]</li>
+        <li>questName->&lt;color=#FFA500&gt;传说&lt;/color&gt;不灭：[gifted_nameDef]</li>
       </rulesStrings>
     </questNameRules>
     <root Class="QuestNode_Sequence">

@@ -4,6 +4,8 @@ using UnityEngine;
 using Verse;
 using System.Text;
 using System.Reflection;
+using QING_Traits.CacheSystem;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -21,6 +23,62 @@ namespace QING_Traits
         // 上一次弹提示的小人与游戏刻
         private static Pawn lastPawn;
         private static int lastTick = -9999;
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让提示节流状态接入 CacheRegistry 的统一生命周期
+        ///
+        /// 影响很小（lastTick 用的是 GenTicks 实时帧计数，不会因读档回退），
+        /// 接入主要是为了清掉 lastPawn 这个旧存档的 Pawn 引用，并让所有静态状态在同一处可见。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "EMPNotifyThrottle";
+
+            public override int ItemCount => lastPawn == null ? 0 : 1;
+
+            /// <summary>
+            /// 作用域：Transient —— 纯短冷却节流，任何时候丢弃都不会影响游戏状态
+            /// </summary>
+            public override CacheScope Scope => CacheScope.Transient;
+
+            /// <summary>
+            /// 清理优先级：144 —— 无依赖的瞬时状态
+            /// </summary>
+            public override int ClearPriority => 144;
+
+            /// <summary>
+            /// 状态存储型缓存：只记录「上次对谁飘过字、何时飘的」，用途是节流，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 复位提示节流状态
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用。
+        /// 复位后最多导致同一次命中多弹一条提示，属可接受代价；
+        /// 换来的是不再持有上一个存档的 Pawn 引用。
+        /// </summary>
+        public static void ClearAll()
+        {
+            lastPawn = null;
+            lastTick = -9999;
+        }
 
         /// <summary>
         /// 尝试弹出EMP免疫提示；同一个小人在冷却期内重复调用会被忽略
@@ -55,6 +113,7 @@ namespace QING_Traits
     [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff", [
         typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)
     ])]
+    [QingPatchOwner("Trait")]
     public static class TechnicalFusion_EMPImmunity_Patch
     {
         // 缓存EMP相关的Hediff定义
@@ -133,6 +192,7 @@ namespace QING_Traits
     /// 在健康面板中显示EMP免疫信息
     /// </summary>
     [HarmonyPatch(typeof(HealthCardUtility), "GetTooltip")]
+    [QingPatchOwner("Trait")]
     public static class TechnicalFusion_Tooltip_Patch
     {
         // 缓存技术融合特性定义
@@ -200,6 +260,7 @@ namespace QING_Traits
     /// 这是EMP免疫的主要实现方式
     /// </summary>
     [HarmonyPatch(typeof(HediffComp_ReactOnDamage), "Notify_PawnPostApplyDamage")]
+    [QingPatchOwner("Trait")]
     public static class TechnicalFusion_ReactOnDamage_Patch
     {
         // 缓存技术融合特性定义
@@ -259,6 +320,7 @@ namespace QING_Traits
     /// 补丁4：阻止EMP伤害触发眩晕效果
     /// </summary>
     [HarmonyPatch(typeof(StunHandler), "Notify_DamageApplied")]
+    [QingPatchOwner("Trait")]
     public static class TechnicalFusion_StunHandler_Patch
     {
         // 缓存技术融合特性定义

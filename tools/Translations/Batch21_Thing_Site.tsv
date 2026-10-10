@@ -1,0 +1,74 @@
+# 批 21：ThingDefs(59) + SitePartDef(14)
+QING_AdvancedDataLogging.description	A composite trait data wafer deeply compiled by the trait macro scanner station, condensing the cross-referenced information of every individual's trait factors across the colony.
+QING_AdvancedDataLogging.label	Advanced Data Records
+QING_ArchotechTraitExtractor.comps.0.useLabel	Use {0_label}
+QING_ArchotechTraitExtractor.description	A molecular harvesting device built on lost archotech technology. Through cross-dimensional resonance it can extract genetic data directly from any creature - friend or foe - without inflicting any physical harm, provoking diplomatic outrage, or even respecting trait conflicts. The device has no range limit when extracting, but self-destructs through molecular collapse after injecting a trait. The first use extracts a trait remotely and stores it; the second use injects the extracted trait into the target character.
+QING_ArchotechTraitExtractor.label	Archotech Trait Extractor
+QING_CharacteristicMedia.description	A special culture fluid rich in bioactive factors, used in the industrial nutrient tank to cultivate and upgrade trait data packs. It provides the nutritional environment low-tier trait factors need to grow, promoting their evolution toward higher forms.
+QING_CharacteristicMedia.label	Trait Culture Medium
+QING_CharacteristicPurifiers.comps.0.useLabel	Use {0_label}
+QING_CharacteristicPurifiers.description	A high-purity compound chemical reagent that precisely guides trait factors into directed recombination. As a key catalyst for the industrial nutrient tank, it markedly improves the success rate and quality of trait data pack upgrades. Used on a character, it removes all their traits and grants one random Rare (R) tier trait. Using it on allies will anger them. Thanks to a deep understanding of high-tier data, removing traits with the purifier does not remove skill levels or granted passions.
+QING_CharacteristicPurifiers.label	Trait Purifier
+QING_TraitCopier.comps.0.useLabel	Use {0_label}
+QING_TraitCopier.description	An advanced biological agent that can copy a target's trait without removing the original. The first use copies one of the target's traits and stores it; the second use injects the copied trait into the target character. Using it on allies will anger them.
+QING_TraitCopier.label	Trait Copier
+QING_TraitDataPack_B.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_B.description	A data pack sealing Poor trait factors. Using it always grants the target one random Poor (B) tier trait.
+QING_TraitDataPack_B.label	Trait Data Pack • B
+QING_TraitDataPack_N.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_N.description	A data pack sealing Normal trait factors. Using it always grants the target one random Normal (N) tier trait.
+QING_TraitDataPack_N.label	Trait Data Pack • N
+QING_TraitDataPack_R.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_R.description	A data pack sealing Rare trait factors. Using it always grants the target one random Rare (R) tier trait.
+QING_TraitDataPack_R.label	Trait Data Pack • R
+QING_TraitDataPack_SR.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_SR.description	A data pack sealing Epic trait factors. Using it always grants the target one random Epic (SR) tier trait.
+QING_TraitDataPack_SR.label	Trait Data Pack • SR
+QING_TraitDataPack_SSR.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_SSR.description	A data pack sealing Legendary trait factors. Using it always grants the target one random Legendary (SSR) tier trait.
+QING_TraitDataPack_SSR.label	Trait Data Pack • SSR
+QING_TraitDataPack_UR.comps.1.useLabel	Use {0_label}
+QING_TraitDataPack_UR.description	A data pack sealing ultimate trait factors. Using it always grants the target one random Anomalous (UR) tier trait.
+QING_TraitDataPack_UR.label	Trait Data Pack • UR
+QING_TraitDisk.comps.1.useLabel	Use {0_label}
+QING_TraitDisk.description	A high-density data storage device recording the complete genetic code of one specific trait. Using it safely writes that trait into any human target. Since each disk records only a single trait, the data is destroyed automatically after use.\nA disk is generated with one random trait recorded (with spawn rate above 0).
+QING_TraitDisk.label	Trait Disk
+QING_TraitModificationData.description	Fragments of genetic information extracted from biological corpses, stored in a single-use memory unit. It is the core raw material for making trait induction serums.
+QING_TraitModificationData.label	Trait Modification Data
+QING_TraitMutationAgent.comps.0.useLabel	Use {0_label}
+QING_TraitMutationAgent.description	An extremely unstable biological agent. Once injected it forcibly induces random epigenetic recombination in the user, producing an entirely new trait. Because the process is uncontrolled, the result is completely random.
+QING_TraitMutationAgent.label	Trait Mutation Agent
+TraitExtractor.comps.0.useLabel	Use {0_label}
+TraitExtractor.description	The archotech nanomachines within the ampoule can fuse with any colonist's body, erasing or granting some unexpected epigenetic changes. A special serum that can extract and inject colonist traits. The first use extracts a trait; the second use injects the extracted trait into the target character. Using it on allies will anger them.
+TraitExtractor.label	Trait Extractor
+TraitRemover.comps.0.useLabel	Use {0_label}
+TraitRemover.description	This special reagent safely breaks down epigenetic markers within the target, permanently removing one trait. The vial is destroyed automatically after use. Using it on allies will anger them.
+TraitRemover.label	Trait Remover
+QING_BasicBioBattery.description	A simplified biological power generation device. A colonist lying inside produces a steady 300W output, with physiological needs suspended.
+QING_BasicBioBattery.label	Basic Bio Battery
+QING_BioGenerator.description	A high-tech device that converts biological trait energy into electricity. A colonist can lie inside; the device scans and extracts the latent energy in the colonist's traits and converts it into power output. While inside, all physiological needs are suspended, similar to an ancient cryptosleep casket. The rarer the trait, the greater the power output.\n\n<color=#00FF00>Power per trait:\nB: -100W, N: 100W, R: 200W, SR: 600W, SSR: 1800W, UR: 5400W. Maximum output cap 25000W.</color>
+QING_BioGenerator.label	Bio Generator
+QING_IndexGeneBank.description	A vast automated gene index library that can categorise, cold-store and rapidly retrieve huge numbers of gene packs. Like an ordinary gene bank, placing it near a gene assembler provides genes for xenogerm assembly; when powered it prevents gene packs from ageing and spoiling and slowly repairs them.\n\nThe library reserves expansion slots for a five-tier index array: issue an expansion order through the upgrade command below, and colonists will haul materials over and build on site. Each level doubles its capacity and power draw, up to five levels.
+QING_IndexGeneBank.label	Gene Bank (Index Type)
+QING_IndustrialNutrientTank.description	A large industrial-grade bioreactor that can cultivate and upgrade low-tier trait data packs into higher-tier ones through a precise biofermentation process. Open the "Bills" tab to choose the tier to produce, and colonists will automatically haul the required materials into the tank. Production begins automatically once materials are complete, with no manual operation needed. Supports cultivating data packs of the SR/SSR/UR tiers.
+QING_IndustrialNutrientTank.label	Industrial Nutrient Tank
+QING_TraitDataGenerator.description	A precise biological data synthesis device that automatically extracts bio-energy from the environment and converts it into trait modification data. Automatically produces 1 unit of trait modification data per day.
+QING_TraitDataGenerator.label	Data Generation Station
+QING_TraitMacroScanner.description	A large quantum resonance scanning device that continuously monitors the trait factor fluctuations of all colony members (colonists, prisoners, slaves) and compiles the cross-referenced data into advanced data records. Every 15 traits yields 1 advanced data record per day. Note: multiple macro scanner stations in the same colony cannot work at once - only one will remain active.\n\n<color=#FFA500>⚠ Performance note: this device's trait data tally and production logic both run once per day (updated roughly every 24 hours), so the trait count shown in the inspect pane may lag by up to 1 day. This is a deliberate design trade-off to maximise game performance.</color>
+QING_TraitMacroScanner.label	Trait Macro Scanner Station
+QING_TraitModificationWorkbench.description	A high-tech workstation dedicated to biological sampling, genetic data analysis and advanced serum synthesis. Fitted internally with high-precision molecular scanners and a micro chemical factory, it can convert biological remains into precious genetic data and further synthesise it into various trait serums.
+QING_TraitModificationWorkbench.label	Trait Modification Workbench
+QING_Site_Outpost.arrivedLetter	This outpost is only lightly guarded, with a few sentries patrolling. It seems they do not care much about defending this place.
+QING_Site_Outpost.description	An ordinary outpost watched over by a hostile faction.
+QING_Site_Outpost.label	Standard Outpost
+QING_Site_Outpost_Fortress.arrivedLetter	This is a true military fortress! Heavy turrets stand everywhere, elite guards are thick on the ground, and the defences layer upon layer. This is not a target conventional forces could shake lightly.
+QING_Site_Outpost_Fortress.description	A military fortress garrisoned by heavy forces, with complete defensive works.
+QING_Site_Outpost_Fortress.label	Heavily Garrisoned Fortress
+QING_Site_Outpost_Strong.arrivedLetter	This strongpoint is heavily guarded, with far more sentries than usual and automated turrets set up around it. Infiltrating will be no easy matter.
+QING_Site_Outpost_Strong.description	A tightly guarded armed strongpoint equipped with defensive turrets.
+QING_Site_Outpost_Strong.label	Reinforced Outpost
+QING_Site_PrisonerCenter.description	A core prison under tight enemy watch, with prisoners held in cells at the centre of the map.
+QING_Site_PrisonerCenter.label	Central Prison
+QING_Site_Turrets.arrivedLetter	This area is thick with the enemy's automated turrets.
+QING_Site_Turrets.description	A cluster of automated turrets used for defence.
+QING_Site_Turrets.label	Defensive Turrets

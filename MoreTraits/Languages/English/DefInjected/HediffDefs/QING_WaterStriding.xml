@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 只有站在真正深的水里，这份从容才显出来。脚踝以下的浅水，对这份天赋毫无意义。 -->
+	<QING_Hediff_DeepCurrentGrace.description>This composure only shows itself in truly deep water. Shallow water below the ankles means nothing to this gift.</QING_Hediff_DeepCurrentGrace.description>
+	<!-- EN: 深流之佑 -->
+	<QING_Hediff_DeepCurrentGrace.label>Deep Current's Grace</QING_Hediff_DeepCurrentGrace.label>
+	<!-- EN: 水一没过脚踝，双腿就像灌了铅，每一步都沉重得让人心慌。泡在水里的每一分钟，都在消耗心神。 -->
+	<QING_Hediff_Hydrophobia.description>The moment water rises past the ankles, the legs feel filled with lead and every step is heavy enough to induce panic. Every minute spent soaking in water drains the mind.</QING_Hediff_Hydrophobia.description>
+	<!-- EN: 惧水 -->
+	<QING_Hediff_Hydrophobia.label>Aquaphobia</QING_Hediff_Hydrophobia.label>
+	<!-- EN: 水在脚边自行让开一条路，每一步都像踏在看不见的桥面上。无论浅滩还是急流，速度与呼吸都比平时更稳，走过之后连裤脚都不曾湿透。 -->
+	<QING_Hediff_TideTrace.description>Water parts of its own accord at the feet, and every step lands as though on an unseen bridge. Shallow flats or raging currents, speed and breathing both stay steadier than usual - and after passing through, not even the trouser cuffs are wet.</QING_Hediff_TideTrace.description>
+	<!-- EN: 踏波无痕 -->
+	<QING_Hediff_TideTrace.label>Traceless Wave-Walking</QING_Hediff_TideTrace.label>
+	<!-- EN: 足尖轻踏水面如履平地，在浅水区域移动几乎不损失速度，也不会因为泡水而心情低落。 -->
+	<QING_Hediff_WaterAffinity.description>Toes skim the water's surface as though on solid ground; movement through shallow water loses almost no speed, and being soaked no longer dampens the mood.</QING_Hediff_WaterAffinity.description>
+	<!-- EN: 水域亲和 -->
+	<QING_Hediff_WaterAffinity.label>Water Affinity</QING_Hediff_WaterAffinity.label>
+</LanguageData>

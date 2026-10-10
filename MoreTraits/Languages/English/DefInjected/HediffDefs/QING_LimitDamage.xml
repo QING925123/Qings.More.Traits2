@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 最小限伤4 -->
+	<QING_Hediff_Berserker.comps.1.moteTextMin>Min damage cap 4</QING_Hediff_Berserker.comps.1.moteTextMin>
+	<!-- EN: 狂战士血脉觉醒，大幅提高所造成的近战伤害，同时所受到的伤害不会低于4点。 -->
+	<QING_Hediff_Berserker.description>The berserker bloodline awakens, greatly increasing melee damage dealt - while damage taken never falls below 4.</QING_Hediff_Berserker.description>
+	<!-- EN: 狂战印记 -->
+	<QING_Hediff_Berserker.label>Berserker Sigil</QING_Hediff_Berserker.label>
+	<!-- EN: 甲质壳限伤：6 -->
+	<QING_Hediff_ChitinShell.comps.0.moteTextMax>Chitin shell damage cap: 6</QING_Hediff_ChitinShell.comps.0.moteTextMax>
+	<!-- EN: 虫类甲壳覆盖在体表，厚实且带着昆虫外壳特有的油亮光泽。但甲壳并非无敌，一旦承受过量后需要时间重新硬化，但在那之前，[PAWN_pronoun]很难被放倒。火焰除外，这玩意儿导热比想象中快 -->
+	<QING_Hediff_ChitinShell.description>Insect chitin covers the body - thick, with the oily sheen peculiar to insect shells. But the shell is not invincible: once it takes too much it needs time to harden again, and until then [PAWN_pronoun] is very hard to put down. Fire is the exception - this stuff conducts heat faster than you'd think.</QING_Hediff_ChitinShell.description>
+	<!-- EN: 甲质壳 -->
+	<QING_Hediff_ChitinShell.label>Chitin Shell</QING_Hediff_ChitinShell.label>
+	<!-- EN: 符文+1 -->
+	<QING_Hediff_DefenseRune.comps.0.moteTextChargeRecovery>Rune +1</QING_Hediff_DefenseRune.comps.0.moteTextChargeRecovery>
+	<!-- EN: 符文限伤：7 -->
+	<QING_Hediff_DefenseRune.comps.0.moteTextMax>Rune damage cap: 7</QING_Hediff_DefenseRune.comps.0.moteTextMax>
+	<!-- EN: 镌刻在手腕内侧的古老符文，在受到攻击时这道符文能将所受伤害压制到7点以内，最多积累6道符文之力。每2小时符文会自行修复一道（冷却期间停止修复）。 -->
+	<QING_Hediff_DefenseRune.description>An ancient rune engraved inside the wrist. When attacked, the rune suppresses incoming damage to within 7 points, and up to 6 charges of rune power can accumulate. Every 2 hours one rune repairs itself (repair halts while on cooldown).</QING_Hediff_DefenseRune.description>
+	<!-- EN: 防御符文 -->
+	<QING_Hediff_DefenseRune.label>Defense Rune</QING_Hediff_DefenseRune.label>
+	<!-- EN: 身体非常脆弱，看起来摇摇欲坠。 -->
+	<QING_Hediff_Fragile.description>The body is extremely fragile, seemingly on the verge of collapse.</QING_Hediff_Fragile.description>
+	<!-- EN: 易碎 -->
+	<QING_Hediff_Fragile.label>Fragile</QING_Hediff_Fragile.label>
+	<!-- EN: 虫蜕限伤：3 -->
+	<QING_Hediff_InsectMolt.comps.0.moteTextMax>Insect molt damage cap: 3</QING_Hediff_InsectMolt.comps.0.moteTextMax>
+	<!-- EN: 一种终生保持活化的虫族表皮，这种迟缓的更新会保证拥有者的皮肤每天都有完美的状态。 -->
+	<QING_Hediff_InsectMolt.description>An insectile epidermis that stays active for life; this slow renewal keeps the owner's skin in perfect condition every day.</QING_Hediff_InsectMolt.description>
+	<!-- EN: 虫蜕 -->
+	<QING_Hediff_InsectMolt.label>Insect Molt</QING_Hediff_InsectMolt.label>
+	<!-- EN: 烈焰颂歌! -->
+	<QING_Hediff_OdeFlame.comps.0.moteTextMax>Ode of Flame!</QING_Hediff_OdeFlame.comps.0.moteTextMax>
+	<!-- EN: 古老的烈焰颂歌会驭使火焰之灵帮助持有者将受到的重击会被压制到12点以下；与此同时，颂歌会将被压制的伤害以灼烧能量反弹回攻击者，伤害越高反噬越烈。 -->
+	<QING_Hediff_OdeFlame.description>The ancient Ode of Flame commands fire spirits to help the bearer, suppressing heavy blows to below 12 points. At the same time, the ode reflects the suppressed damage back at the attacker as burning energy - the harder the blow, the fiercer the backlash.</QING_Hediff_OdeFlame.description>
+	<!-- EN: 烈焰颂歌 -->
+	<QING_Hediff_OdeFlame.label>Ode of Flame</QING_Hediff_OdeFlame.label>
+	<!-- EN: 逸散的星尘守护着宿主。每次替宿主拦下伤害，都会凝出一粒星尘；星尘不断累积，每 5 粒凝聚成 1 层并强化宿主，但也会随时间缓缓消散。 -->
+	<QING_Hediff_ScatteredStardust.description>Scattered stardust guards the host. Every time it intercepts damage for the host, a grain of stardust condenses; the stardust accumulates, and every 5 grains condense into 1 layer that strengthens the host - but it also slowly dissipates over time.</QING_Hediff_ScatteredStardust.description>
+	<!-- EN: 飘散星尘 -->
+	<QING_Hediff_ScatteredStardust.label>Scattered Stardust</QING_Hediff_ScatteredStardust.label>
+	<!-- EN: 魂灵御体! -->
+	<QING_Hediff_SoulPossession.comps.0.moteTextMax>Soul Ward!</QING_Hediff_SoulPossession.comps.0.moteTextMax>
+	<!-- EN: 在魂灵被激发后，能够同其眷属建立连结，进而帮助被其附身者获得强大的力量。 -->
+	<QING_Hediff_SoulPossession.description>Once the spirit is roused, it can form a link with its kin - letting the one it possesses gain great power.</QING_Hediff_SoulPossession.description>
+	<!-- EN: 魂灵附身 -->
+	<QING_Hediff_SoulPossession.label>Soul Possession</QING_Hediff_SoulPossession.label>
+</LanguageData>

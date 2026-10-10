@@ -10,7 +10,7 @@ namespace QING_Traits
     /// 工作类型：建造（Construction）
     /// 派发两种任务（每次只派发一种，完成后再扫描下一次，天然支持多趟搬运与打断恢复）：
     ///   1. 材料未交齐 → 搬一种仍缺的材料到建筑（不要求建造技能，谁都能搬）；
-    ///   2. 材料已交齐 → 技能达标的建造工到交互格执行施工读条。
+    ///   2. 材料已交齐 → 技能达标的建造工到建筑相邻格执行施工读条。
     /// </summary>
     public class WorkGiver_UpgradeIndexGeneBank : WorkGiver_Scanner
     {
@@ -19,8 +19,8 @@ namespace QING_Traits
         public override ThingRequest PotentialWorkThingRequest =>
             ThingRequest.ForDef(ThingDef.Named("QING_IndexGeneBank"));
 
-        /// <summary>建筑 8x4 不可通行，小人必须站在交互格</summary>
-        public override PathEndMode PathEndMode => PathEndMode.InteractionCell;
+        /// <summary>建筑 8x4 不可通行，已移除操作点：小人站在任意相邻格即可搬运/施工</summary>
+        public override PathEndMode PathEndMode => PathEndMode.Touch;
 
         public override bool Prioritized => true;
 
@@ -38,8 +38,10 @@ namespace QING_Traits
             }
 
             // 禁止、可达性与预约检查
+            // 注意：建筑已移除操作点，可达性判定同步改为 Touch（任意相邻格），
+            // 否则 InteractionCell 为 IntVec3.Invalid 会导致任务永远派发不出去
             if (t.IsForbidden(pawn) ||
-                !pawn.CanReserveAndReach(t, PathEndMode.InteractionCell, pawn.NormalMaxDanger()))
+                !pawn.CanReserveAndReach(t, PathEndMode.Touch, pawn.NormalMaxDanger()))
             {
                 return false;
             }

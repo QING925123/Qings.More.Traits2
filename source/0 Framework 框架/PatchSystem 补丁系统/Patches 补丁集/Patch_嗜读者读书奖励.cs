@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -9,6 +10,7 @@ namespace QING_Traits
     /// Harmony补丁：为嗜读者特性实现读书获得点数翻倍
     /// </summary>
     [HarmonyPatch(typeof(BookUtility), nameof(BookUtility.GetReadingBonus))]
+    [QingPatchOwner("Trait")]
     internal static class 嗜读者读书奖励补丁
     {
         /// <summary>

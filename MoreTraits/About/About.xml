@@ -23,29 +23,171 @@
 	</loadAfter>
 
 	<description>
-[h1][b]版本：1.0[/b][/h1]
+[h1][b]Version: 2.5[/b][/h1]
 
 
-[i]machine translation：This mod is only available in Chinese at present, I don't know any other languages, if you want to release other language packs, please feel free, there is no need to inform me[/i]
+[i]Note: The English text was added with AI assistance in version 2.5. It covers most of the content well enough to play without trouble, but my own English is weak and the volume of text is enormous, so I cannot proofread it by hand. Differences between Chinese and English, and the many Chinese idioms in the source text, may lead to misunderstandings - I ask English-speaking players to bear with me. The Chinese text is always the authoritative version. If you would like to publish an English language pack of your own, feel free - there is no need to inform me.[/i]
+
+
+[h1]──────────────── A Word from the Author ────────────────[/h1]
+Thank you all so much for the support - this trait collection has now reached its second instalment. Its foundation was rebuilt from scratch (so it obviously cannot share saves with the first), and many new mechanics and pieces of interesting content have been added. At heart this is a trait pack I put together for my own play after studying a great many trait mods: I dislike meme-heavy or immersion-breaking packs, and felt vanilla had too few traits, so eventually this pack came into being. It will not suit everyone's taste - add it according to your own needs.
+
+
+[h1]──────────────── About DLC ────────────────[/h1]
+[b][u]Note: some trait effects may require DLC. Without DLC, or with an incomplete set of DLC, errors may occur.[/u][/b]
+
+In version 2.5, Biotech is the only hard requirement; Royalty, Ideology, Anomaly and Odyssey can all be left unloaded - you will simply lose some of their linked traits and mechanics.
+
+
+[h1]──────────────── Load Order ────────────────[/h1]
+Place this mod as late as possible in the load order; loading it too early may cause errors.
+
+
+[h1]──────────────── Main Content ────────────────[/h1]
+
+This mod is not simply a trait collection: on top of 300+ traits, it builds a whole gameplay system around "traits". Content already implemented in the current version includes:
+
+- Trait-modification tech line: entered through the "Trait Modification" tab after Cryptosleep, covering Trait Data Collection, Trait Monitoring Technology, Trait Scanning Project, Macro-Scan Relay, Advanced Trait Modification, Data Pack Encapsulation Technology, Batch Encapsulation Technology, Trait Cultivation Engineering, Data Trade Network, Bio-Energy Conversion, Neural Interface Technology and the Resonance Field Generator; plus three autopsy branches (Homologous Modification Inversion / Heterogeneous Modification Analysis / Corpse-State Modification Analysis), glossary research, and the Anomaly tech "Human Sacrifice".
+
+- Buildings: Trait Modification Workbench, Trait Monitor Console, Data Generation Station, Trait Macro Scanner Station, Data Pack Encapsulator, Data Trade Station, Bio Generator, Basic Bio Battery, Industrial Nutrient Tank, Resonance Field Generator, Gene Bank (Index Type).
+
+- Items and materials: Trait Modification Data, Advanced Data Records, Trait Culture Medium; Trait Extractor, Trait Remover, Trait Mutation Agent, Trait Copier, Trait Purifier, Archotech Trait Extractor; Trait Disk; Trait Data Packs (six tiers: B/N/R/SR/SSR/UR).
+
+- Equipment: Neural Interface Slot (waist).
+
+- Active abilities: a good number of traits come with active abilities (Battle Spirit Activation, Summon Caravan, Gene Strip, Mirror Image, Spirit Dive, Wilderness Prayer, and more).
+
+- Quests and rituals: a new three-star quest that rewards rare traits, plus rituals such as human sacrifice.
+
+- In-game manual: look up every entry and mechanic at any time.
+
+- More settings: extra trait slots; global trait colour / price / spawn-rate (also adjustable individually); turn off trait notifications; a one-click reset of trait value offsets; trait inheritance for babies; more information on the trait UI.
+
+- In development: new gene-line and bionic-line technologies are still being worked on and will keep being added.
+
+
+[h1]──────────────── Content Table ────────────────[/h1]
+
+[table]
+[tr]
+[td][b]Trait Tier[/b][/td]
+[td][b]Trait Count[/b][/td]
+[td][b]Spawn Rate[/b][/td]
+[td][b]Price Impact[/b][/td]
+[/tr]
+
+[tr]
+[td]Poor (B)[/td]
+[td]
+38
+[/td]
+[td]15%[/td]
+[td]-30%[/td]
+[/tr]
+
+[tr]
+[td]Normal (N)[/td]
+[td]
+81
+[/td]
+[td]60%[/td]
+[td]None[/td]
+[/tr]
+
+[tr]
+[td]Rare (R)[/td]
+[td]
+89
+[/td]
+[td]20%[/td]
+[td]+30%[/td]
+[/tr]
+
+[tr]
+[td]Epic (SR)[/td]
+[td]
+65
+[/td]
+[td]10%[/td]
+[td]+60%[/td]
+[/tr]
+
+[tr]
+[td]Legendary (SSR)[/td]
+[td]
+41
+[/td]
+[td]3%[/td]
+[td]+100%[/td]
+[/tr]
+
+[tr]
+[td]Anomalous (UR)[/td]
+[td]
+22
+[/td]
+[td]1%[/td]
+[td]+150%[/td]
+[/tr]
+[/table]
+
+At present there are 300+ traits in total.
+
+
+[h1]──────────────── On Balance ────────────────[/h1]
+
+A single trait is usually not overpowered - unless you roll a superhuman at the very start. Many synergy combinations do become overpowered, but the stronger a trait is, the more valuable the pawn carrying it usually is, and the rarer it appears: a kind of soft balance. Some traits have strong negative effects and need a particular playstyle built around them before their strength shows. Overall, in a given run you will not see many red traits (unless you are very lucky); orange ones are the solid quality traits, while purple/blue ones are basically the backbone of any colony. Because they raise pawn value, keeping wealth down is harder, so early on it leans unjust.
+
+I hope you enjoy playing this mod. It is still in development and more traits will be added, so if you have any suggestions or comments, tell me. When reporting a bug, remember to include your red errors and a detailed description of the situation that produced them - otherwise I will not know how to reproduce it.
+
+
+
+[h1]──────────────── 中文 Chinese ────────────────[/h1]
+
+
+[h1][b]版本：2.5[/b][/h1]
+
+
+[i]说明：本模组以中文文本为准，英文为 2.5 版本借助 AI 添加的辅助翻译（详见上方英文说明）。如你愿意自行发布英文语言包，欢迎自便，无需通知我。[/i]
 
 
 [h1]──────────────── 作者的话 ────────────────[/h1]
-非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置的第二代中（显然无法与第一代共用），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，trigger大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
+非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置[spoiler]不太完全的重置[/spoiler]的第二代中（显然无法与第一代共用），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，trigger大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
 
 这本质上是一个由我个人参考了诸多特性mod后所创作的特性合集，以供我的个人游玩。由于我不太喜欢玩梗或是与出戏很明显的特性包，又觉得原版的特性比较少，所以这个特性包在摸索过一阵后终于出现了。[spoiler]不过这并不能符合所有人的胃口，请按照自己的需求添加[/spoiler]
 
+[h1]──────────────── 关于DLC ────────────────[/h1]
+[b][u]注意：部分特性效果可能需要加载DLC，如果无DLC或DLC不全可能会报错。[/u][/b]
+
+在2.5版本中，生物科技（Biotech）是唯一的硬性依赖；皇权、文化、异象、奥德赛均可以不加载，只是会相应失去一部分联动特性与机制。
+
+[h1]──────────────── 关于位置 ────────────────[/h1]
+
+尽可能的后置，如果你放的太靠前可能会有报错。
 
 [h1]──────────────── 主要内容 ────────────────[/h1]
-非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置的第二代中（[b][u]显然无法与第一代共用[/u][/b]），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
 
-[h1]──────────────── 关于DLC ────────────────[/h1]
-[b][u]注意：部分特性效果可能需要加载DLC，如果无DLC或DLC不全可能会报错。如果你实在不想使用dlc内容，你可以载入后在开启新档时可以关闭新内容，比如使用经典版本游玩（相当于不使用文化dlc），禁止异象生成（相当于不使用异象）...但你必须启用它们[/u][/b]
+本模组并非单纯的特性集合：在 300+ 个特性之外，还围绕「特性」构建了一整套玩法系统。当前版本已实装的内容包括：
 
-- 皇权：必须加载
-- 文化：必须加载，但可以不使用
-- 生物科技：必须加载
-- 异象：必须加载，但可以不使用
-- 奥德赛：可以不加载，但是会少一部份特性和机制
+- 特性修饰科技线：以低温休眠后的「特性修饰」页签为入口，涵盖特性数据采集、特性监控技术、特性扫描工程、宏扫描中继、先进特性修饰、数据包封装与批量封装、特性培养工程、数据贸易网络、生体能量转化、神经接口与共鸣场等科技；另有尸检三支（同源性修饰反演 / 异源性修饰解析 / 腐解态修饰解析）、词条研究，以及异象科技「人牲献祭」。
+
+- 建筑：特性修饰工作台、特性监视控制台、数据生成站、特性宏扫描站、数据包封装机、数据贸易通讯台、生体发电机、基础生体电池、工业营养仓、共鸣场发生器、基因库（索引型）。
+
+- 道具与材料：特性修饰数据、高级数据记录、特性培养基；特性提取剂、特性移除剂、特性突变剂、特性复制剂、特性提纯剂、超凡特性提取器；特性磁盘；特性数据包（B/N/R/SR/SSR/UR 六档）。
+
+- 装备：神经接口插槽（腰部）。
+
+- 主动能力：相当一部分特性附带主动技能（战意激发、召唤商队、基因剥离、镜影、灵潜、荒野祈灵等）。
+
+- 任务与仪式：新增可获取稀有特性的三星任务，以及人牲献祭等仪式内容。
+
+- 游戏内说明书：可随时查阅全部词条与机制说明。
+
+- 更多设置：额外特性槽位；全局特性颜色 / 价格 / 刷新率（也可单独调节）；关闭特性通知；一键取消特性价值偏移；婴儿特性遗传；特性界面更多信息显示。
+
+- 开发中：基因线与义体线相关的新科技仍在制作，后续会持续更新。
+
+
 
 [h1]──────────────── 内容表格 ────────────────[/h1]
 
@@ -60,7 +202,7 @@
 [tr]
 [td]劣等 (B)[/td]
 [td]
-x18
+38
 [/td]
 [td]15%[/td]
 [td]-30%[/td]
@@ -69,7 +211,7 @@ x18
 [tr]
 [td]普通 (N)[/td]
 [td]
-35
+81
 [/td]
 [td]60%[/td]
 [td]无[/td]
@@ -78,7 +220,7 @@ x18
 [tr]
 [td]稀有 (R)[/td]
 [td]
-54
+89
 [/td]
 [td]20%[/td]
 [td]+30%[/td]
@@ -87,7 +229,7 @@ x18
 [tr]
 [td]史诗 (SR)[/td]
 [td]
-20
+65
 [/td]
 [td]10%[/td]
 [td]+60%[/td]
@@ -96,7 +238,7 @@ x18
 [tr]
 [td]传说 (SSR)[/td]
 [td]
-20
+41
 [/td]
 [td]3%[/td]
 [td]+100%[/td]
@@ -105,37 +247,39 @@ x18
 [tr]
 [td]异常 (UR)[/td]
 [td]
-11
+22
 [/td]
 [td]＜1%[/td]
 [td]+150%[/td]
 [/tr]
 [/table]
 
+目前共 300+ 个特性
+
 
 [h1]──────────────── 强度说明 ────────────────[/h1]
 
-通常来说单个特性的表现不会过于超模，除非你开局捏超人，很多相性特性组合起来有超模效果，但越强的特性通常角色的附加价值较高，但是出现几率也越小，算是一种软平衡。有部分特性因其有较强的负面效果都需要为其搭配一些玩法才能体现强度。整体游玩体验就是一整局不会看到太多红色特性（除非你很幸运），橙色为常规优质特性相对稀有，而紫色/蓝色基本是队伍的主流。因增加了人物价值，对于压财富比较困难，故此初期是比较负正义的[spoiler]加一些负面特性能显著降低人物价值[/spoiler][spoiler]在二代中因为新的机制的加入所以强度会比原版要高[/spoiler]
+通常来说单个特性的表现不会过于超模，除非你开局捏超人，很多相性特性组合起来有超模效果，但越强的特性通常角色的附加价值较高，但是出现几率也越小，算是一种软平衡。有部分特性因其有较强的负面效果都需要为其搭配一些玩法才能体现强度。整体游玩体验就是一整局不会看到太多红色特性（除非你很幸运），橙色为常规优质特性相对稀有，而紫色/蓝色基本是队伍的主流。因增加了人物价值，对于压财富比较困难，故此初期是比较负正义的[spoiler]加一些负面特性能显著降低人物价值。在二代中因为新的机制的加入所以强度会比原版要高[/spoiler]
 
 
 
 希望你游玩这个mod玩得开心，本mod依旧在制作中后续仍会添加新的特性，所以如果有任何建议和意见可以告诉我，反馈bug记得带上你的红字以及产生bug的情节，说的细致一些，否则我不知道如何复现。
 
 
-[h2]其中一些问题自检方式(包括，但不限于本mod)[/h2]
-
-1.完全关闭mod只开我这一个（甚至不开mod）,但仍然报错说明你可能是残留的配置问题（部分模组更新时可能会出现），请备份并删除C:\Users\你的用户名\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config中的配置文件，然后重启确定无红字（如果你看不到以上任意一个文件夹，请确保你能看得到隐藏的项目，在标题栏上方查看→显示→隐藏的项目）
-
-2.取消订阅，并重新下载本mod
-
-3.按照报错信息，删除出问题的特性再添加（需角色编辑器，或类似mod/控制台），特性命名均为QING_(名称拼音首字母，应该很好查找)
-
-4.大部分特性是xml，少部分机制写在dll里应该不会有恶性bug，有能力的可以自己改文件，我的文件分划应该还是比较清晰的，当然也欢迎参考
-
 
 [h2]常见问题[/h2]
-消息弹个不停：1.自己用角色编辑器点掉状态，让他们自己生成一次 2.或者设置页面关掉消息
 
+Q:能不能删除移除xxx
+
+A：尽管我对此类问题已经回答过多次，但我还是想正式回复一下。（包括但不限于，移除科技，移除建筑，移除道具。移除联动，适配CE...）
+
+作为一个Mod作者，我一直认为，Mod本身就是一个开放、可选择的空间。每个玩家都拥有完全的自定义权利。我的角色，是尽可能提供丰富的内容；而如何规划、如何取舍，那是属于玩家自己的游戏自由。（这个mod在设计上初衷就是繁复的而不是简化的，所以我才在这个mod中试图去实现很多特性模组独有功能，并不断丰富其内容，这种繁复设计我已经在介绍以及各个平台阐述过多次，这本身就不是一个只包含特性的模组）
+
+其实，如果你真的很介意某个科技的存在，完全不需要我来动手——你有能力、也有权利自己做出调整。而且我向你保证，这件事远比你想象的要简单。我在mod文件夹中所有可供编辑的XML文件里都做了相当详尽的注释，从参数含义到修改建议，几乎把路都铺到你脚边了。想删科技、改数值、换图标，甚至把某个建筑的功能完全重写，都是你的自由。这本身就是mod的魅力所在：作者给的是素材，玩家搭的是积木。
+
+就拿"移除科技"这个例子来说，你只需要找到以下路径：
+1788571847\1.6\Defs\ResearchProjectDefs
+打开对应的XML文件，删除或注释掉你不想要的那个”ResearchProjectDef”节点，保存，进游戏，它就消失了。比等作者更新一个"精简版"要快得多，也更符合你自己的心意——毕竟只有你自己才知道什么最适合你的玩法。同时工坊也有ban选mod简化这个操作。
 
 
 

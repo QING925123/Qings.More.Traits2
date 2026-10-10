@@ -19,7 +19,11 @@ namespace QING_Traits.PatchSystem.UI
     public class PatchManager_UI_界面管理 : IPatchModule
     {
         public string ModuleName => "UI";
-        public string ModuleDescription => "处理UI相关事件，包括消息系统、特性颜色、标签显示等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {
@@ -136,7 +140,9 @@ namespace QING_Traits.PatchSystem.UI
         {
             try
             {
-                Harmony harmony = new("Q.M.Patch");
+                // 复用主干通道实例：本模块与主干共用同一个 Harmony ID，
+                // 自行 new 出来的实例虽 ID 相同但对象不同，会让 Unpatch 的按 ID 语义出现歧义
+                Harmony harmony = PatchRegistry.MainHarmony;
 
                 // 先移除所有颜色补丁
                 harmony.Unpatch(
@@ -294,67 +300,45 @@ namespace QING_Traits.PatchSystem.UI
             /// <summary>
             /// ICacheManager 接口实现的嵌套类
             /// 桥接静态缓存类与统一缓存管理接口
+            /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
             /// </summary>
-            private class CacheManagerImpl : ICacheManager
+            private sealed class CacheManagerImpl : QingCacheManagerBase
             {
                 /// <summary>
                 /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
                 /// </summary>
-                public static ICacheManager Instance { get; } = new CacheManagerImpl();
+                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-                public string CacheName => "TraitLabelCapCache";
+                public override string CacheName => "TraitLabelCapCache";
 
-                public int ItemCount => labelFinalCache?.Count ?? 0;
+                public override int ItemCount => labelFinalCache?.Count ?? 0;
 
-                public long HitCount => _hitCount;
+                /// <summary>
+                /// 作用域：DefDerived —— 缓存内容只取决于 TraitDef 的文本与颜色配置
+                /// </summary>
+                public override CacheScope Scope => CacheScope.DefDerived;
 
-                public long MissCount => _missCount;
+                /// <summary>
+                /// 清理优先级：30 —— Def 派生层，排在稀有度缓存（10）之后
+                /// </summary>
+                public override int ClearPriority => 30;
 
-                public double HitRate
-                {
-                    get
-                    {
-                        long total = _hitCount + _missCount;
-                        return total == 0 ? 0 : (double)_hitCount / total;
-                    }
-                }
-
-                public void Initialize()
+                public override void Initialize()
                 {
                     // 这个缓存是懒加载的，不需要主动初始化
                 }
 
-                public void Clear()
+                public override void Clear()
                 {
                     // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
                     labelFinalCache = [];
                 }
 
-                public void Refresh()
+                public override void Refresh()
                 {
                     Clear();
                 }
-
-                public void ResetStatistics()
-                {
-                    _hitCount = 0;
-                    _missCount = 0;
-                }
             }
-
-            #endregion
-
-            #region 统计字段
-
-            /// <summary>
-            /// 缓存命中次数
-            /// </summary>
-            private static long _hitCount = 0;
-
-            /// <summary>
-            /// 缓存未命中次数
-            /// </summary>
-            private static long _missCount = 0;
 
             #endregion
 
@@ -403,12 +387,12 @@ namespace QING_Traits.PatchSystem.UI
                     // 快速路径：从缓存获取最终结果
                     if (finalCache.TryGetValue(objHash, out string finalResult))
                     {
-                        _hitCount++;
+                        CacheManagerImpl.Instance.RecordHit();
                         __result = finalResult;
                         return;
                     }
 
-                    _missCount++;
+                    CacheManagerImpl.Instance.RecordMiss();
                     // 获取颜色并应用
                     Color color = TraitColorCache.GetTraitColor(__instance);
 
@@ -452,37 +436,42 @@ namespace QING_Traits.PatchSystem.UI
             /// <summary>
             /// ICacheManager 接口实现的嵌套类
             /// 桥接静态缓存类与统一缓存管理接口
+            /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
             /// </summary>
-            private class CacheManagerImpl : ICacheManager
+            private sealed class CacheManagerImpl : QingCacheManagerBase
             {
                 /// <summary>
                 /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
                 /// </summary>
-                public static ICacheManager Instance { get; } = new CacheManagerImpl();
+                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-                public string CacheName => "TraitDegreeLabelCapCache";
+                public override string CacheName => "TraitDegreeLabelCapCache";
 
-                public int ItemCount => degreeLabelFinalCache?.Count ?? 0;
+                /// <summary>
+                /// 条目数口径：与其它缓存统一为「缓存当前持有的记录总条数」。
+                /// 本缓存持有两个并行字典（着色文本 + degree→TraitDef 映射），
+                /// 因此两者相加，而不是只统计其中一个。
+                /// </summary>
+                public override int ItemCount =>
+                    (degreeLabelFinalCache?.Count ?? 0) +
+                    (degreeDataToTraitDefCache?.Count ?? 0);
 
-                public long HitCount => _hitCount;
+                /// <summary>
+                /// 作用域：DefDerived —— degreeData 到 TraitDef 的映射与着色文本都只取决于 Def
+                /// </summary>
+                public override CacheScope Scope => CacheScope.DefDerived;
 
-                public long MissCount => _missCount;
+                /// <summary>
+                /// 清理优先级：30 —— Def 派生层，排在稀有度缓存（10）之后
+                /// </summary>
+                public override int ClearPriority => 30;
 
-                public double HitRate
-                {
-                    get
-                    {
-                        long total = _hitCount + _missCount;
-                        return total == 0 ? 0 : (double)_hitCount / total;
-                    }
-                }
-
-                public void Initialize()
+                public override void Initialize()
                 {
                     // 这个缓存是懒加载的，不需要主动初始化
                 }
 
-                public void Clear()
+                public override void Clear()
                 {
                     // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
                     degreeLabelFinalCache = [];
@@ -490,31 +479,11 @@ namespace QING_Traits.PatchSystem.UI
                     degreeDataCacheInitialized = false;
                 }
 
-                public void Refresh()
+                public override void Refresh()
                 {
                     Clear();
                 }
-
-                public void ResetStatistics()
-                {
-                    _hitCount = 0;
-                    _missCount = 0;
-                }
             }
-
-            #endregion
-
-            #region 统计字段
-
-            /// <summary>
-            /// 缓存命中次数
-            /// </summary>
-            private static long _hitCount = 0;
-
-            /// <summary>
-            /// 缓存未命中次数
-            /// </summary>
-            private static long _missCount = 0;
 
             #endregion
 
@@ -576,12 +545,12 @@ namespace QING_Traits.PatchSystem.UI
                     // 快速路径1：从最终结果缓存获取（O(1)，完全跳过后续逻辑）
                     if (finalCache.TryGetValue(objHash, out string finalResult))
                     {
-                        _hitCount++;
+                        CacheManagerImpl.Instance.RecordHit();
                         __result = finalResult;
                         return;
                     }
 
-                    _missCount++;
+                    CacheManagerImpl.Instance.RecordMiss();
                     // 初始化映射缓存（只执行一次；构建失败会保留未初始化状态，下次重试）
                     if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
 

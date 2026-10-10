@@ -209,7 +209,7 @@ namespace QING_Traits
             DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
             // 使用菜单区域包裹UI显示设置
-            Rect uiSettingsRect = listing.GetRect(550f);
+            Rect uiSettingsRect = listing.GetRect(590f);
             Widgets.DrawMenuSection(uiSettingsRect);
             Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
 
@@ -270,19 +270,8 @@ namespace QING_Traits
                 WriteSettings();
             }
             uiListing.Gap(5f);
-            
-            // 6. 显示青茗标签页
-            Rect showQingMingTabRect = uiListing.GetRect(36f);
-            Widgets.DrawHighlightIfMouseover(showQingMingTabRect);
-            bool showQingMingTab = Settings.ShowQingMingBottomTab;
-            Widgets.CheckboxLabeled(showQingMingTabRect, "    " + "QING_Settings_UI_ShowQingMingBottomTab".Translate(), ref Settings.ShowQingMingBottomTab);
-            if (Settings.ShowQingMingBottomTab != showQingMingTab)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(5f);
 
-            // 7. 显示特性排序按钮
+            // 6. 显示特性排序按钮
             Rect showTraitSortButtonRect = uiListing.GetRect(36f);
             Widgets.DrawHighlightIfMouseover(showTraitSortButtonRect);
             bool showTraitSortButton = Settings.showTraitSortButton;
@@ -292,6 +281,21 @@ namespace QING_Traits
                 WriteSettings();
             }
             TooltipHandler.TipRegion(showTraitSortButtonRect, "QING_Settings_UI_ShowTraitSortButton_Tooltip".Translate());
+
+            uiListing.Gap(5f);
+
+            // 7. 显示联动解锁标签（DLC/联动Mod 归属标签，切换后即时生效）
+            Rect showCompatTagsRect = uiListing.GetRect(36f);
+            Widgets.DrawHighlightIfMouseover(showCompatTagsRect);
+            bool showCompatTags = Settings.ShowTraitCompatTags;
+            Widgets.CheckboxLabeled(showCompatTagsRect, "    " + "QING_Settings_UI_ShowCompatTags".Translate(), ref Settings.ShowTraitCompatTags);
+            if (Settings.ShowTraitCompatTags != showCompatTags)
+            {
+                // 立即重建所有特性描述，无需重启游戏
+                TraitCompatTagInjector.Apply(Settings.ShowTraitCompatTags);
+                WriteSettings();
+            }
+            TooltipHandler.TipRegion(showCompatTagsRect, "QING_Settings_UI_ShowCompatTags_Tooltip".Translate());
 
             uiListing.Gap(8f);
 
@@ -343,6 +347,9 @@ namespace QING_Traits
             colorOverrideListing.End();
 
             listing.Gap(30f);
+
+            // ========== 缓存统计（CacheRegistry 实时数据） ==========
+            DrawCacheStatisticsSection(listing);
 
             listing.End();
             Widgets.EndScrollView();

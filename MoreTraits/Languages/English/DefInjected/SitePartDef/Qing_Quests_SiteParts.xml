@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     SitePartDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 这座哨所戒备平平，只有少量守卫在巡逻。看来他们对这里的防守并不上心。 -->
+	<QING_Site_Outpost.arrivedLetter>This outpost is only lightly guarded, with a few sentries patrolling. It seems they do not care much about defending this place.</QING_Site_Outpost.arrivedLetter>
+	<!-- EN: 一座被敌对势力看守的普通哨所。 -->
+	<QING_Site_Outpost.description>An ordinary outpost watched over by a hostile faction.</QING_Site_Outpost.description>
+	<!-- EN: 标准哨所 -->
+	<QING_Site_Outpost.label>Standard Outpost</QING_Site_Outpost.label>
+	<!-- EN: 这是一座真正的军事要塞！重型炮塔林立，精锐守卫密布，防线层层叠叠。这不是常规力量能够轻易撼动的目标。 -->
+	<QING_Site_Outpost_Fortress.arrivedLetter>This is a true military fortress! Heavy turrets stand everywhere, elite guards are thick on the ground, and the defences layer upon layer. This is not a target conventional forces could shake lightly.</QING_Site_Outpost_Fortress.arrivedLetter>
+	<!-- EN: 一座由重兵把守的军事要塞，防御工事完备。 -->
+	<QING_Site_Outpost_Fortress.description>A military fortress garrisoned by heavy forces, with complete defensive works.</QING_Site_Outpost_Fortress.description>
+	<!-- EN: 重兵要塞 -->
+	<QING_Site_Outpost_Fortress.label>Heavily Garrisoned Fortress</QING_Site_Outpost_Fortress.label>
+	<!-- EN: 这座据点戒备森严，守卫数量远超寻常，四周还架设着自动炮塔。想要潜入绝非易事。 -->
+	<QING_Site_Outpost_Strong.arrivedLetter>This strongpoint is heavily guarded, with far more sentries than usual and automated turrets set up around it. Infiltrating will be no easy matter.</QING_Site_Outpost_Strong.arrivedLetter>
+	<!-- EN: 一座守卫严密的武装据点，配备了防御炮塔。 -->
+	<QING_Site_Outpost_Strong.description>A tightly guarded armed strongpoint equipped with defensive turrets.</QING_Site_Outpost_Strong.description>
+	<!-- EN: 强化哨所 -->
+	<QING_Site_Outpost_Strong.label>Reinforced Outpost</QING_Site_Outpost_Strong.label>
+	<!-- EN: 被敌人严密看管的核心监狱，囚犯被关押在地图中心的牢房中。 -->
+	<QING_Site_PrisonerCenter.description>A core prison under tight enemy watch, with prisoners held in cells at the centre of the map.</QING_Site_PrisonerCenter.description>
+	<!-- EN: 中心监狱 -->
+	<QING_Site_PrisonerCenter.label>Central Prison</QING_Site_PrisonerCenter.label>
+	<!-- EN: 这片区域布满了敌人的自动炮塔。 -->
+	<QING_Site_Turrets.arrivedLetter>This area is thick with the enemy's automated turrets.</QING_Site_Turrets.arrivedLetter>
+	<!-- EN: 一组用于防御的自动炮塔。 -->
+	<QING_Site_Turrets.description>A cluster of automated turrets used for defence.</QING_Site_Turrets.description>
+	<!-- EN: 防御炮塔 -->
+	<QING_Site_Turrets.label>Defensive Turrets</QING_Site_Turrets.label>
+</LanguageData>

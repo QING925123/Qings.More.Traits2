@@ -54,6 +54,21 @@
 		<researchViewY>1</researchViewY>
 		<tab>QING_TraitModificationTab</tab>
 	</ResearchProjectDef>
+	<!-- T1.1 - 特性监控技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T1_1</defName>
+		<label>特性监控技术</label>
+		<description>特性监控技术的研究，可以对殖民地范围内的所有类人单位进行研究和分析，从而更加全面的掌控这种独特且稀有的个体标志，以辅助我们殖民地的发展建设。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n特性监视控制台：能够通过互动，实时知晓本地图内角色拥有的特性情况&lt;/color&gt;</description>
+		<baseCost>1000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitTech_T1</li>
+		</prerequisites>
+		<researchViewX>1.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
 	<!-- T2 - 特性扫描技术 -->
 	<ResearchProjectDef>
 		<defName>QING_TraitTech_T2</defName>

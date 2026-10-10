@@ -1,3 +1,4 @@
+using QING_Traits.PatchSystem.EventSystem;
 using QING_Traits.Utilities;
 using RimWorld;
 using System;
@@ -67,6 +68,24 @@ namespace QING_Traits
             startTime = Find.TickManager.TicksGame;
             // 初始化睡眠状态，避免在Pawn已经睡着时挂载组件被误判为"刚入睡"
             wasAsleep = IsPawnAsleep();
+
+            // 计数器挂载是 hediff 集合变化的两处正式时机之一，也是查找缓存的第一层保险：
+            // 通知缓存失效，下次查询会重新扫描。详见 Qing_EventCounterCache 的类注释。
+            Qing_EventCounterCache.Invalidate(Pawn);
+        }
+
+        /// <summary>
+        /// 组件被移除后调用 —— 计数器卸载是 hediff 集合变化的另一处正式时机。
+        ///
+        /// 与 CompPostPostAdd 对称地通知查找缓存失效。
+        /// 即便此刻 Pawn 引用已被原版某些移除路径置空、导致 Invalidate 空转，也不会出错：
+        /// 缓存条目的第二层校验（HediffSet 引用 + hediff 数量比对）会在下次查询时发现变化并重建。
+        /// </summary>
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+
+            Qing_EventCounterCache.Invalidate(Pawn);
         }
 
         /// <summary>

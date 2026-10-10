@@ -171,25 +171,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnApparel_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            ApparelCheckMode.Naked => "裸体检测",
-            ApparelCheckMode.PoorApparel => "衣衫褴褛检测",
-            ApparelCheckMode.MissingApparelOnBodyPart => "身体部位缺装检测",
-            ApparelCheckMode.WearingSpecificApparel => "指定服装检测",
-            ApparelCheckMode.ApparelQualityBelowThreshold => "服装品质检测",
-            ApparelCheckMode.ApparelCoverageBelowThreshold => "服装覆盖度检测",
-            ApparelCheckMode.ApparelDamagedBelowThreshold => "服装耐久度检测",
-            ApparelCheckMode.WearingDeadMansApparel => "死人衣服检测",
-            ApparelCheckMode.WearingWrongGenderApparel => "性别不匹配服装检测",
-            ApparelCheckMode.ApparelAverageQualityBelowThreshold => "服装平均品质检测",
-            ApparelCheckMode.ApparelTotalValueBelowThreshold => "服装总价值检测",
-            ApparelCheckMode.WearingApparelWithTag => "服装标签检测",
-            _ => "服装状态检测"
-        };
-
-        public override string Description => "检测Pawn的服装穿戴状态";
-
         /// <summary>
         /// 重写缓存键：将模式和关键参数拼接到缓存键中
         /// 修复（v3.1）：原缓存仅用 CheckerId 作为key，导致同一Pawn在同一Tick内
@@ -263,11 +244,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (isNaked)
             {
-                context.ResultDetail = "Pawn处于裸体状态";
                 return true;
             }
 
-            context.ResultDetail = $"Pawn穿着 {context.Pawn.apparel.WornApparelCount} 件物品";
             return false;
         }
 
@@ -307,13 +286,11 @@ namespace QING_Traits.ConditionCheckers
                     // 确保该思想没有被其他机制抵消
                     if (!ThoughtUtility.ThoughtNullified(context.Pawn, thought.def))
                     {
-                        context.ResultDetail = $"Pawn衣衫褴褛: {thought.def.label}";
                         return true;
                     }
                 }
             }
 
-            context.ResultDetail = "Pawn服装状况良好";
             return false;
         }
 
@@ -324,7 +301,6 @@ namespace QING_Traits.ConditionCheckers
         {
             if (RequiredBodyPartGroups == null || RequiredBodyPartGroups.Count == 0)
             {
-                context.ResultDetail = "未配置要求的身体部位组";
                 return false;
             }
 
@@ -348,11 +324,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (missingGroups.Count > 0)
             {
-                context.ResultDetail = $"缺少部位装备: {string.Join(", ", missingGroups.Select(g => g.label))}";
                 return true;
             }
 
-            context.ResultDetail = $"所有必需部位都已覆盖: {string.Join(", ", RequiredBodyPartGroups.Select(g => g.label))}";
             return false;
         }
 
@@ -365,7 +339,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetDef == null)
             {
-                context.ResultDetail = "未配置目标服装";
                 return false;
             }
 
@@ -374,11 +347,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (isWearing)
             {
-                context.ResultDetail = $"穿着目标服装: {targetDef.label}";
                 return true;
             }
 
-            context.ResultDetail = $"未穿着目标服装: {targetDef.label}";
             return false;
         }
 
@@ -391,7 +362,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装（视为品质不合格）";
                 return true;
             }
 
@@ -416,11 +386,9 @@ namespace QING_Traits.ConditionCheckers
             // 比较品质
             if (minQuality < MinQualityThreshold)
             {
-                context.ResultDetail = $"最低服装品质: {minQuality} (阈值: {MinQualityThreshold}), 最差物品: {worstApparel?.def.label ?? "未知"}";
                 return true;
             }
 
-            context.ResultDetail = $"最低服装品质: {minQuality} (符合要求)";
             return false;
         }
 
@@ -434,7 +402,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装（覆盖度0%）";
                 return true;
             }
 
@@ -458,11 +425,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (coverageRatio < CoverageThreshold)
             {
-                context.ResultDetail = $"服装覆盖度: {coverageRatio * 100:F1}% (阈值: {CoverageThreshold * 100:F1}%)";
                 return true;
             }
 
-            context.ResultDetail = $"服装覆盖度: {coverageRatio * 100:F1}% (符合要求)";
             return false;
         }
 
@@ -476,7 +441,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装（耐久度视为合格）";
                 return false;
             }
 
@@ -505,11 +469,9 @@ namespace QING_Traits.ConditionCheckers
             // 比较耐久度
             if (minDurability < DurabilityThreshold)
             {
-                context.ResultDetail = $"最低服装耐久度: {minDurability * 100:F1}% (阈值: {DurabilityThreshold * 100:F1}%), 最差物品: {worstApparel?.def.label ?? "未知"}";
                 return true;
             }
 
-            context.ResultDetail = $"最低服装耐久度: {minDurability * 100:F1}% (符合要求)";
             return false;
         }
 
@@ -523,7 +485,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装";
                 return false;
             }
 
@@ -546,11 +507,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (deadMansCount > 0)
             {
-                context.ResultDetail = $"穿着 {deadMansCount} 件死人衣服: {firstDeadMansApparel?.def.label ?? "未知"}";
                 return true;
             }
 
-            context.ResultDetail = "未穿着死人衣服";
             return false;
         }
 
@@ -564,7 +523,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装";
                 return false;
             }
 
@@ -593,11 +551,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (wrongGenderCount > 0)
             {
-                context.ResultDetail = $"穿着 {wrongGenderCount} 件性别不匹配服装: {firstWrongApparel?.def.label ?? "未知"}";
                 return true;
             }
 
-            context.ResultDetail = "所有服装性别匹配";
             return false;
         }
 
@@ -611,7 +567,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装（视为平均品质不合格）";
                 return true;
             }
 
@@ -634,7 +589,6 @@ namespace QING_Traits.ConditionCheckers
 
             if (validClothesCount == 0)
             {
-                context.ResultDetail = "没有有品质的服装（视为平均品质不合格）";
                 return true;
             }
 
@@ -643,11 +597,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (avgCategory < AverageQualityThreshold)
             {
-                context.ResultDetail = $"平均服装品质: {avgCategory} ({averageQuality:F2}) (阈值: {AverageQualityThreshold}), 有效服装数: {validClothesCount}";
                 return true;
             }
 
-            context.ResultDetail = $"平均服装品质: {avgCategory} ({averageQuality:F2}) (符合要求)";
             return false;
         }
 
@@ -661,7 +613,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装（总价值为0）";
                 return 0f < TotalValueThreshold;
             }
 
@@ -677,11 +628,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (totalValue < TotalValueThreshold)
             {
-                context.ResultDetail = $"服装总价值: {totalValue:F2} (阈值: {TotalValueThreshold:F2})";
                 return true;
             }
 
-            context.ResultDetail = $"服装总价值: {totalValue:F2} (符合要求)";
             return false;
         }
 
@@ -695,7 +644,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetTags == null || targetTags.Count == 0)
             {
-                context.ResultDetail = "未配置目标服装标签";
                 return false;
             }
 
@@ -703,7 +651,6 @@ namespace QING_Traits.ConditionCheckers
             
             if (wornApparel == null || wornApparel.Count == 0)
             {
-                context.ResultDetail = "未穿着任何服装";
                 return false;
             }
 
@@ -716,13 +663,11 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (targetTags.Contains(tag))
                     {
-                        context.ResultDetail = $"穿着带标签 '{tag}' 的服装: {apparel.def.label}";
                         return true;
                     }
                 }
             }
 
-            context.ResultDetail = $"未穿着带指定标签的服装";
             return false;
         }
 

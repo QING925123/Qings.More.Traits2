@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -12,6 +13,7 @@ namespace QING_Traits
     /// 拦截新生儿出生事件，根据设置从父母处遗传特性
     /// </summary>
     [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
+    [QingPatchOwner("Trait")]
     public static class Qing_TraitInheritance_Patch
     {
         /// <summary>

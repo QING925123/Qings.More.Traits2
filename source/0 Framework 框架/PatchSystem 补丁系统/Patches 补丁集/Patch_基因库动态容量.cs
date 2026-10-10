@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -19,6 +20,7 @@ namespace QING_Traits.Patches
     /// XML 中 maxCapacity 仍需填写「满级容量」作为未覆盖路径（如 DEV 按钮）的兜底。
     /// </summary>
     [HarmonyPatch(typeof(CompGenepackContainer), "get_Full")]
+    [QingPatchOwner("Content")]
     public static class Patch_基因库动态容量_Full
     {
         public static bool Prefix(CompGenepackContainer __instance, ref bool __result)
@@ -35,6 +37,7 @@ namespace QING_Traits.Patches
     }
 
     [HarmonyPatch(typeof(CompGenepackContainer), "get_CanLoadMore")]
+    [QingPatchOwner("Content")]
     public static class Patch_基因库动态容量_CanLoadMore
     {
         public static bool Prefix(CompGenepackContainer __instance, ref bool __result)

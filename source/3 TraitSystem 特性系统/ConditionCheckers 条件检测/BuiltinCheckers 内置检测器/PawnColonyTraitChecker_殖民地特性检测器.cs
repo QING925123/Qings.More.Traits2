@@ -32,10 +32,6 @@ namespace QING_Traits.ConditionCheckers
             return $"PawnColonyTrait_{RequireAll}_{traitKey}";
         }
 
-        public override string Label => "殖民地特性检测";
-
-        public override string Description => "检测殖民地中是否存在拥有指定特性的角色";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -63,7 +59,6 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (kvp.Value)
                     {
-                        context.ResultDetail = $"殖民地拥有特性: {kvp.Key}";
                         return true;
                     }
                 }
@@ -75,12 +70,10 @@ namespace QING_Traits.ConditionCheckers
                 bool allFound = colonyTraits.Values.All(v => v);
                 if (allFound)
                 {
-                    context.ResultDetail = "殖民地拥有所有要求的特性";
                 }
                 else
                 {
                     var missingTraits = colonyTraits.Where(kvp => !kvp.Value).Select(kvp => kvp.Key);
-                    context.ResultDetail = $"殖民地缺少特性: {string.Join(", ", missingTraits)}";
                 }
                 return allFound;
             }

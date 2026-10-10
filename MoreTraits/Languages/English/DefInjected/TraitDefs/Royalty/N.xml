@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_JS.degreeDatas.0.description>{PAWN_nameDef} was once an artisan of the Empire. Ordered to forge weapons {PAWN_pronoun} did not understand, {PAWN_pronoun} produced inferior arms - and the front line paid for it. The Stellarch was furious. Under pressure from Imperial investigators, {PAWN_nameDef} fled one moonlit night. Now on the rimworld, {PAWN_pronoun} desperately wants honest work. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or keep {PAWN_possessive} for yourself - the Empire will never find out.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" Imperial fugitive&lt;/color&gt;</QING_DGTJF_JS.degreeDatas.0.description>
+	<!-- EN: 帝国通缉犯（匠师） -->
+	<QING_DGTJF_JS.degreeDatas.0.label>Imperial Fugitive (Artisan)</QING_DGTJF_JS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_JY.degreeDatas.0.description>{PAWN_nameDef} was once a knight-medic of the Empire, until a severe surgical error during a treatment. {PAWN_pronoun} fled the ranks in a panic - and discovered {PAWN_pronoun} was now wanted. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or keep {PAWN_possessive} for yourself - the Empire will never find out.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" Imperial fugitive&lt;/color&gt;</QING_DGTJF_JY.degreeDatas.0.description>
+	<!-- EN: 帝国通缉犯（军医） -->
+	<QING_DGTJF_JY.degreeDatas.0.label>Imperial Fugitive (Medic)</QING_DGTJF_JY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_NC.degreeDatas.0.description>{PAWN_nameDef} was once a jester to a system lord of the Empire, until {PAWN_pronoun} angered the lord at a banquet and was thrown into a cell. After escaping, {PAWN_pronoun} found a bounty on {PAWN_possessive} head - so {PAWN_pronoun} ran. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or keep {PAWN_possessive} for yourself - the Empire will never find out.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" Imperial fugitive&lt;/color&gt;</QING_DGTJF_NC.degreeDatas.0.description>
+	<!-- EN: 帝国通缉犯（弄臣） -->
+	<QING_DGTJF_NC.degreeDatas.0.label>Imperial Fugitive (Jester)</QING_DGTJF_NC.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_NM.degreeDatas.0.description>{PAWN_nameDef} was once a farmer of the Empire. After a drought left {PAWN_possessive} fields bare, the Empire still demanded its grain levy. Unable to bear it, {PAWN_nameDef} chose to leave - and the Empire branded {PAWN_possessive} a traitor for "provisioning the enemy". Hand {PAWN_nameDef} over to the Empire for a handsome reward, or keep {PAWN_possessive} for yourself - the Empire will never find out.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" Imperial fugitive&lt;/color&gt;</QING_DGTJF_NM.degreeDatas.0.description>
+	<!-- EN: 帝国通缉犯（农民） -->
+	<QING_DGTJF_NM.degreeDatas.0.label>Imperial Fugitive (Farmer)</QING_DGTJF_NM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n‹color=#00FF00›【状态】\n - 「羁绊」帝国流亡者‹/color› -->
+	<QING_DGTJF_QS.degreeDatas.0.description>{PAWN_nameDef} was once a knight of the Empire. Captured in battle, {PAWN_pronoun} was released with rumours sown that {PAWN_pronoun} had turned traitor. Back home with no way to clear {PAWN_possessive} name, {PAWN_nameDef} chose to flee. Hand {PAWN_nameDef} over to the Empire for a handsome reward, or keep {PAWN_possessive} for yourself - the Empire will never find out.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" Imperial fugitive&lt;/color&gt;</QING_DGTJF_QS.degreeDatas.0.description>
+	<!-- EN: 帝国通缉犯（骑士） -->
+	<QING_DGTJF_QS.degreeDatas.0.label>Imperial Fugitive (Knight)</QING_DGTJF_QS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。 -->
+	<QING_LNRQ.degreeDatas.0.description>An invisible psychic vortex seems to dwell within {PAWN_nameDef}. {PAWN_pronoun} has never shown any psychic power, yet psychics nearby feel inexplicably at ease. Those who have met {PAWN_pronoun} describe {PAWN_nameDef} as an unactivated psychic reservoir.</QING_LNRQ.degreeDatas.0.description>
+	<!-- EN: 灵能容器 -->
+	<QING_LNRQ.degreeDatas.0.label>Psychic Reservoir</QING_LNRQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n‹color=#00FF00› - 听音乐会时获得高额心情加成‹/color› -->
+	<QING_YYGM.degreeDatas.0.description>{PAWN_nameDef}'s nerves are extraordinarily sensitive to melody; music makes {PAWN_possessive} brain secrete its own pleasure chemicals. When a crude guitar starts up, {PAWN_pronoun} is as happy as anyone else on high-grade mood drugs.\n\n&lt;color=#00FF00&gt; - Large mood bonus from listening to music&lt;/color&gt;</QING_YYGM.degreeDatas.0.description>
+	<!-- EN: 音乐共鸣 -->
+	<QING_YYGM.degreeDatas.0.label>Musical Resonance</QING_YYGM.degreeDatas.0.label>
+</LanguageData>

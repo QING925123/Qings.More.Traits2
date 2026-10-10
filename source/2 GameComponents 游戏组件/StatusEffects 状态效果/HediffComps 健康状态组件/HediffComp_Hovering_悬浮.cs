@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -130,6 +131,58 @@ namespace QING_Traits
         /// <summary>清理失效引用时的临时容器（复用，避免频繁 GC）</summary>
         private static readonly List<Pawn> staleBuffer = new List<Pawn>();
 
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让注册表接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 为什么必须清：字典键含 Pawn 引用，读档后旧存档的 Pawn 对象已无意义，
+        /// 却仍被本字典强引用而无法被 GC 回收；虽有周期自检自愈，
+        /// 但读档瞬间若旧 Pawn 尚未被标记 Destroyed / Dead，就可能短暂命中错误条目。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "HoverRegistry";
+
+            public override int ItemCount => hoverCosts.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 记录的是本存档内「哪些 Pawn 正在悬浮」
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：131 —— 寻路热路径用的名单，无依赖，靠后即可
+            /// </summary>
+            public override int ClearPriority => 131;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空悬浮名单
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// 不会丢失状态：Pawn 下次被需要时会由组件重新 Rebuild 写回；
+        /// 补丁侧查询也会复核 Pawn 是否真的在地图上，清空期间最多短暂失去寻路减免。
+        /// </summary>
+        public static void ClearAll()
+        {
+            hoverCosts.Clear();
+            staleBuffer.Clear();
+        }
+
         /// <summary>
         /// 热路径查询：该 Pawn 当前是否享受悬浮，以及生效代价
         ///
@@ -147,7 +200,14 @@ namespace QING_Traits
                 return false;
 
             if (!hoverCosts.TryGetValue(pawn, out int cachedCost))
+            {
+                // 命中率打点：本方法是寻路热路径（每格一次），
+                // 打点只是两次静态字段自增，开销可忽略，因此照常接入统计
+                CacheManagerImpl.Instance.RecordMiss();
                 return false;
+            }
+
+            CacheManagerImpl.Instance.RecordHit();
 
             // 只有「正在地图上活动」的 Pawn 才参与寻路
             // （远行队 / 已销毁 / 未生成的 Pawn 一律放行给原版逻辑）

@@ -25,10 +25,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnMood";
 
-        public override string Label => "心情值检测";
-
-        public override string Description => "检测Pawn的心情值是否在指定范围内";
-
         /// <summary>
         /// 重写缓存键：将心情值范围参数拼接到缓存键中
         /// 修复（v3.1）：原缓存仅用 "PawnMood" 作为key，导致同一Pawn在同一Tick内
@@ -55,17 +51,14 @@ namespace QING_Traits.ConditionCheckers
 
             if (moodLevel < MinMood)
             {
-                context.ResultDetail = $"心情值: {moodLevel:F1}% (低于最小值: {MinMood:F1}%)";
                 return false;
             }
 
             if (moodLevel > MaxMood)
             {
-                context.ResultDetail = $"心情值: {moodLevel:F1}% (高于最大值: {MaxMood:F1}%)";
                 return false;
             }
 
-            context.ResultDetail = $"心情值: {moodLevel:F1}%";
             return true;
         }
     }

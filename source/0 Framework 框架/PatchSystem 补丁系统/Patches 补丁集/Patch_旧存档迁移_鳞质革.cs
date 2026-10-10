@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -27,6 +28,7 @@ namespace QING_Traits.Patches
     ///   不会影响任何其它 def 的解析。
     /// </summary>
     [HarmonyPatch(typeof(BackCompatibility), nameof(BackCompatibility.BackCompatibleDefName))]
+    [QingPatchOwner("Compatibility")]
     public static class Patch_旧存档迁移_鳞质革
     {
         [HarmonyPriority(Priority.First)]

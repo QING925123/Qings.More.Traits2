@@ -43,7 +43,7 @@
 			<!-- 心灵过敏 -->
 			<li>PsychicSensitivity_-2</li>
 			<!-- 心灵失聪 -->
-			<li>ShootingAccuracy</li>
+            <li>ShootingAccuracy:-1</li>
 			<!-- 乱开枪 -->
 			<li>Nerves_2</li>
 			<!-- 意志如钢 -->
@@ -54,8 +54,10 @@
 		<defName>RimWorld_RarityList_R</defName>
 		<rarity>R</rarity>
 		<traitDefNames>
-			<li>ShootingAccuracy</li>
-			<!-- 冷枪手 -->
+
+			
+			<li>ShootingAccuracy:1</li>
+			<!-- 冷枪手（degree 1 = careful shooter） -->
 			<li>Ascetic</li>
 			<!-- 苦行者 -->
 			<li>Brawler</li>

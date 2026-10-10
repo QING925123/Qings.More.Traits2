@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>贵族子弟</label>
-				<description>[PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 获得帝国荣誉+2&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 获得帝国荣誉+2&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -15,7 +15,7 @@
 		<degreeDatas>
 			<li>
 				<label>星宇契约</label>
-				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n&lt;color=#00FF00&gt;【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;
+				<description>{PAWN_nameDef}的血液中流淌着古老的效忠誓言，中枢神经内植的帝国信标每过一定周期，帝国的星宇厅将通过松果体向在边缘世界的{PAWN_nameDef}发送效度认证，以此奖励那些为帝国尽忠的战士。那些被{PAWN_possessive}触碰过的武器总带着金色辉光，仿佛帝皇本人正在星炬彼端注视。\n\n&lt;color=#00FF00&gt;【状态】\n - 每象获得3点荣誉点数（该点数用于爵位升级）&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<PsychicSensitivity>0.15</PsychicSensitivity>
@@ -52,7 +52,7 @@
 		<degreeDatas>
 			<li>
 				<label>心灵超敏</label>
-				<description>{PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_possessive}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n&lt;color=#00FF00&gt;【状态】\n - 自然恢复精神力&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的感知像裸露的神经末梢般敏锐。{PAWN_possessive}能听见殖民者们未说出口的怨念，感知到冷藏库尸体的残存记忆，甚至在暴雨夜声称能触碰到「群星的低语」。\n\n&lt;color=#00FF00&gt;【状态】\n - 自然恢复精神力&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicSensitivity>1.75</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -82,7 +82,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能代谢</label>
-				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态&lt;/color&gt;</description>
 				<statFactors>
 					<PsychicSensitivity>1.3</PsychicSensitivity>
 					<!--心灵敏感度系数-->
@@ -127,7 +127,7 @@
 		<degreeDatas>
 			<li>
 				<label>军功贵胄</label>
-				<description>[PAWN_nameDef]出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但[PAWN_pronoun]本人，还没有任何头衔。为了证明自己[PAWN_nameDef]来到了边缘世界接受考验。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得2枚“反粒子弹头”&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但[PAWN_pronoun]本人，还没有任何头衔。为了证明自己[PAWN_nameDef]来到了边缘世界接受考验。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得2枚“反粒子弹头”&lt;/color&gt;</description>
 				<statOffsets>
 					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
 					<!--受到伤害乘数-->

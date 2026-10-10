@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 完成5个任务，踏上冒险之路 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.0.description>Complete 5 quests and set out on the road of adventure</QING_Hediff_QuestProgress.comps.0.stages.0.description>
+	<!-- EN: ✩称号 - 初出茅庐✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.0.message>✩Title - Greenhorn✩</QING_Hediff_QuestProgress.comps.0.stages.0.message>
+	<!-- EN: 完成10个任务，积累经验 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.1.description>Complete 10 quests and accumulate experience</QING_Hediff_QuestProgress.comps.0.stages.1.description>
+	<!-- EN: ✩称号 - 经验学徒✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.1.message>✩Title - Apprentice✩</QING_Hediff_QuestProgress.comps.0.stages.1.message>
+	<!-- EN: 完成15个任务，熟练应对挑战 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.2.description>Complete 15 quests and handle challenges with skill</QING_Hediff_QuestProgress.comps.0.stages.2.description>
+	<!-- EN: ✩称号 - 熟练行者✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.2.message>✩Title - Seasoned Wayfarer✩</QING_Hediff_QuestProgress.comps.0.stages.2.message>
+	<!-- EN: 完成20个任务，技巧日益精进 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.3.description>Complete 20 quests as your skills sharpen</QING_Hediff_QuestProgress.comps.0.stages.3.description>
+	<!-- EN: ✩称号 - 精进专家✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.3.message>✩Title - Master Specialist✩</QING_Hediff_QuestProgress.comps.0.stages.3.message>
+	<!-- EN: 完成25个任务，成为殖民地的主力 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.4.description>Complete 25 quests and become a mainstay of the colony</QING_Hediff_QuestProgress.comps.0.stages.4.description>
+	<!-- EN: ✩称号 - 声名远扬✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.4.message>✩Title - Renowned✩</QING_Hediff_QuestProgress.comps.0.stages.4.message>
+	<!-- EN: 完成30个任务，四海昭名 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.5.description>Complete 30 quests; your name is known in every land</QING_Hediff_QuestProgress.comps.0.stages.5.description>
+	<!-- EN: ✩称号 - 四海昭名✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.5.message>✩Title - Name Known Everywhere✩</QING_Hediff_QuestProgress.comps.0.stages.5.message>
+	<!-- EN: 完成35个任务，无人能及 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.6.description>Complete 35 quests; none can match you</QING_Hediff_QuestProgress.comps.0.stages.6.description>
+	<!-- EN: ✩称号 - 巅峰强者✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.6.message>✩Title - Peak Champion✩</QING_Hediff_QuestProgress.comps.0.stages.6.message>
+	<!-- EN: 完成40个任务，接近传奇 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.7.description>Complete 40 quests; legend draws near</QING_Hediff_QuestProgress.comps.0.stages.7.description>
+	<!-- EN: ✩称号 - 千炼之锋✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.7.message>✩Title - Thousand-Tempered Blade✩</QING_Hediff_QuestProgress.comps.0.stages.7.message>
+	<!-- EN: 完成45个任务，赢得不朽之功 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.8.description>Complete 45 quests and win undying merit</QING_Hediff_QuestProgress.comps.0.stages.8.description>
+	<!-- EN: ✩称号 - 史诗铭刻✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.8.message>✩Title - Epic Inscription✩</QING_Hediff_QuestProgress.comps.0.stages.8.message>
+	<!-- EN: 完成全部50个任务，成为不朽的主宰 -->
+	<QING_Hediff_QuestProgress.comps.0.stages.9.description>Complete all 50 quests and become an immortal sovereign</QING_Hediff_QuestProgress.comps.0.stages.9.description>
+	<!-- EN: ✩称号 - 终极形态 · 不朽主宰✩ -->
+	<QING_Hediff_QuestProgress.comps.0.stages.9.message>✩Title - Ultimate Form · Immortal Sovereign✩</QING_Hediff_QuestProgress.comps.0.stages.9.message>
+	<!-- EN: 一位不断完成任务、突破极限的冒险者，每一次冒险任务的完成都会变得更加强大，每完成5个任务获取一个新的等级称号，越强大的等级称号能够给予冒险者越多的增益。 -->
+	<QING_Hediff_QuestProgress.description>An adventurer who keeps completing quests and pushing past limits, growing stronger with every quest finished. Every 5 completed quests grants a new rank title, and the mightier the title, the greater the bonuses it gives.</QING_Hediff_QuestProgress.description>
+	<!-- EN: 任务达人 -->
+	<QING_Hediff_QuestProgress.label>Quest Virtuoso</QING_Hediff_QuestProgress.label>
+	<!-- EN: ✩称号:初出茅庐✩ -->
+	<QING_Hediff_QuestProgress.stages.0.label>✩Title: Greenhorn✩</QING_Hediff_QuestProgress.stages.0.label>
+	<!-- EN: ✩称号:经验学徒✩ -->
+	<QING_Hediff_QuestProgress.stages.1.label>✩Title: Apprentice✩</QING_Hediff_QuestProgress.stages.1.label>
+	<!-- EN: ✩称号:熟练行者✩ -->
+	<QING_Hediff_QuestProgress.stages.2.label>✩Title: Seasoned Wayfarer✩</QING_Hediff_QuestProgress.stages.2.label>
+	<!-- EN: ✩称号:精进专家✩ -->
+	<QING_Hediff_QuestProgress.stages.3.label>✩Title: Master Specialist✩</QING_Hediff_QuestProgress.stages.3.label>
+	<!-- EN: ✩称号:声名远扬✩ -->
+	<QING_Hediff_QuestProgress.stages.4.label>✩Title: Renowned✩</QING_Hediff_QuestProgress.stages.4.label>
+	<!-- EN: ✩称号:四海昭名✩ -->
+	<QING_Hediff_QuestProgress.stages.5.label>✩Title: Name Known Everywhere✩</QING_Hediff_QuestProgress.stages.5.label>
+	<!-- EN: ✩称号:巅峰强者✩ -->
+	<QING_Hediff_QuestProgress.stages.6.label>✩Title: Peak Champion✩</QING_Hediff_QuestProgress.stages.6.label>
+	<!-- EN: ✩称号:千炼之锋✩ -->
+	<QING_Hediff_QuestProgress.stages.7.label>✩Title: Thousand-Tempered Blade✩</QING_Hediff_QuestProgress.stages.7.label>
+	<!-- EN: ✩称号:史诗铭刻✩ -->
+	<QING_Hediff_QuestProgress.stages.8.label>✩Title: Epic Inscription✩</QING_Hediff_QuestProgress.stages.8.label>
+	<!-- EN: ✩称号:不朽主宰✩ -->
+	<QING_Hediff_QuestProgress.stages.9.label>✩Title: Immortal Sovereign✩</QING_Hediff_QuestProgress.stages.9.label>
+	<!-- EN: ✩称号 - 任务新星✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>✩Title - Quest Rising Star✩</QING_Hediff_QuestRewardDemo.comps.0.stages.0.message>
+	<!-- EN: ✩称号 - 任务大师✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>✩Title - Quest Master✩</QING_Hediff_QuestRewardDemo.comps.0.stages.1.message>
+	<!-- EN: ✩称号 - 传奇佣兵✩ -->
+	<QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>✩Title - Legendary Mercenary✩</QING_Hediff_QuestRewardDemo.comps.0.stages.2.message>
+	<!-- EN: 演示「组件组合 + 通用奖励」能力的示例状态：任务进度组件提供成长阶段，周期性效果组件每天发放一次治疗奖励。 -->
+	<QING_Hediff_QuestRewardDemo.description>A demonstration hediff showing the "component combination + generic rewards" capability: the quest progress component provides growth stages, and the periodic effect component grants a healing reward once per day.</QING_Hediff_QuestRewardDemo.description>
+	<!-- EN: 荣耀之路 -->
+	<QING_Hediff_QuestRewardDemo.label>Path of Glory</QING_Hediff_QuestRewardDemo.label>
+</LanguageData>

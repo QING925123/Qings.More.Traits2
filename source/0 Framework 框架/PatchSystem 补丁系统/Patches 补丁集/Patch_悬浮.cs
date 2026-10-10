@@ -1,6 +1,7 @@
 using HarmonyLib;
 using Verse;
 using Verse.AI;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -36,6 +37,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Pawn_PathFollower))]
     [HarmonyPatch(nameof(Pawn_PathFollower.GetPawnCellBaseCostOverride))]
+    [QingPatchOwner("Trait")]
     public static class Patch_悬浮_地形移动消耗
     {
         [HarmonyPostfix]

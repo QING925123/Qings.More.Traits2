@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Combat system messages (critical hit feedback, etc.) -->
+<LanguageData>
+  <!-- Floating text above the target on a ranged critical hit; {0} = actual damage dealt -->
+  <QING_Combat_CriticalHit>CRIT! {0}</QING_Combat_CriticalHit>
+</LanguageData>

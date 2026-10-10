@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -10,6 +11,7 @@ namespace QING_Traits
     /// Harmony补丁：为巧夺天工特性添加制作品质+1效果
     /// </summary>
     [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+    [QingPatchOwner("Trait")]
     internal static class 巧夺天工效果
     {
         /// <summary>

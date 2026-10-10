@@ -42,10 +42,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnColonist";
 
-        public override string Label => "殖民者检测";
-
-        public override string Description => "检测Pawn是否为殖民者或囚犯";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -58,7 +54,6 @@ namespace QING_Traits.ConditionCheckers
                 case ColonistCheckMode.IsColonist:
                     if (context.Pawn.IsColonist)
                     {
-                        context.ResultDetail = "Pawn是殖民者";
                         return true;
                     }
                     return false;
@@ -66,7 +61,6 @@ namespace QING_Traits.ConditionCheckers
                 case ColonistCheckMode.IsNotColonist:
                     if (!context.Pawn.IsColonist)
                     {
-                        context.ResultDetail = "Pawn不是殖民者";
                         return true;
                     }
                     return false;
@@ -74,7 +68,6 @@ namespace QING_Traits.ConditionCheckers
                 case ColonistCheckMode.IsPrisoner:
                     if (context.Pawn.IsPrisoner)
                     {
-                        context.ResultDetail = "Pawn是囚犯";
                         return true;
                     }
                     return false;
@@ -82,7 +75,6 @@ namespace QING_Traits.ConditionCheckers
                 case ColonistCheckMode.IsNotPrisoner:
                     if (!context.Pawn.IsPrisoner)
                     {
-                        context.ResultDetail = "Pawn不是囚犯";
                         return true;
                     }
                     return false;

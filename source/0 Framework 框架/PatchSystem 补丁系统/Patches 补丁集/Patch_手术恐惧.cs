@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
     [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+    [QingPatchOwner("Trait")]
     public static class Patch_GenRecipe_MakeRecipeProducts
     {
         [HarmonyPostfix]

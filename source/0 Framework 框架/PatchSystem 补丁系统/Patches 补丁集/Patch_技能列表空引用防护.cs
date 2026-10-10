@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -52,6 +53,7 @@ namespace QING_Traits
         /// 覆盖：AllAbilitiesForReading 缓存合并、AbilitiesTick、GetGizmos、角色卡片等所有经过 getter 的路径
         /// </summary>
         [HarmonyPatch(typeof(Pawn_AbilityTracker), "get_AllAbilitiesForReading")]
+        [QingPatchOwner("Core")]
         private static class AllAbilitiesForReading_Prefix_Patch
         {
             [HarmonyPrefix]
@@ -66,6 +68,7 @@ namespace QING_Traits
         /// 后缀：清理合并缓存中的 null（防御 hediff/装备/服装/变异/爵位/思想体系等来源混入的 null）
         /// </summary>
         [HarmonyPatch(typeof(Pawn_AbilityTracker), "get_AllAbilitiesForReading")]
+        [QingPatchOwner("Core")]
         private static class AllAbilitiesForReading_Postfix_Patch
         {
             [HarmonyPostfix]
@@ -80,6 +83,7 @@ namespace QING_Traits
         /// 前缀：GetAbility(includeTemporary=false) 会直接遍历 abilities 列表而不经过 getter，需单独清理
         /// </summary>
         [HarmonyPatch(typeof(Pawn_AbilityTracker), "GetAbility")]
+        [QingPatchOwner("Core")]
         private static class GetAbility_Prefix_Patch
         {
             [HarmonyPrefix]
@@ -98,6 +102,7 @@ namespace QING_Traits
         /// 这里吞掉该异常并清理 null，保证存档加载正常完成，运行期由其余补丁持续自愈。
         /// </summary>
         [HarmonyPatch(typeof(Pawn_AbilityTracker), "ExposeData")]
+        [QingPatchOwner("Core")]
         private static class ExposeData_Finalizer_Patch
         {
             [HarmonyFinalizer]

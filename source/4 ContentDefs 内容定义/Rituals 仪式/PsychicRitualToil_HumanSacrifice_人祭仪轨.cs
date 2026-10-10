@@ -91,7 +91,11 @@ namespace QING_Traits
 
             // 6. 生成白银（在目标位置）
             IntVec3 spawnPos = sacrificeTarget.Spawned ? sacrificeTarget.Position : map.Center;
-            SpawnSilver(spawnPos, map, silverAmount);
+            Thing spawnedSilver = SpawnSilver(spawnPos, map, silverAmount);
+
+            // 6.5 发送可点击跳转到白银位置的提示消息
+            //    —— 放在生成之后、处死之前，确保即使后续步骤抛异常，这条提示也已经发出
+            SendSilverSpawnedMessage(spawnedSilver, silverAmount);
 
             // 7. 处死被献祭者
             KillSacrificeTarget(sacrificeTarget, invoker);
@@ -122,15 +126,45 @@ namespace QING_Traits
 
         /// <summary>
         /// 生成白银
+        ///
+        /// 使用 ThingPlaceMode.Near，白银会落在指定点附近的空格；
+        /// 若附近已有银堆，stackCount 会被合并进去，因此这里返回
+        /// 实际落地的堆叠（out resultingThing），供后续提示消息定位使用。
         /// </summary>
-        private void SpawnSilver(IntVec3 position, Map map, int amount)
+        /// <returns>实际落地的白银堆叠；生成失败返回 null</returns>
+        private Thing SpawnSilver(IntVec3 position, Map map, int amount)
         {
-            if (amount <= 0) return;
+            if (amount <= 0) return null;
 
             Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = amount;
 
-            GenPlace.TryPlaceThing(silver, position, map, ThingPlaceMode.Near);
+            if (GenPlace.TryPlaceThing(silver, position, map, ThingPlaceMode.Near, out Thing resultingThing))
+            {
+                return resultingThing;
+            }
+
+            LogUtil.Warning($"[QING_Traits] 献祭白银生成失败: 数量{amount}, 位置{position}");
+            return null;
+        }
+
+        /// <summary>
+        /// 发送「白银已降临」的可点击提示消息
+        ///
+        /// 消息自带 LookTargets 指向实际落地的白银，
+        /// 玩家点击消息即可把镜头跳转并高亮到白银位置，避免找不到物品。
+        /// </summary>
+        /// <param name="silver">实际落地的白银堆叠（可能为 null）</param>
+        /// <param name="amount">白银数量（仅用于文案显示）</param>
+        private void SendSilverSpawnedMessage(Thing silver, int amount)
+        {
+            // 白银无效或未落图时静默跳过，避免生成指向无效目标的空消息
+            if (silver == null || !silver.Spawned) return;
+
+            Messages.Message(
+                "QING_SacrificeSilverSpawned".Translate(amount.ToString()),
+                new LookTargets(silver),
+                MessageTypeDefOf.PositiveEvent);
         }
 
         /// <summary>
@@ -251,8 +285,10 @@ namespace QING_Traits
 
                     try
                     {
-                        QING_TraitRewardExecutor.ExecuteRewardList(config.rewards, victim, organizer, map, 0f, allRitualParticipants);
-                        QING_TraitRewardExecutor.SendNotification(config.messageText, config.messageType, victim, config.letterTitleKey, config.letterTextKey);
+                        // 收集本次奖励实际生成的物品，用于把通知定位到物品位置
+                        var spawnedItems = new List<Thing>();
+                        QING_TraitRewardExecutor.ExecuteRewardList(config.rewards, victim, organizer, map, 0f, allRitualParticipants, null, spawnedItems);
+                        QING_TraitRewardExecutor.SendNotification(config.messageText, config.messageType, victim, config.letterTitleKey, config.letterTextKey, null, spawnedItems);
                     }
                     catch (Exception ex)
                     {

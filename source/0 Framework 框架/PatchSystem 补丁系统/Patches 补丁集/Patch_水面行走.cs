@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -125,6 +126,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Pawn))]
     [HarmonyPatch(nameof(Pawn.WaterCellCost), MethodType.Getter)]
+    [QingPatchOwner("Trait")]
     public static class Patch_水面行走_原版水格代价通道
     {
         [HarmonyPostfix]
@@ -153,6 +155,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Pawn_PathFollower))]
     [HarmonyPatch(nameof(Pawn_PathFollower.GetPawnCellBaseCostOverride))]
+    [QingPatchOwner("Trait")]
     public static class Patch_水面行走_逐格移动耗时
     {
         [HarmonyPostfix]
@@ -189,6 +192,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Pawn_MindState))]
     [HarmonyPatch("CanGainGainThoughtNow")]
+    [QingPatchOwner("Trait")]
     public static class Patch_水面行走_湿身心情免疫
     {
         [HarmonyPrefix]

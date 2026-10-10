@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using Verse;
 using HarmonyLib;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -34,8 +35,28 @@ namespace QING_Traits
         /// <summary>护盾条冷却纹理</summary>
         private static readonly Texture2D ShieldCooldownTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.6f, 0.2f, 0.2f, 0.8f));
         
-        /// <summary>纹理缓存</summary>
+        /// <summary>
+        /// 纹理缓存（Key = 颜色）
+        ///
+        /// 为什么需要：SolidColorMaterials.NewSolidColorTexture 每次都会 new 一个 Texture2D（2×2）并 Apply，
+        /// 护盾条是每帧绘制的 GUI，直接在绘制里调用会持续产生纹理对象。
+        ///
+        /// 键必须是「有限集合」：
+        ///   · uiFillColor / uiBackgroundColor 来自护盾 Def → 每种 Def 一个值，天然有限；
+        ///   · 填充色的亮度随护盾能量**连续**变化，所以在 GetFillTexture 里先把亮度量化到固定档位 ——
+        ///     否则每个能量值都会生成一个新键、新纹理，长时间游玩后缓存无界增长（这是修复前的真实问题）。
+        ///
+        /// 为什么丢弃时不 Destroy：这些纹理会在 GUI.DrawTexture 中即时使用，
+        /// 销毁正在绘制的纹理会触发 Unity 错误；2×2 纹理成本极低，
+        /// 所以只做「容量护栏 + 整体丢弃」，把回收交给 GC / Unity 在安全时机处理。
+        /// </summary>
         private static readonly Dictionary<Color, Texture2D> textureCache = [];
+
+        /// <summary>纹理缓存容量上限：正常玩法远达不到，仅作防止无界增长的护栏</summary>
+        private const int TextureCacheLimit = 256;
+
+        /// <summary>填充色亮度量化档数：把连续的能量值映射到有限档位，保证缓存键有界</summary>
+        private const int FillBrightnessSteps = 32;
 
         /// <summary>
         /// 护盾条Gizmo的构造函数
@@ -46,7 +67,12 @@ namespace QING_Traits
         {
             this.shieldHediff = shieldHediff;
             this.pawn = pawn;
-            this.Order = 10f + (shieldHediff.Label.GetHashCode() % 100) * 0.1f;
+            // 【阶段四修复】排序抖动原先用 shieldHediff.Label.GetHashCode()：
+            // 字符串哈希在不同运行时 / 进程间不保证一致，联机两端同一条护盾条的图标顺序会不同
+            // （纯视觉、不影响游戏状态，但会让两端 HUD 看起来不一样）。
+            // 改用跨进程稳定的 DeterministicStringHash，并用位掩码取非负 ——
+            // 原写法 % 100 碰到负哈希会得到负数，把图标排到最前面；顺带收敛到 [10, 20) 区间内。
+            this.Order = 10f + (MPSafeRandom.DeterministicStringHash(shieldHediff.Label) & 0x7FFFFFFF) % 100 * 0.1f;
             UpdateCache();
         }
 
@@ -147,7 +173,8 @@ namespace QING_Traits
                 // 绘制冷却文本
                 Text.Font = GameFont.Tiny;
                 Text.Anchor = TextAnchor.MiddleCenter;
-                string cooldownText = "冷却中";
+                // 玩家可见：护盾条上的冷却提示，走 Keyed 翻译 key
+                string cooldownText = "QING_Gizmo_ShieldCooldown".Translate();
                 GUI.color = Color.black;
                 Vector2[] offsets =
                 [
@@ -207,7 +234,10 @@ namespace QING_Traits
             }
 
             Color fillColor = shieldHediff.Props.uiFillColor;
+            // 亮度随能量连续变化，必须先量化成有限档位 ——
+            // 否则 Color 作缓存键会为每一个能量值生成一张新纹理，缓存无界增长
             float brightness = 0.6f + energyPercent * 0.4f;
+            brightness = Mathf.Round(brightness * FillBrightnessSteps) / FillBrightnessSteps;
             fillColor.r = Mathf.Min(1f, fillColor.r * brightness);
             fillColor.g = Mathf.Min(1f, fillColor.g * brightness);
             fillColor.b = Mathf.Min(1f, fillColor.b * brightness);
@@ -223,6 +253,13 @@ namespace QING_Traits
             if (textureCache.TryGetValue(color, out Texture2D cachedTexture))
             {
                 return cachedTexture;
+            }
+
+            // 容量护栏：填充色已量化，正常玩法到不了上限；
+            // 万一触发，说明又出现了「连续颜色」的调用点，此时整体丢弃重建，避免无界增长
+            if (textureCache.Count >= TextureCacheLimit)
+            {
+                textureCache.Clear();
             }
 
             Texture2D newTexture = SolidColorMaterials.NewSolidColorTexture(color);
@@ -300,6 +337,7 @@ namespace QING_Traits
     /// 护盾HUD补丁：为Pawn添加护盾条Gizmo
     /// </summary>
     [HarmonyPatch(typeof(Pawn), "GetGizmos")]
+    [QingPatchOwner("Shield")]
     public static class ShieldGizmoPatch
     {
         /// <summary>

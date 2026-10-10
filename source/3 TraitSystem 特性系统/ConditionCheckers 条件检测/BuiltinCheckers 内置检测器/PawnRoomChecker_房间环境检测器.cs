@@ -48,7 +48,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnRoom_" + CheckMode.ToString() + (TargetRoomStatDef?.defName ?? "");
 
-        public override string Label => $"房间检测: {CheckMode}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -90,7 +89,6 @@ namespace QING_Traits.ConditionCheckers
                 // 检测低于最小值
                 if (statValue < MinValue)
                 {
-                    context.ResultDetail = $"Room: {room.Role?.label ?? "未知"}, {TargetRoomStatDef.label}: {statValue:F1} < {MinValue:F1}";
                     return true;
                 }
                 return false;
@@ -99,7 +97,6 @@ namespace QING_Traits.ConditionCheckers
             // 检测在范围内
             if (statValue >= MinValue && statValue <= MaxValue)
             {
-                context.ResultDetail = $"Room: {room.Role?.label ?? "未知"}, {TargetRoomStatDef.label}: {statValue:F1}";
                 return true;
             }
 
@@ -131,12 +128,10 @@ namespace QING_Traits.ConditionCheckers
                 // ✅ 找到第一个匹配的地形立即返回，无需遍历全部格子
                 if (terrain != null && (terrain.IsWater || terrain.IsSoil))
                 {
-                    context.ResultDetail = $"潮湿房间: {room.Role?.label ?? "未知"} - 检测到水或土壤地形";
                     return true;
                 }
             }
 
-            context.ResultDetail = $"房间: {room.Role?.label ?? "未知"} - 干燥";
             return false;
         }
 
@@ -219,11 +214,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (averageLighting < MinAverageLighting)
             {
-                context.ResultDetail = $"房间光照不足: {room.Role?.label ?? "未知"}, 平均光照: {averageLighting:F2} < 阈值: {MinAverageLighting:F2}";
                 return true;
             }
 
-            context.ResultDetail = $"房间光照充足: {room.Role?.label ?? "未知"}, 平均光照: {averageLighting:F2}";
             return false;
         }
     }

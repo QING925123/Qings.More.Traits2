@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -108,6 +109,7 @@ namespace QING_Traits.Patches
             typeof(Thought_Memory),
             typeof(Pawn)
         ])]
+        [QingPatchOwner("Trait")]
         public static class MemoryThoughtHandler_TryGainMemory_ImmunityPatch
         {
             [HarmonyPrefix]
@@ -152,6 +154,7 @@ namespace QING_Traits.Patches
             typeof(Thought_Memory),
             typeof(Pawn)
         ])]
+        [QingPatchOwner("Trait")]
         public static class MemoryThoughtHandler_TryGainMemory_DurationPatch
         {
             [HarmonyPostfix]

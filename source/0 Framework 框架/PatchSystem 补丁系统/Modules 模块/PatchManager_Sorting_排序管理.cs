@@ -3,6 +3,7 @@ using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Verse;
 
 namespace QING_Traits.PatchSystem.Sorting
@@ -14,7 +15,11 @@ namespace QING_Traits.PatchSystem.Sorting
     public class PatchManager_Sorting_排序管理 : IPatchModule
     {
         public string ModuleName => "Sorting";
-        public string ModuleDescription => "处理排序相关事件，包括特性排序等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
         public void Patch(Harmony harmony)
         {
@@ -24,48 +29,33 @@ namespace QING_Traits.PatchSystem.Sorting
 
         public void Unpatch(Harmony harmony)
         {
-            // 移除特性排序补丁
-            harmony.Unpatch(
-                AccessTools.Method(typeof(PawnGenerator), "GenerateTraits"),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-        }
+            // 移除特性排序补丁。
+            // 补丁实际打在原版 CharacterCardUtility.DrawCharacterCard 上（实现见 Patches 补丁集\Patch_特性排序.cs），
+            // 该类型来自原版程序集，用 TypeByName 取；取不到就静默跳过，不发无谓的警告。
+            Type characterCardUtilityType = AccessTools.TypeByName("CharacterCardUtility");
+            MethodInfo targetMethod = characterCardUtilityType == null
+                ? null
+                : AccessTools.Method(characterCardUtilityType, "DrawCharacterCard");
 
-        /// <summary>
-        /// 补丁：特性排序
-        /// </summary>
-        public static class TraitSortingPatch
-        {
-            public static void Initialize(Harmony harmony)
+            if (targetMethod == null)
             {
-                harmony.Patch(
-                    AccessTools.Method(typeof(PawnGenerator), "GenerateTraits"),
-                    postfix: new HarmonyMethod(typeof(TraitSortingPatch), nameof(Postfix))
-                );
+                return;
             }
 
-            public static void Postfix(Pawn pawn)
-            {
-                if (pawn == null || pawn.story == null || pawn.story.traits == null)
-                {
-                    return;
-                }
+            harmony.Unpatch(targetMethod, HarmonyPatchType.Postfix, harmony.Id);
 
-                // 对特性进行排序
-                List<global::RimWorld.Trait> traits = pawn.story.traits.allTraits;
-                if (traits.Count > 1)
-                {
-                    // 按特性定义名称排序
-                    traits.Sort((a, b) => 
-                    {
-                        if (a == null || b == null || a.def == null || b.def == null)
-                        {
-                            return 0;
-                        }
-                        return a.def.defName.CompareTo(b.def.defName);
-                    });
-                }
+            // 移除特性稳定排序补丁（打在 TraitSet.TraitsSorted getter 上）
+            MethodInfo traitsSortedGetter = AccessTools.PropertyGetter(typeof(TraitSet), "TraitsSorted");
+            if (traitsSortedGetter != null)
+            {
+                harmony.Unpatch(traitsSortedGetter, HarmonyPatchType.Postfix, harmony.Id);
+            }
+
+            // 移除新特性物理补入补丁（打在 TraitSet.GainTrait 上）
+            MethodInfo gainTraitMethod = AccessTools.Method(typeof(TraitSet), "GainTrait");
+            if (gainTraitMethod != null)
+            {
+                harmony.Unpatch(gainTraitMethod, HarmonyPatchType.Postfix, harmony.Id);
             }
         }
     }

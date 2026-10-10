@@ -1,0 +1,93 @@
+# 批 7：HediffDefs 3 个文件（89 条）
+#   QING_LimitDamage(23) QING_OtherComps(29) QING_QuestProgress(37)
+# 格式：翻译键 <TAB> 英文译文  ；# 开头为注释
+
+QING_Hediff_Berserker.comps.1.moteTextMin	Min damage cap 4
+QING_Hediff_Berserker.description	The berserker bloodline awakens, greatly increasing melee damage dealt - while damage taken never falls below 4.
+QING_Hediff_Berserker.label	Berserker Sigil
+QING_Hediff_ChitinShell.comps.0.moteTextMax	Chitin shell damage cap: 6
+QING_Hediff_ChitinShell.description	Insect chitin covers the body - thick, with the oily sheen peculiar to insect shells. But the shell is not invincible: once it takes too much it needs time to harden again, and until then [PAWN_pronoun] is very hard to put down. Fire is the exception - this stuff conducts heat faster than you'd think.
+QING_Hediff_ChitinShell.label	Chitin Shell
+QING_Hediff_DefenseRune.comps.0.moteTextChargeRecovery	Rune +1
+QING_Hediff_DefenseRune.comps.0.moteTextMax	Rune damage cap: 7
+QING_Hediff_DefenseRune.description	An ancient rune engraved inside the wrist. When attacked, the rune suppresses incoming damage to within 7 points, and up to 6 charges of rune power can accumulate. Every 2 hours one rune repairs itself (repair halts while on cooldown).
+QING_Hediff_DefenseRune.label	Defense Rune
+QING_Hediff_Fragile.description	The body is extremely fragile, seemingly on the verge of collapse.
+QING_Hediff_Fragile.label	Fragile
+QING_Hediff_InsectMolt.comps.0.moteTextMax	Insect molt damage cap: 3
+QING_Hediff_InsectMolt.description	An insectile epidermis that stays active for life; this slow renewal keeps the owner's skin in perfect condition every day.
+QING_Hediff_InsectMolt.label	Insect Molt
+QING_Hediff_OdeFlame.comps.0.moteTextMax	Ode of Flame!
+QING_Hediff_OdeFlame.description	The ancient Ode of Flame commands fire spirits to help the bearer, suppressing heavy blows to below 12 points. At the same time, the ode reflects the suppressed damage back at the attacker as burning energy - the harder the blow, the fiercer the backlash.
+QING_Hediff_OdeFlame.label	Ode of Flame
+QING_Hediff_ScatteredStardust.description	Scattered stardust guards the host. Every time it intercepts damage for the host, a grain of stardust condenses; the stardust accumulates, and every 5 grains condense into 1 layer that strengthens the host - but it also slowly dissipates over time.
+QING_Hediff_ScatteredStardust.label	Scattered Stardust
+QING_Hediff_SoulPossession.comps.0.moteTextMax	Soul Ward!
+QING_Hediff_SoulPossession.description	Once the spirit is roused, it can form a link with its kin - letting the one it possesses gain great power.
+QING_Hediff_SoulPossession.label	Soul Possession
+Hediff_Extreme_overclocking.description	Overclocks a mechanoid's core, granting +1000% global work speed. The mechanoid is destroyed when the effect ends.
+Hediff_Extreme_overclocking.label	Extreme Overclocking
+QING_AcidErosion.description	Strong acid is eroding body tissue, dealing continuous damage and gradually destroying armour (apparel). Death follows after some time.
+QING_AcidErosion.label	Acid Erosion
+QING_AcidErosion.stages.0.label	Minor Acid Erosion
+QING_AcidErosion.stages.1.label	Moderate Acid Erosion
+QING_AcidErosion.stages.2.label	Severe Acid Erosion
+QING_CloneDuration.description	This is a temporary clone that will perish after some time.
+QING_CloneDuration.label	Clone Present
+QING_CrystalShield.description	A temporary crystalline energy structure clings to the body's surface. This shield does not absorb damage the way conventional energy barriers do; its mechanism is this - when the bearer takes physical or energy damage, the shield releases stimulated crystallised particles directly into the wound, spending its own stored special energy to temporarily "freeze" and stabilise the injury, preventing tissue from breaking down further.\n\nWhen the shield's energy finally runs out, every temporarily crystallised wound releases a synchronised, directed burst of energy, triggering a controlled, high-intensity biological stimulus that drives the wound through basic tissue reconstruction and healing in an instant. The process is violent and enormously costly, and usually works only once.	HediffDefs\QING_OtherComps.xml
+QING_CrystalShield.label	Crystal Shield
+QING_InsightDetection.description	Keen insight that perceives the truth hidden beneath appearances.
+QING_InsightDetection.label	Insight
+QING_ProjectileReflection.description	A special energy field clinging to the body, capable of bouncing ordinary projectiles fired at the bearer back at the attacker. Reflected projectiles treat the original bearer as the shooter, with a configurable damage multiplier.
+QING_ProjectileReflection.label	Projectile Reflection Field
+QING_SlaveMasterDominance.description	Gains a dominance bonus based on the number of slave drivers in the colony.
+QING_SlaveMasterDominance.label	Slave Mastery
+QING_SlaveMasterDominance.stages.0.label	No Dominance
+QING_SlaveMasterDominance.stages.1.label	Basic Dominance
+QING_SlaveMasterDominance.stages.2.label	Intermediate Dominance
+QING_SlaveMasterDominance.stages.3.label	Advanced Dominance
+QING_SlaveMasterDominance.stages.4.label	Expert Dominance
+QING_SlaveMasterDominance.stages.5.label	Total Dominance
+QING_TitanStrength.description	Through extraordinary weight training, the character has gained titan-like strength. The heavier the load, the greater the strength. (One level per 30kg carried)
+QING_TitanStrength.label	Titan Strength
+QING_TitanStrength.stages.0.label	Titan Strength I
+QING_TitanStrength.stages.1.label	Titan Strength II
+QING_TitanStrength.stages.2.label	Titan Strength III
+QING_TitanStrength.stages.3.label	Titan Strength IV
+QING_Hediff_QuestProgress.comps.0.stages.0.description	Complete 5 quests and set out on the road of adventure
+QING_Hediff_QuestProgress.comps.0.stages.0.message	✩Title - Greenhorn✩
+QING_Hediff_QuestProgress.comps.0.stages.1.description	Complete 10 quests and accumulate experience
+QING_Hediff_QuestProgress.comps.0.stages.1.message	✩Title - Apprentice✩
+QING_Hediff_QuestProgress.comps.0.stages.2.description	Complete 15 quests and handle challenges with skill
+QING_Hediff_QuestProgress.comps.0.stages.2.message	✩Title - Seasoned Wayfarer✩
+QING_Hediff_QuestProgress.comps.0.stages.3.description	Complete 20 quests as your skills sharpen
+QING_Hediff_QuestProgress.comps.0.stages.3.message	✩Title - Master Specialist✩
+QING_Hediff_QuestProgress.comps.0.stages.4.description	Complete 25 quests and become a mainstay of the colony
+QING_Hediff_QuestProgress.comps.0.stages.4.message	✩Title - Renowned✩
+QING_Hediff_QuestProgress.comps.0.stages.5.description	Complete 30 quests; your name is known in every land
+QING_Hediff_QuestProgress.comps.0.stages.5.message	✩Title - Name Known Everywhere✩
+QING_Hediff_QuestProgress.comps.0.stages.6.description	Complete 35 quests; none can match you
+QING_Hediff_QuestProgress.comps.0.stages.6.message	✩Title - Peak Champion✩
+QING_Hediff_QuestProgress.comps.0.stages.7.description	Complete 40 quests; legend draws near
+QING_Hediff_QuestProgress.comps.0.stages.7.message	✩Title - Thousand-Tempered Blade✩
+QING_Hediff_QuestProgress.comps.0.stages.8.description	Complete 45 quests and win undying merit
+QING_Hediff_QuestProgress.comps.0.stages.8.message	✩Title - Epic Inscription✩
+QING_Hediff_QuestProgress.comps.0.stages.9.description	Complete all 50 quests and become an immortal sovereign
+QING_Hediff_QuestProgress.comps.0.stages.9.message	✩Title - Ultimate Form · Immortal Sovereign✩
+QING_Hediff_QuestProgress.description	An adventurer who keeps completing quests and pushing past limits, growing stronger with every quest finished. Every 5 completed quests grants a new rank title, and the mightier the title, the greater the bonuses it gives.
+QING_Hediff_QuestProgress.label	Quest Virtuoso
+QING_Hediff_QuestProgress.stages.0.label	✩Title: Greenhorn✩
+QING_Hediff_QuestProgress.stages.1.label	✩Title: Apprentice✩
+QING_Hediff_QuestProgress.stages.2.label	✩Title: Seasoned Wayfarer✩
+QING_Hediff_QuestProgress.stages.3.label	✩Title: Master Specialist✩
+QING_Hediff_QuestProgress.stages.4.label	✩Title: Renowned✩
+QING_Hediff_QuestProgress.stages.5.label	✩Title: Name Known Everywhere✩
+QING_Hediff_QuestProgress.stages.6.label	✩Title: Peak Champion✩
+QING_Hediff_QuestProgress.stages.7.label	✩Title: Thousand-Tempered Blade✩
+QING_Hediff_QuestProgress.stages.8.label	✩Title: Epic Inscription✩
+QING_Hediff_QuestProgress.stages.9.label	✩Title: Immortal Sovereign✩
+QING_Hediff_QuestRewardDemo.comps.0.stages.0.message	✩Title - Quest Rising Star✩
+QING_Hediff_QuestRewardDemo.comps.0.stages.1.message	✩Title - Quest Master✩
+QING_Hediff_QuestRewardDemo.comps.0.stages.2.message	✩Title - Legendary Mercenary✩
+QING_Hediff_QuestRewardDemo.description	A demonstration hediff showing the "component combination + generic rewards" capability: the quest progress component provides growth stages, and the periodic effect component grants a healing reward once per day.
+QING_Hediff_QuestRewardDemo.label	Path of Glory

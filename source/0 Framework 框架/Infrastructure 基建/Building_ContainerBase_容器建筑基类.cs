@@ -244,7 +244,7 @@ namespace QING_Traits
         /// 1. 获取当前受试者引用
         /// 2. 调用 GenerateProducts() 让子类决定产物
         /// 3. 尝试通过 TryStoreToAdjacent() 存入相邻建筑
-        /// 4. 若无法存入则放置在交互格
+        /// 4. 若无法存入则放置在建筑所在格（ThingPlaceMode.Near 会自动向外寻找合法落点）
         /// 5. 触发 OnProcessingCompleted() 事件钩子
         /// 6. finally块中确保执行 CleanupAfterProcessing() 清理
         /// </summary>
@@ -265,7 +265,10 @@ namespace QING_Traits
                     {
                         foreach (Thing product in products)
                         {
-                            GenPlace.TryPlaceThing(product, this.InteractionCell, this.Map, ThingPlaceMode.Near);
+                            // 注意：容器建筑已移除 def 级"操作点"（hasInteractionCell=false），
+                            // 此时 InteractionCell 会返回 IntVec3.Invalid，不能再用作落点。
+                            // 这里改用建筑自身所在格，ThingPlaceMode.Near 会从该格向外搜索合法落点。
+                            GenPlace.TryPlaceThing(product, this.Position, this.Map, ThingPlaceMode.Near);
                         }
                     }
                 }
@@ -279,7 +282,7 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 弹出容器内所有内容到交互格
+        /// 弹出容器内所有内容到建筑周边空地
         /// 同时重置处理状态
         /// 
         /// 对于持续运行模式的建筑（如发电机），这是手动停止运行的方式
@@ -289,7 +292,10 @@ namespace QING_Traits
             // 在弹出前允许子类执行清理逻辑（如移除Hediff、应用惩罚等）
             OnBeforeEject();
 
-            innerContainer.TryDropAll(this.InteractionCell, this.Map, ThingPlaceMode.Near);
+            // 注意：容器建筑已移除 def 级"操作点"，InteractionCell 会返回 IntVec3.Invalid，
+            // 因此改用建筑自身所在格；ThingPlaceMode.Near 会自动向外寻找可放置的空地，
+            // 保证"弹出"按钮始终有效，绝不会出现小人被永久困在容器内的情况。
+            innerContainer.TryDropAll(this.Position, this.Map, ThingPlaceMode.Near);
             isProcessing = false;
             ticksRemaining = -1;
             selectedPawn = null;

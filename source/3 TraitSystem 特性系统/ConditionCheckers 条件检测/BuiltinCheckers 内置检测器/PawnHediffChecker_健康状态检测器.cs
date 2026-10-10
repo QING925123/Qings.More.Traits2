@@ -31,7 +31,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnHediff_" + (TargetHediffDef?.defName ?? "Unknown");
 
-        public override string Label => $"健康检测: {TargetHediffDef?.label ?? "未知"}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -65,7 +64,6 @@ namespace QING_Traits.ConditionCheckers
             if (MaxSeverity > 0 && hediff.Severity > MaxSeverity)
                 return false;
 
-            context.ResultDetail = $"Hediff: {TargetHediffDef.label}, 严重度: {hediff.Severity:F2}";
             return true;
         }
     }

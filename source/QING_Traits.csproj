@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -130,6 +130,7 @@
     <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_BioGenerator_生体发电机.cs" />
     <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_ResonanceFieldGenerator_共鸣发生器.cs" />
     <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_TraitTradeStation_数据贸易通讯台.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_TraitMonitorConsole_特性监视控制台.cs" />
     <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_IndustrialNutrientTank_工业营养仓.cs" />
     <Compile Include="4 ContentDefs 内容定义\Buildings 建筑\Building_IndexGeneBank_索引型基因库.cs" />
 
@@ -155,8 +156,10 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\BodyPartHealthFactorCache_部位血量缓存.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\CacheRegistry_缓存注册中心.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\CacheScope_缓存作用域.cs" />
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\GlobalBondScanCache_羁绊全局扫描缓存.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\ICacheManager_缓存管理器接口.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\QingCacheManagerBase_缓存管理器基类.cs" />
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\TraitCache_通用特性缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -185,6 +188,8 @@
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_YQ_元气管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_CSYJManager_创伤应激管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_BJ_执念管理器.cs" />
+    <!-- 特性监视控制台 - 角色标记（存档级） -->
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PawnMark_角色标记管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -220,9 +225,11 @@
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnLocationChecker_位置检测器.cs" />
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMechanitorChecker_机械师检测器.cs" />
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMentalStateChecker_精神状态检测器.cs" />
-    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_AnimalFearPanic_动物恐惧恐慌.cs" />
-    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_CombatPanic_战斗恐慌.cs" />
-    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_EntityFearPanic_实体恐惧恐慌.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\PanicThreatDetector_恐慌威胁检测器.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\PanicProfile_恐慌配置项.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\PanicProfileRegistry_恐慌注册表.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalState_QingPanic_通用恐慌状态.cs" />
+    <Compile Include="4 ContentDefs 内容定义\MentalStates 精神状态\MentalStateWorker_QingPanic_通用恐慌工作器.cs" />
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMetalhorrorChecker_金属怪形检测器.cs" />
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMoodChecker_心情值检测器.cs" />
     <Compile Include="3 TraitSystem 特性系统\ConditionCheckers 条件检测\BuiltinCheckers 内置检测器\PawnMountainChecker_山脉检测器.cs" />
@@ -259,6 +266,10 @@
 
     <!-- Core/PatchSystem -->
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\IPatchModule_补丁模块接口.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PatchFallbackChannel_分线通道.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\QingPatchOwner_补丁归属标注.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PatchOwnershipAuditor_补丁归属审计器.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PatchAssembler_补丁装配器.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\PatchRegistry_补丁注册中心.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Apparel_装备管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Combat_战斗管理.cs" />
@@ -266,6 +277,9 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Crafting_制作管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs" />
     <Compile Include="0 Framework 框架\EventBus 事件总线\EventManager_语义事件总线.cs" />
+    <Compile Include="0 Framework 框架\EventBus 事件总线\PawnCounterEvent_计数事件.cs" />
+    <Compile Include="0 Framework 框架\EventBus 事件总线\Qing_EventDispatch_事件派发助手.cs" />
+    <Compile Include="0 Framework 框架\EventBus 事件总线\Qing_EventCounterCache_计数器查找缓存.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Kill_击杀管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Message_消息管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Need_需求管理.cs" />
@@ -399,6 +413,7 @@
     <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_TraitMutation_特性突变剂.cs" />
     <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_ArchotechTraitsAccess_超凡特性提取剂.cs" />
     <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_GlossaryBook_词条手册.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Items 物品\Item_MolecularReassemblyGun_分子重组枪.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- JobDrivers 工作驱动 -->
@@ -437,6 +452,8 @@
     <!-- Patches 补丁 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_事件监听器.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_TraitMonitorConsoleHotkey_监视控制台快捷键.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_TraitTradeStationHotkey_数据贸易通讯台快捷键.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_仪式效果钩子.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_任务结束.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_职位晋升钩子.cs" />
@@ -456,6 +473,8 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性排序.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性遗传.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_生体发电机输出.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_殖民者栏隐藏容器角色.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_容器建筑任意方向进入.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_精神状态免疫.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_肉仆.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_自然之灵羁绊.cs" />
@@ -478,6 +497,10 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_EnhancePrisoner_增强囚犯.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_GetFaction_Advanced_高级派系选择.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestTraitGrantUtility_任务特性赋予工具.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QING_GuardTeamDef_护卫队伍配置.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_Root_ProtectVIP_保护贵宾根节点.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_MakeRaidLord_按策略建袭击Lord.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- SiteGenSteps 地图生成步骤（任务阵地） -->
@@ -514,6 +537,7 @@
     <Compile Include="6 Bootstrap 启动\ModSettings_AuthorNote_作者说明.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_General_通用设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Helpers_设置辅助.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Cache_缓存统计.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Other_其他设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_模组设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Data_特性设置数据类.cs" />
@@ -586,6 +610,10 @@
     <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityExtension_稀有度扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityDefCache_稀有度缓存.cs" />
 
+    <!-- ─────────────── 特性兼容标签（解锁来源） ─────────────── -->
+    <Compile Include="3 TraitSystem 特性系统\CompatTag 兼容标签\CompatTagExtension_兼容标签扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\CompatTag 兼容标签\TraitCompatTagInjector_兼容标签注入.cs" />
+
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Traits 特性定义 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -594,7 +622,6 @@
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_巧夺天工.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TechnicalFusion_技术融合.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\DigitalGhostTrait_数字幽灵.cs" />
-    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\DeathCyclePatcher_死境循环.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_DS_毒舌.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_DQP_盗窃癖.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\CompWuHaiXueMai_污骸血脉.cs" />
@@ -619,6 +646,8 @@
     <Compile Include="5 UI 界面\Common 通用\ColorUIUtility_颜色控制组件.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Gizmo_ShieldBar_护盾HUD.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Patch_ShieldRenderer_护盾渲染.cs" />
+    <!-- 特性监视控制台 - 已标记角色的头顶图标绘制 -->
+    <Compile Include="2 GameComponents 游戏组件\Visual 视觉\PawnMarkVisualDrawer_标记头顶绘制.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Utilities 工具类 -->
@@ -653,6 +682,8 @@
     <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitSelect_特性选择对话框.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_QingBase_通用窗口基类.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitTradeStation_贸易窗口.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_TraitMonitorConsole_特性监视窗口.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_TraitManualSort_手动排序窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_GlossaryBook_词条手册窗口.cs" />
 
   </ItemGroup>

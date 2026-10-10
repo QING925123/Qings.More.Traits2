@@ -54,6 +54,12 @@ namespace QING_Traits
         private readonly Dictionary<int, int> groupRemainingTicksDict = [];
 
         /// <summary>
+        /// 提前预警是否已发出的标记：Key=配置索引, Value=true 表示本轮已预警过
+        /// 用途：剩余时间在阈值附近会持续满足条件，靠该标记保证每轮只提醒一次，避免刷屏
+        /// </summary>
+        private readonly Dictionary<int, bool> warningFiredDict = [];
+
+        /// <summary>
         /// 是否已初始化标志
         /// </summary>
         private bool initialized = false;
@@ -137,6 +143,14 @@ namespace QING_Traits
                         Scribe_Values.Look(ref groupTicks, "groupTimer_" + intervalTicks, intervalTicks);
                     }
                 }
+
+                // 保存提前预警标记：保证读档后不会重复弹出同一条预警
+                for (int i = 0; i < configs.Count; i++)
+                {
+                    // 注意：目标框架为 .NET Framework 4.7.2，Dictionary 没有 GetValueOrDefault 扩展方法，只能用 TryGetValue
+                    warningFiredDict.TryGetValue(i, out bool warned);
+                    Scribe_Values.Look(ref warned, "warnFired_" + i, false);
+                }
             }
             else if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
@@ -182,6 +196,14 @@ namespace QING_Traits
                     Scribe_Values.Look(ref groupTicks, "groupTimer_" + intervalTicks, intervalTicks);
                     groupRemainingTicksDict[intervalTicks] = groupTicks;
                 }
+
+                // 加载提前预警标记（旧存档无该字段时默认为「未预警」，行为与原版一致）
+                for (int i = 0; i < configs.Count; i++)
+                {
+                    bool warned = false;
+                    Scribe_Values.Look(ref warned, "warnFired_" + i, false);
+                    warningFiredDict[i] = warned;
+                }
             }
         }
 
@@ -198,6 +220,7 @@ namespace QING_Traits
             remainingTicksDict.Clear();
             randomSelectionGroups.Clear();
             groupRemainingTicksDict.Clear();
+            warningFiredDict.Clear();
 
             if (Props.effectConfigs == null)
                 return;
@@ -277,10 +300,23 @@ namespace QING_Traits
 
                 remainingTicksDict[i] -= decrementTicks;
 
+                // 提前预警：剩余时间首次跌破阈值时提醒一次
+                // （warningFiredDict 保证每轮只提醒一次，否则剩余时间在阈值附近会每 200 tick 刷一次屏）
+                // 注意：目标框架为 .NET Framework 4.7.2，Dictionary 没有 GetValueOrDefault 扩展方法，只能用 TryGetValue
+                if (config.warningLeadTicks > 0
+                    && !(warningFiredDict.TryGetValue(i, out bool alreadyWarned) && alreadyWarned)
+                    && remainingTicksDict[i] > 0
+                    && remainingTicksDict[i] <= config.warningLeadTicks)
+                {
+                    TrySendWarning(config, remainingTicksDict[i]);
+                    warningFiredDict[i] = true;
+                }
+
                 if (remainingTicksDict[i] <= 0)
                 {
                     TryTriggerEffect(config);
                     remainingTicksDict[i] = config.intervalTicks;
+                    warningFiredDict[i] = false;
                 }
             }
 
@@ -453,6 +489,72 @@ namespace QING_Traits
 
             MessageTypeDef type = config.messageType ?? MessageTypeDefOf.NeutralEvent;
             Messages.Message(text, Pawn, type);
+        }
+
+        /// <summary>
+        /// 发送提前预警消息（效果触发前 warningLeadTicks 时调用）
+        /// warningText 原文优先于 warningKey 翻译key；两者皆空则不发送。
+        /// 默认消息类型为 ThreatBig，即原版红信样式（画面中央提示 + 警报音效），与袭击提示保持一致。
+        /// </summary>
+        private void TrySendWarning(PeriodicEffectConfig config, int remainingTicks)
+        {
+            if (Pawn == null)
+                return;
+
+            string remaining = FormatWarningRemaining(remainingTicks);
+            string text;
+
+            if (!config.warningText.NullOrEmpty())
+            {
+                // 直接原文：替换 {PAWN} 与 {0} 占位符
+                text = config.warningText
+                    .Replace("{PAWN}", Pawn.Name?.ToStringFull ?? "Unknown")
+                    .Replace("{0}", remaining);
+            }
+            else if (!config.warningKey.NullOrEmpty())
+            {
+                // 翻译key：{0} 为剩余时间
+                text = config.warningKey.Translate(remaining);
+            }
+            else
+            {
+                return;
+            }
+
+            MessageTypeDef type = config.warningType ?? MessageTypeDefOf.ThreatBig;
+            Messages.Message(text, Pawn, type);
+        }
+
+        /// <summary>
+        /// 格式化预警剩余时间（向上取整）
+        /// 必须取整：长间隔配置下剩余时间几乎不会刚好落在整点上，用 FormatTicks_GiveHediffStyle
+        /// 会显示成「23.9小时」这类读数；向上的整数天/小时/秒更符合「剩余 1 天」的表述习惯。
+        /// </summary>
+        private static string FormatWarningRemaining(int ticks)
+        {
+            const int TICKS_PER_DAY = 60000;    // 1 游戏天
+            const int TICKS_PER_HOUR = 2500;    // 1 游戏小时
+            const int TICKS_PER_SECOND = 60;    // 1 秒
+
+            if (ticks >= TICKS_PER_DAY)
+            {
+                int days = (ticks + TICKS_PER_DAY - 1) / TICKS_PER_DAY;
+                return "QING_TimeUnit_Days".Translate(days.ToString());
+            }
+
+            if (ticks >= TICKS_PER_HOUR)
+            {
+                int hours = (ticks + TICKS_PER_HOUR - 1) / TICKS_PER_HOUR;
+                return "QING_TimeUnit_Hours".Translate(hours.ToString());
+            }
+
+            if (ticks >= TICKS_PER_SECOND)
+            {
+                int seconds = (ticks + TICKS_PER_SECOND - 1) / TICKS_PER_SECOND;
+                return "QING_TimeUnit_Seconds".Translate(seconds.ToString());
+            }
+
+            return "QING_TimeUnit_Ticks".Translate(ticks.ToString());
         }
 
         #endregion

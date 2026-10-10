@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -24,6 +25,7 @@ namespace QING_Traits
         /// 补丁1：前置补丁 Frame.CompleteConstruction，检查建造者是否有特性
         /// </summary>
         [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+        [QingPatchOwner("Trait")]
         private static class Frame_CompleteConstruction_Patch
         {
             [HarmonyPrefix]
@@ -67,6 +69,7 @@ namespace QING_Traits
         /// 补丁2：后置补丁 Building.SpawnSetup，在建筑生成后提升品质
         /// </summary>
         [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
+        [QingPatchOwner("Trait")]
         private static class Building_SpawnSetup_Patch
         {
             [HarmonyPostfix]

@@ -600,21 +600,21 @@
 		</comps>
 	</HediffDef>
 	<HediffDef>
-		<defName>QING_CraftingMastery</defName>
+		<defName>QING_Hediff_CraftingMastery</defName>
 		<label>工匠之路</label>
-		<description>制作10个物品后进入下一阶段。</description>
+		<description>制作30个物品后进入下一阶段。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Craft（制作） -->
+
 				<counterType>Craft</counterType>
-				<!-- 触发阈值：10个物品 -->
-				<maxCount>10</maxCount>
-				<!-- 显示触发消息 -->
+	
+				<maxCount>30</maxCount>
+			
 				<showMessage>true</showMessage>
-				<!-- 触发后移除当前健康状态 -->
+		
 				<removeOnTrigger>true</removeOnTrigger>
 				<rewards>
 					<!-- 技能奖励：制作 +1级 -->
@@ -640,7 +640,7 @@
 					<!-- 阶段切换：进入工匠专家 -->
 					<li>
 						<rewardType>NextStage</rewardType>
-						<nextStageHediffDef>QING_CraftingExpert</nextStageHediffDef>
+						<nextStageHediffDef>QING_Hediff_CraftingExpert</nextStageHediffDef>
 					</li>
 				</rewards>
 			</li>
@@ -648,21 +648,21 @@
 	</HediffDef>
 	<!-- 示例5：工匠专家（第二阶段） -->
 	<HediffDef>
-		<defName>QING_CraftingExpert</defName>
+		<defName>QING_Hediff_CraftingExpert</defName>
 		<label>工匠专家</label>
-		<description>再制作20个物品后成为工匠大师。</description>
+		<description>再制作60个物品后成为工匠大师。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<!-- 计数类型：Craft（制作） -->
+		
 				<counterType>Craft</counterType>
-				<!-- 触发阈值：20个物品 -->
-				<maxCount>20</maxCount>
-				<!-- 显示触发消息 -->
+		
+				<maxCount>60</maxCount>
+			
 				<showMessage>true</showMessage>
-				<!-- 触发后移除当前健康状态 -->
+			
 				<removeOnTrigger>true</removeOnTrigger>
 				<rewards>
 					<!-- 技能奖励：制作 +2级 -->
@@ -688,7 +688,7 @@
 					<!-- 阶段切换：进入工匠大师 -->
 					<li>
 						<rewardType>NextStage</rewardType>
-						<nextStageHediffDef>QING_CraftingMaster</nextStageHediffDef>
+						<nextStageHediffDef>QING_Hediff_CraftingMaster</nextStageHediffDef>
 					</li>
 				</rewards>
 			</li>
@@ -696,7 +696,7 @@
 	</HediffDef>
 	<!-- 示例6：工匠大师（第三阶段） -->
 	<HediffDef>
-		<defName>QING_CraftingMaster</defName>
+		<defName>QING_Hediff_CraftingMaster</defName>
 		<label>工匠大师</label>
 		<description>工匠之路的终极阶段，你已经成为了制作大师。</description>
 		<hediffClass>HediffWithComps</hediffClass>

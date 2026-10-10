@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QuestScriptDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 击败守卫并解救一名身怀稀有生物特性的囚犯，对方会出于感激加入你的殖民地。该个体至少携带一个史诗级别以上(SR)级特性。 -->
+	<QING_Quest_GiftedPrisoner.description>Defeat the guards and rescue a prisoner bearing rare biological traits; out of gratitude they will join your colony. This individual carries at least one Epic (SR) tier trait.</QING_Quest_GiftedPrisoner.description>
+	<!-- EN: 解救‹color=#9C30FF›特殊囚犯‹/color› -->
+	<QING_Quest_GiftedPrisoner.label>Rescue &lt;color=#9C30FF&gt;special prisoner&lt;/color&gt;</QING_Quest_GiftedPrisoner.label>
+	<!-- EN: questDescription-›我们拦截到一段来自 [siteFaction_name] 的加密通讯。情报显示，被囚禁于 [site_label] 的“[gifted_nameFull]”身上寄宿着至少一个史诗(SR)级的生物特性，血脉中或许还潜藏着更多——传说(SSR)乃至异常(UR)级的特征也并非不可能。
+
+档案评估：该个体至少携带 1 个特性，最多有机会获得 3 个。若能击溃那里的守卫并解救 [gifted_nameDef]，[gifted_pronoun] 将出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.0>questDescription-&gt;We intercepted an encrypted transmission from [siteFaction_name]. Intelligence indicates that "[gifted_nameFull]", imprisoned at [site_label], carries at least one Epic (SR) tier biological trait within them, and their bloodline may hide more - Legendary (SSR) or even Anomalous (UR) tier features are not impossible.\n\nFile assessment: this individual carries at least 1 trait, with a chance of up to 3. If you can break the guards there and rescue [gifted_nameDef], [gifted_pronoun] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.0>
+	<!-- EN: questDescription-›我们的内线传来了消息：[siteFaction_name] 最近在 [site_label] 关押了一个来历不凡的囚犯——[gifted_nameFull]。据称此人天生携带至少一个史诗(SR)级生物特性，体内甚至可能埋藏着更高稀有度的潜力。
+
+内线评估：该个体至少可挖出 1 个特性，运气好的话最多能获得 3 个。若能救出 [gifted_nameDef]，[gifted_pronoun] 愿意以加入殖民地作为回报。 -->
+	<QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.1>questDescription-&gt;Our informant passed along word: [siteFaction_name] recently imprisoned someone of no ordinary origin at [site_label] - [gifted_nameFull]. They are said to carry at least one Epic (SR) tier biological trait by birth, and even higher-rarity potential may be buried within.\n\nInformant's assessment: at least 1 trait can be drawn out of this individual, and with luck as many as 3. If [gifted_nameDef] can be freed, [gifted_pronoun] is willing to join the colony in return.</QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.1>
+	<!-- EN: questDescription-›殖民地研究院提交了一份评估报告：根据遥感扫描，[site_label] 的 [siteFaction_name] 据点内存在一个高价值个体——[gifted_nameFull]。数据分析显示其携带至少一个史诗(SR)级生物特性，并有一定概率伴随更多稀有特性。
+
+研究院评估：该个体至少携带 1 个特性，最多有机会获得 3 个。建议派遣小队前往解救，成功后 [gifted_nameDef] 有望成为殖民地的重要成员。 -->
+	<QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.2>questDescription-&gt;The colony research institute submitted an assessment report: remote scan indicates a high-value individual within the [siteFaction_name] strongpoint at [site_label] - [gifted_nameFull]. Data analysis shows they carry at least one Epic (SR) tier biological trait, and with a certain probability more rare traits besides.\n\nInstitute's assessment: at least 1 trait, with a chance of up to 3. We recommend dispatching a squad to rescue them; on success [gifted_nameDef] is expected to become an important member of the colony.</QING_Quest_GiftedPrisoner.questDescriptionRules.rulesStrings.2>
+	<!-- EN: questName-›解救‹color=#9C30FF›天赋异禀者‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.0>questName-&gt;Rescue the &lt;color=#9C30FF&gt;gifted one&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.0>
+	<!-- EN: questName-›囚笼中的‹color=#9C30FF›稀世之才‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.1>questName-&gt;A &lt;color=#9C30FF&gt;rare talent&lt;/color&gt; in a cage: [gifted_nameDef]</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.1>
+	<!-- EN: questName-›[gifted_nameDef] 的求救信号 -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.2>questName-&gt;Distress signal from [gifted_nameDef]</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.2>
+	<!-- EN: questName-›情报：‹color=#9C30FF›天才‹/color›身陷囹圄 -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.3>questName-&gt;Intelligence: a &lt;color=#9C30FF&gt;genius&lt;/color&gt; behind bars</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.3>
+	<!-- EN: questName-›越狱协助：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.4>questName-&gt;Prison break assist: [gifted_nameDef]</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.4>
+	<!-- EN: questName-›被觊觎的‹color=#9C30FF›天赋‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.5>questName-&gt;The coveted &lt;color=#9C30FF&gt;gift&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner.questNameRules.rulesStrings.5>
+	<!-- EN: 从敌人的秘密基地中解救一名身怀传说(SSR)级生物特性的改造体囚犯，对方会出于感激加入你的殖民地。该个体至少携带一个传说级别以上(SSR)级特性。 -->
+	<QING_Quest_GiftedPrisoner_SSR.description>Rescue an augmented prisoner bearing Legendary (SSR) tier biological traits from an enemy secret base; out of gratitude they will join your colony. This individual carries at least one Legendary (SSR) tier trait.</QING_Quest_GiftedPrisoner_SSR.description>
+	<!-- EN: 解救‹color=#FFA500›特殊囚犯‹/color› -->
+	<QING_Quest_GiftedPrisoner_SSR.label>Rescue &lt;color=#FFA500&gt;special prisoner&lt;/color&gt;</QING_Quest_GiftedPrisoner_SSR.label>
+	<!-- EN: questDescription-›一份标注着「绝密」的实验室档案流入了我们的情报网：在 [siteFaction_name] 位于 [site_label] 的秘密基地中，封存着一个代号为“[gifted_nameFull]”的传说级改造体。据传其躯体内寄宿着至少一个传说(SSR)级生物特性，更深处甚至可能潜藏着异常(UR)级的奇迹。
+
+档案评估：该个体至少携带 1 个特性，最多有机会获得 2 个。此基地守备严密，请务必做好万全准备。若成功解救，[gifted_nameDef] 将出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.0>questDescription-&gt;A file marked "top secret" leaked into our intelligence network: inside a secret [siteFaction_name] base at [site_label] is sealed an augmented subject codenamed "[gifted_nameFull]", of Legendary grade. They are said to harbour at least one Legendary (SSR) tier biological trait, with even an Anomalous (UR) tier miracle possibly lurking deeper.\n\nFile assessment: this individual carries at least 1 trait, with a chance of up to 2. That base is tightly guarded, so be fully prepared. On a successful rescue, [gifted_nameDef] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.0>
+	<!-- EN: questDescription-›一名从 [siteFaction_name] 实验室叛逃的研究员向我们的代表递交了证词：他们曾在 [site_label] 的秘密基地参与过一项围绕 [gifted_nameFull] 展开的改造项目，成果是至少一个传说(SSR)级生物特性，其数据在异常(UR)级方向也显示出了可能性。
+
+研究员评估：该个体至少携带 1 个特性，最多有机会获得 2 个。基地守备森严，建议多带人手。解救成功后，[gifted_nameDef] 会出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.1>questDescription-&gt;A researcher who defected from a [siteFaction_name] laboratory gave testimony to our representatives: they took part in an augmentation project at the secret base at [site_label] concerning [gifted_nameFull], and the result was at least one Legendary (SSR) tier biological trait, with the data also showing potential in the Anomalous (UR) direction.\n\nResearcher's assessment: at least 1 trait, with a chance of up to 2. The base is heavily guarded; bring plenty of hands. After a successful rescue, [gifted_nameDef] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.1>
+	<!-- EN: questDescription-›我们在黑市花大价钱买到了一条情报：有人正在 [site_label] 兜售一份“传说级改造体”的关押坐标，目标直指 [gifted_nameFull]。情报显示该个体携带至少一个传说(SSR)级生物特性，其体内存在异常(UR)级的潜质。
+
+情报评估：该个体至少携带 1 个特性，最多有机会获得 2 个。消息称该基地防卫严密，但高风险往往伴随高回报。成功解救后，[gifted_nameDef] 将加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.2>questDescription-&gt;We paid a high price on the black market for this lead: someone is selling the holding coordinates of a "Legendary-grade augmented subject" at [site_label], and the target is [gifted_nameFull]. The lead indicates this individual carries at least one Legendary (SSR) tier biological trait, and that Anomalous (UR) tier potential exists within them.\n\nLead assessment: at least 1 trait, with a chance of up to 2. Reports say the base is tightly defended, but high risk often comes with high reward. After a successful rescue, [gifted_nameDef] will join your colony.</QING_Quest_GiftedPrisoner_SSR.questDescriptionRules.rulesStrings.2>
+	<!-- EN: questName-›代号「‹color=#FFA500›传说‹/color›」：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.0>questName-&gt;Codename "&lt;color=#FFA500&gt;Legend&lt;/color&gt;": [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.0>
+	<!-- EN: questName-›被封存的‹color=#FFA500›奇迹‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.1>questName-&gt;The sealed &lt;color=#FFA500&gt;miracle&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.1>
+	<!-- EN: questName-›‹color=#FFA500›传说之躯‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.2>questName-&gt;&lt;color=#FFA500&gt;A legendary body&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.2>
+	<!-- EN: questName-›实验室深处的机密：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.3>questName-&gt;Secret in the depths of the lab: [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.3>
+	<!-- EN: questName-›回收行动：目标 [gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.4>questName-&gt;Recovery operation: target [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.4>
+	<!-- EN: questName-›‹color=#FFA500›传说‹/color›不灭：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.5>questName-&gt;The &lt;color=#FFA500&gt;legend&lt;/color&gt; undying: [gifted_nameDef]</QING_Quest_GiftedPrisoner_SSR.questNameRules.rulesStrings.5>
+	<!-- EN: 突破重兵把守的绝密设施，解救一名身怀异常(UR)级生物特性的究极样本囚犯，对方会出于感激加入你的殖民地。该个体必然携带一个异常(UR)级特性。 -->
+	<QING_Quest_GiftedPrisoner_UR.description>Break into a top-secret facility defended by heavy forces and rescue an ultimate-specimen prisoner bearing Anomalous (UR) tier biological traits; out of gratitude they will join your colony. This individual carries a guaranteed one Anomalous (UR) tier trait.</QING_Quest_GiftedPrisoner_UR.description>
+	<!-- EN: 解救‹color=#FF3030›特殊囚犯‹/color› -->
+	<QING_Quest_GiftedPrisoner_UR.label>Rescue &lt;color=#FF3030&gt;special prisoner&lt;/color&gt;</QING_Quest_GiftedPrisoner_UR.label>
+	<!-- EN: questDescription-›我们的深空监听站截获了一段高度加密的信号，其内容直指 [siteFaction_name] 位于 [site_label] 的绝密设施。那里关押着一个在全部档案中仅存孤例的个体——[gifted_nameFull]。情报确认：其体内必然寄宿着至少一个异常(UR)级生物特性，这是穷尽整颗行星都难以再现的究极样本。
+
+该设施处于最高警戒状态，守卫力量远超寻常。若你能突破防线将其带回，[gifted_nameDef] 将出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.0>questDescription-&gt;Our deep-space listening station intercepted a highly encrypted signal pointing straight at a top-secret [siteFaction_name] facility at [site_label]. Held there is an individual who exists as a lone sample in every archive - [gifted_nameFull]. Intelligence confirms: they inevitably harbour at least one Anomalous (UR) tier biological trait, an ultimate specimen that could not be reproduced again across an entire planet.\n\nThe facility is on maximum alert, with guards far beyond the ordinary. If you can break through the defences and bring them back, [gifted_nameDef] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.0>
+	<!-- EN: questDescription-›潜伏在 [siteFaction_name] 高层的探员冒着暴露风险送出密报：[site_label] 的绝密设施内关押着 [gifted_nameFull]——一个在全部档案中仅存孤例的个体。探员确认，其体内必然寄宿着至少一个异常(UR)级生物特性，这是价值无法估量的究极样本。
+
+密报警告：该设施处于最高警戒状态，守卫规模非同寻常。若你能突破防线将其带回，[gifted_nameDef] 将出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.1>questDescription-&gt;An agent embedded in the upper ranks of [siteFaction_name] sent a coded report at the risk of exposure: held inside the top-secret facility at [site_label] is [gifted_nameFull] - an individual who exists as a lone sample in every archive. The agent confirms that they inevitably harbour at least one Anomalous (UR) tier biological trait, an ultimate specimen of incalculable value.\n\nReport warning: the facility is on maximum alert, with guards on an extraordinary scale. If you can break through the defences and bring them back, [gifted_nameDef] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.1>
+	<!-- EN: questDescription-›我们的天眼网络在例行扫描中锁定了一处异常信号源：[siteFaction_name] 位于 [site_label] 的设施对内部信息实施了最高级别的屏蔽，这种保密等级在整个行星历史上都极为罕见。联合分析确认，那里关押着 [gifted_nameFull]——一个必然携带至少一个异常(UR)级生物特性的究极样本。
+
+分析报告：该设施守备力量远超寻常，行动风险极高。若能成功解救，[gifted_nameDef] 将出于感激加入你的殖民地。 -->
+	<QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.2>questDescription-&gt;Our skyeye network locked onto an anomalous signal source during a routine sweep: the [siteFaction_name] facility at [site_label] enforces the highest grade of internal information shielding, a level of secrecy extremely rare in the whole planetary record. Joint analysis confirms that held there is [gifted_nameFull] - an ultimate specimen who inevitably carries at least one Anomalous (UR) tier biological trait.\n\nAnalysis report: the facility's guard force is far beyond the ordinary and the operational risk is extremely high. On a successful rescue, [gifted_nameDef] will join your colony out of gratitude.</QING_Quest_GiftedPrisoner_UR.questDescriptionRules.rulesStrings.2>
+	<!-- EN: questName-›深渊中的‹color=#FF3030›奇迹‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.0>questName-&gt;A &lt;color=#FF3030&gt;miracle&lt;/color&gt; in the abyss: [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.0>
+	<!-- EN: questName-›唯一的‹color=#FF3030›异常‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.1>questName-&gt;The one and only &lt;color=#FF3030&gt;anomaly&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.1>
+	<!-- EN: questName-›‹color=#FF3030›究极样本‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.2>questName-&gt;&lt;color=#FF3030&gt;Ultimate specimen&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.2>
+	<!-- EN: questName-›异常信号源：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.3>questName-&gt;Anomalous signal source: [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.3>
+	<!-- EN: questName-›最高警戒：劫出 [gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.4>questName-&gt;Maximum alert: extract [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.4>
+	<!-- EN: questName-›深空‹color=#FF3030›奇迹‹/color›：[gifted_nameDef] -->
+	<QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.5>questName-&gt;Deep-space &lt;color=#FF3030&gt;miracle&lt;/color&gt;: [gifted_nameDef]</QING_Quest_GiftedPrisoner_UR.questNameRules.rulesStrings.5>
+</LanguageData>

@@ -10,8 +10,8 @@ namespace QING_Traits
     /// <summary>
     /// 索引型基因库升级任务驱动
     /// 由 <see cref="WorkGiver_UpgradeIndexGeneBank"/> 派发，每次 Job 只做一件事：
-    ///   - 带 TargetB（材料堆）：走到材料堆 → 扛起 → 回到建筑交互格 → 短暂读条 → 登记并消耗材料；
-    ///   - 不带 TargetB：走到交互格 → 施工读条 → 结算升级。
+    ///   - 带 TargetB（材料堆）：走到材料堆 → 扛起 → 走到建筑任意相邻格 → 短暂读条 → 登记并消耗材料；
+    ///   - 不带 TargetB：走到建筑任意相邻格 → 施工读条 → 结算升级。
     /// 「一趟材料一个 Job」的设计让多材料、多趟往返、任务被打断/改派都能自然恢复，
     /// 下一轮扫描时组件会依据已交付数量重新派单。
     /// </summary>
@@ -63,11 +63,13 @@ namespace QING_Traits
 
                 yield return Toils_Haul.StartCarryThing(TargetIndex.B, false, true);
 
-                yield return Toils_Goto.Goto(TargetIndex.A, PathEndMode.InteractionCell)
-                    .FailOn(() => !Bank.InteractionCell.IsValid);
+                // 建筑已移除操作点（hasInteractionCell=false），InteractionCell 会返回 IntVec3.Invalid，
+                // 因此改为 PathEndMode.Touch：走到任意相邻格即可交付。
+                // 原来的 .FailOn(() => !Bank.InteractionCell.IsValid) 已一并删除，否则任务会瞬间失败。
+                yield return Toils_Goto.Goto(TargetIndex.A, PathEndMode.Touch);
 
                 Toil deliverDelay = Toils_General.Wait(DeliverTicks, TargetIndex.A)
-                    .FailOnCannotTouch(TargetIndex.A, PathEndMode.InteractionCell);
+                    .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
                 deliverDelay.handlingFacing = true;
                 deliverDelay.WithProgressBarToilDelay(TargetIndex.A);
                 yield return deliverDelay;
@@ -82,7 +84,8 @@ namespace QING_Traits
             else
             {
                 // ════════ 模式二：现场施工 ════════
-                yield return Toils_Goto.Goto(TargetIndex.A, PathEndMode.InteractionCell);
+                // 建筑已移除操作点：走到任意相邻格即可施工
+                yield return Toils_Goto.Goto(TargetIndex.A, PathEndMode.Touch);
 
                 // 防御：材料未交齐不允许进入施工
                 this.FailOn(() => !Comp.AllMaterialsDelivered());
@@ -95,7 +98,7 @@ namespace QING_Traits
                     Mathf.RoundToInt(configuredWork / Mathf.Max(0.01f, constructionSpeed)));
 
                 Toil work = Toils_General.Wait(workTicks, TargetIndex.A)
-                    .FailOnCannotTouch(TargetIndex.A, PathEndMode.InteractionCell);
+                    .FailOnCannotTouch(TargetIndex.A, PathEndMode.Touch);
                 work.handlingFacing = true;
                 work.WithProgressBarToilDelay(TargetIndex.A);
                 // 周期性播放金属敲击声，模拟施工
@@ -127,7 +130,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 将小人肩上扛的材料按本次升级的需求量登记并消耗；
-        /// 若因任何异常扛了多余材料，多余部分掉落在建筑交互格旁，绝不丢失
+        /// 若因任何异常扛了多余材料，多余部分掉落在建筑周边空地，绝不丢失
         /// </summary>
         private void DeliverCarriedMaterials()
         {
@@ -146,7 +149,7 @@ namespace QING_Traits
                 if (Bank.Spawned)
                 {
                     pawn.carryTracker.TryDropCarriedThing(
-                        Bank.InteractionCell, ThingPlaceMode.Near, out _);
+                        Bank.Position, ThingPlaceMode.Near, out _);
                 }
                 return;
             }
@@ -174,7 +177,7 @@ namespace QING_Traits
             if (pawn.carryTracker.CarriedThing != null && Bank.Spawned)
             {
                 pawn.carryTracker.TryDropCarriedThing(
-                    Bank.InteractionCell, ThingPlaceMode.Near, out _);
+                    Bank.Position, ThingPlaceMode.Near, out _);
             }
 
             // 飘字显示该材料的交付进度

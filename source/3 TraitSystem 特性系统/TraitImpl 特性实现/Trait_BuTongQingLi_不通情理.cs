@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI.Group;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -20,6 +21,7 @@ namespace QING_Traits
         /// </summary>
         [HarmonyPatch(typeof(Lord))]
         [HarmonyPatch("AddPawn")]
+        [QingPatchOwner("Trait")]
         public static class Lord_AddPawn_Patch
         {
             /// <summary>

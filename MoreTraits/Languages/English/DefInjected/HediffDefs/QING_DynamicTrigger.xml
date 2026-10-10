@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 进入战斗状态时会变得胆怯，脚步虚浮。 -->
+	<QING_Hediff_Coward.description>Becomes timid in combat, with unsteady steps.</QING_Hediff_Coward.description>
+	<!-- EN: 胆小鬼 -->
+	<QING_Hediff_Coward.label>Coward</QING_Hediff_Coward.label>
+	<!-- EN: 轻松脚步 -->
+	<QING_Hediff_Coward.stages.0.label>Easy Stride</QING_Hediff_Coward.stages.0.label>
+	<!-- EN: 腿软 -->
+	<QING_Hediff_Coward.stages.1.label>Weak Knees</QING_Hediff_Coward.stages.1.label>
+	<!-- EN: 这位大超主代表着知识、秘密与超自然沟通的力量。与之签订契约的人在夜间将获得研究速度、以及灵能熵节制，反之在白天将被极大削弱。 -->
+	<QING_Hediff_Cradle_of_Souls.description>This Overlord embodies knowledge, secrets and the power of supernatural communication. Those who sign a pact with it gain research speed and psychic entropy regulation at night, but are greatly weakened during the day.</QING_Hediff_Cradle_of_Souls.description>
+	<!-- EN: 魂灵之月窠 -->
+	<QING_Hediff_Cradle_of_Souls.label>Moon-Nest of Souls</QING_Hediff_Cradle_of_Souls.label>
+	<!-- EN: 曜日炎炎 -->
+	<QING_Hediff_Cradle_of_Souls.stages.0.label>Blazing Sun</QING_Hediff_Cradle_of_Souls.stages.0.label>
+	<!-- EN: 月华盈盈 -->
+	<QING_Hediff_Cradle_of_Souls.stages.1.label>Full Moonlight</QING_Hediff_Cradle_of_Souls.stages.1.label>
+	<!-- EN: 温暖的阳光仿佛在此人血脉中流动，皮肤泛着淡淡的金色光泽。（在日间时段(6点-22点)精神更加集中，工作效率显著提升。夜间精神倦怠） -->
+	<QING_Hediff_CrownOfDawn.description>Warm sunlight seems to flow through this one's veins, and the skin carries a faint golden sheen. (During daytime hours (6:00-22:00) the mind is sharper and work efficiency rises markedly. Listless at night.)</QING_Hediff_CrownOfDawn.description>
+	<!-- EN: 曦光之冕 -->
+	<QING_Hediff_CrownOfDawn.label>Crown of Dawn</QING_Hediff_CrownOfDawn.label>
+	<!-- EN: 曦光祝福 -->
+	<QING_Hediff_CrownOfDawn.stages.0.label>Dawn's Blessing</QING_Hediff_CrownOfDawn.stages.0.label>
+	<!-- EN: 精神倦怠 -->
+	<QING_Hediff_CrownOfDawn.stages.1.label>Mental Lassitude</QING_Hediff_CrownOfDawn.stages.1.label>
+	<!-- EN: 幸灾乐祸的人的情绪与周围人的苦难息息相关。当他人遭遇不幸时，此人会感到莫名的愉悦，工作效率和近战远程伤害也随之提升。但当一切平静时，反而会感到索然无味。 -->
+	<QING_Hediff_FollowingOtherMisfortune.description>The mood of the schadenfreude-driven is bound to the suffering of those around them. When others meet misfortune, they feel an inexplicable delight, and work efficiency plus melee and ranged damage rise with it. But when all is calm, everything tastes bland.</QING_Hediff_FollowingOtherMisfortune.description>
+	<!-- EN: 幸灾乐祸 -->
+	<QING_Hediff_FollowingOtherMisfortune.label>Schadenfreude</QING_Hediff_FollowingOtherMisfortune.label>
+	<!-- EN: 索然无味 -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.0.label>Bland</QING_Hediff_FollowingOtherMisfortune.stages.0.label>
+	<!-- EN: 幸灾乐祸Ⅰ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.1.label>Schadenfreude Ⅰ</QING_Hediff_FollowingOtherMisfortune.stages.1.label>
+	<!-- EN: 幸灾乐祸Ⅱ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.2.label>Schadenfreude Ⅱ</QING_Hediff_FollowingOtherMisfortune.stages.2.label>
+	<!-- EN: 幸灾乐祸Ⅲ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.3.label>Schadenfreude Ⅲ</QING_Hediff_FollowingOtherMisfortune.stages.3.label>
+	<!-- EN: 幸灾乐祸Ⅳ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.4.label>Schadenfreude Ⅳ</QING_Hediff_FollowingOtherMisfortune.stages.4.label>
+	<!-- EN: 幸灾乐祸Ⅴ -->
+	<QING_Hediff_FollowingOtherMisfortune.stages.5.label>Schadenfreude Ⅴ</QING_Hediff_FollowingOtherMisfortune.stages.5.label>
+	<!-- EN: 长期生活在轨道栖息地的经验让此人能够完美适应太空环境，在真空环境中工作效率显著提升，但在地表环境会感到不适。 -->
+	<QING_Hediff_GravityAllergy.description>Long experience living in orbital habitats lets this one adapt perfectly to space: work efficiency rises markedly in vacuum, but the surface feels uncomfortable.</QING_Hediff_GravityAllergy.description>
+	<!-- EN: 重力过敏 -->
+	<QING_Hediff_GravityAllergy.label>Gravity Sickness</QING_Hediff_GravityAllergy.label>
+	<!-- EN: 地表不适 -->
+	<QING_Hediff_GravityAllergy.stages.0.label>Surface Discomfort</QING_Hediff_GravityAllergy.stages.0.label>
+	<!-- EN: 轨道适应 -->
+	<QING_Hediff_GravityAllergy.stages.1.label>Orbital Acclimation</QING_Hediff_GravityAllergy.stages.1.label>
+	<!-- EN: 能够敏锐感知到附近的机械体存在，当感到附近有机械体时会陷入战栗。 -->
+	<QING_Hediff_Mechanophobia.description>Acutely aware of nearby mechanoids; trembling sets in whenever one is sensed close by.</QING_Hediff_Mechanophobia.description>
+	<!-- EN: 恐惧机械体 -->
+	<QING_Hediff_Mechanophobia.label>Mechanophobia</QING_Hediff_Mechanophobia.label>
+	<!-- EN: 放松 -->
+	<QING_Hediff_Mechanophobia.stages.0.label>Relaxed</QING_Hediff_Mechanophobia.stages.0.label>
+	<!-- EN: 战栗 -->
+	<QING_Hediff_Mechanophobia.stages.1.label>Trembling</QING_Hediff_Mechanophobia.stages.1.label>
+	<!-- EN: 一层若有若无的银色光晕笼罩着此人，仿佛月光本身在为其铺路。（在夜间时段(23点-5点)精神更加集中，工作效率显著提升。日间精神倦怠） -->
+	<QING_Hediff_MoonShadowVeil.description>A faint silver halo surrounds this one, as though the moonlight itself were paving the way. (During night hours (23:00-5:00) the mind is sharper and work efficiency rises markedly. Listless by day.)</QING_Hediff_MoonShadowVeil.description>
+	<!-- EN: 月影面纱 -->
+	<QING_Hediff_MoonShadowVeil.label>Moon-Shadow Veil</QING_Hediff_MoonShadowVeil.label>
+	<!-- EN: 日光倦怠 -->
+	<QING_Hediff_MoonShadowVeil.stages.0.label>Sunlit Lassitude</QING_Hediff_MoonShadowVeil.stages.0.label>
+	<!-- EN: 月纱祝福 -->
+	<QING_Hediff_MoonShadowVeil.stages.1.label>Moonveil Blessing</QING_Hediff_MoonShadowVeil.stages.1.label>
+	<!-- EN: 美妙的黑暗环境能够提升意识，但对光线敏感，任何光源都会削弱环境适应性。 -->
+	<QING_Hediff_Photophobia.description>A wonderful darkness sharpens the senses, but light is a torment: any light source erodes environmental adaptation.</QING_Hediff_Photophobia.description>
+	<!-- EN: 畏光症 -->
+	<QING_Hediff_Photophobia.label>Photophobia</QING_Hediff_Photophobia.label>
+	<!-- EN: 光明不适 -->
+	<QING_Hediff_Photophobia.stages.0.label>Light Discomfort</QING_Hediff_Photophobia.stages.0.label>
+	<!-- EN: 黑暗适应 -->
+	<QING_Hediff_Photophobia.stages.1.label>Dark Acclimation</QING_Hediff_Photophobia.stages.1.label>
+	<!-- EN: 雨水顺着此人的皮肤滑落，每一滴都如同微小的祝福。在雨天神色流转着湿润的光泽，动作比平时更加流畅而敏捷。 -->
+	<QING_Hediff_RainyShower.description>Rain slips down this one's skin, every drop like a small blessing. On rainy days a damp lustre plays across the features, and movement is smoother and quicker than usual.</QING_Hediff_RainyShower.description>
+	<!-- EN: 沐雨 -->
+	<QING_Hediff_RainyShower.label>Rain-Bathed</QING_Hediff_RainyShower.label>
+	<!-- EN: 干涸 -->
+	<QING_Hediff_RainyShower.stages.0.label>Parched</QING_Hediff_RainyShower.stages.0.label>
+	<!-- EN: 润泽 -->
+	<QING_Hediff_RainyShower.stages.1.label>Moistened</QING_Hediff_RainyShower.stages.1.label>
+	<!-- EN: 情绪波动极大，心情差时工作效率惊人，但一旦高昂就会完全提不起劲。 -->
+	<QING_Hediff_Rebellion.description>Extreme mood swings: when spirits are low, work efficiency is astonishing, but once they rise, all drive vanishes.</QING_Hediff_Rebellion.description>
+	<!-- EN: 逆反 -->
+	<QING_Hediff_Rebellion.label>Rebellious</QING_Hediff_Rebellion.label>
+	<!-- EN: 心情愉悦 -->
+	<QING_Hediff_Rebellion.stages.0.label>In Good Spirits</QING_Hediff_Rebellion.stages.0.label>
+	<!-- EN: 心情低落 -->
+	<QING_Hediff_Rebellion.stages.1.label>In Low Spirits</QING_Hediff_Rebellion.stages.1.label>
+	<!-- EN: 只有在做自己想做的事情时才会认真工作，被强制工作时会产生被动抵抗心理，导致工作效率大幅下降。（通常有一个最低阈值） -->
+	<QING_Hediff_SelfDriven.description>Works earnestly only at tasks of one's own choosing; forced labour breeds passive resistance and a sharp drop in work efficiency. (There is usually a minimum threshold.)</QING_Hediff_SelfDriven.description>
+	<!-- EN: 自我驱动 -->
+	<QING_Hediff_SelfDriven.label>Self-Driven</QING_Hediff_SelfDriven.label>
+	<!-- EN: 自主工作中 -->
+	<QING_Hediff_SelfDriven.stages.0.label>Working Independently</QING_Hediff_SelfDriven.stages.0.label>
+	<!-- EN: 被强制工作中! -->
+	<QING_Hediff_SelfDriven.stages.1.label>Working Under Duress!</QING_Hediff_SelfDriven.stages.1.label>
+	<!-- EN: 对季节变化非常敏感，每个季节都有不同的表现。(恒定季节不生效，视为初始季节) -->
+	<QING_Hediff_TravelerSeasons.description>Highly sensitive to the changing seasons, with a different bearing in each. (Has no effect under permanent seasons; treated as the starting season.)</QING_Hediff_TravelerSeasons.description>
+	<!-- EN: 四季旅者 -->
+	<QING_Hediff_TravelerSeasons.label>Traveler of Seasons</QING_Hediff_TravelerSeasons.label>
+	<!-- EN: 春萌新芽 -->
+	<QING_Hediff_TravelerSeasons.stages.0.label>Spring's First Bud</QING_Hediff_TravelerSeasons.stages.0.label>
+	<!-- EN: 盛夏活力 -->
+	<QING_Hediff_TravelerSeasons.stages.1.label>Midsummer Vigour</QING_Hediff_TravelerSeasons.stages.1.label>
+	<!-- EN: 秋日沉静 -->
+	<QING_Hediff_TravelerSeasons.stages.2.label>Autumn Stillness</QING_Hediff_TravelerSeasons.stages.2.label>
+	<!-- EN: 凛冬蛰伏 -->
+	<QING_Hediff_TravelerSeasons.stages.3.label>Winter Dormancy</QING_Hediff_TravelerSeasons.stages.3.label>
+	<!-- EN: 只有脱下沉重束缚感的衣服才能真正获得自由（包括帽子） -->
+	<QING_Hediff_UnchainedBattle.description>True freedom comes only from shedding heavy, restrictive clothing (hats included).</QING_Hediff_UnchainedBattle.description>
+	<!-- EN: 无拘战魂 -->
+	<QING_Hediff_UnchainedBattle.label>Unchained Battle-Spirit</QING_Hediff_UnchainedBattle.label>
+	<!-- EN: 束手束脚 -->
+	<QING_Hediff_UnchainedBattle.stages.0.label>Shackled</QING_Hediff_UnchainedBattle.stages.0.label>
+	<!-- EN: 无拘无束 -->
+	<QING_Hediff_UnchainedBattle.stages.1.label>Unshackled</QING_Hediff_UnchainedBattle.stages.1.label>
+	<!-- EN: 对环境非常敏感，在室内感到安心但在室外会焦虑不安。 -->
+	<QING_Hediff_WarmthHome.description>Very sensitive to surroundings: at ease indoors, anxious and restless outdoors.</QING_Hediff_WarmthHome.description>
+	<!-- EN: 家的温暖 -->
+	<QING_Hediff_WarmthHome.label>Warmth of Home</QING_Hediff_WarmthHome.label>
+	<!-- EN: 室外焦虑 -->
+	<QING_Hediff_WarmthHome.stages.0.label>Outdoor Anxiety</QING_Hediff_WarmthHome.stages.0.label>
+	<!-- EN: 室内安心 -->
+	<QING_Hediff_WarmthHome.stages.1.label>Indoor Comfort</QING_Hediff_WarmthHome.stages.1.label>
+	<!-- EN: 情绪波动极大，心情好时工作效率惊人，但一旦低落就会完全提不起劲。 -->
+	<QING_Hediff_Willful.description>Extreme mood swings: in good spirits, work efficiency is astonishing, but once spirits sink, all drive vanishes.</QING_Hediff_Willful.description>
+	<!-- EN: 任性 -->
+	<QING_Hediff_Willful.label>Willful</QING_Hediff_Willful.label>
+	<!-- EN: 心情低落 -->
+	<QING_Hediff_Willful.stages.0.label>In Low Spirits</QING_Hediff_Willful.stages.0.label>
+	<!-- EN: 心情愉悦 -->
+	<QING_Hediff_Willful.stages.1.label>In Good Spirits</QING_Hediff_Willful.stages.1.label>
+</LanguageData>

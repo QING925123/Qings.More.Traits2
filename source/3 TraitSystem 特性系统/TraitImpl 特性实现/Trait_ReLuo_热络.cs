@@ -3,6 +3,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using System.Reflection;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -61,6 +62,7 @@ namespace QING_Traits
         /// 补丁1：增加热络特性的社交互动频率（5倍）
         /// </summary>
         [HarmonyPatch(typeof(Pawn_InteractionsTracker), "InteractionsTrackerTickInterval")]
+        [QingPatchOwner("Trait")]
         public static class Pawn_InteractionsTracker_InteractionsTrackerTickInterval_Patch
         {
             [HarmonyPriority(-2147483648)]
@@ -133,26 +135,23 @@ namespace QING_Traits
 
                         if ((float)Find.TickManager.TicksGame > (float)lastInteractionTime + 64f && pawn.IsHashIntervalTick(60, delta))
                         {
-                            int num = 0;
-                            switch (currentSocialMode)
-                            {
-                                case RandomSocialMode.Quiet:
-                                    num = 22000;
-                                    break;
-                                case RandomSocialMode.Normal:
-                                    num = 6600;
-                                    break;
-                                case RandomSocialMode.SuperActive:
-                                    num = 550;
-                                    break;
-                            }
-                            num = (int)((float)num / 5f);
-
                             // 尝试随机互动（使用委托直接调用，类型安全且高性能）
                             bool tryInteractRandomly = tryInteractRandomlyFunc(__instance);
 
-                            // 使用联机兼容的确定性MTB事件，确保联机同步
-                            if (MPSafeRandom.MTBEventOccurs((float)num, 60f, pawn, "RL_RandomInteract") && !tryInteractRandomly)
+                            // 【刻意豁免概率判定，联机安全】热络的核心设计是「高频主动找人说话」：
+                            // 只要间隔门槛通过（TicksGame > lastInteractionTime + 64，且每 60 tick 检查一次），
+                            // 就直接置位随机互动意图，此处不做任何随机掷骰。
+                            // 既然没有随机数参与，联机两端行为天然一致，也就不需要使用 MPSafeRandom。
+                            //
+                            // 历史说明：本处原先调用 MPSafeRandom.MTBEventOccurs(num, 60f, pawn, "RL_RandomInteract")，
+                            // 而旧版工具的概率公式多乘了 60000、被 Math.Min 截断为 1，实际表现就是「无条件触发」，
+                            // 该手感已被视作热络的设计行为保留至今。工具本体已在 2.5 修正公式，故这里改为显式无条件触发，
+                            // 避免公式修复反过来改变热络的手感。
+                            //
+                            // 若日后想恢复成概率触发，请改用（mtbUnit 传 1f，即 mtb 单位就是 Tick）：
+                            //   MPSafeRandom.MTBEventOccurs(期望MTB, 1f, 60f, pawn, "RL_RandomInteract")
+                            // 期望MTB 的历史取值：Quiet 4400、Normal 1320、SuperActive 110（单位：Tick）。
+                            if (!tryInteractRandomly)
                             {
                                 wantsRandomInteractField.SetValue(__instance, true);
                                 return;
@@ -182,6 +181,7 @@ namespace QING_Traits
         /// 心情+5，可储存5次
         /// </summary>
         [HarmonyPatch(typeof(Pawn_InteractionsTracker), "TryInteractRandomly")]
+        [QingPatchOwner("Trait")]
         public static class Pawn_InteractionsTracker_TryInteractRandomly_Patch
         {
             public static void Postfix(Pawn_InteractionsTracker __instance, bool __result)

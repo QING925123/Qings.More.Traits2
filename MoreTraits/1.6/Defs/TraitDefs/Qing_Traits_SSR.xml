@@ -320,7 +320,7 @@
 		<degreeDatas>
 			<li>
 				<label>行思坐想</label>
-				<description>[PAWN_nameDef]时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。这并非普通的发呆，而是[PAWN_possessive]心智在进行某种高强度的信息处理与。当这种持续的精神负荷最终导致认知过载崩溃时，[PAWN_pronoun]的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图——其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt; - 「崩溃」悲伤徘徊\n - 「崩溃」后有50%概率获得创造灵感&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。这并非普通的发呆，而是[PAWN_possessive]心智在进行某种高强度的信息处理与。当这种持续的精神负荷最终导致认知过载崩溃时，[PAWN_pronoun]的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图——其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt; - 「崩溃」悲伤徘徊\n - 「崩溃」后有75%概率获得创造灵感&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>Wander_Sad</li>
@@ -332,7 +332,7 @@
 					<!--崩溃后激发灵感-->
 					<li>Inspired_Creativity</li>
 				</mentalBreakInspirationGainSet>
-				<mentalBreakInspirationGainChance>0.5</mentalBreakInspirationGainChance>
+				<mentalBreakInspirationGainChance>0.75</mentalBreakInspirationGainChance>
 				<!--崩溃后获得灵感系数-->
 				<statOffsets>
 					<RestRateMultiplier>-0.15</RestRateMultiplier>
@@ -1040,13 +1040,13 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-
+	
 	<TraitDef>
-		<defName>QING_TBWH</defName>
+		<defName>QING_XF</defName>
 		<degreeDatas>
 			<li>
-				<label>踏波无痕</label>
-				<description>[PAWN_nameDef]踩上水面时，水会在[PAWN_pronoun]脚边自行让开一条路。无论浅滩还是急流，每一步都像踏在看不见的桥面上，连呼吸的节奏都比平时更稳。同行的人常常要小跑才能跟上[PAWN_pronoun]，而[PAWN_pronoun]甚至连裤脚都没有湿。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。&lt;/color&gt;</description>
+				<label>悬浮</label>
+				<description>[PAWN_nameDef]的脚掌离地半寸，泥沼、雪原、碎石都没能让[PAWN_pronoun]的脚步慢下来。乍看之下[PAWN_pronoun]只是在走路，但踏过的地方连脚印都浅了几分。\n\n&lt;color=#00FF00&gt;【状态】\n - 无视所有可通行地形的移动消耗（无法穿墙或跨越深水）。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1054,15 +1054,40 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_TideTrace</hediffDef>
+						<hediffDef>QING_Hediff_Hovering</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
 		</modExtensions>
-		<conflictingTraits>
-			<li>QING_JS</li>
-			<li>QING_JLJX</li>
-			<li>QING_TB</li>
-		</conflictingTraits>
 	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_SYZS</defName>
+		<degreeDatas>
+			<li>
+				<label>授业之师</label>
+				<description>[PAWN_nameDef]曾经是作坊里最沉默的那个人。如今[PAWN_pronoun]不再亲手打造器物，只是端着茶看别人干活——偶尔伸手，把歪掉的凿子掰正，或者把火候差了三分的锻件按回炉里。有人说[PAWN_pronoun]严厉，也有人说[PAWN_pronoun]只是舍不得那门手艺跟着自己一起退休。\n\n&lt;color=#00FF00&gt;【技能】\n - "工匠试炼"：让一名友方角色（或自己）踏上"工匠之路"&lt;/color&gt;</description>
+				<statOffsets>
+					<GeneralLaborSpeed>-0.35</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statOffsets>
+				<statFactors>
+					<RestFallRateFactor>1.2</RestFallRateFactor>
+					<!--疲劳率-->
+					<MoveSpeed>0.85</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 能力扩展：授予"工匠试炼"技能 -->
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_CraftTrial</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+
 </Defs>

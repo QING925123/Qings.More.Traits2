@@ -101,50 +101,63 @@ namespace QING_Traits
             Widgets.DrawBox(rect, 1);
             GUI.color = Color.white;
 
-            Rect viewRect = new(0f, 0f, rect.width - 16f, traits.Count * 40f);
-            Widgets.BeginScrollView(rect.ContractedBy(2f), ref scrollPositionList, viewRect);
+            // 滚动视图外框与内容尺寸保持同一基准（outRect.width - 16 为滚动条预留宽度），
+            // 避免内容宽度与可见区域不一致导致滚动条状态异常。
+            Rect outRect = rect.ContractedBy(2f);
+            float contentHeight = traits.Count * 40f;
+            Rect viewRect = new(0f, 0f, outRect.width - 16f, contentHeight);
 
-            float curY = 0f;
-            for (int i = 0; i < traits.Count; i++)
+            // 关键加固：Begin/End 必须严格配对。
+            // 若列表项绘制过程中因其它模组注入的非法颜色标签 / 富文本而抛异常，
+            // 未配对的 BeginScrollView 会污染 Unity 的滚动视图状态栈，
+            // 表现为“滚动条偶发消失、只剩滚轮可用”。用 try/finally 确保始终 End。
+            Widgets.BeginScrollView(outRect, ref scrollPositionList, viewRect);
+            try
             {
-                Trait trait = traits[i];
-                Rect rowRect = new(0f, curY, viewRect.width, 40f);
-                bool isSelected = (selectedTrait == trait);
-
-                if (!isSelected && i % 2 == 1)
+                float curY = 0f;
+                for (int i = 0; i < traits.Count; i++)
                 {
-                    Widgets.DrawBoxSolid(rowRect, ItemAltColor);
+                    Trait trait = traits[i];
+                    Rect rowRect = new(0f, curY, viewRect.width, 40f);
+                    bool isSelected = (selectedTrait == trait);
+
+                    if (!isSelected && i % 2 == 1)
+                    {
+                        Widgets.DrawBoxSolid(rowRect, ItemAltColor);
+                    }
+
+                    if (isSelected)
+                    {
+                        Widgets.DrawBoxSolid(rowRect, SelectedBgColor);
+                        Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y, 4f, rowRect.height), SelectedBorderColor);
+                    }
+
+                    Widgets.DrawHighlightIfMouseover(rowRect);
+
+                    if (Widgets.ButtonInvisible(rowRect))
+                    {
+                        selectedTrait = trait;
+                        SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click, null);
+                    }
+
+                    Rect labelRect = rowRect.ContractedBy(10f, 0f);
+                    Text.Anchor = TextAnchor.MiddleLeft;
+
+                    if (isSelected) GUI.color = new Color(0.8f, 0.95f, 1f);
+                    else GUI.color = new Color(0.8f, 0.8f, 0.8f);
+
+                    Widgets.Label(labelRect, trait.LabelCap);
+
+                    GUI.color = Color.white;
+                    Text.Anchor = TextAnchor.UpperLeft;
+
+                    curY += 40f;
                 }
-
-                if (isSelected)
-                {
-                    Widgets.DrawBoxSolid(rowRect, SelectedBgColor);
-                    Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y, 4f, rowRect.height), SelectedBorderColor);
-                }
-
-                Widgets.DrawHighlightIfMouseover(rowRect);
-
-                if (Widgets.ButtonInvisible(rowRect))
-                {
-                    selectedTrait = trait;
-                    SoundStarter.PlayOneShotOnCamera(SoundDefOf.Click, null);
-                }
-
-                Rect labelRect = rowRect.ContractedBy(10f, 0f);
-                Text.Anchor = TextAnchor.MiddleLeft;
-
-                if (isSelected) GUI.color = new Color(0.8f, 0.95f, 1f);
-                else GUI.color = new Color(0.8f, 0.8f, 0.8f);
-
-                Widgets.Label(labelRect, trait.LabelCap);
-
-                GUI.color = Color.white;
-                Text.Anchor = TextAnchor.UpperLeft;
-
-                curY += 40f;
             }
-
-            Widgets.EndScrollView();
+            finally
+            {
+                Widgets.EndScrollView();
+            }
         }
 
         private void DrawRightDescription(Rect rect)
@@ -173,9 +186,16 @@ namespace QING_Traits
 
                 Rect scrollViewRect = new(0f, 0f, scrollOutRect.width - 16f, contentHeight);
 
+                // 同样以 try/finally 保证 Begin/End 严格配对，避免描述文本解析异常时污染滚动视图状态
                 Widgets.BeginScrollView(scrollOutRect, ref scrollPositionDesc, scrollViewRect);
-                Widgets.Label(scrollViewRect, desc);
-                Widgets.EndScrollView();
+                try
+                {
+                    Widgets.Label(scrollViewRect, desc);
+                }
+                finally
+                {
+                    Widgets.EndScrollView();
+                }
             }
             else
             {

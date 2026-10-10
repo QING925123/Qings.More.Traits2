@@ -2,6 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 using QING_Traits.ConditionCheckers;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -18,6 +19,7 @@ namespace QING_Traits.Patches
     /// 参考：原版 Ideology 使用相同的 FoodTypeFlags 做肉食/素食检测
     /// </summary>
     [HarmonyPatch(typeof(Thing), "Ingested")]
+    [QingPatchOwner("Trait")]
     public static class Patch_特性食物心情
     {
         [HarmonyPostfix]

@@ -39,12 +39,10 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 检测器显示名称
         /// </summary>
-        public override string Label => "社交特性检测器";
 
         /// <summary>
         /// 检测器描述
         /// </summary>
-        public override string Description => "检测Pawn的社交特性相关条件，可配置检测任意特性";
 
         /// <summary>
         /// 检测频率

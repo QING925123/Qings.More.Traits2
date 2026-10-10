@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using Verse;
 using Verse.AI;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -20,6 +21,7 @@ namespace QING_Traits
     /// 若存在且命中免疫规则 → 阻止精神状态触发并显示特效
     /// </summary>
     [HarmonyPatch(typeof(MentalStateHandler), "TryStartMentalState")]
+    [QingPatchOwner("Trait")]
     public static class MentalStateImmunity_精神状态免疫补丁
     {
         // ----------------------------------------------------------------

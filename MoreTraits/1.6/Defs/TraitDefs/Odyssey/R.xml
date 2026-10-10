@@ -14,7 +14,7 @@
 		<degreeDatas>
 			<li>
 				<label>繁星居者</label>
-				<description>[PAWN_nameDef]是天生的太空住民。[PAWN_pronoun]在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」采矿效率+30%&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]是天生的太空住民。[PAWN_pronoun]在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」采矿效率+30%&lt;/color&gt;</description>
 				<statOffsets>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.3</VacuumResistance>
 					<!--真空抗性-->
@@ -55,7 +55,7 @@
 		<degreeDatas>
 			<li>
 				<label>深空思维</label>
-				<description>[PAWN_nameDef]经历过太多亚光速航行，[PAWN_pronoun]的身体似乎已经适应了超长时间的太空旅行。钟慢效应在[PAWN_pronoun]身上体现的远比其他个体身上要敏感的多，尤其是在[PAWN_nameDef]脑子里面。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」不会遗忘知识&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]经历过太多亚光速航行，[PAWN_pronoun]的身体似乎已经适应了超长时间的太空旅行。钟慢效应在[PAWN_pronoun]身上体现的远比其他个体身上要敏感的多，尤其是在[PAWN_nameDef]脑子里面。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」不会遗忘知识&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -80,13 +80,17 @@
 	</TraitDef>
 	
 	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
-		<defName>QING_YYJHT</defName>
+		<defName>QING_SXDN</defName>
 		<degreeDatas>
 			<li>
-				<label>厌氧菌合体</label>
-				<description>[PAWN_nameDef]在一次太空实验中被一群变异的厌氧菌附着，久而久之形成了一种其他的共生状态。这些厌氧菌在有大气的星球上，毫无反应，但一旦[PAWN_pronoun]暴露在太空环境中，这些小家伙立刻精神抖擞地开始修补宿主。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」每天恢复50%生命值&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;</description>
-				<hungerRateFactor>1.15</hungerRateFactor>
-				<!-- 饥饿速率 -->
+				<label>酸血毒囊</label>
+				<description>[PAWN_nameDef]的血液被荧光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破[PAWN_pronoun]皮肤的人，会沾到这种发光的酸性血液。这些酸性血液会逐渐使攻击者中毒直到死亡，然后被无情的荧光森林吞噬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」使攻击者逐渐中毒。&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<MoveSpeed>-0.3</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -94,20 +98,12 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_StrangeBacteria</hediffDef>
-						<conditionCheckers>
-							<li>PawnSpaceHabitat</li>
-						</conditionCheckers>
-						<checkerParameters>
-							<li>
-								<key>mode</key>
-								<value>inspace</value>
-							</li>
-						</checkerParameters>
+						<hediffDef>QING_Hediff_VenomGland</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
 		</modExtensions>
+
 	</TraitDef>
 	
 	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
@@ -115,7 +111,7 @@
 		<degreeDatas>
 			<li>
 				<label>铁鬃</label>
-				<description>[PAWN_nameDef]为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击[PAWN_pronoun]的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」对攻击者造成豪猪刺反击。&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#6CB4EE&gt;✦奥德赛 (Odyssey) DLC &lt;/color&gt;
+				<description>[PAWN_nameDef]为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击[PAWN_pronoun]的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」对攻击者造成豪猪刺反击。&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<PawnBeauty>-1</PawnBeauty>

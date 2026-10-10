@@ -15,67 +15,45 @@ namespace QING_Traits.TraitRaritySystem
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
             /// <summary>
             /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
             /// </summary>
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "TraitRarityDefCache";
+            public override string CacheName => "TraitRarityDefCache";
 
-            public int ItemCount => cache?.Count ?? 0;
+            public override int ItemCount => cache?.Count ?? 0;
 
-            public long HitCount => _hitCount;
+            /// <summary>
+            /// 作用域：稀有度映射完全由 Def 派生，与具体存档无关
+            /// </summary>
+            public override CacheScope Scope => CacheScope.DefDerived;
 
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 清理优先级：10 —— 最底层的数据，最先清、最先重建，供其它缓存复用
+            /// </summary>
+            public override int ClearPriority => 10;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
-
-            public void Initialize()
+            public override void Initialize()
             {
                 TraitRarityDefCache.Initialize();
             }
 
-            public void Clear()
+            public override void Clear()
             {
                 TraitRarityDefCache.Clear();
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 Clear();
                 Initialize();
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 
@@ -90,12 +68,25 @@ namespace QING_Traits.TraitRaritySystem
         private static bool initialized = false;
 
         /// <summary>
-        /// 初始化缓存
+        /// 缓存构建时对应的语言目录名。
+        /// 切换语言后原版会重新加载 Def，旧的 TraitRarityDef 引用失效（其 label 仍为旧语言），
+        /// 通过对比该值触发缓存重建，保证稀有度名称跟随语言切换。
+        /// </summary>
+        private static string cachedLangFolder;
+
+        /// <summary>
+        /// 判断当前语言是否与缓存构建时不一致
+        /// </summary>
+        private static bool IsLanguageChanged()
+        {
+            return cachedLangFolder != LanguageDatabase.activeLanguage?.folderName;
+        }
+
+        /// <summary>
+        /// 初始化缓存（会在语言变化时自动重建）
         /// </summary>
         public static void Initialize()
         {
-            if (initialized) return;
-
             cache = new Dictionary<RarityType, TraitRarityDef>();
 
             // 遍历所有TraitRarityDef，建立映射
@@ -108,6 +99,8 @@ namespace QING_Traits.TraitRaritySystem
             }
 
             initialized = true;
+            // 记录本次构建所用语言，供下次访问时对比以检测语言切换
+            cachedLangFolder = LanguageDatabase.activeLanguage?.folderName;
         }
 
         /// <summary>
@@ -117,8 +110,8 @@ namespace QING_Traits.TraitRaritySystem
         /// <returns>对应的TraitRarityDef，如果不存在则返回null</returns>
         public static TraitRarityDef GetRarityDef(RarityType rarity)
         {
-            // 确保缓存已初始化
-            if (!initialized)
+            // 确保缓存已初始化（语言切换后需重建，否则仍指向旧语言 Def）
+            if (!initialized || IsLanguageChanged())
             {
                 Initialize();
             }
@@ -134,11 +127,11 @@ namespace QING_Traits.TraitRaritySystem
             // 尝试从缓存获取
             if (currentCache.TryGetValue(rarity, out TraitRarityDef def))
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return def;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             // 如果缓存中没有，尝试重新查找（可能动态添加了新的定义）
             foreach (TraitRarityDef d in DefDatabase<TraitRarityDef>.AllDefs)
             {
@@ -168,8 +161,8 @@ namespace QING_Traits.TraitRaritySystem
         /// </summary>
         public static IEnumerable<TraitRarityDef> GetAllRarityDefs()
         {
-            // 确保缓存已初始化
-            if (!initialized)
+            // 确保缓存已初始化（语言切换后需重建，否则仍指向旧语言 Def）
+            if (!initialized || IsLanguageChanged())
             {
                 Initialize();
             }

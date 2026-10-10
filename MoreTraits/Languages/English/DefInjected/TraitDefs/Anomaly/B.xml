@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]在某处荒野苏醒之后，发现自己的手臂有一串古怪的刻痕，像某种符号。[PAWN_pronoun]不知道那是什么，只知道当虚空撕裂、怪物涌出时，那些印记会发烫。[PAWN_nameDef]多方打探才知道这是某种密教符文，是哪些狂热者在祭祀时为哪些牲祭刻上的，但不知为什么，那些狂热者最后放过了你。\n\n‹color=#00FF00› - 「祭牲」异象基础研究点数+10‹/color› -->
+	<QING_JSXCZ.degreeDatas.0.description>[PAWN_nameDef] awoke somewhere in the wilderness to find a string of strange carvings on {PAWN_possessive} arm, like some kind of symbol. {PAWN_pronoun} doesn't know what they are, only that the marks grow hot when the void tears open and monsters pour out. After much inquiry, [PAWN_nameDef] learned they are a kind of cultist rune, carved into sacrificial victims during rituals by zealots - though for reasons unknown, those zealots ultimately let {PAWN_pronoun} go.\n\n&lt;color=#00FF00&gt; - "Sacrifice" anomaly basic research points +10&lt;/color&gt;</QING_JSXCZ.degreeDatas.0.description>
+	<!-- EN: 祭祀幸存者 -->
+	<QING_JSXCZ.degreeDatas.0.label>Ritual Survivor</QING_JSXCZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}身上的祭祀符文在消散时释放出暗淡的知识光辉……获得了关于异常现象的珍贵研究资料。 -->
+	<QING_JSXCZ.modExtensions.0.sacrificeEffects.0.messageText>The sacrificial runes on {PAWN_nameDef}'s body release a dim radiance of knowledge as they fade... granting precious research data on anomalous phenomena.</QING_JSXCZ.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}对那些不可名状之物有着深层的、近乎本能的恐惧。每当金属怪形、蹒跚者或其他异象实体在附近出现时，{PAWN_pronoun}就会被恐惧攫住，陷入无法自控的恐慌——僵在原地不敢动弹，也无法与任何人正常交谈。\n\n‹color=#00FF00› - 遇到异象实体有概率恐慌‹/color› -->
+	<QING_STKJ.degreeDatas.0.description>{PAWN_nameDef} has a deep, almost instinctive terror of things unnameable. Whenever metalhorrors, shamblers, or other anomalies appear nearby, {PAWN_pronoun} is seized by terror and falls into uncontrollable panic - freezing in place and unable to speak with anyone normally.\n\n&lt;color=#00FF00&gt; - Chance to panic when encountering anomalous entities&lt;/color&gt;</QING_STKJ.degreeDatas.0.description>
+	<!-- EN: 实体恐惧 -->
+	<QING_STKJ.degreeDatas.0.label>Entity Terror</QING_STKJ.degreeDatas.0.label>
+</LanguageData>

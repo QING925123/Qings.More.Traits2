@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using QING_Traits.CacheSystem;
+using QING_Traits.PatchSystem.EventSystem;
 using RimWorld;
 using Verse;
 
@@ -19,6 +21,70 @@ namespace QING_Traits.ConditionCheckers
         private static readonly Dictionary<int, (int tick, float damageAmount)> lastDamageRecords = [];
 
         /// <summary>
+        /// 清理过期记录时的临时键缓冲区（复用，避免每次清理都分配新 List 产生垃圾）
+        /// 本项目全程单线程，不存在并发访问
+        /// </summary>
+        private static readonly List<int> cleanupBuffer = [];
+
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让受伤记录接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
+        ///
+        /// 为什么必须清：
+        ///   1. 键是 pawn.thingIDNumber，只在单个存档内唯一 —— 读档后别的 Pawn 可能复用它，
+        ///      条件检测会读到上一个存档的「最近受伤」结论；
+        ///   2. 读档后 TicksGame 回退，CleanupExpiredRecords 里的
+        ///      `currentTick - 记录tick > maxAge` 长期为假，过期记录再也清理不掉。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "RecentlyDamagedRecord";
+
+            public override int ItemCount => lastDamageRecords.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 记录的是本存档 Pawn 的受伤时刻
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：136 —— 纯记录字典，无依赖
+            /// </summary>
+            public override int ClearPriority => 136;
+
+            /// <summary>
+            /// 状态存储型缓存：只记录「最后受伤 tick / 伤害量」，没有命中率概念
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                ClearAllDamageRecords();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空全部受伤记录
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// 命名刻意避开基类的 ClearAll：ConditionCheckerBase 也有一个同名的静态清理方法，
+        /// 派生类里重名会触发 CS0108（隐藏基类成员）并造成调用歧义。
+        /// </summary>
+        public static void ClearAllDamageRecords()
+        {
+            lastDamageRecords.Clear();
+        }
+
+        /// <summary>
         /// 检测时间窗口（ticks），默认60刻≈1秒
         /// 超过此时间的伤害记录视为过期
         /// </summary>
@@ -35,10 +101,6 @@ namespace QING_Traits.ConditionCheckers
         public bool IgnoreZeroDamage { get; set; } = true;
 
         public override string CheckerId => "PawnRecentlyDamaged";
-
-        public override string Label => "最近受伤检测";
-
-        public override string Description => "检测Pawn在指定时间窗口内是否受到过伤害";
 
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
@@ -60,7 +122,6 @@ namespace QING_Traits.ConditionCheckers
             if (record.damageAmount < MinDamageAmount)
                 return false;
 
-            context.ResultDetail = $"最近受过伤: {record.damageAmount}点 ({currentTick - record.tick}刻前)";
             context.DamageInfo ??= new DamageInfo(DamageDefOf.Scratch, record.damageAmount);
             return true;
         }
@@ -82,16 +143,13 @@ namespace QING_Traits.ConditionCheckers
             // 记录伤害信息到静态字典
             lastDamageRecords[pawn.thingIDNumber] = (Find.TickManager.TicksGame, dinfo.Amount);
 
-            // 分发事件：遍历该Pawn身上所有健康状态，找到事件计数器组件并触发计数
-            var hediffs = pawn.health.hediffSet.hediffs.ToList();
-            foreach (var hediff in hediffs)
-            {
-                var counterComp = hediff.TryGetComp<HediffComp_QING_EventCounter>();
-                if (counterComp != null && counterComp.Props.counterType == CounterType.Damage)
-                {
-                    counterComp.OnEventTriggered(dinfo.Amount);
-                }
-            }
+            // 分发事件：派发到语义事件总线，由 PawnCounterEventHandler 统一处理计数器递增。
+            // 这里原先内联着「遍历 hediff 找 Damage 计数器」的一段逻辑，与 PatchManager_Event
+            // 里另外 11 处逐句同形（本方法注释也自陈「原逻辑来自 PreApplyDamagePrefix」）。
+            // 收拢到总线后，这份判定规则在全项目只存在一份实现。
+            // 走的是 TriggerEventImmediately 语义：计数器绝不能被去重缓存吞掉，
+            // 否则 600 tick 内的连续受击只会被记成一次，直接吃掉计数。
+            Qing_EventDispatch.NotifyCounter(pawn, CounterType.Damage, dinfo.Amount);
 
             // 注入受伤记忆心情（事件驱动，不依赖ThoughtWorker轮询）
             InjuryMemoryUtility.TryGiveInjuryMemory(pawn);
@@ -129,10 +187,20 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
-        /// 清理所有过期的受伤记录（定期调用防止内存泄漏）
-        /// 性能优化：
-        /// 1. 缩短清理窗口至7游戏天，避免长时间运行后字典膨胀
-        /// 2. 清理已死亡/销毁/离开地图的Pawn记录，防止内存泄漏
+        /// 清理所有过期的受伤记录（定期调用，防止字典无上限膨胀）
+        ///
+        /// 性能说明（本方法曾是一处 O(n×m) 热点）：
+        /// 旧实现在遍历每条记录时，还会再遍历 Find.Maps 上每张地图的全部 Pawn，
+        /// 用 LINQ Any 判断「这个 pawnId 是否还在地图上」，单次代价是 记录数 × 全图 Pawn 数；
+        /// 后期存档（数百条记录 × 上百 Pawn × 多张地图）里每次调用都要做数万次比较。
+        ///
+        /// 现在只按 tick 过期判断，复杂度降为 O(n)，零 LINQ、零分配：
+        /// - 记录里存的是 (tick, damageAmount)，**不持有任何 Pawn 引用**，
+        ///   所以「Pawn 死亡后记录残留」不会造成内存泄漏，最多多占 16 字节；
+        ///   真正的风险是字典无上限增长，这一点由「超过 maxAge 即删」完整覆盖；
+        /// - 读档后 TicksGame 会回退，此时 currentTick - lastTick 变成负数，
+        ///   仅靠 isExpired 判不出来，因此额外加一条「lastTick 落在未来」的兜底判定
+        ///   （正常读档路径已由 RecentlyDamagedRecord 桥接整体清空，这里只是双保险）。
         /// </summary>
         public static void CleanupExpiredRecords()
         {
@@ -140,43 +208,29 @@ namespace QING_Traits.ConditionCheckers
                 return;
 
             int currentTick = Find.TickManager.TicksGame;
-            int maxAge = 600000; // 最大保留时间：7游戏天（原为1年，过长会导致内存膨胀）
+            const int maxAge = 600000; // 最大保留时间：7 游戏天
 
-            var invalidKeys = new List<int>();
+            // 复用缓冲区，避免每次清理都 new List<int>() 产生垃圾
+            cleanupBuffer.Clear();
 
             foreach (var kv in lastDamageRecords)
             {
-                int pawnId = kv.Key;
                 int lastTick = kv.Value.tick;
 
-                // 条件1：记录超过最大保留时间
-                bool isExpired = currentTick - lastTick > maxAge;
-
-                // 条件2：Pawn已不在任何玩家地图上（可能已死亡/销毁/离开）
-                bool isPawnGone = true;
-                if (Current.Game != null && Find.Maps != null)
+                // 记录过期，或记录的 tick 落在未来（读档回退导致），都视为无效
+                if (currentTick - lastTick > maxAge || lastTick > currentTick)
                 {
-                    foreach (var map in Find.Maps)
-                    {
-                        if (map.mapPawns?.AllPawns?.Any(p => p.thingIDNumber == pawnId) == true)
-                        {
-                            isPawnGone = false;
-                            break;
-                        }
-                    }
-                }
-
-                if (isExpired || isPawnGone)
-                {
-                    invalidKeys.Add(pawnId);
+                    cleanupBuffer.Add(kv.Key);
                 }
             }
 
-            // 批量移除无效记录
-            foreach (var key in invalidKeys)
+            // 批量移除无效记录（先收集再删除，避免遍历中修改字典）
+            for (int i = 0; i < cleanupBuffer.Count; i++)
             {
-                lastDamageRecords.Remove(key);
+                lastDamageRecords.Remove(cleanupBuffer[i]);
             }
+
+            cleanupBuffer.Clear();
         }
 
         #endregion

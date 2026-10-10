@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。 -->
+	<Mysteriouspotion_ScarletBloodBrewing.description>After drinking, the veins flush faintly red, the heart races, the mind goes hazy - and wounds clot markedly faster.</Mysteriouspotion_ScarletBloodBrewing.description>
+	<!-- EN: 猩红血酿 -->
+	<Mysteriouspotion_ScarletBloodBrewing.label>Scarlet Blood Brew</Mysteriouspotion_ScarletBloodBrewing.label>
+	<!-- EN: 受到火焰伤害刺激，身体激发修复功能 -->
+	<QING_Hediff_FlameRestoration.description>Stimulated by fire damage, the body triggers its own repair functions.</QING_Hediff_FlameRestoration.description>
+	<!-- EN: 烈焰修复 -->
+	<QING_Hediff_FlameRestoration.label>Flame Restoration</QING_Hediff_FlameRestoration.label>
+	<!-- EN: 植入的修复纳米机械正在肉仆体内缓慢工作，重建缺失或受损的器官。这个过程需要大量时间，每天尝试恢复10%器官耐久。 -->
+	<QING_Hediff_OrganRegeneration.description>Implanted repair nanomachines work slowly inside the flesh servant, rebuilding missing or damaged organs. The process takes a great deal of time, attempting to restore 10% organ durability each day.</QING_Hediff_OrganRegeneration.description>
+	<!-- EN: 器官再生 -->
+	<QING_Hediff_OrganRegeneration.label>Organ Regeneration</QING_Hediff_OrganRegeneration.label>
+	<!-- EN: 相位偏析装甲超载运转中。受损组织正被临时置换为平行相位中的完好副本，伤口以违背常理的方式逆向愈合，缺失的肢体在像素化闪烁中重新凝实。修复速度与此次承受的伤害总量成正比。（不包括疤痕修复） -->
+	<QING_Hediff_SegregationRepair.description>Phase segregation armour running in overload. Damaged tissue is temporarily swapped for intact copies from a parallel phase; wounds heal in reverse, against all natural law, and missing limbs re-solidify amid pixelated flickering. Repair speed is proportional to the total damage taken in this instance. (Scars are not repaired.)</QING_Hediff_SegregationRepair.description>
+	<!-- EN: 偏析修复 -->
+	<QING_Hediff_SegregationRepair.label>Segregation Repair</QING_Hediff_SegregationRepair.label>
+</LanguageData>

@@ -145,4 +145,4 @@
 
 - [通用词条索引](ch3_common)
 - [机制库详解](ch3_tags)
-- [特性图鉴](ch2_rarity)
+- [特性图鉴](ch2_traits)

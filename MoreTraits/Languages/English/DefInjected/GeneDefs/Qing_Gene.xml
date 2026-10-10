@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     GeneDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 此基因携带者经过黑暗超凡基因改造，细胞衰老进程被重置，代谢错误被持续清除。他们的生物学衰老会被几乎无限期的延长，巅峰生理状态将持续保持。 -->
+	<QING_Ageless.description>Carriers of this gene have been remade by dark archotech gene-craft: the cellular ageing process is reset and metabolic errors are continuously cleared. Their biological ageing is extended almost indefinitely, and peak physiological condition is maintained.</QING_Ageless.description>
+	<!-- EN: 不朽 -->
+	<QING_Ageless.label>Immortal</QING_Ageless.label>
+	<!-- EN: 不朽者 -->
+	<QING_Ageless.labelShortAdj>Immortal</QING_Ageless.labelShortAdj>
+	<!-- EN: 不朽 -->
+	<QING_Ageless.symbolPack.prefixSymbols.0.symbol>Immortal</QING_Ageless.symbolPack.prefixSymbols.0.symbol>
+	<!-- EN: 永恒 -->
+	<QING_Ageless.symbolPack.prefixSymbols.1.symbol>Eternal</QING_Ageless.symbolPack.prefixSymbols.1.symbol>
+	<!-- EN: 永生 -->
+	<QING_Ageless.symbolPack.prefixSymbols.2.symbol>Everlasting</QING_Ageless.symbolPack.prefixSymbols.2.symbol>
+	<!-- EN: 不灭 -->
+	<QING_Ageless.symbolPack.prefixSymbols.3.symbol>Imperishable</QING_Ageless.symbolPack.prefixSymbols.3.symbol>
+</LanguageData>

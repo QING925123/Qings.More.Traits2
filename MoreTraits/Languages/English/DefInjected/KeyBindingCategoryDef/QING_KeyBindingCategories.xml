@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     KeyBindingCategoryDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 青的更多特性模组的相关快捷键。 -->
+	<QING_MoreTraits.description>Key bindings for the Qing's More Traits mod.</QING_MoreTraits.description>
+	<!-- EN: 青的更多特性 -->
+	<QING_MoreTraits.label>Qing's More Traits</QING_MoreTraits.label>
+</LanguageData>

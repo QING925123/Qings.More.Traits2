@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 在[PAWN_nameDef]被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n‹color=#00FF00› - 「祭牲」催熟献祭点附近半径40格的所有作物‹/color› -->
+	<QING_FRJP.degreeDatas.0.description>The moment [PAWN_nameDef] is sacrificed, blood pours into the earth. Roots begin to writhe, stalks push up through cracked soil, and buds bloom the very second the blood seeps into the ground - the whole map turns so green it looks like spring stepped on it.\n\n&lt;color=#00FF00&gt; - "Sacrifice" ripens all crops within a radius of 40 tiles of the sacrifice spot&lt;/color&gt;</QING_FRJP.degreeDatas.0.description>
+	<!-- EN: 丰饶祭品 -->
+	<QING_FRJP.degreeDatas.0.label>Offering of Abundance</QING_FRJP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的鲜血渗入大地，根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开……献祭点周围大片的作物瞬间成熟。 -->
+	<QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s blood seeps into the earth. Roots writhe, stalks push up through cracked soil, buds bloom the very second the blood soaks in... and vast swathes of crops around the sacrifice spot ripen instantly.</QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: [PAWN_nameDef]的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在[PAWN_possessive]的记忆里，只在等一个时机。当[PAWN_nameDef]被献祭的那一刻，那些知识就会涌现出来。\n\n‹color=#00FF00› - 「祭牲」异象基础研究点数+25，高级异象研究点数+25‹/color› -->
+	<QING_JJWK.degreeDatas.0.description>[PAWN_nameDef]'s head holds things it should not. Knowledge of the void clings to {PAWN_possessive} memory like a parasite, waiting for its moment. And when [PAWN_nameDef] is sacrificed, that knowledge pours out.\n\n&lt;color=#00FF00&gt; - "Sacrifice" +25 basic anomaly research points, +25 advanced anomaly research points&lt;/color&gt;</QING_JJWK.degreeDatas.0.description>
+	<!-- EN: 禁忌文库 -->
+	<QING_JJWK.degreeDatas.0.label>Forbidden Archive</QING_JJWK.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}脑海中的禁忌知识在消散时彻底爆发！大量关于异象的研究资料涌入殖民地档案。 -->
+	<QING_JJWK.modExtensions.0.sacrificeEffects.0.messageText>The forbidden knowledge in {PAWN_nameDef}'s mind bursts free as {PAWN_pronoun} fades! A flood of anomaly research data pours into the colony's archives.</QING_JJWK.modExtensions.0.sacrificeEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}的实验室贴满诡异符号的图纸，{PAWN_possessive}瞳孔里倒映着常人看不见的虚境波纹。当研究异象时，{PAWN_pronoun}会进入某种超然状态——笔尖自动记录启示，仪器自发解析数据，仿佛有不可名状之物正握着{PAWN_possessive}的手书写真理。\n\n‹color=#00FF00›【技能】\n - 清除区域迷雾‹/color› -->
+	<QING_LSYJ.degreeDatas.0.description>{PAWN_nameDef}'s laboratory is plastered with diagrams of uncanny symbols, and {PAWN_possessive} pupils reflect void-ripples no ordinary person can see. When studying anomalies {PAWN_pronoun} enters a kind of transcendent state - the pen records revelations on its own, instruments parse data by themselves, as though something unnameable were holding {PAWN_possessive} hand and writing truth.\n\n&lt;color=#00FF00&gt;【Skills】\n - Clear area fog&lt;/color&gt;</QING_LSYJ.degreeDatas.0.description>
+	<!-- EN: 灵视研究 -->
+	<QING_LSYJ.degreeDatas.0.label>Second-Sight Research</QING_LSYJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}全身皮肤都被刻满发光的灵能符文，那些符号在{PAWN_possessive}痛苦时会诡异地蠕动。灵能者们围着{PAWN_pronoun}低声吟唱时，{PAWN_nameDef}的尖叫声总能让{PAWN_nameDef}崩溃，但仪式需要{PAWN_pronoun}保持清醒直到最后一刻。\n\n‹color=#00FF00› - 【状态】\n - 「受击」≥20时激发血灵护盾，最多三次\n - 携带“亡魂脊柱”（自然刷新时携带）\n - 「祭牲」仪式执行者获得全技能+1‹/color› -->
+	<QING_SJ.degreeDatas.0.description>{PAWN_nameDef}'s skin is covered entirely in glowing psychic runes, glyphs that writhe uncannily whenever {PAWN_pronoun} is in pain. As psychics chant around {PAWN_pronoun} in low voices, {PAWN_nameDef}'s screaming would be enough to break {PAWN_pronoun} - but the ritual requires {PAWN_pronoun} to stay conscious until the very last moment.\n\n&lt;color=#00FF00&gt; - 【Status】\n - "Being hit" for 20+ triggers a blood-spirit shield, up to three times\n - Carries a "wraith spine" (carried on natural spawn)\n - "Sacrifice" the ritual organizer gains +1 to all skills&lt;/color&gt;</QING_SJ.degreeDatas.0.description>
+	<!-- EN: 牲祭 -->
+	<QING_SJ.degreeDatas.0.label>Living Offering</QING_SJ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的符文在消散了，力量被源源不断的注入了{ORGANIZER_nameDef}体内！{ORGANIZER_pronoun}感觉所有技艺都精进了。 -->
+	<QING_SJ.modExtensions.1.sacrificeEffects.0.messageText>{PAWN_nameDef}'s runes have dispersed, and the power flows unceasingly into {ORGANIZER_nameDef}! {ORGANIZER_pronoun} feels every skill improve.</QING_SJ.modExtensions.1.sacrificeEffects.0.messageText>
+</LanguageData>

@@ -1,0 +1,67 @@
+# 批 16：ThoughtDefs\QING_Thoughts_Memory.xml(56) + QING_Thoughts_SituationalSocial.xml(8) + QING_Thoughts_SharedBed.xml(2)
+QING_BJ_Grief.stages.0.description	Lies... lies!! Lies!!!! Lies!!!!! How could {0} possibly die? {0} promised to stay by {1}'s side forever... liars must swallow a thousand needles, you know? Ah... but {0} is already dead... then {1} has no reason to exist either, right? But it is fine... {1} will bring {0} back... by any means... digging out the bones... locking the soul inside {1}'s body... {0} will always be {1}'s... not even death can take {0} away from {1}...
+QING_BJ_Grief.stages.0.label	Give {0} Back to Me...
+QING_DS_SarcasticComment.stages.0.description	The words are harsh, but unexpectedly there is some truth to them...
+QING_DS_SarcasticComment.stages.0.label	Biting Words
+QING_DS_Taunted.stages.0.description	Being insulted and mocked makes me feel truly awful.
+QING_DS_TauntJoy.stages.0.label	Mocking Others
+QING_GloriousHumanSacrifice.stages.0.description	The sacrifice ritual was an unprecedented success! The void itself trembles! The offered one's soul was utterly devoured, and in return - a stunning fortune descended upon us in the form of silver! This is a gift from the abyss!
+QING_GloriousHumanSacrifice.stages.0.label	Glorious Sacrifice
+QING_GoodHumanSacrifice.stages.0.description	The sacrifice ritual was completed successfully! The void's wrath has subsided, and the offered one's life force poured down as a great quantity of silver. This is a chilling power.
+QING_GoodHumanSacrifice.stages.0.label	Successful Sacrifice
+QING_LacklusterHumanSacrifice.stages.0.description	The sacrifice ritual barely completed, but the void seemed utterly uninterested. The silver yield was pitiful - it felt as though this sacrifice was pointless.
+QING_LacklusterHumanSacrifice.stages.0.label	Mediocre Sacrifice
+QING_LT_TastingWine.stages.0.description	The taste of this wine is simply exquisite! Every drop holds the winemaker's craft and the settling of years, leaving me enchanted.
+QING_LT_TastingWine.stages.0.label	Savour the Wine
+QING_LTBS_KilledEntity.stages.0.description	Another anomalous entity destroyed. My hands were born to deal with these entities.
+QING_LTBS_KilledEntity.stages.0.label	Entity Hunt!
+QING_PsychicInterventionCalm.stages.0.description	After professional psychic guidance and deep reassurance, my inner self has found an unprecedented calm and stability. The anxieties and fears that once troubled me seem gently smoothed away.
+QING_PsychicInterventionCalm.stages.0.label	Inner Calm
+QING_RSZY_AteBad.stages.0.description	Days without meat are simply unbearable!
+QING_RSZY_AteBad.stages.0.label	Forced Vegetarianism
+QING_RSZY_AteGood.stages.0.description	Meat is the only true delicacy!
+QING_RSZY_AteGood.stages.0.label	Satisfying Meat
+QING_SSKJ_SurgeryOther.stages.0.description	Seeing surgical instruments and medical procedures worked on another person reminds me of those terrifying memories from the slaughterhouse-like colony.
+QING_SSKJ_SurgeryOther.stages.0.label	Witnessing Surgery
+QING_SSKJ_SurgerySelf.stages.0.description	When that cold surgical instrument touched my skin, I felt as if I were back in that slaughterhouse of a colony... fear flooded over me like a tide.
+QING_SSKJ_SurgerySelf.stages.0.label	Surgical Nightmare
+QING_SSZY_AteBad.stages.0.description	I ate meat... it makes me feel sick and guilty.
+QING_SSZY_AteBad.stages.0.label	Forced to Eat Meat
+QING_SSZY_AteGood.stages.0.description	Vegetarian food puts both my body and mind at ease!
+QING_SSZY_AteGood.stages.0.label	Satisfying Vegetarian Food
+QING_T_WarmColony.stages.0.description	Talking with companions makes this cold world feel warm.
+QING_T_WarmColony.stages.0.label	Warm Colony
+QING_T_WarmHeart.stages.0.description	After sincere care from a warm-hearted companion, warmth wells up in my heart.
+QING_T_WarmHeart.stages.0.label	Cared For by a Warm Heart
+QING_T_YLGQ_ThreatExcitement.stages.0.description	I sense the threat approaching - it comes... at last it comes! They descend with fire and order, to purify this ugly colony utterly. What a magnificent prelude to destruction...
+QING_T_YLGQ_ThreatExcitement.stages.0.label	Heavenly Host Descends!
+QING_TerribleHumanSacrifice.stages.0.description	The sacrifice ritual failed utterly. {PAWN_pronoun} struggled desperately before the altar, and the void seemed to reject our offering entirely... it was all too terrible.
+QING_TerribleHumanSacrifice.stages.0.label	Dreadful Sacrifice
+QING_Thought_DeathWish.stages.0.description	The soul that served the dead has returned to heaven at last; that comforts us greatly.
+QING_Thought_DeathWish.stages.0.label	Death Wish
+QING_Thought_NewFaith.stages.0.description	Finding a new anchor of faith in the ritual fills the heart with hope and strength - though how long this devotion will last, even {PAWN_nameDef} has no idea.
+QING_Thought_NewFaith.stages.0.label	New Faith
+QING_Thought_PerfectConclusion.stages.0.description	{PAWN_nameDef}'s sacrifice was so grand and magnificent that everyone lingered, unable to look away.
+QING_Thought_PerfectConclusion.stages.0.label	Flawless Curtain Call
+QING_Thought_QuestFailure.stages.0.description	The quest's failure plunges me into deep self-doubt, as if I have lost the meaning of life.
+QING_Thought_QuestFailure.stages.0.label	Quest Failure Despair
+QING_Thought_QuestSuccess.stages.0.description	The sense of achievement from completing the quest excites me immensely, as if I have gained a new drive for life.
+QING_Thought_QuestSuccess.stages.0.label	Quest Success Joy
+QING_Thought_RecentlyInjured.stages.0.description	It hurts... the wound still throbs.
+QING_Thought_RecentlyInjured.stages.0.label	Recently Injured
+QING_Thought_RitualAnxiety.stages.0.description	An indescribable unease during the ritual, as if everyone around is scrutinising me... this anxiety follows me everywhere.
+QING_Thought_RitualAnxiety.stages.0.label	Ritual Anxiety
+QING_WZZY_TradeJoy.stages.0.description	Another deal closed! This haggling and mutual benefit feels wonderful.
+QING_WZZY_TradeJoy.stages.0.label	Trade Thrill
+QING_XCSR_KilledHuman.stages.0.description	This guilt is too heavy... why was I made to do such a thing?
+QING_XCSR_KilledHuman.stages.0.label	Taking a Life
+QING_BJ_ObsessionOpinion.stages.0.description	{0} is everything to {1}... {1} would give anything for {0}...
+QING_BJ_ObsessionOpinion.stages.0.label	My Beloved
+QING_DS_Opinion.stages.0.description	This person always speaks so bitterly.
+QING_DS_Opinion.stages.0.label	What a Venomous Tongue
+QING_T_QX_VsMechanitor.stages.0.description	I have actually seen a god-blaspheming "mechanitor".
+QING_T_QX_VsMechanitor.stages.0.label	What? A Mechanitor
+QING_YQ_VitalityOpinion.stages.0.description	{0} is as warm as a little sun... {1} cannot help wanting to be near them...
+QING_YQ_VitalityOpinion.stages.0.label	A Sunlit Presence
+QING_T_QJBN_SharedBed.stages.0.description	Being able to share a bed with others is wonderful.
+QING_T_QJBN_SharedBed.stages.0.label	Sense of Closeness

@@ -4,7 +4,7 @@
 		================================================================================
 		QING_AbilityDef 自定义技能定义（自研技能释放框架）
 		================================================================================
-		继承原版 AbilityDef，仿照 VPE 的"目标模式 + 效果扩展"架构，解决原版
+		继承原版 AbilityDef。目标模式 + 效果扩展"架构，解决原版
 		CompProperties_AbilityGiveHediff 目标规则死板、无法堆叠、无观感反馈的问题。
 		技能根节点使用 <QING_Traits.QING_AbilityDef> 标签；运行时能力类默认为 QING_Ability。
 
@@ -1308,6 +1308,56 @@
 				<applyToCaster>true</applyToCaster>
 				<!-- 触发成功后弹出消息 -->
 				<showMessage>true</showMessage>
+			</li>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
+	<!-- 工匠试炼技能定义（QING_ 框架：对友方或自身施加"工匠之路"） -->
+	<QING_Traits.QING_AbilityDef>
+		<defName>QING_Ability_CraftTrial</defName>
+		<label>工匠试炼</label>
+		<description>以"工匠试炼"的名义，将一件未完成的器物交到受术者手中。受术者将踏上"工匠之路"——在完成三十件作品之前，这条路的尽头不会向他显露。\n\n&lt;color=#00FF00&gt;【状态】\n - 对目标施加"工匠之路"状态\n - 完成 30 次制作后晋升为"工匠专家"，再完成 60 次则成为"工匠大师"\n - 可对自己或友方角色释放&lt;/color&gt;</description>
+		<iconPath>UI/Abilities/CraftTrial</iconPath>
+		<!-- 是否为敌对能力（必需，false=对自身有益） -->
+		<hostile>false</hostile>
+		<!-- 施法者是否需要能进行暴力行为 -->
+		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+		<!-- 是否在非征召时显示Gizmo -->
+		<displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+		<!-- 是否在非征召时禁用Gizmo -->
+		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+		<!-- 目标模式：圈选一个小人（含自身）；动物/机械族/建筑/实体均排除，且不能选敌对派系 -->
+		<targetMode>Pawn</targetMode>
+		<!-- 冷却时间：15天 = 900,000 ticks -->
+		<cooldownTicksRange>900000</cooldownTicksRange>
+		<!-- 施法前摇：3秒 = 180 ticks（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>180</castTimeTicks>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<!-- 施法范围：20格 -->
+			<range>20</range>
+			<!-- 需要视线 -->
+			<requireLineOfSight>true</requireLineOfSight>
+			<!-- 目标参数：原版 TargetingParameters 默认 canTargetSelf=false、动物/机械/建筑均为 true，此处显式收紧 -->
+			<targetParams>
+				<canTargetSelf>true</canTargetSelf>
+				<canTargetHumans>true</canTargetHumans>
+				<canTargetAnimals>false</canTargetAnimals>
+				<canTargetMechs>false</canTargetMechs>
+				<canTargetBuildings>false</canTargetBuildings>
+				<canTargetEntities>false</canTargetEntities>
+				<neverTargetHostileFaction>true</neverTargetHostileFaction>
+				<mustBeSelectable>true</mustBeSelectable>
+			</targetParams>
+		</verbProperties>
+		<!-- 效果扩展：对圈选目标施加"工匠之路"；目标已有该状态时按 stackMode=Refresh 移除重建（即重新开始试炼） -->
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_Hediff">
+				<hediff>QING_Hediff_CraftingMastery</hediff>
+				<!-- 成功提示走通用翻译 key：QING_AbilityHediff_Applied -->
+				<showMessage>true</showMessage>
+			</li>
+			<li Class="QING_Traits.QING_AbilityExtension_Visual">
+				<effectType>Glow</effectType>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>

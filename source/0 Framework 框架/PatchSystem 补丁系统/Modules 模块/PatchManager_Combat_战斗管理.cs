@@ -15,7 +15,11 @@ namespace QING_Traits.PatchSystem.Combat;
 public class PatchManager_Combat_战斗管理 : IPatchModule
 {
     public string ModuleName => "Combat";
-    public string ModuleDescription => "处理战斗相关事件，包括近战击晕、远程暴击、子弹闪避、攻击效果、反射子弹等";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
     public void Patch(Harmony harmony)
     {
@@ -234,6 +238,67 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             }
         }
 
+    /// <summary>
+    /// 暴击追踪器：DamageResult_Patch.Prefix 记录暴击，Thing_TakeDamage_Patch.Postfix 消费。
+    ///
+    /// 为什么需要它：暴击判定发生在 Thing.TakeDamage 的 Prefix 阶段，此时伤害还没有真正结算，
+    /// 后续可能被护盾拦截或被子弹闪避打成 0。如果在 Prefix 直接弹浮字，就会出现
+    /// 「跳了暴击却没有造成任何伤害」的假象，反而误导玩家。
+    ///
+    /// 为什么用栈（LIFO）：Thing.TakeDamage 可能因爆炸、连锁伤害而嵌套调用，
+    /// 嵌套时 Postfix 是后进先出执行的，栈结构才能保证 Prefix / Postfix 正确配对。
+    /// </summary>
+    internal static class CriticalHitTracker
+    {
+        /// <summary>
+        /// 单次暴击记录
+        /// </summary>
+        private struct CritMark
+        {
+            /// <summary>被暴击的目标，用于配对校验</summary>
+            public Thing target;
+
+            /// <summary>暴击发起者</summary>
+            public Pawn caster;
+        }
+
+        /// <summary>
+        /// 暴击标记栈（RimWorld 伤害结算在主线程，无需加锁）
+        /// </summary>
+        private static readonly List<CritMark> marks = [];
+
+        /// <summary>
+        /// 压入一次暴击记录（在 Thing.TakeDamage 的 Prefix 中调用）
+        /// </summary>
+        public static void Push(Thing target, Pawn caster)
+        {
+            marks.Add(new CritMark { target = target, caster = caster });
+        }
+
+        /// <summary>
+        /// 弹出栈顶暴击记录，并校验目标是否匹配
+        /// 目标不匹配说明上一次 TakeDamage 异常中断、其 Postfix 未执行到，此时清空整栈防止错位。
+        /// </summary>
+        public static bool TryPop(Thing target)
+        {
+            if (marks.Count == 0)
+            {
+                return false;
+            }
+
+            CritMark top = marks[marks.Count - 1];
+
+            if (top.target != target)
+            {
+                marks.Clear();
+                return false;
+            }
+
+            marks.RemoveAt(marks.Count - 1);
+            return true;
+        }
+    }
+
         /// <summary>
         /// 补丁：远程暴击和子弹闪避功能
         ///
@@ -259,6 +324,10 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                             if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && criticalChance > MPSafeRandom.Value(caster, "RangeCritical"))
                             {
                                 dinfo.SetAmount(dinfo.Amount * 1.5f);
+
+                                // 记录本次暴击：此刻伤害尚未结算，护盾拦截/子弹闪避都可能把它归零，
+                                // 所以这里只压入标记，由 Thing_TakeDamage_Patch.Postfix 确认「确有伤害」后再弹提示
+                                CriticalHitTracker.Push(__instance, caster);
                             }
                         }
                         catch (Exception ex)
@@ -326,10 +395,19 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             [HarmonyPostfix]
             public static void Postfix(Thing __instance, DamageInfo dinfo, DamageWorker.DamageResult __result)
             {
+                // 先消费暴击标记：必须放在所有 return 之前，否则标记会残留在栈里错位到下一次伤害
+                bool isCritical = CriticalHitTracker.TryPop(__instance);
+
                 // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
                 if (__result == null || __result.totalDamageDealt <= 0f)
                 {
                     return;
+                }
+
+                // 暴击视觉反馈：只有伤害确实落在目标身上才跳字，避免「跳了暴击却没伤害」
+                if (isCritical)
+                {
+                    ShowCriticalHitMote(__instance, __result.totalDamageDealt);
                 }
 
                 // 只处理远程武器造成的伤害
@@ -349,6 +427,36 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
                     // 尝试触发攻击效果
                     TryTriggerAttackEffect(instigatorPawn, targetPawn, false, __result.totalDamageDealt);
+                }
+            }
+
+            /// <summary>
+            /// 在目标头顶跳出暴击提示浮字（带本次实际伤害数值）
+            /// 取整数值：四舍五入，并至少显示 1，避免出现「暴击！0」这种无意义提示。
+            /// 颜色取橙红色，比普通浮字更醒目，与「暴击」的语义一致。
+            /// </summary>
+            private static void ShowCriticalHitMote(Thing target, float damageDealt)
+            {
+                // 防御性检查：战斗过程中目标可能已被销毁，或不在任何地图上
+                if (target == null || target.Map == null)
+                {
+                    return;
+                }
+
+                try
+                {
+                    int shownDamage = Mathf.Max(1, Mathf.RoundToInt(damageDealt));
+
+                    MoteMaker.ThrowText(
+                        target.DrawPos,
+                        target.Map,
+                        "QING_Combat_CriticalHit".Translate(shownDamage),
+                        new Color(1f, 0.35f, 0.1f));
+                }
+                catch (Exception ex)
+                {
+                    // 浮字只是表现层：绝不能因为特效异常而中断原版伤害流程
+                    Log.WarningOnce($"[QING_Traits] 暴击提示浮字异常: {ex.Message}", 694206);
                 }
             }
         }

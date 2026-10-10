@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]曾在太空驾驶模拟舱里泡掉几千个小时就为了一次完美的启航。当{PAWN_pronoun}满怀期待的登上你重力飞船时心潮澎湃期待着未来必有一番作为。但天公不作美，{PAWN_pronoun}驾驶的飞船受到乱流干扰不幸坠落在了边缘世界。 -->
+	<QING_DF.degreeDatas.0.description>[PAWN_nameDef] once logged thousands of hours in a spaceflight simulator chasing one perfect launch. {PAWN_pronoun} boarded your gravship brimming with hope, certain a great future lay ahead. But fate had other plans - turbulence took the ship, and it crashed on the rimworld.</QING_DF.degreeDatas.0.description>
+	<!-- EN: 大副 -->
+	<QING_DF.degreeDatas.0.label>First Mate</QING_DF.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]的在深空暴露后发生了不可逆的异变每隔一段时间，[PAWN_nameDef][PAWN_pronoun]的骨髓里为什么能析出那种银灰色的板状沉积物，从肩胛骨下方剥离出一块成型的逆重板。[PAWN_nameDef]这个过程中会感到持续疼痛。\n\n‹color=#00FF00›【状态】\n - 每3天产生5块逆重板‹/color› -->
+	<QING_NZT.degreeDatas.0.description>Exposure to deep space worked an irreversible change in [PAWN_nameDef]. Every so often, silvery-grey plate-like deposits crystallize out of {PAWN_possessive} marrow, and a fully formed gravplate peels away from beneath {PAWN_possessive} shoulder blade. The process is continuously painful.\n\n&lt;color=#00FF00&gt;【Status】\n - Produces 5 gravplates every 3 days&lt;/color&gt;</QING_NZT.degreeDatas.0.description>
+	<!-- EN: 逆重体 -->
+	<QING_NZT.degreeDatas.0.label>Gravplate Host</QING_NZT.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]在熔岩荒原蜗牛身上提取了一种特殊的甲质壳物质，摸起来温热、粗糙、微微发红。[PAWN_pronoun]在使用这些甲质壳碎片攻击时，被击中的人会感觉自己被一拳打在了烧红的石头上——皮肉烧焦的滋滋声，清晰可闻。\n\n‹color=#00FF00›【状态】\n - 近战「命中」敌人有概率使攻击者燃烧。‹/color› -->
+	<QING_RHZQ.degreeDatas.0.description>[PAWN_nameDef] extracted a peculiar shell substance from the snails of the lava wastes - warm to the touch, rough, faintly red. When {PAWN_pronoun} strikes with shards of that shell, the victim feels as though punched by a fist of glowing stone, the sizzle of scorched flesh perfectly audible.\n\n&lt;color=#00FF00&gt;【Status】\n - Melee "hits" may set the attacker on fire.&lt;/color&gt;</QING_RHZQ.degreeDatas.0.description>
+	<!-- EN: 熔火之拳 -->
+	<QING_RHZQ.degreeDatas.0.label>Molten Fist</QING_RHZQ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_possessive}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收杆都能带回令人满意的收获。 -->
+	<QING_YF.degreeDatas.0.description>{PAWN_nameDef} has an enviable talent for fishing. {PAWN_pronoun} knows the habits of every kind of fish and judges the perfect moment and spot to cast. The line seems alive in {PAWN_possessive} hands, and every reel brings back a satisfying catch.</QING_YF.degreeDatas.0.description>
+	<!-- EN: 渔夫 -->
+	<QING_YF.degreeDatas.0.label>Angler</QING_YF.degreeDatas.0.label>
+</LanguageData>

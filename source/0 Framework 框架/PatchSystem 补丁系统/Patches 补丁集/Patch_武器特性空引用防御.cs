@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using QING_Traits.PatchSystem;
 using RimWorld;
 using Verse;
 
@@ -10,8 +11,16 @@ namespace QING_Traits.Patches
     /// 修复原版 StatPart_WeaponTraitsMarketValueOffset 在 Persona 武器特性数据缺失
     /// （traits 列表含 null WeaponTraitDef，通常因存档中武器特性 Def 引用失效导致）时，
     /// 计算市场价值抛出的 NullReferenceException，避免 UI 红字刷屏。
+    ///
+    /// 归属说明：本类修的是原版代码路径（CompBladelinkWeapon、StatPart_WeaponTraitsMarketValueOffset），
+    /// 属于框架级的原版兼容兜底，与任何玩法模块无关，因此标记为 Core。
+    ///
+    /// 注意：本类的三个 [HarmonyPatch] 全部标在方法上（类本身没有类级标注），
+    /// 归属审计器通过方法级标注识别补丁类（见 PatchOwnershipAuditor 的 hasClassPatch 与
+    /// CollectPatchedMethodNames 双条件），所以在类上加标签同样能被审计到。
     /// </summary>
     [StaticConstructorOnStartup]
+    [QingPatchOwner("Core")]
     public static class Patch_WeaponTraitNullSafety
     {
         /// <summary>

@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThingDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 一份经由特性宏扫描站深度编译的复合特性数据晶片，凝聚了殖民地全体个体特性因子的交叉信息。。 -->
+	<QING_AdvancedDataLogging.description>A composite trait data wafer deeply compiled by the trait macro scanner station, condensing the cross-referenced information of every individual's trait factors across the colony.</QING_AdvancedDataLogging.description>
+	<!-- EN: 高级数据记录 -->
+	<QING_AdvancedDataLogging.label>Advanced Data Records</QING_AdvancedDataLogging.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_ArchotechTraitExtractor.comps.0.useLabel>Use {0_label}</QING_ArchotechTraitExtractor.comps.0.useLabel>
+	<!-- EN: 一种基于失落超凡文明技术的分子采集装置。它能够通过跨维度共振，直接从任何生物（无论是朋友还是敌人）体内提取遗传数据，而不会对目标造成任何物理损伤或引起外交反感，甚至无视特性冲突。该装置在提取时没有距离限制，但在注入特性后会因为分子坍缩而销毁。第一次使用会远程提取特性并存储，第二次使用会将提取的特性注入目标角色。 -->
+	<QING_ArchotechTraitExtractor.description>A molecular harvesting device built on lost archotech technology. Through cross-dimensional resonance it can extract genetic data directly from any creature - friend or foe - without inflicting any physical harm, provoking diplomatic outrage, or even respecting trait conflicts. The device has no range limit when extracting, but self-destructs through molecular collapse after injecting a trait. The first use extracts a trait remotely and stores it; the second use injects the extracted trait into the target character.</QING_ArchotechTraitExtractor.description>
+	<!-- EN: 超凡特性提取器 -->
+	<QING_ArchotechTraitExtractor.label>Archotech Trait Extractor</QING_ArchotechTraitExtractor.label>
+	<!-- EN: 一种富含生物活性因子的特殊培养液，用于工业营养仓中培育和升级特性数据包。它能够为低等级特性因子提供生长所需的营养环境，促进其向更高阶形态演化。 -->
+	<QING_CharacteristicMedia.description>A special culture fluid rich in bioactive factors, used in the industrial nutrient tank to cultivate and upgrade trait data packs. It provides the nutritional environment low-tier trait factors need to grow, promoting their evolution toward higher forms.</QING_CharacteristicMedia.description>
+	<!-- EN: 特性培养基 -->
+	<QING_CharacteristicMedia.label>Trait Culture Medium</QING_CharacteristicMedia.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_CharacteristicPurifiers.comps.0.useLabel>Use {0_label}</QING_CharacteristicPurifiers.comps.0.useLabel>
+	<!-- EN: 一种高纯度的复合型化学试剂，能够精确引导特性因子进行定向重组。作为工业营养仓的关键催化剂，它可以显著提高特性数据包升级的成功率和品质。使用在角色身上时，会移除其所有特性，并随机给予一个稀有(R)级别的特性。对盟友使用会激怒他们。由于对高级数据的深刻理解，使用提纯剂移除特性不会移除技能等级和附加热情。 -->
+	<QING_CharacteristicPurifiers.description>A high-purity compound chemical reagent that precisely guides trait factors into directed recombination. As a key catalyst for the industrial nutrient tank, it markedly improves the success rate and quality of trait data pack upgrades. Used on a character, it removes all their traits and grants one random Rare (R) tier trait. Using it on allies will anger them. Thanks to a deep understanding of high-tier data, removing traits with the purifier does not remove skill levels or granted passions.</QING_CharacteristicPurifiers.description>
+	<!-- EN: 特性提纯剂 -->
+	<QING_CharacteristicPurifiers.label>Trait Purifier</QING_CharacteristicPurifiers.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_MolecularReassemblyGun.comps.0.useLabel>Use {0_label}</QING_MolecularReassemblyGun.comps.0.useLabel>
+	<!-- EN: 一件将物质解构与重组技术发挥到极致的实验性武器。对目标扣下扳机后，它会将目标的全部特性模板完整解析并封存进枪内的数据核心，随后目标的身体结构将被彻底拆解移除——这不是死亡，而是存在层面的抹除。再次对另一名角色扣下扳机，可将封存的全部特性连同技能加成与附加热情一并注入其体内；注入完成后枪体因数据过载而永久损毁。对盟友使用会被视为敌对行为。 -->
+	<QING_MolecularReassemblyGun.description>An experimental weapon that pushes matter deconstruction and reassembly to its extreme. Pulling the trigger on a target fully parses all of its trait templates into the gun's data core, then dismantles and removes the target's body entirely - not death, but erasure from existence. Pulling the trigger again on another character injects all stored traits, along with their skill bonuses and granted passions, into that body; after injection the gun self-destructs from data overload. Using it on allies is considered a hostile act.</QING_MolecularReassemblyGun.description>
+	<!-- EN: 分子重组枪 -->
+	<QING_MolecularReassemblyGun.label>Molecular Reassembly Gun</QING_MolecularReassemblyGun.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitCopier.comps.0.useLabel>Use {0_label}</QING_TraitCopier.comps.0.useLabel>
+	<!-- EN: 一种先进的生物制剂，能够复制目标的特性而不移除原特性。第一次使用会复制目标的一个特性并存储，第二次使用会将复制的特性注入目标角色。对盟友使用会激怒他们。 -->
+	<QING_TraitCopier.description>An advanced biological agent that can copy a target's trait without removing the original. The first use copies one of the target's traits and stores it; the second use injects the copied trait into the target character. Using it on allies will anger them.</QING_TraitCopier.description>
+	<!-- EN: 特性复制剂 -->
+	<QING_TraitCopier.label>Trait Copier</QING_TraitCopier.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_B.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_B.comps.1.useLabel>
+	<!-- EN: 一份封存了劣等特性因子的数据包。使用时必定赋予目标一个随机劣等B级别的特性。 -->
+	<QING_TraitDataPack_B.description>A data pack sealing Poor trait factors. Using it always grants the target one random Poor (B) tier trait.</QING_TraitDataPack_B.description>
+	<!-- EN: 特性数据包·B -->
+	<QING_TraitDataPack_B.label>Trait Data Pack • B</QING_TraitDataPack_B.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_N.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_N.comps.1.useLabel>
+	<!-- EN: 一份封存了普通特性因子的数据包。使用时必定赋予目标一个随机普通N级别的特性。 -->
+	<QING_TraitDataPack_N.description>A data pack sealing Normal trait factors. Using it always grants the target one random Normal (N) tier trait.</QING_TraitDataPack_N.description>
+	<!-- EN: 特性数据包·N -->
+	<QING_TraitDataPack_N.label>Trait Data Pack • N</QING_TraitDataPack_N.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_R.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_R.comps.1.useLabel>
+	<!-- EN: 一份封存了稀有特性因子的数据包。使用时必定赋予目标一个随机稀有R级别的特性。 -->
+	<QING_TraitDataPack_R.description>A data pack sealing Rare trait factors. Using it always grants the target one random Rare (R) tier trait.</QING_TraitDataPack_R.description>
+	<!-- EN: 特性数据包·R -->
+	<QING_TraitDataPack_R.label>Trait Data Pack • R</QING_TraitDataPack_R.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_SR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_SR.comps.1.useLabel>
+	<!-- EN: 一份封存了史诗特性因子的数据包。使用时必定赋予目标一个随机史诗SR级别的特性。 -->
+	<QING_TraitDataPack_SR.description>A data pack sealing Epic trait factors. Using it always grants the target one random Epic (SR) tier trait.</QING_TraitDataPack_SR.description>
+	<!-- EN: 特性数据包·SR -->
+	<QING_TraitDataPack_SR.label>Trait Data Pack • SR</QING_TraitDataPack_SR.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_SSR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_SSR.comps.1.useLabel>
+	<!-- EN: 一份封存了传说特性因子的数据包。使用时必定赋予目标一个随机传说SSR级别的特性。 -->
+	<QING_TraitDataPack_SSR.description>A data pack sealing Legendary trait factors. Using it always grants the target one random Legendary (SSR) tier trait.</QING_TraitDataPack_SSR.description>
+	<!-- EN: 特性数据包·SSR -->
+	<QING_TraitDataPack_SSR.label>Trait Data Pack • SSR</QING_TraitDataPack_SSR.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_UR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_UR.comps.1.useLabel>
+	<!-- EN: 一份封存了终极特性因子的数据包。使用时必定赋予目标一个随机异常UR级别的特性。 -->
+	<QING_TraitDataPack_UR.description>A data pack sealing ultimate trait factors. Using it always grants the target one random Anomalous (UR) tier trait.</QING_TraitDataPack_UR.description>
+	<!-- EN: 特性数据包·UR -->
+	<QING_TraitDataPack_UR.label>Trait Data Pack • UR</QING_TraitDataPack_UR.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDisk.comps.1.useLabel>Use {0_label}</QING_TraitDisk.comps.1.useLabel>
+	<!-- EN: 一种高密度数据存储设备，其中记录了某个特定特性的完整遗传编码。使用后可以将该特性安全地写入任何人类目标体内。由于每个磁盘只能记录单一特性，使用后数据会自动销毁。\n磁盘生成时会随机记录一个特性（刷新率大于0）。 -->
+	<QING_TraitDisk.description>A high-density data storage device recording the complete genetic code of one specific trait. Using it safely writes that trait into any human target. Since each disk records only a single trait, the data is destroyed automatically after use.\nA disk is generated with one random trait recorded (with spawn rate above 0).</QING_TraitDisk.description>
+	<!-- EN: 特性磁盘 -->
+	<QING_TraitDisk.label>Trait Disk</QING_TraitDisk.label>
+	<!-- EN: 从生物尸体中提取的遗传信息碎片，存储在一次性存储器中。它是制造特性诱导药剂的核心原材料。 -->
+	<QING_TraitModificationData.description>Fragments of genetic information extracted from biological corpses, stored in a single-use memory unit. It is the core raw material for making trait induction serums.</QING_TraitModificationData.description>
+	<!-- EN: 特性修饰数据 -->
+	<QING_TraitModificationData.label>Trait Modification Data</QING_TraitModificationData.label>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitMutationAgent.comps.0.useLabel>Use {0_label}</QING_TraitMutationAgent.comps.0.useLabel>
+	<!-- EN: 一种极不稳定的生物制剂。注入后会强制诱导使用者的表观遗传发生随机重组，从而产生一个全新的特性。由于过程不可控，结果完全随机。 -->
+	<QING_TraitMutationAgent.description>An extremely unstable biological agent. Once injected it forcibly induces random epigenetic recombination in the user, producing an entirely new trait. Because the process is uncontrolled, the result is completely random.</QING_TraitMutationAgent.description>
+	<!-- EN: 特性突变剂 -->
+	<QING_TraitMutationAgent.label>Trait Mutation Agent</QING_TraitMutationAgent.label>
+	<!-- EN: 使用 {0_label} -->
+	<TraitExtractor.comps.0.useLabel>Use {0_label}</TraitExtractor.comps.0.useLabel>
+	<!-- EN: 管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。 -->
+	<TraitExtractor.description>The archotech nanomachines within the ampoule can fuse with any colonist's body, erasing or granting some unexpected epigenetic changes. A special serum that can extract and inject colonist traits. The first use extracts a trait; the second use injects the extracted trait into the target character. Using it on allies will anger them.</TraitExtractor.description>
+	<!-- EN: 特性提取剂 -->
+	<TraitExtractor.label>Trait Extractor</TraitExtractor.label>
+	<!-- EN: 使用 {0_label} -->
+	<TraitRemover.comps.0.useLabel>Use {0_label}</TraitRemover.comps.0.useLabel>
+	<!-- EN: 这种特殊试剂能够安全地分解目标体内的表观遗传标记，永久移除一个特性。使用后试剂瓶会自动销毁。对盟友使用会激怒他们。 -->
+	<TraitRemover.description>This special reagent safely breaks down epigenetic markers within the target, permanently removing one trait. The vial is destroyed automatically after use. Using it on allies will anger them.</TraitRemover.description>
+	<!-- EN: 特性移除剂 -->
+	<TraitRemover.label>Trait Remover</TraitRemover.label>
+</LanguageData>

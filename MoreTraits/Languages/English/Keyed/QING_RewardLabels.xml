@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- ============================================================
+       Universal Reward System Translations (QING_TraitRewardExecutor / TraitRewardConfig)
+       All components fetch their reward labels from here to avoid duplication.
+       When adding a new reward type, just add the matching key here.
+
+       Unified terminology:
+         Hediff = Status       Trait = Trait      Gene = Gene
+         SpawnItem = Item      Mood = Mood        Incident = Incident
+       ============================================================ -->
+
+  <!-- ===== Hediff ===== -->
+  <QING_RewardLabel_Hediff>Status: {0}</QING_RewardLabel_Hediff>
+  <QING_RewardLabel_HediffDuration> ({0}s)</QING_RewardLabel_HediffDuration>
+  <QING_RewardLabel_HediffStackMode> [{0}]</QING_RewardLabel_HediffStackMode>
+  <QING_RewardLabel_StackMode_Refresh>Refresh</QING_RewardLabel_StackMode_Refresh>
+  <QING_RewardLabel_StackMode_Accumulate>Accumulate</QING_RewardLabel_StackMode_Accumulate>
+  <QING_RewardLabel_StackMode_Reset>Reset</QING_RewardLabel_StackMode_Reset>
+  <QING_RewardLabel_HediffRemove>Remove Status: {0}</QING_RewardLabel_HediffRemove>
+  <QING_RewardLabel_HediffInRadius>Status in Radius: {0} ({1})</QING_RewardLabel_HediffInRadius>
+
+  <!-- ===== Mood ===== -->
+  <QING_RewardLabel_Mood>Mood: {0}×{1}</QING_RewardLabel_Mood>
+  <QING_RewardLabel_MoodInRadius>Mood in Radius: {0}×{1}</QING_RewardLabel_MoodInRadius>
+
+  <!-- ===== SpawnItem ===== -->
+  <QING_RewardLabel_SpawnItem>Item: {0}×{1}</QING_RewardLabel_SpawnItem>
+
+  <!-- ===== Incident ===== -->
+  <QING_RewardLabel_Incident>Incident: {0}</QING_RewardLabel_Incident>
+
+  <!-- ===== Custom ===== -->
+  <QING_RewardLabel_Custom>Custom Effect: {0}</QING_RewardLabel_Custom>
+  <QING_RewardLabel_Custom_ExtinguishExplosion>Firefoam Explosion (Radius {0})</QING_RewardLabel_Custom_ExtinguishExplosion>
+  <QING_RewardLabel_Custom_SmokeExplosion>Blinding Smoke Explosion (Radius {0})</QING_RewardLabel_Custom_SmokeExplosion>
+  <QING_RewardLabel_Custom_EmpExplosion>EMP Explosion (Radius {0})</QING_RewardLabel_Custom_EmpExplosion>
+  <QING_RewardLabel_Custom_ConvertToRitualIdeo>Convert to Ritual Ideo</QING_RewardLabel_Custom_ConvertToRitualIdeo>
+  <QING_RewardLabel_Custom_GiveRandomInspiration>Gain Random Inspiration</QING_RewardLabel_Custom_GiveRandomInspiration>
+
+  <!-- ===== Resources ===== -->
+  <QING_RewardLabel_DevelopmentPoints>Development Points +{0}</QING_RewardLabel_DevelopmentPoints>
+  <QING_RewardLabel_Hemogen>Hemogen +{0}</QING_RewardLabel_Hemogen>
+  <QING_RewardLabel_HemogenPercent>Hemogen +{0}%</QING_RewardLabel_HemogenPercent>
+  <QING_RewardLabel_Honor>Empire Honor +{0}</QING_RewardLabel_Honor>
+  <QING_RewardLabel_FactionGoodwill>Faction Goodwill {0}</QING_RewardLabel_FactionGoodwill>
+
+  <!-- ===== Skill / Research ===== -->
+  <QING_RewardLabel_SkillBoost>Skill: {0}</QING_RewardLabel_SkillBoost>
+  <QING_RewardLabel_SkillAll>All Skills</QING_RewardLabel_SkillAll>
+  <QING_RewardLabel_AnomalyResearch>Anomaly Research +{0}</QING_RewardLabel_AnomalyResearch>
+
+  <!-- ===== Plant Mature ===== -->
+  <QING_RewardLabel_PlantMature>Mature All Plants</QING_RewardLabel_PlantMature>
+  <QING_RewardLabel_PlantMatureRadius>Mature Plants (Radius {0})</QING_RewardLabel_PlantMatureRadius>
+
+  <!-- ===== Ability / Psyfocus ===== -->
+  <QING_RewardLabel_AbilityGive>Ability+ ×{0}</QING_RewardLabel_AbilityGive>
+  <QING_RewardLabel_AbilityCooldownRefresh>Refresh Ability Cooldown</QING_RewardLabel_AbilityCooldownRefresh>
+  <QING_RewardLabel_PsyfocusRestore>Restore Psyfocus</QING_RewardLabel_PsyfocusRestore>
+
+  <!-- ===== Explosion / Visual ===== -->
+  <QING_RewardLabel_Explosion>Explosion (Radius {0}, Damage {1})</QING_RewardLabel_Explosion>
+  <QING_RewardLabel_VisualEffect>Visual Effect ({0}, Radius {1})</QING_RewardLabel_VisualEffect>
+
+  <!-- ===== Heal ===== -->
+  <QING_RewardLabel_Heal>Heal</QING_RewardLabel_Heal>
+
+  <!-- ===== Trait ===== -->
+  <QING_RewardLabel_TraitGive>Give Trait: {0}</QING_RewardLabel_TraitGive>
+  <QING_RewardLabel_TraitRemove>Remove Trait: {0}</QING_RewardLabel_TraitRemove>
+  <QING_RewardLabel_TraitRandom>Random Trait ×{0}</QING_RewardLabel_TraitRandom>
+
+  <!-- ===== Gene ===== -->
+  <QING_RewardLabel_GeneGive>Give Gene: {0}</QING_RewardLabel_GeneGive>
+  <QING_RewardLabel_GeneRandom>Random Gene ×{0}</QING_RewardLabel_GeneRandom>
+
+  <!-- ===== Weather ===== -->
+  <QING_RewardLabel_Weather>Weather: {0}</QING_RewardLabel_Weather>
+
+  <!-- ===== Weapon Upgrade (Blood Tempering) ===== -->
+  <QING_RewardLabel_WeaponUpgrade>Weapon Upgrade ({0}) +{1} Quality</QING_RewardLabel_WeaponUpgrade>
+  <QING_RewardLabel_WeaponSlotPrimary>Primary</QING_RewardLabel_WeaponSlotPrimary>
+  <QING_RewardLabel_WeaponSlotSecondary>Secondary</QING_RewardLabel_WeaponSlotSecondary>
+
+  <!-- ===== NextStage ===== -->
+  <QING_RewardLabel_NextStage>Next Stage: {0}</QING_RewardLabel_NextStage>
+
+  <!-- ===== Inspiration ===== -->
+  <QING_RewardLabel_Inspiration>Inspiration: {0}</QING_RewardLabel_Inspiration>
+
+  <!-- ===== Corpse Rise (CorpseRise) ===== -->
+  <!-- {0} = rise mode text (one of the three below) -->
+  <QING_RewardLabel_CorpseRise>Rise on Death: {0}</QING_RewardLabel_CorpseRise>
+  <QING_RewardLabel_CorpseRise_Shambler>Rise as Shambler</QING_RewardLabel_CorpseRise_Shambler>
+  <QING_RewardLabel_CorpseRise_Resurrect>Resurrect in Place</QING_RewardLabel_CorpseRise_Resurrect>
+  <!-- {0} = mutant name -->
+  <QING_RewardLabel_CorpseRise_Mutant>Mutate into {0}</QING_RewardLabel_CorpseRise_Mutant>
+  <!-- {0} = delay in seconds (appended only when corpseRiseDelayTicks is set) -->
+  <QING_RewardLabel_CorpseRise_Delay> (delay {0}s)</QING_RewardLabel_CorpseRise_Delay>
+
+  <!-- ===== Divide on Death (Divide) ===== -->
+  <!-- {0} = spawn kind name, {1} = count (e.g. 1~3 for a range) -->
+  <QING_RewardLabel_Divide>Divide on Death: {0} ×{1}</QING_RewardLabel_Divide>
+</LanguageData>

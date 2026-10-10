@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits.ConditionCheckers
 {
@@ -140,6 +141,84 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private static int lastCacheCleanupTick = -1;
 
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 接口实现的嵌套类
+        /// 让 Tick 级检测缓存接入 CacheRegistry 的统一生命周期
+        ///
+        /// 为什么必须清：
+        ///   1. resultCache 里存的是 (tick, 结果)，读档后 tick 回退，
+        ///      这些条目再也不会被复用，只会白占内存；
+        ///   2. lastCacheCleanupTick 是上一个存档的 TicksGame，
+        ///      读入 tick 更小的存档后清理条件长期不成立，缓存再也得不到回收。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "ConditionCheckerTickCache";
+
+            /// <summary>
+            /// 条目数口径：与其它缓存统一为「缓存当前持有的记录总条数」。
+            /// resultCache 是「检测器ID → (PawnID → 结果)」两级字典，
+            /// 外层个数只是检测器种类数，因此这里把内层记录数累加。
+            /// 外层通常只有几十个 key，成本可忽略。
+            /// </summary>
+            public override int ItemCount
+            {
+                get
+                {
+                    int total = 0;
+                    foreach (var perPawnCache in resultCache)
+                    {
+                        total += perPawnCache.Value.Count;
+                    }
+
+                    return total;
+                }
+            }
+
+            /// <summary>
+            /// 作用域：GameState —— 缓存的是本存档某个 Tick 内的检测结论
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：145 —— 纯 Tick 级缓存
+            /// </summary>
+            public override int ClearPriority => 145;
+
+            public override void Clear()
+            {
+                ClearAll();
+            }
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 清空 Tick 级检测缓存与冷却记录
+        ///
+        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        /// lastCacheCleanupTick 复位为 -1（本类约定的「尚未清理」哨兵）。
+        /// </summary>
+        public static void ClearAll()
+        {
+            resultCache.Clear();
+            lastCacheCleanupTick = -1;
+
+            // 冷却记录同样必须清：
+            // cooldownRecords 里存的是「上次触发时的 TicksGame」，
+            // 读档后 tick 回退会让 currentTick - lastTriggerTick 变成负数，
+            // 而 IsInCooldown 的判定是「差值 < CooldownTicks」→ 恒为 true，
+            // 结果就是读档后相关特性会一直卡在冷却里，直到新 tick 追上旧记录。
+            cooldownRecords.Clear();
+        }
+
         /// <summary>
         /// 尝试从缓存获取检测结果
         /// </summary>
@@ -156,17 +235,26 @@ namespace QING_Traits.ConditionCheckers
             // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
             // 确保不同参数的同类型检测器有独立的缓存命名空间
             if (!resultCache.TryGetValue(GetCacheKey(), out var pawnCache))
+            {
+                CacheManagerImpl.Instance.RecordMiss();
                 return false;
+            }
 
             if (!pawnCache.TryGetValue(pawnId, out var cached))
+            {
+                CacheManagerImpl.Instance.RecordMiss();
                 return false;
+            }
 
             // 同一Tick内的缓存有效
             if (cached.tick == currentTick)
             {
+                CacheManagerImpl.Instance.RecordHit();
                 result = cached.result;
                 return true;
             }
+
+            CacheManagerImpl.Instance.RecordMiss();
 
             // 缓存过期，移除
             pawnCache.Remove(pawnId);

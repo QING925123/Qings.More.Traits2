@@ -1,6 +1,7 @@
 using RimWorld;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;   // ConditionalWeakTable / StrongBox：兜底键的引用映射（阶段四用）
 using Verse;
 using QING_Traits.CacheSystem;
 
@@ -34,55 +35,44 @@ namespace QING_Traits
         /// <summary>
         /// ICacheManager 接口实现的嵌套类
         /// 桥接静态缓存类与统一缓存管理接口
+        /// 继承 QingCacheManagerBase：统计计数、命中率、ResetStatistics 均由基类提供
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
 
-            public string CacheName => "GlobalBondScanCache";
+            public override string CacheName => "GlobalBondScanCache";
 
-            public int ItemCount =>
+            public override int ItemCount =>
                 _perMapTraitCounts.Count +
                 _multiTraitResultCache.Count;
 
-            public long HitCount => _hitCount;
-            public long MissCount => _missCount;
+            /// <summary>
+            /// 作用域：扫描结果来自地图上的角色，随存档变化（读档必须清，否则会串档）
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
 
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
+            /// <summary>
+            /// 清理优先级：120 —— 同属 GameState，但重建代价最大（要全图扫描），组内最后清
+            /// </summary>
+            public override int ClearPriority => 120;
 
-            public void Initialize() { }
+            public override void Initialize() { }
 
-            public void Clear()
+            public override void Clear()
             {
                 ClearAllScanCaches();
             }
 
-            public void Refresh()
+            public override void Refresh()
             {
                 ClearAllScanCaches();
                 // 下次访问时自动重建
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        private static long _hitCount = 0;
-        private static long _missCount = 0;
 
         #endregion
 
@@ -138,13 +128,13 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 按Map分组的特性扫描结果（Map.GetHashCode 作为 Key）
+        /// 按Map分组的特性扫描结果（Map.uniqueID 作为 Key，见 GetMapKey）
         /// </summary>
         private static readonly Dictionary<int, MapCacheEntry> _perMapTraitCounts = [];
 
         /// <summary>
         /// 多特性模式计算结果缓存 — 避免每个Hediff重跑分配算法
-        /// Key: (Map.GetHashCode, bondTraits列表的稳定哈希)
+        /// Key: (Map.uniqueID, bondTraits列表的稳定哈希)
         /// </summary>
         private static readonly Dictionary<long, MultiTraitResult> _multiTraitResultCache = [];
 
@@ -251,12 +241,13 @@ namespace QING_Traits
             MapCacheEntry entry = GetOrScanMap(map);
 
             if (entry.TraitCounts.TryGetValue(traitDefName, out int count))
-            {
-                _hitCount++;
                 return count;
-            }
 
-            _missCount++;
+            // 统计口径说明：
+            // 本方法自身只做一次 O(1) 字典查询，成本可忽略，因此不在这里记账；
+            // 真正可能昂贵的「地图扫描」在 GetOrScanMap 里统一记账；
+            // 而「该地图确实没有这个特性」是一份有效结论，不算缓存未命中
+            //（旧实现把它计成 miss，会把命中率无谓地拉低）。
             return 0;
         }
 
@@ -288,11 +279,11 @@ namespace QING_Traits
             // 尝试命中多特性结果缓存
             if (_multiTraitResultCache.TryGetValue(cacheKey, out var cached))
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return cached;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
 
             // 执行分配算法，结果写入缓存
             var result = ComputeMultiTraitResult(mapEntry, bondTraits);
@@ -326,7 +317,7 @@ namespace QING_Traits
         /// </summary>
         private static MapCacheEntry GetOrScanMap(Map map)
         {
-            int mapKey = map.GetHashCode();
+            int mapKey = GetMapKey(map);
             int currentTick = Find.TickManager?.TicksGame ?? 0;
 
             if (_perMapTraitCounts.TryGetValue(mapKey, out var entry))
@@ -334,11 +325,14 @@ namespace QING_Traits
                 // 未过期：直接返回
                 if (currentTick - entry.ScanTick < SCAN_INTERVAL_TICKS)
                 {
+                    // 统计记账点：扫描结果被直接复用 = 命中
+                    CacheManagerImpl.Instance.RecordHit();
                     return entry;
                 }
             }
 
-            // 过期或不存在：执行扫描
+            // 过期或不存在：执行扫描（这是一次真实的重建，记账为未命中）
+            CacheManagerImpl.Instance.RecordMiss();
             ScanMap(map, currentTick);
             return _perMapTraitCounts[mapKey];
         }
@@ -349,7 +343,7 @@ namespace QING_Traits
         /// </summary>
         private static void ScanMap(Map map, int currentTick)
         {
-            int mapKey = map.GetHashCode();
+            int mapKey = GetMapKey(map);
 
             if (!_perMapTraitCounts.TryGetValue(mapKey, out var entry))
             {
@@ -463,15 +457,48 @@ namespace QING_Traits
         #region 私有实现 - 缓存Key计算
 
         /// <summary>
+        /// uniqueID 尚未赋值时的兜底键分配器（阶段四新增）
+        ///
+        /// 以实例引用为键映射到一个本地唯一负序号：
+        ///   - 同一实例在「扫描取键」与「查询取键」两次调用中拿到同一个键，读写必然配对；
+        ///   - ConditionalWeakTable 持弱引用，地图被丢弃后条目自动消失，不会泄漏；
+        ///   - 序号只需在本进程内唯一 —— 该键仅用于本地缓存查找，不参与同步。
+        /// </summary>
+        private static readonly ConditionalWeakTable<Map, StrongBox<int>> _mapFallbackKeys = new();
+
+        /// <summary>兜底键计数器，从 -2 起（-1 已被原版用作「未分配」语义）</summary>
+        private static int _nextMapFallbackKey = -2;
+
+        /// <summary>
+        /// 获取地图的稳定缓存键
+        ///
+        /// 必须使用 Map.uniqueID 而非 Map.GetHashCode()：
+        /// 原版 Verse.Map 未重写 GetHashCode（走对象身份哈希），一旦两张地图哈希碰撞，
+        /// _perMapTraitCounts 会直接读到另一张地图的扫描结果 —— 这是逻辑错误，不只是性能问题。
+        /// uniqueID 由 UniqueIDsManager 在 Map 构造时分配，全局唯一。
+        ///
+        /// 【阶段四修复】兜底路径原先退回 map.GetHashCode()，等于在「uniqueID 尚未赋值」的中间态
+        /// 重新踩回上面这个坑（身份哈希跨进程不同 + 可能碰撞）。现改为按引用分配本地唯一负序号。
+        /// </summary>
+        private static int GetMapKey(Map map)
+        {
+            int uniqueID = map.uniqueID;
+            if (uniqueID >= 0) return uniqueID;
+
+            return _mapFallbackKeys.GetValue(map, _ => new StrongBox<int>(_nextMapFallbackKey--)).Value;
+        }
+
+        /// <summary>
         /// 计算多特性结果的稳定缓存Key
-        /// 组成：map.HashCode (32位) | scanTick (16位) | bondTraits.Hash (16位)
-        /// 虽然理论上有哈希碰撞概率，但碰撞后最多是重算一次分配，不会有正确性问题
+        /// 组成：mapKey (32位) | scanTick (16位) | bondTraits.Hash (16位)
+        /// mapKey 部分已改用 uniqueID，不再有「读到别的地图」的风险；
+        /// bondTraits 哈希只占 16 位，理论上有碰撞概率，但碰撞后最多是重算一次分配，不影响正确性
         /// </summary>
         private static long ComputeCacheKey(Map map, List<string> bondTraits, int scanTick)
         {
             unchecked
             {
-                long mapHash = (uint)map.GetHashCode();
+                long mapHash = (uint)GetMapKey(map);
                 long tickHash = (uint)(scanTick & 0xFFFF);
 
                 // 计算 bondTraits 列表的稳定哈希
@@ -479,7 +506,11 @@ namespace QING_Traits
                 for (int i = 0; i < bondTraits.Count; i++)
                 {
                     string s = bondTraits[i];
-                    int h = s != null ? s.GetHashCode() : 0;
+                    // 【阶段四修复】字符串哈希改用跨进程稳定的实现：
+                    // string.GetHashCode() 在不同运行时/进程间不保证一致，会让两端缓存键不同、
+                    // 命中率出现差异（只影响性能，但会让联机两端的卡顿曲线对不上）。
+                    // 该方法内部已处理 null（返回 0），故不再需要 null 三元。
+                    int h = MPSafeRandom.DeterministicStringHash(s);
                     traitHash = ((traitHash << 5) + traitHash) ^ (uint)h;
                 }
                 traitHash = (uint)(traitHash & 0xFFFF);

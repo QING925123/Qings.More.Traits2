@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}对野生动物有着近乎本能的恐惧。每当有野兽在附近时，{PAWN_pronoun}就会被恐惧攫住，陷入无法自控的恐慌——僵在原地不敢动弹，也无法与任何人正常交谈。{PAWN_pronoun}无法从事任何与动物相关的工作。\n\n‹color=#00FF00› - 遇到野生动物有概率恐慌‹/color› -->
+	<QING_DWKJ.degreeDatas.0.description>{PAWN_nameDef} has an almost instinctive fear of wild animals. Whenever beasts are nearby, {PAWN_pronoun} is seized by terror and falls into uncontrollable panic - freezing in place and unable to speak with anyone normally. {PAWN_pronoun} is incapable of any work involving animals.\n\n&lt;color=#00FF00&gt; - Chance to panic when encountering wild animals&lt;/color&gt;</QING_DWKJ.degreeDatas.0.description>
+	<!-- EN: 动物恐惧 -->
+	<QING_DWKJ.degreeDatas.0.label>Animal Fear</QING_DWKJ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]的身体像一个病原体培养皿，各种疾病在[PAWN_pronoun]体内进进出出，而[PAWN_pronoun]的基因在跟它们的拉锯战中变得越来越“杂”。好消息是，[PAWN_pronoun]会在生病后基因突变。坏消息是，[PAWN_pronoun]几乎什么病都会得。\n\n‹color=#00FF00›【状态】\n - 周期性获得随机基因‹/color› -->
+	<QING_YYT.degreeDatas.0.description>[PAWN_nameDef]'s body is a pathogen culture dish - diseases come and go, and {PAWN_possessive} genes grow ever more "mixed" in the tug-of-war. The good news: {PAWN_pronoun} mutates after falling ill. The bad news: {PAWN_pronoun} catches nearly everything.\n\n&lt;color=#00FF00&gt;【Status】\n - Periodically gains a random gene&lt;/color&gt;</QING_YYT.degreeDatas.0.description>
+	<!-- EN: 疫源体 -->
+	<QING_YYT.degreeDatas.0.label>Plague Vessel</QING_YYT.degreeDatas.0.label>
+</LanguageData>

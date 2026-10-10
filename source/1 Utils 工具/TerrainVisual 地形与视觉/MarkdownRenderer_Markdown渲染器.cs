@@ -501,20 +501,47 @@ namespace QING_Traits
             // 使用 BodyFont 作为正文基准字体（由外部字体缩放按钮控制）
             Text.Font = BodyFont;
 
+            float contentWidth = rect.width - 25f;
+
+            // 高度累加：连续的图片行会被合并成"一行并排"，必须按同样规则估算。
+            // 若此处与渲染不一致（旧版对图片硬编码 200f），viewRect 高度会偏小，
+            // 导致页面底部被 ScrollView 裁掉、滚不到底。
             float totalHeight = 0f;
-            foreach (var line in lines)
-                totalHeight += EstimateHeight(line, rect.width - 25f);
+            for (int i = 0; i < lines.Count; i++)
+            {
+                if (lines[i].Type == MarkdownLineType.Image)
+                {
+                    int run = CountImageRun(lines, i);
+                    totalHeight += EstimateImageRunHeight(lines, i, run, contentWidth);
+                    i += run - 1;
+                }
+                else
+                {
+                    totalHeight += EstimateHeight(lines[i], contentWidth);
+                }
+            }
 
             // 增加额外的底部空间，确保内容完全显示
             float extraSpace = 100f;
-            Rect viewRect = new(0, 0, rect.width - 25f, totalHeight + extraSpace);
+            Rect viewRect = new(0, 0, contentWidth, totalHeight + extraSpace);
             Widgets.BeginScrollView(rect, ref scrollPos, viewRect);
 
             float curY = 0f;
             float width = viewRect.width;
 
-            foreach (var line in lines)
+            for (int i = 0; i < lines.Count; i++)
             {
+                var line = lines[i];
+
+                // 连续图片行 → 横向并排渲染（单张时行为与旧版一致：全宽居中）
+                if (line.Type == MarkdownLineType.Image)
+                {
+                    int run = CountImageRun(lines, i);
+                    RenderImageRun(lines, i, run, ref curY, width);
+                    i += run - 1;
+                    continue;
+                }
+
                 switch (line.Type)
                 {
                     case MarkdownLineType.Header1:
@@ -555,9 +582,6 @@ namespace QING_Traits
                         break;
                     case MarkdownLineType.HorizontalRule:
                         RenderHorizontalRule(ref curY, width);
-                        break;
-                    case MarkdownLineType.Image:
-                        RenderImage(line, ref curY, width);
                         break;
                     case MarkdownLineType.Text:
                         RenderRichText(line.Text, ref curY, width);
@@ -809,27 +833,93 @@ namespace QING_Traits
             curY += 16f;
         }
 
-        private static void RenderImage(MarkdownLine line, ref float curY, float width)
+        /// <summary>
+        /// 取图片贴图（原版内容路径，如 "UI/Other/微信支付"；找不到返回 null）
+        /// </summary>
+        private static Texture2D GetImageTexture(string path)
         {
-            Texture2D tex = ContentFinder<Texture2D>.Get(line.Path, false);
-            if (tex != null)
-            {
-                float aspect = (float)tex.height / tex.width;
-                float imgW = Mathf.Min(width * 0.9f, 600f);
-                float imgH = imgW * aspect;
+            if (string.IsNullOrEmpty(path)) return null;
+            return ContentFinder<Texture2D>.Get(path, false);
+        }
 
-                Rect imgR = new((width - imgW) / 2f, curY, imgW, imgH);
-                GUI.DrawTexture(imgR, tex, ScaleMode.ScaleToFit);
+        /// <summary>
+        /// 统计从 start 起连续图片行的数量。相邻的图片行会被视为"同一行并排显示"；
+        /// 若想上下堆叠，只需在两张图之间空一行（空行会打断连续）。
+        /// </summary>
+        private static int CountImageRun(List<MarkdownLine> lines, int start)
+        {
+            int i = start;
+            while (i < lines.Count && lines[i].Type == MarkdownLineType.Image) i++;
+            return i - start;
+        }
 
-                curY += imgH + 10f;
-            }
-            else
+        /// <summary>并排时单列可用宽度（列间留 12px 间隙）</summary>
+        private static float GetImageCellWidth(float width, int count)
+        {
+            const float gap = 12f;
+            return (width - gap * (count - 1)) / count;
+        }
+
+        /// <summary>
+        /// 估算并排图片行的总高度。必须与 RenderImageRun 的绘制高度完全一致，
+        /// 否则 ScrollView 的 viewRect 会算错，导致内容被裁切。
+        /// </summary>
+        private static float EstimateImageRunHeight(List<MarkdownLine> lines, int start, int count, float width)
+        {
+            float cellW = GetImageCellWidth(width, count);
+            float maxH = 0f;
+
+            for (int k = 0; k < count; k++)
             {
-                GUI.color = Color.red;
-                Widgets.Label(new Rect(0, curY, width, 20f), $"[Image: {line.Path}]");
-                GUI.color = Color.white;
-                curY += 25f;
+                Texture2D tex = GetImageTexture(lines[start + k].Path);
+                if (tex == null)
+                {
+                    maxH = Mathf.Max(maxH, 25f); // 与失败占位高度一致
+                    continue;
+                }
+
+                float imgW = count == 1 ? Mathf.Min(cellW * 0.9f, 600f) : cellW;
+                maxH = Mathf.Max(maxH, imgW * ((float)tex.height / tex.width));
             }
+
+            return maxH + 10f;
+        }
+
+        /// <summary>
+        /// 渲染一行图片：count 张横向并排；count == 1 时保持旧观感（全宽居中）。
+        /// </summary>
+        private static void RenderImageRun(List<MarkdownLine> lines, int start, int count, ref float curY, float width)
+        {
+            const float gap = 12f;
+            float cellW = GetImageCellWidth(width, count);
+            float maxH = 0f;
+
+            for (int k = 0; k < count; k++)
+            {
+                string path = lines[start + k].Path;
+                Texture2D tex = GetImageTexture(path);
+                float x = k * (cellW + gap);
+
+                if (tex == null)
+                {
+                    // 解析失败：红字占位（保持原有提示）
+                    GUI.color = Color.red;
+                    Widgets.Label(new Rect(x, curY, cellW, 20f), $"[Image: {path}]");
+                    GUI.color = Color.white;
+                    maxH = Mathf.Max(maxH, 25f);
+                    continue;
+                }
+
+                // 单张：限宽 600 并全宽居中；并排：按列宽自适应
+                float imgW = count == 1 ? Mathf.Min(cellW * 0.9f, 600f) : cellW;
+                float imgH = imgW * ((float)tex.height / tex.width);
+                float imgX = x + (cellW - imgW) / 2f; // 列内居中
+
+                GUI.DrawTexture(new Rect(imgX, curY, imgW, imgH), tex, ScaleMode.ScaleToFit);
+                maxH = Mathf.Max(maxH, imgH);
+            }
+
+            curY += maxH + 10f;
         }
 
         private static void RenderRichText(string text, ref float curY, float width)
@@ -1458,8 +1548,6 @@ namespace QING_Traits
                     return tTotal + 15f;
                 case MarkdownLineType.HorizontalRule:
                     return 16f;
-                case MarkdownLineType.Image:
-                    return 200f; // 预估高度
                 case MarkdownLineType.Text:
                     return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 4f;
                 case MarkdownLineType.Empty:

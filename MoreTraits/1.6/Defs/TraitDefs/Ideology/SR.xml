@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>技术融合</label>
-				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -36,7 +36,7 @@
 		<degreeDatas>
 			<li>
 				<label>典狱长</label>
-				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - 对一名囚犯严刑拷打，清除死忠&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - 对一名囚犯严刑拷打，清除死忠&lt;/color&gt;</description>
 				<statOffsets>
 					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.35</ArrestSuccessChance>
 					<!--拘捕成功率-->
@@ -78,7 +78,7 @@
 		<degreeDatas>
 			<li>
 				<label>裹甲衔枚</label>
-				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」不在意美观与舒适&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」不在意美观与舒适&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
 					<!--近战闪避机会室内黑暗偏移-->
@@ -127,7 +127,7 @@
 		<degreeDatas>
 			<li>
 				<label>钢铁意志</label>
-				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt; - 对信仰类动摇效果免疫，实际效果接近死忠\n - 「联动：异象DLC」：对金色魔方无动于衷&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#8B3A8B&gt;✝文化 (Ideology) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt; - 对信仰类动摇效果免疫，实际效果接近死忠\n - 「联动：异象DLC」：对金色魔方无动于衷&lt;/color&gt;</description>
 				<statFactors>
 					<MentalBreakThreshold>0</MentalBreakThreshold>
 					<!--崩溃临界值系数-->

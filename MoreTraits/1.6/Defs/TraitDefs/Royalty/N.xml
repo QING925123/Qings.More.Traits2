@@ -8,7 +8,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（弄臣）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名星系领主的弄臣，但在一次晚宴中激怒了领主，于是被关进了囚牢。在逃出升天后领主下令通缉{PAWN_nameDef}，于是{PAWN_nameDef}逃了出来。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -19,9 +19,7 @@
 					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">-0.1</ConversionPower>
 					<!--教化效果系数-->
 				</statOffsets>
-				<statFactors>
-           
-            </statFactors>
+
 				<skillGains>
 					<Social>2</Social>
 				</skillGains>
@@ -58,7 +56,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（军医）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士军医，但在一次治疗中出现了严重的医疗事故，在{PAWN_nameDef}仓皇逃出军中后，{PAWN_nameDef}发现自己被通缉了。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -110,7 +108,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（骑士）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名骑士，在战斗中被敌人俘虏并散布留言称{PAWN_nameDef}叛变帝国，回到帝国后百口莫辩的{PAWN_nameDef}决定出逃。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -163,7 +161,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（匠师）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名工匠，在不了解武器的情况下，被勒令制造一批武器，不幸的是{PAWN_nameDef}在锻造武器时质量低下致使前线失利。星际皇帝勃然大怒，在帝国搜查队的压力下{PAWN_nameDef}在一个月夜出逃，现在逃到边缘世界的{PAWN_nameDef}渴望获得一份工作。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -210,7 +208,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（农民）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -256,7 +254,7 @@
 		<degreeDatas>
 			<li>
 				<label>音乐共鸣</label>
-				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt; - 听音乐会时获得高额心情加成&lt;/color&gt;\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的神经对旋律异常敏感，{PAWN_possessive}听到音乐时脑内会自然分泌愉悦物质。当简陋的吉他声响起，{PAWN_pronoun}的快乐程度堪比其他人服用高级愉悦药。\n\n&lt;color=#00FF00&gt; - 听音乐会时获得高额心情加成&lt;/color&gt;</description>
 				<skillGains>
 					<Artistic>1</Artistic>
 					<Social>1</Social>
@@ -275,7 +273,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能容器</label>
-				<description>{PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。\n\n\n&lt;color=#FFFF00&gt;解锁于：&lt;/color&gt;&lt;color=#D4AF37&gt;♚皇权 (Royalty) DLC &lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。</description>
 				<statFactors>
 					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">3</PsychicEntropyMax>
 					<!--心灵熵阈值-->

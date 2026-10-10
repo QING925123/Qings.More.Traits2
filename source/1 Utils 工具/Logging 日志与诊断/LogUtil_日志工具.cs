@@ -9,7 +9,9 @@ namespace QING_Traits
     /// </summary>
     public static class LogUtil
     {
-        private const string Prefix = "[青的更多特性]";
+        // 日志前缀：日志是给所有玩家（含英文玩家）与作者排查用的，
+        // 因此统一改成英文 mod 名，避免非中文玩家在 Player.log 里看到中文前缀
+        private const string Prefix = "[Qing's More Traits]";
 
         // ================ Message（受调试开关控制） ================
 

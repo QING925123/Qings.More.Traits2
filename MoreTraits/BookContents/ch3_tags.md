@@ -88,4 +88,4 @@
 
 · [通用词条索引](ch3_common)
 · [DLC 专属词条](ch3_dlc)
-· [特性图鉴](ch2_rarity)
+· [特性图鉴](ch2_traits)

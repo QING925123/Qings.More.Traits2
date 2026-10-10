@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 两万小时的驾驶时长让[PAWN_nameDef]即便不依靠辅助驾驶模块也能够轻易的操控飞船，如臂挥使。不仅如此[PAWN_nameDef]还非常擅长维护船舰上的一切破损设备，这让[PAWN_pronoun]成为了最可靠的星际飞船领航员。
+				 -->
+	<QING_LHY.degreeDatas.0.description>Twenty thousand hours at the controls mean [PAWN_nameDef] can fly a ship easily without any autopilot module, commanding it like {PAWN_possessive} own limbs. What's more, [PAWN_nameDef] is skilled at repairing every broken system aboard, making {PAWN_pronoun} the most reliable starship navigator you could ask for.</QING_LHY.degreeDatas.0.description>
+	<!-- EN: 领航员 -->
+	<QING_LHY.degreeDatas.0.label>Navigator</QING_LHY.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}深深眷恋着浪漫的太空，当[PAWN_pronoun]透过舷窗望见那片纯粹的、无垠的黑色深渊，[PAWN_possessive]嘴角便会不由自主地扬起，这是一种发自内心的微笑。\n\n‹color=#00FF00› - 「逐星」心情+30‹/color›
+				 -->
+	<QING_SKJL.degreeDatas.0.description>{PAWN_nameDef} is deeply attached to the romance of space. When {PAWN_pronoun} looks through a viewport at that pure, boundless black abyss, the corners of {PAWN_possessive} mouth rise unbidden - a smile straight from the heart.\n\n&lt;color=#00FF00&gt; - "Star-Chaser" +30 mood&lt;/color&gt;</QING_SKJL.degreeDatas.0.description>
+	<!-- EN: 深空眷恋 -->
+	<QING_SKJL.degreeDatas.0.label>Deep Space Longing</QING_SKJL.degreeDatas.0.label>
+	<!-- EN: 当{PAWN_nameDef}执起钓竿时，时间仿佛在涟漪间慢行。{PAWN_possessive}的倒影与游鱼共享着某种古老的默契——钓线每一次轻颤都描摹出水之精灵的舞蹈轨迹，而咬钩的瞬间恰似晨露坠入莲心的天意。
+				 -->
+	<QING_YLSG.degreeDatas.0.description>When {PAWN_nameDef} takes up the rod, time itself seems to slow among the ripples. {PAWN_possessive} reflection shares some ancient understanding with the swimming fish - every tremble of the line traces the dance of water spirits, and the moment of the bite is like morning dew falling into the heart of a lotus.</QING_YLSG.degreeDatas.0.description>
+	<!-- EN: 渔猎笙歌 -->
+	<QING_YLSG.degreeDatas.0.label>Fisher's Ballad</QING_YLSG.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]在一次太空实验中被一群变异的厌氧菌附着，久而久之形成了一种其他的共生状态。这些厌氧菌在有大气的星球上，毫无反应，但一旦[PAWN_pronoun]暴露在太空环境中，这些小家伙立刻精神抖擞地开始修补宿主。\n\n‹color=#00FF00›【状态】\n - 「逐星」每天恢复50%生命值‹/color› -->
+	<QING_YYJHT.degreeDatas.0.description>During a space experiment, a colony of mutated anaerobic bacteria attached itself to [PAWN_nameDef], and over time the two settled into a strange symbiosis. On a planet with an atmosphere the bacteria do nothing at all - but the moment {PAWN_pronoun} is exposed to space, the little things perk right up and start patching up their host.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" restores 50% health per day&lt;/color&gt;</QING_YYJHT.degreeDatas.0.description>
+	<!-- EN: 厌氧菌合体 -->
+	<QING_YYJHT.degreeDatas.0.label>Anaerobic Symbiont</QING_YYJHT.degreeDatas.0.label>
+</LanguageData>

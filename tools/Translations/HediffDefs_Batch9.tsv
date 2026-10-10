@@ -1,0 +1,156 @@
+# 批 9：HediffDefs\QING_Bonds.xml（54 条）+ HediffDefs\QING_EventCounter.xml（48 条）+ HediffDefs\QING_PeriodicEffect.xml（51 条）
+# 格式：翻译键 <TAB> 英文译文 [<TAB> 文件限定（可省略）]
+
+QING_CraftsmanAlliance.comps.0.stages.0.descriptionKey	"Craftsmen's Alliance" inactive (Level One)
+QING_CraftsmanAlliance.comps.0.stages.0.messageKey	The "Craftsmen's Alliance" has disbanded. The craftsmen have scattered, and the old spirit of cooperation is for now extinguished.
+QING_CraftsmanAlliance.comps.0.stages.1.descriptionKey	"Craftsmen's Alliance" active (Level Two)
+QING_CraftsmanAlliance.comps.0.stages.1.messageKey	The "Craftsmen's Alliance" is active! The skills of three craftsmen shine upon one another, bringing a spark of creativity to the colony.
+QING_CraftsmanAlliance.comps.0.stages.2.descriptionKey	"Craftsmen's Alliance" active (Level Three)
+QING_CraftsmanAlliance.comps.0.stages.2.messageKey	The "Craftsmen's Alliance" has reached its highest level! The collaboration of five craftsmen has created a perfect crafting environment, and the colony's manufacturing capacity has reached new heights.
+QING_CraftsmanAlliance.description	When craftsmen of different callings gather in a colony, they form a kind of craft fellowship. The exchange of skill between them brings special bonuses.\n\n<color=#00FF00>Having any three different craftsman / five craftsman trait holders in the colony raises the alliance level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)</color>
+QING_CraftsmanAlliance.label	Craftsmen's Alliance
+QING_CraftsmanAlliance.stages.0.label	Skills Unbound
+QING_CraftsmanAlliance.stages.1.label	Skill Resonance
+QING_CraftsmanAlliance.stages.2.label	Craftsmen's Hall (5% chance of +1 crafting/manufacturing quality)
+QING_CrossfireNetwork.comps.0.stages.0.message	Fire Net inactive
+QING_CrossfireNetwork.comps.0.stages.1.message	Crossfire Ⅰ active! Three Lead Storm bearers have formed a basic crossfire net!
+QING_CrossfireNetwork.comps.0.stages.2.message	Crossfire Ⅱ active! Six Lead Storm bearers have formed a powerful crossfire net!
+QING_CrossfireNetwork.comps.0.stages.3.message	Crossfire Ⅲ active! Nine Lead Storm bearers have formed a flawless crossfire net!
+QING_CrossfireNetwork.description	When several bearers of the "Lead Storm" trait gather in a colony, they form a powerful crossfire network that markedly raises the combat efficiency of all members.\n\n<color=#00FF00>3-5 Lead Storm bearers activate the first-tier network, 6-8 the second tier, and 9 the third tier. (Updates every 5000 ticks)</color>
+QING_CrossfireNetwork.label	Crossfire Network
+QING_CrossfireNetwork.stages.0.label	Fire Net Inactive
+QING_CrossfireNetwork.stages.1.label	Crossfire Ⅰ
+QING_CrossfireNetwork.stages.2.label	Crossfire Ⅱ
+QING_CrossfireNetwork.stages.3.label	Crossfire Ⅲ
+QING_EmpireFugitiveResonance.comps.0.stages.0.descriptionKey	Resonance inactive (Level One)
+QING_EmpireFugitiveResonance.comps.0.stages.0.messageKey	Resonance inactive
+QING_EmpireFugitiveResonance.comps.0.stages.1.descriptionKey	"Outlaw Triangle" active (Level Two)
+QING_EmpireFugitiveResonance.comps.0.stages.1.messageKey	The "Outlaw Triangle" is active! Three different Imperial fugitive powers resonate within the colony!
+QING_EmpireFugitiveResonance.comps.0.stages.2.descriptionKey	"Outlaw Pentagram" active (Level Three)
+QING_EmpireFugitiveResonance.comps.0.stages.2.messageKey	The "Outlaw Pentagram" is active! Five different Imperial fugitive powers resonate strongly within the colony!
+QING_EmpireFugitiveResonance.description	When Imperial fugitives of different callings gather in a colony, they form a kind of fellowship of fate. The bonds between them bring special bonuses.\n\n<color=#00FF00>Having any three different fugitive / five fugitive trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)</color>
+QING_EmpireFugitiveResonance.label	Imperial Exiles
+QING_EmpireFugitiveResonance.stages.0.label	Utterly Alone
+QING_EmpireFugitiveResonance.stages.1.label	Outlaw Triangle
+QING_EmpireFugitiveResonance.stages.2.label	Outlaw Pentagram
+QING_MechanistNetworkResonance.comps.0.stages.0.descriptionKey	Network disconnected (Level One)
+QING_MechanistNetworkResonance.comps.0.stages.0.messageKey	The mechanitor network connection has been severed
+QING_MechanistNetworkResonance.comps.0.stages.1.descriptionKey	Threefold network active (Level Two)
+QING_MechanistNetworkResonance.comps.0.stages.1.messageKey	The threefold network is active! Three different mechanitor networks resonate within the colony!
+QING_MechanistNetworkResonance.comps.0.stages.2.descriptionKey	Fivefold network active (Level Three)
+QING_MechanistNetworkResonance.comps.0.stages.2.messageKey	The fivefold network is active! Five different mechanitor networks resonate strongly within the colony!
+QING_MechanistNetworkResonance.description	When members of different mechanitor networks gather in a colony, they form a kind of fellowship of machine consciousness. The network links between them bring special bonuses.\n\n<color=#00FF00>Having any three different mechanitor / five mechanitor trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)</color>
+QING_MechanistNetworkResonance.label	Mechanitor Network
+QING_MechanistNetworkResonance.stages.0.label	Network Disconnected
+QING_MechanistNetworkResonance.stages.1.label	Threefold Network
+QING_MechanistNetworkResonance.stages.2.label	Fivefold Network (EMP Immune)
+QING_NatureSpiritResonance.comps.0.stages.0.description	Whispers of the Wild (Level One)
+QING_NatureSpiritResonance.comps.0.stages.0.message	Nature-spirit resonance inactive
+QING_NatureSpiritResonance.comps.0.stages.1.description	Ecological resonance active (Level Two)
+QING_NatureSpiritResonance.comps.0.stages.1.message	The nature spirits have awakened! Three different forces of nature resonate within the colony!
+QING_NatureSpiritResonance.comps.0.stages.2.description	The nature spirits are fully awakened (Level Three)
+QING_NatureSpiritResonance.comps.0.stages.2.message	The nature spirits are fully awakened! Five different forces of nature form a complete ecological cycle within the colony! Global plant growth speed +20%!
+QING_NatureSpiritResonance.description	When the children beloved of nature gather in a colony, the power of nature awakens in their resonance. The wilderness is no longer merely a backdrop for survival, but a true ally.\n\n<color=#00FF00>Having any three different nature-child / five nature-child trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)</color>
+QING_NatureSpiritResonance.label	Nature-Spirit Bond
+QING_NatureSpiritResonance.stages.0.label	Nature Spirit Ⅰ
+QING_NatureSpiritResonance.stages.1.label	Nature Spirit Ⅱ
+QING_NatureSpiritResonance.stages.2.label	Nature Spirit Ⅲ (Global plant growth +20%, does not stack)
+Bloodforge.comps.0.rewards.0.weaponCannotImproveMessage	{0} is already flawless and cannot be further tempered in blood.
+Bloodforge.comps.0.rewards.0.weaponMaxQualityMessage	{0} has already reached legendary quality ({1}); Bloodforge cannot improve it further.
+Bloodforge.comps.0.rewards.0.weaponNoWeaponMessage	{PAWN} yearns for battle, but {SLOT} is empty - Bloodforge cannot proceed!
+Bloodforge.comps.0.rewards.0.weaponSuccessMessage	{PAWN}'s blade drinks deep of enemy blood; the weapon {WEAPON} in {SLOT} evolves from {OLD_QUALITY} to {NEW_QUALITY}!
+Bloodforge.description	Tempering the weapon in hand with the blood of slain enemies, making it ever sharper and stronger. (Legendary at most, and animal kills do not count)
+Bloodforge.label	Bloodforge
+Hediff_Electronic_FatalAvoidance.description	Bullets graze the ear, blades halt a hair's breadth away - as though luck itself stood at your side. (In practice, immune to one instance of damage)
+Hediff_Electronic_FatalAvoidance.label	Fatal Avoidance
+QING_CraftingExpert.description	Craft 20 more items to become a Master Craftsman.
+QING_CraftingExpert.label	Crafting Expert
+QING_CraftingMaster.description	The final stage of the artisan's path - you have become a master crafter.
+QING_CraftingMaster.label	Master Craftsman
+QING_CraftingMastery.description	Craft 10 items to advance to the next stage.
+QING_CraftingMastery.label	Artisan's Path
+QING_Hediff_Bounty.description	Earn rewards by slaying human enemies.
+QING_Hediff_Bounty.label	Bounty
+QING_Hediff_CrossRewardBattle.description	A demonstration state for the generic reward system's cross-component capability: every 10 instances of damage taken, wounds are automatically healed, battle aura is released, and toxin is applied to nearby enemies.
+QING_Hediff_CrossRewardBattle.label	Blood-Drenched Champion
+QING_Hediff_Eater_of_Worlds.description	This Overlord embodies the endless hunger for war, destruction and conquest. Those who sign a pact with it gain a marked boost to attack power and the ability to ricochet bullets (50%), but your aggression draws more raids.
+QING_Hediff_Eater_of_Worlds.label	Devourer of Worlds
+QING_Hediff_FlawlessShot.description	After killing 30 enemies.
+QING_Hediff_FlawlessShot.label	Flawless Shot
+QING_Hediff_FoodWasteProcessing.description	After cooking 12 times, receive one lavish meal.
+QING_Hediff_FoodWasteProcessing.label	Kitchen Scrap Processing
+QING_Hediff_FriendsNature.description	After harvesting 35 plants, gain extra skill experience.
+QING_Hediff_FriendsNature.label	Friend of Nature
+QING_Hediff_GeneMutation.description	The unstable gene sequence shifts with every microbial incursion or viral implant.
+QING_Hediff_GeneMutation.label	Gene Mutation
+QING_Hediff_HealersHeart.description	After 300 treatments, permanently gain the Medical Mastery bonus.
+QING_Hediff_HealersHeart.label	Healer's Heart
+QING_Hediff_MinerSoul.description	Focuses on collecting gold when mining.
+QING_Hediff_MinerSoul.label	Gold Rush
+QING_Hediff_PerfectEvolution_Eat.description	Converts gene source-material through eating, triggering random mutation.
+QING_Hediff_PerfectEvolution_Eat.label	Perfect Evolution - Feeding
+QING_Hediff_PerfectEvolution_Research.description	Derives gene source-material through research, triggering random mutation.
+QING_Hediff_PerfectEvolution_Research.label	Perfect Evolution - Inspiration
+QING_Hediff_PracticeMakesPerfect.description	Each completed craft grants an extra 50 crafting experience.
+QING_Hediff_PracticeMakesPerfect.label	Practice Makes Perfect
+QING_Hediff_PrecisionShooting.description	Continuous firing correction has produced one exceptionally precise shot.
+QING_Hediff_PrecisionShooting.label	Precision Shot
+QING_Hediff_QING_BladeDance.description	Weaving and twisting among blades through exquisite combat technique.
+QING_Hediff_QING_BladeDance.label	Blade Dance
+QING_Hediff_ScholarWisdom.description	After completing 5 research projects, gain a research speed bonus.
+QING_Hediff_ScholarWisdom.label	Scholar's Wisdom
+QING_Hediff_ShootingCorrection.description	Ballistics are continually corrected through kills.
+QING_Hediff_ShootingCorrection.label	Firing Correction
+QING_PerfectEvolution.description	Collects gene source-material by slaying enemies, triggering random mutation.
+QING_PerfectEvolution.label	Perfect Evolution - Killing
+QING_ClearanceOrder.comps.0.effectConfigs.0.displayText	Next quest about to be deciphered:
+QING_ClearanceOrder.comps.0.effectConfigs.0.messageText	{PAWN} deciphered the Clearance Order and found a new quest opportunity!
+QING_ClearanceOrder.description	A mysterious wanted notice, covered in incomprehensible cipher text, its origin unknown.
+QING_ClearanceOrder.label	Clearance Order
+QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.displayText	Next friend visit event:
+QING_Hediff_CallYourFriends.comps.0.effectConfigs.0.messageText	{PAWN}'s friend has arrived at your colony as a visitor
+QING_Hediff_CallYourFriends.description	Thanks to your good nature, you have made many friends, and they come to visit your colony regularly.
+QING_Hediff_CallYourFriends.label	Calling All Friends
+QING_Hediff_DisasterStar.comps.0.effectConfigs.0.displayText	Next raid:
+QING_Hediff_DisasterStar.comps.0.effectConfigs.0.messageText	The raid {PAWN} drew in has arrived
+QING_Hediff_DisasterStar.description	Seems to be dogged by some kind of ill fortune. No wish to cause trouble, yet trouble always finds them. Pirates, beasts, raiders - they seem able to smell them out, and arrive uninvited.
+QING_Hediff_DisasterStar.label	Jinx
+QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.0.messageText	{PAWN} produced human meat x100
+QING_Hediff_Humanfleshfactory.comps.0.effectConfigs.1.messageText	{PAWN} produced human leather x50
+QING_Hediff_Humanfleshfactory.description	Each day there is a 50% chance of producing 100 human meat or 50 human leather.
+QING_Hediff_Humanfleshfactory.label	Biological Factory
+QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.0.messageText	{PAWN} produced gold x50
+QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.1.messageText	{PAWN} produced plasteel x50
+QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.2.messageText	{PAWN} produced silver x500
+QING_Hediff_Instrument_of_Desire.description	This Overlord embodies the endless pursuit of material goods, wealth and pleasure. Those who sign a pact with it gain production bonuses and higher income, but population upkeep costs rise accordingly.
+QING_Hediff_Instrument_of_Desire.label	Vessel of Craving
+QING_Hediff_MindNumbSerum.description	To fight the extraordinary presence dwelling within, regularly injects serum to numb the self.
+QING_Hediff_MindNumbSerum.label	Numbed Mind
+QING_Hediff_Mutation.comps.0.effectConfigs.0.messageText	{PAWN} has undergone gene mutation!
+QING_Hediff_Mutation.description	The unstable gene structure causes the genome to mutate uncontrollably at regular intervals.
+QING_Hediff_Mutation.label	Mutation
+QING_Hediff_Mysteriouspotion.description	Each day the potion-brewer mixes various draughts to empower the self: sometimes a brief surge of physiology, sometimes an abnormal expansion of the senses, and sometimes a deep suppression of the nervous system.
+QING_Hediff_Mysteriouspotion.label	Mysterious Potion
+QING_Hediff_Renewal.description	Unparalleled vitality granted by a pure strain of archite microbots.
+QING_Hediff_Renewal.label	Renewal
+QING_Hediff_SheetProduction.comps.0.effectConfigs.0.messageText	{PAWN} produced gravplate x5
+QING_Hediff_SheetProduction.description	Regularly produces gravplates through complex biosynthesis.
+QING_Hediff_SheetProduction.label	Plate Production
+QING_Hediff_ShiningStars.comps.0.effectConfigs.0.displayText	Your energy fluctuations have triggered a solar flare:
+QING_Hediff_ShiningStars.comps.0.effectConfigs.0.messageText	{PAWN}'s energy fluctuations have triggered a solar flare! Electronic devices may be affected.
+QING_Hediff_ShiningStars.description	A strange resonance with the planet's magnetic field, able to alter the electromagnetic field across an area.
+QING_Hediff_ShiningStars.label	Shining Stars
+QING_Hediff_StrangeBacteria.description	Covered in a complex microbial ecosystem, continuously restoring health.
+QING_Hediff_StrangeBacteria.label	Strange Flora
+QING_Hediff_WisdomSpirituality.comps.0.effectConfigs.0.messageText	The spiritual reservoir of "Spirit-Bright Wisdom" is full, and creative inspiration bursts forth like a spring!
+QING_Hediff_WisdomSpirituality.description	Spirituality settles within, each day carrying a small chance of bursting into an overwhelming creative urge.
+QING_Hediff_WisdomSpirituality.label	Spirit-Bright Wisdom
+QING_Molting.comps.0.effectConfigs.0.messageText	{PAWN} produced lizard skin x10
+QING_Molting.description	Regularly produces lizard skin.
+QING_Molting.label	Molting
+StellarContract.comps.0.effectConfigs.0.messageText	{PAWN} gained 3 Imperial honour
+StellarContract.description	A mysterious contract with the interstellar empire, regularly bringing Imperial honour to its holder.
+StellarContract.label	Stellar Contract
+SymbioticHive.comps.0.effectConfigs.0.messageText	{PAWN} produced insect jelly x5
+SymbioticHive.description	A special hive symbiotic with its host, regularly producing insect jelly.
+SymbioticHive.label	Symbiotic Hive

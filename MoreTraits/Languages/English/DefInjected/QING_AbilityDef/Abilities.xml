@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.QING_AbilityDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 激发身体的潜能，暂时进入高速状态，临时提升速度 -->
+	<Ability_Accelerate.description>Stir the body's latent potential, entering a temporary high-speed state that boosts movement speed.</Ability_Accelerate.description>
+	<!-- EN: 加速 -->
+	<Ability_Accelerate.label>Accelerate</Ability_Accelerate.label>
+	<!-- EN: 激发身体的潜能，暂时进入高效进食状态，大幅提升进食速度。（仅能对自己释放） -->
+	<Ability_Eat_efficiently.description>Stir the body's latent potential, entering a temporary efficient-feeding state that greatly increases eating speed. (Self-cast only.)</Ability_Eat_efficiently.description>
+	<!-- EN: 狼吞虎咽 -->
+	<Ability_Eat_efficiently.label>Wolfing Down</Ability_Eat_efficiently.label>
+	<!-- EN: 激发自身身体潜能，短暂进入战狂状态，在一定时间内提高自身所有伤害，以及造成的近战伤害。 -->
+	<QING_Ability_BattleSpiritActivation.description>Stir your own physical potential, briefly entering a battle-frenzy state that raises all damage dealt and melee damage for a time.</QING_Ability_BattleSpiritActivation.description>
+	<!-- EN: 战意激发 -->
+	<QING_Ability_BattleSpiritActivation.label>Battle Spirit Activation</QING_Ability_BattleSpiritActivation.label>
+	<!-- EN: 呼吸渐缓，杂念消退，周遭声响变得清晰而遥远，自身意念逐渐合一，使自身所有近战攻击附带眩晕效果。 -->
+	<QING_Ability_ConcentrateCalm.description>Breathing slows, stray thoughts fade, surrounding sounds grow clear yet distant, and the mind gradually becomes one - granting all your melee attacks a stunning effect.</QING_Ability_ConcentrateCalm.description>
+	<!-- EN: 凝神静气 -->
+	<QING_Ability_ConcentrateCalm.label>Concentrated Calm</QING_Ability_ConcentrateCalm.label>
+	<!-- EN: 以"工匠试炼"的名义，将一件未完成的器物交到受术者手中。受术者将踏上"工匠之路"——在完成三十件作品之前，这条路的尽头不会向他显露。\n\n‹color=#00FF00›【状态】\n - 对目标施加"工匠之路"状态\n - 完成 30 次制作后晋升为"工匠专家"，再完成 60 次则成为"工匠大师"\n - 可对自己或友方角色释放‹/color› -->
+	<QING_Ability_CraftTrial.description>In the name of the "Craft Trial", an unfinished piece is placed in the recipient's hands. They will walk the "Artisan's Path" - and until thirty works are done, that path will not show them its end.\n\n&lt;color=#00FF00&gt;【Status】\n - Applies the "Artisan's Path" state to the target\n - After 30 completed works the target advances to "Crafting Expert", and after 60 more to "Master Craftsman"\n - May be cast on yourself or a friendly pawn&lt;/color&gt;</QING_Ability_CraftTrial.description>
+	<!-- EN: 工匠试炼 -->
+	<QING_Ability_CraftTrial.label>Craft Trial</QING_Ability_CraftTrial.label>
+	<!-- EN: 从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。 -->
+	<QING_Ability_GeneStrip.description>Remove a chosen gene from yourself. You may choose to remove a xenogene or an endogene. This is irreversible - the gene is permanently lost once removed.</QING_Ability_GeneStrip.description>
+	<!-- EN: 基因剥离 -->
+	<QING_Ability_GeneStrip.label>Gene Strip</QING_Ability_GeneStrip.label>
+	<!-- EN: 通过神秘的灵能技术，复制自身生成一个分身。分身将继承你的所有属性、技能和装备，持续一段时间后消亡。 -->
+	<QING_Ability_SelfClone.description>Through mysterious psychic technology, replicate yourself to create a clone. The clone inherits all your stats, skills and equipment, and perishes after a time.</QING_Ability_SelfClone.description>
+	<!-- EN: 镜影 -->
+	<QING_Ability_SelfClone.label>Mirror Image</QING_Ability_SelfClone.label>
+	<!-- EN: 牺牲自己50%的饱食度和休息值,为周围受伤的其他友方角色进行一次大范围但低质量的紧急包扎。 -->
+	<QING_Ability_SelfSacrifice.description>Sacrifice 50% of your own satiety and rest to perform a large-area but low-quality emergency bandaging for nearby injured friendly characters.</QING_Ability_SelfSacrifice.description>
+	<!-- EN: 舍己救人 -->
+	<QING_Ability_SelfSacrifice.label>Self-Sacrifice</QING_Ability_SelfSacrifice.label>
+	<!-- EN: 将意识沉入无垠的虚境，与潜藏在冥冥之中的某种力量建立短暂的连接。这种连接是不稳定的——每次潜入都会带回不同的馈赠。\n\n‹color=#00FF00›随机获得来自群星中的一个“超主”增益。‹/color› -->
+	<QING_Ability_SpiritDive.description>Sink your consciousness into the boundless void and form a brief link with some power lurking in the unseen. The link is unstable - each dive brings back a different gift.\n\n&lt;color=#00FF00&gt;Randomly gain one "Overlord" boon from the stars.&lt;/color&gt;</QING_Ability_SpiritDive.description>
+	<!-- EN: 灵潜 -->
+	<QING_Ability_SpiritDive.label>Spirit Dive</QING_Ability_SpiritDive.label>
+	<!-- EN: 通过私有频段,随机召唤一支友好的商队前来交易。商队将从地图边缘出现并走向你的基地。 -->
+	<QING_Ability_SummonCaravan.description>Through a private frequency, randomly summon a friendly caravan to trade. The caravan appears from the map edge and heads for your base.</QING_Ability_SummonCaravan.description>
+	<!-- EN: 召唤商队 -->
+	<QING_Ability_SummonCaravan.label>Summon Caravan</QING_Ability_SummonCaravan.label>
+	<!-- EN: 通过长时间的、遵循古调的吟唱，尝试与荒野中无形的原始"力量"进行交流与交换。完成仪式后，一股纯粹的生命力将注入目标体内，强制激活其自愈机制并修复大部分创伤。然而，这种与荒野的直接交涉极不稳定，总会引动周围环境的剧烈失衡——天空可能毫无征兆地降下酸雨，致命的毒雾从地缝中喷涌而出，或是一阵蕴含放射性尘埃的风暴席卷而来。每一次治愈，都意味着必须承受荒野随之投来的、不可预测的"回响"。\n\n‹color=#00FF00›包扎全部伤口，随机治愈1-3个疾病（原版），然后触发一个环境事件（偏负面/原版）‹/color› -->
+	<WildernessPrayer.description>Through prolonged chanting that follows ancient tones, attempt to commune and bargain with the formless primal "power" of the wilderness. When the ritual completes, a surge of pure life force is injected into the target, forcibly activating their self-healing mechanism and mending most of their wounds. Yet this direct negotiation with the wilderness is highly unstable, always stirring violent imbalance in the surrounding environment - acid rain may fall from a clear sky without warning, deadly toxic fog may surge up from cracks in the earth, or a storm laden with radioactive dust may sweep in. Every healing means bearing the wilderness's unpredictable "echo" cast back in return.\n\n&lt;color=#00FF00&gt;Bandages all wounds, randomly cures 1-3 diseases (vanilla), then triggers an environmental event (generally negative / vanilla)&lt;/color&gt;</WildernessPrayer.description>
+	<!-- EN: 荒野祈灵 -->
+	<WildernessPrayer.label>Wilderness Prayer</WildernessPrayer.label>
+</LanguageData>

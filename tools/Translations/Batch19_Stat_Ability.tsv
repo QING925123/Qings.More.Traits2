@@ -1,0 +1,62 @@
+# 批 19：StatDef(28) + AbilityDef(33)
+QING_BodyPartMaxHealthFactor.description	Multiplier to the maximum hit points of each body part. Can also be understood as the durability of a body part.
+QING_BodyPartMaxHealthFactor.label	Body Part HP Multiplier
+QING_BreachDamageFactor.description	Multiplier to damage dealt to buildings.
+QING_BreachDamageFactor.label	Building Damage Multiplier
+QING_CarryingCapacityFactor.description	Multiplier affecting a character's carrying capacity.
+QING_CarryingCapacityFactor.label	Carrying Capacity Multiplier
+QING_EntityDamageFactor.description	Multiplier to damage dealt to unnatural entities (anomalous entities, mutants).
+QING_EntityDamageFactor.label	Entity Damage Multiplier
+QING_MechanoidDamageFactor.description	Multiplier to damage dealt to mechanoids.
+QING_MechanoidDamageFactor.label	Mechanoid Damage Multiplier
+QING_MeleeCooldownFactor.description	Multiplier to melee attack cooldown. Lower values attack faster.
+QING_MeleeCooldownFactor.label	Melee Cooldown Multiplier
+QING_MeleeStunChance.description	Increases the chance for melee attacks to stun the target.
+QING_MeleeStunChance.label	Melee Stun Chance
+QING_MeleeWeaponArmorPenetrationFactor.description	Multiplier to armour penetration when wielding a melee weapon.
+QING_MeleeWeaponArmorPenetrationFactor.label	Melee Armour Penetration Multiplier
+QING_RangeCriticalChance.description	Affects critical hit chance when wielding a ranged weapon. Critical hits deal 1.5x damage (with a high chance to destroy a limb).
+QING_RangeCriticalChance.label	Ranged Critical Hit Chance
+QING_RangeDodgeChance.description	Increases a character's chance to dodge projectiles.
+QING_RangeDodgeChance.label	Projectile Dodge Chance
+QING_RangedWeaponDamageFactor.description	Affects damage when wielding a ranged weapon.
+QING_RangedWeaponDamageFactor.label	Ranged Weapon Damage Multiplier
+QING_RangeWeaponArmorPenetrationFactor.description	Multiplier to armour penetration when wielding a ranged weapon.
+QING_RangeWeaponArmorPenetrationFactor.label	Ranged Armour Penetration Multiplier
+QING_SkillForgetRateFactor.description	Multiplier to the rate at which skills are forgotten.
+QING_SkillForgetRateFactor.label	Skill Forget Rate
+QING_WeaponRangeFactor.description	Multiplier to weapon range when wielding a ranged weapon.
+QING_WeaponRangeFactor.label	Weapon Range Multiplier
+Ability_Divine_Guidance.description	Place a sacred brand on a friendly unit, temporarily strengthening their faith and physiological limits. If that unit dies while the brand persists, their body becomes a single controlled holy martyrdom, dealing fire and psychic shock to nearby enemies. This is not the taking of a life, but the giving of form to "sacrifice" - sublimating the agony of the end into a final prayer.
+Ability_Divine_Guidance.label	"Divine Guidance"
+Ability_Electromagnetic_pulse_signal.description	Lock onto a target at medium range and fire a special high-convergence electromagnetic pulse warhead at a mechanoid. On contact with armour, the warhead rapidly releases a directed electromagnetic surge; rather than directly damaging the mechanoid's internal circuitry, it locks every servo motor and hydraulic system at its external moving joints into rigid tetanus for several seconds, simulating the effect of "armour paralysis".
+Ability_Electromagnetic_pulse_signal.label	Electromagnetic Pulse Signal
+Ability_Extreme_overclocking.description	Overclock a mechanoid, then inflict complete destruction upon it.
+Ability_Extreme_overclocking.label	Extreme Overclocking
+Ability_FatalLock.description	Lock onto a target, causing them to take +50% damage. Can only be used on targets 40 tiles away or more, up to a maximum of 60 tiles.
+Ability_FatalLock.label	Fatal Lock
+QING_Ability_BreathSpiritWood.description	Draw a deep breath, and a deep echo of the spirit-wood resonates within the chest. As the breath is slowly released, countless tiny emerald motes surface in the air - the purest life-breath of the spirit-wood. Where the motes pass, blades of grass unfurl and flower buds tremble. Plant growth within a 5-tile radius jumps by 50%.
+QING_Ability_BreathSpiritWood.label	Breath of Spirit Wood
+QING_Ability_DecayingBirthe.description	Consume 80% of your own satiety (nearly all of it; 80% is the minimum threshold for casting) to instantly mature all plants within a 2.5-tile radius.
+QING_Ability_DecayingBirthe.label	Decayed Soil Quickening
+QING_Ability_DigitalAnalysis.description	Through an archotech intelligence's precise analysis of the battlefield, a friendly character, or oneself, see through the enemy's weaknesses.
+QING_Ability_DigitalAnalysis.label	Digital Analysis
+QING_Ability_MassRecall.description	Instantly teleport all colonist units within a 4.5-tile radius of the designated area to the caster's side. (Please reserve enough space.)
+QING_Ability_MassRecall.label	Mass Recall
+QING_Ability_Obsession.description	Morbid love for a single person can awaken untold potential. (Cannot be used a second time while the obsession target lives; the ability resets when the target dies.)
+QING_Ability_Obsession.label	Yandere Obsession
+QING_Ability_PainGraft.description	Create a brief, dark link of life. Within 10 seconds, every open wound, fracture and tissue injury on the caster is drawn along this channel of pain - as if siphoned by unseen roots - and transferred whole into the designated target creature. (A 50% chance each transfer creates an even greater wound.) When the link ends the caster gains a temporarily unblemished body, while the recipient bears a doubled burden of agony. (At least one "wound" is required to cast.)
+QING_Ability_PainGraft.label	Pain Graft
+QING_Ability_PortablePlasma.description	Quickly infuse a blood-deprived character with plasma, temporarily resolving the target's blood loss.
+QING_Ability_PortablePlasma.label	Portable Plasma
+QING_Ability_PsychicIntervention.description	Through precise psychological guidance techniques, forcibly draw a target on the brink of - or already in - a mental break back to reason. Immediately ends the target's current mental break and, through deep psychological soothing, grants them a lasting sense of stability.\n\n<color=#00FF00>Ends mental break + target gains +20 mood for 3 days</color>
+QING_Ability_PsychicIntervention.label	Psychic Intervention
+QING_Ability_SpiritSight.description	See through the mists of illusion with the eyes of a spirit. Clear the fog of war within a 3-tile radius of the designated location, revealing hidden terrain, buildings and enemies. (Note: mainly architectural fog.)
+QING_Ability_SpiritSight.label	Spirit Sight
+QING_Ability_TimeAcceleration.description	Manipulate the flow of time to clear all ability cooldowns for the designated friendly colonist, letting allies use their abilities again immediately.
+QING_Ability_TimeAcceleration.label	Time Acceleration
+QING_CrystalShield.description	Apply a temporary crystallised shield to the designated friendly character, with crystallisation at 100/100. It will not disappear unless broken, and when crystallisation reaches zero all the target's wounds are healed.
+QING_PrimalTaming.description	Form a link with insectoids through psychic resonance, forcibly taming non-hostile insectoid creatures. This ability exploits ancient biological signals, bypassing normal taming difficulty limits to communicate directly with the insectoids' primal instincts.
+QING_PrimalTaming.label	Primal Taming
+TortureInterrogation.description	Subject an unwavering-loyalty prisoner to prolonged torture, removing their unwavering loyalty.
+TortureInterrogation.label	Torture Interrogation

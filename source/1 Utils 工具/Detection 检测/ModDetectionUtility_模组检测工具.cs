@@ -114,11 +114,11 @@ namespace QING_Traits.Utilities
             // 从缓存中查找
             if (modCache.TryGetValue(normalizedId, out bool isLoaded))
             {
-                _hitCount++;
+                CacheManagerImpl.Instance.RecordHit();
                 return isLoaded;
             }
 
-            _missCount++;
+            CacheManagerImpl.Instance.RecordMiss();
             // 缓存中没有，进行检测并缓存结果
             bool result = DetectMod(normalizedId);
             modCache[normalizedId] = result;
@@ -317,41 +317,43 @@ namespace QING_Traits.Utilities
         /// <summary>
         /// 内部桥接实现，将静态 ModDetectionUtility 接入统一缓存管理体系
         /// 通过反射被 CacheRegistry 自动发现并注册
+        ///
+        /// 继承 QingCacheManagerBase 后，统计计数、命中率公式、ResetStatistics 全部由基类提供，
+        /// 这里只声明：我叫什么、有多少项、怎么清、属于哪个作用域、清理优先级多少。
         /// </summary>
-        private class CacheManagerImpl : ICacheManager
+        private sealed class CacheManagerImpl : QingCacheManagerBase
         {
             /// <summary>
-            /// 缓存名称（用于调试输出）
+            /// 单例实例
+            /// 必须是 public static，且属性类型实现 ICacheManager，才能被 CacheRegistry 反射发现。
+            /// 业务代码通过 Instance.RecordHit() / Instance.RecordMiss() 打点统计。
             /// </summary>
-            public string CacheName => "ModDetectionUtility_模组检测缓存";
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            /// <summary>
+            /// 缓存名称（用于调试输出，全项目唯一）
+            /// </summary>
+            public override string CacheName => "ModDetectionUtility_模组检测缓存";
 
             /// <summary>
             /// 缓存项数量
             /// </summary>
-            public int ItemCount => modCache?.Count ?? 0;
-
-            public long HitCount => _hitCount;
-
-            public long MissCount => _missCount;
-
-            public double HitRate
-            {
-                get
-                {
-                    long total = _hitCount + _missCount;
-                    return total == 0 ? 0 : (double)_hitCount / total;
-                }
-            }
+            public override int ItemCount => modCache?.Count ?? 0;
 
             /// <summary>
-            /// 单例实例
+            /// 作用域：模组检测结果只取决于「装了哪些模组」这个运行环境，与存档无关
             /// </summary>
-            public static ICacheManager Instance { get; } = new CacheManagerImpl();
+            public override CacheScope Scope => CacheScope.Settings;
+
+            /// <summary>
+            /// 清理优先级：200 —— 重建成本最高（要把所有程序集重新扫一遍），所以排在最后清
+            /// </summary>
+            public override int ClearPriority => 200;
 
             /// <summary>
             /// 初始化缓存
             /// </summary>
-            public void Initialize()
+            public override void Initialize()
             {
                 EnsureCacheInitialized();
             }
@@ -359,7 +361,7 @@ namespace QING_Traits.Utilities
             /// <summary>
             /// 清空所有缓存
             /// </summary>
-            public void Clear()
+            public override void Clear()
             {
                 ClearCache();
             }
@@ -367,31 +369,11 @@ namespace QING_Traits.Utilities
             /// <summary>
             /// 刷新所有缓存
             /// </summary>
-            public void Refresh()
+            public override void Refresh()
             {
                 RefreshCache();
             }
-
-            public void ResetStatistics()
-            {
-                _hitCount = 0;
-                _missCount = 0;
-            }
         }
-
-        #endregion
-
-        #region 统计字段
-
-        /// <summary>
-        /// 缓存命中次数
-        /// </summary>
-        private static long _hitCount = 0;
-
-        /// <summary>
-        /// 缓存未命中次数
-        /// </summary>
-        private static long _missCount = 0;
 
         #endregion
 

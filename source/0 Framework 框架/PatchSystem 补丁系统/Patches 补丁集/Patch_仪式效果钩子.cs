@@ -2,6 +2,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -32,6 +33,7 @@ namespace QING_Traits
         /// 调用链：LordJob_Ritual.Cleanup() → 原版逻辑 → 本Postfix → QING_TraitRewardExecutor
         /// </summary>
         [HarmonyPatch(typeof(LordJob_Ritual), "Cleanup")]
+        [QingPatchOwner("Event")]
         public static class Patch_LordJobRitual_Cleanup_Postfix
         {
             private static void Postfix(LordJob_Ritual __instance)

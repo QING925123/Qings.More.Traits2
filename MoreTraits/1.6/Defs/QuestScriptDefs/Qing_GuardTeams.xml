@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================
+       护卫队伍配置（QING_GuardTeamDef）
+       每一份 Def 描述「一波敌人」的组成方式、附加特性、武器与袭击方式。
+       由任务（如「保护贵宾」）通过 defName 引用，可跨任务复用。
+
+       traitApplyMode：All=全员统一施加 / RandomSubset=逐个体按概率施加
+       arrivalMode  ：到达方式，默认 EdgeWalkIn（边缘走入）；常用 CenterDrop（中心空投）
+       raidStrategy ：袭击策略，留空=普通冲锋；常用：
+                      ImmediateAttack（正面冲锋）
+                      ImmediateAttackBreaching（破墙袭击）
+                      ImmediateAttackSappers（工兵挖掘）
+       ================================================================ -->
+
+  <!-- 殉爆敢死队：中心空投，全员携带「殉爆」特性（死亡时爆炸） -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_Martyr</defName>
+    <label>殉爆敢死队</label>
+    <description>一支被植入了殉爆装置的敢死队。他们从天上直接砸进你的院子里——并不畏惧死亡，因为每一次倒下，都会化作一场吞噬周围的爆炸。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.0</pointsFactor>
+    <forcedTraits>
+      <li>QING_XB</li>
+    </forcedTraits>
+    <traitApplyMode>All</traitApplyMode>
+    <arrivalMode>CenterDrop</arrivalMode>
+    <raidStrategy>ImmediateAttack</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 超视距狙击队：固定兵种「海盗枪手」，全员「超视距」特性 + 狙击步枪，边缘走入正面压制 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_Sniper</defName>
+    <label>超视距狙击队</label>
+    <description>一支全员装备狙击步枪的远程小队。他们依赖「超视距」特性在极远处持续施压，让任何暴露在开阔地带的目标都无处遁形。</description>
+    <forcedKind>Pirate</forcedKind>
+    <forcedCount>3~5</forcedCount>
+    <forcedTraits>
+      <li>QING_CSJ</li>
+    </forcedTraits>
+    <traitApplyMode>All</traitApplyMode>
+    <forcedWeapon>Gun_SniperRifle</forcedWeapon>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttack</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 随机精英小队：混合兵种，工兵策略（挖墙迂回），随机子集（50%）携带「超视距」 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_RandomAce</defName>
+    <label>随机精英小队</label>
+    <description>一支装备混杂的精锐小队，善于挖掘地道绕过你的防线。其中约一半的成员拥有「超视距」特性，你无法预知子弹会从哪个方向飞来。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.2</pointsFactor>
+    <forcedTraits>
+      <li>QING_CSJ</li>
+    </forcedTraits>
+    <traitApplyMode>RandomSubset</traitApplyMode>
+    <randomSubsetChance>0.5</randomSubsetChance>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttackSappers</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 破墙重装队：混合兵种，破墙策略（炸开墙体突入），全员「殉爆」 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_Breacher</defName>
+    <label>破墙重装队</label>
+    <description>一支专门负责炸开围墙的重装小队。他们不会绕路，只会把你的防御工事连人带墙一起轰碎。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.1</pointsFactor>
+    <forcedTraits>
+      <li>QING_XB</li>
+    </forcedTraits>
+    <traitApplyMode>All</traitApplyMode>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttackBreaching</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+</Defs>

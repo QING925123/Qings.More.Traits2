@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using HarmonyLib;
 using Verse;
@@ -18,7 +18,16 @@ namespace QING_Traits.Patches
         /// </summary>
         static Patch_ForceColorOverride()
         {
-            Harmony harmony = new("Q.M.Patch.ForceColorOverride");
+            // 走总线申请分线通道：目标类型来自 Trait Rarity Colors 模组，
+            // 运行时才能确定其是否在场，属于外部 Mod 兼容场景。
+            // 通道 ID 已由 "Q.M.Patch.ForceColorOverride" 对齐为
+            // "QING_Traits.ForceColorOverride"，分线通道统一使用 QING_Traits.* 前缀
+            //（Q.M.Patch.* 保留给主干本体）。
+            Harmony harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                "QING_Traits.ForceColorOverride",
+                QING_Traits.PatchSystem.PatchFallbackReason.ExternalModCompat,
+                "Patch_强制染色覆盖.cs",
+                "TraitRarityColors");
 
             // 尝试补丁 Trait Rarity Colors 模组的静态构造函数
             // 如果该模组存在，在其执行后重新应用我们的颜色

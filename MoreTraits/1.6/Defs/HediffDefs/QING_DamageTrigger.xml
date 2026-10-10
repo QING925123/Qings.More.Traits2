@@ -286,7 +286,8 @@
 		</comps>
 	</HediffDef>
 
-		<HediffDef>
+
+		<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
 			<defName>QING_Hediff_Ironmane</defName>
 			<label>铁鬃</label>
 			<description>体表生长出锐利的尖刺，任何胆敢攻击你的敌人都会被尖刺扎伤。</description>

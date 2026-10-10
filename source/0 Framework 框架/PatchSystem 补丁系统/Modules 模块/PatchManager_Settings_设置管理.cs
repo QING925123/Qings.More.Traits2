@@ -15,11 +15,15 @@ public class PatchManager_Settings_设置管理 : IPatchModule
     /// 模块名称
     /// </summary>
     public string ModuleName => "Settings";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
     
     /// <summary>
     /// 模块描述
     /// </summary>
-    public string ModuleDescription => "处理与模组设置相关的补丁，包括设置应用和特性生成控制";
 
     /// <summary>
     /// 应用补丁

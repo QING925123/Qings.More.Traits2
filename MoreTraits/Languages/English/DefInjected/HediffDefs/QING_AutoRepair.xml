@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 指尖轻抚，那些撕裂的纤维便会悄然收拢、弥合，恢复如初的柔软与光泽——仿佛月光重新洒在被风撕破的云上。 -->
+	<QING_AutoRepair_LYCY.description>A light touch of the fingertips and the torn fibres quietly draw together and knit shut, regaining their former softness and sheen - as though moonlight were falling again on clouds torn open by the wind.</QING_AutoRepair_LYCY.description>
+	<!-- EN: 镂月裁云 -->
+	<QING_AutoRepair_LYCY.label>Moon-Carved, Cloud-Cut</QING_AutoRepair_LYCY.label>
+	<!-- EN: 指缝间操作二三，疲惫的枪膛就会重新绷紧成一支蓄势待发的弦。 -->
+	<QING_AutoRepair_TJS.description>A few motions between the fingers, and a weary barrel tightens back into a bowstring ready to loose.</QING_AutoRepair_TJS.description>
+	<!-- EN: 精心调校 -->
+	<QING_AutoRepair_TJS.label>Fine-Tuned</QING_AutoRepair_TJS.label>
+	<!-- EN: 潜藏在器物中的魂灵，能够保护器物不被损毁，每天都能够恢复全部穿着的武器装备15%耐久。 -->
+	<QING_Hediff_ArtifactSpiritBlessing.description>A spirit lurking within the object protects it from destruction, restoring 15% durability each day to all worn apparel and equipped weapons.</QING_Hediff_ArtifactSpiritBlessing.description>
+	<!-- EN: 器灵祝福 -->
+	<QING_Hediff_ArtifactSpiritBlessing.label>Artifact Spirit Blessing</QING_Hediff_ArtifactSpiritBlessing.label>
+</LanguageData>

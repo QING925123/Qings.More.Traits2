@@ -11,7 +11,11 @@ namespace QING_Traits.PatchSystem.Message;
 public class PatchManager_Message_消息管理 : IPatchModule
 {
     public string ModuleName => "Message";
-    public string ModuleDescription => "处理与消息系统相关的补丁，包括角色生成时的特性消息和健康状态管理";
+
+    /// <summary>
+    /// 模块描述：返回类型名作为英文标识（原中文描述属于死数据，已清理）
+    /// </summary>
+    public string ModuleDescription => GetType().Name;
 
     /// <summary>
     /// 应用补丁

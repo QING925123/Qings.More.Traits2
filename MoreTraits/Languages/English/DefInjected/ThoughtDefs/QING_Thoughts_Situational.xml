@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThoughtDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的心脏与大地脉动共鸣。 -->
+	<LoneWolfSocial.stages.0.description>{PAWN_nameDef}'s heart resonates with the pulse of the earth.</LoneWolfSocial.stages.0.description>
+	<!-- EN: 享受独处 -->
+	<LoneWolfSocial.stages.0.label>Enjoying Solitude</LoneWolfSocial.stages.0.label>
+	<!-- EN: 周围人类的存在让{PAWN_objective}感到烦躁。 -->
+	<LoneWolfSocial.stages.1.description>The presence of other humans around {PAWN_objective} is irritating.</LoneWolfSocial.stages.1.description>
+	<!-- EN: 厌恶喧嚣 -->
+	<LoneWolfSocial.stages.1.label>Hating the Crowd</LoneWolfSocial.stages.1.label>
+	<!-- EN: （“{0}”距离“{1}”小于5格）
+				{1} 能闻到 {0} 的气息...就在触手可及的地方呢... {0} 哪里也不许去哦，永远永远都要在一起...如果 {0} 敢逃的话， {1} 会把 {0} 锁起来的哦？开玩笑的...大概吧~ -->
+	<QING_BJ_ObsessionProximity.stages.0.description>("{0}" is less than 5 tiles from "{1}")\n        {1} can smell {0}... so close, just within reach... {0} is not allowed to go anywhere, we will be together forever and ever... if {0} dares to run away, {1} will lock {0} up, okay? Just kidding... probably~</QING_BJ_ObsessionProximity.stages.0.description>
+	<!-- EN: 你是我的 -->
+	<QING_BJ_ObsessionProximity.stages.0.label>You Are Mine</QING_BJ_ObsessionProximity.stages.0.label>
+	<!-- EN: （“{0}”距离“{1}”大于6小于15格）
+				{1} 的视线从未离开过 {0} 呢...即使隔着一段距离， {0} 的一举一动都逃不过 {1} 的眼睛...真可爱，真可爱啊...啊， {0} 刚才是不是看了别人一眼？不可以哦， {1} 会伤心的... -->
+	<QING_BJ_ObsessionProximity.stages.1.description>("{0}" is more than 6 and less than 15 tiles from "{1}")\n        {1}'s gaze has never left {0}... even at a distance, {0}'s every move cannot escape {1}'s eyes... so cute, so cute... ah, did {0} just glance at someone else? That is not allowed, {1} will be sad...</QING_BJ_ObsessionProximity.stages.1.description>
+	<!-- EN: 在看着你哦 -->
+	<QING_BJ_ObsessionProximity.stages.1.label>Watching You</QING_BJ_ObsessionProximity.stages.1.label>
+	<!-- EN: （“{0}”距离“{1}”大于16小于30格）
+				{0} 为什么走那么远...是在躲着 {1} 吗？还是说...有其他人吸引了 {0} 的注意？不可以哦，绝对不可以... {1} 会把那个人处理掉的，所以 {0} 回来好不好？ {1} 会很乖的... -->
+	<QING_BJ_ObsessionProximity.stages.2.description>("{0}" is more than 16 and less than 30 tiles from "{1}")\n        Why is {0} going so far... hiding from {1}? Or... has someone else caught {0}'s attention? That is not allowed, absolutely not... {1} will deal with that person, so will {0} come back? {1} will be good...</QING_BJ_ObsessionProximity.stages.2.description>
+	<!-- EN: 是不是想逃？ -->
+	<QING_BJ_ObsessionProximity.stages.2.label>Trying to Escape?</QING_BJ_ObsessionProximity.stages.2.label>
+	<!-- EN: （“{0}”距离“{1}”大于30格）
+				不对...不对不对不对...这个距离不对... {0} 应该待在 {1} 身边才对... {0} 是不是不要 {1} 了？ {1} 会坏掉的...真的会坏掉的...啊，不如把 {0} 的脚踝锁起来吧？这样 {0} 就永远走不远了呢~ -->
+	<QING_BJ_ObsessionProximity.stages.3.description>("{0}" is more than 30 tiles from "{1}")\n        No... no no no... this distance is wrong... {0} should be at {1}'s side... has {0} abandoned {1}? {1} will break... truly break... ah, maybe {1} should chain {0}'s ankles? Then {0} could never walk far~</QING_BJ_ObsessionProximity.stages.3.description>
+	<!-- EN: 回来...求你了 -->
+	<QING_BJ_ObsessionProximity.stages.3.label>Come Back... Please</QING_BJ_ObsessionProximity.stages.3.label>
+	<!-- EN: （“{0}”不在地图上）
+				{0} ... {0} ... {0} ！！为什么不在？为什么抛下 {1} 一个人？！好痛苦...好空虚...心脏要坏掉了... {1} 要去把 {0} 找回来，无论用什么方法，无论要毁灭什么...啊，找到 {0} 之后，是不是该打造一个只属于 {1} 和 {0} 的房间呢？永远都不用出来的那种~ -->
+	<QING_BJ_ObsessionProximity.stages.4.description>("{0}" is not on the map)\n        {0}... {0}... {0}!! Why are you not here? Why leave {1} alone?! It hurts... so empty... my heart is breaking... {1} will go and find {0}, by any method, destroying anything... ah, once {0} is found, should {1} build a room that belongs only to {1} and {0}? The kind one never has to leave~</QING_BJ_ObsessionProximity.stages.4.description>
+	<!-- EN: 为什么要离开我 -->
+	<QING_BJ_ObsessionProximity.stages.4.label>Why Leave Me</QING_BJ_ObsessionProximity.stages.4.label>
+	<!-- EN: 不穿衣服的感觉真好……无拘无束，回归自然。这才是人类最本真的状态嘛。 -->
+	<QING_FZLSM_ApparelQualityMood.stages.0.description>Wearing nothing feels wonderful... free and unbound, returning to nature. This is humanity's truest state.</QING_FZLSM_ApparelQualityMood.stages.0.description>
+	<!-- EN: 回归本真 -->
+	<QING_FZLSM_ApparelQualityMood.stages.0.label>Back to Nature</QING_FZLSM_ApparelQualityMood.stages.0.label>
+	<!-- EN: 破破烂烂的衣服才最棒！每一个洞都是自由的勋章，每一根线头都是叛逆的宣言——这才是真正的艺术！ -->
+	<QING_FZLSM_ApparelQualityMood.stages.1.description>Tattered rags are the best! Every hole is a medal of freedom, every loose thread a declaration of rebellion - this is true art!</QING_FZLSM_ApparelQualityMood.stages.1.description>
+	<!-- EN: 衣着自由 -->
+	<QING_FZLSM_ApparelQualityMood.stages.1.label>Free-Dressing</QING_FZLSM_ApparelQualityMood.stages.1.label>
+	<!-- EN: 瞧瞧这粗糙的针脚、这廉价的料子……太有个性了！我喜欢这种不羁的感觉！ -->
+	<QING_FZLSM_ApparelQualityMood.stages.2.description>Look at these crude stitches, this cheap fabric... so much character! I love this unbridled feeling!</QING_FZLSM_ApparelQualityMood.stages.2.description>
+	<!-- EN: 衣着狂野 -->
+	<QING_FZLSM_ApparelQualityMood.stages.2.label>Wildly Dressed</QING_FZLSM_ApparelQualityMood.stages.2.label>
+	<!-- EN: 普普通通的衣服，自在舒适，不用小心翼翼的。这才是生活该有的样子嘛。 -->
+	<QING_FZLSM_ApparelQualityMood.stages.3.description>Plain clothes, comfortable and easy, no need to be careful. This is how life should be.</QING_FZLSM_ApparelQualityMood.stages.3.description>
+	<!-- EN: 衣着随性 -->
+	<QING_FZLSM_ApparelQualityMood.stages.3.label>Casually Dressed</QING_FZLSM_ApparelQualityMood.stages.3.label>
+	<!-- EN: 还行吧，不算太好也不算太烂。勉强能接受的程度。 -->
+	<QING_FZLSM_ApparelQualityMood.stages.4.description>Not bad, I suppose - neither great nor terrible. Barely acceptable.</QING_FZLSM_ApparelQualityMood.stages.4.description>
+	<!-- EN: 衣着尚可 -->
+	<QING_FZLSM_ApparelQualityMood.stages.4.label>Decently Dressed</QING_FZLSM_ApparelQualityMood.stages.4.label>
+	<!-- EN: 衣服质量倒是不错，但是太"正经"了……穿着总觉得哪里不对劲。 -->
+	<QING_FZLSM_ApparelQualityMood.stages.5.description>The clothing is good quality, but too "proper"... wearing it always feels somehow off.</QING_FZLSM_ApparelQualityMood.stages.5.description>
+	<!-- EN: 好衣别扭 -->
+	<QING_FZLSM_ApparelQualityMood.stages.5.label>Fine Clothes, Wrong Fit</QING_FZLSM_ApparelQualityMood.stages.5.label>
+	<!-- EN: 这么好的衣服，穿出去都不敢随便坐了……真麻烦，还是破衣服自在。 -->
+	<QING_FZLSM_ApparelQualityMood.stages.6.description>With clothes this fine, I dare not sit anywhere casually... such a bother. Rags are freer.</QING_FZLSM_ApparelQualityMood.stages.6.description>
+	<!-- EN: 锦衣束缚 -->
+	<QING_FZLSM_ApparelQualityMood.stages.6.label>Caged by Fine Clothes</QING_FZLSM_ApparelQualityMood.stages.6.label>
+	<!-- EN: 这衣服也太精致了吧？穿在身上浑身不自在，像被金丝牢笼困住了一样……庸俗，太庸俗了！ -->
+	<QING_FZLSM_ApparelQualityMood.stages.7.description>Is this clothing not far too exquisite? It feels wrong all over, like being trapped in a golden cage... vulgar, utterly vulgar!</QING_FZLSM_ApparelQualityMood.stages.7.description>
+	<!-- EN: 华服枷锁 -->
+	<QING_FZLSM_ApparelQualityMood.stages.7.label>Shackles of Splendour</QING_FZLSM_ApparelQualityMood.stages.7.label>
+	<!-- EN: 这片地貌没有被污染过，让我感到身心舒适。 -->
+	<QING_HBZY_PollutionMood.stages.0.description>This terrain is unpolluted, and it puts both my body and mind at ease.</QING_HBZY_PollutionMood.stages.0.description>
+	<!-- EN: 洁净地貌 -->
+	<QING_HBZY_PollutionMood.stages.0.label>Clean Terrain</QING_HBZY_PollutionMood.stages.0.label>
+	<!-- EN: 受污染的地貌，让我喘不过气。 -->
+	<QING_HBZY_PollutionMood.stages.1.description>Polluted terrain leaves me breathless.</QING_HBZY_PollutionMood.stages.1.description>
+	<!-- EN: 污染地貌 -->
+	<QING_HBZY_PollutionMood.stages.1.label>Polluted Terrain</QING_HBZY_PollutionMood.stages.1.label>
+	<!-- EN: 侦测到1个敌对灵能单位的灵压波动，神经末梢产生刺痛感。这种源自虚境的压迫感让人坐立不安。 -->
+	<QING_LY_Thought.stages.0.description>Detected the psychic pressure pulse of 1 hostile psychic unit; nerve endings prickle. This oppressive feeling from the void makes sitting still impossible.</QING_LY_Thought.stages.0.description>
+	<!-- EN: 灵压震慑（弱） -->
+	<QING_LY_Thought.stages.0.label>Psychic Pressure Overwhelm (Weak)</QING_LY_Thought.stages.0.label>
+	<!-- EN: 2个敌对灵能单位同时释放的灵压产生共振效应，如同无形的手扼住喉咙。每个动作都需要额外意志力来克服战栗。 -->
+	<QING_LY_Thought.stages.1.description>The psychic pressure of 2 hostile psychic units resonates together, like an invisible hand around the throat. Every movement costs extra willpower to overcome the trembling.</QING_LY_Thought.stages.1.description>
+	<!-- EN: 灵压震慑（中） -->
+	<QING_LY_Thought.stages.1.label>Psychic Pressure Overwhelm (Moderate)</QING_LY_Thought.stages.1.label>
+	<!-- EN: 3个以上灵压源形成的复合力场，使空气都变得粘稠如胶。视觉开始扭曲，耳边持续回荡着虚境的尖啸。 -->
+	<QING_LY_Thought.stages.2.description>A composite field formed by 3 or more psychic pressure sources makes the air thick as glue. Vision warps, and the void's shrieking echoes ceaselessly at my ear.</QING_LY_Thought.stages.2.description>
+	<!-- EN: 灵压震慑（强） -->
+	<QING_LY_Thought.stages.2.label>Psychic Pressure Overwhelm (Strong)</QING_LY_Thought.stages.2.label>
+	<!-- EN: {PAWN_nameDef}因仅有少量黄金而焦虑不安。 -->
+	<QING_MDSZX_Thought.stages.0.description>{PAWN_nameDef} is anxious for having only a little gold.</QING_MDSZX_Thought.stages.0.description>
+	<!-- EN: ✦黄金饥渴({0}/200)✦ -->
+	<QING_MDSZX_Thought.stages.0.label>✦Gold Craving ({0}/200)✦</QING_MDSZX_Thought.stages.0.label>
+	<!-- EN: 殖民地现有的一定单位黄金让{PAWN_nameDef}感到不安... -->
+	<QING_MDSZX_Thought.stages.1.description>The colony's current amount of gold leaves {PAWN_nameDef} uneasy...</QING_MDSZX_Thought.stages.1.description>
+	<!-- EN: ✦黄金期待({0}/500)✦ -->
+	<QING_MDSZX_Thought.stages.1.label>✦Gold Anticipation ({0}/500)✦</QING_MDSZX_Thought.stages.1.label>
+	<!-- EN: 见到大量黄金，{PAWN_nameDef}露出了笑容，但还想要更多！ -->
+	<QING_MDSZX_Thought.stages.2.description>Seeing a wealth of gold, {PAWN_nameDef} smiles - but wants more!</QING_MDSZX_Thought.stages.2.description>
+	<!-- EN: ✦黄金愉悦({0}/1000)✦ -->
+	<QING_MDSZX_Thought.stages.2.label>✦Gold Delight ({0}/1000)✦</QING_MDSZX_Thought.stages.2.label>
+	<!-- EN: 闪闪发光的黄金令整座殖民地欢欣鼓舞！ -->
+	<QING_MDSZX_Thought.stages.3.description>The glittering gold elates the entire colony!</QING_MDSZX_Thought.stages.3.description>
+	<!-- EN: ✦黄金盛景({0}/3000)✦ -->
+	<QING_MDSZX_Thought.stages.3.label>✦Golden Splendour ({0}/3000)✦</QING_MDSZX_Thought.stages.3.label>
+	<!-- EN: 巨量的黄金！{PAWN_nameDef}觉得这里简直是弥达斯王国！ -->
+	<QING_MDSZX_Thought.stages.4.description>An enormous amount of gold! {PAWN_nameDef} thinks this place is practically the kingdom of Midas!</QING_MDSZX_Thought.stages.4.description>
+	<!-- EN: ✦黄金天堂({0})✦ -->
+	<QING_MDSZX_Thought.stages.4.label>✦Golden Paradise ({0})✦</QING_MDSZX_Thought.stages.4.label>
+	<!-- EN: 隐约感受到群体意识的脉动，如同远处传来的微弱心跳。 -->
+	<QING_QTYS_Thought.stages.0.description>Vaguely sensing the pulse of the collective consciousness, like a faint heartbeat from afar.</QING_QTYS_Thought.stages.0.description>
+	<!-- EN: 共鸣初现 -->
+	<QING_QTYS_Thought.stages.0.label>First Resonance</QING_QTYS_Thought.stages.0.label>
+	<!-- EN: 思维开始与集体节奏共振，每个决定都带着奇妙的协调感。 -->
+	<QING_QTYS_Thought.stages.1.description>Thought begins to resonate with the collective rhythm; every decision carries a strange sense of coordination.</QING_QTYS_Thought.stages.1.description>
+	<!-- EN: 精神同步 -->
+	<QING_QTYS_Thought.stages.1.label>Mental Synchrony</QING_QTYS_Thought.stages.1.label>
+	<!-- EN: 能清晰感知到群体思维节点的连接，信息如光点般在神经中流转。 -->
+	<QING_QTYS_Thought.stages.2.description>The connections between the collective's thought nodes are clearly perceivable; information flows through the nerves like points of light.</QING_QTYS_Thought.stages.2.description>
+	<!-- EN: 意识网络 -->
+	<QING_QTYS_Thought.stages.2.label>Consciousness Network</QING_QTYS_Thought.stages.2.label>
+	<!-- EN: 无需语言就能理解同伴的意图，仿佛共享着同一个大脑皮层。 -->
+	<QING_QTYS_Thought.stages.3.description>Companions' intentions are understood without words, as if sharing the same cerebral cortex.</QING_QTYS_Thought.stages.3.description>
+	<!-- EN: 思维共鸣 -->
+	<QING_QTYS_Thought.stages.3.label>Thought Resonance</QING_QTYS_Thought.stages.3.label>
+	<!-- EN: 个体意识逐渐融入集体洪流，每个行动都充满超越自我的力量。 -->
+	<QING_QTYS_Thought.stages.4.description>Individual consciousness gradually merges into the collective torrent; every action brims with power beyond the self.</QING_QTYS_Thought.stages.4.description>
+	<!-- EN: 群体意志 -->
+	<QING_QTYS_Thought.stages.4.label>Collective Will</QING_QTYS_Thought.stages.4.label>
+	<!-- EN: 思维波完美同步，能在瞬间完成复杂的群体协作。 -->
+	<QING_QTYS_Thought.stages.5.description>Thought waves are perfectly synchronised, allowing complex group coordination in an instant.</QING_QTYS_Thought.stages.5.description>
+	<!-- EN: 心灵共振 -->
+	<QING_QTYS_Thought.stages.5.label>Mind Resonance</QING_QTYS_Thought.stages.5.label>
+	<!-- EN: 闭眼就能看到由思维光线编织成的三维网络，每个节点都清晰可辨。 -->
+	<QING_QTYS_Thought.stages.6.description>With eyes closed, a three-dimensional network woven from threads of thought is visible, every node clearly discernible.</QING_QTYS_Thought.stages.6.description>
+	<!-- EN: 超感链接 -->
+	<QING_QTYS_Thought.stages.6.label>Extrasensory Link</QING_QTYS_Thought.stages.6.label>
+	<!-- EN: 记忆与梦境开始交融，能随意调取群体知识库中的技能片段。 -->
+	<QING_QTYS_Thought.stages.7.description>Memory and dream begin to merge; skill fragments can be drawn freely from the collective knowledge base.</QING_QTYS_Thought.stages.7.description>
+	<!-- EN: 集体潜意识 -->
+	<QING_QTYS_Thought.stages.7.label>Collective Unconscious</QING_QTYS_Thought.stages.7.label>
+	<!-- EN: 个体与集体的界限完全消失，如同器官般融入超级意识体。 -->
+	<QING_QTYS_Thought.stages.8.description>The boundary between individual and collective vanishes entirely, merging into a super-organism of consciousness like an organ.</QING_QTYS_Thought.stages.8.description>
+	<!-- EN: 蜂群思维 -->
+	<QING_QTYS_Thought.stages.8.label>Hive Mind</QING_QTYS_Thought.stages.8.label>
+	<!-- EN: 突破物质限制的思维状态，能同时感知所有群体成员的过去与未来。 -->
+	<QING_QTYS_Thought.stages.9.description>A state of thought that breaks through material limits, perceiving the past and future of all collective members at once.</QING_QTYS_Thought.stages.9.description>
+	<!-- EN: 超维意识 -->
+	<QING_QTYS_Thought.stages.9.label>Hyperdimensional Consciousness</QING_QTYS_Thought.stages.9.label>
+	<!-- EN: 因情绪辐振者——{0}的情绪处于极佳状态（80%＜心情），{1}感到殖民地氛围变得温暖而积极。 -->
+	<QING_QXFZEffect.stages.0.description>Because of the mood radiator - {0}'s mood is excellent (mood &gt; 80%), {1} feels the colony atmosphere grow warm and positive.</QING_QXFZEffect.stages.0.description>
+	<!-- EN: 情绪共鸣(温暖) -->
+	<QING_QXFZEffect.stages.0.label>Mood Resonance (Warm)</QING_QXFZEffect.stages.0.label>
+	<!-- EN: 因情绪辐振者——{0}的情绪处于良好状态（50%＜心情＜80%），{1}感到殖民地氛围愉悦轻松。 -->
+	<QING_QXFZEffect.stages.1.description>Because of the mood radiator - {0}'s mood is good (50% &lt; mood &lt; 80%), {1} feels the colony atmosphere is pleasant and relaxed.</QING_QXFZEffect.stages.1.description>
+	<!-- EN: 情绪共鸣(愉悦) -->
+	<QING_QXFZEffect.stages.1.label>Mood Resonance (Cheerful)</QING_QXFZEffect.stages.1.label>
+	<!-- EN: 因情绪辐振者——{0}的情绪处于低落状态（20%＜心情＜50%），{1}感到殖民地氛围沉闷而平和。 -->
+	<QING_QXFZEffect.stages.2.description>Because of the mood radiator - {0}'s mood is low (20% &lt; mood &lt; 50%), {1} feels the colony atmosphere is dull and flat.</QING_QXFZEffect.stages.2.description>
+	<!-- EN: 情绪共鸣(沉闷) -->
+	<QING_QXFZEffect.stages.2.label>Mood Resonance (Dull)</QING_QXFZEffect.stages.2.label>
+	<!-- EN: 因情绪辐振者——{0}的情绪处于失望状态（心情＜20%），{1}感到殖民地氛围略显压抑。 -->
+	<QING_QXFZEffect.stages.3.description>Because of the mood radiator - {0}'s mood is despondent (mood &lt; 20%), {1} feels the colony atmosphere is somewhat oppressive.</QING_QXFZEffect.stages.3.description>
+	<!-- EN: 情绪共鸣(压抑) -->
+	<QING_QXFZEffect.stages.3.label>Mood Resonance (Oppressive)</QING_QXFZEffect.stages.3.label>
+	<!-- EN: 因情绪辐振者——{0}陷入精神崩溃，{1}感到殖民地氛围极度压抑。 -->
+	<QING_QXFZEffect.stages.4.description>Because of the mood radiator - {0} has suffered a mental break, and {1} feels the colony atmosphere is deeply oppressive.</QING_QXFZEffect.stages.4.description>
+	<!-- EN: 情绪共鸣(崩溃) -->
+	<QING_QXFZEffect.stages.4.label>Mood Resonance (Broken)</QING_QXFZEffect.stages.4.label>
+	<!-- EN: (1-4具尸体)周围的死亡让这个角色感到奇特的愉悦。 -->
+	<QING_SWGM_Thought.stages.0.description>(1-4 corpses) The death around this character brings a peculiar pleasure.</QING_SWGM_Thought.stages.0.description>
+	<!-- EN: 死亡欣喜（弱） -->
+	<QING_SWGM_Thought.stages.0.label>Death Delight (Weak)</QING_SWGM_Thought.stages.0.label>
+	<!-- EN: (5-9具尸体)越来越多的尸体让这个角色感到兴奋。 -->
+	<QING_SWGM_Thought.stages.1.description>(5-9 corpses) The growing number of corpses excites this character.</QING_SWGM_Thought.stages.1.description>
+	<!-- EN: 死亡兴奋（中） -->
+	<QING_SWGM_Thought.stages.1.label>Death Excitement (Moderate)</QING_SWGM_Thought.stages.1.label>
+	<!-- EN: (10-14具尸体)大量的尸体让这个角色感到强烈的快感。 -->
+	<QING_SWGM_Thought.stages.2.description>(10-14 corpses) The abundance of corpses gives this character intense pleasure.</QING_SWGM_Thought.stages.2.description>
+	<!-- EN: 死亡狂喜（强） -->
+	<QING_SWGM_Thought.stages.2.label>Death Ecstasy (Strong)</QING_SWGM_Thought.stages.2.label>
+	<!-- EN: (15+具尸体)堆积如山的尸体让这个角色达到精神高潮。 -->
+	<QING_SWGM_Thought.stages.3.description>(15+ corpses) Mountains of corpses bring this character to a mental climax.</QING_SWGM_Thought.stages.3.description>
+	<!-- EN: 死寂欢愉（极强） -->
+	<QING_SWGM_Thought.stages.3.label>Dead Silence Bliss (Extreme)</QING_SWGM_Thought.stages.3.label>
+	<!-- EN: 环境温度温暖舒适，让人感到放松愉悦。 -->
+	<QING_T_HighTemperatureSensitive1.stages.0.description>The ambient temperature is warm and comfortable, leaving one relaxed and cheerful.</QING_T_HighTemperatureSensitive1.stages.0.description>
+	<!-- EN: 温暖 -->
+	<QING_T_HighTemperatureSensitive1.stages.0.label>Warm</QING_T_HighTemperatureSensitive1.stages.0.label>
+	<!-- EN: 环境温度过高，让人感到炎热难耐。 -->
+	<QING_T_HighTemperatureSensitive2.stages.0.description>The ambient temperature is too high, leaving one unbearably hot.</QING_T_HighTemperatureSensitive2.stages.0.description>
+	<!-- EN: 热死了 -->
+	<QING_T_HighTemperatureSensitive2.stages.0.label>Boiling Hot</QING_T_HighTemperatureSensitive2.stages.0.label>
+	<!-- EN: 环境温度宜人，让人感到舒适自在。 -->
+	<QING_T_LowTemperatureSensitive1.stages.0.description>The ambient temperature is pleasant, leaving one comfortable and at ease.</QING_T_LowTemperatureSensitive1.stages.0.description>
+	<!-- EN: 凉爽 -->
+	<QING_T_LowTemperatureSensitive1.stages.0.label>Cool</QING_T_LowTemperatureSensitive1.stages.0.label>
+	<!-- EN: 环境温度过低，让人感到寒冷不适。 -->
+	<QING_T_LowTemperatureSensitive2.stages.0.description>The ambient temperature is too low, leaving one cold and uncomfortable.</QING_T_LowTemperatureSensitive2.stages.0.description>
+	<!-- EN: 冷死了 -->
+	<QING_T_LowTemperatureSensitive2.stages.0.label>Freezing Cold</QING_T_LowTemperatureSensitive2.stages.0.label>
+	<!-- EN: 我们的殖民地居然有亵渎神明的机械体？！ -->
+	<QING_T_QX_NearMechanoids.stages.0.description>Our colony has god-blaspheming mechanoids?!</QING_T_QX_NearMechanoids.stages.0.description>
+	<!-- EN: 少量机械体 -->
+	<QING_T_QX_NearMechanoids.stages.0.label>A Few Mechanoids</QING_T_QX_NearMechanoids.stages.0.label>
+	<!-- EN: 天哪！物我们的殖民地已经到了无可救药的地步！ -->
+	<QING_T_QX_NearMechanoids.stages.1.description>Good heavens! Our colony has reached an utterly hopeless state!</QING_T_QX_NearMechanoids.stages.1.description>
+	<!-- EN: 中等数量机械体 -->
+	<QING_T_QX_NearMechanoids.stages.1.label>A Moderate Number of Mechanoids</QING_T_QX_NearMechanoids.stages.1.label>
+	<!-- EN: 我对这些亵渎神灵的铁疙瘩简直感到作呕！ -->
+	<QING_T_QX_NearMechanoids.stages.2.description>These god-blaspheming hunks of metal make me want to vomit!</QING_T_QX_NearMechanoids.stages.2.description>
+	<!-- EN: 大量机械体 -->
+	<QING_T_QX_NearMechanoids.stages.2.label>Many Mechanoids</QING_T_QX_NearMechanoids.stages.2.label>
+	<!-- EN: 这片土地没有被污染，这让我感到这无比痛苦。 -->
+	<QING_WHXM_PollutionMood.stages.0.description>This land is unpolluted, and that pains me immensely.</QING_WHXM_PollutionMood.stages.0.description>
+	<!-- EN: 洁净地貌 -->
+	<QING_WHXM_PollutionMood.stages.0.label>Clean Terrain</QING_WHXM_PollutionMood.stages.0.label>
+	<!-- EN: 这片土地已经被污染了，让我感到无比舒适。 -->
+	<QING_WHXM_PollutionMood.stages.1.description>This land has been polluted, and that comforts me immensely.</QING_WHXM_PollutionMood.stages.1.description>
+	<!-- EN: 污染地貌 -->
+	<QING_WHXM_PollutionMood.stages.1.label>Polluted Terrain</QING_WHXM_PollutionMood.stages.1.label>
+	<!-- EN: 殖民地的白银储备太少了！这种贫穷让我感到不安和焦虑。（白银 ＜3000） -->
+	<QING_WZZY_SilverWealth.stages.0.description>The colony's silver reserves are far too small! This poverty leaves me uneasy and anxious. (silver &lt; 3000)</QING_WZZY_SilverWealth.stages.0.description>
+	<!-- EN: 财富匮乏 -->
+	<QING_WZZY_SilverWealth.stages.0.label>Lacking Wealth</QING_WZZY_SilverWealth.stages.0.label>
+	<!-- EN: 殖民地的白银储备还算过得去，至少不用担心明天吃什么。（3000＜白银 ＜10000） -->
+	<QING_WZZY_SilverWealth.stages.1.description>The colony's silver reserves are passable - at least there is no worry about tomorrow's meal. (3000 &lt; silver &lt; 10000)</QING_WZZY_SilverWealth.stages.1.description>
+	<!-- EN: 财富适中 -->
+	<QING_WZZY_SilverWealth.stages.1.label>Moderate Wealth</QING_WZZY_SilverWealth.stages.1.label>
+	<!-- EN: 看到殖民地拥有如此多的白银，我感到无比满足和安心。（白银 ＞10000） -->
+	<QING_WZZY_SilverWealth.stages.2.description>Seeing the colony hold so much silver fills me with contentment and reassurance. (silver &gt; 10000)</QING_WZZY_SilverWealth.stages.2.description>
+	<!-- EN: 财富充裕 -->
+	<QING_WZZY_SilverWealth.stages.2.label>Abundant Wealth</QING_WZZY_SilverWealth.stages.2.label>
+	<!-- EN: 今天殖民地一片宁静——无聊透了。 -->
+	<QING_XZLH_Thought.stages.0.description>The colony is peaceful today - utterly boring.</QING_XZLH_Thought.stages.0.description>
+	<!-- EN: 索然无味 -->
+	<QING_XZLH_Thought.stages.0.label>Utterly Bland</QING_XZLH_Thought.stages.0.label>
+	<!-- EN: 有个人崩溃了！这让我心情大好。 -->
+	<QING_XZLH_Thought.stages.1.description>Someone had a breakdown! That lifts my spirits enormously.</QING_XZLH_Thought.stages.1.description>
+	<!-- EN: 幸灾乐祸Ⅰ -->
+	<QING_XZLH_Thought.stages.1.label>Schadenfreude I</QING_XZLH_Thought.stages.1.label>
+	<!-- EN: 已经有两个人崩溃了，今天真是个美好的一天。 -->
+	<QING_XZLH_Thought.stages.2.description>Two people have broken down already - what a beautiful day.</QING_XZLH_Thought.stages.2.description>
+	<!-- EN: 幸灾乐祸Ⅱ -->
+	<QING_XZLH_Thought.stages.2.label>Schadenfreude II</QING_XZLH_Thought.stages.2.label>
+	<!-- EN: 第三个人也崩溃了——这场闹剧太精彩了！ -->
+	<QING_XZLH_Thought.stages.3.description>A third person broke down too - this farce is magnificent!</QING_XZLH_Thought.stages.3.description>
+	<!-- EN: 幸灾乐祸Ⅲ -->
+	<QING_XZLH_Thought.stages.3.label>Schadenfreude III</QING_XZLH_Thought.stages.3.label>
+	<!-- EN: 第四个人的崩溃像礼花一样绚烂，我真想开瓶香槟。 -->
+	<QING_XZLH_Thought.stages.4.description>The fourth breakdown is as splendid as fireworks; I could open a bottle of champagne.</QING_XZLH_Thought.stages.4.description>
+	<!-- EN: 幸灾乐祸Ⅳ -->
+	<QING_XZLH_Thought.stages.4.label>Schadenfreude IV</QING_XZLH_Thought.stages.4.label>
+	<!-- EN: 第五个人崩溃了——这就是我活着的意义。 -->
+	<QING_XZLH_Thought.stages.5.description>The fifth person broke down - this is the meaning of my existence.</QING_XZLH_Thought.stages.5.description>
+	<!-- EN: 幸灾乐祸Ⅴ -->
+	<QING_XZLH_Thought.stages.5.label>Schadenfreude V</QING_XZLH_Thought.stages.5.label>
+	<!-- EN: {1}的活力感染了{0}...和{1}在一起感觉充满了能量！ -->
+	<QING_YQ_VitalityAura.stages.0.description>{1}'s vitality has spread to {0}... being with {1} feels full of energy!</QING_YQ_VitalityAura.stages.0.description>
+	<!-- EN: 元气满满 -->
+	<QING_YQ_VitalityAura.stages.0.label>Full of Vigour</QING_YQ_VitalityAura.stages.0.label>
+	<!-- EN: 没衣服穿……这简直是一种羞辱。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.0.description>Nothing to wear... this is simply humiliating.</QING_ZLSM_ApparelQualityMood.stages.0.description>
+	<!-- EN: 一丝不挂 -->
+	<QING_ZLSM_ApparelQualityMood.stages.0.label>Stark Naked</QING_ZLSM_ApparelQualityMood.stages.0.label>
+	<!-- EN: 这衣服也太破了！穿出去简直是丢人现眼……我宁愿裹着毯子出门。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.1.description>These clothes are far too tattered! Wearing them out is embarrassing... I would rather go out wrapped in a blanket.</QING_ZLSM_ApparelQualityMood.stages.1.description>
+	<!-- EN: 衣着寒酸 -->
+	<QING_ZLSM_ApparelQualityMood.stages.1.label>Shabbily Dressed</QING_ZLSM_ApparelQualityMood.stages.1.label>
+	<!-- EN: 这衣服的做工也太差了吧……针脚歪歪扭扭，料子粗糙得扎皮肤。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.2.description>The workmanship of these clothes is dreadful... crooked stitches, and fabric so coarse it scratches the skin.</QING_ZLSM_ApparelQualityMood.stages.2.description>
+	<!-- EN: 衣着粗糙 -->
+	<QING_ZLSM_ApparelQualityMood.stages.2.label>Coarsely Dressed</QING_ZLSM_ApparelQualityMood.stages.2.label>
+	<!-- EN: 普普通通的衣服，说不上好也说不上坏。唉，凑合穿吧…… -->
+	<QING_ZLSM_ApparelQualityMood.stages.3.description>Plain clothes - neither good nor bad. Ah, they will do...</QING_ZLSM_ApparelQualityMood.stages.3.description>
+	<!-- EN: 衣着平平 -->
+	<QING_ZLSM_ApparelQualityMood.stages.3.label>Plainly Dressed</QING_ZLSM_ApparelQualityMood.stages.3.label>
+	<!-- EN: 衣服质量还不错，穿在身上挺舒服的。虽然不算特别好，但也过得去了。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.4.description>The clothing quality is decent and quite comfortable. Not especially good, but acceptable.</QING_ZLSM_ApparelQualityMood.stages.4.description>
+	<!-- EN: 衣着得体 -->
+	<QING_ZLSM_ApparelQualityMood.stages.4.label>Properly Dressed</QING_ZLSM_ApparelQualityMood.stages.4.label>
+	<!-- EN: 这件衣服做工真不错！针脚细密，料子上乘，穿出去感觉整个人都精神了。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.5.description>This garment is finely made! Tight stitching, excellent fabric - wearing it makes me feel sharp.</QING_ZLSM_ApparelQualityMood.stages.5.description>
+	<!-- EN: 衣着精致 -->
+	<QING_ZLSM_ApparelQualityMood.stages.5.label>Finely Dressed</QING_ZLSM_ApparelQualityMood.stages.5.label>
+	<!-- EN: 看看这精致的刺绣、这顺滑的面料……穿上它，我就是殖民地最靓的仔！ -->
+	<QING_ZLSM_ApparelQualityMood.stages.6.description>Look at this exquisite embroidery, this smooth fabric... wearing it, I am the finest sight in the colony!</QING_ZLSM_ApparelQualityMood.stages.6.description>
+	<!-- EN: 衣着华丽 -->
+	<QING_ZLSM_ApparelQualityMood.stages.6.label>Gorgeously Dressed</QING_ZLSM_ApparelQualityMood.stages.6.label>
+	<!-- EN: 传说中的神级服饰！每一针每一线都蕴含着匠人的灵魂……穿上它，连呼吸都变得优雅了。 -->
+	<QING_ZLSM_ApparelQualityMood.stages.7.description>A legendary, god-tier garment! Every stitch and thread holds a craftsman's soul... wearing it, even my breathing turns elegant.</QING_ZLSM_ApparelQualityMood.stages.7.description>
+	<!-- EN: 衣着非凡 -->
+	<QING_ZLSM_ApparelQualityMood.stages.7.label>Extraordinarily Dressed</QING_ZLSM_ApparelQualityMood.stages.7.label>
+	<!-- EN: 雨声的节奏让{PAWN_nameDef}感到平静安宁，{PAWN_pronoun}与雨的韵律产生了奇妙的和谐共鸣。 -->
+	<RainLoverMood.stages.0.description>The rhythm of the rain calms {PAWN_nameDef}, and {PAWN_pronoun} finds a strange, harmonious resonance with it.</RainLoverMood.stages.0.description>
+	<!-- EN: 雨之慰藉 -->
+	<RainLoverMood.stages.0.label>Solace of Rain</RainLoverMood.stages.0.label>
+	<!-- EN: {PAWN_nameDef}渴望听到雨滴拍打屋顶的声音，现在的天气让{PAWN_objective}感到些许焦躁不安。 -->
+	<RainLoverMood.stages.1.description>{PAWN_nameDef} longs to hear raindrops on the roof; the current weather leaves {PAWN_objective} somewhat restless.</RainLoverMood.stages.1.description>
+	<!-- EN: 渴望雨露 -->
+	<RainLoverMood.stages.1.label>Longing for Rain</RainLoverMood.stages.1.label>
+	<!-- EN: 一种特殊的存在让周围人感到心神愉悦，如同天地共鸣。 -->
+	<Thought_XuTianTongQi.stages.0.description>A special presence brings those around a pleasant state of mind, as if heaven and earth resonate together.</Thought_XuTianTongQi.stages.0.description>
+	<!-- EN: 虚天同契 -->
+	<Thought_XuTianTongQi.stages.0.label>Void-Heaven Resonance</Thought_XuTianTongQi.stages.0.label>
+</LanguageData>

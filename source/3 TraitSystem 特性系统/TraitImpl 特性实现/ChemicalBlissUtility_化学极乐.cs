@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -6,6 +6,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -20,6 +21,7 @@ namespace QING_Traits
         /// 避免使用[HarmonyPatch]特性自动查找，防止模糊匹配错误
         /// </summary>
         [HarmonyPatch(typeof(CompDrug), nameof(CompDrug.PrePostIngested))]
+        [QingPatchOwner("Trait")]
         public static class CompDrug_PrePostIngested_Patch
         {
             /// <summary>
@@ -138,8 +140,14 @@ namespace QING_Traits
         {
             try
             {
-                // 使用明确的Harmony ID，避免与其他mod冲突
-                Harmony harmony = new("QING_Traits.ChemicalBliss");
+                // 走总线申请分线通道。原因判定（见 PatchFallbackReason 的判定顺序）：
+                // 本补丁类刻意用 CreateClassProcessor 手工装配，避开 [HarmonyPatch] 自动查找
+                // 以防模糊匹配错误 —— 它因此不在装配器的遍历范围内，
+                // 生命周期与主干那批 [HarmonyPatch] 类不同步，需要能单独摘除。
+                Harmony harmony = QING_Traits.PatchSystem.PatchRegistry.GetFallbackChannel(
+                    "QING_Traits.ChemicalBliss",
+                    QING_Traits.PatchSystem.PatchFallbackReason.IndependentLifecycle,
+                    "ChemicalBlissUtility_化学极乐.cs");
 
                 // 手动注册补丁，而不是使用PatchAll()
                 var patchType = typeof(ChemicalBlissDrugImmunityPatch.CompDrug_PrePostIngested_Patch);

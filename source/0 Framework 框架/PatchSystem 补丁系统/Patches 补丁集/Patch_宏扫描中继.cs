@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -11,6 +12,7 @@ namespace QING_Traits
     /// 使用ThingDef引用比较替代字符串比较，避免每帧对全图电力设备做字符串匹配
     /// </summary>
     [HarmonyPatch(typeof(CompPowerTrader), "get_PowerOutput")]
+    [QingPatchOwner("Content")]
     public static class Patch_宏扫描中继
     {
         /// <summary> 科技完成状态缓存：null=未检查，true=已完成，false=未完成 </summary>

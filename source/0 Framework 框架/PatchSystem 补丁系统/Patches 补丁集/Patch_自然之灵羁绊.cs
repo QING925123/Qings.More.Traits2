@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -12,6 +13,7 @@ namespace QING_Traits
     /// 状态查询：通过 BondStageState 追踪器，无需自行扫描殖民者
     /// </summary>
     [HarmonyPatch(typeof(Plant), "GrowthRate", MethodType.Getter)]
+    [QingPatchOwner("Hediff")]
     public static class NatureSpiritResonance_GrowthRate_Patch
     {
         /// <summary>

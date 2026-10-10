@@ -30,6 +30,21 @@ namespace QING_Traits
         /// <summary>是否需要刷新库存</summary>
         private bool needRefreshCounts = true;
 
+        /// <summary>本模组快捷键定义名（与 Patch_TraitTradeStationHotkey 保持一致）</summary>
+        private const string HotkeyDefName = "QING_OpenTraitTradeStation";
+
+        /// <summary>顶部头栏高度（标题 + 快捷键信息 + 编辑快捷键按钮）</summary>
+        private const float HeaderHeight = 44f;
+
+        /// <summary>快捷键定义缓存（惰性解析，避免每帧查 DefDatabase）</summary>
+        private static KeyBindingDef cachedHotkeyDef;
+
+        /// <summary>是否已经尝试解析过快捷键定义</summary>
+        private static bool hotkeyDefResolved;
+
+        /// <summary>窗口标题（用于顶部头栏显示）</summary>
+        public override string WindowTitle => "QING_TraitTradeStation_Title".Translate();
+
         public Window_TraitTradeStation()
         {
             absorbInputAroundWindow = true;
@@ -69,14 +84,87 @@ namespace QING_Traits
                 needRefreshCounts = false;
             }
 
-            DrawResourceBar(inRect);
+            // 顶部头栏：标题 + 快捷键信息 + 编辑快捷键按钮（与监视控制台保持一致）
+            DrawHeader(new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight));
 
-            Rect tabRect = new(inRect.x, inRect.y + 50f, inRect.width, 30f);
+            // 头栏以下为原内容区，整体下移
+            Rect bodyRect = new(inRect.x, inRect.y + HeaderHeight + 4f, inRect.width,
+                inRect.height - HeaderHeight - 4f);
+
+            DrawResourceBar(bodyRect);
+
+            Rect tabRect = new(bodyRect.x, bodyRect.y + 50f, bodyRect.width, 30f);
             DrawTabBar(tabRect);
 
-            Rect contentRect = new(inRect.x, tabRect.yMax + 5f, inRect.width, inRect.height - tabRect.yMax - 45f - 50f);
+            // 内容区高度 = 内容区可用高度 - 顶部偏移 - 底部预留（关闭按钮等）
+            float contentTopOffset = tabRect.yMax - bodyRect.y;
+            Rect contentRect = new(bodyRect.x, tabRect.yMax + 5f, bodyRect.width,
+                bodyRect.height - contentTopOffset - 45f - 50f);
             DrawTradeContent(contentRect);
         }
+
+        #region 顶部头栏与快捷键
+
+        /// <summary>绘制顶部头栏：标题、快捷键显示、编辑快捷键按钮</summary>
+        private void DrawHeader(Rect rect)
+        {
+            Widgets.DrawMenuSection(rect);
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            try
+            {
+                // 标题
+                Text.Font = GameFont.Medium;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(rect.x + 10f, rect.y + 2f, rect.width - 260f, 24f), WindowTitle);
+
+                // 当前快捷键（走静态缓存，不再每帧查 DefDatabase）
+                KeyBindingDef hotkey = GetHotkeyDef();
+                string hotkeyText = hotkey != null && hotkey.MainKey != KeyCode.None ? hotkey.MainKeyLabel : "-";
+
+                Text.Font = GameFont.Tiny;
+                GUI.color = Color.gray;
+                Widgets.Label(new Rect(rect.x + 12f, rect.y + 24f, rect.width - 260f, 18f),
+                    "QING_TraitTradeStation_HotkeyLabel".Translate(hotkeyText));
+                GUI.color = Color.white;
+            }
+            finally
+            {
+                Text.Font = prevFont;
+                Text.Anchor = prevAnchor;
+                GUI.color = Color.white;
+            }
+
+            // 编辑快捷键按钮 → 打开原版按键设置界面（右侧留出关闭按钮空间）
+            Rect btnRect = new(rect.xMax - 250f, rect.y + 5f, 140f, 34f);
+            if (Widgets.ButtonText(btnRect, "QING_TraitTradeStation_EditHotkey".Translate()))
+            {
+                OpenHotkeyEditor();
+            }
+        }
+
+        /// <summary>取快捷键定义（静态缓存），失败返回 null 而非抛异常</summary>
+        private static KeyBindingDef GetHotkeyDef()
+        {
+            if (!hotkeyDefResolved)
+            {
+                cachedHotkeyDef = DefDatabase<KeyBindingDef>.GetNamedSilentFail(HotkeyDefName);
+                hotkeyDefResolved = true;
+            }
+
+            return cachedHotkeyDef;
+        }
+
+        /// <summary>打开原版按键设置界面，并确保本模组的快捷键条目已注册</summary>
+        private static void OpenHotkeyEditor()
+        {
+            // 新加入的 KeyBindingDef 可能尚未写入按键偏好，补一次默认绑定再打开设置界面
+            KeyPrefs.KeyPrefsData?.AddMissingDefaultBindings();
+            Find.WindowStack.Add(new Dialog_KeyBindings());
+        }
+
+        #endregion
 
         /// <summary>刷新所有货币的库存数量</summary>
         private void RefreshCurrencyCounts(Map map)

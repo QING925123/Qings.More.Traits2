@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的脑子里永远在翻涌着颠覆性的念头。每隔十天半个月，{PAWN_pronoun}就会对现有的一切产生质疑，并构建出一套全新的意识形态体系，然后狂热地将其作为自己的新信仰。\n\n‹color=#00FF00› - 每10天可能创造并转换为一个随机的新意识形态。‹/color› -->
+	<QING_JJSX.degreeDatas.0.description>{PAWN_nameDef}'s mind churns endlessly with subversive ideas. Every ten days or so, {PAWN_pronoun} questions everything that exists, constructs an entirely new ideological framework, and fervently adopts it as a new faith.\n\n&lt;color=#00FF00&gt; - May create and convert to a random new ideoligion every 10 days.&lt;/color&gt;</QING_JJSX.degreeDatas.0.description>
+	<!-- EN: 激进思想 -->
+	<QING_JJSX.degreeDatas.0.label>Radical Ideology</QING_JJSX.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n‹color=#00FF00› - 「崩溃」针对性侮辱‹/color› -->
+	<QING_QTGL.degreeDatas.0.description>Sophistry dances on {PAWN_nameDef}'s tongue, weaving fallacies into ornate webs of logic. And when listeners begin to waver with doubt, the elegant rhetoric suddenly peels away to reveal curses sharp as blades.\n\n&lt;color=#00FF00&gt; - "Break" targeted insults&lt;/color&gt;</QING_QTGL.degreeDatas.0.description>
+	<!-- EN: 奇谈怪论 -->
+	<QING_QTGL.degreeDatas.0.label>Sophistry</QING_QTGL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}每到一处殖民地，都感觉如芒在背。无论{PAWN_pronoun}参与什么活动或者聚会，都无法感到欣喜，且这种情绪会在殖民地中蔓延。\n\n‹color=#00FF00› - 「仪轨」降低所有人的心情‹/color› -->
+	<QING_RTJL.degreeDatas.0.description>Wherever {PAWN_nameDef} settles, {PAWN_pronoun} feels constantly on edge. No activity or gathering brings {PAWN_possessive} any joy, and this mood spreads through the colony.\n\n&lt;color=#00FF00&gt; - "Ritual" lowers everyone's mood&lt;/color&gt;</QING_RTJL.degreeDatas.0.description>
+	<!-- EN: 认同焦虑 -->
+	<QING_RTJL.degreeDatas.0.label>Belonging Anxiety</QING_RTJL.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的焦虑在仪式中蔓延开来，让每个人都感到一丝莫名的不安。 -->
+	<QING_RTJL.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s anxiety spreads through the ritual, leaving everyone with a vague sense of unease.</QING_RTJL.modExtensions.0.ritualEffects.0.messageText>
+</LanguageData>

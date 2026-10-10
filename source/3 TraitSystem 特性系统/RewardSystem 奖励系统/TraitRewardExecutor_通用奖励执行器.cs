@@ -50,7 +50,8 @@ namespace QING_Traits
         /// <param name="organizer">组织/发起者pawn</param>
         /// <param name="map">地图实例</param>
         /// <param name="damageAmount">可选：上下文实际伤害量（伤害触发器专属；其余场景传0即可）</param>
-        public static void ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f, IEnumerable<Pawn> ritualParticipants = null, Pawn attacker = null)
+        /// <param name="spawnedItemsOut">可选：输出本次实际落地的物品，供通知消息定位到物品位置</param>
+        public static void ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f, IEnumerable<Pawn> ritualParticipants = null, Pawn attacker = null, List<Thing> spawnedItemsOut = null)
         {
             if (rewards == null) return;
 
@@ -79,7 +80,10 @@ namespace QING_Traits
                             break;
 
                         case TraitRewardType.SpawnItem:
-                            ExecuteSpawnItemReward(reward, traitHolder, organizer, map);
+                            // 收集实际落地的物品，交给调用方用于把通知定位到物品位置
+                            var spawnedItems = ExecuteSpawnItemReward(reward, traitHolder, organizer, map);
+                            if (spawnedItems != null && spawnedItemsOut != null)
+                                spawnedItemsOut.AddRange(spawnedItems);
                             break;
 
                         case TraitRewardType.Incident:
@@ -189,6 +193,15 @@ namespace QING_Traits
                                 reward.targetRadius, reward.affectEnemiesOnly, reward.affectAlliesOnly,
                                 reward.affectOrganicsOnly, reward.affectIncludeSelf, ritualParticipants, attacker);
                             ExecuteTraitRemoveReward(reward, traitRemoveTargets);
+                            break;
+
+                        // 随机特性：直接以 traitHolder 为唯一目标，不走 ResolveTargets。
+                        // 原因：本奖励的主战场是「死亡时触发」（死亡效果管理器），此刻 pawn 已 Dead，
+                        // 而目标解析层与 TraitGive 的执行守卫都会跳过 Dead 的 Pawn，
+                        // 一旦走解析就会被整条吞掉。CorpseRise / Divide 同样直接吃 traitHolder，
+                        // 这里与它们的处理保持一致。
+                        case TraitRewardType.TraitRandom:
+                            ExecuteTraitRandomReward(reward, traitHolder);
                             break;
 
                         case TraitRewardType.GeneGive:
@@ -410,7 +423,8 @@ namespace QING_Traits
 
                 seen++;
                 // 蓄水池抽样：以 1/seen 的概率替换已选中的部位
-                if (Rand.Range(0, seen) == 0) picked = part;
+                // 联机兼容：改用确定性随机数；index 传入本轮 seen，保证每次迭代取到不同随机值
+                if (MPSafeRandom.Range(0, seen, pawn, "RewardPickBodyPart", seen) == 0) picked = part;
             }
             return picked;
         }
@@ -437,9 +451,18 @@ namespace QING_Traits
             }
         }
 
-        private static void ExecuteSpawnItemReward(TraitRewardConfig reward, Pawn traitHolder, Pawn organizer, Map map)
+        /// <summary>
+        /// 执行「生成物品」奖励
+        ///
+        /// 返回本次实际落地的物品列表（可能因生成失败为空列表，异常入参返回 null），
+        /// 供调用方在通知消息中把 LookTargets 指向物品本身，方便玩家定位。
+        /// </summary>
+        private static List<Thing> ExecuteSpawnItemReward(TraitRewardConfig reward, Pawn traitHolder, Pawn organizer, Map map)
         {
-            if (reward.thingDef == null || map == null) return;
+            if (reward.thingDef == null || map == null) return null;
+
+            // 记录所有实际落地的物品，供通知消息定位使用
+            var spawnedThings = new List<Thing>();
 
             Pawn nearPawn = reward.spawnPosition switch
             {
@@ -481,12 +504,16 @@ namespace QING_Traits
                 thing.stackCount = reward.stackCount;
                 InitializeBookContent(thing, reward.quality);
                 ApplySpawnItemOverrides(thing, reward);
-                GenDrop.TryDropSpawn(
+                if (GenDrop.TryDropSpawn(
                     thing,
                     spawnCell,
                     map,
                     ThingPlaceMode.Near,
-                    out _);
+                    out Thing placedThing)
+                    && placedThing != null)
+                {
+                    spawnedThings.Add(placedThing);
+                }
             }
             else
             {
@@ -499,14 +526,20 @@ namespace QING_Traits
                     Thing thing = ThingMaker.MakeThing(reward.thingDef);
                     InitializeBookContent(thing, reward.quality);
                     ApplySpawnItemOverrides(thing, reward);
-                    GenDrop.TryDropSpawn(
+                    if (GenDrop.TryDropSpawn(
                         thing,
                         spawnCell,
                         map,
                         ThingPlaceMode.Near,
-                        out _);
+                        out Thing placedThing)
+                        && placedThing != null)
+                    {
+                        spawnedThings.Add(placedThing);
+                    }
                 }
             }
+
+            return spawnedThings;
         }
 
         /// <summary>
@@ -1010,7 +1043,8 @@ namespace QING_Traits
                         var candidateIdeos = allIdeos.Where(i => i != traitHolder.ideo.Ideo).ToList();
                         if (candidateIdeos.Count > 0)
                         {
-                            var newIdeo = candidateIdeos.RandomElement();
+                            // 联机兼容：替换 RandomElement，确保两端转换到同一个文化
+                            var newIdeo = MPSafeRandom.SelectFromList(candidateIdeos, traitHolder, "ConvertToRitualIdeo");
 
                             var ideoField = typeof(Pawn_IdeoTracker)
                                 .GetFields(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
@@ -1028,7 +1062,9 @@ namespace QING_Traits
                 case "QING_GiveRandomInspiration":
                     if (traitHolder?.mindState?.inspirationHandler != null)
                     {
-                        var randomInspiration = DefDatabase<InspirationDef>.AllDefsListForReading.RandomElement();
+                        // 联机兼容：替换 RandomElement，确保两端给出同一个灵感
+                        var randomInspiration = MPSafeRandom.SelectFromList(
+                            DefDatabase<InspirationDef>.AllDefsListForReading, traitHolder, "GiveRandomInspiration");
                         if (randomInspiration != null && !traitHolder.mindState.inspirationHandler.Inspired)
                         {
                             traitHolder.mindState.inspirationHandler.TryStartInspiration(randomInspiration, null, true);
@@ -1729,6 +1765,134 @@ namespace QING_Traits
                     LogUtil.Warning($"[QING_Traits] 特性给予异常 ({target?.LabelShort ?? "null"}): {ex.Message}");
                 }
             }
+        }
+
+        /// <summary>
+        /// 随机特性奖励：从候选池（或全游戏特性库）中确定性随机抽取并给予若干特性。
+        ///
+        /// 【为何直接吃 traitHolder 而不走 ResolveTargets】
+        /// 本奖励的主要使用场景是「死亡时触发」（死亡效果管理器），此刻 pawn 已处于 Dead 状态。
+        /// 目标解析层与 TraitGive 的执行守卫都会跳过 Dead 的 Pawn，走解析会被整条吞掉；
+        /// 因此这里与 CorpseRise / Divide 保持一致，直接以 traitHolder 为唯一目标。
+        ///
+        /// 【为何必须用 MPSafeRandom】
+        /// 抽取结果会永久改变角色数据。多人游戏中若使用 UnityEngine.Random / RandomElement，
+        /// 各客户端会抽到不同特性而失同步；MPSafeRandom 用「pawn + context + index」生成确定性序列，
+        /// 保证所有客户端在同一次事件里抽到同一个结果。
+        /// context 由配置的 traitRandomSalt 提供，多轮抽取时以轮次序号作为 index。
+        ///
+        /// 【与原 DeathCyclePatcher（死境循环）的关系】
+        /// 抽取与过滤逻辑自 DeathCyclePatcher_死境循环.cs 的 ProcessDeathCycle 迁移而来，
+        /// 原有的五条过滤规则全部保留：
+        ///   ① 排除指定 defName（原为硬编码排除 QING_SJXH，现由 traitRandomExcludeDefNames 配置）
+        ///   ② 排除角色已有的特性
+        ///   ③ 排除 degreeDatas 为空的特性
+        ///   ④ 排除 defName 以 QING_KB_ 开头的空白特性（可配置，默认开）
+        ///   ⑤ 等级只在 commonality &gt; 0 的候选中抽取
+        /// 同时补齐了原实现缺失的两项：GainTrait 之后的技能加成 / 强制热情应用（与 TraitGive 对齐），
+        /// 以及抽取异常时的兜底日志。
+        /// </summary>
+        /// <param name="reward">奖励配置</param>
+        /// <param name="traitHolder">特性持有者（死亡场景下允许已 Dead）</param>
+        private static void ExecuteTraitRandomReward(TraitRewardConfig reward, Pawn traitHolder)
+        {
+            // 防御性空值检查：story / traits 缺失的角色（动物、机械族、异常实体等）无法承载特性
+            if (traitHolder?.story?.traits == null) return;
+
+            int count = Mathf.Max(1, reward.traitRandomCount);
+            string salt = reward.traitRandomSalt.NullOrEmpty() ? "TraitRandom" : reward.traitRandomSalt;
+
+            for (int i = 0; i < count; i++)
+            {
+                // 每轮都重建候选池：上一轮刚获得的特性必须立刻从池中剔除，否则会重复给予
+                List<TraitDef> candidates = BuildTraitRandomCandidates(reward, traitHolder);
+
+                if (candidates.Count == 0)
+                {
+                    // 无可用特性：提示并终止后续抽取（沿用原死境循环的反馈行为）
+                    Messages.Message(
+                        "QING_RewardMessage_TraitRandom_None".Translate(traitHolder.LabelShort),
+                        traitHolder,
+                        MessageTypeDefOf.NeutralEvent
+                    );
+                    return;
+                }
+
+                TraitDef pickedDef = MPSafeRandom.SelectFromList(candidates, traitHolder, salt, i);
+                if (pickedDef == null) continue;
+
+                int degree = 0;
+                string traitDisplayName = pickedDef.LabelCap;
+
+                if (pickedDef.degreeDatas != null && pickedDef.degreeDatas.Count > 0)
+                {
+                    // 等级只在 commonality > 0 的候选中抽取：commonality = 0 表示不参与自然生成的特殊等级
+                    List<TraitDegreeData> validDegreeDatas = pickedDef.degreeDatas.Where(d => d.commonality > 0f).ToList();
+
+                    if (validDegreeDatas.Count > 0)
+                    {
+                        // 等级抽取使用独立 context，避免与特性抽取共用同一路随机序列
+                        TraitDegreeData degreeData = MPSafeRandom.SelectFromList(validDegreeDatas, traitHolder, salt + "_Degree", i);
+                        degree = degreeData.degree;
+                        traitDisplayName = new Trait(pickedDef, degree).LabelCap;
+                    }
+                    // 所有等级 commonality 均为 0 时保留 degree = 0，仍然给予该特性（原实现行为）
+                }
+
+                try
+                {
+                    Trait trait = new(pickedDef, degree);
+                    traitHolder.story.traits.GainTrait(trait, false);
+
+                    // 与 ExecuteTraitGiveReward 保持一致：原版 TraitSet.GainTrait 不处理 skillGains 与 forcedPassions，
+                    // 运行期通过奖励获得特性时必须手动补齐，否则特性标注的技能加成 / 热情不生效。
+                    TraitUtility.ApplySkillGainFromTrait(traitHolder, trait);
+                    ApplyForcedPassions(traitHolder, trait);
+
+                    Messages.Message(
+                        degree != 0
+                            ? "QING_RewardMessage_TraitRandom_GainedWithDegree".Translate(
+                                traitHolder.LabelShort, traitDisplayName, degree.ToString())
+                            : "QING_RewardMessage_TraitRandom_Gained".Translate(
+                                traitHolder.LabelShort, traitDisplayName),
+                        traitHolder,
+                        MessageTypeDefOf.NeutralEvent
+                    );
+
+                    LogUtil.Message($"[QING_Traits] 随机特性获得: {traitHolder.LabelShort} - {pickedDef.defName} (degree={degree})");
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Warning($"[QING_Traits] 随机特性给予异常 ({traitHolder.LabelShort}): {ex.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 构建随机特性的候选池，应用配置的排除项与通用健全性规则。
+        ///
+        /// 【为何每次重建而不缓存】同一轮内刚获得的特性必须立刻从池中剔除，
+        /// 且候选池依赖角色当前特性集合，缓存会带来不一致风险；
+        /// 本奖励的触发频率极低（死亡等事件），重建开销可以接受。
+        /// </summary>
+        private static List<TraitDef> BuildTraitRandomCandidates(TraitRewardConfig reward, Pawn pawn)
+        {
+            // 候选来源：全库开关优先；否则使用显式配置的候选池
+            IEnumerable<TraitDef> source = (reward.traitRandomFromAll || reward.traitRandomPool == null || reward.traitRandomPool.Count == 0)
+                ? (IEnumerable<TraitDef>)DefDatabase<TraitDef>.AllDefsListForReading
+                : reward.traitRandomPool;
+
+            List<string> excludeDefNames = reward.traitRandomExcludeDefNames;
+            bool excludeBlank = reward.traitRandomExcludeBlankTraits;
+
+            return source.Where(t =>
+                t != null
+                && !pawn.story.traits.HasTrait(t)
+                && t.degreeDatas != null && t.degreeDatas.Count > 0
+                && t.degreeDatas.Any(d => d.commonality > 0f)
+                && (excludeDefNames == null || !excludeDefNames.Contains(t.defName))
+                && (!excludeBlank || !t.defName.StartsWith("QING_KB_"))
+            ).ToList();
         }
 
         /// <summary>
@@ -2537,6 +2701,11 @@ namespace QING_Traits
                         : (string)"QING_Unknown".Translate();
                 }
 
+                // ===== 随机特性（TraitRandom）=====
+                // 抽取结果在配置阶段未知，只展示次数；实际获得什么由死亡/触发时刻决定
+                case TraitRewardType.TraitRandom:
+                    return (string)"QING_RewardLabel_TraitRandom".Translate(reward.traitRandomCount);
+
                 // ===== 给予基因（GeneGive）=====
                 case TraitRewardType.GeneGive:
                     return reward.geneDef != null
@@ -2621,9 +2790,22 @@ namespace QING_Traits
             Pawn pawn,
             string letterTitleKey = null,
             string letterTextKey = null,
-            string context = null)
+            string context = null,
+            IEnumerable<Thing> itemLookTargets = null)
         {
             if (pawn == null) return;
+
+            // 若本次奖励实际生成了物品，则把通知的 LookTargets 指向物品本身，
+            // 玩家点击消息/信件即可跳转并高亮物品位置；否则回退指向角色本人。
+            LookTargets lookTargets = null;
+            if (itemLookTargets != null)
+            {
+                var validItems = itemLookTargets.Where(t => t != null && t.Spawned).ToList();
+                if (validItems.Count > 0)
+                    lookTargets = new LookTargets(validItems);
+            }
+            if (lookTargets == null)
+                lookTargets = new LookTargets(pawn);
 
             if (!string.IsNullOrEmpty(messageText))
             {
@@ -2636,7 +2818,7 @@ namespace QING_Traits
 
                     MessageTypeDef msgType = ResolveMessageType(messageType);
 
-                    Messages.Message(text, new LookTargets(pawn), msgType);
+                    Messages.Message(text, lookTargets, msgType);
                 }
                 catch (Exception ex)
                 {
@@ -2654,7 +2836,7 @@ namespace QING_Traits
                         pawn.Named("PAWN"),
                         (context ?? "unknown").Named("CONTEXT"));
 
-                    Find.LetterStack.ReceiveLetter(title, text, LetterDefOf.PositiveEvent, new LookTargets(pawn));
+                    Find.LetterStack.ReceiveLetter(title, text, LetterDefOf.PositiveEvent, lookTargets);
                 }
                 catch (Exception ex)
                 {
@@ -2755,8 +2937,10 @@ namespace QING_Traits
                     if (!config.IsValid) continue;
                     if (!config.MatchesRitual(ritualDefName)) continue;
 
-                    ExecuteRewardList(config.rewards, pawn, organizer, map, 0f, allParticipants);
-                    SendNotification(config.messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, ritualDefName);
+                    // 收集本次奖励实际生成的物品，用于把通知定位到物品位置
+                    var spawnedItems = new List<Thing>();
+                    ExecuteRewardList(config.rewards, pawn, organizer, map, 0f, allParticipants, null, spawnedItems);
+                    SendNotification(config.messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, ritualDefName, spawnedItems);
                 }
             }
         }
@@ -2840,7 +3024,9 @@ namespace QING_Traits
                     if (!config.IsValid) continue;
                     if (config.triggerOn != changeType) continue;
 
-                    ExecuteRewardList(config.rewards, pawn, pawn, pawn.Map);
+                    // 收集本次奖励实际生成的物品，用于把通知定位到物品位置
+                    var spawnedItems = new List<Thing>();
+                    ExecuteRewardList(config.rewards, pawn, pawn, pawn.Map, 0f, null, null, spawnedItems);
 
                     string messageText = !string.IsNullOrEmpty(config.messageText)
                         ? config.messageText
@@ -2848,7 +3034,7 @@ namespace QING_Traits
                             .Replace("[TITLE_label]", newTitle?.GetLabelFor(pawn.gender) ?? "")
                         : null;
 
-                    SendNotification(messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, newTitle?.label ?? "");
+                    SendNotification(messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, newTitle?.label ?? "", spawnedItems);
                 }
             }
         }
@@ -3040,7 +3226,7 @@ namespace QING_Traits
                 case CorpseRiseFaction.Player:
                     return Faction.OfPlayer;
                 case CorpseRiseFaction.Hostile:
-                    return FindRandomHostileFaction(pawn?.Faction ?? Faction.OfPlayer);
+                    return FindRandomHostileFaction(pawn?.Faction ?? Faction.OfPlayer, pawn);
                 case CorpseRiseFaction.FactionDef:
                     {
                         if (string.IsNullOrEmpty(parms.factionDefName)) return null;
@@ -3055,7 +3241,7 @@ namespace QING_Traits
         /// <summary>
         /// 随机挑一个与参照阵营敌对的派系（用于「分裂为敌对阵营的老鼠」这类配置）
         /// </summary>
-        private static Faction FindRandomHostileFaction(Faction against)
+        private static Faction FindRandomHostileFaction(Faction against, Pawn seedPawn)
         {
             Faction reference = against ?? Faction.OfPlayer;
             if (reference == null || Find.FactionManager == null) return null;
@@ -3067,7 +3253,10 @@ namespace QING_Traits
                 if (faction.HostileTo(reference)) candidates.Add(faction);
             }
 
-            return candidates.Count > 0 ? candidates.RandomElement() : null;
+            // 联机兼容：替换 RandomElement，确保两端挑到同一个敌对派系
+            return candidates.Count > 0
+                ? MPSafeRandom.SelectFromList(candidates, seedPawn, "RandomHostileFaction")
+                : null;
         }
 
         // ==================================================================================
@@ -3108,10 +3297,14 @@ namespace QING_Traits
             // ① 随机部分（原版 dividePawnCount + dividePawnKindOptions）
             if (randomKinds.Count > 0)
             {
-                int count = Mathf.Max(1, reward.dividePawnCount.RandomInRange);
+                // 联机兼容：IntRange.RandomInRange 内部是 Rand.RangeInclusive，改为确定性随机
+                int count = Mathf.Max(1, MPSafeRandom.RangeInclusive(
+                    reward.dividePawnCount.min, reward.dividePawnCount.max, deadPawn, "DividePawnCount"));
                 for (int i = 0; i < count; i++)
                 {
-                    Pawn child = GenerateDivideChild(randomKinds.RandomElement(), faction, deadPawn);
+                    // 联机兼容：替换 RandomElement，index 用循环变量 i，保证同一 tick 内每个分裂体抽到不同种类
+                    Pawn child = GenerateDivideChild(
+                        MPSafeRandom.SelectFromList(randomKinds, deadPawn, "DivideKindPick", i), faction, deadPawn);
                     if (child == null) continue;
                     SpawnDivideChild(child, deadPawn, position, map, reward.divideSpawnAsFlyer);
                     spawnedChildren.Add(child);
@@ -3130,7 +3323,9 @@ namespace QING_Traits
             // ③ 视觉：血肉爆浆（无 Anomaly 时降级为普通血污，绝不报错）
             if (reward.divideMeatSplatter)
             {
-                int filthCount = Mathf.Max(1, reward.divideFilthCount.RandomInRange);
+                // 联机兼容：同上，血污数量也用确定性随机
+                int filthCount = Mathf.Max(1, MPSafeRandom.RangeInclusive(
+                    reward.divideFilthCount.min, reward.divideFilthCount.max, deadPawn, "DivideFilthCount"));
                 if (ModsConfig.AnomalyActive)
                 {
                     FleshbeastUtility.MeatSplatter(filthCount, position, map, FleshbeastUtility.ExplosionSizeFor(deadPawn));
@@ -3172,7 +3367,7 @@ namespace QING_Traits
                 case DivideFaction.Player:
                     return Faction.OfPlayer;
                 case DivideFaction.Hostile:
-                    return FindRandomHostileFaction(deadPawn?.Faction ?? Faction.OfPlayer) ?? deadPawn?.Faction;
+                    return FindRandomHostileFaction(deadPawn?.Faction ?? Faction.OfPlayer, deadPawn) ?? deadPawn?.Faction;
                 case DivideFaction.FactionDef:
                     {
                         if (string.IsNullOrEmpty(reward.divideFactionDefName)) return deadPawn?.Faction;

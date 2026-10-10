@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的瞳孔在黑暗中会扩张到不可思议的大小，{PAWN_possessive}能感知到子弹划破空气的微妙震颤。可当光线亮起时，{PAWN_pronoun}的动作就会变得像被探照灯锁定的猎物般笨拙。 -->
+	<QING_AYWZ.degreeDatas.0.description>In darkness {PAWN_nameDef}'s pupils dilate to an unbelievable size; {PAWN_pronoun} can sense the faintest tremor of a bullet cutting the air. But when the light comes up, {PAWN_possessive} movements turn as clumsy as prey pinned in a searchlight.</QING_AYWZ.degreeDatas.0.description>
+	<!-- EN: 暗影舞者 -->
+	<QING_AYWZ.degreeDatas.0.label>Shadow Dancer</QING_AYWZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远比别人多。\n\n‹color=#00FF00›【状态】\n - 提高奴隶们的工作速度‹/color› -->
+	<QING_NLZ.degreeDatas.0.description>The whip in {PAWN_nameDef}'s hand seems to have grown eyes; {PAWN_pronoun} always finds the most painful nerve bundle in a slave's body. Under {PAWN_possessive} watch, labourers are woken from fainting by precisely calculated shocks - a cruel management art that keeps {PAWN_nameDef}'s plantations producing more than anyone else's.\n\n&lt;color=#00FF00&gt;【Status】\n - Increases slaves' work speed&lt;/color&gt;</QING_NLZ.degreeDatas.0.description>
+	<!-- EN: 奴隶主 -->
+	<QING_NLZ.degreeDatas.0.label>Slave Driver</QING_NLZ.degreeDatas.0.label>
+	<!-- EN: 当阳光照射在{PAWN_nameDef}的枪管上时，{PAWN_possessive}的射击精度会变得异常可怕——仿佛光线在为子弹导航。但密闭空间里的{PAWN_pronoun}，连五步内的靶子都打不中。 -->
+	<QING_QKLS.degreeDatas.0.description>When sunlight falls on {PAWN_nameDef}'s barrel, {PAWN_possessive} accuracy becomes terrifying - as though the light itself were guiding the bullet. But indoors, {PAWN_pronoun} cannot hit a target five paces away.</QING_QKLS.degreeDatas.0.description>
+	<!-- EN: 晴空猎手 -->
+	<QING_QKLS.degreeDatas.0.label>Clear-Sky Hunter</QING_QKLS.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n‹color=#00FF00›【技能】\n - 促进植物生长‹/color› -->
+	<QING_SLGM.degreeDatas.0.description>[PAWN_nameDef]'s psychic power resonates perfectly with the anima tree's natural field. {PAWN_pronoun} hears the dryads' whispers and feels the pulse of the roots. Every pruning is a conversation of souls - and the tree answers this "kindred spirit" with mightier dryads.\n\n&lt;color=#00FF00&gt;【Skills】\n - Promote plant growth&lt;/color&gt;</QING_SLGM.degreeDatas.0.description>
+	<!-- EN: 树灵共鸣 -->
+	<QING_SLGM.degreeDatas.0.label>Anima Resonance</QING_SLGM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。\n\n‹color=#00FF00› - 「仪轨」30%概率随机招募‹/color› -->
+	<QING_ST.degreeDatas.0.description>{PAWN_nameDef}'s words carry an incredible persuasiveness; a simple sermon can move listeners to tears and conversion. Even the most stubborn atheist, after a long talk with {PAWN_pronoun}, begins to doubt whether they have ever truly felt a miracle.\n\n&lt;color=#00FF00&gt; - "Ritual" 30% chance to randomly recruit&lt;/color&gt;</QING_ST.degreeDatas.0.description>
+	<!-- EN: 使徒 -->
+	<QING_ST.degreeDatas.0.label>Apostle</QING_ST.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的布道如此动人，以至于一位路过的旅人决定留下来聆听更多。 -->
+	<QING_ST.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s sermon was so moving that a passing traveller decided to stay and hear more.</QING_ST.modExtensions.0.ritualEffects.0.messageText>
+	<!-- EN: [PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n‹color=#00FF00›【状态】\n - 「任务」采收植物快速增长经验‹/color› -->
+	<QING_ZRZY.degreeDatas.0.description>[PAWN_nameDef] firmly believes that trees, flowers, and grasses all have souls, and feels at ease surrounded by growing things.\n\n&lt;color=#00FF00&gt;【Status】\n - "Quest" harvesting plants grants experience much faster&lt;/color&gt;</QING_ZRZY.degreeDatas.0.description>
+	<!-- EN: 自然之友 -->
+	<QING_ZRZY.degreeDatas.0.label>Friend of Nature</QING_ZRZY.degreeDatas.0.label>
+</LanguageData>

@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 饮用后周身发出淡淡紫色华光，能够依靠自身的精力（休息）抵挡来自外界的伤害 -->
+	<Mysteriouspotion_HeartEnergyPotion.description>After drinking, a faint purple radiance surrounds the body, letting the drinker block incoming damage with their own energy (rest).</Mysteriouspotion_HeartEnergyPotion.description>
+	<!-- EN: 心能合剂 -->
+	<Mysteriouspotion_HeartEnergyPotion.label>Heart Energy Potion</Mysteriouspotion_HeartEnergyPotion.label>
+	<!-- EN: 一面从远古遗迹深处剥离的半成品护盾发生器，外壳还残留着未被完全打磨的矿物结晶纹路。它的储能容量仅有制式护盾的五分之一，薄得让人缺乏安全感，却拥着某种违背现代工程学的异常特性——每次过载崩解后，那些破碎的能量晶格会以惊人的速度自我重组，在数秒内重新撑起那片脆弱却固执的微光。 -->
+	<QING_EnergyShield_CJHD.description>A half-finished shield generator prised from deep inside an ancient ruin, its casing still bearing mineral crystal veins that were never fully polished. Its energy capacity is only a fifth of a standard shield - thin enough to feel unsafe - yet it holds an anomalous property that defies modern engineering: each time it overloads and collapses, the shattered energy lattice reassembles itself at astonishing speed, re-erecting that fragile, stubborn glimmer within seconds.</QING_EnergyShield_CJHD.description>
+	<!-- EN: 残晶屏障 -->
+	<QING_EnergyShield_CJHD.label>Crystal Remnant Barrier</QING_EnergyShield_CJHD.label>
+	<!-- EN: 帝国之御是一种先进的单兵能量护盾系统，源自闪耀世界科技，专为战场生存设计。它不仅是简单的防护装置，更是一个完整的能量场管理系统，能够根据使用者的战斗风格和战场环境动态调整防护策略。 -->
+	<QING_EnergyShield_DGZY.description>The Imperial Aegis is an advanced personal energy shield system derived from glitter-world technology and designed for battlefield survival. It is more than a simple protective device - it is a complete energy field management system that dynamically adjusts its defensive strategy to the wielder's combat style and battlefield conditions.</QING_EnergyShield_DGZY.description>
+	<!-- EN: 帝国之御 -->
+	<QING_EnergyShield_DGZY.label>Imperial Aegis</QING_EnergyShield_DGZY.label>
+	<!-- EN: 源自古老修道院圣物的护盾发生器。当护盾被击破的瞬间，封印于其中的圣火将倾泻而出——既会扑灭周遭的烈焰，又会以神圣的烟幕遮蔽友军的身影，并释放一道EMP脉冲瘫痪周遭的机械族。但每次破裂都会消耗圣物的能量，需要漫长的充能才能再次唤醒。 -->
+	<QING_EnergyShield_HolySanctuary.description>A shield generator built from the relic of an ancient monastery. The instant the shield is broken, the holy fire sealed within pours out - quenching nearby flames, shrouding allies in sacred smoke, and releasing an EMP pulse that paralyses nearby mechanoids. But each rupture drains the relic's energy, and a long recharge is needed before it can be roused again.</QING_EnergyShield_HolySanctuary.description>
+	<!-- EN: 圣域庇护 -->
+	<QING_EnergyShield_HolySanctuary.label>Holy Sanctuary</QING_EnergyShield_HolySanctuary.label>
+	<!-- EN: 一种将简短电荷技术重新编译的新型护盾技术，能够在战斗中不断恢复但是一旦破损需要长时间的重新充能，这种电荷技术不仅能够充当护盾，还能够电刺激人体，缓慢恢复精神力 -->
+	<QING_EnergyShield_IonChargeShield.description>A new shield technology built by recompiling charge-field techniques. It regenerates continuously in combat, but once broken it needs a long recharge. This charge technique serves not only as a shield - it also electrically stimulates the body, slowly restoring psychic energy.</QING_EnergyShield_IonChargeShield.description>
+	<!-- EN: 离子电荷护盾 -->
+	<QING_EnergyShield_IonChargeShield.label>Ion Charge Shield</QING_EnergyShield_IonChargeShield.label>
+	<!-- EN: 一道由深红色魂质凝聚而成的半透明护盾笼罩着此人。护盾表面不断浮现扭曲的灵能符文，每一次格挡攻击，符文便会短暂地发出幽蓝色的哀嚎——那是被束缚的魂体在替此人承受痛苦。护盾正在缓慢消散，契约的次数也永久减少了一次。 -->
+	<QING_Hediff_BloodSoulArmor.description>A translucent shield of deep-crimson soul-matter surrounds this person. Twisted psychic runes surface continuously on its face; with each blocked attack the runes briefly wail in ghostly blue - bound souls suffering in this person's place. The shield is slowly dissipating, and one use of the pact has been permanently spent.</QING_Hediff_BloodSoulArmor.description>
+	<!-- EN: 血灵护盾 -->
+	<QING_Hediff_BloodSoulArmor.label>Blood Soul Shield</QING_Hediff_BloodSoulArmor.label>
+</LanguageData>

@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     InteractionDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 毒舌嘲讽 -->
+	<QING_DS_Interaction.label>Sarcastic Mockery</QING_DS_Interaction.label>
+	<!-- EN: r_logentry(p=3)-›[INITIATOR_nameDef] 毫不留情地嘲讽了 [RECIPIENT_nameDef] 的 [subjectQING_DS]，让 [RECIPIENT_nameDef] 颜面扫地。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.0>r_logentry(p=3)-&gt;[INITIATOR_nameDef] mercilessly mocked [RECIPIENT_nameDef]'s [subjectQING_DS], leaving [RECIPIENT_nameDef] utterly humiliated.</QING_DS_Interaction.logRulesInitiator.rulesStrings.0>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 当着所有人的面嘲笑 [RECIPIENT_nameDef] 的 [targetQING_DS]，让 [RECIPIENT_nameDef] 无地自容。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.1>r_logentry-&gt;[INITIATOR_nameDef] laughed at [RECIPIENT_nameDef]'s [targetQING_DS] in front of everyone, leaving [RECIPIENT_nameDef] wishing to vanish.</QING_DS_Interaction.logRulesInitiator.rulesStrings.1>
+	<!-- EN: subjectQING_DS(p=4)-›缺点 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.10>subjectQING_DS(p=4)-&gt;flaws</QING_DS_Interaction.logRulesInitiator.rulesStrings.10>
+	<!-- EN: subjectQING_DS-›弱点 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.11>subjectQING_DS-&gt;weaknesses</QING_DS_Interaction.logRulesInitiator.rulesStrings.11>
+	<!-- EN: subjectQING_DS-›家庭背景 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.12>subjectQING_DS-&gt;family background</QING_DS_Interaction.logRulesInitiator.rulesStrings.12>
+	<!-- EN: subjectQING_DS-›问题 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.13>subjectQING_DS-&gt;problems</QING_DS_Interaction.logRulesInitiator.rulesStrings.13>
+	<!-- EN: subjectQING_DS-›身材 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.14>subjectQING_DS-&gt;figure</QING_DS_Interaction.logRulesInitiator.rulesStrings.14>
+	<!-- EN: subjectQING_DS-›外貌 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.15>subjectQING_DS-&gt;looks</QING_DS_Interaction.logRulesInitiator.rulesStrings.15>
+	<!-- EN: subjectQING_DS-›宠物 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.16>subjectQING_DS-&gt;pets</QING_DS_Interaction.logRulesInitiator.rulesStrings.16>
+	<!-- EN: subjectQING_DS-›坏习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.17>subjectQING_DS-&gt;bad habits</QING_DS_Interaction.logRulesInitiator.rulesStrings.17>
+	<!-- EN: targetQING_DS(p=4)-›外貌 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.19>targetQING_DS(p=4)-&gt;looks</QING_DS_Interaction.logRulesInitiator.rulesStrings.19>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 用最尖酸刻薄的语言批评了 [RECIPIENT_nameDef] 的 [activityQING_DS]，让周围的人都感到尴尬。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.2>r_logentry-&gt;[INITIATOR_nameDef] criticised [RECIPIENT_nameDef]'s [activityQING_DS] in the most biting terms, embarrassing everyone nearby.</QING_DS_Interaction.logRulesInitiator.rulesStrings.2>
+	<!-- EN: targetQING_DS-›衣服 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.20>targetQING_DS-&gt;clothes</QING_DS_Interaction.logRulesInitiator.rulesStrings.20>
+	<!-- EN: targetQING_DS-›发型 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.21>targetQING_DS-&gt;hairstyle</QING_DS_Interaction.logRulesInitiator.rulesStrings.21>
+	<!-- EN: targetQING_DS-›口音 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.22>targetQING_DS-&gt;accent</QING_DS_Interaction.logRulesInitiator.rulesStrings.22>
+	<!-- EN: targetQING_DS-›走路姿势 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.23>targetQING_DS-&gt;way of walking</QING_DS_Interaction.logRulesInitiator.rulesStrings.23>
+	<!-- EN: targetQING_DS-›声音 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.24>targetQING_DS-&gt;voice</QING_DS_Interaction.logRulesInitiator.rulesStrings.24>
+	<!-- EN: activityQING_DS(p=4)-›工作 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.25>activityQING_DS(p=4)-&gt;work</QING_DS_Interaction.logRulesInitiator.rulesStrings.25>
+	<!-- EN: activityQING_DS-›烹饪 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.26>activityQING_DS-&gt;cooking</QING_DS_Interaction.logRulesInitiator.rulesStrings.26>
+	<!-- EN: activityQING_DS-›农活 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.27>activityQING_DS-&gt;farm work</QING_DS_Interaction.logRulesInitiator.rulesStrings.27>
+	<!-- EN: activityQING_DS-›战斗 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.28>activityQING_DS-&gt;fighting</QING_DS_Interaction.logRulesInitiator.rulesStrings.28>
+	<!-- EN: activityQING_DS-›手工艺 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.29>activityQING_DS-&gt;crafting</QING_DS_Interaction.logRulesInitiator.rulesStrings.29>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [topicQING_DS] 说得一文不值，完全否定了他们的努力。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.3>r_logentry-&gt;[INITIATOR_nameDef] dismissed [RECIPIENT_nameDef]'s [topicQING_DS] as worthless, denying their efforts entirely.</QING_DS_Interaction.logRulesInitiator.rulesStrings.3>
+	<!-- EN: activityQING_DS-›研究 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.30>activityQING_DS-&gt;research</QING_DS_Interaction.logRulesInitiator.rulesStrings.30>
+	<!-- EN: topicQING_DS(p=4)-›音乐品味 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.31>topicQING_DS(p=4)-&gt;taste in music</QING_DS_Interaction.logRulesInitiator.rulesStrings.31>
+	<!-- EN: topicQING_DS-›读书选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.32>topicQING_DS-&gt;reading choices</QING_DS_Interaction.logRulesInitiator.rulesStrings.32>
+	<!-- EN: topicQING_DS-›喜欢的食物 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.33>topicQING_DS-&gt;favourite food</QING_DS_Interaction.logRulesInitiator.rulesStrings.33>
+	<!-- EN: topicQING_DS-›感情生活 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.34>topicQING_DS-&gt;love life</QING_DS_Interaction.logRulesInitiator.rulesStrings.34>
+	<!-- EN: topicQING_DS-›未来计划 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.35>topicQING_DS-&gt;future plans</QING_DS_Interaction.logRulesInitiator.rulesStrings.35>
+	<!-- EN: featureQING_DS(p=4)-›幽默感 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.36>featureQING_DS(p=4)-&gt;sense of humour</QING_DS_Interaction.logRulesInitiator.rulesStrings.36>
+	<!-- EN: featureQING_DS-›智商 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.37>featureQING_DS-&gt;intelligence</QING_DS_Interaction.logRulesInitiator.rulesStrings.37>
+	<!-- EN: featureQING_DS-›社交技巧 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.38>featureQING_DS-&gt;social skills</QING_DS_Interaction.logRulesInitiator.rulesStrings.38>
+	<!-- EN: featureQING_DS-›体力 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.39>featureQING_DS-&gt;stamina</QING_DS_Interaction.logRulesInitiator.rulesStrings.39>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [featureQING_DS] 进行了无情的攻击，让 [RECIPIENT_nameDef] 哑口无言。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.4>r_logentry-&gt;[INITIATOR_nameDef] launched a ruthless attack on [RECIPIENT_nameDef]'s [featureQING_DS], leaving [RECIPIENT_nameDef] speechless.</QING_DS_Interaction.logRulesInitiator.rulesStrings.4>
+	<!-- EN: featureQING_DS-›运气 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.40>featureQING_DS-&gt;luck</QING_DS_Interaction.logRulesInitiator.rulesStrings.40>
+	<!-- EN: abilityQING_DS(p=4)-›战斗技能 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.41>abilityQING_DS(p=4)-&gt;combat skill</QING_DS_Interaction.logRulesInitiator.rulesStrings.41>
+	<!-- EN: abilityQING_DS-›烹饪技能 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.42>abilityQING_DS-&gt;cooking skill</QING_DS_Interaction.logRulesInitiator.rulesStrings.42>
+	<!-- EN: abilityQING_DS-›手工艺技能 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.43>abilityQING_DS-&gt;crafting skill</QING_DS_Interaction.logRulesInitiator.rulesStrings.43>
+	<!-- EN: abilityQING_DS-›社交技能 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.44>abilityQING_DS-&gt;social skill</QING_DS_Interaction.logRulesInitiator.rulesStrings.44>
+	<!-- EN: abilityQING_DS-›研究技能 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.45>abilityQING_DS-&gt;research skill</QING_DS_Interaction.logRulesInitiator.rulesStrings.45>
+	<!-- EN: choiceQING_DS(p=4)-›人生选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.46>choiceQING_DS(p=4)-&gt;life choices</QING_DS_Interaction.logRulesInitiator.rulesStrings.46>
+	<!-- EN: choiceQING_DS-›职业选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.47>choiceQING_DS-&gt;career choice</QING_DS_Interaction.logRulesInitiator.rulesStrings.47>
+	<!-- EN: choiceQING_DS-›感情选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.48>choiceQING_DS-&gt;romantic choice</QING_DS_Interaction.logRulesInitiator.rulesStrings.48>
+	<!-- EN: choiceQING_DS-›时尚选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.49>choiceQING_DS-&gt;fashion choice</QING_DS_Interaction.logRulesInitiator.rulesStrings.49>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [abilityQING_DS] 差到极点，建议他们趁早放弃。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.5>r_logentry-&gt;[INITIATOR_nameDef] mocked [RECIPIENT_nameDef]'s [abilityQING_DS] as hopeless, suggesting they give up now.</QING_DS_Interaction.logRulesInitiator.rulesStrings.5>
+	<!-- EN: choiceQING_DS-›食物选择 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.50>choiceQING_DS-&gt;food choice</QING_DS_Interaction.logRulesInitiator.rulesStrings.50>
+	<!-- EN: habitQING_DS(p=4)-›饮食习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.51>habitQING_DS(p=4)-&gt;eating habits</QING_DS_Interaction.logRulesInitiator.rulesStrings.51>
+	<!-- EN: habitQING_DS-›睡眠习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.52>habitQING_DS-&gt;sleeping habits</QING_DS_Interaction.logRulesInitiator.rulesStrings.52>
+	<!-- EN: habitQING_DS-›工作习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.53>habitQING_DS-&gt;work habits</QING_DS_Interaction.logRulesInitiator.rulesStrings.53>
+	<!-- EN: habitQING_DS-›清洁习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.54>habitQING_DS-&gt;hygiene habits</QING_DS_Interaction.logRulesInitiator.rulesStrings.54>
+	<!-- EN: habitQING_DS-›爱好习惯 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.55>habitQING_DS-&gt;hobbies</QING_DS_Interaction.logRulesInitiator.rulesStrings.55>
+	<!-- EN: achievementQING_DS(p=4)-›最近的成就 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.56>achievementQING_DS(p=4)-&gt;latest achievement</QING_DS_Interaction.logRulesInitiator.rulesStrings.56>
+	<!-- EN: achievementQING_DS-›过去的成就 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.57>achievementQING_DS-&gt;past achievements</QING_DS_Interaction.logRulesInitiator.rulesStrings.57>
+	<!-- EN: achievementQING_DS-›学术成就 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.58>achievementQING_DS-&gt;academic achievements</QING_DS_Interaction.logRulesInitiator.rulesStrings.58>
+	<!-- EN: achievementQING_DS-›职业成就 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.59>achievementQING_DS-&gt;career achievements</QING_DS_Interaction.logRulesInitiator.rulesStrings.59>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 直言 [RECIPIENT_nameDef] 的 [choiceQING_DS] 是他见过最愚蠢的决定。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.6>r_logentry-&gt;[INITIATOR_nameDef] said outright that [RECIPIENT_nameDef]'s [choiceQING_DS] was the stupidest decision they had ever seen.</QING_DS_Interaction.logRulesInitiator.rulesStrings.6>
+	<!-- EN: achievementQING_DS-›个人成就 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.60>achievementQING_DS-&gt;personal achievements</QING_DS_Interaction.logRulesInitiator.rulesStrings.60>
+	<!-- EN: styleQING_DS(p=4)-›时尚感 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.61>styleQING_DS(p=4)-&gt;sense of fashion</QING_DS_Interaction.logRulesInitiator.rulesStrings.61>
+	<!-- EN: styleQING_DS-›装修风格 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.62>styleQING_DS-&gt;decorating style</QING_DS_Interaction.logRulesInitiator.rulesStrings.62>
+	<!-- EN: styleQING_DS-›烹饪风格 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.63>styleQING_DS-&gt;cooking style</QING_DS_Interaction.logRulesInitiator.rulesStrings.63>
+	<!-- EN: styleQING_DS-›战斗风格 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.64>styleQING_DS-&gt;fighting style</QING_DS_Interaction.logRulesInitiator.rulesStrings.64>
+	<!-- EN: styleQING_DS-›工作风格 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.65>styleQING_DS-&gt;working style</QING_DS_Interaction.logRulesInitiator.rulesStrings.65>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [habitQING_DS] 当作笑话讲给大家听，引得哄堂大笑。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.7>r_logentry-&gt;[INITIATOR_nameDef] told everyone about [RECIPIENT_nameDef]'s [habitQING_DS] as a joke, drawing roars of laughter.</QING_DS_Interaction.logRulesInitiator.rulesStrings.7>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [achievementQING_DS] 嗤之以鼻，说那根本不算什么成就。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.8>r_logentry-&gt;[INITIATOR_nameDef] scoffed at [RECIPIENT_nameDef]'s [achievementQING_DS], saying it hardly counted as an achievement.</QING_DS_Interaction.logRulesInitiator.rulesStrings.8>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [styleQING_DS] 过时得像出土文物。 -->
+	<QING_DS_Interaction.logRulesInitiator.rulesStrings.9>r_logentry-&gt;[INITIATOR_nameDef] mocked [RECIPIENT_nameDef]'s [styleQING_DS] as hopelessly outdated.</QING_DS_Interaction.logRulesInitiator.rulesStrings.9>
+	<!-- EN: r_logentry(p=3)-›[INITIATOR_nameDef] 毫不留情地嘲讽了 [RECIPIENT_nameDef] 的 [subjectQING_DS]，让 [RECIPIENT_nameDef] 颜面扫地。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.0>r_logentry(p=3)-&gt;[INITIATOR_nameDef] mercilessly mocked [RECIPIENT_nameDef]'s [subjectQING_DS], leaving [RECIPIENT_nameDef] utterly humiliated.</QING_DS_Interaction.logRulesRecipient.rulesStrings.0>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 当着所有人的面嘲笑 [RECIPIENT_nameDef] 的 [targetQING_DS]，让 [RECIPIENT_nameDef] 无地自容。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.1>r_logentry-&gt;[INITIATOR_nameDef] laughed at [RECIPIENT_nameDef]'s [targetQING_DS] in front of everyone, leaving [RECIPIENT_nameDef] wishing to vanish.</QING_DS_Interaction.logRulesRecipient.rulesStrings.1>
+	<!-- EN: subjectQING_DS(p=4)-›缺点 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.10>subjectQING_DS(p=4)-&gt;flaws</QING_DS_Interaction.logRulesRecipient.rulesStrings.10>
+	<!-- EN: subjectQING_DS-›弱点 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.11>subjectQING_DS-&gt;weaknesses</QING_DS_Interaction.logRulesRecipient.rulesStrings.11>
+	<!-- EN: subjectQING_DS-›家庭背景 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.12>subjectQING_DS-&gt;family background</QING_DS_Interaction.logRulesRecipient.rulesStrings.12>
+	<!-- EN: subjectQING_DS-›问题 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.13>subjectQING_DS-&gt;problems</QING_DS_Interaction.logRulesRecipient.rulesStrings.13>
+	<!-- EN: subjectQING_DS-›身材 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.14>subjectQING_DS-&gt;figure</QING_DS_Interaction.logRulesRecipient.rulesStrings.14>
+	<!-- EN: subjectQING_DS-›外貌 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.15>subjectQING_DS-&gt;looks</QING_DS_Interaction.logRulesRecipient.rulesStrings.15>
+	<!-- EN: subjectQING_DS-›宠物 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.16>subjectQING_DS-&gt;pets</QING_DS_Interaction.logRulesRecipient.rulesStrings.16>
+	<!-- EN: subjectQING_DS-›坏习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.17>subjectQING_DS-&gt;bad habits</QING_DS_Interaction.logRulesRecipient.rulesStrings.17>
+	<!-- EN: targetQING_DS(p=4)-›外貌 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.19>targetQING_DS(p=4)-&gt;looks</QING_DS_Interaction.logRulesRecipient.rulesStrings.19>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 用最尖酸刻薄的语言批评了 [RECIPIENT_nameDef] 的 [activityQING_DS]，让周围的人都感到尴尬。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.2>r_logentry-&gt;[INITIATOR_nameDef] criticised [RECIPIENT_nameDef]'s [activityQING_DS] in the most biting terms, embarrassing everyone nearby.</QING_DS_Interaction.logRulesRecipient.rulesStrings.2>
+	<!-- EN: targetQING_DS-›衣服 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.20>targetQING_DS-&gt;clothes</QING_DS_Interaction.logRulesRecipient.rulesStrings.20>
+	<!-- EN: targetQING_DS-›发型 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.21>targetQING_DS-&gt;hairstyle</QING_DS_Interaction.logRulesRecipient.rulesStrings.21>
+	<!-- EN: targetQING_DS-›口音 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.22>targetQING_DS-&gt;accent</QING_DS_Interaction.logRulesRecipient.rulesStrings.22>
+	<!-- EN: targetQING_DS-›走路姿势 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.23>targetQING_DS-&gt;way of walking</QING_DS_Interaction.logRulesRecipient.rulesStrings.23>
+	<!-- EN: targetQING_DS-›声音 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.24>targetQING_DS-&gt;voice</QING_DS_Interaction.logRulesRecipient.rulesStrings.24>
+	<!-- EN: activityQING_DS(p=4)-›工作 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.25>activityQING_DS(p=4)-&gt;work</QING_DS_Interaction.logRulesRecipient.rulesStrings.25>
+	<!-- EN: activityQING_DS-›烹饪 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.26>activityQING_DS-&gt;cooking</QING_DS_Interaction.logRulesRecipient.rulesStrings.26>
+	<!-- EN: activityQING_DS-›农活 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.27>activityQING_DS-&gt;farm work</QING_DS_Interaction.logRulesRecipient.rulesStrings.27>
+	<!-- EN: activityQING_DS-›战斗 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.28>activityQING_DS-&gt;fighting</QING_DS_Interaction.logRulesRecipient.rulesStrings.28>
+	<!-- EN: activityQING_DS-›手工艺 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.29>activityQING_DS-&gt;crafting</QING_DS_Interaction.logRulesRecipient.rulesStrings.29>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [topicQING_DS] 说得一文不值，完全否定了他们的努力。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.3>r_logentry-&gt;[INITIATOR_nameDef] dismissed [RECIPIENT_nameDef]'s [topicQING_DS] as worthless, denying their efforts entirely.</QING_DS_Interaction.logRulesRecipient.rulesStrings.3>
+	<!-- EN: activityQING_DS-›研究 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.30>activityQING_DS-&gt;research</QING_DS_Interaction.logRulesRecipient.rulesStrings.30>
+	<!-- EN: topicQING_DS(p=4)-›音乐品味 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.31>topicQING_DS(p=4)-&gt;taste in music</QING_DS_Interaction.logRulesRecipient.rulesStrings.31>
+	<!-- EN: topicQING_DS-›读书选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.32>topicQING_DS-&gt;reading choices</QING_DS_Interaction.logRulesRecipient.rulesStrings.32>
+	<!-- EN: topicQING_DS-›喜欢的食物 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.33>topicQING_DS-&gt;favourite food</QING_DS_Interaction.logRulesRecipient.rulesStrings.33>
+	<!-- EN: topicQING_DS-›感情生活 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.34>topicQING_DS-&gt;love life</QING_DS_Interaction.logRulesRecipient.rulesStrings.34>
+	<!-- EN: topicQING_DS-›未来计划 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.35>topicQING_DS-&gt;future plans</QING_DS_Interaction.logRulesRecipient.rulesStrings.35>
+	<!-- EN: featureQING_DS(p=4)-›幽默感 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.36>featureQING_DS(p=4)-&gt;sense of humour</QING_DS_Interaction.logRulesRecipient.rulesStrings.36>
+	<!-- EN: featureQING_DS-›智商 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.37>featureQING_DS-&gt;intelligence</QING_DS_Interaction.logRulesRecipient.rulesStrings.37>
+	<!-- EN: featureQING_DS-›社交技巧 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.38>featureQING_DS-&gt;social skills</QING_DS_Interaction.logRulesRecipient.rulesStrings.38>
+	<!-- EN: featureQING_DS-›体力 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.39>featureQING_DS-&gt;stamina</QING_DS_Interaction.logRulesRecipient.rulesStrings.39>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [featureQING_DS] 进行了无情的攻击，让 [RECIPIENT_nameDef] 哑口无言。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.4>r_logentry-&gt;[INITIATOR_nameDef] launched a ruthless attack on [RECIPIENT_nameDef]'s [featureQING_DS], leaving [RECIPIENT_nameDef] speechless.</QING_DS_Interaction.logRulesRecipient.rulesStrings.4>
+	<!-- EN: featureQING_DS-›运气 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.40>featureQING_DS-&gt;luck</QING_DS_Interaction.logRulesRecipient.rulesStrings.40>
+	<!-- EN: abilityQING_DS(p=4)-›战斗技能 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.41>abilityQING_DS(p=4)-&gt;combat skill</QING_DS_Interaction.logRulesRecipient.rulesStrings.41>
+	<!-- EN: abilityQING_DS-›烹饪技能 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.42>abilityQING_DS-&gt;cooking skill</QING_DS_Interaction.logRulesRecipient.rulesStrings.42>
+	<!-- EN: abilityQING_DS-›手工艺技能 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.43>abilityQING_DS-&gt;crafting skill</QING_DS_Interaction.logRulesRecipient.rulesStrings.43>
+	<!-- EN: abilityQING_DS-›社交技能 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.44>abilityQING_DS-&gt;social skill</QING_DS_Interaction.logRulesRecipient.rulesStrings.44>
+	<!-- EN: abilityQING_DS-›研究技能 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.45>abilityQING_DS-&gt;research skill</QING_DS_Interaction.logRulesRecipient.rulesStrings.45>
+	<!-- EN: choiceQING_DS(p=4)-›人生选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.46>choiceQING_DS(p=4)-&gt;life choices</QING_DS_Interaction.logRulesRecipient.rulesStrings.46>
+	<!-- EN: choiceQING_DS-›职业选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.47>choiceQING_DS-&gt;career choice</QING_DS_Interaction.logRulesRecipient.rulesStrings.47>
+	<!-- EN: choiceQING_DS-›感情选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.48>choiceQING_DS-&gt;romantic choice</QING_DS_Interaction.logRulesRecipient.rulesStrings.48>
+	<!-- EN: choiceQING_DS-›时尚选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.49>choiceQING_DS-&gt;fashion choice</QING_DS_Interaction.logRulesRecipient.rulesStrings.49>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [abilityQING_DS] 差到极点，建议他们趁早放弃。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.5>r_logentry-&gt;[INITIATOR_nameDef] mocked [RECIPIENT_nameDef]'s [abilityQING_DS] as hopeless, suggesting they give up now.</QING_DS_Interaction.logRulesRecipient.rulesStrings.5>
+	<!-- EN: choiceQING_DS-›食物选择 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.50>choiceQING_DS-&gt;food choice</QING_DS_Interaction.logRulesRecipient.rulesStrings.50>
+	<!-- EN: habitQING_DS(p=4)-›饮食习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.51>habitQING_DS(p=4)-&gt;eating habits</QING_DS_Interaction.logRulesRecipient.rulesStrings.51>
+	<!-- EN: habitQING_DS-›睡眠习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.52>habitQING_DS-&gt;sleeping habits</QING_DS_Interaction.logRulesRecipient.rulesStrings.52>
+	<!-- EN: habitQING_DS-›工作习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.53>habitQING_DS-&gt;work habits</QING_DS_Interaction.logRulesRecipient.rulesStrings.53>
+	<!-- EN: habitQING_DS-›清洁习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.54>habitQING_DS-&gt;hygiene habits</QING_DS_Interaction.logRulesRecipient.rulesStrings.54>
+	<!-- EN: habitQING_DS-›爱好习惯 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.55>habitQING_DS-&gt;hobbies</QING_DS_Interaction.logRulesRecipient.rulesStrings.55>
+	<!-- EN: achievementQING_DS(p=4)-›最近的成就 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.56>achievementQING_DS(p=4)-&gt;latest achievement</QING_DS_Interaction.logRulesRecipient.rulesStrings.56>
+	<!-- EN: achievementQING_DS-›过去的成就 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.57>achievementQING_DS-&gt;past achievements</QING_DS_Interaction.logRulesRecipient.rulesStrings.57>
+	<!-- EN: achievementQING_DS-›学术成就 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.58>achievementQING_DS-&gt;academic achievements</QING_DS_Interaction.logRulesRecipient.rulesStrings.58>
+	<!-- EN: achievementQING_DS-›职业成就 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.59>achievementQING_DS-&gt;career achievements</QING_DS_Interaction.logRulesRecipient.rulesStrings.59>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 直言 [RECIPIENT_nameDef] 的 [choiceQING_DS] 是他见过最愚蠢的决定。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.6>r_logentry-&gt;[INITIATOR_nameDef] said outright that [RECIPIENT_nameDef]'s [choiceQING_DS] was the stupidest decision they had ever seen.</QING_DS_Interaction.logRulesRecipient.rulesStrings.6>
+	<!-- EN: achievementQING_DS-›个人成就 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.60>achievementQING_DS-&gt;personal achievements</QING_DS_Interaction.logRulesRecipient.rulesStrings.60>
+	<!-- EN: styleQING_DS(p=4)-›时尚感 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.61>styleQING_DS(p=4)-&gt;sense of fashion</QING_DS_Interaction.logRulesRecipient.rulesStrings.61>
+	<!-- EN: styleQING_DS-›装修风格 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.62>styleQING_DS-&gt;decorating style</QING_DS_Interaction.logRulesRecipient.rulesStrings.62>
+	<!-- EN: styleQING_DS-›烹饪风格 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.63>styleQING_DS-&gt;cooking style</QING_DS_Interaction.logRulesRecipient.rulesStrings.63>
+	<!-- EN: styleQING_DS-›战斗风格 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.64>styleQING_DS-&gt;fighting style</QING_DS_Interaction.logRulesRecipient.rulesStrings.64>
+	<!-- EN: styleQING_DS-›工作风格 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.65>styleQING_DS-&gt;working style</QING_DS_Interaction.logRulesRecipient.rulesStrings.65>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [habitQING_DS] 当作笑话讲给大家听，引得哄堂大笑。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.7>r_logentry-&gt;[INITIATOR_nameDef] told everyone about [RECIPIENT_nameDef]'s [habitQING_DS] as a joke, drawing roars of laughter.</QING_DS_Interaction.logRulesRecipient.rulesStrings.7>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [achievementQING_DS] 嗤之以鼻，说那根本不算什么成就。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.8>r_logentry-&gt;[INITIATOR_nameDef] scoffed at [RECIPIENT_nameDef]'s [achievementQING_DS], saying it hardly counted as an achievement.</QING_DS_Interaction.logRulesRecipient.rulesStrings.8>
+	<!-- EN: r_logentry-›[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [styleQING_DS] 过时得像出土文物。 -->
+	<QING_DS_Interaction.logRulesRecipient.rulesStrings.9>r_logentry-&gt;[INITIATOR_nameDef] mocked [RECIPIENT_nameDef]'s [styleQING_DS] as hopelessly outdated.</QING_DS_Interaction.logRulesRecipient.rulesStrings.9>
+</LanguageData>

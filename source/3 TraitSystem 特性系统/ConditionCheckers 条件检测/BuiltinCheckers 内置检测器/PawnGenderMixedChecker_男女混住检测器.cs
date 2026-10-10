@@ -28,7 +28,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnGenderMixed";
 
-        public override string Label => "男女混住检测";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -83,11 +82,9 @@ namespace QING_Traits.ConditionCheckers
             {
                 int maleCount = roomPawns.Count(p => p.gender == Gender.Male);
                 int femaleCount = roomPawns.Count(p => p.gender == Gender.Female);
-                context.ResultDetail = $"男女混住: {room.Role?.label ?? "未知房间"} - 男:{maleCount}, 女:{femaleCount}";
                 return true;
             }
 
-            context.ResultDetail = $"房间: {room.Role?.label ?? "未知房间"} - 单一性别";
             return false;
         }
 

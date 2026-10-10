@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- 战斗系统提示文本（暴击反馈等） -->
+<LanguageData>
+  <!-- 远程暴击时目标头顶跳出的浮字，{0} = 本次实际造成的伤害 -->
+  <QING_Combat_CriticalHit>暴击！{0}</QING_Combat_CriticalHit>
+</LanguageData>

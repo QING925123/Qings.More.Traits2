@@ -2,6 +2,7 @@
 using RimWorld;
 using Verse;
 using Verse.AI;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
@@ -19,6 +20,7 @@ namespace QING_Traits
         #region 征召状态变化
 
         [HarmonyPatch(typeof(JobDriver_Wait), "MakeNewToils")]
+        [QingPatchOwner("Event")]
         public static class Patch_JobDriverWait_MakeNewToils_Prefix
         {
             private static void Prefix(JobDriver_Wait __instance)
@@ -42,6 +44,7 @@ namespace QING_Traits
         #region Pawn Spawn/Despawn（范围效果刷新 + Ticker注册）
 
         [HarmonyPatch(typeof(Thing), "SpawnSetup")]
+        [QingPatchOwner("Event")]
         public static class Patch_Pthing_SpawnSetup_Postfix
         {
             private static void Postfix(Thing __instance, Map map)
@@ -62,6 +65,7 @@ namespace QING_Traits
         }
 
         [HarmonyPatch(typeof(Thing), "DeSpawn")]
+        [QingPatchOwner("Event")]
         public static class Patch_Pthing_DeSpawn_Postfix
         {
             private static void Postfix(Thing __instance, DestroyMode mode = DestroyMode.Vanish)

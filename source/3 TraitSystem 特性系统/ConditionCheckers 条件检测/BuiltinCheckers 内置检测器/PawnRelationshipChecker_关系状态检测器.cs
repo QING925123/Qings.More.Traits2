@@ -124,21 +124,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnRelationship_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            RelationshipCheckMode.HasSpecificRelation => "特定关系检测",
-            RelationshipCheckMode.RelationshipAboveThreshold => "高亲密度检测",
-            RelationshipCheckMode.RelationshipBelowThreshold => "低亲密度/敌对检测",
-            RelationshipCheckMode.HasSpouseOrLover => "配偶/恋人检测",
-            RelationshipCheckMode.HasBloodRelative => "血亲关系检测",
-            RelationshipCheckMode.IsMemberOfFaction => "组织成员检测",
-            RelationshipCheckMode.RecentLossOfLovedOne => "近期丧亲检测",
-            RelationshipCheckMode.IsPrisoner => "囚犯状态检测",
-            _ => "关系状态检测"
-        };
-
-        public override string Description => "检测Pawn的社会关系和人际关系";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         #endregion
@@ -181,11 +166,12 @@ namespace QING_Traits.ConditionCheckers
             
             if (targetRelations.Count == 0)
             {
-                context.ResultDetail = "未配置目标关系类型";
                 return false;
             }
 
-            var foundRelations = new List<(string relation, string targetName)>();
+            // 原先是 List<(string relation, string targetName)>，但其内容从未被读取（只用到 .Count），
+            // 其中拼进去的中文（如「(亡)」）属于死数据；改为纯计数
+            int foundRelationsCount = 0;
 
             foreach (PawnRelationDef relationDef in targetRelations)
             {
@@ -196,22 +182,20 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (AliveOnly && !other.Dead)
                     {
-                        foundRelations.Add((relationDef.label, other.LabelShort));
+                        foundRelationsCount++;
                     }
                     else if (!AliveOnly)
                     {
-                        foundRelations.Add((relationDef.label, other.LabelShort + (other.Dead ? "(亡)" : "")));
+                        foundRelationsCount++;
                     }
                 }
             }
 
-            if (foundRelations.Count >= MinimumRelationCount)
+            if (foundRelationsCount >= MinimumRelationCount)
             {
-                context.ResultDetail = $"存在目标关系: {string.Join(", ", foundRelations.Select(r => $"{r.targetName}({r.relation})"))}";
                 return true;
             }
 
-            context.ResultDetail = $"不存在足够的目标关系（需要: ≥{MinimumRelationCount}）";
             return false;
         }
 
@@ -238,11 +222,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (highOpinionPawns.Count > 0)
             {
-                context.ResultDetail = $"高亲密度关系: {string.Join(", ", highOpinionPawns.Select(p => $"{p.name}({p.opinion:F0})"))} (阈值: {OpinionThreshold:F0})";
                 return true;
             }
 
-            context.ResultDetail = $"无超过阈值的亲密度关系（阈值: {OpinionThreshold:F0}）";
             return false;
         }
 
@@ -269,11 +251,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (lowOpinionPawns.Count > 0)
             {
-                context.ResultDetail = $"低亲密度/敌对关系: {string.Join(", ", lowOpinionPawns.Select(p => $"{p.name}({p.opinion:F0})"))} (阈值: ≤{OpinionThreshold:F0})";
                 return true;
             }
 
-            context.ResultDetail = $"无低于阈值的亲密度关系（阈值: ≤{OpinionThreshold:F0}）";
             return false;
         }
 
@@ -282,13 +262,15 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool CheckHasSpouseOrLover(ConditionCheckContext context)
         {
-            var spouseAndLovers = new List<string>();
+            // 原先是 List<string>，但内容从未被读取（只用到 .Count），
+            // 其中拼进去的中文（如「(配偶)」「(恋人)」）属于死数据；改为纯计数
+            int spouseAndLoverCount = 0;
 
             // 获取配偶
             Pawn spouse = context.Pawn.relations?.GetFirstDirectRelationPawn(PawnRelationDefOf.Spouse);
             if (spouse != null && (!AliveOnly || !spouse.Dead))
             {
-                spouseAndLovers.Add($"{spouse.LabelShort}(配偶)");
+                spouseAndLoverCount++;
             }
 
             // 获取恋人
@@ -298,18 +280,16 @@ namespace QING_Traits.ConditionCheckers
                 {
                     if (!AliveOnly || !lover.Dead)
                     {
-                        spouseAndLovers.Add($"{lover.LabelShort}(恋人)");
+                        spouseAndLoverCount++;
                     }
                 }
             }
 
-            if (spouseAndLovers.Count >= MinimumRelationCount)
+            if (spouseAndLoverCount >= MinimumRelationCount)
             {
-                context.ResultDetail = $"有配偶/恋人: {string.Join(", ", spouseAndLovers)}";
                 return true;
             }
 
-            context.ResultDetail = "无配偶或恋人";
             return false;
         }
 
@@ -347,11 +327,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (bloodRelatives.Count >= MinimumRelationCount)
             {
-                context.ResultDetail = $"有血亲: {string.Join(", ", bloodRelatives)}";
                 return true;
             }
 
-            context.ResultDetail = "无血亲关系";
             return false;
         }
 
@@ -365,22 +343,18 @@ namespace QING_Traits.ConditionCheckers
                 // 检查是否是特定派系的成员
                 if (context.Pawn.Faction == TargetFaction)
                 {
-                    context.ResultDetail = $"是 {TargetFaction.Name} 的成员";
                     return true;
                 }
 
-                context.ResultDetail = $"不是 {TargetFaction.Name} 的成员";
                 return false;
             }
 
             // 未指定派系时，检查是否有任何派系归属
             if (context.Pawn.Faction != null)
             {
-                context.ResultDetail = $"属于派系: {context.Pawn.Faction.Name}";
                 return true;
             }
 
-            context.ResultDetail = "无派系归属";
             return false;
         }
 
@@ -412,11 +386,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (lossThoughts.Count > 0)
             {
-                context.ResultDetail = $"近期失去亲人: {string.Join(", ", lossThoughts.Select(l => l.description))}";
                 return true;
             }
 
-            context.ResultDetail = "近期无丧亲记录";
             return false;
         }
 
@@ -427,12 +399,10 @@ namespace QING_Traits.ConditionCheckers
         {
             if (context.Pawn.IsPrisonerOfColony || context.Pawn.IsPrisoner)
             {
-                string prisonStatus = (context.Pawn.guest?.Released ?? false) ? "待释放" : "囚禁中";
-                context.ResultDetail = $"Pawn是囚犯 ({prisonStatus})";
+                // 原先此处有一个只赋值、从不读取的 prisonStatus 中文局部变量，已清理
                 return true;
             }
 
-            context.ResultDetail = "Pawn不是囚犯";
             return false;
         }
 

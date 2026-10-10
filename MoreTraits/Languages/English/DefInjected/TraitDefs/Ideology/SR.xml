@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n‹color=#00FF00›【技能】\n - 对一名囚犯严刑拷打，清除死忠‹/color› -->
+	<QING_DYZ.degreeDatas.0.description>{PAWN_nameDef} once served in the glitter world's highest-security prison, where the confinement systems {PAWN_pronoun} designed could not be cracked even by mechanoid infiltrators. When {PAWN_pronoun} paces outside the cell, even the most savage pirate falls quiet as a dormant mechanoid.\n\n&lt;color=#00FF00&gt;【Skills】\n - Torture a prisoner to remove unwavering loyalty&lt;/color&gt;</QING_DYZ.degreeDatas.0.description>
+	<!-- EN: 典狱长 -->
+	<QING_DYZ.degreeDatas.0.label>Prison Warden</QING_DYZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n‹color=#00FF00›【状态】\n - 「黑暗」不在意美观与舒适‹/color› -->
+	<QING_GJXM.degreeDatas.0.description>{PAWN_nameDef} moves as silently as a night-prowling lynx, able to land a killing blow in the instant the moonlight is swallowed by cloud. While the sentry tosses in sleep, {PAWN_possessive} knife is already at the target's throat - a way of fighting that makes {PAWN_nameDef} the most feared night-raid specialist around.\n\n&lt;color=#00FF00&gt;【Status】\n - "Darkness" indifferent to beauty and comfort&lt;/color&gt;</QING_GJXM.degreeDatas.0.description>
+	<!-- EN: 裹甲衔枚 -->
+	<QING_GJXM.degreeDatas.0.label>Silent Infiltration</QING_GJXM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n‹color=#00FF00› - 对信仰类动摇效果免疫，实际效果接近死忠\n - 「联动：异象DLC」：对金色魔方无动于衷‹/color› -->
+	<QING_GTYZ.degreeDatas.0.description>{PAWN_nameDef} has survived countless trials of life and death; {PAWN_possessive} will is as unbreakable as quenched steel. Whatever the hardship, {PAWN_pronoun} stands firm as bedrock - and that unwavering conviction slowly becomes the pillar that keeps everyone else going.\n\n&lt;color=#00FF00&gt; - Immune to belief-shaking effects; practically equivalent to unwavering loyalty\n - "Anomaly DLC synergy": unmoved by the golden cube&lt;/color&gt;</QING_GTYZ.degreeDatas.0.description>
+	<!-- EN: 钢铁意志 -->
+	<QING_GTYZ.degreeDatas.0.label>Steel Resolve</QING_GTYZ.degreeDatas.0.label>
+	<!-- EN: [PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n‹color=#00FF00› - 免疫emp‹/color› -->
+	<QING_JSRH.degreeDatas.0.description>[PAWN_nameDef] is a product of genetic engineering fused with nanomachine technology. Programmable nanounits throughout {PAWN_possessive} body stabilize neural electrical signals and physiological function, granting immunity to EMP attacks. Moreover, {PAWN_possessive} growth cycle and neural architecture have been deeply optimized, achieving far faster physiological maturation and skill acquisition than ordinary people. Together these traits shape an efficient yet alien life form designed for extreme environments - one that completes growth vats and shaping cycles in a fraction of the time.\n\n&lt;color=#00FF00&gt; - Immune to EMP&lt;/color&gt;</QING_JSRH.degreeDatas.0.description>
+	<!-- EN: 技术融合 -->
+	<QING_JSRH.degreeDatas.0.label>Technological Fusion</QING_JSRH.degreeDatas.0.label>
+</LanguageData>

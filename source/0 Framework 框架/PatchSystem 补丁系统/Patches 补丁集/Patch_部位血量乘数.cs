@@ -4,6 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using QING_Traits.CacheSystem;
+using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
 {
@@ -15,9 +16,15 @@ namespace QING_Traits.Patches
     /// 2. 同步修改 Pawn_HealthTracker.LethalDamageThreshold（致死伤害阈值）
     ///
     /// 缓存刷新策略：
-    /// - 特性变化：使用 Invalidate() 标记失效（懒加载重算）
-    /// - 健康状态变化：使用 Invalidate() 标记失效
+    /// - 特性变化：使用 Invalidate() 标记失效（懒加载重算），且仅相关特性才触发
+    /// - 健康状态变化：使用 Invalidate() 标记失效，且仅相关 hediff 才触发
     /// - 首次访问时自动计算，避免不必要的预计算开销
+    ///
+    /// 方案 A 门控（降低 BodyPartDef.GetMaxHealth 这个超高频方法的开销）：
+    /// - 门控一：BodyPartHealthFactorCache.AnyDefUsesStat —— 全游戏无任何 Def 使用该 stat 时零开销
+    /// - 门控二：BodyPartHealthFactorCache.PawnHasAnyRelevantDef —— 角色不带相关特性 / hediff 时短路，
+    ///           不再进入 ConditionalWeakTable 查询（动物 / 袭击者 / 机械体等绝大多数单位在此返回）
+    /// - 热路径不再做命中率统计打点（TracksStatistics = false）
     ///
     /// 补丁覆盖范围：
     /// - TraitSet.GainTrait / RemoveTrait：特性变化监听
@@ -30,6 +37,7 @@ namespace QING_Traits.Patches
     /// - 使用 FieldRef 替代 FieldInfo / Traverse，消除装箱开销，提升性能
     /// </summary>
     [HarmonyPatch]
+    [QingPatchOwner("Trait")]
     public static class Patch_BodyPartHealthFactor
     {
         // 使用 FieldRef 替代 FieldInfo / Traverse，性能更好，类型安全
@@ -48,7 +56,13 @@ namespace QING_Traits.Patches
 
             if (pawn == null) return;
 
-            if (!BodyPartHealthFactorCache.HasAnyCachedFactors) return;
+            // 方案 A 门控一：全游戏没有任何 Def 使用该 stat → 直接返回（最廉价，仅一次 bool 读取）
+            if (!BodyPartHealthFactorCache.AnyDefUsesStat) return;
+
+            // 方案 A 门控二：该角色身上没有任何相关特性 / 健康状态 → 直接返回
+            // 动物、袭击者、机械体等绝大多数单位都会在这里短路，
+            // 不再进入 ConditionalWeakTable 查询与精算逻辑
+            if (!BodyPartHealthFactorCache.PawnHasAnyRelevantDef(pawn)) return;
 
             if (BodyPartHealthFactorCache.TryGetFactor(pawn, out float factor))
             {
@@ -71,6 +85,10 @@ namespace QING_Traits.Patches
 
             if (pawn == null) return;
 
+            // 方案 A 门控：与 GetMaxHealth 保持一致的二级短路，避免无关角色进入缓存查询
+            if (!BodyPartHealthFactorCache.AnyDefUsesStat) return;
+            if (!BodyPartHealthFactorCache.PawnHasAnyRelevantDef(pawn)) return;
+
             if (BodyPartHealthFactorCache.TryGetFactor(pawn, out float factor))
             {
                 if (factor != 1f) __result *= factor;
@@ -81,11 +99,17 @@ namespace QING_Traits.Patches
 
         #region 特性变化监听
 
-        /// <summary>补丁：特性添加时标记缓存失效</summary>
+        /// <summary>
+        /// 补丁：特性添加时标记缓存失效
+        /// 方案 A：仅当添加的是「相关特性」（degreeData 声明了该 stat）才失效，
+        /// 无关特性的增删不改变因子值，跳过可省掉大量无谓的缓存失效操作
+        /// </summary>
         [HarmonyPatch(typeof(TraitSet), "GainTrait")]
         [HarmonyPostfix]
-        public static void TraitSet_GainTrait_Postfix(TraitSet __instance)
+        public static void TraitSet_GainTrait_Postfix(TraitSet __instance, Trait trait)
         {
+            if (!BodyPartHealthFactorCache.IsRelevantTrait(trait?.def)) return;
+
             Pawn pawn = traitSetPawnRef(__instance);
 
             if (pawn != null)
@@ -94,11 +118,16 @@ namespace QING_Traits.Patches
             }
         }
 
-        /// <summary>补丁：特性移除时标记缓存失效</summary>
+        /// <summary>
+        /// 补丁：特性移除时标记缓存失效
+        /// 方案 A：同 GainTrait，仅相关特性才触发失效
+        /// </summary>
         [HarmonyPatch(typeof(TraitSet), "RemoveTrait")]
         [HarmonyPostfix]
-        public static void TraitSet_RemoveTrait_Postfix(TraitSet __instance)
+        public static void TraitSet_RemoveTrait_Postfix(TraitSet __instance, Trait trait)
         {
+            if (!BodyPartHealthFactorCache.IsRelevantTrait(trait?.def)) return;
+
             Pawn pawn = traitSetPawnRef(__instance);
 
             if (pawn != null)
@@ -111,7 +140,10 @@ namespace QING_Traits.Patches
 
         #region 健康状态变化监听
 
-        /// <summary>补丁：健康状态添加时标记缓存失效（V2.0新增）</summary>
+        /// <summary>
+        /// 补丁：健康状态添加时标记缓存失效（V2.0新增）
+        /// 方案 A：AddHediff 在中弹 / 受伤时是高频调用，仅相关 hediff 才需要失效缓存
+        /// </summary>
         [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff",
         [
             typeof(Hediff),
@@ -120,8 +152,10 @@ namespace QING_Traits.Patches
             typeof(DamageWorker.DamageResult)
         ])]
         [HarmonyPostfix]
-        public static void Pawn_HealthTracker_AddHediff_Postfix(Pawn_HealthTracker __instance)
+        public static void Pawn_HealthTracker_AddHediff_Postfix(Pawn_HealthTracker __instance, Hediff hediff)
         {
+            if (!BodyPartHealthFactorCache.IsRelevantHediff(hediff?.def)) return;
+
             Pawn pawn = healthTrackerPawnRef(__instance);
 
             if (pawn != null)
@@ -130,11 +164,16 @@ namespace QING_Traits.Patches
             }
         }
 
-        /// <summary>补丁：健康状态移除时标记缓存失效</summary>
+        /// <summary>
+        /// 补丁：健康状态移除时标记缓存失效
+        /// 方案 A：同 AddHediff，仅相关 hediff 才触发失效
+        /// </summary>
         [HarmonyPatch(typeof(Pawn_HealthTracker), "RemoveHediff")]
         [HarmonyPostfix]
-        public static void Pawn_HealthTracker_RemoveHediff_Postfix(Pawn_HealthTracker __instance)
+        public static void Pawn_HealthTracker_RemoveHediff_Postfix(Pawn_HealthTracker __instance, Hediff hediff)
         {
+            if (!BodyPartHealthFactorCache.IsRelevantHediff(hediff?.def)) return;
+
             Pawn pawn = healthTrackerPawnRef(__instance);
 
             if (pawn != null)

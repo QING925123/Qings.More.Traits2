@@ -33,10 +33,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnPollution";
 
-        public override string Label => "环境污染检测";
-
-        public override string Description => "检测Pawn当前站立位置是否为污染地形（需Biotech DLC）";
-
         /// <summary>
         /// 禁用冷却：污染状态变化需要即时响应
         /// </summary>
@@ -70,10 +66,6 @@ namespace QING_Traits.ConditionCheckers
                 _ => isPolluted
             };
 
-            if (isPolluted)
-                context.ResultDetail = "当前位置为污染地形";
-            else
-                context.ResultDetail = "当前位置为洁净地形";
 
             return result;
         }

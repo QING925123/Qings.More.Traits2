@@ -75,10 +75,21 @@ namespace QING_Traits
         /// <param name="inRect">绘制区域</param>
         private void DoTraitSettings(Rect inRect)
         {
+            // 当前语言目录名（用于检测语言切换）
+            string currentLangFolder = LanguageDatabase.activeLanguage?.folderName;
+
             // 防御性初始化检查：不仅判断null，还验证数据完整性
             int expectedCount = DefDatabase<RimWorld.TraitDef>.DefCount;
             bool needRebuild = allRows == null || allRows.Count == 0;
-            
+
+            // 语言切换检测：切换语言后原版会重新加载 Def，特性标签会被重新翻译，
+            // 但 allRows 是静态缓存不会自动刷新，必须强制重建，否则特性名与悬浮说明仍是旧语言
+            if (!needRebuild && allRowsLangFolder != currentLangFolder)
+            {
+                needRebuild = true;
+                LogUtil.Message($"[QING_Traits] 检测到语言变化（{allRowsLangFolder} → {currentLangFolder}），重建特性设置页面缓存");
+            }
+
             if (!needRebuild && expectedCount > 10 && allRows.Count < expectedCount * 0.5)
             {
                 needRebuild = true;
@@ -104,7 +115,13 @@ namespace QING_Traits
                             {
                                 string rawLabel = !data.label.NullOrEmpty() ? data.label : def.label;
 
-                                Qing_ModSettings.originalCommonalities.TryGetValue(data, out float original);
+                                // 取记录的原始值；语言切换后 Def 被重新加载，静态缓存未命中的新对象回退到 Def 自身值
+                                if (!Qing_ModSettings.originalCommonalities.TryGetValue(data, out float original))
+                                {
+                                    original = def.degreeDatas.Count <= 1
+                                        ? def.GetGenderSpecificCommonality(Gender.None)
+                                        : data.commonality;
+                                }
 
                                 allRows.Add(new TraitRowData
                                 {
@@ -150,6 +167,9 @@ namespace QING_Traits
                         .ThenBy(r => r.PlainLabel)];
                     modSources = [.. sources.OrderBy(s => s)];
                     modSources.Insert(0, "All");
+
+                    // 记录本次构建所用语言，供下次绘制时对比以检测语言切换
+                    allRowsLangFolder = currentLangFolder;
 
                     LogUtil.Message($"[QING_Traits] 特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
                 }
@@ -269,7 +289,7 @@ namespace QING_Traits
                 SortMode.RefreshRate => "QING_Settings_SortMode_RefreshRate".Translate(),
                 SortMode.Level => "QING_Settings_SortMode_Level".Translate(),
                 SortMode.Value => "QING_Settings_SortMode_Value".Translate(),
-                _ => "排序"
+                _ => "QING_Settings_SortMode_Default".Translate()
             };
             if (Widgets.ButtonText(sortToggleRect, sortLabel))
             {
@@ -540,13 +560,13 @@ namespace QING_Traits
 
                 // 标题: 当前等级
                 Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(new Rect(cursorX, titleRect.y, colCurrentRarityWidth, titleRect.height), "当前等级");
+                Widgets.Label(new Rect(cursorX, titleRect.y, colCurrentRarityWidth, titleRect.height), "QING_Settings_Header_CurrentRarity".Translate());
                 Text.Anchor = TextAnchor.UpperLeft;
                 cursorX += colCurrentRarityWidth;
 
                 // 标题: 设置
                 Text.Anchor = TextAnchor.MiddleCenter;
-                Widgets.Label(new Rect(cursorX, titleRect.y, colSetWidth, titleRect.height), "设置");
+                Widgets.Label(new Rect(cursorX, titleRect.y, colSetWidth, titleRect.height), "QING_Settings_Btn_SetRarity".Translate());
                 Text.Anchor = TextAnchor.UpperLeft;
                 cursorX += colSetWidth;
             }

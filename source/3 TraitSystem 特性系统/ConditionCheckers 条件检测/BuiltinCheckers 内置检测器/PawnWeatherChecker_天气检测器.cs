@@ -53,10 +53,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnWeather";
 
-        public override string Label => "天气检测";
-
-        public override string Description => "检测当前地图的天气状态";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         /// <summary>
@@ -84,7 +80,6 @@ namespace QING_Traits.ConditionCheckers
                 case WeatherCheckMode.Raining:
                     if (curWeather.rainRate >= 0.01f)
                     {
-                        context.ResultDetail = $"当前天气: {curWeather.label}, 雨量: {curWeather.rainRate:F2}";
                         return true;
                     }
                     return false;
@@ -92,7 +87,6 @@ namespace QING_Traits.ConditionCheckers
                 case WeatherCheckMode.Clear:
                     if (curWeather.rainRate <= 0.01f && curWeather.snowRate <= 0.01f)
                     {
-                        context.ResultDetail = $"当前天气: {curWeather.label} (晴天)";
                         return true;
                     }
                     return false;
@@ -103,7 +97,6 @@ namespace QING_Traits.ConditionCheckers
                     {
                         if (curWeather == RequiredWeatherDef)
                         {
-                            context.ResultDetail = $"当前天气: {curWeather.label}";
                             return true;
                         }
                         return false;
@@ -114,7 +107,6 @@ namespace QING_Traits.ConditionCheckers
 
                     if (RequiredWeathers.Contains(curWeather.defName))
                     {
-                        context.ResultDetail = $"当前天气: {curWeather.label}";
                         return true;
                     }
                     return false;

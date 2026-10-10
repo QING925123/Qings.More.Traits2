@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     HediffDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: "匠师同盟"未激活 (等级一) -->
+	<QING_CraftsmanAlliance.comps.0.stages.0.descriptionKey>"Craftsmen's Alliance" inactive (Level One)</QING_CraftsmanAlliance.comps.0.stages.0.descriptionKey>
+	<!-- EN: "匠师同盟"已解散。匠师们各自分散，曾经的协作精神暂时熄灭了。 -->
+	<QING_CraftsmanAlliance.comps.0.stages.0.messageKey>The "Craftsmen's Alliance" has disbanded. The craftsmen have scattered, and the old spirit of cooperation is for now extinguished.</QING_CraftsmanAlliance.comps.0.stages.0.messageKey>
+	<!-- EN: "匠师同盟"已激活 (等级二) -->
+	<QING_CraftsmanAlliance.comps.0.stages.1.descriptionKey>"Craftsmen's Alliance" active (Level Two)</QING_CraftsmanAlliance.comps.0.stages.1.descriptionKey>
+	<!-- EN: "匠师同盟"已激活！三位匠师的技艺相互辉映，为殖民地带来了创造力的火花。 -->
+	<QING_CraftsmanAlliance.comps.0.stages.1.messageKey>The "Craftsmen's Alliance" is active! The skills of three craftsmen shine upon one another, bringing a spark of creativity to the colony.</QING_CraftsmanAlliance.comps.0.stages.1.messageKey>
+	<!-- EN: "匠师同盟"已激活 (等级三) -->
+	<QING_CraftsmanAlliance.comps.0.stages.2.descriptionKey>"Craftsmen's Alliance" active (Level Three)</QING_CraftsmanAlliance.comps.0.stages.2.descriptionKey>
+	<!-- EN: "匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。 -->
+	<QING_CraftsmanAlliance.comps.0.stages.2.messageKey>The "Craftsmen's Alliance" has reached its highest level! The collaboration of five craftsmen has created a perfect crafting environment, and the colony's manufacturing capacity has reached new heights.</QING_CraftsmanAlliance.comps.0.stages.2.messageKey>
+	<!-- EN: 当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
+	<QING_CraftsmanAlliance.description>When craftsmen of different callings gather in a colony, they form a kind of craft fellowship. The exchange of skill between them brings special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different craftsman / five craftsman trait holders in the colony raises the alliance level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_CraftsmanAlliance.description>
+	<!-- EN: 匠师同盟 -->
+	<QING_CraftsmanAlliance.label>Craftsmen's Alliance</QING_CraftsmanAlliance.label>
+	<!-- EN: 技艺未聚 -->
+	<QING_CraftsmanAlliance.stages.0.label>Skills Unbound</QING_CraftsmanAlliance.stages.0.label>
+	<!-- EN: 技艺共鸣 -->
+	<QING_CraftsmanAlliance.stages.1.label>Skill Resonance</QING_CraftsmanAlliance.stages.1.label>
+	<!-- EN: 匠师殿堂（有5%几率制作/制造品质+1） -->
+	<QING_CraftsmanAlliance.stages.2.label>Craftsmen's Hall (5% chance of +1 crafting/manufacturing quality)</QING_CraftsmanAlliance.stages.2.label>
+	<!-- EN: 火力网 未激活 -->
+	<QING_CrossfireNetwork.comps.0.stages.0.message>Fire Net inactive</QING_CrossfireNetwork.comps.0.stages.0.message>
+	<!-- EN: 交叉火力Ⅰ已激活！3名铅火风暴持有者形成了基础交叉火力网！ -->
+	<QING_CrossfireNetwork.comps.0.stages.1.message>Crossfire Ⅰ active! Three Lead Storm bearers have formed a basic crossfire net!</QING_CrossfireNetwork.comps.0.stages.1.message>
+	<!-- EN: 交叉火力Ⅱ已激活！6名铅火风暴持有者形成了强大的交叉火力网！ -->
+	<QING_CrossfireNetwork.comps.0.stages.2.message>Crossfire Ⅱ active! Six Lead Storm bearers have formed a powerful crossfire net!</QING_CrossfireNetwork.comps.0.stages.2.message>
+	<!-- EN: 交叉火力Ⅲ已激活！9名铅火风暴持有者形成了完美的交叉火力网！ -->
+	<QING_CrossfireNetwork.comps.0.stages.3.message>Crossfire Ⅲ active! Nine Lead Storm bearers have formed a flawless crossfire net!</QING_CrossfireNetwork.comps.0.stages.3.message>
+	<!-- EN: 当殖民地中聚集了多名"铅火风暴"特性的持有者时，会形成强大的交叉火力网络，显著提升全体成员的战斗效率\n\n‹color=#00FF00›当有3-5名铅火风暴持有者时激活一级网络，6-8名时激活二级网络，9名时激活三级网络（5000刻更新）‹/color› -->
+	<QING_CrossfireNetwork.description>When several bearers of the "Lead Storm" trait gather in a colony, they form a powerful crossfire network that markedly raises the combat efficiency of all members.\n\n&lt;color=#00FF00&gt;3-5 Lead Storm bearers activate the first-tier network, 6-8 the second tier, and 9 the third tier. (Updates every 5000 ticks)&lt;/color&gt;</QING_CrossfireNetwork.description>
+	<!-- EN: 交叉火力网 -->
+	<QING_CrossfireNetwork.label>Crossfire Network</QING_CrossfireNetwork.label>
+	<!-- EN: 火力网 未激活 -->
+	<QING_CrossfireNetwork.stages.0.label>Fire Net Inactive</QING_CrossfireNetwork.stages.0.label>
+	<!-- EN: 交叉火力Ⅰ -->
+	<QING_CrossfireNetwork.stages.1.label>Crossfire Ⅰ</QING_CrossfireNetwork.stages.1.label>
+	<!-- EN: 交叉火力Ⅱ -->
+	<QING_CrossfireNetwork.stages.2.label>Crossfire Ⅱ</QING_CrossfireNetwork.stages.2.label>
+	<!-- EN: 交叉火力Ⅲ -->
+	<QING_CrossfireNetwork.stages.3.label>Crossfire Ⅲ</QING_CrossfireNetwork.stages.3.label>
+	<!-- EN: 共鸣未激活 (等级一) -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.0.descriptionKey>Resonance inactive (Level One)</QING_EmpireFugitiveResonance.comps.0.stages.0.descriptionKey>
+	<!-- EN: 共鸣未激活 -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.0.messageKey>Resonance inactive</QING_EmpireFugitiveResonance.comps.0.stages.0.messageKey>
+	<!-- EN: "亡命三角"已激活 (等级二) -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.1.descriptionKey>"Outlaw Triangle" active (Level Two)</QING_EmpireFugitiveResonance.comps.0.stages.1.descriptionKey>
+	<!-- EN: "亡命三角"已激活！三种不同的帝国通缉犯力量在殖民地中产生共鸣！ -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.1.messageKey>The "Outlaw Triangle" is active! Three different Imperial fugitive powers resonate within the colony!</QING_EmpireFugitiveResonance.comps.0.stages.1.messageKey>
+	<!-- EN: "法外五芒星"已激活 (等级三) -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.2.descriptionKey>"Outlaw Pentagram" active (Level Three)</QING_EmpireFugitiveResonance.comps.0.stages.2.descriptionKey>
+	<!-- EN: "法外五芒星"已激活！五种不同的帝国通缉犯力量在殖民地中产生强烈共鸣！ -->
+	<QING_EmpireFugitiveResonance.comps.0.stages.2.messageKey>The "Outlaw Pentagram" is active! Five different Imperial fugitive powers resonate strongly within the colony!</QING_EmpireFugitiveResonance.comps.0.stages.2.messageKey>
+	<!-- EN: 当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
+	<QING_EmpireFugitiveResonance.description>When Imperial fugitives of different callings gather in a colony, they form a kind of fellowship of fate. The bonds between them bring special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different fugitive / five fugitive trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_EmpireFugitiveResonance.description>
+	<!-- EN: 帝国流亡者 -->
+	<QING_EmpireFugitiveResonance.label>Imperial Exiles</QING_EmpireFugitiveResonance.label>
+	<!-- EN: 孤立无援 -->
+	<QING_EmpireFugitiveResonance.stages.0.label>Utterly Alone</QING_EmpireFugitiveResonance.stages.0.label>
+	<!-- EN: 亡命三角 -->
+	<QING_EmpireFugitiveResonance.stages.1.label>Outlaw Triangle</QING_EmpireFugitiveResonance.stages.1.label>
+	<!-- EN: 法外五芒星 -->
+	<QING_EmpireFugitiveResonance.stages.2.label>Outlaw Pentagram</QING_EmpireFugitiveResonance.stages.2.label>
+	<!-- EN: 网络未连接（等级一） -->
+	<QING_MechanistNetworkResonance.comps.0.stages.0.descriptionKey>Network disconnected (Level One)</QING_MechanistNetworkResonance.comps.0.stages.0.descriptionKey>
+	<!-- EN: 机械师网络连接已断开 -->
+	<QING_MechanistNetworkResonance.comps.0.stages.0.messageKey>The mechanitor network connection has been severed</QING_MechanistNetworkResonance.comps.0.stages.0.messageKey>
+	<!-- EN: 三级网络已激活（等级二） -->
+	<QING_MechanistNetworkResonance.comps.0.stages.1.descriptionKey>Threefold network active (Level Two)</QING_MechanistNetworkResonance.comps.0.stages.1.descriptionKey>
+	<!-- EN: 三级网络已激活！三种不同的机械师网络在殖民地中产生共鸣！ -->
+	<QING_MechanistNetworkResonance.comps.0.stages.1.messageKey>The threefold network is active! Three different mechanitor networks resonate within the colony!</QING_MechanistNetworkResonance.comps.0.stages.1.messageKey>
+	<!-- EN: 五级网络已激活（等级三） -->
+	<QING_MechanistNetworkResonance.comps.0.stages.2.descriptionKey>Fivefold network active (Level Three)</QING_MechanistNetworkResonance.comps.0.stages.2.descriptionKey>
+	<!-- EN: 五级网络已激活！五种不同的机械师网络在殖民地中产生强烈共鸣！ -->
+	<QING_MechanistNetworkResonance.comps.0.stages.2.messageKey>The fivefold network is active! Five different mechanitor networks resonate strongly within the colony!</QING_MechanistNetworkResonance.comps.0.stages.2.messageKey>
+	<!-- EN: 当殖民地中聚集了不同身份的机械师网络成员时，将会形成某种机械意识的共同体。他们之间的网络连接会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名机械师/五名机械师特性拥有者可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
+	<QING_MechanistNetworkResonance.description>When members of different mechanitor networks gather in a colony, they form a kind of fellowship of machine consciousness. The network links between them bring special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different mechanitor / five mechanitor trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_MechanistNetworkResonance.description>
+	<!-- EN: 机械师网络 -->
+	<QING_MechanistNetworkResonance.label>Mechanitor Network</QING_MechanistNetworkResonance.label>
+	<!-- EN: 网络未连接 -->
+	<QING_MechanistNetworkResonance.stages.0.label>Network Disconnected</QING_MechanistNetworkResonance.stages.0.label>
+	<!-- EN: 三级网络 -->
+	<QING_MechanistNetworkResonance.stages.1.label>Threefold Network</QING_MechanistNetworkResonance.stages.1.label>
+	<!-- EN: 五级网络（免疫EMP） -->
+	<QING_MechanistNetworkResonance.stages.2.label>Fivefold Network (EMP Immune)</QING_MechanistNetworkResonance.stages.2.label>
+	<!-- EN: 荒野低语（等级一） -->
+	<QING_NatureSpiritResonance.comps.0.stages.0.description>Whispers of the Wild (Level One)</QING_NatureSpiritResonance.comps.0.stages.0.description>
+	<!-- EN: 自然之灵共鸣未激活 -->
+	<QING_NatureSpiritResonance.comps.0.stages.0.message>Nature-spirit resonance inactive</QING_NatureSpiritResonance.comps.0.stages.0.message>
+	<!-- EN: 生态共鸣已激活（等级二） -->
+	<QING_NatureSpiritResonance.comps.0.stages.1.description>Ecological resonance active (Level Two)</QING_NatureSpiritResonance.comps.0.stages.1.description>
+	<!-- EN: 自然之灵已苏醒！三种不同的自然之力在殖民地中产生共鸣！ -->
+	<QING_NatureSpiritResonance.comps.0.stages.1.message>The nature spirits have awakened! Three different forces of nature resonate within the colony!</QING_NatureSpiritResonance.comps.0.stages.1.message>
+	<!-- EN: 自然之灵已全面觉醒（等级三） -->
+	<QING_NatureSpiritResonance.comps.0.stages.2.description>The nature spirits are fully awakened (Level Three)</QING_NatureSpiritResonance.comps.0.stages.2.description>
+	<!-- EN: 自然之灵已全面觉醒！五种不同的自然之力在殖民地中形成完整生态循环！全局植物生长速度提升20%！ -->
+	<QING_NatureSpiritResonance.comps.0.stages.2.message>The nature spirits are fully awakened! Five different forces of nature form a complete ecological cycle within the colony! Global plant growth speed +20%!</QING_NatureSpiritResonance.comps.0.stages.2.message>
+	<!-- EN: 当殖民地中聚集了大自然宠爱的孩子们时，自然的力量会在他们的共鸣中苏醒。荒野不再只是生存的背景，而成为真正的盟友。\n\n‹color=#00FF00›当殖民地中有任意不同的三名自然之子/五名自然之子可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
+	<QING_NatureSpiritResonance.description>When the children beloved of nature gather in a colony, the power of nature awakens in their resonance. The wilderness is no longer merely a backdrop for survival, but a true ally.\n\n&lt;color=#00FF00&gt;Having any three different nature-child / five nature-child trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_NatureSpiritResonance.description>
+	<!-- EN: 自然之灵羁绊 -->
+	<QING_NatureSpiritResonance.label>Nature-Spirit Bond</QING_NatureSpiritResonance.label>
+	<!-- EN: 自然之灵Ⅰ -->
+	<QING_NatureSpiritResonance.stages.0.label>Nature Spirit Ⅰ</QING_NatureSpiritResonance.stages.0.label>
+	<!-- EN: 自然之灵Ⅱ -->
+	<QING_NatureSpiritResonance.stages.1.label>Nature Spirit Ⅱ</QING_NatureSpiritResonance.stages.1.label>
+	<!-- EN: 自然之灵Ⅲ（全局植物生长速度+20%，不叠加） -->
+	<QING_NatureSpiritResonance.stages.2.label>Nature Spirit Ⅲ (Global plant growth +20%, does not stack)</QING_NatureSpiritResonance.stages.2.label>
+</LanguageData>

@@ -31,7 +31,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnNeed_" + (TargetNeedDef?.defName ?? "Unknown");
 
-        public override string Label => $"需求检测: {TargetNeedDef?.label ?? "未知"}";
 
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
@@ -57,7 +56,6 @@ namespace QING_Traits.ConditionCheckers
                 // 检测低于最小值
                 if (curLevel < MinLevel)
                 {
-                    context.ResultDetail = $"Need: {TargetNeedDef.label}, 当前等级: {curLevel:F2} < {MinLevel:F2}";
                     return true;
                 }
                 return false;
@@ -66,7 +64,6 @@ namespace QING_Traits.ConditionCheckers
             // 检测在范围内
             if (curLevel >= MinLevel && curLevel <= MaxLevel)
             {
-                context.ResultDetail = $"Need: {TargetNeedDef.label}, 当前等级: {curLevel:F2}";
                 return true;
             }
 

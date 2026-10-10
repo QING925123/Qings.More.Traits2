@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}的双手似乎只对非实体有效，{PAWN_possessive}能轻松禁锢灵能生物，却连醉汉的衣角都抓不住。\n\n‹color=#00FF00› - 「击杀」实体获得心情\n - 阻止金属怪形感染‹/color› -->
+	<QING_LTBS.degreeDatas.0.description>{PAWN_nameDef}'s hands seem to work only on the incorporeal. {PAWN_pronoun} can restrain a psychic creature with ease, yet cannot so much as grab a drunkard's coat-tail.\n\n&lt;color=#00FF00&gt; - "Killing" entities grants mood\n - Prevents metalhorror infection&lt;/color&gt;</QING_LTBS.degreeDatas.0.description>
+	<!-- EN: 灵体捕手 -->
+	<QING_LTBS.degreeDatas.0.label>Spirit Catcher</QING_LTBS.degreeDatas.0.label>
+	<!-- EN: 霍拉克斯的低语在[PAWN_nameDef]的存在深处凿开了一道裂隙。从此，[PAWN_pronoun]的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n‹color=#00FF00›【状态】\n - 缓慢修复自身损伤‹/color› -->
+	<QING_LTH.degreeDatas.0.description>Horax's whispers chiselled a rift deep in [PAWN_nameDef]'s being. Since then {PAWN_possessive} body has been drifting slowly toward an "ectoplasm" state somewhere between matter and dissolution - half-transparent shadows flicker beneath the skin. The change brought a regeneration weaker than a ghoul's yet contrary to all natural law: light wounds close at a speed visible to the naked eye, and even a severed limb re-forms its blurred outline within a few days.\n\n&lt;color=#00FF00&gt;【Status】\n - Slowly repairs {PAWN_possessive} own injuries&lt;/color&gt;</QING_LTH.degreeDatas.0.description>
+	<!-- EN: 灵体化 -->
+	<QING_LTH.degreeDatas.0.label>Spirit Form</QING_LTH.degreeDatas.0.label>
+	<!-- EN: 可怜的[PAWN_nameDef]被推上祭坛的时候，所有人都在笑。因为[PAWN_pronoun]让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道[PAWN_nameDef]在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，[PAWN_nameDef]逃了出来。\n\n‹color=#00FF00› - 「祭牲」参与者获得高额（+35）心情加成‹/color› -->
+	<QING_SZJP.degreeDatas.0.description>When poor [PAWN_nameDef] was pushed onto the altar, everyone was smiling - because {PAWN_pronoun} made the sacrifice look so perfect. The perfect prayer, the perfect kneeling posture, the perfect moment. But nobody knew about the sleepless nights beforehand, numbly rehearsing over and over how to fall in a way that looked good. Luckily, fate intervened: the fanatic ritual was interrupted by an Outsider raid, and [PAWN_nameDef] escaped.\n\n&lt;color=#00FF00&gt; - "Sacrifice" participants gain a large (+35) mood bonus&lt;/color&gt;</QING_SZJP.degreeDatas.0.description>
+	<!-- EN: 盛装祭品 -->
+	<QING_SZJP.degreeDatas.0.label>Gilded Offering</QING_SZJP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的盛大献祭让所有参与者心情愉悦。 -->
+	<QING_SZJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s grand sacrifice leaves every participant in good spirits.</QING_SZJP.modExtensions.0.sacrificeEffects.0.messageText>
+</LanguageData>

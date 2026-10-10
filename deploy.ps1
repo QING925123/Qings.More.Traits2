@@ -17,11 +17,17 @@
    3. 加游戏运行检测：游戏运行时 DLL 被锁定，复制必然失败。
    4. 语言目录名规范化为 Keyed（跨平台兼容，理由见 Set-KeyedFolderCasing 注释）。
 
- 用法：
-   pwsh -File .\deploy.ps1                     # 常规部署
-   pwsh -File .\deploy.ps1 -SkipBuild          # 只同步、不编译
-   pwsh -File .\deploy.ps1 -Force              # 游戏运行中也强制部署
-   pwsh -File .\deploy.ps1 -SkipXmlNormalize   # 不改动源目录 XML 的编码
+ 用法（本机是 Windows PowerShell 5.1，未安装 PowerShell 7；下面两种宿主都能直接跑）：
+   .\deploy.ps1                                # 常规部署（在已打开的 PowerShell 窗口里执行）
+   .\deploy.ps1 -SkipBuild                     # 只同步、不编译
+   .\deploy.ps1 -Force                         # 游戏运行中也强制部署
+   .\deploy.ps1 -SkipXmlNormalize              # 不改动源目录 XML 的编码
+
+   非 PowerShell 宿主（cmd.exe、计划任务、部分 IDE 终端）里调用时：
+   powershell -NoProfile -File ".\deploy.ps1"
+
+   注意：不要写成 pwsh -File .\deploy.ps1。本机没有安装 PowerShell 7，
+   那样会直接抛 CommandNotFoundException，脚本一行都不会执行。
 
  注意：本文件必须以 UTF-8 BOM 保存。PowerShell 5.1 读取无 BOM 的 UTF-8
        脚本时会按系统 ANSI 代码页（简体中文为 GBK）解析，导致中文乱码。
@@ -182,6 +188,12 @@ function Set-XmlEncoding {
                  原脚本用两次 Get-ChildItem -Recurse 分别做「去 BOM」和「补 BOM」，
                  这里合并成单次递归遍历，少扫一遍磁盘。
 
+                 2024 修复：原实现只判断「前 3 字节是否为 BOM」，无法识别重复 BOM。
+                 一个 EF BB BF EF BB BF 开头的文件会被当成「已合规」直接跳过，
+                 结果是 XML 解析失败（前导 U+FEFF 报「根级别上的数据无效」），
+                 该语言文件的所有翻译键静默失效。现在改为统计前导 BOM 个数，
+                 语言文件强制恰好 1 个、其余 XML 强制 0 个。
+
                  说明：语言文件「必须」带 BOM 这一条，姐姐没有在原版源码里查到
                  强制依据，此处只是贯彻脚本原有的设计意图。
     #>
@@ -195,10 +207,11 @@ function Set-XmlEncoding {
         return
     }
 
-    $utf8NoBom = New-Object System.Text.UTF8Encoding $false
-    $utf8WithBom = New-Object System.Text.UTF8Encoding $true
+    # 注意：这里不再创建 UTF8Encoding 实例。BOM 的增删已改为纯字节操作，
+    # 原因是「解码 → 重新编码」流程会把疑似非 UTF-8 的 XML 内容变成替换字符。
     $bomAdded = 0
     $bomRemoved = 0
+    $dupBomFixed = 0
 
     foreach ($file in (Get-ChildItem -LiteralPath $Root -Filter '*.xml' -Recurse -File)) {
 
@@ -206,35 +219,53 @@ function Set-XmlEncoding {
         # 「ChineseSimplified (简体中文)」），通配符匹配更安全
         $isLanguageFile = $file.FullName -like '*\Languages\*'
         $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
-        $hasBom = ($bytes.Length -ge 3 -and
-                   $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
 
-        if ($isLanguageFile) {
-            # 语言文件：无 BOM 则用带 BOM 的 UTF-8 重写
-            if ($hasBom) { continue }
+        # ===== 关键修复：统计「前导 BOM 的个数」，而不是「是否存在 BOM」=====
+        # 原实现只检查前 3 个字节，于是一个双 BOM 文件（EF BB BF EF BB BF）
+        # 会被判定为「已经有 BOM」从而 continue 跳过 —— 多余的 BOM 永远修不掉，
+        # 还会被原样同步到 Steam 目录。而 XML 解析器在前导 U+FEFF 处会直接抛
+        # 「根级别上的数据无效。 第 1 行，位置 1。」，导致整个翻译文件静默失效
+        # （Verse/DefInjectionPackage.AddDataFromFile 用 try/catch 兜住，只记 loadErrors）。
+        # 因此必须循环数清个数：语言文件目标恰好 1 个，非语言文件目标 0 个。
+        $bomCount = 0
+        while ((($bomCount + 1) * 3) -le $bytes.Length -and
+               $bytes[$bomCount * 3]     -eq 0xEF -and
+               $bytes[$bomCount * 3 + 1] -eq 0xBB -and
+               $bytes[$bomCount * 3 + 2] -eq 0xBF) {
+            $bomCount++
+        }
 
-            $text = [System.IO.File]::ReadAllText($file.FullName, $utf8NoBom)
-            [System.IO.File]::WriteAllText($file.FullName, $text, $utf8WithBom)
+        $targetBomCount = if ($isLanguageFile) { 1 } else { 0 }
+        if ($bomCount -eq $targetBomCount) { continue }
+
+        # 纯字节重建：正文一个字节都不解码、不重新编码，只调整前导 BOM，
+        # 这样即使某个 XML 并非 UTF-8 也不会被替换字符破坏。
+        # 同时天然覆盖「文件恰为纯 BOM」的边界：此时 $bodyLen = 0，
+        # 不会出现原实现里 $bytes[3..2] 降序数组传给 WriteAllBytes 抛异常的问题。
+        $bodyLen = $bytes.Length - $bomCount * 3
+        $output = New-Object byte[] ($targetBomCount * 3 + $bodyLen)
+        if ($targetBomCount -eq 1) {
+            $output[0] = 0xEF; $output[1] = 0xBB; $output[2] = 0xBF
+        }
+        if ($bodyLen -gt 0) {
+            [Array]::Copy($bytes, $bomCount * 3, $output, $targetBomCount * 3, $bodyLen)
+        }
+        [System.IO.File]::WriteAllBytes($file.FullName, $output)
+
+        if ($targetBomCount -eq 1) {
             $bomAdded++
+            if ($bomCount -gt 1) {
+                $dupBomFixed++
+                Write-Host ("    [重复 BOM 已修复] {0}（原有 {1} 个 BOM）" -f $file.Name, $bomCount) -ForegroundColor Yellow
+            }
         }
         else {
-            # 非语言 XML：带 BOM 则去掉
-            if (-not $hasBom) { continue }
-
-            # 长度守卫：若文件恰好只剩 3 字节（纯 BOM），$bytes[3..2] 会生成降序数组，
-            # 传给 WriteAllBytes 会直接抛异常
-            if ($bytes.Length -le 3) {
-                $empty = New-Object byte[] 0
-                [System.IO.File]::WriteAllBytes($file.FullName, $empty)
-            }
-            else {
-                [System.IO.File]::WriteAllBytes($file.FullName, $bytes[3..($bytes.Length - 1)])
-            }
             $bomRemoved++
         }
     }
 
-    Write-Host ("[{0}] XML 规范化完成：去 BOM {1} 个，补 BOM {2} 个" -f $Label, $bomRemoved, $bomAdded) -ForegroundColor Green
+    Write-Host ("[{0}] XML 规范化完成：去 BOM {1} 个，补 BOM {2} 个（其中重复 BOM 修复 {3} 个）" -f `
+        $Label, $bomRemoved, $bomAdded, $dupBomFixed) -ForegroundColor Green
 }
 
 function Set-KeyedFolderCasing {

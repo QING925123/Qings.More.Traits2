@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     TraitDef 英文翻译（DefInjected 机制）
+	     本文件由 tools/Export-DefInjections.ps1 自动生成，可重复运行以合并新增键。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: [PAWN_nameDef]的眼底沉着一整片星海。这片星海，是[PAWN_pronoun]生于斯长于斯的摇篮，温暖而深邃。那份对星空的渴望，如同宇宙风暴穿过光年传来的低语，在宏大而静谧的声响里提醒着每一个聆听者：我们的归处，从不在这颗被重力束缚的岩块之上，而在头顶那片永恒闪烁的、深不见底的自由。\n\n‹color=#00FF00›【状态】\n - 「逐星」：「光环」殖民者意识+20%‹/color›
+				 -->
+	<QING_XHZZ.degreeDatas.0.description>[PAWN_nameDef] has a whole sea of stars settled at the bottom of {PAWN_possessive} eyes. That sea was the cradle {PAWN_pronoun} was born and raised in - warm and profound. The longing for the starry sky comes like a whisper carried across light-years by a cosmic storm, reminding every listener in that vast and silent sound: our home was never on this gravity-bound rock, but in the eternally glittering, bottomless freedom overhead.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser": "Aura" +20% colonist consciousness&lt;/color&gt;</QING_XHZZ.degreeDatas.0.description>
+	<!-- EN: 星海之子 -->
+	<QING_XHZZ.degreeDatas.0.label>Child of the Star Sea</QING_XHZZ.degreeDatas.0.label>
+	<!-- EN: 当闪耀世界陨落时，它的光并没有完全熄灭，而是散成了无数细碎的残辉“星尘”，飘散在宇宙的浩渺中。而[PAWN_nameDef]作为闪耀世界的孑遗，自认为有义务帮助收集这些遗散的闪耀世界的遗产重燃“旧世界的荣光”。这些被收集的“星尘”能够在[PAWN_pronoun]体内一点一点地重新聚拢，并强化[PAWN_nameDef]自身。\n\n‹color=#00FF00›【状态】\n - 「逐星」：「最大限伤」：3，每次拦截伤害凝出 1 点“星尘”；每 5 点“星尘”凝聚为 1 层并强化自身；星尘每 600 刻（约 10 秒）自行消散 1 点。‹/color›
+				 -->
+	<QING_YYXH.degreeDatas.0.description>When the glitter world fell, its light did not go out entirely - it scattered into countless motes of lingering radiance, "stardust", drifting through the vastness of space. As a survivor of the glitter world, [PAWN_nameDef] considers it a duty to gather these scattered remnants and rekindle "the glory of the old world". The stardust {PAWN_pronoun} collects gathers within {PAWN_possessive} body little by little, and strengthens {PAWN_pronoun}.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser": "Max damage per hit": 3. Each damage instance intercepted condenses 1 point of "stardust"; every 5 points of "stardust" form 1 stack that strengthens the pawn; stardust dissipates 1 point by itself every 600 ticks (about 10 seconds).&lt;/color&gt;</QING_YYXH.degreeDatas.0.description>
+	<!-- EN: 永耀星辉 -->
+	<QING_YYXH.degreeDatas.0.label>Everlasting Starshine</QING_YYXH.degreeDatas.0.label>
+</LanguageData>

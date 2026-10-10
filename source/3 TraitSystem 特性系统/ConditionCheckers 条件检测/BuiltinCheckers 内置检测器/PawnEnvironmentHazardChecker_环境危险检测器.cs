@@ -131,21 +131,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnEnvHazard_" + Mode.ToString();
 
-        public override string Label => Mode switch
-        {
-            EnvironmentHazardCheckMode.ExtremeTemperature => "极端温度检测",
-            EnvironmentHazardCheckMode.ToxicEnvironment => "有毒环境检测",
-            EnvironmentHazardCheckMode.InDarkness => "黑暗环境检测",
-            EnvironmentHazardCheckMode.InFireZone => "火灾区域检测",
-            EnvironmentHazardCheckMode.PoorAirQuality => "空气质量检测",
-            EnvironmentHazardCheckMode.NearDangerousCreatures => "危险生物检测",
-            EnvironmentHazardCheckMode.OutdoorsUnroofed => "室外无顶检测",
-            EnvironmentHazardCheckMode.OverallSafetyAssessment => "综合安全评估",
-            _ => "环境危险检测"
-        };
-
-        public override string Description => "检测Pawn所处环境的危险因素";
-
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;
 
         #endregion
@@ -188,17 +173,14 @@ namespace QING_Traits.ConditionCheckers
 
             if (temperature > MaxTemperature)
             {
-                context.ResultDetail = $"温度过高: {temperature:F1}°C (阈值: >{MaxTemperature}°C)";
                 return true;
             }
 
             if (temperature < MinTemperature)
             {
-                context.ResultDetail = $"温度过低: {temperature:F1}°C (阈值: <{MinTemperature}°C)";
                 return true;
             }
 
-            context.ResultDetail = $"温度正常: {temperature:F1}°C (范围: {MinTemperature}°C ~ {MaxTemperature}°C)";
             return false;
         }
 
@@ -216,19 +198,17 @@ namespace QING_Traits.ConditionCheckers
 
             if (toxicity >= ToxicityThreshold)
             {
-                string toxicityLevel = GetToxicityDescription(toxicity);
-                context.ResultDetail = $"有毒环境！毒性: {toxicity:F2} ({toxicityLevel}) (阈值: ≥{ToxicityThreshold:F2})";
+                // 原先此处调用 GetToxicityDescription 并把结果存进只赋值、从不读取的局部变量
+                // （其下游唯一的消费者 context.ResultDetail 已删除），该方法与变量一并清理
                 return true;
             }
 
             // 方法2：检查是否有毒气相关的Hediff
             if (HasToxicHediff(context.Pawn))
             {
-                context.ResultDetail = "已受到毒素影响（存在相关Hediff）";
                 return true;
             }
 
-            context.ResultDetail = $"环境毒性安全: {toxicity:F2} (阈值: ≥{ToxicityThreshold:F2})";
             return false;
         }
 
@@ -246,11 +226,9 @@ namespace QING_Traits.ConditionCheckers
 
             if (glow < LightLevelThreshold)
             {
-                context.ResultDetail = $"黑暗环境！光照度: {glow:F2} (阈值: <{LightLevelThreshold:F2})";
                 return true;
             }
 
-            context.ResultDetail = $"光照充足: {glow:F2} (阈值: ≥{LightLevelThreshold:F2})";
             return false;
         }
 
@@ -296,11 +274,9 @@ namespace QING_Traits.ConditionCheckers
             {
                 var (pos, _) = fireInfo.First();
                 float distance = Mathf.Sqrt(Mathf.Pow(pos.x - center.x, 2) + Mathf.Pow(pos.z - center.z, 2));
-                context.ResultDetail = $"在火灾区域内！距离火源: {distance:F1}格 (阈值: ≤{FireDistanceThreshold}格)";
                 return true;
             }
 
-            context.ResultDetail = $"不在火灾区域内（扫描范围: {FireDistanceThreshold}格）";
             return false;
         }
 
@@ -317,7 +293,6 @@ namespace QING_Traits.ConditionCheckers
             // 空气质量评分：1.0 = 完美，0.0 = 极差
             if (airQuality < 0.4f)
             {
-                context.ResultDetail = $"空气质量极差: {airQuality * 100:F0}%（可能有害健康）";
                 return true;
             }
 
@@ -325,12 +300,10 @@ namespace QING_Traits.ConditionCheckers
             {
                 if (!LethalOnly)
                 {
-                    context.ResultDetail = $"空气质量较差: {airQuality * 100:F0}%";
                     return true;
                 }
             }
 
-            context.ResultDetail = $"空气质量可接受: {airQuality * 100:F0}%";
             return false;
         }
 
@@ -374,11 +347,9 @@ namespace QING_Traits.ConditionCheckers
             if (dangerousCreatures.Count > 0)
             {
                 var (name, distance) = dangerousCreatures.OrderBy(d => d.distance).First();
-                context.ResultDetail = $"附近有危险生物: {name} (距离: {distance:F1}格, 阈值: ≤{CreatureDistanceThreshold}格)";
                 return true;
             }
 
-            context.ResultDetail = $"附近无危险生物（扫描范围: {CreatureDistanceThreshold}格）";
             return false;
         }
 
@@ -391,16 +362,13 @@ namespace QING_Traits.ConditionCheckers
             IntVec3 position = context.Pawn.Position;
 
             bool isOutdoors = !position.Roofed(map);
-            bool isOutdoorMap = map.Biome.isExtremeBiome || !map.gameConditionManager.ActiveConditions.Any(c => c.def?.defName?.Contains("Fog") ?? false);
 
             if (isOutdoors)
             {
-                string environmentDesc = isOutdoorMap ? "室外开放区域" : "无屋顶区域";
-                context.ResultDetail = $"处于{environmentDesc}";
+                // 原先此处有一个只赋值、从不读取的 environmentDesc 中文局部变量，已清理
                 return true;
             }
 
-            context.ResultDetail = "处于有遮蔽的区域";
             return false;
         }
 
@@ -445,23 +413,19 @@ namespace QING_Traits.ConditionCheckers
             // 判断安全性
             if (weightedScore >= 70f)
             {
-                context.ResultDetail = $"⚠️ 环境极度危险！综合评分: {weightedScore:F0}/100";
                 return true;
             }
 
             if (weightedScore >= 50f && !LethalOnly)
             {
-                context.ResultDetail = $"⚡ 环境较危险。综合评分: {weightedScore:F0}/100";
                 return true;
             }
 
             if (weightedScore >= 30f && !LethalOnly)
             {
-                context.ResultDetail = $"⚠ 环境有轻微风险。综合评分: {weightedScore:F0}/100";
                 return true;
             }
 
-            context.ResultDetail = $"✓ 环境相对安全。综合评分: {weightedScore:F0}/100";
             return false;
         }
 
@@ -510,20 +474,8 @@ namespace QING_Traits.ConditionCheckers
             }
         }
 
-        /// <summary>
-        /// 获取毒性描述文本
-        /// </summary>
-        private static string GetToxicityDescription(float toxicity)
-        {
-            return toxicity switch
-            {
-                >= 0.8f => "极度危险",
-                >= 0.6f => "高度危险",
-                >= 0.4f => "中等危险",
-                >= 0.2f => "轻微污染",
-                _ => "安全"
-            };
-        }
+        // 原 GetToxicityDescription(float) 方法只返回中文危险度分级字符串供 context.ResultDetail 使用，
+        // 全项目已无任何调用方，故一并删除
 
         /// <summary>
         /// 检查Pawn是否有毒素相关Hediff

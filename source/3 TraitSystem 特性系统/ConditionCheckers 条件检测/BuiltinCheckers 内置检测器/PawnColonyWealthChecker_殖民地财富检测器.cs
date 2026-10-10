@@ -22,10 +22,6 @@ namespace QING_Traits.ConditionCheckers
 
         public override string CheckerId => "PawnColonyWealth";
 
-        public override string Label => "殖民地财富检测";
-
-        public override string Description => "检测殖民地的总财富值是否达到指定阈值";
-
         public override CheckFrequency Frequency => CheckFrequency.Daily;
 
         public override bool OnlyColonists => true;
@@ -39,17 +35,14 @@ namespace QING_Traits.ConditionCheckers
 
             if (colonyWealth < MinWealth)
             {
-                context.ResultDetail = $"殖民地财富: {colonyWealth} (低于最小值: {MinWealth})";
                 return false;
             }
 
             if (MaxWealth >= 0 && colonyWealth > MaxWealth)
             {
-                context.ResultDetail = $"殖民地财富: {colonyWealth} (高于最大值: {MaxWealth})";
                 return false;
             }
 
-            context.ResultDetail = $"殖民地财富: {colonyWealth}";
             return true;
         }
     }

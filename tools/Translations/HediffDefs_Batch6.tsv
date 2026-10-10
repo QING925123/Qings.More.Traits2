@@ -1,0 +1,77 @@
+# 批 6：HediffDefs 4 个文件（73 条）
+#   QING_DamageTrigger(18) QING_LevelStack(14) QING_DeathEffect(20) QING_RangeCounter(21)
+# 格式：翻译键 <TAB> 英文译文  ；# 开头为注释
+
+QING_Hediff_Adrenaline.description	When the body takes serious damage, adrenaline pours out as though a gate had opened. The heart races, blood vessels constrict, and oxygen use in the blood spikes to its limit - wounds heal far faster than usual.\nTaking 20-50 damage triggers "Adrenaline": pain is ignored and fatigue is reduced.
+QING_Hediff_Adrenaline.label	Adrenaline
+QING_Hediff_FlameReborn.description	Fire brings not pain, but ecstasy - and rebirth. (Fire weapon damage)
+QING_Hediff_FlameReborn.label	Flame Rebirth
+QING_Hediff_Fortitude.description	A strong character and an unyielding will - staying firm and brave in the face of hardship and pressure.
+QING_Hediff_Fortitude.label	Fortitude
+QING_Hediff_Ironmane.description	Sharp spines grow from the body; any enemy who dares attack you is stabbed by them.
+QING_Hediff_Ironmane.label	Iron Bristles
+QING_Hediff_LambsBlood.description	Special blood from a boomalope. When struck by a heavy blow, it detonates a small explosion centred on the bearer while sending them into a rage.
+QING_Hediff_LambsBlood.label	Lamb's Blood
+QING_Hediff_PayloadCrystal.description	The payload crystal releases nanomaterials when it cracks; on injury it immediately restores 15 health, automatically tends the wound, and leaves the bearer weakened for a short time.
+QING_Hediff_PayloadCrystal.label	Payload Crystal
+QING_Hediff_PhaseSegregation.description	A subcutaneous nano phase-field generator stands by. When a single hit exceeds 15 damage, the system automatically activates its repair protocol. On top of that, every 1 point of extra damage taken extends the duration of "Segregation Repair" by 1s.
+QING_Hediff_PhaseSegregation.label	Phase Segregation
+QING_Hediff_SoulArmor.description	Psychic runes across the body form an invisible barrier pact. When a single hit exceeds 20 damage, the runes tear open the void of their own accord and summon a blood soul shield. The pact's power is waning - the remaining charges are carved into this person's bones, and each trigger comes with the sound of a rib cracking.
+QING_Hediff_SoulArmor.label	Soul-Forged Armour
+QING_Hediff_VenomGland.description	A gland holding a special toxin; any enemy who attacks you is gradually eroded by the poison.
+QING_Hediff_VenomGland.label	Venom Gland
+QING_Hediff_CombatFocus.description	Sustained firefights put [PAWN_nameDef] into a state of intense focus, making every shot more precise. Only after leaving combat for a while does the focus slowly fade.
+QING_Hediff_CombatFocus.label	Combat Focus
+QING_Hediff_CurveGrowth.description	[PAWN_nameDef]'s strength does not rise in steps but swells smoothly like a tide. The closer to the limit, the harder each fraction of growth becomes.
+QING_Hediff_CurveGrowth.label	Curve Growth
+QING_Hediff_FormulaGrowth.description	As experience accumulates, [PAWN_nameDef]'s combat instinct awakens exponentially - though each layer yields slightly less than the one before, levelling off in the end.
+QING_Hediff_FormulaGrowth.label	Formula Growth
+QING_Hediff_Stardust.description	Scattered stardust slowly gathers within the body; every 5 points accumulated condenses into 1 layer, each layer strengthening the host. At layer 3 the host additionally gains a charge of "Lethal Dodge"; at layer 5, roughly 10 points of damage immunity. Stardust also dissipates on its own over time.
+QING_Hediff_Stardust.label	Stardust
+QING_Hediff_Stardust.stages.0.label	Stardust Gathering - None
+QING_Hediff_Stardust.stages.1.label	Stardust Gathering - I
+QING_Hediff_Stardust.stages.2.label	Stardust Gathering - II
+QING_Hediff_Stardust.stages.3.label	Stardust Gathering - III
+QING_Hediff_Stardust.stages.4.label	Stardust Gathering - IV
+QING_Hediff_Stardust.stages.5.label	Stardust Gathering - V (Full)
+QING_Hediff_CorpseRiseResurrect.description	Revives on the spot about 2 seconds after death, leaving no lasting effects.\n\n(Uses core content only; no DLC required.)
+QING_Hediff_CorpseRiseResurrect.label	Not Meant to Die
+QING_Hediff_CorpseRiseShambler.description	About 3 seconds after death, the corpse twitches back to its feet and wanders as a shambler.\n\n(Requires the Anomaly DLC; if not enabled this effect silently does nothing and raises no error.)
+QING_Hediff_CorpseRiseShambler.label	Reanimation: Shambler
+QING_Hediff_CrossRewardDeath.description	A demonstration hediff showing the generic reward system's cross-component capability: on death it drops supplies, raises faction goodwill, and calls down a rain of mourning.
+QING_Hediff_CrossRewardDeath.label	Hero's Bequest
+QING_Hediff_DeathWish.description	On death, grants a wide-area inspiration to allies, raising their morale.
+QING_Hediff_DeathWish.label	Death Wish
+QING_Hediff_DivideFleshbeast.description	On death the body bursts apart, and several fleshbeasts crawl out of the remains. They belong to no human faction and bite whatever they see.\n\n(If the Anomaly DLC is not enabled this effect silently does nothing and raises no error.)
+QING_Hediff_DivideFleshbeast.label	Divide: Fleshbeasts
+QING_Hediff_DivideHostileRats.description	On death the body bursts apart and becomes 10 rats of a hostile faction that scatter in all directions, attacking anything in sight.\n\n(Uses core content only; no DLC required.)
+QING_Hediff_DivideHostileRats.label	Corpse Split: Rats
+QING_Hediff_Martyrdom_HighExplosion.description	On death, a violent explosion deals damage in a 2.5-tile radius.
+QING_Hediff_Martyrdom_HighExplosion.label	Martyrdom: High Explosive
+QING_Hediff_Martyrdom_PoisonExplosion.description	On death, a toxic explosion deals low-tier damage in a 5-tile radius and releases poison gas.
+QING_Hediff_Martyrdom_PoisonExplosion.label	Martyrdom: Toxic
+QING_Hediff_ParasiteOutbreak.description	The parasites inside the host breed wildly once the host dies, bursting out of the corpse in a lethal cloud of spores. On death, spreads muscle parasites to characters within a 3.5-tile radius.
+QING_Hediff_ParasiteOutbreak.label	Parasite Outbreak
+XunBao.description	On death, an explosion deals damage in a 4.5-tile radius.
+XunBao.label	Martyrdom
+QING_Hediff_AllyGuard.description	For every comrade fighting side by side with [PAWN_nameDef], [PAWN_possessive] assault grows one degree sharper. [PAWN_pronoun] always remembers that [PAWN_pronoun] has never fought alone.
+QING_Hediff_AllyGuard.label	Comrade: Support
+QING_Hediff_LoneArmy.description	Hostility comes as a tide; I answer as a flood.\n\n<color=#00FF00>Within 10 tiles, every 3 enemies raises one level.</color>
+QING_Hediff_LoneArmy.label	Lone Army
+QING_Hediff_LoneArmy.stages.0.label	Battle Spirit Rising - I
+QING_Hediff_LoneArmy.stages.1.label	Battle Spirit Rising - II
+QING_Hediff_LoneArmy.stages.2.label	Battle Spirit Rising - III
+QING_Hediff_LoneArmy.stages.3.label	Battle Spirit Rising - IV
+QING_Hediff_LoneArmy.stages.4.label	Battle Spirit Rising - V
+QING_Hediff_LoneArmy.stages.5.label	Battle Spirit Rising - VI (Full)
+QING_Hediff_Phalanx.description	When eight comrades gather around, [PAWN_nameDef] can feel the breath and rhythm of the whole formation. Every strike [PAWN_pronoun] makes beats in time with the phalanx.
+QING_Hediff_Phalanx.label	Phalanx: Command
+QING_Hediff_RealmDeath.description	All around me is the twilight glow of a dying sun...\n\n<color=#00FF00>Within 30 tiles, every 5 corpses raises one level.</color>
+QING_Hediff_RealmDeath.label	Realm of Death
+QING_Hediff_RealmDeath.stages.0.label	Death Realm - I
+QING_Hediff_RealmDeath.stages.1.label	Death Realm - II
+QING_Hediff_RealmDeath.stages.2.label	Death Realm - III
+QING_Hediff_RealmDeath.stages.3.label	Death Realm - IV
+QING_Hediff_RealmDeath.stages.4.label	Death Realm - V (Final)
+QING_Hediff_SoulFerry.description	"Revere death; let life be the mourning rite."\n\n<color=#00FF00>Within 30 tiles, each corpse grants 1% consciousness, diminishing with each one.</color>
+QING_Hediff_SoulFerry.label	Soul Ferry

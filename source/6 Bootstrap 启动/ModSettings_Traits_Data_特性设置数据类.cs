@@ -37,5 +37,11 @@ namespace QING_Traits
         /// 特性来源列表
         /// </summary>
         private static List<string> modSources;
+        /// <summary>
+        /// 构建 allRows 缓存时对应的语言目录名。
+        /// 切换语言时原版会重新加载 Def（特性标签被重新翻译），
+        /// 但 allRows 是静态缓存不会自动刷新，需借此字段检测语言变化并触发重建。
+        /// </summary>
+        private static string allRowsLangFolder;
     }
 }

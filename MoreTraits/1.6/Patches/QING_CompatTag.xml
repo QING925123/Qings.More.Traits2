@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<!--
+		特性兼容标签统一声明补丁
+		用途：给所有「按 DLC 解锁」的本模组特性自动挂上 CompatTagExtension，
+		      由 TraitCompatTagInjector 在运行时统一追加「解锁于：XXX」标签，
+		      从而无需在每个 TraitDef 的 description 里手写该行。
+		原理：本文件的 TraitDef 均带有 MayRequire="Ludeon.RimWorld.XXX"，
+		      而补丁在 MayRequire 过滤之前生效，故可按 @MayRequire 属性批量匹配。
+		      当对应 DLC 未安装时，该 Def 会被原版过滤掉，标签自然不显示。
+	-->
+
+	<!-- 异象 DLC -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/TraitDef[@MayRequire='Ludeon.RimWorld.Anomaly'][starts-with(defName,'QING_')]</xpath>
+		<value>
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>Anomaly</tagGroup>
+				<colorHex>CC2233</colorHex>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 皇权 DLC -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/TraitDef[@MayRequire='Ludeon.RimWorld.Royalty'][starts-with(defName,'QING_')]</xpath>
+		<value>
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>Royalty</tagGroup>
+				<colorHex>D4AF37</colorHex>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 生物科技 DLC -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/TraitDef[@MayRequire='Ludeon.RimWorld.Biotech'][starts-with(defName,'QING_')]</xpath>
+		<value>
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>Biotech</tagGroup>
+				<colorHex>2A7FFF</colorHex>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 文化 DLC -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/TraitDef[@MayRequire='Ludeon.RimWorld.Ideology'][starts-with(defName,'QING_')]</xpath>
+		<value>
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>Ideology</tagGroup>
+				<colorHex>8B3A8B</colorHex>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 奥德赛 DLC -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/TraitDef[@MayRequire='Ludeon.RimWorld.Odyssey'][starts-with(defName,'QING_')]</xpath>
+		<value>
+			<li Class="QING_Traits.CompatTagExtension">
+				<tagGroup>Odyssey</tagGroup>
+				<colorHex>6CB4EE</colorHex>
+			</li>
+		</value>
+	</Operation>
+</Patch>
