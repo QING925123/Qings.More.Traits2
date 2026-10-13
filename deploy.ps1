@@ -271,11 +271,11 @@ function Set-XmlEncoding {
 function Set-KeyedFolderCasing {
     <#
     .SYNOPSIS  把 Mod 语言目录里的 keyed 统一改名为 Keyed。
-    .DESCRIPTION 依据 1.6 原版源码（已核对）：
+    .DESCRIPTION 依据 1.7 原版源码（已核对）：
                    Verse.LoadedLanguage.LoadData() 调用 GetDirectory("Keyed")，
-                   RimWorld.IO.FilesystemDirectory.GetDirectory() 的实现是
-                   new FilesystemDirectory(Path.Combine(FullPath, directoryName))，
-                   Exists 走 DirectoryInfo.Exists。
+                   再用 directory.Exists 判断存在后才加载。
+                   注：1.6 与 1.7 都用 RimWorld.IO.VirtualDirectory 抽象（实体类为
+                   FilesystemDirectory / TarDirectory，两个版本里都仍然存在）。
                  Windows/NTFS 大小写不敏感，小写 keyed 依然能加载；
                  Linux / macOS 大小写敏感，Exists 为 false 会让整份翻译被静默跳过
                  （原版代码里 if (directory.Exists) 不成立就直接返回，连报错都没有）。
@@ -379,7 +379,7 @@ else {
 # 会被当成一个普通位置参数传入，导致命名参数缺失（PowerShell 5.1 会直接报错）。
 $mainAssemblyArgs = @{
     SourceFile    = Join-Path $devPath 'source\bin\Release\QING_Traits.dll'
-    DestDirectory = Join-Path $devPath 'MoreTraits\1.6\Assemblies'
+    DestDirectory = Join-Path $devPath 'MoreTraits\1.7\Assemblies'
     Label         = 'MoreTraits'
 }
 Copy-ModAssembly @mainAssemblyArgs

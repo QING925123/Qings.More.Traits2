@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits Action Lock System - English Translation
+	      =================================================================-->
+
+	<!-- === Reason shown when the draft button is disabled (button tooltip + message log) === -->
+	<!-- {0} = pawn short name; vanilla prepends "Disabled: " automatically -->
+	<QING_ActionLock_EatingDraftDisabled>{0} is eating and cannot be drafted.</QING_ActionLock_EatingDraftDisabled>
+</LanguageData>

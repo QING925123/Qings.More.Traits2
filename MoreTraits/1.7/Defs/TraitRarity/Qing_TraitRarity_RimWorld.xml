@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<!-- 异常特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_UR</defName>
+		<rarity>UR</rarity>
+		<traitDefNames>
+			
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 传说特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_SSR</defName>
+		<rarity>SSR</rarity>
+		<traitDefNames>
+			
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 史诗特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_SR</defName>
+		<rarity>SR</rarity>
+		<traitDefNames>
+			<li>Bloodlust</li>
+			<!-- 嗜血 -->
+			<li>Tough</li>
+			<!-- 坚韧 -->
+			<li>FastLearner</li>
+			<!-- 速学者 -->
+			<li>GreatMemory</li>
+			<!-- 过目不忘 -->
+			<li>Psychopath</li>
+			<!-- 心理变态 -->
+			<li>TorturedArtist</li>
+			<!-- 崩溃艺术家 -->
+			<li>Transhumanist</li>
+			<!-- 超人主义 -->
+			<li>Industriousness_2</li>
+			<!-- 工作狂 -->
+			<li>Neurotic_2</li>
+			<!-- 严重神经质 -->
+			<li>PsychicSensitivity_2</li>
+			<!-- 心灵过敏 -->
+			<li>PsychicSensitivity_-2</li>
+			<!-- 心灵失聪 -->
+            <li>ShootingAccuracy:-1</li>
+			<!-- 乱开枪 -->
+			<li>Nerves_2</li>
+			<!-- 意志如钢 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 稀有特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_R</defName>
+		<rarity>R</rarity>
+		<traitDefNames>
+
+			
+			<li>ShootingAccuracy:1</li>
+			<!-- 冷枪手（degree 1 = careful shooter） -->
+			<li>Ascetic</li>
+			<!-- 苦行者 -->
+			<li>Brawler</li>
+			<!-- 格斗者 -->
+			<li>Cannibal</li>
+			<!-- 食人者 -->
+			<li>Masochist</li>
+			<!-- 受虐狂 -->
+			<li>NightOwl</li>
+			<!-- 夜猫子 -->
+			<li>Nimble</li>
+			<!-- 敏捷 -->
+			<li>QuickSleeper</li>
+			<!-- 高效睡眠 -->
+			<li>TooSmart</li>
+			<!-- 聪明过人 -->
+			<li>Undergrounder</li>
+			<!-- 穴居者 -->
+			<li>Beauty_2</li>
+			<!-- 沉鱼落雁 -->
+			<li>DrugDesire_1</li>
+			<!-- 成瘾品爱好 -->
+			<li>Immunity</li>
+			<!-- 超免疫者 -->
+			<li>Industriousness_1</li>
+			<!-- 工作勤奋 -->
+			<li>NaturalMood_2</li>
+			<!-- 乐天派 -->
+			<li>Nerves_1</li>
+			<!-- 意志坚定 -->
+			<li>Neurotic_1</li>
+			<!-- 神经质 -->
+			<li>PsychicSensitivity_1</li>
+			<!-- 心灵敏感 -->
+			<li>SpeedOffset_2</li>
+			<!-- 疾步如飞 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 普通特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_N</defName>
+		<rarity>N</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Biotech">Recluse</li>
+			<!-- 隐居者 -->
+			<li>Abrasive</li>
+			<!-- 直来直去 -->
+			<li>Asexual</li>
+			<!-- 无性恋 -->
+			<li>Bisexual</li>
+			<!-- 双性恋 -->
+			<li>Gay</li>
+			<!-- 同性恋 -->
+			<li>Kind</li>
+			<!-- 善良 -->
+			<li>Beauty_1</li>
+			<!-- 俊俏 -->
+			<li>DrugDesire_-1</li>
+			<!-- 成瘾品厌恶 -->
+			<li>NaturalMood_1</li>
+			<!-- 乐观 -->
+			<li>Nerves_-1</li>
+			<!-- 意志坚定 -->
+			<li>PsychicSensitivity_-1</li>
+			<!-- 心灵迟钝 -->
+			<li>SpeedOffset_1</li>
+			<!-- 疾行者 -->
+			<li>BodyPurist</li>
+			<!-- 纯粹主义 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!-- 劣等特性 -->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>RimWorld_RarityList_B</defName>
+		<rarity>B</rarity>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Biotech">Delicate</li>
+			<!-- 脆弱 -->
+			<li>AnnoyingVoice</li>
+			<!-- 烦人的声音 -->
+			<li>CreepyBreathing</li>
+			<!-- 恶心的呼吸声 -->
+			<li>DislikesMen</li>
+			<!-- 厌恶男性 -->
+			<li>DislikesWomen</li>
+			<!-- 厌恶女性 -->
+			<li>Gourmand</li>
+			<!-- 贪食者 -->
+			<li>Greedy</li>
+			<!-- 贪心 -->
+			<li>Jealous</li>
+			<!-- 妒忌 -->
+			<li>Nudist</li>
+			<!-- 裸体主义 -->
+			<li>Pyromaniac</li>
+			<!-- 纵火狂 -->
+			<li>SlowLearner</li>
+			<!-- 脑子慢 -->
+			<li>Wimp</li>
+			<!-- 懦弱 -->
+			<li>Beauty_-1</li>
+			<!-- 丑陋 -->
+			<li>Beauty_-2</li>
+			<!-- 丑绝人寰 -->
+			<li>DrugDesire_2</li>
+			<!-- 成瘾品痴迷 -->
+			<li>Immunity_-1</li>
+			<!-- 体弱多病 -->
+			<li>Industriousness_-1</li>
+			<!-- 工作怠惰 -->
+			<li>Industriousness_-2</li>
+			<!-- 工作懒惰 -->
+			<li>NaturalMood_-1</li>
+			<!-- 悲观 -->
+			<li>NaturalMood_-2</li>
+			<!-- 抑郁症 -->
+			<li>Nerves_-1</li>
+			<!-- 意志紧张 -->
+			<li>Nerves_-2</li>
+			<!-- 意志动荡 -->
+			<li>SpeedOffset_-1</li>
+			<!-- 慢性子 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<!--============================== Anomaly特性 ==============================-->
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_SSR</defName>
+		<rarity>SSR</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">PerfectMemory</li>
+			<!-- 博闻强识 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
+			<!-- 极致体能 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_SR</defName>
+		<rarity>SR</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Joyous</li>
+			<!-- 开心果 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_R</defName>
+		<rarity>R</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Occultist</li>
+			<!-- 神秘学者 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
+		<defName>Anomaly_RarityList_N</defName>
+		<rarity>N</rarity>
+		<applyCommonality>false</applyCommonality>
+		<traitDefNames>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">Disturbing</li>
+			<!-- 怪诞不经 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">VoidFascination</li>
+			<!-- 痴迷虚空 -->
+		</traitDefNames>
+	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
+</Defs>

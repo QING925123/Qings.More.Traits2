@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	QING_EventDef 事件触发框架 —— 配置模板
+	================================================================================
+	这是"因 XX 而获得特性/奖励"事件的 Def 配置模板。
+	实际事件触发点由代码侧的事件补丁（source/EventSystem/EventPatches/ 文件夹）提供，
+	事件补丁调用 Qing_EventTriggerCenter.TryTrigger(pawn, key) 时，
+	会按本文件的 key 匹配 QING_EventDef 并发放 rewards 奖励。
+
+	【当前实装事件】（2026-08-13，共 5 个）
+	  1. QING.Event.Marriage     - 结婚：新郎新娘各 50% 获得随机特性（每人一生一次）
+	  2. QING.Event.FamilyDied   - 亲人离世：在世者 5% 获得随机特性（每人一生一次）
+	  3. QING.Event.Birth        - 顺利分娩：实际分娩者 100% 获得随机特性（每人一生一次，需 Biotech；不分性别，肉仆等也可触发）
+	  4. QING.Event.Resurrected  - 死而复生：20% 概率获得随机特性（每人一生一次）
+	  5. QING.Event.KnightTitle  - 首次受封骑士：100% 获得随机特性（每人一生一次，需 Royalty）
+	       ※ 该事件无节点实例：由 Patch_职位晋升钩子 监听 OnPostTitleChanged 直接 TryTrigger
+
+	  ※【触发对象限制】所有事件仅对玩家派系的自由殖民者触发
+	      （IsFreeColonist 判定，NPC/访客/盟友/奴隶/囚犯一律不触发，不弹窗）
+	      过滤在 Qing_EventTriggerCenter.TryTrigger 中央统一执行（2026-08-19 新增）
+
+	【字段说明】
+	key                 string      - 事件唯一标识，必须与代码中 TryTrigger 传入的 key 一致
+	                                   约定格式：QING.Event.事件名
+	enabled             bool        - 总开关，false 时该事件完全禁用 [true]
+	requiredDlc         string      - 所需 DLC 包名（短名，如 Biotech/Royalty/Ideology/Anomaly/Odyssey，
+	                                   或完整 packageId）；为空=不限制。
+	                                   触发中心在概率判定前拦截，DLC 未激活则事件不触发
+	chance              float       - 触发概率 0~1 [1]
+	cooldownTicks       int         - 冷却（tick），-1=无冷却；1天=60000，半天=30000 [-1]
+	oncePerPawn         bool        - 每人一生一次 [false]
+	rewards             List        - 奖励配置列表，桥接 QING_TraitRewardExecutor 通用奖励执行器
+	                                  每个奖励的 target 决定作用对象：
+	                                    Self             - 触发的小人自身
+	                                    Organizer        - 发起者
+	                                    AllParticipants  - 触发者+发起者
+	                                    AllColonists     - 地图全部自由殖民者
+	                                    NearbyEnemies/Allies/Pawns - 范围内目标
+	                                  支持所有已注册奖励类型（Hediff/Mood/TraitGive/TraitRemove/
+	                                  GeneGive/GeneRandom/技能/灵感/荣誉/治疗/血源质/物品/事件 等），
+	                                  新事件只需在 rewards 里堆叠不同奖励类型即可。
+
+	【特性三选一配置】（可选；启用后替代 rewards，走"信封 → 三选一弹窗"流程）
+	useTraitChoices     bool        - 启用特性三选一 [false]
+	traitChoicesCount   int         - 弹窗候选特性数量（默认3=三选一）[3]
+	choiceOnlyQINGTraits bool       - true=只抽 QING_ 前缀特性；false=全游戏特性 [false]
+	choiceTraitPool     List        - 候选特性白名单（可选）：只从该列表抽候选；
+	                                  留空=不限制。例：<choiceTraitPool><li>Tough</li><li>QING_XXX</li></choiceTraitPool>
+	choiceAllowCancel   bool        - true=取消后信封保留可稍后再选；false=必须选择 [true]
+	choiceTitle         string      - 信封标题【直接文本】（默认中文写在本文件）
+	choiceText          string      - 信封正文【直接文本】（默认中文，语言美化文案）
+	                                  ※ 文案默认中文直接写在本 Def 中；英文翻译通过
+	                                    Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖。
+	                                    占位符：{PAWN_nameDef}/{PAWN_label}
+	                                  ※ "请选择其中一种特质"类选择提示为通用文案（弹窗统一显示），
+	                                    无需在此配置，也不要写进 choiceText（随机模式会出戏）
+
+	【触发节点配置】（QING_EventTriggerNodeDef：触发点 → 事件 的绑定）
+	nodeType             enum        - 触发点类型（代码预置）：Birth / Resurrected
+	eventKey             string      - 关联的事件 key（对应 QING_EventDef.key）
+	enabled              bool        - 节点总开关 [true]
+	requirePlayerFaction bool        - 只对玩家派系角色触发（敌人/访客/盟友不触发）[true]
+	genderFilter         Gender?     - 目标性别过滤：Male/Female；不写=不过滤
+	                                   （过滤逻辑在代码中判断，未来可扩展更多条件字段）
+
+	【通知配置】（可选；普通 rewards 流程用，仍为翻译 key）
+	messageText         string      - 浮动消息翻译 key，支持 {PAWN_nameDef}/{PAWN_label} 等命名占位符
+	letterTitleKey      string      - 信函标题翻译 key（Keyed 文件中定义）
+	letterTextKey       string      - 信函正文翻译 key
+	messageType         string      - 消息类型：Positive / Negative / Warning / Neutral [Neutral]
+
+	【未来新增事件步骤】（优先节点模式，无需写代码）
+	1. 在本文件添加 QING_EventTriggerNodeDef 节点实例（nodeType + eventKey + 过滤条件），
+	   绑定触发点到事件
+	2. 添加 QING_EventDef 事件定义（chance/useTraitChoices/rewards/文案）
+	3. 文案（label/description/choiceTitle/choiceText）默认中文直接写在本 Def 中；
+	   英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 中覆盖对应 Def 字段
+	4. 执行 deploy.ps1 生效
+	※ 仅当遇到全新触发点（预置节点未覆盖）时，才需要在 source/EventSystem/EventPatches/
+	   （或 Patch_职位晋升钩子 等现有钩子）中写新补丁
+	================================================================================
+-->
+<Defs>
+
+	<!-- ============================================================
+	     LetterDef：特性三选一事件信（QING_EventTraitLetter）
+	     自定义信件类，支持延迟打开（留在信件列表）→ 点开弹三选一弹窗
+	     颜色取原版 PositiveEvent 蓝色调
+	     ============================================================ -->
+	<LetterDef>
+		<defName>QING_EventTraitLetter</defName>
+		<letterClass>QING_Traits.EventSystem.QING_EventTraitLetter</letterClass>
+		<color>(120, 176, 216)</color>
+		<flashColor>(106, 179, 231)</flashColor>
+		<flashInterval>90</flashInterval>
+		<arriveSound>LetterArrive_Good</arriveSound>
+	</LetterDef>
+
+	<!-- ============================================================
+	     触发节点：婚礼完成 → 绑定"结婚"事件（新郎新娘各判定一次）
+	     节点类型由代码预置（PatchManager_EventTriggerNodes）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_Marriage</defName>
+		<nodeType>Marriage</nodeType>
+		<eventKey>QING.Event.Marriage</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     结婚事件
+	     - 婚礼完成后新郎新娘各判定一次
+	     - chance=0.5：50% 几率触发
+	     - oncePerPawn：每人一生一次
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机特性
+	     - choiceOnlyQINGTraits=false：候选范围为全游戏特性（含原版）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_Marriage</defName>
+		<key>QING.Event.Marriage</key>
+		<label>结婚</label>
+		<description>婚礼后性格转变：50%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.5</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceOnlyQINGTraits>false</choiceOnlyQINGTraits>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>婚姻改变了{PAWN_nameDef}</choiceTitle>
+		<choiceText>新婚燕尔，生活翻开了新的一页。在婚姻的滋养下，{PAWN_nameDef} 感觉到自己的性格正在悄然转变。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     触发节点：顺利分娩 → 绑定"初为人母"事件
+	     节点类型由代码预置（PatchManager_EventTriggerNodes.NodePatch_Birth，需 Biotech DLC）
+	     ※ 不配 genderFilter：触发对象是"实际分娩者"（birther）——
+	       普通分娩为怀孕母亲；肉仆等"活体容器"特性不分性别，男性也可分娩。
+	       父亲不参与触发，不会获得特性。
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_Birth</defName>
+		<nodeType>Birth</nodeType>
+		<eventKey>QING.Event.Birth</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     初为人母事件
+	     - 顺利分娩后实际分娩者（birther）判定一次
+	     - chance=1：100% 触发
+	     - oncePerPawn：每人一生一次
+	     - requiredDlc=Biotech：未激活生物科技 DLC 时事件不触发
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机 QING 特性
+	     - choiceOnlyQINGTraits=true：候选范围仅 QING_ 前缀特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_Birth</defName>
+		<key>QING.Event.Birth</key>
+		<label>初为人母</label>
+		<description>顺利分娩后性格变化：母亲100%触发，信封三选一获得随机特性（每人一生一次，需生物科技DLC）</description>
+		<requiredDlc>Biotech</requiredDlc>
+		<chance>1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>新生改变了{PAWN_nameDef}</choiceTitle>
+		<choiceText>孩子响亮的啼哭穿透产房。{PAWN_nameDef} 抱着这个小小的生命，感觉自己的心被什么悄悄重塑了。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     触发节点：被复活 → 绑定"死而复生"事件
+	     触发源：PatchManager_Kill 的 Pawn_Resurrected_Patch 监听
+	       Pawn_HealthTracker.Notify_Resurrected（原版所有复活路径的统一回调）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_Resurrected</defName>
+		<nodeType>Resurrected</nodeType>
+		<eventKey>QING.Event.Resurrected</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     死而复生事件
+	     - 复活仪式完成后被复活者判定一次
+	     - chance=0.2：20% 几率触发
+	     - oncePerPawn：每人一生一次
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机 QING 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_Resurrected</defName>
+		<key>QING.Event.Resurrected</key>
+		<label>死而复生</label>
+		<description>死而复生的体验改变性格：20%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.2</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>生死之间改变了{PAWN_nameDef}</choiceTitle>
+		<choiceText>再一次睁开眼，{PAWN_nameDef} 说不清自己在生死之间看到了什么，只觉得有些东西从此不一样了。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     首次受封骑士事件（无节点实例，由职位晋升钩子直接触发）
+	     - 触发源：Patch_职位晋升钩子 监听 Pawn_RoyaltyTracker.OnPostTitleChanged，
+	       当"此前无爵位（或更低）→ 新爵位为 Knight"时调
+	       Qing_EventTriggerCenter.TryTrigger(pawn, "QING.Event.KnightTitle")
+	     - chance=1：100% 触发
+	     - oncePerPawn：每人一生一次
+	     - requiredDlc=Royalty：未激活皇权 DLC 时事件不触发
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机 QING 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_KnightTitle</defName>
+		<key>QING.Event.KnightTitle</key>
+		<label>受封骑士</label>
+		<description>首次受封骑士后性格变化：100%触发，信封三选一获得随机特性（每人一生一次，需皇权DLC）</description>
+		<requiredDlc>Royalty</requiredDlc>
+		<chance>1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>骑士爵位改变了{PAWN_nameDef}</choiceTitle>
+		<choiceText>圣物加身的那一刻，{PAWN_nameDef} 听见帝国的高呼。从今往后，{PAWN_pronoun} 不再只是自己，还是一名帝国的骑士。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     触发节点：亲属死亡 → 绑定"亲人离世"事件
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_FamilyDied</defName>
+		<nodeType>FamilyMemberDied</nodeType>
+		<eventKey>QING.Event.FamilyDied</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     亲人离世事件
+	     - 亲属死亡时在世者判定一次（仅亲缘死亡思想，好感度≥20）
+	     - chance=0.05：5% 几率触发
+	     - oncePerPawn：每人一生一次
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机特性
+	     - choiceOnlyQINGTraits=false：候选范围为全游戏特性（含原版）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_FamilyDied</defName>
+		<key>QING.Event.FamilyDied</key>
+		<label>亲人离世</label>
+		<description>亲人离世后性格变化：5%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.05</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceOnlyQINGTraits>false</choiceOnlyQINGTraits>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>亲人的离世改变了{PAWN_nameDef}</choiceTitle>
+		<choiceText>至亲的离世让{PAWN_nameDef} 深受打击。悲痛过后，性格也在不知不觉中发生了转变。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+</Defs>

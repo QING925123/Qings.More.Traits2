@@ -529,4 +529,36 @@
 			</li>
 		</modExtensions>
 	-->
+	<!--
+		================================================================================
+		ModExtension_QING_ActionLock 行为锁
+		================================================================================
+		持有该特性的角色在指定"行为"进行期间，玩家无法对其下达指定"指令"。
+		目前支持：进食期间禁止征召（征召按钮变灰，tooltip 与消息栏显示原因）。
+
+		【配置参数】
+		locks                 list   - 行为锁清单，可配置多条
+		  lockType            enum   - 锁定的指令类型 [DraftBlock]
+		    可选值：DraftBlock(禁止征召)
+		  target              enum   - 触发锁定的行为 [Eating]
+		    可选值：Eating(进食)  注：整个进食行为期间都算，含取餐途中
+		  foodOnly            bool   - 只认正经吃饭 [true]
+		    true  = 排除药物、尸体、输血包等非食物摄取
+		    false = 任何进食行为全程都算
+		  messageKey          string - 自定义提示文案key，留空则使用默认key
+		    QING_ActionLock_EatingDraftDisabled
+
+		完整配置示例（进食期间禁止征召）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_QING_ActionLock">
+				<locks>
+					<li>
+						<lockType>DraftBlock</lockType>
+						<target>Eating</target>
+						<foodOnly>true</foodOnly>
+					</li>
+				</locks>
+			</li>
+		</modExtensions>
+	-->
 </Defs>

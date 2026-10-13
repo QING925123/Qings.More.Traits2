@@ -286,4 +286,39 @@
 		</TraitDef>
 
 
+	<!--==============================================================  嗜杀  ==============================================================-->
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_SS</defName>
+		<degreeDatas>
+			<li>
+				<label>嗜杀</label>
+				<description>[PAWN_nameDef]的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀敌人恢复生命值。\n - 获得「杀戮欲」需求，只能靠杀戮维系\n - 仅近战击杀可以填满它\n - 杀戮欲低于 30% 时，额外承受 -4 ~ -18 的心情惩罚&lt;/color&gt;</description>
+				<enablesNeeds>
+					<li>KillThirst</li>
+					<!-- 原版「杀戮欲」需求（生物科技 DLC 自带，默认只对带杀戮欲基因者开放） -->
+				</enablesNeeds>
+        <statOffsets>
+					<MeleeHitChance>0.1</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!-- 近战伤害倍率 -->
+					<IncomingDamageFactor>1.15</IncomingDamageFactor>
+					<!-- 承伤系数 -->
+				</statFactors>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置：挂载「击杀计数 + 回血」的常驻健康状态组件 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_KillUrge</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
 	</Defs>

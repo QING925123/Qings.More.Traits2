@@ -15,9 +15,10 @@
     <defName>QING_Quest_ProtectVIP</defName>
     <label>保护&lt;color=#FFA500&gt;贵宾&lt;/color&gt;</label>
     <description>接待一名身怀传说(SSR)级特性、暂不属于你阵营的贵宾，在对方休整期间抵挡其仇家发起的定制敌袭。贵宾到期后有一定概率加入你的殖民地；即便不加入，也会在离开后空投一份丰厚谢礼。</description>
-    <rootSelectionWeight>0.5</rootSelectionWeight>
-    <rootMinPoints>250</rootMinPoints>
-    <defaultChallengeRating>3</defaultChallengeRating>
+    <!-- 触发概率与 SSR 级任务（QING_Quest_GiftedPrisoner_SSR）一致 -->
+    <rootSelectionWeight>0.1</rootSelectionWeight>
+    <rootMinPoints>400</rootMinPoints>
+    <defaultChallengeRating>4</defaultChallengeRating>
     <expireDaysRange>4~8</expireDaysRange>
 
     <questNameRules>
@@ -66,9 +67,19 @@
           <stayDays>8~15</stayDays>
           <firstWaveDelayDays>2~3</firstWaveDelayDays>
           <waveIntervalDays>2~4</waveIntervalDays>
+          <!-- 敌袭整体点数倍率：每波实际点数 = 叙事者威胁点数 × 本倍率 × 队伍 pointsFactor，用于把强度提到 4 星以上 -->
+          <pointMultiplier>1.5</pointMultiplier>
+          <!-- 实际出场的波次数：从下方 waveTeams 池中随机抽取「互不相同」的 N 支队伍，
+               因此各局的两波敌人构成不同、但强度对等（均按点数制生成） -->
+          <waveCount>2</waveCount>
           <waveTeams>
             <li>QING_GuardTeam_Martyr</li>
             <li>QING_GuardTeam_Sniper</li>
+            <li>QING_GuardTeam_RandomAce</li>
+            <li>QING_GuardTeam_Breacher</li>
+            <li>QING_GuardTeam_PainlessScoundrel</li>
+            <li>QING_GuardTeam_Fearless</li>
+            <li>QING_GuardTeam_PsychicPlague</li>
           </waveTeams>
 
           <!-- 追兵派系（来自上方节点） -->

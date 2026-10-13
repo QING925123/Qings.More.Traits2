@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_AutoRepair 自动修复装备组件
+	================================================================================
+	定期修复 Pawn 装备的武器和/或服装耐久度。
+
+	【配置参数】
+	repairWeapons          bool   - 是否修复武器 [true]
+	repairApparel          bool   - 是否修复服装 [true]
+	repairPerDay           float  - 每天修复比例 0~1 [0.05]
+
+	配置示例（仅修复服装，每天10%）：
+	<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+		<repairWeapons>false</repairWeapons>
+		<repairApparel>true</repairApparel>
+		<repairPerDay>0.1</repairPerDay>
+	</li>
+
+	注意：
+	- 同类型Hediff合并时保留较高的修复进度（防作弊）
+	- 使用联机兼容的确定性随机选择修复目标
+	- 面板提示信息通过 CompTipStringExtra 显示
+-->
+<Defs>
+	<!-- 自动修复装备 -->
+	<HediffDef>
+		<defName>QING_AutoRepair_LYCY</defName>
+		<label>镂月裁云</label>
+		<description>指尖轻抚，那些撕裂的纤维便会悄然收拢、弥合，恢复如初的柔软与光泽——仿佛月光重新洒在被风撕破的云上。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>false</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>true</repairApparel>
+				<!-- 每天修复10%耐久 -->
+				<repairPerDay>0.1</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_AutoRepair_TJS</defName>
+		<label>精心调校</label>
+		<description>指缝间操作二三，疲惫的枪膛就会重新绷紧成一支蓄势待发的弦。</description>
+		<defaultLabelColor>(0.95, 0.97, 1.0)</defaultLabelColor>
+		<!-- 银辉 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>true</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>false</repairApparel>
+				<!-- 每天修复5%耐久 -->
+				<repairPerDay>0.05</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_ArtifactSpiritBlessing</defName>
+		<label>器灵祝福</label>
+		<description>潜藏在器物中的魂灵，能够保护器物不被损毁，每天都能够恢复全部穿着的武器装备15%耐久。</description>
+		<defaultLabelColor>(0.95, 0.35, 0.2)</defaultLabelColor>
+		<!-- 金红 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+	    	<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>100</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_AutoRepair">
+				<!-- 是否修复武器 -->
+				<repairWeapons>true</repairWeapons>
+				<!-- 是否修复服装 -->
+				<repairApparel>true</repairApparel>
+				<repairPerDay>0.15</repairPerDay>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

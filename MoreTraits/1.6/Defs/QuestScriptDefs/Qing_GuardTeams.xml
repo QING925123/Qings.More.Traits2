@@ -29,13 +29,14 @@
     <raidStrategy>ImmediateAttack</raidStrategy>
   </QING_Traits.QING_GuardTeamDef>
 
-  <!-- 超视距狙击队：固定兵种「海盗枪手」，全员「超视距」特性 + 狙击步枪，边缘走入正面压制 -->
+  <!-- 超视距狙击队：混合兵种按点数生成（与其余队伍同机制，保证各波强度对等），
+       全员「超视距」特性 + 狙击步枪，边缘走入正面压制 -->
   <QING_Traits.QING_GuardTeamDef>
     <defName>QING_GuardTeam_Sniper</defName>
     <label>超视距狙击队</label>
     <description>一支全员装备狙击步枪的远程小队。他们依赖「超视距」特性在极远处持续施压，让任何暴露在开阔地带的目标都无处遁形。</description>
-    <forcedKind>Pirate</forcedKind>
-    <forcedCount>3~5</forcedCount>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.0</pointsFactor>
     <forcedTraits>
       <li>QING_CSJ</li>
     </forcedTraits>
@@ -74,6 +75,56 @@
     <traitApplyMode>All</traitApplyMode>
     <arrivalMode>EdgeWalkIn</arrivalMode>
     <raidStrategy>ImmediateAttackBreaching</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 无痛无赖帮：边缘走入，全员携带「无痛症」（免疫疼痛不会倒地）+「无赖」（不服从压制），
+       靠扛打与耗时间拖垮防线，属于顽固型正面冲锋 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_PainlessScoundrel</defName>
+    <label>无痛无赖帮</label>
+    <description>一群对痛苦毫无知觉的暴徒，同时带着一股不服管教的无赖劲。他们不会因疼痛倒下，也很难被压制，只会在枪林弹雨中一步步逼近你的防线。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.0</pointsFactor>
+    <forcedTraits>
+      <li>QING_WTZ</li>
+      <li>QING_WL</li>
+    </forcedTraits>
+    <traitApplyMode>All</traitApplyMode>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttack</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 无畏死士：边缘走入，全员携带「无畏」特性（不会因恐惧溃逃），发起毫无退意的正面对冲 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_Fearless</defName>
+    <label>无畏死士</label>
+    <description>一支被恐惧彻底剥夺的敢死队。他们不会溃逃、不会迟疑，一旦锁定目标便只知向前，直到最后一人倒下。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.0</pointsFactor>
+    <forcedTraits>
+      <li>QING_WW</li>
+    </forcedTraits>
+    <traitApplyMode>All</traitApplyMode>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttack</raidStrategy>
+  </QING_Traits.QING_GuardTeamDef>
+
+  <!-- 灵压瘟疫队：边缘走入，成员各有 20% 概率携带「灵压」、另有 20% 概率携带「瘟疫使者」，
+       两种特性互相独立判定（RandomSubset 逐特性独立掷点），因此存在「双特性叠加」的个体 -->
+  <QING_Traits.QING_GuardTeamDef>
+    <defName>QING_GuardTeam_PsychicPlague</defName>
+    <label>灵压瘟疫队</label>
+    <description>一支气息诡异的追兵。他们之中约两成的人散发着令人窒息的灵压，另有约两成的人携带着致命的瘟疫——你所面对的每一名敌人都可能是其中之一，甚至是两者兼备。</description>
+    <pawnGroupKind>Combat</pawnGroupKind>
+    <pointsFactor>1.0</pointsFactor>
+    <forcedTraits>
+      <li>QING_LY</li>
+      <li>QING_WYSZ</li>
+    </forcedTraits>
+    <traitApplyMode>RandomSubset</traitApplyMode>
+    <randomSubsetChance>0.2</randomSubsetChance>
+    <arrivalMode>EdgeWalkIn</arrivalMode>
+    <raidStrategy>ImmediateAttack</raidStrategy>
   </QING_Traits.QING_GuardTeamDef>
 
 </Defs>

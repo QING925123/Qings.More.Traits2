@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_DeathEffectManager 死亡效果管理器组件
+	================================================================================
+	角色死亡时通过「通用奖励执行器」触发一系列效果。
+	所有奖励类型与其他组件（护盾系统、伤害触发器、周期性事件等）完全统一。
+
+	【顶层配置】
+	rewards                   List(TraitRewardConfig) - 死亡时触发的奖励列表
+	statusLabel               string     - 自定义面板状态文本，空=自动生成
+	removeSelfOnTrigger       bool       - 触发后移除本状态（一次性）[false]
+	                          复活 / 复苏类效果建议置 true：效果只生效一次，
+	                          不会出现「死后复活 → 再死 → 再复活」的无限循环。
+	removeSourceTraitOnTrigger bool      - 触发后移除「挂载本状态的来源特性」（一次性）[false]
+	                          特性系统挂载 Hediff 时会注入 HediffComp_TraitSource 记录
+	                          来源特性，据此精确移除真正挂载它的那一个特性；
+	                          来源标记缺失（旧存档 / 非特性途径挂载）时退化为
+	                          遍历角色特性、反查 TraitHediffExtension 配置。
+	                          移除特性时特性框架会自动收回其挂载的 Hediff（幂等兜底）。
+
+	【常用奖励类型速查（死亡场景推荐）】
+
+	  ① 爆炸 Explosion
+	    explosionRadius           float      - 爆炸半径 [3]
+	    explosionDamage           int        - 爆炸伤害 [30]
+	    explosionFireChance       float      - 起火概率 0~1 [0]
+	    explosionSoundDef         SoundDef   - 爆炸音效（可选）
+	    explosionDamageType       DamageDef  - 伤害类型，默认Bomb
+
+	  ② 范围内施加Hediff HediffInRadius（替代旧 DeathEffect_Status）
+	    hediffDef                 HediffDef  - 要施加的Hediff定义（必填）
+	    hediffSeverity            float      - 严重度 [-1=不设置]
+	    hediffDuration            int        - tick持续时间（需Hediff支持Disappears组件）[-1]
+	    targetRadius              float      - 搜索半径 [5]
+	    affectEnemiesOnly         bool       - 仅影响敌人 [false]
+	    affectAlliesOnly          bool       - 仅影响友军 [false]
+	    affectOrganicsOnly        bool       - 仅影响有机生物（排除机械族）[false]
+	    affectIncludeSelf         bool       - 是否包含自己 [false]
+
+	  ③ 范围内施加心情 MoodInRadius（替代旧 DeathEffect_Mood）
+	    thoughtDef                string     - ThoughtDef名称（必填）
+	    moodMultiplier            float      - 心情强度倍率 [1.0]
+	    targetRadius              float      - 搜索半径 [5]
+	    affectEnemiesOnly         bool       - 仅影响敌人 [false]
+	    affectAlliesOnly          bool       - 仅影响友军 [false]
+	    affectOrganicsOnly        bool       - 仅影响有机生物 [false]
+	    affectIncludeSelf         bool       - 是否包含自己 [false]
+
+	  ④ 视觉效果 VisualEffect（替代旧 DeathEffect_Visual）
+	    visualEffectType          string     - Gas/Foam/Explosion/Smoke/Custom [Gas]
+	    visualEffectRadius        float      - 效果半径 [3]
+	    visualEffectDuration      float      - 持续时间（秒，仅Effecter有效）[5]
+	    visualEffectIntensity     float      - 效果强度，影响粒子/污渍数量 [1]
+	    visualEffectUseFilth      bool       - 是否使用Filth地面污渍替代Effecter [false]
+	    visualEffectEffecterDefName string   - 自定义EffecterDef名（Custom模式用）
+	    visualEffectFilthDefName  string     - 自定义FilthDef名（Custom模式用）
+
+	  其他可用奖励（死亡后可直接触发，无需额外配置）：
+	    SpawnItem          掉落物品（装备、资源、书籍等）
+	    Heal               治疗/恢复（目标选友军可实现"死亡治疗友军"效果）
+	    SoundPlay          播放一次性音效
+	    AbilityGive        授予永久能力
+	    HemogenGain        获得血源质（需Biotech+Hemogenic）
+	    HediffRemove       移除指定Hediff
+	    ...以及所有通用奖励类型
+
+	  ===== 死亡专属奖励（死亡效果管理器场景推荐）=====
+
+	  ⑤ 尸体复苏 CorpseRise（死亡后站起来）
+	    corpseRiseMode          Shambler/Resurrect/Mutant   - 复苏模式 [Shambler]
+	                              Shambler  = 复活为蹒跚者（需异象DLC，自带升起动画/音效）
+	                              Resurrect= 原位复活，不留后遗症（任何环境可用）
+	                              Mutant   = 复活并立即变异为指定变异体（需异象DLC）
+	    corpseRiseMutantDefName string      - Mutant 模式的变异体 defName（字符串，缺DLC静默跳过）
+	    corpseRiseLifespanTicks int         - 蹒跚者存活 tick，-1=永久 [-1]
+	    corpseRiseDelayTicks    int         - 延时 tick，0=立即，180≈3秒 [0]
+	    corpseRiseFaction       Default/TraitHolder/Player/Hostile/FactionDef [Default]
+	    corpseRiseFactionDefName string     - FactionDef 模式的阵营 defName
+	    corpseRiseIgnoreIndoors bool        - 忽略室内限制（室内也能复苏）[true]
+	    corpseRiseExtraGeneName string      - 复苏后附加的基因 defName（需Biotech）
+	    corpseRiseSkipIfHediff  List(string)- 冲突黑名单：身上有这些 Hediff 时跳过复苏
+	    corpseRiseRequireAnomaly bool       - 强制要求异象DLC [false=按模式自动判定]
+
+	  ⑥ 死亡分裂 Divide（死亡时炸出一群角色）
+	    dividePawnKindOptions      List(string) - 随机分裂体种类 defName 列表（必需其一）
+	    dividePawnKindAdditionalForced List(string) - 必定生成的分裂体种类（每种各1只）
+	    dividePawnCount         IntRange    - 随机分裂体数量区间 [1~1]
+	    divideFaction           TraitHolder/Entities/Player/Hostile/FactionDef [TraitHolder]
+	                              TraitHolder = 与死者同阵营（原版行为）
+	                              Entities    = 实体阵营，与所有人敌对（不分敌我，需异象DLC）
+	                              Hostile     = 随机敌对派系（如海盗），分裂体立刻敌对
+	    divideFactionDefName    string      - FactionDef 模式的阵营 defName
+	    divideSpawnAsFlyer      bool        - 飞扑入场（血肉兽式跳跃，需异象DLC）[true]
+	    divideMeatSplatter      bool        - 血肉爆浆特效与污渍（无DLC降级为普通血污）[true]
+	    divideFilthCount        IntRange    - 爆浆污渍数量区间 [1~2]
+	    divideDestroyCorpse     bool        - 分裂后销毁尸体 [true]
+	    divideRequireAnomaly    bool        - 未装异象DLC 时整条奖励跳过 [false]
+	    divideJoinAssaultLord   bool        - 敌对阵营时自动组建袭击小队 [false]
+
+	  ⑦ 随机特性 TraitRandom（死亡后随机获得新特性）
+	    traitRandomFromAll        bool       - true=从全游戏特性库抽取；false=仅从候选池抽取 [false]
+	    traitRandomPool           List(TraitDef) - 候选特性池（FromAll=false 时必填）
+	    traitRandomCount          int        - 抽取并给予的特性数量 [1]
+	    traitRandomExcludeDefNames List(string) - 需要排除的特性 defName
+	                              （常见用法：排除提供本奖励的特性自身，避免自我循环）
+	    traitRandomExcludeBlankTraits bool   - 排除 defName 以 QING_KB_ 开头的空白特性 [true]
+	    traitRandomSalt           string     - 联机同步随机上下文标识 [TraitRandom]
+	    【说明】抽取一律经 MPSafeRandom，多人游戏中各客户端结果一致。
+	            通用过滤：跳过角色已有特性、跳过 degreeDatas 为空的特性；
+	            等级只从 commonality > 0 的候选中抽取。
+	            给予特性后会补应用 skillGains 与 forcedPassions（与 TraitGive 对齐）。
+
+	    【零冲突说明】CorpseRise 与 Divide 都以「尸体」为唯一资源：
+	      复活经 ResurrectionUtility.TryResurrect 内部销毁尸体；
+	      Divide 结束时按 divideDestroyCorpse 销毁尸体。
+	      后执行的一方发现 corpse.InnerPawn == null 会静默跳过，
+	      因此与阿尔法基因等第三方「死亡复活」效果也能共存，不会重复触发。
+	      同一奖励列表里建议把 CorpseRise 写在 Divide 之前。
+-->
+<Defs>
+
+	<HediffDef>
+		<defName>XunBao</defName>
+		<label>殉爆</label>
+		<description>死亡时会发生爆炸，造成半径为4.5的范围伤害。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- 爆炸效果 -->
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>4.5</explosionRadius>
+						<explosionDamage>50</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_Martyrdom_HighExplosion</defName>
+		<label>殉爆：高爆</label>
+		<description>死亡时会发生剧烈爆炸，造成半径为2.5范围伤害。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- 剧烈爆炸效果 -->
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>2.5</explosionRadius>
+						<explosionDamage>120</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_Martyrdom_PoisonExplosion</defName>
+		<label>殉爆：毒爆</label>
+		<description>死亡时会发生毒性爆炸，造成半径为5范围低等级伤害并释放毒气。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- ① 轻度爆炸拉开伤害 -->
+					<li>
+						<rewardType>Explosion</rewardType>
+						<explosionRadius>5</explosionRadius>
+						<explosionDamage>5</explosionDamage>
+						<explosionFireChance>0.5</explosionFireChance>
+						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
+						<explosionDamageType>Bomb</explosionDamageType>
+					</li>
+					<!-- ② 毒气视觉效果（释放动态毒气云） -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Gas</visualEffectType>
+						<visualEffectRadius>5</visualEffectRadius>
+						<visualEffectDuration>20</visualEffectDuration>
+						<visualEffectIntensity>1.5</visualEffectIntensity>
+					</li>
+					<!-- ③ 给范围内敌人+有机生物叠加毒素积累 -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
+						<hediffDef>ToxicBuildup</hediffDef>
+						<hediffSeverity>0.15</hediffSeverity>
+						<targetRadius>5</targetRadius>
+						<affectEnemiesOnly>true</affectEnemiesOnly>
+						<affectOrganicsOnly>true</affectOrganicsOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_DeathWish</defName>
+		<label>死亡之愿</label>
+		<description>死亡时给予大范围友方鼓舞，提升士气。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- 范围内友方获得鼓舞心情记忆 -->
+					<li>
+						<rewardType>MoodInRadius</rewardType>
+						<thoughtDef>QING_Thought_DeathWish</thoughtDef>
+						<targetRadius>30</targetRadius>
+						<affectAlliesOnly>true</affectAlliesOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+	<HediffDef>
+		<defName>QING_Hediff_ParasiteOutbreak</defName>
+		<label>寄生虫爆发</label>
+		<description>宿主体内的寄生虫在宿主死亡后疯狂繁殖，从尸体中喷涌而出，形成一片致命的孢子云。死亡时，向半径为3.5的范围内角色传播肌肉寄生虫。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- ① 给范围内有机生物叠加肌肉寄生虫 -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
+						<hediffDef>MuscleParasites</hediffDef>
+						<hediffSeverity>0.15</hediffSeverity>
+						<targetRadius>3.5</targetRadius>
+						<affectOrganicsOnly>true</affectOrganicsOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
+					</li>
+					<!-- ② 泡沫污渍视觉效果 -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Foam</visualEffectType>
+						<visualEffectRadius>3.5</visualEffectRadius>
+						<visualEffectDuration>15</visualEffectDuration>
+						<visualEffectIntensity>1.5</visualEffectIntensity>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_CorpseRiseShambler</defName>
+		<label>尸变：蹒跚者</label>
+		<description>被某种特殊物质改变，死亡后约 5 秒，尸体会抽搐着重新站起，化作蹒跚者游荡。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>CorpseRise</rewardType>
+						<corpseRiseMode>Shambler</corpseRiseMode>
+						<corpseRiseDelayTicks>300</corpseRiseDelayTicks>
+						<corpseRiseLifespanTicks>-1</corpseRiseLifespanTicks>
+						<corpseRiseFaction>Default</corpseRiseFaction>
+						<corpseRiseIgnoreIndoors>true</corpseRiseIgnoreIndoors>
+					</li>
+				</rewards>
+				<removeSelfOnTrigger>true</removeSelfOnTrigger>
+				<removeSourceTraitOnTrigger>true</removeSourceTraitOnTrigger>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_DivideFleshbeast</defName>
+		<label>畸变分裂：血肉兽</label>
+		<description>死亡时躯体炸裂，从残骸中爬出1-2只不属于任何派系的血肉兽，攻击所有见到的目标。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>Divide</rewardType>
+						<dividePawnKindOptions>
+							<li>Fingerspike</li>
+							<li>Trispike</li>
+						</dividePawnKindOptions>
+						<!-- 随机生成数量区间 -->
+						<dividePawnCount>1~2</dividePawnCount>
+						<!-- 实体阵营：与所有人类派系敌对 = 不分敌我 -->
+						<divideFaction>Entities</divideFaction>
+						<!-- 血肉兽式飞扑出场 -->
+						<divideSpawnAsFlyer>true</divideSpawnAsFlyer>
+						<divideMeatSplatter>true</divideMeatSplatter>
+						<divideFilthCount>2~4</divideFilthCount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	
+	<HediffDef>
+		<defName>QING_Hediff_DivideHostileRats</defName>
+		<label>尸爆鼠群</label>
+		<description>死亡时躯体炸裂，化作 10 只敌对派系的老鼠四散奔逃，它们会攻击视野内的一切目标。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>Divide</rewardType>
+						<dividePawnKindOptions>
+							<li>Rat</li>
+						</dividePawnKindOptions>
+						<dividePawnCount>10~10</dividePawnCount>
+						<!-- 随机一个与死者敌对的派系（如海盗） -->
+						<divideFaction>Hostile</divideFaction>
+						<!-- 老鼠不飞扑，直接原地出现 -->
+						<divideSpawnAsFlyer>false</divideSpawnAsFlyer>
+						<divideMeatSplatter>true</divideMeatSplatter>
+						<divideFilthCount>2~4</divideFilthCount>
+						<divideDestroyCorpse>true</divideDestroyCorpse>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	
+	<HediffDef>
+		<defName>QING_Hediff_CorpseRiseResurrect</defName>
+		<label>命不该绝</label>
+		<description>死亡后短时间内，身体会释放出大量的超凡微械短时间内让角色复活，且不留任何后遗症。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<li>
+						<rewardType>CorpseRise</rewardType>
+						<corpseRiseMode>Resurrect</corpseRiseMode>
+						<corpseRiseDelayTicks>120</corpseRiseDelayTicks>
+						<!-- 复活后保持原阵营 -->
+						<corpseRiseFaction>TraitHolder</corpseRiseFaction>
+					</li>
+				</rewards>
+				<!-- 触发一次后移除本状态：复活只有一次机会，避免无限复活 -->
+				<removeSelfOnTrigger>true</removeSelfOnTrigger>
+				<!-- 触发一次后移除「挂载本状态的来源特性」：复活的机会用掉，特性随之消失 -->
+				<removeSourceTraitOnTrigger>true</removeSourceTraitOnTrigger>
+			</li>
+		</comps>
+	</HediffDef>
+	
+
+	<!-- ==================== 跨组件奖励示例（通用奖励系统全类型演示） ==================== -->
+	<!--
+		【示例说明】
+		通用奖励系统重构后，所有奖励类型均已成为平级的「通用基础奖励」。
+		死亡效果组件不再局限于爆炸/范围状态等原生类型，可直接使用其他组件的
+		奖励类型，全程仅需 XML 配置：
+		  • SpawnItem / FactionGoodwill —— 原「基础」类型
+		  • Weather —— 原「事件计数器」专属
+	-->
+	<HediffDef>
+		<defName>QING_Hediff_CrossRewardDeath</defName>
+		<label>英灵馈赠</label>
+		<description>演示通用奖励系统跨组件能力的示例状态：死亡时掉落物资、提升阵营好感，并引来一场悼念之雨。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- ① 掉落物资（原基础类型 SpawnItem，生成在死者附近） -->
+					<li>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>MedicineIndustrial</thingDef>
+						<stackCount>5</stackCount>
+					</li>
+					<!-- ② 阵营好感（原基础类型 FactionGoodwill，全阵营提升） -->
+					<li>
+						<rewardType>FactionGoodwill</rewardType>
+						<factionGoodwillChange>5</factionGoodwillChange>
+					</li>
+					<!-- ③ 悼念之雨（原事件计数器专属 Weather） -->
+					<li>
+						<rewardType>Weather</rewardType>
+						<weatherDef>Rain</weatherDef>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+
+
+
+
+
+	<!-- ============================================================
+	     死境循环（QING_DeathEffect_DeathCycle）
+	     由特性 QING_SJXH「死境循环」挂载：持有者每次死亡时随机获得一个新特性。
+	     原实现见 DeathCyclePatcher_死境循环.cs，现统一交给死亡效果管理器托管，
+	     享受 DeathEffectTracker 防重入（旧实现在 Pawn.Destroy 与 PreApplyDamage
+	     两条路径上都有机会触发，存在重复给予的隐患）。
+	     ============================================================ -->
+	<HediffDef>
+		<defName>QING_DeathEffect_DeathCycle</defName>
+		<label>死境循环</label>
+		<description>每次死亡都会让身体发生不可思议的变化：随机获得一个新特性。可能觉醒新能力，也可能产生严重缺陷——没人知道下一次濒死会让宿主变成什么样。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
+				<rewards>
+					<!-- 随机特性：从全游戏特性库随机抽取 1 个，排除提供本状态的 QING_SJXH 自身 -->
+					<li>
+						<rewardType>TraitRandom</rewardType>
+						<traitRandomFromAll>true</traitRandomFromAll>
+						<traitRandomCount>1</traitRandomCount>
+						<traitRandomExcludeDefNames>
+							<li>QING_SJXH</li>
+						</traitRandomExcludeDefNames>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+
+</Defs>

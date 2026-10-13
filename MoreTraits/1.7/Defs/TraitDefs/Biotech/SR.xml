@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_CZHX</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>超载核心</label>
+				<description>{PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n&lt;color=#00FF00&gt;【状态】 - 「羁绊」机械师网络\n - 【技能】\n使机械体超载工作&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobalOffsetMech>10</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+				</statOffsets>
+				<statFactors>
+					<MechBandwidth>0.15</MechBandwidth>
+					<!--机械带宽-->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>Ability_Extreme_overclocking</li>
+				</abilities>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>QING_WWTX</li>
+			<li>QING_YSXY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_PXZ</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>破袭者</label>
+				<description>{PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n&lt;color=#00FF00&gt; - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血&lt;/color&gt;</description>
+				<statOffsets MayRequire="Ludeon.RimWorld.Biotech">
+					<MeleeDoorDamageFactor>10</MeleeDoorDamageFactor>
+					<!--对门造成近战伤害乘数-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Melee>3</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<!-- 添加攻击效果扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>BloodLoss</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0.05</initialSeverity>
+						<enemiesOnly>true</enemiesOnly>
+						<!-- 仅对敌人生效 -->
+						<meleeOnly>true</meleeOnly>
+						<ignoreExisting>false</ignoreExisting>
+						<!-- 可以叠加 -->
+						<cooldownTicks>600</cooldownTicks>
+						<!-- 无冷却 -->
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+		</requiredWorkTags>
+	</TraitDef>
+</Defs>

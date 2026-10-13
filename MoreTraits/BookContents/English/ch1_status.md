@@ -7,7 +7,7 @@
 | Item | Content |
 | :--- | :--- |
 | Mod Name | Qing's More Traits 2 |
-| Current Version | v2.0 |
+| Current Version | v2.5 |
 | Core Dependency | Biotech |
 | Other DLC | Optional; integration content is enabled as needed |
 
@@ -45,4 +45,4 @@ Traits without any tag are base content and will work in any setup.
 
 ## Version Update Notes
 
-Version v2.0 fully supports integration content for all five DLC listed above. If later versions add DLC support or integration expansions, they will be described in [Update Announcements](ch6_announce).
+Version v2.5 fully supports integration content for all five DLC listed above. If later versions add DLC support or integration expansions, they will be described in [Update Announcements](ch6_announce).

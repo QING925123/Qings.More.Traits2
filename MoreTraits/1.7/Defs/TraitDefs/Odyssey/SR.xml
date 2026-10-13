@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YLSG</defName>
+		<forcedPassions>
+			<li>Animals</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>渔猎笙歌</label>
+				<description>当{PAWN_nameDef}执起钓竿时，时间仿佛在涟漪间慢行。{PAWN_possessive}的倒影与游鱼共享着某种古老的默契——钓线每一次轻颤都描摹出水之精灵的舞蹈轨迹，而咬钩的瞬间恰似晨露坠入莲心的天意。
+				</description>
+				<statOffsets>
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">3</FishingSpeed>
+					<!--钓鱼速度-->
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">3</FishingYield>
+					<!--钓鱼效率-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Animals>3</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Animals</li>
+		</requiredWorkTags>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_SKJL</defName>
+		<degreeDatas>
+			<li>
+				<label>深空眷恋</label>
+				<description>{PAWN_nameDef}深深眷恋着浪漫的太空，当[PAWN_pronoun]透过舷窗望见那片纯粹的、无垠的黑色深渊，[PAWN_possessive]嘴角便会不由自主地扬起，这是一种发自内心的微笑。\n\n&lt;color=#00FF00&gt; - 「逐星」心情+30&lt;/color&gt;
+				</description>
+				<statOffsets>
+					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.2</VacuumResistance>
+					<!--真空抗性-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	
+		<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_LHY</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Construction</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>领航员</label>
+				<description>两万小时的驾驶时长让[PAWN_nameDef]即便不依靠辅助驾驶模块也能够轻易的操控飞船，如臂挥使。不仅如此[PAWN_nameDef]还非常擅长维护船舰上的一切破损设备，这让[PAWN_pronoun]成为了最可靠的星际飞船领航员。
+				</description>
+				<statOffsets>
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.35</PilotingAbility>
+					<!--驾驶能力-->
+					<ConstructSuccessChance>0.2</ConstructSuccessChance>
+					<!-- 建造成功率 -->
+					<FixBrokenDownBuildingSuccessChance>0.2</FixBrokenDownBuildingSuccessChance>
+					<!--修理成功几率-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>2</Intellectual>
+					<Construction>2</Construction>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YYJHT</defName>
+		<degreeDatas>
+			<li>
+				<label>厌氧菌合体</label>
+				<description>[PAWN_nameDef]在一次太空实验中被一群变异的厌氧菌附着，久而久之形成了一种其他的共生状态。这些厌氧菌在有大气的星球上，毫无反应，但一旦[PAWN_pronoun]暴露在太空环境中，这些小家伙立刻精神抖擞地开始修补宿主。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」每天恢复50%生命值&lt;/color&gt;</description>
+				<hungerRateFactor>1.15</hungerRateFactor>
+				<!-- 饥饿速率 -->
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_StrangeBacteria</hediffDef>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	
+</Defs>

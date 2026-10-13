@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_JSRH</defName>
+		<degreeDatas>
+			<li>
+				<label>技术融合</label>
+				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<BiosculpterOccupantSpeed MayRequire="Ludeon.RimWorld.Ideology">5</BiosculpterOccupantSpeed>
+					<!--塑形速度-->
+				</statOffsets>
+				<statFactors>
+					<GrowthVatOccupantSpeed MayRequire="Ludeon.RimWorld.Biotech">5.0</GrowthVatOccupantSpeed>
+					<!--培养仓养成系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_DYZ</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+			<li>Social</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<li>Caring</li>
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>典狱长</label>
+				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - 对一名囚犯严刑拷打，清除死忠&lt;/color&gt;</description>
+				<statOffsets>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.35</ArrestSuccessChance>
+					<!--拘捕成功率-->
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.35</SuppressionPower>
+					<!--镇压能力乘数-->
+				</statOffsets>
+				<statFactors>
+					<ActivitySuppressionRate MayRequire="Ludeon.RimWorld.Anomaly">1.35</ActivitySuppressionRate>
+					<!--异常实体抑制速度-->
+				</statFactors>
+				<skillGains>
+					<Social>4</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 技能父类 -->
+				<abilities>
+					<li>TortureInterrogation</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!--暴力-->
+			<li>Social</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_NLZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GJXM</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>裹甲衔枚</label>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」不在意美观与舒适&lt;/color&gt;</description>
+				<statOffsets>
+					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
+					<!--近战闪避机会室内黑暗偏移-->
+					<MeleeHitChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceIndoorsDarkOffset>
+					<!--近战命中机会室内黑暗偏移-->
+					<MeleeDodgeChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceOutdoorsDarkOffset>
+					<!--近战闪避机会室外黑暗偏移-->
+					<MeleeHitChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceOutdoorsDarkOffset>
+					<!--近战命中机会室外黑暗偏移-->
+					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyOutdoorsDarkOffset>
+					<!--射击命中机会室外黑暗偏移-->
+					<ShootingAccuracyIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyIndoorsDarkOffset>
+					<!--射击命中机会室内黑暗偏移-->
+				</statOffsets>
+				<skillGains>
+					<Shooting>2</Shooting>
+					<Melee>2</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ShadowNight</hediffDef>
+						<!-- 状态定义 -->
+						<requireDarkness>true</requireDarkness>
+						<!-- 黑暗条件 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_QKLS</li>
+			<li>QING_GJXM</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GTYZ</defName>
+		<degreeDatas>
+			<li>
+				<label>钢铁意志</label>
+				<description>{PAWN_nameDef}历经无数次的生死考验，{PAWN_possessive}意志如同淬火后的精钢般坚不可摧。无论面对何种困难{PAWN_pronoun}始终如磐石般屹立不倒——这种坚定信念渐渐会成为支撑所有人活下去的精神支柱。\n\n&lt;color=#00FF00&gt; - 对信仰类动摇效果免疫，实际效果接近死忠\n - 「联动：异象DLC」：对金色魔方无动于衷&lt;/color&gt;</description>
+				<statFactors>
+					<MentalBreakThreshold>0</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+					<PsychicSensitivity>0</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">0</CertaintyLossFactor>
+					<!--全局动摇系数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions MayRequire="Ludeon.RimWorld.Anomaly">
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<!-- 免疫的状态定义列表 -->
+				<immuneHediffs>
+					<li MayRequire="Ludeon.RimWorld.Anomaly">CubeInterest</li>
+					<li MayRequire="Ludeon.RimWorld.Anomaly">CubeComa</li>
+					<li MayRequire="Ludeon.RimWorld.Anomaly">CubeRage</li>
+					<li MayRequire="Ludeon.RimWorld.Anomaly">CubeWithdrawal</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+			</li>
+		</modExtensions>
+	</TraitDef>
+</Defs>

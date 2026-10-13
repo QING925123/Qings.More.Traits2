@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================================================== 心情特性 - Thought_Memory 类型 ==================================================== -->
+	<!-- ===================== 心慈手软 ===================== -->
+	<ThoughtDef>
+		<defName>QING_XCSR_KilledHuman</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>夺走生命</label>
+				<description>这罪恶感太沉重了...为什么要让我做这种事？</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+		<nullifyingTraits>
+			<li>Psychopath</li>
+			<li>Bloodlust</li>
+		</nullifyingTraits>
+	</ThoughtDef>
+	<!-- ===================== 异类共情 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_YLGQ_ThreatExcitement</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<!-- 持续12小时 (0.5天) -->
+		<durationDays>0.5</durationDays>
+		<!-- 最多叠加5层 -->
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>天兵下凡！</label>
+				<description>感受到威胁的逼近，来了…终于来了！他们带着火焰与秩序降临，要将这丑陋的殖民地彻底净化。多么美妙的毁灭前奏...</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+		<!-- 只有拥有"异类共情"特性的殖民者才会获得此心情 -->
+		<requiredTraits>
+			<li>QING_YLGQ</li>
+		</requiredTraits>
+	</ThoughtDef>
+	<!-- ===================== 热络 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_WarmColony</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>5</stackLimit>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<requiredTraits>
+			<li>QING_RL</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>温暖的殖民地</label>
+				<description>与同伴的交流让这个寒冷的世界变得温暖起来。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 手术恐惧 ===================== -->
+	<ThoughtDef>
+		<defName>QING_SSKJ_SurgerySelf</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>手术的噩梦</label>
+				<description>那冰冷的手术器械触碰到我的皮肤时，我仿佛又回到了那个屠宰场一样的殖民地...恐惧像潮水般淹没了我。</description>
+				<baseMoodEffect>-30</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef>
+		<defName>QING_SSKJ_SurgeryOther</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>3</durationDays>
+		<stackLimit>3</stackLimit>
+		<stages>
+			<li>
+				<label>目睹手术</label>
+				<description>看到手术器械和医疗手法在他人身上操作，让我想起了那些在屠宰场一样殖民地的可怕的记忆。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 灵体捕手特性 ===================== -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_LTBS_KilledEntity</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>3</durationDays>
+		<stackLimit>5</stackLimit>
+		<requiredTraits>
+			<li>QING_LTBS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>捕杀实体！</label>
+				<description>又一个异常实体被消灭了。我的双手天生就是为了处理这些实体而存在的。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 老饕 ===================== -->
+	<ThoughtDef>
+		<defName>QING_LT_TastingWine</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>0.5</durationDays>
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>品味美酒</label>
+				<description>这杯酒的口感真是美妙绝伦！每一滴都蕴含着酿酒师的匠心与岁月的沉淀，让我陶醉不已。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 物质主义 ===================== -->
+	<!-- 交易后的临时心情：+8心情，持续1天，可叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_WZZY_TradeJoy</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_WZZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>交易快感</label>
+				<description>又完成了一笔交易！这种讨价还价、互利互惠的感觉真是太棒了。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 英勇牺牲 ===================== -->
+	<ThoughtDef>
+		<defName>QING_Thought_DeathWish</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>死亡之愿</label>
+				<description>侍奉亡者的灵魂终归天国，这让我们宽慰许多。</description>
+				<baseMoodEffect>50</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 冒险者 ===================== -->
+	<!-- 任务成功心情：+12心情，持续2天，最多叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_Thought_QuestSuccess</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_MXZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>任务成功的喜悦</label>
+				<description>完成任务带来的成就感让我感到无比兴奋，仿佛获得了新的生命动力。</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 任务失败心情：-18心情，持续3天，最多叠加3次 -->
+	<ThoughtDef>
+		<defName>QING_Thought_QuestFailure</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>3</stackLimit>
+		<requiredTraits>
+			<li>QING_MXZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>任务失败的沮丧</label>
+				<description>任务失败让我陷入深深的自我怀疑，仿佛失去了人生的意义。</description>
+				<baseMoodEffect>-18</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- ===================== 毒舌 ===================== -->
+	<!-- 挖苦别人后的心情提升 -->
+	<ThoughtDef>
+		<defName>QING_DS_TauntJoy</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>0.25</durationDays>
+		<!-- 6小时 -->
+		<stackLimit>15</stackLimit>
+		<!-- 最多叠加15次 -->
+		<requiredTraits>
+			<li>QING_DS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>挖苦别人</label>
+				<description>挖苦别人让我感觉很开心。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+				<!-- 每次提升3点心情 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 辛辣的言辞（好感度高时的正面评价） -->
+	<ThoughtDef>
+		<defName>QING_DS_SarcasticComment</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>0.25</durationDays>
+		<!-- 6小时 -->
+		<stackLimit>3</stackLimit>
+		<!-- 最多叠加3次 -->
+		<stages>
+			<li>
+				<label>辛辣的言辞</label>
+				<description>虽然话很刻薄，但意外地有些道理...</description>
+				<baseMoodEffect>3</baseMoodEffect>
+				<!-- 每次提升3点心情 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 被嘲讽的社交关系影响 -->
+	<ThoughtDef>
+		<defName>QING_DS_Taunted</defName>
+		<thoughtClass>Thought_MemorySocial</thoughtClass>
+		<durationDays>20</durationDays>
+		<!-- 持续20天 -->
+		<stackLimit>300</stackLimit>
+		<stackLimitForSameOtherPawn>10</stackLimitForSameOtherPawn>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<socialTargetDevelopmentalStageFilter>Baby, Child, Adult</socialTargetDevelopmentalStageFilter>
+		<thoughtToMake>QING_DS_TauntedMood</thoughtToMake>
+		<!-- 关联的心情效果 -->
+		<stages>
+			<li>
+				<label>被人侮辱嘲讽</label>
+				<description>被人侮辱嘲讽让我感到很非常难受。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset>
+				<!-- 好感度降低5 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+	<!-- 被嘲讽的心情效果 -->
+	<ThoughtDef>
+		<defName>QING_DS_TauntedMood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays>
+		<!-- 持续2天 -->
+		<stackLimit>10</stackLimit>
+		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
+		<stages>
+			<li>
+				<label>被人嘲讽</label>
+				<description>被人无情嘲讽让我感到很受伤。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+				<!-- 每次降低2点心情 -->
+			</li>
+		</stages>
+	</ThoughtDef>
+
+
+	<ThoughtDef>
+		<defName>QING_Thought_RecentlyInjured</defName>
+		<durationDays>0.25</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+		<validWhileDespawned>false</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_WT</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>刚受了伤</label>
+				<description>好痛……伤口还在隐隐作痛。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+		<ThoughtDef>
+		<defName>QING_BJ_Grief</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>把{0}还给我...</label>
+				<description>骗人的...骗人的！！骗人的！！！！骗人的！！！！ {0} 怎么可能会死？ {0} 答应过要永远陪在 {1} 身边的...说谎的人要吞一千根针哦？啊...但是 {0} 已经死了呢...那 {1} 也没有存在的意义了吧？不过没关系... {1} 会把 {0} 找回来的...无论用什么方式...把骨头挖出来也好...把灵魂锁在 {1} 身体里也好... {0} 永远是 {1} 的...即使是死亡，也不能把 {0} 从 {1} 身边带走...</description>
+				<baseMoodEffect>-30</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+
+	<ThoughtDef>
+		<defName>QING_Thought_RitualAnxiety</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>2</durationDays>
+		<stackLimit>5</stackLimit>
+		<stages>
+			<li>
+				<label>仪式中的焦虑</label>
+				<description>在仪式中感到一种难以言喻的不安，仿佛周围的每个人都在审视我……这种焦虑感如影随形。</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 寡信 - 新的信仰 ==================== -->
+
+	<ThoughtDef>
+		<defName>QING_Thought_NewFaith</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>新的信仰</label>
+				<description>在仪式中找到了新的信仰寄托，内心充满了希望与力量——虽然这份虔诚能持续多久，连{PAWN_nameDef}自己心里都没底。</description>
+				<baseMoodEffect>60</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 心理干预 - 平静心态 ===================== -->
+
+	<ThoughtDef>
+		<defName>QING_PsychicInterventionCalm</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>心理平静</label>
+				<description>经过专业的心理引导与深层安抚后，内心获得了前所未有的宁静与稳定。那些曾经困扰我的焦虑和恐惧仿佛被温柔地抚平了。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 献祭仪典 - 结果心情（4个等级） ===================== -->
+
+
+	<!-- 等级1：糟糕 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_TerribleHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>糟糕的献祭</label>
+				<description>献祭仪式彻底失败了。{PAWN_pronoun}在祭坛前拼命挣扎，虚空似乎完全拒绝了我们的供品……这一切都太可怕了。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级2：平庸 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_LacklusterHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>平庸的献祭</label>
+				<description>献祭仪式勉强完成了，但虚空似乎对此毫无兴趣。白银的产出少得可怜，感觉这次献祭毫无意义。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级3：良好 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GoodHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>4</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>成功的献祭</label>
+				<description>献祭仪式成功完成！虚空的怒火平息了，被献祭者的生命力量化为了大量白银倾泻而下。这是一种令人战栗的力量。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 等级4：辉煌 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GloriousHumanSacrifice</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>辉煌的献祭</label>
+				<description>献祭仪式取得了空前的成功！虚空本身都在颤抖！被献祭者的灵魂被彻底吞噬，而作为回报——一笔惊人的财富以白银的形式降临在我们面前！这是来自深渊的馈赠！</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 盛大祭品 ==================== -->
+
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Thought_PerfectConclusion</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>完美落幕</label>
+				<description>{PAWN_nameDef}的献祭是如此的宏大壮美，让每个人都流连忘返。</description>
+				<baseMoodEffect>35</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 食用素食 ===================== -->
+	<ThoughtDef>
+		<defName>QING_SSZY_AteGood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_SSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>合胃口的素食</label>
+				<description>素食让我身心舒畅！</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<ThoughtDef>
+		<defName>QING_RSZY_AteBad</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_RSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>被迫食素</label>
+				<description>没有肉的日子简直难以忍受！</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+
+
+	<!-- ===================== 肉食荤食 ===================== -->
+	<ThoughtDef>
+		<defName>QING_RSZY_AteGood</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_RSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>合胃口的肉食</label>
+				<description>肉食才是真正的美味！</description>
+				<baseMoodEffect>12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	
+	<ThoughtDef>
+		<defName>QING_SSZY_AteBad</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<requiredTraits>
+			<li>QING_SSZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>被迫食荤</label>
+				<description>我吃了肉…这让我感到恶心和愧疚。</description>
+				<baseMoodEffect>-20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 热心肠 ===================== -->
+	<ThoughtDef>
+		<defName>QING_T_WarmHeart</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+		<stages>
+			<li>
+				<label>被热心肠关怀</label>
+				<description>被热心的同伴真诚关怀后，心中涌起一股暖意。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

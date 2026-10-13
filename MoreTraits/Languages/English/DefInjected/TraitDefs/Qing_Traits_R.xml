@@ -36,6 +36,10 @@
 	<QING_DJXM.degreeDatas.0.description>Every drop of {PAWN_nameDef}'s blood gleams with a golden sheen; {PAWN_possessive} very existence is a luxury good. Slave traders will pay an astonishing price for {PAWN_pronoun} - though none of them can say what is actually special about this body.\n\n&lt;color=#00FF00&gt; - Base value +200%&lt;/color&gt;</QING_DJXM.degreeDatas.0.description>
 	<!-- EN: 镀金血脉 -->
 	<QING_DJXM.degreeDatas.0.label>Gilded Bloodline</QING_DJXM.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}非常乐于吃下更多的食物，没人能打断{PAWN_nameDef}的进食。{PAWN_pronoun}认为，被打断进食比被刀子捅还难以忍受。\n\n‹color=#00FF00› - 进食期间无法被征召‹/color› -->
+	<QING_FT.degreeDatas.0.description>{PAWN_nameDef} is always happy to put away more food, and nobody can interrupt {PAWN_nameDef}'s meal. To {PAWN_pronoun}, having a meal interrupted is harder to bear than being stabbed.\n\n&lt;color=#00FF00&gt; - Cannot be drafted while eating&lt;/color&gt;</QING_FT.degreeDatas.0.description>
+	<!-- EN: 饭桶 -->
+	<QING_FT.degreeDatas.0.label>Glutton</QING_FT.degreeDatas.0.label>
 	<!-- EN: 当{PAWN_nameDef}的武器开始闪烁红光时，就连动力装甲都会颤抖。这种足以击穿机械族护盾的攻击，但这种专注的攻击会让{PAWN_pronoun}受击时的肌肉纤维暂时处于紧绷状态，动弹不得。\n\n‹color=#00FF00›【技能】\n - 凝神静气，攻击时造成眩晕‹/color› -->
 	<QING_GJXJ.degreeDatas.0.description>When {PAWN_nameDef}'s weapon begins to flicker red, even power armour trembles. The strike is enough to punch through a mechanoid's shield - but that focused attack leaves {PAWN_pronoun}'s muscle fibres locked taut, unable to move, when hit in turn.\n\n&lt;color=#00FF00&gt;【Skills】\n - Focus the mind: attacks inflict stun&lt;/color&gt;</QING_GJXJ.degreeDatas.0.description>
 	<!-- EN: 贯甲蓄击 -->

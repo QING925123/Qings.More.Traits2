@@ -38,6 +38,9 @@ namespace QING_Traits
         /// <summary>袭击方派系。</summary>
         public Faction faction;
 
+        /// <summary>贵宾引用（仅用于威胁信中的 {PAWN} 文案）。</summary>
+        public Pawn vip;
+
         /// <summary>本波敌人（须与 PawnsArrive 使用同一批 Pawn）。</summary>
         public List<Pawn> pawns = new List<Pawn>();
 
@@ -77,39 +80,33 @@ namespace QING_Traits
                 return;
             }
 
-            // 仅保留已进入该地图的敌人（空投舱内的 Pawn 其 Map 亦为该地图）
-            List<Pawn> onMap = pawns.Where(p => p != null && p.Map == map).ToList();
-            if (onMap.Count == 0)
+            IncidentParms parms = new IncidentParms
             {
-                // 兜底：取当前确实已落地的敌人
-                onMap = pawns.Where(p => p != null && p.Spawned).ToList();
-            }
-            if (onMap.Count == 0)
-            {
-                LogUtil.Warning("[QING贵宾任务] 波次敌人尚未进入地图，无法建立 Lord。");
-                return;
-            }
+                target = map,
+                faction = faction,
+                points = points,
+                raidStrategy = raidStrategy,
+                raidArrivalMode = arrivalMode,
+                pawnGroupKind = groupKind,
+                canTimeoutOrFlee = true,
+                canSteal = true,
+                canKidnap = true,
+                quest = quest
+            };
 
+            // 对齐原版 IncidentWorker_Raid：到达之后立刻按策略建立 Lord。
+            // 关键：中心空投时敌人仍在「下降中的空投舱」内，其 Map/Spawned 判定并不可靠，
+            // 因此这里绝不能按「是否已入图」过滤——原版同样是拿着刚到达（甚至还在舱中）的
+            // 士兵直接 MakeLords。旧版按 Map/Spawned 过滤会漏建 Lord，敌人随即命中原版
+            // Humanlike 兜底分支（无 Lord → JobGiver_ExitMapBest）而到场即离图。
+            bool madeLord = false;
             if (raidStrategy != null && raidStrategy.Worker != null)
             {
-                IncidentParms parms = new IncidentParms
-                {
-                    target = map,
-                    faction = faction,
-                    points = points,
-                    raidStrategy = raidStrategy,
-                    raidArrivalMode = arrivalMode,
-                    pawnGroupKind = groupKind,
-                    canTimeoutOrFlee = true,
-                    canSteal = true,
-                    canKidnap = true,
-                    quest = quest
-                };
                 try
                 {
                     // 由原版策略 worker 建立正确的 LordJob（冲锋/破墙/工兵等）
-                    raidStrategy.Worker.MakeLords(parms, onMap);
-                    return;
+                    raidStrategy.Worker.MakeLords(parms, pawns);
+                    madeLord = true;
                 }
                 catch (Exception e)
                 {
@@ -117,10 +114,46 @@ namespace QING_Traits
                     LogUtil.Error($"[QING贵宾任务] 按策略({raidStrategy.defName})建立 Lord 失败，回退为普通冲锋：{e}");
                 }
             }
+            if (!madeLord)
+            {
+                LordMaker.MakeNewLord(faction,
+                    new LordJob_AssaultColony(faction, true, false, false, false, true, false, false),
+                    map, pawns);
+            }
 
-            LordMaker.MakeNewLord(faction,
-                new LordJob_AssaultColony(faction, true, false, false, false, true, false, false),
-                map, onMap);
+            SendThreatLetter();
+        }
+
+        /// <summary>
+        /// 发送「红色威胁信」（信封样式 = LetterDefOf.ThreatBig）。
+        /// 正文刻意只使用兵种构成（PawnUtility.PawnKindsToLineList），
+        /// 不调用 GenLabel.ThingsLabel，以规避其按市场价值排序时触发的
+        /// QuestUtility.GetWorkDisabledQuestPart 空引用异常。
+        /// </summary>
+        private void SendThreatLetter()
+        {
+            try
+            {
+                List<Pawn> valid = pawns.Where(p => p != null).ToList();
+                if (valid.Count == 0)
+                {
+                    return;
+                }
+
+                // 兵种构成行：复用原版本地化，按威胁色着色（不经过市场价值计算）
+                string kindsLine = PawnUtility.PawnKindsToLineList(
+                    valid.Select(p => p.kindDef), "  - ", ColoredText.ThreatColor);
+
+                TaggedString label = "QING_QuestProtectVIP_WaveLabel".Translate();
+                TaggedString text = "QING_QuestProtectVIP_WaveText".Translate(
+                    faction.Named("FACTION"), vip.Named("PAWN")) + "\n\n" + kindsLine;
+
+                Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.ThreatBig, valid, null, quest);
+            }
+            catch (Exception e)
+            {
+                LogUtil.Error($"[QING贵宾任务] 发送波次威胁信失败：{e}");
+            }
         }
 
         /// <summary>
@@ -132,6 +165,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref inSignal, "inSignal");
             Scribe_References.Look(ref mapParent, "mapParent");
             Scribe_References.Look(ref faction, "faction");
+            Scribe_References.Look(ref vip, "vip");
             Scribe_Collections.Look(ref pawns, "pawns", LookMode.Reference);
             Scribe_Defs.Look(ref raidStrategy, "raidStrategy");
             Scribe_Defs.Look(ref arrivalMode, "arrivalMode");

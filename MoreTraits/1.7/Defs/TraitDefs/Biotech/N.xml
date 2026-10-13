@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_ZFYM</defName>
+		<degreeDatas>
+			<li>
+				<label>枝繁叶茂</label>
+				<description>{PAWN_nameDef}的血脉中流淌着强盛的生育力，{PAWN_possessive}后代如同春雨后的竹笋般茁壮成长。部落长老们常说，{PAWN_nameDef}的家族树注定会在这片土地上开枝散叶。</description>
+				<statFactors>
+					<Fertility MayRequire="Ludeon.RimWorld.Biotech">2</Fertility>
+					<!--生育率-->
+				</statFactors>
+				<possessions>
+					<!--财产-->
+					<BabyFood MayRequire="Ludeon.RimWorld.Biotech">40</BabyFood>
+					<!--携带物-婴儿食品-->
+				</possessions>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_CHBL</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_CHBL</defName>
+		<degreeDatas>
+			<li>
+				<label>残花败柳</label>
+				<description>{PAWN_nameDef}的身体如同遭遇霜冻的花蕾，永远失去了孕育新生命的能力。{PAWN_possessive}眼中时常闪过一抹难以察觉的落寞，就像秋日里最后一片凋零的枯叶。</description>
+				<statFactors>
+					<Fertility MayRequire="Ludeon.RimWorld.Biotech">0</Fertility>
+					<!--生育率-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_ZFYM</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_HBZY</defName>
+		<degreeDatas>
+			<li>
+				<label>环保主义者</label>
+				<description>{PAWN_nameDef}的血管里流淌着对自然的热爱与敬畏。{PAWN_possessive}脚踏洁净大地时，心灵会与自然共鸣而充满活力；但{PAWN_pronoun}无法容忍肮脏的污染——污染地形的毒素不仅侵蚀{PAWN_possessive}的肺，更腐蚀{PAWN_possessive}的灵魂。\n\n&lt;color=#00FF00&gt; - 处于污染地貌降低心情，反之提高心情。&lt;/color&gt;</description>
+				<skillGains>
+					<Plants>2</Plants>
+					<Animals>1</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WWTX</li>
+		</conflictingTraits>
+	</TraitDef>
+</Defs>

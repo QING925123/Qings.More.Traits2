@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_JMZS</defName>
+		<degreeDatas>
+			<li>
+				<label>寂灭之蚀</label>
+				<description>通过对“外来者”集体基因实验室的深入解析，[PAWN_nameDef]成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」附加“酸蚀”效果&lt;/color&gt;</description>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+				<marketValueFactorOffset>1</marketValueFactorOffset>
+			</li>
+		</degreeDatas>
+		<!-- 添加攻击效果扩展 -->
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>QING_AcidErosion</hediffDefName>
+						<chance>1</chance>
+						<initialSeverity>0</initialSeverity>
+						<ignoreExisting>true</ignoreExisting>
+						<!-- 可以叠加 -->
+						<cooldownTicks>0</cooldownTicks>
+						<!-- 无冷却 -->
+					</li>
+				</hediffEffects>
+			</li>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>殖民地的成员因为"{PAWN}"的到来感到不安</messageText>
+				<messageKey>QING_JMZS_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_WWTX</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>物我同心</label>
+				<description>在[PAWN_nameDef]看来，人体的生物设计充满低效与冗余。[PAWN_pronoun]自愿接受了漫长而痛苦的系统性替换手术，用精密的机械装置取代了被视为“故障源”的有机肢体与感官。手术台上留下的不仅是生物组织的残骸，也是[PAWN_pronoun]对自身人类生理形态的彻底放弃。\n\n在与机械长年累月的共生中，[PAWN_nameDef]逐渐习惯了它们的“语言”。那在[PAWN_pronoun]看来，其沟通效率远不如清晰明确的指令代码或一个校准完毕的协同频率。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.6</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<WorkSpeedGlobalOffsetMech>0.45</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+					<MechRepairSpeed>0.45</MechRepairSpeed>
+					<!--机械修理速度-->
+					<MechFormingSpeed>0.75</MechFormingSpeed>
+					<!--机械培育速度-->
+					<SubcoreEncodingSpeed>0.5</SubcoreEncodingSpeed>
+					<!--次核编译速度-->
+					<MechBandwidth>10</MechBandwidth>
+					<!--机械带宽-->
+					<MechControlGroups>1</MechControlGroups>
+					<!--机械控制组-->
+				</statOffsets>
+				<statFactors>
+					<MechRemoteRepairDistance>2</MechRemoteRepairDistance>
+					<!--机械远程修理距离-->
+					<MechRemoteShieldDistance>2</MechRemoteShieldDistance>
+					<!--机械远程护盾距离-->
+					<MechRemoteShieldEnergy>1.5</MechRemoteShieldEnergy>
+					<!--机械远程护盾能量-->
+					<ControlTakingTime>0.5</ControlTakingTime>
+					<!--控制耗时-->
+					<GeneralLaborSpeed>0.75</GeneralLaborSpeed>
+					<!--普通工作速度系数-->
+					<ButcheryMechanoidSpeed>1.5</ButcheryMechanoidSpeed>
+					<!--机械拆解速度系数-->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>8</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_CZHX</li>
+			<li>QING_YSXY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_JYZZ</defName>
+		<degreeDatas>
+			<li>
+				<label>基因主宰</label>
+				<description>[PAWN_nameDef]的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因（已排除外貌类基因）\n【技能】\n - 移除基因&lt;/color&gt;
+                </description>
+				<statFactors>
+					<GlobalLearningFactor>0</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一名被称为“万相之躯”的殖民者"{PAWN}"路过你渺小而无助的卑微营地，对{PAWN}而言，无法随意变化塑性的你同朽木腐草无异！！！</messageText>
+				<messageKey>QING_JYZZ_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_PerfectEvolution</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Research</hediffDef>
+					</li>
+					<li>
+						<hediffDef>QING_Hediff_PerfectEvolution_Eat</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_GeneStrip</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_SZMY</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>始祖末裔</label>
+				<description>[PAWN_nameDef]是始祖血脉的最后一条分支。当血猎舰队攻破血族最后的堡垒时，[PAWN_pronoun]的兄弟姐妹们一个接一个地在黎明中被烧成灰烬。始祖在最后一刻将自己的心脏挖出来塞进了[PAWN_possessive]的胸膛，一颗跳动了上万年的古老心脏，承载着一个濒危种族的全部希望。然后，始祖把[PAWN_pronoun]推进了逃生舱，自己在堡垒的大门前化为了灰烬。[PAWN_pronoun]在这颗边缘世界上醒来时，新的征程开始了。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人回复3点基础生命值 + 「命中」造成伤害25%的额外生命值。（单次攻击最多回复25点生命值）\n - 如果自身为血族每次攻击获得1点血原质。&lt;/color&gt;</description>
+				<skillGains>
+					<Melee>6</Melee>
+					<Medicine>4</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>LifeSteal</effectType>
+						<lifeStealMode>Mixed</lifeStealMode>
+						<lifeStealFlatAmount>3</lifeStealFlatAmount>
+						<lifeStealDamagePercent>0.25</lifeStealDamagePercent>
+						<lifeStealMaxPerHit>25</lifeStealMaxPerHit>
+						<lifeStealHemogenFlatAmount>1</lifeStealHemogenFlatAmount>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+					</li>
+				</hediffEffects>
+			</li>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一位始祖末裔的伟大血脉"{PAWN}"降临了你的殖民地</messageText>
+				<messageKey>QING_XueMo_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	
+		<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+			<defName>QING_WJYS</defName>
+			<degreeDatas>
+				<li>
+					<label>万机一枢</label>
+					<description>万机如轮，一枢为心。[PAWN_nameDef]将自己的血肉拆开，把骨骼替换，把神经抽出来一根根接进钢铁的调度核心。从那天起，[PAWN_nameDef]可以如臂挥使这些机械体，机械不再需要命令，它们行动如一，它们意志如一，它们共享同一个心跳。\n\n&lt;color=#00FF00&gt;【状态】\n - 由[PAWN_nameDef]控制的机械体无需补充能量且生命值翻倍。\n - 需求能量而非饮食。&lt;/color&gt;</description>
+					<disablesNeeds>
+					<!--需求禁用-->
+					<li>Food</li>
+				</disablesNeeds>
+				<enablesNeeds>
+					<li>MechEnergy</li>
+				</enablesNeeds>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.35</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<MechFormingSpeed>0.25</MechFormingSpeed>
+					<!--机械培育速度-->
+					<MechBandwidth>15</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+				</li>
+			</degreeDatas>
+			<modExtensions>
+				<li Class="QING_Traits.TraitHediffExtension">
+					<hediffApplications>
+						<li>
+							<hediffDef>QING_Hediff_Builtinenergy</hediffDef>
+							<affectSelf>false</affectSelf>
+							<affectWholeMap>true</affectWholeMap>
+							<onlyAffectMechanoids>true</onlyAffectMechanoids>
+							<onlyOwnedMechanoids>true</onlyOwnedMechanoids>
+							<checkIntervalOverride>600</checkIntervalOverride>
+						</li>
+					</hediffApplications>
+				</li>
+			</modExtensions>
+			<conflictingTraits>
+			<!--冲突-->
+			<li>QING_WWTX</li>
+		</conflictingTraits>
+		</TraitDef>
+		
+</Defs>

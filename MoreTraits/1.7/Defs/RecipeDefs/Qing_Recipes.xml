@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--=========================== 特性修饰工作台 ===========================-->
+	<RecipeDef Name="QING_TraitRecipeBase"
+	           Abstract="True">
+		<recipeUsers>
+			<li>QING_TraitModificationWorkbench</li>
+		</recipeUsers>
+		<!-- 工作所需的技能类型：智力 -->
+		<workSkill>Intellectual</workSkill>
+		<!-- 工作时显示的效果：火化效果 -->
+		<effectWorking>Cremate</effectWorking>
+		<!-- 工作时播放的音效 -->
+		<soundWorking>Recipe_Cremate</soundWorking>
+		<!-- 影响工作速度的统计量：药物合成速度 -->
+		<workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+	</RecipeDef>
+	<!--=========================== 提取动物数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_ExtractTraitData_Animal</defName>
+		<label>提取动物遗传数据（x1）</label>
+		<description>通过对新鲜动物尸体进行分子扫描，提取基础的特性修饰数据，一次能够提取出1点修饰数据。</description>
+		<jobString>正在扫描尸体数据。</jobString>
+		<!-- 动物尸体工作量较少 -->
+		<workAmount>600</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：动物尸体 -->
+						<li>CorpsesAnimal</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesAnimal</li>
+			</categories>
+			<specialFiltersToDisallow>
+				<li>AllowRotten</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 产出较少：1个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>1</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+	<!--=========================== 提取腐烂尸体数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_ExtractTraitData_Rotten</defName>
+		<label>提取腐尸遗传数据（x1）</label>
+		<description>从腐烂的尸体中提取残留的遗传数据，由于组织降解严重，产出较少，一次能够提取出1点修饰数据。</description>
+		<jobString>正在提取腐烂尸体数据。</jobString>
+		<!-- 工作量适中，处理腐烂物需要额外小心 -->
+		<workAmount>700</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：所有尸体（动物、人类、实体） -->
+						<li>CorpsesAnimal</li>
+						<li>CorpsesHumanlike</li>
+						<li>CorpsesEntity</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesAnimal</li>
+				<li>CorpsesHumanlike</li>
+				<li>CorpsesEntity</li>
+			</categories>
+			<!-- 只允许腐烂的尸体（禁用新鲜的） -->
+			<specialFiltersToDisallow>
+				<li>AllowFresh</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 研究前提：异源性修饰解析 -->
+		<researchPrerequisite>QING_CorrosionModification</researchPrerequisite>
+		<!-- 产出较少：1个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>1</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+	<!--=========================== 提取实体数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_ExtractTraitData_Entity</defName>
+		<label>提取实体遗传数据（x2）</label>
+		<description>通过对新鲜实体尸体进行分子扫描，提取通用的特性修饰数据，一次能够提取出2点修饰数据。</description>
+		<jobString>正在扫描实体数据。</jobString>
+		<!-- 工作量适中 -->
+		<workAmount>800</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：异常DLC实体尸体 -->
+						<li>CorpsesEntity</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesEntity</li>
+			</categories>
+			<specialFiltersToDisallow>
+				<li>AllowRotten</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 研究前提：异源性修饰解析 -->
+		<researchPrerequisite>QING_HeterogeneousModification</researchPrerequisite>
+		<!-- 产出：2个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>2</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+
+
+	<!--=========================== 提取人类数据 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<!-- 内部标识名 -->
+		<defName>QING_ExtractTraitData_Human</defName>
+		<!-- 显示名称 -->
+		<label>提取人类遗传数据（x3）</label>
+		<!-- 描述文本 -->
+		<description>通过对新鲜人类尸体进行分子扫描，提取珍贵的特性修饰数据，一次能够提取出3点修饰数据。</description>
+		<!-- 工作时显示的任务文本 -->
+		<jobString>正在扫描尸体数据。</jobString>
+		<!-- 所需工作量（游戏刻） -->
+		<workAmount>1000</workAmount>
+		<!-- 所需材料列表 -->
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<!-- 材料类别：人类尸体 -->
+						<li>CorpsesHumanlike</li>
+					</categories>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<!-- 材料筛选条件 -->
+		<fixedIngredientFilter>
+			<categories>
+				<li>CorpsesHumanlike</li>
+			</categories>
+			<!-- 不允许腐烂的尸体 -->
+			<specialFiltersToDisallow>
+				<li>AllowRotten</li>
+			</specialFiltersToDisallow>
+		</fixedIngredientFilter>
+		<!-- 研究前提：同源性修饰反演 -->
+		<researchPrerequisite>QING_HomologousModification</researchPrerequisite>
+		<!-- 产出物：3个特性修改数据 -->
+		<products>
+			<QING_TraitModificationData>3</QING_TraitModificationData>
+		</products>
+	</RecipeDef>
+
+	<!--=========================== 拆解高级数据记录 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_DisassembleAdvancedDataLogging</defName>
+		<label>拆解高级数据记录（x8）</label>
+		<description>将经由宏扫描站编译的高级数据记录逆向拆解，还原为基础的特性修饰数据，一次能够提取出8点修饰数据。</description>
+		<jobString>正在拆解高级数据记录。</jobString>
+		<!-- 拆解工作量较小 -->
+		<workAmount>300</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<!-- 研究前提：特性扫描工程 -->
+		<researchPrerequisite>QING_TraitTech_T2</researchPrerequisite>
+		<!-- 产出：8个特性修饰数据 -->
+		<products>
+			<QING_TraitModificationData>8</QING_TraitModificationData>
+		</products>
+		<skillRequirements>
+			<Intellectual>6</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+	<!--=========================== 生产特性突变剂 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeTraitMutationAgent</defName>
+		<label>生产特性突变剂</label>
+		<description>使用提取的遗传数据合成不稳定的突变诱导剂。</description>
+		<jobString>正在合成突变剂。</jobString>
+		<!-- 工作量较大 -->
+		<workAmount>2500</workAmount>
+		<ingredients>
+			<!-- 特性数据 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_TraitModificationData</li>
+					</thingDefs>
+				</filter>
+				<count>25</count>
+			</li>
+			<!-- 中性胺 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineIndustrial</li>
+					</thingDefs>
+				</filter>
+				<!-- 医药 -->
+				<count>3</count>
+			</li>
+		</ingredients>
+		<!-- 产出1个特性突变剂 -->
+		<products>
+			<QING_TraitMutationAgent>1</QING_TraitMutationAgent>
+		</products>
+		<!-- 技能要求：智力6级 -->
+		<skillRequirements>
+			<Intellectual>8</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+	<!--=========================== 生产特性移除剂 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeTraitRemover</defName>
+		<label>生产特性移除剂</label>
+		<description>合成能够靶向消除表观遗传标记的特效移除剂。</description>
+		<jobString>正在合成移除剂。</jobString>
+		<!-- 工作量更大 -->
+		<workAmount>3000</workAmount>
+		<ingredients>
+			<!-- 需要更多材料 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_TraitModificationData</li>
+					</thingDefs>
+				</filter>
+				<count>40</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineIndustrial</li>
+					</thingDefs>
+				</filter>
+				<!-- 医药 -->
+				<count>8</count>
+			</li>
+		</ingredients>
+		<!-- 产出标准游戏中的特性移除剂 -->
+		<products>
+			<TraitRemover>1</TraitRemover>
+		</products>
+		<!-- 更高技能要求 -->
+		<skillRequirements>
+			<Intellectual>10</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+	<!--=========================== 生产特性提取剂 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeTraitExtractor</defName>
+		<label>生产特性提取剂</label>
+		<description>利用高级数据和先进电子元件合成功能复杂的特性提取与注入装置。</description>
+		<jobString>正在合成提取剂。</jobString>
+		<!-- 最大工作量 -->
+		<workAmount>5000</workAmount>
+		<ingredients>
+			<!-- 需要大量特性数据 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_TraitModificationData</li>
+					</thingDefs>
+				</filter>
+				<count>80</count>
+			</li>
+			<!-- 需要大量中性胺 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>30</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineUltratech</li>
+					</thingDefs>
+				</filter>
+				<!-- 医药 -->
+				<count>5</count>
+			</li>
+			<!-- 需要额外的高级组件 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentSpacer</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<!-- 研究前提：特性修饰进阶 -->
+		<researchPrerequisite>QING_TraitModification_Advanced</researchPrerequisite>
+		<!-- 产出标准游戏中的特性提取剂 -->
+		<products>
+			<TraitExtractor>1</TraitExtractor>
+		</products>
+		<!-- 最高技能要求 -->
+		<skillRequirements>
+			<Intellectual>15</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+	<!--=========================== 生产特性复制剂 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeTraitCopier</defName>
+		<label>生产特性复制剂</label>
+		<description>合成能够复制目标特性而不移除原特性的特殊制剂。</description>
+		<jobString>正在合成复制剂。</jobString>
+		<!-- 工作量适中 -->
+		<workAmount>3500</workAmount>
+		<ingredients>
+			<!-- 需要较多特性数据 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>15</count>
+			</li>
+			<!-- 需要中性胺 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>MedicineUltratech</li>
+					</thingDefs>
+				</filter>
+				<!-- 闪耀医药 -->
+				<count>8</count>
+			</li>
+			<!-- 需要特性提取剂 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>TraitExtractor</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<!-- 需要特性移除剂 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>TraitRemover</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</ingredients>
+		<!-- 产出特性复制剂 -->
+		<!-- 研究前提：特性修饰进阶 -->
+		<researchPrerequisite>QING_TraitTech_T2_2</researchPrerequisite>
+		<products>
+			<QING_TraitCopier>1</QING_TraitCopier>
+		</products>
+		<!-- 技能要求：智力16级 -->
+		<skillRequirements>
+			<Intellectual>16</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+	<!-- ==================== 手术配方 ==================== -->
+	<!-- 手术配方基础模板 - 参考原版SurgeryFlesh -->
+	<RecipeDef Abstract="True"
+	           Name="QING_SurgeryBase">
+		<effectWorking>Surgery</effectWorking>
+		<soundWorking>Recipe_Surgery</soundWorking>
+		<workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+		<workSkill>Medicine</workSkill>
+		<workSkillLearnFactor>16</workSkillLearnFactor>
+		<surgeryOutcomeEffect>SurgeryOutcomeBase</surgeryOutcomeEffect>
+		<!-- 手术直接对人类角色显示 -->
+		<recipeUsers>
+			<li>Human</li>
+		</recipeUsers>
+	</RecipeDef>
+	<!-- 
+    手术配方：活体数据采集
+    对活体角色执行致命数据提取，获得大量特性修饰数据
+  -->
+	<RecipeDef ParentName="QING_SurgeryBase">
+		<!-- 内部标识名 -->
+		<defName>QING_Surgery_ExtractLiveData</defName>
+		<!-- 显示名称 -->
+		<label>活体数据采集</label>
+		<!-- 描述文本 -->
+		<description>对活体目标进行致命的数据提取手术，在目标死亡前完整采集15点特性修饰数据。这是一个极其残忍且不可逆的过程。</description>
+		<!-- 工作时显示的任务文本 -->
+		<jobString>正在采集活体数据。</jobString>
+		<!-- 自定义RecipeWorker处理逻辑 -->
+		<workerClass>QING_Traits.Recipes.QING_Recipe_ExtractLiveData</workerClass>
+		<!-- 所需工作量（游戏刻） -->
+		<workAmount>2000</workAmount>
+		<!-- 隐藏身体部位名称（因为不是针对特定部位） -->
+		<hideBodyPartNames>true</hideBodyPartNames>
+		<!-- 不针对特定身体部位 -->
+		<targetsBodyPart>false</targetsBodyPart>
+		<!-- 这是违规行为（致命手术） -->
+		<isViolation>true</isViolation>
+		<!-- 手术成功概率加成 -->
+		<surgerySuccessChanceFactor>3</surgerySuccessChanceFactor>
+		<!-- 研究前提：特性数据采集学 -->
+		<researchPrerequisite>QING_TraitTech_T1</researchPrerequisite>
+		<!-- 需要医药作为材料 -->
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Medicine</li>
+					</categories>
+				</filter>
+				<count>2</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Medicine</li>
+			</categories>
+		</fixedIngredientFilter>
+	</RecipeDef>
+
+	
+		<!--=========================== 生产特性培养基 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeCharacteristicMedia</defName>
+		<label>生产特性培养基</label>
+		<description>利用数据记录中的一些新奇发现，通过结合中性胺能够生产出一种新奇的特殊培养基</description>
+		<jobString>正在生产高级特性培养基</jobString>
+		<workAmount>1200</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Luciferium</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Neutroamine</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<researchPrerequisite>QING_TraitTech_T4</researchPrerequisite>
+		<products>
+			<QING_CharacteristicMedia>1</QING_CharacteristicMedia>
+		</products><skillRequirements>
+			<Intellectual>10</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+		<!--=========================== 生产特性提纯剂 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeCharacteristicPurifiers</defName>
+		<label>生产特性提纯剂</label>
+		<description>特性提纯剂是一种复合型药剂，能够通过对数据记录的重新组合提炼出更加纯粹的生物特质架构。（由于原版的小体积架构，实际需求为30黄金）</description>
+		<jobString>正在制作特性提纯剂</jobString>
+		<workAmount>2000</workAmount>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_TraitMutationAgent</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Gold</li>
+					</thingDefs>
+				</filter>
+				<!-- 黄金属于smallVolume物品(单位体积0.1)，count按体积计算，3体积=30个黄金 -->
+				<count>3</count>
+			</li>
+		</ingredients>
+		<researchPrerequisite>QING_TraitTech_T4</researchPrerequisite>
+		<products>
+			<QING_CharacteristicPurifiers>1</QING_CharacteristicPurifiers>
+		</products>
+		<skillRequirements>
+			<Intellectual>10</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+
+	<!--=========================== 制作神经接口插槽 ===========================-->
+	<RecipeDef ParentName="QING_TraitRecipeBase">
+		<defName>QING_MakeNeuralInterfaceSlot</defName>
+		<label>制作神经接口插槽</label>
+		<description>制造一种先进的神经接口腰带装置。该装置可以复刻并存储角色的特性，让佩戴者获得被复刻的特性。由于涉及复杂的神经连接技术，成品没有品级差异。</description>
+		<jobString>正在制作神经接口插槽。</jobString>
+		<!-- 高工作量 -->
+		<workAmount>15000</workAmount>
+		<ingredients>
+			<!-- 玻璃钢 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Plasteel</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+			<!-- 工业组件 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ComponentIndustrial</li>
+					</thingDefs>
+				</filter>
+				<count>3</count>
+			</li>
+			<!-- 高级数据记录 -->
+			<li>
+				<filter>
+					<thingDefs>
+						<li>QING_AdvancedDataLogging</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<!-- 研究前提：神经接口技术 -->
+		<researchPrerequisite>QING_TraitTech_T5</researchPrerequisite>
+		<!-- 产出：1个神经接口插槽 -->
+		<products>
+			<QING_NeuralInterfaceSlot>1</QING_NeuralInterfaceSlot>
+		</products>
+		<!-- 技能要求 -->
+		<skillRequirements>
+			<Crafting>15</Crafting>
+			<Intellectual>10</Intellectual>
+		</skillRequirements>
+	</RecipeDef>
+
+</Defs>

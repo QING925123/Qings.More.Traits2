@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	================================================================================
+	HediffCompProperties_Shield 护盾组件
+	================================================================================
+	为 Pawn 提供能量护盾系统，支持充能、吸收伤害、消耗系统及 Gizmo 交互控制。
+
+	注意：HediffDef 的 hediffClass 必须设置为
+	QING_Traits.Hediff_Shield
+
+	【基础属性】
+	energyMax                 float      - 护盾最大能量值 [300]
+	energyGainPerSecond       float      - 每秒恢复的护盾能量 [2]
+	                                       ★ 注意：当 enableConsumption=true 时本项【不生效】，
+	                                         恢复速度改由 resourceConsumptionSpeed 决定，
+	                                         详见下方【消耗系统】末尾的说明。
+	secondsToBeginRecharge    float      - 充能受击冷却（秒）：受伤后开始充能的延迟时间 [5]
+	damageAbsorbFactor        float      - 伤害吸收因子：每点护盾值可吸收的伤害量 [5]
+	brokenCooldownSeconds     float      - 破损冷却（秒）：护盾破损后开始充能的延迟时间 [3000]
+
+	【视觉效果】
+	shieldGraphicPath         string     - 护盾贴图路径
+	uiBackgroundColor         string     - 盾条背景颜色 R,G,B,A ["0.2,0.4,0.8,0.8"]
+	uiFillColor               string     - 盾条填充颜色 R,G,B,A ["0.49,0.12,0.13,1"]
+	showOnlyWhenDrafted       bool       - 是否仅在征召时显示护盾 [true]
+
+	【UI间距】
+	uiSpacing                 int        - 护盾条与其他UI元素的间距（像素）[5]
+	uiWidth                   int        - 护盾条的最大宽度（像素）[140]
+	uiHeight                  int        - 护盾条的高度（像素）[70]
+
+	【消耗系统（enableConsumption=true时生效）】
+	enableConsumption         bool       - 是否启用消耗系统 [false]
+	consumptionType           枚举       - 消耗类型，取 ShieldResourceType 的成员名（区分大小写）：
+	                                        Food / Rest / Comfort / Outdoors / Indoors / Joy / Beauty
+	                                        本字段在 C# 侧是枚举而非字符串；RimWorld 会按名字解析，
+	                                        所以 XML 直接写 <consumptionType>Rest</consumptionType> 即可。
+	                                        名字写错会在启动时报解析错误，不会静默回退成默认值。
+
+	                                        【两类资源语义完全不同，别混用】
+	                                        · 消耗型：Food / Rest / Comfort / Joy
+	                                          充能时真实扣除对应需求；资源耗尽则停止充能。
+	                                        · 条件型：Outdoors / Indoors / Beauty
+	                                          不扣除任何东西，只当充能开关用：
+	                                          Outdoors / Indoors = 必须在室外 / 室内才充能；
+	                                          Beauty = 周围平均美观度 × 10% 作为充能效率，
+	                                                   已钳制到 0%-100%，美观度为负时不充能。
+
+	hitConsumptionAmount      float      - 被击中时的消耗值（百分比）[1.0]
+	                                       每次护盾成功吸收伤害时（含被击破的那一次）额外扣除的资源百分比。
+	                                       资源不足时不会阻止护盾吸收伤害，只是扣不动而已
+	                                       （与恢复期「资源不足则不充能」是两套独立规则）。
+	                                       仅对消耗型资源有意义，条件型资源不会被扣除。
+	resourceConsumptionSpeed  float      - 资源消耗速度（每秒）[1.2]
+
+	【重要：enableConsumption=true 时 energyGainPerSecond 会被忽略】
+	开启消耗系统后，护盾恢复走「消耗多少资源、就换多少护盾」这条路：
+	    每次恢复 tick 的护盾增量 = resourceConsumptionSpeed / 60 × tickInterval
+	    每次恢复 tick 的资源消耗 = 同一数值（1 点护盾 = 1% 资源值）
+	也就是说此时「恢复多快」和「耗资源多狠」被绑成同一个旋钮，只由 resourceConsumptionSpeed 决定。
+	XML 里同时写 energyGainPerSecond 不会报错，但完全不起作用 ——
+	想调充能速度请改 resourceConsumptionSpeed。
+
+	【音效】
+	breakSound                SoundDef   - 护盾破裂音效
+	absorbSound               SoundDef   - 吸收伤害音效
+
+	【Gizmo交互（v2.0+）】
+	showGizmo                 bool       - 显示Gizmo按钮 [true]
+	allowToggle               bool       - 允许玩家开关护盾 [false]
+	allowManualReset          bool       - 允许冷却期间强制重置（带惩罚）[false]
+	manualResetCooldownPenalty int       - 手动重置额外冷却惩罚（tick）[300]
+	gizmoIconPath             string     - 自定义Gizmo图标路径（可选）
+	resetGizmoIconPath        string     - 自定义重置按钮图标路径（可选）
+
+	【破裂奖励（v3.0+）】
+	onBreakRewards            List(TraitRewardConfig) - 护盾破裂时触发的奖励列表
+
+	【状态显示】
+	健康面板标签旁显示护盾状态：
+	  正常：{能量百分比}（护盾正常启用中）
+	  冷却：{能量百分比}（护盾处于冷却回复期）
+	  禁用：{能量百分比}（护盾被玩家手动禁用）
+
+	最小配置模板：
+	<li Class="QING_Traits.HediffCompProperties_Shield">
+		<energyMax>300</energyMax>
+		<energyGainPerSecond>2</energyGainPerSecond>
+		<secondsToBeginRecharge>5</secondsToBeginRecharge>
+		<damageAbsorbFactor>5</damageAbsorbFactor>
+		<brokenCooldownSeconds>3000</brokenCooldownSeconds>
+		<shieldGraphicPath>Things/Mote/EnergyShield</shieldGraphicPath>
+		<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+		<uiBackgroundColor>(0.85, 0.8, 0.6, 0.8)</uiBackgroundColor>
+		<uiFillColor>(0.49, 0.12, 0.13, 1)</uiFillColor>
+		<uiSpacing>5</uiSpacing>
+		<uiWidth>140</uiWidth>
+		<uiHeight>70</uiHeight>
+		<enableConsumption>false</enableConsumption>
+		<breakSound>EnergyShield_Broken</breakSound>
+		<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+	</li>
+
+	含Gizmo交互和消耗系统的完整配置示例：
+	<li Class="QING_Traits.HediffCompProperties_Shield">
+		<energyMax>150</energyMax>
+		<energyGainPerSecond>2</energyGainPerSecond>
+		<secondsToBeginRecharge>0</secondsToBeginRecharge>
+		<damageAbsorbFactor>3</damageAbsorbFactor>
+		<brokenCooldownSeconds>6000</brokenCooldownSeconds>
+		<shieldGraphicPath>Things/Mote/EnergyShield</shieldGraphicPath>
+		<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+		<showGizmo>true</showGizmo>
+		<allowToggle>true</allowToggle>
+		<allowManualReset>true</allowManualReset>
+		<manualResetCooldownPenalty>300</manualResetCooldownPenalty>
+		<enableConsumption>true</enableConsumption>
+		<consumptionType>Rest</consumptionType>
+		<hitConsumptionAmount>2.0</hitConsumptionAmount>
+		<resourceConsumptionSpeed>1.2</resourceConsumptionSpeed>
+		<onBreakRewards>
+			<li>
+				<rewardType>Custom</rewardType>
+				<customEffectId>QING_ExtinguishExplosion</customEffectId>
+				<radius>3</radius>
+			</li>
+		</onBreakRewards>
+		<breakSound>EnergyShield_Broken</breakSound>
+		<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+	</li>
+-->
+<Defs>
+	<!-- 帝国之御 -->
+	<HediffDef>
+		<defName>QING_EnergyShield_DGZY</defName>
+		<label>帝国之御</label>
+		<description>帝国之御是一种先进的单兵能量护盾系统，源自闪耀世界科技，专为战场生存设计。它不仅是简单的防护装置，更是一个完整的能量场管理系统，能够根据使用者的战斗风格和战场环境动态调整防护策略。</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(1.0, 0.2, 0.2)</defaultLabelColor>
+		<!-- 鲜红 -->
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+				</statOffsets>
+			</li>
+		</stages>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>300</energyMax>
+				<energyGainPerSecond>2</energyGainPerSecond>
+				<secondsToBeginRecharge>5</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>5</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>3000</brokenCooldownSeconds>
+				<!-- 破损冷却（秒） -->
+				<!-- 视觉效果配置 -->
+				<shieldGraphicPath>Things/Mote/EnergyShield_DGZY</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.85, 0.8, 0.6, 0.8)</uiBackgroundColor>
+				<!-- 盾条背景色：香槟金 -->
+				<uiFillColor>(0.49, 0.12, 0.13, 1)</uiFillColor>
+				<!-- 盾条填充色：血红，不透明 -->
+				<!-- UI间距配置 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_EnergyShield_CJHD</defName>
+		<label>残晶屏障</label>
+		<description>一面从远古遗迹深处剥离的半成品护盾发生器，外壳还残留着未被完全打磨的矿物结晶纹路。它的储能容量仅有制式护盾的五分之一，薄得让人缺乏安全感，却拥着某种违背现代工程学的异常特性——每次过载崩解后，那些破碎的能量晶格会以惊人的速度自我重组，在数秒内重新撑起那片脆弱却固执的微光。</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+			</li>
+		</stages>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>20</energyMax>
+				<energyGainPerSecond>0.7</energyGainPerSecond>
+				<secondsToBeginRecharge>1.0</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>2</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>5</brokenCooldownSeconds>
+				<!-- 破损冷却（秒） -->
+				<!-- 视觉效果配置 -->
+				<shieldGraphicPath>Things/Mote/EnergyShield_CJHD</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
+				<!-- 盾条背景色：深蓝 -->
+				<uiFillColor>(0.5, 0.8, 1.0, 1.0)</uiFillColor>
+				<!-- 盾条填充色：淡蓝，不透明 -->
+				<!-- UI间距配置 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_EnergyShield_IonChargeShield</defName>
+		<label>离子电荷护盾</label>
+		<description>一种将简短电荷技术重新编译的新型护盾技术，能够在战斗中不断恢复但是一旦破损需要长时间的重新充能，这种电荷技术不仅能够充当护盾，还能够电刺激人体，缓慢恢复精神力</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(0.9, 0.71, 0.13)</defaultLabelColor>
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<StaggerDurationFactor>-0.3</StaggerDurationFactor>
+					<!--抑止时间系数-->
+				</statOffsets>
+			</li>
+		</stages>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>150</energyMax>
+				<energyGainPerSecond>2</energyGainPerSecond>
+				<secondsToBeginRecharge>0</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>3</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>6000</brokenCooldownSeconds>
+				<shieldGraphicPath>Things/Mote/EnergyShield_IonChargeShield</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
+				<uiFillColor>(0.9, 0.71, 0.13, 1.0)</uiFillColor>
+				<!-- 盾条填充色：金盏花黄 ，不透明 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+			<!-- 精神力恢复组件 -->
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<!-- 精神力恢复间隔（以帧为单位） -->
+				<regenIntervalTicks>5000</regenIntervalTicks>
+				<!-- 每次恢复的精神力百分比，0.01=1% -->
+				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
+				<!-- 是否只在精神力低于阈值时恢复 -->
+				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+				<!-- 精神力恢复阈值，当onlyRegenBelowThreshold为true时生效 -->
+				<regenThreshold>1</regenThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>Mysteriouspotion_HeartEnergyPotion</defName>
+		<label>心能合剂</label>
+		<description>饮用后周身发出淡淡紫色华光，能够依靠自身的精力（休息）抵挡来自外界的伤害</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.4, 0.8)</defaultLabelColor>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<statOffsets>
+					<RestRateMultiplier>-0.25</RestRateMultiplier>
+					<!--休息率系数-->
+					<RestFallRateFactor>0.25</RestFallRateFactor>
+					<!--疲劳率-->
+				</statOffsets>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>100</energyMax>
+				<secondsToBeginRecharge>0.25</secondsToBeginRecharge>
+				<damageAbsorbFactor>4.0</damageAbsorbFactor>
+				<brokenCooldownSeconds>300</brokenCooldownSeconds>
+				<!-- 视觉效果配置 -->
+				<shieldGraphicPath>Things/Mote/HeartEnergyPotion</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.4, 0.2, 0.4, 0.8)</uiBackgroundColor>
+				<uiFillColor>(0.8, 0.4, 0.8, 1.0)</uiFillColor>
+				<!-- UI间距配置 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>true</enableConsumption>
+				<consumptionType>Rest</consumptionType>
+				<hitConsumptionAmount>2.0</hitConsumptionAmount>
+				<resourceConsumptionSpeed>1.2</resourceConsumptionSpeed>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_BloodSoulArmor</defName>
+		<label>血灵护盾</label>
+		<description>一道由深红色魂质凝聚而成的半透明护盾笼罩着此人。护盾表面不断浮现扭曲的灵能符文，每一次格挡攻击，符文便会短暂地发出幽蓝色的哀嚎——那是被束缚的魂体在替此人承受痛苦。护盾正在缓慢消散，契约的次数也永久减少了一次。</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>1500</energyMax>
+				<energyGainPerSecond>5</energyGainPerSecond>
+				<secondsToBeginRecharge>1</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>4</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>12000</brokenCooldownSeconds>
+				<shieldGraphicPath>Things/Mote/EnergyShield_BloodSoulArmor</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.2, 0.4, 0.8, 0.8)</uiBackgroundColor>
+				<uiFillColor>(1, 0, 0, 1.0)</uiFillColor>
+				<!-- 盾条填充色 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- ==================== 破裂奖励系统演示护盾（v3.0 新增）==================== -->
+	<!-- 圣域庇护：演示 onBreakRewards 配置，每次破裂同时触发三种 Custom 效果 -->
+	<HediffDef>
+		<defName>QING_EnergyShield_HolySanctuary</defName>
+		<label>圣域庇护</label>
+		<description>源自古老修道院圣物的护盾发生器。当护盾被击破的瞬间，封印于其中的圣火将倾泻而出——既会扑灭周遭的烈焰，又会以神圣的烟幕遮蔽友军的身影，并释放一道EMP脉冲瘫痪周遭的机械族。但每次破裂都会消耗圣物的能量，需要漫长的充能才能再次唤醒。</description>
+		<hediffClass>QING_Traits.Hediff_Shield</hediffClass>
+		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
+		<!-- 金色 -->
+		<isBad>false</isBad>
+		<priceImpact>true</priceImpact>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+			</li>
+		</stages>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_Shield">
+				<energyMax>200</energyMax>
+				<energyGainPerSecond>1.5</energyGainPerSecond>
+				<secondsToBeginRecharge>3</secondsToBeginRecharge>
+				<!-- 充能受击冷却（秒） -->
+				<damageAbsorbFactor>4</damageAbsorbFactor>
+				<!-- 伤害吸收因子 -->
+				<brokenCooldownSeconds>4800</brokenCooldownSeconds>
+				<!-- 破损冷却（秒），80秒 -->
+				<!-- 视觉效果配置 -->
+				<shieldGraphicPath>Things/Mote/EnergyShield_DGZY</shieldGraphicPath>
+				<showOnlyWhenDrafted>true</showOnlyWhenDrafted>
+				<uiBackgroundColor>(0.2, 0.2, 0.4, 0.8)</uiBackgroundColor>
+				<!-- 盾条背景色：深蓝紫 -->
+				<uiFillColor>(1.0, 0.84, 0.0, 1.0)</uiFillColor>
+				<!-- 盾条填充色：金色，不透明 -->
+				<!-- UI间距配置 -->
+				<uiSpacing>5</uiSpacing>
+				<uiWidth>140</uiWidth>
+				<uiHeight>70</uiHeight>
+				<!-- 消耗系统配置 -->
+				<enableConsumption>false</enableConsumption>
+				<!-- 音效配置 -->
+				<breakSound>EnergyShield_Broken</breakSound>
+				<absorbSound>EnergyShield_AbsorbDamage</absorbSound>
+				<!-- ==================== 破裂奖励配置（v3.0 新增）==================== -->
+				<!-- 每次护盾破裂都会执行以下所有奖励，无独立冷却 -->
+				<!-- 完全复用 QING_TraitRewardExecutor 通用奖励系统 -->
+				<onBreakRewards>
+					<!-- 1. 灭火泡沫爆炸：扑灭3格半径内的火焰，并在地面生成灭火泡沫污渍 -->
+					<li>
+						<rewardType>Custom</rewardType>
+						<customEffectId>QING_ExtinguishExplosion</customEffectId>
+						<radius>3</radius>
+					</li>
+					<!-- 2. 致盲烟雾爆炸：在4格半径内释放 BlindSmoke 气体，遮蔽视野干扰敌人瞄准 -->
+					<li>
+						<rewardType>Custom</rewardType>
+						<customEffectId>QING_SmokeExplosion</customEffectId>
+						<radius>4</radius>
+					</li>
+					<!-- 3. EMP爆炸：在3格半径内造成EMP伤害，瘫痪机械族与能量护盾 -->
+					<li>
+						<rewardType>Custom</rewardType>
+						<customEffectId>QING_EmpExplosion</customEffectId>
+						<radius>3</radius>
+					</li>
+				</onBreakRewards>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

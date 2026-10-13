@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- 特性监视控制台 - 打开窗口的全局快捷键 -->
+	<!-- 默认未绑定（None），玩家可在「选项 - 键盘」或窗口内「编辑快捷键」按钮中自行设置 -->
+	<!-- 归属自定义分类 QING_MoreTraits（「青的更多特性」），在快捷键设置界面单独成组 -->
+	<KeyBindingDef>
+		<defName>QING_OpenTraitMonitorConsole</defName>
+		<label>打开特性监视控制台</label>
+		<category>QING_MoreTraits</category>
+		<defaultKeyCodeA>None</defaultKeyCodeA>
+	</KeyBindingDef>
+
+	<!-- 数据贸易通讯台 - 打开窗口的全局快捷键 -->
+	<!-- 与监视控制台一致：默认未绑定（None），呼出前提是地图上至少拥有一台已通电的数据贸易通讯台 -->
+	<KeyBindingDef>
+		<defName>QING_OpenTraitTradeStation</defName>
+		<label>打开数据贸易通讯台</label>
+		<category>QING_MoreTraits</category>
+		<defaultKeyCodeA>None</defaultKeyCodeA>
+	</KeyBindingDef>
+
+</Defs>

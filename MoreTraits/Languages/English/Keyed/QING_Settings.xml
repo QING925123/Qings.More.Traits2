@@ -93,8 +93,6 @@
 	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_DisableTraitNotifications>Disable Trait Notifications</QING_Settings_DisableTraitNotifications>
-	<QING_Settings_DisableTraitNotifications_Tooltip>When enabled, trait messages including custom health and skill notifications will no longer appear</QING_Settings_DisableTraitNotifications_Tooltip>
-	<QING_Settings_DisableTraitNotifications_Info>When disabled, the following messages will no longer appear:\n• Custom hediff added messages\n• Custom skill added messages\n• Trait holder notification messages</QING_Settings_DisableTraitNotifications_Info>
 	
 	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
 	<QING_Settings_DisablePriceOffset>Disable Trait Price Offset</QING_Settings_DisablePriceOffset>

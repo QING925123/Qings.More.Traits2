@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_LTH</defName>
+		<degreeDatas>
+			<li>
+				<label>灵体化</label>
+				<description>霍拉克斯的低语在[PAWN_nameDef]的存在深处凿开了一道裂隙。从此，[PAWN_pronoun]的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n&lt;color=#00FF00&gt;【状态】\n - 缓慢修复自身损伤&lt;/color&gt;</description>
+				<statFactors>
+					<MeatAmount>0</MeatAmount>
+					<!--可获肉量系数-->
+					<LeatherAmount>0</LeatherAmount>
+					<!--可获皮革量系数-->
+					<Mass>0.01</Mass>
+					<!--质量-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Regeneration_LT</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_LTBS</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Social</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>灵体捕手</label>
+				<description>{PAWN_nameDef}的双手似乎只对非实体有效，{PAWN_possessive}能轻松禁锢灵能生物，却连醉汉的衣角都抓不住。\n\n&lt;color=#00FF00&gt; - 「击杀」实体获得心情\n - 阻止金属怪形感染&lt;/color&gt;</description>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li>Morbid</li>
+					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">-0.35</ArrestSuccessChance>
+					<!--拘捕成功率-->
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">-0.35</SuppressionPower>
+					<!-- 镇压能力 -->
+					<ActivitySuppressionRate MayRequire="Ludeon.RimWorld.Anomaly">1.0</ActivitySuppressionRate>
+					<!-- 异常实体压制速度 -->
+				</statOffsets>
+				<statFactors>
+					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">1.1</PsychicEntropyRecoveryRate>
+					<!-- 心灵熵恢复速率 -->
+				</statFactors>
+				<!-- 随机精神状态 -->
+				<randomMentalState>EntityKiller</randomMentalState>
+				<randomMentalStateMtbDaysMoodCurve>
+					<points>
+						<li>(0, 60)</li>
+					</points>
+				</randomMentalStateMtbDaysMoodCurve>
+				<!-- 禁用心情 -->
+				<disallowedThoughts>
+					<li>WearingDreadLeather</li>
+				</disallowedThoughts>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>2</Intellectual>
+					<Social>2</Social>
+				</skillGains>
+				<disallowedMentalStates>
+					<!-- 崩溃类型 -->
+					<li>CorpseObsession</li>
+					<!-- 尸体迷恋 -->
+				</disallowedMentalStates>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+			<li>Social</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_SZJP</defName>
+		<degreeDatas>
+			<li>
+				<label>盛装祭品</label>
+				<description>可怜的[PAWN_nameDef]被推上祭坛的时候，所有人都在笑。因为[PAWN_pronoun]让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道[PAWN_nameDef]在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，[PAWN_nameDef]逃了出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」参与者获得高额（+35）心情加成&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
+					<!-- 心灵仪式效果 -->
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 祭牲效果扩展 -->
+			<li Class="QING_Traits.TraitSacrificeEffectExtension">
+				<enableSacrificeEffects>true</enableSacrificeEffects>
+				<sacrificeEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>Mood</rewardType>
+								<thoughtDef>QING_Thought_PerfectConclusion</thoughtDef>
+								<target>AllParticipants</target>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的盛大献祭让所有参与者心情愉悦。</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</sacrificeEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+</Defs>

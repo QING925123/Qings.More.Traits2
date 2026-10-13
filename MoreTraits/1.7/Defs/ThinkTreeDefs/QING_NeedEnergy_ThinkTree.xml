@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--
+	================================================================================
+	需求挂载系统 · 人类充电行为补齐（ThinkTreeDef 注入）
+	================================================================================
+	设计意图：
+	通过特性把原版 MechEnergy 需求挂到人类身上后，人类虽然拥有能量条，
+	但原版 Humanlike think tree 里没有任何能量相关节点，导致：
+	  1. 不会被 JobGiver_GetEnergy_Charger 派去充电站；
+	  2. 队友把其搬到充电站后，MechCharge 作业立刻被主行为树覆盖，
+	     Need_MechEnergy.NeedInterval() 遂反复强制派 JobDefOf.SelfShutdown，表现为"跑开又瘫倒"。
+
+	本 Def 通过原版提供的 modder 插入钩子 Humanlike_PreMain，
+	把 Mechanoid.xml 中同一套原版节点接入人类 think tree。
+
+	插入点选择理由：
+	  Humanlike_PreMain 位于 TraitBehaviors 之后、MainColonistBehaviorCore 之前，
+	  即"精神崩溃 / 被征召 / 领主任务 / 囚犯管理"等紧急逻辑全部优先于充电，
+	  只在"接下来该做什么工作"这一决策层插入充电行为。
+
+	零副作用保证：
+	  JobGiver_GetEnergy_Charger.TryGiveJob 首句即 ShouldAutoRecharge(pawn)，
+	  该方法对 pawn.needs.energy == null 直接返回 false。
+	  因此没有能量需求的人类，本节点等价于不存在，原版行为完全不受影响。
+	================================================================================
+	-->
+	<ThinkTreeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_Humanlike_EnergyNeed</defName>
+		<!-- 原版 Humanlike 树的官方插入钩子 -->
+		<insertTag>Humanlike_PreMain</insertTag>
+		<!-- 同一插入钩子下多个子树时按优先级降序排列，数值越大越靠前 -->
+		<insertPriority>50</insertPriority>
+		<thinkRoot Class="ThinkNode_Priority">
+			<subNodes>
+				<!-- ① 已在充电（needs.energy.currentCharger != null）：维持充电作业，避免被主行为树打断 -->
+				<li Class="ThinkNode_ConditionalRecharging">
+					<subNodes>
+						<li Class="JobGiver_GetEnergy_Charger" />
+					</subNodes>
+				</li>
+				<!-- ② 电量耗尽且已处于自毁休眠：原地维持休眠（与 Mechanoid.xml 同款接线，需队友搬运） -->
+				<li Class="ThinkNode_ConditionalLowEnergy">
+					<subNodes>
+						<li Class="JobGiver_SelfShutdown" />
+					</subNodes>
+				</li>
+				<!-- ③ 电量低于自充电阈值：自行前往最近的充电站充电，充满为止 -->
+				<li Class="JobGiver_GetEnergy_Charger" />
+			</subNodes>
+		</thinkRoot>
+	</ThinkTreeDef>
+</Defs>

@@ -1885,4 +1885,40 @@
 	
 
 
+	<TraitDef>
+		<defName>QING_FT</defName>
+		<degreeDatas>
+			<li>
+				<label>饭桶</label>
+				<description>{PAWN_nameDef}非常乐于吃下更多的食物，没人能打断{PAWN_nameDef}的进食。{PAWN_pronoun}认为，被打断进食比被刀子捅还难以忍受。\n\n&lt;color=#00FF00&gt; - 进食期间无法被征召&lt;/color&gt;</description>
+				<statFactors>
+					<QING_BodyPartMaxHealthFactor>1.5</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+					<EatingSpeed>0.3</EatingSpeed>
+					<!-- 进食速度 -->
+					<MoveSpeed>0.9</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statFactors>
+				<statOffsets>
+					<PainShockThreshold>0.15</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 行为锁：进食期间禁止征召 -->
+			<li Class="QING_Traits.ModExtension_QING_ActionLock">
+				<locks>
+					<li>
+						<lockType>DraftBlock</lockType>
+						<!--锁定的指令：禁止征召-->
+						<target>Eating</target>
+						<!--触发行为：进食-->
+						<foodOnly>true</foodOnly>
+						<!--只认正经吃饭（排除嗑药、尸体、输血包）-->
+					</li>
+				</locks>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

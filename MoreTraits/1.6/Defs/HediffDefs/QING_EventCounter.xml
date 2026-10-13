@@ -721,7 +721,7 @@
 	-->
 	<HediffDef>
 		<defName>QING_Hediff_CrossRewardBattle</defName>
-		<label>浴血战神</label>
+		<label>浴血战神测试</label>
 		<description>演示通用奖励系统跨组件能力的示例状态：每承受10次伤害，自动治疗伤口、释放战斗气息，并向周围敌人施加毒素。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.9, 0.3, 0.2)</defaultLabelColor>
@@ -729,7 +729,14 @@
 		<tendable>false</tendable>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<counterType>Damage</counterType>
+				<counterType>Sleep</counterType>
+				<!--
+					sleepCountMode 睡眠计数模式（默认 WakeNaturally）：
+					  WakeNaturally = 睡够了自然醒才算一次 —— 依据原版 RestUtility.ShouldWakeUp，
+					                  没睡够就被叫醒 / 被征兆打断不计入，死亡休眠结束计入一次；
+					  FallAsleep    = 一进入睡眠状态就算一次（旧版行为，可被反复征兆刷取）。
+				-->
+				<sleepCountMode>WakeNaturally</sleepCountMode>
 				<maxCount>10</maxCount>
 				<showMessage>true</showMessage>
 				<removeOnTrigger>false</removeOnTrigger>
@@ -756,6 +763,37 @@
 						<targetRadius>4</targetRadius>
 						<affectEnemiesOnly>true</affectEnemiesOnly>
 						<affectIncludeSelf>false</affectIncludeSelf>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!--==============================================================  嗜杀：击杀计数器  ==============================================================-->
+	<HediffDef>
+		<defName>QING_Hediff_KillUrge</defName>
+		<label>嗜杀</label>
+		<description>以近战收割生命。每完成 3 次击杀，恢复自身 10 点生命值。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.78, 0.12, 0.12)</defaultLabelColor>
+		<!-- 暗红 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>3</maxCount>
+				<showMessage>true</showMessage>
+				<!-- 触发后重新开始计数（循环状态） -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 只统计人类与机械族，不含动物 -->
+				<countHumans>true</countHumans>
+				<countMechanoids>true</countMechanoids>
+				<countAnimals>false</countAnimals>
+				<rewards>
+					<li>
+						<rewardType>Heal</rewardType>
+						<target>Self</target>
+						<healAmount>10</healAmount>
 					</li>
 				</rewards>
 			</li>

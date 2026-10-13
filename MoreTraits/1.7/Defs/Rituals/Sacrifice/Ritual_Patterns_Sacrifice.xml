@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       仪式模式定义：献祭仪典
+       设计意图：
+       - 参考VIE的WickerManBurning仪式结构
+       - 随时可发起（alwaysStartAnytime）
+       - 不需要特殊目标建筑（通过角色系统选择献祭目标）
+       ============================================================ -->
+  <RitualPatternDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>QING_SacrificeRitualPattern</defName>
+    <ritualBehavior>QING_SacrificeRitualBehavior</ritualBehavior>
+    <!-- 随时可以开始，不需要特定时机 -->
+    <alwaysStartAnytime>true</alwaysStartAnytime>
+    <!-- 仪式结果效果 -->
+    <ritualOutcomeEffect>QING_SacrificeOutcome</ritualOutcomeEffect>
+  </RitualPatternDef>
+
+</Defs>

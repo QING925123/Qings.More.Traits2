@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_HealthRegen 健康恢复组件
+	================================================================================
+	自动恢复角色的各项需求值（食物、休息、舒适度、心情等）。
+
+	【配置参数】
+	regenRate                 float      - 恢复速率，每100帧恢复的基础值 [0.01]
+	checkInterval             int        - 检查间隔（tick）[100]
+	regenValues               List(RegenValueConfig) - 恢复值配置列表
+	  每项配置：
+	    valueType               string   - 需求类型 [Food]
+	      Food/Rest/Comfort/Mood/Joy/Beauty/Outdoors/Indoors/MechEnergy
+	    regenAmount             float    - 恢复量（每秒恢复百分比）[0.01]
+	    enabled                 bool     - 是否启用 [true]
+
+	计算：实际恢复量 = regenAmount x regenRate x checkInterval / 60
+
+	配置示例（每秒恢复10%休息、舒适度、娱乐）：
+	<li Class="QING_Traits.HediffCompProperties_HealthRegen">
+		<regenRate>0.1</regenRate>
+		<checkInterval>100</checkInterval>
+		<regenValues>
+			<li>
+				<valueType>Rest</valueType>
+				<regenAmount>0.1</regenAmount>
+				<enabled>true</enabled>
+			</li>
+			<li>
+				<valueType>Comfort</valueType>
+				<regenAmount>0.1</regenAmount>
+				<enabled>true</enabled>
+			</li>
+			<li>
+				<valueType>Joy</valueType>
+				<regenAmount>0.1</regenAmount>
+				<enabled>true</enabled>
+			</li>
+		</regenValues>
+	</li>
+
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_AdrenalineStimulation</defName>
+		<label>肾上腺素激发</label>
+		<description>体内肾上腺素大量分泌，无惧伤痛，心跳加速，伤口愈合速度大幅提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>false</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_HealthRegen">
+				<!-- 恢复速率：每100帧恢复的基础值 -->
+				<regenRate>0.1</regenRate>
+				<!-- 检查间隔：100帧（约1.67秒） -->
+				<checkInterval>100</checkInterval>
+				<!-- 恢复值配置 -->
+				<regenValues>
+					<!-- 休息 -->
+					<li>
+						<valueType>Rest</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 舒适度 -->
+					<li>
+						<valueType>Comfort</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 娱乐 -->
+					<li>
+						<valueType>Joy</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					
+				</regenValues>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>100</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.1</healWoundsAmount>
+				<!-- 每次治疗伤口严重程度 -->
+				<healWoundsSequential>true</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<tendWounds>false</tendWounds>
+				<!-- 自动处理伤口护理 -->
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<PainShockThreshold>0.3</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<!-- 生命之织缕 -->	
+	<HediffDef>
+		<defName>QING_Hediff_Composer_of_Strands</defName>
+		<label>生命之织缕</label>
+		<description>这位大超主代表着自然、生命与进化的力量。与之签订契约的人将获得恢复速度速度和繁育能力提升和寿命延长。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_HealthRegen">
+				<!-- 恢复速率：每100帧恢复的基础值 -->
+				<regenRate>0.1</regenRate>
+				<!-- 检查间隔：100帧（约1.67秒） -->
+				<checkInterval>600</checkInterval>
+				<!-- 恢复值配置 -->
+				<regenValues>
+					<!-- 休息 -->
+					<li>
+						<valueType>Rest</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 食物 -->
+					<li>
+						<valueType>Food</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 舒适度 -->
+					<li>
+						<valueType>Comfort</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 娱乐 -->
+					<li>
+						<valueType>Joy</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+					<!-- 心情 -->
+					<li>
+						<valueType>Mood</valueType>
+						<regenAmount>0.1</regenAmount>
+						<enabled>true</enabled>
+					</li>
+				</regenValues>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<!-- 每x帧治疗一次 -->
+				<healWoundsAmount>0.1</healWoundsAmount>
+				<!-- 每次治疗伤口严重程度 -->
+				<healWoundsSequential>true</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<tendWounds>true</tendWounds>
+				<!-- 自动处理伤口护理 -->
+			</li>
+		</comps>
+
+		<stages>
+			<li>
+				<statFactors>
+					<PainShockThreshold>0.5</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<IncomingDamageFactor>1.3</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+					<Fertility MayRequire="Ludeon.RimWorld.Biotech">1.5</Fertility>
+					<!--生育率-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

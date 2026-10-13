@@ -297,6 +297,16 @@ namespace QING_Traits
             {
                 string resourceTypeName = GetResourceTypeName(shieldHediff.Props.consumptionType);
                 tooltip += $"{"QING_Shield_ResourceConsumptionSpeed".Translate(resourceTypeName, string.Format("{0:F1}", shieldHediff.Props.resourceConsumptionSpeed))}\n";
+
+                // 新增：显示当前资源值，回答玩家最常问的「护盾为什么不恢复」
+                // 资源耗尽 / 环境条件不成立时，PostTick 会直接跳过充能，此前 UI 毫无提示。
+                // pawn 理论上必然存在（Gizmo 由 Pawn 创建），这里仍做防御性判断。
+                if (pawn != null)
+                {
+                    IShieldResourceStrategy strategy = ShieldResourceStrategyFactory.GetStrategy(shieldHediff.Props.consumptionType);
+                    float currentResourceValue = strategy?.GetCurrentResourceValue(pawn) ?? 0f;
+                    tooltip += $"{"QING_Shield_CurrentResourceValue".Translate(resourceTypeName, string.Format("{0:F0}%", currentResourceValue))}\n";
+                }
             }
             else
             {
@@ -307,21 +317,16 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取资源类型的中文名称
+        /// 获取资源类型的本地化名称
+        ///
+        /// 原先这里是 7 分支 switch，硬枚举每个枚举值到翻译 key 的映射；
+        /// 新增一种资源类型时必须同步改「枚举、策略类、工厂字典、此处 switch」四处。
+        /// 现在统一委托给 ShieldResourceStrategyFactory.GetDisplayName，
+        /// 命名约定（QING_ResourceType_&lt;枚举名&gt;）与容错回退只在工厂维护一处。
         /// </summary>
         private string GetResourceTypeName(ShieldResourceType consumptionType)
         {
-            return consumptionType switch
-            {
-                ShieldResourceType.Food => (string)"QING_ResourceType_Food".Translate(),
-                ShieldResourceType.Rest => (string)"QING_ResourceType_Rest".Translate(),
-                ShieldResourceType.Comfort => (string)"QING_ResourceType_Comfort".Translate(),
-                ShieldResourceType.Outdoors => (string)"QING_ResourceType_Outdoors".Translate(),
-                ShieldResourceType.Indoors => (string)"QING_ResourceType_Indoors".Translate(),
-                ShieldResourceType.Joy => (string)"QING_ResourceType_Joy".Translate(),
-                ShieldResourceType.Beauty => (string)"QING_ResourceType_Beauty".Translate(),
-                _ => "",
-            };
+            return ShieldResourceStrategyFactory.GetDisplayName(consumptionType);
         }
 
         /// <summary>

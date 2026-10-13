@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_XQ</defName>
+		<degreeDatas>
+			<li>
+				<label>先驱</label>
+				<description>[PAWN_nameDef]站在旧信仰的边界上，回头望去都是盈盈之火的闪烁微光。先驱的宿命就是是走在所有人的最前面，永远看不到身后那些亦步亦趋追随者的脸。\n\n&lt;color=#00FF00&gt; - 「仪轨」触发文化改革（仅在演进模式下生效）\n - 远程「命中」敌人8次，触发一次造成25点爆炸伤害的落雷。&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<IncomingDamageFactor>0.1</IncomingDamageFactor>
+                    <!--受到伤害乘数-->
+				</statOffsets>	
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Intellectual</li>
+		</requiredWorkTags>
+
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>DevelopmentPoints</rewardType>
+								<developmentPoints>20</developmentPoints>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}作为先驱参与仪式，让文化产生了飞跃性的进展！</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<hediffDefName>QING_ThunderMark</hediffDefName>
+						<chance>1.0</chance>
+						<rangedOnly>true</rangedOnly>
+						<enemiesOnly>true</enemiesOnly>
+						<!-- 阈值模式：远程攻击8次后触发 -->
+						<hitCountThreshold>8</hitCountThreshold>
+						<!-- 触发时造成25点Bomb伤害 -->
+						<triggerDamage>25</triggerDamage>
+						<triggerDamageDef>Bomb</triggerDamageDef>
+						<!-- 单体落雷，不溅射 -->
+						<triggerExplosionRadius>0</triggerExplosionRadius>
+						<!-- 视觉特效：天雷+闪光+火花 -->
+						<triggerLightningStrike>true</triggerLightningStrike>
+						<triggerFleckDef>ExplosionFlash</triggerFleckDef>
+						<triggerFleckScale>8</triggerFleckScale>
+						<triggerSparks>true</triggerSparks>
+						<triggerSmoke>false</triggerSmoke>
+						<!-- 重置计数器，可循环触发 -->
+						<resetHitCounter>true</resetHitCounter>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_ZLZ</defName>
+		<degreeDatas>
+			<li>
+				<label>驻灵者</label>
+				<description>从记事起，[PAWN_nameDef]身后就跟着一个别人看不见的小家伙。它喜欢在仪式上绕着人群打转，仪式开始后，它会悄悄爬到每位参与者脚边，把断裂的弓弦接上，把凹陷的肩甲顶平，忙得像个赶集的小工匠。\n\n&lt;color=#00FF00&gt; - 「仪轨」所有参与者获得“器灵”祝福，一定时间内持续恢复武器装备耐久。\n - 「共鸣」状态：“器灵祝福”\n  - 「共鸣奖励」魂灵附身，「最大限伤」1，次数10，冷却5天，破碎后进入“魂灵虚弱”并移除自身的“器灵祝福”。&lt;/color&gt;</description>
+				<statFactors>
+					<PsychicSensitivity>1.15</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<MoveSpeed>0.85</MoveSpeed>
+				</statFactors>
+			</li>
+		</degreeDatas>
+
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<hediffDef>QING_Hediff_ArtifactSpiritBlessing</hediffDef>
+								<target>AllParticipants</target>
+								<hediffDuration>120000</hediffDuration>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的魂灵萦绕在仪式周围，让每个人都感受到一种特殊的“活力”</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SoulPossession</hediffDef>
+						<requiredHediffs>
+							<li>QING_Hediff_ArtifactSpiritBlessing</li>
+						</requiredHediffs>
+					</li>
+				</hediffApplications>
+			</li>
+
+		</modExtensions>
+
+	</TraitDef>
+	
+</Defs>

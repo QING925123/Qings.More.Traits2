@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	CompProperties_QING_PsychicRegen 精神力恢复组件
+	================================================================================
+	周期性恢复角色的精神力（Psyfocus），需 Royalty DLC。
+
+	【配置参数】
+	regenIntervalTicks         int    - 恢复间隔（tick）[60]
+	psyfocusGainPerInterval    float  - 每次恢复的精神力百分比 [0.01]
+	onlyRegenBelowThreshold    bool   - 仅在精神力低于阈值时恢复 [false]
+	regenThreshold             float  - 精神力恢复阈值，仅onlyRegenBelowThreshold=true时生效 [0.5]
+
+	配置示例（每2000tick恢复0.5%精神力）：
+	<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+		<regenIntervalTicks>2000</regenIntervalTicks>
+		<psyfocusGainPerInterval>0.005</psyfocusGainPerInterval>
+		<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+	</li>
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_PsychicRegen</defName>
+		<label>精神澄澈</label>
+		<description>精神与灵能产生共鸣，持续恢复精神力</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<regenIntervalTicks>2000</regenIntervalTicks>
+				<psyfocusGainPerInterval>0.005</psyfocusGainPerInterval>
+				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_PsychicMetabolism</defName>
+		<label>灵能代谢</label>
+		<description>一种被压缩过的灵能阀，可以在低阈值下快速恢复</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<regenIntervalTicks>120</regenIntervalTicks>
+				<psyfocusGainPerInterval>0.01</psyfocusGainPerInterval>
+				<onlyRegenBelowThreshold>true</onlyRegenBelowThreshold>
+				<regenThreshold>0.15</regenThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_SoulDwells</defName>
+		<label>魂寄此身</label>
+		<description>双眼中跳动的紫色火焰，倒映出一个莫名的虚境存在潜藏其中，揭示着昭然的秘密、知识、谎言与疯狂的真相...</description>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.CompProperties_QING_PsychicRegen">
+				<regenIntervalTicks>180</regenIntervalTicks>
+				<psyfocusGainPerInterval>0.2</psyfocusGainPerInterval>
+				<onlyRegenBelowThreshold>false</onlyRegenBelowThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_SZYL</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>数字幽灵</label>
+				<description>在某个不为人知的机械族实验室中，[PAWN_nameDef]曾长期作为神经接口协议的实验对象。这段经历在[PAWN_possessive]大脑中刻下了一套深层的数字模式识别协议。[PAWN_pronoun]的手指触碰控制面板的动作，就像是直接在与设备进行一种无需语言的基础协议交流。其神经信号更与仿生部件能形成独特的&lt;color=#1E90FF&gt;数字共鸣&lt;/color&gt;——每植入一件仿生体，都会增强这种共鸣，从而小幅提升所有已植入仿生部件的整体运行效率。\n\n&lt;color=#00FF00&gt; - 数字共鸣：每件仿生体，全局仿生体效率+2%，最高+40%，对大部分仿生体生效（有部分植入物并不视为仿生体但仍能受到加成）&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.25</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+					<MechBandwidth>5</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+				<statFactors>
+					<!--乘数因子-->
+					<ResearchSpeed>0.8</ResearchSpeed>
+					<!--研究速度系数-->
+					<HackingSpeed>2</HackingSpeed>
+					<!--破解速度-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>3</Intellectual>
+					<Crafting>3</Crafting>
+				</skillGains>
+				<possessions>
+					<Mechlink MayRequire="Ludeon.RimWorld.Biotech">1</Mechlink>
+					<!--机控中枢-->
+				</possessions>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>殖民地的机械设备似乎收到了某种干扰，这些设备在...“愉悦的歌唱”？</messageText>
+				<messageKey>QING_SZYL_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</requiredWorkTags>
+	</TraitDef>
+	
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_KJJS</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>空间技师</label>
+				<description>[PAWN_nameDef]的家族曾经被泛滥的机械族杀戮殆尽。家族覆灭后，[PAWN_pronoun]没有选择沉沦，而是将余生投入了一场对机械族的复仇战争。经过无数艰苦卓绝的冒险。[PAWN_pronoun]终于在废弃空间站的数据库中找到了答案：机械族并非自主，它们只是主脑延伸的触须。只要能够干掉机械主脑，为家族的复仇大业便可以完成。为了复仇大业，[PAWN_nameDef]深入学习了一系列的机械工程知识，从某种角度上来说[PAWN_pronoun]也是边缘世界最好的机械师之一。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」对机械体造成伤害+50%&lt;/color&gt;</description>
+				<statOffsets>
+					<FixBrokenDownBuildingSuccessChance>0.1</FixBrokenDownBuildingSuccessChance>
+					<!--修理成功几率-->
+					<ConstructionSpeed>0.1</ConstructionSpeed>
+					<!--建造工作速度-->
+					<ResearchSpeed>0.1</ResearchSpeed>
+					<!--研究速度系数-->
+					<HackingSpeed>0.1</HackingSpeed>
+					<!--破解速度-->
+				</statOffsets>
+				
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>2</Intellectual>
+					<Crafting>2</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_MechanicalNemesis</hediffDef>
+						<conditionCheckers>
+							<li>PawnSpaceHabitat</li>
+						</conditionCheckers>
+						<checkerParameters>
+							<li>
+								<key>mode</key>
+								<value>inspace</value>
+							</li>
+						</checkerParameters>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+			<li>Crafting</li>
+		</requiredWorkTags>
+	</TraitDef>
+
+	
+</Defs>

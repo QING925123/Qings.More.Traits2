@@ -1,0 +1,911 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!--
+	  物品配置速查 · 需求 → 原版手段对照（均为原版机制）
+	  ── 贸易字段（ThingDef）
+	  商队卖给你: tradeability=Buyable/All   玩家卖给商队: Sellable/All   禁交易: None
+	  ※ Sellable=玩家卖给商人；Buyable=商人卖给你（语义反直觉）
+	  商人货架(卖给玩家): tradeTags=ExoticMisc(稀有杂项)/Artifact(神器)/Serum(血清)
+	  商人收购(玩家卖出): tradeTags=UtilitySpecial；普通物品另靠 BuyExpensiveSimple(单价≥15 且非武器/衣物/药品)
+	  进宝箱/奖励/掉落: thingSetMakerTags=RewardStandardHighFreq(高频)/MidFreq(中频)/LowFreq(低频)/TradeShipExotic(贸易船)
+	  按大类抓货: thingCategories(Drugs/ResourcesRaw)   不进商队: PlayerAcquirable=false
+	  ※ 商队"卖几个"由 TraderKindDef 的 StockGenerator 决定，写不进物品本身，只能在 Patches 里补
+	  ※ MechSerumBase 子类已自带 techLevel=Ultra 与 tradeTags=ExoticMisc；XML 列表是追加式继承，
+	    所以子物品声明 tradeTags 时必须写 Inherit="false" 覆盖，否则会出现重复的 ExoticMisc
+	  ── 本项目特性等级（rarity 取值）
+	  B劣等 -30% / N普通 无 / R稀有 +30% / SR史诗 +60% / SSR传说 +100% / UR异常 +150%
+	-->
+	<!-- 特性修饰数据 -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>QING_TraitModificationData</defName>
+		<label>特性修饰数据</label>
+		<description>从生物尸体中提取的遗传信息碎片，存储在一次性存储器中。它是制造特性诱导药剂的核心原材料。</description>
+		<graphicData>
+			<texPath>Things/TraitModificationData</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<stackLimit>150</stackLimit>
+		<useHitPoints>false</useHitPoints>
+		<statBases>
+			<MarketValue>25</MarketValue>
+			<Mass>0.02</Mass>
+		</statBases>
+		<thingCategories>
+			<li>ResourcesRaw</li>
+		</thingCategories>
+
+		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
+		<!-- 稀有度标签：有意留空 —— 普通原料，靠 thingCategories=ResourcesRaw 大类 + Qing_Patches.xml 补丁进批发商 -->
+
+	</ThingDef>
+	
+	<!-- 高级数据记录 -->
+	<ThingDef ParentName="ResourceBase">
+		<defName>QING_AdvancedDataLogging</defName>
+		<label>高级数据记录</label>
+		<description>一份经由特性宏扫描站深度编译的复合特性数据晶片，凝聚了殖民地全体个体特性因子的交叉信息。。</description>
+		<graphicData>
+			<texPath>Things/AdvancedDataLogging</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<resourceReadoutPriority>Middle</resourceReadoutPriority>
+		<stackLimit>350</stackLimit>
+		<useHitPoints>false</useHitPoints>
+		<statBases>
+			<MarketValue>35</MarketValue>
+			<Mass>0.02</Mass>
+		</statBases>
+		<thingCategories>
+			<li>ResourcesRaw</li>
+		</thingCategories>
+
+		<tradeability>None</tradeability>
+		<!-- 贸易行为：None=完全禁交易（mod 内部中间产物，不进任何商人货架） -->
+		<!-- 稀有度标签：有意留空（不可交易物品无需标签） -->
+
+	</ThingDef>
+	
+	<!-- 特性提取剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>TraitExtractor</defName>
+		<label>特性提取剂</label>
+		<description>管道试剂中的超凡纳米微械能够和任何殖民者的身体融合，消除或给予一些意想不到的表观遗传改变。可以提取和注入殖民者特性的特殊药剂。第一次使用会提取特性，第二次使用会将提取的特性注入目标角色。对盟友使用会激怒他们。</description>
+		<graphicData>
+			<texPath>Things/TraitExtractor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<statBases>
+			<MarketValue>2500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitsAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitsAccess">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性移除剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>TraitRemover</defName>
+		<label>特性移除剂</label>
+		<description>这种特殊试剂能够安全地分解目标体内的表观遗传标记，永久移除一个特性。使用后试剂瓶会自动销毁。对盟友使用会激怒他们。</description>
+		<graphicData>
+			<texPath>Things/TraitRemover</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<statBases>
+			<MarketValue>800</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitRemover</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitRemoval">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性突变剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_TraitMutationAgent</defName>
+		<label>特性突变剂</label>
+		<description>一种极不稳定的生物制剂。注入后会强制诱导使用者的表观遗传发生随机重组，从而产生一个全新的特性。由于过程不可控，结果完全随机。</description>
+		<graphicData>
+			<texPath>Things/TraitMutationAgent</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<statBases>
+			<MarketValue>800</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出（父类 MechSerumBase 未定义，此处显式补齐） -->
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitMutationAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffect_TraitMutation"/>
+			<li Class="QING_Traits.CompProperties_MutationTraits"/>
+		</comps>
+	</ThingDef>
+	<!-- 超凡特性提取器 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_ArchotechTraitExtractor</defName>
+		<label>超凡特性提取器</label>
+		<description>一种基于失落超凡文明技术的分子采集装置。它能够通过跨维度共振，直接从任何生物（无论是朋友还是敌人）体内提取遗传数据，而不会对目标造成任何物理损伤或引起外交反感，甚至无视特性冲突。该装置在提取时没有距离限制，但在注入特性后会因为分子坍缩而销毁。第一次使用会远程提取特性并存储，第二次使用会将提取的特性注入目标角色。</description>
+		<graphicData>
+			<texPath>Things/ArchotechTraitExtractor</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<statBases>
+			<MarketValue>3500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>All</tradeability>
+		<!-- 贸易行为：All=玩家可买入也可卖出 -->
+		<thingSetMakerTags>
+			<li>RewardStandardMidFreq</li>
+			<!-- 任务奖励池：中频 -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+			<li>Artifact</li>
+			<!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+		</tradeTags>
+
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>180</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompArchotechTraitsAccess</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectArchotechTraitsAccess">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	<!-- 特性复制剂 -->
+	<ThingDef ParentName="MechSerumBase">
+		<defName>QING_TraitCopier</defName>
+		<label>特性复制剂</label>
+		<description>一种先进的生物制剂，能够复制目标的特性而不移除原特性。第一次使用会复制目标的一个特性并存储，第二次使用会将复制的特性注入目标角色。对盟友使用会激怒他们。</description>
+		<graphicData>
+			<texPath>Things/TraitCopier</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<stackLimit>1</stackLimit>
+		<tradeNeverStack>true</tradeNeverStack>
+		<statBases>
+			<MarketValue>4500</MarketValue>
+		</statBases>
+		<thingCategories>
+			<li>Drugs</li>
+		</thingCategories>
+		<tradeability>Buyable</tradeability>
+		<!-- 贸易行为：Buyable=仅商人卖给你（玩家不能卖给它），保持原设计 -->
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+			<!-- 任务奖励池：高频（最常出现） -->
+		</thingSetMakerTags>
+		<tradeTags Inherit="false">
+			<!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+			<li>ExoticMisc</li>
+			<!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+			<li>UtilitySpecial</li>
+			<!-- 商人收购：外世界/轨道/新部落/帝国 都会买（受 tradeability=Buyable 限制，玩家不可卖出） -->
+		</tradeTags>
+		<comps>
+			<li Class="CompProperties_Usable">
+				<useJob>UseItem</useJob>
+				<useLabel>使用 {0_label}</useLabel>
+				<useDuration>0</useDuration>
+				<warmupMote>Mote_ResurrectAbility</warmupMote>
+				<showUseGizmo>true</showUseGizmo>
+				<compClass>QING_Traits.CompTraitCopier</compClass>
+			</li>
+			<li Class="CompProperties_Targetable">
+				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+			</li>
+			<li Class="QING_Traits.CompProperties_TargetEffectTraitCopy">
+				<moteDef>Mote_ResurrectFlash</moteDef>
+			</li>
+		</comps>
+	</ThingDef>
+	
+
+  <!-- 特性磁盘 - 随机包含一个QING_等级特性的数据存储设备 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDisk</defName>
+    <label>特性磁盘</label>
+    <description>一种高密度数据存储设备，其中记录了某个特定特性的完整遗传编码。使用后可以将该特性安全地写入任何人类目标体内。由于每个磁盘只能记录单一特性，使用后数据会自动销毁。\n磁盘生成时会随机记录一个特性（刷新率大于0）。</description>
+    <graphicData>
+      <texPath>Things/TraitDisk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.3</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+    
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+      <li>TradeShipExotic</li>
+      <!-- 贸易船稀有品池 -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+    </tradeTags>
+
+    <comps>
+      <!-- 数据存储组件：负责存储特性和动态显示（ThingComp） -->
+      <li Class="QING_Traits.CompProperties_TraitDisk"/>
+
+      <!-- 使用组件：负责发起使用任务和目标选择 -->
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDisk</compClass>
+      </li>
+
+      <!-- 目标选择组件：限制为仅人类目标 -->
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <!-- 效果执行组件：负责给予特性逻辑（参考突变剂实现） -->
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDisk"/>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包B - 劣等 B级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_B</defName>
+    <label>特性数据包·B</label>
+    <description>一份封存了劣等特性因子的数据包。使用时必定赋予目标一个随机劣等B级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_B</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>800</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>B</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包N - 普通 N级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_N</defName>
+    <label>特性数据包·N</label>
+    <description>一份封存了普通特性因子的数据包。使用时必定赋予目标一个随机普通N级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_N</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>1800</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>N</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包R - 稀有 R级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_R</defName>
+    <label>特性数据包·R</label>
+    <description>一份封存了稀有特性因子的数据包。使用时必定赋予目标一个随机稀有R级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_R</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>4000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买（R 级起让玩家可回售） -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>R</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包SR - 史诗 SR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_SR</defName>
+    <label>特性数据包·SR</label>
+    <description>一份封存了史诗特性因子的数据包。使用时必定赋予目标一个随机史诗SR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_SR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>8000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardMidFreq</li>
+      <!-- 任务奖励池：中频 -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>SR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包SSR - 传说 SSR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_SSR</defName>
+    <label>特性数据包·SSR</label>
+    <description>一份封存了传说特性因子的数据包。使用时必定赋予目标一个随机传说SSR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_SSR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>16000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>SSR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+  
+  <!-- 特性数据包UR - 终极 UR级 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_TraitDataPack_UR</defName>
+    <label>特性数据包·UR</label>
+    <description>一份封存了终极特性因子的数据包。使用时必定赋予目标一个随机异常UR级别的特性。</description>
+
+    <graphicData>
+      <texPath>Things/TraitDataPack_UR</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.75, 0.75)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>10</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>32000</MarketValue>
+      <Mass>0.2</Mass>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+      <li>Artifact</li>
+      <!-- 神器货架：更高档次，帝国/稀有品商 出售（史诗及以上专用） -->
+    </tradeTags>
+
+    <comps>
+      <li Class="QING_Traits.CompProperties_TraitDataPack">
+        <rarity>UR</rarity>
+      </li>
+
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitDataPack</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitDataPack">
+        <compClass>QING_Traits.CompTargetEffect_TraitDataPack</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 特性培养基 - 工业营养仓的基础培养基质 -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>QING_CharacteristicMedia</defName>
+    <label>特性培养基</label>
+    <description>一种富含生物活性因子的特殊培养液，用于工业营养仓中培育和升级特性数据包。它能够为低等级特性因子提供生长所需的营养环境，促进其向更高阶形态演化。</description>
+    <graphicData>
+      <texPath>Things/CharacteristicMedia</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.6, 0.6)</drawSize>
+    </graphicData>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <stackLimit>200</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>80</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>2.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出（父类 ResourceBase 未定义，此处显式补齐） -->
+    <tradeTags>
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售（保持原设计） -->
+    </tradeTags>
+    <!-- 奖励池标签：有意留空 —— 普通原料，不进任务奖励池 -->
+  </ThingDef>
+
+  <!-- 特性提纯剂 - 用于诱导特性数据包升级的催化剂，也可对角色使用移除所有特性并给予一个R级特性 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_CharacteristicPurifiers</defName>
+    <label>特性提纯剂</label>
+    <description>一种高纯度的复合型化学试剂，能够精确引导特性因子进行定向重组。作为工业营养仓的关键催化剂，它可以显著提高特性数据包升级的成功率和品质。使用在角色身上时，会移除其所有特性，并随机给予一个稀有(R)级别的特性。对盟友使用会激怒他们。由于对高级数据的深刻理解，使用提纯剂移除特性不会移除技能等级和附加热情。</description>
+    <graphicData>
+      <texPath>Things/CharacteristicPurifiers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.5, 0.5)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>450</MarketValue>
+      <Mass>0.03</Mass>
+      <DeteriorationRate>1.5</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <!-- 贸易行为：All=玩家可买入也可卖出 -->
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <!-- 任务奖励池：高频（最常出现） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：覆盖父类 MechSerumBase 的 ExoticMisc，避免重复追加 -->
+      <li>ExoticMisc</li>
+      <!-- 稀有品商人货架：外世界/轨道稀有品商、帝国 出售 -->
+      <li>UtilitySpecial</li>
+      <!-- 商人收购：外世界/轨道/新部落/帝国 都会买 -->
+    </tradeTags>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompUsable_TraitPurifier</compClass>
+      </li>
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier"/>
+    </comps>
+  </ThingDef>
+
+  <!-- 分子重组枪 - 抽取目标全部特性并永久移除目标；二次使用注入特性后销毁；不可交易，仅出现在低频奖励池 -->
+  <ThingDef ParentName="MechSerumBase">
+    <defName>QING_MolecularReassemblyGun</defName>
+    <label>分子重组枪</label>
+    <description>一件将物质解构与重组技术发挥到极致的实验性武器。对目标扣下扳机后，它会将目标的全部特性模板完整解析并封存进枪内的数据核心，随后目标的身体结构将被彻底拆解移除——这不是死亡，而是存在层面的抹除。再次对另一名角色扣下扳机，可将封存的全部特性连同技能加成与附加热情一并注入其体内；注入完成后枪体因数据过载而永久损毁。对盟友使用会被视为敌对行为。</description>
+
+    <graphicData>
+      <texPath>Things/MolecularReassemblyGun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+
+    <stackLimit>1</stackLimit>
+    <tradeNeverStack>true</tradeNeverStack>
+    <statBases>
+      <MarketValue>6000</MarketValue>
+      <Mass>1.0</Mass>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.8</Flammability>
+      <DeteriorationRate>1.0</DeteriorationRate>
+    </statBases>
+
+    <thingCategories>
+      <li>Drugs</li>
+    </thingCategories>
+
+    <tradeability>None</tradeability>
+    <!-- 贸易行为：None=完全不可交易（买入/卖出均禁止） -->
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+      <!-- 任务奖励池：低频（最稀有） -->
+    </thingSetMakerTags>
+    <tradeTags Inherit="false">
+      <!-- Inherit="false"：清空父类 MechSerumBase 的 ExoticMisc，配合 tradeability=None 彻底禁交易 -->
+    </tradeTags>
+
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>使用 {0_label}</useLabel>
+        <useDuration>0</useDuration>
+        <warmupMote>Mote_ResurrectAbility</warmupMote>
+        <showUseGizmo>true</showUseGizmo>
+        <compClass>QING_Traits.CompMolecularReassemblyGun</compClass>
+      </li>
+
+      <li Class="CompProperties_Targetable">
+        <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
+      </li>
+
+      <li Class="QING_Traits.CompProperties_TargetEffect_MolecularReassemblyGun">
+        <moteDef>Mote_ResurrectFlash</moteDef>
+      </li>
+    </comps>
+  </ThingDef>
+  
+</Defs>

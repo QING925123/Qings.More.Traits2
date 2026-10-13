@@ -1,0 +1,656 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	QING_Traits · 周期性效果组件（统一整合）
+	================================================================================
+	本文件统一承载「周期性效果」的所有 HediffDef 配置。
+	组件统一为 HediffCompProperties_QING_PeriodicEffect，
+	所有效果统一走通用奖励系统（TraitRewardConfig + QING_TraitRewardExecutor）。
+
+	整合来源（三个旧XML文件，已删除）：
+	  QING_PeriodicHediff.xml  周期赋予健康状态（Hediff/灵感）
+	  QING_PeriodicEvent.xml   周期事件触发（事件/消息）
+	  QING_Production.xml      通用生产（物品/荣誉）
+
+	【配置参数】
+	effectConfigs             List(PeriodicEffectConfig) - 效果配置列表
+	每项配置：
+	  计时基础
+	  intervalTicks           int   - 触发间隔（tick）[60000]（60tick=1秒）
+	  useRandomSelection      bool  - 随机选择模式：与相同间隔配置共享计时器，按权重随机 [false]
+	  weight                  float - 随机权重 [1.0]
+
+	  通用奖励（核心，可多个）
+	  rewards                 List(TraitRewardConfig) - 触发时执行的奖励列表
+	    Hediff       - 赋予健康状态（hediffDef/hediffDuration/hediffSeverity/hediffTargetBodyPart/hediffRemoveOldHediff）
+	    Inspiration  - 触发灵感（inspirationDef/inspirationChance）
+	    Incident     - 触发事件（incidentDef/incidentPoints/incidentPointsMax）
+	    SpawnItem    - 生成物品（thingDef/stackCount）
+	    Honor        - 授予帝国荣誉（honorPoints）
+	    Mood/Heal/Explosion/... 其他全部奖励类型
+
+	  触发条件
+	  requiredWeather          WeatherDef - 要求的天气
+	  requiredGameConditions   List(GameConditionDef) - 要求的游戏条件
+	  requireOutdoor           bool - 必须在室外 [false]
+	  requireIndoor            bool - 必须在室内 [false]
+	  requireDaytime           bool - 必须在白天 [false]
+	  requireNighttime         bool - 必须在夜晚 [false]
+	  pawnCondition            PawnConditionRequirement - 身份条件 [Always]
+	    Always / ColonistOnly / PlayerFactionOnly / NotPrisoner
+
+	  消息
+	  showMessage              bool   - 触发时显示消息 [false]
+	  messageText              string - 消息原文（支持{PAWN}占位符，优先于messageKey）
+	  messageKey               string - 消息翻译key
+	  messageType              MessageTypeDef - 消息类型
+
+	  面板
+	  displayText              string - 状态面板显示文本
+
+	配置示例（每天随机赋予一种健康状态）：
+	<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+		<effectConfigs>
+			<li>
+				<intervalTicks>60000</intervalTicks>
+				<useRandomSelection>true</useRandomSelection>
+				<rewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>SomeHediff</hediffDef>
+						<hediffDuration>60000</hediffDuration>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+					</li>
+				</rewards>
+			</li>
+		</effectConfigs>
+	</li>
+-->
+<Defs>
+	<!-- ==================== 周期赋予健康状态（原 QING_PeriodicHediff.xml） ==================== -->
+	<HediffDef>
+		<defName>QING_Hediff_Mysteriouspotion</defName>
+		<label>神秘药剂</label>
+		<description>药研师每天会调配各种不同的药剂对自身进行强化，有时是生理机能的短暂爆发，有时是感官维度的异常拓展也有时是神经系统的深度抑制。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Mysteriouspotion_HeartEnergyPotion</hediffDef>
+								<hediffDuration>60000</hediffDuration>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Mysteriouspotion_ScarletBloodBrewing</hediffDef>
+								<hediffDuration>60000</hediffDuration>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Mysteriouspotion_Leadashmixture</hediffDef>
+								<hediffDuration>60000</hediffDuration>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>Mysteriouspotion_AmberDew</hediffDef>
+								<hediffDuration>60000</hediffDuration>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Hediff_Renewal</defName>
+		<label>焕新</label>
+		<description>一种纯净的超凡微械赋予的无与伦比的生命力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>900000</intervalTicks>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>DeathRefusal</hediffDef>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Hediff_MindNumbSerum</defName>
+		<label>麻木心智</label>
+		<description>为了对抗寄住在自己体内的非凡存在，会定期为自己注射血清麻痹自我</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>600000</intervalTicks>
+						<rewards>
+							<li>
+								<rewardType>Hediff</rewardType>
+								<target>Self</target>
+								<hediffDef>MindNumbSerum</hediffDef>
+								<hediffDuration>30000</hediffDuration>
+								<hediffSeverity>1.0</hediffSeverity>
+								<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 周期性触发灵感示例 -->
+	<HediffDef>
+		<defName>QING_Hediff_WisdomSpirituality</defName>
+		<label>慧心灵性</label>
+		<description>灵性在心中沉淀，每日都有微小的概率迸发为汹涌的创作冲动。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.8, 0.6, 0.2)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<showMessage>true</showMessage>
+						<messageText>“慧心灵性”的灵性沉淀已满，创作灵感如泉涌般迸发！</messageText>
+						<rewards>
+							<li>
+								<rewardType>Inspiration</rewardType>
+								<target>Self</target>
+								<inspirationDef>Inspired_Creativity</inspirationDef>
+								<inspirationChance>0.03</inspirationChance>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- ==================== 周期事件触发（原 QING_PeriodicEvent.xml） ==================== -->
+	<HediffDef>
+		<defName>QING_ClearanceOrder</defName>
+		<label>清剿令</label>
+		<description>一纸神秘的通缉令，上面写满了难以理解的密文，不知从何而来</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(0.8, 0.1, 0.1)</defaultLabelColor>
+		<!-- 自定义组件：定期触发消息（原GenerateQuest行为为发送消息） -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>600000</intervalTicks>
+						<!-- 10天 -->
+						<displayText>下一个任务即将译解：</displayText>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}通过译解清剿令发现了一个新的任务机会！</messageText>
+						<rewards>
+							<li>
+								<rewardType>Custom</rewardType>
+								<customEffectId>QING_GenerateRandomQuest</customEffectId>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_CallYourFriends</defName>
+		<label>呼朋唤友</label>
+		<description>由于你的好人缘，结识了很多好友，他们会定期来你的殖民地做客</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>480000</intervalTicks>
+						<!-- 8天 -->
+						<displayText>下一次朋友到来事件：</displayText>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的朋友作为访客来到了你的殖民地</messageText>
+						<rewards>
+							<li>
+								<rewardType>Incident</rewardType>
+								<incidentDef>VisitorGroup</incidentDef>
+								<!-- 固定 300 点：约十余名访客；3000 为兜底上限，防止后期财富膨胀导致规模失控 -->
+								<incidentPoints>300</incidentPoints>
+								<incidentPointsMax>3000</incidentPointsMax>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_DisasterStar</defName>
+		<label>灾星</label>
+		<description>似乎被某种厄运缠身。不想惹麻烦，但麻烦总找上ta。海盗、野兽、掠夺者——它们好像能闻到ta的味道，然后不请自来。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>480000</intervalTicks>
+						<!-- 8天 -->
+						<!-- 提前预警：触发前 60000 tick（1 游戏天）用原版红信提示「灾星袭击 即将到来 剩余时间1天」 -->
+						<warningLeadTicks>60000</warningLeadTicks>
+						<warningKey>QING_PeriodicEffect_DisasterStar_Warning</warningKey>
+						<warningType>ThreatBig</warningType>
+						<displayText>下一次袭击：</displayText>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}招来的袭击已至</messageText>
+						<rewards>
+							<li>
+								<rewardType>Incident</rewardType>
+								<incidentDef>RaidEnemy</incidentDef>
+								<incidentPoints>-1</incidentPoints>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- ==================== 通用生产（原 QING_Production.xml） ==================== -->
+	<HediffDef>
+		<defName>SymbioticHive</defName>
+		<label>共生虫巢</label>
+		<description>与宿主共生的特殊虫巢，会定期产生虫胶</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了虫胶 ×5</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>InsectJelly</thingDef>
+								<stackCount>5</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>StellarContract</defName>
+		<label>星宇契约</label>
+		<description>与星际帝国签订的神秘契约，定期为持有者带来帝国荣誉</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.85, 0.44, 0.84)</defaultLabelColor>
+		<!-- 兰花紫 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>900000</intervalTicks>
+						<!-- 15天 -->
+						<pawnCondition>PlayerFactionOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 获得了 3 点帝国荣誉</messageText>
+						<rewards>
+							<li>
+								<rewardType>Honor</rewardType>
+								<target>Self</target>
+								<honorPoints>3</honorPoints>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Molting</defName>
+		<label>蜕皮</label>
+		<description>定期产出蜥蜴皮</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>180000</intervalTicks>
+						<!-- 3天 -->
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了蜥蜴皮 ×10</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Leather_Lizard</thingDef>
+								<stackCount>10</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_SheetProduction</defName>
+		<label>板材生产</label>
+		<description>通过复杂的生物合成，定期生产逆重板</description>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>180000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了逆重板 ×5</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>GravlitePanel</thingDef>
+								<stackCount>5</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Humanfleshfactory</defName>
+		<label>生体工厂</label>
+		<description>每天有50%概率生产100人肉或者50人皮</description>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<!-- 配置1：人肉 -->
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>2</weight>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了人肉 ×100</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Meat_Human</thingDef>
+								<stackCount>100</stackCount>
+							</li>
+						</rewards>
+					</li>
+					<!-- 配置2：人皮 -->
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>2</weight>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了人皮 ×50</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Leather_Human</thingDef>
+								<stackCount>50</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 渴求之器具 -->
+	<HediffDef>
+		<defName>QING_Hediff_Instrument_of_Desire</defName>
+		<label>渴求之器具</label>
+		<description>这位大超主代表着对物质、财富和享受的无尽追求。与之签订契约的人将获得生产加成和收入的提升，但人口维护费也会相应增加。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>18000</intervalTicks>
+						<!-- 0.3天 -->
+						<useRandomSelection>true</useRandomSelection>
+						<weight>1</weight>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了黄金 ×50</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Gold</thingDef>
+								<stackCount>50</stackCount>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<intervalTicks>18000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>1</weight>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了塑钢 ×50</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Plasteel</thingDef>
+								<stackCount>50</stackCount>
+							</li>
+						</rewards>
+					</li>
+					<li>
+						<intervalTicks>18000</intervalTicks>
+						<useRandomSelection>true</useRandomSelection>
+						<weight>1</weight>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 产出了白银 ×500</messageText>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Silver</thingDef>
+								<stackCount>500</stackCount>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<RestFallRateFactor>0.3</RestFallRateFactor>
+					<!-- 休息需求下降速度 -->
+					<JoyFallRateFactor>0.3</JoyFallRateFactor>
+					<!-- 娱乐需求下降速度 -->
+					<InjuryHealingFactor>-0.3</InjuryHealingFactor>
+					<!-- 伤口愈合速度 -->
+					<RestRateMultiplier>-0.3</RestRateMultiplier>
+					<!--休息率系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_StrangeBacteria</defName>
+		<label>奇异菌群</label>
+		<description>周身覆盖着复杂的菌群生态，能够持续性的恢复生命值。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.0, 0.53, 0.74)</defaultLabelColor>
+		<!-- 青蓝 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<!-- 每天 -->
+						<rewards>
+							<li>
+								<rewardType>Heal</rewardType>
+								<target>Self</target>
+								<healPercentOfMax>0.5</healPercentOfMax>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_Hediff_ShiningStars</defName>
+		<label>闪耀星辰</label>
+		<description>与行星磁场产生的奇特共鸣，能够使区域范围内的电磁场发生变化。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.92, 0.23)</defaultLabelColor>
+		<!-- 明黄 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>180000</intervalTicks>
+						<displayText>你的能量波动引发了太阳耀斑：</displayText>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN}的能量波动引发了太阳耀斑！电子设备可能会受到影响。</messageText>
+						<messageType>ThreatSmall</messageType>
+						<rewards>
+							<li>
+								<rewardType>Incident</rewardType>
+								<incidentDef>ThrumboPasses</incidentDef>
+								<incidentPoints>6000</incidentPoints>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+	<HediffDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_Hediff_Mutation</defName>
+		<label>异变</label>
+		<description>不稳定的基因结构会导致基因组定期发生不可控的变异。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.92, 0.23)</defaultLabelColor>
+		<!-- 明黄 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>600000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<showMessage>true</showMessage>
+						<messageText>{PAWN} 发生了基因变异！</messageText>
+						<rewards>
+							<li>
+								<rewardType>GeneRandom</rewardType>
+								<target>Self</target>
+								<geneRandomFromAll>true</geneRandomFromAll>
+								<geneRandomCount>1</geneRandomCount>
+								<geneExcludeAppearance>true</geneExcludeAppearance>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+	</HediffDef>
+	
+
+
+</Defs>

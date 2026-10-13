@@ -102,4 +102,8 @@
 	<QING_PerfectEvolution.description>Collects gene source-material by slaying enemies, triggering random mutation.</QING_PerfectEvolution.description>
 	<!-- EN: 完美进化 - 杀戮 -->
 	<QING_PerfectEvolution.label>Perfect Evolution - Killing</QING_PerfectEvolution.label>
+	<!-- EN: 以近战收割生命。每完成 3 次击杀，恢复自身 10 点生命值。 -->
+	<QING_Hediff_KillUrge.description>Reaping lives in melee. Every 3 kills restores 10 HP.</QING_Hediff_KillUrge.description>
+	<!-- EN: 嗜杀 -->
+	<QING_Hediff_KillUrge.label>Killer Instinct</QING_Hediff_KillUrge.label>
 </LanguageData>

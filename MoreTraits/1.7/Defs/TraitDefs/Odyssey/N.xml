@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_YF</defName>
+		<requiredWorkTags>
+			<li>Animals</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>渔夫</label>
+				<description>{PAWN_nameDef}拥有令人羡慕的钓鱼技巧。{PAWN_possessive}熟知各种鱼类的习性，能准确判断最佳的下钩时机和地点。鱼线在{PAWN_pronoun}手中仿佛有了生命，每次收杆都能带回令人满意的收获。</description>
+				<statOffsets>
+					<FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.2</FishingSpeed>
+					<!--钓鱼速度-->
+					<FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.2</FishingYield>
+					<!--钓鱼效率-->
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Animals>2</Animals>
+				</skillGains>
+			</li>
+		</degreeDatas>
+			
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_DF</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>大副</label>
+				<description>[PAWN_nameDef]曾在太空驾驶模拟舱里泡掉几千个小时就为了一次完美的启航。当{PAWN_pronoun}满怀期待的登上你重力飞船时心潮澎湃期待着未来必有一番作为。但天公不作美，{PAWN_pronoun}驾驶的飞船受到乱流干扰不幸坠落在了边缘世界。</description>
+				<statOffsets>
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.12</PilotingAbility>
+					<!--驾驶能力-->
+					
+				</statOffsets>
+				<skillGains>
+					<!--技能熟练度-->
+					<Intellectual>1</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+			
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_NZT</defName>
+		<degreeDatas>
+			<li>
+				<label>逆重体</label>
+				<description>[PAWN_nameDef]的在深空暴露后发生了不可逆的异变每隔一段时间，[PAWN_nameDef][PAWN_pronoun]的骨髓里为什么能析出那种银灰色的板状沉积物，从肩胛骨下方剥离出一块成型的逆重板。[PAWN_nameDef]这个过程中会感到持续疼痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 每3天产生5块逆重板&lt;/color&gt;</description>
+				<statOffsets>
+					<PainShockThreshold>-0.15</PainShockThreshold>
+					<!--疼痛休克阈值系数-->				
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_StrangeBacteria</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Odyssey">
+		<defName>QING_RHZQ</defName>
+		<degreeDatas>
+			<li>
+				<label>熔火之拳</label>
+				<description>[PAWN_nameDef]在熔岩荒原蜗牛身上提取了一种特殊的甲质壳物质，摸起来温热、粗糙、微微发红。[PAWN_pronoun]在使用这些甲质壳碎片攻击时，被击中的人会感觉自己被一拳打在了烧红的石头上——皮肉烧焦的滋滋声，清晰可闻。\n\n&lt;color=#00FF00&gt;【状态】\n - 近战「命中」敌人有概率使攻击者燃烧。&lt;/color&gt;</description>
+				<statOffsets>
+					<PainShockThreshold>-0.2</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+					<CarryingCapacity>-10</CarryingCapacity>
+					<!--携带能力-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.CompProperties_TraitAttackEffect">
+				<hediffEffects>
+					<li>
+						<effectType>IgniteFire</effectType>
+						<fireSize>0.4</fireSize>
+						<chance>0.15</chance>
+						<meleeOnly>true</meleeOnly>
+						<enemiesOnly>true</enemiesOnly>
+						<cooldownTicks>180</cooldownTicks>
+					</li>
+				</hediffEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+
+
+	
+</Defs>

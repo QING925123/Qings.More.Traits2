@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 语言符号：
+[PAWN_nameDef]：角色姓名
+[PAWN_pronoun]：宾格代词（如“他/她/它”）
+[PAWN_possessive]：所有格代词（如“他的/她的/它的”）
+\n：换行符
+「」：半角符号
+
+作者说明：欢迎各位参考本mod的各种实现方式和写法，我想我的注释应当是比较明确的。如果你想要发布参考过本mod的其他模组，不需要专门通知我，但我希望能在工坊页面增加参考说明。（这样我会很开心）
+
+-->
+	<!-- ===== 异常特性 ===== -->
+	<TraitDef>
+		<defName>QING_CFZN</defName>
+		<forcedPassions>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<!-- 禁用工作类型 -->
+			<li>Social</li>
+			<!-- 社交 -->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>超凡智能</label>
+				<description>[PAWN_nameDef]的神经系统已与一种高度有序的超凡微械集群深度共生。这些结构精密的纳米单元持续运行，将其认知过程提升至远超常规生物脑的维度。[PAWN_possessive]意识能够在瞬间并行处理海量数据流，无论是分析机械蓝图、计算轨道参数还是解析加密协议，[PAWN_pronoun]的思维效率都呈现出非人级的精准与速度。\n\n然而，这种演化的代价是的情感交换根本性的隔阂。\n\n&lt;color=#00FF00&gt;社交能力丧失；【技能】\n - 暂时提高一名其他殖民者的“远程暴击率”&lt;/color&gt;</description>
+				<statOffsets>
+					<ReadingSpeed>1</ReadingSpeed>
+					<!-- 阅读速度 -->
+				</statOffsets>
+				<statFactors>
+					<HackingSpeed>2</HackingSpeed>
+					<!--破解速度-->
+					<ResearchSpeed>2</ResearchSpeed>
+					<!--研究速度-->
+				</statFactors>
+				<skillGains>
+					<Intellectual>5</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_DigitalAnalysis</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>SlowLearner</li>
+			<li>QING_TFYB</li>
+			<li>QING_ZLCQ</li>
+			<li>QING_HK</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Intellectual</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XGYX</defName>
+		<forcedPassions>
+			<li>Melee</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>先古遗血</label>
+				<description>[PAWN_nameDef]是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。[PAWN_possessive]的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 附近的敌人越多，获得的增益越强。&lt;/color&gt;</description>
+				<statOffsets>
+					<MeleeHitChance>5</MeleeHitChance>
+					<!--近战命中-->
+					<MeleeDodgeChance>5</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+					<MeleeArmorPenetration>0.25</MeleeArmorPenetration>
+					<!-- 近战护甲穿透 -->
+					<QING_MeleeWeaponArmorPenetrationFactor>0.25</QING_MeleeWeaponArmorPenetrationFactor>
+					<!-- 近战穿甲倍率 -->
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<ToxicEnvironmentResistance>0</ToxicEnvironmentResistance>
+					<!--环境抗性系数-->
+					<ToxicResistance>0</ToxicResistance>
+					<!--毒性抵抗系数-->
+				</statFactors>
+				<skillGains>
+					<Shooting>1</Shooting>
+					<Melee>6</Melee>
+					<Medicine>-4</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_LoneArmy</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>QING_DGZY</li>
+			<li>QING_MSYY</li>
+			<li>QING_HJZR</li>
+			<li>QING_XCSR</li>
+			<li>QING_XGYY</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_XGYY</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>先古裔影</label>
+				<description>与那些被冰川封存的近战同类不同，[PAWN_nameDef]是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。[PAWN_pronoun]从未休眠，而是作为一个持续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
+				<statOffsets>
+					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<AimingDelayFactor>-0.15</AimingDelayFactor>
+					<!--瞄准延迟系数-->
+				</statOffsets>
+				<statFactors>
+					<QING_WeaponRangeFactor>1.5</QING_WeaponRangeFactor>
+					<!-- 射程倍率 -->
+					<QING_RangeWeaponArmorPenetrationFactor>1.5</QING_RangeWeaponArmorPenetrationFactor>
+					<!-- 远程穿甲倍率 -->
+					<QING_RangedWeaponDamageFactor>1.5</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+				<skillGains>
+					<Shooting>6</Shooting>
+					<Melee>-6</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Ancient_War_Protocols</hediffDef>
+						<!-- 状态定义 -->
+						<!-- 是否在击杀时触发（特殊模式） -->
+						<activateOnKill>true</activateOnKill>
+						<durationTicks>200</durationTicks>
+						<customHediffAddedMessage>{PAWN}杀戮正酣.....</customHediffAddedMessage>
+						<!-- 效果触发时的消息 -->
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突特性-->
+			<li>QING_DGZY</li>
+			<li>QING_MSYY</li>
+			<li>QING_HJZR</li>
+			<li>QING_XCSR</li>
+			<li>QING_XGYX</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_DGZY</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<!--禁用工作类型-->
+			<li>PlantWork</li>
+			<!--种植-->
+			<li>Mining</li>
+			<!--采矿-->
+			<li>Cooking</li>
+			<!--厨艺-->
+			<li>Animals</li>
+			<!--畜牧-->
+			<li>Crafting</li>
+			<!--制作-->
+			<li>Artistic</li>
+			<!--艺术-->
+			<li>Social</li>
+			<!--社交-->
+			<li>Intellectual</li>
+			<!--智力-->
+			<li>Cleaning</li>
+			<!--清洁-->
+			<li>Constructing</li>
+			<!--建造-->
+			<li>ManualSkilled</li>
+			<!--专业-->
+			<li>ManualDumb</li>
+			<!--哑巴-->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>帝国之御</label>
+				<description>[PAWN_nameDef]来自某个被虫群吞噬的闪耀世界最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩[PAWN_pronoun]一人的声音仍在战术网络中回响。[PAWN_possessive]坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，[PAWN_pronoun]才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n[PAWN_nameDef]的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，[PAWN_pronoun]要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」帝国之御\n - 禁用大部分工作类型&lt;/color&gt;</description>
+				<statOffsets>
+					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<ArmorRating_Heat>0.8</ArmorRating_Heat>
+					<!--护甲等级系数 热能-->
+					<PainShockThreshold>0.35</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<StaggerDurationFactor>-0.5</StaggerDurationFactor>
+					<!--抑止时间系数-->
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">-0.25</CertaintyLossFactor>
+					<!--全局动摇系数-->
+				</statOffsets>
+				<skillGains>
+					<Shooting>8</Shooting>
+					<Melee>8</Melee>
+					<Medicine>5</Medicine>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_EnergyShield_DGZY</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<li>Caring</li>
+			<!--照料-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_XGYX</li>
+			<li>QING_TBKR</li>
+			<li>QING_MSYY</li>
+			<li>QING_HJZR</li>
+			<li>QING_XCSR</li>
+			<li>QING_DHLC</li>
+			<li>QING_XDZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_QDTG</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+			<li>Artistic</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>巧夺天工</label>
+				<description>在[PAWN_nameDef]手中，材料仿佛拥有了生命。[PAWN_possessive]每个动作都精确、稳定，经过无数次重复与校准，已化为无需思考的本能。无论是组装精密零件时的毫厘不差，还是缝合生物组织时的细腻妥帖，[PAWN_pronoun]总能以超越规格说明书标准的方式完成工作。\n\n[PAWN_nameDef]的作品在聚居地中流传：由废弃零件重组而成却运行得比原厂更顺滑的自动感应门、严丝合缝到能隔绝外界极端气温的复合装甲——它们没有多余的装饰，却因极致的完成度而散发出一种冰冷而可靠的美感。\n\n&lt;color=#00FF00&gt; - 物品制造品质偏移+1&lt;/color&gt;</description>
+				<statOffsets>
+					<CarryingCapacity>10</CarryingCapacity>
+					<!--携带能力-->
+					<GeneralLaborSpeed>-0.4</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statOffsets>
+				<statFactors>
+					<RestFallRateFactor>1.4</RestFallRateFactor>
+					<!--疲劳率-->
+				</statFactors>
+				<skillGains>
+					<Crafting>3</Crafting>
+					<Artistic>3</Artistic>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Artistic</li>
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_HTHG</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_HTHG</defName>
+		<forcedPassions>
+			<li>Construction</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>鸿图华构</label>
+				<description>[PAWN_nameDef]的视野里容纳着文明自身的轮廓。[PAWN_possessive]思维能够穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体。这并非关于装饰，而是关于效率、韧性与秩序。\n\n当人们还在勾画蓝图时，[PAWN_nameDef]已经完成了一套整合电力、温控、仓储与动线的系统性方案。[PAWN_possessive]价值不仅在于建造了什么，更在于避免了什么。\n\n&lt;color=#00FF00&gt; - 建筑制造品质偏移+1&lt;/color&gt;</description>
+				<statOffsets>
+					<CarryingCapacity>10</CarryingCapacity>
+					<!--携带能力-->
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+				<statFactors>
+					<RestFallRateFactor>1.4</RestFallRateFactor>
+					<!--疲劳率-->
+				</statFactors>
+				<skillGains>
+					<Construction>6</Construction>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Constructing</li>
+			<!-- 建造 -->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_QDTG</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_ZCZZ</defName>
+		<forcedPassions>
+			<li>Social</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<li>ManualDumb</li>
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>折冲尊俎</label>
+				<description>[PAWN_nameDef]精通在通讯台前处理复杂的对话协议。多年的经验让[PAWN_pronoun]能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。\n\n&lt;color=#00FF00&gt;【技能】\n - 群体召回&lt;/color&gt;</description>
+				<statOffsets>
+					<NegotiationAbility>1</NegotiationAbility>
+					<!--谈判能力系数-->
+					<TradePriceImprovement>0.1</TradePriceImprovement>
+					<!--议价能力系数-->
+					<SocialImpact>0.5</SocialImpact>
+					<!--社交效果系数-->
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.15</ConversionPower>
+					<!--教化效果系数-->
+					<PawnBeauty>3</PawnBeauty>
+					<!--魅力-->
+				</statOffsets>
+				<skillGains>
+					<Social>8</Social>
+					<Shooting>-8</Shooting>
+					<Melee>-8</Melee>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_MassRecall</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_SKJY</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_CYJC</defName>
+		<degreeDatas>
+			<li>
+				<label>超逸绝尘</label>
+				<description>[PAWN_nameDef]的肉体是远古时期黑暗超凡智能的一项“杰作”。[PAWN_possessive]被那种非人的存在以未知技术进行深度重写，移除了所有被视为“冗余”或“缺陷”的生理驱动模块。无需摄入有机养分，其细胞代谢直接耦合于一套精完美的内部能量循环系统。\n\n这种“完美”的代价，是与一切自然生命节律的彻底脱节。[PAWN_pronoun]不会感到饥饿、疲惫或困倦，同样也难以再理解他人对这些基本需求的执着与挣扎。\n\n&lt;color=#00FF00&gt; - 豁免所有生理需求.（所有生理需求豁免类需要面板刷新后生效，比如保存载入）&lt;/color&gt;</description>
+				<disablesNeeds>
+					<!--需求禁用-->
+					<li>Food</li>
+					<li>Rest</li>
+					<li>Comfort</li>
+					<li>Outdoors</li>
+					<li>Indoors</li>
+					<li>Joy</li>
+					<li>Beauty</li>
+				</disablesNeeds>
+				<statOffsets>
+					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
+					<!--全局学习系数-->
+					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">BodyMastery</li>
+			<!--极致体能（异象DLC）-->
+			<li>QING_XZXZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_QYGZ</defName>
+		<degreeDatas>
+			<li>
+				<label>全域感知</label>
+				<description>[PAWN_nameDef]的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。[PAWN_pronoun]的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】\n - 意识+100%&lt;/color&gt;
+                </description>
+				<statFactors>
+					<RestFallRateFactor>1.15</RestFallRateFactor>
+					<!-- 休息需求下降速度 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一位超然卓识之人"{PAWN}"来到了你的殖民地</messageText>
+				<messageKey>QING_QYGZ_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Global_Perception</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+</Defs>

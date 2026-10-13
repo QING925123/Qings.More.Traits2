@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_QuestProgress 任务进度组件
+	================================================================================
+	根据完成任务数量，动态调整 Hediff 严重度与称号等级。
+
+	【基础配置】
+	totalQuests               int        - 达到最高等级所需总任务数 [50]
+	checkIntervalTicks        int        - 检查间隔（tick）[2000]
+	showMessage               bool       - 等级变化时是否显示消息 [true]
+
+	【阶段配置（stages）】
+	stages                    List(QuestStageConfig) - 等级阶段列表
+	  每个阶段：
+	    minQuests               int    - 达到此等级的最小任务数量
+	    severity                float  - 达到此等级时的严重度 0~1
+	    description             string - 等级描述文本
+	    message                 string - 等级晋升消息
+
+	注意：severity 值应与 HediffDef 中 stages 的 minSeverity 对应。
+
+	配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QuestProgress">
+		<totalQuests>50</totalQuests>
+		<checkIntervalTicks>2000</checkIntervalTicks>
+		<showMessage>true</showMessage>
+		<stages>
+			<li>
+				<minQuests>5</minQuests>
+				<severity>0.1</severity>
+				<description>完成5个任务，踏上冒险之路</description>
+				<message>称号 - 初出茅庐</message>
+			</li>
+			<li>
+				<minQuests>10</minQuests>
+				<severity>0.2</severity>
+			</li>
+		</stages>
+	</li>
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_QuestProgress</defName>
+		<label>任务达人</label>
+		<description>一位不断完成任务、突破极限的冒险者，每一次冒险任务的完成都会变得更加强大，每完成5个任务获取一个新的等级称号，越强大的等级称号能够给予冒险者越多的增益。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.2, 0.7, 1.0)</defaultLabelColor>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QuestProgress">
+				<totalQuests>50</totalQuests>
+				<checkIntervalTicks>2000</checkIntervalTicks>
+				<showMessage>true</showMessage>
+				<stages>
+					<li>
+						<minQuests>5</minQuests>
+						<severity>0.1</severity>
+						<description>完成5个任务，踏上冒险之路</description>
+						<message>✩称号 - 初出茅庐✩</message>
+					</li>
+					<li>
+						<minQuests>10</minQuests>
+						<severity>0.2</severity>
+						<description>完成10个任务，积累经验</description>
+						<message>✩称号 - 经验学徒✩</message>
+					</li>
+					<li>
+						<minQuests>15</minQuests>
+						<severity>0.3</severity>
+						<description>完成15个任务，熟练应对挑战</description>
+						<message>✩称号 - 熟练行者✩</message>
+					</li>
+					<li>
+						<minQuests>20</minQuests>
+						<severity>0.4</severity>
+						<description>完成20个任务，技巧日益精进</description>
+						<message>✩称号 - 精进专家✩</message>
+					</li>
+					<li>
+						<minQuests>25</minQuests>
+						<severity>0.5</severity>
+						<description>完成25个任务，成为殖民地的主力</description>
+						<message>✩称号 - 声名远扬✩</message>
+					</li>
+					<li>
+						<minQuests>30</minQuests>
+						<severity>0.6</severity>
+						<description>完成30个任务，四海昭名</description>
+						<message>✩称号 - 四海昭名✩</message>
+					</li>
+					<li>
+						<minQuests>35</minQuests>
+						<severity>0.7</severity>
+						<description>完成35个任务，无人能及</description>
+						<message>✩称号 - 巅峰强者✩</message>
+					</li>
+					<li>
+						<minQuests>40</minQuests>
+						<severity>0.8</severity>
+						<description>完成40个任务，接近传奇</description>
+						<message>✩称号 - 千炼之锋✩</message>
+					</li>
+					<li>
+						<minQuests>45</minQuests>
+						<severity>0.9</severity>
+						<description>完成45个任务，赢得不朽之功</description>
+						<message>✩称号 - 史诗铭刻✩</message>
+					</li>
+					<li>
+						<minQuests>50</minQuests>
+						<severity>1.0</severity>
+						<description>完成全部50个任务，成为不朽的主宰</description>
+						<message>✩称号 - 终极形态 · 不朽主宰✩</message>
+					</li>
+				</stages>
+			</li>
+		</comps>
+		<!-- 游戏内显示的阶段 + 逐步增强的属性 -->
+		<stages>
+			<li>
+				<label>✩称号:初出茅庐✩</label>
+				<minSeverity>0.01</minSeverity>
+		
+			</li>
+			<li>
+				<label>✩称号:经验学徒✩</label>
+				<minSeverity>0.2</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.05</GlobalLearningFactor>
+				</statOffsets>
+			</li>
+			<li>
+				<label>✩称号:熟练行者✩</label>
+				<minSeverity>0.3</minSeverity>
+	
+				<statOffsets>
+					<GlobalLearningFactor>0.08</GlobalLearningFactor>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.05</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>✩称号:精进专家✩</label>
+				<minSeverity>0.4</minSeverity>
+	
+				<statOffsets>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.08</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>✩称号:声名远扬✩</label>
+				<minSeverity>0.5</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.12</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.5</GeneralLaborSpeed>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.1</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>✩称号:四海昭名✩</label>
+				<minSeverity>0.6</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.15</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.8</GeneralLaborSpeed>
+					<MoveSpeed>0.1</MoveSpeed>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.12</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>✩称号:巅峰强者✩</label>
+				<minSeverity>0.7</minSeverity>
+	
+				<statOffsets>
+					<GlobalLearningFactor>0.18</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
+					<MoveSpeed>0.2</MoveSpeed>
+					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
+					<RestFallRateFactor>-0.1</RestFallRateFactor>
+					<InjuryHealingFactor>0.05</InjuryHealingFactor>
+					<!--愈合速度系数-->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.15</offset>
+					</li>
+				</capMods>
+
+			</li>
+			<li>
+				<label>✩称号:千炼之锋✩</label>
+				<minSeverity>0.8</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.2</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.12</GeneralLaborSpeed>
+					<MoveSpeed>0.25</MoveSpeed>
+					<IncomingDamageFactor>-0.08</IncomingDamageFactor>
+					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
+					<PainShockThreshold>0.1</PainShockThreshold>
+					<RestFallRateFactor>-0.2</RestFallRateFactor>
+			
+					<InjuryHealingFactor>0.05</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.05</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+
+				</statOffsets>
+				<hungerRateFactor>0.8</hungerRateFactor>
+				<!--饥饿率乘数-->
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.18</offset>
+					</li>
+				</capMods>
+				
+			</li>
+			<li>
+				<label>✩称号:史诗铭刻✩</label>
+				<minSeverity>0.9</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.22</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.18</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.15</GeneralLaborSpeed>
+					<MoveSpeed>0.28</MoveSpeed>
+					<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+					<QING_SkillForgetRateFactor>-0.15</QING_SkillForgetRateFactor>
+					<PainShockThreshold>0.2</PainShockThreshold>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.1</MeleeDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.1</QING_RangedWeaponDamageFactor>
+					<RestFallRateFactor>-0.4</RestFallRateFactor>
+			
+					<JoyFallRateFactor>-0.4</JoyFallRateFactor>
+					<InjuryHealingFactor>0.15</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+					
+				</statOffsets>
+				<hungerRateFactor>0.6</hungerRateFactor>
+				<!--饥饿率乘数-->
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.2</offset>
+					</li>
+				</capMods>
+
+			</li>
+			<li>
+				<label>✩称号:不朽主宰✩</label>
+				<minSeverity>1.0</minSeverity>
+
+				<statOffsets>
+					<GlobalLearningFactor>0.25</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.2</GeneralLaborSpeed>
+					<MoveSpeed>0.3</MoveSpeed>
+					<IncomingDamageFactor>-0.15</IncomingDamageFactor>
+					<QING_SkillForgetRateFactor>-0.2</QING_SkillForgetRateFactor>
+					<PainShockThreshold>0.3</PainShockThreshold>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.2</MeleeDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.2</QING_RangedWeaponDamageFactor>
+					<RestFallRateFactor>-0.6</RestFallRateFactor>
+		
+					<JoyFallRateFactor>-0.6</JoyFallRateFactor>
+					<InjuryHealingFactor>0.3</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>0.3</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+				</statOffsets>
+				<hungerRateFactor>0.4</hungerRateFactor>
+				<!--饥饿率乘数-->
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.25</offset>
+					</li>
+				</capMods>
+
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- ==================== 跨组件组合示例（QuestProgress + 通用奖励系统） ==================== -->
+	<!--
+		【示例说明】
+		任务进度组件本身是「阶段制」（按任务数量提升严重度），不含 rewards 字段。
+		通用奖励系统重构后，可将「周期性效果组件」与任务进度组件组合到同一个
+		HediffDef 上，让阶段成长的同时周期发放跨组件奖励，全程仅需 XML 配置：
+		  • Heal —— 原「健康状态组件」专属（由周期效果组件发放）
+	-->
+	<HediffDef>
+		<defName>QING_Hediff_QuestRewardDemo</defName>
+		<label>荣耀之路</label>
+		<description>演示「组件组合 + 通用奖励」能力的示例状态：任务进度组件提供成长阶段，周期性效果组件每天发放一次治疗奖励。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.7, 1.0)</defaultLabelColor>
+		<comps>
+			<!-- ① 任务进度组件：按任务数量提升阶段 -->
+			<li Class="QING_Traits.HediffCompProperties_QuestProgress">
+				<totalQuests>30</totalQuests>
+				<checkIntervalTicks>2000</checkIntervalTicks>
+				<showMessage>true</showMessage>
+				<stages>
+					<li>
+						<minQuests>10</minQuests>
+						<severity>0.5</severity>
+						<message>✩称号 - 任务新星✩</message>
+					</li>
+					<li>
+						<minQuests>20</minQuests>
+						<severity>0.8</severity>
+						<message>✩称号 - 任务大师✩</message>
+					</li>
+					<li>
+						<minQuests>30</minQuests>
+						<severity>1.0</severity>
+						<message>✩称号 - 传奇佣兵✩</message>
+					</li>
+				</stages>
+			</li>
+			<!-- ② 周期性效果组件：每天发放跨组件奖励（原健康状态组件专属 Heal） -->
+			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
+				<effectConfigs>
+					<li>
+						<intervalTicks>60000</intervalTicks>
+						<pawnCondition>ColonistOnly</pawnCondition>
+						<rewards>
+							<li>
+								<rewardType>Heal</rewardType>
+								<target>Self</target>
+								<healPercentOfMax>0.1</healPercentOfMax>
+							</li>
+						</rewards>
+					</li>
+				</effectConfigs>
+			</li>
+		</comps>
+		<!-- 游戏内阶段（minSeverity 与上方 QuestStageConfig.severity 对应） -->
+		<stages>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.05</GlobalLearningFactor>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.5</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.1</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>0.8</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.15</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>1.0</minSeverity>
+				<statOffsets>
+					<GlobalLearningFactor>0.2</GlobalLearningFactor>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

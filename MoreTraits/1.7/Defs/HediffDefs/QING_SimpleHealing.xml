@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+	================================================================================
+	HediffCompProperties_QING_SimpleHealing 简易医疗组件
+	================================================================================
+	定期治疗伤口、再生身体部位，以及在受到伤害时即时护理。
+
+	【基础配置】
+	healWounds                bool       - 是否治疗伤口 [true]
+	healWoundsInterval        int        - 治疗伤口间隔（tick）[600]
+	healWoundsAmount          float      - 每次治疗的伤口严重度减少量 [0.1]
+	healWoundsSequential      bool       - 是否按顺序逐个治疗伤口 [false]
+	woundBlacklist            List(string) - 不治疗的伤口类型黑名单
+
+	【伤口护理】
+	tendWounds                bool       - 是否自动处理伤口护理 [true]
+	tendQuality               float      - 伤口护理质量 0~1 [0.5]
+
+	【受伤即时护理（v2.0+，事件驱动）】
+	tendOnDamage              bool       - 受伤时是否立即护理新伤口 [false]
+	tendOnDamageQuality       float      - 受伤护理质量 0~1 [0.8]
+	工作原理：Pawn受到伤害时自动检测5tick内产生的新伤口并立即护理，
+	          比轮询检测响应更快，显著减少感染风险。
+
+	【身体部位再生】
+	regrowParts               bool       - 是否再生缺失的身体部位 [false]
+	regrowPartsInterval       int        - 再生尝试间隔（tick）[60000]
+
+	【健康检查】
+	healthCheckInterval       int        - 健康检查间隔（tick）[180]
+	minSeverityThreshold      float      - 最小严重程度阈值 [0.1]
+
+	【状态显示】
+	健康面板标签旁显示当前状态：
+	  健康：角色完全健康，无需治疗
+	  治疗中{数量}：正在治疗中的伤口数量
+	  再生中{数量}：正在再生的缺失部位数量
+
+	最小配置模板（仅治疗伤口）：
+	<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+		<healWounds>true</healWounds>
+		<healWoundsInterval>600</healWoundsInterval>
+		<healWoundsAmount>0.1</healWoundsAmount>
+		<tendWounds>true</tendWounds>
+		<tendQuality>0.5</tendQuality>
+	</li>
+
+	含再生和即时护理的完整配置示例：
+	<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+		<healWounds>true</healWounds>
+		<healWoundsInterval>600</healWoundsInterval>
+		<healWoundsAmount>0.1</healWoundsAmount>
+		<healWoundsSequential>false</healWoundsSequential>
+		<tendWounds>true</tendWounds>
+		<tendQuality>0.5</tendQuality>
+		<tendOnDamage>true</tendOnDamage>
+		<tendOnDamageQuality>0.5</tendOnDamageQuality>
+		<regrowParts>true</regrowParts>
+		<regrowPartsInterval>300</regrowPartsInterval>
+		<healthCheckInterval>180</healthCheckInterval>
+		<minSeverityThreshold>0.1</minSeverityThreshold>
+	</li>
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_SegregationRepair</defName>
+		<label>偏析修复</label>
+		<description>相位偏析装甲超载运转中。受损组织正被临时置换为平行相位中的完好副本，伤口以违背常理的方式逆向愈合，缺失的肢体在像素化闪烁中重新凝实。修复速度与此次承受的伤害总量成正比。（不包括疤痕修复）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.70, 0.72, 0.75)</defaultLabelColor>
+		<!-- 亮银金属灰 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 简化医疗组件（含v2.0新功能：受伤即时护理） -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<!-- 治疗伤口配置 -->
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<!-- 每10秒治疗一次 -->
+				<healWoundsAmount>0.1</healWoundsAmount>
+				<!-- 每次治疗8%的伤口严重程度 -->
+				<healWoundsSequential>false</healWoundsSequential>
+				<!-- 同时治疗所有伤口 -->
+				<woundBlacklist>
+					<!-- 可以在这里添加不治疗的伤口类型 -->
+				</woundBlacklist>
+				<tendWounds>true</tendWounds>
+				<!-- 自动处理伤口护理 -->
+				<tendQuality>0.5</tendQuality>
+				<!-- 护理质量为50% -->
+				<tendOnDamage>true</tendOnDamage>
+				<!-- 受伤时立即护理新伤口：启用 -->
+				<tendOnDamageQuality>0.5</tendOnDamageQuality>
+				<!-- 受伤护理质量 -->
+				<!-- 身体部位再生配置 -->
+				<regrowParts>true</regrowParts>
+				<regrowPartsInterval>300</regrowPartsInterval>
+				<!-- 每5秒尝试再生一个身体部位 -->
+				<!-- 健康检查配置 -->
+				<healthCheckInterval>180</healthCheckInterval>
+				<!-- 每3秒检查一次健康状态 -->
+				<minSeverityThreshold>0.1</minSeverityThreshold>
+				<!-- 最小严重程度阈值为1% -->
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_OrganRegeneration</defName>
+		<label>器官再生</label>
+		<description>植入的修复纳米机械正在肉仆体内缓慢工作，重建缺失或受损的器官。这个过程需要大量时间，每天尝试恢复10%器官耐久。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 0.9, 0.5)</defaultLabelColor>
+		<!-- 浅绿色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<healWounds>false</healWounds>
+				<regrowParts>true</regrowParts>
+				<regrowPartsInterval>60000</regrowPartsInterval>
+				<healthCheckInterval>100</healthCheckInterval>
+				<minSeverityThreshold>0.1</minSeverityThreshold>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>Mysteriouspotion_ScarletBloodBrewing</defName>
+		<label>猩红血酿</label>
+		<description>饮用后血管微微泛红，心跳加速，大脑一片混沌，伤口凝血速度显著提升。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<healWounds>true</healWounds>
+				<healWoundsInterval>600</healWoundsInterval>
+				<healWoundsAmount>0.04</healWoundsAmount>
+				<healWoundsSequential>false</healWoundsSequential>
+				<tendWounds>false</tendWounds>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<GlobalLearningFactor>-1</GlobalLearningFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FlameRestoration</defName>
+		<label>烈焰修复</label>
+		<description>受到火焰伤害刺激，身体激发修复功能</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>1200</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 简化医疗组件 -->
+			<li Class="QING_Traits.HediffCompProperties_QING_SimpleHealing">
+				<healWounds>true</healWounds>
+				<healWoundsInterval>300</healWoundsInterval>
+				<healWoundsAmount>0.1</healWoundsAmount>
+				<healWoundsSequential>false</healWoundsSequential>
+				<tendWounds>true</tendWounds>
+				<tendQuality>0.3</tendQuality>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

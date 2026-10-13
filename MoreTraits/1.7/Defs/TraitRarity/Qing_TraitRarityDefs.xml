@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 
+	========================================
+	特性稀有度定义配置文件
+	========================================
+	
+	本文件定义了特性稀有度系统的核心配置。
+	每个稀有度包含以下属性：
+	
+	- defName: 定义名称（唯一标识）
+	- rarityType: 稀有度枚举值（B/N/R/SR/SSR/UR）
+	- label: 稀有度显示名称
+	- description: 稀有度描述
+	- colorHex: 颜色十六进制值（如#8B8989）
+	- commonality: 默认出现概率
+	- marketValueFactorOffset: 默认市场价值偏移
+	
+	修改此文件中的配置将影响所有使用对应稀有度的特性。
+	========================================
+	applyCommonality
+    applyMarketValue
+	
+	-->
+
+	<!-- ========== 劣等 (B) - 灰色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_B</defName>
+		<rarityType>B</rarityType>
+		<label>劣等</label>
+		<description>劣等特性，通常带有负面效果或惩罚。</description>
+		<colorHex>#8B8989</colorHex>
+		<commonality>0.15</commonality>
+		<marketValueFactorOffset>-0.3</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+	<!-- ========== 普通 (N) - 白色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_N</defName>
+		<rarityType>N</rarityType>
+		<label>普通</label>
+		<description>普通特性，常见的特性类型。</description>
+		<colorHex>#FFFFFF</colorHex>
+		<commonality>0.6</commonality>
+		<marketValueFactorOffset>0</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+	<!-- ========== 稀有 (R) - 蓝色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_R</defName>
+		<rarityType>R</rarityType>
+		<label>稀有</label>
+		<description>稀有特性，较为少见，通常带有一定的正面效果。</description>
+		<colorHex>#459ef7</colorHex>
+		<commonality>0.2</commonality>
+		<marketValueFactorOffset>0.3</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+	<!-- ========== 史诗 (SR) - 紫色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_SR</defName>
+		<rarityType>SR</rarityType>
+		<label>史诗</label>
+		<description>史诗特性，罕见且强大的特性。</description>
+		<colorHex>#9c4fd6</colorHex>
+		<commonality>0.1</commonality>
+		<marketValueFactorOffset>0.6</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+	<!-- ========== 传说 (SSR) - 橙色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_SSR</defName>
+		<rarityType>SSR</rarityType>
+		<label>传说</label>
+		<description>传说特性，极其罕见，拥有强大的能力。</description>
+		<colorHex>#FFA500</colorHex>
+		<commonality>0.03</commonality>
+		<marketValueFactorOffset>1.0</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+	<!-- ========== 异常 (UR) - 红色 ========== -->
+	<QING_Traits.TraitRaritySystem.TraitRarityDef>
+		<defName>QING_Rarity_UR</defName>
+		<rarityType>UR</rarityType>
+		<label>异常</label>
+		<description>异常特性，极为罕见，拥有超凡或特殊的能力。</description>
+		<colorHex>#d93830</colorHex>
+		<commonality>0.001</commonality>
+		<marketValueFactorOffset>1.5</marketValueFactorOffset>
+	</QING_Traits.TraitRaritySystem.TraitRarityDef>
+
+</Defs>

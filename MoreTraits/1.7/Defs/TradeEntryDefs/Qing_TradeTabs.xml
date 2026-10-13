@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================== -->
+  <!-- 数据贸易通讯台 - 标签页配置                                          -->
+  <!--                                                                     -->
+  <!-- tabKey 是内部标识，QING_TradeEntryDef.tab 匹配此值即可归入该标签页   -->
+  <!-- label  是窗口内显示的标签页名称，修改此处即可重命名标签页             -->
+  <!-- ================================================================== -->
+
+  <QING_Traits.QING_TradeTabDef>
+    <defName>QING_Tab_BasicResources</defName>
+    <label>基础物资</label>
+    <tabKey>BasicResources</tabKey>
+  </QING_Traits.QING_TradeTabDef>
+
+  <QING_Traits.QING_TradeTabDef>
+    <defName>QING_Tab_AdvancedMaterials</defName>
+    <label>高级材料</label>
+    <tabKey>AdvancedMaterials</tabKey>
+  </QING_Traits.QING_TradeTabDef>
+
+  <QING_Traits.QING_TradeTabDef>
+    <defName>QING_Tab_SpecialItems</defName>
+    <label>稀有物品</label>
+    <tabKey>SpecialItems</tabKey>
+  </QING_Traits.QING_TradeTabDef>
+
+  <QING_Traits.QING_TradeTabDef>
+    <defName>QING_Tab_Other</defName>
+    <label>其他</label>
+    <tabKey>Other</tabKey>
+  </QING_Traits.QING_TradeTabDef>
+
+</Defs>

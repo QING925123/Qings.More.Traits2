@@ -42,9 +42,19 @@ namespace QING_Traits
 
         /// <summary>
         /// 上次检测时Pawn是否处于睡眠状态
-        /// 仅在 false → true（入睡）的瞬间计数一次，避免一整段睡眠被反复计数
+        /// 用于捕捉睡眠状态的边缘跳变，避免一整段睡眠被反复计数：
+        /// - QING_SleepCountMode.FallAsleep：取上升沿（false → true，入睡）
+        /// - QING_SleepCountMode.WakeNaturally：取下降沿（true → false，醒来）
         /// </summary>
         private bool wasAsleep;
+
+        /// <summary>
+        /// 上次检测时Pawn是否处于死亡休眠（Biotech）状态
+        /// 仅服务于 Sleep 计数：死眠结束的那一瞬间，原版 RestUtility.ShouldWakeUp 会因
+        /// Deathresting 尚未清除而恒返回 false，需要靠这个"上一轮采样值"兜底，
+        /// 保证死眠结束也能被计为一次睡眠
+        /// </summary>
+        private bool wasDeathresting;
 
         /// <summary>
         /// 组件初始化
@@ -54,8 +64,9 @@ namespace QING_Traits
             base.CompPostMake();
             remainingCount = Props.maxCount;
             startTime = Find.TickManager.TicksGame;
-            // 初始化睡眠状态，避免在Pawn已经睡着时挂载组件被误判为"刚入睡"
+            // 初始化睡眠状态，避免在Pawn已经睡着/已经死眠时挂载组件被误判为"刚入睡"或"刚睡醒"
             wasAsleep = IsPawnAsleep();
+            wasDeathresting = IsPawnDeathresting();
         }
 
         /// <summary>
@@ -66,8 +77,9 @@ namespace QING_Traits
             base.CompPostPostAdd(dinfo);
             remainingCount = Props.maxCount;
             startTime = Find.TickManager.TicksGame;
-            // 初始化睡眠状态，避免在Pawn已经睡着时挂载组件被误判为"刚入睡"
+            // 初始化睡眠状态，避免在Pawn已经睡着/已经死眠时挂载组件被误判为"刚入睡"或"刚睡醒"
             wasAsleep = IsPawnAsleep();
+            wasDeathresting = IsPawnDeathresting();
 
             // 计数器挂载是 hediff 集合变化的两处正式时机之一，也是查找缓存的第一层保险：
             // 通知缓存失效，下次查询会重新扫描。详见 Qing_EventCounterCache 的类注释。
@@ -97,6 +109,8 @@ namespace QING_Traits
             Scribe_Values.Look(ref remainingCount, "remainingCount", Props.maxCount);
             Scribe_Values.Look(ref startTime, "startTime", Find.TickManager.TicksGame);
             Scribe_Values.Look(ref wasAsleep, "wasAsleep", false);
+            // 旧存档没有该字段，读档后默认 false（等价于"未处于死眠"），行为与旧版一致
+            Scribe_Values.Look(ref wasDeathresting, "wasDeathresting", false);
         }
 
         /// <summary>
@@ -123,29 +137,93 @@ namespace QING_Traits
             // 1. 原版 JobDriver_LayDown 的 toil 是 ToilCompleteMode.Never 且没有结束条件，
             //    睡醒时是由 CheckForJobOverride 以 InterruptOptional 结束任务，永远不会是 JobCondition.Succeeded；
             // 2. 自然睡醒时 curDriver.asleep 已被 RestUtility.ShouldWakeUp 置为 false，在 Cleanup 里判定不可靠。
-            // 因此改为在组件侧检测原版 JobDriver.asleep 字段的上升沿（false → true），即"入睡"事件。
+            // 因此改为在组件侧采样原版 JobDriver.asleep 字段，靠边缘跳变判定一次完整睡眠。
             // 该字段在床铺、地面、死亡休眠等所有睡眠形态下都会被置位，判定统一且无需额外补丁。
+            //
+            // 计数时机由 sleepCountMode 决定（默认 WakeNaturally）：
+            // - WakeNaturally：取下降沿（true → false），并用原版 RestUtility.ShouldWakeUp 校验"是否睡够"。
+            //   只在"入睡瞬间"做文章是防不住刷的：玩家的循环是「征兆 → 取消征兆 → 入睡」，
+            //   计数那一刻 Drafted 已经是 false，任何依赖入睡瞬间状态的判定都无效。
+            //   所以门槛必须挪到"醒来"这一侧 —— 没睡够就被叫醒的睡眠一律不计。
+            // - FallAsleep：保留旧行为的上升沿（false → true）计数，不做睡够校验。
             if (Props.counterType == CounterType.Sleep && Pawn != null && Pawn.IsHashIntervalTick(SleepCheckIntervalTicks))
             {
                 bool asleepNow = IsPawnAsleep();
-                if (asleepNow && !wasAsleep)
+
+                if (Props.sleepCountMode == QING_SleepCountMode.FallAsleep)
                 {
-                    // 检测到入睡（上升沿）：计入一次睡眠
+                    // 旧行为：一入睡即计一次
+                    if (asleepNow && !wasAsleep)
+                    {
+                        OnEventTriggered(1);
+                    }
+                }
+                else if (!asleepNow && wasAsleep && IsNaturalWake())
+                {
+                    // 新行为：睡够了自然醒才算一次
                     OnEventTriggered(1);
                 }
 
                 wasAsleep = asleepNow;
+
+                // 记录本轮采样时的死眠状态，供下一次"醒来"判定兜底。
+                // 必须在醒来判定之后再更新：IsNaturalWake 读的是上一轮的值。
+                wasDeathresting = IsPawnDeathresting();
             }
         }
 
         /// <summary>
         /// 判断当前Pawn是否处于睡眠状态
         /// 使用原版 JobDriver.asleep 字段：该字段由 Toils_LayDown 在真正入睡时置位，
-        /// 因此"躺下但未睡着"（如卧床休养）不会被计入
+        /// 因此"躺下但未睡着"（如卧床休养）不会被计入；
+        /// 死亡休眠（Biotech）额外直接算作睡眠中，避免 asleep 因时序未及时置位而漏掉整段死眠
         /// </summary>
         private bool IsPawnAsleep()
         {
-            return Pawn?.jobs?.curDriver?.asleep ?? false;
+            if (Pawn?.jobs?.curDriver?.asleep ?? false)
+                return true;
+
+            return IsPawnDeathresting();
+        }
+
+        /// <summary>
+        /// 判断Pawn是否处于死亡休眠（Biotech）状态
+        /// 使用原版 Pawn.Deathresting（Verse.Pawn）属性：它自带 ModsConfig.BiotechActive 门禁，
+        /// 未启用生物科技时恒返回 false，因此可以直接调用，无需在本模组侧再做 DLC 判断
+        /// </summary>
+        private bool IsPawnDeathresting()
+        {
+            return Pawn?.Deathresting ?? false;
+        }
+
+        /// <summary>
+        /// 判断本次"醒来"是否属于自然醒（睡够了）
+        ///
+        /// 判定全部复用原版语义，不引入任何魔法数字：
+        /// 1. 死亡休眠结束 —— 原版 RestUtility.ShouldWakeUp 第一句就是 if (pawn.Deathresting) return false，
+        ///    所以死眠结束的那一瞬间常规判定必然为 false，需要靠上一轮采样的 wasDeathresting 兜底计一次；
+        /// 2. 常规情况 —— 委托原版 RestUtility.ShouldWakeUp，它只在休息值达到 WakeThreshold（成年人即满值）时返回 true，
+        ///    因此"没睡够就被叫醒 / 被征兆打断"不会计数，从根上堵住反复征兆刷计数；
+        /// 3. 排除"因阻断睡眠的健康状态而被唤醒"—— 这种醒来不是睡够了，ShouldWakeUp 会返回 true，但不该计入。
+        /// </summary>
+        private bool IsNaturalWake()
+        {
+            if (Pawn == null)
+                return false;
+
+            // 死眠结束（含极端时序兜底：本轮仍标记为死眠，但 asleep 已经落下）
+            if (wasDeathresting || IsPawnDeathresting())
+                return true;
+
+            // 防御性检查：没有休息需求的Pawn（如机械族）无法按"睡够"判定，直接不计，避免 ShouldWakeUp 内部空引用
+            if (Pawn.needs?.rest == null)
+                return false;
+
+            if (!RestUtility.ShouldWakeUp(Pawn))
+                return false;
+
+            HediffSet hediffSet = Pawn.health?.hediffSet;
+            return hediffSet == null || !hediffSet.HasHediffBlocksSleeping();
         }
 
         /// <summary>

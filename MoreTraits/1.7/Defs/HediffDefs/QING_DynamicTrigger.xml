@@ -1,0 +1,1007 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	================================================================================
+	QING_HediffCompProperties_DynamicTrigger 动态触发器组件
+	================================================================================
+	Hediff 根据实时条件动态切换 Stage，实现情境化效果。
+	条件满足时进入 Stage 1（触发状态），条件不满足时退回 Stage 0（默认状态）。
+
+	注意：HediffDef 的 hediffClass 必须设置为
+	QING_Traits.Hediffs.QING_HediffWithDynamicTrigger
+
+	【触发条件】
+	triggerType               QING_DynamicTriggerType - 触发类型（必填）
+	  None              - 禁用
+	  ConditionChecker  - 桥接ConditionChecker检测器体系
+	invertCondition            bool         - 反转条件结果 [false]
+	conditionCheckerId         string       - 单个检测器ID（ConditionChecker模式用）
+	conditionCheckerIds        List(string) - 多个检测器ID列表
+	conditionLogic             QING_ConditionLogic - 多条件逻辑 [And]
+	  And - 全部满足  Or - 满足任一即可
+	checkerParameters          List(QING_CheckerParameter) - 检测器参数（key-value）
+
+	常用条件检测器ID（conditionCheckerId）：
+	  时段/明暗    PawnTimeOfDay（时段）     PawnLight（明暗）
+	  天气/环境    PawnWeather（天气）       PawnTemperature（温度）
+	  战斗/征召    PawnDraft（征召状态）     PawnCombat（战斗状态）
+	  心情/状态    PawnMood（心情值）        PawnSick（生病状态）
+	  位置/房间    PawnLocation（室内/室外）  PawnRoom（房间环境）
+	  需求         PawnNeed_Hunger（饥饿）   PawnNeed_Rest（休息）
+	               PawnNeed_Joy（娱乐）      PawnNeed_Social（社交）
+	  地貌         PawnSea_NearbySea（附近海洋）  PawnMountain_NearbyMountain（附近山脉）
+	               PawnSea_MapHasSea（地图海洋）   PawnMountain_MapHasMountain（地图山脉）
+	  季节         PawnSeason_Spring（春）   PawnSeason_Summer（夏）
+	               PawnSeason_Fall（秋）     PawnSeason_Winter（冬）
+	  太空         PawnSpaceHabitat（太空环境，Odyssey DLC，参数mode=inspace/onsurface）
+	  社交         PawnRelationship（关系状态）     PawnSocialTrait（社交特性）
+	  技能         PawnSkillLevel（技能等级）       PawnColonyWealth（殖民地财富）
+	  殖民地       PawnColonyTrait（殖民地特性）     PawnColonistCount（殖民者数量）
+	  健康         PawnHediff（特定Hediff）          PawnInjury（受伤状态）
+	               PawnRecentlyDamaged（最近受伤）   PawnMentalState（精神状态）
+	  ↑ 各检测器支持的 checkerParameters 参数请查阅对应源码注释
+
+	【时间控制】
+	effectDurationTicks        int          - 效果持续时间（tick）[2500]
+	cooldownTicks              int          - 冷却时间（tick），触发后多久内不重复触发 [0]
+
+	【多阶段模式（multiStage）】
+	multiStageMode             bool         - 启用多阶段模式 [false]
+	  true  = 检测器返回int索引，直接映射到Hediff Stage
+	  false = 二阶段逻辑（条件满足→Stage 1 / 不满足→Stage 0）
+	stageCount                 int          - 多阶段模式下的最大阶段数 [2]
+
+	【过滤条件】
+	requireDrafted             bool         - 前置条件：必须征召中 [false]
+	requireNotDrafted          bool         - 前置条件：必须非征召 [false]
+
+	最小配置模板（使用ConditionChecker检测明暗条件）：
+	<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+		<triggerType>ConditionChecker</triggerType>
+		<conditionCheckerId>PawnLight</conditionCheckerId>
+		<checkerParameters>
+			<li>
+				<key>requireDarkness</key>
+				<value>true</value>
+			</li>
+		</checkerParameters>
+		<effectDurationTicks>600</effectDurationTicks>
+	</li>
+
+	多条件组合检测（同时满足黑暗 + 夜间）：
+	<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+		<triggerType>ConditionChecker</triggerType>
+		<conditionCheckerIds>
+			<li>PawnLight</li>
+			<li>PawnTimeOfDay</li>
+		</conditionCheckerIds>
+		<conditionLogic>And</conditionLogic>
+		<effectDurationTicks>600</effectDurationTicks>
+	</li>
+-->
+<Defs>
+	<!-- ============================================================
+          强制工作
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_SelfDriven</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>自我驱动</label>
+		<description>只有在做自己想做的事情时才会认真工作，被强制工作时会产生被动抵抗心理，导致工作效率大幅下降。（通常有一个最低阈值）</description>
+		<defaultLabelColor>(0.85, 0.55, 0.95)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnJob</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>requireJob</key>
+						<value>true</value>
+					</li>
+					<li>
+						<key>requirePlayerForced</key>
+						<value>true</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>600</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>自主工作中</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+			</li>
+			<li>
+				<label>被强制工作中!</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.1</GeneralLaborSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+          征召
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_Coward</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>胆小鬼</label>
+		<description>进入战斗状态时会变得胆怯，脚步虚浮。</description>
+		<defaultLabelColor>(0.5, 0.5, 0.5)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnDraft</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>requireDrafted</key>
+						<value>true</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>600</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>轻松脚步</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MoveSpeed>1.15</MoveSpeed>
+				</statFactors>
+			</li>
+			<li>
+				<label>腿软</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MoveSpeed>0.3</MoveSpeed>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         昼夜切换
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_MoonShadowVeil</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>月影面纱</label>
+		<description>一层若有若无的银色光晕笼罩着此人，仿佛月光本身在为其铺路。（在夜间时段(23点-5点)精神更加集中，工作效率显著提升。日间精神倦怠）</description>
+		<defaultLabelColor>(0.55, 0.4, 0.85)</defaultLabelColor>
+		<!-- 紫罗兰 -->
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnTimeOfDay</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>startHour</key>
+						<value>23</value>
+					</li>
+					<li>
+						<key>endHour</key>
+						<value>5</value>
+					</li>
+					<li>
+						<key>mode</key>
+						<value>night</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>日光倦怠</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<MeleeHitChance>-2</MeleeHitChance>
+					<!--近战命中-->
+					<MoveSpeed>-0.4</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<GeneralLaborSpeed>0.5</GeneralLaborSpeed>
+				</statFactors>
+			</li>
+			<li>
+				<label>月纱祝福</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<MeleeHitChance>2</MeleeHitChance>
+					<!--近战命中-->
+					<MoveSpeed>0.4</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.9</AimingDelayFactor>
+					<!--瞄准延迟系数-->
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.1</MeleeDamageFactor>
+					<!--近战伤害系数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_CrownOfDawn</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>曦光之冕</label>
+		<description>温暖的阳光仿佛在此人血脉中流动，皮肤泛着淡淡的金色光泽。（在日间时段(6点-22点)精神更加集中，工作效率显著提升。夜间精神倦怠）</description>
+		<defaultLabelColor>(0.98, 0.75, 0.2)</defaultLabelColor>
+		<!-- 蒲公英黄 -->
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnTimeOfDay</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>startHour</key>
+						<value>23</value>
+					</li>
+					<li>
+						<key>endHour</key>
+						<value>5</value>
+					</li>
+					<li>
+						<key>mode</key>
+						<value>night</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>曦光祝福</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<PainShockThreshold>0.15</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<InjuryHealingFactor>0.15</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+			</li>
+			<li>
+				<label>精神倦怠</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<MeleeHitChance>-2</MeleeHitChance>
+					<!--近战命中-->
+					<MoveSpeed>-0.4</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 魂灵之月窠 -->
+	<HediffDef>
+		<defName>QING_Hediff_Cradle_of_Souls</defName>
+		<label>魂灵之月窠</label>
+		<description>这位大超主代表着知识、秘密与超自然沟通的力量。与之签订契约的人在夜间将获得研究速度、以及灵能熵节制，反之在白天将被极大削弱。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.7, 0.7, 0.95)</defaultLabelColor>
+		<!-- 淡蓝紫色 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnTimeOfDay</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>startHour</key>
+						<value>23</value>
+					</li>
+					<li>
+						<key>endHour</key>
+						<value>5</value>
+					</li>
+					<li>
+						<key>mode</key>
+						<value>night</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>曜日炎炎</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<MoveSpeed>-0.3</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<PsychicSensitivity>0</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<postFactor>0.3</postFactor>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>月华盈盈</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">0.3</PsychicEntropyGain>
+					<!--心灵熵增系数-->
+					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">1.3</PsychicEntropyRecoveryRate>
+					<!--心灵熵消散速率-->
+					<PsychicSensitivity>1.5</PsychicSensitivity>
+					<!-- 精神敏感度 -->
+					<ResearchSpeed>1.5</ResearchSpeed>
+					<!--研究速度-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         Odyssey DLC - 太空环境切换
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_GravityAllergy</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>重力过敏</label>
+		<description>长期生活在轨道栖息地的经验让此人能够完美适应太空环境，在真空环境中工作效率显著提升，但在地表环境会感到不适。</description>
+		<defaultLabelColor>(0.2, 0.6, 0.9)</defaultLabelColor>
+		<!-- 深蓝色 -->
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnSpaceHabitat</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>inSpace</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>地表不适</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.3</MoveSpeed>
+					<!-- 移动速度格每秒 -->
+					<WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+					<!-- 工作速度 -->
+				</statOffsets>
+			</li>
+			<li>
+				<label>轨道适应</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.35</MoveSpeed>
+					<!-- 移动速度格每秒 -->
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<!-- 工作速度 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         明暗切换
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_Photophobia</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>畏光症</label>
+		<description>美妙的黑暗环境能够提升意识，但对光线敏感，任何光源都会削弱环境适应性。</description>
+		<defaultLabelColor>(0.45, 0.30, 0.90)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnLight</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>requireDarkness</key>
+						<value>true</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>光明不适</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.15</offset>
+					</li>
+				</capMods>
+			</li>
+			<li>
+				<label>黑暗适应</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.1</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         室内外切换
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_WarmthHome</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>家的温暖</label>
+		<description>对环境非常敏感，在室内感到安心但在室外会焦虑不安。</description>
+		<defaultLabelColor>(0.7, 0.85, 0.7)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnLocation</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>requireIndoors</key>
+						<value>true</value>
+					</li>
+				</checkerParameters>
+				<invertCondition>false</invertCondition>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>室外焦虑</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MentalBreakThreshold>1.2</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+					<GeneralLaborSpeed>0.5</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statFactors>
+			</li>
+			<li>
+				<label>室内安心</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MentalBreakThreshold>0.8</MentalBreakThreshold>
+					<!--崩溃临界值系数-->
+					<GeneralLaborSpeed>1.2</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         季节性情绪（4阶段版本）
+         
+         特性效果（多阶段模式）：
+         - Stage 0 (春季)：春困 -5%效率
+         - Stage 1 (夏季)：夏日活力 +10%效率  
+         - Stage 2 (秋季)：秋乏 -10%效率
+         - Stage 3 (冬季)：冬日忧郁 -20%效率
+         
+         检测器：PawnSeason (multiStageMode=true, stageCount=4)
+         季节索引：0=春, 1=夏, 2=秋, 3=冬
+         
+         注意：恒定夏季/冬季等biome会保持对应季节不变
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_TravelerSeasons</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>四季旅者</label>
+		<description>对季节变化非常敏感，每个季节都有不同的表现。(恒定季节不生效，视为初始季节)</description>
+		<defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnSeason</conditionCheckerId>
+				<!-- 多阶段模式配置 -->
+				<multiStageMode>true</multiStageMode>
+				<stageCount>4</stageCount>
+				<!-- 时间窗口：季节切换时的缓冲时间 -->
+				<effectDurationTicks>1000</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<!-- Stage 0: 春季 -->
+			<li>
+				<label>春萌新芽</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<PlantHarvestYield>1.2</PlantHarvestYield>
+					<!--植物收获速度系数-->
+					<PlantWorkSpeed>1.2</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<ForagedNutritionPerDay>1.2</ForagedNutritionPerDay>
+					<!--远行采集量-->
+				</statFactors>
+			</li>
+			<!-- Stage 1: 夏季 -->
+			<li>
+				<label>盛夏活力</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>1.1</WorkSpeedGlobal>
+					<MoveSpeed>1.1</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statFactors>
+			</li>
+			<!-- Stage 2: 秋季 -->
+			<li>
+				<label>秋日沉静</label>
+				<minSeverity>0.02</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ToxicResistance>0.2</ToxicResistance>
+					<!--毒性抵抗系数-->
+					<ToxicEnvironmentResistance>0.2</ToxicEnvironmentResistance>
+					<!--环境抗性系数-->
+					<ImmunityGainSpeed>0.2</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+				</statOffsets>
+			</li>
+			<!-- Stage 3: 冬季 -->
+			<li>
+				<label>凛冬蛰伏</label>
+				<minSeverity>0.03</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+					<!--护甲等级系数 钝器-->
+					<ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+					<!--护甲等级系数 利器-->
+					<PainShockThreshold>0.15</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         雨季检测
+         特性效果：
+         - 晴天：正常状态（Stage 0）
+         - 下雨时：工作效率提升（Stage 1）
+         
+         检测器：PawnWeather (mode=rain)
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_RainyShower</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>沐雨</label>
+		<description>雨水顺着此人的皮肤滑落，每一滴都如同微小的祝福。在雨天神色流转着湿润的光泽，动作比平时更加流畅而敏捷。</description>
+		<defaultLabelColor>(0.4, 0.6, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnWeather</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>rain</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>600</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>干涸</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MoveSpeed>0.9</MoveSpeed>
+				</statFactors>
+			</li>
+			<li>
+				<label>润泽</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<MoveSpeed>1.3</MoveSpeed>
+					<WorkSpeedGlobal>1.3</WorkSpeedGlobal>
+					<InjuryHealingFactor>2</InjuryHealingFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         情绪检测
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_Willful</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>任性</label>
+		<description>情绪波动极大，心情好时工作效率惊人，但一旦低落就会完全提不起劲。</description>
+		<defaultLabelColor>(0.9, 0.7, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnMood</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>minMood</key>
+						<value>50</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>心情低落</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>0.8</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+			<li>
+				<label>心情愉悦</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Rebellion</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>逆反</label>
+		<description>情绪波动极大，心情差时工作效率惊人，但一旦高昂就会完全提不起劲。</description>
+		<defaultLabelColor>(0.9, 0.7, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnMood</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>minMood</key>
+						<value>50</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>心情愉悦</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+			<li>
+				<label>心情低落</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<WorkSpeedGlobal>0.8</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         
+         特性效果：
+         - 穿衣：（Stage 0）
+         - 裸体：（Stage 1）
+         
+         检测器：PawnApparel (mode=naked)
+         裸体时conditionMet=true → Stage 1
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_UnchainedBattle</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>无拘战魂</label>
+		<description>只有脱下沉重束缚感的衣服才能真正获得自由（包括帽子）</description>
+		<defaultLabelColor>(1.0, 0.8, 0.9)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnApparel</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>naked</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>束手束脚</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度格每秒-->
+					<MeleeDodgeChance>-1</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+				</statOffsets>
+			</li>
+			<li>
+				<label>无拘无束</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1</MoveSpeed>
+					<!--移动速度格每秒-->
+					<MeleeDodgeChance>1</MeleeDodgeChance>
+					<!--近战闪避，最大值50-->
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================ 
+         特性效果：
+         - 无机械体附近：正常状态（Stage 0）
+         - 附近有机械体(15格内)：（Stage 1）
+         
+         检测器：PawnNearbyLivingThingChecker (targetKinds=mechanoid, checkMode=hasTarget, detectionRadius=15)
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_Mechanophobia</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>恐惧机械体</label>
+		<description>能够敏锐感知到附近的机械体存在，当感到附近有机械体时会陷入战栗。</description>
+		<defaultLabelColor>(0.8, 0.9, 1.0)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnNearbyLivingThingChecker</conditionCheckerId>
+				<checkerParameters>
+					<li>
+						<key>targetKinds</key>
+						<value>mechanoid</value>
+					</li>
+					<li>
+						<key>checkMode</key>
+						<value>hasTarget</value>
+					</li>
+					<li>
+						<key>detectionRadius</key>
+						<value>15</value>
+					</li>
+				</checkerParameters>
+				<effectDurationTicks>300</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>放松</label>
+				<minSeverity>0</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<WorkSpeedGlobal>0.03</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+			<li>
+				<label>战栗</label>
+				<minSeverity>0.01</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+					<!--射击精度-->
+					<MeleeHitChance>-2</MeleeHitChance>
+					<!--近战命中-->
+					<MoveSpeed>0.5</MoveSpeed>
+					<!--移动速度格每秒-->
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ============================================================
+         幸灾乐祸 — 判断殖民地崩溃人数
+        
+         检测器：PawnColonyMentalStateCount (multiStageMode=true, stageCount=6)
+         ============================================================ -->
+	<HediffDef>
+		<defName>QING_Hediff_FollowingOtherMisfortune</defName>
+		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<label>幸灾乐祸</label>
+		<description>幸灾乐祸的人的情绪与周围人的苦难息息相关。当他人遭遇不幸时，此人会感到莫名的愉悦，工作效率和近战远程伤害也随之提升。但当一切平静时，反而会感到索然无味。</description>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<initialSeverity>0.5</initialSeverity>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
+				<triggerType>ConditionChecker</triggerType>
+				<conditionCheckerId>PawnColonyMentalStateCount</conditionCheckerId>
+				<multiStageMode>true</multiStageMode>
+				<stageCount>6</stageCount>
+				<effectDurationTicks>240</effectDurationTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>索然无味</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>0.90</WorkSpeedGlobal>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.01</minSeverity>
+				<label>幸灾乐祸Ⅰ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.3</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.1</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.05</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.05</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.02</minSeverity>
+				<label>幸灾乐祸Ⅱ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.6</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.2</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.15</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.03</minSeverity>
+				<label>幸灾乐祸Ⅲ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>0.9</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.3</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.25</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.25</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.04</minSeverity>
+				<label>幸灾乐祸Ⅳ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1.2</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.4</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.35</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.35</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.05</minSeverity>
+				<label>幸灾乐祸Ⅴ</label>
+				<becomeVisible>true</becomeVisible>
+				<statOffsets>
+					<MoveSpeed>1.5</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<WorkSpeedGlobal>1.5</WorkSpeedGlobal>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.45</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<QING_RangedWeaponDamageFactor>1.45</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

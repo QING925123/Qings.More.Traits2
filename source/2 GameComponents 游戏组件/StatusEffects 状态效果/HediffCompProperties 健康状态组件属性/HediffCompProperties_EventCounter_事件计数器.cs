@@ -59,6 +59,18 @@ namespace QING_Traits
         public int timeLimitTicks = 0;
 
         /// <summary>
+        /// 睡眠计数模式（仅 counterType = Sleep 时生效）
+        ///
+        /// WakeNaturally（默认）= 睡够了自然醒才计一次：
+        ///     判定完全委托原版 RestUtility.ShouldWakeUp，休息值未达 WakeThreshold 就被
+        ///     叫醒（征兆、战斗、受伤等）一律不计，可有效防止"反复征兆 → 取消征兆 → 再入睡"刷计数；
+        ///     死亡休眠（Biotech）结束也计入一次。
+        /// FallAsleep = 一进入睡眠状态就计一次（旧版行为，保留兼容）：
+        ///     检测原版 JobDriver.asleep 的上升沿，不判断是否睡够。
+        /// </summary>
+        public QING_SleepCountMode sleepCountMode = QING_SleepCountMode.WakeNaturally;
+
+        /// <summary>
         /// 达到计数阈值后执行的通用奖励列表
         /// 支持所有 TraitRewardType：Hediff/SpawnItem/SkillBoost/GeneRandom/TraitGive/TraitRemove/Incident/Weather/WeaponUpgrade/NextStage 等
         /// </summary>
@@ -142,7 +154,7 @@ namespace QING_Traits
         /// <summary>研究次数</summary>
         Research,
 
-        /// <summary>睡眠次数（入睡次数，检测原版 JobDriver.asleep 的上升沿）</summary>
+        /// <summary>睡眠次数（默认统计"睡够后自然醒"的次数，可用 sleepCountMode 改为统计"入睡"次数）</summary>
         Sleep,
 
         /// <summary>交易次数</summary>
@@ -162,5 +174,25 @@ namespace QING_Traits
 
         /// <summary>屠宰次数</summary>
         Butcher
+    }
+
+    /// <summary>
+    /// 睡眠计数模式（配置项见 HediffCompProperties_QING_EventCounter.sleepCountMode）
+    /// </summary>
+    public enum QING_SleepCountMode
+    {
+        /// <summary>
+        /// 睡够了自然醒才算一次（默认）
+        /// 依据原版 RestUtility.ShouldWakeUp：休息值达到 WakeThreshold（成年人即满值）才成立，
+        /// 因此"没睡够被叫醒 / 被征兆打断 / 因伤被唤醒"结束的睡眠一律不计入；
+        /// 死亡休眠（Biotech）结束同样计入一次。
+        /// </summary>
+        WakeNaturally = 0,
+
+        /// <summary>
+        /// 一进入睡眠状态就算一次（旧版行为，保留兼容）
+        /// 检测原版 JobDriver.asleep 的上升沿，不判断是否睡够，容易被反复征兆刷取。
+        /// </summary>
+        FallAsleep = 1
     }
 }

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_YSXY</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>要塞协议</label>
+				<description>[PAWN_nameDef]能够为机械体激活“要塞协议”，目标机械体将部署一个消耗大量能量的蜂巢状复合护盾。该护盾能有效抵御包括轨道打击在内的高强度火力，但其超载运转会严重干扰机械师与机械体间的神经同步信号，导致操控精度与响应速度大幅下降。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络\n - 需要机械师植入原版植入物“远程护盾模块”以启用被强化后的能力&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobalOffsetMech>-0.75</WorkSpeedGlobalOffsetMech>
+					<!--机械工作速度偏移-->
+					<MechRemoteRepairDistance>25</MechRemoteRepairDistance>
+					<!--机械远程修理距离-->
+					<MechRemoteShieldDistance>30</MechRemoteShieldDistance>
+					<!--机械远程护盾距离-->
+				</statOffsets>
+				<statFactors>
+					<MechBandwidth>0.15</MechBandwidth>
+					<!--机械带宽-->
+					<MechRemoteShieldEnergy>15</MechRemoteShieldEnergy>
+					<!--机械远程护盾能量-->
+				</statFactors>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>3</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_CZHX</li>
+			<li>QING_WWTX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_XXKS</defName>
+		<degreeDatas>
+			<li>
+				<label>血腥宽恕</label>
+				<description>{PAWN_nameDef}曾是令整个环世界闻风丧胆的血族暴君，{PAWN_possessive}的猩红王座下堆积着无数反抗者的骸骨。直到某次机械族突袭中，{PAWN_pronoun}被俘虏并进行了强制基因重组。如今{PAWN_pronoun}虽失去了往日的嗜血力量，但眼中却闪烁着前所未有的人性光芒。\n\n&lt;color=#00FF00&gt; - 当成为血族时不再需求死眠&lt;/color&gt;</description>
+				<disablesNeeds>
+					<!--需求禁用-->
+					<li>Deathrest</li>
+				</disablesNeeds>
+				<statOffsets>
+					<Flammability>0.25</Flammability>
+					<!--易燃性系数-->
+					<RawNutritionFactor>1.5</RawNutritionFactor>
+					<!--生食营养系数-->
+					<HemogenGainFactor>0.75</HemogenGainFactor>
+					<!--血原质增加系数-->
+					<InjuryHealingFactor>1</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<MoveSpeed>0.15</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>1.35</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Violent</li>
+		</requiredWorkTags>
+	</TraitDef>
+	
+</Defs>

@@ -1,0 +1,1150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<HediffDef>
+		<defName>VoidCalling</defName>
+		<label>虚空唤灵</label>
+		<description>精神与虚空产生共鸣，可以更清晰地感知精神能量流动，极大提高了心灵敏感性</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1,0,0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<PsychicSensitivity>0.50</PsychicSensitivity>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>LearningBoost</defName>
+		<label>学习热忱</label>
+		<description>殖民地中拥有一位好老师，让孩子们能够更快地从学习活动中获得成长。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<LearningRateFactor>0.3</LearningRateFactor>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 痛楚嫁接连接状态 -->
+	<HediffDef>
+		<defName>QING_Hediff_PainGraft</defName>
+		<label>痛楚嫁接连接</label>
+		<description>一个黑暗的生命连接正在转移伤口和痛苦</description>
+		<hediffClass>QING_Traits.Hediff_PainGraft</hediffClass>
+		<defaultLabelColor>(0.95, 0.55, 0.65)</defaultLabelColor>
+		<!-- 浅玫红 -->
+		<tendable>false</tendable>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>600</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 苦痛剥离状态（施法者增益） -->
+	<HediffDef>
+		<defName>QING_Hediff_PainStripped</defName>
+		<label>苦痛剥离</label>
+		<description>痛苦被转移后，的意识变得异常清晰</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<!-- 1天 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.10</offset>
+						<!-- +10%意识 -->
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 苦痛侵蚀状态（目标减益） -->
+	<HediffDef>
+		<defName>QING_Hediff_PainErosion</defName>
+		<label>苦痛侵蚀</label>
+		<description>承受了过多的痛苦，疼痛阈值显著降低</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+				<!-- 1天 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<painFactor>2</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Global_Perception</defName>
+		<label>全域感知</label>
+		<description>感官神经呈现出一种罕见的超敏化状态。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(1.0, 0.0, 0.0)</defaultLabelColor>
+		<!-- 正红 -->
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>1</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_ShadowState</defName>
+		<label>潜影</label>
+		<description>在最暗的环境中，与阴影融为一体，远程武器的冷却时间大幅缩短。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝 -->
+		<stages>
+			<li>
+				<statOffsets>
+					<RangedCooldownFactor>-0.25</RangedCooldownFactor>
+					<!-- -25% 冷却时间 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_Eat_efficiently</defName>
+		<label>狼吞虎咽</label>
+		<description>将暂时进入大快朵颐状态，进食效率急剧提升，能够以近乎不雅观的速度快速清空餐盘。不过，这种超常的专注与速度会对心智造成轻微负担。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 1, 0.6)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<EatingSpeed>10.0</EatingSpeed>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<postFactor>0.9</postFactor>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_FatalLock</defName>
+		<label>致命锁定</label>
+		<description>被特殊能力锁定，护甲系统受到干扰，受到伤50%。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_Electronic_shackles</defName>
+		<label>电子枷锁</label>
+		<description>对机械体的电机施加强而有力的点子干扰，使其护甲受到某种“熔毁”效果，大幅降低移动速度</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<MoveSpeed>0.5</MoveSpeed>
+					<ArmorRating_Blunt>0.5</ArmorRating_Blunt>
+					<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+					<ArmorRating_Heat>0.5</ArmorRating_Heat>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_DigitalAnalysis</defName>
+		<label>数字分析</label>
+		<description>通过“超凡智能”的精密数据分析，找到针对单位个体的攻击点位。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<QING_RangeCriticalChance>1</QING_RangeCriticalChance>
+					<!-- 远程武器暴击几率 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Ancient_War_Protocols</defName>
+		<label>远古战争协议</label>
+		<description>每次成功击杀都会触发其生理系统的战术回馈，暂时提升各项战斗效能，并保证不会在战斗中崩溃。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1, 0, 0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>0.3</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<MeleeHitChance>3</MeleeHitChance>
+					<!--近战命中-->
+					<ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+					<!-- 射击精度 -->
+					<IncomingDamageFactor>-0.1</IncomingDamageFactor>
+					<!-- 受到伤害倍率 -->
+					<MentalBreakThreshold>-1</MentalBreakThreshold>
+					<!--精神崩溃阈值-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Qing_High_blood_circulation</defName>
+		<label>高血液循环</label>
+		<description>呈现出一种特殊的高血液循环能力</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>BloodPumping</capacity>
+						<offset>0.2</offset>
+					</li>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<offset>0.2</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_H_YLGQ_Sloth</defName>
+		<label>消极怠惰</label>
+		<description>内心暗中期待殖民地被终结，刻意放慢自己的脚步和手中的动作，为“解放者”做一些微不足道的小贡献...</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>30000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>-0.3</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>-0.3</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 亵渎恩典 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Regeneration</defName>
+		<label>亵渎恩典</label>
+		<description>来自霍拉克斯的恩典，通过超常的生命力，伤口能够以惊人的速度愈合。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(1.0, 0.6, 0.0)</defaultLabelColor>
+		<!-- 绿色 -->
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<regeneration>150</regeneration>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- 灵体 -->
+	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_Regeneration_LT</defName>
+		<label>灵体</label>
+		<description>灵体已失去真正的“血肉”，失去与之相关的温度与重量，也正一点点失去被视作“人类”的资格。霍拉克斯的馈赠从不无偿——每一次愈合，都是对残余人性的一次稀释</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<defaultLabelColor>(0.0, 1.0, 0.498)</defaultLabelColor>
+		<!-- 春绿 -->
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<regeneration>10</regeneration>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_SandInEyes</defName>
+		<label>扬尘</label>
+		<description>扬起的沙子对视觉产生负面影响</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Sight</capacity>
+						<postFactor>0.5</postFactor>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>600</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Accelerate</defName>
+		<label>加速</label>
+		<description>对体能进行压榨，进行一个临时的加速</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<postFactor>5</postFactor>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>6000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Hypermetabolism</defName>
+		<label>亢进代谢</label>
+		<description>一种通过线粒体的快速爆发提高代谢率的状态</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<InjuryHealingFactor>1.75</InjuryHealingFactor>
+					<!--愈合速度系数-->
+					<ImmunityGainSpeed>1.75</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Dormantmetabolism</defName>
+		<label>休眠代谢</label>
+		<description>一种通过自由调节休眠优化代谢率的状态</description>
+		<defaultLabelColor>(0.6, 0.2, 1.0)</defaultLabelColor>
+		<!-- 紫色 -->
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<RestRateMultiplier>1.75</RestRateMultiplier>
+					<!--休息率系数-->
+					<EatingSpeed>1.75</EatingSpeed>
+					<!-- 进食速度 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Builtinenergy</defName>
+		<label>内置能源</label>
+		<description>该机械体通过能源内置与精巧的能量回收装置，几乎不需要补充能量</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<stages>
+		    <li>
+				<statFactors>
+					<QING_BodyPartMaxHealthFactor>2</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statFactors>
+				<disablesNeeds>
+					<li>MechEnergy</li>
+				</disablesNeeds>
+			</li>
+		</stages>
+		
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Clenchingteeth</defName>
+		<label>咬紧牙关...</label>
+		<description>嗯...我现在感觉不太好，但是现在到了关键时刻，疾病与伤痛也许会降低我的效率，但不会摧毁意志！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
+			<li>
+				<statOffsets>
+					<MentalBreakThreshold>-0.2</MentalBreakThreshold>
+					<!--精神崩溃阈值-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Enjoydelicious</defName>
+		<label>大快朵颐</label>
+		<description>终于能够满足了...</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Rest</li>
+					<li>Comfort</li>
+					<li>Joy</li>
+				</disablesNeeds>
+				<statFactors>
+					<MoveSpeed>1.75</MoveSpeed>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Processing</defName>
+		<label>工序处理</label>
+		<description>对肉类进行细致的工序处理能够极大的提升事物的利用率</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.8, 0.0)</defaultLabelColor>
+		<!-- 暖黄 -->
+		<stages>
+			<li>
+				<statFactors>
+					<ButcheryFleshEfficiency>3</ButcheryFleshEfficiency>
+					<!--屠宰效率系数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Environmentaladaptation</defName>
+		<label>环境适应</label>
+		<description>舒适的环境让人感觉不到倦怠</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.7, 0.5)</defaultLabelColor>
+		<!-- 鼠尾草绿 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Rest</li>
+				</disablesNeeds>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_Electronic_ArmorPenetration</defName>
+		<label>护甲破穿</label>
+		<description>对敌人的护甲造成某种“熔毁”效果，降低敌方的护甲</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>600</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+					<ArmorRating_Sharp>0.8</ArmorRating_Sharp>
+					<ArmorRating_Heat>0.8</ArmorRating_Heat>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_ShadowNight</defName>
+		<label>黑夜之影</label>
+		<description>在黑夜中魅影，是多么的惬意</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.3, 0.5)</defaultLabelColor>
+		<!-- 夜空蓝 -->
+		<stages>
+			<li>
+				<disablesNeeds>
+					<li>Joy</li>
+					<li>Beauty</li>
+				</disablesNeeds>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_MedicalMastery</defName>
+		<label>医疗专精</label>
+		<description>医疗专精状态，大幅提升治疗能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.7)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<statOffsets>
+					<MedicalTendSpeed>0.3</MedicalTendSpeed>
+					<MedicalTendQuality>0.3</MedicalTendQuality>
+					<MedicalSurgerySuccessChance>0.3</MedicalSurgerySuccessChance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_PowerfulHeavy</defName>
+		<label>势大力沉</label>
+		<description>双臂沉坠，步伐减缓，每一击都带起破风声。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>-0.4</MoveSpeed>
+					<!--移动速度(格/秒-->
+					<QING_MeleeStunChance>1</QING_MeleeStunChance>
+					<!-- 近战攻击击晕几率 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Mysteriouspotion_Leadashmixture</defName>
+		<label>铅灰合剂</label>
+		<description>液体呈金属光泽，饮下后皮肤泛起淡淡的灰色，肌肉密度暂时增加，能承受更强冲击以及能够势大力沉的重击敌人。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>-0.35</MoveSpeed>
+					<!--移动速度(格/秒-->
+					<QING_MeleeStunChance>0.6</QING_MeleeStunChance>
+					<!-- 近战攻击击晕几率 -->
+					<QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>Mysteriouspotion_AmberDew</defName>
+		<label>琥珀凝露</label>
+		<description>粘稠如松脂，入喉后四肢动作以及思维变得迟缓。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.75, 0.0)</defaultLabelColor>
+		<!-- 亮琥珀色 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>60000</disappearsAfterTicks>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度(格/秒-->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.4</offset>
+					</li>
+				</capMods>
+				<makeImmuneTo>
+					<!-- 免疫疾病列表 -->
+					<li>FoodPoisoning</li>
+				</makeImmuneTo>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_ResearchFrenzy</defName>
+		<label>研究狂热</label>
+		<description>短时间内进入研究狂热状态，提升科研能力。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<ResearchSpeed>2</ResearchSpeed>
+					<!--研究速度-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_DexterousWrist</defName>
+		<label>灵巧手腕</label>
+		<description>得益于灵巧的手腕，能够操作非常复杂的结构。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 0.2)</defaultLabelColor>
+		<!-- 绿色 -->
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Manipulation</capacity>
+						<offset>0.1</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_DamageImmunity</defName>
+		<label>伤害免疫</label>
+		<description>短时间内对一切伤害免疫</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Obsession</defName>
+		<label>被执念</label>
+		<description>被一个具有"病娇"特质的角色执念</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+		<defaultLabelColor>(1, 0.75, 0.8)</defaultLabelColor>
+		<!-- 淡粉 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_BJ_执念标记">
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_BJ_ProtectiveRage</defName>
+		<label>谁允许你碰他了！！！</label>
+		<description>我的...挚爱受伤了...杀意沸腾！战斗本能被完全激发！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(1.0, 0.15, 0.3)</defaultLabelColor>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>1500</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.5</MeleeDamageFactor>
+					<!-- 近战伤害倍率 -->
+					<QING_RangedWeaponDamageFactor>0.5</QING_RangedWeaponDamageFactor>
+					<MoveSpeed>0.3</MoveSpeed>
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.30</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<offset>0.15</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Blindness</defName>
+		<label>盲视</label>
+		<description>视觉中枢被完全破坏，无法产生视觉</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Sight</capacity>
+						<offset>0</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_BLOODH</defName>
+		<label>高血量测试</label>
+		<description>测试高肢体血量</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<stages>
+			<li>
+				<statOffsets>
+					<QING_BodyPartMaxHealthFactor>5</QING_BodyPartMaxHealthFactor>
+					<!-- 肢体血量 -->
+				</statOffsets>
+				<hungerRateFactor>0.9</hungerRateFactor>
+				<!--饥饿率乘数-->
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Invisibility</defName>
+		<label>隐身</label>
+		<description>其他人观察不到</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<comps>
+			<!-- 核心隐身组件 -->
+			<li Class="HediffCompProperties_Invisibility">
+				<visibleToPlayer>true</visibleToPlayer>
+			</li>
+			<!-- 死亡时消失 -->
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Belief</defName>
+		<label>崇信</label>
+		<description>我受到了先知的指引...</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">1</CertaintyLossFactor>
+					<!--全局动摇系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_AbsolutePunishment</defName>
+		<label>绝罚</label>
+		<description>被一个文化团体针对，驱逐，排斥。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1,0,0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>1600</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<IncomingDamageFactor>0.35</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.1</offset>
+					</li>
+				</capMods>
+				<painFactor>2</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_WanderingStars</defName>
+		<label>徜徉星海</label>
+		<description>对群星的渴望激励着我们每一个人。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<!-- 不能被治疗 -->
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>0.2</offset>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_LowGravityMining</defName>
+		<label>低重力采掘</label>
+		<description>在低重力下采掘矿物，非常轻松！</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<MiningYield>0.3</MiningYield>
+					<!--采矿效率系数-->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FirmMemory</defName>
+		<label>牢固记忆</label>
+		<description>不会遗忘任何知识。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statFactors>
+					<QING_SkillForgetRateFactor>0</QING_SkillForgetRateFactor>
+					<!-- 技能遗忘速率 -->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_MechanicalNemesis</defName>
+		<label>机械克星</label>
+		<description>针对不同机械族的设计，进行有效的精准攻击。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝色 -->
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<stages>
+			<li>
+				<statOffsets>
+					<QING_MechanoidDamageFactor>0.5</QING_MechanoidDamageFactor>
+					<!-- 机械体伤害乘数 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_SoulDissipates</defName>
+		<label>魂灵消散</label>
+		<description>魂灵的力量被用尽后，残留的力量在体内暴走，造成沉重的虚弱与疲惫。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.8)</defaultLabelColor>
+		<!-- 暗紫 -->
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>180000</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<label>魂灵消散·虚弱</label>
+				<minSeverity>0.0</minSeverity>
+				<statOffsets>
+					<MoveSpeed>-0.50</MoveSpeed>
+					<WorkSpeedGlobal>-0.50</WorkSpeedGlobal>
+					<MeleeDamageFactor>-0.50</MeleeDamageFactor>
+				</statOffsets>
+				<statFactors>
+					<IncomingDamageFactor>1.20</IncomingDamageFactor>
+				</statFactors>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<offset>-0.50</offset>
+					</li>
+				</capMods>
+				<painFactor>1.5</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Weak</defName>
+		<label>虚弱</label>
+		<description>角色行动力大幅下降，攻击与技能伤害削减，且移动速度减缓，但所受治疗效果也会同步降低。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 0.32, 0.34)</defaultLabelColor>
+		<!-- 铅灰 -->
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
+					<InjuryHealingFactor>-0.3</InjuryHealingFactor>
+					<!--愈合速度系数-->
+				</statOffsets>
+				<capMods>
+					<li>
+						<capacity>Consciousness</capacity>
+						<!-- 意识能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>BloodFiltration</capacity>
+						<!-- 血液过滤能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Breathing</capacity>
+						<!-- 呼吸能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Hearing</capacity>
+						<!-- 听力能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Moving</capacity>
+						<!-- 移动能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Manipulation</capacity>
+						<!-- 操作能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Sight</capacity>
+						<!-- 视力能力 -->
+						<offset>-0.30</offset>
+					</li>
+					<li>
+						<capacity>Talking</capacity>
+						<!-- 语言能力 -->
+						<offset>-0.30</offset>
+					</li>
+				</capMods>
+				<painFactor>1.2</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_HedgehogSpikes</defName>
+		<label>尖刺创伤</label>
+		<description>被刺猬状武装扎伤，伤口持续渗血。</description>
+		<!-- 用 Hediff_Injury 才能产生失血效果（bleedRate 在 injuryProps 中配置） -->
+		<hediffClass>Hediff_Injury</hediffClass>
+		<defaultLabelColor>(0.6, 0.2, 0.1)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>true</tendable>
+		<initialSeverity>1</initialSeverity>
+		<!-- 失血速率：每点严重度每秒损失的血量 -->
+		<injuryProps>
+			<bleedRate>1.2</bleedRate>
+		</injuryProps>
+		<!-- 一段时间后自然愈合 -->
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>3600</disappearsAfterTicks>
+			</li>
+		</comps>
+	</HediffDef>
+	
+		
+	<HediffDef>
+		<defName>QING_Hediff_Numb</defName>
+		<label>麻木</label>
+		<description>麻木无感，几乎感觉不到疼痛</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.99, 0.97, 0.95)</defaultLabelColor>
+		<!-- 浅桃白 -->
+		<stages>
+			<li>
+				<painFactor>0.5</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	
+	<HediffDef>
+		<defName>QING_Hediff_Painless</defName>
+		<label>无痛症</label>
+		<description>一种感觉到不到痛觉的疾病。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<painFactor>0</painFactor>
+			</li>
+		</stages>
+	</HediffDef>
+	
+</Defs>
+

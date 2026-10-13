@@ -1,0 +1,802 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	================================================================================
+	HediffCompProperties_QING_EventCounter 事件计数器组件（已统一至通用奖励系统）
+	================================================================================
+	基于特定事件类型进行计数，达到指定次数后触发「通用奖励列表 rewards」。
+	效果全部由 QING_TraitRewardExecutor 执行，支持所有 TraitRewardType。
+
+	【基础配置】
+	counterType               CounterType - 计数类型 [Damage]
+	  Damage   - 受击次数
+	  Kill     - 击杀次数
+	  Eat      - 进食次数
+	  Sick     - 生病次数
+	  Heal     - 治疗其他殖民者次数
+	  Build    - 建造完成次数
+	  Social   - 社交互动次数
+	  Harvest  - 采集植物次数
+	  Research - 完成研究项目次数
+	  Sleep    - 入睡次数（每次入睡计一次，床铺/地面/死亡休眠均有效；由组件侧检测，不依赖补丁）
+	  Trade    - 交易次数
+	  Craft    - 制作物品次数
+	  Mine     - 采矿次数
+	  Repair   - 修理次数
+	  Cook     - 烹饪次数
+	  Butcher  - 屠宰次数
+	maxCount                  int         - 触发阈值 [5]
+	showMessage               bool        - 达到阈值时显示系统消息 [false]
+	removedMessageKey         string      - 计数归零时的消息翻译key
+	countMessageKey           string      - 每次计数时的消息翻译key
+	removeOnTrigger           bool        - 触发后是否移除Hediff [true]，false=重新计数
+	timeLimitTicks            int         - 超时时间（tick），0=无限制 [0]
+
+	【触发效果（统一通用奖励 rewards）】
+	rewards                   List(TraitRewardConfig) - 达到计数阈值后执行的奖励列表
+
+	    常用类型速查：
+	      • Hediff（对自身施加Hediff）  target=Self
+	          hediffDef               HediffDef   - 要施加的Hediff（必填）
+	          hediffSeverity          float       - 严重度 [1.0]
+	          hediffDuration          int         - 持续时间(tick)，-1=不设置(按def默认) [-1]
+	          hediffRemoveOldHediff   bool        - 添加前先移除同名Hediff [true，事件计数器原版默认]
+	      • SpawnItem 掉落物品（生成在自身附近）
+	          thingDef / stackCount / spawnItemQualityOverride / spawnItemHitPointsOverride
+	      • SkillBoost 技能提升
+	          targetSkills（List(SkillDef名)）/ skillBoostAmount
+	          skillIsExperience：true=加经验，false=加等级
+	      • GeneGive 给予指定基因（需Biotech）
+	      • GeneRandom 随机基因（需Biotech）
+          geneRandomFromAll（true=全库随机）/ genePool / geneRandomCount
+          geneExcludeAppearance（true=排除发色/肤色/发型/体型等外貌类基因）
+	      • TraitGive 给予特性    traitDef / traitDegree
+	      • TraitRemove 移除特性  traitDef / traitDegree
+	      • Incident 触发事件     incidentDef（字符串Def名）/ incidentChance
+	      • Weather 切换天气      weatherDef
+	      • WeaponUpgrade 升级武器品质（血淬锻造）
+	          weaponSlot / weaponQualityLevels / weaponMaxQuality
+	          weaponSuccessMessage / weaponNoWeaponMessage / weaponCannotImproveMessage / weaponMaxQualityMessage
+	      • NextStage 切换到下一阶段Hediff  nextStageHediffDef
+
+	【击杀目标过滤（仅Kill类型）】
+	countHumans / countAnimals / countMechanoids / killTargetWhitelist / killTargetBlacklist
+
+	配置示例（击杀3次后给予精确射击状态，可重复触发）：
+	<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+		<counterType>Kill</counterType>
+		<maxCount>3</maxCount>
+		<showMessage>true</showMessage>
+		<removeOnTrigger>false</removeOnTrigger>
+		<rewards>
+			<li>
+				<rewardType>Hediff</rewardType>
+				<target>Self</target>
+				<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
+				<hediffSeverity>1.0</hediffSeverity>
+				<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+			</li>
+		</rewards>
+	</li>
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_ShootingCorrection</defName>
+		<label>射击校正</label>
+		<description>通过对敌人的击杀不断校正弹道</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.3, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>3</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>QING_Hediff_PrecisionShooting</hediffDef>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_PrecisionShooting</defName>
+		<label>精确射击</label>
+		<description>通过不断的射击校正获得了一次极为精确的射击</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.5, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>1</maxCount>
+				<removeOnTrigger>true</removeOnTrigger>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>10</ShootingAccuracyPawn>
+					<ShootingAccuracyFactor_Long>1</ShootingAccuracyFactor_Long>
+					<!-- 精度系数（远）40+ -->
+					<ShootingAccuracyFactor_Medium>1</ShootingAccuracyFactor_Medium>
+					<!-- 精度系数（中）25- -->
+					<ShootingAccuracyFactor_Short>1</ShootingAccuracyFactor_Short>
+					<!-- 精度系数（近）12- -->
+					<ShootingAccuracyFactor_Touch>1</ShootingAccuracyFactor_Touch>
+					<!-- 精度系数（贴近）3- -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FoodWasteProcessing</defName>
+		<label>厨余加工</label>
+		<description>烹饪12次后获得一份豪华食物。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.7, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Cook</counterType>
+				<maxCount>12</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>MealLavish</thingDef>
+						<stackCount>1</stackCount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_QING_BladeDance</defName>
+		<label>刃舞</label>
+		<description>通过精巧的战斗技艺在刀刃中旋转腾挪</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.2, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Damage</counterType>
+				<maxCount>15</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>Hediff_Electronic_FatalAvoidance</hediffDef>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>Hediff_Electronic_FatalAvoidance</defName>
+		<label>致命规避</label>
+		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。（实际为免疫一次伤害）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
+		<!-- 暗夜紫 -->
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Damage</counterType>
+				<maxCount>2</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>true</removeOnTrigger>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_MinerSoul</defName>
+		<label>淘金热</label>
+		<description>采集矿物时会着重收集黄金</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Mine</counterType>
+				<maxCount>1</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>Gold</thingDef>
+						<stackCount>1</stackCount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FriendsNature</defName>
+		<label>自然之友</label>
+		<description>采集35个植物后，获得额外的技能经验。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 1.0, 0.3)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Harvest</counterType>
+				<maxCount>35</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Plants</li>
+						</targetSkills>
+						<skillBoostAmount>800</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_HealersHeart</defName>
+		<label>医者之心</label>
+		<description>治疗300次后，永久获得医疗专精增益。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.3, 1.0, 0.5)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Heal</counterType>
+				<maxCount>300</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>true</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>QING_Hediff_MedicalMastery</hediffDef>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_ScholarWisdom</defName>
+		<label>学者智慧</label>
+		<description>完成5项研究后，获得研究加速效果。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.5, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Research</counterType>
+				<maxCount>5</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>Hediff</rewardType>
+						<target>Self</target>
+						<hediffDef>QING_Hediff_ResearchFrenzy</hediffDef>
+						<hediffSeverity>1.0</hediffSeverity>
+						<hediffDuration>30000</hediffDuration>
+						<hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_PerfectEvolution</defName>
+		<label>完美进化 - 杀戮</label>
+		<description>通过击杀敌人收集基因源质，进行随机突变。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.95, 0.55, 0.65)</defaultLabelColor>
+		<!-- 浅玫红 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>35</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_PerfectEvolution_Research</defName>
+		<label>完美进化 - 启灵</label>
+		<description>通过研究派生基因源质，进行随机突变。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.85, 0.95)</defaultLabelColor>
+		<!-- 浅青蓝 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Research</counterType>
+				<maxCount>3</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_PerfectEvolution_Eat</defName>
+		<label>完美进化 - 进食</label>
+		<description>通过进食转化基因源质，进行随机突变。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Eat</counterType>
+				<maxCount>50</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>Bloodforge</defName>
+		<label>血淬锻造</label>
+		<description>通过击杀敌人的鲜血不断淬炼手中的武器，使其变得更加锋利和强大。（最高传奇，且不计算动物击杀）</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.2, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>75</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<countHumans>true</countHumans>
+				<countAnimals>false</countAnimals>
+				<countMechanoids>true</countMechanoids>
+				<rewards>
+					<li>
+						<rewardType>WeaponUpgrade</rewardType>
+						<weaponSlot>Primary</weaponSlot>
+						<weaponQualityLevels>1</weaponQualityLevels>
+						<weaponMaxQuality>Legendary</weaponMaxQuality>
+						<weaponSuccessMessage>{PAWN}的战刃饮饱了敌人的鲜血，{SLOT}武器{WEAPON}从{OLD_QUALITY}进化为{NEW_QUALITY}！</weaponSuccessMessage>
+						<weaponNoWeaponMessage>{PAWN}渴望战斗，但{SLOT}空空如也，无法进行血淬锻造！</weaponNoWeaponMessage>
+						<weaponCannotImproveMessage>{0}已经完美无瑕，无法被鲜血进一步淬炼</weaponCannotImproveMessage>
+						<weaponMaxQualityMessage>{0}已达到传奇品质({1})，血淬锻造无法再提升它了</weaponMaxQualityMessage>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_Bounty</defName>
+		<label>赏金</label>
+		<description>通过击杀人类敌人获得奖励</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.84, 0.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>1</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>SpawnItem</rewardType>
+						<thingDef>Silver</thingDef>
+						<stackCount>50</stackCount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 世界之喰煞 -->
+	<HediffDef>
+		<defName>QING_Hediff_Eater_of_Worlds</defName>
+		<label>世界之喰煞</label>
+		<description>这位大超主代表着对战争、毁灭和征服的无限渴望。与之签订契约的人将获得攻击能力的显著提升以及弹射子弹的能力(50%)，但你的攻击会招致更多的袭击。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<defaultLabelColor>(0.6, 0.1, 0.1)</defaultLabelColor>
+		<!-- 暗红色 -->
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>300000</disappearsAfterTicks>
+				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+			<!-- 死亡时立即消失组件 -->
+			<li Class="HediffCompProperties_DisappearsOnDeath"/>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>30</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>Incident</rewardType>
+						<incidentDef>RaidEnemy</incidentDef>
+						<incidentChance>1.0</incidentChance>
+					</li>
+				</rewards>
+			</li>
+			<!-- 反射子弹核心组件 -->
+			<li Class="QING_Traits.HediffCompProperties_ProjectileReflection">
+				<reflectionChance>0.5</reflectionChance>
+				<reflectionScatterFactor>0.25</reflectionScatterFactor>
+				<reflectionDamageMultiplier>1.0</reflectionDamageMultiplier>
+				<reflectionFallbackDistance>60</reflectionFallbackDistance>
+				<reflectionFallbackMissRadius>0.5</reflectionFallbackMissRadius>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<MoveSpeed>1</MoveSpeed>
+				</statOffsets>
+				<statFactors>
+					<QING_RangedWeaponDamageFactor>2</QING_RangedWeaponDamageFactor>
+					<!-- 远程武器伤害倍率 -->
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">2</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>1.3</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_PracticeMakesPerfect</defName>
+		<label>熟能生巧</label>
+		<description>每次制作完成，额外获得50制作经验。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+		<!-- 香槟金 -->
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Craft</counterType>
+				<maxCount>1</maxCount>
+				<showMessage>false</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>50</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_GeneMutation</defName>
+		<label>基因突变</label>
+		<description>不稳定的基因序列会在每次微生物入侵或者病毒植入中发生变化。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.3, 0.9)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Sick</counterType>
+				<maxCount>5</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<li>
+						<rewardType>GeneRandom</rewardType>
+						<target>Self</target>
+						<geneRandomFromAll>true</geneRandomFromAll>
+						<geneRandomCount>1</geneRandomCount>
+						<geneExcludeAppearance>true</geneExcludeAppearance>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_FlawlessShot</defName>
+		<label>无暇射击</label>
+		<description>在击杀30名敌人后。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>30</maxCount>
+				<showMessage>true</showMessage>
+				<!-- 触发后移除当前健康状态 -->
+				<removeOnTrigger>true</removeOnTrigger>
+				<!-- 移除特性奖励 -->
+				<rewards>
+					<li>
+						<rewardType>TraitGive</rewardType>
+						<target>Self</target>
+						<traitDef>QING_KB_SR</traitDef>
+						<traitDegree>0</traitDegree>
+					</li>
+					<li>
+						<rewardType>TraitRemove</rewardType>
+						<target>Self</target>
+						<traitDef>QING_WXSS</traitDef>
+						<traitDegree>0</traitDegree>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_CraftingMastery</defName>
+		<label>工匠之路</label>
+		<description>制作30个物品后进入下一阶段。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+
+				<counterType>Craft</counterType>
+	
+				<maxCount>30</maxCount>
+			
+				<showMessage>true</showMessage>
+		
+				<removeOnTrigger>true</removeOnTrigger>
+				<rewards>
+					<!-- 技能奖励：制作 +1级 -->
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>1</skillBoostAmount>
+						<skillIsExperience>false</skillIsExperience>
+					</li>
+					<!-- 技能经验：+1000 -->
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>1000</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
+					</li>
+					<!-- 阶段切换：进入工匠专家 -->
+					<li>
+						<rewardType>NextStage</rewardType>
+						<nextStageHediffDef>QING_Hediff_CraftingExpert</nextStageHediffDef>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例5：工匠专家（第二阶段） -->
+	<HediffDef>
+		<defName>QING_Hediff_CraftingExpert</defName>
+		<label>工匠专家</label>
+		<description>再制作60个物品后成为工匠大师。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+		
+				<counterType>Craft</counterType>
+		
+				<maxCount>60</maxCount>
+			
+				<showMessage>true</showMessage>
+			
+				<removeOnTrigger>true</removeOnTrigger>
+				<rewards>
+					<!-- 技能奖励：制作 +2级 -->
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>2</skillBoostAmount>
+						<skillIsExperience>false</skillIsExperience>
+					</li>
+					<!-- 技能经验：+2000 -->
+					<li>
+						<rewardType>SkillBoost</rewardType>
+						<target>Self</target>
+						<targetSkills>
+							<li>Crafting</li>
+						</targetSkills>
+						<skillBoostAmount>2000</skillBoostAmount>
+						<skillIsExperience>true</skillIsExperience>
+					</li>
+					<!-- 阶段切换：进入工匠大师 -->
+					<li>
+						<rewardType>NextStage</rewardType>
+						<nextStageHediffDef>QING_Hediff_CraftingMaster</nextStageHediffDef>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!-- 示例6：工匠大师（第三阶段） -->
+	<HediffDef>
+		<defName>QING_Hediff_CraftingMaster</defName>
+		<label>工匠大师</label>
+		<description>工匠之路的终极阶段，你已经成为了制作大师。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.8, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statOffsets>
+					<WorkSpeedGlobal>0.2</WorkSpeedGlobal>
+					<GeneralLaborSpeed>0.3</GeneralLaborSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ==================== 跨组件奖励示例（通用奖励系统全类型演示） ==================== -->
+	<!--
+		【示例说明】
+		通用奖励系统重构后，所有奖励类型均已成为平级的「通用基础奖励」。
+		事件计数器组件不再局限于自身原生的奖励类型，可直接使用其他组件
+		（健康状态组件等）的奖励类型，全程仅需 XML 配置：
+		  • Heal / VisualEffect / HediffInRadius —— 原「健康状态组件」专属
+	-->
+	<HediffDef>
+		<defName>QING_Hediff_CrossRewardBattle</defName>
+		<label>浴血战神测试</label>
+		<description>演示通用奖励系统跨组件能力的示例状态：每承受10次伤害，自动治疗伤口、释放战斗气息，并向周围敌人施加毒素。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.9, 0.3, 0.2)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Sleep</counterType>
+				<!--
+					sleepCountMode 睡眠计数模式（默认 WakeNaturally）：
+					  WakeNaturally = 睡够了自然醒才算一次 —— 依据原版 RestUtility.ShouldWakeUp，
+					                  没睡够就被叫醒 / 被征兆打断不计入，死亡休眠结束计入一次；
+					  FallAsleep    = 一进入睡眠状态就算一次（旧版行为，可被反复征兆刷取）。
+				-->
+				<sleepCountMode>WakeNaturally</sleepCountMode>
+				<maxCount>10</maxCount>
+				<showMessage>true</showMessage>
+				<removeOnTrigger>false</removeOnTrigger>
+				<rewards>
+					<!-- ① 治疗自身（原健康状态组件专属 Heal） -->
+					<li>
+						<rewardType>Heal</rewardType>
+						<target>Self</target>
+						<healPercentOfMax>0.1</healPercentOfMax>
+					</li>
+					<!-- ② 释放战斗气息（原健康状态组件专属 VisualEffect） -->
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Smoke</visualEffectType>
+						<visualEffectRadius>3</visualEffectRadius>
+						<visualEffectDuration>5</visualEffectDuration>
+						<visualEffectIntensity>1</visualEffectIntensity>
+					</li>
+					<!-- ③ 向周围敌人施加毒素（原健康状态组件专属 HediffInRadius） -->
+					<li>
+						<rewardType>HediffInRadius</rewardType>
+						<hediffDef>ToxicBuildup</hediffDef>
+						<hediffSeverity>0.1</hediffSeverity>
+						<targetRadius>4</targetRadius>
+						<affectEnemiesOnly>true</affectEnemiesOnly>
+						<affectIncludeSelf>false</affectIncludeSelf>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+	<!--==============================================================  嗜杀：击杀计数器  ==============================================================-->
+	<HediffDef>
+		<defName>QING_Hediff_KillUrge</defName>
+		<label>嗜杀</label>
+		<description>以近战收割生命。每完成 3 次击杀，恢复自身 10 点生命值。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.78, 0.12, 0.12)</defaultLabelColor>
+		<!-- 暗红 -->
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+				<counterType>Kill</counterType>
+				<maxCount>3</maxCount>
+				<showMessage>true</showMessage>
+				<!-- 触发后重新开始计数（循环状态） -->
+				<removeOnTrigger>false</removeOnTrigger>
+				<!-- 只统计人类与机械族，不含动物 -->
+				<countHumans>true</countHumans>
+				<countMechanoids>true</countMechanoids>
+				<countAnimals>false</countAnimals>
+				<rewards>
+					<li>
+						<rewardType>Heal</rewardType>
+						<target>Self</target>
+						<healAmount>10</healAmount>
+					</li>
+				</rewards>
+			</li>
+		</comps>
+	</HediffDef>
+</Defs>

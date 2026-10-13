@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+		恐慌精神状态总表
+
+		【实现说明】
+		三个 Def 的 stateClass / workerClass 全部指向同一个统一类
+		QING_Traits.MentalStates.MentalState_QingPanic / MentalStateWorker_QingPanic。
+		具体「怕什么、怕多远、多久恢复」由 C# 侧的 PanicProfileRegistry_恐慌注册表.cs 决定，
+		本文件里的三个 Def 只负责外观（label / 颜色 / 信件文案）。
+		DefName 一律保持不变：一是兼容旧存档，二是 QING_CombatPanic 还被
+		GameComponent_CSYJManager 用 GetNamedSilentFail 硬编码引用，改名会静默失效。
+	-->
+
+	<!-- 动物恐惧：附近出现野生动物时陷入恐慌 -->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_AnimalFearPanic</defName>
+		<label>野兽恐慌</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.65, 0.9, 0.93)</nameColor>
+		<beginLetterLabel>野兽恐慌</beginLetterLabel>
+		<beginLetter>{0}因附近有野生动物而陷入恐慌！{PAWN_pronoun}被恐惧攫住，浑身僵硬、无法思考。</beginLetter>
+		<recoveryMessage>{0}不再处于野兽恐慌状态。</recoveryMessage>
+		<baseInspectLine>精神状态：野兽恐慌</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<!-- 实际恢复时长以 C# 注册表中该恐慌的 MinTicksBeforeRecovery 为准，此处仅作对照 -->
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
+
+	<!-- 创伤应激战斗惊慌崩溃：战斗中陷入恐慌。DefName 被 GameComponent 硬编码引用，不可改名 -->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_CombatPanic</defName>
+		<label>战斗惊慌崩溃</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.9, 0.3, 0.3)</nameColor>
+		<beginLetterLabel>战斗惊慌崩溃</beginLetterLabel>
+		<beginLetter>{0}因战斗中的创伤应激而陷入惊慌崩溃！{PAWN_pronoun}无法控制自己的恐惧。</beginLetter>
+		<recoveryMessage>{0}从战斗惊慌崩溃中恢复过来。</recoveryMessage>
+		<baseInspectLine>精神状态：战斗惊慌崩溃</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>500</minTicksBeforeRecovery>
+		<!-- 本条 maxTicksBeforeRecovery 是真实生效的硬性上限：最多崩溃 2000 tick 后强制恢复 -->
+		<maxTicksBeforeRecovery>2000</maxTicksBeforeRecovery>
+	</MentalStateDef>
+
+	<!-- 实体恐惧：附近出现异象实体时陷入恐慌（需要 Anomaly DLC） -->
+	<MentalStateDef ParentName="BaseMentalState" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_EntityFearPanic</defName>
+		<label>实体恐慌</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.7, 0.2, 0.8)</nameColor>
+		<beginLetterLabel>实体恐慌</beginLetterLabel>
+		<beginLetter>{0}因附近有异象实体而陷入深层恐慌！{PAWN_pronoun}眼中充满了对那些不可名状之物的原始恐惧。</beginLetter>
+		<recoveryMessage>{0}不再处于实体恐慌状态。</recoveryMessage>
+		<baseInspectLine>精神状态：实体恐慌</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
+
+	<!--
+		通用恐慌 Def：供未来新增的恐慌使用。
+
+		新增一种恐慌时，只需要：
+		1. 在 C# 的 PanicProfileRegistry 里追加一项，DefName 填 QING_CommonPanic；
+		2. 在对应 TraitDef 里挂 <forcedMentalState>QING_CommonPanic</forcedMentalState>。
+		本文件不需要再做任何改动。若某个新恐慌需要独立的颜色或上限，
+		再照上面的格式单独建一个 Def，并把它的 defName 填进注册表即可。
+	-->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_CommonPanic</defName>
+		<label>惊恐发作</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.8, 0.5, 0.6)</nameColor>
+		<beginLetterLabel>惊恐发作</beginLetterLabel>
+		<beginLetter>{0}被某种本能让{PAWN_pronoun}陷入了无法自控的恐慌！</beginLetter>
+		<recoveryMessage>{0}从惊恐发作中缓了过来。</recoveryMessage>
+		<baseInspectLine>精神状态：惊恐发作</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
+
+	<!--
+		火焰恐惧：视线内出现明火时陷入恐慌。
+		判定口径完全对齐原版恐火基因 ThoughtWorker_Pyrophobia.NearFire：
+		半径 19.9 格、要求视线可达、且该格存在火焰。
+	-->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_FireFearPanic</defName>
+		<label>火焰恐慌</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.95, 0.55, 0.2)</nameColor>
+		<beginLetterLabel>火焰恐慌</beginLetterLabel>
+		<beginLetter>{0}因附近的火焰而陷入恐慌！{PAWN_pronoun}的瞳孔骤然紧缩，本能地想远离那跳动的光。</beginLetter>
+		<recoveryMessage>{0}不再处于火焰恐慌状态。</recoveryMessage>
+		<baseInspectLine>精神状态：火焰恐慌</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+	</MentalStateDef>
+
+	<!--
+		幽闭恐惧：身处狭小封闭的室内时陷入恐慌。
+
+		这里必须要有 maxTicksBeforeRecovery：
+		公共样板的恢复逻辑是「威胁消失后才允许恢复」，而「房间」这个威胁不会自己消失，
+		没有硬性上限的话角色一进小屋就会无限期恐慌到离开为止。
+		加上这个上限后，节奏是「最多慌 2000 tick（约 33 秒）→ 强制缓一口气」，
+		之后再由特性以 MTB 0.1 天的频率重新判定。
+	-->
+	<MentalStateDef ParentName="BaseMentalState">
+		<defName>QING_ConfinementPanic</defName>
+		<label>幽闭恐慌</label>
+		<stateClass>QING_Traits.MentalStates.MentalState_QingPanic</stateClass>
+		<workerClass>QING_Traits.MentalStates.MentalStateWorker_QingPanic</workerClass>
+		<category>Misc</category>
+		<nameColor>(0.55, 0.45, 0.7)</nameColor>
+		<beginLetterLabel>幽闭恐慌</beginLetterLabel>
+		<beginLetter>{0}被困在狭小的空间里！{PAWN_pronoun}觉得四壁正在向内逼近，几乎喘不过气。</beginLetter>
+		<recoveryMessage>{0}不再处于幽闭恐慌状态。</recoveryMessage>
+		<baseInspectLine>精神状态：幽闭恐慌</baseInspectLine>
+		<blockNormalThoughts>true</blockNormalThoughts>
+		<minTicksBeforeRecovery>100</minTicksBeforeRecovery>
+		<!-- 真实生效的硬性上限：最多恐慌 2000 tick（约 33 秒）后强制恢复 -->
+		<maxTicksBeforeRecovery>2000</maxTicksBeforeRecovery>
+	</MentalStateDef>
+</Defs>

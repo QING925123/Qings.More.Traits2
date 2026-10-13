@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="BuildingBase">
+		<!-- 特性修饰工作台定义 -->
+		<defName>QING_TraitModificationWorkbench</defName>
+		<label>特性修饰工作台</label>
+		<description>一个专门用于生物取样、遗传数据分析和高级药剂合成的高科技工作站。其内部配备了高精度的分子扫描仪和微型化学工厂，能够将生物遗骸转化为珍贵的遗传数据，并进一步合成为各种特性药剂。</description>
+		<thingClass>Building_WorkTable</thingClass>
+		<!-- 图形数据 -->
+		<graphicData>
+			<texPath>Building/TraitModificationWorkbench</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<maskPath>Building/TraitModificationWorkbench</maskPath>
+			<drawSize>(2.2,2.2)</drawSize>
+			<shadowData>
+				<volume>(1.8, 0.4, 0.8)</volume>
+			</shadowData>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>0.5</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>750</MaxHitPoints>
+			<WorkToBuild>2500</WorkToBuild>
+			<Flammability>1.0</Flammability>
+			<!-- 添加电力消耗属性 -->
+			<Mass>20</Mass>
+		</statBases>
+		<!-- 建筑尺寸 -->
+		<size>(2,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>PassThroughOnly</passability>
+		<pathCost>50</pathCost>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<surfaceType>Item</surfaceType>
+		<!-- 技能要求 -->
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<!-- UI标签 -->
+		<inspectorTabs>
+			<li>ITab_Bills</li>
+		</inspectorTabs>
+		<!-- 研究前提 -->
+		<researchPrerequisites>
+			<li>Cryptosleep</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 新增电力消耗组件 -->
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>200</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+		</comps>
+		<!-- 更新建造成本 -->
+		<costList>
+			<Plasteel>150</Plasteel>
+			<!-- 玻璃钢 -->
+			<Neutroamine>200</Neutroamine>
+			<!-- 中性胺 -->
+			<ComponentSpacer>5</ComponentSpacer>
+			<!-- 先进零部件 -->
+		</costList>
+	</ThingDef>
+	<!-- 数据生成站 - 每日自动产出特性修饰数据 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitDataGenerator</defName>
+		<label>数据生成站</label>
+		<description>一台精密的生物数据合成设备，能够自动从环境中提取生物能量并转化为特性修饰数据。每日自动产出1单位特性修饰数据。</description>
+		<thingClass>Building</thingClass>
+		<tickerType>Rare</tickerType>
+		<!-- 图形数据 -->
+		<graphicData>
+			<texPath>Building/TraitDataGenerator</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.7,1.7)</drawSize><!-- 绘制尺寸 -->
+			<drawOffset>(0,0,0.45)</drawOffset><!-- 绘制偏移量 -->
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>500</MaxHitPoints>
+			<WorkToBuild>2500</WorkToBuild>
+			<Flammability>0.8</Flammability>
+			<Mass>15</Mass>
+		</statBases>
+		<!-- 建筑尺寸 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 研究前提 - 特性数据采集学 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+			<!-- 自动生产组件 - 参考原版InfiniteChemreactor -->
+			<li Class="CompProperties_Spawner">
+				<requiresPower>true</requiresPower>
+				<thingToSpawn>QING_TraitModificationData</thingToSpawn>
+				<spawnCount>1</spawnCount>
+				<spawnIntervalRange>
+					<min>60000</min>
+					<max>60000</max>
+				</spawnIntervalRange>
+				<writeTimeLeftToSpawn>true</writeTimeLeftToSpawn>
+				<showMessageIfOwned>true</showMessageIfOwned>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>100</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>2</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<SignalChip>1</SignalChip>
+			<!-- 信号芯片 -->
+		</costList>
+	</ThingDef>
+	<!-- 特性宏扫描站 - 每日根据殖民者特性总量产出高级数据记录 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitMacroScanner</defName>
+		<label>特性宏扫描站</label>
+		<description>一台大型量子共振扫描设备，能够持续监测殖民地所有成员（殖民者，囚犯，奴隶）的特性因子波动，并将交叉数据编译为高级数据记录。每15个特性每日可产出1份高级数据记录。注意：同一殖民地内多个宏扫描站无法同时工作，仅有一台会保持活跃。\n\n&lt;color=#FFA500&gt;⚠ 性能优化说明：本设备的特性数据统计和产出逻辑均为每日执行一次（约每24小时更新一次），检视面板显示的特性数量可能存在最长1天的延迟。这是为了最大化游戏性能而做的设计取舍。&lt;/color&gt;</description>
+		<thingClass>Building</thingClass>
+		<tickerType>Long</tickerType>
+		<!-- 图形数据 - 占地2x2，视觉高度2x4 -->
+		<graphicData>
+			<texPath>Building/TraitMacroScanner</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(3.5,3.5)</drawSize>
+			<drawOffset>(0,0,0.7)</drawOffset><!-- 绘制偏移量 -->
+			<shadowData>
+				<volume>(1.8, 0.4, 1.8)</volume>
+			</shadowData>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>600</MaxHitPoints>
+			<WorkToBuild>12000</WorkToBuild>
+			<Flammability>0.8</Flammability>
+			<Mass>30</Mass>
+		</statBases>
+		<!-- 建筑尺寸 2x2 -->
+		<size>(2,2)</size>
+		<!-- 地形要求：重型（与矿物扫描仪一致） -->
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<!-- 必须在户外运行（与矿物扫描仪一致） -->
+		<canBeUsedUnderRoof>false</canBeUsedUnderRoof>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>50</pathCost>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<!-- 研究前提 - 特性扫描工程 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T2</li>
+		</researchPrerequisites>
+		<!-- 放置限制：不可在屋顶下建造 -->
+		<placeWorkers>
+			<li>PlaceWorker_NotUnderRoof</li>
+		</placeWorkers>
+		<!-- 不可搬运（无minifiedDef），只能拆除 -->
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>3000</basePowerConsumption>
+				<shortCircuitInRain>false</shortCircuitInRain>
+			</li>
+			<!-- 宏扫描站核心逻辑组件 -->
+			<li Class="QING_Traits.CompProperties_TraitMacroScanner"/>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<QING_TraitModificationData>100</QING_TraitModificationData>
+			<!-- 特性修饰数据 -->
+			<Plasteel>120</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>4</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<Gold>50</Gold>
+			<!-- 黄金 -->
+			<PowerfocusChip>1</PowerfocusChip>
+			<!-- 能量聚焦芯片 -->
+		</costList>
+	</ThingDef>
+	<!-- 数据包封装机 - 1x1工作台，专门制作B/N/R特性数据包 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitDataPackEncapsulator</defName>
+		<label>数据包封装机</label>
+		<description>一台专门用于将特性修饰数据封装为标准特性数据包的高精度设备。能够将原始特性数据压缩编码为即插即用的数据包，支持劣等(B)、普通(N)、稀有(R)三个等级的数据包制作。</description>
+		<thingClass>Building_WorkTable</thingClass>
+		<!-- 图形数据 - 占地1x1 -->
+		<graphicData>
+			<texPath>Building/TraitDataPackEncapsulator</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>400</MaxHitPoints>
+			<WorkToBuild>800</WorkToBuild>
+			<Flammability>0.8</Flammability>
+			<Mass>12</Mass>
+		</statBases>
+		<!-- 建筑尺寸 1x1 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>42</pathCost>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,-1)</interactionCellOffset>
+		<surfaceType>Item</surfaceType>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<!-- UI标签 - 工作台配方管理 -->
+		<inspectorTabs>
+			<li>ITab_Bills</li>
+		</inspectorTabs>
+		<!-- 研究前提 - 数据包封装技术 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T3</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>150</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>80</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>3</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<QING_TraitModificationData>30</QING_TraitModificationData>
+			<!-- 特性修饰数据 -->
+		</costList>
+	</ThingDef>
+	<!-- 数据贸易通讯台 - 与建筑交互打开贸易窗口，消耗特性数据兑换物资 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitTradeStation</defName>
+		<label>数据贸易通讯台</label>
+		<description>一台连接至特性数据网络的贸易通讯终端。能够扫描殖民地储存区中的特性修饰数据和高级数据记录，并通过专有通讯信道与地下贸易网络建立连接。消耗特性数据可兑换各类物资、稀有品和特性数据包。</description>
+		<thingClass>QING_Traits.Building_TraitTradeStation</thingClass>
+		<!-- 图形数据 - 占地1x1 -->
+		<graphicData>
+			<texPath>Building/TraitTradeStation</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1.5)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>350</MaxHitPoints>
+			<WorkToBuild>1500</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>10</Mass>
+		</statBases>
+		<!-- 建筑尺寸 1x1 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<!-- 研究前提 - 数据贸易网络 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T4_1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>100</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>50</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>2</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<Steel>200</Steel>
+			<!-- 钢铁 -->
+			<Gold>25</Gold>
+			<!-- 黄金 -->
+		</costList>
+	</ThingDef>
+	<!-- 特性监视控制台 - 与建筑交互打开特性监视窗口，按 殖民者/敌人/访客 分类查看角色特性 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_TraitMonitorConsole</defName>
+		<label>特性监视控制台</label>
+		<description>一台持续扫描周边生物特征信号的监视终端。可实时汇总地图上的殖民者、敌人与访客，并列出各自携带的特性。点击条目可将镜头快速定位到对应目标。</description>
+		<thingClass>QING_Traits.Building_TraitMonitorConsole</thingClass>
+		<graphicData>
+			<texPath>Building/TraitMonitorConsole</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<WorkToBuild>1200</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>15</Mass>
+		</statBases>
+		<!-- 建筑尺寸 1x1 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>42</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>QING_TraitTech_T1_1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件：300W，无电时交互按钮禁用 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>300</basePowerConsumption>
+				<shortCircuitInRain>true</shortCircuitInRain>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>40</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>2</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<Steel>150</Steel>
+			<!-- 钢铁 -->
+			<Gold>20</Gold>
+			<!-- 黄金 -->
+		</costList>
+	</ThingDef>
+	<!-- 生体发电机 - 殖民者躺入后根据特性稀有度提供电力，生理需求被冻结 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_BioGenerator</defName>
+		<label>生体发电机</label>
+		<description>一台将生物特性能量转化为电力的高科技设备。殖民者可躺入其中，设备会扫描并提取殖民者特性中的潜在能量转化为电力输出。躺在其中时，所有生理需求将被冻结，类似远古休眠仓的效果。特性稀有度越高，电力输出越大。\n\n&lt;color=#00FF00&gt;每个特性的发电量：\nB:-100W，N:100W，R:200W，SR:600W，SSR:1800W，UR:5400W。最大输出上限25000W。&lt;/color&gt;</description>
+		<thingClass>QING_Traits.Building_BioGenerator</thingClass>
+		<tickerType>Rare</tickerType>
+		<!-- 图形数据 - 占地3x3 -->
+		<graphicData>
+			<texPath>Building/BioGenerator</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(3,3)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>800</MaxHitPoints>
+			<WorkToBuild>5000</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>80</Mass>
+		</statBases>
+		<!-- 建筑尺寸 3x3，殖民者中间位置 -->
+		<size>(3,3)</size>
+		<!-- 分类与交互设置（已移除操作点：本建筑支持从任意相邻方向进入） -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>50</pathCost>
+		<rotatable>false</rotatable>
+		<surfaceType>Item</surfaceType>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>
+		<!-- 研究前提 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T5_1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsPower</li>
+		</thingCategories>
+		<!-- 组件设置 - 使用自定义电力组件支持动态出力 -->
+		<comps>
+			<li Class="QING_Traits.CompProperties_BioGenerator">
+				<compClass>QING_Traits.CompBioGenerator</compClass>
+				<basePowerConsumption>0</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+				<shortCircuitInRain>false</shortCircuitInRain>
+				<maxOutput>25000</maxOutput>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>200</Plasteel>
+			<!-- 玻璃钢 -->
+			<ComponentSpacer>8</ComponentSpacer>
+			<!-- 高级零部件 -->
+			<Gold>100</Gold>
+			<!-- 黄金 -->
+			<PowerfocusChip>2</PowerfocusChip>
+			<!-- 信号芯片 -->
+			<Uranium>50</Uranium>
+			<!-- 铀 -->
+		</costList>
+	</ThingDef>
+	<!-- 基础生体电池 - 简化版发电机，1x1占地，固定输出300W -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_BasicBioBattery</defName>
+		<label>基础生体电池</label>
+		<description>一台简化版的生物发电设备。殖民者躺入后将产生稳定的300W电力输出，生理需求被冻结。</description>
+		<thingClass>QING_Traits.Building_BasicBioBattery</thingClass>
+		<tickerType>Rare</tickerType>
+		<!-- 图形数据 - 占地1x1 -->
+		<graphicData>
+			<texPath>Building/BasicBioBattery</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1.5,1.5)</drawSize><!-- 绘制尺寸 -->
+			<drawOffset>(0,0,0.5)</drawOffset><!-- 绘制偏移量 -->
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<!-- 屋顶下阻挡雨雪天气覆盖层：1x1满格建筑需显式声明，否则室内遮罩不会覆盖该格 -->
+		<blockWeather>true</blockWeather>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>400</MaxHitPoints>
+			<WorkToBuild>2000</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>40</Mass>
+		</statBases>
+		<!-- 建筑尺寸 1x1 -->
+		<size>(1,1)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>50</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 已移除操作点：本建筑支持从任意相邻方向进入 -->
+		<surfaceType>Item</surfaceType>
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+		<!-- 研究前提 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T5_1</li>
+		</researchPrerequisites>
+		<!-- 可搬迁设置 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsPower</li>
+		</thingCategories>
+		<!-- 组件设置 -->
+		<comps>
+			<li Class="QING_Traits.CompProperties_BasicBioBattery">
+				<compClass>QING_Traits.CompBasicBioBattery</compClass>
+				<basePowerConsumption>0</basePowerConsumption>
+				<transmitsPower>true</transmitsPower>
+				<shortCircuitInRain>false</shortCircuitInRain>
+				<fixedOutput>300</fixedOutput>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>80</Plasteel>
+			<ComponentSpacer>1</ComponentSpacer>
+			<Gold>30</Gold>
+		</costList>
+	</ThingDef>
+
+	<!-- 工业营养仓 - 3x3自动生产建筑，选择配方后小人自动搬运材料，材料齐后自动生产高等级特性数据包 -->
+	<!-- 参考 Androids Building_AndroidPrinter 架构：Building 直接实现 IThingHolder + IStoreSettingsParent -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_IndustrialNutrientTank</defName>
+		<label>工业营养仓</label>
+		<description>一台大型工业级生物反应器，能够通过精密的生物发酵工艺将低等级特性数据包培育升级为更高等级的数据包。打开"配方"标签页选择要生产的等级，小人会自动搬运所需材料填入仓内。材料齐备后自动开始生产，无需人工操作。支持SR/SSR/UR三个等级的数据包培育。</description>
+		<thingClass>QING_Traits.Building_IndustrialNutrientTank</thingClass>
+		<tickerType>Rare</tickerType>
+
+		<!-- 默认存储设置 - 允许所有特性相关物品和建造材料放入 -->
+		<!-- 原版 JobDriver_HaulToContainer 通过 IStoreSettingsParent 检查物品是否可接受 -->
+		<building>
+			<defaultStorageSettings>
+				<filter>
+					<thingDefs>
+						<li>QING_TraitDataPack_R</li>
+						<li>QING_TraitDataPack_SR</li>
+						<li>QING_TraitDataPack_SSR</li>
+						<li>QING_CharacteristicMedia</li>
+						<li>QING_CharacteristicPurifiers</li>
+						<li>QING_AdvancedDataLogging</li>
+						<li>AIPersonaCore</li>
+					</thingDefs>
+				</filter>
+			</defaultStorageSettings>
+		</building>
+
+		<!-- 图形数据 - 占地3x3 -->
+		<graphicData>
+			<texPath>Building/IndustrialNutrientTank</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(3,3)</drawSize>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<!-- 建筑属性设置 -->
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>800</MaxHitPoints>
+			<WorkToBuild>15000</WorkToBuild>
+			<Flammability>0.6</Flammability>
+			<Mass>50</Mass>
+		</statBases>
+		<!-- 建筑尺寸 3x3 -->
+		<size>(3,3)</size>
+		<!-- 分类与交互设置 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>70</pathCost>
+		<!-- 已移除操作点：填料走原版 HaulToContainer（内部 PathEndMode.Touch），弹出/产出均落在建筑周边 -->
+		<!-- 建造技能要求 -->
+		<constructionSkillPrerequisite>12</constructionSkillPrerequisite>
+		<!-- 研究前提 - 特性培养工程 (T4) -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_T4</li>
+		</researchPrerequisites>
+
+		<!-- 检查标签页 - 配方选择 -->
+		<inspectorTabs>
+			<li>QING_Traits.ITab_NutrientTank_Recipes</li>
+		</inspectorTabs>
+		<!-- 组件设置 -->
+		<comps>
+			<!-- 电力消耗组件 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>800</basePowerConsumption>
+				<shortCircuitInRain>false</shortCircuitInRain>
+			</li>
+			<!-- 热量散发组件 -->
+			<li Class="CompProperties_HeatPusher">
+				<compClass>CompHeatPusherPowered</compClass>
+				<heatPerSecond>20</heatPerSecond>
+				<heatPushMaxTemperature>50</heatPushMaxTemperature>
+			</li>
+			<!-- 工业营养仓核心组件 - 自动生产逻辑 -->
+			<li Class="QING_Traits.CompProperties_IndustrialNutrientTank">
+				<recipes>
+					<!-- 配方1：SR级特性数据包（10天）-->
+					<li>
+						<defName>MakeSR_Pack</defName>
+						<labelKey>QING_NutrientTank_RecipeSR</labelKey>
+						<descriptionKey>QING_NutrientTank_RecipeSR_Desc</descriptionKey>
+						<outputThing>QING_TraitDataPack_SR</outputThing>
+						<outputCount>1</outputCount>
+						<productionDuration>600000</productionDuration><!-- 10天 = 600000 ticks -->
+						<ingredients>
+							<li><thingDef>QING_TraitDataPack_R</thingDef><count>3</count></li>
+							<li><thingDef>QING_CharacteristicMedia</thingDef><count>2</count></li>
+							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>1</count></li>
+							<li><thingDef>QING_AdvancedDataLogging</thingDef><count>10</count></li>
+						</ingredients>
+					</li>
+					<!-- 配方2：SSR级特性数据包（20天）-->
+					<li>
+						<defName>MakeSSR_Pack</defName>
+						<labelKey>QING_NutrientTank_RecipeSSR</labelKey>
+						<descriptionKey>QING_NutrientTank_RecipeSSR_Desc</descriptionKey>
+						<outputThing>QING_TraitDataPack_SSR</outputThing>
+						<outputCount>1</outputCount>
+						<productionDuration>1200000</productionDuration><!-- 20天 = 1200000 ticks -->
+						<ingredients>
+							<li><thingDef>QING_TraitDataPack_SR</thingDef><count>3</count></li>
+							<li><thingDef>QING_CharacteristicMedia</thingDef><count>6</count></li>
+							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>2</count></li>
+							<li><thingDef>QING_AdvancedDataLogging</thingDef><count>15</count></li>
+						</ingredients>
+					</li>
+					<!-- 配方3：UR级特性数据包（30天）-->
+					<li>
+						<defName>MakeUR_Pack</defName>
+						<labelKey>QING_NutrientTank_RecipeUR</labelKey>
+						<descriptionKey>QING_NutrientTank_RecipeUR_Desc</descriptionKey>
+						<outputThing>QING_TraitDataPack_UR</outputThing>
+						<outputCount>1</outputCount>
+						<productionDuration>1800000</productionDuration><!-- 30天 = 1800000 ticks -->
+						<ingredients>
+							<li><thingDef>QING_TraitDataPack_SSR</thingDef><count>3</count></li>
+							<li><thingDef>QING_CharacteristicMedia</thingDef><count>10</count></li>
+							<li><thingDef>QING_CharacteristicPurifiers</thingDef><count>3</count></li>
+							<li><thingDef>AIPersonaCore</thingDef><count>1</count></li>
+						</ingredients>
+					</li>
+				</recipes>
+			</li>
+		</comps>
+		<!-- 建造成本 -->
+		<costList>
+			<Plasteel>200</Plasteel><!-- 玻璃钢 -->
+			<ComponentSpacer>8</ComponentSpacer><!-- 高级零部件 -->
+			<Gold>100</Gold><!-- 黄金 -->
+			<Uranium>30</Uranium><!-- 铀 -->
+			<QING_TraitModificationData>50</QING_TraitModificationData><!-- 特性修饰数据 -->
+		</costList>
+	</ThingDef>
+
+	<!-- 共鸣场发生器 - 可放入神经接口插槽，广播特性给所有殖民者 -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_ResonanceFieldGenerator</defName>
+		<label>共鸣场发生器</label>
+		<description>一座高耸的塔状建筑，能够在整个殖民地范围内创建"特性共鸣场"。当一条装载了特性的神经接口插槽被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。弹出插槽后所有殖民者将失去该特性，并进入5天冷却时间。\n&lt;color=#00FF00&gt;同一时间只能由一个共鸣发生器生效，弹出神经插槽时不会移除原版拥有这个特性的角色的特性&lt;/color&gt;</description>
+		<thingClass>QING_Traits.Building_ResonanceFieldGenerator</thingClass>
+		<tickerType>Rare</tickerType>
+		<graphicData>
+			<texPath>Building/ResonanceFieldGenerator</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+
+			<drawSize>(7,7)</drawSize>
+			<drawOffset>(0,0,1.8)</drawOffset><!-- 绘制偏移量 -->
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<WorkToBuild>20000</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>80</Mass>
+		</statBases>
+		<size>(3,3)</size>
+		<!-- 地形要求：重型（与矿物扫描仪一致） -->
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+		<!-- 必须在户外运行（与矿物扫描仪一致） -->
+		<canBeUsedUnderRoof>false</canBeUsedUnderRoof>
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>70</pathCost>
+		<rotatable>false</rotatable>
+		<!-- 已移除操作点：插槽可从任意相邻方向搬入，弹出落在建筑周边 -->
+		<surfaceType>Item</surfaceType>
+		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>
+		<researchPrerequisites>
+			<li>QING_TraitTech_T6</li>
+		</researchPrerequisites>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>8000</basePowerConsumption>
+				<shortCircuitInRain>false</shortCircuitInRain>
+			</li>
+		</comps>
+		<costList>
+			<Plasteel>1500</Plasteel>
+			<ComponentSpacer>20</ComponentSpacer>
+			<Gold>100</Gold>
+			<NanostructuringChip>2</NanostructuringChip>
+			<QING_AdvancedDataLogging>20</QING_AdvancedDataLogging>
+		</costList>
+	</ThingDef>
+
+	<!-- ================================================================ -->
+	<!-- 基因库（索引型）QING_IndexGeneBank                                -->
+	<!-- 大型基因库建筑：4x8 不可通行，继承原版基因库全部行为，              -->
+	<!-- 通过 gizmo 下单升级容量（1→5级），小人携料施工，材料逐级可配       -->
+	<!-- ================================================================ -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>QING_IndexGeneBank</defName>
+		<label>基因库（索引型）</label>
+		<description>一座占地庞大的自动化基因索引库，能够分类、冷藏并快速检索海量基因包。与普通基因库一样，放在基因组装器附近即可为异种胚组装提供基因；通电时可防止基因包老化变质并缓慢修复。\n\n库体预留了五级索引阵列扩展位：通过下方的升级指令下达扩建订单，殖民者会运来材料并现场施工，每升一级其容量和耗电量将会翻倍，最高五级。</description>
+		<thingClass>QING_Traits.Building_QING_IndexGeneBank</thingClass>
+		<tickerType>Rare</tickerType>
+
+		<!-- 图形数据：8x4 大型建筑，多方向贴图（west 缺失时引擎自动镜像 east） -->
+		<graphicData>
+			<texPath>Building/IndexGeneBank</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<shaderType>CutoutComplex</shaderType>
+			<drawSize>(8,4)</drawSize>
+			<shadowData>
+				<!-- 阴影体积 = 占地尺寸 × 0.85（与原版基因库一致），8宽×4高 -->
+				<volume>(6.8, 0.4, 3.4)</volume>
+			</shadowData>
+		</graphicData>
+		<drawerType>MapMeshOnly</drawerType>
+		<castEdgeShadows>true</castEdgeShadows>
+		<altitudeLayer>Building</altitudeLayer>
+		<fillPercent>1.0</fillPercent>
+		<useHitPoints>true</useHitPoints>
+		<canOverlapZones>false</canOverlapZones>
+		<selectable>true</selectable>
+		<drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+
+		<!-- 建筑标签（与原版基因库一致：实验室房间、生物技术标签） -->
+		<building>
+			<ai_chillDestination>false</ai_chillDestination>
+			<buildingTags>
+				<li>Biotech</li>
+			</buildingTags>
+			<workTableRoomRole>Laboratory</workTableRoomRole>
+		</building>
+
+		<!-- 基础属性 -->
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<WorkToBuild>20000</WorkToBuild>
+			<Flammability>0.5</Flammability>
+			<Mass>80</Mass>
+			<SellPriceFactor>0.7</SellPriceFactor>
+		</statBases>
+		<soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+		<filthLeaving>Filth_RubbleBuilding</filthLeaving>
+
+		<!-- 占地 8x4（宽8 × 高4），不可通行 -->
+		<size>(8,4)</size>
+		<!-- 原版仅有 Light/Medium/Heavy 三档承重（不存在 HeavyHeavy） -->
+		<terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+
+		<!-- 分类与交互：归入本 Mod「特性修饰」建造页签 -->
+		<designationCategory>QING_TraitFacilities</designationCategory>
+		<passability>Impassable</passability>
+		<pathCost>70</pathCost>
+		<!-- 已移除操作点：本建筑支持从任意相邻方向搬运材料与施工 -->
+		<surfaceType>Item</surfaceType>
+		<constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+
+		<!-- 研究前置：基因线 G1「跨源基因索引重构」 -->
+		<researchPrerequisites>
+			<li>QING_TraitTech_G1</li>
+		</researchPrerequisites>
+
+		<!-- 放置时显示与基因组装器的连接虚线 -->
+		<placeWorkers>
+			<li>PlaceWorker_ShowFacilitiesConnections</li>
+		</placeWorkers>
+
+		<!-- 内容标签页（原版基因库标签页，通过组件类型自动适配） -->
+		<inspectorTabs>
+			<li>ITab_ContentsGenepackHolder</li>
+		</inspectorTabs>
+
+		<!-- 被摧毁时掉出内部基因包 -->
+		<leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+
+		<!-- 可搬迁 -->
+		<minifiedDef>MinifiedThing</minifiedDef>
+		<thingCategories>
+			<li>BuildingsProduction</li>
+		</thingCategories>
+
+		<descriptionHyperlinks>
+			<ThingDef>Genepack</ThingDef>
+			<ThingDef>GeneAssembler</ThingDef>
+		</descriptionHyperlinks>
+
+		<uiOrder>2101</uiOrder>
+
+		<!-- 组件 -->
+		<comps>
+			<li Class="CompProperties_Forbiddable" />
+
+			<!-- 基因包容器 + 五级升级配置（自定义类，继承原版容器属性） -->
+			<!-- 容量从32起步每级翻倍：32/64/128/256/512；maxCapacity 填满级512作兜底 -->
+			<!-- 电力400W起步每级翻倍：400/800/1600/3200/6400W（运行时写入电力组件） -->
+			<li Class="QING_Traits.CompProperties_QING_IndexGeneBank">
+				<maxCapacity>512</maxCapacity>
+				<baseCapacity>32</baseCapacity>
+				<basePowerConsumption>400</basePowerConsumption>
+				<upgrades>
+					<!-- 1级 → 2级：容量64，电力800W -->
+					<li>
+						<capacity>64</capacity>
+						<workTicks>2000</workTicks>
+						<constructionSkill>6</constructionSkill>
+						<cost>
+							<Steel>200</Steel>
+							<QING_TraitModificationData>80</QING_TraitModificationData>
+							<ComponentIndustrial>4</ComponentIndustrial>
+						</cost>
+					</li>
+					<!-- 2级 → 3级：容量128，电力1600W -->
+					<li>
+						<capacity>128</capacity>
+						<workTicks>4000</workTicks>
+						<constructionSkill>8</constructionSkill>
+						<cost>
+							<Plasteel>120</Plasteel>
+							<QING_TraitModificationData>160</QING_TraitModificationData>
+							<ComponentSpacer>4</ComponentSpacer>
+						</cost>
+					</li>
+					<!-- 3级 → 4级：容量256，电力3200W -->
+					<li>
+						<capacity>256</capacity>
+						<workTicks>6000</workTicks>
+						<constructionSkill>10</constructionSkill>
+						<cost>
+							<Plasteel>250</Plasteel>
+							<QING_TraitModificationData>240</QING_TraitModificationData>
+							<QING_AdvancedDataLogging>80</QING_AdvancedDataLogging>
+							<ComponentSpacer>8</ComponentSpacer>
+							<Gold>50</Gold>
+						</cost>
+					</li>
+					<!-- 4级 → 5级（满级）：容量512，电力6400W -->
+					<li>
+						<capacity>512</capacity>
+						<workTicks>8000</workTicks>
+						<constructionSkill>12</constructionSkill>
+						<cost>
+							<Plasteel>400</Plasteel>
+							<ComponentSpacer>12</ComponentSpacer>
+							<QING_TraitModificationData>320</QING_TraitModificationData>
+							<QING_AdvancedDataLogging>160</QING_AdvancedDataLogging>
+							<Gold>100</Gold>
+							<SignalChip>2</SignalChip>
+						</cost>
+					</li>
+				</upgrades>
+			</li>
+
+			<!-- 电力消耗：XML 默认400W（1级初始值），升级后由组件按等级动态覆写 -->
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>400</basePowerConsumption>
+			</li>
+
+			<!-- 设施组件：被附近（15格）的基因组装器连接，提供库内基因 -->
+			<li Class="CompProperties_Facility">
+				<maxSimultaneous>100</maxSimultaneous>
+				<maxDistance>15</maxDistance>
+				<showMaxSimultaneous>false</showMaxSimultaneous>
+			</li>
+
+			<!-- 可拉闸 -->
+			<li Class="CompProperties_Flickable" />
+		</comps>
+
+		<!-- 建造成本 -->
+		<costList>
+			<Steel>400</Steel>
+			<Plasteel>150</Plasteel>
+			<QING_TraitModificationData>80</QING_TraitModificationData>
+			<ComponentSpacer>6</ComponentSpacer>
+			<SignalChip>1</SignalChip>
+		</costList>
+	</ThingDef>
+</Defs>

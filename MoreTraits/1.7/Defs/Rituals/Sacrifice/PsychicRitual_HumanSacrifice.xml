@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ============================================================
+       异象心灵仪式：人牲献祭（PsychicRitualDef）
+
+       设计意图：
+       - 完全融入Anomaly DLC的心灵仪式系统
+       - 通过异象点（活铁）释放，而非Ideology的文化仪式系统
+       - 研究完成后在异象仪式列表中显示
+
+       格式参考：Anomaly DLC本体 PsychicRituals.xml
+       使用 PsychicRitualDef 类型 + researchPrerequisite 关联研究
+
+       核心机制：
+       - 选择一个被献祭者（targetRole）
+       - 消耗35个活铁（requiredOffering）
+       - 仪式完成后生成白银、处死目标、施加心情效果
+       ============================================================ -->
+
+  <QING_Traits.PsychicRitualDef_HumanSacrifice MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>QING_HumanSacrificeRitual</defName>
+    <label>人牲献祭</label>
+    <description>以活人之血肉为祭品，通过心灵仪式将其生命力量转化为物质财富。被献祭者的市场价值将转化为白银降临——这是虚空对凡人最直接的诱惑。\n\n警告：此仪式将导致被献祭者死亡。</description>
+
+    <!-- === 关联研究项目 === -->
+    <researchPrerequisite>QING_HumanSacrifice</researchPrerequisite>
+
+    <!-- === 结果描述（显示在仪式界面）=== -->
+    <!-- {0} = 白银数量范围描述 -->
+    <outcomeDescription>根据仪式质量，将获得相当于被献祭者市场价值 25%~300% 的白银。\n\n被献祭者将在仪式中死亡。</outcomeDescription>
+
+    <!-- === 目标角色（被献祭者）=== -->
+    <targetRole>QING_SacrificeTarget</targetRole>
+
+    <!-- === 仪式时长（小时）=== -->
+    <hoursUntilOutcome>4</hoursUntilOutcome>
+
+    <!-- === 活铁消耗 === -->
+    <requiredOffering>
+      <filter>
+        <thingDefs>
+          <li>Bioferrite</li>
+        </thingDefs>
+      </filter>
+      <count>35</count>
+    </requiredOffering>
+
+    <!-- === 冷却时间（小时）- 3天 === -->
+    <cooldownHours>72</cooldownHours>
+
+    <!-- === 图标路径 === -->
+    <iconPath>UI/PsychicRituals/HumanSacrificeRitual</iconPath>
+  </QING_Traits.PsychicRitualDef_HumanSacrifice>
+
+</Defs>

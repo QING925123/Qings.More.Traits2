@@ -106,6 +106,7 @@
 	<QING_Shield_RechargeCooldown>Recharge Hit Cooldown: {0}sec</QING_Shield_RechargeCooldown>
 	<QING_Shield_BrokenCooldown>Broken Cooldown: {0}sec</QING_Shield_BrokenCooldown>
 	<QING_Shield_ResourceConsumptionSpeed>Resource {0} Consumption: {1}/sec</QING_Shield_ResourceConsumptionSpeed>
+	<QING_Shield_CurrentResourceValue>Current {0}: {1}</QING_Shield_CurrentResourceValue>
 	<QING_Shield_Cooldown>Shield cooling down...</QING_Shield_Cooldown>
 	
 	<!-- 资源类型翻译 / Resource Type Translations -->

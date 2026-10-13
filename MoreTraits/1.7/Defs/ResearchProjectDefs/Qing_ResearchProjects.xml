@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+<!--
+  枚举值      数值   官方中文      
+
+                                                
+  Animal      1      茹毛饮血      
+  Neolithic   2      石器时代     
+  Medieval    3      中世纪          
+  Industrial  4      工业时代       
+  Spacer      5      太空时代            
+  Ultra       6      极致时代            
+  Archotech   7      超凡时代      
+-->
+
+	<!-- 特性修饰科研标签页 -->
+	<ResearchTabDef>
+		<defName>QING_TraitModificationTab</defName>
+		<label>特性修饰</label>
+		<generalTitle>特性修饰研究</generalTitle>
+		<generalDescription>深入研究特性修饰技术，解锁更多与特性相关的道具、建筑和装备。</generalDescription>
+	</ResearchTabDef>
+	<!-- ==================== 入口科技 - 特性修饰进阶 ==================== -->
+	<ResearchProjectDef>
+		<defName>QING_TraitModification_Advanced</defName>
+		<label>特性修饰进阶</label>
+		<description>基于低温休眠技术中对于生物特征冻结与解冻复现的研究积累，特性修饰进阶构建了一套完整的基础理论框架。它首次实现了对个体特性因子的定向识别、暂时剥离与稳态植入，标志着从被动适应特性环境向主动编辑特性构成的根本性跨越。本科技是一切高阶特性干预手段（特性工程、基因融合、义体适配）的共同技术基石。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n特性提取剂：选择一个目标生物进行特性提取，再选择另一个目标进行特性植入。一次操作可将一个完整特性从供体转移至受&lt;/color&gt;</description>
+		<baseCost>1000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>Cryptosleep</li>
+		</prerequisites>
+		<researchViewX>0</researchViewX>
+		<researchViewY>2</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- ==================== 分支一：主科技树 ==================== -->
+	<!-- T1 - 基础数据采集 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T1</defName>
+		<label>特性数据采集学</label>
+		<description>特性数据采集学是研究如何从不同源质体、生态节点或活性样本中识别、提取并记录“特性”因子的基础学科。通过本科技的掌握，采集者能够掌握初级采样阵列的架设方式，并完成对常见特性样本的安全封存与基础分析。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n数据生成站：周期性提取“特性修饰数据”\n ▲ 解锁手术：\n活体采集：能够对类人单位进行手术以死亡为代价提取15点特性修饰数据”&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitModification_Advanced</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T1.1 - 特性监控技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T1_1</defName>
+		<label>特性监控技术</label>
+		<description>特性监控技术的研究，可以对殖民地范围内的所有类人单位进行研究和分析，从而更加全面的掌控这种独特且稀有的个体标志，以辅助我们殖民地的发展建设。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n特性监视控制台：能够通过互动，实时知晓本地图内角色拥有的特性情况&lt;/color&gt;</description>
+		<baseCost>1000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitTech_T1</li>
+		</prerequisites>
+		<researchViewX>1.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T2 - 特性扫描技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T2</defName>
+		<label>特性扫描工程</label>
+		<description>当数据的采集与修饰达到一定规模后，一个更宏大的问题浮现：个体的特性并非孤立存在，而是以殖民地整体为载体的复杂系统中互相耦合。特性扫描工程正是为解决这一难题而生——它研究如何对殖民地全域进行高分辨率特性普查、个体间的特性共振检测以及群体特性拓扑的实时绘制。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n特性宏扫描站：能够依据殖民地特性总数量定期生产“高级数据记录”\n ▲ 解锁配方：\n拆解高级数据记录：通过拆解“高级数据记录”获取”特性修饰数据”&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitTech_T1</li>
+		</prerequisites>
+		<researchViewX>2</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+		<!-- T2.1 - 宏扫描中继 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T2_1</defName>
+		<label>宏扫描中继</label>
+		<description>宏扫描中继技术通过在中继节点处布设分布式信号放大阵列，构建覆盖全殖民地的特性探测网络，有效解决了宏扫描站在全域扫描过程中会产生大量的信号衰减与能量损耗,并通过调整频率能够达到一种特殊的谐振频率继而达到一种情绪广播的作用。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑效果：\n特性宏扫描站：能耗降低50%，给予殖民者小幅情绪加成 &lt;/color&gt;</description>
+		<baseCost>3000</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitTech_T2</li>
+		</prerequisites>
+		<researchViewX>2.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+		<!-- T2 - 特性扫描技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T2_2</defName>
+		<label>先进特性修饰</label>
+		<description>特性修饰进阶技术实现了特性的提取与植入，但每一次操作都是一次性的——从供体提取，植入受体，仅此而已。如果要复制一个特性，就必须重新寻找一个拥有该特性的供体，这在稀有特性面前几乎是不可能的。先进特性修饰技术突破了这一瓶颈。通过对高级数据的深度解构与重构，研究人员发现特性可以被“复制”——不是粗暴地剪切粘贴，而是以原特性为模板，通过填充空白数据框架完成一份完美的复刻品。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n特性复制剂：能够复制特性并植入&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<prerequisites>
+			<li>QING_TraitTech_T2</li>
+		</prerequisites>
+		<researchViewX>2.2</researchViewX>
+		<researchViewY>0.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T3 - 特性数据包合成 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T3</defName>
+		<label>数据包封装技术</label>
+		<description>特性修饰数据与高级数据记录虽然承载了完整的特性信息，但其原始格式结构松散、兼容性差，无法直接用于跨个体传输或便捷交易。数据包封装技术解决了这一痛点——它通过标准化编码与压缩算法，将原始特性数据编译为即插即用的“特性数据包”。每个数据包均包含一个完整的特性定义。使用者只需将数据包导入特性生成站，即可稳定获得对应等级范围内的一个特性——无需复杂的提取与植入流程。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n数据包封装机：能够封装特性数据包;\n ▲ 解锁配方：\n数据包（B,N,R）制作 &lt;/color&gt;</description>
+		<baseCost>2500</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T2</li>
+		</prerequisites>
+		<researchViewX>3</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+		<!-- T3_1 - 批量封装技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T3_1</defName>
+		<label>批量封装技术</label>
+		<description>通过研究每数据包的特性，获得了一种能够批量制作数据包的技术，在此技术的加持下，使用者能够以3为倍数，批量生产那些特殊的数据包，而不必一个一个逐一生产，极大的提高了生产效率。\n&lt;color=#00FF00&gt;\n\n ▲ 解锁配方：\n数据包（B,N,R）x3 制作 &lt;/color&gt;</description>
+		<baseCost>500</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T3</li>
+		</prerequisites>
+		<researchViewX>3.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T4 - 数据贸易网络 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T4_1</defName>
+		<label>数据贸易网络</label>
+		<description>修饰数据与数据记录不仅是一种技术产物，更是一种具备极高流通价值的信息资产。然而，边缘世界的各派系缺乏统一的估值标准与交易渠道，导致数据包的流通价值远未释放。数据贸易网络技术解决了这一痛点。它建立了一套跨派系认可的特性数据估值体系，并通过加密中继站实现派系间的交易撮合。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n数据贸易通讯台：能够通过通讯台与其他“数据掮客” 交易“特性数据”&lt;/color&gt;</description>
+		<baseCost>2600</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T3</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>0</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T5 - 生体发电技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T5_1</defName>
+		<label>生体能量转化</label>
+		<description>高级数据记录不仅记录了特质的形态也记录了特性表达过程中逸散的、未被理解的生物场辐射。通过对大量高级数据记录的交叉比对与频谱分析，研究人员发现了一个惊人的事实：生命本身是一种可被量化的能源。特性越稀有、越强大，其携带者在静息状态下释放的生物场能量就越显著。生体发电机正是这一发现将殖民者特性中的潜在能量提取、放大并转化为稳定的电力输出。与传统的化石燃料或地热不同，生体能源是可再生的、清洁的，且输出功率与殖民者的质量直接挂钩。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n生体发电机：将根据殖民者的潜在能量转化为电力。\n基础生体电池：填入殖民者转化为电力。&lt;/color&gt;</description>
+		<baseCost>3200</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T4_1</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>0</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T6 - 特性培养技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T4</defName>
+		<label>特性培养工程</label>
+		<description>特性数据包的出现实现了特性的标准化封装与传输，但其本质仍然是“复制”而非“创造”。要真正突破特性的上限，必须从复制走向培养——以工业化的方式。特性培养工程借鉴了生物发酵工业中的培养罐原理，构建了一套大规模特性培育系统。在培养皿（一种工业级生物反应器）中，低等级特性包可以被“喂养”成长——通过消耗高级数据记录与其他同类型特性包作为“养分”，R级特性可以逐步升阶为SR、SSR，乃至UR。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n工业营养仓：可以升级特性包，至多为UR级别\n ▲ 解锁配方：\n特性培养基：作为工业营养仓的培养基质存在\n特性提纯剂：作为工业营养仓的诱导特性包升级的道具，同时也可以使用移除特性并给予基础正面特性&lt;/color&gt;</description>
+		<baseCost>2000</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T3</li>
+		</prerequisites>
+		<researchViewX>4</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T7 - 特性突变技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T5</defName>
+		<label>神经接口技术</label>
+		<description>神经接口技术开发出了一种可穿戴设备——神经接口腰带。空置的接口（未佩戴任何特性包的腰带）具备“数据捕获”能力——它可以读取佩戴者原有的一个特性，将其编码为默认设置。佩戴后，设备会与佩戴者的神经系统建立临时数据链路，将数据插槽中的特性“投射”到佩戴者身上。脱下腰带，特性随之消失。无需手术，无需永久改变，特性变成了可穿戴的外设。这一技术使特性从“人格的一部分”转变为“可自由调配的资源”。&lt;color=#00FF00&gt;\n▲ 解锁装备：神经接口插槽（腰部装备槽）：空置时，可对一名角色使用映射一个特性；佩戴时可以获得该特性&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Ultra</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+		    <li>ShieldBelt</li>
+			<li>QING_TraitTech_T4</li>
+		</prerequisites>
+		<researchViewX>5</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T5.EnhancedSlot - 神经接口精准适配（腰带升级科技，独立于生体发电T5.1） -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T5_EnhancedSlot</defName>
+		<label>神经接口精准适配</label>
+		<description>早期的神经接口技术在切断数据链路时采用简单粗暴的“全局擦除”策略——无论佩戴者的特性是天生自带、后天获得还是由腰带投射，只要与插槽映射的特性匹配就会被一并清除。这种设计虽然稳定可靠，却会造成佩戴者本源性状的不可逆丢失。精准适配技术通过引入“特性来源标记寄存器”，对腰带投射的每一个特性因子写入独立的标记。\n&lt;color=#00FF00&gt;\n ▲ 解锁装备效果：\n神经接口插槽（腰带）：增强模式激活——手动移除映射特性或脱下腰带时，仅移除腰带自身赋予的特性，不再误伤角色天生自带的同名特性。&lt;/color&gt;</description>
+		<baseCost>2500</baseCost>
+		<techLevel>Ultra</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T5</li>
+		</prerequisites>
+		<researchViewX>5.2</researchViewX>
+		<researchViewY>1.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- T8 - 共鸣场技术 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_T6</defName>
+		<label>共鸣场发生器</label>
+		<description>神经接口技术实现了特性的“个人化穿戴”但问题依然存在：如果需要全殖民地的人都拥有同一个特性呢？共鸣场发生器给出了答案：广播。这座高耸的塔状建筑能够在整个殖民地范围内创建一个“特性共鸣场”。当一条装载了特性的神经接口被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。这是特性科技的终极形态：不是改变个人，而是改变集体。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n共鸣场发生器：可接入神经插槽使所有人获得被复刻的特性。&lt;/color&gt;</description>
+		<baseCost>4500</baseCost>
+		<techLevel>Archotech</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitTech_T5</li>
+		</prerequisites>
+		<researchViewX>6</researchViewX>
+		<researchViewY>1</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<!-- ==================== 分支一：基因科技树 ==================== -->
+    <!-- G1 - 跨源基因索引重构 -->
+	<ResearchProjectDef>
+		<defName>QING_TraitTech_G1</defName>
+		<label>跨源基因索引重构</label>
+		<description>通过对“特性修饰数据”的进一步研究，我们发现这些数据中蕴含着关于基因特征的特殊标签。研究人员发现，每一个特性因子都有其独特的标签，而这种标签同样存在于基因样本之中——无论是人类、动物，还是那些来源不明的异种基因。跨源基因索引重构将这些签名编译为统一的索引协议，这项技术能为基因库的底层架构带来一次彻底重构，基因库将从从一座被动的大冰柜，蜕变为一座能够主动识别、分类、检索、并预警兼容性的活体图书馆。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑升级：\n基因库（索引型）：一种特殊的复合基因库，可以通过升级能够翻倍容量和耗电量（最高能够存储512个基因组，耗电6400w）。&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+        <li>MultiAnalyzer</li>
+        </requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_TraitModification_Advanced</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>2</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	<!-- ==================== 零散科技分支 ==================== -->
+	<ResearchProjectDef>
+		<defName>QING_HomologousModification</defName>
+		<label>同源性修饰反演</label>
+		<description>同源性修饰反演是一项在伦理与实用之间艰难抉择的技术。它基于一个事实：即便是已死亡的人类个体，其生前经由特性环境长期浸润所形成的“同源修饰”——一种区别于动物生理结构天然兼容的特性标记，通过逆向反演算法，可被“唤醒”并转录为可用的修饰数据。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n提取人类“特性修饰数据”&lt;/color&gt;</description>
+		<baseCost>500</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>Cryptosleep</li>
+		</prerequisites>
+		<researchViewX>0</researchViewX>
+		<researchViewY>0</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<ResearchProjectDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_HeterogeneousModification</defName>
+		<label>异源性修饰解析</label>
+		<description>基异源性修饰解析是针对非人型异常实体——包括畸变体、源质聚合物、生态异化个体等残留的特性因子进行系统性剥离与解码的技术。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n提取实体“特性修饰数据”&lt;/color&gt;</description>
+		<baseCost>1000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_HomologousModification</li>
+		</prerequisites>
+		<researchViewX>0.5</researchViewX>
+		<researchViewY>0.5</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+	<ResearchProjectDef>
+		<defName>QING_CorrosionModification</defName>
+		<label>腐解态修饰解析</label>
+		<description>腐解态修饰重构是针对已进入不可逆腐败阶段——包括组织液化、异常菌群定殖、源质污染共生等状态——的尸体的终极数据提取技术。\n&lt;color=#00FF00&gt;\n ▲ 解锁配方：\n提取腐尸“特性修饰数据”&lt;/color&gt;</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Spacer</techLevel>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<prerequisites>
+			<li>QING_HomologousModification</li>
+		</prerequisites>
+		<researchViewX>1</researchViewX>
+		<researchViewY>0</researchViewY>
+		<tab>QING_TraitModificationTab</tab>
+	</ResearchProjectDef>
+</Defs>

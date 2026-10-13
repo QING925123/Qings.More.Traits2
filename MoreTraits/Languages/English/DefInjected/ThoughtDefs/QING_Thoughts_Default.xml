@@ -367,6 +367,10 @@
 	<!-- EN: 鉴赏钢琴 -->
 	<QING_T_YYGM_Piano.stages.0.label>Appreciating the Piano</QING_T_YYGM_Piano.stages.0.label>
 	<!-- EN: 我完全不惧这些火焰. -->
+	<!-- EN: 那头野兽一直在低吼。它并不饥饿，只是想咬点什么。 -->
+	<QING_T_SS.stages.0.description>The beast is always growling. It is not hungry; it simply wants something to bite.</QING_T_SS.stages.0.description>
+	<!-- EN: 嗜杀 -->
+	<QING_T_SS.stages.0.label>Killer Instinct</QING_T_SS.stages.0.label>
 	<QING_T_ZRT.stages.0.description>I feel no fear of these flames at all.</QING_T_ZRT.stages.0.description>
 	<!-- EN: 熊熊烈火 -->
 	<QING_T_ZRT.stages.0.label>Raging Flames</QING_T_ZRT.stages.0.label>

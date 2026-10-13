@@ -95,6 +95,22 @@
 			</li>
 		</stages>
 	</ThoughtDef>
+	<!--==============================================================  嗜杀：常态心情  ==============================================================-->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_SS</defName>
+		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
+		<requiredTraits>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_SS</li>
+			<!--嗜杀-->
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>嗜杀</label>
+				<description>那头野兽一直在低吼。它并不饥饿，只是想咬点什么。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 	<!--========================================================== 持有远程武器 ==========================================================-->
 	<ThoughtDef>
 		<defName>QING_T_KQS</defName>

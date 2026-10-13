@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	LoadFolders.xml —— 模组版本目录加载声明
+	设计意图：
+	1. 显式告诉游戏「哪个游戏版本该加载哪个目录」，不再依赖引擎的默认推断，
+	   避免 1.7 下因为找不到同名版本目录而把 Mod 标记为 (incompatible version)。
+	2. 根目录 "/" 提供全版本共用的资源：About、Languages、Textures、BookContents。
+	3. "1.6" 与 "1.7" 两个版本目录各自提供 Assemblies、Defs、Patches。
+	4. 今后只维护 1.7 分支；1.6 分支保留存档与旧版本兼容，内容不再更新。
+-->
+<loadFolders>
+	<!-- 1.6 分支：公共资源 + 1.6 版本目录（冻结，不再更新） -->
+	<v1.6>
+		<li>/</li>
+		<li>1.6</li>
+	</v1.6>
+	<!-- 1.7 分支：公共资源 + 1.7 版本目录（当前唯一在维护的分支） -->
+	<v1.7>
+		<li>/</li>
+		<li>1.7</li>
+	</v1.7>
+</loadFolders>

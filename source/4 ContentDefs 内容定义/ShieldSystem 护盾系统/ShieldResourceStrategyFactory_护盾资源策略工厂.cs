@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Verse;
 
 namespace QING_Traits
@@ -64,6 +64,52 @@ namespace QING_Traits
         public static IEnumerable<ShieldResourceType> GetSupportedTypes()
         {
             return strategies.Keys;
+        }
+
+        /// <summary>
+        /// 获取资源类型的本地化显示名
+        ///
+        /// 设计意图（为什么放在工厂而不是 UI 层）：
+        ///   原先 Gizmo 里写了一个 7 分支的 switch，硬枚举每个 ShieldResourceType → 翻译 key。
+        ///   新增一种资源类型时要同时改「枚举、策略类、工厂字典、Gizmo 的 switch」四处，
+        ///   与「策略模式消除 switch」的初衷矛盾。
+        ///   改为约定式命名后：翻译 key = "QING_ResourceType_" + 枚举名，
+        ///   UI 层只调用本方法，扩展点收敛回工厂一处。
+        ///
+        /// 容错策略：
+        ///   1. 先用 GetSupportedTypes() 校验该类型是否已注册策略；未注册则直接返回枚举名，
+        ///      避免为一个不存在的类型去拼翻译 key；
+        ///   2. RimWorld 的 Translate 在 key 缺失时会**原样返回 key**，
+        ///      所以再做一次比对，命中这种情况同样回退为枚举名，
+        ///      保证玩家看到的最差情况是 "Beauty" 而不是 "QING_ResourceType_Beauty"。
+        /// </summary>
+        /// <param name="resourceType">资源类型</param>
+        /// <returns>本地化显示名；无翻译时回退为枚举名字符串</returns>
+        public static string GetDisplayName(ShieldResourceType resourceType)
+        {
+            // 1. 未注册策略的类型不做翻译查找
+            bool supported = false;
+            foreach (ShieldResourceType type in GetSupportedTypes())
+            {
+                if (type == resourceType)
+                {
+                    supported = true;
+                    break;
+                }
+            }
+            if (!supported)
+            {
+                return resourceType.ToString();
+            }
+
+            // 2. 约定式 key：QING_ResourceType_<枚举名>
+            string key = "QING_ResourceType_" + resourceType;
+            string translated = (string)key.Translate();
+
+            // 3. 翻译缺失时 Translate 返回 key 本身，回退枚举名
+            return string.IsNullOrEmpty(translated) || translated == key
+                ? resourceType.ToString()
+                : translated;
         }
     }
 }

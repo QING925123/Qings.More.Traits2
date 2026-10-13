@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_ZRZY</defName>
+		<degreeDatas>
+			<li>
+				<label>自然之友</label>
+				<description>[PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采收植物快速增长经验&lt;/color&gt;</description>
+				<statFactors>
+					<PlantWorkSpeed>1.1</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">1.25</PruningSpeed>
+					<!--修剪速度-->
+				</statFactors>
+				<skillGains>
+					<Plants>2</Plants>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_FriendsNature</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_SLGM</defName>
+		<forcedPassions>
+			<li>Plants</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>树灵共鸣</label>
+				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n&lt;color=#00FF00&gt;【技能】\n - 促进植物生长&lt;/color&gt;</description>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li>Natural</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<PsychicSensitivity>0.15</PsychicSensitivity>
+					<!--心灵敏感度系数-->
+					<MoveSpeed>-0.2</MoveSpeed>
+					<!--移动速度格每秒-->
+				</statOffsets>
+				<statFactors>
+					<PlantWorkSpeed>1.5</PlantWorkSpeed>
+					<!--种植速度系数-->
+					<PruningSpeed MayRequire="Ludeon.RimWorld.Ideology">5</PruningSpeed>
+					<!--修剪速度-->
+				</statFactors>
+				<skillGains>
+					<Plants>2</Plants>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_BreathSpiritWood</li>
+				</abilities>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<li>QING_XMSH</li>
+		</conflictingTraits>
+		<requiredWorkTags>
+			<li>PlantWork</li>
+		</requiredWorkTags>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_NLZ</defName>
+		<forcedPassions>
+			<li>Melee</li>
+			<li>Social</li>
+		</forcedPassions>
+		<disabledWorkTags>
+			<!--禁用工作类型-->
+			<li>Caring</li>
+			<!--照料-->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>奴隶主</label>
+				<description>{PAWN_nameDef}手中的鞭子仿佛长出了眼睛，{PAWN_possessive}总能找到奴隶身上最疼痛的神经束。那些在{PAWN_pronoun}监管下的苦工，连昏厥都会被精准计算的电击唤醒——这套残酷的管理艺术，让{PAWN_nameDef}的种植园产量永远比别人多。\n\n&lt;color=#00FF00&gt;【状态】\n - 提高奴隶们的工作速度&lt;/color&gt;</description>
+				<allowedMeditationFocusTypes>
+					<!--冥想类型-->
+					<li>Morbid</li>
+				</allowedMeditationFocusTypes>
+				<statOffsets>
+					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.1</ArrestSuccessChance>
+					<!--拘捕成功率-->
+					<SuppressionPower MayRequire="Ludeon.RimWorld.Ideology">0.5</SuppressionPower>
+					<!--镇压能力乘数-->
+				</statOffsets>
+				<skillGains>
+					<Melee>1</Melee>
+					<Social>2</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_SlaveMasterDominance</hediffDef>
+						<affectWholeMap>true</affectWholeMap>
+						<onlyGiveToSlaves>true</onlyGiveToSlaves>
+						<affectSelf>false</affectSelf>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>Violent</li>
+			<!--暴力-->
+			<li>Social</li>
+			<!--社交-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_DYZ</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_QKLS</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>晴空猎手</label>
+				<description>当阳光照射在{PAWN_nameDef}的枪管上时，{PAWN_possessive}的射击精度会变得异常可怕——仿佛光线在为子弹导航。但密闭空间里的{PAWN_pronoun}，连五步内的靶子都打不中。</description>
+				<statOffsets>
+					<MeleeHitChanceOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeHitChanceOutdoorsLitOffset>
+					<!--近战命中 室外光亮偏移-->
+					<ShootingAccuracyOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</ShootingAccuracyOutdoorsLitOffset>
+					<!--射击精度 室外明亮偏移-->
+					<MeleeHitChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">-0.25</MeleeHitChanceOutdoorsDarkOffset>
+					<!--近战命中 室外黑暗偏移-->
+					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">-0.25</ShootingAccuracyOutdoorsDarkOffset>
+					<!--射击精度 室外黑暗偏移-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_AYWZ</li>
+			<li>QING_YYMS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_AYWZ</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>暗影舞者</label>
+				<description>{PAWN_nameDef}的瞳孔在黑暗中会扩张到不可思议的大小，{PAWN_possessive}能感知到子弹划破空气的微妙震颤。可当光线亮起时，{PAWN_pronoun}的动作就会变得像被探照灯锁定的猎物般笨拙。</description>
+				<statOffsets>
+					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.5</MeleeDodgeChanceIndoorsDarkOffset>
+					<!--近战闪避 室内黑暗偏移-->
+					<MeleeDodgeChanceOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.5</MeleeDodgeChanceOutdoorsDarkOffset>
+					<!--近战闪避 室外黑暗偏移-->
+					<MeleeDodgeChanceIndoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">-0.5</MeleeDodgeChanceIndoorsLitOffset>
+					<!--近战闪避 室内明亮偏移-->
+					<MeleeDodgeChanceOutdoorsLitOffset MayRequire="Ludeon.RimWorld.Ideology">-0.5</MeleeDodgeChanceOutdoorsLitOffset>
+					<!--近战闪避 室外明亮偏移-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_QKLS</li>
+			<li>QING_XGZM</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_ST</defName>
+		<requiredWorkTags>
+			<li>Social</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>使徒</label>
+				<description>{PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。\n\n&lt;color=#00FF00&gt; - 「仪轨」30%概率随机招募&lt;/color&gt;</description>
+				<statOffsets>
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">0.25</ConversionPower>
+					<!--教化效果系数-->
+				</statOffsets>
+				<skillGains>
+					<Social>3</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<cooldownTicks>-1</cooldownTicks>
+						<rewards>
+							<li>
+								<rewardType>Incident</rewardType>
+								<incidentDef>WandererJoin</incidentDef>
+								<incidentChance>0.3</incidentChance>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef}的布道如此动人，以至于一位路过的旅人决定留下来聆听更多。</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+</Defs>

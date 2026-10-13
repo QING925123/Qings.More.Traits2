@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+		================================================================================
+		TraitHediffExtension 特性状态扩展（新框架）
+		================================================================================
+		通过 modExtensions 配置特性绑定的状态效果，与 TraitAbilityExtension 统一风格。
+
+		【基础配置】
+		hediffDef               HediffDef   - 必需，要应用的状态定义
+		applyImmediately        bool        - 是否立即赋予状态 [true]
+		applyOnce               bool        - 是否只赋予一次状态 [false]
+
+		【目标配置】
+		affectSelf              bool        - 是否影响自身 [true]
+		effectRadius            float       - 影响半径，0=无范围效果 [0]
+		affectWholeMap          bool        - 是否影响全图 [false]
+		drawConnectionLines     bool        - 是否绘制连接线（范围效果时）[false]
+		affectAllies            bool        - 是否影响盟友 [false]
+		affectEnemies           bool        - 是否影响敌人 [false]
+		affectEveryone          bool        - 是否影响所有人 [false]
+		affectAnimals           bool        - 是否影响动物 [false]
+		onlyAffectMechanoids    bool        - 仅影响机械族 [false]
+		onlyOwnedMechanoids     bool        - 仅影响本特性持有者控制的机械体（原版Overseer关系判定）[false]
+		onlyGiveToPrisoners     bool        - 仅给囚犯 [false]
+		onlyGiveToSlaves        bool        - 仅给奴隶 [false]
+		dontGiveToPrisoners     bool        - 不给囚犯 [false]
+		dontGiveToSlaves        bool        - 不给奴隶 [false]
+
+		【触发条件】
+		onlyWhenDrafted         bool        - 仅征召时生效 [false]
+		onlyDuringRain          bool        - 仅雨天生效 [false]
+		onlyDuringClearWeather  bool        - 仅晴天生效 [false]
+		requireDarkness         bool?       - 明暗条件 true=黑暗 false=明亮 [null]
+		requiredWeathers        List(string)- 特定天气列表（defName，如 Rain）
+		requiredGameConditions  List(string)- 需要的游戏事件列表（GameConditions defName）
+		onlyWhenSick            bool        - 仅在生病时触发 [false]
+		requiredHediffs         List(string)- 需要的状态列表（HediffDef defName）
+		requiredColonyTraits    List(string)- 需要殖民地中存在的特性列表（TraitDef defName）
+		minMood                 float       - 心情最小值（-100~100）[-101]
+		maxMood                 float       - 心情最大值（-100~100）[101]
+
+		【高级条件检测（conditionCheckers）】
+		通过 conditionCheckers 配置高级条件检测器，支持 checkerParameters 传递自定义参数。
+
+		海洋相关：PawnSea_MapHasSea（地图有足够海洋）PawnSea_NearbySea（角色附近有海洋）
+		山脉相关：PawnMountain_MapHasMountain（地图有足够山脉）PawnMountain_NearbyMountain（角色附近有山脉）
+		季节检测：PawnSeason_Spring / PawnSeason_Summer / PawnSeason_Fall / PawnSeason_Winter
+		           PawnSeason_Warm（春/夏）PawnSeason_Cold（秋/冬）
+		太空环境（Odyssey DLC）：
+		           PawnSpaceHabitat 通过 checkerParameters 配置 mode（inspace/onsurface）
+		需求值检测：PawnNeed_Hunger / PawnNeed_Rest / PawnNeed_Joy / PawnNeed_Social
+		           PawnNeed_Beauty / PawnNeed_Comfort / PawnNeed_Outdoor / PawnNeed_Indoor
+
+		【需求值条件（直接XML配置）】
+		targetNeedDef           string      - 目标需求定义（NeedDef defName）
+		minNeedLevel            float       - 需求值最小值，-1=无限制 [ -1]
+		maxNeedLevel            float       - 需求值最大值，2=无限制 [2]
+		checkBelowMin           bool        - 检测低于最小值 [false]
+
+		【触发模式】
+		activateOnKill          bool        - 击杀时触发 [false]
+		killMustBeHumanlike     bool        - 击杀对象必须是人类 [false]
+		killMustBeAnimal        bool        - 击杀对象必须是动物 [false]
+		killMustBeMechanoid     bool        - 击杀对象必须是机械族 [false]
+
+		【状态属性】
+		durationTicks           int         - 持续时间，-1=永久 [ -1]
+		hediffAutoDisappearTicks int        - 范围效果Hediff自动消失时间（Tick）[0]
+		checkIntervalOverride   int         - 检查间隔覆盖，>0时使用指定间隔 [ -1]
+		customHediffAddedMessage string      - 获得状态时的自定义提示消息（翻译key）
+		showMessageOnce         bool        - 只提示一次消息 [true]
+		targetBodyPart          BodyPartDef - 指定身体部位
+		randomBodyPart          bool        - 随机身体部位 [false]
+		removeAfterDeath        bool        - 来源死亡后移除 [true]
+		developmentalStageStrings List(string)- 适用生长阶段（如 Adult、Child）
+
+		【时间换算】
+		60 ticks = 1秒    600 ticks = 10秒    3600 ticks = 1分钟    60000 ticks = 1游戏日
+
+		【触发优先级】
+		击杀触发（activateOnKill）> 范围效果（effectRadius>0或affectWholeMap）> 自身效果（affectSelf）
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffDef>QING_ExampleHediff</hediffDef>
+				<affectSelf>true</affectSelf>
+				<effectRadius>5</effectRadius>
+				<affectEnemies>true</affectEnemies>
+				<onlyWhenDrafted>true</onlyWhenDrafted>
+				<conditionCheckers>
+					<li>PawnSea_NearbySea</li>
+					<li>PawnSeason_Summer</li>
+				</conditionCheckers>
+				<checkerParameters>
+					<li>
+						<key>mode</key>
+						<value>inspace</value>
+					</li>
+				</checkerParameters>
+				<durationTicks>-1</durationTicks>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitHediffImmunityExtension 特性状态免疫组件
+		================================================================================
+		允许特性免疫特定的状态，可配置免疫列表和通知选项。
+
+		【配置参数】
+		immuneHediffs             List(string)- 免疫的Hediff defName列表（必填）
+		showImmunityNotification  bool        - 是否显示免疫通知 [true]
+		customImmunityMessage     string      - 自定义通知消息翻译key（可选）
+		customImmunityMessageText string      - 自定义通知消息直接文本（可选，支持{PAWN}占位符）
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffImmunityExtension">
+				<immuneHediffs>
+					<li>Malaria</li>
+					<li>Plague</li>
+					<li>FoodPoisoning</li>
+				</immuneHediffs>
+				<showImmunityNotification>true</showImmunityNotification>
+				<customImmunityMessage>QING_PsychicImmunity_Message</customImmunityMessage>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		CompProperties_TraitAttackEffect 通用特性攻击效果组件
+		================================================================================
+		允许特性在攻击时自动触发效果（如酸蚀、灼烧、吸血、击退等）。
+
+		【通用参数（所有效果类型共用）】
+		effectType            string - 攻击效果类型 [HediffEffect]
+		  可选值：
+		    HediffEffect          - 施加Hediff效果（默认，如中毒、灼烧）
+		    DropEquipment         - 打落敌人主武器
+		    DropRandomEquipment   - 随机打落武器或一件非绑定护甲
+		    LifeSteal             - 吸血：造成伤害后回复自身生命值
+		    Knockback             - 击退：将目标推开并附加眩晕
+		    IgniteFire            - 点火：让目标着火（原版火焰机制）
+		chance                float  - 触发概率 0~1（必填）[1.0]
+		meleeOnly             bool   - 仅近战生效 [false]
+		rangedOnly            bool   - 仅远程生效 [false]
+		enemiesOnly           bool   - 仅对敌人生效 [false]
+		cooldownTicks         int    - 冷却时间 [0]
+		targetRaceDefs        List(string) - 允许的目标种族 defName 列表，默认无限制
+		targetBodySize        float  - 目标体型要求（±0.1误差范围），默认无限制
+		hitCountThreshold     int    - 累计命中次数阈值，0=每次触发 [0]
+		triggerDamage         float  - 达到阈值时的直接伤害 [0]
+		triggerDamageDef      string - 达到阈值时的伤害类型 [Bomb]
+		triggerExplosionRadius float - 达到阈值时的爆炸半径，0=单体 [0]
+		triggerMessageKey     string - 达到阈值时的消息翻译key
+		resetHitCounter       bool   - 触发后重置计数器 [true]
+		triggerFleckDef       string - 触发时的视觉特效FleckDef [ExplosionFlash]
+		triggerFleckScale     float  - 特效缩放 [8]
+		triggerSparks         bool   - 触发时撒出火花 [true]
+		triggerSmoke          bool   - 触发时产生烟雾 [false]
+		triggerLightningStrike bool  - 触发原版天雷特效 [false]
+
+		【HediffEffect 专用参数】
+		hediffDefName         string - 要施加的Hediff defName（必填）
+		initialSeverity       float  - 初始严重度 [0]
+		ignoreExisting        bool   - 目标已有相同Hediff时跳过 [false]
+		randomBodyPart        bool   - 随机身体部位 [false]
+
+		checkImmunity         bool   - 检查目标免疫（基因/药物/仿生），疾病类建议true [false]
+		skipMechanoid         bool   - 跳过机械体，生物疾病建议true [false]
+		isDisease             bool   - 是否为疾病类型，自动检查各类免疫 [false]
+		ideoFilter            string - 文化过滤器，None/Different/Same [None]
+
+		【LifeSteal 专用参数】
+		lifeStealMode               string - 吸血模式 [DamagePercent]
+		  可选值：DamagePercent（按伤害百分比）FlatAmount（固定量）Mixed（混合）
+		lifeStealDamagePercent      float  - 伤害百分比（DamagePercent/Mixed用）[0.15]
+		lifeStealFlatAmount         float  - 固定回复量（FlatAmount/Mixed用）[0]
+		lifeStealMaxPerHit          float  - 单次上限，0=无上限 [0]
+		lifeStealRequireHemogenic   bool   - 仅血族才能吸血 [false]
+		lifeStealHemogenPercent     float  - 血原质回复百分比（×0.01换算为UI点数）[0]
+		lifeStealHemogenFlatAmount  float  - 固定血原质回复量（UI显示点数）[0]
+
+		【Knockback 专用参数】
+		knockbackDistance         int  - 击退距离（格数）[1]
+		knockbackStunTicks        int  - 附加眩晕时间（tick），0=不眩晕 [60]
+		knockbackAwayFromAttacker bool - 仅向远离攻击者方向击退 [true]
+		knockbackShowFleck        bool - 显示气浪特效 [true]
+
+		【IgniteFire 专用参数】
+		fireSize                  float - 火焰大小 [0.6]
+		  数值越大火焰越旺，伤害和蔓延速度越快。
+
+		HediffEffect 效果示例：
+		<li>
+			<effectType>HediffEffect</effectType>
+			<hediffDefName>QING_AcidErosion</hediffDefName>
+			<chance>0.3</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+			<cooldownTicks>600</cooldownTicks>
+		</li>
+
+		LifeSteal 吸血效果示例（混合模式：固定回复1点 + 10%伤害回复）：
+		<li>
+			<effectType>LifeSteal</effectType>
+			<lifeStealMode>Mixed</lifeStealMode>
+			<lifeStealFlatAmount>1</lifeStealFlatAmount>
+			<lifeStealDamagePercent>0.1</lifeStealDamagePercent>
+			<lifeStealMaxPerHit>5</lifeStealMaxPerHit>
+			<chance>1.0</chance>
+		</li>
+
+		Knockback 击退效果示例：
+		<li>
+			<effectType>Knockback</effectType>
+			<chance>0.15</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+			<knockbackDistance>1</knockbackDistance>
+			<knockbackStunTicks>60</knockbackStunTicks>
+		</li>
+
+		DropEquipment 打落武器效果示例：
+		<li>
+			<effectType>DropEquipment</effectType>
+			<chance>0.15</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+			<targetRaceDefs>
+				<li>Human</li>
+			</targetRaceDefs>
+		</li>
+
+		IgniteFire 点火效果示例（炎噬，让目标着火）：
+		<li>
+			<effectType>IgniteFire</effectType>
+			<fireSize>0.6</fireSize>
+			<chance>0.2</chance>
+			<meleeOnly>true</meleeOnly>
+			<enemiesOnly>true</enemiesOnly>
+			<cooldownTicks>600</cooldownTicks>
+		</li>
+	-->
+	<!--
+		================================================================================
+		TraitRitualEffectExtension 特性仪式效果扩展组件（Ideology DLC）
+		================================================================================
+		允许特性在参与/组织文化仪式时触发额外效果。
+
+		【顶层配置】
+		enableRitualEffects    bool          - 是否启用仪式效果 [true]
+		requireOrganizerOnly   bool          - 仅组织者触发 [false]
+		globalCooldownTicks    int           - 全局冷却时间（tick），-1=无冷却 [ -1]
+
+		ritualEffects          List(RitualEffectConfig) - 效果配置列表
+
+		【RitualEffectConfig 配置】
+		rewards               List(TraitRewardConfig) - 奖励列表（必填）
+		applicableRituals     List(string)  - 指定生效的仪式 defName（空=所有仪式）
+		minQuality            float         - 仪式最低质量要求 [ -1]
+		cooldownTicks         int           - 本效果单独冷却时间 [ -1]
+		requireOrganizer      bool          - 仅组织者触发 [false]
+		messageText           string        - 弹出消息文本（支持{PAWN_nameDef}等占位符）
+		messageType           string        - 消息类型 Positive/Negative/Neutral [Neutral]
+		letterTitleKey        string        - 信件标题翻译key
+		letterTextKey         string        - 信件内容翻译key
+		letterRelatedDef      string        - 信件关联Def名称
+
+		【TraitRewardConfig 奖励类型】
+		rewardType            TraitRewardType - 奖励类型（必填）
+		target                TraitRewardTarget - 目标 [AllParticipants]
+		  可选值：None / Self / Organizer / AllParticipants / AllColonists / Slaves / Prisoners
+		  注意：target 写在此处（每个奖励独立配置），不在 XxxEffectConfig 层级
+		支持的类型及其参数：
+		    Hediff           - 施加Hediff（hediffDef, hediffSeverity, hediffDuration）
+		    Mood             - 施加心情想法（thoughtDef, moodDurationDays, moodMultiplier）
+		    SpawnItem        - 生成物品（thingDef, stackCount, spawnPosition, spawnRadius, quality）
+		    Incident         - 触发事件（incidentDef, incidentChance, incidentCategory）
+		    DevelopmentPoints- 增加文化发展点数（developmentPoints）
+		    SkillBoost       - 提升技能等级（skillBoostAmount, targetSkills）
+		    AnomalyResearch  - 增加异常研究点数（anomalyResearchAmount, knowledgeCategory）
+		    PlantMatureAll   - 催熟植物（growthAmount, radius, centerOnSacrifice）
+		    FactionGoodwill  - 改变阵营好感度（factionGoodwillChange, affectAllFactions, excludePermanentEnemy）
+		    AbilityCooldownRefresh - 刷新目标所有技能冷却（无额外参数）
+		    PsyfocusRestore  - 恢复目标全部精神力至满值（无额外参数）
+		    Custom           - 自定义效果（customEffectId, customParameters）
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<globalCooldownTicks>60000</globalCooldownTicks>
+				<ritualEffects>
+					<li>
+						<rewards>
+							<li Class="QING_Traits.TraitRewardConfig">
+								<rewardType>Mood</rewardType>
+								<target>AllParticipants</target>
+								<thoughtDef>QING_RitualJoy</thoughtDef>
+								<moodDurationDays>3</moodDurationDays>
+							</li>
+							<li Class="QING_Traits.TraitRewardConfig">
+								<rewardType>SpawnItem</rewardType>
+								<target>None</target>
+								<thingDef>Gold</thingDef>
+								<stackCount>5</stackCount>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef} 的仪式带来了祝福</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitSacrificeEffectExtension 特性祭牲效果扩展组件（Anomaly DLC）
+		================================================================================
+		允许特性持有者被献祭时触发特殊效果。
+
+		【顶层配置】
+		enableSacrificeEffects  bool          - 是否启用祭牲效果 [true]
+		globalCooldownTicks     int           - 全局冷却时间（tick），-1=无冷却 [ -1]
+		sacrificeEffects        List(SacrificeEffectConfig) - 效果配置列表
+
+		【SacrificeEffectConfig 配置】
+		rewards                List(TraitRewardConfig) - 奖励列表（必填，参数同仪式组件）
+		messageText            string        - 弹出消息文本（支持占位符）
+		messageType            string        - 消息类型 Positive/Negative/Neutral [Neutral]
+		letterTitleKey         string        - 信件标题翻译key
+		letterTextKey          string        - 信件内容翻译key
+
+		target 字段在 TraitRewardConfig 层级配置，祭牲场景下推荐值：
+		  None            - 不指定目标（适用于SpawnItem、Incident）
+		  Self            - 被献祭者自身（已死亡，通常用于SpawnItem）
+		  Organizer       - 仪式施法者（invoker）
+		  AllParticipants - 所有存活参与者（排除已死的被献祭者）
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitSacrificeEffectExtension">
+				<enableSacrificeEffects>true</enableSacrificeEffects>
+				<globalCooldownTicks>60000</globalCooldownTicks>
+				<sacrificeEffects>
+					<li>
+						<rewards>
+							<li Class="QING_Traits.TraitRewardConfig">
+								<rewardType>Hediff</rewardType>
+								<target>Organizer</target>
+								<hediffDef>QING_SacrificeBlessing</hediffDef>
+								<hediffDuration>60000</hediffDuration>
+							</li>
+							<li Class="QING_Traits.TraitRewardConfig">
+								<rewardType>FactionGoodwill</rewardType>
+								<target>None</target>
+								<factionGoodwillChange>10</factionGoodwillChange>
+							</li>
+						</rewards>
+						<messageType>Positive</messageType>
+					</li>
+				</sacrificeEffects>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitTitleEffectExtension 特性职位晋升效果扩展组件（Royalty DLC）
+		================================================================================
+		允许特性在角色获得皇室职位晋升时触发额外效果。
+
+		【顶层配置】
+		enableTitleEffects    bool          - 是否启用职位晋升效果 [true]
+		globalCooldownTicks   int           - 全局冷却时间（tick），-1=无冷却 [ -1]
+		titleEffects          List(TitleEffectConfig) - 效果配置列表
+
+		【TitleEffectConfig 配置】
+		rewards              List(TraitRewardConfig) - 奖励列表（必填，参数同仪式组件）
+		triggerOn            TitleChangeType          - 触发时机 [Promotion]
+		  可选值：Promotion（晋升）Demotion（降职）
+		cooldownTicks        int           - 本效果单独冷却时间 [ -1]
+		messageText          string        - 弹出消息文本（支持{PAWN_nameDef}{TITLE_label}等占位符）
+		messageType          string        - 消息类型 Positive/Negative/Neutral [Neutral]
+		letterTitleKey       string        - 信件标题翻译key
+		letterTextKey        string        - 信件内容翻译key
+
+		target 字段在 TraitRewardConfig 层级配置，职位场景下推荐 Self。
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitTitleEffectExtension">
+				<enableTitleEffects>true</enableTitleEffects>
+				<titleEffects>
+					<li>
+						<rewards>
+							<li Class="QING_Traits.TraitRewardConfig">
+								<rewardType>SkillBoost</rewardType>
+								<target>Self</target>
+								<skillBoostAmount>2</skillBoostAmount>
+								<targetSkills>
+									<li>Shooting</li>
+									<li>Melee</li>
+								</targetSkills>
+							</li>
+						</rewards>
+						<messageText>{PAWN_nameDef} 晋升为 {TITLE_label}，战斗技能获得提升</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</titleEffects>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitAbilityExtension 特性能力扩展
+		================================================================================
+		允许特性在获得时自动绑定指定能力/技能。
+
+		【配置参数】
+		abilities             List(AbilityDef) - 绑定的技能defName列表（必填）
+		customAddedMessage    string           - 获得技能时的自定义提示消息（翻译key）
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>Telekinesis</li>
+					<li>WordOfLove</li>
+				</abilities>
+				<customAddedMessage>QING_AbilityGained_Message</customAddedMessage>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitMessageExtension 特性消息扩展
+		================================================================================
+		允许在角色获得特性时显示自定义消息。
+
+		【配置参数】
+		messageText           string - 消息文本，支持翻译key（必填）
+		messageKey            string - 消息键值，用于唯一标识，默认使用特性defName
+		showOnce              bool   - 每个角色只显示一次 [true]
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>QING_SpecialTrait_Gained</messageText>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		ModExtension_TraitMoodModifier 特性心情倍率/持续时间/免疫
+		================================================================================
+		允许特性全局或针对特定思绪修改心情倍率、持续时间，或免疫某些思绪。
+
+		【配置参数】
+		mode                      string - 模式 [Global]
+		  可选值：Global（影响所有心情）PerThought（仅影响指定思绪）
+		multiplier                float  - 全局心情倍率，仅Global模式有效 [1.0]
+		perThoughtEntries         List(MoodPerThoughtEntry) - 单体心情配置（PerThought模式用）
+		  thoughtDef                ThoughtDef - 目标思绪定义
+		  multiplier                float      - 心情倍率
+		durationMultiplier        float  - 全局持续时间倍率，仅对记忆类心情有效 [1.0]
+		perThoughtDurationEntries List(DurationPerThoughtEntry) - 单体持续时间配置
+		  thoughtDef                ThoughtDef - 目标思绪定义
+		  multiplier                float      - 持续时间倍率
+		immuneThoughts            List(ThoughtDef) - 免疫的思绪定义列表
+
+		全局模式示例（所有心情翻倍）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>Global</mode>
+				<multiplier>2.0</multiplier>
+			</li>
+		</modExtensions>
+
+		单体模式示例（仅AteMeat心情x3）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<mode>PerThought</mode>
+				<perThoughtEntries>
+					<li>
+						<thoughtDef>AteMeat</thoughtDef>
+						<multiplier>3.0</multiplier>
+					</li>
+				</perThoughtEntries>
+			</li>
+		</modExtensions>
+
+		持续时间示例（所有记忆类心情持续时间翻倍）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<durationMultiplier>2.0</durationMultiplier>
+			</li>
+		</modExtensions>
+
+		思绪免疫示例（免疫死亡相关负面心情）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
+				<immuneThoughts>
+					<li>KnowColonistDied</li>
+					<li>BondedAnimalDied</li>
+				</immuneThoughts>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		TraitRarityExtension 特性稀有度扩展
+		================================================================================
+		标记特性的稀有度等级，影响颜色标签和生成概率。
+
+		【配置参数】
+		rarity                string - 稀有度 [N]
+		  可选值：B(劣等-灰) / N(普通-白) / R(稀有-蓝) / SR(史诗-紫) / SSR(传说-橙) / UR(异常-红)
+		applyCommonality      bool   - 是否应用稀有度的commonality修正 [true]
+		applyMarketValue      bool   - 是否应用稀有度的marketValue修正 [true]
+
+		完整配置示例：
+		<modExtensions>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>SSR</rarity>
+			</li>
+		</modExtensions>
+	-->
+	<!--
+		================================================================================
+		ModExtension_QING_ActionLock 行为锁
+		================================================================================
+		持有该特性的角色在指定"行为"进行期间，玩家无法对其下达指定"指令"。
+		目前支持：进食期间禁止征召（征召按钮变灰，tooltip 与消息栏显示原因）。
+
+		【配置参数】
+		locks                 list   - 行为锁清单，可配置多条
+		  lockType            enum   - 锁定的指令类型 [DraftBlock]
+		    可选值：DraftBlock(禁止征召)
+		  target              enum   - 触发锁定的行为 [Eating]
+		    可选值：Eating(进食)  注：整个进食行为期间都算，含取餐途中
+		  foodOnly            bool   - 只认正经吃饭 [true]
+		    true  = 排除药物、尸体、输血包等非食物摄取
+		    false = 任何进食行为全程都算
+		  messageKey          string - 自定义提示文案key，留空则使用默认key
+		    QING_ActionLock_EatingDraftDisabled
+
+		完整配置示例（进食期间禁止征召）：
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_QING_ActionLock">
+				<locks>
+					<li>
+						<lockType>DraftBlock</lockType>
+						<target>Eating</target>
+						<foodOnly>true</foodOnly>
+					</li>
+				</locks>
+			</li>
+		</modExtensions>
+	-->
+</Defs>

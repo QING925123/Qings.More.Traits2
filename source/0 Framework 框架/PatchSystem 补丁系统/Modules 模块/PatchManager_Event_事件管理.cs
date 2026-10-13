@@ -1082,8 +1082,11 @@ namespace QING_Traits.PatchSystem.Event
                 List<CodeInstruction> codeInstructions = [.. instructions];
                 bool foundStloc0 = false;
 
-                MethodInfo triggerMethod = typeof(Qing_EventSystem).GetMethod("TriggerSkillForgetRateCalculated", BindingFlags.Public | BindingFlags.Static);
-                MethodInfo applyMethod = typeof(EventSystemPatches).GetMethod("ApplyForgetRate", BindingFlags.Public | BindingFlags.Static);
+                // 下列方法名均为硬编码常量，GetMethod 必定命中，不存在返回 null 的可能。
+                // net10.0 的 System.Runtime 给 Type.GetMethod 标了可空返回（MethodInfo?），
+                // 而本文件顶部启用了 #nullable enable，故用 ! 抑制 CS8600，保持与原 1.6 编译一致的零警告。
+                MethodInfo triggerMethod = typeof(Qing_EventSystem).GetMethod("TriggerSkillForgetRateCalculated", BindingFlags.Public | BindingFlags.Static)!;
+                MethodInfo applyMethod = typeof(EventSystemPatches).GetMethod("ApplyForgetRate", BindingFlags.Public | BindingFlags.Static)!;
 
                 for (int i = 0; i < codeInstructions.Count; i++)
                 {

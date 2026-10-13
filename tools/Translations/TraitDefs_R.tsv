@@ -15,6 +15,8 @@ QING_CYFS.degreeDatas.0.description	The "Surge Paradigm" is a philosophy of life
 QING_CYFS.degreeDatas.0.label	Surge Paradigm
 QING_DJXM.degreeDatas.0.description	Every drop of {PAWN_nameDef}'s blood gleams with a golden sheen; {PAWN_possessive} very existence is a luxury good. Slave traders will pay an astonishing price for {PAWN_pronoun} - though none of them can say what is actually special about this body.\n\n<color=#00FF00> - Base value +200%</color>
 QING_DJXM.degreeDatas.0.label	Gilded Bloodline
+QING_FT.degreeDatas.0.description	{PAWN_nameDef} is always happy to put away more food, and nobody can interrupt {PAWN_nameDef}'s meal. To {PAWN_pronoun}, having a meal interrupted is harder to bear than being stabbed.\n\n<color=#00FF00> - Cannot be drafted while eating</color>
+QING_FT.degreeDatas.0.label	Glutton
 QING_GJXJ.degreeDatas.0.description	When {PAWN_nameDef}'s weapon begins to flicker red, even power armour trembles. The strike is enough to punch through a mechanoid's shield - but that focused attack leaves {PAWN_pronoun}'s muscle fibres locked taut, unable to move, when hit in turn.\n\n<color=#00FF00>【Skills】\n - Focus the mind: attacks inflict stun</color>
 QING_GJXJ.degreeDatas.0.label	Armour-Piercing Charge
 QING_HK.degreeDatas.0.description	{PAWN_nameDef}'s fingers dance across a flickering holo-keyboard, brute-forcing the encrypted protocols of ancient mechanoids while sneering at the basic laws of physics. When the colony's defence system suddenly collapses, you can be sure the smell of scorched coolant is drifting from {PAWN_possessive} terminal.

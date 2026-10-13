@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- 快捷键分类：让本模组快捷键在「选项 - 键盘」界面单独成组，而非混在原版「游戏全局操作」下 -->
+	<!-- 中文标签直接写在此处；英文标签由 Languages/English/DefInjected/KeyBindingCategoryDef 覆盖 -->
+	<KeyBindingCategoryDef>
+		<defName>QING_MoreTraits</defName>
+		<label>青的更多特性</label>
+		<description>青的更多特性模组的相关快捷键。</description>
+	</KeyBindingCategoryDef>
+
+</Defs>

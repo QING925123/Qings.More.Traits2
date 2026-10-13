@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- 工业营养仓材料搬运工作分配器 -->
+	<!-- 参考 Draincasket 的 WorkGiver_DraincasketRefuel 配置 -->
+	<WorkGiverDef>
+		<defName>QING_WorkGiver_FillNutrientTank</defName>
+		<label>填充工业营养仓</label>
+		<gerund>filling nutrient tank</gerund>
+		<workType>Hauling</workType>
+		<giverClass>QING_Traits.WorkGiver_FillNutrientTank</giverClass>
+		<priorityInType>110</priorityInType>
+		<verb>fill</verb>
+		<!-- 标记为维持性任务，游戏会持续扫描并优先分配 -->
+		<prioritizeSustains>true</prioritizeSustains>
+		<requiredCapacities>
+			<li>Manipulation</li>
+		</requiredCapacities>
+	</WorkGiverDef>
+</Defs>

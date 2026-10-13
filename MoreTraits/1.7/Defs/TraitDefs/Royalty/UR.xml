@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_HJXY</defName>
+		<degreeDatas>
+			<li>
+				<label>魂寄虚渊</label>
+				<description>虚境裂隙曾毫无征兆地在[PAWN_nameDef]的世界上撕开一道裂口。当大多数人在尖叫与混乱中逃离时，[PAWN_nameDef]却鬼使神差地将手伸进了那道紫色的深渊，裂隙在那一瞬间闭合了。再次醒来时，[PAWN_nameDef]的瞳孔深处多了一抹永不熄灭的紫色微光。一个来自虚境的古老的不羁魂灵寄居在了[PAWN_possessive]体内。但凡人血肉之躯太脆弱了，根本承受不住虚境无穷无尽的力量。每一次心跳都在灼烧神经，每一次呼吸都在透支生命。\n\n&lt;color=#00FF00&gt;【状态】\n - 无穷无尽的灵能\n 【技能】\n - 通过祈求呼唤某位虚境"超主"的注意\n - 渴求之器具\n - 生命之织缕\n - 世界之喰煞\n - 魂灵之月窠\n但同时会受到四位“超主”的限制，每一种赐福都是独特的&lt;/color&gt;</description>
+				<statOffsets>
+					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">3</PsychicEntropyGain>
+					<!--心灵熵增系数-->
+					<PsychicEntropyRecoveryRate MayRequire="Ludeon.RimWorld.Royalty">-0.2</PsychicEntropyRecoveryRate>
+					<!--心灵熵消散速率-->
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<PainShockThreshold>0.5</PainShockThreshold>
+					<!-- 疼痛休克阈值 -->
+				</statOffsets>
+
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>一名被放逐的流浪者"{PAWN}"前来，让几乎所有殖民者都感到内心悸动...</messageText>
+				<messageKey>QING_HJXY_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_SoulDwells</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_SpiritDive</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_DZSW</defName>
+		<forcedPassions>
+			<li>Shooting</li>
+			<li>Melee</li>
+			<li>Construction</li>
+			<li>Mining</li>
+			<li>Cooking</li>
+			<li>Plants</li>
+			<li>Animals</li>
+			<li>Crafting</li>
+			<li>Artistic</li>
+			<li>Medicine</li>
+			<li>Social</li>
+			<li>Intellectual</li>
+		</forcedPassions>
+		<degreeDatas>
+			<li>
+				<label>诞资圣武</label>
+				<description>[PAWN_nameDef]是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分——并非指物质财富，而是其文明巅峰时期关于“卓越人类”理念的活体结晶。[PAWN_pronoun]在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对[PAWN_pronoun]而言并非坠落，对“天授”实质极端现实的压力测试。\n\n&lt;color=#00FF00&gt; - 超凡的领袖魅力，不会与任何人发生社交冲突&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>2.0</PawnBeauty>
+					<!--魅力-->
+					<PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.3</PilotingAbility>
+					<!--驾驶能力-->
+				</statOffsets>
+				<socialFightChanceFactor>0</socialFightChanceFactor>
+				<!--社交打架概率-->
+				<skillGains>
+					<Shooting>5</Shooting>
+					<Melee>5</Melee>
+					<Construction>5</Construction>
+					<Mining>5</Mining>
+					<Cooking>5</Cooking>
+					<Plants>5</Plants>
+					<Animals>5</Animals>
+					<Crafting>5</Crafting>
+					<Artistic>5</Artistic>
+					<Medicine>5</Medicine>
+					<Social>5</Social>
+					<Intellectual>5</Intellectual>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitMessageExtension">
+				<messageText>伴随着一些流言蜚语，曾经闪耀世界的遗腹子"{PAWN}"决定到你的殖民地观摩一番</messageText>
+				<messageKey>QING_DZSW_Message</messageKey>
+				<showOnce>true</showOnce>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求工作标签b ;/b-->
+			<li>AllWork</li>
+			<!--全部-->
+		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_YRFC</li>
+			<li>QING_XCSR</li>
+		</conflictingTraits>
+	</TraitDef>
+
+	
+</Defs>

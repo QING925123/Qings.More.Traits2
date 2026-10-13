@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- 神经接口插槽腰带 - （无品质，对标原版精神冲击枪） -->
+	<ThingDef>
+		<defName>QING_NeuralInterfaceSlot</defName>
+		<label>神经接口插槽</label>
+		<description>一种先进的神经接口装置，安装在腰带上。空置时可以从其他角色身上复刻特性，搭载后会让佩戴者获得该特性。移除映射特性后需要等待 15 天冷却时间才能再次使用。&lt;color=#00FF00&gt;！！！未完成精准适配科技前，如果对有该特性的角色佩戴脱下时会移除该特性&lt;/color&gt;</description>
+		<thingClass>QING_Traits.Apparel_NeuralInterfaceSlot</thingClass>
+		<category>Item</category>
+		<drawerType>MapMeshOnly</drawerType>
+		<selectable>True</selectable>
+		<pathCost>14</pathCost>
+		<useHitPoints>True</useHitPoints>
+		<techLevel>Spacer</techLevel>
+		<graphicData>
+			<texPath>Things/Apparel/NeuralInterfaceSlot</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<onGroundRandomRotateAngle>35</onGroundRandomRotateAngle>
+		</graphicData>
+		<drawGUIOverlay>false</drawGUIOverlay>
+		<statBases>
+			<MaxHitPoints>150</MaxHitPoints>
+			<Mass>2</Mass>
+			<Flammability>0.5</Flammability>
+			<MarketValue>2500</MarketValue>
+			<EquipDelay>2</EquipDelay>
+			<DeteriorationRate>2</DeteriorationRate>
+			<Beauty>-3</Beauty>
+		</statBases>
+		<altitudeLayer>Item</altitudeLayer>
+		<alwaysHaulable>True</alwaysHaulable>
+		<tickerType>Normal</tickerType>
+		<burnableByRecipe>false</burnableByRecipe>
+		<smeltable>false</smeltable>
+		<rotatable>false</rotatable>
+		<thingCategories>
+			<li>ApparelUtility</li>
+		</thingCategories>
+
+		<tradeability>None</tradeability>
+		<thingSetMakerTags>
+			<li>RewardStandardHighFreq</li>
+		</thingSetMakerTags>
+
+		<apparel>
+			<countsAsClothingForNudity>false</countsAsClothingForNudity>
+			<bodyPartGroups>
+				<li>Waist</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Belt</li>
+			</layers>
+			<tags>
+				<li>QING_TechApparel</li>
+			</tags>
+			<developmentalStageFilter>Adult</developmentalStageFilter>
+			<wearPerDay>0.01</wearPerDay>
+			<careIfDamaged>false</careIfDamaged>
+			<careIfWornByCorpse>false</careIfWornByCorpse>
+		</apparel>
+		<!-- 关键：不包含CompQuality组件，实现无品质神器效果 -->
+		<comps>
+			<li Class="CompProperties_Forbiddable" />
+			<li>
+				<compClass>CompColorable</compClass>
+			</li>
+			<li Class="CompProperties_Styleable"></li>
+		</comps>
+		<costList>
+			<Plasteel>50</Plasteel>
+			<QING_TraitCopier>50</QING_TraitCopier>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<QING_AdvancedDataLogging>20</QING_AdvancedDataLogging>
+		</costList>
+		<tradeNeverStack>true</tradeNeverStack>
+	</ThingDef>
+</Defs>

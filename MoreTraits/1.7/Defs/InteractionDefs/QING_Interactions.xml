@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<!-- ===================== 毒舌互动 ===================== -->
+	<InteractionDef>
+		<defName>QING_DS_Interaction</defName>
+		<label>毒舌嘲讽</label>
+		<workerClass>QING_Traits.InteractionWorker_DS</workerClass>
+		<symbol>Things/Mote/SpeechSymbols/Insult</symbol>
+		<recipientThought>QING_DS_Taunted</recipientThought>
+		<socialFightBaseChance>0.04</socialFightBaseChance>
+		<logRulesInitiator>
+			<rulesStrings>
+				<li>r_logentry(p=3)-&gt;[INITIATOR_nameDef] 毫不留情地嘲讽了 [RECIPIENT_nameDef] 的 [subjectQING_DS]，让 [RECIPIENT_nameDef] 颜面扫地。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 当着所有人的面嘲笑 [RECIPIENT_nameDef] 的 [targetQING_DS]，让 [RECIPIENT_nameDef] 无地自容。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 用最尖酸刻薄的语言批评了 [RECIPIENT_nameDef] 的 [activityQING_DS]，让周围的人都感到尴尬。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [topicQING_DS] 说得一文不值，完全否定了他们的努力。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [featureQING_DS] 进行了无情的攻击，让 [RECIPIENT_nameDef] 哑口无言。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [abilityQING_DS] 差到极点，建议他们趁早放弃。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 直言 [RECIPIENT_nameDef] 的 [choiceQING_DS] 是他见过最愚蠢的决定。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [habitQING_DS] 当作笑话讲给大家听，引得哄堂大笑。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [achievementQING_DS] 嗤之以鼻，说那根本不算什么成就。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [styleQING_DS] 过时得像出土文物。</li>
+				
+				<!-- 变量定义 -->
+				<li>subjectQING_DS(p=4)-&gt;缺点</li>
+				<li>subjectQING_DS-&gt;弱点</li>
+				<li>subjectQING_DS-&gt;家庭背景</li>
+				<li>subjectQING_DS-&gt;问题</li>
+				<li>subjectQING_DS-&gt;身材</li>
+				<li>subjectQING_DS-&gt;外貌</li>
+				<li>subjectQING_DS-&gt;宠物</li>
+				<li>subjectQING_DS-&gt;坏习惯</li>
+				<li>subjectQING_DS-&gt;[PersonalCharacteristic]</li>
+				
+				<li>targetQING_DS(p=4)-&gt;外貌</li>
+				<li>targetQING_DS-&gt;衣服</li>
+				<li>targetQING_DS-&gt;发型</li>
+				<li>targetQING_DS-&gt;口音</li>
+				<li>targetQING_DS-&gt;走路姿势</li>
+				<li>targetQING_DS-&gt;声音</li>
+				
+				<li>activityQING_DS(p=4)-&gt;工作</li>
+				<li>activityQING_DS-&gt;烹饪</li>
+				<li>activityQING_DS-&gt;农活</li>
+				<li>activityQING_DS-&gt;战斗</li>
+				<li>activityQING_DS-&gt;手工艺</li>
+				<li>activityQING_DS-&gt;研究</li>
+				
+				<li>topicQING_DS(p=4)-&gt;音乐品味</li>
+				<li>topicQING_DS-&gt;读书选择</li>
+				<li>topicQING_DS-&gt;喜欢的食物</li>
+				<li>topicQING_DS-&gt;感情生活</li>
+				<li>topicQING_DS-&gt;未来计划</li>
+				
+				<li>featureQING_DS(p=4)-&gt;幽默感</li>
+				<li>featureQING_DS-&gt;智商</li>
+				<li>featureQING_DS-&gt;社交技巧</li>
+				<li>featureQING_DS-&gt;体力</li>
+				<li>featureQING_DS-&gt;运气</li>
+				
+				<li>abilityQING_DS(p=4)-&gt;战斗技能</li>
+				<li>abilityQING_DS-&gt;烹饪技能</li>
+				<li>abilityQING_DS-&gt;手工艺技能</li>
+				<li>abilityQING_DS-&gt;社交技能</li>
+				<li>abilityQING_DS-&gt;研究技能</li>
+				
+				<li>choiceQING_DS(p=4)-&gt;人生选择</li>
+				<li>choiceQING_DS-&gt;职业选择</li>
+				<li>choiceQING_DS-&gt;感情选择</li>
+				<li>choiceQING_DS-&gt;时尚选择</li>
+				<li>choiceQING_DS-&gt;食物选择</li>
+				
+				<li>habitQING_DS(p=4)-&gt;饮食习惯</li>
+				<li>habitQING_DS-&gt;睡眠习惯</li>
+				<li>habitQING_DS-&gt;工作习惯</li>
+				<li>habitQING_DS-&gt;清洁习惯</li>
+				<li>habitQING_DS-&gt;爱好习惯</li>
+				
+				<li>achievementQING_DS(p=4)-&gt;最近的成就</li>
+				<li>achievementQING_DS-&gt;过去的成就</li>
+				<li>achievementQING_DS-&gt;学术成就</li>
+				<li>achievementQING_DS-&gt;职业成就</li>
+				<li>achievementQING_DS-&gt;个人成就</li>
+				
+				<li>styleQING_DS(p=4)-&gt;时尚感</li>
+				<li>styleQING_DS-&gt;装修风格</li>
+				<li>styleQING_DS-&gt;烹饪风格</li>
+				<li>styleQING_DS-&gt;战斗风格</li>
+				<li>styleQING_DS-&gt;工作风格</li>
+			</rulesStrings>
+		</logRulesInitiator>
+		<logRulesRecipient>
+			<rulesStrings>
+				<li>r_logentry(p=3)-&gt;[INITIATOR_nameDef] 毫不留情地嘲讽了 [RECIPIENT_nameDef] 的 [subjectQING_DS]，让 [RECIPIENT_nameDef] 颜面扫地。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 当着所有人的面嘲笑 [RECIPIENT_nameDef] 的 [targetQING_DS]，让 [RECIPIENT_nameDef] 无地自容。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 用最尖酸刻薄的语言批评了 [RECIPIENT_nameDef] 的 [activityQING_DS]，让周围的人都感到尴尬。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [topicQING_DS] 说得一文不值，完全否定了他们的努力。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [featureQING_DS] 进行了无情的攻击，让 [RECIPIENT_nameDef] 哑口无言。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [abilityQING_DS] 差到极点，建议他们趁早放弃。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 直言 [RECIPIENT_nameDef] 的 [choiceQING_DS] 是他见过最愚蠢的决定。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 把 [RECIPIENT_nameDef] 的 [habitQING_DS] 当作笑话讲给大家听，引得哄堂大笑。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 对 [RECIPIENT_nameDef] 的 [achievementQING_DS] 嗤之以鼻，说那根本不算什么成就。</li>
+				<li>r_logentry-&gt;[INITIATOR_nameDef] 嘲笑 [RECIPIENT_nameDef] 的 [styleQING_DS] 过时得像出土文物。</li>
+				
+				<!-- 变量定义 -->
+				<li>subjectQING_DS(p=4)-&gt;缺点</li>
+				<li>subjectQING_DS-&gt;弱点</li>
+				<li>subjectQING_DS-&gt;家庭背景</li>
+				<li>subjectQING_DS-&gt;问题</li>
+				<li>subjectQING_DS-&gt;身材</li>
+				<li>subjectQING_DS-&gt;外貌</li>
+				<li>subjectQING_DS-&gt;宠物</li>
+				<li>subjectQING_DS-&gt;坏习惯</li>
+				<li>subjectQING_DS-&gt;[PersonalCharacteristic]</li>
+				
+				<li>targetQING_DS(p=4)-&gt;外貌</li>
+				<li>targetQING_DS-&gt;衣服</li>
+				<li>targetQING_DS-&gt;发型</li>
+				<li>targetQING_DS-&gt;口音</li>
+				<li>targetQING_DS-&gt;走路姿势</li>
+				<li>targetQING_DS-&gt;声音</li>
+				
+				<li>activityQING_DS(p=4)-&gt;工作</li>
+				<li>activityQING_DS-&gt;烹饪</li>
+				<li>activityQING_DS-&gt;农活</li>
+				<li>activityQING_DS-&gt;战斗</li>
+				<li>activityQING_DS-&gt;手工艺</li>
+				<li>activityQING_DS-&gt;研究</li>
+				
+				<li>topicQING_DS(p=4)-&gt;音乐品味</li>
+				<li>topicQING_DS-&gt;读书选择</li>
+				<li>topicQING_DS-&gt;喜欢的食物</li>
+				<li>topicQING_DS-&gt;感情生活</li>
+				<li>topicQING_DS-&gt;未来计划</li>
+				
+				<li>featureQING_DS(p=4)-&gt;幽默感</li>
+				<li>featureQING_DS-&gt;智商</li>
+				<li>featureQING_DS-&gt;社交技巧</li>
+				<li>featureQING_DS-&gt;体力</li>
+				<li>featureQING_DS-&gt;运气</li>
+				
+				<li>abilityQING_DS(p=4)-&gt;战斗技能</li>
+				<li>abilityQING_DS-&gt;烹饪技能</li>
+				<li>abilityQING_DS-&gt;手工艺技能</li>
+				<li>abilityQING_DS-&gt;社交技能</li>
+				<li>abilityQING_DS-&gt;研究技能</li>
+				
+				<li>choiceQING_DS(p=4)-&gt;人生选择</li>
+				<li>choiceQING_DS-&gt;职业选择</li>
+				<li>choiceQING_DS-&gt;感情选择</li>
+				<li>choiceQING_DS-&gt;时尚选择</li>
+				<li>choiceQING_DS-&gt;食物选择</li>
+				
+				<li>habitQING_DS(p=4)-&gt;饮食习惯</li>
+				<li>habitQING_DS-&gt;睡眠习惯</li>
+				<li>habitQING_DS-&gt;工作习惯</li>
+				<li>habitQING_DS-&gt;清洁习惯</li>
+				<li>habitQING_DS-&gt;爱好习惯</li>
+				
+				<li>achievementQING_DS(p=4)-&gt;最近的成就</li>
+				<li>achievementQING_DS-&gt;过去的成就</li>
+				<li>achievementQING_DS-&gt;学术成就</li>
+				<li>achievementQING_DS-&gt;职业成就</li>
+				<li>achievementQING_DS-&gt;个人成就</li>
+				
+				<li>styleQING_DS(p=4)-&gt;时尚感</li>
+				<li>styleQING_DS-&gt;装修风格</li>
+				<li>styleQING_DS-&gt;烹饪风格</li>
+				<li>styleQING_DS-&gt;战斗风格</li>
+				<li>styleQING_DS-&gt;工作风格</li>
+			</rulesStrings>
+		</logRulesRecipient>
+	</InteractionDef>
+</Defs>

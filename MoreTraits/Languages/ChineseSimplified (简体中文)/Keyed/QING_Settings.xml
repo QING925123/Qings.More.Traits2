@@ -93,8 +93,6 @@
 	
 	<!-- 特性通知设置 -->
 	<QING_Settings_DisableTraitNotifications>关闭特性通知</QING_Settings_DisableTraitNotifications>
-	<QING_Settings_DisableTraitNotifications_Tooltip>关闭后不再显示来自特性的消息，包括健康状态和技能的自定义消息</QING_Settings_DisableTraitNotifications_Tooltip>
-	<QING_Settings_DisableTraitNotifications_Info>关闭后将不再显示以下消息：\n• 健康状态添加消息 (customHediffAddedMessage)\n• 技能添加消息 (customAddedMessage)\n• 特性持有者提示消息（messageText）</QING_Settings_DisableTraitNotifications_Info>
 	
 	<!-- 特性价格偏移设置 -->
 	<QING_Settings_DisablePriceOffset>取消特性价格偏移</QING_Settings_DisablePriceOffset>

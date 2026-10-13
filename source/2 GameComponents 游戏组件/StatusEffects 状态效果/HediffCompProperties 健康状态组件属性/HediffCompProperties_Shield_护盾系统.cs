@@ -48,7 +48,15 @@ namespace QING_Traits
         public bool enableConsumption = false;
         /// <summary>消耗类型：使用枚举替代字符串，提供类型安全</summary>
         public ShieldResourceType consumptionType = ShieldResourceType.Food;
-        /// <summary>被击中时的消耗值（百分比）</summary>
+        /// <summary>
+        /// 被击中时的消耗值（百分比）
+        ///
+        /// 生效条件：enableConsumption = true 且本值 &gt; 0。
+        /// 触发时机：每次护盾成功吸收伤害时（含护盾被击破的那一次），
+        ///           由 HediffComp_Shield.ConsumeHitResource() 扣除。
+        /// 注意：资源不足时**不会**阻止护盾吸收伤害，只是扣不动而已
+        ///       （与恢复期的「资源不足则不充能」是两套独立规则）。
+        /// </summary>
         public float hitConsumptionAmount = 1f;
         /// <summary>资源消耗速度（每秒）：控制护盾恢复时的资源消耗速率</summary>
         public float resourceConsumptionSpeed = 1f;

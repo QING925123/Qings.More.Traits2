@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_GX</defName>
+		<degreeDatas>
+			<li>
+				<label>寡信</label>
+				<description>{PAWN_nameDef}的信仰就像沙丘上的足迹，每次潮水都会抹去重来。昨天还虔诚跪拜的神像，今天可能就被{PAWN_pronoun}踢到角落——这种精神上的漂泊，让{PAWN_nameDef}成为所有传教士最容易得手的猎物。\n\n&lt;color=#00FF00&gt; - 「仪轨」改变信仰获得高额心情加成&lt;/color&gt;</description>
+				<statFactors>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">2</CertaintyLossFactor>
+					<!-- 信仰动摇速度 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<ritualEffects>
+					<li>
+						<cooldownTicks>-1</cooldownTicks>
+						<rewards>
+							<!-- 奖励1：+60心情，持续3天，"新的信仰" -->
+							<li>
+								<rewardType>Mood</rewardType>
+								<target>Self</target>
+								<thoughtDef>QING_Thought_NewFaith</thoughtDef>
+								<moodDurationDays>3</moodDurationDays>
+							</li>
+							<!-- 奖励2：变更自己的文化，重置为50%认同度 -->
+							<li>
+								<rewardType>Custom</rewardType>
+								<customEffectId>QING_ConvertToRitualIdeo</customEffectId>
+							</li>
+						</rewards>
+						<messageText>在经历了与内心漫长的拉锯后，{PAWN_nameDef}终于为{PAWN_pronoun}那漂泊的信仰找到了新的起点。</messageText>
+						<messageType>Positive</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_XYR</defName>
+		<degreeDatas>
+			<li>
+				<label>幸运儿</label>
+				<description>[PAWN_nameDef]就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在[PAWN_nameDef]身上了。\n\n&lt;color=#00FF00&gt; - 「仪轨」获得200白银&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>1</PawnBeauty>
+					<!--魅力-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitRitualEffectExtension">
+				<enableRitualEffects>true</enableRitualEffects>
+				<!-- 无冷却限制（每次仪式都触发） -->
+				<globalCooldownTicks>-1</globalCooldownTicks>
+				<ritualEffects>
+					<li>
+						<!-- 不限制仪式类型 -->
+						<cooldownTicks>-1</cooldownTicks>
+						<rewards>
+							<li>
+								<rewardType>SpawnItem</rewardType>
+								<thingDef>Silver</thingDef>
+								<stackCount>200</stackCount>
+								<spawnPosition>NearTraitHolder</spawnPosition>
+							</li>
+						</rewards>
+						<messageText>在仪式散场后，{PAWN_pronoun}神奇的在角落发现了一些银币。</messageText>
+						<messageType>Neutral</messageType>
+					</li>
+				</ritualEffects>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+
+	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">
+		<defName>QING_WXZ</defName>
+		<degreeDatas>
+			<li>
+				<label>无信者</label>
+				<description>{PAWN_nameDef}的内心没有真正属于自己的信仰。每隔数日，{PAWN_pronoun}就会下意识地观察周围人信仰什么——然后默默将自己的文化调整成跟大部分人一样。这种精神上的随波逐流让{PAWN_nameDef}永远无法真正坚定地站在任何立场上。\n\n&lt;color=#00FF00&gt; - 每5天自动将文化转变为殖民地主流文化。&lt;/color&gt;</description>
+				<skillGains>
+					<Social>1</Social>
+				</skillGains>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

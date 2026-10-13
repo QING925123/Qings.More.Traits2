@@ -633,6 +633,33 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 被击中时扣除资源（P0 修复：让 Props.hitConsumptionAmount 真正生效）
+        ///
+        /// 背景：
+        ///   hitConsumptionAmount 此前是一个**从未被读取的死字段** ——
+        ///   属性定义、XML 文档、配置示例都写了「被击中时的消耗值」，但没有任何代码调用它，
+        ///   被击中时完全不扣资源，全套消耗资源只发生在充能阶段。属于文档承诺与实现脱节。
+        ///
+        /// 设计取舍：
+        /// · 资源不足时不阻止吸收伤害，只是扣不动（用 ConsumeResource 的返回值忽略即可）。
+        ///   理由：护盾的「能不能扛」由能量值决定，「扣不扣得动资源」由恢复期决定；
+        ///   若让资源不足直接导致护盾失效，会把现有护盾的强度悄悄砍掉一大截，
+        ///   而这两个护盾 Def 里 hitConsumptionAmount 都配着 2.0，属于平衡敏感改动。
+        /// · 失败时静默跳过，不打日志：受击是高频事件，日志会刷屏。
+        /// · 对条件型策略（Outdoors/Indoors/Beauty）本调用是无害的：
+        ///   它们的 ConsumeResource 不扣除任何资源，只返回条件判定结果。
+        /// </summary>
+        private void ConsumeHitResource()
+        {
+            // 防御性空值检查：未启用消耗系统、或配置为 0/负值时不消耗
+            if (Props == null || !Props.enableConsumption) return;
+            if (Props.hitConsumptionAmount <= 0f) return;
+
+            // amount 的单位是「百分比」，与 Props.hitConsumptionAmount 的定义一致
+            ConsumeResource(Props.hitConsumptionAmount);
+        }
+
+        /// <summary>
         /// 尝试吸收伤害
         /// </summary>
         /// <param name="damageInfo">伤害信息</param>
@@ -664,6 +691,9 @@ namespace QING_Traits
                 // 显示受击视觉效果
                 ShowAbsorbEffect();
 
+                // 被击中时额外扣除资源（未启用消耗系统或消耗值为 0 时为空操作）
+                ConsumeHitResource();
+
                 return true;
             }
             else
@@ -687,6 +717,9 @@ namespace QING_Traits
 
                 // 触发破裂奖励效果（向前兼容：未配置 onBreakRewards 则直接返回，不执行任何操作）
                 OnShieldBroken();
+
+                // 被击破的那一次同样算「被击中」，一并扣除资源
+                ConsumeHitResource();
 
                 return true;
             }

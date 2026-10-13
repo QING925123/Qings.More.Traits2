@@ -1263,7 +1263,7 @@
 				<label>超视距</label>
 				<description>殖民地里有人开玩笑说，{PAWN_nameDef}的子弹是用来送信的，不是用来杀人的。但没人能否认，被{PAWN_pronoun}盯上真的很烦——那种“你打不着我，但我一直在打你”的无力感，足以让最冷静的袭击者暴跳如雷。</description>
 				<statFactors>
-					<QING_RangedWeaponDamageFactor>0.4</QING_RangedWeaponDamageFactor>
+					<QING_RangedWeaponDamageFactor>0.35</QING_RangedWeaponDamageFactor>
 					<!-- 远程武器伤害倍率 -->
 					<QING_WeaponRangeFactor>2</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->

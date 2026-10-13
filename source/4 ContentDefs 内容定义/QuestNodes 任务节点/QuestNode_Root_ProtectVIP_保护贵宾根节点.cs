@@ -84,6 +84,18 @@ namespace QING_Traits
         /// </summary>
         public int rewardCount = 1;
 
+        /// <summary>
+        /// 敌袭整体点数倍率：每波实际点数 = slate["points"]（叙事者威胁点数）× 本倍率 × 队伍 pointsFactor。
+        /// 用于把本任务整体强度提升到 4 星以上（XML 可配，默认 1.5）。
+        /// </summary>
+        public float pointMultiplier = 1.5f;
+
+        /// <summary>
+        /// 实际触发的波次数：从 waveTeams 池中随机抽取的「互不相同」队伍数量（XML 可配，默认 2）。
+        /// 抽取数量会被限制在 1 ~ 池内有效队伍数之间。
+        /// </summary>
+        public int waveCount = 2;
+
         protected override bool TestRunInt(Slate slate)
         {
             // 需要一张玩家所在地图，且必须已选好敌对派系，否则任务不生成
@@ -180,11 +192,11 @@ namespace QING_Traits
             quest.End(QuestEndOutcome.Fail, 0, null, interactions.outSignalLast_Arrested, QuestPart.SignalListenMode.OngoingOnly, false, false);
             quest.End(QuestEndOutcome.Fail, 0, null, interactions.outSignalLast_Banished, QuestPart.SignalListenMode.OngoingOnly, false, false);
 
-            // ---------- 6. 固定波次敌袭 ----------
-            RegisterWaves(quest, slate, map, enemy, visitorFaction, vip);
+            // ---------- 6. 波次敌袭（从队伍池随机抽取 waveCount 波，互不相同） ----------
+            string allWavesDefeatedSignal = RegisterWaves(quest, slate, map, enemy, visitorFaction, vip);
 
-            // ---------- 7. 暂住到期：加入判定 ----------
-            RegisterDeparture(quest, map, vip, interactions, stayTicks);
+            // ---------- 7. 结算：暂住到期 或 两波敌人全部被击溃（二者任一先到即结算） ----------
+            RegisterDeparture(quest, map, vip, interactions, stayTicks, allWavesDefeatedSignal);
 
             // ---------- 8. 写入 slate 供任务描述/名称规则引用 ----------
             slate.Set("vip", vip);
@@ -289,16 +301,57 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 注册固定波次敌袭。
-        /// 第 1 波在「任务开始 + 首波延迟」后触发，之后每波在上波完成信号 + 间隔后触发。
-        /// 每波生成敌人在生成期完成（含特性与武器施加），运行时由 PawnsArrive 边缘走入并由
-        /// AssaultColony 建立进攻 Lord。
+        /// 从 waveTeams 池中随机抽取「互不相同」的若干队伍。
+        /// 抽取数量 = waveCount，并会被限制在 1 ~ 池内有效队伍数之间；
+        /// 随机走 MPSafeRandom（context 带 index），保证联机同步且各次抽取不退化。
         /// </summary>
-        private void RegisterWaves(Quest quest, Slate slate, Map map, Faction enemy, Faction visitor, Pawn vip)
+        private List<QING_GuardTeamDef> SelectWaveTeams(int count)
         {
-            if (waveTeams.NullOrEmpty())
+            List<QING_GuardTeamDef> pool = waveTeams == null
+                ? new List<QING_GuardTeamDef>()
+                : waveTeams.Where(t => t != null).ToList();
+            List<QING_GuardTeamDef> result = new List<QING_GuardTeamDef>();
+
+            if (pool.Count == 0)
             {
-                return;
+                return result;
+            }
+
+            // 数量钳制：至少 1 波，至多不超过池内队伍数
+            if (count < 1)
+            {
+                count = 1;
+            }
+            if (count > pool.Count)
+            {
+                count = pool.Count;
+            }
+
+            // 逐次抽走一个元素，保证抽取结果互不相同
+            for (int i = 0; i < count && pool.Count > 0; i++)
+            {
+                int idx = MPSafeRandom.Range(0, pool.Count, null, "ProtectVIP_WaveSelect", i);
+                result.Add(pool[idx]);
+                pool.RemoveAt(idx);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 注册波次敌袭（从队伍池随机抽取 waveCount 波，互不相同）。
+        /// 第 1 波在「任务开始 + 首波延迟」后触发，之后每波在上波完成信号 + 间隔后触发。
+        /// 每波生成敌人在生成期完成（含特性与武器施加），运行时由 PawnsArrive 到达并由
+        /// raidStrategy 建立对应进攻 Lord。
+        ///
+        /// 返回值：当所有已注册波次全部被击溃时触发的「全灭信号」；无有效波次时返回 null。
+        /// </summary>
+        private string RegisterWaves(Quest quest, Slate slate, Map map, Faction enemy, Faction visitor, Pawn vip)
+        {
+            // 从池中随机抽取本局实际出场的队伍
+            List<QING_GuardTeamDef> selectedTeams = SelectWaveTeams(waveCount);
+            if (selectedTeams.NullOrEmpty())
+            {
+                return null;
             }
 
             float basePoints = slate.Get<float>("points", 0f, false);
@@ -306,23 +359,25 @@ namespace QING_Traits
             {
                 basePoints = 350f;
             }
+            // 应用任务整体强度倍率，把本任务提升到 4 星以上（XML 可配）
+            float multiplier = pointMultiplier > 0f ? pointMultiplier : 1f;
+            basePoints *= multiplier;
 
             // 生成期收集每波预览（兵种构成 + 到达方式），循环结束后写入任务描述规则
             List<string> waveDescriptions = new List<string>();
+            // 各波的「击溃信号」，用于后续 PassAll 汇总为「全灭信号」
+            List<string> defeatedSignals = new List<string>();
 
             string previousComplete = null;
-            for (int i = 0; i < waveTeams.Count; i++)
+            for (int i = 0; i < selectedTeams.Count; i++)
             {
-                QING_GuardTeamDef team = waveTeams[i];
-                if (team == null)
-                {
-                    continue;
-                }
-
+                QING_GuardTeamDef team = selectedTeams[i];
                 int waveIndex = i;
                 IntRange delayRange = (i == 0) ? firstWaveDelayDays : waveIntervalDays;
                 int delayTicks = MPSafeRandom.RangeInclusive(delayRange.min, delayRange.max, null, "ProtectVIP_WaveDelay", waveIndex) * 60000;
                 string completeSignal = QuestGen.GenerateNewSignal("ProtectVIP_WaveComplete" + waveIndex, true);
+                string defeatedSignal = QuestGen.GenerateNewSignal("ProtectVIP_WaveDefeated" + waveIndex, true);
+                defeatedSignals.Add(defeatedSignal);
 
                 // 首波延迟写入 slate，供任务描述中的「追兵将在 X 后抵达」引用
                 if (i == 0)
@@ -335,26 +390,40 @@ namespace QING_Traits
                     delegate
                     {
                         List<Pawn> wavePawns = GenerateWavePawns(quest, team, enemy, map, basePoints, waveIndex);
+
+                        // 无论本波是否生成了敌人，都登记「击溃检测」：
+                        // 空列表会在启用后的第一个 tick 立即判定为已击溃，
+                        // 从而不阻塞「所有波次被击溃 → 提前结算」的汇总信号。
+                        quest.AddPart(new QuestPart_PawnsAllGone
+                        {
+                            inSignalEnable = completeSignal,
+                            pawns = wavePawns ?? new List<Pawn>(),
+                            outSignalsCompleted = new List<string> { defeatedSignal },
+                            signalListenMode = QuestPart.SignalListenMode.OngoingOnly
+                        });
+
                         if (wavePawns.NullOrEmpty())
                         {
-                            LogUtil.Warning($"[QING贵宾任务] 第 {waveIndex + 1} 波未生成任何敌人，跳过该波。");
+                            LogUtil.Warning($"[QING贵宾任务] 第 {waveIndex + 1} 波未生成任何敌人，跳过该波的抵达与建 Lord。");
                             return;
                         }
 
                         // 到达方式可配：中心空投 / 边缘空投 / 走入等，均由原版到达方式 worker 处理
                         PawnsArrivalModeDef arrival = team.arrivalMode ?? PawnsArrivalModeDefOf.EdgeWalkIn;
+                        // sendStandardLetter 传 false：原版 PawnsArrive 的标准信会调用 GenLabel.ThingsLabel，
+                        // 其按市场价值排序时会触发 QuestUtility.GetWorkDisabledQuestPart 的空引用异常；
+                        // 本任务改由 QuestPart_MakeRaidLord 自行发送「红色威胁信」（LetterDefOf.ThreatBig）。
                         quest.PawnsArrive(wavePawns, null, map.Parent, arrival, false, null,
-                            "QING_QuestProtectVIP_WaveLabel".Translate(),
-                            "QING_QuestProtectVIP_WaveText".Translate(enemy.Named("FACTION"), vip.Named("PAWN")),
-                            null, null, false, false, true);
+                            null, null, null, null, false, false, false);
 
-                        // 建 Lord 必须晚于 PawnsArrive（保证敌人已在地图上）；
+                        // 建 Lord 与发送威胁信均由该部件在「本波完成信号」触发时完成；
                         // raidStrategy 决定冲锋/破墙/工兵等，留空则回退普通冲锋
                         quest.AddPart(new QuestPart_MakeRaidLord
                         {
                             inSignal = completeSignal,
                             mapParent = map.Parent,
                             faction = enemy,
+                            vip = vip,
                             pawns = wavePawns,
                             raidStrategy = team.raidStrategy,
                             arrivalMode = arrival,
@@ -391,6 +460,21 @@ namespace QING_Traits
             {
                 new Rule_String("QING_guardPreview", previewSb.ToString())
             });
+
+            // 汇总：所有已注册波次全部收到「击溃信号」后，发出「全灭信号」
+            // （QuestPart_PassAll：需集齐全部 inSignals 才触发，且只会触发一次）
+            if (defeatedSignals.Count == 0)
+            {
+                return null;
+            }
+            string allWavesDefeatedSignal = QuestGen.GenerateNewSignal("ProtectVIP_AllWavesDefeated", true);
+            quest.AddPart(new QuestPart_PassAll
+            {
+                inSignals = defeatedSignals,
+                outSignal = allWavesDefeatedSignal,
+                signalListenMode = QuestPart.SignalListenMode.OngoingOnly
+            });
+            return allWavesDefeatedSignal;
         }
 
         /// <summary>
@@ -436,9 +520,14 @@ namespace QING_Traits
                     faction = enemy,
                     tile = map.Tile,
                     points = basePoints * team.pointsFactor,
-                    generateFightersOnly = true,
-                    // 传入袭击策略，使兵种组按策略生成对应兵种（如破墙者、工兵）
-                    raidStrategy = team.raidStrategy
+                    generateFightersOnly = true
+                    // 【刻意不传 raidStrategy】
+                    // 原版 PawnGroupKindWorker_Normal 一旦收到 raidStrategy，就会把
+                    // raidStrategy.Worker.CanUsePawn 当作「生成后校验器」塞进 PawnGenerationRequest；
+                    // 而工兵等策略的 CanUsePawn 要求首个兵种必须是「好工兵」，否则同一兵种会被
+                    // PawnGenerator 重试 120 次，刷出「Could not generate a pawn after 70/100 tries」错误。
+                    // 本任务的袭击方式由 QuestPart_MakeRaidLord 在运行时调用
+                    // raidStrategy.Worker.MakeLords 施加，生成阶段无需再做策略过滤，故此处留空。
                 };
                 foreach (Pawn p in PawnGroupMakerUtility.GeneratePawns(parms, true))
                 {
@@ -471,14 +560,32 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 注册「暂住到期」的加入判定：
-        /// 生成期掷一次 joinChance，命中的分支被烘焙进任务部件；
-        /// · 加入：直接转为玩家阵营 + 成功信 + 任务成功；
-        /// · 拒绝：致谢信 + 离开地图，并在其离图后（触发 LeftMapAllHealthy）空投谢礼。
+        /// 注册结算分支（加入 / 离开），含两个触发源：
+        ///   触发源一：暂住到期（stayTicks 计时器，纯延时，不再内嵌分支）；
+        ///   触发源二：所有波次敌人全部被击溃（allWavesDefeatedSignal，可能为 null）。
+        /// 二者任一先到即执行「加入 / 离开」分支——
+        ///   · 加入：转为玩家阵营 + 成功信 + 任务成功；
+        ///   · 拒绝：致谢信 + 离开地图，离图后空投谢礼，并在谢礼空投后结算为成功。
+        /// joinChance 在生成期掷出并烘焙，两条触发源共用同一结果；
+        /// 首次结算后任务转入 Ended，第二次信号因部件为 OngoingOnly 而被自动忽略，不会重复结算。
         /// </summary>
-        private void RegisterDeparture(Quest quest, Map map, Pawn vip, QuestPart_RefugeeInteractions interactions, int stayTicks)
+        private void RegisterDeparture(Quest quest, Map map, Pawn vip, QuestPart_RefugeeInteractions interactions,
+            int stayTicks, string allWavesDefeatedSignal)
         {
-            quest.Delay(stayTicks,
+            // 触发源一：暂住到期。纯计时器（inner 传 null），完成时发出 stayCompleteSignal
+            string stayCompleteSignal = QuestGen.GenerateNewSignal("ProtectVIP_StayComplete", true);
+            quest.Delay(stayTicks, null, null, null, stayCompleteSignal, false, null, null, false,
+                "QING_QuestProtectVIP_Delay".Translate(), "QING_QuestProtectVIP_DelayTip".Translate(),
+                "ProtectVIP_Stay", false, QuestPart.SignalListenMode.OngoingOnly, false);
+
+            // 汇合触发源：SignalPassAny（或门）——任一信号命中即执行下方分支
+            List<string> triggers = new List<string> { stayCompleteSignal };
+            if (!allWavesDefeatedSignal.NullOrEmpty())
+            {
+                triggers.Add(allWavesDefeatedSignal);
+            }
+
+            quest.SignalPassAny(
                 delegate
                 {
                     if (MPSafeRandom.Chance(joinChance, vip, "ProtectVIP_Join"))
@@ -515,11 +622,17 @@ namespace QING_Traits
                                     Faction.OfPlayer);
                             }, interactions.outSignalLast_LeftMapAllHealthy, null);
                         }
+
+                        // 【方案 A】离开分支补结算：贵宾真正离图（LeftMapAllHealthy，谢礼已空投）后
+                        // 任务成功结束。修复此前「贵宾拒绝加入后任务永不结算、长期挂在任务栏」的问题，
+                        // 也让「两波被击溃 → 提前结算」在拒绝分支同样可见。
+                        // 该结算部件与谢礼部件同绑 LeftMapAllHealthy；谢礼的 SignalPass 先注册，
+                        // 故同一信号内先空投谢礼、后结算任务。
+                        quest.End(QuestEndOutcome.Success, 0, null, interactions.outSignalLast_LeftMapAllHealthy,
+                            QuestPart.SignalListenMode.OngoingOnly, true, false);
                     }
                 },
-                null, null, null, false, null, null, false,
-                "QING_QuestProtectVIP_Delay".Translate(), "QING_QuestProtectVIP_DelayTip".Translate(),
-                "ProtectVIP_Stay", false, QuestPart.SignalListenMode.OngoingOnly, false);
+                triggers, null);
         }
     }
 }

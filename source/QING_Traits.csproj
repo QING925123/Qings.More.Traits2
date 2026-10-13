@@ -1,89 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<!--
+  QING_Traits（青的更多特性2）编译工程
+  ═══════════════════════════════════════════════════════════════
+  【目标平台】RimWorld 1.7（WaylithCLR / .NET 10）
+
+  1.7 起官方以自研 WaylithCLR（基于 CoreCLR）取代 Mono，
+  原版程序集 Assembly-CSharp 亦改为 net10.0 目标框架，
+  并以 UnityStubs.dll 作为 UnityEngine 的兼容桩。
+  因此本项目自 1.7 起改用 SDK 风格 net10.0 工程。
+
+  1.6 时代的 net472 工程完整备份见：QING_Traits.csproj.net472.bak
+  ═══════════════════════════════════════════════════════════════
+  【编译引用取材】..\参考文档\gamedll_1.7\
+    Assembly-CSharp.dll  1.7.9782.27799  原版主程序集
+    UnityStubs.dll       1.0.0.0         1.7 的 UnityEngine 兼容桩
+    0Harmony.dll         3.0.0.0         Harmony 库
+    RimWorld.dll         1.0.0.0         游戏入口程序集
+    Waylith.dll          1.0.0.0         1.7 自研引擎（UnityStubs 的运行时实现）
+
+  【与 1.6 工程的三点差异】
+    1. 1.7 已移除 Assembly-CSharp-firstpass.dll，本工程不再引用它。
+    2. 1.7 把 UnityEngine 各模块（CoreModule / IMGUIModule /
+       TextRenderingModule / UI / UIModule / AnimationModule /
+       AudioModule / PhysicsModule）统一并入 UnityStubs.dll，
+       故原先 8 个 UnityEngine.* 引用精简为 1 个 UnityStubs。
+    3. .NET 10 的 System.* 引用由 SDK 自动提供，无需再显式声明
+       （1.6 工程需要从 gamedll 引入整套 System 家族）。
+  ═══════════════════════════════════════════════════════════════
+-->
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
     <LangVersion>12.0</LangVersion>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567891}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>QING_Traits</RootNamespace>
     <AssemblyName>QING_Traits</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+
+    <!-- 编译文件清单由下方 ItemGroup 显式声明（与 1.6 时代逐条一致），
+         不用 SDK 默认通配符，避免误纳入未登记的文件。 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <!-- Properties\AssemblyInfo.cs 已显式编译，禁止 SDK 再自动生成一份，
+         否则会重复定义程序集特性（CS0579）。 -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- 保持输出路径为 bin\Release\QING_Traits.dll（不追加 net10.0 子目录），
+         这样 deploy.ps1 中的复制路径无需改动。 -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>..\参考文档\gamedll\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+    <!-- 1.7 编译引用（详见文件头注释） -->
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\参考文档\gamedll\Assembly-CSharp.dll</HintPath>
+      <HintPath>..\参考文档\gamedll_1.7\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>..\参考文档\gamedll\Assembly-CSharp-firstpass.dll</HintPath>
+    <Reference Include="UnityStubs">
+      <HintPath>..\参考文档\gamedll_1.7\UnityStubs.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.CoreModule.dll</HintPath>
+    <Reference Include="0Harmony">
+      <HintPath>..\参考文档\gamedll_1.7\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityEngine.IMGUIModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.IMGUIModule.dll</HintPath>
+    <Reference Include="RimWorld">
+      <HintPath>..\参考文档\gamedll_1.7\RimWorld.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.TextRenderingModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>..\参考文档\gamedll\UnityEngine.UI.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.UIModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.AnimationModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.AnimationModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.AudioModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.AudioModule.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>..\参考文档\gamedll\UnityEngine.PhysicsModule.dll</HintPath>
+    <Reference Include="Waylith">
+      <HintPath>..\参考文档\gamedll_1.7\Waylith.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
@@ -428,6 +421,7 @@
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_HideInUI_内部状态隐藏.cs" />
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_LevelStageFormula_层级公式扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_MechCharger_充电站兼容.cs" />
+    <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_QING_ActionLock_行为锁.cs" />
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitAbility_特性能力扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitAttackEffect_特性攻击效果.cs" />
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitHediffImmunity_特性健康状态免疫.cs" />
@@ -491,6 +485,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_行为锁_征召.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
@@ -501,6 +496,7 @@
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QING_GuardTeamDef_护卫队伍配置.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_Root_ProtectVIP_保护贵宾根节点.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_MakeRaidLord_按策略建袭击Lord.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_PawnsAllGone_全波次击溃检测.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- SiteGenSteps 地图生成步骤（任务阵地） -->
@@ -652,6 +648,7 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Utilities 工具类 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="1 Utils 工具\Common 通用\ActionLockUtility_行为锁工具.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\AbilityUtility_技能工具.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\AcidErosionUtility_酸蚀工具.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\BuildingLinkUtility_建筑联动工具.cs" />
@@ -687,5 +684,4 @@
     <Compile Include="5 UI 界面\Windows 窗口\Window_GlossaryBook_词条手册窗口.cs" />
 
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

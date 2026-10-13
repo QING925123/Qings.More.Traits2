@@ -219,6 +219,7 @@
 			<li>QING_BMTZ</li>
 			<li>QING_TB</li>
 			<li>QING_WTZ</li>
+			<li>QING_FT</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_MYGZ</li>
@@ -238,6 +239,7 @@
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WHXM</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_XP</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_BYWC</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_SS</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTBS</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SZJP</li>

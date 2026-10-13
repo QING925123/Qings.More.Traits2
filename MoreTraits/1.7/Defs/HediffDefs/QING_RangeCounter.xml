@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+================================================================================
+    HediffCompProperties_QING_RangeCounter 通用范围计数组件 配置速查
+================================================================================
+
+周期性统计宿主周围指定类型目标的数量，驱动「层级」和「通用奖励」两种输出。
+每个条目独立统计/独立节流/独立触发。
+
+【目标类型 targetType】（单一类型，多类目标请配置多个 <li> 条目）
+  Corpses      — 尸体（高效走 listerThings）
+  Enemies      — 敌人（敌对派系且存活）
+  Prisoners    — 囚犯（殖民地囚犯）
+  Colonists    — 殖民者（自由殖民者）
+  Allies       — 盟友（非敌对非囚犯）
+  AllPawns     — 所有存活Pawn
+
+【层级模式 levelMode】（二选一，宿主类型决定）
+  SeveritySync — severity 直接同步数量，靠 HediffDef.stages.minSeverity 生效（尸王式）
+  LevelStack   — 宿主须为 Hediff_QING_Level（hediffClass 填 QING_Traits.Hediff_QING_Level），
+                 达标向目标层数爬升，不达标逐层衰减
+
+【达标判定】
+  minCount     int   数量 &gt;= 此值视为达标 [1]
+  maxCount     int   数量封顶（0=不限）[0]
+
+【SeveritySync 专用参数】
+  severityPerCount     float  每个目标折算的严重度 [1]
+  idleSeverity         float  不达标时的保底严重度（防 Hediff 因 severity&lt;=0 被移除）[0.01]
+  severityDownPerCheck float  每次检查 severity 的最大降幅（渐进衰减）
+                             0 = 立即归零（旧行为）；&gt;0 = 逐级回落，如 1 = 每次最多 -1
+                             上升不受此限制，保证响应灵敏
+
+【跃迁奖励】（沿触发，只触发一次）
+  activeRewards List(TraitRewardConfig)  未达标→达标 时执行
+  lostRewards   List(TraitRewardConfig)  达标→未达标 时执行
+  messageKey    string  跃迁消息翻译Key（空=不发）
+
+【加成模式】（三选一，由 HediffDef 的 stages / modExtensions 决定，UI 会分别渲染）
+  阶梯模式   — 配多个 stage，用 minSeverity 分档。UI 只显示「阶段 当前 / 总数（档名）」进度。
+               想封顶就用它（末档之后不再有额外加成，如范例一最高五级）。
+  线性模式   — 只配 1 个 stage 并开启 multiplyStatChangesBySeverity。
+               数值随 severity 线性缩放：statOffsets 相乘、statFactors 按 1−(1−值)×severity，
+               等价于「每个目标固定增量」，无上限。UI 只显示当前累计加成。
+  连续曲线   — hediffClass 填 QING_Traits.Hediff_QING_SeverityContinuous，
+               并挂 ModExtension_QING_ContinuousStage。运行时按曲线公式算 Stage，
+               平滑且可分属性配曲线；capacity + unitValue/unitCount 即为无上限递减（见范例二）。
+
+────────────────────────────────────────────────────────────────────────────────
+  范例一：尸王·死域（SeveritySync + 阶梯封顶）—— 尸体越多战力越强，最高五级
+────────────────────────────────────────────────────────────────────────────────
+  HediffWithComps 普通状态，severity=尸体数（每具 1 点，渐进衰减 1/次检查）；
+  stages.minSeverity 用 0/5/10/15/20 分五档，「每 5 具尸体升一级」，
+  maxSeverity=25 封顶；每级 -3% 承伤 / +5% 近战 / +0.05 移速。
+
+────────────────────────────────────────────────────────────────────────────────
+  范例二：尸王·骸御（SeveritySync + 连续曲线）—— 每3具尸体+1%意识，无上限递减
+────────────────────────────────────────────────────────────────────────────────
+  Hediff_QING_SeverityContinuous 严重度连续状态，不走层级机制；
+  通过 ModExtension_QING_ContinuousStage 的 capacity + unitValue/unitCount 输出 capMods
+  （意识是 PawnCapacity，原版只能经 capMods 修改），曲线取平方根：无上限但收益递减。
+
+────────────────────────────────────────────────────────────────────────────────
+  范例三：同袍·援护（Allies + 线性模式）—— 盟友越多加成越强，无上限、每目标固定增量
+────────────────────────────────────────────────────────────────────────────────
+  HediffWithComps 普通状态，severity = 范围内盟友数（每个 1 点）；
+  只配 1 个 stage 并开启 multiplyStatChangesBySeverity → stat 值随 severity 线性缩放，
+  等价于「每个目标固定增量」且没有封顶。UI 只显示当前累计加成。
+  想封顶请改用范例一的阶梯模式。
+
+────────────────────────────────────────────────────────────────────────────────
+  范例四：威压·惧影（Enemies + LevelStack 层级模式）—— 敌人越多层数越高，不达标逐层衰减
+────────────────────────────────────────────────────────────────────────────────
+  宿主 Hediff_QING_Level，由本组件把「敌人数量」换算成层数：
+    levelPerCount        每 2 个敌人 = 1 层
+    levelUpPerCheck      单次检查最多爬升 1 层（爬升平滑，不会瞬间跳满）
+    levelDownPerCheck    单次检查最多衰减 1 层（敌人离开后逐层消退）
+  minSeverity = 1 是关键：它是 ChangeLevel 的层数下限，防止层数归 0 时 Hediff 被
+  ShouldRemove 自动移除（组件会随之消失，再也无法计数）。
+  这类状态不含计时器，完全靠「目标在不在范围内」自然涨落。
+
+────────────────────────────────────────────────────────────────────────────────
+  范例五：军阵·号令（Colonists + 跃迁奖励）—— 达标/失去时执行通用奖励并发消息
+────────────────────────────────────────────────────────────────────────────────
+  演示 activeRewards（未达标→达标）与 messageKey / messageType 的用法；
+  lostRewards（达标→未达标）结构完全相同，本范例中留了注释示例。
+  注意：messageKey 在「达标」与「失去」两个方向都会发送，文案请写成中性描述。
+
+【关键注意事项】
+  · 一个 Hediff 建议只配 1 个条目驱动层级：多个条目的 SeveritySync 会互相覆盖 severity，
+    LevelStack 也会互相拉扯层数（本 tick 最后处理的条目获胜）。
+  · targetType 每条只统计单一类型；要同时统计多种目标，请拆成多个 Hediff 分别统计。
+  · checkIntervalTicks 越小越灵敏但越费性能：尸体类 250（4 秒）足够，敌人/盟友类 60~120。
+  · 界面显示的计数来自 cachedCounts 缓存，与达标判定用的实时扫描结果一致，无需额外配置。
+================================================================================
+-->
+<Defs>
+	<HediffDef>
+		<defName>QING_Hediff_LoneArmy</defName>
+		<label>孤军</label>
+		<description>敌意如潮水，我亦如洪流。\n\n&lt;color=#00FF00&gt;10格范围内，每3名敌人提升一个等级。&lt;/color&gt;</description>
+		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
+		<defaultLabelColor>(0.85, 0.4, 0.4)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>1</minSeverity>
+		<maxSeverity>6</maxSeverity>
+		<levelIsQuantity>true</levelIsQuantity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_RangeCounter">
+				<entries>
+					<li>
+						<targetType>Enemies</targetType>
+						<radius>10</radius>
+						<checkIntervalTicks>120</checkIntervalTicks>
+						<levelMode>LevelStack</levelMode>
+						<levelPerCount>3</levelPerCount>
+						<levelUpPerCheck>1</levelUpPerCheck>
+						<levelDownPerCheck>1</levelDownPerCheck>
+						<minCount>1</minCount>
+						<maxCount>18</maxCount>
+					</li>
+				</entries>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>1</minSeverity>
+				<label>战意昂扬·Ⅰ</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.04</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.04</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.04</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>2</minSeverity>
+				<label>战意昂扬·Ⅱ</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.08</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.08</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.08</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>3</minSeverity>
+				<label>战意昂扬·Ⅲ</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.12</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.12</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.12</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>4</minSeverity>
+				<label>战意昂扬·Ⅳ</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.16</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.16</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.16</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>5</minSeverity>
+				<label>战意昂扬·Ⅴ</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.20</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.20</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.20</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>6</minSeverity>
+				<label>战意昂扬·Ⅵ（满）</label>
+				<statOffsets>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.24</MeleeDamageFactor>
+					<!--近战伤害系数-->
+					<IncomingDamageFactor>-0.24</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<MentalBreakThreshold>-0.24</MentalBreakThreshold>
+					<!-- 崩溃临界值 -->
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_SoulFerry</defName>
+		<label>灵魂摆渡</label>
+		<description>“敬奉死亡，以命为殇”\n\n&lt;color=#00FF00&gt;30格范围内，每1个尸体提升1%意识，逐个递减。&lt;/color&gt;</description>
+		<hediffClass>QING_Traits.Hediff_QING_SeverityContinuous</hediffClass>
+		<defaultLabelColor>(0.75, 0.85, 0.6)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_RangeCounter">
+				<entries>
+					<li>
+						<targetType>Corpses</targetType>
+						<radius>30</radius>
+						<checkIntervalTicks>250</checkIntervalTicks>
+						<levelMode>SeveritySync</levelMode>
+						<severityPerCount>1</severityPerCount>
+						<minCount>1</minCount>
+						<severityDownPerCheck>1</severityDownPerCheck>
+					</li>
+				</entries>
+			</li>
+		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.ModExtension_QING_ContinuousStage">
+				<stats>
+					<li>
+						<capacity>Consciousness</capacity>
+						<unitValue>0.01</unitValue>
+						<unitCount>3</unitCount>
+						<curvePower>0.9</curvePower>
+					</li>
+				</stats>
+			</li>
+		</modExtensions>
+	</HediffDef>
+	<HediffDef>
+		<defName>QING_Hediff_RealmDeath</defName>
+		<label>死亡领域</label>
+		<description>我身边的一切皆是暮日的曦光...\n\n&lt;color=#00FF00&gt;30格范围内，每5个尸体提升一个等级。&lt;/color&gt;</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.75, 0.85)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<maxSeverity>25</maxSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_RangeCounter">
+				<entries>
+					<li>
+						<targetType>Corpses</targetType>
+						<radius>30</radius>
+						<checkIntervalTicks>250</checkIntervalTicks>
+						<levelMode>SeveritySync</levelMode>
+						<severityPerCount>1</severityPerCount>
+						<minCount>1</minCount>
+						<severityDownPerCheck>1</severityDownPerCheck>
+					</li>
+				</entries>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>死域·一</label>
+			</li>
+			<li>
+				<minSeverity>5</minSeverity>
+				<label>死域·二</label>
+				<statFactors>
+					<IncomingDamageFactor>0.95</IncomingDamageFactor>
+				</statFactors>
+				<statOffsets>
+					<MeleeDamageFactor>0.05</MeleeDamageFactor>
+					<MoveSpeed>0.05</MoveSpeed>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>10</minSeverity>
+				<label>死域·三</label>
+				<statFactors>
+					<IncomingDamageFactor>0.9</IncomingDamageFactor>
+				</statFactors>
+				<statOffsets>
+					<MeleeDamageFactor>0.10</MeleeDamageFactor>
+					<MoveSpeed>0.10</MoveSpeed>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>15</minSeverity>
+				<label>死域·四</label>
+				<statFactors>
+					<IncomingDamageFactor>0.85</IncomingDamageFactor>
+				</statFactors>
+				<statOffsets>
+					<MeleeDamageFactor>0.15</MeleeDamageFactor>
+					<MoveSpeed>0.15</MoveSpeed>
+				</statOffsets>
+			</li>
+			<li>
+				<minSeverity>20</minSeverity>
+				<label>死域·五（终）</label>
+				<statFactors>
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+				</statFactors>
+				<statOffsets>
+					<MeleeDamageFactor>0.20</MeleeDamageFactor>
+					<MoveSpeed>0.20</MoveSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ═══════════════════ 范例三：同袍·援护（Allies + 线性模式） ═══════════════════
+	     只配 1 个 stage 并开启 multiplyStatChangesBySeverity，即「线性模式」：
+	       statOffsets → 值 × severity（相当于每个目标 +固定量）
+	       statFactors → 1 − (1 − 值) × severity
+	     所以这里填的数值就是「每个盟友」带来的增量，且没有封顶。 -->
+	<HediffDef>
+		<defName>QING_Hediff_AllyGuard</defName>
+		<label>同袍·援护</label>
+		<description>身旁每多一位并肩作战的同伴，[PAWN_nameDef]的攻势便更凌厉一分。[PAWN_pronoun]始终记得，自己从不是孤军奋战。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.6, 0.85, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<!-- 刻意不写 maxSeverity：线性模式就是不封顶，同伴越多越强 -->
+		<initialSeverity>0.01</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_RangeCounter">
+				<entries>
+					<li>
+						<!-- 统计范围内的盟友（非敌对、非囚犯、存活） -->
+						<targetType>Allies</targetType>
+						<radius>30</radius>
+						<!-- 2 秒检查一次：盟友进出范围比较频繁，间隔小一点手感更好 -->
+						<checkIntervalTicks>120</checkIntervalTicks>
+						<levelMode>SeveritySync</levelMode>
+						<!-- 1 个盟友 = 1 点严重度；配合线性模式即「每盟友 +1% 近战伤害」 -->
+						<severityPerCount>1</severityPerCount>
+						<minCount>1</minCount>
+						<!-- 无同伴时保留极小 severity，防止状态因 severity 归零被自动移除 -->
+						<idleSeverity>0.01</idleSeverity>
+					</li>
+				</entries>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<!--
+					线性模式开关：stat 值随 severity 等比缩放。
+					加上它就不要再指望「封顶」——阶梯封顶请参考范例一。
+				-->
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statOffsets>
+					<!-- 每个盟友：近战伤害 +1%、近战闪避 +0.5% -->
+					<MeleeDamageFactor>0.01</MeleeDamageFactor>
+					<MeleeDodgeChance>0.005</MeleeDodgeChance>
+				</statOffsets>
+				<statFactors>
+					<!-- 每个盟友：受到伤害 ×0.995（即 -0.5%），乘算型 stat 必须写在 statFactors -->
+					<IncomingDamageFactor>0.995</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	<!-- ═══════════════════ 范例五：军阵·号令（Colonists + 跃迁奖励） ═══════════════════
+	     身边殖民者达到 minCount（8 人）视为「达标」→ 执行 activeRewards 并发消息；
+	     人数散落低于阈值视为「失去」→ 执行 lostRewards（本范例以注释形式给出示例）。
+	     跃迁奖励只在「跨过阈值」的那一次触发，不会持续生效。 -->
+	<HediffDef>
+		<defName>QING_Hediff_Phalanx</defName>
+		<label>军阵·号令</label>
+		<description>当身边聚拢的同伴达到八人，[PAWN_nameDef]便能感受到整支军阵的呼吸与节奏。[PAWN_pronoun]的每一次出手，都与军阵同频。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.9, 0.5)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>true</scenarioCanAdd>
+		<initialSeverity>0.01</initialSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_RangeCounter">
+				<entries>
+					<li>
+						<!-- 统计范围内的自由殖民者 -->
+						<targetType>Colonists</targetType>
+						<radius>40</radius>
+						<checkIntervalTicks>120</checkIntervalTicks>
+						<levelMode>SeveritySync</levelMode>
+						<!-- 1 个殖民者 = 1 点严重度；阶段加成按人数线性缩放 -->
+						<severityPerCount>1</severityPerCount>
+						<!-- 达标阈值：身边 8 名殖民者 -->
+						<minCount>8</minCount>
+						<idleSeverity>0.01</idleSeverity>
+						<!-- 未达标 → 达标：执行通用奖励（此处给一份战斗灵感） -->
+						<activeRewards>
+							<li>
+								<rewardType>Inspiration</rewardType>
+								<target>Self</target>
+								<inspirationDef>Frenzy_Shoot</inspirationDef>
+								<inspirationChance>1</inspirationChance>
+							</li>
+						</activeRewards>
+						<!--
+							达标 → 未达标：结构与 activeRewards 完全相同，示例（启用前请确认 thoughtDef 合法）：
+							<lostRewards>
+								<li>
+									<rewardType>Mood</rewardType>
+									<target>Self</target>
+									<thoughtDef>SomeValidThoughtDef</thoughtDef>
+									<moodMultiplier>-0.1</moodMultiplier>
+									<moodDurationDays>1</moodDurationDays>
+								</li>
+							</lostRewards>
+						-->
+						<!-- 跃迁消息：达标与失去两个方向都会发送，故文案写成中性描述 -->
+						<messageKey>QING_RangeDemo_PhalanxShift</messageKey>
+						<messageType>NeutralEvent</messageType>
+					</li>
+				</entries>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<!-- 线性模式：每个殖民者带来的增量恒定 -->
+				<multiplyStatChangesBySeverity>true</multiplyStatChangesBySeverity>
+				<statOffsets>
+					<!-- 每个殖民者：射击精度 +0.5、近战命中 +0.5 -->
+					<ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
+					<MeleeHitChance>0.5</MeleeHitChance>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

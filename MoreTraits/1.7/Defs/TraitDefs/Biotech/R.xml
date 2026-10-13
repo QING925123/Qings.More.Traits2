@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_XP</defName>
+		<degreeDatas>
+			<li>
+				<label>血仆</label>
+				<description>
+                {PAWN_nameDef}是一名发育不全的血族后裔，血液需求较弱但仍需定期补充。
+                白天行动迟缓，夜晚稍显活跃，对阳光有轻微不适。\n\n&lt;color=#00FF00&gt;【状态】\n - 「光明」-15%意识\n - 「黑暗」+10%意识&lt;/color&gt;
+                </description>
+				<statOffsets>
+					<GlobalLearningFactor>-0.1</GlobalLearningFactor>
+					<HemogenGainFactor>0.1</HemogenGainFactor>
+					<!--血原质增加系数-->
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!-- 近战伤害倍率 -->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Photophobia</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li>QING_XXKS</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_FKHX</defName>
+		<forcedPassions>
+			<li>Crafting</li>
+		</forcedPassions>
+		<!--热情;b ;/b-->
+		<degreeDatas>
+			<li>
+				<label>分控核心</label>
+				<description>{PAWN_nameDef}的机械控制单元分裂出多个子处理器，{PAWN_possessive}能同时驾驭更多机械体，但每个指令都要经过冗长的分频传输。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;</description>
+				<statOffsets>
+					<MechBandwidth>-3</MechBandwidth>
+					<!--机械带宽-->
+					<MechControlGroups>5</MechControlGroups>
+					<!--机械控制组-->
+				</statOffsets>
+				<!--市场价值增益-->
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>1</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<conflictingTraits>
+			<!--冲突-->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_CDYS</defName>
+		<requiredWorkTags>
+			<li>Crafting</li>
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>巢都意识</label>
+				<description>{PAWN_nameDef}的大脑能并行处理多个机械体的数据流，{PAWN_possessive}操控的机械群会展现出诡异的协同性。那些本该有的指令传输损耗，在{PAWN_pronoun}这里就像被某种群体智能抹除了。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」机械师网络&lt;/color&gt;</description>
+				<statOffsets>
+					<MechBandwidth>1</MechBandwidth>
+					<!--机械带宽-->
+				</statOffsets>
+				<statFactors>
+					<ControlTakingTime>0.01</ControlTakingTime>
+					<!--控制耗时-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		<conflictingTraits>
+			<!--冲突-->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+		</conflictingTraits>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_RP</defName>
+		<degreeDatas>
+			<li>
+				<label>肉仆</label>
+				<description>{PAWN_nameDef}曾经只是个普通人，直到被基因走私集团捕获。{PAWN_possessive}身体被改造成了高效孕育的活体容器。\n\n&lt;color=#00FF00&gt; - 多胎妊娠，分娩胎儿数量+1&lt;/color&gt;</description>
+				<statOffsets>
+					<PawnBeauty>1</PawnBeauty>
+					<!--魅力-->
+				</statOffsets>
+				<statFactors>
+					<Fertility MayRequire="Ludeon.RimWorld.Biotech">7</Fertility>
+					<!--生育率-->
+					<IncomingDamageFactor>1.1</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+					<PainShockThreshold>0.7</PainShockThreshold>
+					<!--疼痛休克阈值系数-->
+					<ImmunityGainSpeed>1.1</ImmunityGainSpeed>
+					<!--免疫性获得速度系数-->
+					<InjuryHealingFactor>1.1</InjuryHealingFactor>
+					<!--愈合速度系数-->
+				</statFactors>
+				<socialFightChanceFactor>0</socialFightChanceFactor>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_XBSH</defName>
+		<degreeDatas>
+			<li>
+				<label>细胞失衡</label>
+				<description>{PAWN_nameDef}的新陈代谢异常活跃，这使得{PAWN_objective}能在短时间内完成常人三倍的工作量。但代价是皮肤时常渗出组织液，指甲会无缘无故脱落——医生警告这种状态随时可能引发癌变。\n\n&lt;color=#00FF00&gt; - 不可抑制的多发性癌症&lt;/color&gt;</description>
+				<statOffsets>
+					<CancerRate MayRequire="Ludeon.RimWorld.Biotech">50.0</CancerRate>
+					<!--患癌症可能性系数-->
+					<WorkSpeedGlobal>1.75</WorkSpeedGlobal>
+					<!--全局工作速度系数-->
+				</statOffsets>
+				<statFactors>
+					<RestFallRateFactor>0.85</RestFallRateFactor>
+					<!--疲劳率-->
+				</statFactors>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 健康状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>Carcinoma</hediffDef>
+						<applyImmediately>false</applyImmediately>
+						<checkIntervalOverride>600,000</checkIntervalOverride>
+						<!-- 检查间隔覆盖（Tick数） -->
+						<randomBodyPart>true</randomBodyPart>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_GZST</defName>
+		<disabledWorkTags>
+			<!--禁用工作类型-->
+			<li>Violent</li>
+			<!--暴力-->
+			<li>PlantWork</li>
+			<!--种植-->
+			<li>Mining</li>
+			<!--采矿-->
+			<li>Cooking</li>
+			<!--厨艺-->
+			<li>Animals</li>
+			<!--畜牧-->
+			<li>Artistic</li>
+			<!--艺术-->
+			<li>Social</li>
+			<!--社交-->
+			<li>Intellectual</li>
+			<!--智力-->
+			<li>Caring</li>
+			<!--照料-->
+			<li>Firefighting</li>
+			<!--灭火-->
+			<li>Cleaning</li>
+			<!--清洁-->
+			<li>Hunting</li>
+			<!--狩猎-->
+			<li>Constructing</li>
+			<!--建造-->
+		</disabledWorkTags>
+		<degreeDatas>
+			<li>
+				<label>罐装实体</label>
+				<description>在某个隐秘实验室的惨白灯光下，{PAWN_nameDef}的脑组织被完整提取，悬浮在营养液中，被完全改造为格式塔型的控制枢纽。如今{PAWN_possessive}的机械躯壳由计算阵列驱动，并非自由意志。\n\n&lt;color=#00FF00&gt; - 不会被子弹命中&lt;/color&gt;</description>
+				<statOffsets>
+					<MoveSpeed>-0.35</MoveSpeed>
+					<!--移动速度格每秒-->
+					<MechBandwidth MayRequire="Ludeon.RimWorld.Biotech">35</MechBandwidth>
+					<!--机械带宽-->
+					<QING_RangeDodgeChance>1</QING_RangeDodgeChance>
+					<!-- 子弹闪避几率 -->
+				</statOffsets>
+				<statFactors>
+					<MechFormingSpeed MayRequire="Ludeon.RimWorld.Biotech">0.2</MechFormingSpeed>
+					<!--机械培育速度-->
+					<IncomingDamageFactor>1.2</IncomingDamageFactor>
+					<!--受到伤害乘数-->
+				</statFactors>
+				<skillGains>
+					<!--技能熟练度-->
+					<Crafting>1</Crafting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<!--需求技能b ;/b-->
+			<li>Crafting</li>
+			<!--制作-->
+		</requiredWorkTags>
+	</TraitDef>
+
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_WHXM</defName>
+		<requiredWorkTags>
+			<li>Violent</li>
+			<!-- 暴力 -->
+		</requiredWorkTags>
+		<degreeDatas>
+			<li>
+				<label>污骸血脉</label>
+				<description>在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」回复2%饱食度、休息值。\n - 处于污染地貌中提升心情，反之降低心情。&lt;/color&gt;</description>
+				<skillGains>
+					<Shooting>-2</Shooting>
+					<Melee>-2</Melee>
+				</skillGains>
+				<statOffsets>
+					<MoveSpeed>-0.1</MoveSpeed>
+					<!-- 移动速度(格/秒) -->
+					<ToxicResistance>0.85</ToxicResistance>
+					<!-- 毒素抗性 -->
+					<ToxicEnvironmentResistance>0.85</ToxicEnvironmentResistance>
+					<!-- 环境污染抗性 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+	
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_BYWC</defName>
+		<degreeDatas>
+			<li>
+				<label>变异温床</label>
+				<description>[PAWN_nameDef]体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——[PAWN_pronoun]永远不知道自己明天会变成什么。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;</description>
+				<skillGains>
+					<Medicine>-6</Medicine>
+				</skillGains>
+				<statOffsets>
+					<ImmunityGainSpeed>-0.2</ImmunityGainSpeed>
+					<!-- 免疫力获得速度 -->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Mutation</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+		</TraitDef>
+
+
+	<!--==============================================================  嗜杀  ==============================================================-->
+	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_SS</defName>
+		<degreeDatas>
+			<li>
+				<label>嗜杀</label>
+				<description>[PAWN_nameDef]的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀敌人恢复生命值。\n - 获得「杀戮欲」需求，只能靠杀戮维系\n - 仅近战击杀可以填满它\n - 杀戮欲低于 30% 时，额外承受 -4 ~ -18 的心情惩罚&lt;/color&gt;</description>
+				<enablesNeeds>
+					<li>KillThirst</li>
+					<!-- 原版「杀戮欲」需求（生物科技 DLC 自带，默认只对带杀戮欲基因者开放） -->
+				</enablesNeeds>
+        <statOffsets>
+					<MeleeHitChance>0.1</MeleeHitChance>
+				</statOffsets>
+				<statFactors>
+					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">1.15</MeleeDamageFactor>
+					<!-- 近战伤害倍率 -->
+					<IncomingDamageFactor>1.15</IncomingDamageFactor>
+					<!-- 承伤系数 -->
+				</statFactors>
+
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 状态扩展配置：挂载「击杀计数 + 回血」的常驻健康状态组件 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_KillUrge</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	</Defs>

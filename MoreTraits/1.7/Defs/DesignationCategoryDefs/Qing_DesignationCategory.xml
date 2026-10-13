@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 特性修饰建筑标签页 - 将所有特性修饰相关建筑归入独立分类 -->
+  <DesignationCategoryDef>
+    <defName>QING_TraitFacilities</defName>
+    <label>特性修饰</label>
+    <order>5</order>
+    <specialDesignatorClasses>
+      <li>Designator_Cancel</li>
+      <li>Designator_Deconstruct</li>
+    </specialDesignatorClasses>
+  </DesignationCategoryDef>
+
+</Defs>
