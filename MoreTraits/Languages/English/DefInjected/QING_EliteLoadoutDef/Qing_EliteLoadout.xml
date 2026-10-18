@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_EliteLoadoutDef 英文翻译
+	     =================================================================== -->
+
+	<!-- EN: 轻装守备 -->
+	<QING_EliteLoadout_Light.label>Light Garrison Loadout</QING_EliteLoadout_Light.label>
+	<!-- EN: 防弹背心与重型冲锋枪组成的常规守备装备。 -->
+	<QING_EliteLoadout_Light.description>Standard garrison kit: a flak vest and a heavy SMG.</QING_EliteLoadout_Light.description>
+
+	<!-- EN: 精锐守备 -->
+	<QING_EliteLoadout_Medium.label>Elite Garrison Loadout</QING_EliteLoadout_Medium.label>
+	<!-- EN: 海军陆战队装甲与电荷步枪组成的精锐守备装备。 -->
+	<QING_EliteLoadout_Medium.description>Elite garrison kit: marine armour and a charge rifle.</QING_EliteLoadout_Medium.description>
+
+	<!-- EN: 重装守备 -->
+	<QING_EliteLoadout_Heavy.label>Heavy Garrison Loadout</QING_EliteLoadout_Heavy.label>
+	<!-- EN: 骑士装甲与电荷步枪组成的重装守备装备。 -->
+	<QING_EliteLoadout_Heavy.description>Heavy garrison kit: cataphract armour and a charge rifle.</QING_EliteLoadout_Heavy.description>
+</LanguageData>

@@ -115,6 +115,7 @@
     <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_Hediff_状态效果.cs" />
     <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_Message_消息特效.cs" />
     <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_MentalBreak_精神崩溃.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_ContinuousFx_持续特效.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Buildings 建筑 -->
@@ -275,6 +276,7 @@
     <Compile Include="0 Framework 框架\EventBus 事件总线\Qing_EventCounterCache_计数器查找缓存.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Kill_击杀管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Message_消息管理.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_MechRepair_机械修理管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Need_需求管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Settings_设置管理.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Social_社交管理.cs" />
@@ -482,6 +484,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_武器特性空引用防御.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_兽耳屋勤工兼容.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_基因库动态容量.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_蹒跚怪状态防护.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
@@ -497,6 +500,7 @@
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_Root_ProtectVIP_保护贵宾根节点.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_MakeRaidLord_按策略建袭击Lord.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_PawnsAllGone_全波次击溃检测.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_BuildSiteBudget_按总分构建站点部件.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- SiteGenSteps 地图生成步骤（任务阵地） -->
@@ -506,6 +510,10 @@
     <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\GenStep_PrisonerFog_监狱迷雾恢复生成器.cs" />
     <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\EliteEquipmentUtility_精锐守卫装备工具.cs" />
     <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\SitePartWorker_Turrets_炮塔翻倍工作器.cs" />
+    <!-- 站点总分预算：Def + 曲线工具 + 精锐装备档位（补登记：此前三个文件均已落盘但未纳入编译） -->
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\SiteBudgetDef_站点总分预算表.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\SiteBudgetUtility_站点总分曲线.cs" />
+    <Compile Include="4 ContentDefs 内容定义\SiteGenSteps 站点生成\EliteLoadoutDef_精锐装备档位.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Recipes 配方 -->
@@ -640,6 +648,15 @@
     <!-- UI 界面 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="5 UI 界面\Common 通用\ColorUIUtility_颜色控制组件.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingUITheme_界面主题令牌.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingUIScroll_平滑滚动视图.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingUITabs_自绘标签栏.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingUIAnim_动画层.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingUIControls_自绘控件.cs" />
+
+    <!-- 书卷主题（暖色分支）：色板令牌 + 1.7 IWindowDrawing 自定义窗口绘制 -->
+    <Compile Include="5 UI 界面\Common 通用\QingBookTheme_书卷主题令牌.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingBookWindowDrawing_书卷窗口绘制.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Gizmo_ShieldBar_护盾HUD.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Patch_ShieldRenderer_护盾渲染.cs" />
     <!-- 特性监视控制台 - 已标记角色的头顶图标绘制 -->
@@ -655,6 +672,8 @@
     <Compile Include="1 Utils 工具\Logging 日志与诊断\LogUtil_日志工具.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\MPSafeRandom_联机兼容随机数.cs" />
     <Compile Include="1 Utils 工具\TerrainVisual 地形与视觉\MarkdownRenderer_Markdown渲染器.cs" />
+    <!-- 渲染色板：让同一个渲染器能在「原版深色（作者说明）」与「书卷暖色（词条手册）」间切换 -->
+    <Compile Include="1 Utils 工具\TerrainVisual 地形与视觉\MarkdownPalette_渲染色板.cs" />
     <Compile Include="1 Utils 工具\Logging 日志与诊断\MessageSystem_消息系统.cs" />
     <Compile Include="1 Utils 工具\Detection 检测\ModDetectionUtility_模组检测工具.cs" />
     <Compile Include="1 Utils 工具\Detection 检测\PawnSafetyUtility_Pawn安全工具.cs" />

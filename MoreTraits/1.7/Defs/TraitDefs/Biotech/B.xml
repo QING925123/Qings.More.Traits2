@@ -10,6 +10,9 @@
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 		<disabledWorkTags>
 			<li>Animals</li>
 		</disabledWorkTags>
@@ -26,7 +29,7 @@
 		<degreeDatas>
 			<li>
 				<label>疫源体</label>
-				<description>[PAWN_nameDef]的身体像一个病原体培养皿，各种疾病在[PAWN_pronoun]体内进进出出，而[PAWN_pronoun]的基因在跟它们的拉锯战中变得越来越“杂”。好消息是，[PAWN_pronoun]会在生病后基因突变。坏消息是，[PAWN_pronoun]几乎什么病都会得。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的身体像一个病原体培养皿，各种疾病在{PAWN_pronoun}体内进进出出，而{PAWN_pronoun}的基因在跟它们的拉锯战中变得越来越“杂”。好消息是，{PAWN_pronoun}会在生病后基因突变。坏消息是，{PAWN_pronoun}几乎什么病都会得。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;</description>
 				<randomDiseaseMtbDays>20</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statFactors>
@@ -36,6 +39,9 @@
 
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_MYQX</li>
+		</conflictingTraits>
 				<modExtensions>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">

@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using System;
+using System.Runtime.CompilerServices;
 
 namespace QING_Traits
 {
@@ -140,6 +141,78 @@ namespace QING_Traits
         /// 关系建立/变更时触发
         /// </summary>
         public virtual void OnRelationshipChanged(Pawn pawn, Trait trait, Pawn other, PawnRelationDef relationDef, bool gained) { }
+
+        #endregion
+
+        #region I组：每 Pawn 周期计时（长周期检测型 Worker 专用）
+
+        /// <summary>
+        /// 单个 Pawn 的周期计时记录。
+        /// TraitWorker 是「每个 TraitDef 一个全局单例」，被所有拥有该特性的 Pawn 共享，
+        /// 所以计时状态必须按 Pawn 分开存，不能放普通实例字段（否则全殖民地共用同一个计时器）。
+        /// </summary>
+        private sealed class IntervalRecord
+        {
+            /// <summary>上一次判定通过（或建立基准）时的 TicksGame</summary>
+            public int LastTick;
+        }
+
+        /// <summary>
+        /// 按 Pawn 保存计时。选 ConditionalWeakTable 的三个理由：
+        /// ① Pawn 被 GC 时记录自动消失，无需在 OnRemoveTrait / OnKill 里手动清理，杜绝字典无界增长；
+        /// ② 以 Pawn 对象引用为键，不会像 thingIDNumber 那样跨存档重复分配而串号；
+        /// ③ 弱引用，不阻止 Pawn 被回收。
+        /// </summary>
+        private readonly ConditionalWeakTable<Pawn, IntervalRecord> _intervalRecords = new();
+
+        /// <summary>
+        /// 判断该 Pawn 距上次通过是否已满 interval 个 tick（每个 Pawn 独立计时）。
+        /// <para>
+        /// 为什么不直接用 <c>pawn.IsHashIntervalTick(interval)</c>：该 API 的语义是
+        /// <c>(TicksGame + thingIDNumber 相邻偏移) % interval == 0</c>，
+        /// 只在 TicksGame 恰好整除 interval 的那一帧为 true。而 TickRare 是稀疏采样
+        /// （每个 Pawn 约 2520t 才轮到一次），采样点与 interval 的公因数不匹配时，
+        /// 大量 Pawn 永远命中不到，长周期特性形同虚设。本方法用累计差值判定，与采样密度无关。
+        /// </para>
+        /// </summary>
+        /// <param name="pawn">目标 Pawn，null 直接返回 false</param>
+        /// <param name="interval">间隔 tick 数，必须大于 0</param>
+        /// <returns>首次遇见该 Pawn 只建立基准并返回 false；之后每满 interval 返回一次 true</returns>
+        protected bool IntervalElapsedFor(Pawn pawn, int interval)
+        {
+            if (pawn == null || interval <= 0) return false;
+
+            TickManager tickManager = Find.TickManager;
+            if (tickManager == null) return false;
+
+            int now = tickManager.TicksGame;
+
+            if (!_intervalRecords.TryGetValue(pawn, out IntervalRecord record))
+            {
+                // 首次见到：只记基准。新获得特性后应该等满一个周期，不立刻触发
+                _intervalRecords.Add(pawn, new IntervalRecord { LastTick = now });
+                return false;
+            }
+
+            // 时钟回退保护（读档回退 / 开发者调试改 tick）：重置基准，防止长时间不触发
+            if (now < record.LastTick)
+            {
+                record.LastTick = now;
+                return false;
+            }
+
+            if (now - record.LastTick < interval) return false;
+
+            // 累加 interval 而非直接对齐 now：采样点几乎不会是 interval 的整数倍，
+            // 直接对齐会让实际周期每次被悄悄拉长，长期累积越偏越多。
+            record.LastTick += interval;
+
+            // 落后满一整个周期以上（Pawn 长期离图 / 冷冻休眠）时基准归位到当前，
+            // 只补这一次，不会连环触发。
+            if (now - record.LastTick >= interval) record.LastTick = now;
+
+            return true;
+        }
 
         #endregion
     }

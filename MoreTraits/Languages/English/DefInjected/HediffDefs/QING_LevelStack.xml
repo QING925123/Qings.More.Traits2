@@ -6,16 +6,16 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: 连续的交火让[PAWN_nameDef]进入高度专注状态，[PAWN_pronoun]的每一次出手都更加精准。脱离战斗片刻后，这种专注才会慢慢消退。 -->
-	<QING_Hediff_CombatFocus.description>Sustained firefights put [PAWN_nameDef] into a state of intense focus, making every shot more precise. Only after leaving combat for a while does the focus slowly fade.</QING_Hediff_CombatFocus.description>
+	<!-- EN: 连续的交火让{PAWN_nameDef}进入高度专注状态，{PAWN_pronoun}的每一次出手都更加精准。脱离战斗片刻后，这种专注才会慢慢消退。 -->
+	<QING_Hediff_CombatFocus.description>Sustained firefights put {PAWN_nameDef} into a state of intense focus, making every shot more precise. Only after leaving combat for a while does the focus slowly fade.</QING_Hediff_CombatFocus.description>
 	<!-- EN: 战斗专注 -->
 	<QING_Hediff_CombatFocus.label>Combat Focus</QING_Hediff_CombatFocus.label>
-	<!-- EN: [PAWN_nameDef]的力量并非阶梯式跃升，而是如潮水般平滑上涨。越是接近极限，每一分增长越是艰难。 -->
-	<QING_Hediff_CurveGrowth.description>[PAWN_nameDef]'s strength does not rise in steps but swells smoothly like a tide. The closer to the limit, the harder each fraction of growth becomes.</QING_Hediff_CurveGrowth.description>
+	<!-- EN: {PAWN_nameDef}的力量并非阶梯式跃升，而是如潮水般平滑上涨。越是接近极限，每一分增长越是艰难。 -->
+	<QING_Hediff_CurveGrowth.description>{PAWN_nameDef}'s strength does not rise in steps but swells smoothly like a tide. The closer to the limit, the harder each fraction of growth becomes.</QING_Hediff_CurveGrowth.description>
 	<!-- EN: 曲线成长 -->
 	<QING_Hediff_CurveGrowth.label>Curve Growth</QING_Hediff_CurveGrowth.label>
-	<!-- EN: 随着经验不断累积，[PAWN_nameDef]的战斗本能以指数方式觉醒——只是每一层的收益都比上一层略少一点，最终趋于稳定。 -->
-	<QING_Hediff_FormulaGrowth.description>As experience accumulates, [PAWN_nameDef]'s combat instinct awakens exponentially - though each layer yields slightly less than the one before, levelling off in the end.</QING_Hediff_FormulaGrowth.description>
+	<!-- EN: 随着经验不断累积，{PAWN_nameDef}的战斗本能以指数方式觉醒——只是每一层的收益都比上一层略少一点，最终趋于稳定。 -->
+	<QING_Hediff_FormulaGrowth.description>As experience accumulates, {PAWN_nameDef}'s combat instinct awakens exponentially - though each layer yields slightly less than the one before, levelling off in the end.</QING_Hediff_FormulaGrowth.description>
 	<!-- EN: 公式成长 -->
 	<QING_Hediff_FormulaGrowth.label>Formula Growth</QING_Hediff_FormulaGrowth.label>
 	<!-- EN: 逸散的星尘在体内缓缓聚拢，每积累 5 点凝聚为 1 层，层层强化宿主；第三层时额外获得一层“致命规避”，第五层时额外获得约10是的伤害免疫；星尘也会随时间自行消散。 -->

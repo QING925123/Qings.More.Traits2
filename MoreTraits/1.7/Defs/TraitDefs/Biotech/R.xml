@@ -241,7 +241,7 @@
 		<degreeDatas>
 			<li>
 				<label>污骸血脉</label>
-				<description>在垃圾山与化学废料池之间长大的[PAWN_nameDef]，其代谢系统早已被严酷环境重塑。[PAWN_possessive]的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对[PAWN_pronoun]而言不过是略带刺激的空气。更异质的是，当[PAWN_nameDef]终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」回复2%饱食度、休息值。\n - 处于污染地貌中提升心情，反之降低心情。&lt;/color&gt;</description>
+				<description>在垃圾山与化学废料池之间长大的{PAWN_nameDef}，其代谢系统早已被严酷环境重塑。{PAWN_possessive}的肺叶内壁覆着增生的滤膜组织，肝脏能分解大多数合成毒素——毒雾对{PAWN_pronoun}而言不过是略带刺激的空气。更异质的是，当{PAWN_nameDef}终结一个生命时，某种原始的掠夺本能会被触发，从其肾上腺与神经末梢榨取出短暂的满足感，转化为维持生存所需的生理回馈\n\n&lt;color=#00FF00&gt; - 「击杀」回复2%饱食度、休息值。\n - 处于污染地貌中提升心情，反之降低心情。&lt;/color&gt;</description>
 				<skillGains>
 					<Shooting>-2</Shooting>
 					<Melee>-2</Melee>
@@ -263,7 +263,7 @@
 		<degreeDatas>
 			<li>
 				<label>变异温床</label>
-				<description>[PAWN_nameDef]体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——[PAWN_pronoun]永远不知道自己明天会变成什么。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}体内的基因序列不稳定，每隔一阵就会漏出一点随机的东西。有时候是好事，有时候是坏事，唯一确定的是——{PAWN_pronoun}永远不知道自己明天会变成什么。\n\n&lt;color=#00FF00&gt;【状态】\n - 周期性获得随机基因&lt;/color&gt;</description>
 				<skillGains>
 					<Medicine>-6</Medicine>
 				</skillGains>
@@ -292,7 +292,7 @@
 		<degreeDatas>
 			<li>
 				<label>嗜杀</label>
-				<description>[PAWN_nameDef]的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀敌人恢复生命值。\n - 获得「杀戮欲」需求，只能靠杀戮维系\n - 仅近战击杀可以填满它\n - 杀戮欲低于 30% 时，额外承受 -4 ~ -18 的心情惩罚&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脑子里住着一头野兽。它不挑剔理由，也不在乎是非，只认得刀刃划开皮肉的那一声轻响。每一次心跳都在催促：再杀一个，就一个。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀敌人恢复生命值。\n - 获得「杀戮欲」需求，只能靠杀戮维系\n - 仅近战击杀可以填满它\n - 杀戮欲低于 30% 时，额外承受 -4 ~ -18 的心情惩罚&lt;/color&gt;</description>
 				<enablesNeeds>
 					<li>KillThirst</li>
 					<!-- 原版「杀戮欲」需求（生物科技 DLC 自带，默认只对带杀戮欲基因者开放） -->

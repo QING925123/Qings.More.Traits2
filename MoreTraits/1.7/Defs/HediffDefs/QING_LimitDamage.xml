@@ -137,7 +137,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_ChitinShell</defName>
 		<label>甲质壳</label>
-		<description>虫类甲壳覆盖在体表，厚实且带着昆虫外壳特有的油亮光泽。但甲壳并非无敌，一旦承受过量后需要时间重新硬化，但在那之前，[PAWN_pronoun]很难被放倒。火焰除外，这玩意儿导热比想象中快</description>
+		<description>虫类甲壳覆盖在体表，厚实且带着昆虫外壳特有的油亮光泽。但甲壳并非无敌，一旦承受过量后需要时间重新硬化，但在那之前，{PAWN_pronoun}很难被放倒。火焰除外，这玩意儿导热比想象中快</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.98, 0.75, 0.2)</defaultLabelColor>
 		<!-- 蒲公英黄 -->

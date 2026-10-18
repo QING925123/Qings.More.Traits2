@@ -23,6 +23,7 @@ Below are all the common terms used by this mod, with a brief definition for eac
 | **"Minimum damage limit"** | Caps how little damage the character can take |
 | **"Max damage per hit"** | Caps how much damage the character can take |
 | **"Being hit"** | Triggers when the character takes a certain amount of effective damage from any source |
+| **"Immunity"** | Immune to a specified disease, damage type or status effect |
 
 ---
 
@@ -210,6 +211,23 @@ The trigger criteria vary by trait; the most common are:
 What happens afterwards varies by trait: it may counterattack the attacker, grant a shield or damage reduction, restore health, trigger an area effect, and so on.
 
 > "Being hit" is the mirror of "Hits" - the former triggers "when being hit", the latter "when hitting someone". If a trait description gives no specific value, any effective damage triggers it by default.
+
+
+### "Immunity"
+
+Immune to a specified disease, damage type or status effect.
+
+"Immunity" means the character is completely unaffected by one class of effect: an immune disease never infects the character, an immune damage type causes no loss of hit points, and an immune status never attaches to the character.
+
+What a trait grants immunity to varies; the most common kinds are:
+
+| Immunity type | Meaning |
+| :--- | :--- |
+| **Disease immunity** | Cannot catch the named disease, e.g. wound infection, flu, lung rot |
+| **Status immunity** | Never gains the named status, e.g. blood loss, resurrection sickness, food poisoning |
+| **Damage immunity** | Unaffected by the named damage type, e.g. explosive damage |
+
+> "Immunity" versus a damage limit: a damage limit only adjusts the number, the character still takes damage; immunity blocks the effect itself. If one trait lists both an immunity and a damage limit, the two apply independently.
 
 
 ## ◆ Related Pages

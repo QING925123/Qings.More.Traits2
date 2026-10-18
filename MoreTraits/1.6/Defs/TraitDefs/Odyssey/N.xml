@@ -64,7 +64,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_StrangeBacteria</hediffDef>
+						<hediffDef>QING_Hediff_SheetProduction</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

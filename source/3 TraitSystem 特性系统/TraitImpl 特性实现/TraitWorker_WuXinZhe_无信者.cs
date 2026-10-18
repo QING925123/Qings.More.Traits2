@@ -14,8 +14,10 @@ namespace QING_Traits
     /// 转换时弹出消息通知玩家（使用翻译key）。
     /// 
     /// 性能说明：
-    /// - 使用 IsHashIntervalTick 保证每个Pawn独立计时，避免实例字段共享问题
-    /// - TickRare频率（~2500tick/次）下直接做整数取模检查，开销可忽略
+    /// - 用基类 IntervalElapsedFor 做每 Pawn 独立累计计时。不用 IsHashIntervalTick 的原因：
+    ///   它只在 TicksGame 恰好整除间隔的那一帧为 true，而 TickRare 是每 Pawn 约 2520t
+    ///   才轮到一次的稀疏采样，300000 与 2520 的公因数只有 120，会导致大量 Pawn 永不触发。
+    /// - 计时状态由基类的 ConditionalWeakTable 按 Pawn 持有，Pawn 被回收时自动释放，无需手动清理
     /// - 所有空值路径均有防御性检查
     /// </summary>
     [TraitWorkerFor("QING_WXZ")]
@@ -33,9 +35,8 @@ namespace QING_Traits
             if (!ModsConfig.IdeologyActive) return;
             if (pawn.Faction.ideos == null) return;
 
-            // 使用 IsHashIntervalTick 保证每pawn独立计时
-            // IsHashIntervalTick 内部用 thingIDNumber 做hash偏移，不会所有pawn同时触发
-            if (!pawn.IsHashIntervalTick(CHECK_INTERVAL)) return;
+            // 每 Pawn 独立累计计时，满 5 天才皈依殖民地主流文化
+            if (!IntervalElapsedFor(pawn, CHECK_INTERVAL)) return;
 
             // 获取派系主流意识形态
             Ideo primaryIdeo = pawn.Faction.ideos.PrimaryIdeo;

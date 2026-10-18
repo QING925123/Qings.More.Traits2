@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>自然之友</label>
-				<description>[PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采收植物快速增长经验&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」采收植物快速增长经验&lt;/color&gt;</description>
 				<statFactors>
 					<PlantWorkSpeed>1.1</PlantWorkSpeed>
 					<!--种植速度系数-->
@@ -36,7 +36,7 @@
 		<degreeDatas>
 			<li>
 				<label>树灵共鸣</label>
-				<description>[PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n&lt;color=#00FF00&gt;【技能】\n - 促进植物生长&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n&lt;color=#00FF00&gt;【技能】\n - 促进植物生长&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>

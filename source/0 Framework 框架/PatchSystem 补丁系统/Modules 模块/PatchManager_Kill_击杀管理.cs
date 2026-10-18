@@ -92,6 +92,35 @@ namespace QING_Traits.PatchSystem.Kill
                 // 注意：Postfix执行时Pawn已经被Kill()标记为Destroyed，这是正常行为！
                 if (__instance == null) return;
 
+                // ===== 0. 蹒跚怪：把已死亡的突变体从 SpawnedShamblers 注册表摘除 =====
+                // 原版缺陷（1.7.9782 实证）：
+                //   Pawn.Kill 收尾时 PawnComponentsUtility.RemoveComponentsOnKilled 会把 pawn.mindState 置 null；
+                //   但 MapPawns.DeRegisterPawn 并不清 shamblersSpawned，清它的唯一入口是
+                //   Hediff_Shambler.PreRemoved → DeregisterShambler，而蹒跚怪死亡时 hediff 不会被移除。
+                //   → 死蹒跚怪带着「mindState == null」永久留在列表里。
+                //   → 同伴被攻击时 MutantUtility.ActivateNearbyShamblers 遍历到它，
+                //     调用 Hediff_Shambler.Notify_DelayedAlert 读 mindState.enemyTarget，抛空引用异常；
+                //   → 异常被 Pawn_HealthTracker.HealthTickInterval 捕获后原版直接 "Removing hediff"，
+                //     把那只【还活着】的蹒跚怪的 Shambler 状态强行移除 —— 玩家看到【全身-蹒跚怪】消失。
+                // 这里在死亡瞬间主动反注册，从源头切断异常源；
+                // DeregisterShambler 内部有 ModLister.CheckAnomaly 会报错，所以必须先判 DLC。
+                if (ModsConfig.AnomalyActive && __instance.Dead)
+                {
+                    try
+                    {
+                        // 只处理蹒跚怪突变体，其它突变体不受影响
+                        if (__instance.mutant != null && __instance.mutant.Def == MutantDefOf.Shambler)
+                        {
+                            // 死亡后 ParentHolder 是尸体，MapHeld 通常仍有值；用 ?. 兜底避免异常
+                            __instance.MapHeld?.mapPawns?.DeregisterShambler(__instance);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        LogUtil.Error($"[QING_Traits] [Kill模块] 蹒跚怪反注册异常: {ex.Message}");
+                    }
+                }
+
                 // ===== 1. 机械师网络：死亡缓存清理（无需击杀者信息） =====
                 try
                 {

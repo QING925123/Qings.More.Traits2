@@ -6,22 +6,22 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: [PAWN_nameDef]是天生的太空住民。[PAWN_pronoun]在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n‹color=#00FF00›【状态】\n - 「逐星」采矿效率+30%‹/color› -->
-	<QING_FXJZ.degreeDatas.0.description>[PAWN_nameDef] is a born spacer. Aboard an orbital station or a ship {PAWN_pronoun} is in {PAWN_possessive} element - every operation comes naturally, and {PAWN_possessive} mood stays smooth and easy throughout.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" +30% mining efficiency&lt;/color&gt;</QING_FXJZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}是天生的太空住民。{PAWN_pronoun}在轨道站或飞船上如鱼得水，一切操作都得心应手，情绪也始终平稳舒畅。\n\n‹color=#00FF00›【状态】\n - 「逐星」采矿效率+30%‹/color› -->
+	<QING_FXJZ.degreeDatas.0.description>{PAWN_nameDef} is a born spacer. Aboard an orbital station or a ship {PAWN_pronoun} is in {PAWN_possessive} element - every operation comes naturally, and {PAWN_possessive} mood stays smooth and easy throughout.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" +30% mining efficiency&lt;/color&gt;</QING_FXJZ.degreeDatas.0.description>
 	<!-- EN: 繁星居者 -->
 	<QING_FXJZ.degreeDatas.0.label>Dweller Among Stars</QING_FXJZ.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]经历过太多亚光速航行，[PAWN_pronoun]的身体似乎已经适应了超长时间的太空旅行。钟慢效应在[PAWN_pronoun]身上体现的远比其他个体身上要敏感的多，尤其是在[PAWN_nameDef]脑子里面。\n\n‹color=#00FF00›【状态】\n - 「逐星」不会遗忘知识‹/color› -->
-	<QING_SKSW.degreeDatas.0.description>[PAWN_nameDef] has been through too many sublight voyages; {PAWN_possessive} body seems to have adapted to ultra-long space travel. Time dilation manifests in {PAWN_pronoun} far more sensitively than in others - especially inside {PAWN_possessive} head.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" never forgets knowledge&lt;/color&gt;</QING_SKSW.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}经历过太多亚光速航行，{PAWN_pronoun}的身体似乎已经适应了超长时间的太空旅行。钟慢效应在{PAWN_pronoun}身上体现的远比其他个体身上要敏感的多，尤其是在{PAWN_nameDef}脑子里面。\n\n‹color=#00FF00›【状态】\n - 「逐星」不会遗忘知识‹/color› -->
+	<QING_SKSW.degreeDatas.0.description>{PAWN_nameDef} has been through too many sublight voyages; {PAWN_possessive} body seems to have adapted to ultra-long space travel. Time dilation manifests in {PAWN_pronoun} far more sensitively than in others - especially inside {PAWN_possessive} head.\n\n&lt;color=#00FF00&gt;【Status】\n - "Star-Chaser" never forgets knowledge&lt;/color&gt;</QING_SKSW.degreeDatas.0.description>
 	<!-- EN: 深空思维 -->
 	<QING_SKSW.degreeDatas.0.label>Deep Space Mind</QING_SKSW.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]的血液被荧光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破[PAWN_pronoun]皮肤的人，会沾到这种发光的酸性血液。这些酸性血液会逐渐使攻击者中毒直到死亡，然后被无情的荧光森林吞噬。\n\n‹color=#00FF00›【状态】\n - 「受击」使攻击者逐渐中毒。‹/color›
+	<!-- EN: {PAWN_nameDef}的血液被荧光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破{PAWN_pronoun}皮肤的人，会沾到这种发光的酸性血液。这些酸性血液会逐渐使攻击者中毒直到死亡，然后被无情的荧光森林吞噬。\n\n‹color=#00FF00›【状态】\n - 「受击」使攻击者逐渐中毒。‹/color›
 				 -->
-	<QING_SXDN.degreeDatas.0.description>[PAWN_nameDef]'s blood has been transformed by the acid spores of the glowforest, together with some symbiotic bacterium, into a luminous pale green. Anyone who cuts {PAWN_possessive} skin is splashed with that glowing acidic blood - it poisons the attacker slowly until death, and then the pitiless glowforest swallows them.\n\n&lt;color=#00FF00&gt;【Status】\n - "Being hit" poisons the attacker over time.&lt;/color&gt;</QING_SXDN.degreeDatas.0.description>
+	<QING_SXDN.degreeDatas.0.description>{PAWN_nameDef}'s blood has been transformed by the acid spores of the glowforest, together with some symbiotic bacterium, into a luminous pale green. Anyone who cuts {PAWN_possessive} skin is splashed with that glowing acidic blood - it poisons the attacker slowly until death, and then the pitiless glowforest swallows them.\n\n&lt;color=#00FF00&gt;【Status】\n - "Being hit" poisons the attacker over time.&lt;/color&gt;</QING_SXDN.degreeDatas.0.description>
 	<!-- EN: 酸血毒囊 -->
 	<QING_SXDN.degreeDatas.0.label>Acid-Blood Venom Sac</QING_SXDN.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击[PAWN_pronoun]的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n‹color=#00FF00›【状态】\n - 「受击」对攻击者造成豪猪刺反击。‹/color›
+	<!-- EN: {PAWN_nameDef}为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击{PAWN_pronoun}的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n‹color=#00FF00›【状态】\n - 「受击」对攻击者造成豪猪刺反击。‹/color›
 				 -->
-	<QING_TZ.degreeDatas.0.description>To defend {PAWN_pronoun}self better, [PAWN_nameDef] used genetic engineering to implant porcupine quills into {PAWN_possessive} own body. They do more than prick - they all stand up at once when the host is enraged. Anyone who attacks {PAWN_pronoun} discovers that the harder they stab, the deeper the quills bite, leaving wounds burning with pain.\n\n&lt;color=#00FF00&gt;【Status】\n - "Being hit" deals a porcupine quill counterattack to the attacker.&lt;/color&gt;</QING_TZ.degreeDatas.0.description>
+	<QING_TZ.degreeDatas.0.description>To defend {PAWN_pronoun}self better, {PAWN_nameDef} used genetic engineering to implant porcupine quills into {PAWN_possessive} own body. They do more than prick - they all stand up at once when the host is enraged. Anyone who attacks {PAWN_pronoun} discovers that the harder they stab, the deeper the quills bite, leaving wounds burning with pain.\n\n&lt;color=#00FF00&gt;【Status】\n - "Being hit" deals a porcupine quill counterattack to the attacker.&lt;/color&gt;</QING_TZ.degreeDatas.0.description>
 	<!-- EN: 铁鬃 -->
 	<QING_TZ.degreeDatas.0.label>Iron Bristles</QING_TZ.degreeDatas.0.label>
 </LanguageData>

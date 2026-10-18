@@ -21,7 +21,7 @@
   <QING_QuestProtectVIP_Delay>贵宾离开</QING_QuestProtectVIP_Delay>
   <QING_QuestProtectVIP_DelayTip>贵宾将在此日期结束暂住，并决定去留</QING_QuestProtectVIP_DelayTip>
 
-  <!-- 敌人规模预览（任务描述中的 [QING_guardPreview]） -->
+  <!-- 敌人规模预览（任务描述规则里的 [QING_guardPreview]，方括号是 RulePack 语法，不要改成花括号） -->
   <QING_QuestProtectVIP_PreviewWavesHeader>追兵预计分为 {0} 波来袭，其构成如下：</QING_QuestProtectVIP_PreviewWavesHeader>
   <QING_QuestProtectVIP_PreviewWaveLabel>第 {0} 波：</QING_QuestProtectVIP_PreviewWaveLabel>
 

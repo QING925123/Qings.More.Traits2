@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<!--
+	================================================================================
+	索引型基因库 · 原版基因装配器链接补丁
+	================================================================================
+	设计意图：
+	原版 Building_GeneAssembler 通过 CompAffectedByFacilities 找到可链接的设施，
+	而它只认 GeneDefs 里显式列出的两个 defName：GeneBank（原版基因库）与 GeneProcessor。
+
+	CompAffectedByFacilities.LinkToNearbyFacilities() 是按 ThingDef 精确枚举的：
+	    map.listerThings.ThingsOfDef(linkableFacilities[i])
+	所以本模组的 QING_IndexGeneBank 是独立 defName，永远进不了候选列表，
+	玩家把索引型基因库摆在基因装配器旁边也连不上，装配器取不到里面的基因包。
+
+	本补丁往 GeneAssembler 的 linkableFacilities 追加 QING_IndexGeneBank 一项，
+	不新增 C#、不改本模组自己的建筑 Def。
+
+	双向生效的原因：
+	CompProperties_Facility.ResolveReferences(parentDef) 会自己遍历所有 ThingDef 的
+	AffectedByFacilities.linkableFacilities，命中 parentDef 就把 parentDef 加进
+	linkableBuildings。所以只改装配器一侧，索引型基因库的 CompFacility 侧无需手写。
+
+	生效时机：
+	  1. 补丁在 Def 载入（ResolveReferences）之前应用 → 新放置的建筑 PostSpawnSetup
+	     时 CompFacility.LinkToNearbyBuildings 直接就能连上；
+	  2. 老存档读档时 CompAffectedByFacilities.PostMapInit → RelinkAll() 自动重连；
+	  3. CompAffectedByFacilities.CanLinkTo 内部有 Contains 检查，重复加载不会产生重复链接。
+
+	安全边界：
+	  未安装生物科技 DLC 时 ThingDef「GeneAssembler」根本不存在，
+	  PatchOperationConditional 的 xpath 不匹配 → 整段静默跳过，不产生红字。
+	================================================================================
+	-->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="GeneAssembler"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>Defs/ThingDef[defName="GeneAssembler"]/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities</xpath>
+			<value>
+				<!-- 青的索引型基因库，允许被基因装配器识别为外部基因包容器 -->
+				<li>QING_IndexGeneBank</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -203,7 +203,7 @@ namespace QING_Traits
             float rowHeight = 34f; // 数据行高度
 
             Rect headerRect = new(inRect.x, inRect.y, inRect.width, headerHeight);
-            Widgets.DrawMenuSection(headerRect);
+            QingUI.Panel(headerRect, corners: false);
             Rect headerInner = headerRect.ContractedBy(10f);
 
             // 第一行：搜索和筛选
@@ -222,8 +222,8 @@ namespace QING_Traits
             }
 
             Rect sourceRect = new(searchRect.xMax + 15f, headerInner.y, 200f, 30f);
-            Text.Anchor = TextAnchor.MiddleLeft;
-            if (Widgets.ButtonText(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 20))}"))
+            if (QingUIControls.Button(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 20))}",
+                    tipKey: "QING_Settings_SourceLabel_Tooltip"))
             {
                 List<FloatMenuOption> options = [];
                 foreach (string source in modSources)
@@ -232,24 +232,26 @@ namespace QING_Traits
                 }
                 Find.WindowStack.Add(new FloatMenu(options));
             }
-            Text.Anchor = TextAnchor.UpperLeft;
 
             // 当前启用显示
             Rect countRect = new(sourceRect.xMax + 15f, headerInner.y, 200f, 30f);
-            Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
-            Text.Anchor = TextAnchor.UpperLeft;
+            using (QingUI.WithAnchor(TextAnchor.MiddleLeft))
+            {
+                Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
+            }
 
             Rect resetRect = new(headerInner.xMax - 100f, headerInner.y, 100f, 30f);
             
             // 统计按钮（与重置按钮平行）
             Rect statsRect = new(resetRect.x - 90f, headerInner.y, 80f, 30f);
-            if (Widgets.ButtonText(statsRect, "QING_Settings_Statistics".Translate()))
+            if (QingUIControls.Button(statsRect, "QING_Settings_Statistics".Translate(),
+                    tipKey: "QING_Settings_Statistics_Tooltip"))
             {
                 ShowRarityStatistics();
             }
             
-            if (Widgets.ButtonText(resetRect, "QING_Settings_ResetAll".Translate()))
+            if (QingUIControls.Button(resetRect, "QING_Settings_ResetAll".Translate(),
+                    tipKey: "QING_Settings_ResetAll_Tooltip"))
             {
                 Settings.TraitCommonalities.Clear();
                 Settings.CustomTraitColors.Clear();
@@ -291,7 +293,8 @@ namespace QING_Traits
                 SortMode.Value => "QING_Settings_SortMode_Value".Translate(),
                 _ => "QING_Settings_SortMode_Default".Translate()
             };
-            if (Widgets.ButtonText(sortToggleRect, sortLabel))
+            if (QingUIControls.Button(sortToggleRect, sortLabel,
+                    tipKey: "QING_Settings_SortMode_Tooltip"))
             {
                 SortMode oldMode = currentSortMode;
                 // 循环切换排序模式
@@ -325,7 +328,10 @@ namespace QING_Traits
             // 特性颜色设置开关
             Rect colorToggleRect = new(resetRect.x, checkRowRect.y, resetRect.width, 24f);
             string colorLabel = Settings.ColorSettingEnabled ? "QING_Settings_ColorMode_On_Short".Translate() : "QING_Settings_ColorMode_Off_Short".Translate();
-            if (Widgets.ButtonText(colorToggleRect, colorLabel))
+            // primary 直接绑到「当前是否启用」：三种模式互斥，被选中的那个亮起来，
+            // 比原来三个文字按钮长得一样、要读「开启/关闭」二字才知道状态直观得多。
+            if (QingUIControls.Button(colorToggleRect, colorLabel,
+                toggled: Settings.ColorSettingEnabled, tipKey: "QING_Settings_ColorMode_Tooltip"))
             {
                 Settings.ColorSettingEnabled = !Settings.ColorSettingEnabled;
                 // 如果开启颜色，则关闭价格和稀有度
@@ -340,7 +346,8 @@ namespace QING_Traits
             // 特性价格设置开关
             Rect priceToggleRect = new(resetRect.x - resetRect.width - 10f, checkRowRect.y, resetRect.width, 24f);
             string priceLabel = Settings.PriceSettingEnabled ? "QING_Settings_PriceMode_On_Short".Translate() : "QING_Settings_PriceMode_Off_Short".Translate();
-            if (Widgets.ButtonText(priceToggleRect, priceLabel))
+            if (QingUIControls.Button(priceToggleRect, priceLabel,
+                toggled: Settings.PriceSettingEnabled, tipKey: "QING_Settings_PriceMode_Tooltip"))
             {
                 Settings.PriceSettingEnabled = !Settings.PriceSettingEnabled;
                 // 如果开启价格，则关闭颜色和稀有度
@@ -355,7 +362,8 @@ namespace QING_Traits
             // 特性稀有度设置开关
             Rect rarityToggleRect = new(priceToggleRect.x - priceToggleRect.width - 10f, checkRowRect.y, priceToggleRect.width, 24f);
             string rarityLabel = Settings.RaritySettingEnabled ? "QING_Settings_RarityMode_On_Short".Translate() : "QING_Settings_RarityMode_Off_Short".Translate();
-            if (Widgets.ButtonText(rarityToggleRect, rarityLabel))
+            if (QingUIControls.Button(rarityToggleRect, rarityLabel,
+                toggled: Settings.RaritySettingEnabled, tipKey: "QING_Settings_RarityMode_Tooltip"))
             {
                 Settings.RaritySettingEnabled = !Settings.RaritySettingEnabled;
                 // 如果开启稀有度，则关闭颜色和价格
@@ -367,12 +375,16 @@ namespace QING_Traits
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
 
-            Rect checkActiveRect = new(checkRowRect.x, checkRowRect.y, 120f, 24f);
-            Widgets.CheckboxLabeled(checkActiveRect, "QING_Settings_ShowActiveOnly".Translate(), ref showActiveOnly);
+            // 这两个是互斥过滤器：只看启用 / 只看禁用。
+            // 宽度从 120 提到 190 —— 自绘开关要同时放「标签 + 44px 胶囊」，120 会把标签挤断行。
+            Rect checkActiveRect = new(checkRowRect.x, checkRowRect.y, 190f, 24f);
+            QingUIControls.Toggle(checkActiveRect, "QING_Settings_ShowActiveOnly".Translate(), ref showActiveOnly,
+                "QING_Settings_ShowActiveOnly_Tooltip");
             if (showActiveOnly) showDisabledOnly = false;
 
-            Rect checkDisabledRect = new(checkActiveRect.xMax + 20f, checkRowRect.y, 120f, 24f);
-            Widgets.CheckboxLabeled(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly);
+            Rect checkDisabledRect = new(checkActiveRect.xMax + 16f, checkRowRect.y, 190f, 24f);
+            QingUIControls.Toggle(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly,
+                "QING_Settings_ShowDisabledOnly_Tooltip");
             if (showDisabledOnly) showActiveOnly = false;
 
             // 数据过滤
@@ -583,7 +595,12 @@ namespace QING_Traits
             float listContentHeight = filteredRows.Count * rowHeight;
             Rect viewRect = new(0, 0, scrollOutRect.width - 16f, listContentHeight);
 
-            Widgets.BeginScrollView(scrollOutRect, ref scrollPosition, viewRect);
+            // 换成自绘平滑滚动：与 General / Other 页手感一致。
+            // 这页是虚拟滚动（只画可见行），本页里 firstIndex/lastIndex 直接用
+            // scrollPosition.y 反推 —— 插值产生的小数位置不影响取整结果，
+            // 所以接平滑滚动不需要改动虚拟化的计算方式。
+            QingUIScroll.Begin(scrollOutRect, ref scrollPosition, viewRect, QingUIScroll.IdTraits);
+
 
             int firstIndex = (int)(scrollPosition.y / rowHeight);
             int lastIndex = (int)((scrollPosition.y + scrollOutRect.height) / rowHeight) + 1;
@@ -596,7 +613,7 @@ namespace QING_Traits
                 DrawRow(rowRect, filteredRows[i], colNameWidth, colSourceWidth, colNumWidth, colInputWidth, colValueWidth, colColorWidth, colPriceWidth, colResetWidth);
             }
 
-            Widgets.EndScrollView();
+            QingUIScroll.End();
         }
     }
 }

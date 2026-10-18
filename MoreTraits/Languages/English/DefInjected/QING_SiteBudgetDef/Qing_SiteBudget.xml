@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_SiteBudgetDef 英文翻译
+	     站点总分预算表的档位名只用于日志与调试，故只翻译 Def 自身的 label / description。
+	     =================================================================== -->
+
+	<!-- EN: 站点总分预算表 -->
+	<QING_SiteBudget_Main.label>Site Threat-Point Budget</QING_SiteBudget_Main.label>
+	<!-- EN: 把任务总线威胁点数按档位与份额切分给各站点部件的配置表。 -->
+	<QING_SiteBudget_Main.description>A configuration table that splits a quest's threat points among site parts by tier and share.</QING_SiteBudget_Main.description>
+</LanguageData>

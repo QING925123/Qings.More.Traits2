@@ -240,7 +240,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_CombatFocus</defName>
 		<label>战斗专注</label>
-		<description>连续的交火让[PAWN_nameDef]进入高度专注状态，[PAWN_pronoun]的每一次出手都更加精准。脱离战斗片刻后，这种专注才会慢慢消退。</description>
+		<description>连续的交火让{PAWN_nameDef}进入高度专注状态，{PAWN_pronoun}的每一次出手都更加精准。脱离战斗片刻后，这种专注才会慢慢消退。</description>
 		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
 		<defaultLabelColor>(1.0, 0.85, 0.4)</defaultLabelColor>
 		<!-- 暖金 -->
@@ -327,7 +327,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_FormulaGrowth</defName>
 		<label>公式成长</label>
-		<description>随着经验不断累积，[PAWN_nameDef]的战斗本能以指数方式觉醒——只是每一层的收益都比上一层略少一点，最终趋于稳定。</description>
+		<description>随着经验不断累积，{PAWN_nameDef}的战斗本能以指数方式觉醒——只是每一层的收益都比上一层略少一点，最终趋于稳定。</description>
 		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
 		<defaultLabelColor>(0.95, 0.6, 0.3)</defaultLabelColor>
 		<!-- 橙 -->
@@ -417,7 +417,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_CurveGrowth</defName>
 		<label>曲线成长</label>
-		<description>[PAWN_nameDef]的力量并非阶梯式跃升，而是如潮水般平滑上涨。越是接近极限，每一分增长越是艰难。</description>
+		<description>{PAWN_nameDef}的力量并非阶梯式跃升，而是如潮水般平滑上涨。越是接近极限，每一分增长越是艰难。</description>
 		<hediffClass>QING_Traits.Hediff_QING_Level</hediffClass>
 		<defaultLabelColor>(0.55, 0.8, 0.95)</defaultLabelColor>
 		<!-- 浅青蓝 -->

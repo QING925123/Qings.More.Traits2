@@ -6,8 +6,8 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: 身旁每多一位并肩作战的同伴，[PAWN_nameDef]的攻势便更凌厉一分。[PAWN_pronoun]始终记得，自己从不是孤军奋战。 -->
-	<QING_Hediff_AllyGuard.description>For every comrade fighting side by side with [PAWN_nameDef], [PAWN_possessive] assault grows one degree sharper. [PAWN_pronoun] always remembers that [PAWN_pronoun] has never fought alone.</QING_Hediff_AllyGuard.description>
+	<!-- EN: 身旁每多一位并肩作战的同伴，{PAWN_nameDef}的攻势便更凌厉一分。{PAWN_pronoun}始终记得，自己从不是孤军奋战。 -->
+	<QING_Hediff_AllyGuard.description>For every comrade fighting side by side with {PAWN_nameDef}, {PAWN_possessive} assault grows one degree sharper. {PAWN_pronoun} always remembers that {PAWN_pronoun} has never fought alone.</QING_Hediff_AllyGuard.description>
 	<!-- EN: 同袍·援护 -->
 	<QING_Hediff_AllyGuard.label>Comrade: Support</QING_Hediff_AllyGuard.label>
 	<!-- EN: 敌意如潮水，我亦如洪流。\n\n‹color=#00FF00›10格范围内，每3名敌人提升一个等级。‹/color› -->
@@ -26,8 +26,8 @@
 	<QING_Hediff_LoneArmy.stages.4.label>Battle Spirit Rising - V</QING_Hediff_LoneArmy.stages.4.label>
 	<!-- EN: 战意昂扬·Ⅵ（满） -->
 	<QING_Hediff_LoneArmy.stages.5.label>Battle Spirit Rising - VI (Full)</QING_Hediff_LoneArmy.stages.5.label>
-	<!-- EN: 当身边聚拢的同伴达到八人，[PAWN_nameDef]便能感受到整支军阵的呼吸与节奏。[PAWN_pronoun]的每一次出手，都与军阵同频。 -->
-	<QING_Hediff_Phalanx.description>When eight comrades gather around, [PAWN_nameDef] can feel the breath and rhythm of the whole formation. Every strike [PAWN_pronoun] makes beats in time with the phalanx.</QING_Hediff_Phalanx.description>
+	<!-- EN: 当身边聚拢的同伴达到八人，{PAWN_nameDef}便能感受到整支军阵的呼吸与节奏。{PAWN_pronoun}的每一次出手，都与军阵同频。 -->
+	<QING_Hediff_Phalanx.description>When eight comrades gather around, {PAWN_nameDef} can feel the breath and rhythm of the whole formation. Every strike {PAWN_pronoun} makes beats in time with the phalanx.</QING_Hediff_Phalanx.description>
 	<!-- EN: 军阵·号令 -->
 	<QING_Hediff_Phalanx.label>Phalanx: Command</QING_Hediff_Phalanx.label>
 	<!-- EN: 我身边的一切皆是暮日的曦光...\n\n‹color=#00FF00›30格范围内，每5个尸体提升一个等级。‹/color› -->

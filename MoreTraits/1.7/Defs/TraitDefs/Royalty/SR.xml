@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>贵族子弟</label>
-				<description>[PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 获得帝国荣誉+2&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。{PAWN_possessive}言谈举止间仍保留着那份疏离的优雅，也使{PAWN_pronoun}在帝国体系中更容易获得认可。\n\n&lt;color=#00FF00&gt; - 获得帝国荣誉+2&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -118,7 +118,6 @@
 		<conflictingTraits>
 			<li>QING_XMDX</li>
 			<li>QING_KJDX</li>
-			<li>QING_LNDX</li>
 		</conflictingTraits>
 	</TraitDef>
 	
@@ -127,7 +126,7 @@
 		<degreeDatas>
 			<li>
 				<label>军功贵胄</label>
-				<description>[PAWN_nameDef]出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但[PAWN_pronoun]本人，还没有任何头衔。为了证明自己[PAWN_nameDef]来到了边缘世界接受考验。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得2枚“反粒子弹头”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但{PAWN_pronoun}本人，还没有任何头衔。为了证明自己{PAWN_nameDef}来到了边缘世界接受考验。\n\n&lt;color=#00FF00&gt; - 「晋衔」获得2枚“反粒子弹头”&lt;/color&gt;</description>
 				<statOffsets>
 					<IncomingDamageFactor>-0.05</IncomingDamageFactor>
 					<!--受到伤害乘数-->
@@ -150,7 +149,7 @@
 								<spawnPosition>NearTraitHolder</spawnPosition>
 							</li>
 						</rewards>
-						<messageText>[PAWN_nameDef]获得了帝国嘉奖——2枚反粒子弹头！</messageText>
+						<messageText>{PAWN_nameDef}获得了帝国嘉奖——2枚反粒子弹头！</messageText>
 						<messageType>Positive</messageType>
 					</li>
 				</titleEffects>

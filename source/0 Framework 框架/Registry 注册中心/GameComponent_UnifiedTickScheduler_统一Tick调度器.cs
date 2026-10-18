@@ -137,6 +137,11 @@ namespace QING_Traits
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器
             Register(2500, GameComponent_BJ_执念管理器.DoTick);
+            // 条件检测器：冷却记录 / 受伤记录 / 结果缓存 的定期清理
+            // 【修复】此前 DoTick2500() 从未被注册，导致下列静态字典无界增长（内存泄漏）：
+            //   - ConditionCheckerBase.cooldownRecords（每次 IsInCooldown 写入）
+            //   - PawnRecentlyDamagedChecker.lastDamageRecords（每次受伤写入）
+            Register(2500, GameComponent_ConditionChecker.DoTick2500);
 
             // === 5000t 频段（约8.3游戏小时）===
             // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）

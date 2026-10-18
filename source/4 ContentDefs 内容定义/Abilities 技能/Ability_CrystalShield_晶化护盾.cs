@@ -121,18 +121,19 @@ namespace QING_Traits
             // 添加护盾效果
             targetPawn.health.AddHediff(crystalShield);
 
-            // 显示效果（使用翻译key）
-            string appliedText = "QING_CrystalShield.Applied".Translate();
-            MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map,
-                appliedText, ColorLibrary.Blue, 2f);
+            // 护盾成功挂上目标的一刻：冰蓝盾牌图标从目标身上跳出 + 自建「护盾成形」音
+            // 图标走原版 meta icon 通道（自带 30~60 度上抛弧线、0.7 缩放、轻微自旋）
+            if (targetPawn.Spawned && targetPawn.MapHeld != null)
+            {
+                FleckDef shieldIcon = DefDatabase<FleckDef>.GetNamedSilentFail("QING_Fleck_ShieldIcon");
+                if (shieldIcon != null)
+                {
+                    FleckMaker.ThrowMetaIcon(targetPawn.Position, targetPawn.MapHeld, shieldIcon);
+                }
 
-            // 添加原版特效
-            // 1. 闪光效果
-            MoteMaker.MakeAttachedOverlay(targetPawn, DefDatabase<ThingDef>.GetNamed("Mote_ResurrectFlash"), default, 2f, -1f);
-
-            // 播放音效
-            SoundDefOf.PsychicPulseGlobal.PlayOneShot(
-                new TargetInfo(targetPawn.Position, targetPawn.Map));
+                SoundDef formSound = DefDatabase<SoundDef>.GetNamedSilentFail("QING_CrystalShield_Form");
+                formSound?.PlayOneShot(new TargetInfo(targetPawn.Position, targetPawn.MapHeld));
+            }
         }
 
         /// <summary>

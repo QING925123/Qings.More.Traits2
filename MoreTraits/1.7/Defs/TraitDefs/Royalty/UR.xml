@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>魂寄虚渊</label>
-				<description>虚境裂隙曾毫无征兆地在[PAWN_nameDef]的世界上撕开一道裂口。当大多数人在尖叫与混乱中逃离时，[PAWN_nameDef]却鬼使神差地将手伸进了那道紫色的深渊，裂隙在那一瞬间闭合了。再次醒来时，[PAWN_nameDef]的瞳孔深处多了一抹永不熄灭的紫色微光。一个来自虚境的古老的不羁魂灵寄居在了[PAWN_possessive]体内。但凡人血肉之躯太脆弱了，根本承受不住虚境无穷无尽的力量。每一次心跳都在灼烧神经，每一次呼吸都在透支生命。\n\n&lt;color=#00FF00&gt;【状态】\n - 无穷无尽的灵能\n 【技能】\n - 通过祈求呼唤某位虚境"超主"的注意\n - 渴求之器具\n - 生命之织缕\n - 世界之喰煞\n - 魂灵之月窠\n但同时会受到四位“超主”的限制，每一种赐福都是独特的&lt;/color&gt;</description>
+				<description>虚境裂隙曾毫无征兆地在{PAWN_nameDef}的世界上撕开一道裂口。当大多数人在尖叫与混乱中逃离时，{PAWN_nameDef}却鬼使神差地将手伸进了那道紫色的深渊，裂隙在那一瞬间闭合了。再次醒来时，{PAWN_nameDef}的瞳孔深处多了一抹永不熄灭的紫色微光。一个来自虚境的古老的不羁魂灵寄居在了{PAWN_possessive}体内。但凡人血肉之躯太脆弱了，根本承受不住虚境无穷无尽的力量。每一次心跳都在灼烧神经，每一次呼吸都在透支生命。\n\n&lt;color=#00FF00&gt;【状态】\n - 无穷无尽的灵能\n 【技能】\n - 通过祈求呼唤某位虚境"超主"的注意\n - 渴求之器具\n - 生命之织缕\n - 世界之喰煞\n - 魂灵之月窠\n但同时会受到四位“超主”的限制，每一种赐福都是独特的&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicEntropyGain MayRequire="Ludeon.RimWorld.Royalty">3</PsychicEntropyGain>
 					<!--心灵熵增系数-->
@@ -63,7 +63,7 @@
 		<degreeDatas>
 			<li>
 				<label>诞资圣武</label>
-				<description>[PAWN_nameDef]是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分——并非指物质财富，而是其文明巅峰时期关于“卓越人类”理念的活体结晶。[PAWN_pronoun]在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对[PAWN_pronoun]而言并非坠落，对“天授”实质极端现实的压力测试。\n\n&lt;color=#00FF00&gt; - 超凡的领袖魅力，不会与任何人发生社交冲突&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是陨落的闪耀世界的遗腹子，身为帝国那宏大遗产的一部分——并非指物质财富，而是其文明巅峰时期关于“卓越人类”理念的活体结晶。{PAWN_pronoun}在诞生前就接受了最精密的胚胎优化与神经潜能开发，其基因序列中编译了超越常人的学习适应性与生理协调基准。流亡至边缘世界，对{PAWN_pronoun}而言并非坠落，对“天授”实质极端现实的压力测试。\n\n&lt;color=#00FF00&gt; - 超凡的领袖魅力，不会与任何人发生社交冲突&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>2.0</PawnBeauty>
 					<!--魅力-->

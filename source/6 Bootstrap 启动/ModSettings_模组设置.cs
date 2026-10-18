@@ -111,6 +111,14 @@ namespace QING_Traits
         public TraitSortMode traitSortMode = TraitSortMode.None; // 特性排序模式（不排序/等级由高到低/等级由低到高）
         public bool ShowTraitCompatTags = true;                // 是否显示「解锁于：DLC/联动Mod」标签 (默认开启)
 
+        /// <summary>
+        /// 设置界面动效开关（默认关闭）。
+        /// 控制扫描线、呼吸光、开关拇指滑行、数值脉冲这些纯装饰效果。
+        /// 默认关是有意的：动效只是调味，不该让"快速改个设置"变成要等它演完。
+        /// 由 Other 页「UI 显示设置」里的开关写入，每帧同步到 QingUIAnim.Enabled。
+        /// </summary>
+        public bool EnableUIAnimations = false;
+
         // ========== 染色覆盖设置 ==========
         public bool ForceColorOverride = true;                 // 强制特性染色，覆盖其他mod的颜色设置 (默认开启)
 
@@ -182,6 +190,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref showTraitSortButton, "showTraitSortButton", true);
             Scribe_Values.Look(ref traitSortMode, "traitSortMode", TraitSortMode.None);
             Scribe_Values.Look(ref ShowTraitCompatTags, "ShowTraitCompatTags", true);
+            Scribe_Values.Look(ref EnableUIAnimations, "EnableUIAnimations", false);
 
             // 染色覆盖设置序列化
             Scribe_Values.Look(ref ForceColorOverride, "ForceColorOverride", true);
@@ -875,6 +884,27 @@ namespace QING_Traits
         private enum SettingsTab { General, Traits, Events, Other, AuthorNote }
         private SettingsTab currentTab = SettingsTab.General;
 
+        /// <summary>上一次绘制时的标签页，用于检测切页并丢弃滚动插值缓存</summary>
+        private SettingsTab lastDrawnTab = SettingsTab.General;
+
+        // ── P2 自绘标签栏相关状态 ────────────────────────────────────────
+
+        /// <summary>
+        /// 主标签栏五段文本（已翻译）。缓存起来是因为自绘标签栏要按索引取文本，
+        /// 每帧重新 Translate 五次虽然不贵，但没必要。
+        /// 语言切换后在 WriteSettings（即关窗）时清空，下次打开自动重建。
+        /// </summary>
+        private readonly List<string> mainTabLabels = new(5);
+
+        /// <summary>事件页二级标签栏两段文本（已翻译）</summary>
+        private readonly List<string> eventsTabLabels = new(2);
+
+        /// <summary>主标签页转场起始时刻，负数表示当前不在转场中</summary>
+        private float mainTabTransitionStart = -1f;
+
+        /// <summary>事件页二级标签转场起始时刻，负数表示当前不在转场中</summary>
+        private float eventsTabTransitionStart = -1f;
+
         /// <summary>
         /// 事件控制页面的二级标签页 - 任务 / 游戏事件
         /// </summary>
@@ -960,35 +990,247 @@ namespace QING_Traits
             // 用完全限定名调用，避免本文件为一行代码新增 using。
             QING_Traits.CacheSystem.CacheRegistry.EnsureInitialized();
             QING_Traits.CacheSystem.CacheRegistry.ClearByScope(QING_Traits.CacheSystem.CacheScope.Settings);
+
+            // 关窗时清掉自绘标签栏的文本缓存与悬停记录：
+            //   1. 玩家可能在两次打开之间切换了语言，缓存不清就会一直显示旧语言；
+            //   2. 悬停记录不清的话，下次打开时鼠标若正好停在第一段上，不会响悬停音效。
+            QingUITabs.ResetHover();
+            mainTabLabels.Clear();
+            eventsTabLabels.Clear();
+
+            // 顺带清掉动画与拖动状态：窗口已关，这些插值残留没有任何意义，
+            // 留着只会让下次打开时开关拇指从半途继续爬。
+            QingUIAnim.ResetAll();
+            QingUIControls.ResetDrag();
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
             Qing_ModSettings.EnsureInitialized();
 
+            // 每帧把设置项同步到动画层：在 Other 页拨动动画开关后立刻生效，不用关窗重开。
+            // 开销只有一次 bool 赋值。
+            QingUIAnim.Enabled = Settings.EnableUIAnimations;
+
+            // 快捷键先处理：它可能改 currentTab，改完下面那段检测才能正确清理状态。
+            // 必须放在 EnsureTabLabels 之前 —— 快捷键里可能调 WriteSettings()，
+            // 而 WriteSettings 会清空标签文本缓存；顺序反了的话本帧标签栏会空白一下。
+            HandleShortcuts();
+
+            EnsureTabLabels();
+
+            // 切页时丢弃滚动缓存与动画状态的插值目标。
+            // 不清滚动：上一页残留的目标值会把新页首帧拽到越界位置再弹回来。
+            // 不清动画：开关拇指会从上次的半途位置继续爬，看起来像"自己动了一下"。
+            if (lastDrawnTab != currentTab)
+            {
+                QingUIScroll.ClearAll();
+                QingUIAnim.ResetAll();
+                QingUIControls.ResetDrag();
+                lastDrawnTab = currentTab;
+            }
+
             // 为原版标题留出 45 像素的空间
             float topMargin = 45f;
-            Rect tabRect = new(inRect.x, inRect.y + topMargin, inRect.width, 40f);
-            List<TabRecord> tabs =
-            [
-                new TabRecord("QING_Settings_Tab_General".Translate(), () => currentTab = SettingsTab.General, currentTab == SettingsTab.General),
-                new TabRecord("QING_Settings_Tab_Traits".Translate(), () => currentTab = SettingsTab.Traits, currentTab == SettingsTab.Traits),
-                new TabRecord("QING_Settings_Tab_Events".Translate(), () => currentTab = SettingsTab.Events, currentTab == SettingsTab.Events),
-                new TabRecord("QING_Settings_Tab_Other".Translate(), () => currentTab = SettingsTab.Other, currentTab == SettingsTab.Other),
-                new TabRecord("QING_Settings_Tab_AuthorNote".Translate(), () => currentTab = SettingsTab.AuthorNote, currentTab == SettingsTab.AuthorNote)
-            ];
-            TabDrawer.DrawTabs(tabRect, tabs);
 
-            // 压缩 Tab 栏与内容区的缝隙（从 12 增加到 15 以达到更近的 2 像素间距）
-            Rect contentRect = new(inRect.x, tabRect.yMax - 15f, inRect.width, inRect.height - topMargin - 25f);
+            // ── 自绘标签栏（P2）：等宽分段 + 选中态青条，替换原版斜面纸片
+            Rect tabRect = new(inRect.x, inRect.y + topMargin, inRect.width, QingUITabs.Height);
+            int clicked = QingUITabs.Draw(tabRect, mainTabLabels, (int)currentTab, QingUITabs.BarIdMain);
 
-            Widgets.DrawMenuSection(contentRect);
+            if (clicked >= 0 && clicked != (int)currentTab)
+            {
+                // 统一走 SwitchTab：清转场/滚动/动画/拖动四样状态
+                SwitchTab((SettingsTab)clicked);
+            }
 
-            if (currentTab == SettingsTab.General) DoGeneralSettings(contentRect.ContractedBy(20f));
-            else if (currentTab == SettingsTab.Traits) DoTraitSettings(contentRect.ContractedBy(10f));
-            else if (currentTab == SettingsTab.Events) DoEventsSettings(contentRect.ContractedBy(15f));
-            else if (currentTab == SettingsTab.Other) DoOtherSettings(contentRect.ContractedBy(15f));
-            else DoAuthorNoteSettings(contentRect.ContractedBy(15f));
+            // 内容区紧贴标签栏下方，只留 4 像素缝隙。
+            // 原版用 tabRect.yMax - 15f 是为了让 TabDrawer 的斜面尖角插进内容区，
+            // 自绘标签栏没有尖角，顶到下面反而干净。
+            Rect contentRect = new(inRect.x, tabRect.yMax + QingTheme.GapS, inRect.width,
+                inRect.height - topMargin - QingUITabs.Height - QingTheme.GapS);
+
+            // 外层容器改为自绘科技面板：深底 + 1px 描边 + 顶部受光线 + 四角 L 形角标。
+            // 原来的 Widgets.DrawMenuSection 是原版那张"灰纸"，与自绘内页风格冲突。
+            QingUI.Panel(contentRect);
+
+            // 内页区域扣掉面板内边距，不再各处写不同的 ContractedBy
+            Rect inner = contentRect.ContractedBy(QingTheme.PanelPadX, QingTheme.PanelPadY);
+
+            // ── 切页转场：内容横向滑入
+            // slide 由 8 滑到 0，只改 x 不改宽度 —— 宽度一变，内部的 Text.CalcHeight 和
+            // ScrollView 的 clamp 边界都会跟着抖，反而比不动画更难看。
+            // x 最多右移 8 像素，而 inner 右侧本来就留了 PanelPadX(12) 的边距，
+            // 溢出部分落在面板内边距里，肉眼看不出裁切，所以不需要 GUIClip。
+            float slide = QingUITransition.SlideOffset(QingUITransition.Advance(ref mainTabTransitionStart));
+            Rect drawInner = slide > 0.01f
+                ? new Rect(inner.x + slide, inner.y, inner.width, inner.height)
+                : inner;
+
+            DispatchTabContent(drawInner);
+
+            // ── 扫描线（P4）：一条极淡的青色光带在内容区缓慢下移，制造「设备正在运转」的暗示。
+            // 必须画在 DispatchTabContent 之后：IMGUI 没有 z 序，只能靠"后画者在上"。
+            // alpha 压到 0.09、厚度 3px —— 再亮就会干扰读文字，那就成了缺点而不是科技感。
+            // 动画开关关闭时 ScanLine 内部第一行就 return，零开销。
+            QingUIAnim.ScanLine(inner, QingTheme.AccentCyan, 3.2f, 3f, 0.09f);
+        }
+
+        /// <summary>标签页总数，供循环切页取模用</summary>
+        private const int TabCount = 5;
+
+        /// <summary>
+        /// 任务 / 事件列表行里「开关」到「名称」的水平间距。
+        /// 数值 = QingUIControls.ToggleW (44) + QingTheme.GapL (12)。
+        /// 写成常量而不是每次内联，是为了让三处行绘制（任务 / 青事件 / 原版事件）
+        /// 与两个行高计算函数的 descWidth 永远保持一致 —— 这五处只要有一处漏改，
+        /// 表现就是「描述最后一行被裁掉」，而且只在描述刚好压线的那几条上出现，极难察觉。
+        /// </summary>
+        private const float TaskLabelOffset = 56f;
+
+        /// <summary>
+        /// 切到指定标签页，并重置所有与该页绑定的瞬时状态。
+        ///
+        /// 抽成一个方法而不是各处直接写 <c>currentTab = x</c>，是为了保证
+        /// 「点击标签栏」和「快捷键」两条入口的行为完全一致 ——
+        /// 包括转场起点、滚动插值、动画状态、拖动状态这四样都必须一起清，
+        /// 漏清一样就会出现「用快捷键切页后开关抖一下」这类只在特定路径复现的怪症。
+        /// </summary>
+        private void SwitchTab(SettingsTab tab)
+        {
+            if (tab == currentTab) return;
+
+            currentTab = tab;
+            mainTabTransitionStart = Time.realtimeSinceStartup;
+
+            QingUIScroll.ClearAll();
+            QingUIAnim.ResetAll();
+            QingUIControls.ResetDrag();
+            lastDrawnTab = tab;
+        }
+
+        /// <summary>
+        /// 处理设置窗口的键盘快捷键。
+        ///
+        /// 【为什么需要这块】
+        /// P2 把原版 <c>TabDrawer</c> 换成自绘标签栏后，TabDrawer 自带的
+        /// 键盘/手柄导航（Tab 切换、方向键移动）一并失去。这里用显式快捷键
+        /// 把它补回来，并且比原版覆盖更全。
+        ///
+        /// 【为什么以「无输入焦点」为前提】
+        /// 设置页里有搜索框与数值输入框。若不做焦点守卫，玩家在搜索框里
+        /// 打 Ctrl+1 会变成切页，正在输入的内容会被生生打断 —— 这是最招人烦的一类 bug。
+        /// </summary>
+        private void HandleShortcuts()
+        {
+            Event ev = Event.current;
+            if (ev == null || ev.type != EventType.KeyDown) return;
+
+            bool ctrl = ev.control || ev.command;
+
+            // ── Ctrl+Shift+T：开关界面动画。
+            // 放在焦点守卫之前：这个组合带 Shift，不与任何输入框的按键冲突，
+            // 且「想立刻关掉晃眼动画」的玩家往往正被动画烦着，不该再要求他先移开焦点。
+            if (ctrl && ev.shift && ev.keyCode == KeyCode.T)
+            {
+                Settings.EnableUIAnimations = !Settings.EnableUIAnimations;
+                QingUIAnim.Enabled = Settings.EnableUIAnimations;
+                WriteSettings();
+                ev.Use();
+                return;
+            }
+
+            // 有输入焦点就到此为止，下面的裸键（方向键等）一律不接管
+            if (!GUI.GetNameOfFocusedControl().NullOrEmpty()) return;
+
+            // ── Ctrl+数字：直跳指定页（1..5 对应五个标签）
+            if (ctrl)
+            {
+                int index = -1;
+                switch (ev.keyCode)
+                {
+                    case KeyCode.Alpha1:
+                    case KeyCode.Keypad1: index = 0; break;
+                    case KeyCode.Alpha2:
+                    case KeyCode.Keypad2: index = 1; break;
+                    case KeyCode.Alpha3:
+                    case KeyCode.Keypad3: index = 2; break;
+                    case KeyCode.Alpha4:
+                    case KeyCode.Keypad4: index = 3; break;
+                    case KeyCode.Alpha5:
+                    case KeyCode.Keypad5: index = 4; break;
+                    default: break;
+                }
+
+                if (index >= 0 && index < TabCount)
+                {
+                    SwitchTab((SettingsTab)index);
+                    RimWorld.SoundDefOf.RowTabSelect.PlayOneShotOnCamera();
+                    ev.Use();
+                    return;
+                }
+
+                // ── Ctrl+Tab / Ctrl+Shift+Tab：循环切页（与浏览器、IDE 的习惯一致）
+                if (ev.keyCode == KeyCode.Tab)
+                {
+                    int cur = (int)currentTab;
+                    int next = ev.shift
+                        ? (cur - 1 + TabCount) % TabCount
+                        : (cur + 1) % TabCount;
+                    SwitchTab((SettingsTab)next);
+                    RimWorld.SoundDefOf.RowTabSelect.PlayOneShotOnCamera();
+                    ev.Use();
+                    return;
+                }
+            }
+
+            // ── 左右方向键：无修饰键时切页
+            if (ev.keyCode == KeyCode.LeftArrow || ev.keyCode == KeyCode.RightArrow)
+            {
+                int cur = (int)currentTab;
+                int next = ev.keyCode == KeyCode.LeftArrow
+                    ? (cur - 1 + TabCount) % TabCount
+                    : (cur + 1) % TabCount;
+                SwitchTab((SettingsTab)next);
+                RimWorld.SoundDefOf.RowTabSelect.PlayOneShotOnCamera();
+                ev.Use();
+            }
+        }
+
+        /// <summary>
+        /// 按当前标签页分发到各页绘制方法。
+        /// 单独抽出来是为了让转场逻辑只作用于「一个 Rect」，不必重复五遍分支。
+        /// </summary>
+        private void DispatchTabContent(Rect inner)
+        {
+            if (currentTab == SettingsTab.General) DoGeneralSettings(inner.ContractedBy(QingTheme.GapS));
+            else if (currentTab == SettingsTab.Traits) DoTraitSettings(inner);
+            else if (currentTab == SettingsTab.Events) DoEventsSettings(inner.ContractedBy(QingTheme.GapXS));
+            else if (currentTab == SettingsTab.Other) DoOtherSettings(inner.ContractedBy(QingTheme.GapXS));
+            else DoAuthorNoteSettings(inner.ContractedBy(QingTheme.GapXS));
+        }
+
+        /// <summary>
+        /// 惰性重建标签文本缓存。
+        /// 只在第一次绘制（或关窗后重开）时翻译，避免每帧五次 Translate。
+        /// </summary>
+        private void EnsureTabLabels()
+        {
+            if (mainTabLabels.Count != 5)
+            {
+                mainTabLabels.Clear();
+                mainTabLabels.Add("QING_Settings_Tab_General".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_Traits".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_Events".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_Other".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_AuthorNote".Translate());
+            }
+
+            if (eventsTabLabels.Count != 2)
+            {
+                eventsTabLabels.Clear();
+                eventsTabLabels.Add("QING_Settings_Events_Tab_Tasks".Translate());
+                eventsTabLabels.Add("QING_Settings_Events_Tab_GameEvents".Translate());
+            }
         }
 
         /// <summary>
@@ -996,18 +1238,23 @@ namespace QING_Traits
         /// </summary>
         private void DoEventsSettings(Rect inRect)
         {
-            // 二级标签页：任务 / 游戏事件
-            float tabHeight = 40f;
-            Rect subTabRect = new(inRect.x, inRect.y, inRect.width, tabHeight);
-            List<TabRecord> subTabs =
-            [
-                new TabRecord("QING_Settings_Events_Tab_Tasks".Translate(), () => currentEventsSubTab = EventsSubTab.Tasks, currentEventsSubTab == EventsSubTab.Tasks),
-                new TabRecord("QING_Settings_Events_Tab_GameEvents".Translate(), () => currentEventsSubTab = EventsSubTab.GameEvents, currentEventsSubTab == EventsSubTab.GameEvents)
-            ];
-            TabDrawer.DrawTabs(subTabRect, subTabs);
+            EnsureTabLabels();
 
-            // 内容区：紧贴标签栏下方（与主标签页相同的布局手法）
-            Rect contentRect = new(inRect.x, subTabRect.yMax - 15f, inRect.width, inRect.height - tabHeight + 15f);
+            // 二级标签页：任务 / 游戏事件（同样自绘，但比主标签栏矮一档，形成层级）
+            Rect subTabRect = new(inRect.x, inRect.y, inRect.width, QingUITabs.Height);
+            int clicked = QingUITabs.Draw(subTabRect, eventsTabLabels, (int)currentEventsSubTab, QingUITabs.BarIdEvents);
+
+            if (clicked >= 0 && clicked != (int)currentEventsSubTab)
+            {
+                currentEventsSubTab = (EventsSubTab)clicked;
+                eventsTabTransitionStart = Time.realtimeSinceStartup;
+            }
+
+            // 转场：只改 x 不改宽度，理由同主标签页（宽度变化会让 Text.CalcHeight 抖）
+            float slide = QingUITransition.SlideOffset(QingUITransition.Advance(ref eventsTabTransitionStart));
+
+            Rect contentRect = new(inRect.x + slide, subTabRect.yMax + QingTheme.GapS, inRect.width,
+                inRect.height - QingUITabs.Height - QingTheme.GapS);
 
             if (currentEventsSubTab == EventsSubTab.Tasks)
                 DoTasksSettings(contentRect);
@@ -1036,7 +1283,7 @@ namespace QING_Traits
             }
 
             Rect viewRect = new(0f, 0f, rowWidth, totalHeight);
-            Widgets.BeginScrollView(inRect, ref scrollPositionTasks, viewRect);
+            QingUIScroll.Begin(inRect, ref scrollPositionTasks, viewRect, QingUIScroll.IdTasks);
 
             float y = 0f;
             foreach (var questDef in allModTasks)
@@ -1047,7 +1294,7 @@ namespace QING_Traits
                 y += rowHeight + 5f;
             }
 
-            Widgets.EndScrollView();
+            QingUIScroll.End();
         }
 
         /// <summary>
@@ -1055,7 +1302,7 @@ namespace QING_Traits
         /// </summary>
         private float GetTaskRowHeight(QuestScriptDef questDef, float rowWidth)
         {
-            float descWidth = rowWidth - 45f; // 与描述绘制宽度保持一致
+            float descWidth = rowWidth - TaskLabelOffset - 5f; // 与描述绘制宽度保持一致
             float descHeight = 0f;
             if (!string.IsNullOrEmpty(questDef.description))
             {
@@ -1079,11 +1326,14 @@ namespace QING_Traits
             // 悬停提示
             TooltipHandler.TipRegion(rowRect, "QING_Settings_Task_Tooltip".Translate());
 
-            // 任务启用开关
-            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            // 任务启用开关：原版 24×24 方框换自绘胶囊。
+            // 胶囊宽 44（比原方框宽 20），所以名称起点从 x+40 挪到 x+56，
+            // 描述宽度相应从 -45 收到 -61 —— GetTaskRowHeight 里的 descWidth 必须同步，
+            // 否则换行高度算得比实际宽，描述末行会被裁掉。
+            Rect switchRect = new(rowRect.x, rowRect.y + 5f, QingUIControls.ToggleW, 30f);
             bool isEnabled = Settings.IsTaskEnabled(questDef.defName);
             bool newEnabled = isEnabled;
-            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            QingUIControls.ToggleSwitch(switchRect, ref newEnabled, questDef.defName.GetHashCode());
             if (newEnabled != isEnabled)
             {
                 Settings.SetTaskEnabled(questDef.defName, newEnabled);
@@ -1092,16 +1342,18 @@ namespace QING_Traits
             }
 
             // 任务名称
-            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            Rect labelRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 5f, rowRect.width - TaskLabelOffset - 5f, 25f);
             Widgets.Label(labelRect, questDef.LabelCap);
 
             // 任务描述（自动换行，占满剩余行高，确保完整显示）
             if (!string.IsNullOrEmpty(questDef.description))
             {
-                Rect descRect = new(rowRect.x + 40f, rowRect.y + 30f, rowRect.width - 45f, rowRect.height - 35f);
-                GUI.color = Color.grey;
-                Widgets.Label(descRect, questDef.description);
-                GUI.color = Color.white;
+                Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 30f,
+                    rowRect.width - TaskLabelOffset - 5f, rowRect.height - 35f);
+                using (QingUI.WithColor(Color.grey))
+                {
+                    Widgets.Label(descRect, questDef.description);
+                }
             }
         }
 
@@ -1149,7 +1401,7 @@ namespace QING_Traits
             }
 
             Rect viewRect = new(0f, 0f, inRect.width - 20f, totalHeight);
-            Widgets.BeginScrollView(inRect, ref scrollPositionEvents, viewRect);
+            QingUIScroll.Begin(inRect, ref scrollPositionEvents, viewRect, QingUIScroll.IdGameEvents);
 
             float y = 0f;
 
@@ -1164,13 +1416,10 @@ namespace QING_Traits
                     {
                         // 分组标题（来源Mod名称）
                         Rect headerRect = new(0f, y, viewRect.width, headerHeight);
-                        Text.Font = GameFont.Tiny;
-                        GUI.color = Color.grey;
-                        Text.Anchor = TextAnchor.MiddleCenter;
-                        Widgets.Label(headerRect, modName);
-                        Text.Anchor = TextAnchor.UpperLeft;
-                        GUI.color = Color.white;
-                        Text.Font = GameFont.Small;
+                        using (QingUI.With(Color.grey, GameFont.Tiny, TextAnchor.MiddleCenter))
+                        {
+                            Widgets.Label(headerRect, modName);
+                        }
                         y += headerHeight;
                         groupMod = modName;
                     }
@@ -1193,7 +1442,7 @@ namespace QING_Traits
                 }
             }
 
-            Widgets.EndScrollView();
+            QingUIScroll.End();
         }
 
         /// <summary>
@@ -1211,28 +1460,34 @@ namespace QING_Traits
                 Widgets.DrawHighlight(rowRect);
             }
 
-            // 事件启用开关
-            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            // 整行悬停说明（2026-10：每个可选项都要有说明）
+            TooltipHandler.TipRegion(rowRect, "QING_Settings_Event_Tooltip".Translate());
+
+            // 事件启用开关（自绘胶囊，2026-10 统一控件层）
+            Rect switchRect = new(rowRect.x, rowRect.y + 5f, QingUIControls.ToggleW, 30f);
             bool isEnabled = Settings.IsEventEnabled(eventDef.defName);
             bool newEnabled = isEnabled;
-            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            QingUIControls.ToggleSwitch(switchRect, ref newEnabled, eventDef.defName.GetHashCode());
             if (newEnabled != isEnabled)
             {
                 Settings.SetEventEnabled(eventDef.defName, newEnabled);
             }
 
             // 事件名称（label 为空时回退到 defName）
-            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            Rect labelRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 5f,
+                rowRect.width - TaskLabelOffset - 5f, 25f);
             string displayLabel = !eventDef.label.NullOrEmpty() ? eventDef.label : eventDef.defName;
             Widgets.Label(labelRect, displayLabel);
 
             // 事件描述（可选，自动换行，行高已由 GetQingEventRowHeight 动态计算）
             if (!string.IsNullOrEmpty(eventDef.description))
             {
-                Rect descRect = new(rowRect.x + 40f, rowRect.y + 30f, rowRect.width - 45f, rowRect.height - 35f);
-                GUI.color = Color.grey;
-                Widgets.Label(descRect, eventDef.description);
-                GUI.color = Color.white;
+                Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 30f,
+                    rowRect.width - TaskLabelOffset - 5f, rowRect.height - 35f);
+                using (QingUI.WithColor(Color.grey))
+                {
+                    Widgets.Label(descRect, eventDef.description);
+                }
             }
         }
 
@@ -1242,7 +1497,7 @@ namespace QING_Traits
         /// </summary>
         private float GetQingEventRowHeight(QING_Traits.EventSystem.QING_EventDef eventDef, float rowWidth)
         {
-            float descWidth = rowWidth - 45f; // 与描述绘制宽度保持一致
+            float descWidth = rowWidth - TaskLabelOffset - 5f; // 与描述绘制宽度保持一致
             float descHeight = 0f;
             if (!string.IsNullOrEmpty(eventDef.description))
             {
@@ -1263,27 +1518,33 @@ namespace QING_Traits
                 Widgets.DrawHighlight(rowRect);
             }
 
-            // 事件启用开关
-            Rect checkBoxRect = new(rowRect.x, rowRect.y + 10f, 30f, 25f);
+            // 整行悬停说明（2026-10：每个可选项都要有说明）
+            TooltipHandler.TipRegion(rowRect, "QING_Settings_Event_Tooltip".Translate());
+
+            // 事件启用开关（自绘胶囊，2026-10 统一控件层）
+            Rect switchRect = new(rowRect.x, rowRect.y + 5f, QingUIControls.ToggleW, 30f);
             bool isEnabled = Settings.IsEventEnabled(incidentDef.defName);
             bool newEnabled = isEnabled;
-            Widgets.Checkbox(checkBoxRect.x, checkBoxRect.y, ref newEnabled, 24f);
+            QingUIControls.ToggleSwitch(switchRect, ref newEnabled, incidentDef.defName.GetHashCode());
             if (newEnabled != isEnabled)
             {
                 Settings.SetEventEnabled(incidentDef.defName, newEnabled);
             }
 
             // 事件名称
-            Rect labelRect = new(rowRect.x + 40f, rowRect.y + 5f, rowRect.width - 45f, 25f);
+            Rect labelRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 5f,
+                rowRect.width - TaskLabelOffset - 5f, 25f);
             Widgets.Label(labelRect, incidentDef.LabelCap);
 
             // 事件描述
             if (!string.IsNullOrEmpty(incidentDef.description))
             {
-                Rect descRect = new(rowRect.x + 40f, rowRect.y + 28f, rowRect.width - 45f, 15f);
-                GUI.color = Color.grey;
-                Widgets.Label(descRect, incidentDef.description);
-                GUI.color = Color.white;
+                Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 28f,
+                    rowRect.width - TaskLabelOffset - 5f, 15f);
+                using (QingUI.WithColor(Color.grey))
+                {
+                    Widgets.Label(descRect, incidentDef.description);
+                }
             }
         }
     }

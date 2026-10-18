@@ -77,7 +77,7 @@
 		<degreeDatas>
 			<li>
 				<label>运维</label>
-				<description>{PAWN_nameDef}作为殖民地最可靠的维护专家，{PAWN_possessive}总能第一时间发现设备的异常征兆，让最顽固的机械重新恢复运转。在大量与机械设备的打交道的过程中，[PAWN_pronoun]不仅能从最细微的振动与声响中预判设备故障，更掌握一种特殊的电磁干预技巧——通过定向高频脉冲，可短暂瘫痪敌对机械的关节伺服系统，使其装甲陷入强直锁死。\n\n&lt;color=#00FF00&gt;【技能】\n - 瘫痪机械体的装甲&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}作为殖民地最可靠的维护专家，{PAWN_possessive}总能第一时间发现设备的异常征兆，让最顽固的机械重新恢复运转。在大量与机械设备的打交道的过程中，{PAWN_pronoun}不仅能从最细微的振动与声响中预判设备故障，更掌握一种特殊的电磁干预技巧——通过定向高频脉冲，可短暂瘫痪敌对机械的关节伺服系统，使其装甲陷入强直锁死。\n\n&lt;color=#00FF00&gt;【技能】\n - 瘫痪机械体的装甲&lt;/color&gt;</description>
 				<statOffsets>
 					<MechRepairSpeed>0.25</MechRepairSpeed>
 					<!--机械修理速度-->
@@ -179,7 +179,7 @@
 		<degreeDatas>
 			<li>
 				<label>热络</label>
-				<description>[PAWN_nameDef]享受与他人交谈互动的时光。[PAWN_pronoun]乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，[PAWN_pronoun]的存在也总能带来一些轻松的声音。\n\n&lt;color=#00FF00&gt; - 闲下来时会频繁进行社交互动，并放大所有社交影响&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}享受与他人交谈互动的时光。{PAWN_pronoun}乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，{PAWN_pronoun}的存在也总能带来一些轻松的声音。\n\n&lt;color=#00FF00&gt; - 闲下来时会频繁进行社交互动，并放大所有社交影响&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -198,6 +198,9 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_ZCZZ</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YGSD</defName>
@@ -266,13 +269,16 @@
 				<description>{PAWN_nameDef}对食物没有任何偏好，{PAWN_possessive}能以同样平静的心态享用豪华盛宴或简陋军粮。这种特质让{PAWN_pronoun}在物资匮乏时成为最可靠的生存者，哪怕只有虫肉甚至是不可名状的莫名事物。\n\n&lt;color=#00FF00&gt; - 可以在任何地方吃饭，甚至包括在地上吃饭！&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_MSJSJ</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YLGQ</defName>
 		<degreeDatas>
 			<li>
 				<label>异类共情</label>
-				<description>{PAWN_nameDef}的情感反应完全违背常理，{PAWN_possessive}会为敌人的阵亡黯然神伤，却对同伴的牺牲无动于衷。当殖民地遭遇外部威胁事件时，[PAWN_nameDef]非但不会感到恐惧，反而会产生一种扭曲的兴奋感。[PAWN_pronoun]会将敌人视为期盼已久的“天兵”——是来“净化”这个令[PAWN_pronoun]厌倦的殖民地、终结这沉闷生活的解脱者。\n\n&lt;color=#00FF00&gt; - 渴望殖民地被毁灭&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的情感反应完全违背常理，{PAWN_possessive}会为敌人的阵亡黯然神伤，却对同伴的牺牲无动于衷。当殖民地遭遇外部威胁事件时，{PAWN_nameDef}非但不会感到恐惧，反而会产生一种扭曲的兴奋感。{PAWN_pronoun}会将敌人视为期盼已久的“天兵”——是来“净化”这个令{PAWN_pronoun}厌倦的殖民地、终结这沉闷生活的解脱者。\n\n&lt;color=#00FF00&gt; - 渴望殖民地被毁灭&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -297,6 +303,10 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_XJMY</li>
+			<li>QING_TYZA</li>
+		</conflictingTraits>
 		<modExtensions>
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
@@ -361,8 +371,8 @@
 			</li>
 		</modExtensions>
 		<conflictingTraits>
-			<li>QING_XP</li>
-			<li>QING_XXKS</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_XP</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_XXKS</li>
 			<li>QING_SHZ</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -531,7 +541,7 @@
 		<degreeDatas>
 			<li>
 				<label>温吞</label>
-				<description>[PAWN_nameDef]天生自带一种不具攻击性的温和气场。[PAWN_pronoun]的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但[PAWN_pronoun]偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt; - 他人对温吞角色看法不为负&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}天生自带一种不具攻击性的温和气场。{PAWN_pronoun}的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但{PAWN_pronoun}偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt; - 他人对温吞角色看法不为负&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -551,7 +561,7 @@
 		<degreeDatas>
 			<li>
 				<label>粗手粗脚</label>
-				<description>[PAWN_nameDef]的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，[PAWN_pronoun]也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟\n - 修理失败时额外返还材料（每轮损坏仅回收一次）；&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的修理手法偏向保守，习惯在拆卸时完整保留可复用的部件。虽然这种过度谨慎影响了维修效率与成功率，但即使修理失败，{PAWN_pronoun}也总能将大部分核心组件完好无损地拆卸回收，避免资源的彻底浪费。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」匠师同盟\n - 修理失败时额外返还材料（每轮损坏仅回收一次）；&lt;/color&gt;</description>
 				<skillGains>
 					<Construction>2</Construction>
 				</skillGains>
@@ -585,7 +595,7 @@
 		<degreeDatas>
 			<li>
 				<label>观测者</label>
-				<description>[PAWN_nameDef]拥有异常出色的空间感知与弹道预判能力。[PAWN_pronoun]能在开火前快速测算目标距离、风速及重力影响，并据此微调射击参数，使远程武器在复杂自然环境中仍能保持比较远的射程。</description>
+				<description>{PAWN_nameDef}拥有异常出色的空间感知与弹道预判能力。{PAWN_pronoun}能在开火前快速测算目标距离、风速及重力影响，并据此微调射击参数，使远程武器在复杂自然环境中仍能保持比较远的射程。</description>
 				<statOffsets>
 					<QING_WeaponRangeFactor>0.15</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
@@ -604,7 +614,7 @@
 		<degreeDatas>
 			<li>
 				<label>无赖</label>
-				<description>[PAWN_nameDef]在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，[PAWN_pronoun]会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」时给予状态扬尘&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在无数场街头混战与地下斗殴中磨砺出的实战技巧。当常规战斗陷入僵局时，{PAWN_pronoun}会精准地从地面掀起一把沙土、碎屑或任何可用之物，直击对手眼睛。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」时给予状态扬尘&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>1</Melee>
 				</skillGains>
@@ -630,7 +640,7 @@
 		<degreeDatas>
 			<li>
 				<label>流变思维</label>
-				<description>[PAWN_nameDef]的神经突触具有异常的短期可塑性。[PAWN_possessive]能够更高效的学习更多知识，同时也更容易遗忘不常用的知识</description>
+				<description>{PAWN_nameDef}的神经突触具有异常的短期可塑性。{PAWN_possessive}能够更高效的学习更多知识，同时也更容易遗忘不常用的知识</description>
 				<statOffsets>
 					<GlobalLearningFactor>0.5</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -648,7 +658,7 @@
 		<degreeDatas>
 			<li>
 				<label>医师学徒</label>
-				<description>[PAWN_nameDef]翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n -「任务」：通过治疗他人永久提升医学能力&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}翻开《边缘世界急救手册》的第一页。虽然动作生疏、手忙脚乱，但每一次包扎都在积累宝贵的经验。\n\n&lt;color=#00FF00&gt;【状态】\n -「任务」：通过治疗他人永久提升医学能力&lt;/color&gt;</description>
 				<statFactors>
 					<MedicalTendSpeed>0.85</MedicalTendSpeed>
 					<!-- 治疗速度系数-->
@@ -678,7 +688,7 @@
 		<degreeDatas>
 			<li>
 				<label>物质主义</label>
-				<description>[PAWN_nameDef]认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让[PAWN_possessive]开心的了。\n\n&lt;color=#00FF00&gt; - 享受交易与物质财富充盈时的愉悦&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让{PAWN_possessive}开心的了。\n\n&lt;color=#00FF00&gt; - 享受交易与物质财富充盈时的愉悦&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -690,7 +700,7 @@
 		<degreeDatas>
 			<li>
 				<label>情绪化</label>
-				<description>[PAWN_nameDef]无法对任何事情保持中立。要么狂喜，要么绝望——[PAWN_possessive]的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt; - 所有情绪影响翻倍&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}无法对任何事情保持中立。要么狂喜，要么绝望——{PAWN_possessive}的情绪总是在两个极端之间摇摆.\n\n&lt;color=#00FF00&gt; - 所有情绪影响翻倍&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -730,7 +740,7 @@
 		<degreeDatas>
 			<li>
 				<label>园丁</label>
-				<description>[PAWN_nameDef]把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。[PAWN_possessive]的田地里，连杂草都长得比别人家的庄稼精神。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。{PAWN_possessive}的田地里，连杂草都长得比别人家的庄稼精神。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<PlantHarvestYield>1.05</PlantHarvestYield>
 					<!-- 植物收获效率系数-->
@@ -760,7 +770,7 @@
 		<degreeDatas>
 			<li>
 				<label>驯兽师</label>
-				<description>[PAWN_nameDef]天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在他面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}天生就懂得如何与动物打交道。无论是凶猛的熊、狡猾的狐狸，还是忠诚的狗，在他面前都会变得温顺。动物们似乎能感觉到——这个人，可以信任。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<TameAnimalChance>1.05</TameAnimalChance>
 					<!--驯服动物成功率-->
@@ -792,7 +802,7 @@
 		<degreeDatas>
 			<li>
 				<label>矿工</label>
-				<description>[PAWN_nameDef] 对土地有一种特殊的执念。[PAWN_pronoun] 喜欢岩石的味道，喜欢矿镐的回响，喜欢从地下挖出宝藏的那一刻。</description>
+				<description>{PAWN_nameDef} 对土地有一种特殊的执念。{PAWN_pronoun} 喜欢岩石的味道，喜欢矿镐的回响，喜欢从地下挖出宝藏的那一刻。</description>
 				<statFactors>
 					<MiningSpeed>1.05</MiningSpeed>
 					<!--采矿速度系数-->
@@ -815,7 +825,7 @@
 		<degreeDatas>
 			<li>
 				<label>建筑师</label>
-				<description>[PAWN_nameDef] 的手不仅能盖房子，更能让房子变得坚不可摧。[PAWN_pronoun] 知道哪根柱子承重、哪面墙该加厚、哪个角度最抗冲击。</description>
+				<description>{PAWN_nameDef} 的手不仅能盖房子，更能让房子变得坚不可摧。{PAWN_pronoun} 知道哪根柱子承重、哪面墙该加厚、哪个角度最抗冲击。</description>
 				<statFactors>
 					<ConstructSuccessChance>1.05</ConstructSuccessChance>
 					<!--建造成功几率-->
@@ -840,7 +850,7 @@
 		<degreeDatas>
 			<li>
 				<label>厨师</label>
-				<description>[PAWN_nameDef] 的手不仅能切菜，更能把最普通的食材变成美味。</description>
+				<description>{PAWN_nameDef} 的手不仅能切菜，更能把最普通的食材变成美味。</description>
 				<statFactors>
 					<ButcheryFleshSpeed>1.05</ButcheryFleshSpeed>
 					<!--屠宰速度系数-->
@@ -881,7 +891,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵巧手腕</label>
-				<description>[PAWN_nameDef] 的手腕像装了弹簧一样灵活。手术刀在[PAWN_possessive] 指间翻转，螺丝刀精准地落入螺丝槽，连最细小的零件都逃不过[PAWN_possessive] 的掌控。\n\n&lt;color=#00FF00&gt;【状态】\n - 操作能力+10%&lt;/color&gt;</description>
+				<description>{PAWN_nameDef} 的手腕像装了弹簧一样灵活。手术刀在{PAWN_possessive} 指间翻转，螺丝刀精准地落入螺丝槽，连最细小的零件都逃不过{PAWN_possessive} 的掌控。\n\n&lt;color=#00FF00&gt;【状态】\n - 操作能力+10%&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -918,7 +928,7 @@
 		<degreeDatas>
 			<li>
 				<label>轻灵体态</label>
-				<description>[PAWN_nameDef]的体态轻盈得不像话。当子弹飞来时，[PAWN_possessive]闪避看起来漫不经心，甚至有些优雅，仿佛子弹是自己主动避开了这具身体。</description>
+				<description>{PAWN_nameDef}的体态轻盈得不像话。当子弹飞来时，{PAWN_possessive}闪避看起来漫不经心，甚至有些优雅，仿佛子弹是自己主动避开了这具身体。</description>
 				<statOffsets>
 					<QING_RangeDodgeChance>0.15</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->
@@ -931,7 +941,7 @@
 		<degreeDatas>
 			<li>
 				<label>任性</label>
-				<description>[PAWN_nameDef]的工作节奏完全由心情支配。开心时[PAWN_pronoun]是殖民地最高效的劳力，手上不停嘴里还哼着歌；可一旦心情转阴，[PAWN_possessive]的效率便会断崖式下跌。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情好时提高工作速度（≥50）；心情差时降低工作速度&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的工作节奏完全由心情支配。开心时{PAWN_pronoun}是殖民地最高效的劳力，手上不停嘴里还哼着歌；可一旦心情转阴，{PAWN_possessive}的效率便会断崖式下跌。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情好时提高工作速度（≥50）；心情差时降低工作速度&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -952,7 +962,7 @@
 		<degreeDatas>
 			<li>
 				<label>逆反</label>
-				<description>[PAWN_nameDef]干活全看心情，但方向和正常人完全拧着来。心情越好，[PAWN_pronoun]越觉得手头的事没意思，效率低得能让工头怀疑人生；一旦心情糟透了，[PAWN_pronoun]反而憋着一股劲，把活干得又快又狠，仿佛在跟手里的工具较劲。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情差时提高工作速度（≤50）；心情好时降低工作速度&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}干活全看心情，但方向和正常人完全拧着来。心情越好，{PAWN_pronoun}越觉得手头的事没意思，效率低得能让工头怀疑人生；一旦心情糟透了，{PAWN_pronoun}反而憋着一股劲，把活干得又快又狠，仿佛在跟手里的工具较劲。\n\n&lt;color=#00FF00&gt;【状态】\n - 心情差时提高工作速度（≤50）；心情好时降低工作速度&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -999,7 +1009,7 @@
 		<degreeDatas>
 			<li>
 				<label>美食鉴赏家</label>
-				<description>[PAWN_nameDef]吃东西时同时也是在鉴赏。[PAWN_pronoun]的味蕾像被天使亲吻过，一口精心烹调的奢侈餐能让[PAWN_pronoun]高兴得哼出一整天的歌。但如果胆敢给[PAWN_pronoun]端上一碗不新鲜的食物，那副表情活像被人往嘴里塞了一把泥土。\n\n&lt;color=#00FF00&gt; - 食用食物情绪增益减益翻倍。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}吃东西时同时也是在鉴赏。{PAWN_pronoun}的味蕾像被天使亲吻过，一口精心烹调的奢侈餐能让{PAWN_pronoun}高兴得哼出一整天的歌。但如果胆敢给{PAWN_pronoun}端上一碗不新鲜的食物，那副表情活像被人往嘴里塞了一把泥土。\n\n&lt;color=#00FF00&gt; - 食用食物情绪增益减益翻倍。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -1039,7 +1049,7 @@
 		<degreeDatas>
 			<li>
 				<label>性瘾</label>
-				<description>[PAWN_nameDef]的欲望像一口永远填不满的井。[PAWN_pronoun]需要频繁的亲密接触来维持心理平衡，独处太久会让[PAWN_pronoun]变得焦躁、易怒、无法专注。在[PAWN_possessive]看来，这不是放纵，是一种生理需求——就像饿了要吃饭，渴了要喝水。\n\n&lt;color=#00FF00&gt; - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。在{PAWN_possessive}看来，这不是放纵，是一种生理需求——就像饿了要吃饭，渴了要喝水。\n\n&lt;color=#00FF00&gt; - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -1051,7 +1061,7 @@
 		<degreeDatas>
 			<li>
 				<label>性冷淡</label>
-				<description>[PAWN_nameDef]对那档子事提不起半分兴趣。[PAWN_pronoun]完全理解不了其中的意义。在这个欲望横流的环世界里，[PAWN_pronoun]的冷淡反倒成了一种难得的清净。\n\n&lt;color=#00FF00&gt; - 不会主动求爱，不会主动分手，只与配偶亲密。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对那档子事提不起半分兴趣。{PAWN_pronoun}完全理解不了其中的意义。在这个欲望横流的环世界里，{PAWN_pronoun}的冷淡反倒成了一种难得的清净。\n\n&lt;color=#00FF00&gt; - 不会主动求爱，不会主动分手，只与配偶亲密。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -1101,7 +1111,7 @@
 		<degreeDatas>
 			<li>
 				<label>虫蜕</label>
-				<description>每天清晨，[PAWN_nameDef]都会在床边留下一副完整的虫壳，干巴巴的，一碰就碎。新的甲壳在夜里已经长好，紧紧贴在身上，循环往复。殖民地的人会把这些旧壳捡去垫狗窝，据说效果不错，除了不保温。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」3，次数2，每日刷新&lt;/color&gt;</description>
+				<description>每天清晨，{PAWN_nameDef}都会在床边留下一副完整的虫壳，干巴巴的，一碰就碎。新的甲壳在夜里已经长好，紧紧贴在身上，循环往复。殖民地的人会把这些旧壳捡去垫狗窝，据说效果不错，除了不保温。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」3，次数2，每日刷新&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Heat>-0.07</ArmorRating_Heat>
 					<!--护甲等级系数 热能-->
@@ -1117,7 +1127,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_ChitinShell</hediffDef>
+						<hediffDef>QING_Hediff_InsectMolt</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>
@@ -1133,7 +1143,7 @@
 		<degreeDatas>
 			<li>
 				<label>硫磺水手</label>
-				<description>[PAWN_nameDef]在海上做海员期间喝过用爆炸羊羊奶酿的烈酒，那酒至今还在[PAWN_possessive]血管里点灯。血一冒出来就炸成硫磺火，让自己和敌人感受痛苦，当然也有传言[PAWN_nameDef]是和爆炸羊发生了一些特殊关系导致的。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」大于等于5，对周围和自身造成一次伤害为10点的爆炸伤害，并激发肾上腺素&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在海上做海员期间喝过用爆炸羊羊奶酿的烈酒，那酒至今还在{PAWN_possessive}血管里点灯。血一冒出来就炸成硫磺火，让自己和敌人感受痛苦，当然也有传言{PAWN_nameDef}是和爆炸羊发生了一些特殊关系导致的。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」大于等于5，对周围和自身造成一次伤害为10点的爆炸伤害，并激发肾上腺素&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>-1</PawnBeauty>
 					<!--魅力-->
@@ -1162,7 +1172,7 @@
 		<degreeDatas>
 			<li>
 				<label>铁胃</label>
-				<description>殖民地的剩菜经常神秘消失，后来大家发现全进了[PAWN_nameDef]的肚子。[PAWN_pronoun]吃变质食物从不出事，连打嗝都带着理直气壮。\n\n&lt;color=#00FF00&gt; - 「免疫」食物中毒&lt;/color&gt;</description>
+				<description>殖民地的剩菜经常神秘消失，后来大家发现全进了{PAWN_nameDef}的肚子。{PAWN_pronoun}吃变质食物从不出事，连打嗝都带着理直气壮。\n\n&lt;color=#00FF00&gt; - 「免疫」食物中毒&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1181,7 +1191,7 @@
 		<degreeDatas>
 			<li>
 				<label>异香</label>
-				<description>[PAWN_nameDef]散发着一股若有若无的异香，像某种热带花的余韵。人闻着心安，虫子闻着丧胆，寄生虫干脆连门都不进。\n\n&lt;color=#00FF00&gt; - 「免疫」寄生虫感染&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}散发着一股若有若无的异香，像某种热带花的余韵。人闻着心安，虫子闻着丧胆，寄生虫干脆连门都不进。\n\n&lt;color=#00FF00&gt; - 「免疫」寄生虫感染&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -1206,7 +1216,7 @@
 		<degreeDatas>
 			<li>
 				<label>创口抗菌</label>
-				<description>[PAWN_nameDef]受伤后从不需要担心伤口发炎。细菌在[PAWN_possessive]伤口里活不过一晚上，细菌钻进去就死，再深的伤口也长得干干净净。但这并不意味着不会感染其他疾病\n\n&lt;color=#00FF00&gt; - 「免疫」伤口感染&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}受伤后从不需要担心伤口发炎。细菌在{PAWN_possessive}伤口里活不过一晚上，细菌钻进去就死，再深的伤口也长得干干净净。但这并不意味着不会感染其他疾病\n\n&lt;color=#00FF00&gt; - 「免疫」伤口感染&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1225,9 +1235,12 @@
 		<degreeDatas>
 			<li>
 				<label>麻木</label>
-				<description>[PAWN_nameDef]的整个神经系统都被一层厚厚的麻木包裹着，很难感觉到疼痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 疼痛减半。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的整个神经系统都被一层厚厚的麻木包裹着，很难感觉到疼痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 疼痛减半。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_TBKR</li>
+		</conflictingTraits>
 		<modExtensions>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
@@ -1244,7 +1257,7 @@
 		<degreeDatas>
 			<li>
 				<label>尸爆鼠群</label>
-				<description>[PAWN_nameDef]的躯壳早就是一间被人偷偷住进去的旅馆。那些东西在肋骨之间安了家，啃着内脏，安静地等着宿主倒下的那一刻。心跳一旦停止，躯体会从内部炸开，十只满怀敌意的老鼠从血泊里窜出来，撕咬视野中的一切。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，化作 10 只敌对派系的老鼠，攻击视野内一切目标&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的躯壳早就是一间被人偷偷住进去的旅馆。那些东西在肋骨之间安了家，啃着内脏，安静地等着宿主倒下的那一刻。心跳一旦停止，躯体会从内部炸开，十只满怀敌意的老鼠从血泊里窜出来，撕咬视野中的一切。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，化作 10 只敌对派系的老鼠，攻击视野内一切目标&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

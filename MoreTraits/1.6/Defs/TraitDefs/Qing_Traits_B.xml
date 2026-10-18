@@ -473,7 +473,7 @@
 		<degreeDatas>
 			<li>
 				<label>易碎</label>
-				<description>[PAWN_nameDef]从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让[PAWN_pronoun]感到莫大的痛苦，只有在安全的地方才能让[PAWN_pronoun]安心。\n\n&lt;color=#00FF00&gt;【状态】\n -「最小限伤」3&lt;/color&gt;</description>
+				<description>[PAWN_nameDef]从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让[PAWN_pronoun]感到莫大的痛苦，只有在安全的地方才能让[PAWN_pronoun]安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最小限伤」3&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

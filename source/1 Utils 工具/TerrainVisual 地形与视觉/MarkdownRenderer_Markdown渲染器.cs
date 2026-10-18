@@ -69,6 +69,73 @@ namespace QING_Traits
         /// </summary>
         public static GameFont BodyFont { get; set; } = GameFont.Small;
 
+        /// <summary>
+        /// 当前渲染色板。默认 <see cref="MarkdownPalette.Vanilla"/>（与原硬编码色逐值相同）。
+        ///
+        /// 想换成书卷暖色**不要直接赋值** —— 那正是老代码的毛病（BodyFont / OnLinkClicked
+        /// 都是裸静态字段，窗口关闭后仍污染作者说明面板）。请用 <see cref="Scope"/>：
+        /// <code>
+        /// using (new MarkdownRenderer.Scope(GameFont.Small, null, MarkdownPalette.Book))
+        /// {
+        ///     MarkdownRenderer.Render(rect, lines, ref scroll);
+        /// }
+        /// </code>
+        /// 作用域结束时自动还原为进入前的值。
+        /// </summary>
+        public static MarkdownPalette Palette { get; private set; } = MarkdownPalette.Vanilla;
+
+        /// <summary>
+        /// 渲染上下文作用域：临时替换 <see cref="BodyFont"/>、<see cref="OnLinkClicked"/>、
+        /// <see cref="Palette"/>，Dispose 时**原样还原**。
+        ///
+        /// 这是 MarkdownRenderer 全局状态问题的解法。渲染器本体仍是静态类
+        /// （改造它要穿透 20 多个私有方法的签名，风险远大于收益），
+        /// 但状态不再泄漏到别的界面：RimWorld 的 UI 是单线程帧内顺序执行，
+        /// 作用域一出一进即还原，天然可重入。
+        ///
+        /// 注意：必须 Dispose —— 用 `using` 语句或 using 声明，别手写漏掉。
+        /// </summary>
+        public readonly struct Scope : IDisposable
+        {
+            private readonly GameFont _prevFont;
+            private readonly Action<string> _prevLinkClicked;
+            private readonly MarkdownPalette _prevPalette;
+
+            /// <param name="font">正文基准字体；null 表示不改</param>
+            /// <param name="onLinkClicked">链接回调；null 表示不改（保持外部已设的）</param>
+            /// <param name="palette">渲染色板；null 表示不改</param>
+            public Scope(GameFont? font = null, Action<string> onLinkClicked = null, MarkdownPalette palette = null)
+            {
+                _prevFont = BodyFont;
+                _prevLinkClicked = OnLinkClicked;
+                _prevPalette = Palette;
+
+                if (font.HasValue)
+                {
+                    BodyFont = font.Value;
+                }
+
+                // 显式传 null 也当作「不改」：绝大多数调用方只关心色板，
+                // 若把回调顺手清空，书卷窗口里的链接会一起失效。
+                if (onLinkClicked != null)
+                {
+                    OnLinkClicked = onLinkClicked;
+                }
+
+                if (palette != null)
+                {
+                    Palette = palette;
+                }
+            }
+
+            public void Dispose()
+            {
+                BodyFont = _prevFont;
+                OnLinkClicked = _prevLinkClicked;
+                Palette = _prevPalette;
+            }
+        }
+
         // ============ 解析入口 ============
 
         public static List<MarkdownLine> Parse(string text)
@@ -197,7 +264,24 @@ namespace QING_Traits
                     });
                     continue;
                 }
-                
+
+                // 无序列表项 ·（U+00B7 中点）与 ・（U+30FB 片假名中点）
+                //
+                // 为什么必须支持：标准 markdown 只认 "- "，但本项目
+                // MoreTraits\BookContents 下 20 个 md 文件里共 325 处列表**全部**用「· 」起行。
+                // 旧解析器把它们一律当普通 Text 渲染 —— 于是整页没有圆点、没有缩进、
+                // 行距也走的是正文的 4px，读者看到的是一大坨没有层次的文字。
+                else if (TryStripBulletMarker(trimmed, out string bulletContent))
+                {
+                    parsedLines.Add(new MarkdownLine
+                    {
+                        Type = MarkdownLineType.BulletList,
+                        Text = ProcessInlineStyles(bulletContent),
+                        ListLevel = Mathf.Min(indentLevel / 2, 3)
+                    });
+                    continue;
+                }
+
                 // 有序列表项 1. 2. 3.
                 var orderedListMatch = Regex.Match(trimmed, @"^(\d+)\.\s+");
                 if (orderedListMatch.Success)
@@ -498,7 +582,10 @@ namespace QING_Traits
 
         public static float Render(Rect rect, List<MarkdownLine> lines, ref Vector2 scrollPos)
         {
-            // 使用 BodyFont 作为正文基准字体（由外部字体缩放按钮控制）
+            // 使用 BodyFont 作为正文基准字体（由外部字体缩放按钮控制）。
+            // 存旧值、出口还原：Text.Font 是全局状态，渲染完不还原会让同帧后续控件
+            // 全部沿用这里设的字号（书卷窗口的大号字会漏到别处去）。
+            GameFont prevFont = Text.Font;
             Text.Font = BodyFont;
 
             float contentWidth = rect.width - 25f;
@@ -545,22 +632,22 @@ namespace QING_Traits
                 switch (line.Type)
                 {
                     case MarkdownLineType.Header1:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Medium, new Color(1f, 0.9f, 0.5f), 12f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Medium, Palette.Header1, 12f);
                         break;
                     case MarkdownLineType.Header2:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.6f, 0.8f, 1f), 8f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, Palette.Header2, 8f);
                         break;
                     case MarkdownLineType.Header3:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.8f, 0.8f, 0.8f), 6f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, Palette.Header3, 6f);
                         break;
                     case MarkdownLineType.Header4:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.7f, 0.7f, 0.7f), 5f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, Palette.Header4, 5f);
                         break;
                     case MarkdownLineType.Header5:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.6f, 0.6f, 0.6f), 4f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, Palette.Header5, 4f);
                         break;
                     case MarkdownLineType.Header6:
-                        RenderHeader(line.Text, ref curY, width, GameFont.Small, new Color(0.5f, 0.5f, 0.5f), 3f);
+                        RenderHeader(line.Text, ref curY, width, GameFont.Small, Palette.Header6, 3f);
                         break;
                     case MarkdownLineType.Blockquote:
                         RenderBlockquote(line.Text, ref curY, width);
@@ -593,6 +680,7 @@ namespace QING_Traits
             }
 
             Widgets.EndScrollView();
+            Text.Font = prevFont;
             return curY;
         }
 
@@ -627,7 +715,7 @@ namespace QING_Traits
 
             // 左边框
             Rect barRect = new(padLeft, curY, barWidth, h + 10f);
-            GUI.color = new Color(0.4f, 0.7f, 1f, 0.8f);
+            GUI.color = Palette.BlockquoteBar;
             GUI.DrawTexture(barRect, BaseContent.WhiteTex);
             GUI.color = Color.white;
 
@@ -650,7 +738,7 @@ namespace QING_Traits
 
             // 圆点
             Rect bulletRect = new(indent, curY + 6f, bulletSize, bulletSize);
-            GUI.color = level == 0 ? new Color(0.7f, 0.7f, 0.7f) : new Color(0.5f, 0.5f, 0.5f);
+            GUI.color = level == 0 ? Palette.BulletDot : Palette.BulletDotAlt;
             GUI.DrawTexture(bulletRect, BaseContent.WhiteTex);
             GUI.color = Color.white;
 
@@ -720,7 +808,7 @@ namespace QING_Traits
             }
 
             // 绘制表格背景
-            GUI.color = new Color(0.15f, 0.15f, 0.2f, 0.8f);
+            GUI.color = Palette.TableBg;
             GUI.DrawTexture(new Rect(tableX, tableY, tableW, tableHeight), BaseContent.WhiteTex);
             GUI.color = Color.white;
 
@@ -765,7 +853,7 @@ namespace QING_Traits
                 if (row == 0)
                 {
                     // 表头背景 - 更深的颜色
-                    GUI.color = new Color(0.1f, 0.15f, 0.25f, 0.95f);
+                    GUI.color = Palette.TableHeaderBg;
                     GUI.DrawTexture(new Rect(cellX, cellY, cellW, rowHeights[row]), BaseContent.WhiteTex);
                     GUI.color = Color.white;
 
@@ -794,15 +882,18 @@ namespace QING_Traits
                 GUI.color = Color.white;
             }
 
-            // 绘制边框
-            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.8f);
+            // 绘制边框（DrawBox / DrawLine* 都吃 GUI.color，所以这里染色即可）
+            GUI.color = Palette.TableBorder;
             Widgets.DrawBox(new Rect(tableX, tableY, tableW, tableHeight));
 
             // 绘制列分隔线
+            float tableRight = tableX + tableW;
             for (int col = 1; col < cols; col++)
             {
                 float x = tableX + col * cellWidth;
-                if (x < tableW)
+                // 旧代码写的是 `x < tableW` —— x 是绝对坐标而 tableW 是宽度，
+                // 只是因为 tableX 恰好为 0 才没暴露。改成与右边界比较，语义才正确。
+                if (x < tableRight)
                 {
                     Widgets.DrawLineVertical(x, tableY, tableHeight);
                 }
@@ -813,7 +904,10 @@ namespace QING_Traits
             for (int row = 1; row < rows; row++)
             {
                 lineY += rowHeights[row - 1];
-                Widgets.DrawLineHorizontal(tableX, lineY, tableX + tableW);
+                // 旧代码：Widgets.DrawLineHorizontal(tableX, lineY, tableX + tableW)
+                // 第三个参数是**线宽**，却被传成了 x+width，于是每条行线都向右多画一整个表格的宽度，
+                // 溢出到纸面区外面。改成正确的 tableW。
+                Widgets.DrawLineHorizontal(tableX, lineY, tableW);
             }
 
             GUI.color = Color.white;
@@ -827,7 +921,7 @@ namespace QING_Traits
         private static void RenderHorizontalRule(ref float curY, float width)
         {
             Rect r = new(20f, curY + 7f, width - 40f, 2f);
-            GUI.color = new Color(0.4f, 0.4f, 0.4f, 0.5f);
+            GUI.color = Palette.HorizontalRule;
             GUI.DrawTexture(r, BaseContent.WhiteTex);
             GUI.color = Color.white;
             curY += 16f;
@@ -934,7 +1028,10 @@ namespace QING_Traits
             // 链接点击检测（在已渲染的文本上叠加不可见按钮）
             DrawRichTextLinks(r, text);
 
-            curY += h + 4f;
+            // 正文行距。原来是 4f，中文长段落在 1.7 的默认字体下挤得像密排；
+            // 6f 让每行之间透出一点纸面 —— 注意必须与 EstimateHeight 的 Text 分支同步，
+            // 否则 ScrollView 的 viewRect 会算矮，页面底部滚不到。
+            curY += h + 6f;
         }
 
         /// <summary>
@@ -999,7 +1096,7 @@ namespace QING_Traits
 
             // 数字
             Rect numberRect = new(indent, curY, numberSize, h);
-            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            GUI.color = Palette.OrderedNumber;
             Text.Anchor = TextAnchor.UpperRight;
             Widgets.Label(numberRect, $"{line.ListNumber}.");
             Text.Anchor = TextAnchor.UpperLeft;
@@ -1024,11 +1121,11 @@ namespace QING_Traits
 
             // 复选框
             Rect checkboxRect = new(indent, curY + 2f, checkboxSize, checkboxSize);
-            GUI.color = new Color(0.7f, 0.7f, 0.7f);
+            GUI.color = Palette.CheckboxBorder;
             Widgets.DrawBox(checkboxRect);
             if (isCompleted)
             {
-                GUI.color = new Color(0.4f, 0.8f, 0.4f);
+                GUI.color = Palette.CheckboxCheck;
                 Widgets.Label(checkboxRect, "✓");
             }
             GUI.color = Color.white;
@@ -1053,21 +1150,21 @@ namespace QING_Traits
 
             // 代码块背景
             Rect codeRect = new(padding, curY, contentWidth, codeHeight);
-            GUI.color = new Color(0.1f, 0.1f, 0.15f, 0.9f);
+            GUI.color = Palette.CodeBlockBg;
             GUI.DrawTexture(codeRect, BaseContent.WhiteTex);
 
             // 语言标签
             if (!string.IsNullOrEmpty(line.CodeLanguage))
             {
                 Rect langRect = new(padding + 5f, curY + 2f, contentWidth - 10f, 20f);
-                GUI.color = new Color(0.5f, 0.5f, 0.7f);
+                GUI.color = Palette.CodeBlockLang;
                 Text.Font = GameFont.Tiny;
                 Widgets.Label(langRect, line.CodeLanguage);
                 Text.Font = GameFont.Small;
             }
 
             // 代码内容
-            GUI.color = new Color(0.8f, 0.8f, 0.8f);
+            GUI.color = Palette.CodeBlockText;
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.UpperLeft;
 
@@ -1342,7 +1439,7 @@ namespace QING_Traits
                         {
                             Text = content,
                             Style = InlineStyle.Normal,
-                            Color = new Color(0.8f, 0.8f, 0.8f),
+                            Color = Palette.InlineCode,
                             HasCustomColor = true
                         });
                         i = end + 1;
@@ -1436,16 +1533,72 @@ namespace QING_Traits
             return sb.ToString();
         }
 
+        /// <summary>
+        /// 统计行首缩进宽度（以「半角空格」为 1 个单位）。
+        ///
+        /// 制表符按 4、**全角空格 U+3000 按 2** 计 —— 中日文输入法敲出来的缩进
+        /// 基本都是全角空格，若只认半角，`　· 子项` 这种想表达二级列表的行
+        /// 会被算成 level 0，和父项并排站，层级全塌。
+        /// （等宽中文字体里一个全角空格正好占两个半角位。）
+        /// </summary>
         private static int GetIndentLevel(string line)
         {
             int spaces = 0;
             foreach (char c in line)
             {
-                if (c == ' ') spaces++;
-                else if (c == '\t') spaces += 4;
-                else break;
+                if (c == ' ')
+                {
+                    spaces++;
+                }
+                else if (c == '\t')
+                {
+                    spaces += 4;
+                }
+                else if (c == '\u3000')
+                {
+                    // IDEOGRAPHIC SPACE：一个汉字宽
+                    spaces += 2;
+                }
+                else
+                {
+                    break;
+                }
             }
             return spaces;
+        }
+
+        /// <summary>
+        /// 识别「中点起行」的无序列表项并剥掉标记。
+        ///
+        /// 支持两种中点：U+00B7 '·'（项目实际在用的）与 U+30FB '・'（日文输入法容易打出来的）。
+        /// 中点后面必须跟空白（半角空格 / 全角空格 / 制表符）才算列表，
+        /// 否则像「共鸣·击杀」这种行内用词会被误判成列表。
+        /// </summary>
+        /// <param name="trimmed">已 TrimStart 的行</param>
+        /// <param name="content">剥掉标记后的正文</param>
+        private static bool TryStripBulletMarker(string trimmed, out string content)
+        {
+            content = null;
+
+            if (string.IsNullOrEmpty(trimmed) || trimmed.Length < 2)
+            {
+                return false;
+            }
+
+            char head = trimmed[0];
+            if (head != '\u00B7' && head != '\u30FB')
+            {
+                return false;
+            }
+
+            // 第二个字符必须是空白，避免把行内中点当列表标记
+            if (!char.IsWhiteSpace(trimmed[1]))
+            {
+                return false;
+            }
+
+            content = trimmed.Substring(2).TrimStart();
+            return true;
         }
 
         private static Color HexToColor(string hex)
@@ -1496,6 +1649,13 @@ namespace QING_Traits
             return text;
         }
 
+        /// <summary>
+        /// 估算一行渲染后占用的高度。
+        ///
+        /// ⚠️ 这里的每条公式都**必须**与对应 Render* 方法的 curY 增量逐项一致，
+        /// 否则 Widgets.BeginScrollView(viewRect) 的高度算错，表现为「页面底部滚不到」
+        /// 或「滚到底还有一大片空白」。改动渲染侧行距/缩进时，回来把这边的数字一起改。
+        /// </summary>
         private static float EstimateHeight(MarkdownLine line, float width)
         {
             switch (line.Type)
@@ -1513,13 +1673,23 @@ namespace QING_Traits
                 case MarkdownLineType.Header6:
                     return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 3f;
                 case MarkdownLineType.Blockquote:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 30f) + 15f;
+                    // 与 RenderBlockquote 一致：padLeft 15 + barWidth 4 + 尾巴 10 = 29
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 29f) + 15f;
                 case MarkdownLineType.BulletList:
-                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
+                    // 与 RenderBulletList 一致：indent(10+level*20) + bulletSize 6 + 10
+                    return Mathf.Max(
+                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 26f - line.ListLevel * 20f),
+                        24f);
                 case MarkdownLineType.OrderedList:
-                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
+                    // 与 RenderOrderedList 一致：indent(10+level*20) + numberSize 20 + 10
+                    return Mathf.Max(
+                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f - line.ListLevel * 20f),
+                        24f);
                 case MarkdownLineType.TaskList:
-                    return Mathf.Max(Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 40f), 24f);
+                    // 与 RenderTaskList 一致：indent(10+level*20) + checkboxSize 16 + 10
+                    return Mathf.Max(
+                        Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 36f - line.ListLevel * 20f),
+                        24f);
                 case MarkdownLineType.CodeBlock:
                     string[] lines = line.Text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
                     return lines.Length * Text.LineHeight + 35f; // 25f for header + 10f padding
@@ -1549,7 +1719,8 @@ namespace QING_Traits
                 case MarkdownLineType.HorizontalRule:
                     return 16f;
                 case MarkdownLineType.Text:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 4f;
+                    // 与 RenderRichText 的 curY 增量一致（h + 6f）
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 6f;
                 case MarkdownLineType.Empty:
                     return 10f;
                 default:

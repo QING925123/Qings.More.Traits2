@@ -119,7 +119,6 @@ namespace QING_Traits
 
             // 1. 特性名称
             Rect nameRect = new(cursorX, rect.y, wName, rect.height);
-            Text.Anchor = TextAnchor.MiddleLeft;
 
             string traitLabel = row.Label;
             string key = $"{row.Def.defName}_{row.Data.degree}";
@@ -152,8 +151,13 @@ namespace QING_Traits
                 }
             }
 
-            Widgets.Label(nameRect, traitLabel);
-            Text.Anchor = TextAnchor.UpperLeft;
+            // 对齐作用域收在 Label 前后：原本是「先设 Anchor，中间算字符串，最后手动还原」，
+            // 那样一旦中间任何一步抛异常或提前 return，全局 Anchor 就留在 MiddleLeft 上，
+            // 后面所有界面文字都会跟着偏。用 using 就没人需要记得还原。
+            using (QingUI.WithAnchor(TextAnchor.MiddleLeft))
+            {
+                Widgets.Label(nameRect, traitLabel);
+            }
 
             // 只在名称列显示特性介绍
             TooltipHandler.TipRegion(nameRect, row.Tooltip);
@@ -162,12 +166,12 @@ namespace QING_Traits
 
             // 2. 来源
             Rect sourceRect = new(cursorX, rect.y, wSource, rect.height);
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            GUI.color = Color.gray;
-            Widgets.Label(sourceRect, row.ModSource);
-            GUI.color = Color.white;
-            Text.Font = GameFont.Small;
+            using (QingUI.WithFont(GameFont.Tiny))
+            using (QingUI.WithAnchor(TextAnchor.MiddleLeft))
+            using (QingUI.WithColor(Color.gray))
+            {
+                Widgets.Label(sourceRect, row.ModSource);
+            }
             cursorX += wSource;
 
             // 根据当前模式显示不同的内容
@@ -176,13 +180,14 @@ namespace QING_Traits
                 // 默认概率模式：显示概率调节相关内容
                 // 3. 当前几率数值 (显示为百分比)
                 Rect numRect = new(cursorX, rect.y, wNum - 10f, rect.height);
-                Text.Anchor = TextAnchor.MiddleRight;
 
                 // 显示文本：使用格式化函数
                 string percentText = FormatPercent(currentVal);
-                Widgets.Label(numRect, percentText);
+                using (QingUI.WithAnchor(TextAnchor.MiddleRight))
+                {
+                    Widgets.Label(numRect, percentText);
+                }
 
-                Text.Anchor = TextAnchor.UpperLeft;
                 cursorX += wNum;
 
                 // 4. 数值输入框
@@ -278,7 +283,7 @@ namespace QING_Traits
                         }
                     }
 
-                    if (Widgets.ButtonText(resetRect, "↺"))
+                    if (QingUIControls.Button(resetRect, "↺"))
                     {
                         ResetRow(row, key, originalVal);
                     }
@@ -371,7 +376,7 @@ namespace QING_Traits
                         }
                     }
 
-                    if (Widgets.ButtonText(resetRect, "↺"))
+                    if (QingUIControls.Button(resetRect, "↺"))
                     {
                         ResetRow(row, key, originalVal);
                     }
@@ -468,7 +473,7 @@ namespace QING_Traits
                         }
                     }
 
-                    if (Widgets.ButtonText(resetRect, "↺"))
+                    if (QingUIControls.Button(resetRect, "↺"))
                     {
                         ResetRow(row, key, originalVal);
                     }
@@ -558,15 +563,17 @@ namespace QING_Traits
                 Widgets.DrawBoxSolid(fillRect, barColor);
 
                 // (可选) 增加一点高光线，让它看起来不像纸片
-                GUI.color = new Color(1f, 1f, 1f, 0.2f);
-                Widgets.DrawLineHorizontal(fillRect.x, fillRect.y, fillRect.width);
-                GUI.color = Color.white;
+                using (QingUI.WithColor(new Color(1f, 1f, 1f, 0.2f)))
+                {
+                    Widgets.DrawLineHorizontal(fillRect.x, fillRect.y, fillRect.width);
+                }
             }
 
             // D. 绘制边框
-            GUI.color = borderColor;
-            Widgets.DrawBox(rect);
-            GUI.color = Color.white;
+            using (QingUI.WithColor(borderColor))
+            {
+                Widgets.DrawBox(rect);
+            }
 
             // E. 鼠标悬停高亮 (原版效果)
             Widgets.DrawHighlightIfMouseover(rect);
@@ -574,18 +581,21 @@ namespace QING_Traits
             // --- 4. 绘制文字 (带阴影描边，防止在亮色条上看不清) ---
             string labelText = FormatPercent(currentVal);
 
-            Text.Anchor = TextAnchor.MiddleCenter;
+            using (QingUI.WithAnchor(TextAnchor.MiddleCenter))
+            {
+                // 绘制文字阴影 (黑色)
+                Rect shadowRect = new(rect.x + 1, rect.y + 1, rect.width, rect.height);
+                using (QingUI.WithColor(Color.black))
+                {
+                    Widgets.Label(shadowRect, labelText);
+                }
 
-            // 绘制文字阴影 (黑色)
-            Rect shadowRect = new(rect.x + 1, rect.y + 1, rect.width, rect.height);
-            GUI.color = Color.black;
-            Widgets.Label(shadowRect, labelText);
-
-            // 绘制文字主体 (白色)
-            GUI.color = Color.white;
-            Widgets.Label(rect, labelText);
-
-            Text.Anchor = TextAnchor.UpperLeft; // 还原对齐
+                // 绘制文字主体 (白色)
+                using (QingUI.WithColor(Color.white))
+                {
+                    Widgets.Label(rect, labelText);
+                }
+            }
 
             // --- 5. 交互逻辑 ---
             if (Widgets.ButtonInvisible(rect))
@@ -638,13 +648,10 @@ namespace QING_Traits
 
             // 1. 设置颜色按钮
             Rect setRect = new(btnX, rect.y, btnW, rect.height);
-            if (Widgets.ButtonText(setRect, "QING_Settings_Btn_SetColor".Translate()))
+            if (QingUIControls.Button(setRect, "QING_Settings_Btn_SetColor".Translate(), tipKey: "QING_Settings_Btn_SetColor_Tooltip"))
             {
                 Find.WindowStack.Add(new Dialog_TraitColorPicker(row.Def, row.Data));
             }
-
-            // 还原文本对齐
-            Text.Anchor = TextAnchor.UpperLeft;
         }
 
         /// <summary>
@@ -671,11 +678,15 @@ namespace QING_Traits
                 }
             }
 
-            // 价格输入框
+            // 价格输入框：TextField 的对齐取的是全局 Text.Anchor，这里显式收回作用域，
+            // 免得进入本函数时继承到别处（例如进度条文字）的 MiddleCenter。
             Rect inputRect = new(rect.x + 5f, rect.y + 6f, rect.width - 10f, 22f);
-            Text.Anchor = TextAnchor.UpperLeft;
             string buffer = priceVal.ToString("F2");
-            string newBuffer = Widgets.TextField(inputRect, buffer);
+            string newBuffer;
+            using (QingUI.WithAnchor(TextAnchor.UpperLeft))
+            {
+                newBuffer = Widgets.TextField(inputRect, buffer);
+            }
 
             if (newBuffer != buffer)
             {
@@ -689,9 +700,6 @@ namespace QING_Traits
 
             // 价格调节栏悬停提示
             TooltipHandler.TipRegion(inputRect, "QING_Settings_Price_Tooltip".Translate());
-
-            // 还原文本对齐
-            Text.Anchor = TextAnchor.UpperLeft;
         }
 
         /// <summary>
@@ -769,14 +777,15 @@ namespace QING_Traits
             }
 
             Rect labelRect = new(cursorX, rect.y + 6f, colCurrentRarityWidth, 22f);
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(labelRect, rarityLabel.Colorize(rarityColor));
-            Text.Anchor = TextAnchor.UpperLeft;
+            using (QingUI.WithAnchor(TextAnchor.MiddleCenter))
+            {
+                Widgets.Label(labelRect, rarityLabel.Colorize(rarityColor));
+            }
             cursorX += colCurrentRarityWidth + gap;
 
             // 设置按钮：循环切换稀有度（支持所有等级自由循环）
             Rect setButtonRect = new(cursorX, rect.y + 6f, colSetWidth, 22f);
-            if (Widgets.ButtonText(setButtonRect, "QING_Settings_Btn_SetRarity".Translate()))
+            if (QingUIControls.Button(setButtonRect, "QING_Settings_Btn_SetRarity".Translate(), tipKey: "QING_Settings_Btn_SetRarity_Tooltip"))
             {
                 // 定义完整的等级列表（按循环顺序排列）
                 List<TraitRaritySystem.RarityType> allRarities =
@@ -877,7 +886,7 @@ namespace QING_Traits
                     }
                 }
 
-                if (Widgets.ButtonText(resetButtonRect, "↺"))
+                if (QingUIControls.Button(resetButtonRect, "↺"))
                 {
                     ResetRarityToDefault(row.Def, row.Data.degree);
                 }

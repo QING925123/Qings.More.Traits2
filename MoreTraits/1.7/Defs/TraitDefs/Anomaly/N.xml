@@ -48,7 +48,7 @@
 		<degreeDatas>
 			<li>
 				<label>罪孽祭品</label>
-				<description>[PAWN_nameDef]糟糕的人际关系让[PAWN_nameDef]和很多人都有嫌隙，这一切都导致最终[PAWN_nameDef]被推上了狂热的仪式祭典。当然这之前[PAWN_pronoun]做过很多错事，这让[PAWN_pronoun]身边所有人都异常怨恨[PAWN_nameDef]，以致于最终在边缘世界被通缉。\n\n&lt;color=#00FF00&gt; - 「祭牲」所有阵营友好度+3&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}糟糕的人际关系让{PAWN_nameDef}和很多人都有嫌隙，这一切都导致最终{PAWN_nameDef}被推上了狂热的仪式祭典。当然这之前{PAWN_pronoun}做过很多错事，这让{PAWN_pronoun}身边所有人都异常怨恨{PAWN_nameDef}，以致于最终在边缘世界被通缉。\n\n&lt;color=#00FF00&gt; - 「祭牲」所有阵营友好度+3&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->
@@ -84,7 +84,7 @@
 		<degreeDatas>
 			<li>
 				<label>血肉裂变</label>
-				<description>[PAWN_nameDef]的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，爬出1~2只血肉兽。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的躯体早就不是单纯的血肉了，而是一只塞满了未成形幼体的容器。皮肤底下有另一群东西在呼吸，它们安安静静地等着宿主倒下的那一刻——那时候它们就会破体而出，去找属于自己的血肉。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」躯体炸裂，爬出1~2只血肉兽。&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->
@@ -109,7 +109,7 @@
 		<degreeDatas>
 			<li>
 				<label>尸变之躯</label>
-				<description>[PAWN_nameDef]的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」尸体重新站起，化为蹒跚者\n - 触发后移除本状态与该特性&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的死亡只是一次短暂的停顿。心跳停了之后，某种比意志更古老的东西会重新接管这具躯壳，把它从地上扶起来——那时候它谁也不认识了，只知道咬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」尸体重新站起，化为蹒跚者\n - 触发后移除本状态与该特性&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>0.15</MoveSpeed>
 					<!-- 移动速度(格/秒) -->

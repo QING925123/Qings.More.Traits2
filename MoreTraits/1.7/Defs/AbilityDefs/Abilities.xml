@@ -142,6 +142,9 @@
 	<!-- 晶化护盾技能定义 -->
 	<AbilityDef>
 		<defName>QING_CrystalShield</defName>
+		<!-- QINGFX 原创特效：自建 EffecterDef（自绘贴图粒子 + 起手音已内置在 Effecter 里，
+		     所以这里不再单独写 warmupStartSound，避免同一音效被播两次） -->
+		<warmupEffecter>QING_Effecter_CrystalShieldWarmup</warmupEffecter>
 		<label>晶化护盾</label>
 		<description>为指定的友方角色施加一个临时的晶化护盾，晶化值100/100。只要不被打破就不会消失，晶化值归零后治愈目标全部伤口。</description>
 		<iconPath>UI/Abilities/CrystalShield</iconPath>
@@ -150,8 +153,8 @@
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
-			<warmupTime>1</warmupTime>
-			<!-- 施法前摇时间（秒） -->
+			<warmupTime>2</warmupTime>
+			<!-- 施法前摇时间（秒）。原为 1 秒，因加了原创特效与图标，翻倍给玩家看清的机会 -->
 			<range>10</range>
 			<!-- 施法范围（格） -->
 			<targetParams>
@@ -179,10 +182,39 @@
 				<cooldownTicks>1200000</cooldownTicks>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_ShieldSpark</fleckDef>
+				<fleckDef2>QING_Fleck_ShieldShard</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_ShieldRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_ShieldRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_CrystalShield_Form</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 痛楚嫁接技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_PainGraft</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_PainGraft_Cast 痛鸣） -->
+		<warmupEffecter>QING_Effecter_PainGraft</warmupEffecter>
+		<emittedFleck>QING_Fleck_PainCrack</emittedFleck>
+		<emissionInterval>12</emissionInterval>
+		<!-- 结束前 0.5 秒：撕裂 -->
+		<warmupPreEndSound>QING_PainGraft_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>0.5</warmupPreEndSoundSeconds>
 		<label>痛楚嫁接</label>
 		<description>创造一个短暂而黑暗的生命连接。在10秒内，将角色身上所有的开放性创口、骨折与组织损伤，都会如同被无形的根须吸取一般，沿着这条痛苦的通道，完整地转移至指定的目标生物体内。（50%概率每次转移创造更大的伤口）连接结束时，施术者将获得暂时的洁净之躯，而承接者则将承受双倍的苦痛叠加。（释放技能必须至少有一个“伤口”）</description>
 		<iconPath>UI/Abilities/PainGraft</iconPath>
@@ -212,10 +244,39 @@
 				<painMultiplier>2.0</painMultiplier>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_PainCrack</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_PainRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_PainRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_PainGraft_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 狼吞虎咽（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>Ability_Eat_efficiently</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_EatFast_Cast 咀嚼声） -->
+		<warmupEffecter>QING_Effecter_EatFast</warmupEffecter>
+		<emittedFleck>QING_Fleck_FoodBit</emittedFleck>
+		<emissionInterval>12</emissionInterval>
+		<!-- 结束前一秒：满足的呼气 -->
+		<warmupPreEndSound>QING_EatFast_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
+		<warmupSound>Meal_Eat</warmupSound>
 		<label>狼吞虎咽</label>
 		<description>激发身体的潜能，暂时进入高效进食状态，大幅提升进食速度。（仅能对自己释放）</description>
 		<level>0</level>
@@ -253,11 +314,38 @@
 				<!-- 施加到施法者自身 -->
 				<applyToCaster>true</applyToCaster>
 			</li>
-		</modExtensions>
+					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_FoodBit</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_ChewRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_ChewRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_EatFast_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 致命锁定 -->
 	<AbilityDef>
 		<defName>Ability_FatalLock</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_FatalLock_Cast 雷达锁定） -->
+		<warmupEffecter>QING_Effecter_FatalLock</warmupEffecter>
+		<emittedFleck>QING_Fleck_Crosshair</emittedFleck>
+		<emissionInterval>10</emissionInterval>
+		<!-- 结束前 0.6 秒：锁定确认 -->
+		<warmupPreEndSound>QING_FatalLock_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>0.6</warmupPreEndSoundSeconds>
 		<label>致命锁定</label>
 		<description>锁定一个目标，使其承受伤害+50%。只能对40格外的目标使用，最大距离60格。</description>
 		<level>0</level>
@@ -301,10 +389,33 @@
 				<hediffDef>Hediff_FatalLock</hediffDef>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Crosshair</fleckDef>
+				<intervalTicks>5</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_TargetRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_TargetRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_FatalLock_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 电磁脉冲信号 -->
 	<AbilityDef>
 		<defName>Ability_Electromagnetic_pulse_signal</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_EMP_Cast 起手音，故不另写 warmupStartSound） -->
+		<warmupEffecter>QING_Effecter_EMPWarmup</warmupEffecter>
 		<label>电磁脉冲信号</label>
 		<description>在中等距离内锁定一个目标，向目标机械体发射一枚特制的高聚合电磁脉冲弹头。弹头接触装甲后会迅速释放定向电磁乱流，并不直接破坏机械体内部电路，而是使其外部所有可动关节处的伺服电机与液压系统陷入持续数秒的强直性锁死状态，模拟出“装甲瘫痪”的效果。</description>
 		<iconPath>UI/Abilities/Electromagnetic_pulse_signal</iconPath>
@@ -338,12 +449,39 @@
 			<li Class="CompProperties_AbilityGiveHediff">
 				<compClass>CompAbilityEffect_GiveHediff</compClass>
 				<hediffDef>Hediff_Electronic_shackles</hediffDef>
+				<!-- 命中瞬间的自建脉冲音 -->
+				<sound>QING_EMP_Impact</sound>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_EMPSpark</fleckDef>
+				<fleckDef2>QING_Fleck_EMPArc</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_EMPWave</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_EMPWave</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_EMP_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 荒野祈灵技能定义（QING_ 框架改造：可指向任意目标，含自身/动物/他人） -->
 	<QING_Traits.QING_AbilityDef ParentName="AbilityTouchBase">
 		<defName>WildernessPrayer</defName>
+		<!-- QINGFX -->
+		<warmupPreEndSound>RitualConclusion_Positive</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>2</warmupPreEndSoundSeconds>
 		<label>荒野祈灵</label>
 		<description>通过长时间的、遵循古调的吟唱，尝试与荒野中无形的原始"力量"进行交流与交换。完成仪式后，一股纯粹的生命力将注入目标体内，强制激活其自愈机制并修复大部分创伤。然而，这种与荒野的直接交涉极不稳定，总会引动周围环境的剧烈失衡——天空可能毫无征兆地降下酸雨，致命的毒雾从地缝中喷涌而出，或是一阵蕴含放射性尘埃的风暴席卷而来。每一次治愈，都意味着必须承受荒野随之投来的、不可预测的"回响"。\n\n&lt;color=#00FF00&gt;包扎全部伤口，随机治愈1-3个疾病（原版），然后触发一个环境事件（偏负面/原版）&lt;/color&gt;</description>
 		<iconPath>UI/Abilities/WildernessPrayer</iconPath>
@@ -357,8 +495,10 @@
 		<!-- 自定义的效果和音效 -->
 		<warmupMote>Mote_CoagulateStencil</warmupMote>
 		<!-- 凝血模板粒子 -->
-		<warmupEffecter>Coagulate</warmupEffecter>
-		<warmupStartSound>Coagulate_Cast</warmupStartSound>
+		<!-- QINGFX：自建 Effecter（内含 QING_WildPrayer_Cast 起手吟唱） -->
+		<warmupEffecter>QING_Effecter_WildernessPrayer</warmupEffecter>
+		<emittedFleck>QING_Fleck_Leaf</emittedFleck>
+		<emissionInterval>60</emissionInterval>
 		<!-- 目标模式：可指向任意目标（含自身/动物/他人），触摸施法 -->
 		<targetMode>Pawn</targetMode>
 		<!-- 施法前摇：50秒 = 3000 ticks（自动写入 verbProperties.warmupTime） -->
@@ -382,10 +522,40 @@
 				<compClass>QING_Traits.CompAbilityEffect_WildernessPrayer</compClass>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Leaf</fleckDef>
+				<fleckDef2>QING_Fleck_GreenMote</fleckDef2>
+				<intervalTicks>25</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_NatureRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_NatureRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 严刑拷打技能定义 -->
 	<AbilityDef ParentName="AbilityTouchBase">
 		<defName>TortureInterrogation</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_Torture_Cast 鞭打声） -->
+		<warmupEffecter>QING_Effecter_Torture</warmupEffecter>
+		<emittedFleck>QING_Fleck_BloodSpark</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<warmupSound>Recipe_ButcherCorpseFlesh</warmupSound>
+		<!-- 结束前一秒：闷响 -->
+		<warmupPreEndSound>QING_Torture_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>严刑拷打</label>
 		<description>对死忠囚犯进行长时间的严刑拷打，清除其死忠状态。</description>
 		<iconPath>UI/Abilities/TortureInterrogation</iconPath>
@@ -411,18 +581,42 @@
 				<compClass>QING_Traits.CompAbilityEffect_TortureInterrogation</compClass>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_BloodSpark</fleckDef>
+				<intervalTicks>30</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_ScourgeRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_ScourgeRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Torture_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 极限超频 -->
 	<AbilityDef>
 		<defName>Ability_Extreme_overclocking</defName>
+		<!-- QINGFX：起手音改由自建 Effecter 播放 -->
 		<label>极限超频</label>
 		<description>对一个机械体进行超频，之后对机械体造成完全毁伤。</description>
 		<iconPath>UI/Abilities/Extreme_overclocking</iconPath>
 		<hostile>false</hostile>
 		<casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
 		<cooldownTicksRange>180000</cooldownTicksRange>
-		<warmupEffecter>JumpMechWarmupEffect</warmupEffecter>
-		<!-- 机械体跳跃预热效果器 -->
+		<warmupEffecter>QING_Effecter_Overclock</warmupEffecter>
+		<!-- 自建过热漩涡 + 齿轮 + 火星 -->
+		<emittedFleck>QING_Fleck_Gear</emittedFleck>
+		<emissionInterval>30</emissionInterval>
 		<statBases>
 			<Ability_Duration>300</Ability_Duration>
 		</statBases>
@@ -457,11 +651,39 @@
 				<compClass>CompAbilityEffect_GiveHediff</compClass>
 				<!-- 要给予的状态效果定义（必需） -->
 				<hediffDef>Hediff_Extreme_overclocking</hediffDef>
+				<!-- 超频完成的爆冲音 -->
+				<sound>QING_Overclock_Impact</sound>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Gear</fleckDef>
+				<fleckDef2>QING_Fleck_CraftSpark</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_OverheatRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_OverheatRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Overclock_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<AbilityDef>
 		<defName>Ability_Divine_Guidance</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_HolyGuidance_Cast 起手音） -->
+		<warmupEffecter>QING_Effecter_DivineGuidance</warmupEffecter>
+		<emittedFleck>QING_Fleck_HolyGlyph</emittedFleck>
+		<emissionInterval>30</emissionInterval>
 		<label>“神圣指引”</label>
 		<description>向一名友方单位施加神圣烙印，暂时强化其信念与生理极限。若该单位在烙印持续期间死亡，其身躯将化为一次受控的圣洁殉爆，对周围敌人造成火焰与精神冲击。这并非对生命的剥夺，而是对“牺牲”的赋形——将终末的痛苦，升华为最后的祷言。</description>
 		<iconPath>UI/Abilities/Divine_Guidance</iconPath>
@@ -509,12 +731,43 @@
 				<compClass>CompAbilityEffect_GiveHediff</compClass>
 				<!-- 要给予的状态效果定义 -->
 				<hediffDef>XunBao</hediffDef>
+				<!-- 庇佑落下时的钟声 -->
+				<sound>QING_HolyGuidance_Impact</sound>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_HolySpark</fleckDef>
+				<fleckDef2>QING_Fleck_HolyGlyph</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_HolyRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_HolyRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_HolyGuidance_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 随身血浆技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_PortablePlasma</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_Plasma_Cast 注入声） -->
+		<warmupEffecter>QING_Effecter_Plasma</warmupEffecter>
+		<emittedFleck>QING_Fleck_BloodDrop</emittedFleck>
+		<emissionInterval>10</emissionInterval>
+		<!-- 结束前 0.4 秒：血包贴合 -->
+		<warmupPreEndSound>QING_Plasma_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>0.4</warmupPreEndSoundSeconds>
 		<label>随身血浆</label>
 		<description>为失血的角色快速注入血浆，暂时解决目标失血状态。</description>
 		<iconPath>UI/Abilities/PortablePlasma</iconPath>
@@ -558,10 +811,39 @@
 				<showMessage>true</showMessage>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_BloodDrop</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_BloodRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_BloodRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Plasma_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 舍己救人技能定义（QING_ 框架改造：以自身为中心的范围治疗，通用医疗组件已排除自身） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SelfSacrifice</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_Sacrifice_Cast 心跳声） -->
+		<warmupEffecter>QING_Effecter_Sacrifice</warmupEffecter>
+		<emittedFleck>QING_Fleck_SacrificeHeart</emittedFleck>
+		<emissionInterval>30</emissionInterval>
+		<warmupSound>Interact_Tend</warmupSound>
+		<!-- 结束前一秒：温暖和声 -->
+		<warmupPreEndSound>QING_Sacrifice_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>舍己救人</label>
 		<description>牺牲自己50%的饱食度和休息值,为周围受伤的其他友方角色进行一次大范围但低质量的紧急包扎。</description>
 		<iconPath>UI/Abilities/SelfSacrifice</iconPath>
@@ -620,10 +902,38 @@
 				<!-- 无数量限制（0=不限制） -->
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
+				<intervalTicks>7</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_SacrificeRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_SacrificeRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Sacrifice_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 群体召回技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_MassRecall</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_MassRecall_Cast 传送嗡鸣） -->
+		<warmupEffecter>QING_Effecter_MassRecall</warmupEffecter>
+		<emittedFleck>QING_Fleck_PortalSwirl</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<!-- 结束前一秒：空间塌缩 -->
+		<warmupPreEndSound>QING_MassRecall_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>群体召回</label>
 		<description>将指定区域半径4.5格内的所有殖民者单位瞬间传送至施法者身边。（请预留足够多的空间）</description>
 		<iconPath>UI/Abilities/MassRecall</iconPath>
@@ -660,10 +970,40 @@
 				<!-- 是否显示范围 -->
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_PortalSwirl</fleckDef>
+				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
+				<intervalTicks>4</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_PortalRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_PortalRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_MassRecall_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 召唤商队技能定义（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SummonCaravan</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_Caravan_Cast 传送铃音） -->
+		<warmupEffecter>QING_Effecter_Caravan</warmupEffecter>
+		<emittedFleck>QING_Fleck_Coin</emittedFleck>
+		<emissionInterval>10</emissionInterval>
+		<!-- 结束前一秒：商队到达 -->
+		<warmupPreEndSound>QING_Caravan_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>召唤商队</label>
 		<description>通过私有频段,随机召唤一支友好的商队前来交易。商队将从地图边缘出现并走向你的基地。</description>
 		<iconPath>UI/Abilities/SummonCaravan</iconPath>
@@ -696,10 +1036,38 @@
 				<showMessages>true</showMessages>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Coin</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_CaravanRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_CaravanRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Caravan_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 自我复制技能定义（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SelfClone</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_SelfClone_Cast 玻璃琶音） -->
+		<warmupEffecter>QING_Effecter_Mirror</warmupEffecter>
+		<emittedFleck>QING_Fleck_MirrorShard</emittedFleck>
+		<emissionInterval>15</emissionInterval>
+		<!-- 结束前一秒：镜面成形 -->
+		<warmupPreEndSound>QING_SelfClone_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>镜影</label>
 		<description>通过神秘的灵能技术，复制自身生成一个分身。分身将继承你的所有属性、技能和装备，持续一段时间后消亡。</description>
 		<iconPath>UI/Abilities/SelfClone</iconPath>
@@ -735,18 +1103,41 @@
 				<!-- 分身数量: 1个 -->
 			</li>
 		</comps>
-		<!-- 效果扩展：追加观感反馈（分身出现时的视觉特效） -->
+		<!-- 分身出现时的特效已由 QING_Effecter_Mirror + emittedFleck 接管，
+		     旧的 QING_AbilityExtension_Visual(Glow) 已移除，避免叠加 -->
 		<modExtensions>
-			<li Class="QING_Traits.QING_AbilityExtension_Visual">
-				<effectType>Glow</effectType>
-				<scale>2</scale>
-				<alsoOnCaster>true</alsoOnCaster>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_MirrorShard</fleckDef>
+				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_MirrorRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_MirrorRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_SelfClone_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 始源驯化技能定义 -->
 	<AbilityDef>
 		<defName>QING_PrimalTaming</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_PrimalTame_Cast 兽吼） -->
+		<warmupEffecter>QING_Effecter_PrimalTame</warmupEffecter>
+		<emittedFleck>QING_Fleck_PawRing</emittedFleck>
+		<emissionInterval>40</emissionInterval>
+		<!-- 结束前一秒：安抚鸣叫 -->
+		<warmupPreEndSound>QING_PrimalTame_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>始源驯化</label>
 		<description>通过心灵共鸣与虫族建立连接，强制驯服非敌对状态的虫族生物。此技能利用了古老的生物信号，能够绕过常规的驯服难度限制，直接与虫族的原始本能沟通。</description>
 		<iconPath>UI/Abilities/PrimalTaming</iconPath>
@@ -789,10 +1180,40 @@
 				<showMessages>true</showMessages>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_WildRing</fleckDef>
+				<fleckDef2>QING_Fleck_PawRing</fleckDef2>
+				<intervalTicks>7</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_PawRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_PawRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_PrimalTame_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 灵视技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_SpiritSight</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_SpiritSight_Cast 开眼音） -->
+		<warmupEffecter>QING_Effecter_SpiritSight</warmupEffecter>
+		<emittedFleck>QING_Fleck_EyeSigil</emittedFleck>
+		<emissionInterval>25</emissionInterval>
+		<warmupSound>Interact_Research</warmupSound>
+		<!-- 结束前一秒：灵响 -->
+		<warmupPreEndSound>QING_SpiritSight_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>灵视</label>
 		<description>透过灵体的眼睛，看穿虚幻的迷雾。在指定位置清除半径3格范围内的战争迷雾，揭示隐藏的地形、建筑和敌人。（备注：主要是建筑迷雾）</description>
 		<iconPath>UI/Abilities/SpiritSight</iconPath>
@@ -835,11 +1256,40 @@
 				<!-- 是否显示消息 -->
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_EyeSigil</fleckDef>
+				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
+				<intervalTicks>5</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_SightRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_SightRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_SpiritSight_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 时空加速技能定义 -->
 	<AbilityDef ParentName="PsycastBase"
 	            MayRequire="Ludeon.RimWorld.Royalty">
 		<defName>QING_Ability_TimeAcceleration</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_TimeAccel_Cast 滴答加速） -->
+		<warmupEffecter>QING_Effecter_TimeAccel</warmupEffecter>
+		<emittedFleck>QING_Fleck_TimeShard</emittedFleck>
+		<emissionInterval>15</emissionInterval>
+		<!-- 结束前一秒：时间落定 -->
+		<warmupPreEndSound>QING_TimeAccel_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>时空加速</label>
 		<description>操控时间流，为指定的友方殖民者清除所有技能的冷却时间。让盟友能够立即再次使用他们的能力。</description>
 		<level>4</level>
@@ -893,10 +1343,38 @@
 				<!-- 是否显示特效 -->
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_TimeShard</fleckDef>
+				<intervalTicks>5</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_ClockRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_ClockRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_TimeAccel_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 加速能力定义（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>Ability_Accelerate</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_Accelerate_Cast 起手音） -->
+		<warmupEffecter>QING_Effecter_Accelerate</warmupEffecter>
+		<emittedFleck>QING_Fleck_SpeedLine</emittedFleck>
+		<emissionInterval>15</emissionInterval>
+		<!-- 结束前一秒：风压爆冲 -->
+		<warmupPreEndSound>QING_Accelerate_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>加速</label>
 		<description>激发身体的潜能，暂时进入高速状态，临时提升速度</description>
 		<iconPath>UI/Abilities/Accelerate</iconPath>
@@ -933,11 +1411,39 @@
 				<!-- 施加到施法者自身 -->
 				<applyToCaster>true</applyToCaster>
 			</li>
-		</modExtensions>
+					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_SpeedLine</fleckDef>
+				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_SpeedRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_SpeedRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Accelerate_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 数字分析技能 -->
 	<AbilityDef>
 		<defName>QING_Ability_DigitalAnalysis</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_Digital_Cast 电子滴滴） -->
+		<warmupEffecter>QING_Effecter_Digital</warmupEffecter>
+		<emittedFleck>QING_Fleck_DataBit</emittedFleck>
+		<emissionInterval>8</emissionInterval>
+		<!-- 结束前 0.4 秒：分析完成 -->
+		<warmupPreEndSound>QING_Digital_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>0.4</warmupPreEndSoundSeconds>
 		<label>数字分析</label>
 		<description>通过超凡智能对战场形势的准确分析，以及一名友方角色或自身看破地方弱点的能力。</description>
 		<iconPath>UI/Abilities/DigitalAnalysis</iconPath>
@@ -982,10 +1488,39 @@
 				<hediffDef>Hediff_DigitalAnalysis</hediffDef>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_DataBit</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_DataGrid</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_DataGrid</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Digital_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 凝神静气（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_ConcentrateCalm</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_Calm_Cast 冥想低频） -->
+		<warmupEffecter>QING_Effecter_Calm</warmupEffecter>
+		<emittedFleck>QING_Fleck_CalmBead</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<warmupSound>Interact_Research</warmupSound>
+		<!-- 结束前一秒：清磬 -->
+		<warmupPreEndSound>QING_Calm_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>凝神静气</label>
 		<description>呼吸渐缓，杂念消退，周遭声响变得清晰而遥远，自身意念逐渐合一，使自身所有近战攻击附带眩晕效果。</description>
 		<iconPath>UI/Abilities/ConcentrateCalm</iconPath>
@@ -1013,11 +1548,37 @@
 				<!-- 施加到施法者自身 -->
 				<applyToCaster>true</applyToCaster>
 			</li>
-		</modExtensions>
+					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_CalmBead</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_CalmRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_CalmRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Calm_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 基因剥离技能定义（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_GeneStrip</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_GeneStrip_Cast 起手音） -->
+		<warmupEffecter>QING_Effecter_GeneStrip</warmupEffecter>
+		<emittedFleck>QING_Fleck_DNA</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<!-- 结束前一秒：抽取完成 -->
+		<warmupPreEndSound>QING_GeneStrip_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>基因剥离</label>
 		<description>从自身移除一个选定的基因。可以选择移除异种基因或内源基因。这是一个不可逆的操作，移除后基因将永久消失。</description>
 		<iconPath>UI/Abilities/GeneStrip</iconPath>
@@ -1044,10 +1605,36 @@
 				<showMessage>true</showMessage>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_DNA</fleckDef>
+				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_GeneRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_GeneRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_GeneStrip_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 病娇执念 -->
 	<AbilityDef>
 		<defName>QING_Ability_Obsession</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_Obsession_Cast 起手音） -->
+		<warmupEffecter>QING_Effecter_ObsessionWarmup</warmupEffecter>
+		<emittedFleck>QING_Fleck_Heart</emittedFleck>
+		<emissionInterval>25</emissionInterval>
 		<label>病娇执念</label>
 		<description>对一个人病态的爱能激发无数潜能。（被执念角色存活则无法使用第二次，被执念角色死亡后刷新技能）</description>
 		<iconPath>UI/Abilities/Obsession</iconPath>
@@ -1055,7 +1642,7 @@
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
-			<warmupTime>1</warmupTime>
+			<warmupTime>2</warmupTime>
 			<!-- 施法前摇时间（秒） -->
 			<range>5</range>
 			<!-- 施法范围（格） -->
@@ -1088,6 +1675,8 @@
 			<li Class="CompProperties_AbilityGiveHediff">
 				<compClass>CompAbilityEffect_GiveHediff</compClass>
 				<hediffDef>QING_Hediff_Obsession</hediffDef>
+				<!-- 执念落下的心跳音 -->
+				<sound>QING_Obsession_Impact</sound>
 			</li>
 			<!-- 病娇执念锁定组件（放在GiveHediff之后） -->
 			<!-- 功能：在Hediff已创建后设置执念来源 + 检测是否已有活跃执念目标 -->
@@ -1096,10 +1685,41 @@
 				<lockedMessageKey>QING_BJ.ObsessionAbilityLocked</lockedMessageKey>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_HeartPulse</fleckDef>
+				<fleckDef2>QING_Fleck_Heart</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_HeartPulse</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_HeartPulse</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Obsession_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 朽壤催生 - 小范围植物直接成熟 -->
 	<AbilityDef>
 		<defName>QING_Ability_DecayingBirthe</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_Decay_Cast 翻土声） -->
+		<warmupEffecter>QING_Effecter_Decay</warmupEffecter>
+		<emittedFleck>QING_Fleck_Sprout</emittedFleck>
+		<emissionInterval>15</emissionInterval>
+		<warmupSound>Interact_Sow</warmupSound>
+		<!-- 结束前一秒：破土生长 -->
+		<warmupPreEndSound>QING_Decay_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>朽壤催生</label>
 		<description>消耗自身80%饱食度（几乎消耗全部，80%为保底释放阈值），令半径2.5格内的所有植物瞬间成熟。</description>
 		<iconPath>UI/Abilities/DecayingBirthe</iconPath>
@@ -1140,10 +1760,39 @@
 				<showMessages>true</showMessages>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Sprout</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_DecayRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_DecayRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_Decay_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 灵木之息 - 大范围植物生长50% -->
 	<AbilityDef>
 		<defName>QING_Ability_BreathSpiritWood</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_SpiritWood_Cast 木质共鸣） -->
+		<warmupEffecter>QING_Effecter_SpiritWood</warmupEffecter>
+		<emittedFleck>QING_Fleck_GreenMote</emittedFleck>
+		<emissionInterval>10</emissionInterval>
+		<warmupSound>Harvest_Tree</warmupSound>
+		<!-- 结束前一秒：生长叮 -->
+		<warmupPreEndSound>QING_SpiritWood_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>灵木之息</label>
 		<description>深吸一口气，胸腔内传来树灵低沉的回响。当这口气缓缓呼出时，空气中浮现出无数微小的翠绿光粒——那是树灵最纯粹的生命气息。光粒所过之处，草叶舒展、花苞轻颤。半径5格内的植物生长进度跃升50%。</description>
 		<iconPath>UI/Abilities/BreathSpiritWood</iconPath>
@@ -1172,10 +1821,40 @@
 				<showMessages>true</showMessages>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_GreenMote</fleckDef>
+				<fleckDef2>QING_Fleck_Leaf</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_SpiritWoodRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_SpiritWoodRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_SpiritWood_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!--  心理干预技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_PsychicIntervention</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_PsychicIntervention_Cast 柔和和声） -->
+		<warmupEffecter>QING_Effecter_PsychicIntervention</warmupEffecter>
+		<emittedFleck>QING_Fleck_MindCalm</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<!-- 结束前一秒：安心铃 -->
+		<warmupPreEndSound>QING_PsychicIntervention_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>心理干预</label>
 		<description>通过精密的心理引导技术，强行将处于精神崩溃边缘或已经崩溃的目标拉回理智。立即结束目标当前的精神崩溃状态，并通过深层心理安抚赋予其持续的心理稳定感。\n\n&lt;color=#00FF00&gt;结束精神崩溃 + 目标获得+20心情，持续3天&lt;/color&gt;</description>
 		<iconPath>UI/Abilities/PsychicIntervention</iconPath>
@@ -1211,10 +1890,37 @@
 				<thoughtDefName>QING_PsychicInterventionCalm</thoughtDefName>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_MindCalm</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_MindRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_MindRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_PsychicIntervention_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</AbilityDef>
 	<!-- 灵潜（QING_ 框架改造：对自身释放） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_SpiritDive</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_SpiritDive_Cast 下沉长音） -->
+		<warmupEffecter>QING_Effecter_SpiritDive</warmupEffecter>
+		<emittedFleck>QING_Fleck_StarDust</emittedFleck>
+		<emissionInterval>45</emissionInterval>
+		<warmupPreEndSound>QING_SpiritDive_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>3</warmupPreEndSoundSeconds>
 		<label>灵潜</label>
 		<description>将意识沉入无垠的虚境，与潜藏在冥冥之中的某种力量建立短暂的连接。这种连接是不稳定的——每次潜入都会带回不同的馈赠。\n\n&lt;color=#00FF00&gt;随机获得来自群星中的一个“超主”增益。&lt;/color&gt;</description>
 		<iconPath>UI/Abilities/SpiritDive</iconPath>
@@ -1266,11 +1972,41 @@
 				</hediffEntries>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_StarDust</fleckDef>
+				<intervalTicks>12</intervalTicks>
+				<countPerBurst>3</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_DiveRipple</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_DiveRipple</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_SpiritDive_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	
 		
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_BattleSpiritActivation</defName>
+		<!-- QINGFX -->
+		<!-- QINGFX：自建 Effecter（内含 QING_BattleSpirit_Cast 战吼） -->
+		<warmupEffecter>QING_Effecter_BattleSpirit</warmupEffecter>
+		<emittedFleck>QING_Fleck_Blade</emittedFleck>
+		<emissionInterval>15</emissionInterval>
+		<warmupSound>Wear_PowerArmor</warmupSound>
+		<!-- 结束前 0.7 秒：金属撞击 -->
+		<warmupPreEndSound>QING_BattleSpirit_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>0.7</warmupPreEndSoundSeconds>
 		<label>战意激发</label>
 		<description>激发自身身体潜能，短暂进入战狂状态，在一定时间内提高自身所有伤害，以及造成的近战伤害。</description>
 		<level>0</level>
@@ -1309,11 +2045,38 @@
 				<!-- 触发成功后弹出消息 -->
 				<showMessage>true</showMessage>
 			</li>
-		</modExtensions>
+					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_Blade</fleckDef>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_WarRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_WarRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_BattleSpirit_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
+			</li>
+	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 工匠试炼技能定义（QING_ 框架：对友方或自身施加"工匠之路"） -->
 	<QING_Traits.QING_AbilityDef>
 		<defName>QING_Ability_CraftTrial</defName>
+		<!-- QINGFX：自建 Effecter（内含 QING_CraftTrial_Cast 起手音） -->
+		<warmupEffecter>QING_Effecter_CraftTrial</warmupEffecter>
+		<emittedFleck>QING_Fleck_CraftSpark</emittedFleck>
+		<emissionInterval>20</emissionInterval>
+		<warmupSound>Recipe_Smith</warmupSound>
+		<!-- 结束前一秒：成品回响 -->
+		<warmupPreEndSound>QING_CraftTrial_Impact</warmupPreEndSound>
+		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>工匠试炼</label>
 		<description>以"工匠试炼"的名义，将一件未完成的器物交到受术者手中。受术者将踏上"工匠之路"——在完成三十件作品之前，这条路的尽头不会向他显露。\n\n&lt;color=#00FF00&gt;【状态】\n - 对目标施加"工匠之路"状态\n - 完成 30 次制作后晋升为"工匠专家"，再完成 60 次则成为"工匠大师"\n - 可对自己或友方角色释放&lt;/color&gt;</description>
 		<iconPath>UI/Abilities/CraftTrial</iconPath>
@@ -1356,10 +2119,27 @@
 				<!-- 成功提示走通用翻译 key：QING_AbilityHediff_Applied -->
 				<showMessage>true</showMessage>
 			</li>
-			<li Class="QING_Traits.QING_AbilityExtension_Visual">
-				<effectType>Glow</effectType>
+					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_CraftSpark</fleckDef>
+				<fleckDef2>QING_Fleck_Gear</fleckDef2>
+				<intervalTicks>3</intervalTicks>
+				<countPerBurst>2</countPerBurst>
+				<radius>0.45</radius>
+				<scaleRange>0.45~0.85</scaleRange>
+				<speedRange>0.15~0.55</speedRange>
+				<rotationRateRange>-90~90</rotationRateRange>
+				<altitudeOffset>0.12</altitudeOffset>
+				<endFleckDef>QING_Fleck_CraftRing</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_CraftRing</finishCoreFleckDef>
+				<finishCoreScale>2.2</finishCoreScale>
+				<finishCount>28</finishCount>
+				<finishSpread>1.2</finishSpread>
+				<endSoundDef>QING_CraftTrial_Impact</endSoundDef>
+				<endTicks>18</endTicks>
+				<endCount>14</endCount>
+				<endScale>1.2</endScale>
 			</li>
-		</modExtensions>
+	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 
 

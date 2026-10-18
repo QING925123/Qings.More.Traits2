@@ -21,7 +21,7 @@
   <QING_QuestProtectVIP_Delay>VIP departs</QING_QuestProtectVIP_Delay>
   <QING_QuestProtectVIP_DelayTip>The VIP will end their stay on this date and decide whether to stay or go</QING_QuestProtectVIP_DelayTip>
 
-  <!-- Enemy scale preview (referenced as [QING_guardPreview] in the quest description) -->
+  <!-- Enemy scale preview (referenced as [QING_guardPreview] in the quest rules; square brackets are RulePack syntax, do not change to curly braces) -->
   <QING_QuestProtectVIP_PreviewWavesHeader>The pursuers are expected to arrive in {0} wave(s), composed as follows:</QING_QuestProtectVIP_PreviewWavesHeader>
   <QING_QuestProtectVIP_PreviewWaveLabel>Wave {0}:</QING_QuestProtectVIP_PreviewWaveLabel>
 

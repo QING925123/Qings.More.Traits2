@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵体化</label>
-				<description>霍拉克斯的低语在[PAWN_nameDef]的存在深处凿开了一道裂隙。从此，[PAWN_pronoun]的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n&lt;color=#00FF00&gt;【状态】\n - 缓慢修复自身损伤&lt;/color&gt;</description>
+				<description>霍拉克斯的低语在{PAWN_nameDef}的存在深处凿开了一道裂隙。从此，{PAWN_pronoun}的躯体开始向某种介于物质与虚化之间的“灵质”状态缓慢漂移——皮肤下偶尔闪过半透明的暗影。这种变化带来了弱于食尸鬼、却违背常理的再生能力：轻伤以肉眼可见的速度弥合，断肢也需数日才能重新凝出模糊的轮廓。\n\n&lt;color=#00FF00&gt;【状态】\n - 缓慢修复自身损伤&lt;/color&gt;</description>
 				<statFactors>
 					<MeatAmount>0</MeatAmount>
 					<!--可获肉量系数-->
@@ -89,7 +89,7 @@
 		<degreeDatas>
 			<li>
 				<label>盛装祭品</label>
-				<description>可怜的[PAWN_nameDef]被推上祭坛的时候，所有人都在笑。因为[PAWN_pronoun]让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道[PAWN_nameDef]在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，[PAWN_nameDef]逃了出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」参与者获得高额（+35）心情加成&lt;/color&gt;</description>
+				<description>可怜的{PAWN_nameDef}被推上祭坛的时候，所有人都在笑。因为{PAWN_pronoun}让这场献祭看起来太完美了。完美的祷词、完美的跪姿、完美的时间点。但没有人知道{PAWN_nameDef}在仪式前的辗转反侧，反复在麻木的练习明天该怎么倒下去才好看。好在因缘际会，这场狂热的献祭被外来者的袭击打断了，{PAWN_nameDef}逃了出来。\n\n&lt;color=#00FF00&gt; - 「祭牲」参与者获得高额（+35）心情加成&lt;/color&gt;</description>
 				<statOffsets>
 					<PsychicRitualQualityOffset MayRequire="Ludeon.RimWorld.Anomaly">0.1</PsychicRitualQualityOffset>
 					<!-- 心灵仪式效果 -->

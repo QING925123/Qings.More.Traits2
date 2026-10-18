@@ -11,6 +11,9 @@
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 	
 	<TraitDef MayRequire="Ludeon.RimWorld.Anomaly">
@@ -18,7 +21,7 @@
 		<degreeDatas>
 			<li>
 				<label>祭祀幸存者</label>
-				<description>[PAWN_nameDef]在某处荒野苏醒之后，发现自己的手臂有一串古怪的刻痕，像某种符号。[PAWN_pronoun]不知道那是什么，只知道当虚空撕裂、怪物涌出时，那些印记会发烫。[PAWN_nameDef]多方打探才知道这是某种密教符文，是哪些狂热者在祭祀时为哪些牲祭刻上的，但不知为什么，那些狂热者最后放过了你。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+10&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在某处荒野苏醒之后，发现自己的手臂有一串古怪的刻痕，像某种符号。{PAWN_pronoun}不知道那是什么，只知道当虚空撕裂、怪物涌出时，那些印记会发烫。{PAWN_nameDef}多方打探才知道这是某种密教符文，是哪些狂热者在祭祀时为哪些牲祭刻上的，但不知为什么，那些狂热者最后放过了你。\n\n&lt;color=#00FF00&gt; - 「祭牲」异象基础研究点数+10&lt;/color&gt;</description>
 				<statFactors>
 					<QING_EntityDamageFactor>0</QING_EntityDamageFactor>
 					<!-- 实体伤害乘数 -->

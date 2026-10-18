@@ -289,7 +289,6 @@
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_NZZ</li>
-			<li>QING_YYLS</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -297,7 +296,7 @@
 		<degreeDatas>
 			<li>
 				<label>休眠代谢</label>
-				<description>[PAWN_nameDef]的基础代谢率可以自由调节，[PAWN_possessive]在非活动时期会自动进入类似冬眠的状态。{PAWN_possessive}只需短短几刻钟的浅眠，就能让疲惫一扫而空。同时[PAWN_pronoun]的颌骨及消化系统被超凡微械以某种特殊方式改造过，这使得[PAWN_possessive]能在单位时间内一次性吞下数倍于常人的食物量。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“亢进代谢”/“灵能代谢”（皇权dlc）\n  - 「共鸣奖励」亢进代谢状态/灵能代谢状态）&lt;/color&gt;
+				<description>{PAWN_nameDef}的基础代谢率可以自由调节，{PAWN_possessive}在非活动时期会自动进入类似冬眠的状态。{PAWN_possessive}只需短短几刻钟的浅眠，就能让疲惫一扫而空。同时{PAWN_pronoun}的颌骨及消化系统被超凡微械以某种特殊方式改造过，这使得{PAWN_possessive}能在单位时间内一次性吞下数倍于常人的食物量。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“亢进代谢”/“灵能代谢”（皇权dlc）\n  - 「共鸣奖励」亢进代谢状态/灵能代谢状态）&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<RestRateMultiplier>1.75</RestRateMultiplier>
@@ -335,7 +334,7 @@
 		<degreeDatas>
 			<li>
 				<label>亢进代谢</label>
-				<description>得益于某种特殊的古代技术蒙荫[PAWN_nameDef]的细胞线粒体以异常速率运作，[PAWN_possessive]新陈代谢快得像开了涡轮增压，能在感染瘟疫的次日就退烧下地。伤口会在旁人惊讶的目光中快速结痂，这种特殊体质让{PAWN_nameDef}成为疫情中最可靠的照顾者。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“休眠代谢”/“灵能代谢”（皇权dlc）\n  - 「共鸣奖励」休眠代谢状态/灵能代谢状态&lt;/color&gt;
+				<description>得益于某种特殊的古代技术蒙荫{PAWN_nameDef}的细胞线粒体以异常速率运作，{PAWN_possessive}新陈代谢快得像开了涡轮增压，能在感染瘟疫的次日就退烧下地。伤口会在旁人惊讶的目光中快速结痂，这种特殊体质让{PAWN_nameDef}成为疫情中最可靠的照顾者。\n\n&lt;color=#00FF00&gt;【状态】\n - 「共鸣」特性“休眠代谢”/“灵能代谢”（皇权dlc）\n  - 「共鸣奖励」休眠代谢状态/灵能代谢状态&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<InjuryHealingFactor>1.75</InjuryHealingFactor>
@@ -376,7 +375,7 @@
 		<degreeDatas>
 			<li>
 				<label>复合医疗</label>
-				<description>[PAWN_nameDef]坚持一套极为精细甚至堪称冗余的医疗流程。[PAWN_pronoun]不仅随身携带自行制备的专用血浆与生物凝胶，更会在每次治疗中严格执行包括微观清创、组织分层缝合与再生因子导入在内的多重步骤。这使其救治耗时远超常规医疗，但接受其完整治疗的伤员，愈后组织几乎能完全恢复原生状态，不留痕迹。速度与完美，[PAWN_pronoun]永远选择后者。\n\n&lt;color=#00FF00&gt;【技能】\n - 随身携带血浆为患者止血&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}坚持一套极为精细甚至堪称冗余的医疗流程。{PAWN_pronoun}不仅随身携带自行制备的专用血浆与生物凝胶，更会在每次治疗中严格执行包括微观清创、组织分层缝合与再生因子导入在内的多重步骤。这使其救治耗时远超常规医疗，但接受其完整治疗的伤员，愈后组织几乎能完全恢复原生状态，不留痕迹。速度与完美，{PAWN_pronoun}永远选择后者。\n\n&lt;color=#00FF00&gt;【技能】\n - 随身携带血浆为患者止血&lt;/color&gt;</description>
 				<statOffsets>
 					<MedicalSurgerySuccessChance>0.5</MedicalSurgerySuccessChance>
 					<!--手术成功几率-->
@@ -497,7 +496,7 @@
 		<degreeDatas>
 			<li>
 				<label>化学极乐</label>
-				<description>[PAWN_nameDef]是神经药理学与合成代谢工程的实践者。[PAWN_pronoun]相信，通过精准调控神经递质与受体活性，能够将意识提升至更稳定、更高效的状态。[PAWN_possessive]不仅掌握着数种提升精神活性物质的催化工艺，其自身神经系统也经过预先改造，具备强效的药物代谢与神经适应性，因此不会对任何成瘾性物质产生生理依赖。\n\n&lt;color=#00FF00&gt; - 免疫“药物成瘾”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是神经药理学与合成代谢工程的实践者。{PAWN_pronoun}相信，通过精准调控神经递质与受体活性，能够将意识提升至更稳定、更高效的状态。{PAWN_possessive}不仅掌握着数种提升精神活性物质的催化工艺，其自身神经系统也经过预先改造，具备强效的药物代谢与神经适应性，因此不会对任何成瘾性物质产生生理依赖。\n\n&lt;color=#00FF00&gt; - 免疫“药物成瘾”&lt;/color&gt;</description>
 				<disallowedMentalStates>
 					<li>Binging_DrugExtreme</li>
 					<!-- 沉迷成瘾品 -->
@@ -546,7 +545,7 @@
 		<degreeDatas>
 			<li>
 				<label>鹰隼凝视</label>
-				<description>当[PAWN_nameDef]进入狙击状态时，其生理指标会呈现出一种接近绝对静止的极端控制模式。[PAWN_possessive]不仅能完全抑制自身的不必要微动，还能将对外部环境变量（如风速、气流扰动）的计算与补偿精确到匪夷所思的程度。这使得目标往往在毫无预警的情况下被击中。\n\n&lt;color=#00FF00&gt;【技能】\n - 致命锁定，使目标受到+50%伤害\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
+				<description>当{PAWN_nameDef}进入狙击状态时，其生理指标会呈现出一种接近绝对静止的极端控制模式。{PAWN_possessive}不仅能完全抑制自身的不必要微动，还能将对外部环境变量（如风速、气流扰动）的计算与补偿精确到匪夷所思的程度。这使得目标往往在毫无预警的情况下被击中。\n\n&lt;color=#00FF00&gt;【技能】\n - 致命锁定，使目标受到+50%伤害\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyOutdoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.2</ShootingAccuracyOutdoorsDarkOffset>
 					<!--射击精度 室外黑暗偏移-->
@@ -589,7 +588,7 @@
 		<degreeDatas>
 			<li>
 				<label>枪火艺术</label>
-				<description>[PAWN_nameDef]的中距离射击呈现出高度的战术性规划。[PAWN_pronoun]不仅能精准命中目标，还能通过对射击节奏、角度与弹着点的控制，无形中塑造战场局势——迫使敌方移动路线受限，或为友方单位制造出临时的火力窗口与掩体优势。每一次扣动扳机，都如同在绘制一幅动态的战术图谱。\n\n&lt;color=#00FF00&gt; - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的中距离射击呈现出高度的战术性规划。{PAWN_pronoun}不仅能精准命中目标，还能通过对射击节奏、角度与弹着点的控制，无形中塑造战场局势——迫使敌方移动路线受限，或为友方单位制造出临时的火力窗口与掩体优势。每一次扣动扳机，都如同在绘制一幅动态的战术图谱。\n\n&lt;color=#00FF00&gt; - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
 				<statOffsets>
 					<AimingDelayFactor>-0.1</AimingDelayFactor>
 					<!-- 瞄准时间 -->
@@ -624,7 +623,7 @@
 		<degreeDatas>
 			<li>
 				<label>铅火风暴</label>
-				<description>[PAWN_nameDef]将霰弹枪的使用技巧推向了某种极致。[PAWN_possessive]在射击瞬间同步施加的独特推力，配合精确的控枪手法，能在特定距离内形成高度集中的弹丸散布。处于这个致命范围内的目标，其身体组织会遭到毁灭性的同步冲击与撕裂。清理战场时，经常需要根据墙体或地面上留下的、由血雾和铅屑共同构成的破坏痕迹，来还原当时的目标位置与姿态。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」交叉火力网\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}将霰弹枪的使用技巧推向了某种极致。{PAWN_possessive}在射击瞬间同步施加的独特推力，配合精确的控枪手法，能在特定距离内形成高度集中的弹丸散布。处于这个致命范围内的目标，其身体组织会遭到毁灭性的同步冲击与撕裂。清理战场时，经常需要根据墙体或地面上留下的、由血雾和铅屑共同构成的破坏痕迹，来还原当时的目标位置与姿态。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」交叉火力网\n - 贴近＜3，近＜12，中＜25，远＞40&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>-5</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -773,7 +772,7 @@
 		<degreeDatas>
 			<li>
 				<label>不朽</label>
-				<description>[PAWN_nameDef]的细胞周期已被黑暗超凡智能改造。其端粒在每次分裂后会被未知机制修复，而蛋白质折叠错误与代谢毒素则被一种定向的微观熵减过程持续清除。这赋予了[PAWN_pronoun]理论上的生物学永生，但维持这种逆自然状态，需要消耗大量能量并以缓慢的同化方式从周围环境中汲取生命信息——[PAWN_possessive]意识深处，也因此被烙印下了部分黑暗超凡智能所理解的、关于痛苦与生命转移的禁忌知识。\n\n&lt;color=#00FF00&gt;【基因】\n - 附加“不朽”\n【技能】\n - 转移自身所受的伤害&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的细胞周期已被黑暗超凡智能改造。其端粒在每次分裂后会被未知机制修复，而蛋白质折叠错误与代谢毒素则被一种定向的微观熵减过程持续清除。这赋予了{PAWN_pronoun}理论上的生物学永生，但维持这种逆自然状态，需要消耗大量能量并以缓慢的同化方式从周围环境中汲取生命信息——{PAWN_possessive}意识深处，也因此被烙印下了部分黑暗超凡智能所理解的、关于痛苦与生命转移的禁忌知识。\n\n&lt;color=#00FF00&gt;【基因】\n - 附加“不朽”\n【技能】\n - 转移自身所受的伤害&lt;/color&gt;</description>
 				<statFactors>
 					<GlobalLearningFactor>0.1</GlobalLearningFactor>
 					<!-- 全局学习效率 -->
@@ -847,7 +846,7 @@
 		<degreeDatas>
 			<li>
 				<label>活体货舱</label>
-				<description>在[PAWN_nameDef]的脊柱两侧排列着多组晶状体器官，这些来自闪耀科技的生物装置能够极大的提升殖民者的携带能力。这些成排的晶状体器官在受到大量伤害时，晶状器官会瞬间破裂把其中储存的纳米修复物质沫全喷到伤口上快速复原身体。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥15恢复15生命值，同时削弱自身，冷却10s。&lt;/color&gt;
+				<description>在{PAWN_nameDef}的脊柱两侧排列着多组晶状体器官，这些来自闪耀科技的生物装置能够极大的提升殖民者的携带能力。这些成排的晶状体器官在受到大量伤害时，晶状器官会瞬间破裂把其中储存的纳米修复物质沫全喷到伤口上快速复原身体。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥15恢复15生命值，同时削弱自身，冷却10s。&lt;/color&gt;
 				</description>
 				<statOffsets>
 					<CarryingCapacity>75</CarryingCapacity>
@@ -1062,7 +1061,7 @@
 		<degreeDatas>
 			<li>
 				<label>安乐天使</label>
-				<description>[PAWN_nameDef]被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n&lt;color=#00FF00&gt;【技能】\n - 教唆他人“殉爆”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n&lt;color=#00FF00&gt;【技能】\n - 教唆他人“殉爆”&lt;/color&gt;</description>
 				<statOffsets>
 					<HackingSpeed>0.1</HackingSpeed>
 					<!--破解速率-->
@@ -1091,7 +1090,7 @@
 		<degreeDatas>
 			<li>
 				<label>生体技师</label>
-				<description>[PAWN_nameDef]精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而[PAWN_pronoun]自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而{PAWN_pronoun}自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
 				<statOffsets>
 					<ResearchSpeed>0.05</ResearchSpeed>
 					<!--研究速度系数-->
@@ -1123,7 +1122,7 @@
 		<degreeDatas>
 			<li>
 				<label>调校师</label>
-				<description>[PAWN_nameDef]掌握着一套精密的武器调校技艺，从膛线保养、扳机力度校准到弹药配重优化，[PAWN_pronoun]能使任何远程武器的射击稳定性与侵彻力得到系统性提升。\n\n&lt;color=#00FF00&gt;【状态】\n - 自动修复武器&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}掌握着一套精密的武器调校技艺，从膛线保养、扳机力度校准到弹药配重优化，{PAWN_pronoun}能使任何远程武器的射击稳定性与侵彻力得到系统性提升。\n\n&lt;color=#00FF00&gt;【状态】\n - 自动修复武器&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_RangeWeaponArmorPenetrationFactor>0.1</QING_RangeWeaponArmorPenetrationFactor>
 					<!-- 远程穿甲倍率 -->
@@ -1151,7 +1150,7 @@
 		<degreeDatas>
 			<li>
 				<label>刃舞</label>
-				<description>面对刀锋[PAWN_nameDef]始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。[PAWN_possessive]能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每受到十五次伤害，提供一次伤害规避能力&lt;/color&gt;</description>
+				<description>面对刀锋{PAWN_nameDef}始终保持着如同舞者一般的优雅，仿佛生来便知晓如何与死亡擦肩而过。{PAWN_possessive}能在弹幕的缝隙间滑行，让每一次致命攻击都恰好落空。但同样的如果被击中那么这种伤害很有可能致命\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」：每受到十五次伤害，提供一次伤害规避能力&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_RangeDodgeChance>0.8</QING_RangeDodgeChance>
 					<!-- 子弹闪避几率 -->
@@ -1306,7 +1305,7 @@
 		<degreeDatas>
 			<li>
 				<label>月影面纱</label>
-				<description>[PAWN_nameDef]的双眼在出生时便被部落月巫用银泪湖的湖水洗涤过。自那以后，[PAWN_possessive]便与月光缔结了不可言说的契约——当月亮升起，[PAWN_pronoun]的瞳孔会泛起银白色的涟漪，世界在[PAWN_possessive]感知中变得清晰、缓慢而温柔。但这份祝福在日光下会化为如同细密的针雨般的诅咒。\n\n&lt;color=#00FF00&gt;【状态】\n - 月纱祝福：夜间23点至凌晨5点拥有旺盛的活力\n - 白天精神倦怠&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的双眼在出生时便被部落月巫用银泪湖的湖水洗涤过。自那以后，{PAWN_possessive}便与月光缔结了不可言说的契约——当月亮升起，{PAWN_pronoun}的瞳孔会泛起银白色的涟漪，世界在{PAWN_possessive}感知中变得清晰、缓慢而温柔。但这份祝福在日光下会化为如同细密的针雨般的诅咒。\n\n&lt;color=#00FF00&gt;【状态】\n - 月纱祝福：夜间23点至凌晨5点拥有旺盛的活力\n - 白天精神倦怠&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1329,7 +1328,7 @@
 		<degreeDatas>
 			<li>
 				<label>曦光之冕</label>
-				<description>在[PAWN_nameDef]的部族中，黎明被视为最神圣的时刻。当第一缕阳光刺破地平线，族人便会将新生儿高举过头，让初升之日为其烙下不可磨灭的印记。自那以后，[PAWN_possessive]的生命节律便与太阳的运行同步——日出而作时。\n\n&lt;color=#00FF00&gt;【状态】\n - 曦光祝福：日间6点至凌晨22点拥有旺盛的活力\n - 夜晚精神倦怠&lt;/color&gt;</description>
+				<description>在{PAWN_nameDef}的部族中，黎明被视为最神圣的时刻。当第一缕阳光刺破地平线，族人便会将新生儿高举过头，让初升之日为其烙下不可磨灭的印记。自那以后，{PAWN_possessive}的生命节律便与太阳的运行同步——日出而作时。\n\n&lt;color=#00FF00&gt;【状态】\n - 曦光祝福：日间6点至凌晨22点拥有旺盛的活力\n - 夜晚精神倦怠&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1355,7 +1354,7 @@
 		<degreeDatas>
 			<li>
 				<label>朽木生花</label>
-				<description>[PAWN_nameDef]曾被遗弃在一场瘟疫过后的乱葬岗中，与腐烂的尸体共度了七个日夜。当[PAWN_pronoun]最终爬出尸堆时，发现自己的双手所触之处，枯萎的草木竟抽出了嫩芽。\n\n&lt;color=#00FF00&gt;【技能】\n - 消耗自身有机物（营养值），令小范围植物瞬间成熟\n - 「免疫」肺腐病\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾被遗弃在一场瘟疫过后的乱葬岗中，与腐烂的尸体共度了七个日夜。当{PAWN_pronoun}最终爬出尸堆时，发现自己的双手所触之处，枯萎的草木竟抽出了嫩芽。\n\n&lt;color=#00FF00&gt;【技能】\n - 消耗自身有机物（营养值），令小范围植物瞬间成熟\n - 「免疫」肺腐病\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<statFactors>
 					<PlantWorkSpeed>1.15</PlantWorkSpeed>
 					<!--种植速度系数-->
@@ -1404,7 +1403,7 @@
 			<li>
 				<label>心理医生</label>
 				<description>
-				[PAWN_nameDef]的话温暖而有力量感，往往能成为是团队中不可或缺的精神核心。再他人精神崩溃时可以说出慰藉的话，让人走出困境。\n\n&lt;color=#00FF00&gt;【技能】\n - 帮助他人走出崩溃&lt;/color&gt;</description>
+				{PAWN_nameDef}的话温暖而有力量感，往往能成为是团队中不可或缺的精神核心。再他人精神崩溃时可以说出慰藉的话，让人走出困境。\n\n&lt;color=#00FF00&gt;【技能】\n - 帮助他人走出崩溃&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>0.1</SocialImpact>
 					<!--社交效果系数-->
@@ -1435,7 +1434,7 @@
 		<degreeDatas>
 			<li>
 				<label>破城槌</label>
-				<description>十二岁那年，为了在拥挤的贫民窟里给自己多辟出一格可以躺下的空间[PAWN_pronoun]第一次用拳头砸穿了邻居家的预制板墙壁。从那天起，[PAWN_nameDef]就意识到—没有哪堵墙能拦住[PAWN_pronoun]。</description>
+				<description>十二岁那年，为了在拥挤的贫民窟里给自己多辟出一格可以躺下的空间{PAWN_pronoun}第一次用拳头砸穿了邻居家的预制板墙壁。从那天起，{PAWN_nameDef}就意识到—没有哪堵墙能拦住{PAWN_pronoun}。</description>
 				<statFactors>
 					<QING_BreachDamageFactor>2</QING_BreachDamageFactor>
 					<!-- 建筑伤害乘数 -->
@@ -1451,7 +1450,7 @@
 		<degreeDatas>
 			<li>
 				<label>缴械者</label>
-				<description>[PAWN_nameDef]非常善于近战的格斗擒拿技巧。能够在战斗中准确识别敌人的攻击空挡并击落敌人的武器。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器。（目标必须为人类）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}非常善于近战的格斗擒拿技巧。能够在战斗中准确识别敌人的攻击空挡并击落敌人的武器。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人有15%概率击落敌人的武器。（目标必须为人类）&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>3</Melee>
 				</skillGains>
@@ -1486,7 +1485,7 @@
 		<degreeDatas>
 			<li>
 				<label>颂火者</label>
-				<description>[PAWN_nameDef]对火焰的迷恋深入骨髓。[PAWN_pronoun]会花上整个下午盯着篝火里跳跃的火舌，嘴里念叨着自创的赞歌，仿佛那些噼啪声是神明的回应。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」12，反击火焰伤害，受伤越高反伤越高\n - 「崩溃」纵火狂\n - 「命中」敌人附加火焰伤害。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对火焰的迷恋深入骨髓。{PAWN_pronoun}会花上整个下午盯着篝火里跳跃的火舌，嘴里念叨着自创的赞歌，仿佛那些噼啪声是神明的回应。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最大限伤」12，反击火焰伤害，受伤越高反伤越高\n - 「崩溃」纵火狂\n - 「命中」敌人附加火焰伤害。&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>FireStartingSpree</li>
@@ -1504,6 +1503,13 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_JYZ</li>
+			<li>QING_WSHD</li>
+			<li>QING_HLSY</li>
+			<li>QING_JHSY</li>
+			<li>QING_KRSY</li>
+			<li>QING_YRSY</li>
+			<li>QING_ZRTH</li>
+			<li>QING_YGT</li>
 		</conflictingTraits>
 		<modExtensions>
 			<!-- 状态扩展配置 -->
@@ -1535,7 +1541,7 @@
 		<degreeDatas>
 			<li>
 				<label>狂战士</label>
-				<description>受伤让[PAWN_nameDef]兴奋，兴奋让[PAWN_pronoun]忘记受伤。这个循环一旦启动，唯一能停下来的办法是[PAWN_pronoun]周围再也没有能动的活物，或者[PAWN_pronoun]自己先一步躺平。两种结局都让殖民地的人松了口气，只是后一种要额外花很多纱布。\n\n&lt;color=#00FF00&gt;【技能】\n - 进入“狂暴”状态并大幅提高近战伤害以及自身所受到的伤害\n - 「崩溃」狂暴&lt;/color&gt;</description>
+				<description>受伤让{PAWN_nameDef}兴奋，兴奋让{PAWN_pronoun}忘记受伤。这个循环一旦启动，唯一能停下来的办法是{PAWN_pronoun}周围再也没有能动的活物，或者{PAWN_pronoun}自己先一步躺平。两种结局都让殖民地的人松了口气，只是后一种要额外花很多纱布。\n\n&lt;color=#00FF00&gt;【技能】\n - 进入“狂暴”状态并大幅提高近战伤害以及自身所受到的伤害\n - 「崩溃」狂暴&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>Berserk</li>
@@ -1574,7 +1580,7 @@
 		<degreeDatas>
 			<li>
 				<label>无暇射手</label>
-				<description>[PAWN_nameDef]是黄金时代“无瑕计划”成品之一。这项计划的目的很明确：在短时间内制造出足够多的完美“样品”，用于应对那些必须速战速决的战役。每一名无瑕射手都被设计成在极短时间内爆发出远超常规士兵的射击能力，然后在战役结束后自然退场——无论以何种方式。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀一定敌人后，耗竭为“空白特性”。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是黄金时代“无瑕计划”成品之一。这项计划的目的很明确：在短时间内制造出足够多的完美“样品”，用于应对那些必须速战速决的战役。每一名无瑕射手都被设计成在极短时间内爆发出远超常规士兵的射击能力，然后在战役结束后自然退场——无论以何种方式。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」击杀一定敌人后，耗竭为“空白特性”。&lt;/color&gt;</description>
 				<statFactors>
 					<QING_WeaponRangeFactor>3</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
@@ -1605,7 +1611,7 @@
 		<degreeDatas>
 			<li>
 				<label>冥魂使者</label>
-				<description>[PAWN_nameDef]的瞳孔里游弋着一层极淡的灰雾，像黎明前最后一缕未散的冥河潮气。每一具倒在[PAWN_pronoun]近旁的尸体，都会从残骸中溢出一缕旁人看不见的魂息，无声地汇入[PAWN_possessive]意识深处。\n\n&lt;color=#00FF00&gt;【状态】\n - 周围30范围内每5具尸体会增加一级的死亡领域等级，最高五级，每级的死亡领域会为冥魂使者带来一定强化。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的瞳孔里游弋着一层极淡的灰雾，像黎明前最后一缕未散的冥河潮气。每一具倒在{PAWN_pronoun}近旁的尸体，都会从残骸中溢出一缕旁人看不见的魂息，无声地汇入{PAWN_possessive}意识深处。\n\n&lt;color=#00FF00&gt;【状态】\n - 周围30范围内每5具尸体会增加一级的死亡领域等级，最高五级，每级的死亡领域会为冥魂使者带来一定强化。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1627,7 +1633,7 @@
 		<degreeDatas>
 			<li>
 				<label>命不该绝</label>
-				<description>[PAWN_nameDef]的死亡从来不是终点。当心跳停止、血液冷却，藏在血管里的那些超凡微械会重新通电，把散去的意识一点点缝回躯壳——不留疤痕，不留后遗症，就像什么都没发生过。只是这份恩典只兑现一次。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」约 2 秒后原地复活，不留任何后遗症\n - 触发后移除本状态与该特性&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的死亡从来不是终点。当心跳停止、血液冷却，藏在血管里的那些超凡微械会重新通电，把散去的意识一点点缝回躯壳——不留疤痕，不留后遗症，就像什么都没发生过。只是这份恩典只兑现一次。\n\n&lt;color=#00FF00&gt;【状态】\n - 「死亡」约 2 秒后原地复活，不留任何后遗症\n - 触发后移除本状态与该特性&lt;/color&gt;</description>
 				<statOffsets>
 					<IncomingDamageFactor>0.15</IncomingDamageFactor>
 					<!--受到伤害乘数-->
@@ -1652,7 +1658,7 @@
 		<degreeDatas>
 			<li>
 				<label>踏波无痕</label>
-				<description>[PAWN_nameDef]踩上水面时，水会在[PAWN_pronoun]脚边自行让开一条路。无论浅滩还是急流，每一步都像踏在看不见的桥面上，连呼吸的节奏都比平时更稳。同行的人常常要小跑才能跟上[PAWN_pronoun]，而[PAWN_pronoun]甚至连裤脚都没有湿。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}踩上水面时，水会在{PAWN_pronoun}脚边自行让开一条路。无论浅滩还是急流，每一步都像踏在看不见的桥面上，连呼吸的节奏都比平时更稳。同行的人常常要小跑才能跟上{PAWN_pronoun}，而{PAWN_pronoun}甚至连裤脚都没有湿。\n\n&lt;color=#00FF00&gt;【状态】\n - 在任意水域移动的消耗几乎为零，比在陆地上更快，同时不会获得“湿身”减益。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

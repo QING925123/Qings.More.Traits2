@@ -4,7 +4,7 @@
   <!-- ================================================================
        任务变体·一：解救特殊囚犯（保底 SR）
        保底 1 个 SR+ 特性，最多抽取 3 个（100% / 30% / 10%）
-       定位：入门级常规解救 · 阵地：标准哨所
+       定位：入门级常规解救 · 阵地：预算表第 0 档（哨所 + 中心监狱）
        ================================================================ -->
   <QuestScriptDef>
     <defName>QING_Quest_GiftedPrisoner</defName>
@@ -34,48 +34,37 @@
     </questNameRules>
     <root Class="QuestNode_Sequence">
       <nodes>
-        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
-        <li Class="QuestNode_Multiply">
-          <value1>$points</value1>
-          <value2>2.0</value2>
-          <storeAs>points</storeAs>
-        </li>
         <li Class="QuestNode_GetMap" />
 
-        <!-- 1. 寻找敌对派系 -->
+        <!-- 1. 寻找敌对派系（同时作为站点所属派系） -->
         <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
           <allowEnemy>true</allowEnemy>
           <allowNeutral>false</allowNeutral>
           <allowAlly>false</allowAlly>
-          <storeAs>enemyFaction</storeAs>
+          <storeAs>siteFaction</storeAs>
           <minTechLevel>Industrial</minTechLevel>
         </li>
 
-        <!-- 3. 定义地点：标准哨所 + 监狱 -->
-        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
-          <storeAs>sitePartDefs</storeAs>
-          <storeFactionAs>siteFaction</storeFactionAs>
-          <sitePartsTags>
-            <li><tag>QING_Site_Outpost</tag></li>
-            <li><tag>QING_Site_PrisonerCenter</tag></li>
-          </sitePartsTags>
-        </li>
-
-        <!-- 4. 获取地点格子 -->
+        <!-- 2. 获取地点格子 -->
         <li Class="QuestNode_GetSiteTile">
           <storeAs>siteTile</storeAs>
           <preferCloserTiles>true</preferCloserTiles>
         </li>
 
-        <!-- 5. 整合参数 -->
-        <li Class="QuestNode_GetDefaultSitePartsParams">
+        <!-- 3. 按总分构建站点部件（预算表第 0 档：标准哨所 = 哨所 + 中心监狱）
+             该节点一次性完成：$points × 档位倍率 → 总预算 → 按 share 切分给各部件
+             → 调各部件 Worker.GenerateDefaultParams 生成参数。
+             旧版的 QuestNode_Multiply / GetSitePartDefsByTagsAndFaction /
+             GetDefaultSitePartsParams 三步已全部被它取代。 -->
+        <li Class="QING_Traits.QING_QuestNode_BuildSiteBudget">
+          <budgetDefName>QING_SiteBudget_Main</budgetDefName>
+          <tierIndex>0</tierIndex>
           <tile>$siteTile</tile>
           <faction>$siteFaction</faction>
-          <sitePartDefs>$sitePartDefs</sitePartDefs>
-          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+          <storeAs>sitePartsParams</storeAs>
         </li>
 
-        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <!-- 4. 创建世界对象 (原版Worker会自动生成囚犯) -->
         <li Class="QuestNode_GenerateSite">
           <storeAs>site</storeAs>
           <sitePartsParams>$sitePartsParams</sitePartsParams>
@@ -137,7 +126,7 @@
   <!-- ================================================================
        任务变体·二：解救特殊囚犯（保底 SSR）
        保底 1 个 SSR+ 特性，最多抽取 2 个（100% / 20% 追加 UR）
-       定位：进阶·敌营秘密实验室 · 阵地：强化哨所 + 炮塔
+       定位：进阶·敌营秘密实验室 · 阵地：预算表第 1 档（哨所 + 炮塔 + 中心监狱）
        ================================================================ -->
   <QuestScriptDef>
     <defName>QING_Quest_GiftedPrisoner_SSR</defName>
@@ -166,49 +155,33 @@
     </questNameRules>
     <root Class="QuestNode_Sequence">
       <nodes>
-        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
-        <li Class="QuestNode_Multiply">
-          <value1>$points</value1>
-          <value2>2.0</value2>
-          <storeAs>points</storeAs>
-        </li>
         <li Class="QuestNode_GetMap" />
 
-        <!-- 1. 寻找敌对派系 -->
+        <!-- 1. 寻找敌对派系（同时作为站点所属派系） -->
         <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
           <allowEnemy>true</allowEnemy>
           <allowNeutral>false</allowNeutral>
           <allowAlly>false</allowAlly>
-          <storeAs>enemyFaction</storeAs>
+          <storeAs>siteFaction</storeAs>
           <minTechLevel>Industrial</minTechLevel>
         </li>
 
-        <!-- 3. 定义地点：强化哨所 + 炮塔 + 监狱 -->
-        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
-          <storeAs>sitePartDefs</storeAs>
-          <storeFactionAs>siteFaction</storeFactionAs>
-          <sitePartsTags>
-            <li><tag>QING_Site_Outpost_Strong</tag></li>
-            <li><tag>QING_Site_Turrets</tag></li>
-            <li><tag>QING_Site_PrisonerCenter</tag></li>
-          </sitePartsTags>
-        </li>
-
-        <!-- 4. 获取地点格子 -->
+        <!-- 2. 获取地点格子 -->
         <li Class="QuestNode_GetSiteTile">
           <storeAs>siteTile</storeAs>
           <preferCloserTiles>true</preferCloserTiles>
         </li>
 
-        <!-- 5. 整合参数 -->
-        <li Class="QuestNode_GetDefaultSitePartsParams">
+        <!-- 3. 按总分构建站点部件（预算表第 1 档：强化据点 = 哨所 + 炮塔 + 监狱） -->
+        <li Class="QING_Traits.QING_QuestNode_BuildSiteBudget">
+          <budgetDefName>QING_SiteBudget_Main</budgetDefName>
+          <tierIndex>1</tierIndex>
           <tile>$siteTile</tile>
           <faction>$siteFaction</faction>
-          <sitePartDefs>$sitePartDefs</sitePartDefs>
-          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+          <storeAs>sitePartsParams</storeAs>
         </li>
 
-        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <!-- 4. 创建世界对象 (原版Worker会自动生成囚犯) -->
         <li Class="QuestNode_GenerateSite">
           <storeAs>site</storeAs>
           <sitePartsParams>$sitePartsParams</sitePartsParams>
@@ -269,7 +242,7 @@
   <!-- ================================================================
        任务变体·三：解救特殊囚犯（保底 UR）
        保底必然 1 个 UR 特性（池子极小，不再追加）
-       定位：稀有·最高警戒下的异常级究极样本 · 阵地：重兵要塞 + 炮塔
+       定位：稀有·最高警戒下的异常级究极样本 · 阵地：预算表第 2 档（哨所 + 炮塔 + 中心监狱）
        ================================================================ -->
   <QuestScriptDef>
     <defName>QING_Quest_GiftedPrisoner_UR</defName>
@@ -298,49 +271,33 @@
     </questNameRules>
     <root Class="QuestNode_Sequence">
       <nodes>
-        <!-- 提升威胁点数：任务由哨所+炮塔多个组件分摊点数，乘系数抵消分摊（2.0 倍） -->
-        <li Class="QuestNode_Multiply">
-          <value1>$points</value1>
-          <value2>2.0</value2>
-          <storeAs>points</storeAs>
-        </li>
         <li Class="QuestNode_GetMap" />
 
-        <!-- 1. 寻找敌对派系 -->
+        <!-- 1. 寻找敌对派系（同时作为站点所属派系） -->
         <li Class="QING_Traits.QING_QuestNode_GetFaction_Advanced">
           <allowEnemy>true</allowEnemy>
           <allowNeutral>false</allowNeutral>
           <allowAlly>false</allowAlly>
-          <storeAs>enemyFaction</storeAs>
+          <storeAs>siteFaction</storeAs>
           <minTechLevel>Industrial</minTechLevel>
         </li>
 
-        <!-- 3. 定义地点：重兵要塞 + 炮塔 + 监狱 -->
-        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
-          <storeAs>sitePartDefs</storeAs>
-          <storeFactionAs>siteFaction</storeFactionAs>
-          <sitePartsTags>
-            <li><tag>QING_Site_Outpost_Fortress</tag></li>
-            <li><tag>QING_Site_Turrets</tag></li>
-            <li><tag>QING_Site_PrisonerCenter</tag></li>
-          </sitePartsTags>
-        </li>
-
-        <!-- 4. 获取地点格子 -->
+        <!-- 2. 获取地点格子 -->
         <li Class="QuestNode_GetSiteTile">
           <storeAs>siteTile</storeAs>
           <preferCloserTiles>true</preferCloserTiles>
         </li>
 
-        <!-- 5. 整合参数 -->
-        <li Class="QuestNode_GetDefaultSitePartsParams">
+        <!-- 3. 按总分构建站点部件（预算表第 2 档：重兵要塞 = 哨所 + 炮塔 + 监狱） -->
+        <li Class="QING_Traits.QING_QuestNode_BuildSiteBudget">
+          <budgetDefName>QING_SiteBudget_Main</budgetDefName>
+          <tierIndex>2</tierIndex>
           <tile>$siteTile</tile>
           <faction>$siteFaction</faction>
-          <sitePartDefs>$sitePartDefs</sitePartDefs>
-          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+          <storeAs>sitePartsParams</storeAs>
         </li>
 
-        <!-- 6. 创建世界对象 (原版Worker会自动生成囚犯) -->
+        <!-- 4. 创建世界对象 (原版Worker会自动生成囚犯) -->
         <li Class="QuestNode_GenerateSite">
           <storeAs>site</storeAs>
           <sitePartsParams>$sitePartsParams</sitePartsParams>

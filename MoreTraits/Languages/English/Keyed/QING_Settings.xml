@@ -63,6 +63,21 @@
 	<QING_Settings_Value_Original>[Original]</QING_Settings_Value_Original>
 	<QING_Settings_Value_ResetToOriginal>Reset to original value ({0})</QING_Settings_Value_ResetToOriginal>
 
+	<!-- Traits tab: header button tooltips -->
+	<QING_Settings_SourceLabel_Tooltip>Filter the trait list by source.\nClick and pick a mod from the list to show only the traits it provides.</QING_Settings_SourceLabel_Tooltip>
+	<QING_Settings_Statistics_Tooltip>View the current rarity distribution statistics for traits.</QING_Settings_Statistics_Tooltip>
+	<QING_Settings_ResetAll_Tooltip>Clear every custom setting on this page: probability, color, price and rarity.\nThis cannot be undone.</QING_Settings_ResetAll_Tooltip>
+	<QING_Settings_SortMode_Tooltip>Cycle how the trait list is sorted: Fixed Order, Refresh Rate, Level, Value.</QING_Settings_SortMode_Tooltip>
+	<QING_Settings_ColorMode_Tooltip>Switch to "Color" mode: assign a display color to each trait.\nMutually exclusive with Price and Rarity mode — only one can be active.</QING_Settings_ColorMode_Tooltip>
+	<QING_Settings_PriceMode_Tooltip>Switch to "Price" mode: assign a market value offset to each trait.\nMutually exclusive with Color and Rarity mode — only one can be active.</QING_Settings_PriceMode_Tooltip>
+	<QING_Settings_RarityMode_Tooltip>Switch to "Rarity" mode: assign a rarity tier to each trait.\nMutually exclusive with Color and Price mode — only one can be active.</QING_Settings_RarityMode_Tooltip>
+	<QING_Settings_ShowActiveOnly_Tooltip>Show only traits that are currently enabled (probability above 0).</QING_Settings_ShowActiveOnly_Tooltip>
+	<QING_Settings_ShowDisabledOnly_Tooltip>Show only traits that are currently disabled (probability equal to 0).</QING_Settings_ShowDisabledOnly_Tooltip>
+	<QING_Settings_Btn_SetColor_Tooltip>Open the color picker to assign a display color to this trait.\nRequires "Color" mode to be enabled below.</QING_Settings_Btn_SetColor_Tooltip>
+	<QING_Settings_Btn_SetRarity_Tooltip>Cycle this trait's rarity tier.\nRequires "Rarity" mode to be enabled below.</QING_Settings_Btn_SetRarity_Tooltip>
+	<QING_Settings_ResetRarityTooltip>Reset this trait's rarity back to the default.</QING_Settings_ResetRarityTooltip>
+	<QING_Settings_RarityNotFound>No rarity named "{0}" was found; nothing was changed.</QING_Settings_RarityNotFound>
+
 	<!-- Sort modes -->
 	<QING_Settings_SortMode_Fixed>Fixed</QING_Settings_SortMode_Fixed>
 	<QING_Settings_SortMode_RefreshRate>Refresh Rate</QING_Settings_SortMode_RefreshRate>
@@ -106,14 +121,19 @@
 	<QING_Settings_MinTraitSlots>Minimum Trait Count</QING_Settings_MinTraitSlots>
 	<QING_Settings_MaxTraitSlots>Maximum Trait Count</QING_Settings_MaxTraitSlots>
 	<QING_Settings_TraitSlots_Note>Note: Changes only affect newly generated characters. Vanilla default is 2-3 traits.</QING_Settings_TraitSlots_Note>
+	<QING_Settings_MinTraitSlots_Tooltip>Fewest traits a newly generated character will get.\nChanges only affect newly generated characters; existing ones stay as they are.\nVanilla default is 2.</QING_Settings_MinTraitSlots_Tooltip>
+	<QING_Settings_MaxTraitSlots_Tooltip>Most traits a newly generated character can get.\nChanges only affect newly generated characters; existing ones stay as they are.\nVanilla default is 3. If dragged below the minimum, it is raised back to it.</QING_Settings_MaxTraitSlots_Tooltip>
 	
 	<!-- 特性遗传设置 / Trait Inheritance Settings -->
 	<QING_Settings_TraitInheritance_Title>Trait Inheritance Settings</QING_Settings_TraitInheritance_Title>
 	<QING_Settings_TraitInheritance_Enable>Enable Trait Inheritance</QING_Settings_TraitInheritance_Enable>
-	<QING_Settings_TraitInheritance_Enable_Tooltip>When enabled, newborns will inherit traits from their parents</QING_Settings_TraitInheritance_Enable_Tooltip>
+	<QING_Settings_TraitInheritance_Enable_Tooltip>When enabled, newborns inherit traits from their parents.\n\n• Every inherited trait comes from one of the parents\n• If both parents share a trait, one of their degrees is picked at random\n• With "Shared Traits Inherited Guaranteed" on, shared traits do not use a slot\n\nWhen disabled, the options on this page are hidden.</QING_Settings_TraitInheritance_Enable_Tooltip>
 	<QING_Settings_TraitInheritance_Count>Inherited Traits: {0}</QING_Settings_TraitInheritance_Count>
+	<QING_Settings_TraitInheritance_Count_Tooltip>How many traits a newborn can inherit at most.\nShared traits do not use this count when "Shared Traits Inherited Guaranteed" is on.</QING_Settings_TraitInheritance_Count_Tooltip>
 	<QING_Settings_TraitInheritance_Mother>Allow Inheritance from Mother</QING_Settings_TraitInheritance_Mother>
+	<QING_Settings_TraitInheritance_Mother_Tooltip>Allow inheriting traits from the mother.\nAt least one parent must be allowed, otherwise nothing is inherited.</QING_Settings_TraitInheritance_Mother_Tooltip>
 	<QING_Settings_TraitInheritance_Father>Allow Inheritance from Father</QING_Settings_TraitInheritance_Father>
+	<QING_Settings_TraitInheritance_Father_Tooltip>Allow inheriting traits from the father.\nAt least one parent must be allowed, otherwise nothing is inherited.</QING_Settings_TraitInheritance_Father_Tooltip>
 	<QING_Settings_TraitInheritance_Warning>Please select at least one parent as inheritance source</QING_Settings_TraitInheritance_Warning>
 	<QING_Settings_TraitInheritance_Shared>Shared Traits Inherited Guaranteed</QING_Settings_TraitInheritance_Shared>
 	<QING_Settings_TraitInheritance_Shared_Tooltip>Traits shared by both parents will be guaranteed to inherit to the child, not counting towards the inherited trait limit</QING_Settings_TraitInheritance_Shared_Tooltip>
@@ -124,6 +144,10 @@
 	<QING_Settings_TraitWeight_Title>Trait Weight System</QING_Settings_TraitWeight_Title>
 	<QING_Settings_TraitWeight_Enable>Enable Trait Weight System</QING_Settings_TraitWeight_Enable>
 	<QING_Settings_TraitWeight_Desc>Generate trait count based on probability distribution:</QING_Settings_TraitWeight_Desc>
+	<QING_Settings_TraitWeight_Enable_Tooltip>When enabled, the number of traits a character gets follows the distribution below instead of rolling evenly between the min and max.\n\n• Each slider is the chance of getting exactly N traits\n• All slots together should add up to 100%\n• When the total drifts away from 100%, the value above changes color\n• Only slots inside the min/max range from Trait Slot Settings take part</QING_Settings_TraitWeight_Enable_Tooltip>
+	<QING_Settings_TraitWeight_Slot_Tooltip>Drag to set the chance of getting exactly this many traits.\nAll slots together should stay at 100%.</QING_Settings_TraitWeight_Slot_Tooltip>
+	<QING_Settings_TraitWeight_Normalize_Tooltip>Scale every slot proportionally so the total becomes 100%,\nkeeping their relative weights unchanged.</QING_Settings_TraitWeight_Normalize_Tooltip>
+	<QING_Settings_TraitWeight_Reset_Tooltip>Clear the current distribution and restore this mod's defaults.</QING_Settings_TraitWeight_Reset_Tooltip>
 	<QING_Settings_TraitWeight_Traits>traits</QING_Settings_TraitWeight_Traits>
 	<QING_Settings_TraitWeight_Reset>Reset Weights to Default</QING_Settings_TraitWeight_Reset>
 	<QING_Settings_TraitWeight_Disabled>Weight system is currently disabled. Enable to view probability distribution.</QING_Settings_TraitWeight_Disabled>
@@ -134,10 +158,14 @@
 	<!-- Biotech Age-Based Settings -->
 	<QING_Settings_AgeBased_Title>Age-Based Trait Settings</QING_Settings_AgeBased_Title>
 	<QING_Settings_NoTraitsForBabies>Enable Baby Trait Management (&lt;1 year old)</QING_Settings_NoTraitsForBabies>
+	<QING_Settings_NoTraitsForBabies_Tooltip>When enabled, babies (under 1 year old) no longer get random traits;\nthey only get the fixed count from "Baby Trait Count".</QING_Settings_NoTraitsForBabies_Tooltip>
 	<QING_Settings_BabyTraitsMin>Baby Trait Count</QING_Settings_BabyTraitsMin>
+	<QING_Settings_BabyTraitsMin_Tooltip>Fixed number of traits babies receive.</QING_Settings_BabyTraitsMin_Tooltip>
 	<QING_Settings_BabyTraitsMax>Baby Maximum Traits</QING_Settings_BabyTraitsMax>
 	<QING_Settings_NoTraitsForChildren>Enable Children Trait Management (1-12 years old)</QING_Settings_NoTraitsForChildren>
+	<QING_Settings_NoTraitsForChildren_Tooltip>When enabled, children (1-12 years old) no longer get random traits;\nthey only get the fixed count from "Children Trait Count".</QING_Settings_NoTraitsForChildren_Tooltip>
 	<QING_Settings_ChildrenTraitsMin>Children Trait Count</QING_Settings_ChildrenTraitsMin>
+	<QING_Settings_ChildrenTraitsMin_Tooltip>Fixed number of traits children receive.</QING_Settings_ChildrenTraitsMin_Tooltip>
 	<QING_Settings_ChildrenTraitsMax>Children Maximum Traits</QING_Settings_ChildrenTraitsMax>
 
 	<!-- 设置标签页 / Settings Tabs -->
@@ -155,6 +183,7 @@
 	<QING_Settings_Events_Tab_GameEvents>Game Events</QING_Settings_Events_Tab_GameEvents>
 	<QING_Settings_Tasks_NoTasks>No tasks added by this mod found</QING_Settings_Tasks_NoTasks>
 	<QING_Settings_Task_Tooltip>Enable or disable this task.\nWhen disabled, the task will no longer be generated.</QING_Settings_Task_Tooltip>
+	<QING_Settings_Event_Tooltip>Enable or disable this event.\nWhen disabled, the event no longer fires at random; ongoing ones are unaffected.</QING_Settings_Event_Tooltip>
 	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
@@ -184,14 +213,21 @@ When disabled, the following messages will no longer appear:
 	<!-- UI显示设置 / UI Display Settings -->
 	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
+	<QING_Settings_UI_ShowForcedPassions_Tooltip>Show which skill passions this trait adds or removes in the trait tooltip.</QING_Settings_UI_ShowForcedPassions_Tooltip>
 	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work Types</QING_Settings_UI_ShowDisabledWorkTags>
+	<QING_Settings_UI_ShowDisabledWorkTags_Tooltip>Show which work types this trait disables in the trait tooltip.</QING_Settings_UI_ShowDisabledWorkTags_Tooltip>
 	<QING_Settings_UI_ShowImmuneHediffs>Show Immune Hediffs</QING_Settings_UI_ShowImmuneHediffs>
+	<QING_Settings_UI_ShowImmuneHediffs_Tooltip>Show which health conditions this trait makes immune in the trait tooltip.</QING_Settings_UI_ShowImmuneHediffs_Tooltip>
 	<QING_Settings_UI_ShowConflictingTraits>Show Conflicting Traits</QING_Settings_UI_ShowConflictingTraits>
+	<QING_Settings_UI_ShowConflictingTraits_Tooltip>Show which traits cannot be held together with this one in the trait tooltip.</QING_Settings_UI_ShowConflictingTraits_Tooltip>
 	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_ShowSkillForgetRate_Tooltip>Show this trait's effect on skill decay speed in the trait tooltip.</QING_Settings_UI_ShowSkillForgetRate_Tooltip>
 	<QING_Settings_UI_ShowTraitSortButton>Show Trait Sort Button</QING_Settings_UI_ShowTraitSortButton>
 	<QING_Settings_UI_ShowTraitSortButton_Tooltip>Show a sort mode toggle button next to the trait title in the character tab, supporting auto sort and free drag-and-drop sorting</QING_Settings_UI_ShowTraitSortButton_Tooltip>
 	<QING_Settings_UI_ShowCompatTags>Show Unlock Tags</QING_Settings_UI_ShowCompatTags>
 	<QING_Settings_UI_ShowCompatTags_Tooltip>Show an "Unlocked by: DLC / linked Mod" tag at the end of trait descriptions, indicating the required expansion content</QING_Settings_UI_ShowCompatTags_Tooltip>
+	<QING_Settings_UI_Animations>Interface Animations</QING_Settings_UI_Animations>
+	<QING_Settings_UI_Animations_Desc>When enabled, the settings window gains scan lines, breathing glows, sliding toggles and pulsing numbers (Ctrl+Shift+T toggles this at any time). Off by default: these effects are purely decorative, and keeping them off makes the window respond faster and avoids discomfort for players sensitive to motion.</QING_Settings_UI_Animations_Desc>
 	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, conflicting trait, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
 
 	<!-- Color Override Settings -->

@@ -6,14 +6,14 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: 在[PAWN_nameDef]被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n‹color=#00FF00› - 「祭牲」催熟献祭点附近半径40格的所有作物‹/color› -->
-	<QING_FRJP.degreeDatas.0.description>The moment [PAWN_nameDef] is sacrificed, blood pours into the earth. Roots begin to writhe, stalks push up through cracked soil, and buds bloom the very second the blood seeps into the ground - the whole map turns so green it looks like spring stepped on it.\n\n&lt;color=#00FF00&gt; - "Sacrifice" ripens all crops within a radius of 40 tiles of the sacrifice spot&lt;/color&gt;</QING_FRJP.degreeDatas.0.description>
+	<!-- EN: 在{PAWN_nameDef}被献祭的那一刻，鲜血汩汩流入大地。根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开，整张地图绿得像是被春天踩了一脚。\n\n‹color=#00FF00› - 「祭牲」催熟献祭点附近半径40格的所有作物‹/color› -->
+	<QING_FRJP.degreeDatas.0.description>The moment {PAWN_nameDef} is sacrificed, blood pours into the earth. Roots begin to writhe, stalks push up through cracked soil, and buds bloom the very second the blood seeps into the ground - the whole map turns so green it looks like spring stepped on it.\n\n&lt;color=#00FF00&gt; - "Sacrifice" ripens all crops within a radius of 40 tiles of the sacrifice spot&lt;/color&gt;</QING_FRJP.degreeDatas.0.description>
 	<!-- EN: 丰饶祭品 -->
 	<QING_FRJP.degreeDatas.0.label>Offering of Abundance</QING_FRJP.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的鲜血渗入大地，根系开始蠕动，茎秆从干裂的地表钻出，花苞在血渗入土层的同一秒绽开……献祭点周围大片的作物瞬间成熟。 -->
 	<QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>{PAWN_nameDef}'s blood seeps into the earth. Roots writhe, stalks push up through cracked soil, buds bloom the very second the blood soaks in... and vast swathes of crops around the sacrifice spot ripen instantly.</QING_FRJP.modExtensions.0.sacrificeEffects.0.messageText>
-	<!-- EN: [PAWN_nameDef]的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在[PAWN_possessive]的记忆里，只在等一个时机。当[PAWN_nameDef]被献祭的那一刻，那些知识就会涌现出来。\n\n‹color=#00FF00› - 「祭牲」异象基础研究点数+25，高级异象研究点数+25‹/color› -->
-	<QING_JJWK.degreeDatas.0.description>[PAWN_nameDef]'s head holds things it should not. Knowledge of the void clings to {PAWN_possessive} memory like a parasite, waiting for its moment. And when [PAWN_nameDef] is sacrificed, that knowledge pours out.\n\n&lt;color=#00FF00&gt; - "Sacrifice" +25 basic anomaly research points, +25 advanced anomaly research points&lt;/color&gt;</QING_JJWK.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的脑子里装着一些不该装的东西。虚空的知识像寄生虫一样寄生在{PAWN_possessive}的记忆里，只在等一个时机。当{PAWN_nameDef}被献祭的那一刻，那些知识就会涌现出来。\n\n‹color=#00FF00› - 「祭牲」异象基础研究点数+25，高级异象研究点数+25‹/color› -->
+	<QING_JJWK.degreeDatas.0.description>{PAWN_nameDef}'s head holds things it should not. Knowledge of the void clings to {PAWN_possessive} memory like a parasite, waiting for its moment. And when {PAWN_nameDef} is sacrificed, that knowledge pours out.\n\n&lt;color=#00FF00&gt; - "Sacrifice" +25 basic anomaly research points, +25 advanced anomaly research points&lt;/color&gt;</QING_JJWK.degreeDatas.0.description>
 	<!-- EN: 禁忌文库 -->
 	<QING_JJWK.degreeDatas.0.label>Forbidden Archive</QING_JJWK.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}脑海中的禁忌知识在消散时彻底爆发！大量关于异象的研究资料涌入殖民地档案。 -->

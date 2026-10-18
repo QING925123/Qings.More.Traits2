@@ -1,6 +1,8 @@
 using System;
 using RimWorld;
+using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace QING_Traits
 {
@@ -65,6 +67,107 @@ namespace QING_Traits
         /// <param name="target">当前悬停/圈选目标</param>
         public virtual void DrawEffectPreview(QING_Ability ability, LocalTargetInfo target)
         {
+        }
+
+        // ==================== 出手瞬间反馈（1.7 前摇四件套的补充） ====================
+        // 背景：AbilityDef 原生的 warmupEffecter / warmupStartSound / warmupSound 只覆盖「前摇读条期间」，
+        // 技能真正生效的那一刻（出手瞬间）在 1.7 引擎里没有任何原生反馈入口。
+        // 这里提供三个可选字段：默认全为 null = 完全不产生任何行为（零副作用、零性能开销），
+        // 由 XML 在任意 QING_AbilityExtension 子类节点上显式填写即开启，
+        // 由 QING_Ability.Activate 在扩展效果执行完毕后统一驱动（每个技能只播一次）。
+
+        /// <summary>出手瞬间播放的一次性音效。必须是 OneShot 型 SoundDef（Sustainer 型会被 PlayOneShot 拒绝）。</summary>
+        public SoundDef castFeedbackSound;
+
+        /// <summary>出手瞬间生成的一次性特效。播完即 Cleanup，不会残留在 effecterMaintainer 里。</summary>
+        public EffecterDef castFeedbackEffecter;
+
+        /// <summary>出手瞬间抛出的粒子（FleckDef）。可与 castFeedbackEffecter 同时使用，也可单独使用。</summary>
+        public FleckDef castFeedbackFleck;
+
+        /// <summary>castFeedbackFleck 的缩放倍数，1 = 原尺寸。</summary>
+        public float castFeedbackScale = 1f;
+
+        /// <summary>true = 反馈固定在施法者身上；false = 落在圈选目标所在格。</summary>
+        public bool castFeedbackOnCaster = false;
+
+        /// <summary>
+        /// 是否配置了任意一项出手瞬间反馈。
+        /// QING_Ability 用它判断哪个扩展负责播（只播第一个配置了的，避免多扩展重复叠加）。
+        /// </summary>
+        public bool HasCastFeedback =>
+            castFeedbackSound != null || castFeedbackEffecter != null || castFeedbackFleck != null;
+
+        /// <summary>
+        /// 播放出手瞬间反馈。
+        /// 由 QING_Ability.Activate 在全部扩展 Apply 完成后调用；单项失败只记日志，不影响其他项与其他扩展。
+        /// </summary>
+        /// <param name="ability">施法中的技能实例（用于取施法者与地图）</param>
+        /// <param name="target">圈选目标（目标无效或 castFeedbackOnCaster=true 时退回施法者自身）</param>
+        public void PlayCastFeedback(QING_Ability ability, LocalTargetInfo target)
+        {
+            if (!HasCastFeedback)
+            {
+                return;
+            }
+            if (ability == null)
+            {
+                return;
+            }
+
+            // 防御：施法者必须已生成在地图上，否则没有任何可播放的空间载体
+            Pawn caster = ability.pawn;
+            if (caster == null || !caster.Spawned)
+            {
+                return;
+            }
+            Map map = caster.Map;
+            if (map == null)
+            {
+                return;
+            }
+
+            // 决定落点：目标无效（Self 模式常见）或显式要求施法者身上时，落在施法者脚下
+            IntVec3 cell = (castFeedbackOnCaster || !target.IsValid) ? caster.Position : target.Cell;
+            if (!cell.IsValid || !cell.InBounds(map))
+            {
+                cell = caster.Position;
+            }
+
+            // 音效：走 SoundStarter 扩展方法（1.7 仍存在），必须 OneShot 型 SoundDef
+            if (castFeedbackSound != null)
+            {
+                string soundName = castFeedbackSound.defName;
+                QING_AbilityExtensionSafety.SafeInvoke(
+                    () => castFeedbackSound.PlayOneShot(new TargetInfo(cell, map)),
+                    $"CastFeedback.Sound defName={soundName}");
+            }
+
+            // 特效：Spawn 后立即 Cleanup，保证只演一次不会挂在维护器里
+            if (castFeedbackEffecter != null)
+            {
+                string effecterName = castFeedbackEffecter.defName;
+                QING_AbilityExtensionSafety.SafeInvoke(
+                    delegate
+                    {
+                        Effecter effecter = castFeedbackEffecter.Spawn(cell, map, castFeedbackScale);
+                        if (effecter != null)
+                        {
+                            effecter.Cleanup();
+                        }
+                    },
+                    $"CastFeedback.Effecter defName={effecterName}");
+            }
+
+            // 粒子：FleckMaker.Static 的 Vector3 重载（1.7 核实存在）
+            if (castFeedbackFleck != null)
+            {
+                string fleckName = castFeedbackFleck.defName;
+                Vector3 pos = cell.ToVector3Shifted();
+                QING_AbilityExtensionSafety.SafeInvoke(
+                    () => FleckMaker.Static(pos, map, castFeedbackFleck, castFeedbackScale),
+                    $"CastFeedback.Fleck defName={fleckName}");
+            }
         }
     }
 

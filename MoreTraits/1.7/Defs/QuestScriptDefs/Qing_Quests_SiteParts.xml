@@ -5,8 +5,8 @@
        任务专用阵地组件（自定义 SitePartDef / GenStepDef 变体）
        供「解救特殊囚犯」系列任务使用：
        - 监狱组件强制生成在地图中心，哨所/炮塔围绕其展开（攻坚核心结构）
-       - 各哨所按保底档位配置不同规模与守卫强度
-       - 高保底任务（UR）守卫穿甲并使用精锐武器
+       - 哨所规模、炮塔数量、守卫装备全部由「站点总分预算表」
+         （Qing_SiteBudget.xml 的 QING_SiteBudget_Main）驱动，不再按档位拆 Def
        注意：原版 Turrets / PrisonerWillingToJoin 定义没有 Name 属性，
              无法用 ParentName 继承，需完整复制。
        ================================================================ -->
@@ -46,23 +46,32 @@
     <genStep Class="QING_Traits.QING_GenStep_PrisonerFog" />
   </GenStepDef>
 
-  <!-- ══════════════ 一档：标准哨所（SR 任务） ══════════════ -->
+  <!-- ══════════════ 哨所阵地（三档共用一条 Def） ══════════════
+       旧版按 SR / SSR / UR 拆成 QING_Site_Outpost / _Strong / _Fortress 三条 Def，
+       各自硬写 minThreatPoints 与 GenStep size。问题在于：
+         · 三档各自独立 tag，而筛选逻辑只做「分数是否够 minThreatPoints」的门槛判断，
+           同 tag 下只有一个 Def 可选，minThreatPoints 一次都没真正生效过；
+         · 尺寸 16/20/24 是静态字段，与任务实际给的分数无关，档位之间是断层。
+       现在合并为一条：只保留最低准入线（防低分任务抽到攻坚图），
+       真正的规模/装备强度由分数经预算表与 QING_GenStep_Outpost_Elite 连续换算。 -->
   <SitePartDef ParentName="Outpost">
     <defName>QING_Site_Outpost</defName>
-    <label>标准哨所</label>
-    <description>一座被敌对势力看守的普通哨所。</description>
+    <label>敌对哨所</label>
+    <description>一座被敌对势力看守的哨所。</description>
     <minThreatPoints>300</minThreatPoints>
-    <arrivedLetter>这座哨所戒备平平，只有少量守卫在巡逻。看来他们对这里的防守并不上心。</arrivedLetter>
+    <arrivedLetter>你侦测到一处被敌对势力占据的哨所。守卫正在巡逻，这里的防守似乎并不松懈。</arrivedLetter>
     <tags Inherit="False">
       <li>QING_Site_Outpost</li>
     </tags>
   </SitePartDef>
 
+  <!-- 精锐生成器：内部按本部件子分数临时改 size 并配发装备档位，
+       XML 里的 size 只在「没有站点参数」时作为兜底值。 -->
   <GenStepDef>
     <defName>QING_GenStep_Outpost</defName>
     <linkWithSite>QING_Site_Outpost</linkWithSite>
     <order>400</order>
-    <genStep Class="GenStep_Outpost">
+    <genStep Class="QING_Traits.QING_GenStep_Outpost_Elite">
       <size>16</size>
     </genStep>
   </GenStepDef>
@@ -74,64 +83,8 @@
     <genStep Class="GenStep_Power" />
   </GenStepDef>
 
-  <!-- ══════════════ 二档：强化哨所（SSR 任务） ══════════════ -->
-  <SitePartDef ParentName="Outpost">
-    <defName>QING_Site_Outpost_Strong</defName>
-    <label>强化哨所</label>
-    <description>一座守卫严密的武装据点，配备了防御炮塔。</description>
-    <minThreatPoints>800</minThreatPoints>
-    <arrivedLetter>这座据点戒备森严，守卫数量远超寻常，四周还架设着自动炮塔。想要潜入绝非易事。</arrivedLetter>
-    <tags Inherit="False">
-      <li>QING_Site_Outpost_Strong</li>
-    </tags>
-  </SitePartDef>
-
-  <GenStepDef>
-    <defName>QING_GenStep_Outpost_Strong</defName>
-    <linkWithSite>QING_Site_Outpost_Strong</linkWithSite>
-    <order>400</order>
-    <!-- SSR 强化哨所守卫同样穿甲：使用精锐生成器 -->
-    <genStep Class="QING_Traits.QING_GenStep_Outpost_Elite">
-      <size>20</size>
-    </genStep>
-  </GenStepDef>
-
-  <GenStepDef>
-    <defName>QING_GenStep_Outpost_StrongPower</defName>
-    <linkWithSite>QING_Site_Outpost_Strong</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
-  </GenStepDef>
-
-  <!-- ══════════════ 三档：重兵要塞（UR 任务，守卫穿甲） ══════════════ -->
-  <SitePartDef ParentName="Outpost">
-    <defName>QING_Site_Outpost_Fortress</defName>
-    <label>重兵要塞</label>
-    <description>一座由重兵把守的军事要塞，防御工事完备。</description>
-    <minThreatPoints>1500</minThreatPoints>
-    <arrivedLetter>这是一座真正的军事要塞！重型炮塔林立，精锐守卫密布，防线层层叠叠。这不是常规力量能够轻易撼动的目标。</arrivedLetter>
-    <tags Inherit="False">
-      <li>QING_Site_Outpost_Fortress</li>
-    </tags>
-  </SitePartDef>
-
-  <GenStepDef>
-    <defName>QING_GenStep_Outpost_Fortress</defName>
-    <linkWithSite>QING_Site_Outpost_Fortress</linkWithSite>
-    <order>400</order>
-    <genStep Class="QING_Traits.QING_GenStep_Outpost_Elite">
-      <size>24</size>
-    </genStep>
-  </GenStepDef>
-
-  <GenStepDef>
-    <defName>QING_GenStep_Outpost_FortressPower</defName>
-    <linkWithSite>QING_Site_Outpost_Fortress</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
-  </GenStepDef>
-
-  <!-- ══════════════ 防御炮塔阵地（SSR / UR 任务共用） ══════════════ -->
+  <!-- ══════════════ 防御炮塔阵地（二、三档任务共用） ══════════════
+       炮塔数量由 QING_SitePartWorker_Turrets 按子分数经连续曲线换算（2~18 座）。 -->
   <SitePartDef>
     <defName>QING_Site_Turrets</defName>
     <label>防御炮塔</label>

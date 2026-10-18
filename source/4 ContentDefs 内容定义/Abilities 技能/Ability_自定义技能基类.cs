@@ -225,7 +225,48 @@ namespace QING_Traits
                 }
             }
 
+            // 出手瞬间反馈：在前摇四件套（warmupEffecter/warmupStartSound）之外，
+            // 补上「效果真正生效那一刻」的视觉与听觉反馈。默认无扩展配置此项 → 零副作用。
+            PlayCastFeedbackOnce(extensions, target);
+
             return result;
+        }
+
+        /// <summary>
+        /// 驱动「出手瞬间反馈」，全技能只播一次。
+        /// 
+        /// 设计意图：
+        /// - AbilityDef 原生字段只覆盖前摇读条阶段，出手瞬间没有引擎入口；
+        /// - 反馈参数声明在 QING_AbilityExtension 基类上，因此任何扩展子类的 XML 节点都能携带；
+        /// - 一个技能通常挂多个扩展（如状态 + 消息 + 外观），若每个都播会导致音效叠放，
+        ///   故这里只取「第一个配置了反馈的扩展」执行一次。
+        /// </summary>
+        /// <param name="extensions">本技能的扩展列表</param>
+        /// <param name="target">本次圈选目标</param>
+        private void PlayCastFeedbackOnce(List<QING_AbilityExtension> extensions, LocalTargetInfo target)
+        {
+            if (extensions == null)
+            {
+                return;
+            }
+            for (int i = 0; i < extensions.Count; i++)
+            {
+                QING_AbilityExtension ext = extensions[i];
+                if (ext == null || !ext.HasCastFeedback)
+                {
+                    continue;
+                }
+                try
+                {
+                    ext.PlayCastFeedback(this, target);
+                }
+                catch (Exception ex)
+                {
+                    // 反馈失败绝不能影响技能本体效果（此时效果已经执行完毕）
+                    LogUtil.Error($"[QING_Ability] 出手反馈异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                }
+                return;
+            }
         }
 
         /// <summary>

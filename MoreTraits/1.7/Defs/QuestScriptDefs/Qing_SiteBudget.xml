@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ================================================================
+       站点总分预算表
+       ────────────────────────────────────────────────────────────────
+       设计意图：
+         把「任务站点有多强」从「三份重复的 QuestScriptDef 节点 + 三档硬写的 GenStep 尺寸」
+         收敛成「一张预算表 + 一条曲线」：
+            总分 P ──×档位倍率──> 总预算 ──×share──> 各部件子分数 ──> 尺寸/炮塔/装备档位
+       于是：
+         · 加一个档位       = 在 tiers 里加一行
+         · 加一个部件       = 在 parts 里加一行
+         · 调强度           = 改 share / pointsMultiplier，不用重编译
+         · 加一档守卫装备   = 加一条 QING_EliteLoadoutDef，不用改 C#
+       注意：只有 SitePartDef.wantsThreatPoints=true 的部件参与份额归一化，
+             监狱这类不吃分数的部件 share 写 0 即可。
+       ================================================================ -->
+  <QING_Traits.QING_SiteBudgetDef>
+    <defName>QING_SiteBudget_Main</defName>
+    <label>站点总分预算表</label>
+    <description>把任务总线威胁点数按档位与份额切分给各站点部件的配置表。</description>
+    <!-- 全局总分倍率：原版按 1.0 给分，本 Mod 用 2.0 提高任务难度。
+         档位未单独指定 pointsMultiplier 时使用此值。 -->
+    <pointsMultiplier>2.0</pointsMultiplier>
+    <tiers>
+
+      <!-- ── 一档：标准哨所（SR 任务） ────────────────────────────── -->
+      <li>
+        <label>标准哨所</label>
+        <minPoints>0</minPoints>
+        <maxPoints>600</maxPoints>
+        <pointsMultiplier>2.0</pointsMultiplier>
+        <parts>
+          <li>
+            <sitePartDef>QING_Site_Outpost</sitePartDef>
+            <share>1.0</share>
+          </li>
+          <li>
+            <sitePartDef>QING_Site_PrisonerCenter</sitePartDef>
+            <share>0</share>
+          </li>
+        </parts>
+      </li>
+
+      <!-- ── 二档：强化据点（SSR 任务） ──────────────────────────── -->
+      <li>
+        <label>强化据点</label>
+        <minPoints>600</minPoints>
+        <maxPoints>1400</maxPoints>
+        <pointsMultiplier>2.0</pointsMultiplier>
+        <parts>
+          <li>
+            <sitePartDef>QING_Site_Outpost</sitePartDef>
+            <share>0.55</share>
+          </li>
+          <li>
+            <sitePartDef>QING_Site_Turrets</sitePartDef>
+            <share>0.45</share>
+          </li>
+          <li>
+            <sitePartDef>QING_Site_PrisonerCenter</sitePartDef>
+            <share>0</share>
+          </li>
+        </parts>
+      </li>
+
+      <!-- ── 三档：重兵要塞（UR 任务） ───────────────────────────── -->
+      <li>
+        <label>重兵要塞</label>
+        <minPoints>1400</minPoints>
+        <maxPoints>-1</maxPoints>
+        <pointsMultiplier>2.5</pointsMultiplier>
+        <parts>
+          <li>
+            <sitePartDef>QING_Site_Outpost</sitePartDef>
+            <share>0.5</share>
+          </li>
+          <li>
+            <sitePartDef>QING_Site_Turrets</sitePartDef>
+            <share>0.5</share>
+          </li>
+          <li>
+            <sitePartDef>QING_Site_PrisonerCenter</sitePartDef>
+            <share>0</share>
+          </li>
+        </parts>
+      </li>
+
+    </tiers>
+  </QING_Traits.QING_SiteBudgetDef>
+
+  <!-- ================================================================
+       精锐守卫装备档位
+       ────────────────────────────────────────────────────────────────
+       按站点部件的子分数自动升级，取「门槛已满足」的最高一档。
+       护甲 defName 说明（均为原版实际 defName）：
+         · 防弹背心   Apparel_FlakVest            防弹头盔 Apparel_AdvancedHelmet
+         · 海军甲     Apparel_PowerArmor          海军盔   Apparel_PowerArmorHelmet
+         · 骑士甲     Apparel_ArmorCataphract     骑士盔   Apparel_ArmorHelmetCataphract
+       ================================================================ -->
+
+  <!-- 轻装档：低分任务只给防弹系，避免开局就撞上重甲守卫 -->
+  <QING_Traits.QING_EliteLoadoutDef>
+    <defName>QING_EliteLoadout_Light</defName>
+    <label>轻装守备</label>
+    <description>防弹背心与重型冲锋枪组成的常规守备装备。</description>
+    <minThreatPoints>0</minThreatPoints>
+    <weapons>
+      <li>Gun_HeavySMG</li>
+    </weapons>
+    <apparel>
+      <li>Apparel_FlakVest</li>
+      <li>Apparel_AdvancedHelmet</li>
+    </apparel>
+    <shootingLevel>9</shootingLevel>
+    <meleeLevel>6</meleeLevel>
+  </QING_Traits.QING_EliteLoadoutDef>
+
+  <!-- 精锐档：中分任务的哨所部件给海军甲 + 电荷步枪。
+       门槛按「哨所部件的子分数」判定，而一档哨所子分数 = 2P、二档约 1.1P，
+       所以 900 点这条线大约等于「一档 P≥450 / 二档 P≥820 / 三档 P≥390」。 -->
+  <QING_Traits.QING_EliteLoadoutDef>
+    <defName>QING_EliteLoadout_Medium</defName>
+    <label>精锐守备</label>
+    <description>海军陆战队装甲与电荷步枪组成的精锐守备装备。</description>
+    <minThreatPoints>900</minThreatPoints>
+    <weapons>
+      <li>Gun_ChargeRifle</li>
+    </weapons>
+    <apparel>
+      <li>Apparel_PowerArmor</li>
+      <li>Apparel_PowerArmorHelmet</li>
+    </apparel>
+    <shootingLevel>12</shootingLevel>
+    <meleeLevel>8</meleeLevel>
+  </QING_Traits.QING_EliteLoadoutDef>
+
+  <!-- 究极档：高分任务给骑士甲（顶级护甲，正面攻坚压力显著） -->
+  <QING_Traits.QING_EliteLoadoutDef>
+    <defName>QING_EliteLoadout_Heavy</defName>
+    <label>重装守备</label>
+    <description>骑士装甲与电荷步枪组成的重装守备装备。</description>
+    <minThreatPoints>1800</minThreatPoints>
+    <weapons>
+      <li>Gun_ChargeRifle</li>
+    </weapons>
+    <apparel>
+      <li>Apparel_ArmorCataphract</li>
+      <li>Apparel_ArmorHelmetCataphract</li>
+    </apparel>
+    <shootingLevel>14</shootingLevel>
+    <meleeLevel>10</meleeLevel>
+  </QING_Traits.QING_EliteLoadoutDef>
+
+</Defs>

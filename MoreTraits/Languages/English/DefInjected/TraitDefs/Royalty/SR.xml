@@ -6,16 +6,16 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: [PAWN_nameDef]曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。[PAWN_possessive]言谈举止间仍保留着那份疏离的优雅，也使[PAWN_pronoun]在帝国体系中更容易获得认可。\n\n‹color=#00FF00› - 获得帝国荣誉+2‹/color› -->
-	<QING_GZZD.degreeDatas.0.description>[PAWN_nameDef] was once granted a low-ranking noble title by the rimworld branch of the Empire for some contribution or other. {PAWN_possessive} manner still carries that detached elegance, and it makes {PAWN_pronoun} more readily recognized within the Imperial system.\n\n&lt;color=#00FF00&gt; - +2 Imperial honour&lt;/color&gt;</QING_GZZD.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}曾因某种贡献被边缘世界的帝国分支授予低阶贵族头衔。{PAWN_possessive}言谈举止间仍保留着那份疏离的优雅，也使{PAWN_pronoun}在帝国体系中更容易获得认可。\n\n‹color=#00FF00› - 获得帝国荣誉+2‹/color› -->
+	<QING_GZZD.degreeDatas.0.description>{PAWN_nameDef} was once granted a low-ranking noble title by the rimworld branch of the Empire for some contribution or other. {PAWN_possessive} manner still carries that detached elegance, and it makes {PAWN_pronoun} more readily recognized within the Imperial system.\n\n&lt;color=#00FF00&gt; - +2 Imperial honour&lt;/color&gt;</QING_GZZD.degreeDatas.0.description>
 	<!-- EN: 贵族子弟 -->
 	<QING_GZZD.degreeDatas.0.label>Noble Scion</QING_GZZD.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但[PAWN_pronoun]本人，还没有任何头衔。为了证明自己[PAWN_nameDef]来到了边缘世界接受考验。\n\n‹color=#00FF00› - 「晋衔」获得2枚“反粒子弹头”‹/color› -->
-	<QING_JGGZ.degreeDatas.0.description>[PAWN_nameDef] was born into a military noble house of the Empire. Portraits of ancestors laden with battle honours line the side gallery of the family's throne room, their names bright as morning stars - but {PAWN_pronoun}, personally, holds no title at all. To prove {PAWN_pronoun}self, [PAWN_nameDef] came to the rimworld to face the trial.\n\n&lt;color=#00FF00&gt; - "Promotion" grants 2 antigrain warheads&lt;/color&gt;</QING_JGGZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}出身于一个帝国中的军事贵族家庭。历代战功赫赫的祖辈的画像都挂在家中谒见厅的侧廊上，他们的名字如晨星般闪亮，但{PAWN_pronoun}本人，还没有任何头衔。为了证明自己{PAWN_nameDef}来到了边缘世界接受考验。\n\n‹color=#00FF00› - 「晋衔」获得2枚“反粒子弹头”‹/color› -->
+	<QING_JGGZ.degreeDatas.0.description>{PAWN_nameDef} was born into a military noble house of the Empire. Portraits of ancestors laden with battle honours line the side gallery of the family's throne room, their names bright as morning stars - but {PAWN_pronoun}, personally, holds no title at all. To prove {PAWN_pronoun}self, {PAWN_nameDef} came to the rimworld to face the trial.\n\n&lt;color=#00FF00&gt; - "Promotion" grants 2 antigrain warheads&lt;/color&gt;</QING_JGGZ.degreeDatas.0.description>
 	<!-- EN: 军功贵胄 -->
 	<QING_JGGZ.degreeDatas.0.label>Decorated Bloodline</QING_JGGZ.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]获得了帝国嘉奖——2枚反粒子弹头！ -->
-	<QING_JGGZ.modExtensions.0.titleEffects.0.messageText>[PAWN_nameDef] receives an Imperial commendation - 2 antigrain warheads!</QING_JGGZ.modExtensions.0.titleEffects.0.messageText>
+	<!-- EN: {PAWN_nameDef}获得了帝国嘉奖——2枚反粒子弹头！ -->
+	<QING_JGGZ.modExtensions.0.titleEffects.0.messageText>{PAWN_nameDef} receives an Imperial commendation - 2 antigrain warheads!</QING_JGGZ.modExtensions.0.titleEffects.0.messageText>
 	<!-- EN: {PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n‹color=#00FF00›【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态‹/color› -->
 	<QING_LNDX.degreeDatas.0.description>{PAWN_nameDef} comes from a dream world where psychic power is daily sustenance; what flows in {PAWN_possessive} veins is not blood but liquefied psychic current. When {PAWN_pronoun} channels psychic power, phantoms surface around {PAWN_pronoun} - but this unique constitution also makes {PAWN_nameDef} a delicate psychic vessel, one that could crack at any moment under too much pressure.\n\n&lt;color=#00FF00&gt;【Status】\n - Rapid psychic power recovery at low thresholds\n - "Resonance" traits "Dormant Metabolism" / "Hyperactive Metabolism"\n  - "Resonance reward" Dormant Metabolism state / Hyperactive Metabolism state&lt;/color&gt;</QING_LNDX.degreeDatas.0.description>
 	<!-- EN: 灵能代谢 -->

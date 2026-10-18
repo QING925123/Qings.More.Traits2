@@ -18,7 +18,9 @@ namespace QING_Traits
     ///   - 但保留完整的随机意识形态生成流程
     /// 
     /// 性能说明：
-    /// - 使用 IsHashIntervalTick 保证每个Pawn独立计时
+    /// - 用基类 IntervalElapsedFor 做每 Pawn 独立累计计时。不用 IsHashIntervalTick 的原因：
+    ///   它只在 TicksGame 恰好整除间隔的那一帧为 true，而 TickRare 是每 Pawn 约 2520t
+    ///   才轮到一次的稀疏采样，600000 与 2520 的公因数只有 120，会导致大量 Pawn 永不触发。
     /// - IdeoGenerator.MakeIdeo 仅在触发时调用（每10天一次），无累积开销
     /// - 所有空值路径均有防御性检查
     /// </summary>
@@ -36,8 +38,8 @@ namespace QING_Traits
             if (pawn.ideo == null) return;
             if (!ModsConfig.IdeologyActive) return;
 
-            // 使用 IsHashIntervalTick 保证每pawn独立计时
-            if (!pawn.IsHashIntervalTick(CHECK_INTERVAL)) return;
+            // 每 Pawn 独立累计计时，满 10 天才换一次意识形态
+            if (!IntervalElapsedFor(pawn, CHECK_INTERVAL)) return;
 
             // 经典模式（无meme体系）下跳过，无法生成随机文化
             if (pawn.Ideo.classicMode) return;

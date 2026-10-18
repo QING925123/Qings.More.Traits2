@@ -1117,7 +1117,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_Hediff_ChitinShell</hediffDef>
+						<hediffDef>QING_Hediff_InsectMolt</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

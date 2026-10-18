@@ -56,8 +56,12 @@ namespace QING_Traits
                              + 40f;
             }
 
-            Rect area = listing.GetRect(areaHeight);
-            Widgets.DrawMenuSection(area);
+            // 必须用 NextBlock 而不是 listing.GetRect：本块高度随缓存数量线性增长
+            // （29 个缓存时 1404 像素），GetRect 内部的 NewColumnIfNeeded 会判定
+            // 「当前列剩余空间不足」并换列，把整块画到右边界之外，表现为面板完全消失。
+            // NextBlock 只读 CurHeight 定位 + Gap 推进，不会换列。
+            Rect area = NextBlock(listing, areaHeight);
+            QingUI.Panel(area);
 
             Rect inner = area.ContractedBy(15f, 10f);
             Listing_Standard innerListing = new();
@@ -153,7 +157,7 @@ namespace QING_Traits
                 float halfWidth = (buttonRow.width - 10f) / 2f;
 
                 Rect clearRect = new(buttonRow.x, buttonRow.y, halfWidth, buttonRow.height);
-                if (Widgets.ButtonText(clearRect, "QING_Settings_Cache_ClearAll".Translate()))
+                if (QingUIControls.Button(clearRect, "QING_Settings_Cache_ClearAll".Translate()))
                 {
                     // 与读档 / 开新档走同一条路径：清内容 + 重置统计
                     CacheRegistry.ClearAllCaches(true);
@@ -161,19 +165,15 @@ namespace QING_Traits
                 TooltipHandler.TipRegion(clearRect, "QING_Settings_Cache_ClearAll_Tooltip".Translate());
 
                 Rect resetRect = new(clearRect.xMax + 10f, buttonRow.y, halfWidth, buttonRow.height);
-                if (Widgets.ButtonText(resetRect, "QING_Settings_Cache_ResetStats".Translate()))
+                if (QingUIControls.Button(resetRect, "QING_Settings_Cache_ResetStats".Translate()))
                 {
                     CacheRegistry.ResetAllStatistics();
                 }
                 TooltipHandler.TipRegion(resetRect, "QING_Settings_Cache_ResetStats_Tooltip".Translate());
             }
 
-            // 说明文字
-            GUI.color = new Color(0.7f, 0.7f, 0.7f);
-            Text.Font = GameFont.Tiny;
-            innerListing.Label("QING_Settings_Cache_Info".Translate());
-            Text.Font = GameFont.Small;
-            GUI.color = Color.white;
+            // 说明文字已按用户裁定撤除：内容搬进两个按钮的 tooltip（原来一个讲按钮干什么、
+            // 一个讲缓存是什么，现在合成各自按钮上的悬停说明）。
 
             innerListing.End();
         }

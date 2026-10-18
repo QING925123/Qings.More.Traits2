@@ -18,8 +18,8 @@
 	<QING_QKLS.degreeDatas.0.description>When sunlight falls on {PAWN_nameDef}'s barrel, {PAWN_possessive} accuracy becomes terrifying - as though the light itself were guiding the bullet. But indoors, {PAWN_pronoun} cannot hit a target five paces away.</QING_QKLS.degreeDatas.0.description>
 	<!-- EN: 晴空猎手 -->
 	<QING_QKLS.degreeDatas.0.label>Clear-Sky Hunter</QING_QKLS.degreeDatas.0.label>
-	<!-- EN: [PAWN_nameDef]的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n‹color=#00FF00›【技能】\n - 促进植物生长‹/color› -->
-	<QING_SLGM.degreeDatas.0.description>[PAWN_nameDef]'s psychic power resonates perfectly with the anima tree's natural field. {PAWN_pronoun} hears the dryads' whispers and feels the pulse of the roots. Every pruning is a conversation of souls - and the tree answers this "kindred spirit" with mightier dryads.\n\n&lt;color=#00FF00&gt;【Skills】\n - Promote plant growth&lt;/color&gt;</QING_SLGM.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的灵能与母树的自然灵场完美共振。他能听到树精的低语，感受根须的脉动。每次修剪都是一次心灵的对话——而树也会用更强大的树精来回应这位“知音”。\n\n‹color=#00FF00›【技能】\n - 促进植物生长‹/color› -->
+	<QING_SLGM.degreeDatas.0.description>{PAWN_nameDef}'s psychic power resonates perfectly with the anima tree's natural field. {PAWN_pronoun} hears the dryads' whispers and feels the pulse of the roots. Every pruning is a conversation of souls - and the tree answers this "kindred spirit" with mightier dryads.\n\n&lt;color=#00FF00&gt;【Skills】\n - Promote plant growth&lt;/color&gt;</QING_SLGM.degreeDatas.0.description>
 	<!-- EN: 树灵共鸣 -->
 	<QING_SLGM.degreeDatas.0.label>Anima Resonance</QING_SLGM.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的言语中带着不可思议的说服力，{PAWN_possessive}简单的布道就能让听众热泪盈眶地改变信仰。那些最顽固的无神论者与{PAWN_pronoun}深谈后，都会开始怀疑自己是否真的感受过神迹。\n\n‹color=#00FF00› - 「仪轨」30%概率随机招募‹/color› -->
@@ -28,8 +28,8 @@
 	<QING_ST.degreeDatas.0.label>Apostle</QING_ST.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的布道如此动人，以至于一位路过的旅人决定留下来聆听更多。 -->
 	<QING_ST.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef}'s sermon was so moving that a passing traveller decided to stay and hear more.</QING_ST.modExtensions.0.ritualEffects.0.messageText>
-	<!-- EN: [PAWN_nameDef]坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n‹color=#00FF00›【状态】\n - 「任务」采收植物快速增长经验‹/color› -->
-	<QING_ZRZY.degreeDatas.0.description>[PAWN_nameDef] firmly believes that trees, flowers, and grasses all have souls, and feels at ease surrounded by growing things.\n\n&lt;color=#00FF00&gt;【Status】\n - "Quest" harvesting plants grants experience much faster&lt;/color&gt;</QING_ZRZY.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}坚信树木和花草都有灵魂，在植物环绕的环境中会感到安心。\n\n‹color=#00FF00›【状态】\n - 「任务」采收植物快速增长经验‹/color› -->
+	<QING_ZRZY.degreeDatas.0.description>{PAWN_nameDef} firmly believes that trees, flowers, and grasses all have souls, and feels at ease surrounded by growing things.\n\n&lt;color=#00FF00&gt;【Status】\n - "Quest" harvesting plants grants experience much faster&lt;/color&gt;</QING_ZRZY.degreeDatas.0.description>
 	<!-- EN: 自然之友 -->
 	<QING_ZRZY.degreeDatas.0.label>Friend of Nature</QING_ZRZY.degreeDatas.0.label>
 </LanguageData>

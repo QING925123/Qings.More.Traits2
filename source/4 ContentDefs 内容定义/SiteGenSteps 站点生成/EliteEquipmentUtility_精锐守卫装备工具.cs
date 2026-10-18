@@ -7,74 +7,138 @@ namespace QING_Traits
 {
     /// <summary>
     /// 精锐守卫装备工具
-    /// 给守卫穿戴海军陆战队装甲/头盔、电荷步枪，并强化战斗技能，
-    /// 供哨所守卫（QING_GenStep_Outpost_Elite）与监狱守卫（QING_GenStep_PrisonerGuards）共用，
-    /// 确保所有任务敌人的装备威胁一致
+    ///
+    /// 按 QING_EliteLoadoutDef 档位给守卫配装（武器 / 护甲 / 技能下限），
+    /// 供哨所生成器 QING_GenStep_Outpost_Elite 调用。
+    ///
+    /// 修正记录（相对旧版）：
+    ///   旧版写死 "Apparel_MarineArmor" / "Apparel_MarineHelmet"，这两个 defName 在原版并不存在
+    ///   （真实 defName 是 Apparel_PowerArmor / Apparel_PowerArmorHelmet），
+    ///   GetNamedSilentFail 静默返回 null，导致精锐守卫的护甲从未真正穿上。
+    ///   现在改为由 Def 直接引用 ThingDef，写错会在加载期报红字。
     /// </summary>
     public static class QING_EliteEquipmentUtility
     {
         /// <summary>
-        /// 给单个守卫装备精锐装备：
-        /// - 武器：电荷步枪（仅当没有主武器时装备）
-        /// - 装甲：海军陆战队装甲 + 陆战队头盔（强制替换同层旧防具）
-        /// - 技能：强化射击/近战
+        /// 给单个守卫按档位装备。loadout 为空时直接跳过（表示本档不加装）。
         /// </summary>
-        public static void GiveEliteEquipment(Pawn pawn)
+        public static void GiveEliteEquipment(Pawn pawn, QING_EliteLoadoutDef loadout)
         {
+            if (pawn == null || loadout == null)
+            {
+                return;
+            }
+
             try
             {
-                if (pawn == null) return;
-
-                // 武器：电荷步枪（仅当没有主武器时装备）
-                if (pawn.equipment != null && pawn.equipment.Primary == null)
-                {
-                    ThingDef weaponDef = DefDatabase<ThingDef>.GetNamedSilentFail("Gun_ChargeRifle");
-                    if (weaponDef != null)
-                    {
-                        ThingWithComps weapon = (ThingWithComps)ThingMaker.MakeThing(weaponDef);
-                        pawn.equipment.AddEquipment(weapon);
-                    }
-                }
-
-                // 装甲：海军陆战队装甲 + 头盔（强制替换同层旧防具）
-                if (pawn.apparel != null)
-                {
-                    TryWearApparel(pawn, "Apparel_MarineArmor", replaceSameLayer: true);
-                    TryWearApparel(pawn, "Apparel_MarineHelmet", replaceSameLayer: true);
-                }
-
-                // 技能强化：精锐守卫具备更高的战斗技巧，显著提升威胁
-                if (pawn.skills != null)
-                {
-                    SkillRecord shoot = pawn.skills.GetSkill(SkillDefOf.Shooting);
-                    if (shoot != null) shoot.Level = Mathf.Max(shoot.Level, 12);
-
-                    SkillRecord melee = pawn.skills.GetSkill(SkillDefOf.Melee);
-                    if (melee != null) melee.Level = Mathf.Max(melee.Level, 8);
-                }
+                GiveWeapon(pawn, loadout);
+                GiveApparel(pawn, loadout);
+                BoostSkills(pawn, loadout);
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING特性任务] 给守卫装备精锐装备失败: {ex.Message}");
+                LogUtil.Error($"[QING特性任务] 给守卫装备「{loadout.label}」失败: {ex.Message}");
             }
         }
 
         /// <summary>
-        /// 尝试为小人穿戴指定护甲，若已穿着同类护甲则跳过；
-        /// replaceSameLayer 为 true 时强制替换同层旧防具（掉落旧装备）
+        /// 武器：仅在守卫当前没有主武器时装备候选列表里的第一件（避免顶掉原版已给的武器）。
         /// </summary>
-        private static void TryWearApparel(Pawn pawn, string apparelDefName, bool replaceSameLayer = false)
+        private static void GiveWeapon(Pawn pawn, QING_EliteLoadoutDef loadout)
         {
-            ThingDef apparelDef = DefDatabase<ThingDef>.GetNamedSilentFail(apparelDefName);
-            if (apparelDef == null) return;
-
-            foreach (Apparel worn in pawn.apparel.WornApparel)
+            if (pawn.equipment == null || pawn.equipment.Primary != null)
             {
-                if (worn.def == apparelDef) return;
+                return;
+            }
+            if (loadout.weapons == null || loadout.weapons.Count == 0)
+            {
+                return;
             }
 
-            Apparel apparel = (Apparel)ThingMaker.MakeThing(apparelDef);
-            pawn.apparel.Wear(apparel, replaceSameLayer);
+            for (int i = 0; i < loadout.weapons.Count; i++)
+            {
+                ThingDef weaponDef = loadout.weapons[i];
+                if (weaponDef == null)
+                {
+                    continue;
+                }
+
+                ThingWithComps weapon = ThingMaker.MakeThing(weaponDef) as ThingWithComps;
+                if (weapon != null)
+                {
+                    pawn.equipment.AddEquipment(weapon);
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 护甲：逐件穿戴，已穿同款则跳过。
+        /// </summary>
+        private static void GiveApparel(Pawn pawn, QING_EliteLoadoutDef loadout)
+        {
+            if (pawn.apparel == null || loadout.apparel == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < loadout.apparel.Count; i++)
+            {
+                ThingDef apparelDef = loadout.apparel[i];
+                if (apparelDef == null)
+                {
+                    continue;
+                }
+
+                bool alreadyWorn = false;
+                foreach (Apparel worn in pawn.apparel.WornApparel)
+                {
+                    if (worn.def == apparelDef)
+                    {
+                        alreadyWorn = true;
+                        break;
+                    }
+                }
+                if (alreadyWorn)
+                {
+                    continue;
+                }
+
+                Apparel apparel = ThingMaker.MakeThing(apparelDef) as Apparel;
+                if (apparel != null)
+                {
+                    pawn.apparel.Wear(apparel, loadout.replaceSameLayerApparel);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 技能：把射击/近战抬到档位配置的下限（只抬高，不降低原版给的等级）。
+        /// </summary>
+        private static void BoostSkills(Pawn pawn, QING_EliteLoadoutDef loadout)
+        {
+            if (pawn.skills == null)
+            {
+                return;
+            }
+
+            if (loadout.shootingLevel > 0)
+            {
+                SkillRecord shoot = pawn.skills.GetSkill(SkillDefOf.Shooting);
+                if (shoot != null)
+                {
+                    shoot.Level = Mathf.Max(shoot.Level, loadout.shootingLevel);
+                }
+            }
+
+            if (loadout.meleeLevel > 0)
+            {
+                SkillRecord melee = pawn.skills.GetSkill(SkillDefOf.Melee);
+                if (melee != null)
+                {
+                    melee.Level = Mathf.Max(melee.Level, loadout.meleeLevel);
+                }
+            }
         }
     }
 }

@@ -7,6 +7,11 @@ namespace QING_Traits
     /// <summary>
     /// 特性工作器统一 Tick 调度器
     ///
+    /// 性能优化（v8 — 修复 TickRare/TickLong 频率被放大 42 倍）：
+    /// 旧实现同时用了「全局计数器门禁」和「相位过滤」两道限制，两者叠加导致
+    /// 单个 Pawn 的 TickRare 实际周期是设计值的约 42 倍、TickLong 约 1000 倍。
+    /// 现改为纯错峰：每帧只处理 1/N 的 Pawn，N 帧轮完覆盖全员一遍。
+    ///
     /// 性能优化（v5 — 分层错峰优化）：
     /// 1. HashOffset 错峰：每个 Pawn 按 thingIDHash 分配到不同的帧，平摊计算压力
     /// 2. 修复 TickRare/TickLong 计数器：使用正确的间隔常量（2500t≈1游戏小时, 60000t≈1游戏天）
@@ -31,8 +36,13 @@ namespace QING_Traits
         {
         }
 
-        private int _tickRareCounter;
-        private int _tickLongCounter;
+        /// <summary>
+        /// 错峰相位索引：每次 DoTick 调用递增一次（纯运行期状态，无需存档）
+        /// 用于把 Pawn 均匀分配到 TickRare(42 相位) / TickLong(1000 相位) 的错峰槽位上。
+        /// v8：取代旧的 _tickRareCounter / _tickLongCounter ——
+        /// 旧计数器与循环内的相位过滤叠加，会把 TickRare 的实际周期放大 42 倍。
+        /// </summary>
+        private int _phaseIndex;
 
         /// <summary>
         /// 快照数组池：避免每60t分配新数组
@@ -132,7 +142,13 @@ namespace QING_Traits
         #endregion
 
         /// <summary>
-        /// 内部Tick逻辑（v7 — 修复错峰Bug + 移除冗余计数器）
+        /// 内部Tick逻辑（v8 — 错峰相位重构）
+        ///
+        /// v8 修复：TickRare / TickLong 的频率被双重限制放大。
+        /// 旧代码先要求 _tickRareCounter >= 2500（每 42 帧才成立一次），
+        /// 又要求 rareOffset == rarePhase（只放行约 1/41 的 Pawn），
+        /// 两者叠加后单个 Pawn 的实际周期 ≈ 42 × 2520t，是设计值的约 42 倍。
+        /// 现改为：每帧都按相位放行 1/N，N 帧覆盖全员一遍。
         ///
         /// 修复 Tick 错峰 Bug：
         /// DoTick() 由 UnifiedTickScheduler 每60t精确调用一次，
@@ -153,27 +169,41 @@ namespace QING_Traits
                 !TraitWorkerRegistry.HasAnyTickLongWorkers)
                 return;
 
-            // Rare/Long 计数器：每次调用递增60（已被调度器精确限频）
-            _tickRareCounter += TICK_INTERVAL;
-            _tickLongCounter += TICK_INTERVAL;
-
             QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.ClearTraitCacheIfNeeded();
 
             // 无活跃Pawn直接返回
             if (activeTickPawns.Count == 0) return;
 
-            // 检查 TickRare / TickLong 是否到了触发时间
-            bool tickRareThisFrame = _tickRareCounter >= TICK_RARE_INTERVAL;
-            bool tickLongThisFrame = _tickLongCounter >= TICK_LONG_INTERVAL;
+            // === 错峰相位（v8 修复）===
+            // 旧实现用 _tickRareCounter >= 2500 做全局门禁：因为 2500 不能被 60 整除，
+            // 门禁每 42 次调用才开一次，而循环内又用 rarePhase 把 Pawn 切成 41 份，
+            // 导致每一轮只有约 1/41 的 Pawn 收到 TickRare，单个 Pawn 的实际周期被放大到
+            // 42 × 2520t ≈ 105840t（约 1.76 游戏天），比设计值慢约 42 倍。
+            //
+            // 正确语义：错峰 = 每帧只处理 1/N 的 Pawn，N 帧轮完刚好覆盖全员一遍。
+            //   - rareSlotCount 向上取整：ceil(2500 / 60) = 42，每 42 帧（2520t）覆盖全员一次
+            //   - longSlotCount 整除：60000 / 60 = 1000，每 1000 帧（60000t）覆盖全员一次
+            // 相位用独立的调用计数器而非 TicksGame 派生值，避免调度器漏帧时相位错拍。
+            const int rareSlotCount = (TICK_RARE_INTERVAL + TICK_INTERVAL - 1) / TICK_INTERVAL; // 42
+            const int longSlotCount = TICK_LONG_INTERVAL / TICK_INTERVAL;                        // 1000
 
-            if (tickRareThisFrame) _tickRareCounter = 0;
-            if (tickLongThisFrame) _tickLongCounter = 0;
+            int rarePhase = _phaseIndex % rareSlotCount;
+            int longPhase = _phaseIndex % longSlotCount;
+
+            // 每帧推进一次相位；21000 是 42 与 1000 的最小公倍数，
+            // 在此归零可保持相位连续，同时避免 long 运行后的 int 溢出
+            if (++_phaseIndex >= 21000) _phaseIndex = 0;
 
             // v7修复：HashOffset 错峰 Tick
             // 使用 callIndex = TicksGame / TICK_INTERVAL 作为调用序号
             // currentPhase = callIndex % TICK_INTERVAL 每调用轮转一次
             int callIndex = GenTicks.TicksGame / TICK_INTERVAL;
             int currentPhase = callIndex % TICK_INTERVAL;
+
+            // 三个注册表属性在循环外取一次：避免 per-Pawn 重复访问静态属性
+            bool hasTickWorkers = TraitWorkerRegistry.HasAnyTickWorkers;
+            bool hasRareWorkers = TraitWorkerRegistry.HasAnyTickRareWorkers;
+            bool hasLongWorkers = TraitWorkerRegistry.HasAnyTickLongWorkers;
 
             // 使用池化快照数组，避免每60t分配新数组
             int count = activeTickPawns.Count;
@@ -190,6 +220,8 @@ namespace QING_Traits
                 if (!pawn.IsMountActive())
                 {
                     activeTickPawns.Remove(pawn);
+                    // 同步清掉池中的强引用，否则已移除/死亡的 Pawn 会一直挂在池里无法被 GC
+                    _snapshotPool[i] = null;
                     continue;
                 }
 
@@ -197,35 +229,28 @@ namespace QING_Traits
                 // 每个相位在对应的 callIndex % 60 时被触发
                 int pawnHashOffset = pawn.thingIDNumber % TICK_INTERVAL;
 
-                if (TraitWorkerRegistry.HasAnyTickWorkers && pawnHashOffset == currentPhase)
+                if (hasTickWorkers && pawnHashOffset == currentPhase)
                 {
                     TraitWorkerDispatch.DispatchTick(pawn);
                 }
 
-                // TickRare（每2500t≈1游戏小时触发）
-                if (TraitWorkerRegistry.HasAnyTickRareWorkers && tickRareThisFrame)
+                // TickRare（每个 Pawn 每 42 帧 ≈ 2520t ≈ 1 游戏小时触发一次）
+                if (hasRareWorkers && pawn.thingIDNumber % rareSlotCount == rarePhase)
                 {
-                    int rareSlotCount = TICK_RARE_INTERVAL / TICK_INTERVAL;
-                    int rareOffset = pawn.thingIDNumber % rareSlotCount;
-                    int rarePhase = callIndex % rareSlotCount;
-                    if (rareOffset == rarePhase)
-                    {
-                        TraitWorkerDispatch.DispatchTickRare(pawn);
-                    }
+                    TraitWorkerDispatch.DispatchTickRare(pawn);
                 }
 
-                // TickLong（每60000t≈1游戏天触发）
-                if (TraitWorkerRegistry.HasAnyTickLongWorkers && tickLongThisFrame)
+                // TickLong（每个 Pawn 每 1000 帧 = 60000t ≈ 1 游戏天触发一次）
+                if (hasLongWorkers && pawn.thingIDNumber % longSlotCount == longPhase)
                 {
-                    int longSlotCount = TICK_LONG_INTERVAL / TICK_INTERVAL;
-                    int longOffset = pawn.thingIDNumber % longSlotCount;
-                    int longPhase = callIndex % longSlotCount;
-                    if (longOffset == longPhase)
-                    {
-                        TraitWorkerDispatch.DispatchTickLong(pawn);
-                    }
+                    TraitWorkerDispatch.DispatchTickLong(pawn);
                 }
             }
+
+            // 循环结束后清空 count 之后的历史槽位：
+            // 池只扩容不减容，若不清理，先前扩容留下的 Pawn 引用会永久驻留
+            if (_snapshotPool.Length > count)
+                System.Array.Clear(_snapshotPool, count, _snapshotPool.Length - count);
         }
     }
 }

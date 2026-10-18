@@ -1,0 +1,960 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  青的更多特性2 · 原创音效库（SoundDef）
+  ============================================================
+  音频文件位置：MoreTraits\Sounds\QING\*.wav（根目录共享，两个版本目录都能用）
+  clipPath 相对 Sounds 目录、不写扩展名 —— 这是 1.7 里 ContentFinder<AudioClip> 的查找规则。
+
+  ★ 当前批次：晶化护盾（QING_CrystalShield）主题
+-->
+<Defs>
+
+  <!-- ========== 晶化护盾成形音 ==========
+       合成思路（无外部素材，纯程序生成）：
+         · 98/147Hz 低频冲击 —— 给"护盾成壳"的重量感
+         · 1046~3520Hz 五个非谐和泛音 —— 水晶玻璃质感
+         · 2.6kHz FIR 带通噪声 —— 能量聚拢的 whoosh
+         · 5.2kHz 高频薄雾 + 三段衰减延迟 —— 尾部余韵
+       时长 0.95 秒，正好卡在护盾读条结束的瞬间。 -->
+  <SoundDef>
+    <defName>QING_CrystalShield_Form</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/CrystalShield_Form</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第二组：神圣指引 / 病娇执念 / 电磁脉冲信号
+       ============================================================ -->
+
+  <!-- 神圣指引 · 前摇祷言钟声 -->
+  <SoundDef>
+    <defName>QING_HolyGuidance_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/HolyGuidance_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 神圣指引 · 庇佑落下 -->
+  <SoundDef>
+    <defName>QING_HolyGuidance_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/HolyGuidance_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 病娇执念 · 前摇心跳铃音 -->
+  <SoundDef>
+    <defName>QING_Obsession_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Obsession_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>33~33</volumeRange>
+        <pitchRange>0.98~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 病娇执念 · 执念落下 -->
+  <SoundDef>
+    <defName>QING_Obsession_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Obsession_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.98~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 电磁脉冲 · 前摇充能 -->
+  <SoundDef>
+    <defName>QING_EMP_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/EMP_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.02</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 电磁脉冲 · 脉冲爆发 -->
+  <SoundDef>
+    <defName>QING_EMP_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/EMP_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.94~1.02</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第三组：工匠试炼 / 荒野祈灵 / 基因剥离 / 极限超频 / 加速
+       ============================================================ -->
+
+  <!-- 工匠试炼 · 两声锤击 -->
+  <SoundDef>
+    <defName>QING_CraftTrial_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/CraftTrial_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.96~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 工匠试炼 · 成品回响 -->
+  <SoundDef>
+    <defName>QING_CraftTrial_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/CraftTrial_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.96~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 荒野祈灵 · 低沉吟唱 -->
+  <SoundDef>
+    <defName>QING_WildPrayer_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/WildPrayer_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>32~32</volumeRange>
+        <pitchRange>0.97~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 基因剥离 · 采样滴答 -->
+  <SoundDef>
+    <defName>QING_GeneStrip_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/GeneStrip_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.98~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 基因剥离 · 抽取完成 -->
+  <SoundDef>
+    <defName>QING_GeneStrip_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/GeneStrip_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.98~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 极限超频 · 电流嗡鸣 -->
+  <SoundDef>
+    <defName>QING_Overclock_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Overclock_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.95~1.03</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 极限超频 · 过载爆冲 -->
+  <SoundDef>
+    <defName>QING_Overclock_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Overclock_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.95~1.03</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 加速 · 呼啸上扬 -->
+  <SoundDef>
+    <defName>QING_Accelerate_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Accelerate_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.97~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 加速 · 风压爆冲 -->
+  <SoundDef>
+    <defName>QING_Accelerate_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Accelerate_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.97~1.05</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第四组：镜影 / 狼吞虎咽 / 灵木之息 / 灵潜 / 灵视
+       ============================================================ -->
+
+  <!-- 镜影：玻璃琶音（起手） -->
+  <SoundDef>
+    <defName>QING_SelfClone_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SelfClone_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 镜影：镜面成形（结束前） -->
+  <SoundDef>
+    <defName>QING_SelfClone_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SelfClone_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 狼吞虎咽：咀嚼（起手） -->
+  <SoundDef>
+    <defName>QING_EatFast_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/EatFast_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 狼吞虎咽：满足的呼气（结束前） -->
+  <SoundDef>
+    <defName>QING_EatFast_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/EatFast_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵木之息：木质共鸣（起手） -->
+  <SoundDef>
+    <defName>QING_SpiritWood_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritWood_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵木之息：生长叮（结束前） -->
+  <SoundDef>
+    <defName>QING_SpiritWood_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritWood_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵潜：下沉长音（起手） -->
+  <SoundDef>
+    <defName>QING_SpiritDive_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritDive_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵潜：深水砰（结束前） -->
+  <SoundDef>
+    <defName>QING_SpiritDive_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritDive_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42~42</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵视：开眼（起手） -->
+  <SoundDef>
+    <defName>QING_SpiritSight_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritSight_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 灵视：灵响（结束前） -->
+  <SoundDef>
+    <defName>QING_SpiritSight_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/SpiritSight_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第五组：凝神静气 / 群体召回 / 舍己救人 / 时空加速 / 始源驯化
+       ============================================================ -->
+
+  <!-- 凝神静气：冥想低频（起手） -->
+  <SoundDef>
+    <defName>QING_Calm_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Calm_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 凝神静气：清磬（结束前） -->
+  <SoundDef>
+    <defName>QING_Calm_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Calm_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 群体召回：传送嗡鸣（起手） -->
+  <SoundDef>
+    <defName>QING_MassRecall_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/MassRecall_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 群体召回：空间塌缩（结束前） -->
+  <SoundDef>
+    <defName>QING_MassRecall_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/MassRecall_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>42~42</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 舍己救人：心跳（起手） -->
+  <SoundDef>
+    <defName>QING_Sacrifice_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Sacrifice_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 舍己救人：温暖和声（结束前） -->
+  <SoundDef>
+    <defName>QING_Sacrifice_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Sacrifice_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 时空加速：滴答加速（起手） -->
+  <SoundDef>
+    <defName>QING_TimeAccel_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/TimeAccel_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 时空加速：时间落定（结束前） -->
+  <SoundDef>
+    <defName>QING_TimeAccel_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/TimeAccel_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 始源驯化：低声兽吼（起手） -->
+  <SoundDef>
+    <defName>QING_PrimalTame_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PrimalTame_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 始源驯化：安抚鸣叫（结束前） -->
+  <SoundDef>
+    <defName>QING_PrimalTame_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PrimalTame_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第六组：数字分析 / 随身血浆 / 痛楚嫁接 / 心理干预 / 朽壤催生
+       ============================================================ -->
+
+  <!-- 数字分析：电子滴滴（起手） -->
+  <SoundDef>
+    <defName>QING_Digital_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Digital_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 数字分析：分析完成（结束前） -->
+  <SoundDef>
+    <defName>QING_Digital_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Digital_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 随身血浆：液体注入（起手） -->
+  <SoundDef>
+    <defName>QING_Plasma_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Plasma_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 随身血浆：贴合（结束前） -->
+  <SoundDef>
+    <defName>QING_Plasma_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Plasma_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 痛楚嫁接：低频痛鸣（起手） -->
+  <SoundDef>
+    <defName>QING_PainGraft_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PainGraft_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 痛楚嫁接：撕裂（结束前） -->
+  <SoundDef>
+    <defName>QING_PainGraft_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PainGraft_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 心理干预：柔和和声（起手） -->
+  <SoundDef>
+    <defName>QING_PsychicIntervention_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PsychicIntervention_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 心理干预：安心铃（结束前） -->
+  <SoundDef>
+    <defName>QING_PsychicIntervention_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/PsychicIntervention_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~34</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 朽壤催生：翻土（起手） -->
+  <SoundDef>
+    <defName>QING_Decay_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Decay_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 朽壤催生：破土生长（结束前） -->
+  <SoundDef>
+    <defName>QING_Decay_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Decay_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ============================================================
+       第七组（收尾）：致命锁定 / 严刑拷打 / 召唤商队 / 战意激发
+       ============================================================ -->
+
+  <!-- 致命锁定：雷达锁定 -->
+  <SoundDef>
+    <defName>QING_FatalLock_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/FatalLock_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 致命锁定：锁定确认 -->
+  <SoundDef>
+    <defName>QING_FatalLock_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/FatalLock_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.96~1.04</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 严刑拷打：鞭打 -->
+  <SoundDef>
+    <defName>QING_Torture_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Torture_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 严刑拷打：闷响 -->
+  <SoundDef>
+    <defName>QING_Torture_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Torture_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 召唤商队：传送铃音 -->
+  <SoundDef>
+    <defName>QING_Caravan_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Caravan_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 召唤商队：到达 -->
+  <SoundDef>
+    <defName>QING_Caravan_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/Caravan_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>36~36</volumeRange>
+        <pitchRange>0.94~1.06</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 战意激发：战吼 -->
+  <SoundDef>
+    <defName>QING_BattleSpirit_Cast</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/BattleSpirit_Cast</clipPath>
+          </li>
+        </grains>
+        <volumeRange>40~40</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- 战意激发：金属撞击 -->
+  <SoundDef>
+    <defName>QING_BattleSpirit_Impact</defName>
+    <context>MapOnly</context>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>QING/BattleSpirit_Impact</clipPath>
+          </li>
+        </grains>
+        <volumeRange>38~38</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

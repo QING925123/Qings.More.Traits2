@@ -367,17 +367,18 @@ namespace QING_Traits
 
         /// <summary>
         /// 绘制 section 标题
+        ///
+        /// 视觉交给 QingUI.SectionHeader（左侧 3px 竖色条 + 三段渐隐横线），
+        /// 这里只负责向 Listing 要一块固定高度的区域。
+        /// 高度取 TitleH + GapM，与旧实现（Medium 行高 + Gap(10)）基本一致，
+        /// 因此所有调用方的整体排版不会因为换皮而漂移。
         /// </summary>
         /// <param name="listing">列表对象</param>
         /// <param name="label">标题文本</param>
         private void DrawSectionHeader(Listing_Standard listing, string label)
         {
-            Text.Font = GameFont.Medium;
-            GUI.color = new Color(0.4f, 0.8f, 1f);
-            listing.Label(label);
-            GUI.color = Color.white;
-            Text.Font = GameFont.Small;
-            listing.Gap(10f);
+            Rect rect = listing.GetRect(QingTheme.TitleH + QingTheme.GapM - QingTheme.GapXS);
+            QingUI.SectionHeader(rect, label);
         }
 
         /// <summary>
@@ -387,12 +388,7 @@ namespace QING_Traits
         /// <param name="label">标题文本</param>
         private void DrawSectionHeader(Rect rect, string label)
         {
-            Text.Font = GameFont.Medium;
-            GUI.color = new Color(0.4f, 0.8f, 1f);
-            Widgets.Label(rect, label);
-            GUI.color = Color.white;
-            Text.Font = GameFont.Small;
-            Widgets.DrawLineHorizontal(rect.x, rect.yMax + 4f, rect.width);
+            QingUI.SectionHeader(rect, label);
         }
 
         /// <summary>

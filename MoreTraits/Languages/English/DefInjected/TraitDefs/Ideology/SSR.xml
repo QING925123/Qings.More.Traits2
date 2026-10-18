@@ -6,14 +6,14 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: [PAWN_nameDef]的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。\n\n‹color=#00FF00› - 「仪轨」获得随机灵感\n【状态】\n - 所有人信仰动摇‹/color› -->
-	<QING_XZ.degreeDatas.0.description>[PAWN_nameDef]'s sermons move people more than anyone's. Listeners weep, neighbours repent, heretics bow their heads. In everyone's eyes {PAWN_pronoun} is a prophet walking among them.\n\n&lt;color=#00FF00&gt; - "Ritual" grants a random inspiration\n【Status】\n - Everyone's faith wavers&lt;/color&gt;</QING_XZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的布道比任何人都动听。听众流泪，邻居悔改，异教徒低头。在每个人眼中就是先知在世。\n\n‹color=#00FF00› - 「仪轨」获得随机灵感\n【状态】\n - 所有人信仰动摇‹/color› -->
+	<QING_XZ.degreeDatas.0.description>{PAWN_nameDef}'s sermons move people more than anyone's. Listeners weep, neighbours repent, heretics bow their heads. In everyone's eyes {PAWN_pronoun} is a prophet walking among them.\n\n&lt;color=#00FF00&gt; - "Ritual" grants a random inspiration\n【Status】\n - Everyone's faith wavers&lt;/color&gt;</QING_XZ.degreeDatas.0.description>
 	<!-- EN: 先知 -->
 	<QING_XZ.degreeDatas.0.label>Prophet</QING_XZ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}在仪式中获得了神秘的启示激发了一个灵感—— -->
 	<QING_XZ.modExtensions.0.ritualEffects.0.messageText>{PAWN_nameDef} received a mysterious revelation during the ritual, sparking an inspiration -</QING_XZ.modExtensions.0.ritualEffects.0.messageText>
-	<!-- EN: [PAWN_nameDef]对异文化者有一种不加掩饰的排斥，这种仇恨，是一种从骨子里透出来的拒绝。对[PAWN_pronoun]而言“非我族类，其心必异”就是至理名言，当然这种思想也帮助[PAWN_pronoun]在某种程度上在边缘世界活得更久一些。\n\n‹color=#00FF00› - 「命中」与自身文化不同的人（排除动物，机械体和无文化者）施以绝罚，降低疼痛阈值与意识并提高受到的伤害‹/color› -->
-	<QING_YLBC.degreeDatas.0.description>[PAWN_nameDef] feels an undisguised repulsion toward those of other cultures - a hatred that is a rejection straight from the bone. To {PAWN_pronoun}, "those not of my kind must think differently" is a self-evident truth. And this outlook has, in its own way, helped {PAWN_pronoun} live a little longer on the rimworld.\n\n&lt;color=#00FF00&gt; - "Hits" on those of a different culture (excluding animals, mechanoids, and the cultureless) inflict excommunication, lowering pain threshold and consciousness while increasing damage taken&lt;/color&gt;</QING_YLBC.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}对异文化者有一种不加掩饰的排斥，这种仇恨，是一种从骨子里透出来的拒绝。对{PAWN_pronoun}而言“非我族类，其心必异”就是至理名言，当然这种思想也帮助{PAWN_pronoun}在某种程度上在边缘世界活得更久一些。\n\n‹color=#00FF00› - 「命中」与自身文化不同的人（排除动物，机械体和无文化者）施以绝罚，降低疼痛阈值与意识并提高受到的伤害‹/color› -->
+	<QING_YLBC.degreeDatas.0.description>{PAWN_nameDef} feels an undisguised repulsion toward those of other cultures - a hatred that is a rejection straight from the bone. To {PAWN_pronoun}, "those not of my kind must think differently" is a self-evident truth. And this outlook has, in its own way, helped {PAWN_pronoun} live a little longer on the rimworld.\n\n&lt;color=#00FF00&gt; - "Hits" on those of a different culture (excluding animals, mechanoids, and the cultureless) inflict excommunication, lowering pain threshold and consciousness while increasing damage taken&lt;/color&gt;</QING_YLBC.degreeDatas.0.description>
 	<!-- EN: 异类摈斥 -->
 	<QING_YLBC.degreeDatas.0.label>Xenophobic Rejection</QING_YLBC.degreeDatas.0.label>
 </LanguageData>

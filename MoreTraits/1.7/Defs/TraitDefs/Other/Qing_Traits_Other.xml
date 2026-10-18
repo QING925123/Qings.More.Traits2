@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!-- 语言符号：
-[PAWN_nameDef]：角色姓名
-[PAWN_pronoun]：宾格代词（如“他/她/它”）
-[PAWN_possessive]：所有格代词（如“他的/她的/它的”）
+{PAWN_nameDef}：角色姓名
+{PAWN_pronoun}：宾格代词（如“他/她/它”）
+{PAWN_possessive}：所有格代词（如“他的/她的/它的”）
 \n：换行符
 「」：半角符号
 

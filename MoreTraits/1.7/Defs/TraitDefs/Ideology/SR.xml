@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>技术融合</label>
-				<description>[PAWN_nameDef]是基因工程与纳米微械技术结合的产物。[PAWN_possessive]体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -119,7 +119,6 @@
 		</requiredWorkTags>
 		<conflictingTraits>
 			<li>QING_QKLS</li>
-			<li>QING_GJXM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">

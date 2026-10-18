@@ -1,0 +1,1045 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  青的更多特性2 · 原创特效库（FleckDef）
+  ============================================================
+  这是本 Mod 自建的特效粒子定义，完全不依赖原版 Fleck。
+  贴图是程序化生成的（Textures/QingEffects/），见 tools 里的生成脚本记录。
+
+  设计说明：
+  · fleckSystemClass 决定粒子由哪套系统驱动：
+      FleckSystemStatic —— 原地不动，适合光环/爆闪/贴地法阵
+      FleckSystemThrown —— 带初速度飞出，适合火花/碎片（会走抛物线并落地）
+  · shaderType = MoteGlow 让贴图走叠加发光通道，在暗背景下容易看清。
+  · growthRate 是「每秒尺寸增长量」，可为负（收缩）也可为正（扩散）。
+  · drawSize 是贴图在游戏里占几格，不是像素尺寸。
+
+  ★ 当前批次：晶化护盾（QING_CrystalShield）主题
+-->
+<Defs>
+
+  <!-- ========== 护盾光环：原地展开的一圈分片能量环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ShieldRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ShieldRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.65</fadeOutTime>
+    <!-- 边淡出边外扩，形成「护盾展开」的呼吸感 -->
+    <growthRate>1.25</growthRate>
+  </FleckDef>
+
+  <!-- ========== 星芒火花：围绕施法者飞散的十字光点 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ShieldSpark</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ShieldSpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.55,0.55</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <growthRate>-0.25</growthRate>
+  </FleckDef>
+
+  <!-- ========== 晶体碎片：飞出并旋转的小六棱片 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ShieldShard</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ShieldShard</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.45,0.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.28</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+  </FleckDef>
+  <!-- ========== 冰蓝盾牌图标：护盾成功挂上时从目标身上跳出 ==========
+       走的是原版 meta icon 通道（FleckMaker.ThrowMetaIcon）：
+       固定 0.7 倍缩放、30~60 度上抛弧线、轻微自旋，天生就有「跳出」的感觉。
+       因此这里用 FleckSystemThrown，而不是 Static。 -->
+  <FleckDef>
+    <defName>QING_Fleck_ShieldIcon</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ShieldIcon</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <!-- meta icon 用普通 Mote 通道即可，叠加发光会糊成一团白 -->
+      <shaderType>Mote</shaderType>
+      <drawSize>1.25,1.25</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>1.30</solidTime>
+    <fadeOutTime>1.40</fadeOutTime>
+  </FleckDef>
+
+  <!-- ============================================================
+       第二组：神圣指引 / 病娇执念 / 电磁脉冲信号
+       ============================================================ -->
+
+  <!-- ========== 神圣指引：金色双环 + 四芒光点 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_HolyRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_HolyRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.75</fadeOutTime>
+    <!-- 缓慢外扩，像祷言逐层荡开 -->
+    <growthRate>0.85</growthRate>
+  </FleckDef>
+
+  <!-- ========== 神圣指引：圣印图标（目标身上不断跳出） ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_HolyGlyph</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_HolyGlyph</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.20,1.20</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>1.20</solidTime>
+    <fadeOutTime>1.30</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 神圣指引：金色微光 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_HolySpark</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_HolySpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.50,0.50</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.50</fadeOutTime>
+    <growthRate>-0.20</growthRate>
+  </FleckDef>
+
+  <!-- ========== 病娇执念：爱心图标（目标身上不断跳出） ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Heart</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Heart</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.10,1.10</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>1.10</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 病娇执念：心跳脉冲环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_HeartPulse</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_HeartPulse</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.8,1.8</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.60</fadeOutTime>
+    <!-- 每次心跳都往外推一点 -->
+    <growthRate>0.55</growthRate>
+  </FleckDef>
+
+  <!-- ========== 电磁脉冲：扩散波纹 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_EMPWave</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_EMPWave</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.70</fadeOutTime>
+    <growthRate>1.40</growthRate>
+  </FleckDef>
+
+  <!-- ========== 电磁脉冲：放射状电弧 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_EMPArc</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_EMPArc</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.4,1.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.06</solidTime>
+    <fadeOutTime>0.28</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 电磁脉冲：青蓝电火花 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_EMPSpark</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_EMPSpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.40,0.40</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.30</fadeOutTime>
+    <growthRate>-0.30</growthRate>
+  </FleckDef>
+
+  <!-- ============================================================
+       第三组：工匠试炼 / 荒野祈灵 / 基因剥离 / 极限超频 / 加速
+       ============================================================ -->
+
+  <!-- ========== 工匠试炼：锤击火星 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_CraftSpark</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_CraftSpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.45,0.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.40</fadeOutTime>
+    <growthRate>-0.30</growthRate>
+  </FleckDef>
+
+  <!-- ========== 工匠试炼：齿轮环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_CraftRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_CraftRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.75</fadeOutTime>
+    <growthRate>0.70</growthRate>
+  </FleckDef>
+
+  <!-- ========== 荒野祈灵：飘落的叶片 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Leaf</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Leaf</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.00,1.00</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.20</fadeInTime>
+    <solidTime>1.40</solidTime>
+    <fadeOutTime>1.50</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 荒野祈灵：自然之环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_NatureRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_NatureRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.25</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+    <growthRate>0.50</growthRate>
+  </FleckDef>
+
+  <!-- ========== 基因剥离：双螺旋 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_DNA</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_DNA</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.10,1.10</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>1.10</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 基因剥离：基因链环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_GeneRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_GeneRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.60</fadeOutTime>
+    <growthRate>0.60</growthRate>
+  </FleckDef>
+
+  <!-- ========== 极限超频：齿轮图标 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Gear</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Gear</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.30,1.30</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>1.00</solidTime>
+    <fadeOutTime>1.10</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 极限超频：过热漩涡环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_OverheatRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_OverheatRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.70</fadeOutTime>
+    <growthRate>1.00</growthRate>
+  </FleckDef>
+
+  <!-- ========== 加速：速度线 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SpeedLine</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SpeedLine</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.55,0.55</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <growthRate>-0.20</growthRate>
+  </FleckDef>
+
+  <!-- ========== 加速：速度环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SpeedRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SpeedRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+    <growthRate>1.20</growthRate>
+  </FleckDef>
+
+  <!-- ============================================================
+       第四组：镜影 / 狼吞虎咽 / 灵木之息 / 灵潜 / 灵视
+       ============================================================ -->
+
+  <!-- ========== 镜影：菱形镜片 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_MirrorShard</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_MirrorShard</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.55,0.55</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <growthRate>-0.25</growthRate>
+  </FleckDef>
+
+  <!-- ========== 镜影：破碎镜环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_MirrorRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_MirrorRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.16</solidTime>
+    <fadeOutTime>0.65</fadeOutTime>
+    <growthRate>0.80</growthRate>
+  </FleckDef>
+
+  <!-- ========== 狼吞虎咽：食物块 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_FoodBit</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_FoodBit</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.50,0.50</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 狼吞虎咽：咀嚼环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ChewRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ChewRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.0,2.0</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.50</fadeOutTime>
+    <growthRate>0.70</growthRate>
+  </FleckDef>
+
+  <!-- ========== 灵木之息：年轮 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SpiritWoodRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SpiritWoodRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.20</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>1.10</fadeOutTime>
+    <growthRate>0.35</growthRate>
+  </FleckDef>
+
+  <!-- ========== 灵木之息：翠绿光粒 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_GreenMote</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_GreenMote</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.35,0.35</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.45</solidTime>
+    <fadeOutTime>0.85</fadeOutTime>
+    <growthRate>-0.15</growthRate>
+  </FleckDef>
+
+  <!-- ========== 灵潜：下沉涟漪 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_DiveRipple</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.20</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.30</fadeOutTime>
+    <growthRate>0.50</growthRate>
+  </FleckDef>
+
+  <!-- ========== 灵潜：星尘 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_StarDust</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_StarDust</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.30,0.30</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.60</solidTime>
+    <fadeOutTime>1.00</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 灵视：放射光波环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SightRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SightRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.60</fadeOutTime>
+    <growthRate>1.10</growthRate>
+  </FleckDef>
+
+  <!-- ========== 灵视：灵眼 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_EyeSigil</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_EyeSigil</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.10,1.10</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>1.10</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+  </FleckDef>
+
+  <!-- ============================================================
+       第五组：凝神静气 / 群体召回 / 舍己救人 / 时空加速 / 始源驯化
+       ============================================================ -->
+
+  <!-- ========== 凝神静气：静谧波纹 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_CalmRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_CalmRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.25</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+    <growthRate>0.40</growthRate>
+  </FleckDef>
+
+  <!-- ========== 凝神静气：念珠光点 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_CalmBead</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_CalmBead</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.30,0.30</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.50</solidTime>
+    <fadeOutTime>1.00</fadeOutTime>
+    <growthRate>-0.10</growthRate>
+  </FleckDef>
+
+  <!-- ========== 群体召回：传送门环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_PortalRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_PortalRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <growthRate>1.00</growthRate>
+  </FleckDef>
+
+  <!-- ========== 群体召回：空间漩涡 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_PortalSwirl</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_PortalSwirl</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.6,1.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.50</solidTime>
+    <fadeOutTime>0.90</fadeOutTime>
+    <growthRate>0.60</growthRate>
+  </FleckDef>
+
+  <!-- ========== 舍己救人：牺牲之心 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SacrificeHeart</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SacrificeHeart</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.75,0.75</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.90</solidTime>
+    <fadeOutTime>1.10</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 舍己救人：牺牲光环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_SacrificeRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_SacrificeRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.85</fadeOutTime>
+    <growthRate>0.80</growthRate>
+  </FleckDef>
+
+  <!-- ========== 时空加速：时钟刻度 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ClockRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ClockRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.3,2.3</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.18</solidTime>
+    <fadeOutTime>0.70</fadeOutTime>
+    <growthRate>0.55</growthRate>
+  </FleckDef>
+
+  <!-- ========== 时空加速：时间残影 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_TimeShard</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_TimeShard</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.35,0.35</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 始源驯化：爪印 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_PawRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_PawRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.4,2.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.75</fadeOutTime>
+    <growthRate>0.90</growthRate>
+  </FleckDef>
+
+  <!-- ========== 始源驯化：大地波纹 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_WildRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_WildRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.8,2.8</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.20</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.30</fadeOutTime>
+    <growthRate>0.45</growthRate>
+  </FleckDef>
+
+  <!-- ============================================================
+       第六组：数字分析 / 随身血浆 / 痛楚嫁接 / 心理干预 / 朽壤催生
+       ============================================================ -->
+
+  <!-- ========== 数字分析：数据网格 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_DataGrid</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_DataGrid</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.50</fadeOutTime>
+    <growthRate>0.70</growthRate>
+  </FleckDef>
+
+  <!-- ========== 数字分析：数据位 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_DataBit</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_DataBit</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.28,0.28</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.40</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 随身血浆：血滴 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_BloodDrop</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_BloodDrop</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.45,0.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>0.50</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 随身血浆：血环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_BloodRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_BloodRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.2,2.2</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <growthRate>0.90</growthRate>
+  </FleckDef>
+
+  <!-- ========== 痛楚嫁接：裂纹 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_PainCrack</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_PainCrack</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.70,0.70</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.40</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 痛楚嫁接：尖刺环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_PainRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_PainRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.3,2.3</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.50</fadeOutTime>
+    <growthRate>0.80</growthRate>
+  </FleckDef>
+
+  <!-- ========== 心理干预：柔波 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_MindRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_MindRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.25</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>1.20</fadeOutTime>
+    <growthRate>0.40</growthRate>
+  </FleckDef>
+
+  <!-- ========== 心理干预：安抚光点 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_MindCalm</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_MindCalm</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.30,0.30</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.55</solidTime>
+    <fadeOutTime>0.90</fadeOutTime>
+    <growthRate>-0.10</growthRate>
+  </FleckDef>
+
+  <!-- ========== 朽壤催生：嫩芽 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Sprout</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Sprout</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.55,0.55</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.60</solidTime>
+    <fadeOutTime>0.80</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 朽壤催生：腐土波纹 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_DecayRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_DecayRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.7,2.7</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.18</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>1.10</fadeOutTime>
+    <growthRate>0.50</growthRate>
+  </FleckDef>
+
+  <!-- ========== 致命锁定：准星 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Crosshair</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Crosshair</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.70,0.70</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.40</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 致命锁定：收缩目标环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_TargetRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_TargetRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.6,2.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.40</solidTime>
+    <fadeOutTime>1.00</fadeOutTime>
+    <growthRate>-0.45</growthRate>
+  </FleckDef>
+
+  <!-- ========== 召唤商队：金币 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Coin</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Coin</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.45,0.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 召唤商队：车轮环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_CaravanRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_CaravanRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.5,2.5</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.35</solidTime>
+    <fadeOutTime>0.95</fadeOutTime>
+    <growthRate>1.15</growthRate>
+  </FleckDef>
+
+  <!-- ========== 战意激发：刀锋 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_Blade</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_Blade</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>0.85,0.85</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>0.45</fadeOutTime>
+  </FleckDef>
+
+  <!-- ========== 战意激发：战意环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_WarRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_WarRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.5,2.5</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>0.30</solidTime>
+    <fadeOutTime>0.85</fadeOutTime>
+    <growthRate>1.25</growthRate>
+  </FleckDef>
+
+  <!-- ========== 严刑拷打：鞭痕环 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_ScourgeRing</defName>
+    <fleckSystemClass>FleckSystemStatic</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_ScourgeRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.3,2.3</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.15</fadeInTime>
+    <solidTime>0.45</solidTime>
+    <fadeOutTime>1.10</fadeOutTime>
+    <growthRate>0.65</growthRate>
+  </FleckDef>
+
+  <!-- ========== 严刑拷打：血珠 ========== -->
+  <FleckDef>
+    <defName>QING_Fleck_BloodSpark</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <graphicData>
+      <texPath>QingEffects/QING_BloodSpark</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.40,0.40</drawSize>
+    </graphicData>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+  </FleckDef>
+
+</Defs>

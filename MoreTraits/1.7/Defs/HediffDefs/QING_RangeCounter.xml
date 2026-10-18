@@ -323,7 +323,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_AllyGuard</defName>
 		<label>同袍·援护</label>
-		<description>身旁每多一位并肩作战的同伴，[PAWN_nameDef]的攻势便更凌厉一分。[PAWN_pronoun]始终记得，自己从不是孤军奋战。</description>
+		<description>身旁每多一位并肩作战的同伴，{PAWN_nameDef}的攻势便更凌厉一分。{PAWN_pronoun}始终记得，自己从不是孤军奋战。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.6, 0.85, 1.0)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -377,7 +377,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Phalanx</defName>
 		<label>军阵·号令</label>
-		<description>当身边聚拢的同伴达到八人，[PAWN_nameDef]便能感受到整支军阵的呼吸与节奏。[PAWN_pronoun]的每一次出手，都与军阵同频。</description>
+		<description>当身边聚拢的同伴达到八人，{PAWN_nameDef}便能感受到整支军阵的呼吸与节奏。{PAWN_pronoun}的每一次出手，都与军阵同频。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.8, 0.9, 0.5)</defaultLabelColor>
 		<isBad>false</isBad>

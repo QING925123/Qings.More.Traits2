@@ -204,7 +204,7 @@
 		<degreeDatas>
 			<li>
 				<label>擐甲执锐</label>
-				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt; - 「免疫」 失血状态。（不代表不会流血）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在钢铁角斗场中磨砺技艺，{PAWN_possessive}能穿着动力装甲做出杂耍演员般灵巧的战术动作。从部落石斧到等离子剑，任何近战武器在{PAWN_pronoun}手中都能化作死亡的舞蹈。\n\n&lt;color=#00FF00&gt; - 「免疫」失血状态。（不代表不会流血）&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.35</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->

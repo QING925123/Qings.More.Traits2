@@ -41,6 +41,8 @@
 		</requiredWorkTags>
 		<conflictingTraits>
 			<li>QING_MQRC</li>
+			<li>QING_SCBQ</li>
+			<li>QING_QXH</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -81,6 +83,8 @@
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
+			<li>QING_KJDX</li>
+			<li>QING_XHJS</li>
 			<li>Immunity</li>
 		</conflictingTraits>
 	</TraitDef>
@@ -280,6 +284,10 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_KJDX</li>
+			<li>QING_FXZ</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WSHD</defName>
@@ -302,6 +310,7 @@
 			<li>QING_JHSY</li>
 			<li>QING_KRSY</li>
 			<li>QING_ZRTH</li>
+			<li>QING_SHZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -340,7 +349,7 @@
 		<degreeDatas>
 			<li>
 				<label>空间失调</label>
-				<description>[PAWN_nameDef]存在一种罕见的神经性空间感知失调。[PAWN_pronoun]难以准确判断中远距离目标的真实位置与动态关系，导致使用远程武器时校准严重偏差，有效射程大幅下降。</description>
+				<description>{PAWN_nameDef}存在一种罕见的神经性空间感知失调。{PAWN_pronoun}难以准确判断中远距离目标的真实位置与动态关系，导致使用远程武器时校准严重偏差，有效射程大幅下降。</description>
 				<statOffsets>
 					<QING_WeaponRangeFactor>-0.5</QING_WeaponRangeFactor>
 					<!-- 射程倍率 -->
@@ -364,7 +373,7 @@
 		<degreeDatas>
 			<li>
 				<label>手术恐惧</label>
-				<description>[PAWN_nameDef]刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——[PAWN_pronoun]是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让[PAWN_pronoun]瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 对手术与治疗感到恐惧&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 对手术与治疗感到恐惧&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -373,7 +382,7 @@
 		<degreeDatas>
 			<li>
 				<label>笨拙</label>
-				<description>[PAWN_nameDef]学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。不是不努力，是脑子记不住——信息进去就像进了漏水的桶，存不下多少。</description>
+				<description>{PAWN_nameDef}学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。不是不努力，是脑子记不住——信息进去就像进了漏水的桶，存不下多少。</description>
 				<statOffsets>
 					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
@@ -386,7 +395,7 @@
 		<degreeDatas>
 			<li>
 				<label>创伤应激</label>
-				<description>[PAWN_nameDef]经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。\n\n&lt;color=#00FF00&gt; - 战斗中有概率恐慌&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。\n\n&lt;color=#00FF00&gt; - 战斗中有概率恐慌&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>0.1</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
@@ -408,7 +417,7 @@
 		<degreeDatas>
 			<li>
 				<label>胆小鬼</label>
-				<description>[PAWN_nameDef]一听到警报就腿软。平时还好，但一旦被征召去面对危险，[PAWN_pronoun]的双腿就开始不听使唤——跑不快，也跑不远。[PAWN_pronoun]自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt;【状态】\n -被征兆时腿软&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}一听到警报就腿软。平时还好，但一旦被征召去面对危险，{PAWN_pronoun}的双腿就开始不听使唤——跑不快，也跑不远。{PAWN_pronoun}自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt;【状态】\n -被征兆时腿软&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -426,7 +435,7 @@
 		<degreeDatas>
 			<li>
 				<label>机械恐惧</label>
-				<description>[PAWN_nameDef]对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让[PAWN_possessive]心跳失控、手心冒汗。\n\n&lt;color=#00FF00&gt;【状态】\n - 附近有机械体时属性降低（15格）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让{PAWN_possessive}心跳失控、手心冒汗。\n\n&lt;color=#00FF00&gt;【状态】\n - 附近有机械体时属性降低（15格）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -444,7 +453,7 @@
 		<degreeDatas>
 			<li>
 				<label>盗窃癖</label>
-				<description>[PAWN_nameDef]的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，[PAWN_pronoun]的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈餐的钱。\n\n&lt;color=#00FF00&gt; - 时不时的盗窃殖民地的钱财&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，{PAWN_pronoun}的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈餐的钱。\n\n&lt;color=#00FF00&gt; - 时不时的盗窃殖民地的钱财&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -453,7 +462,7 @@
 		<degreeDatas>
 			<li>
 				<label>餐桌礼仪</label>
-				<description>[PAWN_nameDef]对"在哪里吃饭"这件事有着近乎偏执的讲究。[PAWN_pronoun]无法忍受蹲在地上、靠在墙边或是站在冷风里解决一顿饭——那不是在进食，那是在苟活。一张干净的桌子、一把稳当的椅子，才是[PAWN_pronoun]认为一个人应当保有的最低尊严。\n\n&lt;color=#00FF00&gt; - 不在餐桌吃饭情绪减益翻五倍&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对"在哪里吃饭"这件事有着近乎偏执的讲究。{PAWN_pronoun}无法忍受蹲在地上、靠在墙边或是站在冷风里解决一顿饭——那不是在进食，那是在苟活。一张干净的桌子、一把稳当的椅子，才是{PAWN_pronoun}认为一个人应当保有的最低尊严。\n\n&lt;color=#00FF00&gt; - 不在餐桌吃饭情绪减益翻五倍&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -473,7 +482,7 @@
 		<degreeDatas>
 			<li>
 				<label>易碎</label>
-				<description>[PAWN_nameDef]从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让[PAWN_pronoun]感到莫大的痛苦，只有在安全的地方才能让[PAWN_pronoun]安心。\n\n&lt;color=#00FF00&gt;【状态】\n -「最小限伤」3&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让{PAWN_pronoun}感到莫大的痛苦，只有在安全的地方才能让{PAWN_pronoun}安心。\n\n&lt;color=#00FF00&gt;【状态】\n -「最小限伤」3&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -496,7 +505,7 @@
 		<degreeDatas>
 			<li>
 				<label>弱智</label>
-				<description>[PAWN_nameDef]的脑袋像是实心的，知识灌进去大半会漏出来。读书看报对[PAWN_pronoun]来说是酷刑，算数更是一团乱麻。可[PAWN_pronoun]活得轻松，烦恼在[PAWN_possessive]脑子里待不住\n\n&lt;color=#00FF00&gt;【状态】\n - 痴呆&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脑袋像是实心的，知识灌进去大半会漏出来。读书看报对{PAWN_pronoun}来说是酷刑，算数更是一团乱麻。可{PAWN_pronoun}活得轻松，烦恼在{PAWN_possessive}脑子里待不住\n\n&lt;color=#00FF00&gt;【状态】\n - 痴呆&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>-0.3</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
@@ -520,7 +529,7 @@
 		<degreeDatas>
 			<li>
 				<label>惧水</label>
-				<description>[PAWN_nameDef]对水有一种说不清的抵触。溪流、浅滩、雨后的积水，只要水能没过脚踝，[PAWN_pronoun]的脚步就会立刻沉下来，宁可绕远路也不肯直接淌过去。被逼下水时，[PAWN_pronoun]会全程绷着肩膀，上岸以后还要很久才能缓过来。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对水有一种说不清的抵触。溪流、浅滩、雨后的积水，只要水能没过脚踝，{PAWN_pronoun}的脚步就会立刻沉下来，宁可绕远路也不肯直接淌过去。被逼下水时，{PAWN_pronoun}会全程绷着肩膀，上岸以后还要很久才能缓过来。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -546,7 +555,7 @@
 		<degreeDatas>
 			<li>
 				<label>火焰恐惧</label>
-				<description>[PAWN_nameDef]对火焰的恐惧刻在骨子里。哪怕只是远处跳动的火苗，也足以让[PAWN_pronoun]的瞳孔紧缩、呼吸急促。那不单是害怕被烧伤，而是一种无法用理性说服的战栗——火光让[PAWN_pronoun]变回了某个更古老的、只会逃跑的自己。\n\n&lt;color=#00FF00&gt; - 视线内约20格出现火焰时，有概率陷入恐慌&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对火焰的恐惧刻在骨子里。哪怕只是远处跳动的火苗，也足以让{PAWN_pronoun}的瞳孔紧缩、呼吸急促。那不单是害怕被烧伤，而是一种无法用理性说服的战栗——火光让{PAWN_pronoun}变回了某个更古老的、只会逃跑的自己。\n\n&lt;color=#00FF00&gt; - 视线内约20格出现火焰时，有概率陷入恐慌&lt;/color&gt;</description>
 				<forcedMentalState>QING_FireFearPanic</forcedMentalState>
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
@@ -559,7 +568,7 @@
 		<degreeDatas>
 			<li>
 				<label>幽闭恐惧</label>
-				<description>[PAWN_nameDef]无法忍受狭小封闭的空间。墙壁每向内逼近一分，[PAWN_possessive]心跳就快一拍，直到整个房间仿佛都在收缩、挤压，把[PAWN_pronoun]挤得喘不过气来。\n\n&lt;color=#00FF00&gt; - 身处30格以内的封闭房间时，有概率陷入恐慌\n - 判定条件：四面围合、完全有屋顶，且房间格数不超过30格&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}无法忍受狭小封闭的空间。墙壁每向内逼近一分，{PAWN_possessive}心跳就快一拍，直到整个房间仿佛都在收缩、挤压，把{PAWN_pronoun}挤得喘不过气来。\n\n&lt;color=#00FF00&gt; - 身处30格以内的封闭房间时，有概率陷入恐慌\n - 判定条件：四面围合、完全有屋顶，且房间格数不超过30格&lt;/color&gt;</description>
 				<forcedMentalState>QING_ConfinementPanic</forcedMentalState>
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>

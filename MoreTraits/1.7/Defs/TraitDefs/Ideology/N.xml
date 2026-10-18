@@ -48,7 +48,7 @@
 		<degreeDatas>
 			<li>
 				<label>幸运儿</label>
-				<description>[PAWN_nameDef]就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在[PAWN_nameDef]身上了。\n\n&lt;color=#00FF00&gt; - 「仪轨」获得200白银&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}就是那种走在路上会被钱绊倒的人。无论参加什么活动都能在散场后神奇的捡到钱，也许运气这种东西，天生就长在{PAWN_nameDef}身上了。\n\n&lt;color=#00FF00&gt; - 「仪轨」获得200白银&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>1</PawnBeauty>
 					<!--魅力-->
@@ -92,5 +92,10 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SJ</li>
+		</conflictingTraits>
 	</TraitDef>
 </Defs>
