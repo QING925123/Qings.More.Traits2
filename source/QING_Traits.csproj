@@ -31,7 +31,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <LangVersion>12.0</LangVersion>
+    <!--
+      语言版本 = 14.0（C# 14，随 net10.0 而来）。
+      net10.0 的 Roslyn 默认语言版本即 14；此前钉在 12.0 只是迁移期的保守选择。
+      可以放心升到 14 的前提：1.6 分支的 DLL 已冻结、不再重编（本工程由 1.6/1.7 共用，
+      若哪天必须重编 1.6，需先把本行改回 12.0，否则 C# 13/14 语法会编不过 1.6 的旧运行时）。
+      可用上的新东西：field 上下文关键字、extension 成员、params ReadOnlySpan<T>、无锁 lock 等。
+    -->
+    <LangVersion>14.0</LangVersion>
     <OutputType>Library</OutputType>
     <RootNamespace>QING_Traits</RootNamespace>
     <AssemblyName>QING_Traits</AssemblyName>
@@ -321,10 +328,7 @@
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Hediffs 健康状态 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffBase_通用健康状态基类.cs" />
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffStateMachine_状态机健康状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffWithDynamicTrigger_动态触发器包装器.cs" />
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\HediffWithProgress_带进度的健康状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_Level_可堆叠层级健康状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_SeverityContinuous_严重度连续状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\LevelStageFormulaApplier_层级公式生成器.cs" />

@@ -58,17 +58,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_ShieldRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_ShieldShard</fleckDef>
         <burstCount>1</burstCount>
@@ -157,17 +147,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_HolyRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_HolyGlyph</fleckDef>
         <burstCount>1</burstCount>
@@ -256,17 +236,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Heart</fleckDef>
         <burstCount>1</burstCount>
@@ -355,17 +325,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPWave</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>37</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_EMPArc</fleckDef>
         <burstCount>1</burstCount>
@@ -454,17 +414,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Gear</fleckDef>
         <burstCount>1</burstCount>
@@ -553,17 +503,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_NatureRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>375</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_GreenMote</fleckDef>
         <burstCount>1</burstCount>
@@ -652,17 +592,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_GeneRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -751,17 +681,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_OverheatRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>37</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_CraftSpark</fleckDef>
         <burstCount>1</burstCount>
@@ -850,17 +770,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_SpeedRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -949,17 +859,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_MirrorRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -1048,17 +948,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_ChewRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_FoodBit</fleckDef>
         <burstCount>1</burstCount>
@@ -1147,17 +1037,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_SpiritWoodRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>37</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Leaf</fleckDef>
         <burstCount>1</burstCount>
@@ -1246,17 +1126,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_DiveRipple</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>450</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -1345,17 +1215,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_SightRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>75</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -1444,17 +1304,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_CalmRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_CalmBead</fleckDef>
         <burstCount>1</burstCount>
@@ -1543,17 +1393,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>60</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
@@ -1642,17 +1482,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_SacrificeRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>112</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
         <burstCount>1</burstCount>
@@ -1741,17 +1571,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_ClockRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>75</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_TimeShard</fleckDef>
         <burstCount>1</burstCount>
@@ -1840,17 +1660,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_PawRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>112</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_PawRing</fleckDef>
         <burstCount>1</burstCount>
@@ -1939,17 +1749,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_DataGrid</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_DataBit</fleckDef>
         <burstCount>1</burstCount>
@@ -2038,17 +1838,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_BloodDrop</fleckDef>
         <burstCount>1</burstCount>
@@ -2137,17 +1927,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_PainRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_PainCrack</fleckDef>
         <burstCount>1</burstCount>
@@ -2236,17 +2016,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_MindRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>37</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_MindCalm</fleckDef>
         <burstCount>1</burstCount>
@@ -2335,17 +2105,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_DecayRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Sprout</fleckDef>
         <burstCount>1</burstCount>
@@ -2434,17 +2194,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_TargetRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>75</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Crosshair</fleckDef>
         <burstCount>1</burstCount>
@@ -2533,17 +2283,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_ScourgeRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>450</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_BloodSpark</fleckDef>
         <burstCount>1</burstCount>
@@ -2632,17 +2372,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_CaravanRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>37</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Coin</fleckDef>
         <burstCount>1</burstCount>
@@ -2731,17 +2461,7 @@
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_WarRing</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.90</chancePerTick>
-        <chancePeriodTicks>30</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.45~0.75</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
-      <li>
+            <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Blade</fleckDef>
         <burstCount>1</burstCount>
