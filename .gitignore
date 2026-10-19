@@ -52,3 +52,7 @@ build_errors.txt
 
 # 本地排查产物（特性速查表站点、临时快照），不纳入版本库
 /其他/
+
+# 编译产物（DLL 由源码构建，不入版本库）
+/MoreTraits/1.7/Assemblies/*.dll
+/MoreTraits/1.6/Assemblies/*.dll
