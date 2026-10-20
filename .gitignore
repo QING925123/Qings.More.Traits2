@@ -53,6 +53,13 @@ build_errors.txt
 # 本地排查产物（特性速查表站点、临时快照），不纳入版本库
 /其他/
 
-# 编译产物（DLL 由源码构建，不入版本库）
+# 编译产物
+# 1.7 的 Assembly 由源码构建，不入版本库
 /MoreTraits/1.7/Assemblies/*.dll
-/MoreTraits/1.6/Assemblies/*.dll
+# 1.6 分支已冻结、无法重编，程序集必须随包入库（此处刻意不写忽略规则）
+
+# Trae 技能目录（本地工作用，内含独立 git 仓库，不入版本库）
+TraeSkill/
+
+# 一次性备份（如 Fleck 着色器升级前的旧文件），仅本地留存
+tools/_backup/
