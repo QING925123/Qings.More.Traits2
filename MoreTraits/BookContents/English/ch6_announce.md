@@ -1,4 +1,4 @@
-# Update Announcements · v2.5
+# Update Announcements · v2.6
 
 ---
 
@@ -6,12 +6,12 @@
 
 | Item | Content |
 | :--- | :--- |
-| Version | v2.5 |
+| Version | v2.6 |
 | Game version | RimWorld 1.6+ |
 | Core dependency | Biotech |
 | Other DLC | Optional; integration content is enabled as needed |
 
-> This page lists the **full update content of the current version, v2.5**. It covers every change from v2.0 onward that is still in effect; entries that later versions superseded are no longer repeated.
+> This page lists the **full update content of the current version, v2.6**. It covers every change from v2.0 onward that is still in effect; entries that later versions superseded are no longer repeated.
 
 ---
 
@@ -105,7 +105,7 @@
 
 ## ◆ Carried-Over Updates (Still In Effect)
 
-The following entries come from v2.0 and are **still in effect in v2.5**, so they are kept here for reference:
+The following entries come from v2.0 and are **still in effect in v2.6**, so they are kept here for reference:
 
 ### Dependencies and Compatibility
 

@@ -15,7 +15,7 @@ RimWorld 特性合集类模组的正式开发工程。底层相对一代完全�
 | 作者 | 青茗 |
 | 支持版本 | RimWorld 1.6、1.7（1.7 为当前开发目标） |
 | 工坊 ID | 3660313939 |
-| 当前内容版本 | 2.5（正文见 `MoreTraits/About/About.xml`） |
+| 当前内容版本 | 2.6（正文见 `MoreTraits/About/About.xml`） |
 | 必需依赖 | Harmony（`brrainz.harmony`） |
 | DLC | 生物科技（Biotech）是唯一的硬性依赖；皇权、文化、异象、奥德赛均可不加载，只是会失去相应的联动特性与机制 |
 

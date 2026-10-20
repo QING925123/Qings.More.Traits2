@@ -10,7 +10,7 @@
 | Mod 名 | 青的更多特性2【Qing's.More.Traits 2】 |
 | packageId | `Qing.More.Traits2` |
 | 工坊 PublishedFileId | `3660313939` |
-| 内容版本 | 2.5 |
+| 内容版本 | 2.6 |
 | 作者 | 青茗 |
 | 项目根 | `C:\Users\22594\Documents\trae_projects\青的更多特性【More Traits】`（含 `.git`） |
 | Mod 本体目录 | `<项目根>\MoreTraits` |
