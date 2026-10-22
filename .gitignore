@@ -63,3 +63,6 @@ TraeSkill/
 
 # 一次性备份（如 Fleck 着色器升级前的旧文件），仅本地留存
 tools/_backup/
+
+# dsh-ops 文件工具的占位锁文件（0 字节，写完未回收），不应进版本库
+**/.dsh-ops-*
