@@ -14,11 +14,29 @@ namespace QING_Traits
     public static class QuestTraitGrantUtility
     {
         /// <summary>
-        /// 构建稀有度池：取所有被等级系统识别、commonality &gt; 0、
-        /// 且稀有度不低于 minTier 的特性（minTier 到 UR 之间的全部档位）。
+        /// 构建稀有度池：优先取特性池 QING_Pool_Rarity_AtLeast_&lt;minTier&gt;，
+        /// 池不存在或被筛空时回退到「全库按稀有度逐档收集」的内置逻辑。
         /// </summary>
         public static List<TraitDef> BuildRarityPool(TraitRaritySystem.RarityType minTier)
         {
+            // ── 池优先 ─────────────────────────────────────────────────────
+            // 一档一池：QING_Pool_Rarity_AtLeast_B/N/R/SR/SSR/UR，池里用一个
+            // TraitPoolFilter_Rarity 的 <rarities> 把「该档及以上」列全。
+            // 与下面的硬编码逻辑筛选口径等价（同样走刷新率 > 0 + 同一份稀有度来源），
+            // 差别只在「谁说了算」：现在由 XML 里的池定义说了算，可以带标签、可以组合。
+            string poolKey = "QING_Pool_Rarity_AtLeast_" + minTier;
+            if (TraitPool.TraitPoolRegistry.GetPoolDef(poolKey) != null)
+            {
+                List<TraitDef> fromPool = TraitPool.TraitPoolUtility.GetTraitDefs(poolKey);
+                if (fromPool.Count > 0)
+                {
+                    return fromPool;
+                }
+
+                LogUtil.Warning($"[QING任务] 特性池 {poolKey} 为空（可能所有特性刷新率都被设为 0），回退到内置稀有度筛选。");
+            }
+
+            // ── 兜底：池不存在或被筛空时走原逻辑 ──────────────────────────
             // 仅纳入对「无性别」情况仍有出现概率的特性，排除性别专属/被禁用的特性
             List<TraitDef> allDefs = DefDatabase<TraitDef>.AllDefsListForReading
                 .Where(t => t.GetGenderSpecificCommonality(Gender.None) > 0)

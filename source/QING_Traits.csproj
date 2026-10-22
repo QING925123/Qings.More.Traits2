@@ -552,6 +552,8 @@
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Main_特性设置主方法.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Operations_特性设置操作.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Row_特性设置行绘制.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_TraitTags_标签管理页.cs" />
+    <Compile Include="6 Bootstrap 启动\Dialog_TraitTagEditor_特性标签编辑器.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- ShieldSystem 护盾系统 -->
@@ -618,6 +620,20 @@
     <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityExtension_稀有度扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitRarity 特性稀有度\TraitRarityDefCache_稀有度缓存.cs" />
 
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- TraitPool 特性池系统 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolDef_特性池定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitTagDef_特性标签定义.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolTagsExtension_标签扩展.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolFilter_筛选器基类.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolFilters_筛选器实现.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolRegistry_池注册表.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolQuery_池查询.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolPawnFit_适配闸门.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolUtility_池工具.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolUserTags_用户标签存储.cs" />
+
     <!-- ─────────────── 特性兼容标签（解锁来源） ─────────────── -->
     <Compile Include="3 TraitSystem 特性系统\CompatTag 兼容标签\CompatTagExtension_兼容标签扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\CompatTag 兼容标签\TraitCompatTagInjector_兼容标签注入.cs" />
@@ -661,6 +677,8 @@
     <!-- 书卷主题（暖色分支）：色板令牌 + 1.7 IWindowDrawing 自定义窗口绘制 -->
     <Compile Include="5 UI 界面\Common 通用\QingBookTheme_书卷主题令牌.cs" />
     <Compile Include="5 UI 界面\Common 通用\QingBookWindowDrawing_书卷窗口绘制.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingMailTheme_信封主题令牌.cs" />
+    <Compile Include="5 UI 界面\Common 通用\QingMailWindowDrawing_信封窗口绘制.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Gizmo_ShieldBar_护盾HUD.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Patch_ShieldRenderer_护盾渲染.cs" />
     <!-- 特性监视控制台 - 已标记角色的头顶图标绘制 -->

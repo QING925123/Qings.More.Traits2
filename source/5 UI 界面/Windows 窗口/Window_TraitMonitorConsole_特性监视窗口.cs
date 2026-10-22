@@ -62,6 +62,18 @@ namespace QING_Traits
         /// <summary>筛选栏高度</summary>
         private const float FilterBarHeight = 30f;
 
+        /// <summary>顶部标题栏高度（金属面板，含标题与快捷键两行）</summary>
+        private const float HeaderHeight = 52f;
+
+        /// <summary>标签栏高度（QingUITabs 标准高度，比原版按钮高 8px）</summary>
+        private const float TabBarHeight = 38f;
+
+        /// <summary>标签栏动画/悬停状态标识（本窗口专用，避开公共 BarId）</summary>
+        private const int TabBarIdMonitor = 0x7A51;
+
+        /// <summary>列表平滑滚动标识（本窗口专用）</summary>
+        private const int ScrollIdMonitor = 0x7A52;
+
         /// <summary>稀有度筛选按钮宽度</summary>
         private const float RarityButtonWidth = 28f;
 
@@ -200,16 +212,22 @@ namespace QING_Traits
         /// </summary>
         public override void PostClose()
         {
+            // 滚动位置属于临时 UI 状态：下次打开应从头开始，否则会停在上次的奇怪位置
+            QingUIScroll.Reset(ScrollIdMonitor);
             base.PostClose();
             confirmClearMarks = false;
         }
 
         public override void DoWindowContents(Rect inRect)
         {
+            // 整窗机箱底：深色金属面板 + 四角 L 角标。
+            // 原版窗口背景仍在外圈（Window.Margin 的 18px），所以看起来像"嵌在框里的机箱"。
+            QingUI.Panel(inRect);
+
             Map map = Find.CurrentMap;
             if (map == null)
             {
-                DrawEmptyState(inRect, "QING_TraitMonitorConsole_NoMap".Translate());
+                DrawConsoleEmptyState(inRect, "QING_TraitMonitorConsole_NoMap".Translate());
                 return;
             }
 
@@ -219,14 +237,15 @@ namespace QING_Traits
             PawnMarkVisualDrawer.GetOrCreate(map);
 
             // 顶部：标题 + 快捷键信息 + 编辑快捷键按钮
-            DrawHeader(inRect);
+            Rect headerRect = new(inRect.x + 8f, inRect.y + 6f, inRect.width - 16f, HeaderHeight);
+            DrawHeader(headerRect);
 
             // 标签栏
-            Rect tabRect = new(inRect.x, inRect.y + 58f, inRect.width, 30f);
+            Rect tabRect = new(headerRect.x, headerRect.yMax + 6f, headerRect.width, TabBarHeight);
             DrawTabBar(tabRect);
 
             // 筛选栏
-            Rect filterRect = new(inRect.x, tabRect.yMax + 4f, inRect.width, FilterBarHeight);
+            Rect filterRect = new(tabRect.x, tabRect.yMax + 4f, tabRect.width, FilterBarHeight);
             DrawFilterBar(filterRect);
 
             // 信号中断横幅：控制台被拆除 / 断电时，数据不再可信
@@ -242,7 +261,7 @@ namespace QING_Traits
             }
 
             // 列表区域（底部预留关闭按钮空间）
-            Rect listRect = new(inRect.x, contentTop, inRect.width, contentHeight);
+            Rect listRect = new(inRect.x + 8f, contentTop, inRect.width - 16f, contentHeight);
             DrawPawnList(listRect);
         }
 
@@ -290,26 +309,26 @@ namespace QING_Traits
                 }
             }
 
-            const float BannerHeight = 26f;
+            const float BannerHeight = 28f;
             Rect bannerRect = new(inRect.x, contentTop, inRect.width, BannerHeight);
-            Widgets.DrawBoxSolid(bannerRect, new Color(0.42f, 0.12f, 0.12f));
 
-            GameFont prevFont = Text.Font;
-            TextAnchor prevAnchor = Text.Anchor;
-            try
-            {
-                Text.Font = GameFont.Small;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(bannerRect.x + 8f, bannerRect.y, bannerRect.width - 16f, BannerHeight),
-                    destroyed
-                        ? "QING_TraitMonitorConsole_SignalLost".Translate()
-                        : "QING_TraitMonitorConsole_NoPowerBanner".Translate());
-            }
-            finally
-            {
-                Text.Font = prevFont;
-                Text.Anchor = prevAnchor;
-            }
+            // 警戒条：深红底 + 红描边 + 左侧呼吸闪烁条。
+            // 断电/被拆是必须抢注意力的状态，用一明一暗的呼吸比静态红块更容易被看见。
+            Widgets.DrawBoxSolidWithOutline(bannerRect,
+                new Color(0.30f, 0.08f, 0.08f, 0.95f),
+                QingUI.Alpha(QingTheme.Danger, 0.75f), 1);
+
+            float pulse = QingUIAnim.Breath(1.1f, 0.35f, 1f);
+            Widgets.DrawBoxSolid(
+                new Rect(bannerRect.x + 2f, bannerRect.y + 2f, 4f, bannerRect.height - 4f),
+                QingUI.Alpha(QingTheme.Danger, pulse));
+
+            string bannerText = destroyed
+                ? "QING_TraitMonitorConsole_SignalLost".Translate()
+                : "QING_TraitMonitorConsole_NoPowerBanner".Translate();
+            QingUI.Label(
+                new Rect(bannerRect.x + 14f, bannerRect.y, bannerRect.width - 20f, bannerRect.height),
+                $"⚠  {bannerText}", QingTheme.Warning, GameFont.Small, TextAnchor.MiddleLeft);
 
             contentTop += BannerHeight + 4f;
             contentHeight -= BannerHeight + 4f;
@@ -321,43 +340,44 @@ namespace QING_Traits
         #region 顶部标题与快捷键
 
         /// <summary>绘制顶部标题栏：标题、快捷键显示、编辑快捷键按钮</summary>
-        private void DrawHeader(Rect inRect)
+        private void DrawHeader(Rect headerRect)
         {
-            Rect headerRect = new(inRect.x, inRect.y, inRect.width, 52f);
-            Widgets.DrawMenuSection(headerRect);
+            // 金属面板 + 激活描边：头部是整窗的状态栏，用最高视觉强度
+            QingUI.Panel(headerRect, corners: true, active: true);
 
             GameComponent_PawnMark markManager = GameComponent_PawnMark.Get();
             int markCount = markManager?.Count ?? 0;
 
-            // 标题（附带标记数量，便于一眼确认标记规模）
-            string title = markCount > 0
-                ? $"{WindowTitle}  {"QING_TraitMonitorConsole_MarkCount".Translate(markCount)}"
-                : WindowTitle;
+            // 左侧 3px 青色数据条：给标题一个「信号在线」的锚点
+            Widgets.DrawBoxSolid(
+                new Rect(headerRect.x + QingTheme.GapM, headerRect.y + 13f,
+                    QingTheme.AccentBarW, 26f),
+                QingTheme.AccentCyan);
 
-            GameFont prevFont = Text.Font;
-            TextAnchor prevAnchor = Text.Anchor;
-            try
+            float textX = headerRect.x + QingTheme.GapM + QingTheme.AccentBarW + QingTheme.GapM;
+            // 右侧给两个按钮预留 292px（96 + 6 间距 + 180 + 边距）
+            float textWidth = Mathf.Max(80f, headerRect.width - 340f);
+
+            QingUI.Label(new Rect(textX, headerRect.y + 6f, textWidth, 26f),
+                WindowTitle, QingTheme.AccentCyan, GameFont.Medium, TextAnchor.MiddleLeft);
+
+            // 标记数量：琥珀小胶囊，只在有标记时出现，与行内 ★ 呼应
+            if (markCount > 0)
             {
-                Text.Font = GameFont.Medium;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(headerRect.x + 10f, headerRect.y + 2f, headerRect.width - 300f, 26f), title);
-
-                // 当前快捷键（走静态缓存，不再每帧查 DefDatabase）
-                KeyBindingDef hotkey = GetHotkeyDef();
-                string hotkeyText = hotkey != null && hotkey.MainKey != KeyCode.None ? hotkey.MainKeyLabel : "-";
-
-                Text.Font = GameFont.Tiny;
-                GUI.color = Color.gray;
-                Widgets.Label(new Rect(headerRect.x + 12f, headerRect.y + 28f, headerRect.width - 300f, 20f),
-                    "QING_TraitMonitorConsole_HotkeyLabel".Translate(hotkeyText));
-                GUI.color = Color.white;
+                string markText = "QING_TraitMonitorConsole_MarkCount".Translate(markCount);
+                float pillWidth = Mathf.Min(140f, Text.CalcSize(markText).x + 18f);
+                Rect pillRect = new(textX + textWidth - pillWidth - 4f, headerRect.y + 11f, pillWidth, 20f);
+                Widgets.DrawBoxSolidWithOutline(pillRect,
+                    QingUI.Alpha(QingTheme.AccentAmber, 0.16f),
+                    QingUI.Alpha(QingTheme.AccentAmber, 0.8f), 1);
+                QingUI.Label(pillRect, markText, QingTheme.AccentAmber, GameFont.Tiny, TextAnchor.MiddleCenter);
             }
-            finally
-            {
-                Text.Font = prevFont;
-                Text.Anchor = prevAnchor;
-                GUI.color = Color.white;
-            }
+
+            // 当前快捷键（走静态缓存，不再每帧查 DefDatabase）
+            KeyBindingDef hotkey = GetHotkeyDef();
+            string hotkeyText = hotkey != null && hotkey.MainKey != KeyCode.None ? hotkey.MainKeyLabel : "-";
+            QingUI.Note(new Rect(textX, headerRect.y + 31f, textWidth, 18f),
+                "QING_TraitMonitorConsole_HotkeyLabel".Translate(hotkeyText));
 
             // 清空标记按钮：有标记时才显示，且需要二次确认
             float buttonX = headerRect.xMax - 290f;
@@ -368,7 +388,9 @@ namespace QING_Traits
                     ? "QING_TraitMonitorConsole_ClearMarksConfirm".Translate()
                     : "QING_TraitMonitorConsole_ClearMarks".Translate();
 
-                if (confirmClearMarks ? DrawDangerButton(clearRect, clearLabel) : Widgets.ButtonText(clearRect, clearLabel))
+                if (confirmClearMarks
+                        ? DrawDangerPlate(clearRect, clearLabel)
+                        : QingUIControls.Button(clearRect, clearLabel))
                 {
                     if (confirmClearMarks)
                     {
@@ -390,11 +412,15 @@ namespace QING_Traits
             }
 
             // 编辑快捷键按钮 → 打开原版按键设置界面
-            Rect btnRect = new(buttonX, headerRect.y + 9f, 180f, 34f);
-            if (Widgets.ButtonText(btnRect, "QING_TraitMonitorConsole_EditHotkey".Translate()))
+            if (QingUIControls.Button(new Rect(buttonX, headerRect.y + 9f, 180f, 34f),
+                    "QING_TraitMonitorConsole_EditHotkey".Translate()))
             {
                 OpenHotkeyEditor();
             }
+
+            // 底部渐隐分隔：把头部与标签栏分层
+            QingUI.FadeLine(headerRect.x + QingTheme.GapM, headerRect.yMax - 1f,
+                headerRect.width - QingTheme.GapM * 2f, QingUI.Alpha(QingTheme.AccentCyan, 0.35f));
         }
 
         /// <summary>取快捷键定义（静态缓存 + KeyPrefs 兜底），失败返回 null 而非抛异常</summary>
@@ -422,37 +448,41 @@ namespace QING_Traits
         #region 标签栏
 
         /// <summary>绘制三个标签按钮</summary>
+        /// <summary>标签文字缓存：只在首次绘制时翻译一次，避免每帧新建数组</summary>
+        private static string[] cachedTabLabels;
+
         private void DrawTabBar(Rect rect)
         {
-            string[] labels =
+            cachedTabLabels ??=
             [
                 "QING_TraitMonitorConsole_Tab_Colonists".Translate(),
                 "QING_TraitMonitorConsole_Tab_Enemies".Translate(),
                 "QING_TraitMonitorConsole_Tab_Visitors".Translate()
             ];
 
-            float tabWidth = rect.width / labels.Length;
-            for (int i = 0; i < labels.Length; i++)
+            // QingUITabs：等宽分段 + 选中态底部青条 + 悬停提亮 + 滑动过渡
+            int clicked = QingUITabs.Draw(rect, cachedTabLabels, currentTab, TabBarIdMonitor);
+            if (clicked >= 0 && clicked != currentTab)
             {
-                Rect tabRect = new(rect.x + i * tabWidth, rect.y, tabWidth, rect.height);
-
-                if (i == currentTab)
-                {
-                    Widgets.DrawBoxSolid(tabRect, new Color(0.3f, 0.15f, 0.15f));
-                }
-
-                if (Widgets.ButtonText(tabRect, labels[i]) && i != currentTab)
-                {
-                    currentTab = i;
-                    scrollPosition = Vector2.zero;
-                    MarkDataDirty(); // 切页立即重扫，不再靠「负帧号」触发
-                }
-
-                if (i == currentTab)
-                {
-                    Widgets.DrawBox(tabRect, 1);
-                }
+                currentTab = clicked;
+                scrollPosition = Vector2.zero;
+                QingUIScroll.Reset(ScrollIdMonitor);
+                MarkDataDirty(); // 切页立即重扫，不再靠「负帧号」触发
             }
+        }
+
+        /// <summary>
+        /// 危险操作按钮（自绘）：常态与普通按钮同形，二次确认时描边与文字转红。
+        /// QingUIControls.Button 没有危险色变体，这里单开一个，避免借用基类的灰皮版本。
+        /// </summary>
+        private static bool DrawDangerPlate(Rect rect, string label)
+        {
+            bool hover = Mouse.IsOver(rect);
+            Widgets.DrawBoxSolidWithOutline(rect,
+                QingUI.Alpha(QingTheme.Danger, hover ? 0.22f : 0.14f),
+                hover ? QingTheme.Danger : QingUI.Alpha(QingTheme.Danger, 0.7f), 1);
+            QingUI.Label(rect, label, QingTheme.Danger, GameFont.Small, TextAnchor.MiddleCenter);
+            return Widgets.ButtonInvisible(rect);
         }
 
         #endregion
@@ -465,8 +495,9 @@ namespace QING_Traits
         /// </summary>
         private void DrawFilterBar(Rect rect)
         {
-            Widgets.DrawMenuSection(rect);
-            Rect inner = rect.ContractedBy(4f);
+            // 平铺面板：筛选栏是一条「控制带」，不用九宫格避免与头部争夺注意力
+            QingUI.Panel(rect, corners: false);
+            Rect inner = new(rect.x + 6f, rect.y + 3f, rect.width - 12f, rect.height - 6f);
 
             GameFont prevFont = Text.Font;
             Color prevColor = GUI.color;
@@ -524,7 +555,7 @@ namespace QING_Traits
                     ? "QING_TraitMonitorConsole_Sort_Name".Translate()
                     : "QING_TraitMonitorConsole_Sort_Rarity".Translate();
 
-                if (Widgets.ButtonText(new Rect(x, inner.y, 64f, btnHeight), sortLabel))
+                if (QingUIControls.Button(new Rect(x, inner.y, 64f, btnHeight), sortLabel))
                 {
                     sortMode = sortMode == SortMode.Name ? SortMode.Rarity : SortMode.Name;
                     MarkDataDirty();
@@ -539,8 +570,13 @@ namespace QING_Traits
                 }
 
                 Rect searchRect = new(x, inner.y, searchWidth, btnHeight);
+                // 原版 TextField 外面套一层细框：硬改原版 GUIStyle 风险不划算，
+                // 套框既统一了视觉，又不动原版控件的内部实现。
+                QingUI.Panel(searchRect, corners: false);
+                Rect fieldRect = new(searchRect.x + 2f, searchRect.y + 2f,
+                    searchRect.width - 4f, searchRect.height - 4f);
                 string prevSearch = searchText;
-                searchText = Widgets.TextField(searchRect, searchText ?? string.Empty);
+                searchText = Widgets.TextField(fieldRect, searchText ?? string.Empty);
                 if (!string.Equals(searchText, prevSearch, StringComparison.Ordinal))
                 {
                     MarkDataDirty();
@@ -549,13 +585,9 @@ namespace QING_Traits
                 // 占位提示：搜索为空时显示，纯视觉提示不参与命中
                 if (string.IsNullOrEmpty(searchText))
                 {
-                    TextAnchor prevAnchor = Text.Anchor;
-                    Text.Anchor = TextAnchor.MiddleLeft;
-                    GUI.color = new Color(0.55f, 0.55f, 0.6f);
-                    Widgets.Label(new Rect(searchRect.x + 4f, searchRect.y, searchRect.width - 4f, searchRect.height),
-                        "QING_TraitMonitorConsole_SearchPlaceholder".Translate());
-                    GUI.color = prevColor;
-                    Text.Anchor = prevAnchor;
+                    QingUI.Label(new Rect(fieldRect.x + 2f, fieldRect.y, fieldRect.width - 4f, fieldRect.height),
+                        "QING_TraitMonitorConsole_SearchPlaceholder".Translate(),
+                        QingTheme.TextMuted, GameFont.Tiny, TextAnchor.MiddleLeft);
                 }
             }
             finally
@@ -565,21 +597,34 @@ namespace QING_Traits
             }
         }
 
-        /// <summary>绘制一个筛选开关按钮：激活时用主题色填充，未激活时用暗灰</summary>
+        /// <summary>
+        /// 筛选开关（自绘药丸）：激活时以该稀有度色做底与描边，未激活只留暗底灰字。
+        /// 六个稀有度等级因此变成六颗不同颜色的「指示灯」，比彩色文字更好扫读。
+        /// </summary>
         private static bool DrawFilterToggle(Rect rect, string label, bool active, Color activeColor)
         {
-            Color prevColor = GUI.color;
-            try
+            bool hover = Mouse.IsOver(rect);
+
+            Color bg = active
+                ? QingUI.Alpha(activeColor, hover ? 0.30f : 0.22f)
+                : (hover ? QingTheme.PanelBgAlt : QingTheme.CardBg);
+            Color border = active
+                ? QingUI.Alpha(activeColor, 0.9f)
+                : QingUI.Alpha(QingTheme.BorderDim, hover ? 0.8f : 0.45f);
+
+            Widgets.DrawBoxSolidWithOutline(rect, bg, border, 1);
+
+            // 激活态：顶部 2px 色条 —— 一颗点亮的指示灯
+            if (active)
             {
-                GUI.color = active ? activeColor : new Color(0.32f, 0.3f, 0.36f);
-                bool clicked = Widgets.ButtonText(rect, label);
-                GUI.color = Color.white;
-                return clicked;
+                Widgets.DrawBoxSolid(new Rect(rect.x, rect.y, rect.width, 2f), activeColor);
             }
-            finally
-            {
-                GUI.color = prevColor;
-            }
+
+            QingUI.Label(rect, label,
+                active ? activeColor : (hover ? QingTheme.TextMain : QingTheme.TextDim),
+                GameFont.Tiny, TextAnchor.MiddleCenter);
+
+            return Widgets.ButtonInvisible(rect);
         }
 
         #endregion
@@ -919,14 +964,14 @@ namespace QING_Traits
         /// <summary>绘制当前标签页的角色列表</summary>
         private void DrawPawnList(Rect rect)
         {
-            Widgets.DrawMenuSection(rect);
+            QingUI.Panel(rect);
             Rect inner = rect.ContractedBy(6f);
 
             if (cachedRows.Count == 0)
             {
                 // 区分「本来就没目标」与「被筛选条件筛空了」，避免玩家误以为是 bug
                 bool filtered = onlyMarked || rarityFilter != RarityFilterAll || !string.IsNullOrEmpty(searchText);
-                DrawEmptyState(inner, filtered
+                DrawConsoleEmptyState(inner, filtered
                     ? "QING_TraitMonitorConsole_NoMatch".Translate()
                     : "QING_TraitMonitorConsole_Empty".Translate());
                 return;
@@ -948,7 +993,9 @@ namespace QING_Traits
 
             Rect viewRect = new(0f, 0f, rowWidth, Mathf.Max(contentHeight, inner.height));
 
-            Widgets.BeginScrollView(inner, ref scrollPosition, viewRect);
+            // 平滑滚动：QingUIScroll.Begin 内部就是转发 Widgets.BeginScrollView，
+            // 视口裁切、滚动条、滚动位置语义完全一致，只是额外加了滚轮惯性与指数收敛。
+            QingUIScroll.Begin(inner, ref scrollPosition, viewRect, ScrollIdMonitor);
             try
             {
                 float y = 0f;
@@ -968,7 +1015,7 @@ namespace QING_Traits
             }
             finally
             {
-                Widgets.EndScrollView();
+                QingUIScroll.End();
             }
         }
 
@@ -1042,35 +1089,21 @@ namespace QING_Traits
             GameComponent_PawnMark markManager = GameComponent_PawnMark.Get();
             bool marked = markManager != null && markManager.IsMarked(pawn);
 
-            if (Mouse.IsOver(rowRect))
-            {
-                Widgets.DrawHighlight(rowRect);
-            }
+            // 卡片底：悬停时浮出青色描边与左侧竖条（RowCard 内部处理，不再调用原版 DrawHighlight）
+            bool hover = QingUI.RowCard(rowRect);
 
-            // 已标记行：左侧竖条 + 底色，和筛选栏的 ★ 呼应
+            // 已标记行：保留标记色竖条，外加一层 25% 透明外沿做「发光」感
             if (marked)
             {
-                Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y, 3f, rowRect.height), GameComponent_PawnMark.DefaultMarkColor);
+                Color markColor = GameComponent_PawnMark.DefaultMarkColor;
+                Widgets.DrawBoxSolid(new Rect(rowRect.x, rowRect.y, 3f, rowRect.height), markColor);
+                Widgets.DrawBoxSolid(new Rect(rowRect.x + 3f, rowRect.y, 2f, rowRect.height),
+                    QingUI.Alpha(markColor, 0.25f));
             }
 
-            // ── ⭐ 标记按钮 ──
+            // ── ⭐ 标记按钮（自绘小方牌）──
             Rect markRect = new(rowRect.xMax - MarkButtonSize - 2f, rowRect.y + 4f, MarkButtonSize, MarkButtonSize);
-            Color prevColor = GUI.color;
-            try
-            {
-                GUI.color = marked ? GameComponent_PawnMark.DefaultMarkColor : new Color(0.4f, 0.4f, 0.45f);
-                if (Widgets.ButtonText(markRect, "★"))
-                {
-                    markManager?.Toggle(pawn);
-                    MarkDataDirty();
-                }
-
-                GUI.color = prevColor;
-            }
-            finally
-            {
-                GUI.color = prevColor;
-            }
+            DrawMarkButton(markRect, marked, pawn);
 
             if (Mouse.IsOver(markRect))
             {
@@ -1085,28 +1118,22 @@ namespace QING_Traits
                 TraitRaritySystem.TraitRarityDef rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(row.rarity);
                 if (rarityDef != null)
                 {
+                    // 胶囊牌：底色取该稀有度色的 18%，同色描边 + 彩字 —— 一眼可扫读等级
                     Rect rarityRect = new(markRect.x - RarityTagWidth - 4f, rowRect.y + 6f, RarityTagWidth, NameHeight - 4f);
-                    TextAnchor prevAnchor = Text.Anchor;
-                    GameFont prevFont = Text.Font;
-                    try
-                    {
-                        Text.Font = GameFont.Tiny;
-                        Text.Anchor = TextAnchor.MiddleCenter;
-                        GUI.color = rarityDef.GetColor();
-                        Widgets.Label(rarityRect, rarityDef.label ?? row.rarity.ToString());
-                        GUI.color = prevColor;
-                    }
-                    finally
-                    {
-                        GUI.color = prevColor;
-                        Text.Anchor = prevAnchor;
-                        Text.Font = prevFont;
-                    }
+                    Color rarityColor = rarityDef.GetColor();
+
+                    Widgets.DrawBoxSolidWithOutline(rarityRect,
+                        QingUI.Alpha(rarityColor, 0.18f), QingUI.Alpha(rarityColor, 0.85f), 1);
+                    QingUI.Label(rarityRect.ContractedBy(1f), rarityDef.label ?? row.rarity.ToString(),
+                        rarityColor, GameFont.Tiny, TextAnchor.MiddleCenter);
                 }
             }
 
             // 头像：复用原版殖民者头像逻辑（PortraitsCache，自带缓存）
             Rect portraitRect = new(rowRect.x + 5f, rowRect.y + 5f, PortraitSize, PortraitSize);
+            // 先铺一层底 + 1px 青色取景框，头像本身仍走 PortraitsCache（原版缓存，零额外开销）
+            Widgets.DrawBoxSolidWithOutline(portraitRect.ExpandedBy(1f), QingTheme.CardBg,
+                QingUI.Alpha(QingTheme.AccentCyan, 0.3f), 1);
             GUI.DrawTexture(portraitRect, PortraitsCache.Get(pawn, new Vector2(PortraitSize, PortraitSize), Rot4.South));
 
             float textX = portraitRect.xMax + 10f;
@@ -1114,28 +1141,18 @@ namespace QING_Traits
                 ? rowRect.width - PortraitSize - 25f - MarkButtonSize - RarityTagWidth - 6f
                 : rowRect.width - PortraitSize - 25f - MarkButtonSize;
 
-            TextAnchor prevTextAnchor = Text.Anchor;
-            GameFont prevTextFont = Text.Font;
-            try
-            {
-                // 姓名（单行）：已标记的在名字前加星，即使竖条被滚动遮住也能认出
-                Rect nameRect = new(textX, rowRect.y + 4f, textWidth, NameHeight);
-                Text.Font = GameFont.Small;
-                Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(nameRect, marked ? $"★ {pawn.LabelShortCap}" : pawn.LabelShortCap);
+            // 姓名（单行）：已标记的在名字前加琥珀色星，即使竖条被滚动遮住也能认出
+            Rect nameRect = new(textX, rowRect.y + 4f, textWidth, NameHeight);
+            string nameText = marked
+                ? $"<color=#E6B34D>★</color> {pawn.LabelShortCap}"
+                : pawn.LabelShortCap;
+            QingUI.Label(nameRect, nameText, QingTheme.TextMain, GameFont.Small, TextAnchor.MiddleLeft);
 
-                // 特性列表：高度占满剩余空间（等于预算出的换行高度），多行文本不再被裁切
-                Rect traitRect = new(textX, nameRect.yMax, textWidth, rowRect.height - NameHeight - 8f);
-                Text.Font = GameFont.Tiny;
-                GUI.color = Color.gray;
-                Widgets.Label(traitRect, row.traitText);
-            }
-            finally
-            {
-                GUI.color = prevColor;
-                Text.Font = prevTextFont;
-                Text.Anchor = prevTextAnchor;
-            }
+            // 特性列表：高度占满剩余空间（等于预算出的换行高度），多行文本不再被裁切。
+            // 用 TextDim 而不是原来的纯灰：深色卡底上更贴金属主题；特性名自带的富文本颜色优先级更高，
+            // 不会被这里的基础色覆盖（这一点与信封窗口的米黄底相反，深底本来就更适合彩色标签）。
+            Rect traitRect = new(textX, nameRect.yMax, textWidth, rowRect.height - NameHeight - 8f);
+            QingUI.Label(traitRect, row.traitText, QingTheme.TextDim, GameFont.Tiny, TextAnchor.UpperLeft);
 
             // 整行点击：跳转定位并选中该角色（窗口保持打开，便于连续查看）
             // 注意放在按钮之后：按钮已消费自己的点击区域，这里用排除法避免误跳转
@@ -1145,6 +1162,60 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 标记按钮（自绘小方牌）：未标记＝暗底灰星，已标记＝标记色底 + 亮星 + 同色描边。
+        /// 点击后置脏，下一帧重建行数据（与原来 Widgets.ButtonText 版本行为一致）。
+        /// </summary>
+        private void DrawMarkButton(Rect rect, bool marked, Pawn pawn)
+        {
+            bool hover = Mouse.IsOver(rect);
+            Color markColor = GameComponent_PawnMark.DefaultMarkColor;
+
+            Color bg = marked
+                ? QingUI.Alpha(markColor, hover ? 0.34f : 0.22f)
+                : (hover ? QingTheme.PanelBgAlt : QingTheme.CardBg);
+            Color border = marked
+                ? QingUI.Alpha(markColor, 0.9f)
+                : QingUI.Alpha(QingTheme.BorderDim, hover ? 0.8f : 0.4f);
+
+            Widgets.DrawBoxSolidWithOutline(rect, bg, border, 1);
+
+            QingUI.Label(rect, "★",
+                marked ? markColor : (hover ? QingTheme.TextMain : QingTheme.TextMuted),
+                GameFont.Tiny, TextAnchor.MiddleCenter);
+
+            if (Widgets.ButtonInvisible(rect))
+            {
+                GameComponent_PawnMark markManager = GameComponent_PawnMark.Get();
+                markManager?.Toggle(pawn);
+                MarkDataDirty();
+            }
+        }
+
+        /// <summary>
+        /// 空状态（终端风格）：居中卡片 + 上下两道渐隐扫描线 + 静音灰字。
+        /// 基类那版是原版灰纸风格，与本窗口的金属底不搭，这里自绘一版。
+        /// </summary>
+        private static void DrawConsoleEmptyState(Rect area, string text)
+        {
+            if (area.width < 60f || area.height < 60f)
+            {
+                return;
+            }
+
+            const float boxWidth = 300f;
+            const float boxHeight = 56f;
+            Rect box = new(area.center.x - boxWidth / 2f, area.center.y - boxHeight / 2f, boxWidth, boxHeight);
+
+            Widgets.DrawBoxSolidWithOutline(box, QingTheme.CardBg,
+                QingUI.Alpha(QingTheme.BorderDim, 0.55f), 1);
+            QingUI.FadeLine(box.x + 12f, box.y + 9f, box.width - 24f,
+                QingUI.Alpha(QingTheme.AccentCyan, 0.18f));
+            QingUI.FadeLine(box.x + 12f, box.yMax - 10f, box.width - 24f,
+                QingUI.Alpha(QingTheme.AccentCyan, 0.18f));
+
+            QingUI.Label(box.ContractedBy(8f), text, QingTheme.TextMuted, GameFont.Small, TextAnchor.MiddleCenter);
+        }
         /// <summary>
         /// 拼接角色的特性文本（使用 LabelCap，沿用项目已做的特性染色）。
         /// 复用窗口级 StringBuilder，避免每行每次刷新都分配新实例。

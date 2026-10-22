@@ -1802,64 +1802,94 @@ namespace QING_Traits
             int count = Mathf.Max(1, reward.traitRandomCount);
             string salt = reward.traitRandomSalt.NullOrEmpty() ? "TraitRandom" : reward.traitRandomSalt;
 
+            // 池优先：配置了 traitRandomPoolKey 就交给特性池系统，
+            // 旧字段 traitRandomFromAll / traitRandomPool 退化为「交集」约束（见 BuildTraitRandomPoolFilter）
+            bool usePool = !reward.traitRandomPoolKey.NullOrEmpty();
+            Predicate<TraitPool.TraitPoolEntry> poolFilter = usePool
+                ? BuildTraitRandomPoolFilter(reward)
+                : null;
+
             for (int i = 0; i < count; i++)
             {
                 // 每轮都重建候选池：上一轮刚获得的特性必须立刻从池中剔除，否则会重复给予
-                List<TraitDef> candidates = BuildTraitRandomCandidates(reward, traitHolder);
+                Trait picked = null;
 
-                if (candidates.Count == 0)
+                if (usePool)
                 {
-                    // 无可用特性：提示并终止后续抽取（沿用原死境循环的反馈行为）
-                    Messages.Message(
-                        "QING_RewardMessage_TraitRandom_None".Translate(traitHolder.LabelShort),
+                    // ---- 池分支 ----
+                    // 池条目自带 (TraitDef, TraitDegreeData) 粒度，一次抽完，不再二次抽等级。
+                    // context 里拼上轮次 i：DrawTrait 内部会再拼 "_0"，若不拼轮次，多轮抽取会共用同一路随机序列。
+                    picked = TraitPool.TraitPoolQuery.DrawTrait(
                         traitHolder,
-                        MessageTypeDefOf.NeutralEvent
+                        reward.traitRandomPoolKey,
+                        reward.traitRandomFitMode,
+                        salt + "_" + i,
+                        0f,
+                        poolFilter
                     );
-                    return;
-                }
 
-                TraitDef pickedDef = MPSafeRandom.SelectFromList(candidates, traitHolder, salt, i);
-                if (pickedDef == null) continue;
-
-                int degree = 0;
-                string traitDisplayName = pickedDef.LabelCap;
-
-                if (pickedDef.degreeDatas != null && pickedDef.degreeDatas.Count > 0)
-                {
-                    // 等级只在 commonality > 0 的候选中抽取：commonality = 0 表示不参与自然生成的特殊等级
-                    List<TraitDegreeData> validDegreeDatas = pickedDef.degreeDatas.Where(d => d.commonality > 0f).ToList();
-
-                    if (validDegreeDatas.Count > 0)
+                    if (picked == null)
                     {
-                        // 等级抽取使用独立 context，避免与特性抽取共用同一路随机序列
-                        TraitDegreeData degreeData = MPSafeRandom.SelectFromList(validDegreeDatas, traitHolder, salt + "_Degree", i);
-                        degree = degreeData.degree;
-                        traitDisplayName = new Trait(pickedDef, degree).LabelCap;
+                        // 抽不到：区分「池本身抽空」与「角色已饱和」两种情况，方便排查配置
+                        LogUtil.Warning(
+                            $"[QING_Traits] 随机特性奖励的池 {reward.traitRandomPoolKey} 抽不出候选" +
+                            $"（池被筛空 / 在设置里被关闭 / 角色已拥有全部）: {traitHolder.LabelShort}"
+                        );
                     }
-                    // 所有等级 commonality 均为 0 时保留 degree = 0，仍然给予该特性（原实现行为）
                 }
+                else
+                {
+                    // ---- 旧分支：全库或显式候选列表，先抽 TraitDef 再抽 degree ----
+                    List<TraitDef> candidates = BuildTraitRandomCandidates(reward, traitHolder);
+
+                    if (candidates.Count == 0)
+                    {
+                        // 无可用特性：提示并终止后续抽取（沿用原死境循环的反馈行为）
+                        Messages.Message(
+                            "QING_RewardMessage_TraitRandom_None".Translate(traitHolder.LabelShort),
+                            traitHolder,
+                            MessageTypeDefOf.NeutralEvent
+                        );
+                        return;
+                    }
+
+                    TraitDef pickedDef = MPSafeRandom.SelectFromList(candidates, traitHolder, salt, i);
+                    int degree = 0;
+
+                    if (pickedDef != null && pickedDef.degreeDatas != null && pickedDef.degreeDatas.Count > 0)
+                    {
+                        // 等级只在 commonality > 0 的候选中抽取：commonality = 0 表示不参与自然生成的特殊等级
+                        List<TraitDegreeData> validDegreeDatas = pickedDef.degreeDatas.Where(d => d.commonality > 0f).ToList();
+
+                        if (validDegreeDatas.Count > 0)
+                        {
+                            // 等级抽取使用独立 context，避免与特性抽取共用同一路随机序列
+                            TraitDegreeData degreeData = MPSafeRandom.SelectFromList(validDegreeDatas, traitHolder, salt + "_Degree", i);
+                            degree = degreeData.degree;
+                        }
+                        // 所有等级 commonality 均为 0 时保留 degree = 0，仍然给予该特性（原实现行为）
+                    }
+
+                    if (pickedDef != null)
+                    {
+                        picked = new Trait(pickedDef, degree);
+                    }
+                }
+
+                if (picked == null) continue;
 
                 try
                 {
-                    Trait trait = new(pickedDef, degree);
-                    traitHolder.story.traits.GainTrait(trait, false);
+                    traitHolder.story.traits.GainTrait(picked, false);
 
                     // 与 ExecuteTraitGiveReward 保持一致：原版 TraitSet.GainTrait 不处理 skillGains 与 forcedPassions，
                     // 运行期通过奖励获得特性时必须手动补齐，否则特性标注的技能加成 / 热情不生效。
-                    TraitUtility.ApplySkillGainFromTrait(traitHolder, trait);
-                    ApplyForcedPassions(traitHolder, trait);
+                    TraitUtility.ApplySkillGainFromTrait(traitHolder, picked);
+                    ApplyForcedPassions(traitHolder, picked);
 
-                    Messages.Message(
-                        degree != 0
-                            ? "QING_RewardMessage_TraitRandom_GainedWithDegree".Translate(
-                                traitHolder.LabelShort, traitDisplayName, degree.ToString())
-                            : "QING_RewardMessage_TraitRandom_Gained".Translate(
-                                traitHolder.LabelShort, traitDisplayName),
-                        traitHolder,
-                        MessageTypeDefOf.NeutralEvent
-                    );
+                    AnnounceTraitGained(traitHolder, picked);
 
-                    LogUtil.Message($"[QING_Traits] 随机特性获得: {traitHolder.LabelShort} - {pickedDef.defName} (degree={degree})");
+                    LogUtil.Message($"[QING_Traits] 随机特性获得: {traitHolder.LabelShort} - {picked.def.defName} (degree={picked.Degree})");
                 }
                 catch (Exception ex)
                 {
@@ -1867,6 +1897,57 @@ namespace QING_Traits
                 }
             }
         }
+
+        /// <summary>
+        /// 输出「获得随机特性」的玩家消息，池分支与旧分支共用。
+        /// </summary>
+        private static void AnnounceTraitGained(Pawn traitHolder, Trait trait)
+        {
+            if (trait?.def == null) return;
+
+            string traitDisplayName = trait.LabelCap;
+            int degree = trait.Degree;
+
+            Messages.Message(
+                degree != 0
+                    ? "QING_RewardMessage_TraitRandom_GainedWithDegree".Translate(
+                        traitHolder.LabelShort, traitDisplayName, degree.ToString())
+                    : "QING_RewardMessage_TraitRandom_Gained".Translate(
+                        traitHolder.LabelShort, traitDisplayName),
+                traitHolder,
+                MessageTypeDefOf.NeutralEvent
+            );
+        }
+
+        /// <summary>
+        /// 构建「池 ∩ 旧字段」的交集过滤器。
+        /// </summary>
+        /// <remarks>
+        /// 【为什么是交集而不是覆盖】
+        /// 主人定案的语义：池决定范围上限，旧字段只能进一步收窄，不能放宽。
+        /// 这样历史 XML（只写了 traitRandomPool 白名单的奖励）在加上池 key 之后行为不会突变，
+        /// 而新配置只写池 key 时（旧字段为空）交集退化为「什么都不限制」，等于纯池抽取。
+        ///
+        /// 【traitRandomFromAll 的处理】
+        /// 该字段语义是「忽略 traitRandomPool、从全库随机」，因此它就是「不额外限制」，
+        /// 与 traitRandomPool 同时存在时以它为宽（与旧实现里 `fromAll || pool == null` 的短路顺序一致）。
+        /// </remarks>
+        private static Predicate<TraitPool.TraitPoolEntry> BuildTraitRandomPoolFilter(TraitRewardConfig reward)
+        {
+            // 旧字段为空 / 显式要求全库 → 不额外限制，池自身就是范围
+            // 下面读的旧字段带 [Obsolete]，兼容分支必须能编译，故关掉 CS0618。
+#pragma warning disable CS0618 // 类型或成员已过时
+            if (reward.traitRandomFromAll || reward.traitRandomPool == null || reward.traitRandomPool.Count == 0)
+            {
+                return null;
+            }
+
+            // 旧白名单非空 → 池里抽到的特性必须也在白名单中（逐条比对 TraitDef，不涉及 degree）
+            List<TraitDef> whitelist = reward.traitRandomPool;
+#pragma warning restore CS0618 // 类型或成员已过时
+            return entry => entry.def != null && whitelist.Contains(entry.def);
+        }
+
 
         /// <summary>
         /// 构建随机特性的候选池，应用配置的排除项与通用健全性规则。
@@ -1878,11 +1959,14 @@ namespace QING_Traits
         private static List<TraitDef> BuildTraitRandomCandidates(TraitRewardConfig reward, Pawn pawn)
         {
             // 候选来源：全库开关优先；否则使用显式配置的候选池
+            // 下面读的旧字段带 [Obsolete]，兼容分支必须能编译，故关掉 CS0618。
+#pragma warning disable CS0618 // 类型或成员已过时
             IEnumerable<TraitDef> source = (reward.traitRandomFromAll || reward.traitRandomPool == null || reward.traitRandomPool.Count == 0)
                 ? (IEnumerable<TraitDef>)DefDatabase<TraitDef>.AllDefsListForReading
                 : reward.traitRandomPool;
 
             List<string> excludeDefNames = reward.traitRandomExcludeDefNames;
+#pragma warning restore CS0618 // 类型或成员已过时
             bool excludeBlank = reward.traitRandomExcludeBlankTraits;
 
             return source.Where(t =>

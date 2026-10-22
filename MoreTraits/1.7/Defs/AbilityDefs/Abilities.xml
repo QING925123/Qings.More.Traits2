@@ -2127,30 +2127,12 @@
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 
-	<!-- ═══════════════════════════════════════════════════════════════ -->
-	<!-- 落雷（范例）：WeatherEvent 派生 + 分帧调度器                     -->
-	<!--                                                                -->
-	<!-- 这是「原版天气事件 + 自定义伤害」的最小可用范例。所有可调参数都 -->
-	<!-- 在 <modExtensions> 里，复制这段 XML 改参数就能得到落雷 / 雷暴 /   -->
-	<!-- 天罚 / 连锁闪电等一整族技能，不需要再写一行 C#。                 -->
-	<!--                                                                -->
-	<!-- 参数说明（QING_AbilityExtension_BoltStrike）：                  -->
-	<!--   boltCount        总雷数，1 = 单发同步落雷                      -->
-	<!--   intervalTicks    两道雷间隔（tick），14 ≈ 0.23 秒              -->
-	<!--   scatterRadius    后续落雷相对目标的散落半径（格），0 = 全中一点 -->
-	<!--   damageDef        额外伤害类型，留空 = 只保留原版火焰爆炸        -->
-	<!--   damageAmount     每道雷对每个目标的伤害量，&lt;=0 关闭额外伤害    -->
-	<!--   armorPenetration 额外伤害的护甲穿透                            -->
-	<!--   damageRadius     额外伤害作用半径（格），0 = 只打落点一格       -->
-	<!--   explosionRadius  原版火焰爆炸半径（格），0 = 不产生火焰爆炸     -->
-	<!--                                                                -->
-	<!-- 图标借用现成的电磁脉冲信号图，正式投产前可换成专门的雷电贴图。              -->
-	<!-- ═══════════════════════════════════════════════════════════════ -->
+
 	<QING_Traits.QING_AbilityDef>
-		<defName>QING_Ability_BoltStrikeSample</defName>
-		<label>落雷（范例）</label>
-		<description>向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成额外伤害。\n\n&lt;color=#00FF00&gt;【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成额外伤害&lt;/color&gt;</description>
-		<iconPath>UI/Abilities/Electromagnetic_pulse_signal</iconPath>
+		<defName>QING_Ability_LightningStrike</defName>
+		<label>雷击</label>
+		<description>向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成伤害。\n\n&lt;color=#00FF00&gt;【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成 9 点爆炸伤害&lt;/color&gt;</description>
+		<iconPath>UI/Abilities/LightningStrike</iconPath>
 		<!-- 敌对能力：对敌人使用，敌人也会用 -->
 		<hostile>true</hostile>
 		<!-- 施法者必须能进行暴力行为 -->
@@ -2158,13 +2140,15 @@
 		<!-- 圈选位置释放，radius 会自动写入 statBases.Ability_EffectRadius -->
 		<targetMode>AoE</targetMode>
 		<radius>3.9</radius>
-		<!-- 施法前摇：1 秒（自动写入 verbProperties.warmupTime） -->
-		<castTimeTicks>60</castTimeTicks>
-		<!-- 冷却：1 游戏天 -->
-		<cooldownTicksRange>60000</cooldownTicksRange>
+		<!-- 前摇法阵：地面雷环 + 电弧蓄力（没有 warmupEffecter 的话前摇期间一帧特效都不会出现） -->
+		<warmupEffecter>QING_Effecter_LightningWarmup</warmupEffecter>
+		<!-- 施法前摇：2 秒（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>120</castTimeTicks>
+		<!-- 冷却：3 游戏天 -->
+		<cooldownTicksRange>180000</cooldownTicksRange>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<warmupTime>1</warmupTime>
+			<warmupTime>2</warmupTime>
 			<range>30</range>
 			<!-- 雷从天上来，不需要视线 -->
 			<requireLineOfSight>false</requireLineOfSight>
@@ -2181,14 +2165,10 @@
 				<intervalTicks>14</intervalTicks>
 				<scatterRadius>3.4</scatterRadius>
 				<damageDef>Bomb</damageDef>
-				<damageAmount>18</damageAmount>
+				<damageAmount>9</damageAmount>
 				<armorPenetration>1.5</armorPenetration>
 				<damageRadius>1.9</damageRadius>
 				<explosionRadius>1.9</explosionRadius>
-			</li>
-			<!-- 起手雷声（原版音效，无需自制） -->
-			<li Class="QING_Traits.QING_AbilityExtension_Sound">
-				<soundDef>Thunder_OnMap</soundDef>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>

@@ -33,6 +33,12 @@
 	<QING_Settings_PriceMode_Off_Short>Price: Off</QING_Settings_PriceMode_Off_Short>
 	<QING_Settings_RarityMode_On_Short>Rarity: On</QING_Settings_RarityMode_On_Short>
 	<QING_Settings_RarityMode_Off_Short>Rarity: Off</QING_Settings_RarityMode_Off_Short>
+
+	<QING_Settings_EditMode_Chance>Chance</QING_Settings_EditMode_Chance>
+	<QING_Settings_EditMode_Level>Level</QING_Settings_EditMode_Level>
+	<QING_Settings_EditMode_Price>Price</QING_Settings_EditMode_Price>
+	<QING_Settings_EditMode_Color>Color</QING_Settings_EditMode_Color>
+	<QING_Settings_EditMode_Tooltip>Switch which column the trait list edits on the right.\nChance: spawn chance; Level: rarity tier; Price: market value offset; Color: display color.\nThese are mutually exclusive, so this is one radio group instead of three separate toggles.</QING_Settings_EditMode_Tooltip>
 	<QING_Settings_Btn_SetColor>Set Color</QING_Settings_Btn_SetColor>
 	<QING_Settings_Btn_CopyColor_Tooltip>Copy color-tagged trait name to clipboard\n(e.g., &lt;color=#FF0000&gt;Great Toughness&lt;/color&gt;)</QING_Settings_Btn_CopyColor_Tooltip>
 	<QING_Settings_Btn_PasteColor_Tooltip>Paste color code from clipboard.\n&lt;color=#88ff88&gt;(Click and drag to batch paste)&lt;/color&gt;</QING_Settings_Btn_PasteColor_Tooltip>
@@ -185,6 +191,13 @@
 	<QING_Settings_Task_Tooltip>Enable or disable this task.\nWhen disabled, the task will no longer be generated.</QING_Settings_Task_Tooltip>
 	<QING_Settings_Event_Tooltip>Enable or disable this event.\nWhen disabled, the event no longer fires at random; ongoing ones are unaffected.</QING_Settings_Event_Tooltip>
 	
+	<!-- 特性设置二级标签页 / Trait Settings Sub-Tabs -->
+	<QING_Settings_Traits_Tab_Traits>Trait List</QING_Settings_Traits_Tab_Traits>
+	<QING_Settings_Traits_Tab_Tags>Tag Management</QING_Settings_Traits_Tab_Tags>
+	<QING_Settings_PoolLabel>Pool: {0}</QING_Settings_PoolLabel>
+	<QING_Settings_PoolLabel_Tooltip>Filter the list by trait pool. Includes the unlimited pool, the rarity pools, and any tag pools you created yourself.</QING_Settings_PoolLabel_Tooltip>
+	<QING_Settings_PoolAll>All</QING_Settings_PoolAll>
+	
 	<!-- 特性通知设置 / Trait Notification Settings -->
 	<QING_Settings_Notification_Title>Trait Notification Settings</QING_Settings_Notification_Title>
 	<QING_Settings_DisableTraitNotifications_Tooltip>When enabled, trait messages including custom health and skill notifications will no longer appear.
@@ -226,6 +239,8 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_UI_ShowTraitSortButton_Tooltip>Show a sort mode toggle button next to the trait title in the character tab, supporting auto sort and free drag-and-drop sorting</QING_Settings_UI_ShowTraitSortButton_Tooltip>
 	<QING_Settings_UI_ShowCompatTags>Show Unlock Tags</QING_Settings_UI_ShowCompatTags>
 	<QING_Settings_UI_ShowCompatTags_Tooltip>Show an "Unlocked by: DLC / linked Mod" tag at the end of trait descriptions, indicating the required expansion content</QING_Settings_UI_ShowCompatTags_Tooltip>
+	<QING_Settings_UI_ShowTraitPoolTags>Show Trait Pool Tags</QING_Settings_UI_ShowTraitPoolTags>
+	<QING_Settings_UI_ShowTraitPoolTags_Tooltip>Append a "Trait pools: ..." line to the end of trait tooltips. The tags come from the built-in tag defs plus any tags you create yourself; turning this off only hides the line and does not affect any drawing logic</QING_Settings_UI_ShowTraitPoolTags_Tooltip>
 	<QING_Settings_UI_Animations>Interface Animations</QING_Settings_UI_Animations>
 	<QING_Settings_UI_Animations_Desc>When enabled, the settings window gains scan lines, breathing glows, sliding toggles and pulsing numbers (Ctrl+Shift+T toggles this at any time). Off by default: these effects are purely decorative, and keeping them off makes the window respond faster and avoids discomfort for players sensitive to motion.</QING_Settings_UI_Animations_Desc>
 	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, conflicting trait, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
@@ -253,6 +268,11 @@ When disabled, the following messages will no longer appear:
 
 	<!-- ========== Event Trigger Framework: common trait-choice prompt (shown in the 3-choice dialog only) ========== -->
 	<QING_Event_ChooseTraitPrompt>Choose one of the traits below — it will stay with {PAWN_nameDef} for the rest of their life.</QING_Event_ChooseTraitPrompt>
+
+	<!-- ========== Reward envelope: letter heading and button description ========== -->
+	<QING_Mail_Recipient>To: {PAWN_nameDef}</QING_Mail_Recipient>
+	<QING_Mail_Chosen>Selected</QING_Mail_Chosen>
+	<QING_Mail_ConfirmDesc>The letter is removed from your mailbox once you claim the reward.</QING_Mail_ConfirmDesc>
 	<!-- ========== Cache statistics panel ========== -->
 	<QING_Settings_Cache_Title>Cache Statistics</QING_Settings_Cache_Title>
 	<QING_Settings_Cache_RowStats>{0} entries　Hits {1}　Misses {2}　Hit rate {3}</QING_Settings_Cache_RowStats>

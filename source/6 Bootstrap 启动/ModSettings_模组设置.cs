@@ -78,6 +78,29 @@ namespace QING_Traits
         public bool RaritySettingEnabled = true; // 是否开启稀有度设置列（默认开启）
         public Dictionary<string, TraitRaritySystem.RarityType> CustomTraitRarities = []; // 存储用户设置的特性稀有度
 
+        /// <summary>
+        /// 特性池开关（池 defName → 是否启用）。
+        /// 只影响「抽取」不影响「展示」：关掉的池在设置界面里依然能看到内容，
+        /// 只是 TraitPoolQuery 不会再从它抽特性。缺省视为启用。
+        /// </summary>
+        public Dictionary<string, bool> TraitPoolStates = [];
+
+        /// <summary>
+        /// 玩家自定义标签（最多 3 个）。
+        /// </summary>
+        /// <remarks>
+        /// 存成 List + IExposable 而不是 Dictionary，是因为 Scribe_Collections 在 LookMode.Deep
+        /// 下对「值本身又是对象」的字典处理不够稳，而 List 每项自己 ExposeData 最不容易出事。
+        /// 运行期由 TraitPoolRegistry.ApplyUserTags() 包装成临时 QING_TraitTagDef 参与池计算。
+        /// </remarks>
+        public List<TraitPool.UserTraitTag> CustomTraitTags = [];
+
+        /// <summary>
+        /// 玩家手动给特性打上的标签（覆盖式写入，每个特性最多一条记录）。
+        /// 与 XML 里 QING_TraitTagDef.traitDefNames 的预置归属叠加生效。
+        /// </summary>
+        public List<TraitPool.TraitTagAssignment> TraitTagAssignments = [];
+
         // 颜色预设系统 (新增)
         public List<ColorPreset> ColorPresets = [];
 
@@ -110,6 +133,16 @@ namespace QING_Traits
         public bool showTraitSortButton = true;                // 是否显示角色界面特性排序按钮 (默认开启)
         public TraitSortMode traitSortMode = TraitSortMode.None; // 特性排序模式（不排序/等级由高到低/等级由低到高）
         public bool ShowTraitCompatTags = true;                // 是否显示「解锁于：DLC/联动Mod」标签 (默认开启)
+
+        /// <summary>
+        /// 是否在特性的原版悬停提示里追加「特性池：xxx」一行（默认开启）
+        /// </summary>
+        /// <remarks>
+        /// 特性池标签是注入式的：TraitDef 本身不带标签，标签记在 TraitPoolTagsExtension
+        /// 或 QING_TraitTagDef 上，由 TraitPoolRegistry 建索引后于显示时补一行。
+        /// 关掉它对任何抽取逻辑毫无影响，只是不再显示这一行。
+        /// </remarks>
+        public bool ShowTraitPoolTags = true;
 
         /// <summary>
         /// 设置界面动效开关（默认关闭）。
@@ -190,6 +223,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref showTraitSortButton, "showTraitSortButton", true);
             Scribe_Values.Look(ref traitSortMode, "traitSortMode", TraitSortMode.None);
             Scribe_Values.Look(ref ShowTraitCompatTags, "ShowTraitCompatTags", true);
+            Scribe_Values.Look(ref ShowTraitPoolTags, "ShowTraitPoolTags", true);
             Scribe_Values.Look(ref EnableUIAnimations, "EnableUIAnimations", false);
 
             // 染色覆盖设置序列化
@@ -245,6 +279,17 @@ namespace QING_Traits
             // 处理自定义特性稀有度序列化
             Scribe_Collections.Look(ref CustomTraitRarities, "CustomTraitRarities", LookMode.Value, LookMode.Value);
             CustomTraitRarities ??= [];
+
+            // 特性池开关（池 defName → 是否启用）
+            Scribe_Collections.Look(ref TraitPoolStates, "TraitPoolStates", LookMode.Value, LookMode.Value);
+            TraitPoolStates ??= [];
+
+            // 玩家自定义标签（最多 3 个）与手动打标记录
+            Scribe_Collections.Look(ref CustomTraitTags, "CustomTraitTags", LookMode.Deep);
+            CustomTraitTags ??= [];
+
+            Scribe_Collections.Look(ref TraitTagAssignments, "TraitTagAssignments", LookMode.Deep);
+            TraitTagAssignments ??= [];
 
             TraitCommonalities ??= [];
             TraitMarketValues ??= [];
@@ -673,6 +718,9 @@ namespace QING_Traits
 
             string key = $"{def.defName}_{data.degree}";
             TraitCommonalities[key] = val;
+
+            // commonality 变了，池的缓存内容也随之失效
+            TraitPool.TraitPoolRegistry.InvalidateCache();
             if (notify) ApplySettings();
             return true;
         }
@@ -869,6 +917,12 @@ namespace QING_Traits
         private string searchKey = "";
         private string selectedModSource = "All";
 
+        /// <summary>
+        /// 特性列表页的「池」筛选当前值。"All" 表示不按池筛。
+        /// 可选值来自 TraitPoolRegistry.GetFilterablePoolKeys()（级别池 + 已标注池 + 标签池）。
+        /// </summary>
+        private string selectedTraitPoolFilter = "All";
+
         private bool showActiveOnly = false;
         private bool showDisabledOnly = false;
 
@@ -910,6 +964,31 @@ namespace QING_Traits
         /// </summary>
         private enum EventsSubTab { Tasks, GameEvents }
         private EventsSubTab currentEventsSubTab = EventsSubTab.Tasks;
+
+        /// <summary>
+        /// 特性页面的二级标签页 —— 特性列表 / 标签管理
+        /// </summary>
+        /// <remarks>
+        /// 第二个页签原本叫「特性池」（列出一堆池并带开关），但池只是筛选口径，
+        /// 单独占一整页对玩家没有价值 —— 池筛选挪进了特性列表页的工具栏。
+        /// 这一页改成「标签管理」：看现有标签、建/改/删自定义标签、给特性打标签。
+        /// </remarks>
+        private enum TraitsSubTab { Traits, Tags }
+        private TraitsSubTab currentTraitsSubTab = TraitsSubTab.Traits;
+
+        /// <summary>特性页二级标签栏两段文本（已翻译）</summary>
+        private readonly List<string> traitsTabLabels = new(2);
+
+
+        /// <summary>
+        /// 特性列表页「编辑列」四段单选的文本（几率 / 等级 / 价格 / 颜色）。
+        /// 顺序即索引：0 几率、1 等级、2 价格、3 颜色；与三个 *SettingEnabled 开关的映射写在绘制处。
+        /// 惰性翻译，由 EnsureTabLabels 填充 —— 避免每帧四次 Translate。
+        /// </summary>
+        private readonly List<string> traitsEditLabels = new(4);
+
+        /// <summary>特性页二级标签转场起始时刻，负数表示当前不在转场中</summary>
+        private float traitsTabTransitionStart = -1f;
 
         /// <summary>
         /// 特性设置页面的子模式 - 用于切换不同的编辑视图
@@ -1230,6 +1309,24 @@ namespace QING_Traits
                 eventsTabLabels.Clear();
                 eventsTabLabels.Add("QING_Settings_Events_Tab_Tasks".Translate());
                 eventsTabLabels.Add("QING_Settings_Events_Tab_GameEvents".Translate());
+            }
+
+            if (traitsTabLabels.Count != 2)
+            {
+                traitsTabLabels.Clear();
+                traitsTabLabels.Add("QING_Settings_Traits_Tab_Traits".Translate());
+                traitsTabLabels.Add("QING_Settings_Traits_Tab_Tags".Translate());
+
+
+            // 特性列表页「编辑列」四段单选：索引必须与绘制处的 activeEditMode 计算保持一致
+            if (traitsEditLabels.Count != 4)
+            {
+                traitsEditLabels.Clear();
+                traitsEditLabels.Add("QING_Settings_EditMode_Chance".Translate());
+                traitsEditLabels.Add("QING_Settings_EditMode_Level".Translate());
+                traitsEditLabels.Add("QING_Settings_EditMode_Price".Translate());
+                traitsEditLabels.Add("QING_Settings_EditMode_Color".Translate());
+            }
             }
         }
 

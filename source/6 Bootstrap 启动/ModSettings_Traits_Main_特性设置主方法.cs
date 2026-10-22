@@ -75,6 +75,36 @@ namespace QING_Traits
         /// <param name="inRect">绘制区域</param>
         private void DoTraitSettings(Rect inRect)
         {
+            // ═══════════════════════════════════════════════════════════════
+            //  二级标签栏：特性列表 / 标签管理
+            //  放在这里而不是 DispatchTabContent，是为了让「特性」这个主标签页
+            //  自己管理层级，主标签栏不必知道内部还有几层。
+            // ═══════════════════════════════════════════════════════════════
+            EnsureTabLabels();
+
+            Rect subTabRect = new(inRect.x, inRect.y, inRect.width, QingUITabs.Height);
+            int clickedSub = QingUITabs.Draw(subTabRect, traitsTabLabels, (int)currentTraitsSubTab,
+                QingUITabs.BarIdTraitPool);
+
+            if (clickedSub >= 0 && clickedSub != (int)currentTraitsSubTab)
+            {
+                currentTraitsSubTab = (TraitsSubTab)clickedSub;
+                traitsTabTransitionStart = Time.realtimeSinceStartup;
+            }
+
+            float subSlide = QingUITransition.SlideOffset(QingUITransition.Advance(ref traitsTabTransitionStart));
+            Rect contentRect = new(inRect.x + subSlide, subTabRect.yMax + QingTheme.GapS, inRect.width,
+                inRect.height - QingUITabs.Height - QingTheme.GapS);
+
+            if (currentTraitsSubTab == TraitsSubTab.Tags)
+            {
+                DoTraitTagSettings(contentRect);
+                return;
+            }
+
+            // 特性列表沿用原有绘制逻辑，只把可用区域缩到二级标签栏下方
+            inRect = contentRect;
+
             // 当前语言目录名（用于检测语言切换）
             string currentLangFolder = LanguageDatabase.activeLanguage?.folderName;
 
@@ -197,8 +227,16 @@ namespace QING_Traits
                 }
             }
 
-            // 布局常量
-            float headerHeight = 80f; // 顶部筛选区高度
+            // ═══ 布局常量 ═══════════════════════════════════════════════
+            // 题头从两行（80px）改成三行分区（126px），每行各管一件事：
+            //   A：搜索 / 来源 / 池           ｜ 统计 / 重置全部
+            //   B：只看已启用 / 只看已禁用     ｜ 当前启用计数
+            //   C：排序模式                   ｜ 编辑列四段单选
+            // 三行统一用 HeaderFlow 游标取块：取一块就把游标推进一格，宽度不够可以先 LeftFits 问一声。
+            // 旧布局是「左边从 x 往右加、右边从 xMax 往左推」两套坐标各画各的，互相之间没有任何
+            // 碰撞检测 —— 每加一个按钮就有盖住另一边的风险，这次被折叠掉的就是被盖住的那几个。
+            // 高度验算：上内边距 10 + 30 + 8 + 26 + 8 + 30 + 下边距 14 = 126。
+            float headerHeight = 126f; // 顶部筛选区高度（三行分区）
             float titleRowHeight = 30f; // 列表标题行高度
             float rowHeight = 34f; // 数据行高度
 
@@ -206,8 +244,17 @@ namespace QING_Traits
             QingUI.Panel(headerRect, corners: false);
             Rect headerInner = headerRect.ContractedBy(10f);
 
-            // 第一行：搜索和筛选
-            Rect searchRect = new(headerInner.x, headerInner.y, 220f, 30f);
+            // ── 行 A（高 30）：搜索 + 来源 + 池 ｜ 统计 + 重置全部 ──────────
+            HeaderFlow flowA = new(new Rect(headerInner.x, headerInner.y, headerInner.width, 30f));
+
+            // 先从右端取走两个固定宽度按钮 —— 左侧的搜索框才知道自己还能弹性拿多少
+            Rect resetRect = flowA.Right(100f);
+            Rect statsRect = flowA.Right(80f);
+
+            // 搜索框弹性：剩余宽度扣掉「来源 200 + 池 180 + 两个间隙」，夹在 180~320。
+            // 窗口再窄也不会把搜索框压没；真到极限时由 Left 自己截断，宁可池窄一点也不藏搜索框。
+            float searchWidth = Mathf.Clamp(flowA.RemainingLeft - 200f - 180f - QingTheme.GapM * 2f, 180f, 320f);
+            Rect searchRect = flowA.Left(searchWidth);
             string newSearch = Widgets.TextField(searchRect, searchKey);
             if (newSearch != searchKey) { searchKey = newSearch; scrollPosition = Vector2.zero; }
             if (string.IsNullOrEmpty(searchKey))
@@ -221,7 +268,7 @@ namespace QING_Traits
                 Text.Font = GameFont.Small;
             }
 
-            Rect sourceRect = new(searchRect.xMax + 15f, headerInner.y, 200f, 30f);
+            Rect sourceRect = flowA.Left(200f);
             if (QingUIControls.Button(sourceRect, $"  {"QING_Settings_SourceLabel".Translate(Truncate(selectedModSource, 20))}",
                     tipKey: "QING_Settings_SourceLabel_Tooltip"))
             {
@@ -233,23 +280,46 @@ namespace QING_Traits
                 Find.WindowStack.Add(new FloatMenu(options));
             }
 
-            // 当前启用显示
-            Rect countRect = new(sourceRect.xMax + 15f, headerInner.y, 200f, 30f);
-            using (QingUI.WithAnchor(TextAnchor.MiddleLeft))
+            // ═══ 池筛选（下拉） ═══
+            // 池在这里只承担「筛选特性」的职责，不提供任何开关 ——
+            // 哪些池参与抽取、怎么抽，由作者在 Def 里定，玩家不需要理解池的内部口径。
+            // 候选来自 TraitPoolRegistry.GetFilterablePoolKeys()：
+            //   级别池（B/N/R/SR/SSR/UR）→ 跨档池（任意已标注 / 作者显式标注）→ 标签池（含玩家自定义标签）。
+            // 内部口径的池（全池 / 仅 QING / 原版池 / 死境循环池）不会出现在这里。
+            Rect poolFilterRect = flowA.Left(180f);
+            string poolFilterLabel = selectedTraitPoolFilter == "All"
+                ? "QING_Settings_PoolAll".Translate()
+                : TraitPool.TraitPoolUtility.GetPoolLabel(selectedTraitPoolFilter);
+            if (QingUIControls.Button(poolFilterRect, $"  {"QING_Settings_PoolLabel".Translate(Truncate(poolFilterLabel, 14))}",
+                    tipKey: "QING_Settings_PoolLabel_Tooltip"))
             {
-                Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
+                List<FloatMenuOption> poolOptions = [];
+                poolOptions.Add(new FloatMenuOption("QING_Settings_PoolAll".Translate(), () =>
+                {
+                    selectedTraitPoolFilter = "All";
+                    scrollPosition = Vector2.zero;
+                }));
+
+                List<string> filterablePools = TraitPool.TraitPoolRegistry.GetFilterablePoolKeys();
+                for (int i = 0; i < filterablePools.Count; i++)
+                {
+                    string poolKey = filterablePools[i];
+                    poolOptions.Add(new FloatMenuOption(TraitPool.TraitPoolUtility.GetPoolLabel(poolKey), () =>
+                    {
+                        selectedTraitPoolFilter = poolKey;
+                        scrollPosition = Vector2.zero;
+                    }));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(poolOptions));
             }
 
-            Rect resetRect = new(headerInner.xMax - 100f, headerInner.y, 100f, 30f);
-            
-            // 统计按钮（与重置按钮平行）
-            Rect statsRect = new(resetRect.x - 90f, headerInner.y, 80f, 30f);
             if (QingUIControls.Button(statsRect, "QING_Settings_Statistics".Translate(),
                     tipKey: "QING_Settings_Statistics_Tooltip"))
             {
                 ShowRarityStatistics();
             }
-            
+
             if (QingUIControls.Button(resetRect, "QING_Settings_ResetAll".Translate(),
                     tipKey: "QING_Settings_ResetAll_Tooltip"))
             {
@@ -262,10 +332,10 @@ namespace QING_Traits
                 // 立即应用颜色设置到 degreeData.label，确保游戏内即时生效
                 Settings.ApplyColorSettings();
                 Settings.Write();
-                
+
                 // 清除特性标签颜色缓存，确保颜色变更能立即反映到UI中
                 Qing_PatchManager.TraitDegreeData_LabelCap_Patch.ClearColorCache();
-                
+
                 // 重置所有行的Label为原始标签
                 if (allRows != null)
                 {
@@ -276,15 +346,37 @@ namespace QING_Traits
                         allRows[i] = row;
                     }
                 }
-                
+
                 Messages.Message("QING_Settings_ResetAllDone".Translate(), MessageTypeDefOf.NeutralEvent);
             }
 
-            // 第二行：复选框和统计
-            Rect checkRowRect = new(headerInner.x, headerInner.y + 35f, headerInner.width, 24f);
+            // ── 行 B（高 26）：只看已启用 / 只看已禁用 ｜ 当前启用计数 ──────
+            HeaderFlow flowB = new(new Rect(headerInner.x, headerInner.y + 38f, headerInner.width, 26f));
 
-            // 排序模式按钮
-            Rect sortToggleRect = new(resetRect.x - resetRect.width * 3 - 30f, checkRowRect.y, resetRect.width, 24f);
+            // 这两个是互斥过滤器：只看启用 / 只看禁用。
+            // 宽度 190 —— 自绘开关要同时放「标签 + 44px 胶囊」，120 会把标签挤断行。
+            Rect checkActiveRect = flowB.Left(190f);
+            QingUIControls.Toggle(checkActiveRect, "QING_Settings_ShowActiveOnly".Translate(), ref showActiveOnly,
+                "QING_Settings_ShowActiveOnly_Tooltip");
+            if (showActiveOnly) showDisabledOnly = false;
+
+            Rect checkDisabledRect = flowB.Left(190f);
+            QingUIControls.Toggle(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly,
+                "QING_Settings_ShowDisabledOnly_Tooltip");
+            if (showDisabledOnly) showActiveOnly = false;
+
+            // 计数右对齐：它不参与左侧竞争，任何窗口宽度都挤不掉过滤开关
+            Rect countRect = flowB.Right(220f);
+            using (QingUI.WithAnchor(TextAnchor.MiddleRight))
+            {
+                Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
+            }
+
+            // ── 行 C（高 30）：排序模式 ｜ 编辑列四段单选 ───────────────
+            HeaderFlow flowC = new(new Rect(headerInner.x, headerInner.y + 72f, headerInner.width, 30f));
+
+            // 排序模式按钮：点一下循环切换
+            Rect sortToggleRect = flowC.Left(130f);
             string sortLabel = currentSortMode switch
             {
                 SortMode.Fixed => "QING_Settings_SortMode_Fixed".Translate(),
@@ -306,7 +398,7 @@ namespace QING_Traits
                     SortMode.Value => SortMode.Fixed,
                     _ => SortMode.Fixed
                 };
-                
+
                 // 如果切换到固定模式，先按概率顺序排一遍
                 if (oldMode != SortMode.Fixed && currentSortMode == SortMode.Fixed)
                 {
@@ -319,73 +411,36 @@ namespace QING_Traits
                     // 其他模式正常排序
                     SortTraitRows();
                 }
-                
+
                 // 重置滚动位置
                 scrollPosition = Vector2.zero;
                 SoundDefOf.Click.PlayOneShotOnCamera();
             }
 
-            // 特性颜色设置开关
-            Rect colorToggleRect = new(resetRect.x, checkRowRect.y, resetRect.width, 24f);
-            string colorLabel = Settings.ColorSettingEnabled ? "QING_Settings_ColorMode_On_Short".Translate() : "QING_Settings_ColorMode_Off_Short".Translate();
-            // primary 直接绑到「当前是否启用」：三种模式互斥，被选中的那个亮起来，
-            // 比原来三个文字按钮长得一样、要读「开启/关闭」二字才知道状态直观得多。
-            if (QingUIControls.Button(colorToggleRect, colorLabel,
-                toggled: Settings.ColorSettingEnabled, tipKey: "QING_Settings_ColorMode_Tooltip"))
+            // 编辑列：原来是「颜色设置：关 / 价格设置：关 / 等级设置：关」三个按钮平铺 320px，
+            // 表达的全是同一件事 —— 现在要编辑哪一列。三个按钮长得一样，还得读「开/关」二字才知道
+            // 谁亮着；改成一条四段单选后：亮着的那段就是答案，横向只占一条，也没有歧义。
+            // 索引顺序与真实状态一一对应：0 几率（三个开关全关）／1 等级／2 价格／3 颜色。
+            // 字段与存档格式一概不变，只是把「三个布尔」换成同一种三选一的界面表达。
+            int activeEditMode = Settings.ColorSettingEnabled ? 3
+                : (Settings.PriceSettingEnabled ? 2
+                : (Settings.RaritySettingEnabled ? 1 : 0));
+            Rect editModeRect = flowC.Right(Mathf.Min(360f, Mathf.Max(0f, flowC.RemainingLeft)));
+            if (editModeRect.width > 0f)
             {
-                Settings.ColorSettingEnabled = !Settings.ColorSettingEnabled;
-                // 如果开启颜色，则关闭价格和稀有度
-                if (Settings.ColorSettingEnabled)
+                int clickedEditMode = QingUITabs.Draw(editModeRect, traitsEditLabels, activeEditMode,
+                    QingUITabs.BarIdTraitEditMode);
+                if (clickedEditMode >= 0 && clickedEditMode != activeEditMode)
                 {
-                    Settings.PriceSettingEnabled = false;
-                    Settings.RaritySettingEnabled = false;
+                    Settings.ColorSettingEnabled = clickedEditMode == 3;
+                    Settings.PriceSettingEnabled = clickedEditMode == 2;
+                    Settings.RaritySettingEnabled = clickedEditMode == 1;
+                    // 列结构变了，滚动位置重置一下，免得停在一个「行号映射已经变了」的位置上
+                    scrollPosition = Vector2.zero;
                 }
-                SoundDefOf.Click.PlayOneShotOnCamera();
+                // 整条一个 tooltip：四段讲的本来就是同一件事（互斥，只能选一个）
+                TooltipHandler.TipRegion(editModeRect, "QING_Settings_EditMode_Tooltip".Translate());
             }
-
-            // 特性价格设置开关
-            Rect priceToggleRect = new(resetRect.x - resetRect.width - 10f, checkRowRect.y, resetRect.width, 24f);
-            string priceLabel = Settings.PriceSettingEnabled ? "QING_Settings_PriceMode_On_Short".Translate() : "QING_Settings_PriceMode_Off_Short".Translate();
-            if (QingUIControls.Button(priceToggleRect, priceLabel,
-                toggled: Settings.PriceSettingEnabled, tipKey: "QING_Settings_PriceMode_Tooltip"))
-            {
-                Settings.PriceSettingEnabled = !Settings.PriceSettingEnabled;
-                // 如果开启价格，则关闭颜色和稀有度
-                if (Settings.PriceSettingEnabled)
-                {
-                    Settings.ColorSettingEnabled = false;
-                    Settings.RaritySettingEnabled = false;
-                }
-                SoundDefOf.Click.PlayOneShotOnCamera();
-            }
-
-            // 特性稀有度设置开关
-            Rect rarityToggleRect = new(priceToggleRect.x - priceToggleRect.width - 10f, checkRowRect.y, priceToggleRect.width, 24f);
-            string rarityLabel = Settings.RaritySettingEnabled ? "QING_Settings_RarityMode_On_Short".Translate() : "QING_Settings_RarityMode_Off_Short".Translate();
-            if (QingUIControls.Button(rarityToggleRect, rarityLabel,
-                toggled: Settings.RaritySettingEnabled, tipKey: "QING_Settings_RarityMode_Tooltip"))
-            {
-                Settings.RaritySettingEnabled = !Settings.RaritySettingEnabled;
-                // 如果开启稀有度，则关闭颜色和价格
-                if (Settings.RaritySettingEnabled)
-                {
-                    Settings.ColorSettingEnabled = false;
-                    Settings.PriceSettingEnabled = false;
-                }
-                SoundDefOf.Click.PlayOneShotOnCamera();
-            }
-
-            // 这两个是互斥过滤器：只看启用 / 只看禁用。
-            // 宽度从 120 提到 190 —— 自绘开关要同时放「标签 + 44px 胶囊」，120 会把标签挤断行。
-            Rect checkActiveRect = new(checkRowRect.x, checkRowRect.y, 190f, 24f);
-            QingUIControls.Toggle(checkActiveRect, "QING_Settings_ShowActiveOnly".Translate(), ref showActiveOnly,
-                "QING_Settings_ShowActiveOnly_Tooltip");
-            if (showActiveOnly) showDisabledOnly = false;
-
-            Rect checkDisabledRect = new(checkActiveRect.xMax + 16f, checkRowRect.y, 190f, 24f);
-            QingUIControls.Toggle(checkDisabledRect, "QING_Settings_ShowDisabledOnly".Translate(), ref showDisabledOnly,
-                "QING_Settings_ShowDisabledOnly_Tooltip");
-            if (showDisabledOnly) showActiveOnly = false;
 
             // 数据过滤
             var filteredRows = allRows.Where(r =>
@@ -398,6 +453,12 @@ namespace QING_Traits
 
                 if (!string.IsNullOrEmpty(searchKey) && !r.PlainLabel.ToLower().Contains(searchKey.ToLower())) return false;
                 if (selectedModSource != "All" && r.ModSource != selectedModSource) return false;
+
+                // 池筛选：只保留落在该池里的（特性, 等级）行。
+                // 走 TraitPoolRegistry.PoolContains 而不是自己判，是为了让这里与抽取端用的是同一套口
+                // （标签池、池引用池、稀有度池全都自动支持）。
+                if (selectedTraitPoolFilter != "All"
+                    && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, r.Def, r.Data)) return false;
 
                 return true;
             }).ToList();
@@ -614,6 +675,63 @@ namespace QING_Traits
             }
 
             QingUIScroll.End();
+        }
+        // ═══════════════════════════════════════════════════════════
+        // 题头游标布局
+        // ═══════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// 【题头游标布局】一行里「从左往右」与「从右往左」两个游标。
+        ///
+        /// 用它替换手算坐标的理由：旧题头是左边控件从 x 依次加宽、右边控件从 xMax 依次减宽，
+        /// 两边谁也不知道对方占了哪一段，加一个按钮就有可能盖住另一个（这次被折叠掉的就是被盖住的）。
+        /// 改成游标后，每取一块都会把游标推进「宽度 + GapM」：
+        ///   · Left(180) 拿一段左对齐的块，Right(100) 拿一段右对齐的块；
+        ///   · 两者共用同一个剩余量 RemainingLeft，天然不会重叠；
+        ///   · 想加按钮？多写一行就行，位置自动让开。
+        ///
+        /// 是 struct 且不持有任何引用：每次绘制只活在栈上，不产生 GC 分配。
+        /// </summary>
+        private struct HeaderFlow
+        {
+            private float leftX;   // 左游标：下一个左对齐块的左边界
+            private float rightX;  // 右游标：下一个右对齐块的右边界
+            private readonly float y;
+            private readonly float h;
+
+            public HeaderFlow(Rect row)
+            {
+                leftX = row.x;
+                rightX = row.xMax;
+                y = row.y;
+                h = row.height;
+            }
+
+            /// <summary>左右游标之间还剩多少可用宽度（未扣间隙）。</summary>
+            public float RemainingLeft => rightX - leftX;
+
+            /// <summary>剩余宽度放得下这一块吗？极端窄窗口下用它决定要不要整块折叠。</summary>
+            public bool LeftFits(float width) => RemainingLeft >= width;
+
+            /// <summary>取一段左对齐的块。宽度超过剩余量时自动截断（宁可窄，不越界）。</summary>
+            public Rect Left(float width)
+            {
+                float w = Mathf.Min(width, RemainingLeft);
+                if (w <= 0f) return default;
+                Rect r = new(leftX, y, w, h);
+                leftX += w + QingTheme.GapM;
+                return r;
+            }
+
+            /// <summary>取一段右对齐的块。同样超出时截断，不会反向越过左游标。</summary>
+            public Rect Right(float width)
+            {
+                float w = Mathf.Min(width, RemainingLeft);
+                if (w <= 0f) return default;
+                Rect r = new(rightX - w, y, w, h);
+                rightX -= w + QingTheme.GapM;
+                return r;
+            }
         }
     }
 }

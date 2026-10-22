@@ -164,9 +164,19 @@ namespace QING_Traits.EventSystem
         /// </summary>
         private static bool TrySendTraitChoiceLetter(QING_EventDef eventDef, Pawn pawn, string eventKey)
         {
-            // ---- 抽取候选特性（全特性/commonality 权重，支持白名单限定池） ----
-            var choices = Qing_EventTraitChoicesHelper.GenerateCandidates(
-                pawn, eventDef.traitChoicesCount, eventDef.choiceOnlyQINGTraits, eventDef.choiceTraitPool);
+            // ---- 抽取候选特性 ----
+            // 池优先：配了 choiceTraitPoolKey 就完全交给特性池系统（Def 级筛选在池里定义，
+            // Pawn 级适配由 choiceFitMode 控制）；没配则退回旧的「前缀 + 白名单」逻辑。
+            // 两条路径的抽取权重同源，都是玩家设置里的刷新率（commonality）。
+            // 旧分支读的是 [Obsolete] 字段（仅为旧版 XML 兼容而保留），
+            // 这里关掉 CS0618 是刻意的：兼容分支必须能编译，且不该在构建日志里刷警告。
+#pragma warning disable CS0618 // 类型或成员已过时
+            var choices = !eventDef.choiceTraitPoolKey.NullOrEmpty()
+                ? Qing_EventTraitChoicesHelper.GenerateCandidatesFromPool(
+                    pawn, eventDef.traitChoicesCount, eventDef.choiceTraitPoolKey, eventDef.choiceFitMode)
+                : Qing_EventTraitChoicesHelper.GenerateCandidates(
+                    pawn, eventDef.traitChoicesCount, eventDef.choiceOnlyQINGTraits, eventDef.choiceTraitPool);
+#pragma warning restore CS0618 // 类型或成员已过时
             if (choices.Count == 0)
             {
                 LogUtil.Warning($"[QING_EventSystem] 事件 {eventKey} 无可选特性候选（commonality 均为0或与现有特性冲突）");

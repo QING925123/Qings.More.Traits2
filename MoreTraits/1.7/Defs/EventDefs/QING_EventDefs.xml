@@ -44,9 +44,14 @@
 	【特性三选一配置】（可选；启用后替代 rewards，走"信封 → 三选一弹窗"流程）
 	useTraitChoices     bool        - 启用特性三选一 [false]
 	traitChoicesCount   int         - 弹窗候选特性数量（默认3=三选一）[3]
-	choiceOnlyQINGTraits bool       - true=只抽 QING_ 前缀特性；false=全游戏特性 [false]
-	choiceTraitPool     List        - 候选特性白名单（可选）：只从该列表抽候选；
-	                                  留空=不限制。例：<choiceTraitPool><li>Tough</li><li>QING_XXX</li></choiceTraitPool>
+	choiceTraitPoolKey  string      - 【推荐】候选特性池 key；填了完全走特性池系统 [null]
+	                                  例：QING_Pool_QING（仅本 mod）/ QING_Pool_All（全游戏）
+	                                      / QING_Pool_Rarity_SR（SR 档）/ QING_Pool_Tag:人格（标签池）
+	                                  留空则退回下面两个旧字段的逻辑
+	choiceFitMode       enum        - 走池时的小人适配闸门：None / Minimal / Full [Full]
+	                                  Full = 已拥有 + 冲突 + kindDef 禁用 + 工作类型/标签 + 强制热情 + 背景故事
+	choiceOnlyQINGTraits bool       - 【已废弃·仅兼容】true=只抽 QING_ 前缀特性 [false]
+	choiceTraitPool     List        - 【已废弃·仅兼容】候选特性白名单；留空=不限制
 	choiceAllowCancel   bool        - true=取消后信封保留可稍后再选；false=必须选择 [true]
 	choiceTitle         string      - 信封标题【直接文本】（默认中文写在本文件）
 	choiceText          string      - 信封正文【直接文本】（默认中文，语言美化文案）
@@ -114,7 +119,7 @@
 	     - chance=0.5：50% 几率触发
 	     - oncePerPawn：每人一生一次
 	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机特性
-	     - choiceOnlyQINGTraits=false：候选范围为全游戏特性（含原版）
+	     - 候选池：QING_Pool_All（全游戏特性，含原版）
 	     ============================================================ -->
 	<QING_Traits.EventSystem.QING_EventDef>
 		<defName>QING_Event_Marriage</defName>
@@ -126,7 +131,7 @@
 		<oncePerPawn>true</oncePerPawn>
 		<useTraitChoices>true</useTraitChoices>
 		<traitChoicesCount>3</traitChoicesCount>
-		<choiceOnlyQINGTraits>false</choiceOnlyQINGTraits>
+		<choiceTraitPoolKey>QING_Pool_All</choiceTraitPoolKey>
 		<choiceAllowCancel>true</choiceAllowCancel>
 		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
 		<choiceTitle>婚姻改变了{PAWN_nameDef}</choiceTitle>
@@ -154,7 +159,7 @@
 	     - oncePerPawn：每人一生一次
 	     - requiredDlc=Biotech：未激活生物科技 DLC 时事件不触发
 	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机 QING 特性
-	     - choiceOnlyQINGTraits=true：候选范围仅 QING_ 前缀特性
+	     - 候选池：QING_Pool_QING（仅本 mod 的 QING_ 特性）
 	     ============================================================ -->
 	<QING_Traits.EventSystem.QING_EventDef>
 		<defName>QING_Event_Birth</defName>
@@ -167,7 +172,7 @@
 		<oncePerPawn>true</oncePerPawn>
 		<useTraitChoices>true</useTraitChoices>
 		<traitChoicesCount>3</traitChoicesCount>
-		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
 		<choiceAllowCancel>true</choiceAllowCancel>
 		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
 		<choiceTitle>新生改变了{PAWN_nameDef}</choiceTitle>
@@ -203,7 +208,7 @@
 		<oncePerPawn>true</oncePerPawn>
 		<useTraitChoices>true</useTraitChoices>
 		<traitChoicesCount>3</traitChoicesCount>
-		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
 		<choiceAllowCancel>true</choiceAllowCancel>
 		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
 		<choiceTitle>生死之间改变了{PAWN_nameDef}</choiceTitle>
@@ -231,7 +236,7 @@
 		<oncePerPawn>true</oncePerPawn>
 		<useTraitChoices>true</useTraitChoices>
 		<traitChoicesCount>3</traitChoicesCount>
-		<choiceOnlyQINGTraits>true</choiceOnlyQINGTraits>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
 		<choiceAllowCancel>true</choiceAllowCancel>
 		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
 		<choiceTitle>骑士爵位改变了{PAWN_nameDef}</choiceTitle>
@@ -254,7 +259,7 @@
 	     - chance=0.05：5% 几率触发
 	     - oncePerPawn：每人一生一次
 	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机特性
-	     - choiceOnlyQINGTraits=false：候选范围为全游戏特性（含原版）
+	     - 候选池：QING_Pool_All（全游戏特性，含原版）
 	     ============================================================ -->
 	<QING_Traits.EventSystem.QING_EventDef>
 		<defName>QING_Event_FamilyDied</defName>
@@ -266,11 +271,281 @@
 		<oncePerPawn>true</oncePerPawn>
 		<useTraitChoices>true</useTraitChoices>
 		<traitChoicesCount>3</traitChoicesCount>
-		<choiceOnlyQINGTraits>false</choiceOnlyQINGTraits>
+		<choiceTraitPoolKey>QING_Pool_All</choiceTraitPoolKey>
 		<choiceAllowCancel>true</choiceAllowCancel>
 		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/InjectedDefs/QING_EventDefs.xml 覆盖 -->
 		<choiceTitle>亲人的离世改变了{PAWN_nameDef}</choiceTitle>
 		<choiceText>至亲的离世让{PAWN_nameDef} 深受打击。悲痛过后，性格也在不知不觉中发生了转变。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     触发节点：双亲皆已离世 → 绑定"双亲离世"事件
+	     判定入口不在本文件，而在 PatchManager_EventTriggerNodes.TriggerParentsBothDied，
+	     由 PatchManager_Kill 的 Kill_Post 回调（Pawn.Kill 已被该项目模块统一占用）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_ParentsBothDied</defName>
+		<nodeType>ParentsBothDied</nodeType>
+		<eventKey>QING.Event.ParentsBothDied</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：制造出传奇品质物品 → 绑定"传奇诞生"事件
+	     挂钩 QualityUtility.SendCraftNotification（制作/建造/雕刻成品共用出口）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_LegendaryCrafted</defName>
+		<nodeType>LegendaryCrafted</nodeType>
+		<eventKey>QING.Event.LegendaryCrafted</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：获得灵感 → 绑定"灵光一闪"事件
+	     挂钩 InspirationHandler.TryStartInspiration（__result == true 才算）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_InspirationStarted</defName>
+		<nodeType>InspirationStarted</nodeType>
+		<eventKey>QING.Event.InspirationStarted</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：建立/被建立心灵链接 → 绑定"心灵相连"事件
+	     挂钩 HediffSet.AddDirect，判定 HediffDef 为 PsychicBond
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_PsychicBonded</defName>
+		<nodeType>PsychicBonded</nodeType>
+		<eventKey>QING.Event.PsychicBonded</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：目睹血肉塑造 → 绑定"目睹血肉塑造"事件
+	     挂钩 CompAbilityEffect_FleshbeastFromCorpse.Apply（Anomaly），
+	     施法者所在地图的全体殖民者判定一次
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_WitnessedFleshShaping</defName>
+		<nodeType>WitnessedFleshShaping</nodeType>
+		<eventKey>QING.Event.WitnessedFleshShaping</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：目睹极光 → 绑定"仰望极光"事件
+	     挂钩 GameCondition_Aurora.Init，极光影响地图上的全体殖民者判定一次
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_AuroraSeen</defName>
+		<nodeType>AuroraSeen</nodeType>
+		<eventKey>QING.Event.AuroraSeen</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：击退机械集群 / 清理虫巢 → 绑定"战果"事件
+	     挂钩 MemoryThoughtHandler.TryGainMemory，命中 DefeatedMechCluster / DefeatedInsectHive
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_MechThreatDefeated</defName>
+		<nodeType>MechThreatDefeated</nodeType>
+		<eventKey>QING.Event.MechThreatDefeated</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     触发节点：与动物建立羁绊 → 绑定"羁绊"事件
+	     挂钩 Pawn_RelationsTracker.GainedOrLostDirectRelation，判定当前存在活着的 Bond 关系
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+		<defName>QING_Node_BondWithAnimal</defName>
+		<nodeType>BondWithAnimal</nodeType>
+		<eventKey>QING.Event.BondWithAnimal</eventKey>
+		<enabled>true</enabled>
+	</QING_Traits.EventSystem.QING_EventTriggerNodeDef>
+
+	<!-- ============================================================
+	     双亲离世事件（必定获得）
+	     - 死者是某殖民者的父/母，且该子女的父母关系 ≥2 且全部已死时触发
+	     - chance=1.0：满足条件必定获得
+	     - oncePerPawn：每人一生一次
+	     - useTraitChoices：信封 → 三选一弹窗 → 按 commonality 权重获得随机特性
+	     - 候选池：QING_Pool_QING（仅本 mod 的 QING_ 特性）
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_ParentsBothDied</defName>
+		<key>QING.Event.ParentsBothDied</key>
+		<label>双亲离世</label>
+		<description>父母相继离世后孑然一身：必定触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<!-- 文案为直接文本（默认中文）；英文翻译在 Languages/English/DefInjected/QING_EventDef/QING_EventDefs.xml 覆盖 -->
+		<choiceTitle>{PAWN_nameDef} 的世界安静了下来</choiceTitle>
+		<choiceText>父亲与母亲都已离去，从此再无归处。孑然一身的人，往往会在孤独里长出新的棱角。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     传奇诞生事件（必定获得）
+	     - 亲手做出传奇品质成品时触发（制作 / 建造 / 雕刻均覆盖）
+	     - chance=1.0，oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_LegendaryCrafted</defName>
+		<key>QING.Event.LegendaryCrafted</key>
+		<label>传奇诞生</label>
+		<description>亲手铸出传奇品质造物：必定触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>{PAWN_nameDef} 铸出了传奇</choiceTitle>
+		<choiceText>一件足以载入史册的造物在{PAWN_nameDef} 手中诞生。那份专注与狂热，已经渗进了骨子里。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     灵光一闪事件
+	     - 获得任意灵感时判定一次
+	     - chance=0.05：5% 几率触发
+	     - oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_InspirationStarted</defName>
+		<key>QING.Event.InspirationStarted</key>
+		<label>灵光一闪</label>
+		<description>灵感降临时的心境余韵：5%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.05</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>灵感擦过{PAWN_nameDef} 的指尖</choiceTitle>
+		<choiceText>那一刻的灵光没有白白溜走，它在{PAWN_nameDef} 心里留下了点什么。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     心灵相连事件（必定获得，需 Biotech）
+	     - 建立或被建立心灵链接（HediffDef = PsychicBond）时触发，双方各判一次
+	     - chance=1.0，oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_PsychicBonded</defName>
+		<key>QING.Event.PsychicBonded</key>
+		<label>心灵相连</label>
+		<description>与他人建立心灵链接：必定触发，信封三选一获得随机特性（每人一生一次）</description>
+		<requiredDlc>Biotech</requiredDlc>
+		<chance>1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>{PAWN_nameDef} 的灵魂有了回响</choiceTitle>
+		<choiceText>心灵相连的另一端，是另一个人的温度。这份链接悄悄改写了{PAWN_nameDef} 的一部分。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     目睹血肉塑造事件（需 Anomaly）
+	     - 同地图有殖民者施放血肉塑造（CompAbilityEffect_FleshbeastFromCorpse）时，
+	       该地图全体殖民者各判定一次
+	     - chance=0.1：10% 几率触发
+	     - oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_WitnessedFleshShaping</defName>
+		<key>QING.Event.WitnessedFleshShaping</key>
+		<label>目睹血肉塑造</label>
+		<description>亲眼看着血肉被重新塑形：10%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<requiredDlc>Anomaly</requiredDlc>
+		<chance>0.1</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>{PAWN_nameDef} 忘不掉那一幕</choiceTitle>
+		<choiceText>血肉在眼前重新排列、蠕动、成形。那一夜之后，{PAWN_nameDef} 梦里的东西开始变得不太一样。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     仰望极光事件
+	     - 极光降临受影响地图时，该图全体殖民者各判定一次
+	     - chance=0.05：5% 几率触发
+	     - oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_AuroraSeen</defName>
+		<key>QING.Event.AuroraSeen</key>
+		<label>仰望极光</label>
+		<description>极光笼罩殖民地时抬头仰望：5%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.05</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>光落在{PAWN_nameDef} 的脸上</choiceTitle>
+		<choiceText>天空被染成流动的颜色，{PAWN_nameDef} 站在地上看了很久很久。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     战果事件
+	     - 击退机械集群（DefeatedMechCluster）或清理虫巢（DefeatedInsectHive）时判定一次
+	     - chance=0.05：5% 几率触发
+	     - oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_MechThreatDefeated</defName>
+		<key>QING.Event.MechThreatDefeated</key>
+		<label>站在废墟上</label>
+		<description>击退机械集群或清理虫巢后：5%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.05</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>{PAWN_nameDef} 站在了废墟上</choiceTitle>
+		<choiceText>机械的残骸与虫巢的黏液还在冒烟。活下来的人，总归会和从前不太一样。</choiceText>
+	</QING_Traits.EventSystem.QING_EventDef>
+
+	<!-- ============================================================
+	     羁绊事件
+	     - 与动物建立羁绊（PawnRelationDefOf.Bond）时判定一次
+	     - chance=0.2：20% 几率触发
+	     - oncePerPawn=true，候选仅本 mod 特性
+	     ============================================================ -->
+	<QING_Traits.EventSystem.QING_EventDef>
+		<defName>QING_Event_BondWithAnimal</defName>
+		<key>QING.Event.BondWithAnimal</key>
+		<label>沉默的伙伴</label>
+		<description>与动物建立起羁绊：20%几率触发，信封三选一获得随机特性（每人一生一次）</description>
+		<chance>0.2</chance>
+		<cooldownTicks>-1</cooldownTicks>
+		<oncePerPawn>true</oncePerPawn>
+		<useTraitChoices>true</useTraitChoices>
+		<traitChoicesCount>3</traitChoicesCount>
+		<choiceTraitPoolKey>QING_Pool_QING</choiceTraitPoolKey>
+		<choiceAllowCancel>true</choiceAllowCancel>
+		<choiceTitle>{PAWN_nameDef} 有了一位不会说话的朋友</choiceTitle>
+		<choiceText>一头野兽选择了信任{PAWN_nameDef}。被这样的信任包裹着，人也变得柔软了些。</choiceText>
 	</QING_Traits.EventSystem.QING_EventDef>
 
 </Defs>

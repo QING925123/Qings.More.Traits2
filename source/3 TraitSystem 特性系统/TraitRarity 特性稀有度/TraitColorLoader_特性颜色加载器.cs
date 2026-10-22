@@ -512,6 +512,31 @@ namespace QING_Traits.TraitRaritySystem
         }
 
         /// <summary>
+        /// 判定一个特性是否「显式标注过」稀有度：
+        /// 自己带 TraitRarityExtension，或在任意 TraitRarityListDef 里被列出。
+        ///
+        /// 与 <see cref="GetTraitRarityType"/> 的区别必须分清：
+        /// GetTraitRarityType 在完全没标注时会用「全局默认稀有度」兜底，
+        /// 所以「算得出一个档位」并不等于「作者或玩家真的给这个特性定过档」。
+        /// 特性磁盘要的是后者 —— 抽出来的货必须能明确显示稀有度，
+        /// 不能是全局默认兜下来的糊弄值。
+        /// </summary>
+        public static bool DeclaresRarity(RimWorld.TraitDef traitDef)
+        {
+            if (traitDef == null) return false;
+
+            // 通路①：特性自己挂了 TraitRarityExtension
+            if (traitDef.HasModExtension<TraitRarityExtension>()) return true;
+
+            // 通路②：某个 TraitRarityListDef 里列了它（BuildListRarityCache 已把 "Name:degree" 归一成 defName 作 key）
+            if (listRarityCache == null)
+            {
+                BuildListRarityCache();
+            }
+            return listRarityCache.ContainsKey(traitDef.defName);
+        }
+
+        /// <summary>
         /// 获取特性的原始稀有度类型（跳过用户自定义设置）
         /// </summary>
         /// <param name="traitDef">特性定义</param>

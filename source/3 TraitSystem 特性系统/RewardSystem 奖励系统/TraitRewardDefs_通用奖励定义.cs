@@ -312,15 +312,43 @@ namespace QING_Traits
         public int traitDegree = 0;
 
         // ===== TraitRandom 专用（随机特性）=====
-        /// <summary>（TraitRandom类型用）候选特性池；当traitRandomFromAll=false时必填</summary>
+        /// <summary>
+        /// （TraitRandom类型用）【推荐】特性池的 key（QING_PoolDef 的 defName，或标签池 key 如 "QING_Pool_Tag:人格"）。
+        /// 填了它就走特性池系统抽取：Def 级筛选（稀有度/标签/前缀/commonality/defName 黑白名单）全部由池 Def 决定，
+        /// 角色级适配由 traitRandomFitMode 控制，commonality = 0 的特性天然不会被抽到。
+        /// 池与旧字段 traitRandomFromAll / traitRandomPool 取【交集】：只要从池抽，再要求命中的特性也在旧字段范围内。
+        /// </summary>
+        public string traitRandomPoolKey;
+        /// <summary>
+        /// （TraitRandom类型用）走池抽取时的角色适配严格度【默认 Minimal】。
+        /// None=不检查角色；Minimal=已拥有/特性冲突；Full=再加工作标签、背景故事、禁用工作类型等。
+        /// </summary>
+        public TraitPool.TraitFitMode traitRandomFitMode = TraitPool.TraitFitMode.Minimal;
+        /// <summary>
+        /// （TraitRandom类型用）候选特性列表；仅当未配置 traitRandomPoolKey 时作为候选来源使用（旧行为）。
+        /// 若同时配置了 traitRandomPoolKey，则本列表退化为"白名单交集"：池里抽到的特性必须也在本列表中。
+        /// </summary>
+        [System.Obsolete("已由 traitRandomPoolKey 取代，仅为旧版 XML 兼容保留；新内容请用特性池。", false)]
         public List<TraitDef> traitRandomPool;
-        /// <summary>（TraitRandom类型用）true=忽略traitRandomPool，从全游戏特性库随机；false=仅在traitRandomPool中随机【默认false】</summary>
+        /// <summary>
+        /// （TraitRandom类型用）true=旧行为下忽略 traitRandomPool 从全游戏库随机。
+        /// 配置了 traitRandomPoolKey 时本字段只表示"不额外限制"，实际范围仍由池决定。
+        /// </summary>
+        [System.Obsolete("已由 traitRandomPoolKey 取代，仅为旧版 XML 兼容保留；新内容请用特性池。", false)]
         public bool traitRandomFromAll = false;
         /// <summary>（TraitRandom类型用）随机抽取并给予的特性数量【默认1】</summary>
         public int traitRandomCount = 1;
-        /// <summary>（TraitRandom类型用）需要排除的特性defName列表，常用于排除提供本奖励的特性自身（如死境循环的QING_SJXH）</summary>
+        /// <summary>
+        /// （TraitRandom类型用）需要排除的特性defName列表，常用于排除提供本奖励的特性自身（如死境循环的QING_SJXH）。
+        /// 【已由池接管】配置了 traitRandomPoolKey 时本字段不生效，请在池 Def 里用 TraitPoolFilter_DefName（whitelist=false）表达。
+        /// 未配置池 key 时仍按旧行为生效。
+        /// </summary>
+        [System.Obsolete("已由 traitRandomPoolKey + 池内 TraitPoolFilter_DefName 取代，仅为旧版 XML 兼容保留。", false)]
         public List<string> traitRandomExcludeDefNames;
-        /// <summary>（TraitRandom类型用）true=排除defName以QING_KB_开头的空白特性（模组内部约定）【默认true】</summary>
+        /// <summary>
+        /// （TraitRandom类型用）true=排除defName以QING_KB_开头的空白特性（模组内部约定）【默认true】。
+        /// 【已由池接管】配置了 traitRandomPoolKey 时本字段不生效，请在池 Def 里用 TraitPoolFilter_Prefix（invert=true）表达。
+        /// </summary>
         public bool traitRandomExcludeBlankTraits = true;
         /// <summary>（TraitRandom类型用）联机同步随机的上下文标识；同一事件内多轮抽取时由执行器自动追加轮次序号【默认TraitRandom】</summary>
         public string traitRandomSalt = "TraitRandom";
@@ -479,8 +507,11 @@ namespace QING_Traits
                     // ===== 特性/基因类奖励验证 =====
                     TraitRewardType.TraitGive => traitDef != null,
                     TraitRewardType.TraitRemove => traitDef != null,
-                    // TraitRandom：候选来源至少有一处可用（全库开关打开，或显式配置了候选池）
-                    TraitRewardType.TraitRandom => traitRandomFromAll || (traitRandomPool != null && traitRandomPool.Count > 0),
+                    // TraitRandom：候选来源至少有一处可用（特性池 key，或全库开关打开，或显式配置了候选池）
+                    // 这里读的两个旧字段带 [Obsolete]，兼容分支必须能编译，故关掉 CS0618。
+#pragma warning disable CS0618 // 类型或成员已过时
+                    TraitRewardType.TraitRandom => !traitRandomPoolKey.NullOrEmpty() || traitRandomFromAll || (traitRandomPool != null && traitRandomPool.Count > 0),
+#pragma warning restore CS0618 // 类型或成员已过时
                     TraitRewardType.GeneGive => geneDef != null,
                     TraitRewardType.GeneRandom => (geneRandomFromAll) || (genePool != null && genePool.Count > 0),
                     TraitRewardType.Weather => weatherDef != null,

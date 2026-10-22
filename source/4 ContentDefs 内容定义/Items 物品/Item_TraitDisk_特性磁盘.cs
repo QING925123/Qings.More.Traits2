@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -56,6 +56,24 @@ namespace QING_Traits
         {
             try
             {
+                // ===== 优先走特性池 =====
+                // 「必须在稀有度系统里」由 QING_Pool_RarityDeclared 的 RarityDeclared 筛选器负责，
+                // commonality > 0 由池抽取天然保证，这里只负责抽 1 个。
+                string poolKey = (props as CompProperties_TraitDisk)?.traitPool;
+                if (!poolKey.NullOrEmpty())
+                {
+                    List<Trait> fromPool = TraitPool.TraitPoolQuery.DrawTraits(poolKey, 1, "TraitDisk");
+                    if (fromPool.Count > 0)
+                    {
+                        storedTrait = fromPool[0];
+                        return;
+                    }
+
+                    LogUtil.Warning($"[QING_Traits] 特性磁盘生成失败：池 {poolKey} 中没有符合条件的特性候选（池可能被筛空或在设置里被关闭）");
+                    return;
+                }
+
+                // ===== 未配置池：沿用原有的全库抽取逻辑 =====
                 var candidates = CollectValidTraitCandidates();
 
                 if (candidates.Count == 0)
@@ -312,6 +330,15 @@ namespace QING_Traits
 
     public class CompProperties_TraitDisk : CompProperties
     {
+        /// <summary>
+        /// 出货来源的池 key（对应 QING_PoolDef 的 defName，或标签池 key「QING_Pool_Tag:标签名」）。
+        ///
+        /// 【留空 = 保持旧行为】
+        /// 不填时仍走「全库 × 每档 degree、必须在稀有度系统里、commonality &gt; 0」的老逻辑。
+        /// 填了则完全交给特性池系统，本类不再做任何 Def 级筛选。
+        /// </summary>
+        public string traitPool;
+
         public CompProperties_TraitDisk()
         {
             compClass = typeof(CompTraitDisk);

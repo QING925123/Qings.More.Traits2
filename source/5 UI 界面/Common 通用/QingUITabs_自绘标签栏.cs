@@ -152,6 +152,9 @@ namespace QING_Traits
 
         public const int BarIdMain = 2001;
         public const int BarIdEvents = 2002;
+        public const int BarIdTraitPool = 2003;
+
+        public const int BarIdTraitEditMode = 2004; // 特性列表页「编辑列」四段单选（复用自绘标签栏画模式条）
     }
 
     /// <summary>

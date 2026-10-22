@@ -467,14 +467,13 @@
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_DeathEffectManager">
 				<rewards>
-					<!-- 随机特性：从全游戏特性库随机抽取 1 个，排除提供本状态的 QING_SJXH 自身 -->
+					<!-- 随机特性：走特性池系统抽取 1 个。
+					     池 = 全库中 commonality > 0 的部分（受玩家刷新率设置影响），
+					     并排除提供本状态的 QING_SJXH 自身与内部空白特性 QING_KB_。 -->
 					<li>
 						<rewardType>TraitRandom</rewardType>
-						<traitRandomFromAll>true</traitRandomFromAll>
+						<traitRandomPoolKey>QING_Pool_DeathLoopTrait</traitRandomPoolKey>
 						<traitRandomCount>1</traitRandomCount>
-						<traitRandomExcludeDefNames>
-							<li>QING_SJXH</li>
-						</traitRandomExcludeDefNames>
 					</li>
 				</rewards>
 			</li>

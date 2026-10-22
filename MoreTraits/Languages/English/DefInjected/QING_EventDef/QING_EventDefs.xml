@@ -6,6 +6,14 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
+	<!-- EN: 天空被染成流动的颜色，{PAWN_nameDef} 站在地上看了很久很久。 -->
+	<QING_Event_AuroraSeen.choiceText>The sky is stained in flowing colour, and {PAWN_nameDef} stands on the ground watching for a long, long while.</QING_Event_AuroraSeen.choiceText>
+	<!-- EN: 光落在{PAWN_nameDef} 的脸上 -->
+	<QING_Event_AuroraSeen.choiceTitle>Light falls on {PAWN_nameDef}'s face</QING_Event_AuroraSeen.choiceTitle>
+	<!-- EN: 极光笼罩殖民地时抬头仰望：5%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_AuroraSeen.description>Gazing up at the aurora over the colony: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_AuroraSeen.description>
+	<!-- EN: 仰望极光 -->
+	<QING_Event_AuroraSeen.label>Under the Aurora</QING_Event_AuroraSeen.label>
 	<!-- EN: 孩子响亮的啼哭穿透产房。{PAWN_nameDef} 抱着这个小小的生命，感觉自己的心被什么悄悄重塑了。 -->
 	<QING_Event_Birth.choiceText>The baby's cries pierce the room. Holding this tiny life, {PAWN_nameDef} feels something quietly reshaping within.</QING_Event_Birth.choiceText>
 	<!-- EN: 新生改变了{PAWN_nameDef} -->
@@ -14,6 +22,14 @@
 	<QING_Event_Birth.description>Personality shift after giving birth: 100% chance for the mother to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Biotech DLC).</QING_Event_Birth.description>
 	<!-- EN: 初为人母 -->
 	<QING_Event_Birth.label>Becoming a Mother</QING_Event_Birth.label>
+	<!-- EN: 一头野兽选择了信任{PAWN_nameDef}。被这样的信任包裹着，人也变得柔软了些。 -->
+	<QING_Event_BondWithAnimal.choiceText>A beast chose to trust {PAWN_nameDef}. Wrapped in that trust, a person grows a little softer.</QING_Event_BondWithAnimal.choiceText>
+	<!-- EN: {PAWN_nameDef} 有了一位不会说话的朋友 -->
+	<QING_Event_BondWithAnimal.choiceTitle>{PAWN_nameDef} has a friend who cannot speak</QING_Event_BondWithAnimal.choiceTitle>
+	<!-- EN: 与动物建立起羁绊：20%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_BondWithAnimal.description>Forming a bond with an animal: 20% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_BondWithAnimal.description>
+	<!-- EN: 沉默的伙伴 -->
+	<QING_Event_BondWithAnimal.label>A Silent Companion</QING_Event_BondWithAnimal.label>
 	<!-- EN: 至亲的离世让{PAWN_nameDef} 深受打击。悲痛过后，性格也在不知不觉中发生了转变。 -->
 	<QING_Event_FamilyDied.choiceText>The loss of a loved one hits {PAWN_nameDef} hard. After the grief, their personality quietly shifts.</QING_Event_FamilyDied.choiceText>
 	<!-- EN: 亲人的离世改变了{PAWN_nameDef} -->
@@ -22,6 +38,14 @@
 	<QING_Event_FamilyDied.description>Personality shift after the death of a loved one: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_FamilyDied.description>
 	<!-- EN: 亲人离世 -->
 	<QING_Event_FamilyDied.label>Death of a Family Member</QING_Event_FamilyDied.label>
+	<!-- EN: 那一刻的灵光没有白白溜走，它在{PAWN_nameDef} 心里留下了点什么。 -->
+	<QING_Event_InspirationStarted.choiceText>That spark did not slip away unheeded — it left something behind in {PAWN_nameDef}.</QING_Event_InspirationStarted.choiceText>
+	<!-- EN: 灵感擦过{PAWN_nameDef} 的指尖 -->
+	<QING_Event_InspirationStarted.choiceTitle>Inspiration brushes {PAWN_nameDef}'s fingertips</QING_Event_InspirationStarted.choiceTitle>
+	<!-- EN: 灵感降临时的心境余韵：5%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_InspirationStarted.description>The afterglow of sudden inspiration: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_InspirationStarted.description>
+	<!-- EN: 灵光一闪 -->
+	<QING_Event_InspirationStarted.label>A Flash of Insight</QING_Event_InspirationStarted.label>
 	<!-- EN: 圣物加身的那一刻，{PAWN_nameDef} 听见帝国的高呼。从今往后，{PAWN_pronoun} 不再只是自己，还是一名帝国的骑士。 -->
 	<QING_Event_KnightTitle.choiceText>As the relic is bestowed, {PAWN_nameDef} hears the Empire's acclaim. From now on, they are no longer just themselves — but a Knight of the Empire.</QING_Event_KnightTitle.choiceText>
 	<!-- EN: 骑士爵位改变了{PAWN_nameDef} -->
@@ -30,6 +54,14 @@
 	<QING_Event_KnightTitle.description>Personality shift after first being knighted: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Royalty DLC).</QING_Event_KnightTitle.description>
 	<!-- EN: 受封骑士 -->
 	<QING_Event_KnightTitle.label>Knighted</QING_Event_KnightTitle.label>
+	<!-- EN: 一件足以载入史册的造物在{PAWN_nameDef} 手中诞生。那份专注与狂热，已经渗进了骨子里。 -->
+	<QING_Event_LegendaryCrafted.choiceText>A creation worthy of the histories comes from {PAWN_nameDef}'s hands. That focus and fervour have seeped into the bone.</QING_Event_LegendaryCrafted.choiceText>
+	<!-- EN: {PAWN_nameDef} 铸出了传奇 -->
+	<QING_Event_LegendaryCrafted.choiceTitle>{PAWN_nameDef} forged a legend</QING_Event_LegendaryCrafted.choiceTitle>
+	<!-- EN: 亲手铸出传奇品质造物：必定触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_LegendaryCrafted.description>Crafting a legendary-quality item by hand: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_LegendaryCrafted.description>
+	<!-- EN: 传奇诞生 -->
+	<QING_Event_LegendaryCrafted.label>A Legend is Born</QING_Event_LegendaryCrafted.label>
 	<!-- EN: 新婚燕尔，生活翻开了新的一页。在婚姻的滋养下，{PAWN_nameDef} 感觉到自己的性格正在悄然转变。 -->
 	<QING_Event_Marriage.choiceText>After tying the knot, {PAWN_nameDef} feels their personality quietly shifting.</QING_Event_Marriage.choiceText>
 	<!-- EN: 婚姻改变了{PAWN_nameDef} -->
@@ -38,6 +70,30 @@
 	<QING_Event_Marriage.description>Personality shift after the wedding: 50% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Marriage.description>
 	<!-- EN: 结婚 -->
 	<QING_Event_Marriage.label>Marriage</QING_Event_Marriage.label>
+	<!-- EN: 机械的残骸与虫巢的黏液还在冒烟。活下来的人，总归会和从前不太一样。 -->
+	<QING_Event_MechThreatDefeated.choiceText>Mech wreckage and hive slime are still smoking. Those who survive always come out a little different.</QING_Event_MechThreatDefeated.choiceText>
+	<!-- EN: {PAWN_nameDef} 站在了废墟上 -->
+	<QING_Event_MechThreatDefeated.choiceTitle>{PAWN_nameDef} stands on the ruins</QING_Event_MechThreatDefeated.choiceTitle>
+	<!-- EN: 击退机械集群或清理虫巢后：5%几率触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_MechThreatDefeated.description>After driving off a mech cluster or clearing an insect hive: 5% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_MechThreatDefeated.description>
+	<!-- EN: 站在废墟上 -->
+	<QING_Event_MechThreatDefeated.label>Standing on the Ruins</QING_Event_MechThreatDefeated.label>
+	<!-- EN: 父亲与母亲都已离去，从此再无归处。孑然一身的人，往往会在孤独里长出新的棱角。 -->
+	<QING_Event_ParentsBothDied.choiceText>Father and mother are both gone, and there is no home left to return to. Those left alone tend to grow new edges in the solitude.</QING_Event_ParentsBothDied.choiceText>
+	<!-- EN: {PAWN_nameDef} 的世界安静了下来 -->
+	<QING_Event_ParentsBothDied.choiceTitle>{PAWN_nameDef}'s world has gone quiet</QING_Event_ParentsBothDied.choiceTitle>
+	<!-- EN: 父母相继离世后孑然一身：必定触发，信封三选一获得随机特性（每人一生一次） -->
+	<QING_Event_ParentsBothDied.description>Left alone after both parents have passed: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_ParentsBothDied.description>
+	<!-- EN: 双亲离世 -->
+	<QING_Event_ParentsBothDied.label>Both Parents Gone</QING_Event_ParentsBothDied.label>
+	<!-- EN: 心灵相连的另一端，是另一个人的温度。这份链接悄悄改写了{PAWN_nameDef} 的一部分。 -->
+	<QING_Event_PsychicBonded.choiceText>At the other end of the bond is another person's warmth. The link quietly rewrote a part of {PAWN_nameDef}.</QING_Event_PsychicBonded.choiceText>
+	<!-- EN: {PAWN_nameDef} 的灵魂有了回响 -->
+	<QING_Event_PsychicBonded.choiceTitle>{PAWN_nameDef}'s soul has an echo</QING_Event_PsychicBonded.choiceTitle>
+	<!-- EN: 与他人建立心灵链接：必定触发，信封三选一获得随机特性（每人一生一次，需生物科技DLC） -->
+	<QING_Event_PsychicBonded.description>Forming a psychic bond with another: 100% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Biotech DLC).</QING_Event_PsychicBonded.description>
+	<!-- EN: 心灵相连 -->
+	<QING_Event_PsychicBonded.label>Psychically Bound</QING_Event_PsychicBonded.label>
 	<!-- EN: 再一次睁开眼，{PAWN_nameDef} 说不清自己在生死之间看到了什么，只觉得有些东西从此不一样了。 -->
 	<QING_Event_Resurrected.choiceText>Opening their eyes again, {PAWN_nameDef} cannot say what they saw between life and death. Some things will never be the same.</QING_Event_Resurrected.choiceText>
 	<!-- EN: 生死之间改变了{PAWN_nameDef} -->
@@ -46,4 +102,12 @@
 	<QING_Event_Resurrected.description>Personality shift after resurrection: 20% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn).</QING_Event_Resurrected.description>
 	<!-- EN: 死而复生 -->
 	<QING_Event_Resurrected.label>Back from the Dead</QING_Event_Resurrected.label>
+	<!-- EN: 血肉在眼前重新排列、蠕动、成形。那一夜之后，{PAWN_nameDef} 梦里的东西开始变得不太一样。 -->
+	<QING_Event_WitnessedFleshShaping.choiceText>Flesh rearranged, writhed and took shape before their eyes. After that night, the things in {PAWN_nameDef}'s dreams began to change.</QING_Event_WitnessedFleshShaping.choiceText>
+	<!-- EN: {PAWN_nameDef} 忘不掉那一幕 -->
+	<QING_Event_WitnessedFleshShaping.choiceTitle>{PAWN_nameDef} cannot forget that sight</QING_Event_WitnessedFleshShaping.choiceTitle>
+	<!-- EN: 亲眼看着血肉被重新塑形：10%几率触发，信封三选一获得随机特性（每人一生一次，需异象DLC） -->
+	<QING_Event_WitnessedFleshShaping.description>Watching flesh being reshaped before your eyes: 10% chance to trigger, gaining a random trait through a trait-choice letter (once per pawn, requires Anomaly DLC).</QING_Event_WitnessedFleshShaping.description>
+	<!-- EN: 目睹血肉塑造 -->
+	<QING_Event_WitnessedFleshShaping.label>Witnessed Flesh Shaping</QING_Event_WitnessedFleshShaping.label>
 </LanguageData>

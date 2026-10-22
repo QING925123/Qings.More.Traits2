@@ -319,6 +319,17 @@ namespace QING_Traits
             }
             uiListing.Gap(QingTheme.GapS);
 
+            // 7.5 显示特性池标签（注入式：特性自身不带标签，显示时才补「特性池：xxx」一行）
+            bool showTraitPoolTags = Settings.ShowTraitPoolTags;
+            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+                "QING_Settings_UI_ShowTraitPoolTags".Translate(), ref Settings.ShowTraitPoolTags,
+                "QING_Settings_UI_ShowTraitPoolTags_Tooltip");
+            if (Settings.ShowTraitPoolTags != showTraitPoolTags)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(QingTheme.GapS);
+
             // 8. 界面动画（P4）：扫描线、呼吸光、开关拇指滑行、数值跳动。
             // 默认关 —— 纯装饰性动效，不该在玩家只想改个设置时挡路；
             // 低配机与晕动症玩家也默认不受影响，想要科技感的人自己打开。

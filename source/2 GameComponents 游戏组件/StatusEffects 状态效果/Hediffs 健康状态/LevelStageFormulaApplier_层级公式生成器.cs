@@ -34,6 +34,9 @@ namespace QING_Traits
         /// <summary>是否已执行过（防止重复烘焙）</summary>
         private static bool applied;
 
+        /// <summary>本次启动实际烘焙的 HediffDef 数量（供启动自检报告读取）</summary>
+        public static int AppliedCount { get; private set; }
+
         /// <summary>
         /// 静态构造函数：由 RimWorld 在 Def 加载完成后自动调用。
         /// </summary>
@@ -102,10 +105,9 @@ namespace QING_Traits
                 }
             }
 
-            if (appliedCount > 0)
-            {
-                LogUtil.Message(ModuleName, $"已为 {appliedCount} 个 HediffDef 按公式生成 stages。");
-            }
+            // 不在加载期直接打日志：此时补丁类还没完成静态构造，日志会被夹在别人的输出中间。
+            // 只把数量记下来，由 PatchRegistry 的启动自检统一排版输出。
+            AppliedCount = appliedCount;
         }
     }
 }

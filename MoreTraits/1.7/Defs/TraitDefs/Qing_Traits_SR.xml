@@ -1676,4 +1676,27 @@
 			<li>QING_TB</li>
 		</conflictingTraits>
 	</TraitDef>
+/
+	<TraitDef>
+		<defName>QING_HLZ</defName>
+		<degreeDatas>
+			<li>
+				<label>唤雷者</label>
+				<description>{PAWN_nameDef}的神经系统在多次电击事故后被重塑，能感知大气中的电荷梯度——{PAWN_pronoun}抬头看云，就知道哪片云已经蓄满了怒意。只要{PAWN_pronoun}抬手，云层便会应和，把积攒的电荷一次性导向{PAWN_possessive}所指之处。\n\n&lt;color=#00FF00&gt;【技能】\n - 雷击：圈选落点，连落 5 道雷，每道雷对范围内目标造成爆炸伤害。&lt;/color&gt;</description>
+				<skillGains>
+					<Shooting>2</Shooting>
+				</skillGains>
+			</li>
+		</degreeDatas>
+		<requiredWorkTags>
+			<li>Violent</li>
+		</requiredWorkTags>
+		<modExtensions>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<abilities>
+					<li>QING_Ability_LightningStrike</li>
+				</abilities>
+			</li>
+		</modExtensions>
+	</TraitDef>
 </Defs>

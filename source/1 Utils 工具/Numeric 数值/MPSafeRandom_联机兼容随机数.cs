@@ -158,17 +158,17 @@ namespace QING_Traits
             if (mtb == 0.0) return true;                            // mtb 为 0：必然发生
             if (mtb < 0.0)
             {
-                Log.Error("[QING_Traits] MPSafeRandom.MTBEventOccurs 收到负数 mtb=" + mtb + "（context=" + context + "）");
+                LogUtil.Error("MPSafeRandom.MTBEventOccurs 收到负数 mtb=" + mtb + "（context=" + context + "）");
                 return true;
             }
             if (mtbUnit <= 0f)
             {
-                Log.Error("[QING_Traits] MPSafeRandom.MTBEventOccurs 收到非法 mtbUnit=" + mtbUnit + "（context=" + context + "）");
+                LogUtil.Error("MPSafeRandom.MTBEventOccurs 收到非法 mtbUnit=" + mtbUnit + "（context=" + context + "）");
                 return false;
             }
             if (ticksSinceLastCheck <= 0f)
             {
-                Log.Error("[QING_Traits] MPSafeRandom.MTBEventOccurs 收到非法 ticksSinceLastCheck=" + ticksSinceLastCheck + "（context=" + context + "）");
+                LogUtil.Error("MPSafeRandom.MTBEventOccurs 收到非法 ticksSinceLastCheck=" + ticksSinceLastCheck + "（context=" + context + "）");
                 return false;
             }
 
@@ -176,7 +176,7 @@ namespace QING_Traits
             double chancePerCheck = (double)ticksSinceLastCheck / (mtb * (double)mtbUnit);
             if (chancePerCheck <= 0.0)
             {
-                Log.Error("[QING_Traits] MPSafeRandom.MTBEventOccurs 得到非正概率 chancePerCheck=" + chancePerCheck
+                LogUtil.Error("MPSafeRandom.MTBEventOccurs 得到非正概率 chancePerCheck=" + chancePerCheck
                     + "（mtb=" + mtb + ", mtbUnit=" + mtbUnit + ", ticksSinceLastCheck=" + ticksSinceLastCheck + "）");
                 return false;
             }

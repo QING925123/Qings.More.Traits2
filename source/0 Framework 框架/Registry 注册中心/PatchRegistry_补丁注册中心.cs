@@ -79,7 +79,6 @@ namespace QING_Traits.PatchSystem
         /// </summary>
         static PatchRegistry()
         {
-            LogUtil.Message("[QING PatchRegistry] 开始初始化...");
             harmony = new Harmony(MainHarmonyId);
 
             // 自动发现并注册所有补丁模块
@@ -97,50 +96,253 @@ namespace QING_Traits.PatchSystem
             // 异常隔离仍然必要：本类的静态构造函数先于所有分线补丁执行
             // （分线补丁要通过 GetFallbackChannel 取实例，会触发本类初始化），
             // 一旦异常逃逸，故障面会从「一个补丁没打上」放大成「全部补丁和分线一起失效」。
+            bool assembleFailed = false;
+            string assembleError = null;
             try
             {
                 PatchAssembler.Assemble(harmony);
-                LogUtil.Message(PatchAssembler.BuildSummary());
             }
             catch (Exception ex)
             {
+                assembleFailed = true;
+                assembleError = ex.Message;
                 LogUtil.Error($"[PatchRegistry] 显式装配失败，批量补丁注册中断: {ex.Message}");
             }
 
-            // 补丁归属审计摘要：紧跟在装配摘要之后输出，
-            // 让「装了多少个类」与「归属分布如何」相邻可读，便于一眼核对。
+            // 补丁归属审计：先单独跑一遍把结果写进缓存，后面的排版只读缓存，
+            // 不会因为审计本身出错而连统计数字都拿不到。
             // 审计是纯观测者，任何失败都不允许影响上方的装配结果。
+            bool auditFailed = false;
+            string auditError = null;
             try
             {
-                LogUtil.Message(PatchOwnershipAuditor.BuildSummary());
-
-                if (PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Undeclared) > 0
-                    || PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Dangling) > 0)
-                {
-                    LogUtil.Message("[QING PatchRegistry] 存在未声明归属或标签无效的补丁类，开启调试日志可查看明细");
-                }
+                PatchOwnershipAuditor.Audit();
             }
             catch (Exception ex)
             {
+                auditFailed = true;
+                auditError = ex.Message;
                 LogUtil.Error($"[PatchRegistry] 补丁归属审计失败: {ex.Message}");
             }
 
-            // 调试模式下输出通道总览、装配明细与归属明细，便于确认主干与分线的实际分布
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
+            // 摘要（常驻可见）与明细（受 ShowDebugLog 控制）不在静态构造里直接输出。
+            //
+            // 原因有两条：
+            //   1) 时序——本类的静态构造函数先于所有分线补丁执行，此刻 fallbackChannels 还是空的，
+            //      直接读会把「8 条分线」报成 0 条；而且补丁类各自的静态构造会把日志夹进区块中间，
+            //      把好不容易排好的对齐撕碎。
+            //   2) 排版——整块报告必须在同一时刻连续吐出，左边缘的对齐才有意义。
+            //
+            // LongEventHandler.ExecuteWhenFinished 会把回调排到加载长事件结束后执行：
+            // 那时所有补丁类都已静态构造完毕、分线通道齐全，且仍在主菜单出现之前，玩家看得见。
+            // 若调用时没有进行中的长事件，该方法会同步执行，退化成原来的行为，不会更糟。
+            LongEventHandler.ExecuteWhenFinished(() =>
             {
-                LogUtil.Message(BuildChannelReport());
+                LogStartupReport(assembleFailed, assembleError, auditFailed, auditError);
 
-                // 装配明细：逐类列出归属标签、应用条数与失败原因，
-                // 这是显式装配相对 PatchAll 最实用的增量信息
-                LogUtil.Message(PatchAssembler.BuildDetailReport());
-
-                // 归属明细同样只在调试模式输出：游离补丁有上百条，常驻日志会淹掉有用信息
-                if (PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Undeclared) > 0
-                    || PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Dangling) > 0)
+                if (Qing_Mod.Settings?.ShowDebugLog == true)
                 {
-                    LogUtil.Message(PatchOwnershipAuditor.BuildDetailReport());
+                    LogStartupDetails();
+                }
+
+                // 无论明细开关是否打开都要清空延迟缓冲：开关关闭时 LogUtil.Detail 不产出任何内容，
+                // 但缓冲区里的字符串仍然占着内存，不能留到下次进入主菜单。
+                LogUtil.FlushDeferredDetails();
+            });
+        }
+
+        /// <summary>
+        /// 输出启动自检摘要（常规可见，不受 ShowDebugLog 开关控制）。
+        ///
+        /// 区块标题也由本方法输出：整块报告现在被 LongEventHandler 收拢到加载结束时一次性打印，
+        /// 标题与条目必然连续，不会出现「标题孤零零、条目迟到几十行」的破排版。
+        /// </summary>
+        private static void LogStartupReport(bool assembleFailed, string assembleError,
+            bool auditFailed, string auditError)
+        {
+            // 先算账、后打印：标题里的「N 项就绪 / M 项待补」需要提前知道全部结果
+            int undeclared = 0;
+            int dangling = 0;
+            if (!auditFailed)
+            {
+                undeclared = PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Undeclared);
+                dangling = PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Dangling);
+            }
+
+            int pending = 0;
+            if (assembleFailed || PatchAssembler.UsedFallback || PatchAssembler.FailedCount > 0) pending++;
+            if (auditFailed || undeclared > 0 || dangling > 0) pending++;
+
+            // 五项体检：工作器 / 公式 / 补丁 / 通道 / 归属
+            LogUtil.Section(pending > 0
+                ? $"青的更多特性 2 · 启动自检（{5 - pending} 项就绪 · {pending} 项待补）"
+                : "青的更多特性 2 · 启动自检（全部就绪）");
+
+            // ---- 工作器 ----
+            LogUtil.Item("工作器", $"{TraitWorkerRegistry.RegisteredCount} 个"
+                + $" · Tick {TraitWorkerRegistry.TickWorkerCount}"
+                + $" / Rare {TraitWorkerRegistry.TickRareWorkerCount}"
+                + $" / Long {TraitWorkerRegistry.TickLongWorkerCount}");
+
+            // ---- 公式 ----
+            int formulaApplied = QING_LevelStageFormulaApplier.AppliedCount;
+            LogUtil.Item("公式", formulaApplied > 0
+                ? $"{formulaApplied} 个 HediffDef 已烘焙"
+                : "无需烘焙（无配方型 HediffDef）");
+
+            // ---- 补丁装配 ----
+            if (assembleFailed)
+            {
+                LogUtil.Fail("补丁", $"显式装配中断：{assembleError}");
+            }
+            else if (PatchAssembler.UsedFallback)
+            {
+                LogUtil.Hint("补丁", "显式装配已降级为 PatchAll 兜底（归属审计未返回补丁类）");
+            }
+            else if (PatchAssembler.FailedCount > 0)
+            {
+                LogUtil.Fail("补丁", $"{PatchAssembler.TotalCount} 类 · 失败 {PatchAssembler.FailedCount}"
+                    + "（开启「详细日志」可查）");
+            }
+            else
+            {
+                LogUtil.Item("补丁", $"{PatchAssembler.TotalCount} 类"
+                    + $" · {PatchAssembler.AppliedCount} 条 · 失败 0");
+            }
+
+            // ---- 通道：主干模块数与分线通道数，外加主干通道实际承载的补丁条数 ----
+            LogUtil.Item("通道", $"{registeredModules.Count} 主干 + {fallbackChannels.Count} 分线"
+                + $" · {CountPatchesByOwner(MainHarmonyId)} 条在管");
+
+            // ---- 补丁归属 ----
+            if (auditFailed)
+            {
+                LogUtil.Fail("归属", $"审计失败：{auditError}");
+                return;
+            }
+
+            LogUtil.Item("归属", $"{PatchOwnershipAuditor.CountOf(PatchOwnershipStatus.Declared)} 已声明"
+                + $" / {undeclared} 游离 / {dangling} 悬空");
+
+            // 归属不完整时给一条明确指引，而不是让玩家自己去猜该看哪里
+            if (undeclared > 0 || dangling > 0)
+            {
+                LogUtil.Hint("待补", $"{undeclared + dangling} 个补丁类归属不完整"
+                    + "（开启「详细日志」可查）");
+            }
+        }
+
+        /// <summary>
+        /// 输出启动自检明细（受 ShowDebugLog 开关控制）。
+        ///
+        /// 与旧实现的关键差异：不再把含换行符的多行字符串塞进一次 Log.Message。
+        /// 1.7 的日志窗口行高被 Math.Min(30f, ...) 封顶，多行文本会被裁成两行，
+        /// 所以这里改成「一个区块一条标题 + 每个条目单独一条日志」，
+        /// 并用 LogUtil.DetailItem 折行，避免几十个模块名各占一行。
+        /// </summary>
+        private static void LogStartupDetails()
+        {
+            // 明细区块的「只打一次标题」状态复位（本方法目前只跑一次，留着防止将来重入）
+            ownershipDetailHeaderPrinted = false;
+
+            // ---- 模块：14 个模块名折成一行 ----
+            if (registeredModules.Count > 0)
+            {
+                List<string> moduleNames = new List<string>(registeredModules.Count);
+                foreach (IPatchModule module in registeredModules)
+                {
+                    if (module != null) moduleNames.Add(module.ModuleName);
+                }
+
+                LogUtil.Detail($"补丁模块 {moduleNames.Count} 个");
+                LogUtil.DetailItem(LogUtil.Join(moduleNames));
+            }
+
+            // ---- 分线通道：通道 ID ｜ 原因 ｜ 责任人 ｜ 承载条数 ----
+            if (fallbackChannels.Count > 0)
+            {
+                LogUtil.Detail($"分线通道 {fallbackChannels.Count} 条");
+                foreach (PatchFallbackChannel channel in fallbackChannels.Values)
+                {
+                    string targetPart = string.IsNullOrEmpty(channel.TargetMod)
+                        ? string.Empty
+                        : $" → {channel.TargetMod}";
+                    LogUtil.DetailItem($"{channel.ChannelId}｜{channel.Reason}｜{channel.Owner}{targetPart}"
+                        + $"｜{CountPatchesByOwner(channel.ChannelId)} 条");
                 }
             }
+
+            // ---- 装配失败项：成功的 93 类不再逐条列（纯噪音），只列失败的 ----
+            IReadOnlyList<PatchAssemblyRecord> records = PatchAssembler.GetRecords();
+            List<PatchAssemblyRecord> failedRecords = new List<PatchAssemblyRecord>();
+            for (int i = 0; i < records.Count; i++)
+            {
+                if (!records[i].Succeeded) failedRecords.Add(records[i]);
+            }
+
+            if (failedRecords.Count > 0)
+            {
+                LogUtil.Detail($"装配失败 {failedRecords.Count} 条");
+                foreach (PatchAssemblyRecord record in failedRecords)
+                {
+                    LogUtil.DetailItem($"[{record.Owner}] {record.FullName}：{record.FailureMessage}");
+                }
+            }
+
+            // ---- 归属异常项：游离与悬空的类型名 ----
+            AppendOwnershipDetail(PatchOwnershipStatus.Dangling, "悬空");
+            AppendOwnershipDetail(PatchOwnershipStatus.Undeclared, "游离");
+
+            // 延迟明细（外部 Mod 兼容等）由调用方在最后统一 Flush，这里不重复输出
+        }
+
+        /// <summary>「补丁归属」明细区块的标题是否已输出（同一次报告只出一次标题）</summary>
+        private static bool ownershipDetailHeaderPrinted;
+
+        /// <summary>归属条目并入单行显示的数量上限，超过则逐条展开</summary>
+        private const int MaxInlineOwnershipEntries = 3;
+
+        /// <summary>
+        /// 追加某一归属状态的明细条目（无则整段跳过，避免打出「（无）」占位噪音）
+        /// </summary>
+        private static void AppendOwnershipDetail(PatchOwnershipStatus status, string title)
+        {
+            IReadOnlyList<PatchOwnershipEntry> entries = PatchOwnershipAuditor.GetEntries(status);
+            if (entries == null || entries.Count == 0) return;
+
+            // 悬空与游离共用「补丁归属」一个区块标题，标题只在第一次有内容时输出
+            if (!ownershipDetailHeaderPrinted)
+            {
+                LogUtil.Detail("补丁归属");
+                ownershipDetailHeaderPrinted = true;
+            }
+
+            // 数量少就并成一行（游离通常只有一两个），多了才展开，免得半屏都是类型名
+            if (entries.Count <= MaxInlineOwnershipEntries)
+            {
+                List<string> names = new List<string>(entries.Count);
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    names.Add(FormatOwnershipEntry(status, entries[i]));
+                }
+
+                LogUtil.DetailItem($"{title}（{entries.Count}）：{string.Join("、", names)}");
+                return;
+            }
+
+            LogUtil.DetailItem($"{title}（{entries.Count}）：");
+            for (int i = 0; i < entries.Count; i++)
+            {
+                LogUtil.DetailItem("  " + FormatOwnershipEntry(status, entries[i]));
+            }
+        }
+
+        /// <summary>统一条目格式：游离本来就没有归属模块，只给类型名</summary>
+        private static string FormatOwnershipEntry(PatchOwnershipStatus status, PatchOwnershipEntry entry)
+        {
+            return status == PatchOwnershipStatus.Undeclared
+                ? entry.FullName
+                : $"{entry.FullName} → {entry.Owner}";
         }
 
         /// <summary>
@@ -188,8 +390,6 @@ namespace QING_Traits.PatchSystem
                 {
                     RegisterModule(module);
                 }
-
-                LogUtil.Message($"[PatchRegistry] 成功注册 {registeredModules.Count} 个补丁模块");
             }
             catch (Exception ex)
             {
@@ -250,10 +450,8 @@ namespace QING_Traits.PatchSystem
 
             registeredModules.Add(module);
 
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[PatchRegistry] 已注册模块: {module.ModuleName}");
-            }
+            // 模块注册不再逐条打印：14 个模块各占一行纯属刷屏，
+            // 改为在启动自检的明细区一次性折行列出（见 LogStartupDetails）。
         }
 
         /// <summary>
@@ -340,10 +538,8 @@ namespace QING_Traits.PatchSystem
                 LogUtil.Error($"[PatchRegistry] 分线通道 {channelId} 声明为外部 Mod 兼容，但未填写目标 Mod");
             }
 
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[PatchRegistry] 已签发分线通道: {channelId}（原因 {reason}，责任人 {owner}）");
-            }
+            // 通道签发不再逐条打印：8 条「已签发分线通道...」会淹掉摘要，
+            // 改为在启动自检的明细区统一列出（见 LogStartupDetails）。
 
             return channel;
         }

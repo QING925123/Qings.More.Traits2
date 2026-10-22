@@ -208,7 +208,12 @@
 				<compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
 			</li>
 			<li Class="QING_Traits.CompProperties_TargetEffect_TraitMutation"/>
-			<li Class="QING_Traits.CompProperties_MutationTraits"/>
+			<!-- 候选特性来源：走特性池系统。QING_Pool_All = 无筛选，等价于旧的「全库 × 每档 degree」。
+			     想改成「只出本模组特性」就换 QING_Pool_QING；想按标签出就填 QING_Pool_Tag:人格。
+			     整个 traitPool 留空则回到旧的全库抽取逻辑。 -->
+			<li Class="QING_Traits.CompProperties_MutationTraits">
+				<traitPool>QING_Pool_All</traitPool>
+			</li>
 		</comps>
 	</ThingDef>
 	<!-- 超凡特性提取器 -->
@@ -356,7 +361,13 @@
 
     <comps>
       <!-- 数据存储组件：负责存储特性和动态显示（ThingComp） -->
-      <li Class="QING_Traits.CompProperties_TraitDisk"/>
+      <!-- 出货来源池：只出「显式标注过稀有度」且刷新率 > 0 的全池特性。
+           磁盘描述里那行「稀有度：X」要求特性本身有明确档位，
+           所以这里用 RarityDeclared 池（不是 Rarity_Any —— 后者会把全局默认档位兜底算进来）。
+           想放宽到任意档位就换成 QING_Pool_Rarity_Any，留空则退回旧的硬编码逻辑。 -->
+      <li Class="QING_Traits.CompProperties_TraitDisk">
+        <traitPool>QING_Pool_RarityDeclared</traitPool>
+      </li>
 
       <!-- 使用组件：负责发起使用任务和目标选择 -->
       <li Class="CompProperties_Usable">
@@ -848,7 +859,14 @@
       <li Class="CompProperties_Targetable">
         <compClass>QING_Traits.CompTargetable_HumanlikeOnly</compClass>
       </li>
-      <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier"/>
+      <!-- 出货来源池：只出 R 级、commonality > 0 的全池特性。
+           想改出货范围只改这里的池名，例如：
+           QING_Pool_Rarity_Any（六档任意）、QING_Pool_All（不限档位）、
+           QING_Pool_Tag:人格（某个标签池）。
+           留空 <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier"/> 则退回旧的硬编码 R 级逻辑。 -->
+      <li Class="QING_Traits.CompProperties_TargetEffect_TraitPurifier">
+        <traitPool>QING_Pool_Rarity_R</traitPool>
+      </li>
     </comps>
   </ThingDef>
 

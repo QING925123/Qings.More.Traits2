@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.TraitPool.QING_TraitTagDef 英文翻译（DefInjected 机制）
+	     中文原文在 MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml
+	     =================================================================== -->
+
+	<!-- EN: 人格 -->
+	<QING_TraitTag_Personality.label>Personality</QING_TraitTag_Personality.label>
+	<!-- EN: 塑造角色性格、情绪与社交倾向的特性。 -->
+	<QING_TraitTag_Personality.description>Traits that shape a character's temperament, mood and social leaning.</QING_TraitTag_Personality.description>
+
+	<!-- EN: 战斗 -->
+	<QING_TraitTag_Combat.label>Combat</QING_TraitTag_Combat.label>
+	<!-- EN: 影响射击、格斗、承伤或战场行为的特性。 -->
+	<QING_TraitTag_Combat.description>Traits that affect shooting, melee, damage taking or battlefield behaviour.</QING_TraitTag_Combat.description>
+
+	<!-- EN: 生产 -->
+	<QING_TraitTag_Production.label>Production</QING_TraitTag_Production.label>
+	<!-- EN: 影响制造、建造、采集、烹饪或研究效率的特性。 -->
+	<QING_TraitTag_Production.description>Traits that affect crafting, construction, gathering, cooking or research speed.</QING_TraitTag_Production.description>
+
+	<!-- EN: 社交 -->
+	<QING_TraitTag_Social.label>Social</QING_TraitTag_Social.label>
+	<!-- EN: 影响人际观感、社交判定、贸易价格或招募的特性。 -->
+	<QING_TraitTag_Social.description>Traits that affect opinions, social checks, trade prices or recruitment.</QING_TraitTag_Social.description>
+
+	<!-- EN: 精神 -->
+	<QING_TraitTag_Spiritual.label>Spiritual</QING_TraitTag_Spiritual.label>
+	<!-- EN: 影响心灵敏感度、冥想、灵能或精神状态的特性。 -->
+	<QING_TraitTag_Spiritual.description>Traits that affect psychic sensitivity, meditation, psycasting or mental states.</QING_TraitTag_Spiritual.description>
+
+	<!-- EN: 生存 -->
+	<QING_TraitTag_Survival.label>Survival</QING_TraitTag_Survival.label>
+	<!-- EN: 影响耐温、抗病、抗毒、饱食度或休息效率的特性。 -->
+	<QING_TraitTag_Survival.description>Traits that affect temperature tolerance, disease or toxin resistance, hunger or rest efficiency.</QING_TraitTag_Survival.description>
+
+	<!-- EN: 体质 -->
+	<QING_TraitTag_Constitution.label>Constitution</QING_TraitTag_Constitution.label>
+	<!-- EN: 源自血脉、异种躯体、合成改造或天生身体构造的特性。 -->
+	<QING_TraitTag_Constitution.description>Traits rooted in bloodline, alien anatomy, synthetic modification or innate body structure.</QING_TraitTag_Constitution.description>
+	<!-- EN: 工业 -->
+	<QING_TraitTag_Industrial.label>Industrial</QING_TraitTag_Industrial.label>
+	<!-- EN: 离开电气、机械、化学合成、基因工程或仿生义体就立不住的特性。 -->
+	<QING_TraitTag_Industrial.description>Traits that cannot stand without electricity, machinery, chemical synthesis, genetic engineering or bionic implants. Filter by this tag in the trait list if you play a tribal or medieval colony.</QING_TraitTag_Industrial.description>
+</LanguageData>

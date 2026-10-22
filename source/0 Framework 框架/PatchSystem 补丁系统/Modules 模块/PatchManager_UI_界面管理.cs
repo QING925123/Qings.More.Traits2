@@ -107,8 +107,6 @@ namespace QING_Traits.PatchSystem.UI
                     return;
                 }
 
-                LogUtil.Message("[QING_Traits] 强制染色已启用，注册颜色补丁");
-
                 // 注册 Trait.Label 补丁
                 harmony.Patch(
                     AccessTools.Property(typeof(global::RimWorld.Trait), "Label").GetGetMethod(),
@@ -825,6 +823,25 @@ namespace QING_Traits.PatchSystem.UI
                             sb.Append(" - " + traitLabel);
                             firstConflict = false;
                         }
+                    }
+                }
+
+                // 添加特性池标签（注入式展示）
+                // 某个特性属于哪些池，是由 TraitPoolRegistry 建索引时从三条通路收集出来的
+                // （QING_ 前缀 → 仅 QING 池 / TraitPoolTagsExtension / QING_TraitTagDef.traitDefNames），
+                // TraitDef 本身一个字段都不用改，所以只能在拼提示文本的最后补这一行。
+                // 标签行自己就带「特性池：」前缀，这里不再加标题，免得读起来像两段。
+                if (Qing_Mod.Settings.ShowTraitPoolTags)
+                {
+                    string tagLine = QING_Traits.TraitPool.TraitPoolUtility.GetTagLine(traitDef);
+                    if (!tagLine.NullOrEmpty())
+                    {
+                        sb.AppendLine();
+                        if (!addedAnyContent)
+                        {
+                            sb.AppendLine();
+                        }
+                        sb.Append(tagLine.Colorize(ColoredText.SubtleGrayColor));
                     }
                 }
 

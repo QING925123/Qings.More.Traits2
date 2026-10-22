@@ -205,6 +205,17 @@ namespace QING_Traits.PatchSystem
             return cachedRecords.AsReadOnly();
         }
 
+        // ================ 结构化统计补充（供启动报告排版取数） ================
+        //
+        // UsedFallback / FailedCount / AppliedCount 已在上面定义，这里只补两个聚合量，
+        // 避免启动日志为了一个数字去解析 BuildSummary() 的整句文本。
+
+        /// <summary> 参与装配的补丁类总数 </summary>
+        public static int TotalCount => cachedRecords?.Count ?? 0;
+
+        /// <summary> 装配成功的补丁类数 </summary>
+        public static int SucceededCount => TotalCount - failedCount;
+
         /// <summary>
         /// 生成单行装配摘要
         /// 适合启动期日志：无论装了多少类都只占一行

@@ -119,6 +119,23 @@ namespace QING_Traits
         /// </summary>
         private Trait GenerateRandomRTrait()
         {
+            // ===== 优先走特性池 =====
+            // 「只出 R 级」这一条由池的稀有度筛选器（QING_Pool_Rarity_R）负责，
+            // 这里只负责「从池里抽 1 个」和 commonality 权重。
+            string poolKey = (props as CompProperties_TargetEffect_TraitPurifier)?.traitPool;
+            if (!poolKey.NullOrEmpty())
+            {
+                List<Trait> fromPool = TraitPool.TraitPoolQuery.DrawTraits(poolKey, 1, "TraitPurifier");
+                if (fromPool.Count > 0)
+                {
+                    return fromPool[0];
+                }
+
+                LogUtil.Warning($"[QING_Traits] 特性提纯剂候选为空：池 {poolKey} 中没有可用特性（池可能被筛空或在设置里被关闭）");
+                return null;
+            }
+
+            // ===== 未配置池：沿用原有的全库 R 级抽取逻辑 =====
             var candidates = CollectValidRTraitCandidates();
 
             if (candidates.Count == 0)
@@ -234,6 +251,16 @@ namespace QING_Traits
     /// </summary>
     public class CompProperties_TargetEffect_TraitPurifier : CompProperties
     {
+        /// <summary>
+        /// 出货来源的池 key（对应 QING_PoolDef 的 defName，或标签池 key「QING_Pool_Tag:标签名」）。
+        ///
+        /// 【留空 = 保持旧行为】
+        /// 不填时仍走「全库 × 每档 degree、稀有度 == R、commonality &gt; 0」的老逻辑。
+        /// 填了则完全交给特性池系统，「只出 R 级」这类条件由池的稀有度筛选器负责，
+        /// 本类不再做任何 Def 级筛选。
+        /// </summary>
+        public string traitPool;
+
         public CompProperties_TargetEffect_TraitPurifier()
         {
             compClass = typeof(CompTargetEffect_TraitPurifier);

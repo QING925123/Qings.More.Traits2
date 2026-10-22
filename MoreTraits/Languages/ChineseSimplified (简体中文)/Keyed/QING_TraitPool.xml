@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- 特性池系统 · 通用文案 -->
+	<QING_TraitPool_TagLine>特性池：{0}</QING_TraitPool_TagLine>
+	<QING_TraitPool_TagPoolLabel>标签：{0}</QING_TraitPool_TagPoolLabel>
+	<QING_TraitPool_EntryCount>{0} 项</QING_TraitPool_EntryCount>
+	<QING_TraitPool_NoPools>暂未找到任何特性池或特性标签</QING_TraitPool_NoPools>
+	<QING_TraitPool_Toggle_Tooltip>启用或禁用此池。\n关闭后，抽取系统不会从这个池里取特性；已经获得的特性不受影响。</QING_TraitPool_Toggle_Tooltip>
+
+	<!-- 特性池系统 · 标签管理页 -->
+	<QING_TraitTag_ButtonTooltip>编辑这个特性的标签</QING_TraitTag_ButtonTooltip>
+	<QING_TraitTag_Intro>标签用来把特性归类，方便你在特性列表里按池筛选。\n内置标签由模组作者预置，自定义标签最多三个，可以随时改名、换色或删除。</QING_TraitTag_Intro>
+	<QING_TraitTag_BuiltinHeader>内置标签</QING_TraitTag_BuiltinHeader>
+	<QING_TraitTag_BuiltinEmpty>本模组暂未预置任何内置标签</QING_TraitTag_BuiltinEmpty>
+	<QING_TraitTag_CustomHeader>自定义标签</QING_TraitTag_CustomHeader>
+	<QING_TraitTag_CustomEmpty>还没有自定义标签。点下面的按钮新建一个。</QING_TraitTag_CustomEmpty>
+	<QING_TraitTag_Create>+ 新建标签</QING_TraitTag_Create>
+	<QING_TraitTag_CreateFailed>新建标签失败：可能已达上限，或名称不合法。</QING_TraitTag_CreateFailed>
+	<QING_TraitTag_DefaultName>新标签 {0}</QING_TraitTag_DefaultName>
+	<QING_TraitTag_RenameTitle>重命名标签</QING_TraitTag_RenameTitle>
+	<QING_TraitTag_DeleteConfirm>确定删除标签「{0}」吗？\n打过这个标签的特性只会失去这个标签，特性本身不受影响。</QING_TraitTag_DeleteConfirm>
+	<QING_TraitTag_EditorIntro>勾选下面的标签，把它们挂到这个特性上。\n这里只显示和管理你手动添加的标签；模组预置的归属不在此编辑。</QING_TraitTag_EditorIntro>
+	<QING_TraitTag_Save>保存</QING_TraitTag_Save>
+	<QING_TraitTag_ChangeColor>换色</QING_TraitTag_ChangeColor>
+	<QING_TraitTag_Delete>删除</QING_TraitTag_Delete>
+	<QING_TraitTag_CreateTitle>新建标签</QING_TraitTag_CreateTitle>
+	<QING_TraitTag_ColorTitle>选择颜色</QING_TraitTag_ColorTitle>
+	<QING_TraitTag_PickerHeader>给特性加标签</QING_TraitTag_PickerHeader>
+	<QING_TraitTag_PickerCount>共 {0} 个特性</QING_TraitTag_PickerCount>
+	<QING_TraitTag_PickerEmpty>本模组当前没有任何可用标签。</QING_TraitTag_PickerEmpty>
+	<QING_TraitTag_SourceLabel>来源：{0}</QING_TraitTag_SourceLabel>
+	<QING_TraitTag_SourceAll>全部来源</QING_TraitTag_SourceAll>
+	<QING_TraitTag_PoolLabel>池：{0}</QING_TraitTag_PoolLabel>
+	<QING_TraitTag_PoolAll>全部池</QING_TraitTag_PoolAll>
+	<QING_TraitTag_CopyTooltip>复制这个特性的标签组合，可以粘贴到别的特性上。</QING_TraitTag_CopyTooltip>
+	<QING_TraitTag_PasteTooltip>套用剪贴板里的标签组合。\n&lt;color=#88ff88&gt;(支持按住拖动以批量粘贴)&lt;/color&gt;</QING_TraitTag_PasteTooltip>
+	<QING_TraitTag_MsgCopied>已复制 {0} 个标签。</QING_TraitTag_MsgCopied>
+	<QING_TraitTag_MsgCopyEmpty>这个特性还没有任何标签可以复制。</QING_TraitTag_MsgCopyEmpty>
+	<QING_TraitTag_MsgPasteInvalid>剪贴板里没有可用的标签。</QING_TraitTag_MsgPasteInvalid>
+	<QING_TraitTag_SetTags>设置标签</QING_TraitTag_SetTags>
+	<QING_TraitTag_SetTagsWithCount>设置标签 ({0})</QING_TraitTag_SetTagsWithCount>
+	<QING_TraitTag_ColorPreviewText>标签颜色</QING_TraitTag_ColorPreviewText>
+	<QING_TraitTag_NoTags>暂无可用标签。请先在「标签管理」页新建一个自定义标签。</QING_TraitTag_NoTags>
+</LanguageData>

@@ -70,7 +70,7 @@ namespace QING_Traits
                 if (string.IsNullOrEmpty(tipString) || tipString.Trim().Length < 10)
                 {
                     // 如果TipString返回的内容太少，使用回退方法
-                    return BuildFallbackDescription(def, data);
+                    return AppendTagLine(BuildFallbackDescription(def, data), def);
                 }
                 
                 // 检查tipString是否仍然包含未解析的占位符
@@ -109,6 +109,10 @@ namespace QING_Traits
                     sb.AppendLine();
                 }
 
+                // 特性池标签不在这里补：上面那次 trait.TipString() 已经过
+                // PatchManager_UI.Trait_TipString_Patch，原版提示里自带「特性池：xxx」一行。
+                // 唯一没被覆盖的是下面 fallback 分支（它不调 TipString），所以那里单独补。
+
                 // 添加mod信息
                 string modName = def.modContentPack?.Name ?? "Unknown";
                 sb.Append(modName.Colorize(Color.gray));
@@ -122,6 +126,26 @@ namespace QING_Traits
             }
         }
         
+        /// <summary>
+        /// 把「特性池：人格、战斗」这一行接到提示文本末尾。
+        /// 标签是注入式体系，原版 TraitDef 一个字段都不改，所以展示端要自己拼。
+        /// </summary>
+        private static string AppendTagLine(string tip, TraitDef def)
+        {
+            if (tip.NullOrEmpty() || def == null)
+            {
+                return tip;
+            }
+
+            string tagLine = QING_Traits.TraitPool.TraitPoolUtility.GetTagLine(def);
+            if (tagLine.NullOrEmpty())
+            {
+                return tip;
+            }
+
+            return tip + "\n\n" + tagLine.Colorize(Color.gray);
+        }
+
         /// <summary>
         /// 创建一个临时的pawn对象，用于解析PAWN占位符
         /// </summary>

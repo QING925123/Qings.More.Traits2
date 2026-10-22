@@ -118,7 +118,8 @@ namespace QING_Traits
             cursorX += 30f; // Checkbox列宽
 
             // 1. 特性名称
-            Rect nameRect = new(cursorX, rect.y, wName, rect.height);
+            // 名称列右侧让出 24px 给「标签」按钮：标签是分类入口，不该挤占内容列宽
+            Rect nameRect = new(cursorX, rect.y, wName - 24f, rect.height);
 
             string traitLabel = row.Label;
             string key = $"{row.Def.defName}_{row.Data.degree}";
@@ -161,6 +162,15 @@ namespace QING_Traits
 
             // 只在名称列显示特性介绍
             TooltipHandler.TipRegion(nameRect, row.Tooltip);
+
+            // 1.5 标签按钮：点开给这个特性勾选玩家自定义标签
+            //     图标用原版铅笔（TexButton.Rename），1.7 仍存在（qing17 核实 0400208E:F）。
+            Rect tagButtonRect = new(cursorX + wName - 22f, rect.y + 5f, 20f, 24f);
+            TooltipHandler.TipRegion(tagButtonRect, "QING_TraitTag_ButtonTooltip".Translate());
+            if (Widgets.ButtonImage(tagButtonRect, TexButton.Rename))
+            {
+                Find.WindowStack.Add(new Dialog_TraitTagEditor(row.Def));
+            }
 
             cursorX += wName;
 

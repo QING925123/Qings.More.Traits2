@@ -232,11 +232,6 @@ namespace QING_Traits.PatchSystem.Need
                 {
                     LogUtil.Error("[QING Patch:NeedSupport] 未找到 CharacterEditor.TraitTool.RemoveTrait，角色编辑器兼容补丁（移除）未生效");
                 }
-
-                if (Qing_Mod.Settings?.ShowDebugLog == true)
-                {
-                    LogUtil.Message("[QING Patch:NeedSupport] 已挂载角色编辑器特性增删兼容补丁");
-                }
             }
             else if (Qing_Mod.Settings?.ShowDebugLog == true)
             {
@@ -550,7 +545,8 @@ namespace QING_Traits.PatchSystem.Need
             // 与原版的唯一差别：去掉了 !mech.IsColonyMech → EndCurrentJob 的强制结束作业分支
             if (___currentlyChargingMech != null)
             {
-                Log.Error("Tried charging on already charging mech charger!");
+                // 与原版同一条守卫：文案照抄原版，便于和原版日志对照排查
+                LogUtil.Error("Tried charging on already charging mech charger!");
                 return false;
             }
 

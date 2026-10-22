@@ -2465,4 +2465,85 @@
     </children>
   </EffecterDef>
 
+  <!-- QING_Ability_LightningStrike  (前摇 120 ticks = 2 秒)
+       设计意图：让「蓄雷」这件事在画面上看得见——
+       ① 起手一声充能音 + 地面雷环亮起
+       ② 0.3 秒内环浮现，与外环反向呼吸
+       ③ 0.6 秒电弧从地面向上喷射，像雷在往上爬
+       ④ 1.2 秒电火花全面散射，前摇结束正好接第一道落雷 -->
+  <EffecterDef>
+    <defName>QING_Effecter_LightningWarmup</defName>
+    <children>
+      <!-- ~~~~ 0.0s 起手充能音 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>EnergyShield_Reset</soundDef>
+      </li>
+      <!-- ~~~~ 0.0s 地面主雷环，持续呼吸到前摇结束 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>QING_Fleck_LightningRing</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>0.95~1.05</scale>
+        <speed>0</speed>
+      </li>
+      <!-- ~~~~ 0.3s 内环浮现，与外环错开相位 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_LightningRing</fleckDef>
+        <initialDelayTicks>18</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.55~0.65</scale>
+        <speed>0</speed>
+      </li>
+      <!-- ~~~~ 0.6s 电弧从地面向上喷射 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPArc</fleckDef>
+        <initialDelayTicks>36</initialDelayTicks>
+        <burstCount>8~12</burstCount>
+        <scale>0.80~1.30</scale>
+        <speed>1.60~2.80</speed>
+        <angle>85~95</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>26~46</airTime>
+      </li>
+      <!-- ~~~~ 1.2s 电火花向上散射，把蓄力推到顶点 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
+        <initialDelayTicks>72</initialDelayTicks>
+        <burstCount>16~24</burstCount>
+        <scale>0.55~1.00</scale>
+        <speed>1.20~2.40</speed>
+        <angle>30~150</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>30~55</airTime>
+      </li>
+      <!-- ~~~~ 全程：环内游走的电火花 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
+        <ticksBetweenMotes>8</ticksBetweenMotes>
+        <maxMoteCount>9999</maxMoteCount>
+        <initialDelayTicks>10</initialDelayTicks>
+        <scale>0.40~0.80</scale>
+        <positionRadius>1.40</positionRadius>
+        <speed>0.30~0.90</speed>
+        <angle>30~150</angle>
+      </li>
+      <!-- ~~~~ 全程：偶发的电弧放电 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPArc</fleckDef>
+        <chancePerTick>0.30</chancePerTick>
+        <chancePeriodTicks>8</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.35~0.75</scale>
+        <positionRadius>1.70</positionRadius>
+        <speed>0</speed>
+      </li>
+    </children>
+  </EffecterDef>
+
 </Defs>

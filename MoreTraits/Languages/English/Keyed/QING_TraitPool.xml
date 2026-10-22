@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Trait pool system · shared strings -->
+	<QING_TraitPool_TagLine>Trait pools: {0}</QING_TraitPool_TagLine>
+	<QING_TraitPool_TagPoolLabel>Tag: {0}</QING_TraitPool_TagPoolLabel>
+	<QING_TraitPool_EntryCount>{0} entries</QING_TraitPool_EntryCount>
+	<QING_TraitPool_NoPools>No trait pools or trait tags found</QING_TraitPool_NoPools>
+	<QING_TraitPool_Toggle_Tooltip>Enable or disable this pool.\nWhen disabled, drawing systems will not pick traits from it; traits already gained are unaffected.</QING_TraitPool_Toggle_Tooltip>
+
+	<!-- Trait pool system · tag management page -->
+	<QING_TraitTag_ButtonTooltip>Edit the tags of this trait</QING_TraitTag_ButtonTooltip>
+	<QING_TraitTag_Intro>Tags group traits so you can filter the list by pool.\nBuilt-in tags are provided by the mod author. You may create up to three custom tags, and rename, recolor or delete them at any time.</QING_TraitTag_Intro>
+	<QING_TraitTag_BuiltinHeader>Built-in Tags</QING_TraitTag_BuiltinHeader>
+	<QING_TraitTag_BuiltinEmpty>This mod does not ship any built-in tags</QING_TraitTag_BuiltinEmpty>
+	<QING_TraitTag_CustomHeader>Custom Tags</QING_TraitTag_CustomHeader>
+	<QING_TraitTag_CustomEmpty>No custom tags yet. Use the button below to create one.</QING_TraitTag_CustomEmpty>
+	<QING_TraitTag_Create>+ New Tag</QING_TraitTag_Create>
+	<QING_TraitTag_CreateFailed>Could not create the tag: the limit may be reached or the name is invalid.</QING_TraitTag_CreateFailed>
+	<QING_TraitTag_DefaultName>New Tag {0}</QING_TraitTag_DefaultName>
+	<QING_TraitTag_RenameTitle>Rename Tag</QING_TraitTag_RenameTitle>
+	<QING_TraitTag_DeleteConfirm>Delete the tag "{0}"?\nTraits carrying it simply lose the tag; the traits themselves are unaffected.</QING_TraitTag_DeleteConfirm>
+	<QING_TraitTag_EditorIntro>Check the tags below to attach them to this trait.\nOnly the tags you added manually are listed here; tags shipped by the mod are not editable.</QING_TraitTag_EditorIntro>
+	<QING_TraitTag_Save>Save</QING_TraitTag_Save>
+	<QING_TraitTag_ChangeColor>Color</QING_TraitTag_ChangeColor>
+	<QING_TraitTag_Delete>Delete</QING_TraitTag_Delete>
+	<QING_TraitTag_CreateTitle>New Tag</QING_TraitTag_CreateTitle>
+	<QING_TraitTag_ColorTitle>Pick a Color</QING_TraitTag_ColorTitle>
+	<QING_TraitTag_PickerHeader>Assign Tags to Traits</QING_TraitTag_PickerHeader>
+	<QING_TraitTag_PickerCount>{0} traits</QING_TraitTag_PickerCount>
+	<QING_TraitTag_PickerEmpty>This mod currently has no tags available.</QING_TraitTag_PickerEmpty>
+	<QING_TraitTag_SourceLabel>Source: {0}</QING_TraitTag_SourceLabel>
+	<QING_TraitTag_SourceAll>All Sources</QING_TraitTag_SourceAll>
+	<QING_TraitTag_PoolLabel>Pool: {0}</QING_TraitTag_PoolLabel>
+	<QING_TraitTag_PoolAll>All Pools</QING_TraitTag_PoolAll>
+	<QING_TraitTag_CopyTooltip>Copy this trait's tag set so you can paste it onto other traits.</QING_TraitTag_CopyTooltip>
+	<QING_TraitTag_PasteTooltip>Apply the tag set from the clipboard.\n&lt;color=#88ff88&gt;(Hold and drag to paste in bulk)&lt;/color&gt;</QING_TraitTag_PasteTooltip>
+	<QING_TraitTag_MsgCopied>Copied {0} tags.</QING_TraitTag_MsgCopied>
+	<QING_TraitTag_MsgCopyEmpty>This trait has no tags to copy yet.</QING_TraitTag_MsgCopyEmpty>
+	<QING_TraitTag_MsgPasteInvalid>No usable tags in the clipboard.</QING_TraitTag_MsgPasteInvalid>
+	<QING_TraitTag_SetTags>Tags</QING_TraitTag_SetTags>
+	<QING_TraitTag_SetTagsWithCount>Tags ({0})</QING_TraitTag_SetTagsWithCount>
+	<QING_TraitTag_ColorPreviewText>Tag color</QING_TraitTag_ColorPreviewText>
+	<QING_TraitTag_NoTags>No tags available. Create a custom tag on the Tag Management page first.</QING_TraitTag_NoTags>
+</LanguageData>

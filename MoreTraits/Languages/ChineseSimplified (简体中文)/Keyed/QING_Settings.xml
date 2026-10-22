@@ -33,6 +33,12 @@
 	<QING_Settings_PriceMode_Off_Short>价格设置：关</QING_Settings_PriceMode_Off_Short>
 	<QING_Settings_RarityMode_On_Short>等级设置：开</QING_Settings_RarityMode_On_Short>
 	<QING_Settings_RarityMode_Off_Short>等级设置：关</QING_Settings_RarityMode_Off_Short>
+
+	<QING_Settings_EditMode_Chance>几率</QING_Settings_EditMode_Chance>
+	<QING_Settings_EditMode_Level>等级</QING_Settings_EditMode_Level>
+	<QING_Settings_EditMode_Price>价格</QING_Settings_EditMode_Price>
+	<QING_Settings_EditMode_Color>颜色</QING_Settings_EditMode_Color>
+	<QING_Settings_EditMode_Tooltip>切换特性列表右侧要编辑的那一列。\n几率：调整出现几率；等级：调整稀有度等级；价格：调整市场价值偏移；颜色：指定显示颜色。\n三者互斥，所以这里是单选，而不是三个各管各的开关。</QING_Settings_EditMode_Tooltip>
 	<QING_Settings_Btn_SetColor>设置颜色</QING_Settings_Btn_SetColor>
 	<QING_Settings_Btn_CopyColor_Tooltip>复制带颜色标签的特性名称到剪贴板\n(例如：&lt;color=#FF0000&gt;特强体力&lt;/color&gt;)</QING_Settings_Btn_CopyColor_Tooltip>
 	<QING_Settings_Btn_PasteColor_Tooltip>从剪贴板粘贴颜色代码。\n&lt;color=#88ff88&gt;(支持点击并拖动以批量粘贴)&lt;/color&gt;</QING_Settings_Btn_PasteColor_Tooltip>
@@ -185,6 +191,13 @@
 	<QING_Settings_Task_Tooltip>启用或禁用此任务。\n关闭后，该任务将不再被游戏生成触发。</QING_Settings_Task_Tooltip>
 	<QING_Settings_Event_Tooltip>启用或禁用此事件。\n关闭后，该事件不再随机触发；已经发生的事件不受影响。</QING_Settings_Event_Tooltip>
 	
+	<!-- 特性设置二级标签页：特性列表 / 标签管理 -->
+	<QING_Settings_Traits_Tab_Traits>特性列表</QING_Settings_Traits_Tab_Traits>
+	<QING_Settings_Traits_Tab_Tags>标签管理</QING_Settings_Traits_Tab_Tags>
+	<QING_Settings_PoolLabel>池：{0}</QING_Settings_PoolLabel>
+	<QING_Settings_PoolLabel_Tooltip>按特性池筛选列表。可选池包括无限制池、各稀有度池，以及你自己创建的标签池。</QING_Settings_PoolLabel_Tooltip>
+	<QING_Settings_PoolAll>全部</QING_Settings_PoolAll>
+	
 	<!-- 特性通知设置 -->
 	<QING_Settings_Notification_Title>特性通知设置</QING_Settings_Notification_Title>
 	<QING_Settings_DisableTraitNotifications_Tooltip>关闭后不再显示来自特性的消息，包括健康状态和技能的自定义消息。
@@ -226,6 +239,8 @@
 	<QING_Settings_UI_ShowTraitSortButton_Tooltip>在角色界面特性标题旁边显示排序模式切换按钮，支持自动排序和自由拖拽排序</QING_Settings_UI_ShowTraitSortButton_Tooltip>
 	<QING_Settings_UI_ShowCompatTags>显示联动解锁标签</QING_Settings_UI_ShowCompatTags>
 	<QING_Settings_UI_ShowCompatTags_Tooltip>在特性描述末尾显示「解锁于：某 DLC / 联动 Mod」标签，用于标明该特性所需的扩展内容</QING_Settings_UI_ShowCompatTags_Tooltip>
+	<QING_Settings_UI_ShowTraitPoolTags>显示特性池标签</QING_Settings_UI_ShowTraitPoolTags>
+	<QING_Settings_UI_ShowTraitPoolTags_Tooltip>在特性的悬停提示末尾显示「特性池：人格、战斗……」这一行。标签由内置标签与你自建的标签共同决定；关掉只是不显示，不影响任何抽取逻辑</QING_Settings_UI_ShowTraitPoolTags_Tooltip>
 	<QING_Settings_UI_Animations>界面动画</QING_Settings_UI_Animations>
 	<QING_Settings_UI_Animations_Desc>开启后，设置界面会带扫描线、呼吸光、开关滑行、数值跳动等动效（快捷键 Ctrl+Shift+T 可随时切换）。默认关闭：这些动效只是装饰，关闭时界面响应更快，也不会让容易晕动的玩家不适。</QING_Settings_UI_Animations_Desc>
 	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态、互斥特性和技能遗忘速度信息</QING_Settings_UI_Info>
@@ -253,6 +268,11 @@
 
 	<!-- ========== 事件触发框架：三选一弹窗通用选择提示（仅三选一弹窗显示） ========== -->
 	<QING_Event_ChooseTraitPrompt>请选择其中一种性格特质，它将伴随 {PAWN_nameDef} 今后的生活。</QING_Event_ChooseTraitPrompt>
+
+	<!-- ========== 奖励信封：信纸抬头与按钮说明 ========== -->
+	<QING_Mail_Recipient>致：{PAWN_nameDef}</QING_Mail_Recipient>
+	<QING_Mail_Chosen>已选</QING_Mail_Chosen>
+	<QING_Mail_ConfirmDesc>确认领取后，这封信将从信箱中移除。</QING_Mail_ConfirmDesc>
 	<!-- ========== 缓存统计面板 ========== -->
 	<QING_Settings_Cache_Title>缓存统计</QING_Settings_Cache_Title>
 	<QING_Settings_Cache_RowStats>{0} 项　命中 {1}　未命中 {2}　命中率 {3}</QING_Settings_Cache_RowStats>

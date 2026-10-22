@@ -213,4 +213,9 @@
 	<QING_ZRTH.degreeDatas.0.description>A life of constant migration has given {PAWN_nameDef} astonishing adaptability; {PAWN_possessive} blood vessels contract and dilate on their own with the outside temperature. Whether surveying the poles or building in the desert, {PAWN_pronoun} adapts to the local climate at once.\n\n&lt;color=#00FF00&gt; - "Hits" on enemies may inflict "burn" and "frostbite"&lt;/color&gt;</QING_ZRTH.degreeDatas.0.description>
 	<!-- EN: 自然调和 -->
 	<QING_ZRTH.degreeDatas.0.label>Attuned to Nature</QING_ZRTH.degreeDatas.0.label>
+
+  	<!-- EN: 唤雷者 -->
+	<QING_HLZ.degreeDatas.0.label>Stormcaller</QING_HLZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经系统在多次电击事故后被重塑，能感知大气中的电荷梯度——{PAWN_pronoun}抬头看云，就知道哪片云已经蓄满了怒意。只要{PAWN_pronoun}抬手，云层便会应和，把积攒的电荷一次性导向{PAWN_possessive}所指之处。\n\n‹color=#00FF00›【技能】\n - 雷击：圈选落点，连落 5 道雷，每道雷对范围内目标造成爆炸伤害‹/color› -->
+	<QING_HLZ.degreeDatas.0.description>{PAWN_nameDef}'s nervous system was rewired by repeated electrocution accidents. {PAWN_pronoun} can feel the charge gradient in the air - {PAWN_pronoun} looks up at the clouds and simply knows which one is already brimming with fury. A single raised hand and the clouds obey, dumping their accumulated charge wherever {PAWN_pronoun} points.\n\n&lt;color=#00FF00&gt;[Ability]\n - Lightning Strike: mark a location to drop 5 bolts in a row， Each bolt deals explosive damage to targets in range&lt;/color&gt;</QING_HLZ.degreeDatas.0.description>
 </LanguageData>

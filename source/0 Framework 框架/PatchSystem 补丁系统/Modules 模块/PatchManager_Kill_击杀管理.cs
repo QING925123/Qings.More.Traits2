@@ -131,6 +131,18 @@ namespace QING_Traits.PatchSystem.Kill
                     LogUtil.Error($"[QING_Traits] [Kill模块] 机械师网络死亡清理异常: {ex.Message}");
                 }
 
+                // ===== 1.5 双亲离世：检查死者的子女是否"双亲皆已离世"（无需击杀者信息） =====
+                // 事件节点 ParentsBothDied 的判定入口在 PatchManager_EventTriggerNodes；
+                // Pawn.Kill 由本模块统一占用，因此不另开补丁，只在这里回调（符合补丁合并纪律）
+                try
+                {
+                    PatchManager_EventTriggerNodes.TriggerParentsBothDied(__instance);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[QING_Traits] [Kill模块] 双亲离世节点判定异常: {ex.Message}");
+                }
+
                 // 以下逻辑需要击杀者信息
                 if (dinfo == null) return;
                 if (dinfo.Value.Instigator is not Pawn killer) return;

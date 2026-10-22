@@ -58,12 +58,6 @@ namespace QING_Traits.PatchSystem.Trait
                 AccessTools.Method(typeof(ChoiceLetter_GrowthMoment), nameof(ChoiceLetter_GrowthMoment.MakeChoices)),
                 postfix: new HarmonyMethod(typeof(GrowthMomentTraitBonusPatch), nameof(GrowthMomentTraitBonusPatch.MakeChoices_Postfix))
             );
-
-            // 特性UI显示补丁已移至UI模块管理
-            // harmony.Patch(
-            //     AccessTools.Method(typeof(global::RimWorld.Trait), "TipString"),
-            //     postfix: new HarmonyMethod(typeof(Trait_TipString_Patch), nameof(Trait_TipString_Patch.Postfix))
-            // );
         }
 
         public void Unpatch(Harmony harmony)
@@ -104,12 +98,6 @@ namespace QING_Traits.PatchSystem.Trait
                 HarmonyPatchType.Postfix,
                 harmony.Id
             );
-            // 特性UI显示补丁已移至UI模块管理
-            // harmony.Unpatch(
-            //     AccessTools.Method(typeof(global::RimWorld.Trait), "TipString"),
-            //     HarmonyPatchType.Postfix,
-            //     harmony.Id
-            // );
         }
 
         #region 特性变更相关补丁
@@ -784,178 +772,6 @@ namespace QING_Traits.PatchSystem.Trait
                         record.passion = Passion.Minor;
                     }
                 }
-            }
-        }
-
-        #endregion
-
-        #region UI显示补丁
-
-        /// <summary>
-        /// 补丁：特性UI显示增强
-        /// 为特性的鼠标悬停信息添加附加的热情、被禁用的技能和免疫的健康状态
-        /// </summary>
-        public static class Trait_TipString_Patch
-        {
-            /// <summary>
-            /// 特性提示字符串的后置补丁
-            /// </summary>
-            public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
-            {
-                if (__instance == null)
-                    return;
-
-                TraitDef traitDef = __instance.def;
-                if (traitDef == null)
-                    return;
-
-                // 检查设置是否启用显示
-                if (Qing_Mod.Settings == null)
-                    return;
-
-                // 防止重复添加：检查结果中是否已经包含我们的翻译键
-                if (__result.Contains("QING_Trait_"))
-                    return;
-
-                StringBuilder sb = new();
-                sb.Append(__result);
-
-                bool addedAnyContent = false;
-
-                // 添加附加的热情信息
-                if (Qing_Mod.Settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
-                {
-                    sb.AppendLine();
-                    sb.AppendLine();
-                    sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle());
-
-                    foreach (SkillDef skillDef in traitDef.forcedPassions)
-                    {
-                        if (skillDef != null)
-                        {
-                            sb.AppendLine(" - " + skillDef.LabelCap);
-                        }
-                    }
-                    addedAnyContent = true;
-                }
-
-                // 添加被禁用的技能信息
-                if (Qing_Mod.Settings.ShowDisabledWorkTags && traitDef.disabledWorkTags != WorkTags.None)
-                {
-                    if (addedAnyContent)
-                    {
-                        sb.AppendLine();
-                    }
-                    else
-                    {
-                        sb.AppendLine();
-                        sb.AppendLine();
-                    }
-                    sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
-
-                    // 遍历所有可能的WorkTags值
-                    foreach (WorkTags workTag in Enum.GetValues(typeof(WorkTags)))
-                    {
-                        if (workTag != WorkTags.None && traitDef.disabledWorkTags.HasFlag(workTag))
-                        {
-                            // 使用WorkTags的翻译键获取中文名称
-                            string workTagLabel = ("WorkTag_" + workTag).Translate();
-                            sb.AppendLine(" - " + workTagLabel);
-                        }
-                    }
-                    addedAnyContent = true;
-                }
-
-                // 添加免疫健康状态信息
-                if (Qing_Mod.Settings.ShowImmuneHediffs)
-                {
-                    var immunityExtension = traitDef.GetModExtension<TraitHediffImmunityExtension>();
-                    if (immunityExtension != null && immunityExtension.immuneHediffs != null && immunityExtension.immuneHediffs.Count > 0)
-                    {
-                        if (addedAnyContent)
-                        {
-                            sb.AppendLine();
-                        }
-                        else
-                        {
-                            sb.AppendLine();
-                            sb.AppendLine();
-                        }
-                        sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle());
-
-                        // 收集所有有效的健康状态标签
-                        List<string> hediffLabels = [];
-                        foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
-                        {
-                            if (hediffDef != null)
-                            {
-                                hediffLabels.Add(hediffDef.LabelCap);
-                            }
-                        }
-
-                        // 用顿号连接并单行显示，前面加上" - "
-                        if (hediffLabels.Count > 0)
-                        {
-                            sb.AppendLine(" - " + string.Join("、", hediffLabels));
-                        }
-                    }
-                }
-
-                // 添加互斥特性信息
-                if (Qing_Mod.Settings.ShowConflictingTraits && traitDef.conflictingTraits != null && traitDef.conflictingTraits.Count > 0)
-                {
-                    if (addedAnyContent)
-                    {
-                        sb.AppendLine();
-                    }
-                    else
-                    {
-                        sb.AppendLine();
-                        sb.AppendLine();
-                    }
-                    sb.AppendLine("QING_Trait_ConflictingTraits".Translate().AsTipTitle());
-
-                    // 收集所有有效的互斥特性标签
-                    List<string> conflictingLabels = [];
-                    foreach (TraitDef conflictingDef in traitDef.conflictingTraits)
-                    {
-                        if (conflictingDef != null)
-                        {
-                            // 尝试获取第一个degree的标签
-                            if (conflictingDef.degreeDatas != null && conflictingDef.degreeDatas.Count > 0)
-                            {
-                                string label = conflictingDef.degreeDatas[0].LabelCap;
-                                if (!string.IsNullOrEmpty(label))
-                                {
-                                    conflictingLabels.Add(label);
-                                    continue;
-                                }
-                            }
-
-                            // 如果degree标签为空，使用特性定义的标签
-                            string traitLabel = conflictingDef.LabelCap;
-
-                            // 如果特性标签也为空，使用defName
-                            if (string.IsNullOrEmpty(traitLabel))
-                            {
-                                traitLabel = conflictingDef.defName;
-                            }
-
-                            if (!string.IsNullOrEmpty(traitLabel))
-                            {
-                                conflictingLabels.Add(traitLabel);
-                            }
-                        }
-                    }
-
-                    // 用顿号连接并单行显示，前面加上" - "
-                    if (conflictingLabels.Count > 0)
-                    {
-                        sb.AppendLine(" - " + string.Join("、", conflictingLabels));
-                    }
-                }
-
-                __result = sb.ToString();
             }
         }
 

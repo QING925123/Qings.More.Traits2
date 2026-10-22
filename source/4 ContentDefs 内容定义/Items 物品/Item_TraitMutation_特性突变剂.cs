@@ -158,6 +158,22 @@ namespace QING_Traits
             traits ??= [];
             if (traits.Count > 0) return;
 
+            // ===== 优先走特性池 =====
+            // Def 上填了 traitPool 时，候选完全由池决定（池负责 commonality 与标签/稀有度筛选），
+            // 这里只补上「三个候选必须来自三个不同 TraitDef」这一条突变剂专属约束。
+            string poolKey = (props as CompProperties_MutationTraits)?.traitPool;
+            if (!poolKey.NullOrEmpty())
+            {
+                traits.AddRange(TraitPool.TraitPoolQuery.DrawTraits(poolKey, 3, "Mutator_Draw3", 0f, true));
+
+                if (traits.Count == 0)
+                {
+                    LogUtil.Warning($"[QING_Traits] 特性突变剂候选为空：池 {poolKey} 中没有可用特性（可能被池筛选器排除，或池在设置里被关闭）");
+                }
+                return;
+            }
+
+            // ===== 未配置池：沿用原有的全库抽取逻辑 =====
             // 筛选所有合法特性
             var allAvailable = DefDatabase<TraitDef>.AllDefsListForReading
                 .SelectMany(def => def.degreeDatas.Select(d => new { def, data = d }))
@@ -243,6 +259,13 @@ namespace QING_Traits
                 }
 
                 sb.Append("\n\n- " + cleanName.Colorize(displayColor));
+
+                // 特性池标签：让玩家一眼看出这个候选属于哪一类池
+                string poolTagLine = QING_Traits.TraitPool.TraitPoolUtility.GetTagLine(t.def);
+                if (!poolTagLine.NullOrEmpty())
+                {
+                    sb.Append("\n   <color=#9A9A9A>" + poolTagLine + "</color>");
+                }
 
                 // 1. 基础描述
                 TraitDegreeData degreeData = t.def.DataAtDegree(t.Degree);
@@ -336,6 +359,16 @@ namespace QING_Traits
 
     public class CompProperties_MutationTraits : CompProperties
     {
+        /// <summary>
+        /// 候选特性来源的池 key（对应 QING_PoolDef 的 defName，或标签池 key「QING_Pool_Tag:标签名」）。
+        ///
+        /// 【留空 = 保持旧行为】
+        /// 不填时仍走「全库 × 每档 degree，commonality &gt; 0」的老逻辑，
+        /// 这样旧存档、旧 Def、以及不想用池的场合都不受影响。
+        /// 填了则完全交给特性池系统，抽取时只看池内条目。
+        /// </summary>
+        public string traitPool;
+
         public CompProperties_MutationTraits()
         {
             this.compClass = typeof(CompMutationTraits);
@@ -376,7 +409,6 @@ namespace QING_Traits
                 {
                     var prefixMethod = typeof(TraitMutationAgent_StackingPatch).GetMethod("CanStackWith_Prefix", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
                     harmony.Patch(originalMethod, prefix: new HarmonyMethod(prefixMethod));
-                    LogUtil.Message("[QING_Traits] TraitMutationAgent stacking patch applied successfully.");
                 }
                 else
                 {

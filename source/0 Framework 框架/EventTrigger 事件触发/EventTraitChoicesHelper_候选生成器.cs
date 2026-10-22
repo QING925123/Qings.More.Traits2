@@ -78,6 +78,33 @@ namespace QING_Traits.EventSystem
         }
 
         /// <summary>
+        /// 从特性池生成候选（推荐入口）。
+        /// </summary>
+        /// <remarks>
+        /// 与旧 GenerateCandidates 的区别只说一件事：筛选主体从「这里的硬编码」搬到了池定义里。
+        /// 池负责 Def 级筛选（前缀 / 标签 / 稀有度 / commonality / 黑白名单，可在 XML 里组合），
+        /// 这里只负责把它和「具体小人能不能拿」这两层拼起来：
+        /// <paramref name="fitMode"/> 控制 Pawn 级闸门的严格程度，
+        /// TraitFitMode.Full 与旧的 IsTraitAllowedForPawn 八条校验等价。
+        /// 抽取权重仍是玩家设置里的刷新率（commonality），与旧路径同源。
+        /// </remarks>
+        /// <param name="pawn">目标小人（候选适配基准）</param>
+        /// <param name="count">期望候选数量</param>
+        /// <param name="poolKey">特性池 key；留空或池不存在时返回空列表</param>
+        /// <param name="fitMode">Pawn 适配闸门档位</param>
+        /// <returns>候选特性列表（可能少于 count，极端情况为空）</returns>
+        public static List<Trait> GenerateCandidatesFromPool(
+            Pawn pawn, int count, string poolKey, TraitPool.TraitFitMode fitMode)
+        {
+            if (pawn?.story?.traits == null || count <= 0 || poolKey.NullOrEmpty())
+            {
+                return [];
+            }
+
+            return TraitPool.TraitPoolQuery.DrawTraits(pawn, poolKey, count, fitMode, "EventTraitChoice");
+        }
+
+        /// <summary>
         /// 完整特性合法性校验（参考 VSIE 的 TraitIsAllowed）
         ///
         /// 检查项：

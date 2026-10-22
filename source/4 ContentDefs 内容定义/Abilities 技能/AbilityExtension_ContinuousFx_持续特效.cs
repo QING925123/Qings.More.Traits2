@@ -189,7 +189,7 @@ namespace QING_Traits
                 if (!warnedTravelArch)
                 {
                     warnedTravelArch = true;
-                    Log.Warning("[QING] 飞行 fleck「" + def.defName + "」没有 archHeight，爱心会走直线。");
+                    LogUtil.Warning("飞行 fleck「" + def.defName + "」没有 archHeight，爱心会走直线。");
                 }
             }
 
@@ -423,7 +423,7 @@ namespace QING_Traits
                 catch (Exception e)
                 {
                     wasCastingRef = null;
-                    Log.Warning("[QING] 读取 Ability.wasCastingOnPrevTick 失败，起手特效改用剩余前摇判据：" + e.Message);
+                    LogUtil.Warning("读取 Ability.wasCastingOnPrevTick 失败，起手特效改用剩余前摇判据：" + e.Message);
                 }
             }
 
@@ -502,7 +502,7 @@ namespace QING_Traits
                 if (!loggedError)
                 {
                     loggedError = true;
-                    Log.Error("[QING] 持续特效驱动异常（后续同类异常将不再记录）：" + e);
+                    LogUtil.Error("持续特效驱动异常（后续同类异常将不再记录）：" + e);
                 }
             }
         }

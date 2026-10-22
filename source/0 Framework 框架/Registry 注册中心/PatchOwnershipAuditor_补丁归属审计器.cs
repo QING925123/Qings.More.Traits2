@@ -220,6 +220,11 @@ namespace QING_Traits.PatchSystem
         }
 
         /// <summary>
+        /// 审计覆盖的补丁类总数（供启动报告排版取数，不必重复走 CountOf 求和）
+        /// </summary>
+        public static int TotalCount => Audit().Count;
+
+        /// <summary>
         /// 生成单行审计摘要
         /// 适合启动期日志：无论游离多少都只占一行，不刷屏
         /// </summary>

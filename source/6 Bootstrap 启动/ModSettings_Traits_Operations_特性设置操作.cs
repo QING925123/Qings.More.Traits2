@@ -225,6 +225,9 @@ namespace QING_Traits
                 
                 // 将自定义稀有度设置为Unset（而不是删除key，这样才能在循环中正确识别Unset状态）
                 Settings.CustomTraitRarities[key] = TraitRaritySystem.RarityType.Unset;
+
+                // 稀有度变了 → 稀有度池的筛选结果也跟着变，必须让池缓存失效
+                TraitPool.TraitPoolRegistry.InvalidateCache();
                 
                 // 恢复原始概率值
                 if (Qing_ModSettings.originalCommonalities.TryGetValue(traitDef.degreeDatas.First(d => d.degree == degree), out float originalCommonality))
@@ -268,6 +271,9 @@ namespace QING_Traits
             {
                 // 保存稀有度到自定义字典
                 Settings.CustomTraitRarities[key] = rarityType;
+
+                // 稀有度变了 → 稀有度池的筛选结果也跟着变，必须让池缓存失效
+                TraitPool.TraitPoolRegistry.InvalidateCache();
 
                 // 获取稀有度定义
                 var rarityDef = TraitRaritySystem.TraitRarityDefCache.GetRarityDef(rarityType);

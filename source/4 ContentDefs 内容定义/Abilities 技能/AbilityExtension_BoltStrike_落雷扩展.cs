@@ -109,8 +109,8 @@ namespace QING_Traits
             DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(damageDef);
             if (def == null)
             {
-                Log.ErrorOnce(
-                    $"[QING_Traits] QING_AbilityExtension_BoltStrike 找不到 DamageDef \"{damageDef}\"，本次施法将不追加额外伤害。",
+                LogUtil.ErrorOnce(
+                    $"QING_AbilityExtension_BoltStrike 找不到 DamageDef \"{damageDef}\"，本次施法将不追加额外伤害。",
                     ("QING_BoltStrike_NoDamageDef_" + damageDef).GetHashCode());
             }
             return def;

@@ -61,10 +61,10 @@ namespace QING_Traits
 
             ScanAndRegisterAll();
 
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogRegistrationReport();
-            }
+            // 本类只负责把注册结果准备好，不再自己打日志。
+            // 启动自检整块（标题 + 全部条目 + 明细）由 PatchRegistry 在
+            // LongEventHandler.ExecuteWhenFinished 里统一输出——那时所有补丁类的静态构造
+            // 都已完成，分线通道数量才是真实值，排版也不会被夹在中间的日志撕碎。
         }
 
         /// <summary>
@@ -157,6 +157,15 @@ namespace QING_Traits
         /// <summary> 获取已注册的工作器总数 </summary>
         public static int RegisteredCount => _workerMap.Count;
 
+        /// <summary> Tick 分发组数量（启动自检报告直接读数，不必展开缓存快照） </summary>
+        public static int TickWorkerCount => _tickWorkers.Count;
+
+        /// <summary> TickRare 分发组数量 </summary>
+        public static int TickRareWorkerCount => _tickRareWorkers.Count;
+
+        /// <summary> TickLong 分发组数量 </summary>
+        public static int TickLongWorkerCount => _tickLongWorkers.Count;
+
         #region Tick 快速路径（供 GameComponent 使用）
 
         public static bool HasAnyTickWorkers => _tickWorkers.Count > 0;
@@ -208,18 +217,6 @@ namespace QING_Traits
         {
             _workerTypeToDef.TryGetValue(workerType, out var def);
             return def;
-        }
-
-        #endregion
-
-        #region 内部工具
-
-        private static void LogRegistrationReport()
-        {
-            LogUtil.Message("=== [QING TraitWorker v2.0] 注册报告 ===");
-            LogUtil.Message($"• 成功注册: {_workerMap.Count} 个");
-            LogUtil.Message($"• Tick 分发组: Tick={_tickWorkers.Count}, Rare={_tickRareWorkers.Count}, Long={_tickLongWorkers.Count}");
-            LogUtil.Message("======================================");
         }
 
         #endregion

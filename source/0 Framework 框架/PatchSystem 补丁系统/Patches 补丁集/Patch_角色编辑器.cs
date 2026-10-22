@@ -20,6 +20,23 @@ namespace QING_Traits
     public static class CharacterEditorPatch
     {
         /// <summary>
+        /// 登记一条兼容点明细（延迟输出，不在这里立即打日志）。
+        ///
+        /// 以前这 5 个兼容点各自打一整句英文（"Character Editor 'AddTrait' full
+        /// compatibility patch applied."），启动日志里是 5 行语言混杂、长度不一的噪音。
+        /// 现在只把条目塞进 LogUtil 的延迟缓冲区，由 PatchRegistry 的启动自检
+        /// 在加载结束时收进「◇ 明细 · 外部 Mod 兼容」区块统一输出：
+        /// 既保留「哪个兼容点生效了」的排查价值，又只占一个区块。
+        ///
+        /// 为什么要延迟——本类的静态构造函数与 PatchRegistry 的静态构造函数谁先执行不可控，
+        /// 直接打日志会造成「标题在上一屏、条目在下一屏」的破排版。
+        /// </summary>
+        private static void LogCompat(string point)
+        {
+            LogUtil.DeferDetail("外部 Mod 兼容", point);
+        }
+
+        /// <summary>
         /// 静态构造函数，在启动时应用 Harmony 补丁
         /// </summary>
         static CharacterEditorPatch()
@@ -48,7 +65,7 @@ namespace QING_Traits
                         harmony.Patch(addTraitOriginal, 
                             prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(AddTrait_Prefix)),
                             postfix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(AddTrait_Postfix)));
-                        LogUtil.Message("[QING] Character Editor 'AddTrait' full compatibility patch applied.");
+                        LogCompat("角色编辑器 · AddTrait");
                     }
 
                     // 2. 修补 RemoveTrait 方法（前置补丁）
@@ -56,7 +73,7 @@ namespace QING_Traits
                     if (removeTraitOriginal != null)
                     {
                         harmony.Patch(removeTraitOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(RemoveTrait_Prefix)));
-                        LogUtil.Message("[QING] Character Editor 'RemoveTrait' full compatibility patch applied.");
+                        LogCompat("角色编辑器 · RemoveTrait");
                     }
                 }
                 else
@@ -76,7 +93,7 @@ namespace QING_Traits
                         if (aRandomTraitsOriginal != null)
                         {
                             harmony.Patch(aRandomTraitsOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ARandomTraits_Prefix)));
-                            LogUtil.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied.");
+                            LogCompat("角色编辑器 · BlockBio.ARandomTraits");
                         }
                         else
                         {
@@ -86,7 +103,7 @@ namespace QING_Traits
                             if (aRandomTraitsOriginal != null)
                             {
                                 harmony.Patch(aRandomTraitsOriginal, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ARandomTraits_Prefix)));
-                                LogUtil.Message("[QING] Character Editor 'BlockBio.ARandomTraits' compatibility patch applied (using BindingFlags).");
+                                LogCompat("角色编辑器 · BlockBio.ARandomTraits（反射兜底）");
                             }
                             else
                             {
@@ -114,7 +131,7 @@ namespace QING_Traits
                 if (clearMethod != null)
                 {
                     harmony.Patch(clearMethod, prefix: new HarmonyMethod(typeof(CharacterEditorPatch), nameof(ListTrait_Clear_Prefix)));
-                    LogUtil.Message("[QING] List<Trait>.Clear compatibility patch applied.");
+                    LogCompat("角色编辑器 · List<Trait>.Clear");
                 }
             }
             catch (Exception ex)

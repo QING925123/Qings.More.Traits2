@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    按稀有度切分的特性池
+    ────────────────────────────────────────────────────────────────
+    用途：特性数据包、特性提纯剂、特性磁盘等「按档位出货」的道具，
+    不再各自在 C# 里写稀有度判断，统一引用这里的池。
+
+    判定口径：走 TraitColorLoader.GetTraitRarityType —— 与角色界面染色、
+    排序按钮、数据包、提纯剂完全一致，允许玩家在设置里自定义稀有度。
+    （若想让某个池只认 Def 上标注的原始稀有度，在筛选器里写 <useUserOverride>false</useUserOverride>。）
+
+    六个档位：B（劣等） / N（普通） / R（稀有） / SR（史诗） / SSR（传说） / UR（异常）
+-->
+<Defs>
+
+    <!-- ===== B 级（劣等）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_B</defName>
+        <label>B 级特性池</label>
+        <description>稀有度为 B（劣等）的全部特性，不限来源 mod。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>B</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== N 级（普通）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_N</defName>
+        <label>N 级特性池</label>
+        <description>稀有度为 N（普通）的全部特性，不限来源 mod。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>N</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== R 级（稀有）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_R</defName>
+        <label>R 级特性池</label>
+        <description>稀有度为 R（稀有）的全部特性，不限来源 mod。特性提纯剂的默认来源。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>R</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== SR 级（史诗）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_SR</defName>
+        <label>SR 级特性池</label>
+        <description>稀有度为 SR（史诗）的全部特性，不限来源 mod。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>SR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== SSR 级（传说）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_SSR</defName>
+        <label>SSR 级特性池</label>
+        <description>稀有度为 SSR（传说）的全部特性，不限来源 mod。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>SSR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== UR 级（异常）===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_UR</defName>
+        <label>UR 级特性池</label>
+        <description>稀有度为 UR（异常）的全部特性，不限来源 mod。</description>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 六个档位的合集：只包含「有明确稀有度」的特性 ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_Any</defName>
+        <label>任意已标注稀有度的特性池</label>
+        <description>六个档位（B / N / R / SR / SSR / UR）的合集。稀有度显示为「未设置」的特性不在其中，适合「只出有档位的货」的场合。</description>
+        <!-- 不放进特性列表页的池筛选下拉：单档位池已经把六个档位都列全了，再放合集只会让下拉变长 -->
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>B</li>
+                    <li>N</li>
+                    <li>R</li>
+                    <li>SR</li>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 只含「显式标注过稀有度」的特性 ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_RarityDeclared</defName>
+        <label>已标注稀有度的特性池</label>
+        <description>只包含作者或玩家显式定过档的特性：要么自己挂了 TraitRarityExtension，要么在某个 TraitRarityListDef 里被列出。没标注、只靠全局默认档位兜底的不算。特性磁盘用这个池。</description>
+        <!-- 不放进特性列表页的池筛选下拉：这是「标注来源」的元信息，玩家筛特性时用六档够用了 -->
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_RarityDeclared"/>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- =================================================================== -->
+    <!-- 「某档及以上」的保底池：供任务特性赋予（QuestTraitGrantUtility.BuildRarityPool）使用 -->
+    <!--                                                                    -->
+    <!-- 任务节点只声明「最低给到 SR 档」，实际候选是 SR + SSR + UR 三档，    -->
+    <!-- 靠一个 TraitPoolFilter_Rarity 的 <rarities> 列全就能表达，          -->
+    <!-- 不需要 PoolRef 套娃。这六个池全部不进特性列表页的筛选下拉（单档池已够用）。 -->
+    <!-- =================================================================== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_B</defName>
+        <label>B 级及以上特性池</label>
+        <description>稀有度为 B 及以上的全部特性（实际等于六档全含）。任务特性赋予的保底池。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>B</li>
+                    <li>N</li>
+                    <li>R</li>
+                    <li>SR</li>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_N</defName>
+        <label>N 级及以上特性池</label>
+        <description>稀有度为 N / R / SR / SSR / UR 的全部特性。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>N</li>
+                    <li>R</li>
+                    <li>SR</li>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_R</defName>
+        <label>R 级及以上特性池</label>
+        <description>稀有度为 R / SR / SSR / UR 的全部特性。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>R</li>
+                    <li>SR</li>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_SR</defName>
+        <label>SR 级及以上特性池</label>
+        <description>稀有度为 SR / SSR / UR 的全部特性。任务「高稀有度奖励」的默认保底池。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>SR</li>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_SSR</defName>
+        <label>SSR 级及以上特性池</label>
+        <description>稀有度为 SSR / UR 的全部特性。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>SSR</li>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Rarity_AtLeast_UR</defName>
+        <label>UR 级及以上特性池</label>
+        <description>稀有度为 UR 的全部特性（只有一档，等价于 QING_Pool_Rarity_UR）。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Rarity">
+                <rarities>
+                    <li>UR</li>
+                </rarities>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+</Defs>

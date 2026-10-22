@@ -26,8 +26,6 @@ namespace QING_Traits.Patches
                 AccessTools.Method(typeof(DamageWorker_AddInjury), nameof(DamageWorker_AddInjury.Apply)),
                 prefix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(HautsDamageWorker_AddInjury_ApplyPrefix))
             );
-            
-            LogUtil.Message("[QING_Traits] 伤害乘数补丁已注册");
         }
         
         /// <summary>

@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     QING_Traits.TraitPool.QING_PoolDef 英文翻译（DefInjected 机制）
+	     中文原文在 MoreTraits\1.7\Defs\TraitPool\Qing_TraitPoolDefs.xml
+	     =================================================================== -->
+
+	<!-- EN: 无限制池 -->
+	<QING_Pool_All.label>Unrestricted Pool</QING_Pool_All.label>
+	<!-- EN: 包含全游戏所有特性（原版 + DLC + 全部 mod）。关掉它会让所有抽取系统直接空池，因此不允许玩家手动关闭。 -->
+	<QING_Pool_All.description>Every trait in the game (core, DLCs and all mods). Disabling it would leave every drawing system empty, so it cannot be turned off manually.</QING_Pool_All.description>
+
+	<!-- EN: 仅 QING 特性 -->
+	<QING_Pool_QING.label>QING Traits Only</QING_Pool_QING.label>
+	<!-- EN: 只包含 defName 以 QING_ 开头的特性，即「青的更多特性2」自己新增的内容。 -->
+	<QING_Pool_QING.description>Only traits whose defName starts with QING_, i.e. the content added by Qing's More Traits 2 itself.</QING_Pool_QING.description>
+
+	<!-- EN: 仅 QING 特性（已启用） -->
+	<QING_Pool_QINGEnabled.label>QING Traits Only (Enabled)</QING_Pool_QINGEnabled.label>
+	<!-- EN: QING 特性中 commonality 大于 0 的部分，即玩家在设置里没有关掉的那些。 -->
+	<QING_Pool_QINGEnabled.description>The QING traits with commonality above 0, i.e. the ones the player has not disabled in the settings.</QING_Pool_QINGEnabled.description>
+
+	<!-- EN: 原版与其它 Mod 池 -->
+	<QING_Pool_Vanilla.label>Core and Other Mods</QING_Pool_Vanilla.label>
+	<!-- EN: 排除本项目新增特性，只保留原版、DLC 与其它 mod 提供的特性。 -->
+	<QING_Pool_Vanilla.description>Excludes this mod's own traits, keeping only those from core, DLCs and other mods.</QING_Pool_Vanilla.description>
+
+	<!-- ===== 按稀有度切分的池（中文原文在 MoreTraits\1.7\Defs\TraitPool\Qing_TraitRarityPools.xml） ===== -->
+
+	<!-- EN: B-Tier Trait Pool -->
+	<QING_Pool_Rarity_B.label>B-Tier Trait Pool</QING_Pool_Rarity_B.label>
+	<!-- EN: Every trait of rarity B (inferior), regardless of source mod. -->
+	<QING_Pool_Rarity_B.description>Every trait of rarity B (inferior), regardless of source mod.</QING_Pool_Rarity_B.description>
+
+	<!-- EN: N-Tier Trait Pool -->
+	<QING_Pool_Rarity_N.label>N-Tier Trait Pool</QING_Pool_Rarity_N.label>
+	<!-- EN: Every trait of rarity N (normal), regardless of source mod. -->
+	<QING_Pool_Rarity_N.description>Every trait of rarity N (normal), regardless of source mod.</QING_Pool_Rarity_N.description>
+
+	<!-- EN: R-Tier Trait Pool -->
+	<QING_Pool_Rarity_R.label>R-Tier Trait Pool</QING_Pool_Rarity_R.label>
+	<!-- EN: Every trait of rarity R (rare), regardless of source mod. The default source of the trait purifier. -->
+	<QING_Pool_Rarity_R.description>Every trait of rarity R (rare), regardless of source mod. The default source of the trait purifier.</QING_Pool_Rarity_R.description>
+
+	<!-- EN: SR-Tier Trait Pool -->
+	<QING_Pool_Rarity_SR.label>SR-Tier Trait Pool</QING_Pool_Rarity_SR.label>
+	<!-- EN: Every trait of rarity SR (epic), regardless of source mod. -->
+	<QING_Pool_Rarity_SR.description>Every trait of rarity SR (epic), regardless of source mod.</QING_Pool_Rarity_SR.description>
+
+	<!-- EN: SSR-Tier Trait Pool -->
+	<QING_Pool_Rarity_SSR.label>SSR-Tier Trait Pool</QING_Pool_Rarity_SSR.label>
+	<!-- EN: Every trait of rarity SSR (legendary), regardless of source mod. -->
+	<QING_Pool_Rarity_SSR.description>Every trait of rarity SSR (legendary), regardless of source mod.</QING_Pool_Rarity_SSR.description>
+
+	<!-- EN: UR-Tier Trait Pool -->
+	<QING_Pool_Rarity_UR.label>UR-Tier Trait Pool</QING_Pool_Rarity_UR.label>
+	<!-- EN: Every trait of rarity UR (anomalous), regardless of source mod. -->
+	<QING_Pool_Rarity_UR.description>Every trait of rarity UR (anomalous), regardless of source mod.</QING_Pool_Rarity_UR.description>
+
+	<!-- EN: Any Rated Trait Pool -->
+	<QING_Pool_Rarity_Any.label>Any Rated Trait Pool</QING_Pool_Rarity_Any.label>
+	<!-- EN: Union of all six rarity tiers (B / N / R / SR / SSR / UR). Traits shown as "not set" are not included; suited for "only rated goods" cases. -->
+	<QING_Pool_Rarity_Any.description>Union of all six rarity tiers (B / N / R / SR / SSR / UR). Traits shown as "not set" are not included; suited for "only rated goods" cases.</QING_Pool_Rarity_Any.description>
+
+	<!-- EN: Traits With a Declared Rarity -->
+	<QING_Pool_RarityDeclared.label>Traits With a Declared Rarity</QING_Pool_RarityDeclared.label>
+	<!-- EN: Only traits whose rarity was explicitly assigned — either via their own TraitRarityExtension or by being listed in a TraitRarityListDef. Traits that merely fall back to the global default rarity are excluded. Used by the trait disk. -->
+	<QING_Pool_RarityDeclared.description>Only traits whose rarity was explicitly assigned — either via their own TraitRarityExtension or by being listed in a TraitRarityListDef. Traits that merely fall back to the global default rarity are excluded. Used by the trait disk.</QING_Pool_RarityDeclared.description>
+
+	<!-- EN: Death Loop Random Trait Pool -->
+	<QING_Pool_DeathLoopTrait.label>Death Loop Random Trait Pool</QING_Pool_DeathLoopTrait.label>
+	<!-- EN: The part of the game-wide trait library with commonality above zero (thus respects the player's refresh-rate settings), excluding the Death Loop trait itself and internal blank traits. -->
+	<QING_Pool_DeathLoopTrait.description>The part of the game-wide trait library with commonality above zero (thus respects the player's refresh-rate settings), excluding the Death Loop trait itself and internal blank traits.</QING_Pool_DeathLoopTrait.description>
+	<!-- EN: Tier B and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_B.label>Tier B and Above Trait Pool</QING_Pool_Rarity_AtLeast_B.label>
+	<!-- EN: Every trait of rarity B or higher (effectively all six tiers). Fallback pool for quest trait rewards. -->
+	<QING_Pool_Rarity_AtLeast_B.description>Every trait of rarity B or higher (effectively all six tiers). Fallback pool for quest trait rewards.</QING_Pool_Rarity_AtLeast_B.description>
+
+	<!-- EN: Tier N and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_N.label>Tier N and Above Trait Pool</QING_Pool_Rarity_AtLeast_N.label>
+	<!-- EN: Every trait of rarity N / R / SR / SSR / UR. -->
+	<QING_Pool_Rarity_AtLeast_N.description>Every trait of rarity N / R / SR / SSR / UR.</QING_Pool_Rarity_AtLeast_N.description>
+
+	<!-- EN: Tier R and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_R.label>Tier R and Above Trait Pool</QING_Pool_Rarity_AtLeast_R.label>
+	<!-- EN: Every trait of rarity R / SR / SSR / UR. -->
+	<QING_Pool_Rarity_AtLeast_R.description>Every trait of rarity R / SR / SSR / UR.</QING_Pool_Rarity_AtLeast_R.description>
+
+	<!-- EN: Tier SR and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_SR.label>Tier SR and Above Trait Pool</QING_Pool_Rarity_AtLeast_SR.label>
+	<!-- EN: Every trait of rarity SR / SSR / UR. The default fallback pool for high-rarity quest rewards. -->
+	<QING_Pool_Rarity_AtLeast_SR.description>Every trait of rarity SR / SSR / UR. The default fallback pool for high-rarity quest rewards.</QING_Pool_Rarity_AtLeast_SR.description>
+
+	<!-- EN: Tier SSR and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_SSR.label>Tier SSR and Above Trait Pool</QING_Pool_Rarity_AtLeast_SSR.label>
+	<!-- EN: Every trait of rarity SSR / UR. -->
+	<QING_Pool_Rarity_AtLeast_SSR.description>Every trait of rarity SSR / UR.</QING_Pool_Rarity_AtLeast_SSR.description>
+
+	<!-- EN: Tier UR and Above Trait Pool -->
+	<QING_Pool_Rarity_AtLeast_UR.label>Tier UR and Above Trait Pool</QING_Pool_Rarity_AtLeast_UR.label>
+	<!-- EN: Every trait of rarity UR (a single tier, equivalent to QING_Pool_Rarity_UR). -->
+	<QING_Pool_Rarity_AtLeast_UR.description>Every trait of rarity UR (a single tier, equivalent to QING_Pool_Rarity_UR).</QING_Pool_Rarity_AtLeast_UR.description>
+
+</LanguageData>

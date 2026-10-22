@@ -103,6 +103,11 @@ namespace QING_Traits.EventSystem
         /// <summary>
         /// 候选范围：true=只抽 QING_ 前缀特性；false=全游戏特性（含原版）【默认 false】
         /// </summary>
+        /// <remarks>
+        /// 已被 <see cref="choiceTraitPoolKey"/> 取代，仅为旧版 XML 兼容而保留。
+        /// 两者同时存在时 choiceTraitPoolKey 优先。
+        /// </remarks>
+        [System.Obsolete("已由 choiceTraitPoolKey 取代，仅为旧版 XML 兼容保留；新内容请用特性池。", false)]
         public bool choiceOnlyQINGTraits = false;
 
         /// <summary>
@@ -110,7 +115,34 @@ namespace QING_Traits.EventSystem
         /// 留空/null = 不限制（按 choiceOnlyQINGTraits 决定全特性或 QING 特性）。
         /// 典型用法：让特定事件限定特性池（如"大病初愈"只出医疗/坚韧类特性）。
         /// </summary>
+        /// <remarks>
+        /// 已被 <see cref="choiceTraitPoolKey"/> 取代，仅为旧版 XML 兼容而保留。
+        /// 现在要限定范围，请改用特性池（QING_Pool_*），它能带标签、带稀有度、带组合筛选。
+        /// </remarks>
+        [System.Obsolete("已由 choiceTraitPoolKey 取代，仅为旧版 XML 兼容保留；新内容请用特性池。", false)]
         public List<TraitDef> choiceTraitPool;
+
+        /// <summary>
+        /// 【推荐】候选特性池 key（如 QING_Pool_QING / QING_Pool_All / QING_Pool_Tag:人格）。
+        /// </summary>
+        /// <remarks>
+        /// 填了就完全走特性池系统：Def 级筛选（前缀/标签/稀有度/commonality/黑名单）
+        /// 由池定义，Pawn 级适配由 <see cref="choiceFitMode"/> 决定，
+        /// 权重仍取玩家设置里的刷新率（commonality）。
+        /// 留空则退回 choiceOnlyQINGTraits + choiceTraitPool 的旧逻辑。
+        /// </remarks>
+        public string choiceTraitPoolKey;
+
+        /// <summary>
+        /// 走池时的 Pawn 适配闸门档位【默认 Full】。
+        /// None = 只按池筛，不看小人；Minimal = 再加「已拥有 / 与现有特性冲突」；
+        /// Full = 再加 kindDef 禁用、工作类型与工作标签、强制热情、背景故事禁用。
+        /// </summary>
+        /// <remarks>
+        /// Full 与旧的 IsTraitAllowedForPawn（8 条）等价 —— 保持默认即可，
+        /// 只有「故意想让候选忽略小人适性」的极端事件才需要下调。
+        /// </remarks>
+        public TraitPool.TraitFitMode choiceFitMode = TraitPool.TraitFitMode.Full;
 
         /// <summary>
         /// 弹窗是否允许取消（true=关闭弹窗后信封保留，可稍后再选；false=必须选择才能关闭）

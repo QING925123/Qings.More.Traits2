@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    内置特性池（Trait Pool）
+    ────────────────────────────────────────────────────────────────
+    一个池 = 若干筛选器的组合。三组列表的语义：
+        allOf  —— 必须全部满足（AND）
+        anyOf  —— 至少满足一个（OR）；为空视为不限制
+        noneOf —— 必须全部不满足
+
+    三组都为空 → 无限制池（所有特性都算命中）。
+    筛选器只读 Def 数据、不碰角色，所以池内容可全局缓存；
+    「这个特性能不能给某个角色」由 TraitPoolPawnFit 的闸门档位负责。
+
+    注意：标签池（QING_Pool_Tag:<标签defName>）由 TraitPoolRegistry 自动生成，
+    不需要在这里写 Def。
+
+    showInTraitFilter —— 是否出现在「特性设置 → 特性列表」页的池筛选下拉里。
+    默认 true；这里的有几个池被设为 false，原因各不相同：
+      · All / QING / Vanilla 三者的区分已经由该页自带的「来源」筛选覆盖了，
+        再列一遍只会让下拉变长而不增加信息量；
+      · DeathLoopTrait 是给死境循环内部用的专用池，玩家不需要按它筛。
+    标签池不受这个字段影响，由 TraitPoolRegistry.GetFilterablePoolKeys() 无条件追加。
+-->
+<Defs>
+
+    <!-- ===== 无限制池：全游戏所有特性的全集 ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_All</defName>
+        <label>无限制池</label>
+        <description>包含全游戏所有特性（原版 + DLC + 全部 mod）。关掉它会让所有抽取系统直接空池，因此不允许玩家手动关闭。</description>
+        <userToggleable>false</userToggleable>
+        <showInTraitFilter>false</showInTraitFilter>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 仅 QING 池：本项目自己的特性 ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_QING</defName>
+        <label>仅 QING 特性</label>
+        <description>只包含 defName 以 QING_ 开头的特性，即「青的更多特性2」自己新增的内容。</description>
+        <userToggleable>false</userToggleable>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Prefix">
+                <prefixes>
+                    <li>QING_</li>
+                </prefixes>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 组合示例：仅 QING + 已启用（commonality > 0） ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_QINGEnabled</defName>
+        <label>仅 QING 特性（已启用）</label>
+        <description>QING 特性中 commonality 大于 0 的部分，即玩家在设置里没有关掉的那些。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Prefix">
+                <prefixes>
+                    <li>QING_</li>
+                </prefixes>
+            </li>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Commonality">
+                <min>0</min>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 原版池：排除 QING_ 前缀，只留原版与其它 mod ===== -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_Vanilla</defName>
+        <label>原版与其它 Mod 池</label>
+        <description>排除本项目新增特性，只保留原版、DLC 与其它 mod 提供的特性。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <allOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Not">
+                <inner Class="QING_Traits.TraitPool.TraitPoolFilter_Prefix">
+                    <prefixes>
+                        <li>QING_</li>
+                    </prefixes>
+                </inner>
+            </li>
+        </allOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+    <!-- ===== 专用池：死境循环的随机特性（全库 − 死境循环自身 − 内部空白特性） ===== -->
+    <!-- 死境循环的语义是「大于 0、受刷新率影响的全池特性」：
+         commonality > 0 由池抽取天然保证（权重大于阈值才会进候选），
+         这里只需要把「不能抽到自己的 QING_SJXH」与「内部空白特性 QING_KB_」排除掉。 -->
+    <QING_Traits.TraitPool.QING_PoolDef>
+        <defName>QING_Pool_DeathLoopTrait</defName>
+        <label>死境循环随机特性池</label>
+        <description>全游戏特性库中 commonality 大于 0 的部分，排除死境循环自身与内部空白特性。</description>
+        <showInTraitFilter>false</showInTraitFilter>
+        <noneOf>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_DefName">
+                <defNames>
+                    <li>QING_SJXH</li>
+                </defNames>
+            </li>
+            <li Class="QING_Traits.TraitPool.TraitPoolFilter_Prefix">
+                <prefixes>
+                    <li>QING_KB_</li>
+                </prefixes>
+            </li>
+        </noneOf>
+    </QING_Traits.TraitPool.QING_PoolDef>
+
+</Defs>

@@ -133,6 +133,7 @@
 			<li>QING_MHSZ</li>
 			<li>QING_MBGJ</li>
 			<li>QING_TBWH</li>
+			<li>QING_HLZ</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XYQY</li>

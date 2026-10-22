@@ -9,21 +9,21 @@
     -->
     <QING_Traits.SelfManagedHediffConfigDef>
         <defName>QING_DefaultSelfManagedHediffConfig</defName>
-        <!-- 
-            自管理组件类型列表
-            格式：Namespace.ClassName
-            这些组件应该实现 ISelfManagedHediffComp 接口，或者在这里配置
+        <!--
+            自管理组件类型列表（格式：Namespace.ClassName）
+
+            只需登记「没有实现 ISelfManagedHediffComp 接口」的组件。
+            已实现该接口的组件由接口路径自动识别 —— IsSelfManagedComp 先判接口、再查本列表，
+            所以 HediffComp_QING_PeriodicEffect / HediffComp_SlaveMasterDominance /
+            HediffComp_QING_TraitBond / HediffComp_QuestProgress 都不必在这里登记。
+
+            当前唯一依赖本列表的是 HediffComp_QING_EventCounter（尚未实现该接口）。
+            它一旦被重复施加并走到条件检查分支，若失去自管理标记就会 RemoveHediff + 重建，
+            remainingCount / startTime / wasAsleep 会整体重置。
         -->
         <selfManagedCompClassNames>
-          
-            <!-- 奴隶主宰者组件 -->
-            <li>QING_Traits.HediffComp_SlaveMasterDominance</li>
-            <!-- 通用羁绊组件 -->
-            <li>QING_Traits.HediffComp_QING_TraitBond</li>
             <!-- 事件计数器组件 -->
             <li>QING_Traits.HediffComp_QING_EventCounter</li>
-			<!-- 任务组件 -->
-			<li>QING_Traits.HediffComp_QuestProgress</li>
         </selfManagedCompClassNames>
     </QING_Traits.SelfManagedHediffConfigDef>
 </Defs>

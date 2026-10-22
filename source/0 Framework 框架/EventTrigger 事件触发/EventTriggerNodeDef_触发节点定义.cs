@@ -15,6 +15,14 @@ namespace QING_Traits.EventSystem
     ///   Birth              - 顺利分娩（生母；父亲由 XML 的 genderFilter=Female 过滤，需 Biotech DLC）
     ///   FamilyMemberDied   - 亲属死亡（在世者）
     ///   Resurrected        - 被复活（被复活者）
+    ///   ParentsBothDied    - 双亲皆已离世（子女；由 PatchManager_Kill 的 Kill_Post 回调触发）
+    ///   LegendaryCrafted   - 制造出传奇品质物品（制作者）
+    ///   InspirationStarted - 获得灵感（灵感持有者）
+    ///   PsychicBonded      - 建立/被建立心灵链接（链接双方，需 Biotech DLC）
+    ///   WitnessedFleshShaping - 目睹血肉塑造（施法者所在地图全体殖民者，需 Anomaly DLC）
+    ///   AuroraSeen         - 目睹极光（极光影响地图上的殖民者）
+    ///   MechThreatDefeated - 击退机械集群 / 清理虫巢（获得对应思绪者）
+    ///   BondWithAnimal     - 与动物建立羁绊（建立羁绊的殖民者）
     ///   ※ 骑士爵位事件不在此枚举中：由 Patch_职位晋升钩子 监听 Pawn_RoyaltyTracker.OnPostTitleChanged
     ///     （首次获得 Knight 爵位时触发），判定比仪式 Toil 时机更准确可靠。
     /// </summary>
@@ -29,7 +37,23 @@ namespace QING_Traits.EventSystem
         /// <summary>亲属死亡：在世亲属</summary>
         FamilyMemberDied,
         /// <summary>被复活：被复活者</summary>
-        Resurrected
+        Resurrected,
+        /// <summary>双亲皆已离世：子女（父母关系 ≥2 且全部死亡；由 Kill_Post 回调触发）</summary>
+        ParentsBothDied,
+        /// <summary>制造出传奇品质物品：制作者</summary>
+        LegendaryCrafted,
+        /// <summary>获得灵感：灵感持有者</summary>
+        InspirationStarted,
+        /// <summary>建立/被建立心灵链接：链接双方（需 Biotech DLC）</summary>
+        PsychicBonded,
+        /// <summary>目睹血肉塑造：施法者所在地图的全体殖民者（需 Anomaly DLC）</summary>
+        WitnessedFleshShaping,
+        /// <summary>目睹极光：极光影响地图上的殖民者</summary>
+        AuroraSeen,
+        /// <summary>击退机械集群 / 清理虫巢：获得对应思绪者</summary>
+        MechThreatDefeated,
+        /// <summary>与动物建立羁绊：建立羁绊的殖民者</summary>
+        BondWithAnimal
     }
 
     /// <summary>

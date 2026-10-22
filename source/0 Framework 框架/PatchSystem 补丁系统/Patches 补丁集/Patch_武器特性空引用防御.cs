@@ -23,14 +23,8 @@ namespace QING_Traits.Patches
     [QingPatchOwner("Core")]
     public static class Patch_WeaponTraitNullSafety
     {
-        /// <summary>
-        /// 静态构造函数：在程序集加载时输出一条注册日志
-        /// 实际的补丁应用由 PatchRegistry 的 PatchAll() 自动完成（扫描 [HarmonyPatch] 特性）
-        /// </summary>
-        static Patch_WeaponTraitNullSafety()
-        {
-            LogUtil.Message("[QING_Traits] 武器特性空引用防御补丁已注册");
-        }
+        // 补丁应用由 PatchRegistry 的显式装配完成（扫描 [HarmonyPatch] 特性），
+        // 本类不再需要只为打一行「已注册」而存在的静态构造函数。
 
         // ============ A. 根治：存档加载后清理 null 条目 ============
 

@@ -1597,5 +1597,23 @@
     <growthRate>-0.25</growthRate>
   </FleckDef>
 
+  <!-- ========== 雷击：前摇地面雷环 ==========
+       复用电磁波的环形贴图，只把配色拉到亮青白、尺寸放大，
+       这样不必新增贴图资源，又能和电磁脉冲技能区分开。 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_LightningRing</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_EMPWave</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <color>(0.72, 0.92, 1.0, 1.0)</color>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>5.4,5.4</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>1.20</solidTime>
+    <fadeOutTime>0.80</fadeOutTime>
+  </FleckDef>
+
 </Defs>
 

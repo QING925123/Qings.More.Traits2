@@ -18,6 +18,15 @@ namespace QING_Traits
         /// <summary> 稀有度类型 </summary>
         public RarityType rarity = RarityType.N;
 
+        /// <summary>
+        /// 出货来源的池 key（对应 QING_PoolDef 的 defName，或标签池 key「QING_Pool_Tag:标签名」）。
+        ///
+        /// 【留空 = 按稀有度自动映射】
+        /// 不填时按 rarity 自动取 QING_Pool_Rarity_&lt;档位&gt;（例如 rarity=SR → QING_Pool_Rarity_SR）；
+        /// 若该池不存在（如 rarity 为 Unset），自动退回旧的硬编码逻辑，不会刷不出东西。
+        /// </summary>
+        public string traitPool;
+
         public CompProperties_TraitDataPack()
         {
             compClass = typeof(Comp_TraitDataPack);
@@ -34,6 +43,24 @@ namespace QING_Traits
         public RarityType Rarity => Props.rarity;
 
         private CompProperties_TraitDataPack Props => (CompProperties_TraitDataPack)props;
+
+        /// <summary>
+        /// 解析出货来源池 key：
+        /// 优先用 XML 里的 traitPool；没配就按稀有度自动映射到 QING_Pool_Rarity_&lt;档位&gt;。
+        /// 返回 null 表示「没有可用的池」，调用方应退回旧的硬编码抽取逻辑。
+        /// </summary>
+        public string ResolvePoolKey()
+        {
+            string configured = Props.traitPool;
+            if (!configured.NullOrEmpty())
+            {
+                return configured;
+            }
+
+            string autoKey = "QING_Pool_Rarity_" + Rarity;
+            // 池不存在时返回 null，避免把「池名打错/档位无池」变成「永远刷不出东西」
+            return TraitPool.TraitPoolRegistry.GetPoolDef(autoKey) != null ? autoKey : null;
+        }
 
         public override string CompInspectStringExtra()
         {
@@ -171,6 +198,25 @@ namespace QING_Traits
         /// </summary>
         private Trait GenerateRandomTrait(RarityType rarity, Pawn targetPawn)
         {
+            // ===== 优先走特性池 =====
+            // 「只出某一档」由池的稀有度筛选器负责（QING_Pool_Rarity_<档位>），
+            // 这里保留 Pawn 级适配：已拥有 / 与现有特性冲突的排除，等价于旧候选阶段的过滤。
+            Comp_TraitDataPack dataPackComp = parent.TryGetComp<Comp_TraitDataPack>();
+            string poolKey = dataPackComp?.ResolvePoolKey();
+            if (!poolKey.NullOrEmpty())
+            {
+                List<Trait> fromPool = TraitPool.TraitPoolQuery.DrawTraits(
+                    targetPawn, poolKey, 1, TraitPool.TraitFitMode.Minimal, "TraitDataPack");
+                if (fromPool.Count > 0)
+                {
+                    return fromPool[0];
+                }
+
+                LogUtil.Warning($"[QING_Traits] 特性数据包生成失败：池 {poolKey} 中没有适配目标的有效特性候选");
+                return null;
+            }
+
+            // ===== 没有可用池：沿用原有的硬编码抽取逻辑 =====
             var candidates = CollectValidTraitCandidates(rarity, targetPawn);
 
             if (candidates.Count == 0)
