@@ -81,8 +81,8 @@
             <clipPath>QING/Obsession_Cast</clipPath>
           </li>
         </grains>
-        <volumeRange>33~33</volumeRange>
-        <pitchRange>0.98~1.06</pitchRange>
+        <volumeRange>24~24</volumeRange>
+        <pitchRange>1.00~1.04</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
@@ -98,8 +98,8 @@
             <clipPath>QING/Obsession_Impact</clipPath>
           </li>
         </grains>
-        <volumeRange>36~36</volumeRange>
-        <pitchRange>0.98~1.06</pitchRange>
+        <volumeRange>27~27</volumeRange>
+        <pitchRange>1.00~1.04</pitchRange>
       </li>
     </subSounds>
   </SoundDef>

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Verse;
 using RimWorld;
 
@@ -51,7 +51,8 @@ namespace QING_Traits
 
         /// <summary>
         /// 解析引用 - 在Def加载完成后调用
-        /// 环世界1.6版本需要接收HediffDef参数
+        /// 1.7 实测（DecompilerServer qing17）：HediffCompProperties.ResolveReferences
+        /// 仍只有 ResolveReferences(HediffDef parent) 单一签名，与 1.6 一致，无需改写法
         /// </summary>
         public override void ResolveReferences(HediffDef parent)
         {

@@ -267,7 +267,7 @@
 					<!--机械工作速度偏移-->
 					<MechControlGroups>3</MechControlGroups>
 					<!--机械控制组-->
-					<MechRemoteRepairDistance>0.5</MechRemoteRepairDistance>
+					<MechRemoteRepairDistance>15</MechRemoteRepairDistance>
 					<!--机械远程修理距离-->
 				</statOffsets>
 			</li>

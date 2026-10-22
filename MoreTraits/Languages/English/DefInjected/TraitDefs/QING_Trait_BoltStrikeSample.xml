@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- EN: 唤雷（范例） -->
+	<QING_Trait_BoltStrikeSample.degreeDatas.0.label>Stormcaller (Sample)</QING_Trait_BoltStrikeSample.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}能够引动天候，将云层中的电荷导向大地。\n\n‹color=#00FF00›【技能】\n - 圈选落点，连落 5 道雷‹/color› -->
+	<QING_Trait_BoltStrikeSample.degreeDatas.0.description>{PAWN_nameDef} can stir the weather itself, drawing the charge out of the clouds and into the earth.\n\n&lt;color=#00FF00&gt;[Ability]\n - Select a location to drop 5 bolts in a row&lt;/color&gt;</QING_Trait_BoltStrikeSample.degreeDatas.0.description>
+</LanguageData>

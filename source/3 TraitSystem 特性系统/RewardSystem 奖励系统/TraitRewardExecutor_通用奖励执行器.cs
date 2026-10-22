@@ -3306,7 +3306,7 @@ namespace QING_Traits
                     Pawn child = GenerateDivideChild(
                         MPSafeRandom.SelectFromList(randomKinds, deadPawn, "DivideKindPick", i), faction, deadPawn);
                     if (child == null) continue;
-                    SpawnDivideChild(child, deadPawn, position, map, reward.divideSpawnAsFlyer);
+                    SpawnDivideChild(child, deadPawn, position, map, reward);
                     spawnedChildren.Add(child);
                 }
             }
@@ -3316,7 +3316,7 @@ namespace QING_Traits
             {
                 Pawn child = GenerateDivideChild(forcedKinds[i], faction, deadPawn);
                 if (child == null) continue;
-                SpawnDivideChild(child, deadPawn, position, map, reward.divideSpawnAsFlyer);
+                SpawnDivideChild(child, deadPawn, position, map, reward);
                 spawnedChildren.Add(child);
             }
 
@@ -3361,6 +3361,10 @@ namespace QING_Traits
         {
             switch (reward.divideFaction)
             {
+                // 无阵营：返回 null。PawnGenerationRequest 的 faction 参数允许为 null，
+                // 原版 WildAnimalSpawner 生成野生动物走的就是这条路径，不会报错。
+                case DivideFaction.None:
+                    return null;
                 case DivideFaction.Entities:
                     // 血肉兽的传统归属：实体阵营，与所有人类派系敌对（即「不分敌我」）
                     return ModsConfig.AnomalyActive ? Faction.OfEntities : deadPawn?.Faction;
@@ -3432,11 +3436,16 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 把分裂体放到地图上（飞扑入场 / 记录母体来源）
+        /// 把分裂体放到地图上（飞扑入场 / 记录母体来源 / 出生附加效果）
+        /// 【顺序说明】Hediff 在地图落地前附加（Hediff 与位置无关，最安全）；
+        /// 狂暴精神状态放在最后启动（此时 pawn 已进入地图，精神状态才能正常接管行为树）。
         /// </summary>
-        private static void SpawnDivideChild(Pawn child, Pawn parent, IntVec3 position, Map map, bool asFlyer)
+        private static void SpawnDivideChild(Pawn child, Pawn parent, IntVec3 position, Map map, TraitRewardConfig reward)
         {
             if (child == null || map == null) return;
+
+            // ① 出生附加 Hediff（例如「狂暴症」Scaria）
+            ApplyDivideChildHediffs(child, reward);
 
             GenSpawn.Spawn(child, position, map, WipeMode.VanishOrMoveAside);
 
@@ -3445,10 +3454,82 @@ namespace QING_Traits
             if (emergence != null) emergence.sourcePawn = parent;
 
             // 飞扑入场：血肉兽式跳跃出场（无 Anomaly 时退化为原地生成）
-            if (asFlyer && ModsConfig.AnomalyActive)
+            if (reward != null && reward.divideSpawnAsFlyer && ModsConfig.AnomalyActive)
             {
                 try { FleshbeastUtility.SpawnPawnAsFlyer(child, map, position); }
                 catch (Exception ex) { LogUtil.Error($"[Divide] 飞扑入场失败: {ex}"); }
+            }
+
+            // ② 强制猎杀状态（必须在 Spawn 之后：精神状态的寻敌逻辑依赖已进入地图的 pawn）
+            ApplyDivideChildManhunter(child, reward);
+        }
+
+        /// <summary>
+        /// 给分裂体附加配置里的 Hediff（defName 字符串解析，失败静默跳过，已有同款则跳过）
+        /// </summary>
+        private static void ApplyDivideChildHediffs(Pawn child, TraitRewardConfig reward)
+        {
+            if (child == null || child.health == null) return;
+
+            List<string> defNames = reward?.divideAddHediffDefs;
+            if (defNames == null || defNames.Count == 0) return;
+
+            for (int i = 0; i < defNames.Count; i++)
+            {
+                string defName = defNames[i];
+                if (string.IsNullOrEmpty(defName)) continue;
+
+                // 缺 DLC / 缺 Mod 时返回 null，静默跳过（与 dividePawnKindOptions 一致的处理）
+                HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
+                if (hediffDef == null) continue;
+
+                // 幂等：已经带上了就不再叠加（避免同一 tick 内多次附加导致堆叠异常）
+                if (child.health.hediffSet != null && child.health.hediffSet.HasHediff(hediffDef, false)) continue;
+
+                try
+                {
+                    child.health.AddHediff(hediffDef);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[Divide] 给分裂体附加 Hediff {defName} 失败: {ex}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// 让分裂体出生即进入猎杀状态（无敌意阵营时的「狂暴」实现）
+        /// 【为何不用 Hediff_Scaria 自动触发】1.7 的 Verse.Hediff_Scaria.TickInterval 只在
+        /// 「pawn.IsAnimal && pawn.Faction != null」时自动启动狂暴；无阵营动物会被这条判断漏掉，
+        /// 所以这里显式启动。状态选择交回原版 PawnUtility.ManhunterStateFor：
+        /// 身上有 Scaria → ManhunterPermanent（永久，直到 5 天后力竭而死）；否则 → Manhunter。
+        /// </summary>
+        private static void ApplyDivideChildManhunter(Pawn child, TraitRewardConfig reward)
+        {
+            if (reward == null || !reward.divideForceManhunter) return;
+            if (child == null || child.Dead || child.mindState?.mentalStateHandler == null) return;
+
+            // 人类走「狂暴」，动物走「猎杀」——动物用原版 ManhunterStateFor 判定：
+            // 身上有 Scaria → ManhunterPermanent（永久），否则 → Manhunter。
+            MentalStateDef stateDef = child.RaceProps.Animal
+                ? PawnUtility.ManhunterStateFor(child)
+                : MentalStateDefOf.BerserkPermanent;
+            if (stateDef == null) return;
+
+            try
+            {
+                child.mindState.mentalStateHandler.TryStartMentalState(
+                    stateDef,
+                    reason: null,
+                    forced: true,
+                    forceWake: true,
+                    causedByMood: false,
+                    otherPawn: null,
+                    transitionSilently: true);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Error($"[Divide] 启动分裂体猎杀状态失败: {ex}");
             }
         }
 

@@ -30,8 +30,8 @@
 	<QING_Hediff_DivideFleshbeast.description>On death the body bursts apart, and 1-2 fleshbeasts crawl out of the remains. They belong to no faction and attack everything they see.</QING_Hediff_DivideFleshbeast.description>
 	<!-- EN: 畸变分裂：血肉兽 -->
 	<QING_Hediff_DivideFleshbeast.label>Divide: Fleshbeasts</QING_Hediff_DivideFleshbeast.label>
-	<!-- EN: 死亡时躯体炸裂，化作 10 只敌对派系的老鼠四散奔逃，它们会攻击视野内的一切目标。 -->
-	<QING_Hediff_DivideHostileRats.description>On death the body bursts apart and becomes 10 rats of a hostile faction that scatter in all directions, attacking anything in sight.</QING_Hediff_DivideHostileRats.description>
+	<!-- EN: 死亡时躯体炸裂，化作 10 只无阵营的狂暴老鼠四散奔逃，它们会攻击视野内的一切目标。 -->
+	<QING_Hediff_DivideHostileRats.description>On death the body bursts apart and becomes 10 factionless rats driven mad by scaria that scatter in all directions, attacking anything in sight.</QING_Hediff_DivideHostileRats.description>
 	<!-- EN: 尸爆鼠群 -->
 	<QING_Hediff_DivideHostileRats.label>Corpse-Burst Rat Swarm</QING_Hediff_DivideHostileRats.label>
 	<!-- EN: 死亡时会发生剧烈爆炸，造成半径为2.5范围伤害。 -->

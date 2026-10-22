@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Verse;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -18,6 +19,69 @@ namespace QING_Traits
     /// </summary>
     public static class BondStageState
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 桥接（1.7 新增，S1/S3 修复）
+        ///
+        /// 【为什么要进缓存体系】
+        /// activeBonds 是纯运行时状态，其键是 pawn.thingIDNumber，而 thingIDNumber 在新存档中
+        /// 会被重用。此前它完全不在 CacheRegistry 管辖内，唯一的清理入口是
+        /// GlobalBondScanCache.RegisterToScheduler() 里那句手工 ClearAll()；而那里有个 static
+        /// 幂等标记，进程内第二次进游戏起就再也不会执行 —— 羁绊阶级会跨档串味。
+        /// 登记进体系后，它与其它 GameState 缓存一样跟随 ClearAllCaches 清理：
+        /// FinalizeInit / StartedNewGame / LoadedGame 三处都会覆盖到，且在设置面板可见。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            /// <summary>
+            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
+            /// </summary>
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "BondStageState";
+
+            /// <summary>
+            /// 真实条目数：所有 HediffDef 分组下的 Pawn 条目总和
+            /// （不用 LINQ，避免在设置面板每帧取值时产生迭代器分配）
+            /// </summary>
+            public override int ItemCount
+            {
+                get
+                {
+                    int total = 0;
+                    foreach (var pair in activeBonds)
+                    {
+                        var pawns = pair.Value;
+                        if (pawns != null)
+                            total += pawns.Count;
+                    }
+                    return total;
+                }
+            }
+
+            /// <summary>
+            /// 作用域：GameState —— 纯游戏内运行时状态，读档/开档必须清空
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：115 —— 排在 QING_TraitCache(110) 之后、GlobalBondScanCache(120) 之前，
+            /// 因为后者派生自本状态（先清源状态，再清派生结果）
+            /// </summary>
+            public override int ClearPriority => 115;
+
+            /// <summary>
+            /// 不统计命中率：本类是被动状态容器（羁绊 Comp 写入、补丁读取），
+            /// 没有「命中/未命中」语义，强行打点只会制造假的 0% 命中率
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear() => ClearAll();
+        }
+
+        #endregion
+
         /// <summary>
         /// 每个Pawn的羁绊状态快照
         /// </summary>
@@ -120,6 +184,12 @@ namespace QING_Traits
 
         /// <summary>
         /// 清空所有状态（游戏重置时调用）
+        ///
+        /// 【1.7 修复 S1】本方法现在由 CacheRegistry 统一驱动
+        /// （CacheManagerImpl，CacheScope.GameState，ClearPriority 115），
+        /// 随 ClearAllCaches 在 FinalizeInit / StartedNewGame / LoadedGame 三处执行。
+        /// 历史实现只被 GlobalBondScanCache.RegisterToScheduler() 间接调用，
+        /// 而那里有个 static 幂等标记，导致进程内第二次进游戏起再也不会被调用。
         /// </summary>
         public static void ClearAll()
         {

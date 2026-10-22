@@ -85,8 +85,11 @@ namespace QING_Traits.CacheSystem
             typeof(QING_Traits.Qing_TraitManager),                                  // 100
             typeof(QING_Traits.Patches.BodyPartHealthFactorCache),                  // 100
             typeof(QING_Traits.Patches.Patch_CompPowerTrader_PowerOutput),          // 101
+            typeof(QING_Traits.TraitAbilityUtility),                                // 103
             typeof(QING_Traits.PatchSystem.EventSystem.Qing_EventCounterCache),     // 105
             typeof(QING_Traits.QING_TraitCache),                                    // 110
+            typeof(QING_Traits.CompTraitAttackEffect),                              // 112
+            typeof(QING_Traits.BondStageState),                                     // 115
             typeof(QING_Traits.GlobalBondScanCache),                                // 120
             typeof(QING_Traits.ImmunityUtility_免疫工具类),                          // 130
             typeof(QING_Traits.QING_HoverRegistry),                                 // 131
@@ -179,7 +182,7 @@ namespace QING_Traits.CacheSystem
         /// 通过反射查找所有实现 ICacheManager 的类型
         /// 
         /// 约定的注册方式（二选一）：
-        /// 1. 静态属性 public static ICacheManager Instance（推荐，本项目 9 个缓存都用这种）
+        /// 1. 静态属性 public static ICacheManager Instance（推荐，本项目全部缓存桥接类都用这种）
         /// 2. public 无参构造函数 + Activator.CreateInstance
         /// 两种方式都不满足的类型会在日志中输出 Warning（不再静默漏注册）
         /// </summary>
@@ -258,7 +261,7 @@ namespace QING_Traits.CacheSystem
         /// 尝试把一个类型按其约定的单例方式注册为缓存
         ///
         /// 两种约定（二选一）：
-        ///   1. 静态属性 Instance（推荐，本项目 27 个桥接类都用这种）
+        ///   1. 静态属性 Instance（推荐，本项目 32 个桥接类都用这种）
         ///   2. public 无参构造函数（几乎不会命中，因为桥接类都是私有嵌套类）
         /// </summary>
         /// <param name="type">候选类型</param>
@@ -597,6 +600,7 @@ namespace QING_Traits.CacheSystem
 
             long totalHits = 0;
             long totalMisses = 0;
+            int trackedCount = 0;
 
             // 同样使用索引遍历，避免遍历期间集合被修改
             for (int i = 0; i < registeredCaches.Count; i++)
@@ -608,12 +612,25 @@ namespace QING_Traits.CacheSystem
                 {
                     int count = cache.ItemCount;
                     string countStr = count >= 0 ? count.ToString() : "N/A";
+
+                    // 【I2 修复】TracksStatistics == false 的缓存根本没有打点
+                    //（多为「值存储型，命中率天然 100%」或「挂在超热路径上，记账纯属浪费」两种）。
+                    // 旧实现照常输出了「命中 0, 未命中 0, 命中率 N/A」，读者极易误读成
+                    // 「这个缓存命中率是 0」；更糟的是它们会把总计的命中率往下拉。
+                    // 现在显式标注「统计已关闭」，并且不计入总计。
+                    if (!cache.TracksStatistics)
+                    {
+                        LogUtil.Message($"[QING_CacheRegistry]   {cache.CacheName} [{cache.Scope}]: {countStr} 项, 命中统计已关闭");
+                        continue;
+                    }
+
                     long hits = cache.HitCount;
                     long misses = cache.MissCount;
                     double rate = cache.HitRate;
 
                     totalHits += hits;
                     totalMisses += misses;
+                    trackedCount++;
 
                     string rateStr = (hits + misses) > 0 ? $"{rate:P1}" : "N/A";
                     LogUtil.Message($"[QING_CacheRegistry]   {cache.CacheName} [{cache.Scope}]: {countStr} 项, 命中 {hits}, 未命中 {misses}, 命中率 {rateStr}");
@@ -626,7 +643,9 @@ namespace QING_Traits.CacheSystem
 
             long total = totalHits + totalMisses;
             string totalRateStr = total > 0 ? $"{(double)totalHits / total:P1}" : "N/A";
-            LogUtil.Message($"[QING_CacheRegistry] 总计: 命中 {totalHits}, 未命中 {totalMisses}, 总命中率 {totalRateStr}");
+            // 【I2 修复】明确标出统计覆盖范围 —— 关掉打点的缓存不参与总计，
+            // 不标清楚的话，读者会以为这个总命中率覆盖了全部缓存
+            LogUtil.Message($"[QING_CacheRegistry] 总计: 命中 {totalHits}, 未命中 {totalMisses}, 总命中率 {totalRateStr}（统计覆盖 {trackedCount}/{registeredCaches.Count} 个缓存，其余未打点）");
             LogUtil.Message("[QING_CacheRegistry] =====================");
         }
 

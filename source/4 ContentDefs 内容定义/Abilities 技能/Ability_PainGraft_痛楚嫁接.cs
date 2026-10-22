@@ -153,30 +153,91 @@ namespace QING_Traits
             }
 
             // 显示效果
-            MoteMaker.ThrowText(caster.DrawPos, caster.Map, "PainGraft_Started".Translate(), ColorLibrary.RedReadable, 3.5f);
-            MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "PainGraft_ConnectionEstablished".Translate(), ColorLibrary.RedReadable, 3.5f);
-
-            // 创建灵能特效 - 使用原版红色特效
-            if (caster.Map != null)
+            //
+            // 【★ 绝对不能省掉的 try/catch ★】
+            // 这段是纯视觉代码，但一旦抛异常，异常会沿
+            // Verb_WarmupComplete → Verse.Verb.TryCastNextBurstShot 冒出去，
+            // 而 TryCastNextBurstShot 里 "burstShotsLeft--" 与 "state = VerbState.Idle"
+            // 都在 TryCastShot() 之后，异常会让它们全部被跳过：
+            //   → verb 永久卡在 VerbState.Bursting
+            //   → Verse.Verb.VerbTick 之后每 tick 都重新调用 TryCastNextBurstShot
+            //   → 每 tick 重跑一次 Apply 前半段：疯狂刷「痛楚嫁接开始/建立」浮动字、
+            //     每 tick 叠一条 Hediff、每 tick 在失败点再抛一次 NRE
+            // 这正是玩家反馈的 "一直疯狂冒红字 + NullReferenceException" 的成因。
+            // 结论：视觉失败只许记日志，不许影响技能本体。
+            try
             {
-                // 使用原版灵能特效
-                FleckMaker.Static(caster.DrawPos, caster.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
-                FleckMaker.Static(targetPawn.DrawPos, targetPawn.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
+                MoteMaker.ThrowText(caster.DrawPos, caster.Map, "PainGraft_Started".Translate(), ColorLibrary.RedReadable, 3.5f);
+                MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "PainGraft_ConnectionEstablished".Translate(), ColorLibrary.RedReadable, 3.5f);
 
-                // 红色闪电效果
-                if (FleckDefOf.LightningGlow != null)
+                // 创建灵能特效 - 使用原版红色特效
+                if (caster.Map != null)
                 {
-                    FleckMaker.ThrowLightningGlow(caster.DrawPos, caster.Map, 1.0f);
-                    FleckMaker.ThrowLightningGlow(targetPawn.DrawPos, targetPawn.Map, 1.0f);
+                    // 使用原版灵能特效（Core 资源，任何 DLC 组合下都存在）
+                    if (FleckDefOf.PsycastAreaEffect != null)
+                    {
+                        FleckMaker.Static(caster.DrawPos, caster.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
+                        if (targetPawn.Map == caster.Map)
+                        {
+                            FleckMaker.Static(targetPawn.DrawPos, caster.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
+                        }
+                    }
+
+                    // 红色闪电效果（Core 资源）
+                    if (FleckDefOf.LightningGlow != null)
+                    {
+                        FleckMaker.ThrowLightningGlow(caster.DrawPos, caster.Map, 1.0f);
+                        if (targetPawn.Map == caster.Map)
+                        {
+                            FleckMaker.ThrowLightningGlow(targetPawn.DrawPos, caster.Map, 1.0f);
+                        }
+                    }
+
+                    // 添加腐化特效表示连接建立
+                    // 注意：原版 FleckShamblerDecay 属于【异象 DLC】，未加载异象时该静态字段为 null，
+                    // 直接丢给 FleckMaker.ThrowMetaIcon 会在 Verse.FleckManager.CreateFleck
+                    // 第一行 "fleckData.def.fleckSystemClass" 上抛空引用。
+                    // 这里统一走 ResolveDarkFleck()，无 DLC 时自动降级到自建 Fleck。
+                    FleckDef darkFleck = ResolveDarkFleck();
+                    if (darkFleck != null)
+                    {
+                        FleckMaker.ThrowMetaIcon(caster.Position, caster.Map, darkFleck);
+                        if (targetPawn.Map == caster.Map)
+                        {
+                            FleckMaker.ThrowMetaIcon(targetPawn.Position, caster.Map, darkFleck);
+                        }
+                    }
+
+                    // 创建连接线特效（内部会检查皇权 Def 是否存在）
+                    CreateConnectionMote(caster, targetPawn);
                 }
-
-                // 添加腐化特效表示连接建立
-                FleckMaker.ThrowMetaIcon(caster.Position, caster.Map, FleckDefOf.FleckShamblerDecay);
-                FleckMaker.ThrowMetaIcon(targetPawn.Position, targetPawn.Map, FleckDefOf.FleckShamblerDecay);
-
-                // 创建连接线特效
-                CreateConnectionMote(caster, targetPawn);
             }
+            catch (Exception ex)
+            {
+                // 只记一次日志，绝不再向上抛：特效崩了技能照常生效
+                LogUtil.Error($"痛楚嫁接特效播放失败（已忽略，不影响技能效果）: {ex}");
+            }
+        }
+
+        /// <summary>
+        /// 解析「腐化」类特效 Def，确保永不返回不存在的 Def。
+        ///
+        /// 取值顺序：
+        /// 1. 异象已加载且 FleckShamblerDecay 绑定成功 → 用原版腐化 Fleck（视觉最贴合原意）
+        /// 2. 否则 → 用本项目自建的 QING_Fleck_PainRing（不依赖任何 DLC，任何组合下都可用）
+        /// 3. 都取不到 → 返回 null，调用方跳过。
+        ///
+        /// 为什么必须这样写：<see cref="FleckDefOf"/> 的字段由 DefOfHelper 在启动时按 Def 数据绑定，
+        /// DLC 未加载时字段保持 null；而它的值不会在运行时更新成别的东西，所以这里做一次显式判定即可。
+        /// </summary>
+        private static FleckDef ResolveDarkFleck()
+        {
+            if (ModsConfig.AnomalyActive && FleckDefOf.FleckShamblerDecay != null)
+            {
+                return FleckDefOf.FleckShamblerDecay;
+            }
+
+            return DefDatabase<FleckDef>.GetNamedSilentFail("QING_Fleck_PainRing");
         }
 
         /// <summary>
@@ -186,6 +247,16 @@ namespace QING_Traits
         {
             try
             {
+                // 【DLC 守卫】Mote_PsychicLinkLine 是【皇权 DLC】专属 Def
+                // （Data\Royalty\Defs\Effects\Mote_Visual.xml:44）。
+                // 未加载皇权时 ThingDefOf.Mote_PsychicLinkLine 为 null，
+                // 而 MoteMaker.MakeInteractionOverlay 内部直接 ThingMaker.MakeThing(moteDef)，
+                // 传 null 必抛空引用。这里前置拦截，没皇权就静静不画线。
+                if (ThingDefOf.Mote_PsychicLinkLine == null)
+                {
+                    return;
+                }
+
                 // 使用原版的灵能连接线特效
                 Mote mote = MoteMaker.MakeInteractionOverlay(
                     ThingDefOf.Mote_PsychicLinkLine,
@@ -293,20 +364,35 @@ namespace QING_Traits
             }
 
             // 显示灵能特效（每30ticks一次，保持不变）
+            // 整段包 try/catch：Hediff.Tick 里的任何异常都会打断这条 hediff 的 tick 并被原版记红字，
+            // 纯视觉代码没有资格拖累嫁接本体。
             if (Find.TickManager.TicksGame % 30 == 0 && this.pawn.Map != null)
             {
-                // 使用原版灵能特效
-                if (FleckDefOf.PsycastAreaEffect != null)
+                try
                 {
-                    FleckMaker.Static(this.pawn.DrawPos, this.pawn.Map, FleckDefOf.PsycastAreaEffect, 0.3f);
-                    FleckMaker.Static(this.targetPawn.DrawPos, this.targetPawn.Map, FleckDefOf.PsycastAreaEffect, 0.3f);
-                }
+                    // 两个 pawn 必须在同一张地图上才能连线/取中点，跨图时直接跳过
+                    bool sameMap = this.targetPawn.Map == this.pawn.Map;
 
-                // 添加微型火花效果表示能量流动
-                if (FleckDefOf.MicroSparks != null)
+                    // 使用原版灵能特效（Core 资源，任何 DLC 组合下都在）
+                    if (FleckDefOf.PsycastAreaEffect != null)
+                    {
+                        FleckMaker.Static(this.pawn.DrawPos, this.pawn.Map, FleckDefOf.PsycastAreaEffect, 0.3f);
+                        if (sameMap)
+                        {
+                            FleckMaker.Static(this.targetPawn.DrawPos, this.pawn.Map, FleckDefOf.PsycastAreaEffect, 0.3f);
+                        }
+                    }
+
+                    // 添加微型火花效果表示能量流动（Core 资源）
+                    if (sameMap && FleckDefOf.MicroSparks != null)
+                    {
+                        Vector3 midPoint = (this.pawn.DrawPos + this.targetPawn.DrawPos) * 0.5f;
+                        FleckMaker.ThrowMicroSparks(midPoint, this.pawn.Map);
+                    }
+                }
+                catch (Exception ex)
                 {
-                    Vector3 midPoint = (this.pawn.DrawPos + this.targetPawn.DrawPos) * 0.5f;
-                    FleckMaker.ThrowMicroSparks(midPoint, this.pawn.Map);
+                    LogUtil.Warning($"痛楚嫁接持续特效播放失败（已跳过）: {ex.Message}");
                 }
             }
         }
@@ -323,19 +409,39 @@ namespace QING_Traits
                 return;
             }
 
-            if (this.attachedMote == null)
+            // 【DLC 守卫】Mote_PsychicLinkLine 是【皇权 DLC】专属 Def。
+            // 未加载皇权时这个静态字段为 null，而 MoteMaker.MakeInteractionOverlay
+            // 内部直接 ThingMaker.MakeThing(moteDef) → 空引用。
+            // 本方法每 10 tick 被 Tick() 调用一次，漏检查就会变成稳定刷屏，
+            // 所以这里必须早退（没皇权就不画线，嫁接效果照常）。
+            if (ThingDefOf.Mote_PsychicLinkLine == null)
             {
-                // 创建新的连接线特效
-                this.attachedMote = MoteMaker.MakeInteractionOverlay(
-                    ThingDefOf.Mote_PsychicLinkLine,
-                    this.pawn,
-                    this.targetPawn
-                );
+                CleanupMote();
+                return;
             }
-            else
+
+            try
             {
-                // 维持现有特效
-                this.attachedMote.Maintain();
+                if (this.attachedMote == null)
+                {
+                    // 创建新的连接线特效
+                    this.attachedMote = MoteMaker.MakeInteractionOverlay(
+                        ThingDefOf.Mote_PsychicLinkLine,
+                        this.pawn,
+                        this.targetPawn
+                    );
+                }
+                else
+                {
+                    // 维持现有特效
+                    this.attachedMote.Maintain();
+                }
+            }
+            catch (Exception ex)
+            {
+                // 特效维护失败 → 清理并静默降级，绝不让异常冒进 Hediff.Tick
+                LogUtil.Warning($"痛楚嫁接连接线维护失败（已跳过）: {ex.Message}");
+                CleanupMote();
             }
         }
 

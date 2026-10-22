@@ -218,7 +218,7 @@ namespace QING_Traits
                 return false;
             }
 
-            marks[pawn] = new PawnMarkData(Find.TickManager?.TicksGame ?? 0, DefaultColorIndex);
+            marks[pawn] = new PawnMarkData(GenTicks.TicksGame, DefaultColorIndex);
             return true;
         }
 
@@ -230,7 +230,7 @@ namespace QING_Traits
                 return;
             }
 
-            marks[pawn] = new PawnMarkData(Find.TickManager?.TicksGame ?? 0, DefaultColorIndex);
+            marks[pawn] = new PawnMarkData(GenTicks.TicksGame, DefaultColorIndex);
         }
 
         /// <summary>取消标记（未标记时无副作用）</summary>
@@ -358,7 +358,7 @@ namespace QING_Traits
         {
             base.GameComponentTick();
 
-            int now = Find.TickManager?.TicksGame ?? 0;
+            int now = GenTicks.TicksGame;
             if (now - lastCleanupTick < CleanupIntervalTicks)
             {
                 return;

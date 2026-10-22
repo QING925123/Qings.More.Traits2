@@ -22,9 +22,6 @@ namespace QING_Traits.Patches
     ///    - 通过 Invalidate() 标记失效，下次访问时自动重算
     ///    - 避免不必要的预计算开销
     /// 
-    /// 3. 保持静态脏标记优化
-    ///    - HasAnyCachedFactors 快速判断是否有任何非1的因子
-    ///    - 无修改时零开销快速返回
     /// 
     /// 数据来源：手动计算（遍历traits的statOffsets + hediffs的statOffsets/statFactors）
     /// 继续避免使用 GetStatValue 以防止 stat 缓存循环依赖问题
@@ -48,7 +45,11 @@ namespace QING_Traits.Patches
             public override string CacheName => "BodyPartHealthFactorCache";
 
             // ConditionalWeakTable 无法直接获取数量，返回有效因子计数
-            public override int ItemCount => _validFactorCount;
+            // 【I5 修复】_validFactorCount 是增减式估算值。旧实现在「Clear() 不清 CWT 条目
+            // 而该 Pawn 随后死亡」的组合下会多减一次、漂到 -1，
+            // 而日志把负数 ItemCount 渲染成「N/A」，看着像缓存坏了。
+            // 死亡分支已补版本号校验（治本），这里再加一道下限兜底（防将来再引入同类漂移）。
+            public override int ItemCount => _validFactorCount > 0 ? _validFactorCount : 0;
 
             /// <summary>
             /// 作用域：部位血量因子取决于角色的特性 / 健康状态，随存档变化
@@ -76,11 +77,12 @@ namespace QING_Traits.Patches
             public override void Clear()
             {
                 // V2.1 优化：使用版本号机制实现逻辑清空
-                // 虽然 ConditionalWeakTable 没有 Clear 方法，
-                // 但通过版本号 +1，可以让所有已有条目下次访问时自动重建
-                // 旧条目会在 Pawn 被 GC 回收时自动清理
+                // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear 方法」——
+                // 那是 .NET Framework 时代的事实，本工程目标框架 net10.0 早已提供 Clear()。
+                // 这里仍选「版本号 +1」而非 cache.Clear()，理由是本缓存挂在
+                // BodyPartDef.GetMaxHealth 这条超热路径上，清空时机可能落在绘制/结算中间，
+                // 遍历整表更容易引起抖动；版本号方案是 O(1)，旧条目随 Pawn 被 GC 自动消失。
                 _cacheVersion++;
-                _hasAnyCachedFactors = false;
                 _validFactorCount = 0;
             }
 
@@ -229,7 +231,12 @@ namespace QING_Traits.Patches
             _anyDefUsesStat = _relevantTraits.Count > 0 || _relevantHediffs.Count > 0;
         }
 
-        /// <summary>判断某特性的任一 degreeData 是否声明了该 stat</summary>
+        /// <summary>
+        /// 判断某特性的任一 degreeData 是否声明了该 stat（加法或乘法）
+        /// 【I4 修复】原实现只查 statOffsets，与下方 HediffDefModifiesStat 的「offsets || factors」
+        /// 不对称。TraitDegreeData 在 1.7 确实带 statFactors 字段，
+        /// 一旦有人在特性 XML 里写 statFactors，这里会把该特性整条跳过 —— 补丁静默失效、零日志。
+        /// </summary>
         private static bool TraitDefModifiesStat(TraitDef def)
         {
             var degrees = def?.degreeDatas;
@@ -237,7 +244,10 @@ namespace QING_Traits.Patches
 
             for (int i = 0; i < degrees.Count; i++)
             {
-                if (HasStatRef(degrees[i]?.statOffsets))
+                TraitDegreeData data = degrees[i];
+                if (data == null) continue;
+
+                if (HasStatRef(data.statOffsets) || HasStatRef(data.statFactors))
                     return true;
             }
 
@@ -306,12 +316,6 @@ namespace QING_Traits.Patches
         private static readonly ConditionalWeakTable<Pawn, CachedFactor> FactorCache = new();
 
         /// <summary>
-        /// 静态脏标记：缓存中存在有效非1因子时为true
-        /// 用于Patch中的快速返回优化
-        /// </summary>
-        private static bool _hasAnyCachedFactors;
-
-        /// <summary>
         /// 有效非1因子计数器
         /// 用于精确跟踪当前有多少个Pawn拥有有效的血量乘数
         /// 避免遍历 ConditionalWeakTable（它不支持IEnumerable）
@@ -321,11 +325,13 @@ namespace QING_Traits.Patches
         /// <summary>
         /// 全局缓存版本号
         /// Clear 时版本号 +1，所有已有缓存条目自动失效
-        /// 解决 ConditionalWeakTable 无法 Clear 的问题
+        ///
+        /// 注：这不是「ConditionalWeakTable 缺少 Clear()」的替代品 —— net10.0 早就有 Clear()。
+        /// 选版本号是因为本缓存挂在 BodyPartDef.GetMaxHealth 这条超热路径上：
+        /// 版本号自增是 O(1)，而 cache.Clear() 要遍历整表，卡在绘制/结算中间容易引起抖动。
+        /// 旧条目会随 Pawn 被 GC 自然消失，语义上等价。
         /// </summary>
         private static int _cacheVersion = 0;
-
-        public static bool HasAnyCachedFactors => _hasAnyCachedFactors;
 
         #endregion
 
@@ -346,10 +352,15 @@ namespace QING_Traits.Patches
 
             // 🛠️ 修复计数器漂移：检测已销毁/已死的 Pawn，清理缓存计数器
             // 说明：原实现只判 pawn.Destroyed，与本注释声明的「已死」不一致 ——
-            // 死亡但尚未销毁的 Pawn 会一直占着 _validFactorCount，导致 HasAnyCachedFactors 误报 true
+            // 死亡但尚未销毁的 Pawn 会一直占着 _validFactorCount，导致 _validFactorCount 虚高（该前缀下的 ItemCount 会偏大）
             if (pawn.Destroyed || pawn.Dead)
             {
-                if (FactorCache.TryGetValue(pawn, out var destroyedCache) && destroyedCache.Initialized)
+                // 【I5 修复】必须同时校验版本号：Clear() 只把 _cacheVersion++ 而不清 CWT 条目，
+                // 所以 Clear 之后旧条目的 Initialized 仍是 true。若此时该 Pawn 死亡，
+                // 旧实现会为一条「早已不计入 _validFactorCount」的陈旧条目再减一次 —— 计数器下溢。
+                if (FactorCache.TryGetValue(pawn, out var destroyedCache)
+                    && destroyedCache.Initialized
+                    && destroyedCache.Version == _cacheVersion)
                 {
                     if (!Mathf.Approximately(ClampFactor(destroyedCache.Value), 1f))
                     {
@@ -357,7 +368,6 @@ namespace QING_Traits.Patches
                     }
                     destroyedCache.Initialized = false;
                     destroyedCache.Value = 1f;
-                    _hasAnyCachedFactors = _validFactorCount > 0;
                 }
                 return false;
             }
@@ -439,8 +449,6 @@ namespace QING_Traits.Patches
                 cache.Value = 1f;
                 cache.Initialized = false;
             }
-
-            _hasAnyCachedFactors = _validFactorCount > 0;
         }
 
         /// <summary>
@@ -485,7 +493,7 @@ namespace QING_Traits.Patches
 
             float factor = 1f;
 
-            ApplyTraitStatOffsets(ref factor, pawn);
+            ApplyTraitStatModifiers(ref factor, pawn);
 
             ApplyHediffStatModifiers(ref factor, pawn);
 
@@ -493,10 +501,19 @@ namespace QING_Traits.Patches
         }
 
         /// <summary>
-        /// 应用所有特性的statOffsets到因子值
+        /// 应用所有特性的 statOffsets（加法）与 statFactors（乘法）到因子值
         /// 遍历所有特性，查找对 QING_BodyPartMaxHealthFactor 的修正
+        ///
+        /// 【I4 修复】原方法名为 ApplyTraitStatOffsets，只处理加法修正；
+        /// 而 Hediff 侧（ApplyHediffStatModifiers）一直是 offsets + factors 双通道。
+        /// 两侧不对称意味着「特性用 statFactors 写的部位血量倍率」会被静默忽略。
+        ///
+        /// 【为什么拆成两遍而不是逐个特性交替处理】
+        /// 加法与乘法不满足交换律（先 +0.5 再 ×2 ≠ 先 ×2 再 +0.5），
+        /// 逐个特性交替会让结果依赖特性在 allTraits 里的顺序 —— 洗特性、加模组都可能改变结果。
+        /// 分两遍（先全部加法、再全部乘法）保证与遍历顺序无关。
         /// </summary>
-        private static void ApplyTraitStatOffsets(ref float factor, Pawn pawn)
+        private static void ApplyTraitStatModifiers(ref float factor, Pawn pawn)
         {
             if (pawn.story?.traits == null) return;
 
@@ -504,17 +521,12 @@ namespace QING_Traits.Patches
 
             if (allTraits == null) return;
 
+            // 第一遍：加法修正
             for (int i = 0; i < allTraits.Count; i++)
             {
-                Trait trait = allTraits[i];
+                TraitDegreeData curData = allTraits[i]?.CurrentData;
 
-                if (trait?.def == null) continue;
-
-                TraitDegreeData curData = trait.CurrentData;
-
-                if (curData == null) continue;
-
-                if (curData.statOffsets == null || curData.statOffsets.Count == 0) continue;
+                if (curData?.statOffsets == null) continue;
 
                 for (int j = 0; j < curData.statOffsets.Count; j++)
                 {
@@ -523,6 +535,24 @@ namespace QING_Traits.Patches
                     if (offset.stat != null && offset.stat.defName == StatDefName)
                     {
                         factor += offset.value;
+                    }
+                }
+            }
+
+            // 第二遍：乘法修正
+            for (int i = 0; i < allTraits.Count; i++)
+            {
+                TraitDegreeData curData = allTraits[i]?.CurrentData;
+
+                if (curData?.statFactors == null) continue;
+
+                for (int j = 0; j < curData.statFactors.Count; j++)
+                {
+                    var modifier = curData.statFactors[j];
+
+                    if (modifier.stat != null && modifier.stat.defName == StatDefName)
+                    {
+                        factor *= modifier.value;
                     }
                 }
             }
@@ -595,22 +625,6 @@ namespace QING_Traits.Patches
         #region 辅助方法
 
         /// <summary>
-        /// 更新有效因子计数（用于懒加载首次计算时）
-        /// </summary>
-        private static void UpdateValidFactorCount(float newValue, bool wasPreviouslyInitialized)
-        {
-            if (!wasPreviouslyInitialized)
-            {
-                if (!Mathf.Approximately(ClampFactor(newValue), 1f))
-                {
-                    _validFactorCount++;
-                }
-            }
-
-            _hasAnyCachedFactors = _validFactorCount > 0;
-        }
-
-        /// <summary>
         /// 更新有效因子计数（用于SetFactor强制重算时）
         /// 处理从无效变为有效、从有效变为无效、保持不变的情况
         /// </summary>
@@ -627,8 +641,6 @@ namespace QING_Traits.Patches
             {
                 _validFactorCount--;
             }
-
-            _hasAnyCachedFactors = _validFactorCount > 0;
         }
 
         /// <summary>

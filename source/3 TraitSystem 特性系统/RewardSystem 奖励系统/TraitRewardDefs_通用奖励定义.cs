@@ -146,7 +146,12 @@ namespace QING_Traits
         /// <summary>随机一个与玩家敌对的派系（如海盗），分裂体会立刻敌对</summary>
         Hostile,
         /// <summary>由 divideFactionDefName 指定（填 defName 字符串）</summary>
-        FactionDef
+        FactionDef,
+        /// <summary>无阵营（faction = null，等同野生生物）：分裂体不归属任何派系，也不会被打上
+        /// 「某某派系的成员」标签。配合 divideAddHediffDefs + divideForceManhunter 使用，
+        /// 可实现「无阵营 + 出生即狂暴」的野性分裂体。
+        /// 【注意】追加在枚举末尾，保证已有 XML 的枚举值语义不变。</summary>
+        None
     }
 
     #endregion
@@ -410,6 +415,19 @@ namespace QING_Traits
         public DivideFaction divideFaction = DivideFaction.TraitHolder;
         /// <summary>（Divide用）divideFaction=FactionDef 时的阵营 defName</summary>
         public string divideFactionDefName;
+        /// <summary>（Divide用）分裂体出生后附加的 Hediff defName 列表（每次每个都尝试附加一次，
+        /// 身上已有同款 Hediff 则跳过）。
+        /// 【为何用字符串】同 dividePawnKindOptions：未装对应 DLC/Mod 时不会在 Def 加载阶段报红字，
+        /// 解析失败静默剔除。</summary>
+        public List<string> divideAddHediffDefs;
+        /// <summary>（Divide用）分裂体出生后是否强制进入猎杀/狂暴精神状态【默认false】。
+        /// 【为何需要】1.7 的 Verse.Hediff_Scaria.TickInterval 只在
+        /// 「pawn.IsAnimal && pawn.Faction != null」时才自动启动狂暴；
+        /// 无阵营（DivideFaction.None）的动物即使挂了狂暴症也不会主动攻击，
+        /// 因此想让无阵营分裂体就地开咬，必须由执行器显式启动精神状态。
+        /// 实际使用 PawnUtility.ManhunterStateFor：身上有 Scaria 时为 ManhunterPermanent（永久），
+        /// 否则为普通的 Manhunter。人类分裂体不吃本项。</summary>
+        public bool divideForceManhunter = false;
         /// <summary>（Divide用）是否飞扑入场（血肉兽式跳跃出场，需 Anomaly；无 DLC 自动退化为原地生成）【默认true】</summary>
         public bool divideSpawnAsFlyer = true;
         /// <summary>（Divide用）是否播放血肉爆浆特效与污渍（无 Anomaly 时自动降级为普通血污）【默认true】</summary>

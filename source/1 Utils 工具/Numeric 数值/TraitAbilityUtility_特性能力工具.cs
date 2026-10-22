@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using QING_Traits.Utilities;
+using QING_Traits.CacheSystem;
 using RimWorld;
 using Verse;
 
@@ -7,6 +8,46 @@ namespace QING_Traits
 {
     public static class TraitAbilityUtility
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 桥接（1.7 新增，S3 修复）
+        ///
+        /// pendingAbilityPawns 里存着 Pawn 引用，且只在「abilities 组件尚未初始化」时短暂存在。
+        /// 它能被清理纯靠 GameComponent_HediffExtension 里两处手工调用 ClearPendingAbilities()，
+        /// 一旦将来新增生命周期入口忘了配对，就会残留上一个存档的 Pawn 引用
+        /// （并可能在读档后给错误的角色补发能力）。
+        /// 登记进体系后由 ClearAllCaches 统一兜底，且在设置面板可见。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "TraitAbilityPendingQueue";
+
+            public override int ItemCount => pendingAbilityPawns.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 队列内容是当前存档的 Pawn 引用，跨档必须清空
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>
+            /// 清理优先级：103 —— 排在 QING_TraitCache(110) 之前，
+            /// 因为「补发能力」应当发生在特性缓存重建之前
+            /// </summary>
+            public override int ClearPriority => 103;
+
+            /// <summary>
+            /// 不统计命中率：这是待处理队列，没有「命中/未命中」语义
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear() => ClearPendingAbilities();
+        }
+
+        #endregion
+
         /// <summary>
         /// 待处理能力赋予队列：存储因 abilities 组件未初始化而延迟处理的Pawn和特性信息
         /// 用于快速开始等场景下确保能力正确赋予

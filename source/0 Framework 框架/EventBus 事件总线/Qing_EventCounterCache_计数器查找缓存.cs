@@ -89,10 +89,13 @@ namespace QING_Traits.PatchSystem.EventSystem
 
             public override void Clear()
             {
-                // ConditionalWeakTable 没有 Clear()（那是 .NET Core 3.0+ 才有的 API），
-                // 所以用「全局纪元 +1」做软清空：旧条目下次访问时校验失败并重建，
-                // 物理条目仍随 Pawn 一起被 GC 回收，不会泄漏。
-                // 这与 BodyPartHealthFactorCache 的版本号方案是同一思路。
+                // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear()，那是 .NET Core 3.0+ 才有的 API」——
+                // 本工程目标框架是 net10.0（1.7 用 WaylithCLR / CoreCLR），Clear() 早已可用。
+                // 现在做「物理清空 + 纪元 +1」双保险：
+                //   · cache.Clear() 让条目立刻消失，不必等 Pawn 被 GC —— 读档瞬间内存立刻回落；
+                //   · cacheEpoch++ 兜住边角情况：清空那一刻若有外部代码已持有旧 CacheEntry 引用，
+                //     它的 epoch 与本纪元不符，IsStillValid 仍会判失效。
+                cache.Clear();
                 cacheEpoch++;
                 entryCount = 0;
             }
@@ -107,7 +110,8 @@ namespace QING_Traits.PatchSystem.EventSystem
 
         /// <summary>
         /// 全局纪元号：Clear 时 +1，使所有既有缓存条目立即逻辑失效
-        /// 用于替代 ConditionalWeakTable 缺失的 Clear 方法
+        /// 保留它是因为「物理清空 + 纪元校验」比单一手段更稳（见 CacheManagerImpl.Clear() 内注释）；
+        /// 不再是因为 ConditionalWeakTable 缺 Clear 方法 —— net10.0 有。
         /// </summary>
         private static int cacheEpoch = 0;
 

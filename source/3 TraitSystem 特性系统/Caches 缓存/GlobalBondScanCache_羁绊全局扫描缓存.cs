@@ -134,21 +134,29 @@ namespace QING_Traits
 
         /// <summary>
         /// 多特性模式计算结果缓存 — 避免每个Hediff重跑分配算法
-        /// Key: (Map.uniqueID, bondTraits列表的稳定哈希)
+        /// Key: (Map.uniqueID, bondTraits列表的稳定哈希) —— **不含 Tick**
+        /// Value: 结果 + 产出它的地图扫描 Tick（命中时校验保质期）
+        ///
+        /// 【I6 修复】旧实现把 ScanTick 编进 Key 的低 16 位，于是每 5000t 扫描一次
+        /// 就产出一整批全新 Key，旧条目要等下一次 DoGlobalScan 才整批丢弃 ——
+        /// 10 小时存档累计约 3 万条，而命中率长期接近 0（几乎不可能再撞回同一个 Key）。
+        /// 现在 Key 只由「地图 + 特性组合」决定，条目数天然等于「地图数 × 组合数」，有界；
+        /// 地图重扫后 ScanTick 变化，下一次查询自然判过期并**就地覆盖**同一条目。
         /// </summary>
-        private static readonly Dictionary<long, MultiTraitResult> _multiTraitResultCache = [];
+        private static readonly Dictionary<long, CachedMultiTraitResult> _multiTraitResultCache = [];
 
         /// <summary>
-        /// 多特性结果缓存对应的扫描Tick，过期则失效
-        /// Key同_multiTraitResultCache，Value: ScanTick
+        /// 多特性结果缓存的条目 = 计算结果 + 产出它的地图扫描 Tick
+        /// 用 struct 而非 class：条目数量级很小，且新实现下会反复就地覆盖同一 Key，省一次堆分配。
         /// </summary>
-        private static readonly Dictionary<long, int> _multiTraitResultTick = [];
+        private struct CachedMultiTraitResult
+        {
+            /// <summary>分配算法算出的结果</summary>
+            public MultiTraitResult Result;
 
-        /// <summary>
-        /// 标记是否已通过统一调度器注册
-        /// 防止重复注册
-        /// </summary>
-        private static bool _registeredToScheduler = false;
+            /// <summary>产出该结果时地图缓存的 ScanTick；与当前 ScanTick 不等即为过期</summary>
+            public int ScanTick;
+        }
 
         #endregion
 
@@ -158,19 +166,24 @@ namespace QING_Traits
         /// 注册到统一Tick调度器
         /// 由 GameComponent_UnifiedTickScheduler.PerformRegistrations 调用
         ///
-        /// 同时执行：
-        /// 1. BondStageState.ClearAll() — 清理静态字典，防止读档/开档污染
-        /// 2. 注册全局扫描任务到5000t频段
+        /// 【为什么本方法不再持有 static 幂等标记 —— 1.7 修复 S1】
+        /// 调度器侧的 tickGroups / registrationsDone 都是 GameComponent 的「实例」字段：
+        /// 每进一次游戏（新档或读档）游戏都会 new 一个新的 GameComponent_UnifiedTickScheduler，
+        /// 它的 PerformRegistrations 会对这个新实例把全部任务重新注册一遍。
+        /// 而旧实现用 private static bool _registeredToScheduler 做幂等，后果是：
+        ///   1. 进程内第二次进游戏起，本方法直接 return，DoGlobalScan 没有被注册进新实例的
+        ///      tickGroups —— 该存档的 5000t 全局扫描永久停摆（第一档永远正常，常规测试发现不了）；
+        ///   2. 原先挂在 return 之后的 BondStageState.ClearAll() 同样永不执行，而
+        ///      BondStageState.activeBonds 以 pawn.thingIDNumber 为键、ID 跨档会重用 ——
+        ///      羁绊阶级从第二个存档开始串味（制作品质、机械师网络、自然之灵等效果全受影响）。
+        /// 幂等性由调度器实例级 registrationsDone 保证（每次进游戏每实例只跑一次），
+        /// 所以这里只需「无条件注册」。
+        /// BondStageState 的清理已改为登记进 CacheRegistry（CacheScope.GameState，
+        /// ClearPriority 115），随 ClearAllCaches 在 FinalizeInit / StartedNewGame / LoadedGame
+        /// 三处统一执行，不再依赖本方法的调用时机。
         /// </summary>
         public static void RegisterToScheduler()
         {
-            if (_registeredToScheduler) return;
-            _registeredToScheduler = true;
-
-            // P1优化：游戏初始化时清理 BondStageState 静态字典，防止存档污染
-            BondStageState.ClearAll();
-
-            // 注册到5000tick频段
             GameComponent_UnifiedTickScheduler.Register(SCAN_INTERVAL_TICKS, DoGlobalScan);
         }
 
@@ -182,7 +195,10 @@ namespace QING_Traits
         {
             try
             {
-                int currentTick = Find.TickManager?.TicksGame ?? 0;
+                // 【1.7】Find.TickManager 是 `=> Current.Game.tickManager`，
+                // `?.` 保护不到 Current.Game —— 无游戏时读属性本身就 NRE。
+                // GenTicks.TicksGame 内部已做完整判空（无游戏返回 0），是 1.7 的安全取刻写法。
+                int currentTick = GenTicks.TicksGame;
 
                 // 扫描所有玩家基地地图
                 if (Find.Maps != null)
@@ -197,9 +213,10 @@ namespace QING_Traits
                     }
                 }
 
-                // 清空多特性模式结果缓存，让它们用新数据重新计算
-                _multiTraitResultCache.Clear();
-                _multiTraitResultTick.Clear();
+                // 【I6 修复】这里不再整批清空多特性结果缓存：
+                // 上面的 ScanMap 已把每张地图的 ScanTick 推进到本轮，
+                // 而缓存条目自带「产出它的 ScanTick」，两者不等就会被判过期并就地覆盖。
+                // 整批 Clear 反而会让「刚扫完就要全部重算」，白白丢掉仍可复用的结果。
             }
             catch (Exception ex)
             {
@@ -215,7 +232,6 @@ namespace QING_Traits
         {
             _perMapTraitCounts.Clear();
             _multiTraitResultCache.Clear();
-            _multiTraitResultTick.Clear();
         }
 
         #endregion
@@ -273,22 +289,28 @@ namespace QING_Traits
             // 确保地图缓存是最新的
             MapCacheEntry mapEntry = GetOrScanMap(map);
 
-            // 计算缓存Key：Map哈希 + bondTraits稳定哈希
-            long cacheKey = ComputeCacheKey(map, bondTraits, mapEntry.ScanTick);
+            // 计算缓存Key：Map哈希 + bondTraits稳定哈希（不含 Tick，见 _multiTraitResultCache 注释）
+            long cacheKey = ComputeCacheKey(map, bondTraits);
 
-            // 尝试命中多特性结果缓存
-            if (_multiTraitResultCache.TryGetValue(cacheKey, out var cached))
+            // 尝试命中多特性结果缓存 —— 必须同时校验 ScanTick 保质期：
+            // 条目是在某一轮地图扫描里算出来的，地图一旦重扫（角色增减、特性变化都会触发），
+            // 「一人一特性」的分配结果就可能已经过时，不能只凭 Key 相同就返回。
+            if (_multiTraitResultCache.TryGetValue(cacheKey, out CachedMultiTraitResult cached)
+                && cached.ScanTick == mapEntry.ScanTick)
             {
                 CacheManagerImpl.Instance.RecordHit();
-                return cached;
+                return cached.Result;
             }
 
             CacheManagerImpl.Instance.RecordMiss();
 
-            // 执行分配算法，结果写入缓存
+            // 执行分配算法，结果连同产出它的 ScanTick 一起写入缓存（就地覆盖过期条目）
             var result = ComputeMultiTraitResult(mapEntry, bondTraits);
-            _multiTraitResultCache[cacheKey] = result;
-            _multiTraitResultTick[cacheKey] = mapEntry.ScanTick;
+            _multiTraitResultCache[cacheKey] = new CachedMultiTraitResult
+            {
+                Result = result,
+                ScanTick = mapEntry.ScanTick
+            };
             return result;
         }
 
@@ -318,7 +340,7 @@ namespace QING_Traits
         private static MapCacheEntry GetOrScanMap(Map map)
         {
             int mapKey = GetMapKey(map);
-            int currentTick = Find.TickManager?.TicksGame ?? 0;
+            int currentTick = GenTicks.TicksGame;
 
             if (_perMapTraitCounts.TryGetValue(mapKey, out var entry))
             {
@@ -490,16 +512,20 @@ namespace QING_Traits
 
         /// <summary>
         /// 计算多特性结果的稳定缓存Key
-        /// 组成：mapKey (32位) | scanTick (16位) | bondTraits.Hash (16位)
-        /// mapKey 部分已改用 uniqueID，不再有「读到别的地图」的风险；
-        /// bondTraits 哈希只占 16 位，理论上有碰撞概率，但碰撞后最多是重算一次分配，不影响正确性
+        /// 组成：mapKey (32位) | bondTraits.Hash (16位) —— 不再含 scanTick（见 I6 修复说明）
+        ///
+        /// mapKey 部分已改用 uniqueID，不再有「读到别的地图」的风险。
+        /// 【I6 勘误】原注释称「bondTraits 哈希碰撞后最多是重算一次分配，不影响正确性」——
+        /// 这句把后果写反了：Key 相同意味着**直接命中另一组特性算出的结果**，是正确性问题。
+        /// 实际风险很低（bondTraits 是模组内固定的特性组合，正常存档里不同组合数远小于 65536），
+        /// 且本模组的特性组合由 Def 决定、几乎不随存档变化；
+        /// 但若将来组合数量级上升，应把 traitHash 从 16 位扩到 48 位。
         /// </summary>
-        private static long ComputeCacheKey(Map map, List<string> bondTraits, int scanTick)
+        private static long ComputeCacheKey(Map map, List<string> bondTraits)
         {
             unchecked
             {
                 long mapHash = (uint)GetMapKey(map);
-                long tickHash = (uint)(scanTick & 0xFFFF);
 
                 // 计算 bondTraits 列表的稳定哈希
                 long traitHash = 0;
@@ -515,7 +541,7 @@ namespace QING_Traits
                 }
                 traitHash = (uint)(traitHash & 0xFFFF);
 
-                return (mapHash << 32) | (tickHash << 16) | traitHash;
+                return (mapHash << 32) | traitHash;
             }
         }
 

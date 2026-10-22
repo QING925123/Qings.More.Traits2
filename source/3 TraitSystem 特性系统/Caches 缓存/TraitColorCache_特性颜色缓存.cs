@@ -44,15 +44,24 @@ namespace QING_Traits.PatchSystem.UI
 
             public override void Initialize()
             {
-                UpdateCache();
+                // 刻意留空（懒加载），与 TraitCache.Initialize() 保持一致。
+                //
+                // 全量预填的唯一入口是 UpdateCache()，它已在两处按需调用：
+                //   · PatchManager_UI.Trait_Label_Patch.Postfix —— GUI 绘制栈内，靠版本号 + 兜底
+                //     间隔的守卫做到 O(1) 早退（每帧只比两个 int）；
+                //   · ModSettings_模组设置 —— 用户点「重新应用」时传 forceUpdate = true。
+                // 再叠一层 GetTraitDefColor 的逐条懒加载，单条颜色最多算一次。
+                //
+                // 这里若调 UpdateCache()，任何走 Refresh()（= Clear + Initialize）的路径都会
+                // 白重建上千条颜色（每个 TraitDef × 每个 degree 一次插值 + 一次稀有度解析），
+                // 而重建出来的条目随后又被懒加载原样命中 —— 纯浪费。
             }
 
             public override void Clear()
             {
-                // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
-                traitColorCache = [];
-                cacheInitialized = false;
-                lastCacheUpdateTick = 0;
+                // 统一走 ClearCache：它会递增配置版本号，让下一次访问必然重建
+                // （避免「清了字典但没有版本标记」导致后续要等兜底轮询才恢复）
+                ClearCache();
             }
 
             public override void Refresh()
@@ -80,9 +89,30 @@ namespace QING_Traits.PatchSystem.UI
         private static int lastCacheUpdateTick = 0;
 
         /// <summary>
-        /// 缓存更新间隔（60刻，约1秒）
+        /// 配置版本号：颜色配置/设置发生任何变更时递增（1.7 修复 S2）
+        ///
+        /// 为什么要版本号：颜色是「模组设置 + TraitDef + 稀有度」的纯派生量，它自己不会随时间
+        /// 变化。旧实现靠 60 tick 轮询判断过期，等于每秒无条件全量重建一次
+        /// （mod 环境 300~1200 条 × 每条 2 次字符串插值 + 1 次 GetModExtension 反射），
+        /// 而这些重建里绝大多数对应的是「颜色根本没改」。
+        /// 改成版本号驱动后，只有 ClearCache() 被调用（颜色设置变更的唯一汇聚点
+        /// PatchManager_UI_界面管理.ClearAllColorCaches）才会真正重建。
         /// </summary>
-        private const int CACHE_UPDATE_INTERVAL = 60;
+        private static int colorConfigVersion = 0;
+
+        /// <summary>
+        /// 当前缓存内容所对应的配置版本号（-1 表示尚未构建过）
+        /// </summary>
+        private static int builtConfigVersion = -1;
+
+        /// <summary>
+        /// 兜底重建间隔（6000 刻 = 游戏内 100 秒）
+        ///
+        /// 版本号是主通道；这里保留一个低频兜底，用于覆盖「设置对象被整体替换」
+        /// 「Def 重载 / 模组热重载」等版本号感知不到的极端情况。
+        /// 正常游玩时这条路径几乎不会命中。
+        /// </summary>
+        private const int FALLBACK_REBUILD_INTERVAL = 6000;
 
         /// <summary>
         /// 静态构造函数 - 确保字段正确初始化
@@ -106,6 +136,10 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static void ClearCache()
         {
+            // 递增配置版本号：这是让缓存报废的唯一开关（1.7 修复 S2）
+            // 调用方不再需要关心「什么时候该重建」，UpdateCache 会自己发现版本不一致
+            colorConfigVersion++;
+
             // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
             traitColorCache = [];
             cacheInitialized = false;
@@ -128,23 +162,24 @@ namespace QING_Traits.PatchSystem.UI
         {
             try
             {
-                // 检查是否需要更新缓存
-                bool canUpdate = true;
-                int currentTick = 0;
-                
-                if (Find.TickManager != null)
-                {
-                    currentTick = Find.TickManager.TicksGame;
-                    if (!forceUpdate && currentTick - lastCacheUpdateTick < CACHE_UPDATE_INTERVAL && cacheInitialized)
-                        canUpdate = false;
-                }
-                else
-                {
-                    // 在非游戏运行状态（如设置页面），强制更新缓存
-                    canUpdate = true;
-                }
+                // 取当前游戏刻。
+                // 1.7 注意：Find.TickManager 已变成 `=> Current.Game.tickManager`（1.6 时代是静态字段），
+                // Current.Game 为空（主菜单、切档间隙）时直接抛 NullReferenceException，
+                // 所以 `if (Find.TickManager != null)` 这种判空在 1.7 已失效 ——
+                // 它会一路落到外层 catch，变成每次调用一条 Warning（而调用点在 GUI 绘制栈上）。
+                // GenTicks.TicksGame 内部先判 Current.Game 为空并返回 0，是 1.7 下安全的写法。
+                int currentTick = GenTicks.TicksGame;
 
-                if (!canUpdate)
+                // 需要重建的四种情形（1.7 修复 S2，版本号驱动）：
+                //   1. forceUpdate        显式强制
+                //   2. !cacheInitialized  从未构建
+                //   3. 版本号不一致       颜色配置/设置变更过（主通道）
+                //   4. 兜底间隔到期       版本号感知不到的极端情况
+                bool versionChanged = builtConfigVersion != colorConfigVersion;
+                bool fallbackDue = cacheInitialized
+                    && currentTick - lastCacheUpdateTick >= FALLBACK_REBUILD_INTERVAL;
+
+                if (!forceUpdate && !versionChanged && cacheInitialized && !fallbackDue)
                     return;
 
                 // 本地构建新的缓存字典，构建完成后再原子替换共享引用
@@ -185,12 +220,10 @@ namespace QING_Traits.PatchSystem.UI
                 // 原子替换共享引用（读取方捕获的旧引用不受影响）
                 traitColorCache = newCache;
 
-                // 更新缓存状态
+                // 更新缓存状态：记录本次构建对应的配置版本，避免同一版本重复重建
                 cacheInitialized = true;
-                if (Find.TickManager != null)
-                {
-                    lastCacheUpdateTick = currentTick;
-                }
+                builtConfigVersion = colorConfigVersion;
+                lastCacheUpdateTick = currentTick;
             }
             catch (System.Exception ex)
             {

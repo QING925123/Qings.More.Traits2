@@ -706,5 +706,12 @@
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitManualSort_手动排序窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_GlossaryBook_词条手册窗口.cs" />
 
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- 落雷范例：WeatherEvent 派生 + 分帧调度器 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\WeatherEvent_QING_BoltStrike_落雷事件.cs" />
+    <Compile Include="4 ContentDefs 内容定义\Abilities 技能\AbilityExtension_BoltStrike_落雷扩展.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QINGBoltStrikeManager_落雷排程器.cs" />
+
   </ItemGroup>
 </Project>

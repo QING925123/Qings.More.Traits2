@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using QING_Traits.Utilities;
+using QING_Traits.CacheSystem;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -25,6 +25,44 @@ namespace QING_Traits
     /// <param name="props">配置属性</param>
     public class CompTraitAttackEffect(CompProperties_TraitAttackEffect props)
     {
+        #region ICacheManager 桥接实现
+
+        /// <summary>
+        /// ICacheManager 桥接（1.7 新增，S3 修复）
+        ///
+        /// globalHitCounters / globalCooldowns 的键都含 (attackerId, targetId, effectKey)，
+        /// 而 thingIDNumber 在新存档中会被重用 —— 不清理就会「串味」（新档第一刀打出本该
+        /// 第五刀才触发的效果）。它们此前完全在缓存体系之外，只靠 GameComponent_HediffExtension
+        /// 里两处手工调用 ResetRuntimeState() 兜底，漏调无任何提示。
+        /// 登记进体系后随 ClearAllCaches 执行，且在设置面板可见。
+        /// 注：instanceCache 是「CompProperties 实例 → 无状态处理器」的 Def 级复用缓存，
+        /// 与存档无关，因此不纳入清理范围，ItemCount 也不计入。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "TraitAttackEffectRuntime";
+
+            public override int ItemCount => globalHitCounters.Count + globalCooldowns.Count;
+
+            /// <summary>
+            /// 作用域：GameState —— 键含 thingIDNumber，跨档必须清空
+            /// </summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            public override int ClearPriority => 112;
+
+            /// <summary>
+            /// 不统计命中率：这是运行时战斗状态，没有「命中/未命中」语义
+            /// </summary>
+            public override bool TracksStatistics => false;
+
+            public override void Clear() => ResetRuntimeState();
+        }
+
+        #endregion
+
         #region 静态计数器（跨实例共享）
 
         /// <summary>
@@ -95,27 +133,11 @@ namespace QING_Traits
         /// 而本组件是无状态处理器（只有只读的 props 字段），
         /// 因此按 Def 上的 CompProperties 单例对象缓存并复用实例，消除这部分战斗期 GC 压力。
         /// </summary>
+        /// 说明：键按对象身份比较。直接使用 BCL 的 System.Collections.Generic.ReferenceEqualityComparer，
+        /// 其内部实现即 ReferenceEquals + RuntimeHelpers.GetHashCode，与 net472 时代的自研比较器逐字等价。
+        /// 1.7 程序集内不存在同名类型（DecompilerServer search_types 已核实），无命名冲突。
         private static readonly Dictionary<CompProperties_TraitAttackEffect, CompTraitAttackEffect> instanceCache
-            = new Dictionary<CompProperties_TraitAttackEffect, CompTraitAttackEffect>(RefComparer.Instance);
-
-        /// <summary>
-        /// 引用相等比较器（net472 没有 ReferenceEqualityComparer）
-        /// 保证字典键按对象身份比较，而不是按值比较
-        /// </summary>
-        private sealed class RefComparer : IEqualityComparer<CompProperties_TraitAttackEffect>
-        {
-            public static readonly RefComparer Instance = new RefComparer();
-
-            public bool Equals(CompProperties_TraitAttackEffect a, CompProperties_TraitAttackEffect b)
-            {
-                return ReferenceEquals(a, b);
-            }
-
-            public int GetHashCode(CompProperties_TraitAttackEffect obj)
-            {
-                return RuntimeHelpers.GetHashCode(obj);
-            }
-        }
+            = new Dictionary<CompProperties_TraitAttackEffect, CompTraitAttackEffect>(ReferenceEqualityComparer.Instance);
 
         /// <summary>
         /// 获取（或创建）指定配置对应的处理器实例
@@ -186,7 +208,9 @@ namespace QING_Traits
         /// </summary>
         public static void CleanupStaleState()
         {
-            int now = Find.TickManager?.TicksGame ?? 0;
+            // 【1.7】Find.TickManager 是 `=> Current.Game.tickManager`，`?.` 保护不到 Current.Game；
+            // GenTicks.TicksGame 内部已做完整判空（无游戏时返回 0），是 1.7 的安全取刻写法。
+            int now = GenTicks.TicksGame;
 
             // 门控：避免每次攻击都遍历字典
             if (lastCleanupTick >= 0 && now - lastCleanupTick < STALE_ENTRY_TICKS)

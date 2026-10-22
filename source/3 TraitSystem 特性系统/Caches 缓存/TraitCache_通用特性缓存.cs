@@ -50,11 +50,18 @@ namespace QING_Traits
 
             public override string CacheName => "QING_TraitCache";
 
+            /// <summary>
+            /// 条目数 = 全部实际持有数据的容器之和
+            /// 【I1 修复】原实现漏算 traitDefRefCache（defName→TraitDef 解析缓存），
+            /// 与下方 ClearAllCaches() 漏清它属于同一个疏漏 —— 两处一并补齐，
+            /// 面板数字才和真实占用一致。
+            /// </summary>
             public override int ItemCount =>
                 traitExistenceCache.Count +
                 hediffExistenceCache.Count +
                 genericValueCache.Count +
-                eventTriggerRecords.Count;
+                eventTriggerRecords.Count +
+                traitDefRefCache.Count;
 
             /// <summary>
             /// 作用域：GameState —— 存在性缓存与事件节流记录都跟角色 / 殖民地状态绑定
@@ -425,6 +432,12 @@ namespace QING_Traits
 
             eventTriggerRecords.Clear();
             globalEventThrottle.Clear();
+
+            // 【I1 修复】原实现独漏 traitDefRefCache —— 它是 defName→TraitDef 的解析缓存，
+            // 只缓存「解析成功」的项（Defs 未加载时不缓存 null，这点本身是对的）。
+            // 漏清不会造成正确性问题，但会让「Clear 之后 ItemCount 不为 0」，
+            // 且读档后缓存占用比实际少一截。清掉的代价只是下次重新查一次 DefDatabase。
+            traitDefRefCache.Clear();
         }
 
         /// <summary>

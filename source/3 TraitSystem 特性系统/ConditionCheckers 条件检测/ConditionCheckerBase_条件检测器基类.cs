@@ -229,8 +229,12 @@ namespace QING_Traits.ConditionCheckers
         {
             result = false;
 
-            int currentTick = Find.TickManager?.TicksGame ?? -1;
-            if (currentTick < 0) return false;
+            // 【1.7 修复】Find.TickManager 是 `=> Current.Game.tickManager`，用 `?.` 保护不到
+            // Current.Game —— 无游戏时读这个属性本身就 NRE。
+            // 改用 GenTicks.TicksGame（内部已判空），并把「无游戏」显式前置判断，
+            // 保持原来「取不到 tick 就跳过缓存」的语义。
+            if (Current.Game == null) return false;
+            int currentTick = GenTicks.TicksGame;
 
             // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
             // 确保不同参数的同类型检测器有独立的缓存命名空间
@@ -268,8 +272,9 @@ namespace QING_Traits.ConditionCheckers
         /// <param name="result">检测结果</param>
         protected void CacheResult(int pawnId, bool result)
         {
-            int currentTick = Find.TickManager?.TicksGame ?? -1;
-            if (currentTick < 0) return;
+            // 【1.7 修复】同上：先判 Current.Game，再用 GenTicks.TicksGame 安全取刻
+            if (Current.Game == null) return;
+            int currentTick = GenTicks.TicksGame;
 
             // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
             string cacheKey = GetCacheKey();
@@ -288,8 +293,9 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public static void CleanupResultCache()
         {
-            int currentTick = Find.TickManager?.TicksGame ?? -1;
-            if (currentTick < 0) return;
+            // 【1.7 修复】同上：先判 Current.Game，再用 GenTicks.TicksGame 安全取刻
+            if (Current.Game == null) return;
+            int currentTick = GenTicks.TicksGame;
 
             // 每60000Tick（1游戏天）清理一次
             if (lastCacheCleanupTick >= 0 && currentTick - lastCacheCleanupTick < 60000)

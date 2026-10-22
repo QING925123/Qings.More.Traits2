@@ -421,13 +421,32 @@ namespace QING_Traits.TraitRaritySystem
         }
 
         /// <summary>
+        /// 只让「列表稀有度缓存」失效（置空引用，下次访问时按需重建）
+        ///
+        /// 【I7 修复】listRarityCache 与 TraitColorCache 是两份独立的数据源：
+        /// 前者由 TraitRarityListDef 解析而来，后者才是 defName→Color 的成品映射。
+        /// 改颜色/稀有度设置时若只清 TraitColorCache，这里仍旧返回旧的稀有度 ——
+        /// 表现为「设置改了不生效，非得重启游戏」。所以
+        /// PatchManager_UI.ClearAllColorCaches() 必须连带调用本方法。
+        ///
+        /// 刻意**不**调 ApplyRaritySettings()：那是全量重建 + 刷日志的重活，
+        /// 而 ClearAllColorCaches 会被 GUI 绘制路径触发，必须保持轻量。
+        /// 置空后第一次 GetTraitRarityType 会自行 BuildListRarityCache()。
+        /// </summary>
+        public static void InvalidateRarityListCache()
+        {
+            // 置空引用而非就地 Clear，避免与 GUI 绘制期间正在遍历的旧字典交错
+            listRarityCache = null;
+        }
+
+        /// <summary>
         /// 重新加载所有特性颜色（用于热重载或设置变更后）
         /// </summary>
         public static void ReloadColors()
         {
             // 清除缓存（置空引用而非就地Clear，避免与GUI绘制期间读取交错）
             TraitRarityDefCache.Clear();
-            listRarityCache = null;
+            InvalidateRarityListCache();
 
             // 重新应用颜色
             ApplyRaritySettings();

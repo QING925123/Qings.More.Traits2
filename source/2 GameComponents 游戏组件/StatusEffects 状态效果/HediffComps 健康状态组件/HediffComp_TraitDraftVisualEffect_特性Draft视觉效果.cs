@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -247,6 +247,16 @@ namespace QING_Traits
         {
             try
             {
+                // 【DLC 守卫】Mote_PsychicLinkLine 是【皇权 DLC】专属 Def
+                // （Data\Royalty\Defs\Effects\Mote_Visual.xml:44）。
+                // 未加载皇权时 ThingDefOf.Mote_PsychicLinkLine 为 null，
+                // MoteMaker.MakeInteractionOverlay 内部直接 ThingMaker.MakeThing(moteDef)，
+                // 传 null 必抛空引用。这里前置拦截：没皇权就不画线，效果本体照常。
+                if (ThingDefOf.Mote_PsychicLinkLine == null)
+                {
+                    return;
+                }
+
                 // 使用原版的灵能连接线特效（参考痛楚嫁接的实现）
                 Mote mote = MoteMaker.MakeInteractionOverlay(
                     ThingDefOf.Mote_PsychicLinkLine,

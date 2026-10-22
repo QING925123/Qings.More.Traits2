@@ -6,7 +6,7 @@
 		================================================================================
 		继承原版 AbilityDef。目标模式 + 效果扩展"架构，解决原版
 		CompProperties_AbilityGiveHediff 目标规则死板、无法堆叠、无观感反馈的问题。
-		技能根节点使用 <QING_Traits.QING_AbilityDef> 标签；运行时能力类默认为 QING_Ability。
+		技能根节点使用 ＜QING_Traits.QING_AbilityDef＞ 标签；运行时能力类默认为 QING_Ability。
 
 		【目标模式】
 		targetMode            QING_AbilityTargetMode - 目标模式 [Self]
@@ -24,9 +24,9 @@
 
 		【字段映射（PostLoad 自动完成，无需手动配置原版字段）】
 		targetMode=Self → 自动设置 targetRequired=false + canTargetSelf=true + drawAimPie=true（施法前摇读秒圈）
-		radius>0         → 自动写入 statBases.Ability_EffectRadius
-		castTimeTicks>0  → 自动写入 verbProperties.warmupTime（秒）
-		durationTimeTicks>0 → 自动写入 statBases.Ability_Duration（秒）
+		radius＞0         → 自动写入 statBases.Ability_EffectRadius
+		castTimeTicks＞0  → 自动写入 verbProperties.warmupTime（秒）
+		durationTimeTicks＞0 → 自动写入 statBases.Ability_Duration（秒）
 		showAimPieOnSelfCast bool - 对自身释放时是否显示施法前摇读秒圈 [true]
 
 		【效果扩展（modExtensions，可堆叠多个）】
@@ -77,66 +77,66 @@
 		alsoOnCaster            bool   - 施法者身上也生成一份 [false]
 
 		完整配置示例（对自身释放的增益技能）：
-		<QING_Traits.QING_AbilityDef>
-			<defName>QING_Example_SelfBuff</defName>
-			<label>示例：奔涌之力</label>
-			<description>激发肌肉潜能，大幅提升移动速度。</description>
-			<iconPath>UI/Abilities/Accelerate</iconPath>
-			<targetMode>Self</targetMode>
-			<durationTimeTicks>6000</durationTimeTicks>
-			<castTimeTicks>60</castTimeTicks>
-			<cooldownTicksRange>120000</cooldownTicksRange>
-			<verbProperties>
-				<verbClass>Verb_CastAbility</verbClass>
-				<warmupTime>1</warmupTime>
-				<range>0</range>
-			</verbProperties>
-			<modExtensions>
-				<li Class="QING_Traits.QING_AbilityExtension_Hediff">
-					<hediff>QING_Example_SpeedBuff</hediff>
-					<applyToCaster>true</applyToCaster>
-					<showMessage>true</showMessage>
-				</li>
-				<li Class="QING_Traits.QING_AbilityExtension_Message">
-					<messageText>力量涌上四肢！</messageText>
-					<messageType>PositiveEvent</messageType>
-				</li>
-				<li Class="QING_Traits.QING_AbilityExtension_Visual">
-					<effectType>Glow</effectType>
-				</li>
-			</modExtensions>
-		</QING_Traits.QING_AbilityDef>
+		＜QING_Traits.QING_AbilityDef＞
+			＜defName＞QING_Example_SelfBuff＜/defName＞
+			＜label＞示例：奔涌之力＜/label＞
+			＜description＞激发肌肉潜能，大幅提升移动速度。＜/description＞
+			＜iconPath＞UI/Abilities/Accelerate＜/iconPath＞
+			＜targetMode＞Self＜/targetMode＞
+			＜durationTimeTicks＞6000＜/durationTimeTicks＞
+			＜castTimeTicks＞60＜/castTimeTicks＞
+			＜cooldownTicksRange＞120000＜/cooldownTicksRange＞
+			＜verbProperties＞
+				＜verbClass＞Verb_CastAbility＜/verbClass＞
+				＜warmupTime＞1＜/warmupTime＞
+				＜range＞0＜/range＞
+			＜/verbProperties＞
+			＜modExtensions＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Hediff"＞
+					＜hediff＞QING_Example_SpeedBuff＜/hediff＞
+					＜applyToCaster＞true＜/applyToCaster＞
+					＜showMessage＞true＜/showMessage＞
+				＜/li＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Message"＞
+					＜messageText＞力量涌上四肢！＜/messageText＞
+					＜messageType＞PositiveEvent＜/messageType＞
+				＜/li＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Visual"＞
+					＜effectType＞Glow＜/effectType＞
+				＜/li＞
+			＜/modExtensions＞
+		＜/QING_Traits.QING_AbilityDef＞
 
 		AoE 范围减益示例（对范围内所有敌人施加负面状态）：
-		<QING_Traits.QING_AbilityDef>
-			<defName>QING_Example_AoEDebuff</defName>
-			<label>示例：恐慌迷雾</label>
-			<description>释放一片迷雾，使范围内的敌人行动迟缓。</description>
-			<iconPath>UI/Abilities/占位符</iconPath>
-			<targetMode>AoE</targetMode>
-			<radius>5</radius>
-			<durationTimeTicks>3000</durationTimeTicks>
-			<castTimeTicks>120</castTimeTicks>
-			<cooldownTicksRange>300000</cooldownTicksRange>
-			<verbProperties>
-				<verbClass>Verb_CastAbility</verbClass>
-				<warmupTime>2</warmupTime>
-				<range>20</range>
-			</verbProperties>
-			<modExtensions>
-				<li Class="QING_Traits.QING_AbilityExtension_Hediff">
-					<hediff>QING_Example_SlowDebuff</hediff>
-					<targetEnemiesOnly>true</targetEnemiesOnly>
-				</li>
-				<li Class="QING_Traits.QING_AbilityExtension_Sound">
-					<soundDef>Psycast_Skip_Exit</soundDef>
-				</li>
-				<li Class="QING_Traits.QING_AbilityExtension_Visual">
-					<effectType>Smoke</effectType>
-					<scale>2</scale>
-				</li>
-			</modExtensions>
-		</QING_Traits.QING_AbilityDef>
+		＜QING_Traits.QING_AbilityDef＞
+			＜defName＞QING_Example_AoEDebuff＜/defName＞
+			＜label＞示例：恐慌迷雾＜/label＞
+			＜description＞释放一片迷雾，使范围内的敌人行动迟缓。＜/description＞
+			＜iconPath＞UI/Abilities/占位符＜/iconPath＞
+			＜targetMode＞AoE＜/targetMode＞
+			＜radius＞5＜/radius＞
+			＜durationTimeTicks＞3000＜/durationTimeTicks＞
+			＜castTimeTicks＞120＜/castTimeTicks＞
+			＜cooldownTicksRange＞300000＜/cooldownTicksRange＞
+			＜verbProperties＞
+				＜verbClass＞Verb_CastAbility＜/verbClass＞
+				＜warmupTime＞2＜/warmupTime＞
+				＜range＞20＜/range＞
+			＜/verbProperties＞
+			＜modExtensions＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Hediff"＞
+					＜hediff＞QING_Example_SlowDebuff＜/hediff＞
+					＜targetEnemiesOnly＞true＜/targetEnemiesOnly＞
+				＜/li＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Sound"＞
+					＜soundDef＞Psycast_Skip_Exit＜/soundDef＞
+				＜/li＞
+				＜li Class="QING_Traits.QING_AbilityExtension_Visual"＞
+					＜effectType＞Smoke＜/effectType＞
+					＜scale＞2＜/scale＞
+				＜/li＞
+			＜/modExtensions＞
+		＜/QING_Traits.QING_AbilityDef＞
 	-->
 
 	<!-- 晶化护盾技能定义 -->
@@ -184,25 +184,22 @@
 		</comps>
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_ShieldSpark</fleckDef>
-				<fleckDef2>QING_Fleck_ShieldShard</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_ShieldRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_ShieldRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
-				<endSoundDef>QING_CrystalShield_Form</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
-			</li>
+        <fleckDef>QING_Fleck_ShieldSpark</fleckDef>
+        <fleckDef2>QING_Fleck_ShieldShard</fleckDef2>
+        <intervalTicks>14</intervalTicks>
+        <countPerBurst>1</countPerBurst>
+        <radius>1.00</radius>
+        <scaleRange>0.35~0.70</scaleRange>
+        <speedRange>0.15~0.45</speedRange>
+        <rotationRateRange>-90~90</rotationRateRange>
+        <altitudeOffset>0.10</altitudeOffset>
+        <finishFleckDef>QING_Fleck_ShieldShard</finishFleckDef>
+        <finishCount>10</finishCount>
+        <finishSpread>0.80</finishSpread>
+        <endSoundDef>QING_CrystalShield_Form</endSoundDef>
+        <endTicks>18</endTicks>
+        <finishCameraShake>0</finishCameraShake>
+      </li>
 		</modExtensions>
 	</AbilityDef>
 	<!-- 痛楚嫁接技能定义 -->
@@ -316,22 +313,21 @@
 			</li>
 					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_FoodBit</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_ChewRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_ChewRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>20</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>0.90</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.20~0.50</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.10</altitudeOffset>
+				<!-- 落定撒的是碎片，不是环；不指定它 CFx 会回退去抛 finishCount 个圆环 -->
+				<finishFleckDef>QING_Fleck_FoodBit</finishFleckDef>
+				<finishCount>10</finishCount>
+				<finishSpread>0.80</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 				<endSoundDef>QING_EatFast_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.90</endScale>
 			</li>
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -392,22 +388,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_Crosshair</fleckDef>
-				<intervalTicks>5</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_TargetRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_TargetRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>20</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.5</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.20~0.50</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_FatalLock_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_Crosshair</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.85</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -457,22 +451,22 @@
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_EMPSpark</fleckDef>
 				<fleckDef2>QING_Fleck_EMPArc</fleckDef2>
-				<intervalTicks>3</intervalTicks>
+				<intervalTicks>8</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
+				<radius>1.20</radius>
 				<scaleRange>0.45~0.85</scaleRange>
 				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
+				<rotationRateRange>-20~20</rotationRateRange>
 				<altitudeOffset>0.12</altitudeOffset>
 				<endFleckDef>QING_Fleck_EMPWave</endFleckDef>
 				<finishCoreFleckDef>QING_Fleck_EMPWave</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<finishCoreScale>1.4</finishCoreScale>
+				<finishCount>8</finishCount>
+				<finishSpread>0.7</finishSpread>
 				<endSoundDef>QING_EMP_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endCount>8</endCount>
+				<endScale>0.85</endScale>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -493,11 +487,11 @@
 		<disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
 		<cooldownTicksRange>900000</cooldownTicksRange>
 		<!-- 自定义的效果和音效 -->
-		<warmupMote>Mote_CoagulateStencil</warmupMote>
+		<warmupMote>Mote_ResurrectAbility</warmupMote>
 		<!-- 凝血模板粒子 -->
 		<!-- QINGFX：自建 Effecter（内含 QING_WildPrayer_Cast 起手吟唱） -->
 		<warmupEffecter>QING_Effecter_WildernessPrayer</warmupEffecter>
-		<emittedFleck>QING_Fleck_Leaf</emittedFleck>
+		<emittedFleck>QING_Fleck_Leaflet</emittedFleck>
 		<emissionInterval>60</emissionInterval>
 		<!-- 目标模式：可指向任意目标（含自身/动物/他人），触摸施法 -->
 		<targetMode>Pawn</targetMode>
@@ -524,23 +518,22 @@
 		</comps>
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_Leaf</fleckDef>
-				<fleckDef2>QING_Fleck_GreenMote</fleckDef2>
-				<intervalTicks>25</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
+				<fleckDef>QING_Fleck_Leaflet</fleckDef>
+				<fleckDef2>QING_Fleck_HealGlyph</fleckDef2>
+				<intervalTicks>30</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.40</radius>
+				<scaleRange>0.30~0.65</scaleRange>
+				<speedRange>0.30~0.90</speedRange>
 				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_NatureRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_NatureRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<altitudeOffset>0.1</altitudeOffset>
+				<endFleckDef>QING_Fleck_HealGlyph</endFleckDef>
+				<finishFleckDef>QING_Fleck_Leaflet</finishFleckDef>
+				<finishCount>14</finishCount>
+				<finishSpread>0.9</finishSpread>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endCount>8</endCount>
+				<endScale>0.85</endScale>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -584,22 +577,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_BloodSpark</fleckDef>
-				<intervalTicks>30</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_ScourgeRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_ScourgeRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>40</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>0.9</radius>
+				<scaleRange>0.25~0.50</scaleRange>
+				<speedRange>0.20~0.60</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Torture_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_BloodSpark</finishFleckDef>
+				<finishCount>14</finishCount>
+				<finishSpread>0.9</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -659,21 +650,22 @@
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_Gear</fleckDef>
 				<fleckDef2>QING_Fleck_CraftSpark</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
+				<intervalTicks>12</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.0</radius>
+				<scaleRange>0.35~0.70</scaleRange>
+				<speedRange>0.20~0.60</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endFleckDef>QING_Fleck_OverheatRing</endFleckDef>
 				<finishCoreFleckDef>QING_Fleck_OverheatRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<finishCoreScale>2.0</finishCoreScale>
+				<finishCount>22</finishCount>
+				<finishSpread>1.1</finishSpread>
 				<endSoundDef>QING_Overclock_Impact</endSoundDef>
+				<finishCameraShake>0.35</finishCameraShake>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
+				<endCount>12</endCount>
 				<endScale>1.2</endScale>
 			</li>
 		</modExtensions>
@@ -682,7 +674,7 @@
 		<defName>Ability_Divine_Guidance</defName>
 		<!-- QINGFX：自建 Effecter（内含 QING_HolyGuidance_Cast 起手音） -->
 		<warmupEffecter>QING_Effecter_DivineGuidance</warmupEffecter>
-		<emittedFleck>QING_Fleck_HolyGlyph</emittedFleck>
+		<emittedFleck>QING_Fleck_DivineRise</emittedFleck>
 		<emissionInterval>30</emissionInterval>
 		<label>“神圣指引”</label>
 		<description>向一名友方单位施加神圣烙印，暂时强化其信念与生理极限。若该单位在烙印持续期间死亡，其身躯将化为一次受控的圣洁殉爆，对周围敌人造成火焰与精神冲击。这并非对生命的剥夺，而是对“牺牲”的赋形——将终末的痛苦，升华为最后的祷言。</description>
@@ -736,25 +728,29 @@
 			</li>
 		</comps>
 		<modExtensions>
-			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+						<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_HolySpark</fleckDef>
-				<fleckDef2>QING_Fleck_HolyGlyph</fleckDef2>
-				<intervalTicks>3</intervalTicks>
+				<fleckDef2>QING_Fleck_DivineRise</fleckDef2>
+				<intervalTicks>4</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_HolyRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_HolyRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<!-- 半径从 0.45 放大到 1.0：火花不再挤在脚下一小团 -->
+				<radius>1.00</radius>
+				<scaleRange>0.35~0.70</scaleRange>
+				<speedRange>0.30~0.80</speedRange>
+				<!-- 压低到 -20~20：旋转手法已经用滥，这里只要轻微摆动 -->
+				<rotationRateRange>-20~20</rotationRateRange>
+				<altitudeOffset>0.10</altitudeOffset>
+				<finishCoreFleckDef>QING_Fleck_DivineBurst</finishCoreFleckDef>
+				<finishCoreScale>1.4</finishCoreScale>
+				<finishCount>8</finishCount>
+				<finishSpread>0.7</finishSpread>
 				<endSoundDef>QING_HolyGuidance_Impact</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<!-- 结束前 1 秒开始收束，与 Effecter 里的开场铺陈错开 -->
+				<endTicks>60</endTicks>
+				<endCount>8</endCount>
+				<endScale>0.85</endScale>
+				<endCameraShake>0</endCameraShake>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -814,22 +810,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_BloodDrop</fleckDef>
-				<intervalTicks>3</intervalTicks>
+				<intervalTicks>6</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_BloodRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_BloodRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<radius>0.5</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.30~0.80</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Plasma_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_BloodDrop</finishFleckDef>
+				<finishCount>10</finishCount>
+				<finishSpread>0.7</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -905,33 +899,31 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
-				<intervalTicks>7</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_SacrificeRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_SacrificeRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>36</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.0</radius>
+				<scaleRange>0.30~0.65</scaleRange>
+				<speedRange>0.15~0.45</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Sacrifice_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_SacrificeHeart</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.9</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 群体召回技能定义 -->
 	<AbilityDef>
 		<defName>QING_Ability_MassRecall</defName>
-		<!-- QINGFX：自建 Effecter（内含 QING_MassRecall_Cast 传送嗡鸣） -->
+		<!-- QINGFX：自建 Effecter（内含 QING_MassRecall_Cast 传送嗡鸣），内容是地面四层法阵 -->
 		<warmupEffecter>QING_Effecter_MassRecall</warmupEffecter>
-		<emittedFleck>QING_Fleck_PortalSwirl</emittedFleck>
+		<emittedFleck>QING_Fleck_RecallRune</emittedFleck>
 		<emissionInterval>20</emissionInterval>
-		<!-- 结束前一秒：空间塌缩 -->
+		<!-- 结束前一秒：空间塌缩声（视觉收束环由下方 ContinuousFx 的 endFleckDef 负责） -->
 		<warmupPreEndSound>QING_MassRecall_Impact</warmupPreEndSound>
 		<warmupPreEndSoundSeconds>1</warmupPreEndSoundSeconds>
 		<label>群体召回</label>
@@ -948,7 +940,7 @@
 		<!-- 施法参数 -->
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
-			<warmupTime>8.0</warmupTime>
+			<warmupTime>10.0</warmupTime>
 			<range>60</range>
 			<targetParams>
 				<canTargetLocations>true</canTargetLocations>
@@ -972,25 +964,35 @@
 		</comps>
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<!--
+				  本段全部按 verb.WarmupTicksLeft（前摇剩余 tick）相对计算，
+				  所以上面 verbProperties 里的 warmupTime 改了也不用回头维护这里。
+				  法阵本体在 warmupEffecter 里（QING_Effecter_MassRecall）；
+				  这里只负责「法阵表面的能量」与「结尾的三拍」。
+				-->
+				<!-- 法阵表面：慢速漩涡碎片铺满 2.5 格半径（贴图 1.6 格 x 0.22~0.45 约等于 0.35~0.7 格/片） -->
 				<fleckDef>QING_Fleck_PortalSwirl</fleckDef>
 				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
-				<intervalTicks>4</intervalTicks>
+				<intervalTicks>6</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
+				<radius>2.50</radius>
+				<scaleRange>0.22~0.45</scaleRange>
+				<speedRange>0.05~0.30</speedRange>
 				<rotationRateRange>-90~90</rotationRateRange>
 				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_PortalRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_PortalRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<!-- 结束前 1 秒（60 tick）：整片法阵向内收束（growthRate -14）+ 轻震屏 -->
+				<endFleckDef>QING_Fleck_RecallCollapse</endFleckDef>
+				<endTicks>60</endTicks>
+				<endCount>1</endCount>
+				<endScale>1</endScale>
+				<endCameraShake>0.18</endCameraShake>
+				<!-- 结束瞬间：中心炸开大环 + 圆周 28 颗符文 + 强震屏 -->
+				<finishFleckDef>QING_Fleck_RecallRune</finishFleckDef>
+				<finishCount>16</finishCount>
+				<finishSpread>1.0</finishSpread>
+				<finishCameraShake>0.15</finishCameraShake>
 				<endSoundDef>QING_MassRecall_Impact</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
-			</li>
+				</li>
 		</modExtensions>
 	</AbilityDef>
 	<!-- 召唤商队技能定义（QING_ 框架改造：对自身释放） -->
@@ -1039,22 +1041,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_Coin</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_CaravanRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_CaravanRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>24</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.0</radius>
+				<scaleRange>0.30~0.55</scaleRange>
+				<speedRange>0.30~0.70</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Caravan_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_Coin</finishFleckDef>
+				<finishCount>14</finishCount>
+				<finishSpread>0.9</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -1107,25 +1107,22 @@
 		     旧的 QING_AbilityExtension_Visual(Glow) 已移除，避免叠加 -->
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_MirrorShard</fleckDef>
-				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_MirrorRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_MirrorRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
-				<endSoundDef>QING_SelfClone_Impact</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
-			</li>
+        <fleckDef>QING_Fleck_MirrorShard</fleckDef>
+        <fleckDef2>QING_Fleck_StarDust</fleckDef2>
+        <intervalTicks>14</intervalTicks>
+        <countPerBurst>1</countPerBurst>
+        <radius>1.00</radius>
+        <scaleRange>0.35~0.70</scaleRange>
+        <speedRange>0.15~0.45</speedRange>
+        <rotationRateRange>-90~90</rotationRateRange>
+        <altitudeOffset>0.10</altitudeOffset>
+        <finishFleckDef>QING_Fleck_MirrorShard</finishFleckDef>
+        <finishCount>10</finishCount>
+        <finishSpread>0.80</finishSpread>
+        <endSoundDef>QING_SelfClone_Impact</endSoundDef>
+        <endTicks>18</endTicks>
+        <finishCameraShake>0</finishCameraShake>
+      </li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 始源驯化技能定义 -->
@@ -1182,24 +1179,21 @@
 		</comps>
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_WildRing</fleckDef>
-				<fleckDef2>QING_Fleck_PawRing</fleckDef2>
-				<intervalTicks>7</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_PawRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_PawRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<fleckDef>QING_Fleck_GreenMote</fleckDef>
+				<intervalTicks>32</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.2</radius>
+				<scaleRange>0.25~0.45</scaleRange>
+				<speedRange>0.15~0.40</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_PrimalTame_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_GreenMote</finishFleckDef>
+				<finishCount>14</finishCount>
+				<finishSpread>0.9</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1258,24 +1252,23 @@
 		</comps>
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_EyeSigil</fleckDef>
+				<fleckDef>QING_Fleck_EyeGlow</fleckDef>
 				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
-				<intervalTicks>5</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_SightRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_SightRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>20</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.20</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.20~0.60</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.10</altitudeOffset>
+				<!-- 落定撒的是碎片，不是环；不指定它 CFx 会回退去抛 finishCount 个圆环 -->
+				<finishFleckDef>QING_Fleck_EyeGlow</finishFleckDef>
+				<finishCount>8</finishCount>
+				<finishSpread>0.80</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 				<endSoundDef>QING_SpiritSight_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.90</endScale>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1346,22 +1339,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_TimeShard</fleckDef>
-				<intervalTicks>5</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_ClockRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_ClockRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>28</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.2</radius>
+				<scaleRange>0.25~0.55</scaleRange>
+				<speedRange>0.15~0.40</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_TimeAccel_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_TimeShard</finishFleckDef>
+				<finishCount>14</finishCount>
+				<finishSpread>0.85</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1412,25 +1403,22 @@
 				<applyToCaster>true</applyToCaster>
 			</li>
 					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_SpeedLine</fleckDef>
-				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_SpeedRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_SpeedRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
-				<endSoundDef>QING_Accelerate_Impact</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
-			</li>
+        <fleckDef>QING_Fleck_SpeedLine</fleckDef>
+        <fleckDef2>QING_Fleck_StarDust</fleckDef2>
+        <intervalTicks>14</intervalTicks>
+        <countPerBurst>1</countPerBurst>
+        <radius>1.00</radius>
+        <scaleRange>0.35~0.70</scaleRange>
+        <speedRange>0.15~0.45</speedRange>
+        <rotationRateRange>-90~90</rotationRateRange>
+        <altitudeOffset>0.10</altitudeOffset>
+        <finishFleckDef>QING_Fleck_SpeedLine</finishFleckDef>
+        <finishCount>8</finishCount>
+        <finishSpread>0.80</finishSpread>
+        <endSoundDef>QING_Accelerate_Impact</endSoundDef>
+        <endTicks>18</endTicks>
+        <finishCameraShake>0</finishCameraShake>
+      </li>
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 	<!-- 数字分析技能 -->
@@ -1491,22 +1479,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_DataBit</fleckDef>
-				<intervalTicks>3</intervalTicks>
+				<intervalTicks>6</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_DataGrid</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_DataGrid</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<radius>0.6</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.30~0.80</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Digital_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_DataBit</finishFleckDef>
+				<finishCount>10</finishCount>
+				<finishSpread>0.7</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1550,22 +1536,20 @@
 			</li>
 					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_CalmBead</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_CalmRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_CalmRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>24</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.2</radius>
+				<scaleRange>0.25~0.50</scaleRange>
+				<speedRange>0.10~0.30</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_Calm_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.85</endScale>
+				<finishFleckDef>QING_Fleck_CalmBead</finishFleckDef>
+				<finishCount>10</finishCount>
+				<finishSpread>0.8</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -1609,22 +1593,22 @@
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_DNA</fleckDef>
 				<fleckDef2>QING_Fleck_StarDust</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
+				<intervalTicks>12</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>0.9</radius>
+				<scaleRange>0.40~0.75</scaleRange>
+				<speedRange>0.10~0.40</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endFleckDef>QING_Fleck_GeneRing</endFleckDef>
 				<finishCoreFleckDef>QING_Fleck_GeneRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<finishCoreScale>1.8</finishCoreScale>
+				<finishCount>18</finishCount>
+				<finishSpread>0.9</finishSpread>
 				<endSoundDef>QING_GeneStrip_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endCount>10</endCount>
+				<endScale>1.0</endScale>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -1642,7 +1626,7 @@
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
 			<!-- 动词类：施法能力 -->
-			<warmupTime>2</warmupTime>
+			<warmupTime>3.5</warmupTime>
 			<!-- 施法前摇时间（秒） -->
 			<range>5</range>
 			<!-- 施法范围（格） -->
@@ -1686,25 +1670,32 @@
 			</li>
 		</comps>
 		<modExtensions>
-			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
-				<fleckDef>QING_Fleck_HeartPulse</fleckDef>
-				<fleckDef2>QING_Fleck_Heart</fleckDef2>
-				<intervalTicks>3</intervalTicks>
+						<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
+				<fleckDef>QING_Fleck_ObsessInner</fleckDef>
+				<intervalTicks>10</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
+				<radius>0.90</radius>
+				<scaleRange>0.40~0.80</scaleRange>
+				<speedRange>0.25~0.65</speedRange>
+				<!-- 压低到 -25~25：囚笼靠呼吸与向心，不靠转 -->
+				<rotationRateRange>-25~25</rotationRateRange>
 				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_HeartPulse</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_HeartPulse</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<endFleckDef>QING_Fleck_ObsessBurst</endFleckDef>
+				<finishCoreFleckDef>QING_Fleck_ObsessBurst</finishCoreFleckDef>
+				<finishCoreScale>1.3</finishCoreScale>
+				<finishCount>8</finishCount>
+				<finishSpread>0.7</finishSpread>
 				<endSoundDef>QING_Obsession_Impact</endSoundDef>
-				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endTicks>45</endTicks>
+				<endCount>8</endCount>
+				<endScale>0.85</endScale>
+				<endCameraShake>0</endCameraShake>
+				<finishCameraShake>0</finishCameraShake>
+				<!-- 起手瞬间：爱心从施法者飞向目标。弧线由 QING_Fleck_ObsessHeartFly 自己的 archHeight 决定 -->
+				<travelFleckDef>QING_Fleck_ObsessHeartFly</travelFleckDef>
+				<travelSpeed>6.5</travelSpeed>
+				<travelArchHeight>1.5</travelArchHeight>
+				<travelScale>1.1</travelScale>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1763,22 +1754,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_Sprout</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_DecayRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_DecayRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>18</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.2</radius>
+				<scaleRange>0.30~0.60</scaleRange>
+				<speedRange>0.30~0.70</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.08</altitudeOffset>
 				<endSoundDef>QING_Decay_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_Sprout</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.85</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1824,23 +1813,22 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_GreenMote</fleckDef>
-				<fleckDef2>QING_Fleck_Leaf</fleckDef2>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_SpiritWoodRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_SpiritWoodRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<fleckDef2>QING_Fleck_Leaflet</fleckDef2>
+				<intervalTicks>16</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.20</radius>
+				<scaleRange>0.30~0.65</scaleRange>
+				<speedRange>0.20~0.60</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.10</altitudeOffset>
+				<!-- 落定撒的是碎片，不是环；不指定它 CFx 会回退去抛 finishCount 个圆环 -->
+				<finishFleckDef>QING_Fleck_Leaflet</finishFleckDef>
+				<finishCount>10</finishCount>
+				<finishSpread>0.85</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 				<endSoundDef>QING_SpiritWood_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.90</endScale>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1893,22 +1881,20 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_MindCalm</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_MindRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_MindRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>26</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.4</radius>
+				<scaleRange>0.25~0.50</scaleRange>
+				<speedRange>0.10~0.30</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_PsychicIntervention_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.95</endScale>
+				<finishFleckDef>QING_Fleck_MindCalm</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.85</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 		</modExtensions>
 	</AbilityDef>
@@ -1975,22 +1961,21 @@
 		<modExtensions>
 			<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_StarDust</fleckDef>
-				<intervalTicks>12</intervalTicks>
-				<countPerBurst>3</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_DiveRipple</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_DiveRipple</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>24</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>1.00</radius>
+				<scaleRange>0.25~0.55</scaleRange>
+				<speedRange>0.20~0.55</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.10</altitudeOffset>
+				<!-- 落定撒的是碎片，不是环；不指定它 CFx 会回退去抛 finishCount 个圆环 -->
+				<finishFleckDef>QING_Fleck_StarDust</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.90</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 				<endSoundDef>QING_SpiritDive_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>0.95</endScale>
 			</li>
 		</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -2047,22 +2032,20 @@
 			</li>
 					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_Blade</fleckDef>
-				<intervalTicks>3</intervalTicks>
-				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
-				<scaleRange>0.45~0.85</scaleRange>
-				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
-				<altitudeOffset>0.12</altitudeOffset>
-				<endFleckDef>QING_Fleck_WarRing</endFleckDef>
-				<finishCoreFleckDef>QING_Fleck_WarRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<intervalTicks>20</intervalTicks>
+				<countPerBurst>1</countPerBurst>
+				<radius>0.8</radius>
+				<scaleRange>0.30~0.55</scaleRange>
+				<speedRange>0.60~1.20</speedRange>
+				<rotationRateRange>-60~60</rotationRateRange>
+				<altitudeOffset>0.1</altitudeOffset>
 				<endSoundDef>QING_BattleSpirit_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endScale>1.0</endScale>
+				<finishFleckDef>QING_Fleck_Blade</finishFleckDef>
+				<finishCount>12</finishCount>
+				<finishSpread>0.8</finishSpread>
+				<finishCameraShake>0</finishCameraShake>
 			</li>
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
@@ -2096,6 +2079,8 @@
 		<castTimeTicks>180</castTimeTicks>
 		<verbProperties>
 			<verbClass>Verb_CastAbility</verbClass>
+			<!-- 前摇 3 秒：没有前摇的话 warmupEffecter 一帧就被 Cleanup，整个特效不会出现 -->
+			<warmupTime>3</warmupTime>
 			<!-- 施法范围：20格 -->
 			<range>20</range>
 			<!-- 需要视线 -->
@@ -2122,25 +2107,90 @@
 					<li Class="QING_Traits.QING_AbilityExtension_ContinuousFx">
 				<fleckDef>QING_Fleck_CraftSpark</fleckDef>
 				<fleckDef2>QING_Fleck_Gear</fleckDef2>
-				<intervalTicks>3</intervalTicks>
+				<intervalTicks>8</intervalTicks>
 				<countPerBurst>2</countPerBurst>
-				<radius>0.45</radius>
+				<radius>1.00</radius>
 				<scaleRange>0.45~0.85</scaleRange>
 				<speedRange>0.15~0.55</speedRange>
-				<rotationRateRange>-90~90</rotationRateRange>
+				<rotationRateRange>-20~20</rotationRateRange>
 				<altitudeOffset>0.12</altitudeOffset>
 				<endFleckDef>QING_Fleck_CraftRing</endFleckDef>
 				<finishCoreFleckDef>QING_Fleck_CraftRing</finishCoreFleckDef>
-				<finishCoreScale>2.2</finishCoreScale>
-				<finishCount>28</finishCount>
-				<finishSpread>1.2</finishSpread>
+				<finishCoreScale>1.4</finishCoreScale>
+				<finishCount>8</finishCount>
+				<finishSpread>0.7</finishSpread>
 				<endSoundDef>QING_CraftTrial_Impact</endSoundDef>
 				<endTicks>18</endTicks>
-				<endCount>14</endCount>
-				<endScale>1.2</endScale>
+				<endCount>8</endCount>
+				<endScale>0.85</endScale>
 			</li>
 	</modExtensions>
 	</QING_Traits.QING_AbilityDef>
 
+	<!-- ═══════════════════════════════════════════════════════════════ -->
+	<!-- 落雷（范例）：WeatherEvent 派生 + 分帧调度器                     -->
+	<!--                                                                -->
+	<!-- 这是「原版天气事件 + 自定义伤害」的最小可用范例。所有可调参数都 -->
+	<!-- 在 <modExtensions> 里，复制这段 XML 改参数就能得到落雷 / 雷暴 /   -->
+	<!-- 天罚 / 连锁闪电等一整族技能，不需要再写一行 C#。                 -->
+	<!--                                                                -->
+	<!-- 参数说明（QING_AbilityExtension_BoltStrike）：                  -->
+	<!--   boltCount        总雷数，1 = 单发同步落雷                      -->
+	<!--   intervalTicks    两道雷间隔（tick），14 ≈ 0.23 秒              -->
+	<!--   scatterRadius    后续落雷相对目标的散落半径（格），0 = 全中一点 -->
+	<!--   damageDef        额外伤害类型，留空 = 只保留原版火焰爆炸        -->
+	<!--   damageAmount     每道雷对每个目标的伤害量，&lt;=0 关闭额外伤害    -->
+	<!--   armorPenetration 额外伤害的护甲穿透                            -->
+	<!--   damageRadius     额外伤害作用半径（格），0 = 只打落点一格       -->
+	<!--   explosionRadius  原版火焰爆炸半径（格），0 = 不产生火焰爆炸     -->
+	<!--                                                                -->
+	<!-- 图标借用现成的电磁脉冲信号图，正式投产前可换成专门的雷电贴图。              -->
+	<!-- ═══════════════════════════════════════════════════════════════ -->
+	<QING_Traits.QING_AbilityDef>
+		<defName>QING_Ability_BoltStrikeSample</defName>
+		<label>落雷（范例）</label>
+		<description>向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成额外伤害。\n\n&lt;color=#00FF00&gt;【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成额外伤害&lt;/color&gt;</description>
+		<iconPath>UI/Abilities/Electromagnetic_pulse_signal</iconPath>
+		<!-- 敌对能力：对敌人使用，敌人也会用 -->
+		<hostile>true</hostile>
+		<!-- 施法者必须能进行暴力行为 -->
+		<casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+		<!-- 圈选位置释放，radius 会自动写入 statBases.Ability_EffectRadius -->
+		<targetMode>AoE</targetMode>
+		<radius>3.9</radius>
+		<!-- 施法前摇：1 秒（自动写入 verbProperties.warmupTime） -->
+		<castTimeTicks>60</castTimeTicks>
+		<!-- 冷却：1 游戏天 -->
+		<cooldownTicksRange>60000</cooldownTicksRange>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<warmupTime>1</warmupTime>
+			<range>30</range>
+			<!-- 雷从天上来，不需要视线 -->
+			<requireLineOfSight>false</requireLineOfSight>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+				<canTargetPawns>false</canTargetPawns>
+				<canTargetSelf>false</canTargetSelf>
+			</targetParams>
+		</verbProperties>
+		<modExtensions>
+			<!-- 核心：落雷效果扩展（分帧调度 + 伤害参数） -->
+			<li Class="QING_Traits.QING_AbilityExtension_BoltStrike">
+				<boltCount>5</boltCount>
+				<intervalTicks>14</intervalTicks>
+				<scatterRadius>3.4</scatterRadius>
+				<damageDef>Bomb</damageDef>
+				<damageAmount>18</damageAmount>
+				<armorPenetration>1.5</armorPenetration>
+				<damageRadius>1.9</damageRadius>
+				<explosionRadius>1.9</explosionRadius>
+			</li>
+			<!-- 起手雷声（原版音效，无需自制） -->
+			<li Class="QING_Traits.QING_AbilityExtension_Sound">
+				<soundDef>Thunder_OnMap</soundDef>
+			</li>
+		</modExtensions>
+	</QING_Traits.QING_AbilityDef>
 
 </Defs>

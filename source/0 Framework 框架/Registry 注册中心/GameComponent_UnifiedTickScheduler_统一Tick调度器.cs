@@ -110,6 +110,12 @@ namespace QING_Traits
             if (registrationsDone) return;
             registrationsDone = true;
 
+            // === 1t 频段（每 tick）===
+            // 落雷排程器：队列为空时只做一次 Count 判断就返回，正常状态下无开销。
+            // 必须走这里注册，因为 BuildBuckets() 在本方法末尾把字典固化成数组，
+            // 之后外部再调 Register 不会被纳入调度。
+            Register(1, GameComponent_QINGBoltStrikeManager.DoTick);
+
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
             Register(60, GameComponent_TraitWorkerTicker.DoTick);
@@ -147,7 +153,8 @@ namespace QING_Traits
             // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）
             GlobalBondScanCache.RegisterToScheduler();
             // 注：RegisterToScheduler 内部已自行执行 Register(5000t, ...)
-            // 同时会调用 BondStageState.ClearAll() 清理静态字典（P1：防止存档污染）
+            // BondStageState 的清理不在这里做 —— 它已登记进 CacheRegistry（CacheScope.GameState，
+            // ClearPriority 115），由 ClearAllCaches 统一覆盖，见 BondStageState.CacheManagerImpl
 
             // === 60000t 频段（1游戏天）===
             // 冷却记录清理（PeriodicEventCooldown 过期条目清理）

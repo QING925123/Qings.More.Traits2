@@ -86,11 +86,17 @@
 	    dividePawnKindOptions      List(string) - 随机分裂体种类 defName 列表（必需其一）
 	    dividePawnKindAdditionalForced List(string) - 必定生成的分裂体种类（每种各1只）
 	    dividePawnCount         IntRange    - 随机分裂体数量区间 [1~1]
-	    divideFaction           TraitHolder/Entities/Player/Hostile/FactionDef [TraitHolder]
+	    divideFaction           TraitHolder/Entities/Player/Hostile/FactionDef/None [TraitHolder]
 	                              TraitHolder = 与死者同阵营（原版行为）
 	                              Entities    = 实体阵营，与所有人敌对（不分敌我，需异象DLC）
 	                              Hostile     = 随机敌对派系（如海盗），分裂体立刻敌对
+	                              None        = 无阵营（faction=null，等同野生生物）
 	    divideFactionDefName    string      - FactionDef 模式的阵营 defName
+	    divideAddHediffDefs     List(string)- 分裂体出生后附加的 Hediff defName 列表（静默跳过解析失败项）
+	    divideForceManhunter    bool        - 分裂体出生后强制进入猎杀/狂暴状态 [false]
+	                              【必读】1.7 的 Hediff_Scaria 只在 Faction != null 时自动狂暴，
+	                              无阵营（None）动物挂狂暴症也不会主动攻击，必须开本项。
+	                              动物走 Manhunter（有 Scaria 则永久），人类走 BerserkPermanent。
 	    divideSpawnAsFlyer      bool        - 飞扑入场（血肉兽式跳跃，需异象DLC）[true]
 	    divideMeatSplatter      bool        - 血肉爆浆特效与污渍（无DLC降级为普通血污）[true]
 	    divideFilthCount        IntRange    - 爆浆污渍数量区间 [1~2]
@@ -335,7 +341,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_DivideHostileRats</defName>
 		<label>尸爆鼠群</label>
-		<description>死亡时躯体炸裂，化作 10 只敌对派系的老鼠四散奔逃，它们会攻击视野内的一切目标。</description>
+		<description>死亡时躯体炸裂，化作 10 只无阵营的狂暴老鼠四散奔逃，它们会攻击视野内的一切目标。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -349,8 +355,14 @@
 							<li>Rat</li>
 						</dividePawnKindOptions>
 						<dividePawnCount>10~10</dividePawnCount>
-						<!-- 随机一个与死者敌对的派系（如海盗） -->
-						<divideFaction>Hostile</divideFaction>
+						<!-- 无阵营：不归属任何派系，等同野生生物（不会被打上「某某派系的成员」标签） -->
+						<divideFaction>None</divideFaction>
+						<!-- 出生即带「狂暴症」：原版 Scaria，会显示在健康面板，且带病动物无法被驯服 -->
+						<divideAddHediffDefs>
+							<li>Scaria</li>
+						</divideAddHediffDefs>
+						<!-- 【关键】1.7 的 Scaria 只在 Faction != null 时自动狂暴，无阵营必须显式启动猎杀状态 -->
+						<divideForceManhunter>true</divideForceManhunter>
 						<!-- 老鼠不飞扑，直接原地出现 -->
 						<divideSpawnAsFlyer>false</divideSpawnAsFlyer>
 						<divideMeatSplatter>true</divideMeatSplatter>

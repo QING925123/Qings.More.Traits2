@@ -334,7 +334,7 @@ namespace QING_Traits
             if (cachedContext != null && lastCachedPawn == pawn)
             {
                 // 只更新时间戳，其他字段保持不变（Pawn引用未改变）
-                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+                cachedContext.CurrentTick = GenTicks.TicksGame;
                 return;
             }
 
@@ -349,7 +349,7 @@ namespace QING_Traits
                 cachedContext.Pawn = pawn;
                 cachedContext.Map = pawn?.Map;
                 cachedContext.Room = pawn?.GetRoom();
-                cachedContext.CurrentTick = Find.TickManager?.TicksGame ?? 0;
+                cachedContext.CurrentTick = GenTicks.TicksGame;
             }
 
             lastCachedPawn = pawn;

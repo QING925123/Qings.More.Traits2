@@ -17,6 +17,11 @@ namespace QING_Traits.CacheSystem
         /// 由 Def 数据派生
         /// 数据只取决于 Def（特性定义、颜色配置、文本规则等），与具体存档无关。
         /// 清除时机：Def 重新加载、模组列表变化。
+        ///
+        /// 【已知取舍，I3】当前全工程没有任何 ClearByScope(CacheScope.DefDerived) 的调用点，
+        /// 这是**有意为之**而不是缺口：RimWorld 的 Def XML 改动必须重启进程才生效，
+        /// 而进程重启会让所有静态字段自然归零 —— DefDerived 缓存本就不需要运行时清除入口。
+        /// 保留该枚举值是为了语义完整；将来若真出现「运行期可重载 Def」的场景，入口即在此。
         /// </summary>
         DefDerived = 0,
 

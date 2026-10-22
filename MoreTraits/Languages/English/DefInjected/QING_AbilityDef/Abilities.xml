@@ -39,6 +39,10 @@
 	<!-- EN: 舍己救人 -->
 	<QING_Ability_SelfSacrifice.label>Self-Sacrifice</QING_Ability_SelfSacrifice.label>
 	<!-- EN: 将意识沉入无垠的虚境，与潜藏在冥冥之中的某种力量建立短暂的连接。这种连接是不稳定的——每次潜入都会带回不同的馈赠。\n\n‹color=#00FF00›随机获得来自群星中的一个“超主”增益。‹/color› -->
+	<!-- EN: 向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成额外伤害。\n\n‹color=#00FF00›【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成额外伤害‹/color› -->
+	<QING_Ability_BoltStrikeSample.description>Summon a barrage of lightning strikes over the target area. Each bolt detonates on impact with fire and smoke, dealing extra damage to everything caught in the blast.\n\n&lt;color=#00FF00&gt;[Ability]\n - Select a location to drop 5 bolts in a row\n - Each bolt deals extra damage to targets in range&lt;/color&gt;</QING_Ability_BoltStrikeSample.description>
+	<!-- EN: 落雷（范例） -->
+	<QING_Ability_BoltStrikeSample.label>Bolt Strike (Sample)</QING_Ability_BoltStrikeSample.label>
 	<QING_Ability_SpiritDive.description>Sink your consciousness into the boundless void and form a brief link with some power lurking in the unseen. The link is unstable - each dive brings back a different gift.\n\n&lt;color=#00FF00&gt;Randomly gain one "Overlord" boon from the stars.&lt;/color&gt;</QING_Ability_SpiritDive.description>
 	<!-- EN: 灵潜 -->
 	<QING_Ability_SpiritDive.label>Spirit Dive</QING_Ability_SpiritDive.label>

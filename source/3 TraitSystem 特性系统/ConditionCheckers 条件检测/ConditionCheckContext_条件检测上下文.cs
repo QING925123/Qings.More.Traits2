@@ -76,7 +76,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public ConditionCheckContext()
         {
-            CurrentTick = Find.TickManager?.TicksGame ?? 0;
+            CurrentTick = GenTicks.TicksGame;
         }
 
         /// <summary>
@@ -85,7 +85,7 @@ namespace QING_Traits.ConditionCheckers
         public ConditionCheckContext(Pawn pawn)
         {
             Pawn = pawn;
-            CurrentTick = Find.TickManager?.TicksGame ?? 0;
+            CurrentTick = GenTicks.TicksGame;
             Map = pawn?.Map;
             Room = pawn?.GetRoom();
         }
@@ -97,7 +97,7 @@ namespace QING_Traits.ConditionCheckers
         {
             Pawn = pawn;
             DamageInfo = dinfo;
-            CurrentTick = Find.TickManager?.TicksGame ?? 0;
+            CurrentTick = GenTicks.TicksGame;
             Map = pawn?.Map;
             Room = pawn?.GetRoom();
             Instigator = dinfo.Instigator as Pawn;

@@ -16,7 +16,7 @@ namespace QING_Traits
     /// 2. 新增 _cachedTraitActivatedMap：本地缓存多特性模式的激活标记
     ///    UI悬停时直接查询本地缓存，不再每次重算分配算法
     /// 3. CompTipStringExtra 改用 StringBuilder，消除字符串拼接的 GC 分配
-    /// 4. IsTraitActivated 方法废弃，改为查 _cachedTraitActivatedMap
+    /// 4. 悬停提示直接查 _cachedTraitActivatedMap（旧的 IsTraitActivated 方法已移除）
     /// </summary>
     public class HediffComp_QING_TraitBond : HediffComp, ISelfManagedHediffComp
     {
@@ -216,19 +216,6 @@ namespace QING_Traits
             }
 
             return traitLabel;
-        }
-
-        /// <summary>
-        /// 【v2.0 已废弃】旧的 IsTraitActivated 方法 — 每次悬停都会扫全图
-        /// 保留空壳防止编译错误（XML反射/外部Mod如果有调用不会炸），内部直接查缓存
-        /// </summary>
-        private bool IsTraitActivated(string traitDefName)
-        {
-            // 防御性：如果缓存未初始化（刚AddHediff时的极短窗口），返回保守值false
-            if (_cachedTraitActivatedMap == null)
-                return false;
-
-            return _cachedTraitActivatedMap.TryGetValue(traitDefName, out bool activated) && activated;
         }
 
         /// <summary>

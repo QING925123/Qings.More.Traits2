@@ -10,7 +10,10 @@
   <EffecterDef>
     <defName>QING_Effecter_CrystalShieldWarmup</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 晶化护盾 · 前摇 120 ticks ~
+           三个元素：贴地呼吸环 / 六边形晶片悬停成壳 / 凝结火花。
+           护盾是包住人的，所以晶片用 positionRadius 0.85 + speed 0
+           静止悬停，靠 SprayerContinuous 不断补位形成流动的晶壳。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>EnergyShield_Reset</soundDef>
@@ -19,256 +22,212 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_ShieldRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_ShieldSpark</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_ShieldShard</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 元素二：晶片悬停成壳（speed 为 0 才停得住） -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_ShieldSpark</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_ShieldShard</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <ticksBetweenMotes>16</ticksBetweenMotes>
+        <maxMoteCount>14</maxMoteCount>
+        <initialDelayTicks>6</initialDelayTicks>
+        <scale>0.45~0.80</scale>
+        <speed>0~0</speed>
+        <rotation>0~360</rotation>
+        <positionRadius>0.85</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 元素三：飞向目标的水晶火花 -->
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_ShieldSpark</fleckDef>
-        <initialDelayTicks>102</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <burstCount>1</burstCount>
+        <chancePerTick>0.30</chancePerTick>
+        <chancePeriodTicks>6</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.25~0.50</scale>
+        <speed>0.20~0.50</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionRadius>0.90</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
+      <!-- 收尾：晶壳向外炸开一格，护盾成形 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_ShieldRing</fleckDef>
+        <fleckDef>QING_Fleck_ShieldShard</fleckDef>
         <initialDelayTicks>102</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <burstCount>12~18</burstCount>
+        <scale>0.55~1.00</scale>
+        <speed>1.40~2.40</speed>
+        <angle>0~360</angle>
+        <rotation>0~360</rotation>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
 
   <!-- Ability_Divine_Guidance  (前摇 240 ticks) -->
+  <!-- Ability_Divine_Guidance  (前摇 240 ticks = 4 秒)
+       ~ 天降叙事 ~
+       动感全部来自：环的逐层外扩 / 火花向上喷射 / 圣徽直线升腾 / 光柱明暗，
+       刻意不用 rotationRate —— 旋转手法在前几个技能里已经用滥了。
+       尾声（收束与爆闪）交给 QING_AbilityExtension_ContinuousFx 的
+       endTicks / finishFleckDef，按 WarmupTicksLeft 相对计算，改前摇不用动这里。 -->
   <EffecterDef>
     <defName>QING_Effecter_DivineGuidance</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- 起手音 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_HolyGuidance_Cast</soundDef>
       </li>
+      <!-- 0.0 秒：地面圣环点亮 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_HolyRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>0.90~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+      <!-- 0.3 秒：第二层圣环向外荡开（错相位，不重叠成一坨） -->
+                  <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_HolySpark</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
+        <initialDelayTicks>60</initialDelayTicks>
+        <burstCount>20~28</burstCount>
+        <scale>0.60~1.10</scale>
+        <speed>2.00~3.50</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_HolyGlyph</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.80</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 1.4 秒：圣徽直线升腾 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_DivineRise</fleckDef>
+        <initialDelayTicks>84</initialDelayTicks>
+        <burstCount>6~10</burstCount>
+        <scale>0.70~1.00</scale>
+        <speed>0.80~1.40</speed>
+        <angle>88~92</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.60</positionRadius>
+        <airTime>60~90</airTime>
+      </li>
+      <!-- 持续：脚边金色微光，一路向上冒 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_HolySpark</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
+        <ticksBetweenMotes>5</ticksBetweenMotes>
         <maxMoteCount>9999</maxMoteCount>
         <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <scale>0.35~0.70</scale>
+        <speed>0.30~0.80</speed>
+        <angle>80~100</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.55</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 持续：圣徽时不时从地面浮起 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_HolyGlyph</fleckDef>
+        <fleckDef>QING_Fleck_DivineRise</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.20</chancePerTick>
+        <chancePeriodTicks>5</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.45~0.75</scale>
+        <speed>0.50~0.90</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.40</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_HolySpark</fleckDef>
-        <initialDelayTicks>222</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_HolyRing</fleckDef>
-        <initialDelayTicks>222</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
 
   <!-- QING_Ability_Obsession  (前摇 120 ticks) -->
+  <!-- QING_Ability_Obsession  (前摇 210 ticks = 3.5 秒)
+       ~ 心跳囚笼 ~
+       两层环靠 _Interval 的 1:2 比例交错呼吸（0.75 秒 / 0.375 秒），
+       粒子靠递减的 scale 分三段向心收拢，同样不用 rotationRate。
+       尾声交给 ContinuousFx 的 endTicks / finishFleckDef。 -->
   <EffecterDef>
     <defName>QING_Effecter_ObsessionWarmup</defName>
     <children>
-      <!-- ① 释放瞬间 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Obsession_Cast</soundDef>
       </li>
+      <!-- 0.0 秒：血色内环（慢拍） -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
+        <fleckDef>QING_Fleck_ObsessInner</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>0.90~1.00</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <!-- 0.5 秒：粉红外环（快拍，与内环 1:2 交错出「咚—咚」的节奏） -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
+        <initialDelayTicks>30</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.85~0.95</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <!-- 1.2 / 1.6 / 2.0 秒：三段向心坍缩，scale 逐段变小 = 空间越收越紧 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ObsessCollapse</fleckDef>
+        <initialDelayTicks>72</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Heart</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ObsessCollapse</fleckDef>
+        <initialDelayTicks>96</initialDelayTicks>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <scale>0.72~0.78</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ObsessCollapse</fleckDef>
+        <initialDelayTicks>120</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.48~0.55</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <!-- 持续：心形从目标胸口上浮 -->
             <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_Heart</fleckDef>
+        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.30</chancePerTick>
+        <chancePeriodTicks>6</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.35~0.65</scale>
+        <speed>0.20~0.50</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>2.00</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
-        <initialDelayTicks>102</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_HeartPulse</fleckDef>
-        <initialDelayTicks>102</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -277,7 +236,7 @@
   <EffecterDef>
     <defName>QING_Effecter_EMPWarmup</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~~~~ 0.0s 地面电磁主环：持续呼吸到前摇结束 ~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_EMP_Cast</soundDef>
@@ -286,78 +245,64 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_EMPWave</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.92~1.00</scale>
+        <speed>0</speed>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPArc</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPArc</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
-        <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
+      <!-- ~~~~ 0.3s 内环浮现，与外环错开相位 ~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_EMPWave</fleckDef>
-        <initialDelayTicks>282</initialDelayTicks>
+        <initialDelayTicks>18</initialDelayTicks>
         <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.58~0.68</scale>
+        <speed>0</speed>
+      </li>
+      <!-- ~~~~ 0.6s 电弧从地面向上喷射 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPArc</fleckDef>
+        <initialDelayTicks>36</initialDelayTicks>
+        <burstCount>6~10</burstCount>
+        <scale>0.70~1.20</scale>
+        <speed>1.60~2.80</speed>
+        <angle>85~95</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>26~46</airTime>
+      </li>
+      <!-- ~~~~ 1.2s 电火花向上散射 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
+        <initialDelayTicks>72</initialDelayTicks>
+        <burstCount>14~20</burstCount>
+        <scale>0.50~0.95</scale>
+        <speed>1.20~2.40</speed>
+        <angle>30~150</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>30~55</airTime>
+      </li>
+      <!-- ~~~~ 全程：环内游走的电火花 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
+        <ticksBetweenMotes>8</ticksBetweenMotes>
+        <maxMoteCount>9999</maxMoteCount>
+        <initialDelayTicks>10</initialDelayTicks>
+        <scale>0.40~0.75</scale>
+        <positionRadius>1.20</positionRadius>
+        <speed>0.30~0.90</speed>
+        <angle>30~150</angle>
+      </li>
+      <!-- ~~~~ 全程：偶发的电弧放电 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_EMPArc</fleckDef>
+        <chancePerTick>0.25</chancePerTick>
+        <chancePeriodTicks>8</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.35~0.70</scale>
+        <positionRadius>1.60</positionRadius>
+        <speed>0</speed>
       </li>
     </children>
   </EffecterDef>
@@ -366,7 +311,7 @@
   <EffecterDef>
     <defName>QING_Effecter_CraftTrial</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~~~~ 0.0s 锻炉法阵：铆钉环持续呼吸 ~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_CraftTrial_Cast</soundDef>
@@ -375,155 +320,218 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_CraftRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.92~1.00</scale>
+        <speed>0</speed>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Gear</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_Gear</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
+      <!-- ~~~~ 0.3s 内环浮现 ~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_CraftRing</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
+        <initialDelayTicks>18</initialDelayTicks>
         <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.58~0.68</scale>
+        <speed>0</speed>
+      </li>
+      <!-- ~~~~ 0.6s 齿轮从地面被吸上来 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Gear</fleckDef>
+        <initialDelayTicks>36</initialDelayTicks>
+        <burstCount>4~7</burstCount>
+        <scale>0.55~1.00</scale>
+        <speed>0.50~1.00</speed>
+        <angle>88~92</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>45~75</airTime>
+      </li>
+      <!-- ~~~~ 0.9s 火星向上飞溅 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
+        <initialDelayTicks>54</initialDelayTicks>
+        <burstCount>14~20</burstCount>
+        <scale>0.50~0.95</scale>
+        <speed>1.40~2.60</speed>
+        <angle>80~100</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <airTime>28~50</airTime>
+      </li>
+      <!-- ~~~~ 全程：法阵上漂浮的火星 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
+        <ticksBetweenMotes>10</ticksBetweenMotes>
+        <maxMoteCount>9999</maxMoteCount>
+        <initialDelayTicks>10</initialDelayTicks>
+        <scale>0.40~0.75</scale>
+        <positionRadius>1.00</positionRadius>
+        <speed>0.30~0.80</speed>
+        <angle>70~110</angle>
+      </li>
+      <!-- ~~~~ 全程：零星升起的齿轮 ~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_Gear</fleckDef>
+        <chancePerTick>0.18</chancePerTick>
+        <chancePeriodTicks>10</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.35~0.70</scale>
+        <positionRadius>1.30</positionRadius>
+        <speed>0</speed>
       </li>
     </children>
   </EffecterDef>
 
   <!-- WildernessPrayer  (前摇 3000 ticks) -->
+    <!-- ============================================================
+       QING_Effecter_WildernessPrayer ~~~~ 荒野祈灵 · 50 秒前摇
+       ============================================================
+       元素只有三样：
+         1. 稳定的法阵：全程一张贴地法阵，只生成一次，不扩散不收缩
+         2. 飞散的叶子：小叶片全向炸开，常驻底噪 + 三波节奏点
+         3. 不断冒出的治疗符号：金色十字从地面缓缓浮起
+       不出现任何圆环 —— 原来的 QING_Fleck_NatureRing 六处引用已全部移除。
+       ============================================================ -->
   <EffecterDef>
     <defName>QING_Effecter_WildernessPrayer</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~~~~~ 起手：音效 + 极轻震 ~~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_WildPrayer_Cast</soundDef>
       </li>
       <li>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.03</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
+      </li>
+
+      <!-- ~~~~~ 元素一：贴地法阵 ~~~~~
+           只 spawn 一次。RitualRing 自带 solidTime 46 秒，正好铺满前摇，
+           所以这里绝不能改成 SprayerContinuous，否则会叠出一圈套一圈。 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_NatureRing</fleckDef>
+        <fleckDef>QING_Fleck_RitualRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>1.00</scale>
+        <positionOffset>(0, 0, 0.01)</positionOffset>
       </li>
+
+      <!-- ~~~~~ 元素二：不断冒出的治疗符号 ~~~~~
+           每 22 tick 掷一次、35% 概率出一颗，向上缓缓浮起。
+           positionRadius 1.6 让符号散布在整个法阵范围内，而不是从一点往天上射。 -->
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Leaf</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_HealGlyph</fleckDef>
+        <burstCount>1</burstCount>
+        <chancePerTick>0.35</chancePerTick>
+        <chancePeriodTicks>22</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.55~0.95</scale>
+        <speed>0.25~0.55</speed>
+        <angle>72~108</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionRadius>1.60</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_GreenMote</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+
+      <!-- ~~~~~ 元素三：常驻飞散的小叶片 ~~~~~
+           每 30 tick 一片、全向飞散。这是底噪，负责「一直在动」；
+           真正的爆发交给下面三波节奏点。 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_Leaf</fleckDef>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>25</ticksBetweenMotes>
+        <ticksBetweenMotes>30</ticksBetweenMotes>
         <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.55~1.00</scale>
+        <speed>0.60~1.40</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>0.55</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
       </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_GreenMote</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>15</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
+
+      <!-- ~~~~~ 节奏点一：900 tick（第 15 秒）落叶 ~~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_Leaf</fleckDef>
-        <initialDelayTicks>2982</initialDelayTicks>
-        <burstCount>16~24</burstCount>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>900</initialDelayTicks>
+        <burstCount>10~16</burstCount>
         <scale>0.60~1.10</scale>
+        <speed>1.00~2.00</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 节奏点二：1200 tick（第 20 秒）治疗符号上扬 ~~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_HealGlyph</fleckDef>
+        <initialDelayTicks>1200</initialDelayTicks>
+        <burstCount>5~8</burstCount>
+        <scale>0.60~1.00</scale>
+        <speed>0.45~0.85</speed>
+        <angle>70~110</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.20</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 节奏点三：1800 tick（第 30 秒）更大的落叶 ~~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>1800</initialDelayTicks>
+        <burstCount>12~18</burstCount>
+        <scale>0.65~1.15</scale>
+        <speed>1.10~2.20</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.85</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 节奏点四：2400 tick（第 40 秒）第二波符号 ~~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_HealGlyph</fleckDef>
+        <initialDelayTicks>2400</initialDelayTicks>
+        <burstCount>6~10</burstCount>
+        <scale>0.65~1.05</scale>
+        <speed>0.50~0.95</speed>
+        <angle>70~110</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.40</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 节奏点五：2700 tick（第 45 秒）最后一波落叶 ~~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>2700</initialDelayTicks>
+        <burstCount>14~22</burstCount>
+        <scale>0.70~1.20</scale>
+        <speed>1.20~2.40</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.00</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 收尾 2982 tick（第 49.7 秒）~~~~~
+           全部在 3000 前结束，不再往回抢。 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>2982</initialDelayTicks>
+        <burstCount>24~32</burstCount>
+        <scale>0.70~1.30</scale>
         <speed>1.40~2.80</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
@@ -531,11 +539,15 @@
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_NatureRing</fleckDef>
+        <fleckDef>QING_Fleck_HealGlyph</fleckDef>
         <initialDelayTicks>2982</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <burstCount>10~14</burstCount>
+        <scale>0.70~1.20</scale>
+        <speed>0.60~1.10</speed>
+        <angle>65~115</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.50</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -544,7 +556,7 @@
   <EffecterDef>
     <defName>QING_Effecter_GeneStrip</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~~~~~ 起手 ~~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_GeneStrip_Cast</soundDef>
@@ -553,60 +565,90 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_GeneRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>0.90~1.05</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+
+      <!-- ~~~~~ 三层同心收缩环：0 / 20 / 40 tick 依次浮现，scale 递减 ~~~~~
+           ContractRing 的 growthRate 是负值，所以每一层自己也在往内缩，
+           三层叠加后是「被持续抽走」的观感，而不是一次性塌陷。
+           注意用 SprayerTriggeredDelayed 而不是 SprayerTriggered：
+           后者的 SubTrigger 立刻 MakeMote，根本不看 initialDelayTicks。 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ContractRing</fleckDef>
+        <initialDelayTicks>0</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_DNA</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ContractRing</fleckDef>
+        <initialDelayTicks>20</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.74</scale>
+        <positionOffset>(0, 0, 0.03)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ContractRing</fleckDef>
+        <initialDelayTicks>40</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.52</scale>
+        <positionOffset>(0, 0, 0.04)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+
+      <!-- ~~~~~ DNA 环绕：2 秒持续公转 ~~~~~
+           orbit 生效需要三个条件同时满足，缺一不可：
+           ① FleckDef 上 useAttachLink = true（QING_Fleck_DNA 已加）
+           ② 这里 orbitOrigin = true 且写 orbitSpeed
+           ③ spawnLocType 落在 OnTarget（SetupWarmupEffecter 走 SpawnAttached，
+              所以效果器锚在目标身上，A 与 B 都是目标自己）
+           orbitSpeed 单位是弧度每秒，引擎内部还有 0.2 的下限钳制；
+           1.2~2.6 约等于 4.8~1.5 秒一圈，2 秒前摇里能看见小半圈。 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_DNA</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
+        <ticksBetweenMotes>10</ticksBetweenMotes>
         <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
+        <initialDelayTicks>6</initialDelayTicks>
         <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>1.05</positionRadius>
+        <positionRadiusMin>0.75</positionRadiusMin>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
+        <orbitOrigin>true</orbitOrigin>
+        <orbitSpeed>1.2~2.6</orbitSpeed>
+        <orbitSnapStrength>0.85</orbitSnapStrength>
+        <spawnLocType>OnTarget</spawnLocType>
       </li>
-            <li>
+
+      <!-- ~~~~~ 星尘从下往上抽取 ~~~~~ -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.5</chancePerTick>
+        <chancePeriodTicks>4</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.25~0.50</scale>
+        <speed>0.10~0.35</speed>
+        <angle>60~120</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>0.60</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+
+      <!-- ~~~~~ 结束前 100 tick：收缩到极限后炸开 ~~~~~ -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_ContractRing</fleckDef>
+        <initialDelayTicks>100</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1.30</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_DNA</fleckDef>
@@ -633,7 +675,7 @@
   <EffecterDef>
     <defName>QING_Effecter_Overclock</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~~~~~ 起手：音效 + 主环点亮 ~~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Overclock_Cast</soundDef>
@@ -642,63 +684,82 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_OverheatRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>0.90~1.05</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Gear</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.05</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
+
+      <!-- ~~~~~ 主体：热浪扭曲在机器体表升腾 ~~~~~
+           每 35 tick 一颗、最多同时 12 颗 —— 热浪是「背景质感」，堆多了整屏都在抖。 -->
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>QING_Fleck_HeatWarp</fleckDef>
+        <burstCount>1</burstCount>
+        <ticksBetweenMotes>35</ticksBetweenMotes>
+        <maxMoteCount>12</maxMoteCount>
+        <initialDelayTicks>15</initialDelayTicks>
+        <scale>0.80~1.30</scale>
+        <speed>0.20~0.45</speed>
+        <angle>70~110</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>0.45</positionRadius>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+
+      <!-- ~~~~~ 齿轮环绕：与热浪分开写，两者节奏互不同步 ~~~~~
+           orbit 三条件同 GeneStrip 的说明，QING_Fleck_Gear 已加 useAttachLink。 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_Gear</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
+        <ticksBetweenMotes>14</ticksBetweenMotes>
+        <maxMoteCount>10</maxMoteCount>
         <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <scale>0.45~0.75</scale>
+        <positionRadius>1.00</positionRadius>
+        <positionRadiusMin>0.70</positionRadiusMin>
+        <positionOffset>(0, 0, 0.05)</positionOffset>
+        <orbitOrigin>true</orbitOrigin>
+        <orbitSpeed>0.9~2.1</orbitSpeed>
+        <orbitSnapStrength>0.85</orbitSnapStrength>
+        <spawnLocType>OnTarget</spawnLocType>
       </li>
-            <li>
+
+      <!-- ~~~~~ 电弧点缀：随机挑几处冒一下 ~~~~~ -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
+        <fleckDef>QING_Fleck_EMPSpark</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.35</chancePerTick>
+        <chancePeriodTicks>6</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.30~0.60</scale>
+        <speed>0.30~0.90</speed>
+        <angle>30~150</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.06)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+
+      <!-- ~~~~~ 结束前 282 tick：三层同时起爆 ~~~~~
+           扭曲波是「空气被顶开」，火花是「碎片」，大环是「余韵」，
+           三者用不同延迟（278 / 282 / 286）错开 8 帧，避免同帧堆成一坨。 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_Gear</fleckDef>
+        <fleckDef>QING_Fleck_OverheatWave</fleckDef>
+        <initialDelayTicks>278</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1.00</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_CraftSpark</fleckDef>
         <initialDelayTicks>282</initialDelayTicks>
         <burstCount>16~24</burstCount>
         <scale>0.60~1.10</scale>
@@ -710,9 +771,9 @@
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_OverheatRing</fleckDef>
-        <initialDelayTicks>282</initialDelayTicks>
+        <initialDelayTicks>286</initialDelayTicks>
         <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
+        <scale>1.20~1.45</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
@@ -722,7 +783,10 @@
   <EffecterDef>
     <defName>QING_Effecter_Accelerate</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 加速 · 前摇 180 ticks ~
+           三个元素：贴地加速场 / 向上抽走的速度残影 / 环绕星尘。
+           残影全部竖直：贴图本身是竖线，absoluteAngle 把 num 归零后
+           rotation 固定 0 就保持竖直，angle 88~92 让它们向上飞。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Accelerate_Cast</soundDef>
@@ -731,78 +795,76 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_SpeedRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_SpeedLine</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.03</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 元素二：速度残影向上抽走 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_SpeedLine</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
+        <ticksBetweenMotes>8</ticksBetweenMotes>
+        <maxMoteCount>26</maxMoteCount>
         <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <scale>0.55~1.00</scale>
+        <speed>1.20~2.60</speed>
+        <angle>88~92</angle>
+        <absoluteAngle>true</absoluteAngle>
+        <rotation>0~0</rotation>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.55</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 元素三：环绕的细碎星尘 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.25</chancePerTick>
+        <chancePeriodTicks>8</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.25~0.50</scale>
+        <speed>0.15~0.45</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.10</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 节奏点：中段一次性抽走 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_SpeedLine</fleckDef>
+        <initialDelayTicks>90</initialDelayTicks>
+        <burstCount>10~16</burstCount>
+        <scale>0.70~1.10</scale>
+        <speed>1.80~3.00</speed>
+        <angle>85~95</angle>
+        <absoluteAngle>true</absoluteAngle>
+        <rotation>0~0</rotation>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <!-- 收尾：全部残影同时向上抽走 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_SpeedLine</fleckDef>
         <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <burstCount>20~28</burstCount>
+        <scale>0.80~1.30</scale>
+        <speed>2.20~3.60</speed>
+        <angle>84~96</angle>
+        <absoluteAngle>true</absoluteAngle>
+        <rotation>0~0</rotation>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_SpeedRing</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <positionRadius>0.90</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -811,7 +873,10 @@
   <EffecterDef>
     <defName>QING_Effecter_Mirror</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 镜影 · 前摇 120 ticks ~
+           三个元素：贴地镜面法阵 / 悬浮镜片 / 上浮光尘。
+           收尾分两拍：96 tick 镜片向心坍缩进身体，102 tick 全向炸开，
+           把「镜破」的爆点留在最后一帧。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_SelfClone_Cast</soundDef>
@@ -820,78 +885,73 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_MirrorRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_MirrorShard</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 元素二：镜片缓缓漂浮，speed 很小才「悬」得住 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_MirrorShard</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
+        <ticksBetweenMotes>12</ticksBetweenMotes>
+        <maxMoteCount>12</maxMoteCount>
+        <initialDelayTicks>6</initialDelayTicks>
+        <scale>0.40~0.70</scale>
+        <speed>0.10~0.30</speed>
         <angle>0~360</angle>
+        <rotation>0~360</rotation>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.90</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 元素三：向上浮起的光尘 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.25</chancePerTick>
+        <chancePeriodTicks>6</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.25~0.50</scale>
+        <speed>0.30~0.70</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>0.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 收尾第一拍：镜片向心坍缩，冲回施法者身体 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_MirrorShard</fleckDef>
+        <initialDelayTicks>96</initialDelayTicks>
+        <burstCount>8~12</burstCount>
+        <scale>0.35~0.60</scale>
+        <speed>0.80~1.40</speed>
+        <angle>0~360</angle>
+        <rotation>0~360</rotation>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.30</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <!-- 收尾第二拍：镜破 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_MirrorShard</fleckDef>
         <initialDelayTicks>102</initialDelayTicks>
         <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <scale>0.55~1.05</scale>
+        <speed>1.60~3.00</speed>
         <angle>0~360</angle>
+        <rotation>0~360</rotation>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_MirrorRing</fleckDef>
-        <initialDelayTicks>102</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <positionRadius>0.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -900,87 +960,85 @@
   <EffecterDef>
     <defName>QING_Effecter_EatFast</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 狼吞虎咽 · 前摇 180 ticks（3 秒） ~
+           C 档：轻快型。刻意不放任何地面法阵，吃东西不该踩在魔法阵上。
+           全部视觉来自食物碎屑：细流从嘴边向上飞、两次"大口"、最后喷一把。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_EatFast_Cast</soundDef>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_ChewRing</fleckDef>
-        <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_FoodBit</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_FoodBit</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 细流：从嘴边往上飞，angle 40~140 是"喷溅"而不是四散 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_FoodBit</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>20</ticksBetweenMotes>
+        <maxMoteCount>12</maxMoteCount>
+        <initialDelayTicks>6</initialDelayTicks>
+        <scale>0.35~0.65</scale>
+        <speed>0.30~0.80</speed>
+        <angle>40~140</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 零星的渣 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_FoodBit</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.20</chancePerTick>
+        <chancePeriodTicks>12</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.25~0.45</scale>
+        <speed>0.20~0.60</speed>
         <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.55</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <!-- 两次大口：60 / 120，第二口比第一口猛 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_FoodBit</fleckDef>
+        <initialDelayTicks>60</initialDelayTicks>
+        <burstCount>8~12</burstCount>
+        <scale>0.40~0.80</scale>
+        <speed>0.80~1.60</speed>
+        <angle>45~135</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionRadius>0.40</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_FoodBit</fleckDef>
+        <initialDelayTicks>120</initialDelayTicks>
+        <burstCount>10~14</burstCount>
+        <scale>0.40~0.80</scale>
+        <speed>0.90~1.80</speed>
+        <angle>45~135</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.50</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <!-- 收尾 162：吃饱了，喷一把 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_FoodBit</fleckDef>
         <initialDelayTicks>162</initialDelayTicks>
         <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <scale>0.45~0.90</scale>
+        <speed>1.20~2.40</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_ChewRing</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -989,7 +1047,9 @@
   <EffecterDef>
     <defName>QING_Effecter_SpiritWood</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 灵木之息 · 前摇 300 ticks（5 秒），影响半径 5 格 ~
+           A 档：范围型增益。年轮法阵铺满 5 秒，小叶片一路向上飘（不是四散），
+           中途三波落叶由小到大，最后一波全向散开收在 282 tick。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_SpiritWood_Cast</soundDef>
@@ -998,78 +1058,81 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_SpiritWoodRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_GreenMote</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Leaf</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 叶片向上生长：angle 70~110 是"往上飘"而不是四散 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_GreenMote</fleckDef>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
+        <ticksBetweenMotes>18</ticksBetweenMotes>
+        <maxMoteCount>20</maxMoteCount>
         <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <scale>0.45~0.85</scale>
+        <speed>0.40~0.90</speed>
+        <angle>70~110</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>1.20</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 绿色光点上浮，补足"灵气" -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_Leaf</fleckDef>
+        <fleckDef>QING_Fleck_GreenMote</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.25</chancePerTick>
+        <chancePeriodTicks>10</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.22~0.45</scale>
+        <speed>0.20~0.50</speed>
+        <angle>60~120</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 三波落叶：96 / 186 / 282，一波比一波大 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_GreenMote</fleckDef>
-        <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>96</initialDelayTicks>
+        <burstCount>8~12</burstCount>
+        <scale>0.50~0.90</scale>
+        <speed>0.60~1.20</speed>
+        <angle>65~115</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionRadius>0.60</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_SpiritWoodRing</fleckDef>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
+        <initialDelayTicks>186</initialDelayTicks>
+        <burstCount>10~14</burstCount>
+        <scale>0.50~0.90</scale>
+        <speed>0.70~1.40</speed>
+        <angle>65~115</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.90</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Leaflet</fleckDef>
         <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <burstCount>16~22</burstCount>
+        <scale>0.55~1.00</scale>
+        <speed>0.90~1.80</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.10</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1078,7 +1141,11 @@
   <EffecterDef>
     <defName>QING_Effecter_SpiritDive</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 灵潜 · 前摇 3600 ticks（60 秒） ~
+           S 档：唯一的长前摇技能，所以重点不是"排波次"而是"别让 60 秒空掉"。
+           地面锚是紫色涟漪法阵，自己呼吸满 58 秒；上面垫两股不同频率的星尘，
+           24 tick 的稳定气流 + 30 tick 掷 15% 的远景光点，两股频率差会自然
+           产生疏密错落，全程不需要任何 initialDelayTicks 编排。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_SpiritDive_Cast</soundDef>
@@ -1087,79 +1154,58 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_DiveRipple</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.03</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 星尘底层：贴着身体向上浮，撑住整条时间轴 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>30</ticksBetweenMotes>
+        <ticksBetweenMotes>24</ticksBetweenMotes>
         <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <initialDelayTicks>8</initialDelayTicks>
+        <scale>0.22~0.45</scale>
+        <speed>0.30~0.70</speed>
+        <angle>80~100</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.50</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 星尘远景：低频随机冒出的光点，负责疏密变化 -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>18</chancePeriodTicks>
+        <chancePerTick>0.15</chancePerTick>
+        <chancePeriodTicks>30</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.20~0.40</scale>
+        <speed>0.15~0.45</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 收尾 3582：星尘溃散，涟漪最后荡开一次 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <initialDelayTicks>3582</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <burstCount>26</burstCount>
+        <scale>0.40~0.80</scale>
+        <speed>0.80~1.80</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_DiveRipple</fleckDef>
-        <initialDelayTicks>3582</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
-      </li>
+
     </children>
   </EffecterDef>
 
@@ -1167,7 +1213,9 @@
   <EffecterDef>
     <defName>QING_Effecter_SpiritSight</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 灵视 · 前摇 600 ticks（10 秒） ~
+           B 档：侦测型。扫描盘铺满 9 秒，眼芒慢慢从身上浮起，三波星尘由近及远
+           向外扫（200 / 400 / 582），把"视野在扩张"这件事做成动作而不是状态。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_SpiritSight_Cast</soundDef>
@@ -1176,78 +1224,82 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_SightRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_EyeSigil</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <!-- 眼芒：极少量的、缓慢上浮的小眼睛 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_EyeSigil</fleckDef>
+        <fleckDef>QING_Fleck_EyeGlow</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>5</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>60</ticksBetweenMotes>
+        <maxMoteCount>8</maxMoteCount>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.55~0.90</scale>
+        <speed>0.15~0.35</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.55</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <!-- 远景光点：从远处向外飘的"被看见的东西" -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_StarDust</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>3</chancePeriodTicks>
+        <chancePerTick>0.20</chancePerTick>
+        <chancePeriodTicks>8</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.18~0.35</scale>
+        <speed>0.60~1.40</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.80</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <!-- 三波向外扫描：一波比一波远 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_EyeSigil</fleckDef>
-        <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <fleckDef>QING_Fleck_StarDust</fleckDef>
+        <initialDelayTicks>200</initialDelayTicks>
+        <burstCount>14~20</burstCount>
+        <scale>0.22~0.45</scale>
+        <speed>1.20~2.20</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionRadius>1.20</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_SightRing</fleckDef>
+        <fleckDef>QING_Fleck_StarDust</fleckDef>
+        <initialDelayTicks>400</initialDelayTicks>
+        <burstCount>18~24</burstCount>
+        <scale>0.22~0.45</scale>
+        <speed>1.40~2.40</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.50</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <!-- 收尾 582：眼芒浮起后散开 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_EyeGlow</fleckDef>
         <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <burstCount>6~10</burstCount>
+        <scale>0.60~1.00</scale>
+        <speed>0.40~0.90</speed>
+        <angle>80~100</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1256,7 +1308,11 @@
   <EffecterDef>
     <defName>QING_Effecter_Calm</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 凝神静气 · 前摇 240 ticks（4 秒） ~
+           全项目唯一「向内收」的技能：杂念不是被炸掉，是沉下去。
+           地面淡蓝法阵常亮满 4 秒；光点分三段从外向内收拢（positionRadius 2.2 → 1.4 → 0.8，
+           scale 同步内缩），读起来是"一圈圈向身体聚拢"。
+           收尾只给一口极轻的散开当作「杂念散去」，刻意不放任何爆环 —— 那会把「静」变成「炸」。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Calm_Cast</soundDef>
@@ -1265,167 +1321,225 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_CalmRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_CalmBead</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.01</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_CalmBead</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <burstCount>6</burstCount>
+        <initialDelayTicks>30</initialDelayTicks>
+        <scale>0.90~1.10</scale>
+        <speed>0~0</speed>
+        <positionRadius>2.20</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_CalmBead</fleckDef>
+        <burstCount>8</burstCount>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>0.70~0.85</scale>
+        <speed>0~0</speed>
+        <positionRadius>1.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_CalmBead</fleckDef>
+        <burstCount>10</burstCount>
+        <initialDelayTicks>210</initialDelayTicks>
+        <scale>0.50~0.65</scale>
+        <speed>0~0</speed>
+        <positionRadius>0.80</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_CalmBead</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>30</ticksBetweenMotes>
+        <maxMoteCount>10</maxMoteCount>
+        <initialDelayTicks>15</initialDelayTicks>
+        <scale>0.30~0.50</scale>
+        <speed>0.10~0.30</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.55</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_CalmBead</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.12</chancePerTick>
+        <chancePeriodTicks>20</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.25~0.45</scale>
+        <speed>0.10~0.25</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.40</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_CalmBead</fleckDef>
+        <burstCount>14</burstCount>
         <initialDelayTicks>222</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <scale>0.50~0.80</scale>
+        <speed>0.50~1.00</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_CalmRing</fleckDef>
-        <initialDelayTicks>222</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
 
-  <!-- QING_Ability_MassRecall  (前摇 480 ticks) -->
+  <!-- QING_Ability_MassRecall  前摇 8.0 秒 = 480 ticks，召回半径 4.5 格
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       重做为【地面法阵】：
+         · 几何  法阵直径 9 格 = 召回半径 4.5 x 2，drawSize 写在 FleckDef 上
+         · 四层  核心1.8 / 内环3.4(逆时针-34) / 中环6.2(UV顺流) / 外环9.0(顺时针+26)
+         · 点亮  0s 核心+内环 -＞ 0.6s 中环 -＞ 1.2s 外环，像法阵被逐层激活
+         · 自转  rotationRate 只能写在 SubEffecterDef 上；FleckDef 没有这个字段，
+                 且只有 FleckSystemThrown 才会改 exactRotation，所以法阵环必须是 Thrown
+                 且 speed 必须为 0（Thrown + 速度0 + rotationRate = 原地自转）
+         · 前摇联动  本文件只负责"开场延迟"（36 / 72 / 240 这种固定 tick，与 warmupTime 无关）；
+                    "结束前收束 + 结束瞬间爆发"已移到 AbilityDef 的
+                    QING_AbilityExtension_ContinuousFx（endTicks / finishFleckDef / finishCameraShake），
+                    那里按 verb.WarmupTicksLeft 相对计算，改前摇长度不需要动这里。
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
   <EffecterDef>
     <defName>QING_Effecter_MassRecall</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ① 起手：传送嗡鸣 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_MassRecall_Cast</soundDef>
       </li>
+
+      <!-- ① 起手：核心 + 内环同时点亮（0 秒） -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalRing</fleckDef>
+        <fleckDef>QING_Fleck_RecallCore</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalSwirl</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <fleckDef>QING_Fleck_RecallSigilInner</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>1</scale>
+        <rotationRate>-34</rotationRate>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
+
+      <!-- ① 起手：一圈符文弹出（这里 speed / angle / fleckUsesAngleForVelocity 是真生效的） -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
+        <fleckDef>QING_Fleck_RecallRune</fleckDef>
+        <burstCount>14~20</burstCount>
+        <scale>0.55~1.00</scale>
+        <speed>0.30~0.85</speed>
         <angle>0~360</angle>
         <rotationRate>-120~120</rotationRate>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+
+      <!-- ② 0.6 秒：中环点亮 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_RecallSigilMid</fleckDef>
+        <initialDelayTicks>36</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+
+      <!-- ③ 1.2 秒：外环点亮（顺时针慢转 26 度/秒，约 13.8 秒一圈） -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_RecallSigilOuter</fleckDef>
+        <initialDelayTicks>72</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>1</scale>
+        <rotationRate>26</rotationRate>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_RecallRune</fleckDef>
+        <initialDelayTicks>72</initialDelayTicks>
+        <burstCount>10~14</burstCount>
+        <scale>0.50~0.90</scale>
+        <speed>0.35~0.90</speed>
+        <angle>0~360</angle>
+        <rotationRate>-120~120</rotationRate>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>3.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+
+      <!-- ④ 持续：符文从法阵面不断升起（0.6~3.9 格半径，铺满整个法阵） -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalSwirl</fleckDef>
+        <fleckDef>QING_Fleck_RecallRune</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>4</ticksBetweenMotes>
+        <ticksBetweenMotes>5</ticksBetweenMotes>
         <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.28~0.52</scale>
+        <speed>0.16~0.48</speed>
         <angle>0~360</angle>
+        <rotationRate>-60~60</rotationRate>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>3.90</positionRadius>
+        <positionRadiusMin>0.60</positionRadiusMin>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+
+      <!-- ④ 持续：法阵最外圈随机闪碎光（局限在 3.1~3.6 格，勾出边界） -->
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_StarDust</fleckDef>
+        <fleckDef>QING_Fleck_RecallRune</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.30</chancePerTick>
+        <chancePeriodTicks>6</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.22~0.38</scale>
+        <speed>0.10~0.35</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>3.60</positionRadius>
+        <positionRadiusMin>3.10</positionRadiusMin>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+
+      <!-- ⑤ 4 秒：法阵再亮一拍，提示"充能过半" -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalSwirl</fleckDef>
-        <initialDelayTicks>462</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_PortalRing</fleckDef>
-        <initialDelayTicks>462</initialDelayTicks>
+        <fleckDef>QING_Fleck_RecallCore</fleckDef>
+        <initialDelayTicks>240</initialDelayTicks>
         <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
+        <scale>1.30~1.30</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+
+      <!-- ⑥ 低鸣：每 160~220 tick（8~11 秒）一次；8 秒前摇通常只响 1 次 -->
+      <li>
+        <subEffecterClass>SubEffecter_SoundIntermittent</subEffecterClass>
+        <soundDef>QING_MassRecall_Cast</soundDef>
+        <intermittentSoundInterval>160~220</intermittentSoundInterval>
       </li>
     </children>
   </EffecterDef>
@@ -1434,7 +1548,12 @@
   <EffecterDef>
     <defName>QING_Effecter_Sacrifice</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 舍己救人 · 前摇 900 ticks（15 秒） ~
+           意象是"把心血掏出来分给同伴"。地面血色法阵常亮满 15 秒，
+           心从身上一颗颗缓缓浮起，中段 450 / 660 ticks 两次心跳式涌出（越涌越大），
+           收尾 882 一次全部散开向外播撒 —— 这是技能里唯一一次"向外"，因为它是给予。
+           注意：Self 技能 Effecter 的 A/B 都是施法者自己，做不到"定向飞向某个友军"，
+           所以收尾是向四周播撒，不是定向输送。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Sacrifice_Cast</soundDef>
@@ -1443,78 +1562,77 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_SacrificeRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>7</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>60</ticksBetweenMotes>
+        <maxMoteCount>8</maxMoteCount>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.50~0.80</scale>
+        <speed>0.30~0.60</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.55</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>4</chancePeriodTicks>
+        <chancePerTick>0.12</chancePerTick>
+        <chancePeriodTicks>40</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.30~0.55</scale>
+        <speed>0.15~0.40</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.20</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
-        <initialDelayTicks>882</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <burstCount>6</burstCount>
+        <initialDelayTicks>450</initialDelayTicks>
+        <scale>1.00~1.30</scale>
+        <speed>0.45~0.85</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <positionRadius>0.45</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_SacrificeRing</fleckDef>
+        <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
+        <burstCount>8</burstCount>
+        <initialDelayTicks>660</initialDelayTicks>
+        <scale>0.90~1.20</scale>
+        <speed>0.50~0.95</speed>
+        <angle>85~95</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.55</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_SacrificeHeart</fleckDef>
+        <burstCount>14</burstCount>
         <initialDelayTicks>882</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.70~1.00</scale>
+        <speed>0.80~1.60</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1523,7 +1641,11 @@
   <EffecterDef>
     <defName>QING_Effecter_TimeAccel</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 时空加速 · 前摇 600 ticks（10 秒） ~
+           意象是"时间倒流"。金色表盘法阵常亮 10 秒；
+           时间碎片分三段从外向内倒着聚回原点 —— positionRadius 2.2 → 1.4 → 0.8 递减，
+           而 scale 反过来递增（0.6 → 0.8 → 1.0），越靠近原点碎片越大，读起来才是"聚拢"而不是"散开"。
+           收尾 582 一次向内归位。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_TimeAccel_Cast</soundDef>
@@ -1532,78 +1654,84 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_ClockRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_TimeShard</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_TimeShard</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <burstCount>6</burstCount>
+        <initialDelayTicks>90</initialDelayTicks>
+        <scale>0.55~0.70</scale>
+        <speed>0~0</speed>
+        <positionRadius>2.20</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_TimeShard</fleckDef>
+        <burstCount>8</burstCount>
+        <initialDelayTicks>240</initialDelayTicks>
+        <scale>0.70~0.85</scale>
+        <speed>0~0</speed>
+        <positionRadius>1.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_TimeShard</fleckDef>
+        <burstCount>10</burstCount>
+        <initialDelayTicks>390</initialDelayTicks>
+        <scale>0.85~1.00</scale>
+        <speed>0~0</speed>
+        <positionRadius>0.80</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_TimeShard</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>5</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>25</ticksBetweenMotes>
+        <maxMoteCount>12</maxMoteCount>
+        <initialDelayTicks>15</initialDelayTicks>
+        <scale>0.25~0.45</scale>
+        <speed>0.20~0.50</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_TimeShard</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>3</chancePeriodTicks>
+        <chancePerTick>0.15</chancePerTick>
+        <chancePeriodTicks>20</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.20~0.40</scale>
+        <speed>0.10~0.30</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.60</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_TimeShard</fleckDef>
+        <burstCount>18</burstCount>
         <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <scale>1.00~1.30</scale>
+        <speed>0.30~0.70</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_ClockRing</fleckDef>
-        <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1612,7 +1740,11 @@
   <EffecterDef>
     <defName>QING_Effecter_PrimalTame</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 始源驯化 · 前摇 900 ticks（15 秒） ~
+           意象是"大地共鸣"。绿色爪印阵常亮 15 秒；
+           大地波纹分三圈在 120 / 420 / 720 ticks 逐波外扩（scale 递增 1.0 → 1.3 → 1.6），
+           圈子越推越远，正好对应"信号一层层传进虫族本能"。
+           法阵外面垫一层缓缓上浮的绿光，让 15 秒不至于空。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_PrimalTame_Cast</soundDef>
@@ -1621,78 +1753,64 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_PawRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_WildRing</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.05</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_PawRing</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_WildRing</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>7</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>1.00~1.20</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
-            <li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_WildRing</fleckDef>
+        <burstCount>1</burstCount>
+        <initialDelayTicks>420</initialDelayTicks>
+        <scale>1.30~1.50</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_WildRing</fleckDef>
+        <burstCount>1</burstCount>
+        <initialDelayTicks>720</initialDelayTicks>
+        <scale>1.60~1.90</scale>
+        <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_PawRing</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>4</chancePeriodTicks>
+        <chancePerTick>0.10</chancePerTick>
+        <chancePeriodTicks>30</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_WildRing</fleckDef>
-        <initialDelayTicks>882</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_PawRing</fleckDef>
-        <initialDelayTicks>882</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
+        <scale>0.40~0.70</scale>
+        <speed>0~0</speed>
+        <positionRadius>1.50</positionRadius>
         <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
+        <fleckDef>QING_Fleck_GreenMote</fleckDef>
+        <burstCount>1</burstCount>
+        <ticksBetweenMotes>40</ticksBetweenMotes>
+        <maxMoteCount>14</maxMoteCount>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.25~0.45</scale>
+        <speed>0.15~0.40</speed>
+        <angle>80~100</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.80</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1701,7 +1819,10 @@
   <EffecterDef>
     <defName>QING_Effecter_Digital</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 数字分析 · 前摇 60 ticks（1 秒） ~
+           1 秒装不下任何编排，主人已定"就做成瞬发闪光"。
+           所以只留四件事：网格亮起 → 数据点一次性炸开 → 42 tick 收尾再补一把。
+           刻意没有持续流 —— 1 秒里塞持续流只会糊成一团。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Digital_Cast</soundDef>
@@ -1710,78 +1831,36 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_DataGrid</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_DataBit</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
+        <burstCount>16</burstCount>
+        <scale>0.50~0.90</scale>
+        <speed>1.00~2.00</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_DataBit</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_DataBit</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_DataBit</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_DataBit</fleckDef>
-        <initialDelayTicks>42</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.30</positionRadius>
         <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_DataGrid</fleckDef>
+        <fleckDef>QING_Fleck_DataBit</fleckDef>
+        <burstCount>12</burstCount>
         <initialDelayTicks>42</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.90~1.20</scale>
+        <speed>1.20~1.80</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1790,7 +1869,9 @@
   <EffecterDef>
     <defName>QING_Effecter_Plasma</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 随身血浆 · 前摇 60 ticks（1 秒） ~
+           同为 1 秒瞬发技能。血环亮一下，血滴从下往上涌一次，42 tick 收尾再补一把。
+           方向统一朝上（angle 85~95），因为血浆是"注入"不是"泼出去"。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Plasma_Cast</soundDef>
@@ -1799,78 +1880,36 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_BloodRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodDrop</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.01</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_BloodDrop</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodDrop</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <burstCount>16</burstCount>
+        <scale>0.50~0.90</scale>
+        <speed>0.80~1.60</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_BloodDrop</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <burstCount>12</burstCount>
+        <initialDelayTicks>42</initialDelayTicks>
+        <scale>0.90~1.20</scale>
+        <speed>0.80~1.40</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodDrop</fleckDef>
-        <initialDelayTicks>42</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodRing</fleckDef>
-        <initialDelayTicks>42</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -1965,90 +2004,85 @@
   </EffecterDef>
 
   <!-- QING_Ability_PsychicIntervention  (前摇 300 ticks) -->
-  <EffecterDef>
+      <EffecterDef>
     <defName>QING_Effecter_PsychicIntervention</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 心理干预 · 前摇 300 ticks（5 秒） ~
+           刻意不铺地面贴图：三层柔光（0.35 / 1.10 / 1.75 格）各自按
+           45 / 25 / 35 tick 的互质节奏生成，亮灭天生错开。
+           收尾只在中心亮起一颗，周围少量溢出 —— 安抚不炸开。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_PsychicIntervention_Cast</soundDef>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_MindRing</fleckDef>
-        <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.01</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_MindCalm</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_MindCalm</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_MindCalm</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
+        <ticksBetweenMotes>45</ticksBetweenMotes>
+        <maxMoteCount>6</maxMoteCount>
+        <initialDelayTicks>20</initialDelayTicks>
+        <scale>0.30~0.55</scale>
+        <speed>0.12~0.28</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionRadius>0.35</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_MindCalm</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.15</chancePerTick>
+        <chancePeriodTicks>25</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.22~0.40</scale>
+        <speed>0.06~0.18</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.10</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_MindCalm</fleckDef>
+        <burstCount>1</burstCount>
+        <chancePerTick>0.08</chancePerTick>
+        <chancePeriodTicks>35</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.16~0.30</scale>
+        <speed>0.04~0.12</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.75</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_MindCalm</fleckDef>
+        <burstCount>1</burstCount>
         <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <scale>1.20~1.40</scale>
+        <speed>0~0</speed>
+        <positionRadius>0.00</positionRadius>
         <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_MindRing</fleckDef>
+        <fleckDef>QING_Fleck_MindCalm</fleckDef>
+        <burstCount>8</burstCount>
         <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>0.30~0.50</scale>
+        <speed>0.25~0.50</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -2057,7 +2091,10 @@
   <EffecterDef>
     <defName>QING_Effecter_Decay</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 朽壤催生 · 前摇 180 ticks（3 秒） ~
+           枯土里瞬间长出植物。地面褐色 DecayRing 铺底；
+           嫩芽全部朝上冒（angle 85~95），脚边持续不断地钻出来，外围也随机冒，
+           收尾 162 一次成片涌出 —— 三秒里"由疏到密"而不是一次性炸开。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Decay_Cast</soundDef>
@@ -2066,78 +2103,54 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_DecayRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Sprout</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Sprout</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_Sprout</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>20</ticksBetweenMotes>
+        <maxMoteCount>20</maxMoteCount>
+        <initialDelayTicks>8</initialDelayTicks>
+        <scale>0.40~0.70</scale>
+        <speed>0.40~0.90</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>1.10</positionRadius>
+        <positionOffset>(0, 0, 0.08)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Sprout</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.20</chancePerTick>
+        <chancePeriodTicks>10</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
+        <scale>0.30~0.55</scale>
+        <speed>0.30~0.70</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <positionRadius>1.80</positionRadius>
+        <positionOffset>(0, 0, 0.08)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_Sprout</fleckDef>
+        <burstCount>18</burstCount>
         <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <scale>0.60~1.00</scale>
+        <speed>0.80~1.60</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_DecayRing</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <positionRadius>1.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -2146,7 +2159,11 @@
   <EffecterDef>
     <defName>QING_Effecter_FatalLock</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 致命锁定 · 前摇 600 ticks（10 秒） ~
+           准星一路收紧。地面橙红 TargetRing 铺底；准星分三段向内收
+           （positionRadius 2.40 → 1.40 → 0.70，scale 反过来 0.60 → 0.80 → 1.00），
+           speed 全是 0，所以是"凭空出现在某个距离上"而不是飞过来 ——
+           读起来就是锁定在逐级收紧。收尾 582 准星定死在中心。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_FatalLock_Cast</soundDef>
@@ -2155,78 +2172,54 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_TargetRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Crosshair</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Crosshair</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_Crosshair</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>5</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_Crosshair</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>3</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_Crosshair</fleckDef>
-        <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_TargetRing</fleckDef>
+        <fleckDef>QING_Fleck_Crosshair</fleckDef>
+        <burstCount>4</burstCount>
+        <initialDelayTicks>120</initialDelayTicks>
+        <scale>0.60~0.75</scale>
+        <speed>0~0</speed>
+        <positionRadius>2.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Crosshair</fleckDef>
+        <burstCount>6</burstCount>
+        <initialDelayTicks>300</initialDelayTicks>
+        <scale>0.80~0.90</scale>
+        <speed>0~0</speed>
+        <positionRadius>1.40</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Crosshair</fleckDef>
+        <burstCount>8</burstCount>
+        <initialDelayTicks>480</initialDelayTicks>
+        <scale>0.95~1.05</scale>
+        <speed>0~0</speed>
+        <positionRadius>0.70</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_Crosshair</fleckDef>
+        <burstCount>12</burstCount>
         <initialDelayTicks>582</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
+        <scale>1.10~1.30</scale>
+        <speed>0~0</speed>
+        <positionRadius>0.50</positionRadius>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -2235,7 +2228,12 @@
   <EffecterDef>
     <defName>QING_Effecter_Torture</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 严刑拷打 · 前摇 3600 ticks（60 秒） ~
+           全场最长的前摇，和灵潜同档，但手法相反：灵潜是"零编排均匀呼吸"，
+           拷打是"离散的鞭打"。底层血火花以 40 tick 的慢流维持存在感，
+           600 / 1800 / 3000 tick 三次鞭打，一次比一次重（burst 14 → 18 → 22，
+           震屏 0.10 → 0.12 → 0.15），收尾 3582 全部散开。
+           中段的空档是故意的 —— 拷打本来就有喘息。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Torture_Cast</soundDef>
@@ -2244,78 +2242,104 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_ScourgeRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.03</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_BloodSpark</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
+        <burstCount>1</burstCount>
+        <ticksBetweenMotes>40</ticksBetweenMotes>
+        <maxMoteCount>30</maxMoteCount>
+        <initialDelayTicks>15</initialDelayTicks>
+        <scale>0.25~0.50</scale>
+        <speed>0.30~0.90</speed>
+        <angle>30~150</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.90</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
+        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
+        <burstCount>1</burstCount>
+        <chancePerTick>0.12</chancePerTick>
+        <chancePeriodTicks>45</chancePeriodTicks>
+        <lifespanMaxTicks>99999</lifespanMaxTicks>
+        <scale>0.20~0.40</scale>
+        <speed>0.20~0.60</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>1.80</positionRadius>
+        <positionOffset>(0, 0, 0.10)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
+        <burstCount>14</burstCount>
+        <initialDelayTicks>600</initialDelayTicks>
+        <scale>0.45~0.80</scale>
+        <speed>1.00~2.00</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionOffset>(0, 0, 0.12)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.10</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
-      <li>
-        <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
-        <burstCount>1</burstCount>
-        <ticksBetweenMotes>30</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>18</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_BloodSpark</fleckDef>
+        <burstCount>18</burstCount>
+        <initialDelayTicks>1800</initialDelayTicks>
+        <scale>0.50~0.90</scale>
+        <speed>1.10~2.20</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.12</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
+        <burstCount>22</burstCount>
+        <initialDelayTicks>3000</initialDelayTicks>
+        <scale>0.55~1.00</scale>
+        <speed>1.20~2.40</speed>
+        <angle>0~360</angle>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionOffset>(0, 0, 0.12)</positionOffset>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.15</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>QING_Fleck_BloodSpark</fleckDef>
+        <burstCount>26</burstCount>
         <initialDelayTicks>3582</initialDelayTicks>
-        <burstCount>16~24</burstCount>
         <scale>0.60~1.10</scale>
         <speed>1.40~2.80</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_ScourgeRing</fleckDef>
-        <initialDelayTicks>3582</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -2324,7 +2348,10 @@
   <EffecterDef>
     <defName>QING_Effecter_Caravan</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 召唤商队 · 前摇 300 ticks（5 秒） ~
+           私频信号升空。地面金色 CaravanRing 铺底；金币一律向上飘（angle 85~95），
+           像信号一点点发出去。fleck 抬不高，"从天而降的商队"做不到，
+           所以方向反着走：信号升空 —— 收尾 282 一次散落，当作"商队已收到"。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_Caravan_Cast</soundDef>
@@ -2333,78 +2360,53 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_CaravanRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Coin</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.02</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Coin</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_Coin</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
+        <ticksBetweenMotes>30</ticksBetweenMotes>
+        <maxMoteCount>12</maxMoteCount>
         <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <scale>0.35~0.60</scale>
+        <speed>0.40~0.90</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.80</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
+      <li>
         <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
         <fleckDef>QING_Fleck_Coin</fleckDef>
         <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
+        <chancePerTick>0.15</chancePerTick>
+        <chancePeriodTicks>20</chancePeriodTicks>
         <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
+        <scale>0.25~0.50</scale>
+        <speed>0.20~0.60</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
+        <positionRadius>1.50</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_Coin</fleckDef>
+        <burstCount>20</burstCount>
         <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
+        <scale>0.70~1.10</scale>
+        <speed>0.80~1.60</speed>
         <angle>0~360</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_CaravanRing</fleckDef>
-        <initialDelayTicks>282</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>
@@ -2413,7 +2415,10 @@
   <EffecterDef>
     <defName>QING_Effecter_BattleSpirit</defName>
     <children>
-      <!-- ① 释放瞬间 -->
+      <!-- ~ 战意激发 · 前摇 180 ticks（3 秒） ~
+           血气上涌。地面赤红 WarRing 铺底；刀锋竖直向上冲（angle 85~95），
+           12 tick 一把，三秒里持续有刀刃从脚边往上抽，收尾 162 一次总爆发。
+           全部朝上，没有一把是横着飞的 —— 横飞会变成"刀片乱舞"。 -->
       <li>
         <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
         <soundDef>QING_BattleSpirit_Cast</soundDef>
@@ -2422,78 +2427,40 @@
         <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
         <fleckDef>QING_Fleck_WarRing</fleckDef>
         <burstCount>1</burstCount>
-        <scale>0.85~1.00</scale>
+        <scale>1.00~1.00</scale>
         <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
       <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Blade</fleckDef>
-        <burstCount>12~18</burstCount>
-        <scale>0.55~1.00</scale>
-        <speed>1.20~2.60</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.12)</positionOffset>
+        <subEffecterClass>SubEffecter_CameraShakeSingle</subEffecterClass>
+        <cameraShake>0.06</cameraShake>
+        <distanceAttenuationScale>1</distanceAttenuationScale>
+        <distanceAttenuationMax>30</distanceAttenuationMax>
       </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
-        <fleckDef>QING_Fleck_Blade</fleckDef>
-        <burstCount>4~8</burstCount>
-        <scale>0.45~0.80</scale>
-        <speed>0.40~1.00</speed>
-        <angle>0~360</angle>
-        <rotationRate>-120~120</rotationRate>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ② 释放中：持续粒子流 + 周期脉冲环 + 随机点缀 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerContinuous</subEffecterClass>
         <fleckDef>QING_Fleck_Blade</fleckDef>
         <burstCount>1</burstCount>
-        <ticksBetweenMotes>3</ticksBetweenMotes>
-        <maxMoteCount>9999</maxMoteCount>
-        <initialDelayTicks>10</initialDelayTicks>
-        <scale>0.40~0.75</scale>
-        <speed>0.20~0.60</speed>
-        <angle>0~360</angle>
+        <ticksBetweenMotes>12</ticksBetweenMotes>
+        <maxMoteCount>16</maxMoteCount>
+        <initialDelayTicks>6</initialDelayTicks>
+        <scale>0.35~0.60</scale>
+        <speed>1.20~2.20</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.35</positionRadius>
+        <positionRadius>0.45</positionRadius>
         <positionOffset>(0, 0, 0.10)</positionOffset>
       </li>
-            <li>
-        <subEffecterClass>SubEffecter_SprayerChance</subEffecterClass>
-        <fleckDef>QING_Fleck_Blade</fleckDef>
-        <burstCount>1</burstCount>
-        <chancePerTick>0.55</chancePerTick>
-        <chancePeriodTicks>2</chancePeriodTicks>
-        <lifespanMaxTicks>99999</lifespanMaxTicks>
-        <scale>0.28~0.55</scale>
-        <speed>0.15~0.50</speed>
-        <angle>0~360</angle>
-        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
-        <positionRadius>0.40</positionRadius>
-        <positionOffset>(0, 0, 0.10)</positionOffset>
-      </li>
-      <!-- ③ 结束前爆发 -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <fleckDef>QING_Fleck_Blade</fleckDef>
+        <burstCount>14</burstCount>
         <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>16~24</burstCount>
-        <scale>0.60~1.10</scale>
-        <speed>1.40~2.80</speed>
-        <angle>0~360</angle>
+        <scale>0.80~1.20</scale>
+        <speed>1.60~2.60</speed>
+        <angle>85~95</angle>
         <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionRadius>0.70</positionRadius>
         <positionOffset>(0, 0, 0.12)</positionOffset>
-      </li>
-      <li>
-        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
-        <fleckDef>QING_Fleck_WarRing</fleckDef>
-        <initialDelayTicks>162</initialDelayTicks>
-        <burstCount>1</burstCount>
-        <scale>1.10~1.35</scale>
-        <positionOffset>(0, 0, 0.02)</positionOffset>
       </li>
     </children>
   </EffecterDef>

@@ -192,6 +192,12 @@ namespace QING_Traits.PatchSystem.UI
 
             // 清除 TraitColorCache 缓存
             TraitColorCache.ClearCache();
+
+            // 【I7 修复】TraitColorLoader 内部还有一份独立的 listRarityCache
+            //（由 TraitRarityListDef 解析而来），上面三个 ClearColorCache / ClearCache 都不碰它。
+            // 不清它就会出现「改了稀有度或染色设置，颜色不跟着变，必须重启游戏」。
+            // 用全限定名调用，避免为本文件引入额外的 using 依赖。
+            QING_Traits.TraitRaritySystem.TraitColorLoader.InvalidateRarityListCache();
         }
 
         /// <summary>
