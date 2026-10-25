@@ -3,9 +3,8 @@
 	<!-- ==================================================== 心情特性 - 默认类型（无明确 thoughtClass） ==================================================== -->
 	<!--========================================================== 常态 ==========================================================-->
 
-	<ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_SMZZ</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li>QING_SMZZ</li>
 			<!--生命之籽-->
@@ -18,9 +17,8 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty" ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_DZSW</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li>QING_DZSW</li>
 			<!--诞资圣武-->
@@ -33,9 +31,8 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_BTQL</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li>QING_BTQL</li>
 			<!--不通情理-->
@@ -48,9 +45,8 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_SYZY</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li>QING_SYZY</li>
 			<!--实用主义-->
@@ -64,9 +60,8 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly" ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_SLZ</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li>QING_SLZ</li>
 			<!--饲灵者-->
@@ -80,9 +75,8 @@
 			</li>
 		</stages>
 	</ThoughtDef>
-	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Ideology" ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_XQ</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_XQ</li>
 			<!--先驱-->
@@ -96,9 +90,8 @@
 		</stages>
 	</ThoughtDef>
 	<!--==============================================================  嗜杀：常态心情  ==============================================================-->
-	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech" ParentName="QING_Base_AlwaysActive">
 		<defName>QING_T_SS</defName>
-		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
 		<requiredTraits>
 			<li MayRequire="Ludeon.RimWorld.Biotech">QING_SS</li>
 			<!--嗜杀-->

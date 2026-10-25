@@ -8,6 +8,8 @@
 		<showBubble>true</showBubble>
 		<durationDays>3</durationDays>
 		<stackLimit>5</stackLimit>
+		<!-- 最难受的劲过去了，影子还在 -->
+		<nextThought>QING_T_KillShadow</nextThought>
 		<stages>
 			<li>
 				<label>夺走生命</label>
@@ -47,6 +49,8 @@
 		<durationDays>1</durationDays>
 		<stackLimit>5</stackLimit>
 		<stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+		<!-- 热闹散了，归属感留下 -->
+		<nextThought>QING_T_Belonging</nextThought>
 		<requiredTraits>
 			<li>QING_RL</li>
 		</requiredTraits>
@@ -64,6 +68,10 @@
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>10</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- -30 不是硬扛 10 天，而是从 -30 平滑衰减到 0 -->
+		<lerpMoodToZero>true</lerpMoodToZero>
+		<!-- 白天没事了，夜里还会惊醒 -->
+		<nextThought>QING_T_SurgeryHaunt</nextThought>
 		<stages>
 			<li>
 				<label>手术的噩梦</label>
@@ -158,6 +166,8 @@
 		<showBubble>true</showBubble>
 		<durationDays>2</durationDays>
 		<stackLimit>3</stackLimit>
+		<!-- 成功之后的余韵 -->
+		<nextThought>QING_T_Confidence</nextThought>
 		<requiredTraits>
 			<li>QING_MXZ</li>
 		</requiredTraits>
@@ -176,6 +186,8 @@
 		<showBubble>true</showBubble>
 		<durationDays>3</durationDays>
 		<stackLimit>3</stackLimit>
+		<!-- 气消了，账还在 -->
+		<nextThought>QING_T_Grudge</nextThought>
 		<requiredTraits>
 			<li>QING_MXZ</li>
 		</requiredTraits>
@@ -276,6 +288,8 @@
 		<stackLimit>3</stackLimit>
 		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
 		<validWhileDespawned>false</validWhileDespawned>
+		<!-- 伤好了，但身体记得 -->
+		<nextThought>QING_T_BodyMemory</nextThought>
 		<requiredTraits>
 			<li>QING_WT</li>
 		</requiredTraits>
@@ -293,6 +307,8 @@
 		<thoughtClass>Thought_Memory</thoughtClass>
 		<durationDays>10</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 哀恸从刺骨的 -30 慢慢淡下去 -->
+		<lerpMoodToZero>true</lerpMoodToZero>
 		<stages>
 			<li>
 				<label>把{0}还给我...</label>
@@ -343,6 +359,8 @@
 		<showBubble>true</showBubble>
 		<durationDays>3</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 心灵越敏感，安抚的余温越深；心灵耳聋者感受不到 -->
+		<effectMultiplyingStat>PsychicSensitivity</effectMultiplyingStat>
 		<stages>
 			<li>
 				<label>心理平静</label>
@@ -410,6 +428,12 @@
 		<showBubble>true</showBubble>
 		<durationDays>5</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 一次辉煌的献祭会顶掉之前所有平庸的献祭记忆 -->
+		<replaceThoughts>
+			<li>QING_GoodHumanSacrifice</li>
+			<li>QING_LacklusterHumanSacrifice</li>
+			<li>QING_TerribleHumanSacrifice</li>
+		</replaceThoughts>
 		<stages>
 			<li>
 				<label>辉煌的献祭</label>
@@ -443,6 +467,10 @@
 		<showBubble>true</showBubble>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 最近这一顿说了算（与原版 AteLavishMeal ⇄ AteFineMeal 同款对称互斥） -->
+		<replaceThoughts>
+			<li>QING_SSZY_AteBad</li>
+		</replaceThoughts>
 		<requiredTraits>
 			<li>QING_SSZY</li>
 		</requiredTraits>
@@ -461,6 +489,10 @@
 		<showBubble>true</showBubble>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 吃到肉了，之前的难受就淡了 -->
+		<replaceThoughts>
+			<li>QING_RSZY_AteGood</li>
+		</replaceThoughts>
 		<requiredTraits>
 			<li>QING_RSZY</li>
 		</requiredTraits>
@@ -482,6 +514,10 @@
 		<showBubble>true</showBubble>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 最近这一顿说了算 -->
+		<replaceThoughts>
+			<li>QING_RSZY_AteBad</li>
+		</replaceThoughts>
 		<requiredTraits>
 			<li>QING_RSZY</li>
 		</requiredTraits>
@@ -500,6 +536,10 @@
 		<showBubble>true</showBubble>
 		<durationDays>1</durationDays>
 		<stackLimit>1</stackLimit>
+		<!-- 吃了一顿好的，之前的难受就淡了 -->
+		<replaceThoughts>
+			<li>QING_SSZY_AteGood</li>
+		</replaceThoughts>
 		<requiredTraits>
 			<li>QING_SSZY</li>
 		</requiredTraits>
@@ -525,6 +565,214 @@
 				<label>被热心肠关怀</label>
 				<description>被热心的同伴真诚关怀后，心中涌起一股暖意。</description>
 				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ==================================================== 情境→记忆转化 ==================================================== -->
+	<!--
+		【机制说明】
+		producesMemoryThought 由 Thought_Situational 的两个方法读取（1.7 反编译实读）：
+		  Notify_BecameInactive() → memories.TryGainMemory(def.producesMemoryThought, null, sourcePrecept)   情境结束时【给】一条记忆
+		  Notify_BecameActive()   → memories.RemoveMemoriesOfDef(def.producesMemoryThought)                  情境重新激活时【删】掉那条记忆
+		→ 用途：人离开某个环境后，情绪不立刻归零，而是沉成一段会自己消退的记忆。
+
+		【注意】1.7 原版 ThoughtDef XML 里没有任何一处用过这个字段（只有 PreceptDef 系列用过），
+		属"引擎支持但官方未用"的实测项。三条试点就是用来验证它真的会触发。
+		写法参考 nextThought 的原版先例：Data\Core\Defs\ThoughtDefs\Thoughts_Memory_Misc.xml 的 NewColonyOptimism。
+	-->
+
+	<!-- 尸尘余味：离开尸尘环境后残留的舒适感（配套 QING_T_DeadlifeDust_Calm） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Short" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_DeadlifeDust_Linger</defName>
+		<showBubble>true</showBubble>
+		<requiredTraits>
+			<!-- 尸变之躯 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SBZQ</li>
+			<!-- 灵体化 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
+			<!-- 血肉裂变 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_XRLB</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>尸尘余味</label>
+				<description>那股熟悉的死气还留在鼻腔里，像故乡的味道一样久久不散。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 暖意残留：离开阳光后残留的舒适感（配套 QING_T_InSunlight_Charge） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Short">
+		<defName>QING_T_InSunlight_Warmth</defName>
+		<showBubble>true</showBubble>
+		<requiredTraits>
+			<!-- 自然调和 -->
+			<li>QING_ZRTH</li>
+			<!-- 自然之友 -->
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_ZRZY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>暖意残留</label>
+				<description>回到屋檐下，皮肤上还留着阳光的温度，整个人都松快。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 抚慰余韵：离开心灵抚慰器范围后残留的安宁（配套 QING_T_PsychicEmanator_Soothed） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Short" MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_T_PsychicEmanator_Afterglow</defName>
+		<showBubble>true</showBubble>
+		<!-- 心灵敏感度直接放大这段余韵 -->
+		<effectMultiplyingStat>PsychicSensitivity</effectMultiplyingStat>
+		<requiredTraits>
+			<!-- 灵能容器 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNRQ</li>
+			<!-- 心灵超敏 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
+			<!-- 破碎灵纹 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_PSLW</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>抚慰余韵</label>
+				<description>那股抚平杂念的波动退去之后，脑子里还残留着难得的清静。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ==================================================== 记忆链（nextThought） ==================================================== -->
+	<!--
+		【机制说明】
+		nextThought 由 MemoryThoughtHandler.RemoveExpiredMemories 读取（1.7 反编译实读）：
+		  if (thought.ShouldDiscard) { RemoveMemory(thought); if (thought.def.nextThought != null) TryGainMemory(thought.def.nextThought); }
+		→ 记忆【过期消失】的同一刻，自动换成另一条记忆。用来表达「这件事过去了，但它留下了点什么」。
+
+		原版先例：Thoughts_Memory_Misc.xml 的 NewColonyOptimism（8 天）→ NewColonyHope（8 天）。
+		注意：nextThought 的目标必须是 Thought_Memory；ThoughtDef.ConfigErrors 会拒绝
+		     「workerClass + nextThought」同时存在的条目。
+
+		【设计原则】
+		链尾的数值必须明显小于链首，否则等于凭空延长惩罚。
+		链尾不写 requiredTraits —— 能拿到链首的人才有链尾，不需要再筛一次。
+	-->
+
+	<!-- 受伤 → 身体的记忆（配套 QING_Thought_RecentlyInjured） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Mid">
+		<defName>QING_T_BodyMemory</defName>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<label>身体的记忆</label>
+				<description>伤口已经长好了，可那道位置在阴天里还是会隐隐作痛。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 杀人 → 挥之不去的面孔（配套 QING_XCSR_KilledHuman） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Long">
+		<defName>QING_T_KillShadow</defName>
+		<showBubble>true</showBubble>
+		<!-- 阴影随着日子过去慢慢变淡 -->
+		<lerpMoodToZero>true</lerpMoodToZero>
+		<!-- 这道阴影会连带长出「睡不安稳」 -->
+		<thoughtToMake>QING_T_Sleeplessness</thoughtToMake>
+		<nullifyingTraits>
+			<li>Psychopath</li>
+			<li>Bloodlust</li>
+		</nullifyingTraits>
+		<stages>
+			<li>
+				<label>挥之不去的面孔</label>
+				<description>最难受的那阵已经过去了，可偶尔闭上眼，还是会看见那张脸。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 被手术 → 手术台噩梦（配套 QING_SSKJ_SurgerySelf） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Long">
+		<defName>QING_T_SurgeryHaunt</defName>
+		<showBubble>true</showBubble>
+		<!-- 噩梦会随着时间慢慢淡去 -->
+		<lerpMoodToZero>true</lerpMoodToZero>
+		<stages>
+			<li>
+				<label>手术台噩梦</label>
+				<description>身体恢复了，但有些夜里我还是会惊醒，以为自己又躺在那张冰冷的台子上。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 任务失败 → 记着这笔账（配套 QING_Thought_QuestFailure） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Long">
+		<defName>QING_T_Grudge</defName>
+		<showBubble>true</showBubble>
+		<!-- 怨气会淡，最后归零 -->
+		<lerpMoodToZero>true</lerpMoodToZero>
+		<stages>
+			<li>
+				<label>记着这笔账</label>
+				<description>当时的气已经消了，但这件事我记下了。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 温暖的殖民地 → 归属感（配套 QING_T_WarmColony） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Mid">
+		<defName>QING_T_Belonging</defName>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<label>归属感</label>
+				<description>那天的热闹散了，可「这里是我的家」这个念头，一直暖着。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 任务成功 → 劲还没过（配套 QING_Thought_QuestSuccess） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Mid">
+		<defName>QING_T_Confidence</defName>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<label>劲还没过</label>
+				<description>那次干得漂亮。现在想起来，心里还挺得意。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ==================================================== 一次事件两条（thoughtToMake） ==================================================== -->
+	<!--
+		【机制说明】
+		MemoryThoughtHandler.TryGainMemory 里（1.7 反编译实读）：
+		  if (newThought.def.thoughtToMake != null) TryGainMemory(def.thoughtToMake, otherPawn);
+		→ 获得本条记忆的同一刻，人也会自动获得 thoughtToMake 指向的那条。
+		与 nextThought（过期时才换）分工不同：thoughtToMake 是「获得时附带」，两者可共存。
+
+		【纪律】
+		目标必须单向、不成环（A→B 且 B→A 会无限递归）。
+	-->
+
+	<!-- 由 QING_T_KillShadow 的 thoughtToMake 附带产生：脸上那副面孔会跟着上床 -->
+	<ThoughtDef ParentName="QING_Base_Memory_Mid">
+		<defName>QING_T_Sleeplessness</defName>
+		<showBubble>true</showBubble>
+		<durationDays>3</durationDays>
+		<stages>
+			<li>
+				<label>睡不安稳</label>
+				<description>一闭眼那张脸就回来了，翻来覆去总也睡不沉。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
 			</li>
 		</stages>
 	</ThoughtDef>

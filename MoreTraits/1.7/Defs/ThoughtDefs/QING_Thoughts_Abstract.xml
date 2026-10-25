@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ==================================================== 心情模板（Abstract） ==================================================== -->
+	<!--
+		用途：为后续新增的心情条目提供统一的共享字段，新增条目只需写
+		      defName + requiredTraits/workerClass 差异 + stages，继承靠 ParentName 属性。
+		写法依据：原版 RimWorld 1.7 自身的 Abstract ThoughtDef 先例
+		      · Data\Core\Defs\ThoughtDefs\Thoughts_Memory_Death.xml  → <ThoughtDef Name="DeathMemory" Abstract="True">
+		      · Data\Biotech\Defs\ThoughtDefs\Thoughts_Memory_Childcare.xml → <ThoughtDef Abstract="True" Name="BaseHeardBaby">
+
+		三条硬规矩：
+		1. 模板必须用【属性】Name（不是 defName）+ Abstract="True"。
+		   子条目同样用【属性】引用，写法：&lt;ThoughtDef ParentName="QING_Base_Memory_Short"&gt;
+		   ★ 绝对不要写成子元素：XmlInheritance.TryRegister 只读 node.Attributes["ParentName"]，
+		     写成子元素会被判为「无需继承」而直接跳过注册，最终在字段绑定阶段报
+		     XML error: &lt;ParentName&gt;...&lt;/ParentName&gt; doesn't correspond to any field in type ThoughtDef。
+		2. Name 是全局继承键，跨 Mod 可见，因此一律带 QING_ 前缀，避免与其他 Mod 撞名。
+		3. 模板里只放"共享且不改行为"的字段。Abstract Def 不进入 DefDatabase，
+		   所以这里不写 stages，也不会触发 "no stages" 的 ConfigErrors。
+	-->
+
+	<!-- ========================================================== 常态心情 ========================================================== -->
+	<!-- 常驻生效、不需要任何触发条件的心情。继承后额外需要 requiredTraits 指定拥有者。 -->
+	<ThoughtDef Name="QING_Base_AlwaysActive" Abstract="True">
+		<workerClass>ThoughtWorker_AlwaysActive</workerClass>
+	</ThoughtDef>
+
+	<!-- ========================================================== 记忆型心情 ========================================================== -->
+	<!--
+		记忆型心情的关键字段说明：
+		· durationDays            心情自然消散所需的天数
+		· stackLimit              同一心情最多叠加几层
+		· stackedEffectMultiplier 每多叠一层，效果乘以该系数（0.8 表示逐层衰减）
+		· thoughtClass            下面三个模板都已内置 Thought_Memory，子条目不必重复写
+		注意：记忆型（Thought_Memory）**不允许**同时写 workerClass，
+		      否则 ConfigErrors 会报 "has a workerClass but is a memory"。
+	-->
+
+	<!-- 短期记忆：适合"今天被骂了""刚吃了顿好的"这类一两天就忘的事 -->
+	<ThoughtDef Name="QING_Base_Memory_Short" Abstract="True">
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>1</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>0.8</stackedEffectMultiplier>
+	</ThoughtDef>
+
+	<!-- 中期记忆：适合"亲人去世""重大胜利"这类要闷上几天的情绪 -->
+	<ThoughtDef Name="QING_Base_Memory_Mid" Abstract="True">
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>5</durationDays>
+		<stackLimit>5</stackLimit>
+		<stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+	</ThoughtDef>
+
+	<!-- 长期记忆：适合"刻骨铭心的创伤""改变人生的抉择" -->
+	<ThoughtDef Name="QING_Base_Memory_Long" Abstract="True">
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>15</durationDays>
+		<stackLimit>10</stackLimit>
+		<stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+	</ThoughtDef>
+
+	<!-- ========================================================== 情境型心情 ========================================================== -->
+	<!-- 由 workerClass 实时计算条件成立与否，条件消失心情立即消失（不留记忆）。 -->
+	<ThoughtDef Name="QING_Base_Situational" Abstract="True">
+		<thoughtClass>Thought_Situational</thoughtClass>
+	</ThoughtDef>
+
+	<!-- 社交情境型：作用于"某人对我"的态度，子条目必须自带 labelSocial。 -->
+	<ThoughtDef Name="QING_Base_SituationalSocial" Abstract="True">
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+	</ThoughtDef>
+</Defs>

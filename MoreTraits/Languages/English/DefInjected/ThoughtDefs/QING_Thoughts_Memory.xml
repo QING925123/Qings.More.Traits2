@@ -75,6 +75,46 @@
 	<!-- EN: 合胃口的素食 -->
 	<QING_SSZY_AteGood.stages.0.label>Satisfying Vegetarian Food</QING_SSZY_AteGood.stages.0.label>
 	<!-- EN: 与同伴的交流让这个寒冷的世界变得温暖起来。 -->
+	<!-- EN: 那天的热闹散了，可「这里是我的家」这个念头，一直暖着。 -->
+	<QING_T_Belonging.stages.0.description>That day's bustle has faded, but the thought "this is my home" keeps me warm.</QING_T_Belonging.stages.0.description>
+	<!-- EN: 归属感 -->
+	<QING_T_Belonging.stages.0.label>Sense of Belonging</QING_T_Belonging.stages.0.label>
+	<!-- EN: 伤口已经长好了，可那道位置在阴天里还是会隐隐作痛。 -->
+	<QING_T_BodyMemory.stages.0.description>The wound has healed over, but on overcast days that spot still aches faintly.</QING_T_BodyMemory.stages.0.description>
+	<!-- EN: 身体的记忆 -->
+	<QING_T_BodyMemory.stages.0.label>Body Memory</QING_T_BodyMemory.stages.0.label>
+	<!-- EN: 那次干得漂亮。现在想起来，心里还挺得意。 -->
+	<QING_T_Confidence.stages.0.description>That last job was done beautifully. Even now, thinking back on it, I feel rather pleased with myself.</QING_T_Confidence.stages.0.description>
+	<!-- EN: 劲还没过 -->
+	<QING_T_Confidence.stages.0.label>Still Riding the High</QING_T_Confidence.stages.0.label>
+	<!-- EN: 那股熟悉的死气还留在鼻腔里，像故乡的味道一样久久不散。 -->
+	<QING_T_DeadlifeDust_Linger.stages.0.description>The familiar reek of death still clings to my nostrils, lingering like the scent of home.</QING_T_DeadlifeDust_Linger.stages.0.description>
+	<!-- EN: 尸尘余味 -->
+	<QING_T_DeadlifeDust_Linger.stages.0.label>Lingering Grave-Dust</QING_T_DeadlifeDust_Linger.stages.0.label>
+	<!-- EN: 当时的气已经消了，但这件事我记下了。 -->
+	<QING_T_Grudge.stages.0.description>The anger has faded by now, but I've made a note of this.</QING_T_Grudge.stages.0.description>
+	<!-- EN: 记着这笔账 -->
+	<QING_T_Grudge.stages.0.label>Keeping Score</QING_T_Grudge.stages.0.label>
+	<!-- EN: 回到屋檐下，皮肤上还留着阳光的温度，整个人都松快。 -->
+	<QING_T_InSunlight_Warmth.stages.0.description>Back under a roof, the sun's warmth still lingers on my skin, and I feel utterly at ease.</QING_T_InSunlight_Warmth.stages.0.description>
+	<!-- EN: 暖意残留 -->
+	<QING_T_InSunlight_Warmth.stages.0.label>Residual Warmth</QING_T_InSunlight_Warmth.stages.0.label>
+	<!-- EN: 最难受的那阵已经过去了，可偶尔闭上眼，还是会看见那张脸。 -->
+	<QING_T_KillShadow.stages.0.description>The worst of it has passed, but now and then when I close my eyes, I still see that face.</QING_T_KillShadow.stages.0.description>
+	<!-- EN: 挥之不去的面孔 -->
+	<QING_T_KillShadow.stages.0.label>A Face I Can't Forget</QING_T_KillShadow.stages.0.label>
+	<!-- EN: 那股抚平杂念的波动退去之后，脑子里还残留着难得的清静。 -->
+	<QING_T_PsychicEmanator_Afterglow.stages.0.description>After that soothing wave recedes, a rare quiet remains in my head.</QING_T_PsychicEmanator_Afterglow.stages.0.description>
+	<!-- EN: 抚慰余韵 -->
+	<QING_T_PsychicEmanator_Afterglow.stages.0.label>Soothing Afterglow</QING_T_PsychicEmanator_Afterglow.stages.0.label>
+	<!-- EN: 一闭眼那张脸就回来了，翻来覆去总也睡不沉。 -->
+	<QING_T_Sleeplessness.stages.0.description>Every time I close my eyes that face comes back. I keep tossing and turning, never sleeping deeply.</QING_T_Sleeplessness.stages.0.description>
+	<!-- EN: 睡不安稳 -->
+	<QING_T_Sleeplessness.stages.0.label>Restless Nights</QING_T_Sleeplessness.stages.0.label>
+	<!-- EN: 身体恢复了，但有些夜里我还是会惊醒，以为自己又躺在那张冰冷的台子上。 -->
+	<QING_T_SurgeryHaunt.stages.0.description>My body has recovered, but some nights I still wake with a start, certain I'm lying on that cold table again.</QING_T_SurgeryHaunt.stages.0.description>
+	<!-- EN: 手术台噩梦 -->
+	<QING_T_SurgeryHaunt.stages.0.label>Operating Table Nightmares</QING_T_SurgeryHaunt.stages.0.label>
 	<QING_T_WarmColony.stages.0.description>Talking with companions makes this cold world feel warm.</QING_T_WarmColony.stages.0.description>
 	<!-- EN: 温暖的殖民地 -->
 	<QING_T_WarmColony.stages.0.label>Warm Colony</QING_T_WarmColony.stages.0.label>

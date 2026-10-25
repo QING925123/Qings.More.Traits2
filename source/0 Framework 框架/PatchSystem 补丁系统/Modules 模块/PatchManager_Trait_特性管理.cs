@@ -675,6 +675,13 @@ namespace QING_Traits.PatchSystem.Trait
                 }
 
                 List<global::RimWorld.Trait> allTraits = ___pawn.story.traits.allTraits;
+
+                // 18 岁生日这条路径（Pawn_AgeTracker.BirthdayBiological）也会随机滚出特性，
+                // 和成长时刻三选一是同一类问题：「阅历」类特性不该凭空长在刚成年的小人身上。
+                // 先收集、循环结束后统一移除 —— 正序 for 里直接 RemoveAt 会跳过元素。
+                bool filterExperience = QING_Traits.TraitPool.GrowthMomentTraitFilter.Enabled;
+                List<global::RimWorld.Trait> toRemove = null;
+
                 for (int i = 0; i < allTraits.Count; i++)
                 {
                     global::RimWorld.Trait trait = allTraits[i];
@@ -699,9 +706,35 @@ namespace QING_Traits.PatchSystem.Trait
                         continue;
                     }
 
+                    // 「阅历」标签特性：需要人生履历才成立的（帝国通缉犯、血腥宽恕、血肉裂变…），
+                    // 不该在生日流程里随机冒出来。收集到待删列表，循环结束后统一移除，
+                    // 也不给它补技能加成 —— 反正要删掉。
+                    if (filterExperience
+                        && QING_Traits.TraitPool.GrowthMomentTraitFilter.IsExperienceTrait(trait.def))
+                    {
+                        (toRemove ??= []).Add(trait);
+                        continue;
+                    }
+
                     // 本次新增的特性：原版漏掉了加成，这里补齐
                     ApplySkillGains(___pawn, trait);
                     ApplyForcedPassions(___pawn, trait);
+                }
+
+                if (toRemove != null)
+                {
+                    for (int i = 0; i < toRemove.Count; i++)
+                    {
+                        global::RimWorld.Trait trait = toRemove[i];
+                        if (trait == null)
+                        {
+                            continue;
+                        }
+
+                        // 1.7 的 RemoveTrait 多了 unsuppressConflicts 参数；
+                        // 传 false = 只摘掉这个特性，不把当年被它压制的冲突特性放回来
+                        ___pawn.story.traits.RemoveTrait(trait, false);
+                    }
                 }
             }
 

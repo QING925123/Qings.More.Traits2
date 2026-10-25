@@ -443,25 +443,38 @@ namespace QING_Traits
             }
 
             // 数据过滤
-            var filteredRows = allRows.Where(r =>
+            //
+            // 【为什么从 LINQ 改写成 for 循环】这一段每帧都跑一遍（设置窗口 60 帧/秒）。
+            // 旧版是 allRows.Where(...).ToList()：每帧为整张表重新分配一个 List，闭包还要捕获
+            // this 与多个局部变量；行数 400~550 时分配量可观。更要紧的是搜索判定
+            // r.PlainLabel.ToLower().Contains(searchKey.ToLower()) —— 每行两次字符串分配。
+            //
+            // 现在：① 容量按 allRows.Count 一次性预分配（筛选结果必然 ≤ 全量，不会扩容）；
+            // ② 搜索改用 IndexOf(..., StringComparison.OrdinalIgnoreCase)，零分配；
+            // ③ 判定顺序与旧版完全一致（几率 → 搜索 → 来源 → 池），行为不变。
+            List<TraitRowData> filteredRows = new(allRows.Count);
+            bool hasSearchKeyword = !string.IsNullOrEmpty(searchKey);
+            bool filterBySource = selectedModSource != "All";
+            bool filterByPool = selectedTraitPoolFilter != "All";
+            for (int i = 0; i < allRows.Count; i++)
             {
-                float currentVal = Settings.GetCommonality(r.Def, r.Data);
-                bool isActive = currentVal > 0f;
+                TraitRowData row = allRows[i];
 
-                if (showActiveOnly && !isActive) return false;
-                if (showDisabledOnly && isActive) return false;
+                bool rowActive = Settings.GetCommonality(row.Def, row.Data) > 0f;
+                if (showActiveOnly && !rowActive) continue;
+                if (showDisabledOnly && rowActive) continue;
 
-                if (!string.IsNullOrEmpty(searchKey) && !r.PlainLabel.ToLower().Contains(searchKey.ToLower())) return false;
-                if (selectedModSource != "All" && r.ModSource != selectedModSource) return false;
+                // OrdinalIgnoreCase：大小写不敏感，但不做 culture 折叠、不产生临时字符串
+                if (hasSearchKeyword && row.PlainLabel.IndexOf(searchKey, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (filterBySource && row.ModSource != selectedModSource) continue;
 
                 // 池筛选：只保留落在该池里的（特性, 等级）行。
                 // 走 TraitPoolRegistry.PoolContains 而不是自己判，是为了让这里与抽取端用的是同一套口
                 // （标签池、池引用池、稀有度池全都自动支持）。
-                if (selectedTraitPoolFilter != "All"
-                    && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, r.Def, r.Data)) return false;
+                if (filterByPool && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, row.Def, row.Data)) continue;
 
-                return true;
-            }).ToList();
+                filteredRows.Add(row);
+            }
 
             // 列表区域
             Rect listRect = new(inRect.x, headerRect.yMax + 10f, inRect.width, inRect.height - headerHeight - 10f);

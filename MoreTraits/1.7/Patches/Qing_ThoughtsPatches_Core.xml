@@ -3704,24 +3704,6 @@
 		</nomatch>
 	</Operation>
 	<!--============================================================ Thoughts_Situation_Traits特性 ============================================================-->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "MasochistPain"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 虐待疼痛 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "MasochistPain"]/nullifyingTraits</xpath>
-			<value>
-				<li>QING_DGZY</li><!-- 帝国之御 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "MasochistPain"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li>QING_DGZY</li><!-- 帝国之御 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
-	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThoughtDef[defName = "ProsthophileNoProsthetic"]/requiredTraits</xpath>
 		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢亲和-无义肢 ++++++++++++++++++++++++++++++++++++++++++++++++-->
@@ -3732,133 +3714,12 @@
 	</Operation>
 	
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]/requiredTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢排斥-需求 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<value>
-			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
-				<!-- 虔信 -->
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢排斥-喜悦 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]/nullifyingTraits</xpath>
-			<value>
-				<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
-				<!-- 虔信 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "ProsthophileHappy"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
-					<!-- 虔信 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "ProsthophobeUnhappy"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 义肢排斥-不悦 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "ProsthophobeUnhappy"]/nullifyingTraits</xpath>
-			<value>
-				<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
-				<!-- 虔信 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "ProsthophobeUnhappy"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
-					<!-- 虔信 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThoughtDef[defName = "HappyNude"]/requiredTraits</xpath>
 		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 快乐裸体 ++++++++++++++++++++++++++++++++++++++++++++++++-->
 		<value>
 			<li>QING_CBSZ</li>
 			<!-- 赤膊上阵 -->
 		</value>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "UndergrounderIndoors"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 地底工作者在室内 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderIndoors"]/nullifyingTraits</xpath>
-			<value>
-				<li>QING_ZJYL</li>
-				<!-- 重机依赖 -->
-				
-				<li>QING_GYYJ</li>
-				<!-- 高压岩掘 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderIndoors"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li>QING_ZJYL</li>
-					<!-- 重机依赖 -->
-					<li>QING_GYYJ</li>
-					<!-- 高压岩掘 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "UndergrounderOutdoors"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 地底工作者在户外 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderOutdoors"]/nullifyingTraits</xpath>
-			<value>
-				<li>QING_ZJYL</li>
-				<!-- 重机依赖 -->
-				<li>QING_GYYJ</li>
-				<!-- 高压岩掘 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderOutdoors"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li>QING_ZJYL</li>
-					<!-- 重机依赖 -->
-					<li>QING_GYYJ</li>
-					<!-- 高压岩掘 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
-	</Operation>
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThoughtDef[defName = "UndergrounderUnderground"]/nullifyingTraits</xpath>
-		<!--++++++++++++++++++++++++++++++++++++++++++++++++ 地底工作者在地下 ++++++++++++++++++++++++++++++++++++++++++++++++-->
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderUnderground"]/nullifyingTraits</xpath>
-			<value>
-				<li>QING_ZJYL</li>
-				<!-- 重机依赖 -->
-				<li>QING_GYYJ</li>
-				<!-- 高压岩掘 -->
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThoughtDef[defName = "UndergrounderUnderground"]</xpath>
-			<value>
-				<nullifyingTraits>
-					<li>QING_ZJYL</li>
-					<!-- 重机依赖 -->
-					<li>QING_GYYJ</li>
-					<!-- 高压岩掘 -->
-				</nullifyingTraits>
-			</value>
-		</nomatch>
 	</Operation>
 		<!--============================================================ Thoughts_Anesthetic麻醉剂 ============================================================-->
 	<Operation Class="PatchOperationConditional">
@@ -3959,6 +3820,99 @@
 	
 	
 	
+	<!--========================================================== 原版 trait 专属心情扩展 ==========================================================-->
+	<!--========================================================================================
+		机制说明（RimWorld 1.7 实测：RimWorld.ThoughtUtility.CanGetThought(Pawn, ThoughtDef, bool)）：
+		  requiredTraits 的判定是「列表内任一特性满足即通过」——源码在遍历中命中即 break，
+		  因此往原版 requiredTraits 里追加我们的特性，只会让更多特性拥有者也能获得这条心情，
+		  绝不会覆盖原版特性，原版拥有者（如 Pyromaniac）依然照常获得该心情。
+		  这些字段在原版定义中必然存在，故直接用 PatchOperationAdd，无需 Conditional。
+		参考：本项目批量筛选时已确认这 9 条 defName 此前未被任何补丁文件引用。
+	========================================================================================-->
+
+	<!-- 纵火者的满足：放火之后 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "PyroUsed"]/requiredTraits</xpath>
+		<value>
+			<li>QING_SHZ</li>
+			<!-- 颂火者 -->
+		</value>
+	</Operation>
+	<!-- 纵火者的满足：手持燃烧武器 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "PyromaniacHappy"]/requiredTraits</xpath>
+		<value>
+			<li>QING_SHZ</li>
+			<!-- 颂火者 -->
+		</value>
+	</Operation>
+	<!-- 纵火者的满足：靠近火焰 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "PyromaniacNearFire"]/requiredTraits</xpath>
+		<value>
+			<li>QING_SHZ</li>
+			<!-- 颂火者 -->
+		</value>
+	</Operation>
+	<!-- 贪婪：卧室不够豪华时的不满 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "Greedy"]/requiredTraits</xpath>
+		<value>
+			<li>QING_WZZY</li>
+			<!-- 物质主义 -->
+			<li>QING_JJZ</li>
+			<!-- 掘金者 -->
+		</value>
+	</Operation>
+	<!-- 斗士：手持远程武器时的不满 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "BrawlerUnhappy"]/requiredTraits</xpath>
+		<value>
+			<li>QING_KZS</li>
+			<!-- 狂战士 -->
+			<li>QING_ZJS</li>
+			<!-- 重击手 -->
+		</value>
+	</Operation>
+	<!-- 地底居民：身处室内 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "UndergrounderIndoors"]/requiredTraits</xpath>
+		<value>
+			<li>QING_ZJZ</li>
+			<!-- 宅居者 -->
+			<li>QING_SMQH</li>
+			<!-- 山脉亲和 -->
+		</value>
+	</Operation>
+	<!-- 地底居民：身处地下 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "UndergrounderUnderground"]/requiredTraits</xpath>
+		<value>
+			<li>QING_ZJZ</li>
+			<!-- 宅居者 -->
+			<li>QING_SMQH</li>
+			<!-- 山脉亲和 -->
+		</value>
+	</Operation>
+	<!-- 地底居民：暴露在户外 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "UndergrounderOutdoors"]/requiredTraits</xpath>
+		<value>
+			<li>QING_ZJZ</li>
+			<!-- 宅居者 -->
+			<li>QING_SMQH</li>
+			<!-- 山脉亲和 -->
+		</value>
+	</Operation>
+	<!-- 受折磨的艺术家：创作冲动带来的情绪 -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThoughtDef[defName = "MoodOffsetTorturedArtist"]/requiredTraits</xpath>
+		<value>
+			<li>QING_SCBQ</li>
+			<!-- 伤春悲秋 -->
+		</value>
+	</Operation>
+
 </Patch>
 	
 	

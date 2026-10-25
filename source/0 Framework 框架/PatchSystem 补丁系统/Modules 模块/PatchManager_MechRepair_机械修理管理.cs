@@ -124,6 +124,27 @@ namespace QING_Traits.PatchSystem.MechRepair
                         typeof(Building_MechCharger_Tick_Patch),
                         nameof(Building_MechCharger_Tick_Patch.Prefix)));
             }
+
+            // ===== 补丁五：机械复活台空引用兜底（复活无能源需求的机械体） =====
+            // 原版 Bill_ResurrectMech.CreateProducts 在 TryResurrect 之后无条件写
+            // innerPawn.needs.energy.CurLevel，对 energy == null 的机械体直接空引用；
+            // 异常发生在 RemoveAllHediffs / 建立 Overseer 关系之前，会让复活流程半途而废。
+            MethodInfo resurrectCreate = AccessTools.Method(
+                typeof(Bill_ResurrectMech),
+                nameof(Bill_ResurrectMech.CreateProducts));
+
+            if (resurrectCreate == null)
+            {
+                LogUtil.Error("[QING Patch:MechRepair] 未找到 Bill_ResurrectMech.CreateProducts，复活台空引用兜底补丁未生效");
+            }
+            else
+            {
+                harmony.Patch(
+                    resurrectCreate,
+                    prefix: new HarmonyMethod(
+                        typeof(Bill_ResurrectMech_CreateProducts_Patch),
+                        nameof(Bill_ResurrectMech_CreateProducts_Patch.Prefix)));
+            }
         }
 
         /// <summary>
@@ -159,6 +180,14 @@ namespace QING_Traits.PatchSystem.MechRepair
             if (chargerTick != null)
             {
                 harmony.Unpatch(chargerTick, HarmonyPatchType.Prefix, harmony.Id);
+            }
+
+            MethodInfo resurrectCreate = AccessTools.Method(
+                typeof(Bill_ResurrectMech),
+                nameof(Bill_ResurrectMech.CreateProducts));
+            if (resurrectCreate != null)
+            {
+                harmony.Unpatch(resurrectCreate, HarmonyPatchType.Prefix, harmony.Id);
             }
         }
     }
@@ -483,6 +512,105 @@ namespace QING_Traits.PatchSystem.MechRepair
             catch (Exception ex)
             {
                 LogUtil.ErrorOnce("[QING Patch:MechRepair] 充电站空引用兜底补丁异常：" + ex.Message, 0x5E11A004);
+            }
+        }
+    }
+
+    /// <summary>
+    /// 补丁五：Bill_ResurrectMech.CreateProducts —— 机械复活台空引用兜底
+    ///
+    /// 原版（1.7 反编译实证）：
+    /// <code>
+    /// Pawn innerPawn = base.Gestator.ResurrectingMechCorpse.InnerPawn;
+    /// ResurrectionUtility.TryResurrect(innerPawn, new ResurrectionParams { dontSpawn = true });
+    /// innerPawn.needs.energy.CurLevel = innerPawn.needs.energy.MaxLevel * 0.5f;   // ← 无判空
+    /// innerPawn.health.RemoveAllHediffs();
+    /// base.BoundPawn.relations.AddDirectRelation(PawnRelationDefOf.Overseer, innerPawn);
+    /// if (innerPawn.IsWorldPawn()) Find.WorldPawns.RemovePawn(innerPawn);
+    /// return innerPawn;
+    /// </code>
+    ///
+    /// 没有能源需求的机械体（本 mod 的万机一枢「内置能源」）被送去机械复活台时，
+    /// TryResurrect 成功后那一行立刻空引用 → 复活出来的机械体健康状态没被重置、
+    /// 也没有与机械师建立 Overseer 从属关系，等于造出一个半成品孤儿机械体。
+    ///
+    /// 处置：只在「目标没有能源需求」时接管，逐行复刻原方法但跳过能量赋值那一行；
+    /// 其余情况（有能源需求的机械体）一律返回 true，交还原版。
+    /// 之所以用 Prefix 复刻而不是用 Finalizer 吞异常：异常点后面还有三步副作用，
+    /// 吞掉异常会留下没有归属的机械体，比崩溃更难查。
+    /// </summary>
+    public static class Bill_ResurrectMech_CreateProducts_Patch
+    {
+        /// <summary>
+        /// 前置补丁：返回 false 表示跳过原版方法，并使用本补丁写好的 __result
+        /// </summary>
+        /// <param name="__instance">机械复活台的当前作业</param>
+        /// <param name="__result">原版返回值（本补丁直接改写）</param>
+        public static bool Prefix(Bill_ResurrectMech __instance, ref Thing __result)
+        {
+            Pawn innerPawn = null;
+
+            try
+            {
+                if (__instance == null)
+                {
+                    return true;
+                }
+
+                // Gestator / ResurrectingMechCorpse 都是 public 属性，无需反射
+                Building_MechGestator gestator = __instance.Gestator;
+                Corpse corpse = gestator?.ResurrectingMechCorpse;
+                innerPawn = corpse?.InnerPawn;
+
+                // 目标不明 → 交回原版（原版会自己报错，行为不变）
+                if (innerPawn == null)
+                {
+                    return true;
+                }
+
+                // 有 needs 且有能源需求 → 原版的领域，绝不插手
+                if (innerPawn.needs == null || innerPawn.needs.energy != null)
+                {
+                    return true;
+                }
+
+                // 以下逐行复刻原方法，只跳过 innerPawn.needs.energy.CurLevel = ... 那一行
+                ResurrectionUtility.TryResurrect(innerPawn, new ResurrectionParams
+                {
+                    dontSpawn = true
+                });
+
+                innerPawn.health?.RemoveAllHediffs();
+
+                Pawn overseer = __instance.BoundPawn;
+                if (overseer != null && overseer.relations != null)
+                {
+                    overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, innerPawn);
+                }
+
+                // 1.7 起 Pawn.IsWorldPawn 扩展方法移到了 RimWorld.Planet.WorldPawnsUtility，
+                // 其实现就是 Find.WorldPawns.Contains(p)；这里直接用等价写法，免去多余的 using。
+                if (Find.WorldPawns.Contains(innerPawn))
+                {
+                    Find.WorldPawns.RemovePawn(innerPawn);
+                }
+
+                __result = innerPawn;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                LogUtil.ErrorOnce("[QING Patch:MechRepair] 复活台无能源机械体兜底补丁异常：" + ex.Message, 0x5E11A005);
+
+                // 若复活其实已经成功（异常发生在后三步），必须返回已有的 Pawn，
+                // 否则原版会从头再跑一遍 TryResurrect，把刚复活的机械体再复活一次。
+                if (innerPawn != null && !innerPawn.Dead)
+                {
+                    __result = innerPawn;
+                    return false;
+                }
+
+                return true;
             }
         }
     }

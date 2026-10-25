@@ -330,6 +330,19 @@ namespace QING_Traits
             }
             uiListing.Gap(QingTheme.GapS);
 
+            // 7.6 儿童成长时刻排除「阅历」标签特性
+            // 原版成长时刻的候选权重取 TraitDef 自身 commonality，不认本 Mod 的刷新率设置，
+            // 所以「需要人生履历才成立」的特性会随机长到小孩身上。开这个就按标签剔掉。
+            bool excludeExperience = Settings.ExcludeExperienceTraitsFromGrowth;
+            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
+                "QING_Settings_UI_ExcludeExperienceTraits".Translate(), ref Settings.ExcludeExperienceTraitsFromGrowth,
+                "QING_Settings_UI_ExcludeExperienceTraits_Tooltip");
+            if (Settings.ExcludeExperienceTraitsFromGrowth != excludeExperience)
+            {
+                WriteSettings();
+            }
+            uiListing.Gap(QingTheme.GapS);
+
             // 8. 界面动画（P4）：扫描线、呼吸光、开关拇指滑行、数值跳动。
             // 默认关 —— 纯装饰性动效，不该在玩家只想改个设置时挡路；
             // 低配机与晕动症玩家也默认不受影响，想要科技感的人自己打开。

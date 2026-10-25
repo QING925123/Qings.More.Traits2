@@ -18,8 +18,88 @@
 	<QING_T_QX_VsMechanitor.stages.0.description>I have actually seen a god-blaspheming "mechanitor".</QING_T_QX_VsMechanitor.stages.0.description>
 	<!-- EN: 什么？机械师 -->
 	<QING_T_QX_VsMechanitor.stages.0.label>What? A Mechanitor</QING_T_QX_VsMechanitor.stages.0.label>
-	<!-- EN: {0}就像小太阳一样温暖...{1}忍不住想靠近TA... -->
-	<QING_YQ_VitalityOpinion.stages.0.description>{0} is as warm as a little sun... {1} cannot help wanting to be near them...</QING_YQ_VitalityOpinion.stages.0.description>
+	<!-- EN: 谁都知道他干活是什么样子。那股味道，洗不掉。 -->
+	<QING_T_Social_Bloodstained.stages.0.description>Everyone knows how that one works. The smell never washes off.</QING_T_Social_Bloodstained.stages.0.description>
+	<!-- EN: 手上都是血 -->
+	<QING_T_Social_Bloodstained.stages.0.label>Blood on His Hands</QING_T_Social_Bloodstained.stages.0.label>
+	<!-- EN: 这人脾气太好了，跟他待久了连火气都淡了。 -->
+	<QING_T_Social_CalmBreeze.stages.0.description>Such an easy temper. Spend enough time nearby and even your own anger fades.</QING_T_Social_CalmBreeze.stages.0.description>
+	<!-- EN: 跟他在一起不容易生气 -->
+	<QING_T_Social_CalmBreeze.stages.0.label>Hard to Get Angry Around Them</QING_T_Social_CalmBreeze.stages.0.label>
+	<!-- EN: 跟他说一句话能被噎回去三句，谁受得了。 -->
+	<QING_T_Social_CruelWords.stages.0.description>Say one word to them and get three back. Who could stand it.</QING_T_Social_CruelWords.stages.0.description>
+	<!-- EN: 这张嘴真伤人 -->
+	<QING_T_Social_CruelWords.stages.0.label>That Tongue Cuts</QING_T_Social_CruelWords.stages.0.label>
+	<!-- EN: 这人跟我一支队伍里，起码没人会念叨我那件破衬衫。 -->
+	<QING_T_Social_FellowBareChest.stages.0.description>At least with them on the team, nobody nags about my torn shirt.</QING_T_Social_FellowBareChest.stages.0.description>
+	<!-- EN: 都不爱穿衣服 -->
+	<QING_T_Social_FellowBareChest.stages.0.label>Neither of Us Bothers Dressing</QING_T_Social_FellowBareChest.stages.0.label>
+	<!-- EN: 看得出对方砌的墙有几分成色。 -->
+	<QING_T_Social_FellowBuilder.stages.0.description>I can tell how good their walls really are.</QING_T_Social_FellowBuilder.stages.0.description>
+	<!-- EN: 同行 -->
+	<QING_T_Social_FellowBuilder.stages.0.label>One of the Trade</QING_T_Social_FellowBuilder.stages.0.label>
+	<!-- EN: 灶台前站着的都是自己人。 -->
+	<QING_T_Social_FellowCook.stages.0.description>Anyone who stands at the stove is one of us.</QING_T_Social_FellowCook.stages.0.description>
+	<!-- EN: 同行 -->
+	<QING_T_Social_FellowCook.stages.0.label>One of the Trade</QING_T_Social_FellowCook.stages.0.label>
+	<!-- EN: 活人不会懂的那种东西，他也懂。 -->
+	<QING_T_Social_FellowDead.stages.0.description>They understand the thing the living never will.</QING_T_Social_FellowDead.stages.0.description>
+	<!-- EN: 同类相惜 -->
+	<QING_T_Social_FellowDead.stages.0.label>Kindred Spirits</QING_T_Social_FellowDead.stages.0.label>
+	<!-- EN: 会在这种地方还笑得出来的人，只有他和我。 -->
+	<QING_T_Social_FellowMadman.stages.0.description>Only they and I could still laugh in a place like this.</QING_T_Social_FellowMadman.stages.0.description>
+	<!-- EN: 都是疯子 -->
+	<QING_T_Social_FellowMadman.stages.0.label>Both Madmen</QING_T_Social_FellowMadman.stages.0.label>
+	<!-- EN: 一起下过井的人，不用多解释。 -->
+	<QING_T_Social_FellowMiner.stages.0.description>No explanation needed between people who have been down the shaft.</QING_T_Social_FellowMiner.stages.0.description>
+	<!-- EN: 同行 -->
+	<QING_T_Social_FellowMiner.stages.0.label>One of the Trade</QING_T_Social_FellowMiner.stages.0.label>
+	<!-- EN: 难得碰上个也爱读书的，随便扯两句都觉得有意思。 -->
+	<QING_T_Social_FellowReader.stages.0.description>Rare to meet another reader. Even small talk is a pleasure.</QING_T_Social_FellowReader.stages.0.description>
+	<!-- EN: 能聊到一块儿去 -->
+	<QING_T_Social_FellowReader.stages.0.label>We Actually Talk</QING_T_Social_FellowReader.stages.0.label>
+	<!-- EN: 这人眼里有某种东西，我不太想跟他单独待在一个屋。 -->
+	<QING_T_Social_GrimAura.stages.0.description>There is something behind those eyes. I would rather not be alone in a room with them.</QING_T_Social_GrimAura.stages.0.description>
+	<!-- EN: 他让人心里发毛 -->
+	<QING_T_Social_GrimAura.stages.0.label>Something Unsettling</QING_T_Social_GrimAura.stages.0.label>
+	<!-- EN: 跟这种人说话，脑子都要跟着变钝。 -->
+	<QING_T_Social_LookDownOn.stages.0.description>Talking to this sort makes my own mind dull.</QING_T_Social_LookDownOn.stages.0.description>
+	<!-- EN: 这种货色 -->
+	<QING_T_Social_LookDownOn.stages.0.label>This Sort of Creature</QING_T_Social_LookDownOn.stages.0.label>
+	<!-- EN: 不管我转到哪个方向，抬头总能对上那双眼睛。 -->
+	<QING_T_Social_ObsessiveGlare.stages.0.description>No matter which way I turn, those eyes are already there.</QING_T_Social_ObsessiveGlare.stages.0.description>
+	<!-- EN: 他在盯着我 -->
+	<QING_T_Social_ObsessiveGlare.stages.0.label>They Keep Staring</QING_T_Social_ObsessiveGlare.stages.0.label>
+	<!-- EN: 他碰过的东西总是坏的。这种人还是离我远点。 -->
+	<QING_T_Social_Reckless.stages.0.description>Everything they touch ends up broken. Better to keep my distance.</QING_T_Social_Reckless.stages.0.description>
+	<!-- EN: 迟早把家拆了 -->
+	<QING_T_Social_Reckless.stages.0.label>Will Tear It All Down</QING_T_Social_Reckless.stages.0.label>
+	<!-- EN: 跟这人聊天是种享受，光听声音就让人放松下来。 -->
+	<QING_T_Social_SoothingVoice.stages.0.description>Conversation with them is a pleasure. Just the voice alone is relaxing.</QING_T_Social_SoothingVoice.stages.0.description>
+	<!-- EN: 说话真好听 -->
+	<QING_T_Social_SoothingVoice.stages.0.label>A Pleasant Voice</QING_T_Social_SoothingVoice.stages.0.label>
+	<!-- EN: 出了事他脸上一点波澜都没有，看着就让人安心。 -->
+	<QING_T_Social_SteadyHand.stages.0.description>When things go wrong, their face does not change at all. Somehow that is comforting.</QING_T_Social_SteadyHand.stages.0.description>
+	<!-- EN: 这人不慌 -->
+	<QING_T_Social_SteadyHand.stages.0.label>They Never Flinch</QING_T_Social_SteadyHand.stages.0.label>
+	<!-- EN: 说不上哪里不对，就是望着他久了会起鸡皮疙瘩。 -->
+	<QING_T_Social_Uncanny.stages.0.description>I cannot say what is wrong. Looking too long gives me goosebumps.</QING_T_Social_Uncanny.stages.0.description>
+	<!-- EN: 他不太像个活人 -->
+	<QING_T_Social_Uncanny.stages.0.label>They Do Not Seem Alive</QING_T_Social_Uncanny.stages.0.label>
+	<!-- EN: 跟他解释点事情要费半天劲，说不到一块儿去。 -->
+	<QING_T_Social_Unreadable.stages.0.description>Explaining anything to them takes half a day, and we never quite meet.</QING_T_Social_Unreadable.stages.0.description>
+	<!-- EN: 话都说不明白 -->
+	<QING_T_Social_Unreadable.stages.0.label>Cannot Say Anything Clearly</QING_T_Social_Unreadable.stages.0.label>
+	<!-- EN: 我不想知道他身上那是什么味道。 -->
+	<QING_T_Social_Unwashed.stages.0.description>I do not want to know what that smell is.</QING_T_Social_Unwashed.stages.0.description>
+	<!-- EN: 离我远点 -->
+	<QING_T_Social_Unwashed.stages.0.label>Stay Away From Me</QING_T_Social_Unwashed.stages.0.label>
+	<!-- EN: 这人总是愿意搭把手，跟这样的人共事心里有底。 -->
+	<QING_T_Social_WarmPresence.stages.0.description>They always lend a hand. Working beside someone like that gives me confidence.</QING_T_Social_WarmPresence.stages.0.description>
+	<!-- EN: 跟他待着踏实 -->
+	<QING_T_Social_WarmPresence.stages.0.label>Steady Presence</QING_T_Social_WarmPresence.stages.0.label>
+	<!-- EN: TA 就像小太阳一样温暖，让人忍不住想靠近。 -->
+	<QING_YQ_VitalityOpinion.stages.0.description>They are as warm as a little sun, impossible not to drift toward.</QING_YQ_VitalityOpinion.stages.0.description>
 	<!-- EN: 阳光般的存在 -->
 	<QING_YQ_VitalityOpinion.stages.0.label>A Sunlit Presence</QING_YQ_VitalityOpinion.stages.0.label>
 </LanguageData>

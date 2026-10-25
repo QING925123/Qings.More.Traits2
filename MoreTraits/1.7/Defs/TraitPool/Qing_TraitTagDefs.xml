@@ -759,4 +759,106 @@
             <li>Transhumanist</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
+
+    <!-- ===== 阅历经标签：需要人生履历才成立的特性 =====
+         这不是「难度」标签，而是「成立前提」标签：
+         帝国通缉犯得先叛过国，血腥宽恕得先当过暴君，血肉裂变得先被血肉塑形过。
+         一个七岁小孩抽中这些东西是纯粹的出戏，而不是惊喜。
+         本标签由 GrowthMomentTraitFilter 消费：成长时刻（7/10/13 岁三选一）与
+         18 岁生日随机特性都会剔除它们并补足候选数量。
+         玩家也可以在「设置 → 其他 → 7.6」里关掉这个过滤，回到纯原版行为。
+    -->
+    <QING_Traits.TraitPool.QING_TraitTagDef>
+        <defName>QING_TraitTag_Experience</defName>
+        <label>阅历</label>
+        <description>需要一段人生经历才成立的特性：职业、头衔、创伤、改造、异象遭遇。儿童不该凭空拥有。</description>
+        <colorHex>#7A6B8C</colorHex>
+        <displayPriority>90</displayPriority>
+        <traitDefNames>
+            <!-- B 档 -->
+            <li>QING_SSKJ</li>
+            <li>QING_CSYJ</li>
+            <!-- R 档 -->
+            <li>QING_JJYYS</li>
+            <li>QING_ZJYL</li>
+            <li>QING_YG</li>
+            <li>QING_TLBY</li>
+            <li>QING_XDZ</li>
+            <li>QING_WYSZ</li>
+            <li>QING_SJXH</li>
+            <li>QING_XLZ</li>
+            <!-- SR 档 -->
+            <li>QING_SYZY</li>
+            <li>QING_SJLR</li>
+            <li>QING_XCLS</li>
+            <li>QING_ALTS</li>
+            <li>QING_WXSS</li>
+            <li>QING_XMSH</li>
+            <li>QING_PCC</li>
+            <li>QING_MHSZ</li>
+            <li>QING_MBGJ</li>
+            <li>QING_HLZ</li>
+            <!-- SSR 档 -->
+            <li>QING_HJZR</li>
+            <li>QING_MSYY</li>
+            <li>QING_MWLS</li>
+            <li>QING_SYZS</li>
+            <li>QING_XZJS</li>
+            <li>QING_STGC</li>
+            <!-- UR 档 -->
+            <li>QING_DGZY</li>
+            <li>QING_XGYX</li>
+            <li>QING_XGYY</li>
+            <li>QING_CYJC</li>
+            <li>QING_ZCZZ</li>
+            <!-- Anomaly -->
+            <li>QING_JSXCZ</li>
+            <li>QING_ZNJP</li>
+            <li>QING_XRLB</li>
+            <li>QING_SBZQ</li>
+            <li>QING_LTH</li>
+            <li>QING_SZJP</li>
+            <li>QING_LSYJ</li>
+            <li>QING_SJ</li>
+            <li>QING_JJWK</li>
+            <li>QING_FRJP</li>
+            <li>QING_XDED</li>
+            <li>QING_SLZ</li>
+            <li>QING_XTTQ</li>
+            <!-- Biotech -->
+            <li>QING_XP</li>
+            <li>QING_RP</li>
+            <li>QING_GZST</li>
+            <li>QING_XXKS</li>
+            <li>QING_JMZS</li>
+            <li>QING_WWTX</li>
+            <li>QING_SZMY</li>
+            <li>QING_WJYS</li>
+            <!-- Ideology -->
+            <li>QING_NLZ</li>
+            <li>QING_ST</li>
+            <li>QING_DYZ</li>
+            <li>QING_GTYZ</li>
+            <li>QING_XZ</li>
+            <li>QING_XQ</li>
+            <!-- Odyssey -->
+            <li>QING_ZLGM</li>
+            <li>QING_DF</li>
+            <li>QING_NZT</li>
+            <li>QING_SKSW</li>
+            <li>QING_LHY</li>
+            <li>QING_YYJHT</li>
+            <li>QING_SZYL</li>
+            <li>QING_KJJS</li>
+            <!-- Royalty -->
+            <li>QING_DGTJF_NC</li>
+            <li>QING_DGTJF_JY</li>
+            <li>QING_DGTJF_QS</li>
+            <li>QING_DGTJF_JS</li>
+            <li>QING_DGTJF_NM</li>
+            <li>QING_WMXM</li>
+            <li>QING_JYZS</li>
+            <li>QING_HJXY</li>
+        </traitDefNames>
+    </QING_Traits.TraitPool.QING_TraitTagDef>
 </Defs>

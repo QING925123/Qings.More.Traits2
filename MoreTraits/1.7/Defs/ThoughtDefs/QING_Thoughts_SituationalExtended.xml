@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+	============================================================ 情境型扩展心情 ============================================================
+	设计原则：
+	1. 全部借用【原版】workerClass，不自绘 C#。判定逻辑复用原版，心情正负由本文件的 stages 决定，
+	   所以同一个 worker 既能派生出「享受」条目，也能派生出「厌恶」条目。
+	2. 只挑 CurrentStateInternal（环境/状态类）的 worker：
+	   这一类判定只看环境与自身状态，不依赖原版 TraitDefOf，因此可以安全地挂我们自己的 requiredTraits。
+	   （CurrentSocialStateInternal 社交类 worker 内部写死了 other.story.traits.HasTrait(TraitDefOf.X)，
+	     我们的特性名塞不进去，复用等于照抄原版，故本文件一条都不用。）
+	3. 全部继承 QING_Base_Situational（thoughtClass=Thought_Situational），继承靠【属性】ParentName。
+	4. 刻意避开补丁已挂过 nullifyingTraits 的原版心情（Aurora / DoingPassionateWork / RotStink /
+	   RotStinkLingering / ToxicFallout / EnvironmentCold / EnvironmentHot / EnvironmentDark / Sick /
+	   Pain / PsychicDrone / ColonistLeftUnburied 之外的场景），防止同一角色「免疫原版 + 再吃自己的加成」双重叠加。
+	5. 数值纪律：单条 baseMoodEffect 常态 2~7，超过 8 的只留给 UR 级特性。
+	-->
+	<!-- ================================================= 尸尘（Anomaly） ================================================= -->
+	<!-- 借用 ThoughtWorker_DeadlifeDust：尸尘浓度 >0 时按 51 / 127 两档阈值分三级。
+	     worker 内部自带 ModsConfig.AnomalyActive 判定，无 Anomaly 时永远 Inactive。 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_DeadlifeDust_Calm</defName>
+		<workerClass>ThoughtWorker_DeadlifeDust</workerClass>
+		<requiredTraits>
+			<!-- 尸变之躯 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SBZQ</li>
+			<!-- 灵体化 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LTH</li>
+			<!-- 血肉裂变 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_XRLB</li>
+		</requiredTraits>
+		<!-- 离开尸尘时给一条记忆（机制说明见 QING_Thoughts_Memory.xml 的情境→记忆转化注释块） -->
+		<producesMemoryThought>QING_T_DeadlifeDust_Linger</producesMemoryThought>
+		<stages>
+			<li>
+				<label>熟悉的尘息</label>
+				<description>空气里飘着淡淡的死气，别人避之不及，我却觉得像回到了久别的故土。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<li>
+				<label>死气浸体</label>
+				<description>浓重的尸尘钻进我的呼吸，我不但不厌恶，反而觉得通体舒畅。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>与死同在</label>
+				<description>我被死亡的气息彻底包裹。那种感觉……像是终于被接纳了。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 洁癖视角的反向条目：同一 worker，negative 值。特性是 Core，故整条不加 MayRequire。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_DeadlifeDust_Disgust</defName>
+		<workerClass>ThoughtWorker_DeadlifeDust</workerClass>
+		<requiredTraits>
+			<!-- 洁癖 -->
+			<li>QING_JP</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>空气有点怪</label>
+				<description>那股味道隐约飘过来……真让人坐立难安，我得离远一点。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+			<li>
+				<label>令人作呕的尘息</label>
+				<description>这味道沾在衣服上、头发上，怎么都甩不掉。我快受不了了。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>无法呼吸</label>
+				<description>每一口气都带着腐朽。我觉得自己快要被熏晕过去了。</description>
+				<baseMoodEffect>-7</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 阳光（Biotech） ================================================= -->
+	<!-- 借用 ThoughtWorker_InSunlight：站立位置受阳光照射即为真。
+	     worker 内部自带 ModsConfig.BiotechActive 判定，无 Biotech 时永远 Inactive。
+	     注意：本文件刻意没有给「环保主义者 QING_HBZY」发阳光加成（主人指定）。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_InSunlight_Charge</defName>
+		<workerClass>ThoughtWorker_InSunlight</workerClass>
+		<requiredTraits>
+			<!-- 自然调和 -->
+			<li>QING_ZRTH</li>
+			<!-- 自然之友 -->
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_ZRZY</li>
+		</requiredTraits>
+		<!-- 回到屋檐下时给一条记忆 -->
+		<producesMemoryThought>QING_T_InSunlight_Warmth</producesMemoryThought>
+		<stages>
+			<li>
+				<label>沐浴阳光</label>
+				<description>阳光透过皮肤渗进来，每一寸都暖洋洋的，像是被重新充满了电。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_InSunlight_Averse</defName>
+		<workerClass>ThoughtWorker_InSunlight</workerClass>
+		<requiredTraits>
+			<!-- 匿踪者 -->
+			<li>QING_NZZ</li>
+			<!-- 污骸血脉 -->
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WHXM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>阳光刺眼</label>
+				<description>光线太亮了，无处躲藏。我只想找个阴暗的角落把自己缩起来。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 读书（原版 Core） ================================================= -->
+	<!-- 借用 ThoughtWorker_LoveReading：正在读书（JobDriver_Reading 且 IsReading）+ 智识有热情，
+	     按 Minor / Major 分两档。判定不含任何特性，可安全复用。 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_LoveReading_Joy</defName>
+		<workerClass>ThoughtWorker_LoveReading</workerClass>
+		<requiredTraits>
+			<!-- 禁忌文库 -->
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_JJWK</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>读到妙处</label>
+				<description>这些文字有种危险又迷人的力量，让我一页页停不下来。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>沉迷禁卷</label>
+				<description>越是禁忌的知识，越让我心跳加速。我完全被它抓住了。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_LoveReading_Torment</defName>
+		<workerClass>ThoughtWorker_LoveReading</workerClass>
+		<requiredTraits>
+			<!-- 目不识丁 -->
+			<li>QING_MBSD</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>字在爬</label>
+				<description>一行行黑字在纸上蠕动，怎么也拼不成一句话。脑仁疼。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+			<li>
+				<label>头皮发麻</label>
+				<description>为什么非要读书？这些东西一点意思都没有，我只想赶紧合上它。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 远行期待（原版 Core） ================================================= -->
+	<!-- 借用 ThoughtWorker_TravelAnticipation：组建远行队后等待 8 小时 / 16 小时分两档。
+	     原版给的是焦躁（+5/+10 的 TravelAnticipation 其实是「期待」的正面心情），
+	     我们给的是同一时刻更强烈的雀跃。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_TravelAnticipation_Eager</defName>
+		<workerClass>ThoughtWorker_TravelAnticipation</workerClass>
+		<requiredTraits>
+			<!-- 四季旅者 -->
+			<li>QING_SJLZ</li>
+			<!-- 冒险者 -->
+			<li>QING_MXZ</li>
+			<!-- 领航员 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>期待启程</label>
+				<description>行李收了又收，检查了一遍又一遍。我已经没心思管营地的事了。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>迫不及待</label>
+				<description>我在这个营地待够了，快让我出发吧！外面的路在等我。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 技能书（原版 Core） ================================================= -->
+	<!-- 借用 ThoughtWorker_SkillBookPassion：正在读书，且书的 BookOutcomeDoerGainSkillExp
+	     覆盖的技能里，有一项是 Minor（第 0 档）或 Major（第 1 档）热情。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_SkillBook_Captivated</defName>
+		<workerClass>ThoughtWorker_SkillBookPassion</workerClass>
+		<requiredTraits>
+			<!-- 熟能生巧 -->
+			<li>QING_SNSQ</li>
+			<!-- 满腔热忱 -->
+			<li>QING_MQRC</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>这本书正合我意</label>
+				<description>内容对上我的胃口，读起来格外顺畅，忍不住一直往下翻。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+			<li>
+				<label>拨云见日</label>
+				<description>这简直是为我写的。每一页都在回答我卡了很久的问题。</description>
+				<baseMoodEffect>7</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 破衣自在（原版 Core） ================================================= -->
+	<!-- 借用 ThoughtWorker_ApparelDamaged：身上可损坏衣物最低耐久 <50% 为第 0 档，<20% 为第 1 档。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_ApparelFrayed_Easy</defName>
+		<workerClass>ThoughtWorker_ApparelDamaged</workerClass>
+		<requiredTraits>
+			<!-- 不修边幅 -->
+			<li>QING_BXBF</li>
+			<!-- 囚首垢面 -->
+			<li>QING_QSGM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>衣服有点破了</label>
+				<description>破就破吧，还能穿。体面这种东西，是给别人看的。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<li>
+				<label>快露肉了</label>
+				<description>这身破布反倒透气凉快。我可不在乎别人怎么想。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 心灵抚慰器（Royalty） ================================================= -->
+	<!-- 借用 ThoughtWorker_PsychicEmanatorSoothe：15 格内存在通电的心灵抚慰器即为真，仅一档。 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_T_PsychicEmanator_Soothed</defName>
+		<workerClass>ThoughtWorker_PsychicEmanatorSoothe</workerClass>
+		<requiredTraits>
+			<!-- 灵能容器 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNRQ</li>
+			<!-- 心灵超敏 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
+			<!-- 破碎灵纹 -->
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_PSLW</li>
+		</requiredTraits>
+		<!-- 离开抚慰器范围时给一条记忆 -->
+		<producesMemoryThought>QING_T_PsychicEmanator_Afterglow</producesMemoryThought>
+		<stages>
+			<li>
+				<label>灵能安抚</label>
+				<description>那股温柔的低鸣抚平了我脑中的杂音。世界安静下来了。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 腐臭亲切（Biotech） ================================================= -->
+	<!-- 借用 ThoughtWorker_RotStink：腐臭气浓度 >0，按 127 阈值分两档。
+	     补丁已经让污骸血脉对原版 RotStink（-10/-16）免疫，这里给的是小小的反向加成，
+	     数值压到 2~3，避免「免疫负面 + 大幅正向」过强。 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_RotStink_Kinship</defName>
+		<workerClass>ThoughtWorker_RotStink</workerClass>
+		<requiredTraits>
+			<!-- 污骸血脉 -->
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WHXM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>熟悉的味道</label>
+				<description>这股气味……让我想起某些好东西。别人只会皱眉。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<li>
+				<label>越臭越亲</label>
+				<description>浓烈的腐臭钻进鼻腔，我竟觉得温暖，像被同类拥抱着。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ================================================= 极光（原版 Core） ================================================= -->
+	<!-- 借用 ThoughtWorker_Aurora（继承自 ThoughtWorker_GameCondition）：
+	     ★ 必须写 gameCondition，否则基类拿不到要判定的天气，永远 Inactive。
+	     判定还要求：在户外、未戴屋顶、未失明。
+	     原版 Aurora 本身是 +14，补丁让无神论对它免疫；这里只给 +3 的小加成，防止叠加到失控。 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Aurora_Awe</defName>
+		<workerClass>ThoughtWorker_Aurora</workerClass>
+		<gameCondition>Aurora</gameCondition>
+		<requiredTraits>
+			<!-- 星海之子 -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_XHZZ</li>
+			<!-- 刻骨铭心 -->
+			<li>QING_KGMX</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>极光低语</label>
+				<description>天空在流动，星星在唱歌。我看见了一种不该被凡人说出口的美。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

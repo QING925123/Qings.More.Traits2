@@ -44,6 +44,12 @@ namespace QING_Traits.PatchSystem.UI
                 AccessTools.Method(typeof(ModSettings), nameof(ModSettings.ExposeData)),
                 postfix: new HarmonyMethod(typeof(ModSettings_ExposeData_Patch), nameof(ModSettings_ExposeData_Patch.Postfix))
             );
+
+            // 注册机械族面板「能量」列的空值保护
+            harmony.Patch(
+                AccessTools.Method(typeof(PawnColumnWorker_Energy), nameof(PawnColumnWorker_Energy.DoCell)),
+                prefix: new HarmonyMethod(typeof(PawnColumnWorker_Energy_DoCell_Patch), nameof(PawnColumnWorker_Energy_DoCell_Patch.Prefix))
+            );
         }
 
         public void Unpatch(Harmony harmony)
@@ -77,6 +83,13 @@ namespace QING_Traits.PatchSystem.UI
             harmony.Unpatch(
                 AccessTools.Method(typeof(ModSettings), nameof(ModSettings.ExposeData)),
                 HarmonyPatchType.Postfix,
+                harmony.Id
+            );
+
+            // 移除机械族面板「能量」列的空值保护
+            harmony.Unpatch(
+                AccessTools.Method(typeof(PawnColumnWorker_Energy), nameof(PawnColumnWorker_Energy.DoCell)),
+                HarmonyPatchType.Prefix,
                 harmony.Id
             );
         }
@@ -846,6 +859,73 @@ namespace QING_Traits.PatchSystem.UI
                 }
 
                 __result = sb.ToString();
+            }
+        }
+
+        /// <summary>
+        /// 补丁：机械族面板「能量」列空值保护
+        ///
+        /// 背景（1.7 反编译实证）：
+        /// 本 mod 的万机一枢（QING_WJYS）通过 TraitHediffExtension 给机械体挂上
+        /// QING_Hediff_Builtinenergy，该 hediff 用 disablesNeeds 关掉了 MechEnergy 需求，
+        /// 于是 pawn.needs.energy 恒为 null —— 不是 0，而是根本没有这个需求实例。
+        /// 而原版 RimWorld.PawnColumnWorker_Energy.DoCell 完全没有判空：
+        /// <code>
+        /// Widgets.FillableBar(rect.ContractedBy(4f), pawn.needs.energy.CurLevelPercentage, ...);
+        /// Widgets.Label(rect, Mathf.RoundToInt(pawn.needs.energy.CurLevel) + " / " + Mathf.RoundToInt(pawn.needs.energy.MaxLevel));
+        /// </code>
+        ///
+        /// 崩坏链条：MainTabWindow_Mechs → PawnTable.PawnTableOnGUI 是「外层按列、内层按行」
+        /// 调用各列 Worker.DoCell，且循环里没有 try/catch。Energy 列在 Mechs 表里排在第二，
+        /// 一崩就中断整个列循环，排在它后面的 AllowedAreaMech（活动区下拉）根本不会被绘制
+        /// → 玩家看到「机械族面板打开后空白、无法划分活动区」。
+        ///
+        /// 处置：仅当目标机械体「有 needs 但没有 energy」时接管，自绘一条满格能量条
+        /// 并跳过原方法；其余情况一律返回 true 交还原版，绝不改变正常机械体的显示。
+        /// </summary>
+        public static class PawnColumnWorker_Energy_DoCell_Patch
+        {
+            /// <summary>
+            /// 前置补丁：返回 false 表示跳过原版 DoCell
+            /// </summary>
+            /// <param name="rect">单元格矩形</param>
+            /// <param name="pawn">该行对应的机械体</param>
+            /// <param name="table">所属机械族表格</param>
+            public static bool Prefix(Rect rect, Pawn pawn, PawnTable table)
+            {
+                try
+                {
+                    // 有能源需求 → 原版的事；连 needs 都没有的畸形 Pawn 也交回原版
+                    if (pawn?.needs == null || pawn.needs.energy != null)
+                    {
+                        return true;
+                    }
+
+                    // 自绘：满格条 + 说明文字，视觉上与正常机械体的满电一致
+                    Widgets.FillableBar(
+                        rect.ContractedBy(4f),
+                        1f,
+                        PawnColumnWorker_Energy.EnergyBarTex,
+                        BaseContent.ClearTex,
+                        doBorder: false);
+
+                    // 保存并恢复 IMGUI 文本状态，避免污染后续列与其它窗口的绘制
+                    GameFont prevFont = Text.Font;
+                    TextAnchor prevAnchor = Text.Anchor;
+                    Text.Font = GameFont.Small;
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    Widgets.Label(rect, "QING_MechPanel_BuiltinPower".Translate());
+                    Text.Anchor = prevAnchor;
+                    Text.Font = prevFont;
+
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    // 这里运行在 GUI 绘制栈内，异常绝不能再冒出去；吞掉后该格留空即可
+                    LogPatchError(nameof(PawnColumnWorker_Energy_DoCell_Patch), ex);
+                    return false;
+                }
             }
         }
     }

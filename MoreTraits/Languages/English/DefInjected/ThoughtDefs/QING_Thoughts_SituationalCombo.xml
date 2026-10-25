@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThoughtDef 英文翻译（DefInjected 机制）
+	     对应 Def 文件：MoreTraits\1.7\Defs\ThoughtDefs\QING_Thoughts_SituationalCombo.xml
+	     （组合身份 + 同类同伴计数）条目。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 刀落下的那一刻，只觉得通体舒畅——这不是工作，是享受。 -->
+	<QING_T_Combo_Butcher.stages.0.description>The moment the blade falls, everything feels right. This is not work. This is pleasure.</QING_T_Combo_Butcher.stages.0.description>
+	<!-- EN: 屠戮成性 -->
+	<QING_T_Combo_Butcher.stages.0.label>Born to the Cleaver</QING_T_Combo_Butcher.stages.0.label>
+
+	<!-- EN: 炮火还在响，手却一点不抖——这就是他站的位置。 -->
+	<QING_T_Combo_FieldSurgeon.stages.0.description>The guns are still firing, but the hands do not shake at all. This is where they belong.</QING_T_Combo_FieldSurgeon.stages.0.description>
+	<!-- EN: 战地医师 -->
+	<QING_T_Combo_FieldSurgeon.stages.0.label>Field Surgeon</QING_T_Combo_FieldSurgeon.stages.0.label>
+
+	<!-- EN: 心是静的，骨头是硬的。天塌下来也不过如此。 -->
+	<QING_T_Combo_IronWill.stages.0.description>A quiet mind, a hard backbone. Let the sky fall.</QING_T_Combo_IronWill.stages.0.description>
+	<!-- EN: 钢铁意志 -->
+	<QING_T_Combo_IronWill.stages.0.label>Will of Iron</QING_T_Combo_IronWill.stages.0.label>
+
+	<!-- EN: 既懂营造又懂庖厨，手上有活，心里就踏实。 -->
+	<QING_T_Combo_SkilledHands.stages.0.description>Knows both building and cooking. With work in their hands, the mind is at ease.</QING_T_Combo_SkilledHands.stages.0.description>
+	<!-- EN: 熟手 -->
+	<QING_T_Combo_SkilledHands.stages.0.label>A Practiced Hand</QING_T_Combo_SkilledHands.stages.0.label>
+
+	<!-- EN: 满营地都是跟我一样的孤僻鬼，反而谁都不想理谁。 -->
+	<QING_T_Peers_Crowded.stages.1.description>The whole camp is full of loners just like me. Somehow that makes us ignore each other even harder.</QING_T_Peers_Crowded.stages.1.description>
+	<!-- EN: 挤得喘不过气 -->
+	<QING_T_Peers_Crowded.stages.1.label>Too Crowded</QING_T_Peers_Crowded.stages.1.label>
+	<!-- EN: 怎么哪儿都是这种人？本来一个人待着挺好。 -->
+	<QING_T_Peers_Crowded.stages.0.description>Why is this sort everywhere? Being alone was fine.</QING_T_Peers_Crowded.stages.0.description>
+	<!-- EN: 同类太多 -->
+	<QING_T_Peers_Crowded.stages.0.label>Too Many of My Kind</QING_T_Peers_Crowded.stages.0.label>
+
+	<!-- EN: 走到哪儿都有人应声，这种感觉真好。 -->
+	<QING_T_Peers_Fellowship.stages.2.description>Someone answers wherever I go. It feels good.</QING_T_Peers_Fellowship.stages.2.description>
+	<!-- EN: 人丁兴旺 -->
+	<QING_T_Peers_Fellowship.stages.2.label>Thriving Company</QING_T_Peers_Fellowship.stages.2.label>
+	<!-- EN: 身边有几个想法一样的家伙，做什么都更有底气。 -->
+	<QING_T_Peers_Fellowship.stages.1.description>A few like-minded souls nearby make anything easier to face.</QING_T_Peers_Fellowship.stages.1.description>
+	<!-- EN: 同道中人 -->
+	<QING_T_Peers_Fellowship.stages.1.label>Of the Same Mind</QING_T_Peers_Fellowship.stages.1.label>
+	<!-- EN: 至少不是一个人扛着这一切。 -->
+	<QING_T_Peers_Fellowship.stages.0.description>At least I am not carrying all of this alone.</QING_T_Peers_Fellowship.stages.0.description>
+	<!-- EN: 有同伴在 -->
+	<QING_T_Peers_Fellowship.stages.0.label>Companions Around</QING_T_Peers_Fellowship.stages.0.label>
+
+	<!-- EN: 抬头低头都是熟人，笑声从这头传到那头。 -->
+	<QING_T_Peers_WarmCompany.stages.1.description>Familiar faces everywhere. Laughter carries from one end of the camp to the other.</QING_T_Peers_WarmCompany.stages.1.description>
+	<!-- EN: 热闹得像过节 -->
+	<QING_T_Peers_WarmCompany.stages.1.label>Lively as a Festival</QING_T_Peers_WarmCompany.stages.1.label>
+	<!-- EN: 营地里还有几个一样爱说话的人，日子就不算闷。 -->
+	<QING_T_Peers_WarmCompany.stages.0.description>A few other talkers in the camp keep the days from feeling dull.</QING_T_Peers_WarmCompany.stages.0.description>
+	<!-- EN: 热络的同伴 -->
+	<QING_T_Peers_WarmCompany.stages.0.label>Warm Company</QING_T_Peers_WarmCompany.stages.0.label>
+
+</LanguageData>

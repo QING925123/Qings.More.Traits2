@@ -274,5 +274,7 @@
 	<QING_NearbyLivingThing_HasHostileTarget>检测到敌对目标：{0}</QING_NearbyLivingThing_HasHostileTarget>
 	<QING_NearbyLivingThing_HasFriendlyTarget>检测到友方目标：{0}</QING_NearbyLivingThing_HasFriendlyTarget>
 	<QING_NearbyLivingThing_HasWildTarget>检测到野生动物：{0}</QING_NearbyLivingThing_HasWildTarget>
+	<!-- 机械族面板：无能源需求的机械体（万机一枢「内置能源」）在能量列显示的文字 -->
+	<QING_MechPanel_BuiltinPower>内置能源</QING_MechPanel_BuiltinPower>
 
 </LanguageData>

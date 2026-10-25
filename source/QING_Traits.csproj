@@ -576,6 +576,12 @@
     <!-- ThoughtWorker 思想工作者 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_LowTemperatureSensitive_低温感知.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtExtension_ObservedTraits_观察特性配置.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_SocialByTrait_按特性社交看法.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtExtension_CombinedTraits_组合特性配置.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_CombinedTraits_组合特性判定.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtExtension_TraitPeers_同类同伴配置.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_TraitPeers_同类同伴计数.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_YQ_VitalityOpinion_元气看法.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_AnimalFear_动物恐惧.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\InjuryMemoryUtility_受伤记忆工具.cs" />
@@ -633,6 +639,7 @@
     <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolPawnFit_适配闸门.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolUtility_池工具.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\TraitPoolUserTags_用户标签存储.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitPool 特性池\GrowthMomentTraitFilter_成长时刻过滤.cs" />
 
     <!-- ─────────────── 特性兼容标签（解锁来源） ─────────────── -->
     <Compile Include="3 TraitSystem 特性系统\CompatTag 兼容标签\CompatTagExtension_兼容标签扩展.cs" />

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Verse;
 
 namespace QING_Traits
 {
@@ -164,6 +165,13 @@ namespace QING_Traits
     /// 与 QingUITextures 同一套容错策略：失败静默返回 null，
     /// 调用方回退成方形蜡块，界面不报错、日志不刷屏。
     /// </summary>
+    /// <remarks>
+    /// 同理 QingUITextures：<c>seal</c> / <c>paperTex</c> 均为惰性生成（首次访问才 new Texture2D），
+    /// 标 <see cref="StaticConstructorOnStartup"/> 只为消除原版启发式误报。
+    /// 副作用可控：原版在 Def 加载完成后主线程 RunClassConstructor，本类静态字段初值全为 null / false，
+    /// 不会提前触发任何纹理生成。
+    /// </remarks>
+    [StaticConstructorOnStartup]
     public static class QingMailTextures
     {
         private static Texture2D seal;

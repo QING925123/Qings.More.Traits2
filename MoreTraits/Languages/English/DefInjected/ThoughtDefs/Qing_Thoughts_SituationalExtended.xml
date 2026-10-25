@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     情境型扩展心情 —— 英文翻译（DefInjected 机制）
+	     对应 Def 文件：MoreTraits\1.7\Defs\ThoughtDefs\QING_Thoughts_SituationalExtended.xml
+	     键格式：<defName>.stages.<序号>.label / .description（不带 ThoughtDef. 前缀）
+	     「EN:」注释里是 Def XML 的中文原文，仅供对照，运行期由游戏忽略。
+	     =================================================================== -->
+
+	<!-- ========== 破衣自在 ========== -->
+	<!-- EN: 衣服有点破了 -->
+	<QING_T_ApparelFrayed_Easy.stages.0.label>Clothes a Bit Worn</QING_T_ApparelFrayed_Easy.stages.0.label>
+	<!-- EN: 破就破吧，还能穿。体面这种东西，是给别人看的。 -->
+	<QING_T_ApparelFrayed_Easy.stages.0.description>Torn is torn, it still works. Dignity is something you wear for other people.</QING_T_ApparelFrayed_Easy.stages.0.description>
+	<!-- EN: 快露肉了 -->
+	<QING_T_ApparelFrayed_Easy.stages.1.label>Practically in Rags</QING_T_ApparelFrayed_Easy.stages.1.label>
+	<!-- EN: 这身破布反倒透气凉快。我可不在乎别人怎么想。 -->
+	<QING_T_ApparelFrayed_Easy.stages.1.description>These rags are actually cool and airy. I could not care less what anyone thinks.</QING_T_ApparelFrayed_Easy.stages.1.description>
+
+	<!-- ========== 极光凝视 ========== -->
+	<!-- EN: 极光低语 -->
+	<QING_T_Aurora_Awe.stages.0.label>Aurora Whisper</QING_T_Aurora_Awe.stages.0.label>
+	<!-- EN: 天空在流动，星星在唱歌。我看见了一种不该被凡人说出口的美。 -->
+	<QING_T_Aurora_Awe.stages.0.description>The sky is flowing, the stars are singing. I have seen a beauty that no mortal tongue should speak of.</QING_T_Aurora_Awe.stages.0.description>
+
+	<!-- ========== 尸尘亲和 ========== -->
+	<!-- EN: 熟悉的尘息 -->
+	<QING_T_DeadlifeDust_Calm.stages.0.label>Familiar Dust</QING_T_DeadlifeDust_Calm.stages.0.label>
+	<!-- EN: 空气里飘着淡淡的死气，别人避之不及，我却觉得像回到了久别的故土。 -->
+	<QING_T_DeadlifeDust_Calm.stages.0.description>A faint reek of death drifts in the air. Others recoil from it, but to me it feels like coming home.</QING_T_DeadlifeDust_Calm.stages.0.description>
+	<!-- EN: 死气浸体 -->
+	<QING_T_DeadlifeDust_Calm.stages.1.label>Bathed in Death</QING_T_DeadlifeDust_Calm.stages.1.label>
+	<!-- EN: 浓重的尸尘钻进我的呼吸，我不但不厌恶，反而觉得通体舒畅。 -->
+	<QING_T_DeadlifeDust_Calm.stages.1.description>Thick corpse dust fills my breath. Instead of disgust, I feel relief through my whole body.</QING_T_DeadlifeDust_Calm.stages.1.description>
+	<!-- EN: 与死同在 -->
+	<QING_T_DeadlifeDust_Calm.stages.2.label>One With Death</QING_T_DeadlifeDust_Calm.stages.2.label>
+	<!-- EN: 我被死亡的气息彻底包裹。那种感觉……像是终于被接纳了。 -->
+	<QING_T_DeadlifeDust_Calm.stages.2.description>I am completely wrapped in the breath of death. That feeling... like being accepted at last.</QING_T_DeadlifeDust_Calm.stages.2.description>
+
+	<!-- ========== 尸尘厌恶 ========== -->
+	<!-- EN: 空气有点怪 -->
+	<QING_T_DeadlifeDust_Disgust.stages.0.label>Something in the Air</QING_T_DeadlifeDust_Disgust.stages.0.label>
+	<!-- EN: 那股味道隐约飘过来……真让人坐立难安，我得离远一点。 -->
+	<QING_T_DeadlifeDust_Disgust.stages.0.description>That smell drifting over... I cannot sit still. I need to get further away.</QING_T_DeadlifeDust_Disgust.stages.0.description>
+	<!-- EN: 令人作呕的尘息 -->
+	<QING_T_DeadlifeDust_Disgust.stages.1.label>Sickening Dust</QING_T_DeadlifeDust_Disgust.stages.1.label>
+	<!-- EN: 这味道沾在衣服上、头发上，怎么都甩不掉。我快受不了了。 -->
+	<QING_T_DeadlifeDust_Disgust.stages.1.description>It clings to my clothes and my hair and will not come off. I can barely stand it.</QING_T_DeadlifeDust_Disgust.stages.1.description>
+	<!-- EN: 无法呼吸 -->
+	<QING_T_DeadlifeDust_Disgust.stages.2.label>Cannot Breathe</QING_T_DeadlifeDust_Disgust.stages.2.label>
+	<!-- EN: 每一口气都带着腐朽。我觉得自己快要被熏晕过去了。 -->
+	<QING_T_DeadlifeDust_Disgust.stages.2.description>Every breath I take carries rot. I feel like I am about to pass out.</QING_T_DeadlifeDust_Disgust.stages.2.description>
+
+	<!-- ========== 畏光 ========== -->
+	<!-- EN: 阳光刺眼 -->
+	<QING_T_InSunlight_Averse.stages.0.label>Harsh Sunlight</QING_T_InSunlight_Averse.stages.0.label>
+	<!-- EN: 光线太亮了，无处躲藏。我只想找个阴暗的角落把自己缩起来。 -->
+	<QING_T_InSunlight_Averse.stages.0.description>The light is too bright and there is nowhere to hide. I just want to curl up in some dark corner.</QING_T_InSunlight_Averse.stages.0.description>
+
+	<!-- ========== 日光充电 ========== -->
+	<!-- EN: 沐浴阳光 -->
+	<QING_T_InSunlight_Charge.stages.0.label>Sun-Soaked</QING_T_InSunlight_Charge.stages.0.label>
+	<!-- EN: 阳光透过皮肤渗进来，每一寸都暖洋洋的，像是被重新充满了电。 -->
+	<QING_T_InSunlight_Charge.stages.0.description>Sunlight seeps through my skin. Every inch of me is warm, like being recharged.</QING_T_InSunlight_Charge.stages.0.description>
+
+	<!-- ========== 禁书之乐 ========== -->
+	<!-- EN: 读到妙处 -->
+	<QING_T_LoveReading_Joy.stages.0.label>A Good Passage</QING_T_LoveReading_Joy.stages.0.label>
+	<!-- EN: 这些文字有种危险又迷人的力量，让我一页页停不下来。 -->
+	<QING_T_LoveReading_Joy.stages.0.description>These words hold a dangerous, captivating power. Page after page, I cannot stop.</QING_T_LoveReading_Joy.stages.0.description>
+	<!-- EN: 沉迷禁卷 -->
+	<QING_T_LoveReading_Joy.stages.1.label>Lost in Forbidden Pages</QING_T_LoveReading_Joy.stages.1.label>
+	<!-- EN: 越是禁忌的知识，越让我心跳加速。我完全被它抓住了。 -->
+	<QING_T_LoveReading_Joy.stages.1.description>The more forbidden the knowledge, the faster my heart beats. It has me completely.</QING_T_LoveReading_Joy.stages.1.description>
+
+	<!-- ========== 读书折磨 ========== -->
+	<!-- EN: 字在爬 -->
+	<QING_T_LoveReading_Torment.stages.0.label>The Words Crawl</QING_T_LoveReading_Torment.stages.0.label>
+	<!-- EN: 一行行黑字在纸上蠕动，怎么也拼不成一句话。脑仁疼。 -->
+	<QING_T_LoveReading_Torment.stages.0.description>Rows of black marks crawl across the page but never form a sentence. My head aches.</QING_T_LoveReading_Torment.stages.0.description>
+	<!-- EN: 头皮发麻 -->
+	<QING_T_LoveReading_Torment.stages.1.label>Scalp Crawling</QING_T_LoveReading_Torment.stages.1.label>
+	<!-- EN: 为什么非要读书？这些东西一点意思都没有，我只想赶紧合上它。 -->
+	<QING_T_LoveReading_Torment.stages.1.description>Why must I read this? There is nothing interesting in it at all. I just want to shut it.</QING_T_LoveReading_Torment.stages.1.description>
+
+	<!-- ========== 灵能安抚 ========== -->
+	<!-- EN: 灵能安抚 -->
+	<QING_T_PsychicEmanator_Soothed.stages.0.label>Psychic Soothing</QING_T_PsychicEmanator_Soothed.stages.0.label>
+	<!-- EN: 那股温柔的低鸣抚平了我脑中的杂音。世界安静下来了。 -->
+	<QING_T_PsychicEmanator_Soothed.stages.0.description>That gentle hum smooths the noise in my mind. The world has gone quiet.</QING_T_PsychicEmanator_Soothed.stages.0.description>
+
+	<!-- ========== 腐臭亲切 ========== -->
+	<!-- EN: 熟悉的味道 -->
+	<QING_T_RotStink_Kinship.stages.0.label>A Familiar Smell</QING_T_RotStink_Kinship.stages.0.label>
+	<!-- EN: 这股气味……让我想起某些好东西。别人只会皱眉。 -->
+	<QING_T_RotStink_Kinship.stages.0.description>This smell... reminds me of something good. Others only wrinkle their noses.</QING_T_RotStink_Kinship.stages.0.description>
+	<!-- EN: 越臭越亲 -->
+	<QING_T_RotStink_Kinship.stages.1.label>The Worse the Better</QING_T_RotStink_Kinship.stages.1.label>
+	<!-- EN: 浓烈的腐臭钻进鼻腔，我竟觉得温暖，像被同类拥抱着。 -->
+	<QING_T_RotStink_Kinship.stages.1.description>Thick rot fills my nose, and I feel warm, as if embraced by my own kind.</QING_T_RotStink_Kinship.stages.1.description>
+
+	<!-- ========== 如饥似渴 ========== -->
+	<!-- EN: 这本书正合我意 -->
+	<QING_T_SkillBook_Captivated.stages.0.label>Just My Kind of Book</QING_T_SkillBook_Captivated.stages.0.label>
+	<!-- EN: 内容对上我的胃口，读起来格外顺畅，忍不住一直往下翻。 -->
+	<QING_T_SkillBook_Captivated.stages.0.description>The contents suit me perfectly. It reads so smoothly that I keep turning the pages.</QING_T_SkillBook_Captivated.stages.0.description>
+	<!-- EN: 拨云见日 -->
+	<QING_T_SkillBook_Captivated.stages.1.label>Everything Clicks</QING_T_SkillBook_Captivated.stages.1.label>
+	<!-- EN: 这简直是为我写的。每一页都在回答我卡了很久的问题。 -->
+	<QING_T_SkillBook_Captivated.stages.1.description>This was written for me. Every page answers a question I had been stuck on for so long.</QING_T_SkillBook_Captivated.stages.1.description>
+
+	<!-- ========== 出行在望 ========== -->
+	<!-- EN: 期待启程 -->
+	<QING_T_TravelAnticipation_Eager.stages.0.label>Eager to Set Out</QING_T_TravelAnticipation_Eager.stages.0.label>
+	<!-- EN: 行李收了又收，检查了一遍又一遍。我已经没心思管营地的事了。 -->
+	<QING_T_TravelAnticipation_Eager.stages.0.description>I have packed and repacked, checked and rechecked. My mind is no longer on the colony.</QING_T_TravelAnticipation_Eager.stages.0.description>
+	<!-- EN: 迫不及待 -->
+	<QING_T_TravelAnticipation_Eager.stages.1.label>Can We Leave Already</QING_T_TravelAnticipation_Eager.stages.1.label>
+	<!-- EN: 我在这个营地待够了，快让我出发吧！外面的路在等我。 -->
+	<QING_T_TravelAnticipation_Eager.stages.1.description>I have had enough of this camp. Let me go! The road outside is waiting for me.</QING_T_TravelAnticipation_Eager.stages.1.description>
+</LanguageData>

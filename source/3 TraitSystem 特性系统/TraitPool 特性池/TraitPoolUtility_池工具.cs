@@ -16,6 +16,21 @@ namespace QING_Traits.TraitPool
         /// <summary>标签行前缀的翻译键。中英文本见 Languages 下的 Keyed 文件。</summary>
         public const string TagLineKey = "QING_TraitPool_TagLine";
 
+        /// <summary>
+        /// 每个特性的标签行文本缓存。
+        ///
+        /// 【为什么缓存】GetTagLine 会被「特性悬浮提示」与「突变剂物品说明」反复调用，
+        /// 而原实现每次都完整跑一遍 GetTagLabels（遍历归属标签 + 排序 + 逐条 LabelCap）
+        /// 再 string.Join 拼一遍。tooltip 显示期间每帧至少一次，叠加多行时更明显。
+        ///
+        /// 【失效条件】① 索引版本号变化（标签增删改名改色）；② 语言切换（label 被重新翻译）。
+        /// </summary>
+        private static readonly Dictionary<TraitDef, string> tagLineCache = [];
+
+        private static int tagLineCacheVersion = -1;
+
+        private static string tagLineCacheLangFolder;
+
         /// <summary>标签池 key 拼接</summary>
         public static string MakeTagPoolKey(string tagDefName)
         {
@@ -110,6 +125,45 @@ namespace QING_Traits.TraitPool
         /// </summary>
         public static string GetTagLine(TraitDef def)
         {
+            if (def == null)
+            {
+                return "";
+            }
+
+            EnsureTagLineCacheValid();
+
+            if (tagLineCache.TryGetValue(def, out string cached))
+            {
+                return cached;
+            }
+
+            string line = BuildTagLine(def);
+            tagLineCache[def] = line;
+            return line;
+        }
+
+        /// <summary>
+        /// 校验标签行缓存是否还新鲜。
+        /// 索引换代（标签被增删改名改色）或语言切换都会让同一特性的标签行文本改变。
+        /// </summary>
+        private static void EnsureTagLineCacheValid()
+        {
+            int version = TraitPoolRegistry.IndexVersion;
+            string langFolder = LanguageDatabase.activeLanguage?.folderName;
+            if (version == tagLineCacheVersion
+                && string.Equals(langFolder, tagLineCacheLangFolder, StringComparison.Ordinal))
+            {
+                return;
+            }
+
+            tagLineCache.Clear();
+            tagLineCacheVersion = version;
+            tagLineCacheLangFolder = langFolder;
+        }
+
+        /// <summary>真正拼装标签行的那一段，同一个特性只在缓存未命中时执行一次。</summary>
+        private static string BuildTagLine(TraitDef def)
+        {
             List<string> labels = GetTagLabels(def);
             if (labels.Count == 0)
             {
@@ -190,7 +244,8 @@ namespace QING_Traits.TraitPool
         {
             if (IsTagPool(poolKey))
             {
-                string tagName = poolKey.Substring(TraitPoolRegistry.TagPoolPrefix.Length);
+                // 走带缓存的解析，避免每次绘制都 Substring 一次
+                string tagName = TraitPoolRegistry.GetTagNameFromPoolKey(poolKey);
                 return "QING_TraitPool_TagPoolLabel".Translate(GetTagLabel(tagName));
             }
 

@@ -48,17 +48,38 @@ namespace QING_Traits.TraitPool
         public int displayPriority = 100;
 
         /// <summary>
+        /// 颜色惰性缓存。
+        /// GetColor() 会被界面每帧、每行调用，原实现每次都拼一次 "#" + hex 再走
+        /// ColorUtility.TryParseHtmlString（一次字符串分配 + 一次 html 颜色解析）。
+        /// 颜色只在玩家改自定义标签颜色时才会变，而那条路径会重建运行期实例
+        /// （TraitPoolRegistry.ApplyUserTags 每次都 new 一个 QING_TraitTagDef），
+        /// 所以缓存不会读到过期值。
+        /// </summary>
+        private Color? cachedColor;
+
+        /// <summary>
         /// 解析本标签的颜色；解析失败回退到白色，绝不抛异常。
         /// </summary>
         public Color GetColor()
         {
-            if (colorHex.NullOrEmpty())
+            if (cachedColor.HasValue)
             {
-                return Color.white;
+                return cachedColor.Value;
             }
 
-            string hex = colorHex.StartsWith("#") ? colorHex : "#" + colorHex;
-            return ColorUtility.TryParseHtmlString(hex, out Color parsed) ? parsed : Color.white;
+            Color resolved;
+            if (colorHex.NullOrEmpty())
+            {
+                resolved = Color.white;
+            }
+            else
+            {
+                string hex = colorHex.StartsWith("#") ? colorHex : "#" + colorHex;
+                resolved = ColorUtility.TryParseHtmlString(hex, out Color parsed) ? parsed : Color.white;
+            }
+
+            cachedColor = resolved;
+            return resolved;
         }
 
         /// <summary>

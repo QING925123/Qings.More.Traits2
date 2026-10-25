@@ -46,6 +46,33 @@ namespace QING_Traits.TraitPool
         private static bool warnedCycle;
         private static bool warnedDepth;
 
+        /// <summary>
+        /// 索引版本号。每次 BuildIndex 与 InvalidateCache 各自增一次。
+        /// 外部缓存（TraitPoolUtility 的标签行文本）靠它判断自己的内容是否过期 ——
+        /// 标签被改名/改色/删掉之后，那些缓存必须整体丢弃。
+        /// </summary>
+        public static int IndexVersion { get; private set; }
+
+        /// <summary>
+        /// 标签池 key（"QING_Pool_Tag:XXX"）→ 标签 defName 的解析缓存。
+        ///
+        /// 【为什么缓存】PoolContains 在池构建期会对「全部特性 × 等级 × 池」调用，
+        /// GetPoolLabel 又会在界面每帧被调到；原实现每次都 poolKey.Substring(...)，
+        /// 每调用一次就多分配一个短字符串。这个映射是纯字符串派生、与索引内容无关，
+        /// 所以一旦算出就永不需要失效（标签被删后残留一条空映射，无害）。
+        /// </summary>
+        private static readonly Dictionary<string, string> tagNameByPoolKey = [];
+
+        /// <summary>
+        /// GetAllTagsSorted 的结果缓存。
+        ///
+        /// 【失效方式】只置 null、让下次调用重建一个新 List，**绝不 Clear 现有实例** ——
+        /// Dialog_TraitTagEditor 会把返回值存成字段跨帧持有，Clear 会让窗口里的标签当场消失。
+        /// 【调用方约定】拿到的是共享实例，只能只读遍历，不得 Sort / Add / Remove。
+        /// （已核对全部调用点：标签管理页两处、标签编辑器一处、GetFilterablePoolKeys 一处）
+        /// </summary>
+        private static List<QING_TraitTagDef> allTagsSortedCache;
+
         // ═══════════════════════════════════════════════════════════════
         //  构建与失效
         // ═══════════════════════════════════════════════════════════════
@@ -178,6 +205,10 @@ namespace QING_Traits.TraitPool
             // 这里晚一步就会导致自定义标签在整局里都「查不到」。
             ApplyUserTags();
 
+            // 索引换代：标签排序缓存失效（置 null 而非 Clear，理由见字段注释），
+            // 版本号自增以通知外部缓存丢弃旧文本。
+            allTagsSortedCache = null;
+            IndexVersion++;
             indexBuilt = true;
         }
 
@@ -187,6 +218,10 @@ namespace QING_Traits.TraitPool
             indexBuilt = false;
             entryCache.Clear();
             resolveStack.Clear();
+            // 版本号立刻自增（而不是等下次 BuildIndex）：
+            // 玩家刚改完标签、重建还没发生的那一帧，界面再去读 GetTagLine 时
+            // 也必须已经认为旧文本过期，否则会闪一帧旧名字。
+            IndexVersion++;
         }
 
         private static HashSet<string> GetOrCreateTagSet(TraitDef def)
@@ -419,9 +454,19 @@ namespace QING_Traits.TraitPool
         }
 
         /// <summary>全部标签的 defName 列表，按 displayPriority 升序（数字小的排前面）</summary>
+        /// <remarks>
+        /// 返回的是**共享缓存实例**：调用方只读遍历，不得 Sort / Add / Remove。
+        /// 原实现每次调用都 new List + Sort，而标签管理页一次绘制里要取两遍（内置分组 + 全部），
+        /// 于是每帧白跑两轮排序。
+        /// </remarks>
         public static List<QING_TraitTagDef> GetAllTagsSorted()
         {
             EnsureIndex();
+
+            if (allTagsSortedCache != null)
+            {
+                return allTagsSortedCache;
+            }
 
             List<QING_TraitTagDef> list = new List<QING_TraitTagDef>(tagDefs.Values);
             list.Sort((a, b) =>
@@ -448,7 +493,38 @@ namespace QING_Traits.TraitPool
 
                 return string.Compare(la, lb, StringComparison.CurrentCulture);
             });
+
+            allTagsSortedCache = list;
             return list;
+        }
+
+        /// <summary>
+        /// 从标签池 key（"QING_Pool_Tag:XXX"）里取出标签 defName；不是标签池则返回 null。
+        /// </summary>
+        /// <remarks>
+        /// 结果按 key 缓存 —— 池构建期与界面每帧都会走到这里，而 Substring 每次都要新分配字符串。
+        /// 该映射是纯字符串派生，与索引内容无关，所以永不需要失效。
+        /// </remarks>
+        public static string GetTagNameFromPoolKey(string poolKey)
+        {
+            if (poolKey.NullOrEmpty())
+            {
+                return null;
+            }
+
+            if (tagNameByPoolKey.TryGetValue(poolKey, out string cached))
+            {
+                return cached;
+            }
+
+            if (!poolKey.StartsWith(TagPoolPrefix, StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            string tagName = poolKey.Substring(TagPoolPrefix.Length);
+            tagNameByPoolKey[poolKey] = tagName;
+            return tagName;
         }
 
         // ═══════════════════════════════════════════════════════════════
@@ -532,8 +608,9 @@ namespace QING_Traits.TraitPool
                 // 虚拟标签池
                 if (poolKey.StartsWith(TagPoolPrefix, StringComparison.Ordinal))
                 {
-                    string tagName = poolKey.Substring(TagPoolPrefix.Length);
-                    return GetTagsFor(def).Contains(tagName);
+                    // 走带缓存的解析（原来这里每次 Substring 都新分配一个字符串）
+                    string tagName = GetTagNameFromPoolKey(poolKey);
+                    return tagName != null && GetTagsFor(def).Contains(tagName);
                 }
 
                 if (!poolDefs.TryGetValue(poolKey, out QING_PoolDef pool) || pool == null)

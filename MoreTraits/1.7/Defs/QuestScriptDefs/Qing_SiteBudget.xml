@@ -94,10 +94,16 @@
        精锐守卫装备档位
        ────────────────────────────────────────────────────────────────
        按站点部件的子分数自动升级，取「门槛已满足」的最高一档。
-       护甲 defName 说明（均为原版实际 defName）：
-         · 防弹背心   Apparel_FlakVest            防弹头盔 Apparel_AdvancedHelmet
-         · 海军甲     Apparel_PowerArmor          海军盔   Apparel_PowerArmorHelmet
-         · 骑士甲     Apparel_ArmorCataphract     骑士盔   Apparel_ArmorHelmetCataphract
+       护甲 defName 说明（均为原版实际 defName，括号内为所属内容包）：
+         · 防弹背心   Apparel_FlakVest            防弹头盔 Apparel_AdvancedHelmet   （Core）
+         · 海军甲     Apparel_PowerArmor          海军盔   Apparel_PowerArmorHelmet  （Core）
+         · 骑士甲     Apparel_ArmorCataphract     骑士盔   Apparel_ArmorHelmetCataphract（Royalty）
+       ⚠ DLC 纪律：apparel / weapons 的字段类型是 List<ThingDef>，写进来的每个 defName
+         都会在加载期做 cross-reference 解析；若所指 Def 因缺少 DLC 而不存在，
+         会直接抛「Could not resolve cross-reference to Verse.ThingDef named XXX」红字。
+         因此：凡是非 Core 的装备，必须在 Def 节点或 <li> 上加 MayRequire。
+         机制依据：Verse.DirectXmlCrossRefLoader.WantedRefForList.TryResolve 在
+         MayRequire 不满足时以 FailMode.Silent 跳过该条目，不报错。
        ================================================================ -->
 
   <!-- 轻装档：低分任务只给防弹系，避免开局就撞上重甲守卫 -->
@@ -136,8 +142,11 @@
     <meleeLevel>8</meleeLevel>
   </QING_Traits.QING_EliteLoadoutDef>
 
-  <!-- 究极档：高分任务给骑士甲（顶级护甲，正面攻坚压力显著） -->
-  <QING_Traits.QING_EliteLoadoutDef>
+  <!-- 究极档：高分任务给骑士甲（顶级护甲，正面攻坚压力显著）。
+       骑士甲 / 骑士盔是 Royalty 专属 ThingDef，所以整个档位用 MayRequire 条件化：
+       未加载皇权 DLC 时本 Def 不存在，ResolveLoadout 会自动回落到「精锐守备」（海军甲），
+       既不会报 cross-reference 红字，也不会出现「守卫裸装硬冲高分任务」的破档。 -->
+  <QING_Traits.QING_EliteLoadoutDef MayRequire="Ludeon.RimWorld.Royalty">
     <defName>QING_EliteLoadout_Heavy</defName>
     <label>重装守备</label>
     <description>骑士装甲与电荷步枪组成的重装守备装备。</description>

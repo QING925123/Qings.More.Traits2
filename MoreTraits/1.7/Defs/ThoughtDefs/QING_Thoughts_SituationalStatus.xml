@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ============================================================================
+	     状态类情境心情
+	     ============================================================================
+	     本文件用上了 ThoughtDef 里两个此前一直空着的字段：
+
+	       · <hediff>      —— 心情档位跟着 Hediff 的 CurStageIndex 走
+	       · <mentalState> —— 精神崩溃期间才会出现的心情
+
+	     ============================================================================
+	     一、ThoughtWorker_Hediff 的映射规则（1.7 反编译实测）
+	     ============================================================================
+	     protected override ThoughtState CurrentStateInternal(Pawn p) {
+	         Hediff h = p.health.hediffSet.GetFirstHediffOfDef(def.hediff);
+	         if (h?.def.stages == null) return ThoughtState.Inactive;
+	         return ThoughtState.ActiveAtStage(Mathf.Min(h.CurStageIndex,
+	                                                    h.def.stages.Count - 1,
+	                                                    def.stages.Count - 1));
+	     }
+
+	     也就是说：**Hediff 到第几档，心情就取第几档**。
+	     所以 ThoughtDef 的 stages 数必须 ≥ 对应 HediffDef 的 stages 数，
+	     否则会被 min() 夹到最后一档——后果是后面几档心情全部都显示同一个标签。
+
+	     原版先例：Anomaly 的 BloodRage（Hediff 3 档 ↔ ThoughtDef 3 档）、
+	     JuggernautSerum、Core 的 Anesthetic，Biotech 的 PregnancyMood 系列。
+	     注意 <hediff> 单独写是**没用的**，必须配 workerClass=ThoughtWorker_Hediff，
+	     否则这个字段没有任何代码读它（实测 find_usages 只有这一个消费点）。
+
+	     ============================================================================
+	     二、ThoughtWorker_MentalState 的判定（1.7 反编译实测）
+	     ============================================================================
+	     protected override ThoughtState CurrentStateInternal(Pawn p) {
+	         return p.MentalStateDef == def.mentalState;
+	     }
+
+	     极简：只是**检测**当前是否处于该精神状态，**不会触发**精神崩溃本身。
+	     所以这个字段是安全的——原来把它列为「风险高」是误判，特此更正。
+	     原版 XML **零使用**这个字段，本文件是首次使用。
+
+	     同样必须配 workerClass=ThoughtWorker_MentalState。
+
+	     ============================================================================
+	     三、为什么还要写 requiredTraits
+	     ============================================================================
+	     理论上 Hediff / 精神状态已经限定了人群。但 Hediff 有可能通过其他途径获得
+	     （药物、伤口、其他 Mod），加 requiredTraits 是把「这条心情只属于这个特性」
+	     钉死，避免被意外的 Hediff 来源带出来。requiredTraits 内部是 OR 语义，
+	     这里单元素，无歧义。
+	     ============================================================================ -->
+
+	<!-- ========================================================== 一、Hediff 档位映射 ========================================================== -->
+
+	<!-- 胆小鬼（QING_DXG）：QING_Hediff_Coward 两档 —— 0 轻松脚步 / 1 腿软 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Hediff_Coward</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_Hediff_Coward</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_DXG</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>今天没什么可怕的</label>
+				<description>周围安安静静的，暂时不用担心什么。这样的时候就还好。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<li>
+				<label>腿在抖</label>
+				<description>心跳得太快了，站都站不稳。要是能躲起来就好了。</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 月影面纱（QING_YYMS）：QING_Hediff_MoonShadowVeil 两档 —— 0 日光倦怠 / 1 月纱祝福 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Hediff_MoonShadowVeil</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_Hediff_MoonShadowVeil</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_YYMS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>日头晃得睁不开眼</label>
+				<description>阳光太刺了，整个人都昏沉沉的，只想找块阴影待着。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+			<li>
+				<label>月光才是我的时辰</label>
+				<description>夜里的空气凉丝丝地贴着皮肤，这才是我该在的时候。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 曦光之冕（QING_XGZM）：QING_Hediff_CrownOfDawn 两档 —— 0 曦光祝福 / 1 精神倦怠 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Hediff_CrownOfDawn</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_Hediff_CrownOfDawn</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_XGZM</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>太阳落在我肩上</label>
+				<description>日光顺着脊背流下来，像有什么东西在身体里苏醒。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>夜实在太长了</label>
+				<description>太阳一落，力气就跟着一起走掉，熬到天亮太难受了。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 眷雨者（QING_JYZ）：QING_Hediff_RainyShower 两档 —— 0 干涸 / 1 润泽 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Hediff_RainyShower</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_Hediff_RainyShower</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_JYZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>空气干得发痒</label>
+				<description>几天没下雨了，皮肤紧得难受，喉咙里像塞了把沙。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>雨声正好</label>
+				<description>雨点砸在屋顶上的声音，比任何音乐都让人安心。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 寂灭之蚀（QING_JMZS，Biotech）：QING_AcidErosion 三档 —— 轻微 / 中度 / 重度 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_Hediff_AcidErosion</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_AcidErosion</hediff>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_JMZS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>皮肤上有点刺痛</label>
+				<description>像被细小的酸液溅到，刺刺的，还能忍。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+			<li>
+				<label>蚀得越来越深</label>
+				<description>能感觉到有什么东西在往里钻，痒得让人发疯。</description>
+				<baseMoodEffect>-4</baseMoodEffect>
+			</li>
+			<li>
+				<label>连骨头都在化</label>
+				<description>每一次呼吸都带着烧灼味。这具身体还剩多少是自己的？</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ========================================================== 二、精神状态检测 ========================================================== -->
+	<!-- 注意：MentalState 只有「在 / 不在」两态，所以这些条目只能有 1 档。 -->
+
+	<!-- 狂战士（QING_KZS）：处在狂暴状态时 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Mental_Berserk</defName>
+		<workerClass>ThoughtWorker_MentalState</workerClass>
+		<mentalState>Berserk</mentalState>
+		<requiredTraits>
+			<li>QING_KZS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>终于可以放手了</label>
+				<description>脑子里的那根弦断了，反而有种说不出的痛快。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 嗜杀（QING_SS，Biotech + Anomaly）：处在杀戮狂怒状态时 -->
+	<!-- MurderousRage 是 Anomaly 的 MentalStateDef，QING_SS 定义在 Biotech，两个 DLC 都要有 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Biotech,Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_Mental_MurderRage</defName>
+		<workerClass>ThoughtWorker_MentalState</workerClass>
+		<mentalState>MurderousRage</mentalState>
+		<requiredTraits>
+			<li>QING_SS</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>这才是该有的样子</label>
+				<description>世界终于安静了，只剩下呼吸和脚步声。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 胆小鬼（QING_DXG）：处在惊慌逃离状态时 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Mental_PanicFlee</defName>
+		<workerClass>ThoughtWorker_MentalState</workerClass>
+		<mentalState>PanicFlee</mentalState>
+		<requiredTraits>
+			<li>QING_DXG</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>跑就对了</label>
+				<description>不用硬撑，不用装勇敢。跑起来的时候反而踏实。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+</Defs>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ============================================================================
+	     组合 / 同伴类情境心情
+	     ============================================================================
+	     本文件与前几个心情文件的分工：
+	       · QING_Thoughts_Default.xml              —— 常驻型（AlwaysActive）
+	       · QING_Thoughts_Memory.xml               —— 记忆型（Thought_Memory）
+	       · QING_Thoughts_Situational.xml          —— 环境/状态型（原版 worker 复用）
+	       · QING_Thoughts_SituationalExtended.xml  —— 情境型扩展
+	       · QING_Thoughts_SituationalSocial.xml    —— 社交型（对某人）
+	       · QING_Thoughts_SituationalCombo.xml     —— ★ 本文件：组合身份 + 同类同伴计数
+
+	     ============================================================================
+	     为什么这些必须写 C#
+	     ============================================================================
+	     1. 原版 <requiredTraits> 是 OR 语义 —— ThoughtUtility.CanGetThought 里
+	        命中任意一个就 break 放行。所以「既是建筑师又是厨师」这种叠加身份，
+	        纯 XML 表达不出来，只能靠 ThoughtWorker_CombinedTraits（AND 语义）。
+	     2. 原版没有任何 worker 会去数「殖民地里有几个跟我同特性的人」，
+	        所以同伴计数只能靠 ThoughtWorker_TraitPeers。
+
+	     ============================================================================
+	     两个配套的配置扩展
+	     ============================================================================
+	       · QING_Traits.ThoughtExtension_CombinedTraits —— allOf（要让条件全部满足）
+	       · QING_Traits.ThoughtExtension_TraitPeers    —— trait + stageThresholds
+	     两者都实现了 ConfigErrors()，配置写错（特性 defName 打错、门槛没升序、
+	     档数多于 stages）会在加载期直接报红字，不会静默失效。
+
+	     ============================================================================
+	     平衡说明
+	     ============================================================================
+	     组合类 = 「双重身份奖励」：两个特性各给一份基础加成，组合再给一份额外心情。
+	     所以数值刻意压得比单一特性心情低（+4 ~ +6），避免叠乘失控。
+	     同伴类最多 +6（5 人以上的群居本能者），独狼类最多 -5。
+	     ============================================================================ -->
+
+	<!-- ========================================================== 组合身份（须全部拥有） ========================================================== -->
+
+	<!-- 既是建筑师（QING_JZS）又是厨师（QING_CS）：工地的熟手，营地里最受欢迎的人 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Combo_SkilledHands</defName>
+		<workerClass>QING_Traits.ThoughtWorker_CombinedTraits</workerClass>
+		<stages>
+			<li>
+				<label>熟手</label>
+				<description>既懂营造又懂庖厨，手上有活，心里就踏实。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_CombinedTraits">
+				<allOf>
+					<li>QING_JZS</li>
+					<li>QING_CS</li>
+				</allOf>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- 既嗜杀（QING_SS，Biotech）又是屠夫（QING_TF）：屠宰这件事对他是享受不是苦差 -->
+	<!-- QING_SS 属于 Biotech，整条条目做 DLC 门控，避免无 Biotech 时解析出空特性 -->
+	<ThoughtDef ParentName="QING_Base_Situational" MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_Combo_Butcher</defName>
+		<workerClass>QING_Traits.ThoughtWorker_CombinedTraits</workerClass>
+		<stages>
+			<li>
+				<label>屠戮成性</label>
+				<description>刀落下的那一刻，只觉得通体舒畅——这不是工作，是享受。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_CombinedTraits">
+				<allOf>
+					<li>QING_SS</li>
+					<li>QING_TF</li>
+				</allOf>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- 心态平和（QING_XTPH）+ 坚韧不拔（QING_JRBB）：两重定力叠加，什么都压不垮 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Combo_IronWill</defName>
+		<workerClass>QING_Traits.ThoughtWorker_CombinedTraits</workerClass>
+		<stages>
+			<li>
+				<label>钢铁意志</label>
+				<description>心是静的，骨头是硬的。天塌下来也不过如此。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_CombinedTraits">
+				<allOf>
+					<li>QING_XTPH</li>
+					<li>QING_JRBB</li>
+				</allOf>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- 悬壶济世（QING_XHJS，SSR）+ 灵巧手腕（QING_LQSW）：敢在枪林弹雨里做手术 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Combo_FieldSurgeon</defName>
+		<workerClass>QING_Traits.ThoughtWorker_CombinedTraits</workerClass>
+		<stages>
+			<li>
+				<label>战地医师</label>
+				<description>炮火还在响，手却一点不抖——这就是他站的位置。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_CombinedTraits">
+				<allOf>
+					<li>QING_XHJS</li>
+					<li>QING_LQSW</li>
+				</allOf>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- ========================================================== 同类同伴计数 ========================================================== -->
+	<!--
+		stageThresholds 语义：第 i 档需要「殖民地内同特性人数 ≥ stageThresholds[i]」。
+		countSelf=true 时把自己算进去，所以最小有效值是 1。
+		人数统计只数「已生成在地图上的自由殖民者」，远行队/囚犯/奴隶不计。
+	-->
+
+	<!-- 热络（QING_RL）：同类越多越热闹，2 人起步、4 人满档 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Peers_WarmCompany</defName>
+		<workerClass>QING_Traits.ThoughtWorker_TraitPeers</workerClass>
+		<stages>
+			<li>
+				<label>热络的同伴</label>
+				<description>营地里还有几个一样爱说话的人，日子就不算闷。</description>
+				<baseMoodEffect>3</baseMoodEffect>
+			</li>
+			<li>
+				<label>热闹得像过节</label>
+				<description>抬头低头都是熟人，笑声从这头传到那头。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_TraitPeers">
+				<trait>QING_RL</trait>
+				<countSelf>false</countSelf>
+				<stageThresholds>
+					<li>2</li>
+					<li>4</li>
+				</stageThresholds>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- 群居本能（QING_QJBN）：自己算一个，2/3/5 人三档。人越多越安心 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Peers_Fellowship</defName>
+		<workerClass>QING_Traits.ThoughtWorker_TraitPeers</workerClass>
+		<stages>
+			<li>
+				<label>有同伴在</label>
+				<description>至少不是一个人扛着这一切。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+			<li>
+				<label>同道中人</label>
+				<description>身边有几个想法一样的家伙，做什么都更有底气。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+			<li>
+				<label>人丁兴旺</label>
+				<description>走到哪儿都有人应声，这种感觉真好。</description>
+				<baseMoodEffect>6</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_TraitPeers">
+				<trait>QING_QJBN</trait>
+				<countSelf>true</countSelf>
+				<stageThresholds>
+					<li>2</li>
+					<li>3</li>
+					<li>5</li>
+				</stageThresholds>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+	<!-- 独狼（QING_DL）：同类扎堆反而烦。注意判定的是「其他独狼」的人数 -->
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_T_Peers_Crowded</defName>
+		<workerClass>QING_Traits.ThoughtWorker_TraitPeers</workerClass>
+		<stages>
+			<li>
+				<label>同类太多</label>
+				<description>怎么哪儿都是这种人？本来一个人待着挺好。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+			<li>
+				<label>挤得喘不过气</label>
+				<description>满营地都是跟我一样的孤僻鬼，反而谁都不想理谁。</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+		</stages>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_TraitPeers">
+				<trait>QING_DL</trait>
+				<countSelf>false</countSelf>
+				<stageThresholds>
+					<li>2</li>
+					<li>4</li>
+				</stageThresholds>
+			</li>
+		</modExtensions>
+	</ThoughtDef>
+
+</Defs>

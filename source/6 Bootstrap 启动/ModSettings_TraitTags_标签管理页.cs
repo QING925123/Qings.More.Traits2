@@ -385,6 +385,22 @@ namespace QING_Traits
             public string Label;
             public string PlainLabel;
             public string ModSource;
+
+            /// <summary>
+            /// 悬浮提示的惰性取值器（构建缓存时创建一次，之后每帧零分配）。
+            ///
+            /// 【为什么要有它】旧写法是 TooltipHandler.TipRegion(rect, GetDetailedTraitTip(def, data))，
+            /// 字符串在调用处就已经求值 —— 于是每帧每一条可见行都要现造一个临时 Pawn
+            /// （CreateTemporaryPawn 里还带全部 SkillRecord、HediffSet、Ideo、Genes……）外加 StringBuilder。
+            /// 改传委托后，只有鼠标真正停在那一行、tooltip 正在显示时才会求值。
+            /// </summary>
+            public Func<string> TipGetter;
+
+            /// <summary>
+            /// tooltip 在 TooltipHandler 里的稳定唯一 id。
+            /// 同一行跨帧必须一致，否则 activeTips 里会反复新建条目导致提示闪烁。
+            /// </summary>
+            public int TipId;
         }
 
         /// <summary>取全部 (特性 × 档位) 行，按几率降序、同几率按名字。</summary>
@@ -445,14 +461,26 @@ namespace QING_Traits
                 raw = def.defName;
             }
 
-            return new TagPickerEntry
+            TagPickerEntry entry = new()
             {
                 Def = def,
                 Data = data,
                 Label = raw,
                 PlainLabel = raw.StripTags(),
-                ModSource = modSource
+                ModSource = modSource,
+                // 提示文本走惰性委托：闭包在这里（构建期）创建一次，
+                // 之后每帧只是把同一个委托塞给 TooltipHandler，不再构造任何对象。
+                // data 为 null 时（没有 degreeDatas 的特性）回退到 def.description，
+                // 与旧版 DrawTraitTagAssignRow 的两分支行为一致。
+                TipGetter = () => data != null
+                    ? GetDetailedTraitTip(def, data)
+                    : (def.description ?? string.Empty),
+                // defName 的稳定哈希 + 档位：同一行跨帧恒定，同 def 的不同档位也不会撞。
+                // StableStringHash 是原版专为「跨运行稳定」提供的哈希，比 string.GetHashCode 靠谱。
+                TipId = GenText.StableStringHash(def.defName) * 31 + (data?.degree ?? int.MinValue),
             };
+
+            return entry;
         }
 
         /// <summary>排序比较器：刷新率从高到低，同几率按名字。</summary>
@@ -559,7 +587,10 @@ namespace QING_Traits
                 result.Add(entry);
             }
 
-            result.Sort(CompareEntriesByRefreshRate);
+            // 这里刻意不再 result.Sort(CompareEntriesByRefreshRate)：
+            // 源列表 cachedTagPickerEntries 在构建时就是按同一个比较器排好序的，
+            // 而筛选只是按原顺序取子集 —— 子集天然有序。
+            // 旧代码每帧白跑一遍 O(n log n) 排序，且每次比较都要进 GetCommonality 拼一次字符串键。
             return result;
         }
 
@@ -640,11 +671,13 @@ namespace QING_Traits
                 Widgets.Label(labelRect, entry.Label);
             }
 
-            // 细节 tooltip 用这一档自己的 degreeData，而不是 def.degreeDatas[0]
-            RimWorld.TraitDegreeData tipData = entry.Data;
-            if (tipData != null)
+            // 细节 tooltip 用这一档自己的 degreeData，而不是 def.degreeDatas[0]。
+            // 传 TipSignal（textGetter 重载）而不是字符串：求值推迟到「真的显示 tooltip」那一刻，
+            // 每帧的开销从「每可见行造一个临时 Pawn」降到「悬停那一行才造」。
+            // uniqueId 用行数据里预置的 TipId，保证同一行跨帧稳定。
+            if (entry.TipGetter != null)
             {
-                TooltipHandler.TipRegion(labelRect, GetDetailedTraitTip(def, tipData));
+                TooltipHandler.TipRegion(labelRect, new TipSignal(entry.TipGetter, entry.TipId));
             }
             else
             {

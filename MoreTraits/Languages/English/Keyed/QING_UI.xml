@@ -274,5 +274,7 @@
 	<QING_NearbyLivingThing_HasHostileTarget>Hostile target detected: {0}</QING_NearbyLivingThing_HasHostileTarget>
 	<QING_NearbyLivingThing_HasFriendlyTarget>Friendly target detected: {0}</QING_NearbyLivingThing_HasFriendlyTarget>
 	<QING_NearbyLivingThing_HasWildTarget>Wild animal detected: {0}</QING_NearbyLivingThing_HasWildTarget>
+	<!-- Mech panel: shown in the Energy column for mechanoids that have no energy need (Qing's "Built-in Power") -->
+	<QING_MechPanel_BuiltinPower>Built-in power</QING_MechPanel_BuiltinPower>
 
 </LanguageData>

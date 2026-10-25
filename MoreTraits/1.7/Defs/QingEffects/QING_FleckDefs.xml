@@ -35,7 +35,7 @@
                          也就是「原地缓慢自转」—— 这是纯 XML 做「法阵」的唯一手法。
     ⇒ 想让一个环自转，必须 Thrown + 速度 0 + rotationRate，三者缺一不可。
     ⇒ 反过来：Static 的环上写 speed / angle / fleckUsesAngleForVelocity / rotationRate 全是死参数。
-  · 本批次**未做**：GlowAnimated 序列帧（需横向图集贴图）、graphicData.color 染色
+  · **未做**：GlowAnimated 序列帧（需横向图集贴图）、graphicData.color 染色
     （颜色已烘进 PNG，再乘会偏色发黑）、randomGraphics（需同主题多图）。
     理由与配方见 1.7特效华丽化指南.md §3.5。
 -->
@@ -586,7 +586,7 @@
     <growthRate>1.00</growthRate>
   </FleckDef>
 
-  <!-- ========== 荒野祈灵：贴地仪式法阵（1.7 强化第一批次） ==========
+  <!-- ========== 荒野祈灵：贴地仪式法阵 ==========
        痛点：荒野祈灵前摇 3000 tick（50 秒），旧配置只有一颗 0.3 秒就散掉的 NatureRing，
        整个前摇期地面是空的，观感像「站着发呆 50 秒」。
        本 def 与 NatureRing 的分工：NatureRing 是「一次性荡开的爆环」（growthRate 0.50 外扩），
@@ -613,11 +613,11 @@
     <growthRate>0</growthRate>
   </FleckDef>
 
-  <!-- ========== 基因剥离：向心收缩环（1.7 强化第一批次） ==========
+  <!-- ========== 基因剥离：向心收缩环 ==========
        痛点：基因剥离 120 tick（2 秒）里 DNA 全向飞散，看不出「基因被抽走」的方向感。
        本 def 用 growthRate 取负值实现「向内塌缩」，配三个不同延迟的实例做同心收缩。
        shader 特意留在 MoteGlowPulse（项目已验证档），不启用 MoteMultiplyAddCircular：
-       后者需要 _DistortionTex 扭曲采样，换贴图后观感不可预判，留给第二批次单独验证。 -->
+       后者需要 _DistortionTex 扭曲采样，换贴图后观感不可预判，留待后续单独验证。 -->
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ContractRing</defName>
     <graphicData>
@@ -640,7 +640,7 @@
     <growthRate>-1.80</growthRate>
   </FleckDef>
 
-  <!-- ========== 极限超频：热浪扭曲（1.7 强化第一批次） ==========
+  <!-- ========== 极限超频：热浪扭曲 ==========
        原版配方来源：Core/Defs/Effects/Fleck_Visual.xml 的 Fleck_HeatDiffusion（第 782 行）。
        本 def 相对原版的改动：drawSize 从 9 格缩到 1.8 格、growthRate 从 1.25 提到 2.5、
        _Intensity 从 13 降到 8 —— 原版是「大火场」级别，用在单体机械体身上会糊满屏。
@@ -670,7 +670,7 @@
     <growthRate>2.50</growthRate>
   </FleckDef>
 
-  <!-- ========== 极限超频：收尾扭曲冲击波（1.7 强化第一批次） ==========
+  <!-- ========== 极限超频：收尾扭曲冲击波 ==========
        原版配方来源：Core/Defs/Effects/Fleck_Visual.xml 的 ShockwaveFast（第 1090 行）。
        这是全项目第一个「屏幕空间扭曲」粒子 —— 贴图是纯黑 Things/Mote/Black，
        画面完全由 shader 采样 _DistortionTex 产生，因此不存在「贴图边框」问题。
@@ -1457,7 +1457,7 @@
        MoteLow 的 y 值紧贴地面，9 格大的 quad 会与地板深度冲突，
        表现为「整片雾 + 硬边框」。两者都低于 Pawn，小人依然踩在法阵之上。
        自转速度不写在 FleckDef 上，而是写在 Effecter 的 ＜rotationRate＞ 里；
-       本批次已弃用全部 UV 流动 shader（MoteGlowCircularScrolling 缺 _MaskTex 会刷白雾）。
+       已弃用全部 UV 流动 shader（MoteGlowCircularScrolling 缺 _MaskTex 会刷白雾）。
        ============================================================ -->
 
   <!-- L1 外环：符文大环，顺时针慢转（26°/s ≈ 13.8 秒一圈），UV 反向流动 = 能量逆流 -->

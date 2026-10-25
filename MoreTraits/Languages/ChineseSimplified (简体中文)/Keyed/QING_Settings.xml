@@ -241,6 +241,8 @@
 	<QING_Settings_UI_ShowCompatTags_Tooltip>在特性描述末尾显示「解锁于：某 DLC / 联动 Mod」标签，用于标明该特性所需的扩展内容</QING_Settings_UI_ShowCompatTags_Tooltip>
 	<QING_Settings_UI_ShowTraitPoolTags>显示特性池标签</QING_Settings_UI_ShowTraitPoolTags>
 	<QING_Settings_UI_ShowTraitPoolTags_Tooltip>在特性的悬停提示末尾显示「特性池：人格、战斗……」这一行。标签由内置标签与你自建的标签共同决定；关掉只是不显示，不影响任何抽取逻辑</QING_Settings_UI_ShowTraitPoolTags_Tooltip>
+	<QING_Settings_UI_ExcludeExperienceTraits>成长时排除「阅历」特性</QING_Settings_UI_ExcludeExperienceTraits>
+	<QING_Settings_UI_ExcludeExperienceTraits_Tooltip>打上「阅历」标签的特性需要一段人生经历才成立（帝国通缉犯、血腥宽恕、血肉裂变……），出现在儿童成长时刻的三选一里很出戏。开启后会自动剔除它们，并从剩余特性里补足候选数量。原版成长时刻的权重不认本页的刷新率设置，所以只调刷新率是挡不住的</QING_Settings_UI_ExcludeExperienceTraits_Tooltip>
 	<QING_Settings_UI_Animations>界面动画</QING_Settings_UI_Animations>
 	<QING_Settings_UI_Animations_Desc>开启后，设置界面会带扫描线、呼吸光、开关滑行、数值跳动等动效（快捷键 Ctrl+Shift+T 可随时切换）。默认关闭：这些动效只是装饰，关闭时界面响应更快，也不会让容易晕动的玩家不适。</QING_Settings_UI_Animations_Desc>
 	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情、禁用工作、免疫健康状态、互斥特性和技能遗忘速度信息</QING_Settings_UI_Info>

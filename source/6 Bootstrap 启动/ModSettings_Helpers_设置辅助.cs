@@ -34,7 +34,7 @@ namespace QING_Traits
         /// </summary>
         /// <param name="input">输入文本</param>
         /// <returns>格式化后的文本</returns>
-        private string FormatDescription(string input)
+        private static string FormatDescription(string input)
         {
             if (string.IsNullOrEmpty(input)) return "";
             return input.Replace("{PAWN_nameDef}", "QING_Placeholder_PawnNameDef".Translate())
@@ -53,7 +53,13 @@ namespace QING_Traits
         /// <param name="def">特性定义</param>
         /// <param name="data">特性等级数据</param>
         /// <returns>特性提示文本</returns>
-        private string GetDetailedTraitTip(TraitDef def, TraitDegreeData data)
+        /// <remarks>
+        /// 【为什么是 static】标签管理页把 tooltip 求值包进 Func&lt;string&gt; 缓存到行数据里，
+        /// 而那个行数据是静态缓存的 —— 静态上下文创建委托必须调用静态方法。
+        /// 本方法及下面四个被它调用的辅助方法都不读任何实例字段（只读静态 Settings 与 DefDatabase），
+        /// 因此整个链路可以安全降为 static。
+        /// </remarks>
+        private static string GetDetailedTraitTip(TraitDef def, TraitDegreeData data)
         {
             try
             {
@@ -150,7 +156,7 @@ namespace QING_Traits
         /// 创建一个临时的pawn对象，用于解析PAWN占位符
         /// </summary>
         /// <returns>临时pawn对象</returns>
-        private Pawn CreateTemporaryPawn()
+        private static Pawn CreateTemporaryPawn()
         {
             // 创建一个临时的pawn对象
             Pawn pawn = new()
@@ -217,7 +223,7 @@ namespace QING_Traits
         /// <param name="def">特性定义</param>
         /// <param name="data">特性等级数据</param>
         /// <returns>回退描述文本</returns>
-        private string BuildFallbackDescription(TraitDef def, TraitDegreeData data)
+        private static string BuildFallbackDescription(TraitDef def, TraitDegreeData data)
         {
             System.Text.StringBuilder sb = new();
 
@@ -362,7 +368,7 @@ namespace QING_Traits
         /// </summary>
         /// <param name="traitDef">特性定义</param>
         /// <returns>特性标签</returns>
-        private string GetTraitLabel(TraitDef traitDef)
+        private static string GetTraitLabel(TraitDef traitDef)
         {
             if (traitDef == null)
                 return "";

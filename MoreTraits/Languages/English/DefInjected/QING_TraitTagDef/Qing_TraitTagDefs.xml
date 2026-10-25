@@ -43,4 +43,8 @@
 	<QING_TraitTag_Industrial.label>Industrial</QING_TraitTag_Industrial.label>
 	<!-- EN: 离开电气、机械、化学合成、基因工程或仿生义体就立不住的特性。 -->
 	<QING_TraitTag_Industrial.description>Traits that cannot stand without electricity, machinery, chemical synthesis, genetic engineering or bionic implants. Filter by this tag in the trait list if you play a tribal or medieval colony.</QING_TraitTag_Industrial.description>
+	<!-- EN: 阅历 -->
+	<QING_TraitTag_Experience.label>Experience</QING_TraitTag_Experience.label>
+	<!-- EN: 需要一段人生经历才成立的特性：职业、头衔、创伤、改造、异象遭遇。儿童不该凭空拥有。 -->
+	<QING_TraitTag_Experience.description>Traits that only make sense after a lived history: careers, titles, traumas, transformations, anomaly encounters. Excluded from childhood growth moments by default.</QING_TraitTag_Experience.description>
 </LanguageData>

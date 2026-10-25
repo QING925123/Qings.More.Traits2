@@ -5,7 +5,7 @@
   音频文件位置：MoreTraits\Sounds\QING\*.wav（根目录共享，两个版本目录都能用）
   clipPath 相对 Sounds 目录、不写扩展名 —— 这是 1.7 里 ContentFinder<AudioClip> 的查找规则。
 
-  ★ 当前批次：晶化护盾（QING_CrystalShield）主题
+  ★ 音效主题：晶化护盾（QING_CrystalShield）
 -->
 <Defs>
 

@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     ThoughtDef 英文翻译（DefInjected 机制）
+	     对应 Def 文件：MoreTraits\1.7\Defs\ThoughtDefs\QING_Thoughts_SituationalStatus.xml
+	     （Hediff 档位映射 + 精神状态检测）条目。
+	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 每一次呼吸都带着烧灼味。这具身体还剩多少是自己的？ -->
+	<QING_T_Hediff_AcidErosion.stages.2.description>Every breath tastes of scorching. How much of this body is still mine?</QING_T_Hediff_AcidErosion.stages.2.description>
+	<!-- EN: 连骨头都在化 -->
+	<QING_T_Hediff_AcidErosion.stages.2.label>Even the Bones Are Dissolving</QING_T_Hediff_AcidErosion.stages.2.label>
+	<!-- EN: 能感觉到有什么东西在往里钻，痒得让人发疯。 -->
+	<QING_T_Hediff_AcidErosion.stages.1.description>Something is burrowing inward. The itch is maddening.</QING_T_Hediff_AcidErosion.stages.1.description>
+	<!-- EN: 蚀得越来越深 -->
+	<QING_T_Hediff_AcidErosion.stages.1.label>Eating Deeper</QING_T_Hediff_AcidErosion.stages.1.label>
+	<!-- EN: 像被细小的酸液溅到，刺刺的，还能忍。 -->
+	<QING_T_Hediff_AcidErosion.stages.0.description>Like a splash of fine acid. Sharp, but bearable.</QING_T_Hediff_AcidErosion.stages.0.description>
+	<!-- EN: 皮肤上有点刺痛 -->
+	<QING_T_Hediff_AcidErosion.stages.0.label>A Prickling on the Skin</QING_T_Hediff_AcidErosion.stages.0.label>
+
+	<!-- EN: 心跳得太快了，站都站不稳。要是能躲起来就好了。 -->
+	<QING_T_Hediff_Coward.stages.1.description>My heart is pounding too fast to stand straight. If only I could hide.</QING_T_Hediff_Coward.stages.1.description>
+	<!-- EN: 腿在抖 -->
+	<QING_T_Hediff_Coward.stages.1.label>Legs Shaking</QING_T_Hediff_Coward.stages.1.label>
+	<!-- EN: 周围安安静静的，暂时不用担心什么。这样的时候就还好。 -->
+	<QING_T_Hediff_Coward.stages.0.description>It is quiet around here. Nothing to worry about, for now. Times like this are fine.</QING_T_Hediff_Coward.stages.0.description>
+	<!-- EN: 今天没什么可怕的 -->
+	<QING_T_Hediff_Coward.stages.0.label>Nothing to Fear Today</QING_T_Hediff_Coward.stages.0.label>
+
+	<!-- EN: 太阳一落，力气就跟着一起走掉，熬到天亮太难受了。 -->
+	<QING_T_Hediff_CrownOfDawn.stages.1.description>When the sun sets, my strength goes with it. Waiting for dawn is agony.</QING_T_Hediff_CrownOfDawn.stages.1.description>
+	<!-- EN: 夜实在太长了 -->
+	<QING_T_Hediff_CrownOfDawn.stages.1.label>The Night Is Too Long</QING_T_Hediff_CrownOfDawn.stages.1.label>
+	<!-- EN: 日光顺着脊背流下来，像有什么东西在身体里苏醒。 -->
+	<QING_T_Hediff_CrownOfDawn.stages.0.description>Sunlight runs down my spine, as if something inside is waking up.</QING_T_Hediff_CrownOfDawn.stages.0.description>
+	<!-- EN: 太阳落在我肩上 -->
+	<QING_T_Hediff_CrownOfDawn.stages.0.label>The Sun Rests on My Shoulders</QING_T_Hediff_CrownOfDawn.stages.0.label>
+
+	<!-- EN: 夜里的空气凉丝丝地贴着皮肤，这才是我该在的时候。 -->
+	<QING_T_Hediff_MoonShadowVeil.stages.1.description>The night air clings cool to my skin. This is when I belong.</QING_T_Hediff_MoonShadowVeil.stages.1.description>
+	<!-- EN: 月光才是我的时辰 -->
+	<QING_T_Hediff_MoonShadowVeil.stages.1.label>Moonlight Is My Hour</QING_T_Hediff_MoonShadowVeil.stages.1.label>
+	<!-- EN: 阳光太刺了，整个人都昏沉沉的，只想找块阴影待着。 -->
+	<QING_T_Hediff_MoonShadowVeil.stages.0.description>The light is too harsh. My head is heavy and I only want a patch of shade.</QING_T_Hediff_MoonShadowVeil.stages.0.description>
+	<!-- EN: 日头晃得睁不开眼 -->
+	<QING_T_Hediff_MoonShadowVeil.stages.0.label>The Sun Is Blinding</QING_T_Hediff_MoonShadowVeil.stages.0.label>
+
+	<!-- EN: 雨点砸在屋顶上的声音，比任何音乐都让人安心。 -->
+	<QING_T_Hediff_RainyShower.stages.1.description>The drumming of rain on the roof is more soothing than any music.</QING_T_Hediff_RainyShower.stages.1.description>
+	<!-- EN: 雨声正好 -->
+	<QING_T_Hediff_RainyShower.stages.1.label>The Rain Sounds Right</QING_T_Hediff_RainyShower.stages.1.label>
+	<!-- EN: 几天没下雨了，皮肤紧得难受，喉咙里像塞了把沙。 -->
+	<QING_T_Hediff_RainyShower.stages.0.description>Days without rain. My skin feels tight and there is sand in my throat.</QING_T_Hediff_RainyShower.stages.0.description>
+	<!-- EN: 空气干得发痒 -->
+	<QING_T_Hediff_RainyShower.stages.0.label>The Air Itches With Dryness</QING_T_Hediff_RainyShower.stages.0.label>
+
+	<!-- EN: 脑子里的那根弦断了，反而有种说不出的痛快。 -->
+	<QING_T_Mental_Berserk.stages.0.description>Something in my head finally snapped, and the relief is beyond words.</QING_T_Mental_Berserk.stages.0.description>
+	<!-- EN: 终于可以放手了 -->
+	<QING_T_Mental_Berserk.stages.0.label>Finally Let Loose</QING_T_Mental_Berserk.stages.0.label>
+
+	<!-- EN: 世界终于安静了，只剩下呼吸和脚步声。 -->
+	<QING_T_Mental_MurderRage.stages.0.description>The world is quiet at last. Only breathing and footsteps remain.</QING_T_Mental_MurderRage.stages.0.description>
+	<!-- EN: 这才是该有的样子 -->
+	<QING_T_Mental_MurderRage.stages.0.label>This Is How It Should Be</QING_T_Mental_MurderRage.stages.0.label>
+
+	<!-- EN: 不用硬撑，不用装勇敢。跑起来的时候反而踏实。 -->
+	<QING_T_Mental_PanicFlee.stages.0.description>No need to hold on, no need to pretend bravery. Running feels steadier.</QING_T_Mental_PanicFlee.stages.0.description>
+	<!-- EN: 跑就对了 -->
+	<QING_T_Mental_PanicFlee.stages.0.label>Running Is the Right Answer</QING_T_Mental_PanicFlee.stages.0.label>
+
+</LanguageData>

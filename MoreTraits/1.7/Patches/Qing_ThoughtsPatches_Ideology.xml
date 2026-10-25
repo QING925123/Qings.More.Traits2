@@ -1,39 +1,599 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<Patch>
+<Patch MayRequire="Ludeon.RimWorld.Ideology">
 	<!--
 忽视特性：nullifyingTraits
 需求特性：requiredTraits
 -->
 	<!--=============================================================== 文化dlc ===============================================================-->
 	<!--=============================================================== Thoughts_IdeoBuilding ===============================================================-->
-	
-	
+	<!-- IdeoBuildingDisrespected 圣物建筑被亵渎：无信者 / 寡信 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingDisrespected"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingDisrespected"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WXZ</li>
+				<!-- 无信者 -->
+				<li>QING_GX</li>
+				<!-- 寡信 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingDisrespected"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WXZ</li>
+					<!-- 无信者 -->
+					<li>QING_GX</li>
+					<!-- 寡信 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- IdeoBuildingMissing 圣物建筑缺失：无信者 / 寡信 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingMissing"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingMissing"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WXZ</li>
+				<!-- 无信者 -->
+				<li>QING_GX</li>
+				<!-- 寡信 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "IdeoBuildingMissing"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WXZ</li>
+					<!-- 无信者 -->
+					<li>QING_GX</li>
+					<!-- 寡信 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
 	<!--=============================================================== Thoughts_IdeoRaiding ===============================================================-->
 	<!--=============================================================== Thoughts_IdeoRole ===============================================================-->
-	
 	<!--=============================================================== Thoughts_Memory_Misc ===============================================================-->
-	
+	<!-- WasEnslaved 曾被奴役：膝行曳尾 无视被奴役的记忆 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "WasEnslaved"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "WasEnslaved"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_XXYW</li>
+				<!-- 膝行曳尾 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "WasEnslaved"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_XXYW</li>
+					<!-- 膝行曳尾 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- SleptInRoomWithSlave 与奴隶同睡一室：奴隶主 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "SleptInRoomWithSlave"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "SleptInRoomWithSlave"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_NLZ</li>
+				<!-- 奴隶主 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "SleptInRoomWithSlave"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_NLZ</li>
+					<!-- 奴隶主 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
 	<!--=============================================================== Thoughts_Memory_Social ===============================================================-->
 	<!--=============================================================== Thoughts_Memory_Terror ===============================================================-->
+	<!-- ObservedTerror 目睹恐怖：无情 / 不通情理 / 幸灾乐祸 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "ObservedTerror"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedTerror"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+				<li>QING_BTQL</li>
+				<!-- 不通情理 -->
+				<li>QING_XZLH</li>
+				<!-- 幸灾乐祸 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedTerror"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+					<li>QING_BTQL</li>
+					<!-- 不通情理 -->
+					<li>QING_XZLH</li>
+					<!-- 幸灾乐祸 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- ObservedGibbetCage 目睹囚笼示众：无情 / 不通情理 / 幸灾乐祸 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "ObservedGibbetCage"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedGibbetCage"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+				<li>QING_BTQL</li>
+				<!-- 不通情理 -->
+				<li>QING_XZLH</li>
+				<!-- 幸灾乐祸 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedGibbetCage"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+					<li>QING_BTQL</li>
+					<!-- 不通情理 -->
+					<li>QING_XZLH</li>
+					<!-- 幸灾乐祸 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- ObservedSkullspike 目睹骷髅尖桩：无情 / 不通情理 / 幸灾乐祸 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "ObservedSkullspike"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedSkullspike"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+				<li>QING_BTQL</li>
+				<!-- 不通情理 -->
+				<li>QING_XZLH</li>
+				<!-- 幸灾乐祸 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "ObservedSkullspike"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+					<li>QING_BTQL</li>
+					<!-- 不通情理 -->
+					<li>QING_XZLH</li>
+					<!-- 幸灾乐祸 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
 	<!--=============================================================== Thoughts_Ritual ===============================================================-->
 	<!--=============================================================== Thoughts_Ritual_Quality ===============================================================-->
+	<!-- TerribleParty 糟糕的派对：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleParty"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleParty"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleParty"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringParty 无聊的派对：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringParty"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringParty"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringParty"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleFuneral 糟糕的葬礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleFuneral"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleFuneral"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleFuneral"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- LacklusterFuneral 平淡的葬礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "LacklusterFuneral"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "LacklusterFuneral"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "LacklusterFuneral"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleFestival 糟糕的节庆：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleFestival"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleFestival"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleFestival"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringFestival 无聊的节庆：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringFestival"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringFestival"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringFestival"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleSacrifice 糟糕的献祭：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleSacrifice"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleSacrifice"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleSacrifice"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringSacrifice 无聊的献祭：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringSacrifice"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringSacrifice"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringSacrifice"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleSkyLanterns 糟糕的放天灯：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleSkyLanterns"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleSkyLanterns"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleSkyLanterns"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- UnimpressiveSkyLanterns 平庸的放天灯：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "UnimpressiveSkyLanterns"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "UnimpressiveSkyLanterns"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "UnimpressiveSkyLanterns"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleScarification 糟糕的割痕礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleScarification"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleScarification"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleScarification"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringScarification 无聊的割痕礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringScarification"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringScarification"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringScarification"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleBlinding 糟糕的致盲礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleBlinding"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleBlinding"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleBlinding"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringBlinding 无聊的致盲礼：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringBlinding"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringBlinding"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringBlinding"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- TerribleDuel 糟糕的决斗：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "TerribleDuel"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleDuel"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "TerribleDuel"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- BoringDuel 无聊的决斗：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "BoringDuel"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringDuel"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "BoringDuel"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- AwkwardExecution 尴尬的处决：玩世不恭 / 无情 无视该负面心情 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThoughtDef[defName = "AwkwardExecution"]/nullifyingTraits</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "AwkwardExecution"]/nullifyingTraits</xpath>
+			<value>
+				<li>QING_WSBG</li>
+				<!-- 玩世不恭 -->
+				<li>QING_WQ</li>
+				<!-- 无情 -->
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThoughtDef[defName = "AwkwardExecution"]</xpath>
+			<value>
+				<nullifyingTraits>
+					<li>QING_WSBG</li>
+					<!-- 玩世不恭 -->
+					<li>QING_WQ</li>
+					<!-- 无情 -->
+				</nullifyingTraits>
+			</value>
+		</nomatch>
+	</Operation>
 	<!--=============================================================== Thoughts_Situation_Social ===============================================================-->
 	<!--=============================================================== Thoughts_Situation_Special ===============================================================-->
-	
 	<!--=============================================================== Thoughts_Situational ===============================================================-->
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 </Patch>
-	
-	
-	

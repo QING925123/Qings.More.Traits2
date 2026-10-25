@@ -477,6 +477,16 @@ namespace QING_Traits
     ///   32×32、四角各切 8px 斜边、九宫格 border = 8。
     ///   自带内容：外沿 1px 暗边 / 内侧 1px 高光（顶左亮、底右暗）/ 深蓝黑底 / 顶部竖向渐变。
     /// </summary>
+    /// <remarks>
+    /// 本类的 <c>panelTech</c> 是**惰性加载**（首次访问 getter 时才走 ContentFinder，且只在 OnGUI 主线程），
+    /// 不存在静态构造期间加载贴图的风险。这里标 <see cref="StaticConstructorOnStartup"/> 的唯一目的，
+    /// 是消除原版 <c>Verse.StaticConstructorOnStartupUtility.ReportProbablyMissingAttributes</c> 的启发式误报：
+    /// 该检测只看「静态字段的类型是否 Texture/Material/Shader/Graphic/GameObject」，
+    /// 不看字段的实际加载时机，因此会点名本类和 QingMailTextures（全工程只有这两处漏标）。
+    /// 标上之后原版会在所有 Def 加载完成后主线程 RunClassConstructor 跑一遍静态初始化——
+    /// 本类静态字段初值全为 null / false，不产生任何贴图申请，安全。
+    /// </remarks>
+    [StaticConstructorOnStartup]
     public static class QingUITextures
     {
         /// <summary>九宫格边框尺寸（贴图四角斜切的像素数，两者必须一致）</summary>

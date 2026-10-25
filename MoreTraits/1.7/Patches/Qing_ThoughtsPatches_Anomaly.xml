@@ -529,6 +529,22 @@
 				</nomatch>
 			</li>
 
+			<!--++++++++++++++++++++++++++++++++++++++++++++++++ 虚空迷恋：requiredTraits 追加 ++++++++++++++++++++++++++++++++++++++++++++++++-->
+			<!-- 该心情原版自带 requiredTraits=[VoidFascination]，此处为追加而非替换。
+			     RimWorld 1.7 的 requiredTraits 判定是「列表内任一特性满足即通过」，
+			     因此原版 VoidFascination 特质拥有者不受影响，只是多了三类虚空系特性也能获得。 -->
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThoughtDef[defName = "VoidFascination"]/requiredTraits</xpath>
+				<value>
+					<li>QING_XTTQ</li>
+					<!-- 虚天同契 -->
+					<li>QING_JJWK</li>
+					<!-- 禁忌文库 -->
+					<li>QING_XDED</li>
+					<!-- 亵渎恩典 -->
+				</value>
+			</li>
+
 		</operations>
 	</Operation>
 </Patch>

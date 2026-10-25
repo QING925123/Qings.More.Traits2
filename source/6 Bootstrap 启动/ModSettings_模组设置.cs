@@ -145,6 +145,18 @@ namespace QING_Traits
         public bool ShowTraitPoolTags = true;
 
         /// <summary>
+        /// 儿童成长时刻是否排除「阅历」标签特性（默认开启）。
+        /// </summary>
+        /// <remarks>
+        /// 原版成长时刻的候选权重取 TraitDef 自身的 commonality，
+        /// 不受本 Mod 刷新率设置影响 —— 所以只调刷新率挡不住
+        /// 「帝国通缉犯」这类需要人生履历才成立的特性出现在十岁小孩的三选一里。
+        /// 开这个开关后，打了「阅历」标签的特性会被从成长候选里剔除并补足数量。
+        /// 关掉它 = 完全按原版行为走（想要纯粹原版体验的玩家用得上）。
+        /// </remarks>
+        public bool ExcludeExperienceTraitsFromGrowth = true;
+
+        /// <summary>
         /// 设置界面动效开关（默认关闭）。
         /// 控制扫描线、呼吸光、开关拇指滑行、数值脉冲这些纯装饰效果。
         /// 默认关是有意的：动效只是调味，不该让"快速改个设置"变成要等它演完。
@@ -224,6 +236,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref traitSortMode, "traitSortMode", TraitSortMode.None);
             Scribe_Values.Look(ref ShowTraitCompatTags, "ShowTraitCompatTags", true);
             Scribe_Values.Look(ref ShowTraitPoolTags, "ShowTraitPoolTags", true);
+            Scribe_Values.Look(ref ExcludeExperienceTraitsFromGrowth, "ExcludeExperienceTraitsFromGrowth", true);
             Scribe_Values.Look(ref EnableUIAnimations, "EnableUIAnimations", false);
 
             // 染色覆盖设置序列化

@@ -63,7 +63,479 @@
 		<stages>
 			<li>
 				<label>阳光般的存在</label>
-				<description>{0}就像小太阳一样温暖...{1}忍不住想靠近TA...</description>
+				<description>TA 就像小太阳一样温暖，让人忍不住想靠近。</description>
+				<baseOpinionOffset>8</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ==================================================== 通用社交看法 - 按「对方身上的特性」触发 ==================================================== -->
+	<!--
+		以下 20 条共用同一个 worker：QING_Traits.ThoughtWorker_SocialByTrait
+		判定条件写在 modExtensions 里（ThoughtExtension_ObservedTraits），
+		含义：对方拥有 traits 里的任意一个 → 命中第 0 档。
+
+		三条纪律：
+		1. 「我自己必须是什么特性」用本 Def 的 <requiredTraits>，worker 里不再判；
+		2. 数值用 baseOpinionOffset（影响对他人的看法），不是 baseMoodEffect；
+		3. label / description 内部只使用 {PAWN} 或不写占位符 ——
+		   因为 Def 一旦挂了 workerClass，Thought.Description 会走
+		   Worker.PostProcessDescription(pawn, ...)，它拿不到 otherPawn，
+		   所以 {OTHERPAWN} 不会被替换。要点名对方请改用 <labelSocial>。
+	-->
+
+	<!-- ① 被吸引：音乐共鸣 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Royalty">
+		<defName>QING_T_Social_SoothingVoice</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_YYGM</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>说话真好听</label>
+				<description>跟这人聊天是种享受，光听声音就让人放松下来。</description>
+				<baseOpinionOffset>4</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ② 被吸引：热心肠 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_WarmPresence</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_RXC</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>跟他待着踏实</label>
+				<description>这人总是愿意搭把手，跟这样的人共事心里有底。</description>
+				<baseOpinionOffset>4</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ③ 被吸引：刚毅 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_SteadyHand</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_GY</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>这人不慌</label>
+				<description>出了事他脸上一点波澜都没有，看着就让人安心。</description>
+				<baseOpinionOffset>3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ④ 被吸引：嗜读者 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowReader</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_SDZ</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>能聊到一块儿去</label>
+				<description>难得碰上个也爱读书的，随便扯两句都觉得有意思。</description>
+				<baseOpinionOffset>3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑤ 被吸引：心态平和 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_CalmBreeze</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_XTPH</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>跟他在一起不容易生气</label>
+				<description>这人脾气太好了，跟他待久了连火气都淡了。</description>
+				<baseOpinionOffset>2</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑥ 被排斥：嗜杀 -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>QING_T_Social_GrimAura</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_SS</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>他让人心里发毛</label>
+				<description>这人眼里有某种东西，我不太想跟他单独待在一个屋。</description>
+				<baseOpinionOffset>-6</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑦ 被排斥：屠夫 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_Bloodstained</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_TF</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>手上都是血</label>
+				<description>谁都知道他干活是什么样子。那股味道，洗不掉。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑧ 被排斥：破坏狂 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_Reckless</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_PHK</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>迟早把家拆了</label>
+				<description>他碰过的东西总是坏的。这种人还是离我远点。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑨ 被排斥：不修边幅三人组 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_Unwashed</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_QSGM</li>
+					<li>QING_BXBF</li>
+					<li>QING_CWNG</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>离我远点</label>
+				<description>我不想知道他身上那是什么味道。</description>
+				<baseOpinionOffset>-4</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑩ 被排斥：目不识字 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_Unreadable</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_MBSD</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>话都说不明白</label>
+				<description>跟他解释点事情要费半天劲，说不到一块儿去。</description>
+				<baseOpinionOffset>-4</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑪ 被排斥：毒舌 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_CruelWords</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_DS</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>这张嘴真伤人</label>
+				<description>跟他说一句话能被噎回去三句，谁受得了。</description>
+				<baseOpinionOffset>-5</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑫ 被排斥：不像活人（同类不觉得可怕，故 nullify） -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_Social_Uncanny</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<nullifyingTraits>
+			<li>QING_LTH</li>
+			<li>QING_SBZQ</li>
+		</nullifyingTraits>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_LTH</li>
+					<li>QING_SBZQ</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>他不太像个活人</label>
+				<description>说不上哪里不对，就是望着他久了会起鸡皮疙瘩。</description>
+				<baseOpinionOffset>-7</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑬ 同类共鸣：厨师 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowCook</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_CS</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>同行</label>
+				<description>灶台前站着的都是自己人。</description>
+				<baseOpinionOffset>3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑭ 同类共鸣：矿工 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowMiner</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_KG</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>同行</label>
+				<description>一起下过井的人，不用多解释。</description>
+				<baseOpinionOffset>3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑮ 同类共鸣：建筑师 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowBuilder</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_JZS</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>同行</label>
+				<description>看得出对方砌的墙有几分成色。</description>
+				<baseOpinionOffset>2</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑯ 同类共鸣：赤膊上阵 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowBareChest</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_CBSZ</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>都不爱穿衣服</label>
+				<description>这人跟我一支队伍里，起码没人会念叨我那件破衬衫。</description>
+				<baseOpinionOffset>3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑰ 同类共鸣：玩世不恭 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_FellowMadman</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_WSBG</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>都是疯子</label>
+				<description>会在这种地方还笑得出来的人，只有他和我。</description>
+				<baseOpinionOffset>2</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑱ 同类相惜：灵体化 / 尸变之躯（只有同类才有这份亲近） -->
+	<ThoughtDef MayRequire="Ludeon.RimWorld.Anomaly">
+		<defName>QING_T_Social_FellowDead</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_LTH</li>
+			<li>QING_SBZQ</li>
+		</requiredTraits>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_LTH</li>
+					<li>QING_SBZQ</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>同类相惜</label>
+				<description>活人不会懂的那种东西，他也懂。</description>
+				<baseOpinionOffset>4</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑲ 鄙视链：智力超群看低不会走路 / 目不识字的人 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_LookDownOn</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<requiredTraits>
+			<li>QING_ZLCQ</li>
+		</requiredTraits>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_XXYW</li>
+					<li>QING_MBSD</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>这种货色</label>
+				<description>跟这种人说话，脑子都要跟着变钝。</description>
+				<baseOpinionOffset>-3</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ⑳ 被排斥：病娇的注视 -->
+	<ThoughtDef>
+		<defName>QING_T_Social_ObsessiveGlare</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits>
+					<li>QING_BJ</li>
+				</traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>他在盯着我</label>
+				<description>不管我转到哪个方向，抬头总能对上那双眼睛。</description>
+				<baseOpinionOffset>-8</baseOpinionOffset>
 			</li>
 		</stages>
 	</ThoughtDef>
