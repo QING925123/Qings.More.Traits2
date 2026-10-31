@@ -80,9 +80,6 @@ namespace QING_Traits
         /// <summary>读档用的临时值列表（与 marksWorkingKeys 成对；理由见上）</summary>
         private List<PawnMarkData> marksWorkingValues;
 
-        /// <summary>上次惰性清理的 tick</summary>
-        private int lastCleanupTick = -9999;
-
         /// <summary>
         /// 带 Game 参数的构造函数 —— **框架实例化入口，绝不能删**。
         ///
@@ -353,19 +350,21 @@ namespace QING_Traits
             PruneInvalid();
         }
 
-        /// <summary>每 tick 调用；只在间隔到达时做一次轻量清理，本身不做全图扫描</summary>
-        public override void GameComponentTick()
+        /// <summary>
+        /// 统一 Tick 调度器入口（由 GameComponent_UnifiedTickScheduler 的 2000t 频段调用）。
+        ///
+        /// 【改动理由】原先重写 GameComponentTick()，每 tick 都要做一次
+        /// 「GenTicks.TicksGame - lastCleanupTick &lt; CleanupIntervalTicks」的减法比较才返回，
+        /// 而真正干活的 PruneInvalid() 每 2000t 才跑一次。
+        /// 改成按 2000t 精确调度后，tick 路径上不再有任何比较开销，清理节奏不变。
+        ///
+        /// 同时删除了 lastCleanupTick 字段：改由调度器计时后它不再被任何代码读写，
+        /// 保留会触发 CS0169（field is never used）警告，破坏项目「0 警告」的编译基线。
+        /// 该字段本来就不进存档（ExposeData 只存 marks），删除不会影响老存档。
+        /// </summary>
+        public static void DoTick()
         {
-            base.GameComponentTick();
-
-            int now = GenTicks.TicksGame;
-            if (now - lastCleanupTick < CleanupIntervalTicks)
-            {
-                return;
-            }
-
-            lastCleanupTick = now;
-            PruneInvalid();
+            Current.Game?.GetComponent<GameComponent_PawnMark>()?.PruneInvalid();
         }
 
         #endregion

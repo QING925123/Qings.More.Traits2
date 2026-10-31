@@ -67,21 +67,51 @@ namespace QING_Traits.PatchSystem.EventSystem
         }
         
         /// <summary>
-        /// 游戏更新
+        /// 统一 Tick 调度器入口 —— 批处理（由 GameComponent_UnifiedTickScheduler 的 30t 频段驱动）。
+        ///
+        /// 【改动理由】本类原本重写 GameComponentTick()，每 tick 都调用一次 ProcessBatch()，
+        /// 而 ProcessBatch 内部自带 `batchInterval = 30` 的门控（差值不足 30 就直接 return）。
+        /// 也就是说 29/30 次的调用是完全白跑的。
+        /// 注册到 30t 频段后，「每 tick 调用 + 内部 30t 门控」与「每 30t 精确调用」语义完全等价，
+        /// 但省掉了 tick 路径上的空调用。
+        ///
+        /// 注意：原方法里还混着 IsTickInterval(250) 的缓存清理，那是按全局 tick 取模判断的，
+        /// 如果一起挪到 30t 频段，250t 会被拉长为 lcm(30,250)=750t 才命中一次，
+        /// 所以这里拆成两个独立入口，各自保持原本的精确频率。
         /// </summary>
-        public override void GameComponentTick()
+        public static void DoTick()
         {
-            base.GameComponentTick();
+            if (Current.Game == null) return;
+            Current.Game.GetComponent<Qing_EventManager>()?.DoTickInternal();
+        }
 
-            // 处理批处理队列（已有100Tick间隔保护）
+        /// <summary>
+        /// 实际批处理逻辑（每 30t 调用一次）
+        /// </summary>
+        private void DoTickInternal()
+        {
             batchProcessor.ProcessBatch();
+        }
 
-            // 性能优化：从每帧清理降低到每250Tick（约4秒）清理一次
-            // 原问题：CleanupCache()每秒执行60次，使用LINQ全量扫描，造成严重性能瓶颈
-            if (GenTicks.IsTickInterval(250))
-            {
-                cacheManager.CleanupCache();
-            }
+        /// <summary>
+        /// 统一 Tick 调度器入口 —— 缓存清理（由 250t 频段驱动，约 4 秒一次）。
+        ///
+        /// 历史背景：CleanupCache() 曾是每帧执行、内部用 LINQ 全量扫描，是严重热点，
+        /// 之前已被降频到 250t，这次随 GameComponentTick 一起收编进统一调度器。
+        /// </summary>
+        public static void DoCleanupCache()
+        {
+            if (Current.Game == null) return;
+            Current.Game.GetComponent<Qing_EventManager>()?.DoCleanupCacheInternal();
+        }
+
+        /// <summary>
+        /// 实际缓存清理逻辑（每 250t 调用一次）
+        /// cacheManager 是 private readonly 字段，所以只能通过类内实例方法访问
+        /// </summary>
+        private void DoCleanupCacheInternal()
+        {
+            cacheManager.CleanupCache();
         }
         
         /// <summary>

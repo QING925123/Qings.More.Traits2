@@ -2,6 +2,8 @@
 <!--======================戒律 ========================-->
 <!--忽视戒律：nullifyingTraits-->
 <!--需要想法：requiredTraits-->
+<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
+     文化 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
 <Patch MayRequire="Ludeon.RimWorld.Ideology">
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

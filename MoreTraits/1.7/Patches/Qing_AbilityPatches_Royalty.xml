@@ -4,6 +4,8 @@
 设计意图：为Ability_Extreme_overclocking注入Royalty专属的视觉/音效资源
          （主Def中不包含这些资源，避免未加载Royalty时产生跨引用Warning）
 -->
+<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
+     皇权 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
 <Patch MayRequire="Ludeon.RimWorld.Royalty">
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

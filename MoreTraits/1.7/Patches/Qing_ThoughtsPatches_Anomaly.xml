@@ -5,6 +5,8 @@
 架构说明：采用 PatchOperationSequence + 单层 PatchOperationConditional 模式
 与 Qing_IdeologyPatches.xml 保持统一的架构风格，提升可读性和维护性
 -->
+<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
+     异象 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
 <Patch MayRequire="Ludeon.RimWorld.Anomaly">
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

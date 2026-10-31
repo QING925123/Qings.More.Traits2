@@ -89,7 +89,8 @@ namespace QING_Traits
         private void CheckMapForVitalityAura(Map map)
         {
             var relevantPawns = GetRelevantPawns(map);
-            if (relevantPawns == null) return;
+            // 池化后永远不为 null（只是可能为空列表），所以这里不再需要 null 检查
+            if (relevantPawns.Count == 0) return;
 
             for (int i = 0; i < relevantPawns.Count; i++)
             {
@@ -105,28 +106,40 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 相关 Pawn 的复用缓冲。GetRelevantPawns 每次调用都会清空并重填这个列表，
+        /// 避免每 250t 都 new 一个 List 造成的 GC 压力（原实现每次调用都 `List&lt;Pawn&gt; result = [];`）。
+        ///
+        /// 安全前提：调用方只在本方法返回后「只读遍历」该列表，且不会在遍历过程中再次调用
+        /// GetRelevantPawns —— 当前唯一的调用链 CheckMapForVitalityAura → 遍历 →
+        /// ApplyVitalityAuraToNearbyPawns（只读）满足这个前提。
+        /// 若将来要新增会嵌套调用 GetRelevantPawns 的路径，必须改用独立列表，否则会踩到自己的数据。
+        /// </summary>
+        private readonly List<Pawn> relevantPawnsBuffer = [];
+
+        /// <summary>
         /// 获取需要检测的相关Pawn（只包含殖民者+囚犯）
         /// 避免遍历所有Pawn（动物、敌人、访客等）
         /// </summary>
+        /// <returns>复用的内部缓冲区，调用方不得持有其引用跨帧使用，也不得在遍历时重入本方法</returns>
         private List<Pawn> GetRelevantPawns(Map map)
         {
-            List<Pawn> result = [];
+            relevantPawnsBuffer.Clear();
 
             var freeColonists = map.mapPawns.FreeColonistsSpawned;
             if (freeColonists != null)
             {
                 for (int i = 0; i < freeColonists.Count; i++)
-                    result.Add(freeColonists[i]);
+                    relevantPawnsBuffer.Add(freeColonists[i]);
             }
 
             var prisoners = map.mapPawns.PrisonersOfColonySpawned;
             if (prisoners != null)
             {
                 for (int i = 0; i < prisoners.Count; i++)
-                    result.Add(prisoners[i]);
+                    relevantPawnsBuffer.Add(prisoners[i]);
             }
 
-            return result;
+            return relevantPawnsBuffer;
         }
 
         private void ApplyVitalityAuraToNearbyPawns(Pawn source, List<Pawn> relevantPawns)

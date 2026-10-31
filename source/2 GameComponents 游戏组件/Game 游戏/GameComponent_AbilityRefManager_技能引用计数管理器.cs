@@ -52,13 +52,11 @@ namespace QING_Traits
 		{
 		}
 
-		public override void GameComponentTick()
-		{
-		}
-
-		public override void GameComponentUpdate()
-		{
-		}
+		// 【已移除】GameComponentTick() / GameComponentUpdate() 两个空实现。
+		// 它们每 tick / 每帧都会被原版 GameComponentUtility 调用一次，却什么也不做
+		// （本类是 [Obsolete] 的存档兼容壳，真正的引用计数已迁到 Qing_TraitManager）。
+		// 空 override 本身的调用开销虽小，但它在最热的路径上，且删掉对存档零影响 ——
+		// 原版是按类型反射收集组件的，不存在"缺了 override 就少触发"的问题。
 	}
 
 	/// <summary>

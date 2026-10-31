@@ -195,6 +195,9 @@
 	<QING_Resonance_SlotInvalid>神经接口插槽无效（已被销毁或未生成）。</QING_Resonance_SlotInvalid>
 	<QING_Resonance_SlotNotOnCurrentMap>该神经接口插槽不在当前殖民地，无法跨殖民地置入。</QING_Resonance_SlotNotOnCurrentMap>
 	<QING_Resonance_HaulStartFailed>{0} 无法搬运 {1}，请尝试选择其他殖民者或稍后再试。</QING_Resonance_HaulStartFailed>
+	<!-- 通电要求：断电时广播暂停并收回特性，恢复供电后自动重新广播 -->
+	<QING_Resonance_NoPower>未通电 - 广播已暂停，恢复供电后将自动重新广播</QING_Resonance_NoPower>
+	<QING_Resonance_NeedsPowerOnInsert>{0} 已装入共鸣场发生器，但建筑未通电，供电后才会开始广播。</QING_Resonance_NeedsPowerOnInsert>
 	<!-- 腰带增强模式（T5.1 神经接口精准适配科技） -->
 	<QING_Slot_EnhancedMode>（增强型）</QING_Slot_EnhancedMode>
 	<QING_Slot_EnhancedModeActivated>增强模式已激活：仅移除腰带赋予的特性，不误伤天生特性</QING_Slot_EnhancedModeActivated>

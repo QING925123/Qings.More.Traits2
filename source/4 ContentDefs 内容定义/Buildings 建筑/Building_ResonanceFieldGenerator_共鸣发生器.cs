@@ -22,6 +22,22 @@ namespace QING_Traits
     /// - 继承 Building + 实现 IThingHolder 接口用于存放神经接口插槽
     /// - 使用 Rare ticker 进行周期性检查（性能优化）
     /// - 维护受影响的殖民者列表用于精确移除特性
+    /// 
+    /// 【2026-11 修复 A】拆除/击毁时特性漏移
+    ///   1. Destroy 不再依赖 isBroadcasting 字段做判断 —— 该字段可能因读档、异常中断
+    ///      而与「确实发放过特性」的事实不同步；改为以 activeTraitDef / 插槽为准，
+    ///      并且缓存丢失时会从插槽重新读取一次再清理。
+    ///   2. CleanUpInvalidPawns 不再剔除「未 spawn」的殖民者。远行队、运输舱、
+    ///      低温休眠舱都会让 Pawn.Spawned 变成 false，旧逻辑每 250 tick 就把他们
+    ///      踢出 affectedPawns，导致这些人身上的广播特性永远删不掉。
+    ///   3. 单个殖民者清理出错不再中断整轮流程（旧代码里一个人抛异常，后面所有人漏删）。
+    /// 
+    /// 【2026-11 修复 B】必须通电才广播
+    ///   1. HasPower 纳入 IsBroadcasting 判定。
+    ///   2. 断电立即收回已发放的特性（不进入冷却、不清缓存）；恢复供电后
+    ///      TickRare 自动重新广播，玩家不需要重新插拔插槽。
+    ///   3. 唯一活跃发生器统计（IsOnlyActiveGenerator）同样计入通电条件，
+    ///      避免「一台断电、一台通电」时两台互相判定为「不唯一」而集体失效。
     /// </summary>
     public class Building_ResonanceFieldGenerator : Building, IThingHolder
     {
@@ -43,6 +59,12 @@ namespace QING_Traits
         #region 状态管理
 
         private long lastEjectTick = -1L;
+
+        /// <summary>
+        /// 广播「意图」状态。true 表示玩家已经放入了可广播的插槽、且没有弹出。
+        /// 注意：这个字段只表示意图，是否真正生效还要看电力/冷却/唯一性，
+        /// 请优先使用下面的 IsBroadcasting 属性做业务判断。
+        /// </summary>
         private bool isBroadcasting = false;
 
         private TraitDef activeTraitDef;
@@ -52,13 +74,36 @@ namespace QING_Traits
 
         private List<Pawn> affectedPawns = [];
 
-        public bool HasSlot => this.innerContainer.Count > 0;
+        public bool HasSlot => this.innerContainer != null && this.innerContainer.Count > 0;
+
         public bool IsOnCooldown => this.lastEjectTick >= 0 && Find.TickManager.TicksGame - this.lastEjectTick < CooldownDays * 60000L;
-        
+
         /// <summary>
-        /// 是否正在广播 - 需要满足所有条件且地图上只有一座共鸣场发生器
+        /// 建筑是否通电。
+        /// 说明：这座建筑是电力消费者（Def 里 basePowerConsumption = 8000），
+        /// CompPowerTrader.PowerOn 为 false 就代表电网没给电（含被 EMP 打断、被断电）。
+        /// 若将来把 CompProperties_Power 从 Def 里去掉，则视为「无需电力、永远通电」，
+        /// 这样改配置不会导致功能直接失效。
         /// </summary>
-        public bool IsBroadcasting => this.isBroadcasting && !IsOnCooldown && this.HasSlot && this.HasStoredTrait() && IsOnlyActiveGenerator();
+        public bool HasPower
+        {
+            get
+            {
+                CompPowerTrader powerComp = this.GetComp<CompPowerTrader>();
+                return powerComp == null || powerComp.PowerOn;
+            }
+        }
+
+        /// <summary>
+        /// 是否正在广播 - 需要满足全部条件：
+        /// 已放入插槽、插槽里有特性、不在冷却、全局只有这一台生效、且【建筑已通电】
+        /// </summary>
+        public bool IsBroadcasting => this.isBroadcasting
+            && !IsOnCooldown
+            && this.HasSlot
+            && this.HasStoredTrait()
+            && this.HasPower            // ← 修复 B：断电即视为未广播
+            && IsOnlyActiveGenerator();
 
         /// <summary>
         /// 检查是否是全局唯一活跃的共鸣场发生器（所有殖民地/所有地图合计只能有一座生效）
@@ -83,7 +128,8 @@ namespace QING_Traits
                         && gen.Spawned
                         && !gen.Destroyed
                         && gen.HasSlot
-                        && !gen.IsOnCooldown)
+                        && !gen.IsOnCooldown
+                        && gen.HasPower)     // ← 修复 B：断电的发生器不占用「唯一」名额
                     {
                         globalActiveCount++;
                         // 超过1台直接返回，无需继续统计
@@ -147,8 +193,18 @@ namespace QING_Traits
             neuralSlot.DeSpawn();
             if (this.innerContainer.TryAdd(neuralSlot))
             {
+                // StartBroadcasting 内部自己判断电力：无电时只挂起、不发放特性
                 StartBroadcasting();
-                Messages.Message("QING_Resonance_InsertSuccess".Translate(neuralSlot.LabelCap), MessageTypeDefOf.PositiveEvent);
+
+                if (this.HasPower)
+                {
+                    Messages.Message("QING_Resonance_InsertSuccess".Translate(neuralSlot.LabelCap), MessageTypeDefOf.PositiveEvent);
+                }
+                else
+                {
+                    // 修复 B：断电时不谎称「广播已启动」，改为提示供电后才会生效
+                    Messages.Message("QING_Resonance_NeedsPowerOnInsert".Translate(neuralSlot.LabelCap), MessageTypeDefOf.NeutralEvent);
+                }
                 return true;
             }
             return false;
@@ -190,6 +246,11 @@ namespace QING_Traits
 
         #region 核心逻辑 - 广播系统
 
+        /// <summary>
+        /// 开始（或恢复）广播。
+        /// 关键点：断电时只缓存特性数据并把 isBroadcasting 置 true，
+        /// 不向殖民者发放特性；通电后由 TickRare 自动补发。
+        /// </summary>
         private void StartBroadcasting()
         {
             Apparel_NeuralInterfaceSlot slot = GetSlot();
@@ -197,6 +258,10 @@ namespace QING_Traits
 
             CacheTraitDataFromSlot(slot);
             this.isBroadcasting = true;
+
+            // 修复 B：没有电力就不发放特性，只保留「待广播」状态
+            if (!this.HasPower) return;
+
             ApplyTraitToAllColonists();
         }
 
@@ -206,16 +271,13 @@ namespace QING_Traits
             this.isBroadcasting = false;
         }
 
+        /// <summary>
+        /// 常规维护：把还没被广播到的新殖民者补上特性。
+        /// IsBroadcasting 已经包含电力/冷却/唯一性判定，这里再判一次即是最严格的闸门。
+        /// </summary>
         private void MaintainBroadcast()
         {
             if (!this.IsBroadcasting) return;
-
-            CompPowerTrader powerComp = this.GetComp<CompPowerTrader>();
-            if (powerComp != null && !powerComp.PowerOn)
-            {
-                return;
-            }
-
             ApplyTraitToNewColonists();
         }
 
@@ -230,7 +292,7 @@ namespace QING_Traits
             }
             else
             {
-                this.activeSkillGains = [];
+                this.activeSkillGains = new Dictionary<SkillDef, int>();
             }
 
             if (slot.storedForcedPassions != null && slot.storedForcedPassions.Count > 0)
@@ -249,7 +311,7 @@ namespace QING_Traits
             this.activeTraitDegree = 0;
             this.activeSkillGains = null;
             this.activeForcedPassions = null;
-            this.affectedPawns.Clear();
+            this.affectedPawns?.Clear();
         }
 
         #endregion
@@ -354,16 +416,41 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 收回所有已广播的特性。
+        /// 修复 A 的三处加固：
+        ///   1. 缓存丢失时从插槽补读一次，避免 activeTraitDef == null 导致「什么都不删」；
+        ///   2. 不再因为 affectedPawns 为空就整段跳过（先判 null 再判 Count）；
+        ///   3. 每个殖民者独立 try/catch，单个人出错不再拖累后面所有人。
+        /// </summary>
         private void RemoveTraitFromAllColonists()
         {
-            if (this.activeTraitDef == null || this.affectedPawns.Count == 0) return;
+            // 兜底：activeTraitDef 丢了但插槽还在，就重新读一次
+            if (this.activeTraitDef == null)
+            {
+                Apparel_NeuralInterfaceSlot slot = GetSlot();
+                if (slot != null && !slot.IsEmpty)
+                {
+                    CacheTraitDataFromSlot(slot);
+                }
+            }
+
+            if (this.activeTraitDef == null) return;
+            if (this.affectedPawns == null || this.affectedPawns.Count == 0) return;
 
             for (int i = this.affectedPawns.Count - 1; i >= 0; i--)
             {
                 Pawn pawn = this.affectedPawns[i];
                 if (pawn == null || pawn.Dead) continue;
 
-                TryRemoveTraitFromPawn(pawn);
+                try
+                {
+                    TryRemoveTraitFromPawn(pawn);
+                }
+                catch (Exception e)
+                {
+                    LogUtil.Message($"[共鸣场发生器] 移除 {pawn.LabelShort} 的广播特性 {this.activeTraitDef?.defName} 时出错：{e}");
+                }
             }
 
             this.affectedPawns.Clear();
@@ -374,9 +461,24 @@ namespace QING_Traits
             if (pawn?.story?.traits == null) return;
             if (this.activeTraitDef == null) return;
 
-            if (!pawn.story.traits.HasTrait(this.activeTraitDef)) return;
-
+            // 注意：1.7 的 HasTrait/GetTrait(TraitDef) 都会过滤掉「被抑制（Suppressed）」的特性，
+            // 一旦命中这种状态，旧代码会拿 null 去调 RemoveTrait 直接抛 NRE。
+            // 这里改用 allTraits 兜底查找，保证抑制状态下也能把特性真正删掉。
             Trait traitToRemove = pawn.story.traits.GetTrait(this.activeTraitDef);
+            if (traitToRemove == null && pawn.story.traits.allTraits != null)
+            {
+                for (int i = 0; i < pawn.story.traits.allTraits.Count; i++)
+                {
+                    Trait candidate = pawn.story.traits.allTraits[i];
+                    if (candidate != null && candidate.def == this.activeTraitDef)
+                    {
+                        traitToRemove = candidate;
+                        break;
+                    }
+                }
+            }
+
+            if (traitToRemove == null) return;
 
             if (pawn.skills != null)
             {
@@ -424,33 +526,65 @@ namespace QING_Traits
 
             if (!this.Spawned) return;
 
-            // 检测容器变化：当物品被放入但尚未开始广播时，自动启动广播
-            if (this.HasSlot && !this.isBroadcasting && !this.IsOnCooldown)
+            // ===================== 断电分支（修复 B）=====================
+            // 断电立刻收回所有已发放的特性，但刻意【不清缓存、不置 isBroadcasting = false】：
+            // 保留 activeTraitDef / 技能数据 / 广播意图，恢复供电后就能自动重新广播，
+            // 玩家不需要重新插拔插槽。断电也不进入冷却（冷却只属于玩家主动弹出）。
+            if (!this.HasPower)
             {
-                StartBroadcasting();
-                Apparel_NeuralInterfaceSlot slot = GetSlot();
-                if (slot != null)
+                if (this.activeTraitDef != null && this.affectedPawns != null && this.affectedPawns.Count > 0)
                 {
-                    Messages.Message("QING_Resonance_InsertSuccess".Translate(slot.LabelCap), MessageTypeDefOf.PositiveEvent);
+                    RemoveTraitFromAllColonists();
                 }
+
+                CleanUpInvalidPawns();
+                return;
             }
 
-            if (this.IsBroadcasting)
+            // ===================== 通电分支 =====================
+            if (this.HasSlot && this.HasStoredTrait() && !this.IsOnCooldown)
             {
-                MaintainBroadcast();
+                if (!this.isBroadcasting)
+                {
+                    // 检测容器变化：当物品被放入但尚未开始广播时，自动启动广播
+                    //（读档后标志丢失、或通过非 TryInsertSlot 途径放入时会走到这里）
+                    StartBroadcasting();
+                    Apparel_NeuralInterfaceSlot slot = GetSlot();
+                    if (slot != null)
+                    {
+                        Messages.Message("QING_Resonance_InsertSuccess".Translate(slot.LabelCap), MessageTypeDefOf.PositiveEvent);
+                    }
+                }
+                else if (this.activeTraitDef == null)
+                {
+                    // 广播意图还在但特性缓存丢了：从插槽重读一次（不重复弹「插入成功」）
+                    StartBroadcasting();
+                }
+                else
+                {
+                    // 常规维护，同时承担「断电恢复后重新广播」的职责
+                    MaintainBroadcast();
+                }
             }
 
             CleanUpInvalidPawns();
         }
 
+        /// <summary>
+        /// 清理失效的殖民者引用。
+        /// 修复 A：这里【只清理】null / 已销毁 / 已死亡的对象，不再剔除 !Spawned 的殖民者。
+        /// 原因：远行队、运输舱、低温休眠舱都会让 Pawn.Spawned 变成 false，但他们仍是殖民者、
+        /// 身上确实挂着广播特性。旧逻辑每 250 tick 就把他们从名单里踢出去，
+        /// 导致拆除/击毁建筑时这些人身上的特性永远删不掉。
+        /// </summary>
         private void CleanUpInvalidPawns()
         {
-            if (this.affectedPawns.Count == 0) return;
+            if (this.affectedPawns == null || this.affectedPawns.Count == 0) return;
 
             for (int i = this.affectedPawns.Count - 1; i >= 0; i--)
             {
                 Pawn pawn = this.affectedPawns[i];
-                if (pawn == null || pawn.Dead || pawn.Destroyed || !pawn.Spawned)
+                if (pawn == null || pawn.Dead || pawn.Destroyed)
                 {
                     this.affectedPawns.RemoveAt(i);
                 }
@@ -651,7 +785,14 @@ namespace QING_Traits
                     }
                 }
 
-                if (this.isBroadcasting)
+                // 修复 B：断电时明确告诉玩家「广播已暂停、恢复供电会自己回来」，
+                // 不再沿用旧逻辑只要 isBroadcasting 为 true 就显示「正在广播」
+                if (!this.HasPower)
+                {
+                    sb.AppendLine();
+                    sb.Append("QING_Resonance_NoPower".Translate());
+                }
+                else if (this.IsBroadcasting)
                 {
                     sb.AppendLine();
                     sb.Append("QING_Resonance_Broadcasting".Translate(this.affectedPawns.Count.ToString()));
@@ -683,19 +824,46 @@ namespace QING_Traits
 
         #region 销毁处理
 
+        /// <summary>
+        /// 建筑销毁（主动拆除 DestroyMode.Deconstruct / 被打爆 DestroyMode.KillFinalize 等都走这里）。
+        /// 
+        /// 修复 A 的要点：
+        ///   1. 不再用 isBroadcasting 字段做前置判断 —— 字段可能与事实不同步；
+        ///   2. 缓存丢失时先从插槽补读特性数据，再执行清理；
+        ///   3. 掉落插槽那段包 try/catch，异常不再阻断 base.Destroy（否则建筑会「拆不掉」）。
+        /// </summary>
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {
-            if (this.isBroadcasting)
+            // 兜底：activeTraitDef 为空但插槽里还有特性，说明缓存丢了，
+            // 此时直接清理会「一个特性都删不掉」，所以先补读一次
+            if (this.activeTraitDef == null && this.HasSlot && this.HasStoredTrait())
             {
-                StopBroadcasting();
+                CacheTraitDataFromSlot(GetSlot());
             }
 
-            if (this.innerContainer.Count > 0)
-            {
-                this.innerContainer.TryDropAll(this.Position, this.Map, ThingPlaceMode.Near);
-            }
+            // 无条件下清理：只要 activeTraitDef 非空就一定会走到移除逻辑，
+            // 不再依赖 isBroadcasting（读档/异常中断都可能让它与事实不符）
+            StopBroadcasting();
+            ClearActiveTraitData();
 
-            base.Destroy(mode);
+            try
+            {
+                // 防御空 Map：未生成状态下 Destroy 时 this.Map 可能为 null，
+                // TryDropAll 内部要用到 Map，直接调用会抛异常
+                if (this.Map != null && this.Spawned && this.innerContainer != null && this.innerContainer.Count > 0)
+                {
+                    this.innerContainer.TryDropAll(this.Position, this.Map, ThingPlaceMode.Near);
+                }
+            }
+            catch (Exception e)
+            {
+                LogUtil.Message($"[共鸣场发生器] 拆除时掉落内部插槽失败：{e}");
+            }
+            finally
+            {
+                // 无论如何都要让建筑完成销毁流程
+                base.Destroy(mode);
+            }
         }
 
         #endregion
@@ -716,7 +884,7 @@ namespace QING_Traits
             List<int> workingValues = [];
             if (Scribe.mode == LoadSaveMode.Saving)
             {
-                this.activeSkillGains ??= [];
+                this.activeSkillGains ??= new Dictionary<SkillDef, int>();
             }
             Scribe_Collections.Look(ref this.activeSkillGains, "activeSkillGains", LookMode.Def, LookMode.Value, ref workingKeys, ref workingValues);
 
@@ -728,7 +896,8 @@ namespace QING_Traits
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                this.activeSkillGains ??= [];
+                this.innerContainer ??= new ThingOwner<Thing>(this, false);
+                this.activeSkillGains ??= new Dictionary<SkillDef, int>();
                 this.activeForcedPassions ??= [];
                 this.affectedPawns ??= [];
 

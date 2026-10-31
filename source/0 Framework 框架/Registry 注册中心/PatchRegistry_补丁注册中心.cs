@@ -179,7 +179,12 @@ namespace QING_Traits.PatchSystem
                 : "青的更多特性 2 · 启动自检（全部就绪）");
 
             // ---- 工作器 ----
+            // 「跳过 N 个」只在真有 TraitDef 未加载时显示（多为未装 DLC 导致的条件化 Def），
+            // 一切正常时不占版面。
             LogUtil.Item("工作器", $"{TraitWorkerRegistry.RegisteredCount} 个"
+                + (TraitWorkerRegistry.SkippedCount > 0
+                    ? $" · 跳过 {TraitWorkerRegistry.SkippedCount} 个（特性未加载）"
+                    : "")
                 + $" · Tick {TraitWorkerRegistry.TickWorkerCount}"
                 + $" / Rare {TraitWorkerRegistry.TickRareWorkerCount}"
                 + $" / Long {TraitWorkerRegistry.TickLongWorkerCount}");

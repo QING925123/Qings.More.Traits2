@@ -195,6 +195,9 @@
 	<QING_Resonance_SlotInvalid>Neural interface slot is invalid (destroyed or not spawned).</QING_Resonance_SlotInvalid>
 	<QING_Resonance_SlotNotOnCurrentMap>This neural interface slot is not on the current colony; cross-colony insertion is not allowed.</QING_Resonance_SlotNotOnCurrentMap>
 	<QING_Resonance_HaulStartFailed>{0} is unable to haul {1}. Please try another colonist or try again later.</QING_Resonance_HaulStartFailed>
+	<!-- Power requirement: broadcasting is suspended and traits are revoked on power loss, then resumed automatically -->
+	<QING_Resonance_NoPower>Not powered - broadcasting suspended, will resume automatically when power is restored</QING_Resonance_NoPower>
+	<QING_Resonance_NeedsPowerOnInsert>{0} has been inserted, but the generator has no power. Broadcasting will start once powered.</QING_Resonance_NeedsPowerOnInsert>
 	<!-- Enhanced Neural Slot (Tech T5.1: Precise Neural Interface Adaptation) -->
 	<QING_Slot_EnhancedMode>(Enhanced)</QING_Slot_EnhancedMode>
 	<QING_Slot_EnhancedModeActivated>Enhanced mode active: only removes traits granted by this belt, innate traits are preserved</QING_Slot_EnhancedModeActivated>

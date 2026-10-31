@@ -5,6 +5,8 @@
 架构说明：采用 PatchOperationSequence + 单层 PatchOperationConditional 模式
 与 Qing_IdeologyPatches.xml / Qing_ThoughtsPatches_Anomaly.xml / Qing_ThoughtsPatches_Odyssey.xml 保持统一架构
 -->
+<!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
+     皇权 DLC 的条件化由下方 Sequence 的首个探针 + success=Always 完成 -->
 <Patch MayRequire="Ludeon.RimWorld.Royalty">
 	<Operation Class="PatchOperationSequence">
 		<success>Always</success>

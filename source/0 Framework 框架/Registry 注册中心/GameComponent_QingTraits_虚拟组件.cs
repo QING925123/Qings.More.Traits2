@@ -43,21 +43,11 @@ namespace QING_Traits
             // 这样可以避免空字典导致的错误
         }
 
-        /// <summary>
-        /// 空实现，不执行任何操作
-        /// </summary>
-        public override void GameComponentTick()
-        {
-            // 空实现，不执行任何操作
-        }
-
-        /// <summary>
-        /// 空实现，不执行任何操作
-        /// </summary>
-        public override void GameComponentUpdate()
-        {
-            // 空实现，不执行任何操作
-        }
+        // 【已移除】GameComponentTick() / GameComponentUpdate() 两个空实现。
+        // 本类是旧框架遗留的存档占位组件，这两个 override 每 tick / 每帧被原版
+        // GameComponentUtility 各调用一次却什么也不做，属于纯粹的热路径空转。
+        // 删掉它们不影响存档结构（ExposeData 与字段全部原样保留），
+        // 也不影响 FinalizeInit / LoadedGame / StartedNewGame 三个事件钩子。
 
         /// <summary>
         /// 空实现，不执行任何操作

@@ -106,14 +106,40 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 每帧更新
+        /// 调度步长（tick）。本组件由统一 Tick 调度器按 250t 频段驱动，
+        /// 所以所有「按 tick 累加 / 递减」的数值必须按同样步长推进，否则时间尺度会失真。
         /// </summary>
-        public override void WorldComponentTick()
-        {
-            base.WorldComponentTick();
+        private const int TickStep = 250;
 
-            // 增加上次完成任务后的计数器
-            ticksSinceLastQuestCompleted++;
+        /// <summary>
+        /// 统一 Tick 调度器入口（由 GameComponent_UnifiedTickScheduler 的 250t 频段调用）。
+        ///
+        /// 【改动理由】本类原本重写 WorldComponentTick()，而 1.7 的 World.WorldTick()
+        /// 会无条件遍历 world.components 并逐个调用（实测：WorldComponentUtility.WorldComponentTick），
+        /// 等于每 tick 都跑一遍下面这段 O(n) 遍历。这是全项目唯一「每 tick 做 O(n)」的地方，
+        /// 而且 RecordQuest 故意把 duration 设成 999 天，使清理分支永不成立、questRecords 只增不减，
+        /// 于是这段开销会随存档时长线性变慢。
+        /// 任务记录的时间粒度是「天」级的，250t（约 4 秒）精度绰绰有余。
+        ///
+        /// 【为什么不用 base.WorldComponentTick()】WorldComponent 的默认实现是空方法，
+        /// 原代码那行 base 调用没有任何实际作用，去掉不影响行为。
+        /// </summary>
+        public static void DoTick()
+        {
+            // 走已有的 GetTracker() —— 它内部会缓存 Instance，避免每 250t 重复 GetComponent 查找
+            GetTracker()?.DoTickInternal();
+        }
+
+        /// <summary>
+        /// 实际 Tick 逻辑（每 250t 调用一次）
+        /// </summary>
+        private void DoTickInternal()
+        {
+            // 增加上次完成任务后的计数器。
+            // 注意是按步长累加而不是 ++，这样 ticksSinceLastQuestCompleted 表达的仍然是「经过了多少 tick」，
+            // 与旧实现每 tick +1 的数值语义完全一致，外部若有按该值做判断的逻辑无需改动
+            // （已全项目核查：该字段仅在类内读写，外部零引用）。
+            ticksSinceLastQuestCompleted += TickStep;
 
             // 更新任务记录的剩余时间
             UpdateQuestRecords();
@@ -128,7 +154,8 @@ namespace QING_Traits
             for (int i = questRecords.Count - 1; i >= 0; i--)
             {
                 var record = questRecords[i];
-                record.ticksRemaining--;
+                // 按调度步长递减（旧实现是每 tick --，现在每 250t 一次，故一次减 250）
+                record.ticksRemaining -= TickStep;
                 questRecords[i] = record;
 
                 // 移除过期的记录

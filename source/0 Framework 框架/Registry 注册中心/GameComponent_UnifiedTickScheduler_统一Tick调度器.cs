@@ -116,6 +116,15 @@ namespace QING_Traits
             // 之后外部再调 Register 不会被纳入调度。
             Register(1, GameComponent_QINGBoltStrikeManager.DoTick);
 
+            // === 30t 频段（0.5 秒）===
+            // 语义事件总线：原先由 Qing_EventManager.GameComponentTick 每 tick 驱动，
+            // 而 Qing_EventBatchProcessor.ProcessBatch 内部自带 batchInterval=30 的门控，
+            // 所以「每 tick 调用 + 内部 30t 门控」和「每 30t 精确调用」完全等价 ——
+            // 后者省掉了 tick 路径上 29/30 次的空方法调用。
+            // 注意：该类内原本还有 IsTickInterval(250) 的缓存清理，那是全局 tick 取模，
+            // 挪到 30t 频段后会变成 750t 才命中一次，因此它被拆成独立的 DoCleanupCache 注册。
+            Register(30, QING_Traits.PatchSystem.EventSystem.Qing_EventManager.DoTick);
+
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
             Register(60, GameComponent_TraitWorkerTicker.DoTick);
@@ -129,6 +138,13 @@ namespace QING_Traits
             // === 250t 频段（约4秒）===
             // 元气·活力光环
             Register(250, GameComponent_YQ_元气管理器.DoTick);
+            // 任务追踪器：原本重写 WorldComponentTick，由 World.WorldTick 每 tick 驱动，
+            // 是项目里唯一「每 tick 做 O(n) 遍历」的地方，且 questRecords 只增不减
+            // （RecordQuest 的 duration 是 999 天，过期分支永不成立）。
+            // 记录内容是「剩余 tick 数」，按 250 步长递减与原语义完全等价。
+            Register(250, GameComponent_QuestTracker.DoTick);
+            // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
+            Register(250, QING_Traits.PatchSystem.EventSystem.Qing_EventManager.DoCleanupCache);
 
             // === 360t 频段（约6秒）===
             // 情绪辐振状态更新（原 UpdateInterval = 360）
@@ -139,6 +155,12 @@ namespace QING_Traits
             Register(500, GameComponent_CSYJManager.DoTick);
             // 灵感触发器（per-config间隔内部自行判断）
             Register(500, GameComponent_InspirationTracker.DoTick);
+
+            // === 2000t 频段（约33秒）===
+            // 角色标记的惰性清理：原先重写 GameComponentTick，每 tick 做一次
+            // 「now - lastCleanupTick >= 2000」的减法比较才返回，实际每 2000t 才真正剔除一次。
+            // 改为按 2000t 精确调度后，tick 路径上不再有任何比较开销。
+            Register(2000, GameComponent_PawnMark.DoTick);
 
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器
@@ -161,6 +183,12 @@ namespace QING_Traits
             Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries);
             // 事件触发框架：冷却记录清理（EventTriggerState 过期条目清理）
             Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns);
+            // 【修复】Daily / Monthly / Quarterly 三档条件检测此前从未被注册。
+            // GameComponent_ConditionChecker.DoTickDaily() 一直处于定义但无人调用的状态，
+            // 导致 36 个内置检测器里 27 个 CheckFrequency.Daily 的检测器全部是死代码。
+            // 该方法内部自带 60000 / 900000 / 3600000 三道间隔判断，故注册到最小公倍数
+            // 频段 60000t 即可让三档各自按设计间隔触发。
+            Register(60000, GameComponent_ConditionChecker.DoTickDaily);
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {

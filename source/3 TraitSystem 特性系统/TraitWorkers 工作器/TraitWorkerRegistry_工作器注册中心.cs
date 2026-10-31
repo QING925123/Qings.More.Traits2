@@ -39,6 +39,15 @@ namespace QING_Traits
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickRareWorkers = [];
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickLongWorkers = [];
 
+        // ------------------------------------------------------------------
+        // 「TraitDef 未加载」而被跳过注册的 Worker 名字清单。
+        // 典型来源：TraitDef 带 MayRequire 条件化（例如 QING_WXZ / QING_JJSX 依赖
+        // Ludeon.RimWorld.Ideology），玩家没装对应 DLC 时该 Def 根本不存在。
+        // 这属于预期行为而不是配置错误，因此不再打黄字警告，只记进这份清单，
+        // 由启动自检（PatchRegistry）统一汇报「跳过 N 个」。
+        // ------------------------------------------------------------------
+        private static readonly List<string> _skippedWorkerDefs = [];
+
         private static bool _initialized = false;
 
         // 优化：反向映射 Worker类型 → TraitDef，消除 GetTrait 中的反射
@@ -86,7 +95,14 @@ namespace QING_Traits
 
                 if (traitDef == null)
                 {
-                    LogUtil.Warning($"[TraitWorker] Worker {type.Name} 引用了不存在的特性Def: {defName}，跳过注册");
+                    // 特性 Def 查不到 —— 最常见且正常的原因是它带 MayRequire 条件化：
+                    // 没装对应 DLC 时原版根本不会解析该 TraitDef，Worker 自然无主可依。
+                    // 因此：① 不再用 Warning 打黄字（否则未装 DLC 的玩家会看到无意义的报错）；
+                    //       ② 降级为 Message，只有开启「显示调试日志」开关时才输出，方便排查拼写错误；
+                    //       ③ 名字记入 _skippedWorkerDefs，交给启动自检汇报总数。
+                    _skippedWorkerDefs.Add(defName);
+                    LogUtil.Message("TraitWorker",
+                        $"Worker {type.Name} 的 TraitDef {defName} 未加载（通常缺少其 MayRequire 的 DLC），已跳过注册");
                     continue;
                 }
 
@@ -156,6 +172,15 @@ namespace QING_Traits
 
         /// <summary> 获取已注册的工作器总数 </summary>
         public static int RegisteredCount => _workerMap.Count;
+
+        /// <summary>
+        /// 因 TraitDef 未加载（多为缺 DLC 的条件化 Def）而跳过注册的 Worker 数量。
+        /// 供启动自检展示，避免信息被完全吞掉。
+        /// </summary>
+        public static int SkippedCount => _skippedWorkerDefs.Count;
+
+        /// <summary> 被跳过的 TraitDef 名字清单（只读，供调试日志/自检展示） </summary>
+        public static IReadOnlyList<string> SkippedWorkerDefs => _skippedWorkerDefs;
 
         /// <summary> Tick 分发组数量（启动自检报告直接读数，不必展开缓存快照） </summary>
         public static int TickWorkerCount => _tickWorkers.Count;
