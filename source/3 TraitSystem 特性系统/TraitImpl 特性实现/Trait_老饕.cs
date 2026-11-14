@@ -6,34 +6,9 @@ using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
-    [HarmonyPatch(typeof(Thing), "Ingested")]
-    [QingPatchOwner("Trait")]
-    public static class Patch_Thing_Ingested
-    {
-        [HarmonyPostfix]
-        public static void Postfix(Thing __instance, Pawn ingester)
-        {
-            // 检查是否是老饕特性持有者
-            if (ingester.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamed("QING_LT", false)) == true)
-            {
-                // 检查是否是酒精饮料（通过检查defName）
-                string defName = __instance.def.defName.ToLower();
-                bool isAlcohol = defName.Contains("beer") || defName.Contains("wine") ||
-                                 defName.Contains("alcohol") || defName.Contains("whiskey") ||
-                                 defName.Contains("rum") || defName.Contains("vodka");
-
-                if (isAlcohol)
-                {
-                    // 给予"品味美酒"心情效果
-                    ThoughtDef thoughtDef = DefDatabase<ThoughtDef>.GetNamed("QING_LT_TastingWine", false);
-                    if (thoughtDef != null)
-                    {
-                        ingester.needs.mood.thoughts.memories.TryGainMemory(thoughtDef, null, null);
-                    }
-                }
-            }
-        }
-    }
+    // 注意：「老饕喝到酒精饮料加品味美酒心情」的 Thing.Ingested postfix
+    // 已于 2026-11 合并到 Patch_特性食物心情.cs（同名目标方法 + 同补丁类型，避免重复挂钩），
+    // 本处只保留与醉酒/宿醉相关的两个补丁。
 
     [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff",
     [

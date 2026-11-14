@@ -1114,15 +1114,42 @@ namespace QING_Traits
                 : StorytellerUtility.DefaultThreatPointsNow(map);
 
             // 从自然随机任务池中按权重选择一个当前可运行的任务（含本Mod投放任务；关闭开关的任务权重为0不会被选中）
-            QuestScriptDef chosen = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, map);
+            // 注意：原版选择器会无条件遍历 Find.QuestManager 里所有任务的人口判定
+            //（StorytellerUtilityPopulation.get_AdjustedPopulationIncludingQuests），
+            // 存档中只要有一个任务的小人列表含空引用（原版或其它 Mod 遗留），这里就会抛 NullReferenceException。
+            // 这不是本 Mod 数据的问题，因此不记红色错误，改为告警 + 降级到自建任务池。
+            QuestScriptDef chosen = null;
+            try
+            {
+                chosen = NaturalRandomQuestChooser.ChooseNaturalRandomQuest(points, map);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning(
+                    $"[QING_Traits] 清剿令译解：原版自然随机任务选择器抛出 {ex.GetType().Name}（{ex.Message}），" +
+                    "已改走降级任务池。该异常通常来自存档中既有任务的空引用数据，与本 Mod 无关。");
+                chosen = PickFallbackQuest(points, map, traitHolder);
+            }
+
             if (chosen == null)
             {
                 LogUtil.Warning("[QING_Traits] 清剿令译解：当前没有可生成的自然随机任务，本次触发落空。");
                 return;
             }
 
-            // 生成任务并加入任务管理器
-            Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(chosen, points);
+            // 生成任务并加入任务管理器（生成阶段同样兜底，避免单个任务定义数据异常把奖励流程整条打断）
+            Quest quest = null;
+            try
+            {
+                quest = QuestUtility.GenerateQuestAndMakeAvailable(chosen, points);
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning(
+                    $"[QING_Traits] 清剿令译解：任务 {chosen.defName} 生成失败（{ex.GetType().Name}: {ex.Message}），本次触发落空。");
+                return;
+            }
+
             if (quest == null) return;
 
             // 非隐藏任务且定义允许时，发送"任务到达"信件（原版机制，自动本地化）
@@ -1132,6 +1159,43 @@ namespace QING_Traits
             }
 
             LogUtil.Message($"[QING_Traits] 清剿令译解成功：为殖民地生成了随机任务 {chosen.defName} (points={points:F0})");
+        }
+
+        /// <summary>
+        /// 降级任务池：原版选择器不可用（抛异常）时的备用抽取。
+        ///
+        /// 与原版 NaturalRandomQuestChooser 的差异（故意为之）：
+        ///   - 不按 generationChance 权重，只按候选集合等概率抽取；
+        ///   - 不区分「增加人口 / 不增加人口」分组（原版会因此再次进入出问题的人口判定）；
+        ///   - 不做「同类任务已存在则抑制」检查。
+        /// 目标是「玩家触发清剿令后一定有事可做」，因此把稳定性放在还原度之前。
+        /// </summary>
+        private static QuestScriptDef PickFallbackQuest(float points, Map map, Pawn seedPawn)
+        {
+            var candidates = new List<QuestScriptDef>();
+
+            foreach (QuestScriptDef def in DefDatabase<QuestScriptDef>.AllDefs)
+            {
+                if (def == null || !def.IsRootRandomSelected) continue;
+
+                // 单个任务定义的 CanRun 可能因第三方数据抛异常，只跳过它自己，不影响其它候选
+                bool canRun;
+                try
+                {
+                    canRun = def.CanRun(points, map);
+                }
+                catch (Exception)
+                {
+                    canRun = false;
+                }
+
+                if (canRun) candidates.Add(def);
+            }
+
+            if (candidates.Count == 0) return null;
+
+            // 用联机兼容随机数抽取，保证多人游戏主机/客户端选择一致
+            return MPSafeRandom.SelectFromList(candidates, seedPawn, "QING_FallbackQuest");
         }
 
         #endregion
