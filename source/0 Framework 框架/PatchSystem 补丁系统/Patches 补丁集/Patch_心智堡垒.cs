@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -9,7 +9,7 @@ namespace QING_Traits.Patches
     /// 让拥有心智堡垒特性的角色免疫PsychicDrone游戏事件的心灵影响
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_心智堡垒
+    internal static class Patch_心智堡垒
     {
         private static TraitDef _traitDef;
         private static bool _defsInitialized = false;
@@ -45,7 +45,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 心智堡垒特性补丁错误: {ex}");
+                LogUtil.Error($"心智堡垒特性补丁错误: {ex}");
             }
 
             return null;

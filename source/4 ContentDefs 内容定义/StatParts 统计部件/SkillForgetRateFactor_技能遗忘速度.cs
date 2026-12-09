@@ -37,7 +37,7 @@ namespace QING_Traits.Stats
 
     // 静态类用于注册StatPart
     [StaticConstructorOnStartup]
-    public static class Qing_SkillForgetRateFactorRegistrar
+    internal static class Qing_SkillForgetRateFactorRegistrar
     {
         static Qing_SkillForgetRateFactorRegistrar()
         {

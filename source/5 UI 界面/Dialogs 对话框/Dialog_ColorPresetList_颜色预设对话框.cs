@@ -110,7 +110,7 @@ namespace QING_Traits
     /// <summary>
     /// 颜色工具扩展类
     /// </summary>
-    public static class ColorUtil
+    internal static class ColorUtil
     {
         private static readonly Regex ColorTagRegex = new(@"<color=#([A-Fa-f0-9]{6})>", RegexOptions.Compiled);
 

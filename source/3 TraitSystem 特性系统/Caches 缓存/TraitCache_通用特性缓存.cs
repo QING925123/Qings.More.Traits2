@@ -31,7 +31,7 @@ namespace QING_Traits
     /// // 事件节流（避免1秒内重复触发）
     /// if (QING_TraitCache.CanTrigger("毒舌.嘲讽", pawn)) { DoMockery(); }
     /// </summary>
-    public static class QING_TraitCache
+    internal static class QING_TraitCache
     {
         #region ICacheManager 桥接实现
 
@@ -556,7 +556,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_TraitCache] 检查特性存在性出错 ({traitDefName}): {ex.Message}");
+                LogUtil.Error($"[QING_TraitCache] 检查特性存在性出错 ({traitDefName}): {ex}");
                 return false;
             }
         }
@@ -588,7 +588,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_TraitCache] 检查健康状态存在性出错 ({hediffDefName}): {ex.Message}");
+                LogUtil.Error($"[QING_TraitCache] 检查健康状态存在性出错 ({hediffDefName}): {ex}");
                 return false;
             }
         }

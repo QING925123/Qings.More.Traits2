@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- ============================================================================
+	     「记仇」QING_JC 的配套心情
+	     ============================================================================
+	     结构说明：
+	       · 前两条 Thought_SituationalSocial 走 ThoughtWorker_OpinionSocial，
+	         按「自己对对方的好感」实时判定，阈值互不重叠 → 天然互斥，不需要代码清理。
+	         两条都挂 requiredTrait=QING_JC，没有这个特性的人完全看不见这两条心情。
+	       · 后三条 Thought_Memory 是事件型一次性记忆，由 C# 在对应事件里施加。
+	         事件型心情一律 stackLimit=1，避免高频重复叠加把情绪拉爆
+	         （这条经验来自对 baolei 特性拓展的对照分析）。
+	     ============================================================================ -->
+
+	<!-- ===================== 仇人在侧（实时） ===================== -->
+	<ThoughtDef>
+		<defName>QING_Th_Enmity</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_OpinionSocial</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_OpinionThreshold">
+				<requiredTrait>QING_JC</requiredTrait>
+				<threshold>-30</threshold>
+				<hostile>true</hostile>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>仇人在侧</label>
+				<labelSocial>与{0}共处一室</labelSocial>
+				<description>看见{0}，{PAWN_pronoun}的手就没来由地发紧。账本上那一页还没翻过去。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 恩人在侧（实时） ===================== -->
+	<ThoughtDef>
+		<defName>QING_Th_Debt</defName>
+		<thoughtClass>Thought_SituationalSocial</thoughtClass>
+		<workerClass>QING_Traits.ThoughtWorker_OpinionSocial</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_OpinionThreshold">
+				<requiredTrait>QING_JC</requiredTrait>
+				<threshold>45</threshold>
+				<hostile>false</hostile>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>恩人在侧</label>
+				<labelSocial>与{0}在一起</labelSocial>
+				<description>{0}在的时候，{PAWN_nameDef}总觉得心里那块石头轻了一些。</description>
+				<baseMoodEffect>2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 大仇得报（记忆） ===================== -->
+	<ThoughtDef>
+		<defName>QING_Th_GraveRevenge</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>10</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>大仇得报</label>
+				<description>账本上那一页，终于划掉了。{PAWN_nameDef}长出一口气，觉得今天的饭菜格外香。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 痛失恩人（记忆） ===================== -->
+	<ThoughtDef>
+		<defName>QING_Th_LostBenefactor</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<durationDays>20</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>痛失恩人</label>
+				<description>那笔账再也还不上去了。{PAWN_nameDef}翻到那一页看了很久，最后还是合上了账本。</description>
+				<baseMoodEffect>-8</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 被辜负（社交记忆） ===================== -->
+	<!--
+	     stackLimitForSameOtherPawn=1 的用意：
+	       同一个人同时只能留下一条「被辜负」，
+	       想再触发必须等这条 15 天到期 —— 这就是冷却，
+	       不需要额外写计时字段，也不会污染存档。
+	-->
+	<ThoughtDef>
+		<defName>QING_Th_Betrayed</defName>
+		<thoughtClass>Thought_MemorySocial</thoughtClass>
+		<durationDays>15</durationDays>
+		<stackLimit>1</stackLimit>
+		<stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+		<stages>
+			<li>
+				<label>被辜负</label>
+				<description>是{0}吗……{PAWN_nameDef}把那页账翻过来看了很久，最后还是合上了。</description>
+				<baseMoodEffect>-10</baseMoodEffect>
+				<baseOpinionOffset>-10</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

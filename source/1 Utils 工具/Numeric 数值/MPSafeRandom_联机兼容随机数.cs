@@ -28,7 +28,7 @@ namespace QING_Traits
     /// 4. 内部随机内核由"每次 new Random(seed)"改为无分配的整数混淆（splitmix64），兼顾性能与跨端一致性。
     ///    ⚠️ 注意：内核变更后，所有已应用调用点的随机序列都会与旧版本不同（两端同步更新模组即不受影响）。
     /// </summary>
-    public static class MPSafeRandom
+    internal static class MPSafeRandom
     {
         #region 基础随机
 

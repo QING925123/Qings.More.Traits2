@@ -86,6 +86,7 @@ Some traits, once released, attract frequent questions along the lines of "why i
 
 ## ◆ Related Pages
 
+· [Trait tag system](ch3_trait_tags) — the coloured badges on traits (Personality / Combat / Production…), a different system from this page
 · [Common terms index](ch3_common)
 · [DLC-Exclusive Terms](ch3_dlc)
 · [Trait Catalogue](ch2_traits)

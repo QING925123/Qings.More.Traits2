@@ -22,7 +22,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Hediff), nameof(Hediff.Visible), MethodType.Getter)]
     [QingPatchOwner("Hediff")]
-    public static class Patch_隐藏内部健康状态
+    internal static class Patch_隐藏内部健康状态
     {
         /// <summary>
         /// 后置补丁：在游戏算出原版可见性之后，再按扩展配置决定是否强制隐藏。

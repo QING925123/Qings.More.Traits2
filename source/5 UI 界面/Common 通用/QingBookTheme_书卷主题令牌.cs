@@ -18,7 +18,7 @@ namespace QING_Traits
     ///
     /// 全部为 readonly 静态字段 / const，无运行时分配。
     /// </summary>
-    public static class QingBookTheme
+    internal static class QingBookTheme
     {
         // ═══════════════════════════════════════════════════════════
         // 几何令牌

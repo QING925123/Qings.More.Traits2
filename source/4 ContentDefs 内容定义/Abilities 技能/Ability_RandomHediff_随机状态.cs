@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -95,7 +95,7 @@ namespace QING_Traits
             // 防御性检查：候选列表不能为空
             if (props.hediffEntries == null || props.hediffEntries.Count == 0)
             {
-                LogUtil.Warning("[QING_Traits] AbilityRandomHediff：候选健康状态列表为空，请检查XML配置");
+                LogUtil.Warning("AbilityRandomHediff：候选健康状态列表为空，请检查XML配置");
                 return;
             }
 
@@ -110,7 +110,7 @@ namespace QING_Traits
             int selectedIndex = MPSafeRandom.SelectByWeight(weights, caster, "AbilityRandomHediff");
             if (selectedIndex < 0 || selectedIndex >= props.hediffEntries.Count)
             {
-                LogUtil.Warning("[QING_Traits] AbilityRandomHediff：随机选择失败，使用默认第一个");
+                LogUtil.Warning("AbilityRandomHediff：随机选择失败，使用默认第一个");
                 selectedIndex = 0;
             }
 
@@ -120,7 +120,7 @@ namespace QING_Traits
             HediffDef targetHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(selectedEntry.hediffDefName);
             if (targetHediffDef == null)
             {
-                LogUtil.Error($"[QING_Traits] AbilityRandomHediff：找不到HediffDef '{selectedEntry.hediffDefName}'，请确认defName正确");
+                LogUtil.Error($"AbilityRandomHediff：找不到HediffDef '{selectedEntry.hediffDefName}'，请确认defName正确");
                 return;
             }
 
@@ -128,7 +128,7 @@ namespace QING_Traits
             Hediff hediff = HediffMaker.MakeHediff(targetHediffDef, caster);
             if (hediff == null)
             {
-                LogUtil.Error($"[QING_Traits] AbilityRandomHediff：创建Hediff '{selectedEntry.hediffDefName}' 失败");
+                LogUtil.Error($"AbilityRandomHediff：创建Hediff '{selectedEntry.hediffDefName}' 失败");
                 return;
             }
 

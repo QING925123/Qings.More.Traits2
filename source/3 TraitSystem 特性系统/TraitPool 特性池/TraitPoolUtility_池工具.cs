@@ -11,7 +11,7 @@ namespace QING_Traits.TraitPool
     ///
     /// 这里只做「取出来、排版好」的活，任何带副作用的抽取逻辑都在 TraitPoolQuery。
     /// </summary>
-    public static class TraitPoolUtility
+    internal static class TraitPoolUtility
     {
         /// <summary>标签行前缀的翻译键。中英文本见 Languages 下的 Keyed 文件。</summary>
         public const string TagLineKey = "QING_TraitPool_TagLine";

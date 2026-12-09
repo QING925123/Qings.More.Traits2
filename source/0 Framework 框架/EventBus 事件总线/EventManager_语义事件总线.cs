@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Verse;
 
-namespace QING_Traits.PatchSystem.EventSystem
+namespace QING_Traits.EventBus
 {
     /// <summary>
     /// 事件管理中心 - 统一管理所有游戏事件
@@ -132,7 +132,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
+                        LogUtil.Error($"事件处理异常: {ex}");
                     }
                 }
             }
@@ -275,7 +275,7 @@ namespace QING_Traits.PatchSystem.EventSystem
                         }
                         catch (Exception ex)
                         {
-                            LogUtil.Error($"[QING_Traits] 事件处理异常: {ex.Message}");
+                            LogUtil.Error($"事件处理异常: {ex}");
                         }
                     }
                 }
@@ -295,33 +295,61 @@ namespace QING_Traits.PatchSystem.EventSystem
     /// <summary>
     /// 事件缓存管理器
     /// 
-    /// 性能优化v2：
-    /// - 添加容量保护机制，防止极端场景下缓存无限增长
-    /// - 使用实例级复用数组替代 new List<>()，消除定期GC分配
+    /// 去重语义：同一去重键在滚动 600 刻窗口内只放行一次（窗口按游戏刻算，不进存档）。
+    /// 清理方式：写入时登记过期队列，每 250 刻从队头增量弹出（摊销 O(1)）；
+    /// 既不全表扫描，也不限制单次删除条数 —— 旧实现的「单次最多删 8 条」会让过期项长期积压。
     /// </summary>
     public class Qing_EventCacheManager
     {
-        // 事件缓存字典
+        // 事件缓存字典：去重键 → 上次处理时的游戏刻
         private readonly Dictionary<string, int> eventCache = [];
+
+        // 过期顺序队列：按“写入游戏刻”单调递增记录每一个缓存项。
+        //
+        // 【为什么需要它】去重窗口是滚动 600 刻，而清理是每 250 刻跑一次。
+        // 只要队列头部那一条还没过期，后面所有条目一定也没过期（TicksGame 单调递增），
+        // 所以清理只需要从队头开始弹出，摊销 O(1)，不必每次全表扫描。
+        //
+        // 【懒删除】同一个键在窗口过期后再次写入时，队列里会留下它的旧条目；
+        // 弹出时用 (key, tick) 与字典里的当前值做一次比对，对不上就只丢队列项、不动字典。
+        private readonly Queue<CacheEntry> _expiryQueue = new();
 
         // 缓存过期时间（刻）
         private readonly int cacheExpiry = 600;
 
-        // 缓存容量上限（超过此值时立即触发清理）
-        // 防止大型战斗+多特性殖民者场景下 eventCache 膨胀到数百条目
+        // 缓存条数监控阈值：**只用于告警，不再触发热路径清理**
+        //
+        // 历史实现是「条数 ≥ 128 时每条新事件都跑一次全表清理」，两个毛病：
+        // ① 大型战斗里 600 刻内可能产生几百个不同去重键（近战键是「攻击者_目标」的组合），
+        //    此时每来一条新事件就全表扫一遍，是 O(n²) 抖动；
+        // ② 那次清理只删过期项、且每次最多删 8 条，战斗刚开始没有过期项，等于白扫。
+        // 现在改为：清理完全由 250 刻的增量清理负责，阈值退化成日志探针。
+        // 不淘汰「未过期」条目是刻意的——淘汰会让去重窗口缩短，导致同一次攻击被重复计数。
         private const int MaxCacheSize = 128;
 
-        // 清理缓冲区（实例级复用，避免每次 CleanupCache 都分配新 List<string> 对象）
-        // 原问题：每250Tick分配一个小对象 → 长时间运行产生持续GC压力
-        // 解决：预分配固定大小数组，整个生命周期只创建一次
-        private readonly string[] _cleanupBuffer = new string[8];
+        // 队列惰性残留的兜底上限倍数：队列长度超过「字典条数 × 该倍数 + 64」时重建一次队列
+        private const int QueueRebuildFactor = 2;
+
+        // 水位告警的「已布防」标志：越过阈值只报一条日志，回落到一半以下才重新布防，
+        // 避免战斗密集期每 600 刻刷一次警告把 Player.log 泡软。
+        private bool _limitWarned;
+
+        /// <summary>
+        /// 过期队列条目：写入时的键与游戏刻，用于判断队列项是否仍然有效。
+        /// 用 readonly struct 是为了让 Queue 内部只搬值、不产生堆分配。
+        /// </summary>
+        private readonly struct CacheEntry(string key, int tick)
+        {
+            public readonly string Key = key;
+            public readonly int Tick = tick;
+        }
         
         /// <summary>
         /// 检查事件是否应该处理
-        /// 
-        /// 性能优化v2：增加容量保护机制
-        /// 当缓存条目超过 MaxCacheSize（128）时立即触发清理，
-        /// 防止极端场景（大型战斗+多特性殖民者）导致缓存无限增长
+        ///
+        /// 语义与旧实现完全一致：同一去重键在滚动 600 刻窗口内只放行一次。
+        /// 变化只在清理方式——写入时顺手记进过期队列，清理改由 CleanupCache 增量完成；
+        /// 条数超阈值时**不再**当场全表清理（那会在大型战斗里退化成 O(n²)），只留一条节流告警。
         /// </summary>
         /// <param name="eventKey">事件键</param>
         /// <returns>是否应该处理</returns>
@@ -338,77 +366,106 @@ namespace QING_Traits.PatchSystem.EventSystem
                 }
             }
 
-            // 更新缓存
+            // 更新缓存，并记下写入顺序供增量清理使用
             eventCache[eventKey] = currentTick;
+            _expiryQueue.Enqueue(new CacheEntry(eventKey, currentTick));
 
-            // 容量保护：当缓存条目超过阈值时立即触发强制清理
-            // 触发条件：大型战斗（大量近战/远程攻击事件）+ 多特性殖民者
+            // 条数监控：越过阈值只报第一条，回落到一半以下才重新布防。
+            // 战斗里 600 刻内出现几百个不同去重键是正常水位（近战键是「攻击者_目标」组合），
+            // 不需要处理，真正的清理由 250 刻的 CleanupCache 全权负责。
             if (eventCache.Count >= MaxCacheSize)
             {
-                ForceCleanup(currentTick);
+                if (!_limitWarned)
+                {
+                    _limitWarned = true;
+                    LogUtil.Warning($"事件去重缓存越过 {MaxCacheSize} 条水位（当前 {eventCache.Count}），" +
+                                    "属战斗密集期的正常现象，将由 250 刻增量清理回收。");
+                }
             }
 
             return true;
         }
         
         /// <summary>
-        /// 清理过期缓存
-        /// 
-        /// 性能优化v2：使用实例级复用数组替代 new List<>()
-        /// 原问题：每250Tick创建一个新 List<string> 对象 → 长时间运行产生持续GC压力
-        /// 解决：使用预分配的 _cleanupBuffer 数组，整个生命周期只分配一次
+        /// 清理过期缓存（每 250 刻由统一调度器驱动）
+        ///
+        /// 与旧实现的两点差别：
+        /// ① 旧实现每次都全表扫描，且单次最多只删 8 条 —— 清理速率被硬编码上限卡住，
+        ///    战斗后攒下几百条过期项时要跑几十轮才清得干净；
+        /// ② 新实现只从过期队列头部弹，队首没过期就立刻收敛，摊销 O(1)、一次清光。
+        /// 去重语义完全没变：窗口仍是滚动的 600 刻。
         /// </summary>
         public void CleanupCache()
         {
-            if (eventCache.Count == 0) return;
+            if (eventCache.Count == 0 && _expiryQueue.Count == 0) return;
 
             int currentTick = Find.TickManager.TicksGame;
 
-            // 使用实例级复用缓冲区（避免 GC 分配）
-            int removeCount = 0;
+            EvictExpired(currentTick);
 
-            foreach (var kv in eventCache)
+            // 兜底：键被 InvalidateEventCache 反复失效、或过期后又被重新写入时，
+            // 队列里会留下对不上号的历史条目（懒删除）。正常量级很小，
+            // 一旦超过「字典条数 × 2 + 64」就重建一次队列，把残留彻底回收。
+            if (_expiryQueue.Count > eventCache.Count * QueueRebuildFactor + 64)
             {
-                if (currentTick - kv.Value >= cacheExpiry && removeCount < _cleanupBuffer.Length)
-                {
-                    _cleanupBuffer[removeCount++] = kv.Key;
-                }
+                RebuildQueue();
             }
 
-            // 批量移除过期的键
-            for (int i = 0; i < removeCount; i++)
+            // 水位回落后解除告警布防，下次再冲高时会重新报一条
+            if (_limitWarned && eventCache.Count < MaxCacheSize / 2)
             {
-                eventCache.Remove(_cleanupBuffer[i]);
+                _limitWarned = false;
             }
         }
 
         /// <summary>
-        /// 强制清理过期缓存（内部使用）
-        /// 
-        /// 与 CleanupCache 的区别：
-        /// - 此方法接受外部传入的 currentTick 参数，避免重复获取
-        /// - 由 ShouldProcessEvent 在容量超限时调用
-        /// 
-        /// 使用场景：
-        /// - eventCache 条目数超过 MaxCacheSize（128）时立即触发
-        /// - 防止极端场景下缓存无限增长导致内存占用过高
+        /// 从过期队列头部弹出所有已过期条目，并同步删掉字典里对应的键。
+        ///
+        /// 队列按写入刻单调递增排列（TicksGame 只增不减），
+        /// 所以「队首还没过期」就等于「后面全都没过期」，可以立即停止。
         /// </summary>
-        /// <param name="currentTick">当前游戏Tick（由调用方提供）</param>
-        private void ForceCleanup(int currentTick)
+        private void EvictExpired(int currentTick)
         {
-            int removeCount = 0;
-
-            foreach (var kv in eventCache)
+            while (_expiryQueue.Count > 0)
             {
-                if (currentTick - kv.Value >= cacheExpiry && removeCount < _cleanupBuffer.Length)
+                CacheEntry entry = _expiryQueue.Peek();
+                if (currentTick - entry.Tick < cacheExpiry)
                 {
-                    _cleanupBuffer[removeCount++] = kv.Key;
+                    break;
+                }
+
+                _expiryQueue.Dequeue();
+
+                // 懒删除校验：只有字典里记的还是这条写入才删得对。
+                // 若该键在过期后被重新写入，字典里已是新刻，这里必须放过它。
+                if (eventCache.TryGetValue(entry.Key, out int recordedTick) && recordedTick == entry.Tick)
+                {
+                    eventCache.Remove(entry.Key);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 重建过期队列：只保留「字典里仍然对得上号」的条目，按刻重新排序后装回。
+        /// 只在队列异常膨胀时调用（罕见路径），允许这点分配。
+        /// </summary>
+        private void RebuildQueue()
+        {
+            List<CacheEntry> alive = [];
+            while (_expiryQueue.Count > 0)
+            {
+                CacheEntry entry = _expiryQueue.Dequeue();
+                if (eventCache.TryGetValue(entry.Key, out int recordedTick) && recordedTick == entry.Tick)
+                {
+                    alive.Add(entry);
                 }
             }
 
-            for (int i = 0; i < removeCount; i++)
+            alive.Sort(static (a, b) => a.Tick.CompareTo(b.Tick));
+
+            for (int i = 0; i < alive.Count; i++)
             {
-                eventCache.Remove(_cleanupBuffer[i]);
+                _expiryQueue.Enqueue(alive[i]);
             }
         }
 
@@ -420,11 +477,16 @@ namespace QING_Traits.PatchSystem.EventSystem
         /// - 特性被移除后短时间内再次添加，TraitAddedEvent 的去重键相同会被当作重复事件丢弃
         /// - 在 TraitRemovedEventHandler 中调用，主动清除对应 Pawn+TraitDef 的 TraitAdded 缓存
         /// </summary>
+        /// <remarks>
+        /// 只动字典、不动过期队列：队列里对应条目会在清理时因「刻对不上」被自动丢弃（懒删除），
+        /// 所以这里不需要额外维护顺序；最坏情况只是队列比字典略长，由 CleanupCache 的兜底重建回收。
+        /// </remarks>
         /// <param name="eventKey">需要失效的事件键</param>
         public void InvalidateEventCache(string eventKey)
         {
-            if (eventKey != null && eventCache.ContainsKey(eventKey))
+            if (eventKey != null)
             {
+                // Dictionary.Remove 不存在时返回 false，不必先 ContainsKey 再删（旧写法是两次查表）
                 eventCache.Remove(eventKey);
             }
         }

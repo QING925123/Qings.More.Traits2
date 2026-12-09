@@ -23,7 +23,7 @@ namespace QING_Traits.TraitRaritySystem
     /// 2. ApplyRaritySettings() 修改原始值记录（作为新的"原始值"）
     /// 3. ApplySettings() 应用控制面板的自定义设置（覆盖一切）
     /// </summary>
-    public static class TraitColorLoader
+    internal static class TraitColorLoader
     {
         /// <summary>
         /// 表示"所有degree"的特殊值
@@ -54,7 +54,7 @@ namespace QING_Traits.TraitRaritySystem
 
             if (!applyColor)
             {
-                LogUtil.Message("[QING_Traits] 强制染色未启用，恢复原始标签");
+                LogUtil.Message("强制染色未启用，恢复原始标签");
                 // 恢复所有特性的原始标签
                 RestoreOriginalLabels();
             }
@@ -143,7 +143,7 @@ namespace QING_Traits.TraitRaritySystem
                             TraitRarityDef rarityDef = TraitRarityDefCache.GetRarityDef(degreeRarityToUse);
                             if (rarityDef == null)
                             {
-                                LogUtil.Warning($"[QING_Traits] 特性 {traitDef.defName} degree {degreeData.degree} 的稀有度 {degreeRarityToUse} 没有找到对应的TraitRarityDef定义");
+                                LogUtil.Warning($"特性 {traitDef.defName} degree {degreeData.degree} 的稀有度 {degreeRarityToUse} 没有找到对应的TraitRarityDef定义");
                                 continue;
                             }
 
@@ -228,7 +228,7 @@ namespace QING_Traits.TraitRaritySystem
                 TraitRarityDef globalRarityDef = TraitRarityDefCache.GetRarityDef(rarityToUse);
                 if (globalRarityDef == null)
                 {
-                    LogUtil.Warning($"[QING_Traits] 特性 {traitDef.defName} 的稀有度 {rarityToUse} 没有找到对应的TraitRarityDef定义");
+                    LogUtil.Warning($"特性 {traitDef.defName} 的稀有度 {rarityToUse} 没有找到对应的TraitRarityDef定义");
                     continue;
                 }
 
@@ -310,7 +310,7 @@ namespace QING_Traits.TraitRaritySystem
             }
 
             // 输出简洁的统计日志
-            string statsLog = $"[QING_Traits] 特性稀有度系统已加载：";
+            string statsLog = $"特性稀有度系统已加载：";
             statsLog += $" B级{rarityCounts[RarityType.B]}个";
             statsLog += $" N级{rarityCounts[RarityType.N]}个";
             statsLog += $" R级{rarityCounts[RarityType.R]}个";
@@ -601,11 +601,11 @@ namespace QING_Traits.TraitRaritySystem
                         }
                     }
                 }
-                LogUtil.Message("[QING_Traits] 已恢复所有特性的原始标签");
+                LogUtil.Message("已恢复所有特性的原始标签");
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 恢复原始标签失败: {ex.Message}");
+                LogUtil.Error($"恢复原始标签失败: {ex}");
             }
         }
     }

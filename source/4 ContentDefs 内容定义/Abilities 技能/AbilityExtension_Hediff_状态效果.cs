@@ -144,7 +144,7 @@ namespace QING_Traits
             catch (System.Exception ex)
             {
                 // 自定义 key 参数数量不符时回退为无参数翻译，避免红字
-                LogUtil.Warning($"[QING_AbilityExtension_Hediff] 消息翻译异常({key})，已回退: {ex.Message}");
+                LogUtil.Warning($"[QING_AbilityExtension_Hediff] 消息翻译异常({key})，已回退: {ex}");
                 text = key.Translate();
             }
 

@@ -106,15 +106,18 @@ namespace QING_Traits
         }
     }
 
+    // ── 2026-11 迁移说明 ─────────────────────────────────────────────
+    // 原 TechnicalFusion_EMPImmunity_Patch 是直接 Harmony 挂钩
+    // Pawn_HealthTracker.AddHediff 的 Prefix，现已改为订阅 Qing_EventSystem.OnHediffAdding。
+    // 迁移同时修掉了原实现里的 `catch { return true; }`（零日志、静默 fail-open），
+    // 改为记录异常后按保守策略拦截。
+    // ─────────────────────────────────────────────────────────────────
     /// <summary>
     /// 技术融合特性 - EMP免疫补丁
     /// 为拥有技术融合特性的殖民者提供仿生体EMP免疫功能
     /// </summary>
-    [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff", [
-        typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)
-    ])]
-    [QingPatchOwner("Trait")]
-    public static class TechnicalFusion_EMPImmunity_Patch
+    [StaticConstructorOnStartup]
+    public static class TechnicalFusion_EMPImmunity
     {
         // 缓存EMP相关的Hediff定义
         private static readonly HediffDef empDisabledDef;
@@ -124,12 +127,8 @@ namespace QING_Traits
         // 缓存技术融合特性定义
         private static readonly TraitDef technicalFusionTraitDef;
 
-        // 使用 FieldRef 替代 FieldInfo，消除装箱开销，性能更好
-        private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> pawnRef =
-            AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
-
         // 静态构造函数初始化缓存
-        static TechnicalFusion_EMPImmunity_Patch()
+        static TechnicalFusion_EMPImmunity()
         {
             // 缓存技术融合特性定义（使用安全查找方式，避免Ideology DLC未安装时崩溃）
             technicalFusionTraitDef = DefDatabase<TraitDef>.GetNamedSilentFail("QING_JSRH");
@@ -138,40 +137,41 @@ namespace QING_Traits
             empDisabledDef = DefDatabase<HediffDef>.GetNamedSilentFail("EMPDisabled");
             brainShockDef = DefDatabase<HediffDef>.GetNamedSilentFail("BrainShock");
             psychicShockDef = HediffDefOf.PsychicShock;
+
+            Qing_PatchManager.Qing_EventSystem.OnHediffAdding += OnHediffAdding;
         }
 
         /// <summary>
-        /// 前缀方法：在添加Hediff前检查是否为EMP相关状态
+        /// 健康状态添加前回调：在添加Hediff前检查是否为EMP相关状态
         /// </summary>
-        public static bool Prefix(Pawn_HealthTracker __instance, Hediff hediff)
+        private static bool? OnHediffAdding(Pawn pawn, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo)
         {
+            // 步骤1：最廉价的过滤，先判断本次添加的Hediff是否属于技术融合要免疫的EMP类状态。
+            // 必须放在最前面：对无关Hediff（如其他模组的Hediff_Morgantune）直接放行，
+            // 绝不能触发任何全图扫描，否则会在其他模组遍历殖民者列表时重入修改该复用列表，
+            // 导致对方抛出 InvalidOperationException: Collection was modified。
+            HediffDef def = hediff?.def;
+            if (def == null || technicalFusionTraitDef == null)
+            {
+                return null;
+            }
+
+            bool isEMP = (empDisabledDef != null && def == empDisabledDef)
+                      || (brainShockDef != null && def == brainShockDef)
+                      || (psychicShockDef != null && def == psychicShockDef);
+
+            if (!isEMP)
+            {
+                return null;
+            }
+
             try
             {
-                // 步骤1：最廉价的过滤，先判断本次添加的Hediff是否属于技术融合要免疫的EMP类状态。
-                // 必须放在最前面：对无关Hediff（如其他模组的Hediff_Morgantune）直接放行，
-                // 绝不能触发任何全图扫描，否则会在其他模组遍历殖民者列表时重入修改该复用列表，
-                // 导致对方抛出 InvalidOperationException: Collection was modified。
-                HediffDef def = hediff?.def;
-                if (def == null || technicalFusionTraitDef == null)
-                {
-                    return true;
-                }
-
-                bool isEMP = (empDisabledDef != null && def == empDisabledDef)
-                          || (brainShockDef != null && def == brainShockDef)
-                          || (psychicShockDef != null && def == psychicShockDef);
-
-                if (!isEMP)
-                {
-                    return true;
-                }
-
                 // 步骤2：仅对命中EMP的Hediff，检查目标小人自身是否拥有技术融合特性。
                 // 只读取该小人自己的TraitSet，不做全图殖民者遍历，从根源上杜绝集合重入冲突。
-                Pawn pawn = pawnRef(__instance);
                 if (pawn?.story?.traits == null || !pawn.story.traits.HasTrait(technicalFusionTraitDef))
                 {
-                    return true;
+                    return null;
                 }
 
                 // 显示EMP免疫提示（带节流，避免同一次命中弹多条）
@@ -179,10 +179,11 @@ namespace QING_Traits
 
                 return false; // 阻止添加Hediff
             }
-            catch
+            catch (System.Exception ex)
             {
-                // 发生异常时保持原样
-                return true;
+                // 能走到这里说明「本次添加的确实是 EMP 类状态」，判定失败时按保守策略拦截
+                LogUtil.Error($"技术融合EMP免疫判定异常，已按保守策略拦截本次 {def.defName}: {ex}");
+                return false;
             }
         }
     }
@@ -193,7 +194,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(HealthCardUtility), "GetTooltip")]
     [QingPatchOwner("Trait")]
-    public static class TechnicalFusion_Tooltip_Patch
+    internal static class TechnicalFusion_Tooltip_Patch
     {
         // 缓存技术融合特性定义
         private static readonly TraitDef technicalFusionTraitDef;
@@ -245,7 +246,9 @@ namespace QING_Traits
                 sb.AppendLine();
                 sb.AppendLine();
                 // 添加EMP免疫说明文字
-                sb.Append("<color=#00FF00>" + "QING.TechnicalFusion.EMPImmuneTooltip".Translate() + "</color>");
+                // 1.7 陷阱：Translate() 返回 TaggedString，直接参与 string 拼接会走
+                // op_Implicit → StripTags()，颜色标签会被静默剥掉，必须显式 ToString()。
+                sb.Append("<color=#00FF00>" + "QING.TechnicalFusion.EMPImmuneTooltip".Translate().ToString() + "</color>");
                 __result = sb.ToString();
             }
         }
@@ -261,7 +264,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(HediffComp_ReactOnDamage), "Notify_PawnPostApplyDamage")]
     [QingPatchOwner("Trait")]
-    public static class TechnicalFusion_ReactOnDamage_Patch
+    internal static class TechnicalFusion_ReactOnDamage_Patch
     {
         // 缓存技术融合特性定义
         private static readonly TraitDef technicalFusionTraitDef;
@@ -308,8 +311,9 @@ namespace QING_Traits
 
                 return true;
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 发生异常时保持原样
                 return true;
             }
@@ -321,7 +325,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(StunHandler), "Notify_DamageApplied")]
     [QingPatchOwner("Trait")]
-    public static class TechnicalFusion_StunHandler_Patch
+    internal static class TechnicalFusion_StunHandler_Patch
     {
         // 缓存技术融合特性定义
         private static readonly TraitDef technicalFusionTraitDef;
@@ -364,8 +368,9 @@ namespace QING_Traits
                     __instance.StopStun();
                 }
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 忽略错误
             }
         }

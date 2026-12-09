@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using QING_Traits.PatchSystem;
@@ -10,7 +10,7 @@ namespace QING_Traits.Patches
     ///summary>
     [HarmonyPatch]
     [QingPatchOwner("Trait")]
-    public static class NoEscapePatch
+    internal static class NoEscapePatch
     {
         ///summary>
         /// 检查角色是否拥有听天由命特性

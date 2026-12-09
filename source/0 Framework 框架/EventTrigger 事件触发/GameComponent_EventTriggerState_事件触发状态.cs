@@ -154,7 +154,7 @@ namespace QING_Traits.EventSystem
     /// 事件触发状态工具类（静态便捷入口）
     /// 事件触发中心与未来事件补丁通过它读写状态，无需直接持有组件实例
     /// </summary>
-    public static class EventTriggerStateUtility
+    internal static class EventTriggerStateUtility
     {
         /// <summary>
         /// 获取事件触发状态组件（null 安全）

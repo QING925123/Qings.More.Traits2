@@ -43,6 +43,12 @@ namespace QING_Traits
         private bool registrationsDone = false;
 
         /// <summary>
+        /// 桶数组是否已固化（BuildBuckets 之后为 true）
+        /// 用于把「初始化后仍调用 Register」这种静默失败变成显式警告
+        /// </summary>
+        private bool bucketsBuilt = false;
+
+        /// <summary>
         /// 桶结构：间隔 + 该间隔的所有回调
         /// </summary>
         private struct TickBucket
@@ -76,6 +82,19 @@ namespace QING_Traits
 
             var scheduler = Current.Game?.GetComponent<GameComponent_UnifiedTickScheduler>();
             if (scheduler == null) return;
+
+            // 【防御】BuildBuckets 之后调度只读扁平数组，此时再写入字典不会被 tick 看到。
+            // 旧实现默默接受、什么都不发生，调用方（尤其后续新增的子系统）会误以为注册成功。
+            // 现改为明确拒绝并打警告：注册契约是「必须在 StartedNewGame/LoadedGame 的
+            // PerformRegistrations 阶段完成」，超出时机的调用是真 bug，必须暴露出来。
+            if (scheduler.bucketsBuilt)
+            {
+                LogUtil.Warning(
+                    $"[UnifiedTickScheduler] 拒绝后期注册：间隔 {intervalTicks}t 的任务 "
+                    + $"({action.Method.DeclaringType?.Name}.{action.Method.Name}) 在桶数组固化后才注册，"
+                    + "不会被执行。请把它挪进 PerformRegistrations()。");
+                return;
+            }
 
             if (!scheduler.tickGroups.TryGetValue(intervalTicks, out var list))
             {
@@ -123,7 +142,7 @@ namespace QING_Traits
             // 后者省掉了 tick 路径上 29/30 次的空方法调用。
             // 注意：该类内原本还有 IsTickInterval(250) 的缓存清理，那是全局 tick 取模，
             // 挪到 30t 频段后会变成 750t 才命中一次，因此它被拆成独立的 DoCleanupCache 注册。
-            Register(30, QING_Traits.PatchSystem.EventSystem.Qing_EventManager.DoTick);
+            Register(30, QING_Traits.EventBus.Qing_EventManager.DoTick);
 
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
@@ -144,7 +163,7 @@ namespace QING_Traits
             // 记录内容是「剩余 tick 数」，按 250 步长递减与原语义完全等价。
             Register(250, GameComponent_QuestTracker.DoTick);
             // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
-            Register(250, QING_Traits.PatchSystem.EventSystem.Qing_EventManager.DoCleanupCache);
+            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache);
 
             // === 360t 频段（约6秒）===
             // 情绪辐振状态更新（原 UpdateInterval = 360）
@@ -215,6 +234,9 @@ namespace QING_Traits
                     Actions = [.. kv.Value]
                 };
             }
+
+            // 固化完成：此后 Register 一律拒绝并告警（见 Register 内的防御分支）
+            bucketsBuilt = true;
         }
 
         #endregion

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!--===================================================================
+	      QING_Traits Grudge-Keeper trait - English Translation
+	      =================================================================-->
+
+	<!-- === Ledger summary appended to the trait tooltip === -->
+	<!-- {0} = other pawn short name; {1} = opinion value -->
+	<QING_JC_Tip_Hated>Worst enemy: {0} (opinion {1})</QING_JC_Tip_Hated>
+	<QING_JC_Tip_Treasured>Most grateful to: {0} (opinion {1})</QING_JC_Tip_Treasured>
+	<QING_JC_Tip_Neutral>The ledger has no names in it yet.</QING_JC_Tip_Neutral>
+	<QING_JC_Tip_NoMap>(Off the map - the ledger cannot be opened)</QING_JC_Tip_NoMap>
+</LanguageData>

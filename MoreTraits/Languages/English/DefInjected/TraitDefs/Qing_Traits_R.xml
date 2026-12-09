@@ -69,8 +69,8 @@
 	<QING_JJH.degreeDatas.0.description>{PAWN_nameDef} is the sort who knows a few people wherever {PAWN_pronoun} goes, and makes a friend in a few words. {PAWN_possessive} social web runs in every direction like a spider's, and friends always find a reason to visit - even just passing by, they stop to say hello.\n\n&lt;color=#00FF00&gt;【Status】\n - Periodically calls visitors&lt;/color&gt;</QING_JJH.degreeDatas.0.description>
 	<!-- EN: 交际花 -->
 	<QING_JJH.degreeDatas.0.label>Social Butterfly</QING_JJH.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。对{PAWN_pronoun}而言，药物不是消遣品，而是精密调控生理与心理状态的可计算商品。\n\n‹color=#00FF00›【状态】\n - 每天为自己调配一种特殊药水以获得加成‹/color› -->
-	<QING_JJYYS.degreeDatas.0.description>{PAWN_nameDef} knows the molecular structure of every psychoactive substance, the craft of plant refinement, and the workings of neural receptors. {PAWN_pronoun} can raise a crop's active content through subtle growing adjustments, and can judge the gap between supply and demand precisely enough to move the product at top premium into hidden sales networks. To {PAWN_pronoun}, drugs are no diversion but a calculable commodity for the precise regulation of body and mind.\n\n&lt;color=#00FF00&gt;【Status】\n - Mixes a special draught each day for a bonus&lt;/color&gt;</QING_JJYYS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。\n\n‹color=#00FF00›【状态】\n - 每天为自己调配一种特殊药水以获得加成‹/color› -->
+	<QING_JJYYS.degreeDatas.0.description>{PAWN_nameDef} knows the molecular structures of all kinds of psychoactive substances, the craft of plant refinement, and the mechanisms of neural receptors. {PAWN_pronoun} can raise the active content of crops through subtle growing adjustments, and can judge gaps in market supply and demand precisely enough to move the product at the highest premium into hidden sales networks.\n\n&lt;color=#00FF00&gt;【Status】\n - Mixes a special potion for {PAWN_objective} each day for a bonus&lt;/color&gt;</QING_JJYYS.degreeDatas.0.description>
 	<!-- EN: 禁忌药研师 -->
 	<QING_JJYYS.degreeDatas.0.label>Forbidden Pharmacologist</QING_JJYYS.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}对黄金有着近乎痴迷的执着。{PAWN_pronoun}总能从矿石中发现黄金——但这份专注也让{PAWN_pronoun}对普通矿石兴趣寥寥\n\n‹color=#00FF00›【状态】\n - 「任务」：采矿时总能发现一些黄金！‹/color› -->
@@ -104,8 +104,8 @@
 	<QING_KGMX.degreeDatas.0.description>Whatever {PAWN_nameDef} cannot forget is carved into the bone. Every thought and feeling piles up in the chest and ferments into something stronger.\n\n&lt;color=#00FF00&gt; - All memory-type mood effects last twice as long.&lt;/color&gt;</QING_KGMX.degreeDatas.0.description>
 	<!-- EN: 刻骨铭心 -->
 	<QING_KGMX.degreeDatas.0.label>Carved Into the Bone</QING_KGMX.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_pronoun}枪口倾泻而出的弹雨，与其说是精准打击，不如说是用火力编织的死亡风暴。 -->
-	<QING_KQS.degreeDatas.0.description>{PAWN_nameDef}'s trigger finger always outruns the thought of aiming, and the frenzy of {PAWN_possessive} shooting leaves the barrel hot enough to smoke. What pours from {PAWN_pronoun}'s muzzle is less a precise strike than a storm of death woven from firepower.</QING_KQS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_pronoun}枪口倾泻而出的弹雨，将平等的为每一个站在{PAWN_nameDef}枪口前不长眼的人带来死亡。 -->
+	<QING_KQS.degreeDatas.0.description>{PAWN_nameDef}'s trigger finger always outruns the thought of aiming, and the frenzy of {PAWN_possessive} shooting leaves the barrel hot and smoking. The rain of bullets pouring from {PAWN_possessive} muzzle will bring death equally to every fool who stands in front of {PAWN_nameDef}'s gun.</QING_KQS.degreeDatas.0.description>
 	<!-- EN: 快枪手 -->
 	<QING_KQS.degreeDatas.0.label>Quick Draw</QING_KQS.degreeDatas.0.label>
 	<!-- EN: 长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_possessive}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。\n\n‹color=#00FF00›【状态】\n - 在热浪时，感觉不到疲倦‹/color› -->
@@ -137,15 +137,15 @@
 	<!-- EN: 肉畜 -->
 	<QING_RC.degreeDatas.0.label>Meat Livestock</QING_RC.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n‹color=#00FF00› - 阅读时会感到开心，读书获得点数翻倍‹/color› -->
-	<QING_SDZ.degreeDatas.0.description>{PAWN_nameDef} savours time alone in the company of words. With a book in hand, {PAWN_pronoun} sinks into a quiet inner world and is not easily irritated by a dreary environment or a long wait.\n\n&lt;color=#00FF00&gt; - Happy while reading, and reading grants double points&lt;/color&gt;</QING_SDZ.degreeDatas.0.description>
+	<QING_SDZ.degreeDatas.0.description>{PAWN_nameDef} savours time alone in the company of words. With a book in hand, {PAWN_pronoun} sinks into a quiet inner world and is not easily irritated by a dreary environment or a long wait.\n\n&lt;color=#00FF00&gt; - Happy while reading, and reading grants double points\n - Reading for 2 hours in a day grants "Intellectual Nourishment"\n - Three days with almost no reading triggers "Book Craving"&lt;/color&gt;</QING_SDZ.degreeDatas.0.description>
 	<!-- EN: 嗜读者 -->
 	<QING_SDZ.degreeDatas.0.label>Bibliophile</QING_SDZ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的第一枪总是快若闪电，{PAWN_possessive}的反射神经在开火前会发出诡异的蓝光。随之而来的系统宕机期却让{PAWN_pronoun}连更换弹匣都变得像慢动作回放。 -->
 	<QING_SJGZ.degreeDatas.0.description>{PAWN_nameDef}'s first shot is always lightning-fast, and {PAWN_possessive} reflex nerves glow an eerie blue before firing. The system crash that follows, however, leaves {PAWN_pronoun} changing a magazine as if in slow-motion replay.</QING_SJGZ.degreeDatas.0.description>
 	<!-- EN: 神经过载 -->
 	<QING_SJGZ.degreeDatas.0.label>Neural Overload</QING_SJGZ.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言不是天气数据，而是一首完整的叙事诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤\n\n‹color=#00FF00›【状态】\n - 四季状态转换（恒定季节不生效）‹/color› -->
-	<QING_SJLZ.degreeDatas.0.description>{PAWN_nameDef}'s pulse seems synced to this planet's own. {PAWN_pronoun} senses the first breath of spring in the wind and hears the sigh of falling winter snow. The turning of the seasons is not weather data to {PAWN_pronoun} but a complete narrative poem - {PAWN_nameDef} is uplifted as all things grow and saddened as plants wither.\n\n&lt;color=#00FF00&gt;【Status】\n - Seasonal state changes (has no effect under permanent seasons)&lt;/color&gt;</QING_SJLZ.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言是一首唯美的长诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤。\n\n‹color=#00FF00›【状态】\n - 四季状态转换（恒定季节不生效）‹/color› -->
+	<QING_SJLZ.degreeDatas.0.description>{PAWN_nameDef}'s pulse seems to beat in time with this planet. {PAWN_pronoun} can sense the first breath of spring in the wind, and hear the sigh of falling winter snow. To {PAWN_pronoun}, the turning of the seasons is a beautiful long poem — {PAWN_nameDef} is uplifted as all things grow, and saddened as plants wither.\n\n&lt;color=#00FF00&gt;【Status】\n - Seasonal state changes (no effect under permanent seasons)&lt;/color&gt;</QING_SJLZ.degreeDatas.0.description>
 	<!-- EN: 四季旅者 -->
 	<QING_SJLZ.degreeDatas.0.label>Traveler of Seasons</QING_SJLZ.degreeDatas.0.label>
 	<!-- EN: 每当{PAWN_nameDef}达到生死边缘，{PAWN_possessive}身体就会发生不可思议的变化。可能觉醒新能力，也可能产生严重缺陷-没人知道这次濒死会让{PAWN_pronoun}变成什么样。机械族将其标记为"异常进化现象"。\n\n‹color=#00FF00›【状态】\n - 「死亡」随机获得一个新特性。\n - 「免疫」复活病‹/color›
@@ -262,15 +262,15 @@
 	<!-- EN: 重机依赖 -->
 	<QING_ZJYL.degreeDatas.0.label>Heavy Machinery Dependent</QING_ZJYL.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_pronoun}最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n‹color=#00FF00›【状态】\n - 室内提供增益，室外提供减益‹/color› -->
-	<QING_ZJZ.degreeDatas.0.description>{PAWN_nameDef} believes that all the tenderness of the universe is kept within four walls. {PAWN_possessive} greatest happiness is to pull out an old book under a dim lamp; at home, even plain food tastes of home.\n\n&lt;color=#00FF00&gt;【Status】\n - Grants a bonus indoors and a penalty outdoors&lt;/color&gt;</QING_ZJZ.degreeDatas.0.description>
+	<QING_ZJZ.degreeDatas.0.description>{PAWN_nameDef} believes that all the tenderness of the universe is kept within four walls. {PAWN_possessive} greatest happiness is to pull out an old book under a dim lamp; at home, even plain food tastes of home.\n\n&lt;color=#00FF00&gt;【Status】\n - Grants a bonus indoors and a penalty outdoors\n - Requires 1.5 hours indoors to settle into "At Ease Indoors"; leaving for over 30 minutes resets the timer\n - Staying indoors for 10 hours straight brings on "Stuffy", so step outside now and then&lt;/color&gt;</QING_ZJZ.degreeDatas.0.description>
 	<!-- EN: 宅居者 -->
 	<QING_ZJZ.degreeDatas.0.label>Homebody</QING_ZJZ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}拥有杰出的科研天赋，能比其他殖民者更快速地破解科技难题。{PAWN_pronoun}的研究台总是堆满复杂的图表和精密的计算设备。\n\n‹color=#00FF00›【状态】\n - 「任务」：完成5次研究以加速研究‹/color› -->
 	<QING_ZLCQ.degreeDatas.0.description>{PAWN_nameDef} has outstanding research talent, cracking technological problems faster than other colonists. {PAWN_possessive} research bench is always heaped with complex charts and precision computing equipment.\n\n&lt;color=#00FF00&gt;【Status】\n - "Quest": complete 5 research projects to speed up research&lt;/color&gt;</QING_ZLCQ.degreeDatas.0.description>
 	<!-- EN: 智力超群 -->
 	<QING_ZLCQ.degreeDatas.0.label>Intellectually Gifted</QING_ZLCQ.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n‹color=#00FF00›【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复‹/color› -->
-	<QING_ZRT.degreeDatas.0.description>{PAWN_nameDef}'s skin has a natural flame-retardant property: even direct contact with fire will not set {PAWN_pronoun} alight. This peculiar physiology comes not from augmentation but from birth. Though {PAWN_pronoun} is not burned the way an ordinary creature would be, the searing pain of high heat is still felt - meaning that in a fire {PAWN_pronoun} will not catch and burn, yet must still endure agonising pain.\n\n&lt;color=#00FF00&gt;【Status】\n - When "Being hit" &gt;= 1 with fire or burn damage, accelerates self-recovery&lt;/color&gt;</QING_ZRT.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n‹color=#00FF00›【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复‹/color› -->
+	<QING_ZRT.degreeDatas.0.description>{PAWN_nameDef}'s skin has a natural flame-retardant property: even direct contact with fire will not set {PAWN_pronoun} alight. Though {PAWN_pronoun} is not burned by fire the way an ordinary creature would be, {PAWN_pronoun} can still feel the searing pain of high heat — which means that in a fire, {PAWN_pronoun} will not catch fire or take burning damage, yet must still endure intense pain.\n\n&lt;color=#00FF00&gt;【Status】\n - When "Hit" &gt;= 1 and the damage is fire or burn, accelerates self-recovery&lt;/color&gt;</QING_ZRT.degreeDatas.0.description>
 	<!-- EN: 阻燃体 -->
 	<QING_ZRT.degreeDatas.0.label>Flame-Retardant</QING_ZRT.degreeDatas.0.label>
 </LanguageData>

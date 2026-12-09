@@ -47,7 +47,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(JobDriver_EnterBuilding), "MakeNewToils")]
     [QingPatchOwner("Content")]
-    public static class Patch_JobDriver_EnterBuilding_FreeEntry
+    internal static class Patch_JobDriver_EnterBuilding_FreeEntry
     {
         [HarmonyPrefix]
         public static bool Prefix(JobDriver_EnterBuilding __instance, ref IEnumerable<Toil> __result)
@@ -98,7 +98,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(JobDriver_CarryToBuilding), "MakeNewToils")]
     [QingPatchOwner("Content")]
-    public static class Patch_JobDriver_CarryToBuilding_FreeEntry
+    internal static class Patch_JobDriver_CarryToBuilding_FreeEntry
     {
         [HarmonyPrefix]
         public static bool Prefix(JobDriver_CarryToBuilding __instance, ref IEnumerable<Toil> __result)

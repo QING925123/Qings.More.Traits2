@@ -127,7 +127,7 @@ namespace QING_Traits.Patches
     [HarmonyPatch(typeof(Pawn))]
     [HarmonyPatch(nameof(Pawn.WaterCellCost), MethodType.Getter)]
     [QingPatchOwner("Trait")]
-    public static class Patch_水面行走_原版水格代价通道
+    internal static class Patch_水面行走_原版水格代价通道
     {
         [HarmonyPostfix]
         public static void Postfix(Pawn __instance, ref int? __result)
@@ -156,7 +156,7 @@ namespace QING_Traits.Patches
     [HarmonyPatch(typeof(Pawn_PathFollower))]
     [HarmonyPatch(nameof(Pawn_PathFollower.GetPawnCellBaseCostOverride))]
     [QingPatchOwner("Trait")]
-    public static class Patch_水面行走_逐格移动耗时
+    internal static class Patch_水面行走_逐格移动耗时
     {
         [HarmonyPostfix]
         public static void Postfix(Pawn pawn, IntVec3 c, ref int? __result)
@@ -193,7 +193,7 @@ namespace QING_Traits.Patches
     [HarmonyPatch(typeof(Pawn_MindState))]
     [HarmonyPatch("CanGainGainThoughtNow")]
     [QingPatchOwner("Trait")]
-    public static class Patch_水面行走_湿身心情免疫
+    internal static class Patch_水面行走_湿身心情免疫
     {
         [HarmonyPrefix]
         public static bool Prefix(Pawn_MindState __instance, ThoughtDef thought, ref bool __result)

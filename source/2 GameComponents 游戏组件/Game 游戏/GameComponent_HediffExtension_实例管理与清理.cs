@@ -316,7 +316,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] NotifyKill error: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"NotifyKill error: {ex}");
             }
         }
 
@@ -337,7 +337,7 @@ namespace QING_Traits
                 foreach (var inst in instances)
                 {
                     try { inst?.OnPawnDeath(); }
-                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] OnPawnDeath error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"OnPawnDeath error: {ex}"); }
                 }
             }
 

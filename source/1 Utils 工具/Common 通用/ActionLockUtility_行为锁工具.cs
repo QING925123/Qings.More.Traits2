@@ -17,7 +17,7 @@ namespace QING_Traits
     /// <summary>
     /// 行为锁判定与文案工具。
     /// </summary>
-    public static class ActionLockUtility
+    internal static class ActionLockUtility
     {
         /// <summary>默认的"进食期间无法征召"提示文案 key</summary>
         public const string 默认进食禁征召Key = "QING_ActionLock_EatingDraftDisabled";

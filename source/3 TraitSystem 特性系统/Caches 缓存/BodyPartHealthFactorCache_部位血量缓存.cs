@@ -26,7 +26,7 @@ namespace QING_Traits.Patches
     /// 数据来源：手动计算（遍历traits的statOffsets + hediffs的statOffsets/statFactors）
     /// 继续避免使用 GetStatValue 以防止 stat 缓存循环依赖问题
     /// </summary>
-    public static class BodyPartHealthFactorCache
+    internal static class BodyPartHealthFactorCache
     {
         #region ICacheManager 桥接实现
 

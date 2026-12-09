@@ -6,8 +6,8 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: {PAWN_nameDef}被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n‹color=#00FF00›【技能】\n - 教唆他人“殉爆”‹/color› -->
-	<QING_ALTS.degreeDatas.0.description>{PAWN_nameDef} is called the "Angel of Mercy" by some followers—not because {PAWN_possessive} role is to heal, but because {PAWN_pronoun} grants a strictly defined "licence to sacrifice". Under {PAWN_possessive} witness and guidance, a believer or warrior may turn their own death into a controlled, violent martyrdom blast. More guide than killer, {PAWN_pronoun} is the one who leads others to the end.\n\n&lt;color=#00FF00&gt;【Skills】\n - Incite others to "martyrdom blast"&lt;/color&gt;</QING_ALTS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}被部分追随者称为“安乐天使”——{PAWN_possessive}无法带来治愈，而是赐予一种给予信徒的被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。\n\n‹color=#00FF00›【技能】\n - 教唆他人“殉爆”‹/color› -->
+	<QING_ALTS.degreeDatas.0.description>{PAWN_nameDef} is called the "Angel of Mercy" by some followers — {PAWN_pronoun} brings no healing, but grants believers a strictly defined "licence to sacrifice". Under {PAWN_possessive} witness and guidance, a believer or warrior may turn their own death into one controlled, violent martyrdom blast.\n\n&lt;color=#00FF00&gt;【Skills】\n - Incites others to "martyrdom blast"&lt;/color&gt;</QING_ALTS.degreeDatas.0.description>
 	<!-- EN: 安乐天使 -->
 	<QING_ALTS.degreeDatas.0.label>Angel of Mercy</QING_ALTS.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的细胞周期已被黑暗超凡智能改造。其端粒在每次分裂后会被未知机制修复，而蛋白质折叠错误与代谢毒素则被一种定向的微观熵减过程持续清除。这赋予了{PAWN_pronoun}理论上的生物学永生，但维持这种逆自然状态，需要消耗大量能量并以缓慢的同化方式从周围环境中汲取生命信息——{PAWN_possessive}意识深处，也因此被烙印下了部分黑暗超凡智能所理解的、关于痛苦与生命转移的禁忌知识。\n\n‹color=#00FF00›【基因】\n - 附加“不朽”\n【技能】\n - 转移自身所受的伤害‹/color› -->
@@ -126,8 +126,8 @@
 	<QING_SKJY.degreeDatas.0.description>Every sentence {PAWN_nameDef} speaks seems gilded; {PAWN_possessive} words can make the most ordinary goods sound like rare treasure. Traders know they are being charmed, yet still find themselves handing over more silver. {PAWN_possessive} bargaining is close to magic—enough to talk a tribal chief into trading an heirloom for a crate of rusted parts.\n\n&lt;color=#00FF00&gt;【Skills】\n - Summons trade caravans&lt;/color&gt;</QING_SKJY.degreeDatas.0.description>
 	<!-- EN: 烁口金言 -->
 	<QING_SKJY.degreeDatas.0.label>Golden Tongue</QING_SKJY.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而{PAWN_pronoun}自己，始终握有最高权限的密钥。\n\n‹color=#00FF00› - 能够使用生物编码装备‹/color› -->
-	<QING_STJS.degreeDatas.0.description>{PAWN_nameDef} has mastered a cutting-edge bioencoding technique, able to temporarily rewrite {PAWN_possessive} own cellular markers, bioelectric signals and metabolic signature. This is not permanent gene modification but a reversible, dynamic disguise of physiological traits—letting {PAWN_pronoun} "vanish" from the detection logic of most biometric systems whenever needed, while {PAWN_pronoun} always holds the highest-privilege key.\n\n&lt;color=#00FF00&gt; - Can use bioencoded equipment&lt;/color&gt;</QING_STJS.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。从而使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而{PAWN_pronoun}自己，始终握有最高权限的密钥。\n\n‹color=#00FF00› - 能够使用生物编码装备‹/color› -->
+	<QING_STJS.degreeDatas.0.description>{PAWN_nameDef} has mastered a cutting-edge bioencoding technique, able to temporarily rewrite {PAWN_possessive} own cellular markers, bioelectric signals and metabolic signature. This lets {PAWN_pronoun} "vanish" from the detection logic of most biometric systems when necessary, while {PAWN_pronoun} always holds the highest-privilege key.\n\n&lt;color=#00FF00&gt; - Can use bioencoded equipment&lt;/color&gt;</QING_STJS.degreeDatas.0.description>
 	<!-- EN: 生体技师 -->
 	<QING_STJS.degreeDatas.0.label>Bioencoding Technician</QING_STJS.degreeDatas.0.label>
 	<!-- EN: 尸臭会让常人呕吐，却让{PAWN_nameDef}嗅到某种腐朽的甜味。{PAWN_pronoun}在尸体周围会分泌异常多巴胺——就像食腐动物找到腐肉时的神经反应。每当处决囚犯后，{PAWN_pronoun}会主动申请清理尸体，并在过程中哼唱走调的歌谣。\n\n‹color=#00FF00› - 「死亡」给予大范围友方一个长时间的情绪增幅\n - 根据地图上的尸体数量提升心情‹/color›

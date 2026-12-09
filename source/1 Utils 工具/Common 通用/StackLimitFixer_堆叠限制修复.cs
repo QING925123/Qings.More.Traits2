@@ -27,7 +27,7 @@ namespace QING_Traits
     ///           正因为无法确认它的全部改写路径，防线 2 才会保留多层延迟兜底。
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class StackLimitFixer
+    internal static class StackLimitFixer
     {
         /// <summary>
         /// 必须始终保持「堆叠数为 1」的物品 defName 清单。
@@ -105,7 +105,7 @@ namespace QING_Traits
                 if (targetMethod == null)
                 {
                     // 对方改了方法名：记录一条警告便于日后跟进，但不影响游戏运行
-                    LogUtil.Warning("[QING_Traits] Detected OgreStack but could not find ModifyStackSizes; stack limit protection relies on delayed fallback only.");
+                    LogUtil.Warning("Detected OgreStack but could not find ModifyStackSizes; stack limit protection relies on delayed fallback only.");
                     return;
                 }
 
@@ -120,11 +120,11 @@ namespace QING_Traits
                     targetMethod,
                     postfix: new HarmonyMethod(typeof(StackLimitFixer), nameof(OgreStack_Postfix))
                 );
-                LogUtil.Message("[QING_Traits] Detected OgreStack. Applied compatibility patch to prevent item stacking.");
+                LogUtil.Message("Detected OgreStack. Applied compatibility patch to prevent item stacking.");
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_Traits] Failed to patch OgreStack: {ex.Message}");
+                LogUtil.Warning($"Failed to patch OgreStack: {ex}");
             }
         }
 
@@ -163,7 +163,7 @@ namespace QING_Traits
 
                 if (prefixMethod == null)
                 {
-                    LogUtil.Warning("[QING_Traits] Stack diagnostics disabled: could not resolve SpawnSetup_Prefix.");
+                    LogUtil.Warning("Stack diagnostics disabled: could not resolve SpawnSetup_Prefix.");
                     return;
                 }
 
@@ -176,7 +176,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 诊断属于附加能力，失败绝不能拖累游戏启动
-                LogUtil.Warning($"[QING_Traits] Failed to install stack diagnostics: {ex.Message}");
+                LogUtil.Warning($"Failed to install stack diagnostics: {ex}");
             }
         }
 
@@ -231,7 +231,7 @@ namespace QING_Traits
                     // 这里刻意不使用 Translate() —— 这是面向开发者的诊断信息，
                     // 中文玩家看到 defName 与数字反而更容易定位问题，也省去翻译维护成本。
                     LogUtil.Warning(
-                        $"[QING_Traits] Stack anomaly: {__instance.def.defName} ({__instance.def.label}) spawned with " +
+                        $"Stack anomaly: {__instance.def.defName} ({__instance.def.label}) spawned with " +
                         $"stackCount={__instance.stackCount} but it must always be 1. " +
                         $"Current stackLimit={__instance.def.stackLimit}. " +
                         $"An external stack-size mod likely raised the limit of this def.");
@@ -241,7 +241,7 @@ namespace QING_Traits
                     // stackCount 正常但 def.stackLimit 被改大：同样值得记录，
                     // 因为这说明外部 Mod 已经改写了定义，后续生成随时可能出现堆叠。
                     LogUtil.Warning(
-                        $"[QING_Traits] Stack limit anomaly: {__instance.def.defName} ({__instance.def.label}) has " +
+                        $"Stack limit anomaly: {__instance.def.defName} ({__instance.def.label}) has " +
                         $"stackLimit={__instance.def.stackLimit} but it must always be 1. " +
                         $"An external stack-size mod likely modified this def.");
                 }
@@ -249,7 +249,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 观察者自身绝不能成为崩溃源：任何异常都吞掉，只留一条静默记录
-                LogUtil.Warning($"[QING_Traits] Stack diagnostics prefix error: {ex.Message}");
+                LogUtil.Warning($"Stack diagnostics prefix error: {ex}");
             }
 
             // 恒返回 true，交还原版继续正常生成流程
@@ -286,7 +286,7 @@ namespace QING_Traits
 
             if (anyChanged)
             {
-                LogUtil.Message($"[QING_Traits] Stack limits enforced to 1 by {source}.");
+                LogUtil.Message($"Stack limits enforced to 1 by {source}.");
             }
         }
     }

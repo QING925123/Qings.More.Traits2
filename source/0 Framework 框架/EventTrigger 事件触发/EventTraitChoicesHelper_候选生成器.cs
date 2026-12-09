@@ -20,7 +20,7 @@ namespace QING_Traits.EventSystem
     ///   3. 抽取方式：按 commonality 权重随机抽取（高级特性权重低，天然"依据几率出现"），
     ///      不重复抽取，直到数量满足或候选耗尽
     /// </summary>
-    public static class Qing_EventTraitChoicesHelper
+    internal static class Qing_EventTraitChoicesHelper
     {
         /// <summary>
         /// 生成候选特性列表

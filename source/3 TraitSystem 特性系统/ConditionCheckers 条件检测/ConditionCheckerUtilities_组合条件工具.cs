@@ -13,7 +13,7 @@ namespace QING_Traits.ConditionCheckers
     /// 参考 Geneva Checklist 的复合条件检查模式
     /// 用于简化复杂条件的构建和复用
     /// </summary>
-    public static class ConditionCheckerUtilities
+    internal static class ConditionCheckerUtilities
     {
         #region 组合条件模式
 
@@ -75,7 +75,7 @@ namespace QING_Traits.ConditionCheckers
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] 检测器 {checker.CheckerId} 执行异常: {ex.Message}");
+                    LogUtil.Error($"检测器 {checker.CheckerId} 执行异常: {ex}");
                     results.Add((checker, false));
                 }
             }
@@ -87,7 +87,12 @@ namespace QING_Traits.ConditionCheckers
                 LogicalOperator.ExactlyN => results.Count(r => r.passed) == n,
                 LogicalOperator.AtLeastN => results.Count(r => r.passed) >= n,
                 LogicalOperator.AtMostN => results.Count(r => r.passed) <= n,
-                LogicalOperator.OnlyFirst => results.Count == 1 && results[0].passed && results.Skip(1).All(r => !r.passed),
+                // 【修复】原实现写成 results.Count == 1 && results[0].passed && ...
+                // 把「结果只有一条」和「第一个通过、其余不通过」混为一谈：
+                // 传入 [true, false] 时按枚举注释的定义应返回 true，旧代码却因
+                // Count != 1 直接返回 false，语义反转且不报错。
+                // 现改为「首项通过 + 其余全部不通过」，单条件时行为不变（[true] → true）。
+                LogicalOperator.OnlyFirst => results.Count > 0 && results[0].passed && results.Skip(1).All(r => !r.passed),
                 _ => false
             };
         }
@@ -354,7 +359,8 @@ namespace QING_Traits.ConditionCheckers
 
         /// <summary>
         /// ✅ V2.0性能优化：预分配的清理缓冲区（避免LINQ创建临时List）
-        /// 与Qing_EventManager._cleanupBuffer模式统一，消除GC压力
+        /// 与 Qing_EventCacheManager 一样走「清除时不分配」的思路，但这里仍是一次性全表扫描——
+        /// 它的有效期是 1000 刻、上限 256，规模比事件去重缓存小一个数量级，暂不需要增量队列
         /// </summary>
         private static readonly string[] _cacheCleanupBuffer = new string[256];
 
@@ -552,7 +558,7 @@ namespace QING_Traits.ConditionCheckers
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] 注册检测器失败: {checker.CheckerId} - {ex.Message}");
+                    LogUtil.Error($"注册检测器失败: {checker.CheckerId} - {ex}");
                 }
             }
         }

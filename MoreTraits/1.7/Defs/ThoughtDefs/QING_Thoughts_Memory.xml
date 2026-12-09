@@ -777,4 +777,38 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- ==================================================== 老而弥坚 · 闲聊 ==================================================== -->
+	<!--
+		【机制说明】
+		baseMoodEffect 固定写 0，实际数值由 TraitWorker_QING_LEMJ.ApplyChitchatMood 在运行时
+		写进 Thought_Memory.moodOffset（1.7 的 Thought_Memory.MoodOffset() 会把 moodOffset 直接加进结果）。
+
+		数值 = 12 - 24 × Δ，Δ 是两人「生命进度」差距（0~1）：
+		  Δ=0  ← 同龄人，聊得来，+12
+		  Δ=0.5 ← 差半个生平，0
+		  Δ=1  ← 隔了一整辈子，-12
+		用进度而不是绝对年龄差，是为了让精灵、机械、长生种都能落在同一个刻度上。
+
+		stackLimit = 1：只保留一条，重复闲聊是刷新数值与计时，不是叠加。
+	-->
+	<ThoughtDef>
+		<defName>QING_LEMJ_Chitchat</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<showBubble>true</showBubble>
+		<!-- 12 小时 -->
+		<durationDays>0.5</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>与{0}闲聊</label>
+				<description>话头一开就知道彼此隔着多少个年头。</description>
+				<!-- 实际心情值由 C# 动态写入 moodOffset，这里只做占位 -->
+				<baseMoodEffect>0</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_LEMJ</li>
+		</requiredTraits>
+	</ThoughtDef>
+
 </Defs>

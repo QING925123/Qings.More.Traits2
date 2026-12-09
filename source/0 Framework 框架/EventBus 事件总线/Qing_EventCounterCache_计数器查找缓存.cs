@@ -4,7 +4,7 @@ using QING_Traits;
 using QING_Traits.CacheSystem;
 using Verse;
 
-namespace QING_Traits.PatchSystem.EventSystem
+namespace QING_Traits.EventBus
 {
     /// <summary>
     /// 事件计数器查找缓存 —— 把「找计数器」的复杂度从 O(hediff 数 × comp 数) 降到 O(计数器数)。

@@ -38,7 +38,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch]
     [QingPatchOwner("Trait")]
-    public static class Patch_BodyPartHealthFactor
+    internal static class Patch_BodyPartHealthFactor
     {
         // 使用 FieldRef 替代 FieldInfo / Traverse，性能更好，类型安全
         private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
@@ -143,6 +143,13 @@ namespace QING_Traits.Patches
         /// <summary>
         /// 补丁：健康状态添加时标记缓存失效（V2.0新增）
         /// 方案 A：AddHediff 在中弹 / 受伤时是高频调用，仅相关 hediff 才需要失效缓存
+        ///
+        /// 【AddHediff 上的三个补丁之一，勿再新增】
+        /// 本方法是 AddHediff 上仅存的 3 个挂钩点之一（另两个在 PatchManager_Event_事件管理.cs：
+        /// 事件总线 Prefix「拦截」、事件计数 Postfix「统计」）。
+        /// 2026-11 起所有「要拦截某种 hediff」的需求统一走 Qing_EventSystem.OnHediffAdding，
+        /// 不要再往 AddHediff 上加 Prefix。
+        /// 优先级定为 First：缓存失效必须早于事件计数，避免订阅者读到过期的部位血量系数。
         /// </summary>
         [HarmonyPatch(typeof(Pawn_HealthTracker), "AddHediff",
         [
@@ -151,6 +158,7 @@ namespace QING_Traits.Patches
             typeof(DamageInfo?),
             typeof(DamageWorker.DamageResult)
         ])]
+        [HarmonyPriority(Priority.First)]
         [HarmonyPostfix]
         public static void Pawn_HealthTracker_AddHediff_Postfix(Pawn_HealthTracker __instance, Hediff hediff)
         {

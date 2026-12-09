@@ -19,7 +19,7 @@
 	<QING_TraitTag_DefaultName>新标签 {0}</QING_TraitTag_DefaultName>
 	<QING_TraitTag_RenameTitle>重命名标签</QING_TraitTag_RenameTitle>
 	<QING_TraitTag_DeleteConfirm>确定删除标签「{0}」吗？\n打过这个标签的特性只会失去这个标签，特性本身不受影响。</QING_TraitTag_DeleteConfirm>
-	<QING_TraitTag_EditorIntro>勾选下面的标签，把它们挂到这个特性上。\n这里只显示和管理你手动添加的标签；模组预置的归属不在此编辑。</QING_TraitTag_EditorIntro>
+	<QING_TraitTag_EditorIntro>勾选下面的标签，把它们挂到这个特性上。\n内置标签与自定义标签都列在这里，内置标签也可以取消勾选——以你的口径为准，下次读档不会自动加回来。</QING_TraitTag_EditorIntro>
 	<QING_TraitTag_Save>保存</QING_TraitTag_Save>
 	<QING_TraitTag_ChangeColor>换色</QING_TraitTag_ChangeColor>
 	<QING_TraitTag_Delete>删除</QING_TraitTag_Delete>

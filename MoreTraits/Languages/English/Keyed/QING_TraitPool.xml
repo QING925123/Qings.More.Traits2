@@ -19,7 +19,7 @@
 	<QING_TraitTag_DefaultName>New Tag {0}</QING_TraitTag_DefaultName>
 	<QING_TraitTag_RenameTitle>Rename Tag</QING_TraitTag_RenameTitle>
 	<QING_TraitTag_DeleteConfirm>Delete the tag "{0}"?\nTraits carrying it simply lose the tag; the traits themselves are unaffected.</QING_TraitTag_DeleteConfirm>
-	<QING_TraitTag_EditorIntro>Check the tags below to attach them to this trait.\nOnly the tags you added manually are listed here; tags shipped by the mod are not editable.</QING_TraitTag_EditorIntro>
+	<QING_TraitTag_EditorIntro>Check the tags below to attach them to this trait.\nBuilt-in and custom tags are both listed, and built-in tags can be unticked too — your reading wins, and it will not be reverted on the next load.</QING_TraitTag_EditorIntro>
 	<QING_TraitTag_Save>Save</QING_TraitTag_Save>
 	<QING_TraitTag_ChangeColor>Color</QING_TraitTag_ChangeColor>
 	<QING_TraitTag_Delete>Delete</QING_TraitTag_Delete>

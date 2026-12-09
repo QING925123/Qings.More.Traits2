@@ -12,7 +12,7 @@ namespace QING_Traits.Patches
     /// 在技能描述中显示遗忘速度相关信息
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_技能描述补丁
+    internal static class Patch_技能描述补丁
     {
         /// <summary>
         /// VSE是否加载（使用统一的模组检测工具）
@@ -80,7 +80,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 技能描述补丁错误: {ex}");
+                LogUtil.Error($"技能描述补丁错误: {ex}");
                 return null;
             }
         }

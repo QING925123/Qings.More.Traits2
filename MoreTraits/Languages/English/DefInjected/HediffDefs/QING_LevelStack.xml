@@ -34,4 +34,21 @@
 	<QING_Hediff_Stardust.stages.4.label>Stardust Gathering - IV</QING_Hediff_Stardust.stages.4.label>
 	<!-- EN: 星尘汇聚·Ⅴ（满） -->
 	<QING_Hediff_Stardust.stages.5.label>Stardust Gathering - V (Full)</QING_Hediff_Stardust.stages.5.label>
+
+	<!-- ===================================================================
+	     老而弥坚 · 档位 Hediff（QING_Hediff_Tier）
+	     四档共用一份数值表，这里只译档位名。
+	     =================================================================== -->
+	<!-- EN: 岁月在骨血里留下的刻度。年岁越长，经验越沉、身板越硬，但手脚也越不听使唤。 -->
+	<QING_Hediff_Tier.description>The marks the years leave in bone and blood. The older one grows, the deeper the experience and the tougher the frame, though the hands and feet grow less obedient.</QING_Hediff_Tier.description>
+	<!-- EN: 岁月积淀 -->
+	<QING_Hediff_Tier.label>Accumulated Years</QING_Hediff_Tier.label>
+	<!-- EN: 积淀·Ⅰ -->
+	<QING_Hediff_Tier.stages.0.label>Accumulated Years - I</QING_Hediff_Tier.stages.0.label>
+	<!-- EN: 积淀·Ⅱ -->
+	<QING_Hediff_Tier.stages.1.label>Accumulated Years - II</QING_Hediff_Tier.stages.1.label>
+	<!-- EN: 积淀·Ⅲ -->
+	<QING_Hediff_Tier.stages.2.label>Accumulated Years - III</QING_Hediff_Tier.stages.2.label>
+	<!-- EN: 积淀·Ⅳ（满） -->
+	<QING_Hediff_Tier.stages.3.label>Accumulated Years - IV (Full)</QING_Hediff_Tier.stages.3.label>
 </LanguageData>

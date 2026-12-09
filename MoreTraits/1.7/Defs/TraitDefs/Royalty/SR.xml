@@ -82,7 +82,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能代谢</label>
-				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的不是血液而是液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}来自一个将灵能视作日常养分的梦境世界，{PAWN_possessive}体内流淌的是完全迥异于寻常血液的液态化的灵能流。当{PAWN_pronoun}施展灵能时，周身会浮现出的幻影——但这种独特体质也让{PAWN_nameDef}如同精致的灵能容器，随时可能被过强的灵压撑裂。\n\n&lt;color=#00FF00&gt;【状态】\n - 低阈值下快速恢复灵能\n - 「共鸣」特性“休眠代谢”/“亢进代谢”\n  - 「共鸣奖励」休眠代谢状态/亢进代谢状态&lt;/color&gt;</description>
 				<statFactors>
 					<PsychicSensitivity>1.3</PsychicSensitivity>
 					<!--心灵敏感度系数-->

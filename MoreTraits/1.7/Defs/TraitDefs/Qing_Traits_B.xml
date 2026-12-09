@@ -11,7 +11,7 @@
 		<degreeDatas>
 			<li>
 				<label>刚愎自用</label>
-				<description>{PAWN_nameDef}将他人建议统统视为噪音，{PAWN_possessive}决策时散发的傲慢几乎形成实体屏障。当团队陷入危机时，{PAWN_pronoun}依然固执地执行着自己漏洞百出的计划——这种偏执既令人愤怒又莫名令人敬畏。</description>
+				<description>{PAWN_nameDef}非常以自我为中心，会将他人建议统统视为噪音。当团队陷入危机时，{PAWN_pronoun}依然固执地执行着自己漏洞百出的计划——这种偏执既令人愤怒又莫名令人敬畏。</description>
 				<statFactors>
 					<LearningRateFactor>0.1</LearningRateFactor>
 					<!--学习效率-->
@@ -382,7 +382,7 @@
 		<degreeDatas>
 			<li>
 				<label>笨拙</label>
-				<description>{PAWN_nameDef}学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。不是不努力，是脑子记不住——信息进去就像进了漏水的桶，存不下多少。</description>
+				<description>{PAWN_nameDef}学东西总是比别人慢半拍。复杂的操作步骤转头就忘，昨天叮嘱的事今天得再讲一遍。</description>
 				<statOffsets>
 					<QING_SkillForgetRateFactor>0.25</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
@@ -462,7 +462,7 @@
 		<degreeDatas>
 			<li>
 				<label>餐桌礼仪</label>
-				<description>{PAWN_nameDef}对"在哪里吃饭"这件事有着近乎偏执的讲究。{PAWN_pronoun}无法忍受蹲在地上、靠在墙边或是站在冷风里解决一顿饭——那不是在进食，那是在苟活。一张干净的桌子、一把稳当的椅子，才是{PAWN_pronoun}认为一个人应当保有的最低尊严。\n\n&lt;color=#00FF00&gt; - 不在餐桌吃饭情绪减益翻五倍&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对"在哪里吃饭"这件事有着近乎偏执的讲究，{PAWN_pronoun}无法忍受蹲在地上、靠在墙边或是站在冷风里解决任何食物，{PAWN_pronoun}始终认为吃好饭是一个人应当保有的最低尊严。\n\n&lt;color=#00FF00&gt; - 不在餐桌吃饭情绪减益翻五倍&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -529,7 +529,7 @@
 		<degreeDatas>
 			<li>
 				<label>惧水</label>
-				<description>{PAWN_nameDef}对水有一种说不清的抵触。溪流、浅滩、雨后的积水，只要水能没过脚踝，{PAWN_pronoun}的脚步就会立刻沉下来，宁可绕远路也不肯直接淌过去。被逼下水时，{PAWN_pronoun}会全程绷着肩膀，上岸以后还要很久才能缓过来。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对水有一种说不清的抵触。无论是溪流、浅滩还是雨后的积水，只要水能没过脚踝，{PAWN_pronoun}就会全身颤抖。被逼下水时，{PAWN_pronoun}会全程绷着肩膀，即便上岸以后还要很久才能缓过来。\n\n&lt;color=#00FF00&gt;【状态】\n - 在浅水区域移动速度大幅下降，寻路时会主动绕开浅水。且依旧会受到湿身的影响。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -549,26 +549,26 @@
 		</conflictingTraits>
 	</TraitDef>
 
-	<!-- 火焰恐惧：视线内出现明火时陷入恐慌（判定口径与原版恐火基因一致） -->
+
 	<TraitDef>
 		<defName>QING_HYKJ</defName>
 		<degreeDatas>
 			<li>
 				<label>火焰恐惧</label>
-				<description>{PAWN_nameDef}对火焰的恐惧刻在骨子里。哪怕只是远处跳动的火苗，也足以让{PAWN_pronoun}的瞳孔紧缩、呼吸急促。那不单是害怕被烧伤，而是一种无法用理性说服的战栗——火光让{PAWN_pronoun}变回了某个更古老的、只会逃跑的自己。\n\n&lt;color=#00FF00&gt; - 视线内约20格出现火焰时，有概率陷入恐慌&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对火焰的恐惧刻在骨子里，哪怕只是远处跳动的火苗，也足以让{PAWN_pronoun}的瞳孔紧缩、呼吸急促。\n\n&lt;color=#00FF00&gt; - 视线内约20格出现火焰时，有概率陷入恐慌&lt;/color&gt;</description>
 				<forcedMentalState>QING_FireFearPanic</forcedMentalState>
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
 		</degreeDatas>
 	</TraitDef>
 
-	<!-- 幽闭恐惧：身处狭小封闭的室内时陷入恐慌 -->
+
 	<TraitDef>
 		<defName>QING_YBKJ</defName>
 		<degreeDatas>
 			<li>
 				<label>幽闭恐惧</label>
-				<description>{PAWN_nameDef}无法忍受狭小封闭的空间。墙壁每向内逼近一分，{PAWN_possessive}心跳就快一拍，直到整个房间仿佛都在收缩、挤压，把{PAWN_pronoun}挤得喘不过气来。\n\n&lt;color=#00FF00&gt; - 身处30格以内的封闭房间时，有概率陷入恐慌\n - 判定条件：四面围合、完全有屋顶，且房间格数不超过30格&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}无法忍受狭小封闭的空间，房间越小{PAWN_pronoun}越喘不过气来。\n\n&lt;color=#00FF00&gt; - 身处30格以内的封闭房间时，有概率陷入恐慌\n - 判定条件：四面围合、完全有屋顶，且房间格数不超过30格&lt;/color&gt;</description>
 				<forcedMentalState>QING_ConfinementPanic</forcedMentalState>
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>

@@ -59,7 +59,7 @@ public class PatchManager_Settings_设置管理 : IPatchModule
     /// 注意：主要的设置应用逻辑已移至 Qing_Mod 构造函数中的 LongEventHandler.ExecuteWhenFinished()
     /// 此补丁作为备用，确保在存档加载时也能正确应用设置
     /// </summary>
-    public static class ModSettings_ExposeData_Patch
+    internal static class ModSettings_ExposeData_Patch
     {
         /// <summary>
         /// 后置补丁：在ModSettings读取完成后应用设置
@@ -79,7 +79,7 @@ public class PatchManager_Settings_设置管理 : IPatchModule
                 qingSettings.ApplyPriceSettings();
 
                 if (qingSettings.ShowDebugLog)
-                    LogUtil.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
+                    LogUtil.Message("存档加载完成，已重新应用控制面板设置");
             }
         }
     }
@@ -87,7 +87,7 @@ public class PatchManager_Settings_设置管理 : IPatchModule
     /// <summary>
     /// 补丁：特性添加拦截（根据模组设置）
     /// </summary>
-    public static class TraitSet_GainTrait_Setting_Patch
+    internal static class TraitSet_GainTrait_Setting_Patch
     {
         /// <summary>
         /// 前置补丁：拦截特性添加

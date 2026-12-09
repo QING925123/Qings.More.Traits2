@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -204,7 +204,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] ExecuteCleanKill执行时发生异常: {ex}");
+                LogUtil.Error($"ExecuteCleanKill执行时发生异常: {ex}");
             }
         }
 
@@ -501,7 +501,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] ForceInstantDeath执行时发生异常: {ex}");
+                LogUtil.Error($"ForceInstantDeath执行时发生异常: {ex}");
             }
         }
 

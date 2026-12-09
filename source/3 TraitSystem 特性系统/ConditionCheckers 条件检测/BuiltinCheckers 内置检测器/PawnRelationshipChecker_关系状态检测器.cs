@@ -472,8 +472,9 @@ namespace QING_Traits.ConditionCheckers
                 float opinion = pawn1.relations.OpinionOf(pawn2);
                 return opinion;
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 如果原版方法不可用，使用替代方案
             }
 

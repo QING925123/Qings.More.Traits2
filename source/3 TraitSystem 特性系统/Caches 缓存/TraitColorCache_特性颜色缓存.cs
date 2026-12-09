@@ -9,7 +9,7 @@ namespace QING_Traits.PatchSystem.UI
     /// <summary>
     /// 特性颜色缓存 - 用于高效管理特性的颜色配置
     /// </summary>
-    public static class TraitColorCache
+    internal static class TraitColorCache
     {
         #region ICacheManager 桥接实现
 
@@ -125,7 +125,7 @@ namespace QING_Traits.PatchSystem.UI
             }
             catch (System.Exception ex)
             {
-                LogUtil.Warning($"[QING_Traits] 颜色缓存初始化失败: {ex.Message}");
+                LogUtil.Warning($"颜色缓存初始化失败: {ex}");
                 traitColorCache = [];
             }
         }
@@ -214,7 +214,7 @@ namespace QING_Traits.PatchSystem.UI
                 catch (System.Exception ex)
                 {
                     // 捕获DefDatabase不可用的异常
-                    LogUtil.Warning($"[QING_Traits] 无法访问DefDatabase: {ex.Message}");
+                    LogUtil.Warning($"无法访问DefDatabase: {ex}");
                 }
 
                 // 原子替换共享引用（读取方捕获的旧引用不受影响）
@@ -228,7 +228,7 @@ namespace QING_Traits.PatchSystem.UI
             catch (System.Exception ex)
             {
                 // 捕获异常，防止设置页面崩溃
-                LogUtil.Warning($"[QING_Traits] 颜色缓存更新失败: {ex.Message}");
+                LogUtil.Warning($"颜色缓存更新失败: {ex}");
             }
         }
 
@@ -292,7 +292,7 @@ namespace QING_Traits.PatchSystem.UI
             catch (System.Exception ex)
             {
                 // 捕获异常，防止设置页面崩溃
-                LogUtil.Warning($"[QING_Traits] 获取特性颜色失败: {ex.Message}");
+                LogUtil.Warning($"获取特性颜色失败: {ex}");
                 return Color.clear;
             }
         }

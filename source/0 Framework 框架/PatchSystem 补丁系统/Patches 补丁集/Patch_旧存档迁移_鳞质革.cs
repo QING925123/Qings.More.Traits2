@@ -29,7 +29,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(BackCompatibility), nameof(BackCompatibility.BackCompatibleDefName))]
     [QingPatchOwner("Compatibility")]
-    public static class Patch_旧存档迁移_鳞质革
+    internal static class Patch_旧存档迁移_鳞质革
     {
         [HarmonyPriority(Priority.First)]
         public static bool Prefix(Type defType, string defName, ref string __result)

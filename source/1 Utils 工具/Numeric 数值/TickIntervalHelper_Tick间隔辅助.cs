@@ -19,7 +19,7 @@ namespace QING_Traits
     /// (thingIDNumber ^ (GenTicks.TicksGame / interval)) % interval == 0
     /// 利用 pawn 的唯一 ID 做 hash，自然将不同 pawn 的执行分散到不同帧。
     /// </summary>
-    public static class TickIntervalHelper
+    internal static class TickIntervalHelper
     {
         /// <summary>
         /// 标准化间隔检查 — 替代手动 tickCounter++

@@ -15,7 +15,7 @@ namespace QING_Traits
     /// 3. 开关切换时即时重算，无需重启游戏。
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class TraitCompatTagInjector
+    internal static class TraitCompatTagInjector
     {
         /// <summary>
         /// 原始描述缓存（未追加标签），用于开关切换时还原与重新拼接

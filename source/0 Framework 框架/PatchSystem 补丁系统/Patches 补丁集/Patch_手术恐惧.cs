@@ -9,7 +9,7 @@ namespace QING_Traits
 {
     [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
     [QingPatchOwner("Trait")]
-    public static class Patch_GenRecipe_MakeRecipeProducts
+    internal static class Patch_GenRecipe_MakeRecipeProducts
     {
         [HarmonyPostfix]
         public static void Postfix(

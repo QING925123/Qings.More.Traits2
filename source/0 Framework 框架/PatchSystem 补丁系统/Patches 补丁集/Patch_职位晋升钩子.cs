@@ -43,7 +43,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] 职位晋升钩子异常: {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"职位晋升钩子异常: {ex}");
                 }
             }
         }

@@ -4,6 +4,11 @@ using Verse;
 
 namespace QING_Traits
 {
+    // 注意：本类必须保持 public，不能跟着「默认 internal」的收缩走。
+    // 原因：字段全部由 RimWorld 的 DefOf 机制在启动时反射填充（本程序集内没有任何赋值语句），
+    // 一旦改为 internal，编译器就会认定「从未赋值」并对每个字段报 CS0649（实测 47 条）。
+    // 这与可见性本身无关（GenTypes.AllTypesWithAttribute<DefOf>() 也能扫到 internal 类），
+    // 纯粹是编译器的赋值分析看不见反射写入。原版 ThingDefOf / PawnKindDefOf 等同类也都是 public。
     [DefOf]
     public static class QING_TraitsDefOf
     {

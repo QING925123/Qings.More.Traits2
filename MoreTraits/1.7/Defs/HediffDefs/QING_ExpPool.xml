@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+================================================================================
+    经验池（QING_Hediff_ExpPool）—— 「经验池」特性的静默数据载体
+================================================================================
+
+【这个 Hediff 是干什么的】
+它不是"病"，是这个特性的数据容器：存池中经验、已花费经验、已加点的技能清单。
+没有 stages、没有 statOffsets —— 所有效果都体现在"技能等级被提高了多少"上，
+所以它在健康面板里只显示一行「经验池 (12345)」，不参与任何属性计算。
+
+【为什么用 Hediff 而不是 ThingComp / Pawn 扩展】
+1. 随角色存档，无需自己写 ExposeData 挂到 Pawn 上；
+2. 删特性（改特质）时可以靠移除 Hediff 顺手清账，不留幽灵数据；
+3. GetGizmos() 会被 Pawn_HealthTracker 自动收集，界面上零额外注册。
+代价是它会出现在健康标签里一条，用 label 隐藏了大部分细节（只显示余量）。
+
+【衰退在哪配】
+comps 里的 HediffCompProperties_QING_ExpPoolDecay 管「经验随时间流失」，
+间隔默认 200 tick，与原版 SkillRecord.IntervalTicks 对齐。
+数值曲线硬编码在 Hediff_QING_ExpPool.BaseDecayForLevel（逐字复制原版 10~20 级遗忘值），
+不在这里配，避免 XML 与 C# 两份数值漂移。
+-->
+<Defs>
+
+	<HediffDef>
+		<defName>QING_Hediff_ExpPool</defName>
+		<label>经验池</label>
+		<description>{PAWN_nameDef}把每一次练习、每一次失误都沉淀进了一座看不见的池子。这些经验不会直接变成技艺，而是等待{PAWN_pronoun}亲手把它分配到最需要的地方。</description>
+		<!-- 青蓝色：与「积累 / 沉淀」的冷调意象一致，也和星尘的翠绿区分开 -->
+		<defaultLabelColor>(0.62, 0.86, 1.0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<!-- 没有 stages，severity 只用来满足 Hediff 的基本显示，不代表任何强弱 -->
+		<initialSeverity>1</initialSeverity>
+		<minSeverity>0</minSeverity>
+		<maxSeverity>1</maxSeverity>
+		<comps>
+			<li Class="QING_Traits.HediffCompProperties_QING_ExpPoolDecay">
+				<!-- 200 tick = 原版 SkillRecord.IntervalTicks，池子流失节奏与技能遗忘同一量纲 -->
+				<decayIntervalTicks>200</decayIntervalTicks>
+			</li>
+		</comps>
+	</HediffDef>
+
+</Defs>

@@ -264,7 +264,7 @@ namespace QING_Traits.EventSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_EventSystem] 事件随机选择执行异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_EventSystem] 事件随机选择执行异常: {ex}");
                 return false;
             }
         }
@@ -312,7 +312,7 @@ namespace QING_Traits.EventSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_EventSystem] 事件通知发送异常: {ex.Message}");
+                LogUtil.Warning($"[QING_EventSystem] 事件通知发送异常: {ex}");
             }
         }
 

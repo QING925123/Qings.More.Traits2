@@ -113,7 +113,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Warning($"[QING_Traits] 缓存 {cache.CacheName} 统计读取失败: {ex.Message}");
+                        LogUtil.Warning($"缓存 {cache.CacheName} 统计读取失败: {ex}");
                     }
 
                     // 主行：缓存名称 + 作用域

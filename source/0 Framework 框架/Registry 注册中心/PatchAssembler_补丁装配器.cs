@@ -66,7 +66,7 @@ namespace QING_Traits.PatchSystem
     /// 本装配器会降级调用 harmony.PatchAll() 并记录错误——
     /// 宁可回到旧的粗放通路，也不能让补丁整批不生效。
     /// </summary>
-    public static class PatchAssembler
+    internal static class PatchAssembler
     {
         /// <summary>
         /// 装配记录缓存，null 表示尚未装配过
@@ -141,7 +141,9 @@ namespace QING_Traits.PatchSystem
                     // 此时不能静默装零个补丁——降级回 PatchAll，把装配退回到旧通路。
                     usedFallback = true;
                     LogUtil.Error("[PatchAssembler] 补丁归属审计未返回任何补丁类，显式装配降级为 PatchAll 兜底");
-                    harmony.PatchAll();
+                    // 显式传程序集：Harmony 3.0.0.0-rc.7 起无参 PatchAll() 已标记 Obsolete
+                    // （官方理由：内联/尾调用后自动探测程序集可能失准）。
+                    harmony.PatchAll(typeof(PatchAssembler).Assembly);
                     cachedRecords = records;
                     return;
                 }
@@ -177,7 +179,7 @@ namespace QING_Traits.PatchSystem
                         // 单个补丁类失败只跳过它自己，绝不让一个坏类型中断整轮装配
                         failedCount++;
                         records.Add(new PatchAssemblyRecord(patchType, entry.Owner, 0, ex.Message));
-                        LogUtil.Error($"[PatchAssembler] 装配补丁类 {patchType.FullName} 失败: {ex.Message}");
+                        LogUtil.Error($"[PatchAssembler] 装配补丁类 {patchType.FullName} 失败: {ex}");
                     }
                 }
             }
@@ -185,7 +187,7 @@ namespace QING_Traits.PatchSystem
             {
                 // 最外层兜底：装配器本身出问题也不允许把异常抛回静态构造函数。
                 // 静态构造函数抛异常会变成 TypeInitializationException，故障面会放大到整个程序集。
-                LogUtil.Error($"[PatchAssembler] 显式装配过程异常: {ex.Message}");
+                LogUtil.Error($"[PatchAssembler] 显式装配过程异常: {ex}");
             }
 
             cachedRecords = records;

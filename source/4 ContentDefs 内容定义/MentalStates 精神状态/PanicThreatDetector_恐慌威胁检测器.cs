@@ -43,7 +43,7 @@ namespace QING_Traits.MentalStates
     /// 逐格做视线判定。这是原版恐火基因自己的既定成本，且同样只在 200 tick 周期里跑。
     /// 若将来发现性能吃紧，优先调小它的半径或降低调用频率。
     /// </summary>
-    public static class PanicThreatDetector
+    internal static class PanicThreatDetector
     {
         /// <summary>
         /// 「幽闭空间」的房间格数上限。
@@ -89,7 +89,7 @@ namespace QING_Traits.MentalStates
                 default:
                     // 走到这里说明有人往枚举里加了成员却忘了补分支。
                     // 打一条警告而不是静默返回 false，方便在日志里当场发现。
-                    LogUtil.Warning($"[QING_Traits] 恐慌威胁检测器未实现该类型：{kind}，已按「无威胁」处理。");
+                    LogUtil.Warning($"恐慌威胁检测器未实现该类型：{kind}，已按「无威胁」处理。");
                     return false;
             }
         }

@@ -208,7 +208,7 @@ namespace QING_Traits.PatchSystem.MechRepair
     /// 注意：MechRepairUtility.CanRepair 与 RepairTick 内部都不读 needs.energy（已反编译确认），
     /// 所以放行后不会在下一层再撞上空引用。
     /// </summary>
-    public static class WorkGiver_RepairMech_HasJobOnThing_Patch
+    internal static class WorkGiver_RepairMech_HasJobOnThing_Patch
     {
         /// <summary>
         /// 后置补丁
@@ -284,7 +284,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             }
             catch (Exception ex)
             {
-                LogUtil.ErrorOnce("[QING Patch:MechRepair] 修理派发放行补丁异常：" + ex.Message, 0x5E11A002);
+                LogUtil.ErrorOnce("[QING Patch:MechRepair] 修理派发放行补丁异常：" + ex, 0x5E11A002);
             }
         }
     }
@@ -312,7 +312,7 @@ namespace QING_Traits.PatchSystem.MechRepair
     ///   JobDriver.pawn                       public Pawn     字段
     /// 全部走 Harmony 的字段引用 / 委托缓存，热路径零反射。
     /// </summary>
-    public static class JobDriver_RepairMech_TickRepair_Patch
+    internal static class JobDriver_RepairMech_TickRepair_Patch
     {
         /// <summary>Mech 属性（目标机械体）的读取委托</summary>
         private static Func<JobDriver_RepairMech, Pawn> mechGetter;
@@ -347,7 +347,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             }
             catch (Exception ex)
             {
-                LogUtil.Error("[QING Patch:MechRepair] 定位 JobDriver_RepairMech 的 tick 闭包失败：" + ex.Message);
+                LogUtil.Error("[QING Patch:MechRepair] 定位 JobDriver_RepairMech 的 tick 闭包失败：" + ex);
                 return null;
             }
         }
@@ -383,7 +383,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             }
             catch (Exception ex)
             {
-                LogUtil.Error("[QING Patch:MechRepair] 解析 JobDriver_RepairMech 成员引用失败：" + ex.Message);
+                LogUtil.Error("[QING Patch:MechRepair] 解析 JobDriver_RepairMech 成员引用失败：" + ex);
                 return false;
             }
 
@@ -440,7 +440,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             catch (Exception ex)
             {
                 // 该闭包每 0.5 秒执行一次，绝不允许异常冒到原版 toil 循环里
-                LogUtil.ErrorOnce("[QING Patch:MechRepair] 机械修理 tick 补丁异常：" + ex.Message, 0x5E11A003);
+                LogUtil.ErrorOnce("[QING Patch:MechRepair] 机械修理 tick 补丁异常：" + ex, 0x5E11A003);
                 return false;
             }
         }
@@ -457,7 +457,7 @@ namespace QING_Traits.PatchSystem.MechRepair
     ///
     /// 处置：明确拒绝「有 needs 但无能源需求」的机械体；其余保持原版。
     /// </summary>
-    public static class WorkGiver_HaulMechToCharger_HasJobOnThing_Patch
+    internal static class WorkGiver_HaulMechToCharger_HasJobOnThing_Patch
     {
         /// <summary>
         /// 前置补丁：返回 false 表示直接给结果，不跑原版
@@ -487,7 +487,7 @@ namespace QING_Traits.PatchSystem.MechRepair
     /// 之后原版 Tick 里 currentlyChargingMech 已为 null，走的是安全分支。
     /// 开销：每个充电站每 tick 两次字段读 + 一次 null 比较，可忽略。
     /// </summary>
-    public static class Building_MechCharger_Tick_Patch
+    internal static class Building_MechCharger_Tick_Patch
     {
         /// <summary>
         /// 前置补丁（不改返回值，只做清理）
@@ -511,7 +511,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             }
             catch (Exception ex)
             {
-                LogUtil.ErrorOnce("[QING Patch:MechRepair] 充电站空引用兜底补丁异常：" + ex.Message, 0x5E11A004);
+                LogUtil.ErrorOnce("[QING Patch:MechRepair] 充电站空引用兜底补丁异常：" + ex, 0x5E11A004);
             }
         }
     }
@@ -539,7 +539,7 @@ namespace QING_Traits.PatchSystem.MechRepair
     /// 之所以用 Prefix 复刻而不是用 Finalizer 吞异常：异常点后面还有三步副作用，
     /// 吞掉异常会留下没有归属的机械体，比崩溃更难查。
     /// </summary>
-    public static class Bill_ResurrectMech_CreateProducts_Patch
+    internal static class Bill_ResurrectMech_CreateProducts_Patch
     {
         /// <summary>
         /// 前置补丁：返回 false 表示跳过原版方法，并使用本补丁写好的 __result
@@ -600,7 +600,7 @@ namespace QING_Traits.PatchSystem.MechRepair
             }
             catch (Exception ex)
             {
-                LogUtil.ErrorOnce("[QING Patch:MechRepair] 复活台无能源机械体兜底补丁异常：" + ex.Message, 0x5E11A005);
+                LogUtil.ErrorOnce("[QING Patch:MechRepair] 复活台无能源机械体兜底补丁异常：" + ex, 0x5E11A005);
 
                 // 若复活其实已经成功（异常发生在后三步），必须返回已有的 Pawn，
                 // 否则原版会从头再跑一遍 TryResurrect，把刚复活的机械体再复活一次。

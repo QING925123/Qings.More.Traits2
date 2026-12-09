@@ -21,7 +21,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [StaticConstructorOnStartup]
     [QingPatchOwner("Core")]
-    public static class Patch_WeaponTraitNullSafety
+    internal static class Patch_WeaponTraitNullSafety
     {
         // 补丁应用由 PatchRegistry 的显式装配完成（扫描 [HarmonyPatch] 特性），
         // 本类不再需要只为打一行「已注册」而存在的静态构造函数。
@@ -49,7 +49,7 @@ namespace QING_Traits.Patches
             int removed = traits.RemoveAll(t => t == null);
             if (removed > 0)
             {
-                LogUtil.Warning($"[QING_Traits] 已清理 {removed} 个无效的武器特性引用（Persona 武器特性数据缺失），问题已修复。");
+                LogUtil.Warning($"已清理 {removed} 个无效的武器特性引用（Persona 武器特性数据缺失），问题已修复。");
             }
         }
 
@@ -82,7 +82,7 @@ namespace QING_Traits.Patches
             if (hasNull)
             {
                 // 一次性警告，防止刷屏
-                Log.WarningOnce("[QING_Traits] 检测到 Persona 武器存在无效特性数据，已自动跳过（价格偏移不受影响）。", 830231);
+                LogUtil.WarningOnce("检测到 Persona 武器存在无效特性数据，已自动跳过（价格偏移不受影响）。", 830231);
                 return false; // 跳过原方法，避免空引用
             }
             return true;

@@ -28,7 +28,7 @@ namespace QING_Traits
     ///    - MultiTrait  模式：GetMultiTraitResult(Map, bondTraits) → 激活数+各trait激活标记
     /// 4. 本地缓存一份激活标记，供 UI 属性（鼠标悬停）直接读取，避免悬停时重复计算
     /// </summary>
-    public static class GlobalBondScanCache
+    internal static class GlobalBondScanCache
     {
         #region ICacheManager 桥接实现
 

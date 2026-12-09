@@ -17,7 +17,7 @@ namespace QING_Traits
     /// if (BondStageState.IsSeverityAtLeast("QING_NatureSpiritResonance", 1.0f))
     ///     __result *= 1.2f;
     /// </summary>
-    public static class BondStageState
+    internal static class BondStageState
     {
         #region ICacheManager 桥接实现
 

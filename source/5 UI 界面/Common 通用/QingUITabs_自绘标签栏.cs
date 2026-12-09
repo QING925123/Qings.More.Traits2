@@ -20,7 +20,7 @@ namespace QING_Traits
     /// 代价：放弃原版 TabDrawer 自带的键盘/手柄导航。
     /// 这块在 P3 用显式快捷键（Ctrl+Tab / 左右方向键）补回来，届时统一处理。
     /// </summary>
-    public static class QingUITabs
+    internal static class QingUITabs
     {
         /// <summary>标签栏高度（原版 TabDrawer.TabHeight 是 32，这里略高一点，留出底部条纹厚度）</summary>
         public const float Height = 38f;
@@ -175,7 +175,7 @@ namespace QING_Traits
     /// 另外：只改 x、不改宽度。宽度一变，内部 Text.CalcHeight 的换行结果和
     /// ScrollView 的 clamp 边界都会跟着抖，那比不做动画更难看。
     /// </summary>
-    public static class QingUITransition
+    internal static class QingUITransition
     {
         public const float Duration = 0.12f;
         public const float SlideDistance = 8f;

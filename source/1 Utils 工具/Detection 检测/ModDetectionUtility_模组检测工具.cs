@@ -23,7 +23,7 @@ namespace QING_Traits.Utilities
     /// if (ModDetectionUtility.IsVSELoaded) { ... }
     /// </code>
     /// </remarks>
-    public static class ModDetectionUtility
+    internal static class ModDetectionUtility
     {
         #region 缓存字段
 
@@ -217,7 +217,7 @@ namespace QING_Traits.Utilities
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 模组缓存初始化失败: {ex.Message}");
+                LogUtil.Error($"模组缓存初始化失败: {ex}");
             }
         }
 
@@ -305,7 +305,7 @@ namespace QING_Traits.Utilities
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_Traits] 检测模组 {normalizedId} 时发生错误: {ex.Message}");
+                LogUtil.Warning($"检测模组 {normalizedId} 时发生错误: {ex}");
                 return false;
             }
         }
@@ -396,21 +396,21 @@ namespace QING_Traits.Utilities
         {
             EnsureCacheInitialized();
 
-            LogUtil.Message("[QING_Traits] === 模组检测工具调试信息 ===");
-            LogUtil.Message($"[QING_Traits] 缓存状态: {(cacheInitialized ? "已初始化" : "未初始化")}");
-            LogUtil.Message($"[QING_Traits] 缓存模组数量: {modCache?.Count ?? 0}");
+            LogUtil.Message("=== 模组检测工具调试信息 ===");
+            LogUtil.Message($"缓存状态: {(cacheInitialized ? "已初始化" : "未初始化")}");
+            LogUtil.Message($"缓存模组数量: {modCache?.Count ?? 0}");
 
-            LogUtil.Message("[QING_Traits] DLC状态:");
+            LogUtil.Message("DLC状态:");
             LogUtil.Message($"  - Biotech: {IsBiotechActive}");
             LogUtil.Message($"  - Royalty: {IsRoyaltyActive}");
             LogUtil.Message($"  - Ideology: {IsIdeologyActive}");
             LogUtil.Message($"  - Anomaly: {IsAnomalyActive}");
 
-            LogUtil.Message("[QING_Traits] 已联动Mod状态:");
+            LogUtil.Message("已联动Mod状态:");
             LogUtil.Message($"  - Vanilla Skills Expanded: {IsVSELoaded}");
             LogUtil.Message($"  - Character Editor: {IsCharacterEditorLoaded}");
 
-            LogUtil.Message("[QING_Traits] === 调试信息结束 ===");
+            LogUtil.Message("=== 调试信息结束 ===");
         }
 
         #endregion

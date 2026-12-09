@@ -429,7 +429,7 @@ namespace QING_Traits
                     return true;
                 }
             }
-            catch (Exception ex) { LogUtil.Message("限伤系统", $"灵熵消耗失败（不致命）: {ex.Message}"); }
+            catch (Exception ex) { LogUtil.Message("限伤系统", $"灵熵消耗失败（不致命）: {ex}"); }
             return true;
         }
 

@@ -125,8 +125,9 @@ namespace QING_Traits
 
                 return sb.ToString();
             }
-            catch (Exception)
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 如果出现异常，使用回退方法
                 return BuildFallbackDescription(def, data);
             }
@@ -153,66 +154,93 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 创建一个临时的pawn对象，用于解析PAWN占位符
+        /// 占位 Pawn 的静态缓存。
+        /// 设置页每构建一次行数据、标签页每求值一次 tooltip 都会走这条链路，
+        /// 而 TipString 对 Pawn 只读不写，所以建一次复用即可。
+        /// 只在 UI 线程访问，无需加锁。
         /// </summary>
-        /// <returns>临时pawn对象</returns>
-        private static Pawn CreateTemporaryPawn()
+        private static Pawn cachedPlaceholderPawn;
+
+        /// <summary>
+        /// Pawn_AgeTracker 的私有 <c>growth</c> 字段（访问器，取不到时为 null）。
+        /// </summary>
+        /// <remarks>
+        /// 【为什么必须反射预置】占位 Pawn 一被读 <c>CurLifeStage</c>（Thing.MaxHitPoints → StatWorker、
+        /// NeedsTracker、DevelopmentalStage 等都会读）就会进 Pawn_AgeTracker.RecalculateLifeStageIndex：
+        /// · <c>growth</c> 默认 -1f → 走 <c>CalculateInitialGrowth()</c>，该方法末行是
+        ///   <c>Find.TickManager.TicksGame</c>，从主菜单打开 Mod 设置时 TickManager 为 null → NRE；
+        /// · <c>cachedLifeStageIndex</c> 默认 -1 → CurLifeStageIndex 每次都判定「要重算」。
+        /// 预置成 1f / 0 之后：CurLifeStageIndex 直接返回 0；哪怕有人强推重算，
+        /// cachedLifeStageIndex == num，也不会进「刷渲染 + 通知生命阶段」分支（占位 Pawn 没有 Drawer）。
+        /// 用 AccessTools.Field 取，字段改名时返回 null → 优雅降级为 GetDetailedTraitTip 的 catch 回退。
+        /// </remarks>
+        private static readonly System.Reflection.FieldInfo AgeTrackerGrowthField =
+            HarmonyLib.AccessTools.Field(typeof(Pawn_AgeTracker), "growth");
+
+        /// <summary>Pawn_AgeTracker 的私有 <c>cachedLifeStageIndex</c> 字段（访问器，取不到时为 null）。</summary>
+        private static readonly System.Reflection.FieldInfo AgeTrackerLifeStageIndexField =
+            HarmonyLib.AccessTools.Field(typeof(Pawn_AgeTracker), "cachedLifeStageIndex");
+
+        /// <summary>
+        /// 创建一个临时的 pawn 对象，用于解析 PAWN 占位符。
+        /// 词条手册窗口也调用本方法，全项目只此一处构造占位 Pawn。
+        /// </summary>
+        /// <returns>临时 pawn 对象（首次创建后缓存复用）</returns>
+        /// <remarks>
+        /// 【1.7 必读】1.6 时代这段只建组件、不填 def / kindDef / records，因为当年的原版链路不读它们。
+        /// 1.7 起有三条硬依赖，缺任何一条都抛 NullReferenceException：
+        /// ① def —— Pawn_HealthTracker 构造器末尾执行 pawn.RaceProps.Humanlike，
+        ///    而 Pawn.RaceProps 就是 def.race；所以 def 必须在任何组件之前赋值。
+        /// ② kindDef —— Trait.TipString → TaggedString.AdjustedFor → GrammarUtility.RulesForPawn
+        ///    的迭代器开头直接取 kind.label / kind.labelMale / kind.labelFemale，对 kind 不判空。
+        /// ③ records —— 同一条 RulesForPawn 里调 PawnUtility.EverBeenColonistOrTameAnimal，
+        ///    其实现是 pawn.records.GetAsInt(...)。
+        /// 组件只建 TipString 链路真正要读的几个：story(+traits) / ageTracker / health(+hediffSet) / records。
+        /// 它们的构造器都只是存 pawn 引用，实测不碰额外状态。
+        /// 【不要「补齐」needs / skills / abilities / ideo / genes / psychicEntropy】：建 needs 会在
+        /// ShouldHaveNeed 里读 pawn.DevelopmentalStage，进而触发 Pawn_AgeTracker.CalculateInitialGrowth，
+        /// 而该方法末行是 Find.TickManager.TicksGame —— 从主菜单打开 Mod 设置时 Find.TickManager 为 null，
+        /// 这就是 2026-11 的 [Ref 3C23B38C]。TipString 链路根本不读这些组件，不建才是正解。
+        /// </remarks>
+        internal static Pawn CreateTemporaryPawn()
         {
+            if (cachedPlaceholderPawn != null)
+            {
+                return cachedPlaceholderPawn;
+            }
+
             // 创建一个临时的pawn对象
             Pawn pawn = new()
             {
                 // 设置基本属性
                 Name = new NameSingle("QING_Placeholder_PawnNameDef".Translate()),
-                gender = Gender.Male
+                gender = Gender.Male,
+                // 【1.7 必需】必须先于所有组件赋值：Pawn_HealthTracker 构造期要读 pawn.RaceProps
+                def = ThingDefOf.Human,
+                // 【1.7 必需】GrammarUtility.RulesForPawn 的迭代器开头取 kind.label，无判空
+                kindDef = PawnKindDefOf.Colonist
             };
+            // 【1.7 必需】PawnUtility.EverBeenColonistOrTameAnimal 读 pawn.records。
+            // 不能写进上面的对象初始化器 —— 那里拿不到正在构造的 pawn 变量。
+            pawn.records = new Pawn_RecordsTracker(pawn);
 
-            // 初始化必要的组件
-            pawn.story = new(pawn)
-            {
-                traits = new(pawn)
-            };
+            // story：ctor 内部已建 traits = new TraitSet(pawn)
+            pawn.story = new(pawn);
 
-            // 确保pawn有必要的组件来解析PAWN占位符
+            // ageTracker：RulesForPawn 读 AgeBiologicalYears / AgeChronologicalYears（都不碰 TickManager）
             pawn.ageTracker = new(pawn);
+            // 【1.7 必需】预置 growth / cachedLifeStageIndex，让 CurLifeStage 永不触发
+            // CalculateInitialGrowth（其末行是 Find.TickManager.TicksGame，主菜单下为 null）。
+            // 触发点极多：Thing.MaxHitPoints → StatWorker（GenLabel.LabelExtras 无条件算它）、
+            // Pawn_NeedsTracker.ShouldHaveNeed、Pawn.DevelopmentalStage…… 详见字段注释。
+            AgeTrackerGrowthField?.SetValue(pawn.ageTracker, 1f);
+            AgeTrackerLifeStageIndexField?.SetValue(pawn.ageTracker, 0);
+            // health：ctor 内部已建 hediffSet / capacities / summaryHealth / surgeryBills / immunity
             pawn.health = new(pawn);
-            pawn.needs = new(pawn);
-            pawn.skills = new(pawn);
-            
-            // 初始化技能系统
-            if (pawn.skills != null)
-            {
-                pawn.skills.skills = [];
-                foreach (SkillDef skillDef in DefDatabase<SkillDef>.AllDefs)
-                {
-                    SkillRecord skillRecord = new(pawn, skillDef);
-                    pawn.skills.skills.Add(skillRecord);
-                }
-            }
-            
-            // 初始化健康系统
-            if (pawn.health != null)
-            {
-                pawn.health.hediffSet = new HediffSet(pawn);
-            }
-            
-            // 初始化能力系统
-            pawn.abilities = new(pawn);
-            
-            // 初始化思维系统
-            pawn.ideo = new(pawn);
-            
-            // 初始化基因系统（如果存在）
-            try
-            {
-                pawn.genes = new(pawn);
-            }
-            catch
-            {
-                // 基因系统可能不存在于某些版本
-            }
-            
-            // 初始化心理系统
-            pawn.psychicEntropy = new(pawn);
+            // 其余组件（needs / skills / abilities / ideo / genes / psychicEntropy）刻意不建，原因见 remarks
+
+            // 建好后缓存：后续 tooltip 求值直接复用，不再重复构造这个重对象
+            cachedPlaceholderPawn = pawn;
             
             return pawn;
         }

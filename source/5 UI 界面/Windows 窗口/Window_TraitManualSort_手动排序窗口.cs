@@ -90,7 +90,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 手动排序窗口绘制失败: {ex.Message}");
+                LogUtil.Error($"手动排序窗口绘制失败: {ex}");
             }
         }
 
@@ -186,7 +186,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 手动排序移动特性失败: {ex.Message}");
+                LogUtil.Error($"手动排序移动特性失败: {ex}");
             }
         }
     }

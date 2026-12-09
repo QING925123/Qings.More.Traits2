@@ -2,7 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using System;
 using Verse;
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 using QING_Traits.EventSystem;
 
 namespace QING_Traits.PatchSystem.Kill
@@ -117,7 +117,7 @@ namespace QING_Traits.PatchSystem.Kill
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Error($"[QING_Traits] [Kill模块] 蹒跚怪反注册异常: {ex.Message}");
+                        LogUtil.Error($"[Kill模块] 蹒跚怪反注册异常: {ex}");
                     }
                 }
 
@@ -128,7 +128,7 @@ namespace QING_Traits.PatchSystem.Kill
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] [Kill模块] 机械师网络死亡清理异常: {ex.Message}");
+                    LogUtil.Error($"[Kill模块] 机械师网络死亡清理异常: {ex}");
                 }
 
                 // ===== 1.5 双亲离世：检查死者的子女是否"双亲皆已离世"（无需击杀者信息） =====
@@ -140,7 +140,19 @@ namespace QING_Traits.PatchSystem.Kill
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] [Kill模块] 双亲离世节点判定异常: {ex.Message}");
+                    LogUtil.Error($"[Kill模块] 双亲离世节点判定异常: {ex}");
+                }
+
+                // ===== 1.8 记仇：仇人/恩人死亡的人际反应（无需击杀者信息） =====
+                // 只关心「谁死了」，不关心「谁杀的」——环境死亡、动物咬死同样算数。
+                // Pawn.Kill 由本模块统一占用，按补丁合并纪律不另开 Postfix，只在这里回调。
+                try
+                {
+                    QING_Traits.Patches.Patch_记仇_恩怨系统.NotifyPawnDied(__instance);
+                }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[Kill模块] 记仇死亡处理异常: {ex}");
                 }
 
                 // 以下逻辑需要击杀者信息
@@ -154,7 +166,7 @@ namespace QING_Traits.PatchSystem.Kill
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] [Kill模块] 心慈手软击杀处理异常: {ex.Message}");
+                    LogUtil.Error($"[Kill模块] 心慈手软击杀处理异常: {ex}");
                 }
             }
         }

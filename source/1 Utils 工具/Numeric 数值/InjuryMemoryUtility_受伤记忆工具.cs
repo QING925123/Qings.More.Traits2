@@ -13,7 +13,7 @@ namespace QING_Traits
     /// - 由 PawnRecentlyDamagedChecker.NotifyDamageTaken() 在受伤事件触发时自动调用
     /// - 也可被其他模块手动调用：InjuryMemoryUtility.TryGiveInjuryMemory(pawn)
     /// </summary>
-    public static class InjuryMemoryUtility
+    internal static class InjuryMemoryUtility
     {
         /// <summary>
         /// 受伤记忆心情Def名称

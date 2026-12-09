@@ -116,7 +116,7 @@ namespace QING_Traits
             }
             catch (System.Exception ex)
             {
-                LogUtil.Warning($"[QING_AbilityExtension_Sound] 播放音效异常: {ex.Message}");
+                LogUtil.Warning($"[QING_AbilityExtension_Sound] 播放音效异常: {ex}");
             }
         }
     }
@@ -168,7 +168,7 @@ namespace QING_Traits
             }
             catch (System.Exception ex)
             {
-                LogUtil.Warning($"[QING_AbilityExtension_Visual] 生成特效异常: {ex.Message}");
+                LogUtil.Warning($"[QING_AbilityExtension_Visual] 生成特效异常: {ex}");
             }
         }
 

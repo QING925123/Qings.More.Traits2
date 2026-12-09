@@ -15,7 +15,7 @@ namespace QING_Traits
     ///
     /// 全部为 readonly 静态字段/常量，无运行时分配。
     /// </summary>
-    public static class QingTheme
+    internal static class QingTheme
     {
         // ═══════════════════════════════════════════════════════════
         // 颜色令牌（沿用主人指定的青色科技蓝为主色，金色仅作强调）
@@ -169,7 +169,7 @@ namespace QING_Traits
     ///   1. 不留下未还原的 GUI 状态（一律走 QingUIScope）；
     ///   2. 不做每帧堆分配（不用 List/LINQ/字符串拼接）。
     /// </summary>
-    public static class QingUI
+    internal static class QingUI
     {
         // ═══════════════════════════════════════════════════════════
         // 状态作用域工厂
@@ -487,7 +487,7 @@ namespace QING_Traits
     /// 本类静态字段初值全为 null / false，不产生任何贴图申请，安全。
     /// </remarks>
     [StaticConstructorOnStartup]
-    public static class QingUITextures
+    internal static class QingUITextures
     {
         /// <summary>九宫格边框尺寸（贴图四角斜切的像素数，两者必须一致）</summary>
         public const float PanelTechBorder = 8f;
@@ -512,8 +512,9 @@ namespace QING_Traits
                     // reportFailure: false —— 外部玩家可能删了贴图，不该每次进设置都报错
                     panelTech = ContentFinder<Texture2D>.Get(PanelTechPath, false);
                 }
-                catch
+                catch (System.Exception ex)
                 {
+                    LogUtil.ErrorOnce(ex);
                     panelTech = null;
                 }
                 return panelTech;

@@ -38,7 +38,7 @@ namespace QING_Traits.Patches
     [HarmonyPatch(typeof(Pawn_PathFollower))]
     [HarmonyPatch(nameof(Pawn_PathFollower.GetPawnCellBaseCostOverride))]
     [QingPatchOwner("Trait")]
-    public static class Patch_悬浮_地形移动消耗
+    internal static class Patch_悬浮_地形移动消耗
     {
         [HarmonyPostfix]
         public static void Postfix(Pawn pawn, IntVec3 c, ref int? __result)

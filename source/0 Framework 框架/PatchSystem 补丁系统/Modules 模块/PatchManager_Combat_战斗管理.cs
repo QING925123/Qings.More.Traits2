@@ -227,13 +227,13 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                     catch (Exception ex)
                     {
                         // 静默失败，不影响游戏继续运行
-                        Log.WarningOnce($"[QING_Traits] 近战击晕随机判定异常: {ex.Message}", 694201);
+                        LogUtil.WarningOnce($"近战击晕随机判定异常: {ex}", 694201);
                     }
                 }
                 catch (Exception ex)
                 {
                     // 最外层兜底：任何异常都静默失败，绝不能影响原版攻击流程
-                    Log.WarningOnce($"[QING_Traits] TryStartCastOn补丁异常: {ex.Message}", 694200);
+                    LogUtil.WarningOnce($"TryStartCastOn补丁异常: {ex}", 694200);
                 }
             }
         }
@@ -332,7 +332,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                         }
                         catch (Exception ex)
                         {
-                            Log.WarningOnce($"[QING_Traits] 远程暴击随机判定异常: {ex.Message}", 694202);
+                            LogUtil.WarningOnce($"远程暴击随机判定异常: {ex}", 694202);
                         }
                     }
                 }
@@ -355,7 +355,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                         }
                         catch (Exception ex)
                         {
-                            Log.WarningOnce($"[QING_Traits] 子弹闪避随机判定异常: {ex.Message}", 694203);
+                            LogUtil.WarningOnce($"子弹闪避随机判定异常: {ex}", 694203);
                         }
                     }
                 }
@@ -456,7 +456,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 catch (Exception ex)
                 {
                     // 浮字只是表现层：绝不能因为特效异常而中断原版伤害流程
-                    Log.WarningOnce($"[QING_Traits] 暴击提示浮字异常: {ex.Message}", 694206);
+                    LogUtil.WarningOnce($"暴击提示浮字异常: {ex}", 694206);
                 }
             }
         }
@@ -516,14 +516,14 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 }
                 catch (Exception ex)
                 {
-                    Log.WarningOnce($"[QING_Traits] 攻击效果应用异常(特性:{traitDef.defName}): {ex.Message}", 694204);
+                    LogUtil.WarningOnce($"攻击效果应用异常(特性:{traitDef.defName}): {ex}", 694204);
                 }
             }
         }
         catch (Exception ex)
         {
             // 静默失败：攻击效果是附加功能，绝不能因为特效异常而阻断原版伤害流程
-            Log.WarningOnce($"[QING_Traits] 攻击效果触发异常: {ex.Message}", 694205);
+            LogUtil.WarningOnce($"攻击效果触发异常: {ex}", 694205);
         }
     }
 
@@ -690,7 +690,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             }
             catch (Exception ex)
             {
-                Log.WarningOnce($"[QING_Traits] 反射子弹随机判定异常: {ex.Message}", 694206);
+                LogUtil.WarningOnce($"反射子弹随机判定异常: {ex}", 694206);
                 return true; // 随机判定失败，安全回退到原版逻辑（不反弹）
             }
 

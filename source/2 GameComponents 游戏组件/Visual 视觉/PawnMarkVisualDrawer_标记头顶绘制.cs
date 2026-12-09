@@ -147,7 +147,7 @@ namespace QING_Traits
                 if (Time.realtimeSinceStartup - lastErrorLogTime >= ErrorLogThrottleSeconds)
                 {
                     lastErrorLogTime = Time.realtimeSinceStartup;
-                    LogUtil.Error($"[QING_Traits] 角色标记绘制异常已拦截：{ex}");
+                    LogUtil.Error($"角色标记绘制异常已拦截：{ex}");
                 }
             }
         }

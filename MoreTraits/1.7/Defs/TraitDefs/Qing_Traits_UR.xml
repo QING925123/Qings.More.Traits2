@@ -122,7 +122,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古裔影</label>
-				<description>与那些被冰川封存的近战同类不同，{PAWN_nameDef}是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。{PAWN_pronoun}从未休眠，而是作为一个持续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
+				<description>与那些被冰川封存的近战同类不同，{PAWN_nameDef}是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。{PAWN_pronoun}作为一个仍然在续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -296,7 +296,7 @@
 		<degreeDatas>
 			<li>
 				<label>鸿图华构</label>
-				<description>{PAWN_nameDef}的视野里容纳着文明自身的轮廓。{PAWN_possessive}思维能够穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体。这并非关于装饰，而是关于效率、韧性与秩序。\n\n当人们还在勾画蓝图时，{PAWN_nameDef}已经完成了一套整合电力、温控、仓储与动线的系统性方案。{PAWN_possessive}价值不仅在于建造了什么，更在于避免了什么。\n\n&lt;color=#00FF00&gt; - 建筑制造品质偏移+1&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的视野里容纳着文明自身的轮廓。{PAWN_possessive}思维能够整合前代文明的建筑蓝图穿透单间棚屋的简易框架，在脑海中直接构筑起一座功能完备、层级分明的聚居地整体的系统性方案。\n\n&lt;color=#00FF00&gt; - 建筑制造品质偏移+1&lt;/color&gt;</description>
 				<statOffsets>
 					<CarryingCapacity>10</CarryingCapacity>
 					<!--携带能力-->
@@ -400,7 +400,7 @@
 		<degreeDatas>
 			<li>
 				<label>全域感知</label>
-				<description>{PAWN_nameDef}的感官神经呈现出一种罕见的超敏化状态。这不是一种超凡能力，而是一种神经系统的异常生理特征。{PAWN_pronoun}的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】\n - 意识+100%&lt;/color&gt;
+				<description>{PAWN_nameDef}的感官神经呈现出一种罕见的超敏化状态。这种神经系统的异常生理特征能让{PAWN_pronoun}的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】\n - 意识+100%&lt;/color&gt;
                 </description>
 				<statFactors>
 					<RestFallRateFactor>1.15</RestFallRateFactor>
@@ -419,6 +419,28 @@
 				<hediffApplications>
 					<li>
 						<hediffDef>Global_Perception</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
+	<!-- ═══════════════════ 经验池（简化版「成长之路」：努力 → 进池 → 手动分配） ═══════════════════
+	     数据载体是静默 Hediff QING_Hediff_ExpPool，逻辑在 Hediff_QING_ExpPool + Patch_ExpPool_SkillRecordLearn。
+	     这里只负责「给特性的人挂上那个 Hediff」，没有任何 statOffsets —— 强度全在技能等级上。 -->
+	<TraitDef>
+		<defName>QING_ExpPool</defName>
+		<degreeDatas>
+			<li>
+				<label>经验池</label>
+				<description>{PAWN_nameDef}不把学到的东西锁在某一门手艺里，而是统统倒进一座看不见的池子。{PAWN_pronoun}随时可以掀开池盖，把攒下的经验灌进任何一个需要的技能。代价是：池子会慢慢漏，技艺越高漏得越快。\n\n&lt;color=#00FF00&gt;【机制】\n - 所有技能的练习经验只进池子，技能本身不再自然上涨\n - 在角色 Gizmo 里打开「经验池」面板，可把经验分配给任意技能，每次 +1 级\n - 每级花费 = 该等级所需经验（与自然升级同价）\n - 池中经验会随时间流失：10 级以下不流失，之后等级越高流失越快\n - 重置分配可返还已花费经验的 70%，但不会降低已获得的技能等级&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<!-- 特性在身上时自动挂经验池 Hediff；特性被移除时框架会一并清掉它 -->
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_ExpPool</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

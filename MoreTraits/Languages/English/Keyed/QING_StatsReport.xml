@@ -9,4 +9,30 @@
   -->
   <QING_StatsReport_FactorFromHolder>Factor from holder: x{0}</QING_StatsReport_FactorFromHolder>
 
+  <!-- ==================== Stats report: offset from holder ==================== -->
+  <!--
+    Used by: source/StatParts/StatPart_OffsetFromHolder_持有者偏移.cs
+             Fallback text of ExplanationPart (when no specific trait provider is found)
+    Placeholder: {0} = offset value read from the holder pawn (e.g. +2)
+  -->
+  <QING_StatsReport_OffsetFromHolder>Offset from holder: {0}</QING_StatsReport_OffsetFromHolder>
+
+  <!-- ==================== Stats panel: vanilla StatDef hook explanations ==================== -->
+  <!--
+    Used by: MoreTraits/1.7/Patches/Qing_StatPatches.xml
+    Purpose: fallback text of StatPart_FactorFromHolder / StatPart_OffsetFromHolder.
+    When a bonus traces back to the trait's current degree data, the panel shows
+    "TraitName: x120%" instead; these strings only appear when the bonus comes from a
+    Hediff, a ModExtension, or code, so no trait provider can be found.
+    Placeholder: {0} = effective factor percentage or offset value
+  -->
+  <QING_StatExplain_WeaponRange>Range modifier from traits: x{0}</QING_StatExplain_WeaponRange>
+  <QING_StatExplain_RangeArmorPen>Ranged armor penetration modifier from traits: x{0}</QING_StatExplain_RangeArmorPen>
+  <QING_StatExplain_MeleeArmorPen>Melee armor penetration modifier from traits: x{0}</QING_StatExplain_MeleeArmorPen>
+  <QING_StatExplain_RangedDamage>Ranged damage modifier from traits: x{0}</QING_StatExplain_RangedDamage>
+  <QING_StatExplain_ShieldEnergyFactor>Shield energy modifier from traits: x{0}</QING_StatExplain_ShieldEnergyFactor>
+  <QING_StatExplain_ShieldEnergyOffset>Shield energy modifier from traits: {0}</QING_StatExplain_ShieldEnergyOffset>
+  <QING_StatExplain_JumpRangeFactor>Jump range modifier from traits: x{0}</QING_StatExplain_JumpRangeFactor>
+  <QING_StatExplain_JumpRangeOffset>Jump range modifier from traits: {0}</QING_StatExplain_JumpRangeOffset>
+
 </LanguageData>

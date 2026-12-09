@@ -1,4 +1,4 @@
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 using QING_Traits.Utilities;
 using RimWorld;
 using System;

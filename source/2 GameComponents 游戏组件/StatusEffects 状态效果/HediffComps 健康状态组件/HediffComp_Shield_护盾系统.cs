@@ -91,7 +91,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_Shield_MP] 桥接初始化失败（不影响单机）: {ex.Message}");
+                LogUtil.Warning($"[QING_Shield_MP] 桥接初始化失败（不影响单机）: {ex}");
                 _mpEnabled = false;
             }
         }
@@ -105,7 +105,7 @@ namespace QING_Traits
             get
             {
                 EnsureInitialized();
-                try { return _piIsInMultiplayer?.GetValue(null) is true; } catch { return false; }
+                try { return _piIsInMultiplayer?.GetValue(null) is true; } catch (System.Exception ex) { LogUtil.ErrorOnce(ex); return false; }
             }
         }
 
@@ -115,7 +115,7 @@ namespace QING_Traits
             get
             {
                 EnsureInitialized();
-                try { return _piIsExecutingSync?.GetValue(null) is true; } catch { return false; }
+                try { return _piIsExecutingSync?.GetValue(null) is true; } catch (System.Exception ex) { LogUtil.ErrorOnce(ex); return false; }
             }
         }
 
@@ -148,7 +148,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_Shield_MP] 同步方法注册失败（不影响单机）: {methodDelegate.Method.Name} -> {ex.Message}");
+                LogUtil.Warning($"[QING_Shield_MP] 同步方法注册失败（不影响单机）: {methodDelegate.Method.Name} -> {ex}");
             }
         }
     }
@@ -436,6 +436,11 @@ namespace QING_Traits
         /// <summary>护盾是否启用（Gizmo开关控制）</summary>
         public bool shieldEnabled = true;
 
+        /// <summary>护盾能量倍率属性缓存（跨实例复用，避免重复查 Def）</summary>
+        private static StatDef cachedShieldEnergyMaxFactor;
+        /// <summary>护盾能量偏移属性缓存（跨实例复用，避免重复查 Def）</summary>
+        private static StatDef cachedShieldEnergyMaxOffset;
+
         /// <summary>护盾是否启用（公共属性供Gizmo访问）</summary>
         public bool ShieldEnabled => shieldEnabled;
         
@@ -480,8 +485,8 @@ namespace QING_Traits
                     shieldBrokenTick = currentTick - Props.BrokenCooldownTicks - 1;
                 }
 
-                // 重置能量为30%（惩罚性恢复）
-                currentEnergy = Props.energyMax * 0.3f;
+                // 重置能量为30%（惩罚性恢复，按特性后的实际上限计算）
+                currentEnergy = EnergyMax * 0.3f;
 
                 // 播放音效提示
                 Props.breakSound?.PlayOneShot(new TargetInfo(pawn.Position, pawn.Map, false));
@@ -504,29 +509,77 @@ namespace QING_Traits
         /// <summary>护盾是否处于冷却状态</summary>
         public bool IsShieldInCooldown => shieldBrokenTick > 0 && GenTicks.TicksGame < shieldBrokenTick + (Props?.BrokenCooldownTicks ?? 180);
         /// <summary>护盾值百分比</summary>
-        public float EnergyPercentage => Props != null ? Mathf.Min(1f, currentEnergy / Props.energyMax) : 0f;
+        public float EnergyPercentage
+        {
+            get
+            {
+                // 使用实际上限计算，确保特性改变上限后百分比仍然正确
+                float energyMax = EnergyMax;
+                return energyMax > 0f ? Mathf.Min(1f, currentEnergy / energyMax) : 0f;
+            }
+        }
 
         /// <summary>当前护盾值</summary>
         public float Energy => currentEnergy;
         /// <summary>最大护盾值</summary>
-        public float EnergyMax => Props?.energyMax ?? 100f;
+        public float EnergyMax
+        {
+            get
+            {
+                // 基础值来自护盾配置
+                float baseMax = Props?.energyMax ?? 100f;
+                if (pawn == null) return baseMax;
+
+                // 叠加角色特性提供的倍率与偏移，顺序与装备护盾保持一致：
+                // 最终值 = 基础值 × 倍率 + 偏移
+                float factor = GetShieldEnergyMaxFactor();
+                float offset = GetShieldEnergyMaxOffset();
+                return Mathf.Max(0f, baseMax * factor + offset);
+            }
+        }
         /// <summary>有效伤害吸收因子</summary>
         public float EffectiveDamageAbsorbFactor => Props?.damageAbsorbFactor ?? 4f;
+
+        /// <summary>
+        /// 读取角色的护盾能量倍率
+        /// 属性缺失或数值异常时回退为 1（保持原配置）
+        /// </summary>
+        private float GetShieldEnergyMaxFactor()
+        {
+            if (pawn == null) return 1f;
+
+            cachedShieldEnergyMaxFactor ??= DefDatabase<StatDef>.GetNamedSilentFail("QING_ShieldEnergyMaxFactor");
+            if (cachedShieldEnergyMaxFactor == null) return 1f;
+
+            float factor = pawn.GetStatValue(cachedShieldEnergyMaxFactor, true, -1);
+            if (float.IsNaN(factor) || float.IsInfinity(factor)) return 1f;
+            return Mathf.Max(0f, factor);
+        }
+
+        /// <summary>
+        /// 读取角色的护盾能量偏移
+        /// 属性缺失或数值异常时回退为 0（保持原配置）
+        /// </summary>
+        private float GetShieldEnergyMaxOffset()
+        {
+            if (pawn == null) return 0f;
+
+            cachedShieldEnergyMaxOffset ??= DefDatabase<StatDef>.GetNamedSilentFail("QING_ShieldEnergyMaxOffset");
+            if (cachedShieldEnergyMaxOffset == null) return 0f;
+
+            float offset = pawn.GetStatValue(cachedShieldEnergyMaxOffset, true, -1);
+            if (float.IsNaN(offset) || float.IsInfinity(offset)) return 0f;
+            return offset;
+        }
+
         /// <summary>有效护盾恢复速率（每刻）</summary>
         public float EffectiveEnergyGainPerTick => Props?.EnergyGainPerTick ?? 0.01f;
 
         public override void PostMake()
         {
             base.PostMake();
-            // 确保护盾值正确初始化
-            if (Props != null)
-            {
-                currentEnergy = Props.energyMax;
-            }
-            else
-            {
-                currentEnergy = 100f;
-            }
+            // 初始护盾按特性后的实际上限充满；Props 为空时 EnergyMax 会回退为 100
+            currentEnergy = EnergyMax;
             // 初始化lastDamageTick为当前时间，避免护盾立即开始恢复
             lastDamageTick = GenTicks.TicksGame;
             // 初始化shieldBrokenTick为负值，确保护盾在初始化时不会进入冷却状态
@@ -559,6 +612,13 @@ namespace QING_Traits
             if (pawn == null || !pawn.IsHashIntervalTick(Props.tickInterval))
             {
                 return;
+            }
+
+            // 上限可能因特性变化而升降；上限下降时立即收紧当前值，避免出现 120/100
+            float energyMaxNow = EnergyMax;
+            if (currentEnergy > energyMaxNow)
+            {
+                currentEnergy = energyMaxNow;
             }
 
             // 处理护盾值恢复：冷却结束后，延迟时间过后开始恢复
@@ -756,7 +816,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Shield] 护盾破裂奖励执行异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_Shield] 护盾破裂奖励执行异常: {ex}");
             }
         }
 
@@ -798,7 +858,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Pawn), "PreApplyDamage")]
     [QingPatchOwner("Shield")]
-    public static class ShieldDamagePatch
+    internal static class ShieldDamagePatch
     {
         static ShieldDamagePatch()
         {

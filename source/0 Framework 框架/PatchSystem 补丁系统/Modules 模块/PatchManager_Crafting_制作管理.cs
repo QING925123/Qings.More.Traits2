@@ -104,7 +104,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 catch (Exception ex)
                 {
                     // 防御：品质提升失败不应中断制作/建造核心流程
-                    LogUtil.Warning($"[QING_CraftsmanAlliance] 品质提升执行异常：{ex.Message}");
+                    LogUtil.Warning($"[QING_CraftsmanAlliance] 品质提升执行异常：{ex}");
                 }
 
                 return false;
@@ -180,7 +180,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 catch (Exception ex)
                 {
                     // 防御：本补丁挂在 GenRecipe.MakeRecipeProducts 后置，异常不应破坏制作流程
-                    LogUtil.Warning($"[QING_CraftsmanAlliance] 制造品质提升补丁执行异常（不影响产物）：{ex.Message}");
+                    LogUtil.Warning($"[QING_CraftsmanAlliance] 制造品质提升补丁执行异常（不影响产物）：{ex}");
                 }
             }
         }
@@ -315,7 +315,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 catch (Exception ex)
                 {
                     // 防御：Building.SpawnSetup 是建筑生成核心路径，本补丁异常不应中断建筑生成
-                    LogUtil.Warning($"[QING_CraftsmanAlliance] 建筑品质提升异常：{ex.Message}");
+                    LogUtil.Warning($"[QING_CraftsmanAlliance] 建筑品质提升异常：{ex}");
                 }
             }
         }

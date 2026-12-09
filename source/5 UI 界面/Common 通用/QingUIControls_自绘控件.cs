@@ -23,7 +23,7 @@ namespace QING_Traits
     ///     这里 mouseDown 那一帧就按点击位置设值，改大范围数值不用来回拖；
     ///   · 开关「整行可点」—— 不用瞄准右侧那个小胶囊。
     /// </summary>
-    public static class QingUIControls
+    internal static class QingUIControls
     {
         // ── 尺寸令牌（与 QingTheme 的间距体系对齐）─────────────────────
 

@@ -83,7 +83,7 @@ namespace QING_Traits
             if (warnedOnce) return;
             warnedOnce = true;
             LogUtil.Warning(
-                "[QING_Traits] 检测到任务数据含空引用（某个任务的 PawnsArrive / DropPods 等 part 的小人列表里有 null）。" +
+                "检测到任务数据含空引用（某个任务的 PawnsArrive / DropPods 等 part 的小人列表里有 null）。" +
                 "该数据来自存档中既有任务（原版或其它 Mod 遗留），原版自然随机任务选择器会因此抛出 " +
                 "NullReferenceException；本 Mod 已按「不增加人口」安全处理，任务生成继续。");
         }

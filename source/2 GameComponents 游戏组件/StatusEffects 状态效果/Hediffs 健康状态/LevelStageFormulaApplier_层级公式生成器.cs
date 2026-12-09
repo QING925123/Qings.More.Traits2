@@ -26,7 +26,7 @@ namespace QING_Traits
     ///   - 用一个静态标志防止重复执行（例如开发者模式重载 Def 时）
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class QING_LevelStageFormulaApplier
+    internal static class QING_LevelStageFormulaApplier
     {
         /// <summary>本模块在日志中显示的名称</summary>
         private const string ModuleName = "层级公式生成器";
@@ -101,7 +101,7 @@ namespace QING_Traits
                 {
                     // 单个 def 失败不影响其它 def，也不让异常打断 Def 加载流程
                     LogUtil.Error(ModuleName,
-                        $"定义 {def.defName} 生成 stages 失败，已跳过：{ex.Message}");
+                        $"定义 {def.defName} 生成 stages 失败，已跳过：{ex}");
                 }
             }
 

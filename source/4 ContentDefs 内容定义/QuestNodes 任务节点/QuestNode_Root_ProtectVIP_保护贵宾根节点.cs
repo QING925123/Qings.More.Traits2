@@ -340,8 +340,9 @@ namespace QING_Traits
         /// <summary>
         /// 注册波次敌袭（从队伍池随机抽取 waveCount 波，互不相同）。
         /// 第 1 波在「任务开始 + 首波延迟」后触发，之后每波在上波完成信号 + 间隔后触发。
-        /// 每波生成敌人在生成期完成（含特性与武器施加），运行时由 PawnsArrive 到达并由
-        /// raidStrategy 建立对应进攻 Lord。
+        /// 【性能要点】生成期只登记 QuestPart_ProtectVIPWaveSpawner，不生成任何 Pawn；
+        /// 敌人在该波完成信号到来时才生成（含特性与武器施加），随即由 PawnsArrive 到达、
+        /// 由 raidStrategy 建立对应进攻 Lord —— 任务挂在任务栏期间不会白占世界 Pawn。
         ///
         /// 返回值：当所有已注册波次全部被击溃时触发的「全灭信号」；无有效波次时返回 null。
         /// </summary>
@@ -386,55 +387,33 @@ namespace QING_Traits
                 }
 
                 quest.Delay(delayTicks,
-                    // inner 在生成期执行，内部以 null 注册的部件自动绑定到本延时完成信号
+                    // inner 在【任务生成期】同步执行（1.7 的 QuestGenUtility.RunInner 机制），不是运行时。
+                    // 这里只登记「运行期波次生成器」——真正的敌人生成被推迟到 completeSignal
+                    // 到来的那一刻（见 QuestPart_ProtectVIPWaveSpawner）：
+                    // 任务在任务栏里挂着的这段时间不再凭空生成一堆世界 Pawn 白占性能。
                     delegate
                     {
-                        List<Pawn> wavePawns = GenerateWavePawns(quest, team, enemy, map, basePoints, waveIndex);
+                        // 强制兵种分支的人数在生成期定下并存入部件，预览与实际生成共用同一个值，
+                        // 保证任务描述里写的人数＝真正来袭的人数
+                        int forcedCount = ResolveForcedCount(team, waveIndex);
 
-                        // 无论本波是否生成了敌人，都登记「击溃检测」：
-                        // 空列表会在启用后的第一个 tick 立即判定为已击溃，
-                        // 从而不阻塞「所有波次被击溃 → 提前结算」的汇总信号。
-                        quest.AddPart(new QuestPart_PawnsAllGone
-                        {
-                            inSignalEnable = completeSignal,
-                            pawns = wavePawns ?? new List<Pawn>(),
-                            outSignalsCompleted = new List<string> { defeatedSignal },
-                            signalListenMode = QuestPart.SignalListenMode.OngoingOnly
-                        });
-
-                        if (wavePawns.NullOrEmpty())
-                        {
-                            LogUtil.Warning($"[QING贵宾任务] 第 {waveIndex + 1} 波未生成任何敌人，跳过该波的抵达与建 Lord。");
-                            return;
-                        }
-
-                        // 到达方式可配：中心空投 / 边缘空投 / 走入等，均由原版到达方式 worker 处理
-                        PawnsArrivalModeDef arrival = team.arrivalMode ?? PawnsArrivalModeDefOf.EdgeWalkIn;
-                        // sendStandardLetter 传 false：原版 PawnsArrive 的标准信会调用 GenLabel.ThingsLabel，
-                        // 其按市场价值排序时会触发 QuestUtility.GetWorkDisabledQuestPart 的空引用异常；
-                        // 本任务改由 QuestPart_MakeRaidLord 自行发送「红色威胁信」（LetterDefOf.ThreatBig）。
-                        quest.PawnsArrive(wavePawns, null, map.Parent, arrival, false, null,
-                            null, null, null, null, false, false, false);
-
-                        // 建 Lord 与发送威胁信均由该部件在「本波完成信号」触发时完成；
-                        // raidStrategy 决定冲锋/破墙/工兵等，留空则回退普通冲锋
-                        quest.AddPart(new QuestPart_MakeRaidLord
+                        quest.AddPart(new QuestPart_ProtectVIPWaveSpawner
                         {
                             inSignal = completeSignal,
                             mapParent = map.Parent,
                             faction = enemy,
                             vip = vip,
-                            pawns = wavePawns,
-                            raidStrategy = team.raidStrategy,
-                            arrivalMode = arrival,
-                            groupKind = team.pawnGroupKind ?? PawnGroupKindDefOf.Combat,
-                            points = basePoints * team.pointsFactor,
-                            quest = quest,
+                            team = team,
+                            basePoints = basePoints,
+                            waveIndex = waveIndex,
+                            forcedCount = forcedCount,
+                            defeatedSignal = defeatedSignal,
                             signalListenMode = QuestPart.SignalListenMode.OngoingOnly
                         });
 
-                        // 记录本波预览，供任务描述中的 [QING_guardPreview] 引用
-                        waveDescriptions.Add(BuildWavePreviewLine(wavePawns, arrival, enemy));
+                        // 记录本波预览（兵种示例 + 到达方式），供任务描述中的 [QING_guardPreview] 引用
+                        PawnsArrivalModeDef arrival = team.arrivalMode ?? PawnsArrivalModeDefOf.EdgeWalkIn;
+                        waveDescriptions.Add(BuildWavePreviewLine(team, enemy, map, arrival, basePoints, forcedCount, waveIndex));
                     },
                     previousComplete, null, completeSignal, false, null, null, false, null, null,
                     "ProtectVIP_WaveDelay", false, QuestPart.SignalListenMode.OngoingOnly, false);
@@ -481,82 +460,69 @@ namespace QING_Traits
         /// 构建单波敌人的预览文本：兵种构成（含数量）+ 到达方式说明。
         /// 与任务描述规则中的 [QING_guardPreview] 配合使用，
         /// 兵种与到达方式文案均复用原版本地化数据。
+        /// 【注意】这里只取兵种示例（PawnKindDef），不生成 Pawn —— 生成被推迟到来袭时刻。
         /// </summary>
-        private string BuildWavePreviewLine(List<Pawn> wavePawns, PawnsArrivalModeDef arrival, Faction enemy)
+        private string BuildWavePreviewLine(QING_GuardTeamDef team, Faction enemy, Map map,
+            PawnsArrivalModeDef arrival, float basePoints, int forcedCount, int waveIndex)
         {
-            string kindsLine = PawnUtility.PawnKindsToLineList(
-                wavePawns.Select(p => p.kindDef), "  - ", ColoredText.ThreatColor);
+            List<PawnKindDef> kinds = BuildWavePreviewKinds(team, enemy, map, basePoints, forcedCount, waveIndex);
+            string kindsLine = kinds.NullOrEmpty()
+                ? "  - " + (team?.forcedKind?.label ?? "?")
+                : PawnUtility.PawnKindsToLineList(kinds, "  - ", ColoredText.ThreatColor);
             string arrivalLine = arrival.textWillArrive.Formatted(enemy);
             return kindsLine + "\n" + arrivalLine;
         }
 
         /// <summary>
-        /// 生成一波敌人（生成期执行）：
-        /// · forcedKind 有值时：围绕 forcedKind 生成 forcedCount 名敌人；
-        /// · 否则：按 faction 的兵种组（pawnGroupKind，默认 Combat）按点数生成。
-        /// 生成后统一施加配置的强制特性与武器。
+        /// 取本波将出场的兵种示例（不生成 Pawn）：
+        /// · forcedKind 有值时：重复 forcedCount 次同名兵种；
+        /// · 否则：按点数让原版兵种组给出示例（与 QuestNode_Raid 同款做法）。
         /// </summary>
-        private List<Pawn> GenerateWavePawns(Quest quest, QING_GuardTeamDef team, Faction enemy, Map map, float basePoints, int waveIndex)
+        private static List<PawnKindDef> BuildWavePreviewKinds(QING_GuardTeamDef team, Faction enemy, Map map,
+            float basePoints, int forcedCount, int waveIndex)
         {
-            List<Pawn> result = new List<Pawn>();
-
+            List<PawnKindDef> kinds = new List<PawnKindDef>();
+            if (team == null)
+            {
+                return kinds;
+            }
             if (team.forcedKind != null)
             {
-                int count = MPSafeRandom.RangeInclusive(team.forcedCount.min, team.forcedCount.max, null, "ProtectVIP_WaveCount", waveIndex);
+                int count = forcedCount > 0 ? forcedCount : 1;
                 for (int n = 0; n < count; n++)
                 {
-                    Pawn p = quest.GeneratePawn(team.forcedKind, enemy, true, null, 0f, true, null, 0f, 0f, false, true, DevelopmentalStage.Adult, true);
-                    if (p != null)
-                    {
-                        result.Add(p);
-                    }
+                    kinds.Add(team.forcedKind);
                 }
+                return kinds;
             }
-            else
+            if (enemy == null || enemy.def == null || enemy.def.pawnGroupMakers.NullOrEmpty())
             {
-                PawnGroupMakerParms parms = new PawnGroupMakerParms
-                {
-                    groupKind = team.pawnGroupKind ?? PawnGroupKindDefOf.Combat,
-                    faction = enemy,
-                    tile = map.Tile,
-                    points = basePoints * team.pointsFactor,
-                    generateFightersOnly = true
-                    // 【刻意不传 raidStrategy】
-                    // 原版 PawnGroupKindWorker_Normal 一旦收到 raidStrategy，就会把
-                    // raidStrategy.Worker.CanUsePawn 当作「生成后校验器」塞进 PawnGenerationRequest；
-                    // 而工兵等策略的 CanUsePawn 要求首个兵种必须是「好工兵」，否则同一兵种会被
-                    // PawnGenerator 重试 120 次，刷出「Could not generate a pawn after 70/100 tries」错误。
-                    // 本任务的袭击方式由 QuestPart_MakeRaidLord 在运行时调用
-                    // raidStrategy.Worker.MakeLords 施加，生成阶段无需再做策略过滤，故此处留空。
-                };
-                foreach (Pawn p in PawnGroupMakerUtility.GeneratePawns(parms, true))
-                {
-                    if (p == null)
-                    {
-                        continue;
-                    }
-                    // 兵种组生成的 Pawn 尚未登记为世界 Pawn，需手动登记以免被回收
-                    Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Decide);
-                    result.Add(p);
-                }
+                return kinds;
             }
+            PawnGroupMakerParms parms = new PawnGroupMakerParms
+            {
+                groupKind = team.pawnGroupKind ?? PawnGroupKindDefOf.Combat,
+                faction = enemy,
+                tile = map.Tile,
+                points = basePoints * team.pointsFactor,
+                generateFightersOnly = true,
+                seed = waveIndex
+            };
+            kinds.AddRange(PawnGroupMakerUtility.GeneratePawnKindsExample(parms));
+            return kinds;
+        }
 
-            // 施加特性与武器
-            string context = "ProtectVIP_Wave" + waveIndex;
-            foreach (Pawn p in result)
+        /// <summary>
+        /// 在生成期定下 forcedKind 分支的人数（存入部件，预览与实际生成共用）。
+        /// 非 forcedKind 队伍返回 0。
+        /// </summary>
+        private static int ResolveForcedCount(QING_GuardTeamDef team, int waveIndex)
+        {
+            if (team?.forcedKind == null)
             {
-                QuestTraitGrantUtility.ApplyForcedTraits(p, team.forcedTraits, team.traitApplyMode, team.randomSubsetChance, context);
-                if (team.forcedWeapon != null && p.equipment != null)
-                {
-                    // 指定武器时替换掉原有主武器，确保「全员持同一武器」的配置真正生效
-                    if (p.equipment.Primary != null)
-                    {
-                        p.equipment.DestroyEquipment(p.equipment.Primary);
-                    }
-                    p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(team.forcedWeapon));
-                }
+                return 0;
             }
-            return result;
+            return MPSafeRandom.RangeInclusive(team.forcedCount.min, team.forcedCount.max, null, "ProtectVIP_WaveCount", waveIndex);
         }
 
         /// <summary>

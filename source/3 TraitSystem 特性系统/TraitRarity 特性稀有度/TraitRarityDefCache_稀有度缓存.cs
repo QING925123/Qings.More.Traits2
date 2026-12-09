@@ -8,7 +8,7 @@ namespace QING_Traits.TraitRaritySystem
     /// 稀有度定义缓存
     /// 用于快速查找各稀有度对应的TraitRarityDef
     /// </summary>
-    public static class TraitRarityDefCache
+    internal static class TraitRarityDefCache
     {
         #region ICacheManager 桥接实现
 

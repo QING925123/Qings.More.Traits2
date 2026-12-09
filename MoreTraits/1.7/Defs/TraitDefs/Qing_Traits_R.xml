@@ -49,7 +49,7 @@
 		<degreeDatas>
 			<li>
 				<label>禁忌药研师</label>
-				<description>{PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。对{PAWN_pronoun}而言，药物不是消遣品，而是精密调控生理与心理状态的可计算商品。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天为自己调配一种特殊药水以获得加成&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}熟知各类精神活性物质的分子结构、植物提纯工艺与神经受体作用机制。{PAWN_pronoun}能通过微妙的种植调整提升作物有效成分含量，也能精准判断市场供需缺口，将成品以最高溢价流通至隐秘销售网络。\n\n&lt;color=#00FF00&gt;【状态】\n - 每天为自己调配一种特殊药水以获得加成&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<li>Morbid</li>
 				</allowedMeditationFocusTypes>
@@ -568,7 +568,7 @@
 		<degreeDatas>
 			<li>
 				<label>阻燃体</label>
-				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。这种特殊的生理构造并非源于外部强化，而是与生俱来的身体特质。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的皮肤具有天然的阻燃特性，即便直接接触火焰也不会燃烧。虽然不会像普通生物那样被火焰烧伤，但仍能感受到高温带来的灼痛——这意味着{PAWN_pronoun}在火灾中虽然不会着火受伤，却依然需要忍受剧烈的痛苦。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」≥1且为火焰伤害或者灼伤时加速自身恢复&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Flame</li>
@@ -829,7 +829,7 @@
 		<degreeDatas>
 			<li>
 				<label>快枪手</label>
-				<description>{PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_pronoun}枪口倾泻而出的弹雨，与其说是精准打击，不如说是用火力编织的死亡风暴。</description>
+				<description>{PAWN_nameDef}扣动扳机的手指总是快过瞄准的思维，{PAWN_possessive}射击时的狂热状态让枪管都发烫冒烟。那些从{PAWN_pronoun}枪口倾泻而出的弹雨，将平等的为每一个站在{PAWN_nameDef}枪口前不长眼的人带来死亡。</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -1094,7 +1094,7 @@
 		<degreeDatas>
 			<li>
 				<label>心智堡垒</label>
-				<description>{PAWN_nameDef}经历过某种黑暗超凡意识改造，{PAWN_possessive}的思维模式已与常规人类产生微妙差异。这种变异让{PAWN_pronoun}成为灵能灾害中最稳定的存在，同时具备一些基础的通灵能力。那些足以击垮常人的心灵低语，在{PAWN_pronoun}听来不过是遥远的白噪音。\n\n&lt;color=#00FF00&gt; - 对部分大心灵效果免疫\n - 解锁虚空灵媒&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}经历过某种黑暗超凡意识改造，{PAWN_possessive}的思维模式已与常规人类产生微妙差异。这种变异让{PAWN_pronoun}成为灵能灾害中最稳定的存在，同时具备一些基础的通灵能力。那些足以击垮常人的心灵低语，在{PAWN_pronoun}听来不过是遥远的白噪音。\n\n&lt;color=#00FF00&gt; - 对大部分心灵效果免疫\n - 解锁虚空灵媒&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li MayRequire="Ludeon.RimWorld.Anomaly">Void</li>
@@ -1303,7 +1303,7 @@
 		<degreeDatas>
 			<li>
 				<label>嗜读者</label>
-				<description>{PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n&lt;color=#00FF00&gt; - 阅读时会感到开心，读书获得点数翻倍&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n&lt;color=#00FF00&gt; - 阅读时会感到开心，读书获得点数翻倍\n - 每天累计读满 2 小时可得「精神食粮」\n - 连续 3 天几乎不读书则会「书瘾发作」&lt;/color&gt;</description>
 				<statOffsets>
 					<QING_SkillForgetRateFactor>-0.1</QING_SkillForgetRateFactor>
 					<!-- 技能遗忘速率 -->
@@ -1630,7 +1630,7 @@
 		<degreeDatas>
 			<li>
 				<label>宅居者</label>
-				<description>{PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_pronoun}最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_pronoun}最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。\n\n&lt;color=#00FF00&gt;【状态】\n - 室内提供增益，室外提供减益\n - 需连续在室内待 1.5 小时才进入「室内安心」，离开超过 30 分钟则重新计时\n - 但连续闷在室内 10 小时会进入「憋闷」，最好隔一阵出去走走&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1649,7 +1649,7 @@
 		<degreeDatas>
 			<li>
 				<label>四季旅者</label>
-				<description>{PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言不是天气数据，而是一首完整的叙事诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤\n\n&lt;color=#00FF00&gt;【状态】\n - 四季状态转换（恒定季节不生效）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言是一首唯美的长诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤。\n\n&lt;color=#00FF00&gt;【状态】\n - 四季状态转换（恒定季节不生效）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -1898,7 +1898,18 @@
 		</modExtensions>
 	</TraitDef>
 
-	
+	<TraitDef>
+		<defName>QING_JC</defName>
+		<degreeDatas>
+			<li>
+				<label>记仇</label>
+				<description>{PAWN_nameDef}睚眦必报，记得每一个伤害过{PAWN_possessive}的人直到付出代价，同时也对帮助过{PAWN_possessive}的人感恩戴德，会尽可能的回报对方。\n\n&lt;color=#00FF00&gt;好感变化放大：被人善待时好感 ×1.5，被人加害时好感 ×1.8\n - 悬浮特性说明可查看当前最恨/最感激的人。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WT</li>
+		</conflictingTraits>
+	</TraitDef>
 	
 
 
@@ -1923,7 +1934,6 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 行为锁：进食期间禁止征召 -->
 			<li Class="QING_Traits.ModExtension_QING_ActionLock">
 				<locks>
 					<li>

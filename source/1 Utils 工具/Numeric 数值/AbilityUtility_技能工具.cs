@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System.Reflection;
 using Verse;
 
@@ -13,7 +13,7 @@ namespace QING_Traits
     /// - 提供安全的技能状态修改接口
     /// - 集中处理异常情况
     /// </summary>
-    public static class AbilityUtility
+    internal static class AbilityUtility
     {
         /// <summary>
         /// Ability 类的 cooldown 字段信息（缓存反射结果）
@@ -58,7 +58,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Warning($"[{logPrefix}] 反射重置cooldown失败: {ex.Message}");
+                    LogUtil.Warning($"[{logPrefix}] 反射重置cooldown失败: {ex}");
                 }
             }
             else

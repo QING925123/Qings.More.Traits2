@@ -175,4 +175,8 @@
 	<QING_DS_Taunted.label>Insulted</QING_DS_Taunted.label>
 	<QING_DS_TauntedMood.label>Insulted</QING_DS_TauntedMood.label>
 	<QING_TraitMacroScannerMood.label>Macro-scan resonance</QING_TraitMacroScannerMood.label>
+	<!-- EN: 话头一开就知道彼此隔着多少个年头。 -->
+	<QING_LEMJ_Chitchat.stages.0.description>One exchange of words is enough to tell how many lifetimes apart you are.</QING_LEMJ_Chitchat.stages.0.description>
+	<!-- EN: 与{0}闲聊 -->
+	<QING_LEMJ_Chitchat.stages.0.label>Chitchat with {0}</QING_LEMJ_Chitchat.stages.0.label>
 </LanguageData>

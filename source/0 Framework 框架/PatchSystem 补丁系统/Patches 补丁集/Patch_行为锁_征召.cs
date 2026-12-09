@@ -28,7 +28,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Pawn_DraftController), "GetGizmos")]
     [QingPatchOwner("Trait")]
-    public static class ActionLock_征召按钮禁用补丁
+    internal static class ActionLock_征召按钮禁用补丁
     {
         /// <summary>异常日志去重 key（避免每帧刷日志）</summary>
         private const int 异常日志Key = 91726041;
@@ -69,7 +69,7 @@ namespace QING_Traits
             {
                 // 异常安全：只记日志，绝不因为本补丁让 UI 崩掉
                 LogUtil.ErrorOnce(
-                    string.Format("[QING_Traits] 行为锁征召补丁执行异常: {0}", ex),
+                    string.Format("行为锁征召补丁执行异常: {0}", ex),
                     异常日志Key
                 );
                 return __result;

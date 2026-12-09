@@ -62,7 +62,7 @@ namespace QING_Traits
             // === 安全守卫 ===
             if (jobRitual == null || jobRitual.Map == null)
             {
-                LogUtil.Warning("[QING_Traits] 献祭仪典: ritual或map为null");
+                LogUtil.Warning("献祭仪典: ritual或map为null");
                 return;
             }
 
@@ -76,7 +76,7 @@ namespace QING_Traits
             Pawn sacrificeTarget = jobRitual.PawnWithRole("sacrifice");
             if (sacrificeTarget == null || sacrificeTarget.Dead)
             {
-                LogUtil.Warning("[QING_Traits] 献祭仪典: 未找到被献祭目标或目标已死亡");
+                LogUtil.Warning("献祭仪典: 未找到被献祭目标或目标已死亡");
                 Messages.Message(
                     "QING_SacrificeTargetInvalid".Translate(),
                     MessageTypeDefOf.RejectInput);
@@ -125,7 +125,7 @@ namespace QING_Traits
                 jobRitual.selectedTarget);
 
             // === 日志记录 ===
-            LogUtil.Message($"[QING_Traits] 献祭仪典完成 | 目标: {sacrificeTarget.LabelShort} | " +
+            LogUtil.Message($"献祭仪典完成 | 目标: {sacrificeTarget.LabelShort} | " +
                        $"市场价值: {marketValue:F0} | 白银产出: {silverAmount} | " +
                        $"结果等级: {outcome.label} | 倍率: {multiplier}x");
         }
@@ -195,8 +195,27 @@ namespace QING_Traits
                 // 循环施加火焰伤害直到死亡（参考VIE WickerManBurning）
                 // 联机兼容：循环内会多次抽取衣物，用递增 index 保证每轮抽到不同衣物
                 int clothingPickIndex = 0;
-                do
+
+                // 【防御】循环必须有上限。
+                // 每个存活 pawn 的普通血量在百点量级，10 点/轮正常几十轮内必死；
+                // 但若目标被其他模组拦截死亡（DamageWorker 返回空、godmode、无敌 hediff），
+                // 旧的无上限 do-while 会让整个仪式卡死在 tick 里，并每轮往 BattleLog 塞一条记录，
+                // 表现为游戏假死 + 内存持续增长。超过上限即强制击杀作为兜底。
+                const int MAX_BURN_ROUNDS = 1000;
+                int burnRound = 0;
+
+                while (!target.Dead)
                 {
+                    if (++burnRound > MAX_BURN_ROUNDS)
+                    {
+                        LogUtil.Warning($"献祭目标 {target.LabelShortCap} 在 {MAX_BURN_ROUNDS} 轮火焰伤害后仍未死亡，强制击杀兜底");
+                        if (!target.Dead)
+                        {
+                            target.Kill(new DamageInfo(DamageDefOf.Crush, 9999));
+                        }
+                        break;
+                    }
+
                     // 创建战斗日志条目
                     var logEntry = new BattleLogEntry_DamageTaken(
                         target,
@@ -239,11 +258,11 @@ namespace QING_Traits
                             null, true, true,
                             QualityCategory.Normal, true, false));
                     }
-                } while (!target.Dead); // 循环直到死亡
+                } // while 循环体结束（循环条件在上方 while 处）
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 处死献祭目标失败: {ex.Message}");
+                LogUtil.Error($"处死献祭目标失败: {ex}");
                 // 强制回退：直接设置Dead状态
                 if (!target.Dead)
                 {
@@ -261,14 +280,14 @@ namespace QING_Traits
             // Anomaly DLC未加载时跳过
             if (!ModsConfig.AnomalyActive)
             {
-                LogUtil.Message("[QING_Traits] Anomaly DLC未加载，跳过活铁消耗");
+                LogUtil.Message("Anomaly DLC未加载，跳过活铁消耗");
                 return true;
             }
 
             ThingDef bioferriteDef = DefDatabase<ThingDef>.GetNamedSilentFail(BIOFERRITE_DEF_NAME);
             if (bioferriteDef == null)
             {
-                LogUtil.Error($"[QING_Traits] 无法找到 ThingDef: {BIOFERRITE_DEF_NAME}");
+                LogUtil.Error($"无法找到 ThingDef: {BIOFERRITE_DEF_NAME}");
                 return false;
             }
 
@@ -276,7 +295,7 @@ namespace QING_Traits
 
             if (totalAvailable < BIOFERRITE_COST)
             {
-                LogUtil.Message($"[QING_Traits] 活铁不足: 需要{BIOFERRITE_COST}, 当前{totalAvailable}");
+                LogUtil.Message($"活铁不足: 需要{BIOFERRITE_COST}, 当前{totalAvailable}");
                 return false;
             }
 
@@ -298,7 +317,7 @@ namespace QING_Traits
 
             if (remainingToConsume > 0)
             {
-                LogUtil.Warning($"[QING_Traits] 活铁扣除不完整: 还差{remainingToConsume}");
+                LogUtil.Warning($"活铁扣除不完整: 还差{remainingToConsume}");
                 return false;
             }
 
@@ -330,11 +349,14 @@ namespace QING_Traits
             }
 
             // 白银产出信息
+            // 【1.7 陷阱】必须显式 ToString()：`string + TaggedString` 会走 op_Addition 产出
+            // TaggedString，再经 op_Implicit → StripTags() 把 text 里【已有】的 <color> 一并剥掉，
+            // 不只是新加的这一行。见 AGENTS.md §2.5 ⑦。
             text += "\n\n" + "QING_Letter_SacrificeComplete_Text".Translate(
                 sacrifice.LabelShort,
                 silverAmount.ToString(),
                 outcome.label
-            );
+            ).ToString();
 
             return text;
         }

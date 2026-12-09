@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using QING_Traits.Utilities;
 using QING_Traits.CacheSystem;
 using RimWorld;
@@ -6,7 +6,7 @@ using Verse;
 
 namespace QING_Traits
 {
-    public static class TraitAbilityUtility
+    internal static class TraitAbilityUtility
     {
         #region ICacheManager 桥接实现
 
@@ -69,7 +69,8 @@ namespace QING_Traits
             if (pawn == null || trait == null) return;
 
             // 检查是否为克隆体，如果是则跳过技能赋予
-            if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber))
+            // 走 IsClone 而非直接查集合：集合只是索引，读档被清后需用分身 Hediff 自愈
+            if (CompAbilityEffect_SelfClone.IsClone(pawn))
             {
                 if (Qing_Mod.Settings.ShowDebugLog)
                     LogUtil.Message($"[TraitAbility] {pawn.LabelShort} 是克隆体，跳过技能赋予");
@@ -172,7 +173,7 @@ namespace QING_Traits
                 }
 
                 // 检查是否为克隆体，如果是则跳过技能赋予
-                if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(data.pawn.thingIDNumber))
+                if (CompAbilityEffect_SelfClone.IsClone(data.pawn))
                 {
                     if (Qing_Mod.Settings.ShowDebugLog)
                         LogUtil.Message($"[TraitAbility] {data.pawn.LabelShort} 是克隆体，跳过延迟技能赋予");

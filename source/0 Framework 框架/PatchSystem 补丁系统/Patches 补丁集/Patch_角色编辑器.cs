@@ -17,7 +17,7 @@ namespace QING_Traits
     /// 包括：技能绑定(TraitAbilityExtension)、健康状态绑定(TraitHediffExtension)、旧框架支持
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class CharacterEditorPatch
+    internal static class CharacterEditorPatch
     {
         /// <summary>
         /// 登记一条兼容点明细（延迟输出，不在这里立即打日志）。
@@ -305,7 +305,7 @@ namespace QING_Traits
                     {
                         pawn.health.RemoveHediff(hediff);
                     }
-                    catch { }
+                    catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
                 }
                 LogUtil.Message($"[角色编辑器] 移除了 {hediffsToRemove.Count} 个健康状态");
             }

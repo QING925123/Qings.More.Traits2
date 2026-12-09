@@ -12,7 +12,7 @@ namespace QING_Traits
     [HarmonyPatch(typeof(Pawn_RelationsTracker))]
     [HarmonyPatch("OpinionOf")]
     [QingPatchOwner("Trait")]
-    public static class HarmonyPatch_QING_WT_Opinion
+    internal static class HarmonyPatch_QING_WT_Opinion
     {
         [HarmonyPrefix]
         public static bool OpinionOf_Prefix(
@@ -40,8 +40,9 @@ namespace QING_Traits
                     if (__result < 0) __result = 0;
                 }
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
             }
         }
     }

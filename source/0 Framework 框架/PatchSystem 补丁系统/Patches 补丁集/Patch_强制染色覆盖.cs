@@ -11,7 +11,7 @@ namespace QING_Traits.Patches
     /// 确保当用户开启"强制染色"选项时，本模组的颜色设置优先级最高
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_ForceColorOverride
+    internal static class Patch_ForceColorOverride
     {
         /// <summary>
         /// 静态构造函数 - 在程序集加载时自动执行
@@ -53,7 +53,7 @@ namespace QING_Traits.Patches
                     if (traitRarityColorsType != null)
                     {
                         // 找到了 Trait Rarity Colors 模组
-                        LogUtil.Message("[QING_Traits] 检测到 Trait Rarity Colors 模组，注册染色覆盖补丁");
+                        LogUtil.Message("检测到 Trait Rarity Colors 模组，注册染色覆盖补丁");
 
                         // 获取静态构造函数（.cctor）
                         ConstructorInfo staticConstructor = traitRarityColorsType.TypeInitializer;
@@ -66,7 +66,7 @@ namespace QING_Traits.Patches
                                 postfix: new HarmonyMethod(typeof(Patch_ForceColorOverride), nameof(Postfix_TraitRarityColors))
                             );
 
-                            LogUtil.Message("[QING_Traits] Trait Rarity Colors 染色覆盖补丁注册成功");
+                            LogUtil.Message("Trait Rarity Colors 染色覆盖补丁注册成功");
                         }
                         
                         break;
@@ -76,7 +76,7 @@ namespace QING_Traits.Patches
             catch (Exception ex)
             {
                 // 补丁失败不影响模组正常运行
-                LogUtil.Warning($"[QING_Traits] Trait Rarity Colors 染色覆盖补丁注册失败: {ex.Message}");
+                LogUtil.Warning($"Trait Rarity Colors 染色覆盖补丁注册失败: {ex}");
             }
         }
 
@@ -91,7 +91,7 @@ namespace QING_Traits.Patches
                 // 检查是否启用了强制染色
                 if (Qing_Mod.Settings != null && Qing_Mod.Settings.ForceColorOverride)
                 {
-                    LogUtil.Message("[QING_Traits] 强制染色已启用，重新应用特性颜色...");
+                    LogUtil.Message("强制染色已启用，重新应用特性颜色...");
 
                     // 延迟执行，确保 Trait Rarity Colors 完全执行完毕
                     LongEventHandler.ExecuteWhenFinished(() =>
@@ -103,17 +103,17 @@ namespace QING_Traits.Patches
                         Qing_Mod.Settings.ApplySettings();
                         Qing_Mod.Settings.ApplyPriceSettings();
 
-                        LogUtil.Message("[QING_Traits] 特性颜色重新应用完成");
+                        LogUtil.Message("特性颜色重新应用完成");
                     });
                 }
                 else
                 {
-                    LogUtil.Message("[QING_Traits] 强制染色未启用，保留 Trait Rarity Colors 的颜色设置");
+                    LogUtil.Message("强制染色未启用，保留 Trait Rarity Colors 的颜色设置");
                 }
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 强制染色覆盖执行失败: {ex.Message}");
+                LogUtil.Error($"强制染色覆盖执行失败: {ex}");
             }
         }
     }

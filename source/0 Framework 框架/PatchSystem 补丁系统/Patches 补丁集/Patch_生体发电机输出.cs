@@ -17,7 +17,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(CompPowerTrader), nameof(CompPowerTrader.PowerOutput), MethodType.Getter)]
     [QingPatchOwner("Content")]
-    public static class Patch_CompPowerTrader_PowerOutput
+    internal static class Patch_CompPowerTrader_PowerOutput
     {
         /// <summary>
         /// 存储每个生体发电机的独立输出值
@@ -203,7 +203,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Building), nameof(Building.Destroy))]
     [QingPatchOwner("Content")]
-    public static class Patch_Building_Destroy
+    internal static class Patch_Building_Destroy
     {
         public static void Prefix(Building __instance)
         {

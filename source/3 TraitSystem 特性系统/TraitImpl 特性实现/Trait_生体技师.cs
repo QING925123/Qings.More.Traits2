@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -11,7 +11,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(CompBiocodable), "IsBiocodedFor")]
     [QingPatchOwner("Trait")]
-    public static class CompBiocodable_IsBiocodedFor_Patch
+    internal static class CompBiocodable_IsBiocodedFor_Patch
     {
         /// <summary>
         /// 后置补丁方法，修改生物编码检查结果

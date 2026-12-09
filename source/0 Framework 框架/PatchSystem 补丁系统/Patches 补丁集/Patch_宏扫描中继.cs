@@ -13,11 +13,8 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(CompPowerTrader), "get_PowerOutput")]
     [QingPatchOwner("Content")]
-    public static class Patch_宏扫描中继
+    internal static class Patch_宏扫描中继
     {
-        /// <summary> 科技完成状态缓存：null=未检查，true=已完成，false=未完成 </summary>
-        private static bool? _researchCompleted;
-
         /// <summary> 缓存的宏扫描站ThingDef引用，用于快速引用比较 </summary>
         private static readonly ThingDef _scannerDef;
 
@@ -62,14 +59,16 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 检查科技是否完成（带缓存）
-        /// 科技完成是单向的，一旦为true则永久缓存
+        /// 检查科技是否完成。
+        ///
+        /// 旧实现把 true 永久缓存，是跨存档污染源：
+        /// 1.7 的 ResearchProjectDef.IsFinished 等价于
+        ///   ProgressReal &gt;= Cost，而 ProgressReal =&gt; Find.ResearchManager.GetProgress(this)，
+        /// 读的是当前存档的研究进度。A 档完成过该科技后，载入未完成的 B 档仍会减半电耗。
+        /// 现在只缓存 Def 引用，完成状态每次实时判定（一次字典查找 + 一次浮点比较）。
         /// </summary>
         private static bool IsResearchCompleted()
         {
-            // 科技完成是单向的，一旦完成就永久短路，后续调用零开销
-            if (_researchCompleted == true) return true;
-
             // 首次（或尚未成功解析时）解析并缓存 Def 引用，只做一次字符串查找
             if (!_researchDefResolved)
             {
@@ -77,14 +76,13 @@ namespace QING_Traits
                 _researchDefResolved = _researchDef != null;
             }
 
-            // 引用比较 + 完成状态判断，均为极低成本操作
-            if (_researchDef != null && _researchDef.IsFinished)
+            if (_researchDef == null)
             {
-                _researchCompleted = true;
-                return true;
+                return false;
             }
 
-            return false;
+            // 引用比较 + 完成状态判断，均为极低成本操作
+            return _researchDef.IsFinished;
         }
 
         /// <summary>

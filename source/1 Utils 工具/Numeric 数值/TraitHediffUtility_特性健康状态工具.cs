@@ -10,7 +10,7 @@ namespace QING_Traits
     /// 负责特性添加/移除时的注册/注销逻辑
     /// 持续的条件检查由 GameComponent_HediffExtension 处理
     /// </summary>
-    public static class TraitHediffUtility
+    internal static class TraitHediffUtility
     {
         /// <summary>
         /// 当特性被添加时调用

@@ -99,7 +99,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 伤害触发器应用效果时出错: {ex}");
+                LogUtil.Error($"伤害触发器应用效果时出错: {ex}");
             }
         }
 

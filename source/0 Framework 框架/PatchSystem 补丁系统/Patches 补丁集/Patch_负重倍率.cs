@@ -6,7 +6,7 @@ using System.Text;
 namespace QING_Traits.Patches
 {
     [StaticConstructorOnStartup]
-    public static class Patch_负重倍率
+    internal static class Patch_负重倍率
     {
         static Patch_负重倍率()
         {

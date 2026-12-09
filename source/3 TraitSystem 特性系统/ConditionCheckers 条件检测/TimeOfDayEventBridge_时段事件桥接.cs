@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -28,7 +28,7 @@ namespace QING_Traits.ConditionCheckers
     /// // 在GameComponent中调用（每60Tick一次）
     /// TimeOfDayEventBridge.MonitorTick();
     /// </summary>
-    public static class TimeOfDayEventBridge
+    internal static class TimeOfDayEventBridge
     {
         #region 单例状态
 

@@ -468,8 +468,9 @@ namespace QING_Traits.ConditionCheckers
 
                 return Mathf.Clamp01(baseToxicity);
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 return 0f;
             }
         }

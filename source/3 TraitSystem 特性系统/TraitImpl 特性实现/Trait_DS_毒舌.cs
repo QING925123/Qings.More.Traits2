@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -66,7 +66,7 @@ namespace QING_Traits
                 catch (Exception ex)
                 {
                     // 捕获并记录异常，防止错误传播
-                    LogUtil.Error($"[QING_Traits] 毒舌特性补丁发生错误: {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"毒舌特性补丁发生错误: {ex}");
                 }
             }
         }

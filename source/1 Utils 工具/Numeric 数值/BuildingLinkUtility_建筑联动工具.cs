@@ -28,7 +28,7 @@ namespace QING_Traits
     /// 
     /// 参考来源：左爻特性提取机的 FinishExtraction() 中的邻接检测逻辑
     /// </summary>
-    public static class BuildingLinkUtility
+    internal static class BuildingLinkUtility
     {
         #region 邻接建筑查找
 

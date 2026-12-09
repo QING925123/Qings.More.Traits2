@@ -7,7 +7,7 @@ namespace QING_Traits
     /// <summary>
     /// 颜色控制组组件 - 增加亮度滑动条版
     /// </summary>
-    public static class QingColorUIUtility
+    internal static class QingColorUIUtility
     {
         private const int ContextHash = 195906069;
 

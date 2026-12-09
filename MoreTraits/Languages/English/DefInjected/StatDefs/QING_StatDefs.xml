@@ -58,6 +58,26 @@
 	<QING_SkillForgetRateFactor.description>Multiplier to the rate at which skills are forgotten.</QING_SkillForgetRateFactor.description>
 	<!-- EN: 技能遗忘速率 -->
 	<QING_SkillForgetRateFactor.label>Skill Forget Rate</QING_SkillForgetRateFactor.label>
+	<!-- EN: 跳跃最大距离的倍率. -->
+	<QING_JumpRangeFactor.description>Multiplier to maximum jump distance.</QING_JumpRangeFactor.description>
+	<!-- EN: 跳跃距离倍率 -->
+	<QING_JumpRangeFactor.label>Jump Range Multiplier</QING_JumpRangeFactor.label>
+	<!-- EN: 跳跃最大距离的偏移值（格）. -->
+	<QING_JumpRangeOffset.description>Offset to maximum jump distance in cells.</QING_JumpRangeOffset.description>
+	<!-- EN: 跳跃距离偏移 -->
+	<QING_JumpRangeOffset.label>Jump Range Offset</QING_JumpRangeOffset.label>
+	<!-- EN: 施放灵能时消耗的焦点倍率. -->
+	<QING_PsyfocusCostFactor.description>Multiplier to the psyfocus cost of casting psycasts.</QING_PsyfocusCostFactor.description>
+	<!-- EN: 灵能消耗倍率 -->
+	<QING_PsyfocusCostFactor.label>Psyfocus Cost Multiplier</QING_PsyfocusCostFactor.label>
+	<!-- EN: 护盾最大能量的倍率. -->
+	<QING_ShieldEnergyMaxFactor.description>Multiplier to maximum shield energy.</QING_ShieldEnergyMaxFactor.description>
+	<!-- EN: 护盾能量倍率 -->
+	<QING_ShieldEnergyMaxFactor.label>Shield Energy Multiplier</QING_ShieldEnergyMaxFactor.label>
+	<!-- EN: 护盾最大能量的偏移值（点）. -->
+	<QING_ShieldEnergyMaxOffset.description>Offset to maximum shield energy in points.</QING_ShieldEnergyMaxOffset.description>
+	<!-- EN: 护盾能量偏移 -->
+	<QING_ShieldEnergyMaxOffset.label>Shield Energy Offset</QING_ShieldEnergyMaxOffset.label>
 	<!-- EN: 影响持有远程武器射程倍率. -->
 	<QING_WeaponRangeFactor.description>Multiplier to weapon range when wielding a ranged weapon.</QING_WeaponRangeFactor.description>
 	<!-- EN: 射程倍率 -->

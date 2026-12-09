@@ -302,7 +302,7 @@ namespace QING_Traits
                 if (categories.Contains(ConditionCategory.Static))
                 {
                     try { instance.Tick(true, ConditionCategory.Static); }
-                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Static tick error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"Static tick error: {ex}"); }
                 }
             }
         }
@@ -341,7 +341,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] EventBucket({category}) error for {instance.pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"EventBucket({category}) error for {instance.pawn.LabelShort}: {ex}");
                 }
             }
         }
@@ -380,7 +380,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] Full hediff check error for {instance.pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"Full hediff check error for {instance.pawn.LabelShort}: {ex}");
                 }
             }
         }
@@ -403,7 +403,7 @@ namespace QING_Traits
                     // 修复：使用强制模式，确保征召状态变化时立即响应
                     // 非强制模式受检查间隔限制（60/180 tick），会导致快速征召/取消征召时状态残留
                     try { inst.Tick(true, ConditionCategory.Draft); }
-                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Draft event error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"Draft event error: {ex}"); }
                 }
             }
         }
@@ -430,7 +430,7 @@ namespace QING_Traits
                 {
                     if (inst?.pawn != pawn) continue;
                     try { inst.Tick(true, ConditionCategory.Radius); }
-                    catch (Exception ex) { LogUtil.Error($"[QING_Traits] Radius map-change error: {ex.Message}"); }
+                    catch (Exception ex) { LogUtil.Error($"Radius map-change error: {ex}"); }
                 }
             }
         }

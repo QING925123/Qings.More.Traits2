@@ -876,6 +876,55 @@
 		</stages>
 	</ThoughtDef>
 
+	<!-- 当日阅读累计满 2 小时的「精神食粮」记忆（由 GameComponent_SDZ_Habit 发放） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Short">
+		<defName>QING_T_SDZ_Fed</defName>
+		<requiredTraits>
+			<li>QING_SDZ</li>
+		</requiredTraits>
+		<durationDays>0.5</durationDays>
+		<stages>
+			<li>
+				<label>精神食粮</label>
+				<description>今天读够了书，脑子里像被重新上过油一样顺滑。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 连续 3 天几乎没读书的「书瘾发作」记忆（由 GameComponent_SDZ_Habit 发放） -->
+	<ThoughtDef ParentName="QING_Base_Memory_Short">
+		<defName>QING_T_SDZ_Craving</defName>
+		<requiredTraits>
+			<li>QING_SDZ</li>
+		</requiredTraits>
+		<durationDays>0.34</durationDays>
+		<stages>
+			<li>
+				<label>书瘾发作</label>
+				<description>好几天没翻过一页书了，手指发痒，心里空落落的。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- ===================== 宅居者 ===================== -->
+	<!-- 「憋闷」：由 HediffComp_HabitAccrual 记录连续室内时间，Hediff 到达第 2 阶段时由 Worker 点亮 -->
+	<ThoughtDef>
+		<defName>QING_T_ZJZ_Stuffy</defName>
+		<workerClass>QING_Traits.ThoughtWorker_ZJZ_Stuffy</workerClass>
+		<requiredTraits>
+			<li>QING_ZJZ</li>
+		</requiredTraits>
+		<stages>
+			<li>
+				<label>憋闷</label>
+				<description>在屋里闷得太久了，哪怕这是自己的家，也想出去透口气。</description>
+				<baseMoodEffect>-2</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
 	<!-- ===================== 海洋感知 ===================== -->
 	<ThoughtDef>
 		<defName>QING_T_SeaSensitive</defName>

@@ -55,7 +55,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 献祭仪典执行失败: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"献祭仪典执行失败: {ex}");
             }
         }
 
@@ -144,7 +144,7 @@ namespace QING_Traits
                 return resultingThing;
             }
 
-            LogUtil.Warning($"[QING_Traits] 献祭白银生成失败: 数量{amount}, 位置{position}");
+            LogUtil.Warning($"献祭白银生成失败: 数量{amount}, 位置{position}");
             return null;
         }
 
@@ -292,7 +292,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Error($"[QING_Traits] 祭牲效果执行异常 (Trait: {trait.def.defName}): {ex.Message}");
+                        LogUtil.Error($"祭牲效果执行异常 (Trait: {trait.def.defName}): {ex}");
                     }
                 }
             }
@@ -344,12 +344,12 @@ namespace QING_Traits
                         }
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_Traits] 收集仪式参与者时出错: {ex.Message}");
+                LogUtil.Warning($"收集仪式参与者时出错: {ex}");
             }
 
             return participants;

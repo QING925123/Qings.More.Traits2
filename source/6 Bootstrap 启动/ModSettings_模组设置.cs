@@ -191,7 +191,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref maxTraitSlots, "maxTraitSlots", 3);
             Scribe_Values.Look(ref ColorSettingEnabled, "ColorSettingEnabled", false);
             Scribe_Values.Look(ref PriceSettingEnabled, "PriceSettingEnabled", false);
-            Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", false);
+            Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", true);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
             Scribe_Values.Look(ref ShowLegendaryCraftNotifications, "ShowLegendaryCraftNotifications", true);
             // 限伤系统设置序列化
@@ -200,15 +200,19 @@ namespace QING_Traits
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
             
             // 年龄分段特性设置序列化
-            Scribe_Values.Look(ref NoTraitsForBabies, "NoTraitsForBabies", false);
-            Scribe_Values.Look(ref NoTraitsForChildren, "NoTraitsForChildren", false);
+            // 注意：Scribe_Values.Look 的 defaultValue **只在存档里缺这个键时**才生效，
+            // 因此它必须与字段初值保持一致，否则「新装玩家」和「从旧版本升级上来的玩家」
+            // 会拿到两套不同的默认行为（1.7 的 ScribeExtractor.ValueFromNode 缺键即返回 defaultValue）。
+            // 本文件约定：字段初值 = 新装默认值 = 这里的 defaultValue，三处同改。
+            Scribe_Values.Look(ref NoTraitsForBabies, "NoTraitsForBabies", true);
+            Scribe_Values.Look(ref NoTraitsForChildren, "NoTraitsForChildren", true);
             Scribe_Values.Look(ref BabyTraitsMin, "BabyTraitsMin", 1);
             Scribe_Values.Look(ref BabyTraitsMax, "BabyTraitsMax", 2);
             Scribe_Values.Look(ref ChildrenTraitsMin, "ChildrenTraitsMin", 1);
             Scribe_Values.Look(ref ChildrenTraitsMax, "ChildrenTraitsMax", 3);
             
-            // 特性概率系统序列化
-            Scribe_Values.Look(ref EnableTraitWeightSystem, "EnableTraitWeightSystem", true);
+            // 特性概率系统序列化（缺键默认值须与字段初值 false 一致）
+            Scribe_Values.Look(ref EnableTraitWeightSystem, "EnableTraitWeightSystem", false);
             
             // 初始化概率字典如果为空
             TraitProbabilities ??= [];
@@ -1030,36 +1034,70 @@ namespace QING_Traits
 
         public Qing_Mod(ModContentPack content) : base(content)
         {
-            Settings = GetSettings<Qing_ModSettings>();
-
-            // 在 Mod 初始化完成后应用设置
-            // 使用延迟执行确保 DefDatabase 已加载
-            LongEventHandler.ExecuteWhenFinished(() =>
+            // 启动计时（一）：Mod 构造本身 + 设置对象加载。
+            // 注意这里只包住同步部分，ExecuteWhenFinished 的回调在长事件结束后才跑，
+            // 把它包进 using 会得到一个毫无意义的「几毫秒」。
+            using (StartupTiming.Measure("mod.ctor"))
             {
-                // 执行顺序：
-                // 1. EnsureInitialized() 记录XML原始值
-                // 2. ApplyRaritySettings() 修改原始值记录（作为新的"原始值"）
-                // 3. ApplySettings() 应用控制面板的自定义设置（覆盖一切）
+                Settings = GetSettings<Qing_ModSettings>();
 
-                // 先确保原始值已记录
-                Qing_ModSettings.EnsureInitialized();
+                // 在 Mod 初始化完成后应用设置
+                // 使用延迟执行确保 DefDatabase 已加载
+                LongEventHandler.ExecuteWhenFinished(() =>
+                {
+                    // 执行顺序：
+                    // 1. EnsureInitialized() 记录XML原始值
+                    // 2. ApplyRaritySettings() 修改原始值记录（作为新的"原始值"）
+                    // 3. ApplySettings() 应用控制面板的自定义设置（覆盖一切）
+                    //
+                    // 每个步骤各占一段启动耗时：这几步都会遍历 DefDatabase，
+                    // 一旦哪段变慢（特性数量膨胀、稀有度规则写复杂），启动就会跟着变慢。
 
-                // 应用特性稀有度设置（修改原始值记录）
-                TraitRaritySystem.TraitColorLoader.ApplyRaritySettings();
+                    // 先确保原始值已记录
+                    using (StartupTiming.Measure("settings.ensureInitialized"))
+                    {
+                        Qing_ModSettings.EnsureInitialized();
+                    }
 
-                // 应用控制面板的自定义设置（覆盖一切）
-                Settings.ApplySettings();
-                // 应用价格偏移设置
-                Settings.ApplyPriceSettings();
-                // 应用特性修饰工作台设置
-                ApplyTraitWorkbenchSettings();
+                    // 应用特性稀有度设置（修改原始值记录）
+                    using (StartupTiming.Measure("rarity.apply"))
+                    {
+                        TraitRaritySystem.TraitColorLoader.ApplyRaritySettings();
+                    }
 
-                // 应用任务开关设置（禁用任务将其 rootSelectionWeight 置 0，不再被游戏生成）
-                Settings.ApplyTaskSettings();
+                    // 应用控制面板的自定义设置（覆盖一切）
+                    using (StartupTiming.Measure("settings.apply"))
+                    {
+                        Settings.ApplySettings();
+                    }
 
-                if (Settings.ShowDebugLog)
-                    LogUtil.Message("[QING_Traits] Mod 初始化完成，已应用所有模组设置");
-            });
+                    // 应用价格偏移设置
+                    using (StartupTiming.Measure("settings.price"))
+                    {
+                        Settings.ApplyPriceSettings();
+                    }
+
+                    // 应用特性修饰工作台设置
+                    using (StartupTiming.Measure("settings.workbench"))
+                    {
+                        ApplyTraitWorkbenchSettings();
+                    }
+
+                    // 应用任务开关设置（禁用任务将其 rootSelectionWeight 置 0，不再被游戏生成）
+                    using (StartupTiming.Measure("settings.tasks"))
+                    {
+                        Settings.ApplyTaskSettings();
+                    }
+
+                    if (Settings.ShowDebugLog)
+                        LogUtil.Message("Mod 初始化完成，已应用所有模组设置");
+
+                    // 启动计时（收尾）：必须放在本回调最后。
+                    // 此刻 Def 已加载、稀有度已应用、PatchRegistry 的静态构造（含补丁装配）
+                    // 也早已跑完，是所有分段都齐了的唯一时机。
+                    StartupTiming.Dump();
+                });
+            }
         }
 
         public override string SettingsCategory() => "QING_Settings_Category".Translate();

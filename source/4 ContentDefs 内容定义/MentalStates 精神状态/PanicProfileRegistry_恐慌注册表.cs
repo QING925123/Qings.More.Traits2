@@ -18,7 +18,7 @@ namespace QING_Traits.MentalStates
     /// 查询发生在每次精神崩溃判定，以及每 200 tick 的状态维持检查里。
     /// 用字典把 defName → 配置列表预先算好，避免每次都线性扫全表。
     /// </summary>
-    public static class PanicProfileRegistry
+    internal static class PanicProfileRegistry
     {
         /// <summary>
         /// ★★★ 恐慌总表：以后加新恐慌只往这里追加一项 ★★★
@@ -126,7 +126,7 @@ namespace QING_Traits.MentalStates
                 // 注册表是手写的，字段漏填是最常见的低级错误，在这里一次性全拦下来
                 if (string.IsNullOrEmpty(profile.DefName) || string.IsNullOrEmpty(profile.TraitDefName))
                 {
-                    LogUtil.Error($"[QING_Traits] 恐慌注册表第 {i} 项缺少 DefName 或 TraitDefName，该项已被忽略。");
+                    LogUtil.Error($"恐慌注册表第 {i} 项缺少 DefName 或 TraitDefName，该项已被忽略。");
                     continue;
                 }
 
@@ -140,7 +140,7 @@ namespace QING_Traits.MentalStates
                 if (IndexByTraitDefName.ContainsKey(profile.TraitDefName))
                 {
                     // 同一个特性挂两种恐慌会让判定结果变得不确定，必须当场报错
-                    LogUtil.Error($"[QING_Traits] 恐慌注册表中特性 {profile.TraitDefName} 被重复登记，后一项已被忽略。");
+                    LogUtil.Error($"恐慌注册表中特性 {profile.TraitDefName} 被重复登记，后一项已被忽略。");
                     continue;
                 }
                 IndexByTraitDefName.Add(profile.TraitDefName, profile);

@@ -4,14 +4,14 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using Verse;
 using QING_Traits.CacheSystem;
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 
 namespace QING_Traits
 {
     /// <summary>
     /// 特性管理工具 - 负责管理特性的添加、移除和状态更新（新框架）
     /// </summary>
-    public static class Qing_TraitManager
+    internal static class Qing_TraitManager
     {
         #region ICacheManager 桥接实现
 

@@ -33,7 +33,7 @@ namespace QING_Traits
                         __result = 0f;
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
 
@@ -55,7 +55,7 @@ namespace QING_Traits
                         __result = 0f;
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
 
@@ -79,7 +79,7 @@ namespace QING_Traits
                         return pawn.GetSpouses(false).Any<Pawn>();
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
                 return true;
             }
         }

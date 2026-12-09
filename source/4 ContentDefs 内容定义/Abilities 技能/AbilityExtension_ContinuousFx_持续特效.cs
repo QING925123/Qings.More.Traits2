@@ -386,7 +386,7 @@ namespace QING_Traits
     /// 性能：Prefix 只读一个属性；Postfix 第一道判断绝大多 tick 直接 return。
     /// </summary>
     [HarmonyPatch(typeof(Ability), nameof(Ability.AbilityTick))]
-    public static class Patch_Ability_ContinuousFx
+    internal static class Patch_Ability_ContinuousFx
     {
         /// <summary>补丁内部异常只记一次，避免刷屏拖慢游戏。</summary>
         private static bool loggedError;

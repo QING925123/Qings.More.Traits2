@@ -69,7 +69,7 @@ namespace QING_Traits
                         return;
                     }
 
-                    LogUtil.Warning($"[QING_Traits] 特性磁盘生成失败：池 {poolKey} 中没有符合条件的特性候选（池可能被筛空或在设置里被关闭）");
+                    LogUtil.Warning($"特性磁盘生成失败：池 {poolKey} 中没有符合条件的特性候选（池可能被筛空或在设置里被关闭）");
                     return;
                 }
 
@@ -78,7 +78,7 @@ namespace QING_Traits
 
                 if (candidates.Count == 0)
                 {
-                    LogUtil.Warning("[QING_Traits] 特性磁盘生成失败：没有找到符合条件的特性候选");
+                    LogUtil.Warning("特性磁盘生成失败：没有找到符合条件的特性候选");
                     return;
                 }
 
@@ -90,7 +90,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 特性磁盘生成异常: {ex.Message}");
+                LogUtil.Error($"特性磁盘生成异常: {ex}");
             }
         }
 
@@ -530,7 +530,7 @@ namespace QING_Traits
                 historical: true
             );
 
-            LogUtil.Message("[QING_Traits] 特性磁盘使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
+            LogUtil.Message("特性磁盘使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         /// <summary>

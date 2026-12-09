@@ -21,7 +21,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(CompGenepackContainer), "get_Full")]
     [QingPatchOwner("Content")]
-    public static class Patch_基因库动态容量_Full
+    internal static class Patch_基因库动态容量_Full
     {
         public static bool Prefix(CompGenepackContainer __instance, ref bool __result)
         {
@@ -38,7 +38,7 @@ namespace QING_Traits.Patches
 
     [HarmonyPatch(typeof(CompGenepackContainer), "get_CanLoadMore")]
     [QingPatchOwner("Content")]
-    public static class Patch_基因库动态容量_CanLoadMore
+    internal static class Patch_基因库动态容量_CanLoadMore
     {
         public static bool Prefix(CompGenepackContainer __instance, ref bool __result)
         {

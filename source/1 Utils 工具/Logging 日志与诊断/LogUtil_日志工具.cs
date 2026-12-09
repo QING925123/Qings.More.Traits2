@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Verse;
 
 namespace QING_Traits
@@ -8,7 +10,7 @@ namespace QING_Traits
     /// - Message 级别：受 ShowDebugLog 开关控制，用于调试信息
     /// - Warning / Error / ErrorOnce 级别：始终输出，用于警告和错误
     /// </summary>
-    public static class LogUtil
+    internal static class LogUtil
     {
         // 日志前缀：日志是给所有玩家（含英文玩家）与作者排查用的，
         // 因此统一改成英文 mod 名，避免非中文玩家在 Player.log 里看到中文前缀
@@ -231,6 +233,19 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 输出一次性警告日志（始终输出，相同 key 只输出一次）
+        ///
+        /// 存在的理由：原版 <c>Verse.Log.WarningOnce</c> 不带 Mod 前缀，各补丁于是各自在消息里
+        /// 手写 <c>[QING_Traits]</c>，结果同一份日志里出现两种前缀写法。转发到此即可统一。
+        /// </summary>
+        /// <param name="text">日志正文（不要再手写前缀）。</param>
+        /// <param name="key">去重 key，沿用调用处原有的整数常量即可。</param>
+        public static void WarningOnce(string text, int key)
+        {
+            Log.WarningOnce($"{Prefix} {text}", key);
+        }
+
+        /// <summary>
         /// 输出带模块名的错误日志（始终输出）
         /// </summary>
         public static void Error(string moduleName, string text)
@@ -254,6 +269,34 @@ namespace QING_Traits
         public static void ErrorOnce(string moduleName, string text, int key)
         {
             Log.ErrorOnce($"{Prefix} [{moduleName}] {text}", key);
+        }
+
+        /// <summary>
+        /// 输出一次性异常日志（key 自动由「调用文件 + 行号」生成）
+        ///
+        /// 专供 catch 块使用：既不给静默吞异常留口子，又不会因为异常发生在每 tick 的热路径上
+        /// 而把 Player.log 刷爆（同一个调用点只记录第一次）。
+        ///
+        /// 用法：<c>catch (Exception ex) { LogUtil.ErrorOnce(ex); }</c>
+        ///
+        /// 为什么 key 用文件+行号而不是手写常量：手写 key 会在复制粘贴时撞号
+        /// （撞号 = 后来那处永远不刷日志），而调用点本身天然唯一。<c>string.GetHashCode()</c>
+        /// 在 1.7 已通过 <c>WaylithClr.MonoStringHashCode</c> 对齐 Mono 行为，进程内稳定。
+        /// </summary>
+        /// <param name="ex">被捕获的异常。</param>
+        /// <param name="context">可选：补一句「当时在做什么」，方便事后定位。</param>
+        /// <param name="file">编译器自动填充，不需要手写。</param>
+        /// <param name="line">编译器自动填充，不需要手写。</param>
+        public static void ErrorOnce(
+            Exception ex,
+            string context = null,
+            [CallerFilePath] string file = "",
+            [CallerLineNumber] int line = 0)
+        {
+            string where = System.IO.Path.GetFileName(file);
+            int key = unchecked((where + ":" + line).GetHashCode());
+            string scene = string.IsNullOrEmpty(context) ? "" : $"（{context}）";
+            ErrorOnce($"{where}:{line} 捕获到异常{scene}，已按保守策略继续，但请上报给作者：{ex}", key);
         }
 
         /// <summary>

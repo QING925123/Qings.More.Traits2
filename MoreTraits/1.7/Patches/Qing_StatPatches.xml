@@ -25,6 +25,7 @@
                 <parts> <!-- 添加parts节点 -->
                     <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 使用我们的StatPart -->
                         <statDef>QING_WeaponRangeFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                        <explanationKey>QING_StatExplain_WeaponRange</explanationKey>
                     </li>
                 </parts>
             </value>
@@ -34,6 +35,7 @@
             <value>
                 <li Class="QING_Traits.StatPart_FactorFromHolder"> <!-- 添加我们的StatPart -->
                     <statDef>QING_WeaponRangeFactor</statDef> <!-- 指定要使用的自定义属性 -->
+                    <explanationKey>QING_StatExplain_WeaponRange</explanationKey>
                 </li>
             </value>
         </match>
@@ -50,6 +52,7 @@
                 <parts>
                     <li Class="QING_Traits.StatPart_FactorFromHolder">
                         <statDef>QING_RangeWeaponArmorPenetrationFactor</statDef>
+                        <explanationKey>QING_StatExplain_RangeArmorPen</explanationKey>
                     </li>
                 </parts>
             </value>
@@ -59,6 +62,7 @@
             <value>
                 <li Class="QING_Traits.StatPart_FactorFromHolder">
                     <statDef>QING_RangeWeaponArmorPenetrationFactor</statDef>
+                    <explanationKey>QING_StatExplain_RangeArmorPen</explanationKey>
                 </li>
             </value>
         </match>
@@ -75,6 +79,7 @@
                 <parts>
                     <li Class="QING_Traits.StatPart_FactorFromHolder">
                         <statDef>QING_MeleeWeaponArmorPenetrationFactor</statDef>
+                        <explanationKey>QING_StatExplain_MeleeArmorPen</explanationKey>
                     </li>
                 </parts>
             </value>
@@ -84,6 +89,7 @@
             <value>
                 <li Class="QING_Traits.StatPart_FactorFromHolder">
                     <statDef>QING_MeleeWeaponArmorPenetrationFactor</statDef>
+                    <explanationKey>QING_StatExplain_MeleeArmorPen</explanationKey>
                 </li>
             </value>
         </match>
@@ -100,6 +106,7 @@
                 <parts>
                     <li Class="QING_Traits.StatPart_FactorFromHolder">
                         <statDef>QING_RangedWeaponDamageFactor</statDef>
+                        <explanationKey>QING_StatExplain_RangedDamage</explanationKey>
                     </li>
                 </parts>
             </value>
@@ -109,6 +116,79 @@
             <value>
                 <li Class="QING_Traits.StatPart_FactorFromHolder">
                     <statDef>QING_RangedWeaponDamageFactor</statDef>
+                    <explanationKey>QING_StatExplain_RangedDamage</explanationKey>
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+    <!-- 护盾最大能量补丁 -->
+    <!-- 原版 CompShield.EnergyMax 读取装备的 EnergyShieldEnergyMax，
+         这里把穿戴者的护盾能量倍率/偏移接入该属性 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success>
+        <xpath>/Defs/StatDef[defName = "EnergyShieldEnergyMax"]/parts</xpath>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName = "EnergyShieldEnergyMax"]</xpath>
+            <value>
+                <parts>
+                    <li Class="QING_Traits.StatPart_FactorFromHolder">
+                        <statDef>QING_ShieldEnergyMaxFactor</statDef>
+                        <explanationKey>QING_StatExplain_ShieldEnergyFactor</explanationKey>
+                    </li>
+                    <li Class="QING_Traits.StatPart_OffsetFromHolder">
+                        <statDef>QING_ShieldEnergyMaxOffset</statDef>
+                        <explanationKey>QING_StatExplain_ShieldEnergyOffset</explanationKey>
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName = "EnergyShieldEnergyMax"]/parts</xpath>
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder">
+                    <statDef>QING_ShieldEnergyMaxFactor</statDef>
+                    <explanationKey>QING_StatExplain_ShieldEnergyFactor</explanationKey>
+                </li>
+                <li Class="QING_Traits.StatPart_OffsetFromHolder">
+                    <statDef>QING_ShieldEnergyMaxOffset</statDef>
+                    <explanationKey>QING_StatExplain_ShieldEnergyOffset</explanationKey>
+                </li>
+            </value>
+        </match>
+    </Operation>
+
+    <!-- 跳跃距离补丁 -->
+    <!-- 原版 Verb_Jump 与 Verb_CastAbilityJump 都读取装备的 JumpRange，
+         接入穿戴者的跳跃距离倍率/偏移后，两类跳跃同时生效 -->
+    <Operation Class="PatchOperationConditional">
+        <success>Always</success>
+        <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName = "JumpRange"]</xpath>
+            <value>
+                <parts>
+                    <li Class="QING_Traits.StatPart_FactorFromHolder">
+                        <statDef>QING_JumpRangeFactor</statDef>
+                        <explanationKey>QING_StatExplain_JumpRangeFactor</explanationKey>
+                    </li>
+                    <li Class="QING_Traits.StatPart_OffsetFromHolder">
+                        <statDef>QING_JumpRangeOffset</statDef>
+                        <explanationKey>QING_StatExplain_JumpRangeOffset</explanationKey>
+                    </li>
+                </parts>
+            </value>
+        </nomatch>
+        <match Class="PatchOperationAdd">
+            <xpath>/Defs/StatDef[defName = "JumpRange"]/parts</xpath>
+            <value>
+                <li Class="QING_Traits.StatPart_FactorFromHolder">
+                    <statDef>QING_JumpRangeFactor</statDef>
+                    <explanationKey>QING_StatExplain_JumpRangeFactor</explanationKey>
+                </li>
+                <li Class="QING_Traits.StatPart_OffsetFromHolder">
+                    <statDef>QING_JumpRangeOffset</statDef>
+                    <explanationKey>QING_StatExplain_JumpRangeOffset</explanationKey>
                 </li>
             </value>
         </match>

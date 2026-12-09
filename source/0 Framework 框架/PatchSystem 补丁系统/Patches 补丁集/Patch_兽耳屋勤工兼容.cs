@@ -13,7 +13,7 @@ namespace QING_Traits.Patches
     /// 导致兽耳娘在同一 tick 内反复启动/失败工作（"started 10 jobs in one tick"）的红字死循环。
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_HardworkingKzCompatibility
+    internal static class Patch_HardworkingKzCompatibility
     {
         /// <summary>
         /// 兽耳屋 Hardworking 模组的包 ID
@@ -38,14 +38,14 @@ namespace QING_Traits.Patches
                 Type jobGiverType = AccessTools.TypeByName("Kz.JobGiver_HardworkingWork");
                 if (jobGiverType == null)
                 {
-                    LogUtil.Warning("[QING_Traits] 未找到 Kz.JobGiver_HardworkingWork，兽耳屋勤工兼容补丁跳过。");
+                    LogUtil.Warning("未找到 Kz.JobGiver_HardworkingWork，兽耳屋勤工兼容补丁跳过。");
                     return;
                 }
 
                 MethodInfo tryGiveJob = AccessTools.Method(jobGiverType, "TryGiveJob", new[] { typeof(Pawn) });
                 if (tryGiveJob == null)
                 {
-                    LogUtil.Warning("[QING_Traits] 未找到 Kz.JobGiver_HardworkingWork.TryGiveJob，兽耳屋勤工兼容补丁跳过。");
+                    LogUtil.Warning("未找到 Kz.JobGiver_HardworkingWork.TryGiveJob，兽耳屋勤工兼容补丁跳过。");
                     return;
                 }
 
@@ -63,12 +63,12 @@ namespace QING_Traits.Patches
                 harmony.Patch(tryGiveJob,
                     postfix: new HarmonyMethod(typeof(Patch_HardworkingKzCompatibility), nameof(TryGiveJob_Postfix)));
 
-                LogUtil.Message("[QING_Traits] 已注册兽耳屋勤工兼容补丁（过滤无法执行的制作工作）");
+                LogUtil.Message("已注册兽耳屋勤工兼容补丁（过滤无法执行的制作工作）");
             }
             catch (Exception ex)
             {
                 // 注册失败不影响游戏运行
-                LogUtil.Warning($"[QING_Traits] 兽耳屋勤工兼容补丁注册失败: {ex.Message}");
+                LogUtil.Warning($"兽耳屋勤工兼容补丁注册失败: {ex}");
             }
         }
 
@@ -115,8 +115,9 @@ namespace QING_Traits.Patches
                     __result = null;
                 }
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 防御：补丁自身出错时不影响兽耳屋的原逻辑
             }
         }

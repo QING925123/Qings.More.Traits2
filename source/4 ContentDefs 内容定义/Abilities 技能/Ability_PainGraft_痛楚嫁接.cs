@@ -276,7 +276,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"创建痛楚嫁接连接线失败: {ex.Message}");
+                LogUtil.Error($"创建痛楚嫁接连接线失败: {ex}");
             }
         }
     }
@@ -392,7 +392,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Warning($"痛楚嫁接持续特效播放失败（已跳过）: {ex.Message}");
+                    LogUtil.Warning($"痛楚嫁接持续特效播放失败（已跳过）: {ex}");
                 }
             }
         }
@@ -440,7 +440,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 特效维护失败 → 清理并静默降级，绝不让异常冒进 Hediff.Tick
-                LogUtil.Warning($"痛楚嫁接连接线维护失败（已跳过）: {ex.Message}");
+                LogUtil.Warning($"痛楚嫁接连接线维护失败（已跳过）: {ex}");
                 CleanupMote();
             }
         }
@@ -619,7 +619,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"痛楚嫁接转移伤口时出错: {ex.Message}");
+                LogUtil.Error($"痛楚嫁接转移伤口时出错: {ex}");
             }
         }
 

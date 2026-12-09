@@ -344,7 +344,7 @@ namespace QING_Traits.PatchSystem.Need
     /// 需求本体的运行逻辑（数值流失 / 归零惩罚 / 回充）也完全沿用原版实现，
     /// 本补丁不参与任何需求数值运算。
     /// </summary>
-    public static class Pawn_NeedsTracker_ShouldHaveNeed_Patch
+    internal static class Pawn_NeedsTracker_ShouldHaveNeed_Patch
     {
         /// <param name="nd">当前正在判定的需求定义</param>
         /// <param name="___pawn">Pawn_NeedsTracker 的私有字段 pawn（Harmony 私有字段注入）</param>
@@ -400,7 +400,7 @@ namespace QING_Traits.PatchSystem.Need
     ///   ③ 仅解除"物种白名单"判定，供电（PowerNet）、废料已满（IsFullOfWaste）、
     ///      已被占用等判定仍由原版 CanPawnChargeCurrently / Tick 负责。
     /// </summary>
-    public static class Building_MechCharger_IsCompatibleWithCharger_Patch
+    internal static class Building_MechCharger_IsCompatibleWithCharger_Patch
     {
         /// <param name="chargerDef">充电站的 ThingDef（原版方法的第一个参数）</param>
         /// <param name="mechRace">待判定种族的 ThingDef（即 pawn.def）</param>
@@ -451,7 +451,7 @@ namespace QING_Traits.PatchSystem.Need
     /// 本补丁在「非机械体 且 无机械师控制组」时，改用固定比例阈值（默认 30%）。
     /// 原版机械体一律不受影响。
     /// </summary>
-    public static class JobGiver_GetEnergy_GetMinAutorechargeThreshold_Patch
+    internal static class JobGiver_GetEnergy_GetMinAutorechargeThreshold_Patch
     {
         /// <param name="pawn">正在判定自充电阈值的角色</param>
         /// <param name="__result">原版计算出的阈值</param>
@@ -507,7 +507,7 @@ namespace QING_Traits.PatchSystem.Need
     ///       手工复刻原版成功分支的全部副作用，跳过 !IsColonyMech 的强制结束作业分支。
     ///       机械体、未声明放行的充电站、无能量需求者一律返回 true，交回原版处理。
     /// </summary>
-    public static class Building_MechCharger_StartCharging_Patch
+    internal static class Building_MechCharger_StartCharging_Patch
     {
         /// <param name="__instance">被调用的充电站实例</param>
         /// <param name="mech">准备开始充电的角色</param>
@@ -577,7 +577,7 @@ namespace QING_Traits.PatchSystem.Need
     ///   ② 必须有特性明确启用该需求（Traits.EnablesNeed），否则不碰；
     ///   ③ 若基因或 Hediff 已经提供了该需求，说明原版流程会给出正确初始值，不碰。
     /// </summary>
-    public static class Pawn_NeedsTracker_AddNeed_Patch
+    internal static class Pawn_NeedsTracker_AddNeed_Patch
     {
         /// <param name="nd">刚刚被创建出需求实例的需求定义</param>
         /// <param name="___pawn">Pawn_NeedsTracker 的私有字段 pawn（Harmony 私有字段注入）</param>
@@ -748,7 +748,7 @@ namespace QING_Traits.PatchSystem.Need
     /// 角色编辑器直接改 allTraits 列表，绕过原版 GainTrait / RemoveTrait，
     /// 这里把原版会做、而它漏做的「需求缓存重建 + 需求列表重算」补上。
     /// </summary>
-    public static class CharacterEditor_TraitTool_Patch
+    internal static class CharacterEditor_TraitTool_Patch
     {
         /// <summary>
         /// 后置补丁：添加特性之后。
@@ -774,7 +774,7 @@ namespace QING_Traits.PatchSystem.Need
     /// 覆盖范围：任何「调了 RecacheTraits 却没刷新需求列表」的第三方 mod；
     /// 原版自身走 GainTrait 时本来也会刷新需求，这里重复一次属于无害的幂等操作。
     /// </summary>
-    public static class TraitSet_RecacheTraits_Patch
+    internal static class TraitSet_RecacheTraits_Patch
     {
         /// <summary>TraitSet.pawn 是 protected 字段，用字段引用委托读取（一次创建，后续零反射开销）</summary>
         private static AccessTools.FieldRef<TraitSet, Pawn> pawnRef;

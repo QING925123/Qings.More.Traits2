@@ -125,7 +125,7 @@ namespace QING_Traits
                 // 根据资源类型获取对应的Need并检查当前值
                 Need need = GetNeedByType(caster, costConfig.resourceType);
 
-                if (need != null && need.CurLevel < costConfig.costPercent)
+                if (need != null && need.CurLevel < CalculateCost(need, costConfig))
                     return false; // 资源不足
 
                 // 如果找不到对应的Need，跳过此项（不阻止施法）
@@ -179,13 +179,31 @@ namespace QING_Traits
 
                 if (need != null)
                 {
-                    // 计算消耗量：最大值 × 消耗百分比
-                    float costAmount = need.MaxLevel * costConfig.costPercent;
+                    // 计算消耗量：与 Valid 阶段共用同一入口，避免「检查按百分比、扣费按绝对值」的错位
+                    float costAmount = CalculateCost(need, costConfig);
 
                     // 扣除资源，确保不低于0
                     need.CurLevel = Mathf.Max(0f, need.CurLevel - costAmount);
                 }
             }
+        }
+
+        /// <summary>
+        /// 计算单项资源的实际消耗量（准入检查与扣费必须共用此方法）。
+        ///
+        /// 语义：costPercent 是「该 Need 最大值的百分比」，不是绝对点数。
+        /// 食物 MaxLevel = 1，所以 0.8 恰好表现为「扣 0.8 点」；
+        /// 但休息、心情等 Need 的 MaxLevel 可能不是 1，历史上 Valid 阶段拿
+        /// costPercent 直接和 CurLevel 比较，会出现「检查通过但扣不动/扣过头」的错位。
+        /// </summary>
+        private static float CalculateCost(Need need, ResourceCostConfig costConfig)
+        {
+            if (need == null || costConfig == null)
+            {
+                return 0f;
+            }
+
+            return need.MaxLevel * costConfig.costPercent;
         }
 
         /// <summary>

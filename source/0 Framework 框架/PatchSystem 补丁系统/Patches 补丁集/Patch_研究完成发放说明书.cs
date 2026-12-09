@@ -31,7 +31,7 @@ namespace QING_Traits
                 Map map = Find.CurrentMap;
                 if (map == null)
                 {
-                    LogUtil.Warning("[QING_Traits] 无法获取当前地图，跳过说明书空投");
+                    LogUtil.Warning("无法获取当前地图，跳过说明书空投");
                     return;
                 }
 
@@ -39,14 +39,14 @@ namespace QING_Traits
                 ThingDef bookDef = ThingDef.Named("QING_GlossaryBook");
                 if (bookDef == null)
                 {
-                    LogUtil.Error("[QING_Traits] 找不到说明书物品定义: QING_GlossaryBook");
+                    LogUtil.Error("找不到说明书物品定义: QING_GlossaryBook");
                     return;
                 }
 
                 Thing book = ThingMaker.MakeThing(bookDef);
                 if (book == null)
                 {
-                    LogUtil.Error("[QING_Traits] 创建说明书物品失败");
+                    LogUtil.Error("创建说明书物品失败");
                     return;
                 }
 
@@ -71,7 +71,7 @@ namespace QING_Traits
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 研究完成发放说明书失败: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"研究完成发放说明书失败: {ex}");
             }
         }
     }

@@ -544,6 +544,10 @@
 				<description>{PAWN_nameDef}天生自带一种不具攻击性的温和气场。{PAWN_pronoun}的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但{PAWN_pronoun}偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。\n\n&lt;color=#00FF00&gt; - 他人对温吞角色看法不为负&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<!-- 与「记仇」双向冲突：温吞不会被记恨，记仇靠放大负面好感驱动，两者设计意图互相抵消 -->
+		<conflictingTraits>
+			<li>QING_JC</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_CSCJ</defName>
@@ -870,7 +874,7 @@
 		<degreeDatas>
 			<li>
 				<label>韧肤</label>
-				<description>{PAWN_nameDef}的皮肤比常人更加坚韧。刀割留下浅痕，箭射难以入肉。不是铁，不是石，只是……天生的厚实。</description>
+				<description>{PAWN_nameDef}的皮肤比常人更加坚韧，哪怕是刀割，还是射箭都只能在{PAWN_possessive}身上留下浅痕。</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.05</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -1049,7 +1053,7 @@
 		<degreeDatas>
 			<li>
 				<label>性瘾</label>
-				<description>{PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。在{PAWN_possessive}看来，这不是放纵，是一种生理需求——就像饿了要吃饭，渴了要喝水。\n\n&lt;color=#00FF00&gt; - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。这份躁动让{PAWN_pronoun}精力充沛、魅力十足，但同时也让{PAWN_pronoun}在漫长的独处中备受煎熬。\n\n&lt;color=#00FF00&gt; - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>

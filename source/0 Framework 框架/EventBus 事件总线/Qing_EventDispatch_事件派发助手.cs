@@ -1,7 +1,7 @@
 using QING_Traits;
 using Verse;
 
-namespace QING_Traits.PatchSystem.EventSystem
+namespace QING_Traits.EventBus
 {
     /// <summary>
     /// 事件派发助手 —— 补丁层进入事件总线的统一入口。
@@ -21,7 +21,7 @@ namespace QING_Traits.PatchSystem.EventSystem
     ///   <c>PatchManager_Event_事件管理.Qing_EventSystem</c> 的静态委托
     ///   原因：<c>IEventHandler.HandleEvent</c> 无返回值，装不下 <c>Func&lt;..., T?&gt;</c> 的语义
     /// </summary>
-    public static class Qing_EventDispatch
+    internal static class Qing_EventDispatch
     {
         /// <summary>
         /// 通知一次计数器事件（进食、击杀、建造、交易……）。

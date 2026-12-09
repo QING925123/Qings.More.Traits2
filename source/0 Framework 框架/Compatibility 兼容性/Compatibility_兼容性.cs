@@ -13,7 +13,7 @@ namespace QING_Traits
     /// 兼容性类 - 用于保持向后兼容
     /// 提供与原来Qing_PatchManager相同的接口
     /// </summary>
-    public static class Qing_PatchManager
+    internal static class Qing_PatchManager
     {
         /// <summary>
         /// 事件系统 - 保持与原来接口的兼容性

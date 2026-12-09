@@ -123,7 +123,7 @@ namespace QING_Traits
     /// 说明：本注册表只保存「当前确有悬浮组件的 Pawn」，条目数量极少，
     /// 因此字典开销可以忽略；且补丁侧查询时仍会复核 Pawn 是否真的在地图上。
     /// </summary>
-    public static class QING_HoverRegistry
+    internal static class QING_HoverRegistry
     {
         /// <summary>悬浮 Pawn → 生效的地形移动代价</summary>
         private static readonly Dictionary<Pawn, int> hoverCosts = new Dictionary<Pawn, int>();

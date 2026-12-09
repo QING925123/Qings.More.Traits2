@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -34,7 +34,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] Draft event error for {pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"Draft event error for {pawn.LabelShort}: {ex}");
                 }
             }
         }
@@ -59,7 +59,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] SpawnSetup event error: {ex.Message}");
+                    LogUtil.Error($"SpawnSetup event error: {ex}");
                 }
             }
         }
@@ -79,7 +79,7 @@ namespace QING_Traits
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] DeSpawn event error: {ex.Message}");
+                    LogUtil.Error($"DeSpawn event error: {ex}");
                 }
             }
         }

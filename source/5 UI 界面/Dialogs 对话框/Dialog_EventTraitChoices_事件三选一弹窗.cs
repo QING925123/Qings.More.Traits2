@@ -23,8 +23,9 @@ namespace QING_Traits.EventSystem
     /// 3. 尺寸按主人要求放大到 540×600（原 460×480）：信封纸需要横向空间摆绶带与燕尾，纵向要给
     ///    火漆印章留位。
     ///
-    /// 【行为（一行未改）】
-    ///   - 确认：通过 QING_TraitRewardExecutor（TraitGive）发放所选特性 → 移除信件 → 关闭
+    /// 【行为】
+    ///   - 确认：通过 QING_TraitRewardExecutor（TraitGive）发放所选特性 → 复核是否真的到手
+    ///     → 成功才移除信件并关闭；失败则保留信件并提示（候选可能已被其他途径获得）
     ///   - 延迟：关闭弹窗，信件保留（候选不丢失，可稍后再开）
     /// </summary>
     public class Dialog_EventTraitChoices : Window
@@ -199,7 +200,11 @@ namespace QING_Traits.EventSystem
         /// </summary>
         private void DrawChoiceRow(Rect row, Trait trait)
         {
-            bool selected = chosenTrait == trait;
+            // 候选是「发信时」的快照：玩家可能在延迟领取期间通过其他奖励/道具
+            // 已获得该特性。此时若仍允许选中，确认后执行器会因 HasTrait 直接跳过，
+            // 表现为「选了一个已有特性、奖励被静默吞掉」。
+            bool alreadyOwned = IsTraitOwned(trait);
+            bool selected = !alreadyOwned && chosenTrait == trait;
             bool hover = Mouse.IsOver(row);
 
             // 深色卡底：特性名自带颜色标签（白/灰/紫/绿都有），米黄纸底压不住浅色字，
@@ -230,24 +235,48 @@ namespace QING_Traits.EventSystem
                 selected ? QingMailTheme.RowText : QingUI.Alpha(QingMailTheme.RowText, 0.86f),
                 GameFont.Small, TextAnchor.MiddleLeft);
 
-            // 右侧「已选」烫金小字
+            // 右侧「已选」烫金小字；已拥有的候选则标注为不可选，避免误触
             if (selected)
             {
                 QingUI.Label(
                     new Rect(row.xMax - 72f, row.y, 62f, row.height),
                     "QING_Mail_Chosen".Translate(), QingMailTheme.GildingBright, GameFont.Tiny, TextAnchor.MiddleRight);
             }
+            else if (alreadyOwned)
+            {
+                QingUI.Label(
+                    new Rect(row.xMax - 96f, row.y, 86f, row.height),
+                    "QING_Mail_AlreadyOwned".Translate(), QingUI.Alpha(QingMailTheme.RowText, 0.55f), GameFont.Tiny, TextAnchor.MiddleRight);
+            }
 
             // 悬停提示 = 原版特性说明（「特性池：xxx」那行由
             // PatchManager_UI.Trait_TipString_Patch 统一补，这里不再重复拼）
             string traitTip = trait.TipString(letter.pawn);
+            if (alreadyOwned)
+            {
+                traitTip += "\n\n" + "QING_Mail_AlreadyOwnedTip".Translate();
+            }
 
             TooltipHandler.TipRegion(row, traitTip);
 
-            if (Widgets.ButtonInvisible(row))
+            if (!alreadyOwned && Widgets.ButtonInvisible(row))
             {
                 chosenTrait = trait;
             }
+        }
+
+        /// <summary>
+        /// 该候选特性是否已经被目标角色拥有。
+        /// 与奖励执行器 ExecuteTraitGiveReward 的判定保持一致（只比 Def，不比 degree）。
+        /// </summary>
+        private bool IsTraitOwned(Trait trait)
+        {
+            if (trait?.def == null || letter?.pawn?.story?.traits == null)
+            {
+                return false;
+            }
+
+            return letter.pawn.story.traits.HasTrait(trait.def);
         }
 
         /// <summary>
@@ -337,7 +366,8 @@ namespace QING_Traits.EventSystem
         // ═══════════════════════════════════════════════════════════
 
         /// <summary>
-        /// 确认选择：桥接通用奖励执行器发放所选特性，移除信件，关闭弹窗
+        /// 确认选择：桥接通用奖励执行器发放所选特性；核实到手后才核销信件并关闭。
+        /// 未到手时保留信件，避免「发信已锁定冷却 / 一生一次」被无奖励消耗。
         /// </summary>
         private void ConfirmSelection()
         {
@@ -371,7 +401,21 @@ namespace QING_Traits.EventSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_EventSystem] 事件特性发放异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_EventSystem] 事件特性发放异常: {ex}");
+            }
+
+            // 复核「特性是否真的到手」，再核销信件。
+            // 执行器遇到已有同 Def 特性会静默跳过，异常也可能只在内部记日志；
+            // 而发信时已 RecordTriggerState 锁定冷却/一生一次，核销后无法补发，
+            // 因此失败必须保留信件，让玩家可以换一个候选或稍后再领。
+            if (letter?.pawn?.story?.traits?.HasTrait(chosenTrait.def) != true)
+            {
+                Messages.Message(
+                    "QING_Mail_TraitNotGranted".Translate(chosenTrait.def.label),
+                    letter?.pawn,
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
             }
 
             // 已处理完：标记信为已处理（历史中再点开仅只读展示），并移除信件

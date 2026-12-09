@@ -14,7 +14,7 @@ namespace QING_Traits
     [StaticConstructorOnStartup]
     [HarmonyPatch(typeof(PawnRenderer), "RenderPawnAt")]
     [QingPatchOwner("Shield")]
-    public static class ShieldRendererPatch
+    internal static class ShieldRendererPatch
     {
         /// <summary>护盾材质缓存：key=贴图路径, value=材质</summary>
         /// <summary>

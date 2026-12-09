@@ -257,7 +257,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(PawnCapacityUtility), "CalculatePartEfficiency")]
     [QingPatchOwner("Trait")]
-    public static class DigitalGhost_Efficiency_Patch
+    internal static class DigitalGhost_Efficiency_Patch
     {
         // 防止重复应用加成的标记
         private static readonly HashSet<string> AppliedBonus = [];
@@ -412,7 +412,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(HealthCardUtility), "GetTooltip")]
     [QingPatchOwner("Trait")]
-    public static class DigitalGhost_Tooltip_Patch
+    internal static class DigitalGhost_Tooltip_Patch
     {
         /// <summary>
         /// 后置补丁：在提示文本中添加数字共鸣信息
@@ -460,8 +460,9 @@ namespace QING_Traits
             {
                 tooltipText = "QING_DigitalGhost_EfficiencyTooltipWithLimit".Translate(bonusPercent, bionicCount, 40);
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 使用翻译键作为后备，确保文本一致
                 tooltipText = "QING_DigitalGhost_FallbackTooltip".Translate(bonusPercent, bionicCount, 40);
             }
@@ -485,7 +486,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(TickManager), "DoSingleTick")]
     [QingPatchOwner("Trait")]
-    public static class DigitalGhost_Cleanup_Patch
+    internal static class DigitalGhost_Cleanup_Patch
     {
         private static int tickCounter = 0;
 

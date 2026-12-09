@@ -52,6 +52,39 @@
          否则会重复定义程序集特性（CS0579）。 -->
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 
+    <!--
+      可空性上下文 = annotations（启用可空注解，但不产出可空性警告）。
+      ═══════════════════════════════════════════════════════════════
+      为什么不是 enable：
+        实测 -p:Nullable=enable 会产生 1448 条警告
+        （CS8618 548 / CS8600 265 / CS8603 258 / CS8625 171 / CS8604 64 /
+          CS8601 54 / CS8602 49 / CS8619 30 / CS8605 8 / CS8620 1），
+        其中占大头的 CS8618 主体是 RimWorld 注入式字段（TraitDef / HediffDef /
+        ThingComp / Scribe 反序列化字段）——它们运行时由 XML 与存档注入，
+        编译器无从证明，正解是 `= null!;` 承认契约，而不是改成 `string?`
+        让所有使用点被迫补 `!`。逐个补 548 处属于纯体力活。
+
+      为什么开 annotations 有意义：
+        1.7 的 Assembly-CSharp 经实测不含 NullableContextAttribute
+        （DecompilerServer 在 qing17 上下文检索结果为 0 个类型），
+        即原版 API 流入的引用一律被视为「非空」，编译器不会替我们检查
+        pawn.story / hediff.def 这类值。可空性在本项目只能保护
+        「我们自己声明并赋值的变量」，天花板就在这里。
+        annotations 模式让 `string?` 语法全项目可用、元数据正确写入可空性、
+        编译基线仍保持 0 警告，是从「完全没有」到「逐步标注」成本最低的一步；
+        且与本工程已有的 3 个首行 `#nullable enable` 文件不冲突。
+
+      后续演进（按成本排序）：
+        ① 新增文件首行写 `#nullable enable`，沿用 PatchManager_Event_事件管理.cs /
+           Patch_技能描述.cs / Compatibility_兼容性.cs 的先例；
+        ② 只对纯自研模型类逐个开 enable（TraitRewardDefs、ConditionCheckContext、
+           BookPage 等，与 RimWorld 无继承关系，一开就能抓到真问题）；
+        ③ RimWorld 继承类（Def / Comp / GameComponent / Patch）保持 annotations，
+           不要强行 enable。
+      ═══════════════════════════════════════════════════════════════
+    -->
+    <Nullable>annotations</Nullable>
+
     <!-- 保持输出路径为 bin\Release\QING_Traits.dll（不追加 net10.0 子目录），
          这样 deploy.ps1 中的复制路径无需改动。 -->
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -180,6 +213,7 @@
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_生命周期初始化.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_能力赋予与校验.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PeriodicEventCooldown_周期性事件冷却管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_SDZ_Habit_嗜读者习惯.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_InspirationTracker_灵感触发器.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QXFZManager_情绪辐振管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QuestTracker_任务追踪器.cs" />
@@ -332,6 +366,7 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_Level_可堆叠层级健康状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_SeverityContinuous_严重度连续状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\LevelStageFormulaApplier_层级公式生成器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_QING_ExpPool_经验池.cs" />
 
     <!-- Hediffs/HediffCompProperties -->
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_EventCounter_事件计数器.cs" />
@@ -358,10 +393,12 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_ProjectileReflection_反射子弹.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_DamageLimiter_限伤系统.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_HabitAccrual_习惯累计属性.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_LevelTrigger_层级触发效果.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_RangeCounter_范围计数.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_WaterStriding_水面行走.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_Hovering_悬浮.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_QING_ExpPoolDecay_经验池衰减.cs" />
 
     <!-- Hediffs/HediffComps -->
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_EventCounter_事件计数器.cs" />
@@ -389,10 +426,12 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_MentalImmunity_精神状态免疫.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_DamageLimiter_限伤系统.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_LevelTimer_层级衰减计时器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_HabitAccrual_习惯累计.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_LevelTrigger_层级触发效果.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_RangeCounter_范围计数.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_WaterStriding_水面行走.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_Hovering_悬浮.cs" />
+    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_QING_ExpPoolDecay_经验池衰减.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- InteractionWorkers 交互工作者 -->
@@ -439,6 +478,13 @@
     <Compile Include="3 TraitSystem 特性系统\DefExtensions Def扩展\ModExtension_TraitTitleEffect_职位晋升扩展.cs" />
     <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardDefs_通用奖励定义.cs" />
     <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_通用奖励执行器.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_奖励规格表.cs" />
+    <!-- 通用奖励执行器按区段拆分为 partial（同类型、同可见性，纯源码搬运，逻辑未变） -->
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_基础奖励.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_扩展奖励_状态与控制.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_扩展奖励_特性与护盾.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_仪式与职位.cs" />
+    <Compile Include="3 TraitSystem 特性系统\RewardSystem 奖励系统\TraitRewardExecutor_尸体与分裂.cs" />
 
     <!-- ModExtensions/HediffExtension -->
     <Compile Include="3 TraitSystem 特性系统\TraitState 特性状态\TraitHediffRuntimeInstance_主框架.cs" />
@@ -452,8 +498,9 @@
     <!-- Patches 补丁 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_事件监听器.cs" />
-    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_TraitMonitorConsoleHotkey_监视控制台快捷键.cs" />
-    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_TraitTradeStationHotkey_数据贸易通讯台快捷键.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_EventCounter_事件计数器补丁.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_EventSystem_事件系统补丁.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性窗口快捷键.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_仪式效果钩子.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_任务人口判定空引用防护.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_任务结束.cs" />
@@ -466,6 +513,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_心智堡垒.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_技能描述.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_技能遗忘速度.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_灵能消耗倍率.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_机械师网络羁绊.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_灵体捕手.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_特性心情统一修正.cs" />
@@ -494,6 +542,9 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_行为锁_征召.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_经验池_技能经验重定向.cs" />
+    <!-- 记仇：恩怨系统（好感放大合并进 Patch_特性心情统一修正，此处只放行为层补丁） -->
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_记仇_恩怨系统.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
@@ -505,6 +556,7 @@
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_Root_ProtectVIP_保护贵宾根节点.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_MakeRaidLord_按策略建袭击Lord.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_PawnsAllGone_全波次击溃检测.cs" />
+    <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestPart_ProtectVIPWaveSpawner_运行期波次生成器.cs" />
     <Compile Include="4 ContentDefs 内容定义\QuestNodes 任务节点\QuestNode_BuildSiteBudget_按总分构建站点部件.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -567,6 +619,7 @@
     <!-- StatParts 统计部件 -->
     <!-- ═══════════════════════════════════════════════════════════ -->
     <Compile Include="4 ContentDefs 内容定义\StatParts 统计部件\StatPart_FactorFromHolder_持有者因子.cs" />
+    <Compile Include="4 ContentDefs 内容定义\StatParts 统计部件\StatPart_OffsetFromHolder_持有者偏移.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Stats 统计 -->
@@ -587,6 +640,7 @@
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_AnimalFear_动物恐惧.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\InjuryMemoryUtility_受伤记忆工具.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_BookwormReading_嗜读者.cs" />
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_ZJZ_Stuffy_憋闷.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_SeasonSensitive_季节感知.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_MacroScannerResonance_宏扫描中继.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_EntityFear_实体恐惧.cs" />
@@ -615,6 +669,8 @@
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_ApparelQualityMood_服装品质心情.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_Environmentalist_环保主义者.cs" />
     <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_FollowingOtherMisfortune_幸灾乐祸.cs" />
+    <!-- 记仇：按好感度判定社交看法（仇人/恩人双方向，配置外置） -->
+    <Compile Include="3 TraitSystem 特性系统\ThoughtWorkers 思想工作器\ThoughtWorker_OpinionSocial_按好感社交看法.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- TraitRaritySystem 特性稀有度系统 -->
@@ -671,6 +727,7 @@
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_BuTongQingLi_不通情理.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_WuXinZhe_无信者.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_JiJinSiXiang_激进思想.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_老而弥坚.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- UI 界面 -->
@@ -711,9 +768,17 @@
     <Compile Include="1 Utils 工具\Numeric 数值\TraitAbilityUtility_特性能力工具.cs" />
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\TraitDraftVisualDrawer_特性Draft视觉渲染.cs" />
     <Compile Include="1 Utils 工具\Numeric 数值\TraitHediffUtility_特性健康状态工具.cs" />
+    <Compile Include="1 Utils 工具\Numeric 数值\QING_AgeCurveUtility_年龄曲线工具.cs" />
     <Compile Include="1 Utils 工具\Common 通用\ImmunityUtility_免疫工具.cs" />
     <Compile Include="1 Utils 工具\Text 文本\TranslationFormatUtility_翻译格式化工具.cs" />
     <Compile Include="1 Utils 工具\TerrainVisual 地形与视觉\TerrainUtility_水域地形工具.cs" />
+    <!-- 记仇：恩怨判定与极端好感查询工具 -->
+    <Compile Include="1 Utils 工具\Common 通用\EnmityUtility_记仇工具.cs" />
+
+    <!-- 性能：开发者模式采样器（TraitPerfTimer），仅 Prefs.DevMode 下计时 -->
+    <Compile Include="1 Utils 工具\Perf\TraitPerfTimer_性能计时器.cs" />
+    <!-- 性能：启动期分段计时（StartupTiming），始终记录、按 DevMode 分级输出 -->
+    <Compile Include="1 Utils 工具\Perf\StartupTiming_启动计时.cs" />
 
   
 
@@ -727,6 +792,7 @@
     <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
     <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitSelect_特性选择对话框.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_QingBase_通用窗口基类.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_QING_ExpPool_经验池窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitTradeStation_贸易窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitMonitorConsole_特性监视窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitManualSort_手动排序窗口.cs" />

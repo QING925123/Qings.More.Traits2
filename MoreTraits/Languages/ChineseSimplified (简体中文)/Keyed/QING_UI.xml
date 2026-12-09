@@ -129,6 +129,7 @@
 
 	<QING_Glossary_Ch3_Glossary>三、机制库与词条库</QING_Glossary_Ch3_Glossary>
 	<QING_Glossary_Ch3_Tags>机制库详解</QING_Glossary_Ch3_Tags>
+	<QING_Glossary_Ch3_TraitTags>特性标签系统</QING_Glossary_Ch3_TraitTags>
 	<QING_Glossary_Ch3_Common>通用词条</QING_Glossary_Ch3_Common>
 	<QING_Glossary_Ch3_Common_Attributes>新增属性</QING_Glossary_Ch3_Common_Attributes>
 	<QING_Glossary_Ch3_Dlc>DLC 专属词条</QING_Glossary_Ch3_Dlc>
@@ -144,6 +145,7 @@
 
 	<QING_Glossary_Ch5_Gameplay>五、操作与实战</QING_Glossary_Ch5_Gameplay>
 	<QING_Glossary_Ch5_HowTo>如何获取特性</QING_Glossary_Ch5_HowTo>
+	<QING_Glossary_Ch5_Events>事件触发：因人生经历获得特性</QING_Glossary_Ch5_Events>
 	<QING_Glossary_Ch5_QA>常见问题（Q&amp;A）</QING_Glossary_Ch5_QA>
 
 	<QING_Glossary_Ch6_Updates>六、更新与版本</QING_Glossary_Ch6_Updates>

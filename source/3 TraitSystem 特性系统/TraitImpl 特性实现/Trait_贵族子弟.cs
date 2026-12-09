@@ -8,7 +8,7 @@ namespace QING_Traits
 {
     [HarmonyPatch(typeof(Pawn_RoyaltyTracker), "GainFavor")]
     [QingPatchOwner("Trait")]
-    public static class Patch_Pawn_RoyaltyTracker_GainFavor
+    internal static class Patch_Pawn_RoyaltyTracker_GainFavor
     {
         [HarmonyPrefix]
         public static void Prefix(Pawn_RoyaltyTracker __instance, ref int amount)

@@ -10,7 +10,7 @@ namespace QING_Traits
     /// 构造函数（带游戏实例参数）
     /// </remarks>
     /// <param name="game">游戏实例</param>
-    public class Qing_EventManager(Game game) : PatchSystem.EventSystem.Qing_EventManager(game)
+    public class Qing_EventManager(Game game) : EventBus.Qing_EventManager(game)
     {
     }
 }

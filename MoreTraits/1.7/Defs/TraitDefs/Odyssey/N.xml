@@ -76,7 +76,7 @@
 		<degreeDatas>
 			<li>
 				<label>熔火之拳</label>
-				<description>{PAWN_nameDef}在熔岩荒原蜗牛身上提取了一种特殊的甲质壳物质，摸起来温热、粗糙、微微发红。{PAWN_pronoun}在使用这些甲质壳碎片攻击时，被击中的人会感觉自己被一拳打在了烧红的石头上——皮肉烧焦的滋滋声，清晰可闻。\n\n&lt;color=#00FF00&gt;【状态】\n - 近战「命中」敌人有概率使攻击者燃烧。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}在熔岩荒原蜗牛身上提取了一种特殊的甲质壳物质，摸起来温热、粗糙、微微发红。{PAWN_pronoun}在使用这些甲质壳碎片攻击时，被击中的人会感觉自己被一拳打在了烧红的石头上——皮肉烧焦的滋滋声，清晰可闻。\n\n&lt;color=#00FF00&gt;【状态】\n - 近战「命中」敌人有概率使被攻击者燃烧。&lt;/color&gt;</description>
 				<statOffsets>
 					<PainShockThreshold>-0.2</PainShockThreshold>
 					<!-- 疼痛休克阈值 -->

@@ -122,14 +122,16 @@
 	<QING_Hediff_UnchainedBattle.stages.0.label>Shackled</QING_Hediff_UnchainedBattle.stages.0.label>
 	<!-- EN: 无拘无束 -->
 	<QING_Hediff_UnchainedBattle.stages.1.label>Unshackled</QING_Hediff_UnchainedBattle.stages.1.label>
-	<!-- EN: 对环境非常敏感，在室内感到安心但在室外会焦虑不安。 -->
-	<QING_Hediff_WarmthHome.description>Very sensitive to surroundings: at ease indoors, anxious and restless outdoors.</QING_Hediff_WarmthHome.description>
+	<!-- EN: 对环境非常敏感：在室内连续待上一阵才会真正安心，但闷在屋里太久又会被憋坏。 -->
+	<QING_Hediff_WarmthHome.description>Very sensitive to surroundings: it takes a while indoors to truly settle, but staying cooped up too long wears you down.</QING_Hediff_WarmthHome.description>
 	<!-- EN: 家的温暖 -->
 	<QING_Hediff_WarmthHome.label>Warmth of Home</QING_Hediff_WarmthHome.label>
 	<!-- EN: 室外焦虑 -->
 	<QING_Hediff_WarmthHome.stages.0.label>Outdoor Anxiety</QING_Hediff_WarmthHome.stages.0.label>
 	<!-- EN: 室内安心 -->
 	<QING_Hediff_WarmthHome.stages.1.label>Indoor Comfort</QING_Hediff_WarmthHome.stages.1.label>
+	<!-- EN: 憋闷 -->
+	<QING_Hediff_WarmthHome.stages.2.label>Stuffy</QING_Hediff_WarmthHome.stages.2.label>
 	<!-- EN: 情绪波动极大，心情好时工作效率惊人，但一旦低落就会完全提不起劲。 -->
 	<QING_Hediff_Willful.description>Extreme mood swings: in good spirits, work efficiency is astonishing, but once spirits sink, all drive vanishes.</QING_Hediff_Willful.description>
 	<!-- EN: 任性 -->

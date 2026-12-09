@@ -512,6 +512,42 @@
 	-->
 	<!--
 		================================================================================
+		心情线：ThoughtDef + requiredTraits（何时写、怎么写）
+		================================================================================
+		要表达「持有这个特性的人因某件事而高兴/难过」，不要用上面的 TraitMoodModifier 硬塞倍率，
+		而是新写一条 ThoughtDef，用 requiredTraits 反向挂到特性上。
+		（TraitMoodModifier 解决的是「已有情绪被放大/缩小」，和「给特性一条专属情绪」是两回事。）
+
+		【何时该写】
+		性格倾向、创伤记忆、信仰与精神、社交关系、异象遭遇、对极端环境的感受。
+		【何时不必写】
+		纯能力型：战斗技巧、生产速度、体质改造、机械熟练度。
+
+		【1.7 实测签名】
+		RimWorld.ThoughtDef.requiredTraits       : List<TraitDef>  直接写 defName，不用 <def> 包裹
+		RimWorld.ThoughtDef.requiredTraitsDegree : Int32           0 = 不限等级
+
+		【示例：持 QING_SMZZ 者常驻 +5 心情】
+		<ThoughtDef ParentName="QING_Base_AlwaysActive">
+			<defName>QING_T_SMZZ</defName>
+			<requiredTraits>
+				<li>QING_SMZZ</li>
+			</requiredTraits>
+			<stages>
+				<li>
+					<label>大自然与我同在</label>
+					<description>感受自然之息。</description>
+					<baseMoodEffect>5</baseMoodEffect>
+				</li>
+			</stages>
+		</ThoughtDef>
+
+		落点：MoreTraits\1.7\Defs\ThoughtDefs\（父模板见 QING_Thoughts_Abstract.xml）。
+		预算红线：常态 baseMoodEffect 绝对值 3~8；超过 15 只留给 UR 的一条招牌。
+		完整判定标准见 .dsh\skills\trait-balance\SKILL.md。
+	-->
+	<!--
+		================================================================================
 		TraitRarityExtension 特性稀有度扩展
 		================================================================================
 		标记特性的稀有度等级，影响颜色标签和生成概率。
@@ -528,6 +564,45 @@
 				<rarity>SSR</rarity>
 			</li>
 		</modExtensions>
+		【选型：挂特性扩展 还是 填表？】
+		① TraitRarityExtension（特性自身 modExtensions）：单特性、要精确控制时用。
+		② TraitRarityListDef（MoreTraits\1.7\Defs\TraitRarity\Qing_TraitRarity.xml 对应档位的 traitDefNames）：常规做法，现有 342 条都在这里。
+		优先级：特性扩展 > 表 > 全局默认（TraitRarityDefaultDef）。
+		同一特性两边都写，表里那条会变成永不读取的死数据，所以只选一条。
+		档位判定（什么强度算 SR、什么算 UR）见 .dsh\skills\trait-balance\SKILL.md。
+	-->
+	<!--
+		================================================================================
+		特性分类标签（TraitTag）—— 不是稀有度
+		================================================================================
+		注意区分三个容易混的东西：
+		  ① TraitTag（本节）：分类标签。9 个内置：人格/战斗/生产/社交/精神/生存/体质/工业/阅历，
+		     决定特性归属哪个虚拟池（QING_Pool_Tag 加标签 defName）以及 UI 徽章颜色。
+		  ② 稀有度（上一节）：B/N/R/SR/SSR/UR 六档，决定颜色标签与生成概率。
+		  ③ CompatTag：在描述末尾追加「解锁于：Biotech」这类来源提示，与分类无关。
+
+		归属写法有两条路，本项目统一走 B（现状 346/353 全在表里，XML 中 0 处用扩展）：
+		  A. 特性自身写 modExtensions 里的 TraitPoolTagsExtension（精确，支持按 :degree 只标某一级）
+		  B. 在 MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml 对应标签的 traitDefNames 里加一行
+
+		【硬规则】
+		每个特性至少 1 个标签，建议 1~3 个；超过 3 个说明它该拆成两个特性。
+		工业：离开电气/机械/化学/基因/义体就立不住 —— 玩家在部落/中世纪档可按此标签一键禁用。
+		阅历：需要人生经历（职业/头衔/创伤/改造/异象）—— 儿童成长时刻不会抽到。
+
+		【示例：在表里给特性打「生产」标】
+		<QING_Traits.TraitPool.QING_TraitTagDef>
+			<defName>QING_TraitTag_Production</defName>
+			<label>生产</label>
+			<colorHex>#E0A93B</colorHex>
+			<displayPriority>30</displayPriority>
+			<traitDefNames>
+				<li>QING_XXXX</li>
+				<li>QING_YYYY:2</li>
+			</traitDefNames>
+		</QING_Traits.TraitPool.QING_TraitTagDef>
+
+		九标签语义与选择依据见 .dsh\skills\trait-balance\SKILL.md。
 	-->
 	<!--
 		================================================================================

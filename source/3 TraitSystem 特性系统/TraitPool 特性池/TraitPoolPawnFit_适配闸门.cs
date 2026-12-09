@@ -38,7 +38,7 @@ namespace QING_Traits.TraitPool
     /// 判定顺序与 Qing_EventTraitChoicesHelper.IsTraitAllowedForPawn 保持一致，
     /// 保证「池抽取」与「既有事件抽取」不会对同一个角色给出互相矛盾的答案。
     /// </summary>
-    public static class TraitPoolPawnFit
+    internal static class TraitPoolPawnFit
     {
         /// <summary>
         /// 判断特性能否给该角色。

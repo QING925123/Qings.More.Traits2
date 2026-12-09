@@ -266,6 +266,18 @@
 	<QING_T_SDZ_Reading.stages.0.description>Immersed in a sea of books, the rhythm of words brings the mind calm and contentment.</QING_T_SDZ_Reading.stages.0.description>
 	<!-- EN: 宁静阅读 -->
 	<QING_T_SDZ_Reading.stages.0.label>Peaceful Reading</QING_T_SDZ_Reading.stages.0.label>
+	<!-- EN: 今天读够了书，脑子里像被重新上过油一样顺滑。 -->
+	<QING_T_SDZ_Fed.stages.0.description>I got my fill of reading today; my mind runs smooth as if freshly oiled.</QING_T_SDZ_Fed.stages.0.description>
+	<!-- EN: 精神食粮 -->
+	<QING_T_SDZ_Fed.stages.0.label>Intellectual Nourishment</QING_T_SDZ_Fed.stages.0.label>
+	<!-- EN: 好几天没翻过一页书了，手指发痒，心里空落落的。 -->
+	<QING_T_SDZ_Craving.stages.0.description>I haven't turned a page in days. My fingers itch and there's a hollow feeling inside.</QING_T_SDZ_Craving.stages.0.description>
+	<!-- EN: 书瘾发作 -->
+	<QING_T_SDZ_Craving.stages.0.label>Book Craving</QING_T_SDZ_Craving.stages.0.label>
+	<!-- EN: 在屋里闷得太久了，哪怕这是自己的家，也想出去透口气。 -->
+	<QING_T_ZJZ_Stuffy.stages.0.description>Cooped up indoors too long; even though this is home, I want to step out for some air.</QING_T_ZJZ_Stuffy.stages.0.description>
+	<!-- EN: 憋闷 -->
+	<QING_T_ZJZ_Stuffy.stages.0.label>Stuffy</QING_T_ZJZ_Stuffy.stages.0.label>
 	<!-- EN: 这片土地靠近海洋，我能感受到大海的气息，心情无比舒畅。 -->
 	<QING_T_SeaSensitive.stages.0.description>This land lies close to the ocean; I can feel the breath of the sea, and my spirits soar.</QING_T_SeaSensitive.stages.0.description>
 	<!-- EN: 海洋的呼唤 -->

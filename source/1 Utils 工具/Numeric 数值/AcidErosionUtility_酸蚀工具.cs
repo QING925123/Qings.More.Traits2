@@ -8,7 +8,7 @@ namespace QING_Traits
     /// 酸蚀效果工具类
     /// 提供静态方法来施加酸蚀效果
     /// </summary>
-    public static class AcidErosionUtility
+    internal static class AcidErosionUtility
     {
         /// <summary>
         /// 对目标施加酸蚀效果

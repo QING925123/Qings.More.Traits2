@@ -488,17 +488,21 @@
          ============================================================ -->
 	<HediffDef>
 		<defName>QING_Hediff_WarmthHome</defName>
-		<hediffClass>QING_Traits.Hediffs.QING_HediffWithDynamicTrigger</hediffClass>
+		<hediffClass>Verse.HediffWithComps</hediffClass>
 		<label>家的温暖</label>
-		<description>对环境非常敏感，在室内感到安心但在室外会焦虑不安。</description>
+		<description>对环境非常敏感：在室内连续待上一阵才会真正安心，但闷在屋里太久又会被憋坏。</description>
 		<defaultLabelColor>(0.7, 0.85, 0.7)</defaultLabelColor>
-		<initialSeverity>0.5</initialSeverity>
+		<initialSeverity>0</initialSeverity>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<everCurableByItem>false</everCurableByItem>
 		<comps>
-			<li Class="QING_Traits.QING_HediffCompProperties_DynamicTrigger">
-				<triggerType>ConditionChecker</triggerType>
+			<!-- 习惯累计：连续待在室内的时间 → severity → stage。
+			     3750 tick = 1.5 小时 → 0.5「室内安心」
+			     25000 tick = 10 小时 → 0.9「憋闷」
+			     离开室内超过 1250 tick（30 分钟宽限）后重新计时，回到「室外焦虑」 -->
+			<li Class="QING_Traits.QING_HediffCompProperties_HabitAccrual">
+				<habitId>Homebody</habitId>
 				<conditionCheckerId>PawnLocation</conditionCheckerId>
 				<checkerParameters>
 					<li>
@@ -507,7 +511,18 @@
 					</li>
 				</checkerParameters>
 				<invertCondition>false</invertCondition>
-				<effectDurationTicks>300</effectDurationTicks>
+				<thresholds>
+					<li>
+						<minAccruedTicks>3750</minAccruedTicks>
+						<severity>0.5</severity>
+					</li>
+					<li>
+						<minAccruedTicks>25000</minAccruedTicks>
+						<severity>0.9</severity>
+					</li>
+				</thresholds>
+				<graceTicks>1250</graceTicks>
+				<decayMode>Reset</decayMode>
 			</li>
 		</comps>
 		<stages>
@@ -530,6 +545,15 @@
 					<MentalBreakThreshold>0.8</MentalBreakThreshold>
 					<!--崩溃临界值系数-->
 					<GeneralLaborSpeed>1.2</GeneralLaborSpeed>
+					<!--普通工作速度-->
+				</statFactors>
+			</li>
+			<li>
+				<label>憋闷</label>
+				<minSeverity>0.8</minSeverity>
+				<becomeVisible>true</becomeVisible>
+				<statFactors>
+					<GeneralLaborSpeed>0.9</GeneralLaborSpeed>
 					<!--普通工作速度-->
 				</statFactors>
 			</li>

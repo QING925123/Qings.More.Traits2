@@ -84,7 +84,7 @@ namespace QING_Traits
     /// 特性消息处理补丁
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Qing_MessagePatcher
+    internal static class Qing_MessagePatcher
     {
         static Qing_MessagePatcher()
         {
@@ -164,7 +164,7 @@ namespace QING_Traits
     /// 确保当使用角色编辑器添加特性时能够正确显示消息
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class CharacterEditorCompatibilityPatch
+    internal static class CharacterEditorCompatibilityPatch
     {
         static CharacterEditorCompatibilityPatch()
         {
@@ -194,7 +194,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 如果角色编辑器未安装，忽略异常
-                LogUtil.Message($"[QING_Traits] 角色编辑器未安装或版本不兼容: {ex.Message}");
+                LogUtil.Message($"角色编辑器未安装或版本不兼容: {ex}");
             }
         }
 

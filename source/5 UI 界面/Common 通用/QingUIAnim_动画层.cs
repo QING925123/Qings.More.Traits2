@@ -26,7 +26,7 @@ namespace QING_Traits
     /// 低配机、晕动症玩家、以及"只想快速改个设置"的玩家不被拖着等。
     /// 由设置项 <c>Settings.EnableUIAnimations</c> 驱动（见 Other 页 UI 显示设置）。
     /// </summary>
-    public static class QingUIAnim
+    internal static class QingUIAnim
     {
         /// <summary>
         /// 动画总开关。由设置项每帧写入（见 <c>Qing_ModSettings.EnableUIAnimations</c>）。

@@ -44,7 +44,7 @@ namespace QING_Traits
     ///   其中 IsWater / IsDeepWater 内部会调用 TerrainDef.HasTag（字符串比较），
     ///   调用频率极高时应尽量复用同一个 TerrainDef 引用（本类方法均只查询一次）。
     /// </summary>
-    public static class QING_TerrainUtility
+    internal static class QING_TerrainUtility
     {
         #region 地形判定
 

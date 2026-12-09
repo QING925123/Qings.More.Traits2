@@ -337,7 +337,7 @@ namespace QING_Traits
                             }
                             catch (Exception ex)
                             {
-                                Log.WarningOnce($"[QING_Traits] 打落武器随机判定异常: {ex.Message}", 694207);
+                                LogUtil.WarningOnce($"打落武器随机判定异常: {ex}", 694207);
                             }
                             break;
 
@@ -355,7 +355,7 @@ namespace QING_Traits
                             }
                             catch (Exception ex)
                             {
-                                Log.WarningOnce($"[QING_Traits] 随机缴械异常: {ex.Message}", 694208);
+                                LogUtil.WarningOnce($"随机缴械异常: {ex}", 694208);
                             }
                             break;
 
@@ -373,7 +373,7 @@ namespace QING_Traits
                             }
                             catch (Exception ex)
                             {
-                                Log.WarningOnce($"[QING_Traits] 吸血效果异常: {ex.Message}", 694209);
+                                LogUtil.WarningOnce($"吸血效果异常: {ex}", 694209);
                             }
                             break;
 
@@ -391,7 +391,7 @@ namespace QING_Traits
                             }
                             catch (Exception ex)
                             {
-                                Log.WarningOnce($"[QING_Traits] 击退效果异常: {ex.Message}", 694210);
+                                LogUtil.WarningOnce($"击退效果异常: {ex}", 694210);
                             }
                             break;
 
@@ -409,7 +409,7 @@ namespace QING_Traits
                             }
                             catch (Exception ex)
                             {
-                                Log.WarningOnce($"[QING_Traits] 点火效果异常: {ex.Message}", 694211);
+                                LogUtil.WarningOnce($"点火效果异常: {ex}", 694211);
                             }
                             break;
 

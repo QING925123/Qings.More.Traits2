@@ -1,0 +1,78 @@
+### QING_YRSY 炎热适应 [Qing_Traits_N.xml] sf0 so1 hd0 ab0 mods=[]
+在灼热沙漠中也能保持行动自如，汗腺调节能力堪比骆驼，连正午的毒辣阳光都只能让{PAWN_possessive}皮肤泛起健康的光泽。这种刻在基因里的耐热性让{PAWN_pronoun}成为高温作业的最佳人选。
+
+### QING_HLSY 寒凉适应 [Qing_Traits_N.xml] sf0 so1 hd0 ab0 mods=[]
+在冰天雪地中仍能保持灵活行动，皮下脂肪的保暖效率堪比北极熊，连刺骨的寒风都只能让{PAWN_possessive}呼吸凝结成细小的冰晶。这种与生俱来的抗寒体质让{PAWN_pronoun}成为极地勘探的不二人选。
+
+### QING_JP 洁癖 [Qing_Traits_N.xml] sf1 so1 hd0 ab0 mods=[]
+{PAWN_nameDef}对污渍的敏感程度近乎病态的焦虑。这种极端的洁净执念，正在一点点侵蚀{PAWN_possessive}理智。
+
+### QING_QDS 轻断食 [Qing_Traits_N.xml] sf1 so1 hd0 ab0 mods=[]
+{PAWN_nameDef}固执地执行着严苛的进食规律，{PAWN_possessive}胃袋的抗议声成了殖民地最熟悉的背景音。尽管饥饿但{PAWN_pronoun}只能眼巴巴的数着米粒——这种极端节食虽然让{PAWN_nameDef}身形消瘦，却也使{PAWN_possessive}眼底始终萦绕着病态的疲惫。  &lt;color=#00FF00&gt; - 更少食物诉求，且对饥饿更敏感&lt;/color&gt;
+
+### QING_BTS 不挑食 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}对食物没有任何偏好，{PAWN_possessive}能以同样平静的心态享用豪华盛宴或简陋军粮。这种特质让{PAWN_pronoun}在物资匮乏时成为最可靠的生存者，哪怕只有虫肉甚至是不可名状的莫名事物。  &lt;color=#00FF00&gt; - 可以在任何地方吃饭，甚至包括在地上吃饭！&lt;/color&gt;
+
+### QING_QJBN 群居本能 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}在集体睡眠中才能获得真正的安宁，{PAWN_possessive}会下意识地数着室友的呼吸声入睡。那些宽敞的独立卧室反而让{PAWN_pronoun}辗转难眠  &lt;color=#00FF00&gt; - 乐于在多人宿舍休息&lt;/color&gt;
+
+### QING_GXJS 高效进食 [Qing_Traits_N.xml] sf0 so1 hd0 ab1 mods=['QING_Traits.TraitAbilityExtension']
+{PAWN_nameDef}拥有经过优化的咀嚼和吞咽反射，{PAWN_possessive}能在保持营养吸收的前提下快速完成用餐。  &lt;color=#00FF00&gt;【技能】  - 获得长时间超高速进食状态&lt;/color&gt;
+
+### QING_JYZ 眷雨者 [Qing_Traits_N.xml] sf0 so0 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+{PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。  &lt;color=#00FF00&gt;【状态】  - 在雨中获得能力加成  - 在雨雪天气之间期间获得心情加成&lt;/color&gt;
+
+### QING_DL 独狼 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}的灵魂深处蛰伏着荒野的本能，当殖民地的喧嚣远去时，{PAWN_possessive}在独处时心率会自然降至完美阈值，反之则会心绪不宁  &lt;color=#00FF00&gt; - 单独行动周围没有其他角色时获得心情加成&lt;/color&gt;
+
+### QING_SMZ 深眠者 [Qing_Traits_N.xml] sf1 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}拥有惊人的入睡能力，{PAWN_possessive}可以在任何嘈杂或坚硬的环境中立即进入深度睡眠。这种天赋让{PAWN_pronoun}始终保持最佳的精神状态。且在睡眠时可以的到类似“冬眠”一般的代谢能力  &lt;color=#00FF00&gt; - 无视在地上/炎热/寒冷环境睡眠情绪减益&lt;/color&gt;
+
+### QING_WT 温吞 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}天生自带一种不具攻击性的温和气场。{PAWN_pronoun}的言行举止总保持着平缓的节奏与中性的措辞，极少引起他人的反感或戒备。尽管不擅长主动建立亲密关系，但{PAWN_pronoun}偶尔会自然地流露出对他人的认可或关心，这使其在群体中往往被默认为一个无害且容易相处的存在。  &lt;color=#00FF00&gt; - 他人对温吞角色看法不为负&lt;/color&gt;
+
+### QING_WZZY 物质主义 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}认为花钱本身就是一种快乐。每当买入新物品时都会感到满足。没有什么比拥有昂贵的东西更能让{PAWN_possessive}开心的了。  &lt;color=#00FF00&gt; - 享受交易与物质财富充盈时的愉悦&lt;/color&gt;
+
+### QING_SSZY 素食主义 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}喜欢素食，认为素食主义是一种生活方式，旨在避免食用动物及其制品，同时关注健康、伦理和环境保护。  &lt;color=#00FF00&gt; - 食用素食时给予情绪增益，食用荤食给予情绪减益。&lt;/color&gt;
+
+### QING_RSZY 肉食主义 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=[]
+{PAWN_nameDef}喜欢荤食，肉食主义是以偏好食用动物肉类为核心的饮食文化，与素食主义相对。其核心在于将肉类作为主要食物来源，提倡通过合理选择低脂高蛋白肉类控制体重，保持健康。  &lt;color=#00FF00&gt; - 食用荤食时给予情绪增益，食用素食给予情绪减益。&lt;/color&gt;
+
+### QING_MSJSJ 美食鉴赏家 [Qing_Traits_N.xml] sf0 so0 hd0 ab0 mods=['QING_Traits.ModExtension_TraitMoodModifier']
+{PAWN_nameDef}吃东西时同时也是在鉴赏。{PAWN_pronoun}的味蕾像被天使亲吻过，一口精心烹调的奢侈餐能让{PAWN_pronoun}高兴得哼出一整天的歌。但如果胆敢给{PAWN_pronoun}端上一碗不新鲜的食物，那副表情活像被人往嘴里塞了一把泥土。  &lt;color=#00FF00&gt; - 食用食物情绪增益减益翻倍。&lt;/color&gt;
+
+### QING_YX 异香 [Qing_Traits_N.xml] sf0 so1 hd0 ab0 mods=['QING_Traits.TraitHediffImmunityExtension']
+{PAWN_nameDef}散发着一股若有若无的异香，像某种热带花的余韵。人闻着心安，虫子闻着丧胆，寄生虫干脆连门都不进。  &lt;color=#00FF00&gt; - 「免疫」寄生虫感染&lt;/color&gt;
+
+### QING_MM 麻木 [Qing_Traits_N.xml] sf0 so0 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+{PAWN_nameDef}的整个神经系统都被一层厚厚的麻木包裹着，很难感觉到疼痛。  &lt;color=#00FF00&gt;【状态】  - 疼痛减半。&lt;/color&gt;
+
+### QING_LT 老饕 [Qing_Traits_R.xml] sf1 so1 hd0 ab0 mods=[]
+{PAWN_nameDef}的味蕾能尝出雨水年份的差异，{PAWN_possessive}对美食的评断能让部落厨师羞愧流泪。可当{PAWN_pronoun}亲自下厨时，锅铲碰撞声总伴随着焦糊味——这份敏锐的品鉴天赋与糟糕的厨艺，构成了殖民地最可爱的矛盾体。  &lt;color=#00FF00&gt; - 不会醉酒，且更会品味美酒  - 「崩溃」暴饮暴食&lt;/color&gt;
+
+### QING_YDJJ 运动健将 [Qing_Traits_R.xml] sf0 so1 hd0 ab0 mods=['QING_Traits.TraitHediffImmunityExtension']
+{PAWN_nameDef}的肌肉记忆堪称完美，{PAWN_possessive}能在完成三周空翻，或是徒手攀爬垂直的合金墙面。当其他人还在适应基础动作时，{PAWN_pronoun}已经将这项运动升华成了艺术表演。  &lt;color=#00FF00&gt; - 「免疫」很多常见疾病&lt;/color&gt;
+
+### QING_XJMY 细嚼慢咽 [Qing_Traits_R.xml] sf0 so1 hd0 ab0 mods=[]
+{PAWN_nameDef}将每餐都视为神圣仪式，{PAWN_possessive}咀嚼次数精确到令人发指的程度。那些被{PAWN_pronoun}反复研磨的食物，几乎以液态形式进入消化系统——这种极致的进食方式，让{PAWN_nameDef}能从最简陋的食材中榨取全部养分。
+
+### QING_KRSY 酷热适应 [Qing_Traits_R.xml] sf0 so1 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+长期生活在沙漠让{PAWN_nameDef}进化出特殊耐热性，{PAWN_possessive}只需少量饮水就能维持整天活动。那些会让普通人中暑的高温，对{PAWN_pronoun}来说反而是最舒适的环境。  &lt;color=#00FF00&gt;【状态】  - 在热浪时，感觉不到疲倦&lt;/color&gt;
+
+### QING_JHSY 极寒适应 [Qing_Traits_R.xml] sf0 so1 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+{PAWN_nameDef}的身体经过长期严寒环境的进化，{PAWN_possessive}能在暴风雪中自如活动而无需厚重保暖。{PAWN_possessive}的血液循环系统能有效防止四肢冻伤。在零下温度中，{PAWN_pronoun}反而比在常温环境下更加精力充沛.  &lt;color=#00FF00&gt;【状态】  - 在寒流时，感觉不到疲倦&lt;/color&gt;
+
+### QING_SDZ 嗜读者 [Qing_Traits_R.xml] sf0 so1 hd0 ab0 mods=[]
+{PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。  &lt;color=#00FF00&gt; - 阅读时会感到开心，读书获得点数翻倍&lt;/color&gt;
+
+### QING_ZJZ 宅居者 [Qing_Traits_R.xml] sf0 so0 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+{PAWN_nameDef}深信四面墙壁之内藏着宇宙的全部温柔。{PAWN_pronoun}最大的幸福就是能在昏暗的灯光下把一本旧书翻出来看，只要在家即便是简陋的食物也能吃出家的味道。  &lt;color=#00FF00&gt;【状态】  - 室内提供增益，室外提供减益&lt;/color&gt;
+
+### QING_SJLZ 四季旅者 [Qing_Traits_R.xml] sf0 so0 hd2 ab0 mods=['QING_Traits.TraitHediffExtension']
+{PAWN_nameDef}的脉搏似乎与这颗星球的同步。{PAWN_pronoun}能感知到风中第一缕春意，也能听见冬雪落下的叹息。四季的流转对{PAWN_pronoun}而言是一首唯美的长诗——{PAWN_nameDef}随万物生长而振奋，随草木凋零而忧伤。  &lt;color=#00FF00&gt;【状态】  - 四季状态转换（恒定季节不生效）&lt;/color&gt;
+
+### QING_XLZY 享乐主义 [Qing_Traits_R.xml] sf0 so0 hd0 ab0 mods=['QING_Traits.ModExtension_TraitMoodModifier']
+{PAWN_nameDef}将追求快乐和避免痛苦为人生目标的哲学思想。  &lt;color=#00FF00&gt; - 娱乐情绪增益，减益1.5倍。&lt;/color&gt;
+

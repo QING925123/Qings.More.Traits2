@@ -72,8 +72,9 @@ namespace QING_Traits
                     return "QING_TraitDataPack_RarityInfo".Translate(rarityDef.label.Colorize(rarityDef.GetColor()));
                 }
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 忽略显示异常
             }
             return null;
@@ -212,7 +213,7 @@ namespace QING_Traits
                     return fromPool[0];
                 }
 
-                LogUtil.Warning($"[QING_Traits] 特性数据包生成失败：池 {poolKey} 中没有适配目标的有效特性候选");
+                LogUtil.Warning($"特性数据包生成失败：池 {poolKey} 中没有适配目标的有效特性候选");
                 return null;
             }
 
@@ -221,7 +222,7 @@ namespace QING_Traits
 
             if (candidates.Count == 0)
             {
-                LogUtil.Warning($"[QING_Traits] 特性数据包生成失败：未找到稀有度 {rarity} 的有效特性候选");
+                LogUtil.Warning($"特性数据包生成失败：未找到稀有度 {rarity} 的有效特性候选");
                 return null;
             }
 
@@ -321,7 +322,7 @@ namespace QING_Traits
                 historical: true
             );
 
-            LogUtil.Message("[QING_Traits] 特性数据包使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
+            LogUtil.Message("特性数据包使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         private void SyncSkillGains(Pawn target, Trait trait)

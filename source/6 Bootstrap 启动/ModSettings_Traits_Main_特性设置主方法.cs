@@ -117,13 +117,13 @@ namespace QING_Traits
             if (!needRebuild && allRowsLangFolder != currentLangFolder)
             {
                 needRebuild = true;
-                LogUtil.Message($"[QING_Traits] 检测到语言变化（{allRowsLangFolder} → {currentLangFolder}），重建特性设置页面缓存");
+                LogUtil.Message($"检测到语言变化（{allRowsLangFolder} → {currentLangFolder}），重建特性设置页面缓存");
             }
 
             if (!needRebuild && expectedCount > 10 && allRows.Count < expectedCount * 0.5)
             {
                 needRebuild = true;
-                LogUtil.Warning($"[QING_Traits] 特性设置页面数据异常：DefDatabase有{expectedCount}个定义，但allRows只有{allRows.Count}行，触发重建");
+                LogUtil.Warning($"特性设置页面数据异常：DefDatabase有{expectedCount}个定义，但allRows只有{allRows.Count}行，触发重建");
             }
 
             if (needRebuild)
@@ -169,7 +169,7 @@ namespace QING_Traits
                             {
                                 // 单个特性加载失败不影响其他特性，用回退数据填充
                                 // 记录详细错误信息以便调试
-                                LogUtil.Warning($"[QING_Traits] 特性 '{def.defName}' (degree: {data.degree}) 详细提示获取失败: {ex.Message}");
+                                LogUtil.Warning($"特性 '{def.defName}' (degree: {data.degree}) 详细提示获取失败: {ex}");
                                 failCount++;
                                 string fallbackLabel = !data.label.NullOrEmpty() ? TraitRaritySystem.TraitColorLoader.StripColorTags(data.label) : def.label;
                                 allRows.Add(new TraitRowData
@@ -189,7 +189,7 @@ namespace QING_Traits
 
                     if (failCount > 0)
                     {
-                        LogUtil.Warning($"[QING_Traits] 特性设置页面：{failCount}个特性的详细提示获取失败，已使用回退数据");
+                        LogUtil.Warning($"特性设置页面：{failCount}个特性的详细提示获取失败，已使用回退数据");
                     }
 
                     allRows = [.. allRows
@@ -201,11 +201,11 @@ namespace QING_Traits
                     // 记录本次构建所用语言，供下次绘制时对比以检测语言切换
                     allRowsLangFolder = currentLangFolder;
 
-                    LogUtil.Message($"[QING_Traits] 特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
+                    LogUtil.Message($"特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] 特性设置页面初始化完全失败！错误: {ex.Message}\n堆栈: {ex.StackTrace}");
+                    LogUtil.Error($"特性设置页面初始化完全失败！错误: {ex}");
                     allRows ??= [];
                     modSources ??= ["All"];
                 }

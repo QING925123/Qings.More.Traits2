@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using Verse;
@@ -22,7 +22,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(MentalStateHandler), "TryStartMentalState")]
     [QingPatchOwner("Trait")]
-    public static class MentalStateImmunity_精神状态免疫补丁
+    internal static class MentalStateImmunity_精神状态免疫补丁
     {
         // ----------------------------------------------------------------
         //  缓存与性能优化
@@ -121,7 +121,7 @@ namespace QING_Traits
             {
                 // 异常安全：打印错误日志但不崩溃，放行原方法
                 LogUtil.ErrorOnce(
-                    string.Format("[QING_Traits] 精神状态免疫补丁执行异常: {0}", ex),
+                    string.Format("精神状态免疫补丁执行异常: {0}", ex),
                     83475233
                 );
                 return true;

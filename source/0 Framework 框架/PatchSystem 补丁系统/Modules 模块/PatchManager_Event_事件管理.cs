@@ -3,7 +3,7 @@ using HarmonyLib;
 using QING_Traits;
 using QING_Traits.CacheSystem;
 using QING_Traits.ConditionCheckers;
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -28,269 +28,29 @@ namespace QING_Traits.PatchSystem.Event
     /// </summary>
     public string ModuleDescription => GetType().Name;
 
+        /// <summary>
+        /// 本模块不负责装配补丁
+        ///
+        /// 原实现用 harmony.Patch + AccessTools.Method 程序化注册 20 条补丁，
+        /// 且 Patch 与 Unpatch 各写一遍目标（共 40 个 AccessTools.Method 表达式）。
+        /// 2026-11 起这 20 条已全部迁到特性类：
+        ///   Patches 补丁集/Patch_EventCounter_事件计数器补丁.cs（13 条）
+        ///   Patches 补丁集/Patch_EventSystem_事件系统补丁.cs（7 条）
+        /// 由 PatchAssembler 逐类装配、逐类隔离；卸载由 Harmony 随 PatchRegistry 统一处理。
+        ///
+        /// 本类保留 IPatchModule 身份的唯一理由：ModuleName "Event" 是
+        /// [QingPatchOwner("Event")] 归属标签的合法目标，删掉接口会让这 20 个
+        /// 补丁类的归属标注全部变成 Dangling（审计器会判为悬空标签）。
+        /// </summary>
         public void Patch(Harmony harmony)
         {
-            // 注册事件计数器补丁
-            RegisterEventCounterPatches(harmony);
-
-            // 注册事件系统拦截器补丁
-            RegisterEventSystemPatches(harmony);
         }
 
+        /// <summary>
+        /// 无补丁可卸：补丁已迁到特性类，由 PatchRegistry 统一 Unpatch
+        /// </summary>
         public void Unpatch(Harmony harmony)
         {
-            // 移除事件计数器补丁
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
-                HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
-                    [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), [typeof(DestroyMode)]),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)]),
-                HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-
-            // 移除事件系统拦截器补丁
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Thought), nameof(Thought.MoodOffset)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(ThoughtWorker_PsychicDrone), "CurrentStateInternal"),
-                HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(SkillUI), "GetSkillDescription"),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(SkillRecord), nameof(SkillRecord.Interval)),
-                HarmonyPatchType.Transpiler,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
-                    [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
-                HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(Quest), nameof(Quest.End)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-        }
-
-        /// <summary>
-        /// 注册事件计数器补丁
-        /// </summary>
-        private static void RegisterEventCounterPatches(Harmony harmony)
-        {
-            try
-            {
-                // 注册所有补丁（使用统一的后缀方法）
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn), nameof(Pawn.PreApplyDamage)),
-                    prefix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.PreApplyDamagePrefix))
-                );
-                
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Pawn_Kill_Postfix))
-                );
-                
-                harmony.Patch(
-                    AccessTools.Method(typeof(Thing), nameof(Thing.Ingested)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.IngestedPostfix))
-                );
-                
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), 
-                        [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.AddHediffPostfix))
-                );
-                
-                // 治疗工作完成
-                harmony.Patch(
-                    AccessTools.Method(typeof(JobDriver_TendPatient), "MakeNewToils"),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_TendPatient_MakeNewToils_Postfix))
-                );
-                
-                // 建造完成
-                harmony.Patch(
-                    AccessTools.Method(typeof(Frame), nameof(Frame.CompleteConstruction)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Frame_CompleteConstruction_Postfix))
-                );
-                
-                // 采集完成
-                harmony.Patch(
-                    AccessTools.Method(typeof(JobDriver_PlantWork), "MakeNewToils"),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_PlantWork_MakeNewToils_Postfix))
-                );
-                
-                // 研究完成
-                harmony.Patch(
-                    AccessTools.Method(typeof(ResearchManager), nameof(ResearchManager.FinishProject)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.ResearchManager_FinishProject_Postfix))
-                );
-                
-                // DoBill类工作完成（制作/烹饪/修理/屠宰/采矿）- 使用JobDriver基类的Cleanup方法
-                // 睡眠（Sleep）由 HediffComp_QING_EventCounter 组件侧自行检测，不在此注册
-                harmony.Patch(
-                    AccessTools.Method(typeof(JobDriver), nameof(JobDriver.Cleanup)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.JobDriver_Cleanup_Postfix))
-                );
-                
-                // 交易完成
-                harmony.Patch(
-                    AccessTools.Method(typeof(Dialog_Trade), nameof(Dialog_Trade.Close)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Dialog_Trade_Close_Postfix))
-                );
-                
-                // 社交互动完成 - 补丁Pawn_InteractionsTracker.TryInteractWith方法
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.TryInteractWith)),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.TryInteractWith_Postfix))
-                );
-                
-                // 采矿完成 - 补丁Thing.Destroy方法，检测可矿物被销毁
-                harmony.Patch(
-                    AccessTools.Method(typeof(Thing), nameof(Thing.Destroy), [typeof(DestroyMode)]),
-                    postfix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Thing_Destroy_Postfix))
-                );
-                
-                // 采矿伤害记录 - 补丁Thing.TakeDamage方法，记录可矿物受到的伤害
-                harmony.Patch(
-                    AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage), [typeof(DamageInfo)]),
-                    prefix: new HarmonyMethod(typeof(EventCounterPatches), nameof(EventCounterPatches.Thing_TakeDamage_Prefix))
-                );
-            }
-            catch (Exception ex)
-            {
-                LogUtil.Error($"[QING_EventCounter] 注册Harmony补丁失败: {ex}");
-            }
-        }
-
-        /// <summary>
-        /// 注册事件系统拦截器补丁
-        /// </summary>
-        private static void RegisterEventSystemPatches(Harmony harmony)
-        {
-            try
-            {
-                // 注册心情值计算补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(Thought), nameof(Thought.MoodOffset)),
-                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Thought_MoodOffset_Postfix))
-                );
-
-                // 注册ThoughtWorker计算补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(ThoughtWorker_PsychicDrone), "CurrentStateInternal"),
-                    prefix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.ThoughtWorker_PsychicDrone_Prefix))
-                );
-
-                // 注册事件执行补丁（包含 Finalizer 以处理 VTE 兼容性问题）
-                harmony.Patch(
-                    AccessTools.Method(typeof(IncidentWorker), nameof(IncidentWorker.TryExecute)),
-                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.IncidentWorker_TryExecute_Postfix)),
-                    finalizer: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.IncidentWorker_TryExecute_Finalizer))
-                );
-
-                // 注册技能描述构建补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(SkillUI), "GetSkillDescription"),
-                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.SkillUI_GetSkillDescription_Postfix))
-                );
-
-                // 注册技能遗忘速度补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(SkillRecord), nameof(SkillRecord.Interval)),
-                    transpiler: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.SkillRecord_Interval_Transpiler))
-                );
-
-                // 注册Hediff添加补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
-                        [typeof(Hediff), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult)]),
-                    prefix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Pawn_HealthTracker_AddHediff_Prefix))
-                );
-
-                // 注册任务结束补丁
-                harmony.Patch(
-                    AccessTools.Method(typeof(Quest), nameof(Quest.End)),
-                    postfix: new HarmonyMethod(typeof(EventSystemPatches), nameof(EventSystemPatches.Quest_End_Postfix))
-                );
-            }
-            catch (Exception ex)
-            {
-                LogUtil.Error($"[QING_EventSystem] 注册事件系统拦截器补丁失败: {ex}");
-            }
         }
 
         /// <summary>

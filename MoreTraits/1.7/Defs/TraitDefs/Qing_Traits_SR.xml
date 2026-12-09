@@ -1061,7 +1061,7 @@
 		<degreeDatas>
 			<li>
 				<label>安乐天使</label>
-				<description>{PAWN_nameDef}被部分追随者称为“安乐天使”——{PAWN_possessive}并非带来治愈，而是赐予一种被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。与其说是杀戮，不如说{PAWN_possessive}是“终焉的引路人”。\n\n&lt;color=#00FF00&gt;【技能】\n - 教唆他人“殉爆”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}被部分追随者称为“安乐天使”——{PAWN_possessive}无法带来治愈，而是赐予一种给予信徒的被严格定义的“牺牲许可”。在{PAWN_possessive}的见证与引导下，信徒或战士可将自身的死亡转化为一次受控的、剧烈的殉爆。\n\n&lt;color=#00FF00&gt;【技能】\n - 教唆他人“殉爆”&lt;/color&gt;</description>
 				<statOffsets>
 					<HackingSpeed>0.1</HackingSpeed>
 					<!--破解速率-->
@@ -1090,7 +1090,7 @@
 		<degreeDatas>
 			<li>
 				<label>生体技师</label>
-				<description>{PAWN_nameDef}精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。这种能力并非永久性基因改造，而是一种可逆的、动态的生理特征伪装，使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而{PAWN_pronoun}自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}精通一套前沿的生体编码编辑技术，能够对自身的细胞标记、生物电信号及代谢特征进行临时性重写。从而使其能在必要时“隐身”于大多数生物识别系统的检测逻辑之外，而{PAWN_pronoun}自己，始终握有最高权限的密钥。\n\n&lt;color=#00FF00&gt; - 能够使用生物编码装备&lt;/color&gt;</description>
 				<statOffsets>
 					<ResearchSpeed>0.05</ResearchSpeed>
 					<!--研究速度系数-->
@@ -1676,7 +1676,7 @@
 			<li>QING_TB</li>
 		</conflictingTraits>
 	</TraitDef>
-/
+
 	<TraitDef>
 		<defName>QING_HLZ</defName>
 		<degreeDatas>

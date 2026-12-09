@@ -9,7 +9,7 @@ namespace QING_Traits.Utilities
     /// 关系工具类 - 提供角色关系检测的辅助方法
     /// 用于支持小心眼类特性的前任关系心情系统
     /// </summary>
-    public static class RelationHelper
+    internal static class RelationHelper
     {
         /// <summary>
         /// 检测角色是否有前任伴侣

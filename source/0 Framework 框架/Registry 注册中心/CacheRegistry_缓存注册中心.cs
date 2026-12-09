@@ -28,7 +28,7 @@ namespace QING_Traits.CacheSystem
     ///   3. 启动一次游戏看日志：若出现「有 N 个缓存通过反射兜底注册」的 Warning，
     ///      说明第 2 步漏了或类型名写错，按日志列出的名字补齐即可。
     /// </summary>
-    public static class CacheRegistry
+    internal static class CacheRegistry
     {
         #region 私有字段
 
@@ -86,7 +86,7 @@ namespace QING_Traits.CacheSystem
             typeof(QING_Traits.Patches.BodyPartHealthFactorCache),                  // 100
             typeof(QING_Traits.Patches.Patch_CompPowerTrader_PowerOutput),          // 101
             typeof(QING_Traits.TraitAbilityUtility),                                // 103
-            typeof(QING_Traits.PatchSystem.EventSystem.Qing_EventCounterCache),     // 105
+            typeof(QING_Traits.EventBus.Qing_EventCounterCache),     // 105
             typeof(QING_Traits.QING_TraitCache),                                    // 110
             typeof(QING_Traits.CompTraitAttackEffect),                              // 112
             typeof(QING_Traits.BondStageState),                                     // 115
@@ -311,7 +311,7 @@ namespace QING_Traits.CacheSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_CacheRegistry] 注册缓存 {type.Name} 失败: {ex.Message}");
+                LogUtil.Warning($"[QING_CacheRegistry] 注册缓存 {type.Name} 失败: {ex}");
                 return false;
             }
         }
@@ -338,7 +338,7 @@ namespace QING_Traits.CacheSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Warning($"[QING_CacheRegistry] 枚举 {host.Name} 的嵌套类型失败: {ex.Message}");
+                LogUtil.Warning($"[QING_CacheRegistry] 枚举 {host.Name} 的嵌套类型失败: {ex}");
                 return;
             }
 
@@ -366,7 +366,7 @@ namespace QING_Traits.CacheSystem
             }
             catch (ReflectionTypeLoadException ex)
             {
-                LogUtil.Warning($"[QING_CacheRegistry] 程序集类型加载不完整，已降级处理: {ex.Message}");
+                LogUtil.Warning($"[QING_CacheRegistry] 程序集类型加载不完整，已降级处理: {ex}");
 
                 var loadedTypes = new List<Type>();
                 var partialTypes = ex.Types;
@@ -490,7 +490,7 @@ namespace QING_Traits.CacheSystem
                         }
                         catch (Exception ex)
                         {
-                            LogUtil.Warning($"[QING_CacheRegistry] 缓存 {cache.CacheName} 筛选失败: {ex.Message}");
+                            LogUtil.Warning($"[QING_CacheRegistry] 缓存 {cache.CacheName} 筛选失败: {ex}");
                             continue;
                         }
 
@@ -505,7 +505,7 @@ namespace QING_Traits.CacheSystem
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Warning($"[QING_CacheRegistry] 清除缓存 {cache.CacheName} 失败: {ex.Message}");
+                        LogUtil.Warning($"[QING_CacheRegistry] 清除缓存 {cache.CacheName} 失败: {ex}");
                     }
                 }
             }
@@ -583,7 +583,7 @@ namespace QING_Traits.CacheSystem
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Warning($"[QING_CacheRegistry] 重置缓存 {cache.CacheName} 统计失败: {ex.Message}");
+                    LogUtil.Warning($"[QING_CacheRegistry] 重置缓存 {cache.CacheName} 统计失败: {ex}");
                 }
             }
         }
@@ -637,7 +637,7 @@ namespace QING_Traits.CacheSystem
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Message($"[QING_CacheRegistry]   {cache.CacheName}: 统计失败 ({ex.Message})");
+                    LogUtil.Message($"[QING_CacheRegistry]   {cache.CacheName}: 统计失败 ({ex})");
                 }
             }
 

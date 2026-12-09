@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     「记仇」QING_JC 英文翻译（DefInjected 机制）
+	     「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: {PAWN_nameDef}睚眦必报，记得每一个伤害过{PAWN_possessive}的人直到付出代价，同时也对帮助过{PAWN_possessive}的人感恩戴德，会尽可能的回报对方。\n\n&lt;color=#00FF00&gt;好感变化放大：被人善待时好感 ×1.5，被人加害时好感 ×1.8\n - 悬浮特性说明可查看当前最恨/最感激的人。&lt;/color&gt; -->
+	<QING_JC.degreeDatas.0.description>{PAWN_nameDef} never forgets a slight, and remembers everyone who ever harmed {PAWN_objective} until they pay for it. At the same time, {PAWN_pronoun} is deeply grateful to those who helped {PAWN_objective}, and repays them as much as {PAWN_pronoun} can.\n\n&lt;color=#00FF00&gt;Opinion changes amplified: x1.5 when treated kindly, x1.8 when harmed\n - Hover over the trait to see the current worst enemy / most treasured person.&lt;/color&gt;</QING_JC.degreeDatas.0.description>
+	<!-- EN: 记仇 -->
+	<QING_JC.degreeDatas.0.label>Grudge-Keeper</QING_JC.degreeDatas.0.label>
+</LanguageData>

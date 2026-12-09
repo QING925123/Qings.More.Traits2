@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using QING_Traits.PatchSystem;
@@ -11,7 +11,7 @@ namespace QING_Traits.HarmonyPatches
     [HarmonyPatch(typeof(InteractionWorker_RomanceAttempt))]
     [HarmonyPatch("SuccessChance")]
     [QingPatchOwner("Trait")]
-    public static class Patch_InteractionWorkerRomanceAttempt_SuccessChance
+    internal static class Patch_InteractionWorkerRomanceAttempt_SuccessChance
     {
         /// <summary>
         /// 后置补丁。在计算求爱成功率后执行。

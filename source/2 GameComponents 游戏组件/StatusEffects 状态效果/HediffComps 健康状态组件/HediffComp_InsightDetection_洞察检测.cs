@@ -21,16 +21,43 @@ namespace QING_Traits
         // key: Pawn的thingIDNumber, value: 上次通知的游戏天数
         private Dictionary<int, int> dailyNotifiedPawns = [];
 
+        /// <summary>
+        /// 每 tick 调用一次（1.7 的 <c>Thing.DoTick()</c> 对 <c>TickerType.Normal</c> 无条件调
+        /// <c>Tick()</c>，与 <c>tickDelta</c> 无关，所以这条通道永远每 tick 都在跑）。
+        ///
+        /// ── 三个改动 ──
+        /// 1) <c>this.Pawn</c> 取一次局部引用：原来的三段属性链
+        ///    （<c>this.Pawn</c> / <c>this.Pawn.Map</c> / <c>this.Pawn.Dead</c>）会被求值三次，
+        ///    编译器不会为我们跨调用做公共子表达式消除；
+        /// 2) 判空顺序按「最快失败」重排：先判空与死亡（字段读取），再取 Map（属性链，
+        ///    内部要走 <c>parent.ParentHolder</c> 判断）；
+        /// 3) **错峰**：原实现 <c>TicksGame % 2500 == 0</c> 会让所有携带本 hediff 的殖民者
+        ///    在同一个 tick 集中触发 <c>CheckAndNotifyMetalhorrorInfections()</c>，
+        ///    每个都遍历 <c>mapPawns.AllPawnsSpawned</c> 并做 25 格距离判定 ——
+        ///    30 个殖民者就会在单帧里叠出 30 倍的全图遍历，形成可感知的尖峰。
+        ///    改用 <c>GenTicks.IsTickInterval(offset, period)</c>（内部是
+        ///    <c>(TicksGame + offset) % period == 0</c>），以 <c>thingIDNumber % 2500</c>
+        ///    为相位，把 30 个 pawn 摊到 2500 tick 内的 30 个不同帧上。
+        /// </summary>
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
 
-            if (this.Pawn == null || this.Pawn.Map == null || this.Pawn.Dead)
+            // 取一次局部引用，后续全部走局部变量
+            Pawn owner = this.Pawn;
+            if (owner == null || owner.Dead)
             {
                 return;
             }
 
-            if (Find.TickManager.TicksGame % this.checkInterval != 0)
+            // 未生成（远行队 / 容器 / 休眠舱）时 Map 为 null，此时没有「周围」可言
+            if (owner.Map == null)
+            {
+                return;
+            }
+
+            // 错峰判定：offset 用 thingIDNumber 取模，既错峰又避免额外溢出风险
+            if (!GenTicks.IsTickInterval(owner.thingIDNumber % this.checkInterval, this.checkInterval))
             {
                 return;
             }
@@ -162,23 +189,46 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 根据thingIDNumber查找Pawn（用于保存时验证）
+        /// 根据 thingIDNumber 查找 Pawn（仅用于保存时校验记录是否还有效）。
+        ///
+        /// ── 为什么不在所有地图里平铺遍历 ──
+        /// 存档时每条 <c>dailyNotifiedPawns</c> 记录都会调一次本方法，原实现对每条记录都
+        /// 遍历「所有地图的所有 Pawn + 所有远行队」。记录数通常只有 1~3 条，但每次存档
+        /// 都要把全世界扫一遍，存档时间会随殖民者数量线性增长。
+        ///
+        /// 绝大多数记录指向的 Pawn 就在本 hediff 所属 Pawn 的当前地图上，
+        /// 所以先扫本图，命中即返回；扫不到再兜底去其它地图与远行队。
         /// </summary>
         private Pawn FindPawnById(int thingId)
         {
-            // 在所有地图和远行队中查找
-            foreach (Map map in Find.Maps)
+            Map ownMap = this.Pawn?.Map;
+
+            // 第一优先：本图（绝大多数记录在这一层就命中）
+            if (ownMap != null)
             {
-                foreach (Pawn pawn in map.mapPawns.AllPawns)
+                Pawn local = FindPawnInMap(ownMap, thingId);
+                if (local != null)
                 {
-                    if (pawn.thingIDNumber == thingId)
-                    {
-                        return pawn;
-                    }
+                    return local;
                 }
             }
 
-            // 检查远行队中的Pawn
+            // 兜底 1：其它地图（Pawn 被远行队带走后换了地图、或在别的殖民地）
+            foreach (Map map in Find.Maps)
+            {
+                if (map == ownMap)
+                {
+                    continue;
+                }
+
+                Pawn pawn = FindPawnInMap(map, thingId);
+                if (pawn != null)
+                {
+                    return pawn;
+                }
+            }
+
+            // 兜底 2：远行队（此时 Pawn 不属于任何 Map）
             foreach (Caravan caravan in Find.WorldObjects.Caravans)
             {
                 foreach (Pawn pawn in caravan.PawnsListForReading)
@@ -187,6 +237,28 @@ namespace QING_Traits
                     {
                         return pawn;
                     }
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 在单张地图上按 thingIDNumber 查找 Pawn。
+        /// 抽出来是为了让「本图优先」与「其它地图兜底」共用同一段扫描逻辑。
+        /// </summary>
+        private static Pawn FindPawnInMap(Map map, int thingId)
+        {
+            if (map?.mapPawns == null)
+            {
+                return null;
+            }
+
+            foreach (Pawn pawn in map.mapPawns.AllPawns)
+            {
+                if (pawn.thingIDNumber == thingId)
+                {
+                    return pawn;
                 }
             }
 

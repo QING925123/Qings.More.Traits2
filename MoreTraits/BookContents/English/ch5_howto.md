@@ -4,7 +4,7 @@
 
 ## ◆ Methods at a Glance
 
-This mod's traits can be obtained or added through the following four routes:
+This mod's traits can be obtained or added through the following five routes:
 
 | Method | When to Use It | Needs an External Tool |
 | :--- | :--- | :--- |
@@ -12,6 +12,9 @@ This mod's traits can be obtained or added through the following four routes:
 | **Trait Extractor** | Mid-to-late game, to target a specific trait | No (crafted in game) |
 | **Character Editor** | Testing, debugging, or freely customising colonists | Yes (requires the Character Editor mod) |
 | **Console** | Quick testing, temporary additions | No (RimWorld's built-in dev mode) |
+| **Event triggers** | When a colonist lives through a major event (wedding, childbirth, a legendary craft…), pick one of three | No |
+
+> Event triggers have a page of their own: [Event Triggers: Traits Earned Through Life](ch5_events).
 
 ---
 

@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ==================== 经验池（QING_ExpPool 特性 / QING_Hediff_ExpPool） ==================== -->
+
+  <!-- 分配窗口标题 -->
+  <QING_ExpPool_Window_Title>经验池</QING_ExpPool_Window_Title>
+
+  <!-- 窗口顶部第一行：池中可分配经验。{0} = 经验数值 -->
+  <QING_ExpPool_Header_Pool>{0} 点经验待分配</QING_ExpPool_Header_Pool>
+
+  <!-- 窗口顶部第二行：等效等级与已分配级数。{0} = 等效等级加成，{1} = 已分配的总级数 -->
+  <QING_ExpPool_Header_Effective>等效技能等级 +{0}（已分配 {1} 级）</QING_ExpPool_Header_Effective>
+
+  <!-- 窗口顶部第三行：当前流失速度。{0} = 每次流失的经验量 -->
+  <QING_ExpPool_Header_Decay>每 200 tick 流失 {0} 点经验</QING_ExpPool_Header_Decay>
+
+  <!-- 窗口顶部第三行（记忆强化等免疫流失时） -->
+  <QING_ExpPool_Header_DecayNone>当前不会流失经验</QING_ExpPool_Header_DecayNone>
+
+  <!-- 每行的加点按钮 -->
+  <QING_ExpPool_Btn_Invest>加点</QING_ExpPool_Btn_Invest>
+
+  <!-- 底部重置按钮 -->
+  <QING_ExpPool_Btn_Reset>重置分配</QING_ExpPool_Btn_Reset>
+
+  <!-- 底部说明。{0} = 返还比例（百分比数字） -->
+  <QING_ExpPool_Footer_Hint>重置会返还已花费经验的 {0}%，但不会降低已获得的技能等级</QING_ExpPool_Footer_Hint>
+
+  <!-- 加点成功消息。{0} = 技能名，{1} = 消耗经验 -->
+  <QING_ExpPool_Msg_Invested>{0} 提升 1 级，消耗 {1} 点经验</QING_ExpPool_Msg_Invested>
+
+  <!-- 重置成功消息。{0} = 返还的经验 -->
+  <QING_ExpPool_Msg_Reset>已重置分配，返还 {0} 点经验</QING_ExpPool_Msg_Reset>
+
+  <!-- 健康状态悬浮提示第一行。{0} = 池中经验 -->
+  <QING_ExpPool_Tip_Pool>池中经验：{0}</QING_ExpPool_Tip_Pool>
+
+  <!-- 健康状态悬浮提示第二行。{0} = 等效等级加成 -->
+  <QING_ExpPool_Tip_EffectiveLevel>等效技能等级：+{0}</QING_ExpPool_Tip_EffectiveLevel>
+
+  <!-- 健康状态悬浮提示第三行。{0} = 每次流失量 -->
+  <QING_ExpPool_Tip_Decay>流失速度：每 200 tick {0} 点</QING_ExpPool_Tip_Decay>
+
+  <!-- 健康状态悬浮提示第三行（不流失时） -->
+  <QING_ExpPool_Tip_DecayNone>流失速度：无（记忆强化）</QING_ExpPool_Tip_DecayNone>
+
+  <!-- 角色 Gizmo 按钮标题 -->
+  <QING_ExpPool_Gizmo_Label>经验池</QING_ExpPool_Gizmo_Label>
+
+  <!-- 角色 Gizmo 按钮说明 -->
+  <QING_ExpPool_Gizmo_Desc>查看并分配积攒的经验</QING_ExpPool_Gizmo_Desc>
+
+  <!-- ==================== 加点失败提示（均为无参数短句） ==================== -->
+
+  <QING_ExpPool_Fail_NoPawn>该角色无法使用经验池</QING_ExpPool_Fail_NoPawn>
+  <QING_ExpPool_Fail_NoSkill>找不到该技能</QING_ExpPool_Fail_NoSkill>
+  <QING_ExpPool_Fail_Disabled>该技能当前被禁用</QING_ExpPool_Fail_Disabled>
+  <QING_ExpPool_Fail_MaxLevel>该技能已达上限</QING_ExpPool_Fail_MaxLevel>
+  <QING_ExpPool_Fail_NotEnough>池中经验不足</QING_ExpPool_Fail_NotEnough>
+
+</LanguageData>

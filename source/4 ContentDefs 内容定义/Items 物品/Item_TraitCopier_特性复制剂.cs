@@ -59,7 +59,8 @@ namespace QING_Traits
             if (this.traitDef == null) return null;
 
             System.Text.StringBuilder sb = new();
-            sb.Append("\n<b>" + "QING_Inspector_CopiedTraitLabel".Translate() + "</b>");
+            // 1.7 陷阱：Translate() 是 TaggedString，参与 string 拼接会被 op_Implicit 剥标签（<b> 丢失）
+            sb.Append("\n<b>" + "QING_Inspector_CopiedTraitLabel".Translate().ToString() + "</b>");
 
             TraitDegreeData data = this.traitDef.DataAtDegree(this.traitDegree);
             if (data == null) return null;

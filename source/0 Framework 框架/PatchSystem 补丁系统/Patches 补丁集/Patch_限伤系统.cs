@@ -26,7 +26,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.PreApplyDamage))]
     [QingPatchOwner("Combat")]
-    public static class Patch_限伤系统
+    internal static class Patch_限伤系统
     {
         [HarmonyPriority(Priority.Last)]
         public static void Prefix(Pawn __instance, ref DamageInfo dinfo)
@@ -56,7 +56,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[限伤系统] 收集Comp异常（已跳过，不影响原伤害）: {ex.Message}");
+                LogUtil.Error($"[限伤系统] 收集Comp异常（已跳过，不影响原伤害）: {ex}");
                 return;
             }
 

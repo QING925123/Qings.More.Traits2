@@ -4,7 +4,7 @@ using System.Threading;
 using QING_Traits;
 using Verse;
 
-namespace QING_Traits.PatchSystem.EventSystem
+namespace QING_Traits.EventBus
 {
     /// <summary>
     /// 计数器语义事件 —— 「某个殖民者身上发生了一次可计数的事件」。

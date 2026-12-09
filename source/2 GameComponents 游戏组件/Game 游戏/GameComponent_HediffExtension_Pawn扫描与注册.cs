@@ -33,7 +33,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] Message check error for {pawn.LabelShort}: {ex.Message}");
+                    LogUtil.Error($"Message check error for {pawn.LabelShort}: {ex}");
                 }
             }
 
@@ -90,7 +90,7 @@ namespace QING_Traits
                         if (pawn.Faction == Faction.OfPlayer)
                         {
                             try { Qing_MessagePatcher.CheckTraitMessages(pawn); }
-                            catch (Exception ex) { LogUtil.Error($"[QING_Traits] Message check error: {ex.Message}"); }
+                            catch (Exception ex) { LogUtil.Error($"Message check error: {ex}"); }
                         }
 
                         if (pawn.story.traits.allTraits.Count == 0) continue;

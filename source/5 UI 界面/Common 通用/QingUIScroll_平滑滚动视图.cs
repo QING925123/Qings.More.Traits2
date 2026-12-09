@@ -21,7 +21,7 @@ namespace QING_Traits
     ///     ... 绘制内容 ...
     ///     QingUIScroll.End();
     /// </summary>
-    public static class QingUIScroll
+    internal static class QingUIScroll
     {
         /// <summary>滚轮一格的像素位移（原版约等于一个标准行高的一半，这里取 24 更跟手）</summary>
         public const float WheelStep = 24f;

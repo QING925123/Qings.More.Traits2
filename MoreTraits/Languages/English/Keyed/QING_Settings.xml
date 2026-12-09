@@ -11,6 +11,9 @@
 	<QING_Settings_ShowDisabledOnly>Show Disabled Only</QING_Settings_ShowDisabledOnly>
 	<QING_Settings_ActiveCount>Currently Enabled: {0} / {1}</QING_Settings_ActiveCount>
 	<QING_Settings_DebugLog>Debug Log</QING_Settings_DebugLog>
+	<QING_Settings_PerfDebug_Title>Performance Sampling (Dev)</QING_Settings_PerfDebug_Title>
+	<QING_Settings_PerfDump>Dump samples to log</QING_Settings_PerfDump>
+	<QING_Settings_PerfReset>Clear samples</QING_Settings_PerfReset>
 	<QING_Settings_Header_Enable>Enable</QING_Settings_Header_Enable>
 	<QING_Settings_Header_TraitName>Trait Name</QING_Settings_Header_TraitName>
 	<QING_Settings_Header_Source>Source</QING_Settings_Header_Source>
@@ -274,6 +277,9 @@ When disabled, the following messages will no longer appear:
 	<!-- ========== Reward envelope: letter heading and button description ========== -->
 	<QING_Mail_Recipient>To: {PAWN_nameDef}</QING_Mail_Recipient>
 	<QING_Mail_Chosen>Selected</QING_Mail_Chosen>
+	<QING_Mail_AlreadyOwned>Owned</QING_Mail_AlreadyOwned>
+	<QING_Mail_AlreadyOwnedTip>This trait is already present and cannot be gained twice. Please pick another one.</QING_Mail_AlreadyOwnedTip>
+	<QING_Mail_TraitNotGranted>Could not gain the trait "{0}". The letter has been kept — pick another option or claim it later.</QING_Mail_TraitNotGranted>
 	<QING_Mail_ConfirmDesc>The letter is removed from your mailbox once you claim the reward.</QING_Mail_ConfirmDesc>
 	<!-- ========== Cache statistics panel ========== -->
 	<QING_Settings_Cache_Title>Cache Statistics</QING_Settings_Cache_Title>

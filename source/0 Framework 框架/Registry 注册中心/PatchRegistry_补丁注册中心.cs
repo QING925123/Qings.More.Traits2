@@ -28,7 +28,7 @@ namespace QING_Traits.PatchSystem
     ///    标签要么是某个已注册模块的 ModuleName，要么是框架保留标签（见 frameworkOwners）。
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class PatchRegistry
+    internal static class PatchRegistry
     {
         /// <summary>
         /// 主干通道的 Harmony ID
@@ -98,6 +98,9 @@ namespace QING_Traits.PatchSystem
             // 一旦异常逃逸，故障面会从「一个补丁没打上」放大成「全部补丁和分线一起失效」。
             bool assembleFailed = false;
             string assembleError = null;
+            // 启动计时：补丁装配。这是启动期最重的一段（逐类反射 + Harmony 补丁织入），
+            // 用成对写法而不是 using —— 中间夹着 catch，包起来反而看不清边界。
+            long assembleStart = StartupTiming.Now();
             try
             {
                 PatchAssembler.Assemble(harmony);
@@ -106,14 +109,18 @@ namespace QING_Traits.PatchSystem
             {
                 assembleFailed = true;
                 assembleError = ex.Message;
-                LogUtil.Error($"[PatchRegistry] 显式装配失败，批量补丁注册中断: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 显式装配失败，批量补丁注册中断: {ex}");
             }
+            StartupTiming.Mark("patches.assemble", assembleStart);
 
             // 补丁归属审计：先单独跑一遍把结果写进缓存，后面的排版只读缓存，
             // 不会因为审计本身出错而连统计数字都拿不到。
             // 审计是纯观测者，任何失败都不允许影响上方的装配结果。
             bool auditFailed = false;
             string auditError = null;
+            // 启动计时：补丁归属审计。它会反射扫描全部类型，与装配同一量级，
+            // 单独计时才能分清「装配慢」与「审计慢」。
+            long auditStart = StartupTiming.Now();
             try
             {
                 PatchOwnershipAuditor.Audit();
@@ -122,8 +129,9 @@ namespace QING_Traits.PatchSystem
             {
                 auditFailed = true;
                 auditError = ex.Message;
-                LogUtil.Error($"[PatchRegistry] 补丁归属审计失败: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 补丁归属审计失败: {ex}");
             }
+            StartupTiming.Mark("patches.audit", auditStart);
 
             // 摘要（常驻可见）与明细（受 ShowDebugLog 控制）不在静态构造里直接输出。
             //
@@ -384,7 +392,7 @@ namespace QING_Traits.PatchSystem
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Error($"[PatchRegistry] 创建模块实例失败 {type.Name}: {ex.Message}");
+                        LogUtil.Error($"[PatchRegistry] 创建模块实例失败 {type.Name}: {ex}");
                     }
                 }
 
@@ -398,7 +406,7 @@ namespace QING_Traits.PatchSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[PatchRegistry] 发现模块时出错: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 发现模块时出错: {ex}");
             }
         }
 
@@ -436,7 +444,7 @@ namespace QING_Traits.PatchSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[PatchRegistry] 模块装配失败 {module.ModuleName}: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 模块装配失败 {module.ModuleName}: {ex}");
 
                 // 尽力回滚：Patch 可能已经打上了部分补丁，Unpatch 一次把半成品清掉。
                 // 回滚本身也可能失败（前面的失败往往已经破坏了内部状态），
@@ -641,7 +649,7 @@ namespace QING_Traits.PatchSystem
             catch (Exception ex)
             {
                 // 统计纯属观测，失败绝不允许影响任何功能，记一条错误后返回已数到的部分
-                LogUtil.Error($"[PatchRegistry] 统计通道 {harmonyId} 的补丁条数失败: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 统计通道 {harmonyId} 的补丁条数失败: {ex}");
             }
 
             return count;
@@ -689,7 +697,7 @@ namespace QING_Traits.PatchSystem
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[PatchRegistry] 卸载分线通道 {channel.ChannelId} 失败: {ex.Message}");
+                    LogUtil.Error($"[PatchRegistry] 卸载分线通道 {channel.ChannelId} 失败: {ex}");
                 }
             }
 
@@ -699,7 +707,7 @@ namespace QING_Traits.PatchSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[PatchRegistry] 卸载主干通道失败: {ex.Message}");
+                LogUtil.Error($"[PatchRegistry] 卸载主干通道失败: {ex}");
             }
 
             LogUtil.Message($"[PatchRegistry] 已卸载主干通道与 {fallbackChannels.Count} 条分线通道");

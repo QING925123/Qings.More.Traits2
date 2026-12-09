@@ -320,7 +320,7 @@
 		<degreeDatas>
 			<li>
 				<label>行思坐想</label>
-				<description>{PAWN_nameDef}时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。这并非普通的发呆，而是{PAWN_possessive}心智在进行某种高强度的信息处理与。当这种持续的精神负荷最终导致认知过载崩溃时，{PAWN_pronoun}的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图——其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt; - 「崩溃」悲伤徘徊\n - 「崩溃」后有75%概率获得创造灵感&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}时常长久地静坐，意识沉浸于旁人无法感知的深层思维活动中。但这并非没有代价，当这种持续的精神负荷最终导致认知过载崩溃时，{PAWN_pronoun}的潜意识中有时会浮现出超越常规逻辑的解决方案或设计蓝图，其精妙程度甚至能让专业工程师感到惊讶。\n\n&lt;color=#00FF00&gt; - 「崩溃」悲伤徘徊\n - 「崩溃」后有75%概率获得创造灵感&lt;/color&gt;</description>
 				<theOnlyAllowedMentalBreaks>
 					<!--唯一允许精神崩溃-->
 					<li>Wander_Sad</li>
@@ -562,7 +562,7 @@
 		<degreeDatas>
 			<li>
 				<label>笼禽牧兽</label>
-				<description>{PAWN_nameDef}曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让{PAWN_pronoun}能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。{PAWN_pronoun}并非用力量驯服野兽，而是通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握"动物安抚"技能（文化DLC）\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在遵循自然古法的部落中成长，自幼便学习观察并理解生物的行为模式与本能信号。多年的经验让{PAWN_pronoun}能通过微妙的肢体语言、特定的声音频率以及气味信息，与动物建立清晰的沟通。{PAWN_pronoun}在经年的原野生活中能够通过准确理解并回应它们的需求与情绪，赢得它们的配合甚至保护。\n\n&lt;color=#00FF00&gt;【技能】\n - 掌握"动物安抚"技能（文化DLC）\n【状态】\n - 「羁绊」自然之灵&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -1080,7 +1080,6 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
-			<!-- 能力扩展：授予"工匠试炼"技能 -->
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<abilities>
 					<li>QING_Ability_CraftTrial</li>
@@ -1089,5 +1088,23 @@
 		</modExtensions>
 	</TraitDef>
 
+	<TraitDef>
+		<defName>QING_LEMJ</defName>
+		<degreeDatas>
+			<li>
+				<label>老而弥坚</label>
+				<description>{PAWN_nameDef}的年纪写在脸上，劲头却藏在骨头缝里。岁月在{PAWN_nameDef}身上留下的不仅仅是伤痛，还有无与伦比的经验。\n\n&lt;color=#00FF00&gt;【状态】\n - 随年龄自动成长，年龄曲线越靠后能力越强（在部分种族身上可能不生效）\n - 同与自身年龄越近的人谈话心情越好，反之则越差。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_Tier</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</modExtensions>
+	</TraitDef>
 
 </Defs>

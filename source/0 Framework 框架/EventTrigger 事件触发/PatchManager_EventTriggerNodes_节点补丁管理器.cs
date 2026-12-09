@@ -128,7 +128,7 @@ namespace QING_Traits.EventSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_EventSystem] 触发节点 {nodeType} 执行异常: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"[QING_EventSystem] 触发节点 {nodeType} 执行异常: {ex}");
             }
         }
 
@@ -271,7 +271,7 @@ namespace QING_Traits.EventSystem
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_EventSystem] 双亲离世节点判定异常: {ex.Message}");
+                LogUtil.Error($"[QING_EventSystem] 双亲离世节点判定异常: {ex}");
             }
         }
 
@@ -541,7 +541,7 @@ namespace QING_Traits.EventSystem
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Error($"[QING_EventSystem] 反射 Pawn_RelationsTracker.pawn 失败: {ex.Message}");
+                        LogUtil.Error($"[QING_EventSystem] 反射 Pawn_RelationsTracker.pawn 失败: {ex}");
                     }
                 }
 

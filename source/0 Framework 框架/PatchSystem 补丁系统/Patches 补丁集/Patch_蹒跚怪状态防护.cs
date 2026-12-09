@@ -37,7 +37,7 @@ namespace QING_Traits.PatchSystem
     /// </summary>
     [HarmonyPatch(typeof(Hediff_Shambler), nameof(Hediff_Shambler.Notify_DelayedAlert))]
     [QingPatchOwner("Content")]
-    public static class Patch_Hediff_Shambler_Notify_DelayedAlert
+    internal static class Patch_Hediff_Shambler_Notify_DelayedAlert
     {
         /// <summary>
         /// DLC 条件化：异象未启用时不打这个补丁

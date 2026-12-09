@@ -11,7 +11,7 @@ namespace QING_Traits
     /// 供各任务节点（解救囚犯 / 保护贵宾等）复用，避免同种逻辑散落在多个节点里。
     /// 所有随机均走 MPSafeRandom，保证联机同步。
     /// </summary>
-    public static class QuestTraitGrantUtility
+    internal static class QuestTraitGrantUtility
     {
         /// <summary>
         /// 构建稀有度池：优先取特性池 QING_Pool_Rarity_AtLeast_&lt;minTier&gt;，

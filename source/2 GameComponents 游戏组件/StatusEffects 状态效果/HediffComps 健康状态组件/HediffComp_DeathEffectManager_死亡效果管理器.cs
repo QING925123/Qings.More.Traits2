@@ -40,7 +40,7 @@ namespace QING_Traits
 
             if (map == null || !position.IsValid)
             {
-                LogUtil.Warning($"[QING_Traits] 死亡效果触发失败：位置/地图无效（pawn={p.LabelShort}），" +
+                LogUtil.Warning($"死亡效果触发失败：位置/地图无效（pawn={p.LabelShort}），" +
                                 $"死亡效果不会执行。");
                 return;
             }
@@ -91,7 +91,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 死亡效果管理器执行错误: {ex}");
+                LogUtil.Error($"死亡效果管理器执行错误: {ex}");
             }
             finally
             {
@@ -205,7 +205,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 死亡效果触发后移除来源特性失败：{trait.def.defName}，{ex}");
+                LogUtil.Error($"死亡效果触发后移除来源特性失败：{trait.def.defName}，{ex}");
             }
         }
 
@@ -381,7 +381,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.SetDead))]
     [QingPatchOwner("Hediff")]
-    public static class DeathEffect_Pawn_HealthTracker_SetDead_Patch
+    internal static class DeathEffect_Pawn_HealthTracker_SetDead_Patch
     {
         private static bool Prefix(Pawn_HealthTracker __instance)
         {
@@ -406,7 +406,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Thing), nameof(Thing.Destroy))]
     [QingPatchOwner("Hediff")]
-    public static class DeathEffect_Thing_Destroy_Patch
+    internal static class DeathEffect_Thing_Destroy_Patch
     {
         private static bool Prefix(Thing __instance)
         {

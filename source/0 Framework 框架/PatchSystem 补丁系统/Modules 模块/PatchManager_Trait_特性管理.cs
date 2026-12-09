@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using Verse;
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 
 // 注意：使用 global::RimWorld.Trait 来避免与命名空间 QING_Traits.PatchSystem.Trait 冲突
 namespace QING_Traits.PatchSystem.Trait
@@ -415,7 +415,7 @@ namespace QING_Traits.PatchSystem.Trait
                 {
                     // 关键修复：捕获所有异常，防止 TraitSlotFixer 导致 pawn 生成失败
                     // 异常不能传播出去，否则会导致派系领袖无法生成、快速开始失败等问题
-                    LogUtil.Error($"[QING_Traits] TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex}");
                 }
             }
 

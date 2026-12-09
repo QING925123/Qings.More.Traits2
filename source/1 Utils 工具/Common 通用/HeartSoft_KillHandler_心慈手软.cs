@@ -10,7 +10,7 @@ namespace QING_Traits
     /// 架构说明：通过补丁管理中心的统一 Pawn.Kill Postfix 触发
     /// 本类提供 TryProcessKill() 公共静态方法供补丁中心调用
     /// </summary>
-    public static class HeartSoft_KillHandler
+    internal static class HeartSoft_KillHandler
     {
         /// <summary>
         /// 处理心慈手软特性的击杀逻辑 - 由补丁管理中心统一调用
@@ -38,7 +38,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] [心慈手软] 击杀处理异常: {ex}");
+                LogUtil.Error($"[心慈手软] 击杀处理异常: {ex}");
             }
         }
     }

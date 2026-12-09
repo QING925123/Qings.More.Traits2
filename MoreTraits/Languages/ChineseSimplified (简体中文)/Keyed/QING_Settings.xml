@@ -11,6 +11,9 @@
 	<QING_Settings_ShowDisabledOnly>只看已禁用</QING_Settings_ShowDisabledOnly>
 	<QING_Settings_ActiveCount>当前启用: {0} / {1}</QING_Settings_ActiveCount>
 	<QING_Settings_DebugLog>调试日志</QING_Settings_DebugLog>
+	<QING_Settings_PerfDebug_Title>性能采样（开发者）</QING_Settings_PerfDebug_Title>
+	<QING_Settings_PerfDump>输出采样到日志</QING_Settings_PerfDump>
+	<QING_Settings_PerfReset>清空采样</QING_Settings_PerfReset>
 	<QING_Settings_Header_Enable>启用</QING_Settings_Header_Enable>
 	<QING_Settings_Header_TraitName>特性名称</QING_Settings_Header_TraitName>
 	<QING_Settings_Header_Source>来源</QING_Settings_Header_Source>
@@ -274,6 +277,9 @@
 	<!-- ========== 奖励信封：信纸抬头与按钮说明 ========== -->
 	<QING_Mail_Recipient>致：{PAWN_nameDef}</QING_Mail_Recipient>
 	<QING_Mail_Chosen>已选</QING_Mail_Chosen>
+	<QING_Mail_AlreadyOwned>已拥有</QING_Mail_AlreadyOwned>
+	<QING_Mail_AlreadyOwnedTip>该特性已经在身上了，无法重复获得。请改选其他候选。</QING_Mail_AlreadyOwnedTip>
+	<QING_Mail_TraitNotGranted>没能获得特性「{0}」，这封信已保留，可以改选其他候选或稍后再领。</QING_Mail_TraitNotGranted>
 	<QING_Mail_ConfirmDesc>确认领取后，这封信将从信箱中移除。</QING_Mail_ConfirmDesc>
 	<!-- ========== 缓存统计面板 ========== -->
 	<QING_Settings_Cache_Title>缓存统计</QING_Settings_Cache_Title>

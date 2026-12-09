@@ -13,7 +13,7 @@ namespace QING_Traits.Patches
     /// 当VSE（Vanilla Skills Expanded）未加载时，应用自定义的遗忘速度计算
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_技能遗忘速度
+    internal static class Patch_技能遗忘速度
     {
         /// <summary>
         /// VSE是否加载（使用统一的模组检测工具）
@@ -60,7 +60,7 @@ namespace QING_Traits.Patches
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 技能遗忘速度补丁错误: {ex}");
+                LogUtil.Error($"技能遗忘速度补丁错误: {ex}");
                 return null;
             }
         }

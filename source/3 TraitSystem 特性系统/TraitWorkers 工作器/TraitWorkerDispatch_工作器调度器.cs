@@ -10,7 +10,7 @@ namespace QING_Traits
     /// <summary>
     /// 特性工作器调度器 — QING_Traits v2.0 分发层
     /// </summary>
-    public static class TraitWorkerDispatch
+    internal static class TraitWorkerDispatch
     {
 
         #region 生命周期事件分发
@@ -84,8 +84,14 @@ namespace QING_Traits
         public static void DispatchTick(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
-            var workers = TraitWorkerRegistry.GetTickWorkers();
-            DispatchFromList(pawn, workers);
+
+            // 采样范围只包「取列表 + 逐个分发」，早退判断留在外面：
+            // 空 Pawn 不该被计入均值，否则每次都会把「每 pawn 成本」稀释。
+            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchTick))
+            {
+                var workers = TraitWorkerRegistry.GetTickWorkers();
+                DispatchFromList(pawn, workers, TickGroup.Tick);
+            }
         }
 
         /// <summary>
@@ -95,8 +101,12 @@ namespace QING_Traits
         public static void DispatchTickRare(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
-            var workers = TraitWorkerRegistry.GetTickRareWorkers();
-            DispatchFromList(pawn, workers);
+
+            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchRare))
+            {
+                var workers = TraitWorkerRegistry.GetTickRareWorkers();
+                DispatchFromList(pawn, workers, TickGroup.TickRare);
+            }
         }
 
         /// <summary>
@@ -106,8 +116,12 @@ namespace QING_Traits
         public static void DispatchTickLong(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
-            var workers = TraitWorkerRegistry.GetTickLongWorkers();
-            DispatchFromList(pawn, workers);
+
+            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchLong))
+            {
+                var workers = TraitWorkerRegistry.GetTickLongWorkers();
+                DispatchFromList(pawn, workers, TickGroup.TickLong);
+            }
         }
 
         #endregion
@@ -323,7 +337,20 @@ namespace QING_Traits
             }
         }
 
-        private static void DispatchFromList(Pawn pawn, IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> workers)
+        /// <summary>
+        /// 按 TickGroup 分派到对应的虚方法。
+        /// <para>
+        /// 【为什么必须带 group 参数】历史上本方法固定调用 <c>worker.Tick()</c>，
+        /// 而 DispatchTickRare / DispatchTickLong 都复用它，导致所有只在
+        /// <c>TickRare</c> / <c>TickLong</c> 里写逻辑的 Worker 业务代码永不执行，
+        /// 且因为调用的是合法方法而不会抛异常、不会打日志 —— 属于最隐蔽的静默失效。
+        /// 分派依据必须与 TraitWorkerRegistry 分桶依据（[TraitWorkerTick] 特性）一致。
+        /// </para>
+        /// </summary>
+        private static void DispatchFromList(
+            Pawn pawn,
+            IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> workers,
+            TickGroup group)
         {
             for (int i = 0; i < workers.Count; i++)
             {
@@ -333,11 +360,26 @@ namespace QING_Traits
                 if (trait == null || trait.Suppressed) continue;
                 try
                 {
-                    worker.Tick(pawn, trait);
+                    switch (group)
+                    {
+                        case TickGroup.Tick:
+                            worker.Tick(pawn, trait);
+                            break;
+                        case TickGroup.TickRare:
+                            worker.TickRare(pawn, trait);
+                            break;
+                        case TickGroup.TickLong:
+                            worker.TickLong(pawn, trait);
+                            break;
+                        default:
+                            // TickGroup.None 的 Worker 不会进入任何分桶列表，走到这里说明
+                            // 注册表与分派器不一致，直接跳过（不刷日志，避免每 tick 刷屏）。
+                            continue;
+                    }
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[TraitWorkerDispatch] Tick 异常 (Pawn={pawn.LabelShort}, Worker={worker.GetType().Name}): {ex}");
+                    LogUtil.Error($"[TraitWorkerDispatch] {group} 异常 (Pawn={pawn.LabelShort}, Worker={worker.GetType().Name}): {ex}");
                 }
             }
         }

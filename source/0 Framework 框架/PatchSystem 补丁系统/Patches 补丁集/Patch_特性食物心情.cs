@@ -37,7 +37,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(Thing), "Ingested")]
     [QingPatchOwner("Trait")]
-    public static class Patch_特性食物心情
+    internal static class Patch_特性食物心情
     {
         /// <summary>
         /// 老饕判定用的酒精关键词
@@ -72,8 +72,8 @@ namespace QING_Traits.Patches
                 // 只记 Warning，不刷红色报错：本补丁只是附加的心情效果，
                 // 失败了不该影响进食主流程（营养结算、食物中毒、基因通知等）
                 LogUtil.Warning(
-                    $"[QING_Traits] 特性进食心情后置失败" +
-                    $"（{ingester?.LabelShort ?? "null"} / {__instance?.def?.defName ?? "null"}）: {ex.Message}");
+                    $"特性进食心情后置失败" +
+                    $"（{ingester?.LabelShort ?? "null"} / {__instance?.def?.defName ?? "null"}）: {ex}");
             }
         }
 

@@ -79,7 +79,10 @@ namespace QING_Traits
 
             if (markedCount > 0)
             {
-                desc += "\n\n" + "QING_TraitMonitorConsole_MarkedOnMap".Translate(markedCount);
+                // 【1.7 陷阱】显式 ToString()：`string + TaggedString` 的 op_Addition 会连带
+                // 把 desc 里原有的富文本标签一起 StripTags()。当前翻译无标签，但注释模板一旦
+                // 加 <color> 就会整体掉色，此处按规范先堵住。见 AGENTS.md §2.5 ⑦。
+                desc += "\n\n" + "QING_TraitMonitorConsole_MarkedOnMap".Translate(markedCount).ToString();
             }
 
             return desc;

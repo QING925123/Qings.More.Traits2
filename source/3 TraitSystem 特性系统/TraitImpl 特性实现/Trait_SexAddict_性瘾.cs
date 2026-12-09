@@ -36,7 +36,7 @@ namespace QING_Traits
                         __result *= RomanceWeightMultiplier;
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
 
@@ -58,7 +58,7 @@ namespace QING_Traits
                         __result *= BreakupWeightMultiplier;
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
 
@@ -80,7 +80,7 @@ namespace QING_Traits
                         __result = (int)(__result / LovinCooldownDivisor);
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
 
@@ -117,7 +117,7 @@ namespace QING_Traits
                         }
                     }
                 }
-                catch { }
+                catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             }
         }
     }

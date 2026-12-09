@@ -17,7 +17,7 @@ namespace QING_Traits
     /// 排序顺序：UR > SSR > SR > R > N > B > 未设置
     /// 稀有度读取逻辑与统计按钮保持一致
     /// </summary>
-    public static class TraitSortingPatch
+    internal static class TraitSortingPatch
     {
         // 缓存设置状态，避免每帧读取
         private static bool cachedShowButton = false;
@@ -94,7 +94,7 @@ namespace QING_Traits
                 Type characterCardUtilityType = AccessTools.TypeByName("CharacterCardUtility");
                 if (characterCardUtilityType == null)
                 {
-                    LogUtil.Warning("[QING_Traits] 找不到 CharacterCardUtility 类型，跳过特性排序按钮补丁");
+                    LogUtil.Warning("找不到 CharacterCardUtility 类型，跳过特性排序按钮补丁");
                 }
                 else
                 {
@@ -107,7 +107,7 @@ namespace QING_Traits
                     }
                     else
                     {
-                        LogUtil.Warning("[QING_Traits] 找不到 CharacterCardUtility.DrawCharacterCard 方法，特性排序按钮已禁用");
+                        LogUtil.Warning("找不到 CharacterCardUtility.DrawCharacterCard 方法，特性排序按钮已禁用");
                     }
                 }
 
@@ -125,7 +125,7 @@ namespace QING_Traits
                 }
                 else
                 {
-                    LogUtil.Warning("[QING_Traits] 找不到 TraitSet.TraitsSorted 属性，特性稳定排序已禁用");
+                    LogUtil.Warning("找不到 TraitSet.TraitsSorted 属性，特性稳定排序已禁用");
                 }
 
                 // ===== 新特性物理补入 =====
@@ -139,12 +139,12 @@ namespace QING_Traits
                 }
                 else
                 {
-                    LogUtil.Warning("[QING_Traits] 找不到 TraitSet.GainTrait 方法，新特性物理排序已禁用");
+                    LogUtil.Warning("找不到 TraitSet.GainTrait 方法，新特性物理排序已禁用");
                 }
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 初始化特性排序补丁时出错: {ex.Message}");
+                LogUtil.Error($"初始化特性排序补丁时出错: {ex}");
             }
         }
 
@@ -226,7 +226,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 排序仅为显示顺序优化，任何异常都不应影响原版绘制
-                LogUtil.Error($"[QING_Traits] 特性排序失败: {ex.Message}");
+                LogUtil.Error($"特性排序失败: {ex}");
             }
         }
 
@@ -258,7 +258,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 物理排序 allTraits 失败: {ex.Message}");
+                LogUtil.Error($"物理排序 allTraits 失败: {ex}");
             }
         }
 
@@ -317,7 +317,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 物理顺序自愈失败: {ex.Message}");
+                LogUtil.Error($"物理顺序自愈失败: {ex}");
             }
         }
 
@@ -339,7 +339,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 全角色物理排序失败: {ex.Message}");
+                LogUtil.Error($"全角色物理排序失败: {ex}");
             }
         }
 
@@ -359,7 +359,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 新特性物理排序失败: {ex.Message}");
+                LogUtil.Error($"新特性物理排序失败: {ex}");
             }
         }
 

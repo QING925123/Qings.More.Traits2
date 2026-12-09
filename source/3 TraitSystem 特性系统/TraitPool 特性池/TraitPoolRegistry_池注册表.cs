@@ -22,7 +22,7 @@ namespace QING_Traits.TraitPool
     ///   Def 数据库就绪后首次访问懒构建；玩家在设置里改 commonality / 稀有度后
     ///   必须调用 InvalidateCache()，否则池内容会停留在旧值。
     /// </summary>
-    public static class TraitPoolRegistry
+    internal static class TraitPoolRegistry
     {
         /// <summary>标签池的 key 前缀。标签池是虚拟池，由本类按标签动态生成，不需要写 Def</summary>
         public const string TagPoolPrefix = "QING_Pool_Tag:";
@@ -85,7 +85,14 @@ namespace QING_Traits.TraitPool
                 return;
             }
 
-            BuildIndex();
+            // 启动计时：特性池索引的首次懒构建。
+            // 这是唯一会遍历「全部 TraitDef × 全部等级 × 全部池」的地方，
+            // 计时点放在 EnsureIndex 而不是 BuildIndex 内部：后者方法体长，
+            // 而这里语义更准 —— 测的就是「第一次访问时付出的建表代价」。
+            using (StartupTiming.Measure("pool.buildIndex"))
+            {
+                BuildIndex();
+            }
         }
 
         /// <summary>

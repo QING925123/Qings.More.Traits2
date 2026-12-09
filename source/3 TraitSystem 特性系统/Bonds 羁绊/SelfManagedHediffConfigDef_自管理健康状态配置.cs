@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -70,7 +70,7 @@ namespace QING_Traits
                 }
                 else
                 {
-                    LogUtil.Warning($"[QING_Traits] 无法在 SelfManagedHediffConfigDef '{defName}' 中解析类型: {typeName}");
+                    LogUtil.Warning($"无法在 SelfManagedHediffConfigDef '{defName}' 中解析类型: {typeName}");
                 }
             }
         }
@@ -89,7 +89,7 @@ namespace QING_Traits
     /// 提供全局访问所有配置的便捷方法
     /// 共享组件：新旧框架共同使用
     /// </summary>
-    public static class SelfManagedHediffConfigManager
+    internal static class SelfManagedHediffConfigManager
     {
         /// <summary>
         /// 缓存所有配置中定义的自管理组件类型

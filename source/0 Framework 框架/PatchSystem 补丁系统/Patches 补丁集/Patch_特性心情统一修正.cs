@@ -196,6 +196,21 @@ namespace QING_Traits.Patches
                     // 覆盖持续时间
                     newThought.durationTicksOverride = (int)(thoughtDef.DurationTicks * totalDurationMultiplier);
                 }
+
+                // ══════════════════════════════════════════════════════════════════
+                // 「记仇」：社交记忆的好感位移放大
+                //
+                // 为什么不另开一个 Postfix 类：
+                //   同一个目标方法（MemoryThoughtHandler.TryGainMemory）上挂两个 Postfix
+                //   功能上没问题，但会让「谁在改这条记忆」散落两处，违反项目补丁合并纪律。
+                //   因此按主人拍板，统一收口在本方法末尾。
+                //
+                // 触发条件全部在 AmplifyOpinionOffset 内部判定：
+                //   - 拥有「记仇」特性
+                //   - 记忆是 Thought_MemorySocial（针对某个人）
+                //   - opinionOffset 非 0
+                // ══════════════════════════════════════════════════════════════════
+                Patch_记仇_恩怨系统.AmplifyOpinionOffset(__instance.pawn, newThought);
             }
         }
     }

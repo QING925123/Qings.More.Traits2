@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- ===================================================================
+	     「记仇」QING_JC 配套心情的英文翻译（DefInjected 机制）
+	     「EN:」注释里是 Def XML 的中文原文，仅供对照。
+	     =================================================================== -->
+
+	<!-- EN: 看见{0}，{PAWN_pronoun}的手就没来由地发紧。账本上那一页还没翻过去。 -->
+	<QING_Th_Enmity.stages.0.description>Seeing {0}, {PAWN_pronoun}'s hands tense up for no reason. That page of the ledger still has not been turned.</QING_Th_Enmity.stages.0.description>
+	<!-- EN: 仇人在侧 -->
+	<QING_Th_Enmity.stages.0.label>Enemy at Hand</QING_Th_Enmity.stages.0.label>
+	<!-- EN: 与{0}共处一室 -->
+	<QING_Th_Enmity.stages.0.labelSocial>Sharing a room with {0}</QING_Th_Enmity.stages.0.labelSocial>
+
+	<!-- EN: {0}在的时候，{PAWN_nameDef}总觉得心里那块石头轻了一些。 -->
+	<QING_Th_Debt.stages.0.description>With {0} around, {PAWN_nameDef} always feels the stone in {PAWN_possessive} chest grow a little lighter.</QING_Th_Debt.stages.0.description>
+	<!-- EN: 恩人在侧 -->
+	<QING_Th_Debt.stages.0.label>Benefactor Nearby</QING_Th_Debt.stages.0.label>
+	<!-- EN: 与{0}在一起 -->
+	<QING_Th_Debt.stages.0.labelSocial>Together with {0}</QING_Th_Debt.stages.0.labelSocial>
+
+	<!-- EN: 账本上那一页，终于划掉了。{PAWN_nameDef}长出一口气，觉得今天的饭菜格外香。 -->
+	<QING_Th_GraveRevenge.stages.0.description>That page of the ledger is finally crossed out. {PAWN_nameDef} lets out a long breath and finds today's meal especially tasty.</QING_Th_GraveRevenge.stages.0.description>
+	<!-- EN: 大仇得报 -->
+	<QING_Th_GraveRevenge.stages.0.label>Vengeance Fulfilled</QING_Th_GraveRevenge.stages.0.label>
+
+	<!-- EN: 那笔账再也还不上去了。{PAWN_nameDef}翻到那一页看了很久，最后还是合上了账本。 -->
+	<QING_Th_LostBenefactor.stages.0.description>That debt can never be repaid now. {PAWN_nameDef} turns to that page and stares for a long while, then closes the ledger at last.</QING_Th_LostBenefactor.stages.0.description>
+	<!-- EN: 痛失恩人 -->
+	<QING_Th_LostBenefactor.stages.0.label>Lost Benefactor</QING_Th_LostBenefactor.stages.0.label>
+
+	<!-- EN: 是{0}吗……{PAWN_nameDef}把那页账翻过来看了很久，最后还是合上了。 -->
+	<QING_Th_Betrayed.stages.0.description>Was it {0}...? {PAWN_nameDef} turns that page over and over, then closes it at last.</QING_Th_Betrayed.stages.0.description>
+	<!-- EN: 被辜负 -->
+	<QING_Th_Betrayed.stages.0.label>Betrayed</QING_Th_Betrayed.stages.0.label>
+</LanguageData>

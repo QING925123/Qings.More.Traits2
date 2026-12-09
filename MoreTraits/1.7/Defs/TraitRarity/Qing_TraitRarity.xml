@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 
 
-	总计：336			
+	总计：344			
 -->
 	<!--============================================================== UR 级别特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -18,6 +18,7 @@
 			<li>QING_ZCZZ</li>
 			<li>QING_CYJC</li>
 			<li>QING_QYGZ</li>
+			<li>QING_ExpPool</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_HJXY</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_XQ</li>
@@ -78,6 +79,7 @@
 			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_QYJP</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SZYL</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_KJJS</li>
+			<li>QING_LEMJ</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== SR 级别特性 ==============================================================-->
@@ -221,6 +223,7 @@
 			<li>QING_TB</li>
 			<li>QING_WTZ</li>
 			<li>QING_FT</li>
+			<li>QING_JC</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_MYGZ</li>

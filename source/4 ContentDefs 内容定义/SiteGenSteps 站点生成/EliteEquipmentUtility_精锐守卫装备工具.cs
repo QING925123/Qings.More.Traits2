@@ -17,7 +17,7 @@ namespace QING_Traits
     ///   GetNamedSilentFail 静默返回 null，导致精锐守卫的护甲从未真正穿上。
     ///   现在改为由 Def 直接引用 ThingDef，写错会在加载期报红字。
     /// </summary>
-    public static class QING_EliteEquipmentUtility
+    internal static class QING_EliteEquipmentUtility
     {
         /// <summary>
         /// 给单个守卫按档位装备。loadout 为空时直接跳过（表示本档不加装）。
@@ -37,7 +37,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING特性任务] 给守卫装备「{loadout.label}」失败: {ex.Message}");
+                LogUtil.Error($"[QING特性任务] 给守卫装备「{loadout.label}」失败: {ex}");
             }
         }
 

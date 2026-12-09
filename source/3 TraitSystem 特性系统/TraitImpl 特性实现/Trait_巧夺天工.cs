@@ -101,7 +101,7 @@ namespace QING_Traits
             catch (Exception ex)
             {
                 // 防御：本补丁挂在 GenRecipe.MakeRecipeProducts 后置，异常不应破坏制作流程
-                LogUtil.Warning($"[巧夺天工] 制作品质提升补丁执行异常（不影响产物）：{ex.Message}");
+                LogUtil.Warning($"[巧夺天工] 制作品质提升补丁执行异常（不影响产物）：{ex}");
             }
         }
     }

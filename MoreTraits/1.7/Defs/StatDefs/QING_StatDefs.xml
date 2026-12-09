@@ -1,25 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-青的更多特性【More Traits】 - 自定义属性定义文件
+青的更多特性2【Qing's More Traits 2】 - 自定义属性（StatDef）定义文件
 
-此文件定义了新增的角色属性，用于增强环世界的战斗、生存和工作系统：
-1. <QING_WeaponRangeFactor>1</QING_WeaponRangeFactor> 射程倍率
-2. <QING_RangeWeaponArmorPenetrationFactor>1</QING_RangeWeaponArmorPenetrationFactor> 远程穿甲倍率
-3. <QING_MeleeWeaponArmorPenetrationFactor>1</QING_MeleeWeaponArmorPenetrationFactor> 近战穿甲倍率
-4. <QING_RangedWeaponDamageFactor>1</QING_RangedWeaponDamageFactor> 远程武器伤害倍率
-5. <QING_RangeCriticalChance>1</QING_RangeCriticalChance> 远程武器暴击几率
-6. <QING_MeleeStunChance>1</QING_MeleeStunChance> 近战攻击击晕几率
-7. <QING_RangeDodgeChance>1</QING_RangeDodgeChance> 子弹闪避几率
-8. <QING_BodyPartMaxHealthFactor>1</QING_BodyPartMaxHealthFactor> 部位血量乘数
-9. <QING_SkillForgetRateFactor>1</QING_SkillForgetRateFactor> 技能遗忘速率
-10. <QING_BreachDamageFactor>1</QING_BreachDamageFactor> 建筑伤害乘数
-11. <QING_EntityDamageFactor>1</QING_EntityDamageFactor> 实体伤害乘数
-12. <QING_MechanoidDamageFactor>1</QING_MechanoidDamageFactor> 机械体伤害乘数（新增）
-13. <QING_CarryingCapacityFactor>1</QING_CarryingCapacityFactor> 负重倍率
-14. <QING_MeleeCooldownFactor>1</QING_MeleeCooldownFactor> 近战冷却倍率
+用途：
+  集中声明本模组新增的角色属性，供特性（Trait）与相关 C# 代码读写。
+  这些属性本身只是「乘数 / 偏移 / 几率」的载体，不替换原版属性：
+  实际生效依赖 1.7\Patches\Qing_StatPatches.xml 把它们挂到对应原版属性上
+  （如 EnergyShieldEnergyMax、JumpRange），再由 C# 侧 StatPart 或 Harmony 补丁读取计算。
 
+命名与显示约定：
+  - defName 统一 QING_ 前缀；倍率类以 Factor 结尾，偏移类以 Offset 结尾，几率类以 Chance 结尾。
+  - 倍率类 defaultBaseValue = 1（无影响），偏移类与几率类 = 0。
+  - hideAtValue 设为「无影响值」，数值不变时自动从属性面板隐藏；近战冷却整项 alwaysHide。
+  - displayPriorityInCategory 分段：33xx 战斗类，42xx 健康 / 工作类，便于同一分类内排序。
+  - 倍率类用 PercentZero 显示百分比，偏移类按 Integer / FloatOne 显示绝对值。
 
-这些属性通过StatPart系统应用到角色和武器上，允许角色特性直接影响战斗、生存和工作性能。
+属性清单（共 19 项）：
+
+一、远程战斗（category = PawnCombat）
+   1. QING_WeaponRangeFactor                 射程倍率             默认 1
+   2. QING_RangeWeaponArmorPenetrationFactor 远程穿甲倍率         默认 1
+   3. QING_RangedWeaponDamageFactor          远程武器伤害倍率     默认 1
+   4. QING_RangeCriticalChance               远程武器暴击几率     默认 0（暴击造成 1.5 倍伤害）
+   5. QING_RangeDodgeChance                  子弹闪避几率         默认 0（格挡投射物）
+
+二、近战战斗（PawnCombat）
+   6. QING_MeleeWeaponArmorPenetrationFactor 近战穿甲倍率         默认 1
+   7. QING_MeleeStunChance                   近战攻击击晕几率     默认 0
+   8. QING_MeleeCooldownFactor               近战冷却倍率         默认 1（越小越快，alwaysHide）
+
+三、伤害加成与特攻目标（PawnCombat）
+   9. QING_BreachDamageFactor                建筑伤害乘数         默认 1
+  10. QING_EntityDamageFactor                实体伤害乘数         默认 1（异常实体、突变体）
+  11. QING_MechanoidDamageFactor             机械体伤害乘数       默认 1
+
+四、护盾与跳跃（PawnCombat；倍率 + 偏移叠加）
+   最终值 = 基础值 × 倍率 + 偏移
+  12. QING_ShieldEnergyMaxFactor             护盾能量倍率         默认 1
+  13. QING_ShieldEnergyMaxOffset             护盾能量偏移         默认 0（点）
+  14. QING_JumpRangeFactor                   跳跃距离倍率         默认 1
+  15. QING_JumpRangeOffset                   跳跃距离偏移         默认 0（格）
+
+五、健康与工作
+  16. QING_BodyPartMaxHealthFactor           部位血量乘数         默认 1（PawnHealth，动物 / 实体也显示）
+  17. QING_SkillForgetRateFactor             技能遗忘速率         默认 1（PawnWork，0 = 永不遗忘）
+  18. QING_CarryingCapacityFactor            负重倍率             默认 1（BasicsPawn）
+
+六、灵能
+  19. QING_PsyfocusCostFactor                灵能消耗倍率         默认 1（0~10，小于 1 更省焦点，不显示在机械体）
+
+维护提示：
+  新增一项属性时需同步三处：本文件（StatDef）、Qing_StatPatches.xml 里的挂接、
+  以及读取它的 C# 代码；同时更新上面这份清单，避免注释与实际条目再次脱节。
 -->
 <Defs>
 
@@ -289,6 +321,102 @@
         <showOnEntities>false</showOnEntities>
         <scenarioRandomizable>true</scenarioRandomizable>
         <alwaysHide>true</alwaysHide>
+    </StatDef>
+
+    <!-- 护盾最大能量倍率 -->
+    <!-- 由穿戴者的特性提供，通过 Qing_StatPatches.xml 挂到原版 EnergyShieldEnergyMax 上 -->
+    <StatDef>
+        <defName>QING_ShieldEnergyMaxFactor</defName>
+        <label>护盾能量倍率</label>
+        <description>护盾最大能量的倍率.</description>
+        <category>PawnCombat</category>
+        <defaultBaseValue>1</defaultBaseValue>
+        <minValue>0</minValue>
+        <hideAtValue>1</hideAtValue>
+        <displayPriorityInCategory>3333</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>true</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 护盾最大能量偏移 -->
+    <!-- 与倍率属性叠加：最终值 = 基础值 × 倍率 + 偏移 -->
+    <StatDef>
+        <defName>QING_ShieldEnergyMaxOffset</defName>
+        <label>护盾能量偏移</label>
+        <description>护盾最大能量的偏移值（点）.</description>
+        <category>PawnCombat</category>
+        <defaultBaseValue>0</defaultBaseValue>
+        <minValue>-9999</minValue>
+        <hideAtValue>0</hideAtValue>
+        <displayPriorityInCategory>3334</displayPriorityInCategory>
+        <toStringStyle>Integer</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>true</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 跳跃距离倍率 -->
+    <!-- 同时作用于 Verb_Jump 与 Verb_CastAbilityJump 读取的原版 JumpRange -->
+    <StatDef>
+        <defName>QING_JumpRangeFactor</defName>
+        <label>跳跃距离倍率</label>
+        <description>跳跃最大距离的倍率.</description>
+        <category>PawnCombat</category>
+        <defaultBaseValue>1</defaultBaseValue>
+        <minValue>0.01</minValue>
+        <hideAtValue>1</hideAtValue>
+        <displayPriorityInCategory>3335</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>true</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 跳跃距离偏移 -->
+    <!-- 单位为格；与倍率属性叠加：最终值 = 基础值 × 倍率 + 偏移 -->
+    <StatDef>
+        <defName>QING_JumpRangeOffset</defName>
+        <label>跳跃距离偏移</label>
+        <description>跳跃最大距离的偏移值（格）.</description>
+        <category>PawnCombat</category>
+        <defaultBaseValue>0</defaultBaseValue>
+        <minValue>-999</minValue>
+        <hideAtValue>0</hideAtValue>
+        <displayPriorityInCategory>3336</displayPriorityInCategory>
+        <toStringStyle>FloatOne</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>true</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
+        <scenarioRandomizable>true</scenarioRandomizable>
+    </StatDef>
+
+    <!-- 灵能消耗倍率 -->
+    <!-- 由 Patch_灵能消耗倍率 读取；值小于1时施放灵能更省焦点 -->
+    <StatDef>
+        <defName>QING_PsyfocusCostFactor</defName>
+        <label>灵能消耗倍率</label>
+        <description>施放灵能时消耗的焦点倍率.</description>
+        <category>BasicsPawn</category>
+        <defaultBaseValue>1</defaultBaseValue>
+        <minValue>0</minValue>
+        <maxValue>10</maxValue>
+        <hideAtValue>1</hideAtValue>
+        <displayPriorityInCategory>3337</displayPriorityInCategory>
+        <toStringStyle>PercentZero</toStringStyle>
+        <showOnHumanlikes>true</showOnHumanlikes>
+        <showOnAnimals>false</showOnAnimals>
+        <showOnMechanoids>false</showOnMechanoids>
+        <showOnEntities>false</showOnEntities>
+        <scenarioRandomizable>true</scenarioRandomizable>
     </StatDef>
 
 </Defs>

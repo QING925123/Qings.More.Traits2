@@ -85,7 +85,7 @@ namespace QING_Traits.PatchSystem
     /// 无论审计过程出什么问题，都不允许影响已经完成的补丁装配——
     /// 所以最外层必须有兜底 try/catch，单个类型出错也只跳过它自己。
     /// </summary>
-    public static class PatchOwnershipAuditor
+    internal static class PatchOwnershipAuditor
     {
         /// <summary>
         /// 审计结果缓存，null 表示尚未审计过
@@ -167,14 +167,14 @@ namespace QING_Traits.PatchSystem
                     {
                         // 单个类型出错只跳过它自己，不让一个坏类型废掉整轮审计
                         failedTypeCount++;
-                        LogUtil.Error($"[PatchOwnershipAuditor] 审计类型 {type.FullName} 失败: {ex.Message}");
+                        LogUtil.Error($"[PatchOwnershipAuditor] 审计类型 {type.FullName} 失败: {ex}");
                     }
                 }
             }
             catch (Exception ex)
             {
                 // 最外层兜底：审计是观测者，任何情况都不允许把异常抛回给调用方
-                LogUtil.Error($"[PatchOwnershipAuditor] 审计程序集失败: {ex.Message}");
+                LogUtil.Error($"[PatchOwnershipAuditor] 审计程序集失败: {ex}");
             }
 
             cachedEntries = entries;

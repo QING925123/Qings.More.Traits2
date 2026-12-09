@@ -187,7 +187,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Dialog_Trade), nameof(Dialog_Trade.Close))]
     [QingPatchOwner("Trait")]
-    public static class Dialog_Trade_Close_Patch
+    internal static class Dialog_Trade_Close_Patch
     {
         // 缓存物质主义特性定义
         private static readonly TraitDef wzzzTraitDef;

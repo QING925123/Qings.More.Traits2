@@ -100,7 +100,7 @@ namespace QING_Traits.TraitPool
             }
             catch (Exception e)
             {
-                LogUtil.Warning($"[QING_Traits] 成长时刻特性过滤异常：{e.Message}\n{e.StackTrace}");
+                LogUtil.Warning($"成长时刻特性过滤异常：{e.Message}\n{e.StackTrace}");
             }
         }
 
@@ -126,7 +126,7 @@ namespace QING_Traits.TraitPool
                 }
                 catch (Exception e)
                 {
-                    LogUtil.Warning($"[QING_Traits] 成长时刻补抽特性异常：{e.Message}");
+                    LogUtil.Warning($"成长时刻补抽特性异常：{e.Message}");
                     return;
                 }
 
@@ -185,7 +185,7 @@ namespace QING_Traits.TraitPool
     /// </remarks>
     [HarmonyPatch(typeof(ChoiceLetter_GrowthMoment), "TrySetChoices")]
     [QING_Traits.PatchSystem.QingPatchOwner("Trait")]
-    public static class Patch_GrowthMoment_TrySetChoices
+    internal static class Patch_GrowthMoment_TrySetChoices
     {
         [HarmonyPostfix]
         public static void Postfix(ChoiceLetter_GrowthMoment __instance)

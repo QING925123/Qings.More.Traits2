@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using QING_Traits.CacheSystem;
-using QING_Traits.PatchSystem.EventSystem;
+using QING_Traits.EventBus;
 using RimWorld;
 using Verse;
 

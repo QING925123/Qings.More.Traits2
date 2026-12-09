@@ -16,7 +16,7 @@ namespace QING_Traits
     ///
     /// 全部为 const / readonly 静态字段，无运行时分配。
     /// </summary>
-    public static class QingMailTheme
+    internal static class QingMailTheme
     {
         // ═══════════════════════════════════════════════════════════
         // 几何令牌
@@ -172,7 +172,7 @@ namespace QING_Traits
     /// 不会提前触发任何纹理生成。
     /// </remarks>
     [StaticConstructorOnStartup]
-    public static class QingMailTextures
+    internal static class QingMailTextures
     {
         private static Texture2D seal;
         private static bool sealResolved;
@@ -195,8 +195,9 @@ namespace QING_Traits
                 {
                     seal = BuildCircle((int)QingMailTheme.SealTexPx);
                 }
-                catch
+                catch (System.Exception ex)
                 {
+                    LogUtil.ErrorOnce(ex);
                     // 图形栈异常（极端情况下 Vulkan 后端拒绝新建纹理）不该阻断界面
                     seal = null;
                 }
@@ -238,8 +239,9 @@ namespace QING_Traits
                 {
                     paperTex = BuildPaperTexture();
                 }
-                catch
+                catch (System.Exception ex)
                 {
+                    LogUtil.ErrorOnce(ex);
                     // 图形栈异常（Vulkan 后端拒绝新建纹理）不该阻断界面
                     paperTex = null;
                 }

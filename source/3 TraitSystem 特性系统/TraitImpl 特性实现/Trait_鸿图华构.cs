@@ -123,7 +123,7 @@ namespace QING_Traits
                 catch (Exception ex)
                 {
                     // 防御：Building.SpawnSetup 是建筑生成核心路径，本补丁异常不应中断建筑生成
-                    LogUtil.Warning($"[鸿图华构] 建筑品质提升异常：{ex.Message}");
+                    LogUtil.Warning($"[鸿图华构] 建筑品质提升异常：{ex}");
                 }
             }
         }

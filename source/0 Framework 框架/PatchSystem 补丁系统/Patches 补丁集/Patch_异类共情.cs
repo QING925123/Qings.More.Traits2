@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
@@ -11,7 +11,7 @@ namespace QING_Traits.Patches
     /// 当威胁事件发生时，拥有异类共情特性的殖民者会获得心情加成和懒惰健康状态
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_异类共情
+    internal static class Patch_异类共情
     {
         private static HashSet<IncidentDef> _threatIncidents;
         private static bool _defsInitialized = false;
@@ -57,7 +57,7 @@ namespace QING_Traits.Patches
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 异类共情特性补丁错误: {ex}");
+                LogUtil.Error($"异类共情特性补丁错误: {ex}");
             }
         }
 

@@ -14,7 +14,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Plant), "GrowthRate", MethodType.Getter)]
     [QingPatchOwner("Hediff")]
-    public static class NatureSpiritResonance_GrowthRate_Patch
+    internal static class NatureSpiritResonance_GrowthRate_Patch
     {
         /// <summary>
         /// 生长速度倍率（1.2 = +20%）

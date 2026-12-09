@@ -9,7 +9,7 @@ namespace QING_Traits
     /// 1. 时间Tick数 → 人类可读字符串（含翻译单位）
     /// 2. 其他需要翻译+格式化的通用场景
     /// </summary>
-    public static class TranslationFormatUtility_翻译格式化工具
+    internal static class TranslationFormatUtility_翻译格式化工具
     {
         // ================================================================
         //  时间格式化系列：完全保留原有组件的换算逻辑，仅替换硬编码中文单位

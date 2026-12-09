@@ -343,7 +343,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(Pawn), "GetGizmos")]
     [QingPatchOwner("Shield")]
-    public static class ShieldGizmoPatch
+    internal static class ShieldGizmoPatch
     {
         /// <summary>
         /// GetGizmos方法的后缀补丁：在Pawn的Gizmo列表中添加护盾条

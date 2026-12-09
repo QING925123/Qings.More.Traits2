@@ -104,7 +104,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"污骸血脉效果应用失败: {ex.Message}");
+                LogUtil.Error($"污骸血脉效果应用失败: {ex}");
             }
         }
 
@@ -195,7 +195,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"污骸血脉特性补丁失败: {ex.Message}");
+                LogUtil.Error($"污骸血脉特性补丁失败: {ex}");
             }
         }
 
@@ -237,7 +237,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"污骸血脉击杀处理错误: {ex.Message}");
+                LogUtil.Error($"污骸血脉击杀处理错误: {ex}");
             }
         }
 

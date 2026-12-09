@@ -1,3 +1,4 @@
+using System.Text;
 using RimWorld;
 using Verse;
 
@@ -24,6 +25,18 @@ namespace QING_Traits
         public StatDef statDef;
 
         /// <summary>
+        /// 兜底说明键（可选，XML 字段名 explanationKey）
+        ///
+        /// 用途：当因子来自「特性档位数据之外」的途径——Hediff 动态计算、
+        /// ModExtension、或代码里直接 SetStatValue——遍历特性档位找不到提供者时，
+        /// 用这个键生成面板文本，让玩家仍能看懂这条加成是什么。
+        /// 占位符 {0} = 从持有者身上读到的实际因子百分比（如 120%）。
+        ///
+        /// 不配置则退回默认的 QING_StatsReport_FactorFromHolder。
+        /// </summary>
+        public string explanationKey;
+
+        /// <summary>
         /// 转换属性值
         /// 将持有者（角色）的属性因子应用到目标属性上
         /// </summary>
@@ -48,6 +61,11 @@ namespace QING_Traits
         /// <summary>
         /// 生成属性面板中的解释文本
         /// 显示哪个特性提供了这个属性加成
+        ///
+        /// 优先级：
+        ///   ① 遍历角色【当前档位】的特性数据，列出所有提供者（多来源用 "; " 串联）；
+        ///   ② 查不到来源时用 XML 配的 explanationKey（占位符 = 实际因子）；
+        ///   ③ 都没有则退回默认文案。
         /// </summary>
         /// <param name="req">属性请求</param>
         /// <returns>解释文本，如果没有加成则返回null</returns>
@@ -60,28 +78,36 @@ namespace QING_Traits
             // 如果因子为1（无变化），不显示
             if (factor == 1f) return null;
 
-            // 遍历角色的所有特性，查找提供此属性加成的特性
-            foreach (var trait in pawn.story.traits.allTraits)
+            // 只在【当前档位】里找：CurrentData 是该特性实际生效的档位数据。
+            // 原实现遍历 def.degreeDatas 全部档位，会把未生效档位的数值也扫进来，
+            // 导致「当前是 1 档却显示 3 档数值」这类错标，且结果顺序取决于 XML 书写顺序。
+            StringBuilder sb = null;
+            foreach (Trait trait in pawn.story.traits.allTraits)
             {
-                foreach (var degreeData in trait.def.degreeDatas)
+                TraitDegreeData data = trait.CurrentData;
+                if (data?.statFactors == null) continue;
+
+                for (int i = 0; i < data.statFactors.Count; i++)
                 {
-                    if (degreeData.statFactors != null)
-                    {
-                        foreach (var statModifier in degreeData.statFactors)
-                        {
-                            if (statModifier.stat == statDef && statModifier.value != 1f)
-                            {
-                                // 显示特性名称和加成值
-                                // 使用"x"前缀表示乘算
-                                return $"{trait.LabelCap}：x{statModifier.value.ToStringPercent()}";
-                            }
-                        }
-                    }
+                    StatModifier modifier = data.statFactors[i];
+                    if (modifier.stat != statDef || modifier.value == 1f) continue;
+
+                    sb ??= new StringBuilder();
+                    if (sb.Length > 0) sb.Append("; ");
+                    // 1.7 的 Def.LabelCap 是 TaggedString，显式 ToString() 保留富文本标签
+                    sb.Append(trait.LabelCap.ToString())
+                      .Append(": x")
+                      .Append(modifier.value.ToStringPercent());
                 }
             }
 
-            // 如果没有找到具体特性，使用默认显示
-            return "QING_StatsReport_FactorFromHolder".Translate(factor.ToStringPercent());
+            if (sb != null) return sb.ToString();
+
+            // 兜底：加成来自 Hediff / ModExtension / 代码写入，特性档位里查不到来源
+            if (!string.IsNullOrEmpty(explanationKey))
+                return explanationKey.Translate(factor.ToStringPercent()).ToString();
+
+            return "QING_StatsReport_FactorFromHolder".Translate(factor.ToStringPercent()).ToString();
         }
 
         /// <summary>
@@ -100,7 +126,12 @@ namespace QING_Traits
             if (req.Thing is Pawn pawnFromThing)
                 return pawnFromThing;
 
-            // 情况3：通过装备追踪持有者
+            // 情况3：穿戴类装备（护盾腰带、跳跃背包等）挂在角色的服装追踪器上
+            // 护盾与跳跃属性都读取装备自身数值，必须从这里找到穿戴者才能取到特性因子
+            if (req.Thing?.ParentHolder is Pawn_ApparelTracker apparelTracker)
+                return apparelTracker.pawn;
+
+            // 情况4：通过装备追踪持有者（手持武器）
             if (req.Thing is ThingWithComps thingWithComps)
             {
                 CompEquippable compEquippable = thingWithComps.TryGetComp<CompEquippable>();

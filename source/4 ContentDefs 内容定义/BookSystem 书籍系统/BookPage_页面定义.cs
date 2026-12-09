@@ -31,7 +31,7 @@ namespace QING_Traits
     /// 说明书页面数据定义
     /// 改为懒加载，避免 Mod 加载时的静态初始化 NRE
     /// </summary>
-    public static class BookContentDef
+    internal static class BookContentDef
     {
         private static List<BookPage> allPages;
         private static readonly Dictionary<string, BookPage> PageMap = [];
@@ -152,6 +152,8 @@ namespace QING_Traits
                 // ══════ 三、机制库与词条库 ══════
                 ("ch3_glossary", "三、机制库与词条库", 0, null, null, "QING_Glossary_Ch3_Glossary"),
                 ("ch3_tags",     "机制库详解", 1, "ch3_glossary", null, "QING_Glossary_Ch3_Tags"),
+                // 特性分类标签（人格/战斗/…）——与上一行的「机制库详解」是两套东西，别合并
+                ("ch3_trait_tags", "特性标签系统", 1, "ch3_glossary", null, "QING_Glossary_Ch3_TraitTags"),
                 ("ch3_common",   "通用词条", 1, "ch3_glossary", null, "QING_Glossary_Ch3_Common"),
                 ("ch3_common_attributes", "新增属性", 2, "ch3_common", null, "QING_Glossary_Ch3_Common_Attributes"),
                 ("ch3_dlc",      "DLC 专属词条", 1, "ch3_glossary", null, "QING_Glossary_Ch3_Dlc"),
@@ -169,6 +171,8 @@ namespace QING_Traits
                 // ══════ 五、操作与实战 ══════
                 ("ch5_gameplay", "五、操作与实战", 0, null, null, "QING_Glossary_Ch5_Gameplay"),
                 ("ch5_howto",    "如何获取特性", 1, "ch5_gameplay", null, "QING_Glossary_Ch5_HowTo"),
+                // 第五条获取途径：人生事件三选一。紧跟在「如何获取特性」后面，别拆到别的章
+                ("ch5_events",   "事件触发：因人生经历获得特性", 1, "ch5_gameplay", null, "QING_Glossary_Ch5_Events"),
                 ("ch5_qa",       "常见问题（Q&A）", 1, "ch5_gameplay", null, "QING_Glossary_Ch5_QA"),
 
                 // ══════ 六、更新与版本 ══════

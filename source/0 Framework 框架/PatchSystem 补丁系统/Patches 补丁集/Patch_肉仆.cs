@@ -14,7 +14,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
     [QingPatchOwner("Trait")]
-    public static class Patch_肉仆双生妊娠
+    internal static class Patch_肉仆双生妊娠
     {
         // 使用HashSet来跟踪正在处理的分娩者，避免递归和重复触发
         // 使用Pawn的ThingID作为唯一标识
@@ -114,7 +114,7 @@ namespace QING_Traits
             // 检查是否已经在处理中（防止递归和重复触发）
             if (processingPawns.Contains(pawnId))
             {
-                LogUtil.Message($"[QING_Traits] 肉仆双生妊娠 - {birther.LabelShort} 已经在处理中，跳过");
+                LogUtil.Message($"肉仆双生妊娠 - {birther.LabelShort} 已经在处理中，跳过");
                 return;
             }
 
@@ -123,13 +123,21 @@ namespace QING_Traits
                 // 标记为处理中
                 processingPawns.Add(pawnId);
 
-                LogUtil.Message($"[QING_Traits] 肉仆双生妊娠触发 - {birther.LabelShort} 正在生下额外的胎儿");
+                LogUtil.Message($"肉仆双生妊娠触发 - {birther.LabelShort} 正在生下额外的胎儿");
 
                 // 获取当前孩子数量，用于验证
                 int childCountBefore = geneticMother.relations.Children.Count();
 
                 // 直接执行第二次分娩（不使用延迟执行，避免时序问题）
                 // 再次调用ApplyBirthOutcome生成第二个孩子
+                //
+                // 【注意：递归会让同方法上的其他 Postfix 再执行一遍】
+                // 本方法所在的 ApplyBirthOutcome 还挂着两个 Postfix：
+                //   · Qing_TraitInheritance_Patch（特性遗传）→ 第二胎同样会遗传，属预期行为
+                //   · NodePatch_Birth（Birth 事件节点）→ 同一母体会被触发两次
+                // 第二个依赖 Qing_EventTriggerCenter 的冷却检查（EventTriggerCenter_事件触发中心.cs）
+                // 兜住第二次触发；若某事件节点的 cooldownTicks 配成 0 且无全局兜底，Birth 会双触发。
+                // 因此这里刻意不做额外去重：去重会把「冷却机制」变成「静默丢弃」，反而更难排查。
                 PregnancyUtility.ApplyBirthOutcome(
                     outcome,
                     quality,
@@ -150,17 +158,17 @@ namespace QING_Traits
                     Pawn secondChild = geneticMother.relations.Children.LastOrDefault();
                     if (secondChild != null)
                     {
-                        LogUtil.Message($"[QING_Traits] 肉仆双生妊娠成功 - 第二个孩子 {secondChild.LabelShort} 出生，母亲 {geneticMother.LabelShort} 现在有 {childCountAfter} 个孩子");
+                        LogUtil.Message($"肉仆双生妊娠成功 - 第二个孩子 {secondChild.LabelShort} 出生，母亲 {geneticMother.LabelShort} 现在有 {childCountAfter} 个孩子");
                     }
                 }
                 else
                 {
-                    LogUtil.Warning($"[QING_Traits] 肉仆双生妊娠 - 未能检测到第二个孩子出生");
+                    LogUtil.Warning($"肉仆双生妊娠 - 未能检测到第二个孩子出生");
                 }
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 肉仆双生妊娠处理出错: {ex}");
+                LogUtil.Error($"肉仆双生妊娠处理出错: {ex}");
             }
             finally
             {

@@ -136,7 +136,7 @@ namespace QING_Traits
     /// <summary>
     /// 周期性事件冷却工具类（静态便捷方法）
     /// </summary>
-    public static class PeriodicEventCooldownUtility
+    internal static class PeriodicEventCooldownUtility
     {
         private static GameComponent_PeriodicEventCooldown GetComponent()
         {

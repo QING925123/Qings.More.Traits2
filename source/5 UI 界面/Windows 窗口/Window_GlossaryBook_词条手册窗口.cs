@@ -83,8 +83,8 @@ namespace QING_Traits
 
         #region 特性 tooltip 缓存（避免每帧为每行重建完整 Pawn）
 
-        // 旧实现：每帧、每行都**立即**调用 GetTraitFullTooltip →
-        // CreateTemporaryPawnForTooltip 会 new 一个完整 Pawn（story / ageTracker / health /
+        // 旧实现：每帧、每行都**立即**调用 GetTraitFullTooltip，而老版占位 Pawn 的构造
+        // 每次都会 new 一个完整 Pawn（story / ageTracker / health /
         // needs / skills（遍历 DefDatabase<SkillDef>.AllDefs 逐个 new SkillRecord）/ abilities /
         // ideo / genes / psychicEntropy + HediffSet），再跑 trait.TipString(pawn)。
         // 一屏十几行 × 每帧 = 每帧十几次 Pawn 构造，是词条手册卡顿的主因。
@@ -92,13 +92,10 @@ namespace QING_Traits
         // 现在改为三段式：
         //   ①TooltipHandler 用惰性取词器 —— 只有鼠标悬停在该行时才求值；
         //   ②求值结果按 (Def, 等级, 来源模组) 缓存 —— 反复悬停同一行不再重算；
-        //   ③占位 Pawn 惰性创建一次后复用（TipString 只读不写，复用安全）。
+        //   ③占位 Pawn 统一走 Qing_Mod.CreateTemporaryPawn()（内部缓存，全项目只此一处构造）。
 
         /// <summary>特性完整 tooltip 缓存（Key = 特性 Def + 等级 + 来源模组名）</summary>
         private readonly Dictionary<(TraitDef def, int degree, string modName), string> traitTooltipCache = [];
-
-        /// <summary>tooltip 专用的占位 Pawn（惰性创建后复用）</summary>
-        private Pawn tooltipPlaceholderPawn;
 
         /// <summary>缓存条目上限：超过则整体清空，避免长时间游玩后无界增长</summary>
         private const int TraitTooltipCacheLimit = 512;
@@ -926,8 +923,9 @@ namespace QING_Traits
             {
                 Application.OpenURL(url);
             }
-            catch (Exception)
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 忽略：链接打不开不是玩家的错，也不该中断渲染
             }
         }
@@ -1220,7 +1218,7 @@ namespace QING_Traits
                     return sb.ToString();
                 }
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
             return BuildFallbackGlossaryDescription(def, data, modName);
         }
 
@@ -1293,40 +1291,12 @@ namespace QING_Traits
             return sb.ToString();
         }
 
-        private static Pawn CreateTemporaryPawnForTooltip()
-        {
-            Pawn p = new() { Name = new NameSingle("QING_Placeholder_PawnNameDef".Translate()), gender = Gender.Male };
-            p.story = new(p) { traits = new(p) };
-            p.ageTracker = new(p);
-            p.health = new(p);
-            p.needs = new(p);
-            p.skills = new(p);
-            if (p.skills != null)
-            {
-                p.skills.skills = [];
-                foreach (SkillDef sd in DefDatabase<SkillDef>.AllDefs)
-                    p.skills.skills.Add(new SkillRecord(p, sd));
-            }
-            p.health.hediffSet = new HediffSet(p);
-            p.abilities = new(p);
-            p.ideo = new(p);
-            try { p.genes = new(p); } catch { }
-            p.psychicEntropy = new(p);
-            return p;
-        }
-
         /// <summary>
-        /// 惰性获取 tooltip 占位 Pawn：首次调用创建，之后一直复用。
+        /// 获取 tooltip 占位 Pawn：统一走 Qing_Mod.CreateTemporaryPawn()（内部已缓存）。
+        /// 本窗口不再自己构造 Pawn —— 1.7 的原版链路一变，只需改工厂一处。
         /// 只在 UI 线程的 tooltip 取词路径上调用，无需加锁。
         /// </summary>
-        private Pawn GetTooltipPlaceholderPawn()
-        {
-            if (tooltipPlaceholderPawn == null)
-            {
-                tooltipPlaceholderPawn = CreateTemporaryPawnForTooltip();
-            }
-            return tooltipPlaceholderPawn;
-        }
+        private Pawn GetTooltipPlaceholderPawn() => Qing_Mod.CreateTemporaryPawn();
 
         private static string FormatGlossaryDescription(string input) =>
             input?.Replace("{PAWN_nameDef}", "QING_Placeholder_PawnNameDef".Translate())

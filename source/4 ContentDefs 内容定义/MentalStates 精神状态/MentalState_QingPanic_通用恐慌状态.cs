@@ -83,7 +83,7 @@ namespace QING_Traits.MentalStates
                 if (!this.loggedMissingProfile)
                 {
                     this.loggedMissingProfile = true;
-                    LogUtil.Warning($"[QING_Traits] 精神状态 {this.def?.defName} 未在恐慌注册表中登记，已直接退出该状态。");
+                    LogUtil.Warning($"精神状态 {this.def?.defName} 未在恐慌注册表中登记，已直接退出该状态。");
                 }
                 base.RecoverFromState();
                 return;

@@ -6,7 +6,17 @@ using Verse;
 
 namespace QING_Traits
 {
+    /// <summary>
+    /// 特性：盗窃癖 —— 每天有 3% 概率悄悄摸走殖民地白银的 20%。
+    /// <para>
+    /// 【必须标 [TraitWorkerTick(TickGroup.TickLong)]】
+    /// TraitWorkerRegistry 是按这个特性分桶的：没有它，本 Worker 不会进入
+    /// _tickLongWorkers，TickLong 永远不会被调用（连注册都没有）。
+    /// 历史上的漏标导致该特性完全无效果，且无任何日志提示。
+    /// </para>
+    /// </summary>
     [TraitWorkerFor("QING_DQP")]
+    [TraitWorkerTick(TickGroup.TickLong)]
     public class TraitWorker_DQP : TraitWorkerBase
     {
         private const float TheftChancePerDay = 0.03f;
@@ -88,7 +98,9 @@ namespace QING_Traits
             if (pawn == null)
                 return;
 
-            string message = TheftMessageKey.Translate(pawn.LabelShort, amount);
+            // ★ 必须 .ToString()：Translate() 返回 TaggedString，直接赋给 string 会走
+            //   隐式转换 StripTags()，把翻译里预设的 <color> 等富文本标签一并剥掉。
+            string message = TheftMessageKey.Translate(pawn.LabelShort, amount).ToString();
             Messages.Message(message, pawn, MessageTypeDefOf.NegativeEvent);
         }
     }

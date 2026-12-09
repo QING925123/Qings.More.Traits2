@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
     [QingPatchOwner("Trait")]
-    public static class Qing_TraitInheritance_Patch
+    internal static class Qing_TraitInheritance_Patch
     {
         /// <summary>
         /// 出生结果处理后的Postfix补丁
@@ -158,13 +158,13 @@ namespace QING_Traits
                         // 输出调试日志
                         if (Qing_Mod.Settings.ShowDebugLog)
                         {
-                            LogUtil.Message($"[QING_Traits] 特性遗传: {baby.Name} 遗传了特性 {trait.Label}");
+                            LogUtil.Message($"特性遗传: {baby.Name} 遗传了特性 {trait.Label}");
                         }
                     }
                 }
                 catch (System.Exception ex)
                 {
-                    LogUtil.Warning($"[QING_Traits] 特性遗传失败: {trait.def.defName} - {ex.Message}");
+                    LogUtil.Warning($"特性遗传失败: {trait.def.defName} - {ex}");
                 }
             }
         }

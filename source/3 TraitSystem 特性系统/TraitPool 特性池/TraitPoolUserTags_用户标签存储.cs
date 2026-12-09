@@ -97,7 +97,7 @@ namespace QING_Traits.TraitPool
     /// 任何写操作之后调用方都必须调 TraitPoolRegistry.InvalidateCache()，
     /// 让下一次查询重建索引（把新的标签灌进 tagsByTrait）。统一在下面的方法里做完。
     /// </remarks>
-    public static class TraitPoolUserTags
+    internal static class TraitPoolUserTags
     {
         /// <summary>自定义标签的数量上限。</summary>
         public const int MaxCustomTags = 3;

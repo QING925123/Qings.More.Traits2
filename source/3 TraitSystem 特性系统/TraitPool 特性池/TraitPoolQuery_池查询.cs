@@ -44,7 +44,7 @@ namespace QING_Traits.TraitPool
     /// 任何一处漏写都会造出「给角色塞了它不该有的特性」这类难查的 bug，
     /// 所以统一收口在这里，道具 / 事件 / 任务奖励都只调这几个方法。
     /// </summary>
-    public static class TraitPoolQuery
+    internal static class TraitPoolQuery
     {
         /// <summary>加权抽取时用的中间对象（class 而非 struct，方便 Remove 精确命中）</summary>
         private sealed class WeightedEntry

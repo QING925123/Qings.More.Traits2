@@ -63,7 +63,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(ColonistBar), "CheckRecacheEntries")]
     [QingPatchOwner("UI")]
-    public static class Patch_ColonistBar_RecacheScopeFlag
+    internal static class Patch_ColonistBar_RecacheScopeFlag
     {
         /// <summary>进入方法体前开启作用域</summary>
         [HarmonyPrefix]
@@ -88,7 +88,7 @@ namespace QING_Traits.Patches
     /// </summary>
     [HarmonyPatch(typeof(MapPawns), nameof(MapPawns.FreeColonists), MethodType.Getter)]
     [QingPatchOwner("UI")]
-    public static class Patch_MapPawns_FreeColonists_Filter
+    internal static class Patch_MapPawns_FreeColonists_Filter
     {
         public static void Postfix(ref List<Pawn> __result)
         {

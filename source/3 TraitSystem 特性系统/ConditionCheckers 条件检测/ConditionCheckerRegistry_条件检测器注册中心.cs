@@ -10,7 +10,7 @@ namespace QING_Traits.ConditionCheckers
     /// 管理所有条件检测器的注册、分类和触发
     /// 这是一个静态类，可被所有系统调用
     /// </summary>
-    public static class ConditionCheckerRegistry
+    internal static class ConditionCheckerRegistry
     {
         /// <summary>
         /// 所有注册的检测器：CheckerId -> Checker

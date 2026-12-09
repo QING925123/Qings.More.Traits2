@@ -82,17 +82,79 @@ namespace QING_Traits
         #endregion
 
         /// <summary>
-        /// 清空分身标记
+        /// 清空分身标记（只清索引，不改变身份事实）
         ///
         /// 为什么必须清：ClonePawnIDs 按 Pawn.thingIDNumber 记录分身身份，
-        /// 被三处 Contains 判定用来跳过能力赋予（TraitAbilityUtility:31/:134、
-        /// GameComponent_HediffExtension_能力赋予与校验:62）。
-        /// thingIDNumber 只在单个存档内唯一，读档 / 开新档后新 Pawn 撞号会被误判为分身，
+        /// 而 thingIDNumber 只在单个存档内唯一，读档 / 开新档后新 Pawn 撞号会被误判为分身，
         /// 从而莫名失去本应赋予的能力。由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
+        ///
+        /// 清空后不会丢失「谁是分身」：Canonical 判定入口是 <see cref="IsClone"/>，
+        /// 它会在索引未命中时回扫持久化的分身 Hediff 并补回索引。
         /// </summary>
         public static void ClearAll()
         {
             ClonePawnIDs.Clear();
+        }
+
+        /// <summary>
+        /// 统一分身判定入口：该 Pawn 是否为「自我复制」产生的分身。
+        ///
+        /// 为什么不能只查 ClonePawnIDs：
+        /// 该集合是 GameState 作用域的缓存，读档 / 开新档时由 CacheRegistry 清空，
+        /// 而分身身份本身是持久化的（身上的分身 Hediff 随 Pawn 一起存档）。
+        /// 若只查集合，读档后 600 tick 的能力扫描会把「复制来的特性能力」重新补发给分身，
+        /// 违反镜影师「不复制能力」的契约，甚至让分身再次获得自我复制。
+        ///
+        /// 因此这里的约定是：
+        ///   · 事实源 = 分身 Hediff（HediffComp_CloneDuration）
+        ///   · ClonePawnIDs = 可丢弃的加速索引，未命中时回扫 Hediff 并补回
+        /// 覆盖 QING_CloneDuration 与跨模组的 QING_EchoCloneDuration（同一 Comp 类型）。
+        /// </summary>
+        public static bool IsClone(Pawn pawn)
+        {
+            if (pawn == null)
+            {
+                return false;
+            }
+
+            // 快路径：索引命中
+            if (ClonePawnIDs.Contains(pawn.thingIDNumber))
+            {
+                return true;
+            }
+
+            // 自愈路径：索引被清空后，用持久化的分身 Hediff 重建
+            if (!HasCloneHediff(pawn))
+            {
+                return false;
+            }
+
+            ClonePawnIDs.Add(pawn.thingIDNumber);
+            return true;
+        }
+
+        /// <summary>
+        /// 扫描 Hediff 列表，判断是否存在「分身持续时间」组件。
+        /// 用 Comp 类型而非 defName 判定，跨模组的分身变体也能识别。
+        /// </summary>
+        private static bool HasCloneHediff(Pawn pawn)
+        {
+            var hediffs = pawn.health?.hediffSet?.hediffs;
+            if (hediffs == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                // TryGetComp 是 Verse.HediffUtility 的扩展方法（1.7 已核实），内部处理非 HediffWithComps 的情况
+                if (hediffs[i]?.TryGetComp<HediffComp_CloneDuration>() != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -258,7 +320,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] Failed to spawn clone: {ex}");
+                LogUtil.Error($"Failed to spawn clone: {ex}");
                 clone?.Destroy(DestroyMode.Vanish);
                 return false;
             }
@@ -291,7 +353,7 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        LogUtil.Warning("[QING_Traits] Failed to use Anomaly duplicator: " + ex.Message);
+                        LogUtil.Warning("Failed to use Anomaly duplicator: " + ex);
                     }
                 }
             }
@@ -665,7 +727,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Warning("[QING_Traits] Failed to wear apparel on clone: " + ex.Message);
+                    LogUtil.Warning("Failed to wear apparel on clone: " + ex);
                 }
             }
         }

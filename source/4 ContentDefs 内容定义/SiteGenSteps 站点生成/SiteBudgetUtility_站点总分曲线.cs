@@ -11,7 +11,7 @@ namespace QING_Traits
     /// 职责：只做「分数 → 规模」的换算，不碰任何生成流程。
     /// 所有魔法数字集中在这里，方便一次调平衡；调用方只管把分数递进来。
     /// </summary>
-    public static class QING_SiteBudgetUtility
+    internal static class QING_SiteBudgetUtility
     {
         // ── 炮塔 ──────────────────────────────────────────────
         /// <summary>

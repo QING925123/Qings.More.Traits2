@@ -15,7 +15,7 @@ namespace QING_Traits
     /// 
     /// 参考来源：Wolfein Race GFI Expand 模组的防御性编程模式
     /// </summary>
-    public static class PawnSafetyUtility
+    internal static class PawnSafetyUtility
     {
         #region HediffSet 安全访问
 

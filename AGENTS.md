@@ -12,7 +12,7 @@
 | 工坊 PublishedFileId | `3660313939` |
 | 内容版本 | 2.6 |
 | 作者 | 青茗 |
-| 项目根 | `C:\Users\22594\Documents\trae_projects\青的更多特性【More Traits】`（含 `.git`） |
+| 项目根 | `D:\Documents\trae_projects\青的更多特性【More Traits】`（含 `.git`） |
 | Mod 本体目录 | `<项目根>\MoreTraits` |
 | 部署目标 | `D:\SteamLibrary\steamapps\common\RimWorld\Mods\MoreTraits` |
 
@@ -20,7 +20,7 @@
 
 ## 2. 运行环境（实测）
 
-- RimWorld **1.7.4982 rev1280**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），程序集版本 1.7.9782.27799。
+- RimWorld **1.7.5021 rev1365**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9826.40963**（2026-11-27 构建）、`RimWorld.dll` **1.7.5021.1365**；`参考文档\gamedll_1.7\` 已于 2026-12-01 对齐到同版本，落后那份（1.7.9782.27799 / 2026-10-13）备份在 `参考文档\_gamedll_1.7_backup_20261013\`。
 - `RimWorld.runtimeconfig.json`：`tfm = net10.0`，`includedFrameworks = Microsoft.NETCore.App 10.0.13-waylithclr.dev` —— 1.7 用自研 **WaylithCLR**（基于 CoreCLR）取代 Mono。
 - **引擎真身：Unity 已被整个替换，不是 Unity 升版本。** 1.7 跑的是 Ludeon 自研的 **Waylith Engine**，底层取自 RocketWerkz 的 **Brutal** 框架（游戏根目录那堆 `Brutal.*.dll` 就是它）。官方口径：画面玩法不变，性能提升 2–4 倍，1500 mod 的加载从 14 分钟降到 6 分钟。
 - 图形栈：**纯 Vulkan**（`Brutal.Vulkan.dll` + `Brutal.Vma.dll`，无 D3D/GL 回退）+ **Slang** 着色器运行期编译（`slang-compiler.dll` 约 25 MB）；窗口走 GLFW（`Brutal.Glfw.dll`），字体走 FreeType，UI 走 ImGui。
@@ -36,7 +36,7 @@
 > 这一节的每一条都来自本机反编译实测，不是经验推测。写任何 1.7 新内容前先过一遍。
 
 **① `UnityStubs.dll` 是兼容壳，不是 Unity。**
-它只有 **930 个类型 / 4919 个方法 / 55 个命名空间**（0.92 MB），而 1.6 那一百多个 `UnityEngine.*Module.dll` 合计远大于此。IMGUI 面完整保留（`GUI` / `GUILayout` / `GUIStyle` / `GUIContent` / `GUISkin` / `GUILayoutUtility` 一个不少，**现有界面代码零改动**），还带着 `TMPro`、`Unity.Mathematics`、`Unity.Collections`、`Unity.Burst`、`Unity.Jobs`、`UnityEngine.InputSystem`、`UnityEngine.UIElements`、`UnityEngine.Video`。
+它只有 **948 个类型 / 5,075 个方法 / 55 个命名空间**（1,040,384 B ≈ 0.99 MB），而 1.6 那一百多个 `UnityEngine.*Module.dll` 合计远大于此。IMGUI 面完整保留（`GUI` / `GUILayout` / `GUIStyle` / `GUIContent` / `GUISkin` / `GUILayoutUtility` 一个不少，**现有界面代码零改动**），还带着 `TMPro`、`Unity.Mathematics`、`Unity.Collections`、`Unity.Burst`、`Unity.Jobs`、`UnityEngine.InputSystem`、`UnityEngine.UIElements`、`UnityEngine.Video`。
 实现方式是**接口转发**：`UnityStubs.Gui.IGuiBackend` 有 31 个抽象方法（`DrawText` / `DrawTexture` / `DrawPrimitives` / `PushScrollView` / `MeasureText` / `RegisterFont` …），由引擎侧 `GuiBackend` 实现，`UnityEngine.GUI.*` 只做参数整理。
 → **铁律：用任何 UnityEngine API 之前，先在 `stubs17` 上下文里查它存在。** 被裁掉的冷门 API（部分 `Physics` / `Terrain` / `AR` 等）会编译失败；1.6 老 DLL 跑到它们会 `MissingMethodException`。
 
@@ -59,7 +59,7 @@
 "WaylithClr.JitNoInlinePatchableIntoDynamicMethods": true,
 "WaylithClr.SkipAccessChecks": true
 ```
-`Assembly-CSharp` 的方法保持可补丁、且不会被内联进动态方法（Mono 时代「补丁被 JIT 内联吃掉」的老坑官方已处理）；`SkipAccessChecks` 让私有成员访问更宽松。`0Harmony.dll` 从 2.34 MB 升到 2.41 MB，补丁三件套（Prefix/Postfix/Transpiler）用法不变。
+`Assembly-CSharp` 的方法保持可补丁、且不会被内联进动态方法（Mono 时代「补丁被 JIT 内联吃掉」的老坑官方已处理）；`SkipAccessChecks` 让私有成员访问更宽松。1.7 的 `0Harmony.dll` 是 **2,027,008 B / Harmony 3.0.0.0-rc.7**（比 1.6 的 2,485,248 B 反而更小），而且**游戏根目录没有这份 DLL**——它来自 `brrainz.harmony`（workshop `2009463077`）的 `1.7\Assemblies\`，运行时日志实测 `Harmony Mod v3.0.4.0; Harmony library v3.0.0.0-rc.7`。补丁三件套（Prefix/Postfix/Transpiler）用法不变，但 **rc.7 起无参 `Harmony.PatchAll()` 已标 Obsolete**，必须显式传程序集：`harmony.PatchAll(typeof(SomeType).Assembly)`。
 
 **④ 渲染天花板很低，特效别指望引擎给。**
 默认 frag 无光照、无 HDR、无法线、无 emissive；全屏后处理**只有一个 `saturation` uniform**；**没有抗锯齿**（引擎注释明说 stock 从不挂）。
@@ -73,6 +73,55 @@
 → **若哪天必须重编 1.6，要先把 `LangVersion` 改回 12.0**，否则 C# 13/14 语法编不过。
 
 **⑥ 新增内容仍然只写 `1.7\`，`1.6\` 只读。**
+
+**⑦ 富文本标签（`<color>` / `<b>` 等）在 1.7 会被「隐式转换」静默剥掉 —— 补丁里追加文字时必须显式 `ToString()`。**
+`Verse.TaggedString` 在 1.7 改了隐式转换的行为（1.6 是直接返回 `RawText`）：
+
+```csharp
+public static implicit operator string(TaggedString ts) => ts.RawText.StripTags();  // 1.7 新增 StripTags
+public string ToString() => RawText;                                               // 只有 ToString 保留标签
+public static TaggedString op_Addition(string t1, TaggedString t2);                // 存在，是陷阱入口
+```
+
+`"KEY".Translate()` / `.AsTipTitle()` 之外，凡返回 `TaggedString` 的 API 一旦被当成 `string` 用，标签就没了。**唯一会「连累整串」的写法是 `string + TaggedString` 再赋回 `string`**：
+
+```csharp
+// ✗ 致命：op_Addition 先产出 TaggedString，再 op_Implicit → StripTags()，
+//   把 __result 里【原有的】<color> 也一并剥掉（不只是新加的那行）
+__result += "\n\n" + "QING_XXX_Tip".Translate(pawn.LabelShortCap);
+// ✓ 正确：先落到 string，再拼接，不触发隐式转换
+__result += "\n\n" + "QING_XXX_Tip".Translate(pawn.LabelShortCap).ToString();
+```
+
+**安全名单（不必改）**：`sb.Append/AppendLine(string)`、`string + string`、插值 `$"…{x.Translate()}…"`（走 `ToString()`）、`.Colorize(Color)` 与 `.AsTipTitle()`（两者返回 `string`，内部用 `Resolve()`/`RawText` 拼，标签完好）、`x = "KEY".Translate()` 后单独 `Append`。这些最多只影响自己那一段，不会伤及已有标签。
+
+→ 排查口诀：**看到 `+=` 右边是 `.Translate()` / `.AsTipTitle()` 以外返回 `TaggedString` 的表达式，就补 `.ToString()`**。2026-11 的「记仇」tip 全灰就是这一条（详见 `source\0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_记仇_恩怨系统.cs` 里 `Trait_TipString_EnmityPatch` 的 `<remarks>`）。
+→ 顺带：1.7 的 `Player.log` 在 `<AppData>\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`（首行 `=== Waylith log ===`），**不是** 1.6 时代的父目录根下。
+
+**⑧ 原版 stat 缓存是「写无条件、读看间隔」—— 我们的 StatPart 传 `-1` 是刻意选择，不是疏漏。**
+
+`RimWorld.StatWorker` 上有两层缓存（qing17 实测，`SetCacheability` + `GetValue`）：
+
+```csharp
+// 只有 StatDef.cacheable == true 才创建临时缓存表
+public void SetCacheability(bool immutable) {
+    immutableStatCache = immutable ? new ConcurrentDictionary<Thing, float>() : null;
+    if (stat.cacheable) temporaryStatCache = new Dictionary<Thing, StatCacheEntry>();
+}
+
+// GetValue(Thing thing, bool applyPostProcess = true, int cacheStaleAfterTicks = -1)
+if (cacheStaleAfterTicks != -1 && temporaryStatCache != null && …) return 缓存值;  // 读：间隔必须≠-1
+float value = GetValue(StatRequest.For(thing));
+if (temporaryStatCache != null) { 写入 (value, TicksGame); }                        // 写：只要 cacheable
+```
+
+三条推论：
+
+- `cacheable` 是 **XML 字段**，运行期改无效（`SetCacheability` 只在 Def 加载期跑一次）。要开只能 XML 补丁，且必须配 `[not(cacheable)]` 才幂等。
+- **传 `-1` 只写不读**。原版 `Pawn.GetStatValue(def, applyPostProcess)` 的默认值就是 `-1`，所以「只把 cacheable 打开」几乎没有收益 —— 读写要成对改，这正是缓存类优化 mod 还要额外写 Prefix 把 `-1` 换成具体间隔的原因。
+- 我们的 `source\4 ContentDefs 内容定义\StatParts 统计部件\StatPart_FactorFromHolder_持有者因子.cs` 与同目录 `StatPart_OffsetFromHolder_持有者偏移.cs` 在 `TransformValue` 里写 `pawn.GetStatValue(statDef, true, -1)`，**是刻意为之**：StatPart 必须反映「此刻」的特性与装备状态，任何过期读都会让特性增减的后效滞后。不要为了省几次计算擅自改成正数。
+
+→ **兼容边界**：玩家若同时装了拉长 stat 缓存间隔的优化 mod（如 Yet another Optimizer 给 `MoveSpeed` 用 20 tick、`GlobalLearningFactor` / `MentalBreakThreshold` 用 120 tick），我们的特性变更到属性生效之间最多滞后 **0.3~2 秒**。这是可接受的表现延迟，**不是 bug**；收到「特性加了属性没变」的报障，先查对方 mod 的 stat 缓存设置，再怀疑我们自己的缓存体系（`source\3 TraitSystem 特性系统\Caches 缓存\`）。
 
 ## 2.6 选型梯度：新内容走哪一档
 
@@ -139,13 +188,20 @@ MoreTraits\
 - **翻译 key 前缀也是 `QING_`**，格式 `QING_<Feature>_<Element>`；中英各一份，分别放 `MoreTraits\Languages\ChineseSimplified (简体中文)\Keyed\` 与 `MoreTraits\Languages\English\`（**根目录共享，不放版本目录**）。
 - **文件名**沿用「英文名_中文说明」：`TraitWorkerBase_工作器基类.cs`、`HediffComp_Shield_护盾系统.cs`。
 
+**新增特性必须过三关**（漏了游戏不报错，只会悄悄掉色、掉标签、没心情）
+
+- **定档** → `MoreTraits\1.7\Defs\TraitRarity\Qing_TraitRarity.xml` 对应档位加一行，或在特性自身挂 `TraitRarityExtension`（二选一，别双写）。
+- **打标** → `MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml` 的 `<traitDefNames>` 里加一行（至少 1 个、建议 1~3 个；工业/阅历必须显式判定）。
+- **心情线** → 有情绪指向的才写 `ThoughtDef` + `requiredTraits`，纯能力型不需要。
+- 判定标准（机制优先的六档标尺、九标签语义、心情预算红线）全在 `.dsh\skills\trait-balance\SKILL.md`，本文件不复制。
+
 **Harmony**
 
 - 用 `HarmonyPatch` 特性明确标注目标方法；改前先确认目标上是否已有补丁，能合并就合并，不要重复挂钩（细则见 `.dsh\skills\harmony-patch\SKILL.md`）。
 
 ## 6. C# 工程
 
-- 工程文件 `source\QING_Traits.csproj`：SDK 风格，`TargetFramework=net10.0`，`LangVersion=14.0`（C# 14；2026-10 从 12.0 提升，前提是 1.6 分支不再重编），`AssemblyName/RootNamespace=QING_Traits`，`GenerateAssemblyInfo=false`，`AppendTargetFrameworkToOutputPath=false`（→ 产物固定在 `source\bin\Release\QING_Traits.dll`），`DebugType=none` / `DebugSymbols=false`。
+- 工程文件 `source\QING_Traits.csproj`：SDK 风格，`TargetFramework=net10.0`，`LangVersion=14.0`（C# 14；2026-10 从 12.0 提升，前提是 1.6 分支不再重编），`AssemblyName/RootNamespace=QING_Traits`，`GenerateAssemblyInfo=false`，`AppendTargetFrameworkToOutputPath=false`（→ 产物固定在 `source\bin\Release\QING_Traits.dll`），`DebugType=none` / `DebugSymbols=false`，`Nullable=annotations`（2026-11 加入，见下方「可空性」条）。
 - **`EnableDefaultCompileItems=false`：每个 `.cs` 必须显式写在 csproj 的 `<Compile Include>` 里。** 漏登记不会报错，只是你的代码没参与编译——这是本项目最隐蔽的坑。
 - 5 个 `<Reference>`（全 `Private=False`），HintPath 均指向 `..\参考文档\gamedll_1.7\`：`Assembly-CSharp.dll`、`UnityStubs.dll`、`0Harmony.dll`、`RimWorld.dll`、`Waylith.dll`。
   - 1.7 已移除 `Assembly-CSharp-firstpass.dll`，本工程不再引用。
@@ -154,15 +210,41 @@ MoreTraits\
   - 目录里还有第 6 个文件 `Waylith.UnityCompat.dll`，**未被引用**。
 - 1.6 时代的 net472 工程完整备份：`source\QING_Traits.csproj.net472.bak`。
 - 源码分层：`source\0 Framework 框架` / `1 Utils 工具` / `2 GameComponents 游戏组件` / `3 TraitSystem 特性系统` / `4 ContentDefs 内容定义` / `5 UI 界面` / `6 Bootstrap 启动`。
-- 编译基线：**`0 个警告` + `0 个错误`**（2026-10 实测）。历史上那 2 个 `CS8600` 已在 `source\0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs:1088` 用 `!` 抑制（net10.0 给 `Type.GetMethod` 标了可空返回），现已不再出现。
+- **可访问性默认 `internal`（2026-11 起）**：新写的类型除非命中下面三类，一律 `internal`，不要习惯性 `public`。2026-11 已把 158 个类型改成 `internal`，public 占比从 752/840（89.5%）降到 594/840（70.7%）。
+  - ①**被 XML 引用的 Def 体系类型**必须 `public`：`CompProperties_*` / `HediffCompProperties_*` / `ThoughtWorker_*` / `ModExtension_*` / `QuestNode_*` / `Building_*` / `Hediff_*` / `QING_*Def` 等约 209 个。RimWorld 靠 `GenTypes.GetTypeInAnyAssembly` + `Activator.CreateInstance` 反射实例化，`internal` 会让它找不到类型（日志报 `Could not find type`，整个 Def 静默丢失）。
+  - ②**`[DefOf]` 静态类**必须 `public`：`QING_TraitsDefOf` 的 47 个字段由 `[DefOf]` 反射赋值，编译器看不见这条写入路径，改 `internal` 后 47 个字段全报 **CS0649（从未赋值）**——这不是可见性问题，是赋值分析的盲区；原版 `ThingDefOf` 同样是 public。
+  - ③**XML 里以全限定名写死的类型**（`<letterClass>QING_Traits.EventSystem.QING_EventTraitLetter</letterClass>`、`<QING_Traits.EventSystem.QING_EventDef>`）也跟着 ①走，且**改名/挪命名空间时必须同步改 XML**。
+  - 其余（纯工具类、`*_Patch` 补丁类、`internal` 枚举/结构体、辅助嵌套类）一律 `internal`。可行性依据：`PatchRegistry_补丁注册中心.cs:364` 与 `PatchOwnershipAuditor_补丁归属审计器.cs:119` 都用 `assembly.GetTypes()`（含 non-public）；`PatchAssembler_补丁装配器.cs:164-169` 走 `harmony.CreateClassProcessor(type).Patch()`，反射调用不校验类型可见性——所以 `internal` 的 `[HarmonyPatch]` 类照样被装配。
+  - 例外提醒：`Compatibility_兼容性.cs` 的 `Qing_PatchManager` 是**对外兼容门面**，整体保持 `public`，不要顺手改。
+- **可空性上下文 = `annotations`（2026-11 起）**：csproj 设 `<Nullable>annotations</Nullable>`，含义是「启用可空注解、不产出可空性警告」，csc 实际收到 `/nullable:annotations`（MSBuild `-v:diag` 实测确认）。为什么不用 `enable`：实测 `-p:Nullable=enable` 会炸 **1448 条警告**（CS8618 548 / CS8600 265 / CS8603 258 / CS8625 171 / CS8604 64 / CS8601 54 / CS8602 49 / CS8619 30 / CS8605 8 / CS8620 1），其中 CS8618 的主体是 RimWorld 注入式字段（TraitDef / HediffDef / ThingComp / Scribe 反序列化字段），正解是 `= null!;` 承认契约，而不是改成 `string?` 让所有使用点被迫补 `!`。
+  - **天花板很低，别指望它兜空引用**：1.7 的 `Assembly-CSharp` 经 DecompilerServer 检索**不含** `NullableContextAttribute`，原版 API 流入的引用一律被视为非空，编译器不会替我们检查 `pawn.story` / `hediff.def` 这类值。可空性只能保护「我们自己声明并赋值的变量」。
+  - 演进方向：新增文件首行写 `#nullable enable`（先例：`source\0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs`、`Patches 补丁集\Patch_技能描述.cs`、`Compatibility 兼容性\Compatibility_兼容性.cs`）；纯自研模型类（`TraitRewardDefs_通用奖励定义.cs`、`ConditionCheckContext_条件检测上下文.cs`、`BookPage_页面定义.cs`）可逐个 enable；RimWorld 继承类（Def / Comp / GameComponent / Patch）保持 annotations，**不要**强行 enable。
+- 编译基线：**`0 个警告` + `0 个错误`**（2026-10 实测，2026-11 加 `Nullable=annotations` 后复测仍为 0）。注意这个 0 的性质：它是 **`annotations` 模式下的 0**（不检查可空性），不是 `enable` 下的 0 —— 报「编译零警告」时不要含糊成后者。历史上那 2 个 `CS8600` 已在 `source\0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs:1088` 用 `!` 抑制（net10.0 给 `Type.GetMethod` 标了可空返回），现已不再出现。
 
 ## 7. API 查询途径
 
 | 目标 | 用什么 | 注意 |
 |---|---|---|
-| 1.7 原版 API（权威） | **DecompilerServer**（MCP，别名 `decompilerserver`） | 服务启动时**不含任何上下文**：先 `load_assembly` 指向 `<项目根>\参考文档\gamedll_1.7\Assembly-CSharp.dll`，自带 `contextAlias`（如 `qing17`）并 `makeCurrent: true`。加载后约 1.6 万个类型可用 |
+| 1.7 原版 API（权威） | **DecompilerServer**（MCP，别名 `decompilerserver`） | 服务启动时**不含任何上下文**：先 `load_assembly` 指向 `<项目根>\参考文档\gamedll_1.7\Assembly-CSharp.dll`，自带 `contextAlias`（如 `qing17`）并 `makeCurrent: true`。加载后 16,225 个类型 / 77,435 个方法可用（MVID `f0128cc1b67646e4b20933a388107581`） |
 | 1.6 行为对照 | **rimsage**（MCP） | 其源码是 1.6 时代（`AssemblyVersion("1.6.9655.19392")`），查到的 API **必须标注"这是 1.6"**，不能直接当 1.7 事实 |
 | 本机已注册的 MCP | `json-rimsage`（https://mcp.rimsage.com/mcp）、`custom-decompilerserver`（本地 stdio） | 项目 `.vscode\mcp.json` 是空的 `{"inputs":[],"servers":{}}`，两个 MCP 都在全局连接，**不需要在项目里声明** |
+
+### 参考 DLL 与游戏版本必须对齐
+
+`参考文档\gamedll_1.7\` 是编译引用源。它一旦落后于游戏本体，会冒出三类幽灵问题：反编译看不到某个方法、报错栈的 IL 偏移/token 对不上、新版本才有的 Obsolete 警告看不到。2026-12 就踩过：参考文档停在 2026-10-13 那份，导致 `RimWorld.Trait.TipString` 的 token 差 0x29，白查了半天。
+
+**同步步骤**：先把旧文件整体备份到 `参考文档\_gamedll_1.7_backup_<旧日期>\`，再覆盖；然后 `unload` 旧的 DecompilerServer 上下文、重新 `load_assembly` 记下新 MVID / 类型数；最后 `dotnet build -t:Rebuild` 全量重建（增量编译会漏掉新 DLL 引入的 Obsolete 警告，如 rc.7 的 CS0618）；拿报错栈里的 token 与新上下文对账，能对上就说明参考与运行时一致。
+
+| 文件 | 来源 | 2026-12-01 基线 |
+|---|---|---|
+| `Assembly-CSharp.dll` | 游戏根目录 | 15,648,256 B，v1.7.9826.40963 |
+| `UnityStubs.dll` | 游戏根目录 | 1,040,384 B |
+| `RimWorld.dll` | 游戏根目录 | 309,760 B，v1.7.5021.1365 |
+| `Waylith.dll` | 游戏根目录 | 1,804,800 B |
+| `Waylith.UnityCompat.dll` | 游戏根目录 | 62,976 B（工程未引用） |
+| `0Harmony.dll` | **`brrainz.harmony` mod**：`<Steam>\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\` | 2,027,008 B，v3.0.0.0-rc.7 |
+
+注意 `0Harmony.dll` **不在游戏根目录**，也不是随便哪个汉化 mod 里附带的那份（历史上误用过 `3810048899` 附带的 rc.2）。
 
 ## 8. 常用命令
 
@@ -178,9 +260,14 @@ powershell -NoProfile -File .\deploy.ps1 -SkipBuild        # 只同步，不重�
 # 翻译：先铺键（1.7 要显式传 DefsRoot），再回填
 powershell -NoProfile -File .\tools\Export-DefInjections.ps1 -DefsRoot .\MoreTraits\1.7\Defs -WhatIf
 powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -WhatIf
+
+# 特性登记体检（只读，默认只警告不阻断）：稀有度定档 / 分类标签 / 心情线 / 稀有度表头计数
+powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1
+powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Detail   # 完整列出「无心情线」的特性
+powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未定档 / 未打标时退出码 1
 ```
 
-注意：`tools\*.ps1` 两个脚本的**默认路径参数仍写着 `\1.6\`**（历史遗留），1.7 下使用要显式传参。它们的注释示例里出现的 `pwsh` 同样是遗留写法。
+注意：`tools\*.ps1` 两个翻译脚本的**默认路径参数仍写着 `\1.6\`**（历史遗留），1.7 下使用要显式传参。它们的注释示例里出现的 `pwsh` 同样是遗留写法。`Check-TraitRegistry.ps1` 不存在这个问题：它默认从脚本位置推导 `..\MoreTraits\1.7`，也可用 `-ModRoot` 显式指定。
 
 ## 9. 开发纪律
 
@@ -199,6 +286,7 @@ powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\to
 |---|---|
 | `rimworld-mod-101` | 开工前、不确定东西放哪 |
 | `add-a-trait` | 加/改特性 |
+| `trait-balance` | **新增特性必看**：定档 / 打标签 / 心情线 |
 | `harmony-patch` | 改原版行为、写补丁 |
 | `def-xml` | 写 Def / PatchOperation / xpath |
 | `translation-pipeline` | 中英翻译、DefInjected、BOM |
@@ -230,6 +318,6 @@ powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\to
 | `已归档\` | 已废弃的旧实现 |
 | `策划案\` | 需求与设计文档，可能过时，**主人当场说的优先级最高** |
 | `TraeSkill\` | Trae 技能与使用指南 |
-| `tools\` | 翻译导出 / 套用脚本（`Export-DefInjections.ps1`、`Apply-Translations.ps1`） |
+| `tools\` | 翻译导出 / 套用脚本（`Export-DefInjections.ps1`、`Apply-Translations.ps1`）、特性登记体检（`Check-TraitRegistry.ps1`，开关 `-Detail` / `-Fail` / `-ModRoot`） |
 
 `参考文档\` 与 `可学习mod\` 不进版本库（`.gitignore` 已忽略），`source\bin`、`source\obj` 同样忽略。

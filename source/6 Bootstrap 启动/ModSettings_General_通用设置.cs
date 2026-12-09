@@ -103,7 +103,61 @@ namespace QING_Traits
                 y += GeneralBlockAgeBased(0f, y, width, draw);
             }
 
+            // 仅开发者模式可见：正式玩家不渲染，也不占高度（高度是现算的，
+            // 不会像旧的 curY += 魔法值那样凭空多出空白）
+            if (Prefs.DevMode)
+            {
+                y += GeneralBlockPerfDebug(0f, y, width, draw);
+            }
+
             return y;
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // 分组 6：性能采样（仅开发者模式可见）
+        // ═══════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// 性能采样面板 —— 把 <see cref="TraitPerfTimer"/> 的累计结果读出来。
+        ///
+        /// 为什么要自己搭：1.7 自带帧 profiler，但没有任何导出入口，
+        /// 也没法按「本 mod 的某个方法」切片。这里不追求全局剖析，
+        /// 只回答一个问题：「我们自己的 tick 分发到底花了多少」。
+        ///
+        /// 两个按钮：
+        /// - 「输出采样到日志」：按总耗时降序打到 Player.log，不清零；
+        /// - 「清空采样」：清零后重新累积，用于「改前 / 改后」对照。
+        /// </summary>
+        private float GeneralBlockPerfDebug(float x, float y, float width, bool draw)
+        {
+            const int rowCount = 2;
+            float panelH = QingUI.CardHeight(rowCount, QingTheme.RowH, QingTheme.GapS);
+            float totalH = QingTheme.TitleH + QingTheme.GapXS + panelH + QingTheme.SectionGap;
+
+            if (!draw) return totalH;
+
+            QingUI.SectionHeader(new Rect(x, y, width, QingTheme.TitleH),
+                "QING_Settings_PerfDebug_Title".Translate());
+
+            Rect panel = new(x, y + QingTheme.TitleH + QingTheme.GapXS, width, panelH);
+            QingUI.Card(panel, out Rect inner);
+
+            float rowY = inner.y;
+
+            if (Widgets.ButtonText(new Rect(inner.x, rowY, inner.width, QingTheme.RowH),
+                    "QING_Settings_PerfDump".Translate()))
+            {
+                TraitPerfTimer.DumpToLog();
+            }
+            rowY += QingTheme.RowH + QingTheme.GapS;
+
+            if (Widgets.ButtonText(new Rect(inner.x, rowY, inner.width, QingTheme.RowH),
+                    "QING_Settings_PerfReset".Translate()))
+            {
+                TraitPerfTimer.Reset();
+            }
+
+            return totalH;
         }
 
         // ═══════════════════════════════════════════════════════════

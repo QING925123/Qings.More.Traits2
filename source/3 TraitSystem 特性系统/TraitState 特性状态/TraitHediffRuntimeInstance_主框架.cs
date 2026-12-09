@@ -225,7 +225,7 @@ namespace QING_Traits
                     if (worldPawn != null) return worldPawn;
                 }
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             // 如果世界Pawn中找不到，尝试在所有地图中查找
             try
@@ -241,7 +241,7 @@ namespace QING_Traits
                     }
                 }
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             return null;
         }

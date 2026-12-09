@@ -168,7 +168,7 @@ namespace QING_Traits
 
                 if (traits.Count == 0)
                 {
-                    LogUtil.Warning($"[QING_Traits] 特性突变剂候选为空：池 {poolKey} 中没有可用特性（可能被池筛选器排除，或池在设置里被关闭）");
+                    LogUtil.Warning($"特性突变剂候选为空：池 {poolKey} 中没有可用特性（可能被池筛选器排除，或池在设置里被关闭）");
                 }
                 return;
             }
@@ -241,7 +241,8 @@ namespace QING_Traits
             if (Traits.Count == 0) return null;
 
             StringBuilder sb = new();
-            sb.Append("\n<b>" + "QING_Inspector_MutatePotentialTitle".Translate() + "</b>");
+            // 1.7 陷阱：Translate() 是 TaggedString，参与 string 拼接会被 op_Implicit 剥标签（<b> 丢失）
+            sb.Append("\n<b>" + "QING_Inspector_MutatePotentialTitle".Translate().ToString() + "</b>");
 
             foreach (var t in Traits)
             {
@@ -412,12 +413,12 @@ namespace QING_Traits
                 }
                 else
                 {
-                    LogUtil.Warning("[QING_Traits] Could not find Thing.CanStackWith method to patch.");
+                    LogUtil.Warning("Could not find Thing.CanStackWith method to patch.");
                 }
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] Failed to apply TraitMutationAgent stacking patch: {ex.Message}");
+                LogUtil.Error($"Failed to apply TraitMutationAgent stacking patch: {ex}");
             }
         }
 

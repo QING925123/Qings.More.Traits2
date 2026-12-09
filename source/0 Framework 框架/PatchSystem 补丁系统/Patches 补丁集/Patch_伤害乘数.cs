@@ -5,7 +5,7 @@ using Verse;
 namespace QING_Traits.Patches
 {
     [StaticConstructorOnStartup]
-    public static class Patch_伤害乘数
+    internal static class Patch_伤害乘数
     {
         static Patch_伤害乘数()
         {

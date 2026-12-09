@@ -9,4 +9,29 @@
   -->
   <QING_StatsReport_FactorFromHolder>持有者因子：x{0}</QING_StatsReport_FactorFromHolder>
 
+  <!-- ==================== 属性面板：持有者偏移说明 ==================== -->
+  <!--
+    使用位置：source/StatParts/StatPart_OffsetFromHolder_持有者偏移.cs
+              ExplanationPart 的兜底文案（遍历特性未找到具体提供者时显示）
+    占位符：{0} = 从持有者身上读取到的偏移值（例：+2）
+  -->
+  <QING_StatsReport_OffsetFromHolder>持有者偏移：{0}</QING_StatsReport_OffsetFromHolder>
+
+  <!-- ==================== 属性面板：原版 StatDef 挂接说明 ==================== -->
+  <!--
+    使用位置：MoreTraits/1.7/Patches/Qing_StatPatches.xml
+    作用：StatPart_FactorFromHolder / StatPart_OffsetFromHolder 的兜底文案。
+    当加成能从特性当前档位数据溯源时，面板优先显示「特性名: x120%」；
+    这组文案只在加成来自 Hediff / ModExtension / 代码写入、扫不到特性提供者时出现。
+    占位符：{0} = 实际生效的因子百分比或偏移值
+  -->
+  <QING_StatExplain_WeaponRange>由角色特性提供的射程修正：x{0}</QING_StatExplain_WeaponRange>
+  <QING_StatExplain_RangeArmorPen>由角色特性提供的远程穿甲修正：x{0}</QING_StatExplain_RangeArmorPen>
+  <QING_StatExplain_MeleeArmorPen>由角色特性提供的近战穿甲修正：x{0}</QING_StatExplain_MeleeArmorPen>
+  <QING_StatExplain_RangedDamage>由角色特性提供的远程伤害修正：x{0}</QING_StatExplain_RangedDamage>
+  <QING_StatExplain_ShieldEnergyFactor>由角色特性提供的护盾能量修正：x{0}</QING_StatExplain_ShieldEnergyFactor>
+  <QING_StatExplain_ShieldEnergyOffset>由角色特性提供的护盾能量修正：{0}</QING_StatExplain_ShieldEnergyOffset>
+  <QING_StatExplain_JumpRangeFactor>由角色特性提供的跳跃距离修正：x{0}</QING_StatExplain_JumpRangeFactor>
+  <QING_StatExplain_JumpRangeOffset>由角色特性提供的跳跃距离修正：{0}</QING_StatExplain_JumpRangeOffset>
+
 </LanguageData>

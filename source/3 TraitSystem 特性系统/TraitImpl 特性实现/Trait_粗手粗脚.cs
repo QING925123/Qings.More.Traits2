@@ -24,7 +24,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch]
     [QingPatchOwner("Trait")]
-    public static class 粗手粗脚效果补丁
+    internal static class 粗手粗脚效果补丁
     {
         // 翻译键
         private static readonly string RepairFailReturnMaterialKey = "QING.CSCJ.RepairFailReturnMaterial";
@@ -175,7 +175,7 @@ namespace QING_Traits
     /// </summary>
     [HarmonyPatch(typeof(CompBreakdownable), nameof(CompBreakdownable.Notify_Repaired))]
     [QingPatchOwner("Trait")]
-    public static class 粗手粗脚返还记录清除补丁
+    internal static class 粗手粗脚返还记录清除补丁
     {
         /// <summary>
         /// 后置补丁：建筑修复完成 → 清除该建筑的返还记录

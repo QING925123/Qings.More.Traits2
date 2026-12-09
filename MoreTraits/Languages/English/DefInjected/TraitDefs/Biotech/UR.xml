@@ -6,8 +6,8 @@
 	     值仍是中文 = 尚未翻译的占位；「EN:」注释里是 Def XML 的中文原文，仅供对照。
 	     =================================================================== -->
 
-	<!-- EN: 通过对“外来者”集体基因实验室的深入解析，{PAWN_nameDef}成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这并非简单的腐蚀，而是某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n‹color=#00FF00› - 「命中」附加“酸蚀”效果‹/color› -->
-	<QING_JMZS.degreeDatas.0.description>Through deep analysis of the "Outsider" collective's gene laboratory, {PAWN_nameDef} successfully internalized and fused a gene granting a unique "acid erosion" ability. This is no simple corrosion, but a self-replicating reactive catalytic enzyme - it spreads silently between metal lattices and seeks out cracks in the cell walls of organic tissue. Armour develops honeycomb pitting within seconds, and wounds in living tissue fester on and on.\n\n&lt;color=#00FF00&gt; - "Hits" apply an "acid erosion" effect&lt;/color&gt;</QING_JMZS.degreeDatas.0.description>
+	<!-- EN: 通过对“外来者”集体基因实验室的深入解析，{PAWN_nameDef}成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这种特殊的融合变异具有某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n‹color=#00FF00› - 「命中」附加“酸蚀”效果‹/color› -->
+	<QING_JMZS.degreeDatas.0.description>Through deep analysis of the "Outsider" collective's gene laboratory, {PAWN_nameDef} successfully internalized and fused a gene that grants a special "acid erosion" ability. This fused mutation carries an active catalytic enzyme with self-replicating capacity — it spreads silently between metal lattices and seeks out cracks in the cell walls of organic tissue. Armour develops honeycomb pitting within seconds, and wounds in living tissue fester without end.\n\n&lt;color=#00FF00&gt; - "Hits" apply an "acid erosion" effect&lt;/color&gt;</QING_JMZS.degreeDatas.0.description>
 	<!-- EN: 寂灭之蚀 -->
 	<QING_JMZS.degreeDatas.0.label>Entropic Etching</QING_JMZS.degreeDatas.0.label>
 	<!-- EN: 殖民地的成员因为"{PAWN}"的到来感到不安 -->

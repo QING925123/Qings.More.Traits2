@@ -142,8 +142,8 @@
 	<QING_QXH.degreeDatas.0.description>{PAWN_nameDef} cannot stay neutral about anything. Either ecstasy or despair - {PAWN_possessive} moods swing forever between the two extremes.\n\n&lt;color=#00FF00&gt; - All mood effects doubled&lt;/color&gt;</QING_QXH.degreeDatas.0.description>
 	<!-- EN: 情绪化 -->
 	<QING_QXH.degreeDatas.0.label>Emotional</QING_QXH.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}的皮肤比常人更加坚韧。刀割留下浅痕，箭射难以入肉。不是铁，不是石，只是……天生的厚实。 -->
-	<QING_RF.degreeDatas.0.description>{PAWN_nameDef}'s skin is tougher than most. A blade leaves a shallow mark, an arrow struggles to bite. Not iron, not stone - just... naturally thick.</QING_RF.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的皮肤比常人更加坚韧，哪怕是刀割，还是射箭都只能在{PAWN_possessive}身上留下浅痕。 -->
+	<QING_RF.degreeDatas.0.description>{PAWN_nameDef}'s skin is tougher than most; a blade cut or an arrow strike can only leave a shallow mark on {PAWN_objective}.</QING_RF.degreeDatas.0.description>
 	<!-- EN: 韧肤 -->
 	<QING_RF.degreeDatas.0.label>Tough Skin</QING_RF.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}享受与他人交谈互动的时光。{PAWN_pronoun}乐于主动开启对话、分享琐事，也能敏锐地感知对方的情绪并给予回应。即便在沉闷的殖民地日常中，{PAWN_pronoun}的存在也总能带来一些轻松的声音。\n\n‹color=#00FF00› - 闲下来时会频繁进行社交互动，并放大所有社交影响‹/color› -->
@@ -213,8 +213,8 @@
 	<QING_XSS.degreeDatas.0.description>{PAWN_nameDef} was born knowing how to deal with animals. A fierce bear, a cunning fox, a loyal dog - all turn docile before {PAWN_pronoun}. The beasts seem to sense it: this one can be trusted.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond": Nature Spirit&lt;/color&gt;</QING_XSS.degreeDatas.0.description>
 	<!-- EN: 驯兽师 -->
 	<QING_XSS.degreeDatas.0.label>Beast Tamer</QING_XSS.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。在{PAWN_possessive}看来，这不是放纵，是一种生理需求——就像饿了要吃饭，渴了要喝水。\n\n‹color=#00FF00› - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）‹/color› -->
-	<QING_XY.degreeDatas.0.description>{PAWN_nameDef}'s desire is a well that can never be filled. {PAWN_pronoun} needs frequent intimacy to stay balanced; too long alone makes {PAWN_pronoun} restless, irritable and unable to concentrate. To {PAWN_possessive} mind this is no indulgence but a physiological need - hungry, you eat; thirsty, you drink.\n\n&lt;color=#00FF00&gt; - Romances and breakups at triple frequency, shorter lovin' cooldown\n - On a double bed, may be intimate with anyone sharing it (not limited to lovers)&lt;/color&gt;</QING_XY.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}的欲望像一口永远填不满的井。{PAWN_pronoun}需要频繁的亲密接触来维持心理平衡，独处太久会让{PAWN_pronoun}变得焦躁、易怒、无法专注。这份躁动让{PAWN_pronoun}精力充沛、魅力十足，但同时也让{PAWN_pronoun}在漫长的独处中备受煎熬。\n\n‹color=#00FF00› - 以三倍频率频繁求爱和分手，做爱冷却缩短\n - 双人床上可与同床的任何人亲密（不限于恋爱关系）‹/color› -->
+	<QING_XY.degreeDatas.0.description>{PAWN_nameDef}'s desire is like a well that can never be filled. {PAWN_pronoun} needs frequent intimacy to maintain mental balance; too long alone makes {PAWN_pronoun} restless, irritable and unable to focus. This restlessness leaves {PAWN_pronoun} energetic and full of charm, but it also makes long stretches of solitude a torment.\n\n&lt;color=#00FF00&gt; - Romances and breakups at triple frequency, shorter lovin' cooldown\n - On a double bed, may be intimate with anyone sharing it (not limited to lovers)&lt;/color&gt;</QING_XY.degreeDatas.0.description>
 	<!-- EN: 性瘾 -->
 	<QING_XY.degreeDatas.0.label>Hypersexual</QING_XY.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}把每一寸农田都当作花园来打理。除草、施肥、浇水——每一个环节都一丝不苟。{PAWN_possessive}的田地里，连杂草都长得比别人家的庄稼精神。\n\n‹color=#00FF00›【状态】\n - 「羁绊」自然之灵‹/color› -->

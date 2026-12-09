@@ -442,8 +442,9 @@ namespace QING_Traits.ConditionCheckers
                         return true;
                 }
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 // 如果记录不存在或出错，静默失败
             }
 

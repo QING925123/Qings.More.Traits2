@@ -113,7 +113,7 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    LogUtil.Error($"[QING_Traits] 热心肠特性发生错误: {ex.Message}\n{ex.StackTrace}");
+                    LogUtil.Error($"热心肠特性发生错误: {ex}");
                 }
             }
 

@@ -131,7 +131,7 @@ namespace QING_Traits
                     return fromPool[0];
                 }
 
-                LogUtil.Warning($"[QING_Traits] 特性提纯剂候选为空：池 {poolKey} 中没有可用特性（池可能被筛空或在设置里被关闭）");
+                LogUtil.Warning($"特性提纯剂候选为空：池 {poolKey} 中没有可用特性（池可能被筛空或在设置里被关闭）");
                 return null;
             }
 
@@ -140,7 +140,7 @@ namespace QING_Traits
 
             if (candidates.Count == 0)
             {
-                LogUtil.Warning("[QING_Traits] 特性提纯剂生成失败：未找到R级特性候选");
+                LogUtil.Warning("特性提纯剂生成失败：未找到R级特性候选");
                 return null;
             }
 
@@ -199,7 +199,7 @@ namespace QING_Traits
                 historical: true
             );
 
-            LogUtil.Message("[QING_Traits] 特性提纯剂使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
+            LogUtil.Message("特性提纯剂使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         private void SyncSkillGains(Pawn target, Trait trait)

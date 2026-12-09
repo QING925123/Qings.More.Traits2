@@ -271,7 +271,7 @@ namespace QING_Traits
             }
             catch (System.Exception ex)
             {
-                LogUtil.Error($"创建特性征召连接线失败: {ex.Message}");
+                LogUtil.Error($"创建特性征召连接线失败: {ex}");
             }
         }
 

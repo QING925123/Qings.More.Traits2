@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -11,7 +11,7 @@ namespace QING_Traits.Patches
     /// 用于支持冒险家类特性的任务心情系统
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_QuestEnd
+    internal static class Patch_QuestEnd
     {
         /// <summary>
         /// 静态构造函数 - 注册补丁
@@ -44,7 +44,7 @@ namespace QING_Traits.Patches
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] Patch_QuestEnd 错误: {ex.Message}\n{ex.StackTrace}");
+                LogUtil.Error($"Patch_QuestEnd 错误: {ex}");
             }
         }
     }

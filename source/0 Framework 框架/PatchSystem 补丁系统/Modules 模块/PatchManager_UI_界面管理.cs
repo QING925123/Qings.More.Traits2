@@ -109,14 +109,14 @@ namespace QING_Traits.PatchSystem.UI
                 // 防止UsefulMarks等mod在静态构造函数中访问时补丁已注册但Settings为null
                 if (Qing_Mod.Settings == null)
                 {
-                    LogUtil.Message("[QING_Traits] Settings未初始化，跳过颜色补丁注册");
+                    LogUtil.Message("Settings未初始化，跳过颜色补丁注册");
                     return;
                 }
                 
                 // 检查是否启用了强制染色
                 if (!Qing_Mod.Settings.ForceColorOverride)
                 {
-                    LogUtil.Message("[QING_Traits] 强制染色未启用，跳过颜色补丁注册");
+                    LogUtil.Message("强制染色未启用，跳过颜色补丁注册");
                     return;
                 }
 
@@ -140,7 +140,7 @@ namespace QING_Traits.PatchSystem.UI
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 颜色补丁注册失败: {ex.Message}");
+                LogUtil.Error($"颜色补丁注册失败: {ex}");
             }
         }
 
@@ -178,11 +178,11 @@ namespace QING_Traits.PatchSystem.UI
                 // 清除所有颜色缓存
                 ClearAllColorCaches();
 
-                LogUtil.Message("[QING_Traits] 颜色补丁已重新应用");
+                LogUtil.Message("颜色补丁已重新应用");
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 重新应用颜色补丁失败: {ex.Message}");
+                LogUtil.Error($"重新应用颜色补丁失败: {ex}");
             }
         }
 
@@ -220,7 +220,7 @@ namespace QING_Traits.PatchSystem.UI
         {
             if (Time.realtimeSinceStartup - _lastPatchErrorLogTime < 5f) return;
             _lastPatchErrorLogTime = Time.realtimeSinceStartup;
-            LogUtil.Error($"[QING_Traits] {context} 异常已拦截（防止GUI绘制栈崩溃）：{ex}");
+            LogUtil.Error($"{context} 异常已拦截（防止GUI绘制栈崩溃）：{ex}");
         }
 
         /// <summary>
@@ -268,7 +268,7 @@ namespace QING_Traits.PatchSystem.UI
                     qingSettings.ApplyColorSettings();
 
                     if (qingSettings.ShowDebugLog)
-                        LogUtil.Message("[QING_Traits] 存档加载完成，已重新应用控制面板设置");
+                        LogUtil.Message("存档加载完成，已重新应用控制面板设置");
                 }
             }
         }
@@ -721,7 +721,7 @@ namespace QING_Traits.PatchSystem.UI
                 {
                     sb.AppendLine();
                     sb.AppendLine();
-                    sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle());
+                    sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle().ToString());
 
                     foreach (SkillDef skillDef in traitDef.forcedPassions)
                     {
@@ -745,7 +745,7 @@ namespace QING_Traits.PatchSystem.UI
                         sb.AppendLine();
                         sb.AppendLine();
                     }
-                    sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle());
+                    sb.AppendLine("QING_Trait_DisabledWorkTags".Translate().AsTipTitle().ToString());
 
                     // 遍历所有可能的WorkTags值
                     foreach (WorkTags workTag in CachedWorkTags)
@@ -753,7 +753,7 @@ namespace QING_Traits.PatchSystem.UI
                         if (workTag != WorkTags.None && traitDef.disabledWorkTags.HasFlag(workTag))
                         {
                             // 使用WorkTags的翻译键获取中文名称
-                            string workTagLabel = ("WorkTag_" + workTag).Translate();
+                            string workTagLabel = ("WorkTag_" + workTag).Translate().ToString();
                             sb.AppendLine(" - " + workTagLabel);
                         }
                     }
@@ -775,7 +775,7 @@ namespace QING_Traits.PatchSystem.UI
                             sb.AppendLine();
                             sb.AppendLine();
                         }
-                        sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle());
+                        sb.AppendLine("QING_Trait_ImmuneHediffs".Translate().AsTipTitle().ToString());
 
                         // 直接写入StringBuilder，避免中间List分配
                         foreach (HediffDef hediffDef in immunityExtension.immuneHediffs)
@@ -802,7 +802,7 @@ namespace QING_Traits.PatchSystem.UI
                         sb.AppendLine();
                         sb.AppendLine();
                     }
-                    sb.AppendLine("QING_Trait_ConflictingTraits".Translate().AsTipTitle());
+                    sb.AppendLine("QING_Trait_ConflictingTraits".Translate().AsTipTitle().ToString());
 
                     // 直接写入StringBuilder，避免中间List分配
                     bool firstConflict = true;
@@ -854,7 +854,7 @@ namespace QING_Traits.PatchSystem.UI
                         {
                             sb.AppendLine();
                         }
-                        sb.Append(tagLine.Colorize(ColoredText.SubtleGrayColor));
+                        sb.Append(tagLine.Colorize(ColoredText.SubtleGrayColor).ToString());
                     }
                 }
 

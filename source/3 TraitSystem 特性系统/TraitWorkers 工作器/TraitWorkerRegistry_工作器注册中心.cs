@@ -32,7 +32,7 @@ namespace QING_Traits
     /// 特性工作器注册中心 — QING_Traits v2.0 核心
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class TraitWorkerRegistry
+    internal static class TraitWorkerRegistry
     {
         private static readonly Dictionary<TraitDef, Lazy<TraitWorkerBase>> _workerMap = [];
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickWorkers = [];

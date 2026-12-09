@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using System;
@@ -12,7 +12,7 @@ namespace QING_Traits.Patches
     /// 参考灵体捕手的实现方式
     /// </summary>
     [StaticConstructorOnStartup]
-    public static class Patch_TraitHediffImmunity
+    internal static class Patch_TraitHediffImmunity
     {
         static Patch_TraitHediffImmunity()
         {
@@ -56,7 +56,7 @@ namespace QING_Traits.Patches
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING_Traits] 特性健康状态免疫补丁错误: {ex}");
+                LogUtil.Error($"特性健康状态免疫补丁错误: {ex}");
                 return null;
             }
         }

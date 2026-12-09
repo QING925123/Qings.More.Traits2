@@ -1,4 +1,4 @@
-﻿using RimWorld;
+using RimWorld;
 using Verse;
 using System.Reflection;
 
@@ -79,7 +79,7 @@ namespace QING_Traits
                     return difficulty >= 0.99f; // 99%以上难度视为死忠
                 }
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             return false;
         }
@@ -99,7 +99,7 @@ namespace QING_Traits
 
                 field?.SetValue(pawn.guest, 50f); // 设为50%难度
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             // 3. 设置交互模式为招募
             try
@@ -114,7 +114,7 @@ namespace QING_Traits
                         field.SetValue(pawn.guest, recruitMode);
                 }
             }
-            catch { }
+            catch (System.Exception ex) { LogUtil.ErrorOnce(ex); }
 
             // 4. 移除招募相关 Hediff
             foreach (Hediff hediff in pawn.health.hediffSet.hediffs)

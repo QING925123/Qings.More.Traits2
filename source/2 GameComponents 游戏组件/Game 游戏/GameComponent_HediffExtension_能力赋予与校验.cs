@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -58,8 +58,8 @@ namespace QING_Traits
                 {
                     // 跳过无效Pawn
                     if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
-                    // 跳过克隆体，避免赋予能力
-                    if (CompAbilityEffect_SelfClone.ClonePawnIDs.Contains(pawn.thingIDNumber)) continue;
+                    // 跳过克隆体，避免赋予能力（IsClone 会在索引被清后按分身 Hediff 自愈）
+                    if (CompAbilityEffect_SelfClone.IsClone(pawn)) continue;
                     // abilities组件必须已初始化
                     if (pawn.abilities == null) continue;
                     // 防御：清理 abilities 列表中的 null 元素（原版遍历无 null 防御，会连锁崩溃）
@@ -116,7 +116,7 @@ namespace QING_Traits
                             {
                                 // 捕获原版 GetAbility() 可能抛出的空引用异常
                                 if (Qing_Mod.Settings?.ShowDebugLog == true)
-                                    LogUtil.Warning($"[HediffExtension.EnsureAbilities] 获取技能 {abilityDef.defName} 时发生异常: {ex.Message}，跳过该技能检查");
+                                    LogUtil.Warning($"[HediffExtension.EnsureAbilities] 获取技能 {abilityDef.defName} 时发生异常: {ex}，跳过该技能检查");
                                 continue;
                             }
                         }

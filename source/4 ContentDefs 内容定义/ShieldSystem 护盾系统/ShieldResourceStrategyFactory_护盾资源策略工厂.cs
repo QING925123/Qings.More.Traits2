@@ -7,7 +7,7 @@ namespace QING_Traits
     /// 护盾资源策略工厂
     /// 使用工厂模式创建和管理资源处理策略实例
     /// </summary>
-    public static class ShieldResourceStrategyFactory
+    internal static class ShieldResourceStrategyFactory
     {
         /// <summary>
         /// 策略实例缓存字典
@@ -43,7 +43,7 @@ namespace QING_Traits
             {
                 return strategy;
             }
-            LogUtil.Warning($"[QING_Traits] 未找到资源类型 {resourceType} 的处理策略");
+            LogUtil.Warning($"未找到资源类型 {resourceType} 的处理策略");
             return null;
         }
 

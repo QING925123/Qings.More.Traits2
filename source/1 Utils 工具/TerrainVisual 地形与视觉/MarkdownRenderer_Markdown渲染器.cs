@@ -56,7 +56,7 @@ namespace QING_Traits
 
     // ============ 主渲染器 ============
 
-    public static class MarkdownRenderer
+    internal static class MarkdownRenderer
     {
         // 颜色缓存
         private static readonly Dictionary<string, Color> colorCache = [];
@@ -1072,8 +1072,7 @@ namespace QING_Traits
 
                         if (Widgets.ButtonInvisible(wordRect))
                         {
-                            OnLinkClicked?.Invoke(part.LinkUrl);
-                            try { Application.OpenURL(part.LinkUrl); } catch { }
+                            FireLinkClick(part.LinkUrl);
                         }
                         if (Mouse.IsOver(wordRect))
                             Widgets.DrawHighlight(wordRect);
@@ -1082,6 +1081,40 @@ namespace QING_Traits
                     x += size.x;
                     maxY = Mathf.Max(maxY, y + size.y);
                 }
+            }
+        }
+
+        /// <summary>
+        /// 统一处理链接点击。
+        ///
+        /// 约定：<see cref="OnLinkClicked"/> 一旦有订阅者，就由它**全权分流**——
+        /// 书卷窗口的处理器会把本书内的页面 id 转成翻页，其余 URL 才交给系统浏览器。
+        /// 渲染器不再插手；否则内链（如 <c>ch2_rarity</c>）会被当成网址丢给 shell，
+        /// 日志里刷「Application.OpenURL failed to open 'ch2_rarity'：系统找不到指定的文件」。
+        ///
+        /// 没有订阅者时（作者说明这类纯展示场景）才回退到 <see cref="Application.OpenURL"/>。
+        /// </summary>
+        private static void FireLinkClick(string url)
+        {
+            if (OnLinkClicked != null)
+            {
+                OnLinkClicked.Invoke(url);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(url))
+            {
+                return;
+            }
+
+            // 沙箱 / 无浏览器环境下 OpenURL 可能抛异常，吞掉即可，别让它冒到渲染循环里
+            try
+            {
+                Application.OpenURL(url);
+            }
+            catch (System.Exception ex)
+            {
+                LogUtil.ErrorOnce(ex);
             }
         }
 
@@ -1278,8 +1311,7 @@ namespace QING_Traits
                     {
                         if (Widgets.ButtonInvisible(wordRect))
                         {
-                            OnLinkClicked?.Invoke(part.LinkUrl);
-                            try { Application.OpenURL(part.LinkUrl); } catch { }
+                            FireLinkClick(part.LinkUrl);
                         }
 
                         // 悬停效果
@@ -1615,8 +1647,9 @@ namespace QING_Traits
                 colorCache[hex] = color;
                 return color;
             }
-            catch
+            catch (System.Exception ex)
             {
+                LogUtil.ErrorOnce(ex);
                 return Color.white;
             }
         }

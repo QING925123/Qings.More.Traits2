@@ -152,7 +152,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING DynamicTrigger] 初始化异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 初始化异常 ({GetDebugLabel()}): {ex}");
             }
         }
 
@@ -239,7 +239,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING DynamicTrigger] Tick异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] Tick异常 ({GetDebugLabel()}): {ex}");
             }
         }
 
@@ -277,7 +277,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING DynamicTrigger] 序列化异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 序列化异常 ({GetDebugLabel()}): {ex}");
             }
         }
 
@@ -1601,7 +1601,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.Error($"[QING DynamicTrigger] 初始检测异常 ({GetDebugLabel()}): {ex.Message}");
+                LogUtil.Error($"[QING DynamicTrigger] 初始检测异常 ({GetDebugLabel()}): {ex}");
             }
         }
 

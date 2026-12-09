@@ -175,7 +175,7 @@ namespace QING_Traits
             }
             catch (Exception ex)
             {
-                LogUtil.ErrorOnce($"[QING_Traits] 元气光环应用失败: {ex.Message}", 987654321);
+                LogUtil.ErrorOnce($"元气光环应用失败: {ex}", 987654321);
             }
         }
 
