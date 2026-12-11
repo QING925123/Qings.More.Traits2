@@ -271,8 +271,8 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 
 ## 9. 开发纪律
 
-- `.trae\rules\rule.md` = RIPER-5 工作流（RESEARCH → INNOVATE → PLAN → EXECUTE → REVIEW），每次回复开头标 `[MODE: ...]`；默认从 RESEARCH 开始，**未经批准不动代码**。
-- `.trae\rules\项目初始化阅读指南.md` 写明「如果用户没有明确告知使用此文档，请不要阅读此文档」——**不要主动读它**。
+- 工作流沿用 RIPER-5（RESEARCH → INNOVATE → PLAN → EXECUTE → REVIEW），每次回复开头标 `[MODE: ...]`；默认从 RESEARCH 开始，**未经批准不动代码**。
+  （原 Trae 规则文件已于 2026-12 随其退役删除，规则内化到本节；AI 协作只走 `AGENTS.md` + `.dsh\skills\`。）
 - 本项目的标准做法：**先给方案（动哪些文件 + 具体怎么改）→ 停下来等审阅 → 得到明确的"执行"再动手**。
 - 改动原版行为前先做调用面体检（`find_callers` / `find_overrides`），把波及面写进方案。
 - 同一个验证连续失败两次就停下报告，不要继续换参数试。
@@ -317,7 +317,7 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 | `可学习mod\` | 第三方模组完整源码，仅供学习 |
 | `已归档\` | 已废弃的旧实现 |
 | `策划案\` | 需求与设计文档，可能过时，**主人当场说的优先级最高** |
-| `TraeSkill\` | Trae 技能与使用指南 |
+| `TraeSkill\` | Trae 技能与使用指南（**已弃用**，2026-12 起 AI 协作走 `AGENTS.md` + `.dsh\skills\`，此目录仅本地留存、不在版本库） |
 | `tools\` | 翻译导出 / 套用脚本（`Export-DefInjections.ps1`、`Apply-Translations.ps1`）、特性登记体检（`Check-TraitRegistry.ps1`，开关 `-Detail` / `-Fail` / `-ModRoot`） |
 
 `参考文档\` 与 `可学习mod\` 不进版本库（`.gitignore` 已忽略），`source\bin`、`source\obj` 同样忽略。

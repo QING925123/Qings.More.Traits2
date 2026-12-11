@@ -36,8 +36,7 @@ RimWorld 特性合集类模组的正式开发工程。底层相对一代完全�
 ├── 可学习mod/             # 第三方模组源码，仅供学习
 ├── 策划案/                # 需求与设计文档、问题反馈
 ├── 已归档/                # 已废弃的旧实现，留作历史参考
-├── TraeSkill/             # Trae 技能与使用指南
-├── .trae/rules/           # 本项目的 AI 协作规则
+├── TraeSkill/             # Trae 技能（已弃用，仅本地留存，不入版本库）
 ├── .dsh/skills/           # 项目技能（加特性、写补丁、部署、自检……）
 └── deploy.ps1             # 一键编译 + 部署脚本
 ```
@@ -75,8 +74,7 @@ powershell -NoProfile -File .\deploy.ps1
 
 - [AGENTS.md](AGENTS.md) —— **唯一事实源**：路径、版本号、命令、制作铁律。改完任何东西先同步这里。
 - [1.7特效华丽化指南.md](1.7特效华丽化指南.md) —— 1.7 视觉特效在 Vulkan / Slang 栈上的实际能力与选型。
-- [.trae/rules/rule.md](.trae/rules/rule.md) —— RIPER-5 工作流：研究 → 创新 → 规划 → 执行 → 审查，未获批准不得动手改代码。
-- [.trae/rules/git-commit-message.md](.trae/rules/git-commit-message.md) —— 提交信息的书写约定。
+- [.dsh/skills/](.dsh/skills/) —— 项目技能：加特性、写补丁、写 Def、翻译、部署、自检。工作流沿用 RIPER-5（研究 → 创新 → 规划 → 执行 → 审查），未获批准不得动手改代码。
 - [策划案/](策划案/) —— 需求与设计；注意策划案可能过时，主人当场提出的需求优先级最高。
 - [可学习mod/](可学习mod/) —— 第三方模组的完整实现，遇到「别人是怎么做的」这类问题时从这里找。
 

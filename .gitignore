@@ -61,8 +61,18 @@ build_errors.txt
 # Trae 技能目录（本地工作用，内含独立 git 仓库，不入版本库）
 TraeSkill/
 
-# 一次性备份（如 Fleck 着色器升级前的旧文件），仅本地留存
-tools/_backup/
+# tools 下的一次性批处理/生成脚本、排查产物与备份（如 Fleck 着色器升级前的旧文件），
+# 本地可留，不入库。正式脚本是 Export-DefInjections / Apply-Translations / Check-TraitRegistry。
+/tools/_*
+/tools/Temp_*
+
+# 临时目录与一次性快照（.tmp 曾随 tools/_acc_scan.ps1 的副本一起误入库）
+/.tmp/
+/tmp_*.txt
+
+# Trae / GitHub Copilot 入口已退役（2026-12 起 AI 协作走 AGENTS.md + .dsh/skills）
+/.trae/
+/.github/agents/
 
 # dsh-ops 文件工具的占位锁文件（0 字节，写完未回收），不应进版本库
 **/.dsh-ops-*
