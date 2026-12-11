@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace QING_Traits
@@ -109,8 +110,22 @@ namespace QING_Traits
             if (pawn == null || target == null)
                 return ThoughtState.Inactive;
 
-            // 情况1：不同地图 → 最严重的负面心情
-            if (target.Map != pawn.Map || pawn.Map == null)
+            // 情况1：两人都在世界层（远行队 / 世界地图上）
+            // 远行队成员处于 despawn 状态，Map 都是 null，不能再用 Map 比较：
+            // 同一支远行队 = 在一起（最亲密），不同队伍 = 不同地图（最负面）
+            if (pawn.Map == null && target.Map == null)
+            {
+                Caravan pawnCaravan = CaravanUtility.GetCaravan(pawn);
+                Caravan targetCaravan = CaravanUtility.GetCaravan(target);
+                if (pawnCaravan != null && pawnCaravan == targetCaravan)
+                {
+                    return ThoughtState.ActiveAtStage(0);  // 与挚爱在一起
+                }
+                return ThoughtState.ActiveAtStage(4);  // 心痛阶段
+            }
+
+            // 情况2：一人在地图、一人在世界层 → 不同地图 → 最严重的负面心情
+            if (pawn.Map == null || target.Map == null || target.Map != pawn.Map)
             {
                 return ThoughtState.ActiveAtStage(4);  // 心痛阶段
             }

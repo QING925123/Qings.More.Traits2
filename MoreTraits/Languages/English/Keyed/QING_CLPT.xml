@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- ==================== Cross-Domain Insight (QING_CLPT trait / experience pool) ==================== -->
+
+  <!-- Window title -->
+  <QING_CLPT_Window_Title>Cross-Domain Insight</QING_CLPT_Window_Title>
+
+  <!-- Header -->
+  <QING_CLPT_Header_Pool>{0} XP awaiting allocation</QING_CLPT_Header_Pool>
+  <QING_CLPT_Header_Effective>Effective skill bonus +{0} ({1} levels allocated)</QING_CLPT_Header_Effective>
+
+  <!-- Buttons -->
+  <QING_CLPT_Btn_Invest>Invest</QING_CLPT_Btn_Invest>
+  <QING_CLPT_Btn_Reset>Reset Allocation</QING_CLPT_Btn_Reset>
+
+  <!-- Footer -->
+  <QING_CLPT_Footer_Hint>Resetting refunds {0}% of spent XP but never lowers gained skill levels</QING_CLPT_Footer_Hint>
+
+  <!-- Messages -->
+  <QING_CLPT_Msg_Invested>{0} gained 1 level for {1} XP</QING_CLPT_Msg_Invested>
+  <QING_CLPT_Msg_Reset>Allocation reset. {0} XP refunded.</QING_CLPT_Msg_Reset>
+
+  <!-- Gizmo -->
+  <QING_CLPT_Gizmo_Label>Cross-Domain Insight</QING_CLPT_Gizmo_Label>
+  <QING_CLPT_Gizmo_Desc>Review and allocate accumulated experience</QING_CLPT_Gizmo_Desc>
+
+  <!-- Empty state -->
+  <QING_CLPT_Empty_NoPool>No experience is available to allocate right now.</QING_CLPT_Empty_NoPool>
+
+  <!-- Failure reasons -->
+  <QING_CLPT_Fail_NoPawn>This pawn cannot use Cross-Domain Insight.</QING_CLPT_Fail_NoPawn>
+  <QING_CLPT_Fail_NoSkill>Skill not found.</QING_CLPT_Fail_NoSkill>
+  <QING_CLPT_Fail_Disabled>This skill is currently disabled.</QING_CLPT_Fail_Disabled>
+  <QING_CLPT_Fail_MaxLevel>This skill is already at maximum level.</QING_CLPT_Fail_MaxLevel>
+  <QING_CLPT_Fail_NotEnough>Not enough pooled experience.</QING_CLPT_Fail_NotEnough>
+</LanguageData>

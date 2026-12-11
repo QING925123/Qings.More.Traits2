@@ -187,7 +187,13 @@
 	<!-- Health status label shown on obsession target -->
 	<QING_BJ.ObsessionLabel>Obsessed by {0}</QING_BJ.ObsessionLabel>
 	<!-- Message when ability is locked due to existing obsession -->
-	<QING_BJ.ObsessionAbilityLocked>{0}'s obsession target is still alive. Cannot use this ability again.</QING_BJ.ObsessionAbilityLocked>
+	<QING_BJ.ObsessionAbilityLocked>{0}'s obsession target {1} is still alive. Cannot use this ability again.</QING_BJ.ObsessionAbilityLocked>
+	<!-- Message when trying to target self -->
+	<QING_BJ.TargetSelf>Cannot inflict obsession on yourself.</QING_BJ.TargetSelf>
+	<!-- Message when target is already obsessed -->
+	<QING_BJ.TargetAlreadyObsessed>{1} is already obsessed. Cannot inflict obsession again.</QING_BJ.TargetAlreadyObsessed>
+	<!-- Message when target is invalid (null/dead/destroyed) -->
+	<QING_BJ.TargetInvalid>Invalid target. Cannot inflict obsession.</QING_BJ.TargetInvalid>
 	<!-- Notification when obsession target dies -->
 	<QING_BJ.ObsessionTargetDied>{0}'s obsession target {1} has died.</QING_BJ.ObsessionTargetDied>
 	<!-- Notification when duplicate obsessions are cleaned up -->

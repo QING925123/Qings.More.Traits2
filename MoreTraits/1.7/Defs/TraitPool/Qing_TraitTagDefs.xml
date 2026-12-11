@@ -93,8 +93,8 @@
             <li>Kind</li>
             <li>Abrasive</li>
             <li>Recluse</li>
-            <!-- 本 Mod：经验池 —— 改变「学东西的方式」，属思维方式取向 -->
-            <li>QING_ExpPool</li>
+            <!-- 本 Mod：触类旁通 —— 改变「学东西的方式」，属思维方式取向 -->
+            <li>QING_CLPT</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 
@@ -810,13 +810,13 @@
             <li>QING_XZJS</li>
             <li>QING_STGC</li>
             <li>QING_LEMJ</li>
+            <li>QING_CLPT</li>
             <!-- UR 档 -->
             <li>QING_DGZY</li>
             <li>QING_XGYX</li>
             <li>QING_XGYY</li>
             <li>QING_CYJC</li>
             <li>QING_ZCZZ</li>
-            <li>QING_ExpPool</li>
             <!-- Anomaly -->
             <li>QING_JSXCZ</li>
             <li>QING_ZNJP</li>

@@ -1107,4 +1107,14 @@
 		</modExtensions>
 	</TraitDef>
 
+
+	<TraitDef>
+		<defName>QING_CLPT</defName>
+		<degreeDatas>
+			<li>
+				<label>触类旁通</label>
+				<description>{PAWN_nameDef}拥有惊人的联想能力，能够从一件事中领悟另一件事的道理。学习烹饪时，{PAWN_pronoun}会思考火候与冶炼的关系；研究机械时，又会联想到人体的构造。对{PAWN_pronoun}而言，世间万物似乎都有着相通的道理。\n\n&lt;color=#00FF00&gt; - 拥有一个独特的经验池（通过角色互动ui打开），技能本身不再自然上涨而是以80%速率增长到经验池中。\n - 重置分配可返还已花费经验的 70%，但不会降低此前已获得的技能等级。\n - 移除该特性时移除池，不移除已经获得的等级。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

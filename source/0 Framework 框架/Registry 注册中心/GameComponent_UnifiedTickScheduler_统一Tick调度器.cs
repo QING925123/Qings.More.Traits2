@@ -180,6 +180,9 @@ namespace QING_Traits
             // 「now - lastCleanupTick >= 2000」的减法比较才返回，实际每 2000t 才真正剔除一次。
             // 改为按 2000t 精确调度后，tick 路径上不再有任何比较开销。
             Register(2000, GameComponent_PawnMark.DoTick);
+            // 触类旁通经验池的惰性清理：剔除空引用 / 已销毁 Pawn / 已摘掉该特性的角色。
+            // 摘特性到池子消失之间最多 33 秒的窗口（见 GameComponent_QING_CLPTManager 类注释）。
+            Register(2000, GameComponent_QING_CLPTManager.DoTick);
 
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器

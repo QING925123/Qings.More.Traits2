@@ -225,6 +225,7 @@
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_BJ_执念管理器.cs" />
     <!-- 特性监视控制台 - 角色标记（存档级） -->
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PawnMark_角色标记管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QING_CLPTManager_触类旁通管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -366,7 +367,6 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_Level_可堆叠层级健康状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_SeverityContinuous_严重度连续状态.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\LevelStageFormulaApplier_层级公式生成器.cs" />
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\Hediffs 健康状态\Hediff_QING_ExpPool_经验池.cs" />
 
     <!-- Hediffs/HediffCompProperties -->
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_EventCounter_事件计数器.cs" />
@@ -398,7 +398,6 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_RangeCounter_范围计数.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_WaterStriding_水面行走.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_Hovering_悬浮.cs" />
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffCompProperties 健康状态组件属性\HediffCompProperties_QING_ExpPoolDecay_经验池衰减.cs" />
 
     <!-- Hediffs/HediffComps -->
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_EventCounter_事件计数器.cs" />
@@ -431,7 +430,6 @@
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_RangeCounter_范围计数.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_WaterStriding_水面行走.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_Hovering_悬浮.cs" />
-    <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_QING_ExpPoolDecay_经验池衰减.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- InteractionWorkers 交互工作者 -->
@@ -542,7 +540,8 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_行为锁_征召.cs" />
-    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_经验池_技能经验重定向.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_触类旁通_技能经验截流.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_触类旁通_Gizmo注入.cs" />
     <!-- 记仇：恩怨系统（好感放大合并进 Patch_特性心情统一修正，此处只放行为层补丁） -->
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_记仇_恩怨系统.cs" />
 
@@ -792,7 +791,7 @@
     <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitColorPicker_特性颜色选择对话框.cs" />
     <Compile Include="5 UI 界面\Dialogs 对话框\Dialog_TraitSelect_特性选择对话框.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_QingBase_通用窗口基类.cs" />
-    <Compile Include="5 UI 界面\Windows 窗口\Window_QING_ExpPool_经验池窗口.cs" />
+    <Compile Include="5 UI 界面\Windows 窗口\Window_QING_CLPT_触类旁通窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitTradeStation_贸易窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitMonitorConsole_特性监视窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitManualSort_手动排序窗口.cs" />

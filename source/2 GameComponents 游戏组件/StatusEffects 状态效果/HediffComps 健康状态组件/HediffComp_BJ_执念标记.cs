@@ -61,15 +61,22 @@ namespace QING_Traits
     {
         base.CompExposeData();
 
-        // 保存前检查引用的有效性
-        if (Scribe.mode == LoadSaveMode.Saving)
+        // 【2026-12 修复】不再用 obsessionSource.Map == null 判定引用失效。
+        // 原因：远行队 / 世界地图上的 Pawn 处于 despawn 状态，Thing.Map 必然返回 null
+        //（1.7 实测：mapIndexOrState < 0 → null），但这不代表引用无效 ——
+        // Scribe_References.Look 保存的是 GetUniqueLoadID()，只要该 Pawn 仍被序列化
+        //（远行队成员 / WorldPawns 池），读档时 LoadedObjectDirectory 就能正常解析回来。
+        //
+        // 旧实现的问题：在 Saving 分支里直接把字段置 null，连内存中的关系一起清掉，
+        // 所以病娇一踏上远行队，只要期间发生任意一次存档（autosave 就够），
+        // 回家后执念关系凭空消失、心情线与技能判定全部失效，只能重新施加。
+        //
+        // 现在只清理「确定已经无法再引用」的状态：已销毁 / 已死亡。
+        if (Scribe.mode == LoadSaveMode.Saving
+            && obsessionSource != null
+            && (obsessionSource.Destroyed || obsessionSource.Dead))
         {
-            // 只保存仍然有效的 Pawn 引用
-            // 如果施法者已被销毁/死亡/移出地图，放弃保存引用
-            if (obsessionSource == null || obsessionSource.Destroyed || obsessionSource.Dead || obsessionSource.Map == null)
-            {
-                obsessionSource = null;
-            }
+            obsessionSource = null;
         }
 
         Scribe_References.Look(ref obsessionSource, "obsessionSource");
@@ -93,6 +100,22 @@ namespace QING_Traits
             deathProcessed = false;
             
             LogUtil.Message($"[QING_BJ] 病娇执念关系已建立: {source?.LabelShort ?? "未知"} -> {parent.pawn.LabelShort}");
+        }
+
+        /// <summary>
+        /// 清空执念来源（关系被动终止时使用）
+        ///
+        /// 与 SetObsessionSource(null) 的区别：
+        /// - 不写「关系已建立」日志（调用方是终止流程，写建立日志会误导排查）
+        /// - 不重置 deathProcessed（关系已经终止，不需要再走死亡善后）
+        ///
+        /// 典型调用点：施法者已死亡/失去病娇特性后由管理器清理残留 Hediff 之前，
+        /// 先把来源清空，避免 RemoveHediff 触发 CompPostPostRemoved 的死亡分支，
+        /// 在病娇早已不存在的情况下还去加丧亲记忆或触发精神崩溃。
+        /// </summary>
+        public void ClearObsessionSource()
+        {
+            obsessionSource = null;
         }
 
         /// <summary>
@@ -221,6 +244,10 @@ namespace QING_Traits
             {
                 // 非死亡情况：仅刷新技能冷却
                 RefreshCasterAbilityCooldown();
+
+                // 关系已经解除，立刻让反向索引失效；
+                // 否则索引在 LINK_CACHE_INTERVAL（600 tick）内仍会返回这个已失效的目标
+                GameComponent_BJ_执念管理器.UnregisterObsession(obsessionSource);
             }
         }
 
@@ -261,6 +288,56 @@ namespace QING_Traits
             {
                 var comp = allHediffs[i].TryGetComp<HediffComp_BJ_执念标记>();
                 if (comp != null)
+                    return comp;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 静态方法：按来源精确查找执念标记
+        ///
+        /// 为什么需要它？
+        /// 同一个目标身上可能残留多条同 def 的 Hediff（历史存档、异常重复施放等），
+        /// GetObsessionMark 只返回第一条，一旦第一条的来源不是我们要找的人，
+        /// 关系校验就会整体失败（原实现里换绑/清理判断都踩过这个坑）。
+        /// </summary>
+        /// <param name="pawn">被执念的目标</param>
+        /// <param name="source">执念来源（病娇）</param>
+        /// <returns>来源匹配的组件，没有则返回null</returns>
+        public static HediffComp_BJ_执念标记 GetObsessionMark(Pawn pawn, Pawn source)
+        {
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null)
+                return null;
+
+            var allHediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < allHediffs.Count; i++)
+            {
+                var comp = allHediffs[i].TryGetComp<HediffComp_BJ_执念标记>();
+                if (comp != null && comp.obsessionSource == source)
+                    return comp;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 静态方法：查找「尚未绑定来源」的执念标记
+        ///
+        /// Apply 阶段专用：CompProperties_AbilityGiveHediff 会先按 XML 顺序创建 Hediff，
+        /// 此时新建的那条 source 为 null。用它精确定位本次新建的实例，
+        /// 避免误改别人已经绑定的执念（抢绑 bug）。
+        /// </summary>
+        public static HediffComp_BJ_执念标记 GetUnboundObsessionMark(Pawn pawn)
+        {
+            if (pawn == null || pawn.health == null || pawn.health.hediffSet == null)
+                return null;
+
+            var allHediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < allHediffs.Count; i++)
+            {
+                var comp = allHediffs[i].TryGetComp<HediffComp_BJ_执念标记>();
+                if (comp != null && comp.obsessionSource == null)
                     return comp;
             }
 

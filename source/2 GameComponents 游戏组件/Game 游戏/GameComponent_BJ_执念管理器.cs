@@ -1,4 +1,5 @@
 using RimWorld;
+using RimWorld.Planet;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Verse;
@@ -37,6 +38,14 @@ namespace QING_Traits
             {
                 if (instance == null || instance.destroyed)
                 {
+                    // 主菜单 / 加载界面阶段 Current.Game 可能尚未建立，
+                    // 此时直接访问 Current.Game.GetComponent 会抛 NullReferenceException
+                    if (Current.Game == null)
+                    {
+                        LogUtil.Warning("[QING_BJ] Current.Game 尚未就绪，执念管理器暂不可用");
+                        return null;
+                    }
+
                     // 尝试从已注册的游戏组件中获取
                     instance = Current.Game.GetComponent<GameComponent_BJ_执念管理器>();
                     
@@ -196,7 +205,7 @@ namespace QING_Traits
         /// </summary>
         private static bool IsLinkStillValid(Pawn caster, Pawn target)
         {
-            if (target == null || target.Destroyed)
+            if (target == null || target.Destroyed || target.Dead)
                 return false;
 
             if (target.health?.hediffSet == null)
@@ -209,13 +218,22 @@ namespace QING_Traits
             if (!target.health.hediffSet.HasHediff(def))
                 return false;
 
-            HediffComp_BJ_执念标记 mark = HediffComp_BJ_执念标记.GetObsessionMark(target);
-            return mark != null && mark.ObsessionSource == caster;
+            // 按来源精确匹配：目标身上若有残留的其他来源标记，不能误判为"关系仍有效"
+            HediffComp_BJ_执念标记 mark = HediffComp_BJ_执念标记.GetObsessionMark(target, caster);
+            return mark != null;
         }
 
         /// <summary>
-        /// 兜底全图扫描（与旧 ThoughtWorker 的查找逻辑等价，
-        /// 但只在索引未命中时执行，而不是每次查询都执行）
+        /// 全范围扫描兜底（只在索引未命中时执行）
+        ///
+        /// 扫描范围按「目标可能待的地方」分三段：
+        ///   1. 已加载的地图 —— 绝大多数情况
+        ///   2. 世界地图上的远行队 —— 成员处于 despawn 状态（Map == null），不在 map.mapPawns 里
+        ///   3. 世界 Pawn 池 —— 被绑架、乘飞行器、尚未归队等
+        ///
+        /// 为什么必须扫 2、3：执念关系的真身在目标身上（Hediff 跟着目标走）。
+        /// 只扫地图会让「目标远行」被误判为「关系不存在」，
+        /// 于是病娇回家后要重新绑定、远行期间心情线也错乱。
         /// </summary>
         private static Pawn ScanObsessionTarget(Pawn caster)
         {
@@ -223,6 +241,7 @@ namespace QING_Traits
             if (def == null)
                 return null;
 
+            // 1. 已加载的地图
             List<Map> maps = Find.Maps;
             for (int m = 0; m < maps.Count; m++)
             {
@@ -233,20 +252,65 @@ namespace QING_Traits
                 List<Pawn> allPawns = map.mapPawns.AllPawns;
                 for (int i = 0; i < allPawns.Count; i++)
                 {
-                    Pawn candidate = allPawns[i];
-                    if (candidate?.health?.hediffSet == null)
+                    Pawn hit = MatchObsession(allPawns[i], def, caster);
+                    if (hit != null)
+                        return hit;
+                }
+            }
+
+            // 2. 远行队（Find.WorldObjects 在加载界面阶段可能不可用，做空保护）
+            List<WorldObject> worldObjects = Find.WorldObjects?.AllWorldObjects;
+            if (worldObjects != null)
+            {
+                for (int i = 0; i < worldObjects.Count; i++)
+                {
+                    if (!(worldObjects[i] is Caravan caravan))
                         continue;
 
-                    if (!candidate.health.hediffSet.HasHediff(def))
+                    List<Pawn> members = caravan.PawnsListForReading;
+                    if (members == null)
                         continue;
 
-                    HediffComp_BJ_执念标记 mark = HediffComp_BJ_执念标记.GetObsessionMark(candidate);
-                    if (mark?.ObsessionSource == caster)
-                        return candidate;
+                    for (int j = 0; j < members.Count; j++)
+                    {
+                        Pawn hit = MatchObsession(members[j], def, caster);
+                        if (hit != null)
+                            return hit;
+                    }
+                }
+            }
+
+            // 3. 世界 Pawn 池兜底
+            List<Pawn> worldPawns = Find.WorldPawns?.AllPawnsAlive;
+            if (worldPawns != null)
+            {
+                for (int i = 0; i < worldPawns.Count; i++)
+                {
+                    Pawn hit = MatchObsession(worldPawns[i], def, caster);
+                    if (hit != null)
+                        return hit;
                 }
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// 单个候选目标的关系匹配
+        /// 判据：存活 + 身上有执念 Hediff + 存在「来源正是 caster」的执念标记
+        /// </summary>
+        private static Pawn MatchObsession(Pawn candidate, HediffDef def, Pawn caster)
+        {
+            if (candidate == null || candidate.Destroyed || candidate.Dead)
+                return null;
+
+            if (candidate.health?.hediffSet == null)
+                return null;
+
+            if (!candidate.health.hediffSet.HasHediff(def))
+                return null;
+
+            return HediffComp_BJ_执念标记.GetObsessionMark(candidate, caster) != null ? candidate : null;
         }
 
         /// <summary>
@@ -345,51 +409,105 @@ namespace QING_Traits
 
         #region 核心逻辑：全局执念状态检测
         /// <summary>
-        /// 检查所有地图上所有活跃的执念状态
-        /// 
-        /// 遍历流程：
-        /// 1. 遍历所有地图
-        /// 2. 遍历地图上所有Pawn
-        /// 3. 查找拥有执念Hediff的Pawn
-        /// 4. 检测执念关系的有效性
-        /// 
-        /// 注意：目标死亡的检测主要由 HediffComp_BJ_执念标记.Notify_PawnDied() 处理
-        /// 此方法主要处理一些边缘情况（如施法者死亡但执念仍存在）
+        /// 定期检查所有活跃的执念关系（每 CHECK_INTERVAL tick 一次）
+        ///
+        /// 检查范围与 ScanObsessionTarget 保持一致（地图 → 远行队 → 世界 Pawn 池），
+        /// 否则会出现「目标远行后关系永远不被校验」的盲区。
+        ///
+        /// 需要清理的情况：
+        ///   1. 施法者死亡 / 销毁
+        ///   2. 施法者已经不再持有病娇特性（特性被移除、被重置）
+        ///   3. 目标已死亡但 Hediff 还没被移除
         /// </summary>
         private void CheckAllObsessions()
         {
-            // 遍历所有地图
+            HediffDef def = obsessionDef ?? EnsureObsessionDef();
+            if (def == null)
+                return;
+
+            // 1. 已加载的地图
             List<Map> maps = Find.Maps;
             for (int m = 0; m < maps.Count; m++)
             {
                 Map map = maps[m];
-                if (map == null)
+                if (map?.mapPawns == null)
                     continue;
 
-                // 遍历地图上所有Pawn
                 List<Pawn> allPawns = map.mapPawns.AllPawns;
                 for (int i = 0; i < allPawns.Count; i++)
+                    CheckObsessionHolder(allPawns[i]);
+            }
+
+            // 2. 远行队
+            List<WorldObject> worldObjects = Find.WorldObjects?.AllWorldObjects;
+            if (worldObjects != null)
+            {
+                for (int i = 0; i < worldObjects.Count; i++)
                 {
-                    Pawn targetPawn = allPawns[i];
-
-                    // 跳过没有执念Hediff的Pawn
-                    if (!targetPawn.health.hediffSet.HasHediff(obsessionDef))
+                    if (!(worldObjects[i] is Caravan caravan))
                         continue;
 
-                    // 获取执念标记组件
-                    var markComp = HediffComp_BJ_执念标记.GetObsessionMark(targetPawn);
-                    if (markComp == null)
+                    List<Pawn> members = caravan.PawnsListForReading;
+                    if (members == null)
                         continue;
 
-                    // 获取施法者信息
-                    Pawn caster = markComp.GetObsessionSource();
+                    for (int j = 0; j < members.Count; j++)
+                        CheckObsessionHolder(members[j]);
+                }
+            }
 
-                    // === 检测：施法者已失效 ===
-                    if (caster == null || caster.Dead || caster.Destroyed)
-                    {
-                        HandleInvalidCaster(targetPawn, caster);
-                        continue;
-                    }
+            // 3. 世界 Pawn 池兜底
+            List<Pawn> worldPawns = Find.WorldPawns?.AllPawnsAlive;
+            if (worldPawns != null)
+            {
+                for (int i = 0; i < worldPawns.Count; i++)
+                    CheckObsessionHolder(worldPawns[i]);
+            }
+        }
+
+        /// <summary>
+        /// 检查单个 Pawn 身上的执念关系是否仍然有效
+        ///
+        /// 注意：这里遍历「所有」执念标记，而不是只取第一条。
+        /// 同一目标身上历史上可能残留多条同 def 的 Hediff（旧存档 / 异常重复施放），
+        /// 只查第一条会漏掉第二条的失效来源，清理不干净。
+        /// </summary>
+        private void CheckObsessionHolder(Pawn holder)
+        {
+            if (holder == null || holder.Destroyed)
+                return;
+
+            if (holder.health?.hediffSet == null)
+                return;
+
+            var hediffs = holder.health.hediffSet.hediffs;
+
+            // 倒序遍历：清理过程中 RemoveHediff 会改变集合
+            for (int i = hediffs.Count - 1; i >= 0; i--)
+            {
+                HediffComp_BJ_执念标记 mark = hediffs[i].TryGetComp<HediffComp_BJ_执念标记>();
+                if (mark == null)
+                    continue;
+
+                // 目标已死亡但 Hediff 尚未移除：先断来源，再移除（避免清理期间被查询到）
+                if (holder.Dead)
+                {
+                    mark.ClearObsessionSource();
+                    holder.health.RemoveHediff(hediffs[i]);
+                    continue;
+                }
+
+                Pawn caster = mark.GetObsessionSource();
+
+                // 施法者已失效（死亡 / 销毁 / 已不再是病娇）
+                if (caster == null || caster.Dead || caster.Destroyed
+                    || !QING_TraitCache.HasTrait(caster, "QING_BJ"))
+                {
+                    LogUtil.Message($"[QING_BJ] 施法者{(caster != null ? caster.LabelShort : "未知")}已失效，清理{holder.LabelShort}身上的执念");
+
+                    // 先断开来源引用，再移除 Hediff
+                    mark.ClearObsessionSource();
+                    holder.health.RemoveHediff(hediffs[i]);
                 }
             }
         }
@@ -397,68 +515,6 @@ namespace QING_Traits
         #endregion
 
         #region 处理方法
-
-        /// <summary>
-        /// 处理施法者失效的情况
-        /// 当病娇角色死亡/销毁时，清理其留下的执念标记
-        /// </summary>
-        /// <param name="target">被执念目标</param>
-        /// <param name="deadCaster">已死亡的施法者（可能为null）</param>
-        private void HandleInvalidCaster(Pawn target, Pawn deadCaster)
-        {
-            LogUtil.Message($"[QING_BJ] 施法者{(deadCaster != null ? deadCaster.LabelShort : "未知")}已失效，清理{target.LabelShort}身上的执念");
-
-            // 移除目标身上的执念Hediff
-            RemoveObsessionHediff(target);
-        }
-
-        /// <summary>
-        /// 处理被执念目标死亡的情况
-        /// 当执念目标死亡时，通知施法者并刷新技能
-        /// </summary>
-        /// <param name="caster">施法者（病娇角色）</param>
-        /// <param name="deadTarget">已死亡的被执念目标</param>
-        private void HandleDeadTarget(Pawn caster, Pawn deadTarget)
-        {
-            LogUtil.Message($"[QING_BJ] {caster.LabelShort}的执念目标{deadTarget.LabelShort}已死亡，开始清理并刷新技能");
-
-            // 移除死亡目标身上的执念Hediff
-            RemoveObsessionHediff(deadTarget);
-
-            // 刷新施法者的技能冷却
-            RefreshCasterAbility(caster);
-
-            // 发送消息通知玩家（仅对玩家阵营）
-            if (caster.Faction == Faction.OfPlayer && !caster.Dead && !caster.Destroyed)
-            {
-                Messages.Message(
-                    "QING_BJ.ObsessionTargetDied".Translate(
-                        caster.LabelShort,
-                        deadTarget.LabelShort),
-                    caster,
-                    MessageTypeDefOf.NegativeEvent
-                );
-            }
-        }
-
-        /// <summary>
-        /// 移除指定Pawn身上的执念Hediff
-        /// </summary>
-        /// <param name="pawn">要清理的目标</param>
-        private void RemoveObsessionHediff(Pawn pawn)
-        {
-            if (pawn?.health?.hediffSet == null || obsessionDef == null)
-                return;
-
-            var hediffs = pawn.health.hediffSet.hediffs;
-            for (int i = hediffs.Count - 1; i >= 0; i--)
-            {
-                if (hediffs[i].def == obsessionDef)
-                {
-                    pawn.health.RemoveHediff(hediffs[i]);
-                }
-            }
-        }
 
         /// <summary>
         /// 刷新指定施法者的病娇执念技能冷却

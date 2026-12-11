@@ -18,7 +18,6 @@
 			<li>QING_ZCZZ</li>
 			<li>QING_CYJC</li>
 			<li>QING_QYGZ</li>
-			<li>QING_ExpPool</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_HJXY</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_XQ</li>
@@ -80,6 +79,7 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SZYL</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_KJJS</li>
 			<li>QING_LEMJ</li>
+			<li>QING_CLPT</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== SR 级别特性 ==============================================================-->

@@ -187,7 +187,13 @@
 	<!-- 被执念者健康状态显示标签 -->
 	<QING_BJ.ObsessionLabel>被{0}执念</QING_BJ.ObsessionLabel>
 	<!-- 技能被禁用时的提示消息 -->
-	<QING_BJ.ObsessionAbilityLocked>{0}的执念目标{0}仍存活，无法再次使用此技能</QING_BJ.ObsessionAbilityLocked>
+	<QING_BJ.ObsessionAbilityLocked>{0}的执念目标{1}仍存活，无法再次使用此技能</QING_BJ.ObsessionAbilityLocked>
+	<!-- 目标是自己时的提示消息 -->
+	<QING_BJ.TargetSelf>不能对自己施加执念</QING_BJ.TargetSelf>
+	<!-- 目标已经被执念时的提示消息 -->
+	<QING_BJ.TargetAlreadyObsessed>{1}已经被执念，无法再次施加</QING_BJ.TargetAlreadyObsessed>
+	<!-- 目标无效（空/死亡/销毁）时的提示消息 -->
+	<QING_BJ.TargetInvalid>目标无效，无法施加执念</QING_BJ.TargetInvalid>
 	<!-- 执念目标死亡通知消息 -->
 	<QING_BJ.ObsessionTargetDied>{0}的执念目标{1}已死亡</QING_BJ.ObsessionTargetDied>
 	<!-- 去重清理通知消息 -->

@@ -1620,7 +1620,7 @@
 		<emittedFleck>QING_Fleck_Heart</emittedFleck>
 		<emissionInterval>25</emissionInterval>
 		<label>病娇执念</label>
-		<description>对一个人病态的爱能激发无数潜能。（被执念角色存活则无法使用第二次，被执念角色死亡后刷新技能）</description>
+		<description>对一个人病态的爱能激发无数潜能。（不能对自己使用；目标已有执念时不能施放；自己的执念目标存活期间无法使用第二次，目标死亡后刷新技能）</description>
 		<iconPath>UI/Abilities/Obsession</iconPath>
 		<cooldownTicksRange>600000</cooldownTicksRange>
 		<verbProperties>
@@ -1639,8 +1639,8 @@
 				<!-- 以物品为目标 -->
 				<mustBeSelectable>true</mustBeSelectable>
 				<!-- 目标必须能被玩家选中 -->
-				<canTargetSelf>true</canTargetSelf>
-				<!-- 可以瞄准自己 -->
+				<canTargetSelf>false</canTargetSelf>
+				<!-- 不能瞄准自己：执念是「对他人」的关系 -->
 				<canTargetHumans>true</canTargetHumans>
 				<!-- 可以以人类为目标 -->
 				<canTargetAnimals>false</canTargetAnimals>
@@ -1667,6 +1667,9 @@
 			<li Class="QING_Traits.CompProperties_AbilityBJ_ObsessionLock">
 				<obsessionHediffDef>QING_Hediff_Obsession</obsessionHediffDef>
 				<lockedMessageKey>QING_BJ.ObsessionAbilityLocked</lockedMessageKey>
+				<selfMessageKey>QING_BJ.TargetSelf</selfMessageKey>
+				<alreadyObsessedMessageKey>QING_BJ.TargetAlreadyObsessed</alreadyObsessedMessageKey>
+				<invalidTargetMessageKey>QING_BJ.TargetInvalid</invalidTargetMessageKey>
 			</li>
 		</comps>
 		<modExtensions>

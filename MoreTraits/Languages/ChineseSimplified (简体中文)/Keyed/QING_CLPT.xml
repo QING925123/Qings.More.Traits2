@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- ==================== 触类旁通（QING_CLPT 特性 / 经验池机制） ==================== -->
+
+  <!-- 窗口标题 -->
+  <QING_CLPT_Window_Title>触类旁通</QING_CLPT_Window_Title>
+
+  <!-- 顶部摘要 -->
+  <QING_CLPT_Header_Pool>{0} 点经验待分配</QING_CLPT_Header_Pool>
+  <QING_CLPT_Header_Effective>等效技能等级 +{0}（已分配 {1} 级）</QING_CLPT_Header_Effective>
+
+  <!-- 按钮 -->
+  <QING_CLPT_Btn_Invest>加点</QING_CLPT_Btn_Invest>
+  <QING_CLPT_Btn_Reset>重置分配</QING_CLPT_Btn_Reset>
+
+  <!-- 底部提示 -->
+  <QING_CLPT_Footer_Hint>重置会返还已花费经验的 {0}%，但不会降低已获得的技能等级</QING_CLPT_Footer_Hint>
+
+  <!-- 消息 -->
+  <QING_CLPT_Msg_Invested>{0} 提升 1 级，消耗 {1} 点经验</QING_CLPT_Msg_Invested>
+  <QING_CLPT_Msg_Reset>已重置分配，返还 {0} 点经验</QING_CLPT_Msg_Reset>
+
+  <!-- Gizmo -->
+  <QING_CLPT_Gizmo_Label>触类旁通</QING_CLPT_Gizmo_Label>
+  <QING_CLPT_Gizmo_Desc>查看并分配积攒的经验</QING_CLPT_Gizmo_Desc>
+
+  <!-- 空状态 -->
+  <QING_CLPT_Empty_NoPool>当前没有可分配的经验</QING_CLPT_Empty_NoPool>
+
+  <!-- 失败提示 -->
+  <QING_CLPT_Fail_NoPawn>该角色无法使用触类旁通</QING_CLPT_Fail_NoPawn>
+  <QING_CLPT_Fail_NoSkill>找不到该技能</QING_CLPT_Fail_NoSkill>
+  <QING_CLPT_Fail_Disabled>该技能当前被禁用</QING_CLPT_Fail_Disabled>
+  <QING_CLPT_Fail_MaxLevel>该技能已达上限</QING_CLPT_Fail_MaxLevel>
+  <QING_CLPT_Fail_NotEnough>池中经验不足</QING_CLPT_Fail_NotEnough>
+</LanguageData>

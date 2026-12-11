@@ -424,26 +424,4 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
-	<!-- ═══════════════════ 经验池（简化版「成长之路」：努力 → 进池 → 手动分配） ═══════════════════
-	     数据载体是静默 Hediff QING_Hediff_ExpPool，逻辑在 Hediff_QING_ExpPool + Patch_ExpPool_SkillRecordLearn。
-	     这里只负责「给特性的人挂上那个 Hediff」，没有任何 statOffsets —— 强度全在技能等级上。 -->
-	<TraitDef>
-		<defName>QING_ExpPool</defName>
-		<degreeDatas>
-			<li>
-				<label>经验池</label>
-				<description>{PAWN_nameDef}不把学到的东西锁在某一门手艺里，而是统统倒进一座看不见的池子。{PAWN_pronoun}随时可以掀开池盖，把攒下的经验灌进任何一个需要的技能。代价是：池子会慢慢漏，技艺越高漏得越快。\n\n&lt;color=#00FF00&gt;【机制】\n - 所有技能的练习经验只进池子，技能本身不再自然上涨\n - 在角色 Gizmo 里打开「经验池」面板，可把经验分配给任意技能，每次 +1 级\n - 每级花费 = 该等级所需经验（与自然升级同价）\n - 池中经验会随时间流失：10 级以下不流失，之后等级越高流失越快\n - 重置分配可返还已花费经验的 70%，但不会降低已获得的技能等级&lt;/color&gt;</description>
-			</li>
-		</degreeDatas>
-		<modExtensions>
-			<!-- 特性在身上时自动挂经验池 Hediff；特性被移除时框架会一并清掉它 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_Hediff_ExpPool</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
-	</TraitDef>
 </Defs>

@@ -6,25 +6,42 @@ using Verse;
 namespace QING_Traits
 {
     /// <summary>
-    /// 经验池分配窗口 —— 把池中经验手工分配给 12 个技能（简化版加点面板）
+    /// 「触类旁通」经验分配窗口 —— 把池中经验手工分配给各技能（简化版加点面板）
     ///
     /// 【交互设计】
     /// 单列表、每行一个技能、一个 [加点] 按钮，点了立刻生效、立刻反馈。
     /// 刻意不做「先分配 → 待确认清单 → 写回」的三段式：那套流程适合《博德之门3》
     /// 那种一次性大额加点，而本特性是持续小额积累，每次只加一级，多一步确认只会烦人。
     ///
-    /// 【为什么不做 20 级内标记】
-    /// 见 <see cref="Hediff_QING_ExpPool"/> 类注释。
+    /// 【布局要点 —— 关闭按钮占位】
+    /// <c>Window.doCloseButton = true</c> 时，原版会在窗口底部**正中**绘制一个
+    /// <see cref="Window.CloseButSize"/> 大小的关闭按钮，绘制时机在 DoWindowContents 之后、
+    /// 且不参与内容区裁剪。旧版把提示文字横跨整个 footer，正好被这个按钮压住。
+    /// 现在的做法是：整个内容区先扣掉 <c>CloseButSize.y + 6</c>，footer 全部上移，
+    /// 提示文字再单独占一行、按钮另起一行 —— 三者互不重叠。
     ///
     /// 【性能】
-    /// 每帧构建一次技能列表（12 项），行内不分配闭包，高亮改为直绘，
-    /// 避免 Win 平台 IMGUI 重绘时的 GC 抖动。
+    /// 每帧构建一次技能列表（十几项），行内不分配闭包，高亮改为直绘，
+    /// 避免 Windows 平台 IMGUI 重绘时的 GC 抖动。
     /// </summary>
-    public class Window_QING_ExpPool : Window_QingBase
+    public class Window_QING_CLPT : Window_QingBase
     {
         private const float RowHeight = 32f;
-        private const float HeaderHeight = 104f;
-        private const float FooterHeight = 44f;
+
+        /// <summary>顶部两行摘要区高度</summary>
+        private const float HeaderHeight = 76f;
+
+        /// <summary>提示行高度（独占一行，不再与关闭按钮抢位置）</summary>
+        private const float HintHeight = 24f;
+
+        /// <summary>重置按钮高度</summary>
+        private const float ButtonHeight = 30f;
+
+        /// <summary>footer 总高 = 提示行 + 间距 + 按钮行</summary>
+        private const float FooterHeight = HintHeight + 8f + ButtonHeight;
+
+        /// <summary>内容区底部额外留白（给原版关闭按钮让位）</summary>
+        private const float CloseButtonPadding = 6f;
 
         /// <summary>原版技能面板的固定顺序（未列出的技能追加在末尾）</summary>
         private static readonly string[] PreferredSkillOrder =
@@ -34,50 +51,67 @@ namespace QING_Traits
         };
 
         private readonly Pawn pawn;
-        private readonly Hediff_QING_ExpPool pool;
 
         /// <summary>窗口生命周期内的技能排序缓存（关闭窗口即释放，不会跨存档残留）</summary>
         private List<SkillDef> orderedSkills;
 
-        public Window_QING_ExpPool(Pawn pawn, Hediff_QING_ExpPool pool)
+        public Window_QING_CLPT(Pawn pawn)
         {
             this.pawn = pawn;
-            this.pool = pool;
             absorbInputAroundWindow = true;
             closeOnAccept = false;
             closeOnCancel = true;
+
+            // 覆盖基类 Window_QingBase 的 forcePause = true：
+            // 分配经验时游戏继续跑，玩家可以一边看池子一边观察角色干活。
+            // 原版 Window.PostOpen 读的就是这个字段，构造函数里改掉即可，
+            // 不需要额外补丁（1.7 下它是 public field，不是虚属性）。
+            forcePause = false;
         }
 
-        public override string WindowTitle => "QING_ExpPool_Window_Title".Translate().ToString();
+        public override string WindowTitle => "QING_CLPT_Window_Title".Translate().ToString();
 
-        public override Vector2 InitialSize => new Vector2(760f, 660f);
+        public override Vector2 InitialSize => new Vector2(780f, 680f);
 
         // ==================== 布局 ====================
 
         public override void DoWindowContents(Rect inRect)
         {
-            // 角色或池子失效（读档中、角色死亡）时直接关窗，避免空引用
-            if (pawn == null || pool == null || pawn.Dead)
+            // 角色失效（读档中、角色死亡）时直接关窗，避免空引用
+            if (pawn == null || pawn.Dead)
             {
                 Close();
                 return;
             }
 
-            Rect headerRect = new Rect(inRect.x, inRect.y, inRect.width, HeaderHeight);
-            DrawHeader(headerRect);
+            // 每帧取一次：数据在 GameComponent 里，读档/特性增删后不会拿到过期引用
+            CLPTPoolData pool = GameComponent_QING_CLPTManager.Instance?.TryGet(pawn);
+            if (pool == null)
+            {
+                // 特性被移除或数据还没建立：给出空状态，别让玩家看着一张空白面板发懵
+                DrawEmptyState(inRect, "QING_CLPT_Empty_NoPool".Translate().ToString());
+                return;
+            }
 
-            Rect footerRect = new Rect(inRect.x, inRect.yMax - FooterHeight, inRect.width, FooterHeight);
-            DrawFooter(footerRect);
+            // 先让出底部关闭按钮的位置，之后所有区域都在 usable 内排布
+            Rect usable = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - Window.CloseButSize.y - CloseButtonPadding);
+            if (usable.height < HeaderHeight + FooterHeight + RowHeight) return;
+
+            Rect headerRect = new Rect(usable.x, usable.y, usable.width, HeaderHeight);
+            DrawHeader(headerRect, pool);
+
+            Rect footerRect = new Rect(usable.x, usable.yMax - FooterHeight, usable.width, FooterHeight);
+            DrawFooter(footerRect, pool);
 
             Rect listRect = new Rect(
-                inRect.x,
+                usable.x,
                 headerRect.yMax + 6f,
-                inRect.width,
+                usable.width,
                 footerRect.y - 6f - (headerRect.yMax + 6f));
-            DrawSkillList(listRect);
+            DrawSkillList(listRect, pool);
         }
 
-        private void DrawHeader(Rect rect)
+        private void DrawHeader(Rect rect, CLPTPoolData pool)
         {
             Widgets.DrawMenuSection(rect);
             Rect inner = rect.ContractedBy(10f);
@@ -88,25 +122,14 @@ namespace QING_Traits
 
             Widgets.Label(
                 new Rect(inner.x, inner.y, inner.width, lineH),
-                "QING_ExpPool_Header_Pool".Translate(Mathf.Max(0f, pool.poolXp).ToString("F0")).ToString());
+                "QING_CLPT_Header_Pool".Translate(Mathf.Max(0f, pool.poolXp).ToString("F0")).ToString());
 
             Widgets.Label(
                 new Rect(inner.x, inner.y + lineH, inner.width, lineH),
-                "QING_ExpPool_Header_Effective".Translate(pool.EffectiveLevel, pool.TotalGrantedLevels).ToString());
-
-            HediffComp_QING_ExpPoolDecay decayComp = pool.GetComp<HediffComp_QING_ExpPoolDecay>();
-            float decayPerInterval = decayComp != null
-                ? decayComp.LastDecayPerInterval
-                : Hediff_QING_ExpPool.ComputeDecayPerInterval(pawn, pool.DecayReferenceLevel);
-
-            string decayLine = decayPerInterval <= 0f
-                ? "QING_ExpPool_Header_DecayNone".Translate().ToString()
-                : "QING_ExpPool_Header_Decay".Translate(decayPerInterval.ToString("F1")).ToString();
-
-            Widgets.Label(new Rect(inner.x, inner.y + lineH * 2f, inner.width, lineH), decayLine);
+                "QING_CLPT_Header_Effective".Translate(pool.EffectiveLevel, pool.TotalGrantedLevels).ToString());
         }
 
-        private void DrawSkillList(Rect outRect)
+        private void DrawSkillList(Rect outRect, CLPTPoolData pool)
         {
             List<SkillDef> skills = GetOrderedSkills();
             float contentHeight = skills.Count * RowHeight + 4f;
@@ -122,14 +145,14 @@ namespace QING_Traits
                 // 隔行底色 + 悬停高亮改为直绘，避免 DrawDataRow 的闭包分配
                 if (i % 2 == 0) Widgets.DrawLightHighlight(row);
                 if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-                DrawSkillRow(row, skill);
+                DrawSkillRow(row, skill, pool);
                 y += RowHeight;
             }
 
             Widgets.EndScrollView();
         }
 
-        private void DrawSkillRow(Rect row, SkillDef skillDef)
+        private void DrawSkillRow(Rect row, SkillDef skillDef, CLPTPoolData pool)
         {
             SkillRecord record = pawn.skills?.GetSkill(skillDef);
 
@@ -182,42 +205,48 @@ namespace QING_Traits
 
             // 加点按钮（不可点时置灰，不用 disabledReason 弹提示，避免每帧重建）
             Rect btnRect = new Rect(x, row.y + 4f, btnW, row.height - 8f);
-            if (Widgets.ButtonText(btnRect, "QING_ExpPool_Btn_Invest".Translate().ToString(), true, true, canInvest))
+            if (Widgets.ButtonText(btnRect, "QING_CLPT_Btn_Invest".Translate().ToString(), true, true, canInvest))
             {
-                InvestIn(skillDef);
+                InvestIn(skillDef, pool);
             }
 
             Text.Anchor = TextAnchor.UpperLeft;
         }
 
-        private void DrawFooter(Rect rect)
+        /// <summary>
+        /// 底部区：提示文字独占第一行，重置按钮在第二行。
+        /// 顺序固定 —— 文字在上、按钮在下，两者都不会碰到窗口正中的关闭按钮。
+        /// </summary>
+        private void DrawFooter(Rect rect, CLPTPoolData pool)
         {
             const float btnW = 210f;
 
-            Rect resetRect = new Rect(rect.x, rect.y + 4f, btnW, 32f);
-            if (DrawDangerButton(resetRect, "QING_ExpPool_Btn_Reset".Translate().ToString()))
-            {
-                ResetAll();
-            }
-
+            // 第 1 行：提示文字（灰色小字，横跨整宽）
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = new Color(0.75f, 0.75f, 0.75f);
             Widgets.Label(
-                new Rect(resetRect.xMax + 10f, rect.y, rect.width - btnW - 10f, rect.height),
-                "QING_ExpPool_Footer_Hint".Translate((Hediff_QING_ExpPool.RefundRate * 100f).ToString("F0")).ToString());
+                new Rect(rect.x, rect.y, rect.width, HintHeight),
+                "QING_CLPT_Footer_Hint".Translate((CLPTPoolData.RefundRate * 100f).ToString("F0")).ToString());
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
+
+            // 第 2 行：重置按钮（靠左，远离中央关闭按钮）
+            Rect resetRect = new Rect(rect.x, rect.y + HintHeight + 8f, btnW, ButtonHeight);
+            if (DrawDangerButton(resetRect, "QING_CLPT_Btn_Reset".Translate().ToString()))
+            {
+                ResetAll(pool);
+            }
         }
 
         // ==================== 交互 ====================
 
-        private void InvestIn(SkillDef skillDef)
+        private void InvestIn(SkillDef skillDef, CLPTPoolData pool)
         {
-            if (pool.TryGrantNextLevel(skillDef, out float cost, out string failKey))
+            if (pool.TryGrantNextLevel(pawn, skillDef, out float cost, out string failKey))
             {
                 Messages.Message(
-                    "QING_ExpPool_Msg_Invested".Translate(skillDef.LabelCap.ToString(), cost.ToString("F0")).ToString(),
+                    "QING_CLPT_Msg_Invested".Translate(skillDef.LabelCap.ToString(), cost.ToString("F0")).ToString(),
                     MessageTypeDefOf.PositiveEvent,
                     false);
                 return;
@@ -229,11 +258,11 @@ namespace QING_Traits
             }
         }
 
-        private void ResetAll()
+        private void ResetAll(CLPTPoolData pool)
         {
             float refund = pool.RefundAndReset();
             Messages.Message(
-                "QING_ExpPool_Msg_Reset".Translate(refund.ToString("F0")).ToString(),
+                "QING_CLPT_Msg_Reset".Translate(refund.ToString("F0")).ToString(),
                 MessageTypeDefOf.NeutralEvent,
                 false);
         }
