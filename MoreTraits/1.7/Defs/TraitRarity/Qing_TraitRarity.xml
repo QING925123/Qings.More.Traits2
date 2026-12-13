@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 
 
-	总计：344			
+	总计：345			
 -->
 	<!--============================================================== UR 级别特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -136,6 +136,7 @@
 			<li>QING_MBGJ</li>
 			<li>QING_TBWH</li>
 			<li>QING_HLZ</li>
+			<li>QING_LCTY</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XYQY</li>

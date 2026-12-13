@@ -47,6 +47,7 @@ namespace QING_Traits
         public static TraitDef QING_RSZY;
         public static TraitDef QING_XY;
         public static TraitDef QING_XLD;
+        public static TraitDef QING_LCTY; // 量体裁衣
 
         // 特性（社交类）
         public static TraitDef QING_BTQL; // 不通情理

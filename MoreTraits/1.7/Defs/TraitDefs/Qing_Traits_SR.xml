@@ -1699,4 +1699,14 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_LCTY</defName>
+		<degreeDatas>
+			<li>
+				<label>量体裁衣</label>
+				<description>{PAWN_nameDef}对人体的每一道曲线都了如指掌。{PAWN_pronoun}只需扫一眼，就知道该把肩线收几分、腰身放几寸——在{PAWN_nameDef}手里，任何种族的衣物都像是为{PAWN_possessive}量身定做的。\n\n&lt;color=#00FF00&gt; - 可穿戴任何种族的服装（仍需拥有对应身体部位）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
 </Defs>

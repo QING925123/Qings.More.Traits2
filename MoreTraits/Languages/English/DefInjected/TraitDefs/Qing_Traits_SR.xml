@@ -68,6 +68,10 @@
 	<QING_KZS.degreeDatas.0.description>Pain excites {PAWN_nameDef}, and excitement makes {PAWN_pronoun} forget the pain. Once that loop starts, the only ways it stops are when nothing living is left moving nearby, or when {PAWN_pronoun} lies down first. Both endings let the colony breathe easier—though the second costs a great deal of bandages.\n\n&lt;color=#00FF00&gt;【Skills】\n - Enters a "berserk" state, greatly raising melee damage and damage taken\n - "Break" Berserk&lt;/color&gt;</QING_KZS.degreeDatas.0.description>
 	<!-- EN: 狂战士 -->
 	<QING_KZS.degreeDatas.0.label>Berserker</QING_KZS.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}对人体的每一道曲线都了如指掌。{PAWN_pronoun}只需扫一眼，就知道该把肩线收几分、腰身放几寸——在{PAWN_nameDef}手里，任何种族的衣物都像是为{PAWN_possessive}量身定做的。\n\n‹color=#00FF00› - 可穿戴任何种族的服装（仍需拥有对应身体部位）‹/color› -->
+	<QING_LCTY.degreeDatas.0.description>{PAWN_nameDef} knows every curve of a body at a glance. One look tells {PAWN_pronoun} how much to take in at the shoulder and let out at the waist—in {PAWN_possessive} hands, any race's apparel hangs as if it were made to measure.\n\n&lt;color=#00FF00&gt; - Can wear apparel of any race (still requires the matching body parts)&lt;/color&gt;</QING_LCTY.degreeDatas.0.description>
+	<!-- EN: 量体裁衣 -->
+	<QING_LCTY.degreeDatas.0.label>Tailored Fit</QING_LCTY.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}周身萦绕着令人窒息的灵能力场，{PAWN_possessive}每个眼神都像无形的重锤。当{PAWN_pronoun}出现在战场时，敌方所有人都会不自觉地颤抖。\n\n‹color=#00FF00› - 敌人心情-20，最多叠加三次‹/color› -->
 	<QING_LY.degreeDatas.0.description>An oppressive psychic field surrounds {PAWN_nameDef}; every glance from {PAWN_possessive} eyes lands like an invisible hammer. When {PAWN_pronoun} takes the field, every enemy trembles without meaning to.\n\n&lt;color=#00FF00&gt; - Enemy mood -20, stacks up to three times&lt;/color&gt;</QING_LY.degreeDatas.0.description>
 	<!-- EN: 灵压 -->

@@ -538,6 +538,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_蹒跚怪状态防护.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_量体裁衣_跨种族服装.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_悬浮.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_行为锁_征召.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_触类旁通_技能经验截流.cs" />
@@ -727,6 +728,7 @@
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_WuXinZhe_无信者.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_JiJinSiXiang_激进思想.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\Trait_老而弥坚.cs" />
+    <Compile Include="3 TraitSystem 特性系统\TraitImpl 特性实现\TraitWorker_LCTY_量体裁衣.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- UI 界面 -->
