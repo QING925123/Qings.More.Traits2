@@ -28,6 +28,21 @@ namespace QING_Traits
         /// <summary>缓存的护盾是否在冷却中</summary>
         private bool cachedIsInCooldown;
 
+        /// <summary>缓存的护盾值文本（每 60 tick 随缓存刷新，避免每帧插值字符串分配）</summary>
+        private string cachedShieldText = "";
+
+        /// <summary>冷却提示文本（翻译结果缓存，避免每帧 Translate）</summary>
+        private static string cachedCooldownText;
+
+        /// <summary>文字描边偏移表（静态复用，避免每次绘制分配数组）</summary>
+        private static readonly Vector2[] OutlineOffsets =
+        [
+            new Vector2(-1, -1), new Vector2(1, -1),
+            new Vector2(-1, 1), new Vector2(1, 1),
+            new Vector2(0, -1), new Vector2(0, 1),
+            new Vector2(-1, 0), new Vector2(1, 0)
+        ];
+
         /// <summary>护盾条满状态纹理</summary>
         private static readonly Texture2D FullShieldBarTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.44f, 0.72f, 1f, 0.8f));
         /// <summary>护盾条背景纹理</summary>
@@ -86,6 +101,7 @@ namespace QING_Traits
                 cachedEnergy = shieldHediff.Energy;
                 cachedEnergyMax = shieldHediff.EnergyMax;
                 cachedIsInCooldown = shieldHediff.IsShieldInCooldown;
+                cachedShieldText = $"{Mathf.FloorToInt(cachedEnergy)}/{Mathf.FloorToInt(cachedEnergyMax)}";
             }
         }
 
@@ -174,16 +190,11 @@ namespace QING_Traits
                 Text.Font = GameFont.Tiny;
                 Text.Anchor = TextAnchor.MiddleCenter;
                 // 玩家可见：护盾条上的冷却提示，走 Keyed 翻译 key
-                string cooldownText = "QING_Gizmo_ShieldCooldown".Translate();
+                // 文本缓存：翻译结果只解析一次，不在每帧重复 Translate
+                cachedCooldownText ??= "QING_Gizmo_ShieldCooldown".Translate();
+                string cooldownText = cachedCooldownText;
                 GUI.color = Color.black;
-                Vector2[] offsets =
-                [
-                    new Vector2(-1, -1), new Vector2(1, -1),
-                    new Vector2(-1, 1), new Vector2(1, 1),
-                    new Vector2(0, -1), new Vector2(0, 1),
-                    new Vector2(-1, 0), new Vector2(1, 0)
-                ];
-                foreach (Vector2 offset in offsets)
+                foreach (Vector2 offset in OutlineOffsets)
                 {
                     Rect offsetRect = new(barRect.x + offset.x, barRect.y + offset.y, barRect.width, barRect.height);
                     Widgets.Label(offsetRect, cooldownText);
@@ -197,19 +208,12 @@ namespace QING_Traits
                 Texture2D fillTex = GetFillTexture(energyPercent);
                 Widgets.FillableBar(barRect, energyPercent, fillTex);
 
-                // 绘制护盾值文本
+                // 绘制护盾值文本（缓存于 UpdateCache，避免每帧插值字符串分配）
                 Text.Font = GameFont.Tiny;
                 Text.Anchor = TextAnchor.MiddleCenter;
-                string shieldText = $"{Mathf.FloorToInt(cachedEnergy)}/{Mathf.FloorToInt(cachedEnergyMax)}";
+                string shieldText = cachedShieldText;
                 GUI.color = Color.black;
-                Vector2[] offsets =
-                [
-                    new Vector2(-1, -1), new Vector2(1, -1),
-                    new Vector2(-1, 1), new Vector2(1, 1),
-                    new Vector2(0, -1), new Vector2(0, 1),
-                    new Vector2(-1, 0), new Vector2(1, 0)
-                ];
-                foreach (Vector2 offset in offsets)
+                foreach (Vector2 offset in OutlineOffsets)
                 {
                     Rect offsetRect = new(barRect.x + offset.x, barRect.y + offset.y, barRect.width, barRect.height);
                     Widgets.Label(offsetRect, shieldText);

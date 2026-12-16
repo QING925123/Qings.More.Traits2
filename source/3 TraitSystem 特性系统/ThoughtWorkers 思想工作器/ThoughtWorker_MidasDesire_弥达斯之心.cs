@@ -10,6 +10,15 @@ namespace QING_Traits
         // 缓存弥达斯之心特性定义
         private static readonly TraitDef midasTraitDef;
 
+        // 配置固定，静态单例即可（内部带 2500t 数量缓存）
+        private static readonly ColonyItemChecker goldChecker = new()
+        {
+            Mode = ColonyItemCheckMode.HasItem,
+            ItemDefName = "Gold",
+            CheckPlayerHomeOnly = true,
+            CheckSpawnedOnly = false
+        };
+
         // 静态构造函数初始化缓存
         static ThoughtWorker_MidasDesire()
         {
@@ -32,19 +41,9 @@ namespace QING_Traits
             if (!hasMidasColonist)
                 return ThoughtState.Inactive;
 
-            // 使用条件检测器框架获取黄金数量
-            var context = new ConditionCheckContext(p);
-            var goldChecker = new ColonyItemChecker
-            {
-                Mode = ColonyItemCheckMode.HasItem,
-                ItemDefName = "Gold",
-                CheckPlayerHomeOnly = true,
-                CheckSpawnedOnly = false
-            };
-            goldChecker.Check(context);
-
-            // 从上下文获取黄金数量
-            int goldCount = context.GetExtraData<int>("itemCount", 0);
+            // 直接取缓存后的黄金数量：不经过 ConditionCheckContext/Tick 结果缓存，
+            // 避免同 Tick 第二次调用命中基类缓存跳过 DoCheck 导致读到 0
+            int goldCount = goldChecker.GetCurrentCachedCount();
 
             // 返回带有当前黄金数量的思绪状态
             return ThoughtState.ActiveAtStage(GetStageIndex(goldCount), goldCount.ToString());

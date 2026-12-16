@@ -10,6 +10,11 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_MechanitorSensitive : ThoughtWorker
     {
+        private static readonly PawnMechanitorChecker checker = new()
+        {
+            Mode = MechanitorCheckMode.IsMechanitor
+        };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -22,12 +27,7 @@ namespace QING_Traits
             }
 
             // 使用条件检测器框架检测是否是机械师
-            var context = new ConditionCheckContext(p);
-            var checker = new PawnMechanitorChecker
-            {
-                Mode = MechanitorCheckMode.IsMechanitor
-            };
-            if (checker.Check(context))
+            if (checker.Check(new ConditionCheckContext(p)))
             {
                 return ThoughtState.ActiveDefault;
             }

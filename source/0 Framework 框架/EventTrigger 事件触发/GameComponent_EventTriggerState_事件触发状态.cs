@@ -97,9 +97,43 @@ namespace QING_Traits.EventSystem
         /// 构建状态键：{eventKey}|{pawnID}
         /// 使用 pawn.thingIDNumber（全局唯一、跨存档稳定）
         /// </summary>
-        private static string BuildStateKey(string eventKey, Pawn pawn)
+        public static string BuildStateKey(string eventKey, Pawn pawn)
         {
             return eventKey + "|" + pawn.thingIDNumber;
+        }
+
+        /// <summary>
+        /// 用已构建好的状态键检查冷却（供 TryTrigger 复用同一键，省去重复拼接）
+        /// </summary>
+        public bool CanTriggerByKey(string stateKey)
+        {
+            return !cooldownDict.TryGetValue(stateKey, out int expirationTick)
+                || GenTicks.TicksGame >= expirationTick;
+        }
+
+        /// <summary>
+        /// 用已构建好的状态键设置冷却
+        /// </summary>
+        public void SetCooldownByKey(string stateKey, int cooldownTicks)
+        {
+            if (cooldownTicks <= 0) return;
+            cooldownDict[stateKey] = GenTicks.TicksGame + cooldownTicks;
+        }
+
+        /// <summary>
+        /// 用已构建好的状态键检查是否已触发过一次
+        /// </summary>
+        public bool HasTriggeredOnceByKey(string stateKey)
+        {
+            return onceTriggeredSet.Contains(stateKey);
+        }
+
+        /// <summary>
+        /// 用已构建好的状态键记录已触发一次
+        /// </summary>
+        public void RecordOnceByKey(string stateKey)
+        {
+            onceTriggeredSet.Add(stateKey);
         }
 
         /// <summary>
@@ -159,7 +193,7 @@ namespace QING_Traits.EventSystem
         /// <summary>
         /// 获取事件触发状态组件（null 安全）
         /// </summary>
-        private static GameComponent_EventTriggerState GetComponent()
+        internal static GameComponent_EventTriggerState GetComponent()
         {
             return Current.Game?.GetComponent<GameComponent_EventTriggerState>();
         }

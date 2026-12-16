@@ -64,6 +64,11 @@ namespace QING_Traits
         /// </summary>
         private bool initialized = false;
 
+        /// <summary>
+        /// 是否需要秒级精度（缓存标志）：仅在计时器变化时重算，避免每个 tick 遍历字典
+        /// </summary>
+        private bool secondPrecisionActive = false;
+
         // ===== 条件检测器实例池（遵循规范：组件级复用，避免重复创建）=====
 
         private PawnWeatherChecker weatherChecker;
@@ -103,7 +108,8 @@ namespace QING_Traits
                 return;
 
             // 动态检查间隔：读秒阶段用秒级粒度，其余用长间隔（兼顾性能与显示友好）
-            int checkInterval = NeedsSecondPrecision()
+            // 优化：使用缓存的 secondPrecisionActive 标志，避免每个 tick 遍历计时器字典
+            int checkInterval = secondPrecisionActive
                 ? TICK_SECOND_INTERVAL
                 : TICK_LONG_INTERVAL;
 
@@ -204,6 +210,8 @@ namespace QING_Traits
                     Scribe_Values.Look(ref warned, "warnFired_" + i, false);
                     warningFiredDict[i] = warned;
                 }
+
+                UpdateSecondPrecisionFlag();
             }
         }
 
@@ -272,6 +280,14 @@ namespace QING_Traits
                 randomSelectionGroups[group.Key] = configIndices;
                 groupRemainingTicksDict[group.Key] = group.Key;
             }
+
+            UpdateSecondPrecisionFlag();
+        }
+
+        /// <summary>重算秒级精度缓存标志（计时器变化后调用）</summary>
+        private void UpdateSecondPrecisionFlag()
+        {
+            secondPrecisionActive = NeedsSecondPrecision();
         }
 
         /// <summary>
@@ -341,6 +357,8 @@ namespace QING_Traits
                     groupRemainingTicksDict[intervalTicks] = intervalTicks;
                 }
             }
+
+            UpdateSecondPrecisionFlag();
         }
 
         /// <summary>

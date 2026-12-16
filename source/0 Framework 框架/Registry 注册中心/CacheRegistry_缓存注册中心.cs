@@ -81,18 +81,21 @@ namespace QING_Traits.CacheSystem
         [
             typeof(QING_Traits.TraitRaritySystem.TraitRarityDefCache),              // 10
             typeof(QING_Traits.PatchSystem.UI.TraitColorCache),                     // 20
+            typeof(QING_Traits.Patches.Patch_特性心情统一修正),                      // 25
             typeof(QING_Traits.PatchSystem.UI.PatchManager_UI_界面管理),            // 30 / 30
             typeof(QING_Traits.Qing_TraitManager),                                  // 100
             typeof(QING_Traits.Patches.BodyPartHealthFactorCache),                  // 100
             typeof(QING_Traits.Patches.Patch_CompPowerTrader_PowerOutput),          // 101
             typeof(QING_Traits.TraitAbilityUtility),                                // 103
             typeof(QING_Traits.EventBus.Qing_EventCounterCache),     // 105
+            typeof(QING_Traits.Qing_DamageLimiterCache),                            // 106
             typeof(QING_Traits.QING_TraitCache),                                    // 110
             typeof(QING_Traits.CompTraitAttackEffect),                              // 112
             typeof(QING_Traits.BondStageState),                                     // 115
             typeof(QING_Traits.GlobalBondScanCache),                                // 120
             typeof(QING_Traits.ImmunityUtility_免疫工具类),                          // 130
             typeof(QING_Traits.QING_HoverRegistry),                                 // 131
+            typeof(QING_Traits.QING_WaterStridingRegistry),                         // 149
             typeof(QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理),      // 132 / 133
             typeof(QING_Traits.DigitalGhostTrait),                                  // 134
             typeof(QING_Traits.DigitalGhost_Efficiency_Patch),                      // 135

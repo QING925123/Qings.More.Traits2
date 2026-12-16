@@ -36,23 +36,13 @@ namespace QING_Traits.Patches
             if (__instance.health?.hediffSet?.hediffs == null) return;
             if (dinfo.Amount <= 0f) return; // 0或负伤害不处理（负的可能是治疗）
 
-            // ─────── 收集宿主身上所有的限伤组件（提前缓存更好，但这里遍历代价低）───────
-            List<HediffComp_DamageLimiter> comps = null;
+            // ─────── 收集宿主身上所有的限伤组件 ───────
+            // 通过 Qing_DamageLimiterCache 按 Pawn 缓存查找，避免每次受击都全量扫描
+            // hediffs；无组件的 Pawn 走 O(1) 快路径直接返回。
+            List<HediffComp_DamageLimiter> comps;
             try
             {
-                foreach (Hediff h in __instance.health.hediffSet.hediffs)
-                {
-                    if (h is not HediffWithComps hwc) continue;
-                    if (hwc.comps == null) continue;
-                    foreach (HediffComp c in hwc.comps)
-                    {
-                        if (c is HediffComp_DamageLimiter lc)
-                        {
-                            comps ??= new List<HediffComp_DamageLimiter>(4);
-                            comps.Add(lc);
-                        }
-                    }
-                }
+                comps = Qing_DamageLimiterCache.GetLimiters(__instance);
             }
             catch (System.Exception ex)
             {

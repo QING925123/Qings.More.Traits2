@@ -37,6 +37,11 @@ namespace QING_Traits
                 return;
             }
 
+            // 性能优化：连接线维护无需每 tick 执行，每 10 tick 刷新一次（与原版节流惯例一致，
+            // 视觉上无明显差别，但把每 tick 的全图扫描降到 1/10）
+            if (!this.Pawn.IsHashIntervalTick(10))
+                return;
+
             // 维护连接线
             MaintainConnectionMotes();
         }
@@ -61,6 +66,11 @@ namespace QING_Traits
             GenDraw.DrawRadiusRing(this.Pawn.Position, this.Props.effectRadius, this.Props.radiusColor);
         }
 
+        // 复用缓冲，避免刷新时反复分配 List（组件实例与 pawn 一一对应，数量有限）
+        private readonly List<Pawn> affectedTargetsBuffer = [];
+        private readonly List<Pawn> targetsToRemoveBuffer = [];
+        private readonly HashSet<Pawn> affectedSetBuffer = [];
+
         /// <summary>
         /// 维护连接线特效（参考痛楚嫁接的实现）
         /// </summary>
@@ -79,27 +89,34 @@ namespace QING_Traits
                 return;
             }
 
-            // 获取所有受影响的目标
+            // 获取所有受影响的目标（写入复用缓冲）
             List<Pawn> affectedTargets = GetAffectedTargets();
 
             // 清理不再受影响的目标的连接线
-            List<Pawn> targetsToRemove = [];
+            // 优化：复用的 HashSet 做成员判定，避免对 List/字典的线性 Contains（O(N²)）
+            affectedSetBuffer.Clear();
+            for (int i = 0; i < affectedTargets.Count; i++)
+            {
+                affectedSetBuffer.Add(affectedTargets[i]);
+            }
+            targetsToRemoveBuffer.Clear();
             foreach (var kvp in connectionMotes)
             {
-                if (!affectedTargets.Contains(kvp.Key))
+                if (!affectedSetBuffer.Contains(kvp.Key))
                 {
-                    targetsToRemove.Add(kvp.Key);
+                    targetsToRemoveBuffer.Add(kvp.Key);
                 }
             }
 
-            foreach (var target in targetsToRemove)
+            for (int i = 0; i < targetsToRemoveBuffer.Count; i++)
             {
-                RemoveConnectionMote(target);
+                RemoveConnectionMote(targetsToRemoveBuffer[i]);
             }
 
             // 为每个受影响的目标维护连接线
-            foreach (var target in affectedTargets)
+            for (int i = 0; i < affectedTargets.Count; i++)
             {
+                var target = affectedTargets[i];
                 if (target == null || target.Dead || !target.Spawned)
                     continue;
 
@@ -172,7 +189,8 @@ namespace QING_Traits
         /// </summary>
         private List<Pawn> GetAffectedTargets()
         {
-            List<Pawn> targets = [];
+            List<Pawn> targets = affectedTargetsBuffer;
+            targets.Clear();
 
             if (this.Pawn.Map == null)
                 return targets;

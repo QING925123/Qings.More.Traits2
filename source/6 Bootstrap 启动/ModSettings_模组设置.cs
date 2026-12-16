@@ -524,8 +524,12 @@ namespace QING_Traits
             initialized = true;
         }
 
+        /// <summary>特性显示数据（几率/价格/稀有度）每变更一次递增，供特性列表排序脏标记使用</summary>
+        public int DisplayRevision;
+
         public void ApplySettings()
         {
+            DisplayRevision++;
             EnsureInitialized();
 
             // 获取 TraitDef 的私有字段 commonality
@@ -588,6 +592,7 @@ namespace QING_Traits
 
         public void ApplyPriceSettings()
         {
+            DisplayRevision++;
             EnsureInitialized();
 
             // 获取 TraitDegreeData 的 marketValueFactorOffset 字段
@@ -639,6 +644,7 @@ namespace QING_Traits
         /// </summary>
         public void ApplyColorSettings()
         {
+            DisplayRevision++;
             EnsureInitialized();
 
             foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)

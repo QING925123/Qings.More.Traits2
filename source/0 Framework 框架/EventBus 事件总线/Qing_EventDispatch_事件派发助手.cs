@@ -37,18 +37,11 @@ namespace QING_Traits.EventBus
             if (pawn == null)
                 return;
 
-            Qing_EventManager manager = Qing_EventManager.Instance;
-
-            if (manager == null)
-            {
-                // 降级路径：总线未就绪时本地直接计数。
-                // 复用处理器的同一份逻辑，保证降级与正常路径的行为完全一致
-                PawnCounterEventHandler.ApplyCounter(pawn, counterType, delta, victim);
-                return;
-            }
-
-            // 必须用 TriggerEventImmediately：计数事件不可被去重缓存丢弃
-            manager.TriggerEventImmediately(new PawnCounterEvent(pawn, counterType, delta, victim));
+            // 性能优化：PawnCounterEvent 在总线上唯一的监听者就是 PawnCounterEventHandler，
+            // 而它只是转调静态方法 ApplyCounter。此前每次计数都要 new 一个事件对象、
+            // 走一遍 TriggerEventImmediately 的字典查找与分派，纯属绕路。
+            // 直接调用同一份逻辑，行为与总线路径完全一致（且不依赖总线是否就绪）。
+            PawnCounterEventHandler.ApplyCounter(pawn, counterType, delta, victim);
         }
     }
 }

@@ -23,6 +23,12 @@ namespace QING_Traits
         /// - 使用缓存的检测器实例（常见检测器仅创建一次）
         /// - 参数注入走 switch dispatch，零反射
         /// </summary>
+        /// <summary>
+        /// 每个 CheckerConfig 只创建并配置一次的检测器实例
+        /// 检测器配置在 Def 加载期已固定，之后重复解析参数（float.TryParse / DefDatabase 查找）纯属浪费
+        /// </summary>
+        private Dictionary<CheckerConfig, ConditionCheckerBase> cachedCheckerByConfig;
+
         private bool CheckConditions(HediffApplicationConfig config)
         {
             var context = cachedContext;
@@ -32,11 +38,15 @@ namespace QING_Traits
             {
                 var cfg = checkerConfigs[i];
 
-                // 获取缓存的检测器实例
-                var checker = GetOrCreateCachedChecker(cfg);
+                if (cachedCheckerByConfig == null)
+                    cachedCheckerByConfig = new Dictionary<CheckerConfig, ConditionCheckerBase>();
 
-                // 注入参数（只对参数化检测器生效）
-                ConfigureDynamicChecker(checker, cfg);
+                if (!cachedCheckerByConfig.TryGetValue(cfg, out var checker) || checker == null)
+                {
+                    checker = GetOrCreateCachedChecker(cfg);
+                    ConfigureDynamicChecker(checker, cfg);
+                    cachedCheckerByConfig[cfg] = checker;
+                }
 
                 // 执行检测
                 if (!checker.Check(context))
@@ -62,14 +72,16 @@ namespace QING_Traits
         {
             switch (cfg.CheckerId)
             {
-                case "PawnDraft":          return cachedDraftChecker;
-                case "PawnWeather":        return cachedWeatherChecker;
-                case "PawnLight":          return cachedLightChecker;
-                case "PawnGameCondition":  return cachedGameConditionChecker;
-                case "PawnColonyTrait":    return cachedColonyTraitChecker;
-                case "PawnSick":           return cachedSickChecker;
-                case "PawnMood":           return cachedMoodChecker;
-                case "PawnSpaceHabitat":   return cachedSpaceHabitatChecker;
+                // 参数化检测器每个配置独立持有实例（由 CheckConditions 按 cfg 缓存，只配置一次），
+                // 避免多条配置共用同一实例时参数被后来者覆盖
+                case "PawnDraft":          return cachedDraftChecker ??= new PawnDraftChecker();
+                case "PawnWeather":        return new PawnWeatherChecker();
+                case "PawnLight":          return new PawnLightChecker();
+                case "PawnGameCondition":  return new PawnGameConditionChecker();
+                case "PawnColonyTrait":    return new PawnColonyTraitChecker();
+                case "PawnSick":           return cachedSickChecker ??= new PawnSickChecker();
+                case "PawnMood":           return new PawnMoodChecker();
+                case "PawnSpaceHabitat":   return new PawnSpaceHabitatChecker();
 
                 // 动态检测器（每个PawnNeed/PawnHediff有独立的CheckerId）
                 case string s when s.StartsWith("PawnNeed_"):

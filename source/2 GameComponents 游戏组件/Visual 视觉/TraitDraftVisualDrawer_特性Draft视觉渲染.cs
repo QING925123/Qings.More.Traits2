@@ -24,29 +24,33 @@ namespace QING_Traits
                 return;
 
             // 遍历地图上所有殖民者（特性拥有者）
-            foreach (var pawn in this.map.mapPawns.FreeColonistsSpawned)
+            // 性能优化：原来的 FindAll + lambda 每帧每个殖民者都会分配 List 与委托，
+            // 改为单次 for 循环直接处理，零分配（组件无视觉 Hediff 时 TryGetComp 为 O(1)）
+            var colonists = this.map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < colonists.Count; i++)
             {
+                var pawn = colonists[i];
                 if (pawn == null || pawn.Dead || !pawn.Spawned)
                     continue;
 
-                // 检查是否有特性征召视觉效果组件
-                var visualHediffs = pawn.health.hediffSet.hediffs.FindAll(h =>
-                    h.TryGetComp<HediffComp_TraitDraftVisualEffect>() != null
-                );
-
-                foreach (var hediff in visualHediffs)
+                var hediffs = pawn.health.hediffSet.hediffs;
+                for (int j = 0; j < hediffs.Count; j++)
                 {
+                    var hediff = hediffs[j];
+                    if (hediff == null)
+                        continue;
+
                     var visualComp = hediff.TryGetComp<HediffComp_TraitDraftVisualEffect>();
-                    if (visualComp != null)
+                    if (visualComp == null)
+                        continue;
+
+                    // 只在特性拥有者身上绘制范围圈
+                    // 通过检查这个 Hediff 是否有 TraitSource 组件且 sourcePawn 为 null 或指向自己
+                    // 来确保这是特性拥有者自己的 Hediff，而不是被影响盟友身上的 Hediff
+                    var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
+                    if (sourceComp == null || sourceComp.sourcePawn == null || sourceComp.sourcePawn == pawn)
                     {
-                        // 只在特性拥有者身上绘制范围圈
-                        // 通过检查这个 Hediff 是否有 TraitSource 组件且 sourcePawn 为 null 或指向自己
-                        // 来确保这是特性拥有者自己的 Hediff，而不是被影响盟友身上的 Hediff
-                        var sourceComp = hediff.TryGetComp<HediffComp_TraitSource>();
-                        if (sourceComp == null || sourceComp.sourcePawn == null || sourceComp.sourcePawn == pawn)
-                        {
-                            visualComp.DrawRadiusRing();
-                        }
+                        visualComp.DrawRadiusRing();
                     }
                 }
             }

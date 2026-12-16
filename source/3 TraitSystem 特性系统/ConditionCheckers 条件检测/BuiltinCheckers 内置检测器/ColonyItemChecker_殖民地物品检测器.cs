@@ -125,6 +125,25 @@ namespace QING_Traits.ConditionCheckers
         }
 
         /// <summary>
+        /// 获取当前位置下该物品的缓存数量（不依赖 ConditionCheckContext；
+        /// 供需要把数量当参数传入 ThoughtState 等场景直接调用，避免被基类 Tick 缓存短路）
+        /// </summary>
+        public int GetCurrentCachedCount()
+        {
+            if (cachedItemDef == null)
+            {
+                if (string.IsNullOrEmpty(ItemDefName))
+                    return 0;
+
+                cachedItemDef = DefDatabase<ThingDef>.GetNamedSilentFail(ItemDefName);
+                if (cachedItemDef == null)
+                    return 0;
+            }
+
+            return GetCachedItemCount();
+        }
+
+        /// <summary>
         /// 获取缓存的物品数量
         /// </summary>
         private int GetCachedItemCount()
@@ -150,28 +169,41 @@ namespace QING_Traits.ConditionCheckers
             int total = 0;
 
             // 获取要检查的地图
-            IEnumerable<Map> mapsToCheck = CheckPlayerHomeOnly
-                ? Find.Maps.Where(m => m.IsPlayerHome)
-                : Find.Maps;
+            var maps = Find.Maps;
+            if (maps == null)
+                return 0;
 
-            foreach (Map map in mapsToCheck)
+            for (int m = 0; m < maps.Count; m++)
             {
+                Map map = maps[m];
                 if (map?.listerThings == null)
+                    continue;
+                if (CheckPlayerHomeOnly && !map.IsPlayerHome)
                     continue;
 
                 var things = map.listerThings.ThingsOfDef(cachedItemDef);
                 if (things == null)
                     continue;
 
-                if (CheckSpawnedOnly)
+                int count = things.Count;
+                for (int i = 0; i < count; i++)
                 {
-                    // 只计算已放置的物品
-                    total += things.Where(t => t?.Spawned == true).Sum(t => t.stackCount);
-                }
-                else
-                {
-                    // 计算所有物品（包括存储区的）
-                    total += things.Where(t => t?.Spawned == true || t?.IsInAnyStorage() == true).Sum(t => t.stackCount);
+                    Thing t = things[i];
+                    if (t == null)
+                        continue;
+
+                    if (CheckSpawnedOnly)
+                    {
+                        // 只计算已放置的物品
+                        if (t.Spawned)
+                            total += t.stackCount;
+                    }
+                    else
+                    {
+                        // 计算所有物品（包括存储区的）
+                        if (t.Spawned || t.IsInAnyStorage())
+                            total += t.stackCount;
+                    }
                 }
             }
 

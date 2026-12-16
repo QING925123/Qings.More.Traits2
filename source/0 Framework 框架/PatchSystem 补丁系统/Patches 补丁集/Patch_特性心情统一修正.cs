@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using QING_Traits.CacheSystem;
 using QING_Traits.PatchSystem;
 
 namespace QING_Traits.Patches
@@ -46,6 +48,91 @@ namespace QING_Traits.Patches
             PatchSystem.Event.PatchManager_Event_事件管理.Qing_EventSystem.OnMoodOffsetCalculated += OnMoodModifierCalculated;
         }
 
+        #region 特性心情扩展查找缓存
+
+        /// <summary>
+        /// TraitDef → ModExtension_TraitMoodModifier 查找表。
+        ///
+        /// 背景：原实现在每次 TryGainMemory（免疫 + 时长）以及每次思绪心情回调里，
+        /// 都对角色全部特性逐个调用 traitDef.GetModExtension&lt;T&gt;()——该方法会线性扫描
+        /// def.modExtensions；高频获得思绪时这是一笔重复开销。
+        /// 特性列表与 ModExtension 在 Def 加载完成后即固定，因此在首次使用时建表，
+        /// 之后每次只做一次字典查找。
+        /// </summary>
+        private static Dictionary<TraitDef, ModExtension_TraitMoodModifier> modifierCache;
+
+        /// <summary>缓存是否已构建（避免对空表反复重建）</summary>
+        private static bool modifierCacheBuilt;
+
+        /// <summary>
+        /// 确保特性心情扩展缓存已构建。
+        /// 由 CacheRegistry（读档 / 新档）调用 Clear 后会重新惰性构建。
+        /// </summary>
+        private static Dictionary<TraitDef, ModExtension_TraitMoodModifier> GetModifierCache()
+        {
+            if (modifierCacheBuilt && modifierCache != null)
+                return modifierCache;
+
+            Dictionary<TraitDef, ModExtension_TraitMoodModifier> cache = new();
+            List<TraitDef> allDefs = DefDatabase<TraitDef>.AllDefsListForReading;
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                TraitDef traitDef = allDefs[i];
+                if (traitDef == null)
+                    continue;
+
+                ModExtension_TraitMoodModifier modifier =
+                    traitDef.GetModExtension<ModExtension_TraitMoodModifier>();
+                if (modifier != null)
+                    cache[traitDef] = modifier;
+            }
+
+            modifierCache = cache;
+            modifierCacheBuilt = true;
+            return cache;
+        }
+
+        /// <summary>
+        /// 取指定特性的心情扩展（缓存查找，替代每次 GetModExtension 线性扫描）
+        /// </summary>
+        private static ModExtension_TraitMoodModifier GetMoodModifier(TraitDef traitDef)
+        {
+            if (traitDef == null)
+                return null;
+
+            Dictionary<TraitDef, ModExtension_TraitMoodModifier> cache = GetModifierCache();
+            return cache.TryGetValue(traitDef, out ModExtension_TraitMoodModifier modifier)
+                ? modifier
+                : null;
+        }
+
+        /// <summary>
+        /// 接入 CacheRegistry 的统一清理生命周期。
+        /// 作用域 DefDerived：数据完全由 TraitDef 派生。
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "TraitMoodModifierCache";
+
+            public override int ItemCount => modifierCache?.Count ?? 0;
+
+            public override CacheScope Scope => CacheScope.DefDerived;
+
+            public override int ClearPriority => 25;
+
+            public override bool TracksStatistics => false;
+
+            public override void Clear()
+            {
+                modifierCache = null;
+                modifierCacheBuilt = false;
+            }
+        }
+
+        #endregion
+
         /// <summary>
         /// 心情倍率计算回调
         /// 遍历 pawn 的所有特性，检查是否有 ModExtension_TraitMoodModifier
@@ -68,7 +155,7 @@ namespace QING_Traits.Patches
                 if (traitDef == null)
                     continue;
 
-                var modifier = traitDef.GetModExtension<ModExtension_TraitMoodModifier>();
+                var modifier = GetMoodModifier(traitDef);
                 if (modifier == null)
                     continue;
 
@@ -130,7 +217,7 @@ namespace QING_Traits.Patches
                     if (traitDef == null)
                         continue;
 
-                    var modifier = traitDef.GetModExtension<ModExtension_TraitMoodModifier>();
+                    var modifier = GetMoodModifier(traitDef);
                     if (modifier == null)
                         continue;
 
@@ -178,7 +265,7 @@ namespace QING_Traits.Patches
                     if (traitDef == null)
                         continue;
 
-                    var modifier = traitDef.GetModExtension<ModExtension_TraitMoodModifier>();
+                    var modifier = GetMoodModifier(traitDef);
                     if (modifier == null)
                         continue;
 

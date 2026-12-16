@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
@@ -5,18 +6,21 @@ using Verse;
 namespace QING_Traits
 {
     /// <summary>
-    /// 音乐共鸣ThoughtWorker基类 - 监听竖琴演奏
-    /// 依赖皇权DLC（QING_YYGM特性），使用ModDetectionUtility进行DLC前置检测
+    /// 音乐共鸣公共逻辑：QING_YYGM 特性检测 + 地图级演奏者位置缓存（60t 节流）
+    /// 三个 ThoughtWorker（竖琴/大键琴/钢琴）原本逐行复制同一段逻辑，现统一走这里
     /// </summary>
-    public class ThoughtWorker_ListeningToHarp : ThoughtWorker
+    internal static class ListeningToMusicHelper
     {
-        // 缓存特性定义，避免每次Tick重复查找数据库
-        private static TraitDef cachedYYGMTrait = null;
-        private static bool hasCheckedTrait = false;
+        private const int CacheIntervalTicks = 60;
+        private const float ListenRadius = 15f;
 
-        /// <summary>
-        /// 安全获取QING_YYGM特性定义（带DLC检测和缓存）
-        /// </summary>
+        private static TraitDef cachedYYGMTrait;
+        private static bool hasCheckedTrait;
+
+        private static Map cachedMap;
+        private static int cachedTick = -99999;
+        private static readonly List<IntVec3> playingPositions = new();
+
         private static TraitDef GetYYGMTrait()
         {
             if (!hasCheckedTrait)
@@ -31,42 +35,62 @@ namespace QING_Traits
             return cachedYYGMTrait;
         }
 
-        protected override ThoughtState CurrentStateInternal(Pawn p)
+        private static void RefreshPlayingPositions(Map map, int now)
         {
-            // 前置检查：角色有效性
-            if (p == null || p.Map == null || p.story == null || p.story.traits == null)
-            {
-                return ThoughtState.Inactive;
-            }
+            cachedMap = map;
+            cachedTick = now;
+            playingPositions.Clear();
 
-            // 获取Royalty专属特性Def（含DLC检测和缓存）
+            var mapPawns = map.mapPawns;
+            if (mapPawns == null)
+                return;
+
+            var allPawns = mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < allPawns.Count; i++)
+            {
+                Pawn current = allPawns[i];
+                if (current == null || current.CurJob == null || current.CurJob.def != JobDefOf.Play_MusicalInstrument)
+                    continue;
+
+                playingPositions.Add(current.Position);
+            }
+        }
+
+        public static ThoughtState Check(Pawn p)
+        {
+            if (p == null || p.Map == null || p.story == null || p.story.traits == null)
+                return ThoughtState.Inactive;
+
             TraitDef yygmTrait = GetYYGMTrait();
             if (yygmTrait == null || !p.story.traits.HasTrait(yygmTrait))
-            {
                 return ThoughtState.Inactive;
-            }
 
-            // 检查地图上是否有人在附近演奏乐器
-            if (p.Map.mapPawns == null)
-            {
+            Map map = p.Map;
+            if (map.mapPawns == null)
                 return ThoughtState.Inactive;
-            }
 
-            foreach (var current in p.Map.mapPawns.AllPawnsSpawned)
+            int now = GenTicks.TicksGame;
+            if (cachedMap != map || now < cachedTick || now - cachedTick >= CacheIntervalTicks)
+                RefreshPlayingPositions(map, now);
+
+            IntVec3 pos = p.Position;
+            for (int i = 0; i < playingPositions.Count; i++)
             {
-                if (current == null || current.CurJob == null || current.CurJob.def != JobDefOf.Play_MusicalInstrument)
-                {
-                    continue;
-                }
-
-                if (current.Position.InHorDistOf(p.Position, 15f))
-                {
+                if (playingPositions[i].InHorDistOf(pos, ListenRadius))
                     return ThoughtState.ActiveDefault;
-                }
             }
 
             return ThoughtState.Inactive;
         }
+    }
+
+    /// <summary>
+    /// 音乐共鸣ThoughtWorker基类 - 监听竖琴演奏
+    /// 依赖皇权DLC（QING_YYGM特性），使用ModDetectionUtility进行DLC前置检测
+    /// </summary>
+    public class ThoughtWorker_ListeningToHarp : ThoughtWorker
+    {
+        protected override ThoughtState CurrentStateInternal(Pawn p) => ListeningToMusicHelper.Check(p);
     }
 
     /// <summary>
@@ -75,56 +99,7 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_ListeningToHarpsichord : ThoughtWorker
     {
-        // 复用同一份缓存（三个ThoughtWorker共享同一个TraitDef）
-        private static TraitDef cachedYYGMTrait = null;
-        private static bool hasCheckedTrait = false;
-
-        private static TraitDef GetYYGMTrait()
-        {
-            if (!hasCheckedTrait)
-            {
-                hasCheckedTrait = true;
-                if (ModDetectionUtility.IsRoyaltyActive)
-                {
-                    cachedYYGMTrait = DefDatabase<TraitDef>.GetNamedSilentFail("QING_YYGM");
-                }
-            }
-            return cachedYYGMTrait;
-        }
-
-        protected override ThoughtState CurrentStateInternal(Pawn p)
-        {
-            if (p == null || p.Map == null || p.story == null || p.story.traits == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            TraitDef yygmTrait = GetYYGMTrait();
-            if (yygmTrait == null || !p.story.traits.HasTrait(yygmTrait))
-            {
-                return ThoughtState.Inactive;
-            }
-
-            if (p.Map.mapPawns == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            foreach (var current in p.Map.mapPawns.AllPawnsSpawned)
-            {
-                if (current == null || current.CurJob == null || current.CurJob.def != JobDefOf.Play_MusicalInstrument)
-                {
-                    continue;
-                }
-
-                if (current.Position.InHorDistOf(p.Position, 15f))
-                {
-                    return ThoughtState.ActiveDefault;
-                }
-            }
-
-            return ThoughtState.Inactive;
-        }
+        protected override ThoughtState CurrentStateInternal(Pawn p) => ListeningToMusicHelper.Check(p);
     }
 
     /// <summary>
@@ -133,55 +108,6 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_ListeningToPiano : ThoughtWorker
     {
-        // 复用同一份缓存（三个ThoughtWorker共享同一个TraitDef）
-        private static TraitDef cachedYYGMTrait = null;
-        private static bool hasCheckedTrait = false;
-
-        private static TraitDef GetYYGMTrait()
-        {
-            if (!hasCheckedTrait)
-            {
-                hasCheckedTrait = true;
-                if (ModDetectionUtility.IsRoyaltyActive)
-                {
-                    cachedYYGMTrait = DefDatabase<TraitDef>.GetNamedSilentFail("QING_YYGM");
-                }
-            }
-            return cachedYYGMTrait;
-        }
-
-        protected override ThoughtState CurrentStateInternal(Pawn p)
-        {
-            if (p == null || p.Map == null || p.story == null || p.story.traits == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            TraitDef yygmTrait = GetYYGMTrait();
-            if (yygmTrait == null || !p.story.traits.HasTrait(yygmTrait))
-            {
-                return ThoughtState.Inactive;
-            }
-
-            if (p.Map.mapPawns == null)
-            {
-                return ThoughtState.Inactive;
-            }
-
-            foreach (var current in p.Map.mapPawns.AllPawnsSpawned)
-            {
-                if (current == null || current.CurJob == null || current.CurJob.def != JobDefOf.Play_MusicalInstrument)
-                {
-                    continue;
-                }
-
-                if (current.Position.InHorDistOf(p.Position, 15f))
-                {
-                    return ThoughtState.ActiveDefault;
-                }
-            }
-
-            return ThoughtState.Inactive;
-        }
+        protected override ThoughtState CurrentStateInternal(Pawn p) => ListeningToMusicHelper.Check(p);
     }
 }

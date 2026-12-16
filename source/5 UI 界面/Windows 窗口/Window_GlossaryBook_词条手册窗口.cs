@@ -81,6 +81,157 @@ namespace QING_Traits
         /// <summary>统计缓存是否已计算。Def 在运行中不变，算一次够用</summary>
         private bool statsCacheValid;
 
+        #region 本地化与高频绘制缓存（避免每帧重复 Translate / 分配）
+
+        /// <summary>语言切换检测用的语言目录名</summary>
+        private string cachedLanguageFolder;
+
+        /// <summary>翻译键 → 当前语言译文（语言切换时整体清空）</summary>
+        private readonly Dictionary<string, string> localizedCache = [];
+
+        /// <summary>页面 id → 本地化显示名</summary>
+        private readonly Dictionary<string, string> pageLabelCache = [];
+
+        /// <summary>页面 id → 面包屑路径（root → current）</summary>
+        private readonly Dictionary<string, List<BookPage>> breadcrumbCache = [];
+
+        /// <summary>页面 id → 面包屑截断后的短标签（>12 字符加省略号）</summary>
+        private readonly Dictionary<string, string> breadcrumbLabelCache = [];
+
+        /// <summary>稀有度 → (胶囊标签, 颜色)。只缓存确实找到稀有度 Def 的项，避免初始化早期缓存错误兜底值</summary>
+        private readonly Dictionary<RarityType, (string tag, Color color)> rarityInfoCache = [];
+
+        /// <summary>筛选条上的稀有度标签数组（首项走本地化，其余为固定字母）</summary>
+        private string[] cachedRarityFilterLabels;
+
+        /// <summary>页脚统计文案缓存</summary>
+        private string cachedStatsInfo;
+        private int cachedStatsInfoCount = -1;
+        private int cachedStatsInfoTotal = -1;
+        private int cachedStatsInfoSet = -1;
+
+        /// <summary>来源筛选中显示的截断文本（按 browserModFilter 缓存）</summary>
+        private string cachedSourceLabelKey;
+        private string cachedSourceLabel;
+
+        /// <summary>章节目录序号「00」到「99」的预生成字符串，避免每帧 ToString 分配</summary>
+        private static readonly string[] TwoDigitNumbers = BuildTwoDigitNumbers();
+
+        private static string[] BuildTwoDigitNumbers()
+        {
+            string[] result = new string[100];
+            for (int i = 0; i < result.Length; i++)
+            {
+                result[i] = i.ToString("00");
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 检测语言切换：清掉所有依赖语言的缓存，并让特性浏览器重新构建行数据
+        /// </summary>
+        private void EnsureLocalizationCache()
+        {
+            string folder = LanguageDatabase.activeLanguage?.folderName;
+            if (folder == cachedLanguageFolder) return;
+
+            cachedLanguageFolder = folder;
+            localizedCache.Clear();
+            pageLabelCache.Clear();
+            breadcrumbCache.Clear();
+            breadcrumbLabelCache.Clear();
+            rarityInfoCache.Clear();
+            cachedRarityFilterLabels = null;
+            cachedStatsInfo = null;
+            cachedStatsInfoCount = -1;
+            cachedStatsInfoTotal = -1;
+            cachedStatsInfoSet = -1;
+            cachedSourceLabelKey = null;
+            cachedSourceLabel = null;
+            traitTooltipCache.Clear();
+            // 浏览器行里缓存了 LabelCap 显示名，语言切换后需要重建
+            browserNeedsRefresh = true;
+        }
+
+        /// <summary>取翻译键的当前语言译文（带缓存）</summary>
+        private string Localize(string key)
+        {
+            EnsureLocalizationCache();
+            if (!localizedCache.TryGetValue(key, out string value))
+            {
+                value = key.Translate().ToString();
+                localizedCache[key] = value;
+            }
+            return value;
+        }
+
+        /// <summary>取页面的本地化显示名（缓存）</summary>
+        private string GetPageDisplayLabel(BookPage page)
+        {
+            if (page == null) return "";
+            if (page.labelKey == null) return page.label;
+            EnsureLocalizationCache();
+            if (pageLabelCache.TryGetValue(page.id, out string cached)) return cached;
+
+            string value = page.DisplayLabel;
+            pageLabelCache[page.id] = value;
+            return value;
+        }
+
+        /// <summary>取面包屑路径（root → current），按页面 id 缓存</summary>
+        private List<BookPage> GetBreadcrumbPath(BookPage page)
+        {
+            if (page == null) return null;
+            EnsureLocalizationCache();
+            if (breadcrumbCache.TryGetValue(page.id, out List<BookPage> cached)) return cached;
+
+            List<BookPage> path = [];
+            BookPage cur = page;
+            while (cur != null)
+            {
+                path.Add(cur);
+                cur = cur.parentId != null ? BookContentDef.GetPage(cur.parentId) : null;
+            }
+            path.Reverse();
+            breadcrumbCache[page.id] = path;
+            return path;
+        }
+
+        /// <summary>取面包屑短标签（超过 12 字符截断加省略号），缓存</summary>
+        private string GetBreadcrumbLabel(BookPage page)
+        {
+            if (page == null) return "";
+            EnsureLocalizationCache();
+            if (breadcrumbLabelCache.TryGetValue(page.id, out string cached)) return cached;
+
+            string full = GetPageDisplayLabel(page);
+            string shortLabel = full.Length > 12 ? full.Substring(0, 12) + "…" : full;
+            breadcrumbLabelCache[page.id] = shortLabel;
+            return shortLabel;
+        }
+
+        /// <summary>页脚统计文案：条目数 / 统计值不变时复用上一次结果</summary>
+        private string GetStatsInfoLabel()
+        {
+            EnsureLocalizationCache();
+            int count = browserFilteredEntries.Count;
+            if (cachedStatsInfo != null
+                && cachedStatsInfoCount == count
+                && cachedStatsInfoTotal == cachedTotalDegreeCount
+                && cachedStatsInfoSet == cachedSetDegreeCount)
+            {
+                return cachedStatsInfo;
+            }
+
+            cachedStatsInfo = "QING_Glossary_StatsInfo".Translate(count, cachedTotalDegreeCount, cachedSetDegreeCount).ToString();
+            cachedStatsInfoCount = count;
+            cachedStatsInfoTotal = cachedTotalDegreeCount;
+            cachedStatsInfoSet = cachedSetDegreeCount;
+            return cachedStatsInfo;
+        }
+
+        #endregion
+
         #region 特性 tooltip 缓存（避免每帧为每行重建完整 Pawn）
 
         // 旧实现：每帧、每行都**立即**调用 GetTraitFullTooltip，而老版占位 Pawn 的构造
@@ -228,7 +379,7 @@ namespace QING_Traits
             GameFont prevFont = Text.Font;
             TextAnchor prevAnchor = Text.Anchor;
 
-            string title = "QING_GlossaryBook_Title".Translate();
+            string title = Localize("QING_GlossaryBook_Title");
 
             Text.Font = GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleCenter;
@@ -299,7 +450,7 @@ namespace QING_Traits
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = QingBookTheme.TextMuted;
-            Widgets.Label(headerRect, "QING_GlossaryBook_SidebarTitle".Translate());
+            Widgets.Label(headerRect, Localize("QING_GlossaryBook_SidebarTitle"));
 
             Widgets.DrawBoxSolid(
                 new Rect(headerRect.x, headerRect.yMax + 3f, headerRect.width, 1f),
@@ -369,13 +520,13 @@ namespace QING_Traits
                     // 章节序号：两位数字，弱烫金色，作为「卷次」的视觉锚点
                     Text.Font = GameFont.Tiny;
                     GUI.color = QingBookTheme.GildingDim;
-                    Widgets.Label(new Rect(itemRect.x + 4f, itemRect.y, 20f, itemHeight), chapterNo.ToString("00"));
+                    Widgets.Label(new Rect(itemRect.x + 4f, itemRect.y, 20f, itemHeight), TwoDigitNumbers[chapterNo < 100 ? chapterNo : 0]);
 
                     Text.Font = GameFont.Small;
                     GUI.color = isActive ? QingBookTheme.TextHover : QingBookTheme.TextHeading;
                     Widgets.Label(
                         new Rect(itemRect.x + 26f, itemRect.y, itemRect.width - 30f, itemHeight),
-                        page.DisplayLabel);
+                        GetPageDisplayLabel(page));
                 }
                 else
                 {
@@ -385,7 +536,7 @@ namespace QING_Traits
                         : (isHover ? QingBookTheme.TextBody : QingBookTheme.TextDim);
                     Widgets.Label(
                         new Rect(itemRect.x + 10f, itemRect.y, itemRect.width - 14f, itemHeight),
-                        page.DisplayLabel);
+                        GetPageDisplayLabel(page));
                 }
 
                 if (!isSection && Widgets.ButtonInvisible(itemRect))
@@ -446,7 +597,7 @@ namespace QING_Traits
                 TextAnchor prevAnchor = Text.Anchor;
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = QingBookTheme.TextMuted;
-                Widgets.Label(mdRect, "QING_GlossaryBook_Placeholder".Translate());
+                Widgets.Label(mdRect, Localize("QING_GlossaryBook_Placeholder"));
                 GUI.color = prevColor;
                 Text.Anchor = prevAnchor;
             }
@@ -460,6 +611,15 @@ namespace QING_Traits
             public TraitDegreeData degreeData;
             public RarityType rarity;
             public string modName;
+
+            /// <summary>行显示名（degreeData.LabelCap 在筛选刷新时算一次）</summary>
+            public string displayName;
+
+            /// <summary>惰性 tooltip 取词器（随条目缓存，避免每帧 new 闭包）</summary>
+            public Func<string> tooltip;
+
+            /// <summary>tooltip 唯一 id（特性 shortHash + 等级）</summary>
+            public int tooltipId;
         }
 
         private void DrawTraitBrowser(Rect rect)
@@ -483,7 +643,7 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = QingBookTheme.TextHeading;
             // 玩家可见：标题栏统一用 DisplayLabel，保证切到英文时标题也跟着翻译
-            Widgets.Label(titleRect, page.DisplayLabel);
+            Widgets.Label(titleRect, GetPageDisplayLabel(page));
             y = titleRect.yMax + 4f;
 
             Widgets.DrawBoxSolid(new Rect(innerRect.x, y, innerRect.width, 1f), QingBookTheme.SeparatorIn);
@@ -516,11 +676,11 @@ namespace QING_Traits
             GUI.color = QingBookTheme.TextMuted;
 
             float hx = headerRow.x;
-            Widgets.Label(new Rect(hx, headerRow.y, rarityWidth, headerRow.height), "QING_Glossary_Col_Rarity".Translate());
+            Widgets.Label(new Rect(hx, headerRow.y, rarityWidth, headerRow.height), Localize("QING_Glossary_Col_Rarity"));
             hx += rarityWidth;
-            Widgets.Label(new Rect(hx, headerRow.y, nameWidth, headerRow.height), "QING_Glossary_Col_TraitName".Translate());
+            Widgets.Label(new Rect(hx, headerRow.y, nameWidth, headerRow.height), Localize("QING_Glossary_Col_TraitName"));
             hx += nameWidth;
-            Widgets.Label(new Rect(hx, headerRow.y, sourceWidth, headerRow.height), "QING_Glossary_Col_Source".Translate());
+            Widgets.Label(new Rect(hx, headerRow.y, sourceWidth, headerRow.height), Localize("QING_Glossary_Col_Source"));
 
             Widgets.DrawBoxSolid(
                 new Rect(headerRow.x, headerRow.yMax, headerRow.width, 1f),
@@ -542,10 +702,16 @@ namespace QING_Traits
             GameFont bodyFont = FontLevels[fontSizeLevel];
             Text.Font = bodyFont;
             float curY = 0f;
+            int entryCount = browserFilteredEntries.Count;
 
-            for (int i = 0; i < browserFilteredEntries.Count; i++)
+            // 视口裁剪（#25）：只绘制滚动窗口内可见行 ±1 行缓冲，斑马纹仍按 i % 2 保持语义。
+            int firstVisible = Mathf.Max(0, (int)(browserScroll.y / rowHeight) - 1);
+            int lastVisible = Mathf.Min(entryCount, (int)((browserScroll.y + listRect.height) / rowHeight) + 2);
+
+            for (int i = firstVisible; i < lastVisible; i++)
             {
                 var entry = browserFilteredEntries[i];
+                curY = i * rowHeight;
                 Rect rowRect = new(0f, curY, scrollRect.width, rowHeight);
 
                 // 斑马纹：极淡暖白，只用来提示行边界，不抢稀有色块的注意力
@@ -578,21 +744,16 @@ namespace QING_Traits
                 Text.Font = bodyFont;
                 rx += rarityWidth;
 
-                string displayName = entry.degreeData.LabelCap;
+                string displayName = entry.displayName;
                 Rect nameRect = new(rx, curY, nameWidth, rowHeight);
                 Text.Anchor = TextAnchor.MiddleLeft;
                 GUI.color = QingBookTheme.TextBody;
                 Widgets.Label(nameRect, displayName);
                 GUI.color = Color.white;
-                // 惰性取词器：只有鼠标悬停在该行时才构建 tooltip（原实现每帧每行都构建）。
-                // 闭包捕获的是「本轮局部副本」，避免循环变量在下一轮被改写；
-                // uniqueId 用「特性 shortHash + 等级」组合，保证悬停位置稳定、不同行不互相串扰。
-                TraitDef tooltipDef = entry.def;
-                TraitDegreeData tooltipData = entry.degreeData;
-                string tooltipModName = entry.modName;
-                TooltipHandler.TipRegion(nameRect,
-                    () => GetTraitFullTooltip(tooltipDef, tooltipData, tooltipModName),
-                    Gen.HashCombineInt(tooltipDef.shortHash, tooltipData.degree));
+                // 惰性取词器：Func 在 RefreshBrowserFilter 构建行数据时创建一次并随条目缓存，
+                // 不再每帧、每行 new 一个闭包；uniqueId 用「特性 shortHash + 等级」组合，
+                // 保证悬停位置稳定、不同行不互相串扰。
+                TooltipHandler.TipRegion(nameRect, entry.tooltip, entry.tooltipId);
                 rx += nameWidth;
 
                 Rect sourceRect = new(rx, curY, sourceWidth, rowHeight);
@@ -601,9 +762,10 @@ namespace QING_Traits
                 Widgets.Label(sourceRect, entry.modName);
                 Text.Font = bodyFont;
                 GUI.color = Color.white;
-
-                curY += rowHeight;
             }
+
+            // 页脚位置仍锚定在完整列表末尾（而不是最后一个可见行）
+            curY = entryCount * rowHeight;
 
             // 页脚统计。旧实现在**每帧**双重遍历 DefDatabase<TraitDef>.AllDefsListForReading
             // 算这两组数字 —— 特性多的时候这一处就是白烧 CPU。现在只在首帧算一次。
@@ -615,7 +777,7 @@ namespace QING_Traits
             GUI.color = QingBookTheme.TextMuted;
             Text.Anchor = TextAnchor.MiddleLeft;
 
-            Widgets.Label(infoRect, "QING_Glossary_StatsInfo".Translate(browserFilteredEntries.Count, cachedTotalDegreeCount, cachedSetDegreeCount));
+            Widgets.Label(infoRect, GetStatsInfoLabel());
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             Text.Font = bodyFont;
@@ -671,7 +833,9 @@ namespace QING_Traits
             float btnY = rect.y + (rect.height - btnH) * 0.5f;
             float x = rect.x + 6f;
 
-            string[] rarityLabels = ["QING_Glossary_Filter_All".Translate(), "B", "N", "R", "SR", "SSR", "UR"];
+            EnsureLocalizationCache();
+            cachedRarityFilterLabels ??= [Localize("QING_Glossary_Filter_All"), "B", "N", "R", "SR", "SSR", "UR"];
+            string[] rarityLabels = cachedRarityFilterLabels;
             for (int i = 0; i < rarityLabels.Length; i++)
             {
                 int idx = i - 1;
@@ -691,7 +855,7 @@ namespace QING_Traits
 
             x += 4f;
             Rect unsetBtnRect = new(x, btnY, 44f, btnH);
-            if (DrawFilterChip(unsetBtnRect, "QING_Glossary_Filter_Unset".Translate(), browserRarityFilter == -2, QingBookTheme.TextMuted))
+            if (DrawFilterChip(unsetBtnRect, Localize("QING_Glossary_Filter_Unset"), browserRarityFilter == -2, QingBookTheme.TextMuted))
             {
                 browserRarityFilter = -2;
                 browserNeedsRefresh = true;
@@ -701,11 +865,16 @@ namespace QING_Traits
 
             // ── 来源下拉 ──
             Rect sourceRect = new(x, btnY, 140f, btnH);
-            string sourceLabel = browserModFilter.Length > 16 ? browserModFilter.Substring(0, 16) + "…" : browserModFilter;
+            if (cachedSourceLabelKey != browserModFilter)
+            {
+                cachedSourceLabelKey = browserModFilter;
+                cachedSourceLabel = browserModFilter.Length > 16 ? browserModFilter.Substring(0, 16) + "…" : browserModFilter;
+            }
+            string sourceLabel = cachedSourceLabel;
             bool isAllMods = browserModFilter == "All";
             if (DrawFilterChip(sourceRect, sourceLabel, !isAllMods, QingBookTheme.Gilding))
             {
-                var options = new List<FloatMenuOption> { new("QING_Glossary_Filter_AllMods".Translate(), () => { browserModFilter = "All"; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }) };
+                var options = new List<FloatMenuOption> { new(Localize("QING_Glossary_Filter_AllMods"), () => { browserModFilter = "All"; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }) };
                 foreach (var s in browserModSources)
                     options.Add(new FloatMenuOption(s, () => { browserModFilter = s; browserNeedsRefresh = true; browserFadeAlpha = 0.2f; }));
                 Find.WindowStack.Add(new FloatMenu(options));
@@ -735,7 +904,7 @@ namespace QING_Traits
                 GUI.color = QingBookTheme.TextMuted;
                 Widgets.Label(
                     new Rect(searchRect.x + 6f, searchRect.y, searchRect.width - 8f, searchRect.height),
-                    "QING_Glossary_SearchPlaceholder".Translate());
+                    Localize("QING_Glossary_SearchPlaceholder"));
                 GUI.color = prevColor;
                 Text.Anchor = prevAnchor;
             }
@@ -752,13 +921,8 @@ namespace QING_Traits
         /// </summary>
         private void DrawBreadcrumb(Rect rect, BookPage page)
         {
-            var breadcrumbs = new List<BookPage>();
-            var cur = page;
-            while (cur != null)
-            {
-                breadcrumbs.Insert(0, cur);
-                cur = cur.parentId != null ? BookContentDef.GetPage(cur.parentId) : null;
-            }
+            List<BookPage> breadcrumbs = GetBreadcrumbPath(page);
+            if (breadcrumbs == null || breadcrumbs.Count == 0) return;
 
             Color prevColor = GUI.color;
             GameFont prevFont = Text.Font;
@@ -767,11 +931,13 @@ namespace QING_Traits
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleLeft;
 
+            const string sep = " / ";
+            Vector2 sepSize = Text.CalcSize(sep);
             float x = rect.x;
             for (int i = 0; i < breadcrumbs.Count; i++)
             {
-                var bp = breadcrumbs[i];
-                string label = bp.DisplayLabel.Length > 12 ? bp.DisplayLabel.Substring(0, 12) + "…" : bp.DisplayLabel;
+                BookPage bp = breadcrumbs[i];
+                string label = GetBreadcrumbLabel(bp);
                 Vector2 size = Text.CalcSize(label);
                 Rect crumbRect = new(x, rect.y, size.x + 4f, rect.height);
 
@@ -782,8 +948,6 @@ namespace QING_Traits
 
                 if (i < breadcrumbs.Count - 1)
                 {
-                    string sep = " / ";
-                    Vector2 sepSize = Text.CalcSize(sep);
                     GUI.color = QingBookTheme.GildingDim;
                     Widgets.Label(new Rect(x, rect.y, sepSize.x, rect.height), sep);
                     x += sepSize.x;
@@ -819,32 +983,34 @@ namespace QING_Traits
 
             // ── 上一页 / 首页 / 下一页 ──
             Rect prevRect = new(centerX - 178f, btnY, 120f, btnHeight);
+            string prevLabel = Localize("QING_GlossaryBook_Prev");
             if (prev != null)
             {
-                if (Widgets.ButtonText(prevRect, "QING_GlossaryBook_Prev".Translate()))
+                if (Widgets.ButtonText(prevRect, prevLabel))
                     NavigateTo(prev.id);
             }
             else
             {
                 GUI.color = new Color(1f, 1f, 1f, 0.35f);
-                Widgets.ButtonText(prevRect, "QING_GlossaryBook_Prev".Translate());
+                Widgets.ButtonText(prevRect, prevLabel);
                 GUI.color = Color.white;
             }
 
             Rect homeRect = new(centerX - 48f, btnY, 96f, btnHeight);
-            if (Widgets.ButtonText(homeRect, "QING_GlossaryBook_Home".Translate()))
+            if (Widgets.ButtonText(homeRect, Localize("QING_GlossaryBook_Home")))
                 NavigateTo("ch1_author");
 
             Rect nextRect = new(centerX + 58f, btnY, 120f, btnHeight);
+            string nextLabel = Localize("QING_GlossaryBook_Next");
             if (next != null)
             {
-                if (Widgets.ButtonText(nextRect, "QING_GlossaryBook_Next".Translate()))
+                if (Widgets.ButtonText(nextRect, nextLabel))
                     NavigateTo(next.id);
             }
             else
             {
                 GUI.color = new Color(1f, 1f, 1f, 0.35f);
-                Widgets.ButtonText(nextRect, "QING_GlossaryBook_Next".Translate());
+                Widgets.ButtonText(nextRect, nextLabel);
                 GUI.color = Color.white;
             }
 
@@ -868,14 +1034,11 @@ namespace QING_Traits
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleCenter;
             Rect fontLabelRect = new(rect.xMax - 64f, fontSizeY, 34f, 24f);
-            string[] fontLabels =
-            [
-                "QING_Glossary_Font_Small".Translate(),
-                "QING_Glossary_Font_Medium".Translate(),
-                "QING_Glossary_Font_Large".Translate(),
-            ];
+            string fontLabel = fontSizeLevel == 0
+                ? Localize("QING_Glossary_Font_Small")
+                : (fontSizeLevel == 1 ? Localize("QING_Glossary_Font_Medium") : Localize("QING_Glossary_Font_Large"));
             GUI.color = QingBookTheme.TextDim;
-            Widgets.Label(fontLabelRect, fontLabels[fontSizeLevel]);
+            Widgets.Label(fontLabelRect, fontLabel);
 
             Rect fontUpRect = new(rect.xMax - 28f, fontSizeY, 28f, 24f);
             GUI.color = Color.white;
@@ -1071,8 +1234,14 @@ namespace QING_Traits
         private void RefreshBrowserFilter()
         {
             browserFilteredEntries.Clear();
+
+            // 搜索词小写化提到循环外，避免每个特性等级都 ToLower 一次
+            bool hasSearch = !string.IsNullOrEmpty(browserSearchText);
+            string searchLower = hasSearch ? browserSearchText.ToLower() : null;
+
             foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
             {
+                string modName = def.modContentPack?.Name ?? "Unknown";
                 foreach (var degreeData in def.degreeDatas)
                 {
                     var rarity = TraitColorLoader.GetTraitRarityType(def, degreeData.degree);
@@ -1085,23 +1254,30 @@ namespace QING_Traits
                         if (rarity != RarityType.Unset) continue;
                     }
 
-                    if (browserModFilter != "All" && (def.modContentPack?.Name ?? "Unknown") != browserModFilter)
+                    if (browserModFilter != "All" && modName != browserModFilter)
                         continue;
 
-                    if (!string.IsNullOrEmpty(browserSearchText))
+                    string displayName = degreeData.LabelCap;
+
+                    if (hasSearch)
                     {
-                        string s = browserSearchText.ToLower();
-                        if (!degreeData.LabelCap.ToLower().Contains(s) &&
-                            (degreeData.description == null || !degreeData.description.ToLower().Contains(s)))
+                        if (!displayName.ToLower().Contains(searchLower) &&
+                            (degreeData.description == null || !degreeData.description.ToLower().Contains(searchLower)))
                             continue;
                     }
 
+                    TraitDef capturedDef = def;
+                    TraitDegreeData capturedDegree = degreeData;
+                    string capturedModName = modName;
                     browserFilteredEntries.Add(new TraitBrowserEntry
                     {
                         def = def,
                         degreeData = degreeData,
                         rarity = rarity,
-                        modName = def.modContentPack?.Name ?? "Unknown"
+                        modName = modName,
+                        displayName = displayName,
+                        tooltip = () => GetTraitFullTooltip(capturedDef, capturedDegree, capturedModName),
+                        tooltipId = Gen.HashCombineInt(def.shortHash, degreeData.degree)
                     });
                 }
             }
@@ -1139,15 +1315,30 @@ namespace QING_Traits
             _ => 9
         };
 
-        private static (string tag, Color color) GetRarityInfo(RarityType rarity)
+        private (string tag, Color color) GetRarityInfo(RarityType rarity)
         {
-            if (rarity == RarityType.Unset) return ("[?]", Color.gray);
+            EnsureLocalizationCache();
+            if (rarityInfoCache.TryGetValue(rarity, out (string tag, Color color) cached))
+                return cached;
+
+            if (rarity == RarityType.Unset)
+            {
+                (string, Color) unset = ("[?]", Color.gray);
+                rarityInfoCache[rarity] = unset;
+                return unset;
+            }
+
             var def = TraitRarityDefCache.GetRarityDef(rarity);
             if (def != null)
             {
                 string label = def.label.Length > 6 ? def.label.Substring(0, 6) : def.label;
-                return ($"[{label}]", def.GetColor());
+                (string, Color) found = ($"[{label}]", def.GetColor());
+                rarityInfoCache[rarity] = found;
+                return found;
             }
+
+            // 找不到稀有度 Def（初始化早期 / 数据异常）：返回兜底值但不缓存，
+            // 避免把错误兜底文本永久锁进缓存
             return rarity switch
             {
                 RarityType.B => ("[B]", new Color(0.54f, 0.54f, 0.54f)),

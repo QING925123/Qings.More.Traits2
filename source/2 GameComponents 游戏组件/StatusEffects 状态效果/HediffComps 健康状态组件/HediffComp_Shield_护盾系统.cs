@@ -588,6 +588,24 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 添加到 Pawn 后：让护盾渲染缓存失效，下一帧重新扫描该 Pawn 的 Hediff
+        /// </summary>
+        public override void PostAdd(DamageInfo? dinfo)
+        {
+            base.PostAdd(dinfo);
+            ShieldRenderCache.Invalidate(pawn);
+        }
+
+        /// <summary>
+        /// 从 Pawn 移除后：丢弃渲染缓存中的旧引用，避免绘制一个已不存在的护盾
+        /// </summary>
+        public override void PostRemoved()
+        {
+            base.PostRemoved();
+            ShieldRenderCache.Invalidate(pawn);
+        }
+
+        /// <summary>
         /// 每帧更新护盾状态
         /// 使用tick间隔控制刷新频率，降低性能占用
         /// </summary>
@@ -624,8 +642,8 @@ namespace QING_Traits
             // 处理护盾值恢复：冷却结束后，延迟时间过后开始恢复
             if (currentTick >= lastDamageTick + Props.TicksToBeginRecharge)
             {
-                // 检查护盾是否已满
-                if (currentEnergy >= EnergyMax)
+                // 检查护盾是否已满（复用本次 PostTick 已读取的上限，避免重复 GetStatValue）
+                if (currentEnergy >= energyMaxNow)
                 {
                     return;
                 }
@@ -650,7 +668,7 @@ namespace QING_Traits
                     {
                         // 对于资源消耗护盾，恢复量等于资源消耗量（1%资源值 = 1点护盾）
                         float energyToGain = consumptionAmount;
-                        float newEnergy = Mathf.Min(EnergyMax, currentEnergy + energyToGain);
+                        float newEnergy = Mathf.Min(energyMaxNow, currentEnergy + energyToGain);
                         currentEnergy = newEnergy;
                     }
                 }
@@ -658,7 +676,7 @@ namespace QING_Traits
                 {
                     // 未启用消耗系统时，正常恢复护盾值（乘以tick间隔保持总恢复量）
                     float energyToGain = EffectiveEnergyGainPerTick * Props.tickInterval;
-                    float newEnergy = Mathf.Min(EnergyMax, currentEnergy + energyToGain);
+                    float newEnergy = Mathf.Min(energyMaxNow, currentEnergy + energyToGain);
                     currentEnergy = newEnergy;
                 }
             }

@@ -28,8 +28,15 @@ namespace QING_Traits.Patches
         /// <returns>最小的水格代价；不存在适用组件时返回 null</returns>
         public static int? FindWaterCellCost(Pawn pawn, TerrainDef terrain)
         {
+            if (pawn == null)
+                return null;
+
+            // 优化：先走注册表 O(1) 查表（未命中说明读档后尚未自愈，回退全扫并回填）
+            if (QING_WaterStridingRegistry.TryGetCellCost(pawn, terrain, out int? cached))
+                return cached;
+
             // 防御性空值检查：health / hediffSet / hediffs 任一为 null 都直接退出
-            var hediffs = pawn?.health?.hediffSet?.hediffs;
+            var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null)
                 return null;
 
@@ -69,6 +76,7 @@ namespace QING_Traits.Patches
                 }
             }
 
+            QING_WaterStridingRegistry.Rebuild(pawn);
             return best;
         }
 
@@ -78,14 +86,18 @@ namespace QING_Traits.Patches
         /// </summary>
         public static bool ShouldIgnoreSoakingWet(Pawn pawn, TerrainDef terrain)
         {
-            if (terrain == null)
+            if (pawn == null || terrain == null)
                 return false;
 
-            var hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (QING_WaterStridingRegistry.TryShouldIgnoreSoakingWet(pawn, terrain, out bool cached))
+                return cached;
+
+            var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null)
                 return false;
 
-            for (int i = 0; i < hediffs.Count; i++)
+            bool result = false;
+            for (int i = 0; i < hediffs.Count && !result; i++)
             {
                 if (hediffs[i] is not HediffWithComps hediff)
                     continue;
@@ -103,11 +115,15 @@ namespace QING_Traits.Patches
                         continue;
 
                     if (QING_TerrainUtility.MatchesWaterFilter(terrain, striding.WaterDepthFilter))
-                        return true;
+                    {
+                        result = true;
+                        break;
+                    }
                 }
             }
 
-            return false;
+            QING_WaterStridingRegistry.Rebuild(pawn);
+            return result;
         }
     }
 

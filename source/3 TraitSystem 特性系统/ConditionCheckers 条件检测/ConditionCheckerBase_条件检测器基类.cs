@@ -1,6 +1,11 @@
 using System;
+using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using System.Text;
 using RimWorld;
 using Verse;
 using QING_Traits.CacheSystem;
@@ -31,7 +36,90 @@ namespace QING_Traits.ConditionCheckers
         /// 将关键参数拼接到缓存键中，确保不同参数的检测结果独立缓存。
         /// </summary>
         /// <returns>用于结果缓存的唯一键</returns>
-        public virtual string GetCacheKey() => CheckerId;
+        public virtual string GetCacheKey() => cachedCacheKey ??= BuildReflectiveCacheKey();
+
+        private string cachedCacheKey;
+
+        private static readonly ConcurrentDictionary<Type, PropertyInfo[]> cacheKeyPropsCache = new();
+
+        /// <summary>
+        /// 配置在构造后发生变化时调用，让惰性缓存键在下次访问时重建。
+        /// </summary>
+        protected void InvalidateCacheKey() => cachedCacheKey = null;
+
+        /// <summary>
+        /// 默认实现：把检测器公开实例属性的值拼进缓存键（兜底）。
+        /// 修复「参数化检测器忘记重写 GetCacheKey 导致同类型同 Tick 结果串用」：
+        /// 默认实现也带参数签名，不再假设同类型检测器的结果一定相同。
+        /// 键会在首次访问时算好并缓存，避免每次 Check 都拼字符串/反射。
+        /// </summary>
+        private string BuildReflectiveCacheKey()
+        {
+            PropertyInfo[] props = cacheKeyPropsCache.GetOrAdd(GetType(), static t => t
+                .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                .Where(p => p.CanRead && p.GetIndexParameters().Length == 0)
+                .OrderBy(p => p.Name, StringComparer.Ordinal)
+                .ToArray());
+
+            StringBuilder sb = new(CheckerId);
+            for (int i = 0; i < props.Length; i++)
+            {
+                PropertyInfo prop = props[i];
+                object value;
+                try
+                {
+                    value = prop.GetValue(this);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                sb.Append('|').Append(prop.Name).Append('=');
+                AppendCacheKeyValue(sb, value);
+            }
+
+            return sb.ToString();
+        }
+
+        private static void AppendCacheKeyValue(StringBuilder sb, object value)
+        {
+            switch (value)
+            {
+                case null:
+                    sb.Append("null");
+                    break;
+                case string s:
+                    sb.Append(s);
+                    break;
+                case Def def:
+                    sb.Append(def.defName);
+                    break;
+                case float f:
+                    sb.Append(f.ToString("R", CultureInfo.InvariantCulture));
+                    break;
+                case double d:
+                    sb.Append(d.ToString("R", CultureInfo.InvariantCulture));
+                    break;
+                case IEnumerable enumerable:
+                    sb.Append('[');
+                    bool first = true;
+                    foreach (object item in enumerable)
+                    {
+                        if (!first) sb.Append(',');
+                        first = false;
+                        AppendCacheKeyValue(sb, item);
+                    }
+                    sb.Append(']');
+                    break;
+                case IFormattable formattable:
+                    sb.Append(formattable.ToString(null, CultureInfo.InvariantCulture));
+                    break;
+                default:
+                    sb.Append(value.ToString());
+                    break;
+            }
+        }
 
         /// <summary>
         /// 检测器显示名称

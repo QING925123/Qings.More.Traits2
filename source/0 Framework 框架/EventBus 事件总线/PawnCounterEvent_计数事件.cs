@@ -68,10 +68,10 @@ namespace QING_Traits.EventBus
         /// 拼入 tick 与自增序号，使每次调用都得到唯一值：
         /// 这样即使被错误地送进 <c>TriggerEvent</c> 的去重缓存，也不会丢失任何一次计数。
         /// </summary>
-        public string GetDeduplicationKey()
+        public EventKey GetDeduplicationKey()
         {
             long seq = Interlocked.Increment(ref sequenceCounter);
-            return $"PawnCounter_{Pawn?.ThingID ?? "null"}_{CounterType}_{GenTicks.TicksGame}_{seq}";
+            return new EventKey(EventKey.KindPawnCounter, Pawn?.ThingID, $"{CounterType}_{GenTicks.TicksGame}_{seq}");
         }
     }
 

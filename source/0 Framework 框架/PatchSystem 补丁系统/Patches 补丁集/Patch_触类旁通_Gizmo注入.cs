@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using Verse;
 
@@ -29,6 +30,11 @@ namespace QING_Traits.PatchSystem
     internal static class Patch_CLPT_PawnGetGizmos
     {
         /// <summary>
+        /// Pawn → 缓存的 Gizmo 条目（键为弱引用，Pawn 被回收后自动消失）
+        /// </summary>
+        private static readonly ConditionalWeakTable<Pawn, GizmoCacheEntry> gizmoCache = new();
+
+        /// <summary>
         /// Postfix：在角色指令列表末尾追加「触类旁通」按钮。
         /// </summary>
         [HarmonyPostfix]
@@ -42,18 +48,27 @@ namespace QING_Traits.PatchSystem
 
             if (!QING_CLPTTraitCache.Has(__instance)) return;
 
-            __result = __result.Concat(new[] { CreateGizmo(__instance) });
+            // 按钮按 Pawn 缓存：GetGizmos 每帧都会被选中角色调用，
+            // 旧实现每次都 new Command_Action + 两次 Translate + 一次 Concat。
+            if (!gizmoCache.TryGetValue(__instance, out GizmoCacheEntry entry))
+            {
+                entry = CreateEntry(__instance);
+                gizmoCache.Remove(__instance);
+                gizmoCache.Add(__instance, entry);
+            }
+            entry.EnsureLocalization();
+
+            // 使用缓存好的单元素数组，Concat 不再每帧分配数组
+            __result = __result.Concat(entry.SingleGizmoArray);
         }
 
         /// <summary>
-        /// 构造按钮。动作里再取一次 pool，避免把数据快照闭包进 Gizmo 导致读到过期值。
+        /// 初始构造按钮。动作里再取一次 pool，避免把数据快照闭包进 Gizmo 导致读到过期值。
         /// </summary>
-        private static Gizmo CreateGizmo(Pawn pawn)
+        private static GizmoCacheEntry CreateEntry(Pawn pawn)
         {
-            return new Command_Action
+            Command_Action gizmo = new Command_Action
             {
-                defaultLabel = "QING_CLPT_Gizmo_Label".Translate().ToString(),
-                defaultDesc = "QING_CLPT_Gizmo_Desc".Translate().ToString(),
                 icon = TexButton.Info,
                 action = delegate
                 {
@@ -63,6 +78,40 @@ namespace QING_Traits.PatchSystem
                     Find.WindowStack.Add(new Window_QING_CLPT(pawn));
                 }
             };
+            return new GizmoCacheEntry(gizmo);
+        }
+
+        /// <summary>
+        /// 单个 Pawn 的 Gizmo 缓存条目
+        /// </summary>
+        private sealed class GizmoCacheEntry
+        {
+            internal readonly Command_Action Gizmo;
+
+            /// <summary>缓存好的单元素数组，避免 Concat 时每帧 new[]</summary>
+            internal readonly Gizmo[] SingleGizmoArray;
+
+            private string cachedLanguageFolder;
+
+            internal GizmoCacheEntry(Command_Action gizmo)
+            {
+                Gizmo = gizmo;
+                SingleGizmoArray = new Gizmo[] { gizmo };
+                EnsureLocalization();
+            }
+
+            /// <summary>
+            /// 语言切换时刷新按钮文本（窗口设置里改语言后不用重启即可生效）
+            /// </summary>
+            internal void EnsureLocalization()
+            {
+                string folder = LanguageDatabase.activeLanguage?.folderName;
+                if (Gizmo.defaultLabel != null && folder == cachedLanguageFolder) return;
+
+                cachedLanguageFolder = folder;
+                Gizmo.defaultLabel = "QING_CLPT_Gizmo_Label".Translate().ToString();
+                Gizmo.defaultDesc = "QING_CLPT_Gizmo_Desc".Translate().ToString();
+            }
         }
     }
 }

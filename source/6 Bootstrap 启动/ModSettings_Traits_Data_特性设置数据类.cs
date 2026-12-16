@@ -21,6 +21,8 @@ namespace QING_Traits
         {
             public RimWorld.TraitDef Def;
             public TraitDegreeData Data;
+            /// <summary>预计算的 "{defName}_{degree}" 键，避免热路径反复插值</summary>
+            public string Key;
             public string Label;
             public string OriginalLabel;
             public string PlainLabel;
@@ -43,5 +45,13 @@ namespace QING_Traits
         /// 但 allRows 是静态缓存不会自动刷新，需借此字段检测语言变化并触发重建。
         /// </summary>
         private static string allRowsLangFolder;
+
+        /// <summary>特性行排序脏标记（#22）：重建/切换模式/设置值变更时置 true</summary>
+        private static bool rowsNeedSort = true;
+        /// <summary>上次排序时记录的 Settings.DisplayRevision</summary>
+        private static int lastSortRevision = -1;
+
+        /// <summary>过滤结果复用缓冲区（#23），避免每帧分配 List</summary>
+        private static readonly List<TraitRowData> filteredRowsBuffer = new();
     }
 }

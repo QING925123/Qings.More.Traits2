@@ -59,7 +59,7 @@ namespace QING_Traits.EventBus
         /// <param name="gameEvent">事件实例</param>
         public void TriggerEvent<T>(T gameEvent) where T : IGameEvent
         {
-            string eventKey = gameEvent.GetDeduplicationKey();
+            EventKey eventKey = gameEvent.GetDeduplicationKey();
             if (!cacheManager.ShouldProcessEvent(eventKey))
                 return;
 
@@ -143,7 +143,7 @@ namespace QING_Traits.EventBus
         /// 用于特性移除时清除对应的添加事件缓存，确保重新添加时不会被去重机制拦截
         /// </summary>
         /// <param name="eventKey">需要失效的事件键</param>
-        public void InvalidateEventCache(string eventKey)
+        public void InvalidateEventCache(EventKey eventKey)
         {
             cacheManager.InvalidateEventCache(eventKey);
         }
@@ -162,8 +162,6 @@ namespace QING_Traits.EventBus
                 Instance.RegisterHandler<TraitRemovedEvent>(new TraitRemovedEventHandler());
                 Instance.RegisterHandler<PawnKilledEvent>(new PawnKilledEventHandler());
                 Instance.RegisterHandler<PawnResurrectedEvent>(new PawnResurrectedEventHandler());
-                Instance.RegisterHandler<MeleeAttackEvent>(new MeleeAttackEventHandler());
-                Instance.RegisterHandler<RangedAttackEvent>(new RangedAttackEventHandler());
                 Instance.RegisterHandler<PawnSpawnedEvent>(new PawnSpawnedEventHandler());
                 // 波次四新增：计数器事件 —— 进食/击杀/建造/交易等 16 类事件计数统一在此处理
                 Instance.RegisterHandler<PawnCounterEvent>(new PawnCounterEventHandler());
@@ -202,6 +200,54 @@ namespace QING_Traits.EventBus
     }
     
     /// <summary>
+    /// 事件去重键（值类型，避免热路径字符串插值分配）
+    /// 由「事件种类 + 两个标识串」构成，字符串按 Ordinal 比较；
+    /// 键字符串直接引用 Pawn.ThingID / TraitDef.defName 等既有字符串，不再拼接新串。
+    /// </summary>
+    public readonly struct EventKey : IEquatable<EventKey>
+    {
+        public const byte KindTraitAdded = 1;
+        public const byte KindTraitRemoved = 2;
+        public const byte KindPawnKilled = 3;
+        public const byte KindPawnResurrected = 4;
+        public const byte KindPawnSpawned = 5;
+        public const byte KindPawnCounter = 6;
+
+        public readonly byte Kind;
+        public readonly string A;
+        public readonly string B;
+
+        public EventKey(byte kind, string a, string b = null)
+        {
+            Kind = kind;
+            A = a;
+            B = b;
+        }
+
+        public bool Equals(EventKey other)
+        {
+            return Kind == other.Kind
+                && string.Equals(A, other.A, StringComparison.Ordinal)
+                && string.Equals(B, other.B, StringComparison.Ordinal);
+        }
+
+        public override bool Equals(object obj) => obj is EventKey other && Equals(other);
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hash = Kind;
+                hash = hash * 397 ^ (A != null ? A.GetHashCode() : 0);
+                hash = hash * 397 ^ (B != null ? B.GetHashCode() : 0);
+                return hash;
+            }
+        }
+
+        public override string ToString() => $"{Kind}:{A}:{B}";
+    }
+
+    /// <summary>
     /// 游戏事件接口
     /// </summary>
     public interface IGameEvent
@@ -209,9 +255,8 @@ namespace QING_Traits.EventBus
         /// <summary>
         /// 获取事件的确定性去重键
         /// 用于防止同一事件在短时间内被重复处理
-        /// 格式：事件类型_PawnID_关键字段
         /// </summary>
-        string GetDeduplicationKey();
+        EventKey GetDeduplicationKey();
     }
     
     /// <summary>
@@ -302,7 +347,7 @@ namespace QING_Traits.EventBus
     public class Qing_EventCacheManager
     {
         // 事件缓存字典：去重键 → 上次处理时的游戏刻
-        private readonly Dictionary<string, int> eventCache = [];
+        private readonly Dictionary<EventKey, int> eventCache = [];
 
         // 过期顺序队列：按“写入游戏刻”单调递增记录每一个缓存项。
         //
@@ -338,9 +383,9 @@ namespace QING_Traits.EventBus
         /// 过期队列条目：写入时的键与游戏刻，用于判断队列项是否仍然有效。
         /// 用 readonly struct 是为了让 Queue 内部只搬值、不产生堆分配。
         /// </summary>
-        private readonly struct CacheEntry(string key, int tick)
+        private readonly struct CacheEntry(EventKey key, int tick)
         {
-            public readonly string Key = key;
+            public readonly EventKey Key = key;
             public readonly int Tick = tick;
         }
         
@@ -353,7 +398,7 @@ namespace QING_Traits.EventBus
         /// </summary>
         /// <param name="eventKey">事件键</param>
         /// <returns>是否应该处理</returns>
-        public bool ShouldProcessEvent(string eventKey)
+        public bool ShouldProcessEvent(EventKey eventKey)
         {
             int currentTick = Find.TickManager.TicksGame;
 
@@ -482,13 +527,10 @@ namespace QING_Traits.EventBus
         /// 所以这里不需要额外维护顺序；最坏情况只是队列比字典略长，由 CleanupCache 的兜底重建回收。
         /// </remarks>
         /// <param name="eventKey">需要失效的事件键</param>
-        public void InvalidateEventCache(string eventKey)
+        public void InvalidateEventCache(EventKey eventKey)
         {
-            if (eventKey != null)
-            {
-                // Dictionary.Remove 不存在时返回 false，不必先 ContainsKey 再删（旧写法是两次查表）
-                eventCache.Remove(eventKey);
-            }
+            // Dictionary.Remove 不存在时返回 false，不必先 ContainsKey 再删（旧写法是两次查表）
+            eventCache.Remove(eventKey);
         }
         
         /// <summary>
@@ -510,7 +552,7 @@ namespace QING_Traits.EventBus
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
 
-        public string GetDeduplicationKey() => $"TraitAdded_{Pawn?.ThingID ?? "null"}_{Trait?.def?.defName ?? "null"}";
+        public EventKey GetDeduplicationKey() => new(EventKey.KindTraitAdded, Pawn?.ThingID, Trait?.def?.defName);
     }
 
     /// <summary>
@@ -521,7 +563,7 @@ namespace QING_Traits.EventBus
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
 
-        public string GetDeduplicationKey() => $"TraitRemoved_{Pawn?.ThingID ?? "null"}_{Trait?.def?.defName ?? "null"}";
+        public EventKey GetDeduplicationKey() => new(EventKey.KindTraitRemoved, Pawn?.ThingID, Trait?.def?.defName);
     }
 
     /// <summary>
@@ -533,7 +575,7 @@ namespace QING_Traits.EventBus
         public DamageInfo? DamageInfo { get; } = damageInfo;
         public Pawn Killer { get; } = killer;
 
-        public string GetDeduplicationKey() => $"PawnKilled_{Pawn?.ThingID ?? "null"}";
+        public EventKey GetDeduplicationKey() => new(EventKey.KindPawnKilled, Pawn?.ThingID);
     }
 
     /// <summary>
@@ -543,31 +585,7 @@ namespace QING_Traits.EventBus
     {
         public Pawn Pawn { get; } = pawn;
 
-        public string GetDeduplicationKey() => $"PawnResurrected_{Pawn?.ThingID ?? "null"}";
-    }
-
-    /// <summary>
-    /// 近战攻击事件
-    /// </summary>
-    public class MeleeAttackEvent(Pawn instigator, Pawn target, DamageWorker.DamageResult damageResult) : IGameEvent
-    {
-        public Pawn Instigator { get; } = instigator;
-        public Pawn Target { get; } = target;
-        public DamageWorker.DamageResult DamageResult { get; } = damageResult;
-
-        public string GetDeduplicationKey() => $"MeleeAttack_{Instigator?.ThingID ?? "null"}_{Target?.ThingID ?? "null"}";
-    }
-
-    /// <summary>
-    /// 远程攻击事件
-    /// </summary>
-    public class RangedAttackEvent(Pawn instigator, Pawn target, DamageWorker.DamageResult damageResult) : IGameEvent
-    {
-        public Pawn Instigator { get; } = instigator;
-        public Pawn Target { get; } = target;
-        public DamageWorker.DamageResult DamageResult { get; } = damageResult;
-
-        public string GetDeduplicationKey() => $"RangedAttack_{Instigator?.ThingID ?? "null"}_{Target?.ThingID ?? "null"}";
+        public EventKey GetDeduplicationKey() => new(EventKey.KindPawnResurrected, Pawn?.ThingID);
     }
 
     /// <summary>
@@ -579,7 +597,7 @@ namespace QING_Traits.EventBus
         public Map Map { get; } = map;
         public bool RespawningAfterLoad { get; } = respawningAfterLoad;
 
-        public string GetDeduplicationKey() => $"PawnSpawned_{Pawn?.ThingID ?? "null"}";
+        public EventKey GetDeduplicationKey() => new(EventKey.KindPawnSpawned, Pawn?.ThingID);
     }
 
     #endregion
@@ -620,7 +638,7 @@ namespace QING_Traits.EventBus
                 // 结果：健康状态、技能等都不会被赋予，必须存档载入后缓存清空才能恢复
                 //
                 // 修复方式：在移除特性时主动清除该 Pawn+TraitDef 组合的 TraitAdded 缓存记录
-                string addedCacheKey = $"TraitAdded_{e.Pawn?.ThingID}_{e.Trait?.def?.defName}";
+                var addedCacheKey = new EventKey(EventKey.KindTraitAdded, e.Pawn?.ThingID, e.Trait?.def?.defName);
                 Qing_EventManager.Instance?.InvalidateEventCache(addedCacheKey);
 
                 // 处理特性移除逻辑
@@ -663,128 +681,6 @@ namespace QING_Traits.EventBus
             {
                 // 处理复活逻辑
                 Qing_TraitManager.OnPawnResurrected(e.Pawn);
-            }
-        }
-    }
-    
-    /// <summary>
-    /// 近战攻击事件处理器
-    /// </summary>
-    public class MeleeAttackEventHandler : IEventHandler
-    {
-        public void HandleEvent(IGameEvent gameEvent)
-        {
-            if (gameEvent is MeleeAttackEvent e)
-            {
-                // 处理近战攻击效果
-                TryTriggerAttackEffect(e.Instigator, e.Target, true);
-            }
-        }
-        
-        /// <summary>
-        /// 尝试触发攻击效果
-        /// </summary>
-        private void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
-        {
-            if (instigator == null || target == null)
-            {
-                return;
-            }
-            
-            // 检查攻击者是否有特性
-            if (instigator.story?.traits == null)
-            {
-                return;
-            }
-            
-            // 遍历所有特性
-            foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
-            {
-                if (trait == null)
-                {
-                    continue;
-                }
-                
-                // 获取特性的Def
-                global::RimWorld.TraitDef traitDef = trait.def;
-                if (traitDef == null)
-                {
-                    continue;
-                }
-                
-                // 检查特性是否有CompProperties_TraitAttackEffect扩展
-                CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
-                if (compProps == null)
-                {
-                    continue;
-                }
-                
-                // 创建临时组件实例来应用效果
-                CompTraitAttackEffect tempComp = CompTraitAttackEffect.GetFor(compProps);
-                
-                // 尝试应用效果
-                tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
-            }
-        }
-    }
-    
-    /// <summary>
-    /// 远程攻击事件处理器
-    /// </summary>
-    public class RangedAttackEventHandler : IEventHandler
-    {
-        public void HandleEvent(IGameEvent gameEvent)
-        {
-            if (gameEvent is RangedAttackEvent e)
-            {
-                // 处理远程攻击效果
-                TryTriggerAttackEffect(e.Instigator, e.Target, false);
-            }
-        }
-        
-        /// <summary>
-        /// 尝试触发攻击效果
-        /// </summary>
-        private void TryTriggerAttackEffect(Pawn instigator, Pawn target, bool isMeleeAttack)
-        {
-            if (instigator == null || target == null)
-            {
-                return;
-            }
-            
-            // 检查攻击者是否有特性
-            if (instigator.story?.traits == null)
-            {
-                return;
-            }
-            
-            // 遍历所有特性
-            foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
-            {
-                if (trait == null)
-                {
-                    continue;
-                }
-                
-                // 获取特性的Def
-                global::RimWorld.TraitDef traitDef = trait.def;
-                if (traitDef == null)
-                {
-                    continue;
-                }
-                
-                // 检查特性是否有CompProperties_TraitAttackEffect扩展
-                CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
-                if (compProps == null)
-                {
-                    continue;
-                }
-                
-                // 创建临时组件实例来应用效果
-                CompTraitAttackEffect tempComp = CompTraitAttackEffect.GetFor(compProps);
-                
-                // 尝试应用效果
-                tempComp.TryApplyEffects(target, instigator, isMeleeAttack);
             }
         }
     }

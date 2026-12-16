@@ -509,6 +509,10 @@ namespace QING_Traits.EventSystem
 
             public static void Postfix(Pawn_RelationsTracker __instance)
             {
+                // 性能优化：关系变化是中高频事件，没配节点 Def 时直接早退，
+                // 省掉反射取 pawn 与遍历 DirectRelations（参照 TriggerParentsBothDied 的做法）
+                if (GetNodes(QING_EventTriggerNodeType.BondWithAnimal).Count == 0) return;
+
                 var pawn = GetTrackerPawn(__instance);
                 if (pawn == null || pawn.Dead) return;
 

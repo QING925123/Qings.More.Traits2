@@ -431,7 +431,10 @@ namespace QING_Traits
         /// </summary>
         public List<ConditionCategory> GetAllConditionCategories()
         {
+            if (_allConditionCategories != null) return _allConditionCategories;
+
             var categories = new List<ConditionCategory>();
+            _allConditionCategories = categories;
 
             if (activateOnKill)
             {
@@ -476,6 +479,11 @@ namespace QING_Traits
         /// 同时保留 conditionCheckers 通用路径
         /// </summary>
         private List<CheckerConfig> _resolvedConfigs;
+
+        /// <summary>
+        /// 缓存的条件类别列表（配置在定义期已固定，不会变化；调用方只读）
+        /// </summary>
+        private List<ConditionCategory> _allConditionCategories;
 
         /// <summary>
         /// 获取所有条件检测器调用配置（含快捷字段映射）

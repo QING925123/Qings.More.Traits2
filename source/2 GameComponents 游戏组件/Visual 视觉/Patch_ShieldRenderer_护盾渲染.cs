@@ -1,9 +1,9 @@
 using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
-using System.Reflection;
 using QING_Traits.PatchSystem;
 
 namespace QING_Traits
@@ -30,8 +30,9 @@ namespace QING_Traits
         /// </summary>
         private static readonly Dictionary<string, Material> ShieldMaterials = [];
 
-        /// <summary>缓存的PawnRenderer.pawn字段反射引用，避免每帧Traverse.Create开销</summary>
-        private static FieldInfo cachedPawnField_PawnRenderer;
+        /// <summary>PawnRenderer.pawn 字段的强类型访问器（Harmony 生成的委托，零反射分配）</summary>
+        private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef
+            = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
 
         /// <summary>上次检查是否有护盾的游戏刻</summary>
         private static int lastShieldCheckTick = -1;
@@ -42,11 +43,8 @@ namespace QING_Traits
         /// <summary>护盾渲染距离阈值（平方）</summary>
         private const float RenderDistanceSquared = 2500f;
 
-        /// <summary>动画更新间隔（帧）- 降低动画更新频率以提高性能</summary>
-        private static readonly int AnimationUpdateInterval = 3;
-
-        /// <summary>当前帧计数器</summary>
-        private static int animationFrameCounter;
+        /// <summary>动画参数上次计算的游戏刻（同刻只算一次，N 个护盾共享）</summary>
+        private static int lastAnimationTick = -1;
 
         /// <summary>缓存的动画参数</summary>
         private static float cachedPulse;
@@ -61,10 +59,9 @@ namespace QING_Traits
                 return;
             }
 
-            // 获取pawn对象（使用缓存FieldInfo避免每帧Traverse.Create反射开销）
-            if (cachedPawnField_PawnRenderer == null)
-                cachedPawnField_PawnRenderer = AccessTools.Field(typeof(PawnRenderer), "pawn");
-            if (cachedPawnField_PawnRenderer?.GetValue(__instance) is not Pawn pawn || pawn.Dead || !pawn.Spawned)
+            // 获取pawn对象（强类型 FieldRef 委托访问，避免每帧 FieldInfo.GetValue 装箱与反射开销）
+            Pawn pawn = PawnRef(__instance);
+            if (pawn == null || pawn.Dead || !pawn.Spawned)
             {
                 return;
             }
@@ -76,8 +73,8 @@ namespace QING_Traits
                 return;
             }
 
-            // 查找护盾Hediff
-            Hediff_Shield shieldHediff = FindShieldHediff(pawn);
+            // 查找护盾Hediff（按 Pawn 缓存引用，仅在 Hediff 增删时失效）
+            Hediff_Shield shieldHediff = ShieldRenderCache.GetOrFind(pawn);
             if (shieldHediff == null)
             {
                 return;
@@ -135,29 +132,6 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 查找Pawn的护盾Hediff
-        /// </summary>
-        /// <param name="pawn">Pawn</param>
-        /// <returns>护盾Hediff，如果没有则返回null</returns>
-        private static Hediff_Shield FindShieldHediff(Pawn pawn)
-        {
-            if (pawn?.health?.hediffSet == null)
-            {
-                return null;
-            }
-
-            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
-            {
-                if (hediff is Hediff_Shield shield && shield.Energy > 0f && !shield.IsShieldInCooldown)
-                {
-                    return shield;
-                }
-            }
-
-            return null;
-        }
-
-        /// <summary>
         /// 检查是否应该显示护盾泡泡
         /// </summary>
         /// <param name="pawn">Pawn</param>
@@ -175,18 +149,19 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 更新动画参数（降低更新频率以提高性能）
+        /// 更新动画参数：按游戏刻计算，同一刻内无论有多少个护盾只算一次三角函数
         /// </summary>
         private static void UpdateAnimationParameters()
         {
-            animationFrameCounter++;
-            if (animationFrameCounter >= AnimationUpdateInterval)
+            int tick = GenTicks.TicksGame;
+            if (tick == lastAnimationTick)
             {
-                animationFrameCounter = 0;
-                float time = GenTicks.TicksGame * 0.005f; // 降低动画速度
-                cachedPulse = 1f + Mathf.Sin(time) * 0.08f; // 减小脉动幅度
-                cachedRotation = time * 3f; // 降低旋转速度
+                return;
             }
+            lastAnimationTick = tick;
+            float time = tick * 0.005f; // 降低动画速度
+            cachedPulse = 1f + Mathf.Sin(time) * 0.08f; // 减小脉动幅度
+            cachedRotation = time * 3f; // 降低旋转速度
         }
 
         /// <summary>
@@ -255,6 +230,67 @@ namespace QING_Traits
             Material newMat = MaterialPool.MatFrom(graphicPath, ShaderDatabase.TransparentPostLight);
             ShieldMaterials[graphicPath] = newMat;
             return newMat;
+        }
+    }
+
+    /// <summary>
+    /// 护盾 Hediff 的按 Pawn 引用缓存：
+    /// - 渲染每帧都要找 Hediff_Shield，原实现每帧遍历 hediffSet.hediffs；
+    /// - 这里缓存「该 Pawn 是否拥有护盾 Hediff」的查找结果，Hediff 增删时由 Hediff_Shield 主动失效；
+    /// - 用 ConditionalWeakTable 绑定 Pawn 生命周期，Pawn 被回收后条目自动消失，不泄漏、不跨档残留；
+    /// - 只缓存 Hediff 引用，能量/冷却等动态条件仍由调用方每帧判断。
+    /// </summary>
+    internal static class ShieldRenderCache
+    {
+        private sealed class Entry
+        {
+            public Hediff_Shield Shield;
+        }
+
+        private static readonly ConditionalWeakTable<Pawn, Entry> Cache = new();
+        private static readonly ConditionalWeakTable<Pawn, Entry>.CreateValueCallback CreateEntry
+            = static _ => new Entry();
+
+        /// <summary>获取或扫描 Pawn 的护盾 Hediff；没有则缓存 null 结果，等待增删时失效</summary>
+        public static Hediff_Shield GetOrFind(Pawn pawn)
+        {
+            if (pawn == null)
+            {
+                return null;
+            }
+
+            if (Cache.TryGetValue(pawn, out Entry entry))
+            {
+                return entry.Shield;
+            }
+
+            Hediff_Shield found = null;
+            HediffSet set = pawn.health?.hediffSet;
+            if (set != null)
+            {
+                List<Hediff> hediffs = set.hediffs;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    if (hediffs[i] is Hediff_Shield shield)
+                    {
+                        found = shield;
+                        break;
+                    }
+                }
+            }
+
+            entry = Cache.GetValue(pawn, CreateEntry);
+            entry.Shield = found;
+            return found;
+        }
+
+        /// <summary>Hediff_Shield 增删时调用，丢弃该 Pawn 的缓存条目</summary>
+        public static void Invalidate(Pawn pawn)
+        {
+            if (pawn != null)
+            {
+                Cache.Remove(pawn);
+            }
         }
     }
 }

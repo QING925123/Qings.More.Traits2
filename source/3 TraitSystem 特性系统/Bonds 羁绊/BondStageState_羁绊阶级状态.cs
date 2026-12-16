@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 using QING_Traits.CacheSystem;
 
@@ -97,6 +96,17 @@ namespace QING_Traits
         private static Dictionary<string, Dictionary<int, BondStateEntry>> activeBonds = new();
 
         /// <summary>
+        /// 每个羁绊分组当前的最大阶级（增量维护，避免全局查询每次遍历所有条目）
+        /// 与 activeBonds 中的分组同生命周期
+        /// </summary>
+        private static Dictionary<string, int> maxStageByDef = new();
+
+        /// <summary>
+        /// 每个羁绊分组当前的最大严重度（增量维护）
+        /// </summary>
+        private static Dictionary<string, float> maxSeverityByDef = new();
+
+        /// <summary>
         /// 更新指定Pawn的羁绊状态快照（由羁绊Comp定期调用）
         /// </summary>
         public static void UpdateStage(Pawn pawn, string hediffDefName, int stageIndex, float severity)
@@ -110,11 +120,35 @@ namespace QING_Traits
                 activeBonds[hediffDefName] = pawns;
             }
 
-            pawns[pawn.thingIDNumber] = new BondStateEntry
+            int pawnId = pawn.thingIDNumber;
+            bool hadOld = pawns.TryGetValue(pawnId, out BondStateEntry old);
+            pawns[pawnId] = new BondStateEntry
             {
                 stageIndex = stageIndex,
                 severity = severity
             };
+
+            // 增量维护最大值：
+            //   - 新值高于当前最大值 → 直接抬高；
+            //   - 被更新的条目原本就是最大值持有者且新值降低 → 重算该组最大值（可能下降）。
+            if (!maxStageByDef.TryGetValue(hediffDefName, out int maxStage) || stageIndex > maxStage)
+            {
+                maxStageByDef[hediffDefName] = stageIndex;
+            }
+            else if (hadOld && old.stageIndex >= maxStage && stageIndex < maxStage)
+            {
+                RecomputeMax(hediffDefName, pawns);
+            }
+
+            if (!maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity) || severity > maxSeverity)
+            {
+                maxSeverityByDef[hediffDefName] = severity;
+            }
+            else if (hadOld && old.severity >= maxSeverity && severity < maxSeverity)
+            {
+                // RecomputeMax 会同时重算阶级与严重度，上面若已重算过只需保持正确
+                RecomputeMax(hediffDefName, pawns);
+            }
         }
 
         /// <summary>
@@ -127,31 +161,66 @@ namespace QING_Traits
 
             if (activeBonds.TryGetValue(hediffDefName, out var pawns))
             {
-                pawns.Remove(pawn.thingIDNumber);
+                int pawnId = pawn.thingIDNumber;
+                bool hadOld = pawns.TryGetValue(pawnId, out BondStateEntry old);
+                pawns.Remove(pawnId);
+
                 if (pawns.Count == 0)
+                {
                     activeBonds.Remove(hediffDefName);
+                    maxStageByDef.Remove(hediffDefName);
+                    maxSeverityByDef.Remove(hediffDefName);
+                }
+                else if (hadOld
+                    && maxStageByDef.TryGetValue(hediffDefName, out int maxStage)
+                    && maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity)
+                    && (old.stageIndex >= maxStage || old.severity >= maxSeverity))
+                {
+                    // 移除的是最大值持有者：重算该组最大值
+                    RecomputeMax(hediffDefName, pawns);
+                }
             }
         }
 
         /// <summary>
+        /// 重算某个羁绊分组的最大值（仅在最大值持有者被更新/移除时调用，低频）
+        /// </summary>
+        private static void RecomputeMax(string hediffDefName, Dictionary<int, BondStateEntry> pawns)
+        {
+            int maxStage = int.MinValue;
+            float maxSeverity = float.MinValue;
+            foreach (var pair in pawns)
+            {
+                BondStateEntry entry = pair.Value;
+                if (entry.stageIndex > maxStage) maxStage = entry.stageIndex;
+                if (entry.severity > maxSeverity) maxSeverity = entry.severity;
+            }
+            maxStageByDef[hediffDefName] = maxStage;
+            maxSeverityByDef[hediffDefName] = maxSeverity;
+        }
+
+        /// <summary>
         /// 检查是否有任何殖民者的指定羁绊达到指定阶级（含）以上
+        /// （O(1)：直接读取增量维护的最大阶级）
         /// </summary>
         public static bool IsStageActive(string hediffDefName, int minStageIndex)
         {
-            if (!activeBonds.TryGetValue(hediffDefName, out var pawns))
+            if (!activeBonds.TryGetValue(hediffDefName, out _))
                 return false;
-            return pawns.Values.Any(entry => entry.stageIndex >= minStageIndex);
+            return maxStageByDef.TryGetValue(hediffDefName, out int maxStage) && maxStage >= minStageIndex;
         }
 
         /// <summary>
         /// 检查是否有任何殖民者的指定羁绊达到指定严重度（含）以上
+        /// （O(1)：直接读取增量维护的最大严重度）
         /// </summary>
         public static bool IsSeverityAtLeast(string hediffDefName, float minSeverity)
         {
-            if (!activeBonds.TryGetValue(hediffDefName, out var pawns))
+            if (!activeBonds.TryGetValue(hediffDefName, out _))
                 return false;
             // 添加浮点容差避免精度问题
-            return pawns.Values.Any(entry => entry.severity >= minSeverity - 0.001f);
+            return maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity)
+                && maxSeverity >= minSeverity - 0.001f;
         }
 
         /// <summary>
@@ -194,6 +263,8 @@ namespace QING_Traits
         public static void ClearAll()
         {
             activeBonds.Clear();
+            maxStageByDef.Clear();
+            maxSeverityByDef.Clear();
         }
     }
 }

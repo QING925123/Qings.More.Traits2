@@ -157,6 +157,7 @@ namespace QING_Traits
                                 {
                                     Def = def,
                                     Data = data,
+                                    Key = $"{def.defName}_{data.degree}",
                                     Label = rawLabel,
                                     OriginalLabel = rawLabel,
                                     PlainLabel = rawLabel.StripTags(),
@@ -176,6 +177,7 @@ namespace QING_Traits
                                 {
                                     Def = def,
                                     Data = data,
+                                    Key = $"{def.defName}_{data.degree}",
                                     Label = fallbackLabel,
                                     OriginalLabel = fallbackLabel,
                                     PlainLabel = fallbackLabel,
@@ -200,6 +202,7 @@ namespace QING_Traits
 
                     // 记录本次构建所用语言，供下次绘制时对比以检测语言切换
                     allRowsLangFolder = currentLangFolder;
+                    rowsNeedSort = true;
 
                     LogUtil.Message($"特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
                 }
@@ -410,6 +413,8 @@ namespace QING_Traits
                 {
                     // 其他模式正常排序
                     SortTraitRows();
+                    rowsNeedSort = false;
+                    lastSortRevision = Settings.DisplayRevision;
                 }
 
                 // 重置滚动位置
@@ -452,7 +457,12 @@ namespace QING_Traits
             // 现在：① 容量按 allRows.Count 一次性预分配（筛选结果必然 ≤ 全量，不会扩容）；
             // ② 搜索改用 IndexOf(..., StringComparison.OrdinalIgnoreCase)，零分配；
             // ③ 判定顺序与旧版完全一致（几率 → 搜索 → 来源 → 池），行为不变。
-            List<TraitRowData> filteredRows = new(allRows.Count);
+            // 优化（#23）：复用字段缓冲区，避免每帧分配 List；
+            // 单循环同时统计启/禁用状态，替代旧版对 filteredRows 的第二次遍历。
+            List<TraitRowData> filteredRows = filteredRowsBuffer;
+            filteredRows.Clear();
+            bool anyEnabledForFiltered = false;
+            bool anyDisabledForFiltered = false;
             bool hasSearchKeyword = !string.IsNullOrEmpty(searchKey);
             bool filterBySource = selectedModSource != "All";
             bool filterByPool = selectedTraitPoolFilter != "All";
@@ -460,6 +470,7 @@ namespace QING_Traits
             {
                 TraitRowData row = allRows[i];
 
+                // 每行只读一次 GetCommonality（旧版：筛选一次 + 表头统计一次 + 绘制行一次）
                 bool rowActive = Settings.GetCommonality(row.Def, row.Data) > 0f;
                 if (showActiveOnly && !rowActive) continue;
                 if (showDisabledOnly && rowActive) continue;
@@ -474,6 +485,10 @@ namespace QING_Traits
                 if (filterByPool && !TraitPool.TraitPoolRegistry.PoolContains(selectedTraitPoolFilter, row.Def, row.Data)) continue;
 
                 filteredRows.Add(row);
+
+                // 表头三态复选框统计（与被过滤掉的行无关）
+                if (rowActive) anyEnabledForFiltered = true;
+                else anyDisabledForFiltered = true;
             }
 
             // 列表区域
@@ -564,14 +579,9 @@ namespace QING_Traits
             // 标题: 启用
             Rect checkHeaderRect = new(cursorX, titleRect.y, colCheckboxWidth, titleRect.height);
 
-            // 计算当前状态
-            bool anyEnabled = false;
-            bool anyDisabled = false;
-            foreach (var row in filteredRows)
-            {
-                if (Settings.GetCommonality(row.Def, row.Data) > 0) anyEnabled = true;
-                else anyDisabled = true;
-            }
+            // 计算当前状态（已在筛选循环中统计完成，#23）
+            bool anyEnabled = anyEnabledForFiltered;
+            bool anyDisabled = anyDisabledForFiltered;
 
             // 绘制交互逻辑
             if (Widgets.ButtonInvisible(checkHeaderRect))
@@ -661,8 +671,13 @@ namespace QING_Traits
                 // 非等级设置模式：不显示复制粘贴和重置的列名
             }
 
-            // 排序特性行
-            SortTraitRows();
+            // 排序特性行（#22：脏标记 + 设置版本号，未变更时不重排）
+            if (rowsNeedSort || lastSortRevision != Settings.DisplayRevision)
+            {
+                SortTraitRows();
+                rowsNeedSort = false;
+                lastSortRevision = Settings.DisplayRevision;
+            }
 
             // 列表内容
             Rect scrollOutRect = new(listRect.x, listRect.y + titleRowHeight, listRect.width, listRect.height - titleRowHeight);

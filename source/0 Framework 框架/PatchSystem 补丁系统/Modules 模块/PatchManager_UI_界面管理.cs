@@ -193,7 +193,7 @@ namespace QING_Traits.PatchSystem.UI
         public static void ClearAllColorCaches()
         {
             // 清除 Trait.Label 补丁的缓存
-            // 注意：Trait_Label_Patch 没有缓存，每次都重新计算
+            Trait_Label_Patch.ClearColorCache();
 
             // 清除 Trait.LabelCap 补丁的缓存（角色面板等主要显示路径）
             Trait_LabelCap_Patch.ClearColorCache();
@@ -203,6 +203,9 @@ namespace QING_Traits.PatchSystem.UI
 
             // 清除 TraitColorCache 缓存
             TraitColorCache.ClearCache();
+
+            // 清除特性排序的稀有度权重缓存与排序结果缓存（颜色/自定义稀有度变更后立即失效）
+            TraitSortingPatch.ClearSortCaches();
 
             // 【I7 修复】TraitColorLoader 内部还有一份独立的 listRarityCache
             //（由 TraitRarityListDef 解析而来），上面三个 ClearColorCache / ClearCache 都不碰它。
@@ -278,13 +281,68 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static class Trait_Label_Patch
         {
+            #region ICacheManager 桥接实现
+
+            private sealed class CacheManagerImpl : QingCacheManagerBase
+            {
+                public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+                public override string CacheName => "TraitLabelCache";
+
+                public override int ItemCount => labelFinalCache?.Count ?? 0;
+
+                public override CacheScope Scope => CacheScope.DefDerived;
+
+                public override int ClearPriority => 30;
+
+                public override void Initialize()
+                {
+                }
+
+                public override void Clear()
+                {
+                    // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
+                    labelFinalCache = [];
+                }
+
+                public override void Refresh()
+                {
+                    Clear();
+                }
+            }
+
+            #endregion
+
+            // 最终结果缓存：对象引用哈希 -> 着色后的完整字符串（与 Trait_LabelCap_Patch 同款策略）
+            private static Dictionary<int, string> labelFinalCache = [];
+
             public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
             {
                 // 兜底保护：此补丁运行在GUI绘制栈内，任何异常都会导致IMGUI状态失衡并逐帧刷屏
                 try
                 {
-                    // 更新缓存
+                    // 跨线程保护：与 Trait_LabelCap_Patch 相同，后台线程直接跳过，避免并发写字典
+                    if (!IsOnUiThread())
+                        return;
+
+                    if (__instance == null || Qing_Mod.Settings == null)
+                        return;
+
+                    // 配置版本号守卫极轻（一次静态字段比较）；版本变化时才真正重建颜色表
                     TraitColorCache.UpdateCache();
+
+                    int objHash = RuntimeHelpers.GetHashCode(__instance);
+                    var finalCache = labelFinalCache;
+
+                    // 快速路径：命中缓存直接返回，跳过 StripTags + Colorize 两次分配
+                    if (finalCache.TryGetValue(objHash, out string finalResult))
+                    {
+                        CacheManagerImpl.Instance.RecordHit();
+                        __result = finalResult;
+                        return;
+                    }
+
+                    CacheManagerImpl.Instance.RecordMiss();
 
                     // 获取颜色
                     Color color = TraitColorCache.GetTraitColor(__instance);
@@ -292,7 +350,9 @@ namespace QING_Traits.PatchSystem.UI
                     // 检查是否需要颜色化（避免透明色的情况）
                     if (color != Color.clear)
                     {
-                        __result = __result.StripTags().Colorize(color);
+                        string colored = __result.StripTags().Colorize(color);
+                        finalCache[objHash] = colored;
+                        __result = colored;
                     }
                 }
                 catch (Exception ex)
@@ -300,6 +360,15 @@ namespace QING_Traits.PatchSystem.UI
                     // 拦截异常，绝不抛出GUI绘制栈（节流记录，避免刷屏）
                     LogPatchError(nameof(Trait_Label_Patch), ex);
                 }
+            }
+
+            /// <summary>
+            /// 清除特性标签颜色缓存
+            /// 当颜色设置变更时调用
+            /// </summary>
+            public static void ClearColorCache()
+            {
+                labelFinalCache = [];
             }
         }
 
@@ -704,21 +773,31 @@ namespace QING_Traits.PatchSystem.UI
                     return;
 
                 // 检查设置是否启用显示
-                if (Qing_Mod.Settings == null)
+                Qing_ModSettings settings = Qing_Mod.Settings;
+                if (settings == null)
+                    return;
+
+                // 优化：五个附加项全关时直接返回，不再分配 StringBuilder
+                bool anyEnabled = settings.ShowForcedPassions
+                    || settings.ShowDisabledWorkTags
+                    || settings.ShowImmuneHediffs
+                    || settings.ShowConflictingTraits
+                    || settings.ShowTraitPoolTags;
+                if (!anyEnabled)
                     return;
 
                 // 防止重复添加：检查结果中是否已经包含我们的翻译键
                 if (__result.Contains("QING_Trait_"))
                     return;
 
-                StringBuilder sb = new();
-                sb.Append(__result);
-
+                // 优化：惰性创建 StringBuilder，仅在确实要追加内容时才分配
+                StringBuilder sb = null;
                 bool addedAnyContent = false;
 
                 // 添加附加的热情信息
-                if (Qing_Mod.Settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
+                if (settings.ShowForcedPassions && !traitDef.forcedPassions.NullOrEmpty())
                 {
+                    sb ??= new StringBuilder(__result);
                     sb.AppendLine();
                     sb.AppendLine();
                     sb.AppendLine("QING_Trait_ForcedPassions".Translate().AsTipTitle().ToString());
@@ -734,8 +813,9 @@ namespace QING_Traits.PatchSystem.UI
                 }
 
                 // 添加被禁用的技能信息
-                if (Qing_Mod.Settings.ShowDisabledWorkTags && traitDef.disabledWorkTags != WorkTags.None)
+                if (settings.ShowDisabledWorkTags && traitDef.disabledWorkTags != WorkTags.None)
                 {
+                    sb ??= new StringBuilder(__result);
                     if (addedAnyContent)
                     {
                         sb.AppendLine();
@@ -761,11 +841,12 @@ namespace QING_Traits.PatchSystem.UI
                 }
 
                 // 添加免疫健康状态信息
-                if (Qing_Mod.Settings.ShowImmuneHediffs)
+                if (settings.ShowImmuneHediffs)
                 {
                     var immunityExtension = traitDef.GetModExtension<TraitHediffImmunityExtension>();
                     if (immunityExtension != null && immunityExtension.immuneHediffs != null && immunityExtension.immuneHediffs.Count > 0)
                     {
+                        sb ??= new StringBuilder(__result);
                         if (addedAnyContent)
                         {
                             sb.AppendLine();
@@ -791,8 +872,9 @@ namespace QING_Traits.PatchSystem.UI
                 }
 
                 // 添加互斥特性信息
-                if (Qing_Mod.Settings.ShowConflictingTraits && traitDef.conflictingTraits != null && traitDef.conflictingTraits.Count > 0)
+                if (settings.ShowConflictingTraits && traitDef.conflictingTraits != null && traitDef.conflictingTraits.Count > 0)
                 {
+                    sb ??= new StringBuilder(__result);
                     if (addedAnyContent)
                     {
                         sb.AppendLine();
@@ -844,11 +926,12 @@ namespace QING_Traits.PatchSystem.UI
                 // （QING_ 前缀 → 仅 QING 池 / TraitPoolTagsExtension / QING_TraitTagDef.traitDefNames），
                 // TraitDef 本身一个字段都不用改，所以只能在拼提示文本的最后补这一行。
                 // 标签行自己就带「特性池：」前缀，这里不再加标题，免得读起来像两段。
-                if (Qing_Mod.Settings.ShowTraitPoolTags)
+                if (settings.ShowTraitPoolTags)
                 {
                     string tagLine = QING_Traits.TraitPool.TraitPoolUtility.GetTagLine(traitDef);
                     if (!tagLine.NullOrEmpty())
                     {
+                        sb ??= new StringBuilder(__result);
                         sb.AppendLine();
                         if (!addedAnyContent)
                         {
@@ -857,6 +940,9 @@ namespace QING_Traits.PatchSystem.UI
                         sb.Append(tagLine.Colorize(ColoredText.SubtleGrayColor).ToString());
                     }
                 }
+
+                if (sb == null)
+                    return;
 
                 __result = sb.ToString();
             }

@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
+using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
@@ -80,6 +82,24 @@ namespace QING_Traits
             // 渐进恢复计时起点：从创建时刻开始算
             lastChargeRecoveryTick = now;
             lastChargeRecoveryTickForMin = now;
+        }
+
+        /// <summary>
+        /// 挂载到健康状态后：通知限伤组件查找缓存失效（下次伤害事件重新收集组件）
+        /// </summary>
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            Qing_DamageLimiterCache.Invalidate(PawnOwner);
+        }
+
+        /// <summary>
+        /// 从健康状态移除后：通知限伤组件查找缓存失效
+        /// </summary>
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            Qing_DamageLimiterCache.Invalidate(PawnOwner);
         }
 
         public override void CompExposeData()
@@ -958,5 +978,180 @@ namespace QING_Traits
         }
 
         #endregion
+    }
+
+    /// <summary>
+    /// 限伤组件查找缓存 —— 把 Patch_限伤系统 每次受击的
+    /// O(hediff 数 × comp 数) 全量扫描 + List 分配，降为按 Pawn 的缓存查找。
+    ///
+    /// 【为什么需要】
+    /// Pawn.PreApplyDamage 在战斗中调用极其频繁（每次伤害实例都会触发），
+    /// 而绝大多数 Pawn 身上根本没有限伤组件。原实现每次都遍历整份 hediffs、
+    /// 命中时还要 new List。
+    ///
+    /// 【三层保险（与 Qing_EventCounterCache 同一套设计）】
+    ///   第一层 · 主动失效：组件的 CompPostPostAdd / CompPostPostRemoved 调用 Invalidate。
+    ///   第二层 · 引用校验：缓存条目记住构建时的 HediffSet 引用与 hediff 数量
+    ///            （读档时 Scribe 直接填 hediffs 列表，绕过 PostAdd，靠这一层兜住）。
+    ///   第三层 · 抽查校验：确认缓存里每个 comp 仍挂在这个 Pawn 身上。
+    ///
+    /// 【零分配】
+    /// 没有限伤组件的 Pawn 共享同一个静态空列表；命中时直接返回缓存列表。
+    /// 调用方只读遍历，不得修改返回的列表。
+    /// </summary>
+    internal static class Qing_DamageLimiterCache
+    {
+        /// <summary>共享空列表（无组件时返回，避免每次分配）</summary>
+        private static readonly List<HediffComp_DamageLimiter> Empty = [];
+
+        /// <summary>缓存条目近似计数（供缓存统计面板显示）</summary>
+        private static int entryCount;
+
+        /// <summary>全局纪元号：Clear 时 +1，使既有缓存条目立即逻辑失效</summary>
+        private static int cacheEpoch;
+
+        /// <summary>Pawn → 缓存条目（键为弱引用，Pawn 被回收后自动消失）</summary>
+        private static readonly ConditionalWeakTable<Pawn, CacheEntry> cache = new();
+
+        /// <summary>
+        /// 接入 CacheRegistry 的统一清理生命周期
+        /// </summary>
+        private sealed class CacheManagerImpl : QingCacheManagerBase
+        {
+            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+
+            public override string CacheName => "Qing_DamageLimiterCache";
+
+            public override int ItemCount => entryCount;
+
+            /// <summary>作用域：GameState —— 缓存跟随角色的 hediff 集合，读档会换成新的 HediffSet</summary>
+            public override CacheScope Scope => CacheScope.GameState;
+
+            /// <summary>清理优先级：106 —— 角色级轻量缓存，紧随 Qing_EventCounterCache(105)</summary>
+            public override int ClearPriority => 106;
+
+            public override void Clear()
+            {
+                cache.Clear();
+                cacheEpoch++;
+                entryCount = 0;
+            }
+
+            public override void Refresh()
+            {
+                Clear();
+            }
+        }
+
+        /// <summary>
+        /// 取指定 Pawn 身上的全部限伤组件。
+        /// 返回值是缓存内部持有的列表实例，调用方只读遍历，不得增删或排序。
+        /// </summary>
+        internal static List<HediffComp_DamageLimiter> GetLimiters(Pawn pawn)
+        {
+            if (pawn?.health?.hediffSet == null)
+                return Empty;
+
+            HediffSet set = pawn.health.hediffSet;
+
+            if (cache.TryGetValue(pawn, out CacheEntry entry) && entry.IsStillValid(pawn, set))
+            {
+                CacheManagerImpl.Instance.RecordHit();
+                return entry.Comps;
+            }
+
+            CacheManagerImpl.Instance.RecordMiss();
+            List<HediffComp_DamageLimiter> built = Build(set);
+
+            // ConditionalWeakTable.Add 对已存在的键会抛异常，先 Remove 再 Add
+            if (cache.Remove(pawn))
+                entryCount--;
+            cache.Add(pawn, new CacheEntry(set, built, cacheEpoch));
+            entryCount++;
+
+            return built;
+        }
+
+        /// <summary>
+        /// 让指定 Pawn 的缓存失效，下次受击重新扫描
+        /// </summary>
+        internal static void Invalidate(Pawn pawn)
+        {
+            if (pawn != null && cache.Remove(pawn))
+                entryCount--;
+        }
+
+        /// <summary>
+        /// 扫描一个 Pawn 身上全部限伤组件（与原 Prefix 的收集条件逐条一致）
+        /// </summary>
+        private static List<HediffComp_DamageLimiter> Build(HediffSet set)
+        {
+            List<HediffComp_DamageLimiter> result = [];
+
+            List<Hediff> hediffs = set?.hediffs;
+            if (hediffs == null)
+                return result;
+
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff h = hediffs[i];
+                if (h is not HediffWithComps hwc || hwc.comps == null)
+                    continue;
+
+                for (int j = 0; j < hwc.comps.Count; j++)
+                {
+                    if (hwc.comps[j] is HediffComp_DamageLimiter comp)
+                        result.Add(comp);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 缓存条目：组件列表 + 构建时的现场快照
+        /// </summary>
+        private sealed class CacheEntry
+        {
+            internal readonly List<HediffComp_DamageLimiter> Comps;
+
+            private readonly HediffSet ownerSet;
+
+            private readonly int hediffCountAtBuild;
+
+            private readonly int epochAtBuild;
+
+            internal CacheEntry(HediffSet set, List<HediffComp_DamageLimiter> comps, int epoch)
+            {
+                ownerSet = set;
+                hediffCountAtBuild = set?.hediffs?.Count ?? 0;
+                epochAtBuild = epoch;
+                Comps = comps;
+            }
+
+            internal bool IsStillValid(Pawn pawn, HediffSet set)
+            {
+                // 第零层（软清空）：全局纪元变化说明缓存被整体清理过
+                if (epochAtBuild != cacheEpoch)
+                    return false;
+
+                // 第二层：HediffSet 被替换（读档）或 hediff 数量变化
+                if (!ReferenceEquals(ownerSet, set))
+                    return false;
+
+                if (hediffCountAtBuild != (set?.hediffs?.Count ?? 0))
+                    return false;
+
+                // 第三层：抽查每个组件是否仍挂在这个 Pawn 身上
+                for (int i = 0; i < Comps.Count; i++)
+                {
+                    HediffComp_DamageLimiter comp = Comps[i];
+                    if (comp == null || comp.parent == null || !ReferenceEquals(comp.parent.pawn, pawn))
+                        return false;
+                }
+
+                return true;
+            }
+        }
     }
 }

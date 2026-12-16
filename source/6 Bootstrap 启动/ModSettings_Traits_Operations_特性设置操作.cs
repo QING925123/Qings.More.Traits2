@@ -73,31 +73,44 @@ namespace QING_Traits
         private void SortTraitRows()
         {
             if (allRows == null) return;
+            if (currentSortMode == SortMode.Fixed)
+                return;
 
-            switch (currentSortMode)
+            // 优化：预计算每行的主排序键，一次 O(n) 计算 + 一次排序，
+            // 避免比较器里反复插值 key / 反射读价格。排序只在脏标记触发时执行。
+            int count = allRows.Count;
+            SortEntry[] entries = new SortEntry[count];
+            for (int i = 0; i < count; i++)
             {
-                case SortMode.Fixed:
-                    // 固定模式：不进行排序，保持当前顺序
-                    break;
-                case SortMode.RefreshRate:
-                    // 刷新率排序（从高到低）
-                    allRows = [.. allRows
-                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
-                        .ThenBy(r => r.PlainLabel)];
-                    break;
-                case SortMode.Level:
-                    // 等级排序（从高到低）
-                    allRows = [.. allRows
-                        .OrderByDescending(r => GetTraitLevelValue(r.Def, r.Data))
-                        .ThenBy(r => r.PlainLabel)];
-                    break;
-                case SortMode.Value:
-                    // 价值修正排序（从高到低）
-                    allRows = [.. allRows
-                        .OrderByDescending(r => GetTraitValue(r.Def, r.Data))
-                        .ThenBy(r => r.PlainLabel)];
-                    break;
+                TraitRowData row = allRows[i];
+                float primary = currentSortMode switch
+                {
+                    SortMode.RefreshRate => Settings.GetCommonality(row.Def, row.Data),
+                    SortMode.Level => GetTraitLevelValue(row.Def, row.Data),
+                    SortMode.Value => GetTraitValue(row.Def, row.Data),
+                    _ => 0f
+                };
+                entries[i] = new SortEntry { Row = row, Primary = primary, Label = row.PlainLabel };
             }
+
+            Array.Sort(entries, (a, b) =>
+            {
+                int cmp = b.Primary.CompareTo(a.Primary);
+                if (cmp != 0) return cmp;
+                return string.Compare(a.Label, b.Label, StringComparison.Ordinal);
+            });
+
+            for (int i = 0; i < count; i++)
+            {
+                allRows[i] = entries[i].Row;
+            }
+        }
+
+        private struct SortEntry
+        {
+            public TraitRowData Row;
+            public float Primary;
+            public string Label;
         }
 
         /// <summary>
@@ -129,6 +142,17 @@ namespace QING_Traits
         /// <param name="def">特性定义</param>
         /// <param name="data">特性等级数据</param>
         /// <returns>价值值，越高表示价值越高</returns>
+        /// <summary>TraitDegreeData.marketValueFactorOffset 的 FieldInfo 缓存（#24，只反射一次）</summary>
+        private static System.Reflection.FieldInfo cachedMarketValueField;
+
+        private static float ReadMarketValueOffset(TraitDegreeData data)
+        {
+            cachedMarketValueField ??= HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
+            if (cachedMarketValueField != null && cachedMarketValueField.GetValue(data) is float f)
+                return f;
+            return 0f;
+        }
+
         private float GetTraitValue(RimWorld.TraitDef def, TraitDegreeData data)
         {
             string key = $"{def.defName}_{data.degree}";
@@ -136,17 +160,7 @@ namespace QING_Traits
             {
                 return value;
             }
-            else
-            {
-                // 获取原始价格值
-                var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
-                object priceValue = fieldMarketValueFactorOffset.GetValue(data);
-                if (priceValue != null)
-                {
-                    return (float)priceValue;
-                }
-            }
-            return 0f;
+            return ReadMarketValueOffset(data);
         }
 
         /// <summary>

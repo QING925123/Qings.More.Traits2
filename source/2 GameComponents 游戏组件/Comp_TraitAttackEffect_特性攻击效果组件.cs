@@ -266,6 +266,8 @@ namespace QING_Traits
             globalCooldowns.Clear();
             staleKeyBuffer.Clear();
             lastCleanupTick = -1;
+            // 同步清空战斗管理模块的特性攻击效果表，防止跨存档持有旧 TraitDef
+            PatchSystem.Combat.PatchManager_Combat_战斗管理.ClearAttackEffectMap();
         }
 
         #endregion

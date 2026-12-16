@@ -353,9 +353,11 @@ namespace QING_Traits
                 }
 
                 // 混入上下文字符串（区分不同调用点）—— 使用跨进程稳定哈希
+                // 优化：context 基本都是代码里写字面量，逐字符算哈希在调用点热路径重复付账；
+                // 用有界字典缓存结果（哈希值是确定函数，缓存不改变结果，也不影响联机一致）
                 if (!string.IsNullOrEmpty(context))
                 {
-                    hash = hash * 31 + DeterministicStringHash(context);
+                    hash = hash * 31 + GetCachedContextHash(context);
                 }
 
                 // 混入 index：同一 Tick、同一上下文需要多个不同随机值时靠它区分
@@ -370,6 +372,21 @@ namespace QING_Traits
                 // 位掩码取非负值：比 Math.Abs 安全（Math.Abs(int.MinValue) 会抛 OverflowException）
                 return hash & 0x7FFFFFFF;
             }
+        }
+
+        private const int ContextHashCacheLimit = 1024;
+        private static readonly Dictionary<string, int> contextHashCache = new(StringComparer.Ordinal);
+
+        private static int GetCachedContextHash(string context)
+        {
+            if (contextHashCache.TryGetValue(context, out int cached))
+                return cached;
+
+            int hash = DeterministicStringHash(context);
+            // 有界缓存：超出上限就不再缓存新键，避免被动态字符串撑大
+            if (contextHashCache.Count < ContextHashCacheLimit)
+                contextHashCache[context] = hash;
+            return hash;
         }
 
         /// <summary>

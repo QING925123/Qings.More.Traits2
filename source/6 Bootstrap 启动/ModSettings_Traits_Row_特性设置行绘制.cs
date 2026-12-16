@@ -122,7 +122,7 @@ namespace QING_Traits
             Rect nameRect = new(cursorX, rect.y, wName - 24f, rect.height);
 
             string traitLabel = row.Label;
-            string key = $"{row.Def.defName}_{row.Data.degree}";
+            string key = string.IsNullOrEmpty(row.Key) ? $"{row.Def.defName}_{row.Data.degree}" : row.Key;
 
             // 只有在启用强制染色时才应用我们的颜色
             if (Settings.ForceColorOverride)
@@ -407,21 +407,8 @@ namespace QING_Traits
                 Rect copyRect = new(cursorX, rect.y + 6f, iconW, iconW);
                 Rect pasteRect = new(copyRect.xMax + gap, copyRect.y, iconW, iconW);
 
-                // 价格模式复制粘贴
-                float priceVal = 0f;
-                if (Settings.TraitMarketValues.TryGetValue(key, out float val))
-                {
-                    priceVal = val;
-                }
-                else
-                {
-                    var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
-                    object priceValue = fieldMarketValueFactorOffset.GetValue(row.Data);
-                    if (priceValue != null)
-                    {
-                        priceVal = (float)priceValue;
-                    }
-                }
+                // 价格模式复制粘贴（#24：反射 FieldInfo 已缓存，且只取一次）
+                float priceVal = GetDisplayPrice(row, key);
 
                 TooltipHandler.TipRegion(copyRect, "QING_Settings_Btn_CopyPrice_Tooltip".Translate());
                 if (Widgets.ButtonImage(copyRect, TexButton.Copy))
@@ -665,28 +652,25 @@ namespace QING_Traits
         }
 
         /// <summary>
+        /// 取该行当前显示/编辑用的价格值：优先自定义值，否则读 TraitDegreeData.marketValueFactorOffset。
+        /// FieldInfo 静态缓存，避免每行每帧重复反射 + 装箱。
+        /// </summary>
+        private static float GetDisplayPrice(TraitRowData row, string key)
+        {
+            if (Settings.TraitMarketValues.TryGetValue(key, out float val))
+                return val;
+            return ReadMarketValueOffset(row.Data);
+        }
+
+        /// <summary>
         /// 绘制价格设置
         /// </summary>
         /// <param name="rect">设置区域</param>
         /// <param name="row">特性行数据</param>
         private void DrawPriceSetting(Rect rect, TraitRowData row)
         {
-            string key = $"{row.Def.defName}_{row.Data.degree}";
-            float priceVal = 0f;
-
-            if (Settings.TraitMarketValues.TryGetValue(key, out float val))
-            {
-                priceVal = val;
-            }
-            else
-            {
-                var fieldMarketValueFactorOffset = HarmonyLib.AccessTools.Field(typeof(TraitDegreeData), "marketValueFactorOffset");
-                object priceValue = fieldMarketValueFactorOffset.GetValue(row.Data);
-                if (priceValue != null)
-                {
-                    priceVal = (float)priceValue;
-                }
-            }
+            string key = string.IsNullOrEmpty(row.Key) ? $"{row.Def.defName}_{row.Data.degree}" : row.Key;
+            float priceVal = GetDisplayPrice(row, key);
 
             // 价格输入框：TextField 的对齐取的是全局 Text.Anchor，这里显式收回作用域，
             // 免得进入本函数时继承到别处（例如进度条文字）的 MiddleCenter。
@@ -729,7 +713,7 @@ namespace QING_Traits
             float cursorX = rect.x;
 
             // 获取当前稀有度类型
-            string key = $"{row.Def.defName}_{row.Data.degree}";
+            string key = string.IsNullOrEmpty(row.Key) ? $"{row.Def.defName}_{row.Data.degree}" : row.Key;
             TraitRaritySystem.RarityType currentRarity;
             TraitRaritySystem.TraitRarityDef rarityDef = null;
             

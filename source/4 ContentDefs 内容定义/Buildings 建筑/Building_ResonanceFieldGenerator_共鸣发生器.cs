@@ -74,6 +74,9 @@ namespace QING_Traits
 
         private List<Pawn> affectedPawns = [];
 
+        /// <summary>affectedPawns 的成员集合（非序列化，读档时重建），用于 O(1) 判定新殖民者是否已受影响</summary>
+        private HashSet<Pawn> affectedPawnSet = [];
+
         public bool HasSlot => this.innerContainer != null && this.innerContainer.Count > 0;
 
         public bool IsOnCooldown => this.lastEjectTick >= 0 && Find.TickManager.TicksGame - this.lastEjectTick < CooldownDays * 60000L;
@@ -312,6 +315,7 @@ namespace QING_Traits
             this.activeSkillGains = null;
             this.activeForcedPassions = null;
             this.affectedPawns?.Clear();
+            this.affectedPawnSet?.Clear();
         }
 
         #endregion
@@ -322,8 +326,8 @@ namespace QING_Traits
         {
             if (this.activeTraitDef == null) return;
 
-            List<Pawn> colonists = [.. PawnsFinder.AllMaps_FreeColonists];
-            foreach (Pawn pawn in colonists)
+            // 优化：直接遍历原列表，去掉每次广播时整表复制（TraitLog 不会改殖民者列表）
+            foreach (Pawn pawn in PawnsFinder.AllMaps_FreeColonists)
             {
                 TryApplyTraitToPawn(pawn);
             }
@@ -333,10 +337,10 @@ namespace QING_Traits
         {
             if (this.activeTraitDef == null) return;
 
-            List<Pawn> colonists = [.. PawnsFinder.AllMaps_FreeColonists];
-            foreach (Pawn pawn in colonists)
+            foreach (Pawn pawn in PawnsFinder.AllMaps_FreeColonists)
             {
-                if (!this.affectedPawns.Contains(pawn))
+                // 优化：用 HashSet 做 O(1) 成员判定，替代 List.Contains 的 O(N²)
+                if (!this.affectedPawnSet.Contains(pawn))
                 {
                     TryApplyTraitToPawn(pawn);
                 }
@@ -379,6 +383,7 @@ namespace QING_Traits
             ApplySkillAndPassion(pawn);
 
             this.affectedPawns.Add(pawn);
+            this.affectedPawnSet.Add(pawn);
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
@@ -454,6 +459,7 @@ namespace QING_Traits
             }
 
             this.affectedPawns.Clear();
+            this.affectedPawnSet.Clear();
         }
 
         private void TryRemoveTraitFromPawn(Pawn pawn)
@@ -587,6 +593,7 @@ namespace QING_Traits
                 if (pawn == null || pawn.Dead || pawn.Destroyed)
                 {
                     this.affectedPawns.RemoveAt(i);
+                    this.affectedPawnSet.Remove(pawn);
                 }
             }
         }
@@ -900,6 +907,7 @@ namespace QING_Traits
                 this.activeSkillGains ??= new Dictionary<SkillDef, int>();
                 this.activeForcedPassions ??= [];
                 this.affectedPawns ??= [];
+                this.affectedPawnSet ??= [];
 
                 for (int i = this.affectedPawns.Count - 1; i >= 0; i--)
                 {
@@ -907,6 +915,12 @@ namespace QING_Traits
                     {
                         this.affectedPawns.RemoveAt(i);
                     }
+                }
+
+                this.affectedPawnSet.Clear();
+                for (int i = 0; i < this.affectedPawns.Count; i++)
+                {
+                    this.affectedPawnSet.Add(this.affectedPawns[i]);
                 }
             }
         }

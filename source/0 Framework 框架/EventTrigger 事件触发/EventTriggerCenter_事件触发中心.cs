@@ -122,16 +122,27 @@ namespace QING_Traits.EventSystem
             // ---- 3. 概率判定（联机确定性随机） ----
             if (!MPSafeRandom.Chance(eventDef.chance, traitHolder, "Event_" + eventDef.defName)) return false;
 
-            // ---- 4. 冷却判定 ----
-            if (eventDef.cooldownTicks > 0 && !EventTriggerStateUtility.CanTrigger(eventKey, traitHolder)) return false;
+            // ---- 4/5. 状态检查（性能优化：组件只取一次、状态键只拼一次，
+            //          原实现单次触发最多 4 次 GetComponent + 4 次字符串拼接）----
+            GameComponent_EventTriggerState triggerState = null;
+            string stateKey = null;
+            if (eventDef.cooldownTicks > 0 || eventDef.oncePerPawn)
+            {
+                triggerState = EventTriggerStateUtility.GetComponent();
+                if (triggerState != null)
+                    stateKey = GameComponent_EventTriggerState.BuildStateKey(eventKey, traitHolder);
+            }
+
+            // ---- 4. 冷却判定（组件不可用时放行，与原 EventTriggerStateUtility 的保守策略一致）----
+            if (eventDef.cooldownTicks > 0 && triggerState != null && !triggerState.CanTriggerByKey(stateKey)) return false;
 
             // ---- 5. 每人一生一次判定 ----
-            if (eventDef.oncePerPawn && EventTriggerStateUtility.HasTriggeredOnce(eventKey, traitHolder)) return false;
+            if (eventDef.oncePerPawn && triggerState != null && triggerState.HasTriggeredOnceByKey(stateKey)) return false;
 
             // ---- 6. 特性三选一流程（发信可延迟，替代固定 rewards） ----
             if (eventDef.useTraitChoices)
             {
-                return TrySendTraitChoiceLetter(eventDef, traitHolder, eventKey);
+                return TrySendTraitChoiceLetter(eventDef, traitHolder, eventKey, triggerState, stateKey);
             }
 
             // ---- 6b. 执行奖励列表（普通流程，桥接通用奖励执行器） ----
@@ -148,7 +159,7 @@ namespace QING_Traits.EventSystem
             SendEventNotification(eventDef, traitHolder);
 
             // ---- 8. 记录触发状态 ----
-            RecordTriggerState(eventDef, eventKey, traitHolder);
+            RecordTriggerState(eventDef, traitHolder, triggerState, stateKey);
 
             if (Qing_Mod.Settings?.ShowDebugLog == true)
             {
@@ -162,7 +173,8 @@ namespace QING_Traits.EventSystem
         /// 特性三选一流程：抽取候选 → 发一封信（可延迟）→ 玩家点开弹窗选择
         /// 发信即记录触发状态（锁定冷却/每人一次），防止重复发信
         /// </summary>
-        private static bool TrySendTraitChoiceLetter(QING_EventDef eventDef, Pawn pawn, string eventKey)
+        private static bool TrySendTraitChoiceLetter(QING_EventDef eventDef, Pawn pawn, string eventKey,
+            GameComponent_EventTriggerState triggerState = null, string stateKey = null)
         {
             // ---- 抽取候选特性 ----
             // 池优先：配了 choiceTraitPoolKey 就完全交给特性池系统（Def 级筛选在池里定义，
@@ -184,7 +196,12 @@ namespace QING_Traits.EventSystem
             }
 
             // ---- 发信即锁定触发状态（冷却 + 每人一生一次） ----
-            RecordTriggerState(eventDef, eventKey, pawn);
+            if (stateKey == null && (eventDef.cooldownTicks > 0 || eventDef.oncePerPawn))
+            {
+                triggerState = EventTriggerStateUtility.GetComponent();
+                stateKey = triggerState != null ? GameComponent_EventTriggerState.BuildStateKey(eventKey, pawn) : null;
+            }
+            RecordTriggerState(eventDef, pawn, triggerState, stateKey);
 
             // ---- 随机选择模式（设置勾选）：不弹三选一对话框，直接随机发放并发结果信 ----
             if (Qing_Mod.Settings?.RandomTraitSelection == true)
@@ -271,16 +288,20 @@ namespace QING_Traits.EventSystem
 
         /// <summary>
         /// 记录事件触发状态（冷却 + 每人一生一次）
+        /// 复用调用方已取好的组件与状态键，避免重复 GetComponent / 字符串拼接
         /// </summary>
-        private static void RecordTriggerState(QING_EventDef eventDef, string eventKey, Pawn pawn)
+        private static void RecordTriggerState(QING_EventDef eventDef, Pawn pawn,
+            GameComponent_EventTriggerState triggerState, string stateKey)
         {
+            if (triggerState == null || stateKey == null) return;
+
             if (eventDef.cooldownTicks > 0)
             {
-                EventTriggerStateUtility.SetCooldown(eventKey, pawn, eventDef.cooldownTicks);
+                triggerState.SetCooldownByKey(stateKey, eventDef.cooldownTicks);
             }
             if (eventDef.oncePerPawn)
             {
-                EventTriggerStateUtility.RecordOnce(eventKey, pawn);
+                triggerState.RecordOnceByKey(stateKey);
             }
         }
 

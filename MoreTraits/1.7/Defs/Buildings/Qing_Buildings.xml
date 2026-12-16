@@ -234,9 +234,9 @@
 		<thingClass>Building_WorkTable</thingClass>
 		<!-- 图形数据 - 占地1x1 -->
 		<graphicData>
-			<texPath>Building/Single/TraitDataPackEncapsulator</texPath>
-			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1,1)</drawSize>
+			<texPath>Building/Multi/TraitDataPackEncapsulator</texPath>
+			<graphicClass>Graphic_Multi</graphicClass>
+			<drawSize>(2,2)</drawSize>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
 		<!-- 建筑属性设置 -->

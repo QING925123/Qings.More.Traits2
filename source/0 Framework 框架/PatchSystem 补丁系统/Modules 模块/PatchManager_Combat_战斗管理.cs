@@ -310,6 +310,13 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         {
             public static void Prefix(ref Thing __instance, ref DamageInfo dinfo)
             {
+                // 性能优化：暴击与闪避都只对远程武器生效。
+                // 先把「是否远程武器」提到 GetStatValue 之前短路，近战/咬击/爆炸伤害不再白算两次属性
+                if (dinfo.Weapon == null || !dinfo.Weapon.IsRangedWeapon)
+                {
+                    return;
+                }
+
                 // ===== 远程暴击处理 =====
                 if (dinfo.Instigator is Pawn caster && caster.story != null)
                 {
@@ -321,7 +328,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                         // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘情况抛异常
                         try
                         {
-                            if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && criticalChance > MPSafeRandom.Value(caster, "RangeCritical"))
+                            if (criticalChance > MPSafeRandom.Value(caster, "RangeCritical"))
                             {
                                 dinfo.SetAmount(dinfo.Amount * 1.5f);
 
@@ -348,7 +355,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                         // 用try-catch包裹：MPSafeRandom.Value内部可能因边缘情况抛异常
                         try
                         {
-                            if (dinfo.Weapon != null && dinfo.Weapon.IsRangedWeapon && rangeDodgeChance > MPSafeRandom.Value(target, "RangeDodge"))
+                            if (rangeDodgeChance > MPSafeRandom.Value(target, "RangeDodge"))
                             {
                                 dinfo.SetAmount(0);
                             }
@@ -462,6 +469,43 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         }
 
         /// <summary>
+    /// 特性攻击效果表：TraitDef → 扩展配置（懒构建，Def 加载完成后运行期不变）
+    /// 替代每次攻击对每个特性线性 GetModExtension
+    /// </summary>
+    private static Dictionary<TraitDef, CompProperties_TraitAttackEffect> attackEffectMap;
+
+    private static Dictionary<TraitDef, CompProperties_TraitAttackEffect> GetAttackEffectMap()
+    {
+        var map = attackEffectMap;
+        if (map != null)
+        {
+            return map;
+        }
+
+        map = new Dictionary<TraitDef, CompProperties_TraitAttackEffect>();
+        foreach (TraitDef def in DefDatabase<TraitDef>.AllDefsListForReading)
+        {
+            if (def == null)
+            {
+                continue;
+            }
+            CompProperties_TraitAttackEffect ext = def.GetModExtension<CompProperties_TraitAttackEffect>();
+            if (ext != null)
+            {
+                map[def] = ext;
+            }
+        }
+        attackEffectMap = map;
+        return map;
+    }
+
+    /// <summary>清空特性攻击效果表（新游戏 / 读档时重置）</summary>
+    public static void ClearAttackEffectMap()
+    {
+        attackEffectMap = null;
+    }
+
+    /// <summary>
     /// 尝试触发Pawn的攻击效果
     ///
     /// 修复说明：
@@ -484,6 +528,10 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 return;
             }
 
+            // 性能优化：启动期（首次调用时）把「带攻击效果扩展的 TraitDef → 扩展配置」建成字典，
+            // 替代每次攻击对每个特性线性 GetModExtension（原实现每次攻击 N 次类型扫描）
+            Dictionary<TraitDef, CompProperties_TraitAttackEffect> effectMap = GetAttackEffectMap();
+
             // 遍历所有特性
             foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
             {
@@ -499,9 +547,8 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                     continue;
                 }
 
-                // 检查特性是否有CompProperties_TraitAttackEffect扩展
-                CompProperties_TraitAttackEffect compProps = traitDef.GetModExtension<CompProperties_TraitAttackEffect>();
-                if (compProps == null)
+                // O(1) 查表：没有攻击效果扩展的特性直接跳过
+                if (!effectMap.TryGetValue(traitDef, out CompProperties_TraitAttackEffect compProps))
                 {
                     continue;
                 }

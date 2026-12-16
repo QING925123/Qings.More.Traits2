@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using QING_Traits.ConditionCheckers;
 
 namespace QING_Traits
 {
@@ -8,6 +9,8 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_SpringSensitive : ThoughtWorker
     {
+        private static readonly PawnSeasonChecker seasonChecker = new() { RequiredSeason = Season.Spring };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -18,15 +21,7 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 创建季节检测器（春天）
-            var seasonChecker = new QING_Traits.ConditionCheckers.PawnSeasonChecker
-            {
-                RequiredSeason = Season.Spring
-            };
-
-            // 执行检测
-            var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
-            bool isSpring = seasonChecker.Check(context);
+            bool isSpring = seasonChecker.Check(new ConditionCheckContext(p));
 
             if (isSpring)
             {
@@ -42,6 +37,8 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_SummerSensitive : ThoughtWorker
     {
+        private static readonly PawnSeasonChecker seasonChecker = new() { RequiredSeason = Season.Summer };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -52,15 +49,7 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 创建季节检测器（夏天）
-            var seasonChecker = new QING_Traits.ConditionCheckers.PawnSeasonChecker
-            {
-                RequiredSeason = Season.Summer
-            };
-
-            // 执行检测
-            var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
-            bool isSummer = seasonChecker.Check(context);
+            bool isSummer = seasonChecker.Check(new ConditionCheckContext(p));
 
             if (isSummer)
             {
@@ -76,6 +65,8 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_FallSensitive : ThoughtWorker
     {
+        private static readonly PawnSeasonChecker seasonChecker = new() { RequiredSeason = Season.Fall };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -86,15 +77,7 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 创建季节检测器（秋天）
-            var seasonChecker = new QING_Traits.ConditionCheckers.PawnSeasonChecker
-            {
-                RequiredSeason = Season.Fall
-            };
-
-            // 执行检测
-            var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
-            bool isFall = seasonChecker.Check(context);
+            bool isFall = seasonChecker.Check(new ConditionCheckContext(p));
 
             if (isFall)
             {
@@ -110,6 +93,8 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_WinterSensitive : ThoughtWorker
     {
+        private static readonly PawnSeasonChecker seasonChecker = new() { RequiredSeason = Season.Winter };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -120,15 +105,7 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 创建季节检测器（冬天）
-            var seasonChecker = new QING_Traits.ConditionCheckers.PawnSeasonChecker
-            {
-                RequiredSeason = Season.Winter
-            };
-
-            // 执行检测
-            var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
-            bool isWinter = seasonChecker.Check(context);
+            bool isWinter = seasonChecker.Check(new ConditionCheckContext(p));
 
             if (isWinter)
             {

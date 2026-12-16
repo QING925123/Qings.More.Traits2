@@ -182,6 +182,9 @@ namespace QING_Traits.PatchSystem
                         LogUtil.Error($"[PatchAssembler] 装配补丁类 {patchType.FullName} 失败: {ex}");
                     }
                 }
+
+                // P3：启动期输出「同目标多补丁」清单，方便排查补丁执行顺序问题
+                LogSharedTargets(harmony);
             }
             catch (Exception ex)
             {
@@ -280,6 +283,96 @@ namespace QING_Traits.PatchSystem
             appliedCount = 0;
             failedCount = 0;
             usedFallback = false;
+        }
+
+        /// <summary>
+        /// P3：扫描本程序集已装配的补丁，把「同一目标方法挂了多个补丁类」的情况写到日志。
+        /// 只做提示，不做任何合并或改动；同目标多补丁多为职责不同，属正常情况。
+        /// </summary>
+        private static void LogSharedTargets(Harmony harmony)
+        {
+            try
+            {
+                Assembly ownAssembly = typeof(PatchAssembler).Assembly;
+                Dictionary<MethodBase, HashSet<Type>> targetMap = new Dictionary<MethodBase, HashSet<Type>>();
+                List<MethodBase> multiTargets = new List<MethodBase>();
+
+                foreach (MethodBase method in Harmony.GetAllPatchedMethods())
+                {
+                    HarmonyLib.Patches info = Harmony.GetPatchInfo(method);
+                    if (info == null || method == null)
+                    {
+                        continue;
+                    }
+
+                    HashSet<Type> classes = null;
+                    AccumulatePatchClasses(info.Prefixes, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.Postfixes, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.Transpilers, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.Finalizers, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.InnerPrefixes, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.InnerPostfixes, ownAssembly, ref classes);
+                    AccumulatePatchClasses(info.InnerFinalizers, ownAssembly, ref classes);
+
+                    if (classes != null && classes.Count >= 2)
+                    {
+                        targetMap[method] = classes;
+                        multiTargets.Add(method);
+                    }
+                }
+
+                if (multiTargets.Count == 0)
+                {
+                    return;
+                }
+
+                multiTargets.Sort((a, b) => string.CompareOrdinal(
+                    $"{a.DeclaringType?.FullName}.{a.Name}",
+                    $"{b.DeclaringType?.FullName}.{b.Name}"));
+
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine($"[QING 同目标多补丁] 共 {multiTargets.Count} 个目标方法挂了多个补丁类（仅提示，不合并）：");
+                foreach (MethodBase method in multiTargets)
+                {
+                    HashSet<Type> classes = targetMap[method];
+                    List<string> names = new List<string>(classes.Count);
+                    foreach (Type t in classes)
+                    {
+                        names.Add(t.Name);
+                    }
+
+                    names.Sort(StringComparer.Ordinal);
+                    sb.AppendLine($"    · {method.DeclaringType?.FullName}.{method.Name} ← {names.Count} 个: {string.Join(", ", names)}");
+                }
+
+                LogUtil.Message(sb.ToString());
+            }
+            catch (Exception ex)
+            {
+                // 纯诊断日志，失败不影响装配结果
+                LogUtil.Warning($"[PatchAssembler] 统计同目标多补丁失败: {ex.Message}");
+            }
+        }
+
+        private static void AccumulatePatchClasses(IEnumerable<Patch> patches, Assembly ownAssembly, ref HashSet<Type> classes)
+        {
+            if (patches == null)
+            {
+                return;
+            }
+
+            foreach (Patch patch in patches)
+            {
+                MethodInfo patchMethod = patch?.PatchMethod;
+                Type declaring = patchMethod?.DeclaringType;
+                if (declaring == null || declaring.Assembly != ownAssembly)
+                {
+                    continue;
+                }
+
+                classes ??= new HashSet<Type>();
+                classes.Add(declaring);
+            }
         }
 
         /// <summary>

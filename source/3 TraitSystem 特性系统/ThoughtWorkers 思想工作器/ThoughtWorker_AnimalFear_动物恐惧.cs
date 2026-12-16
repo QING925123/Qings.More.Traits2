@@ -9,6 +9,13 @@ namespace QING_Traits
 {
     public class ThoughtWorker_AnimalFear : ThoughtWorker
     {
+        private static readonly PawnNearbyLivingThingChecker checker = new()
+        {
+            TargetKinds = LivingThingKind.Animal,
+            CheckMode = NearbyLivingThingCheckMode.HasWildTarget,
+            DetectionRadius = 10f
+        };
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
             // 基础检查
@@ -18,14 +25,7 @@ namespace QING_Traits
             }
 
             // 使用统一生命体条件检测器框架检测附近是否有野生动物
-            var context = new ConditionCheckContext(p);
-            var checker = new PawnNearbyLivingThingChecker
-            {
-                TargetKinds = LivingThingKind.Animal,
-                CheckMode = NearbyLivingThingCheckMode.HasWildTarget,
-                DetectionRadius = 10f
-            };
-            if (checker.Check(context))
+            if (checker.Check(new ConditionCheckContext(p)))
             {
                 return ThoughtState.ActiveAtStage(0);
             }

@@ -19,6 +19,13 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_EntityFear : ThoughtWorker
     {
+        private static readonly PawnNearbyLivingThingChecker checker = new()
+        {
+            TargetKinds = LivingThingKind.Entity,       // 目标：异象DLC实体
+            CheckMode = NearbyLivingThingCheckMode.HasTarget,  // 模式：检测是否有目标
+            DetectionRadius = 10f                         // 检测半径：10格
+        };
+
         /// <summary>
         /// 检测当前状态
         /// 当附近有异象实体时返回激活的心情状态
@@ -32,15 +39,7 @@ namespace QING_Traits
             }
 
             // 使用统一生命体条件检测器框架检测附近是否有异象实体
-            var context = new ConditionCheckContext(p);
-            var checker = new PawnNearbyLivingThingChecker
-            {
-                TargetKinds = LivingThingKind.Entity,       // 目标：异象DLC实体
-                CheckMode = NearbyLivingThingCheckMode.HasTarget,  // 模式：检测是否有目标
-                DetectionRadius = 10f                         // 检测半径：10格
-            };
-
-            if (checker.Check(context))
+            if (checker.Check(new ConditionCheckContext(p)))
             {
                 return ThoughtState.ActiveAtStage(0);
             }

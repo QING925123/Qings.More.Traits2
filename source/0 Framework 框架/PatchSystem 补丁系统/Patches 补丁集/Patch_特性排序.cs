@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using Verse;
 using QING_Traits.CacheSystem;
@@ -28,9 +29,6 @@ namespace QING_Traits
         private static readonly List<Trait> bucketNormal = [];
         private static readonly List<Trait> bucketSuppressed = [];
         private static readonly List<Trait> bucketGene = [];
-
-        // 读取时排序的临时缓冲（每帧重复使用，避免 GC 分配）
-        private static readonly List<Trait> sortedBuffer = [];
 
         #region ICacheManager 桥接实现
 
@@ -82,6 +80,84 @@ namespace QING_Traits
         {
             cachedShowButton = false;
             lastSettingsTick = -1000;
+            ClearSortCaches();
+        }
+
+        /// <summary>
+        /// 清理 TraitsSorted 结果缓存与稀有度权重缓存
+        /// （颜色/自定义稀有度/语言变更，以及读档换档时由下方调用链触发）
+        /// </summary>
+        public static void ClearSortCaches()
+        {
+            sortedResultCache = new ConditionalWeakTable<TraitSet, SortCache>();
+            rarityWeightCache.Clear();
+        }
+
+        /// <summary>TraitsSorted 排序结果缓存：命中条件 = 模式相同且 allTraits 逐项一致（引用+等级+抑制）</summary>
+        private sealed class SortCache
+        {
+            public TraitSortMode mode;
+            public Trait[] source;
+            public int[] degrees;
+            public bool[] suppressed;
+            public Trait[] output;
+        }
+
+        private static ConditionalWeakTable<TraitSet, SortCache> sortedResultCache = new();
+
+        /// <summary>TraitDef → (degree → 排序权重)；随 ClearSortCaches 失效</summary>
+        private static readonly Dictionary<TraitDef, Dictionary<int, int>> rarityWeightCache = [];
+
+        private static int GetCachedRaritySortWeight(TraitDef traitDef, int degree)
+        {
+            if (traitDef == null) return -1;
+            if (!rarityWeightCache.TryGetValue(traitDef, out Dictionary<int, int> byDegree))
+            {
+                byDegree = [];
+                rarityWeightCache[traitDef] = byDegree;
+            }
+            if (!byDegree.TryGetValue(degree, out int weight))
+            {
+                weight = GetRaritySortWeight(GetRarityForSorting(traitDef, degree));
+                byDegree[degree] = weight;
+            }
+            return weight;
+        }
+
+        private static bool SnapshotMatches(SortCache cache, List<Trait> all)
+        {
+            Trait[] src = cache.source;
+            int[] deg = cache.degrees;
+            bool[] sup = cache.suppressed;
+            if (src.Length != all.Count) return false;
+            for (int i = 0; i < src.Length; i++)
+            {
+                Trait t = all[i];
+                if (!ReferenceEquals(src[i], t)) return false;
+                if (t != null && (deg[i] != t.Degree || sup[i] != t.Suppressed)) return false;
+            }
+            return true;
+        }
+
+        private static void CaptureSnapshot(SortCache cache, List<Trait> all)
+        {
+            int n = all.Count;
+            Trait[] src = new Trait[n];
+            int[] deg = new int[n];
+            bool[] sup = new bool[n];
+            for (int i = 0; i < n; i++)
+            {
+                Trait t = all[i];
+                src[i] = t;
+                if (t != null)
+                {
+                    deg[i] = t.Degree;
+                    sup[i] = t.Suppressed;
+                }
+            }
+            cache.source = src;
+            cache.degrees = deg;
+            cache.suppressed = sup;
         }
 
         /// <summary>
@@ -170,58 +246,66 @@ namespace QING_Traits
                 List<Trait> all = __instance.allTraits;
                 TraitSortMode mode = Qing_Mod.Settings?.traitSortMode ?? TraitSortMode.None;
 
+                // 优化：角色卡每帧读 TraitsSorted —— 命中缓存时只做 O(n) 快照比对 + 列表拷贝，
+                // 免去每帧重排/重查稀有度。快照逐项校验（引用+等级+抑制），因此失去同步的风险极低；
+                // 模式/颜色/自定义稀有度/读档切换还会显式 ClearSortCaches。
+                if (sortedResultCache.TryGetValue(__instance, out SortCache cache)
+                    && cache.mode == mode
+                    && SnapshotMatches(cache, all))
+                {
+                    __result.Clear();
+                    __result.AddRange(cache.output);
+                    return;
+                }
+
+                List<Trait> newOutput = new List<Trait>(all.Count);
+
                 // ===== 自动排序模式：显示顺序 = 按 allTraits 稳定排序 =====
                 if (mode == TraitSortMode.RarityHighToLow || mode == TraitSortMode.RarityLowToHigh)
                 {
                     // 以 allTraits 的真实顺序为基准（排除被抑制的基因特性，与原版显示规则一致）。
-                    // “先过滤后稳定排序”与物理端“先稳定排序后过滤”结果完全相同，因此显示==物理。
-                    sortedBuffer.Clear();
+                    BuildRaritySorted(all, newOutput, mode, filterSuppressedGene: true);
+                }
+                else
+                {
+                    // ===== 不排序 / 手动排序：稳定分组重建，修复原版 ≥16 的乱序 =====
+                    bucketNormal.Clear();
+                    bucketSuppressed.Clear();
+                    bucketGene.Clear();
+
                     for (int i = 0; i < all.Count; i++)
                     {
                         Trait trait = all[i];
                         if (trait == null) continue;
-                        if (trait.sourceGene != null && trait.Suppressed) continue;
-                        sortedBuffer.Add(trait);
+
+                        bool fromGene = trait.sourceGene != null;
+
+                        // 与原版一致：基因来源且被抑制的特性不参与显示
+                        if (fromGene && trait.Suppressed) continue;
+
+                        if (fromGene) bucketGene.Add(trait);
+                        else if (trait.Suppressed) bucketSuppressed.Add(trait);
+                        else bucketNormal.Add(trait);
                     }
 
-                    List<Trait> ordered = mode == TraitSortMode.RarityHighToLow
-                        ? [.. sortedBuffer
-                            .OrderByDescending(t => GetRaritySortWeight(GetRarityForSorting(t.def, t.Degree)))
-                            .ThenByDescending(t => t.Degree)]
-                        : [.. sortedBuffer
-                            .OrderBy(t => GetRaritySortWeight(GetRarityForSorting(t.def, t.Degree)))
-                            .ThenBy(t => t.Degree)];
-
-                    __result.Clear();
-                    __result.AddRange(ordered);
-                    return;
+                    // 就地重建（各分组内保持 allTraits 的原始相对顺序）
+                    newOutput.AddRange(bucketNormal);
+                    newOutput.AddRange(bucketSuppressed);
+                    newOutput.AddRange(bucketGene);
                 }
 
-                // ===== 不排序 / 手动排序：稳定分组重建，修复原版 ≥16 的乱序 =====
-                bucketNormal.Clear();
-                bucketSuppressed.Clear();
-                bucketGene.Clear();
-
-                for (int i = 0; i < all.Count; i++)
+                // 写入缓存（保存输出，避免复用 __result 的引用）
+                SortCache fresh = new SortCache
                 {
-                    Trait trait = all[i];
-                    if (trait == null) continue;
+                    mode = mode,
+                    output = newOutput.ToArray()
+                };
+                CaptureSnapshot(fresh, all);
+                sortedResultCache.Remove(__instance);
+                sortedResultCache.Add(__instance, fresh);
 
-                    bool fromGene = trait.sourceGene != null;
-
-                    // 与原版一致：基因来源且被抑制的特性不参与显示
-                    if (fromGene && trait.Suppressed) continue;
-
-                    if (fromGene) bucketGene.Add(trait);
-                    else if (trait.Suppressed) bucketSuppressed.Add(trait);
-                    else bucketNormal.Add(trait);
-                }
-
-                // 就地重建（各分组内保持 allTraits 的原始相对顺序）
                 __result.Clear();
-                __result.AddRange(bucketNormal);
-                __result.AddRange(bucketSuppressed);
-                __result.AddRange(bucketGene);
+                __result.AddRange(fresh.output);
             }
             catch (Exception ex)
             {
@@ -245,16 +329,9 @@ namespace QING_Traits
                 TraitSortMode mode = Qing_Mod.Settings?.traitSortMode ?? TraitSortMode.None;
                 if (mode != TraitSortMode.RarityHighToLow && mode != TraitSortMode.RarityLowToHigh) return;
 
-                List<Trait> ordered = mode == TraitSortMode.RarityHighToLow
-                    ? [.. all
-                        .OrderByDescending(t => GetRaritySortWeight(GetRarityForSorting(t.def, t.Degree)))
-                        .ThenByDescending(t => t.Degree)]
-                    : [.. all
-                        .OrderBy(t => GetRaritySortWeight(GetRarityForSorting(t.def, t.Degree)))
-                        .ThenBy(t => t.Degree)];
-
-                all.Clear();
-                all.AddRange(ordered);
+                // 就地重排：先把每个元素的排序键算好放进静态缓冲，排完再回填原列表，
+                // 与显示端共用同一套比较逻辑，保证物理顺序 == 显示顺序。
+                BuildRaritySorted(all, all, mode, filterSuppressedGene: false);
             }
             catch (Exception ex)
             {
@@ -272,28 +349,105 @@ namespace QING_Traits
 
             bool highToLow = mode == TraitSortMode.RarityHighToLow;
 
-            for (int i = 1; i < all.Count; i++)
+            // 单次遍历：把上一项的权重/等级带到下一轮，避免每个元素被查两次稀有度
+            int prevWeight = 0;
+            int prevDegree = 0;
+            bool hasPrev = false;
+
+            for (int i = 0; i < all.Count; i++)
             {
-                Trait prev = all[i - 1];
                 Trait cur = all[i];
-                if (prev == null || cur == null) continue;
+                if (cur == null) continue;
 
-                int weightPrev = GetRaritySortWeight(GetRarityForSorting(prev.def, prev.Degree));
-                int weightCur = GetRaritySortWeight(GetRarityForSorting(cur.def, cur.Degree));
-
-                int cmp = weightPrev != weightCur
-                    ? weightPrev.CompareTo(weightCur)
-                    : prev.Degree.CompareTo(cur.Degree);
-
-                // 由高到低：前一项的键必须 >= 后一项；由低到高：必须 <= 后一项。
-                // 一旦出现逆序，说明 allTraits 尚未按目标顺序物理排列。
-                if (highToLow ? cmp < 0 : cmp > 0)
+                int weightCur = GetCachedRaritySortWeight(cur.def, cur.Degree);
+                if (hasPrev)
                 {
-                    return false;
+                    int cmp = prevWeight != weightCur
+                        ? prevWeight.CompareTo(weightCur)
+                        : prevDegree.CompareTo(cur.Degree);
+
+                    // 由高到低：前一项的键必须 >= 后一项；由低到高：必须 <= 后一项。
+                    // 一旦出现逆序，说明 allTraits 尚未按目标顺序物理排列。
+                    if (highToLow ? cmp < 0 : cmp > 0)
+                    {
+                        return false;
+                    }
                 }
+
+                prevWeight = weightCur;
+                prevDegree = cur.Degree;
+                hasPrev = true;
             }
 
             return true;
+        }
+
+        /// <summary>排序条目：预存键值，避免比较器反复查字典（struct，不产生堆分配）</summary>
+        private struct SortEntry
+        {
+            public Trait trait;
+            public int weight;
+            public int degree;
+            public int order;
+        }
+
+        // 排序用静态缓冲（复用，避免每次排序分配）
+        private static readonly List<SortEntry> sortEntries = [];
+
+        private static readonly Comparison<SortEntry> HighToLowComparison = CompareHighToLow;
+        private static readonly Comparison<SortEntry> LowToHighComparison = CompareLowToHigh;
+
+        private static int CompareHighToLow(SortEntry a, SortEntry b)
+        {
+            if (a.weight != b.weight) return b.weight.CompareTo(a.weight);
+            if (a.degree != b.degree) return b.degree.CompareTo(a.degree);
+            // 原始序号兜底：保证同键元素保持 allTraits 中的相对顺序（等价于 OrderBy 的稳定排序）
+            return a.order.CompareTo(b.order);
+        }
+
+        private static int CompareLowToHigh(SortEntry a, SortEntry b)
+        {
+            if (a.weight != b.weight) return a.weight.CompareTo(b.weight);
+            if (a.degree != b.degree) return a.degree.CompareTo(b.degree);
+            return a.order.CompareTo(b.order);
+        }
+
+        /// <summary>
+        /// 按稀有度排序并写入 output（稳定：同键按 source 中的原始相对顺序）。
+        /// 不动 source 与 output 的引用关系，source 与 output 可以是同一个 List。
+        /// </summary>
+        private static void BuildRaritySorted(List<Trait> source, List<Trait> output, TraitSortMode mode, bool filterSuppressedGene)
+        {
+            if (source == null || output == null) return;
+
+            sortEntries.Clear();
+            int order = 0;
+            for (int i = 0; i < source.Count; i++)
+            {
+                Trait trait = source[i];
+                if (trait == null) continue;
+                if (filterSuppressedGene && trait.sourceGene != null && trait.Suppressed) continue;
+
+                sortEntries.Add(new SortEntry
+                {
+                    trait = trait,
+                    weight = GetCachedRaritySortWeight(trait.def, trait.Degree),
+                    degree = trait.Degree,
+                    order = order++
+                });
+            }
+
+            sortEntries.Sort(mode == TraitSortMode.RarityHighToLow ? HighToLowComparison : LowToHighComparison);
+
+            // 条目里已经持有 Trait 引用，此时清空原列表是安全的
+            output.Clear();
+            for (int i = 0; i < sortEntries.Count; i++)
+            {
+                output.Add(sortEntries[i].trait);
+            }
+
+            // 释放缓冲里的引用，避免无谓地延长 Trait 生命周期
+            sortEntries.Clear();
         }
 
         /// <summary>
@@ -530,15 +684,22 @@ namespace QING_Traits
         /// </summary>
         public static RarityType GetRarityForSorting(TraitDef traitDef, int degree)
         {
-            // 构建特性键，格式：TraitDefName_degree
-            string key = $"{traitDef.defName}_{degree}";
-            
-            // 优先级1：检查用户自定义稀有度（与统计按钮逻辑一致）
-            if (Qing_Mod.Settings.CustomTraitRarities.TryGetValue(key, out RarityType customRarity))
+            if (traitDef == null) return RarityType.Unset;
+
+            // 快路径：没有任何自定义稀有度时不必拼接 "defName_degree" 字符串
+            Qing_ModSettings settings = Qing_Mod.Settings;
+            if (settings?.CustomTraitRarities != null && settings.CustomTraitRarities.Count > 0)
             {
-                return customRarity;
+                // 构建特性键，格式：TraitDefName_degree
+                string key = string.Concat(traitDef.defName, "_", degree.ToString());
+
+                // 优先级1：检查用户自定义稀有度（与统计按钮逻辑一致）
+                if (settings.CustomTraitRarities.TryGetValue(key, out RarityType customRarity))
+                {
+                    return customRarity;
+                }
             }
-            
+
             // 优先级2：获取原始稀有度（来自XML定义或列表定义）
             return TraitColorLoader.GetOriginalRarityType(traitDef, degree);
         }

@@ -61,11 +61,32 @@ namespace QING_Traits
         /// <summary>是否正在按住「粘贴」按钮纵向拖动（批量套用剪贴板里的标签组合）。</summary>
         private bool isDraggingPasteTags;
 
-        /// <summary>刷新率序缓存。Def 加载完就不再变，没必要每帧重排。</summary>
+        /// <summary>刷新率序缓存。随注册表版本 / 设置版本 / 语言切换失效（#26）。</summary>
         private static List<TagPickerEntry> cachedTagPickerEntries;
+        private static int cachedTagPickerVersion = -1;
+        private static int cachedTagPickerDisplayRevision = -1;
+        private static string cachedTagPickerLang;
 
         /// <summary>来源（模组名）列表缓存。</summary>
         private static List<string> cachedTraitModSources;
+        private static int cachedModSourcesVersion = -1;
+        private static string cachedModSourcesLang;
+
+        /// <summary>内置标签列表缓存（#26）。</summary>
+        private static List<TraitPool.QING_TraitTagDef> cachedBuiltinTagDefs;
+        private static int cachedBuiltinTagVersion = -1;
+        private static string cachedBuiltinTagLang;
+
+        /// <summary>筛选结果缓存（#26）：筛选条件与数据版本均不变时复用。</summary>
+        private static List<TagPickerEntry> cachedFilteredPickerTraits;
+        private static string cachedFilterText;
+        private static string cachedFilterSource;
+        private static string cachedFilterPool;
+        private static int cachedFilterVersion = -1;
+        private static int cachedFilterDisplayRevision = -1;
+        private static string cachedFilterLang;
+
+        private static string CurrentLangFolder => LanguageDatabase.activeLanguage?.folderName;
 
         /// <summary>
         /// 绘制标签管理页
@@ -282,6 +303,13 @@ namespace QING_Traits
         /// </remarks>
         private static List<TraitPool.QING_TraitTagDef> GetBuiltinTagDefs()
         {
+            int version = TraitPool.TraitPoolRegistry.IndexVersion;
+            string lang = CurrentLangFolder;
+            if (cachedBuiltinTagDefs != null && cachedBuiltinTagVersion == version && cachedBuiltinTagLang == lang)
+            {
+                return cachedBuiltinTagDefs;
+            }
+
             List<TraitPool.QING_TraitTagDef> result = [];
             List<TraitPool.QING_TraitTagDef> allTags = TraitPool.TraitPoolRegistry.GetAllTagsSorted();
             for (int i = 0; i < allTags.Count; i++)
@@ -300,6 +328,9 @@ namespace QING_Traits
                 result.Add(tag);
             }
 
+            cachedBuiltinTagDefs = result;
+            cachedBuiltinTagVersion = version;
+            cachedBuiltinTagLang = lang;
             return result;
         }
 
@@ -406,15 +437,27 @@ namespace QING_Traits
         /// <summary>取全部 (特性 × 档位) 行，按几率降序、同几率按名字。</summary>
         private static List<TagPickerEntry> GetTagPickerEntriesByRefreshRate()
         {
-            if (cachedTagPickerEntries != null)
+            int version = TraitPool.TraitPoolRegistry.IndexVersion;
+            int displayRevision = Settings?.DisplayRevision ?? 0;
+            string lang = CurrentLangFolder;
+            if (cachedTagPickerEntries != null
+                && cachedTagPickerVersion == version
+                && cachedTagPickerDisplayRevision == displayRevision
+                && cachedTagPickerLang == lang)
             {
                 return cachedTagPickerEntries;
             }
 
+            // 版本/语言变化：丢弃条目缓存并连带丢弃来源列表与筛选缓存
             cachedTagPickerEntries = BuildTagPickerEntries();
 
             // 排序规则照搬「特性列表」页：OrderByDescending(commonality).ThenBy(PlainLabel)
             cachedTagPickerEntries.Sort(CompareEntriesByRefreshRate);
+            cachedTagPickerVersion = version;
+            cachedTagPickerDisplayRevision = displayRevision;
+            cachedTagPickerLang = lang;
+            cachedTraitModSources = null;
+            cachedFilteredPickerTraits = null;
             return cachedTagPickerEntries;
         }
 
@@ -515,7 +558,9 @@ namespace QING_Traits
         /// <summary>取全部特性来源（模组名），去重排序（只算一次）。</summary>
         private static List<string> GetTraitModSources()
         {
-            if (cachedTraitModSources != null)
+            int version = TraitPool.TraitPoolRegistry.IndexVersion;
+            string lang = CurrentLangFolder;
+            if (cachedTraitModSources != null && cachedModSourcesVersion == version && cachedModSourcesLang == lang)
             {
                 return cachedTraitModSources;
             }
@@ -539,6 +584,8 @@ namespace QING_Traits
 
             result.Sort(StringComparer.OrdinalIgnoreCase);
             cachedTraitModSources = result;
+            cachedModSourcesVersion = version;
+            cachedModSourcesLang = lang;
             return cachedTraitModSources;
         }
 
@@ -555,6 +602,21 @@ namespace QING_Traits
             if (!byText && !bySource && !byPool)
             {
                 return all;
+            }
+
+            // 筛选结果缓存（#26）：条件与数据版本都没变时直接复用上一帧结果
+            int version = TraitPool.TraitPoolRegistry.IndexVersion;
+            int displayRevision = Settings?.DisplayRevision ?? 0;
+            string lang = CurrentLangFolder;
+            if (cachedFilteredPickerTraits != null
+                && cachedFilterVersion == version
+                && cachedFilterDisplayRevision == displayRevision
+                && cachedFilterLang == lang
+                && cachedFilterText == needle
+                && cachedFilterSource == tagAssignSource
+                && cachedFilterPool == tagAssignPool)
+            {
+                return cachedFilteredPickerTraits;
             }
 
             List<TagPickerEntry> result = [];
@@ -591,6 +653,13 @@ namespace QING_Traits
             // 源列表 cachedTagPickerEntries 在构建时就是按同一个比较器排好序的，
             // 而筛选只是按原顺序取子集 —— 子集天然有序。
             // 旧代码每帧白跑一遍 O(n log n) 排序，且每次比较都要进 GetCommonality 拼一次字符串键。
+            cachedFilteredPickerTraits = result;
+            cachedFilterText = needle;
+            cachedFilterSource = tagAssignSource;
+            cachedFilterPool = tagAssignPool;
+            cachedFilterVersion = version;
+            cachedFilterDisplayRevision = displayRevision;
+            cachedFilterLang = lang;
             return result;
         }
 
