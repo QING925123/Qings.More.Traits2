@@ -85,13 +85,7 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
 
-            // 采样范围只包「取列表 + 逐个分发」，早退判断留在外面：
-            // 空 Pawn 不该被计入均值，否则每次都会把「每 pawn 成本」稀释。
-            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchTick))
-            {
-                var workers = TraitWorkerRegistry.GetTickWorkers();
-                DispatchFromList(pawn, workers, TickGroup.Tick);
-            }
+            DispatchByGroup(pawn, TickGroup.Tick);
         }
 
         /// <summary>
@@ -102,11 +96,7 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
 
-            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchRare))
-            {
-                var workers = TraitWorkerRegistry.GetTickRareWorkers();
-                DispatchFromList(pawn, workers, TickGroup.TickRare);
-            }
+            DispatchByGroup(pawn, TickGroup.TickRare);
         }
 
         /// <summary>
@@ -117,11 +107,7 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.story?.traits == null || !pawn.Spawned) return;
 
-            using (TraitPerfTimer.Measure(TraitPerfTimer.KeyDispatchLong))
-            {
-                var workers = TraitWorkerRegistry.GetTickLongWorkers();
-                DispatchFromList(pawn, workers, TickGroup.TickLong);
-            }
+            DispatchByGroup(pawn, TickGroup.TickLong);
         }
 
         #endregion
@@ -340,6 +326,11 @@ namespace QING_Traits
         /// <summary>
         /// 按 TickGroup 分派到对应的虚方法。
         /// <para>
+        /// 不再遍历「全局 Worker 列表再逐个 GetTrait」；改为遍历 Pawn 自己的特性列表，
+        /// 用 TraitDef 反向索引直接定位分组匹配的 Worker。每个 Pawn 每 tick 的复杂度
+        /// 从 O(全局 Tick Worker 数) 降为 O(Pawn 特性数)。
+        /// </para>
+        /// <para>
         /// 【为什么必须带 group 参数】历史上本方法固定调用 <c>worker.Tick()</c>，
         /// 而 DispatchTickRare / DispatchTickLong 都复用它，导致所有只在
         /// <c>TickRare</c> / <c>TickLong</c> 里写逻辑的 Worker 业务代码永不执行，
@@ -347,17 +338,15 @@ namespace QING_Traits
         /// 分派依据必须与 TraitWorkerRegistry 分桶依据（[TraitWorkerTick] 特性）一致。
         /// </para>
         /// </summary>
-        private static void DispatchFromList(
-            Pawn pawn,
-            IReadOnlyList<(TraitDef def, TraitWorkerBase worker)> workers,
-            TickGroup group)
+        private static void DispatchByGroup(Pawn pawn, TickGroup group)
         {
-            for (int i = 0; i < workers.Count; i++)
+            var traits = pawn.story.traits.allTraits;
+            for (int i = 0; i < traits.Count; i++)
             {
-                var (def, worker) = workers[i];
-                if (worker == null) continue;
-                Trait trait = pawn.story.traits.GetTrait(def);
+                Trait trait = traits[i];
                 if (trait == null || trait.Suppressed) continue;
+                if (!TraitWorkerRegistry.TryGetTickWorker(trait.def, group, out var worker)) continue;
+
                 try
                 {
                     switch (group)
@@ -371,10 +360,6 @@ namespace QING_Traits
                         case TickGroup.TickLong:
                             worker.TickLong(pawn, trait);
                             break;
-                        default:
-                            // TickGroup.None 的 Worker 不会进入任何分桶列表，走到这里说明
-                            // 注册表与分派器不一致，直接跳过（不刷日志，避免每 tick 刷屏）。
-                            continue;
                     }
                 }
                 catch (Exception ex)

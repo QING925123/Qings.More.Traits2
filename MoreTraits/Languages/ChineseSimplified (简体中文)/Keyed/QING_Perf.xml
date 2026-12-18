@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Perf_Hediff>健康状态调度</QING_Perf_Hediff>
+  <QING_Perf_Instance>运行时实例</QING_Perf_Instance>
+  <QING_Perf_Radius>范围效果</QING_Perf_Radius>
+  <QING_Perf_Ability>能力校验</QING_Perf_Ability>
+  <QING_Perf_Reiatsu>灵压思想</QING_Perf_Reiatsu>
+  <QING_Perf_Worker>特性工作器</QING_Perf_Worker>
+  <QING_Perf_FullCheck>全量刷新</QING_Perf_FullCheck>
+  <QING_Perf_Scheduler>Tick 调度器</QING_Perf_Scheduler>
+  <QING_Perf_Events>事件总线</QING_Perf_Events>
+  <QING_Perf_Condition>条件检测</QING_Perf_Condition>
+  <QING_Perf_Music>乐器分布扫描</QING_Perf_Music>
+  <QING_Perf_Reader>读书进度</QING_Perf_Reader>
+  <QING_Perf_ReiatsuIndex>灵压索引</QING_Perf_ReiatsuIndex>
+  <QING_Perf_AbilityDirty>能力脏标记重检</QING_Perf_AbilityDirty>
+  <QING_Perf_TargetCleanup>范围目标清理</QING_Perf_TargetCleanup>
+  <QING_Perf_InstanceChecks>实例检查次数</QING_Perf_InstanceChecks>
+  <QING_Perf_RadiusCandidates>范围候选数</QING_Perf_RadiusCandidates>
+  <QING_Perf_AbilityPawns>能力扫描人数</QING_Perf_AbilityPawns>
+  <QING_Perf_ReiatsuCandidates>灵压候选数</QING_Perf_ReiatsuCandidates>
+  <QING_Perf_ReiatsuRebuilds>灵压索引重建次数</QING_Perf_ReiatsuRebuilds>
+  <QING_Perf_FullChecks>全量刷新次数</QING_Perf_FullChecks>
+  <QING_Perf_EventQueued>事件入队数</QING_Perf_EventQueued>
+  <QING_Perf_EventSkipped>事件去重跳过数</QING_Perf_EventSkipped>
+  <QING_Perf_EventHandled>事件处理数</QING_Perf_EventHandled>
+  <QING_Perf_SchedulerTasks>调度回调次数</QING_Perf_SchedulerTasks>
+  <QING_Perf_ConditionChecks>条件检测次数</QING_Perf_ConditionChecks>
+  <QING_Perf_ConditionSkipped>条件检测跳过数</QING_Perf_ConditionSkipped>
+  <QING_Perf_ConditionHits>条件缓存命中数</QING_Perf_ConditionHits>
+  <QING_Perf_RadiusValid>范围目标校验次数</QING_Perf_RadiusValid>
+  <QING_Perf_RadiusRemoved>范围目标移除数</QING_Perf_RadiusRemoved>
+  <QING_Perf_AbilityDirtyPawns>能力脏标记人数</QING_Perf_AbilityDirtyPawns>
+  <QING_Perf_AbilityGranted>赋予能力次数</QING_Perf_AbilityGranted>
+  <QING_Perf_AbilityRemoved>移除能力次数</QING_Perf_AbilityRemoved>
+  <QING_Perf_ReiatsuHits>灵压索引命中数</QING_Perf_ReiatsuHits>
+  <QING_Perf_ReiatsuDirty>灵压索引失效次数</QING_Perf_ReiatsuDirty>
+  <QING_Perf_MusicHits>乐器扫描命中数</QING_Perf_MusicHits>
+  <QING_Perf_MusicRebuilds>乐器扫描重建次数</QING_Perf_MusicRebuilds>
+  <QING_Perf_ReaderChecks>读书检测次数</QING_Perf_ReaderChecks>
+  <QING_Perf_ReaderActive>活跃读者数</QING_Perf_ReaderActive>
+  <QING_Perf_CacheHits>缓存命中</QING_Perf_CacheHits>
+  <QING_Perf_CacheMisses>缓存未命中</QING_Perf_CacheMisses>
+  <QING_Perf_ReportTitle>青的更多特性 2 — 仅统计采样线程。汇总只计最外层调用；各模块含子调用，自身耗时已扣除直接子调用。</QING_Perf_ReportTitle>
+  <QING_Perf_ReportColumns>游戏刻&#9;累计耗时 (ms)&#9;单次峰值 (ms)&#9;分配 (B)&#9;每千刻耗时 (ms)&#9;每千刻分配 (B)</QING_Perf_ReportColumns>
+  <QING_Perf_ReportModules>模块&#9;调用次数&#9;累计 (ms)&#9;自身 (ms)&#9;平均 (ms)&#9;P95 (ms)&#9;峰值 (ms)&#9;峰值游戏刻&#9;分配 (B)</QING_Perf_ReportModules>
+  <QING_Perf_ReportCaches>全部已注册缓存（含统计开关）</QING_Perf_ReportCaches>
+  <QING_Perf_Sub_Sampler>总览</QING_Perf_Sub_Sampler>
+  <QING_Perf_Sub_Modules>模块</QING_Perf_Sub_Modules>
+  <QING_Perf_Sub_Counters>计数器</QING_Perf_Sub_Counters>
+  <QING_Perf_Sub_Caches>缓存</QING_Perf_Sub_Caches>
+  <QING_Perf_TotalMs>累计 ms</QING_Perf_TotalMs>
+  <QING_Perf_SelfMs>自身 ms</QING_Perf_SelfMs>
+  <QING_Perf_P95Ms>P95 ms</QING_Perf_P95Ms>
+  <QING_Perf_PeakTick>峰值刻</QING_Perf_PeakTick>
+  <QING_Perf_CacheName>缓存</QING_Perf_CacheName>
+  <QING_Perf_CacheItems>条目数</QING_Perf_CacheItems>
+  <QING_Perf_CacheHitRate>命中率</QING_Perf_CacheHitRate>
+  <QING_Perf_TopModules>最慢模块（P95）</QING_Perf_TopModules>
+  <QING_Perf_Per1kTime>每千刻耗时</QING_Perf_Per1kTime>
+  <QING_Perf_Per1kAlloc>每千刻分配</QING_Perf_Per1kAlloc>
+</LanguageData>

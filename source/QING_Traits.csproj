@@ -294,6 +294,7 @@
     <Compile Include="0 Framework 框架\Compatibility 兼容性\Compatibility_兼容性.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_QingTraits_虚拟组件.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_UnifiedTickScheduler_统一Tick调度器.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PerfMonitor_性能采样.cs" />
     <Compile Include="0 Framework 框架\EventBus 事件总线\EventManager_旧存档兼容层.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitManager_特性管理工具.cs" />
     <Compile Include="1 Utils 工具\Common 通用\RelationHelper_关系工具类.cs" />
@@ -776,8 +777,6 @@
     <!-- 记仇：恩怨判定与极端好感查询工具 -->
     <Compile Include="1 Utils 工具\Common 通用\EnmityUtility_记仇工具.cs" />
 
-    <!-- 性能：开发者模式采样器（TraitPerfTimer），仅 Prefs.DevMode 下计时 -->
-    <Compile Include="1 Utils 工具\Perf\TraitPerfTimer_性能计时器.cs" />
     <!-- 性能：启动期分段计时（StartupTiming），始终记录、按 DevMode 分级输出 -->
     <Compile Include="1 Utils 工具\Perf\StartupTiming_启动计时.cs" />
 

@@ -358,7 +358,6 @@ namespace QING_Traits
             // 3. 与 CleanupInvalidInstances 保持一致：殖民地缓存失效 + 全量检查
             if (removed)
             {
-                QING_TraitCache.InvalidateColonyCache();
                 TriggerFullHediffCheck();
             }
         }

@@ -1,54 +1,105 @@
 using RimWorld;
 using Verse;
-using System.Linq;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace QING_Traits
 {
     public class ThoughtWorker_Reiatsu : ThoughtWorker
     {
+        internal const string TraitName = "QING_LY";
+
+        // 弱键避免静态索引将旧地图及其角色保留到下一局；同一地图复用列表容量。
+        private static readonly ConditionalWeakTable<Map, MapIndex> indices = new();
+
+        private const int CacheIntervalTicks = 60;
+
+        private sealed class MapIndex
+        {
+            internal readonly List<Pawn> Candidates = [];
+            internal int Tick = -1;
+            internal bool Dirty;
+        }
+
+        // 事件可能先于下一个游戏刻到达（尤其是暂停时）。仅标脏，不在事件处理期间扫描地图。
+        internal static void Invalidate(Map map)
+        {
+            if (map == null) return;
+            if (indices.TryGetValue(map, out var index))
+            {
+                index.Dirty = true;
+                PerfMonitor.Add(PerfCounter.ReiatsuDirty);
+            }
+        }
+
+        private static List<Pawn> GetCandidates(Map map)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.ReiatsuIndex);
+            var index = indices.GetValue(map, static _ => new MapIndex());
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            int tick = GenTicks.TicksGame;
+            // 正常由特性/生成事件立即标脏；60t 到期兜底其他模组绕过事件系统的修改。
+            if (!index.Dirty && index.Tick >= 0 && tick >= index.Tick && tick - index.Tick < CacheIntervalTicks)
+            {
+                PerfMonitor.Add(PerfCounter.ReiatsuHits);
+                return index.Candidates;
+            }
+
+            index.Dirty = false;
+            index.Candidates.Clear();
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                var other = pawns[i];
+                var traits = other?.story?.traits?.allTraits;
+                if (traits == null || other.RaceProps?.Humanlike != true) continue;
+
+                // 所有派系均参与。保留被抑制的特性，查询时再判断是否有效，
+                // 避免同一刻解除抑制后因不在索引中而漏判；同一角色最多加入一次。
+                for (int t = 0; t < traits.Count; t++)
+                {
+                    if (traits[t]?.def?.defName != TraitName) continue;
+                    index.Candidates.Add(other);
+                    break;
+                }
+            }
+            index.Tick = tick;
+            PerfMonitor.Add(PerfCounter.ReiatsuRebuilds);
+            return index.Candidates;
+        }
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
-            // 基础检查：确保pawn有效且有心情系统
-            if (!p.Spawned || p.Dead || p.needs?.mood == null)
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Reiatsu);
+            if (p == null || !p.Spawned || p.Dead || p.needs?.mood == null)
                 return ThoughtState.Inactive;
 
-            // 只获取当前地图的pawn，不再包含世界pawn
-            if (p.MapHeld == null)
-                return ThoughtState.Inactive;
+            var map = p.MapHeld;
+            if (map?.mapPawns == null) return ThoughtState.Inactive;
 
             int enemyReiatsuCount = 0;
             int allyReiatsuCount = 0;
-
-            // ✅ 性能优化1：使用缓存系统替代反射调用
-            // 原问题：每次都调用TraitDef.Named()进行字典查找（反射开销）
-            // 优化后：使用QING_TraitCache.HasTrait()（带缓存的特性检查）
-            //
-            // ⚠️ 重要：必须遍历 AllPawnsSpawned 而非仅限玩家派系
-            // 因为灵压的设计意图是检测周围"所有"拥有灵压特性的单位（包括敌人）
-            // 如果只检测友方，会导致敌方灵压拥有者无法触发心情效果
-            var mapPawns = p.MapHeld.mapPawns.AllPawnsSpawned;
-
-            for (int i = 0; i < mapPawns.Count; i++)
+            var candidates = GetCandidates(map);
+            int visited = 0;
+            for (; visited < candidates.Count; visited++)
             {
-                var other = mapPawns[i];
-
-                // 跳过自己和无效目标
-                if (other == p || other.Dead || !other.RaceProps.Humanlike)
-                    continue;
-
-                // 使用缓存系统进行特性检查
-                bool hasReiatsu = QING_TraitCache.HasTrait(other, "QING_LY");
-                if (!hasReiatsu) continue;
+                var other = candidates[visited];
+                // 离图、死亡、特性有效性和双向敌对关系均实时判断，不缓存思想结果。
+                if (other == null || other == p || other.Dead || !other.Spawned || other.Map != map ||
+                    !QING_TraitCache.HasTrait(other, TraitName)) continue;
 
                 if (other.HostileTo(p))
                     enemyReiatsuCount++;
                 else if (p.HostileTo(other))
                     allyReiatsuCount++;
-            }
 
-            // 限制最大叠加层数
-            enemyReiatsuCount = System.Math.Min(enemyReiatsuCount, 3);
-            allyReiatsuCount = System.Math.Min(allyReiatsuCount, 3);
+                // 任一方向达到三层，后续候选不可能改变最终阶段。计入本次检查后提前退出。
+                if (enemyReiatsuCount >= 3 || allyReiatsuCount >= 3)
+                {
+                    QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.ReiatsuCandidates, visited + 1);
+                    return ThoughtState.ActiveAtStage(2);
+                }
+            }
+            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.ReiatsuCandidates, visited);
 
             // 取最大值确定最终效果阶段
             int finalStage = System.Math.Max(enemyReiatsuCount, allyReiatsuCount) - 1;

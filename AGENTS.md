@@ -20,8 +20,8 @@
 
 ## 2. 运行环境（实测）
 
-- RimWorld **1.7.5021 rev1365**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9826.40963**（2026-11-27 构建）、`RimWorld.dll` **1.7.5021.1365**；`参考文档\gamedll_1.7\` 已于 2026-12-01 对齐到同版本，落后那份（1.7.9782.27799 / 2026-10-13）备份在 `参考文档\_gamedll_1.7_backup_20261013\`。
-- `RimWorld.runtimeconfig.json`：`tfm = net10.0`，`includedFrameworks = Microsoft.NETCore.App 10.0.13-waylithclr.dev` —— 1.7 用自研 **WaylithCLR**（基于 CoreCLR）取代 Mono。
+- RimWorld **1.7.5041 rev1065**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9846.31964**、`RimWorld.dll` **1.7.5041.1065**；`参考文档\gamedll_1.7\` 已于 2026-12-18 与安装源逐份核对 SHA-256，旧版（1.7.9826.40963）备份在 `参考文档\_gamedll_1.7_backup_20261218_045139\`。
+- `RimWorld.runtimeconfig.json`：`tfm = net10.0`，`includedFrameworks = Microsoft.NETCore.App 10.0.15-waylithclr.dev` —— 1.7 用自研 **WaylithCLR**（基于 CoreCLR）取代 Mono。
 - **引擎真身：Unity 已被整个替换，不是 Unity 升版本。** 1.7 跑的是 Ludeon 自研的 **Waylith Engine**，底层取自 RocketWerkz 的 **Brutal** 框架（游戏根目录那堆 `Brutal.*.dll` 就是它）。官方口径：画面玩法不变，性能提升 2–4 倍，1500 mod 的加载从 14 分钟降到 6 分钟。
 - 图形栈：**纯 Vulkan**（`Brutal.Vulkan.dll` + `Brutal.Vma.dll`，无 D3D/GL 回退）+ **Slang** 着色器运行期编译（`slang-compiler.dll` 约 25 MB）；窗口走 GLFW（`Brutal.Glfw.dll`），字体走 FreeType，UI 走 ImGui。
 - 音频栈：`waylithaudio.dll`（`Waylith.Audio.MiniAudio`）—— 1.6 的 `NAudio.dll` / `NVorbis.dll` 已消失。视频走 `Waylith.VideoDecode.dll`。
@@ -36,7 +36,7 @@
 > 这一节的每一条都来自本机反编译实测，不是经验推测。写任何 1.7 新内容前先过一遍。
 
 **① `UnityStubs.dll` 是兼容壳，不是 Unity。**
-它只有 **948 个类型 / 5,075 个方法 / 55 个命名空间**（1,040,384 B ≈ 0.99 MB），而 1.6 那一百多个 `UnityEngine.*Module.dll` 合计远大于此。IMGUI 面完整保留（`GUI` / `GUILayout` / `GUIStyle` / `GUIContent` / `GUISkin` / `GUILayoutUtility` 一个不少，**现有界面代码零改动**），还带着 `TMPro`、`Unity.Mathematics`、`Unity.Collections`、`Unity.Burst`、`Unity.Jobs`、`UnityEngine.InputSystem`、`UnityEngine.UIElements`、`UnityEngine.Video`。
+它只有 **948 个类型 / 5,078 个方法 / 55 个命名空间**（1,040,896 B ≈ 0.99 MB），而 1.6 那一百多个 `UnityEngine.*Module.dll` 合计远大于此。IMGUI 面完整保留（`GUI` / `GUILayout` / `GUIStyle` / `GUIContent` / `GUISkin` / `GUILayoutUtility` 一个不少，**现有界面代码零改动**），还带着 `TMPro`、`Unity.Mathematics`、`Unity.Collections`、`Unity.Burst`、`Unity.Jobs`、`UnityEngine.InputSystem`、`UnityEngine.UIElements`、`UnityEngine.Video`。
 实现方式是**接口转发**：`UnityStubs.Gui.IGuiBackend` 有 31 个抽象方法（`DrawText` / `DrawTexture` / `DrawPrimitives` / `PushScrollView` / `MeasureText` / `RegisterFont` …），由引擎侧 `GuiBackend` 实现，`UnityEngine.GUI.*` 只做参数整理。
 → **铁律：用任何 UnityEngine API 之前，先在 `stubs17` 上下文里查它存在。** 被裁掉的冷门 API（部分 `Physics` / `Terrain` / `AR` 等）会编译失败；1.6 老 DLL 跑到它们会 `MissingMethodException`。
 
@@ -59,7 +59,7 @@
 "WaylithClr.JitNoInlinePatchableIntoDynamicMethods": true,
 "WaylithClr.SkipAccessChecks": true
 ```
-`Assembly-CSharp` 的方法保持可补丁、且不会被内联进动态方法（Mono 时代「补丁被 JIT 内联吃掉」的老坑官方已处理）；`SkipAccessChecks` 让私有成员访问更宽松。1.7 的 `0Harmony.dll` 是 **2,027,008 B / Harmony 3.0.0.0-rc.7**（比 1.6 的 2,485,248 B 反而更小），而且**游戏根目录没有这份 DLL**——它来自 `brrainz.harmony`（workshop `2009463077`）的 `1.7\Assemblies\`，运行时日志实测 `Harmony Mod v3.0.4.0; Harmony library v3.0.0.0-rc.7`。补丁三件套（Prefix/Postfix/Transpiler）用法不变，但 **rc.7 起无参 `Harmony.PatchAll()` 已标 Obsolete**，必须显式传程序集：`harmony.PatchAll(typeof(SomeType).Assembly)`。
+`Assembly-CSharp` 的方法保持可补丁、且不会被内联进动态方法（Mono 时代「补丁被 JIT 内联吃掉」的老坑官方已处理）；`SkipAccessChecks` 让私有成员访问更宽松。1.7 的 `0Harmony.dll` 是 **2,050,560 B / Harmony 产品版本 3.0.0.0-rc.11**（比 1.6 的 2,485,248 B 反而更小），而且**游戏根目录没有这份 DLL**——它来自 `brrainz.harmony`（workshop `2009463077`）的 `1.7\Assemblies\`，历史运行时日志记录的是旧版 `Harmony Mod v3.0.4.0; Harmony library v3.0.0.0-rc.7`。补丁三件套（Prefix/Postfix/Transpiler）用法不变，但 **rc.7 起无参 `Harmony.PatchAll()` 已标 Obsolete**，必须显式传程序集：`harmony.PatchAll(typeof(SomeType).Assembly)`。
 
 **④ 渲染天花板很低，特效别指望引擎给。**
 默认 frag 无光照、无 HDR、无法线、无 emissive；全屏后处理**只有一个 `saturation` uniform**；**没有抗锯齿**（引擎注释明说 stock 从不挂）。
@@ -143,7 +143,7 @@ IMGUI 面完整，**现有界面代码零改动**；兼容原理与陷阱见 §2
 
 ### 第三档：Waylith 引擎层（深水区，默认不碰）
 
-`参考文档\gamedll_1.7\Waylith.dll` 有 857 个类型。`Waylith.Rendering` 是完整的 Vulkan 抽象（`Pipeline`、`BlendState`、`DepthState`、`DrawItemFactory`、`FrameContext`…），另有 `Waylith.Rendering.PostFx`（后处理）与 `Waylith.Rendering.Compute`（GPU 计算）。
+`参考文档\gamedll_1.7\Waylith.dll` 有 1,005 个类型。`Waylith.Rendering` 是完整的 Vulkan 抽象（`Pipeline`、`BlendState`、`DepthState`、`DrawItemFactory`、`FrameContext`…），另有 `Waylith.Rendering.PostFx`（后处理）与 `Waylith.Rendering.Compute`（GPU 计算）。
 
 代价说清楚：**零文档、无版本契约、引擎小版本升级即可能全废**；一旦依赖就等于给 1.6 分支判死刑（`About.xml` 仍声明 `supportedVersions=1.6`）。要用必须同时满足三条——**非它不可、包在版本分支或 `MayRequire` 里、有降级方案**。查 API 用 `waylith17` 上下文。
 
@@ -225,7 +225,7 @@ MoreTraits\
 
 | 目标 | 用什么 | 注意 |
 |---|---|---|
-| 1.7 原版 API（权威） | **DecompilerServer**（MCP，别名 `decompilerserver`） | 服务启动时**不含任何上下文**：先 `load_assembly` 指向 `<项目根>\参考文档\gamedll_1.7\Assembly-CSharp.dll`，自带 `contextAlias`（如 `qing17`）并 `makeCurrent: true`。加载后 16,225 个类型 / 77,435 个方法可用（MVID `f0128cc1b67646e4b20933a388107581`） |
+| 1.7 原版 API（权威） | **DecompilerServer**（MCP，别名 `decompilerserver`） | 服务启动时**不含任何上下文**：先 `load_assembly` 指向 `<项目根>\参考文档\gamedll_1.7\Assembly-CSharp.dll`，自带 `contextAlias`（如 `qing17`）并 `makeCurrent: true`。加载后 16,229 个类型 / 77,468 个方法可用（MVID `0632d3566b864384b0f8149388f92765`） |
 | 1.6 行为对照 | **rimsage**（MCP） | 其源码是 1.6 时代（`AssemblyVersion("1.6.9655.19392")`），查到的 API **必须标注"这是 1.6"**，不能直接当 1.7 事实 |
 | 本机已注册的 MCP | `json-rimsage`（https://mcp.rimsage.com/mcp）、`custom-decompilerserver`（本地 stdio） | 项目 `.vscode\mcp.json` 是空的 `{"inputs":[],"servers":{}}`，两个 MCP 都在全局连接，**不需要在项目里声明** |
 
@@ -235,14 +235,14 @@ MoreTraits\
 
 **同步步骤**：先把旧文件整体备份到 `参考文档\_gamedll_1.7_backup_<旧日期>\`，再覆盖；然后 `unload` 旧的 DecompilerServer 上下文、重新 `load_assembly` 记下新 MVID / 类型数；最后 `dotnet build -t:Rebuild` 全量重建（增量编译会漏掉新 DLL 引入的 Obsolete 警告，如 rc.7 的 CS0618）；拿报错栈里的 token 与新上下文对账，能对上就说明参考与运行时一致。
 
-| 文件 | 来源 | 2026-12-01 基线 |
+| 文件 | 来源 | 2026-12-18 基线 |
 |---|---|---|
-| `Assembly-CSharp.dll` | 游戏根目录 | 15,648,256 B，v1.7.9826.40963 |
-| `UnityStubs.dll` | 游戏根目录 | 1,040,384 B |
-| `RimWorld.dll` | 游戏根目录 | 309,760 B，v1.7.5021.1365 |
-| `Waylith.dll` | 游戏根目录 | 1,804,800 B |
+| `Assembly-CSharp.dll` | 游戏根目录 | 15,657,984 B，v1.7.9846.31964 |
+| `UnityStubs.dll` | 游戏根目录 | 1,040,896 B |
+| `RimWorld.dll` | 游戏根目录 | 309,760 B，v1.7.5041.1065 |
+| `Waylith.dll` | 游戏根目录 | 1,896,960 B |
 | `Waylith.UnityCompat.dll` | 游戏根目录 | 62,976 B（工程未引用） |
-| `0Harmony.dll` | **`brrainz.harmony` mod**：`<Steam>\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\` | 2,027,008 B，v3.0.0.0-rc.7 |
+| `0Harmony.dll` | **`brrainz.harmony` mod**：`<Steam>\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\` | 2,050,560 B，产品版本 3.0.0.0-rc.11 |
 
 注意 `0Harmony.dll` **不在游戏根目录**，也不是随便哪个汉化 mod 里附带的那份（历史上误用过 `3810048899` 附带的 rc.2）。
 

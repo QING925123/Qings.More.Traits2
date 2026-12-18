@@ -9,14 +9,9 @@ namespace QING_Traits
     /// <summary>
     /// 启动期分段计时器 —— 回答「加载慢到底慢在哪一段」。
     ///
-    /// ── 与 <see cref="TraitPerfTimer"/> 的分工 ──
-    /// <list type="bullet">
-    /// <item><see cref="TraitPerfTimer"/> 统计的是**运行期**热点（每 pawn 每 tick 的
-    ///       Tick 分发），累积统计，只在 <c>Prefs.DevMode</c> 下采样。</item>
-    /// <item>本类统计的是**启动期**的一次性开销（Mod 构造、设置应用、补丁装配、
-    ///       Def 索引构建），每段只记一次，跑完即固化，不会随时间累积。</item>
-    /// </list>
-    /// 两者都不做任何自动优化，只负责「把耗时摆出来」，避免再靠注释与推断判断性能。
+    /// 本类统计的是**启动期**的一次性开销（Mod 构造、设置应用、补丁装配、
+    /// Def 索引构建），每段只记一次，跑完即固化，不会随时间累积。
+    /// 不做任何自动优化，只负责「把耗时摆出来」，避免再靠注释与推断判断性能。
     ///
     /// ── 为什么启动期要无条件记录（不判 DevMode） ──
     /// 启动期总共只有十来段，每段两三次 <see cref="Stopwatch.GetTimestamp"/>（纳秒级），
@@ -118,7 +113,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 计时作用域。<c>readonly struct</c> + 显式 <see cref="IDisposable"/>，
-        /// <c>using</c> 编译成 constrained call，不装箱（与 <see cref="TraitPerfTimer.Scope"/> 同款）。
+        /// <c>using</c> 编译成 constrained call，不装箱。
         /// </summary>
         internal readonly struct Scope : IDisposable
         {

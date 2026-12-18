@@ -10,10 +10,25 @@ namespace QING_Traits.ConditionCheckers
     /// </summary>
     public class ConditionCheckContext
     {
+        private Pawn _pawn;
+        private Room _room;
+        private Map _map;
+        private bool _roomResolved;
+        private bool _mapResolved;
+
         /// <summary>
-        /// 被检测的Pawn
+        /// 被检测的Pawn。变更时让 Room/Map 缓存在下次访问时重新解析。
         /// </summary>
-        public Pawn Pawn { get; set; }
+        public Pawn Pawn
+        {
+            get => _pawn;
+            set
+            {
+                _pawn = value;
+                _roomResolved = false;
+                _mapResolved = false;
+            }
+        }
 
         /// <summary>
         /// 当前游戏刻
@@ -36,14 +51,46 @@ namespace QING_Traits.ConditionCheckers
         public DamageInfo? DamageInfo { get; set; }
 
         /// <summary>
-        /// 房间信息（用于房间相关检测）
+        /// 房间信息（用于房间相关检测）。惰性解析，只有检测器真正读取时才访问 Pawn.GetRoom()。
         /// </summary>
-        public Room Room { get; set; }
+        public Room Room
+        {
+            get
+            {
+                if (!_roomResolved)
+                {
+                    _roomResolved = true;
+                    _room = _pawn?.GetRoom();
+                }
+                return _room;
+            }
+            set
+            {
+                _room = value;
+                _roomResolved = true;
+            }
+        }
 
         /// <summary>
-        /// 地图
+        /// 地图（惰性解析）
         /// </summary>
-        public Map Map { get; set; }
+        public Map Map
+        {
+            get
+            {
+                if (!_mapResolved)
+                {
+                    _mapResolved = true;
+                    _map = _pawn?.Map;
+                }
+                return _map;
+            }
+            set
+            {
+                _map = value;
+                _mapResolved = true;
+            }
+        }
 
         /// <summary>
         /// 额外数据字典（用于传递自定义参数）
@@ -86,8 +133,6 @@ namespace QING_Traits.ConditionCheckers
         {
             Pawn = pawn;
             CurrentTick = GenTicks.TicksGame;
-            Map = pawn?.Map;
-            Room = pawn?.GetRoom();
         }
 
         /// <summary>
@@ -98,8 +143,6 @@ namespace QING_Traits.ConditionCheckers
             Pawn = pawn;
             DamageInfo = dinfo;
             CurrentTick = GenTicks.TicksGame;
-            Map = pawn?.Map;
-            Room = pawn?.GetRoom();
             Instigator = dinfo.Instigator as Pawn;
         }
 

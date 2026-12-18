@@ -236,7 +236,7 @@
 		<graphicData>
 			<texPath>Building/Multi/TraitDataPackEncapsulator</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(2,2)</drawSize>
+			<drawSize>(1.3,1.3)</drawSize>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
 		<!-- 建筑属性设置 -->
@@ -460,7 +460,8 @@
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
 		<pathCost>50</pathCost>
-		<rotatable>false</rotatable>
+		<!-- 可旋转：Graphic_Multi 靠 thing.Rotation 选贴图，rotatable=false 会钉死在 North 方向 -->
+		<rotatable>true</rotatable>
 		<surfaceType>Item</surfaceType>
 		<!-- 建造技能要求 -->
 		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>
@@ -737,7 +738,7 @@
 		<designationCategory>QING_TraitFacilities</designationCategory>
 		<passability>Impassable</passability>
 		<pathCost>70</pathCost>
-		<rotatable>false</rotatable>
+		<rotatable>true</rotatable>
 		<!-- 已移除操作点：插槽可从任意相邻方向搬入，弹出落在建筑周边 -->
 		<surfaceType>Item</surfaceType>
 		<constructionSkillPrerequisite>15</constructionSkillPrerequisite>

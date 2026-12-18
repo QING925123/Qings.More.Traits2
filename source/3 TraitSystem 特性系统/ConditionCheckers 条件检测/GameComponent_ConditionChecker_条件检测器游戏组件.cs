@@ -57,6 +57,12 @@ namespace QING_Traits.ConditionCheckers
         private int lastTimeOfDayMonitorTick = 0;
 
         /// <summary>
+        /// 上次输出 EveryTick 性能警告的时间。
+        /// 调度器相位错峰后不能再依赖 TicksGame % 60000 == 0，改用差值计时。
+        /// </summary>
+        private int lastHighFrequencyWarningTick = 0;
+
+        /// <summary>
         /// 检测结果缓存（用于调试）
         /// 性能优化：使用Queue<T>替代List<T>
         /// - Enqueue/Dequeue: O(1) 操作
@@ -97,6 +103,8 @@ namespace QING_Traits.ConditionCheckers
             lastMonthlyCheckTick = Find.TickManager.TicksGame;
             lastQuarterlyCheckTick = Find.TickManager.TicksGame;
             lastTimeOfDayMonitorTick = Find.TickManager.TicksGame;
+            // 初始化时视为刚满一个警告周期，首次检测到 EveryTick 检测器即可立即提示。
+            lastHighFrequencyWarningTick = Find.TickManager.TicksGame - 60000;
             customCheckTicks.Clear();
             recentResults.Clear();
 
@@ -173,9 +181,11 @@ namespace QING_Traits.ConditionCheckers
                 return;
 
             // ✅ 性能防护：定期输出警告日志
-            // 每1游戏日（60000 Tick）检查一次，避免日志刷屏
-            if (Find.TickManager.TicksGame % 60000 == 0)
+            // 每1游戏日（60000 Tick）最多一次；用差值判断，兼容调度器错峰执行。
+            int now = Find.TickManager.TicksGame;
+            if (now - lastHighFrequencyWarningTick >= 60000)
             {
+                lastHighFrequencyWarningTick = now;
                 LogUtil.Warning(
                     $"[QING_Traits Performance] 检测到 {checkers.Count} 个EveryTick频率的条件检测器！\n" +
                     "这些检测器会每60Tick对所有Pawn执行检测（实际为每60tick一次），可能严重影响游戏性能。\n" +

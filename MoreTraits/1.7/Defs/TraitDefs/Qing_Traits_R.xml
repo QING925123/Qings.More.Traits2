@@ -1330,7 +1330,7 @@
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
 					<li>
-						<hediffDef>QING_EnergyShield_CJHD</hediffDef>
+						<hediffDef>QING_EnergyShield_RemnantCrystalBarrier</hediffDef>
 					</li>
 				</hediffApplications>
 			</li>

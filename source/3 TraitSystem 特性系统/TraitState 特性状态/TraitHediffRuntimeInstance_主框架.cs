@@ -271,6 +271,9 @@ namespace QING_Traits
                     return;
             }
 
+            // 只计入通过挂载与游戏状态门槛、实际进入检查的实例。
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Instance);
+            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.InstanceChecks);
             EnsureCachedContext();
             CleanupAffectedPawns();
 
@@ -330,10 +333,14 @@ namespace QING_Traits
         /// </summary>
         private void EnsureCachedContext()
         {
-            // 如果Pawn没变，直接复用（最常见的情况）
+            // 复用同一 Pawn 的上下文时，必须让 Room/Map 的惰性缓存失效：
+            // Pawn 可能在两次检查之间换房间或换地图，旧实现只更新时间戳，
+            // 已解析过的 Room/Map 会一直停留在首次解析的结果上。
             if (cachedContext != null && lastCachedPawn == pawn)
             {
-                // 只更新时间戳，其他字段保持不变（Pawn引用未改变）
+                // Pawn setter 会重置 Room/Map 的解析标记，且不主动触发 GetRoom()，
+                // 保持惰性解析，只有真正读取 Room/Map 的检测器才付这次开销。
+                cachedContext.Pawn = pawn;
                 cachedContext.CurrentTick = GenTicks.TicksGame;
                 return;
             }
@@ -345,10 +352,8 @@ namespace QING_Traits
             }
             else
             {
-                // 更新现有缓存的Pawn引用
+                // 更新现有缓存的Pawn引用；Room/Map 由 setter 失效后按需惰性解析
                 cachedContext.Pawn = pawn;
-                cachedContext.Map = pawn?.Map;
-                cachedContext.Room = pawn?.GetRoom();
                 cachedContext.CurrentTick = GenTicks.TicksGame;
             }
 

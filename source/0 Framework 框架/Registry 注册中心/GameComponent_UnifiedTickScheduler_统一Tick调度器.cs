@@ -29,13 +29,13 @@ namespace QING_Traits
         /// <summary>
         /// 按间隔分组的回调注册表（注册阶段使用）
         /// </summary>
-        private readonly Dictionary<int, List<Action>> tickGroups = [];
+        private readonly Dictionary<int, List<PendingTask>> tickGroups = [];
 
         /// <summary>
-        /// 扁平化的桶数组（Tick阶段使用，零分配遍历）
+        /// 扁平化的任务数组（Tick阶段使用，零分配遍历）
         /// 注册完成后由 BuildBuckets 填充
         /// </summary>
-        private TickBucket[] _buckets = [];
+        private TickTask[] _tasks = [];
 
         /// <summary>
         /// 是否已完成初始化注册
@@ -49,12 +49,22 @@ namespace QING_Traits
         private bool bucketsBuilt = false;
 
         /// <summary>
-        /// 桶结构：间隔 + 该间隔的所有回调
+        /// 注册阶段的待编译任务。PhaseOffset 为 -1 表示未指定相位，构建时自动均分。
         /// </summary>
-        private struct TickBucket
+        private struct PendingTask
         {
+            public Action Action;
+            public int PhaseOffset;
+        }
+
+        /// <summary>
+        /// 运行期任务：只比较 NextTick，到点才执行，不再每 tick 对每个间隔做取模。
+        /// </summary>
+        private struct TickTask
+        {
+            public Action Action;
             public int Interval;
-            public Action[] Actions;
+            public int NextTick;
         }
 
         #region 构造函数
@@ -76,7 +86,11 @@ namespace QING_Traits
         /// </summary>
         /// <param name="intervalTicks">触发间隔（游戏Tick数），如60=1秒, 250=约4秒, 2500=约42秒, 60000=1游戏天</param>
         /// <param name="action">要执行的回调</param>
-        public static void Register(int intervalTicks, Action action)
+        /// <param name="phaseOffsetTicks">
+        /// 相位偏移（0 ~ intervalTicks-1）。同间隔的多个任务会错开到不同游戏刻执行，
+        /// 避免同一 tick 集中爆发；传 -1（默认）时在同间隔内自动均分。
+        /// </param>
+        public static void Register(int intervalTicks, Action action, int phaseOffsetTicks = -1)
         {
             if (intervalTicks <= 0 || action == null) return;
 
@@ -101,7 +115,12 @@ namespace QING_Traits
                 list = [];
                 scheduler.tickGroups[intervalTicks] = list;
             }
-            list.Add(action);
+
+            // 显式相位归一到 [0, intervalTicks)；-1 保留给自动均分。
+            int normalizedPhase = phaseOffsetTicks < 0
+                ? -1
+                : ((phaseOffsetTicks % intervalTicks) + intervalTicks) % intervalTicks;
+            list.Add(new PendingTask { Action = action, PhaseOffset = normalizedPhase });
         }
 
         #endregion
@@ -129,6 +148,10 @@ namespace QING_Traits
             if (registrationsDone) return;
             registrationsDone = true;
 
+            // 采样只属于本局；新建游戏或读档后不沿用上一局的时间轴和开关。
+            PerfMonitor.Enabled = false;
+            PerfMonitor.Reset();
+
             // === 1t 频段（每 tick）===
             // 落雷排程器：队列为空时只做一次 Count 判断就返回，正常状态下无开销。
             // 必须走这里注册，因为 BuildBuckets() 在本方法末尾把字典固化成数组，
@@ -146,24 +169,27 @@ namespace QING_Traits
 
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
-            Register(60, GameComponent_TraitWorkerTicker.DoTick);
+            // 同频段任务按 12t 间隔错峰，避免 5 个 60t 任务集中在同一 tick。
+            Register(60, GameComponent_TraitWorkerTicker.DoTick, 0);
             // HediffExtension 环境缓存更新
-            Register(60, GameComponent_HediffExtension.DoTick);
+            Register(60, GameComponent_HediffExtension.DoTick, 12);
             // ConditionChecker 的 EveryTick 检测（如有）和时段监控
-            Register(60, GameComponent_ConditionChecker.DoTick60);
+            Register(60, GameComponent_ConditionChecker.DoTick60, 24);
             // 尸体复苏延时队列（通用奖励 CorpseRise 的 corpseRiseDelayTicks &gt; 0 场景）
-            Register(60, GameComponent_QINGCorpseRiseManager.DoTick);
+            Register(60, GameComponent_QINGCorpseRiseManager.DoTick, 36);
+            // 嗜读者阅读习惯（原 GameComponentTick 每 tick 取模，改由 60t 调度器精确驱动）
+            Register(60, GameComponent_SDZ_Habit.DoTick, 48);
 
             // === 250t 频段（约4秒）===
             // 元气·活力光环
-            Register(250, GameComponent_YQ_元气管理器.DoTick);
+            Register(250, GameComponent_YQ_元气管理器.DoTick, 0);
             // 任务追踪器：原本重写 WorldComponentTick，由 World.WorldTick 每 tick 驱动，
             // 是项目里唯一「每 tick 做 O(n) 遍历」的地方，且 questRecords 只增不减
             // （RecordQuest 的 duration 是 999 天，过期分支永不成立）。
             // 记录内容是「剩余 tick 数」，按 250 步长递减与原语义完全等价。
-            Register(250, GameComponent_QuestTracker.DoTick);
+            Register(250, GameComponent_QuestTracker.DoTick, 83);
             // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
-            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache);
+            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 166);
 
             // === 360t 频段（约6秒）===
             // 情绪辐振状态更新（原 UpdateInterval = 360）
@@ -171,27 +197,27 @@ namespace QING_Traits
 
             // === 500t 频段（约8秒）===
             // 创伤应激管理器
-            Register(500, GameComponent_CSYJManager.DoTick);
+            Register(500, GameComponent_CSYJManager.DoTick, 0);
             // 灵感触发器（per-config间隔内部自行判断）
-            Register(500, GameComponent_InspirationTracker.DoTick);
+            Register(500, GameComponent_InspirationTracker.DoTick, 250);
 
             // === 2000t 频段（约33秒）===
             // 角色标记的惰性清理：原先重写 GameComponentTick，每 tick 做一次
             // 「now - lastCleanupTick >= 2000」的减法比较才返回，实际每 2000t 才真正剔除一次。
             // 改为按 2000t 精确调度后，tick 路径上不再有任何比较开销。
-            Register(2000, GameComponent_PawnMark.DoTick);
+            Register(2000, GameComponent_PawnMark.DoTick, 0);
             // 触类旁通经验池的惰性清理：剔除空引用 / 已销毁 Pawn / 已摘掉该特性的角色。
             // 摘特性到池子消失之间最多 33 秒的窗口（见 GameComponent_QING_CLPTManager 类注释）。
-            Register(2000, GameComponent_QING_CLPTManager.DoTick);
+            Register(2000, GameComponent_QING_CLPTManager.DoTick, 1000);
 
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器
-            Register(2500, GameComponent_BJ_执念管理器.DoTick);
+            Register(2500, GameComponent_BJ_执念管理器.DoTick, 0);
             // 条件检测器：冷却记录 / 受伤记录 / 结果缓存 的定期清理
             // 【修复】此前 DoTick2500() 从未被注册，导致下列静态字典无界增长（内存泄漏）：
             //   - ConditionCheckerBase.cooldownRecords（每次 IsInCooldown 写入）
             //   - PawnRecentlyDamagedChecker.lastDamageRecords（每次受伤写入）
-            Register(2500, GameComponent_ConditionChecker.DoTick2500);
+            Register(2500, GameComponent_ConditionChecker.DoTick2500, 1250);
 
             // === 5000t 频段（约8.3游戏小时）===
             // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）
@@ -201,16 +227,15 @@ namespace QING_Traits
             // ClearPriority 115），由 ClearAllCaches 统一覆盖，见 BondStageState.CacheManagerImpl
 
             // === 60000t 频段（1游戏天）===
-            // 冷却记录清理（PeriodicEventCooldown 过期条目清理）
-            Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries);
-            // 事件触发框架：冷却记录清理（EventTriggerState 过期条目清理）
-            Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns);
+            // 两个清理任务分别错到 20000t / 40000t，避免与 0 点的 Daily 检测挤在同一 tick。
+            Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries, 20000);
+            Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns, 40000);
             // 【修复】Daily / Monthly / Quarterly 三档条件检测此前从未被注册。
             // GameComponent_ConditionChecker.DoTickDaily() 一直处于定义但无人调用的状态，
             // 导致 36 个内置检测器里 27 个 CheckFrequency.Daily 的检测器全部是死代码。
             // 该方法内部自带 60000 / 900000 / 3600000 三道间隔判断，故注册到最小公倍数
             // 频段 60000t 即可让三档各自按设计间隔触发。
-            Register(60000, GameComponent_ConditionChecker.DoTickDaily);
+            Register(60000, GameComponent_ConditionChecker.DoTickDaily, 0);
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
@@ -227,16 +252,53 @@ namespace QING_Traits
         /// </summary>
         private void BuildBuckets()
         {
-            _buckets = new TickBucket[tickGroups.Count];
-            int index = 0;
+            int totalCount = 0;
             foreach (var kv in tickGroups)
             {
-                _buckets[index++] = new TickBucket
-                {
-                    Interval = kv.Key,
-                    Actions = [.. kv.Value]
-                };
+                totalCount += kv.Value.Count;
             }
+
+            var tasks = new List<TickTask>(totalCount);
+            int now = GenTicks.TicksGame;
+
+            foreach (var kv in tickGroups)
+            {
+                int interval = kv.Key;
+                List<PendingTask> pending = kv.Value;
+
+                // 统计未指定相位的任务数量，让它们均匀铺满整个间隔
+                int autoCount = 0;
+                for (int i = 0; i < pending.Count; i++)
+                {
+                    if (pending[i].PhaseOffset < 0) autoCount++;
+                }
+
+                int autoIndex = 0;
+                for (int i = 0; i < pending.Count; i++)
+                {
+                    PendingTask p = pending[i];
+                    if (p.Action == null) continue;
+
+                    int phase = p.PhaseOffset >= 0
+                        ? p.PhaseOffset
+                        : (int)((long)autoIndex++ * interval / autoCount);
+
+                    // 首次触发对齐到 tick % interval == phase，而不是从注册时刻机械累加，
+                    // 这样错峰位置稳定，不受读档时刻影响。
+                    int remainder = now % interval;
+                    int delta = phase - remainder;
+                    if (delta < 0) delta += interval;
+
+                    tasks.Add(new TickTask
+                    {
+                        Action = p.Action,
+                        Interval = interval,
+                        NextTick = now + delta
+                    });
+                }
+            }
+
+            _tasks = tasks.ToArray();
 
             // 固化完成：此后 Register 一律拒绝并告警（见 Register 内的防御分支）
             bucketsBuilt = true;
@@ -248,29 +310,36 @@ namespace QING_Traits
 
         public override void GameComponentTick()
         {
-            int bucketCount = _buckets.Length;
-            if (bucketCount == 0) return;
+            int taskCount = _tasks.Length;
+            if (taskCount == 0) return;
 
-            // 遍历扁平桶数组，零GC分配
-            for (int b = 0; b < bucketCount; b++)
+            int now = GenTicks.TicksGame;
+            using var sample = PerfMonitor.Measure(PerfModule.Scheduler);
+            // 遍历扁平任务数组，零GC分配；未到点的任务只做一次整数比较。
+            for (int i = 0; i < taskCount; i++)
             {
-                int interval = _buckets[b].Interval;
+                ref TickTask task = ref _tasks[i];
+                if (now < task.NextTick) continue;
 
-                // 使用 GenTicks.IsTickInterval 判断该频段是否应该触发
-                if (!GenTicks.IsTickInterval(interval)) continue;
-
-                Action[] actions = _buckets[b].Actions;
-                for (int i = 0; i < actions.Length; i++)
+                PerfMonitor.Add(PerfCounter.SchedulerTasks);
+                try
                 {
-                    try
-                    {
-                        actions[i]?.Invoke();
-                    }
-                    catch (Exception ex)
-                    {
-                        LogUtil.Error($"[UnifiedTickScheduler] 间隔{interval}t的任务执行异常: {ex}");
-                    }
+                    task.Action.Invoke();
                 }
+                catch (Exception ex)
+                {
+                    LogUtil.Error($"[UnifiedTickScheduler] 间隔{task.Interval}t的任务执行异常: {ex}");
+                }
+
+                // 推进到下一个未来刻度。若游戏时间一次跨过多个周期（如读档/长时间卡顿），
+                // 只补执行一次并直接对齐到未来，避免积压任务在同一 tick 连环爆发。
+                int next = task.NextTick + task.Interval;
+                if (next <= now)
+                {
+                    int missedPeriods = (now - next) / task.Interval + 1;
+                    next += missedPeriods * task.Interval;
+                }
+                task.NextTick = next;
             }
         }
 

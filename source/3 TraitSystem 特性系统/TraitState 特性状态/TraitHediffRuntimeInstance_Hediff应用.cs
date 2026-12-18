@@ -161,43 +161,72 @@ namespace QING_Traits
             // 检查地图是否可用
             if (pawn.Map == null) return;
 
-            float radius = config.affectWholeMap ? 999f : config.effectRadius;
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Radius);
+            bool wholeMap = config.affectWholeMap;
+            float radius = wholeMap ? 0f : config.effectRadius;
+            float radiusSquared = radius * radius;
 
             // ✅ 性能优化：直接遍历AllPawnsSpawned缓存的List，避免ToList()造成的内存分配
-            // AllPawnsSpawned返回的是内部缓存列表，遍历过程中即使集合被修改也不会崩溃
             var allPawns = pawn.Map.mapPawns.AllPawnsSpawned;
+            // 在过滤前一次性记录候选规模，避免逐目标采样。
+            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusCandidates, allPawns.Count);
 
             // 判断是否使用自动消失模式
             bool useAutoDisappear = config.hediffAutoDisappearTicks > 0;
+            var affectedSet = GetAffectedPawnsSet(config.hediffDef);
 
             foreach (var target in allPawns)
             {
                 // 检查目标是否仍然有效（可能在之前的迭代中死亡）
-                if (target.Dead || !target.Spawned || target.Map != pawn.Map) continue;
+                if (target == null || target.Dead || !target.Spawned || target.Map != pawn.Map) continue;
 
-                bool inRange = target.Position.DistanceTo(pawn.Position) <= radius;
-                if (inRange && IsValidTarget(target, config, isForced))
+                if (!wholeMap && DistanceSquared(target.Position, pawn.Position) > radiusSquared) continue;
+
+                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusValid);
+                if (!IsValidTarget(target, config, isForced)) continue;
+
+                if (!affectedSet.Contains(target))
                 {
-                    var set = GetAffectedPawnsSet(config.hediffDef);
-                    if (!set.Contains(target))
-                    {
-                        ApplyToPawn(target, config, isForced);
-                        set.Add(target);
-                    }
-                    else if (useAutoDisappear)
-                    {
-                        // 在自动消失模式下，如果目标仍在范围内，刷新消失时间
-                        RefreshDisappearTime(target, config);
-                    }
+                    ApplyToPawn(target, config, isForced);
+                    affectedSet.Add(target);
                 }
-                else if (IsPawnAffected(target, config.hediffDef) && !isSelfManaged && !useAutoDisappear)
+                else if (useAutoDisappear)
                 {
-                    // 对于自管理健康状态或自动消失模式，不要移除（由组件自己管理）
-                    // 只有在非自动消失模式下才主动移除
-                    RemoveHediffFromPawn(target, config.hediffDef);
-                    GetAffectedPawnsSet(config.hediffDef).Remove(target);
+                    // 在自动消失模式下，如果目标仍在范围内，刷新消失时间
+                    RefreshDisappearTime(target, config);
                 }
             }
+
+            // 移出范围/失效目标直接从已影响集合里找，不再对全图每个目标做字典+集合双重查找。
+            if (isSelfManaged || useAutoDisappear || affectedSet.Count == 0) return;
+
+            List<Pawn>? toRemove = null;
+            foreach (Pawn affected in affectedSet)
+            {
+                if (affected == null || affected.Dead || !affected.Spawned || affected.Map != pawn.Map ||
+                    (!wholeMap && DistanceSquared(affected.Position, pawn.Position) > radiusSquared) ||
+                    !IsValidTarget(affected, config, isForced))
+                {
+                    (toRemove ??= []).Add(affected);
+                }
+            }
+
+            if (toRemove == null) return;
+            for (int i = 0; i < toRemove.Count; i++)
+            {
+                Pawn affected = toRemove[i];
+                if (affected != null) RemoveHediffFromPawn(affected, config.hediffDef);
+                affectedSet.Remove(affected);
+                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusRemoved);
+            }
+        }
+
+        /// <summary>平方距离比较，避免每次范围判断开平方。</summary>
+        private static float DistanceSquared(IntVec3 a, IntVec3 b)
+        {
+            float dx = a.x - b.x;
+            float dz = a.z - b.z;
+            return dx * dx + dz * dz;
         }
 
         /// <summary>

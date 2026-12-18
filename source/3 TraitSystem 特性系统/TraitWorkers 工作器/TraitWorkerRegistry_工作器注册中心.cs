@@ -35,6 +35,11 @@ namespace QING_Traits
     internal static class TraitWorkerRegistry
     {
         private static readonly Dictionary<TraitDef, Lazy<TraitWorkerBase>> _workerMap = [];
+        /// <summary>
+        /// 反向索引：TraitDef → (TickGroup, Worker实例)。
+        /// 分发 Tick 时直接遍历 Pawn 身上的特性查此表，复杂度从 O(全局Worker数) 降为 O(Pawn特性数)。
+        /// </summary>
+        private static readonly Dictionary<TraitDef, (TickGroup group, TraitWorkerBase worker)> _tickWorkerByDef = [];
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickWorkers = [];
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickRareWorkers = [];
         private static readonly List<(TraitDef def, Lazy<TraitWorkerBase> worker)> _tickLongWorkers = [];
@@ -121,6 +126,13 @@ namespace QING_Traits
                 TickGroup tickGroup = tickAttr?.Group ?? TickGroup.None;
                 var entry = (traitDef, lazyWorker);
 
+                // 覆盖注册时先清掉旧 Worker 的 Tick 分组，保证反向索引与分桶列表一致。
+                if (_tickWorkerByDef.TryGetValue(traitDef, out var oldEntry))
+                {
+                    RemoveTickWorkerEntry(oldEntry.group, traitDef);
+                    _tickWorkerByDef.Remove(traitDef);
+                }
+
                 switch (tickGroup)
                 {
                     case TickGroup.Tick:
@@ -133,12 +145,37 @@ namespace QING_Traits
                         _tickLongWorkers.Add(entry);
                         break;
                 }
+
+                if (tickGroup != TickGroup.None)
+                {
+                    TraitWorkerBase workerInstance = lazyWorker.Value;
+                    if (workerInstance != null)
+                    {
+                        _tickWorkerByDef[traitDef] = (tickGroup, workerInstance);
+                    }
+                }
             }
 
             // 优化：构建 Tick Worker 缓存快照，后续直接返回避免 GC 分配
             _cachedTickWorkers = _tickWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
             _cachedTickRareWorkers = _tickRareWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
             _cachedTickLongWorkers = _tickLongWorkers.Select(e => (e.def, e.worker.Value)).ToList().AsReadOnly();
+        }
+
+        private static void RemoveTickWorkerEntry(TickGroup group, TraitDef def)
+        {
+            switch (group)
+            {
+                case TickGroup.Tick:
+                    _tickWorkers.RemoveAll(e => e.def == def);
+                    break;
+                case TickGroup.TickRare:
+                    _tickRareWorkers.RemoveAll(e => e.def == def);
+                    break;
+                case TickGroup.TickLong:
+                    _tickLongWorkers.RemoveAll(e => e.def == def);
+                    break;
+            }
         }
 
         private static TraitWorkerBase CreateWorkerInstance(Type workerType)
@@ -203,13 +240,24 @@ namespace QING_Traits
         /// </summary>
         public static bool TraitDefHasAnyTickWorker(TraitDef def)
         {
-            if (def == null) return false;
-            foreach (var entry in _tickWorkers)
-                if (entry.def == def) return true;
-            foreach (var entry in _tickRareWorkers)
-                if (entry.def == def) return true;
-            foreach (var entry in _tickLongWorkers)
-                if (entry.def == def) return true;
+            return def != null && _tickWorkerByDef.ContainsKey(def);
+        }
+
+        /// <summary>
+        /// 按 (特性Def, TickGroup) O(1) 取得 Worker。
+        /// 分组不匹配或未注册时返回 false。
+        /// </summary>
+        public static bool TryGetTickWorker(TraitDef def, TickGroup group, out TraitWorkerBase worker)
+        {
+            if (def != null
+                && _tickWorkerByDef.TryGetValue(def, out var entry)
+                && entry.group == group)
+            {
+                worker = entry.worker;
+                return worker != null;
+            }
+
+            worker = null;
             return false;
         }
 

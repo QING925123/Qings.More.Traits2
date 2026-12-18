@@ -11,9 +11,6 @@
 	<QING_Settings_ShowDisabledOnly>只看已禁用</QING_Settings_ShowDisabledOnly>
 	<QING_Settings_ActiveCount>当前启用: {0} / {1}</QING_Settings_ActiveCount>
 	<QING_Settings_DebugLog>调试日志</QING_Settings_DebugLog>
-	<QING_Settings_PerfDebug_Title>性能采样（开发者）</QING_Settings_PerfDebug_Title>
-	<QING_Settings_PerfDump>输出采样到日志</QING_Settings_PerfDump>
-	<QING_Settings_PerfReset>清空采样</QING_Settings_PerfReset>
 	<QING_Settings_Header_Enable>启用</QING_Settings_Header_Enable>
 	<QING_Settings_Header_TraitName>特性名称</QING_Settings_Header_TraitName>
 	<QING_Settings_Header_Source>来源</QING_Settings_Header_Source>

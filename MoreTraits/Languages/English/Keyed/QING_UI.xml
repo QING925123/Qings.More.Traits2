@@ -223,6 +223,26 @@
 	<QING_TraitMonitorConsole_Tab_Colonists>Colonists</QING_TraitMonitorConsole_Tab_Colonists>
 	<QING_TraitMonitorConsole_Tab_Enemies>Enemies</QING_TraitMonitorConsole_Tab_Enemies>
 	<QING_TraitMonitorConsole_Tab_Visitors>Visitors</QING_TraitMonitorConsole_Tab_Visitors>
+	<QING_TraitMonitorConsole_Tab_Performance>Performance</QING_TraitMonitorConsole_Tab_Performance>
+	<!-- 性能页与剪贴板报告共用指标名称，时间与分配量按列标明单位。 -->
+	<QING_Perf_Start>Start sampling</QING_Perf_Start>
+	<QING_Perf_Stop>Stop sampling</QING_Perf_Stop>
+	<QING_Perf_Reset>Reset stats</QING_Perf_Reset>
+	<QING_Perf_Copy>Copy report</QING_Perf_Copy>
+	<QING_Perf_Copied>Copied</QING_Perf_Copied>
+	<QING_Perf_Running>Sampling</QING_Perf_Running>
+	<QING_Perf_Stopped>Stopped</QING_Perf_Stopped>
+	<QING_Perf_Elapsed>Elapsed (ticks)</QING_Perf_Elapsed>
+	<QING_Perf_Total>Total time</QING_Perf_Total>
+	<QING_Perf_Peak>Peak call</QING_Perf_Peak>
+	<QING_Perf_Allocated>Allocated</QING_Perf_Allocated>
+	<QING_Perf_Module>Module</QING_Perf_Module>
+	<QING_Perf_Calls>Calls</QING_Perf_Calls>
+	<QING_Perf_AvgMs>Avg ms</QING_Perf_AvgMs>
+	<QING_Perf_PeakMs>Peak ms</QING_Perf_PeakMs>
+	<QING_Perf_AllocKiB>Alloc KiB</QING_Perf_AllocKiB>
+	<QING_Perf_Counters>Event and scan counts</QING_Perf_Counters>
+	<QING_Perf_Note>Totals count outer calls only. Module rows include nested calls. Allocations cover the sampled thread only.</QING_Perf_Note>
 	<!-- List and empty states -->
 	<QING_TraitMonitorConsole_Empty>No targets in this category</QING_TraitMonitorConsole_Empty>
 	<QING_TraitMonitorConsole_NoMap>No map available</QING_TraitMonitorConsole_NoMap>

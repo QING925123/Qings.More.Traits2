@@ -135,16 +135,6 @@ namespace QING_Traits
         private WeatherDef lastWeatherDef;
 
         /// <summary>
-        /// 能力赋予全面扫描间隔（Tick）
-        /// </summary>
-        private const int AbilityScanInterval = 600;
-
-        /// <summary>
-        /// 上次能力扫描时间
-        /// </summary>
-        private int lastAbilityScanTick = 0;
-
-        /// <summary>
         /// 序列化/反序列化数据（用于存档支持）
         /// </summary>
         public override void ExposeData()
@@ -198,6 +188,8 @@ namespace QING_Traits
         /// </summary>
         private void DoTickInternal()
         {
+            // 作用域覆盖整次调度，包括提前返回和异常退出。
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Hediff);
             QING_TraitCache.CleanupInvalidData();
 
             // v3.0优化：新Pawn注册已改为事件驱动（SpawnSetup Postfix → RegisterSinglePawn）
@@ -218,12 +210,11 @@ namespace QING_Traits
                 ConditionCheckerBase.CleanupResultCache();
             }
 
-            // 定期能力扫描
-            if (currentTick - lastAbilityScanTick >= AbilityScanInterval)
-            {
-                lastAbilityScanTick = currentTick;
-                EnsureAllPawnAbilities();
-            }
+            // 事件脏集合：只处理发生了特性变化的 Pawn。
+            ProcessDirtyPawnAbilities();
+
+            // 定期全图兜底（覆盖绕过事件直接改特性的情况），600t 内分 10 批轮转。
+            ProcessAbilityFallbackRotation(currentTick);
 
             if (RuntimeInstances == null)
             {
@@ -346,6 +337,62 @@ namespace QING_Traits
             }
         }
 
+        // ========== 显式批量刷新合并（性能优化） ==========
+
+        /// <summary>
+        /// 批量作用域嵌套深度。大于 0 时，TriggerFullHediffCheck 只登记待刷新，
+        /// 避免批量增删特性时每个特性都触发一次 O(实例数) 的全量扫描。
+        /// </summary>
+        private static int fullCheckBatchDepth;
+
+        /// <summary>
+        /// 批量作用域内是否已有待执行的全量刷新
+        /// </summary>
+        private static bool fullCheckPending;
+
+        /// <summary>
+        /// 显式批量操作作用域：在 using 块内连续触发的多次全量健康状态检查
+        /// 会合并为退出作用域时的一次全量检查。
+        /// 只合并"全量刷新"，不会推迟注册/注销、本地 Hediff 清理等即时操作。
+        /// </summary>
+        public struct FullHediffCheckBatchScope : IDisposable
+        {
+            private bool active;
+
+            internal FullHediffCheckBatchScope(bool active)
+            {
+                this.active = active;
+            }
+
+            public void Dispose()
+            {
+                if (!active) return;
+                active = false;
+                EndFullCheckBatch();
+            }
+        }
+
+        /// <summary>
+        /// 进入批量刷新作用域。请配合 using 使用，确保异常时也能退出并补做刷新。
+        /// </summary>
+        public static FullHediffCheckBatchScope BeginFullCheckBatch()
+        {
+            fullCheckBatchDepth++;
+            return new FullHediffCheckBatchScope(active: true);
+        }
+
+        private static void EndFullCheckBatch()
+        {
+            if (fullCheckBatchDepth <= 0) return;
+
+            fullCheckBatchDepth--;
+            if (fullCheckBatchDepth == 0 && fullCheckPending)
+            {
+                fullCheckPending = false;
+                TriggerFullHediffCheck();
+            }
+        }
+
         /// <summary>
         /// 触发全量健康状态检查（公共静态接口）
         /// 当殖民地特性发生变化时调用，通知所有角色重新检查条件
@@ -359,12 +406,23 @@ namespace QING_Traits
         /// </summary>
         public static void TriggerFullHediffCheck()
         {
+            // 所有触发方统一在这里失效一次。即使刚移除了最后一个实例，
+            // 也不能因为下方早退让其他殖民地查询继续使用旧值。
+            QING_TraitCache.InvalidateColonyCache();
+
+            // 批量作用域内先记账，等最外层作用域退出时统一扫描一次。
+            if (fullCheckBatchDepth > 0)
+            {
+                fullCheckPending = true;
+                return;
+            }
+
             var mgr = GetManager();
             if (mgr?.RuntimeInstances == null || mgr.RuntimeInstances.Count == 0) return;
 
-            // 主动失效殖民地缓存，确保 CheckConditions 获取最新数据
-            // 避免因缓存过期（600 tick 间隔）导致条件检查使用陈旧数据
-            QING_TraitCache.InvalidateColonyCache();
+            // 仅统计实际发起的全量扫描，不包含空实例集合的缓存失效。
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.FullCheck);
+            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.FullChecks);
 
             // 直接遍历所有运行时实例，使用强制模式立即重新检查所有条件
             // 不依赖事件桶，确保所有角色都能同步更新
@@ -518,7 +576,6 @@ namespace QING_Traits
             // 例如：亢进代谢角色死亡后，休眠代谢角色应立即失去 Hypermetabolism 状态
             if (anyRemoved)
             {
-                QING_TraitCache.InvalidateColonyCache();
                 TriggerFullHediffCheck();
             }
         }

@@ -249,7 +249,11 @@ namespace QING_Traits.ConditionCheckers
                 {
                     var context = new ConditionCheckContext(pawn);
 
-                    if (checker.Check(context))
+                    // GetTargetPawns 已执行过过滤，批量路径直接跳过重复过滤。
+                    bool met = checker is ConditionCheckerBase baseChecker
+                        ? baseChecker.CheckAlreadyFiltered(context)
+                        : checker.Check(context);
+                    if (met)
                     {
                         checker.OnConditionMet(context);
                         results.Add(new CheckResult
@@ -283,7 +287,11 @@ namespace QING_Traits.ConditionCheckers
             {
                 var context = new ConditionCheckContext(pawn);
 
-                if (checker.Check(context))
+                // GetTargetPawns 已执行过过滤，批量路径直接跳过重复过滤。
+                bool met = checker is ConditionCheckerBase baseChecker
+                    ? baseChecker.CheckAlreadyFiltered(context)
+                    : checker.Check(context);
+                if (met)
                 {
                     checker.OnConditionMet(context);
                     results.Add(new CheckResult

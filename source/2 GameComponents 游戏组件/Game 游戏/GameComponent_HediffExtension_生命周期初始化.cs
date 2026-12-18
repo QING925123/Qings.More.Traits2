@@ -136,6 +136,7 @@ namespace QING_Traits
 
             // 清空待处理能力队列（新游戏开始时重置）
             TraitAbilityUtility.ClearPendingAbilities();
+            ClearDirtyAbilityPawns();
 
             // 应用价格偏移设置
             Qing_Mod.Settings?.ApplyPriceSettings();
@@ -161,6 +162,7 @@ namespace QING_Traits
 
             // 清空待处理能力队列（加载存档时重置，避免残留数据）
             TraitAbilityUtility.ClearPendingAbilities();
+            ClearDirtyAbilityPawns();
 
             // 应用价格偏移设置
             Qing_Mod.Settings?.ApplyPriceSettings();

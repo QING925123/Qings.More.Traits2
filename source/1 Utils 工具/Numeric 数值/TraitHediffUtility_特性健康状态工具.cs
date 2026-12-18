@@ -30,7 +30,6 @@ namespace QING_Traits
             // 关键修复：当添加的特性可能影响其他角色的条件检查时（如殖民地特性检测），
             // 需要立即失效殖民地缓存，并触发全量检查，让其他角色能实时更新状态
             // 例如：添加休眠代谢后，殖民地的亢进代谢角色应该立即获得Hypermetabolism状态
-            QING_TraitCache.InvalidateColonyCache();
             GameComponent_HediffExtension.TriggerFullHediffCheck();
         }
 
@@ -60,7 +59,6 @@ namespace QING_Traits
             // 关键修复：当移除的特性可能影响其他角色的条件检查时，
             // 需要立即失效殖民地缓存，并触发全量检查，让其他角色能实时更新状态
             // 例如：移除亢进代谢后，殖民地的休眠代谢角色应该立即失去Hypermetabolism状态
-            QING_TraitCache.InvalidateColonyCache();
             GameComponent_HediffExtension.TriggerFullHediffCheck();
 
             // 二次兜底清理：TriggerFullHediffCheck 过程中可能意外把某些状态加回来，

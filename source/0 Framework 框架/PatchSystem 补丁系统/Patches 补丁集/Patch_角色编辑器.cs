@@ -173,19 +173,23 @@ namespace QING_Traits
                                     {
                                         LogUtil.Message($"[角色编辑器] 随机特性前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
 
-                                        // 清理所有现有特性的技能和健康状态
-                                        foreach (var trait in pawn.story.traits.allTraits.ToList())
+                                        // 清理所有现有特性的技能和健康状态。
+                                        // 批量循环包在同一刷新作用域内，只触发一次全量健康状态检查。
+                                        using (GameComponent_HediffExtension.BeginFullCheckBatch())
                                         {
-                                            LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                                            foreach (var trait in pawn.story.traits.allTraits.ToList())
+                                            {
+                                                LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
 
-                                            // 1. 技能解绑
-                                            TraitAbilityUtility.OnTraitRemoved(pawn, trait);
+                                                // 1. 技能解绑
+                                                TraitAbilityUtility.OnTraitRemoved(pawn, trait);
 
-                                            // 2. 健康状态解绑（新框架）
-                                            TraitHediffUtility.OnTraitRemoved(pawn, trait);
+                                                // 2. 健康状态解绑（新框架）
+                                                TraitHediffUtility.OnTraitRemoved(pawn, trait);
 
-                                            // 3. 移除强制热情
-                                            RemoveForcedPassions(pawn, trait);
+                                                // 3. 移除强制热情
+                                                RemoveForcedPassions(pawn, trait);
+                                            }
                                         }
 
                                         LogUtil.Message("[角色编辑器] 清理完成");
@@ -234,18 +238,22 @@ namespace QING_Traits
                     {
                         LogUtil.Message($"[角色编辑器] 随机模式前清理: {pawn.LabelShort}, 现有特性数: {pawn.story.traits.allTraits.Count}");
 
-                        foreach (var trait in pawn.story.traits.allTraits.ToList())
+                        // 批量清理合并为一次全量健康状态刷新
+                        using (GameComponent_HediffExtension.BeginFullCheckBatch())
                         {
-                            LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+                            foreach (var trait in pawn.story.traits.allTraits.ToList())
+                            {
+                                LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
 
-                            // 1. 技能解绑
-                            TraitAbilityUtility.OnTraitRemoved(pawn, trait);
+                                // 1. 技能解绑
+                                TraitAbilityUtility.OnTraitRemoved(pawn, trait);
 
-                            // 2. 健康状态解绑（新框架）
-                            TraitHediffUtility.OnTraitRemoved(pawn, trait);
+                                // 2. 健康状态解绑（新框架）
+                                TraitHediffUtility.OnTraitRemoved(pawn, trait);
 
-                            // 3. 移除强制热情
-                            RemoveForcedPassions(pawn, trait);
+                                // 3. 移除强制热情
+                                RemoveForcedPassions(pawn, trait);
+                            }
                         }
 
                         LogUtil.Message("[角色编辑器] 特性清理完成");
@@ -356,21 +364,24 @@ namespace QING_Traits
                                             {
                                                 LogUtil.Message($"[角色编辑器] 检测到 allTraits.Clear() 调用: {pawn.LabelShort}");
                                                 
-                                                // 清理所有现有特性的技能和健康状态
-                                                foreach (var trait in traitList.ToList())
+                                                // 清理所有现有特性的技能和健康状态（整批合并为一次全量刷新）
+                                                using (GameComponent_HediffExtension.BeginFullCheckBatch())
                                                 {
-                                                    if (trait != null && trait.def != null)
+                                                    foreach (var trait in traitList.ToList())
                                                     {
-                                                        LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
-                                                        
-                                                        // 1. 技能解绑
-                                                        TraitAbilityUtility.OnTraitRemoved(pawn, trait);
-                                                        
-                                                        // 2. 健康状态解绑（新框架）
-                                                        TraitHediffUtility.OnTraitRemoved(pawn, trait);
-                                                        
-                                                        // 3. 移除强制热情
-                                                        RemoveForcedPassions(pawn, trait);
+                                                        if (trait != null && trait.def != null)
+                                                        {
+                                                            LogUtil.Message($"[角色编辑器] 清理特性: {trait.def.defName}");
+
+                                                            // 1. 技能解绑
+                                                            TraitAbilityUtility.OnTraitRemoved(pawn, trait);
+
+                                                            // 2. 健康状态解绑（新框架）
+                                                            TraitHediffUtility.OnTraitRemoved(pawn, trait);
+
+                                                            // 3. 移除强制热情
+                                                            RemoveForcedPassions(pawn, trait);
+                                                        }
                                                     }
                                                 }
                                                 
@@ -411,44 +422,48 @@ namespace QING_Traits
             // - Qing_MessagePatcher: Current.Game==null 时安全返回
             // - BodyPartHealthFactorCache: pawn==null 时安全返回
 
-            // ========== 1. 处理替换与移除逻辑 ==========
-            if (oldTraitToReplace != null)
+            // 替换时可能同时出现“移除旧特性 + 添加新特性”，包在同一批量作用域内只触发一次全量刷新。
+            using (GameComponent_HediffExtension.BeginFullCheckBatch())
             {
-                // 1.1 技能解绑（TraitAbilityExtension）
-                TraitAbilityUtility.OnTraitRemoved(pawn, oldTraitToReplace);
-
-                // 1.2 健康状态解绑（TraitHediffExtension - 新框架）
-                TraitHediffUtility.OnTraitRemoved(pawn, oldTraitToReplace);
-
-                // 1.3 移除旧特性的强制热情
-                RemoveForcedPassions(pawn, oldTraitToReplace);
-            }
-
-            // ========== 2. 处理添加逻辑 ==========
-            if (pawn.story?.traits?.allTraits != null)
-            {
-                // 找到新添加的特性实例
-                int targetDegree = degreeData?.degree ?? (traitDef?.degreeDatas?.FirstOrDefault()?.degree ?? 0);
-                Trait newTrait = pawn.story.traits.allTraits.FirstOrDefault(t => t.def == traitDef && t.Degree == targetDegree);
-
-                if (newTrait != null)
+                // ========== 1. 处理替换与移除逻辑 ==========
+                if (oldTraitToReplace != null)
                 {
-                    // 2.1 技能绑定（TraitAbilityExtension）
-                    TraitAbilityUtility.OnTraitAdded(pawn, newTrait);
+                    // 1.1 技能解绑（TraitAbilityExtension）
+                    TraitAbilityUtility.OnTraitRemoved(pawn, oldTraitToReplace);
 
-                    // 2.2 健康状态绑定（TraitHediffExtension - 新框架）
-                    TraitHediffUtility.OnTraitAdded(pawn, newTrait);
+                    // 1.2 健康状态解绑（TraitHediffExtension - 新框架）
+                    TraitHediffUtility.OnTraitRemoved(pawn, oldTraitToReplace);
 
-                    // 2.3 添加新特性的强制热情
-                    AddForcedPassions(pawn, newTrait);
-
-                    // 2.5 触发自定义消息（如果有配置）
-                    Qing_MessagePatcher.OnTraitAdded(pawn, newTrait);
+                    // 1.3 移除旧特性的强制热情
+                    RemoveForcedPassions(pawn, oldTraitToReplace);
                 }
-            }
 
-            // 3. 刷新部位血量乘数缓存
-            BodyPartHealthFactorCache.SetFactor(pawn);
+                // ========== 2. 处理添加逻辑 ==========
+                if (pawn.story?.traits?.allTraits != null)
+                {
+                    // 找到新添加的特性实例
+                    int targetDegree = degreeData?.degree ?? (traitDef?.degreeDatas?.FirstOrDefault()?.degree ?? 0);
+                    Trait newTrait = pawn.story.traits.allTraits.FirstOrDefault(t => t.def == traitDef && t.Degree == targetDegree);
+
+                    if (newTrait != null)
+                    {
+                        // 2.1 技能绑定（TraitAbilityExtension）
+                        TraitAbilityUtility.OnTraitAdded(pawn, newTrait);
+
+                        // 2.2 健康状态绑定（TraitHediffExtension - 新框架）
+                        TraitHediffUtility.OnTraitAdded(pawn, newTrait);
+
+                        // 2.3 添加新特性的强制热情
+                        AddForcedPassions(pawn, newTrait);
+
+                        // 2.5 触发自定义消息（如果有配置）
+                        Qing_MessagePatcher.OnTraitAdded(pawn, newTrait);
+                    }
+                }
+
+                // 3. 刷新部位血量乘数缓存
+                BodyPartHealthFactorCache.SetFactor(pawn);
+            }
         }
 
         /// <summary>

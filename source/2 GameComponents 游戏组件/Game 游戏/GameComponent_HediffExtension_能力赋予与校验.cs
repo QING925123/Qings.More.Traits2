@@ -1,4 +1,5 @@
-using System.Linq;
+using System;
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -6,6 +7,159 @@ namespace QING_Traits
 {
     public partial class GameComponent_HediffExtension : GameComponent
     {
+        // 事件驱动的待校验角色。正常增删特性时由派发入口加入；60t 消费一次。
+        private static readonly HashSet<Pawn> dirtyAbilityPawns = [];
+
+        // 每批最多处理的脏角色数。处理期间新标记的 Pawn 会留在 dirtyAbilityPawns，
+        // 由下一个 60t 周期处理，避免无上限的集中校验造成尖峰。
+        private const int DirtyAbilityBatchSize = 16;
+
+        // 可复用缓冲区：先把集合中的当前成员转移到列表再处理，
+        // 防止 EnsurePawnAbilities 期间触发的 MarkAbilityDirty 修改正在遍历的集合。
+        private readonly List<Pawn> dirtyAbilityBuffer = [];
+
+        // 600t 全图兜底拆成 10 个 60t 批次轮转处理，每轮只构建一次可复用快照，
+        // 避免每个批次重复遍历地图列表。
+        private const int AbilityScanInterval = 600;
+        private const int AbilityFallbackBatchCount = 10;
+        private readonly List<Pawn> abilityFallbackSnapshot = [];
+        private int abilityFallbackNextIndex;
+        private int abilityFallbackBatchSize;
+        private int abilityFallbackCycleStartTick = -1;
+
+        internal static void MarkAbilityDirty(Pawn pawn)
+        {
+            if (pawn == null || pawn.Destroyed || pawn.Dead) return;
+            if (pawn.story?.traits == null) return;
+            if (dirtyAbilityPawns.Add(pawn))
+                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.AbilityDirtyPawns);
+        }
+
+        /// <summary>清空增量队列与兜底轮转状态（新游戏/读档时调用）。</summary>
+        private void ClearDirtyAbilityPawns()
+        {
+            dirtyAbilityPawns.Clear();
+            dirtyAbilityBuffer.Clear();
+            abilityFallbackSnapshot.Clear();
+            abilityFallbackNextIndex = 0;
+            abilityFallbackBatchSize = 0;
+            abilityFallbackCycleStartTick = -1;
+        }
+
+        /// <summary>消费事件脏集合，每 60t 最多处理 16 名受影响 Pawn。</summary>
+        private void ProcessDirtyPawnAbilities()
+        {
+            if (dirtyAbilityPawns.Count == 0 && dirtyAbilityBuffer.Count == 0) return;
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.AbilityDirty);
+
+            if (dirtyAbilityBuffer.Count == 0)
+            {
+                foreach (var queuedPawn in dirtyAbilityPawns)
+                    dirtyAbilityBuffer.Add(queuedPawn);
+                dirtyAbilityPawns.Clear();
+            }
+
+            int take = Math.Min(DirtyAbilityBatchSize, dirtyAbilityBuffer.Count);
+            for (int processed = 0; processed < take; processed++)
+            {
+                int last = dirtyAbilityBuffer.Count - 1;
+                Pawn pawn = dirtyAbilityBuffer[last];
+                dirtyAbilityBuffer.RemoveAt(last);
+                if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
+                EnsurePawnAbilities(pawn);
+            }
+        }
+
+        /// <summary>
+        /// 周期性全图兜底轮转：每 600t 重建一次可复用 Pawn 快照，
+        /// 并在 10 个 60t 周期内分批覆盖，避免单次全图集中扫描。
+        /// </summary>
+        private void ProcessAbilityFallbackRotation(int currentTick)
+        {
+            if (Current.ProgramState != ProgramState.Playing || Find.Maps == null) return;
+
+            // 初始化/读档后的首次调度只确立周期起点，初始全量已经由生命周期入口完成。
+            if (abilityFallbackCycleStartTick < 0)
+            {
+                abilityFallbackCycleStartTick = currentTick;
+                return;
+            }
+
+            if (currentTick < abilityFallbackCycleStartTick
+                || currentTick - abilityFallbackCycleStartTick >= AbilityScanInterval)
+            {
+                abilityFallbackCycleStartTick = currentTick;
+                abilityFallbackNextIndex = 0;
+                abilityFallbackSnapshot.Clear();
+
+                using var snapshotSample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Ability);
+                var maps = Find.Maps;
+                for (int i = 0; i < maps.Count; i++)
+                {
+                    var map = maps[i];
+                    if (map?.mapPawns == null) continue;
+                    var allPawns = map.mapPawns.AllPawnsSpawned;
+                    if (allPawns != null)
+                        abilityFallbackSnapshot.AddRange(allPawns);
+                }
+
+                int snapshotCount = abilityFallbackSnapshot.Count;
+                abilityFallbackBatchSize = snapshotCount == 0
+                    ? 0
+                    : (snapshotCount + AbilityFallbackBatchCount - 1) / AbilityFallbackBatchCount;
+                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.AbilityPawns, snapshotCount);
+            }
+
+            if (abilityFallbackNextIndex >= abilityFallbackSnapshot.Count
+                || abilityFallbackBatchSize <= 0) return;
+
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Ability);
+            int end = Math.Min(abilityFallbackNextIndex + abilityFallbackBatchSize,
+                abilityFallbackSnapshot.Count);
+            for (int i = abilityFallbackNextIndex; i < end; i++)
+                EnsurePawnAbilities(abilityFallbackSnapshot[i]);
+            abilityFallbackNextIndex = end;
+        }
+
+        private static void EnsurePawnAbilities(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed) return;
+            // 克隆体不走能力赋予（IsClone 会在索引被清后按分身 Hediff 自愈）。
+            if (CompAbilityEffect_SelfClone.IsClone(pawn)) return;
+            if (pawn.abilities == null) return;
+            if (pawn.abilities.abilities != null)
+                pawn.abilities.abilities.RemoveAll(a => a == null);
+            if (pawn.story?.traits?.allTraits == null) return;
+
+            foreach (var trait in pawn.story.traits.allTraits)
+            {
+                if (trait == null || trait.Suppressed) continue;
+                var ext = trait.def?.GetModExtension<TraitAbilityExtension>();
+                if (ext?.abilities == null) continue;
+
+                foreach (var abilityDef in ext.abilities)
+                {
+                    if (abilityDef == null) continue;
+                    try
+                    {
+                        if (pawn.abilities?.abilities == null) continue;
+                        if (pawn.abilities.GetAbility(abilityDef) == null)
+                        {
+                            Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
+                            pawn.abilities.GainAbility(abilityDef);
+                            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.AbilityGranted);
+                        }
+                    }
+                    catch (System.NullReferenceException ex)
+                    {
+                        if (Qing_Mod.Settings?.ShowDebugLog == true)
+                            LogUtil.Warning($"[HediffExtension.EnsureAbilities] 获取技能 {abilityDef.defName} 时发生异常: {ex}，跳过该技能检查");
+                    }
+                }
+            }
+
+            TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
+        }
         /// <summary>
         /// 校验所有条件性健康状态（存档加载时调用）
         /// 使用非强制模式检查，确保不满足条件的健康状态被正确移除
@@ -33,9 +187,8 @@ namespace QING_Traits
         /// 这是快速开始等场景的最终保障：由于GainTrait补丁在ProgramState非Playing时会跳过事件触发
         /// 导致OnTraitAdded从未被调用，pendingAbilityPawns队列为空，因此需要直接扫描来赋予缺失的能力
         /// 
-        /// 修复说明：
-        /// - 原版问题：每60tick调用一次时只检查技能是否存在就赋予，但不验证技能合法性
-        /// - 修复后：增加对已存在技能的合法性验证，检测可能的孤儿技能并记录警告日志
+        /// 补发只遍历未抑制的来源特性。来源已消失的技能不可能由该遍历发现，
+        /// 因此补发后统一从实际能力列表反查孤儿技能，不对每个已有技能重复查找当前特性。
         /// </summary>
         public void EnsureAllPawnAbilities()
         {
@@ -44,8 +197,7 @@ namespace QING_Traits
             var maps = Find.Maps;
             if (maps == null) return;
 
-            int totalGranted = 0;
-            int totalOrphanDetected = 0;
+            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Ability);
 
             foreach (var map in maps)
             {
@@ -53,82 +205,14 @@ namespace QING_Traits
 
                 var allPawns = map.mapPawns.AllPawnsSpawned;
                 if (allPawns == null) continue;
+                // 统计扫描候选数（含后续被过滤的角色），而非实际补发次数。
+                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.AbilityPawns, allPawns.Count);
 
                 foreach (var pawn in allPawns)
                 {
-                    // 跳过无效Pawn
-                    if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
-                    // 跳过克隆体，避免赋予能力（IsClone 会在索引被清后按分身 Hediff 自愈）
-                    if (CompAbilityEffect_SelfClone.IsClone(pawn)) continue;
-                    // abilities组件必须已初始化
-                    if (pawn.abilities == null) continue;
-                    // 防御：清理 abilities 列表中的 null 元素（原版遍历无 null 防御，会连锁崩溃）
-                    if (pawn.abilities.abilities != null)
-                    {
-                        pawn.abilities.abilities.RemoveAll(a => a == null);
-                    }
-                    // 必须有特性
-                    if (pawn.story?.traits?.allTraits == null) continue;
-
-                    foreach (var trait in pawn.story.traits.allTraits)
-                    {
-                        if (trait == null || trait.Suppressed) continue;
-
-                        var ext = trait.def?.GetModExtension<TraitAbilityExtension>();
-                        if (ext == null || ext.abilities == null) continue;
-
-                        foreach (var abilityDef in ext.abilities)
-                        {
-                            if (abilityDef == null) continue;
-
-                            try
-                            {
-                                // 防御性检查：确保 abilities 组件和内部列表有效
-                                if (pawn.abilities?.abilities == null) continue;
-                                
-                                // 检查是否已经拥有该技能（添加异常处理）
-                                var existingAbility = pawn.abilities.GetAbility(abilityDef);
-                                if (existingAbility == null)
-                                {
-                                    // 技能不存在 → 赋予技能并增加引用计数
-                                    Qing_TraitManager.IncrementAbilityRefCount(pawn, abilityDef);
-                                    // 赋予技能
-                                    pawn.abilities.GainAbility(abilityDef);
-                                    totalGranted++;
-                                }
-                                else
-                                {
-                                    // 技能已存在 → 验证该技能是否仍然合法（来源特性是否真实存在且未抑制）
-                                    bool traitStillExists = pawn.story?.traits?.allTraits?.Any(t =>
-                                        t != null && !t.Suppressed && t.def == trait.def) ?? false;
-
-                                    if (!traitStillExists)
-                                    {
-                                        totalOrphanDetected++;
-                                        
-                                        // 记录警告：发现可能的孤儿技能（不在这里处理，交给CleanupOrphanedAbilities统一清理）
-                                        if (Qing_Mod.Settings?.ShowDebugLog == true)
-                                            LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到孤儿技能: {pawn.LabelShort} 拥有 {abilityDef.defName}，但来源特性 {trait.def.defName} 已不存在或被抑制");
-                                    }
-                                }
-                            }
-                            catch (System.NullReferenceException ex)
-                            {
-                                // 捕获原版 GetAbility() 可能抛出的空引用异常
-                                if (Qing_Mod.Settings?.ShowDebugLog == true)
-                                    LogUtil.Warning($"[HediffExtension.EnsureAbilities] 获取技能 {abilityDef.defName} 时发生异常: {ex}，跳过该技能检查");
-                                continue;
-                            }
-                        }
-                    }
-
-                    // 清理孤儿技能（关键修复：每次扫描后都执行清理）
-                    TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
+                    EnsurePawnAbilities(pawn);
                 }
             }
-            
-            if (totalOrphanDetected > 0 && Qing_Mod.Settings?.ShowDebugLog == true)
-                LogUtil.Warning($"[HediffExtension.EnsureAbilities] 检测到 {totalOrphanDetected} 个孤儿技能（将由CleanupOrphanedAbilities清理）");
         }
     }
 }

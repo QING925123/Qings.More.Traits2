@@ -223,6 +223,26 @@
 	<QING_TraitMonitorConsole_Tab_Colonists>殖民者</QING_TraitMonitorConsole_Tab_Colonists>
 	<QING_TraitMonitorConsole_Tab_Enemies>敌人</QING_TraitMonitorConsole_Tab_Enemies>
 	<QING_TraitMonitorConsole_Tab_Visitors>访客</QING_TraitMonitorConsole_Tab_Visitors>
+	<QING_TraitMonitorConsole_Tab_Performance>性能监控</QING_TraitMonitorConsole_Tab_Performance>
+	<!-- 性能页与剪贴板报告共用指标名称，时间与分配量按列标明单位。 -->
+	<QING_Perf_Start>开始采样</QING_Perf_Start>
+	<QING_Perf_Stop>停止采样</QING_Perf_Stop>
+	<QING_Perf_Reset>重置统计</QING_Perf_Reset>
+	<QING_Perf_Copy>复制报告</QING_Perf_Copy>
+	<QING_Perf_Copied>已复制</QING_Perf_Copied>
+	<QING_Perf_Running>采样中</QING_Perf_Running>
+	<QING_Perf_Stopped>已停止</QING_Perf_Stopped>
+	<QING_Perf_Elapsed>采样时长（游戏刻）</QING_Perf_Elapsed>
+	<QING_Perf_Total>累计耗时</QING_Perf_Total>
+	<QING_Perf_Peak>单次峰值</QING_Perf_Peak>
+	<QING_Perf_Allocated>累计分配</QING_Perf_Allocated>
+	<QING_Perf_Module>模块</QING_Perf_Module>
+	<QING_Perf_Calls>调用次数</QING_Perf_Calls>
+	<QING_Perf_AvgMs>平均 ms</QING_Perf_AvgMs>
+	<QING_Perf_PeakMs>峰值 ms</QING_Perf_PeakMs>
+	<QING_Perf_AllocKiB>分配 KiB</QING_Perf_AllocKiB>
+	<QING_Perf_Counters>事件与扫描计数</QING_Perf_Counters>
+	<QING_Perf_Note>总计只算最外层调用。模块含子调用，不可相加。分配量仅统计采样线程。</QING_Perf_Note>
 	<!-- 列表与空状态 -->
 	<QING_TraitMonitorConsole_Empty>该分类下暂无目标</QING_TraitMonitorConsole_Empty>
 	<QING_TraitMonitorConsole_NoMap>当前没有可用的地图</QING_TraitMonitorConsole_NoMap>

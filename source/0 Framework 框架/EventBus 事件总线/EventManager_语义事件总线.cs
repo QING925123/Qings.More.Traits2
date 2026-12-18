@@ -59,9 +59,15 @@ namespace QING_Traits.EventBus
         /// <param name="gameEvent">事件实例</param>
         public void TriggerEvent<T>(T gameEvent) where T : IGameEvent
         {
+            using var sample = PerfMonitor.Measure(PerfModule.Events);
+            // 在去重和排队之前失效：暂停时增删灵压也必须立即反映到下一次思想查询。
+            InvalidateIndexes(gameEvent);
             EventKey eventKey = gameEvent.GetDeduplicationKey();
             if (!cacheManager.ShouldProcessEvent(eventKey))
+            {
+                PerfMonitor.Add(PerfCounter.EventSkipped);
                 return;
+            }
 
             batchProcessor.AddEvent(gameEvent);
         }
@@ -121,6 +127,8 @@ namespace QING_Traits.EventBus
         /// <param name="gameEvent">事件实例</param>
         public void TriggerEventImmediately<T>(T gameEvent) where T : IGameEvent
         {
+            using var sample = PerfMonitor.Measure(PerfModule.Events);
+            InvalidateIndexes(gameEvent);
             Type eventType = typeof(T);
             if (eventHandlers.TryGetValue(eventType, out var handlers))
             {
@@ -135,6 +143,33 @@ namespace QING_Traits.EventBus
                         LogUtil.Error($"事件处理异常: {ex}");
                     }
                 }
+            }
+            PerfMonitor.Add(PerfCounter.EventHandled);
+        }
+
+        // 两种派发入口共享；离图、死亡另有候选实时校验，不依赖事件能否取得旧地图。
+        private static void InvalidateIndexes(IGameEvent gameEvent)
+        {
+            switch (gameEvent)
+            {
+                case TraitAddedEvent added:
+                    if (added.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
+                        ThoughtWorker_Reiatsu.Invalidate(added.Pawn?.Map);
+                    GameComponent_HediffExtension.MarkAbilityDirty(added.Pawn);
+                    break;
+                case TraitRemovedEvent removed:
+                    if (removed.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
+                        ThoughtWorker_Reiatsu.Invalidate(removed.Pawn?.Map);
+                    GameComponent_HediffExtension.MarkAbilityDirty(removed.Pawn);
+                    break;
+                case PawnSpawnedEvent spawned:
+                    ThoughtWorker_Reiatsu.Invalidate(spawned.Map);
+                    GameComponent_HediffExtension.MarkAbilityDirty(spawned.Pawn);
+                    break;
+                case PawnResurrectedEvent revived:
+                    ThoughtWorker_Reiatsu.Invalidate(revived.Pawn?.Map);
+                    GameComponent_HediffExtension.MarkAbilityDirty(revived.Pawn);
+                    break;
             }
         }
 
@@ -288,6 +323,7 @@ namespace QING_Traits.EventBus
         public void AddEvent(IGameEvent gameEvent)
         {
             eventQueue.Enqueue(gameEvent);
+            PerfMonitor.Add(PerfCounter.EventQueued);
         }
         
         /// <summary>
@@ -303,24 +339,31 @@ namespace QING_Traits.EventBus
             
             lastBatchTick = currentTick;
             
-            // 处理队列中的事件
-            while (eventQueue.Count > 0)
+            // 处理队列中的事件。
+            // 显式把整批事件包进同一个健康状态刷新作用域：同一批里多条特性增删事件
+            // （例如编辑器批量改特性、同一刻多个殖民者获得特性）只会在批末触发一次全量检查，
+            // 避免每条事件都遍历一次全部 RuntimeInstances。
+            using (GameComponent_HediffExtension.BeginFullCheckBatch())
             {
-                var gameEvent = eventQueue.Dequeue();
-                Type eventType = gameEvent.GetType();
-                
-                if (Qing_EventManager.Instance != null && 
-                    Qing_EventManager.Instance.eventHandlers.TryGetValue(eventType, out var handlers))
+                while (eventQueue.Count > 0)
                 {
-                    foreach (var handler in handlers)
+                    var gameEvent = eventQueue.Dequeue();
+                    PerfMonitor.Add(PerfCounter.EventHandled);
+                    Type eventType = gameEvent.GetType();
+
+                    if (Qing_EventManager.Instance != null &&
+                        Qing_EventManager.Instance.eventHandlers.TryGetValue(eventType, out var handlers))
                     {
-                        try
+                        foreach (var handler in handlers)
                         {
-                            handler.HandleEvent(gameEvent);
-                        }
-                        catch (Exception ex)
-                        {
-                            LogUtil.Error($"事件处理异常: {ex}");
+                            try
+                            {
+                                handler.HandleEvent(gameEvent);
+                            }
+                            catch (Exception ex)
+                            {
+                                LogUtil.Error($"事件处理异常: {ex}");
+                            }
                         }
                     }
                 }
@@ -618,6 +661,8 @@ namespace QING_Traits.EventBus
                 TraitHediffUtility.OnTraitAdded(e.Pawn, e.Trait);
                 Qing_MessagePatcher.OnTraitAdded(e.Pawn, e.Trait);
                 TraitWorkerDispatch.OnTraitAdded(e.Pawn, e.Trait);
+                // 新获得「嗜读者」时立即登记，不必等 600t 兜底扫描。
+                GameComponent_SDZ_Habit.NotifyPawn(e.Pawn);
             }
         }
     }
@@ -736,6 +781,8 @@ namespace QING_Traits.EventBus
                 
                 // 清理孤儿技能
                 TraitAbilityUtility.CleanupOrphanedAbilities(e.Pawn);
+                // 新殖民者加入或返回地图时立即检查是否需要登记阅读记录。
+                GameComponent_SDZ_Habit.NotifyPawn(e.Pawn);
             }
         }
     }

@@ -168,10 +168,10 @@ namespace QING_Traits
                 // 范围效果：清理超出范围或失效的目标
                 if (config.IsRadiusEffect && !isSelfManaged)
                 {
-                    var set = GetAffectedPawnsSet(config.hediffDef);
-                    // ✅ 性能优化：避免set.ToList()造成的内存分配
-                    // 先收集所有待移除的目标，再批量删除
-                    var toRemove = new List<Pawn>();
+                    // 校验只读取已有目标；未命中时无需为该配置创建集合。
+                    if (affectedPawns == null || !affectedPawns.TryGetValue(config.hediffDef, out var set) ||
+                        set == null || set.Count == 0) continue;
+                    List<Pawn>? toRemove = null;
                     foreach (var target in set)
                     {
                         // 安全检查：目标必须有效且拥有该健康状态
@@ -188,10 +188,11 @@ namespace QING_Traits
 
                         if (!isValid)
                         {
-                            toRemove.Add(target);
+                            (toRemove ??= []).Add(target);
                         }
                     }
 
+                    if (toRemove == null) continue;
                     // 批量移除失效目标（在遍历完成后执行）
                     foreach (var invalidTarget in toRemove)
                     {

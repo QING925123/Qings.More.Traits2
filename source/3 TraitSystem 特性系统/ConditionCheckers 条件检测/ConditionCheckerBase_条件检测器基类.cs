@@ -229,6 +229,21 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private static int lastCacheCleanupTick = -1;
 
+        // 单条快路径：同一检测器连续检查同一 Pawn 时免去两级字典查找与字符串键查找。
+        private int lastResultPawnId = -1;
+        private int lastResultTick = -1;
+        private int lastResultGeneration = -1;
+        private bool lastResultValue;
+
+        /// <summary>ClearAll 时递增，防止读档/开新档后 tick 归零撞上旧快路径。</summary>
+        private static int cacheGeneration;
+
+        // 清理用静态复用容器：清理只在主线程串行触发，避免每次生成 ToList/List/HashSet。
+        private static readonly List<int> expiredCacheIds = [];
+        private static readonly List<string> emptyCheckerKeys = [];
+        private static readonly List<int> invalidCooldownPawnIds = [];
+        private static readonly HashSet<int> validCooldownPawnIds = [];
+
         #region ICacheManager 桥接实现
 
         /// <summary>
@@ -297,6 +312,7 @@ namespace QING_Traits.ConditionCheckers
         public static void ClearAll()
         {
             resultCache.Clear();
+            cacheGeneration++;
             lastCacheCleanupTick = -1;
 
             // 冷却记录同样必须清：
@@ -324,6 +340,15 @@ namespace QING_Traits.ConditionCheckers
             if (Current.Game == null) return false;
             int currentTick = GenTicks.TicksGame;
 
+            // 热路径：同一检测器同一 Tick 内连续检查同一 Pawn，直接命中字段。
+            if (lastResultGeneration == cacheGeneration && lastResultTick == currentTick && lastResultPawnId == pawnId)
+            {
+                CacheManagerImpl.Instance.RecordHit();
+                PerfMonitor.Add(PerfCounter.ConditionHits);
+                result = lastResultValue;
+                return true;
+            }
+
             // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
             // 确保不同参数的同类型检测器有独立的缓存命名空间
             if (!resultCache.TryGetValue(GetCacheKey(), out var pawnCache))
@@ -342,6 +367,11 @@ namespace QING_Traits.ConditionCheckers
             if (cached.tick == currentTick)
             {
                 CacheManagerImpl.Instance.RecordHit();
+                PerfMonitor.Add(PerfCounter.ConditionHits);
+                lastResultGeneration = cacheGeneration;
+                lastResultTick = currentTick;
+                lastResultPawnId = pawnId;
+                lastResultValue = cached.result;
                 result = cached.result;
                 return true;
             }
@@ -373,6 +403,10 @@ namespace QING_Traits.ConditionCheckers
             }
 
             pawnCache[pawnId] = (currentTick, result);
+            lastResultGeneration = cacheGeneration;
+            lastResultTick = currentTick;
+            lastResultPawnId = pawnId;
+            lastResultValue = result;
         }
 
         /// <summary>
@@ -391,29 +425,35 @@ namespace QING_Traits.ConditionCheckers
 
             lastCacheCleanupTick = currentTick;
 
-            // 清理所有过期的缓存条目
-            foreach (var checkerId in resultCache.Keys.ToList())
+            // 清理所有过期的缓存条目（不分配 Key 快照与临时 List）
+            emptyCheckerKeys.Clear();
+            foreach (var kvChecker in resultCache)
             {
-                var pawnCache = resultCache[checkerId];
-                var expiredIds = new List<int>();
+                var pawnCache = kvChecker.Value;
+                expiredCacheIds.Clear();
 
                 foreach (var kv in pawnCache)
                 {
                     if (currentTick - kv.Value.tick > 600)  // 超过10秒的缓存直接清理
                     {
-                        expiredIds.Add(kv.Key);
+                        expiredCacheIds.Add(kv.Key);
                     }
                 }
 
-                foreach (var id in expiredIds)
+                for (int i = 0; i < expiredCacheIds.Count; i++)
                 {
-                    pawnCache.Remove(id);
+                    pawnCache.Remove(expiredCacheIds[i]);
                 }
 
                 if (pawnCache.Count == 0)
                 {
-                    resultCache.Remove(checkerId);
+                    emptyCheckerKeys.Add(kvChecker.Key);
                 }
+            }
+
+            for (int i = 0; i < emptyCheckerKeys.Count; i++)
+            {
+                resultCache.Remove(emptyCheckerKeys[i]);
             }
         }
 
@@ -473,9 +513,8 @@ namespace QING_Traits.ConditionCheckers
             int currentTick = Find.TickManager.TicksGame;
             int maxAge = 600000; // 最大保留时间：7游戏天
 
-            // ✅ 性能优化核心：预先构建当前所有有效Pawn的ID集合
-            // 只需遍历一次所有地图的所有Pawn，后续查找复杂度为O(1)
-            HashSet<int> validPawnIds = [];
+            // ✅ 性能优化核心：预先构建当前所有有效Pawn的ID集合（复用容器，零分配）
+            validCooldownPawnIds.Clear();
             if (Current.Game != null && Find.Maps != null)
             {
                 foreach (var map in Find.Maps)
@@ -484,17 +523,17 @@ namespace QING_Traits.ConditionCheckers
                     {
                         foreach (var pawn in map.mapPawns.AllPawns)
                         {
-                            validPawnIds.Add(pawn.thingIDNumber);
+                            validCooldownPawnIds.Add(pawn.thingIDNumber);
                         }
                     }
                 }
             }
 
-            foreach (var checkerId in cooldownRecords.Keys.ToList())
+            emptyCheckerKeys.Clear();
+            foreach (var kvChecker in cooldownRecords)
             {
-                var pawnRecords = cooldownRecords[checkerId];
-
-                var invalidPawnIds = new List<int>();
+                var pawnRecords = kvChecker.Value;
+                invalidCooldownPawnIds.Clear();
 
                 foreach (var kv in pawnRecords)
                 {
@@ -505,31 +544,70 @@ namespace QING_Traits.ConditionCheckers
                     bool isExpired = currentTick - lastTick > maxAge;
 
                     // 条件2：✅ O(1)查找替代原来的O(地图数×地图Pawn数)嵌套遍历
-                    bool isPawnGone = !validPawnIds.Contains(pawnId);
+                    bool isPawnGone = !validCooldownPawnIds.Contains(pawnId);
 
                     if (isExpired || isPawnGone)
                     {
-                        invalidPawnIds.Add(pawnId);
+                        invalidCooldownPawnIds.Add(pawnId);
                     }
                 }
 
                 // 批量移除无效记录
-                foreach (var pawnId in invalidPawnIds)
+                for (int i = 0; i < invalidCooldownPawnIds.Count; i++)
                 {
-                    pawnRecords.Remove(pawnId);
+                    pawnRecords.Remove(invalidCooldownPawnIds[i]);
                 }
 
                 // 如果该检测器的记录已清空，移除外层字典条目以释放内存
                 if (pawnRecords.Count == 0)
                 {
-                    cooldownRecords.Remove(checkerId);
+                    emptyCheckerKeys.Add(kvChecker.Key);
                 }
+            }
+
+            for (int i = 0; i < emptyCheckerKeys.Count; i++)
+            {
+                cooldownRecords.Remove(emptyCheckerKeys[i]);
             }
         }
 
         #endregion
 
         #region 过滤逻辑
+
+        /// <summary>
+        /// 过滤条件的位掩码标记。先汇总一次，再按位跳过未启用的昂贵检查
+        /// （例如默认未限制年龄时，完全不必读取 pawn.ageTracker）。
+        /// </summary>
+        [Flags]
+        private enum FilterFlags
+        {
+            None = 0,
+            Humanlike = 1 << 0,
+            Faction = 1 << 1,
+            Colonist = 1 << 2,
+            Prisoner = 1 << 3,
+            Enemy = 1 << 4,
+            Age = 1 << 5,
+            RequiredTraits = 1 << 6,
+            ForbiddenTraits = 1 << 7,
+            Races = 1 << 8
+        }
+
+        private FilterFlags GetFilterFlags()
+        {
+            FilterFlags flags = FilterFlags.None;
+            if (OnlyHumanlike) flags |= FilterFlags.Humanlike;
+            if (RequiredFactionDef != null) flags |= FilterFlags.Faction;
+            if (OnlyColonists) flags |= FilterFlags.Colonist;
+            if (OnlyPrisoners) flags |= FilterFlags.Prisoner;
+            if (OnlyEnemies) flags |= FilterFlags.Enemy;
+            if (MinBiologicalAge > 0 || MaxBiologicalAge < int.MaxValue) flags |= FilterFlags.Age;
+            if (RequiredTraits != null && RequiredTraits.Count > 0) flags |= FilterFlags.RequiredTraits;
+            if (ForbiddenTraits != null && ForbiddenTraits.Count > 0) flags |= FilterFlags.ForbiddenTraits;
+            if (RequiredRaces != null && RequiredRaces.Count > 0) flags |= FilterFlags.Races;
+            return flags;
+        }
 
         /// <summary>
         /// 检查Pawn是否符合过滤条件
@@ -539,33 +617,38 @@ namespace QING_Traits.ConditionCheckers
             if (pawn == null || pawn.Dead || pawn.Destroyed)
                 return false;
 
+            FilterFlags flags = GetFilterFlags();
+
             // 检查是否是人类
-            if (OnlyHumanlike && !pawn.RaceProps.Humanlike)
+            if ((flags & FilterFlags.Humanlike) != 0 && !pawn.RaceProps.Humanlike)
                 return false;
 
             // 检查派系类型
-            if (RequiredFactionDef != null && pawn.Faction?.def != RequiredFactionDef)
+            if ((flags & FilterFlags.Faction) != 0 && pawn.Faction?.def != RequiredFactionDef)
                 return false;
 
             // 检查殖民者
-            if (OnlyColonists && !pawn.IsColonist)
+            if ((flags & FilterFlags.Colonist) != 0 && !pawn.IsColonist)
                 return false;
 
             // 检查囚犯
-            if (OnlyPrisoners && !pawn.IsPrisoner)
+            if ((flags & FilterFlags.Prisoner) != 0 && !pawn.IsPrisoner)
                 return false;
 
             // 检查敌人
-            if (OnlyEnemies && !pawn.HostileTo(Faction.OfPlayer))
+            if ((flags & FilterFlags.Enemy) != 0 && !pawn.HostileTo(Faction.OfPlayer))
                 return false;
 
-            // 检查年龄
-            int age = pawn.ageTracker?.AgeBiologicalYears ?? 0;
-            if (age < MinBiologicalAge || age > MaxBiologicalAge)
-                return false;
+            // 检查年龄：只在配置了年龄上下限时才触碰 ageTracker
+            if ((flags & FilterFlags.Age) != 0)
+            {
+                int age = pawn.ageTracker?.AgeBiologicalYears ?? 0;
+                if (age < MinBiologicalAge || age > MaxBiologicalAge)
+                    return false;
+            }
 
             // 检查特性
-            if (RequiredTraits != null && RequiredTraits.Count > 0)
+            if ((flags & FilterFlags.RequiredTraits) != 0)
             {
                 if (pawn.story?.traits == null)
                     return false;
@@ -581,7 +664,7 @@ namespace QING_Traits.ConditionCheckers
             }
 
             // 检查禁止的特性
-            if (ForbiddenTraits != null && ForbiddenTraits.Count > 0)
+            if ((flags & FilterFlags.ForbiddenTraits) != 0)
             {
                 if (pawn.story?.traits != null)
                 {
@@ -597,7 +680,7 @@ namespace QING_Traits.ConditionCheckers
             }
 
             // 检查种族
-            if (RequiredRaces != null && RequiredRaces.Count > 0)
+            if ((flags & FilterFlags.Races) != 0)
             {
                 if (!RequiredRaces.Contains(pawn.def))
                     return false;
@@ -620,11 +703,33 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public bool Check(ConditionCheckContext context)
         {
+            return CheckInternal(context, applyFilter: true);
+        }
+
+        /// <summary>
+        /// 供注册中心批量路径使用：目标 Pawn 已经由 GetTargetPawns() 执行过 PassesFilter，
+        /// 这里不再重复检查一遍过滤条件。单个 Pawn 检测请仍走 Check()。
+        /// </summary>
+        internal bool CheckAlreadyFiltered(ConditionCheckContext context)
+        {
+            return CheckInternal(context, applyFilter: false);
+        }
+
+        private bool CheckInternal(ConditionCheckContext context, bool applyFilter)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.Condition);
+            PerfMonitor.Add(PerfCounter.ConditionChecks);
             if (!IsEnabled)
+            {
+                PerfMonitor.Add(PerfCounter.ConditionSkipped);
                 return false;
+            }
 
             if (context?.Pawn == null)
+            {
+                PerfMonitor.Add(PerfCounter.ConditionSkipped);
                 return false;
+            }
 
             // ✅ v3优化：优先尝试从缓存读取结果
             // 同一Tick内对同一Pawn的重复检测直接返回缓存结果
@@ -638,13 +743,15 @@ namespace QING_Traits.ConditionCheckers
             // 检查冷却
             if (IsInCooldown(context.Pawn))
             {
+                PerfMonitor.Add(PerfCounter.ConditionSkipped);
                 CacheResult(pawnId, false);
                 return false;
             }
 
-            // 检查过滤条件
-            if (!PassesFilter(context.Pawn))
+            // 检查过滤条件（批量路径传入的目标已过滤，不再重复）
+            if (applyFilter && !PassesFilter(context.Pawn))
             {
+                PerfMonitor.Add(PerfCounter.ConditionSkipped);
                 CacheResult(pawnId, false);
                 return false;
             }
@@ -693,25 +800,32 @@ namespace QING_Traits.ConditionCheckers
             if (Current.Game == null || Find.Maps == null)
                 return [];
 
-            IEnumerable<Pawn> pawns;
+            // 所有分支都用单次遍历 + 显式列表，避免 LINQ Where 的委托/迭代器分配。
+            var filteredPawns = new List<Pawn>();
 
-            // 根据过滤条件选择最优的Pawn来源
             if (OnlyColonists)
             {
                 // 已优化的数据源：只获取殖民者
-                pawns = PawnsFinder.AllMaps_FreeColonists;
+                foreach (var p in PawnsFinder.AllMaps_FreeColonists)
+                {
+                    if (PassesFilter(p)) filteredPawns.Add(p);
+                }
+                return filteredPawns;
             }
-            else if (OnlyPrisoners)
+
+            if (OnlyPrisoners)
             {
                 // 已优化的数据源：只获取囚犯
-                pawns = PawnsFinder.AllMaps_PrisonersOfColony;
+                foreach (var p in PawnsFinder.AllMaps_PrisonersOfColony)
+                {
+                    if (PassesFilter(p)) filteredPawns.Add(p);
+                }
+                return filteredPawns;
             }
-            else if (OnlyHumanlike)
+
+            if (OnlyHumanlike)
             {
-                // ✅ 性能优化：单次遍历即时过滤，避免LINQ双重Where的延迟执行开销
-                // 原方案：Where(人类过滤).Where(PassesFilter) = 双重遍历 + 两次委托调用
-                // 新方案：单次遍历，同时检查两个条件
-                var filteredPawns = new List<Pawn>();
+                // 单次遍历，同时检查人类与其余过滤条件
                 foreach (var p in PawnsFinder.AllMaps_Spawned)
                 {
                     if (p.RaceProps.Humanlike && PassesFilter(p))
@@ -721,22 +835,15 @@ namespace QING_Traits.ConditionCheckers
                 }
                 return filteredPawns;
             }
-            else
-            {
-                // 最坏情况：获取所有已生成的单位
-                // 注意：这里不使用AllPawns，因为那包含了大量非活跃单位
-                // 手动过滤而非LINQ Where，避免每次调用分配枚举器
-                var filteredPawns = new List<Pawn>();
-                foreach (var p in PawnsFinder.AllMaps_Spawned)
-                {
-                    if (PassesFilter(p))
-                        filteredPawns.Add(p);
-                }
-                return filteredPawns;
-            }
 
-            // 应用过滤条件
-            return pawns.Where(PassesFilter);
+            // 最坏情况：获取所有已生成的单位
+            // 注意：这里不使用 AllPawns，因为那包含了大量非活跃单位
+            foreach (var p in PawnsFinder.AllMaps_Spawned)
+            {
+                if (PassesFilter(p))
+                    filteredPawns.Add(p);
+            }
+            return filteredPawns;
         }
 
         #endregion

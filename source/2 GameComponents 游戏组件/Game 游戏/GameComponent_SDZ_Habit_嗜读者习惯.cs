@@ -17,7 +17,8 @@ namespace QING_Traits
     ///   嗜读者本来没有 Hediff；而且"连续 3 天"这类长周期必须在角色脱离 Hediff 后
     ///   仍然存在（否则读档/特性被压制就丢进度）。GameComponent 随存档保存，最稳。
     ///
-    /// 性能：每 60 tick 扫描一次所有地图的自由殖民者，每人大约 3 次字段比较。
+    /// 性能：每 60 tick 只追踪已登记读者；新读者由特性获得/生成事件即时登记，
+    /// 并以每 600 tick 一次的全图发现扫描兜底。
     /// </summary>
     public class GameComponent_SDZ_Habit : GameComponent
     {
@@ -39,6 +40,8 @@ namespace QING_Traits
         private const string CravingThoughtDefName = "QING_T_SDZ_Craving";
 
         private const int ScanIntervalTicks = 60;
+        /// <summary>发现新嗜读者/离开地图返回者的全图扫描间隔；日常只遍历已登记记录。</summary>
+        private const int DiscoveryIntervalTicks = 600;
 
         // ═══════════════════════════════════════════════════════════
         // 存档状态
@@ -101,33 +104,87 @@ namespace QING_Traits
             }
         }
 
-        public override void GameComponentTick()
+        private int lastDiscoveryTick = -999999;
+
+        public static void DoTick()
         {
-            if (GenTicks.TicksGame % ScanIntervalTicks != 0) return;
+            Current.Game?.GetComponent<GameComponent_SDZ_Habit>()?.Tick60();
+        }
+
+        /// <summary>角色获得嗜读者或重新生成时由事件调用，避免等到下一次 600t 兜底扫描。</summary>
+        public static void NotifyPawn(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Destroyed || !pawn.Spawned ||
+                !pawn.IsColonist || pawn.IsSlave || pawn.IsPrisoner)
+                return;
+
+            Current.Game?.GetComponent<GameComponent_SDZ_Habit>()?.TryRegisterReader(pawn);
+        }
+
+        private void TryRegisterReader(Pawn pawn)
+        {
+            EnsureDefs();
+            if (cachedTraitDef == null || pawn?.story?.traits == null) return;
+            if (!pawn.story.traits.HasTrait(cachedTraitDef) || index.ContainsKey(pawn)) return;
+            TrackPawn(pawn);
+        }
+
+        private void Tick60()
+        {
             EnsureDefs();
             if (cachedTraitDef == null) return;
 
-            List<Map> maps = Find.Maps;
-            for (int m = 0; m < maps.Count; m++)
-            {
-                List<Pawn> colonists = maps[m].mapPawns?.FreeColonistsSpawned;
-                if (colonists == null) continue;
+            using var sample = PerfMonitor.Measure(PerfModule.Reader);
+            int now = GenTicks.TicksGame;
+            int activeReaders = 0;
 
-                for (int i = 0; i < colonists.Count; i++)
+            // 日常：只追踪已有记录，不再每秒遍历所有地图的 FreeColonistsSpawned。
+            for (int i = 0; i < records.Count; i++)
+            {
+                Record record = records[i];
+                Pawn pawn = record?.pawn;
+                if (pawn == null || pawn.Dead || pawn.Destroyed)
+                    continue;
+                // 离图保留进度但不累计；回到地图且仍是自由殖民者后恢复计时。
+                if (!pawn.Spawned || !pawn.IsColonist || pawn.IsSlave || pawn.IsPrisoner)
+                    continue;
+                if (pawn.story?.traits == null || !pawn.story.traits.HasTrait(cachedTraitDef))
+                    continue;
+                if (TrackPawn(pawn)) activeReaders++;
+            }
+
+            // 兜底发现：新获得特性/读档后尚未入索引的角色，每 600t 扫一次。
+            if (lastDiscoveryTick < 0 || now - lastDiscoveryTick >= DiscoveryIntervalTicks)
+            {
+                lastDiscoveryTick = now;
+                List<Map> maps = Find.Maps;
+                for (int m = 0; m < maps.Count; m++)
                 {
-                    TrackPawn(colonists[i]);
+                    List<Pawn> colonists = maps[m].mapPawns?.FreeColonistsSpawned;
+                    if (colonists == null) continue;
+
+                    for (int i = 0; i < colonists.Count; i++)
+                    {
+                        Pawn pawn = colonists[i];
+                        if (pawn?.story?.traits == null || !pawn.story.traits.HasTrait(cachedTraitDef))
+                            continue;
+                        if (!index.ContainsKey(pawn) && TrackPawn(pawn)) activeReaders++;
+                    }
                 }
             }
+
+            // 当前正在阅读的已追踪读者数（瞬时值，不是累计检查次数）。
+            PerfMonitor.Set(PerfCounter.ReaderActive, activeReaders);
         }
 
         // ═══════════════════════════════════════════════════════════
         // 核心逻辑
         // ═══════════════════════════════════════════════════════════
 
-        private void TrackPawn(Pawn pawn)
+        private bool TrackPawn(Pawn pawn)
         {
-            if (pawn == null || pawn.Dead || pawn.Destroyed) return;
-            if (pawn.story?.traits == null || !pawn.story.traits.HasTrait(cachedTraitDef)) return;
+            if (pawn == null || pawn.Dead || pawn.Destroyed) return false;
+            if (pawn.story?.traits == null || !pawn.story.traits.HasTrait(cachedTraitDef)) return false;
 
             int today = GenTicks.TicksGame / GenDate.TicksPerDay;
             Record record = GetOrCreateRecord(pawn);
@@ -142,6 +199,7 @@ namespace QING_Traits
             record.day = today;
 
             // 阅读中：累加
+            PerfMonitor.Add(PerfCounter.ReaderChecks);
             if (IsReading(pawn))
             {
                 record.readingToday += ScanIntervalTicks;
@@ -151,7 +209,9 @@ namespace QING_Traits
                     record.fedToday = true;
                     GainMemoryOnce(pawn, cachedFedDef);
                 }
+                return true;
             }
+            return false;
         }
 
         /// <summary>日终结算：判断连续缺读天数</summary>
@@ -209,6 +269,8 @@ namespace QING_Traits
 
         private void RebuildIndex()
         {
+            // 读档后立即在下一次 60t 触发兜底发现，补回读档前已获得特性的新读者。
+            lastDiscoveryTick = -999999;
             index.Clear();
             if (records == null)
             {

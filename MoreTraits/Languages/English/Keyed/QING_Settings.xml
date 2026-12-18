@@ -11,9 +11,6 @@
 	<QING_Settings_ShowDisabledOnly>Show Disabled Only</QING_Settings_ShowDisabledOnly>
 	<QING_Settings_ActiveCount>Currently Enabled: {0} / {1}</QING_Settings_ActiveCount>
 	<QING_Settings_DebugLog>Debug Log</QING_Settings_DebugLog>
-	<QING_Settings_PerfDebug_Title>Performance Sampling (Dev)</QING_Settings_PerfDebug_Title>
-	<QING_Settings_PerfDump>Dump samples to log</QING_Settings_PerfDump>
-	<QING_Settings_PerfReset>Clear samples</QING_Settings_PerfReset>
 	<QING_Settings_Header_Enable>Enable</QING_Settings_Header_Enable>
 	<QING_Settings_Header_TraitName>Trait Name</QING_Settings_Header_TraitName>
 	<QING_Settings_Header_Source>Source</QING_Settings_Header_Source>

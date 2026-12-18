@@ -17,9 +17,14 @@ namespace QING_Traits
         private static TraitDef cachedYYGMTrait;
         private static bool hasCheckedTrait;
 
-        private static Map cachedMap;
-        private static int cachedTick = -99999;
-        private static readonly List<IntVec3> playingPositions = new();
+        // 缓存以地图为键：旧实现只存单个前地图，多人/多殖民地来回查询会互相踢缓存。
+        // 用 ConditionalWeakTable 避免静态引用旧地图；每个地图独立 60t 快照。
+        private sealed class MapPlayingCache
+        {
+            internal int Tick = -1;
+            internal readonly List<IntVec3> PlayingPositions = [];
+        }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map, MapPlayingCache> caches = new();
 
         private static TraitDef GetYYGMTrait()
         {
@@ -35,11 +40,12 @@ namespace QING_Traits
             return cachedYYGMTrait;
         }
 
-        private static void RefreshPlayingPositions(Map map, int now)
+        private static void RefreshPlayingPositions(Map map, MapPlayingCache cache, int now)
         {
-            cachedMap = map;
-            cachedTick = now;
-            playingPositions.Clear();
+            using var sample = PerfMonitor.Measure(PerfModule.Music);
+            cache.Tick = now;
+            cache.PlayingPositions.Clear();
+            PerfMonitor.Add(PerfCounter.MusicRebuilds);
 
             var mapPawns = map.mapPawns;
             if (mapPawns == null)
@@ -52,7 +58,7 @@ namespace QING_Traits
                 if (current == null || current.CurJob == null || current.CurJob.def != JobDefOf.Play_MusicalInstrument)
                     continue;
 
-                playingPositions.Add(current.Position);
+                cache.PlayingPositions.Add(current.Position);
             }
         }
 
@@ -70,10 +76,14 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
 
             int now = GenTicks.TicksGame;
-            if (cachedMap != map || now < cachedTick || now - cachedTick >= CacheIntervalTicks)
-                RefreshPlayingPositions(map, now);
+            var cache = caches.GetValue(map, static _ => new MapPlayingCache());
+            if (cache.Tick < 0 || now < cache.Tick || now - cache.Tick >= CacheIntervalTicks)
+                RefreshPlayingPositions(map, cache, now);
+            else
+                PerfMonitor.Add(PerfCounter.MusicHits);
 
             IntVec3 pos = p.Position;
+            var playingPositions = cache.PlayingPositions;
             for (int i = 0; i < playingPositions.Count; i++)
             {
                 if (playingPositions[i].InHorDistOf(pos, ListenRadius))

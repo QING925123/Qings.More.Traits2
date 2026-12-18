@@ -19,17 +19,19 @@ namespace QING_Traits
         {
             if (target?.health?.hediffSet == null || hediffDef == null) return;
 
-            var hediffsToRemove = new List<Hediff>();
+            // 仅命中时分配，保留先收集、后移除的顺序，以免回调改动原集合。
+            List<Hediff>? hediffsToRemove = null;
 
             foreach (var h in target.SafeGetHediffs())
             {
                 // 宽松匹配：只检查defName，不检查来源标记
                 if (h.def == hediffDef)
                 {
-                    hediffsToRemove.Add(h);
+                    (hediffsToRemove ??= []).Add(h);
                 }
             }
 
+            if (hediffsToRemove == null) return;
             foreach (var h in hediffsToRemove)
             {
                 target.health.RemoveHediff(h);
@@ -49,7 +51,8 @@ namespace QING_Traits
         {
             if (target?.health?.hediffSet == null || hediffDef == null) return;
 
-            var hediffsToRemove = new List<Hediff>();
+            // 仅命中时分配，保留先收集、后移除的顺序，以免回调改动原集合。
+            List<Hediff>? hediffsToRemove = null;
             bool hasAnyMatch = false; // 记录是否找到任何匹配defName的状态
 
             foreach (var h in target.SafeGetHediffs())
@@ -62,24 +65,25 @@ namespace QING_Traits
                     var sourceComp = h.TryGetComp<HediffComp_TraitSource>();
                     if (sourceComp != null && sourceComp.sourcePawn == pawn)
                     {
-                        hediffsToRemove.Add(h);
+                        (hediffsToRemove ??= []).Add(h);
                     }
                 }
             }
 
             // 宽松降级：严格模式没找到任何可移除的项，但目标身上确实存在该状态
             // 说明是旧存档中的残留状态（没有来源标记或来源信息丢失），直接全部移除
-            if (hediffsToRemove.Count == 0 && hasAnyMatch)
+            if (hediffsToRemove == null && hasAnyMatch)
             {
                 foreach (var h in target.SafeGetHediffs())
                 {
                     if (h.def == hediffDef)
                     {
-                        hediffsToRemove.Add(h);
+                        (hediffsToRemove ??= []).Add(h);
                     }
                 }
             }
 
+            if (hediffsToRemove == null) return;
             foreach (var h in hediffsToRemove)
             {
                 target.health.RemoveHediff(h);
@@ -91,18 +95,18 @@ namespace QING_Traits
         /// </summary>
         private void RemoveAllHediffsForApplication(HediffApplicationConfig config)
         {
-            // 清理辐射出的目标
-            var set = GetAffectedPawnsSet(config.hediffDef);
-            // ✅ 性能优化：直接遍历HashSet，避免ToList()内存分配
-            // 后面会调用set.Clear()清空集合，所以遍历时不需要担心修改问题
-            foreach (var p in set)
+            // 清理路径不创建范围集合；没有范围目标时仍须继续清理自身效果。
+            if (affectedPawns != null && affectedPawns.TryGetValue(config.hediffDef, out var set) && set != null)
             {
-                if (p != null)
+                foreach (var p in set)
                 {
-                    RemoveHediffFromPawn(p, config.hediffDef);
+                    if (p != null)
+                    {
+                        RemoveHediffFromPawn(p, config.hediffDef);
+                    }
                 }
+                set.Clear();
             }
-            set.Clear();
 
             // 清理自身
             if (config.affectSelf)
@@ -116,31 +120,37 @@ namespace QING_Traits
         /// </summary>
         private void CleanupAffectedPawns()
         {
-            if (extension?.hediffApplications == null) return;
+            // 无范围目标的常见路径：不遍历配置，也不创建空集合。
+            if (affectedPawns == null || affectedPawns.Count == 0 || extension?.hediffApplications == null) return;
 
+            using var sample = PerfMonitor.Measure(PerfModule.TargetCleanup);
             foreach (var config in extension.hediffApplications)
             {
-                if (config?.hediffDef == null) continue;
+                if (config?.hediffDef == null || !affectedPawns.TryGetValue(config.hediffDef, out var set) ||
+                    set == null || set.Count == 0) continue;
 
-                var set = GetAffectedPawnsSet(config.hediffDef);
-                // ✅ 性能优化：避免set.ToList()造成的内存分配
-                // 先收集待移除的目标，再批量删除
-                var toRemove = new List<Pawn>();
+                // 首次发现失效目标才分配局部快照，避免共享缓冲在移除回调重入时被覆盖。
+                List<Pawn>? toRemove = null;
+                bool wholeMap = config.affectWholeMap;
+                float radiusSquared = config.effectRadius * config.effectRadius;
                 foreach (var p in set)
                 {
                     if (p == null || p.Dead || p.Map != pawn.Map ||
-                        (config.effectRadius > 0 && pawn.Map != null && p.Position.DistanceTo(pawn.Position) > config.effectRadius))
+                        (!wholeMap && config.effectRadius > 0 && pawn.Map != null &&
+                         DistanceSquared(p.Position, pawn.Position) > radiusSquared))
                     {
                         if (p != null && p.Dead && !config.removeAfterDeath) continue;
-                        toRemove.Add(p);
+                        (toRemove ??= []).Add(p);
                     }
                 }
 
+                if (toRemove == null) continue;
                 // 批量移除失效目标
                 foreach (var invalidPawn in toRemove)
                 {
                     RemoveHediffFromPawn(invalidPawn, config.hediffDef);
                     set.Remove(invalidPawn);
+                    PerfMonitor.Add(PerfCounter.RadiusRemoved);
                 }
             }
         }

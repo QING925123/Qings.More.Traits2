@@ -212,118 +212,71 @@ namespace QING_Traits
 
         /// <summary>
         /// 清理孤儿技能：没有对应特性但由本mod添加的技能
-        /// 性能优化：预构建基因技能集合，将嵌套遍历从 O(技能数×基因数) 降至 O(技能数+基因数)
-        /// 
-        /// 修复说明：
-        /// - 原版问题：当 refCount > 0 时即使没有对应特性也不会清理，导致敌人身上残留QING_技能
-        /// - 根本原因：EnsureAllPawnAbilities() 每60tick会累加引用计数，但不会在特性消失时减少
-        /// - 修复后：当 refCount > 0 且 !hasCorrespondingTrait 时，强制重置引用计数并移除技能
+        /// 只在遇到本模组管理的非灵能候选后反查来源；残留引用计数不是有效来源。
         /// </summary>
         public static void CleanupOrphanedAbilities(Pawn pawn)
         {
-            if (pawn == null || pawn.abilities == null || pawn.story?.traits == null) return;
+            // 仅清理阶段允许空列表早退，调用方仍需先为没有技能的角色补发能力。
+            var abilitiesToCheck = pawn?.abilities?.abilities;
+            if (abilitiesToCheck == null || abilitiesToCheck.Count == 0 || pawn.story?.traits?.allTraits == null) return;
 
-            // 获取当前所有特性会添加的技能
-            var traitAbilityDefs = new HashSet<AbilityDef>();
-            foreach (var trait in pawn.story.traits.allTraits)
-            {
-                if (trait == null || trait.Suppressed) continue;
-
-                var ext = trait.def.GetModExtension<TraitAbilityExtension>();
-                if (ext?.abilities != null)
-                {
-                    foreach (var abilityDef in ext.abilities)
-                    {
-                        if (abilityDef != null)
-                        {
-                            traitAbilityDefs.Add(abilityDef);
-                        }
-                    }
-                }
-            }
-
-            // 性能优化：预构建活跃基因提供的技能集合（一次性遍历，后续 O(1) 查找）
-            var geneAbilityDefs = new HashSet<AbilityDef>();
-            if (pawn.genes != null)
-            {
-                foreach (var gene in pawn.genes.GenesListForReading)
-                {
-                    if (gene.Active && gene.def.abilities != null)
-                    {
-                        foreach (var geneAbility in gene.def.abilities)
-                        {
-                            if (geneAbility != null)
-                            {
-                                geneAbilityDefs.Add(geneAbility);
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 检查所有技能，清理孤儿技能
-            var abilitiesToCheck = pawn.abilities.abilities;
-            int removedCount = 0;
-
-            // 创建要移除的技能列表，避免在遍历过程中修改集合
-            var abilitiesToRemove = new List<AbilityDef>();
-
+            // 用独立标记区分“尚未扫描”和“扫描过但没有来源”，空结果不分配集合。
+            bool traitsChecked = false, genesChecked = false;
+            HashSet<AbilityDef>? traitAbilityDefs = null, geneAbilityDefs = null;
+            List<AbilityDef>? abilitiesToRemove = null;
             foreach (var ability in abilitiesToCheck)
             {
-                if (ability == null || ability.def == null) continue;
+                var def = ability?.def;
+                if (def == null) continue;
+                int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, def);
+                if (refCount <= 0 && def.defName?.StartsWith("QING_") != true) continue;
+                if (def.IsPsycast) continue;
 
-                // 检查这个技能是否由本mod的特性添加
-                // 1. 检查是否在当前特性的技能列表中
-                bool hasCorrespondingTrait = traitAbilityDefs.Contains(ability.def);
-
-                // 2. 检查引用计数
-                int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, ability.def);
-
-                // 3. 检查是否是本mod添加的技能（通过技能defName前缀）
-                bool isOurModAbility = ability.def.defName.StartsWith("QING_");
-
-                // 判断是否为孤儿技能的条件：
-                // - 情况1：技能在我们的mod能力列表中，但没有对应特性
-                // - 情况2：技能有引用计数（由我们mod管理），但没有对应特性
-                // - 情况3：技能是我们mod的能力，但没有对应特性
-                bool isOrphanCandidate = (isOurModAbility || refCount > 0) && !hasCorrespondingTrait;
-
-                if (isOrphanCandidate)
+                // 同一技能可能由多个特性提供，任一未被抑制的特性都可以保留它。
+                if (!traitsChecked)
                 {
-                    // 安全检查：如果该技能由基因强制提供，则不能移除（O(1) HashSet 查找）
-                    if (geneAbilityDefs.Contains(ability.def))
+                    traitsChecked = true;
+                    foreach (var trait in pawn.story.traits.allTraits)
                     {
-                        continue;
+                        if (trait == null || trait.Suppressed) continue;
+                        var defs = trait.def?.GetModExtension<TraitAbilityExtension>()?.abilities;
+                        if (defs == null) continue;
+                        foreach (var provided in defs)
+                            if (provided != null) (traitAbilityDefs ??= []).Add(provided);
                     }
-
-                    // 安全检查：如果是灵能，通常不应由特性移除逻辑直接删除
-                    if (ability.def.IsPsycast)
-                    {
-                        continue;
-                    }
-
-                    // 【关键修复】当 refCount > 0 但没有对应特性时，说明引用计数是残留数据
-                    // 这通常发生在以下场景：
-                    // 1. 特性被移除/抑制，但 EnsureAllPawnAbilities() 已经累加了引用计数
-                    // 2. 敌人被生成时赋予了技能和引用计数，但后来特性因某种原因消失
-                    // 
-                    // 解决方案：强制重置引用计数为0，然后标记为待移除
-                    if (refCount > 0 && !hasCorrespondingTrait)
-                    {
-                        Qing_TraitManager.ResetAbilityRefCount(pawn, ability.def);
-                    }
-
-                    abilitiesToRemove.Add(ability.def);
                 }
+                if (traitAbilityDefs?.Contains(def) == true) continue;
+
+                // 只有特性来源缺失时才扫描活跃基因，每次清理至多一次。
+                if (!genesChecked)
+                {
+                    genesChecked = true;
+                    var genes = pawn.genes?.GenesListForReading;
+                    if (genes != null)
+                    {
+                        foreach (var gene in genes)
+                        {
+                            if (gene == null || !gene.Active || gene.def?.abilities == null) continue;
+                            foreach (var provided in gene.def.abilities)
+                                if (provided != null) (geneAbilityDefs ??= []).Add(provided);
+                        }
+                    }
+                }
+                if (geneAbilityDefs?.Contains(def) == true) continue;
+
+                // 维持原有清理顺序：移除首个技能触发回调前，先清掉全部孤儿的残留计数。
+                if (refCount > 0) Qing_TraitManager.ResetAbilityRefCount(pawn, def);
+                // 遍历期间不修改原技能列表；首次发现需移除的技能才分配临时列表。
+                (abilitiesToRemove ??= []).Add(def);
             }
 
-            // 执行移除操作
+            if (abilitiesToRemove == null) return;
             foreach (var abilityDef in abilitiesToRemove)
             {
-                // 强制将引用计数归零并移除技能
+                // 特性消失或被抑制后，残留引用计数必须随技能一并清除。
                 Qing_TraitManager.ResetAbilityRefCount(pawn, abilityDef);
                 pawn.abilities.RemoveAbility(abilityDef);
-                removedCount++;
+                PerfMonitor.Add(PerfCounter.AbilityRemoved);
             }
         }
 
@@ -360,6 +313,7 @@ namespace QING_Traits
             if (pawn.abilities.GetAbility(ability) == null)
             {
                 pawn.abilities.GainAbility(ability);
+                PerfMonitor.Add(PerfCounter.AbilityGranted);
             }
         }
 
@@ -393,6 +347,7 @@ namespace QING_Traits
                 if (abilityInstance != null)
                 {
                     pawn.abilities.RemoveAbility(ability);
+                    PerfMonitor.Add(PerfCounter.AbilityRemoved);
                 }
             }
         }

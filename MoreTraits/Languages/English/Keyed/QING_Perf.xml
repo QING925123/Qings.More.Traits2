@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Perf_Hediff>Hediff update</QING_Perf_Hediff>
+  <QING_Perf_Instance>Trait instance</QING_Perf_Instance>
+  <QING_Perf_Radius>Area effects</QING_Perf_Radius>
+  <QING_Perf_Ability>Ability audit</QING_Perf_Ability>
+  <QING_Perf_Reiatsu>Reiatsu</QING_Perf_Reiatsu>
+  <QING_Perf_Worker>Trait workers</QING_Perf_Worker>
+  <QING_Perf_FullCheck>Full recheck</QING_Perf_FullCheck>
+  <QING_Perf_Scheduler>Tick scheduler</QING_Perf_Scheduler>
+  <QING_Perf_Events>Event bus</QING_Perf_Events>
+  <QING_Perf_Condition>Condition check</QING_Perf_Condition>
+  <QING_Perf_Music>Music instrument scan</QING_Perf_Music>
+  <QING_Perf_Reader>Book reader ticks</QING_Perf_Reader>
+  <QING_Perf_ReiatsuIndex>Reiatsu index</QING_Perf_ReiatsuIndex>
+  <QING_Perf_AbilityDirty>Ability recheck</QING_Perf_AbilityDirty>
+  <QING_Perf_TargetCleanup>Area target cleanup</QING_Perf_TargetCleanup>
+  <QING_Perf_InstanceChecks>Instance checks</QING_Perf_InstanceChecks>
+  <QING_Perf_RadiusCandidates>Area candidates</QING_Perf_RadiusCandidates>
+  <QING_Perf_AbilityPawns>Ability candidates</QING_Perf_AbilityPawns>
+  <QING_Perf_ReiatsuCandidates>Reiatsu candidates</QING_Perf_ReiatsuCandidates>
+  <QING_Perf_ReiatsuRebuilds>Reiatsu rebuilds</QING_Perf_ReiatsuRebuilds>
+  <QING_Perf_FullChecks>Full rechecks</QING_Perf_FullChecks>
+  <QING_Perf_EventQueued>Events queued</QING_Perf_EventQueued>
+  <QING_Perf_EventSkipped>Events deduplicated</QING_Perf_EventSkipped>
+  <QING_Perf_EventHandled>Events handled</QING_Perf_EventHandled>
+  <QING_Perf_SchedulerTasks>Scheduler callbacks</QING_Perf_SchedulerTasks>
+  <QING_Perf_ConditionChecks>Condition checks</QING_Perf_ConditionChecks>
+  <QING_Perf_ConditionSkipped>Condition checks skipped</QING_Perf_ConditionSkipped>
+  <QING_Perf_ConditionHits>Condition cache hits</QING_Perf_ConditionHits>
+  <QING_Perf_RadiusValid>Area target validations</QING_Perf_RadiusValid>
+  <QING_Perf_RadiusRemoved>Area targets removed</QING_Perf_RadiusRemoved>
+  <QING_Perf_AbilityDirtyPawns>Pawns queued for ability recheck</QING_Perf_AbilityDirtyPawns>
+  <QING_Perf_AbilityGranted>Abilities granted</QING_Perf_AbilityGranted>
+  <QING_Perf_AbilityRemoved>Abilities removed</QING_Perf_AbilityRemoved>
+  <QING_Perf_ReiatsuHits>Reiatsu index hits</QING_Perf_ReiatsuHits>
+  <QING_Perf_ReiatsuDirty>Reiatsu index invalidations</QING_Perf_ReiatsuDirty>
+  <QING_Perf_MusicHits>Music scan hits</QING_Perf_MusicHits>
+  <QING_Perf_MusicRebuilds>Music scans</QING_Perf_MusicRebuilds>
+  <QING_Perf_ReaderChecks>Reader checks</QING_Perf_ReaderChecks>
+  <QING_Perf_ReaderActive>Active readers</QING_Perf_ReaderActive>
+  <QING_Perf_CacheHits>Cache hits</QING_Perf_CacheHits>
+  <QING_Perf_CacheMisses>Cache misses</QING_Perf_CacheMisses>
+  <QING_Perf_ReportTitle>Qing's More Traits 2 — Sampled thread only. Totals count outer calls; module rows include nested calls, and self time excludes direct child calls.</QING_Perf_ReportTitle>
+  <QING_Perf_ReportColumns>Game ticks&#9;Total (ms)&#9;Peak call (ms)&#9;Allocated (B)&#9;Time per 1k ticks (ms)&#9;Allocated per 1k ticks (B)</QING_Perf_ReportColumns>
+  <QING_Perf_ReportModules>Module&#9;Calls&#9;Total (ms)&#9;Self (ms)&#9;Mean (ms)&#9;P95 (ms)&#9;Peak (ms)&#9;Peak game tick&#9;Allocated (B)</QING_Perf_ReportModules>
+  <QING_Perf_ReportCaches>All registered caches (statistics tracked)</QING_Perf_ReportCaches>
+  <QING_Perf_Sub_Sampler>Overview</QING_Perf_Sub_Sampler>
+  <QING_Perf_Sub_Modules>Modules</QING_Perf_Sub_Modules>
+  <QING_Perf_Sub_Counters>Counters</QING_Perf_Sub_Counters>
+  <QING_Perf_Sub_Caches>Caches</QING_Perf_Sub_Caches>
+  <QING_Perf_TotalMs>Total ms</QING_Perf_TotalMs>
+  <QING_Perf_SelfMs>Self ms</QING_Perf_SelfMs>
+  <QING_Perf_P95Ms>P95 ms</QING_Perf_P95Ms>
+  <QING_Perf_PeakTick>Peak tick</QING_Perf_PeakTick>
+  <QING_Perf_CacheName>Cache</QING_Perf_CacheName>
+  <QING_Perf_CacheItems>Items</QING_Perf_CacheItems>
+  <QING_Perf_CacheHitRate>Hit rate</QING_Perf_CacheHitRate>
+  <QING_Perf_TopModules>Slowest modules (P95)</QING_Perf_TopModules>
+  <QING_Perf_Per1kTime>Time per 1k ticks</QING_Perf_Per1kTime>
+  <QING_Perf_Per1kAlloc>Allocation per 1k ticks</QING_Perf_Per1kAlloc>
+</LanguageData>

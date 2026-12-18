@@ -136,6 +136,7 @@ namespace QING_Traits
         public static void DoTick()
         {
             var ticker = Current.Game?.GetComponent<GameComponent_TraitWorkerTicker>();
+            using var sample = PerfMonitor.Measure(PerfModule.Worker);
             ticker?.DoTickInternal();
         }
 
