@@ -26,7 +26,7 @@ namespace QING_Traits
         /// 1.7 的 Verse.Listing.GetRect 在开头会调用 NewColumnIfNeeded(height)，实现是：
         ///     if (!maxOneColumn &amp;&amp; curY + neededHeight &gt; listingRect.height) NewColumn();
         ///     NewColumn() 里 curX += ColumnWidth + 17f; curY = 0f;
-        /// 「其他」页是单列长表单，只要某一块的高度超过当前列的剩余空间（缓存统计就有 1400 多），
+        /// 「其他」页是单列长表单，只要某一块的高度超过当前列的剩余空间，
         /// 就会触发换列，整块被画到 curX ≈ 视口宽度 + 17 的位置——也就是右侧可视区之外，
         /// 表现为「面板边框都没有、内容彻底消失」。
         /// 这里改为读 CurHeight 自己定位、再用 Gap 推进；Gap 的实现只有 curY += gapHeight，
@@ -386,11 +386,6 @@ namespace QING_Traits
             }
 
             colorOverrideListing.End();
-
-            listing.Gap(30f);
-
-            // ========== 缓存统计（CacheRegistry 实时数据） ==========
-            DrawCacheStatisticsSection(listing);
 
             listing.End();
             QingUIScroll.End();

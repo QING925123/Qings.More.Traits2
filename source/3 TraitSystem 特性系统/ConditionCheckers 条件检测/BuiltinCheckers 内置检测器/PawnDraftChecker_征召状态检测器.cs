@@ -18,7 +18,7 @@ namespace QING_Traits.ConditionCheckers
 
         public override string GetCacheKey()
         {
-            return $"PawnDraft_{RequireDrafted}";
+            return RequireDrafted ? "PawnDraft_True" : "PawnDraft_False";
         }
 
         public override CheckFrequency Frequency => CheckFrequency.EventDriven;

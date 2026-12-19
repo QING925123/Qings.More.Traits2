@@ -24,7 +24,7 @@ namespace QING_Traits.EventSystem
     ///     }
     ///
     /// 【触发流程】
-    ///     0. 空值防护 + 自由殖民者过滤（IsFreeColonist：NPC/访客/盟友/奴隶/囚犯一律不触发）
+    ///     0. 空值防护 + 目标有效性过滤（自由殖民者 + 必须身处地图或世界对象，挡住"幽灵殖民者"）
     ///     1. 按 key 查 DefDatabase&lt;QING_EventDef&gt;（查不到 → 日志警告，放行）
     ///     2. 检查 enabled 总开关
     ///     3. 概率判定（MPSafeRandom.Chance，联机确定性）
@@ -69,11 +69,31 @@ namespace QING_Traits.EventSystem
         /// </summary>
         /// <param name="pawn">事件涉及的小人</param>
         /// <param name="eventKey">事件标识（对应 QING_EventDef.key）</param>
+        /// <param name="allowUnplaced">是否允许角色此刻不在任何地图/世界对象中（仅复活瞬间的 Resurrected 节点为 true）</param>
         /// <returns>是否成功触发</returns>
-        public static bool TryTrigger(Pawn pawn, string eventKey)
+        public static bool TryTrigger(Pawn pawn, string eventKey, bool allowUnplaced = false)
         {
             if (pawn == null) return false;
-            return TryTrigger(pawn, pawn, pawn.MapHeld, eventKey);
+            return TryTrigger(pawn, pawn, pawn.MapHeld, eventKey, allowUnplaced);
+        }
+
+        /// <summary>
+        /// 事件目标有效性（中央防线）：
+        /// 必须是"玩家在用的自由殖民者"——除 IsFreeColonist 外，还要求确实身处某个地图
+        /// （含地图容器/被搬运/地图内建筑）或世界对象（商队、在途运输舱）。
+        /// 挡住"幽灵殖民者"：被开局编辑器（精心准备/Character Editor 等）丢弃的角色
+        /// 仍满足 IsFreeColonist，但不在任何地图/世界对象中。
+        /// allowUnplaced：复活瞬间的角色刚被 ForceSetStateToUnspawned、尚未重新 Spawn，
+        /// 此时 MapHeld/GetRootTile 都拿不到位置，只对 Resurrected 节点放行。
+        /// </summary>
+        private static bool IsValidEventTarget(Pawn pawn, bool allowUnplaced)
+        {
+            if (pawn == null || pawn.Destroyed || pawn.Dead) return false;
+            if (!pawn.IsFreeColonist) return false;
+            if (allowUnplaced) return true;
+            // MapHeld 沿 ParentHolder 链找根 Map（覆盖地图容器、被搬运等）；
+            // GetRootTile 沿 ParentHolder 链找世界对象（商队 Caravan、在途运输舱 TravellingTransporters）
+            return pawn.MapHeld != null || ThingOwnerUtility.GetRootTile(pawn).Valid;
         }
 
         /// <summary>
@@ -85,18 +105,20 @@ namespace QING_Traits.EventSystem
         /// <param name="organizer">组织/发起者（奖励 target=Organizer/AllParticipants 等用）</param>
         /// <param name="map">地图上下文（奖励 target=AllColonists 等用；可传 null 自动兜底）</param>
         /// <param name="eventKey">事件标识（对应 QING_EventDef.key）</param>
+        /// <param name="allowUnplaced">是否允许角色此刻不在任何地图/世界对象中（仅复活瞬间的 Resurrected 节点为 true）</param>
         /// <returns>是否成功触发</returns>
-        public static bool TryTrigger(Pawn traitHolder, Pawn organizer, Map map, string eventKey)
+        public static bool TryTrigger(Pawn traitHolder, Pawn organizer, Map map, string eventKey, bool allowUnplaced = false)
         {
             // ---- 0. 空值防护 ----
             if (traitHolder == null || string.IsNullOrEmpty(eventKey)) return false;
 
-            // ---- 0.5 只对"我们的自由殖民者"触发（中央防线）----
+            // ---- 0.5 只对"玩家在用的自由殖民者"触发（中央防线）----
             // 全工程所有事件（节点类/骑士爵位等）都汇聚到本入口，在此统一过滤：
             // 非殖民者（NPC/访客/盟友/奴隶/囚犯等）一律不触发，避免"不认识的 NPC 弹窗选特性"。
-            // IsFreeColonist = 玩家派系 + 人类 + HostFaction==null（排除奴隶/任务寄宿者等），
-            // 这正是"我们的殖民者"的原版判定。
-            if (!traitHolder.IsFreeColonist) return false;
+            // IsValidEventTarget 在 IsFreeColonist（玩家派系 + 人类 + HostFaction==null）之外，
+            // 还要求角色不在 Destroyed/Dead 状态、且确实身处地图或世界对象（商队/在途运输舱），
+            // 挡住被开局编辑器丢弃、却仍满足 IsFreeColonist 的"幽灵殖民者"。
+            if (!IsValidEventTarget(traitHolder, allowUnplaced)) return false;
 
             // ---- 1. 查找事件 Def（走缓存，O(1)） ----
             QING_EventDef eventDef = GetEventDef(eventKey);

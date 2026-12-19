@@ -23,7 +23,7 @@
 		<graphicData>
 			<texPath>Things/TraitModificationData</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
-			<drawSize>(1.8, 1.8)</drawSize>
+			<drawSize>(1.1, 1.1)</drawSize>
 		</graphicData>
 		<drawerType>MapMeshOnly</drawerType>
 		<resourceReadoutPriority>Middle</resourceReadoutPriority>

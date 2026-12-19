@@ -280,6 +280,11 @@ namespace QING_Traits
                 // 现在统一处理：只要shouldRemove=true就执行移除，无论是否自管理
                 RemoveAllHediffsForApplication(config);
             }
+            else
+            {
+                // 未到重算间隔时仅处理离图和越界，完整扫描已在 ApplyRadiusEffect 内完成清理。
+                CleanupAffectedPawns(config);
+            }
         }
 
         /// <summary>

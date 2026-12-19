@@ -94,7 +94,10 @@ namespace QING_Traits
         /// <param name="source">施加执念的角色</param>
         public void SetObsessionSource(Pawn source)
         {
+            if (obsessionSource != null && obsessionSource != source)
+                GameComponent_BJ_执念管理器.MarkRemoved(obsessionSource, parent.pawn);
             obsessionSource = source;
+            GameComponent_BJ_执念管理器.RegisterObsession(source, parent.pawn);
             
             // 新执念建立时，重置死亡处理标志
             deathProcessed = false;
@@ -115,6 +118,7 @@ namespace QING_Traits
         /// </summary>
         public void ClearObsessionSource()
         {
+            GameComponent_BJ_执念管理器.MarkRemoved(obsessionSource, parent.pawn);
             obsessionSource = null;
         }
 
@@ -199,6 +203,7 @@ namespace QING_Traits
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
+            GameComponent_BJ_执念管理器.MarkRemoved(obsessionSource, parent.pawn);
 
             // 施法者有效性检查
             // 注意：施法者为null不一定是错误，可能是以下合理情况：
@@ -244,10 +249,6 @@ namespace QING_Traits
             {
                 // 非死亡情况：仅刷新技能冷却
                 RefreshCasterAbilityCooldown();
-
-                // 关系已经解除，立刻让反向索引失效；
-                // 否则索引在 LINK_CACHE_INTERVAL（600 tick）内仍会返回这个已失效的目标
-                GameComponent_BJ_执念管理器.UnregisterObsession(obsessionSource);
             }
         }
 

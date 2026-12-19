@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace QING_Traits.ConditionCheckers
@@ -39,6 +38,9 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public override int CooldownTicks => 0;
 
+        // 殖民地缓存已按特性共享。二次按 Pawn 缓存会掩盖同一 tick 的增删。
+        protected override bool UseTickCache => false;
+
         public override bool OnlyColonists => true;
 
         protected override bool DoCheck(ConditionCheckContext context)
@@ -49,34 +51,13 @@ namespace QING_Traits.ConditionCheckers
             if (RequiredTraitDefNames == null || RequiredTraitDefNames.Count == 0)
                 return false;
 
-            // 使用缓存系统优化：批量检查所有要求的特性
-            var colonyTraits = QING_TraitCache.HasTraitsInColony([.. RequiredTraitDefNames]);
-
-            if (!RequireAll)
+            foreach (string name in RequiredTraitDefNames)
             {
-                // 满足任意一个即可
-                foreach (var kvp in colonyTraits)
-                {
-                    if (kvp.Value)
-                    {
-                        return true;
-                    }
-                }
-                return false;
+                if (string.IsNullOrEmpty(name)) continue;
+                bool exists = QING_TraitCache.HasTraitInColony(name);
+                if (exists != RequireAll) return exists;
             }
-            else
-            {
-                // 需要满足所有
-                bool allFound = colonyTraits.Values.All(v => v);
-                if (allFound)
-                {
-                }
-                else
-                {
-                    var missingTraits = colonyTraits.Where(kvp => !kvp.Value).Select(kvp => kvp.Key);
-                }
-                return allFound;
-            }
+            return RequireAll;
         }
     }
 }

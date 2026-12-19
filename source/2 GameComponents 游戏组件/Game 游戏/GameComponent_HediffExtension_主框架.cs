@@ -47,11 +47,6 @@ namespace QING_Traits
         /// </summary>
         public List<TraitHediffRuntimeInstance> RuntimeInstances => runtimeInstances;
 
-        /// <summary>
-        /// 待注册的角色队列（用于游戏初始化阶段的延迟注册）
-        /// </summary>
-        private HashSet<Pawn> pendingPawns = [];
-
         // ========== 事件驱动架构：事件桶索引 ==========
 
         /// <summary>
@@ -60,7 +55,7 @@ namespace QING_Traits
         /// 用于事件触发时快速定位需要检查的实例，避免全量遍历
         /// </summary>
         private Dictionary<ConditionCategory, HashSet<TraitHediffRuntimeInstance>> eventBuckets;
-
+        private readonly HashSet<TraitHediffRuntimeInstance> polledInstances = [];
         /// <summary>
         /// 兜底轮询间隔（Tick）
         /// 用于处理 Continuous / Radius / GameCondition 桶的常规检查
@@ -90,13 +85,13 @@ namespace QING_Traits
         /// Map太空环境状态缓存
         /// Key: Map实例, Value: 是否为太空/真空环境
         /// </summary>
-        private Dictionary<Map, bool> mapSpaceStatusCache = new();
+        private readonly Dictionary<Map, bool> mapSpaceStatusCache = new();
 
         /// <summary>
         /// Map天气状态缓存
         /// Key: Map实例, Value: 当前天气Def
         /// </summary>
-        private Dictionary<Map, WeatherDef> mapWeatherCache = new();
+        private readonly Dictionary<Map, WeatherDef> mapWeatherCache = new();
 
         /// <summary>
         /// 环境缓存更新间隔（Tick）
@@ -115,8 +110,9 @@ namespace QING_Traits
         /// </summary>
         public static bool GetMapSpaceStatus(Map map)
         {
-            if (map == null || Instance == null) return false;
-            return Instance.mapSpaceStatusCache.TryGetValue(map, out bool isSpace) && isSpace;
+            if (map == null) return false;
+            return Instance != null && Instance.mapSpaceStatusCache.TryGetValue(map, out bool isSpace)
+                ? isSpace : IsSpaceMap(map);
         }
 
         /// <summary>
@@ -124,9 +120,9 @@ namespace QING_Traits
         /// </summary>
         public static WeatherDef GetMapWeather(Map map)
         {
-            if (map == null || Instance == null) return null;
-            Instance.mapWeatherCache.TryGetValue(map, out WeatherDef weather);
-            return weather;
+            if (map == null) return null;
+            return Instance != null && Instance.mapWeatherCache.TryGetValue(map, out var weather)
+                ? weather : map.weatherManager?.curWeather;
         }
 
         /// <summary>
@@ -141,33 +137,18 @@ namespace QING_Traits
         {
             base.ExposeData();
 
-            // 存档保存前过滤掉无效实例（pawn 已死亡/销毁/null）
-            // 修复：原逻辑中角色死亡后实例要等每60tick的 CleanupInvalidInstances 才被移除，
-            //       若角色死亡后立即保存游戏，Scribe_References 会把无法解析的死引用写进存档，
-            //       读档时产生大量 "Could not resolve reference to object with loadID Thing_HumanXXX" 错误
-            if (Scribe.mode == LoadSaveMode.Saving && runtimeInstances != null)
+            // 保存时仅过滤序列化快照，保留运行索引，死亡事件仍须释放共享范围来源。
+            if (Scribe.mode == LoadSaveMode.Saving)
             {
-                for (int i = runtimeInstances.Count - 1; i >= 0; i--)
-                {
-                    var inst = runtimeInstances[i];
-                    if (inst == null || inst.pawn == null || inst.pawn.Dead || inst.pawn.Destroyed)
-                    {
-                        runtimeInstances.RemoveAt(i);
-                        UnregisterFromEventBuckets(inst);
-                        if (inst?.pawn != null && runtimeInstancesIndex.TryGetValue(inst.pawn, out var idxSet))
-                        {
-                            idxSet.Remove(inst);
-                            if (idxSet.Count == 0)
-                                runtimeInstancesIndex.Remove(inst.pawn);
-                        }
-                    }
-                }
+                var saved = runtimeInstances;
+                if (saved.Exists(static instance => instance?.pawn is not { Dead: false, Destroyed: false }))
+                    saved = saved.FindAll(static instance => instance?.pawn is { Dead: false, Destroyed: false });
+                Scribe_Collections.Look(ref saved, "RuntimeInstances", LookMode.Deep);
+                return;
             }
-
             Scribe_Collections.Look(ref runtimeInstances, "RuntimeInstances", LookMode.Deep);
 
             runtimeInstances ??= [];
-            pendingPawns ??= [];
         }
 
         #region 统一调度器入口
@@ -207,6 +188,8 @@ namespace QING_Traits
 
                 // ✅ v3优化：同时清理检测器结果缓存
                 // 避免长时间运行后缓存膨胀
+            if (checkQueue.Count != 0 && fullCheckBatchDepth == 0)
+                FlushTraitChanges();
                 ConditionCheckerBase.CleanupResultCache();
             }
 
@@ -234,9 +217,12 @@ namespace QING_Traits
             if (currentTick - lastFallbackPollTick >= FallbackPollInterval)
             {
                 lastFallbackPollTick = currentTick;
-                ProcessEventBucket(ConditionCategory.Continuous);
-                ProcessEventBucket(ConditionCategory.Radius);
-                ProcessEventBucket(ConditionCategory.GameCondition);
+                // 同时属于多个轮询桶的实例每轮仅执行一次，事件触发仍独立响应。
+                foreach (var instance in polledInstances)
+                {
+                    try { instance.TickPolled(); }
+                    catch (Exception ex) { LogUtil.Error($"Hediff poll error for {instance.pawn?.LabelShort}: {ex}"); }
+                }
             }
         }
 
@@ -253,49 +239,42 @@ namespace QING_Traits
                 eventBuckets[AllConditionCategories[i]] = [];
             }
 
-            if (runtimeInstances == null) return;
-
+            colonyDependents.Clear();
+            unknownDependencies.Clear();
+            polledInstances.Clear();
             foreach (var instance in runtimeInstances)
+                IndexInstance(instance);
+        }
+
+        public void RegisterToEventBuckets(TraitHediffRuntimeInstance instance)
+        {
+            if (IndexInstance(instance))
             {
-                if (instance?.extension?.hediffApplications == null) continue;
-                foreach (var config in instance.extension.hediffApplications)
-                {
-                    if (config?.hediffDef == null) continue;
-                    var categories = config.GetAllConditionCategories();
-                    foreach (var category in categories)
-                    {
-                        if (eventBuckets.TryGetValue(category, out var bucket))
-                            bucket.Add(instance);
-                    }
-                }
+                try { instance.Tick(true, ConditionCategory.Static); }
+                catch (Exception ex) { LogUtil.Error($"Static tick error: {ex}"); }
             }
         }
 
-        /// <summary>
-        /// 将单个实例添加到事件桶中（CachePawn时调用）
-        /// 同时对Static类配置立即执行一次Tick
-        /// </summary>
-        public void RegisterToEventBuckets(TraitHediffRuntimeInstance instance)
+        private bool IndexInstance(TraitHediffRuntimeInstance instance)
         {
-            if (instance?.extension?.hediffApplications == null || eventBuckets == null) return;
+            if (instance?.extension?.hediffApplications == null || eventBuckets == null) return false;
+            bool hasStatic = false;
 
             foreach (var config in instance.extension.hediffApplications)
             {
                 if (config?.hediffDef == null) continue;
+                IndexDependencies(instance, config);
                 var categories = config.GetAllConditionCategories();
                 foreach (var category in categories)
                 {
                     if (eventBuckets.TryGetValue(category, out var bucket))
                         bucket.Add(instance);
                 }
-
-                // Static类：注册时立即执行一次
-                if (categories.Contains(ConditionCategory.Static))
-                {
-                    try { instance.Tick(true, ConditionCategory.Static); }
-                    catch (Exception ex) { LogUtil.Error($"Static tick error: {ex}"); }
-                }
+                if (TraitHediffRuntimeInstance.NeedsPolling(categories))
+                    polledInstances.Add(instance);
+                hasStatic |= categories.Contains(ConditionCategory.Static);
             }
+            return hasStatic;
         }
 
         /// <summary>
@@ -304,7 +283,10 @@ namespace QING_Traits
         public void UnregisterFromEventBuckets(TraitHediffRuntimeInstance instance)
         {
             if (eventBuckets == null || instance == null) return;
-
+            polledInstances.Remove(instance);
+            unknownDependencies.Remove(instance);
+            foreach (var dependents in colonyDependents.Values)
+                dependents.Remove(instance);
             foreach (var bucket in eventBuckets.Values)
                 bucket.Remove(instance);
         }
@@ -351,9 +333,7 @@ namespace QING_Traits
         private static bool fullCheckPending;
 
         /// <summary>
-        /// 显式批量操作作用域：在 using 块内连续触发的多次全量健康状态检查
-        /// 会合并为退出作用域时的一次全量检查。
-        /// 只合并"全量刷新"，不会推迟注册/注销、本地 Hediff 清理等即时操作。
+        /// 嵌套批量操作结束时统一处理去重后的依赖。注册、注销和本地清理仍立即执行。
         /// </summary>
         public struct FullHediffCheckBatchScope : IDisposable
         {
@@ -386,23 +366,19 @@ namespace QING_Traits
             if (fullCheckBatchDepth <= 0) return;
 
             fullCheckBatchDepth--;
-            if (fullCheckBatchDepth == 0 && fullCheckPending)
+            if (fullCheckBatchDepth != 0) return;
+            if (fullCheckPending)
             {
                 fullCheckPending = false;
                 TriggerFullHediffCheck();
             }
+            else
+                GetManager()?.FlushTraitChanges();
         }
 
         /// <summary>
         /// 触发全量健康状态检查（公共静态接口）
-        /// 当殖民地特性发生变化时调用，通知所有角色重新检查条件
-        /// 例如：添加新的代谢特性角色后，其他代谢特性角色应该立即更新状态
-        /// 
-        /// 修复（v3.2）：
-        /// 1. 直接遍历所有 RuntimeInstances，不依赖事件桶，避免事件桶未初始化或遗漏的问题
-        /// 2. 使用强制模式（isForced=true），跳过检查间隔限制
-        /// 原问题：非强制模式下受 60tick/180tick 的检查间隔限制，
-        ///       导致殖民地特性变化时已有角色不会立即更新状态
+        /// 用于生命周期清理、未初始化索引或无法解析的外部检测器。
         /// </summary>
         public static void TriggerFullHediffCheck()
         {
@@ -424,23 +400,9 @@ namespace QING_Traits
             using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.FullCheck);
             QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.FullChecks);
 
-            // 直接遍历所有运行时实例，使用强制模式立即重新检查所有条件
-            // 不依赖事件桶，确保所有角色都能同步更新
             foreach (var instance in mgr.RuntimeInstances)
-            {
-                if (instance == null || instance.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
-                    continue;
-
-                try
-                {
-                    // 强制模式 + 不指定 triggerSource → 全量检查所有配置
-                    instance.Tick(true);
-                }
-                catch (Exception ex)
-                {
-                    LogUtil.Error($"Full hediff check error for {instance.pawn.LabelShort}: {ex}");
-                }
-            }
+                mgr.QueueCheck(instance);
+            mgr.FlushTraitChanges();
         }
 
         /// <summary>
@@ -504,40 +466,23 @@ namespace QING_Traits
         /// </summary>
         private void UpdateEnvironmentCache()
         {
+            mapSpaceStatusCache.Clear();
+            mapWeatherCache.Clear();
             if (Find.Maps == null) return;
-
-            // 直接重建缓存（Map数量通常很少，重建开销可忽略）
-            // 这样无需处理Map销毁的清理逻辑，更简洁可靠
-            var newSpaceCache = new Dictionary<Map, bool>();
-            var newWeatherCache = new Dictionary<Map, WeatherDef>();
-
             foreach (var map in Find.Maps)
             {
                 if (map == null) continue;
-
-                // 太空环境缓存（Odyssey DLC）
-                if (ModsConfig.OdysseyActive && map.Biome != null)
-                {
-                    bool isSpace = map.Biome.inVacuum ||
-                                   map.Biome.defName == "Space" ||
-                                   map.Biome.defName == "Orbit";
-                    newSpaceCache[map] = isSpace;
-                }
-                else
-                {
-                    newSpaceCache[map] = false;
-                }
-
-                // 天气缓存
+                mapSpaceStatusCache[map] = IsSpaceMap(map);
                 if (map.weatherManager != null)
-                {
-                    newWeatherCache[map] = map.weatherManager.curWeather;
-                }
+                    mapWeatherCache[map] = map.weatherManager.curWeather;
             }
+        }
 
-            // 原子替换缓存
-            mapSpaceStatusCache = newSpaceCache;
-            mapWeatherCache = newWeatherCache;
+        private static bool IsSpaceMap(Map map)
+        {
+            var biome = map.Biome;
+            return ModsConfig.OdysseyActive && biome != null &&
+                (biome.inVacuum || biome.defName is "Space" or "Orbit");
         }
 
         #endregion
@@ -558,6 +503,8 @@ namespace QING_Traits
 
                 if (instance == null || instance?.pawn == null || instance.pawn.Dead || instance.pawn.Destroyed)
                 {
+                    if (instance?.pawn != null)
+                        instance.OnPawnDeath();
                     RuntimeInstances.RemoveAt(i);
                     UnregisterFromEventBuckets(instance);
 

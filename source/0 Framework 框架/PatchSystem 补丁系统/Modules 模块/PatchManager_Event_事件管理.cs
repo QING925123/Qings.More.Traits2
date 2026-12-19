@@ -536,25 +536,13 @@ namespace QING_Traits.PatchSystem.Event
 
             #region 性能优化：特性缓存
 
-            private static readonly Dictionary<int, bool> _traitCache = [];
-            private static int _cacheTick = 0;
+            // 保留 QING_ 对外订阅入口，仅缓存具备心情扩展的特性引用，抑制状态由消费端实时判断。
+            // 注意：本文件位于 QING_Traits.PatchSystem.Event，同级存在命名空间 QING_Traits.PatchSystem.Trait，
+            // 裸写 Trait 会被解析成命名空间（CS0118），必须写成 RimWorld.Trait
+            private readonly record struct MoodTraits(bool HasQingTrait, RimWorld.Trait[] Modifiers);
+            private static readonly Dictionary<int, MoodTraits> _traitCache = [];
+            private static int _cacheTick;
             private const int CACHE_CLEAR_INTERVAL = 2500;
-
-            /// <summary>
-            /// ✅ 性能优化v2：全局快速退出标志
-            ///
-            /// 核心思想：
-            /// - 维护一个静态标志，表示"当前是否有任何殖民者拥有 QING_ 特性"
-            /// - 如果没有任何人拥有 QING_ 特性，Postfix 可以在第一步就退出
-            /// - 预期效果：减少 95%+ 的无效调用开销
-            ///
-            /// 更新策略：
-            /// - 每 60 Tick (~1秒) 重新扫描一次所有殖民者
-            /// - 初始值设为 true（保守策略），确保功能不失效
-            /// </summary>
-            private static bool _anyColonistHasQINGTrait = true;  // ✅ 初始值=true，保证功能正常
-            private static int _globalFlagUpdateTick = 0;
-            private const int GLOBAL_FLAG_UPDATE_INTERVAL = 60;  // ~1秒更新一次（更频繁）
 
             #endregion
 
@@ -562,7 +550,7 @@ namespace QING_Traits.PatchSystem.Event
 
             /// <summary>
             /// ICacheManager 接口实现的嵌套类
-            /// 让心情补丁的两层静态状态接入 CacheRegistry 的统一生命周期（读档 / 开新档时复位）
+            /// 读档或开新档时重置角色心情缓存。
             ///
             /// 为什么必须清：_traitCache 的键是 pawn.thingIDNumber，
             /// 而 thingIDNumber 只在单个存档内唯一 —— 读档后新存档的 Pawn 可能复用同一个号，
@@ -592,45 +580,14 @@ namespace QING_Traits.PatchSystem.Event
                 public override void Clear()
                 {
                     _traitCache.Clear();
-
-                    // 计数器一并归零：它们只是「距离上次清理过了多少次调用」的自增计数，
-                    // 归零只会让下一次清理提前，不会漏清
-                    _cacheTick = 0;
-                    _globalFlagUpdateTick = 0;
-
-                    // 全局标志复位为 true（保守策略）：宁可多算一次，也不能因为
-                    // 上一个存档里「没人有 QING_ 特性」而让新存档的心情补丁被整体跳过
-                    _anyColonistHasQINGTrait = true;
+                    _cacheTick = GenTicks.TicksGame;
                 }
             }
 
             #endregion
 
-            /// <summary>
-            /// 心情值计算补丁 - 性能优化v2版
-            /// 
-            /// 优化策略（三层防御）：
-            /// 第一层：全局快速退出标志（新增）
-            ///   - 如果当前没有任何殖民者拥有 QING_ 特性，立即返回
-            ///   - 预期减少 95%+ 的无效调用
-            ///   
-            /// 第二层：结果值检查（原有）
-            ///   - 如果心情偏移量为0，无需处理
-            ///   
-            /// 第三层：Pawn级别缓存（原有）
-            ///   - 缓存Pawn的特性检查结果，避免重复遍历特性列表
-            /// 
-            /// 预期效果：
-            /// - 帧时间占比从4.41%降至0.5%以下
-            /// </summary>
             public static void Thought_MoodOffset_Postfix(Thought __instance, ref float __result)
             {
-                // ✅ 第一层优化：全局快速退出标志
-                // 如果当前没有任何殖民者拥有 QING_ 特性，直接跳过所有后续逻辑
-                if (!_anyColonistHasQINGTrait)
-                    return;
-
-                // 第二层：结果值检查
                 if (__result == 0f)
                     return;
 
@@ -638,21 +595,7 @@ namespace QING_Traits.PatchSystem.Event
                 if (pawn == null)
                     return;
 
-                int pawnHash = pawn.thingIDNumber;
-
-                // 第三层：Pawn级别缓存
-                if (!_traitCache.TryGetValue(pawnHash, out bool hasRelevantTrait))
-                {
-                    CacheManagerImpl.Instance.RecordMiss();
-                    hasRelevantTrait = CheckHasMoodModifierTraits(pawn);
-                    _traitCache[pawnHash] = hasRelevantTrait;
-                }
-                else
-                {
-                    CacheManagerImpl.Instance.RecordHit();
-                }
-
-                if (!hasRelevantTrait)
+                if (!GetMoodTraits(pawn).HasQingTrait)
                     return;
 
                 float? modifiedOffset = Qing_EventSystem.TriggerMoodOffsetCalculated(pawn, __instance, __result);
@@ -662,96 +605,47 @@ namespace QING_Traits.PatchSystem.Event
                 }
             }
 
-            /// <summary>
-            /// 定期清理特性缓存 + 更新全局标志位
-            /// 在 GameComponent_Tick 中调用
-            /// </summary>
+            internal static void InvalidateMoodTraits(Pawn? pawn)
+            {
+                if (pawn != null) _traitCache.Remove(pawn.thingIDNumber);
+            }
+
             public static void ClearTraitCacheIfNeeded()
             {
-                _cacheTick++;
-                if (_cacheTick >= CACHE_CLEAR_INTERVAL)
-                {
-                    _cacheTick = 0;
-                    _traitCache.Clear();
-                }
-
-                // ✅ 性能优化v2：定期更新全局快速退出标志
-                _globalFlagUpdateTick++;
-                if (_globalFlagUpdateTick >= GLOBAL_FLAG_UPDATE_INTERVAL)
-                {
-                    _globalFlagUpdateTick = 0;
-                    UpdateGlobalQINGTraitFlag();
-                }
+                int now = GenTicks.TicksGame;
+                if (now >= _cacheTick && now - _cacheTick < CACHE_CLEAR_INTERVAL) return;
+                _cacheTick = now;
+                _traitCache.Clear();
             }
 
-            /// <summary>
-            /// ✅ 更新全局 QING_ 特性存在标志
-            /// 
-            /// 扫描所有地图的自由殖民者，检查是否有人拥有 QING_ 前缀的特性
-            /// 如果没有任何人拥有，设置 _anyColonistHasQINGTrait = false
-            /// 这样 Thought_MoodOffset_Postfix 可以在第一步就退出
-            /// </summary>
-            private static void UpdateGlobalQINGTraitFlag()
+            internal static ReadOnlySpan<RimWorld.Trait> GetMoodModifiers(Pawn pawn) => GetMoodTraits(pawn).Modifiers;
+
+            private static MoodTraits GetMoodTraits(Pawn pawn)
             {
-                // 快速检查：如果当前没有加载的地图，直接返回 false
-                if (Find.Maps == null || Find.Maps.Count == 0)
+                if (_traitCache.TryGetValue(pawn.thingIDNumber, out var cached))
                 {
-                    _anyColonistHasQINGTrait = false;
-                    return;
+                    CacheManagerImpl.Instance.RecordHit();
+                    return cached;
                 }
 
-                // 遍历所有地图的殖民者
-                for (int m = 0; m < Find.Maps.Count; m++)
+                CacheManagerImpl.Instance.RecordMiss();
+                var traits = pawn.story?.traits?.allTraits;
+                if (traits == null) return default;
+
+                bool hasQingTrait = false;
+                List<RimWorld.Trait>? modifiers = null;
+                foreach (var trait in traits)
                 {
-                    Map map = Find.Maps[m];
-                    if (map?.mapPawns?.FreeColonistsSpawned == null) continue;
-
-                    var colonists = map.mapPawns.FreeColonistsSpawned;
-                    for (int i = 0; i < colonists.Count; i++)
-                    {
-                        Pawn pawn = colonists[i];
-                        if (pawn?.story?.traits?.allTraits == null) continue;
-
-                        var traits = pawn.story.traits.allTraits;
-                        for (int t = 0; t < traits.Count; t++)
-                        {
-                            string? defName = traits[t]?.def?.defName;
-                            if (defName != null && defName.StartsWith("QING_"))
-                            {
-                                // ✅ 找到一个拥有 QING_ 特性的殖民者，立即设置标志并返回
-                                _anyColonistHasQINGTrait = true;
-                                return;
-                            }
-                        }
-                    }
+                    if (trait?.def == null) continue;
+                    if (trait.def.defName?.StartsWith("QING_", StringComparison.Ordinal) == true)
+                        hasQingTrait = true;
+                    if (trait.def.GetModExtension<ModExtension_TraitMoodModifier>() != null)
+                        (modifiers ??= []).Add(trait);
                 }
 
-                // 没有找到任何拥有 QING_ 特性的殖民者
-                _anyColonistHasQINGTrait = false;
-            }
-
-            /// <summary>
-            /// 检查Pawn是否具有心情修改相关的特性
-            /// 快速路径：只检查已知的、会影响心情的特性
-            /// </summary>
-            private static bool CheckHasMoodModifierTraits(Pawn pawn)
-            {
-                if (pawn.story?.traits == null)
-                    return false;
-
-                var traits = pawn.story.traits.allTraits;
-                for (int i = 0; i < traits.Count; i++)
-                {
-                    string? defName = traits[i].def?.defName;
-                    if (defName == null) continue;
-
-                    if (defName.StartsWith("QING_"))
-                    {
-                        return true;
-                    }
-                }
-
-                return false;
+                var entry = new MoodTraits(hasQingTrait, modifiers?.ToArray() ?? []);
+                _traitCache[pawn.thingIDNumber] = entry;
+                return entry;
             }
 
             /// <summary>
@@ -942,12 +836,11 @@ namespace QING_Traits.PatchSystem.Event
                     return null;
 
                 float? result = moodOffset;
-                foreach (var handler in OnMoodOffsetCalculated.GetInvocationList())
+                foreach (var handler in Delegate.EnumerateInvocationList(OnMoodOffsetCalculated))
                 {
                     try
                     {
-                        var handlerFunc = (Func<Pawn, Thought, float, float?>)handler;
-                        result = handlerFunc(pawn, thought, result ?? moodOffset);
+                        result = handler(pawn, thought, result ?? moodOffset);
                     }
                     catch (Exception ex)
                     {
@@ -984,12 +877,11 @@ namespace QING_Traits.PatchSystem.Event
                     return null;
 
                 ThoughtState? result = null;
-                foreach (var handler in OnThoughtWorkerCalculate.GetInvocationList())
+                foreach (var handler in Delegate.EnumerateInvocationList(OnThoughtWorkerCalculate))
                 {
                     try
                     {
-                        var handlerFunc = (Func<ThoughtWorker, Pawn, ThoughtState?>)handler;
-                        result = handlerFunc(worker, pawn);
+                        result = handler(worker, pawn);
                         if (result != null && result.Value.Active)
                         {
                             return result;
@@ -1021,12 +913,11 @@ namespace QING_Traits.PatchSystem.Event
             {
                 if (OnIncidentExecuted != null)
                 {
-                    foreach (var handler in OnIncidentExecuted.GetInvocationList())
+                    foreach (var handler in Delegate.EnumerateInvocationList(OnIncidentExecuted))
                     {
                         try
                         {
-                            var handlerAction = (Action<IncidentWorker, IncidentParms, bool>)handler;
-                            handlerAction(worker, parms, success);
+                            handler(worker, parms, success);
                         }
                         catch (Exception ex)
                         {
@@ -1056,12 +947,11 @@ namespace QING_Traits.PatchSystem.Event
                     return null;
 
                 float? result = forgetRate;
-                foreach (var handler in OnSkillForgetRateCalculated.GetInvocationList())
+                foreach (var handler in Delegate.EnumerateInvocationList(OnSkillForgetRateCalculated))
                 {
                     try
                     {
-                        var handlerFunc = (Func<SkillRecord, float, float?>)handler;
-                        result = handlerFunc(skillRecord, result ?? forgetRate);
+                        result = handler(skillRecord, result ?? forgetRate);
                     }
                     catch (Exception ex)
                     {
@@ -1088,12 +978,11 @@ namespace QING_Traits.PatchSystem.Event
                     return null;
 
                 string? result = description;
-                foreach (var handler in OnSkillDescriptionBuilding.GetInvocationList())
+                foreach (var handler in Delegate.EnumerateInvocationList(OnSkillDescriptionBuilding))
                 {
                     try
                     {
-                        var handlerFunc = (Func<SkillRecord, string, string?>)handler;
-                        result = handlerFunc(skillRecord, result ?? description);
+                        result = handler(skillRecord, result ?? description);
                     }
                     catch (Exception ex)
                     {
@@ -1124,12 +1013,11 @@ namespace QING_Traits.PatchSystem.Event
                     return null;
 
                 bool? result = null;
-                foreach (var handler in OnHediffAdding.GetInvocationList())
+                foreach (var handler in Delegate.EnumerateInvocationList(OnHediffAdding))
                 {
                     try
                     {
-                        var handlerFunc = (Func<Pawn, Hediff, BodyPartRecord, DamageInfo?, bool?>)handler;
-                        result = handlerFunc(pawn, hediff, part, dinfo);
+                        result = handler(pawn, hediff, part, dinfo);
                         if (result.HasValue && !result.Value)
                         {
                             return false;
@@ -1161,12 +1049,11 @@ namespace QING_Traits.PatchSystem.Event
             {
                 if (OnQuestEnd != null)
                 {
-                    foreach (var handler in OnQuestEnd.GetInvocationList())
+                    foreach (var handler in Delegate.EnumerateInvocationList(OnQuestEnd))
                     {
                         try
                         {
-                            var handlerAction = (Action<Quest, QuestEndOutcome>)handler;
-                            handlerAction(quest, outcome);
+                            handler(quest, outcome);
                         }
                         catch (Exception ex)
                         {

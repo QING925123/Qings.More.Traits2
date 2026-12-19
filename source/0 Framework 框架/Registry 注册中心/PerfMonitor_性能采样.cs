@@ -12,7 +12,15 @@ internal enum PerfModule
 {
     Hediff, Instance, Radius, Ability, Reiatsu, Worker, FullCheck,
     Scheduler, Events, Condition, Music, Reader, ReiatsuIndex, AbilityDirty,
-    TargetCleanup, Count
+    TargetCleanup,
+    BoltTick, EventBatch, ConditionTick, CorpseRise,
+    Vitality, QuestTick, EventCacheCleanup, Emotion,
+    Trauma, Inspiration, PawnMarkCleanup, ExperienceCleanup,
+    ObsessionTick, ConditionCleanup, BondScan, PeriodicCooldownCleanup,
+    TriggerCooldownCleanup, ConditionDaily, TraitPeers, XuTianMood,
+    AuraConnections, ObsessionQuery, ObsessionDiscovery, ShieldRender,
+    AbilitySnapshot, AbilityCleanup, HediffApply, HediffRemove,
+    Count
 }
 
 internal enum PerfCounter
@@ -26,7 +34,7 @@ internal enum PerfCounter
 
 /// <summary>
 /// 只记录开启面板采样的游戏线程。各模块保留包含子调用的耗时和分配，
-/// 另计扣除直接子调用后的自身耗时；汇总仅计入最外层，避免把嵌套调用重复算到总开销里。
+/// 另计扣除直接子调用后的自身耗时和分配；汇总仅计入最外层，避免把嵌套调用重复算到总开销里。
 /// 分位数采样固定 128 格环形缓冲，采样本身不分配内存；排序只在面板刷新或导出报告时做。
 /// 不持有游戏对象，不参与存档。停止冻结结果，再次开启继续累计，清空另有入口。
 /// </summary>
@@ -37,13 +45,14 @@ internal static class PerfMonitor
 
     private struct Row
     {
-        internal long Calls, Time, Self, Peak, Bytes;
+        internal long Calls, Time, Self, Peak, Bytes, SelfBytes;
         internal int PeakTick;
     }
 
     private static readonly Row[] rows = new Row[(int)PerfModule.Count];
     private static readonly long[] counters = new long[(int)PerfCounter.Count];
     private static readonly long[] childTimes = new long[MaxDepth];
+    private static readonly long[] childBytes = new long[MaxDepth];
     // 每个模块独立环形样本：索引 = [模块, 样本槽]。固定二维数组避免每个模块各一次堆分配。
     private static readonly long[,] samples = new long[(int)PerfModule.Count, SampleCapacity];
     private static readonly int[] sampleCount = new int[(int)PerfModule.Count];
@@ -108,7 +117,7 @@ internal static class PerfMonitor
     }
 
     // 关闭时返回零值结构体，不读时钟、不取 GC 计数、不装箱。
-    internal static Scope Measure(PerfModule module) => Sampling ? new Scope(module) : default;
+    internal static Scope Measure(PerfModule module) => module != PerfModule.Count && Sampling ? new Scope(module) : default;
 
     internal readonly ref struct Scope
     {
@@ -127,6 +136,7 @@ internal static class PerfMonitor
             epoch = generation;
             level = ++depth;
             childTimes[level] = 0;
+            childBytes[level] = 0;
             startedTick = Now;
             allocated = GC.GetAllocatedBytesForCurrentThread();
             started = Stopwatch.GetTimestamp();
@@ -140,13 +150,19 @@ internal static class PerfMonitor
             depth--;
             // 扣除直接子调用总耗时。同一模块的多次子调用都已累计在 childTimes[level]。
             long self = Math.Max(0, time - childTimes[level]);
-            if (level > 1) childTimes[level - 1] += time;
+            long selfBytes = Math.Max(0, bytes - childBytes[level]);
+            if (level > 1)
+            {
+                childTimes[level - 1] += time;
+                childBytes[level - 1] += bytes;
+            }
 
             ref Row row = ref rows[index];
             row.Calls++;
             row.Time += time;
             row.Self += self;
             row.Bytes += bytes;
+            row.SelfBytes += selfBytes;
             if (time > row.Peak)
             {
                 row.Peak = time;
@@ -175,6 +191,7 @@ internal static class PerfMonitor
     internal static long Peak(int i) => rows[i].Peak;
     internal static int PeakTick(int i) => rows[i].PeakTick;
     internal static long Bytes(int i) => rows[i].Bytes;
+    internal static long SelfBytes(int i) => rows[i].SelfBytes;
     internal static long Value(int i) => counters[i];
     internal static string ModuleLabel(int i) => ("QING_Perf_" + (PerfModule)i).Translate().ToString();
     internal static string CounterLabel(int i) => ("QING_Perf_" + (PerfCounter)i).Translate().ToString();
@@ -264,7 +281,7 @@ internal static class PerfMonitor
                 .Append((total / Math.Max(1L, Calls(i))).ToString(format)).Append('\t')
                 .Append((Percentile(i, 0.95) * ms).ToString(format)).Append('\t')
                 .Append((Peak(i) * ms).ToString(format)).Append('\t').Append(PeakTick(i)).Append('\t')
-                .AppendLine(Bytes(i).ToString());
+                .Append(Bytes(i)).Append('\t').AppendLine(rows[i].SelfBytes.ToString());
         }
         for (int i = 0; i < CounterCount; i++)
             sb.Append(CounterLabel(i)).Append('\t').AppendLine(Value(i).ToString());

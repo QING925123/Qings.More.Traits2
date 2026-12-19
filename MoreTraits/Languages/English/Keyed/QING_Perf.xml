@@ -14,6 +14,34 @@
   <QING_Perf_Reader>Book reader ticks</QING_Perf_Reader>
   <QING_Perf_ReiatsuIndex>Reiatsu index</QING_Perf_ReiatsuIndex>
   <QING_Perf_AbilityDirty>Ability recheck</QING_Perf_AbilityDirty>
+  <QING_Perf_BoltTick>Lightning scheduler</QING_Perf_BoltTick>
+  <QING_Perf_EventBatch>Event batching</QING_Perf_EventBatch>
+  <QING_Perf_ConditionTick>Periodic condition checks</QING_Perf_ConditionTick>
+  <QING_Perf_CorpseRise>Corpse resurrection</QING_Perf_CorpseRise>
+  <QING_Perf_Vitality>Vitality aura</QING_Perf_Vitality>
+  <QING_Perf_QuestTick>Quest tracking</QING_Perf_QuestTick>
+  <QING_Perf_EventCacheCleanup>Event cache cleanup</QING_Perf_EventCacheCleanup>
+  <QING_Perf_Emotion>Emotional resonance</QING_Perf_Emotion>
+  <QING_Perf_Trauma>Trauma response</QING_Perf_Trauma>
+  <QING_Perf_Inspiration>Inspiration tracking</QING_Perf_Inspiration>
+  <QING_Perf_PawnMarkCleanup>Pawn mark cleanup</QING_Perf_PawnMarkCleanup>
+  <QING_Perf_ExperienceCleanup>Experience pool cleanup</QING_Perf_ExperienceCleanup>
+  <QING_Perf_ObsessionTick>Obsession maintenance</QING_Perf_ObsessionTick>
+  <QING_Perf_ConditionCleanup>Condition cleanup</QING_Perf_ConditionCleanup>
+  <QING_Perf_BondScan>Bond scan</QING_Perf_BondScan>
+  <QING_Perf_PeriodicCooldownCleanup>Periodic cooldown cleanup</QING_Perf_PeriodicCooldownCleanup>
+  <QING_Perf_TriggerCooldownCleanup>Trigger cooldown cleanup</QING_Perf_TriggerCooldownCleanup>
+  <QING_Perf_ConditionDaily>Daily condition checks</QING_Perf_ConditionDaily>
+  <QING_Perf_TraitPeers>Trait peers mood</QING_Perf_TraitPeers>
+  <QING_Perf_XuTianMood>Xu Tian Tong Qi mood</QING_Perf_XuTianMood>
+  <QING_Perf_AuraConnections>Aura connections</QING_Perf_AuraConnections>
+  <QING_Perf_ObsessionQuery>Obsession target lookup</QING_Perf_ObsessionQuery>
+  <QING_Perf_ObsessionDiscovery>Obsession discovery</QING_Perf_ObsessionDiscovery>
+  <QING_Perf_ShieldRender>Shield rendering</QING_Perf_ShieldRender>
+  <QING_Perf_AbilitySnapshot>Ability snapshot</QING_Perf_AbilitySnapshot>
+  <QING_Perf_AbilityCleanup>Orphan ability cleanup</QING_Perf_AbilityCleanup>
+  <QING_Perf_HediffApply>Trait hediff application</QING_Perf_HediffApply>
+  <QING_Perf_HediffRemove>Trait hediff removal</QING_Perf_HediffRemove>
   <QING_Perf_TargetCleanup>Area target cleanup</QING_Perf_TargetCleanup>
   <QING_Perf_InstanceChecks>Instance checks</QING_Perf_InstanceChecks>
   <QING_Perf_RadiusCandidates>Area candidates</QING_Perf_RadiusCandidates>
@@ -43,7 +71,7 @@
   <QING_Perf_CacheMisses>Cache misses</QING_Perf_CacheMisses>
   <QING_Perf_ReportTitle>Qing's More Traits 2 — Sampled thread only. Totals count outer calls; module rows include nested calls, and self time excludes direct child calls.</QING_Perf_ReportTitle>
   <QING_Perf_ReportColumns>Game ticks&#9;Total (ms)&#9;Peak call (ms)&#9;Allocated (B)&#9;Time per 1k ticks (ms)&#9;Allocated per 1k ticks (B)</QING_Perf_ReportColumns>
-  <QING_Perf_ReportModules>Module&#9;Calls&#9;Total (ms)&#9;Self (ms)&#9;Mean (ms)&#9;P95 (ms)&#9;Peak (ms)&#9;Peak game tick&#9;Allocated (B)</QING_Perf_ReportModules>
+  <QING_Perf_ReportModules>Module&#9;Calls&#9;Total (ms)&#9;Self (ms)&#9;Mean (ms)&#9;P95 (ms)&#9;Peak (ms)&#9;Peak game tick&#9;Allocated (B)&#9;Self allocated (B)</QING_Perf_ReportModules>
   <QING_Perf_ReportCaches>All registered caches (statistics tracked)</QING_Perf_ReportCaches>
   <QING_Perf_Sub_Sampler>Overview</QING_Perf_Sub_Sampler>
   <QING_Perf_Sub_Modules>Modules</QING_Perf_Sub_Modules>

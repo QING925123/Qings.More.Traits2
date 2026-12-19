@@ -196,7 +196,7 @@ namespace QING_Traits
                     // 批量移除失效目标（在遍历完成后执行）
                     foreach (var invalidTarget in toRemove)
                     {
-                        RemoveHediffFromPawnLoose(invalidTarget, config.hediffDef);
+                        RemoveHediffFromPawn(invalidTarget, config.hediffDef);
                         set.Remove(invalidTarget);
                         removedCount++;
                     }

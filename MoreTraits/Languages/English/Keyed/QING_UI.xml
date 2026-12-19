@@ -241,6 +241,7 @@
 	<QING_Perf_AvgMs>Avg ms</QING_Perf_AvgMs>
 	<QING_Perf_PeakMs>Peak ms</QING_Perf_PeakMs>
 	<QING_Perf_AllocKiB>Alloc KiB</QING_Perf_AllocKiB>
+	<QING_Perf_SelfAllocKiB>Self alloc KiB</QING_Perf_SelfAllocKiB>
 	<QING_Perf_Counters>Event and scan counts</QING_Perf_Counters>
 	<QING_Perf_Note>Totals count outer calls only. Module rows include nested calls. Allocations cover the sampled thread only.</QING_Perf_Note>
 	<!-- List and empty states -->

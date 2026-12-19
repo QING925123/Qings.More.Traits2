@@ -522,7 +522,7 @@ namespace QING_Traits
                 perfCacheLineLabel = "QING_Perf_CacheHits".Translate();
                 perfCallsLabel = "QING_Perf_Calls".Translate();
                 perfTopRows = new string[8, 4];
-                perfRows = new string[PerfMonitor.Count + 1, 9];
+                perfRows = new string[PerfMonitor.Count + 1, 10];
                 perfRows[0, 0] = "QING_Perf_Module".Translate();
                 perfRows[0, 1] = "QING_Perf_Calls".Translate();
                 perfRows[0, 2] = "QING_Perf_TotalMs".Translate();
@@ -532,6 +532,7 @@ namespace QING_Traits
                 perfRows[0, 6] = "QING_Perf_PeakMs".Translate();
                 perfRows[0, 7] = "QING_Perf_PeakTick".Translate();
                 perfRows[0, 8] = "QING_Perf_AllocKiB".Translate();
+                perfRows[0, 9] = "QING_Perf_SelfAllocKiB".Translate();
                 for (int i = 0; i < PerfMonitor.Count; i++)
                     perfRows[i + 1, 0] = PerfMonitor.ModuleLabel(i);
                 perfCounters = new string[PerfMonitor.CounterCount];
@@ -561,6 +562,7 @@ namespace QING_Traits
                 perfRows[i + 1, 6] = (PerfMonitor.Peak(i) * ms).ToString("F3");
                 perfRows[i + 1, 7] = calls == 0 ? "—" : PerfMonitor.PeakTick(i).ToString();
                 perfRows[i + 1, 8] = (PerfMonitor.Bytes(i) / 1024d).ToString("F1");
+                perfRows[i + 1, 9] = (PerfMonitor.SelfBytes(i) / 1024d).ToString("F1");
             }
             for (int i = 0; i < perfCounters.Length; i++)
                 perfCounters[i] = $"{PerfMonitor.CounterLabel(i)}:  {PerfMonitor.Value(i)}";
@@ -699,7 +701,7 @@ namespace QING_Traits
             {
                 case PerfSubModules:
                     height = 56f + rows * rowH + 48f;
-                    minWidth = 820f;
+                    minWidth = 1040f;
                     break;
                 case PerfSubCounters:
                     height = 46f + counterRows * rowH + 48f;
@@ -755,16 +757,16 @@ namespace QING_Traits
                 }
                 else if (perfSubTab == PerfSubModules)
                 {
-                    float numberW = view.width * 0.095f;
-                    float peakTickW = view.width * 0.09f;
-                    float nameW = view.width - 6f * numberW - peakTickW;
+                    float numberW = view.width * 0.085f;
+                    float peakTickW = view.width * 0.085f;
+                    float nameW = view.width - 8f * numberW - peakTickW - 8f;
                     for (int row = 0; row < rows; row++)
                     {
                         float y = 46f + row * rowH;
                         if (y + rowH < scrollPosition.y || y > scrollPosition.y + viewport.height) continue;
                         if (row % 2 == 0) Widgets.DrawBoxSolid(new Rect(0f, y, view.width, rowH), QingTheme.PanelBgAlt);
                         float left = 0f;
-                        for (int col = 0; col < 9; col++)
+                        for (int col = 0; col < 10; col++)
                         {
                             float w = col == 0 ? nameW : col == 7 ? peakTickW : numberW;
                             QingUI.Label(new Rect(left + 4f, y, w - 8f, rowH), perfRows[row, col],
@@ -782,7 +784,8 @@ namespace QING_Traits
                     {
                         float y = 42f + (i / 2) * rowH;
                         if (y + rowH < scrollPosition.y || y > scrollPosition.y + viewport.height) continue;
-                        if ((i / 2) % 2 == 0)
+                        // 两列共用一行底色，只在左栏绘制前铺一次；右栏重绘会盖暗左栏文字。
+                        if (i % 2 == 0 && (i / 2) % 2 == 0)
                             Widgets.DrawBoxSolid(new Rect(0f, y, view.width, rowH), QingTheme.PanelBgAlt);
                         QingUI.Label(new Rect(4f + (i % 2) * view.width / 2f, y,
                             view.width / 2f - 8f, rowH), perfCounters[i], QingTheme.TextMain, GameFont.Tiny, TextAnchor.MiddleLeft);
@@ -810,7 +813,7 @@ namespace QING_Traits
                 }
                 if (perfSubTab != PerfSubSampler)
                     QingUI.Label(new Rect(4f, height - 46f, view.width - 8f, 44f), "QING_Perf_Note".Translate(),
-                        QingTheme.TextMuted, GameFont.Tiny, TextAnchor.MiddleLeft);
+                        QingTheme.TextDim, GameFont.Tiny, TextAnchor.MiddleLeft);
             }
             finally
             {

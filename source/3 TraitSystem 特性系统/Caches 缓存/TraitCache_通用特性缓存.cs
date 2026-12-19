@@ -414,6 +414,13 @@ namespace QING_Traits
 
         #region 公共接口 - 缓存生命周期控制
 
+        internal static void InvalidateColonyTrait(string name)
+        {
+            if (!string.IsNullOrEmpty(name))
+                traitExistenceCache.Remove(name);
+            // 一项特性可以同时改变多个健康状态。
+            hediffExistenceCache.Clear();
+        }
         public static void InvalidateColonyCache()
         {
             // V2.2：直接清空两个殖民地级字典（O(K)），下次访问对应 key 时按需重算；

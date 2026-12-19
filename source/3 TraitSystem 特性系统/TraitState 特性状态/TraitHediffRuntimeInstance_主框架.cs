@@ -83,64 +83,9 @@ namespace QING_Traits
         private PawnDraftChecker cachedDraftChecker;
 
         /// <summary>
-        /// 缓存的天气检测器
-        /// </summary>
-        private PawnWeatherChecker cachedWeatherChecker;
-
-        /// <summary>
-        /// 缓存的明暗检测器
-        /// </summary>
-        private PawnLightChecker cachedLightChecker;
-
-        /// <summary>
-        /// 缓存的游戏事件检测器
-        /// </summary>
-        private PawnGameConditionChecker cachedGameConditionChecker;
-
-        /// <summary>
-        /// 缓存的殖民地财富检测器
-        /// </summary>
-        private PawnColonyTraitChecker cachedColonyTraitChecker;
-
-        /// <summary>
-        /// 缓存的海洋检测器
-        /// </summary>
-        private PawnSeaChecker cachedSeaChecker;
-
-        /// <summary>
-        /// 缓存的山脉检测器
-        /// </summary>
-        private PawnMountainChecker cachedMountainChecker;
-
-        /// <summary>
-        /// 缓存的季节检测器
-        /// </summary>
-        private PawnSeasonChecker cachedSeasonChecker;
-
-        /// <summary>
-        /// 缓存的需求值检测器
-        /// </summary>
-        private PawnNeedChecker cachedNeedChecker;
-
-        /// <summary>
         /// 缓存的生病状态检测器
         /// </summary>
         private PawnSickChecker cachedSickChecker;
-
-        /// <summary>
-        /// 缓存的健康状态检测器
-        /// </summary>
-        private PawnHediffChecker cachedHediffChecker;
-
-        /// <summary>
-        /// 缓存的心情值检测器
-        /// </summary>
-        private PawnMoodChecker cachedMoodChecker;
-
-        /// <summary>
-        /// 缓存的太空环境检测器（Odyssey DLC）
-        /// </summary>
-        private PawnSpaceHabitatChecker cachedSpaceHabitatChecker;
 
         #endregion
 
@@ -158,22 +103,16 @@ namespace QING_Traits
             this.extension = extension;
         }
 
-        /// <summary>
-        /// 序列化/反序列化数据（用于存档支持）
-        /// 联机兼容性改进：使用双重序列化策略确保存档和联机同步都能正常工作
-        /// </summary>
+        private int savedPawnId = -1;
         public void ExposeData()
         {
             // 旧格式：直接引用Pawn（保持向后兼容）
             Scribe_References.Look(ref pawn, "pawn");
 
-            // 新格式：使用PawnID存储（联机同步更可靠）
-            int pawnID = -1;
-            if (Scribe.mode == LoadSaveMode.Saving && pawn != null)
-            {
-                pawnID = pawn.thingIDNumber;
-            }
-            Scribe_Values.Look(ref pawnID, "pawnID", -1);
+            // LoadingVars 与 PostLoadInit 是两次调用，回退 ID 必须跨阶段保留。
+            if (Scribe.mode == LoadSaveMode.Saving)
+                savedPawnId = pawn?.thingIDNumber ?? -1;
+            Scribe_Values.Look(ref savedPawnId, "pawnID", -1);
 
             Scribe_Defs.Look(ref traitDef, "traitDef");
             Scribe_Collections.Look(ref appliedOnceHediffs, "appliedOnceHediffs", LookMode.Def);
@@ -183,9 +122,9 @@ namespace QING_Traits
             {
                 // 修复联机同步问题：如果引用方式读取失败，尝试通过ID查找
                 // 这解决了 "Could not resolve reference to object" 的错误
-                if (pawn == null && pawnID >= 0)
+                if (pawn == null && savedPawnId >= 0)
                 {
-                    pawn = FindPawnByID(pawnID);
+                    pawn = FindPawnByID(savedPawnId);
                 }
 
                 if (traitDef != null)
@@ -257,6 +196,16 @@ namespace QING_Traits
         /// <param name="isForced">是否强制检查（特性刚添加时）</param>
         /// <param name="triggerSource">触发来源分类，null表示全量检查</param>
         public void Tick(bool isForced = false, ConditionCategory? triggerSource = null)
+            => TickCore(isForced, triggerSource, polling: false);
+
+        internal static bool NeedsPolling(List<ConditionCategory> categories) =>
+            categories.Contains(ConditionCategory.Continuous) ||
+            categories.Contains(ConditionCategory.Radius) ||
+            categories.Contains(ConditionCategory.GameCondition);
+
+        internal void TickPolled() => TickCore(false, null, polling: true);
+
+        private void TickCore(bool isForced, ConditionCategory? triggerSource, bool polling)
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
 
@@ -275,7 +224,6 @@ namespace QING_Traits
             using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Instance);
             QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.InstanceChecks);
             EnsureCachedContext();
-            CleanupAffectedPawns();
 
             int currentTickForTick = GenTicks.TicksGame;
 
@@ -287,6 +235,7 @@ namespace QING_Traits
 
                 // 事件驱动过滤：如果指定了触发来源，跳过不匹配的配置
                 // 修复：使用 GetAllConditionCategories() 检查所有相关类别，确保多条件配置能被正确触发
+                if (polling && !NeedsPolling(config.GetAllConditionCategories())) continue;
                 if (triggerSource.HasValue)
                 {
                     var categories = config.GetAllConditionCategories();
@@ -359,30 +308,6 @@ namespace QING_Traits
 
             lastCachedPawn = pawn;
 
-            // 预热检测器缓存（延迟初始化）
-            WarmupCheckerCache();
-        }
-
-        /// <summary>
-        /// 预热检测器缓存（按需创建）
-        /// 只在第一次需要时创建，之后复用
-        /// </summary>
-        private void WarmupCheckerCache()
-        {
-            // 检测器只在首次使用时创建，避免不必要的内存占用
-            cachedDraftChecker ??= new PawnDraftChecker();
-            cachedWeatherChecker ??= new PawnWeatherChecker();
-            cachedLightChecker ??= new PawnLightChecker();
-            cachedGameConditionChecker ??= new PawnGameConditionChecker();
-            cachedColonyTraitChecker ??= new PawnColonyTraitChecker();
-            cachedSeaChecker ??= new PawnSeaChecker();
-            cachedMountainChecker ??= new PawnMountainChecker();
-            cachedSeasonChecker ??= new PawnSeasonChecker();
-            cachedNeedChecker ??= new PawnNeedChecker();
-            cachedSickChecker ??= new PawnSickChecker();
-            cachedHediffChecker ??= new PawnHediffChecker();
-            cachedMoodChecker ??= new PawnMoodChecker();
-            cachedSpaceHabitatChecker ??= new PawnSpaceHabitatChecker();
         }
 
         /// <summary>

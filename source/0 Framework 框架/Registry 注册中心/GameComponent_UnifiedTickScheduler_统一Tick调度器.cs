@@ -54,6 +54,7 @@ namespace QING_Traits
         private struct PendingTask
         {
             public Action Action;
+            public PerfModule SampleModule;
             public int PhaseOffset;
         }
 
@@ -63,6 +64,7 @@ namespace QING_Traits
         private struct TickTask
         {
             public Action Action;
+            public PerfModule SampleModule;
             public int Interval;
             public int NextTick;
         }
@@ -91,6 +93,9 @@ namespace QING_Traits
         /// 避免同一 tick 集中爆发；传 -1（默认）时在同间隔内自动均分。
         /// </param>
         public static void Register(int intervalTicks, Action action, int phaseOffsetTicks = -1)
+            => Register(intervalTicks, action, phaseOffsetTicks, PerfModule.Count);
+
+        internal static void Register(int intervalTicks, Action action, int phaseOffsetTicks, PerfModule sampleModule)
         {
             if (intervalTicks <= 0 || action == null) return;
 
@@ -120,7 +125,7 @@ namespace QING_Traits
             int normalizedPhase = phaseOffsetTicks < 0
                 ? -1
                 : ((phaseOffsetTicks % intervalTicks) + intervalTicks) % intervalTicks;
-            list.Add(new PendingTask { Action = action, PhaseOffset = normalizedPhase });
+            list.Add(new PendingTask { Action = action, PhaseOffset = normalizedPhase, SampleModule = sampleModule });
         }
 
         #endregion
@@ -156,7 +161,7 @@ namespace QING_Traits
             // 落雷排程器：队列为空时只做一次 Count 判断就返回，正常状态下无开销。
             // 必须走这里注册，因为 BuildBuckets() 在本方法末尾把字典固化成数组，
             // 之后外部再调 Register 不会被纳入调度。
-            Register(1, GameComponent_QINGBoltStrikeManager.DoTick);
+            Register(1, GameComponent_QINGBoltStrikeManager.DoTick, -1, PerfModule.BoltTick);
 
             // === 30t 频段（0.5 秒）===
             // 语义事件总线：原先由 Qing_EventManager.GameComponentTick 每 tick 驱动，
@@ -165,7 +170,7 @@ namespace QING_Traits
             // 后者省掉了 tick 路径上 29/30 次的空方法调用。
             // 注意：该类内原本还有 IsTickInterval(250) 的缓存清理，那是全局 tick 取模，
             // 挪到 30t 频段后会变成 750t 才命中一次，因此它被拆成独立的 DoCleanupCache 注册。
-            Register(30, QING_Traits.EventBus.Qing_EventManager.DoTick);
+            Register(30, QING_Traits.EventBus.Qing_EventManager.DoTick, -1, PerfModule.EventBatch);
 
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
@@ -174,50 +179,51 @@ namespace QING_Traits
             // HediffExtension 环境缓存更新
             Register(60, GameComponent_HediffExtension.DoTick, 12);
             // ConditionChecker 的 EveryTick 检测（如有）和时段监控
-            Register(60, GameComponent_ConditionChecker.DoTick60, 24);
+            Register(60, GameComponent_ConditionChecker.DoTick60, 24, PerfModule.ConditionTick);
             // 尸体复苏延时队列（通用奖励 CorpseRise 的 corpseRiseDelayTicks &gt; 0 场景）
-            Register(60, GameComponent_QINGCorpseRiseManager.DoTick, 36);
+            Register(60, GameComponent_QINGCorpseRiseManager.DoTick, 36, PerfModule.CorpseRise);
             // 嗜读者阅读习惯（原 GameComponentTick 每 tick 取模，改由 60t 调度器精确驱动）
             Register(60, GameComponent_SDZ_Habit.DoTick, 48);
 
             // === 250t 频段（约4秒）===
             // 元气·活力光环
-            Register(250, GameComponent_YQ_元气管理器.DoTick, 0);
+            Register(250, GameComponent_YQ_元气管理器.DoTick, 47, PerfModule.Vitality);
             // 任务追踪器：原本重写 WorldComponentTick，由 World.WorldTick 每 tick 驱动，
             // 是项目里唯一「每 tick 做 O(n) 遍历」的地方，且 questRecords 只增不减
             // （RecordQuest 的 duration 是 999 天，过期分支永不成立）。
             // 记录内容是「剩余 tick 数」，按 250 步长递减与原语义完全等价。
-            Register(250, GameComponent_QuestTracker.DoTick, 83);
+            Register(250, GameComponent_QuestTracker.DoTick, 83, PerfModule.QuestTick);
             // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
-            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 166);
+            Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 166, PerfModule.EventCacheCleanup);
 
             // === 360t 频段（约6秒）===
             // 情绪辐振状态更新（原 UpdateInterval = 360）
-            Register(360, GameComponent_QXFZManager.DoTick);
+            Register(360, GameComponent_QXFZManager.DoTick, -1, PerfModule.Emotion);
 
             // === 500t 频段（约8秒）===
             // 创伤应激管理器
-            Register(500, GameComponent_CSYJManager.DoTick, 0);
+            // 错开每 500 刻的创伤检查，避免与每 tick 的落雷检查叠在整数百刻上。
+            Register(500, GameComponent_CSYJManager.DoTick, 137, PerfModule.Trauma);
             // 灵感触发器（per-config间隔内部自行判断）
-            Register(500, GameComponent_InspirationTracker.DoTick, 250);
+            Register(500, GameComponent_InspirationTracker.DoTick, 250, PerfModule.Inspiration);
 
             // === 2000t 频段（约33秒）===
             // 角色标记的惰性清理：原先重写 GameComponentTick，每 tick 做一次
             // 「now - lastCleanupTick >= 2000」的减法比较才返回，实际每 2000t 才真正剔除一次。
             // 改为按 2000t 精确调度后，tick 路径上不再有任何比较开销。
-            Register(2000, GameComponent_PawnMark.DoTick, 0);
+            Register(2000, GameComponent_PawnMark.DoTick, 317, PerfModule.PawnMarkCleanup);
             // 触类旁通经验池的惰性清理：剔除空引用 / 已销毁 Pawn / 已摘掉该特性的角色。
             // 摘特性到池子消失之间最多 33 秒的窗口（见 GameComponent_QING_CLPTManager 类注释）。
-            Register(2000, GameComponent_QING_CLPTManager.DoTick, 1000);
+            Register(2000, GameComponent_QING_CLPTManager.DoTick, 1000, PerfModule.ExperienceCleanup);
 
             // === 2500t 频段（约42秒，1游戏小时）===
             // 执念管理器
-            Register(2500, GameComponent_BJ_执念管理器.DoTick, 0);
+            Register(2500, GameComponent_BJ_执念管理器.DoTick, 709, PerfModule.ObsessionTick);
             // 条件检测器：冷却记录 / 受伤记录 / 结果缓存 的定期清理
             // 【修复】此前 DoTick2500() 从未被注册，导致下列静态字典无界增长（内存泄漏）：
             //   - ConditionCheckerBase.cooldownRecords（每次 IsInCooldown 写入）
             //   - PawnRecentlyDamagedChecker.lastDamageRecords（每次受伤写入）
-            Register(2500, GameComponent_ConditionChecker.DoTick2500, 1250);
+            Register(2500, GameComponent_ConditionChecker.DoTick2500, 1250, PerfModule.ConditionCleanup);
 
             // === 5000t 频段（约8.3游戏小时）===
             // 羁绊系统全局扫描缓存（P0性能优化：所有羁绊共享一份扫描结果，从M×N²降为N）
@@ -227,15 +233,16 @@ namespace QING_Traits
             // ClearPriority 115），由 ClearAllCaches 统一覆盖，见 BondStageState.CacheManagerImpl
 
             // === 60000t 频段（1游戏天）===
-            // 两个清理任务分别错到 20000t / 40000t，避免与 0 点的 Daily 检测挤在同一 tick。
-            Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries, 20000);
-            Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns, 40000);
+            // 事件触发冷却原本每 60000 刻落在 40000，会与多个较小周期重叠；将其错开。
+            // 两个清理任务分别位于 20000t / 40173t，与 0 点的 Daily 检测分离。
+            Register(60000, PeriodicEventCooldownUtility.CleanupExpiredEntries, 20000, PerfModule.PeriodicCooldownCleanup);
+            Register(60000, EventTriggerStateUtility.CleanupExpiredCooldowns, 40173, PerfModule.TriggerCooldownCleanup);
             // 【修复】Daily / Monthly / Quarterly 三档条件检测此前从未被注册。
             // GameComponent_ConditionChecker.DoTickDaily() 一直处于定义但无人调用的状态，
             // 导致 36 个内置检测器里 27 个 CheckFrequency.Daily 的检测器全部是死代码。
             // 该方法内部自带 60000 / 900000 / 3600000 三道间隔判断，故注册到最小公倍数
             // 频段 60000t 即可让三档各自按设计间隔触发。
-            Register(60000, GameComponent_ConditionChecker.DoTickDaily, 0);
+            Register(60000, GameComponent_ConditionChecker.DoTickDaily, 0, PerfModule.ConditionDaily);
 
             if (Qing_Mod.Settings.ShowDebugLog)
             {
@@ -292,6 +299,7 @@ namespace QING_Traits
                     tasks.Add(new TickTask
                     {
                         Action = p.Action,
+                        SampleModule = p.SampleModule,
                         Interval = interval,
                         NextTick = now + delta
                     });
@@ -324,6 +332,7 @@ namespace QING_Traits
                 PerfMonitor.Add(PerfCounter.SchedulerTasks);
                 try
                 {
+                    using var callbackSample = PerfMonitor.Measure(task.SampleModule);
                     task.Action.Invoke();
                 }
                 catch (Exception ex)

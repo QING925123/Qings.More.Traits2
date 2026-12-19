@@ -241,6 +241,7 @@
 	<QING_Perf_AvgMs>平均 ms</QING_Perf_AvgMs>
 	<QING_Perf_PeakMs>峰值 ms</QING_Perf_PeakMs>
 	<QING_Perf_AllocKiB>分配 KiB</QING_Perf_AllocKiB>
+	<QING_Perf_SelfAllocKiB>自身分配 KiB</QING_Perf_SelfAllocKiB>
 	<QING_Perf_Counters>事件与扫描计数</QING_Perf_Counters>
 	<QING_Perf_Note>总计只算最外层调用。模块含子调用，不可相加。分配量仅统计采样线程。</QING_Perf_Note>
 	<!-- 列表与空状态 -->

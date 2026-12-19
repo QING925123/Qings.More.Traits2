@@ -519,6 +519,22 @@ namespace QING_Traits
             }
         }
 
+        // 仅绘制气泡复用上限，战斗与属性面板继续通过 EnergyMax 实时计算。
+        private int renderMaxTick = -1;
+        private float renderMax;
+        internal float RenderEnergyPercentage
+        {
+            get
+            {
+                int tick = GenTicks.TicksGame;
+                if (renderMaxTick != tick)
+                {
+                    renderMax = EnergyMax;
+                    renderMaxTick = tick;
+                }
+                return renderMax > 0f ? Mathf.Min(1f, currentEnergy / renderMax) : 0f;
+            }
+        }
         /// <summary>当前护盾值</summary>
         public float Energy => currentEnergy;
         /// <summary>最大护盾值</summary>

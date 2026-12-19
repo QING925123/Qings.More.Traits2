@@ -279,23 +279,8 @@
 	<QING_Mail_TraitNotGranted>没能获得特性「{0}」，这封信已保留，可以改选其他候选或稍后再领。</QING_Mail_TraitNotGranted>
 	<QING_Mail_ConfirmDesc>确认领取后，这封信将从信箱中移除。</QING_Mail_ConfirmDesc>
 	<!-- ========== 缓存统计面板 ========== -->
-	<QING_Settings_Cache_Title>缓存统计</QING_Settings_Cache_Title>
-	<QING_Settings_Cache_RowStats>{0} 项　命中 {1}　未命中 {2}　命中率 {3}</QING_Settings_Cache_RowStats>
-	<QING_Settings_Cache_Total>总计：命中 {0}，未命中 {1}，总命中率 {2}</QING_Settings_Cache_Total>
-	<QING_Settings_Cache_Empty>缓存注册中心未注册任何缓存（初始化失败，当前以降级模式运行，请查看日志）</QING_Settings_Cache_Empty>
-	<QING_Settings_Cache_ClearAll>清空全部缓存</QING_Settings_Cache_ClearAll>
-	<QING_Settings_Cache_ClearAll_Tooltip>立即清空所有缓存的内容并重置统计。\n正常情况下无需手动点击：读档、开新档、修改设置时模组会自动清理。</QING_Settings_Cache_ClearAll_Tooltip>
-	<QING_Settings_Cache_ResetStats>重置统计</QING_Settings_Cache_ResetStats>
-	<QING_Settings_Cache_ResetStats_Tooltip>只把命中 / 未命中计数归零，不清除缓存内容。\n用于观察「从此刻开始」某段时间内的缓存表现。</QING_Settings_Cache_ResetStats_Tooltip>
-	<QING_Settings_Cache_Info>• 命中率反映缓存复用情况，命中率过低说明缓存频繁失效\n• 「状态存储型」表示该缓存只存放游戏逻辑写入的值，本就没有命中率概念\n• 条目数显示「—」表示该缓存无法统计条目数\n• 本面板为调试信息，对正常游玩没有影响</QING_Settings_Cache_Info>
 
 	<!-- ========== 缓存作用域 ========== -->
-	<QING_CacheScope_DefDerived>Def 派生</QING_CacheScope_DefDerived>
-	<QING_CacheScope_Settings>跟随设置</QING_CacheScope_Settings>
-	<QING_CacheScope_GameState>游戏状态</QING_CacheScope_GameState>
-	<QING_CacheScope_Transient>临时数据</QING_CacheScope_Transient>
 
 	<!-- ========== 缓存统计：无命中率语义的行 ========== -->
-	<QING_Settings_Cache_StateStore>{0} 项　状态存储型，不计命中率</QING_Settings_Cache_StateStore>
-	<QING_Settings_Cache_NoAccess>{0} 项　尚未访问，暂无统计</QING_Settings_Cache_NoAccess>
 </LanguageData>

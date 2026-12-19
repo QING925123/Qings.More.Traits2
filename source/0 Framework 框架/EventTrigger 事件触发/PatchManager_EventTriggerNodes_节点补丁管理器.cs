@@ -95,6 +95,11 @@ namespace QING_Traits.EventSystem
                 var nodes = GetNodes(nodeType);
                 if (nodes.Count == 0) return;
 
+                // 复活瞬间的殖民者刚被 ForceSetStateToUnspawned、尚未重新 Spawn（GenSpawn.Spawn 在
+                // Notify_Resurrected 返回之后），此刻没有任何所在地；仅 Resurrected 节点放行"无所在地"，
+                // 其余节点由触发中心统一要求身处地图或世界对象，挡住幽灵殖民者。
+                bool allowUnplaced = nodeType == QING_EventTriggerNodeType.Resurrected;
+
                 foreach (var nodeDef in nodes)
                 {
                     // 节点总开关 / 事件 key 校验
@@ -117,7 +122,7 @@ namespace QING_Traits.EventSystem
                         // 单目标异常隔离：一个 pawn 触发失败不影响其余 pawn
                         try
                         {
-                            Qing_EventTriggerCenter.TryTrigger(pawn, nodeDef.eventKey);
+                            Qing_EventTriggerCenter.TryTrigger(pawn, nodeDef.eventKey, allowUnplaced);
                         }
                         catch (Exception pawnEx)
                         {

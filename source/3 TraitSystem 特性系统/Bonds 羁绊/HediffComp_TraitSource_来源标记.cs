@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -20,22 +21,55 @@ namespace QING_Traits
         /// </summary>
         public TraitDef sourceTraitDef;
 
+        // 范围效果可由多个角色共同提供。读档后由各实例重新认领，首个来源供已有接口读取。
+        private List<(Pawn pawn, TraitDef trait)> additionalSources;
+
+        internal bool HasSource(Pawn holder, TraitDef trait) =>
+            (sourcePawn == holder && sourceTraitDef == trait) ||
+            additionalSources?.Contains((holder, trait)) == true;
+        internal void AddSource(Pawn holder, TraitDef trait)
+        {
+            if (sourcePawn == null)
+            {
+                sourcePawn = holder;
+                sourceTraitDef = trait;
+                return;
+            }
+            if (sourcePawn == holder && sourceTraitDef == trait) return;
+            additionalSources ??= [];
+            if (!additionalSources.Contains((holder, trait)))
+                additionalSources.Add((holder, trait));
+        }
+
+        // 仅在成功释放最后一个来源时允许调用方删除 Hediff。
+        internal bool ReleaseSource(Pawn holder, TraitDef trait)
+        {
+            if (sourcePawn != holder || sourceTraitDef != trait)
+            {
+                additionalSources?.Remove((holder, trait));
+                return false;
+            }
+
+            if (additionalSources == null || additionalSources.Count == 0) return true;
+            int last = additionalSources.Count - 1;
+            (sourcePawn, sourceTraitDef) = additionalSources[last];
+            additionalSources.RemoveAt(last);
+            return false;
+        }
+
         public override void CompExposeData()
         {
             base.CompExposeData();
-            
-            // 保存前检查引用的有效性
+            // 保存时过滤失效引用，保留正在商队或运输容器中的来源。
             if (Scribe.mode == LoadSaveMode.Saving)
             {
-                // 只保存仍然有效的 Pawn 引用
-                if (sourcePawn == null || sourcePawn.Destroyed || sourcePawn.Dead || sourcePawn.Map == null)
-                {
-                    // 如果引用无效，不保存
-                    sourcePawn = null;
-                }
+                Pawn savedSource = sourcePawn is { Destroyed: false, Dead: false } ? sourcePawn : null;
+                Scribe_References.Look(ref savedSource, "sourcePawn");
             }
-            
-            Scribe_References.Look(ref sourcePawn, "sourcePawn");
+            else
+            {
+                Scribe_References.Look(ref sourcePawn, "sourcePawn");
+            }
             Scribe_Defs.Look(ref sourceTraitDef, "sourceTraitDef");
         }
 

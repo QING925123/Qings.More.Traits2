@@ -34,12 +34,6 @@ namespace QING_Traits
         private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef
             = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
 
-        /// <summary>上次检查是否有护盾的游戏刻</summary>
-        private static int lastShieldCheckTick = -1;
-
-        /// <summary>是否有任何Pawn拥有护盾</summary>
-        private static bool hasAnyShield = false;
-
         /// <summary>护盾渲染距离阈值（平方）</summary>
         private const float RenderDistanceSquared = 2500f;
 
@@ -53,12 +47,7 @@ namespace QING_Traits
         /// <summary>后缀补丁：在Pawn渲染后绘制护盾泡泡</summary>
         public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
         {
-            // 首先检查是否有任何Pawn拥有护盾
-            if (!HasAnyShield())
-            {
-                return;
-            }
-
+            using var sample = PerfMonitor.Measure(PerfModule.ShieldRender);
             // 获取pawn对象（强类型 FieldRef 委托访问，避免每帧 FieldInfo.GetValue 装箱与反射开销）
             Pawn pawn = PawnRef(__instance);
             if (pawn == null || pawn.Dead || !pawn.Spawned)
@@ -66,20 +55,12 @@ namespace QING_Traits
                 return;
             }
 
-            // 检查距离，太远不渲染
-            float distance = (pawn.Position.ToVector3() - Find.Camera.transform.position).MagnitudeHorizontalSquared();
-            if (distance > RenderDistanceSquared)
-            {
-                return;
-            }
-
-            // 查找护盾Hediff（按 Pawn 缓存引用，仅在 Hediff 增删时失效）
+            // 按 Pawn 缓存命中和未命中，远征地图无需依赖基地的护盾状态。
             Hediff_Shield shieldHediff = ShieldRenderCache.GetOrFind(pawn);
-            if (shieldHediff == null)
-            {
-                return;
-            }
+            if (shieldHediff == null) return;
 
+            float distance = (pawn.Position.ToVector3() - Find.Camera.transform.position).MagnitudeHorizontalSquared();
+            if (distance > RenderDistanceSquared) return;
             // 如果有护盾且护盾值大于0且不在冷却中，绘制护盾泡泡
             if (shieldHediff.Energy > 0f && !shieldHediff.IsShieldInCooldown)
             {
@@ -89,46 +70,6 @@ namespace QING_Traits
                     DrawShieldBubble(drawLoc, shieldHediff);
                 }
             }
-        }
-
-        /// <summary>
-        /// 检查是否有任何Pawn拥有护盾
-        /// </summary>
-        /// <returns>是否有任何Pawn拥有护盾</returns>
-        private static bool HasAnyShield()
-        {
-            // 每600刻（10秒）检查一次
-            if (GenTicks.TicksGame < lastShieldCheckTick + 600 && lastShieldCheckTick != -1)
-            {
-                return hasAnyShield;
-            }
-
-            lastShieldCheckTick = GenTicks.TicksGame;
-            hasAnyShield = false;
-
-            // 检查所有殖民地中的殖民者
-            foreach (Map map in Find.Maps)
-            {
-                if (!map.IsPlayerHome)
-                    continue;
-
-                foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
-                {
-                    if (pawn?.health?.hediffSet != null)
-                    {
-                        foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
-                        {
-                            if (hediff is Hediff_Shield shield && shield.Energy > 0f && !shield.IsShieldInCooldown)
-                            {
-                                hasAnyShield = true;
-                                return true;
-                            }
-                        }
-                    }
-                }
-            }
-
-            return hasAnyShield;
         }
 
         /// <summary>
@@ -192,7 +133,7 @@ namespace QING_Traits
             Vector3 position = drawLoc + new Vector3(0f, 0.2f, 0f);
 
             // 根据护盾值计算缩放比例
-            float energyPercentage = shield.EnergyPercentage;
+            float energyPercentage = shield.RenderEnergyPercentage;
 
             // 使用缓存的动画参数
             float scale = (1.2f + energyPercentage * 0.3f) * cachedPulse;

@@ -94,7 +94,7 @@ namespace QING_Traits
         /// <summary>
         /// 缓存所有配置中定义的自管理组件类型
         /// </summary>
-        private static HashSet<Type> allSelfManagedTypes;
+        private static readonly HashSet<Type> allSelfManagedTypes = [];
 
         /// <summary>
         /// 上次更新时间戳
@@ -128,8 +128,7 @@ namespace QING_Traits
         public static HashSet<Type> GetAllSelfManagedTypes()
         {
             // 检查缓存是否过期
-            if (allSelfManagedTypes != null && 
-                GenTicks.TicksGame - lastCacheTick < CACHE_VALID_TICKS)
+            if (GenTicks.TicksGame - lastCacheTick < CACHE_VALID_TICKS)
             {
                 return allSelfManagedTypes;
             }
@@ -152,7 +151,7 @@ namespace QING_Traits
         /// </summary>
         private static void RebuildCache()
         {
-            allSelfManagedTypes = [];
+            allSelfManagedTypes.Clear();
 
             // 收集所有配置 Def 中的类型
             var configDefs = DefDatabase<SelfManagedHediffConfigDef>.AllDefs;

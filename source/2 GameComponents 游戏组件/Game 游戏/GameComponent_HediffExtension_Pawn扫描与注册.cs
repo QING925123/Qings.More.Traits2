@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using RimWorld;
 using Verse;
 
@@ -12,7 +10,6 @@ namespace QING_Traits
         /// <summary>
         /// 注册单个新Spawn的Pawn（事件驱动入口）
         /// 由 Patch_事件监听器 的 SpawnSetup Postfix 调用
-        /// 替代原来每60Tick全量扫描 DetectAndRegisterNewPawns
         /// </summary>
         public static void RegisterSinglePawn(Pawn pawn)
         {
@@ -20,9 +17,12 @@ namespace QING_Traits
 
             var mgr = GetManager();
             if (mgr == null) return;
-
-            // 已注册则跳过
-            if (mgr.runtimeInstancesIndex.TryGetValue(pawn, out _)) return;
+            bool ready = Current.ProgramState == ProgramState.Playing && mgr.eventBuckets != null;
+            if (ready && mgr.runtimeInstancesIndex.TryGetValue(pawn, out _))
+            {
+                mgr.UpdatePawn(pawn);
+                return;
+            }
 
             // 1. 特性消息检查（仅玩家阵营）
             if (pawn.Faction == Faction.OfPlayer)
@@ -37,120 +37,58 @@ namespace QING_Traits
                 }
             }
 
-            // 2. 跳过无特性Pawn
-            if (pawn.story.traits.allTraits.Count == 0) return;
+            // 保留开局特性消息，但要等交叉引用和事件桶就绪后再应用健康状态。
+            if (!ready || pawn.story.traits.allTraits.Count == 0) return;
 
-            // 3. 注册并处理健康状态
-            mgr.CachePawn(pawn);
-
-            // 4. 立即触发强制检查
-            if (mgr.runtimeInstancesIndex.TryGetValue(pawn, out var newInstancesSet))
-            {
-                foreach (var inst in newInstancesSet)
-                    inst?.Tick(true);
-            }
-
-            // 5. 清理孤儿技能
+            mgr.UpdatePawn(pawn);
             TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
         }
 
-        /// <summary>
-        /// 检测并注册新Spawn的Pawn（保留兼容性，供 RescanAllPawns 等场景使用）
-        /// v3.0后仅用于初始化阶段的全量扫描（FinalizeInit/LoadedGame）
-        /// 正常运行时由 RegisterSinglePawn(事件驱动) 替代
-        ///
-        /// 注：原 ScanUnregisteredWorldPawns 兜底扫描已移除。
-        ///     全局离图冻结闸门（PawnSafetyUtility.IsMountActive）生效后，
-        ///     不在任何地图上的角色（商队/世界Pawn）一律不挂载，
-        ///     回图时由 SpawnSetup 事件触发 RegisterSinglePawn 正常挂载。
-        /// </summary>
-        private void DetectAndRegisterNewPawns()
-        {
-            if (Current.ProgramState != ProgramState.Playing) return;
-
-            var maps = Find.Maps;
-            if (maps == null) return;
-
-            foreach (var map in maps)
-            {
-                if (map?.mapPawns == null) continue;
-
-                var allPawns = map.mapPawns.AllPawnsSpawned;
-                if (allPawns == null) continue;
-
-                foreach (var pawn in allPawns)
-                {
-                    if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.story?.traits == null)
-                        continue;
-
-                    bool alreadyRegistered = runtimeInstancesIndex.TryGetValue(pawn, out _);
-
-                    if (!alreadyRegistered)
-                    {
-                        if (pawn.Faction == Faction.OfPlayer)
-                        {
-                            try { Qing_MessagePatcher.CheckTraitMessages(pawn); }
-                            catch (Exception ex) { LogUtil.Error($"Message check error: {ex}"); }
-                        }
-
-                        if (pawn.story.traits.allTraits.Count == 0) continue;
-
-                        CachePawn(pawn);
-
-                        if (runtimeInstancesIndex.TryGetValue(pawn, out var newInstancesSet))
-                        {
-                            foreach (var inst in newInstancesSet)
-                                inst?.Tick(true);
-                        }
-
-                        TraitAbilityUtility.CleanupOrphanedAbilities(pawn);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// 重新扫描所有角色
-        /// </summary>
+        /// <summary>保留存档中的运行实例，按当前有效特性补齐缺项，最后一次性重建事件桶。</summary>
         public void RescanAllPawns()
         {
-            RuntimeInstances?.Clear();
-            runtimeInstancesIndex = new ConditionalWeakTable<Pawn, HashSet<TraitHediffRuntimeInstance>>();
-
             if (Current.ProgramState != ProgramState.Playing) return;
 
-            var maps = Find.Maps;
-            if (maps != null)
+            eventBuckets = null;
+            runtimeInstancesIndex = new();
+            var seen = new HashSet<(Pawn, TraitDef)>();
+            runtimeInstances.RemoveAll(instance =>
             {
-                foreach (var map in maps)
-                {
-                    if (map?.mapPawns == null) continue;
+                Pawn holder = instance?.pawn;
+                TraitDef def = instance?.traitDef;
+                if (holder == null || holder.Dead || holder.Destroyed || def == null ||
+                    holder.story?.traits?.HasTrait(def) != true ||
+                    def.GetModExtension<TraitHediffExtension>() is not { hediffApplications.Count: > 0 } extension ||
+                    !seen.Add((holder, def)))
+                    return true;
 
-                    var allPawns = map.mapPawns.AllPawnsSpawned;
-                    if (allPawns == null) continue;
+                instance.extension = extension;
+                runtimeInstancesIndex.GetValue(holder, static _ => []).Add(instance);
+                return false;
+            });
 
-                    foreach (var pawn in allPawns)
-                        CachePawn(pawn);
-                }
+            foreach (Map map in Find.Maps)
+            {
+                var spawned = map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < spawned.Count; i++)
+                    CachePawn(spawned[i]);
             }
 
-            if (Find.WorldPawns != null && Find.WorldPawns.AllPawnsAliveOrDead != null)
+            if (Find.WorldPawns != null)
             {
-                foreach (var worldPawn in Find.WorldPawns.AllPawnsAliveOrDead)
-                {
-                    if (worldPawn == null || worldPawn.Dead || worldPawn.Destroyed) continue;
-                    if (worldPawn.Spawned) continue;
-                    CachePawn(worldPawn);
-                }
+                foreach (var worldPawn in Find.WorldPawns.AllPawnsAlive)
+                    if (!worldPawn.Spawned && !worldPawn.Destroyed)
+                        CachePawn(worldPawn);
             }
-
             RebuildEventBuckets();
         }
 
         /// <summary>
         /// 缓存单个角色的特性健康状态
         /// </summary>
-        public void CachePawn(Pawn pawn)
+        public void CachePawn(Pawn pawn) => CachePawn(pawn, activateStatic: true);
+
+        private void CachePawn(Pawn pawn, bool activateStatic)
         {
             if (pawn?.story?.traits == null) return;
 
@@ -187,7 +125,10 @@ namespace QING_Traits
                     var pawnInstances = runtimeInstancesIndex.GetValue(pawn, _ => []);
                     pawnInstances.Add(newInstance);
 
-                    RegisterToEventBuckets(newInstance);
+                    if (activateStatic)
+                        RegisterToEventBuckets(newInstance);
+                    else
+                        IndexInstance(newInstance);
                 }
             }
         }

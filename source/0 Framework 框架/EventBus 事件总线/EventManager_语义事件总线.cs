@@ -153,11 +153,15 @@ namespace QING_Traits.EventBus
             switch (gameEvent)
             {
                 case TraitAddedEvent added:
+                    MapTraitCache.Invalidate(added.Pawn?.Map);
+                    PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(added.Pawn);
                     if (added.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
                         ThoughtWorker_Reiatsu.Invalidate(added.Pawn?.Map);
                     GameComponent_HediffExtension.MarkAbilityDirty(added.Pawn);
                     break;
                 case TraitRemovedEvent removed:
+                    MapTraitCache.Invalidate(removed.Pawn?.Map);
+                    PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(removed.Pawn);
                     if (removed.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
                         ThoughtWorker_Reiatsu.Invalidate(removed.Pawn?.Map);
                     GameComponent_HediffExtension.MarkAbilityDirty(removed.Pawn);
@@ -166,7 +170,11 @@ namespace QING_Traits.EventBus
                     ThoughtWorker_Reiatsu.Invalidate(spawned.Map);
                     GameComponent_HediffExtension.MarkAbilityDirty(spawned.Pawn);
                     break;
+                case PawnKilledEvent:
+                    MapTraitCache.RosterChanged();
+                    break;
                 case PawnResurrectedEvent revived:
+                    MapTraitCache.RosterChanged();
                     ThoughtWorker_Reiatsu.Invalidate(revived.Pawn?.Map);
                     GameComponent_HediffExtension.MarkAbilityDirty(revived.Pawn);
                     break;
@@ -435,7 +443,7 @@ namespace QING_Traits.EventBus
         /// <summary>
         /// 检查事件是否应该处理
         ///
-        /// 语义与旧实现完全一致：同一去重键在滚动 600 刻窗口内只放行一次。
+        /// 同一特性的反向操作立即结束前一次去重窗口，保留同批次内的增删顺序。
         /// 变化只在清理方式——写入时顺手记进过期队列，清理改由 CleanupCache 增量完成；
         /// 条数超阈值时**不再**当场全表清理（那会在大型战斗里退化成 O(n²)），只留一条节流告警。
         /// </summary>
@@ -445,7 +453,11 @@ namespace QING_Traits.EventBus
         {
             int currentTick = Find.TickManager.TicksGame;
 
-            // 检查缓存
+            // 必须在入队前处理。批次执行时再清除会误删后续操作的去重记录。
+            if (eventKey.Kind == EventKey.KindTraitAdded)
+                eventCache.Remove(new EventKey(EventKey.KindTraitRemoved, eventKey.A, eventKey.B));
+            else if (eventKey.Kind == EventKey.KindTraitRemoved)
+                eventCache.Remove(new EventKey(EventKey.KindTraitAdded, eventKey.A, eventKey.B));
             if (eventCache.TryGetValue(eventKey, out int lastProcessTick))
             {
                 if (currentTick - lastProcessTick < cacheExpiry)
@@ -676,16 +688,6 @@ namespace QING_Traits.EventBus
         {
             if (gameEvent is TraitRemovedEvent e)
             {
-                // 关键修复：清除对应 TraitAdded 事件的去重缓存
-                // 问题根因：Qing_EventCacheManager 的去重机制会在600tick（10秒）内将相同键的事件视为重复
-                // 当用户短时间内 移除→重新添加 同一特性时，TraitAddedEvent 的去重键完全相同
-                // 导致第二次添加的事件被 ShouldProcessEvent 直接返回 false（当作重复事件丢弃）
-                // 结果：健康状态、技能等都不会被赋予，必须存档载入后缓存清空才能恢复
-                //
-                // 修复方式：在移除特性时主动清除该 Pawn+TraitDef 组合的 TraitAdded 缓存记录
-                var addedCacheKey = new EventKey(EventKey.KindTraitAdded, e.Pawn?.ThingID, e.Trait?.def?.defName);
-                Qing_EventManager.Instance?.InvalidateEventCache(addedCacheKey);
-
                 // 处理特性移除逻辑
                 TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
                 TraitHediffUtility.OnTraitRemoved(e.Pawn, e.Trait);

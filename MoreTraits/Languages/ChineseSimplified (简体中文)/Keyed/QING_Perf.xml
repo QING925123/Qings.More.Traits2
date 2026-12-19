@@ -14,6 +14,34 @@
   <QING_Perf_Reader>读书进度</QING_Perf_Reader>
   <QING_Perf_ReiatsuIndex>灵压索引</QING_Perf_ReiatsuIndex>
   <QING_Perf_AbilityDirty>能力脏标记重检</QING_Perf_AbilityDirty>
+  <QING_Perf_BoltTick>落雷调度</QING_Perf_BoltTick>
+  <QING_Perf_EventBatch>事件批处理</QING_Perf_EventBatch>
+  <QING_Perf_ConditionTick>定期条件检测</QING_Perf_ConditionTick>
+  <QING_Perf_CorpseRise>尸体复苏</QING_Perf_CorpseRise>
+  <QING_Perf_Vitality>元气光环</QING_Perf_Vitality>
+  <QING_Perf_QuestTick>任务追踪</QING_Perf_QuestTick>
+  <QING_Perf_EventCacheCleanup>事件缓存清理</QING_Perf_EventCacheCleanup>
+  <QING_Perf_Emotion>情绪辐振</QING_Perf_Emotion>
+  <QING_Perf_Trauma>创伤应激</QING_Perf_Trauma>
+  <QING_Perf_Inspiration>灵感追踪</QING_Perf_Inspiration>
+  <QING_Perf_PawnMarkCleanup>角色标记清理</QING_Perf_PawnMarkCleanup>
+  <QING_Perf_ExperienceCleanup>经验池清理</QING_Perf_ExperienceCleanup>
+  <QING_Perf_ObsessionTick>执念维护</QING_Perf_ObsessionTick>
+  <QING_Perf_ConditionCleanup>条件缓存清理</QING_Perf_ConditionCleanup>
+  <QING_Perf_BondScan>羁绊全局扫描</QING_Perf_BondScan>
+  <QING_Perf_PeriodicCooldownCleanup>周期事件冷却清理</QING_Perf_PeriodicCooldownCleanup>
+  <QING_Perf_TriggerCooldownCleanup>触发器冷却清理</QING_Perf_TriggerCooldownCleanup>
+  <QING_Perf_ConditionDaily>每日条件检测</QING_Perf_ConditionDaily>
+  <QING_Perf_TraitPeers>同类同伴心情</QING_Perf_TraitPeers>
+  <QING_Perf_XuTianMood>虚天同契心情</QING_Perf_XuTianMood>
+  <QING_Perf_AuraConnections>光环视觉连线</QING_Perf_AuraConnections>
+  <QING_Perf_ObsessionQuery>执念目标查询</QING_Perf_ObsessionQuery>
+  <QING_Perf_ObsessionDiscovery>执念全局发现</QING_Perf_ObsessionDiscovery>
+  <QING_Perf_ShieldRender>护盾渲染</QING_Perf_ShieldRender>
+  <QING_Perf_AbilitySnapshot>能力校验名单</QING_Perf_AbilitySnapshot>
+  <QING_Perf_AbilityCleanup>孤儿能力清理</QING_Perf_AbilityCleanup>
+  <QING_Perf_HediffApply>特性状态应用</QING_Perf_HediffApply>
+  <QING_Perf_HediffRemove>特性状态移除</QING_Perf_HediffRemove>
   <QING_Perf_TargetCleanup>范围目标清理</QING_Perf_TargetCleanup>
   <QING_Perf_InstanceChecks>实例检查次数</QING_Perf_InstanceChecks>
   <QING_Perf_RadiusCandidates>范围候选数</QING_Perf_RadiusCandidates>
@@ -43,7 +71,7 @@
   <QING_Perf_CacheMisses>缓存未命中</QING_Perf_CacheMisses>
   <QING_Perf_ReportTitle>青的更多特性 2 — 仅统计采样线程。汇总只计最外层调用；各模块含子调用，自身耗时已扣除直接子调用。</QING_Perf_ReportTitle>
   <QING_Perf_ReportColumns>游戏刻&#9;累计耗时 (ms)&#9;单次峰值 (ms)&#9;分配 (B)&#9;每千刻耗时 (ms)&#9;每千刻分配 (B)</QING_Perf_ReportColumns>
-  <QING_Perf_ReportModules>模块&#9;调用次数&#9;累计 (ms)&#9;自身 (ms)&#9;平均 (ms)&#9;P95 (ms)&#9;峰值 (ms)&#9;峰值游戏刻&#9;分配 (B)</QING_Perf_ReportModules>
+  <QING_Perf_ReportModules>模块&#9;调用次数&#9;累计 (ms)&#9;自身 (ms)&#9;平均 (ms)&#9;P95 (ms)&#9;峰值 (ms)&#9;峰值游戏刻&#9;分配 (B)&#9;自身分配 (B)</QING_Perf_ReportModules>
   <QING_Perf_ReportCaches>全部已注册缓存（含统计开关）</QING_Perf_ReportCaches>
   <QING_Perf_Sub_Sampler>总览</QING_Perf_Sub_Sampler>
   <QING_Perf_Sub_Modules>模块</QING_Perf_Sub_Modules>

@@ -13,53 +13,39 @@ namespace QING_Traits
         /// </summary>
         private void ApplyToPawn(Pawn target, HediffApplicationConfig config, bool isForced = false)
         {
-            if (config.hediffDef == null || !IsValidTarget(target, config, isForced)) return;
+            if (target?.health?.hediffSet == null || config.hediffDef == null ||
+                !IsValidTarget(target, config, isForced)) return;
 
-            if (target?.health?.hediffSet == null) return;
+            ApplyValidated(target, config, target.SafeGetFirstHediffOfDef(config.hediffDef));
+        }
 
-            BodyPartRecord part = GetTargetBodyPart(target, config);
-
-            if (target.SafeHasHediff(config.hediffDef))
+        // 范围扫描已完成阵营、年龄、距离等判断。只有实际挂载或认领成功才记录目标。
+        private bool ApplyValidated(Pawn target, HediffApplicationConfig config, Hediff existing)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.HediffApply);
+            if (target.health?.hediffSet == null) return false;
+            if (existing != null)
             {
-                var existing = target.SafeGetFirstHediffOfDef(config.hediffDef);
-                var sourceComp = existing?.TryGetComp<HediffComp_TraitSource>();
-
-                if (sourceComp != null)
+                if (config.IsRadiusEffect && existing is HediffWithComps shared)
                 {
-                    bool isSourceValid = sourceComp.sourcePawn != null
-                        && !sourceComp.sourcePawn.Dead
-                        && !sourceComp.sourcePawn.Destroyed;
-
-                    if (isSourceValid)
-                        return;
-
-                    target.health.RemoveHediff(existing);
+                    AttachSource(shared, target, config);
+                    return true;
                 }
-                else
-                {
-                    bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
-                    if (isSelfManaged)
-                        return;
 
-                    target.health.RemoveHediff(existing);
-                }
+                var source = existing.TryGetComp<HediffComp_TraitSource>();
+                if (source?.sourcePawn is { Dead: false, Destroyed: false } ||
+                    (source == null && IsSelfManagedHediff(config.hediffDef)))
+                    return false;
+
+                target.health.RemoveHediff(existing);
             }
 
-            var hediff = HediffMaker.MakeHediff(config.hediffDef, target, part);
-            if (hediff == null) return;
+            var hediff = HediffMaker.MakeHediff(config.hediffDef, target, GetTargetBodyPart(target, config));
+            if (hediff == null) return false;
 
             if (hediff is HediffWithComps hwc)
             {
                 hwc.comps ??= [];
-
-                var sourceComp = hwc.TryGetComp<HediffComp_TraitSource>();
-                if (sourceComp == null)
-                {
-                    sourceComp = new HediffComp_TraitSource { parent = hwc };
-                    hwc.comps.Add(sourceComp);
-                }
-                sourceComp.sourcePawn = pawn;
-                sourceComp.sourceTraitDef = traitDef;
 
                 // 设置持续时间
                 if (config.durationTicks > 0)
@@ -85,38 +71,14 @@ namespace QING_Traits
                     // 设置消失时间（每次应用时重置）
                     disappearsComp.ticksToDisappear = config.hediffAutoDisappearTicks;
                 }
-
-                // 如果配置了效果半径或影响盟友/敌人，添加视觉效果组件
-                // 注意：视觉效果组件应该添加到特性拥有者身上，而不是目标身上
-                if (target == pawn && (config.effectRadius > 0f || config.affectAllies || config.affectEnemies || config.affectEveryone))
-                {
-                    var visualComp = hwc.TryGetComp<HediffComp_TraitDraftVisualEffect>();
-                    if (visualComp == null)
-                    {
-                        var visualProps = new HediffCompProperties_TraitDraftVisualEffect
-                        {
-                            effectRadius = config.effectRadius,
-                            affectAllies = config.affectAllies,
-                            affectEnemies = config.affectEnemies,
-                            affectEveryone = config.affectEveryone,
-                            affectAnimals = config.affectAnimals,
-                            onlyWhenDrafted = config.onlyWhenDrafted,
-                            drawConnectionLines = config.drawConnectionLines
-                        };
-                        visualComp = new HediffComp_TraitDraftVisualEffect { parent = hwc, props = visualProps };
-                        hwc.comps.Add(visualComp);
-                    }
-
-                    // 初始化地图组件（用于绘制范围圈）
-                    if (pawn.Map != null)
-                    {
-                        TraitDraftVisualDrawer.GetOrCreate(pawn.Map);
-                    }
-                }
+                if (!config.IsRadiusEffect)
+                    AttachSource(hwc, target, config);
             }
 
             target.health.AddHediff(hediff);
-
+            if (!target.health.hediffSet.hediffs.Contains(hediff)) return false;
+            if (config.IsRadiusEffect && hediff is HediffWithComps added)
+                AttachSource(added, target, config);
             // 检查是否配置了只赋予一次
             if (config.applyOnce)
             {
@@ -125,6 +87,39 @@ namespace QING_Traits
 
             // 显示自定义消息
             ShowHediffAddedMessage(target, config);
+            return true;
+        }
+
+        private void AttachSource(HediffWithComps hediff, Pawn target, HediffApplicationConfig config)
+        {
+            hediff.comps ??= [];
+            var source = hediff.TryGetComp<HediffComp_TraitSource>();
+            if (source == null)
+            {
+                source = new HediffComp_TraitSource { parent = hediff };
+                hediff.comps.Add(source);
+            }
+            source.AddSource(pawn, traitDef);
+
+            // 动态组件不会由原版 InitializeComps 恢复。读档重扫时也要给实际施放者补回视觉组件。
+            if (target != pawn || config.effectRadius <= 0f) return;
+            var visual = hediff.TryGetComp<HediffComp_TraitDraftVisualEffect>();
+            if (visual == null)
+            {
+                var props = new HediffCompProperties_TraitDraftVisualEffect
+                {
+                    effectRadius = config.effectRadius,
+                    affectAllies = config.affectAllies,
+                    affectEnemies = config.affectEnemies,
+                    affectEveryone = config.affectEveryone,
+                    affectAnimals = config.affectAnimals,
+                    onlyWhenDrafted = config.onlyWhenDrafted,
+                    drawConnectionLines = config.drawConnectionLines
+                };
+                visual = new HediffComp_TraitDraftVisualEffect { parent = hediff, props = props };
+                hediff.comps.Add(visual);
+            }
+            visual.Activate();
         }
 
         /// <summary>
@@ -153,71 +148,62 @@ namespace QING_Traits
             Messages.Message(config.customHediffAddedMessage.Translate(target.Named("PAWN")), target, MessageTypeDefOf.NeutralEvent);
         }
 
-        /// <summary>
-        /// 应用范围/地图全域效果
-        /// </summary>
+        private HashSet<Pawn> candidateBuffer;
+
         private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false, bool isForced = false)
         {
-            // 检查地图是否可用
-            if (pawn.Map == null) return;
+            Map map = pawn.Map;
+            if (map == null) return;
 
-            using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Radius);
-            bool wholeMap = config.affectWholeMap;
-            float radius = wholeMap ? 0f : config.effectRadius;
-            float radiusSquared = radius * radius;
-
-            // ✅ 性能优化：直接遍历AllPawnsSpawned缓存的List，避免ToList()造成的内存分配
-            var allPawns = pawn.Map.mapPawns.AllPawnsSpawned;
-            // 在过滤前一次性记录候选规模，避免逐目标采样。
-            QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusCandidates, allPawns.Count);
-
-            // 判断是否使用自动消失模式
-            bool useAutoDisappear = config.hediffAutoDisappearTicks > 0;
-            var affectedSet = GetAffectedPawnsSet(config.hediffDef);
-
-            foreach (var target in allPawns)
+            using var sample = PerfMonitor.Measure(PerfModule.Radius);
+            IReadOnlyList<Pawn> candidates = map.mapPawns.AllPawnsSpawned;
+            if (config.onlyOwnedMechanoids)
             {
-                // 检查目标是否仍然有效（可能在之前的迭代中死亡）
-                if (target == null || target.Dead || !target.Spawned || target.Map != pawn.Map) continue;
-
-                if (!wholeMap && DistanceSquared(target.Position, pawn.Position) > radiusSquared) continue;
-
-                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusValid);
-                if (!IsValidTarget(target, config, isForced)) continue;
-
-                if (!affectedSet.Contains(target))
-                {
-                    ApplyToPawn(target, config, isForced);
-                    affectedSet.Add(target);
-                }
-                else if (useAutoDisappear)
-                {
-                    // 在自动消失模式下，如果目标仍在范围内，刷新消失时间
-                    RefreshDisappearTime(target, config);
-                }
+                // OverseenPawns 包含断开控制但仍保留监督关系的机械体。
+                if (ModsConfig.BiotechActive && pawn.mechanitor != null)
+                    candidates = pawn.mechanitor.OverseenPawns;
             }
-
-            // 移出范围/失效目标直接从已影响集合里找，不再对全图每个目标做字典+集合双重查找。
-            if (isSelfManaged || useAutoDisappear || affectedSet.Count == 0) return;
-
-            List<Pawn>? toRemove = null;
-            foreach (Pawn affected in affectedSet)
+            else if (config.onlyGiveToSlaves)
             {
-                if (affected == null || affected.Dead || !affected.Spawned || affected.Map != pawn.Map ||
-                    (!wholeMap && DistanceSquared(affected.Position, pawn.Position) > radiusSquared) ||
-                    !IsValidTarget(affected, config, isForced))
-                {
-                    (toRemove ??= []).Add(affected);
-                }
+                candidates = map.mapPawns.SlavesOfColonySpawned;
             }
+            PerfMonitor.Add(PerfCounter.RadiusCandidates, candidates.Count);
 
-            if (toRemove == null) return;
-            for (int i = 0; i < toRemove.Count; i++)
+            float radiusSquared = config.effectRadius * config.effectRadius;
+            var affected = GetAffectedPawnsSet(config.hediffDef);
+            // 回调可能重入，使用期间把缓冲从实例上摘下。
+            var valid = candidateBuffer ?? [];
+            candidateBuffer = null;
+            try
             {
-                Pawn affected = toRemove[i];
-                if (affected != null) RemoveHediffFromPawn(affected, config.hediffDef);
-                affectedSet.Remove(affected);
-                QING_Traits.PerfMonitor.Add(QING_Traits.PerfCounter.RadiusRemoved);
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    Pawn target = candidates[i];
+                    if (target == null || target.Dead || !target.Spawned || target.Map != map) continue;
+                    if (!config.affectWholeMap && DistanceSquared(target.Position, pawn.Position) > radiusSquared) continue;
+                    PerfMonitor.Add(PerfCounter.RadiusValid);
+                    if (!IsValidTarget(target, config, isForced)) continue;
+
+                    // 状态可能被外部移除后由另一施放者重建，此时旧集合仍含目标，须重新认领。
+                    var existing = target.SafeGetFirstHediffOfDef(config.hediffDef);
+                    if (existing == null || existing.TryGetComp<HediffComp_TraitSource>()?.HasSource(pawn, traitDef) != true)
+                    {
+                        if (!ApplyValidated(target, config, existing)) continue;
+                    }
+                    else if (config.hediffAutoDisappearTicks > 0)
+                    {
+                        RefreshDisappearTime(target, config);
+                    }
+                    valid.Add(target);
+                    affected.Add(target);
+                }
+
+                CleanupAffectedPawns(config, isSelfManaged || config.hediffAutoDisappearTicks > 0 ? null : valid);
+            }
+            finally
+            {
+                valid.Clear();
+                candidateBuffer = valid;
             }
         }
 

@@ -217,15 +217,20 @@ namespace QING_Traits
                     return true;
                 }
 
-                // 同一件物品的多次刷新（读档、重新生成）只报告一次，防止日志被灌满；
-                // 之后再次出现不同数量的异常也不会再报，这是刻意为之的取舍：
-                // 诊断的价值在于「告诉我们确实发生了」，而不在于记录每一次发生。
+                bool abnormalCount = __instance.stackCount > 1;
+                bool abnormalLimit = __instance.def.stackLimit != 1;
+                if (!abnormalCount && !abnormalLimit)
+                {
+                    return true;
+                }
+
+                // 正常实例不能占用诊断名额，否则之后真正出现异常时会被静默跳过。
                 if (!ReportedStackAnomalies.Add(defName))
                 {
                     return true;
                 }
 
-                if (__instance.stackCount > 1)
+                if (abnormalCount)
                 {
                     // 注意：此处必须输出英文格式的标识信息，方便玩家复制粘贴给我们排查。
                     // 这里刻意不使用 Translate() —— 这是面向开发者的诊断信息，

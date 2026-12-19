@@ -49,12 +49,13 @@ namespace QING_Traits
         {
             private static void Postfix(Thing __instance, Map map)
             {
-                if (__instance is not Pawn pawn || __instance.Faction != Faction.OfPlayer) return;
+                if (__instance is not Pawn pawn) return;
+                MapTraitCache.RosterChanged();
+                if (pawn.Faction != Faction.OfPlayer) return;
 
                 try
                 {
                     GameComponent_HediffExtension.RegisterSinglePawn(pawn);
-                    GameComponent_HediffExtension.OnPawnMapChanged(pawn);
                     GameComponent_TraitWorkerTicker.ReevaluateActiveStatus(pawn);
                 }
                 catch (System.Exception ex)
@@ -70,7 +71,9 @@ namespace QING_Traits
         {
             private static void Postfix(Thing __instance, DestroyMode mode = DestroyMode.Vanish)
             {
-                if (__instance is not Pawn pawn || __instance.Faction != Faction.OfPlayer) return;
+                if (__instance is not Pawn pawn) return;
+                MapTraitCache.RosterChanged();
+                if (pawn.Faction != Faction.OfPlayer) return;
 
                 try
                 {

@@ -534,8 +534,8 @@ namespace QING_Traits
         /// </summary>
         public override void ExposeData()
         {
+            // Building_Enterable 已保存 innerContainer 与 selectedPawn，不能再次深存容器。
             base.ExposeData();
-            Scribe_Deep.Look(ref innerContainer, "innerContainer", this);
             Scribe_Values.Look(ref isProcessing, "isProcessing", false);
             Scribe_Values.Look(ref ticksRemaining, "ticksRemaining", -1);
             Scribe_Values.Look(ref totalTicksNeeded, "totalTicksNeeded", 1000);

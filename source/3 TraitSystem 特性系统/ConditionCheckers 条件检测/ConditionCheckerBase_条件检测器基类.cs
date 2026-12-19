@@ -693,6 +693,8 @@ namespace QING_Traits.ConditionCheckers
 
         #region 核心检测逻辑
 
+        protected virtual bool UseTickCache => true;
+
         /// <summary>
         /// 执行条件检测（核心方法）
         /// 包含冷却检查、过滤检查和实际检测
@@ -734,7 +736,8 @@ namespace QING_Traits.ConditionCheckers
             // ✅ v3优化：优先尝试从缓存读取结果
             // 同一Tick内对同一Pawn的重复检测直接返回缓存结果
             int pawnId = context.Pawn.thingIDNumber;
-            if (TryGetCachedResult(pawnId, out bool cachedResult))
+            bool cacheResult = UseTickCache;
+            if (cacheResult && TryGetCachedResult(pawnId, out bool cachedResult))
             {
                 context.IsConditionMet = cachedResult;
                 return cachedResult;
@@ -744,7 +747,7 @@ namespace QING_Traits.ConditionCheckers
             if (IsInCooldown(context.Pawn))
             {
                 PerfMonitor.Add(PerfCounter.ConditionSkipped);
-                CacheResult(pawnId, false);
+                if (cacheResult) CacheResult(pawnId, false);
                 return false;
             }
 
@@ -752,7 +755,7 @@ namespace QING_Traits.ConditionCheckers
             if (applyFilter && !PassesFilter(context.Pawn))
             {
                 PerfMonitor.Add(PerfCounter.ConditionSkipped);
-                CacheResult(pawnId, false);
+                if (cacheResult) CacheResult(pawnId, false);
                 return false;
             }
 
@@ -761,7 +764,7 @@ namespace QING_Traits.ConditionCheckers
             context.IsConditionMet = result;
 
             // ✅ v3优化：将结果写入缓存
-            CacheResult(pawnId, result);
+            if (cacheResult) CacheResult(pawnId, result);
 
             return result;
         }

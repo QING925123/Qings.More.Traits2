@@ -23,49 +23,20 @@ namespace QING_Traits
 
         #region 单例模式：自动注册与获取
 
-        /// <summary>
-        /// 单例实例缓存
-        /// </summary>
-        private static GameComponent_BJ_执念管理器 instance;
-
-        /// <summary>
-        /// 获取管理器实例（线程安全）
-        /// 如果不存在则自动创建并注册到游戏组件中
-        /// </summary>
+        // 不静态持有上一局的管理器及其目标集合。
         public static GameComponent_BJ_执念管理器 Instance
         {
             get
             {
-                if (instance == null || instance.destroyed)
-                {
-                    // 主菜单 / 加载界面阶段 Current.Game 可能尚未建立，
-                    // 此时直接访问 Current.Game.GetComponent 会抛 NullReferenceException
-                    if (Current.Game == null)
-                    {
-                        LogUtil.Warning("[QING_BJ] Current.Game 尚未就绪，执念管理器暂不可用");
-                        return null;
-                    }
-
-                    // 尝试从已注册的游戏组件中获取
-                    instance = Current.Game.GetComponent<GameComponent_BJ_执念管理器>();
-                    
-                    // 如果仍未找到，则创建并注册
-                    if (instance == null)
-                    {
-                        instance = new GameComponent_BJ_执念管理器(Current.Game);
-                        Current.Game.components.Add(instance);
-                        
-                        LogUtil.Message("[QING_BJ] 执念管理器已自动注册到游戏组件");
-                    }
-                }
-                return instance;
+                var game = Current.Game;
+                if (game == null) return null;
+                var manager = game.GetComponent<GameComponent_BJ_执念管理器>();
+                if (manager != null) return manager;
+                manager = new GameComponent_BJ_执念管理器(game);
+                game.components.Add(manager);
+                return manager;
             }
         }
-
-        /// <summary>
-        /// 标记是否已被销毁
-        /// </summary>
-        private bool destroyed;
 
         #endregion
 
@@ -82,7 +53,7 @@ namespace QING_Traits
         /// 现在的策略：
         /// - 施放技能时写入索引（O(1)）
         /// - 查询时先查索引（O(1) + 少量有效性校验）
-        /// - 索引过期或失效时兜底做一次全图扫描并回填，保证结果永远正确
+        /// - 按目标维护标记集合，读档和每日扫描补齐遗漏
         ///
         /// 使用 ConditionalWeakTable 承载 Pawn 键，避免静态强引用阻止 GC 回收角色。
         /// </summary>
@@ -101,15 +72,12 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 索引有效期（tick）：600 tick ≈ 游戏内 10 秒
-        /// 过期后重新校验/重扫，确保关系变化能被及时感知
+        /// 只有无目标的查询按时间过期。有效关系每次核对来源。
         /// </summary>
         private const int LINK_CACHE_INTERVAL = 600;
 
         /// <summary>
         /// 索引版本号：每次新游戏/读档 +1，使所有旧条目自动失效
-        /// （ConditionalWeakTable 没有 Clear 方法，thingIDNumber 又会跨存档重用，
-        ///   因此必须用版本号做逻辑清空，否则旧存档残留会串味）
         /// </summary>
         private static int _linkVersion;
 
@@ -123,13 +91,15 @@ namespace QING_Traits
 
         /// <summary>
         /// 写入/更新索引：记录"caster 的执念目标是 target"
-        /// 由技能 Apply 阶段在 SetObsessionSource 之后调用
+        /// 由执念标记在绑定来源时调用
         /// </summary>
         public static void RegisterObsession(Pawn caster, Pawn target)
         {
             if (caster == null)
                 return;
 
+            if (target != null)
+                Current.Game?.GetComponent<GameComponent_BJ_执念管理器>()?.holders.Add(target);
             CacheLink(caster, target);
         }
 
@@ -144,18 +114,25 @@ namespace QING_Traits
             obsessionLinks.Remove(caster);
         }
 
+        internal static void MarkRemoved(Pawn caster, Pawn holder)
+        {
+            if (caster != null && obsessionLinks.TryGetValue(caster, out var link) && link.target == holder)
+                UnregisterObsession(caster);
+            // 同一目标可能绑定多个施法者。最后一个标记消失才移出维护集合。
+            if (holder != null && !HediffComp_BJ_执念标记.HasObsessionMark(holder))
+                Current.Game?.GetComponent<GameComponent_BJ_执念管理器>()?.holders.Remove(holder);
+        }
+
         /// <summary>
-        /// O(1) 查询指定病娇的执念目标
+        /// 命中索引时直接校验目标身上的标记。
         ///
-        /// 查询流程：
-        /// 1. 索引命中、版本匹配且未过期 → 校验关系仍然有效 → 直接返回
-        /// 2. 索引过期或已失效 → 兜底全图扫描一次并回填索引
-        /// 3. 扫描不到 → 缓存"无目标"负结果，避免每次都全图扫描
+        /// 未命中时只在已登记的目标中按来源查找。
         /// </summary>
         /// <param name="caster">病娇角色</param>
         /// <returns>执念目标，没有则返回 null</returns>
         public static Pawn GetObsessionTarget(Pawn caster)
         {
+            using var sample = PerfMonitor.Measure(PerfModule.ObsessionQuery);
             if (caster == null || caster.Destroyed)
                 return null;
 
@@ -163,11 +140,9 @@ namespace QING_Traits
 
             if (obsessionLinks.TryGetValue(caster, out ObsessionLink link))
             {
-                // 版本匹配 + 未过期，才算有效缓存
-                if (link.version == _linkVersion && now - link.tick < LINK_CACHE_INTERVAL)
+                if (link.version == _linkVersion)
                 {
-                    // 负结果缓存：确认过没有目标，直接返回
-                    if (link.target == null)
+                    if (link.target == null && (uint)(now - link.tick) < LINK_CACHE_INTERVAL)
                         return null;
 
                     // 正结果：校验关系是否仍然有效
@@ -179,7 +154,9 @@ namespace QING_Traits
                 obsessionLinks.Remove(caster);
             }
 
-            Pawn found = ScanObsessionTarget(caster);
+            var manager = Current.Game?.GetComponent<GameComponent_BJ_执念管理器>();
+            if (manager == null) return null;
+            Pawn found = manager.FindIndexedTarget(caster);
             CacheLink(caster, found);
             return found;
         }
@@ -223,94 +200,12 @@ namespace QING_Traits
             return mark != null;
         }
 
-        /// <summary>
-        /// 全范围扫描兜底（只在索引未命中时执行）
-        ///
-        /// 扫描范围按「目标可能待的地方」分三段：
-        ///   1. 已加载的地图 —— 绝大多数情况
-        ///   2. 世界地图上的远行队 —— 成员处于 despawn 状态（Map == null），不在 map.mapPawns 里
-        ///   3. 世界 Pawn 池 —— 被绑架、乘飞行器、尚未归队等
-        ///
-        /// 为什么必须扫 2、3：执念关系的真身在目标身上（Hediff 跟着目标走）。
-        /// 只扫地图会让「目标远行」被误判为「关系不存在」，
-        /// 于是病娇回家后要重新绑定、远行期间心情线也错乱。
-        /// </summary>
-        private static Pawn ScanObsessionTarget(Pawn caster)
+        private Pawn FindIndexedTarget(Pawn caster)
         {
-            HediffDef def = EnsureObsessionDef();
-            if (def == null)
-                return null;
-
-            // 1. 已加载的地图
-            List<Map> maps = Find.Maps;
-            for (int m = 0; m < maps.Count; m++)
-            {
-                Map map = maps[m];
-                if (map?.mapPawns == null)
-                    continue;
-
-                List<Pawn> allPawns = map.mapPawns.AllPawns;
-                for (int i = 0; i < allPawns.Count; i++)
-                {
-                    Pawn hit = MatchObsession(allPawns[i], def, caster);
-                    if (hit != null)
-                        return hit;
-                }
-            }
-
-            // 2. 远行队（Find.WorldObjects 在加载界面阶段可能不可用，做空保护）
-            List<WorldObject> worldObjects = Find.WorldObjects?.AllWorldObjects;
-            if (worldObjects != null)
-            {
-                for (int i = 0; i < worldObjects.Count; i++)
-                {
-                    if (!(worldObjects[i] is Caravan caravan))
-                        continue;
-
-                    List<Pawn> members = caravan.PawnsListForReading;
-                    if (members == null)
-                        continue;
-
-                    for (int j = 0; j < members.Count; j++)
-                    {
-                        Pawn hit = MatchObsession(members[j], def, caster);
-                        if (hit != null)
-                            return hit;
-                    }
-                }
-            }
-
-            // 3. 世界 Pawn 池兜底
-            List<Pawn> worldPawns = Find.WorldPawns?.AllPawnsAlive;
-            if (worldPawns != null)
-            {
-                for (int i = 0; i < worldPawns.Count; i++)
-                {
-                    Pawn hit = MatchObsession(worldPawns[i], def, caster);
-                    if (hit != null)
-                        return hit;
-                }
-            }
-
+            if (!indexReady) DiscoverHolders();
+            foreach (Pawn holder in holders)
+                if (IsLinkStillValid(caster, holder)) return holder;
             return null;
-        }
-
-        /// <summary>
-        /// 单个候选目标的关系匹配
-        /// 判据：存活 + 身上有执念 Hediff + 存在「来源正是 caster」的执念标记
-        /// </summary>
-        private static Pawn MatchObsession(Pawn candidate, HediffDef def, Pawn caster)
-        {
-            if (candidate == null || candidate.Destroyed || candidate.Dead)
-                return null;
-
-            if (candidate.health?.hediffSet == null)
-                return null;
-
-            if (!candidate.health.hediffSet.HasHediff(def))
-                return null;
-
-            return HediffComp_BJ_执念标记.GetObsessionMark(candidate, caster) != null ? candidate : null;
         }
 
         /// <summary>
@@ -337,11 +232,11 @@ namespace QING_Traits
 
         #endregion
 
-        /// <summary>
-        /// 检测间隔（ticks）
-        /// 2500 ticks = 1小时（游戏内时间）
-        /// </summary>
-        private const int CHECK_INTERVAL = 2500;
+        private const int DiscoveryInterval = 60000;
+        private readonly HashSet<Pawn> holders = [];
+        private readonly List<Pawn> checkBuffer = [];
+        private bool indexReady;
+        private int lastDiscoveryTick;
 
         /// <summary>
         /// 执念Hediff定义缓存
@@ -357,7 +252,6 @@ namespace QING_Traits
             base.FinalizeInit();
             // 使用静态缓存获取定义，避免重复的字符串查找
             obsessionDef = EnsureObsessionDef();
-            destroyed = false;
         }
 
         /// <summary>
@@ -366,9 +260,9 @@ namespace QING_Traits
         public override void StartedNewGame()
         {
             base.StartedNewGame();
-            destroyed = false;
             // 新游戏开局：旧存档的索引条目必须失效（thingIDNumber 会重用）
             ResetObsessionLinks();
+            DiscoverHolders();
         }
 
         /// <summary>
@@ -378,9 +272,9 @@ namespace QING_Traits
         {
             base.LoadedGame();
             obsessionDef = EnsureObsessionDef();
-            destroyed = false;
             // 读档：索引中的 Pawn 引用与关系需要重建，旧条目一律失效
             ResetObsessionLinks();
+            DiscoverHolders();
         }
 
         #region 统一调度器入口
@@ -401,29 +295,49 @@ namespace QING_Traits
         /// </summary>
         private void DoTickInternal()
         {
-            if (obsessionDef == null)
-                return;
+            if (!indexReady || (uint)(GenTicks.TicksGame - lastDiscoveryTick) >= DiscoveryInterval)
+                DiscoverHolders();
+            if (holders.Count == 0) return;
 
-            CheckAllObsessions();
+            // 移除 Hediff 会同步回调 MarkRemoved，遍历快照避免修改集合。
+            checkBuffer.AddRange(holders);
+            try
+            {
+                foreach (Pawn holder in checkBuffer)
+                {
+                    if (holder.Destroyed || !HediffComp_BJ_执念标记.HasObsessionMark(holder))
+                        holders.Remove(holder);
+                    else
+                        CheckObsessionHolder(holder);
+                }
+            }
+            finally { checkBuffer.Clear(); }
         }
 
-        #region 核心逻辑：全局执念状态检测
-        /// <summary>
-        /// 定期检查所有活跃的执念关系（每 CHECK_INTERVAL tick 一次）
-        ///
-        /// 检查范围与 ScanObsessionTarget 保持一致（地图 → 远行队 → 世界 Pawn 池），
-        /// 否则会出现「目标远行后关系永远不被校验」的盲区。
-        ///
-        /// 需要清理的情况：
-        ///   1. 施法者死亡 / 销毁
-        ///   2. 施法者已经不再持有病娇特性（特性被移除、被重置）
-        ///   3. 目标已死亡但 Hediff 还没被移除
-        /// </summary>
-        private void CheckAllObsessions()
+        #region 核心逻辑：执念状态检测
+
+        private void TrackIfMarked(Pawn pawn)
         {
-            HediffDef def = obsessionDef ?? EnsureObsessionDef();
-            if (def == null)
+            if (pawn == null || pawn.Destroyed || pawn.health?.hediffSet?.HasHediff(obsessionDef) != true)
                 return;
+            holders.Add(pawn);
+            // 发现外部新增的标记时也覆盖此前缓存的“无目标”。
+            foreach (var hediff in pawn.health.hediffSet.hediffs)
+            {
+                var source = hediff.TryGetComp<HediffComp_BJ_执念标记>()?.ObsessionSource;
+                if (source != null && !pawn.Dead)
+                    CacheLink(source, pawn);
+            }
+        }
+
+        // 读档和低频兜底只发现标记，维护仍由 2500 tick 调度，不在读档时移除状态。
+        private void DiscoverHolders()
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.ObsessionDiscovery);
+            obsessionDef ??= EnsureObsessionDef();
+            if (obsessionDef == null) return;
+            lastDiscoveryTick = GenTicks.TicksGame;
+            indexReady = true;
 
             // 1. 已加载的地图
             List<Map> maps = Find.Maps;
@@ -435,7 +349,7 @@ namespace QING_Traits
 
                 List<Pawn> allPawns = map.mapPawns.AllPawns;
                 for (int i = 0; i < allPawns.Count; i++)
-                    CheckObsessionHolder(allPawns[i]);
+                    TrackIfMarked(allPawns[i]);
             }
 
             // 2. 远行队
@@ -452,7 +366,7 @@ namespace QING_Traits
                         continue;
 
                     for (int j = 0; j < members.Count; j++)
-                        CheckObsessionHolder(members[j]);
+                        TrackIfMarked(members[j]);
                 }
             }
 
@@ -461,7 +375,7 @@ namespace QING_Traits
             if (worldPawns != null)
             {
                 for (int i = 0; i < worldPawns.Count; i++)
-                    CheckObsessionHolder(worldPawns[i]);
+                    TrackIfMarked(worldPawns[i]);
             }
         }
 

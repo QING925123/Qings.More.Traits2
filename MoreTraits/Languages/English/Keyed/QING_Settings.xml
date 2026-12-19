@@ -279,23 +279,8 @@ When disabled, the following messages will no longer appear:
 	<QING_Mail_TraitNotGranted>Could not gain the trait "{0}". The letter has been kept — pick another option or claim it later.</QING_Mail_TraitNotGranted>
 	<QING_Mail_ConfirmDesc>The letter is removed from your mailbox once you claim the reward.</QING_Mail_ConfirmDesc>
 	<!-- ========== Cache statistics panel ========== -->
-	<QING_Settings_Cache_Title>Cache Statistics</QING_Settings_Cache_Title>
-	<QING_Settings_Cache_RowStats>{0} entries　Hits {1}　Misses {2}　Hit rate {3}</QING_Settings_Cache_RowStats>
-	<QING_Settings_Cache_Total>Total: hits {0}, misses {1}, overall hit rate {2}</QING_Settings_Cache_Total>
-	<QING_Settings_Cache_Empty>No caches registered (initialization failed; the cache system is running in degraded mode — check the log)</QING_Settings_Cache_Empty>
-	<QING_Settings_Cache_ClearAll>Clear All Caches</QING_Settings_Cache_ClearAll>
-	<QING_Settings_Cache_ClearAll_Tooltip>Immediately clears the contents of every cache and resets the statistics.\nNormally you never need to click this: the mod clears caches automatically on loading, new game, and settings changes.</QING_Settings_Cache_ClearAll_Tooltip>
-	<QING_Settings_Cache_ResetStats>Reset Statistics</QING_Settings_Cache_ResetStats>
-	<QING_Settings_Cache_ResetStats_Tooltip>Sets the hit / miss counters back to zero without clearing any cache contents.\nUseful for observing cache behaviour over a specific period from now on.</QING_Settings_Cache_ResetStats_Tooltip>
-	<QING_Settings_Cache_Info>• Hit rate shows how often cached results are reused; a very low rate means caches keep invalidating\n• "State store" means this cache only holds values written by game logic — it has no hit rate by design\n• "—" for entries means this cache cannot report an entry count\n• This panel is debug information only and does not affect normal play</QING_Settings_Cache_Info>
 
 	<!-- ========== Cache scopes ========== -->
-	<QING_CacheScope_DefDerived>Def-derived</QING_CacheScope_DefDerived>
-	<QING_CacheScope_Settings>Settings-driven</QING_CacheScope_Settings>
-	<QING_CacheScope_GameState>Game state</QING_CacheScope_GameState>
-	<QING_CacheScope_Transient>Transient</QING_CacheScope_Transient>
 
 	<!-- ========== Cache statistics: rows without hit-rate semantics ========== -->
-	<QING_Settings_Cache_StateStore>{0} entries　State store (no hit rate)</QING_Settings_Cache_StateStore>
-	<QING_Settings_Cache_NoAccess>{0} entries　Not accessed yet, no stats</QING_Settings_Cache_NoAccess>
 </LanguageData>

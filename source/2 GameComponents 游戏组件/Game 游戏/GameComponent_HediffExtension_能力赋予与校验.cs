@@ -92,15 +92,15 @@ namespace QING_Traits
                 abilityFallbackNextIndex = 0;
                 abilityFallbackSnapshot.Clear();
 
-                using var snapshotSample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Ability);
+                using var snapshotSample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.AbilitySnapshot);
                 var maps = Find.Maps;
                 for (int i = 0; i < maps.Count; i++)
                 {
                     var map = maps[i];
                     if (map?.mapPawns == null) continue;
                     var allPawns = map.mapPawns.AllPawnsSpawned;
-                    if (allPawns != null)
-                        abilityFallbackSnapshot.AddRange(allPawns);
+                    for (int j = 0; j < allPawns.Count; j++)
+                        abilityFallbackSnapshot.Add(allPawns[j]);
                 }
 
                 int snapshotCount = abilityFallbackSnapshot.Count;

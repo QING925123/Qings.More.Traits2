@@ -33,6 +33,7 @@ namespace QING_Traits
 
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
+            using var sample = PerfMonitor.Measure(PerfModule.XuTianMood);
             // 1. 检查角色是否有效（在地图上、存活、非动物）
             if (!p.Spawned || p.Map == null || p.Dead || !p.RaceProps.Humanlike)
                 return ThoughtState.Inactive;
@@ -42,33 +43,14 @@ namespace QING_Traits
             if (xttqTrait == null)
                 return ThoughtState.Inactive;
 
-            // 3. 遍历地图上所有角色
-            foreach (Pawn otherPawn in p.Map.mapPawns.AllPawnsSpawned)
+            // 心情与征召无关。候选可复用，距离和在图状态必须实时判断。
+            foreach (Pawn other in MapTraitCache.HumanlikeHolders(p.Map, xttqTrait))
             {
-                // 检查条件：
-                // - 不是自己
-                // - 是人类
-                // - 不是死人
-                // - 带有特性 QING_XTTQ
-                if (otherPawn == p ||
-                    !otherPawn.RaceProps.Humanlike ||
-                    otherPawn.Dead ||
-                    otherPawn.story?.traits?.HasTrait(xttqTrait) != true)
-                {
-                    continue; // 跳过不合格角色
-                }
-
-                // 4. 计算距离（25格内才生效）
-                float distance = p.Position.DistanceTo(otherPawn.Position);
-                if (distance <= MaxDistance)
-                {
-                    // 5. 只要找到一个符合条件的角色，就激活思想（不重复叠加）
+                if (other != p && !other.Dead && other.Map == p.Map &&
+                    p.Position.InHorDistOf(other.Position, MaxDistance) &&
+                    other.story?.traits?.HasTrait(xttqTrait) == true)
                     return ThoughtState.ActiveAtStage(0);
-                    // 注意：这里直接返回，确保多个 QING_XTTQ 角色不会叠加效果
-                }
             }
-
-            // 6. 没找到符合条件的角色，不激活思想
             return ThoughtState.Inactive;
         }
     }

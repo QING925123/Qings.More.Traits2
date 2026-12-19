@@ -38,8 +38,9 @@ namespace QING_Traits
             }
 
             // 禁止、可达性与预约检查
-            // 注意：建筑已移除操作点，可达性判定同步改为 Touch（任意相邻格），
-            // 否则 InteractionCell 为 IntVec3.Invalid 会导致任务永远派发不出去
+            // 注意：建筑已移除操作点，可达性判定同步改为 Touch（任意相邻格）。
+            // 无操作点建筑的 InteractionCell 不会返回 Invalid，而是由原版按环序推算出某一个相邻格；
+            // 若只用 InteractionCell，可能落到墙后死角，所以这里坚持用 Touch。
             if (t.IsForbidden(pawn) ||
                 !pawn.CanReserveAndReach(t, PathEndMode.Touch, pawn.NormalMaxDanger()))
             {

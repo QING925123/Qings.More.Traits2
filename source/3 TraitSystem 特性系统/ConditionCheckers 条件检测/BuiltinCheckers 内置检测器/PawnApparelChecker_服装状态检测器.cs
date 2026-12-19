@@ -93,24 +93,46 @@ namespace QING_Traits.ConditionCheckers
         /// 检测模式
         /// 决定检测的具体维度
         /// </summary>
-        public ApparelCheckMode Mode { get; set; } = ApparelCheckMode.PoorApparel;
+        private ApparelCheckMode mode = ApparelCheckMode.PoorApparel;
+        private string cachedKey;
+
+        public ApparelCheckMode Mode
+        {
+            get => mode;
+            set { mode = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 目标服装Def（用于 WearingSpecificApparel 模式）
         /// 检测Pawn是否穿着此类型服装
         /// </summary>
-        public ThingDef TargetApparelDef { get; set; }
+        private ThingDef targetApparelDef;
+        public ThingDef TargetApparelDef
+        {
+            get => targetApparelDef;
+            set { targetApparelDef = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 目标服装Def名称列表（备用，优先级低于 TargetApparelDef）
         /// </summary>
-        public List<string> TargetApparelDefNames { get; set; }
+        private List<string> targetApparelDefNames;
+        public List<string> TargetApparelDefNames
+        {
+            get => targetApparelDefNames;
+            set { targetApparelDefNames = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 最小品质要求（用于 ApparelQualityBelowThreshold 模式）
         /// 品质低于此值时触发检测通过
         /// </summary>
-        public QualityCategory MinQualityThreshold { get; set; } = QualityCategory.Awful;
+        private QualityCategory minQualityThreshold = QualityCategory.Awful;
+        public QualityCategory MinQualityThreshold
+        {
+            get => minQualityThreshold;
+            set { minQualityThreshold = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 要求覆盖的身体部位组列表（用于 MissingApparelOnBodyPart 模式）
@@ -122,37 +144,67 @@ namespace QING_Traits.ConditionCheckers
         /// 覆盖度阈值（0.0-1.0）（用于 ApparelCoverageBelowThreshold 模式）
         /// 总覆盖度低于此值时触发检测通过
         /// </summary>
-        public float CoverageThreshold { get; set; } = 0.3f;
+        private float coverageThreshold = 0.3f;
+        public float CoverageThreshold
+        {
+            get => coverageThreshold;
+            set { coverageThreshold = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 耐久度阈值（0.0-1.0）（用于 ApparelDamagedBelowThreshold 模式）
         /// 最低耐久度百分比低于此值时触发检测通过
         /// 参考原版：0.5=磨损, 0.2=破烂
         /// </summary>
-        public float DurabilityThreshold { get; set; } = 0.5f;
+        private float durabilityThreshold = 0.5f;
+        public float DurabilityThreshold
+        {
+            get => durabilityThreshold;
+            set { durabilityThreshold = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 平均品质阈值（用于 ApparelAverageQualityBelowThreshold 模式）
         /// 平均品质低于此值时触发检测通过
         /// </summary>
-        public QualityCategory AverageQualityThreshold { get; set; } = QualityCategory.Normal;
+        private QualityCategory averageQualityThreshold = QualityCategory.Normal;
+        public QualityCategory AverageQualityThreshold
+        {
+            get => averageQualityThreshold;
+            set { averageQualityThreshold = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 总价值阈值（用于 ApparelTotalValueBelowThreshold 模式）
         /// 服装总市场价值低于此值时触发检测通过
         /// </summary>
-        public float TotalValueThreshold { get; set; } = 100f;
+        private float totalValueThreshold = 100f;
+        public float TotalValueThreshold
+        {
+            get => totalValueThreshold;
+            set { totalValueThreshold = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 目标服装标签（用于 WearingApparelWithTag 模式）
         /// 检测是否穿着带有此标签的服装
         /// </summary>
-        public string TargetApparelTag { get; set; }
+        private string targetApparelTag;
+        public string TargetApparelTag
+        {
+            get => targetApparelTag;
+            set { targetApparelTag = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 目标服装标签列表（备用，优先级低于 TargetApparelTag）
         /// </summary>
-        public List<string> TargetApparelTags { get; set; }
+        private List<string> targetApparelTags;
+        public List<string> TargetApparelTags
+        {
+            get => targetApparelTags;
+            set { targetApparelTags = value; cachedKey = null; }
+        }
 
         /// <summary>
         /// 思想Def缓存（用于 PoorApparel 模式）
@@ -169,7 +221,22 @@ namespace QING_Traits.ConditionCheckers
 
         #region 基础属性
 
-        public override string CheckerId => "PawnApparel_" + Mode.ToString();
+        public override string CheckerId => Mode switch
+        {
+            ApparelCheckMode.Naked => "PawnApparel_Naked",
+            ApparelCheckMode.PoorApparel => "PawnApparel_PoorApparel",
+            ApparelCheckMode.MissingApparelOnBodyPart => "PawnApparel_MissingApparelOnBodyPart",
+            ApparelCheckMode.WearingSpecificApparel => "PawnApparel_WearingSpecificApparel",
+            ApparelCheckMode.ApparelQualityBelowThreshold => "PawnApparel_ApparelQualityBelowThreshold",
+            ApparelCheckMode.ApparelCoverageBelowThreshold => "PawnApparel_ApparelCoverageBelowThreshold",
+            ApparelCheckMode.ApparelDamagedBelowThreshold => "PawnApparel_ApparelDamagedBelowThreshold",
+            ApparelCheckMode.WearingDeadMansApparel => "PawnApparel_WearingDeadMansApparel",
+            ApparelCheckMode.WearingWrongGenderApparel => "PawnApparel_WearingWrongGenderApparel",
+            ApparelCheckMode.ApparelAverageQualityBelowThreshold => "PawnApparel_ApparelAverageQualityBelowThreshold",
+            ApparelCheckMode.ApparelTotalValueBelowThreshold => "PawnApparel_ApparelTotalValueBelowThreshold",
+            ApparelCheckMode.WearingApparelWithTag => "PawnApparel_WearingApparelWithTag",
+            _ => "PawnApparel_" + Mode.ToString()
+        };
 
         /// <summary>
         /// 重写缓存键：将模式和关键参数拼接到缓存键中
@@ -180,13 +247,13 @@ namespace QING_Traits.ConditionCheckers
         {
             return Mode switch
             {
-                ApparelCheckMode.ApparelQualityBelowThreshold => $"PawnApparel_{Mode}_{MinQualityThreshold}",
-                ApparelCheckMode.ApparelCoverageBelowThreshold => $"PawnApparel_{Mode}_{CoverageThreshold:F2}",
-                ApparelCheckMode.ApparelDamagedBelowThreshold => $"PawnApparel_{Mode}_{DurabilityThreshold:F2}",
-                ApparelCheckMode.ApparelAverageQualityBelowThreshold => $"PawnApparel_{Mode}_{AverageQualityThreshold}",
-                ApparelCheckMode.ApparelTotalValueBelowThreshold => $"PawnApparel_{Mode}_{TotalValueThreshold:F0}",
-                ApparelCheckMode.WearingSpecificApparel => $"PawnApparel_{Mode}_{TargetApparelDef?.defName ?? string.Join(",", TargetApparelDefNames ?? [])}",
-                ApparelCheckMode.WearingApparelWithTag => $"PawnApparel_{Mode}_{TargetApparelTag ?? string.Join(",", TargetApparelTags ?? [])}",
+                ApparelCheckMode.ApparelQualityBelowThreshold => cachedKey ??= $"PawnApparel_{mode}_{minQualityThreshold}",
+                ApparelCheckMode.ApparelCoverageBelowThreshold => cachedKey ??= $"PawnApparel_{mode}_{coverageThreshold:F2}",
+                ApparelCheckMode.ApparelDamagedBelowThreshold => cachedKey ??= $"PawnApparel_{mode}_{durabilityThreshold:F2}",
+                ApparelCheckMode.ApparelAverageQualityBelowThreshold => cachedKey ??= $"PawnApparel_{mode}_{averageQualityThreshold}",
+                ApparelCheckMode.ApparelTotalValueBelowThreshold => cachedKey ??= $"PawnApparel_{mode}_{totalValueThreshold:F0}",
+                ApparelCheckMode.WearingSpecificApparel => $"PawnApparel_{mode}_{targetApparelDef?.defName ?? string.Join(",", targetApparelDefNames ?? [])}",
+                ApparelCheckMode.WearingApparelWithTag => $"PawnApparel_{mode}_{targetApparelTag ?? string.Join(",", targetApparelTags ?? [])}",
                 _ => CheckerId
             };
         }

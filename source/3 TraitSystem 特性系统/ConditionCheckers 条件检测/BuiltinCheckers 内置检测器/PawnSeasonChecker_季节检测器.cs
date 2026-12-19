@@ -55,7 +55,16 @@ namespace QING_Traits.ConditionCheckers
                 return "PawnSeason_Cold";
 
             // 指定单一季节检测
-            return "PawnSeason_" + RequiredSeason;
+            return RequiredSeason switch
+            {
+                Season.Spring => "PawnSeason_Spring",
+                Season.Summer => "PawnSeason_Summer",
+                Season.Fall => "PawnSeason_Fall",
+                Season.Winter => "PawnSeason_Winter",
+                Season.PermanentSummer => "PawnSeason_PermanentSummer",
+                Season.PermanentWinter => "PawnSeason_PermanentWinter",
+                _ => "PawnSeason_" + RequiredSeason
+            };
         }
 
         protected override bool DoCheck(ConditionCheckContext context)

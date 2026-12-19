@@ -41,7 +41,15 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 缓存键需包含检测模式，确保不同模式的检测结果独立缓存
         /// </summary>
-        public override string GetCacheKey() => $"PawnPollution_{Mode}";
+        public override string GetCacheKey()
+        {
+            return Mode switch
+            {
+                PollutionCheckMode.IsPolluted => "PawnPollution_IsPolluted",
+                PollutionCheckMode.IsClean => "PawnPollution_IsClean",
+                _ => $"PawnPollution_{Mode}"
+            };
+        }
 
         protected override bool DoCheck(ConditionCheckContext context)
         {

@@ -145,6 +145,9 @@ namespace QING_Traits
         /// </summary>
         private static readonly Dictionary<long, CachedMultiTraitResult> _multiTraitResultCache = [];
 
+        // 只用于一次分配的临时占位，方法结束即清空，不持有 Pawn 引用。
+        private static readonly HashSet<Pawn> assignedPawnsBuffer = [];
+
         /// <summary>
         /// 多特性结果缓存的条目 = 计算结果 + 产出它的地图扫描 Tick
         /// 用 struct 而非 class：条目数量级很小，且新实现下会反复就地覆盖同一 Key，省一次堆分配。
@@ -184,7 +187,7 @@ namespace QING_Traits
         /// </summary>
         public static void RegisterToScheduler()
         {
-            GameComponent_UnifiedTickScheduler.Register(SCAN_INTERVAL_TICKS, DoGlobalScan);
+            GameComponent_UnifiedTickScheduler.Register(SCAN_INTERVAL_TICKS, DoGlobalScan, 1231, PerfModule.BondScan);
         }
 
         /// <summary>
@@ -373,9 +376,11 @@ namespace QING_Traits
                 _perMapTraitCounts[mapKey] = entry;
             }
 
-            // 清空旧数据
+            // 计数字典保留容量；Pawn 列表保留对象与容量，逐项清空后复用，
+            // 避免每轮扫描为每个特性重新分配 List，也避免为每个殖民者创建去重 HashSet。
             entry.TraitCounts.Clear();
-            entry.TraitPawnLists.Clear();
+            foreach (var pawnList in entry.TraitPawnLists.Values)
+                pawnList.Clear();
 
             var colonists = map.mapPawns?.FreeColonists;
             if (colonists == null)
@@ -392,8 +397,6 @@ namespace QING_Traits
                     continue;
 
                 var allTraits = pawn.story.traits.allTraits;
-                // 记录此Pawn已处理过的特性（同一Pawn身上重复的Def只算一次，防止异常数据）
-                HashSet<string> seenForPawn = [];
 
                 for (int t = 0; t < allTraits.Count; t++)
                 {
@@ -401,14 +404,23 @@ namespace QING_Traits
                     string defName = trait?.def?.defName;
                     if (string.IsNullOrEmpty(defName))
                         continue;
-                    if (!seenForPawn.Add(defName))
+                    // 同一 Pawn 上重复的 Def 只算一次。单个 Pawn 的特性很少，
+                    // 回看前面的条目不需要临时集合。
+                    bool seenEarlier = false;
+                    for (int earlier = 0; earlier < t; earlier++)
+                    {
+                        if (allTraits[earlier]?.def?.defName == defName)
+                        {
+                            seenEarlier = true;
+                            break;
+                        }
+                    }
+                    if (seenEarlier)
                         continue; // 该Pawn上已算过这个Def
 
                     // 计数
-                    if (entry.TraitCounts.ContainsKey(defName))
-                        entry.TraitCounts[defName]++;
-                    else
-                        entry.TraitCounts[defName] = 1;
+                    entry.TraitCounts.TryGetValue(defName, out int traitCount);
+                    entry.TraitCounts[defName] = traitCount + 1;
 
                     // 记录Pawn列表（多特性分配用）
                     if (!entry.TraitPawnLists.TryGetValue(defName, out var pawnList))
@@ -436,7 +448,7 @@ namespace QING_Traits
         /// 3. 找到则 ActivatedCount++，该殖民者标记为已分配
         /// 4. 结果中包含 TraitActivatedMap（每个DefName是否激活）供UI显示√×
         ///
-        /// 注意：这是纯 CPU 计算，没有 GC 分配（除了返回对象和字典本身）
+        /// 返回值需要包含每个特性的激活标记，会分配结果字典；临时占位集合跨调用复用。
         /// </summary>
         private static MultiTraitResult ComputeMultiTraitResult(MapCacheEntry mapEntry, List<string> bondTraits)
         {
@@ -444,31 +456,37 @@ namespace QING_Traits
             int activatedCount = 0;
             Dictionary<string, bool> activatedMap = new(count);
 
-            // 已分配的殖民者集合（确保每个殖民者只贡献一次）
-            HashSet<Pawn> assignedPawns = [];
-
-            for (int i = 0; i < count; i++)
+            // 确保每个殖民者只贡献一次；结果字典会被返回并缓存，临时集合无需重复分配。
+            assignedPawnsBuffer.Clear();
+            try
             {
-                string traitDefName = bondTraits[i];
-                bool isActivated = false;
-
-                if (mapEntry.TraitPawnLists.TryGetValue(traitDefName, out var pawnList))
+                for (int i = 0; i < count; i++)
                 {
-                    // 从前往后找第一个未分配的殖民者
-                    for (int p = 0; p < pawnList.Count; p++)
+                    string traitDefName = bondTraits[i];
+                    bool isActivated = false;
+
+                    if (mapEntry.TraitPawnLists.TryGetValue(traitDefName, out var pawnList))
                     {
-                        Pawn pawn = pawnList[p];
-                        if (pawn == null) continue;
-                        if (assignedPawns.Contains(pawn)) continue;
+                        // 从前往后找第一个未分配的殖民者
+                        for (int p = 0; p < pawnList.Count; p++)
+                        {
+                            Pawn pawn = pawnList[p];
+                            if (pawn == null) continue;
+                            if (assignedPawnsBuffer.Contains(pawn)) continue;
 
-                        assignedPawns.Add(pawn);
-                        isActivated = true;
-                        activatedCount++;
-                        break;
+                            assignedPawnsBuffer.Add(pawn);
+                            isActivated = true;
+                            activatedCount++;
+                            break;
+                        }
                     }
-                }
 
-                activatedMap[traitDefName] = isActivated;
+                    activatedMap[traitDefName] = isActivated;
+                }
+            }
+            finally
+            {
+                assignedPawnsBuffer.Clear();
             }
 
             return new MultiTraitResult(activatedCount, activatedMap);

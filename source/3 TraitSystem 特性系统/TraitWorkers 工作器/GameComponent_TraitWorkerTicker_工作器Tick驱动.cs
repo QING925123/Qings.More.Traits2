@@ -165,12 +165,11 @@ namespace QING_Traits
         /// </summary>
         private void DoTickInternal()
         {
+            PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.ClearTraitCacheIfNeeded();
             if (!TraitWorkerRegistry.HasAnyTickWorkers &&
                 !TraitWorkerRegistry.HasAnyTickRareWorkers &&
                 !TraitWorkerRegistry.HasAnyTickLongWorkers)
                 return;
-
-            QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.ClearTraitCacheIfNeeded();
 
             // 无活跃Pawn直接返回
             if (activeTickPawns.Count == 0) return;

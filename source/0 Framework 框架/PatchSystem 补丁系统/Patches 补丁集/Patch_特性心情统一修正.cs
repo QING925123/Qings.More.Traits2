@@ -148,10 +148,10 @@ namespace QING_Traits.Patches
             float totalMultiplier = 1f;
             bool anyModifier = false;
 
-            var allTraits = pawn.story.traits.allTraits;
-            for (int i = 0; i < allTraits.Count; i++)
+            foreach (var trait in PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.GetMoodModifiers(pawn))
             {
-                var traitDef = allTraits[i].def;
+                if (trait.Suppressed) continue;
+                var traitDef = trait.def;
                 if (traitDef == null)
                     continue;
 
@@ -213,6 +213,7 @@ namespace QING_Traits.Patches
                 var allTraits = __instance.pawn.story.traits.allTraits;
                 for (int i = 0; i < allTraits.Count; i++)
                 {
+                    if (allTraits[i].Suppressed) continue;
                     var traitDef = allTraits[i].def;
                     if (traitDef == null)
                         continue;
@@ -261,6 +262,7 @@ namespace QING_Traits.Patches
                 var allTraits = __instance.pawn.story.traits.allTraits;
                 for (int i = 0; i < allTraits.Count; i++)
                 {
+                    if (allTraits[i].Suppressed) continue;
                     var traitDef = allTraits[i].def;
                     if (traitDef == null)
                         continue;

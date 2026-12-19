@@ -195,6 +195,7 @@
     <Compile Include="0 Framework 框架\Registry 注册中心\ICacheManager_缓存管理器接口.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\QingCacheManagerBase_缓存管理器基类.cs" />
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\TraitCache_通用特性缓存.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\MapTraitCache_地图特性缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- BookSystem 说明书系统 -->
@@ -210,6 +211,7 @@
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_Pawn扫描与注册.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_实例管理与清理.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_主框架.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_特性依赖.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_生命周期初始化.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_HediffExtension_能力赋予与校验.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PeriodicEventCooldown_周期性事件冷却管理器.cs" />
@@ -536,6 +538,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_武器特性空引用防御.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_兽耳屋勤工兼容.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_基因库动态容量.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_索引型基因库自动搬运.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_蹒跚怪状态防护.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_水面行走.cs" />
@@ -599,7 +602,6 @@
     <Compile Include="6 Bootstrap 启动\ModSettings_AuthorNote_作者说明.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_General_通用设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Helpers_设置辅助.cs" />
-    <Compile Include="6 Bootstrap 启动\ModSettings_Cache_缓存统计.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Other_其他设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_模组设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Data_特性设置数据类.cs" />

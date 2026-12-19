@@ -17,6 +17,37 @@ namespace QING_Traits
         // 存储每个受影响目标的连接线
         private readonly Dictionary<Pawn, Mote> connectionMotes = [];
 
+        private TraitDraftVisualDrawer drawer;
+        private bool active;
+
+        internal void Activate()
+        {
+            active = true;
+            var current = TraitDraftVisualDrawer.GetOrCreate(Pawn?.Map);
+            if (drawer == current) return;
+            drawer?.Unregister(this);
+            drawer = current;
+            drawer?.Register(this);
+        }
+
+        internal void Deactivate()
+        {
+            active = false;
+            drawer?.Unregister(this);
+            drawer = null;
+            CleanupMotes();
+        }
+
+        public override void Notify_Spawned()
+        {
+            base.Notify_Spawned();
+            if (active)
+            {
+                drawer?.Unregister(this);
+                drawer = null;
+                Activate();
+            }
+        }
         /// <summary>
         /// 每tick更新，维护连接线特效
         /// </summary>
@@ -24,6 +55,7 @@ namespace QING_Traits
         {
             base.CompPostTick(ref severityAdjustment);
 
+            if (!active) return;
             if (this.Pawn == null || this.Pawn.Dead || !this.Pawn.Spawned)
             {
                 CleanupMotes();
@@ -76,6 +108,7 @@ namespace QING_Traits
         /// </summary>
         private void MaintainConnectionMotes()
         {
+            using var sample = PerfMonitor.Measure(PerfModule.AuraConnections);
             if (this.Pawn == null || this.Pawn.Map == null)
             {
                 CleanupMotes();
@@ -197,16 +230,21 @@ namespace QING_Traits
 
             float radius = this.Props.effectRadius > 0f ? this.Props.effectRadius : 999f;
 
-            foreach (var pawn in this.Pawn.Map.mapPawns.AllPawnsSpawned)
+            Map map = Pawn.Map;
+            var candidates = Props.affectEveryone || Props.affectAnimals
+                ? map.mapPawns.AllPawnsSpawned
+                : MapTraitCache.NonAnimals(map);
+            for (int i = 0; i < candidates.Count; i++)
             {
+                Pawn pawn = candidates[i];
                 if (pawn == this.Pawn)
                     continue;
 
-                if (pawn.Dead || !pawn.Spawned)
+                if (pawn.Dead || !pawn.Spawned || pawn.Map != map)
                     continue;
 
                 // 检查是否在范围内
-                if (this.Props.effectRadius > 0f && pawn.Position.DistanceTo(this.Pawn.Position) > radius)
+                if (this.Props.effectRadius > 0f && !this.Pawn.Position.InHorDistOf(pawn.Position, radius))
                     continue;
 
                 // 检查是否满足影响条件
@@ -314,7 +352,7 @@ namespace QING_Traits
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
-            CleanupMotes();
+            Deactivate();
         }
 
         /// <summary>
