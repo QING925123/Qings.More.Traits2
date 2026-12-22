@@ -73,8 +73,12 @@ namespace QING_Traits
             float energyConsumed = Math.Min(totalDamageDealt, crystalEnergy);
             crystalEnergy -= energyConsumed;
 
+            // 离图角色（远行队/世界 Pawn）没有可用的 Map：MoteMaker.ThrowText 内部
+            // 会直接访问 map.info，必须先跳过全部飘字/音效，否则 NRE 会打断下方的治愈流程。
+            bool hasMap = this.Pawn.Spawned && this.Pawn.Map != null;
+
             // 显示晶化值消耗效果（使用翻译key）
-            if (energyConsumed > 0)
+            if (energyConsumed > 0 && hasMap)
             {
                 string energyText = "QING_CrystalShield.EnergyConsumed".Translate(energyConsumed.ToString("F0"));
                 MoteMaker.ThrowText(this.Pawn.DrawPos, this.Pawn.Map,
@@ -91,14 +95,17 @@ namespace QING_Traits
                 // 治愈全部伤口
                 HealAllInjuries();
 
-                // 显示治愈效果（使用翻译key）
-                string healText = "QING_CrystalShield.ShieldBrokenHealed".Translate();
-                MoteMaker.ThrowText(this.Pawn.DrawPos, this.Pawn.Map,
-                    healText, ColorLibrary.Green, 2.5f);
+                if (hasMap)
+                {
+                    // 显示治愈效果（使用翻译key）
+                    string healText = "QING_CrystalShield.ShieldBrokenHealed".Translate();
+                    MoteMaker.ThrowText(this.Pawn.DrawPos, this.Pawn.Map,
+                        healText, ColorLibrary.Green, 2.5f);
 
-                // 播放治愈音效
-                SoundDefOf.PsychicSootheGlobal.PlayOneShot(
-                    new TargetInfo(this.Pawn.Position, this.Pawn.Map));
+                    // 播放治愈音效
+                    SoundDefOf.PsychicSootheGlobal.PlayOneShot(
+                        new TargetInfo(this.Pawn.Position, this.Pawn.Map));
+                }
 
                 // 移除护盾效果
                 this.Pawn.health.RemoveHediff(this.parent);
@@ -110,8 +117,11 @@ namespace QING_Traits
         /// </summary>
         private void HealAllInjuries()
         {
-            // 播放治愈特效 - 使用原版的复活闪光特效
-            MoteMaker.MakeAttachedOverlay(this.Pawn, DefDatabase<ThingDef>.GetNamed("Mote_ResurrectFlash"), Vector3.zero, 2f, -1f);
+            // 播放治愈特效 - 使用原版的复活闪光特效（离图无 Map，跳过；治愈本身不受影响）
+            if (this.Pawn.Spawned && this.Pawn.Map != null)
+            {
+                MoteMaker.MakeAttachedOverlay(this.Pawn, DefDatabase<ThingDef>.GetNamed("Mote_ResurrectFlash"), Vector3.zero, 2f, -1f);
+            }
 
             // 获取所有伤口hediff
             List<Hediff> injuries = [.. this.Pawn.health.hediffSet.hediffs.Where(h => h is Hediff_Injury)];
@@ -170,4 +180,3 @@ namespace QING_Traits
         }
     }
 }
-

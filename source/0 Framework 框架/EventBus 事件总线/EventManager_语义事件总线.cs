@@ -61,30 +61,21 @@ namespace QING_Traits.EventBus
         {
             using var sample = PerfMonitor.Measure(PerfModule.Events);
             // 在去重和排队之前失效：暂停时增删灵压也必须立即反映到下一次思想查询。
-            InvalidateIndexes(gameEvent);
-            EventKey eventKey = gameEvent.GetDeduplicationKey();
-            if (!cacheManager.ShouldProcessEvent(eventKey))
+            using (PerfMonitor.Measure(PerfModule.EventInvalidate))
+                InvalidateIndexes(gameEvent);
+            using (PerfMonitor.Measure(PerfModule.EventDedup))
             {
-                PerfMonitor.Add(PerfCounter.EventSkipped);
-                return;
+                if (!cacheManager.ShouldProcessQueued(gameEvent))
+                {
+                    PerfMonitor.Add(PerfCounter.EventSkipped);
+                    return;
+                }
             }
-
-            batchProcessor.AddEvent(gameEvent);
+            using (PerfMonitor.Measure(PerfModule.EventEnqueue))
+                batchProcessor.AddEvent(gameEvent);
         }
         
-        /// <summary>
-        /// 统一 Tick 调度器入口 —— 批处理（由 GameComponent_UnifiedTickScheduler 的 30t 频段驱动）。
-        ///
-        /// 【改动理由】本类原本重写 GameComponentTick()，每 tick 都调用一次 ProcessBatch()，
-        /// 而 ProcessBatch 内部自带 `batchInterval = 30` 的门控（差值不足 30 就直接 return）。
-        /// 也就是说 29/30 次的调用是完全白跑的。
-        /// 注册到 30t 频段后，「每 tick 调用 + 内部 30t 门控」与「每 30t 精确调用」语义完全等价，
-        /// 但省掉了 tick 路径上的空调用。
-        ///
-        /// 注意：原方法里还混着 IsTickInterval(250) 的缓存清理，那是按全局 tick 取模判断的，
-        /// 如果一起挪到 30t 频段，250t 会被拉长为 lcm(30,250)=750t 才命中一次，
-        /// 所以这里拆成两个独立入口，各自保持原本的精确频率。
-        /// </summary>
+        /// <summary>常规队列每 45 刻处理，缓存清理仍独立调度。</summary>
         public static void DoTick()
         {
             if (Current.Game == null) return;
@@ -92,8 +83,18 @@ namespace QING_Traits.EventBus
         }
 
         /// <summary>
-        /// 实际批处理逻辑（每 30t 调用一次）
+        /// 只分摊内置生成事件，不跨越其他事件。
         /// </summary>
+        internal static bool CanAdvance => Instance?.batchProcessor.CanAdvance == true;
+
+        internal static void Advance()
+        {
+            var manager = Current.Game?.GetComponent<Qing_EventManager>();
+            if (manager?.batchProcessor.CanAdvance != true) return;
+            using var sample = PerfMonitor.Measure(PerfModule.EventBatch);
+            manager.batchProcessor.ProcessSlice();
+        }
+
         private void DoTickInternal()
         {
             batchProcessor.ProcessBatch();
@@ -130,6 +131,7 @@ namespace QING_Traits.EventBus
             using var sample = PerfMonitor.Measure(PerfModule.Events);
             InvalidateIndexes(gameEvent);
             Type eventType = typeof(T);
+            PerfMonitor.Immediate(eventType);
             if (eventHandlers.TryGetValue(eventType, out var handlers))
             {
                 foreach (var handler in handlers)
@@ -153,6 +155,7 @@ namespace QING_Traits.EventBus
             switch (gameEvent)
             {
                 case TraitAddedEvent added:
+                    GlobalBondScanCache.Invalidate(added.Pawn?.Map);
                     MapTraitCache.Invalidate(added.Pawn?.Map);
                     PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(added.Pawn);
                     if (added.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
@@ -160,6 +163,7 @@ namespace QING_Traits.EventBus
                     GameComponent_HediffExtension.MarkAbilityDirty(added.Pawn);
                     break;
                 case TraitRemovedEvent removed:
+                    GlobalBondScanCache.Invalidate(removed.Pawn?.Map);
                     MapTraitCache.Invalidate(removed.Pawn?.Map);
                     PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(removed.Pawn);
                     if (removed.Trait?.def?.defName == ThoughtWorker_Reiatsu.TraitName)
@@ -198,6 +202,9 @@ namespace QING_Traits.EventBus
         {
             base.FinalizeInit();
             Instance = this;
+            PeriodicHolders.Reset();
+            TraitHediffRuntimeInstance.ResetSharedConditions();
+            TraitEventRoutes.Warmup();
 
             if (Instance != null)
             {
@@ -245,7 +252,7 @@ namespace QING_Traits.EventBus
     /// <summary>
     /// 事件去重键（值类型，避免热路径字符串插值分配）
     /// 由「事件种类 + 两个标识串」构成，字符串按 Ordinal 比较；
-    /// 键字符串直接引用 Pawn.ThingID / TraitDef.defName 等既有字符串，不再拼接新串。
+    /// 对外保持字符串约定；内置队列由 CacheKey 避免反复拼接 ThingID。
     /// </summary>
     public readonly struct EventKey : IEquatable<EventKey>
     {
@@ -316,11 +323,52 @@ namespace QING_Traits.EventBus
     public class Qing_EventBatchProcessor
     {
         // 待处理事件队列
-        private readonly Queue<IGameEvent> eventQueue = new();
-        
-        // 批处理间隔（刻）
-        private readonly int batchInterval = 30;
-        
+        // 两轮袭击峰值 2054 / 2190，预留余量，保持原有动态扩容与每刻预算。
+        private readonly Queue<IGameEvent> eventQueue = new(2560);
+        private const int SliceSize = 64;
+        private bool draining;
+        private int lastSlice = -1;
+        private readonly Dictionary<(Pawn, RimWorld.Trait), TraitAddedEvent> pendingAdds = new(1536);
+        internal bool CanAdvance => draining && eventQueue.Count > 0 && IsGeneration(eventQueue.Peek());
+
+        private static bool IsGeneration(IGameEvent item) => item is
+            TraitAddedEvent { Generated: true } or TraitRemovedEvent { Generated: true };
+
+        private static bool BuiltInOnly(Type type)
+        {
+            var manager = Qing_EventManager.Instance;
+            return manager != null && manager.eventHandlers.TryGetValue(type, out var handlers)
+                && handlers.Count == 1 && handlers[0].GetType() ==
+                    (type == typeof(TraitAddedEvent) ? typeof(TraitAddedEventHandler) : typeof(TraitRemovedEventHandler));
+        }
+
+        private const int PhaseLength = 15;
+        private const int PhaseCount = 3;
+        internal const int BatchInterval = PhaseLength * PhaseCount;
+        private int phaseStart;
+        private int phaseSize;
+        private int phasesLeft;
+        private int ordinaryCount;
+
+        // 从突发到达时起算，避免撞上固定调度刻时将整波工作压进一帧。
+        internal void ProcessSlice()
+        {
+            int tick = GenTicks.TicksGame;
+            if (!CanAdvance || lastSlice == tick || !BuiltInOnly(eventQueue.Peek().GetType())) return;
+            lastSlice = tick;
+            if (phasesLeft == 0 || tick - phaseStart >= PhaseLength)
+            {
+                phasesLeft = phasesLeft <= 1 ? PhaseCount : phasesLeft - 1;
+                phaseStart = tick;
+                phaseSize = 1 + (eventQueue.Count - 1) / phasesLeft;
+            }
+            int offset = tick - phaseStart;
+            // 每段内均摊余数，单刻只处理本段份额。小队列无需空等。
+            int budget = Math.Max(1, phaseSize / PhaseLength + (offset < phaseSize % PhaseLength ? 1 : 0));
+            PerfMonitor.Add(PerfCounter.EventSlices);
+            Drain(true, budget);
+        }
+
         // 上次批处理时间
         private int lastBatchTick = 0;
         
@@ -330,7 +378,18 @@ namespace QING_Traits.EventBus
         /// <param name="gameEvent">事件实例</param>
         public void AddEvent(IGameEvent gameEvent)
         {
+            // 仅配对同一角色、同一个 Trait 实例。移除事件照常负责清理和依赖刷新。
+            if (gameEvent is TraitAddedEvent { Generated: true } add && add.Trait?.def != null && BuiltInOnly(typeof(TraitAddedEvent)))
+                pendingAdds[(add.Pawn, add.Trait)] = add;
+            else if (gameEvent is TraitRemovedEvent { Generated: true } remove &&
+                     remove.Trait != null && pendingAdds.Remove((remove.Pawn, remove.Trait), out var prior)
+                     && ReferenceEquals(prior.Trait, remove.Trait) && BuiltInOnly(typeof(TraitRemovedEvent)))
+                prior.Superseded = true;
+
+            if (!IsGeneration(gameEvent)) ordinaryCount++;
             eventQueue.Enqueue(gameEvent);
+            if (eventQueue.Count > SliceSize) draining = true;
+            PerfMonitor.Maximum(PerfCounter.QueueMax, eventQueue.Count);
             PerfMonitor.Add(PerfCounter.EventQueued);
         }
         
@@ -340,12 +399,29 @@ namespace QING_Traits.EventBus
         public void ProcessBatch()
         {
             int currentTick = Find.TickManager.TicksGame;
-            if (currentTick - lastBatchTick < batchInterval)
+            // 周期由统一调度器保证，旧档中的 30 刻时间戳只用于防止同刻重入。
+            if (currentTick == lastBatchTick)
             {
                 return;
             }
             
             lastBatchTick = currentTick;
+            if (eventQueue.Count == 0) return;
+            // 普通事件或第三方处理器必须按 FIFO 在常规批次交付。
+            if (ordinaryCount == 0 && CanAdvance && BuiltInOnly(typeof(TraitAddedEvent)) &&
+                BuiltInOnly(typeof(TraitRemovedEvent)))
+            {
+                ProcessSlice();
+                return;
+            }
+            if (eventQueue.Count > SliceSize) PerfMonitor.Add(PerfCounter.EventDeadline);
+            Drain(false, int.MaxValue);
+        }
+
+        private void Drain(bool early, int budget)
+        {
+            int processed = 0;
+            PerfMonitor.Maximum(PerfCounter.QueueMax, eventQueue.Count);
             
             // 处理队列中的事件。
             // 显式把整批事件包进同一个健康状态刷新作用域：同一批里多条特性增删事件
@@ -355,9 +431,18 @@ namespace QING_Traits.EventBus
             {
                 while (eventQueue.Count > 0)
                 {
+                    if (early && (processed >= budget || !IsGeneration(eventQueue.Peek()) ||
+                        !BuiltInOnly(eventQueue.Peek().GetType()))) break;
                     var gameEvent = eventQueue.Dequeue();
+                    if (!IsGeneration(gameEvent)) ordinaryCount--;
+                    if (gameEvent is TraitAddedEvent { Generated: true } added && added.Trait != null &&
+                        pendingAdds.TryGetValue((added.Pawn, added.Trait), out var pending) &&
+                        ReferenceEquals(pending, added))
+                        pendingAdds.Remove((added.Pawn, added.Trait));
                     PerfMonitor.Add(PerfCounter.EventHandled);
                     Type eventType = gameEvent.GetType();
+                    processed++;
+                    using var dispatch = PerfMonitor.MeasureDispatch(eventType);
 
                     if (Qing_EventManager.Instance != null &&
                         Qing_EventManager.Instance.eventHandlers.TryGetValue(eventType, out var handlers))
@@ -376,6 +461,13 @@ namespace QING_Traits.EventBus
                     }
                 }
             }
+            if (eventQueue.Count == 0) { draining = false; phasesLeft = 0; }
+            if (early)
+            {
+                PerfMonitor.Maximum(PerfCounter.SliceMax, processed);
+                if (processed > SliceSize) PerfMonitor.Add(PerfCounter.ExpandedSlices);
+            }
+            PerfMonitor.Maximum(PerfCounter.BatchMax, processed);
         }
         
         /// <summary>
@@ -397,8 +489,89 @@ namespace QING_Traits.EventBus
     /// </summary>
     public class Qing_EventCacheManager
     {
+        // 在游戏初始化后检查一次。其他模组接管 ThingID 时保持原有 getter 路径。
+        private static bool useVanillaId;
+        internal static void CheckThingId()
+        {
+            useVanillaId = false;
+            var getter = typeof(Thing).GetProperty(nameof(Thing.ThingID))?.GetMethod;
+            if (getter != null && HarmonyLib.Harmony.GetPatchInfo(getter) == null)
+                useVanillaId = true;
+        }
+
+        // 保留对外 EventKey 的字段、字符串表示和失效接口。内置事件的 ThingID 由原版
+        // 每次拼接 defName + thingIDNumber；内部只存两段快照，绝不持有 Pawn。
+        private readonly struct CacheKey : IEquatable<CacheKey>
+        {
+            private readonly string name;
+            private readonly string detail;
+            private readonly int number;
+            internal readonly byte Kind;
+            private readonly int hash;
+
+            // 外部调用带完整 ThingID。只在此边界拆分无前导零的正整数后缀，其他文本原样保留。
+            internal CacheKey(EventKey key)
+            {
+                string text = key.A;
+                int i = text?.Length ?? 0;
+                while (i > 0 && char.IsAsciiDigit(text[i - 1])) i--;
+                if (text != null && i < text.Length && text[i] != '0' && int.TryParse(text.AsSpan(i), out int id))
+                    this = new CacheKey(key.Kind, text[..i], id, key.B);
+                else
+                    this = new CacheKey(key.Kind, text, 0, key.B);
+            }
+
+            private CacheKey(byte kind, string name, int number, string detail)
+            {
+                Kind = kind;
+                this.name = name;
+                this.number = number;
+                this.detail = detail;
+                hash = HashCode.Combine(name, number, detail);
+            }
+
+            private CacheKey(in CacheKey key, byte kind)
+            {
+                this = key;
+                Kind = kind;
+            }
+
+            internal CacheKey WithKind(byte kind) => new(this, kind);
+
+            private static CacheKey ForPawn(byte kind, Pawn pawn, string detail = null)
+            {
+                // 名称以数字结尾时拼接边界有歧义（如 X1+23 与 X+123），使用相同文本规范化。
+                if (useVanillaId && pawn?.def is { HasThingIDNumber: true } def && pawn.thingIDNumber > 0 &&
+                    !string.IsNullOrEmpty(def.defName) && !char.IsAsciiDigit(def.defName[^1]))
+                    return new(kind, def.defName, pawn.thingIDNumber, detail);
+                return new(new EventKey(kind, pawn?.ThingID, detail));
+            }
+
+            // 第三方事件（包括重新实现接口的子类）完全遵循其自己的去重键。
+            internal static CacheKey For(IGameEvent item)
+            {
+                var type = item.GetType();
+                return item switch
+                {
+                    TraitAddedEvent e when type == typeof(TraitAddedEvent) =>
+                        ForPawn(EventKey.KindTraitAdded, e.Pawn, e.Trait?.def?.defName),
+                    TraitRemovedEvent e when type == typeof(TraitRemovedEvent) =>
+                        ForPawn(EventKey.KindTraitRemoved, e.Pawn, e.Trait?.def?.defName),
+                    PawnKilledEvent e when type == typeof(PawnKilledEvent) => ForPawn(EventKey.KindPawnKilled, e.Pawn),
+                    PawnResurrectedEvent e when type == typeof(PawnResurrectedEvent) => ForPawn(EventKey.KindPawnResurrected, e.Pawn),
+                    PawnSpawnedEvent e when type == typeof(PawnSpawnedEvent) => ForPawn(EventKey.KindPawnSpawned, e.Pawn),
+                    _ => new(item.GetDeduplicationKey())
+                };
+            }
+
+            public bool Equals(CacheKey other) =>
+                number == other.number && Kind == other.Kind && name == other.name && detail == other.detail;
+            public override bool Equals(object obj) => obj is CacheKey other && Equals(other);
+            public override int GetHashCode() => unchecked(hash * 397 ^ Kind);
+        }
+
         // 事件缓存字典：去重键 → 上次处理时的游戏刻
-        private readonly Dictionary<EventKey, int> eventCache = [];
+        private readonly Dictionary<CacheKey, int> eventCache = new(2048);
 
         // 过期顺序队列：按“写入游戏刻”单调递增记录每一个缓存项。
         //
@@ -408,7 +581,7 @@ namespace QING_Traits.EventBus
         //
         // 【懒删除】同一个键在窗口过期后再次写入时，队列里会留下它的旧条目；
         // 弹出时用 (key, tick) 与字典里的当前值做一次比对，对不上就只丢队列项、不动字典。
-        private readonly Queue<CacheEntry> _expiryQueue = new();
+        private readonly Queue<CacheEntry> _expiryQueue = new(2560);
 
         // 缓存过期时间（刻）
         private readonly int cacheExpiry = 600;
@@ -421,7 +594,7 @@ namespace QING_Traits.EventBus
         // ② 那次清理只删过期项、且每次最多删 8 条，战斗刚开始没有过期项，等于白扫。
         // 现在改为：清理完全由 250 刻的增量清理负责，阈值退化成日志探针。
         // 不淘汰「未过期」条目是刻意的——淘汰会让去重窗口缩短，导致同一次攻击被重复计数。
-        private const int MaxCacheSize = 128;
+        private const int MaxCacheSize = 4096;
 
         // 队列惰性残留的兜底上限倍数：队列长度超过「字典条数 × 该倍数 + 64」时重建一次队列
         private const int QueueRebuildFactor = 2;
@@ -434,9 +607,9 @@ namespace QING_Traits.EventBus
         /// 过期队列条目：写入时的键与游戏刻，用于判断队列项是否仍然有效。
         /// 用 readonly struct 是为了让 Queue 内部只搬值、不产生堆分配。
         /// </summary>
-        private readonly struct CacheEntry(EventKey key, int tick)
+        private readonly struct CacheEntry(CacheKey key, int tick)
         {
-            public readonly EventKey Key = key;
+            public readonly CacheKey Key = key;
             public readonly int Tick = tick;
         }
         
@@ -449,25 +622,24 @@ namespace QING_Traits.EventBus
         /// </summary>
         /// <param name="eventKey">事件键</param>
         /// <returns>是否应该处理</returns>
-        public bool ShouldProcessEvent(EventKey eventKey)
+        public bool ShouldProcessEvent(EventKey eventKey) => Admit(new CacheKey(eventKey));
+
+        internal bool ShouldProcessQueued(IGameEvent item) => Admit(CacheKey.For(item));
+
+        private bool Admit(CacheKey eventKey)
         {
             int currentTick = Find.TickManager.TicksGame;
 
             // 必须在入队前处理。批次执行时再清除会误删后续操作的去重记录。
             if (eventKey.Kind == EventKey.KindTraitAdded)
-                eventCache.Remove(new EventKey(EventKey.KindTraitRemoved, eventKey.A, eventKey.B));
+                eventCache.Remove(eventKey.WithKind(EventKey.KindTraitRemoved));
             else if (eventKey.Kind == EventKey.KindTraitRemoved)
-                eventCache.Remove(new EventKey(EventKey.KindTraitAdded, eventKey.A, eventKey.B));
-            if (eventCache.TryGetValue(eventKey, out int lastProcessTick))
-            {
-                if (currentTick - lastProcessTick < cacheExpiry)
-                {
-                    return false;
-                }
-            }
-
-            // 更新缓存，并记下写入顺序供增量清理使用
-            eventCache[eventKey] = currentTick;
+                eventCache.Remove(eventKey.WithKind(EventKey.KindTraitAdded));
+            // 单次查表。引用在下一次字典操作前用完。
+            ref int last = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(
+                eventCache, eventKey, out bool found);
+            if (found && currentTick - last < cacheExpiry) return false;
+            last = currentTick;
             _expiryQueue.Enqueue(new CacheEntry(eventKey, currentTick));
 
             // 条数监控：越过阈值只报第一条，回落到一半以下才重新布防。
@@ -585,7 +757,7 @@ namespace QING_Traits.EventBus
         public void InvalidateEventCache(EventKey eventKey)
         {
             // Dictionary.Remove 不存在时返回 false，不必先 ContainsKey 再删（旧写法是两次查表）
-            eventCache.Remove(eventKey);
+            eventCache.Remove(new CacheKey(eventKey));
         }
         
         /// <summary>
@@ -604,6 +776,8 @@ namespace QING_Traits.EventBus
     /// </summary>
     public class TraitAddedEvent(Pawn pawn, global::RimWorld.Trait trait) : IGameEvent
     {
+        internal bool Generated { get; init; }
+        internal bool Superseded { get; set; }
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
 
@@ -615,6 +789,7 @@ namespace QING_Traits.EventBus
     /// </summary>
     public class TraitRemovedEvent(Pawn pawn, RimWorld.Trait trait) : IGameEvent
     {
+        internal bool Generated { get; init; }
         public Pawn Pawn { get; } = pawn;
         public global::RimWorld.Trait Trait { get; } = trait;
 
@@ -660,21 +835,150 @@ namespace QING_Traits.EventBus
     #region 事件处理器
 
     /// <summary>
-    /// 特性添加事件处理器
+    /// 按定义惰性索引静态扩展，工作器注册情况在分发时检查。
     /// </summary>
+    internal static class TraitEventRoutes
+    {
+        [Flags]
+        internal enum Route { None = 0, Ability = 1, Status = 2, Message = 4, Reader = 8 }
+
+        private static readonly Dictionary<TraitDef, Route> routes = new();
+        private static bool methodsPrepared;
+
+        // 仅解析静态定义和准备方法，不触发事件或修改角色状态。
+        internal static void Warmup()
+        {
+            routes.Clear();
+            var defs = DefDatabase<TraitDef>.AllDefsListForReading;
+            routes.EnsureCapacity(defs.Count);
+            foreach (var def in defs) For(def);
+            try
+            {
+                Qing_EventCacheManager.CheckThingId();
+                Patches.MountLimbEfficiency.Warmup();
+                if (methodsPrepared || !System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported) return;
+                Prepare(typeof(TraitAddedEventHandler), nameof(TraitAddedEventHandler.HandleEvent));
+                Prepare(typeof(TraitRemovedEventHandler), nameof(TraitRemovedEventHandler.HandleEvent));
+                Prepare(typeof(Qing_EventBatchProcessor), nameof(Qing_EventBatchProcessor.AddEvent), "Drain",
+                    nameof(Qing_EventBatchProcessor.ProcessSlice));
+                Prepare(typeof(GameComponent_HediffExtension), "ProcessDirtyPawnAbilities", "EnsurePawnAbilities");
+                Prepare(typeof(Qing_EventManager), "InvalidateIndexes");
+                Prepare(typeof(RadiusGrid), "Collect", "Build", "Query");
+                Prepare(typeof(ConditionCheckers.ConditionCheckerBase), "Check", "CheckAlreadyFiltered", "CheckInternal",
+                    "TryGetCachedResult", "CacheResult", "BuildConfiguredKey");
+                Prepare(typeof(ConditionCheckers.PawnNearbyLivingThingChecker), "DoCheck", "CollectNearby", "Eligible",
+                    "MatchesTargetKind", "MatchesHostileFilter", "MatchesMode", "FinishCount");
+                Prepare(typeof(ConditionCheckers.PawnSeaChecker), "DoCheck", "CheckMapHasSea", "CheckNearbySea", "ScanMap");
+                Prepare(typeof(ConditionCheckers.PawnMountainChecker), "DoCheck", "CheckMapHasMountain", "CheckNearbyMountain", "ScanMap");
+                Prepare(typeof(ConditionCheckers.PawnMechanitorChecker), "DoCheck", "CheckIsMechanitor", "CheckIsNotMechanitor");
+                Prepare(typeof(ConditionCheckers.PawnLightChecker), "DoCheck", "ReadParameters");
+                Prepare(typeof(ConditionCheckers.PawnSeasonChecker), "DoCheck", "GetCacheKey");
+                Prepare(typeof(ConditionCheckers.PawnSpaceHabitatChecker), "DoCheck", "IsSpaceBiome");
+                Prepare(typeof(ConditionCheckers.PawnWeatherChecker), "DoCheck");
+                Prepare(typeof(ConditionCheckers.PawnApparelChecker), "DoCheck", "GetCacheKey");
+                Prepare(typeof(ShieldRendererPatch), "DrawMap", "DrawSingle", "DrawMany", "Render", "TryPosition", "VisibleFor",
+                    "ViewRect", "Eligible", "ShouldShowShieldBubble", "UpdateAnimationParameters");
+                Prepare(typeof(Patches.MountLimbEfficiency), "Enter", "Prefix", "MultiplySegments", "SumDigits");
+                Prepare(typeof(Qing_EventCacheManager), nameof(Qing_EventCacheManager.ShouldProcessQueued), "Admit");
+                Prepare(typeof(TraitHediffUtility), nameof(TraitHediffUtility.CleanupHediffsBySourceTrait),
+                    nameof(TraitHediffUtility.SyncTraitAdded), nameof(TraitHediffUtility.OnTraitRemoved));
+                Prepare(typeof(ConditionCheckers.GameComponent_ConditionChecker), "DoTick60");
+                Prepare(typeof(GameComponent_QXFZManager), "DoTick");
+                Prepare(typeof(GameComponent_YQ_元气管理器), "DoTick");
+
+                // PrepareMethod 不递归准备被调方法。显式覆盖首次挂载、状态判定及组件初始化。
+                Prepare(typeof(TraitHediffRuntimeInstance), "ApplyValidated", "AttachSource", "RememberOwned", "GetTargetBodyPart");
+                Prepare(typeof(HediffMaker), nameof(HediffMaker.MakeHediff));
+                Prepare(typeof(HediffSet), nameof(HediffSet.AddDirect), nameof(HediffSet.DirtyCache),
+                    "CacheNeeds", "CacheMissingPartsCommonAncestors", "CacheThoughtsNullified");
+                Prepare(typeof(HediffWithComps), "InitializeComps", "PostAdd", "PostRemoved");
+                Prepare(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff), nameof(Pawn_HealthTracker.RemoveHediff),
+                    "CheckForStateChange", "ShouldBeDead", "ShouldBeDeadFromRequiredCapacity", "ShouldBeDowned",
+                    nameof(Pawn_HealthTracker.Notify_Resurrected));
+                Prepare(typeof(HediffComp_QING_EventCounter), "CompPostMake", "CompPostPostAdd", "InitializeCounter");
+                Prepare(typeof(Qing_EventCounterCache), "Invalidate");
+                Prepare(typeof(Hediffs.QING_HediffWithDynamicTrigger), "PostAdd", "get_CurStageIndex");
+                Prepare(typeof(QING_HediffComp_DynamicTrigger), "CompPostPostAdd", "ValidateConfiguration", "PerformInitialCheck",
+                    "EvaluateCondition", "EvaluateConditionChecker", "EvaluateSingleChecker", "EvaluateMultipleCheckers",
+                    "EnsureCheckersInitialized", "CreateConfiguredChecker", "CreateCheckerContext", "CheckFilterConditions",
+                    "CreateNearbyLivingThingChecker", "ParseTargetKinds", "ParseCheckMode", "ParseHostileMode",
+                    "CreateLightChecker", "CreateTimeOfDayChecker", "CreateLocationChecker", "CreateDraftChecker",
+                    "CreateJobChecker", "CreateSeasonChecker", "CreateWeatherChecker", "CreateApparelChecker",
+                    "CreateMoodChecker", "CreateSpaceHabitatChecker", "CreateDietChecker");
+
+                // 仅编译代码，不创建测试角色、调用复活或消耗随机数。读档仍逐次重建上面的路由。
+                Prepare(typeof(GameComponent_QINGCorpseRiseManager), "ContinueDue");
+                Prepare(typeof(QING_TraitRewardExecutor), "DoCorpseRise", "DoCorpseRiseCore", "IsCorpseRiseModeAvailable",
+                    "ResolveCorpseRiseFaction", "FindRandomHostileFaction");
+                Prepare(typeof(ResurrectionUtility), nameof(ResurrectionUtility.TryResurrect));
+                Prepare(typeof(PawnComponentsUtility), nameof(PawnComponentsUtility.CreateInitialComponents));
+                Prepare(typeof(Pawn_NeedsTracker), nameof(Pawn_NeedsTracker.AddOrRemoveNeedsAsAppropriate));
+                Prepare(typeof(PatchSystem.Kill.PatchManager_Kill_击杀管理.Pawn_Resurrected_Patch), "Postfix");
+                Prepare(typeof(TraitWorkerDispatch), nameof(TraitWorkerDispatch.OnPawnResurrected), "DispatchToAllTraits");
+                Prepare(typeof(EventSystem.Qing_EventTriggerCenter), "TryTrigger", "GetEventDef", "IsValidEventTarget");
+                Prepare(typeof(PawnResurrectedEventHandler), nameof(PawnResurrectedEventHandler.HandleEvent));
+                Prepare(typeof(EventSystem.PatchManager_EventTriggerNodes), "TriggerSingle", "TriggerNodesCore", "TriggerForPawn");
+                if (ModsConfig.AnomalyActive)
+                {
+                    Prepare(typeof(MutantUtility), nameof(MutantUtility.CanResurrectAsShambler),
+                        nameof(MutantUtility.ResurrectAsShambler), "RestoreBodyParts", "SetFreshPawnAsMutant");
+                    Prepare(typeof(Hediff_Shambler), nameof(Hediff_Shambler.StartRising), "PostAdd");
+                }
+                methodsPrepared = true;
+            }
+            catch (Exception ex) { LogUtil.Warning("[QING] Optional JIT warmup: " + ex.Message); }
+        }
+
+        private static void Prepare(Type type, params ReadOnlySpan<string> names)
+        {
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Static |
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly;
+            foreach (var method in type.GetMethods(flags))
+            {
+                if (!names.Contains(method.Name) || method.ContainsGenericParameters || method.IsAbstract) continue;
+                try { System.Runtime.CompilerServices.RuntimeHelpers.PrepareMethod(method.MethodHandle); }
+                catch (Exception ex) { LogUtil.Warning($"[QING] Optional JIT {type.Name}.{method.Name}: {ex.Message}"); }
+            }
+        }
+
+        internal static Route For(TraitDef def)
+        {
+            if (routes.TryGetValue(def, out var value)) return value;
+            if (def.GetModExtension<TraitAbilityExtension>()?.abilities != null) value |= Route.Ability;
+            if (def.GetModExtension<TraitHediffExtension>()?.hediffApplications is { Count: > 0 }) value |= Route.Status;
+            if (def.GetModExtension<TraitMessageExtension>() != null) value |= Route.Message;
+            if (def.defName == "QING_SDZ") value |= Route.Reader;
+            return routes[def] = value;
+        }
+    }
+
     public class TraitAddedEventHandler : IEventHandler
     {
         public void HandleEvent(IGameEvent gameEvent)
         {
             if (gameEvent is TraitAddedEvent e)
             {
-                // 处理特性添加逻辑
-                TraitAbilityUtility.OnTraitAdded(e.Pawn, e.Trait);
-                TraitHediffUtility.OnTraitAdded(e.Pawn, e.Trait);
-                Qing_MessagePatcher.OnTraitAdded(e.Pawn, e.Trait);
-                TraitWorkerDispatch.OnTraitAdded(e.Pawn, e.Trait);
-                // 新获得「嗜读者」时立即登记，不必等 600t 兜底扫描。
-                GameComponent_SDZ_Habit.NotifyPawn(e.Pawn);
+                if (e.Pawn == null || e.Trait?.def == null) return;
+                var route = TraitEventRoutes.For(e.Trait.def);
+                bool worker = TraitWorkerRegistry.HasWorker(e.Trait.def);
+                if (route == TraitEventRoutes.Route.None && !worker)
+                {
+                    PerfMonitor.Add(PerfCounter.SyncOnly);
+                    if (e.Superseded && e.Pawn.story?.traits?.allTraits.Contains(e.Trait) == false)
+                    {
+                        QING_TraitCache.InvalidateColonyTrait(e.Trait.def.defName);
+                        PerfMonitor.Add(PerfCounter.EventMerged);
+                        return;
+                    }
+                }
+                if ((route & TraitEventRoutes.Route.Ability) != 0) TraitAbilityUtility.OnTraitAdded(e.Pawn, e.Trait);
+                // 普通特性也能触发其他状态的依赖刷新。
+                using (PerfMonitor.Measure(PerfModule.TraitAddSync))
+                    TraitHediffUtility.SyncTraitAdded(e.Pawn, e.Trait, (route & TraitEventRoutes.Route.Status) != 0);
+                if ((route & TraitEventRoutes.Route.Message) != 0) Qing_MessagePatcher.OnTraitAdded(e.Pawn, e.Trait);
+                if (worker) TraitWorkerDispatch.OnTraitAdded(e.Pawn, e.Trait);
+                if ((route & TraitEventRoutes.Route.Reader) != 0) GameComponent_SDZ_Habit.NotifyPawn(e.Pawn);
             }
         }
     }
@@ -689,9 +993,12 @@ namespace QING_Traits.EventBus
             if (gameEvent is TraitRemovedEvent e)
             {
                 // 处理特性移除逻辑
-                TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
-                TraitHediffUtility.OnTraitRemoved(e.Pawn, e.Trait);
-                TraitWorkerDispatch.OnTraitRemoved(e.Pawn, e.Trait);
+                if (e.Pawn == null || e.Trait?.def == null) return;
+                if ((TraitEventRoutes.For(e.Trait.def) & TraitEventRoutes.Route.Ability) != 0)
+                    TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
+                using (PerfMonitor.Measure(PerfModule.TraitRemoveSync))
+                    TraitHediffUtility.OnTraitRemoved(e.Pawn, e.Trait);
+                if (TraitWorkerRegistry.HasWorker(e.Trait.def)) TraitWorkerDispatch.OnTraitRemoved(e.Pawn, e.Trait);
             }
         }
     }

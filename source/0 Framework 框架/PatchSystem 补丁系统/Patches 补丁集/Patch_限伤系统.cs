@@ -36,6 +36,11 @@ namespace QING_Traits.Patches
             if (__instance.health?.hediffSet?.hediffs == null) return;
             if (dinfo.Amount <= 0f) return; // 0或负伤害不处理（负的可能是治疗）
 
+            // 手术摘除/截肢走 SurgicalCut（Recipe_RemoveBodyPart.DamagePart 注入 99999 点）。
+            // 若被限伤截断，部位不会判定为被破坏，但手术在伤害前已按原版 SpawnThingsFromHediffs
+            // 生成过植入体物品，会形成「部位还在 + 植入体掉出来」的复制漏洞。
+            if (dinfo.Def == DamageDefOf.SurgicalCut) return;
+
             // ─────── 收集宿主身上所有的限伤组件 ───────
             // 通过 Qing_DamageLimiterCache 按 Pawn 缓存查找，避免每次受击都全量扫描
             // hediffs；无组件的 Pawn 走 O(1) 快路径直接返回。

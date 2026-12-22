@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_YWZ_Gizmo_Label>影返（{0}秒）</QING_YWZ_Gizmo_Label>
+  <QING_YWZ_Gizmo_Label_Disabled>影返（无虚影）</QING_YWZ_Gizmo_Label_Disabled>
+  <QING_YWZ_Gizmo_Desc>瞬间返回虚影所在位置。若原位置被阻挡，会落在3格内最近的可站立处。\n返回后在落点展开静置力场并眩晕5秒，期间无法操纵、免疫所有伤害；离开落点力场立即解除。使用后虚影消失。</QING_YWZ_Gizmo_Desc>
+  <QING_YWZ_Countdown_Shadow>虚影 {0}秒</QING_YWZ_Countdown_Shadow>
+  <QING_YWZ_Countdown_Field>静置 {0}秒</QING_YWZ_Countdown_Field>
+  <QING_YWZ_Fail_NoTrait>没有影武者特性。</QING_YWZ_Fail_NoTrait>
+  <QING_YWZ_Fail_NoShadow>需要先通过跳跃留下虚影。</QING_YWZ_Fail_NoShadow>
+  <QING_YWZ_Fail_Downed>倒地时无法使用影返。</QING_YWZ_Fail_Downed>
+  <QING_YWZ_Fail_Unavailable>当前无法使用影返。</QING_YWZ_Fail_Unavailable>
+  <QING_YWZ_Fail_NoLanding>虚影周围3格内没有可落脚的格子。</QING_YWZ_Fail_NoLanding>
+</LanguageData>

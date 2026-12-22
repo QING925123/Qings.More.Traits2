@@ -59,8 +59,6 @@ namespace QING_Traits
             EnsureAllPawnAbilities();
             foreach (var instance in RuntimeInstances)
                 instance.Tick(true);
-
-            CacheRegistry.LogCacheStatistics();
         }
 
         // 旧存档的动态来源组件不会由原版反序列化。所有有效范围来源认领后，

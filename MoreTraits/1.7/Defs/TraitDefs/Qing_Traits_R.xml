@@ -34,6 +34,7 @@
 			<li>QING_LHSS</li>
 			<li>QING_FWZQ</li>
 			<li>Beauty</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_TZ</li>
 		</conflictingTraits>
 		<requiredWorkTags>
 			<li>Social</li>
@@ -95,6 +96,9 @@
 			<li>Social</li>
 			<li>PlantWork</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_HXJL</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XTPH</defName>
@@ -109,6 +113,10 @@
 				</randomMentalStateMtbDaysMoodCurve>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_SCBQ</li>
+			<li>QING_TBKR</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_LT</defName>
@@ -187,6 +195,7 @@
 		<conflictingTraits>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SJ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -215,6 +224,9 @@
 			<li>QING_YBKJ</li>
 			<li>QING_SSKJ</li>
 			<li>QING_JS</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_DWKJ</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_STKJ</li>
+			<li>QING_TBKR</li>
 		</conflictingTraits>
 		<modExtensions>
 			<li Class="QING_Traits.TraitHediffExtension">
@@ -402,6 +414,8 @@
 		<conflictingTraits>
 			<li>QING_YGT</li>
 			<li>QING_JST</li>
+			<li>QING_CT</li>
+			<li>QING_JZK</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -440,6 +454,8 @@
 		<conflictingTraits>
 			<li>QING_LP</li>
 			<li>QING_YGT</li>
+			<li>QING_CT</li>
+			<li>QING_JZK</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -477,6 +493,7 @@
 		<conflictingTraits>
 			<li>QING_LP</li>
 			<li>QING_JST</li>
+			<li>QING_CT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -530,6 +547,9 @@
 			<li>Violent</li>
 			<li>Animals</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_YYLS</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_HK</defName>
@@ -562,6 +582,11 @@
 			<li>Intellectual</li>
 			<!--智力-->
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_CFZN</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_LSYJ</li>
+			<li>QING_STJS</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_ZRT</defName>
@@ -625,6 +650,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_STGC</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_TF</defName>
@@ -699,6 +727,9 @@
 		<requiredWorkTags>
 			<li>Intellectual</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_CFZN</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_YDJJ</defName>
@@ -738,6 +769,9 @@
 				<showImmunityNotification>true</showImmunityNotification>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_XXYW</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_XJMY</defName>
@@ -753,6 +787,10 @@
 				<!--饥饿率乘数-->
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_GXJS</li>
+			<li>QING_TYZA</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_HXLX</defName>
@@ -878,6 +916,9 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_KQS</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_CJZ</defName>
@@ -1052,6 +1093,9 @@
 			<li>QING_WSHD</li>
 			<li>QING_JHSY</li>
 			<li>QING_ZRTH</li>
+			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
+			<li>QING_YRSY</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1087,6 +1131,9 @@
 			<li>QING_WSHD</li>
 			<li>QING_KRSY</li>
 			<li>QING_ZRTH</li>
+			<li>QING_HLSY</li>
+			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1130,6 +1177,9 @@
 				</statOffsets>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_DL</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_DJXM</defName>
@@ -1178,6 +1228,7 @@
 		<conflictingTraits>
 			<li>QING_YRFC</li>
 			<li>QING_DJXM</li>
+			<li>QING_HYBM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1945,6 +1996,33 @@
 						<!--只认正经吃饭（排除嗑药、尸体、输血包）-->
 					</li>
 				</locks>
+			</li>
+		</modExtensions>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_DKQH</defName>
+		<degreeDatas>
+			<li>
+				<label>癫狂契护</label>
+				<description>{PAWN_nameDef}的脑海里住着黑暗超凡智能霍拉克斯留下的低语。这让{PAWN_nameDef}的理智比常人更脆弱，更容易跌进精神崩溃；可一旦陷入疯狂，霍拉克斯的赐福会让刀剑与火焰反而难以伤及{PAWN_pronoun}半分。但每次从癫狂中清醒，回响都会把{PAWN_nameDef}再次推向崩溃的边缘。\n\n&lt;color=#00FF00&gt;【状态】\n - 崩溃状态下承伤 ×15%\n - 每次从精神崩溃中清醒获得高额情绪减益。&lt;/color&gt;</description>
+				<statOffsets>
+					<MentalBreakThreshold>0.25</MentalBreakThreshold>
+					<!--崩溃阈值：+25%-->
+				</statOffsets>
+			</li>
+		</degreeDatas>
+		<modExtensions>
+
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>QING_Hediff_DKQH</hediffDef>
+						<conditionCheckers>
+							<li>PawnMentalState_InAnyMentalState</li>
+						</conditionCheckers>
+					</li>
+				</hediffApplications>
 			</li>
 		</modExtensions>
 	</TraitDef>

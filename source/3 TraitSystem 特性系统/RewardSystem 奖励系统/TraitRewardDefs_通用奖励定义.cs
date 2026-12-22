@@ -429,6 +429,8 @@ namespace QING_Traits
         public List<string> corpseRiseSkipIfHediff;
         /// <summary>（CorpseRise用）是否强制要求 Anomaly 处于激活状态【默认false=按模式自动判定】</summary>
         public bool corpseRiseRequireAnomaly = false;
+        /// <summary>（CorpseRise用）复活成功时在角色位置播放的 EffecterDef 的 defName；留空=不播放</summary>
+        public string corpseRiseEffecterDefName;
 
         // ===== Divide 专用（死亡分裂：死亡时炸出一群角色）=====
         /// <summary>（Divide用）候选分裂体种类 defName 列表，每次随机取一个。
@@ -551,6 +553,7 @@ namespace QING_Traits
         public string extraGeneName;
         public List<string> skipIfHediff;
         public bool requireAnomaly = false;
+        public string effecterDefName;
 
         /// <summary>从 XML 配置快照出运行期参数</summary>
         public static CorpseRiseParams FromConfig(TraitRewardConfig config)
@@ -566,7 +569,8 @@ namespace QING_Traits
                 ignoreIndoors = config.corpseRiseIgnoreIndoors,
                 extraGeneName = config.corpseRiseExtraGeneName,
                 skipIfHediff = config.corpseRiseSkipIfHediff,
-                requireAnomaly = config.corpseRiseRequireAnomaly
+                requireAnomaly = config.corpseRiseRequireAnomaly,
+                effecterDefName = config.corpseRiseEffecterDefName
             };
         }
 
@@ -581,6 +585,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref extraGeneName, "extraGeneName");
             Scribe_Collections.Look(ref skipIfHediff, "skipIfHediff", LookMode.Value);
             Scribe_Values.Look(ref requireAnomaly, "requireAnomaly", false);
+            Scribe_Values.Look(ref effecterDefName, "effecterDefName");
         }
     }
 

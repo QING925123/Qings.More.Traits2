@@ -8,6 +8,18 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_MountainSensitive : ThoughtWorker
     {
+        private static readonly QING_Traits.ConditionCheckers.PawnMountainChecker mapMountainChecker = new()
+        {
+            Mode = QING_Traits.ConditionCheckers.PawnMountainChecker.MountainCheckMode.MapHasMountain,
+            RequiredMountainTiles = 100
+        };
+
+        private static readonly QING_Traits.ConditionCheckers.PawnMountainChecker nearbyMountainChecker = new()
+        {
+            Mode = QING_Traits.ConditionCheckers.PawnMountainChecker.MountainCheckMode.NearbyMountain,
+            DetectionRadius = 5
+        };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -18,13 +30,6 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
             }
 
-            // 创建山脉检测器（地图有山脉模式）
-            var mapMountainChecker = new QING_Traits.ConditionCheckers.PawnMountainChecker
-            {
-                Mode = QING_Traits.ConditionCheckers.PawnMountainChecker.MountainCheckMode.MapHasMountain,
-                RequiredMountainTiles = 100
-            };
-
             // 执行检测
             var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
             bool hasMountain = mapMountainChecker.Check(context);
@@ -33,13 +38,6 @@ namespace QING_Traits
             {
                 return ThoughtState.ActiveAtStage(0);
             }
-
-            // 检查附近是否有山脉
-            var nearbyMountainChecker = new QING_Traits.ConditionCheckers.PawnMountainChecker
-            {
-                Mode = QING_Traits.ConditionCheckers.PawnMountainChecker.MountainCheckMode.NearbyMountain,
-                DetectionRadius = 5
-            };
 
             bool hasNearbyMountain = nearbyMountainChecker.Check(context);
             if (hasNearbyMountain)

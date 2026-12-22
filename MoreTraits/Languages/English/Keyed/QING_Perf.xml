@@ -87,4 +87,177 @@
   <QING_Perf_TopModules>Slowest modules (P95)</QING_Perf_TopModules>
   <QING_Perf_Per1kTime>Time per 1k ticks</QING_Perf_Per1kTime>
   <QING_Perf_Per1kAlloc>Allocation per 1k ticks</QING_Perf_Per1kAlloc>
+  <QING_Perf_ShieldEmpty>No shield</QING_Perf_ShieldEmpty>
+  <QING_Perf_ShieldMiss>Shield cache misses</QING_Perf_ShieldMiss>
+  <QING_Perf_ShieldFar>Shields out of range</QING_Perf_ShieldFar>
+  <QING_Perf_ShieldDraw>Shields drawn</QING_Perf_ShieldDraw>
+  <QING_Perf_CheckerColumns>Checker	Calls	Time (ms)	Bytes	Hits	Candidates (nearby and combat)</QING_Perf_CheckerColumns>
+  <QING_Perf_CheckerLegend>Checker · Calls / Time / Bytes / Hits / Candidates (nearby, combat)</QING_Perf_CheckerLegend>
+  <QING_Perf_Check_Other>Other checkers</QING_Perf_Check_Other>
+  <QING_Perf_Check_ConfigurableConditionChecker>Configurable Condition</QING_Perf_Check_ConfigurableConditionChecker>
+  <QING_Perf_Check_ColonyItemChecker>Colony Item</QING_Perf_Check_ColonyItemChecker>
+  <QING_Perf_Check_PawnApparelChecker>Apparel</QING_Perf_Check_PawnApparelChecker>
+  <QING_Perf_Check_PawnBodyPartChecker>Body Part</QING_Perf_Check_PawnBodyPartChecker>
+  <QING_Perf_Check_PawnColonistChecker>Colonist</QING_Perf_Check_PawnColonistChecker>
+  <QING_Perf_Check_PawnColonyTraitChecker>Colony Trait</QING_Perf_Check_PawnColonyTraitChecker>
+  <QING_Perf_Check_PawnColonyWealthChecker>Colony Wealth</QING_Perf_Check_PawnColonyWealthChecker>
+  <QING_Perf_Check_PawnCombatChecker>Combat</QING_Perf_Check_PawnCombatChecker>
+  <QING_Perf_Check_PawnDietChecker>Diet</QING_Perf_Check_PawnDietChecker>
+  <QING_Perf_Check_PawnDraftChecker>Draft</QING_Perf_Check_PawnDraftChecker>
+  <QING_Perf_Check_PawnEnvironmentHazardChecker>Environment Hazard</QING_Perf_Check_PawnEnvironmentHazardChecker>
+  <QING_Perf_Check_PawnFactionChecker>Faction</QING_Perf_Check_PawnFactionChecker>
+  <QING_Perf_Check_PawnGameConditionChecker>Game Condition</QING_Perf_Check_PawnGameConditionChecker>
+  <QING_Perf_Check_PawnGenderMixedChecker>Gender Mixed</QING_Perf_Check_PawnGenderMixedChecker>
+  <QING_Perf_Check_PawnHediffChecker>Hediff</QING_Perf_Check_PawnHediffChecker>
+  <QING_Perf_Check_PawnInjuryChecker>Injury</QING_Perf_Check_PawnInjuryChecker>
+  <QING_Perf_Check_PawnJobChecker>Job</QING_Perf_Check_PawnJobChecker>
+  <QING_Perf_Check_PawnLightChecker>Light</QING_Perf_Check_PawnLightChecker>
+  <QING_Perf_Check_PawnLocationChecker>Location</QING_Perf_Check_PawnLocationChecker>
+  <QING_Perf_Check_PawnMechanitorChecker>Mechanitor</QING_Perf_Check_PawnMechanitorChecker>
+  <QING_Perf_Check_PawnMentalStateChecker>Mental State</QING_Perf_Check_PawnMentalStateChecker>
+  <QING_Perf_Check_PawnMetalhorrorChecker>Metalhorror</QING_Perf_Check_PawnMetalhorrorChecker>
+  <QING_Perf_Check_PawnMoodChecker>Mood</QING_Perf_Check_PawnMoodChecker>
+  <QING_Perf_Check_PawnMountainChecker>Mountain</QING_Perf_Check_PawnMountainChecker>
+  <QING_Perf_Check_PawnNearbyLivingThingChecker>Nearby Living Thing</QING_Perf_Check_PawnNearbyLivingThingChecker>
+  <QING_Perf_Check_PawnNeedChecker>Need</QING_Perf_Check_PawnNeedChecker>
+  <QING_Perf_Check_PawnPollutionChecker>Pollution</QING_Perf_Check_PawnPollutionChecker>
+  <QING_Perf_Check_PawnRecentlyDamagedChecker>Recently Damaged</QING_Perf_Check_PawnRecentlyDamagedChecker>
+  <QING_Perf_Check_PawnRelationshipChecker>Relationship</QING_Perf_Check_PawnRelationshipChecker>
+  <QING_Perf_Check_PawnRoomChecker>Room</QING_Perf_Check_PawnRoomChecker>
+  <QING_Perf_Check_PawnSeaChecker>Sea</QING_Perf_Check_PawnSeaChecker>
+  <QING_Perf_Check_PawnSeasonChecker>Season</QING_Perf_Check_PawnSeasonChecker>
+  <QING_Perf_Check_PawnSickChecker>Sick</QING_Perf_Check_PawnSickChecker>
+  <QING_Perf_Check_PawnSkillLevelChecker>Skill Level</QING_Perf_Check_PawnSkillLevelChecker>
+  <QING_Perf_Check_PawnSocialTraitChecker>Social Trait</QING_Perf_Check_PawnSocialTraitChecker>
+  <QING_Perf_Check_PawnSpaceHabitatChecker>Space Habitat</QING_Perf_Check_PawnSpaceHabitatChecker>
+  <QING_Perf_Check_PawnTemperatureChecker>Temperature</QING_Perf_Check_PawnTemperatureChecker>
+  <QING_Perf_Check_PawnTerrainChecker>Terrain</QING_Perf_Check_PawnTerrainChecker>
+  <QING_Perf_Check_PawnThoughtChecker>Thought</QING_Perf_Check_PawnThoughtChecker>
+  <QING_Perf_Check_PawnTimeChecker>Time</QING_Perf_Check_PawnTimeChecker>
+  <QING_Perf_Check_PawnTimeOfDayChecker>Time Of Day</QING_Perf_Check_PawnTimeOfDayChecker>
+  <QING_Perf_Check_PawnWeatherChecker>Weather</QING_Perf_Check_PawnWeatherChecker>
+  <QING_Perf_HediffMake>Create hediff</QING_Perf_HediffMake>
+  <QING_Perf_HediffMount>Add hediff</QING_Perf_HediffMount>
+  <QING_Perf_HediffDetach>Remove hediff</QING_Perf_HediffDetach>
+  <QING_Perf_HediffSource>Register source</QING_Perf_HediffSource>
+  <QING_Perf_HediffVisual>Initialize visuals</QING_Perf_HediffVisual>
+  <QING_Perf_HediffNotice>Hediff notification</QING_Perf_HediffNotice>
+  <QING_Perf_BatchFlush>Flush batch changes</QING_Perf_BatchFlush>
+  <QING_Perf_EventDispatch>Dispatch queued event</QING_Perf_EventDispatch>
+  <QING_Perf_RiseExecute>Revival execution</QING_Perf_RiseExecute>
+  <QING_Perf_RiseNative>Native revival</QING_Perf_RiseNative>
+  <QING_Perf_SeaHits>Sea map hits</QING_Perf_SeaHits>
+  <QING_Perf_SeaScans>Sea map scans</QING_Perf_SeaScans>
+  <QING_Perf_MountainHits>Mountain map hits</QING_Perf_MountainHits>
+  <QING_Perf_MountainScans>Mountain map scans</QING_Perf_MountainScans>
+  <QING_Perf_HediffAdded>Hediffs added</QING_Perf_HediffAdded>
+  <QING_Perf_HediffReused>Shared hediffs reused</QING_Perf_HediffReused>
+  <QING_Perf_HediffKept>Existing hediffs retained</QING_Perf_HediffKept>
+  <QING_Perf_HediffRejected>No separate instance after add</QING_Perf_HediffRejected>
+  <QING_Perf_HediffMakeFailed>Null hediff creation</QING_Perf_HediffMakeFailed>
+  <QING_Perf_BatchMax>Largest batch</QING_Perf_BatchMax>
+  <QING_Perf_QueueMax>Peak queue depth</QING_Perf_QueueMax>
+  <QING_Perf_RiseDue>Due revival attempts</QING_Perf_RiseDue>
+  <QING_Perf_RisePeak>Peak attempts per pass</QING_Perf_RisePeak>
+  <QING_Perf_RiseSuccess>Successful revivals</QING_Perf_RiseSuccess>
+  <QING_Perf_RiseRetry>Revival retries pending</QING_Perf_RiseRetry>
+  <QING_Perf_RiseTimeout>Revival timeouts</QING_Perf_RiseTimeout>
+  <QING_Perf_RiseInvalid>Invalid revival requests</QING_Perf_RiseInvalid>
+  <QING_Perf_ShieldInvalid>Missing pawn</QING_Perf_ShieldInvalid>
+  <QING_Perf_ShieldDead>Dead pawn</QING_Perf_ShieldDead>
+  <QING_Perf_ShieldOffMap>Unspawned pawn</QING_Perf_ShieldOffMap>
+  <QING_Perf_ShieldDepleted>Shield depleted</QING_Perf_ShieldDepleted>
+  <QING_Perf_ShieldCooling>Shield on cooldown</QING_Perf_ShieldCooling>
+  <QING_Perf_ShieldHidden>Shield hidden while undrafted</QING_Perf_ShieldHidden>
+  <QING_Perf_ShieldGraphic>Missing graphic or material</QING_Perf_ShieldGraphic>
+  <QING_Perf_TickDetail>Slowest ticks incl. rendering&#9;Time (ms)&#9;Bytes&#9;Events&#9;Added&#9;Full checks&#9;Revival attempts&#9;Largest single self time</QING_Perf_TickDetail>
+  <QING_Perf_StateDetail>HediffDef&#9;Requests&#9;Added&#9;Reused&#9;Removals&#9;Apply (ms)&#9;Apply bytes&#9;Same pawn reapplied within 120 ticks (min)&#9;Remove (ms)&#9;Peak removal (ms)&#9;Remove bytes&#9;Dead&#9;Off map&#9;Mount self bytes&#9;Mount peak (ms)</QING_Perf_StateDetail>
+  <QING_Perf_EventDetail>Event type&#9;Queued dispatches&#9;Immediate&#9;Dispatch (ms)&#9;Dispatch bytes</QING_Perf_EventDetail>
+  <QING_Perf_DetailOther>Other</QING_Perf_DetailOther>
+  <QING_Perf_Event_TraitAddedEvent>Trait added</QING_Perf_Event_TraitAddedEvent>
+  <QING_Perf_Event_TraitRemovedEvent>Trait removed</QING_Perf_Event_TraitRemovedEvent>
+  <QING_Perf_Event_PawnKilledEvent>Pawn killed</QING_Perf_Event_PawnKilledEvent>
+  <QING_Perf_Event_PawnResurrectedEvent>Pawn resurrected</QING_Perf_Event_PawnResurrectedEvent>
+  <QING_Perf_Event_PawnSpawnedEvent>Pawn spawned</QING_Perf_Event_PawnSpawnedEvent>
+  <QING_Perf_Event_PawnCounterEvent>Pawn counter</QING_Perf_Event_PawnCounterEvent>
+  <QING_Perf_ShieldMapSkipped>No shield on map</QING_Perf_ShieldMapSkipped>
+  <QING_Perf_AbsentTrait>No holder skips</QING_Perf_AbsentTrait>
+  <QING_Perf_IneligibleMaster>Ineligible slave masters skipped</QING_Perf_IneligibleMaster>
+  <QING_Perf_ShieldGate>Map shields incl. filtering</QING_Perf_ShieldGate>
+  <QING_Perf_TraitRemoveSync>Trait removal status and dependency sync</QING_Perf_TraitRemoveSync>
+  <QING_Perf_TraitAddSync>Trait add status and dependency sync</QING_Perf_TraitAddSync>
+  <QING_Perf_ConditionKey>Condition key reflection</QING_Perf_ConditionKey>
+  <QING_Perf_EventSlices>Early batches</QING_Perf_EventSlices>
+  <QING_Perf_SliceMax>Largest early batch</QING_Perf_SliceMax>
+  <QING_Perf_EventDeadline>Over 64 at deadline</QING_Perf_EventDeadline>
+  <QING_Perf_SyncOnly>Dependency-only additions</QING_Perf_SyncOnly>
+  <QING_Perf_EventMerged>Merged generation syncs</QING_Perf_EventMerged>
+  <QING_Perf_ExpandedSlices>Early batches over 64</QING_Perf_ExpandedSlices>
+  <QING_Perf_RadiusGrid>Radius spatial index</QING_Perf_RadiusGrid>
+  <QING_Perf_DistanceJob>Distance job including setup and wait</QING_Perf_DistanceJob>
+  <QING_Perf_JobPoints>Parallel distance points</QING_Perf_JobPoints>
+  <QING_Perf_GridBuild>Radius index builds</QING_Perf_GridBuild>
+  <QING_Perf_GridReuse>Radius index reuse</QING_Perf_GridReuse>
+  <QING_Perf_LocalMerged>Local dependency merges</QING_Perf_LocalMerged>
+  <QING_Perf_ColdColumns>First (ms)	Later avg (ms)	Later peak (ms)&#9;First bytes&#9;Later avg bytes</QING_Perf_ColdColumns>
+  <QING_Perf_ShieldEnergy>Shield energy read</QING_Perf_ShieldEnergy>
+  <QING_Perf_ShieldMaterial>Shield material</QING_Perf_ShieldMaterial>
+  <QING_Perf_ShieldSubmit>Shield draw submission</QING_Perf_ShieldSubmit>
+  <QING_Perf_DirtyGrant>Dirty ability check</QING_Perf_DirtyGrant>
+  <QING_Perf_DirtyRefresh>Dirty pawn refresh</QING_Perf_DirtyRefresh>
+  <QING_Perf_RiseAfter>Post-resurrection</QING_Perf_RiseAfter>
+  <QING_Perf_Steady>After 600 ticks (ticks / ms per 1k / bytes per 1k)</QING_Perf_Steady>
+  <QING_Perf_MountHooks>Before-add handlers</QING_Perf_MountHooks>
+  <QING_Perf_MountCounter>After-add sickness counter</QING_Perf_MountCounter>
+  <QING_Perf_RiseGene>Revival gene</QING_Perf_RiseGene>
+  <QING_Perf_RiseFaction>Revival faction</QING_Perf_RiseFaction>
+  <QING_Perf_BodyAdd>Body health on add</QING_Perf_BodyAdd>
+  <QING_Perf_BodyRemove>Body health on removal</QING_Perf_BodyRemove>
+  <QING_Perf_RiseLog>Revival logging</QING_Perf_RiseLog>
+  <QING_Perf_RiseShambler>Shambler revival</QING_Perf_RiseShambler>
+  <QING_Perf_RiseMutant>Mutant conversion</QING_Perf_RiseMutant>
+  <QING_Perf_EventInvalidate>Event invalidation</QING_Perf_EventInvalidate>
+  <QING_Perf_EventDedup>Event deduplication</QING_Perf_EventDedup>
+  <QING_Perf_EventEnqueue>Event enqueue</QING_Perf_EventEnqueue>
+  <QING_Perf_ShieldEligibility>Shield eligibility</QING_Perf_ShieldEligibility>
+  <QING_Perf_NearbyScan>Nearby roster scan</QING_Perf_NearbyScan>
+  <QING_Perf_NearbyDirect>Direct roster scans</QING_Perf_NearbyDirect>
+  <QING_Perf_NearbyLarge>Multi-cell fallbacks</QING_Perf_NearbyLarge>
+  <QING_Perf_NearbyRadial>Radial scans</QING_Perf_NearbyRadial>
+  <QING_Perf_ShieldReuse>Shield same-tick reuse</QING_Perf_ShieldReuse>
+  <QING_Perf_RemoveRegistered>Unregister trait instances</QING_Perf_RemoveRegistered>
+  <QING_Perf_RemoveFallback>Clean up by source on removal</QING_Perf_RemoveFallback>
+  <QING_Perf_RemoveNotify>Notify dependents on removal</QING_Perf_RemoveNotify>
+  <QING_Perf_ShieldOffView>Shields outside view</QING_Perf_ShieldOffView>
+  <QING_Perf_ShieldOccluded>Shields outside map or hidden by fog or surface depth</QING_Perf_ShieldOccluded>
+  <QING_Perf_ShieldInvisible>Shields hidden by psychological invisibility</QING_Perf_ShieldInvisible>
+  <QING_Perf_RenderSplit>Window&#9;Other modules (ms/1k ticks)&#9;Map shields (ms/1k ticks)&#9;Shield passes&#9;μs per pass</QING_Perf_RenderSplit>
+  <QING_Perf_RenderAll>Full window</QING_Perf_RenderAll>
+  <QING_Perf_RenderSteady>After 600 ticks</QING_Perf_RenderSteady>
+  <QING_Perf_MountDynamic>Dynamic trigger on add</QING_Perf_MountDynamic>
+  <QING_Perf_MountEventCounter>Event counter on add</QING_Perf_MountEventCounter>
+  <QING_Perf_RiseResurrect>Direct resurrection incl. pre-mutation</QING_Perf_RiseResurrect>
+  <QING_Perf_RiseNotify>Revival notification (this mod)</QING_Perf_RiseNotify>
+  <QING_Perf_RiseEligibility>Shambler eligibility</QING_Perf_RiseEligibility>
+  <QING_Perf_MountSegments>Mount segments (complete observations incl. patches, already counted)	Calls	Total (ms)	Bytes	Peak (ms)	Max bytes per call</QING_Perf_MountSegments>
+  <QING_Perf_MountSegment0>Entry to AddDirect postfix</QING_Perf_MountSegment0>
+  <QING_Perf_MountSegment1>AddDirect postfix to health tracker postfix</QING_Perf_MountSegment1>
+  <QING_Perf_MountSegment2>Health tracker postfix to return</QING_Perf_MountSegment2>
+  <QING_Perf_ShamblerSegments>Shambler (complete observations, included in native call)	Calls	Total (ms)	Bytes	Peak (ms)	Max bytes per call</QING_Perf_ShamblerSegments>
+  <QING_Perf_ShamblerSegment0>Entry to revival postfix</QING_Perf_ShamblerSegment0>
+  <QING_Perf_ShamblerSegment1>Mod revival notification</QING_Perf_ShamblerSegment1>
+  <QING_Perf_ShamblerSegment2>End of notification to return</QING_Perf_ShamblerSegment2>
+  <QING_Perf_ResurrectSegments>Direct resurrection (complete observations, included in native call)	Calls	Total (ms)	Bytes	Peak (ms)	Max bytes per call</QING_Perf_ResurrectSegments>
+  <QING_Perf_ResurrectSegment0>Entry to revival postfix</QING_Perf_ResurrectSegment0>
+  <QING_Perf_ResurrectSegment1>Mod revival notification</QING_Perf_ResurrectSegment1>
+  <QING_Perf_ResurrectSegment2>End of notification to return</QING_Perf_ResurrectSegment2>
+  <QING_Perf_LimbFast>Optimized limb traversals during mount</QING_Perf_LimbFast>
+  <QING_Perf_LimbFallback>Vanilla limb fallbacks during mount</QING_Perf_LimbFallback>
+  <QING_Perf_LimbConflict>Mounts using vanilla due to patch compatibility</QING_Perf_LimbConflict>
+  <QING_Perf_LimbHarFast>Of optimized traversals, those using the HAR body resolver</QING_Perf_LimbHarFast>
+  <QING_Perf_LimbConflictDetail>First limb compatibility fallback (target / owner / patch or reason)</QING_Perf_LimbConflictDetail>
+  <QING_Perf_NeedRecalc>Needs recalculation from trait sync</QING_Perf_NeedRecalc>
+  <QING_Perf_NeedLog>Needs debug logging including generation batches</QING_Perf_NeedLog>
+  <QING_Perf_NeedLogLines>Needs debug entries</QING_Perf_NeedLogLines>
+  <QING_Perf_NeedLogWrites>Needs debug log writes</QING_Perf_NeedLogWrites>
 </LanguageData>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_YWZ_Gizmo_Label>Shadow Return ({0}s)</QING_YWZ_Gizmo_Label>
+  <QING_YWZ_Gizmo_Label_Disabled>Shadow Return (No Shadow)</QING_YWZ_Gizmo_Label_Disabled>
+  <QING_YWZ_Gizmo_Desc>Instantly return to your shadow's position. If that spot is blocked, you land on the nearest valid cell within 3 cells.\nAfter returning, a Static Field unfolds at the landing cell and you are stunned for 5 seconds: you cannot act, but the field prevents all damage. Leaving the landing cell ends the field immediately. Using this ability consumes the shadow.</QING_YWZ_Gizmo_Desc>
+  <QING_YWZ_Countdown_Shadow>Shadow {0}s</QING_YWZ_Countdown_Shadow>
+  <QING_YWZ_Countdown_Field>Static {0}s</QING_YWZ_Countdown_Field>
+  <QING_YWZ_Fail_NoTrait>This pawn is not a Shadow Warrior.</QING_YWZ_Fail_NoTrait>
+  <QING_YWZ_Fail_NoShadow>You need to leave a shadow by jumping first.</QING_YWZ_Fail_NoShadow>
+  <QING_YWZ_Fail_Downed>You cannot use Shadow Return while downed.</QING_YWZ_Fail_Downed>
+  <QING_YWZ_Fail_Unavailable>Shadow Return is not available right now.</QING_YWZ_Fail_Unavailable>
+  <QING_YWZ_Fail_NoLanding>There is no free landing spot within 3 cells of the shadow.</QING_YWZ_Fail_NoLanding>
+</LanguageData>

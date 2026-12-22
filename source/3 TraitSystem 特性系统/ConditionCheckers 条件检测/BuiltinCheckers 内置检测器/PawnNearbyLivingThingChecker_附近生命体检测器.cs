@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using QING_Traits.Utilities;
 using RimWorld;
 using Verse;
@@ -122,7 +121,7 @@ namespace QING_Traits.ConditionCheckers
     /// 设计原则：
     /// - 单一入口：所有"附近有什么"的检测都走这里
     /// - 可扩展：新增目标类型只需扩展 LivingThingKind 枚举
-    /// - 高性能：使用 GenRadial.RadialDistinctThingsAround 利用空间索引
+    /// - 按 GenRadial.RadialPattern 扫描，仅对多格角色去重
     /// - 向后兼容：原有三个检测器通过桥接层委托到此检测器
     /// </summary>
     public class PawnNearbyLivingThingChecker : ConditionCheckerBase
@@ -234,94 +233,156 @@ namespace QING_Traits.ConditionCheckers
 
         #region 核心检测逻辑
 
-        /// <summary>
-        /// 执行条件检测（入口方法）
-        /// 根据配置的 CheckMode 分发到具体的检测子方法
-        /// </summary>
+        // 布尔缓存不能恢复目标数量，计数模式必须填充当前调用的上下文。
+        protected override bool UseTickCache => CheckMode != NearbyLivingThingCheckMode.CountTargets;
+
+        [ThreadStatic] private static List<Pawn> nearbyBuffer;
+
+        private bool Eligible(Pawn source, Pawn target) =>
+            !(ExcludeSelf && source == target) && !(RequireAlive && target.Dead) &&
+            (RequiredJobDef == null || target.CurJob?.def == RequiredJobDef) &&
+            MatchesTargetKind(target) && (!RequireWild || IsWildAnimal(target)) &&
+            MatchesHostileFilter(target, source);
+
         protected override bool DoCheck(ConditionCheckContext context)
         {
-            // 前置检查：必须在地图上
-            if (context.Pawn?.Map == null)
-                return false;
-
-            // 获取检测范围内的候选目标
-            var targets = GetNearbyTargets(context);
-
-            // 根据检测模式分发
-            return CheckMode switch
+            Pawn source = context.Pawn;
+            if (source?.Map == null) return false;
+            Map map = source.MapHeld;
+            IntVec3 center = source.PositionHeld;
+            int cells = GenRadial.NumCellsInRadius(DetectionRadius);
+            int count = 0;
+            // 保留有顺序要求的详情查询和小范围早退。大范围无详情查询按原版最后一格确定边界。
+            if (!context.IncludeDetail &&
+                cells >= 128 && DetectionRadius <= 64f && DetectionRadius >= 0f)
             {
-                NearbyLivingThingCheckMode.HasTarget => CheckHasTarget(context, targets),
-                NearbyLivingThingCheckMode.CountTargets => CheckCountTargets(context, targets),
-                NearbyLivingThingCheckMode.HasTargetWithTrait => CheckHasTargetWithTrait(context, targets),
-                NearbyLivingThingCheckMode.HasHostileTarget => CheckHasHostileTarget(context, targets),
-                NearbyLivingThingCheckMode.HasFriendlyTarget => CheckHasFriendlyTarget(context, targets),
-                NearbyLivingThingCheckMode.HasWildTarget => CheckHasWildTarget(context, targets),
-                _ => false,
-            };
+                var roster = map.mapPawns.AllPawnsSpawned;
+                if (roster.Count > 0 && cells > roster.Count * 2)
+                {
+                    var buffer = nearbyBuffer ?? new List<Pawn>();
+                    nearbyBuffer = null;
+                    try
+                    {
+                        var edge = GenRadial.RadialPattern[cells - 1];
+                        int limit = edge.x * edge.x + edge.z * edge.z;
+                        bool direct = roster.Count <= 1024;
+                        if (direct ? CollectNearby(roster, center, limit, buffer)
+                                   : RadiusGrid.Collect(map, roster, center, (float)Math.Ceiling(DetectionRadius), buffer, true))
+                        {
+                            foreach (var target in buffer)
+                            {
+                                if (target == null || !target.Spawned || target.Map != map) continue;
+                                if (!direct && !WithinLimit(target.Position, center, limit)) continue;
+                                PerfMonitor.Candidate();
+                                if (!Eligible(source, target)) continue;
+                                if (CheckMode != NearbyLivingThingCheckMode.CountTargets)
+                                {
+                                    if (MatchesMode(context, target)) return true;
+                                    continue;
+                                }
+                                if (++count > MaxCount && MaxCount > 0) return false;
+                            }
+                            return CheckMode == NearbyLivingThingCheckMode.CountTargets && FinishCount(context, count);
+                        }
+                        PerfMonitor.Add(PerfCounter.NearbyLarge);
+                    }
+                    finally { buffer.Clear(); nearbyBuffer = buffer; }
+                }
+            }
+            PerfMonitor.Add(PerfCounter.NearbyRadial);
+            HashSet<Pawn> large = null;
+
+            // 保持原版径向顺序与边界，只有多格角色才需要去重。
+            for (int i = 0; i < cells; i++)
+            {
+                IntVec3 cell = center + GenRadial.RadialPattern[i];
+                if (!cell.InBounds(map)) continue;
+                var things = cell.GetThingList(map);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    if (things[j] is not Pawn target) continue;
+                    if ((target.def.size.x > 1 || target.def.size.z > 1) &&
+                        !(large ??= new HashSet<Pawn>()).Add(target)) continue;
+                    PerfMonitor.Candidate();
+                    if (!Eligible(source, target)) continue;
+                    if (CheckMode == NearbyLivingThingCheckMode.CountTargets)
+                    {
+                        if (++count > MaxCount && MaxCount > 0) return false;
+                    }
+                    else if (MatchesMode(context, target)) return true;
+                }
+            }
+            return CheckMode == NearbyLivingThingCheckMode.CountTargets && FinishCount(context, count);
         }
 
-        #endregion
-
-        #region 获取附近目标
-
-        /// <summary>
-        /// 获取检测范围内的所有符合条件的目标
-        ///
-        /// 性能优化说明：
-        /// 使用 GenRadial.RadialDistinctThingsAround 进行空间范围查询，
-        /// 该方法利用 RimWorld 内部的空间索引（ThingGrid），比手动遍历
-        /// 地图上所有 Pawn 再计算距离的方式快数个数量级。
-        ///
-        /// useCenterAsIfTarget=true 参数让引擎优先使用中心点作为查询锚点，
-        /// 进一步减少内部计算量。
-        /// </summary>
-        /// <param name="context">检测上下文</param>
-        /// <returns>符合基础空间和类型过滤的目标枚举</returns>
-        private IEnumerable<Pawn> GetNearbyTargets(ConditionCheckContext context)
+        // 单次查询直接按名单顺序收集，避免建桶和排序。全名单确认无多格角色后才调用条件判定。
+        private static bool CollectNearby(IReadOnlyList<Pawn> roster, IntVec3 center, int limit, List<Pawn> buffer)
         {
-            Pawn source = context.Pawn;
-
-            // 使用 GenRadial 进行高效的范围查询（利用内部空间索引）
-            foreach (var thing in GenRadial.RadialDistinctThingsAround(
-                source.PositionHeld,
-                source.MapHeld,
-                DetectionRadius,
-                true))  // useCenterAsTargetIfPossible=true 提升性能
+            using var sample = PerfMonitor.Measure(PerfModule.NearbyScan);
+            PerfMonitor.Add(PerfCounter.NearbyDirect);
+            for (int i = 0; i < roster.Count; i++)
             {
-                // 必须是 Pawn
-                if (thing is not Pawn target)
-                    continue;
-
-                // === 类型过滤 ===
-                if (!MatchesTargetKind(target))
-                    continue;
-
-                // === 基础过滤 ===
-
-                // 排除自己
-                if (ExcludeSelf && target == source)
-                    continue;
-
-                // 存活检查
-                if (RequireAlive && target.Dead)
-                    continue;
-
-                // === 敌对关系过滤 ===
-                if (!MatchesHostileFilter(target, source))
-                    continue;
-
-                // === 特殊过滤 ===
-
-                // 工作过滤（仅对人类有意义）
-                if (RequiredJobDef != null && target.CurJob?.def != RequiredJobDef)
-                    continue;
-
-                // 野生过滤（仅对动物有意义）
-                if (RequireWild && !IsWildAnimal(target))
-                    continue;
-
-                yield return target;
+                var target = roster[i];
+                if (target == null) continue;
+                var size = target.def.size;
+                if (size.x > 1 || size.z > 1) return false;
+                if (WithinLimit(target.Position, center, limit)) buffer.Add(target);
             }
+            return true;
+        }
+
+        private static bool WithinLimit(IntVec3 pos, IntVec3 center, int limit)
+        {
+            int dx = pos.x - center.x, dz = pos.z - center.z;
+            return dx * dx + dz * dz <= limit;
+        }
+
+        private bool FinishCount(ConditionCheckContext context, int count)
+        {
+            if (count < MinCount) return false;
+            context.SetExtraData("targetCount", count);
+            if (TargetKinds == LivingThingKind.Mechanoid) context.SetExtraData("mechanoidCount", count);
+            if (context.IncludeDetail)
+            {
+                string max = MaxCount > 0 ? MaxCount.ToString() : "∞";
+                context.ResultDetail = "QING_NearbyLivingThing_CountTargets".Translate(count, MinCount, max);
+            }
+            return true;
+        }
+
+        private bool MatchesMode(ConditionCheckContext context, Pawn target)
+        {
+            string key;
+            switch (CheckMode)
+            {
+                case NearbyLivingThingCheckMode.HasTarget:
+                    if (context.IncludeDetail) context.ResultDetail = "QING_NearbyLivingThing_HasTarget".Translate();
+                    return true;
+                case NearbyLivingThingCheckMode.HasTargetWithTrait:
+                    if (RequiredTraitDefNames == null || target.story?.traits == null) return false;
+                    foreach (string name in RequiredTraitDefNames)
+                    {
+                        var trait = DefDatabase<TraitDef>.GetNamedSilentFail(name);
+                        if (trait == null || !target.story.traits.HasTrait(trait)) continue;
+                        if (context.IncludeDetail)
+                            context.ResultDetail = "QING_NearbyLivingThing_HasTargetWithTrait".Translate(trait.LabelCap);
+                        return true;
+                    }
+                    return false;
+                case NearbyLivingThingCheckMode.HasHostileTarget when target.HostileTo(context.Pawn):
+                    key = "QING_NearbyLivingThing_HasHostileTarget";
+                    break;
+                case NearbyLivingThingCheckMode.HasFriendlyTarget when target.Faction == context.Pawn.Faction && !target.HostileTo(context.Pawn):
+                    key = "QING_NearbyLivingThing_HasFriendlyTarget";
+                    break;
+                case NearbyLivingThingCheckMode.HasWildTarget when IsWildAnimal(target):
+                    key = "QING_NearbyLivingThing_HasWildTarget";
+                    break;
+                default:
+                    return false;
+            }
+            if (context.IncludeDetail) context.ResultDetail = key.Translate(target.LabelShort);
+            return true;
         }
 
         /// <summary>
@@ -387,172 +448,6 @@ namespace QING_Traits.ConditionCheckers
                 return true;
 
             return false;
-        }
-
-        #endregion
-
-        #region 各模式的检测实现
-
-        /// <summary>
-        /// 检测是否有附近目标
-        /// 只要找到至少1个即返回 true
-        /// </summary>
-        private bool CheckHasTarget(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            // 使用 Any() 在找到第一个匹配项时立即返回，避免不必要的完整枚举
-            bool found = targets.Any();
-
-            if (found)
-            {
-                context.ResultDetail = "QING_NearbyLivingThing_HasTarget".Translate();
-            }
-
-            return found;
-        }
-
-        /// <summary>
-        /// 检测附近目标数量是否在 [MinCount, MaxCount] 范围内
-        /// </summary>
-        private bool CheckCountTargets(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            int count = targets.Count();
-
-            // 数量下限检查
-            if (count < MinCount)
-                return false;
-
-            // 数量上限检查（MaxCount <= 0 表示无上限）
-            if (MaxCount > 0 && count > MaxCount)
-                return false;
-
-            // 将数量存入上下文，供后续效果器使用
-            context.SetExtraData("targetCount", count);
-
-            // 向后兼容：当仅检测机械体时，额外存储为 "mechanoidCount"
-            // 确保 ThoughtWorker_QING_QX_NearMechanoids 等旧消费者无需修改即可继续工作
-            if (TargetKinds == LivingThingKind.Mechanoid)
-            {
-                context.SetExtraData("mechanoidCount", count);
-            }
-
-            string maxStr = MaxCount > 0 ? MaxCount.ToString() : "∞";
-            context.ResultDetail = "QING_NearbyLivingThing_CountTargets".Translate(count, MinCount, maxStr);
-
-            return true;
-        }
-
-        /// <summary>
-        /// 检测附近是否有携带指定特性的目标
-        /// 遍历目标列表，检查每个目标的 story.traits
-        /// </summary>
-        private bool CheckHasTargetWithTrait(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            // 前置检查：必须配置了特性列表
-            if (RequiredTraitDefNames == null || RequiredTraitDefNames.Count == 0)
-                return false;
-
-            // 解析特性名称为 TraitDef（静默忽略无法解析的名称）
-            var traitDefs = ResolveTraitDefs(RequiredTraitDefNames);
-            if (traitDefs.Count == 0)
-                return false;
-
-            // 遍历目标，查找第一个带有任一指定特性的目标
-            foreach (var target in targets)
-            {
-                // 只有拥有故事系统的 Pawn 才有特性（主要是人类）
-                if (target.story?.traits == null)
-                    continue;
-
-                foreach (var traitDef in traitDefs)
-                {
-                    if (target.story.traits.HasTrait(traitDef))
-                    {
-                        context.ResultDetail = "QING_NearbyLivingThing_HasTargetWithTrait".Translate(traitDef.LabelCap);
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// 检测附近是否有敌对目标
-        /// 此模式下会额外执行一次 HostileTo 检查（即使 HostileMode 不是 HostileOnly）
-        /// 确保结果的准确性
-        /// </summary>
-        private bool CheckHasHostileTarget(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            foreach (var target in targets)
-            {
-                if (target.HostileTo(context.Pawn))
-                {
-                    context.ResultDetail = "QING_NearbyLivingThing_HasHostileTarget".Translate(target.LabelShort);
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// 检测附近是否有友方目标（同派系 + 非敌对）
-        /// </summary>
-        private bool CheckHasFriendlyTarget(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            foreach (var target in targets)
-            {
-                if (!target.HostileTo(context.Pawn) && target.Faction == context.Pawn.Faction)
-                {
-                    context.ResultDetail = "QING_NearbyLivingThing_HasFriendlyTarget".Translate(target.LabelShort);
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>
-        /// 检测附近是否有野生动物
-        /// 仅对 Animal 目标类型有实际意义
-        /// 对其他目标类型始终返回 false（因为非动物不可能是"野生"的）
-        /// </summary>
-        private bool CheckHasWildTarget(ConditionCheckContext context, IEnumerable<Pawn> targets)
-        {
-            foreach (var target in targets)
-            {
-                if (IsWildAnimal(target))
-                {
-                    context.ResultDetail = "QING_NearbyLivingThing_HasWildTarget".Translate(target.LabelShort);
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        #endregion
-
-        #region 工具方法
-
-        /// <summary>
-        /// 将特性 Def 名称列表解析为 TraitDef 列表
-        /// 静默忽略无法解析的名称，保证部分名称无效时不影响整体功能
-        /// </summary>
-        /// <param name="traitDefNames">特性 Def 名称列表</param>
-        /// <returns>成功解析的 TraitDef 列表</returns>
-        private static List<TraitDef> ResolveTraitDefs(List<string> traitDefNames)
-        {
-            var result = new List<TraitDef>(traitDefNames.Count);
-
-            foreach (string name in traitDefNames)
-            {
-                TraitDef def = DefDatabase<TraitDef>.GetNamedSilentFail(name);
-                if (def != null)
-                    result.Add(def);
-            }
-
-            return result;
         }
 
         #endregion

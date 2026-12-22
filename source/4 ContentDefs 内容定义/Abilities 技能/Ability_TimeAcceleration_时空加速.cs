@@ -193,21 +193,8 @@ namespace QING_Traits
         {
             Map map = targetPawn.Map;
 
-            // 1. 时空扭曲特效 - 使用多个闪光粒子
-            for (int i = 0; i < 5; i++)
-            {
-                Vector3 offset = new(
-                    Rand.Range(-0.5f, 0.5f),
-                    0,
-                    Rand.Range(-0.5f, 0.5f)
-                );
-                FleckMaker.ThrowLightningGlow(targetPawn.DrawPos + offset, map, 1.5f);
-            }
-
-            // 2. 时间加速特效 - 使用闪光
-            MoteMaker.MakeAttachedOverlay(targetPawn, DefDatabase<ThingDef>.GetNamed("Mote_ResurrectFlash"), default, 2f, -1f);
-
-            // 3. 显示"时间加速"文字
+            // 表盘与轨道由前摇驱动，到点只闪一次。
+            FleckMaker.ThrowLightningGlow(targetPawn.DrawPos, map, 1.1f);
             MoteMaker.ThrowText(
                 targetPawn.DrawPos + new Vector3(0, 0, 0.5f),
                 map,
@@ -215,18 +202,6 @@ namespace QING_Traits
                 ColorLibrary.Cyan,
                 3f
             );
-
-            // 4. 环形扩散特效
-            for (int i = 0; i < 8; i++)
-            {
-                float angle = (float)i / 8f * 2f * (float)Math.PI;
-                Vector3 pos = targetPawn.DrawPos + new Vector3(
-                    (float)Math.Cos(angle) * 1f,
-                    0,
-                    (float)Math.Sin(angle) * 1f
-                );
-                FleckMaker.ThrowLightningGlow(pos, map, 1.0f);
-            }
         }
 
         /// <summary>

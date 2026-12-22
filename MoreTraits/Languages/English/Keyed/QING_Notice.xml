@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Notice board window -->
+	<QING_Notice_WindowTitle>Update Notices</QING_Notice_WindowTitle>
+	<QING_Notice_ListHeader>Notices</QING_Notice_ListHeader>
+	<QING_Notice_UnreadCount>{0} unread</QING_Notice_UnreadCount>
+	<QING_Notice_AllRead>All read</QING_Notice_AllRead>
+	<QING_Notice_MarkAllRead>Mark all read</QING_Notice_MarkAllRead>
+	<QING_Notice_MarkAllReadTip>Marks every notice as read, clearing all unread dots.</QING_Notice_MarkAllReadTip>
+	<QING_Notice_ResetRead>Reset read</QING_Notice_ResetRead>
+	<QING_Notice_ResetReadTip>Clears the read history so every notice becomes unread again. Useful for re-reading old changelogs.</QING_Notice_ResetReadTip>
+	<QING_Notice_Empty>No notices yet.\nDrop Markdown files into this mod's About/Notices/ folder to populate this list.</QING_Notice_Empty>
+	<QING_Notice_SelectHint>Select a notice on the left to read it.</QING_Notice_SelectHint>
+	<QING_Notice_NoBody>This notice has no body text.</QING_Notice_NoBody>
+
+	<!-- Notice kind badges -->
+	<QING_Notice_Kind_Update>Update</QING_Notice_Kind_Update>
+	<QING_Notice_Kind_Hotfix>Hotfix</QING_Notice_Kind_Hotfix>
+	<QING_Notice_Kind_Guide>Guide</QING_Notice_Kind_Guide>
+	<QING_Notice_Kind_News>News</QING_Notice_Kind_News>
+
+	<!-- Entry points -->
+	<QING_Notice_OpenBoard>View update notices</QING_Notice_OpenBoard>
+	<QING_Notice_OpenBoardTip>Opens the notice board with this mod's changelogs and gameplay guides.</QING_Notice_OpenBoardTip>
+	<QING_Settings_Tab_Notice>Notices</QING_Settings_Tab_Notice>
+	<QING_Notice_MainMenuButton>Notices</QING_Notice_MainMenuButton>
+	<QING_Notice_MainMenuButtonTip>Changelogs and gameplay guides for this mod. A dot means unread entries.</QING_Notice_MainMenuButtonTip>
+
+	<!-- Settings page -->
+	<QING_Notice_Settings_Title>Overview</QING_Notice_Settings_Title>
+	<QING_Notice_TotalCount>{0} total</QING_Notice_TotalCount>
+	<QING_Notice_Settings_OptionsTitle>Notice options</QING_Notice_Settings_OptionsTitle>
+	<QING_Notice_Settings_PreviewTitle>Recent notices</QING_Notice_Settings_PreviewTitle>
+	<QING_Notice_AutoPopup>Show unread notices on game start</QING_Notice_AutoPopup>
+	<QING_Notice_AutoPopupTip>Pops up only when there really are unread notices. Closing the automatic popup marks those notices as read and saves that state, so it will not pop up again on the next save load. Turn this off to disable the popup entirely.</QING_Notice_AutoPopupTip>
+</LanguageData>

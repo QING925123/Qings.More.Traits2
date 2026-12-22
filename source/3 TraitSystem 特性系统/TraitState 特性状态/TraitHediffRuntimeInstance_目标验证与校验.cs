@@ -86,7 +86,9 @@ namespace QING_Traits
         {
             if (config.targetBodyPart != null)
             {
-                return target.RaceProps.body.AllParts.FirstOrDefault(x => x.def == config.targetBodyPart);
+                foreach (var part in target.RaceProps.body.AllParts)
+                    if (part.def == config.targetBodyPart) return part;
+                return null;
             }
             else if (config.randomBodyPart)
             {
@@ -158,9 +160,7 @@ namespace QING_Traits
                         if (!CheckConditions(config))
                         {
                             // 条件不满足，移除健康状态
-                            // 使用宽松模式：不检查来源标记，因为旧存档中的状态可能没有来源信息
-                            RemoveHediffFromPawnLoose(pawn, config.hediffDef);
-                            removedCount++;
+                            if (RemoveHediffFromPawn(pawn, config.hediffDef)) removedCount++;
                         }
                     }
                 }

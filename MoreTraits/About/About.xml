@@ -22,6 +22,9 @@
 		<li>Ludeon.RimWorld.Biotech</li>
 		<li>Ludeon.RimWorld.Anomaly</li>
 	</loadAfter>
+	<incompatibleWith>
+		<li>Q.M</li>
+	</incompatibleWith>
 
 	<description>
 [h1][b]Version: 2.7[/b][/h1]

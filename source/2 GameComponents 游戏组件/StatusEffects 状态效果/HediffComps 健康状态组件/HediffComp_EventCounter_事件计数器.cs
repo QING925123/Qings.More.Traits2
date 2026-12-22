@@ -62,11 +62,7 @@ namespace QING_Traits
         public override void CompPostMake()
         {
             base.CompPostMake();
-            remainingCount = Props.maxCount;
-            startTime = Find.TickManager.TicksGame;
-            // 初始化睡眠状态，避免在Pawn已经睡着/已经死眠时挂载组件被误判为"刚入睡"或"刚睡醒"
-            wasAsleep = IsPawnAsleep();
-            wasDeathresting = IsPawnDeathresting();
+            InitializeCounter();
         }
 
         /// <summary>
@@ -74,16 +70,23 @@ namespace QING_Traits
         /// </summary>
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
+            using var sample = PerfMonitor.MeasureMountComponent(parent, PerfModule.MountEventCounter);
             base.CompPostPostAdd(dinfo);
-            remainingCount = Props.maxCount;
-            startTime = Find.TickManager.TicksGame;
-            // 初始化睡眠状态，避免在Pawn已经睡着/已经死眠时挂载组件被误判为"刚入睡"或"刚睡醒"
-            wasAsleep = IsPawnAsleep();
-            wasDeathresting = IsPawnDeathresting();
+            InitializeCounter();
 
             // 计数器挂载是 hediff 集合变化的两处正式时机之一，也是查找缓存的第一层保险：
             // 通知缓存失效，下次查询会重新扫描。详见 Qing_EventCounterCache 的类注释。
             Qing_EventCounterCache.Invalidate(Pawn);
+        }
+
+        // 创建和实际挂载可能相隔多刻，两个时点各读取一次当前睡眠和死眠状态。
+        private void InitializeCounter()
+        {
+            remainingCount = Props.maxCount;
+            startTime = Find.TickManager.TicksGame;
+            bool asleep = Pawn?.jobs?.curDriver?.asleep ?? false;
+            wasDeathresting = IsPawnDeathresting();
+            wasAsleep = asleep || wasDeathresting;
         }
 
         /// <summary>
@@ -402,6 +405,8 @@ namespace QING_Traits
         {
             if (Pawn == null || Pawn.Dead)
                 return;
+
+            if (parent.TryGetComp<HediffComp_TraitSource>()?.HasActiveSource() == false) return;
 
             // 对于受击类型，忽略0伤害
             if (Props.counterType == CounterType.Damage && value <= 0)

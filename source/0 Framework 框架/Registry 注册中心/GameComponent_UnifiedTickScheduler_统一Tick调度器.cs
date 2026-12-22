@@ -36,6 +36,8 @@ namespace QING_Traits
         /// 注册完成后由 BuildBuckets 填充
         /// </summary>
         private TickTask[] _tasks = [];
+        private GameComponent_QINGBoltStrikeManager boltManager;
+        private GameComponent_QINGCorpseRiseManager riseManager;
 
         /// <summary>
         /// 是否已完成初始化注册
@@ -163,14 +165,13 @@ namespace QING_Traits
             // 之后外部再调 Register 不会被纳入调度。
             Register(1, GameComponent_QINGBoltStrikeManager.DoTick, -1, PerfModule.BoltTick);
 
-            // === 30t 频段（0.5 秒）===
-            // 语义事件总线：原先由 Qing_EventManager.GameComponentTick 每 tick 驱动，
-            // 而 Qing_EventBatchProcessor.ProcessBatch 内部自带 batchInterval=30 的门控，
-            // 所以「每 tick 调用 + 内部 30t 门控」和「每 30t 精确调用」完全等价 ——
-            // 后者省掉了 tick 路径上 29/30 次的空方法调用。
-            // 注意：该类内原本还有 IsTickInterval(250) 的缓存清理，那是全局 tick 取模，
-            // 挪到 30t 频段后会变成 750t 才命中一次，因此它被拆成独立的 DoCleanupCache 注册。
-            Register(30, QING_Traits.EventBus.Qing_EventManager.DoTick, -1, PerfModule.EventBatch);
+            // === 15t 频段（0.25 秒）===
+            // 影武者：维护虚影与静置力场的过期、闪烁和光环。只在选中角色的 Gizmo、落地与受击入口之外
+            // 做一次轻量遍历；没有影武者时字典为空，直接返回。
+            Register(15, GameComponent_QING_YWZManager.DoTick, 5);
+
+            // 常规事件每 45 刻处理。生成期大队列独立分三段推进。
+            Register(EventBus.Qing_EventBatchProcessor.BatchInterval, QING_Traits.EventBus.Qing_EventManager.DoTick, -1, PerfModule.EventBatch);
 
             // === 60t 频段（约1秒）===
             // TraitWorker 统一 Tick 分发（保留原 GameComponent_TraitWorkerTicker 的逻辑，但通过注册接入）
@@ -323,11 +324,24 @@ namespace QING_Traits
 
             int now = GenTicks.TicksGame;
             using var sample = PerfMonitor.Measure(PerfModule.Scheduler);
+            if ((riseManager ??= Current.Game?.GetComponent<GameComponent_QINGCorpseRiseManager>())?.HasContinuation == true)
+            {
+                using var slice = PerfMonitor.Measure(PerfModule.CorpseRise);
+                try { riseManager.ContinueDue(); }
+                catch (Exception ex) { LogUtil.Error($"[QING] 复苏续批异常 {ex}"); }
+            }
+
             // 遍历扁平任务数组，零GC分配；未到点的任务只做一次整数比较。
             for (int i = 0; i < taskCount; i++)
             {
                 ref TickTask task = ref _tasks[i];
                 if (now < task.NextTick) continue;
+                if (task.SampleModule == PerfModule.BoltTick &&
+                    (boltManager ??= Current.Game?.GetComponent<GameComponent_QINGBoltStrikeManager>()) is { HasTasks: false })
+                {
+                    task.NextTick = now + 1;
+                    continue;
+                }
 
                 PerfMonitor.Add(PerfCounter.SchedulerTasks);
                 try
@@ -349,6 +363,11 @@ namespace QING_Traits
                     next += missedPeriods * task.Interval;
                 }
                 task.NextTick = next;
+            }
+            if (EventBus.Qing_EventManager.CanAdvance)
+            {
+                try { EventBus.Qing_EventManager.Advance(); }
+                catch (Exception ex) { LogUtil.Error($"[UnifiedTickScheduler] 提前分发异常 {ex}"); }
             }
         }
 

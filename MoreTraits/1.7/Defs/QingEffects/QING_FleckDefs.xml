@@ -1615,5 +1615,157 @@
     <fadeOutTime>0.80</fadeOutTime>
   </FleckDef>
 
-</Defs>
+  <!-- ========== 震地者：落地扩散的地震主环 ==========
+       贴图 QING_QuakeWave 为赭金色冲击环（外缘不规则、带沿波的亮脊与内侧余波）。
+       drawSize 0.9 起步，growthRate 9.5；寿命 0.02+0.10+0.52 = 0.64 秒，
+       最终直径约 0.9+9.5*0.64 = 6.98 格，外径略小于 3.4 格，与半径 3 格的判定范围相称。
+       LowPlant 是原版大尺寸贴地粒子的选择，低于 Pawn，小人仍踩在波之上。 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_QuakeWave</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_QuakeWave</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>MoteGlow</shaderType>
+      <color>(1.0, 0.95, 0.86, 1.0)</color>
+      <drawSize>0.9,0.9</drawSize>
+    </graphicData>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <fadeInTime>0.02</fadeInTime>
+    <solidTime>0.10</solidTime>
+    <fadeOutTime>0.52</fadeOutTime>
+    <growthRate>9.5</growthRate>
+  </FleckDef>
 
+  <!-- ========== 震地者：落地空气扭曲波 ==========
+       沿用项目 QING_Fleck_OverheatWave 的 MoteLargeDistortionWave 配方：贴图是纯黑 Things/Mote/Black，
+       画面由 _DistortionTex 采样产生，无贴图边框。相对超频版：起始更小(1.4)、扩散更快(9.0)、寿命 0.48 秒，
+       收在直径约 5.7 格；扭曲强度与亮度都略调低，避免盖过赭金主环。 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_QuakeDistortion</defName>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <fadeInTime>0.0</fadeInTime>
+    <solidTime>0.0</solidTime>
+    <fadeOutTime>0.48</fadeOutTime>
+    <growthRate>9.0</growthRate>
+    <graphicData>
+      <texPath>Things/Mote/Black</texPath>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>MoteLargeDistortionWave</shaderType>
+      <shaderParameters>
+        <_DistortionTex>/Things/Mote/PsychicDistortionCurrents</_DistortionTex>
+        <_NoiseTex>/Things/Mote/PsycastNoise</_NoiseTex>
+        <_distortionIntensity>0.22</_distortionIntensity>
+        <_brightnessMultiplier>2.3</_brightnessMultiplier>
+      </shaderParameters>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <!-- ============================================================
+       影武者（QING_YWZ）：紫色暗影系
+       虚影/力场都是“短命叠加帧”，由管理器每 15/30 tick 续播一层；
+       这样影返消耗、新跳跃覆盖或离开落点后，最多半秒就自然淡干净，
+       不会残留一个还亮着的假虚影或假护盾。
+       ============================================================ -->
+
+  <!-- 虚影本体：暗紫半透明人形，每 0.25 秒续一层，单层约 0.5 秒 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_ShadowFigure</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_YWZ_ShadowFigure</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.22</fadeOutTime>
+  </FleckDef>
+
+  <!-- 虚影即将过期时的闪烁帧：更亮、更短命，隔一个 15t 周期亮一次 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_ShadowFlicker</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_YWZ_ShadowFigure</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <color>(0.82, 0.68, 1, 0.85)</color>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.5</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.14</fadeOutTime>
+  </FleckDef>
+
+  <!-- 虚影脚下的暗紫法阵：借用 QING_MirrorRing 贴图染色 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_ShadowRing</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_MirrorRing</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <color>(0.55, 0.38, 0.95, 0.9)</color>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.55</drawSize>
+    </graphicData>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.20</solidTime>
+    <fadeOutTime>0.22</fadeOutTime>
+  </FleckDef>
+
+  <!-- 静置力场光环：分片护盾环染成紫黑色，呼吸式明暗；每 0.5 秒续一层 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_FieldAura</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_ShieldRing</texPath>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <color>(0.78, 0.60, 1, 1)</color>
+      <shaderType>MoteGlowPulseLow</shaderType>
+      <shaderParameters>
+        <_Color>(0.78, 0.60, 1, 1)</_Color>
+        <_Interval>0.18</_Interval>
+      </shaderParameters>
+      <drawSize>2.05</drawSize>
+    </graphicData>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <fadeInTime>0.10</fadeInTime>
+    <solidTime>0.28</solidTime>
+    <fadeOutTime>0.30</fadeOutTime>
+  </FleckDef>
+
+  <!-- 静置力场主视觉：调用能量球贴图（由主人提供的 HeartEnergyPotion 去底提亮而来），罩在角色周身，与地面光环一起每 0.5 秒续一层 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_FieldOrb</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_YWZ_HeartOrb</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <color>(1, 0.94, 1, 1)</color>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.8</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>0.34</solidTime>
+    <fadeOutTime>0.34</fadeOutTime>
+  </FleckDef>
+
+  <!-- 力场受击/破碎/影返落点用的扩散环：紫色涟漪在约 0.4 秒内向外扩开 -->
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_YWZ_FieldHit</defName>
+    <graphicData>
+      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <color>(0.72, 0.56, 1, 0.95)</color>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <altitudeLayer>LowPlant</altitudeLayer>
+    <fadeInTime>0.0</fadeInTime>
+    <solidTime>0.0</solidTime>
+    <fadeOutTime>0.38</fadeOutTime>
+    <growthRate>4.2</growthRate>
+  </FleckDef>
+
+</Defs>

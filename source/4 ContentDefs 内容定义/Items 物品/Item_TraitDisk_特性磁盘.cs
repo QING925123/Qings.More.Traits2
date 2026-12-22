@@ -529,8 +529,6 @@ namespace QING_Traits
                 MessageTypeDefOf.PositiveEvent,
                 historical: true
             );
-
-            LogUtil.Message("特性磁盘使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         /// <summary>

@@ -66,7 +66,8 @@ namespace QING_Traits
                 Pawn pawn = dirtyAbilityBuffer[last];
                 dirtyAbilityBuffer.RemoveAt(last);
                 if (pawn == null || pawn.Dead || pawn.Destroyed) continue;
-                EnsurePawnAbilities(pawn);
+                using (PerfMonitor.Measure(PerfModule.DirtyGrant)) EnsurePawnAbilities(pawn);
+                using (PerfMonitor.Measure(PerfModule.DirtyRefresh)) UpdatePawn(pawn);
             }
         }
 

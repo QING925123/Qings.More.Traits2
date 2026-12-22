@@ -27,6 +27,7 @@ namespace QING_Traits
         public static ThoughtDef QING_T_QX_VsMechanitor;
         public static ThoughtDef QING_T_QX_IsMechanitor;
         public static ThoughtDef QING_T_QX_NearMechanoids;
+        public static ThoughtDef QING_Thought_DKQH_HuiXiang;
    
 
         // 特性
@@ -48,6 +49,10 @@ namespace QING_Traits
         public static TraitDef QING_XY;
         public static TraitDef QING_XLD;
         public static TraitDef QING_LCTY; // 量体裁衣
+        public static TraitDef QING_ZDZ; // 震地者
+        public static TraitDef QING_YWZ; // 影武者
+        public static TraitDef QING_DKQH; // 癫狂契护
+        public static TraitDef QING_YJKR; // 应急扩容
 
         // 特性（社交类）
         public static TraitDef QING_BTQL; // 不通情理

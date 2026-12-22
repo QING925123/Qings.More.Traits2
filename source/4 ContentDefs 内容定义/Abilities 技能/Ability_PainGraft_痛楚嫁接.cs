@@ -173,26 +173,6 @@ namespace QING_Traits
                 // 创建灵能特效 - 使用原版红色特效
                 if (caster.Map != null)
                 {
-                    // 使用原版灵能特效（Core 资源，任何 DLC 组合下都存在）
-                    if (FleckDefOf.PsycastAreaEffect != null)
-                    {
-                        FleckMaker.Static(caster.DrawPos, caster.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
-                        if (targetPawn.Map == caster.Map)
-                        {
-                            FleckMaker.Static(targetPawn.DrawPos, caster.Map, FleckDefOf.PsycastAreaEffect, 1.0f);
-                        }
-                    }
-
-                    // 红色闪电效果（Core 资源）
-                    if (FleckDefOf.LightningGlow != null)
-                    {
-                        FleckMaker.ThrowLightningGlow(caster.DrawPos, caster.Map, 1.0f);
-                        if (targetPawn.Map == caster.Map)
-                        {
-                            FleckMaker.ThrowLightningGlow(targetPawn.DrawPos, caster.Map, 1.0f);
-                        }
-                    }
-
                     // 添加腐化特效表示连接建立
                     // 注意：原版 FleckShamblerDecay 属于【异象 DLC】，未加载异象时该静态字段为 null，
                     // 直接丢给 FleckMaker.ThrowMetaIcon 会在 Verse.FleckManager.CreateFleck

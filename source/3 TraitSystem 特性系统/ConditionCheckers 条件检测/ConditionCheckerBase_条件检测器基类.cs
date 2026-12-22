@@ -36,7 +36,7 @@ namespace QING_Traits.ConditionCheckers
         /// 将关键参数拼接到缓存键中，确保不同参数的检测结果独立缓存。
         /// </summary>
         /// <returns>用于结果缓存的唯一键</returns>
-        public virtual string GetCacheKey() => cachedCacheKey ??= BuildReflectiveCacheKey();
+        public virtual string GetCacheKey() => cachedCacheKey ??= BuildConfiguredKey();
 
         private string cachedCacheKey;
 
@@ -53,8 +53,93 @@ namespace QING_Traits.ConditionCheckers
         /// 默认实现也带参数签名，不再假设同类型检测器的结果一定相同。
         /// 键会在首次访问时算好并缓存，避免每次 Check 都拼字符串/反射。
         /// </summary>
+        // 内置类型的固定过滤配置由类型确定。新增可配置字段时同步更新此表。
+        // 派生类与外部拓展仍按全部公开属性构键，避免遗漏自定义参数。
+        private string BuildConfiguredKey()
+        {
+            var type = GetType();
+            StringBuilder key = null;
+            void Part(object value)
+            {
+                key ??= new StringBuilder(CheckerId, 96);
+                key.Append('|');
+                AppendCacheKeyValue(key, value);
+            }
+            switch (this)
+            {
+                case PawnGameConditionChecker c when type == typeof(PawnGameConditionChecker):
+                    Part(c.RequiredGameConditions);
+                    Part(c.RequiredGameConditionDefs);
+                    Part(c.RequireAll);
+                    break;
+                case PawnHediffChecker c when type == typeof(PawnHediffChecker):
+                    Part(c.TargetHediffDef);
+                    Part(c.CheckNotExists);
+                    Part(c.MinSeverity);
+                    Part(c.MaxSeverity);
+                    break;
+                case PawnLightChecker c when type == typeof(PawnLightChecker):
+                    Part(c.DarknessThreshold);
+                    Part(c.RequireDarkness);
+                    break;
+                case PawnLocationChecker c when type == typeof(PawnLocationChecker):
+                    Part(c.Mode);
+                    break;
+                case PawnMechanitorChecker c when type == typeof(PawnMechanitorChecker):
+                    Part(c.Mode);
+                    Part(c.RequireBiotech);
+                    break;
+                case PawnMountainChecker c when type == typeof(PawnMountainChecker):
+                    Part(c.Mode);
+                    Part(c.RequiredMountainTiles);
+                    Part(c.DetectionRadius);
+                    break;
+                case PawnNearbyLivingThingChecker c when type == typeof(PawnNearbyLivingThingChecker):
+                    Part(c.TargetKinds);
+                    Part(c.CheckMode);
+                    Part(c.DetectionRadius);
+                    Part(c.ExcludeSelf);
+                    Part(c.RequireAlive);
+                    Part(c.HostileMode);
+                    Part(c.MinCount);
+                    Part(c.MaxCount);
+                    Part(c.RequiredTraitDefNames);
+                    Part(c.RequiredJobDef);
+                    Part(c.RequireWild);
+                    break;
+                case PawnSeaChecker c when type == typeof(PawnSeaChecker):
+                    Part(c.Mode);
+                    Part(c.RequiredSeaTiles);
+                    Part(c.DetectionRadius);
+                    break;
+                case PawnSickChecker c when type == typeof(PawnSickChecker):
+                    Part(c.RequireSick);
+                    Part(c.MinSeverity);
+                    break;
+                case PawnSpaceHabitatChecker c when type == typeof(PawnSpaceHabitatChecker):
+                    Part(c.Mode);
+                    Part(c.SpecificBiomeDefName);
+                    break;
+                case PawnTimeOfDayChecker c when type == typeof(PawnTimeOfDayChecker):
+                    Part(c.Mode);
+                    Part(c.DaytimeStartPercent);
+                    Part(c.DaytimeEndPercent);
+                    Part(c.UseCustomHours);
+                    break;
+                case PawnWeatherChecker c when type == typeof(PawnWeatherChecker):
+                    Part(c.Mode);
+                    Part(c.RequiredWeathers);
+                    Part(c.RequiredWeatherDef);
+                    break;
+                default: return BuildReflectiveCacheKey();
+            }
+            Part(IsEnabled);
+            return key.ToString();
+        }
+
         private string BuildReflectiveCacheKey()
         {
+            using var sample = PerfMonitor.Measure(PerfModule.ConditionKey);
             PropertyInfo[] props = cacheKeyPropsCache.GetOrAdd(GetType(), static t => t
                 .GetProperties(BindingFlags.Public | BindingFlags.Instance)
                 .Where(p => p.CanRead && p.GetIndexParameters().Length == 0)
@@ -416,7 +501,7 @@ namespace QING_Traits.ConditionCheckers
         public static void CleanupResultCache()
         {
             // 【1.7 修复】同上：先判 Current.Game，再用 GenTicks.TicksGame 安全取刻
-            if (Current.Game == null) return;
+            if (Current.Game == null || resultCache.Count == 0) return;
             int currentTick = GenTicks.TicksGame;
 
             // 每60000Tick（1游戏天）清理一次
@@ -424,6 +509,11 @@ namespace QING_Traits.ConditionCheckers
                 return;
 
             lastCacheCleanupTick = currentTick;
+            PruneResults(currentTick);
+        }
+
+        private static void PruneResults(int currentTick)
+        {
 
             // 清理所有过期的缓存条目（不分配 Key 快照与临时 List）
             emptyCheckerKeys.Clear();
@@ -462,7 +552,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         protected bool IsInCooldown(Pawn pawn)
         {
-            if (pawn == null || CooldownTicks <= 0)
+            if (pawn == null || CooldownTicks <= 0 || cooldownRecords.Count == 0)
                 return false;
 
             // 修复（v3.1）：使用 GetCacheKey() 替代 CheckerId
@@ -507,8 +597,12 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public static void CleanupCooldownRecords()
         {
-            if (cooldownRecords.Count == 0)
-                return;
+            if (cooldownRecords.Count == 0) return;
+            PruneCooldowns();
+        }
+
+        private static void PruneCooldowns()
+        {
 
             int currentTick = Find.TickManager.TicksGame;
             int maxAge = 600000; // 最大保留时间：7游戏天
@@ -719,7 +813,7 @@ namespace QING_Traits.ConditionCheckers
 
         private bool CheckInternal(ConditionCheckContext context, bool applyFilter)
         {
-            using var sample = PerfMonitor.Measure(PerfModule.Condition);
+            using var sample = PerfMonitor.MeasureChecker(this);
             PerfMonitor.Add(PerfCounter.ConditionChecks);
             if (!IsEnabled)
             {
@@ -739,6 +833,7 @@ namespace QING_Traits.ConditionCheckers
             bool cacheResult = UseTickCache;
             if (cacheResult && TryGetCachedResult(pawnId, out bool cachedResult))
             {
+                PerfMonitor.CheckerHit();
                 context.IsConditionMet = cachedResult;
                 return cachedResult;
             }

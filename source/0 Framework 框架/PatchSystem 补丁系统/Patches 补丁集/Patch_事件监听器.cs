@@ -73,10 +73,11 @@ namespace QING_Traits
             {
                 if (__instance is not Pawn pawn) return;
                 MapTraitCache.RosterChanged();
-                if (pawn.Faction != Faction.OfPlayer) return;
 
                 try
                 {
+                    GameComponent_QING_YWZManager.Existing?.NotifyDespawned(pawn);
+                    if (pawn.Faction != Faction.OfPlayer) return;
                     GameComponent_HediffExtension.NotifyPawnLeftMap(pawn);
                     GameComponent_TraitWorkerTicker.UnregisterActivePawn(pawn);
                 }

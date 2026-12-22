@@ -129,7 +129,7 @@
 	<!-- EN: 破坏狂 -->
 	<QING_PHK.degreeDatas.0.label>Vandal</QING_PHK.degreeDatas.0.label>
 	<!-- EN: {PAWN_possessive}脑波会自动同步为虫族频率。这种天赋可以同时影响被虫巢改变心智的其他个体，当{PAWN_nameDef}发现志同道合的其他伙伴时，{PAWN_possessive}体内的内啡肽水平就会显著提升。研究显示这种"集体幸福感"最多可同时与10个其他个体产生共鸣。\n\n‹color=#00FF00› - 殖民者中每拥有一个其他的“群体意识”特质的拥有者，所有该特质拥有者获得5心情加成，可叠加10次‹/color› -->
-	<QING_QTYS.degreeDatas.0.description>{PAWN_possessive} brainwaves sync automatically to the insectoid frequency. This gift reaches other individuals whose minds have been reshaped by the hive, and when {PAWN_nameDef} finds like-minded companions, {PAWN_possessive} endorphin levels rise markedly. Research shows this "collective well-being" can resonate with up to ten other individuals at once.\n\n&lt;color=#00FF00&gt; - For every other colonist with the "Hive Consciousness" trait, all bearers of the trait gain +5 mood, stacking up to 10 times&lt;/color&gt;</QING_QTYS.degreeDatas.0.description>
+	<QING_QTYS.degreeDatas.0.description>{PAWN_possessive} brainwaves sync automatically to the insectoid frequency. This gift reaches other individuals whose minds have been reshaped by the hive, and when {PAWN_nameDef} finds like-minded companions, {PAWN_possessive} endorphin levels rise markedly. Research shows this "collective well-being" can resonate with up to 10 other individuals at once.\n\n&lt;color=#00FF00&gt; - For every other colonist with the "Hive Consciousness" trait, all bearers of the trait gain +5 mood, stacking up to 10 times&lt;/color&gt;</QING_QTYS.degreeDatas.0.description>
 	<!-- EN: 群体意识 -->
 	<QING_QTYS.degreeDatas.0.label>Hive Consciousness</QING_QTYS.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的基因已被疯狂的科学家秘密调整——表面上毫无异常，但{PAWN_pronoun}的遗体将悄然产出远超常理的优质肉品。{PAWN_objective}本人对此一无所知，直到一切都为时已晚。\n\n‹color=#00FF00›【状态】\n - 缓慢修复受损器官‹/color› -->
@@ -137,7 +137,7 @@
 	<!-- EN: 肉畜 -->
 	<QING_RC.degreeDatas.0.label>Meat Livestock</QING_RC.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}享受独处与文字为伴的时光。只要有书籍在手，{PAWN_pronoun}便能沉浸在安静的精神世界里，不易因枯燥环境或漫长等待而产生烦躁。\n\n‹color=#00FF00› - 阅读时会感到开心，读书获得点数翻倍‹/color› -->
-	<QING_SDZ.degreeDatas.0.description>{PAWN_nameDef} savours time alone in the company of words. With a book in hand, {PAWN_pronoun} sinks into a quiet inner world and is not easily irritated by a dreary environment or a long wait.\n\n&lt;color=#00FF00&gt; - Happy while reading, and reading grants double points\n - Reading for 2 hours in a day grants "Intellectual Nourishment"\n - Three days with almost no reading triggers "Book Craving"&lt;/color&gt;</QING_SDZ.degreeDatas.0.description>
+	<QING_SDZ.degreeDatas.0.description>{PAWN_nameDef} savours time alone in the company of words. With a book in hand, {PAWN_pronoun} sinks into a quiet inner world and is not easily irritated by a dreary environment or a long wait.\n\n&lt;color=#00FF00&gt; - Happy while reading, and reading grants double points\n - Reading for 2 hours in a day grants "Intellectual Nourishment"\n - 3 consecutive days with almost no reading triggers "Book Craving"&lt;/color&gt;</QING_SDZ.degreeDatas.0.description>
 	<!-- EN: 嗜读者 -->
 	<QING_SDZ.degreeDatas.0.label>Bibliophile</QING_SDZ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的第一枪总是快若闪电，{PAWN_possessive}的反射神经在开火前会发出诡异的蓝光。随之而来的系统宕机期却让{PAWN_pronoun}连更换弹匣都变得像慢动作回放。 -->
@@ -273,4 +273,9 @@
 	<QING_ZRT.degreeDatas.0.description>{PAWN_nameDef}'s skin has a natural flame-retardant property: even direct contact with fire will not set {PAWN_pronoun} alight. Though {PAWN_pronoun} is not burned by fire the way an ordinary creature would be, {PAWN_pronoun} can still feel the searing pain of high heat — which means that in a fire, {PAWN_pronoun} will not catch fire or take burning damage, yet must still endure intense pain.\n\n&lt;color=#00FF00&gt;【Status】\n - When "Hit" &gt;= 1 and the damage is fire or burn, accelerates self-recovery&lt;/color&gt;</QING_ZRT.degreeDatas.0.description>
 	<!-- EN: 阻燃体 -->
 	<QING_ZRT.degreeDatas.0.label>Flame-Retardant</QING_ZRT.degreeDatas.0.label>
+	<!-- ===== QING_DKQH 癫狂契护 ===== -->
+	<!-- EN: 癫狂契护 -->
+	<QING_DKQH.degreeDatas.0.label>Frenzied Pact</QING_DKQH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脑海里住着黑暗超凡智能霍拉克斯留下的低语。这让{PAWN_nameDef}的理智比常人更脆弱，更容易跌进精神崩溃；可一旦陷入疯狂，霍拉克斯的赐福会让刀剑与火焰反而难以伤及{PAWN_pronoun}半分。但每次从癫狂中清醒，回响都会把{PAWN_nameDef}再次推向崩溃的边缘。\n\n【状态】\n - 崩溃状态下承伤 ×15%\n - 每次从精神崩溃中清醒获得高额情绪减益。 -->
+	<QING_DKQH.degreeDatas.0.description>{PAWN_nameDef}'s mind is inhabited by whispers left behind by Horax, the dark archotech. This leaves {PAWN_nameDef}'s sanity more fragile than most, and {PAWN_pronoun} more easily falls into a mental break; yet once lost to madness, Horax's blessing makes blade and flame scarcely able to wound {PAWN_pronoun} at all. But every time {PAWN_pronoun} wakes from frenzy, the echo pushes {PAWN_nameDef} back toward the brink of breaking once more.\n\n&lt;color=#00FF00&gt;【Status】\n - While in a mental break, incoming damage ×15%\n - Each time {PAWN_pronoun} recovers from a mental break, gains a large mood penalty.&lt;/color&gt;</QING_DKQH.degreeDatas.0.description>
 </LanguageData>

@@ -86,6 +86,7 @@
 			<li>QING_KJDX</li>
 			<li>QING_XHJS</li>
 			<li>Immunity</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_YYT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -175,6 +176,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>Beauty</li>
+			<li>QING_HYBM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -200,6 +202,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_JP</li>
+			<li>QING_HYBM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -242,6 +245,8 @@
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 			<li>QING_XTPH</li>
 			<li>QING_WW</li>
+			<li>QING_MM</li>
+			<li>QING_WTZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -266,6 +271,7 @@
 			<li>QING_WQ</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GTYZ</li>
 			<li>QING_XTPH</li>
+			<li>QING_GBZY</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -311,6 +317,7 @@
 			<li>QING_KRSY</li>
 			<li>QING_ZRTH</li>
 			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -327,6 +334,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_XJMY</li>
+			<li>QING_GXJS</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -339,6 +347,13 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>Bloodlust</li>
+			<li>QING_DGZY</li>
+			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DZSW</li>
+			<li>QING_HJZR</li>
+			<li>QING_MSYY</li>
+			<li>QING_XCLS</li>
+			<li>QING_XGYX</li>
+			<li>QING_XGYY</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -376,6 +391,9 @@
 				<description>{PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 对手术与治疗感到恐惧&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_BZ</defName>
@@ -411,6 +429,9 @@
 		<requiredWorkTags>
 			<li>Violent</li>
 		</requiredWorkTags>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_DXG</defName>
@@ -429,6 +450,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_JXKJ</defName>
@@ -447,6 +471,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_DQP</defName>
@@ -546,6 +573,7 @@
 
 			<li>QING_TBWH</li>
 			<li>QING_TB</li>
+			<li>QING_WW</li>
 		</conflictingTraits>
 	</TraitDef>
 
@@ -560,6 +588,9 @@
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 
 
@@ -573,5 +604,8 @@
 				<forcedMentalStateMtbDays>0.1</forcedMentalStateMtbDays>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_WW</li>
+		</conflictingTraits>
 	</TraitDef>
 </Defs>

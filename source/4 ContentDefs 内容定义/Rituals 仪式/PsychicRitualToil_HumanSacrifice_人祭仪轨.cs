@@ -272,7 +272,7 @@ namespace QING_Traits
             // 遍历被献祭者的所有特性
             foreach (var trait in victim.story.traits.allTraits)
             {
-                if (trait?.def == null) continue;
+                if (trait?.def == null || trait.Suppressed) continue;
 
                 // 获取祭牲效果扩展
                 var sacrificeExt = trait.def.GetModExtension<TraitSacrificeEffectExtension>();

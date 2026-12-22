@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -8,116 +9,256 @@ using Verse.Sound;
 
 namespace QING_Traits
 {
-    /// <summary>
-    /// 【三段式技能特效扩展】给任意 Ability 提供完整的施法周期视觉反馈：
-    ///   ① 释放时（前摇开始）：交给 XML 的 warmupEffecter（原版 SubEffecter_SprayerTriggered 那一刻爆发）
-    ///   ② 释放中（前摇持续）：本扩展按 intervalTicks 反复撒粒子，解决原版
-    ///      SubEffecter_SprayerContinuous 在长前摇技能上不产粒子的问题
-    ///   ③ 结束前（前摇末尾）：WarmupTicksLeft 走到 endTicks 时小爆发一次（"将要发生"的预告）
-    ///   ④ 结束时（前摇走完、技能生效）：Casting 由 true 变 false 的那一帧，
-    ///      播一次环形大爆发 + 音效（"落定"的明确标记）——灵潜这类 60 秒长前摇技能尤其需要
-    ///
-    /// 设计原则：
-    ///   - 不继承 QING_AbilityExtension，避免被 QING_Ability.Activate 的 Apply 链误调；
-    ///   - 所有字段都是 XML 直接可填的简单类型，无需改代码即可调参；
-    ///   - 查找走手写 for 循环，不依赖 Def.GetModExtension 的扩展方法签名；
-    ///   - 每 tick 只对「Casting == true」的技能做一次极轻量判断，不产生 GC。
-    /// </summary>
+    // Spawn/SpawnAttached 和 SetupWarmupEffecter 会连续调用 Trigger。
+    // 标记属于单个 Effecter 实例，不同施法者、不同施法之间互不影响。
+    public sealed class SubEffecter_QingCastSound(SubEffecterDef def, Effecter parent)
+        : SubEffecter_SoundTriggered(def, parent)
+    {
+        private bool played;
+
+        public override void SubTrigger(TargetInfo A, TargetInfo B, int overrideSpawnTick = -1, bool force = false)
+        {
+            if (played) return;
+            played = true;
+            base.SubTrigger(A, B, overrideSpawnTick, force);
+        }
+    }
+
+    public enum QingFxMotion
+    {
+        Mark, Gather, Orbit, Rise, Fall, Split, Stream, Sweep, Trail, Fan, Grow, Drift
+    }
+
+    /// <summary>前摇中的一段动作。at/until 是前摇百分比，interval 是 tick，省略时只播一次。</summary>
+    public sealed class QingCastCue
+    {
+        public FleckDef fleck;
+        public FleckDef alternate;
+        public QingFxMotion motion;
+        public int at, interval, finalInterval;
+        public int until = 100;
+        public int count = 1;
+        public bool caster;
+        public float radius = 0.7f, scale = 1f, speed = 1f, spin, offset, angle;
+        public float arc = 65f;
+        public float hold = -1f; // 仅覆盖本粒子稳定段秒数，保留 Def 的淡入淡出。
+
+        internal void Play(Pawn pawn, LocalTargetInfo target, int beat, float progress)
+        {
+            Map map = pawn.Map;
+            Thing anchor = caster || !target.IsValid ? pawn : target.Thing;
+            if (anchor != null && (!anchor.Spawned || anchor.Map != map)) return;
+            Vector3 center = anchor?.DrawPos ?? target.Cell.ToVector3Shifted();
+            center.z += offset;
+            FleckDef def = alternate != null && (beat & 1) != 0 ? alternate : fleck;
+            if (def == null) return;
+
+            for (int i = 0; i < count; i++)
+            {
+                float u = count == 1 ? 0.5f : (float)i / (count - 1);
+                float degrees = angle + 360f * i / count + beat * 137.5f;
+                Vector3 pos = center, velocity = default;
+                float rotation = motion == QingFxMotion.Mark ? angle : 0f;
+                float? flight = null;
+                FleckAttachLink link = default;
+                float orbit = 0f;
+                switch (motion)
+                {
+                    case QingFxMotion.Gather:
+                        Vector3 radial = Direction(degrees);
+                        pos += radial * radius;
+                        velocity = radial * -speed;
+                        if (speed > 0f) flight = radius / speed;
+                        break;
+                    case QingFxMotion.Orbit:
+                        if (anchor == null) return;
+                        pos += Direction(degrees) * radius;
+                        link = new FleckAttachLink(anchor);
+                        orbit = speed * (1f + progress);
+                        break;
+                    case QingFxMotion.Rise:
+                    case QingFxMotion.Fall:
+                        pos.x += radius * MathF.Sin(degrees * MathF.PI / 180f);
+                        velocity.z = motion == QingFxMotion.Rise ? speed : -speed;
+                        break;
+                    case QingFxMotion.Split:
+                        float side = i % 2 == 0 ? -1f : 1f;
+                        pos.x += side * radius;
+                        velocity.x = side * speed;
+                        rotation = side * angle;
+                        break;
+                    case QingFxMotion.Stream:
+                        // 把粒子依次放在连线上，远距离也不会因寿命短而飞不到。
+                        pos = Vector3.Lerp(pawn.DrawPos, center, speed < 0 ? 1f - progress : progress);
+                        break;
+                    case QingFxMotion.Sweep:
+                        pos.x += (progress * 2f - 1f) * radius;
+                        pos.z += (u - 0.5f) * radius;
+                        break;
+                    case QingFxMotion.Trail:
+                        float facing = pawn.Rotation.AsAngle;
+                        pos += Direction(facing + 90f) * ((u - 0.5f) * radius);
+                        velocity = Direction(facing + 180f) * speed;
+                        rotation = facing;
+                        break;
+                    case QingFxMotion.Fan:
+                        velocity = Direction(angle + (u - 0.5f) * arc) * speed;
+                        break;
+                    case QingFxMotion.Grow:
+                        pos += Direction(degrees) * (radius * progress);
+                        break;
+                    case QingFxMotion.Drift:
+                        pos += Direction(degrees) * radius;
+                        velocity = Direction(degrees + 60f) * speed;
+                        break;
+                }
+                if (!pos.ToIntVec3().InBounds(map)) continue;
+                map.flecks.CreateFleck(new FleckCreationData
+                {
+                    def = def, spawnPosition = pos, velocity = velocity, scale = scale,
+                    rotation = rotation, rotationRate = spin, ageTicksOverride = -1,
+                    solidTimeOverride = hold >= 0f ? hold : null,
+                    airTimeLeft = flight, link = link, orbitSpeed = orbit, orbitSnapStrength = 0.5f
+                });
+            }
+        }
+
+        // 在实际结算点调用。特效异常不能阻断传送、治疗或生成分身。
+        internal static void MarkAt(Pawn pawn, string name, float scale)
+        {
+            try
+            {
+                FleckDef def = DefDatabase<FleckDef>.GetNamedSilentFail(name);
+                if (pawn?.Spawned == true && def != null)
+                    pawn.Map.flecks.CreateFleck(new FleckCreationData
+                    {
+                        def = def, spawnPosition = pawn.DrawPos, scale = scale, ageTicksOverride = -1
+                    });
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[QING] 目标特效异常：" + e, 1904553);
+            }
+        }
+
+        internal static void PointToCaravan(Pawn caster, IntVec3 entry)
+        {
+            if (caster?.Spawned != true || !entry.InBounds(caster.Map) || entry == caster.Position) return;
+            try
+            {
+                var compass = DefDatabase<FleckDef>.GetNamedSilentFail("QING_Fleck_CaravanRing");
+                if (compass == null) return;
+                caster.Map.flecks.CreateFleck(new FleckCreationData
+                {
+                    def = compass, spawnPosition = caster.DrawPos, scale = 0.8f,
+                    rotation = (entry - caster.Position).ToVector3().AngleFlat() - 45f,
+                    solidTimeOverride = 0.6f, ageTicksOverride = -1
+                });
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[QING] 商队方位特效异常：" + e, 1904555);
+            }
+        }
+
+        internal static void Treatment(Pawn caster, Pawn patient)
+        {
+            try
+            {
+                if (!patient.Spawned || caster.Map != patient.Map) return;
+                FleckMaker.ThrowMetaIcon(patient.Position, patient.Map, FleckDefOf.HealingCross);
+                if (caster == patient) return;
+                FleckDef heart = DefDatabase<FleckDef>.GetNamedSilentFail("QING_Fleck_Heart");
+                if (heart == null) return;
+                patient.Map.flecks.CreateFleck(new FleckCreationData
+                {
+                    def = heart, spawnPosition = caster.DrawPos, scale = 0.52f,
+                    velocity = (patient.DrawPos - caster.DrawPos) * 2f,
+                    airTimeLeft = 0.5f, ageTicksOverride = -1
+                });
+            }
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[QING] 治疗特效异常：" + e, 1904554);
+            }
+        }
+
+        private static Vector3 Direction(float degrees)
+        {
+            float radians = degrees * MathF.PI / 180f;
+            return new Vector3(MathF.Sin(radians), 0f, MathF.Cos(radians));
+        }
+    }
+
     public class QING_AbilityExtension_ContinuousFx : DefModExtension
     {
-        // ===== 释放中：持续粒子 =====
-
-        /// <summary>主粒子（必填，为空则该扩展的持续段不起作用）。</summary>
-        public FleckDef fleckDef;
-
-        /// <summary>副粒子（可选，与主粒子交替出现，用于增加层次）。</summary>
-        public FleckDef fleckDef2;
-
-        /// <summary>每隔多少 tick 撒一次粒子。12 ≈ 每秒 5 次，30 ≈ 每秒 2 次。</summary>
-        public int intervalTicks = 12;
-
-        /// <summary>每次撒几个粒子。</summary>
-        public int countPerBurst = 1;
-
-        /// <summary>撒粒子的散布半径（格）。</summary>
-        public float radius = 0.4f;
-
-        /// <summary>粒子大小的随机区间。</summary>
-        public FloatRange scaleRange = new FloatRange(0.5f, 0.9f);
-
-        /// <summary>粒子飞散速度的随机区间。</summary>
-        public FloatRange speedRange = new FloatRange(0.2f, 0.6f);
-
-        /// <summary>粒子自旋速度的随机区间。</summary>
-        public FloatRange rotationRateRange = new FloatRange(-60f, 60f);
-
-        /// <summary>粒子飞行方向的随机区间（度）。360 表示全向。</summary>
-        public FloatRange angleRange = new FloatRange(0f, 360f);
-
-        /// <summary>相对目标格子的高度偏移（0.1 大约在脚踝高度）。</summary>
-        public float altitudeOffset = 0.1f;
-
-        // ===== 结束前：预告爆发 =====
-
-        /// <summary>结束前爆发用的粒子（为空则不爆发）。</summary>
-        public FleckDef endFleckDef;
-
-        /// <summary>结束前爆发时播的音效（为空则不播）。</summary>
-        public SoundDef endSoundDef;
-
-        /// <summary>前摇剩余多少 tick 时触发结束前爆发（18 tick ≈ 0.3 秒）。</summary>
-        public int endTicks = 18;
-
-        /// <summary>结束前爆发撒几个粒子。</summary>
-        public int endCount = 16;
-
-        /// <summary>结束前爆发的粒子大小。</summary>
-        public float endScale = 1.15f;
-
-        /// <summary>结束前爆发的粒子飞散速度。</summary>
-        public float endSpeed = 1.1f;
-
-        /// <summary>
-        /// 结束前爆发时顺带的震屏强度（0 = 不震）。0.18 约等于「轻轻一抖」。
-        /// 之所以放在这里而不是写在 EffecterDef 里：
-        /// SubEffecter_CameraShake 只能在它自己被触发的瞬间震，没办法表达
-        /// 「前摇剩余第 N tick」这种相对时刻；只有本扩展能读到 verb.WarmupTicksLeft。
-        /// </summary>
-        public float endCameraShake;
-
-        // ===== 结束时：落定爆发 =====
-
-        /// <summary>
-        /// 落定粒子（为空则回退到 endFleckDef）。
-        /// 建议填「环 / 波纹 / 光晕」这类能一眼看出"成了"的图形。
-        /// </summary>
-        public FleckDef finishFleckDef;
-
-        /// <summary>落定音效（为空则回退到 endSoundDef）。</summary>
+        public List<QingCastCue> warmup;
+        public List<QingCastCue> finish;
+        // 有些 Comp 即使没有成功处理任何对象，Ability.Activate 仍会返回 true。
+        public bool confirmInComp;
         public SoundDef finishSoundDef;
+        public float finishCameraShake;
 
-        /// <summary>落定爆发撒几个粒子（沿圆周均匀分布，默认 24）。</summary>
-        public int finishCount = 24;
+        // 状态只跟随本次前摇。不同小人共用 Def，不共享进度，取消后无需清理队列。
+        private sealed class Timeline(int ticks, int count)
+        {
+            internal readonly int duration = ticks;
+            internal readonly int[] next = new int[count];
+            internal readonly int[] beats = new int[count];
+            internal int last = -1;
+        }
 
-        /// <summary>落定粒子的大小。</summary>
-        public float finishScale = 1.45f;
+        private readonly ConditionalWeakTable<Stance_Warmup, Timeline> timelines = new();
 
-        /// <summary>落定粒子的飞散半径（格）。粒子从中心沿圆周向外抛。</summary>
-        public float finishSpread = 1.15f;
+        internal void Tick(Ability ability, Stance_Warmup stance)
+        {
+            if (stance.ticksLeft <= 0 || ability.pawn?.Spawned != true) return;
+            if (!timelines.TryGetValue(stance, out Timeline state))
+            {
+                // startedTick 和 ticksLeft 均由原版保存。读档时跳过已结束的单次动作。
+                int passed = Math.Max(0, Find.TickManager.TicksGame - stance.startedTick);
+                state = new Timeline(stance.ticksLeft + passed, warmup?.Count ?? 0);
+                timelines.Add(stance, state);
+                if (passed <= 1)
+                {
+                    if (travelFleckDef != null) PlayTravelFx(ability);
+                }
+                else if (warmup != null)
+                {
+                    for (int i = 0; i < warmup.Count; i++)
+                        if (warmup[i].interval == 0 && warmup[i].at * state.duration < passed * 100)
+                            state.next[i] = int.MaxValue;
+                }
+            }
+            int elapsed = state.duration - stance.ticksLeft;
+            if (elapsed <= state.last || warmup == null) return;
+            state.last = elapsed;
+            float percent = 100f * elapsed / state.duration;
+            for (int i = 0; i < warmup.Count; i++)
+            {
+                QingCastCue cue = warmup[i];
+                if (elapsed < state.next[i] || percent < cue.at || percent > cue.until) continue;
+                float p = (percent - cue.at) / Math.Max(1, cue.until - cue.at);
+                int step = cue.finalInterval > 0
+                    ? (int)MathF.Round(cue.interval + (cue.finalInterval - cue.interval) * p)
+                    : cue.interval;
+                state.next[i] = cue.interval > 0 ? elapsed + Math.Max(1, step) : int.MaxValue;
+                cue.Play(ability.pawn, ability.verb.CurrentTarget, state.beats[i]++, p);
+            }
+        }
 
-        /// <summary>
-        /// 落定时在中心额外放一个静止的大环（可选，为空则不放）。
-        /// 这一颗不飞散，用于给出"啪一下定住"的视觉锚点。
-        /// </summary>
-        public FleckDef finishCoreFleckDef;
-
-        /// <summary>中心大环的缩放。</summary>
-        public float finishCoreScale = 2.2f;
-
-        /// <summary>落定瞬间的震屏强度（0 = 不震）。0.45 是「明显晃一下但不过分」。</summary>
-        public float finishCameraShake = 0.45f;
-
-        // ===== 投射物飞行（可选） =====
+        internal void PlayFinishFx(Ability ability, LocalTargetInfo target)
+        {
+            Pawn pawn = ability.pawn;
+            if (pawn?.Spawned != true) return;
+            if (finish != null)
+                foreach (QingCastCue cue in finish) cue.Play(pawn, target, 0, 1f);
+            if (finishSoundDef != null)
+                finishSoundDef.PlayOneShot(new TargetInfo(target.IsValid && target.Cell.InBounds(pawn.Map)
+                    ? target.Cell : pawn.Position, pawn.Map));
+            if (finishCameraShake > 0f && Find.CameraDriver != null)
+                Find.CameraDriver.shaker.DoShake(finishCameraShake);
+        }
 
         /// <summary>
         /// 施法刚起手时，从施法者位置抛向目标的一颗飞行 fleck（为空则不飞）。
@@ -131,9 +272,6 @@ namespace QING_Traits
         /// <summary>飞行速度（格/秒）。到目标的飞行时长 = 距离 / 速度，自动算。</summary>
         public float travelSpeed = 9f;
 
-        /// <summary>【预留字段，当前不生效】弧线由 FleckDef 的 archHeight（FloatRange）决定，这里留个入口方便以后扩展。</summary>
-        public float travelArchHeight = 1.1f;
-
         /// <summary>飞行 fleck 的缩放。</summary>
         public float travelScale = 1f;
 
@@ -142,7 +280,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 起手瞬间从施法者抛出一颗飞行 fleck，让它自己飞到目标身上。
-        /// 调用时机：Patch_Ability_ContinuousFx 检测到 Casting 由 false 变 true 的那一帧。
+        /// 调用时机：Patch_Ability_ContinuousFx 首次看到本次前摇 的那一帧。
         /// 
         /// 实现要点：
         ///   1. velocity 用水平单位向量 × 速度，飞行时长用「距离 / 速度」，
@@ -211,317 +349,52 @@ namespace QING_Traits
         /// <summary>archHeight 缺失的警告只打一次，避免每个技能每次施法刷屏。</summary>
         private static bool warnedTravelArch;
 
-        // ===== 运行时 =====
-
-        /// <summary>
-        /// 每 tick 调用一次（已由补丁保证只在 Casting == true 时进来）。
-        /// 内部再做一次「到点」判断，避免每个 pawn 同帧生成。
-        /// </summary>
-        public void Tick(Ability ability)
-        {
-            if (fleckDef == null) return;
-
-            Pawn pawn = ability?.pawn;
-            if (pawn == null || !pawn.Spawned) return;
-
-            Map map = pawn.Map;
-            if (map == null) return;
-
-            Verb verb = ability.verb;
-
-            // ---- ③ 结束前爆发：前摇剩余 tick 精确命中 endTicks 那一帧 ----
-            if (endTicks > 0 && verb != null && verb.WarmupTicksLeft == endTicks)
-            {
-                EmitEndBurst(pawn, map, verb);
-            }
-
-            // ---- ② 释放中：按 tick 取模撒粒子 ----
-            // 用 def.shortHash 做相位偏移，避免同一 pawn 的多个技能同帧爆发。
-            int interval = intervalTicks > 0 ? intervalTicks : 12;
-            int phase = Mathf.Abs(ability.def?.shortHash ?? 0) % interval;
-            if ((Find.TickManager.TicksGame + phase) % interval != 0) return;
-
-            IntVec3 cell = ResolveTargetCell(pawn, verb);
-            Vector3 center = cell.ToVector3Shifted();
-            center.y += altitudeOffset;
-
-            for (int i = 0; i < countPerBurst; i++)
-            {
-                // 主副粒子交替，增加层次感
-                FleckDef pick = (fleckDef2 != null && (i & 1) == 1) ? fleckDef2 : fleckDef;
-                SpawnFleck(map, center, pick, radius, scaleRange.RandomInRange,
-                    angleRange.RandomInRange, speedRange.RandomInRange,
-                    rotationRateRange.RandomInRange);
-            }
-        }
-
-        /// <summary>结束前的大爆发：粒子 + 可选音效。</summary>
-        private void EmitEndBurst(Pawn pawn, Map map, Verb verb)
-        {
-            IntVec3 cell = ResolveTargetCell(pawn, verb);
-            Vector3 center = cell.ToVector3Shifted();
-            center.y += altitudeOffset;
-
-            if (endFleckDef != null && endCount > 0)
-            {
-                for (int i = 0; i < endCount; i++)
-                {
-                    SpawnFleck(map, center, endFleckDef, radius, endScale,
-                        angleRange.RandomInRange, endSpeed, rotationRateRange.RandomInRange);
-                }
-            }
-
-            if (endSoundDef != null)
-            {
-                endSoundDef.PlayOneShot(new TargetInfo(cell, map));
-            }
-
-            // 收束环出现的那一帧轻轻一抖，给「空间开始塌缩」一个身体感。
-            if (endCameraShake > 0f && Find.CameraDriver != null)
-            {
-                Find.CameraDriver.shaker.DoShake(endCameraShake);
-            }
-        }
-
-        /// <summary>
-        /// ④ 施法结束（技能真正生效）时的落定爆发。
-        /// 与「结束前爆发」的区别：这里是圆周均匀抛射 + 中心定住一颗大环，
-        /// 视觉上是「砰一下定形」，而不是零散地溅。
-        /// </summary>
-        public void PlayFinishFx(Ability ability)
-        {
-            Pawn pawn = ability?.pawn;
-            if (pawn == null || !pawn.Spawned) return;
-
-            Map map = pawn.Map;
-            if (map == null) return;
-
-            Verb verb = ability.verb;
-            IntVec3 cell = ResolveTargetCell(pawn, verb);
-            Vector3 center = cell.ToVector3Shifted();
-            center.y += altitudeOffset;
-
-            FleckDef burst = finishFleckDef != null ? finishFleckDef : endFleckDef;
-            int count = finishCount > 0 ? finishCount : 24;
-            float speed = finishSpread * 1.6f;
-
-            if (burst != null)
-            {
-                // 沿圆周均匀分布 + 每颗抖动一点角度和速度，避免机械式对齐
-                for (int i = 0; i < count; i++)
-                {
-                    float angle = 360f * i / count + Rand.Range(-6f, 6f);
-                    float spd = speed * Rand.Range(0.75f, 1.25f);
-                    SpawnFleck(map, center, burst, 0f, finishScale, angle, spd,
-                        rotationRateRange.RandomInRange);
-                }
-            }
-
-            // 中心大环：这颗不飞散，直接定在原地
-            if (finishCoreFleckDef != null)
-            {
-                SpawnFleck(map, center, finishCoreFleckDef, 0f, finishCoreScale,
-                    Rand.Range(0f, 360f), 0f, Rand.Range(-8f, 8f));
-            }
-
-            SoundDef sound = finishSoundDef != null ? finishSoundDef : endSoundDef;
-            if (sound != null)
-            {
-                sound.PlayOneShot(new TargetInfo(cell, map));
-            }
-
-            // 落定瞬间的重震：这是整个技能唯一的「用力」时刻，没它前面 8 秒的法阵就白铺了。
-            if (finishCameraShake > 0f && Find.CameraDriver != null)
-            {
-                Find.CameraDriver.shaker.DoShake(finishCameraShake);
-            }
-        }
-
-        /// <summary>目标格子：优先取当前施法目标，无效则退回施法者自身。</summary>
-        private static IntVec3 ResolveTargetCell(Pawn pawn, Verb verb)
-        {
-            if (verb != null)
-            {
-                LocalTargetInfo tgt = verb.CurrentTarget;
-                if (tgt.IsValid && tgt.Cell.IsValid) return tgt.Cell;
-            }
-            return pawn.Position;
-        }
-
-        /// <summary>在指定中心点周围撒一个粒子（位置带随机水平偏移）。</summary>
-        private static void SpawnFleck(Map map, Vector3 center, FleckDef def, float spread,
-            float scale, float angle, float speed, float rotationRate)
-        {
-            if (def == null) return;
-
-            Vector3 pos = spread > 0.001f ? center + Gen.RandomHorizontalVector(spread) : center;
-
-            map.flecks.CreateFleck(new FleckCreationData
-            {
-                def = def,
-                spawnPosition = pos,
-                scale = scale,
-                rotation = Rand.Range(0f, 360f),
-                rotationRate = rotationRate,
-                velocityAngle = angle,
-                velocitySpeed = speed,
-                // -1 表示「从现在开始计龄」，否则会被当作已存在很久的粒子直接淡出
-                ageTicksOverride = -1
-            });
-        }
     }
 
-    /// <summary>
-    /// 【补丁】对任意 Ability 的 AbilityTick 追加三段特效驱动。
-    /// 之所以补基类而不只在 QING_Ability 里写：
-    ///   项目里有 17 个技能用的是原生 &lt;AbilityDef&gt;，其实例是 RimWorld.Ability
-    ///   而非 QING_Ability，只能在基类上打补丁才能全覆盖。
-    ///
-    /// Prefix + __state 的用法：
-    ///   Ability.AbilityTick 的末尾会把 wasCastingOnPrevTick 更新成当前值，
-    ///   所以在 Postfix 里已经读不到「上一帧是否在施法」。
-    ///   用 Harmony 的 __state 在 Prefix 先把旧值存下来，Postfix 里对比，
-    ///   才能捕获「施法刚结束」那一帧（每个 Ability 的调用各自独立，不会串）。
-    ///
-    /// 性能：Prefix 只读一个属性；Postfix 第一道判断绝大多 tick 直接 return。
-    /// </summary>
+    [PatchSystem.QingPatchOwner("Content")]
     [HarmonyPatch(typeof(Ability), nameof(Ability.AbilityTick))]
     internal static class Patch_Ability_ContinuousFx
     {
-        /// <summary>补丁内部异常只记一次，避免刷屏拖慢游戏。</summary>
-        private static bool loggedError;
-
-        /// <summary>
-        /// Ability.wasCastingOnPrevTick 的读取器。它是 private 字段，只能走 Harmony 的字段引用委托。
-        /// </summary>
-        private static AccessTools.FieldRef<Ability, bool> wasCastingRef;
-
-        /// <summary>反射只尝试一次，避免每 tick 都撞异常。</summary>
-        private static bool wasCastingRefResolved;
-
-        /// <summary>
-        /// 读取「上一 tick 是否在施法」。
-        ///
-        /// 首选反射读 Ability.wasCastingOnPrevTick：Ability.AbilityTick 末尾无条件执行
-        /// wasCastingOnPrevTick = Casting，而 Prefix 在方法体之前跑，读到的正是上一 tick 的状态，
-        /// 「上一 tick 没施法 && 这一 tick 在施法」就是可靠的起手边沿。
-        ///
-        /// 反射拿不到时退化为「剩余前摇接近满值」判据，保证即使原版改了这个私有字段名，
-        /// 也只是精度变差，而不是整个特效系统一起挂掉。
-        /// </summary>
-        private static bool ReadWasCasting(Ability ability)
-        {
-            if (ability == null) return false;
-
-            if (!wasCastingRefResolved)
-            {
-                wasCastingRefResolved = true;
-                try
-                {
-                    wasCastingRef = AccessTools.FieldRefAccess<Ability, bool>("wasCastingOnPrevTick");
-                }
-                catch (Exception e)
-                {
-                    wasCastingRef = null;
-                    LogUtil.Warning("读取 Ability.wasCastingOnPrevTick 失败，起手特效改用剩余前摇判据：" + e.Message);
-                }
-            }
-
-            if (wasCastingRef != null) return wasCastingRef(ability);
-
-            // 退化路径：剩余前摇还停在满值附近，说明这一 tick 刚进入前摇。
-            // 前摇总长在 VerbProperties 上（AbilityDef 本身没有 warmupTime 字段）。
-            Verb verb = ability.verb;
-            int left = verb != null ? verb.WarmupTicksLeft : 0;
-            int full = verb?.verbProps != null ? Mathf.RoundToInt(verb.verbProps.warmupTime * 60f) : 0;
-            return left > 0 && left >= full - 1;
-        }
-
-        /// <summary>
-        /// 记录本次调用前的「上一 tick 是否在施法」，供 Postfix 判断起手与结束两个边沿。
-        ///
-        /// 为什么不能直接用 Casting 或 warmupTicksLeft：
-        ///   Ability.Casting 是计算属性（verb.WarmingUp || CurJob.ability == this），
-        ///   StartCasting 在进入前摇的同一帧就把 warmupTicksLeft 写好了，
-        ///   所以第一个 AbilityTick 的 Prefix 读到的 Casting 已经是 true，「false -> true」永不存在；
-        ///   同理 warmupTicksLeft 在那时已经是 warmupTime*60，也不是「0 -> 正数」。
-        ///
-        /// 为什么 wasCastingOnPrevTick 可靠：
-        ///   Ability.AbilityTick 源码末尾无条件执行 wasCastingOnPrevTick = Casting，
-        ///   而 Harmony Prefix 在该方法体之前执行，读到的必然是上一 tick 的施法状态，
-        ///   于是「!__state && Casting」正好等于「本 tick 刚进入施法」。
-        /// </summary>
-        [HarmonyPrefix]
-        public static void Prefix(Ability __instance, out bool __state)
-        {
-            __state = ReadWasCasting(__instance);
-        }
-
         [HarmonyPostfix]
-        public static void Postfix(Ability __instance, bool __state)
+        public static void Postfix(Ability __instance)
         {
+            if (__instance?.def?.modExtensions == null || __instance.pawn?.Spawned != true) return;
             try
             {
-                if (__instance == null) return;
-
-                bool now = __instance.Casting;
-
-                QING_AbilityExtension_ContinuousFx ext = FindExtension(__instance.def);
-                if (ext == null) return;
-
-                // ---- ④ 施法刚结束（上一帧还在前摇，这一帧不施法了） ----
-                if (__state && !now)
-                {
-                    // 只有前摇正常走完（WarmupTicksLeft 归零）才算「施法成功」；
-                    // 被玩家取消 / 目标死亡等中断情况下 WarmupTicksLeft 仍大于 0，
-                    // 这时候不播落定音效，免得给出「成功了」的错误暗示。
-                    Verb verb = __instance.verb;
-                    if (verb == null || verb.WarmupTicksLeft <= 0)
-                    {
-                        ext.PlayFinishFx(__instance);
-                    }
-                    return;
-                }
-
-                // ---- ⓪ 施法刚起手（上一 tick 没在施法，这一 tick 开始施法） ----
-                // 判据用 wasCastingOnPrevTick 的 false -> true 边沿，不用 warmupTicksLeft：
-                // 后者在第一个 AbilityTick 里已经是 warmupTime*60 的正数，
-                // 「0 -> 正数」这个边沿永远不会出现，起手特效也就永远不触发。
-                if (!__state && now && ext.travelFleckDef != null)
-                {
-                    ext.PlayTravelFx(__instance);
-                }
-
-                // 不在施法中就什么都不做（绝大多数 tick 走这里）
-                if (!now) return;
-
-                ext.Tick(__instance);
+                if (__instance.pawn.stances?.curStance is Stance_Warmup stance &&
+                    stance.verb == __instance.verb)
+                    __instance.def.GetModExtension<QING_AbilityExtension_ContinuousFx>()?.Tick(__instance, stance);
             }
             catch (Exception e)
             {
-                if (!loggedError)
-                {
-                    loggedError = true;
-                    LogUtil.Error("持续特效驱动异常（后续同类异常将不再记录）：" + e);
-                }
+                Log.ErrorOnce("[QING] 前摇特效异常：" + e, 1904551);
             }
         }
+    }
 
-        /// <summary>
-        /// 手写遍历 modExtensions 取扩展。
-        /// 不用 LINQ、不用 Def.GetModExtension，避免装箱与签名风险；
-        /// 扩展数量通常 1~3 个，且只在 Casting 期间才查，开销可忽略。
-        /// </summary>
-        private static QING_AbilityExtension_ContinuousFx FindExtension(AbilityDef def)
+    // 取消或失去目标也会清掉 WarmupStance，只有实际出手返回 true 才能播落定。
+    [PatchSystem.QingPatchOwner("Content")]
+    [HarmonyPatch(typeof(Verb_CastAbility), "TryCastShot")]
+    internal static class Patch_Ability_FinishFx
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Verb_CastAbility __instance, bool __result)
         {
-            List<DefModExtension> list = def?.modExtensions;
-            if (list == null) return null;
+            if (__result) Confirm(__instance.ability, __instance.CurrentTarget, false);
+        }
 
-            for (int i = 0; i < list.Count; i++)
+        internal static void Confirm(Ability ability, LocalTargetInfo target, bool fromComp = true)
+        {
+            try
             {
-                if (list[i] is QING_AbilityExtension_ContinuousFx ext) return ext;
+                var fx = ability?.def?.GetModExtension<QING_AbilityExtension_ContinuousFx>();
+                if (fx != null && fx.confirmInComp == fromComp)
+                    fx.PlayFinishFx(ability, target);
             }
-            return null;
+            catch (Exception e)
+            {
+                Log.ErrorOnce("[QING] 收尾特效异常：" + e, 1904552);
+            }
         }
     }
 }

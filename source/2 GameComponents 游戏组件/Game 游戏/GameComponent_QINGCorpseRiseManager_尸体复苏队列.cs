@@ -16,7 +16,7 @@ namespace QING_Traits
     /// 3. 项目约定：所有 Tick 驱动逻辑统一走 GameComponent_UnifiedTickScheduler，
     ///    不新增 GameComponentTick 入口，避免性能分散。
     ///
-    /// 【零冲突】到点执行时统一走 QING_TraitRewardExecutor.DoCorpseRise，
+    /// 【零冲突】到点执行时统一走 QING_TraitRewardExecutor.DoCorpseRiseCore，
     /// 该方法内部会检查 corpse.InnerPawn == null —— 尸体若已被其它效果（复活、分裂、
     /// 第三方 Mod 的蹒跚者）消耗，则自动放弃，不会出现「凭空复活」。
     ///
@@ -86,9 +86,6 @@ namespace QING_Traits
                 parms = parms,
                 riseAtTick = GenTicks.TicksGame + (delayTicks > 0 ? delayTicks : 0)
             });
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-                LogUtil.Message($"[CorpseRise] 已登记延时复苏：{pawn.LabelShort}，{delayTicks}t 后（≈{delayTicks / 60f:F1}秒）");
         }
 
         /// <summary>
@@ -104,47 +101,63 @@ namespace QING_Traits
         /// </summary>
         private void TickInternal()
         {
-            if (pendingRequests.Count == 0) return;
+            cutoff = GenTicks.TicksGame;
+            cursor = pendingRequests.Count - 1;
+            ContinueDue();
+        }
 
+        // 倒序游标跳过已重试的请求和本轮追加项。按剩余刻数限制单刻尝试次数。
+        private int cutoff;
+        private int cursor = -1;
+        internal bool HasContinuation => cursor >= 0;
+        internal void ContinueDue()
+        {
+            if (cursor < 0) return;
+            int attempts = 0, invalidRun = 0;
             int now = GenTicks.TicksGame;
-            for (int i = pendingRequests.Count - 1; i >= 0; i--)
+            int remaining = System.Math.Max(1, 60 - (now - cutoff));
+            int budget = 1 + cursor / remaining;
+            while (cursor >= 0 && attempts < budget)
             {
+                int i = cursor--;
                 CorpseRiseRequest request = pendingRequests[i];
-                if (request == null)
-                {
-                    pendingRequests.RemoveAt(i);
-                    continue;
-                }
-
-                // ① 失效清理：角色引用为空 / 已经复活（不再 Dead）→ 直接移除
-                // 【重要】此处绝不能判定 request.pawn.Destroyed！
-                // 死亡角色在 Thing 语义下 Destroyed 恒为 true（见类注释），
-                // 用它过滤会把每一条待复苏请求在第一个 60t 检查点误删。
-                // 角色是否还有效，交给下面的「尸体是唯一资源」检查来判断。
-                if (request.pawn == null || !request.pawn.Dead)
-                {
-                    pendingRequests.RemoveAt(i);
-                    continue;
-                }
-
-                Corpse corpse = request.pawn.Corpse;
+                // 不检查 pawn.Destroyed：被 Kill 的角色仍然可以借尸复苏。
+                Pawn pawn = request?.pawn;
+                Corpse corpse = pawn != null && pawn.Dead ? pawn.Corpse : null;
                 if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null)
                 {
-                    // 尸体已被其它效果消耗（零冲突：谁先动手谁生效）
-                    pendingRequests.RemoveAt(i);
+                    ++invalidRun;
                     continue;
+                }
+
+                // 一串无效请求只移动一次尾部。进入任何复苏回调前先提交，回调追加的项目留给下一轮。
+                if (invalidRun > 0)
+                {
+                    RemoveInvalid(i + 1, invalidRun);
+                    invalidRun = 0;
                 }
 
                 // ② 未到点：继续等
-                if (now < request.riseAtTick) continue;
+                if (cutoff < request.riseAtTick) continue;
 
                 // ③ 到点执行：成功即移除；失败则保留重试，但超过上限就丢弃
-                bool handled = QING_TraitRewardExecutor.DoCorpseRise(request.pawn, request.parms);
-                if (handled || now - request.riseAtTick > RequestTimeoutTicks)
+                PerfMonitor.Add(PerfCounter.RiseDue);
+                PerfMonitor.Maximum(PerfCounter.RisePeak, ++attempts);
+                bool handled = QING_TraitRewardExecutor.DoCorpseRiseCore(pawn, request.parms, corpse);
+                if (handled || cutoff - request.riseAtTick > RequestTimeoutTicks)
                 {
+                    if (!handled) PerfMonitor.Add(PerfCounter.RiseTimeout);
                     pendingRequests.RemoveAt(i);
                 }
+                else PerfMonitor.Add(PerfCounter.RiseRetry);
             }
+            if (invalidRun > 0) RemoveInvalid(cursor + 1, invalidRun);
+        }
+
+        private void RemoveInvalid(int start, int count)
+        {
+            pendingRequests.RemoveRange(start, count);
+            PerfMonitor.Add(PerfCounter.RiseInvalid, count);
         }
 
         /// <summary>
@@ -153,6 +166,8 @@ namespace QING_Traits
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref cursor, "riseCursor", -1);
+            Scribe_Values.Look(ref cutoff, "riseCutoff", 0);
             Scribe_Collections.Look(ref pendingRequests, "pendingRequests", LookMode.Deep);
 
             // 读档后列表可能为 null（老存档没有这个字段），补一个空表
@@ -163,7 +178,20 @@ namespace QING_Traits
             // 死亡角色 Destroyed 恒为 true，会把有效请求在读档瞬间全部清空）。
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                pendingRequests.RemoveAll(r => r == null || r.pawn == null);
+                cursor = System.Math.Min(cursor, pendingRequests.Count - 1);
+                int kept = 0, originalCursor = cursor;
+                for (int i = 0; i < pendingRequests.Count; i++)
+                {
+                    var request = pendingRequests[i];
+                    if (request?.pawn == null)
+                    {
+                        if (i <= originalCursor) --cursor;
+                        continue;
+                    }
+                    if (kept != i) pendingRequests[kept] = request;
+                    ++kept;
+                }
+                if (kept < pendingRequests.Count) pendingRequests.RemoveRange(kept, pendingRequests.Count - kept);
             }
         }
     }

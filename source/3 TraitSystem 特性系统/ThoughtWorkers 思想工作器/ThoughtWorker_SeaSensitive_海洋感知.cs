@@ -8,6 +8,12 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_SeaSensitive : ThoughtWorker
     {
+        private static readonly QING_Traits.ConditionCheckers.PawnSeaChecker mapSeaChecker = new()
+        {
+            Mode = QING_Traits.ConditionCheckers.PawnSeaChecker.SeaCheckMode.MapHasSea,
+            RequiredSeaTiles = 40
+        };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -17,13 +23,6 @@ namespace QING_Traits
             {
                 return ThoughtState.Inactive;
             }
-
-            // 创建海洋检测器（地图有海洋模式）
-            var mapSeaChecker = new QING_Traits.ConditionCheckers.PawnSeaChecker
-            {
-                Mode = QING_Traits.ConditionCheckers.PawnSeaChecker.SeaCheckMode.MapHasSea,
-                RequiredSeaTiles = 40
-            };
 
             // 执行检测
             var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);
@@ -43,6 +42,12 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_NearbySeaSensitive : ThoughtWorker
     {
+        private static readonly QING_Traits.ConditionCheckers.PawnSeaChecker nearbySeaChecker = new()
+        {
+            Mode = QING_Traits.ConditionCheckers.PawnSeaChecker.SeaCheckMode.NearbySea,
+            DetectionRadius = 5
+        };
+
         /// <summary>
         /// 检查当前状态，判断是否应该触发心情
         /// </summary>
@@ -52,13 +57,6 @@ namespace QING_Traits
             {
                 return ThoughtState.Inactive;
             }
-
-            // 创建海洋检测器（附近有海洋模式）
-            var nearbySeaChecker = new QING_Traits.ConditionCheckers.PawnSeaChecker
-            {
-                Mode = QING_Traits.ConditionCheckers.PawnSeaChecker.SeaCheckMode.NearbySea,
-                DetectionRadius = 5
-            };
 
             // 执行检测
             var context = new QING_Traits.ConditionCheckers.ConditionCheckContext(p);

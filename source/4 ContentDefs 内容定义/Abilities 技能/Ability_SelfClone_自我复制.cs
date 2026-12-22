@@ -225,19 +225,8 @@ namespace QING_Traits
                 );
             }
 
-            // 添加简单的视觉特效
-            if (caster.Spawned)
-            {
-                for (int i = 0; i < 3; i++)
-                {
-                    Vector3 pos = caster.DrawPos + new Vector3(
-                        Rand.Range(-1f, 1f),
-                        0,
-                        Rand.Range(-1f, 1f)
-                    );
-                    FleckMaker.Static(pos, map, FleckDefOf.PsycastAreaEffect, 1.0f);
-                }
-            }
+            if (spawnedCount > 0)
+                Patch_Ability_FinishFx.Confirm(parent, caster);
         }
 
         /// <summary>
@@ -315,6 +304,8 @@ namespace QING_Traits
                 // 设置为战斗状态
                 if (clone.drafter != null)
                     clone.drafter.Drafted = true;
+
+                QingCastCue.MarkAt(clone, "QING_Fleck_MirrorShard", 1.4f);
 
                 return true;
             }

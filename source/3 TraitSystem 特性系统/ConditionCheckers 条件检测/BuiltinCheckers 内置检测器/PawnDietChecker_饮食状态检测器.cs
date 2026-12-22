@@ -474,6 +474,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Trait trait in context.Pawn.story.traits.allTraits)
             {
+                if (trait == null || trait.Suppressed) continue;
                 switch (trait.def.defName)
                 {
                     case "Vegetarian":

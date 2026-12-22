@@ -1,0 +1,1162 @@
+{
+  "00-01": {
+    "title": "状态运行实例",
+    "path": "00_公共框架/00-01_状态运行实例.md",
+    "keys": [],
+    "members": [],
+    "locations": [
+      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_主框架.cs:240",
+      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs:72"
+    ],
+    "dimensions": [
+      "A03",
+      "A06"
+    ],
+    "observation": "一次性配置已应用则跳过。轮询按条件类别筛选，事件只检查匹配类别。自管状态缺失时可重建，移除方法分别清理范围目标和自身。",
+    "expected": "连续刷新不堆叠，移除后不再被旧事件重建",
+    "test": "给赤膊上阵角色反复穿脱后移除特性，再穿脱并存读档，比较状态数量及来源。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs",
+      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_主框架.cs"
+    ],
+    "baseline": "7bf0171f4c5a1d2fb592c7beb64f81ad8bc21e030b93f8fed1a2fe68a2f03164",
+    "automated": false,
+    "runtime": false
+  },
+  "00-02": {
+    "title": "能力归属",
+    "path": "00_公共框架/00-02_能力归属.md",
+    "keys": [],
+    "members": [],
+    "locations": [
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:107",
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:252",
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:311"
+    ],
+    "dimensions": [
+      "A06",
+      "A07",
+      "A10"
+    ],
+    "observation": "移除入口逐项回收，引用计数归零后仍保护活跃基因提供的能力和灵能。校验循环跳过被抑制特性。",
+    "expected": "只撤销最后一个有效来源且不吞掉基因能力",
+    "test": "构造两个来源授予同一能力，先撤特性再撤基因，反序重复，记录每步能力数及冷却。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs"
+    ],
+    "baseline": "9564cee498720fcd4f105dd782d49299737e19c65c30876957262de266d98091",
+    "automated": false,
+    "runtime": false
+  },
+  "00-03": {
+    "title": "羁绊全局扫描",
+    "path": "00_公共框架/00-03_羁绊全局扫描.md",
+    "keys": [],
+    "members": [],
+    "locations": [
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:453"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A10"
+    ],
+    "observation": "最大匹配替换原先顺序占用。当前源码隔离运行覆盖 12 种排列、候选移除与恢复、同分优先级。",
+    "expected": "同一成员集合的可满足身份数应与遍历顺序无关",
+    "test": "运行 probe_bond.py。游戏中同组成员调整顺序后，等待正常周期，核对阶段一致。",
+    "findings": [],
+    "evidence": "E3",
+    "files": [
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "tools/TraitAudit/tests/probe_bond.py"
+    ],
+    "baseline": "54f393baabf9aa3706f73b58639b0ae103565dd8e0e3b26276008adfbaab956f",
+    "automated": true,
+    "runtime": false
+  },
+  "01-01": {
+    "title": "赤膊上阵",
+    "path": "01_健康状态与条件/01-01_赤膊上阵.md",
+    "keys": [
+      "QING_CBSZ"
+    ],
+    "members": [
+      "QING_CBSZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:500",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:390",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:372",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml:426",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:802",
+      "source/3 TraitSystem 特性系统/ConditionCheckers 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs:308",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:115"
+    ],
+    "dimensions": [
+      "A03",
+      "A05"
+    ],
+    "observation": "无拘战魂指定 naked，检查穿戴总数等于零，帽子也计入。配置窗口 300 刻，零阶段含移动惩罚。",
+    "expected": "裸身强化，重新穿戴后窗口到期回到受限阶段",
+    "test": "只戴帽子、裸身、穿甲各保持超过 300 刻和一次刷新，记录阶段与移动速度。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs",
+      "source/3 TraitSystem 特性系统/ConditionCheckers 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtExtension_ObservedTraits_观察特性配置.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
+    ],
+    "baseline": "3f02565676c82da60d6768aaeb504c5dc00c684ee6647f4ab848c3c3bd7b431b",
+    "automated": false,
+    "runtime": false
+  },
+  "01-02": {
+    "title": "四季旅者",
+    "path": "01_健康状态与条件/01-02_四季旅者.md",
+    "keys": [
+      "QING_SJLZ"
+    ],
+    "members": [
+      "QING_SJLZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1699",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:1015",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:983",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:999",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalExtended.xml:172",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:1031",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:577",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:1124",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:127",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs:29"
+    ],
+    "dimensions": [
+      "A03",
+      "A04"
+    ],
+    "observation": "默认春季索引与春季加成已获作者确认。",
+    "expected": "需裁定恒定季节应无加成还是享受春季效果",
+    "test": "比较恒夏、恒冬和普通春季的收获量明细，并观察跨地图刷新。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalExtended.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SeasonSensitive_季节感知.cs"
+    ],
+    "baseline": "fae9c6b79cc960b3f234e4ae2551c835267e43643fe6a19c7b7bee081728f161",
+    "automated": false,
+    "runtime": false
+  },
+  "01-03": {
+    "title": "老而弥坚",
+    "path": "01_健康状态与条件/01-03_老而弥坚.md",
+    "keys": [
+      "QING_LEMJ"
+    ],
+    "members": [
+      "QING_LEMJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1115",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Memory.xml:795",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_LevelStack.xml:239",
+      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:139",
+      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:180",
+      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:234"
+    ],
+    "dimensions": [
+      "A03",
+      "A04"
+    ],
+    "observation": "常规分支以生理年龄除以成年年龄，分界为 1.5、2.5、5 倍，四档与状态定义相符。闲聊使用双方生命进度。",
+    "expected": "跨阈值换档，年龄倒退可重新评估，闲聊单独结算",
+    "test": "从每个分界前推进到等于分界，再逆龄。与同龄和不同龄角色各闲聊一次。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_LevelStack.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Memory.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/Hediff_Level_可堆叠层级健康状态.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs"
+    ],
+    "baseline": "b7def1891b7fcfa8942141341d6481dfed75442a3fa4a18756dcfd32cc83fdf1",
+    "automated": false,
+    "runtime": false
+  },
+  "02-01": {
+    "title": "贯甲蓄击",
+    "path": "02_能力授予与回收/02-01_贯甲蓄击.md",
+    "keys": [
+      "QING_GJXJ"
+    ],
+    "members": [
+      "QING_GJXJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1320",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1501",
+      "MoreTraits/1.7/Defs/HediffDefs/Hediffs.xml:609",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:204",
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:311"
+    ],
+    "dimensions": [
+      "A01",
+      "A03",
+      "A05"
+    ],
+    "observation": "凝神静气指向势大力沉，持续 9000 刻，冷却 1200000 刻。状态移动 −0.4、近战眩晕属性 +1，战斗代码读取该属性并要求近战与可眩晕目标。",
+    "expected": "近战可触发眩晕，远程不走此分支",
+    "test": "用相同目标记录近战命中、落空及远射，持续期中途撤特性，检查能力和到期状态。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml",
+      "MoreTraits/1.7/Defs/HediffDefs/Hediffs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_EffecterDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_FleckDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_SoundDefs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
+      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs"
+    ],
+    "baseline": "caaf1107b7b79b4708d3bcf06e9d1f15f6b3da1be3d12b554dfc84e716e9edd0",
+    "automated": false,
+    "runtime": false
+  },
+  "02-02": {
+    "title": "狂战士",
+    "path": "02_能力授予与回收/02-02_狂战士.md",
+    "keys": [
+      "QING_KZS"
+    ],
+    "members": [
+      "QING_KZS"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1546",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalStatus.xml:180",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1988",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_LimitDamage.xml:258",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:367",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageLimiter_限伤系统.cs:223"
+    ],
+    "dimensions": [
+      "A04",
+      "A05"
+    ],
+    "observation": "战意激发配置持续 12000、冷却 60000 刻。狂战印记自身默认消失 3000 刻，能力扩展会写消失计时。伤害组件将低于 4 的结果抬到 4。",
+    "expected": "核实技能实际持续时间和受伤下限，区分默认值与施放值",
+    "test": "施放后在 3000、12000 刻前后检查印记，用 2 和 8 点伤害对照并移除来源。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_LimitDamage.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_EffecterDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_FleckDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_SoundDefs.xml",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalStatus.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DamageLimiter_限伤系统.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageLimiter_限伤系统.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_MentalBreak_精神崩溃.cs"
+    ],
+    "baseline": "298cfcd6a0665cb9c733bdc4a2b1898ead0d1fa678c90eff967792dad325e989",
+    "automated": false,
+    "runtime": false
+  },
+  "02-03": {
+    "title": "唤雷者",
+    "path": "02_能力授予与回收/02-03_唤雷者.md",
+    "keys": [
+      "QING_HLZ"
+    ],
+    "members": [
+      "QING_HLZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1690",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:2135",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_BoltStrike_落雷扩展.cs:83",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:64",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:124",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:272"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A08"
+    ],
+    "observation": "配置 5 道、间隔 14 刻。正常路径先扣一次并在中心施放，余量入队逐次递减且参与存档。缺少管理器时仅中心一次。",
+    "expected": "正常场景总计五次，读档不重发首击",
+    "test": "选空地施放，第二道后暂停保存重载，数剩余雷击并核对每次爆炸。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_EffecterDefs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_BoltStrike_落雷扩展.cs"
+    ],
+    "baseline": "3de23ba2f04e4366764b8ecf83837fc5c75c601f7afb9f5b4a5571a7886b52d5",
+    "automated": false,
+    "runtime": false
+  },
+  "03-01": {
+    "title": "缴械者",
+    "path": "03_战斗与伤害/03-01_缴械者.md",
+    "keys": [
+      "QING_JXZ"
+    ],
+    "members": [
+      "QING_JXZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1457",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:310",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:332",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:585",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:536"
+    ],
+    "dimensions": [
+      "A02",
+      "A03",
+      "A04"
+    ],
+    "observation": "正伤害门槛及现有判定获作者接受。被抑制的攻击来源会跳过效果判定。",
+    "expected": "合格近战命中才抽取，落空、友军和远程不触发",
+    "test": "固定人类持械目标，分别记录命中、多段、落空、远射的抽取次数和掉落结果。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+    ],
+    "baseline": "700f954af6d56fee76ba814ad1a81b42f86cf9ddd2f9daaaccfbb26da4050795",
+    "automated": false,
+    "runtime": false
+  },
+  "03-02": {
+    "title": "缴械大师",
+    "path": "03_战斗与伤害/03-02_缴械大师.md",
+    "keys": [
+      "QING_JXDS"
+    ],
+    "members": [
+      "QING_JXDS"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:906",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:350",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:988",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:1018"
+    ],
+    "dimensions": [
+      "A02",
+      "A03",
+      "A04"
+    ],
+    "observation": "正伤害门槛、普通未锁定衣物及现有判定获作者接受。",
+    "expected": "确认普通衣物是否应属于可掉落护甲",
+    "test": "目标分别只穿衬衫、锁定衬衫、盾甲混穿，触发后核对掉落候选。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+    ],
+    "baseline": "f51dbbf201c12675ec06b15a6eab0dd9a7a55610fd19797217ba4020f94a54c6",
+    "automated": false,
+    "runtime": false
+  },
+  "03-03": {
+    "title": "相位装甲",
+    "path": "03_战斗与伤害/03-03_相位装甲.md",
+    "keys": [
+      "QING_XWZJ"
+    ],
+    "members": [
+      "QING_XWZJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:820",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml:137",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_SimpleHealing.xml:66",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs:22",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs:45"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "observation": "受伤后传入 totalDamageDealt，低于 15 拒绝，恰好 15 可继续。冷却 1800 刻，奖励配置基础 120 刻和每伤害 60 刻。",
+    "expected": "按实伤判定，冷却期间不得重触发",
+    "test": "用实伤 14、15、16 分组，分别在第 1799 和 1800 刻再受击，记录修复时间。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_SimpleHealing.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DamageTrigger_伤害触发器.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_SimpleHealing_医疗组件.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "55321dcae1f9dd02bc87f3cb09be214d58e86f77a55cde4431accc44ab58e67f",
+    "automated": false,
+    "runtime": false
+  },
+  "04-01": {
+    "title": "携盾者",
+    "path": "04_护盾与范围效果/04-01_携盾者.md",
+    "keys": [
+      "QING_XDZ"
+    ],
+    "members": [
+      "QING_XDZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1372",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:183",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs:115",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:640",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:694"
+    ],
+    "dimensions": [
+      "A04",
+      "A05"
+    ],
+    "observation": "残晶屏障基础容量 20，每秒恢复 0.7，受击后等 1 秒，击穿冷却 5 秒。周期恢复按间隔换算并限制到当前上限。",
+    "expected": "未击穿延迟和击穿冷却分别生效",
+    "test": "满盾小伤与打穿各一次，对照第 60、300 刻及下一刷新。移除再加查重复盾。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "71aa702647047668acfba1e006852dc24afc330e1c73d983b3c1349bf3b45c63",
+    "automated": false,
+    "runtime": false
+  },
+  "04-02": {
+    "title": "电荷立场",
+    "path": "04_护盾与范围效果/04-02_电荷立场.md",
+    "keys": [
+      "QING_DHLC"
+    ],
+    "members": [
+      "QING_DHLC"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:725",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:227",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs:115",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:510",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:659"
+    ],
+    "dimensions": [
+      "A02",
+      "A04",
+      "A05"
+    ],
+    "observation": "作者确认接受 6000 秒的击穿冷却。",
+    "expected": "确认确实要等待 360000 刻才解除击穿",
+    "test": "分别轻伤与击穿，比较 6000 和 360000 刻，观察未加载 Royalty 时日志。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/CompProperties_PsychicRegen_精神力恢复.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "4088742a86e681b7c0d66ff726c9d3164bd3f62d02007b48169add97ae46c6a2",
+    "automated": false,
+    "runtime": false
+  },
+  "04-03": {
+    "title": "灵压",
+    "path": "04_护盾与范围效果/04-03_灵压.md",
+    "keys": [
+      "QING_LY"
+    ],
+    "members": [
+      "QING_LY"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:757",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:85",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:96",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:105"
+    ],
+    "dimensions": [
+      "A03",
+      "A04"
+    ],
+    "observation": "跳过自己、死亡、离场和异图目标，按敌对方向分别计数，取较大值减一作为阶段，任一达到三即封顶。",
+    "expected": "零至四名敌对来源对应无效果、一、二、三、三层",
+    "test": "交替加入敌对与友好持有者，将一人送往其他地图，比较心情数值与层数。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/QuestScriptDefs/Qing_GuardTeams.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitMessage_特性消息.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs"
+    ],
+    "baseline": "897b38e6aa27972d4e2e07633e2d1fc0ff20fd256f3edf38c58c89bee9cff404",
+    "automated": false,
+    "runtime": false
+  },
+  "05-01": {
+    "title": "记仇",
+    "path": "05_心情与社交/05-01_记仇.md",
+    "keys": [
+      "QING_JC"
+    ],
+    "members": [
+      "QING_JC"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1953",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml:40",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml:17",
+      "source/1 Utils 工具/Common 通用/EnmityUtility_记仇工具.cs:34",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs:48",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs:310"
+    ],
+    "dimensions": [
+      "A02",
+      "A04",
+      "A12"
+    ],
+    "observation": "正负常数 1.5 与 1.8 符合描述。仅放大非零社交记忆，排除专属背叛记忆。悬浮说明分别查找极端对象。",
+    "expected": "同一社交记忆只放大一次，悬浮对象随关系更新",
+    "test": "注入正负各 10 的社交记忆，存读档后比较数值和最恨、最感激对象。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_Enmity.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs",
+      "source/1 Utils 工具/Common 通用/EnmityUtility_记仇工具.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_OpinionSocial_按好感社交看法.cs"
+    ],
+    "baseline": "85ee9c9980a1dd8cda4cb50b30183b1628e0daff3d79308094f0fe7f11867369",
+    "automated": false,
+    "runtime": false
+  },
+  "05-02": {
+    "title": "情绪辐振",
+    "path": "05_心情与社交/05-02_情绪辐振.md",
+    "keys": [
+      "QING_QXFZ"
+    ],
+    "members": [
+      "QING_QXFZ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:435",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:179",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:250",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:313"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A10"
+    ],
+    "observation": "来源和受影响对象的判定均排除被抑制的情绪辐振特性。",
+    "expected": "取最差来源且只生效一份，携带者互不影响",
+    "test": "两人分别设 0.8 和 0.2，将后者抑制并离场，比较第三人和来源自身心情。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_QXFZ_情绪辐振.cs",
+      "source/3 TraitSystem 特性系统/TraitManager_特性管理工具.cs"
+    ],
+    "baseline": "023be4b3464500fe4926473ee1f6415a629fcf86f05dca5bcfac0cfeab8c971d",
+    "automated": false,
+    "runtime": false
+  },
+  "05-03": {
+    "title": "元气",
+    "path": "05_心情与社交/05-03_元气.md",
+    "keys": [
+      "QING_YQ"
+    ],
+    "members": [
+      "QING_YQ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1288",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:29",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:128",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:160"
+    ],
+    "dimensions": [
+      "A02",
+      "A03"
+    ],
+    "observation": "作者接受现有半径、候选范围及视线规则。",
+    "expected": "裁定见到是否要求无遮挡，是否应含访客",
+    "test": "距离 5 格加墙再拆墙，并用 6 格、访客及囚犯对照心情和看法。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_YQ_VitalityOpinion_元气看法.cs"
+    ],
+    "baseline": "f612d24f992bf43806aeb0d97e42745857947065574c1ed51fd63451c297447c",
+    "automated": false,
+    "runtime": false
+  },
+  "06-01": {
+    "title": "帝国流亡者",
+    "path": "06_羁绊与联动/06-01_帝国流亡者.md",
+    "keys": [
+      "QING_EmpireFugitiveResonance"
+    ],
+    "members": [
+      "QING_DGTJF_JS",
+      "QING_DGTJF_QS",
+      "QING_DGTJF_JY",
+      "QING_DGTJF_NC",
+      "QING_DGTJF_NM"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:81",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:419",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:471",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:330",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:152",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:103",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:52",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:4",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:204"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A10"
+    ],
+    "observation": "五个不同通缉身份，阈值 1、3、5，第一档未激活。单人单计，匠师身份显式排斥另四个身份。不能直接套用机械师多身份反例。",
+    "expected": "相同身份重复不升档，第 3 和第 5 个不同身份升档",
+    "test": "加载 Royalty，加入两个相同身份再逐一补齐，等每次 5000 刻刷新后核对。移走一人再查。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Royalty/N.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "db7470fd9bd100d3bc2c3a451fa08b59e92ccdb53e5a6f3543e89000741022de",
+    "automated": false,
+    "runtime": false
+  },
+  "06-02": {
+    "title": "机械师网络",
+    "path": "06_羁绊与联动/06-02_机械师网络.md",
+    "keys": [
+      "QING_MechanistNetworkResonance"
+    ],
+    "members": [
+      "QING_CDYS",
+      "QING_FKHX",
+      "QING_CZHX",
+      "QING_YSXY",
+      "QING_WWTX"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:196",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:453",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:330",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:369",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:82",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:40",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/SR.xml:4",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/SSR.xml:4",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/UR.xml:40"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A10"
+    ],
+    "observation": "甲有巢都意识及分控核心，乙仅有巢都意识，丙仅有超载核心。当前源码在 12 种排列均识别 3 个身份。优先保留定义表中靠前的身份。",
+    "expected": "同组成员重排仍满足三个身份",
+    "test": "运行 probe_bond.py。游戏中同组成员调整顺序后，等待正常周期，核对阶段一致。",
+    "findings": [],
+    "evidence": "E3",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/SR.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/SSR.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/UR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/UR.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_机械师网络羁绊.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/TraitsDefOf_特性定义常量.cs",
+      "tools/TraitAudit/tests/probe_bond.py"
+    ],
+    "baseline": "a478091f461115114ee86bd8a2b9bfd10fb69ad53fb86ef60923581df9b5b746",
+    "automated": true,
+    "runtime": false
+  },
+  "06-03": {
+    "title": "交叉火力网",
+    "path": "06_羁绊与联动/06-03_交叉火力网.md",
+    "keys": [
+      "QING_CrossfireNetwork"
+    ],
+    "members": [
+      "QING_QHFB"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:374",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:319",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:395",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:432",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:617"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "observation": "羁绊扫描排除受抑制特性，且不会让同名受抑制项挡掉后续有效项。",
+    "expected": "人数 2、3、5、6、8、9、10 对应 0、1、1、2、2、3、3 级",
+    "test": "逐次加人并等待 5000 刻刷新，再降至 5 和 2，查离场、抑制与降档。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
+      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "469995e499950d9dec20b76722df89883bbb2d101b86d20646b3a4cf50bcf977",
+    "automated": false,
+    "runtime": false
+  },
+  "07-01": {
+    "title": "创伤应激",
+    "path": "07_事件成长与随机/07-01_创伤应激.md",
+    "keys": [
+      "QING_CSYJ"
+    ],
+    "members": [
+      "QING_CSYJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_B.xml:412",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:107",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:169",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:192"
+    ],
+    "dimensions": [
+      "A03",
+      "A04"
+    ],
+    "observation": "管理器用 0.1 概率检查，目标筛选含视线条件，最后尝试启动精神状态。抽取成功不保证状态启动。",
+    "expected": "无合格威胁时不启动，按检查次数统计抽取率",
+    "test": "分别在有敌人、遮挡和无威胁时记录检查次数、合格次数和实际恐慌次数。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_B.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_B.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs",
+      "source/4 ContentDefs 内容定义/MentalStates 精神状态/PanicProfileRegistry_恐慌注册表.cs"
+    ],
+    "baseline": "822c726a8145db4f2f0f8d5725014f53a7207e7d19aadb2a7005b644d5e5bc78",
+    "automated": false,
+    "runtime": false
+  },
+  "07-02": {
+    "title": "命不该绝",
+    "path": "07_事件成长与随机/07-02_命不该绝.md",
+    "keys": [
+      "QING_MBGJ"
+    ],
+    "members": [
+      "QING_MBGJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1641",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:379",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DeathEffectManager_死亡效果管理器.cs:74",
+      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:56",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124",
+      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107"
+    ],
+    "dimensions": [
+      "A05",
+      "A06",
+      "A09"
+    ],
+    "observation": "作者确认接受先消耗来源、随后尝试复活。",
+    "expected": "裁定复活失败时是否仍消耗特性",
+    "test": "在独立存档死亡后立即暂停，保留尸体、销毁尸体、等待期读档三组，比较 120 刻后结果。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DeathEffectManager_死亡效果管理器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs"
+    ],
+    "baseline": "57e87754dcb7cc6f87aa73c1dd3a40fb151557b888611fa8b3eec5e422178643",
+    "automated": false,
+    "runtime": false
+  },
+  "07-03": {
+    "title": "触类旁通",
+    "path": "07_事件成长与随机/07-03_触类旁通.md",
+    "keys": [
+      "QING_CLPT"
+    ],
+    "members": [
+      "QING_CLPT"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1135",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_触类旁通_技能经验截流.cs:72",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:106",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:219",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:232"
+    ],
+    "dimensions": [
+      "A02",
+      "A04",
+      "A08"
+    ],
+    "observation": "经验截流先处理学习倍率，再按 0.8 入池。重置按 spentXp 的 0.7 返还，清空已花和授予记录，方法内未扣实际等级。池余额参与保存。",
+    "expected": "100 有效经验入池 80，已花 50 返 35，第二次重置返零",
+    "test": "固定倍率，记录花费和等级，存读档后重置两次，移除并重加特性检查旧池。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_触类旁通_技能经验截流.cs",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs"
+    ],
+    "baseline": "7e3e6896917981d34db80ee948d7ff9b4c1e705a3187e030099a501d6dcf91cd",
+    "automated": false,
+    "runtime": false
+  },
+  "08-01": {
+    "title": "矿工",
+    "path": "08_属性与数值/08-01_矿工.md",
+    "keys": [
+      "QING_KG"
+    ],
+    "members": [
+      "QING_KG"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:823",
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml:382"
+    ],
+    "dimensions": [
+      "A01",
+      "A04"
+    ],
+    "observation": "MiningSpeed、MiningYield、DeepDrillingSpeed 均为 statFactors 的 1.05。叙述未承诺具体百分比，未据此认定最终产量。",
+    "expected": "三个乘数均为 1.05，最终数量需另核原版取整和上限",
+    "test": "控制技能、工具及地形，分别记录三个属性明细和同矿产量，移除后复查。",
+    "findings": [],
+    "evidence": "E1",
+    "files": [
+      "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtExtension_ObservedTraits_观察特性配置.cs",
+      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
+    ],
+    "baseline": "1d8ba19136e5b0acbf1b584c9d5979e5428d4c881fe6366b4ee443090ca345e3",
+    "automated": false,
+    "runtime": false
+  },
+  "08-02": {
+    "title": "迅捷",
+    "path": "08_属性与数值/08-02_迅捷.md",
+    "keys": [
+      "QING_XJ"
+    ],
+    "members": [
+      "QING_XJ"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:518"
+    ],
+    "dimensions": [
+      "A01",
+      "A04"
+    ],
+    "observation": "MoveSpeed 与 CrawlSpeed 各加 1，MeleeDodgeChance 偏移 15，PawnTrapSpringChance 乘 0.4。不能将偏移量直接读成最终百分比。",
+    "expected": "偏移与乘项分别进入正确的属性明细",
+    "test": "比较无装备及带速度装备两组，记录站立和爬行速度、闪避及陷阱触发属性。",
+    "findings": [],
+    "evidence": "E1",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml"
+    ],
+    "baseline": "23d963d6f8c02f78694de36bc38757ec6740e89abea98437a6021fba709e9476",
+    "automated": false,
+    "runtime": false
+  },
+  "08-03": {
+    "title": "强健体魄",
+    "path": "08_属性与数值/08-03_强健体魄.md",
+    "keys": [
+      "QING_QJTP"
+    ],
+    "members": [
+      "QING_QJTP"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:331",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs:19",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs:36"
+    ],
+    "dimensions": [
+      "A03",
+      "A04",
+      "A07"
+    ],
+    "observation": "疾病免疫会跳过被抑制的特性。",
+    "expected": "仅有效特性阻止列表疾病，不拦截其他疾病",
+    "test": "用流感、疟疾和其他疾病分别测试正常、抑制和移除状态，并检查已有感染。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediffImmunity_特性健康状态免疫.cs"
+    ],
+    "baseline": "840fa50a9d0191da4411a9c68babaa1c5aa481e1ffdb9cf2b07caed5cc928be9",
+    "automated": false,
+    "runtime": false
+  },
+  "09-01": {
+    "title": "携盾者 × 电荷立场",
+    "path": "09_跨系统组合/09-01_携盾者 × 电荷立场.md",
+    "keys": [
+      "QING_XDZ",
+      "QING_DHLC"
+    ],
+    "members": [
+      "QING_XDZ",
+      "QING_DHLC"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1372",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:183",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:725",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:227",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:764"
+    ],
+    "dimensions": [
+      "A01",
+      "A10"
+    ],
+    "observation": "双方明确互列 conflictingTraits。各自状态有独立充能配置，普通路线应先检查冲突，不能据强制叠加断言正常流程出错。",
+    "expected": "正常获取路径两种顺序均应互斥",
+    "test": "交换获取顺序，在普通选择和基因授予时分别检查是否出现双盾。仅在可达后追踪扣能。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/CompProperties_PsychicRegen_精神力恢复.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+    ],
+    "baseline": "2c65d62d21bef1ecb6c40d313dccc1fbb58504a6ac8a60431da2cf53404b7001",
+    "automated": false,
+    "runtime": false
+  },
+  "09-02": {
+    "title": "缴械者 × 缴械大师",
+    "path": "09_跨系统组合/09-02_缴械者 × 缴械大师.md",
+    "keys": [
+      "QING_JXZ",
+      "QING_JXDS"
+    ],
+    "members": [
+      "QING_JXZ",
+      "QING_JXDS"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1457",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:906",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:536",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:332",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:350"
+    ],
+    "dimensions": [
+      "A03",
+      "A10"
+    ],
+    "observation": "作者接受现有的分别判定机制。",
+    "expected": "裁定一次伤害是否允许连续掉两件",
+    "test": "目标持武器且穿非锁定甲，调换两特性顺序，记录同一次回调中的抽取与掉落顺序。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
+      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
+      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+    ],
+    "baseline": "0034919d1267108fa5be896212b13e758f47f0ee1c95be9172494c527a7f822c",
+    "automated": false,
+    "runtime": false
+  },
+  "09-03": {
+    "title": "命不该绝 × 不朽",
+    "path": "09_跨系统组合/09-03_命不该绝 × 不朽.md",
+    "keys": [
+      "QING_MBGJ",
+      "QING_BX"
+    ],
+    "members": [
+      "QING_MBGJ",
+      "QING_BX"
+    ],
+    "locations": [
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1641",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:379",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:773",
+      "MoreTraits/1.7/Defs/GeneDefs/Qing_Gene.xml:4",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:207",
+      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124"
+    ],
+    "dimensions": [
+      "A01",
+      "A09",
+      "A10"
+    ],
+    "observation": "作者接受现有行为。",
+    "expected": "区分基因授予特性与特性授予基因，复活只消耗命不该绝",
+    "test": "分别从基因和直接授予不朽开始，再添加命不该绝，死亡前后比较基因、两个特性及能力。",
+    "findings": [],
+    "evidence": "E2",
+    "files": [
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml",
+      "MoreTraits/1.7/Defs/GeneDefs/Qing_Gene.xml",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_EffecterDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_FleckDefs.xml",
+      "MoreTraits/1.7/Defs/QingEffects/QING_SoundDefs.xml",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
+      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
+      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
+      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/4 ContentDefs 内容定义/Abilities 技能/Ability_PainGraft_痛楚嫁接.cs"
+    ],
+    "baseline": "ae9330e412762b8653af934dbc3512b624e5c25ad3bbcf59259bb5dae0f31876",
+    "automated": false,
+    "runtime": false
+  }
+}

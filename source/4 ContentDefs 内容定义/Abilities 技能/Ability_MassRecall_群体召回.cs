@@ -150,15 +150,13 @@ namespace QING_Traits
                 IntVec3 spawnPos = MPSafeRandom.SelectFromList(availablePositions, parent.pawn, "RecallSpawnPos");
                 availablePositions.Remove(spawnPos);
 
+                QingCastCue.MarkAt(colonist, "QING_Fleck_Departure", 1f);
                 TeleportPawn(colonist, spawnPos, map);
                 recalledCount++;
-
-                // 显示传送特效（落点炸开一个符文环，替掉原来的原版灰烟 + 白光）
-                if (colonist.Spawned)
-                {
-                    SpawnRecallArrive(map, colonist.DrawPos, 1.0f);
-                }
             }
+
+            if (recalledCount > 0)
+                Patch_Ability_FinishFx.Confirm(parent, caster);
 
             // 4. 显示成功消息
             if (Props.showMessages && caster.IsColonistPlayerControlled && recalledCount > 0)
@@ -174,7 +172,7 @@ namespace QING_Traits
             }
 
             // 5. 添加施法者特效
-            if (caster.Spawned)
+            if (recalledCount > 0 && caster.Spawned)
             {
                 // 施法者脚下放一个大一档的落定环：所有被召回的人都是从他身边「掉出来」的。
                 // 原来这里是 5 次 ThrowLightningGlow（白闪电乱闪），与法阵审美不符且刺眼。

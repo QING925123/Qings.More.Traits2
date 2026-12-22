@@ -66,14 +66,12 @@ namespace QING_Traits
 
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
-            if (pawn == null || trait == null) return;
+            if (pawn == null || trait == null || trait.Suppressed) return;
 
             // 检查是否为克隆体，如果是则跳过技能赋予
             // 走 IsClone 而非直接查集合：集合只是索引，读档被清后需用分身 Hediff 自愈
             if (CompAbilityEffect_SelfClone.IsClone(pawn))
             {
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"[TraitAbility] {pawn.LabelShort} 是克隆体，跳过技能赋予");
                 return;
             }
 
@@ -85,9 +83,6 @@ namespace QING_Traits
             {
                 // 将该Pawn和特性信息加入待处理队列
                 pendingAbilityPawns.Add(new PendingAbilityData(pawn, trait.def, trait.Degree));
-
-                if (Qing_Mod.Settings.ShowDebugLog)
-                    LogUtil.Message($"[TraitAbility] {pawn.LabelShort} 的 abilities 组件未初始化，已加入待处理队列（特性: {trait.def.defName}）");
 
                 return;
             }
@@ -129,7 +124,6 @@ namespace QING_Traits
         {
             if (pendingAbilityPawns.Count == 0) return;
 
-            int processedCount = 0;
 
             // 倒序遍历：允许在遍历过程中安全移除元素，避免 O(n²) 的 List.Remove() 开销
             for (int i = pendingAbilityPawns.Count - 1; i >= 0; i--)
@@ -158,7 +152,7 @@ namespace QING_Traits
 
                 // 查找对应的特性实例
                 Trait targetTrait = data.pawn.story.traits.allTraits.FirstOrDefault(t => t.def == data.traitDef && t.Degree == data.degree);
-                if (targetTrait == null)
+                if (targetTrait == null || targetTrait.Suppressed)
                 {
                     pendingAbilityPawns.RemoveAt(i);
                     continue;
@@ -175,8 +169,6 @@ namespace QING_Traits
                 // 检查是否为克隆体，如果是则跳过技能赋予
                 if (CompAbilityEffect_SelfClone.IsClone(data.pawn))
                 {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                        LogUtil.Message($"[TraitAbility] {data.pawn.LabelShort} 是克隆体，跳过延迟技能赋予");
                     pendingAbilityPawns.RemoveAt(i); // 移除待处理项
                     continue;
                 }
@@ -188,18 +180,11 @@ namespace QING_Traits
                     if (data.pawn.abilities.GetAbility(abilityDef) == null)
                     {
                         GiveAbility(data.pawn, abilityDef);
-
-                        if (Qing_Mod.Settings.ShowDebugLog)
-                            LogUtil.Message($"[TraitAbility] 延迟赋予成功: {data.pawn.LabelShort} 获得技能 {abilityDef.defName}");
                     }
                 }
 
-                processedCount++;
                 pendingAbilityPawns.RemoveAt(i); // O(1) 移除，整体复杂度 O(n)
             }
-
-            if (processedCount > 0 && Qing_Mod.Settings.ShowDebugLog)
-                LogUtil.Message($"[TraitAbility] 待处理队列处理完成: 成功处理 {processedCount} 个角色的能力赋予");
         }
 
         /// <summary>
@@ -276,7 +261,6 @@ namespace QING_Traits
         /// 
         /// 修复说明：
         /// - 增加防御性检查：在赋予技能前验证Pawn状态是否正常
-        /// - 增加调试日志：便于追踪技能赋予的来源和时机
         /// </summary>
         internal static void GiveAbility(Pawn pawn, AbilityDef ability)
         {

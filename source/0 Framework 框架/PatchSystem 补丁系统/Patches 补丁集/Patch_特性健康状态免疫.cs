@@ -35,7 +35,7 @@ namespace QING_Traits.Patches
 
                 foreach (var trait in pawn.story.traits.allTraits)
                 {
-                    if (trait == null || trait.def == null)
+                    if (trait == null || trait.Suppressed || trait.def == null)
                     {
                         continue;
                     }

@@ -84,6 +84,7 @@ namespace QING_Traits
             StringBuilder sb = null;
             foreach (Trait trait in pawn.story.traits.allTraits)
             {
+                if (trait == null || trait.Suppressed) continue;
                 TraitDegreeData data = trait.CurrentData;
                 if (data?.statFactors == null) continue;
 

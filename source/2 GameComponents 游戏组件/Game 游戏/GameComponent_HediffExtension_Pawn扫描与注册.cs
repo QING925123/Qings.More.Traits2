@@ -50,14 +50,15 @@ namespace QING_Traits
             if (Current.ProgramState != ProgramState.Playing) return;
 
             eventBuckets = null;
-            runtimeInstancesIndex = new();
+            coveredLocal = null;
+        runtimeInstancesIndex = new();
             var seen = new HashSet<(Pawn, TraitDef)>();
             runtimeInstances.RemoveAll(instance =>
             {
                 Pawn holder = instance?.pawn;
                 TraitDef def = instance?.traitDef;
                 if (holder == null || holder.Dead || holder.Destroyed || def == null ||
-                    holder.story?.traits?.HasTrait(def) != true ||
+                    holder.story?.traits?.allTraits?.Exists(t => t?.def == def) != true ||
                     def.GetModExtension<TraitHediffExtension>() is not { hediffApplications.Count: > 0 } extension ||
                     !seen.Add((holder, def)))
                     return true;
@@ -123,7 +124,8 @@ namespace QING_Traits
                     RuntimeInstances.Add(newInstance);
 
                     var pawnInstances = runtimeInstancesIndex.GetValue(pawn, _ => []);
-                    pawnInstances.Add(newInstance);
+                    coveredLocal = null;
+            pawnInstances.Add(newInstance);
 
                     if (activateStatic)
                         RegisterToEventBuckets(newInstance);

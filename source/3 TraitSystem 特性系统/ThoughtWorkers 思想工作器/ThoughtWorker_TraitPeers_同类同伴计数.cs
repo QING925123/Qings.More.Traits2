@@ -18,14 +18,18 @@ namespace QING_Traits
     /// </summary>
     public class ThoughtWorker_TraitPeers : ThoughtWorker
     {
+        private MapTraitCache.EmptyMap emptyMap;
+        private ThoughtExtension_TraitPeers cachedExtension;
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
+            if (emptyMap.Skip(p?.Map)) return ThoughtState.Inactive;
             using var sample = PerfMonitor.Measure(PerfModule.TraitPeers);
             // 未生成在地图上的小人（远行队、飞船里、被吞进运输舱）没有「殖民地同伴」概念
             if (p == null || !p.Spawned || p.Map == null)
                 return ThoughtState.Inactive;
 
-            ThoughtExtension_TraitPeers ext = def.GetModExtension<ThoughtExtension_TraitPeers>();
+            ThoughtExtension_TraitPeers ext = cachedExtension ??= def.GetModExtension<ThoughtExtension_TraitPeers>();
             if (ext == null || ext.trait == null || string.IsNullOrEmpty(ext.trait.defName))
                 return ThoughtState.Inactive;
 
@@ -33,6 +37,13 @@ namespace QING_Traits
 
             // ── 按门槛决定档位 ──
             // stageThresholds 为空时退化为「至少 1 个同类即第 0 档」
+            if (peers == 0 && (ext.stageThresholds == null || ext.stageThresholds.Count == 0 || ext.stageThresholds[0] > 0))
+            {
+                if (ext.countSelf || MapTraitCache.CountPeers(p, ext.trait, true) == 0)
+                    emptyMap.Remember(p.Map, MapTraitCache.LastScan(p.Map));
+                PerfMonitor.Add(PerfCounter.AbsentTrait);
+                return ThoughtState.Inactive;
+            }
             int stage = -1;
             if (ext.stageThresholds == null || ext.stageThresholds.Count == 0)
             {

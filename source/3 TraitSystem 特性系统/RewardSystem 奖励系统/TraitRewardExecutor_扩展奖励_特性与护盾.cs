@@ -49,8 +49,6 @@ namespace QING_Traits
                     // 强制热情：原版同样不由 GainTrait 处理，这里与模组既有约定保持一致
                     // （角色编辑器补丁 / 特性提取剂均为"只提升一层热情，上限 Major"）
                     ApplyForcedPassions(target, trait);
-
-                    LogUtil.Message($"特性获得: {target.LabelShort} - {reward.traitDef.label} (degree={reward.traitDegree})");
                 }
                 catch (Exception ex)
                 {
@@ -180,8 +178,6 @@ namespace QING_Traits
                     ApplyForcedPassions(traitHolder, picked);
 
                     AnnounceTraitGained(traitHolder, picked);
-
-                    LogUtil.Message($"随机特性获得: {traitHolder.LabelShort} - {picked.def.defName} (degree={picked.Degree})");
                 }
                 catch (Exception ex)
                 {
@@ -311,7 +307,6 @@ namespace QING_Traits
                     if (trait != null)
                     {
                         target.story.traits.RemoveTrait(trait);
-                        LogUtil.Message($"特性移除: {target.LabelShort} - {reward.traitDef.label}");
                     }
                 }
                 catch (Exception ex)
@@ -343,7 +338,6 @@ namespace QING_Traits
                 try
                 {
                     target.genes.AddGene(reward.geneDef, false);
-                    LogUtil.Message($"基因获得: {target.LabelShort} - {reward.geneDef.label}");
                 }
                 catch (Exception ex)
                 {
@@ -401,7 +395,6 @@ namespace QING_Traits
                         GeneDef selectedGene = availableGenes[randomIndex];
                         availableGenes.RemoveAt(randomIndex);
                         geneSet.AddGene(selectedGene, false);
-                        LogUtil.Message($"随机基因获得: {target.LabelShort} - {selectedGene.label}");
                     }
                 }
                 catch (Exception ex)

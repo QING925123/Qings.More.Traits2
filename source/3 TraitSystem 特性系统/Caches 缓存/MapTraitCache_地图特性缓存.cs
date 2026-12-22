@@ -14,7 +14,36 @@ internal sealed class MapTraitCache
 {
     private const int RefreshInterval = 60;
     private static readonly ConditionalWeakTable<Map, MapTraitCache> Maps = new();
+    // 每个心情工作器只记住最近的空地图。成员变化时即时唤醒，弱引用不跨档持有地图。
+    private static int changeVersion;
+    internal static int TraitRevision => changeVersion;
+    internal struct EmptyMap
+    {
+        private System.WeakReference<Map>? last;
+        private int version, tick;
+        internal bool Skip(Map? map) => Skip(map, changeVersion);
+        internal bool Skip(Map? map, int revision)
+        {
+            if (last == null || map == null || version != revision ||
+                (uint)(GenTicks.TicksGame - tick) >= RefreshInterval ||
+                !last.TryGetTarget(out var previous) || !ReferenceEquals(previous, map)) return false;
+            if (PerfMonitor.Enabled) PerfMonitor.Add(PerfCounter.AbsentTrait);
+            return true;
+        }
+        internal void Remember(Map map, int scannedAt) => Remember(map, scannedAt, changeVersion);
+        internal void Remember(Map map, int scannedAt, int revision)
+        {
+            if (last == null) last = new System.WeakReference<Map>(map);
+            else last.SetTarget(map);
+            version = revision;
+            tick = scannedAt;
+        }
+        internal void Clear() => tick = GenTicks.TicksGame - RefreshInterval;
+    }
+
+    internal static int LastScan(Map map) => ForMap(map).tick;
     private static int rosterVersion;
+    internal static int RosterRevision => rosterVersion;
     private int version;
     private int tick;
     private bool dirty = true;
@@ -26,10 +55,16 @@ internal sealed class MapTraitCache
     private TraitDef? holderTrait;
 
     // DeSpawn 的后缀拿不到旧地图，因此名单变化用版本号通知各地图按需重建。
-    internal static void RosterChanged() => rosterVersion++;
+    internal static void RosterChanged()
+    {
+        changeVersion++;
+        rosterVersion++;
+        ShieldRenderCache.RosterChanged();
+    }
 
     internal static void Invalidate(Map? map)
     {
+        changeVersion++;
         if (map != null && Maps.TryGetValue(map, out var cache))
             cache.dirty = true;
     }

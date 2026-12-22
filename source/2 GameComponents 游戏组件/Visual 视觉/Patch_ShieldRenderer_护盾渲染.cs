@@ -9,14 +9,13 @@ using QING_Traits.PatchSystem;
 namespace QING_Traits
 {
     /// <summary>
-    /// 护盾渲染补丁：在Pawn渲染时绘制护盾泡泡
+    /// 护盾渲染补丁：在地图动态绘制结束后仅遍历已登记持盾者
     /// </summary>
     [StaticConstructorOnStartup]
-    [HarmonyPatch(typeof(PawnRenderer), "RenderPawnAt")]
+    [HarmonyPatch(typeof(DynamicDrawManager), nameof(DynamicDrawManager.DrawDynamicThings))]
     [QingPatchOwner("Shield")]
     internal static class ShieldRendererPatch
     {
-        /// <summary>护盾材质缓存：key=贴图路径, value=材质</summary>
         /// <summary>
         /// 护盾材质缓存（Key = 贴图路径）
         ///
@@ -28,11 +27,11 @@ namespace QING_Traits
         ///   3. 因此它不接入缓存注册中心清理：它是纯资源索引、不持有游戏状态，
         ///      跨存档复用同一份池材质正是 MaterialPool 的设计意图。
         /// </summary>
-        private static readonly Dictionary<string, Material> ShieldMaterials = [];
+        private static readonly Dictionary<string, Material[]> ShieldMaterials = [];
 
-        /// <summary>PawnRenderer.pawn 字段的强类型访问器（Harmony 生成的委托，零反射分配）</summary>
-        private static readonly AccessTools.FieldRef<PawnRenderer, Pawn> PawnRef
-            = AccessTools.FieldRefAccess<PawnRenderer, Pawn>("pawn");
+        // 连续绘制同贴图时跳过字符串散列。只缓存档位数组，仍按当前能量选档并检查材质有效性。
+        private static string lastPath;
+        private static Material[] lastLevels;
 
         /// <summary>护盾渲染距离阈值（平方）</summary>
         private const float RenderDistanceSquared = 2500f;
@@ -42,59 +41,190 @@ namespace QING_Traits
 
         /// <summary>缓存的动画参数</summary>
         private static float cachedPulse;
-        private static float cachedRotation;
+        private static Quaternion cachedRotation;
 
-        /// <summary>后缀补丁：在Pawn渲染后绘制护盾泡泡</summary>
-        public static void Postfix(PawnRenderer __instance, Vector3 drawLoc)
+        [HarmonyPostfix]
+        public static void Postfix(Map ___map)
         {
-            using var sample = PerfMonitor.Measure(PerfModule.ShieldRender);
-            // 获取pawn对象（强类型 FieldRef 委托访问，避免每帧 FieldInfo.GetValue 装箱与反射开销）
-            Pawn pawn = PawnRef(__instance);
-            if (pawn == null || pawn.Dead || !pawn.Spawned)
+            using var gate = PerfMonitor.Measure(PerfModule.ShieldGate);
+            if (!DebugViewSettings.drawThingsDynamic || ___map == null || ___map.Disposed) return;
+            if (!ShieldRenderCache.HasRegisteredShields)
             {
+                if (PerfMonitor.Enabled) PerfMonitor.Add(PerfCounter.ShieldMapSkipped);
+                return;
+            }
+            DrawMap(___map);
+        }
+
+        private static void DrawMap(Map map)
+        {
+            int tick = GenTicks.TicksGame;
+            var state = ShieldRenderCache.ForMap(map, tick);
+            if (state == null || state.Owners.Count == 0)
+            {
+                PerfMonitor.Add(PerfCounter.ShieldMapSkipped);
                 return;
             }
 
-            // 按 Pawn 缓存命中和未命中，远征地图无需依赖基地的护盾状态。
-            Hediff_Shield shieldHediff = ShieldRenderCache.GetOrFind(pawn);
-            if (shieldHediff == null) return;
+            bool reuse = state.VisibleTick == tick && !Find.TickManager.Paused;
+            if (reuse) PerfMonitor.Add(PerfCounter.ShieldReuse);
 
-            float distance = (pawn.Position.ToVector3() - Find.Camera.transform.position).MagnitudeHorizontalSquared();
-            if (distance > RenderDistanceSquared) return;
-            // 如果有护盾且护盾值大于0且不在冷却中，绘制护盾泡泡
-            if (shieldHediff.Energy > 0f && !shieldHediff.IsShieldInCooldown)
+            if (state.Single != null)
             {
-                // 检查是否应该显示护盾泡泡
-                if (ShouldShowShieldBubble(pawn, shieldHediff))
-                {
-                    DrawShieldBubble(drawLoc, shieldHediff);
-                }
+                DrawSingle(map, state, tick, reuse);
+                return;
+            }
+
+            DrawMany(map, state, tick, reuse);
+        }
+
+        private static void DrawMany(Map map, ShieldRenderCache.MapState state, int tick, bool reuse)
+        {
+            // 刚完成筛选且只有一名可见持有者时，复用本次取得的组件属性，不跨帧持有角色。
+            HediffCompProperties_Shield singleProps = null;
+            var single = reuse ? null : VisibleFor(map, state, tick, out singleProps);
+            var items = state.Items;
+            if (items.Count == 0) return;
+            var view = ViewRect(map);
+            Vector3? cameraPosition = null;
+            if (single != null)
+            {
+                if (TryPosition(map, single.pawn, view, ref cameraPosition, out var pos))
+                    Render(single, singleProps, pos, tick);
+                return;
+            }
+            for (int i = 0; i < items.Count; i++)
+            {
+                if (!items[i].TryGetTarget(out var shield)) { PerfMonitor.Add(PerfCounter.ShieldMiss); continue; }
+                var pawn = shield.pawn;
+                if (pawn is not { Spawned: true, Dead: false } || pawn.Map != map) continue;
+                if (!(shield.Energy > 0f) || shield.IsShieldInCooldown) continue;
+                if (TryPosition(map, pawn, view, ref cameraPosition, out var pos))
+                    Render(shield, shield.Props, pos, tick);
             }
         }
 
-        /// <summary>
-        /// 检查是否应该显示护盾泡泡
-        /// </summary>
-        /// <param name="pawn">Pawn</param>
-        /// <param name="shield">护盾Hediff</param>
-        /// <returns>是否应该显示</returns>
-        private static bool ShouldShowShieldBubble(Pawn pawn, Hediff_Shield shield)
+        // 单持有者不经过字典枚举和中间列表，和多持有者保持相同的失效时机。
+        private static void DrawSingle(Map map, ShieldRenderCache.MapState state, int tick, bool reuse)
         {
-            // 如果配置为只在征兆时显示，则检查是否征兆
-            if (shield.Props != null && shield.Props.showOnlyWhenDrafted)
+            if (reuse)
             {
-                return pawn.Drafted;
+                if (!state.SingleVisible) return;
             }
-            // 否则总是显示
-            return true;
+            else
+            {
+                // 与多持有者清空 Items 一致。失效、死亡、离图也要记录本刻的空结果。
+                state.SingleVisible = false;
+                state.VisibleTick = tick;
+            }
+            if (!state.Single.TryGetTarget(out var shield)) { PerfMonitor.Add(PerfCounter.ShieldMiss); return; }
+            var owner = shield.pawn;
+            if (owner is not { Spawned: true, Dead: false } || owner.Map != map) return;
+            HediffCompProperties_Shield props = null;
+            if (!reuse)
+            {
+                using var eligibility = PerfMonitor.Measure(PerfModule.ShieldEligibility);
+                props = shield.Props;
+                if (!Eligible(owner, shield, props)) return;
+                state.SingleVisible = true;
+            }
+            else if (!(shield.Energy > 0f) || shield.IsShieldInCooldown) return;
+
+            var rect = ViewRect(map);
+            Vector3? camera = null;
+            if (TryPosition(map, owner, rect, ref camera, out var pos))
+                Render(shield, reuse ? shield.Props : props, pos, tick);
+        }
+
+        private static CellRect ViewRect(Map map)
+        {
+            var view = Find.CameraDriver.CurrentViewRect.ExpandedBy(1);
+            if (WorldComponent_GravshipController.GravshipRenderInProgess)
+                view = view.Encapsulate(WorldComponent_GravshipController.GravshipRenderBounds);
+            view.ClipInsideMap(map);
+            return view;
+        }
+
+        // 位置、相机、雾区、积雪和心理隐形随帧变化，不进入显示资格缓存。
+        private static bool TryPosition(Map map, Pawn pawn, CellRect view, ref Vector3? camera, out Vector3 pos)
+        {
+            pos = default;
+            var def = pawn.def;
+            if (!def.drawOffscreen && !view.Overlaps(pawn.OccupiedDrawRect()))
+            {
+                PerfMonitor.Add(PerfCounter.ShieldOffView);
+                return false;
+            }
+            camera ??= Find.Camera.transform.position;
+            if ((pawn.Position.ToVector3() - camera.Value).MagnitudeHorizontalSquared() > RenderDistanceSquared)
+            {
+                PerfMonitor.Add(PerfCounter.ShieldFar);
+                return false;
+            }
+            pos = pawn.DrawPos;
+            var cell = pos.ToIntVec3();
+            if (!cell.InBounds(map) || (!def.seeThroughFog && cell.Fogged(map)) ||
+                (def.hideAtSnowOrSandDepth < 1f && map.snowGrid.GetDepth(cell) > def.hideAtSnowOrSandDepth))
+            {
+                PerfMonitor.Add(PerfCounter.ShieldOccluded);
+                return false;
+            }
+            if (!pawn.IsPsychologicallyInvisible()) return true;
+            PerfMonitor.Add(PerfCounter.ShieldInvisible);
+            return false;
+        }
+
+        private static Hediff_Shield VisibleFor(Map map, ShieldRenderCache.MapState state, int tick,
+            out HediffCompProperties_Shield singleProps)
+        {
+            using var eligibility = PerfMonitor.Measure(PerfModule.ShieldEligibility);
+            state.Items.Clear();
+            var candidates = state.Candidates;
+            Hediff_Shield last = null;
+            singleProps = null;
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                var weak = candidates[i];
+                if (!weak.TryGetTarget(out var shield) || shield.pawn is not { Spawned: true, Dead: false } owner || owner.Map != map) continue;
+                var props = shield.Props;
+                if (!Eligible(owner, shield, props)) continue;
+                state.Items.Add(weak);
+                last = shield;
+                singleProps = props;
+            }
+            state.VisibleTick = tick;
+            return state.Items.Count == 1 ? last : null;
+        }
+
+        private static bool Eligible(Pawn pawn, Hediff_Shield shield, HediffCompProperties_Shield props)
+        {
+            if (!ShouldShowShieldBubble(pawn, props)) PerfMonitor.Add(PerfCounter.ShieldHidden);
+            else if (!(shield.Energy > 0f)) PerfMonitor.Add(PerfCounter.ShieldDepleted);
+            else if (shield.IsShieldInCooldown) PerfMonitor.Add(PerfCounter.ShieldCooling);
+            else return true;
+            return false;
+        }
+
+        private static bool MissingRelation(Faction faction, Faction player) =>
+            faction != null && faction != player && faction.RelationWith(player, allowNull: true) == null;
+
+        private static bool ShouldShowShieldBubble(Pawn pawn, HediffCompProperties_Shield props)
+        {
+            if (props?.showOnlyWhenDrafted != true || pawn.Drafted) return true;
+            var player = Faction.OfPlayer;
+            if (player == null) return false;
+            // 关系尚未建立时原版会记录错误并返回中立关系。避免每帧触发错误，
+            // 正常阵营、囚犯、精神状态等仍交给原版的角色敌对判断。
+            if (MissingRelation(pawn.HostFaction, player) || MissingRelation(pawn.Faction, player))
+                return pawn.MentalState?.ForceHostileTo(player) == true;
+            return pawn.HostileTo(player);
         }
 
         /// <summary>
         /// 更新动画参数：按游戏刻计算，同一刻内无论有多少个护盾只算一次三角函数
         /// </summary>
-        private static void UpdateAnimationParameters()
+        private static void UpdateAnimationParameters(int tick)
         {
-            int tick = GenTicks.TicksGame;
             if (tick == lastAnimationTick)
             {
                 return;
@@ -102,137 +232,180 @@ namespace QING_Traits
             lastAnimationTick = tick;
             float time = tick * 0.005f; // 降低动画速度
             cachedPulse = 1f + Mathf.Sin(time) * 0.08f; // 减小脉动幅度
-            cachedRotation = time * 3f; // 降低旋转速度
+            cachedRotation = Quaternion.Euler(0f, time * 3f, 0f); // 降低旋转速度
         }
 
-        /// <summary>
-        /// 绘制护盾泡泡
-        /// </summary>
-        /// <param name="drawLoc">绘制位置</param>
-        /// <param name="shield">护盾Hediff</param>
-        private static void DrawShieldBubble(Vector3 drawLoc, Hediff_Shield shield)
+        private static void Render(Hediff_Shield shield, HediffCompProperties_Shield props, Vector3 drawLoc, int tick)
         {
-            // 从护盾属性获取贴图路径
-            HediffCompProperties_Shield props = shield.Props;
+            using var sample = PerfMonitor.Measure(PerfModule.ShieldRender);
             if (props == null || string.IsNullOrEmpty(props.shieldGraphicPath))
             {
+                PerfMonitor.Add(PerfCounter.ShieldGraphic);
                 return;
             }
 
             // 获取或创建护盾材质
-            Material shieldMat = GetShieldMaterial(props.shieldGraphicPath);
+            float energyPercentage;
+            using (PerfMonitor.Measure(PerfModule.ShieldEnergy))
+                energyPercentage = shield.RenderEnergyPercentage(props, tick);
+            Material shieldMat;
+            using (PerfMonitor.Measure(PerfModule.ShieldMaterial))
+                shieldMat = GetShieldMaterial(props.shieldGraphicPath, energyPercentage);
             if (shieldMat == null)
             {
+                PerfMonitor.Add(PerfCounter.ShieldGraphic);
                 return;
             }
 
             // 更新动画参数（按需更新）
-            UpdateAnimationParameters();
+            UpdateAnimationParameters(tick);
 
             // 计算护盾泡泡的位置
             Vector3 position = drawLoc + new Vector3(0f, 0.2f, 0f);
 
             // 根据护盾值计算缩放比例
-            float energyPercentage = shield.RenderEnergyPercentage;
+
 
             // 使用缓存的动画参数
             float scale = (1.2f + energyPercentage * 0.3f) * cachedPulse;
-            Quaternion quaternion = Quaternion.Euler(0f, cachedRotation, 0f);
+            Quaternion quaternion = cachedRotation;
 
-            // 根据护盾值调整透明度
-            float alpha = 0.6f + energyPercentage * 0.3f;
-            Color originalColor = shieldMat.color;
-            shieldMat.color = new Color(1f, 1f, 1f, alpha);
-
-            // 创建变换矩阵
+            using var submit = PerfMonitor.Measure(PerfModule.ShieldSubmit);
             Matrix4x4 matrix = Matrix4x4.TRS(position, quaternion, new Vector3(scale, 1f, scale));
-
-            // 绘制护盾泡泡
             Graphics.DrawMesh(MeshPool.plane10, matrix, shieldMat, 0);
-
-            // 恢复原始颜色
-            shieldMat.color = originalColor;
+            PerfMonitor.Add(PerfCounter.ShieldDraw);
         }
 
-        /// <summary>
-        /// 获取护盾材质（带缓存）
-        /// </summary>
-        /// <param name="graphicPath">贴图路径</param>
-        /// <returns>护盾材质</returns>
-        private static Material GetShieldMaterial(string graphicPath)
+        // 每路径按需获得最多 16 个透明度档位，避免反复修改原版共享材质。
+        private static Material GetShieldMaterial(string path, float energy)
         {
-            // 如果缓存中有，直接返回
-            if (ShieldMaterials.TryGetValue(graphicPath, out Material cachedMat))
+            var levels = lastLevels;
+            if (!ReferenceEquals(lastPath, path))
             {
-                return cachedMat;
+                if (!ShieldMaterials.TryGetValue(path, out levels))
+                    ShieldMaterials[path] = levels = new Material[16];
+                lastPath = path;
+                lastLevels = levels;
             }
-
-            // 创建新材质并缓存
-            Material newMat = MaterialPool.MatFrom(graphicPath, ShaderDatabase.TransparentPostLight);
-            ShieldMaterials[graphicPath] = newMat;
-            return newMat;
+            int level = Mathf.RoundToInt(Mathf.Clamp01(energy) * 15f);
+            if (levels[level] == null)
+                levels[level] = MaterialPool.MatFrom(path, ShaderDatabase.TransparentPostLight,
+                    new Color(1f, 1f, 1f, 0.6f + level * 0.02f));
+            return levels[level];
         }
     }
 
-    /// <summary>
-    /// 护盾 Hediff 的按 Pawn 引用缓存：
-    /// - 渲染每帧都要找 Hediff_Shield，原实现每帧遍历 hediffSet.hediffs；
-    /// - 这里缓存「该 Pawn 是否拥有护盾 Hediff」的查找结果，Hediff 增删时由 Hediff_Shield 主动失效；
-    /// - 用 ConditionalWeakTable 绑定 Pawn 生命周期，Pawn 被回收后条目自动消失，不泄漏、不跨档残留；
-    /// - 只缓存 Hediff 引用，能量/冷却等动态条件仍由调用方每帧判断。
-    /// </summary>
+    // 只索引已登记的护盾，按地图和角色引用隔离，不扫描无盾角色的健康列表。
     internal static class ShieldRenderCache
     {
-        private sealed class Entry
+        // 不持有跨存档的强引用。增删、读档和进出地图立即使地图结论失效。
+        private static readonly List<System.WeakReference<Hediff_Shield>> registered = [];
+        private static readonly ConditionalWeakTable<Map, MapState> maps = new();
+        // 仅保留弱地图引用；MapState 内也是护盾弱引用。
+        private static System.WeakReference<Map> lastMap;
+        private static MapState lastState;
+        private static int revision;
+        internal sealed class MapState
         {
-            public Hediff_Shield Shield;
+            internal int VisibleTick = -1;
+            internal System.WeakReference<Hediff_Shield> Single;
+            internal bool SingleVisible;
+            internal readonly List<System.WeakReference<Hediff_Shield>> Items = [];
+            internal readonly List<System.WeakReference<Hediff_Shield>> Candidates = [];
+            internal int Revision = -1;
+            internal int Tick = -1;
+            internal readonly Dictionary<int, System.WeakReference<Hediff_Shield>> Owners = new();
         }
 
-        private static readonly ConditionalWeakTable<Pawn, Entry> Cache = new();
-        private static readonly ConditionalWeakTable<Pawn, Entry>.CreateValueCallback CreateEntry
-            = static _ => new Entry();
-
-        /// <summary>获取或扫描 Pawn 的护盾 Hediff；没有则缓存 null 结果，等待增删时失效</summary>
-        public static Hediff_Shield GetOrFind(Pawn pawn)
+        // Thing.Map 通过当前游戏的地图序号解析，旧档里的角色也可能解析到同序号的新地图。
+        // 切档时先丢弃旧登记，再接受新档 PostLoadInit 注册。不能等 GC 回收旧角色。
+        private static System.WeakReference<Game> registeredGame;
+        private static bool EnsureGame()
         {
-            if (pawn == null)
-            {
-                return null;
-            }
+            Game game = Current.Game;
+            if (game == null) return false;
+            if (registeredGame != null && registeredGame.TryGetTarget(out var prior) && ReferenceEquals(prior, game))
+                return true;
 
-            if (Cache.TryGetValue(pawn, out Entry entry))
-            {
-                return entry.Shield;
-            }
+            registered.Clear();
+            maps.Clear();
+            lastMap = null;
+            lastState = null;
+            revision++;
+            if (registeredGame == null) registeredGame = new System.WeakReference<Game>(game);
+            else registeredGame.SetTarget(game);
+            return true;
+        }
 
-            Hediff_Shield found = null;
-            HediffSet set = pawn.health?.hediffSet;
-            if (set != null)
+        internal static bool HasRegisteredShields => registered.Count != 0;
+        internal static void RosterChanged() => revision++;
+
+        internal static void Track(Hediff_Shield shield, bool added)
+        {
+            if (!EnsureGame()) return;
+            revision++;
+            for (int i = registered.Count - 1; i >= 0; i--)
             {
-                List<Hediff> hediffs = set.hediffs;
-                for (int i = 0; i < hediffs.Count; i++)
+                if (!registered[i].TryGetTarget(out var old) || ReferenceEquals(old, shield))
+                    registered.RemoveAt(i);
+            }
+            if (added) registered.Add(new System.WeakReference<Hediff_Shield>(shield));
+        }
+
+        // 仅在名单变更或周期重建时检查，不在逐帧绘制中遍历全图角色。
+        private static bool IsMember(IReadOnlyList<Pawn> spawned, Pawn owner)
+        {
+            for (int i = 0; i < spawned.Count; i++)
+                if (ReferenceEquals(spawned[i], owner)) return true;
+            return false;
+        }
+
+        internal static MapState ForMap(Map map, int tick)
+        {
+            if (map == null || !EnsureGame() || registered.Count == 0) return null;
+            var state = lastState;
+            if (lastMap == null || !lastMap.TryGetTarget(out var previous) || !ReferenceEquals(previous, map))
+            {
+                state = maps.GetValue(map, static _ => new MapState());
+                if (lastMap == null) lastMap = new System.WeakReference<Map>(map);
+                else lastMap.SetTarget(map);
+                lastState = state;
+            }
+            if (state.Revision != revision || (uint)(tick - state.Tick) >= 60u)
+            {
+                var spawned = map.mapPawns?.AllPawnsSpawned;
+                if (spawned == null) return null;
+                state.VisibleTick = -1;
+                state.Items.Clear();
+                state.Owners.Clear();
+                for (int i = registered.Count - 1; i >= 0; i--)
                 {
-                    if (hediffs[i] is Hediff_Shield shield)
+                    var weak = registered[i];
+                    if (!weak.TryGetTarget(out var shield))
                     {
-                        found = shield;
-                        break;
+                        registered.RemoveAt(i);
+                        continue;
                     }
+                    if (shield.pawn is { Spawned: true, Dead: false } owner && owner.Map == map &&
+                        IsMember(spawned, owner))
+                        state.Owners[owner.thingIDNumber] = weak;
                 }
+                // 只在名单变更时展开字典。保留去重后的原顺序，日常筛选不再扫描字典空槽。
+                state.Candidates.Clear();
+                state.Single = null;
+                if (state.Owners.Count == 1)
+                {
+                    foreach (var pair in state.Owners) state.Single = pair.Value;
+                }
+                else
+                {
+                    foreach (var pair in state.Owners) state.Candidates.Add(pair.Value);
+                }
+                state.SingleVisible = false;
+                state.Revision = revision;
+                state.Tick = tick;
             }
-
-            entry = Cache.GetValue(pawn, CreateEntry);
-            entry.Shield = found;
-            return found;
-        }
-
-        /// <summary>Hediff_Shield 增删时调用，丢弃该 Pawn 的缓存条目</summary>
-        public static void Invalidate(Pawn pawn)
-        {
-            if (pawn != null)
-            {
-                Cache.Remove(pawn);
-            }
+            return state;
         }
     }
 }
-

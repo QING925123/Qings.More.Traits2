@@ -22,6 +22,7 @@ namespace QING_Traits
         public override void Notify_PawnPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)
         {
             base.Notify_PawnPostApplyDamage(dinfo, totalDamageDealt);
+            if (parent.TryGetComp<HediffComp_TraitSource>()?.HasActiveSource() == false) return;
 
             if (!ShouldTrigger(dinfo, totalDamageDealt))
             {

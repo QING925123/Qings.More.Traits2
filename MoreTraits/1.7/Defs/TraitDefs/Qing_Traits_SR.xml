@@ -365,6 +365,8 @@
 		<conflictingTraits>
 			<li>QING_XMDX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
+			<li>QING_MYQX</li>
+			<li>QING_QYBY</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -701,6 +703,9 @@
 			<li>QING_WSHD</li>
 			<li>QING_KRSY</li>
 			<li>QING_JHSY</li>
+			<li>QING_HLSY</li>
+			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1045,6 +1050,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_CFZN</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_ALTS</defName>
@@ -1510,6 +1518,7 @@
 			<li>QING_YRSY</li>
 			<li>QING_ZRTH</li>
 			<li>QING_YGT</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 		<modExtensions>
 			<!-- 状态扩展配置 -->
@@ -1706,6 +1715,33 @@
 			<li>
 				<label>量体裁衣</label>
 				<description>{PAWN_nameDef}对人体的每一道曲线都了如指掌。{PAWN_pronoun}只需扫一眼，就知道该把肩线收几分、腰身放几寸——在{PAWN_nameDef}手里，任何种族的衣物都像是为{PAWN_possessive}量身定做的。\n\n&lt;color=#00FF00&gt; - 可穿戴任何种族的服装（仍需拥有对应身体部位）&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_ZDZ</defName>
+		<degreeDatas>
+			<li>
+				<label>震地者</label>
+				<description>{PAWN_nameDef}脚步沉重，一举一动都带着大地的震颤。{PAWN_pronoun}会借由跳跃腾空而起，当{PAWN_pronoun}落回地面的一刻会产生一股地震波，这股下坠的力道会让周围的所有生物难以站立。\n\n&lt;color=#00FF00&gt; - 跳跃落地时释放一次半径3格的地震波：对范围内除自己外的所有生物（不分敌我）造成其当前生命值5%的无视护甲钝击伤害，并眩晕2秒 （地震波只有实际完成一次跳跃并落地时才会触发）&lt;/color&gt;</description>
+				<statFactors>
+					<QING_JumpRangeFactor>1.3</QING_JumpRangeFactor>
+				</statFactors>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+
+	<TraitDef>
+		<defName>QING_YJKR</defName>
+		<degreeDatas>
+			<li>
+				<label>应急扩容</label>
+				<description>{PAWN_nameDef}总会在护盾彻底熄灭前留一手。{PAWN_pronoun}会主动压低护盾发生器的常规容量，把省下的能量封进一层应急回路——当护盾被击破的瞬间，这层回路会强行把护盾重新撑满，并将激发自身潜能。\n\n&lt;color=#00FF00&gt; - 护盾被击破时，立刻将护盾补满（冷却 2 小时）\n - 因此效果补满护盾时，获得 5 小时「加速」（仅对原版护盾与本模组特性护盾生效）&lt;/color&gt;</description>
+				<statFactors>
+					<QING_ShieldEnergyMaxFactor>0.7</QING_ShieldEnergyMaxFactor>
+					<!--护盾能量倍率-->
+				</statFactors>
 			</li>
 		</degreeDatas>
 	</TraitDef>

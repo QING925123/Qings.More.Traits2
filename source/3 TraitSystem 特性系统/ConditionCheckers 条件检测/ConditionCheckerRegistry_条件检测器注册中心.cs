@@ -356,6 +356,9 @@ namespace QING_Traits.ConditionCheckers
 
             // 环境污染检测器（Biotech DLC）
             Register(new PawnPollutionChecker());
+
+            // 精神状态检测器（默认 InAnyMentalState：处于任何精神状态）
+            Register(new PawnMentalStateChecker());
         }
 
         /// <summary>

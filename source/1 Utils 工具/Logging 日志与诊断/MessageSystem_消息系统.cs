@@ -97,7 +97,7 @@ namespace QING_Traits
         public static void CheckTraitMessages(Pawn pawn)
         {
             // 全面的空检查
-            if (pawn == null || pawn.Dead || pawn.Faction == null || Current.Game == null)
+            if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.Faction == null || Current.Game == null)
                 return;
 
             // 检查pawn.story是否为null
@@ -115,7 +115,7 @@ namespace QING_Traits
             // 检查角色的所有特性
             foreach (var trait in pawn.story.traits.allTraits)
             {
-                if (trait == null || trait.def == null)
+                if (trait == null || trait.Suppressed || trait.def == null)
                     continue;
 
                 // 获取特性的消息扩展
@@ -134,8 +134,12 @@ namespace QING_Traits
         /// <summary>当特性被添加时检查消息</summary>
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
-            // 全面的空检查
-            if (pawn == null || trait == null || trait.def == null || Current.Game == null)
+            if (pawn == null || pawn.Destroyed || pawn.Dead || trait?.def == null || Current.Game == null)
+                return;
+
+            var messageExt = trait.def.GetModExtension<TraitMessageExtension>();
+            if (messageExt == null || messageExt.messageText.NullOrEmpty() ||
+                !HasActiveTrait(pawn, trait, messageExt.showOnce))
                 return;
 
             // 获取消息系统组件，如果不存在则创建
@@ -146,16 +150,23 @@ namespace QING_Traits
                 Current.Game.components.Add(messageSystem);
             }
 
-            // 获取特性的消息扩展
-            var messageExt = trait.def.GetModExtension<TraitMessageExtension>();
-            if (messageExt != null && !messageExt.messageText.NullOrEmpty())
-            {
-                // 生成消息键值（如果未指定）
-                string messageKey = messageExt.messageKey.NullOrEmpty() ? trait.def.defName : messageExt.messageKey;
+            string messageKey = messageExt.messageKey.NullOrEmpty() ? trait.def.defName : messageExt.messageKey;
+            messageSystem.CheckAndShowMessage(pawn, messageKey, messageExt.messageText, messageExt.showOnce);
+        }
 
-                // 检查并显示消息，传递 showOnce 参数
-                messageSystem.CheckAndShowMessage(pawn, messageKey, messageExt.messageText, messageExt.showOnce);
+        private static bool HasActiveTrait(Pawn pawn, Trait added, bool showOnce)
+        {
+            var traits = pawn.story?.traits?.allTraits;
+            if (traits == null) return false;
+
+            // 生成时可能先清空列表再重抽，同一 Def 的第二次添加可能被事件队列去重。
+            // 一次性消息按最终持有的 Def 核验，可重复消息只认本次添加的实例。
+            foreach (var current in traits)
+            {
+                if (current?.def == added.def && (showOnce || ReferenceEquals(current, added)) && !current.Suppressed)
+                    return true;
             }
+            return false;
         }
     }
 

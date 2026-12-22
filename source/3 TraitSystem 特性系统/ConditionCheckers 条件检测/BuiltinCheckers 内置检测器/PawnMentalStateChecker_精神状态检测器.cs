@@ -355,6 +355,7 @@ namespace QING_Traits.ConditionCheckers
             {
                 foreach (Trait trait in pawn.story.traits.allTraits)
                 {
+                    if (trait == null || trait.Suppressed) continue;
                     // 某些特性会增加或减少崩溃风险
                     switch (trait.def.defName)
                     {

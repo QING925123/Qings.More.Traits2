@@ -182,6 +182,7 @@ namespace QING_Traits.PatchSystem.Kill
                 _ = __instance;
                 if (___pawn == null || Current.ProgramState != ProgramState.Playing) return;
 
+                using var sample = PerfMonitor.MeasureRiseNotify(___pawn);
                 // 触发殖民者复活事件（事件总线）
                 Qing_EventManager.Instance?.TriggerEvent(new PawnResurrectedEvent(___pawn));
 
@@ -191,7 +192,7 @@ namespace QING_Traits.PatchSystem.Kill
                 // 触发"死而复生"特性获得事件（节点框架：概率/冷却/每人一次/奖励由 XML 的 QING_EventDef 控制）
                 // Notify_Resurrected 是原版所有复活路径（复活药水/仪式等）的统一回调，
                 // 比拦截 JobDriver_Resurrect 更可靠（2026-08-13 修复）
-                PatchManager_EventTriggerNodes.TriggerNodes(QING_EventTriggerNodeType.Resurrected, [___pawn]);
+                PatchManager_EventTriggerNodes.TriggerSingle(QING_EventTriggerNodeType.Resurrected, ___pawn);
             }
         }
     }

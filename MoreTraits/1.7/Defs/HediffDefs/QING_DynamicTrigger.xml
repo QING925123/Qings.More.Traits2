@@ -492,7 +492,7 @@
 		<label>家的温暖</label>
 		<description>对环境非常敏感：在室内连续待上一阵才会真正安心，但闷在屋里太久又会被憋坏。</description>
 		<defaultLabelColor>(0.7, 0.85, 0.7)</defaultLabelColor>
-		<initialSeverity>0</initialSeverity>
+		<initialSeverity>0.001</initialSeverity>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
 		<everCurableByItem>false</everCurableByItem>

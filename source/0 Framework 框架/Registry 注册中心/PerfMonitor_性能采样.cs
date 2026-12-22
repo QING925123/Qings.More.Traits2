@@ -20,6 +20,12 @@ internal enum PerfModule
     TriggerCooldownCleanup, ConditionDaily, TraitPeers, XuTianMood,
     AuraConnections, ObsessionQuery, ObsessionDiscovery, ShieldRender,
     AbilitySnapshot, AbilityCleanup, HediffApply, HediffRemove,
+    HediffMake, HediffMount, HediffDetach, HediffSource, HediffVisual, HediffNotice,
+    BatchFlush, EventDispatch, RiseExecute, RiseNative, ShieldGate, ConditionKey, TraitAddSync, TraitRemoveSync, RadiusGrid, DistanceJob, ShieldEnergy, ShieldMaterial, ShieldSubmit, DirtyGrant, DirtyRefresh, RiseAfter, MountHooks, MountCounter, RiseGene, RiseFaction,
+    BodyAdd, BodyRemove, RiseLog, RiseShambler, RiseMutant, EventInvalidate, EventDedup, EventEnqueue, ShieldEligibility, NearbyScan,
+    RemoveRegistered, RemoveFallback, RemoveNotify,
+    MountDynamic, MountEventCounter, RiseResurrect, RiseNotify, RiseEligibility,
+    NeedRecalc, NeedLog,
     Count
 }
 
@@ -29,7 +35,18 @@ internal enum PerfCounter
     FullChecks, EventQueued, EventSkipped, EventHandled, SchedulerTasks,
     ConditionChecks, ConditionSkipped, ConditionHits, RadiusValid, RadiusRemoved,
     AbilityDirtyPawns, AbilityGranted, AbilityRemoved, ReiatsuHits, ReiatsuDirty,
-    MusicHits, MusicRebuilds, ReaderChecks, ReaderActive, CacheHits, CacheMisses, Count
+    MusicHits, MusicRebuilds, ReaderChecks, ReaderActive, CacheHits, CacheMisses,
+    ShieldEmpty, ShieldMiss, ShieldFar, ShieldDraw,
+    SeaHits, SeaScans, MountainHits, MountainScans,
+    HediffAdded, HediffReused, HediffKept, HediffRejected,
+    HediffMakeFailed, BatchMax, QueueMax, RiseDue,
+    RisePeak, RiseSuccess, RiseRetry, RiseTimeout,
+    RiseInvalid, ShieldInvalid, ShieldDead, ShieldOffMap,
+    ShieldDepleted, ShieldCooling, ShieldHidden, ShieldGraphic, ShieldMapSkipped, AbsentTrait, IneligibleMaster,
+    EventSlices, SliceMax, ExpandedSlices, EventDeadline, SyncOnly, EventMerged, GridBuild, GridReuse, JobPoints, LocalMerged,
+    NearbyDirect, NearbyLarge, NearbyRadial, ShieldReuse,
+    ShieldOffView, ShieldOccluded, ShieldInvisible,
+    LimbFast, LimbFallback, LimbConflict, LimbHarFast, NeedLogLines, NeedLogWrites, Count
 }
 
 /// <summary>
@@ -38,18 +55,95 @@ internal enum PerfCounter
 /// 分位数采样固定 128 格环形缓冲，采样本身不分配内存；排序只在面板刷新或导出报告时做。
 /// 不持有游戏对象，不参与存档。停止冻结结果，再次开启继续累计，清空另有入口。
 /// </summary>
-internal static class PerfMonitor
+internal static partial class PerfMonitor
 {
     private const int MaxDepth = 64;
     private const int SampleCapacity = 128;
 
     private struct Row
     {
-        internal long Calls, Time, Self, Peak, Bytes, SelfBytes;
+        internal long Calls, Time, Self, Peak, Bytes, SelfBytes, First, FirstBytes, LaterPeak;
         internal int PeakTick;
     }
 
+    // 同一计时作用域按类型再分组，避免双重计时或改变父模块的自身耗时。
+    private struct CheckerRow
+    {
+        internal Type? Type;
+        internal long Calls, Time, Bytes, Hits, Candidates;
+    }
+
+    private static readonly CheckerRow[] checkers = new CheckerRow[64];
+    private static readonly PerfModule[] moduleStack = new PerfModule[MaxDepth];
+    internal static Scope MeasureMount(Hediff instance) => MeasurePhases(PerfModule.HediffMount, instance);
+
+    internal static Scope MeasurePhases(PerfModule module, object instance)
+    {
+        if (!Sampling || depth >= MaxDepth - 1) return default;
+        var scope = new Scope(module);
+        phaseFrames[depth] = new PhaseFrame { Instance = instance };
+        return scope;
+    }
+
+    internal static Scope MeasureMountComponent(Hediff parent, PerfModule module) =>
+        Sampling && parent != null && ReferenceEquals(phaseFrames[depth].Instance, parent) ? new Scope(module) : default;
+
+    internal static Scope MeasureRiseNotify(Pawn pawn) =>
+        Sampling && pawn != null && ReferenceEquals(phaseFrames[depth].Instance, pawn) &&
+        phaseFrames[depth].FirstTime == 0 ? new Scope(PerfModule.RiseNotify) : default;
+
+    internal static Scope MeasureMountHook(PerfModule module) =>
+        Sampling && depth > 0 && moduleStack[depth] == PerfModule.HediffMount ? new Scope(module) : default;
+    internal static Scope MeasureRemoveHook() =>
+        Sampling && depth > 0 && moduleStack[depth] == PerfModule.HediffDetach ? new Scope(PerfModule.BodyRemove) : default;
+    private static readonly int[] checkerAtDepth = new int[MaxDepth];
+    internal static int CheckerCount { get; private set; }
+
+    internal static Scope MeasureChecker(object checker)
+    {
+        if (!Sampling) return default;
+        Type type = checker.GetType();
+        int id = 0;
+        while (id < CheckerCount && checkers[id].Type != type) id++;
+        if (id == CheckerCount && id < checkers.Length - 1)
+        {
+            checkers[id].Type = type;
+            CheckerCount++;
+        }
+        else if (id >= checkers.Length - 1)
+        {
+            id = checkers.Length - 1;
+            CheckerCount = checkers.Length;
+        }
+        return new Scope(PerfModule.Condition, id);
+    }
+
+    internal static void CheckerHit()
+    {
+        if (Sampling && depth > 0 && checkerAtDepth[depth] >= 0)
+            checkers[checkerAtDepth[depth]].Hits++;
+    }
+
+    internal static void Candidate()
+    {
+        if (Sampling && depth > 0 && checkerAtDepth[depth] >= 0)
+            checkers[checkerAtDepth[depth]].Candidates++;
+    }
+
+    internal static string CheckerLine(int index, bool report)
+    {
+        ref CheckerRow row = ref checkers[index];
+        string name = row.Type?.Name ?? "Other";
+        string key = "QING_Perf_Check_" + name;
+        string label = key.CanTranslate() ? key.Translate().ToString() : name;
+        double ms = row.Time * 1000d / Stopwatch.Frequency;
+        return report
+            ? $"{label}\t{row.Calls}\t{ms:F4}\t{row.Bytes}\t{row.Hits}\t{row.Candidates}"
+            : $"{label}  {row.Calls} / {ms:F3} ms / {row.Bytes} B / {row.Hits} / {row.Candidates}";
+    }
+
     private static readonly Row[] rows = new Row[(int)PerfModule.Count];
+    private static string? firstLimbConflict;
     private static readonly long[] counters = new long[(int)PerfCounter.Count];
     private static readonly long[] childTimes = new long[MaxDepth];
     private static readonly long[] childBytes = new long[MaxDepth];
@@ -62,6 +156,10 @@ internal static class PerfMonitor
     private static int Now => Current.Game == null ? 0 : GenTicks.TicksGame;
     internal static int Count => rows.Length;
     internal static int CounterCount => counters.Length;
+    private const int WarmTicks = 600;
+    private static long warmTime, warmBytes;
+    // 仅按最外层护盾绘制轮次分拆。嵌套测量不重复扣除，暂停时同刻多帧也保留。
+    private static long shieldTime, shieldCalls, warmShieldTime, warmShieldCalls;
     internal static long TotalTicks { get; private set; }
     internal static long PeakTicks { get; private set; }
     internal static long TotalBytes { get; private set; }
@@ -81,6 +179,7 @@ internal static class PerfMonitor
             elapsed = ElapsedTicks;
             startTick = Now;
             depth = 0;
+            Array.Clear(phaseFrames);
             generation++;
             if (value) SumCacheStats(out cacheBaselineHits, out cacheBaselineMisses);
             owner = value ? Environment.CurrentManagedThreadId : 0;
@@ -93,10 +192,20 @@ internal static class PerfMonitor
         generation++;
         depth = elapsed = 0;
         startTick = Enabled ? Now : 0;
+        warmTime = warmBytes = 0;
+        shieldTime = shieldCalls = warmShieldTime = warmShieldCalls = 0;
         TotalTicks = PeakTicks = TotalBytes = 0;
         TotalPeakTick = 0;
+        ResetDetails();
+        Array.Clear(phaseFrames);
+        Array.Clear(mountSegments);
+        Array.Clear(shamblerSegments);
+        Array.Clear(resurrectSegments);
         Array.Clear(rows);
+        Array.Clear(checkers);
+        CheckerCount = 0;
         Array.Clear(counters);
+        firstLimbConflict = null;
         Array.Clear(samples);
         Array.Clear(sampleCount);
         Array.Clear(sampleNext);
@@ -106,9 +215,28 @@ internal static class PerfMonitor
 
     private static bool Sampling => owner != 0 && owner == Environment.CurrentManagedThreadId;
 
+    internal static void RecordLimbConflict(string detail)
+    {
+        if (!Sampling) return;
+        firstLimbConflict ??= detail;
+        counters[(int)PerfCounter.LimbConflict]++;
+    }
+
     internal static void Add(PerfCounter counter, int amount = 1)
     {
-        if (Sampling) counters[(int)counter] += amount;
+        if (!Sampling) return;
+        counters[(int)counter] += amount;
+        if (counter is PerfCounter.EventHandled or PerfCounter.FullChecks or PerfCounter.HediffAdded or PerfCounter.RiseDue)
+        {
+            EnsureTick(Now);
+            switch (counter)
+            {
+                case PerfCounter.EventHandled: current.Events += amount; break;
+                case PerfCounter.FullChecks: current.Full += amount; break;
+                case PerfCounter.HediffAdded: current.Added += amount; break;
+                case PerfCounter.RiseDue: current.Rises += amount; break;
+            }
+        }
     }
 
     internal static void Set(PerfCounter counter, long value)
@@ -124,7 +252,7 @@ internal static class PerfMonitor
         private readonly int level, epoch, index, startedTick;
         private readonly long started, allocated;
 
-        internal Scope(PerfModule module)
+        internal Scope(PerfModule module, int checker = -1, int detailIndex = -1)
         {
             if (depth >= MaxDepth - 1)
             {
@@ -135,6 +263,9 @@ internal static class PerfMonitor
             index = (int)module;
             epoch = generation;
             level = ++depth;
+            moduleStack[level] = module;
+            checkerAtDepth[level] = checker;
+            detailAtDepth[level] = detailIndex;
             childTimes[level] = 0;
             childBytes[level] = 0;
             startedTick = Now;
@@ -157,7 +288,68 @@ internal static class PerfMonitor
                 childBytes[level - 1] += bytes;
             }
 
+            switch ((PerfModule)index)
+            {
+                case PerfModule.HediffMount:
+                    FinishSegments(mountSegments, level, started, allocated, time, bytes);
+                    break;
+                case PerfModule.RiseShambler:
+                    FinishSegments(shamblerSegments, level, started, allocated, time, bytes);
+                    break;
+                case PerfModule.RiseResurrect:
+                    FinishSegments(resurrectSegments, level, started, allocated, time, bytes);
+                    break;
+                case PerfModule.RiseNotify:
+                    // 借用同一角色通知回调的起止值，区分原版复活前半段与重新生成等后半段。
+                    ref var frame = ref phaseFrames[level - 1];
+                    frame.FirstTime = started;
+                    frame.FirstBytes = allocated;
+                    frame.SecondTime = started + time;
+                    frame.SecondBytes = allocated + bytes;
+                    break;
+            }
+            if (index == (int)PerfModule.HediffMount && level > 1 &&
+                moduleStack[level - 1] == PerfModule.HediffApply && detailAtDepth[level - 1] >= 0)
+            {
+                ref var state = ref states[detailAtDepth[level - 1]];
+                state.MountSelfBytes += selfBytes;
+                if (time > state.MountPeak) state.MountPeak = time;
+            }
+            if (checkerAtDepth[level] >= 0)
+            {
+                ref CheckerRow detail = ref checkers[checkerAtDepth[level]];
+                detail.Calls++;
+                detail.Time += time;
+                detail.Bytes += bytes;
+            }
+
+            if (detailAtDepth[level] >= 0)
+            {
+                int id = detailAtDepth[level];
+                if (index == (int)PerfModule.HediffDetach)
+                {
+                    ref Detail removal = ref states[id];
+                    removal.RemoveTime += time;
+                    removal.RemovePeak = Math.Max(removal.RemovePeak, time);
+                    removal.RemoveBytes += bytes;
+                }
+                else
+                {
+                    ref Detail detail = ref (index == (int)PerfModule.HediffApply ? ref states[id] : ref events[id]);
+                    detail.Calls++;
+                    detail.Time += time;
+                    detail.Bytes += bytes;
+                }
+            }
+            EnsureTick(startedTick);
+            if (self > current.Largest)
+            {
+                current.Largest = self;
+                current.Module = index;
+            }
             ref Row row = ref rows[index];
+            if (row.Calls == 0) { row.First = time; row.FirstBytes = bytes; }
+            else if (time > row.LaterPeak) row.LaterPeak = time;
             row.Calls++;
             row.Time += time;
             row.Self += self;
@@ -175,6 +367,24 @@ internal static class PerfMonitor
             if (sampleCount[index] < SampleCapacity) sampleCount[index]++;
 
             if (level != 1) return;
+            current.Time += time;
+            current.Bytes += bytes;
+            bool steady = elapsed + startedTick - startTick >= WarmTicks;
+            if (index == (int)PerfModule.ShieldGate)
+            {
+                shieldTime += time;
+                shieldCalls++;
+                if (steady)
+                {
+                    warmShieldTime += time;
+                    warmShieldCalls++;
+                }
+            }
+            if (steady)
+            {
+                warmTime += time;
+                warmBytes += bytes;
+            }
             TotalTicks += time;
             TotalBytes += bytes;
             if (time > PeakTicks)
@@ -271,7 +481,27 @@ internal static class PerfMonitor
             .Append((PeakTicks * ms).ToString(format)).Append('\t').Append(TotalBytes.ToString()).Append('\t')
             .Append((TotalTicks * ms * scale).ToString(format)).Append('\t')
             .AppendLine((TotalBytes * scale).ToString("F1"));
-        sb.AppendLine("QING_Perf_ReportModules".Translate().ToString());
+        if (ElapsedTicks > WarmTicks)
+        {
+            long steady = ElapsedTicks - WarmTicks;
+            sb.Append("QING_Perf_Steady".Translate().ToString()).Append('\t').Append(steady).Append('\t')
+                .Append((warmTime * ms * 1000 / steady).ToString(format)).Append('\t')
+                .AppendLine((warmBytes * 1000d / steady).ToString("F1"));
+        }
+        // 保留原始汇总；将帧驱动和其余模块按各自工作量另列，方便比较不同镜头的报告。
+        sb.AppendLine("QING_Perf_RenderSplit".Translate().ToString());
+        AppendSplit("QING_Perf_RenderAll", ticks, TotalTicks, shieldTime, shieldCalls);
+        if (ElapsedTicks > WarmTicks)
+            AppendSplit("QING_Perf_RenderSteady", ElapsedTicks - WarmTicks, warmTime, warmShieldTime, warmShieldCalls);
+
+        void AppendSplit(string key, long span, long total, long render, long calls)
+        {
+            sb.Append(key.Translate().ToString()).Append('\t')
+                .Append(((total - render) * ms * 1000 / span).ToString(format)).Append('\t')
+                .Append((render * ms * 1000 / span).ToString(format)).Append('\t').Append(calls).Append('\t')
+                .AppendLine(calls == 0 ? "—" : (render * ms * 1000 / calls).ToString(format));
+        }
+        sb.Append("QING_Perf_ReportModules".Translate().ToString()).Append('\t').AppendLine("QING_Perf_ColdColumns".Translate().ToString());
         for (int i = 0; i < Count; i++)
         {
             double total = Time(i) * ms;
@@ -281,10 +511,26 @@ internal static class PerfMonitor
                 .Append((total / Math.Max(1L, Calls(i))).ToString(format)).Append('\t')
                 .Append((Percentile(i, 0.95) * ms).ToString(format)).Append('\t')
                 .Append((Peak(i) * ms).ToString(format)).Append('\t').Append(PeakTick(i)).Append('\t')
-                .Append(Bytes(i)).Append('\t').AppendLine(rows[i].SelfBytes.ToString());
+                .Append(Bytes(i)).Append('\t').Append(rows[i].SelfBytes).Append('\t')
+                .Append((rows[i].First * ms).ToString(format)).Append('\t')
+                .Append(((rows[i].Time - rows[i].First) * ms / Math.Max(1L, Calls(i) - 1)).ToString(format)).Append('\t')
+                .Append((rows[i].LaterPeak * ms).ToString(format)).Append('\t').Append(rows[i].FirstBytes).Append('\t')
+                .AppendLine(((rows[i].Bytes - rows[i].FirstBytes) / (double)Math.Max(1L, Calls(i) - 1)).ToString("F1"));
         }
         for (int i = 0; i < CounterCount; i++)
             sb.Append(CounterLabel(i)).Append('\t').AppendLine(Value(i).ToString());
+        if (firstLimbConflict != null)
+            sb.Append("QING_Perf_LimbConflictDetail".Translate().ToString()).Append('\t').AppendLine(firstLimbConflict);
+        AppendSegments(sb, ms, format, PerfModule.HediffMount, mountSegments, "QING_Perf_MountSegment");
+        AppendSegments(sb, ms, format, PerfModule.RiseShambler, shamblerSegments, "QING_Perf_ShamblerSegment");
+        AppendSegments(sb, ms, format, PerfModule.RiseResurrect, resurrectSegments, "QING_Perf_ResurrectSegment");
+        if (CheckerCount > 0)
+        {
+            sb.AppendLine("QING_Perf_CheckerColumns".Translate().ToString());
+            for (int i = 0; i < CheckerCount; i++) sb.AppendLine(CheckerLine(i, true));
+        }
+        PrepareDetails();
+        for (int i = 0; i < DetailCount; i++) sb.AppendLine(DetailLine(i));
         sb.AppendLine("QING_Perf_ReportCaches".Translate().ToString());
         long totalAccesses = cacheHits + cacheMisses;
         double rate = totalAccesses == 0 ? 0d : cacheHits * 100d / totalAccesses;

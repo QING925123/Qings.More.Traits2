@@ -7,7 +7,7 @@
 	     =================================================================== -->
 
 	<!-- EN: {PAWN_nameDef}的机械体控制界面永远闪烁着红色警告，{PAWN_possessive}以牺牲数量为代价，将剩余带宽全部转化为性能加成。那些获得100%专注的机械单位，工作效率是普通机械体的10倍。\n\n‹color=#00FF00›【状态】 - 「羁绊」机械师网络\n - 【技能】\n使机械体超载工作‹/color› -->
-	<QING_CZHX.degreeDatas.0.description>{PAWN_nameDef}'s mechanoid control interface blinks red warnings constantly; {PAWN_pronoun} sacrifices numbers to convert every spare band into raw performance. Units given 100% focus work ten times faster than ordinary mechanoids.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network\n - 【Skills】\nOverclock mechanoids&lt;/color&gt;</QING_CZHX.degreeDatas.0.description>
+	<QING_CZHX.degreeDatas.0.description>{PAWN_nameDef}'s mechanoid control interface blinks red warnings constantly; {PAWN_pronoun} sacrifices numbers to convert every spare band into raw performance. Units given 100% focus work at 10 times the efficiency of ordinary mechanoids.\n\n&lt;color=#00FF00&gt;【Status】\n - "Bond" mechanitor network\n - 【Skills】\nOverclock mechanoids&lt;/color&gt;</QING_CZHX.degreeDatas.0.description>
 	<!-- EN: 超载核心 -->
 	<QING_CZHX.degreeDatas.0.label>Overclocked Core</QING_CZHX.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}精通战场破拆战术，{PAWN_possessive}破门锤的每一次撞击都精准落在门轴最脆弱处。当常规部队还在布置炸药时，{PAWN_pronoun}已带着震撼弹突入室内——这种经过无数实战检验的暴力破门技术，让{PAWN_nameDef}成为攻坚行动中的王牌突击手。\n\n‹color=#00FF00› - 「命中」近战，若敌人已经处于失血状态，则扩大敌人流血‹/color› -->

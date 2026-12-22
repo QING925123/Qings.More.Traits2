@@ -24,6 +24,19 @@ namespace QING_Traits
         // 范围效果可由多个角色共同提供。读档后由各实例重新认领，首个来源供已有接口读取。
         private List<(Pawn pawn, TraitDef trait)> additionalSources;
 
+        internal bool HasActiveSource()
+        {
+            if (sourceTraitDef == null || sourcePawn?.story?.traits?.HasTrait(sourceTraitDef) == true)
+                return true;
+
+            if (additionalSources != null)
+                foreach (var (holder, trait) in additionalSources)
+                    if (trait == null || holder?.story?.traits?.HasTrait(trait) == true)
+                        return true;
+
+            return false;
+        }
+
         internal bool HasSource(Pawn holder, TraitDef trait) =>
             (sourcePawn == holder && sourceTraitDef == trait) ||
             additionalSources?.Contains((holder, trait)) == true;

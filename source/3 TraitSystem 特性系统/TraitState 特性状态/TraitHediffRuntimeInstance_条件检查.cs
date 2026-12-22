@@ -27,6 +27,25 @@ namespace QING_Traits
         /// 每个 CheckerConfig 只创建并配置一次的检测器实例
         /// 检测器配置在 Def 加载期已固定，之后重复解析参数（float.TryParse / DefDatabase 查找）纯属浪费
         /// </summary>
+        // 配置对象作为弱键。仅共享参数在解析后固定、角色数据由 context 提供的内置检测器。
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<CheckerConfig, ConditionCheckerBase> sharedConditions = new();
+        internal static void ResetSharedConditions() => sharedConditions.Clear();
+
+        private static ConditionCheckerBase CreateShared(CheckerConfig cfg)
+        {
+            ConditionCheckerBase checker = cfg.CheckerId switch
+            {
+                "PawnLight" => new PawnLightChecker(),
+                "PawnWeather" => new PawnWeatherChecker(),
+                "PawnGameCondition" => new PawnGameConditionChecker(),
+                "PawnSpaceHabitat" => new PawnSpaceHabitatChecker(),
+                _ => new PawnMoodChecker()
+            };
+            ConfigureDynamicChecker(checker, cfg);
+            _ = checker.GetCacheKey();
+            return checker;
+        }
+
         private Dictionary<CheckerConfig, ConditionCheckerBase> cachedCheckerByConfig;
 
         private bool CheckConditions(HediffApplicationConfig config)
@@ -43,8 +62,13 @@ namespace QING_Traits
 
                 if (!cachedCheckerByConfig.TryGetValue(cfg, out var checker) || checker == null)
                 {
-                    checker = GetOrCreateCachedChecker(cfg);
-                    ConfigureDynamicChecker(checker, cfg);
+                    if (cfg.CheckerId is "PawnLight" or "PawnWeather" or "PawnGameCondition" or "PawnSpaceHabitat" or "PawnMood")
+                        checker = sharedConditions.GetValue(cfg, CreateShared);
+                    else
+                    {
+                        checker = GetOrCreateCachedChecker(cfg);
+                        ConfigureDynamicChecker(checker, cfg);
+                    }
                     cachedCheckerByConfig[cfg] = checker;
                 }
 
@@ -75,13 +99,9 @@ namespace QING_Traits
                 // 参数化检测器每个配置独立持有实例（由 CheckConditions 按 cfg 缓存，只配置一次），
                 // 避免多条配置共用同一实例时参数被后来者覆盖
                 case "PawnDraft":          return cachedDraftChecker ??= new PawnDraftChecker();
-                case "PawnWeather":        return new PawnWeatherChecker();
-                case "PawnLight":          return new PawnLightChecker();
-                case "PawnGameCondition":  return new PawnGameConditionChecker();
                 case "PawnColonyTrait":    return new PawnColonyTraitChecker();
                 case "PawnSick":           return cachedSickChecker ??= new PawnSickChecker();
-                case "PawnMood":           return new PawnMoodChecker();
-                case "PawnSpaceHabitat":   return new PawnSpaceHabitatChecker();
+                case "PawnMentalState_InAnyMentalState": return new PawnMentalStateChecker();
 
                 // 动态检测器（每个PawnNeed/PawnHediff有独立的CheckerId）
                 case string s when s.StartsWith("PawnNeed_"):

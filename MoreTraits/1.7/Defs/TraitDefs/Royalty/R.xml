@@ -25,6 +25,7 @@
 		<conflictingTraits>
 			<li>QING_WSL</li>
 			<li>QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_WXZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	
@@ -54,6 +55,13 @@
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_TL</li>
 			<li>QING_WSL</li>
 			<li MayRequire="Ludeon.RimWorld.Ideology">QING_GX</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_CDYS</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_CZHX</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_FKHX</li>
+			<li MayRequire="Ludeon.RimWorld.Anomaly">QING_SJ</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_WWTX</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_WXZ</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">QING_YSXY</li>
 		</conflictingTraits>
 	</TraitDef>
 	

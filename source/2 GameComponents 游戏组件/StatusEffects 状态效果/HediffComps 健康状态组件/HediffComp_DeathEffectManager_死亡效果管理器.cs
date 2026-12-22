@@ -21,7 +21,7 @@ namespace QING_Traits
             base.Notify_PawnDied(dinfo, culprit);
 
             Pawn p = parent?.pawn;
-            if (p == null) return;
+            if (p == null || parent.TryGetComp<HediffComp_TraitSource>()?.HasActiveSource() == false) return;
             if (Props.rewards == null || Props.rewards.Count == 0) return;
 
             // ===== 【关键修复】在 Notify_PawnDied 被调用的瞬间立刻捕获 Position/Map =====

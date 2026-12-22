@@ -164,6 +164,14 @@ namespace QING_Traits
         /// </summary>
         public bool EnableUIAnimations = false;
 
+        /// <summary>
+        /// 进入游戏后若存在未读公告，是否自动弹出公告板（默认开启）。
+        /// 只在「有未读」时才弹，且每次进游戏最多弹一次 —— 已读状态存在配置目录，
+        /// 所以玩家点过「全部已读」之后就不会再被打扰。
+        /// 由公告页签的开关写入；关掉它不影响主菜单与设置页的手动入口。
+        /// </summary>
+        public bool NoticeAutoPopupOnStart = true;
+
         // ========== 染色覆盖设置 ==========
         public bool ForceColorOverride = true;                 // 强制特性染色，覆盖其他mod的颜色设置 (默认开启)
 
@@ -242,6 +250,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref ShowTraitPoolTags, "ShowTraitPoolTags", true);
             Scribe_Values.Look(ref ExcludeExperienceTraitsFromGrowth, "ExcludeExperienceTraitsFromGrowth", true);
             Scribe_Values.Look(ref EnableUIAnimations, "EnableUIAnimations", false);
+            Scribe_Values.Look(ref NoticeAutoPopupOnStart, "NoticeAutoPopupOnStart", true);
 
             // 染色覆盖设置序列化
             Scribe_Values.Look(ref ForceColorOverride, "ForceColorOverride", true);
@@ -958,7 +967,16 @@ namespace QING_Traits
         private bool isDraggingPasteRarity = false;
         private bool isDraggingResetRow = false;
 
-        private enum SettingsTab { General, Traits, Events, Other, AuthorNote }
+        /// <summary>
+        /// 设置窗口的主标签页。
+        ///
+        /// 索引即标签栏位置，也即 Ctrl+数字 的落点 —— 顺序与 <see cref="EnsureTabLabels"/>
+        /// 里的 Add 次序、以及 <see cref="HandleShortcuts"/> 的按键映射必须三处一致，
+        /// 任一处漏改的表现是「点了标签栏跳到别的页」或「快捷键跳空」。
+        ///
+        /// 公告排在作者说明之前：公告带未读计数，是玩家更常回访的一页。
+        /// </summary>
+        private enum SettingsTab { General, Traits, Events, Other, Notice, AuthorNote }
         private SettingsTab currentTab = SettingsTab.General;
 
         /// <summary>上一次绘制时的标签页，用于检测切页并丢弃滚动插值缓存</summary>
@@ -967,11 +985,11 @@ namespace QING_Traits
         // ── P2 自绘标签栏相关状态 ────────────────────────────────────────
 
         /// <summary>
-        /// 主标签栏五段文本（已翻译）。缓存起来是因为自绘标签栏要按索引取文本，
-        /// 每帧重新 Translate 五次虽然不贵，但没必要。
+        /// 主标签栏六段文本（已翻译）。缓存起来是因为自绘标签栏要按索引取文本，
+        /// 每帧重新 Translate 六次虽然不贵，但没必要。
         /// 语言切换后在 WriteSettings（即关窗）时清空，下次打开自动重建。
         /// </summary>
-        private readonly List<string> mainTabLabels = new(5);
+        private readonly List<string> mainTabLabels = new(6);
 
         /// <summary>事件页二级标签栏两段文本（已翻译）</summary>
         private readonly List<string> eventsTabLabels = new(2);
@@ -1037,6 +1055,7 @@ namespace QING_Traits
         private Vector2 scrollPositionOther;
         private Vector2 scrollPositionEvents;
         private Vector2 scrollPositionTasks;
+        private Vector2 scrollPositionNotice;
 
         public Qing_Mod(ModContentPack content) : base(content)
         {
@@ -1212,7 +1231,7 @@ namespace QING_Traits
         }
 
         /// <summary>标签页总数，供循环切页取模用</summary>
-        private const int TabCount = 5;
+        private const int TabCount = 6;
 
         /// <summary>
         /// 任务 / 事件列表行里「开关」到「名称」的水平间距。
@@ -1278,7 +1297,7 @@ namespace QING_Traits
             // 有输入焦点就到此为止，下面的裸键（方向键等）一律不接管
             if (!GUI.GetNameOfFocusedControl().NullOrEmpty()) return;
 
-            // ── Ctrl+数字：直跳指定页（1..5 对应五个标签）
+            // ── Ctrl+数字：直跳指定页（1..6 对应六个标签）
             if (ctrl)
             {
                 int index = -1;
@@ -1294,6 +1313,8 @@ namespace QING_Traits
                     case KeyCode.Keypad4: index = 3; break;
                     case KeyCode.Alpha5:
                     case KeyCode.Keypad5: index = 4; break;
+                    case KeyCode.Alpha6:
+                    case KeyCode.Keypad6: index = 5; break;
                     default: break;
                 }
 
@@ -1334,7 +1355,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 按当前标签页分发到各页绘制方法。
-        /// 单独抽出来是为了让转场逻辑只作用于「一个 Rect」，不必重复五遍分支。
+        /// 单独抽出来是为了让转场逻辑只作用于「一个 Rect」，不必重复六遍分支。
         /// </summary>
         private void DispatchTabContent(Rect inner)
         {
@@ -1342,22 +1363,24 @@ namespace QING_Traits
             else if (currentTab == SettingsTab.Traits) DoTraitSettings(inner);
             else if (currentTab == SettingsTab.Events) DoEventsSettings(inner.ContractedBy(QingTheme.GapXS));
             else if (currentTab == SettingsTab.Other) DoOtherSettings(inner.ContractedBy(QingTheme.GapXS));
+            else if (currentTab == SettingsTab.Notice) DoNoticeSettings(inner.ContractedBy(QingTheme.GapXS));
             else DoAuthorNoteSettings(inner.ContractedBy(QingTheme.GapXS));
         }
 
         /// <summary>
         /// 惰性重建标签文本缓存。
-        /// 只在第一次绘制（或关窗后重开）时翻译，避免每帧五次 Translate。
+        /// 只在第一次绘制（或关窗后重开）时翻译，避免每帧六次 Translate。
         /// </summary>
         private void EnsureTabLabels()
         {
-            if (mainTabLabels.Count != 5)
+            if (mainTabLabels.Count != 6)
             {
                 mainTabLabels.Clear();
                 mainTabLabels.Add("QING_Settings_Tab_General".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Traits".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Events".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Other".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_Notice".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_AuthorNote".Translate());
             }
 

@@ -159,7 +159,6 @@ namespace QING_Traits
                     if (!target.abilities.abilities.Any(a => a.def == abilityDef))
                     {
                         target.abilities.GainAbility(abilityDef);
-                        LogUtil.Message($"授予能力: {target.LabelShort} → {abilityDef.label}");
                     }
                 }
             }

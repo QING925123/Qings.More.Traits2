@@ -636,7 +636,7 @@ namespace QING_Traits.PatchSystem.Event
                 List<RimWorld.Trait>? modifiers = null;
                 foreach (var trait in traits)
                 {
-                    if (trait?.def == null) continue;
+                    if (trait?.def == null || trait.Suppressed) continue;
                     if (trait.def.defName?.StartsWith("QING_", StringComparison.Ordinal) == true)
                         hasQingTrait = true;
                     if (trait.def.GetModExtension<ModExtension_TraitMoodModifier>() != null)
@@ -780,6 +780,7 @@ namespace QING_Traits.PatchSystem.Event
                 if (pawn == null)
                     return true;
 
+                using var hooks = PerfMonitor.MeasureMountHook(PerfModule.MountHooks);
                 bool? allow = Qing_EventSystem.TriggerHediffAdding(pawn, hediff, part, dinfo);
                 if (allow.HasValue)
                 {

@@ -179,4 +179,9 @@
 	<QING_LEMJ_Chitchat.stages.0.description>One exchange of words is enough to tell how many lifetimes apart you are.</QING_LEMJ_Chitchat.stages.0.description>
 	<!-- EN: 与{0}闲聊 -->
 	<QING_LEMJ_Chitchat.stages.0.label>Chitchat with {0}</QING_LEMJ_Chitchat.stages.0.label>
+	<!-- ===== QING_Thought_DKQH_HuiXiang 癫狂回响 ===== -->
+	<!-- EN: 癫狂回响 -->
+	<QING_Thought_DKQH_HuiXiang.stages.0.label>Frenzied Echo</QING_Thought_DKQH_HuiXiang.stages.0.label>
+	<!-- EN: 仍有东西在我头脑中回响。霍拉克斯的低语尚未退去，每个从崩溃中醒来的夜晚，它都更清晰一些。 -->
+	<QING_Thought_DKQH_HuiXiang.stages.0.description>Something is still echoing in my head. Horax's whisper has not faded; each night after waking from a breakdown, it grows clearer.</QING_Thought_DKQH_HuiXiang.stages.0.description>
 </LanguageData>

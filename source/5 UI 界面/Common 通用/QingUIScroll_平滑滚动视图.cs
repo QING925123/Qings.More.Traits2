@@ -149,5 +149,13 @@ namespace QING_Traits
         public const int IdAuthorNote = 1005;
         public const int IdTasks = 1006;
         public const int IdGameEvents = 1007;
+
+        /// <summary>
+        /// 公告页签的滚动视图。
+        /// 1008 已被 <c>Window_NoticeBoard</c> 的列表占用（那是窗口内部私有常量），
+        /// 所以页签从 1009 起编号 —— 两个视图可能同时存在（公告页签开着设置窗、
+        /// 同时从主菜单弹出公告板），共用 id 会让两边互相把对方的滚动位置拽走。
+        /// </summary>
+        public const int IdNotice = 1009;
     }
 }

@@ -14,6 +14,7 @@ public partial class GameComponent_HediffExtension
     private readonly HashSet<TraitHediffRuntimeInstance> queuedChecks = [];
     private readonly Queue<TraitHediffRuntimeInstance> checkQueue = new();
     private bool flushingChecks;
+    private HashSet<TraitHediffRuntimeInstance>? coveredLocal;
 
     private void IndexDependencies(TraitHediffRuntimeInstance instance, HediffApplicationConfig config)
     {
@@ -64,9 +65,19 @@ public partial class GameComponent_HediffExtension
 
         // 新增实例在 RegisterPawn 中已经执行过一次。本地其他条件可能受其影响。
         if (manager.runtimeInstancesIndex.TryGetValue(pawn, out var local))
-            foreach (var instance in local)
-                if (!alreadyRegistered || instance.traitDef != trait)
-                    manager.QueueCheck(instance);
+        {
+            // 只在同一批且全部本地实例已入队时省去重复遍历。跨角色依赖仍逐项处理。
+            if (fullCheckBatchDepth > 0 && !manager.flushingChecks && ReferenceEquals(manager.coveredLocal, local))
+                PerfMonitor.Add(PerfCounter.LocalMerged);
+            else
+            {
+                foreach (var instance in local)
+                    if (!alreadyRegistered || instance.traitDef != trait)
+                        manager.QueueCheck(instance);
+                if (!alreadyRegistered && fullCheckBatchDepth > 0 && !manager.flushingChecks)
+                    manager.coveredLocal = local;
+            }
+        }
 
         if (manager.colonyDependents.TryGetValue(trait.defName, out var dependents))
             foreach (var instance in dependents)
@@ -84,6 +95,7 @@ public partial class GameComponent_HediffExtension
 
     private void FlushTraitChanges()
     {
+        coveredLocal = null;
         if (flushingChecks || checkQueue.Count == 0) return;
         flushingChecks = true;
         try

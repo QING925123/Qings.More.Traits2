@@ -109,12 +109,6 @@ namespace QING_Traits
             {
                 // 使用治疗十字特效替代 MedicalTreatment[161]
                 FleckMaker.ThrowMetaIcon(targetPawn.Position, targetPawn.Map, FleckDefOf.HealingCross);
-
-                // 添加绿色治疗粒子
-                for (int i = 0; i < 3; i++)
-                {
-                    FleckMaker.ThrowLightningGlow(targetPawn.DrawPos, targetPawn.Map, 1.5f);
-                }
             }
         }
 

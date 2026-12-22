@@ -201,7 +201,7 @@ namespace QING_Traits
         /// <summary>把累计 tick 翻译成宿主 severity：取已达到的最后一档</summary>
         private float ResolveSeverity(int ticks)
         {
-            float result = 0f;
+            float result = Props.habitId == "Homebody" ? 0.001f : 0f;
             List<QING_HabitThreshold> thresholds = Props.thresholds;
             if (thresholds == null) return result;
 

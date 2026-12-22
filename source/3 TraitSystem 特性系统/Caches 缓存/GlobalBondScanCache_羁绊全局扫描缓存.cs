@@ -111,6 +111,7 @@ namespace QING_Traits
         /// </summary>
         private class MapCacheEntry
         {
+            internal bool Requested;
             /// <summary>
             /// 每个 TraitDefName → 拥有该特性的殖民者数量
             /// </summary>
@@ -146,7 +147,8 @@ namespace QING_Traits
         private static readonly Dictionary<long, CachedMultiTraitResult> _multiTraitResultCache = [];
 
         // 只用于一次分配的临时占位，方法结束即清空，不持有 Pawn 引用。
-        private static readonly HashSet<Pawn> assignedPawnsBuffer = [];
+        private static readonly Dictionary<Pawn, string> assignedPawnsBuffer = [];
+        private static readonly HashSet<Pawn> visitedPawnsBuffer = [];
 
         /// <summary>
         /// 多特性结果缓存的条目 = 计算结果 + 产出它的地图扫描 Tick
@@ -212,7 +214,12 @@ namespace QING_Traits
                         if (map == null || !map.IsPlayerHome)
                             continue;
 
-                        ScanMap(map, currentTick);
+                        // 从未查询或上一周期无人使用的地图，等下次实际请求再扫描。
+                        if (!_perMapTraitCounts.TryGetValue(GetMapKey(map), out var active) || !active.Requested)
+                            continue;
+                        active.Requested = false;
+                        if ((uint)(currentTick - active.ScanTick) >= SCAN_INTERVAL_TICKS)
+                            ScanMap(map, currentTick);
                     }
                 }
 
@@ -340,6 +347,14 @@ namespace QING_Traits
         /// <summary>
         /// 获取指定地图的缓存条目，如过期则重扫
         /// </summary>
+        internal static void Invalidate(Map map)
+        {
+            if (map == null || !_perMapTraitCounts.TryGetValue(GetMapKey(map), out var entry)) return;
+            entry.ScanTick = -SCAN_INTERVAL_TICKS;
+            // 同一游戏刻内可能发生抑制变化并立即重扫。
+            _multiTraitResultCache.Clear();
+        }
+
         private static MapCacheEntry GetOrScanMap(Map map)
         {
             int mapKey = GetMapKey(map);
@@ -348,7 +363,8 @@ namespace QING_Traits
             if (_perMapTraitCounts.TryGetValue(mapKey, out var entry))
             {
                 // 未过期：直接返回
-                if (currentTick - entry.ScanTick < SCAN_INTERVAL_TICKS)
+                entry.Requested = true;
+                if ((uint)(currentTick - entry.ScanTick) < SCAN_INTERVAL_TICKS)
                 {
                     // 统计记账点：扫描结果被直接复用 = 命中
                     CacheManagerImpl.Instance.RecordHit();
@@ -359,6 +375,7 @@ namespace QING_Traits
             // 过期或不存在：执行扫描（这是一次真实的重建，记账为未命中）
             CacheManagerImpl.Instance.RecordMiss();
             ScanMap(map, currentTick);
+            _perMapTraitCounts[mapKey].Requested = true;
             return _perMapTraitCounts[mapKey];
         }
 
@@ -401,6 +418,7 @@ namespace QING_Traits
                 for (int t = 0; t < allTraits.Count; t++)
                 {
                     var trait = allTraits[t];
+                    if (trait == null || trait.Suppressed) continue;
                     string defName = trait?.def?.defName;
                     if (string.IsNullOrEmpty(defName))
                         continue;
@@ -409,7 +427,7 @@ namespace QING_Traits
                     bool seenEarlier = false;
                     for (int earlier = 0; earlier < t; earlier++)
                     {
-                        if (allTraits[earlier]?.def?.defName == defName)
+                        if (allTraits[earlier] is { Suppressed: false } previous && previous.def?.defName == defName)
                         {
                             seenEarlier = true;
                             break;
@@ -439,57 +457,49 @@ namespace QING_Traits
 
         #region 私有实现 - 多特性分配算法
 
-        /// <summary>
-        /// 执行多特性模式的「一人一特性」智能分配
-        ///
-        /// 算法逻辑：
-        /// 1. 按 bondTraits 列表顺序遍历（先出现的特性优先级高）
-        /// 2. 对每个特性，找一个拥有该特性且**还没被分配给其他特性**的殖民者
-        /// 3. 找到则 ActivatedCount++，该殖民者标记为已分配
-        /// 4. 结果中包含 TraitActivatedMap（每个DefName是否激活）供UI显示√×
-        ///
-        /// 返回值需要包含每个特性的激活标记，会分配结果字典；临时占位集合跨调用复用。
-        /// </summary>
+        /// <summary>按定义顺序尝试各身份，通过增广路径找到最大匹配。</summary>
         private static MultiTraitResult ComputeMultiTraitResult(MapCacheEntry mapEntry, List<string> bondTraits)
         {
-            int count = bondTraits.Count;
             int activatedCount = 0;
-            Dictionary<string, bool> activatedMap = new(count);
+            Dictionary<string, bool> activatedMap = new(bondTraits.Count);
 
-            // 确保每个殖民者只贡献一次；结果字典会被返回并缓存，临时集合无需重复分配。
-            assignedPawnsBuffer.Clear();
             try
             {
-                for (int i = 0; i < count; i++)
+                foreach (string traitDefName in bondTraits)
                 {
-                    string traitDefName = bondTraits[i];
-                    bool isActivated = false;
+                    if (activatedMap.ContainsKey(traitDefName)) continue;
 
-                    if (mapEntry.TraitPawnLists.TryGetValue(traitDefName, out var pawnList))
-                    {
-                        // 从前往后找第一个未分配的殖民者
-                        for (int p = 0; p < pawnList.Count; p++)
-                        {
-                            Pawn pawn = pawnList[p];
-                            if (pawn == null) continue;
-                            if (assignedPawnsBuffer.Contains(pawn)) continue;
-
-                            assignedPawnsBuffer.Add(pawn);
-                            isActivated = true;
-                            activatedCount++;
-                            break;
-                        }
-                    }
-
-                    activatedMap[traitDefName] = isActivated;
+                    visitedPawnsBuffer.Clear();
+                    bool activated = TryAssignBondTrait(mapEntry, traitDefName);
+                    activatedMap.Add(traitDefName, activated);
+                    if (activated) activatedCount++;
                 }
             }
             finally
             {
                 assignedPawnsBuffer.Clear();
+                visitedPawnsBuffer.Clear();
             }
 
             return new MultiTraitResult(activatedCount, activatedMap);
+        }
+
+        private static bool TryAssignBondTrait(MapCacheEntry mapEntry, string traitDefName)
+        {
+            if (!mapEntry.TraitPawnLists.TryGetValue(traitDefName, out var pawns))
+                return false;
+
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn == null || !visitedPawnsBuffer.Add(pawn)) continue;
+                if (assignedPawnsBuffer.TryGetValue(pawn, out string previousTrait) &&
+                    !TryAssignBondTrait(mapEntry, previousTrait)) continue;
+
+                assignedPawnsBuffer[pawn] = traitDefName;
+                return true;
+            }
+
+            return false;
         }
 
         #endregion

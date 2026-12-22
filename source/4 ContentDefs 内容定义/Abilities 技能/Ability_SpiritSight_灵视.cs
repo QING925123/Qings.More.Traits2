@@ -74,26 +74,6 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 获取施法前动作
-        /// </summary>
-        public override IEnumerable<PreCastAction> GetPreCastActions()
-        {
-            yield return new PreCastAction
-            {
-                action = delegate
-                {
-                    // 添加持续的特效
-                    this.parent.AddEffecterToMaintain(
-                        EffecterDefOf.Skip_Exit.Spawn(this.parent.pawn.Position, this.parent.pawn.Map, 1f),
-                        this.parent.pawn.Position,
-                        60,
-                        null
-                    );
-                }
-            };
-        }
-
-        /// <summary>
         /// 验证目标是否有效
         /// </summary>
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)

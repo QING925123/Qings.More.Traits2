@@ -154,12 +154,6 @@ namespace QING_Traits
                     {
                         // 添加特性
                         baby.story.traits.GainTrait(trait);
-
-                        // 输出调试日志
-                        if (Qing_Mod.Settings.ShowDebugLog)
-                        {
-                            LogUtil.Message($"特性遗传: {baby.Name} 遗传了特性 {trait.Label}");
-                        }
                     }
                 }
                 catch (System.Exception ex)

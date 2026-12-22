@@ -43,12 +43,12 @@ namespace QING_Traits
         {
             if (reward == null || !reward.IsValid || traitHolder == null) return;
 
-            CorpseRiseParams parms = CorpseRiseParams.FromConfig(reward);
-            if (parms == null) return;
-
             // 地图与位置：优先取尸体（世界远行队等情况没有地图，直接跳过）
             Map map = traitHolder.Corpse?.MapHeld ?? traitHolder.MapHeld ?? traitHolder.Map;
             if (map == null) return;
+
+            CorpseRiseParams parms = CorpseRiseParams.FromConfig(reward);
+            if (parms == null) return;
 
             // 延时复苏：交给统一 Tick 调度器驱动的队列，尸体先静置一段时间再站起来
             if (reward.corpseRiseDelayTicks > 0)
@@ -66,16 +66,23 @@ namespace QING_Traits
         /// <param name="pawn">待复苏的角色</param>
         /// <param name="parms">复苏参数快照</param>
         /// <returns>true 表示已处理（复苏成功或本来就无需处理）；false 表示被守卫拦下</returns>
-        internal static bool DoCorpseRise(Pawn pawn, CorpseRiseParams parms)
+        internal static bool DoCorpseRise(Pawn pawn, CorpseRiseParams parms) =>
+            DoCorpseRiseCore(pawn, parms, null);
+
+        // 仅队列紧接着检查死者及尸体后使用，不跨刻持有或缓存尸体。
+        internal static bool DoCorpseRiseCore(Pawn pawn, CorpseRiseParams parms, Corpse checkedCorpse)
         {
+            using var sample = PerfMonitor.Measure(PerfModule.RiseExecute);
             if (pawn == null || parms == null) return false;
 
             // 【守卫 0】角色已经活着（例如被别的效果救活）→ 视为处理完毕
-            if (!pawn.Dead) return true;
+            if (checkedCorpse == null && !pawn.Dead) return true;
 
             // 【守卫 1】第三方冲突黑名单：身上有指定 Hediff 时主动退让
             if (parms.skipIfHediff != null && parms.skipIfHediff.Count > 0 && pawn.health?.hediffSet != null)
             {
+                // 黑名单查询可能经过其他模组，查询后继续确认实时尸体。
+                checkedCorpse = null;
                 for (int i = 0; i < parms.skipIfHediff.Count; i++)
                 {
                     string hediffName = parms.skipIfHediff[i];
@@ -91,19 +98,24 @@ namespace QING_Traits
             }
 
             // 【守卫 2】尸体是唯一资源：已被别人消耗 / 未落图 → 静默跳过（零冲突的核心）
-            Corpse corpse = pawn.Corpse;
-            if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null) return false;
+            Corpse corpse = checkedCorpse;
+            if (corpse == null)
+            {
+                corpse = pawn.Corpse;
+                if (corpse == null || corpse.Destroyed || corpse.InnerPawn == null) return false;
+            }
             if (corpse.MapHeld == null) return false;
 
             // 【守卫 3】模式环境可用性（缺 DLC 时静默跳过，不报错）
-            if (!IsCorpseRiseModeAvailable(parms, pawn)) return false;
+            if (!IsCorpseRiseModeAvailable(parms, out MutantDef mutantDef)) return false;
 
             bool success = false;
+            using (PerfMonitor.Measure(PerfModule.RiseNative))
             switch (parms.mode)
             {
                 case CorpseRiseMode.Resurrect:
                     {
-                        // 普通原位复活：不留后遗症，核心功能任何环境可用
+                        using var revival = PerfMonitor.MeasurePhases(PerfModule.RiseResurrect, pawn);
                         success = ResurrectionUtility.TryResurrect(pawn, new ResurrectionParams
                         {
                             noLord = true,
@@ -114,31 +126,37 @@ namespace QING_Traits
                     }
                 case CorpseRiseMode.Mutant:
                     {
-                        // 先原位复活，再整体变异为指定变异体
-                        MutantDef mutantDef = string.IsNullOrEmpty(parms.mutantDefName)
-                            ? null
-                            : DefDatabase<MutantDef>.GetNamedSilentFail(parms.mutantDefName);
-                        if (mutantDef == null) return false;
-
-                        success = ResurrectionUtility.TryResurrect(pawn, new ResurrectionParams
-                        {
-                            noLord = true,
-                            removeDiedThoughts = false
-                        });
+                        // 保留变异前复活的原版参数默认值。
+                        using (PerfMonitor.MeasurePhases(PerfModule.RiseResurrect, pawn))
+                            success = ResurrectionUtility.TryResurrect(pawn, new ResurrectionParams
+                            {
+                                noLord = true,
+                                removeDiedThoughts = false
+                            });
 
                         // 变异体会自行处理装备与腐烂度（原版 SetFreshPawnAsMutant 行为）
-                        if (success) MutantUtility.SetFreshPawnAsMutant(pawn, mutantDef);
+                        if (success)
+                        {
+                            using var conversion = PerfMonitor.Measure(PerfModule.RiseMutant);
+                            MutantUtility.SetFreshPawnAsMutant(pawn, mutantDef);
+                        }
                         break;
                     }
                 default:
                     {
                         // 复苏为蹒跚者：走原版 MutantUtility，自带升起动画、音效与特效
                         // 原版 GasUtility 同款防重：已经是蹒跚者/变异体时不动手
-                        if (ModsConfig.AnomalyActive
-                            && !pawn.health.hediffSet.HasHediff(HediffDefOf.Shambler)
-                            && MutantUtility.CanResurrectAsShambler(corpse, parms.ignoreIndoors))
+                        bool eligible;
+                        using (PerfMonitor.Measure(PerfModule.RiseEligibility))
+                            eligible = ModsConfig.AnomalyActive
+                                && !pawn.health.hediffSet.HasHediff(HediffDefOf.Shambler)
+                                && MutantUtility.CanResurrectAsShambler(corpse, parms.ignoreIndoors);
+                        if (eligible)
                         {
-                            Faction shamblerFaction = ResolveCorpseRiseFaction(parms, pawn);
+                            Faction shamblerFaction;
+                            using (PerfMonitor.Measure(PerfModule.RiseFaction))
+                                shamblerFaction = ResolveCorpseRiseFaction(parms, pawn);
+                            using var shambler = PerfMonitor.MeasurePhases(PerfModule.RiseShambler, pawn);
                             MutantUtility.ResurrectAsShambler(pawn, parms.lifespanTicks, shamblerFaction);
                             success = true;
                         }
@@ -146,11 +164,14 @@ namespace QING_Traits
                     }
             }
 
+            using var afterRise = PerfMonitor.Measure(PerfModule.RiseAfter);
             if (!success) return false;
+            PerfMonitor.Add(PerfCounter.RiseSuccess);
 
             // 附加奖励：额外基因（需 Biotech）
             if (!string.IsNullOrEmpty(parms.extraGeneName) && ModsConfig.BiotechActive && pawn.genes != null)
             {
+                using var geneSample = PerfMonitor.Measure(PerfModule.RiseGene);
                 GeneDef geneDef = DefDatabase<GeneDef>.GetNamedSilentFail(parms.extraGeneName);
                 if (geneDef != null) pawn.genes.AddGene(geneDef, true);
             }
@@ -158,21 +179,53 @@ namespace QING_Traits
             // 阵营归属：Shambler 模式已在 ResurrectAsShambler 内部处理，这里只兜底其余模式
             if (parms.mode != CorpseRiseMode.Shambler)
             {
+                using var factionSample = PerfMonitor.Measure(PerfModule.RiseFaction);
                 Faction faction = ResolveCorpseRiseFaction(parms, pawn);
                 if (faction != null && pawn.Faction != faction) pawn.SetFaction(faction);
             }
 
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-                LogUtil.Message($"[CorpseRise] {pawn.LabelShort} 已按 {parms.mode} 模式复苏");
+            // 复活特效：奖励配置了 EffecterDef 才播放（命不该绝配置了 QING_Effecter_CorpseRise）
+            if (!string.IsNullOrEmpty(parms.effecterDefName))
+            {
+                PlayCorpseRiseEffect(pawn, parms.effecterDefName);
+            }
 
             return true;
+        }
+
+        /// <summary>复活特效的维持时长（tick）</summary>
+        private const int CorpseRiseEffectTicks = 180;
+
+        /// <summary>
+        /// 在复活后的角色位置播放一次可见特效。EffecterDef 缺失时静默跳过，不阻断复活流程。
+        /// </summary>
+        private static void PlayCorpseRiseEffect(Pawn pawn, string effecterDefName)
+        {
+            if (pawn == null || string.IsNullOrEmpty(effecterDefName)) return;
+
+            Map map = pawn.MapHeld ?? pawn.Map;
+            if (map == null) return;
+
+            EffecterDef effecterDef = DefDatabase<EffecterDef>.GetNamedSilentFail(effecterDefName);
+            if (effecterDef == null)
+            {
+                if (Qing_Mod.Settings?.ShowDebugLog == true)
+                    LogUtil.Message($"[CorpseRise] 复活特效定义缺失: {effecterDefName}");
+                return;
+            }
+
+            Effecter effecter = effecterDef.Spawn();
+            TargetInfo target = new TargetInfo(pawn.PositionHeld, map);
+            effecter.Trigger(target, target);
+            map.effecterMaintainer.AddEffecterToMaintain(effecter, pawn.PositionHeld, CorpseRiseEffectTicks);
         }
 
         /// <summary>
         /// 判断某种复苏模式在当前环境下是否可用（缺 DLC / 缺 Def 时返回 false，由调用方静默跳过）
         /// </summary>
-        private static bool IsCorpseRiseModeAvailable(CorpseRiseParams parms, Pawn pawn)
+        private static bool IsCorpseRiseModeAvailable(CorpseRiseParams parms, out MutantDef mutantDef)
         {
+            mutantDef = null;
             // 强制要求 Anomaly 时统一拦截
             if (parms.requireAnomaly && !ModsConfig.AnomalyActive) return false;
 
@@ -181,9 +234,9 @@ namespace QING_Traits
                 case CorpseRiseMode.Resurrect:
                     return true;                        // 核心功能，任何环境可用
                 case CorpseRiseMode.Mutant:
-                    if (!ModsConfig.AnomalyActive) return false;
-                    return !string.IsNullOrEmpty(parms.mutantDefName)
-                           && DefDatabase<MutantDef>.GetNamedSilentFail(parms.mutantDefName) != null;
+                    if (!ModsConfig.AnomalyActive || string.IsNullOrEmpty(parms.mutantDefName)) return false;
+                    mutantDef = DefDatabase<MutantDef>.GetNamedSilentFail(parms.mutantDefName);
+                    return mutantDef != null;
                 default:
                     return ModsConfig.AnomalyActive;    // Shambler 模式依赖 Anomaly
             }
@@ -216,6 +269,8 @@ namespace QING_Traits
             }
         }
 
+        [ThreadStatic] private static List<Faction> spareHostileFactions;
+
         /// <summary>
         /// 随机挑一个与参照阵营敌对的派系（用于「分裂为敌对阵营的老鼠」这类配置）
         /// </summary>
@@ -224,17 +279,27 @@ namespace QING_Traits
             Faction reference = against ?? Faction.OfPlayer;
             if (reference == null || Find.FactionManager == null) return null;
 
-            List<Faction> candidates = [];
-            foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
+            // 借出即摘下，HostileTo 或随机选择重入时另取缓冲。保持候选顺序与随机调用完全一致。
+            var candidates = spareHostileFactions ?? [];
+            spareHostileFactions = null;
+            try
             {
-                if (faction == null || faction.IsPlayer || faction.defeated) continue;
-                if (faction.HostileTo(reference)) candidates.Add(faction);
-            }
+                foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
+                {
+                    if (faction == null || faction.IsPlayer || faction.defeated) continue;
+                    if (faction.HostileTo(reference)) candidates.Add(faction);
+                }
 
-            // 联机兼容：替换 RandomElement，确保两端挑到同一个敌对派系
-            return candidates.Count > 0
-                ? MPSafeRandom.SelectFromList(candidates, seedPawn, "RandomHostileFaction")
-                : null;
+                // 联机兼容：替换 RandomElement，确保两端挑到同一个敌对派系
+                return candidates.Count > 0
+                    ? MPSafeRandom.SelectFromList(candidates, seedPawn, "RandomHostileFaction")
+                    : null;
+            }
+            finally
+            {
+                candidates.Clear();
+                spareHostileFactions = candidates;
+            }
         }
 
         // ==================================================================================
@@ -327,9 +392,6 @@ namespace QING_Traits
             {
                 LordMaker.MakeNewLord(faction, new LordJob_AssaultColony(faction), map, spawnedChildren);
             }
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-                LogUtil.Message($"[Divide] {deadPawn.LabelShort} 死亡分裂出 {spawnedChildren.Count} 个分裂体（阵营 {faction?.Name ?? "无"}）");
         }
 
         /// <summary>

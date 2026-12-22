@@ -502,6 +502,7 @@ namespace QING_Traits
         private static string[] cachedPerfSubLabels;
         private string[,] perfRows;
         private string[] perfCounters;
+        private string[] perfDetails = [];
         private string[,] perfCacheRows;
         private string[] perfCardLabels;
         private readonly string[] perfCards = new string[7];
@@ -564,8 +565,22 @@ namespace QING_Traits
                 perfRows[i + 1, 8] = (PerfMonitor.Bytes(i) / 1024d).ToString("F1");
                 perfRows[i + 1, 9] = (PerfMonitor.SelfBytes(i) / 1024d).ToString("F1");
             }
-            for (int i = 0; i < perfCounters.Length; i++)
+            int start = PerfMonitor.CounterCount;
+            int size = start + (PerfMonitor.CheckerCount == 0 ? 0 : 1 + PerfMonitor.CheckerCount);
+            if (perfCounters.Length != size) perfCounters = new string[size];
+            for (int i = 0; i < start; i++)
                 perfCounters[i] = $"{PerfMonitor.CounterLabel(i)}:  {PerfMonitor.Value(i)}";
+            if (PerfMonitor.CheckerCount > 0)
+            {
+                perfCounters[start] = "QING_Perf_CheckerLegend".Translate().ToString();
+                for (int i = 0; i < PerfMonitor.CheckerCount; i++)
+                    perfCounters[start + 1 + i] = PerfMonitor.CheckerLine(i, false);
+            }
+
+            PerfMonitor.PrepareDetails();
+            if (perfDetails.Length != PerfMonitor.DetailCount) perfDetails = new string[PerfMonitor.DetailCount];
+            for (int i = 0; i < perfDetails.Length; i++)
+                perfDetails[i] = PerfMonitor.DetailLine(i).Replace("\t", "   /   ");
 
             PerfMonitor.RefreshCacheStats();
             var caches = CacheSystem.CacheRegistry.RegisteredCaches;
@@ -704,7 +719,7 @@ namespace QING_Traits
                     minWidth = 1040f;
                     break;
                 case PerfSubCounters:
-                    height = 46f + counterRows * rowH + 48f;
+                    height = 46f + (counterRows + perfDetails.Length) * rowH + 48f;
                     minWidth = 420f;
                     break;
                 case PerfSubCaches:
@@ -789,6 +804,13 @@ namespace QING_Traits
                             Widgets.DrawBoxSolid(new Rect(0f, y, view.width, rowH), QingTheme.PanelBgAlt);
                         QingUI.Label(new Rect(4f + (i % 2) * view.width / 2f, y,
                             view.width / 2f - 8f, rowH), perfCounters[i], QingTheme.TextMain, GameFont.Tiny, TextAnchor.MiddleLeft);
+                    }
+                    for (int i = 0; i < perfDetails.Length; i++)
+                    {
+                        float y = 52f + (counterRows + i) * rowH;
+                        if (y + rowH < scrollPosition.y || y > scrollPosition.y + viewport.height) continue;
+                        QingUI.Label(new Rect(4f, y, view.width - 8f, rowH), perfDetails[i],
+                            QingTheme.TextMain, GameFont.Tiny, TextAnchor.MiddleLeft);
                     }
                 }
                 else

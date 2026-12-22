@@ -33,6 +33,7 @@
 		<conflictingTraits>
 			<!--冲突-->
 			<li>QING_XXKS</li>
+			<li>QING_JYZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">

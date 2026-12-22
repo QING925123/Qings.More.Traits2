@@ -147,6 +147,13 @@ namespace QING_Traits
 		/// <summary>
 		/// 更新单个地图的情绪辐振状态
 		/// </summary>
+        internal void Invalidate(Map map)
+        {
+            if (map == null) return;
+            lastQXFZListRefreshTicks.Remove(map);
+            UpdateQXFZState(map);
+        }
+
 		private void UpdateQXFZState(Map map)
 		{
 			if (map == null) return;
@@ -159,7 +166,9 @@ namespace QING_Traits
 
 			if (qxfzPawns == null || qxfzPawns.Count == 0)
 			{
-				qxfzStates[map] = new QXFZState(-1, "", GenTicks.TicksAbs);
+				if (qxfzStates.TryGetValue(map, out var empty) && empty != null && empty.stage == -1 && empty.pawnName == "")
+					empty.lastUpdateTick = GenTicks.TicksAbs;
+				else qxfzStates[map] = new QXFZState(-1, "", GenTicks.TicksAbs);
 				return;
 			}
 
@@ -223,7 +232,8 @@ namespace QING_Traits
 		{
 			if (map?.mapPawns == null) return null;
 
-			List<Pawn> qxfzPawns = [];
+			if (!cachedQXFZPawns.TryGetValue(map, out var qxfzPawns) || qxfzPawns == null) qxfzPawns = [];
+			else qxfzPawns.Clear();
 			var freeColonists = map.mapPawns.FreeColonistsSpawned;
 			
 			if (freeColonists == null)
@@ -242,7 +252,7 @@ namespace QING_Traits
 				var traits = p.story.traits.allTraits;
 				for (int t = 0; t < traits.Count; t++)
 				{
-					if (traits[t]?.def?.defName == "QING_QXFZ")
+					if (traits[t] is { Suppressed: false } trait && trait.def?.defName == "QING_QXFZ")
 					{
 						qxfzPawns.Add(p);
 						break;

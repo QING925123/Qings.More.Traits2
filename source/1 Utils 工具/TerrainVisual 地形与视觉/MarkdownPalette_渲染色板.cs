@@ -129,5 +129,38 @@ namespace QING_Traits
             TableBorder = new Color(0.42f, 0.33f, 0.20f, 0.80f),
             HorizontalRule = new Color(0.42f, 0.33f, 0.20f, 0.60f),
         };
+
+        /// <summary>
+        /// 科技配色：冷青主调，与 <see cref="QingTheme"/> 的 AccentCyan 系逐值对齐。
+        /// 只由公告板（<see cref="Window_NoticeBoard"/>）通过 Scope 激活。
+        ///
+        /// 与 Vanilla 的差别不只是「换个色」：
+        ///   · 标题坡度从 H1 到 H6 是单调变暗的连续色阶，而不是冷暖混排；
+        ///   · 表格底色带一点青，与面板底色同源，贴上去不会有「补丁块」感；
+        ///   · 代码块底色比面板更深，靠明度差分层，不靠边框。
+        /// </summary>
+        public static readonly MarkdownPalette Tech = new()
+        {
+            Header1 = new Color(0.55f, 0.88f, 1.00f),
+            Header2 = new Color(0.46f, 0.80f, 0.96f),
+            Header3 = new Color(0.80f, 0.90f, 0.96f),
+            Header4 = new Color(0.72f, 0.82f, 0.90f),
+            Header5 = new Color(0.64f, 0.73f, 0.82f),
+            Header6 = new Color(0.56f, 0.64f, 0.72f),
+            BlockquoteBar = new Color(0.40f, 0.80f, 1.00f, 0.75f),
+            BulletDot = new Color(0.40f, 0.80f, 1.00f, 0.90f),
+            BulletDotAlt = new Color(0.40f, 0.80f, 1.00f, 0.50f),
+            OrderedNumber = new Color(0.62f, 0.72f, 0.82f),
+            CheckboxBorder = new Color(0.45f, 0.62f, 0.72f),
+            CheckboxCheck = new Color(0.55f, 0.88f, 0.55f),
+            CodeBlockBg = new Color(0.035f, 0.048f, 0.062f, 0.95f),
+            CodeBlockLang = new Color(0.40f, 0.80f, 1.00f, 0.80f),
+            CodeBlockText = new Color(0.78f, 0.85f, 0.90f),
+            InlineCode = new Color(0.72f, 0.88f, 0.98f),
+            TableBg = new Color(0.060f, 0.078f, 0.098f, 0.90f),
+            TableHeaderBg = new Color(0.10f, 0.16f, 0.21f, 0.95f),
+            TableBorder = new Color(0.25f, 0.55f, 0.65f, 0.55f),
+            HorizontalRule = new Color(0.25f, 0.55f, 0.65f, 0.45f),
+        };
     }
 }

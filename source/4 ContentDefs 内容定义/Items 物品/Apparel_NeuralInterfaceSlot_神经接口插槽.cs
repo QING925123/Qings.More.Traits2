@@ -506,11 +506,6 @@ namespace QING_Traits
             {
                 // 特性本来就有 → 这条腰带"没有亲自加过" → 标记 false，增强模式下脱下时不动他
                 this.traitWasAddedByThisSlot = false;
-
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 已有特性 {this.traitDef.defName}，跳过应用（来源标记 = false）");
-                }
                 return;
             }
 
@@ -523,10 +518,6 @@ namespace QING_Traits
                     {
                         // 冲突无法应用 → 同样没加成功 → 标记 false
                         this.traitWasAddedByThisSlot = false;
-                        if (Qing_Mod.Settings.ShowDebugLog)
-                        {
-                            LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 有冲突特性 {conflictingDef.defName}，跳过应用");
-                        }
                         return;
                     }
                 }
@@ -583,11 +574,6 @@ namespace QING_Traits
             // ============ 应用成功 → 更新来源标记 ============
             // 应用之前没有（hadTraitBefore=false），现在有了 → 这条腰带亲自加的 → true
             this.traitWasAddedByThisSlot = !hadTraitBefore;
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 获得了特性 {newTrait.LabelCap}（来源标记 = {this.traitWasAddedByThisSlot}）");
-            }
         }
 
         /// <summary>
@@ -612,10 +598,6 @@ namespace QING_Traits
             {
                 if (!this.traitWasAddedByThisSlot)
                 {
-                    if (Qing_Mod.Settings.ShowDebugLog)
-                    {
-                        LogUtil.Message($"[神经接口插槽·增强模式] {targetPawn.LabelShort} 的特性 {this.traitDef.defName} 不是本条腰带赋予的（标记=false），跳过移除");
-                    }
                     // 保险：不管标记，再检查一次"原来就有"（防御性判断，应对脏数据或极端情况）
                     // 我们无法再知道"原来就有没有"，所以直接信任来源标记即可
                     return;
@@ -626,10 +608,6 @@ namespace QING_Traits
             // 检查是否有该特性
             if (!targetPawn.story.traits.HasTrait(this.traitDef))
             {
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[神经接口插槽] {targetPawn.LabelShort} 没有特性 {this.traitDef.defName}，跳过移除");
-                }
                 return;
             }
 
@@ -668,12 +646,6 @@ namespace QING_Traits
 
             // 成功移除 → 把"我加过的"标记重置回 false
             this.traitWasAddedByThisSlot = false;
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                string mode = IsEnhancedTechUnlocked ? "增强模式" : "原始模式";
-                LogUtil.Message($"[神经接口插槽·{mode}] {targetPawn.LabelShort} 移除了特性 {traitToRemove.LabelCap}");
-            }
         }
 
         /// <summary>
@@ -728,10 +700,6 @@ namespace QING_Traits
         /// </summary>
         public void OnWorn(Pawn wearer)
         {
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[神经接口插槽] {wearer.LabelShort} 穿上了装备");
-            }
 
             // 如果已搭载特性，立即应用（会更新来源标记 traitWasAddedByThisSlot）
             if (!this.IsEmpty)
@@ -745,10 +713,6 @@ namespace QING_Traits
         /// </summary>
         public void OnDropped(Pawn wearer)
         {
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[神经接口插槽] {wearer.LabelShort} 脱下了装备");
-            }
 
             // 如果已搭载特性，移除特性（传递 wearer 参数，因为 this.Wearer 此时已经为 null）
             // 【增强模式】RemoveTraitFromWearer 内部会根据 traitWasAddedByThisSlot 判断是否真的删

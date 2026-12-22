@@ -23,6 +23,7 @@ namespace QING_Traits
     {
         /// <summary>排队中的落雷任务。完成即移除，正常状态下长度通常 &lt; 10。</summary>
         private List<BoltStrikeTask> tasks = [];
+        internal bool HasTasks => tasks.Count != 0;
 
         #region 构造
 

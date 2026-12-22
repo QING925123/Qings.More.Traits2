@@ -103,6 +103,7 @@
 		<conflictingTraits>
 			<li>QING_YRFC</li>
 			<li>QING_XCSR</li>
+			<li>QING_TTYM</li>
 		</conflictingTraits>
 	</TraitDef>
 

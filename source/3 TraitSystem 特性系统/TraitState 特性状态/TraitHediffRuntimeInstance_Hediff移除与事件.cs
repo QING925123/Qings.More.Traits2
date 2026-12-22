@@ -8,52 +8,25 @@ namespace QING_Traits
     {
         #region 健康状态移除
 
-        /// <summary>
-        /// 宽松模式移除健康状态（用于存档校验清理）
-        /// 不检查来源标记(HediffComp_TraitSource)，直接按defName移除所有匹配的状态
-        ///
-        /// 使用原因：旧存档中的共鸣/依赖类健康状态可能是在添加来源标记功能之前产生的，
-        /// 或者来源信息在序列化过程中丢失(sourcePawn=null)，导致标准移除方法无法匹配
-        /// </summary>
-        private void RemoveHediffFromPawnLoose(Pawn target, HediffDef hediffDef)
+        /// <summary>只释放本来源，无法确认所有权的旧档状态保留。</summary>
+        private bool RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
         {
-            if (target?.health?.hediffSet == null || hediffDef == null) return;
-
-            // 仅命中时分配，保留先收集、后移除的顺序，以免回调改动原集合。
-            List<Hediff>? hediffsToRemove = null;
-
-            foreach (var h in target.SafeGetHediffs())
-            {
-                // 宽松匹配：只检查defName，不检查来源标记
-                if (h.def == hediffDef)
-                {
-                    (hediffsToRemove ??= []).Add(h);
-                }
-            }
-
-            if (hediffsToRemove == null) return;
-            foreach (var h in hediffsToRemove)
-            {
-                target.health.RemoveHediff(h);
-            }
-        }
-
-        private void RemoveHediffFromPawn(Pawn target, HediffDef hediffDef)
-        {
-            if (target?.health?.hediffSet == null || hediffDef == null) return;
+            if (target?.health?.hediffSet == null || hediffDef == null) return false;
 
             List<Hediff>? remove = null;
             foreach (var hediff in target.SafeGetHediffs())
             {
                 if (hediff.def != hediffDef) continue;
-                var source = hediff.TryGetComp<HediffComp_TraitSource>();
+                var source = FindTraitSource(hediff);
                 if (source != null)
                 {
                     if (target == pawn && source.HasSource(pawn, traitDef))
                         hediff.TryGetComp<HediffComp_TraitDraftVisualEffect>()?.Deactivate();
+                    if (!source.HasSource(pawn, traitDef)) continue;
+                    ownedInstances?.Remove(hediff);
                     if (!source.ReleaseSource(pawn, traitDef)) continue;
                 }
-                else if (target != pawn)
+                else
                 {
                     continue;
                 }
@@ -61,9 +34,11 @@ namespace QING_Traits
                 (remove ??= []).Add(hediff);
             }
 
-            if (remove == null) return;
+            if (remove == null) return false;
             foreach (var hediff in remove)
-                target.health.RemoveHediff(hediff);
+                using (PerfMonitor.MeasureRemoval(hediff.def.defName, target))
+                    target.health.RemoveHediff(hediff);
+            return true;
         }
 
         /// <summary>
@@ -145,7 +120,8 @@ namespace QING_Traits
         /// </summary>
         public void NotifyKilled(Pawn victim)
         {
-            if (extension?.hediffApplications == null) return;
+            if (extension?.hediffApplications == null || pawn?.story?.traits?.HasTrait(traitDef) != true)
+                return;
 
             lastKillTicks ??= [];
 

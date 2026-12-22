@@ -34,7 +34,7 @@ namespace QING_Traits
                 bool hasQDTG = false;
                 foreach (Trait trait in worker.story.traits.allTraits)
                 {
-                    if (trait.def == QING_TraitsDefOf.QING_QDTG)
+                    if (trait is { Suppressed: false } && trait.def == QING_TraitsDefOf.QING_QDTG)
                     {
                         hasQDTG = true;
                         break;

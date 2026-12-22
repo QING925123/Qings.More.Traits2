@@ -392,6 +392,8 @@
 						<corpseRiseDelayTicks>120</corpseRiseDelayTicks>
 						<!-- 复活后保持原阵营 -->
 						<corpseRiseFaction>TraitHolder</corpseRiseFaction>
+						<!-- 复活瞬间的可见特效 -->
+						<corpseRiseEffecterDefName>QING_Effecter_CorpseRise</corpseRiseEffecterDefName>
 					</li>
 				</rewards>
 				<!-- 触发一次后移除本状态：复活只有一次机会，避免无限复活 -->

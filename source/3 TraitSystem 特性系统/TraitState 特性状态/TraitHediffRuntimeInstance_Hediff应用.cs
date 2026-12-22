@@ -22,64 +22,78 @@ namespace QING_Traits
         // 范围扫描已完成阵营、年龄、距离等判断。只有实际挂载或认领成功才记录目标。
         private bool ApplyValidated(Pawn target, HediffApplicationConfig config, Hediff existing)
         {
-            using var sample = PerfMonitor.Measure(PerfModule.HediffApply);
+            using var sample = PerfMonitor.MeasureApply(config.hediffDef.defName);
             if (target.health?.hediffSet == null) return false;
             if (existing != null)
             {
-                if (config.IsRadiusEffect && existing is HediffWithComps shared)
+                // 不以同名作为所有权证明。已有原版或第三方状态仅满足条件，不接管生命周期。
+                var source = FindTraitSource(existing);
+                if (source == null || source.sourcePawn == null)
                 {
-                    AttachSource(shared, target, config);
-                    return true;
-                }
-
-                var source = existing.TryGetComp<HediffComp_TraitSource>();
-                if (source?.sourcePawn is { Dead: false, Destroyed: false } ||
-                    (source == null && IsSelfManagedHediff(config.hediffDef)))
+                    PerfMonitor.Add(PerfCounter.HediffKept);
                     return false;
-
-                target.health.RemoveHediff(existing);
+                }
+                if (!source.HasSource(pawn, traitDef))
+                {
+                    if (existing is HediffWithComps shared) AttachSource(shared, target, config);
+                    else source.AddSource(pawn, traitDef);
+                    RememberOwned(existing);
+                }
+                if (config.IsRadiusEffect) PerfMonitor.Applied(true);
+                else PerfMonitor.Add(PerfCounter.HediffKept);
+                return config.IsRadiusEffect;
             }
 
-            var hediff = HediffMaker.MakeHediff(config.hediffDef, target, GetTargetBodyPart(target, config));
-            if (hediff == null) return false;
+            var part = GetTargetBodyPart(target, config);
+            Hediff hediff;
+            using (PerfMonitor.Measure(PerfModule.HediffMake))
+                hediff = HediffMaker.MakeHediff(config.hediffDef, target, part);
+            if (hediff == null)
+            {
+                PerfMonitor.Add(PerfCounter.HediffMakeFailed);
+                return false;
+            }
 
             if (hediff is HediffWithComps hwc)
             {
-                hwc.comps ??= [];
-
-                // 设置持续时间
-                if (config.durationTicks > 0)
+                bool autoDisappear = config.hediffAutoDisappearTicks > 0 && config.IsRadiusEffect;
+                // 没有 XML 组件时只为实际会附加的来源、消失及视觉组件留空间。
+                hwc.comps ??= new List<HediffComp>(1 + (autoDisappear ? 1 : 0) +
+                    (target == pawn && config.effectRadius > 0f ? 1 : 0));
+                if (autoDisappear || config.durationTicks > 0)
                 {
-                    var disappearsComp = hwc.TryGetComp<HediffComp_Disappears>();
-                    if (disappearsComp != null)
+                    var disappears = hwc.TryGetComp<HediffComp_Disappears>();
+                    if (autoDisappear && disappears == null)
                     {
-                        disappearsComp.ticksToDisappear = config.durationTicks;
+                        disappears = new HediffComp_Disappears { parent = hwc };
+                        hwc.comps.Add(disappears);
                     }
-                }
-
-                // 范围效果自动消失（离开范围后Hediff自动消失）
-                // 当配置了 hediffAutoDisappearTicks > 0 且是范围效果时，确保Hediff有消失组件
-                if (config.hediffAutoDisappearTicks > 0 && config.IsRadiusEffect)
-                {
-                    var disappearsComp = hwc.TryGetComp<HediffComp_Disappears>();
-                    if (disappearsComp == null)
-                    {
-                        // 如果没有现有的消失组件，创建一个新的
-                        disappearsComp = new HediffComp_Disappears { parent = hwc };
-                        hwc.comps.Add(disappearsComp);
-                    }
-                    // 设置消失时间（每次应用时重置）
-                    disappearsComp.ticksToDisappear = config.hediffAutoDisappearTicks;
+                    // 范围自动消失优先；普通持续时间仍只修改已有组件。
+                    if (disappears != null)
+                        disappears.ticksToDisappear = autoDisappear ? config.hediffAutoDisappearTicks : config.durationTicks;
                 }
                 if (!config.IsRadiusEffect)
                     AttachSource(hwc, target, config);
             }
 
-            target.health.AddHediff(hediff);
-            if (!target.health.hediffSet.hediffs.Contains(hediff)) return false;
+            using (Patches.MountLimbEfficiency.Enter(target.health.hediffSet))
+            using (PerfMonitor.MeasureMount(hediff))
+                target.health.AddHediff(hediff);
+            // AddDirect 通常追加到末尾；合并、拒绝、重入追加或重排仍查完整的实时列表。
+            var live = target.health.hediffSet.hediffs;
+            if (live.Count == 0 || (!ReferenceEquals(live[^1], hediff) && !live.Contains(hediff)))
+            {
+                PerfMonitor.Add(PerfCounter.HediffRejected);
+                return false;
+            }
+            PerfMonitor.Applied(false, target.thingIDNumber);
             if (config.IsRadiusEffect && hediff is HediffWithComps added)
                 AttachSource(added, target, config);
             // 检查是否配置了只赋予一次
+            if (hediff is not HediffWithComps)
+                externalSources.GetValue(hediff, static _ => new HediffComp_TraitSource()).AddSource(pawn, traitDef);
+            RememberOwned(hediff);
+
             if (config.applyOnce)
             {
                 appliedOnceHediffs.Add(config.hediffDef);
@@ -90,8 +104,56 @@ namespace QING_Traits
             return true;
         }
 
+        // 外部状态不修改 Def。弱键在原实例被替换后不会继承到同名的新状态上。
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Hediff, HediffComp_TraitSource> externalSources = new();
+        private List<Hediff> ownedInstances;
+
+        internal static HediffComp_TraitSource FindTraitSource(Hediff h) =>
+            h.TryGetComp<HediffComp_TraitSource>() ?? (externalSources.TryGetValue(h, out var source) ? source : null);
+
+        private int nextOwnedPrune;
+        private void RememberOwned(Hediff h)
+        {
+            // 仅在新实例或新增来源时调用。限频清除被外部移除的引用，避免范围挂载时逐个全查。
+            ownedInstances ??= new List<Hediff>(h.pawn == pawn ? 1 : 4);
+            int now = GenTicks.TicksGame;
+            if (now >= nextOwnedPrune)
+            {
+                ownedInstances.RemoveAll(static old => old?.pawn?.health?.hediffSet?.hediffs.Contains(old) != true);
+                nextOwnedPrune = now + 600;
+            }
+            ownedInstances.Add(h);
+        }
+
+        private void ExposeOwned()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving)
+                ownedInstances?.RemoveAll(h => h?.pawn?.health?.hediffSet?.hediffs.Contains(h) != true ||
+                    FindTraitSource(h)?.HasSource(pawn, traitDef) != true);
+            if (Scribe.mode == LoadSaveMode.Saving && ownedInstances is not { Count: > 0 }) return;
+            Scribe_Collections.Look(ref ownedInstances, "qingOwnedInstances", LookMode.Reference);
+            if (Scribe.mode != LoadSaveMode.PostLoadInit || ownedInstances == null || pawn == null || traitDef == null) return;
+            foreach (var h in ownedInstances)
+            {
+                if (h?.pawn?.health?.hediffSet?.hediffs.Contains(h) != true) continue;
+                var source = FindTraitSource(h);
+                if (source == null && h is HediffWithComps comps)
+                {
+                    comps.comps ??= [];
+                    source = new HediffComp_TraitSource { parent = comps };
+                    comps.comps.Add(source);
+                }
+                source ??= externalSources.GetValue(h, static _ => new HediffComp_TraitSource());
+                source.AddSource(pawn, traitDef);
+                if (extension?.hediffApplications != null)
+                    foreach (var cfg in extension.hediffApplications)
+                        if (cfg?.hediffDef == h.def && cfg.IsRadiusEffect) GetAffectedPawnsSet(h.def).Add(h.pawn);
+            }
+        }
+
         private void AttachSource(HediffWithComps hediff, Pawn target, HediffApplicationConfig config)
         {
+            using var sample = PerfMonitor.Measure(PerfModule.HediffSource);
             hediff.comps ??= [];
             var source = hediff.TryGetComp<HediffComp_TraitSource>();
             if (source == null)
@@ -103,6 +165,7 @@ namespace QING_Traits
 
             // 动态组件不会由原版 InitializeComps 恢复。读档重扫时也要给实际施放者补回视觉组件。
             if (target != pawn || config.effectRadius <= 0f) return;
+            using var visualSample = PerfMonitor.Measure(PerfModule.HediffVisual);
             var visual = hediff.TryGetComp<HediffComp_TraitDraftVisualEffect>();
             if (visual == null)
             {
@@ -145,15 +208,24 @@ namespace QING_Traits
             }
 
             // 显示消息
+            using var notice = PerfMonitor.Measure(PerfModule.HediffNotice);
             Messages.Message(config.customHediffAddedMessage.Translate(target.Named("PAWN")), target, MessageTypeDefOf.NeutralEvent);
         }
 
         private HashSet<Pawn> candidateBuffer;
+        private List<Pawn> radiusBuffer;
 
         private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false, bool isForced = false)
         {
             Map map = pawn.Map;
             if (map == null) return;
+
+            if (config.onlyGiveToSlaves && map.mapPawns.SlavesOfColonySpawned.Count == 0)
+            {
+                if (affectedPawns.TryGetValue(config.hediffDef, out var previous) && previous is { Count: > 0 })
+                    RemoveAllHediffsForApplication(config);
+                return;
+            }
 
             using var sample = PerfMonitor.Measure(PerfModule.Radius);
             IReadOnlyList<Pawn> candidates = map.mapPawns.AllPawnsSpawned;
@@ -166,6 +238,15 @@ namespace QING_Traits
             else if (config.onlyGiveToSlaves)
             {
                 candidates = map.mapPawns.SlavesOfColonySpawned;
+            }
+            List<Pawn> subset = null;
+            if (!config.affectWholeMap && !config.onlyOwnedMechanoids && !config.onlyGiveToSlaves &&
+                candidates.Count >= 128 && config.effectRadius >= 0 && config.effectRadius <= 512)
+            {
+                subset = radiusBuffer ?? new List<Pawn>();
+                radiusBuffer = null;
+                RadiusGrid.Collect(map, candidates, pawn.Position, config.effectRadius, subset);
+                candidates = subset;
             }
             PerfMonitor.Add(PerfCounter.RadiusCandidates, candidates.Count);
 
@@ -186,7 +267,7 @@ namespace QING_Traits
 
                     // 状态可能被外部移除后由另一施放者重建，此时旧集合仍含目标，须重新认领。
                     var existing = target.SafeGetFirstHediffOfDef(config.hediffDef);
-                    if (existing == null || existing.TryGetComp<HediffComp_TraitSource>()?.HasSource(pawn, traitDef) != true)
+                    if (existing == null || FindTraitSource(existing)?.HasSource(pawn, traitDef) != true)
                     {
                         if (!ApplyValidated(target, config, existing)) continue;
                     }
@@ -204,6 +285,7 @@ namespace QING_Traits
             {
                 valid.Clear();
                 candidateBuffer = valid;
+                if (subset != null) { subset.Clear(); radiusBuffer = subset; }
             }
         }
 
@@ -236,5 +318,137 @@ namespace QING_Traits
         }
 
         #endregion
+    }
+
+    // 地图内共享一刻的粗筛快照。只存序号和坐标，结果按原名单顺序提交。
+    internal sealed class RadiusGrid
+    {
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map, RadiusGrid> grids = new();
+        private int tick = -1, count, revision;
+        private int[] heads = [], next = [], bucket = [];
+        private int width, height;
+        private bool hasLarge;
+        private readonly List<int> hits = new();
+        private readonly Distances math = new();
+        private static bool jobsDisabled;
+
+        private sealed class Distances
+        {
+            internal int[] x = [], z = [];
+            internal float[] squared = [];
+            internal int cx, cz;
+            internal void Compute(int i)
+            {
+                float dx = x[i] - cx, dz = z[i] - cz;
+                squared[i] = dx * dx + dz * dz;
+            }
+        }
+
+        internal static bool Collect(Map map, IReadOnlyList<Pawn> list, IntVec3 center, float radius, List<Pawn> output, bool requireSingleCell = false)
+        {
+            using var sample = PerfMonitor.Measure(PerfModule.RadiusGrid);
+            var g = grids.GetValue(map, static _ => new RadiusGrid());
+            if (g.tick != GenTicks.TicksGame || g.count != list.Count || g.revision != MapTraitCache.RosterRevision || !g.SameBuckets(list))
+                g.Build(map, list);
+            else PerfMonitor.Add(PerfCounter.GridReuse);
+            if (requireSingleCell && g.hasLarge) return false;
+            g.Query(list, center, radius, output);
+            return true;
+        }
+
+        // 同刻传送、换位或名单重排不一定触发成员变更。只核对格区，不保留 Pawn 引用。
+        private bool SameBuckets(IReadOnlyList<Pawn> list)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var target = list[i];
+                if (target == null) return false;
+                var size = target.def.size;
+                if (!hasLarge && (size.x > 1 || size.z > 1)) return false;
+                var pos = target.Position;
+                if (bucket[i] != (pos.x >> 4) + (pos.z >> 4) * width) return false;
+            }
+            return true;
+        }
+
+        private void Build(Map map, IReadOnlyList<Pawn> list)
+        {
+            hasLarge = false;
+            width = (map.Size.x + 15) >> 4;
+            height = (map.Size.z + 15) >> 4;
+            if (heads.Length != width * height) heads = new int[width * height];
+            System.Array.Fill(heads, -1);
+            if (next.Length < list.Count) next = new int[System.Math.Max(list.Count, next.Length * 2)];
+            if (bucket.Length < list.Count) bucket = new int[next.Length];
+            for (int i = 0; i < list.Count; i++)
+            {
+                bucket[i] = -1;
+                var target = list[i];
+                if (target == null) continue;
+                var size = target.def.size;
+                if (size.x > 1 || size.z > 1) hasLarge = true;
+                var pos = target.Position;
+                int x = pos.x >> 4, z = pos.z >> 4;
+                if ((uint)x >= width || (uint)z >= height) continue;
+                int cell = x + z * width;
+                bucket[i] = cell;
+                next[i] = heads[cell];
+                heads[cell] = i;
+            }
+            count = list.Count;
+            revision = MapTraitCache.RosterRevision;
+            tick = GenTicks.TicksGame;
+            PerfMonitor.Add(PerfCounter.GridBuild);
+        }
+
+        private void Query(IReadOnlyList<Pawn> list, IntVec3 center, float radius, List<Pawn> output)
+        {
+            int r = (int)System.Math.Ceiling(radius);
+            int left = System.Math.Max(0, (center.x - r) >> 4), right = System.Math.Min(width - 1, (center.x + r) >> 4);
+            int top = System.Math.Max(0, (center.z - r) >> 4), bottom = System.Math.Min(height - 1, (center.z + r) >> 4);
+            hits.Clear();
+            bool all = (right-left+1) * (bottom-top+1) * 2 >= heads.Length;
+            if (!all)
+            {
+                for (int z = top; z <= bottom; z++)
+                    for (int x = left; x <= right; x++)
+                        for (int i = heads[z * width + x]; i >= 0; i = next[i]) hits.Add(i);
+                hits.Sort();
+            }
+            int n = all ? list.Count : hits.Count;
+            bool parallel = n >= 4096 && !jobsDisabled;
+            if (parallel)
+            {
+                using var timer = PerfMonitor.Measure(PerfModule.DistanceJob);
+                if (math.x.Length < n)
+                {
+                    math.x = new int[n * 2];
+                    math.z = new int[n * 2];
+                    math.squared = new float[n * 2];
+                }
+                math.cx = center.x;
+                math.cz = center.z;
+                for (int i = 0; i < n; i++)
+                {
+                    var pos = list[all ? i : hits[i]]?.Position ?? center;
+                    math.x[i] = pos.x;
+                    math.z[i] = pos.z;
+                }
+                try
+                {
+                    Waylith.Jobs.WaylithJobRuntime.For(0, n, math.Compute, 512);
+                    PerfMonitor.Add(PerfCounter.JobPoints, n);
+                }
+                catch (System.Exception ex)
+                {
+                    parallel = false;
+                    jobsDisabled = true;
+                    Log.Warning("[QING] Distance jobs disabled: " + ex.Message);
+                }
+            }
+            for (int i = 0; i < n; i++)
+                if (!parallel || math.squared[i] <= radius * radius)
+                    output.Add(list[all ? i : hits[i]]);
+        }
     }
 }

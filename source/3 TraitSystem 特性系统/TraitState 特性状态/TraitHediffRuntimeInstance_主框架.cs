@@ -104,10 +104,41 @@ namespace QING_Traits
         }
 
         private int savedPawnId = -1;
+
+        // 旧档可能只剩特性实例，角色实体已被游戏清理。只在解析这一项可选引用时
+        // 查询原版已注册的完整目录（包括离图角色）。目录结构改变时仍走原版。
+        private static class PawnReferences
+        {
+            private const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            private static readonly FieldInfo Directory = typeof(CrossRefHandler).GetField("loadedObjectDirectory", Flags);
+            private static readonly FieldInfo ByName = typeof(LoadedObjectDirectory).GetField("allObjectsByLoadID", Flags);
+            private static readonly FieldInfo ByNumber = typeof(LoadedObjectDirectory).GetField("allThingsByThingID", Flags);
+
+            internal static bool TryRead(CrossRefHandler refs, IExposable parent, string path, int savedId, out Pawn result)
+            {
+                result = null;
+                if (Directory?.GetValue(refs) is not LoadedObjectDirectory directory ||
+                    ByName?.GetValue(directory) is not Dictionary<string, ILoadReferenceable> objects ||
+                    ByNumber?.GetValue(directory) is not Dictionary<int, ILoadReferenceable> things)
+                    return false;
+
+                // 与 TakeResolvedRef 一样只消费一次。仅忽略双 ID 一致且两张表都缺失的残留项。
+                string id = refs.loadIDs.Take<Pawn>(path, parent);
+                if (savedId >= 0 && id != null && id.StartsWith("Thing_", StringComparison.Ordinal) &&
+                    !objects.ContainsKey(id) && Thing.IDNumberFromThingID(id) == savedId && !things.ContainsKey(savedId))
+                    return true;
+
+                result = directory.ObjectWithLoadID<Pawn>(id);
+                return true;
+            }
+        }
+
         public void ExposeData()
         {
-            // 旧格式：直接引用Pawn（保持向后兼容）
-            Scribe_References.Look(ref pawn, "pawn");
+            if (Scribe.mode != LoadSaveMode.ResolvingCrossRefs ||
+                !PawnReferences.TryRead(Scribe.loader.crossRefs, Scribe.loader.curParent,
+                    Scribe.loader.curPathRelToParent + "/pawn", savedPawnId, out pawn))
+                Scribe_References.Look(ref pawn, "pawn");
 
             // LoadingVars 与 PostLoadInit 是两次调用，回退 ID 必须跨阶段保留。
             if (Scribe.mode == LoadSaveMode.Saving)
@@ -143,6 +174,7 @@ namespace QING_Traits
                 lastCheckTicks ??= [];
                 hasShownMessage ??= [];
             }
+            ExposeOwned();
         }
 
         /// <summary>
@@ -209,9 +241,28 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return;
 
-            // ✅ 全局离图冻结：角色不在任何地图上时，挂载 / 刷新 / 移除全部冻结
-            //    回图后由 SpawnSetup → RegisterSinglePawn → Tick(true) 立即恢复
-            //    注：HediffComp 的周期逻辑本就依赖原版 Pawn.Tick()，离图时天然不执行
+            // 奴隶主仅管理本地图玩家奴隶。阵营变更时释放已经登记的来源。
+            if (traitDef?.defName == "QING_NLZ" &&
+                (!pawn.Spawned || !pawn.IsFreeColonist || pawn.Faction != Faction.OfPlayer))
+            {
+                PerfMonitor.Add(PerfCounter.IneligibleMaster);
+                if (affectedPawns != null)
+                    foreach (var entry in extension.hediffApplications)
+                        if (entry?.hediffDef != null && affectedPawns.TryGetValue(entry.hediffDef, out var targets)
+                            && targets is { Count: > 0 }) RemoveAllHediffsForApplication(entry);
+                return;
+            }
+
+            if (pawn.story?.traits?.HasTrait(traitDef) != true)
+            {
+                foreach (var config in extension.hediffApplications)
+                {
+                    if (config?.hediffDef != null && !config.applyOnce)
+                        RemoveAllHediffsForApplication(config);
+                }
+                return;
+            }
+
             if (!pawn.IsMountActive()) return;
 
             if (!isForced)

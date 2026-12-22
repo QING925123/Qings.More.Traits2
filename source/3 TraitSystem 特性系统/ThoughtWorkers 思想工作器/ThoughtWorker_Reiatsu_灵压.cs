@@ -25,6 +25,7 @@ namespace QING_Traits
         internal static void Invalidate(Map map)
         {
             if (map == null) return;
+            emptyMap.Clear();
             if (indices.TryGetValue(map, out var index))
             {
                 index.Dirty = true;
@@ -32,11 +33,12 @@ namespace QING_Traits
             }
         }
 
+        private static TraitDef reiatsuDef;
+
         private static List<Pawn> GetCandidates(Map map)
         {
             using var sample = PerfMonitor.Measure(PerfModule.ReiatsuIndex);
             var index = indices.GetValue(map, static _ => new MapIndex());
-            var pawns = map.mapPawns.AllPawnsSpawned;
             int tick = GenTicks.TicksGame;
             // 正常由特性/生成事件立即标脏；60t 到期兜底其他模组绕过事件系统的修改。
             if (!index.Dirty && index.Tick >= 0 && tick >= index.Tick && tick - index.Tick < CacheIntervalTicks)
@@ -45,6 +47,7 @@ namespace QING_Traits
                 return index.Candidates;
             }
 
+            var pawns = map.mapPawns.AllPawnsSpawned;
             index.Dirty = false;
             index.Candidates.Clear();
             for (int i = 0; i < pawns.Count; i++)
@@ -57,18 +60,24 @@ namespace QING_Traits
                 // 避免同一刻解除抑制后因不在索引中而漏判；同一角色最多加入一次。
                 for (int t = 0; t < traits.Count; t++)
                 {
-                    if (traits[t]?.def?.defName != TraitName) continue;
+                    if (traits[t] is not { } trait || trait.def?.defName != TraitName) continue;
+                    reiatsuDef = trait.def;
                     index.Candidates.Add(other);
                     break;
                 }
             }
             index.Tick = tick;
+            if (index.Candidates.Count == 0) emptyMap.Remember(map, tick, MapTraitCache.RosterRevision);
             PerfMonitor.Add(PerfCounter.ReiatsuRebuilds);
             return index.Candidates;
         }
 
+        private static MapTraitCache.EmptyMap emptyMap;
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
+            // 灵压增删由 Invalidate 显式唤醒，其他特性变动无需反复访问弱键表。
+            if (emptyMap.Skip(p?.Map, MapTraitCache.RosterRevision)) return ThoughtState.Inactive;
             using var sample = QING_Traits.PerfMonitor.Measure(QING_Traits.PerfModule.Reiatsu);
             if (p == null || !p.Spawned || p.Dead || p.needs?.mood == null)
                 return ThoughtState.Inactive;
@@ -79,13 +88,18 @@ namespace QING_Traits
             int enemyReiatsuCount = 0;
             int allyReiatsuCount = 0;
             var candidates = GetCandidates(map);
+            if (candidates.Count == 0)
+            {
+                PerfMonitor.Add(PerfCounter.AbsentTrait);
+                return ThoughtState.Inactive;
+            }
             int visited = 0;
             for (; visited < candidates.Count; visited++)
             {
                 var other = candidates[visited];
                 // 离图、死亡、特性有效性和双向敌对关系均实时判断，不缓存思想结果。
                 if (other == null || other == p || other.Dead || !other.Spawned || other.Map != map ||
-                    !QING_TraitCache.HasTrait(other, TraitName)) continue;
+                    other.story?.traits?.HasTrait(reiatsuDef) != true) continue;
 
                 if (other.HostileTo(p))
                     enemyReiatsuCount++;

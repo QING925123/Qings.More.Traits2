@@ -232,7 +232,7 @@ namespace QING_Traits
 
             // 使用菜单区域包裹UI显示设置
             // 高度 = 8 行开关 × (RowH + GapS) + 段尾 GapM + 上下内边距 20
-            // （说明小字已撤除，比原来少 40）
+            // （说明小字已撤除，比原来少 40；阅历排除开关已挪到「通用 → 年龄分段特性设置」）
             Rect uiSettingsRect = NextBlock(listing, 380f);
             QingUI.Panel(uiSettingsRect);
             Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
@@ -325,19 +325,6 @@ namespace QING_Traits
                 "QING_Settings_UI_ShowTraitPoolTags".Translate(), ref Settings.ShowTraitPoolTags,
                 "QING_Settings_UI_ShowTraitPoolTags_Tooltip");
             if (Settings.ShowTraitPoolTags != showTraitPoolTags)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 7.6 儿童成长时刻排除「阅历」标签特性
-            // 原版成长时刻的候选权重取 TraitDef 自身 commonality，不认本 Mod 的刷新率设置，
-            // 所以「需要人生履历才成立」的特性会随机长到小孩身上。开这个就按标签剔掉。
-            bool excludeExperience = Settings.ExcludeExperienceTraitsFromGrowth;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ExcludeExperienceTraits".Translate(), ref Settings.ExcludeExperienceTraitsFromGrowth,
-                "QING_Settings_UI_ExcludeExperienceTraits_Tooltip");
-            if (Settings.ExcludeExperienceTraitsFromGrowth != excludeExperience)
             {
                 WriteSettings();
             }

@@ -100,6 +100,35 @@ namespace QING_Traits.PatchSystem.Trait
             );
         }
 
+        [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.RecalculateSuppression))]
+        [QingPatchOwner("Trait")]
+        internal static class TraitSet_RecalculateSuppression_Patch
+        {
+            private static void Postfix(Pawn ___pawn) => RefreshSuppressedTraitEffects(___pawn);
+        }
+
+        [HarmonyPatch(typeof(Pawn_GeneTracker), "Notify_GenesChanged")]
+        [QingPatchOwner("Trait")]
+        internal static class GeneTracker_NotifyGenesChanged_Patch
+        {
+            private static void Postfix(Pawn ___pawn) => RefreshSuppressedTraitEffects(___pawn);
+        }
+
+        private static void RefreshSuppressedTraitEffects(Pawn pawn)
+        {
+            if (Current.ProgramState != ProgramState.Playing || pawn?.story?.traits == null) return;
+
+            Map map = pawn.Map;
+            MapTraitCache.Invalidate(map);
+            QING_TraitCache.InvalidateColonyCache();
+            GlobalBondScanCache.Invalidate(map);
+            global::QING_Traits.Patches.BodyPartHealthFactorCache.Invalidate(pawn);
+            PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(pawn);
+            ThoughtWorker_Reiatsu.Invalidate(map);
+            GameComponent_QXFZManager.Instance?.Invalidate(map);
+            GameComponent_HediffExtension.MarkAbilityDirty(pawn);
+        }
+
         #region 特性变更相关补丁
 
         /// <summary>
@@ -117,7 +146,7 @@ namespace QING_Traits.PatchSystem.Trait
 
                 if (Current.ProgramState != ProgramState.Playing) return;
 
-                Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(___pawn, trait));
+                Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(___pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(___pawn) });
             }
         }
 
@@ -135,7 +164,7 @@ namespace QING_Traits.PatchSystem.Trait
 
                 if (Current.ProgramState != ProgramState.Playing) return;
 
-                Qing_EventManager.Instance?.TriggerEvent(new TraitRemovedEvent(___pawn, trait));
+                Qing_EventManager.Instance?.TriggerEvent(new TraitRemovedEvent(___pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(___pawn) });
             }
         }
 

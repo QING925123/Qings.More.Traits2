@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 短时波纹与原有长驻光环分开。growthRate 改变每秒缩放倍率。 -->
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_EdgeFlash</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_ShieldRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.45,2.45</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.08</solidTime>
+    <fadeOutTime>0.31</fadeOutTime>
+    <growthRate>0.28</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_EMPFront</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_EMPWave</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.7,1.7</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.03</fadeInTime>
+    <solidTime>0.09</solidTime>
+    <fadeOutTime>0.59</fadeOutTime>
+    <growthRate>3.4</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_EMPEcho</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_EMPWave</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.3,1.3</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.22</fadeInTime>
+    <solidTime>0.18</solidTime>
+    <fadeOutTime>0.67</fadeOutTime>
+    <growthRate>1.62</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_Pulse</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_HeartPulse</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.75,1.75</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.06</fadeInTime>
+    <solidTime>0.09</solidTime>
+    <fadeOutTime>0.48</fadeOutTime>
+    <growthRate>0.85</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_PawPrint</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_PawRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>0.87,0.87</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>0.49</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <growthRate>0</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_ScanWave</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_SightRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.55,1.55</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.12</fadeInTime>
+    <solidTime>0.37</solidTime>
+    <fadeOutTime>0.83</fadeOutTime>
+    <growthRate>2.48</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_Breath</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_SpiritWoodRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>3.7,3.7</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.42</fadeInTime>
+    <solidTime>0.32</solidTime>
+    <fadeOutTime>0.61</fadeOutTime>
+    <growthRate>0.21</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_MindWave</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_MindRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.3,1.3</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.16</fadeInTime>
+    <solidTime>0.14</solidTime>
+    <fadeOutTime>0.58</fadeOutTime>
+    <growthRate>0.47</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_DiveIn</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>4.6,4.6</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.32</fadeInTime>
+    <solidTime>0.67</solidTime>
+    <fadeOutTime>0.57</fadeOutTime>
+    <growthRate>-0.53</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_DiveOut</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>2.8,2.8</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.23</solidTime>
+    <fadeOutTime>0.96</fadeOutTime>
+    <growthRate>1.12</growthRate>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase">
+    <defName>QING_Fleck_Departure</defName>
+    <graphicData>
+      <graphicClass>Graphic_Fleck</graphicClass>
+      <texPath>QingEffects/QING_PortalRing</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>1.95,1.95</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.12</solidTime>
+    <fadeOutTime>0.32</fadeOutTime>
+    <growthRate>-1.75</growthRate>
+  </FleckDef>
+</Defs>

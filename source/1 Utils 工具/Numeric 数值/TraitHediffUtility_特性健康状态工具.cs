@@ -1,6 +1,5 @@
 using RimWorld;
 using System.Collections.Generic;
-using System.Linq;
 using Verse;
 
 namespace QING_Traits
@@ -19,13 +18,18 @@ namespace QING_Traits
         /// </summary>
         public static void OnTraitAdded(Pawn pawn, Trait trait)
         {
-            if (pawn == null || trait == null) return;
+            if (pawn == null || trait?.def == null) return;
+            var ext = trait.def.GetModExtension<TraitHediffExtension>();
+            SyncTraitAdded(pawn, trait, ext?.hediffApplications is { Count: > 0 });
+        }
+
+        // 事件路径复用路由表已经判定的状态标记。无状态特性仍需同步其他角色的依赖。
+        internal static void SyncTraitAdded(Pawn pawn, Trait trait, bool register)
+        {
             PatchSystem.Event.PatchManager_Event_事件管理.EventSystemPatches.InvalidateMoodTraits(pawn);
 
             MapTraitCache.Invalidate(pawn.Map);
             QING_TraitCache.InvalidateColonyTrait(trait.def.defName);
-            var ext = trait.def.GetModExtension<TraitHediffExtension>();
-            bool register = ext?.hediffApplications is { Count: > 0 };
             if (register)
                 GameComponent_HediffExtension.RegisterPawn(pawn, trait.def);
 
@@ -45,13 +49,30 @@ namespace QING_Traits
             MapTraitCache.Invalidate(pawn.Map);
             QING_TraitCache.InvalidateColonyTrait(trait.def.defName);
             // 实例按实际来源释放范围状态。缺少运行实例的旧存档仍需清理自身状态。
-            if (GameComponent_HediffExtension.TryGetInstancesForPawn(pawn, out var instances) &&
-                instances.Any(instance => instance.traitDef == trait.def))
+            bool registered = false;
+            if (GameComponent_HediffExtension.TryGetInstancesForPawn(pawn, out var instances))
+            {
+                // 使用 HashSet 的值类型枚举器，退出枚举后再注销，避免捕获 trait 的闭包。
+                foreach (var instance in instances)
+                {
+                    if (instance.traitDef != trait.def) continue;
+                    registered = true;
+                    break;
+                }
+            }
+            if (registered)
+            {
+                using var removal = PerfMonitor.Measure(PerfModule.RemoveRegistered);
                 GameComponent_HediffExtension.UnregisterPawn(pawn, trait.def);
+            }
             else
+            {
+                using var cleanup = PerfMonitor.Measure(PerfModule.RemoveFallback);
                 CleanupHediffsBySourceTrait(pawn, trait.def);
+            }
 
-            GameComponent_HediffExtension.NotifyTraitChanged(pawn, trait.def, false);
+            using (PerfMonitor.Measure(PerfModule.RemoveNotify))
+                GameComponent_HediffExtension.NotifyTraitChanged(pawn, trait.def, false);
         }
 
         /// <summary>
@@ -72,8 +93,8 @@ namespace QING_Traits
             {
                 if (hediff == null) continue;
 
-                var source = hediff.TryGetComp<HediffComp_TraitSource>();
-                if (source != null && (source.sourcePawn != pawn || source.sourceTraitDef != traitDef))
+                var source = TraitHediffRuntimeInstance.FindTraitSource(hediff);
+                if (source == null || !source.HasSource(pawn, traitDef))
                     continue;
 
                 HediffApplicationConfig config = null;
@@ -87,14 +108,15 @@ namespace QING_Traits
                     }
                 }
                 if (config?.IsRadiusEffect == true) continue;
-                if (source != null || config?.affectSelf == true)
+                if (source.ReleaseSource(pawn, traitDef))
                     (hediffsToRemove ??= []).Add(hediff);
             }
 
             if (hediffsToRemove == null) return;
             foreach (var hediff in hediffsToRemove)
             {
-                pawn.health.RemoveHediff(hediff);
+                using (PerfMonitor.MeasureRemoval(hediff.def.defName, pawn))
+                    pawn.health.RemoveHediff(hediff);
             }
 
             if (Qing_Mod.Settings.ShowDebugLog && hediffsToRemove.Count > 0)

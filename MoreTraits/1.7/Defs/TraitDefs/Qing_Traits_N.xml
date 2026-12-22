@@ -43,6 +43,8 @@
 			<li>QING_JHSY</li>
 			<li>QING_KRSY</li>
 			<li>QING_ZRTH</li>
+			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -66,6 +68,8 @@
 			<li>QING_JHSY</li>
 			<li>QING_KRSY</li>
 			<li>QING_ZRTH</li>
+			<li>QING_SHZ</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YBDT</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -150,6 +154,7 @@
 		</requiredWorkTags>
 		<conflictingTraits>
 			<li>QING_CWNG</li>
+			<li>QING_BXBF</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -172,6 +177,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_LT</li>
+			<li>QING_TTYQ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -200,6 +206,9 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_ZCZZ</li>
+			<li>QING_BJ</li>
+			<li>QING_RXC</li>
+			<li>QING_YQ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -290,6 +299,9 @@
 				<description>{PAWN_nameDef}在集体睡眠中才能获得真正的安宁，{PAWN_possessive}会下意识地数着室友的呼吸声入睡。那些宽敞的独立卧室反而让{PAWN_pronoun}辗转难眠\n\n&lt;color=#00FF00&gt; - 乐于在多人宿舍休息&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_DL</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_GXJS</defName>
@@ -535,6 +547,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_QYBY</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WT</defName>
@@ -547,6 +562,8 @@
 		<!-- 与「记仇」双向冲突：温吞不会被记恨，记仇靠放大负面好感驱动，两者设计意图互相抵消 -->
 		<conflictingTraits>
 			<li>QING_JC</li>
+			<li>QING_BJ</li>
+			<li>QING_YQ</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -609,6 +626,9 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
+		<conflictingTraits>
+			<li>QING_KJST</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_WL</defName>
@@ -709,6 +729,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_WQ</li>
+			<li>QING_GBZY</li>
 		</conflictingTraits>
 		<modExtensions>
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
@@ -1019,6 +1040,7 @@
 		<conflictingTraits>
 			<li>QING_SSZY</li>
 			<li>QING_RSZY</li>
+			<li>QING_BTS</li>
 		</conflictingTraits>
 		<modExtensions>
 			<li Class="QING_Traits.ModExtension_TraitMoodModifier">
@@ -1140,6 +1162,7 @@
 			<li>QING_LP</li>
 			<li>QING_JZK</li>
 			<li>QING_JST</li>
+			<li>QING_HYBM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -1170,6 +1193,9 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_HYBM</li>
+		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_TW</defName>
@@ -1244,6 +1270,7 @@
 		</degreeDatas>
 		<conflictingTraits>
 			<li>QING_TBKR</li>
+			<li>QING_WTZ</li>
 		</conflictingTraits>
 		<modExtensions>
 			<!-- 状态扩展配置 -->
@@ -1255,6 +1282,19 @@
 				</hediffApplications>
 			</li>
 		</modExtensions>
+	</TraitDef>
+	<TraitDef>
+		<defName>QING_JB</defName>
+		<degreeDatas>
+			<li>
+				<label>坚壁</label>
+				<description>{PAWN_nameDef}熟稔各种护盾发生器的构造。即便是那些旧的护盾发生器在{PAWN_possessive}手中使用时也会比那些新人强得多。\n\n&lt;color=#00FF00&gt; - “护盾能量倍率”仅适用于原版护盾以及本模组添加的特性护盾。&lt;/color&gt;</description>
+				<statFactors>
+					<QING_ShieldEnergyMaxFactor>1.3</QING_ShieldEnergyMaxFactor>
+					<!--护盾能量倍率-->
+				</statFactors>
+			</li>
+		</degreeDatas>
 	</TraitDef>
 	<TraitDef>
 		<defName>QING_SBSQ</defName>

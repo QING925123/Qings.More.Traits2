@@ -177,15 +177,6 @@ namespace QING_Traits
                 Texture2D cooldownTex = GetCachedTexture(cooldownColor);
                 GUI.DrawTexture(cooldownRect, cooldownTex);
 
-                // 添加冷却动画效果
-                float pulse = Mathf.PingPong(Time.time * 0.75f, 0.6f) + 0.4f;
-                GUI.color = new Color(1f, 0.3f, 0.3f, pulse);
-                Widgets.DrawTextureFitted(barRect, TexUI.HighlightTex, 0.6f, 1f);
-
-                // 添加红色边框闪烁效果
-                GUI.color = new Color(1f, 0.2f, 0.2f, pulse * 0.8f);
-                Widgets.DrawBox(barRect, 2);
-
                 // 绘制冷却文本
                 Text.Font = GameFont.Tiny;
                 Text.Anchor = TextAnchor.MiddleCenter;
@@ -199,7 +190,7 @@ namespace QING_Traits
                     Rect offsetRect = new(barRect.x + offset.x, barRect.y + offset.y, barRect.width, barRect.height);
                     Widgets.Label(offsetRect, cooldownText);
                 }
-                GUI.color = new Color(1f, 0.4f, 0.4f, pulse);
+                GUI.color = new Color(1f, 0.4f, 0.4f, 1f);
                 Widgets.Label(barRect, cooldownText);
             }
             else

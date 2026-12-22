@@ -152,6 +152,7 @@
 		<conflictingTraits>
 			<li>QING_AYWZ</li>
 			<li>QING_YYMS</li>
+			<li>QING_GJXM</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Ideology">

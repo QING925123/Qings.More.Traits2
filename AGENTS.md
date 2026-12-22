@@ -229,6 +229,12 @@ MoreTraits\
 | 1.6 行为对照 | **rimsage**（MCP） | 其源码是 1.6 时代（`AssemblyVersion("1.6.9655.19392")`），查到的 API **必须标注"这是 1.6"**，不能直接当 1.7 事实 |
 | 本机已注册的 MCP | `json-rimsage`（https://mcp.rimsage.com/mcp）、`custom-decompilerserver`（本地 stdio） | 项目 `.vscode\mcp.json` 是空的 `{"inputs":[],"servers":{}}`，两个 MCP 都在全局连接，**不需要在项目里声明** |
 
+### 游戏内开发测试工具
+
+- 2026-12-22 已通过 Steam 工坊订阅、下载并检查 1.7 程序集：Pickle（`rimworks.pickle`，工坊 `3791648678`，v7.3.0）与 RimLogging（`RimWorks.RimLogging`，工坊 `3733484696`，v1.0.0），目录均为 `<SteamLibrary>\steamapps\workshop\content\294100\<工坊ID>\`。
+- 仅用于独立开发测试环境。Pickle 依赖 RimLogging，支持 Harmony 或 Concord；本项目沿用已安装的 Harmony，不额外引入 Concord。两者尚未启用，未进行游戏内测试，不加入正式 Mod 的 `About.xml` 依赖。
+- Pickle 内置 `Pickle\` 示例 `.feature` 文件，编写测试时先核对已安装版本的示例和实际步骤定义；测试结果按 `trait-audit` 证据规范归档。
+
 ### 参考 DLL 与游戏版本必须对齐
 
 `参考文档\gamedll_1.7\` 是编译引用源。它一旦落后于游戏本体，会冒出三类幽灵问题：反编译看不到某个方法、报错栈的 IL 偏移/token 对不上、新版本才有的 Obsolete 警告看不到。2026-12 就踩过：参考文档停在 2026-10-13 那份，导致 `RimWorld.Trait.TipString` 的 token 差 0x29，白查了半天。
@@ -278,6 +284,12 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 - 同一个验证连续失败两次就停下报告，不要继续换参数试。
 - 除非主人明确要求，不要改 `MoreTraits\1.6\`、不要顺手重构、不要清理无关警告。
 
+### Codex 派活给 DeepSeek
+
+- 代码审查、日志分析或方案复核有独立判断价值时，主代理可主动调用本项目 `.codex/config.toml` 注册的 `deepseek_delegate` MCP 工具，并在同一会话中收回结果。
+- 用 `task` 说明具体问题，用 `material` 提供完成任务所需的最少片段和对应文件位置。工具会把这两个字段发送到 DeepSeek API。省略密钥、个人数据及无关仓库内容。
+- 主代理根据本地源码或日志核对返回的结论，再决定是否采用。工具不可用时继续本地分析。
+
 ## 10. 相关技能
 
 `.dsh\skills\` 下（按需自动加载，不触发不消耗上下文）：
@@ -287,11 +299,20 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 | `rimworld-mod-101` | 开工前、不确定东西放哪 |
 | `add-a-trait` | 加/改特性 |
 | `trait-balance` | **新增特性必看**：定档 / 打标签 / 心情线 |
+| `trait-audit` | 特性机制正确性审计、羁绊组合验证、问题追踪与回归（见 `特性机制审计/README.md`） |
 | `harmony-patch` | 改原版行为、写补丁 |
 | `def-xml` | 写 Def / PatchOperation / xpath |
 | `translation-pipeline` | 中英翻译、DefInjected、BOM |
 | `build-and-deploy` | 编译、部署、robocopy |
 | `preflight-check` | 收尾自检、交付前 |
+| `analyzing-dotnet-performance` | .NET 热路径、分配与性能反模式审计（先以游戏实测为准） |
+| `microbenchmarking` | 对可隔离的纯算法与数据结构做微基准，不替代游戏实测 |
+| `binlog-generation` | MSBuild 构建日志采集与生成 |
+| `binlog-failure-analysis` | MSBuild 编译失败的根因定位 |
+| `dotnet-testability` | 纯业务逻辑的测试可行性与隔离；不擅自重构游戏继承类 |
+| `test-evidence` | 回归测试证据、断言有效性、反向验证 |
+
+上述 6 个通用 .NET 技能来自 [dotnet/skills](https://github.com/dotnet/skills)，上游快照及授权见 `.dsh/skills/DOTNET-SKILLS.md`。项目规则、实际游戏程序集与运行时证据优先于通用建议；外部工具不得自行安装、执行或改造正式 Mod。
 
 ## 11. 文档分工（防重复、防失同步）
 

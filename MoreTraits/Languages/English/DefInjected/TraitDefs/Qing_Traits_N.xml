@@ -76,6 +76,10 @@
 	<QING_JP.degreeDatas.0.description>{PAWN_nameDef}'s sensitivity to filth borders on pathological anxiety. This extreme fixation on cleanliness is eating away at {PAWN_possessive} sanity, bit by bit.</QING_JP.degreeDatas.0.description>
 	<!-- EN: 洁癖 -->
 	<QING_JP.degreeDatas.0.label>Neat Freak</QING_JP.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}熟稔各种护盾发生器的构造。即便是哪些旧的护盾发生器在{PAWN_possessive}手中使用时也会比那些新人强得多。\n\n‹color=#00FF00› - “护盾能量倍率”仅适用于原版护盾以及本模组添加的特性护盾。‹/color› -->
+	<QING_JB.degreeDatas.0.description>{PAWN_nameDef} knows the workings of every kind of shield emitter inside and out. Even the oldest emitters hold out far better in {PAWN_possessive} hands than they ever do for a newcomer.\n\n&lt;color=#00FF00&gt; - "Shield energy factor" applies only to vanilla shields and to the trait shields added by this mod.&lt;/color&gt;</QING_JB.degreeDatas.0.description>
+	<!-- EN: 坚壁 -->
+	<QING_JB.degreeDatas.0.label>Bulwark</QING_JB.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}总是第一个察觉雨的气息。当铅灰色的云层开始聚集，{PAWN_pronoun}便会放下手中的工作，静静伫立在窗前。雨滴敲打屋顶的节奏能让{PAWN_possessive}紧绷的神经逐渐舒展，就像干涸的土地迎接久违的甘霖。\n\n‹color=#00FF00›【状态】\n - 在雨中获得能力加成\n - 在雨雪天气之间期间获得心情加成‹/color›
 				 -->
 	<QING_JYZ.degreeDatas.0.description>{PAWN_nameDef} is always the first to catch the scent of rain. As the lead-grey clouds gather, {PAWN_pronoun} sets the work aside and stands quietly at the window. The rhythm of raindrops on the roof loosens {PAWN_possessive} taut nerves, like parched ground greeting long-awaited rain.\n\n&lt;color=#00FF00&gt;【Status】\n - Gains an ability bonus in rain\n - Gains a mood bonus during rain and snow&lt;/color&gt;</QING_JYZ.degreeDatas.0.description>

@@ -69,7 +69,7 @@ namespace QING_Traits
         public static void OnPawnResurrected(Pawn pawn)
         {
             if (pawn == null || pawn.story?.traits == null) return;
-            DispatchToAllTraits(pawn, w => w.OnResurrected(pawn, GetTrait(pawn, w)));
+            DispatchToAllTraits(pawn, null, static (w, p) => w.OnResurrected(p, GetTrait(p, w)));
         }
 
         #endregion
@@ -303,7 +303,8 @@ namespace QING_Traits
             }
         }
 
-        private static void DispatchToAllTraits(Pawn pawn, Action<TraitWorkerBase> action)
+        private static void DispatchToAllTraits(Pawn pawn, Action<TraitWorkerBase> action,
+            Action<TraitWorkerBase, Pawn> withPawn = null)
         {
             var traits = pawn.story.traits.allTraits;
             for (int i = 0; i < traits.Count; i++)
@@ -314,7 +315,8 @@ namespace QING_Traits
                 if (worker == null) continue;
                 try
                 {
-                    action(worker);
+                    if (withPawn != null) withPawn(worker, pawn);
+                    else action(worker);
                 }
                 catch (Exception ex)
                 {

@@ -62,20 +62,16 @@ namespace QING_Traits.ConditionCheckers
         /// 检测地图是否有足够的山脉
         /// </summary>
         private bool CheckMapHasMountain(ConditionCheckContext context)
+            => MapEnvironmentCache.Check(context.Pawn.Map, false, RequiredMountainTiles, ScanMap);
+
+        private static int ScanMap(Map map, int required)
         {
-            int mountainTiles = 0;
-            foreach (var cell in context.Pawn.Map.AllCells)
+            int count = 0;
+            foreach (var cell in map.AllCells)
             {
-                if (context.Pawn.Map.roofGrid.RoofAt(cell) == RoofDefOf.RoofRockThick)
-                {
-                    mountainTiles++;
-                    if (mountainTiles >= RequiredMountainTiles)
-                    {
-                        return true;
-                    }
-                }
+                if (map.roofGrid.RoofAt(cell) == RoofDefOf.RoofRockThick && ++count >= required) break;
             }
-            return false;
+            return count;
         }
 
         /// <summary>
@@ -83,11 +79,15 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool CheckNearbyMountain(ConditionCheckContext context)
         {
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(context.Pawn.Position, DetectionRadius, true))
+            var map = context.Pawn.Map;
+            var center = context.Pawn.Position;
+            int cells = GenRadial.NumCellsInRadius(DetectionRadius);
+            for (int i = 0; i < cells; i++)
             {
-                if (cell.InBounds(context.Pawn.Map))
+                IntVec3 cell = center + GenRadial.RadialPattern[i];
+                if (cell.InBounds(map))
                 {
-                    if (context.Pawn.Map.roofGrid.RoofAt(cell) == RoofDefOf.RoofRockThick)
+                    if (map.roofGrid.RoofAt(cell) == RoofDefOf.RoofRockThick)
                     {
                         return true;
                     }

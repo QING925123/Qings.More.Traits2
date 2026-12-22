@@ -143,6 +143,11 @@ namespace QING_Traits.EventSystem
         public void TriggerCleanup()
         {
             if (cooldownDict.Count == 0) return;
+            PruneExpired();
+        }
+
+        private void PruneExpired()
+        {
 
             int currentTick = GenTicks.TicksGame;
             // 过期超过1游戏天的记录才移除，留缓冲防止边界误删

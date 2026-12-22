@@ -355,10 +355,6 @@ namespace QING_Traits
 
             if (pawn.story.traits.HasTrait(this.activeTraitDef))
             {
-                if (Qing_Mod.Settings.ShowDebugLog)
-                {
-                    LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 已有特性 {this.activeTraitDef.defName}，跳过");
-                }
                 return;
             }
 
@@ -384,11 +380,6 @@ namespace QING_Traits
 
             this.affectedPawns.Add(pawn);
             this.affectedPawnSet.Add(pawn);
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 获得了广播特性 {newTrait.LabelCap}");
-            }
         }
 
         private void ApplySkillAndPassion(Pawn pawn)
@@ -515,11 +506,6 @@ namespace QING_Traits
             }
 
             pawn.story.traits.RemoveTrait(traitToRemove);
-
-            if (Qing_Mod.Settings.ShowDebugLog)
-            {
-                LogUtil.Message($"[共鸣场发生器] {pawn.LabelShort} 移除了广播特性 {traitToRemove.LabelCap}");
-            }
         }
 
         #endregion

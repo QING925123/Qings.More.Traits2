@@ -107,6 +107,7 @@
 			<!--冲突-->
 			<li>QING_WSL</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+			<li MayRequire="Ludeon.RimWorld.Ideology">QING_WXZ</li>
 		</conflictingTraits>
 	</TraitDef>
 	

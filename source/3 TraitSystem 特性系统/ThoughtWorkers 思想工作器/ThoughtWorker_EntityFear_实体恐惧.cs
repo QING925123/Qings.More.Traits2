@@ -39,7 +39,7 @@ namespace QING_Traits
             }
 
             // 使用统一生命体条件检测器框架检测附近是否有异象实体
-            if (checker.Check(new ConditionCheckContext(p)))
+            if (checker.Check(new ConditionCheckContext(p) { IncludeDetail = false }))
             {
                 return ThoughtState.ActiveAtStage(0);
             }

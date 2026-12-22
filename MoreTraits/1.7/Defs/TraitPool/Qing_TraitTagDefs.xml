@@ -153,6 +153,8 @@
             <li>QING_WXSS</li>
             <li>QING_MHSZ</li>
             <li>QING_HLZ</li>
+            <li>QING_ZDZ</li>
+            <li>QING_YWZ</li>
             <li>QING_ZFZD</li>
             <li>QING_HJZR</li>
             <li>QING_MSYY</li>
@@ -195,6 +197,9 @@
             <li>SpeedOffset</li>
             <li>ShootingAccuracy</li>
             <li>QING_LEMJ</li>
+            <li>QING_DKQH</li>
+            <li>QING_JB</li>
+            <li>QING_YJKR</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 
@@ -471,6 +476,7 @@
             <li>Occultist</li>
             <li>Joyous</li>
             <li>VoidFascination</li>
+            <li>QING_DKQH</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 
@@ -660,6 +666,8 @@
             <li>Tough</li>
             <li>Delicate</li>
             <li>BodyMastery</li>
+            <li>QING_JB</li>
+            <li>QING_YJKR</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 
@@ -708,6 +716,8 @@
             <li>QING_STJS</li>
             <li>QING_MBGJ</li>
             <li>QING_HLZ</li>
+            <li>QING_ZDZ</li>
+            <li>QING_YWZ</li>
             <li>QING_YGT</li>
             <li>QING_ZFZD</li>
             <li>QING_XHJS</li>
@@ -762,6 +772,8 @@
             <li>QING_XYQY</li>
             <li>QING_DZSW</li>
             <li>Transhumanist</li>
+            <li>QING_JB</li>
+            <li>QING_YJKR</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 
@@ -866,6 +878,7 @@
             <li>QING_WMXM</li>
             <li>QING_JYZS</li>
             <li>QING_HJXY</li>
+            <li>QING_DKQH</li>
         </traitDefNames>
     </QING_Traits.TraitPool.QING_TraitTagDef>
 </Defs>

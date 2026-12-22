@@ -1146,5 +1146,20 @@
 		</stages>
 	</HediffDef>
 	
+	<HediffDef>
+		<defName>QING_Hediff_DKQH</defName>
+		<label>癫狂契护</label>
+		<description>霍拉克斯的契护包裹着宿主。在疯狂之中，刀剑与火焰反而难以真正伤及其身。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1,0,0)</defaultLabelColor>
+		<isBad>false</isBad>
+		<stages>
+			<li>
+				<statFactors>
+					<IncomingDamageFactor>0.15</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+	
 </Defs>
-

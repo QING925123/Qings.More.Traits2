@@ -98,6 +98,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (var target in potentialTargets)
             {
+                PerfMonitor.Candidate();
                 Thing targetThing = target.Thing;
                 if (targetThing == null || targetThing.DestroyedOrNull())
                     continue;
@@ -118,15 +119,9 @@ namespace QING_Traits.ConditionCheckers
                 if (RequireLineOfSight && !GenSight.LineOfSight(targetThing.Position, context.Pawn.Position, context.Pawn.Map))
                     continue;
 
-                validTargetCount++;
+                if (++validTargetCount >= MinEnemyCount) return true;
             }
-
-            if (validTargetCount >= MinEnemyCount)
-            {
-                return true;
-            }
-
-            return false;
+            return MinEnemyCount <= 0;
         }
 
         /// <summary>
@@ -142,10 +137,8 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (var pawn in context.Pawn.Map.mapPawns.AllPawnsSpawned)
             {
+                PerfMonitor.Candidate();
                 if (pawn == context.Pawn)
-                    continue;
-
-                if (!pawn.HostileTo(context.Pawn))
                     continue;
 
                 if (pawn.Dead || pawn.Downed)
@@ -154,18 +147,13 @@ namespace QING_Traits.ConditionCheckers
                 if (context.Pawn.Position.DistanceToSquared(pawn.Position) >= radiusSquared)
                     continue;
 
+                if (!pawn.HostileTo(context.Pawn)) continue;
                 if (RequireLineOfSight && !GenSight.LineOfSight(pawn.Position, context.Pawn.Position, context.Pawn.Map))
                     continue;
 
-                enemyCount++;
+                if (++enemyCount >= MinEnemyCount) return true;
             }
-
-            if (enemyCount >= MinEnemyCount)
-            {
-                return true;
-            }
-
-            return false;
+            return MinEnemyCount <= 0;
         }
 
         /// <summary>
@@ -177,14 +165,11 @@ namespace QING_Traits.ConditionCheckers
                 return false;
 
             float radiusSquared = CombatRadius * CombatRadius;
-            int allyCount = 0;
 
             foreach (var pawn in context.Pawn.Map.mapPawns.AllPawnsSpawned)
             {
+                PerfMonitor.Candidate();
                 if (pawn == context.Pawn)
-                    continue;
-
-                if (pawn.HostileTo(context.Pawn))
                     continue;
 
                 if (pawn.Dead || pawn.Downed)
@@ -193,14 +178,9 @@ namespace QING_Traits.ConditionCheckers
                 if (context.Pawn.Position.DistanceToSquared(pawn.Position) >= radiusSquared)
                     continue;
 
-                allyCount++;
-            }
-
-            if (allyCount > 0)
-            {
+                if (pawn.HostileTo(context.Pawn)) continue;
                 return true;
             }
-
             return false;
         }
 

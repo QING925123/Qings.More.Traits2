@@ -183,11 +183,6 @@ namespace QING_Traits.EventSystem
             // ---- 8. 记录触发状态 ----
             RecordTriggerState(eventDef, traitHolder, triggerState, stateKey);
 
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[QING_EventSystem] 事件触发: {eventKey} → {traitHolder.LabelShort}");
-            }
-
             return true;
         }
 
@@ -245,11 +240,6 @@ namespace QING_Traits.EventSystem
             if (letter == null) return false;
 
             Find.LetterStack.ReceiveLetter(letter);
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[QING_EventSystem] 事件触发(特性三选一): {eventKey} → {pawn.LabelShort}，候选 {choices.Count} 个");
-            }
             return true;
         }
 
@@ -294,11 +284,6 @@ namespace QING_Traits.EventSystem
 
                 // 使用原版正面蓝信，展示事件结果
                 Find.LetterStack.ReceiveLetter(title, text, LetterDefOf.PositiveEvent, new LookTargets(pawn));
-
-                if (Qing_Mod.Settings?.ShowDebugLog == true)
-                {
-                    LogUtil.Message($"[QING_EventSystem] 事件触发(随机选择): {eventDef.key} → {pawn.LabelShort} 获得特性 {chosen.LabelCap}");
-                }
                 return true;
             }
             catch (Exception ex)

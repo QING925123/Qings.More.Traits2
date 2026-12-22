@@ -102,6 +102,8 @@
 			<li>QING_CZHX</li>
 			<li>QING_YSXY</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_QX</li>
+			<li>QING_HBZY</li>
+			<li>QING_WJYS</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef MayRequire="Ludeon.RimWorld.Biotech">

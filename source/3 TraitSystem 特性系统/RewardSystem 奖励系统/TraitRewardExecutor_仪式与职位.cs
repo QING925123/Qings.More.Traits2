@@ -84,7 +84,7 @@ namespace QING_Traits
 
             foreach (var trait in pawn.story.traits.allTraits)
             {
-                if (trait?.def == null) continue;
+                if (trait?.def == null || trait.Suppressed) continue;
 
                 var extension = trait.def.GetModExtension<TraitRitualEffectExtension>();
                 if (extension == null || !extension.enableRitualEffects) continue;
@@ -170,7 +170,7 @@ namespace QING_Traits
 
             foreach (var trait in pawn.story.traits.allTraits)
             {
-                if (trait?.def == null) continue;
+                if (trait?.def == null || trait.Suppressed) continue;
 
                 var extension = trait.def.GetModExtension<TraitTitleEffectExtension>();
                 if (extension == null || !extension.enableTitleEffects) continue;

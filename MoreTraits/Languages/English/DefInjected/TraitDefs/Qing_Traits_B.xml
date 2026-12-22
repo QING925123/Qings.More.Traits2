@@ -83,7 +83,7 @@
 	<!-- EN: 弱智 -->
 	<QING_RZ.degreeDatas.0.label>Simple-Minded</QING_RZ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}会在丰收季对着麦田流泪，{PAWN_possessive}多愁善感到连机械族生锈都能引发 existential 危机。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。\n\n‹color=#00FF00› - 每30mtb天，心情重置为0‹/color› -->
-	<QING_SCBQ.degreeDatas.0.description>{PAWN_nameDef} weeps at the wheat fields during harvest. {PAWN_possessive} melancholia runs so deep that even a rusting mechanoid can trigger an existential crisis. While others celebrate, {PAWN_pronoun} sits in a corner composing sonnets on the impermanence of life.\n\n&lt;color=#00FF00&gt; - Mood resets to zero every 30 mtb days&lt;/color&gt;</QING_SCBQ.degreeDatas.0.description>
+	<QING_SCBQ.degreeDatas.0.description>{PAWN_nameDef} weeps at the wheat fields during harvest. {PAWN_possessive} melancholia runs so deep that even a rusting mechanoid can trigger an existential crisis. While others celebrate, {PAWN_pronoun} sits in a corner composing sonnets on the impermanence of life.\n\n&lt;color=#00FF00&gt; - Mood resets to 0 with a mean interval of 30 days&lt;/color&gt;</QING_SCBQ.degreeDatas.0.description>
 	<!-- EN: 伤春悲秋 -->
 	<QING_SCBQ.degreeDatas.0.label>Melancholic</QING_SCBQ.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n‹color=#00FF00› - 对手术与治疗感到恐惧‹/color› -->

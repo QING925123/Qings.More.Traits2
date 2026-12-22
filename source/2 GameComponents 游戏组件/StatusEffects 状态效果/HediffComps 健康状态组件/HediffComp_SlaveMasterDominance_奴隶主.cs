@@ -5,12 +5,8 @@ using UnityEngine;
 namespace QING_Traits
 {
     /// <summary>
-    /// 奴隶主宰者组件 - 高度优化版本
-    /// 优化要点：
-    /// 1. 检查频率从2500刻降低到5000刻
-    /// 2. 缓存TraitDef对象避免重复查找
-    /// 3. 添加智能缓存机制
-    /// 4. 只对友方殖民者生效
+    /// 仅殖民地奴隶获得加成，同地图共享自由殖民者中的有效奴隶主人数。
+    /// 每 60 刻同步一次，数量不变时不重写严重度。
     /// </summary>
     public class HediffComp_SlaveMasterDominance : HediffComp, ISelfManagedHediffComp
     {
@@ -40,39 +36,7 @@ namespace QING_Traits
         /// </summary>
         private TraitDef cachedSlaveMasterTrait = null;
 
-        /// <summary>
-        /// 缓存上一次计算的结果
-        /// </summary>
-        private int lastColonistCount = 0;
-        private int lastColonistTick = -1;
-        private int cachedSlaveMasterCount = 0;
-
-        /// <summary>
-        /// 只对友方殖民者生效：检查Pawn是否符合条件
-        /// </summary>
-        private bool IsValidPawn
-        {
-            get
-            {
-                // 检查1：Pawn必须存在
-                if (this.Pawn == null)
-                    return false;
-
-                // 检查2：Pawn必须是友方殖民者
-                if (!this.Pawn.IsColonist)
-                    return false;
-
-                // 检查3：Pawn必须在某个地图上
-                if (this.Pawn.MapHeld == null)
-                    return false;
-
-                // 检查4：Pawn必须是活着的
-                if (this.Pawn.Dead)
-                    return false;
-
-                return true;
-            }
-        }
+        private bool IsValidPawn => Pawn is { Dead: false, Spawned: true, IsSlaveOfColony: true };
 
         /// <summary>
         /// 组件标签 - 使用翻译键
@@ -104,7 +68,7 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 每5000游戏刻检查一次（优化频率）
+        /// 定期同步共享的奴隶主人数
         /// </summary>
         public override void CompPostTick(ref float severityAdjustment)
         {
@@ -115,10 +79,10 @@ namespace QING_Traits
                 return;
 
             // 使用可配置的检查间隔
-            int checkInterval = Props?.checkIntervalTicks ?? 5000;
+            int checkInterval = System.Math.Min(60, Props?.checkIntervalTicks ?? 5000);
 
-            // 每5000游戏刻检查一次（降低频率以优化性能）
-            if (Find.TickManager.TicksGame - lastCheckTick > checkInterval || lastCheckTick == -1)
+            // 跟随地图共享计数刷新
+            if (Find.TickManager.TicksGame - lastCheckTick >= checkInterval || lastCheckTick == -1)
             {
                 UpdateSlaveMasterCount();
                 UpdateHediffStage();
@@ -147,55 +111,10 @@ namespace QING_Traits
         /// </summary>
         private int CalculateSlaveMasterCount()
         {
-            // 如果Pawn无效或不在任何地图上，返回0
-            if (!IsValidPawn || this.Pawn.MapHeld == null)
-                return 0;
-
-            var map = this.Pawn.MapHeld;
-
-            // 只获取友方殖民者
-            var colonists = map.mapPawns.FreeColonists;
-            if (colonists == null || colonists.Count == 0)
-                return 0;
-
-            int colonistCount = colonists.Count;
-
-            // 检查是否可以复用缓存结果
-            if (colonistCount == lastColonistCount &&
-                Find.TickManager.TicksGame - lastColonistTick < 2500) // 2.5小时内
-            {
-                return cachedSlaveMasterCount;
-            }
-
-            // 确保缓存已初始化
+            if (!IsValidPawn) return 0;
             InitializeCache();
-            if (cachedSlaveMasterTrait == null)
-                return 0;
-
-            int count = 0;
-
-            // 直接遍历计数，避免LINQ和List分配
-            for (int i = 0; i < colonists.Count; i++)
-            {
-                var colonist = colonists[i];
-
-                // 快速检查：殖民者必须有故事组件和特性组件
-                if (colonist?.story?.traits == null)
-                    continue;
-
-                // 检查是否拥有奴隶主特性
-                if (colonist.story.traits.HasTrait(cachedSlaveMasterTrait))
-                {
-                    count++;
-                }
-            }
-
-            // 更新缓存
-            lastColonistCount = colonistCount;
-            cachedSlaveMasterCount = count;
-            lastColonistTick = Find.TickManager.TicksGame;
-
-            return count;
+            return cachedSlaveMasterTrait == null ? 0 :
+                MapTraitCache.CountPeers(Pawn, cachedSlaveMasterTrait, true);
         }
 
         /// <summary>
@@ -228,7 +147,7 @@ namespace QING_Traits
             targetSeverity = Mathf.Clamp(targetSeverity, 0f, 1f);
 
             // 设置严重程度
-            this.parent.Severity = targetSeverity;
+            if (this.parent.Severity != targetSeverity) this.parent.Severity = targetSeverity;
         }
 
         /// <summary>
@@ -262,7 +181,7 @@ namespace QING_Traits
         {
             get
             {
-                // 如果Pawn不再是有效的殖民者，移除组件
+                // 如果Pawn不再是殖民地奴隶，移除组件
                 if (!IsValidPawn)
                 {
                     return true;
@@ -280,9 +199,6 @@ namespace QING_Traits
             base.CompExposeData();
             Scribe_Values.Look(ref slaveMasterCount, "slaveMasterCount", 0);
             Scribe_Values.Look(ref lastCheckTick, "lastCheckTick", -1);
-            Scribe_Values.Look(ref lastColonistCount, "lastColonistCount", 0);
-            Scribe_Values.Look(ref cachedSlaveMasterCount, "cachedSlaveMasterCount", 0);
-            Scribe_Values.Look(ref lastColonistTick, "lastColonistTick", -1);
 
             // cachedSlaveMasterTrait不需要保存，它可以从常量字符串重新生成
         }

@@ -80,7 +80,7 @@ namespace QING_Traits
             {
                 // 缓存未命中时执行实际检测逻辑
                 // Context必须每次新建，因为它持有对特定Pawn的引用
-                var context = new ConditionCheckContext(p);
+                var context = new ConditionCheckContext(p) { IncludeDetail = false };
 
                 // 【优化】使用复用的检测器实例
                 if (mechanoidChecker.Check(context))

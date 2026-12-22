@@ -8,6 +8,7 @@ using Verse.Sound;
 using HarmonyLib;
 using Verse.AI;
 using QING_Traits.PatchSystem;
+using QING_Traits.Patches;
 
 namespace QING_Traits
 {
@@ -504,6 +505,25 @@ namespace QING_Traits
             }
         }
 
+        /// <summary>
+        /// 应急扩容：立刻补充护盾值并解除破损冷却。
+        /// </summary>
+        /// <param name="amount">补充的护盾值（传入当前上限）</param>
+        /// <returns>补充后是否达到上限</returns>
+        internal bool ApplyEmergencyRefill(float amount)
+        {
+            if (Props == null) return false;
+
+            float max = EnergyMax;
+            if (max <= 0f) return false;
+
+            currentEnergy = Mathf.Min(max, currentEnergy + Mathf.Max(0f, amount));
+            shieldBrokenTick = -1;
+            lastDamageTick = GenTicks.TicksGame;
+
+            return currentEnergy >= max - 1e-4f;
+        }
+
         /// <summary>护盾是否激活</summary>
         public bool IsShieldActive => currentEnergy > 0f;
         /// <summary>护盾是否处于冷却状态</summary>
@@ -522,36 +542,28 @@ namespace QING_Traits
         // 仅绘制气泡复用上限，战斗与属性面板继续通过 EnergyMax 实时计算。
         private int renderMaxTick = -1;
         private float renderMax;
-        internal float RenderEnergyPercentage
+        internal float RenderEnergyPercentage(HediffCompProperties_Shield props, int tick)
         {
-            get
+            if (renderMaxTick != tick)
             {
-                int tick = GenTicks.TicksGame;
-                if (renderMaxTick != tick)
-                {
-                    renderMax = EnergyMax;
-                    renderMaxTick = tick;
-                }
-                return renderMax > 0f ? Mathf.Min(1f, currentEnergy / renderMax) : 0f;
+                renderMax = CalculateEnergyMax(props);
+                renderMaxTick = tick;
             }
+            // 同刻中弹后能量会变，只复用上限。
+            return renderMax > 0f ? Mathf.Min(1f, currentEnergy / renderMax) : 0f;
         }
         /// <summary>当前护盾值</summary>
         public float Energy => currentEnergy;
-        /// <summary>最大护盾值</summary>
-        public float EnergyMax
-        {
-            get
-            {
-                // 基础值来自护盾配置
-                float baseMax = Props?.energyMax ?? 100f;
-                if (pawn == null) return baseMax;
+        /// <summary>战斗和属性面板始终读取当前组件和实时属性。</summary>
+        public float EnergyMax => CalculateEnergyMax(Props);
 
-                // 叠加角色特性提供的倍率与偏移，顺序与装备护盾保持一致：
-                // 最终值 = 基础值 × 倍率 + 偏移
-                float factor = GetShieldEnergyMaxFactor();
-                float offset = GetShieldEnergyMaxOffset();
-                return Mathf.Max(0f, baseMax * factor + offset);
-            }
+        private float CalculateEnergyMax(HediffCompProperties_Shield props)
+        {
+            float baseMax = props?.energyMax ?? 100f;
+            if (pawn == null) return baseMax;
+            float factor = GetShieldEnergyMaxFactor();
+            float offset = GetShieldEnergyMaxOffset();
+            return Mathf.Max(0f, baseMax * factor + offset);
         }
         /// <summary>有效伤害吸收因子</summary>
         public float EffectiveDamageAbsorbFactor => Props?.damageAbsorbFactor ?? 4f;
@@ -604,12 +616,12 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 添加到 Pawn 后：让护盾渲染缓存失效，下一帧重新扫描该 Pawn 的 Hediff
+        /// 添加到 Pawn 后登记持盾者，渲染时直接查询地图索引
         /// </summary>
         public override void PostAdd(DamageInfo? dinfo)
         {
             base.PostAdd(dinfo);
-            ShieldRenderCache.Invalidate(pawn);
+            ShieldRenderCache.Track(this, true);
         }
 
         /// <summary>
@@ -618,7 +630,7 @@ namespace QING_Traits
         public override void PostRemoved()
         {
             base.PostRemoved();
-            ShieldRenderCache.Invalidate(pawn);
+            ShieldRenderCache.Track(this, false);
         }
 
         /// <summary>
@@ -815,6 +827,9 @@ namespace QING_Traits
                 // 被击破的那一次同样算「被击中」，一并扣除资源
                 ConsumeHitResource();
 
+                // 应急扩容：击破瞬间补满护盾（受 2 小时冷却限制）
+                EmergencyExpansionUtility.OnModShieldBroken(this);
+
                 return true;
             }
         }
@@ -879,6 +894,7 @@ namespace QING_Traits
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) ShieldRenderCache.Track(this, true);
             Scribe_Values.Look(ref currentEnergy, "currentEnergy", 0f);
             Scribe_Values.Look(ref lastDamageTick, "lastDamageTick", 0);
             Scribe_Values.Look(ref shieldBrokenTick, "shieldBrokenTick", 0);

@@ -87,4 +87,177 @@
   <QING_Perf_TopModules>最慢模块（P95）</QING_Perf_TopModules>
   <QING_Perf_Per1kTime>每千刻耗时</QING_Perf_Per1kTime>
   <QING_Perf_Per1kAlloc>每千刻分配</QING_Perf_Per1kAlloc>
+  <QING_Perf_ShieldEmpty>无盾返回</QING_Perf_ShieldEmpty>
+  <QING_Perf_ShieldMiss>护盾缓存未命中</QING_Perf_ShieldMiss>
+  <QING_Perf_ShieldFar>护盾超出距离</QING_Perf_ShieldFar>
+  <QING_Perf_ShieldDraw>护盾实际绘制</QING_Perf_ShieldDraw>
+  <QING_Perf_CheckerColumns>检测器	调用次数	累计 (ms)	分配 (B)	缓存命中	候选数（附近及战斗）</QING_Perf_CheckerColumns>
+  <QING_Perf_CheckerLegend>检测器 · 次数 / 耗时 / 分配 / 命中 / 候选（附近及战斗）</QING_Perf_CheckerLegend>
+  <QING_Perf_Check_Other>其他检测器</QING_Perf_Check_Other>
+  <QING_Perf_Check_ConfigurableConditionChecker>可配置条件</QING_Perf_Check_ConfigurableConditionChecker>
+  <QING_Perf_Check_ColonyItemChecker>殖民地物品</QING_Perf_Check_ColonyItemChecker>
+  <QING_Perf_Check_PawnApparelChecker>服装状态</QING_Perf_Check_PawnApparelChecker>
+  <QING_Perf_Check_PawnBodyPartChecker>身体部位</QING_Perf_Check_PawnBodyPartChecker>
+  <QING_Perf_Check_PawnColonistChecker>殖民者</QING_Perf_Check_PawnColonistChecker>
+  <QING_Perf_Check_PawnColonyTraitChecker>殖民地特性</QING_Perf_Check_PawnColonyTraitChecker>
+  <QING_Perf_Check_PawnColonyWealthChecker>殖民地财富</QING_Perf_Check_PawnColonyWealthChecker>
+  <QING_Perf_Check_PawnCombatChecker>战斗状态</QING_Perf_Check_PawnCombatChecker>
+  <QING_Perf_Check_PawnDietChecker>饮食状态</QING_Perf_Check_PawnDietChecker>
+  <QING_Perf_Check_PawnDraftChecker>征召状态</QING_Perf_Check_PawnDraftChecker>
+  <QING_Perf_Check_PawnEnvironmentHazardChecker>环境危险</QING_Perf_Check_PawnEnvironmentHazardChecker>
+  <QING_Perf_Check_PawnFactionChecker>派系</QING_Perf_Check_PawnFactionChecker>
+  <QING_Perf_Check_PawnGameConditionChecker>游戏事件</QING_Perf_Check_PawnGameConditionChecker>
+  <QING_Perf_Check_PawnGenderMixedChecker>男女混住</QING_Perf_Check_PawnGenderMixedChecker>
+  <QING_Perf_Check_PawnHediffChecker>健康状态</QING_Perf_Check_PawnHediffChecker>
+  <QING_Perf_Check_PawnInjuryChecker>受伤状态</QING_Perf_Check_PawnInjuryChecker>
+  <QING_Perf_Check_PawnJobChecker>工作状态</QING_Perf_Check_PawnJobChecker>
+  <QING_Perf_Check_PawnLightChecker>明暗</QING_Perf_Check_PawnLightChecker>
+  <QING_Perf_Check_PawnLocationChecker>位置</QING_Perf_Check_PawnLocationChecker>
+  <QING_Perf_Check_PawnMechanitorChecker>机械师</QING_Perf_Check_PawnMechanitorChecker>
+  <QING_Perf_Check_PawnMentalStateChecker>精神状态</QING_Perf_Check_PawnMentalStateChecker>
+  <QING_Perf_Check_PawnMetalhorrorChecker>金属怪形</QING_Perf_Check_PawnMetalhorrorChecker>
+  <QING_Perf_Check_PawnMoodChecker>心情值</QING_Perf_Check_PawnMoodChecker>
+  <QING_Perf_Check_PawnMountainChecker>山脉</QING_Perf_Check_PawnMountainChecker>
+  <QING_Perf_Check_PawnNearbyLivingThingChecker>附近生命体</QING_Perf_Check_PawnNearbyLivingThingChecker>
+  <QING_Perf_Check_PawnNeedChecker>需求状态</QING_Perf_Check_PawnNeedChecker>
+  <QING_Perf_Check_PawnPollutionChecker>环境污染</QING_Perf_Check_PawnPollutionChecker>
+  <QING_Perf_Check_PawnRecentlyDamagedChecker>最近受伤</QING_Perf_Check_PawnRecentlyDamagedChecker>
+  <QING_Perf_Check_PawnRelationshipChecker>关系状态</QING_Perf_Check_PawnRelationshipChecker>
+  <QING_Perf_Check_PawnRoomChecker>房间环境</QING_Perf_Check_PawnRoomChecker>
+  <QING_Perf_Check_PawnSeaChecker>海洋</QING_Perf_Check_PawnSeaChecker>
+  <QING_Perf_Check_PawnSeasonChecker>季节</QING_Perf_Check_PawnSeasonChecker>
+  <QING_Perf_Check_PawnSickChecker>生病状态</QING_Perf_Check_PawnSickChecker>
+  <QING_Perf_Check_PawnSkillLevelChecker>技能等级</QING_Perf_Check_PawnSkillLevelChecker>
+  <QING_Perf_Check_PawnSocialTraitChecker>社交特性</QING_Perf_Check_PawnSocialTraitChecker>
+  <QING_Perf_Check_PawnSpaceHabitatChecker>太空环境</QING_Perf_Check_PawnSpaceHabitatChecker>
+  <QING_Perf_Check_PawnTemperatureChecker>温度</QING_Perf_Check_PawnTemperatureChecker>
+  <QING_Perf_Check_PawnTerrainChecker>地形类型</QING_Perf_Check_PawnTerrainChecker>
+  <QING_Perf_Check_PawnThoughtChecker>思想状态</QING_Perf_Check_PawnThoughtChecker>
+  <QING_Perf_Check_PawnTimeChecker>时间累计</QING_Perf_Check_PawnTimeChecker>
+  <QING_Perf_Check_PawnTimeOfDayChecker>时段</QING_Perf_Check_PawnTimeOfDayChecker>
+  <QING_Perf_Check_PawnWeatherChecker>天气</QING_Perf_Check_PawnWeatherChecker>
+  <QING_Perf_HediffMake>状态实例创建</QING_Perf_HediffMake>
+  <QING_Perf_HediffMount>原版状态挂载</QING_Perf_HediffMount>
+  <QING_Perf_HediffDetach>原版状态移除</QING_Perf_HediffDetach>
+  <QING_Perf_HediffSource>状态来源登记</QING_Perf_HediffSource>
+  <QING_Perf_HediffVisual>状态视觉初始化</QING_Perf_HediffVisual>
+  <QING_Perf_HediffNotice>状态通知</QING_Perf_HediffNotice>
+  <QING_Perf_BatchFlush>批末状态刷新</QING_Perf_BatchFlush>
+  <QING_Perf_EventDispatch>队列事件分发</QING_Perf_EventDispatch>
+  <QING_Perf_RiseExecute>复苏执行器</QING_Perf_RiseExecute>
+  <QING_Perf_RiseNative>原版复苏调用</QING_Perf_RiseNative>
+  <QING_Perf_SeaHits>海洋地图缓存命中</QING_Perf_SeaHits>
+  <QING_Perf_SeaScans>海洋地图扫描</QING_Perf_SeaScans>
+  <QING_Perf_MountainHits>山脉地图缓存命中</QING_Perf_MountainHits>
+  <QING_Perf_MountainScans>山脉地图扫描</QING_Perf_MountainScans>
+  <QING_Perf_HediffAdded>状态实际新增</QING_Perf_HediffAdded>
+  <QING_Perf_HediffReused>范围状态复用</QING_Perf_HediffReused>
+  <QING_Perf_HediffKept>已有状态保留</QING_Perf_HediffKept>
+  <QING_Perf_HediffRejected>挂载后未保留独立实例</QING_Perf_HediffRejected>
+  <QING_Perf_HediffMakeFailed>状态创建返回空</QING_Perf_HediffMakeFailed>
+  <QING_Perf_BatchMax>单批最多处理事件</QING_Perf_BatchMax>
+  <QING_Perf_QueueMax>最大队列积压</QING_Perf_QueueMax>
+  <QING_Perf_RiseDue>到期复苏尝试</QING_Perf_RiseDue>
+  <QING_Perf_RisePeak>单轮最多复苏尝试</QING_Perf_RisePeak>
+  <QING_Perf_RiseSuccess>复苏执行成功</QING_Perf_RiseSuccess>
+  <QING_Perf_RiseRetry>复苏等待重试</QING_Perf_RiseRetry>
+  <QING_Perf_RiseTimeout>复苏超时放弃</QING_Perf_RiseTimeout>
+  <QING_Perf_RiseInvalid>复苏请求失效</QING_Perf_RiseInvalid>
+  <QING_Perf_ShieldInvalid>无角色引用</QING_Perf_ShieldInvalid>
+  <QING_Perf_ShieldDead>死亡角色返回</QING_Perf_ShieldDead>
+  <QING_Perf_ShieldOffMap>未生成角色返回</QING_Perf_ShieldOffMap>
+  <QING_Perf_ShieldDepleted>护盾能量不足</QING_Perf_ShieldDepleted>
+  <QING_Perf_ShieldCooling>护盾冷却中</QING_Perf_ShieldCooling>
+  <QING_Perf_ShieldHidden>护盾未征召隐藏</QING_Perf_ShieldHidden>
+  <QING_Perf_ShieldGraphic>护盾贴图或材质缺失</QING_Perf_ShieldGraphic>
+  <QING_Perf_TickDetail>最慢游戏刻（含渲染）&#9;累计 (ms)&#9;分配 (B)&#9;处理事件&#9;新增状态&#9;全量刷新&#9;复苏尝试&#9;最大单次自身耗时模块</QING_Perf_TickDetail>
+  <QING_Perf_StateDetail>状态定义&#9;申请&#9;实际新增&#9;范围复用&#9;移除调用&#9;应用耗时 (ms)&#9;应用分配 (B)&#9;120刻内同角色重复新增（下限）&#9;移除耗时 (ms)&#9;移除峰值 (ms)&#9;移除分配 (B)&#9;死亡时移除&#9;离图时移除&#9;挂载自身分配 (B)&#9;挂载峰值 (ms)</QING_Perf_StateDetail>
+  <QING_Perf_EventDetail>事件类型&#9;队列分发&#9;即时处理&#9;队列分发耗时 (ms)&#9;队列分配 (B)</QING_Perf_EventDetail>
+  <QING_Perf_DetailOther>其他</QING_Perf_DetailOther>
+  <QING_Perf_Event_TraitAddedEvent>特性新增</QING_Perf_Event_TraitAddedEvent>
+  <QING_Perf_Event_TraitRemovedEvent>特性移除</QING_Perf_Event_TraitRemovedEvent>
+  <QING_Perf_Event_PawnKilledEvent>角色死亡</QING_Perf_Event_PawnKilledEvent>
+  <QING_Perf_Event_PawnResurrectedEvent>角色复活</QING_Perf_Event_PawnResurrectedEvent>
+  <QING_Perf_Event_PawnSpawnedEvent>角色生成</QING_Perf_Event_PawnSpawnedEvent>
+  <QING_Perf_Event_PawnCounterEvent>角色计数</QING_Perf_Event_PawnCounterEvent>
+  <QING_Perf_ShieldMapSkipped>无护盾地图跳过（绘制轮次）</QING_Perf_ShieldMapSkipped>
+  <QING_Perf_AbsentTrait>无持有者跳过</QING_Perf_AbsentTrait>
+  <QING_Perf_IneligibleMaster>无效奴隶主来源跳过</QING_Perf_IneligibleMaster>
+  <QING_Perf_ShieldGate>护盾地图绘制（含筛选）</QING_Perf_ShieldGate>
+  <QING_Perf_TraitRemoveSync>移除特性状态与依赖同步</QING_Perf_TraitRemoveSync>
+  <QING_Perf_TraitAddSync>新增特性状态与依赖同步</QING_Perf_TraitAddSync>
+  <QING_Perf_ConditionKey>条件反射键构建</QING_Perf_ConditionKey>
+  <QING_Perf_EventSlices>提前处理批次</QING_Perf_EventSlices>
+  <QING_Perf_SliceMax>提前批次最多处理</QING_Perf_SliceMax>
+  <QING_Perf_EventDeadline>到期积压超过64条的批次</QING_Perf_EventDeadline>
+  <QING_Perf_SyncOnly>仅依赖同步的新增事件</QING_Perf_SyncOnly>
+  <QING_Perf_EventMerged>已合并的生成期同步</QING_Perf_EventMerged>
+  <QING_Perf_ExpandedSlices>提前批次实际超过64条</QING_Perf_ExpandedSlices>
+  <QING_Perf_RadiusGrid>范围空间索引</QING_Perf_RadiusGrid>
+  <QING_Perf_DistanceJob>距离任务（含准备和等待）</QING_Perf_DistanceJob>
+  <QING_Perf_JobPoints>并行距离计算点数</QING_Perf_JobPoints>
+  <QING_Perf_GridBuild>范围索引重建</QING_Perf_GridBuild>
+  <QING_Perf_GridReuse>范围索引复用</QING_Perf_GridReuse>
+  <QING_Perf_LocalMerged>批内本地依赖合并</QING_Perf_LocalMerged>
+  <QING_Perf_ColdColumns>首次 (ms)	后续平均 (ms)	后续峰值 (ms)&#9;首次分配 (B)&#9;后续平均分配 (B)</QING_Perf_ColdColumns>
+  <QING_Perf_ShieldEnergy>护盾能量读取</QING_Perf_ShieldEnergy>
+  <QING_Perf_ShieldMaterial>护盾材质获取</QING_Perf_ShieldMaterial>
+  <QING_Perf_ShieldSubmit>护盾绘制提交</QING_Perf_ShieldSubmit>
+  <QING_Perf_DirtyGrant>脏标记能力校验</QING_Perf_DirtyGrant>
+  <QING_Perf_DirtyRefresh>脏标记状态更新</QING_Perf_DirtyRefresh>
+  <QING_Perf_RiseAfter>复苏后处理</QING_Perf_RiseAfter>
+  <QING_Perf_Steady>跳过前600刻（剩余刻数 / 每千刻毫秒 / 每千刻分配字节）</QING_Perf_Steady>
+  <QING_Perf_MountHooks>挂载前事件处理</QING_Perf_MountHooks>
+  <QING_Perf_MountCounter>挂载后疾病计数</QING_Perf_MountCounter>
+  <QING_Perf_RiseGene>复苏追加基因</QING_Perf_RiseGene>
+  <QING_Perf_RiseFaction>复苏阵营处理</QING_Perf_RiseFaction>
+  <QING_Perf_BodyAdd>挂载部位血量检查</QING_Perf_BodyAdd>
+  <QING_Perf_BodyRemove>移除部位血量检查</QING_Perf_BodyRemove>
+  <QING_Perf_RiseLog>复苏日志</QING_Perf_RiseLog>
+  <QING_Perf_RiseShambler>蹒跚者复苏</QING_Perf_RiseShambler>
+  <QING_Perf_RiseMutant>变异转换</QING_Perf_RiseMutant>
+  <QING_Perf_EventInvalidate>事件索引失效</QING_Perf_EventInvalidate>
+  <QING_Perf_EventDedup>事件去重</QING_Perf_EventDedup>
+  <QING_Perf_EventEnqueue>事件入队</QING_Perf_EventEnqueue>
+  <QING_Perf_ShieldEligibility>护盾显示资格</QING_Perf_ShieldEligibility>
+  <QING_Perf_NearbyScan>附近名单直查</QING_Perf_NearbyScan>
+  <QING_Perf_NearbyDirect>附近直查次数</QING_Perf_NearbyDirect>
+  <QING_Perf_NearbyLarge>附近多格回退</QING_Perf_NearbyLarge>
+  <QING_Perf_NearbyRadial>附近逐格扫描</QING_Perf_NearbyRadial>
+  <QING_Perf_ShieldReuse>护盾同刻复用</QING_Perf_ShieldReuse>
+  <QING_Perf_RemoveRegistered>移除时注销实例</QING_Perf_RemoveRegistered>
+  <QING_Perf_RemoveFallback>移除时按来源清理</QING_Perf_RemoveFallback>
+  <QING_Perf_RemoveNotify>移除时通知依赖</QING_Perf_RemoveNotify>
+  <QING_Perf_ShieldOffView>护盾视野外</QING_Perf_ShieldOffView>
+  <QING_Perf_ShieldOccluded>护盾越界或被雾雪遮挡</QING_Perf_ShieldOccluded>
+  <QING_Perf_ShieldInvisible>护盾因心理隐形跳过</QING_Perf_ShieldInvisible>
+  <QING_Perf_RenderSplit>采样区间&#9;其余模块 (ms/千刻)&#9;护盾地图绘制 (ms/千刻)&#9;护盾绘制轮次&#9;护盾每轮 (μs)</QING_Perf_RenderSplit>
+  <QING_Perf_RenderAll>全段</QING_Perf_RenderAll>
+  <QING_Perf_RenderSteady>跳过前600刻</QING_Perf_RenderSteady>
+  <QING_Perf_MountDynamic>挂载动态触发器初始化</QING_Perf_MountDynamic>
+  <QING_Perf_MountEventCounter>挂载事件计数器初始化</QING_Perf_MountEventCounter>
+  <QING_Perf_RiseResurrect>普通及变异前复活</QING_Perf_RiseResurrect>
+  <QING_Perf_RiseNotify>复苏通知（本模组）</QING_Perf_RiseNotify>
+  <QING_Perf_RiseEligibility>蹒跚者复苏资格</QING_Perf_RiseEligibility>
+  <QING_Perf_MountSegments>挂载分段（仅完整观测，含补丁，不再计入合计）	次数	累计 (ms)	分配 (B)	峰值 (ms)	单次最大分配 (B)</QING_Perf_MountSegments>
+  <QING_Perf_MountSegment0>进入至 AddDirect 后缀</QING_Perf_MountSegment0>
+  <QING_Perf_MountSegment1>AddDirect 后缀至健康检查后缀</QING_Perf_MountSegment1>
+  <QING_Perf_MountSegment2>健康检查后缀至返回</QING_Perf_MountSegment2>
+  <QING_Perf_ShamblerSegments>蹒跚者分段（仅完整观测，已计入原版调用）	次数	累计 (ms)	分配 (B)	峰值 (ms)	单次最大分配 (B)</QING_Perf_ShamblerSegments>
+  <QING_Perf_ShamblerSegment0>进入至复苏通知后缀</QING_Perf_ShamblerSegment0>
+  <QING_Perf_ShamblerSegment1>本模组复苏通知</QING_Perf_ShamblerSegment1>
+  <QING_Perf_ShamblerSegment2>通知结束至原版返回</QING_Perf_ShamblerSegment2>
+  <QING_Perf_ResurrectSegments>普通及变异前复活分段（仅完整观测，已计入原版调用）	次数	累计 (ms)	分配 (B)	峰值 (ms)	单次最大分配 (B)</QING_Perf_ResurrectSegments>
+  <QING_Perf_ResurrectSegment0>进入至复苏通知后缀</QING_Perf_ResurrectSegment0>
+  <QING_Perf_ResurrectSegment1>本模组复苏通知</QING_Perf_ResurrectSegment1>
+  <QING_Perf_ResurrectSegment2>通知结束至原版返回</QING_Perf_ResurrectSegment2>
+  <QING_Perf_LimbFast>挂载期间肢体遍历优化次数</QING_Perf_LimbFast>
+  <QING_Perf_LimbFallback>挂载期间肢体计算回退次数</QING_Perf_LimbFallback>
+  <QING_Perf_LimbConflict>因补丁兼容性保留原版的挂载次数</QING_Perf_LimbConflict>
+  <QING_Perf_LimbHarFast>其中使用外星种族框架选择身体的优化次数</QING_Perf_LimbHarFast>
+  <QING_Perf_LimbConflictDetail>首次肢体兼容回退（目标 / 归属 / 补丁或原因）</QING_Perf_LimbConflictDetail>
+  <QING_Perf_NeedRecalc>特性同步触发的需求重算</QING_Perf_NeedRecalc>
+  <QING_Perf_NeedLog>需求调试日志（含生成期批处理）</QING_Perf_NeedLog>
+  <QING_Perf_NeedLogLines>需求调试明细条数</QING_Perf_NeedLogLines>
+  <QING_Perf_NeedLogWrites>需求调试日志写出次数</QING_Perf_NeedLogWrites>
 </LanguageData>

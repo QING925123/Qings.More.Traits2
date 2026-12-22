@@ -194,7 +194,7 @@ namespace QING_Traits
             for (int i = 0; i < allTraits.Count; i++)
             {
                 Trait trait = allTraits[i];
-                if (trait == null || trait.def == null)
+                if (trait == null || trait.Suppressed || trait.def == null)
                 {
                     continue; // 空特性跳过
                 }

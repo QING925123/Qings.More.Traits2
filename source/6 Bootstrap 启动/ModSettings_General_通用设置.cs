@@ -378,12 +378,13 @@ namespace QING_Traits
 
         private float GeneralBlockAgeBased(float x, float y, float width, bool draw)
         {
-            // 行构成：婴儿开关 + (婴儿滑块) + 间隔 + 儿童开关 + (儿童滑块)
+            // 行构成：婴儿开关 + (婴儿滑块) + 间隔 + 儿童开关 + (儿童滑块) + 间隔 + 成长排除阅历开关
             float bodyH = QingTheme.RowH;
             if (Settings.NoTraitsForBabies) bodyH += QingTheme.GapS + QingTheme.SliderH;
             bodyH += QingTheme.GapL;
             bodyH += QingTheme.RowH;
             if (Settings.NoTraitsForChildren) bodyH += QingTheme.GapS + QingTheme.SliderH;
+            bodyH += QingTheme.GapL + QingTheme.RowH;
 
             float panelH = QingTheme.PanelPadY * 2f + bodyH;
             float totalH = QingTheme.TitleH + QingTheme.GapXS + panelH + QingTheme.SectionGap;
@@ -429,6 +430,23 @@ namespace QING_Traits
                     new Rect(inner.x, cur, inner.width, QingTheme.SliderH),
                     "QING_Settings_ChildrenTraitsMin", Settings.ChildrenTraitsMin, 0f, 8f, QingTheme.Success, 1210,
                     "QING_Settings_ChildrenTraitsMin_Tooltip");
+                cur += QingTheme.SliderH;
+            }
+
+            cur += QingTheme.GapL;
+
+            // ── 儿童成长时刻排除「阅历」标签特性
+            // 原版成长时刻的候选权重取 TraitDef 自身 commonality，不认本 Mod 的刷新率设置，
+            // 所以「需要人生履历才成立」的特性会随机长到小孩身上。开这个就按标签剔掉。
+            // 属于年龄分段规则而非界面显示，故放在这里而不是「其他 → UI 显示设置」。
+            bool excludeExperience = Settings.ExcludeExperienceTraitsFromGrowth;
+            GeneralCheckRow(new Rect(inner.x, cur, inner.width, QingTheme.RowH),
+                "QING_Settings_AgeBased_ExcludeExperienceTraits",
+                ref Settings.ExcludeExperienceTraitsFromGrowth,
+                "QING_Settings_AgeBased_ExcludeExperienceTraits_Tooltip");
+            if (Settings.ExcludeExperienceTraitsFromGrowth != excludeExperience)
+            {
+                WriteSettings();
             }
 
             return totalH;

@@ -76,7 +76,7 @@ namespace QING_Traits.Components
         /// </summary>
         private void DoTickInternal()
         {
-            TryTriggerCombatPanic();
+            if (PeriodicHolders.HasTrauma()) TryTriggerCombatPanic();
         }
 
         /// <summary>

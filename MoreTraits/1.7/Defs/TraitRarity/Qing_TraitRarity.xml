@@ -2,7 +2,7 @@
 <Defs>
 	<!-- 
 
-	总计：345			
+	总计：350
 -->
 	<!--============================================================== UR 级别特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
@@ -80,6 +80,7 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_KJJS</li>
 			<li>QING_LEMJ</li>
 			<li>QING_CLPT</li>
+			<li>QING_YWZ</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== SR 级别特性 ==============================================================-->
@@ -137,6 +138,7 @@
 			<li>QING_TBWH</li>
 			<li>QING_HLZ</li>
 			<li>QING_LCTY</li>
+			<li>QING_ZDZ</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_LNDX</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XLCM</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_XYQY</li>
@@ -156,6 +158,7 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SKJL</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_LHY</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_YYJHT</li>
+			<li>QING_YJKR</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--============================================================== R 级别特性 ==============================================================-->
@@ -252,6 +255,7 @@
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SKSW</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_TZ</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">QING_SXDN</li>
+			<li>QING_DKQH</li>
 		</traitDefNames>
 	</QING_Traits.TraitRaritySystem.TraitRarityListDef>
 	<!--==============================================================  N 级别特性 ==============================================================-->
@@ -319,6 +323,7 @@
 			<li>QING_YX</li>
 			<li>QING_CKKJ</li>
 			<li>QING_MM</li>
+			<li>QING_JB</li>
 			<li>QING_SBSQ</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_NC</li>
 			<li MayRequire="Ludeon.RimWorld.Royalty">QING_DGTJF_JY</li>

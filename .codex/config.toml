@@ -1,0 +1,6 @@
+[mcp_servers.deepseek_delegate]
+command = 'node'
+args = ['tools/DeepSeekMcp/deepseek-mcp.mjs']
+cwd = 'D:/鲸鱼娘工作区/环世界mod制作/青的更多特性【More Traits】'
+env_vars = ['DEEPSEEK_API_KEY']
+tool_timeout_sec = 100

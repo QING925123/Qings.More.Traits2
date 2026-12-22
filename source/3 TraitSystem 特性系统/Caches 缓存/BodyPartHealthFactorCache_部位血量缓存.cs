@@ -180,7 +180,7 @@ namespace QING_Traits.Patches
             {
                 for (int i = 0; i < traits.Count; i++)
                 {
-                    if (traits[i]?.def != null && _relevantTraits.Contains(traits[i].def))
+                    if (traits[i] is { Suppressed: false, def: not null } trait && _relevantTraits.Contains(trait.def))
                         return true;
                 }
             }
@@ -524,7 +524,8 @@ namespace QING_Traits.Patches
             // 第一遍：加法修正
             for (int i = 0; i < allTraits.Count; i++)
             {
-                TraitDegreeData curData = allTraits[i]?.CurrentData;
+                if (allTraits[i] is not { Suppressed: false } trait) continue;
+                TraitDegreeData curData = trait.CurrentData;
 
                 if (curData?.statOffsets == null) continue;
 
@@ -542,7 +543,8 @@ namespace QING_Traits.Patches
             // 第二遍：乘法修正
             for (int i = 0; i < allTraits.Count; i++)
             {
-                TraitDegreeData curData = allTraits[i]?.CurrentData;
+                if (allTraits[i] is not { Suppressed: false } trait) continue;
+                TraitDegreeData curData = trait.CurrentData;
 
                 if (curData?.statFactors == null) continue;
 

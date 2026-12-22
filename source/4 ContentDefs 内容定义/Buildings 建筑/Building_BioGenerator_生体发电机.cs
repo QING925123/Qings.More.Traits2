@@ -193,6 +193,7 @@ namespace QING_Traits
             for (int i = 0; i < traits.Count; i++)
             {
                 Trait trait = traits[i];
+                if (trait == null || trait.Suppressed) continue;
                 RarityType rarity = TraitColorLoader.GetTraitRarityType(trait.def, trait.Degree);
 
                 totalPower += rarity switch

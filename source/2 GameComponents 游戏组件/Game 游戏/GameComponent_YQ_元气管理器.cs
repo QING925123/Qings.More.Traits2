@@ -62,6 +62,7 @@ namespace QING_Traits
             if (Current.Game == null || Find.TickManager == null)
                 return;
 
+            if (!PeriodicHolders.HasVitality()) return;
             if (vitalityAuraDef == null)
             {
                 vitalityAuraDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("QING_YQ_VitalityAura");
@@ -88,20 +89,21 @@ namespace QING_Traits
 
         private void CheckMapForVitalityAura(Map map)
         {
-            var relevantPawns = GetRelevantPawns(map);
-            // 池化后永远不为 null（只是可能为空列表），所以这里不再需要 null 检查
-            if (relevantPawns.Count == 0) return;
+            // 没有来源时不复制目标名单。首个有效来源才建立本轮目标快照。
+            List<Pawn> targets = null;
+            ApplySources(map.mapPawns.FreeColonistsSpawned, map, ref targets);
+            ApplySources(map.mapPawns.PrisonersOfColonySpawned, map, ref targets);
+        }
 
-            for (int i = 0; i < relevantPawns.Count; i++)
+        private void ApplySources(IReadOnlyList<Pawn> sources, Map map, ref List<Pawn> targets)
+        {
+            if (sources == null) return;
+            for (int i = 0; i < sources.Count; i++)
             {
-                Pawn vitalitySource = relevantPawns[i];
-                if (vitalitySource == null || vitalitySource.Dead || !vitalitySource.Spawned)
-                    continue;
-
-                if (!QING_TraitCache.HasTrait(vitalitySource, "QING_YQ"))
-                    continue;
-
-                ApplyVitalityAuraToNearbyPawns(vitalitySource, relevantPawns);
+                var source = sources[i];
+                if (source == null || source.Dead || !source.Spawned || !QING_TraitCache.HasTrait(source, "QING_YQ")) continue;
+                targets ??= GetRelevantPawns(map);
+                ApplyVitalityAuraToNearbyPawns(source, targets);
             }
         }
 
@@ -180,5 +182,44 @@ namespace QING_Traits
         }
 
         #endregion
+    }
+
+    // 无持有者时共享休眠判断。只判断特性存在，不缓存阵营、压制或存活状态。
+    internal static class PeriodicHolders
+    {
+        private static int version, scannedAt;
+        private static bool ready, vitality, trauma;
+        internal static void Reset() => ready = false;
+        internal static bool HasVitality() { Refresh(); return vitality; }
+        internal static bool HasTrauma() { Refresh(); return trauma; }
+
+        private static void Refresh()
+        {
+            int now = GenTicks.TicksGame;
+            if (ready && version == MapTraitCache.TraitRevision && (uint)(now - scannedAt) < 2000u) return;
+            bool yq = false, panic = false;
+            foreach (var map in Find.Maps)
+            {
+                var pawns = map.mapPawns.AllPawnsSpawned;
+                // 大型袭击直接走原有的小范围名单，避免为两个低频任务遍历整波敌人。
+                if (pawns.Count > 128) { yq = panic = true; break; }
+                for (int i = 0; i < pawns.Count && !(yq && panic); i++)
+                {
+                    var traits = pawns[i].story?.traits?.allTraits;
+                    if (traits == null) continue;
+                    for (int j = 0; j < traits.Count; j++)
+                    {
+                        string id = traits[j]?.def?.defName;
+                        if (id == "QING_YQ") yq = true;
+                        else if (id == "QING_CSYJ") panic = true;
+                    }
+                }
+            }
+            vitality = yq;
+            trauma = panic;
+            scannedAt = now;
+            version = MapTraitCache.TraitRevision;
+            ready = true;
+        }
     }
 }

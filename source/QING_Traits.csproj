@@ -196,6 +196,7 @@
     <Compile Include="0 Framework 框架\Registry 注册中心\QingCacheManagerBase_缓存管理器基类.cs" />
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\TraitCache_通用特性缓存.cs" />
     <Compile Include="3 TraitSystem 特性系统\Caches 缓存\MapTraitCache_地图特性缓存.cs" />
+    <Compile Include="3 TraitSystem 特性系统\Caches 缓存\MapEnvironmentCache_地图环境缓存.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- BookSystem 说明书系统 -->
@@ -228,6 +229,7 @@
     <!-- 特性监视控制台 - 角色标记（存档级） -->
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_PawnMark_角色标记管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QING_CLPTManager_触类旁通管理器.cs" />
+    <Compile Include="2 GameComponents 游戏组件\Game 游戏\GameComponent_QING_YWZManager_影武者管理器.cs" />
     <Compile Include="2 GameComponents 游戏组件\StatusEffects 状态效果\HediffComps 健康状态组件\HediffComp_TraitDraftVisualEffect_特性Draft视觉效果.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
@@ -297,6 +299,7 @@
     <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_QingTraits_虚拟组件.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\GameComponent_UnifiedTickScheduler_统一Tick调度器.cs" />
     <Compile Include="0 Framework 框架\Registry 注册中心\PerfMonitor_性能采样.cs" />
+    <Compile Include="0 Framework 框架\Registry 注册中心\PerfDetails_性能明细.cs" />
     <Compile Include="0 Framework 框架\EventBus 事件总线\EventManager_旧存档兼容层.cs" />
     <Compile Include="3 TraitSystem 特性系统\TraitManager_特性管理工具.cs" />
     <Compile Include="1 Utils 工具\Common 通用\RelationHelper_关系工具类.cs" />
@@ -526,6 +529,7 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_殖民者栏隐藏容器角色.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_容器建筑任意方向进入.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_精神状态免疫.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_癫狂契护_崩溃回响.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_肉仆.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_自然之灵羁绊.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_角色编辑器.cs" />
@@ -538,6 +542,10 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_武器特性空引用防御.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_兽耳屋勤工兼容.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_基因库动态容量.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_跳跃射程_基因技能.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_震地者_跳跃落地地震波.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_应急扩容_护盾击破补充.cs" />
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_影武者_影返与静置力场.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_索引型基因库自动搬运.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_蹒跚怪状态防护.cs" />
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_隐藏内部健康状态.cs" />
@@ -549,6 +557,8 @@
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_触类旁通_Gizmo注入.cs" />
     <!-- 记仇：恩怨系统（好感放大合并进 Patch_特性心情统一修正，此处只放行为层补丁） -->
     <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_记仇_恩怨系统.cs" />
+    <!-- 公告入口：主菜单按钮 + 进入游戏自动弹出未读公告 -->
+    <Compile Include="0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_公告入口.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- QuestNodes 任务节点 -->
@@ -603,6 +613,7 @@
     <Compile Include="6 Bootstrap 启动\ModSettings_General_通用设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Helpers_设置辅助.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Other_其他设置.cs" />
+    <Compile Include="6 Bootstrap 启动\ModSettings_Notice_公告页签.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_模组设置.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Data_特性设置数据类.cs" />
     <Compile Include="6 Bootstrap 启动\ModSettings_Traits_Main_特性设置主方法.cs" />
@@ -752,6 +763,8 @@
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\Patch_ShieldRenderer_护盾渲染.cs" />
     <!-- 特性监视控制台 - 已标记角色的头顶图标绘制 -->
     <Compile Include="2 GameComponents 游戏组件\Visual 视觉\PawnMarkVisualDrawer_标记头顶绘制.cs" />
+    <!-- 影武者 - 虚影与静置力场的世界内倒计时绘制 -->
+    <Compile Include="2 GameComponents 游戏组件\Visual 视觉\QING_YWZCountdownDrawer_影武者倒计时绘制.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- Utilities 工具类 -->
@@ -799,6 +812,16 @@
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitMonitorConsole_特性监视窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_TraitManualSort_手动排序窗口.cs" />
     <Compile Include="5 UI 界面\Windows 窗口\Window_GlossaryBook_词条手册窗口.cs" />
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- Notices 公告：Markdown 更新日志解析 + 已读状态 + 公告板窗口 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <Compile Include="5 UI 界面\Notices 公告\NoticeEntry_公告条目.cs" />
+    <Compile Include="5 UI 界面\Notices 公告\NoticeLangSplitter_语言分段器.cs" />
+    <Compile Include="5 UI 界面\Notices 公告\NoticeFileParser_公告文件解析器.cs" />
+    <Compile Include="5 UI 界面\Notices 公告\NoticeReadState_已读状态.cs" />
+    <Compile Include="5 UI 界面\Notices 公告\NoticeRepository_公告仓库.cs" />
+    <Compile Include="5 UI 界面\Notices 公告\Window_NoticeBoard_公告板窗口.cs" />
 
     <!-- ═══════════════════════════════════════════════════════════ -->
     <!-- 落雷范例：WeatherEvent 派生 + 分帧调度器 -->

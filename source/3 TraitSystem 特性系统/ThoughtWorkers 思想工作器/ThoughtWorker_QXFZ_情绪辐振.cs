@@ -17,7 +17,7 @@ namespace QING_Traits
                 var traits = p.story.traits.allTraits;
                 for (int i = 0; i < traits.Count; i++)
                 {
-                    if (traits[i]?.def?.defName == "QING_QXFZ")
+                    if (traits[i] is { Suppressed: false } trait && trait.def?.defName == "QING_QXFZ")
                     {
                         hasQXFTrait = true;
                         break;

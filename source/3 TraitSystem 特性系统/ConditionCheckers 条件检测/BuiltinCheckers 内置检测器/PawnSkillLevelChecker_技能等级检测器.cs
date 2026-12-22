@@ -441,6 +441,7 @@ namespace QING_Traits.ConditionCheckers
 
             foreach (Trait trait in context.Pawn.story.traits.allTraits)
             {
+                if (trait == null || trait.Suppressed) continue;
                 // 如果指定了特性列表，只检查这些特性
                 if (affectingTraits.Count > 0 && !affectingTraits.Contains(trait.def))
                     continue;

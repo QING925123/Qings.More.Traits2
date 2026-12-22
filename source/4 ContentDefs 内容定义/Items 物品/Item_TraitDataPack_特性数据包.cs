@@ -321,8 +321,6 @@ namespace QING_Traits
                 MessageTypeDefOf.PositiveEvent,
                 historical: true
             );
-
-            LogUtil.Message("特性数据包使用成功: " + target.LabelShort + " 获得了 " + trait.LabelCap);
         }
 
         private void SyncSkillGains(Pawn target, Trait trait)

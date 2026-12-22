@@ -149,5 +149,9 @@
 				<showImmunityNotification>true</showImmunityNotification>
 			</li>
 		</modExtensions>
+		<conflictingTraits>
+			<li>QING_SCBQ</li>
+			<li>QING_TBKR</li>
+		</conflictingTraits>
 	</TraitDef>
 </Defs>

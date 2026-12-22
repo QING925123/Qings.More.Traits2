@@ -379,11 +379,6 @@ namespace QING_Traits.PatchSystem.Need
             }
 
             __result = true;
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[QING Patch:NeedSupport] 放行需求 {nd.defName} → {___pawn.LabelShortCap}（特性启用）");
-            }
         }
     }
 
@@ -427,11 +422,6 @@ namespace QING_Traits.PatchSystem.Need
             }
 
             __result = true;
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[QING Patch:NeedSupport] 充电站 {chargerDef.defName} 对非机械体种族 {mechRace.defName} 放行");
-            }
         }
     }
 
@@ -618,11 +608,6 @@ namespace QING_Traits.PatchSystem.Need
 
             // 填满当前值（不触碰 MaxLevel，保持需求定义自身的量程）
             need.CurLevel = need.MaxLevel;
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
-            {
-                LogUtil.Message($"[QING Patch:NeedSupport] 初始化需求 {nd.defName} → {___pawn.LabelShortCap} 满值 {need.CurLevel:0.##}/{need.MaxLevel:0.##}");
-            }
         }
     }
 
@@ -648,7 +633,7 @@ namespace QING_Traits.PatchSystem.Need
         /// 让指定小人的「特性声明」与「实际需求列表」保持一致。
         /// </summary>
         /// <param name="pawn">目标小人；null 或没有 story/traits 时直接返回（动物、机械体等）</param>
-        /// <param name="source">调用来源，仅用于调试日志</param>
+        /// <param name="source">调用来源，用于同步失败时的错误日志</param>
         /// <param name="rebuildNeedCache">
         /// 是否需要先重建 TraitSet 的 enablesNeeds / disablesNeeds 缓存。
         /// 【重要】从 TraitSet.RecacheTraits 的后置补丁调用时必须传 false ——
@@ -665,7 +650,7 @@ namespace QING_Traits.PatchSystem.Need
             syncing = true;
             try
             {
-                SyncInternal(pawn, source, rebuildNeedCache);
+                SyncInternal(pawn, rebuildNeedCache);
             }
             catch (Exception ex)
             {
@@ -679,7 +664,7 @@ namespace QING_Traits.PatchSystem.Need
         }
 
         /// <summary>实际同步逻辑（已在 Sync 的守卫与异常保护内执行）</summary>
-        private static void SyncInternal(Pawn pawn, string source, bool rebuildNeedCache)
+        private static void SyncInternal(Pawn pawn, bool rebuildNeedCache)
         {
             // ---------- 防御：动物 / 机械体 / 尚未初始化的 Pawn 可能没有 story 或 traits ----------
             if (pawn?.story?.traits == null)
@@ -698,11 +683,10 @@ namespace QING_Traits.PatchSystem.Need
             //   · 该有却没有 → AddNeed → 触发本 mod「补丁五」把新需求直接填满（CurLevel = MaxLevel）
             //   · 不该有却有 → RemoveNeed
             // 该方法本身只读取 traits 的缓存字典，不会回调 RecacheTraits，因此不存在递归风险。
-            pawn.needs?.AddOrRemoveNeedsAsAppropriate();
-
-            if (Qing_Mod.Settings?.ShowDebugLog == true)
+            if (pawn.needs != null)
             {
-                LogUtil.Message($"[QING Patch:NeedSupport] 已同步特性→需求（来源：{source}）→ {pawn.LabelShortCap}");
+                using var recalc = PerfMonitor.Measure(PerfModule.NeedRecalc);
+                pawn.needs.AddOrRemoveNeedsAsAppropriate();
             }
         }
 

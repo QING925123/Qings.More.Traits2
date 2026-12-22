@@ -10,6 +10,7 @@ namespace QING_Traits.ConditionCheckers
     /// </summary>
     public class ConditionCheckContext
     {
+        internal bool IncludeDetail { get; set; } = true;
         private Pawn _pawn;
         private Room _room;
         private Map _map;
@@ -151,7 +152,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public T GetExtraData<T>(string key, T defaultValue = default)
         {
-            if (ExtraData.TryGetValue(key, out object value) && value is T typedValue)
+            if (_extraData != null && _extraData.TryGetValue(key, out object value) && value is T typedValue)
             {
                 return typedValue;
             }
@@ -182,6 +183,7 @@ namespace QING_Traits.ConditionCheckers
                 Map = Map,
                 // 只在源对象有数据时才复制字典（避免不必要的分配）
                 ExtraData = _extraData != null ? new Dictionary<string, object>(_extraData) : null,
+                IncludeDetail = IncludeDetail,
                 ResultDetail = ResultDetail,
                 IsConditionMet = IsConditionMet
             };

@@ -149,9 +149,7 @@ namespace QING_Traits
             }
 
             List<TraitDef> pool = BuildRarityPool(minTier);
-            LogUtil.Message($"[QING任务] 稀有特性池初始化（保底 {minTier}）总计: {pool.Count}");
 
-            int added = 0;
             for (int i = 0; i < rollChances.Count; i++)
             {
                 float chance = rollChances[i];
@@ -176,18 +174,12 @@ namespace QING_Traits
                     continue;
                 }
 
-                if (TryApplyTrait(pawn, selected, contextPrefix, i))
-                {
-                    added++;
-                    string tierLabel = TraitRaritySystem.TraitColorLoader.GetTraitRarityType(selected, 0).ToString();
-                    LogUtil.Message($"[QING任务] 第 {i + 1} 次抽取成功 (阈值 {chance:P0}) -> {tierLabel} | 获得: {selected.LabelCap}");
-                }
+                TryApplyTrait(pawn, selected, contextPrefix, i);
 
                 // 从池中移除已选及其冲突特性，避免重复/冲突
                 pool.RemoveAll(t => t == selected ||
                     (!selected.conflictingTraits.NullOrEmpty() && selected.conflictingTraits.Contains(t)));
             }
-            LogUtil.Message($"[QING任务] 稀有特性赋予完成，共附加 {added} 个。");
         }
 
         /// <summary>

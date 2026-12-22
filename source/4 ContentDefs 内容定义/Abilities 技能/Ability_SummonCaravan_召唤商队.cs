@@ -129,20 +129,9 @@ namespace QING_Traits
                     );
                 }
 
-                // 6. 添加简单的视觉特效
-                if (caster.Spawned)
-                {
-                    // 只在施法者位置显示简单的灵能效果
-                    for (int i = 0; i < 3; i++)
-                    {
-                        Vector3 pos = caster.DrawPos + new Vector3(
-                            Rand.Range(-1f, 1f),
-                            0,
-                            Rand.Range(-1f, 1f)
-                        );
-                        FleckMaker.Static(pos, map, FleckDefOf.PsycastAreaEffect, 1.0f);
-                    }
-                }
+                // 事件真正接受请求后才给出金币与抵达音。
+                QingCastCue.PointToCaravan(caster, parms.spawnCenter);
+                Patch_Ability_FinishFx.Confirm(parent, caster);
             }
             else
             {

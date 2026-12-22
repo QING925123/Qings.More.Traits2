@@ -367,6 +367,7 @@ namespace QING_Traits
 
             fullCheckBatchDepth--;
             if (fullCheckBatchDepth != 0) return;
+            using var batchSample = PerfMonitor.Measure(PerfModule.BatchFlush);
             if (fullCheckPending)
             {
                 fullCheckPending = false;

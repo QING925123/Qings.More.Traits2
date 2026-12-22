@@ -811,4 +811,24 @@
 		</requiredTraits>
 	</ThoughtDef>
 
+	<!-- ===== 癫狂契护：每次从精神崩溃中清醒后的回响 ===== -->
+	<ThoughtDef>
+		<defName>QING_Thought_DKQH_HuiXiang</defName>
+		<thoughtClass>Thought_Memory</thoughtClass>
+		<!-- 持续 3 天，最多 3 层，每层全额生效（合计 -75） -->
+		<durationDays>3</durationDays>
+		<stackLimit>3</stackLimit>
+		<stackedEffectMultiplier>1.0</stackedEffectMultiplier>
+		<stages>
+			<li>
+				<label>癫狂回响</label>
+				<description>仍有东西在我头脑中回响。霍拉克斯的低语尚未退去，每个从崩溃中醒来的夜晚，它都更清晰一些。</description>
+				<baseMoodEffect>-25</baseMoodEffect>
+			</li>
+		</stages>
+		<requiredTraits>
+			<li>QING_DKQH</li>
+		</requiredTraits>
+	</ThoughtDef>
+
 </Defs>

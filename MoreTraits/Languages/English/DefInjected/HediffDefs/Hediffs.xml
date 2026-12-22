@@ -208,4 +208,9 @@
 	<VoidCalling.description>The mind resonates with the void, perceiving the flow of psychic energy more clearly and greatly raising psychic sensitivity.</VoidCalling.description>
 	<!-- EN: 虚空唤灵 -->
 	<VoidCalling.label>Void Calling</VoidCalling.label>
+	<!-- ===== QING_Hediff_DKQH 癫狂契护 ===== -->
+	<!-- EN: 癫狂契护 -->
+	<QING_Hediff_DKQH.label>Frenzied Pact</QING_Hediff_DKQH.label>
+	<!-- EN: 霍拉克斯的契护包裹着宿主。在疯狂之中，刀剑与火焰反而难以真正伤及其身。 -->
+	<QING_Hediff_DKQH.description>Horax's pact wraps around its host. In madness, blade and flame struggle to truly wound them.</QING_Hediff_DKQH.description>
 </LanguageData>

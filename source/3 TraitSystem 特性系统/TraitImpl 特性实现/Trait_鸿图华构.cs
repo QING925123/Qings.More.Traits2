@@ -44,7 +44,7 @@ namespace QING_Traits
                 // 检查建造者是否有鸿图华构特性
                 foreach (Trait trait in worker.story.traits.allTraits)
                 {
-                    if (trait.def == QING_TraitsDefOf.QING_HTHG)
+                    if (trait is { Suppressed: false } && trait.def == QING_TraitsDefOf.QING_HTHG)
                     {
                         shouldBoostQuality = true;
                         currentWorker = worker;

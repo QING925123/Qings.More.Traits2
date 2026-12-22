@@ -31,8 +31,11 @@ namespace QING_Traits
             return cachedXTTQTrait;
         }
 
+        private MapTraitCache.EmptyMap emptyMap;
+
         protected override ThoughtState CurrentStateInternal(Pawn p)
         {
+            if (emptyMap.Skip(p?.Map)) return ThoughtState.Inactive;
             using var sample = PerfMonitor.Measure(PerfModule.XuTianMood);
             // 1. 检查角色是否有效（在地图上、存活、非动物）
             if (!p.Spawned || p.Map == null || p.Dead || !p.RaceProps.Humanlike)
@@ -44,7 +47,14 @@ namespace QING_Traits
                 return ThoughtState.Inactive;
 
             // 心情与征召无关。候选可复用，距离和在图状态必须实时判断。
-            foreach (Pawn other in MapTraitCache.HumanlikeHolders(p.Map, xttqTrait))
+            var holders = MapTraitCache.HumanlikeHolders(p.Map, xttqTrait);
+            if (holders.Count == 0)
+            {
+                emptyMap.Remember(p.Map, MapTraitCache.LastScan(p.Map));
+                PerfMonitor.Add(PerfCounter.AbsentTrait);
+                return ThoughtState.Inactive;
+            }
+            foreach (Pawn other in holders)
             {
                 if (other != p && !other.Dead && other.Map == p.Map &&
                     p.Position.InHorDistOf(other.Position, MaxDistance) &&

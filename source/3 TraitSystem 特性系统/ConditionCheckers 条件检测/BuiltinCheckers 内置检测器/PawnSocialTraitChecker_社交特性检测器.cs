@@ -147,9 +147,10 @@ namespace QING_Traits.ConditionCheckers
             return Mode switch
             {
                 SocialTraitCheckMode.HasSpecificTrait => TargetTraits != null && TargetTraits.Any(trait => target.story.traits.HasTrait(trait)),
-                SocialTraitCheckMode.HasAnySocialTrait => target.story.traits.allTraits.Any(),// 检查目标是否拥有任何特性（可以根据需要扩展此逻辑）
+                SocialTraitCheckMode.HasAnySocialTrait => target.story.traits.allTraits.Any(trait => trait is { Suppressed: false }),// 检查目标是否拥有任何特性（可以根据需要扩展此逻辑）
                 SocialTraitCheckMode.HasSocialTraitOfType => target.story.traits.allTraits.Any(trait =>
                 {
+                    if (trait?.def == null || trait.Suppressed) return false;
                     bool match = false;
 
                     // 检查特性类型标识符

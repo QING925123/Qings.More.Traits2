@@ -74,20 +74,16 @@ namespace QING_Traits.ConditionCheckers
         /// 检测地图是否有足够的海洋
         /// </summary>
         private bool CheckMapHasSea(ConditionCheckContext context)
+            => MapEnvironmentCache.Check(context.Pawn.Map, true, RequiredSeaTiles, ScanMap);
+
+        private static int ScanMap(Map map, int required)
         {
-            int seaTiles = 0;
-            foreach (var terrain in context.Pawn.Map.terrainGrid.topGrid)
+            int count = 0;
+            foreach (var terrain in map.terrainGrid.topGrid)
             {
-                if (SeaTerrain.Contains(terrain))
-                {
-                    seaTiles++;
-                    if (seaTiles >= RequiredSeaTiles)
-                    {
-                        return true;
-                    }
-                }
+                if (SeaTerrain.Contains(terrain) && ++count >= required) break;
             }
-            return false;
+            return count;
         }
 
         /// <summary>
@@ -95,11 +91,15 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private bool CheckNearbySea(ConditionCheckContext context)
         {
-            foreach (IntVec3 cell in GenRadial.RadialCellsAround(context.Pawn.Position, DetectionRadius, true))
+            var map = context.Pawn.Map;
+            var center = context.Pawn.Position;
+            int cells = GenRadial.NumCellsInRadius(DetectionRadius);
+            for (int i = 0; i < cells; i++)
             {
-                if (cell.InBounds(context.Pawn.Map))
+                IntVec3 cell = center + GenRadial.RadialPattern[i];
+                if (cell.InBounds(map))
                 {
-                    var terrain = context.Pawn.Map.terrainGrid.TerrainAt(cell);
+                    var terrain = map.terrainGrid.TerrainAt(cell);
                     if (SeaTerrain.Contains(terrain))
                     {
                         return true;

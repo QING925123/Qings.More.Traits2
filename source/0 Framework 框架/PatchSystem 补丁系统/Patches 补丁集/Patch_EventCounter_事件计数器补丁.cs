@@ -84,6 +84,7 @@ namespace QING_Traits.PatchSystem.Event
         [HarmonyPostfix]
         public static void Postfix(Pawn_HealthTracker __instance, Hediff hediff)
         {
+            using var counter = PerfMonitor.MeasureMountHook(PerfModule.MountCounter);
             EventCounterPatches.AddHediffPostfix(__instance, hediff);
         }
     }

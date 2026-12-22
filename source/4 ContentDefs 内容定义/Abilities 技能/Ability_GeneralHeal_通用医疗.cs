@@ -243,10 +243,11 @@ namespace QING_Traits
                 );
             }
 
-            // 3. 添加视觉特效（在目标位置）
-            if (caster.Spawned && target.Cell.IsValid)
+            if (caster.Spawned && treatedPawns.Count > 0)
             {
-                SpawnVisualEffects(caster, target);
+                Patch_Ability_FinishFx.Confirm(parent, caster);
+                foreach (Pawn patient in treatedPawns)
+                    QingCastCue.Treatment(caster, patient);
             }
         }
 
@@ -352,12 +353,6 @@ namespace QING_Traits
                 // - 第三个参数：治疗者等级（1表示基础水平）
                 injury.Tended(Props.tendQuality, Props.tendQuality, 1);
                 tendedCount++;
-
-                // 添加伤口愈合视觉效果（微小火花）
-                if (pawn.Spawned)
-                {
-                    FleckMaker.ThrowMicroSparks(pawn.DrawPos + new Vector3(0, 0, 0.2f), pawn.Map);
-                }
             }
 
             // 如果成功包扎了伤口，尝试降低感染风险
@@ -373,50 +368,6 @@ namespace QING_Traits
             }
 
             return tendedCount;
-        }
-
-        /// <summary>
-        /// 生成视觉特效 - 在目标位置显示治疗相关的粒子效果
-        /// 特效层次：
-        /// 1. 中心标记：治疗十字图标
-        /// 2. 范围光效：随机分布的光芒粒子
-        /// 3. 连线效果：施法者到目标的能量连线
-        /// </summary>
-        private void SpawnVisualEffects(Pawn caster, LocalTargetInfo target)
-        {
-            Map map = caster.Map;
-
-            // 1. 在目标中心显示治疗十字图标
-            FleckMaker.ThrowMetaIcon(target.Cell, map, FleckDefOf.HealingCross);
-
-            // 2. 范围内的散射光芒效果（模拟治疗能量扩散）
-            for (int i = 0; i < 8; i++)
-            {
-                Vector3 randomPos = target.Cell.ToVector3Shifted() + new Vector3(
-                    Rand.Range(-Props.healRadius, Props.healRadius),
-                    0,
-                    Rand.Range(-Props.healRadius, Props.healRadius)
-                );
-                FleckMaker.ThrowLightningGlow(randomPos, map, 1.5f);
-            }
-
-            // 3. 施法者到目标的能量连线（如果目标和施法者不在同一位置）
-            if (caster.Position != target.Cell)
-            {
-                // 施法者位置的光芒
-                FleckMaker.ThrowLightningGlow(caster.DrawPos, map, 1.2f);
-
-                // 连线路径上的节点光芒
-                for (int i = 0; i < 3; i++)
-                {
-                    Vector3 pos = Vector3.Lerp(
-                        caster.DrawPos,
-                        target.Cell.ToVector3Shifted(),
-                        (i + 1) * 0.25f
-                    );
-                    FleckMaker.ThrowLightningGlow(pos, map, 1.0f);
-                }
-            }
         }
 
         /// <summary>

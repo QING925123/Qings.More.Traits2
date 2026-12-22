@@ -74,6 +74,8 @@ namespace QING_Traits
         /// 检测器是否已初始化
         /// </summary>
         private bool checkersInitialized;
+        private bool usesRegistryChecker;
+        [ThreadStatic] private static ConditionCheckContext spareContext;
 
         // ═══════════════════════════════════════════════════════════
         // 多阶段模式状态字段
@@ -90,7 +92,7 @@ namespace QING_Traits
         /// 多阶段模式下每个阶段的过期时间
         /// 用于时间窗口缓冲，避免频繁跳变
         /// </summary>
-        private Dictionary<int, int> stageEndTimes = [];
+        private Dictionary<int, int> stageEndTimes;
 
         // ═══════════════════════════════════════════════════════════
         // 公开属性
@@ -129,7 +131,7 @@ namespace QING_Traits
             int currentTick = Find.TickManager.TicksGame;
 
             // 如果当前阶段的时间窗口还有效，返回该阶段
-            if (stageEndTimes.TryGetValue(currentMultiStageIndex, out int endTime) && currentTick < endTime)
+            if (stageEndTimes != null && stageEndTimes.TryGetValue(currentMultiStageIndex, out int endTime) && currentTick < endTime)
             {
                 return currentMultiStageIndex;
             }
@@ -144,6 +146,7 @@ namespace QING_Traits
 
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
+            using var sample = PerfMonitor.MeasureMountComponent(parent, PerfModule.MountDynamic);
             base.CompPostPostAdd(dinfo);
             try
             {
@@ -174,6 +177,7 @@ namespace QING_Traits
                 // 多阶段模式：检测器返回int索引
                 if (Props.multiStageMode)
                 {
+                    stageEndTimes ??= [];
                     int stageIndex = EvaluateConditionAsInt(pawn);
 
                     // 限制在有效范围内
@@ -184,10 +188,6 @@ namespace QING_Traits
                     {
                         currentMultiStageIndex = stageIndex;
                         int currentTick = Find.TickManager.TicksGame;
-                        if (!stageEndTimes.ContainsKey(stageIndex))
-                        {
-                            stageEndTimes[stageIndex] = 0;
-                        }
                         stageEndTimes[stageIndex] = currentTick + Props.effectDurationTicks;
                     }
                     else
@@ -257,16 +257,10 @@ namespace QING_Traits
                 if (Props.multiStageMode)
                 {
                     Scribe_Values.Look(ref currentMultiStageIndex, "dt_currentMultiStageIndex", 0, false);
+                    // 新实例首次保存时仍写入空表，保留原存档格式。二阶段模式无需阶段表。
+                    if (Scribe.mode == LoadSaveMode.Saving) stageEndTimes ??= [];
                     Scribe_Collections.Look(ref stageEndTimes, "dt_stageEndTimes", LookMode.Value, LookMode.Value);
-                    // 【防御性修复】老存档中不存在 dt_stageEndTimes 节点时，Scribe_Collections.Look
-                    // 会把引用置为 null（原版设计如此，不是 bug）。而本字段在 LoadedGame / PostLoadInit
-                    // 中没有任何兜底，null 会被持久保留，此后 :132 / :187 等 6 个裸调用点每次执行都会抛
-                    // NullReferenceException。调用方有两条路径：
-                    //   ① CompPostTick — 每 60 tick 一次（:168 有 IsHashIntervalTick 门控），
-                    //      包在 try/catch 内，只打红字日志；
-                    //   ② CalculatedStageIndex 属性（:101→:132）— 经 QING_HediffWithDynamicTrigger
-                    //      覆写 CurStageIndex 被 UI 反复读取，无 try/catch，异常会刷屏。
-                    // 这里补一句兜底，成本为 0，且不影响正常存档的读取结果。
+                    // 旧档缺字段时，原版读取会将引用置空。
                     stageEndTimes ??= [];
                 }
 
@@ -437,6 +431,8 @@ namespace QING_Traits
                 case string s when s.StartsWith("PawnDiet_"):
                     return CreateDietChecker(checkerId);
                 default:
+                    // 注册检测器可能保留上下文或替换字典，整组继续使用独立实例。
+                    usesRegistryChecker = true;
                     // 注册中心中的检测器，创建默认实例（参数通过Context传递）
                     if (ConditionCheckerRegistry.HasChecker(checkerId))
                     {
@@ -910,11 +906,12 @@ namespace QING_Traits
                     LogUtil.Warning($"[QING DynamicTrigger] 未找到检测器: {checkerId}");
                     return false;
                 }
+                usesRegistryChecker = true;
                 checker = ConditionCheckerRegistry.GetChecker(checkerId);
             }
 
-            var context = CreateCheckerContext(pawn);
-            return checker.Check(context);
+            using var lease = CreateCheckerContext(pawn);
+            return checker.Check(lease.Context);
         }
 
         /// <summary>
@@ -1500,11 +1497,12 @@ namespace QING_Traits
             // 确保检测器已初始化并缓存
             EnsureCheckersInitialized();
 
-            var context = CreateCheckerContext(pawn);
             var checkers = cachedMultiCheckers;
-
             if (checkers == null || checkers.Length == 0)
                 return false;
+
+            using var lease = CreateCheckerContext(pawn);
+            var context = lease.Context;
 
             if (Props.conditionLogic == QING_ConditionLogic.Or)
             {
@@ -1530,9 +1528,38 @@ namespace QING_Traits
             }
         }
 
-        private ConditionCheckContext CreateCheckerContext(Pawn pawn)
+        // 仅内建的同步检测器借用。检测期间槽位为空，重入时不会改写外层的角色和参数。
+        private readonly ref struct CheckerLease(ConditionCheckContext context, bool reusable)
         {
-            var context = new ConditionCheckContext(pawn);
+            internal readonly ConditionCheckContext Context = context;
+            public void Dispose()
+            {
+                if (!reusable) return;
+                Context.Room = null;
+                Context.Map = null;
+                Context.Pawn = null;
+                Context.Source = null;
+                Context.Instigator = null;
+                Context.DamageInfo = null;
+                Context.ResultDetail = null;
+                Context.IsConditionMet = false;
+                Context.ExtraData.Clear();
+                spareContext = Context;
+            }
+        }
+
+        private CheckerLease CreateCheckerContext(Pawn pawn)
+        {
+            var context = usesRegistryChecker ? null : spareContext;
+            if (context == null)
+                context = new ConditionCheckContext(pawn);
+            else
+            {
+                spareContext = null;
+                context.Pawn = pawn;
+                context.CurrentTick = GenTicks.TicksGame;
+            }
+            context.IncludeDetail = false;
 
             if (Props.checkerParameters != null && Props.checkerParameters.Count > 0)
             {
@@ -1545,7 +1572,7 @@ namespace QING_Traits
                 }
             }
 
-            return context;
+            return new CheckerLease(context, !usesRegistryChecker);
         }
 
         // ═══════════════════════════════════════════════════════════

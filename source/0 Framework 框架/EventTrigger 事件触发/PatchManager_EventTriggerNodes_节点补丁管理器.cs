@@ -52,6 +52,7 @@ namespace QING_Traits.EventSystem
         /// </summary>
         private static Dictionary<QING_EventTriggerNodeType, List<QING_EventTriggerNodeDef>> nodeCache;
 
+        private static readonly List<QING_EventTriggerNodeDef> emptyNodes = [];
         private static List<QING_EventTriggerNodeDef> GetNodes(QING_EventTriggerNodeType type)
         {
             if (nodeCache == null)
@@ -68,7 +69,7 @@ namespace QING_Traits.EventSystem
                     list.Add(def);
                 }
             }
-            return nodeCache.TryGetValue(type, out var result) ? result : [];
+            return nodeCache.TryGetValue(type, out var result) ? result : emptyNodes;
         }
 
         #endregion
@@ -89,6 +90,16 @@ namespace QING_Traits.EventSystem
         public static void TriggerNodes(QING_EventTriggerNodeType nodeType, ICollection<Pawn> pawns)
         {
             if (pawns == null || pawns.Count == 0) return;
+            TriggerNodesCore(nodeType, pawns, null);
+        }
+
+        internal static void TriggerSingle(QING_EventTriggerNodeType nodeType, Pawn pawn)
+        {
+            if (pawn != null) TriggerNodesCore(nodeType, null, pawn);
+        }
+
+        private static void TriggerNodesCore(QING_EventTriggerNodeType nodeType, ICollection<Pawn> pawns, Pawn single)
+        {
 
             try
             {
@@ -105,35 +116,42 @@ namespace QING_Traits.EventSystem
                     // 节点总开关 / 事件 key 校验
                     if (nodeDef == null || !nodeDef.enabled || nodeDef.eventKey.NullOrEmpty()) continue;
 
-                    foreach (var pawn in pawns)
-                    {
-                        // 空引用 / 销毁 / 死亡防御（Resurrected 节点允许已死目标）
-                        if (pawn == null || pawn.Destroyed) continue;
-                        if (pawn.Dead && nodeType != QING_EventTriggerNodeType.Resurrected) continue;
-
-                        // ---- 玩家派系过滤（默认开启）：敌人/访客/盟友不触发，避免被频繁误触发 ----
-                        if (nodeDef.requirePlayerFaction &&
-                            (Faction.OfPlayer == null || pawn.Faction != Faction.OfPlayer)) continue;
-
-                        // ---- 目标过滤条件（XML 配置，代码判断）----
-                        if (nodeDef.genderFilter.HasValue && pawn.gender != nodeDef.genderFilter.Value) continue;
-
-                        // 触发事件（概率/冷却/奖励/文案由 QING_EventDef 控制）
-                        // 单目标异常隔离：一个 pawn 触发失败不影响其余 pawn
-                        try
-                        {
-                            Qing_EventTriggerCenter.TryTrigger(pawn, nodeDef.eventKey, allowUnplaced);
-                        }
-                        catch (Exception pawnEx)
-                        {
-                            LogUtil.Error($"[QING_EventSystem] 触发节点 {nodeType} 目标异常 ({pawn.LabelShort ?? "null"}): {pawnEx.Message}");
-                        }
-                    }
+                    if (single != null)
+                        TriggerForPawn(nodeDef, nodeType, single, allowUnplaced);
+                    else
+                        foreach (var pawn in pawns)
+                            TriggerForPawn(nodeDef, nodeType, pawn, allowUnplaced);
                 }
             }
             catch (Exception ex)
             {
                 LogUtil.Error($"[QING_EventSystem] 触发节点 {nodeType} 执行异常: {ex}");
+            }
+        }
+
+        private static void TriggerForPawn(QING_EventTriggerNodeDef nodeDef, QING_EventTriggerNodeType nodeType,
+            Pawn pawn, bool allowUnplaced)
+        {
+            // 空引用 / 销毁 / 死亡防御（Resurrected 节点允许已死目标）
+            if (pawn == null || pawn.Destroyed) return;
+            if (pawn.Dead && nodeType != QING_EventTriggerNodeType.Resurrected) return;
+
+            // ---- 玩家派系过滤（默认开启）：敌人/访客/盟友不触发，避免被频繁误触发 ----
+            if (nodeDef.requirePlayerFaction &&
+                (Faction.OfPlayer == null || pawn.Faction != Faction.OfPlayer)) return;
+
+            // ---- 目标过滤条件（XML 配置，代码判断）----
+            if (nodeDef.genderFilter.HasValue && pawn.gender != nodeDef.genderFilter.Value) return;
+
+            // 触发事件（概率/冷却/奖励/文案由 QING_EventDef 控制）
+            // 单目标异常隔离：一个 pawn 触发失败不影响其余 pawn
+            try
+            {
+                Qing_EventTriggerCenter.TryTrigger(pawn, nodeDef.eventKey, allowUnplaced);
+            }
+            catch (Exception pawnEx)
+            {
+                LogUtil.Error($"[QING_EventSystem] 触发节点 {nodeType} 目标异常 ({pawn.LabelShort ?? "null"}): {pawnEx.Message}");
             }
         }
 
@@ -379,6 +397,7 @@ namespace QING_Traits.EventSystem
 
             public static void Postfix(HediffSet __instance, Hediff hediff)
             {
+                PerfMonitor.MarkMountDirect(hediff);
                 // 高频入口（每次往身体里加 hediff 都走这里）：先做最便宜的短路
                 if (hediff?.def == null || __instance == null) return;
 
@@ -396,7 +415,7 @@ namespace QING_Traits.EventSystem
                 var pawn = __instance.pawn;
                 if (pawn == null || pawn.Dead) return;
 
-                TriggerNodes(QING_EventTriggerNodeType.PsychicBonded, [pawn]);
+                TriggerSingle(QING_EventTriggerNodeType.PsychicBonded, pawn);
             }
         }
 

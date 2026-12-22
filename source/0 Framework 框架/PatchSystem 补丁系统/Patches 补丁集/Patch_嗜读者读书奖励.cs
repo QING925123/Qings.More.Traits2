@@ -24,7 +24,7 @@ namespace QING_Traits
                 bool hasSDZ = false;
                 foreach (Trait trait in pawn.story.traits.allTraits)
                 {
-                    if (trait.def == QING_TraitsDefOf.QING_SDZ)
+                    if (trait is { Suppressed: false } && trait.def == QING_TraitsDefOf.QING_SDZ)
                     {
                         hasSDZ = true;
                         break;

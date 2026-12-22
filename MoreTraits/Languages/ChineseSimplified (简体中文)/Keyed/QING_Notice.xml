@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- 公告板窗口 -->
+	<QING_Notice_WindowTitle>更新公告</QING_Notice_WindowTitle>
+	<QING_Notice_ListHeader>公告列表</QING_Notice_ListHeader>
+	<QING_Notice_UnreadCount>{0} 条未读</QING_Notice_UnreadCount>
+	<QING_Notice_AllRead>已全部读完</QING_Notice_AllRead>
+	<QING_Notice_MarkAllRead>全部已读</QING_Notice_MarkAllRead>
+	<QING_Notice_MarkAllReadTip>把所有公告标记为已读，未读圆点全部消失。</QING_Notice_MarkAllReadTip>
+	<QING_Notice_ResetRead>重置已读</QING_Notice_ResetRead>
+	<QING_Notice_ResetReadTip>清除已读记录，所有公告重新变回未读。想回看旧更新日志时用。</QING_Notice_ResetReadTip>
+	<QING_Notice_Empty>还没有任何公告。\n把 Markdown 文件放进本 Mod 的 About/Notices/ 目录即可显示。</QING_Notice_Empty>
+	<QING_Notice_SelectHint>在左侧选择一条公告查看详情。</QING_Notice_SelectHint>
+	<QING_Notice_NoBody>这条公告没有正文。</QING_Notice_NoBody>
+
+	<!-- 公告类型角标 -->
+	<QING_Notice_Kind_Update>更新</QING_Notice_Kind_Update>
+	<QING_Notice_Kind_Hotfix>热修</QING_Notice_Kind_Hotfix>
+	<QING_Notice_Kind_Guide>引导</QING_Notice_Kind_Guide>
+	<QING_Notice_Kind_News>消息</QING_Notice_Kind_News>
+
+	<!-- 入口 -->
+	<QING_Notice_OpenBoard>查看更新公告</QING_Notice_OpenBoard>
+	<QING_Notice_OpenBoardTip>打开公告板，查看本模组历次更新与玩法引导。</QING_Notice_OpenBoardTip>
+	<QING_Settings_Tab_Notice>公告</QING_Settings_Tab_Notice>
+	<QING_Notice_MainMenuButton>更新公告</QING_Notice_MainMenuButton>
+	<QING_Notice_MainMenuButtonTip>本模组历次更新说明与玩法引导。带圆点表示有未读。</QING_Notice_MainMenuButtonTip>
+
+	<!-- 设置页 -->
+	<QING_Notice_Settings_Title>公告概况</QING_Notice_Settings_Title>
+	<QING_Notice_TotalCount>共 {0} 条</QING_Notice_TotalCount>
+	<QING_Notice_Settings_OptionsTitle>公告选项</QING_Notice_Settings_OptionsTitle>
+	<QING_Notice_Settings_PreviewTitle>最近公告</QING_Notice_Settings_PreviewTitle>
+	<QING_Notice_AutoPopup>进入游戏时自动弹出未读公告</QING_Notice_AutoPopup>
+	<QING_Notice_AutoPopupTip>只在确实有未读公告时弹出。自动弹窗关闭后本次未读公告会被标记为已读并保存，下次进入存档不再重复弹出。关闭本开关则完全不自动弹出。</QING_Notice_AutoPopupTip>
+</LanguageData>

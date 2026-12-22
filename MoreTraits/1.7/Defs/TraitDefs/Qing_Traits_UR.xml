@@ -252,6 +252,7 @@
 			<li>QING_XCSR</li>
 			<li>QING_DHLC</li>
 			<li>QING_XDZ</li>
+			<li>QING_XGYY</li>
 		</conflictingTraits>
 	</TraitDef>
 	<TraitDef>
@@ -360,6 +361,7 @@
 		</modExtensions>
 		<conflictingTraits>
 			<li>QING_SKJY</li>
+			<li>QING_BTQL</li>
 		</conflictingTraits>
 		<requiredWorkTags>
 			<li>Social</li>

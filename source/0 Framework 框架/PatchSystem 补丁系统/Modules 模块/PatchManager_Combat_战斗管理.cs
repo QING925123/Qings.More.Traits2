@@ -535,7 +535,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             // 遍历所有特性
             foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
             {
-                if (trait == null)
+                if (trait == null || trait.Suppressed)
                 {
                     continue;
                 }
