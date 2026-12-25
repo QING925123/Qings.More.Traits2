@@ -95,7 +95,7 @@ __result += "\n\n" + "QING_XXX_Tip".Translate(pawn.LabelShortCap).ToString();
 
 **安全名单（不必改）**：`sb.Append/AppendLine(string)`、`string + string`、插值 `$"…{x.Translate()}…"`（走 `ToString()`）、`.Colorize(Color)` 与 `.AsTipTitle()`（两者返回 `string`，内部用 `Resolve()`/`RawText` 拼，标签完好）、`x = "KEY".Translate()` 后单独 `Append`。这些最多只影响自己那一段，不会伤及已有标签。
 
-→ 排查口诀：**看到 `+=` 右边是 `.Translate()` / `.AsTipTitle()` 以外返回 `TaggedString` 的表达式，就补 `.ToString()`**。2026-11 的「记仇」tip 全灰就是这一条（详见 `source\0 Framework 框架\PatchSystem 补丁系统\Patches 补丁集\Patch_记仇_恩怨系统.cs` 里 `Trait_TipString_EnmityPatch` 的 `<remarks>`）。
+→ 排查口诀：**看到 `+=` 右边是 `.Translate()` / `.AsTipTitle()` 以外返回 `TaggedString` 的表达式，就补 `.ToString()`**。2026-11 的「记仇」tip 全灰就是这一条（详见 `source\05 Features 具体玩法\TraitFeatures 特性专属机制\记仇\Patch_记仇_恩怨系统.cs` 里 `Trait_TipString_EnmityPatch` 的 `<remarks>`）。
 → 顺带：1.7 的 `Player.log` 在 `<AppData>\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`（首行 `=== Waylith log ===`），**不是** 1.6 时代的父目录根下。
 
 **⑧ 原版 stat 缓存是「写无条件、读看间隔」—— 我们的 StatPart 传 `-1` 是刻意选择，不是疏漏。**
@@ -119,9 +119,9 @@ if (temporaryStatCache != null) { 写入 (value, TicksGame); }                  
 
 - `cacheable` 是 **XML 字段**，运行期改无效（`SetCacheability` 只在 Def 加载期跑一次）。要开只能 XML 补丁，且必须配 `[not(cacheable)]` 才幂等。
 - **传 `-1` 只写不读**。原版 `Pawn.GetStatValue(def, applyPostProcess)` 的默认值就是 `-1`，所以「只把 cacheable 打开」几乎没有收益 —— 读写要成对改，这正是缓存类优化 mod 还要额外写 Prefix 把 `-1` 换成具体间隔的原因。
-- 我们的 `source\4 ContentDefs 内容定义\StatParts 统计部件\StatPart_FactorFromHolder_持有者因子.cs` 与同目录 `StatPart_OffsetFromHolder_持有者偏移.cs` 在 `TransformValue` 里写 `pawn.GetStatValue(statDef, true, -1)`，**是刻意为之**：StatPart 必须反映「此刻」的特性与装备状态，任何过期读都会让特性增减的后效滞后。不要为了省几次计算擅自改成正数。
+- 我们的 `source\06 Content 游戏内容\StatParts 统计部件\StatPart_FactorFromHolder_持有者因子.cs` 与同目录 `StatPart_OffsetFromHolder_持有者偏移.cs` 在 `TransformValue` 里写 `pawn.GetStatValue(statDef, true, -1)`，**是刻意为之**：StatPart 必须反映「此刻」的特性与装备状态，任何过期读都会让特性增减的后效滞后。不要为了省几次计算擅自改成正数。
 
-→ **兼容边界**：玩家若同时装了拉长 stat 缓存间隔的优化 mod（如 Yet another Optimizer 给 `MoveSpeed` 用 20 tick、`GlobalLearningFactor` / `MentalBreakThreshold` 用 120 tick），我们的特性变更到属性生效之间最多滞后 **0.3~2 秒**。这是可接受的表现延迟，**不是 bug**；收到「特性加了属性没变」的报障，先查对方 mod 的 stat 缓存设置，再怀疑我们自己的缓存体系（`source\3 TraitSystem 特性系统\Caches 缓存\`）。
+→ **兼容边界**：玩家若同时装了拉长 stat 缓存间隔的优化 mod（如 Yet another Optimizer 给 `MoveSpeed` 用 20 tick、`GlobalLearningFactor` / `MentalBreakThreshold` 用 120 tick），我们的特性变更到属性生效之间最多滞后 **0.3~2 秒**。这是可接受的表现延迟，**不是 bug**；收到「特性加了属性没变」的报障，先查对方 mod 的 stat 缓存设置，再怀疑我们自己的缓存体系（`source\03 Traits 特性核心\Caches 缓存\`）。
 
 ## 2.6 选型梯度：新内容走哪一档
 
@@ -209,17 +209,28 @@ MoreTraits\
   - `System.*` 由 .NET 10 SDK 自动提供，不需要显式引用。
   - 目录里还有第 6 个文件 `Waylith.UnityCompat.dll`，**未被引用**。
 - 1.6 时代的 net472 工程完整备份：`source\QING_Traits.csproj.net472.bak`。
-- 源码分层：`source\0 Framework 框架` / `1 Utils 工具` / `2 GameComponents 游戏组件` / `3 TraitSystem 特性系统` / `4 ContentDefs 内容定义` / `5 UI 界面` / `6 Bootstrap 启动`。
-- **可访问性默认 `internal`（2026-11 起）**：新写的类型除非命中下面三类，一律 `internal`，不要习惯性 `public`。2026-11 已把 158 个类型改成 `internal`，public 占比从 752/840（89.5%）降到 594/840（70.7%）。
-  - ①**被 XML 引用的 Def 体系类型**必须 `public`：`CompProperties_*` / `HediffCompProperties_*` / `ThoughtWorker_*` / `ModExtension_*` / `QuestNode_*` / `Building_*` / `Hediff_*` / `QING_*Def` 等约 209 个。RimWorld 靠 `GenTypes.GetTypeInAnyAssembly` + `Activator.CreateInstance` 反射实例化，`internal` 会让它找不到类型（日志报 `Could not find type`，整个 Def 静默丢失）。
-  - ②**`[DefOf]` 静态类**必须 `public`：`QING_TraitsDefOf` 的 47 个字段由 `[DefOf]` 反射赋值，编译器看不见这条写入路径，改 `internal` 后 47 个字段全报 **CS0649（从未赋值）**——这不是可见性问题，是赋值分析的盲区；原版 `ThingDefOf` 同样是 public。
+- 源码按功能归属。按问题定位入口见[源码架构地图](source/ARCHITECTURE.md)。专属补丁、组件、窗口与缓存跟随功能。编号仅用于排序。旧路径查 `source/SourceMigration_源码迁移清单.csv`（迁移快照，相对 source），后续调整见[路径对照](source/ARCHITECTURE.md#迁移后的路径调整)。
+  - `00 Bootstrap 启动入口` 管理生命周期接入、补丁模块装配、方法预热与核心缓存宿主清单。
+  - `01 Foundation 基础设施` 管理Harmony 装配框架、调度、缓存框架和事件总线。
+  - `02 Shared 公共能力` 管理跨功能数值、文本、随机数和角色工具。
+  - `03 Traits 特性核心` 管理特性公共规则、事件处理器、运行时、工作器、特性池、羁绊与稀有度。
+  - `04 Systems 通用玩法系统` 管理条件、奖励、事件触发、护盾、伤害、计数、标记等复用机制。
+  - `05 Features 具体玩法` 管理独立玩法和特性专属实现。单项特性查 TraitFeatures，复杂特性按名称建子目录。
+  - `06 Content 游戏内容` 管理没有专属玩法归属的技能、建筑、物品、任务等。
+  - `07 Interface 通用界面` 管理共用控件、绘制、主题、窗口基类和通用弹窗。
+  - `08 Settings 模组设置` 管理配置与设置页面。Qing_Mod 启动与保存入口见 Entry 设置与入口，Qing_ModSettings 字段、持久化、应用与概率逻辑见 Data 设置数据，页面导航、事件与任务列表见 Pages 设置页面。
+  - `09 Compatibility 模组兼容` 管理外部模组适配、兼容门面和防护补丁。
+  - `10 Diagnostics 调试与诊断` 管理日志、启动计时与性能采样。
+- **可访问性默认 `internal`（2026-11 起）**：新写的类型除非命中下面三类，一律 `internal`，不要习惯性 `public`。
+  - ①**被 XML 引用的 Def 体系类型**必须 `public`：`CompProperties_*` / `HediffCompProperties_*` / `ThoughtWorker_*` / `ModExtension_*` / `QuestNode_*` / `Building_*` / `Hediff_*` / `QING_*Def` 等。RimWorld 靠 `GenTypes.GetTypeInAnyAssembly` + `Activator.CreateInstance` 反射实例化，`internal` 会让它找不到类型（日志报 `Could not find type`，整个 Def 静默丢失）。
+  - ②**`[DefOf]` 静态类**保持 `public`。字段由运行时注入，编译器无法推断反射赋值，不要以消除未赋值提示为由改变契约。
   - ③**XML 里以全限定名写死的类型**（`<letterClass>QING_Traits.EventSystem.QING_EventTraitLetter</letterClass>`、`<QING_Traits.EventSystem.QING_EventDef>`）也跟着 ①走，且**改名/挪命名空间时必须同步改 XML**。
-  - 其余（纯工具类、`*_Patch` 补丁类、`internal` 枚举/结构体、辅助嵌套类）一律 `internal`。可行性依据：`PatchRegistry_补丁注册中心.cs:364` 与 `PatchOwnershipAuditor_补丁归属审计器.cs:119` 都用 `assembly.GetTypes()`（含 non-public）；`PatchAssembler_补丁装配器.cs:164-169` 走 `harmony.CreateClassProcessor(type).Patch()`，反射调用不校验类型可见性——所以 `internal` 的 `[HarmonyPatch]` 类照样被装配。
+  - 其余纯工具类、补丁和辅助类型默认 `internal`。参考 `PatchRegistry` 的模块发现与 `PatchAssembler` 的补丁装配路径，区分模块注册和类级补丁。
   - 例外提醒：`Compatibility_兼容性.cs` 的 `Qing_PatchManager` 是**对外兼容门面**，整体保持 `public`，不要顺手改。
 - **可空性上下文 = `annotations`（2026-11 起）**：csproj 设 `<Nullable>annotations</Nullable>`，含义是「启用可空注解、不产出可空性警告」，csc 实际收到 `/nullable:annotations`（MSBuild `-v:diag` 实测确认）。为什么不用 `enable`：实测 `-p:Nullable=enable` 会炸 **1448 条警告**（CS8618 548 / CS8600 265 / CS8603 258 / CS8625 171 / CS8604 64 / CS8601 54 / CS8602 49 / CS8619 30 / CS8605 8 / CS8620 1），其中 CS8618 的主体是 RimWorld 注入式字段（TraitDef / HediffDef / ThingComp / Scribe 反序列化字段），正解是 `= null!;` 承认契约，而不是改成 `string?` 让所有使用点被迫补 `!`。
   - **天花板很低，别指望它兜空引用**：1.7 的 `Assembly-CSharp` 经 DecompilerServer 检索**不含** `NullableContextAttribute`，原版 API 流入的引用一律被视为非空，编译器不会替我们检查 `pawn.story` / `hediff.def` 这类值。可空性只能保护「我们自己声明并赋值的变量」。
-  - 演进方向：新增文件首行写 `#nullable enable`（先例：`source\0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs`、`Patches 补丁集\Patch_技能描述.cs`、`Compatibility 兼容性\Compatibility_兼容性.cs`）；纯自研模型类（`TraitRewardDefs_通用奖励定义.cs`、`ConditionCheckContext_条件检测上下文.cs`、`BookPage_页面定义.cs`）可逐个 enable；RimWorld 继承类（Def / Comp / GameComponent / Patch）保持 annotations，**不要**强行 enable。
-- 编译基线：**`0 个警告` + `0 个错误`**（2026-10 实测，2026-11 加 `Nullable=annotations` 后复测仍为 0）。注意这个 0 的性质：它是 **`annotations` 模式下的 0**（不检查可空性），不是 `enable` 下的 0 —— 报「编译零警告」时不要含糊成后者。历史上那 2 个 `CS8600` 已在 `source\0 Framework 框架\PatchSystem 补丁系统\Modules 模块\PatchManager_Event_事件管理.cs:1088` 用 `!` 抑制（net10.0 给 `Type.GetMethod` 标了可空返回），现已不再出现。
+  - 演进方向：新增文件首行写 `#nullable enable`（先例：`source\00 Bootstrap 启动入口\PatchModules 补丁模块装配\PatchManager_Event_事件管理.cs`、`source/04 Systems 通用玩法系统/Abilities 技能管理/Patch_技能描述.cs`、`source/09 Compatibility 模组兼容/Core 兼容基础/Compatibility_兼容性.cs`）；纯自研模型类（`TraitRewardDefs_通用奖励定义.cs`、`ConditionCheckContext_条件检测上下文.cs`、`BookPage_页面定义.cs`）可逐个 enable；RimWorld 继承类（Def / Comp / GameComponent / Patch）保持 annotations，**不要**强行 enable。
+- 编译基线为 `annotations` 下零警告、零错误。按实际构建输出报告，单独启用可空性分析的文件以文件内指令为准。
 
 ## 7. API 查询途径
 
@@ -257,6 +268,9 @@ MoreTraits\
 ```powershell
 # 编译
 dotnet build .\source\QING_Traits.csproj -c Release
+
+# 架构审计与内存试拆（先完成上面的编译，--edges 列出跨层引用示例）
+dotnet run --project tools/ArchitectureAudit -c Release -- --edges
 
 # 完整部署（六步：查游戏进程 → 编译 → XML 编码归一 → 拷 DLL 到 1.7\Assemblies → 镜像 Mod → 纠正 Keyed 大小写）
 powershell -NoProfile -File .\deploy.ps1

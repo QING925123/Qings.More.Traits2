@@ -30,7 +30,7 @@ RimWorld 特性合集类模组的正式开发工程。底层相对一代完全�
 │   ├── 1.7/               # 当前开发分支（Assemblies / Defs / Patches）
 │   ├── 1.6/               # 冻结的旧版本分支，只读
 │   └── LoadFolders.xml    # 版本目录加载声明
-├── source/                # C# 源码（0~6 分层）与 QING_Traits.csproj
+├── source/                # 按功能组织的 C# 源码与 QING_Traits.csproj
 ├── tools/                 # 翻译导出与套用脚本
 ├── 参考文档/              # gamedll（1.6 时代）、gamedll_1.7（当前编译引用）
 ├── 可学习mod/             # 第三方模组源码，仅供学习
@@ -61,6 +61,7 @@ powershell -NoProfile -File .\deploy.ps1
 
 | 想知道 | 去哪个文档 |
 | ---- | ---- |
+| 从玩法问题定位源码、配置和存档入口 | [源码架构地图](source/ARCHITECTURE.md) |
 | 目录约定、LoadFolders、源码分层 | [AGENTS.md](AGENTS.md) §3、§6 |
 | 新内容该用哪档技术（纯 Def / UnityStubs / Waylith） | [AGENTS.md](AGENTS.md) §2.6 |
 | 引擎能做到什么、渲染天花板在哪 | [AGENTS.md](AGENTS.md) §2.5、[1.7特效华丽化指南.md](1.7特效华丽化指南.md) |
