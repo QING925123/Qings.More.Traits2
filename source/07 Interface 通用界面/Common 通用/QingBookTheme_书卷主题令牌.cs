@@ -107,7 +107,7 @@ namespace QING_Traits
         public static readonly Color TextDim = new(0.70f, 0.66f, 0.58f, 1f);
 
         /// <summary>弱化文字（页脚统计、占位文案）</summary>
-        public static readonly Color TextMuted = new(0.52f, 0.48f, 0.41f, 1f);
+        public static readonly Color TextMuted = new(0.66f, 0.61f, 0.52f, 1f);
 
         /// <summary>悬停时的文字提亮色</summary>
         public static readonly Color TextHover = new(1f, 0.94f, 0.80f, 1f);

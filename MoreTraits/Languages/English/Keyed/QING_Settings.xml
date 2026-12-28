@@ -133,7 +133,7 @@
 	<!-- 特性遗传设置 / Trait Inheritance Settings -->
 	<QING_Settings_TraitInheritance_Title>Trait Inheritance Settings</QING_Settings_TraitInheritance_Title>
 	<QING_Settings_TraitInheritance_Enable>Enable Trait Inheritance</QING_Settings_TraitInheritance_Enable>
-	<QING_Settings_TraitInheritance_Enable_Tooltip>When enabled, newborns inherit traits from their parents.\n\n• Every inherited trait comes from one of the parents\n• If both parents share a trait, one of their degrees is picked at random\n• With "Shared Traits Inherited Guaranteed" on, shared traits do not use a slot\n\nWhen disabled, the options on this page are hidden.</QING_Settings_TraitInheritance_Enable_Tooltip>
+	<QING_Settings_TraitInheritance_Enable_Tooltip>When enabled, newborns inherit traits from their parents.\n\n• Every inherited trait comes from one of the parents\n• Traits granted by genes, suppressed traits and conflicting traits are excluded\n• If both parents share a trait, one of their degrees is picked at random\n• With "Shared Traits Inherited Guaranteed" on, shared traits do not use a slot\n\nWhen disabled, the options on this page are hidden.</QING_Settings_TraitInheritance_Enable_Tooltip>
 	<QING_Settings_TraitInheritance_Count>Inherited Traits: {0}</QING_Settings_TraitInheritance_Count>
 	<QING_Settings_TraitInheritance_Count_Tooltip>How many traits a newborn can inherit at most.\nShared traits do not use this count when "Shared Traits Inherited Guaranteed" is on.</QING_Settings_TraitInheritance_Count_Tooltip>
 	<QING_Settings_TraitInheritance_Mother>Allow Inheritance from Mother</QING_Settings_TraitInheritance_Mother>
@@ -142,11 +142,22 @@
 	<QING_Settings_TraitInheritance_Father_Tooltip>Allow inheriting traits from the father.\nAt least one parent must be allowed, otherwise nothing is inherited.</QING_Settings_TraitInheritance_Father_Tooltip>
 	<QING_Settings_TraitInheritance_Warning>Please select at least one parent as inheritance source</QING_Settings_TraitInheritance_Warning>
 	<QING_Settings_TraitInheritance_Shared>Shared Traits Inherited Guaranteed</QING_Settings_TraitInheritance_Shared>
-	<QING_Settings_TraitInheritance_Shared_Tooltip>Traits shared by both parents will be guaranteed to inherit to the child, not counting towards the inherited trait limit</QING_Settings_TraitInheritance_Shared_Tooltip>
+	<QING_Settings_TraitInheritance_Shared_Tooltip>When enabled, eligible shared traits are inherited first without using any slots. When disabled, each shared trait enters the random pool once and uses one slot if inherited.</QING_Settings_TraitInheritance_Shared_Tooltip>
 	<QING_Settings_TraitInheritance_Info>• Inherited traits always come from one of the parents\n • If both parents have the same trait, one parent's level is randomly chosen\n • Shared traits do not count towards the inheritance limit (when this option is enabled)</QING_Settings_TraitInheritance_Info>
 	<QING_Settings_TraitInheritance_DisabledInfo>Trait inheritance is currently disabled. Enable it to configure detailed options.</QING_Settings_TraitInheritance_DisabledInfo>
 
 	<!-- Trait Weight System -->
+	<QING_Settings_TraitWeight_MinTraitSlotsTip>Lowest target for new pawns. Too few eligible traits may leave slots empty.</QING_Settings_TraitWeight_MinTraitSlotsTip>
+	<QING_Settings_TraitWeight_MaxTraitSlotsTip>Highest target for new pawns. Protected traits and later gene effects may exceed it. Cannot be lower than the minimum.</QING_Settings_TraitWeight_MaxTraitSlotsTip>
+	<QING_Settings_TraitWeight_YoungTip>When enabled, adjust toward a fixed count and keep protected traits. When disabled, leave the original result alone. Adult weights never apply.</QING_Settings_TraitWeight_YoungTip>
+	<QING_Settings_TraitWeight_Scale>Normalize visible weights to 100</QING_Settings_TraitWeight_Scale>
+	<QING_Settings_TraitWeight_CountTip>Sliders set relative weights. The preview shows the chance of each target within the selected range.</QING_Settings_TraitWeight_CountTip>
+	<QING_Settings_TraitWeight_VisibleTip>Scale visible weights to a total of 100. Hidden weights are preserved.</QING_Settings_TraitWeight_VisibleTip>
+	<QING_Settings_TraitWeight_Off>With weights off, each target count in the range is equally likely.</QING_Settings_TraitWeight_Off>
+	<QING_Settings_TraitWeight_Mean>Mean target count  {0}</QING_Settings_TraitWeight_Mean>
+	<QING_Settings_TraitWeight_Uniform>All weights are zero. Uniform draw, mean target {0}.</QING_Settings_TraitWeight_Uniform>
+	<QING_Settings_TraitWeight_Preview>Target {0}     Weight {1}     Chance {2}</QING_Settings_TraitWeight_Preview>
+	<QING_Settings_TraitWeight_Rules>Applies to newly generated humanlike pawns of all factions, including humans, xenotypes and humanlike races from Humanoid Alien Races (HAR) or other mods. Raiders and visitors qualify too. Existing pawns and growth moments are unaffected. With Biotech, ages under 13 use the settings below.\nExemptions include animals and other non-humanlike pawns such as standard mechanoids, pawns with 5 or more traits before adjustment, and requests that force traits or limit age-based trait counts. Outside active play, only requests allowing adults qualify.\nSpecial exemptions apply to kind IDs containing Special, Unique, Quest or Boss and to kind or backstory IDs containing LBD_ or Miraboreasu.\nRace restrictions apply. Extra random traits from HAR count toward the target and may be trimmed. Traits forced by race, kind, backstory or scenario, gene-derived traits and designated sexuality or relationship traits are kept and count toward the target. Protected traits or later genes may exceed the maximum. Race restrictions or too few candidates may leave slots empty.</QING_Settings_TraitWeight_Rules>
 	<QING_Settings_TraitWeight_Title>Trait Weight System</QING_Settings_TraitWeight_Title>
 	<QING_Settings_TraitWeight_Enable>Enable Trait Weight System</QING_Settings_TraitWeight_Enable>
 	<QING_Settings_TraitWeight_Desc>Generate trait count based on probability distribution:</QING_Settings_TraitWeight_Desc>
@@ -178,6 +189,13 @@
 	<QING_Settings_Tab_General>General</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>Trait Settings</QING_Settings_Tab_Traits>
 	<QING_Settings_Tab_Events>Event Control</QING_Settings_Tab_Events>
+	<QING_Settings_Tab_Visuals>Visuals</QING_Settings_Tab_Visuals>
+	<QING_Settings_Display>Display</QING_Settings_Display>
+	<QING_Settings_Effects>Effects</QING_Settings_Effects>
+	<QING_Settings_AllFx>All visual effects</QING_Settings_AllFx>
+	<QING_Settings_AllFx_Desc>Hide this mod’s ability, passive and death animations without resetting individual choices. UI, floating text and sounds are separate.</QING_Settings_AllFx_Desc>
+	<QING_Settings_DeathFx>Death effects</QING_Settings_DeathFx>
+	<QING_Settings_ActiveFx>Active ability effects</QING_Settings_ActiveFx>
 	<QING_Settings_Tab_Other>Other</QING_Settings_Tab_Other>
 	<QING_Settings_Tab_AuthorNote>Author's Note</QING_Settings_Tab_AuthorNote>
 	
@@ -208,6 +226,8 @@ When disabled, the following messages will no longer appear:
 • Trait holder notification messages</QING_Settings_DisableTraitNotifications_Tooltip>
 	<QING_Settings_ShowLegendaryCraftNotifications>Notify on Legendary Craft</QING_Settings_ShowLegendaryCraftNotifications>
 	<QING_Settings_ShowLegendaryCraftNotifications_Tooltip>When disabled, no longer shows legendary quality item messages triggered by Grand Design, Peerless Craftsmanship, and Craftsmen's Alliance Level 3</QING_Settings_ShowLegendaryCraftNotifications_Tooltip>
+	<QING_Settings_ShowDataGeneratorNotifications>Data Generation Station notifications</QING_Settings_ShowDataGeneratorNotifications>
+	<QING_Settings_ShowDataGeneratorNotifications_Tooltip>Disable to silence the message and sound at the end of each production cycle. Data production continues as usual.</QING_Settings_ShowDataGeneratorNotifications_Tooltip>
 	
 	<!-- 特性价格偏移设置 / Trait Price Offset Settings -->
 	<QING_Settings_PriceOffset_Title>Trait Price Offset Settings</QING_Settings_PriceOffset_Title>
@@ -224,6 +244,70 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_StripApparel_Desc>Whether to strip apparel when extracting genetic data from human corpses at the trait modification workbench. Enabled: Apparel drops to the ground; Disabled: Apparel is destroyed with the corpse.</QING_Settings_StripApparel_Desc>
 	
 	<!-- UI显示设置 / UI Display Settings -->
+	<QING_Marker_Add>Add marker</QING_Marker_Add>
+	<QING_Marker_Library>Icon library</QING_Marker_Library>
+	<QING_Marker_Reset>Reset all</QING_Marker_Reset>
+	<QING_Marker_ResetConfirm>Reset marker settings and remove all custom markers? Imported files will be kept.</QING_Marker_ResetConfirm>
+	<QING_Marker_Search>Search</QING_Marker_Search>
+	<QING_Marker_Missing>Missing icon</QING_Marker_Missing>
+	<QING_Marker_BuiltIn>Built-in</QING_Marker_BuiltIn>
+	<QING_Marker_Custom>Custom</QING_Marker_Custom>
+	<QING_Marker_Edit>Edit</QING_Marker_Edit>
+	<QING_Marker_Restore>Restore</QING_Marker_Restore>
+	<QING_Marker_Delete>Delete</QING_Marker_Delete>
+	<QING_Marker_RestoreOne>Restore the default marker for {0}?</QING_Marker_RestoreOne>
+	<QING_Marker_DeleteOne>Delete the marker for {0}? The icon file will be kept.</QING_Marker_DeleteOne>
+	<QING_Marker_Empty>No matching traits.</QING_Marker_Empty>
+	<QING_Marker_Choose>Find an unmarked trait by name or mod</QING_Marker_Choose>
+	<QING_Marker_Reselect>Change trait</QING_Marker_Reselect>
+	<QING_Marker_ChangeIcon>Choose or import an icon</QING_Marker_ChangeIcon>
+	<QING_Marker_Enabled>Enable this marker</QING_Marker_Enabled>
+	<QING_Marker_Pulse>Pulse</QING_Marker_Pulse>
+	<QING_Marker_Priority>Priority {0} (higher values appear first)</QING_Marker_Priority>
+	<QING_Marker_Cancel>Cancel</QING_Marker_Cancel>
+	<QING_Marker_Save>Save</QING_Marker_Save>
+	<QING_Marker_FolderError>Cannot open this folder. Check the path and permissions.</QING_Marker_FolderError>
+	<QING_Marker_Imported>Imported</QING_Marker_Imported>
+	<QING_Marker_ImportError>Import failed. Choose a readable PNG up to 1024 × 1024 and 8 MiB.</QING_Marker_ImportError>
+	<QING_Marker_Back>Back</QING_Marker_Back>
+	<QING_Marker_Up>Up</QING_Marker_Up>
+	<QING_Marker_Drives>Drives</QING_Marker_Drives>
+	<QING_Marker_Pictures>Pictures</QING_Marker_Pictures>
+	<QING_Marker_Desktop>Desktop</QING_Marker_Desktop>
+	<QING_Marker_Go>Open</QING_Marker_Go>
+	<QING_Marker_Import>Import PNG</QING_Marker_Import>
+	<QING_Marker_Presets>Presets</QING_Marker_Presets>
+	<QING_Marker_Local>Local</QING_Marker_Local>
+	<QING_Marker_Folder>Open folder</QING_Marker_Folder>
+	<QING_Marker_Refresh>Refresh</QING_Marker_Refresh>
+	<QING_Marker_NoIcons>Import a PNG or add files to the icon folder and refresh.</QING_Marker_NoIcons>
+	<QING_Marker_Hint>Use a transparent 128 × 128 PNG. Maximum size is 1024 × 1024 and 8 MiB.</QING_Marker_Hint>
+	<QING_Marker_Icon_Warning>Warning</QING_Marker_Icon_Warning>
+	<QING_Marker_Icon_Fire>Fire</QING_Marker_Icon_Fire>
+	<QING_Marker_Icon_Skull>Skull</QING_Marker_Icon_Skull>
+	<QING_Marker_Icon_Shield>Shield</QING_Marker_Icon_Shield>
+	<QING_Marker_Icon_Medical>Medical</QING_Marker_Icon_Medical>
+	<QING_Marker_Icon_Star>Star</QING_Marker_Icon_Star>
+	<QING_Marker_Icon_Bomb>Bomb</QING_Marker_Icon_Bomb>
+	<QING_Marker_Icon_BombHigh>High explosive</QING_Marker_Icon_BombHigh>
+	<QING_Marker_Icon_BombToxic>Toxic bomb</QING_Marker_Icon_BombToxic>
+	<QING_Marker_Icon_Reiatsu>Psychic pressure</QING_Marker_Icon_Reiatsu>
+	<QING_Marker_Icon_FlameReturn>Flame retaliation</QING_Marker_Icon_FlameReturn>
+	<QING_Marker_Icon_Parasite>Parasite host</QING_Marker_Icon_Parasite>
+	<QING_Marker_Icon_FleshSplit>Flesh split</QING_Marker_Icon_FleshSplit>
+	<QING_Marker_Icon_RatSwarm>Rat swarm</QING_Marker_Icon_RatSwarm>
+	<QING_Marker_Icon_Shambler>Shambler</QING_Marker_Icon_Shambler>
+	<QING_Marker_Icon_AcidBlood>Acid blood</QING_Marker_Icon_AcidBlood>
+	<QING_Marker_Icon_Quills>Steel quills</QING_Marker_Icon_Quills>
+	<QING_Marker_Icon_SulfurSailor>Sulfur sailor</QING_Marker_Icon_SulfurSailor>
+	<QING_Marker_Icon_PlagueBearer>Plague bearer</QING_Marker_Icon_PlagueBearer>
+	<QING_Settings_Markers_Title>Trait markers</QING_Settings_Markers_Title>
+	<QING_Settings_Markers_Enable>Show trait icons above pawns</QING_Settings_Markers_Enable>
+	<QING_Settings_Markers_Tip>Show icons for selected traits. Manual stars remain visible when this is off.</QING_Settings_Markers_Tip>
+	<QING_Settings_Markers_Hostile>Hostile pawns</QING_Settings_Markers_Hostile>
+	<QING_Settings_Markers_Player>Colony pawns, slaves and prisoners</QING_Settings_Markers_Player>
+	<QING_Settings_Markers_Neutral>Other non-hostile pawns</QING_Settings_Markers_Neutral>
+	<QING_Settings_Markers_Size>Icon size ({0} px)</QING_Settings_Markers_Size>
 	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
 	<QING_Settings_UI_ShowForcedPassions_Tooltip>Show which skill passions this trait adds or removes in the trait tooltip.</QING_Settings_UI_ShowForcedPassions_Tooltip>
@@ -233,7 +317,7 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_UI_ShowImmuneHediffs_Tooltip>Show which health conditions this trait makes immune in the trait tooltip.</QING_Settings_UI_ShowImmuneHediffs_Tooltip>
 	<QING_Settings_UI_ShowConflictingTraits>Show Conflicting Traits</QING_Settings_UI_ShowConflictingTraits>
 	<QING_Settings_UI_ShowConflictingTraits_Tooltip>Show which traits cannot be held together with this one in the trait tooltip.</QING_Settings_UI_ShowConflictingTraits_Tooltip>
-	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Forget Rate</QING_Settings_UI_ShowSkillForgetRate>
+	<QING_Settings_UI_ShowSkillForgetRate>Show Skill Decay Rate</QING_Settings_UI_ShowSkillForgetRate>
 	<QING_Settings_UI_ShowSkillForgetRate_Tooltip>Show this trait's effect on skill decay speed in the trait tooltip.</QING_Settings_UI_ShowSkillForgetRate_Tooltip>
 	<QING_Settings_UI_ShowTraitSortButton>Show Trait Sort Button</QING_Settings_UI_ShowTraitSortButton>
 	<QING_Settings_UI_ShowTraitSortButton_Tooltip>Show a sort mode toggle button next to the trait title in the character tab, supporting auto sort and free drag-and-drop sorting</QING_Settings_UI_ShowTraitSortButton_Tooltip>
@@ -245,7 +329,7 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_AgeBased_ExcludeExperienceTraits_Tooltip>Traits tagged "Experience" only make sense after a lived history (imperial fugitives, bloody absolution, flesh shaping...), and they look absurd in a child's growth choices. When enabled they are filtered out and the choice list is refilled from the remaining pool. Vanilla growth moments use each TraitDef's own commonality and ignore the refresh rate set on this page, so lowering the rate alone cannot stop them</QING_Settings_AgeBased_ExcludeExperienceTraits_Tooltip>
 	<QING_Settings_UI_Animations>Interface Animations</QING_Settings_UI_Animations>
 	<QING_Settings_UI_Animations_Desc>When enabled, the settings window gains scan lines, breathing glows, sliding toggles and pulsing numbers (Ctrl+Shift+T toggles this at any time). Off by default: these effects are purely decorative, and keeping them off makes the window respond faster and avoids discomfort for players sensitive to motion.</QING_Settings_UI_Animations_Desc>
-	<QING_Settings_UI_Info>Controls whether forced passion, disabled work type, immune hediff, conflicting trait, and skill forget rate information appears in trait tooltips</QING_Settings_UI_Info>
+	<QING_Settings_UI_Info>Choose whether trait tooltips show forced passions, disabled work types, health conditions the pawn is immune to, conflicting traits, and skill decay rates.</QING_Settings_UI_Info>
 
 	<!-- Color Override Settings -->
 	<QING_Settings_ColorOverride_Title>Color Override Settings</QING_Settings_ColorOverride_Title>
@@ -258,6 +342,8 @@ When disabled, the following messages will no longer appear:
 	<QING_Settings_RandomTraitSelection_Desc>When enabled, event-gained traits no longer show the three-choice dialog. A random trait is granted directly and a letter is sent to inform you.（This benefits some players who enjoy immersion.） Disabled by default.</QING_Settings_RandomTraitSelection_Desc>
 
 	<!-- 限伤系统 / Damage Limiter -->
+	<QING_Settings_PassiveFx>Passive animations</QING_Settings_PassiveFx>
+	<QING_Settings_PassiveFx_Desc>Show life drain and damage limiter animations. Does not change floating text.</QING_Settings_PassiveFx_Desc>
 	<QING_Settings_ShowLimitDamageMote>Damage limiter motes</QING_Settings_ShowLimitDamageMote>
 	<QING_Settings_ShowLimitDamageMote_Desc>Show floating text when damage limiting triggers or charges recover. When disabled, all damage-limiter motes are hidden.</QING_Settings_ShowLimitDamageMote_Desc>
 

@@ -69,6 +69,7 @@
   <!-- ===== 特性（Trait）===== -->
   <QING_RewardLabel_TraitGive>给予特性: {0}</QING_RewardLabel_TraitGive>
   <QING_RewardLabel_TraitRemove>移除特性: {0}</QING_RewardLabel_TraitRemove>
+  <QING_RewardLabel_TraitReplace>特性替换：{0} → {1}</QING_RewardLabel_TraitReplace>
   <QING_RewardLabel_TraitRandom>随机特性×{0}</QING_RewardLabel_TraitRandom>
 
   <!-- ===== 基因（Gene）===== -->

@@ -1,0 +1,49 @@
+<Defs>
+	<HediffDef Name="QING_DHJ_StoryBase" Abstract="True">
+		<hediffClass>Hediff</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+	</HediffDef>
+	<HediffDef ParentName="QING_DHJ_StoryBase">
+		<defName>QING_DHJ_Stories1</defName>
+		<label>谈资（1）</label>
+		<description>身上多一道疤，饭桌上就多一段传奇。</description>
+		<stages>
+			<li><statOffsets><SocialImpact>0.05</SocialImpact></statOffsets></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_DHJ_StoryBase">
+		<defName>QING_DHJ_Stories2</defName>
+		<label>谈资（2）</label>
+		<description>身上多一道疤，饭桌上就多一段传奇。</description>
+		<stages>
+			<li><statOffsets><SocialImpact>0.10</SocialImpact></statOffsets></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_DHJ_StoryBase">
+		<defName>QING_DHJ_Stories3</defName>
+		<label>谈资（3）</label>
+		<description>身上多一道疤，饭桌上就多一段传奇。</description>
+		<stages>
+			<li><statOffsets><SocialImpact>0.15</SocialImpact></statOffsets></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_DHJ_StoryBase">
+		<defName>QING_DHJ_Stories4</defName>
+		<label>谈资（4）</label>
+		<description>身上多一道疤，饭桌上就多一段传奇。</description>
+		<stages>
+			<li><statOffsets><SocialImpact>0.20</SocialImpact></statOffsets></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_DHJ_StoryBase">
+		<defName>QING_DHJ_Stories5</defName>
+		<label>谈资（5）</label>
+		<description>身上多一道疤，饭桌上就多一段传奇。</description>
+		<stages>
+			<li><statOffsets><SocialImpact>0.25</SocialImpact></statOffsets></li>
+		</stages>
+	</HediffDef>
+</Defs>

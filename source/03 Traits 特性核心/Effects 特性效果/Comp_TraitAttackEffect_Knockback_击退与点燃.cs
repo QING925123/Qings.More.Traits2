@@ -1,10 +1,5 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using QING_Traits.Utilities;
-using QING_Traits.CacheSystem;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_SwiftStride.label>Swift stride</QING_SwiftStride.label>
+    <QING_SwiftStride.description>Dashing at speed and evading incoming shots.</QING_SwiftStride.description>
+    <QING_Winded.label>Winded</QING_Winded.label>
+    <QING_Winded.description>Catching breath after a series of dashes.</QING_Winded.description>
+    <QING_PinnedDown.label>Pinned down</QING_PinnedDown.label>
+    <QING_PinnedDown.description>Incoming fire slows movement and disrupts aim.</QING_PinnedDown.description>
+    <QING_HighPressureMining.label>High-pressure drilling</QING_HighPressureMining.label>
+    <QING_HighPressureMining.description>The drill is running at full pressure, pulverizing rock and ore alike.</QING_HighPressureMining.description>
+</LanguageData>

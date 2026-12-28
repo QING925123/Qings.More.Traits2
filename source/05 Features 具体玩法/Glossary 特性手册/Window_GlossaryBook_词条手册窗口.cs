@@ -24,28 +24,15 @@ namespace QING_Traits
         private const float SidebarWidth = 250f;
         private const float NavBarHeight = 34f;
         private const float BreadcrumbHeight = 24f;
-        private const float SectionIndent = 14f;
-
         /// <summary>纸面内边距（纸面本身已由绘制层让出 BookMargin，这里只是纸内的呼吸空）</summary>
         private const float Pad = 10f;
-
-        /// <summary>
-        /// 目录行高按层级递减：章节标题要压得住场，三级条目要紧凑。
-        /// 旧实现三级一律 28px —— 29 项排下来分不出主次，是「乱」的主要来源。
-        /// </summary>
-        private static float GetItemHeight(int depth) => depth switch
-        {
-            0 => 30f,
-            1 => 24f,
-            _ => 21f,
-        };
 
         // 配色一律直取 QingBookTheme（暖皮革 + 烫金），见 QingBookTheme_书卷主题令牌.cs。
         // 旧实现在这里硬编码了 10 个色值（暖铜 + 冷蓝灰混搭），其中 DrawTitleAccent 还带一段
         // 全工程孤例的紫色 —— 那些色值已全部删除，不要在这里重新引入局部色。
 
         // ==================== 状态 ====================
-        private string currentPageId = "ch1_author";
+        private string currentPageId = "home";
         private int fontSizeLevel = 1;
         private static readonly GameFont[] FontLevels = [GameFont.Tiny, GameFont.Small, GameFont.Medium];
 
@@ -59,10 +46,7 @@ namespace QING_Traits
         /// </summary>
         private Action<string> markdownLinkHandler;
 
-        private float contentScrollTargetY = 0f;
-        private bool contentSmoothScrollActive = false;
 
-        // 特性浏览器状态
         private string browserSearchText = "";
         private int browserRarityFilter = -1;
         private string browserModFilter = "All";
@@ -136,6 +120,13 @@ namespace QING_Traits
             if (folder == cachedLanguageFolder) return;
 
             cachedLanguageFolder = folder;
+            mdCache.Clear();
+            homeStats = null;
+            version = null;
+            detailLines = null;
+            bookIndex.Clear();
+            chapterTitles.Clear();
+            lastQuery = null;
             localizedCache.Clear();
             pageLabelCache.Clear();
             breadcrumbCache.Clear();
@@ -275,10 +266,10 @@ namespace QING_Traits
             absorbInputAroundWindow = true;
 
             BookContentDef.EnsureInitialized();
-            EnsurePageCached(currentPageId);
+            EnsureLocalizationCache();
         }
 
-        public override Vector2 InitialSize => new(950f, 680f);
+        public override Vector2 InitialSize => new(Math.Min(1100f, UI.screenWidth - 16f), Math.Min(760f, UI.screenHeight - 16f));
 
         /// <summary>
         /// 窗口内缩距离必须与绘制层的皮革环宽度一致：
@@ -289,17 +280,12 @@ namespace QING_Traits
 
         public override void DoWindowContents(Rect inRect)
         {
-            // 平滑滚动
-            if (contentSmoothScrollActive)
+            EnsureLocalizationCache();
+            if (inRect.width < 600f || inRect.height < 330f)
             {
-                contentScroll.y = Mathf.Lerp(contentScroll.y, contentScrollTargetY, 0.2f);
-                if (Mathf.Abs(contentScroll.y - contentScrollTargetY) < 0.5f)
-                {
-                    contentScroll.y = contentScrollTargetY;
-                    contentSmoothScrollActive = false;
-                }
+                Widgets.Label(inRect.ContractedBy(16f), Manual("Resize"));
+                return;
             }
-
             // 浏览器淡入
             if (browserFadeAlpha < 1f)
             {
@@ -313,7 +299,8 @@ namespace QING_Traits
 
             // ── 标题带 ──
             Rect titleRect = new(inRect.x + Pad, inRect.y + 5f, inRect.width - Pad * 2f, 30f);
-            DrawTitleBar(titleRect);
+            DrawTitleBar(new Rect(titleRect.x, titleRect.y, titleRect.width - 240f, titleRect.height));
+            DrawSearchBox(new Rect(titleRect.xMax - 230f, titleRect.y, 202f, titleRect.height));
 
             // 标题下的烫金分隔线：用三段渐隐代替旧实现的「三分之一紫、两侧铜」色带，
             // 中间亮、两端自然消失，视觉上像烫印的压痕而不是贴上去的标签。
@@ -328,7 +315,7 @@ namespace QING_Traits
             float bodyHeight = bodyBottom - belowTitle;
 
             // ── 左：目录 ──
-            Rect sidebarRect = new(inRect.x + Pad, belowTitle, SidebarWidth, bodyHeight);
+            Rect sidebarRect = new(inRect.x + Pad, belowTitle, Math.Min(SidebarWidth, inRect.width * 0.29f), bodyHeight);
             DrawSidebar(sidebarRect);
 
             // ── 右：内容 ──
@@ -338,7 +325,13 @@ namespace QING_Traits
             Rect contentArea = new(contentX, belowTitle, inRect.xMax - contentX - Pad, bodyHeight);
 
             var currentPage = BookContentDef.GetPage(currentPageId);
-            if (currentPage != null && currentPage.pageType == "trait_browser")
+            if (query.Length > 0)
+                DrawMatches(contentArea);
+            else if (selected != null)
+                DrawDetails(contentArea);
+            else if (currentPageId == "home" || currentPageId == "ch1_status")
+                DrawHome(contentArea, currentPageId == "home");
+            else if (currentPage?.pageType == "trait_browser")
                 DrawTraitBrowser(contentArea);
             else
                 DrawContentArea(contentArea);
@@ -381,10 +374,10 @@ namespace QING_Traits
 
             string title = Localize("QING_GlossaryBook_Title");
 
-            Text.Font = GameFont.Medium;
+            Text.Font = rect.width < 400 ? GameFont.Small : GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleCenter;
             GUI.color = QingBookTheme.TextHeading;
-            Widgets.Label(rect, title);
+            Widgets.Label(rect, title.Truncate(rect.width));
             Vector2 size = Text.CalcSize(title);
 
             // 两侧装饰横线：从标题文字外侧 12px 起，向纸面边缘渐隐
@@ -426,134 +419,6 @@ namespace QING_Traits
             Widgets.DrawBoxSolid(new Rect(x, y - 1f, 2f, 3f), QingBookTheme.Gilding);
         }
 
-        /// <summary>
-        /// 左侧目录。
-        ///
-        /// 旧实现的问题：29 个条目一律 28px 行高、一律同款底色、章节标题不可点却和
-        /// 可点条目长得一模一样 —— 扫一眼分不出层级，只觉得「乱」。
-        ///
-        /// 现在：① 行高按层级递减（章 30 / 节 24 / 三级 21）；② 章节带序号并在行前留空；
-        /// ③ 只有三级条目有悬停反馈（能点的才有反馈）；④ 当前项用 3px 烫金竖条标记，
-        /// 而不是整块高亮 —— 整块高亮会和「悬停」抢注意力。
-        /// </summary>
-        private void DrawSidebar(Rect rect)
-        {
-            // 侧栏做成「嵌进纸面的凹槽」：比纸面亮一档 + 1px 近黑压边
-            Widgets.DrawBoxSolidWithOutline(rect, QingBookTheme.PaperBgAlt, QingBookTheme.InkEdge, 1);
-
-            Color prevColor = GUI.color;
-            GameFont prevFont = Text.Font;
-            TextAnchor prevAnchor = Text.Anchor;
-
-            // ── 表头 ──
-            Rect headerRect = new(rect.x + 10f, rect.y + 7f, rect.width - 20f, 18f);
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            GUI.color = QingBookTheme.TextMuted;
-            Widgets.Label(headerRect, Localize("QING_GlossaryBook_SidebarTitle"));
-
-            Widgets.DrawBoxSolid(
-                new Rect(headerRect.x, headerRect.yMax + 3f, headerRect.width, 1f),
-                QingBookTheme.SeparatorIn);
-
-            // ── 列表 ──
-            float listTop = headerRect.yMax + 9f;
-            Rect viewport = new(rect.x + 1f, listTop, rect.width - 2f, rect.yMax - listTop - 1f);
-
-            // 先算内容总高（行高按层级 + 章节之间 6px 留白）
-            float totalHeight = 4f;
-            foreach (var page in BookContentDef.AllPages)
-            {
-                totalHeight += GetItemHeight(page.depth);
-                if (page.depth == 0)
-                {
-                    totalHeight += 6f;
-                }
-            }
-
-            float viewWidth = viewport.width - QingTheme.ScrollbarW;
-            Rect viewRect = new(0f, 0f, viewWidth, totalHeight);
-
-            PushCustomScrollbarStyle();
-            Widgets.BeginScrollView(viewport, ref sidebarScroll, viewRect);
-            PopCustomScrollbarStyle();
-
-            float curY = 4f;
-            int chapterNo = 0;
-            bool firstSection = true;
-
-            foreach (var page in BookContentDef.AllPages)
-            {
-                bool isSection = page.depth == 0;
-
-                if (isSection)
-                {
-                    if (!firstSection)
-                    {
-                        curY += 6f;
-                    }
-
-                    firstSection = false;
-                    chapterNo++;
-                }
-
-                float itemHeight = GetItemHeight(page.depth);
-                float indent = page.depth * SectionIndent;
-                Rect itemRect = new(indent, curY, viewWidth - indent, itemHeight);
-
-                bool isActive = page.id == currentPageId;
-                bool isHover = !isSection && Mouse.IsOver(itemRect);
-
-                // 当前项：淡烫金底 + 左 3px 竖条
-                if (isActive)
-                {
-                    Widgets.DrawBoxSolid(itemRect, QingBookTheme.RowActiveBg);
-                    Widgets.DrawBoxSolid(new Rect(itemRect.x, itemRect.y, 3f, itemRect.height), QingBookTheme.Gilding);
-                }
-                else if (isHover)
-                {
-                    Widgets.DrawBoxSolid(itemRect, QingBookTheme.RowHoverBg);
-                }
-
-                if (isSection)
-                {
-                    // 章节序号：两位数字，弱烫金色，作为「卷次」的视觉锚点
-                    Text.Font = GameFont.Tiny;
-                    GUI.color = QingBookTheme.GildingDim;
-                    Widgets.Label(new Rect(itemRect.x + 4f, itemRect.y, 20f, itemHeight), TwoDigitNumbers[chapterNo < 100 ? chapterNo : 0]);
-
-                    Text.Font = GameFont.Small;
-                    GUI.color = isActive ? QingBookTheme.TextHover : QingBookTheme.TextHeading;
-                    Widgets.Label(
-                        new Rect(itemRect.x + 26f, itemRect.y, itemRect.width - 30f, itemHeight),
-                        GetPageDisplayLabel(page));
-                }
-                else
-                {
-                    Text.Font = GameFont.Tiny;
-                    GUI.color = isActive
-                        ? QingBookTheme.TextHover
-                        : (isHover ? QingBookTheme.TextBody : QingBookTheme.TextDim);
-                    Widgets.Label(
-                        new Rect(itemRect.x + 10f, itemRect.y, itemRect.width - 14f, itemHeight),
-                        GetPageDisplayLabel(page));
-                }
-
-                if (!isSection && Widgets.ButtonInvisible(itemRect))
-                {
-                    NavigateTo(page.id);
-                }
-
-                curY += itemHeight;
-            }
-
-            Widgets.EndScrollView();
-
-            GUI.color = prevColor;
-            Text.Font = prevFont;
-            Text.Anchor = prevAnchor;
-        }
-
         private void DrawContentArea(Rect rect)
         {
             // 内容区不再铺自己的底色：纸面就是内容区，多铺一层会把侧栏的明度差抹平，
@@ -569,7 +434,15 @@ namespace QING_Traits
             var currentPage = BookContentDef.GetPage(currentPageId);
             if (currentPage == null) return;
 
+            EnsurePageCached(currentPageId);
             Rect breadRect = new(innerRect.x, innerRect.y, innerRect.width, BreadcrumbHeight);
+            if (mdCache[currentPageId] is { Count: > 0 } article &&
+                article.Any(line => line.Type is MarkdownLineType.Header2 or MarkdownLineType.Header3))
+            {
+                breadRect.width -= 124f;
+                if (Widgets.ButtonText(new Rect(breadRect.xMax + 4f, breadRect.y, 120f, BreadcrumbHeight), Manual("Outline")))
+                    OpenOutline(article);
+            }
             DrawBreadcrumb(breadRect, currentPage);
 
             float contentY = breadRect.yMax + 6f;
@@ -587,7 +460,8 @@ namespace QING_Traits
                     palette: MarkdownPalette.Book))
                 {
                     PushCustomScrollbarStyle();
-                    MarkdownRenderer.Render(mdRect, lines, ref contentScroll);
+                    MarkdownRenderer.Render(mdRect, lines, ref contentScroll, jumpLine);
+                    jumpLine = -1;
                     PopCustomScrollbarStyle();
                 }
             }

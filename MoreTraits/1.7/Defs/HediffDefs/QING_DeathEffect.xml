@@ -48,7 +48,8 @@
 	    affectIncludeSelf         bool       - 是否包含自己 [false]
 
 	  ④ 视觉效果 VisualEffect（替代旧 DeathEffect_Visual）
-	    visualEffectType          string     - Gas/Foam/Explosion/Smoke/Custom [Gas]
+	    visualEffectType          string     - Gas/Foam/Explosion/Smoke/Custom/Sequence [Gas]
+	    deathFx                   string     - 引用 QING_DeathFx.xml 中的动画。可挂在 Explosion、CorpseRise、Divide 成功节点，或单独用 VisualEffect + Sequence。
 	    visualEffectRadius        float      - 效果半径 [3]
 	    visualEffectDuration      float      - 持续时间（秒，仅Effecter有效）[5]
 	    visualEffectIntensity     float      - 效果强度，影响粒子/污渍数量 [1]
@@ -141,6 +142,7 @@
 					<li>
 						<rewardType>Explosion</rewardType>
 						<explosionRadius>4.5</explosionRadius>
+						<deathFx>QING_FX_Martyr</deathFx>
 						<explosionDamage>50</explosionDamage>
 						<explosionFireChance>0.5</explosionFireChance>
 						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
@@ -167,6 +169,7 @@
 					<li>
 						<rewardType>Explosion</rewardType>
 						<explosionRadius>2.5</explosionRadius>
+						<deathFx>QING_FX_HighExplosion</deathFx>
 						<explosionDamage>120</explosionDamage>
 						<explosionFireChance>0.5</explosionFireChance>
 						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
@@ -193,6 +196,7 @@
 					<li>
 						<rewardType>Explosion</rewardType>
 						<explosionRadius>5</explosionRadius>
+						<deathFx>QING_FX_PoisonExplosion</deathFx>
 						<explosionDamage>5</explosionDamage>
 						<explosionFireChance>0.5</explosionFireChance>
 						<explosionSoundDef>Explosion_Bomb</explosionSoundDef>
@@ -241,6 +245,11 @@
 						<affectAlliesOnly>true</affectAlliesOnly>
 						<affectIncludeSelf>false</affectIncludeSelf>
 					</li>
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Sequence</visualEffectType>
+						<deathFx>QING_FX_Echo</deathFx>
+					</li>
 				</rewards>
 			</li>
 		</comps>
@@ -274,6 +283,11 @@
 						<visualEffectRadius>3.5</visualEffectRadius>
 						<visualEffectDuration>15</visualEffectDuration>
 						<visualEffectIntensity>1.5</visualEffectIntensity>
+					</li>
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Sequence</visualEffectType>
+						<deathFx>QING_FX_Spores</deathFx>
 					</li>
 				</rewards>
 			</li>
@@ -351,6 +365,7 @@
 				<rewards>
 					<li>
 						<rewardType>Divide</rewardType>
+						<deathFx>QING_FX_Swarm</deathFx>
 						<dividePawnKindOptions>
 							<li>Rat</li>
 						</dividePawnKindOptions>
@@ -388,6 +403,7 @@
 				<rewards>
 					<li>
 						<rewardType>CorpseRise</rewardType>
+						<deathFx>QING_FX_Return</deathFx>
 						<corpseRiseMode>Resurrect</corpseRiseMode>
 						<corpseRiseDelayTicks>120</corpseRiseDelayTicks>
 						<!-- 复活后保持原阵营 -->
@@ -476,6 +492,11 @@
 						<rewardType>TraitRandom</rewardType>
 						<traitRandomPoolKey>QING_Pool_DeathLoopTrait</traitRandomPoolKey>
 						<traitRandomCount>1</traitRandomCount>
+					</li>
+					<li>
+						<rewardType>VisualEffect</rewardType>
+						<visualEffectType>Sequence</visualEffectType>
+						<deathFx>QING_FX_Cycle</deathFx>
 					</li>
 				</rewards>
 			</li>

@@ -8,4 +8,5 @@
   <QING_Effect_Faster>Effect: Skill decay accelerated</QING_Effect_Faster>
   <QING_Effect_Slower>Effect: Skill decay slowed</QING_Effect_Slower>
   <QING_Effect_Normal>Effect: Normal skill decay</QING_Effect_Normal>
+	<QING_SkillForgetRateFactor>Skill decay rate multiplier</QING_SkillForgetRateFactor>
 </LanguageData>

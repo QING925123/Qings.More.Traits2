@@ -184,6 +184,7 @@
 	<QING_Resonance_SlotAlreadyInserted>共鸣场发生器已装有插槽。</QING_Resonance_SlotAlreadyInserted>
 	<QING_Resonance_InsertSuccess>{0} 已被置入共鸣场发生器，特性广播已启动。</QING_Resonance_InsertSuccess>
 	<QING_Resonance_ConfirmEject>确定要弹出插槽吗？当前广播的特性为「{0}」，弹出后所有殖民者将失去该特性，且发生器将进入5天冷却时间。</QING_Resonance_ConfirmEject>
+	<QING_Resonance_ConfirmEjectWithCooldown>确定要弹出插槽吗？当前广播的特性为「{0}」。弹出后将收回广播特性，预计冷却 {1} 天。</QING_Resonance_ConfirmEjectWithCooldown>
 	<QING_Resonance_EjectSuccess>插槽已弹出，所有殖民者身上的广播特性已被移除。共鸣场发生器进入冷却状态。</QING_Resonance_EjectSuccess>
 	<QING_Resonance_InsertToGenerator>置入共鸣场发生器</QING_Resonance_InsertToGenerator>
 	<QING_Resonance_GeneratorHasSlot>共鸣场发生器已装有插槽</QING_Resonance_GeneratorHasSlot>
@@ -223,4 +224,8 @@
 	<QING_MolecularGun_PrepareInject>准备向 {0} 注入封存的特性</QING_MolecularGun_PrepareInject>
 	<QING_MolecularGun_ExtractSuccess>{0} 使用分子重组枪解析了 {1} 的全部特性（共 {2} 项），{1} 已被分解移除。</QING_MolecularGun_ExtractSuccess>
 	<QING_MolecularGun_InjectSuccess>{0} 使用分子重组枪向 {1} 注入了 {2} 项特性。</QING_MolecularGun_InjectSuccess>
+	<QING_MolecularGun_NoInjection>目标没有可接收的特性。所有模板仍保存在枪内。</QING_MolecularGun_NoInjection>
+	<QING_MolecularGun_Partial>已向 {0} 注入 {1} 项特性，枪内还剩 {2} 项，可继续对其他角色使用。</QING_MolecularGun_Partial>
+	<QING_MolecularGun_Unresolved>暂不可用的模板 {0}（等级 {1}）</QING_MolecularGun_Unresolved>
+	<QING_MolecularGun_ExtractFailed>抽取未完成，未封存特性。</QING_MolecularGun_ExtractFailed>
 </LanguageData>

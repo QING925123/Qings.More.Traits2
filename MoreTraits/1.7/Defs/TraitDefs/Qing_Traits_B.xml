@@ -50,7 +50,7 @@
 		<degreeDatas>
 			<li>
 				<label>筋疲力尽</label>
-				<description>{PAWN_nameDef}的肌肉纤维中寄生着微型机械蠕虫，它们吞噬疲劳物质的同时也榨取着{PAWN_possessive}生命力。这种诡异的共生关系让{PAWN_pronoun}能在短时间内爆发惊人效率，但随之而来的虚脱感会让{PAWN_nameDef}像断线木偶般突然倒地。</description>
+				<description>{PAWN_nameDef}的肌肉纤维中寄生着微型机械蠕虫，它们吞噬疲劳物质的同时也榨取着{PAWN_possessive}生命力。这群小东西催着{PAWN_pronoun}干起活来一个顶俩。可往往还没到午饭时间，{PAWN_nameDef}就已经开始惦记那张床了。</description>
 				<statOffsets>
 					<WorkSpeedGlobal>1.0</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -67,7 +67,7 @@
 		<degreeDatas>
 			<li>
 				<label>免疫缺陷</label>
-				<description>{PAWN_nameDef}的淋巴系统布满童年怪病留下的空洞，任何风吹草动都能引发{PAWN_possessive}免疫警报。当瘟疫来袭时，{PAWN_pronoun}总是第一个倒下，又最后一个痊愈——那些在{PAWN_nameDef}体内反复变异的病原体，连医疗AI都感到棘手。</description>
+				<description>{PAWN_nameDef}的淋巴系统布满童年怪病留下的空洞，任何风吹草动都能引发{PAWN_possessive}免疫警报。当瘟疫来袭时，{PAWN_pronoun}总是第一个倒下，又最后一个痊愈——那些在{PAWN_nameDef}体内反复变异的病原体，连医疗AI都感到棘手。\n\n&lt;color=#00FF00&gt; - 平均每30天随机患病一次。&lt;/color&gt;</description>
 				<randomDiseaseMtbDays>30</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statOffsets>
@@ -94,7 +94,7 @@
 		<degreeDatas>
 			<li>
 				<label>目不识丁</label>
-				<description>{PAWN_nameDef}眼中的文字会扭曲成爬行的蚂蚁，{PAWN_possessive}阅读障碍让最简单的操作手册都变成天书。好在殖民地有的是不用脑子的工作——比如当{PAWN_pronoun}第一千次搞混毒药和营养剂时，大家终于学会了给所有容器贴上图画标签。</description>
+				<description>{PAWN_nameDef}眼中的文字会扭曲成爬行的蚂蚁，{PAWN_possessive}阅读障碍让最简单的操作手册都变成天书。好在殖民地有的是不用脑子的工作——比如当{PAWN_pronoun}第一千次搞混毒药和营养剂时，大家终于学会了给所有容器贴上图画标签。\n\n&lt;color=#00FF00&gt;【状态】\n - 阅读时，智识有小火则心情−3，有大火则心情−5，无兴趣时不受影响。&lt;/color&gt;</description>
 				<statFactors>
 					<GlobalLearningFactor>0.75</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -109,7 +109,7 @@
 		<degreeDatas>
 			<li>
 				<label>四体不勤</label>
-				<description>{PAWN_nameDef}将劳动视为最可憎的折磨，{PAWN_possessive}连系鞋带都要侍从代劳。当殖民地集体劳作时，{PAWN_pronoun}总是躲在阴凉处，用那双养尊处优的手优雅地擦拭根本不存在的汗水，这同时也导致{PAWN_nameDef}的免疫力下降，易被疾病侵蚀。</description>
+				<description>{PAWN_nameDef}将劳动视为最可憎的折磨，{PAWN_possessive}连系鞋带都要侍从代劳。当殖民地集体劳作时，{PAWN_pronoun}总是躲在阴凉处，用那双养尊处优的手优雅地擦拭根本不存在的汗水，这同时也导致{PAWN_nameDef}的免疫力下降，易被疾病侵蚀。\n\n&lt;color=#00FF00&gt; - 平均每5天随机患病一次。&lt;/color&gt;</description>
 				<randomDiseaseMtbDays>5</randomDiseaseMtbDays>
 				<!--随机疾病每月变化-->
 				<statOffsets>
@@ -135,7 +135,7 @@
 		<degreeDatas>
 			<li>
 				<label>反应迟钝</label>
-				<description>{PAWN_nameDef}的神经传导速度慢得令人焦虑，{PAWN_possessive}需要三秒才能意识到自己被打了耳光。这种天生的迟缓让{PAWN_pronoun}成了恶作剧的永恒目标——当{PAWN_nameDef}终于发出抗议时，捉弄{PAWN_possessive}的人早已笑够了离开。\n\n&lt;color=#00FF00&gt; - 对很多“感受”没有感觉或者感受延迟&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的反应总比别人慢上半拍。别人已经躲开的拳头，{PAWN_pronoun}往往还没来得及看清。不过这种迟钝也有好处，旁人热得翻来覆去时，{PAWN_nameDef}照样睡得香。至于昨晚那场尴尬的演讲，反正{PAWN_pronoun}也没怎么听进去。\n\n&lt;color=#00FF00&gt; - 不受在炎热或寒冷环境中睡眠的心情减益影响。\n - 不受糟糕、乏味的演讲及部分麻醉相关心情影响。&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>-0.25</MoveSpeed>
 					<!--移动速度格每秒-->
@@ -163,7 +163,7 @@
 		<degreeDatas>
 			<li>
 				<label>囚首垢面</label>
-				<description>{PAWN_nameDef}的外表令人本能地退避三舍——{PAWN_possessive}皮肤上布满可疑的斑块，头发里永远栖息着跳蚤家族。当{PAWN_pronoun}靠近时，连最不讲究的流浪狗都会夹着尾巴逃走。</description>
+				<description>{PAWN_nameDef}的外表令人本能地退避三舍——{PAWN_possessive}皮肤上布满可疑的斑块，头发里永远栖息着跳蚤家族。当{PAWN_pronoun}靠近时，连最不讲究的流浪狗都会夹着尾巴逃走。\n\n&lt;color=#00FF00&gt;【状态】\n - 按耐久度最低的衣物计算，低于50%时心情+2，低于20%时改为+3。锁定或不计破损的衣物除外。&lt;/color&gt;</description>
 				<statOffsets>
 					<GlobalLearningFactor>0.15</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -184,7 +184,7 @@
 		<degreeDatas>
 			<li>
 				<label>不修边幅</label>
-				<description>{PAWN_nameDef}的厨房如同生化实验室，{PAWN_possessive}围裙上的污渍已经形成独特生态系统。当{PAWN_pronoun}端出菜肴时，人们总能从食物里发现惊喜——比如上周的指甲碎屑，或是昨日的头发标本。</description>
+				<description>{PAWN_nameDef}的厨房如同生化实验室，{PAWN_possessive}围裙上的污渍已经形成独特生态系统。当{PAWN_pronoun}端出菜肴时，人们总能从食物里发现惊喜——比如上周的指甲碎屑，或是昨日的头发标本。\n\n&lt;color=#00FF00&gt;【状态】\n - 按耐久度最低的衣物计算，低于50%时心情+2，低于20%时改为+3。锁定或不计破损的衣物除外。&lt;/color&gt;</description>
 				<statOffsets>
 					<FoodPoisonChance>10</FoodPoisonChance>
 					<!--食物有毒几率-->
@@ -233,7 +233,7 @@
 		<degreeDatas>
 			<li>
 				<label>痛不堪忍</label>
-				<description>{PAWN_nameDef}的痛觉神经敏感得离谱，{PAWN_possessive}会把纸张划伤哭喊成致命伤。医疗室常备着专门为{PAWN_pronoun}准备的十倍稀释止痛剂——毕竟对{PAWN_nameDef}来说，抽血都堪比截肢手术。\n\n&lt;color=#00FF00&gt; - 感受疼痛时更加敏感&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对疼痛的忍耐力很差，一道浅浅的伤口就能让{PAWN_pronoun}坐立难安。每当医务室里传来撕心裂肺的叫喊，大家都会先确认一下今天是不是轮到{PAWN_nameDef}换药，再决定有没有必要放下手里的活赶去帮忙。\n\n&lt;color=#00FF00&gt; - 更容易因疼痛陷入休克。\n - 疼痛引起的心情惩罚随程度加重，依次为-12、-24、-36、-48。&lt;/color&gt;</description>
 				<statOffsets>
 					<PainShockThreshold>-0.5</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
@@ -254,7 +254,7 @@
 		<degreeDatas>
 			<li>
 				<label>伤春悲秋</label>
-				<description>{PAWN_nameDef}会在丰收季对着麦田流泪，{PAWN_possessive}多愁善感到连机械族生锈都能引发 existential 危机。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。\n\n&lt;color=#00FF00&gt; - 每30mtb天，心情重置为0&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}会在丰收季对着麦田流泪，就连一台生锈的机械体，也能让{PAWN_pronoun}怀疑起生命的意义。当其他人庆祝时，{PAWN_pronoun}总在角落撰写着关于生命无常的十四行诗。\n\n&lt;color=#00FF00&gt; - 长期心情低落，建立新殖民地时也不会获得希望与乐观带来的心情加成。\n - 部分与食人和穿戴人皮服装有关的文化观念不再影响心情。&lt;/color&gt;</description>
 				<randomMentalStateMtbDaysMoodCurve>
 					<!--随机心理状态每月情绪变化曲线-->
 					<points>
@@ -342,7 +342,7 @@
 		<degreeDatas>
 			<li>
 				<label>心慈手软</label>
-				<description>{PAWN_nameDef}的每根神经似乎都与某种道德准则紧密相连。当被迫夺走生命时，{PAWN_possessive}大脑会释放出异常强烈的痛苦信号，其强度相当于常人遭受三级烧伤，这使得{PAWN_pronoun}能切身感受到受害者的临终体验。殖民地医疗日志记载：即使是在自卫情况下，{PAWN_nameDef}战后仍需接受长达数周的心理干预治疗。\n\n&lt;color=#00FF00&gt; - 「击杀」获得高额心情减益&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的每根神经似乎都与某种道德准则紧密相连。当被迫夺走生命时，{PAWN_possessive}大脑会释放出异常强烈的痛苦信号，其强度相当于常人遭受三级烧伤，这使得{PAWN_pronoun}能切身感受到受害者的临终体验。殖民地医疗日志记载：即使是在自卫情况下，{PAWN_nameDef}战后仍需接受长达数周的心理干预治疗。\n\n&lt;color=#00FF00&gt; - 「击杀」类人目标后心情下降，可叠加。最初的负罪感消退后，仍会留下阴影。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -388,7 +388,7 @@
 		<degreeDatas>
 			<li>
 				<label>手术恐惧</label>
-				<description>{PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 对手术与治疗感到恐惧&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}刚刚从一个屠宰场一样的殖民地逃出来。那座表面平静的殖民地，暗中将每一个误入者肢解、分拣、再利用——{PAWN_pronoun}是少数爬出那堆碎肉堆的人，却永远没能爬出那段记忆。如今，任何手术器械的寒光都会让{PAWN_pronoun}瞬间回到那个充满血腥味的棚屋，心跳失控，冷汗浸透脊背。\n\n&lt;color=#00FF00&gt; - 持有该特性的角色在接受手术或通过医疗账单接受喂药、输血、单独麻醉等处置后会感到恐惧。同地图的其他特性持有者也会受到影响，操作者除外。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<conflictingTraits>
@@ -413,7 +413,7 @@
 		<degreeDatas>
 			<li>
 				<label>创伤应激</label>
-				<description>{PAWN_nameDef}经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。\n\n&lt;color=#00FF00&gt; - 战斗中有概率恐慌&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}经历过残酷的战争，所以对枪炮声和火药味道感到更加的敏感。\n\n&lt;color=#00FF00&gt; - 距离有效攻击目标不足15格时，每次检查有10%概率陷入战斗恐慌。&lt;/color&gt;</description>
 				<statOffsets>
 					<MentalBreakThreshold>0.1</MentalBreakThreshold>
 					<!-- 崩溃临界值 -->
@@ -438,7 +438,7 @@
 		<degreeDatas>
 			<li>
 				<label>胆小鬼</label>
-				<description>{PAWN_nameDef}一听到警报就腿软。平时还好，但一旦被征召去面对危险，{PAWN_pronoun}的双腿就开始不听使唤——跑不快，也跑不远。{PAWN_pronoun}自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt;【状态】\n -被征兆时腿软&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}一听到警报就腿软。平时还好，但一旦被征召去面对危险，{PAWN_pronoun}的双腿就开始不听使唤——跑不快，也跑不远。{PAWN_pronoun}自己也知道这样很丢人，但就是控制不住。\n\n&lt;color=#00FF00&gt;【状态】\n - 征召时双腿发软，移速大幅下降。平时脚步轻快，移速提高。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -459,7 +459,7 @@
 		<degreeDatas>
 			<li>
 				<label>机械恐惧</label>
-				<description>{PAWN_nameDef}对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让{PAWN_possessive}心跳失控、手心冒汗。\n\n&lt;color=#00FF00&gt;【状态】\n - 附近有机械体时属性降低（15格）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}对机械体怀有深入骨髓的恐惧。一点点机械关节的嗡鸣声、传感器闪烁的红光，都足以让{PAWN_possessive}心跳失控、手心冒汗。\n\n&lt;color=#00FF00&gt;【状态】\n - 15格内有机械体时，射击精度和近战命中各−2，工作速度−30%，移速+0.5。\n - 附近没有机械体时，工作速度+3%。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>
@@ -480,7 +480,7 @@
 		<degreeDatas>
 			<li>
 				<label>盗窃癖</label>
-				<description>{PAWN_nameDef}的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，{PAWN_pronoun}的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈餐的钱。\n\n&lt;color=#00FF00&gt; - 时不时的盗窃殖民地的钱财&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的手指像被祖先的摸金符开了光，总会不由自主地探向别人的钱袋。每当夜深人静，{PAWN_pronoun}的铺盖卷里总会多出几枚不属于自己的钱币——而失主们永远想不通，为什么殖民地明明富得流油，自己却总凑不齐买一份奢侈餐的钱。\n\n&lt;color=#00FF00&gt; - 每天有3%概率偷走殖民地白银的20%（向上取整）。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>
@@ -509,7 +509,7 @@
 		<degreeDatas>
 			<li>
 				<label>易碎</label>
-				<description>{PAWN_nameDef}从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让{PAWN_pronoun}感到莫大的痛苦，只有在安全的地方才能让{PAWN_pronoun}安心。\n\n&lt;color=#00FF00&gt;【状态】\n -「最小限伤」3&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}从小身子就非常脆弱，很容易在各处磕碰而形成大小不一的瘀伤。哪怕是树枝刮过、石子崩到，都能让{PAWN_pronoun}感到莫大的痛苦，只有在安全的地方才能让{PAWN_pronoun}安心。\n\n&lt;color=#00FF00&gt;【状态】\n - 「最小限伤」单次伤害不足3点时也按3点计算，不限次数。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

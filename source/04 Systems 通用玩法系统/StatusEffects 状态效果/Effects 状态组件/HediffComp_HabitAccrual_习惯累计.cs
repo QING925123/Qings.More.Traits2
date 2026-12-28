@@ -273,6 +273,8 @@ namespace QING_Traits
         {
             if (string.IsNullOrEmpty(checkerId)) return null;
 
+            if (PawnBodyPartCheckerFactory.Handles(checkerId))
+                return PawnBodyPartCheckerFactory.Create(checkerId, Props.checkerParameters);
             switch (checkerId)
             {
                 case "PawnLocation":

@@ -145,6 +145,9 @@ namespace QING_Traits
         public const int IdGeneral = 1001;
         public const int IdTraits = 1002;
         public const int IdEvents = 1003;
+        public const int IdDisplay = 1010;
+        public const int IdVisualFx = 1011;
+        public const int IdSkillAudio = 1012;
         public const int IdOther = 1004;
         public const int IdAuthorNote = 1005;
         public const int IdTasks = 1006;

@@ -48,7 +48,8 @@ namespace QING_Traits
         Honor,               // 授予帝国荣誉(需Royalty)
         // ===== 尸体/死亡类奖励 =====
         CorpseRise,          // 尸体复苏：死亡后复活(蹒跚者/普通复活/变异体)
-        Divide               // 死亡分裂：死亡时分裂为若干角色(血肉兽或任意动物)
+        Divide,              // 死亡分裂：死亡时分裂为若干角色(血肉兽或任意动物)
+        TraitReplace         // 追加到末尾，保持既有奖励的枚举值
     }
 
     public enum TraitRewardTarget
@@ -264,6 +265,8 @@ namespace QING_Traits
         // ===== VisualEffect 专用 =====
         /// <summary>视觉效果类型：Gas/Foam/Explosion/Smoke/Custom（VisualEffect类型用）</summary>
         public string visualEffectType = "Gas";
+        // Explosion、CorpseRise、Divide 成功时播放，也可独立使用 VisualEffect / Sequence。
+        public string deathFx;
         /// <summary>视觉效果半径（VisualEffect类型用，默认3格）</summary>
         public float visualEffectRadius = 3f;
         /// <summary>视觉效果持续时间（秒，仅Effecter有效，VisualEffect类型用）</summary>
@@ -305,7 +308,11 @@ namespace QING_Traits
         /// <summary>按最大血源质百分比获得（HemogenGain类型用，0-1）</summary>
         public float hemogenPercentOfMax = 0f;
 
-        // ===== TraitGive / TraitRemove 共用 =====
+        // TraitReplace 只替换指定等级，目标沿用 traitDef 与 traitDegree。
+        public TraitDef sourceTraitDef;
+        public int sourceTraitDegree = 0;
+
+        // ===== TraitGive / TraitRemove / TraitReplace 共用 =====
         /// <summary>（TraitGive/TraitRemove类型用）目标特性Def</summary>
         public TraitDef traitDef;
         /// <summary>（TraitGive/TraitRemove类型用）特性Degree，通常0或1【默认0】</summary>
@@ -346,7 +353,7 @@ namespace QING_Traits
         [System.Obsolete("已由 traitRandomPoolKey + 池内 TraitPoolFilter_DefName 取代，仅为旧版 XML 兼容保留。", false)]
         public List<string> traitRandomExcludeDefNames;
         /// <summary>
-        /// （TraitRandom类型用）true=排除defName以QING_KB_开头的空白特性（模组内部约定）【默认true】。
+        /// 旧版随机奖励默认额外过滤 QING_KB_ 前缀。关闭此前缀过滤也不会放行内部定义。
         /// 【已由池接管】配置了 traitRandomPoolKey 时本字段不生效，请在池 Def 里用 TraitPoolFilter_Prefix（invert=true）表达。
         /// </summary>
         public bool traitRandomExcludeBlankTraits = true;
@@ -509,6 +516,10 @@ namespace QING_Traits
                     // ===== 特性/基因类奖励验证 =====
                     TraitRewardType.TraitGive => traitDef != null,
                     TraitRewardType.TraitRemove => traitDef != null,
+                    TraitRewardType.TraitReplace => sourceTraitDef != null && traitDef != null
+                        && sourceTraitDef != traitDef && target != TraitRewardTarget.None
+                        && TraitTransfer.Degree(sourceTraitDef, sourceTraitDegree) != null
+                        && TraitTransfer.Degree(traitDef, traitDegree) != null,
                     // TraitRandom：候选来源至少有一处可用（特性池 key，或全库开关打开，或显式配置了候选池）
                     // 这里读的两个旧字段带 [Obsolete]，兼容分支必须能编译，故关掉 CS0618。
 #pragma warning disable CS0618 // 类型或成员已过时
@@ -554,6 +565,7 @@ namespace QING_Traits
         public List<string> skipIfHediff;
         public bool requireAnomaly = false;
         public string effecterDefName;
+        public string deathFx;
 
         /// <summary>从 XML 配置快照出运行期参数</summary>
         public static CorpseRiseParams FromConfig(TraitRewardConfig config)
@@ -570,6 +582,7 @@ namespace QING_Traits
                 extraGeneName = config.corpseRiseExtraGeneName,
                 skipIfHediff = config.corpseRiseSkipIfHediff,
                 requireAnomaly = config.corpseRiseRequireAnomaly,
+                deathFx = config.deathFx,
                 effecterDefName = config.corpseRiseEffecterDefName
             };
         }
@@ -585,6 +598,7 @@ namespace QING_Traits
             Scribe_Values.Look(ref extraGeneName, "extraGeneName");
             Scribe_Collections.Look(ref skipIfHediff, "skipIfHediff", LookMode.Value);
             Scribe_Values.Look(ref requireAnomaly, "requireAnomaly", false);
+            Scribe_Values.Look(ref deathFx, "deathFx");
             Scribe_Values.Look(ref effecterDefName, "effecterDefName");
         }
     }

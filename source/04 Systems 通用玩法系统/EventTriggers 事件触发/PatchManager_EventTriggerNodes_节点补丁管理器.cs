@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using QING_Traits.PatchSystem;
+using QING_Traits.EventBus;
 using Verse;
 
 namespace QING_Traits.EventSystem
@@ -28,7 +29,7 @@ namespace QING_Traits.EventSystem
     ///
     /// 【当前预置节点】（2026-08-13 精简后）
     ///   Marriage           - 婚礼完成（新郎 + 新娘）
-    ///   Birth              - 顺利分娩（生母；父亲由 XML 的 genderFilter=Female 过滤，需 Biotech DLC）
+    ///   Birth              - 活婴出生（实际分娩者，需 Biotech DLC）
     ///   FamilyMemberDied   - 亲属死亡（在世者）
     ///   Resurrected        - 被复活（由 PatchManager_Kill 的 Notify_Resurrected 回调触发，
     ///                         比 JobDriver_Resurrect 更可靠——覆盖所有复活路径）
@@ -39,12 +40,137 @@ namespace QING_Traits.EventSystem
     ///   WitnessedFleshShaping - 目睹血肉塑造（CompAbilityEffect_FleshbeastFromCorpse.Apply，需 Anomaly）
     ///   AuroraSeen         - 目睹极光（GameCondition_Aurora.Init）
     ///   MechThreatDefeated - 击退机械集群 / 清理虫巢（MemoryThoughtHandler.TryGainMemory）
-    ///   BondWithAnimal     - 与动物建立羁绊（Pawn_RelationsTracker.GainedOrLostDirectRelation）
+    ///   BondWithAnimal     - 与动物建立羁绊（Pawn_RelationsTracker.AddDirectRelation）
     ///   ※ 骑士爵位事件不在此处：由 Patch_职位晋升钩子 监听 Pawn_RoyaltyTracker.OnPostTitleChanged，
     ///     首次获得 Knight 爵位时触发，判定时机比仪式 Toil 更可靠。
     /// </summary>
     public static class PatchManager_EventTriggerNodes
     {
+        // 原版无待治疗伤病时会直接返回，按医生的实际记录增量判定。
+        [HarmonyPatch(typeof(TendUtility), nameof(TendUtility.DoTend))]
+        [QingPatchOwner("Event")]
+        internal static class NodePatch_PatientTended
+        {
+            public static void Prefix(Pawn doctor, Pawn patient, out int __state)
+            {
+                __state = doctor != patient && doctor?.IsFreeColonist == true && doctor.records != null
+                    ? doctor.records.GetAsInt(RecordDefOf.TimesTendedOther) : -1;
+            }
+
+            public static void Postfix(Pawn doctor, int __state)
+            {
+                if (__state >= 0 && doctor?.records?.GetAsInt(RecordDefOf.TimesTendedOther) > __state)
+                    TriggerSingle(QING_EventTriggerNodeType.PatientTended, doctor);
+            }
+        }
+
+        [HarmonyPatch(typeof(TradeDeal), nameof(TradeDeal.TryExecute))]
+        [QingPatchOwner("Event")]
+        internal static class NodePatch_TradeCompleted
+        {
+            public static void Prefix(TradeDeal __instance, out (Pawn Actor, TradeLine[] Lines) __state)
+            {
+                __state = default;
+                if (TradeSession.giftMode || TradeSession.playerNegotiator == null) return;
+                __state.Actor = TradeSession.playerNegotiator;
+                try
+                {
+                    if (GetNodes(QING_EventTriggerNodeType.TradeResult).Count != 0 ||
+                        ResultCounters.Trade && PawnCounterEventHandler.HasResultCounter(__state.Actor, CounterType.Trade))
+                        __state.Lines = TradeLine.Capture(__instance.AllTradeables);
+                }
+                catch (Exception ex) { LogUtil.Error($"[QING] 读取交易明细失败 {ex}"); }
+            }
+
+            public static void Postfix(bool __runOriginal, bool __result, bool actuallyTraded,
+                (Pawn Actor, TradeLine[] Lines) __state)
+            {
+                if (!__runOriginal || !__result || !actuallyTraded || __state.Actor == null || TradeSession.giftMode) return;
+                var actor = __state.Actor;
+                try
+                {
+                    if (__state.Lines is { Length: > 0 } lines)
+                    {
+                        if (ResultCounters.Trade) PawnCounterEventHandler.ApplyResult(actor, CounterType.Trade, default, lines);
+                        TriggerNodesCore(QING_EventTriggerNodeType.TradeResult, null, actor, trade: lines);
+                    }
+                    Qing_EventDispatch.NotifyCounter(actor, CounterType.Trade);
+                }
+                catch (Exception ex) { LogUtil.Error($"[QING] 交易计数失败 {ex}"); }
+                TriggerSingle(QING_EventTriggerNodeType.TradeCompleted, actor);
+            }
+        }
+
+        // Def 加载完成后的第一次实际调用才扫描一次。没有配置成果规则时不查角色、不包装枚举器。
+        private static class ResultCounters
+        {
+            internal static readonly bool Craft, Trade;
+            static ResultCounters()
+            {
+                foreach (var def in DefDatabase<HediffDef>.AllDefsListForReading)
+                {
+                    if (def.comps == null) continue;
+                    foreach (var comp in def.comps)
+                        if (comp is HediffCompProperties_QING_EventCounter props)
+                        {
+                            Craft |= props.craftResult != null;
+                            Trade |= props.tradeResult != null;
+                        }
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(GenRecipe), nameof(GenRecipe.MakeRecipeProducts))]
+        [QingPatchOwner("Event")]
+        internal static class NodePatch_CraftResult
+        {
+            // 传递式后置在修改 __result 的普通后置之后运行，读取巧夺天工处理后的最终品质。
+            [HarmonyPostfix, HarmonyPriority(Priority.Last)]
+            public static IEnumerable<Thing> Observe(IEnumerable<Thing> products, Pawn worker,
+                RecipeDef recipeDef, List<Thing> ingredients)
+            {
+                if (worker == null || products == null) return products;
+                bool nodes = GetNodes(QING_EventTriggerNodeType.CraftResult).Count != 0;
+                bool counters = ResultCounters.Craft && PawnCounterEventHandler.HasResultCounter(worker, CounterType.Craft);
+                return nodes || counters ? Forward(products, worker, recipeDef, ingredients, nodes, counters) : products;
+            }
+
+            private static IEnumerable<Thing> Forward(IEnumerable<Thing> products, Pawn worker,
+                RecipeDef recipe, List<Thing> input, bool nodes, bool counters)
+            {
+                foreach (var item in products)
+                {
+                    try
+                    {
+                        var result = new CraftOutcome(recipe, item, input);
+                        if (counters) PawnCounterEventHandler.ApplyResult(worker, CounterType.Craft, result, null);
+                        if (nodes) TriggerNodesCore(QING_EventTriggerNodeType.CraftResult, null, worker, craft: result);
+                    }
+                    catch (Exception ex) { LogUtil.Error($"[QING] 制作成果处理失败 {ex}"); }
+                    yield return item;
+                }
+            }
+        }
+
+        [HarmonyPatch(typeof(Recipe_InstallArtificialBodyPart), nameof(Recipe_InstallArtificialBodyPart.ApplyOnPawn))]
+        [QingPatchOwner("Event")]
+        internal static class NodePatch_ProstheticInstalled
+        {
+            public static void Prefix(Pawn pawn, BodyPartRecord part, out Hediff __state)
+            {
+                __state = part == null ? null : pawn?.health?.hediffSet?.GetDirectlyAddedPartFor(part);
+            }
+
+            public static void Postfix(Recipe_InstallArtificialBodyPart __instance, Pawn pawn,
+                BodyPartRecord part, Pawn billDoer, Hediff __state)
+            {
+                if (billDoer == null || part == null || pawn?.IsFreeColonist != true) return;
+                var installed = pawn.health?.hediffSet?.GetDirectlyAddedPartFor(part);
+                if (installed != null && installed != __state && installed.def == __instance.recipe.addsHediff)
+                    TriggerSingle(QING_EventTriggerNodeType.ProstheticInstalled, pawn);
+            }
+        }
+
         #region 节点 Def 缓存（首次访问构建）
 
         /// <summary>
@@ -98,7 +224,8 @@ namespace QING_Traits.EventSystem
             if (pawn != null) TriggerNodesCore(nodeType, null, pawn);
         }
 
-        private static void TriggerNodesCore(QING_EventTriggerNodeType nodeType, ICollection<Pawn> pawns, Pawn single)
+        private static void TriggerNodesCore(QING_EventTriggerNodeType nodeType, ICollection<Pawn> pawns, Pawn single,
+            string context = null, CraftOutcome craft = default, TradeLine[] trade = null)
         {
 
             try
@@ -116,8 +243,12 @@ namespace QING_Traits.EventSystem
                     // 节点总开关 / 事件 key 校验
                     if (nodeDef == null || !nodeDef.enabled || nodeDef.eventKey.NullOrEmpty()) continue;
 
+                    if ((nodeType == QING_EventTriggerNodeType.CraftResult) != (nodeDef.craftResult != null) ||
+                        (nodeType == QING_EventTriggerNodeType.TradeResult) != (nodeDef.tradeResult != null)) continue;
+                    if (nodeDef.craftResult != null && nodeDef.craftResult.Units(craft) <= 0) continue;
+                    if (nodeDef.tradeResult != null && nodeDef.tradeResult.Units(trade) <= 0) continue;
                     if (single != null)
-                        TriggerForPawn(nodeDef, nodeType, single, allowUnplaced);
+                        TriggerForPawn(nodeDef, nodeType, single, allowUnplaced, context);
                     else
                         foreach (var pawn in pawns)
                             TriggerForPawn(nodeDef, nodeType, pawn, allowUnplaced);
@@ -130,7 +261,7 @@ namespace QING_Traits.EventSystem
         }
 
         private static void TriggerForPawn(QING_EventTriggerNodeDef nodeDef, QING_EventTriggerNodeType nodeType,
-            Pawn pawn, bool allowUnplaced)
+            Pawn pawn, bool allowUnplaced, string context = null)
         {
             // 空引用 / 销毁 / 死亡防御（Resurrected 节点允许已死目标）
             if (pawn == null || pawn.Destroyed) return;
@@ -147,7 +278,7 @@ namespace QING_Traits.EventSystem
             // 单目标异常隔离：一个 pawn 触发失败不影响其余 pawn
             try
             {
-                Qing_EventTriggerCenter.TryTrigger(pawn, nodeDef.eventKey, allowUnplaced);
+                Qing_EventTriggerCenter.TryTriggerCore(pawn, pawn, pawn.MapHeld, nodeDef.eventKey, allowUnplaced, context);
             }
             catch (Exception pawnEx)
             {
@@ -179,7 +310,7 @@ namespace QING_Traits.EventSystem
         /// - 只触发分娩者，不传父亲（避免父亲也获得特性）
         ///
         /// 【兼容性】与 Qing_TraitInheritance_Patch / Patch_肉仆双生妊娠 处于同一方法链，
-        /// 使用参数名匹配注入（Thing birtherThing / Pawn geneticMother）。
+        /// 双生的第二个孩子单独生成，不重复执行此节点。
         /// 刻意不做 Prepare 判断：项目现有 DLC 补丁（如 Patch_职位晋升钩子）均为纯 HarmonyPatch 写法，
         /// Prepare 在 PatchAll 时机的求值可能导致补丁未应用；DLC 依赖由 XML requiredDlc 兜底。
         /// </summary>
@@ -187,14 +318,11 @@ namespace QING_Traits.EventSystem
         [QingPatchOwner("Event")]
         public static class NodePatch_Birth
         {
-            public static void Postfix(Thing __result, Thing birtherThing, Pawn geneticMother)
+            public static void Postfix(Thing __result, Thing birtherThing)
             {
-                if (__result is Pawn)
+                // 培养舱没有实际分娩者，不能把这次机会记到基因母亲名下。
+                if (__result is Pawn { Dead: false } && birtherThing is Pawn birther)
                 {
-                    // 优先取实际分娩者（birther）；找不到时回退基因母亲
-                    Pawn birther = birtherThing as Pawn ?? geneticMother;
-                    if (birther == null) return;
-
                     if (Qing_Mod.Settings?.ShowDebugLog == true)
                         LogUtil.Message($"[QING_EventSystem] Birth 节点触发: 分娩者 {birther.LabelShort}");
                     TriggerNodes(QING_EventTriggerNodeType.Birth, [birther]);
@@ -370,14 +498,14 @@ namespace QING_Traits.EventSystem
         [QingPatchOwner("Event")]
         public static class NodePatch_InspirationStarted
         {
-            public static void Postfix(InspirationHandler __instance, bool __result)
+            public static void Postfix(InspirationHandler __instance, InspirationDef def, bool __result)
             {
                 if (!__result) return;
 
                 var pawn = __instance?.pawn;
                 if (pawn == null) return;
 
-                TriggerNodes(QING_EventTriggerNodeType.InspirationStarted, [pawn]);
+                TriggerNodesCore(QING_EventTriggerNodeType.InspirationStarted, null, pawn, def?.defName);
             }
         }
 
@@ -511,69 +639,31 @@ namespace QING_Traits.EventSystem
                 var pawn = __instance.pawn;
                 if (pawn == null || pawn.Dead) return;
 
-                TriggerNodes(QING_EventTriggerNodeType.MechThreatDefeated, [pawn]);
+                TriggerNodesCore(QING_EventTriggerNodeType.MechThreatDefeated, null, pawn,
+                    def == defeatedMechClusterDef ? "MechCluster" : "InsectHive");
             }
         }
 
-        /// <summary>
-        /// 与动物建立羁绊：建立羁绊的殖民者
-        ///
-        /// GainedOrLostDirectRelation 是 private 无参方法，加/删直接关系都会调，
-        /// 所以 Postfix 里必须自己确认"当前确实存在一条活着的 Bond 关系"（羁绊解除时不该触发）。
-        ///
-        /// 【1.7 变更】Pawn_RelationsTracker.pawn 从 1.6 的 public 字段变成 private 字段，
-        /// 必须用 AccessTools.FieldRefAccess 反射获取（照 1.6 教程写 __instance.pawn 会编译失败）。
-        /// </summary>
-        [HarmonyPatch(typeof(Pawn_RelationsTracker), "GainedOrLostDirectRelation")]
+        /// <summary>原版一次 Add 同时写入双方关系，只在确实从无到有时派发一次。</summary>
+        [HarmonyPatch(typeof(Pawn_RelationsTracker), nameof(Pawn_RelationsTracker.AddDirectRelation))]
         [QingPatchOwner("Event")]
         public static class NodePatch_BondWithAnimal
         {
-            private static AccessTools.FieldRef<Pawn_RelationsTracker, Pawn> trackerPawnRef;
-            private static bool trackerPawnRefResolved;
-
-            public static void Postfix(Pawn_RelationsTracker __instance)
+            public static void Prefix(Pawn_RelationsTracker __instance, PawnRelationDef def, Pawn otherPawn, out bool __state)
             {
-                // 性能优化：关系变化是中高频事件，没配节点 Def 时直接早退，
-                // 省掉反射取 pawn 与遍历 DirectRelations（参照 TriggerParentsBothDied 的做法）
-                if (GetNodes(QING_EventTriggerNodeType.BondWithAnimal).Count == 0) return;
-
-                var pawn = GetTrackerPawn(__instance);
-                if (pawn == null || pawn.Dead) return;
-
-                var direct = pawn.relations?.DirectRelations;
-                if (direct == null) return;
-
-                for (int i = 0; i < direct.Count; i++)
-                {
-                    var rel = direct[i];
-                    if (rel.def != PawnRelationDefOf.Bond) continue;
-                    if (rel.otherPawn == null || rel.otherPawn.Dead) continue;
-
-                    // 存在活着的羁绊关系 → 视为"刚建立"（oncePerPawn 保证每人一生只拿一次）
-                    TriggerNodes(QING_EventTriggerNodeType.BondWithAnimal, [pawn]);
-                    return;
-                }
+                __state = def == PawnRelationDefOf.Bond && otherPawn != null &&
+                    Current.ProgramState == ProgramState.Playing && !__instance.DirectRelationExists(def, otherPawn);
             }
 
-            /// <summary>反射取 tracker 所属的 Pawn（1.7 起该字段为 private）</summary>
-            private static Pawn GetTrackerPawn(Pawn_RelationsTracker tracker)
+            public static void Postfix(Pawn_RelationsTracker __instance, Pawn ___pawn, PawnRelationDef def,
+                Pawn otherPawn, bool __state, bool __runOriginal)
             {
-                if (tracker == null) return null;
-
-                if (!trackerPawnRefResolved)
-                {
-                    trackerPawnRefResolved = true;
-                    try
-                    {
-                        trackerPawnRef = AccessTools.FieldRefAccess<Pawn_RelationsTracker, Pawn>("pawn");
-                    }
-                    catch (Exception ex)
-                    {
-                        LogUtil.Error($"[QING_EventSystem] 反射 Pawn_RelationsTracker.pawn 失败: {ex}");
-                    }
-                }
-
-                return trackerPawnRef?.Invoke(tracker);
+                if (!__state || !__runOriginal || !__instance.DirectRelationExists(def, otherPawn)) return;
+                var owner = ___pawn.RaceProps.Animal ? otherPawn : ___pawn;
+                var animal = owner == ___pawn ? otherPawn : ___pawn;
+                if (owner.Dead || animal.Dead || !animal.RaceProps.Animal || !owner.RaceProps.Humanlike) return;
+                History.GameComponent_TraitHistory.Instance?.Bond(owner, animal);
+                TriggerSingle(QING_EventTriggerNodeType.BondWithAnimal, owner);
             }
         }
 

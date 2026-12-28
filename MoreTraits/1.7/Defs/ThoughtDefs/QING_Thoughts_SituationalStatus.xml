@@ -227,4 +227,169 @@
 		</stages>
 	</ThoughtDef>
 
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_DHJ_Stories</defName>
+		<workerClass>QING_Traits.ThoughtWorker_TallTales</workerClass>
+		<requiredTraits><li>QING_DHJ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>有的是故事讲</label>
+				<description>来来来，我再给你们讲讲这道疤是怎么来的！</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_RMZS_Face</defName>
+		<workerClass>QING_Traits.ThoughtWorker_LooksFirst</workerClass>
+		<requiredTraits><li>QING_RMZS</li></requiredTraits>
+		<stages>
+			<li>
+				<label>今天我的脸也挺好看</label>
+				<description>唉，真是越看越喜欢。</description>
+				<baseMoodEffect>8</baseMoodEffect>
+			</li>
+			<li>
+				<label>这脸上的疤怎么还在</label>
+				<description>长哪儿不好，偏偏长在脸上……</description>
+				<baseMoodEffect>-5</baseMoodEffect>
+			</li>
+			<li>
+				<label>没脸见人了</label>
+				<description>别看我！求求你们别看我了……</description>
+				<baseMoodEffect>-12</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy1</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars1</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>初尝苦修</label>
+				<description>这道伤疤，是我迈向解脱的第一步。</description>
+				<baseMoodEffect>5</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy2</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars2</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>初尝苦修</label>
+				<description>这道伤疤，是我迈向解脱的第一步。</description>
+				<baseMoodEffect>10</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy3</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars3</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>甘之如饴</label>
+				<description>肉体越是痛苦，内心越是平静。</description>
+				<baseMoodEffect>15</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy4</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars4</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>甘之如饴</label>
+				<description>肉体越是痛苦，内心越是平静。</description>
+				<baseMoodEffect>20</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy5</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars5</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>苦行渐深</label>
+				<description>每一道伤疤都让我更加接近真正的自我。</description>
+				<baseMoodEffect>25</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy6</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars6</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>苦行渐深</label>
+				<description>每一道伤疤都让我更加接近真正的自我。</description>
+				<baseMoodEffect>30</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy7</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars7</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>身苦心安</label>
+				<description>我的身体早已伤痕累累，灵魂却从未如此轻盈。</description>
+				<baseMoodEffect>35</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy8</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars8</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>身苦心安</label>
+				<description>我的身体早已伤痕累累，灵魂却从未如此轻盈。</description>
+				<baseMoodEffect>40</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy9</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars9</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>临近圆满</label>
+				<description>我能感觉到，尘世的枷锁正在脱落。</description>
+				<baseMoodEffect>45</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+	<ThoughtDef ParentName="QING_Base_Situational">
+		<defName>QING_KXZ_Joy10</defName>
+		<workerClass>ThoughtWorker_Hediff</workerClass>
+		<hediff>QING_KXZ_Scars10</hediff>
+		<requiredTraits><li>QING_KXZ</li></requiredTraits>
+		<stages>
+			<li>
+				<label>苦修圆满</label>
+				<description>我已遍体鳞伤，亦已心无挂碍。</description>
+				<baseMoodEffect>50</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

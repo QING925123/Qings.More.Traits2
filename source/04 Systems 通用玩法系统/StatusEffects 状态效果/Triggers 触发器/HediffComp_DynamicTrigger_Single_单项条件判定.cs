@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
-using RimWorld.Planet;
 using Verse;
 using QING_Traits.ConditionCheckers;
 
@@ -37,6 +33,7 @@ namespace QING_Traits
 
             // 使用缓存的单检测器
             var checker = cachedSingleChecker;
+            if (checker == null && (PawnBodyPartCheckerFactory.Handles(checkerId) || CheckerParameterFactory.Handles(checkerId))) return false;
             if (checker == null)
             {
                 if (!ConditionCheckerRegistry.HasChecker(checkerId))

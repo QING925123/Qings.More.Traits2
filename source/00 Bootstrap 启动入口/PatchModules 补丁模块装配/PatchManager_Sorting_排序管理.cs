@@ -55,7 +55,9 @@ namespace QING_Traits.PatchSystem.Sorting
             MethodInfo gainTraitMethod = AccessTools.Method(typeof(TraitSet), "GainTrait");
             if (gainTraitMethod != null)
             {
-                harmony.Unpatch(gainTraitMethod, HarmonyPatchType.Postfix, harmony.Id);
+                // 同一 ID 还挂有特性事件处理，卸载排序时只移除自己的方法。
+                harmony.Unpatch(gainTraitMethod, AccessTools.Method(typeof(QING_Traits.TraitSortingPatch),
+                    nameof(QING_Traits.TraitSortingPatch.GainTraitPostfix)));
             }
         }
     }

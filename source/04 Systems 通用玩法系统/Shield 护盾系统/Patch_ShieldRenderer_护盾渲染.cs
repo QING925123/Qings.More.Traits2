@@ -198,7 +198,8 @@ namespace QING_Traits
 
         private static bool Eligible(Pawn pawn, Hediff_Shield shield, HediffCompProperties_Shield props)
         {
-            if (!ShouldShowShieldBubble(pawn, props)) PerfMonitor.Add(PerfCounter.ShieldHidden);
+            if (TraitSilence.Suppresses(shield) || !ShouldShowShieldBubble(pawn, props))
+                PerfMonitor.Add(PerfCounter.ShieldHidden);
             else if (!(shield.Energy > 0f)) PerfMonitor.Add(PerfCounter.ShieldDepleted);
             else if (shield.IsShieldInCooldown) PerfMonitor.Add(PerfCounter.ShieldCooling);
             else return true;
@@ -307,6 +308,7 @@ namespace QING_Traits
         private static int revision;
         internal sealed class MapState
         {
+            internal HashSet<Pawn> Members;
             internal int VisibleTick = -1;
             internal System.WeakReference<Hediff_Shield> Single;
             internal bool SingleVisible;
@@ -378,17 +380,36 @@ namespace QING_Traits
                 state.VisibleTick = -1;
                 state.Items.Clear();
                 state.Owners.Clear();
-                for (int i = registered.Count - 1; i >= 0; i--)
+                // 小地图或本图盾主很少时直接查找。只按本图有效候选计数，避免其他地图触发建表。
+                HashSet<Pawn> members = null;
+                int candidates = 0;
+                try
                 {
-                    var weak = registered[i];
-                    if (!weak.TryGetTarget(out var shield))
+                    for (int i = registered.Count - 1; i >= 0; i--)
                     {
-                        registered.RemoveAt(i);
-                        continue;
+                        var weak = registered[i];
+                        if (!weak.TryGetTarget(out var shield))
+                        {
+                            registered.RemoveAt(i);
+                            continue;
+                        }
+                        if (shield.pawn is not { Spawned: true, Dead: false } owner || owner.Map != map)
+                            continue;
+
+                        if (spawned.Count >= 32 && ++candidates == 5)
+                        {
+                            members = state.Members ??= new HashSet<Pawn>(System.Collections.Generic.ReferenceEqualityComparer.Instance);
+                            for (int j = 0; j < spawned.Count; j++)
+                                members.Add(spawned[j]);
+                        }
+                        if (members != null ? members.Contains(owner) : IsMember(spawned, owner))
+                            state.Owners[owner.thingIDNumber] = weak;
                     }
-                    if (shield.pawn is { Spawned: true, Dead: false } owner && owner.Map == map &&
-                        IsMember(spawned, owner))
-                        state.Owners[owner.thingIDNumber] = weak;
+                }
+                finally
+                {
+                    // 复用容量，跨帧只保留弱引用。
+                    members?.Clear();
                 }
                 // 只在名单变更时展开字典。保留去重后的原顺序，日常筛选不再扫描字典空槽。
                 state.Candidates.Clear();

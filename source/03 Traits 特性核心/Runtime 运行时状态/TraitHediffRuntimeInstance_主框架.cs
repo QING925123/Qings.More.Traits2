@@ -253,6 +253,9 @@ namespace QING_Traits
                 return;
             }
 
+            // 静默期间保留原实例与计数，避免反复进出重置蓄力或一次性效果。
+            if (TraitSilence.Suppresses(pawn, traitDef)) return;
+
             if (pawn.story?.traits?.HasTrait(traitDef) != true)
             {
                 foreach (var config in extension.hediffApplications)
@@ -293,35 +296,13 @@ namespace QING_Traits
                     if (!categories.Contains(triggerSource.Value)) continue;
                 }
 
-                bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
-
+                // 即使已有同名状态，也要经过应用路径，才能为共享实例登记新的来源。
                 if (config.activateOnKill)
                     HandleKillTrigger(config);
                 else if (config.IsRadiusEffect)
-                    HandleRadiusEffect(config, isForced, isSelfManaged, currentTickForTick);
+                    HandleRadiusEffect(config, isForced, currentTickForTick);
                 else if (config.affectSelf)
-                {
-                    if (isSelfManaged)
-                    {
-                        // 修复（共鸣联动）：自管理健康状态若配置了附加条件（NeedsContinuousCheck），
-                        // 也必须遵守条件检查（如生体工厂 QING_STGC 的 requiredColonyTraits 共鸣联动）。
-                        // 原逻辑直接 ApplyToPawn 无条件附加，导致殖民地无联动特性时也错误触发共鸣状态。
-                        // 无条件配置的自管理状态保持原行为（直接附加，由组件自行管理生命周期）。
-                        if (config.NeedsContinuousCheck)
-                        {
-                            HandleSelfEffect(config, isForced, currentTickForTick);
-                        }
-                        else
-                        {
-                            if (!pawn.SafeHasHediff(config.hediffDef))
-                                ApplyToPawn(pawn, config, isForced);
-                        }
-                    }
-                    else
-                    {
-                        HandleSelfEffect(config, isForced, currentTickForTick);
-                    }
-                }
+                    HandleSelfEffect(config, isForced, currentTickForTick);
             }
         }
 

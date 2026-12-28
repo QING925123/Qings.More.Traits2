@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
-using System.Threading;
 using UnityEngine;
 using Verse;
 using QING_Traits.CacheSystem;
@@ -101,10 +100,6 @@ namespace QING_Traits.PatchSystem.UI
         {
             try
             {
-                // 记录UI主线程ID：颜色补丁注册/重应用均在主线程执行，
-                // 供补丁内的 IsOnUiThread() 守卫判断，屏蔽后台线程（如RimTalk）的并发写入
-                _uiThreadId = Thread.CurrentThread.ManagedThreadId;
-
                 // 关键修复：在游戏初始化阶段，如果Settings为null，跳过颜色补丁注册
                 // 防止UsefulMarks等mod在静态构造函数中访问时补丁已注册但Settings为null
                 if (Qing_Mod.Settings == null)
@@ -226,28 +221,8 @@ namespace QING_Traits.PatchSystem.UI
             LogUtil.Error($"{context} 异常已拦截（防止GUI绘制栈崩溃）：{ex}");
         }
 
-        /// <summary>
-        /// UI主线程ID缓存。
-        /// 颜色补丁的静态缓存字典并非线程安全结构，只允许UI主线程读写；
-        /// RimTalkMoodReactions等模组会在后台线程读取 Trait.LabelCap / TraitDegreeData.LabelCap，
-        /// 并发 set_Item 会撕裂 Dictionary 内部数组导致 NullReferenceException。
-        /// </summary>
-        private static int _uiThreadId;
-
-        /// <summary>
-        /// 判断当前调用是否运行在UI主线程（无参调用、零GC分配）。
-        /// 兜底逻辑：若线程ID尚未记录（补丁注册前首次被调用），将首个调用线程视为主线程。
-        /// </summary>
-        private static bool IsOnUiThread()
-        {
-            int id = _uiThreadId;
-            if (id == 0)
-            {
-                id = Thread.CurrentThread.ManagedThreadId;
-                _uiThreadId = id;
-            }
-            return Thread.CurrentThread.ManagedThreadId == id;
-        }
+        // 补丁可能在加载线程注册，不能用注册或首次调用的线程身份判定 UI 线程。
+        private static bool IsOnUiThread() => UnityData.IsInMainThread;
 
         /// <summary>
         /// 补丁：在 ModSettings 读取完成后应用设置
@@ -314,7 +289,7 @@ namespace QING_Traits.PatchSystem.UI
             #endregion
 
             // 最终结果缓存：对象引用哈希 -> 着色后的完整字符串（与 Trait_LabelCap_Patch 同款策略）
-            private static Dictionary<int, string> labelFinalCache = [];
+            private static volatile Dictionary<int, string> labelFinalCache = [];
 
             public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
             {
@@ -430,7 +405,7 @@ namespace QING_Traits.PatchSystem.UI
 
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
             // 注意：不就地Clear，清空时直接替换新字典引用（防止GUI绘制期间读写竞态）
-            private static Dictionary<int, string> labelFinalCache = [];
+            private static volatile Dictionary<int, string> labelFinalCache = [];
             
             // 设置状态缓存（使用真实时间，避免游戏暂停时TicksGame不走导致重检失效）
             private static bool cachedForceColor = false;
@@ -561,8 +536,7 @@ namespace QING_Traits.PatchSystem.UI
                 {
                     // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
                     degreeLabelFinalCache = [];
-                    degreeDataToTraitDefCache = [];
-                    degreeDataCacheInitialized = false;
+                    degreeDataToTraitDefCache = null;
                 }
 
                 public override void Refresh()
@@ -575,11 +549,10 @@ namespace QING_Traits.PatchSystem.UI
 
             // 最终结果缓存：对象哈希 -> 着色后的完整字符串
             // 注意：不就地Clear，清空时直接替换新字典引用（防止GUI绘制期间读写竞态）
-            private static Dictionary<int, string> degreeLabelFinalCache = [];
+            private static volatile Dictionary<int, string> degreeLabelFinalCache = [];
 
             // TraitDegreeData -> TraitDef 映射缓存（避免每次调用都遍历所有Def）
-            private static Dictionary<TraitDegreeData, TraitDef> degreeDataToTraitDefCache = [];
-            private static bool degreeDataCacheInitialized = false;
+            private static volatile Dictionary<TraitDegreeData, TraitDef> degreeDataToTraitDefCache;
 
             // 设置状态缓存（使用真实时间，避免游戏暂停时TicksGame不走导致重检失效）
             private static bool cachedForceColor = false;
@@ -638,11 +611,11 @@ namespace QING_Traits.PatchSystem.UI
 
                     CacheManagerImpl.Instance.RecordMiss();
                     // 初始化映射缓存（只执行一次；构建失败会保留未初始化状态，下次重试）
-                    if (!degreeDataCacheInitialized) InitializeDegreeDataCache();
+                    if (degreeDataToTraitDefCache == null) InitializeDegreeDataCache();
 
                     // 捕获局部引用后再读，避免与重建（换引用）操作交错
                     var mappingCache = degreeDataToTraitDefCache;
-                    if (!mappingCache.TryGetValue(__instance, out TraitDef traitDef)) return;
+                    if (mappingCache == null || !mappingCache.TryGetValue(__instance, out TraitDef traitDef)) return;
 
                     // 获取目标颜色
                     Color color = GetTargetColor(traitDef.defName, __instance.degree);
@@ -706,7 +679,6 @@ namespace QING_Traits.PatchSystem.UI
                     // 防止在游戏初始化阶段DefDatabase<TraitDef>.AllDefs为空或未完全加载
                     if (!DefDatabase<TraitDef>.AllDefs.Any())
                     {
-                        degreeDataCacheInitialized = false; // 标记为未初始化，下次再尝试
                         return;
                     }
 
@@ -723,12 +695,10 @@ namespace QING_Traits.PatchSystem.UI
 
                     // 原子替换引用（读取方捕获的旧引用不受影响）
                     degreeDataToTraitDefCache = newMapping;
-                    degreeDataCacheInitialized = true;
                 }
                 catch (Exception ex)
                 {
                     // DefDatabase 可能尚未完全加载或正在被其他mod修改，保留未初始化状态下次重试
-                    degreeDataCacheInitialized = false;
                     LogPatchError("InitializeDegreeDataCache", ex);
                 }
             }
@@ -741,8 +711,7 @@ namespace QING_Traits.PatchSystem.UI
             {
                 // 替换新字典引用而非就地Clear，避免与其他线程/重入读取交错
                 degreeLabelFinalCache = [];
-                degreeDataToTraitDefCache = [];
-                degreeDataCacheInitialized = false;
+                degreeDataToTraitDefCache = null;
             }
         }
 
@@ -752,6 +721,40 @@ namespace QING_Traits.PatchSystem.UI
         /// </summary>
         public static class Trait_TipString_Patch
         {
+            // 默认关闭时不分配列表。只读指标，绝不调用 Check 或派发奖励。
+            private static void AppendProgress(TraitDef traitDef, Pawn pawn, ref string text)
+            {
+                var apps = traitDef.GetModExtension<TraitHediffExtension>()?.hediffApplications;
+                if (apps == null) return;
+                List<ConditionCheckers.CheckerProgress> rows = null;
+                foreach (var app in apps)
+                {
+                    if (app?.showCheckerProgress != true) continue;
+                    foreach (var cfg in app.GetCheckerConfigs())
+                    {
+                        if (string.IsNullOrEmpty(cfg.CheckerId)) continue;
+                        var checker = ConditionCheckers.CheckerParameterFactory.Handles(cfg.CheckerId)
+                            ? ConditionCheckers.CheckerParameterFactory.Create(cfg.CheckerId, cfg.Parameters, cfg.MixedParameters)
+                            : ConditionCheckers.ConditionCheckerRegistry.GetChecker(cfg.CheckerId) as ConditionCheckers.ConditionCheckerBase;
+                        if (checker is ConditionCheckers.ICheckerProgress progress && checker.IsEnabled && checker.PassesFilter(pawn))
+                            progress.CollectProgress(pawn, rows ??= []);
+                    }
+                }
+                if (rows == null || rows.Count == 0) return;
+                var buffer = new StringBuilder(text);
+                buffer.AppendLine().AppendLine().Append("QING_CheckProgress_Title".Translate().AsTipTitle().ToString());
+                foreach (var row in rows)
+                {
+                    buffer.AppendLine().Append(("QING_CheckProgress_" + row.Metric).Translate().ToString());
+                    if (row.Subject != null)
+                        buffer.Append(' ').Append(row.Subject.label.NullOrEmpty() ? row.Subject.defName : row.Subject.LabelCap.ToString());
+                    int filled = row.Reached ? 10 : Math.Min(9, (int)(row.Fraction * 10));
+                    buffer.AppendLine().Append('[').Append('=', filled).Append('.', 10 - filled).Append("] ")
+                        .Append(row.Value.ToString("0.##")).Append(" / ").Append(row.Target.ToString("0.##"));
+                }
+                text = buffer.ToString();
+            }
+
             /// <summary>
             /// 缓存所有WorkTags枚举值，避免Enum.GetValues每次分配数组
             /// </summary>
@@ -761,9 +764,10 @@ namespace QING_Traits.PatchSystem.UI
             /// 特性提示字符串的后置补丁
             /// </summary>
             /// <param name="__instance">特性实例</param>
+            /// <param name="__0">原版 TipString 的角色参数，预览可能为空。</param>
             /// <param name="__result">原始提示字符串</param>
             [HarmonyPostfix]
-            public static void Postfix(global::RimWorld.Trait __instance, ref string __result)
+            public static void Postfix(global::RimWorld.Trait __instance, Pawn __0, ref string __result)
             {
                 if (__instance == null)
                     return;
@@ -771,6 +775,10 @@ namespace QING_Traits.PatchSystem.UI
                 TraitDef traitDef = __instance.def;
                 if (traitDef == null)
                     return;
+
+                // 进度由特性 XML 单独开启，不依赖额外信息五项开关。
+                if (__0 != null && Current.Game != null)
+                    AppendProgress(traitDef, __0, ref __result);
 
                 // 检查设置是否启用显示
                 Qing_ModSettings settings = Qing_Mod.Settings;

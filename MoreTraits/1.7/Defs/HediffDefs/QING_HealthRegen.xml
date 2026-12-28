@@ -112,7 +112,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Composer_of_Strands</defName>
 		<label>生命之织缕</label>
-		<description>这位大超主代表着自然、生命与进化的力量。与之签订契约的人将获得恢复速度速度和繁育能力提升和寿命延长。</description>
+		<description>赐福持续7天。定期恢复需求、包扎和治疗伤口，生育能力变为原来的1.5倍。承受伤害变为原来的1.15倍，痛觉休克阈值变为原来的75%。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -122,8 +122,8 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>300000</disappearsAfterTicks>
-				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<disappearsAfterTicks>420000</disappearsAfterTicks>
+				<!-- 7天，持续时间由本状态控制 -->
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 			<li Class="QING_Traits.HediffCompProperties_HealthRegen">
@@ -183,9 +183,9 @@
 		<stages>
 			<li>
 				<statFactors>
-					<PainShockThreshold>0.5</PainShockThreshold>
+					<PainShockThreshold>0.75</PainShockThreshold>
 					<!--疼痛休克阈值系数-->
-					<IncomingDamageFactor>1.3</IncomingDamageFactor>
+					<IncomingDamageFactor>1.15</IncomingDamageFactor>
 					<!-- 受到伤害倍率 -->
 					<Fertility MayRequire="Ludeon.RimWorld.Biotech">1.5</Fertility>
 					<!--生育率-->

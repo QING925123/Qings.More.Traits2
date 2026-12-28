@@ -9,121 +9,20 @@ namespace QING_Traits.Patches
     /// <summary>
     /// 「水面行走」补丁共用工具
     ///
-    /// 性能约定：本类所有方法均为**零堆分配**的手写 for 循环遍历，
-    /// 不使用 LINQ / 委托 / 闭包，因为它会被寻路热路径高频调用。
-    /// 同时刻意不使用静态缓存 —— 缓存需要与 Hediff 增删保持同步，
-    /// 而遍历 hediffSet.hediffs（通常 &lt; 30 项）的成本远低于缓存失同步的风险。
+    /// 两条查询共用注册表。后台线程只读已有快照，未命中时保留原版结果。
     /// </summary>
     internal static class WaterStridingUtility
     {
-        /// <summary>
-        /// 查找 Pawn 身上适用于目标地形的**最小**水格移动代价
-        /// </summary>
-        /// <param name="pawn">目标 Pawn，可为 null</param>
-        /// <param name="terrain">
-        /// 目标格子的地形。传 null 表示「Pawn 级查询」：
-        /// 此时只有 AnyWater（全水域生效）组件参与，
-        /// 因为原版 Pawn.WaterCellCost 是 Pawn 级属性，无法逐格区分深浅水。
-        /// </param>
-        /// <returns>最小的水格代价；不存在适用组件时返回 null</returns>
         public static int? FindWaterCellCost(Pawn pawn, TerrainDef terrain)
         {
-            if (pawn == null)
-                return null;
-
-            // 优化：先走注册表 O(1) 查表（未命中说明读档后尚未自愈，回退全扫并回填）
-            if (QING_WaterStridingRegistry.TryGetCellCost(pawn, terrain, out int? cached))
-                return cached;
-
-            // 防御性空值检查：health / hediffSet / hediffs 任一为 null 都直接退出
-            var hediffs = pawn.health?.hediffSet?.hediffs;
-            if (hediffs == null)
-                return null;
-
-            int? best = null;
-
-            for (int i = 0; i < hediffs.Count; i++)
-            {
-                if (hediffs[i] is not HediffWithComps hediff)
-                    continue;
-
-                var comps = hediff.comps;
-                if (comps == null)
-                    continue;
-
-                for (int j = 0; j < comps.Count; j++)
-                {
-                    if (comps[j] is not HediffComp_QING_WaterStriding striding)
-                        continue;
-
-                    if (terrain == null)
-                    {
-                        // Pawn 级查询：只有 AnyWater 组件能代表「整个水域」
-                        if (!striding.UsesVanillaWaterCellCostChannel)
-                            continue;
-                    }
-                    else if (!QING_TerrainUtility.MatchesWaterFilter(terrain, striding.WaterDepthFilter))
-                    {
-                        // 逐格查询：水深不匹配则跳过
-                        continue;
-                    }
-
-                    int cost = striding.WaterCellCost;
-
-                    // 多个组件同时存在时取最小值（对佩戴者更有利，也符合项目既有约定）
-                    if (!best.HasValue || cost < best.Value)
-                        best = cost;
-                }
-            }
-
-            QING_WaterStridingRegistry.Rebuild(pawn);
-            return best;
+            QING_WaterStridingRegistry.TryGetCellCost(pawn, terrain, out int? cost);
+            return cost;
         }
 
-        /// <summary>
-        /// 判断 Pawn 在指定水地形上是否应免疫「湿身」心情
-        /// 命中条件：存在 IgnoreSoakingWet=true 且水深过滤器与当前地形匹配的组件
-        /// </summary>
         public static bool ShouldIgnoreSoakingWet(Pawn pawn, TerrainDef terrain)
         {
-            if (pawn == null || terrain == null)
-                return false;
-
-            if (QING_WaterStridingRegistry.TryShouldIgnoreSoakingWet(pawn, terrain, out bool cached))
-                return cached;
-
-            var hediffs = pawn.health?.hediffSet?.hediffs;
-            if (hediffs == null)
-                return false;
-
-            bool result = false;
-            for (int i = 0; i < hediffs.Count && !result; i++)
-            {
-                if (hediffs[i] is not HediffWithComps hediff)
-                    continue;
-
-                var comps = hediff.comps;
-                if (comps == null)
-                    continue;
-
-                for (int j = 0; j < comps.Count; j++)
-                {
-                    if (comps[j] is not HediffComp_QING_WaterStriding striding)
-                        continue;
-
-                    if (!striding.IgnoreSoakingWet)
-                        continue;
-
-                    if (QING_TerrainUtility.MatchesWaterFilter(terrain, striding.WaterDepthFilter))
-                    {
-                        result = true;
-                        break;
-                    }
-                }
-            }
-
-            QING_WaterStridingRegistry.Rebuild(pawn);
-            return result;
+            QING_WaterStridingRegistry.TryShouldIgnoreSoakingWet(pawn, terrain, out bool ignore);
+            return ignore;
         }
     }
 

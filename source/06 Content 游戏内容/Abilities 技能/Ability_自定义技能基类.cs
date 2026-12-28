@@ -5,6 +5,29 @@ using Verse;
 
 namespace QING_Traits
 {
+    /// <summary>在原版扣除灵能、启动冷却和施加第一个组件之前复核读条期间可能改变的条件。</summary>
+    public sealed class Verb_RecheckTraitAbility : Verb_CastAbility
+    {
+        protected override bool TryCastShot()
+        {
+            if (ability?.pawn is not { Spawned: true, Dead: false } caster ||
+                (CurrentTarget.HasThing && (!CurrentTarget.Thing.Spawned || CurrentTarget.Thing.Map != caster.Map)))
+                return false;
+            try
+            {
+                foreach (var comp in ability.EffectComps)
+                    if (!comp.Valid(CurrentTarget, true)) return false;
+            }
+            catch (Exception ex)
+            {
+                Log.ErrorOnce($"[QING_Ability] 施法结算前检查失败: {ability.def.defName} {ex}",
+                    Gen.HashCombineInt(ability.def.shortHash, 1904585));
+                return false;
+            }
+            return base.TryCastShot();
+        }
+    }
+
     /// <summary>
     /// QING_ 自定义技能运行时基类（继承原版 Ability）
     /// 
@@ -144,8 +167,9 @@ namespace QING_Traits
                     }
                     catch (Exception ex)
                     {
-                        // 门禁扩展异常不阻塞施法，记录后继续（保持原有可用性）
-                        LogUtil.Error($"[QING_Ability] IsEnabledForPawn 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                        Log.ErrorOnce($"[QING_Ability] IsEnabledForPawn 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}",
+                            Gen.HashCombineInt(def?.shortHash ?? 0, ext.GetType().GetHashCode()));
+                        return false;
                     }
                 }
                 return true;
@@ -187,12 +211,15 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    // 校验扩展异常不阻塞施法，记录后继续（保持原有行为）
-                    LogUtil.Error($"[QING_Ability] ValidateTarget 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
+                    // 不能确认目标合法时，在原版结算前中止。
+                    Log.ErrorOnce($"[QING_Ability] ValidateTarget 异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}",
+                        Gen.HashCombineInt(def?.shortHash ?? 0, ext.GetType().GetHashCode()));
+                    return false;
                 }
             }
 
-            bool result = base.Activate(target, dest);
+            if (!base.Activate(target, dest)) return false;
+            bool result = true;
 
             // 防御性检查：def 必须存在且已成功加载
             if (def == null)
@@ -220,14 +247,15 @@ namespace QING_Traits
                 }
                 catch (Exception ex)
                 {
-                    // 单个扩展异常不影响其他扩展执行
+                    // 其余扩展仍可完成清理，失败时不发出成功反馈。
+                    result = false;
                     LogUtil.Error($"[QING_Ability] 扩展执行异常: defName={def?.defName}, ext={ext.GetType().Name}, 异常={ex}");
                 }
             }
 
             // 出手瞬间反馈：在前摇四件套（warmupEffecter/warmupStartSound）之外，
             // 补上「效果真正生效那一刻」的视觉与听觉反馈。默认无扩展配置此项 → 零副作用。
-            PlayCastFeedbackOnce(extensions, target);
+            if (result) PlayCastFeedbackOnce(extensions, target);
 
             return result;
         }

@@ -202,6 +202,10 @@ namespace QING_Traits
             return pawnsInRadius;
         }
 
+        // 只预览潜在对象，不能触发治疗逻辑的随机选人。
+        internal bool PreviewPatient(Pawn patient) =>
+            (!Props.targetFriendlyOnly || patient.Faction == parent.pawn.Faction) && HasTreatableInjuries(patient);
+
         /// <summary>
         /// 检查单位是否有可治疗的伤口
         /// 判断标准：存在未完全愈合且可以包扎的 Hediff_Injury
@@ -232,6 +236,15 @@ namespace QING_Traits
 
             // 1. 获取并治疗目标范围内的受伤角色
             List<Pawn> treatedPawns = TreatWoundsInRadius(caster, target);
+            if (parent.def.defName == "QING_Ability_SelfSacrifice")
+            {
+                if (treatedPawns.Count == 0)
+                {
+                    parent.ResetCooldown();
+                    return;
+                }
+                parent.CompOfType<CompAbilityEffect_ResourceCost>()?.ChargeOnce();
+            }
 
             // 2. 显示总体效果消息
             if (Props.showMessages && caster.IsColonistPlayerControlled && treatedPawns.Count > 0)
@@ -247,7 +260,11 @@ namespace QING_Traits
             {
                 Patch_Ability_FinishFx.Confirm(parent, caster);
                 foreach (Pawn patient in treatedPawns)
+                {
                     QingCastCue.Treatment(caster, patient);
+                    if (parent.def.defName == "QING_Ability_SelfSacrifice")
+                        AbilityFxLifecycle.ShowResult(parent, patient, QingFxVisual.Aid);
+                }
             }
         }
 
@@ -352,7 +369,7 @@ namespace QING_Traits
                 // - 第二个参数：最大允许治疗质量（同上，确保不超过配置）
                 // - 第三个参数：治疗者等级（1表示基础水平）
                 injury.Tended(Props.tendQuality, Props.tendQuality, 1);
-                tendedCount++;
+                if (injury.IsTended()) tendedCount++;
             }
 
             // 如果成功包扎了伤口，尝试降低感染风险

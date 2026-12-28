@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<QING_EnergyShield_CJHD.description>A half-finished shield generator prised from deep inside an ancient ruin, its casing still bearing mineral crystal veins that were never fully polished. Its energy capacity is only a fifth of a standard shield - thin enough to feel unsafe - yet it holds an anomalous property that defies modern engineering: each time it overloads and collapses, the shattered energy lattice reassembles itself at astonishing speed, re-erecting that fragile, stubborn glimmer within seconds.</QING_EnergyShield_CJHD.description>
+	<!-- EN: 残晶屏障 -->
+	<QING_EnergyShield_CJHD.label>Crystal Remnant Barrier</QING_EnergyShield_CJHD.label>
+	<QING_EnergyShield_DGZY.description>The Imperial Aegis is an advanced personal energy shield system derived from glitter-world technology and designed for battlefield survival. It is more than a simple protective device - it is a complete energy field management system that dynamically adjusts its defensive strategy to the wielder's combat style and battlefield conditions.</QING_EnergyShield_DGZY.description>
+	<!-- EN: 帝国之御 -->
+	<QING_EnergyShield_DGZY.label>Imperial Aegis</QING_EnergyShield_DGZY.label>
+</LanguageData>

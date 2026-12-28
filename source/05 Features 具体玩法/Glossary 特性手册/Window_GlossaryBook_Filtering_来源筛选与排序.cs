@@ -9,7 +9,6 @@ namespace QING_Traits
 {
     using QING_Traits.TraitRaritySystem;
 
-
     /// <summary>刷新来源、筛选结果和稀有度显示。</summary>
     public partial class Window_GlossaryBook
     {
@@ -20,6 +19,7 @@ namespace QING_Traits
             var sources = new HashSet<string>();
             foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
             {
+                if (TraitAvailability.IsInternal(def)) continue;
                 string name = def.modContentPack?.Name ?? "Unknown";
                 if (name != "Unknown") sources.Add(name);
             }
@@ -29,6 +29,7 @@ namespace QING_Traits
         private void RefreshBrowserFilter()
         {
             browserFilteredEntries.Clear();
+            browserScroll = default;
 
             // 搜索词小写化提到循环外，避免每个特性等级都 ToLower 一次
             bool hasSearch = !string.IsNullOrEmpty(browserSearchText);
@@ -36,6 +37,8 @@ namespace QING_Traits
 
             foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
             {
+                if (TraitAvailability.IsInternal(def)) continue;
+                if (tagFilter != null && !TraitPool.TraitPoolRegistry.GetTagsFor(def).Contains(tagFilter)) continue;
                 string modName = def.modContentPack?.Name ?? "Unknown";
                 foreach (var degreeData in def.degreeDatas)
                 {
@@ -79,6 +82,11 @@ namespace QING_Traits
 
             browserFilteredEntries.Sort((a, b) =>
             {
+                if (byName)
+                {
+                    int byLabel = string.Compare(a.displayName, b.displayName, StringComparison.CurrentCultureIgnoreCase);
+                    if (byLabel != 0) return byLabel;
+                }
                 int ra = GetRaritySortOrder(a.rarity), rb = GetRaritySortOrder(b.rarity);
                 if (ra != rb) return ra.CompareTo(rb);
                 int cmp = string.Compare(a.def.defName, b.def.defName, StringComparison.Ordinal);

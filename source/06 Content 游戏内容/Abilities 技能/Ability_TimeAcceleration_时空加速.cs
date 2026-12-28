@@ -3,7 +3,6 @@ using System;
 using System.Linq;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 
 namespace QING_Traits
 {
@@ -30,7 +29,7 @@ namespace QING_Traits
 
     /// <summary>
     /// 时空加速技能效果实现
-    /// 清除目标所有技能的冷却时间
+    /// 清除目标除时空加速外的技能冷却
     /// </summary>
     public class CompAbilityEffect_TimeAcceleration : CompAbilityEffect
     {
@@ -67,7 +66,8 @@ namespace QING_Traits
             }
 
             // 检查目标是否为友方
-            if (targetPawn.Faction != caster.Faction)
+            if (targetPawn == caster || !targetPawn.Spawned || targetPawn.Map != caster.Map ||
+                targetPawn.Faction != caster.Faction)
             {
                 if (throwMessages)
                     Messages.Message("QING_TimeAcceleration_MustTargetFriendly".Translate(), MessageTypeDefOf.RejectInput);
@@ -90,37 +90,41 @@ namespace QING_Traits
                 return false;
             }
 
-            // 检查目标是否有处于冷却中的技能
-            if (!HasAnyAbilityOnCooldown(targetPawn))
+            // 检查目标是否有可刷新的技能
+            if (!HasRefreshableAbility(targetPawn))
             {
                 if (throwMessages)
-                    Messages.Message("QING_TimeAcceleration_NoCooldowns".Translate(), MessageTypeDefOf.RejectInput);
+                    Messages.Message("QING_TimeAcceleration_NoneEligible".Translate(), MessageTypeDefOf.RejectInput);
                 return false;
             }
 
             return true;
         }
 
+        // 不同角色持有不同的 Ability 实例，按定义排除同名技能，防止相互刷新。
+        private bool CanRefresh(Ability ability) =>
+            ability.def != parent.def && ability.CooldownTicksRemaining > 0;
+
         /// <summary>
-        /// 检查目标是否有处于冷却中的技能
+        /// 检查目标是否有可刷新的技能
         /// </summary>
-        private bool HasAnyAbilityOnCooldown(Pawn pawn)
+        private bool HasRefreshableAbility(Pawn pawn)
         {
             if (pawn?.abilities == null)
                 return false;
 
-            return pawn.abilities.AllAbilitiesForReading.Any(ability => ability.CooldownTicksRemaining > 0);
+            return pawn.abilities.AllAbilitiesForReading.Any(CanRefresh);
         }
 
         /// <summary>
-        /// 获取处于冷却中的技能数量
+        /// 获取可刷新的技能数量
         /// </summary>
-        private int GetCooldownAbilityCount(Pawn pawn)
+        private int GetRefreshableAbilityCount(Pawn pawn)
         {
             if (pawn?.abilities == null)
                 return 0;
 
-            return pawn.abilities.AllAbilitiesForReading.Count(ability => ability.CooldownTicksRemaining > 0);
+            return pawn.abilities.AllAbilitiesForReading.Count(CanRefresh);
         }
 
         /// <summary>
@@ -134,10 +138,17 @@ namespace QING_Traits
             Pawn targetPawn = target.Pawn;
 
             if (caster == null || targetPawn == null)
+            {
+                parent.ResetCooldown();
                 return;
-
-            // 清除目标所有技能的冷却时间
-            int clearedCount = ClearAllCooldowns(targetPawn);
+            }
+            int clearedCount = ClearEligibleCooldowns(targetPawn);
+            if (clearedCount == 0)
+            {
+                parent.ResetCooldown();
+                return;
+            }
+            Patch_Ability_FinishFx.Confirm(parent, target);
 
             // 显示成功消息
             if (Props.showMessages && caster.IsColonistPlayerControlled)
@@ -158,15 +169,12 @@ namespace QING_Traits
             {
                 PlayVisualEffects(targetPawn);
             }
-
-            // 播放音效
-            SoundDefOf.PsychicPulseGlobal.PlayOneShot(new TargetInfo(targetPawn.Position, targetPawn.Map));
         }
 
         /// <summary>
-        /// 清除目标所有技能的冷却时间
+        /// 清除目标除时空加速外的技能冷却
         /// </summary>
-        private int ClearAllCooldowns(Pawn pawn)
+        private int ClearEligibleCooldowns(Pawn pawn)
         {
             if (pawn?.abilities == null)
                 return 0;
@@ -175,7 +183,7 @@ namespace QING_Traits
 
             foreach (Ability ability in pawn.abilities.AllAbilitiesForReading)
             {
-                if (ability.CooldownTicksRemaining > 0)
+                if (CanRefresh(ability))
                 {
                     // 清除冷却
                     ability.StartCooldown(0);
@@ -212,15 +220,15 @@ namespace QING_Traits
             if (target.Pawn == null)
                 return null;
 
-            int cooldownCount = GetCooldownAbilityCount(target.Pawn);
+            int cooldownCount = GetRefreshableAbilityCount(target.Pawn);
 
             if (cooldownCount > 0)
             {
-                return "QING_TimeAcceleration_Tooltip".Translate(cooldownCount);
+                return "QING_TimeAcceleration_EligibleCount".Translate(cooldownCount);
             }
             else
             {
-                return "QING_TimeAcceleration_TooltipNoCooldown".Translate();
+                return "QING_TimeAcceleration_NoneEligible".Translate();
             }
         }
     }

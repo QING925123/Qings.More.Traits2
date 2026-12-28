@@ -8,7 +8,7 @@ namespace QING_Traits
     /// 仅殖民地奴隶获得加成，同地图共享自由殖民者中的有效奴隶主人数。
     /// 每 60 刻同步一次，数量不变时不重写严重度。
     /// </summary>
-    public class HediffComp_SlaveMasterDominance : HediffComp, ISelfManagedHediffComp
+    public class HediffComp_SlaveMasterDominance : HediffComp
     {
         /// <summary>
         /// 组件属性

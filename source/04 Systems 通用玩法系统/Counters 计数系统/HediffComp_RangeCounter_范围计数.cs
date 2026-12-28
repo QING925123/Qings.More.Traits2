@@ -209,12 +209,15 @@ namespace QING_Traits
                 {
                     if (p == pawn || p.Dead) continue;
 
+                    // 先用实际半径筛选。敌友共用本次结果，范围外和仅统计总人数时不查阵营。
+                    bool? hostile = null;
                     if (scanEnemies)
                     {
-                        bool hostile = p.HostileTo(pawn);
                         for (int i = 0; i < eRadii.Count; i++)
                         {
-                            if (hostile && p.Position.InHorDistOf(center, eRadii[i]))
+                            if (!p.Position.InHorDistOf(center, eRadii[i])) continue;
+                            hostile ??= p.HostileTo(pawn);
+                            if (hostile.Value)
                             {
                                 countsBuffer[(RangeCountTargetType.Enemies, eRadii[i])] =
                                     countsBuffer.TryGetValue((RangeCountTargetType.Enemies, eRadii[i]), out int ec) ? ec + 1 : 1;
@@ -224,10 +227,11 @@ namespace QING_Traits
 
                     if (scanAllies)
                     {
-                        bool friendly = !p.HostileTo(pawn) && !p.IsPrisonerOfColony;
                         for (int i = 0; i < aRadii.Count; i++)
                         {
-                            if (friendly && p.Position.InHorDistOf(center, aRadii[i]))
+                            if (!p.Position.InHorDistOf(center, aRadii[i])) continue;
+                            hostile ??= p.HostileTo(pawn);
+                            if (!hostile.Value && !p.IsPrisonerOfColony)
                             {
                                 countsBuffer[(RangeCountTargetType.Allies, aRadii[i])] =
                                     countsBuffer.TryGetValue((RangeCountTargetType.Allies, aRadii[i]), out int ac) ? ac + 1 : 1;

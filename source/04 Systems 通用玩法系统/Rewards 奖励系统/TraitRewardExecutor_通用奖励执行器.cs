@@ -15,6 +15,7 @@ namespace QING_Traits
         // 本文件：对外 API 层——奖励执行入口、目标解析、通知消息、奖励标签。
         // 其余实现已按区段拆到以下 partial 文件（同类型、同可见性）：
         //   TraitRewardExecutor_基础奖励.cs
+        //   TraitRewardExecutor_特性替换.cs
         //   TraitRewardExecutor_扩展奖励_状态与控制.cs
         //   TraitRewardExecutor_扩展奖励_特性与护盾.cs
         //   TraitRewardExecutor_仪式与职位.cs
@@ -23,6 +24,22 @@ namespace QING_Traits
         // ─────────────────────────────────────────────────────────────
 
         // ==================== 通用奖励执行入口 ====================
+
+        /// <summary>仅计数器需要重试。替换失败时不发任何附加奖励，成功后按原顺序执行剩余项。</summary>
+        internal static bool TryExecuteCounterRewards(HediffCompProperties_QING_EventCounter props, Pawn pawn)
+        {
+            if (!props.TryGetReplacement(out var replacement)) return false;
+            if (replacement == null)
+            {
+                ExecuteRewardListSimple(props.rewards, pawn);
+                return true;
+            }
+            if (TryReplaceTrait(pawn, replacement) != TraitReplaceResult.Success) return false;
+            if (props.rewards.Count > 1)
+                ExecuteRewardListSimple(props.rewards.FindAll(r => !ReferenceEquals(r, replacement)), pawn);
+            return true;
+        }
+
 
         /// <summary>
         /// 简化版奖励执行入口：健康状态组件专用，只需要selfPawn即可
@@ -62,13 +79,19 @@ namespace QING_Traits
         /// <param name="map">地图实例</param>
         /// <param name="damageAmount">可选：上下文实际伤害量（伤害触发器专属；其余场景传0即可）</param>
         /// <param name="spawnedItemsOut">可选：输出本次实际落地的物品，供通知消息定位到物品位置</param>
-        public static void ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f, IEnumerable<Pawn> ritualParticipants = null, Pawn attacker = null, List<Thing> spawnedItemsOut = null)
+        /// <returns>是否可发送本组成功通知。事件或任务失败不阻断后续奖励，也不要求重试。</returns>
+        public static bool ExecuteRewardList(List<TraitRewardConfig> rewards, Pawn traitHolder, Pawn organizer, Map map, float damageAmount = 0f, IEnumerable<Pawn> ritualParticipants = null, Pawn attacker = null, List<Thing> spawnedItemsOut = null)
         {
-            if (rewards == null) return;
+            if (rewards == null) return false;
 
+            bool allowNotification = true;
             foreach (var reward in rewards)
             {
-                if (reward == null || !reward.IsValid) continue;
+                if (reward == null || !reward.IsValid)
+                {
+                    allowNotification = false;
+                    continue;
+                }
 
                 // 打包本次奖励的执行参数（readonly struct + in 传参，零堆分配）。
                 // 目标解析依旧惰性：只有真正需要目标的 Handler 调用 ctx.GetTargets() 才会触发地图遍历，
@@ -86,6 +109,7 @@ namespace QING_Traits
                     {
                         LogUtil.ErrorOnce(
                             $"[TraitReward] 奖励类型 {reward.rewardType} 未登记执行规格，已跳过", 908301);
+                        allowNotification = false;
                         continue;
                     }
 
@@ -93,13 +117,22 @@ namespace QING_Traits
                     if (spec.RequiresTarget && reward.target == TraitRewardTarget.None)
                         continue;
 
-                    spec.Execute(in ctx);
+                    if (spec.TryExecute != null)
+                    {
+                        if (!spec.TryExecute(in ctx)) allowNotification = false;
+                    }
+                    else
+                    {
+                        spec.Execute(in ctx);
+                    }
                 }
                 catch (Exception ex)
                 {
+                    allowNotification = false;
                     LogUtil.Error($"奖励执行异常 (类型: {reward.rewardType}): {ex}");
                 }
             }
+            return allowNotification;
         }
 
 

@@ -184,6 +184,7 @@
 	<QING_Resonance_SlotAlreadyInserted>Resonance field generator already has a slot installed.</QING_Resonance_SlotAlreadyInserted>
 	<QING_Resonance_InsertSuccess>{0} has been inserted into the resonance field generator. Trait broadcasting has started.</QING_Resonance_InsertSuccess>
 	<QING_Resonance_ConfirmEject>Are you sure you want to eject the slot? The currently broadcasting trait is "{0}". After ejection, all colonists will lose this trait and the generator will enter a 5-day cooldown.</QING_Resonance_ConfirmEject>
+	<QING_Resonance_ConfirmEjectWithCooldown>Eject the slot broadcasting {0}? The broadcast trait will be withdrawn. The estimated cooldown is {1} day(s).</QING_Resonance_ConfirmEjectWithCooldown>
 	<QING_Resonance_EjectSuccess>Slot ejected. The broadcast trait has been removed from all colonists. Resonance field generator is now in cooldown.</QING_Resonance_EjectSuccess>
 	<QING_Resonance_InsertToGenerator>Insert into Generator</QING_Resonance_InsertToGenerator>
 	<QING_Resonance_GeneratorHasSlot>Generator already has a slot installed</QING_Resonance_GeneratorHasSlot>
@@ -223,4 +224,8 @@
 	<QING_MolecularGun_PrepareInject>Preparing to inject the sealed traits into {0}</QING_MolecularGun_PrepareInject>
 	<QING_MolecularGun_ExtractSuccess>{0} used the Molecular Reassembly Gun to parse all traits of {1} ({2} in total); {1} has been disassembled and removed.</QING_MolecularGun_ExtractSuccess>
 	<QING_MolecularGun_InjectSuccess>{0} used the Molecular Reassembly Gun to inject {2} traits into {1}.</QING_MolecularGun_InjectSuccess>
+	<QING_MolecularGun_NoInjection>This pawn cannot receive any of the stored traits. All templates remain in the gun.</QING_MolecularGun_NoInjection>
+	<QING_MolecularGun_Partial>{0} received {1} traits. The gun retains {2} templates for another pawn.</QING_MolecularGun_Partial>
+	<QING_MolecularGun_Unresolved>Unavailable template {0} (degree {1})</QING_MolecularGun_Unresolved>
+	<QING_MolecularGun_ExtractFailed>Extraction failed. No traits were stored.</QING_MolecularGun_ExtractFailed>
 </LanguageData>

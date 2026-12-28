@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: 使用 {0_label} -->
+	<QING_ArchotechTraitExtractor.comps.0.useLabel>Use {0_label}</QING_ArchotechTraitExtractor.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_CharacteristicPurifiers.comps.0.useLabel>Use {0_label}</QING_CharacteristicPurifiers.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_MolecularReassemblyGun.comps.0.useLabel>Use {0_label}</QING_MolecularReassemblyGun.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitCopier.comps.0.useLabel>Use {0_label}</QING_TraitCopier.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_B.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_B.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_N.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_N.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_R.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_R.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_SR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_SR.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_SSR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_SSR.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDataPack_UR.comps.1.useLabel>Use {0_label}</QING_TraitDataPack_UR.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitDisk.comps.1.useLabel>Use {0_label}</QING_TraitDisk.comps.1.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<QING_TraitMutationAgent.comps.0.useLabel>Use {0_label}</QING_TraitMutationAgent.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<TraitExtractor.comps.0.useLabel>Use {0_label}</TraitExtractor.comps.0.useLabel>
+	<!-- EN: 使用 {0_label} -->
+	<TraitRemover.comps.0.useLabel>Use {0_label}</TraitRemover.comps.0.useLabel>
+</LanguageData>

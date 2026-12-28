@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using QING_Traits.Utilities;
 using QING_Traits.CacheSystem;
-using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -67,7 +63,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 计数器条目：命中次数 + 最后更新时间
-        ///
+        /// 
         /// 为什么要记录时间戳？
         /// 旧实现只有 count，条目一旦写入就永远不会被回收；
         /// key 里含 thingIDNumber，长期存档下字典会随战斗次数持续增长。
@@ -81,7 +77,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 冷却条目：上次触发 tick + 冷却时长
-        ///
+        /// 
         /// 记录冷却时长是为了在清理时判断"何时可以安全丢弃"，
         /// 避免清理掉一个仍在生效的长冷却记录导致冷却提前失效。
         /// </summary>
@@ -127,7 +123,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 组件实例缓存
-        ///
+        /// 
         /// 优化说明：
         /// 原实现每次攻击都会 new 一个 CompTraitAttackEffect（战斗中每秒可能数十次），
         /// 而本组件是无状态处理器（只有只读的 props 字段），
@@ -202,7 +198,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 清理长期闲置的计数/冷却条目
-        ///
+        /// 
         /// 门控：每 STALE_ENTRY_TICKS 最多真正执行一次，因此可以放心地在每次攻击时调用。
         /// 这是修复"静态字典只写不删、长期存档持续增长"问题的核心。
         /// </summary>
@@ -255,7 +251,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 重置全部运行时静态状态
-        ///
+        /// 
         /// 由 GameComponent_HediffExtension 在 新游戏 / 读档 时调用：
         /// thingIDNumber 在新存档中会被重用，若不清理，
         /// 旧存档残留的命中计数与冷却会"串味"到新存档的同 ID 角色身上。
@@ -288,6 +284,10 @@ namespace QING_Traits
         /// <param name="isMeleeAttack">是否为近战攻击</param>
         /// <returns>是否成功施加了至少一个效果</returns>
         public bool TryApplyEffects(Pawn target, Pawn instigator, bool isMeleeAttack, float damageAmount = 0f)
+            => ApplyFromTrait(target, instigator, isMeleeAttack, damageAmount, null, AttackSequence.Next());
+
+        // 共享组件不能缓存本次来源，直接沿调用链传递特性标识。
+        internal bool ApplyFromTrait(Pawn target, Pawn instigator, bool isMeleeAttack, float damageAmount, string sourceTrait, int attackSerial)
         {
             if (target == null || instigator == null || this.props == null || target.Dead)
             {
@@ -300,8 +300,9 @@ namespace QING_Traits
 
             bool anyEffectApplied = false;
 
-            foreach (HediffEffectConfig config in this.props.hediffEffects)
+            for (int i = 0; i < this.props.hediffEffects.Count; i++)
             {
+                HediffEffectConfig config = this.props.hediffEffects[i];
                 if (target.Dead)
                 {
                     break;
@@ -312,10 +313,11 @@ namespace QING_Traits
                     continue;
                 }
 
+                var roll = new AttackRoll(instigator.thingIDNumber, attackSerial, sourceTrait, i, config.chanceGroup);
                 if (config.hitCountThreshold > 0)
                 {
                     // ===== 阈值模式：累计命中次数，满阈值触发 =====
-                    if (TryTriggerThresholdEffect(target, instigator, config))
+                    if (TryTriggerThresholdEffect(target, instigator, config, roll))
                     {
                         anyEffectApplied = true;
                     }
@@ -329,7 +331,7 @@ namespace QING_Traits
                             // 不涉及Hediff，仅判断概率和目标是否有武器
                             try
                             {
-                                if (MPSafeRandom.Value(target, "DropEquipment") <= config.chance)
+                                if (roll.Passes(target, config.chance))
                                 {
                                     if (TryDropTargetEquipment(target, instigator))
                                     {
@@ -347,7 +349,7 @@ namespace QING_Traits
                             // ===== 随机打落武器或护甲模式 =====
                             try
                             {
-                                if (MPSafeRandom.Value(target, "DropRandomEquipment") <= config.chance)
+                                if (roll.Passes(target, config.chance))
                                 {
                                     if (TryDropRandomEquipment(target, instigator))
                                     {
@@ -365,10 +367,11 @@ namespace QING_Traits
                             // ===== 吸血模式：造成伤害后回复自身生命值 =====
                             try
                             {
-                                if (MPSafeRandom.Value(instigator, "LifeSteal") <= config.chance)
+                                if (roll.Passes(target, config.chance))
                                 {
                                     if (TryLifeSteal(target, instigator, config, damageAmount))
                                     {
+                                        QingPassiveFxAPI.Play(sourceTrait, instigator, target);
                                         anyEffectApplied = true;
                                     }
                                 }
@@ -383,7 +386,7 @@ namespace QING_Traits
                             // ===== 击退模式：将目标推开并附加眩晕 =====
                             try
                             {
-                                if (MPSafeRandom.Value(target, "Knockback") <= config.chance)
+                                if (roll.Passes(target, config.chance))
                                 {
                                     if (TryKnockback(target, instigator, config))
                                     {
@@ -401,7 +404,7 @@ namespace QING_Traits
                             // ===== 点火模式：让目标着火（原版火焰机制） =====
                             try
                             {
-                                if (MPSafeRandom.Value(target, "IgniteFire") <= config.chance)
+                                if (roll.Passes(target, config.chance))
                                 {
                                     if (TryIgniteFire(target, instigator, config))
                                     {
@@ -417,9 +420,9 @@ namespace QING_Traits
 
                         default:
                             // ===== Hediff模式（默认）：每次命中按概率触发 =====
-                            if (this.ShouldApplyEffect(target, instigator, config, isMeleeAttack))
+                            if (this.ShouldApplyEffect(target, instigator, config, isMeleeAttack, roll))
                             {
-                                if (this.ApplyHediffEffect(target, instigator, config))
+                                if (this.ApplyHediffEffect(target, instigator, config, roll.EffectIndex))
                                 {
                                     anyEffectApplied = true;
                                 }

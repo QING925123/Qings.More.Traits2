@@ -43,6 +43,9 @@ namespace QING_Traits
         /// </summary>
         public float chance = 1.0f;
 
+        // 同一特性同一次命中内，同名组共享概率抽样。留空按配置位置独立判定。
+        public string chanceGroup;
+
         /// <summary>
         /// 初始严重程度
         /// 如果为0或负数，则使用HediffDef的默认初始严重程度

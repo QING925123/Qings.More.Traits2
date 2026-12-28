@@ -21,11 +21,9 @@
 	<!-- EN: 重度酸蚀 -->
 	<QING_AcidErosion.stages.2.label>Severe Acid Erosion</QING_AcidErosion.stages.2.label>
 	<!-- EN: 这是一个临时的分身，将在一段时间后消亡。 -->
-	<QING_CloneDuration.description>This is a temporary clone that will perish after some time.</QING_CloneDuration.description>
 	<!-- EN: 分身存在 -->
 	<QING_CloneDuration.label>Clone Present</QING_CloneDuration.label>
 	<!-- EN: 一种临时的晶态能量结构附着于体表。该护盾不具备传统能量屏障的伤害吸收功能，其作用机制为：当载体受到物理或能量伤害时，护盾会释放受激晶化粒子直接作用于创口，通过消耗自身储存的特殊能量来暂时“冻结”并稳定伤势，防止组织进一步崩解。\n\n当护盾能量最终耗尽时，所有被临时晶化的创面将同步发生定向能量释放，触发一次受控的、高强度生物刺激，促使伤口在瞬间完成基础组织重构与愈合。该过程剧烈且消耗巨大，通常仅能生效一次。 -->
-	<QING_CrystalShield.description>A temporary crystalline energy structure clings to the body's surface. This shield does not absorb damage the way conventional energy barriers do; its mechanism is this - when the bearer takes physical or energy damage, the shield releases stimulated crystallised particles directly into the wound, spending its own stored special energy to temporarily "freeze" and stabilise the injury, preventing tissue from breaking down further.\n\nWhen the shield's energy finally runs out, every temporarily crystallised wound releases a synchronised, directed burst of energy, triggering a controlled, high-intensity biological stimulus that drives the wound through basic tissue reconstruction and healing in an instant. The process is violent and enormously costly, and usually works only once.</QING_CrystalShield.description>
 	<!-- EN: 晶化护盾 -->
 	<QING_CrystalShield.label>Crystal Shield</QING_CrystalShield.label>
 	<!-- EN: 敏锐的洞察力，能够察觉到隐藏在表象之下的真相。 -->

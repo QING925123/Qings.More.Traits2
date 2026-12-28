@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Audio_Tab>Skill audio</QING_Audio_Tab>
+  <QING_Audio_Enable>Enable skill sounds</QING_Audio_Enable>
+  <QING_Audio_Volume>Skill volume (%)</QING_Audio_Volume>
+  <QING_Audio_Charge>Warmup volume (%)</QING_Audio_Charge>
+  <QING_Audio_Individual>Individual sounds · Numbers indicate warmup stages</QING_Audio_Individual>
+  <QING_Audio_Finish>Release</QING_Audio_Finish>
+  <QING_Audio_On>On</QING_Audio_On>
+  <QING_Audio_Off>Off</QING_Audio_Off>
+</LanguageData>

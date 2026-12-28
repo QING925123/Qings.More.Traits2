@@ -49,7 +49,10 @@ namespace QING_Traits.Patches
             // 而该 Pawn 随后死亡」的组合下会多减一次、漂到 -1，
             // 而日志把负数 ItemCount 渲染成「N/A」，看着像缓存坏了。
             // 死亡分支已补版本号校验（治本），这里再加一道下限兜底（防将来再引入同类漂移）。
-            public override int ItemCount => _validFactorCount > 0 ? _validFactorCount : 0;
+            public override int ItemCount
+            {
+                get { lock (factorLock) return _validFactorCount > 0 ? _validFactorCount : 0; }
+            }
 
             /// <summary>
             /// 作用域：部位血量因子取决于角色的特性 / 健康状态，随存档变化
@@ -65,7 +68,7 @@ namespace QING_Traits.Patches
             /// 方案 A：关闭命中率统计打点
             /// 本缓存是「值存储型」——每次查询都应命中，命中率没有意义；
             /// 且它挂在 BodyPartDef.GetMaxHealth 这个超高频方法上，
-            /// 热路径里的 RecordHit / RecordMiss 属于纯浪费（参考 BioGeneratorOutputCache 的同类做法）。
+            /// 热路径里的 RecordHit / RecordMiss 只会增加统计开销。
             /// </summary>
             public override bool TracksStatistics => false;
 
@@ -76,14 +79,17 @@ namespace QING_Traits.Patches
 
             public override void Clear()
             {
-                // V2.1 优化：使用版本号机制实现逻辑清空
-                // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear 方法」——
-                // 那是 .NET Framework 时代的事实，本工程目标框架 net10.0 早已提供 Clear()。
-                // 这里仍选「版本号 +1」而非 cache.Clear()，理由是本缓存挂在
-                // BodyPartDef.GetMaxHealth 这条超热路径上，清空时机可能落在绘制/结算中间，
-                // 遍历整表更容易引起抖动；版本号方案是 O(1)，旧条目随 Pawn 被 GC 自动消失。
-                _cacheVersion++;
-                _validFactorCount = 0;
+                lock (factorLock)
+                {
+                    // V2.1 优化：使用版本号机制实现逻辑清空
+                    // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear 方法」——
+                    // 那是 .NET Framework 时代的事实，本工程目标框架 net10.0 早已提供 Clear()。
+                    // 这里仍选「版本号 +1」而非 cache.Clear()，理由是本缓存挂在
+                    // BodyPartDef.GetMaxHealth 这条超热路径上，清空时机可能落在绘制/结算中间，
+                    // 遍历整表更容易引起抖动；版本号方案是 O(1)，旧条目随 Pawn 被 GC 自动消失。
+                    _cacheVersion++;
+                    _validFactorCount = 0;
+                }
             }
 
             public override void Refresh()
@@ -110,16 +116,18 @@ namespace QING_Traits.Patches
         /// 会修改 QING_BodyPartMaxHealthFactor 的特性集合
         /// 只有任一 degreeData 的 statOffsets 声明了该 stat 的 TraitDef 才在集合里（当前工程仅 R 档 1 个 + SSR 档 1 个）
         /// </summary>
-        private static HashSet<TraitDef> _relevantTraits;
+        private static HashSet<TraitDef> _relevantTraits = [];
 
         /// <summary>
         /// 会修改 QING_BodyPartMaxHealthFactor 的健康状态集合
         /// 只有任一 stage 的 statOffsets / statFactors 声明了该 stat 的 HediffDef 才在集合里
         /// </summary>
-        private static HashSet<HediffDef> _relevantHediffs;
+        private static HashSet<HediffDef> _relevantHediffs = [];
 
         /// <summary>Def 索引是否已构建（懒加载，首次访问时构建）</summary>
-        private static bool _defIndexReady;
+        private static volatile bool _defIndexReady;
+        private static readonly object indexLock = new();
+        private static readonly object factorLock = new();
 
         /// <summary>全游戏是否存在任何使用该 stat 的 Def（最廉价的全局门）</summary>
         private static bool _anyDefUsesStat;
@@ -211,24 +219,27 @@ namespace QING_Traits.Patches
         {
             if (_defIndexReady) return;
 
-            _defIndexReady = true;   // 先置位，防止重入（构建期间若被再次调用即为空集合，逻辑安全）
-
-            _relevantTraits = [];
-            _relevantHediffs = [];
-
-            foreach (TraitDef td in DefDatabase<TraitDef>.AllDefsListForReading)
+            // 同线程重入沿用初始空索引。其他线程等完整索引发布后再读。
+            if (System.Threading.Monitor.IsEntered(indexLock)) return;
+            lock (indexLock)
             {
-                if (TraitDefModifiesStat(td))
-                    _relevantTraits.Add(td);
-            }
+                if (_defIndexReady) return;
 
-            foreach (HediffDef hd in DefDatabase<HediffDef>.AllDefsListForReading)
-            {
-                if (HediffDefModifiesStat(hd))
-                    _relevantHediffs.Add(hd);
-            }
+                HashSet<TraitDef> traits = [];
+                HashSet<HediffDef> hediffs = [];
+                foreach (TraitDef td in DefDatabase<TraitDef>.AllDefsListForReading)
+                    if (TraitDefModifiesStat(td))
+                        traits.Add(td);
 
-            _anyDefUsesStat = _relevantTraits.Count > 0 || _relevantHediffs.Count > 0;
+                foreach (HediffDef hd in DefDatabase<HediffDef>.AllDefsListForReading)
+                    if (HediffDefModifiesStat(hd))
+                        hediffs.Add(hd);
+
+                _relevantTraits = traits;
+                _relevantHediffs = hediffs;
+                _anyDefUsesStat = traits.Count > 0 || hediffs.Count > 0;
+                _defIndexReady = true;
+            }
         }
 
         /// <summary>
@@ -346,54 +357,57 @@ namespace QING_Traits.Patches
         /// <returns>是否存在有效的非1乘数</returns>
         public static bool TryGetFactor(Pawn pawn, out float factor)
         {
-            factor = 1f;
-
-            if (pawn == null) return false;
-
-            // 🛠️ 修复计数器漂移：检测已销毁/已死的 Pawn，清理缓存计数器
-            // 说明：原实现只判 pawn.Destroyed，与本注释声明的「已死」不一致 ——
-            // 死亡但尚未销毁的 Pawn 会一直占着 _validFactorCount，导致 _validFactorCount 虚高（该前缀下的 ItemCount 会偏大）
-            if (pawn.Destroyed || pawn.Dead)
+            lock (factorLock)
             {
-                // 【I5 修复】必须同时校验版本号：Clear() 只把 _cacheVersion++ 而不清 CWT 条目，
-                // 所以 Clear 之后旧条目的 Initialized 仍是 true。若此时该 Pawn 死亡，
-                // 旧实现会为一条「早已不计入 _validFactorCount」的陈旧条目再减一次 —— 计数器下溢。
-                if (FactorCache.TryGetValue(pawn, out var destroyedCache)
-                    && destroyedCache.Initialized
-                    && destroyedCache.Version == _cacheVersion)
+                factor = 1f;
+
+                if (pawn == null) return false;
+
+                // 🛠️ 修复计数器漂移：检测已销毁/已死的 Pawn，清理缓存计数器
+                // 说明：原实现只判 pawn.Destroyed，与本注释声明的「已死」不一致 ——
+                // 死亡但尚未销毁的 Pawn 会一直占着 _validFactorCount，导致 _validFactorCount 虚高（该前缀下的 ItemCount 会偏大）
+                if (pawn.Destroyed || pawn.Dead)
                 {
-                    if (!Mathf.Approximately(ClampFactor(destroyedCache.Value), 1f))
+                    // 【I5 修复】必须同时校验版本号：Clear() 只把 _cacheVersion++ 而不清 CWT 条目，
+                    // 所以 Clear 之后旧条目的 Initialized 仍是 true。若此时该 Pawn 死亡，
+                    // 旧实现会为一条「早已不计入 _validFactorCount」的陈旧条目再减一次 —— 计数器下溢。
+                    if (FactorCache.TryGetValue(pawn, out var destroyedCache)
+                        && destroyedCache.Initialized
+                        && destroyedCache.Version == _cacheVersion)
                     {
-                        _validFactorCount--;
+                        if (!Mathf.Approximately(ClampFactor(destroyedCache.Value), 1f))
+                        {
+                            _validFactorCount--;
+                        }
+                        destroyedCache.Initialized = false;
+                        destroyedCache.Value = 1f;
                     }
-                    destroyedCache.Initialized = false;
-                    destroyedCache.Value = 1f;
+                    return false;
                 }
-                return false;
+
+                var cache = FactorCache.GetOrCreateValue(pawn);
+
+                // 版本号不匹配说明缓存已被全局清空，需要重新计算
+                // 方案 A：此处原本的 RecordHit / RecordMiss 已移除（TracksStatistics=false），热路径不再记账
+                bool versionMatch = cache.Version == _cacheVersion;
+
+                if (!cache.Initialized || !versionMatch)
+                {
+                    // 进入本分支说明必然「未初始化」或「版本不匹配」，
+                    // 因此旧的初始化状态恒为 false，无需再额外计算 wasInitialized
+                    float oldValue = cache.Value;
+
+                    cache.Value = CalculateFactor(pawn);
+                    cache.Initialized = true;
+                    cache.Version = _cacheVersion;
+
+                    UpdateValidFactorCountForSet(cache.Value, oldValue, false);
+                }
+
+                factor = ClampFactor(cache.Value);
+
+                return !Mathf.Approximately(factor, 1f);
             }
-
-            var cache = FactorCache.GetOrCreateValue(pawn);
-
-            // 版本号不匹配说明缓存已被全局清空，需要重新计算
-            // 方案 A：此处原本的 RecordHit / RecordMiss 已移除（TracksStatistics=false），热路径不再记账
-            bool versionMatch = cache.Version == _cacheVersion;
-
-            if (!cache.Initialized || !versionMatch)
-            {
-                // 进入本分支说明必然「未初始化」或「版本不匹配」，
-                // 因此旧的初始化状态恒为 false，无需再额外计算 wasInitialized
-                float oldValue = cache.Value;
-
-                cache.Value = CalculateFactor(pawn);
-                cache.Initialized = true;
-                cache.Version = _cacheVersion;
-
-                UpdateValidFactorCountForSet(cache.Value, oldValue, false);
-            }
-
-            factor = ClampFactor(cache.Value);
-
-            return !Mathf.Approximately(factor, 1f);
         }
 
         /// <summary>
@@ -403,11 +417,16 @@ namespace QING_Traits.Patches
         /// </summary>
         public static void Invalidate(Pawn pawn)
         {
-            if (pawn == null) return;
-
-            if (FactorCache.TryGetValue(pawn, out var cache))
+            lock (factorLock)
             {
-                cache.Initialized = false;
+                if (pawn == null) return;
+
+                if (FactorCache.TryGetValue(pawn, out var cache) && cache.Initialized)
+                {
+                    if (cache.Version == _cacheVersion)
+                        UpdateValidFactorCountForSet(1f, cache.Value, true);
+                    cache.Initialized = false;
+                }
             }
         }
 
@@ -417,18 +436,21 @@ namespace QING_Traits.Patches
         /// </summary>
         public static void SetFactor(Pawn pawn)
         {
-            if (pawn == null || pawn.Destroyed) return;
+            lock (factorLock)
+            {
+                if (pawn == null || pawn.Destroyed) return;
 
-            var cache = FactorCache.GetOrCreateValue(pawn);
+                var cache = FactorCache.GetOrCreateValue(pawn);
 
-            bool wasInitialized = cache.Initialized && cache.Version == _cacheVersion;
-            float oldValue = cache.Value;
+                bool wasInitialized = cache.Initialized && cache.Version == _cacheVersion;
+                float oldValue = cache.Value;
 
-            cache.Value = CalculateFactor(pawn);
-            cache.Initialized = true;
-            cache.Version = _cacheVersion;
+                cache.Value = CalculateFactor(pawn);
+                cache.Initialized = true;
+                cache.Version = _cacheVersion;
 
-            UpdateValidFactorCountForSet(cache.Value, oldValue, wasInitialized);
+                UpdateValidFactorCountForSet(cache.Value, oldValue, wasInitialized);
+            }
         }
 
         /// <summary>
@@ -437,17 +459,20 @@ namespace QING_Traits.Patches
         /// </summary>
         public static void Clear(Pawn pawn)
         {
-            if (pawn != null)
+            lock (factorLock)
             {
-                var cache = FactorCache.GetOrCreateValue(pawn);
-
-                if (cache.Initialized && cache.Version == _cacheVersion && !Mathf.Approximately(ClampFactor(cache.Value), 1f))
+                if (pawn != null)
                 {
-                    _validFactorCount--;
-                }
+                    var cache = FactorCache.GetOrCreateValue(pawn);
 
-                cache.Value = 1f;
-                cache.Initialized = false;
+                    if (cache.Initialized && cache.Version == _cacheVersion && !Mathf.Approximately(ClampFactor(cache.Value), 1f))
+                    {
+                        _validFactorCount--;
+                    }
+
+                    cache.Value = 1f;
+                    cache.Initialized = false;
+                }
             }
         }
 

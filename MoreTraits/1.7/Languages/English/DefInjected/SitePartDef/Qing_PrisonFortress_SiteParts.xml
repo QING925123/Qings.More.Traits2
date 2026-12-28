@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <QING_Site_PrisonFortress_SR.label>military prison</QING_Site_PrisonFortress_SR.label>
+  <QING_Site_PrisonFortress_SR.description>A military prison behind granite walls, guarded by soldiers, mini-turrets and steel spike traps.</QING_Site_PrisonFortress_SR.description>
+  <QING_Site_PrisonFortress_SR.arrivedLetter>Scouts report that the prisoner is in the central cell block. Watch for spike traps near the main gate and mini-turrets at all four corners. The generator room in the northeast supplies the turrets.</QING_Site_PrisonFortress_SR.arrivedLetter>
+  <QING_Site_Prisoner_SR.label>central cell block</QING_Site_Prisoner_SR.label>
+  <QING_Site_Prisoner_SR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SR.description>
+
+  <QING_Site_PrisonFortress_SSR.label>heavy fortress</QING_Site_PrisonFortress_SSR.label>
+  <QING_Site_PrisonFortress_SSR.description>Double granite walls surround the inner keep. Corner bunkers mount autocannons and mini-turrets. Spike traps guard the southern gatehouse.</QING_Site_PrisonFortress_SSR.description>
+  <QING_Site_PrisonFortress_SSR.arrivedLetter>The prisoner is held in the center of the keep. Watch for long-range autocannons and close-range mini-turrets at the corners. The northwest and northeast generators each power their own side of the fortress.</QING_Site_PrisonFortress_SSR.arrivedLetter>
+  <QING_Site_Prisoner_SSR.label>central cell block</QING_Site_Prisoner_SSR.label>
+  <QING_Site_Prisoner_SSR.description>The prisoner is held behind two layers of walls at the center of the fort.</QING_Site_Prisoner_SSR.description>
+
+  <QING_Site_PrisonFortress_UR.label>maximum security prison</QING_Site_PrisonFortress_UR.label>
+  <QING_Site_PrisonFortress_UR.description>Three layers of granite protect this prison. Each of its four sectors has a generator room, barracks and heavy gun emplacements.</QING_Site_PrisonFortress_UR.description>
+  <QING_Site_PrisonFortress_UR.arrivedLetter>The prisoner is in the central plasteel cell block. Uranium slug turrets guard the flanks, and autocannons cover the north and south. Each generator supplies only its own sector.</QING_Site_PrisonFortress_UR.arrivedLetter>
+  <QING_Site_Prisoner_UR.label>central cell block</QING_Site_Prisoner_UR.label>
+  <QING_Site_Prisoner_UR.description>Three layers of plasteel surround the cell at the center of the prison.</QING_Site_Prisoner_UR.description>
+</LanguageData>

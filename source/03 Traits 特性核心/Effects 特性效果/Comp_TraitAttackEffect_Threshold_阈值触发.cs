@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using QING_Traits.Utilities;
-using QING_Traits.CacheSystem;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -22,7 +17,7 @@ namespace QING_Traits
         /// 3. 达到阈值时触发效果（伤害 + Hediff + 消息）
         /// 4. 根据配置决定是否重置计数器
         /// </summary>
-        private bool TryTriggerThresholdEffect(Pawn target, Pawn instigator, HediffEffectConfig config)
+        private bool TryTriggerThresholdEffect(Pawn target, Pawn instigator, HediffEffectConfig config, AttackRoll roll)
         {
             string effectKey = config.hediffDefName ?? "threshold";
             int attackerId = instigator.thingIDNumber;
@@ -35,7 +30,7 @@ namespace QING_Traits
             }
 
             // 概率检查：是否计入本次命中
-            if (MPSafeRandom.Value(target, "AttackEffectChance") > config.chance)
+            if (!roll.Passes(target, config.chance))
             {
                 return false;
             }
@@ -54,7 +49,7 @@ namespace QING_Traits
             // 1. 施加Hediff效果（如果有配置）
             if (!string.IsNullOrEmpty(config.hediffDefName))
             {
-                ApplyHediffEffect(target, instigator, config);
+                ApplyHediffEffect(target, instigator, config, roll.EffectIndex);
             }
 
             // 2. 造成直接伤害（如落雷）

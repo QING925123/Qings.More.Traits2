@@ -16,7 +16,7 @@ namespace QING_Traits
     /// 1. 可放入神经接口插槽（Apparel_NeuralInterfaceSlot）
     /// 2. 插槽有储存的特性时，使所有殖民者获得该特性
     /// 3. 弹出插槽后，移除所有殖民者获得的特性
-    /// 4. 弹出后进入5天冷却时间
+    /// 4. 弹出后进入冷却，基础5天，通电的超频模块每个缩短1天
     /// 
     /// 技术架构：
     /// - 继承 Building + 实现 IThingHolder 接口用于存放神经接口插槽
@@ -43,7 +43,8 @@ namespace QING_Traits
     {
         #region 常量定义
 
-        private const float CooldownDays = 5f;
+        private const int BaseCooldownDays = 5;
+        private const int MaxOverclockModules = 4;
         private const int CheckIntervalTicks = 250;
 
         #endregion
@@ -59,6 +60,7 @@ namespace QING_Traits
         #region 状态管理
 
         private long lastEjectTick = -1L;
+        private int ejectionCooldownDays = BaseCooldownDays;
 
         /// <summary>
         /// 广播「意图」状态。true 表示玩家已经放入了可广播的插槽、且没有弹出。
@@ -79,7 +81,7 @@ namespace QING_Traits
 
         public bool HasSlot => this.innerContainer != null && this.innerContainer.Count > 0;
 
-        public bool IsOnCooldown => this.lastEjectTick >= 0 && Find.TickManager.TicksGame - this.lastEjectTick < CooldownDays * 60000L;
+        public bool IsOnCooldown => this.CooldownRemainingTicks > 0L;
 
         /// <summary>
         /// 建筑是否通电。
@@ -147,8 +149,8 @@ namespace QING_Traits
         {
             get
             {
-                if (!IsOnCooldown) return 0L;
-                long ticksRemaining = (long)(CooldownDays * 60000L) - (Find.TickManager.TicksGame - this.lastEjectTick);
+                if (this.lastEjectTick < 0L) return 0L;
+                long ticksRemaining = this.ejectionCooldownDays * 60000L - (Find.TickManager.TicksGame - this.lastEjectTick);
                 return Math.Max(0L, ticksRemaining);
             }
         }
@@ -213,6 +215,23 @@ namespace QING_Traits
             return false;
         }
 
+        private int CalculateEjectionCooldownDays()
+        {
+            var facilities = this.GetComp<CompAffectedByFacilities>();
+            if (facilities == null)
+                return BaseCooldownDays;
+
+            int poweredModules = 0;
+            foreach (Thing facility in facilities.LinkedFacilitiesListForReading)
+            {
+                if (facility.def.defName == "QING_ResonanceOverclockModule" &&
+                    facility.Spawned && facility.TryGetComp<CompPowerTrader>()?.PowerOn == true)
+                    poweredModules++;
+            }
+
+            return BaseCooldownDays - Math.Min(poweredModules, MaxOverclockModules);
+        }
+
         public void TryEjectSlot()
         {
             if (!this.HasSlot) return;
@@ -230,13 +249,14 @@ namespace QING_Traits
             }
 
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                "QING_Resonance_ConfirmEject".Translate(traitLabel),
+                "QING_Resonance_ConfirmEjectWithCooldown".Translate(traitLabel, this.CalculateEjectionCooldownDays()),
                 () =>
                 {
                     StopBroadcasting();
                     // 已移除操作点：InteractionCell 在无操作点时会动态解析相邻格，此处统一改为建筑格，
                     // 配合 ThingPlaceMode.Near 自动向外寻找合法落点，保证任意方向弹出都不丢东西
                     this.innerContainer.TryDropAll(this.Position, this.Map, ThingPlaceMode.Near);
+                    this.ejectionCooldownDays = this.CalculateEjectionCooldownDays();
                     this.lastEjectTick = Find.TickManager.TicksGame;
                     this.isBroadcasting = false;
                     ClearActiveTraitData();
@@ -351,7 +371,7 @@ namespace QING_Traits
         {
             if (pawn == null || pawn.Dead || !pawn.Spawned) return;
             if (pawn.story?.traits == null) return;
-            if (this.activeTraitDef == null) return;
+            if (this.activeTraitDef == null || TraitAvailability.IsInternal(this.activeTraitDef)) return;
 
             if (pawn.story.traits.HasTrait(this.activeTraitDef))
             {
@@ -868,6 +888,7 @@ namespace QING_Traits
             base.ExposeData();
             Scribe_Deep.Look(ref this.innerContainer, "innerContainer", this);
             Scribe_Values.Look(ref this.lastEjectTick, "lastEjectTick", -1L);
+            Scribe_Values.Look(ref this.ejectionCooldownDays, "ejectionCooldownDays", BaseCooldownDays);
             Scribe_Values.Look(ref this.isBroadcasting, "isBroadcasting", false);
             Scribe_Defs.Look(ref this.activeTraitDef, "activeTraitDef");
             Scribe_Values.Look(ref this.activeTraitDegree, "activeTraitDegree", 0);

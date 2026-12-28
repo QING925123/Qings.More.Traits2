@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Ability_Divine_Guidance.description>Place a sacred brand on a friendly unit, temporarily strengthening their faith and physiological limits. If that unit dies while the brand persists, their body becomes a single controlled holy martyrdom, dealing fire and psychic shock to nearby enemies. This is not the taking of a life, but the giving of form to "sacrifice" - sublimating the agony of the end into a final prayer.</Ability_Divine_Guidance.description>
+	<Ability_Electromagnetic_pulse_signal.description>Lock onto a target at medium range and fire a special high-convergence electromagnetic pulse warhead at a mechanoid. On contact with armour, the warhead rapidly releases a directed electromagnetic surge; rather than directly damaging the mechanoid's internal circuitry, it locks every servo motor and hydraulic system at its external moving joints into rigid tetanus for several seconds, simulating the effect of "armour paralysis".</Ability_Electromagnetic_pulse_signal.description>
+	<Ability_FatalLock.description>Lock onto a target, causing them to take +50% damage. Can only be used on targets 40 cells away or more, up to a maximum of 60 cells.</Ability_FatalLock.description>
+	<QING_Ability_DecayingBirthe.description>Consume 80% of your own satiety (nearly all of it; 80% is the minimum threshold for casting) to instantly mature all plants within a 2.5-cell radius.</QING_Ability_DecayingBirthe.description>
+	<QING_Ability_MassRecall.description>Instantly teleport all colonist units within a 4.5-cell radius of the designated area to the caster's side. (Please reserve enough space.)</QING_Ability_MassRecall.description>
+</LanguageData>

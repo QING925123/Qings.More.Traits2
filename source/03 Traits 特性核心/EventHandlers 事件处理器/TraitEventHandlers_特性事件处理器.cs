@@ -116,6 +116,8 @@ namespace QING_Traits.EventBus
             {
                 // 处理特性移除逻辑
                 if (e.Pawn == null || e.Trait?.def == null) return;
+                if (e.Trait.def == QING_TraitsDefOf.QING_MXZ && !AdventurerUtility.Owns(e.Pawn))
+                    GameComponent_QuestTracker.GetTracker()?.Forget(e.Pawn);
                 if ((TraitEventRoutes.For(e.Trait.def) & TraitEventRoutes.Route.Ability) != 0)
                     TraitAbilityUtility.OnTraitRemoved(e.Pawn, e.Trait);
                 using (PerfMonitor.Measure(PerfModule.TraitRemoveSync))

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<QING_Adventurer_Journal>冒险手记</QING_Adventurer_Journal>
+	<QING_Adventurer_Open>查看这位冒险者的称号、下一阶收益和最近的任务记录。</QING_Adventurer_Open>
+	<QING_Adventurer_Promotion>{0}获得称号「{1}」</QING_Adventurer_Promotion>
+	<QING_Adventurer_Ranks>称号历程</QING_Adventurer_Ranks>
+	<QING_Adventurer_History>冒险履历</QING_Adventurer_History>
+	<QING_Adventurer_Next>再成功完成 {0} 项任务即可晋升「{1}」</QING_Adventurer_Next>
+	<QING_Adventurer_Max>全部称号已获得，冒险仍在继续。</QING_Adventurer_Max>
+	<QING_Adventurer_Current>当前</QING_Adventurer_Current>
+	<QING_Adventurer_Preview>下一阶</QING_Adventurer_Preview>
+	<QING_Adventurer_Earned>已获得</QING_Adventurer_Earned>
+	<QING_Adventurer_Stats>称号加成</QING_Adventurer_Stats>
+	<QING_Adventurer_Compare>与当前称号相比</QING_Adventurer_Compare>
+	<QING_Adventurer_None>还没有称号加成。</QING_Adventurer_None>
+	<QING_Adventurer_Skills>称号技能</QING_Adventurer_Skills>
+	<QING_Adventurer_Only>仅限本阶</QING_Adventurer_Only>
+	<QING_Adventurer_Lost>不再提供</QING_Adventurer_Lost>
+	<QING_Adventurer_Hunger>饥饿速率</QING_Adventurer_Hunger>
+	<QING_Adventurer_Totals>成功 {0} 次     失败 {1} 次     成功率 {2}     称号 {3}/{4}</QING_Adventurer_Totals>
+	<QING_Adventurer_Legacy>含旧档成功 {0} 次。失败次数与成功率从更新后开始统计。</QING_Adventurer_Legacy>
+	<QING_Adventurer_Recent>最近 {0} 次任务 · 按殖民地任务结算记录</QING_Adventurer_Recent>
+	<QING_Adventurer_Empty>还没有任务记录。</QING_Adventurer_Empty>
+	<QING_Adventurer_Win>成功</QING_Adventurer_Win>
+	<QING_Adventurer_Fail>失败</QING_Adventurer_Fail>
+	<QING_Adventurer_Unknown>未命名任务</QING_Adventurer_Unknown>
+	<QING_Adventurer_Rank>第 {0} 阶</QING_Adventurer_Rank>
+	<QING_Adventurer_Rules>任务成功推进称号，失败不扣进度。失去特性将清空记录。</QING_Adventurer_Rules>
+</LanguageData>

@@ -479,11 +479,18 @@ namespace QING_Traits
             }
         }
 
+        private static class Sos2SpaceBiome
+        {
+            internal static readonly BiomeDef? Value = ModsConfig.IsActive("kentington.saveourship2")
+                ? DefDatabase<BiomeDef>.GetNamedSilentFail("OuterSpaceBiome")
+                : null;
+        }
+
         private static bool IsSpaceMap(Map map)
         {
             var biome = map.Biome;
             return ModsConfig.OdysseyActive && biome != null &&
-                (biome.inVacuum || biome.defName is "Space" or "Orbit");
+                (biome.inVacuum || biome.defName is "Space" or "Orbit" || biome == Sos2SpaceBiome.Value);
         }
 
         #endregion

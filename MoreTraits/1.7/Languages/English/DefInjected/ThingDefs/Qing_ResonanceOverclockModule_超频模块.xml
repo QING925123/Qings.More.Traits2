@@ -1,0 +1,4 @@
+﻿<LanguageData>
+  <QING_ResonanceOverclockModule.label>overclock module</QING_ResonanceOverclockModule.label>
+  <QING_ResonanceOverclockModule.description>An auxiliary module installed adjacent to a resonance field generator. When a neural interface slot is ejected, each powered module reduces that cooldown by one day. Each generator can link to up to four modules, for a minimum cooldown of one day.</QING_ResonanceOverclockModule.description>
+</LanguageData>

@@ -16,7 +16,7 @@ namespace QING_Traits
     ///   4. 可选消息通知（原文或翻译key，支持 {PAWN} 占位符）
     ///   5. 状态面板显示 + 存档
     /// </summary>
-    public class HediffComp_QING_PeriodicEffect : HediffComp, ISelfManagedHediffComp
+    public class HediffComp_QING_PeriodicEffect : HediffComp
     {
         /// <summary>
         /// 组件属性
@@ -473,7 +473,9 @@ namespace QING_Traits
             // 执行通用奖励列表（效果全部交给通用奖励系统，组件不处理任何效果逻辑）
             if (config.rewards != null && config.rewards.Count > 0)
             {
-                QING_TraitRewardExecutor.ExecuteRewardList(config.rewards, Pawn, Pawn, Pawn.MapHeld);
+                // 这里只抑制成功消息。调用者仍按原周期重置倒计时和预警。
+                if (!QING_TraitRewardExecutor.ExecuteRewardList(config.rewards, Pawn, Pawn, Pawn.MapHeld))
+                    return;
             }
 
             // 可选消息通知

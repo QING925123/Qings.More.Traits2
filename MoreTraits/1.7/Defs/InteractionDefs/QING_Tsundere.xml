@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_Talk</defName>
+        <label>口是心非</label>
+        <workerClass>QING_Traits.InteractionWorker_Tsundere</workerClass>
+        <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]跟[RECIPIENT_nameDef]聊了几句，转身时才忍不住笑了。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_BedPublic</defName>
+        <label>顺路探病</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]特意绕路来探望[RECIPIENT_nameDef]，却坚持说只是路过。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_BedPrivate</defName>
+        <label>床边的悄悄话</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]在[RECIPIENT_nameDef]床边坐了一会儿，轻声问还疼不疼。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_ComfortPublic</defName>
+        <label>笨拙的安慰</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]嘴上嫌[RECIPIENT_nameDef]愁眉苦脸，却留下来陪了[RECIPIENT_nameDef]一会儿。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_ComfortPrivate</defName>
+        <label>安静的陪伴</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]陪在[RECIPIENT_nameDef]身边，直到[RECIPIENT_nameDef]愿意开口。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_MealPublic</defName>
+        <label>多出来的一份</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]把特意拿来的饭递给[RECIPIENT_nameDef]，坚称是厨房做多了。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_MealPrivate</defName>
+        <label>留给你的饭</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;[INITIATOR_nameDef]把一份饭交给[RECIPIENT_nameDef]，小声叮嘱别再饿着了。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+    <InteractionDef Abstract="False">
+        <defName>QING_Tsundere_Safe</defName>
+        <label>终于说出口</label>
+        <symbol>Things/Mote/SpeechSymbols/KindWords</symbol>
+        <logRulesInitiator>
+            <rulesStrings>
+                <li>r_logentry-&gt;看到[RECIPIENT_nameDef]重新站了起来，[INITIATOR_nameDef]终于承认自己有多担心。</li>
+            </rulesStrings>
+        </logRulesInitiator>
+    </InteractionDef>
+</Defs>

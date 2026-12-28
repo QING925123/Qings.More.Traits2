@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_SilenceField.label>silence field</QING_SilenceField.label>
+    <QING_SilenceField.description>Deploy a silence field at a point within 15 cells. For 2 in-game hours, it suppresses the effects of traits from Qing's More Traits 2 on everyone within 5 cells, including the caster and allies. Effects resume upon leaving the field. Cooldown: 8 in-game hours.</QING_SilenceField.description>
+</LanguageData>

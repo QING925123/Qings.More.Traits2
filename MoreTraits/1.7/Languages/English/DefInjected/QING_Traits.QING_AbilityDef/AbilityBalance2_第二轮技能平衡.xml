@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<Ability_Accelerate.description>Multiplies your Moving capacity by 5 for 200 seconds.\n\nCast time: 3 seconds. Cooldown: 2 days.</Ability_Accelerate.description>
+	<QING_Ability_ConcentrateCalm.description>For 120 seconds, your melee stun chance increases by 100 percentage points and your movement speed drops by 0.4 cells per second.\n\nCast time: 4 seconds. Cooldown: 5 days.</QING_Ability_ConcentrateCalm.description>
+</LanguageData>

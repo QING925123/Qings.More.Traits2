@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <JobDef>
+        <defName>QING_SwiftStepJob</defName>
+        <driverClass>QING_Traits.JobDriver_SwiftStep</driverClass>
+        <reportString>正在冲刺。</reportString>
+        <suspendable>false</suspendable>
+        <casualInterruptible>false</casualInterruptible>
+        <alwaysShowWeapon>false</alwaysShowWeapon>
+    </JobDef>
+    <JobDef>
+        <defName>QING_FireLaneJob</defName>
+        <driverClass>QING_Traits.JobDriver_FireLane</driverClass>
+        <reportString>正在封锁射界。</reportString>
+        <suspendable>false</suspendable>
+        <casualInterruptible>false</casualInterruptible>
+        <alwaysShowWeapon>true</alwaysShowWeapon>
+    </JobDef>
+</Defs>

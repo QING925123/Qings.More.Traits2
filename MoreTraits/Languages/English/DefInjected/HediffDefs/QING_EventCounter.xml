@@ -18,8 +18,6 @@
 	<Bloodforge.description>Tempering the weapon in hand with the blood of slain enemies, making it ever sharper and stronger. (Legendary at most, and animal kills do not count)</Bloodforge.description>
 	<!-- EN: 血淬锻造 -->
 	<Bloodforge.label>Bloodforge</Bloodforge.label>
-	<!-- EN: 子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。（实际为免疫一次伤害） -->
-	<Hediff_Electronic_FatalAvoidance.description>Bullets graze the ear, blades halt a hair's breadth away - as though luck itself stood at your side. (In practice, immune to one instance of damage)</Hediff_Electronic_FatalAvoidance.description>
 	<!-- EN: 致命规避 -->
 	<Hediff_Electronic_FatalAvoidance.label>Fatal Avoidance</Hediff_Electronic_FatalAvoidance.label>
 	<!-- EN: 再制作60个物品后成为工匠大师。 -->
@@ -43,11 +41,10 @@
 	<!-- EN: 浴血战神 -->
 	<QING_Hediff_CrossRewardBattle.label>Blood-Drenched Champion</QING_Hediff_CrossRewardBattle.label>
 	<!-- EN: 这位大超主代表着对战争、毁灭和征服的无限渴望。与之签订契约的人将获得攻击能力的显著提升以及弹射子弹的能力(50%)，但你的攻击会招致更多的袭击。 -->
-	<QING_Hediff_Eater_of_Worlds.description>This Overlord embodies the endless hunger for war, destruction and conquest. Those who sign a pact with it gain a marked boost to attack power and the ability to ricochet bullets (50%), but your aggression draws more raids.</QING_Hediff_Eater_of_Worlds.description>
 	<!-- EN: 世界之喰煞 -->
 	<QING_Hediff_Eater_of_Worlds.label>Devourer of Worlds</QING_Hediff_Eater_of_Worlds.label>
-	<!-- EN: 在击杀30名敌人后。 -->
-	<QING_Hediff_FlawlessShot.description>After killing 30 enemies.</QING_Hediff_FlawlessShot.description>
+	<!-- EN: 累计击杀30个非动物目标后，「无暇射手」「升变」为“空白特性•史诗”。 -->
+	<QING_Hediff_FlawlessShot.description>「Ascension」 After 30 non-animal kills, Flawless Shooter becomes “Blank Trait • Epic”.</QING_Hediff_FlawlessShot.description>
 	<!-- EN: 无暇射击 -->
 	<QING_Hediff_FlawlessShot.label>Flawless Shot</QING_Hediff_FlawlessShot.label>
 	<!-- EN: 烹饪12次后获得一份豪华食物。 -->

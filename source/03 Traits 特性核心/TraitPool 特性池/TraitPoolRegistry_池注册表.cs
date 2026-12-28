@@ -581,7 +581,7 @@ namespace QING_Traits.TraitPool
         {
             EnsureIndex();
 
-            if (poolKey.NullOrEmpty() || def == null || data == null)
+            if (poolKey.NullOrEmpty() || def == null || data == null || TraitAvailability.IsInternal(def))
             {
                 return false;
             }

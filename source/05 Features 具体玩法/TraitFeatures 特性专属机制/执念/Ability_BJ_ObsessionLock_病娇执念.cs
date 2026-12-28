@@ -90,7 +90,7 @@ namespace QING_Traits
                 return false;
 
             Pawn targetPawn = target.Pawn;
-            if (targetPawn == null || targetPawn.Dead || targetPawn.Destroyed)
+            if (targetPawn == null || targetPawn.Dead || !targetPawn.Spawned || targetPawn.Map != caster.Map)
                 return Reject(throwMessages, Props.invalidTargetMessageKey, caster, null);
 
             // 不能对自己使用：执念是「对他人」的关系
@@ -157,13 +157,25 @@ namespace QING_Traits
             HediffComp_BJ_执念标记 markComp = HediffComp_BJ_执念标记.GetUnboundObsessionMark(targetPawn);
             if (markComp == null)
             {
+                parent.ResetCooldown();
                 // 说明 GiveHediff 没有成功创建 Hediff，或该 Hediff 已被别人抢先绑定
                 LogUtil.Warning($"[QING_BJ] 施放后未找到可绑定的执念标记：caster={caster.LabelShort}, target={targetPawn.LabelShort}");
                 return;
             }
 
             // 设置执念来源为施法者
+            // 原版给状态和写入来源之间仍可能触发其他模组的回调。只撤销未绑定的新标记。
+            Pawn existing = GameComponent_BJ_执念管理器.GetObsessionTarget(caster);
+            if ((existing != null && !existing.Dead && !existing.Destroyed) ||
+                targetPawn.health.hediffSet.hediffs.Exists(h =>
+                    h != markComp.parent && h.TryGetComp<HediffComp_BJ_执念标记>() != null))
+            {
+                targetPawn.health.RemoveHediff(markComp.parent);
+                parent.ResetCooldown();
+                return;
+            }
             markComp.SetObsessionSource(caster);
+            Patch_Ability_FinishFx.Confirm(parent, target);
 
             // 立即刷新施法者的情境心情缓存
             // 原因：病娇距离心情（ThoughtWorker_BJ_Proximity）是情境心情，

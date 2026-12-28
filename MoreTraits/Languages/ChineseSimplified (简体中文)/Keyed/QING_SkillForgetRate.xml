@@ -8,4 +8,5 @@
   <QING_Effect_Faster>效果: 技能遗忘速度加快</QING_Effect_Faster>
   <QING_Effect_Slower>效果: 技能遗忘速度减慢</QING_Effect_Slower>
   <QING_Effect_Normal>效果: 技能遗忘速度正常</QING_Effect_Normal>
+	<QING_SkillForgetRateFactor>技能遗忘速度系数</QING_SkillForgetRateFactor>
 </LanguageData>

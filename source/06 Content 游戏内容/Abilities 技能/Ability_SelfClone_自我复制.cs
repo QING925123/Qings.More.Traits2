@@ -162,6 +162,18 @@ namespace QING_Traits
         /// </summary>
         private new CompProperties_AbilitySelfClone Props => (CompProperties_AbilitySelfClone)this.props;
 
+        private static bool Blocked(Pawn caster) =>
+            IsClone(caster) || HediffComp_CloneDuration.HasActive(caster);
+
+        public override bool CanCast => base.CanCast && !Blocked(parent.pawn);
+
+        public override bool GizmoDisabled(out string reason)
+        {
+            if (!Blocked(parent.pawn)) return base.GizmoDisabled(out reason);
+            reason = "QING_Mirror_Active".Translate().ToString();
+            return true;
+        }
+
         /// <summary>
         /// 验证目标是否有效
         /// </summary>
@@ -186,6 +198,12 @@ namespace QING_Traits
                 return false;
             }
 
+            if (Blocked(caster))
+            {
+                if (throwMessages) Messages.Message("QING_Mirror_Active".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
             return true;
         }
 
@@ -197,14 +215,17 @@ namespace QING_Traits
             base.Apply(target, dest);
 
             Pawn caster = this.parent.pawn;
-            if (caster == null || caster.Map == null)
+            if (caster == null || caster.Map == null || Blocked(caster))
+            {
+                parent.ResetCooldown();
                 return;
+            }
 
             Map map = caster.Map;
 
             // 生成指定数量的分身
             int spawnedCount = 0;
-            for (int i = 0; i < Props.cloneCount; i++)
+            for (int i = 0; i < Props.cloneCount && !Blocked(caster); i++)
             {
                 if (TrySpawnClone(caster, map))
                 {
@@ -227,6 +248,8 @@ namespace QING_Traits
 
             if (spawnedCount > 0)
                 Patch_Ability_FinishFx.Confirm(parent, caster);
+            else
+                parent.ResetCooldown();
         }
 
         /// <summary>
@@ -238,6 +261,7 @@ namespace QING_Traits
                 return false;
 
             Pawn clone = null;
+            HediffComp_CloneDuration link = null;
 
             // 在施法者附近找生成位置
             if (!CellFinder.TryFindRandomCellNear(
@@ -260,36 +284,19 @@ namespace QING_Traits
                 // 生成分身
                 GenSpawn.Spawn(clone, spawnLoc, map, WipeMode.Vanish);
 
-                // 复制装备
-                if (caster.equipment != null && caster.equipment.Primary != null)
-                {
-                    CopyAndEquipWeapon(caster, clone);
-                }
-
-                // 复制服装
+                var duration = HediffMaker.MakeHediff(HediffDef.Named("QING_CloneDuration"), clone);
+                link = duration.TryGetComp<HediffComp_CloneDuration>()
+                    ?? throw new InvalidOperationException("QING_CloneDuration 缺少镜影组件");
+                clone.health.AddHediff(duration);
+                if (!clone.health.hediffSet.hediffs.Contains(duration))
+                    throw new InvalidOperationException("无法附加镜影状态");
+                if (Props.cloneDurationTicks > 0)
+                    link.SetDuration(Props.cloneDurationTicks);
+                link.Bind(caster);
+                if (caster.equipment?.Primary != null && clone.equipment != null)
+                    CopyAndEquipWeapon(caster, clone, link);
                 if (caster.apparel != null && clone.apparel != null)
-                {
-                    CopyAndWearApparel(caster, clone);
-                }
-
-                // 添加持续时间hediff
-                HediffDef durationHediffDef = HediffDef.Named("QING_CloneDuration");
-                if (durationHediffDef != null && clone.health != null)
-                {
-                    Hediff durationHediff = HediffMaker.MakeHediff(durationHediffDef, clone, null);
-                    if (durationHediff != null)
-                    {
-                        clone.health.AddHediff(durationHediff, null, null, null);
-
-                        // 若 XML 里指定了 cloneDurationTicks（>0），则覆盖 HediffDef 自带的 disappearsAfterTicks。
-                        // 刻意放在 AddHediff 之后设置，确保不被 HediffComp_Disappears.CompPostMake 的
-                        // 「disappearsAfterTicks = Props.disappearsAfterTicks」初始化流程重置回去。
-                        if (Props.cloneDurationTicks > 0 && durationHediff is HediffWithComps)
-                        {
-                            durationHediff.TryGetComp<HediffComp_Disappears>()?.SetDuration(Props.cloneDurationTicks);
-                        }
-                    }
-                }
+                    CopyAndWearApparel(caster, clone, link);
 
                 // 移除负面hediff
                 if (clone.health != null && clone.health.hediffSet != null)
@@ -306,13 +313,16 @@ namespace QING_Traits
                     clone.drafter.Drafted = true;
 
                 QingCastCue.MarkAt(clone, "QING_Fleck_MirrorShard", 1.4f);
+                AbilityFxLifecycle.ShowResult(parent, clone, QingFxVisual.Mirror);
 
                 return true;
             }
             catch (Exception ex)
             {
                 LogUtil.Error($"Failed to spawn clone: {ex}");
-                clone?.Destroy(DestroyMode.Vanish);
+                if (clone != null) ClonePawnIDs.Remove(clone.thingIDNumber);
+                link?.Release();
+                if (clone is { Destroyed: false }) clone.Destroy(DestroyMode.Vanish);
                 return false;
             }
         }
@@ -370,7 +380,7 @@ namespace QING_Traits
                 faction,
                 PawnGenerationContext.NonPlayer,
                 null,
-                false,
+                forceGenerateNewPawn: true,
                 false,
                 false,
                 true,
@@ -420,7 +430,7 @@ namespace QING_Traits
                 false,
                 -1,
                 0,
-                false
+                forceNoGear: true
             );
 
             Pawn pawn = PawnGenerator.GeneratePawn(request);
@@ -485,6 +495,7 @@ namespace QING_Traits
 
             foreach (Trait trait in source.story.traits.allTraits)
             {
+                if (TraitAvailability.IsInternal(trait.def)) continue;
                 if (!ModDetectionUtility.IsBiotechActive || trait.sourceGene == null)
                 {
                     destination.story.traits.GainTrait(new Trait(trait.def, trait.Degree, trait.ScenForced), false);
@@ -655,10 +666,11 @@ namespace QING_Traits
         /// <summary>
         /// 复制并装备武器
         /// </summary>
-        private void CopyAndEquipWeapon(Pawn original, Pawn clone)
+        private void CopyAndEquipWeapon(Pawn original, Pawn clone, HediffComp_CloneDuration link)
         {
             ThingWithComps primary = original.equipment.Primary;
             ThingWithComps newWeapon = (ThingWithComps)ThingMaker.MakeThing(primary.def, primary.Stuff);
+            link.Track(newWeapon);
             newWeapon.HitPoints = primary.HitPoints;
 
             // 复制品质
@@ -680,7 +692,7 @@ namespace QING_Traits
             // 装备武器
             if (clone.equipment.Primary != null)
             {
-                clone.equipment.Remove(clone.equipment.Primary);
+                clone.equipment.DestroyEquipment(clone.equipment.Primary);
             }
             clone.equipment.AddEquipment(newWeapon);
         }
@@ -688,11 +700,12 @@ namespace QING_Traits
         /// <summary>
         /// 复制并穿戴服装
         /// </summary>
-        private void CopyAndWearApparel(Pawn original, Pawn clone)
+        private void CopyAndWearApparel(Pawn original, Pawn clone, HediffComp_CloneDuration link)
         {
             foreach (Apparel apparel in original.apparel.WornApparel)
             {
                 Apparel newApparel = (Apparel)ThingMaker.MakeThing(apparel.def, apparel.Stuff);
+                link.Track(newApparel);
                 newApparel.HitPoints = apparel.HitPoints;
 
                 // 复制品质
@@ -728,7 +741,7 @@ namespace QING_Traits
         /// </summary>
         public override string ExtraLabelMouseAttachment(LocalTargetInfo target)
         {
-            return "QING_SelfClone_Tooltip".Translate();
+            return "QING_Mirror_Tooltip".Translate();
         }
     }
 }

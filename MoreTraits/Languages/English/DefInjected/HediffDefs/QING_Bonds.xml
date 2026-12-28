@@ -19,7 +19,7 @@
 	<!-- EN: "匠师同盟"已达到最高等级！五位匠师的协作创造了完美的工艺环境，殖民地的制造能力达到了新的高度。 -->
 	<QING_CraftsmanAlliance.comps.0.stages.2.messageKey>The "Craftsmen's Alliance" has reached its highest level! The collaboration of five craftsmen has created a perfect crafting environment, and the colony's manufacturing capacity has reached new heights.</QING_CraftsmanAlliance.comps.0.stages.2.messageKey>
 	<!-- EN: 当殖民地中聚集了不同身份的匠师时，将会形成某种工艺的共同体。他们之间的技艺交流会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名匠师/五名匠师特性拥有者可提升同盟等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
-	<QING_CraftsmanAlliance.description>When craftsmen of different callings gather in a colony, they form a kind of craft fellowship. The exchange of skill between them brings special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different craftsman / five craftsman trait holders in the colony raises the alliance level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_CraftsmanAlliance.description>
+	<QING_CraftsmanAlliance.description>When craftsmen of different callings gather in a colony, they form a kind of craft fellowship. The exchange of skill between them brings special bonuses.\n\n&lt;color=#00FF00&gt;The alliance level rises when colony members have three different qualifying traits, and again at five. Each trait counts only once, and each person can contribute only one trait. Updates every 5000 ticks.&lt;/color&gt;</QING_CraftsmanAlliance.description>
 	<!-- EN: 匠师同盟 -->
 	<QING_CraftsmanAlliance.label>Craftsmen's Alliance</QING_CraftsmanAlliance.label>
 	<!-- EN: 技艺未聚 -->
@@ -61,7 +61,7 @@
 	<!-- EN: "法外五芒星"已激活！五种不同的帝国通缉犯力量在殖民地中产生强烈共鸣！ -->
 	<QING_EmpireFugitiveResonance.comps.0.stages.2.messageKey>The "Outlaw Pentagram" is active! Five different Imperial fugitive powers resonate strongly within the colony!</QING_EmpireFugitiveResonance.comps.0.stages.2.messageKey>
 	<!-- EN: 当殖民地中聚集了不同身份的帝国通缉犯时，将会形成了某种命运的共同体。他们之间的羁绊为会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名通缉犯/五名通缉犯可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
-	<QING_EmpireFugitiveResonance.description>When Imperial fugitives of different callings gather in a colony, they form a kind of fellowship of fate. The bonds between them bring special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different fugitive / five fugitive trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_EmpireFugitiveResonance.description>
+	<QING_EmpireFugitiveResonance.description>When Imperial fugitives of different callings gather in a colony, they form a kind of fellowship of fate. The bonds between them bring special bonuses.\n\n&lt;color=#00FF00&gt;The bond level rises when colony members have three different qualifying traits, and again at five. Each trait counts only once, and each person can contribute only one trait. Updates every 5000 ticks.&lt;/color&gt;</QING_EmpireFugitiveResonance.description>
 	<!-- EN: 帝国流亡者 -->
 	<QING_EmpireFugitiveResonance.label>Imperial Exiles</QING_EmpireFugitiveResonance.label>
 	<!-- EN: 孤立无援 -->
@@ -83,7 +83,7 @@
 	<!-- EN: 五级网络已激活！五种不同的机械师网络在殖民地中产生强烈共鸣！ -->
 	<QING_MechanistNetworkResonance.comps.0.stages.2.messageKey>The fivefold network is active! Five different mechanitor networks resonate strongly within the colony!</QING_MechanistNetworkResonance.comps.0.stages.2.messageKey>
 	<!-- EN: 当殖民地中聚集了不同身份的机械师网络成员时，将会形成某种机械意识的共同体。他们之间的网络连接会带来特殊加成\n\n‹color=#00FF00›当殖民地中有任意不同的三名机械师/五名机械师特性拥有者可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
-	<QING_MechanistNetworkResonance.description>When members of different mechanitor networks gather in a colony, they form a kind of fellowship of machine consciousness. The network links between them bring special bonuses.\n\n&lt;color=#00FF00&gt;Having any three different mechanitor / five mechanitor trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_MechanistNetworkResonance.description>
+	<QING_MechanistNetworkResonance.description>When members of different mechanitor networks gather in a colony, they form a kind of fellowship of machine consciousness. The network links between them bring special bonuses.\n\n&lt;color=#00FF00&gt;The bond level rises when colony members have three different qualifying traits, and again at five. Each trait counts only once, and each person can contribute only one trait. Updates every 5000 ticks.&lt;/color&gt;</QING_MechanistNetworkResonance.description>
 	<!-- EN: 机械师网络 -->
 	<QING_MechanistNetworkResonance.label>Mechanitor Network</QING_MechanistNetworkResonance.label>
 	<!-- EN: 网络未连接 -->
@@ -105,7 +105,7 @@
 	<!-- EN: 自然之灵已全面觉醒！五种不同的自然之力在殖民地中形成完整生态循环！全局植物生长速度提升20%！ -->
 	<QING_NatureSpiritResonance.comps.0.stages.2.message>The nature spirits are fully awakened! Five different forces of nature form a complete ecological cycle within the colony! Global plant growth speed +20%!</QING_NatureSpiritResonance.comps.0.stages.2.message>
 	<!-- EN: 当殖民地中聚集了大自然宠爱的孩子们时，自然的力量会在他们的共鸣中苏醒。荒野不再只是生存的背景，而成为真正的盟友。\n\n‹color=#00FF00›当殖民地中有任意不同的三名自然之子/五名自然之子可提升羁绊等级；重复特性不计入其中，单人仅可计入一个特性（5000刻更新）‹/color› -->
-	<QING_NatureSpiritResonance.description>When the children beloved of nature gather in a colony, the power of nature awakens in their resonance. The wilderness is no longer merely a backdrop for survival, but a true ally.\n\n&lt;color=#00FF00&gt;Having any three different nature-child / five nature-child trait holders in the colony raises the bond level; duplicate traits do not count, and one person can only count for one trait. (Updates every 5000 ticks)&lt;/color&gt;</QING_NatureSpiritResonance.description>
+	<QING_NatureSpiritResonance.description>When the children beloved of nature gather in a colony, the power of nature awakens in their resonance. The wilderness is no longer merely a backdrop for survival, but a true ally.\n\n&lt;color=#00FF00&gt;The bond level rises when colony members have three different qualifying traits, and again at five. Each trait counts only once, and each person can contribute only one trait. Updates every 5000 ticks.&lt;/color&gt;</QING_NatureSpiritResonance.description>
 	<!-- EN: 自然之灵羁绊 -->
 	<QING_NatureSpiritResonance.label>Nature-Spirit Bond</QING_NatureSpiritResonance.label>
 	<!-- EN: 自然之灵Ⅰ -->

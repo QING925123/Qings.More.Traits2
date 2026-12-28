@@ -28,10 +28,14 @@ namespace QING_Traits
         private static void ExecuteTraitGiveReward(TraitRewardConfig reward, List<Pawn> targets)
         {
             if (reward.traitDef == null || targets == null) return;
+            // 无暇射手达标时先发放史诗空白项，再移除原特性。此例外只适用于定向奖励。
+            bool internalReward = TraitAvailability.IsInternal(reward.traitDef);
+            if (internalReward && reward.traitDef.defName != "QING_KB_SR") return;
 
             foreach (var target in targets)
             {
                 if (target == null || target.Dead || target.story?.traits == null) continue;
+                if (internalReward && !target.story.traits.allTraits.Exists(t => t?.def?.defName == "QING_WXSS")) continue;
                 if (target.story.traits.HasTrait(reward.traitDef)) continue;
 
                 try
@@ -77,7 +81,7 @@ namespace QING_Traits
         ///   ① 排除指定 defName（原为硬编码排除 QING_SJXH，现由 traitRandomExcludeDefNames 配置）
         ///   ② 排除角色已有的特性
         ///   ③ 排除 degreeDatas 为空的特性
-        ///   ④ 排除 defName 以 QING_KB_ 开头的空白特性（可配置，默认开）
+        ///   ④ 始终排除内部定义，另可按 QING_KB_ 前缀过滤其他空白项（默认开）
         ///   ⑤ 等级只在 commonality &gt; 0 的候选中抽取
         /// 同时补齐了原实现缺失的两项：GainTrait 之后的技能加成 / 强制热情应用（与 TraitGive 对齐），
         /// 以及抽取异常时的兜底日志。
@@ -258,7 +262,7 @@ namespace QING_Traits
             bool excludeBlank = reward.traitRandomExcludeBlankTraits;
 
             return source.Where(t =>
-                t != null
+                t != null && !TraitAvailability.IsInternal(t)
                 && !pawn.story.traits.HasTrait(t)
                 && t.degreeDatas != null && t.degreeDatas.Count > 0
                 && t.degreeDatas.Any(d => d.commonality > 0f)

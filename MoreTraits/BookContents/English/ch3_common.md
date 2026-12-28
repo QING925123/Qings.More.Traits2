@@ -35,7 +35,7 @@ Takes continuous effect on characters within a specified range.
 
 An aura is usually centred on the trait holder and covers a certain radius. Every character in range (friendly, hostile or neutral, depending on how the trait is designed) is affected by it.
 
-An aura's effect may be a bonus (such as higher work efficiency or combat ability) or a penalty (such as lower movement speed or psychic pressure). Unless the trait says otherwise, an aura's range is usually given in tiles or as a radius value in the trait description.
+An aura's effect may be a bonus (such as higher work efficiency or combat ability) or a penalty (such as lower movement speed or psychic pressure). Unless the trait says otherwise, an aura's range is usually given in cells or as a radius value in the trait description.
 
 > An aura's effect disappears once the trait holder leaves the area or dies.
 
@@ -153,17 +153,13 @@ A bond is a "collect and grow" mechanic:
 
 ### "Ascension"
 
-Usually a mode in which a trait or status evolves into a new form once certain conditions are met.
+When a pawn meets the conditions in a trait’s description, the trait or the status it grants takes on a new form. The change is permanent. Losing the qualifying conditions later does not restore the original form.
 
-"Ascension" is a qualitative-change mechanic:
+· A new form can change an existing effect, add an ability, or replace the original trait entirely.
 
-· Once the trait holder meets specific conditions (such as reaching a skill level, accumulating enough kills, or living through a particular event), the trait or the status it grants evolves into a higher form
+· For example, after 30 non-animal kills, “Flawless Shooter” becomes “Blank Trait • Epic”. The pawn loses the original range and damage bonuses.
 
-· After ascending, the original effects may be replaced, strengthened, or joined by entirely new ones
-
-· Ascension is irreversible - once evolved, there is no returning to the original form
-
-> The conditions for ascension and the direction of evolution vary by trait; the trait description is authoritative. This mechanic is not yet implemented.
+> To see how many kills remain, hover over “Flawless Shot” in the pawn’s Health tab.
 
 
 ### "Minimum damage limit"

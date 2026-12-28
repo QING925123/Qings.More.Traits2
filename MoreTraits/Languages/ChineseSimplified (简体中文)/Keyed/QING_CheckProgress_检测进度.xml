@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_CheckProgress_Title>数值目标进度</QING_CheckProgress_Title>
+  <QING_CheckProgress_Maps>到访地图数</QING_CheckProgress_Maps>
+  <QING_CheckProgress_Tiles>到访地块数</QING_CheckProgress_Tiles>
+  <QING_CheckProgress_Biomes>探索群落种类</QING_CheckProgress_Biomes>
+  <QING_CheckProgress_Landmarks>探索地标种类</QING_CheckProgress_Landmarks>
+  <QING_CheckProgress_Mutators>地图特殊环境种类</QING_CheckProgress_Mutators>
+  <QING_CheckProgress_Success>成功任务数</QING_CheckProgress_Success>
+  <QING_CheckProgress_Failure>失败任务数</QING_CheckProgress_Failure>
+  <QING_CheckProgress_Quests>成功任务种类</QING_CheckProgress_Quests>
+  <QING_CheckProgress_SuccessRate>任务成功率（%）</QING_CheckProgress_SuccessRate>
+  <QING_CheckProgress_Lost>曾失去的动物伙伴数</QING_CheckProgress_Lost>
+  <QING_CheckProgress_Deaths>动物伙伴死亡次数</QING_CheckProgress_Deaths>
+  <QING_CheckProgress_Bonds>当前动物伙伴数</QING_CheckProgress_Bonds>
+  <QING_CheckProgress_PastBonds>历史动物伙伴数</QING_CheckProgress_PastBonds>
+  <QING_CheckProgress_Species>动物伙伴种类</QING_CheckProgress_Species>
+  <QING_CheckProgress_Ticks>累计时间（刻）</QING_CheckProgress_Ticks>
+  <QING_CheckProgress_Days>累计时间（天）</QING_CheckProgress_Days>
+  <QING_CheckProgress_Hours>累计时间（小时）</QING_CheckProgress_Hours>
+  <QING_CheckProgress_Record>累计记录</QING_CheckProgress_Record>
+  <QING_CheckProgress_Hediffs>健康状态数量</QING_CheckProgress_Hediffs>
+  <QING_CheckProgress_Genes>基因数</QING_CheckProgress_Genes>
+  <QING_CheckProgress_Members>符合条件的殖民者人数</QING_CheckProgress_Members>
+  <QING_CheckProgress_Xenotypes>异种数</QING_CheckProgress_Xenotypes>
+  <QING_CheckProgress_Proportion>殖民者占比（%）</QING_CheckProgress_Proportion>
+  <QING_CheckProgress_Abilities>能力数</QING_CheckProgress_Abilities>
+  <QING_CheckProgress_Psycasts>灵能数</QING_CheckProgress_Psycasts>
+  <QING_CheckProgress_Buildings>建筑数</QING_CheckProgress_Buildings>
+  <QING_CheckProgress_BuildingKinds>建筑种类</QING_CheckProgress_BuildingKinds>
+  <QING_CheckProgress_Projects>已完成科技数</QING_CheckProgress_Projects>
+  <QING_CheckProgress_Research>研究进度（%）</QING_CheckProgress_Research>
+</LanguageData>

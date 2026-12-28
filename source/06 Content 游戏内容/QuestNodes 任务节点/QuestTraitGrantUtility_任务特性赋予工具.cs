@@ -39,7 +39,7 @@ namespace QING_Traits
             // ── 兜底：池不存在或被筛空时走原逻辑 ──────────────────────────
             // 仅纳入对「无性别」情况仍有出现概率的特性，排除性别专属/被禁用的特性
             List<TraitDef> allDefs = DefDatabase<TraitDef>.AllDefsListForReading
-                .Where(t => t.GetGenderSpecificCommonality(Gender.None) > 0)
+                .Where(t => !TraitAvailability.IsInternal(t) && t.GetGenderSpecificCommonality(Gender.None) > 0)
                 .ToList();
 
             List<TraitDef> pool = new List<TraitDef>();
@@ -64,7 +64,7 @@ namespace QING_Traits
         public static bool TryApplyTrait(Pawn pawn, TraitDef def, string context, int index = 0)
         {
             // 防御性空值检查
-            if (pawn?.story?.traits == null || def == null)
+            if (pawn?.story?.traits == null || def == null || TraitAvailability.IsInternal(def))
             {
                 return false;
             }

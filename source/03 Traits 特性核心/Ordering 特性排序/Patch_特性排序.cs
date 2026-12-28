@@ -24,12 +24,6 @@ namespace QING_Traits
         private static bool cachedShowButton = false;
         private static int lastSettingsTick = 0;
 
-        // 稳定排序分组缓冲（每帧重复使用，避免 GC 分配）
-        // 分组顺序与原版 TraitsSorted 的排序键保持一致：普通 → 被抑制 → 基因来源
-        private static readonly List<Trait> bucketNormal = [];
-        private static readonly List<Trait> bucketSuppressed = [];
-        private static readonly List<Trait> bucketGene = [];
-
         #region ICacheManager 桥接实现
 
         /// <summary>
@@ -90,7 +84,7 @@ namespace QING_Traits
         public static void ClearSortCaches()
         {
             sortedResultCache = new ConditionalWeakTable<TraitSet, SortCache>();
-            rarityWeightCache.Clear();
+            rarityWeightCache = [];
         }
 
         /// <summary>TraitsSorted 排序结果缓存：命中条件 = 模式相同且 allTraits 逐项一致（引用+等级+抑制）</summary>
@@ -103,18 +97,19 @@ namespace QING_Traits
             public Trait[] output;
         }
 
-        private static ConditionalWeakTable<TraitSet, SortCache> sortedResultCache = new();
+        private static volatile ConditionalWeakTable<TraitSet, SortCache> sortedResultCache = new();
 
         /// <summary>TraitDef → (degree → 排序权重)；随 ClearSortCaches 失效</summary>
-        private static readonly Dictionary<TraitDef, Dictionary<int, int>> rarityWeightCache = [];
+        private static volatile Dictionary<TraitDef, Dictionary<int, int>> rarityWeightCache = [];
 
         private static int GetCachedRaritySortWeight(TraitDef traitDef, int degree)
         {
             if (traitDef == null) return -1;
-            if (!rarityWeightCache.TryGetValue(traitDef, out Dictionary<int, int> byDegree))
+            var weights = rarityWeightCache;
+            if (!weights.TryGetValue(traitDef, out Dictionary<int, int> byDegree))
             {
                 byDegree = [];
-                rarityWeightCache[traitDef] = byDegree;
+                weights[traitDef] = byDegree;
             }
             if (!byDegree.TryGetValue(degree, out int weight))
             {
@@ -238,7 +233,7 @@ namespace QING_Traits
         {
             try
             {
-                if (__instance?.allTraits == null || __result == null || __result.Count <= 1)
+                if (!UnityData.IsInMainThread || __instance?.allTraits == null || __result == null || __result.Count <= 1)
                 {
                     return;
                 }
@@ -249,7 +244,8 @@ namespace QING_Traits
                 // 优化：角色卡每帧读 TraitsSorted —— 命中缓存时只做 O(n) 快照比对 + 列表拷贝，
                 // 免去每帧重排/重查稀有度。快照逐项校验（引用+等级+抑制），因此失去同步的风险极低；
                 // 模式/颜色/自定义稀有度/读档切换还会显式 ClearSortCaches。
-                if (sortedResultCache.TryGetValue(__instance, out SortCache cache)
+                var results = sortedResultCache;
+                if (results.TryGetValue(__instance, out SortCache cache)
                     && cache.mode == mode
                     && SnapshotMatches(cache, all))
                 {
@@ -269,9 +265,9 @@ namespace QING_Traits
                 else
                 {
                     // ===== 不排序 / 手动排序：稳定分组重建，修复原版 ≥16 的乱序 =====
-                    bucketNormal.Clear();
-                    bucketSuppressed.Clear();
-                    bucketGene.Clear();
+                    // 缓存未命中时才分配，嵌套查询不共享临时列表。
+                    List<Trait> bucketSuppressed = [];
+                    List<Trait> bucketGene = [];
 
                     for (int i = 0; i < all.Count; i++)
                     {
@@ -285,11 +281,10 @@ namespace QING_Traits
 
                         if (fromGene) bucketGene.Add(trait);
                         else if (trait.Suppressed) bucketSuppressed.Add(trait);
-                        else bucketNormal.Add(trait);
+                        else newOutput.Add(trait);
                     }
 
                     // 就地重建（各分组内保持 allTraits 的原始相对顺序）
-                    newOutput.AddRange(bucketNormal);
                     newOutput.AddRange(bucketSuppressed);
                     newOutput.AddRange(bucketGene);
                 }
@@ -301,8 +296,7 @@ namespace QING_Traits
                     output = newOutput.ToArray()
                 };
                 CaptureSnapshot(fresh, all);
-                sortedResultCache.Remove(__instance);
-                sortedResultCache.Add(__instance, fresh);
+                results.AddOrUpdate(__instance, fresh);
 
                 __result.Clear();
                 __result.AddRange(fresh.output);
@@ -321,6 +315,7 @@ namespace QING_Traits
         /// </summary>
         public static void PhysicalSortAllTraits(Pawn pawn)
         {
+            if (!UnityData.IsInMainThread) return;
             try
             {
                 List<Trait> all = pawn?.story?.traits?.allTraits;
@@ -391,9 +386,6 @@ namespace QING_Traits
             public int order;
         }
 
-        // 排序用静态缓冲（复用，避免每次排序分配）
-        private static readonly List<SortEntry> sortEntries = [];
-
         private static readonly Comparison<SortEntry> HighToLowComparison = CompareHighToLow;
         private static readonly Comparison<SortEntry> LowToHighComparison = CompareLowToHigh;
 
@@ -420,7 +412,7 @@ namespace QING_Traits
         {
             if (source == null || output == null) return;
 
-            sortEntries.Clear();
+            var sortEntries = new List<SortEntry>(source.Count);
             int order = 0;
             for (int i = 0; i < source.Count; i++)
             {
@@ -446,8 +438,6 @@ namespace QING_Traits
                 output.Add(sortEntries[i].trait);
             }
 
-            // 释放缓冲里的引用，避免无谓地延长 Trait 生命周期
-            sortEntries.Clear();
         }
 
         /// <summary>
@@ -456,6 +446,7 @@ namespace QING_Traits
         /// </summary>
         private static void EnsurePhysicalOrder(Pawn pawn)
         {
+            if (!UnityData.IsInMainThread) return;
             try
             {
                 TraitSortMode mode = Qing_Mod.Settings?.traitSortMode ?? TraitSortMode.None;

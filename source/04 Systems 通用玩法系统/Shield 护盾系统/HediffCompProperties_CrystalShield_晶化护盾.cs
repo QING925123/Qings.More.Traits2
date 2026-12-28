@@ -16,7 +16,7 @@ namespace QING_Traits
         /// <summary>
         /// 晶化值最大值
         /// </summary>
-        public float crystalEnergyMax = 100f;
+        public float crystalEnergyMax = 80f;
 
         public HediffCompProperties_CrystalShield()
         {

@@ -1,10 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using QING_Traits.Utilities;
-using QING_Traits.CacheSystem;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -57,7 +53,7 @@ namespace QING_Traits
         /// <param name="config">效果配置</param>
         /// <param name="isMeleeAttack">是否为近战攻击</param>
         /// <returns>是否应该施加</returns>
-        private bool ShouldApplyEffect(Pawn target, Pawn instigator, HediffEffectConfig config, bool isMeleeAttack)
+        private bool ShouldApplyEffect(Pawn target, Pawn instigator, HediffEffectConfig config, bool isMeleeAttack, AttackRoll roll)
         {
             // 基础过滤已由 PassesBasicFilters 处理
 
@@ -78,7 +74,7 @@ namespace QING_Traits
             }
 
             // 使用联机兼容的确定性概率判断，确保联机同步
-            if (MPSafeRandom.Value(target, "AttackEffectChance") > config.chance)
+            if (!roll.Passes(target, config.chance))
             {
                 return false;
             }

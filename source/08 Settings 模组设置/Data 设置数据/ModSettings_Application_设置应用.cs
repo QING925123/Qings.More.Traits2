@@ -1,18 +1,27 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>查询事件和任务开关，记录原始定义值，并应用特性、价格、颜色与任务配置。</summary>
     public partial class Qing_ModSettings
     {
+        /// <summary>在 Def 加载后及设置保存时更新所有数据生成站共用的产出通知开关。</summary>
+        internal void ApplyDataGeneratorNotifications()
+        {
+            var station = DefDatabase<ThingDef>.GetNamedSilentFail("QING_TraitDataGenerator");
+            var spawner = station?.comps?.OfType<CompProperties_Spawner>()
+                .FirstOrDefault(comp => comp.thingToSpawn?.defName == "QING_TraitModificationData");
+            if (spawner != null)
+            {
+                spawner.showMessageIfOwned = ShowDataGeneratorNotifications;
+            }
+        }
+
         /// <summary>
         /// 检查事件是否启用
         /// </summary>
@@ -176,9 +185,6 @@ namespace QING_Traits
             initialized = true;
         }
 
-        /// <summary>特性显示数据（几率/价格/稀有度）每变更一次递增，供特性列表排序脏标记使用</summary>
-        public int DisplayRevision;
-
         public void ApplySettings()
         {
             DisplayRevision++;
@@ -189,6 +195,13 @@ namespace QING_Traits
 
             foreach (TraitDef def in DefDatabase<TraitDef>.AllDefs)
             {
+                // 旧设置可能给空白或测试项保存过正权重。保留配置数据，只覆盖实际生成权重。
+                if (TraitAvailability.IsInternal(def))
+                {
+                    fieldCommonality.SetValue(def, 0f);
+                    continue;
+                }
+
                 bool isSingleDegree = def.degreeDatas.Count <= 1;
                 float multiDegreeTotalWeight = 0f;
 
@@ -366,9 +379,15 @@ namespace QING_Traits
 
         public float GetCommonality(TraitDef def, TraitDegreeData data)
         {
-            // 优先从设置中获取，保证 UI 响应即时修改
-            string key = $"{def.defName}_{data.degree}";
-            if (TraitCommonalities.TryGetValue(key, out float val)) return val;
+            return GetCommonalityForKey(def, data, null);
+        }
+
+        // 行键在列表重建时生成。无覆盖项时，其他调用者也不必构造临时字符串。
+        internal float GetCommonalityForKey(TraitDef def, TraitDegreeData data, string key)
+        {
+            if (TraitAvailability.IsInternal(def)) return 0f;
+            if (TraitCommonalities.Count != 0 &&
+                TraitCommonalities.TryGetValue(key ?? $"{def.defName}_{data.degree}", out float val)) return val;
 
             // 如果没有设置，返回原始值
             // 注意：此时不能直接读 def.commonality，因为可能已经被 ApplySettings 修改了
@@ -380,6 +399,7 @@ namespace QING_Traits
 
         public bool SetCommonality(TraitDef def, TraitDegreeData data, float val, bool notify = true)
         {
+            if (TraitAvailability.IsInternal(def)) return false;
             if (val <= 0f)
             {
                 int activeCount = CountActiveTraits();
@@ -398,6 +418,36 @@ namespace QING_Traits
             TraitPool.TraitPoolRegistry.InvalidateCache();
             if (notify) ApplySettings();
             return true;
+        }
+
+        /// <summary>按显示顺序批量切换，返回因最低启用数量而保留的行数。一个等级只处理一次。</summary>
+        internal int ToggleCommonalities(
+            IEnumerable<(TraitDef Def, TraitDegreeData Data, string Key, float Original)> rows, bool turnOn)
+        {
+            EnsureInitialized();
+            HashSet<string> seen = [];
+            List<(string Key, float Value)> changes = [];
+            foreach (var row in rows)
+            {
+                if (TraitAvailability.IsInternal(row.Def)) continue;
+                string key = row.Key ?? $"{row.Def.defName}_{row.Data.degree}";
+                if (!seen.Add(key)) continue;
+                float current = GetCommonalityForKey(row.Def, row.Data, key);
+                float target = turnOn ? (row.Original > 0f ? row.Original : 1f) : 0f;
+                if (turnOn ? current == target : current <= 0f) continue;
+                changes.Add((key, target));
+            }
+
+            if (changes.Count == 0) return 0;
+            // 先算全库能关闭多少，从列表开头保留不足的部分，筛选外的启用行也算在内。
+            int keep = turnOn ? 0 : Math.Max(0, changes.Count - Math.Max(0, CountActiveTraits() - 5));
+            if (keep == changes.Count) return keep;
+            for (int i = keep; i < changes.Count; i++)
+                TraitCommonalities[changes[i].Key] = changes[i].Value;
+
+            TraitPool.TraitPoolRegistry.InvalidateCache();
+            ApplySettings();
+            return keep;
         }
 
         public int CountActiveTraits()

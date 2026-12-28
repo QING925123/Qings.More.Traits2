@@ -1,5 +1,21 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <QING_CLPT_Header_Ready>{0} 项技能可加点</QING_CLPT_Header_Ready>
+  <QING_CLPT_Header_Available>可用经验</QING_CLPT_Header_Available>
+  <QING_CLPT_Header_Level>等效等级</QING_CLPT_Header_Level>
+  <QING_CLPT_Header_Explain>从 0 级开始，池中经验能将一项技能提升到的等级。进度条显示通往下一级的进度。</QING_CLPT_Header_Explain>
+  <QING_CLPT_Header_Granted>本轮已分配等级</QING_CLPT_Header_Granted>
+  <QING_CLPT_Col_Skill>技能</QING_CLPT_Col_Skill>
+  <QING_CLPT_Col_Level>基础等级</QING_CLPT_Col_Level>
+  <QING_CLPT_Col_Granted>本轮投入</QING_CLPT_Col_Granted>
+  <QING_CLPT_Col_Cost>升级消耗</QING_CLPT_Col_Cost>
+  <QING_CLPT_Row_Max>已满级</QING_CLPT_Row_Max>
+  <QING_CLPT_Row_Disabled>已禁用</QING_CLPT_Row_Disabled>
+  <QING_CLPT_Row_Short>差 {0}</QING_CLPT_Row_Short>
+  <QING_CLPT_Row_Preview>基础等级 {0} → {1}，加点后剩余 {2} 点经验</QING_CLPT_Row_Preview>
+  <QING_CLPT_Footer_Spent>本轮消耗  {0} XP</QING_CLPT_Footer_Spent>
+  <QING_CLPT_Footer_Refund>预计返还  {0} XP</QING_CLPT_Footer_Refund>
+
   <!-- ==================== 触类旁通（QING_CLPT 特性 / 经验池机制） ==================== -->
 
   <!-- 窗口标题 -->

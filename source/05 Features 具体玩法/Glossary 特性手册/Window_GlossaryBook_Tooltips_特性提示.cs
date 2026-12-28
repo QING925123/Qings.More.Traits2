@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -7,12 +6,12 @@ using Verse;
 
 namespace QING_Traits
 {
-    using QING_Traits.TraitRaritySystem;
-
 
     /// <summary>缓存和生成特性完整提示，处理占位角色与冲突标签。</summary>
     public partial class Window_GlossaryBook
     {
+        private bool traitTooltipCacheHasGameContext;
+
         /// <summary>
         /// 获取特性完整 tooltip（带缓存）。
         /// 由 TooltipHandler 的惰性取词器调用 —— 鼠标不悬停就不会进这里。
@@ -25,13 +24,23 @@ namespace QING_Traits
                 return BuildFallbackGlossaryDescription(def, data, modName);
             }
 
+            // 在查缓存前切换提示模式，避免跨环境复用同一特性等级的旧说明。
+            bool hasGameContext = Qing_Mod.CanBuildPawnTraitTip;
+            if (traitTooltipCacheHasGameContext != hasGameContext)
+            {
+                traitTooltipCache.Clear();
+                traitTooltipCacheHasGameContext = hasGameContext;
+            }
+
             var key = (def, data.degree, modName ?? "");
             if (traitTooltipCache.TryGetValue(key, out string cached))
             {
                 return cached;
             }
 
-            string result = BuildTraitFullTooltip(def, data, modName);
+            string result = hasGameContext
+                ? BuildTraitFullTooltip(def, data, modName)
+                : BuildFallbackGlossaryDescription(def, data, modName);
 
             // 简单容量控制：到达上限先整体清空（模组重载 Def 后旧条目也会因此失效）
             if (traitTooltipCache.Count >= TraitTooltipCacheLimit)
@@ -87,6 +96,7 @@ namespace QING_Traits
             System.Text.StringBuilder sb = new();
             string desc = data.description ?? def.description ?? "";
             sb.Append(FormatGlossaryDescription(desc));
+            Qing_Mod.AppendStaticTraitEffects(sb, def, data);
 
             bool hasStats = data.skillGains.Count > 0 ||
                             (data.statOffsets != null && data.statOffsets.Count > 0) ||
@@ -139,9 +149,8 @@ namespace QING_Traits
                 var labels = def.conflictingTraits.Where(c => c != null).Select(GetConflictTraitLabel).Where(l => !string.IsNullOrEmpty(l));
                 sb.AppendLine($"  - {string.Join("、", labels)}");
             }
-            sb.AppendLine();
-            sb.AppendLine($"<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>");
-            return sb.ToString();
+            string tip = Qing_Mod.AppendTagLine(sb.ToString().TrimEnd(), def);
+            return tip + $"\n\n<color=#888888>{"QING_Glossary_Tip_Source".Translate()}: {modName} | {def.defName}</color>";
         }
 
         /// <summary>

@@ -1,5 +1,4 @@
 using System;
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -34,8 +33,9 @@ namespace QING_Traits.Patches
                 if (quest == null) return;
 
                 // 记录任务结果
-                string questName = quest.name ?? "Unknown";
-                GameComponent_QuestTracker.NotifyQuestCompleted(outcome, questName);
+                string questName = string.IsNullOrWhiteSpace(quest.name)
+                    ? "QING_Adventurer_Unknown".Translate().ToString() : quest.name;
+                GameComponent_QuestTracker.GetTracker()?.RecordQuest(outcome, questName);
 
                 if (Qing_Mod.Settings?.ShowDebugLog == true)
                 {

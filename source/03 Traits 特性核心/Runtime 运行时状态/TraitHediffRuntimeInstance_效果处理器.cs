@@ -212,14 +212,11 @@ namespace QING_Traits
         /// 处理范围效果
         ///
         /// 性能优化v2：接受外部传入的 currentTick 参数，传递给 ShouldCheckEffect
-        /// 修复v3：移除isSelfManaged限制，确保所有状态在条件失效时都能被正确移除
-        /// 修复说明：虚天同契的VoidCalling状态在取消征召后无法移除的问题
         /// </summary>
         /// <param name="config">健康状态配置</param>
         /// <param name="isForced">是否强制模式</param>
-        /// <param name="isSelfManaged">是否是自管理健康状态</param>
         /// <param name="currentTick">当前游戏Tick（由 Tick() 方法传入，-1 时自行获取）</param>
-        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, bool isSelfManaged = false, int currentTick = -1)
+        private void HandleRadiusEffect(HediffApplicationConfig config, bool isForced, int currentTick = -1)
         {
             if (pawn.Map == null && !isForced) return;
 
@@ -271,13 +268,10 @@ namespace QING_Traits
 
             if (shouldApply)
             {
-                ApplyRadiusEffect(config, isSelfManaged, isForced);
+                ApplyRadiusEffect(config, isForced);
             }
             else if (shouldRemove)
             {
-                // ✅ 核心修复：移除!isSelfManaged条件限制
-                // 原因：VoidCalling等普通Hediff不是自管理状态，但原逻辑会跳过它们的移除操作
-                // 现在统一处理：只要shouldRemove=true就执行移除，无论是否自管理
                 RemoveAllHediffsForApplication(config);
             }
             else
@@ -293,7 +287,6 @@ namespace QING_Traits
         private void HandleKillTrigger(HediffApplicationConfig config)
         {
             bool isActive = IsKillEffectActive(config);
-            bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
 
             if (isActive)
             {
@@ -305,12 +298,11 @@ namespace QING_Traits
 
                 if (config.IsRadiusEffect)
                 {
-                    ApplyRadiusEffect(config, isSelfManaged);
+                    ApplyRadiusEffect(config);
                 }
             }
-            else if (!isSelfManaged)
+            else
             {
-                // 击杀效果已过期，只有非自管理健康状态才会被移除
                 RemoveAllHediffsForApplication(config);
             }
         }

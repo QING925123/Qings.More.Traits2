@@ -21,49 +21,11 @@ namespace QING_Traits
         /// <param name="turnOn">是否开启</param>
         private void ToggleAll(List<TraitRowData> rows, bool turnOn)
         {
-            if (turnOn)
-            {
-                foreach (var row in rows)
-                {
-                    float targetVal = row.OriginalCommonality > 0 ? row.OriginalCommonality : 1.0f;
-                    // 如果原本就是0（极少见），设为默认值
-                    Settings.SetCommonality(row.Def, row.Data, targetVal, notify: false);
-                }
-            }
-            else
-            {
-                // 关闭逻辑：需要确保全局至少保留 5 个特性
-                int totalActive = Settings.CountActiveTraits();
+            int keptCount = Settings.ToggleCommonalities(
+                rows.Select(static row => (row.Def, row.Data, row.Key, row.OriginalCommonality)), turnOn);
+            if (keptCount > 0)
+                Messages.Message("QING_Settings_BulkDisableSafetyMsg".Translate(keptCount), MessageTypeDefOf.NeutralEvent, false);
 
-                // 计算当前列表中有多少是开启的（即即将被关闭的数量）
-                int activeInList = rows.Count(r => Settings.GetCommonality(r.Def, r.Data) > 0);
-
-                // 如果全部关闭后剩余数量不足 5 个
-                int remaining = totalActive - activeInList;
-                int keptCount = 0;
-
-                foreach (var row in rows)
-                {
-                    if (Settings.GetCommonality(row.Def, row.Data) <= 0) continue; // 已经是关闭的，跳过
-
-                    if (remaining < 5)
-                    {
-                        // 必须保留，不能关闭
-                        remaining++;
-                        keptCount++;
-                        continue;
-                    }
-
-                    Settings.SetCommonality(row.Def, row.Data, 0f, notify: false);
-                }
-
-                if (keptCount > 0)
-                {
-                    Messages.Message("QING_Settings_BulkDisableSafetyMsg".Translate(keptCount), MessageTypeDefOf.NeutralEvent, false);
-                }
-            }
-
-            Settings.ApplySettings();
             SoundDefOf.Click.PlayOneShotOnCamera();
         }
 
@@ -85,7 +47,7 @@ namespace QING_Traits
                 TraitRowData row = allRows[i];
                 float primary = currentSortMode switch
                 {
-                    SortMode.RefreshRate => Settings.GetCommonality(row.Def, row.Data),
+                    SortMode.RefreshRate => Settings.GetCommonalityForKey(row.Def, row.Data, row.Key),
                     SortMode.Level => GetTraitLevelValue(row.Def, row.Data),
                     SortMode.Value => GetTraitValue(row.Def, row.Data),
                     _ => 0f
@@ -348,7 +310,7 @@ namespace QING_Traits
                     return;
                 }
 
-                float currentVal = Settings.GetCommonality(row.Def, row.Data);
+                float currentVal = Settings.GetCommonalityForKey(row.Def, row.Data, row.Key);
                 if (Math.Abs(currentVal - newVal) < 0.001f)
                 {
                     return; // 完全一致，直接返回
@@ -508,7 +470,7 @@ namespace QING_Traits
             if (!Settings.ColorSettingEnabled && !Settings.PriceSettingEnabled && !Settings.RaritySettingEnabled)
             {
                 // 默认概率模式：只重置概率
-                if (Math.Abs(Settings.GetCommonality(row.Def, row.Data) - originalVal) > 0.001f)
+                if (Math.Abs(Settings.GetCommonalityForKey(row.Def, row.Data, row.Key) - originalVal) > 0.001f)
                 {
                     Settings.SetCommonality(row.Def, row.Data, originalVal, notify: false);
                     changed = true;

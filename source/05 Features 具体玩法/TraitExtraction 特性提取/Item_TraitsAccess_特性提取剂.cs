@@ -173,7 +173,7 @@ namespace QING_Traits
             {
                 // 筛选可提取的特性
                 var validTraits = targetPawn.story.traits.allTraits
-                    .Where(t => !IsGeneTrait(targetPawn, t)) // 排除基因特性
+                    .Where(t => !TraitAvailability.IsInternal(t.def) && !IsGeneTrait(targetPawn, t)) // 排除基因特性
                     .ToList();
 
                 if (validTraits.Count == 0)
@@ -385,6 +385,12 @@ namespace QING_Traits
             }
             else if (comp.traitDef != null)
             {
+                if (TraitAvailability.IsInternal(comp.traitDef))
+                {
+                    Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+
                 // 注入特性
                 Trait newTrait = new(comp.traitDef, comp.traitDegree, false);
                 targetPawn.story.traits.GainTrait(newTrait);

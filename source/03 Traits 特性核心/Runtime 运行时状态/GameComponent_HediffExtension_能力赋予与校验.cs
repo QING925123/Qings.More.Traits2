@@ -134,6 +134,8 @@ namespace QING_Traits
 
             foreach (var trait in pawn.story.traits.allTraits)
             {
+                if (trait != null && trait.def == QING_TraitsDefOf.QING_MXZ)
+                    AdventurerUtility.Component(pawn)?.Refresh(GameComponent_QuestTracker.GetTracker());
                 if (trait == null || trait.Suppressed) continue;
                 var ext = trait.def?.GetModExtension<TraitAbilityExtension>();
                 if (ext?.abilities == null) continue;

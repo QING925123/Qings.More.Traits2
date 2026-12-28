@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,7 +7,6 @@ using Verse;
 namespace QING_Traits
 {
     using QING_Traits.TraitRaritySystem;
-
 
     /// <summary>绘制特性浏览器、筛选标签与筛选面板。</summary>
     public partial class Window_GlossaryBook
@@ -49,17 +47,17 @@ namespace QING_Traits
             Color prevColor = GUI.color;
             TextAnchor prevAnchor = Text.Anchor;
 
+            GameFont originalFont = Text.Font;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = QingBookTheme.TextHeading;
-            // 玩家可见：标题栏统一用 DisplayLabel，保证切到英文时标题也跟着翻译
-            Widgets.Label(titleRect, GetPageDisplayLabel(page));
+            DrawBrowserTools(titleRect);
             y = titleRect.yMax + 4f;
 
             Widgets.DrawBoxSolid(new Rect(innerRect.x, y, innerRect.width, 1f), QingBookTheme.SeparatorIn);
             y += 8f;
 
-            Rect filterRect = new(innerRect.x, y, innerRect.width, 28f);
+            Rect filterRect = new(innerRect.x, y, innerRect.width, innerRect.width < 540f ? 56f : 28f);
             DrawTraitBrowserFilter(filterRect);
             y = filterRect.yMax + 6f;
 
@@ -77,7 +75,7 @@ namespace QING_Traits
             const float sourceWidth = 130f;
 
             float listWidth = innerRect.width;
-            float nameWidth = listWidth - rarityWidth - sourceWidth - 8f;
+            float nameWidth = listWidth - rarityWidth - sourceWidth - QingTheme.ScrollbarW;
 
             // ── 列头 ──
             Rect headerRow = new(innerRect.x, y, listWidth, 22f);
@@ -158,18 +156,19 @@ namespace QING_Traits
                 Rect nameRect = new(rx, curY, nameWidth, rowHeight);
                 Text.Anchor = TextAnchor.MiddleLeft;
                 GUI.color = QingBookTheme.TextBody;
-                Widgets.Label(nameRect, displayName);
+                Widgets.Label(nameRect, displayName.Truncate(nameRect.width));
                 GUI.color = Color.white;
                 // 惰性取词器：Func 在 RefreshBrowserFilter 构建行数据时创建一次并随条目缓存，
                 // 不再每帧、每行 new 一个闭包；uniqueId 用「特性 shortHash + 等级」组合，
                 // 保证悬停位置稳定、不同行不互相串扰。
                 TooltipHandler.TipRegion(nameRect, entry.tooltip, entry.tooltipId);
+                if (Widgets.ButtonInvisible(rowRect)) OpenTrait(entry.def, entry.degreeData);
                 rx += nameWidth;
 
                 Rect sourceRect = new(rx, curY, sourceWidth, rowHeight);
                 GUI.color = QingBookTheme.TextMuted;
                 Text.Font = GameFont.Tiny;
-                Widgets.Label(sourceRect, entry.modName);
+                Widgets.Label(sourceRect, entry.modName.Truncate(sourceRect.width));
                 Text.Font = bodyFont;
                 GUI.color = Color.white;
             }
@@ -188,9 +187,9 @@ namespace QING_Traits
             Text.Anchor = TextAnchor.MiddleLeft;
 
             Widgets.Label(infoRect, GetStatsInfoLabel());
-            Text.Anchor = TextAnchor.UpperLeft;
+            Text.Anchor = prevAnchor;
             GUI.color = Color.white;
-            Text.Font = bodyFont;
+            Text.Font = originalFont;
 
             Widgets.EndScrollView();
             GUI.color = prevColor;
@@ -240,7 +239,7 @@ namespace QING_Traits
 
             Text.Font = GameFont.Tiny;
             float btnH = 20f;
-            float btnY = rect.y + (rect.height - btnH) * 0.5f;
+            float btnY = rect.y + 4f;
             float x = rect.x + 6f;
 
             EnsureLocalizationCache();
@@ -273,6 +272,11 @@ namespace QING_Traits
             }
             x += 48f;
 
+            if (rect.height > 28f)
+            {
+                x = rect.x + 6f;
+                btnY += 28f;
+            }
             // ── 来源下拉 ──
             Rect sourceRect = new(x, btnY, 140f, btnH);
             if (cachedSourceLabelKey != browserModFilter)
@@ -280,7 +284,7 @@ namespace QING_Traits
                 cachedSourceLabelKey = browserModFilter;
                 cachedSourceLabel = browserModFilter.Length > 16 ? browserModFilter.Substring(0, 16) + "…" : browserModFilter;
             }
-            string sourceLabel = cachedSourceLabel;
+            string sourceLabel = browserModFilter == "All" ? Localize("QING_Glossary_Filter_AllMods") : cachedSourceLabel;
             bool isAllMods = browserModFilter == "All";
             if (DrawFilterChip(sourceRect, sourceLabel, !isAllMods, QingBookTheme.Gilding))
             {

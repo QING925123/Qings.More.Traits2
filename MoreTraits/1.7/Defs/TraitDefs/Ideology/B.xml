@@ -42,7 +42,7 @@
 		<degreeDatas>
 			<li>
 				<label>认同焦虑</label>
-				<description>{PAWN_nameDef}每到一处殖民地，都感觉如芒在背。无论{PAWN_pronoun}参与什么活动或者聚会，都无法感到欣喜，且这种情绪会在殖民地中蔓延。\n\n&lt;color=#00FF00&gt; - 「仪轨」降低所有人的心情&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}每到一处殖民地，都觉得如芒在背。仪式上，{PAWN_pronoun}总要偷偷瞧一眼旁人，生怕自己做错了什么。没过多久，连主持仪式的人也开始不安地四下张望。\n\n&lt;color=#00FF00&gt; - 「仪轨」仪式参与者心情-6，持续2天。&lt;/color&gt;</description>
 				<statOffsets>
 					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">-0.25</CertaintyLossFactor>
 					<!-- 信仰动摇速度 -->

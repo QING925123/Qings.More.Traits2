@@ -1,0 +1,190 @@
+[
+  {
+    "n": 1,
+    "name": "Vanilla Traits Expanded",
+    "url": "https://steamcommunity.com/workshop/filedetails/?id=2296404655",
+    "code": "https://github.com/Vanilla-Expanded/VanillaTraitsExpanded/blob/3c5d9deeb9e0eeb7e7982eca1359fb7cbf6e4fa8/1.7/Source/HarmonyPatches/GenerateQualityCreatedByPawn_Patch.cs"
+  },
+  {
+    "n": 2,
+    "name": "[SYR] Individuality (Continued)",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3253596705",
+    "code": ""
+  },
+  {
+    "n": 3,
+    "name": "[KV] More Trait Slots",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1508292711",
+    "code": ""
+  },
+  {
+    "n": 4,
+    "name": "Character Editor",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1874644848",
+    "code": ""
+  },
+  {
+    "n": 5,
+    "name": "Better Growth Moments",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3642805464",
+    "code": ""
+  },
+  {
+    "n": 6,
+    "name": "Mad Skills",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=731111514",
+    "code": "https://github.com/Ratysz/MadSkills/blob/442c1ea39fae659a9d03e63944acef23452c573c/v1.6/Source/Patch_SkillRecord.cs"
+  },
+  {
+    "n": 7,
+    "name": "[OUTDATED] Vanilla Skills Expanded",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2854967442",
+    "code": "https://github.com/Vanilla-Expanded/VanillaSkillsExpanded/blob/eba43110dc45fa925305245b065f809a0be24e6f/1.7/Source/VSE/Expertise/ExpertiseDef.cs"
+  },
+  {
+    "n": 8,
+    "name": "Vanilla Psycasts Expanded",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2842502659",
+    "code": "https://github.com/Vanilla-Expanded/VanillaPsycastsExpanded/blob/4c3e05c02459a174a6cc07968f1c1a71fe1caff7/1.7/Source/VanillaPsycastsExpanded/AbilityExtension_Psycast.cs"
+  },
+  {
+    "n": 9,
+    "name": "A RimWorld of Magic",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1201382956",
+    "code": ""
+  },
+  {
+    "n": 10,
+    "name": "Vanilla Achievements Expanded",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2288125657",
+    "code": "https://github.com/Vanilla-Expanded/VanillaAchievementsExpanded/blob/bf4b254c3c6696453e3beb93f0956e2e913d0cc9/1.7/Source/AchievementsExpanded/AchievementsExpanded/Tracker/Thoughts/ThoughtTracker.cs"
+  },
+  {
+    "n": 11,
+    "name": "Vanilla Races Expanded - Genie",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2901424072",
+    "code": "https://github.com/Vanilla-Expanded/VanillaRacesExpanded-Genie/blob/0d2748521d76b0fd1e434181f4c87dc05967c07f/1.6/Source/VanillaRacesExpanded-Genie/VanillaRacesExpanded-Genie/IngestionOutcomeDoers/IngestionOutcomeDoer_GiveHediff_Weighted.cs"
+  },
+  {
+    "n": 12,
+    "name": "Outland - Genetics",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2910172297",
+    "code": ""
+  },
+  {
+    "n": 13,
+    "name": "Gene Ripper",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3524806362",
+    "code": ""
+  },
+  {
+    "n": 14,
+    "name": "Big and Small - Vampires and the Undead",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2926556467",
+    "code": ""
+  },
+  {
+    "n": 15,
+    "name": "Vanilla Races Expanded - Android",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2975771801",
+    "code": "https://github.com/Vanilla-Expanded/VanillaRacesExpanded-Android/blob/072706d77e3ad874be9efd9ec086079f1c10165b/1.6/Source/AI/JobDriver_FreeMemorySpace.cs"
+  },
+  {
+    "n": 16,
+    "name": "Expanded Prosthetics and Organ Engineering",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=725956940",
+    "code": ""
+  },
+  {
+    "n": 17,
+    "name": "Rah's Bionics and Surgery Expansion",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=850429707",
+    "code": ""
+  },
+  {
+    "n": 18,
+    "name": "Bionic icons",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1677616980",
+    "code": "https://github.com/AUTOMATIC1111/BionicIcons/blob/e1c5201585df1ac40a815cdff5480abb0e6732f7/Source/BionicIconsTextureDef.cs"
+  },
+  {
+    "n": 19,
+    "name": "Vanilla Factions Expanded - Ancients",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2654846754",
+    "code": ""
+  },
+  {
+    "n": 20,
+    "name": "Vanilla Factions Expanded - Empire",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2938820380",
+    "code": "https://github.com/Vanilla-Expanded/VanillaFactionsExpanded-Empire/blob/67177c3f875530b5e096d6792e58d3feab2932ee/1.7/Source/VFEEmpire/VFEEmpire/Workers/ThoughtWorker_Honor.cs"
+  },
+  {
+    "n": 21,
+    "name": "Vanilla Factions Expanded - Classical",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2787850474",
+    "code": ""
+  },
+  {
+    "n": 22,
+    "name": "Vanilla Storytellers Expanded - Maynard Medieval",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2455898730",
+    "code": ""
+  },
+  {
+    "n": 23,
+    "name": "Vanilla Storytellers Expanded - Igor Invader",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2249879548",
+    "code": ""
+  },
+  {
+    "n": 24,
+    "name": "Vanilla Storytellers Expanded - Winston Waves",
+    "url": "https://steamcommunity.com/workshop/filedetails/?id=3215569151",
+    "code": "https://github.com/Vanilla-Expanded/VanillaStorytellersExpanded-WinstonWave/blob/af28d76ba0653e1eb7c08890c5e88121aaa99d21/Source/VSEWW/VSEWW/CompMap/MapComponent_Winston.cs"
+  },
+  {
+    "n": 25,
+    "name": "Vanilla Events Expanded",
+    "url": "https://steamcommunity.com/workshop/filedetails/?id=1938420742",
+    "code": "https://github.com/Vanilla-Expanded/VanillaEventsExpanded/blob/ea05e80cbb9a38f77bef57c06612a34ba0575b23/1.7/Source/VEE/Harmony/IncidentWorker_AmbrosiaSprout_CanFireNowSub.cs"
+  },
+  {
+    "n": 26,
+    "name": "Real Ruins",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1552146295",
+    "code": ""
+  },
+  {
+    "n": 27,
+    "name": "Alpha Animals",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1541721856",
+    "code": "https://github.com/juanosarg/AlphaAnimals/blob/05fe17aa42108cb3daea9d9c993bd12c81b303ab/1.7/Source/AlphaBehavioursAndEvents/AlphaBehavioursAndEvents/Utils/Utils.cs"
+  },
+  {
+    "n": 28,
+    "name": "Dubs Bad Hygiene",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=836308268",
+    "code": ""
+  },
+  {
+    "n": 29,
+    "name": "Vanilla Expanded Framework",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013",
+    "code": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/blob/ec1691bffcafb3fe034536f19303c1db8139ba0a/Source/KCSG/Defs/StructureLayoutDef.cs"
+  },
+  {
+    "n": 30,
+    "name": "Auto Seller",
+    "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1440321094",
+    "code": ""
+  },
+  {
+    "name": "VEF 开发 Wiki · Genes / Pawns / KCSG",
+    "url": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/wiki"
+  },
+  {
+    "name": "RimWorld Wiki · XML Defs",
+    "url": "https://rimworldwiki.com/wiki/Modding_Tutorials/Defs"
+  }
+]

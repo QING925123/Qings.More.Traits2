@@ -56,6 +56,11 @@ namespace QING_Traits
                 return false;
             }
 
+            if (!Find.FactionManager.AllFactionsVisible.Any(IsEligible))
+            {
+                if (throwMessages) Messages.Message("QING_SummonCaravan_NoFaction".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
             return true;
         }
 
@@ -67,8 +72,11 @@ namespace QING_Traits
             base.Apply(target, dest);
 
             Pawn caster = this.parent.pawn;
-            if (caster == null || caster.Map == null)
+            if (caster?.Map == null)
+            {
+                parent.ResetCooldown();
                 return;
+            }
 
             Map map = caster.Map;
 
@@ -76,6 +84,7 @@ namespace QING_Traits
             Faction faction = GetRandomTraderFaction();
             if (faction == null)
             {
+                parent.ResetCooldown();
                 if (Props.showMessages && caster.IsColonistPlayerControlled)
                 {
                     Messages.Message(
@@ -91,6 +100,7 @@ namespace QING_Traits
             TraderKindDef traderKind = GetTraderKind(faction);
             if (traderKind == null)
             {
+                parent.ResetCooldown();
                 if (Props.showMessages && caster.IsColonistPlayerControlled)
                 {
                     Messages.Message(
@@ -135,6 +145,7 @@ namespace QING_Traits
             }
             else
             {
+                parent.ResetCooldown();
                 if (Props.showMessages && caster.IsColonistPlayerControlled)
                 {
                     Messages.Message(
@@ -152,12 +163,7 @@ namespace QING_Traits
         private Faction GetRandomTraderFaction()
         {
             // 获取所有非玩家、非敌对的派系
-            List<Faction> potentialFactions = [.. Find.FactionManager.AllFactionsVisible
-                .Where(f => !f.IsPlayer &&
-                           !f.HostileTo(Faction.OfPlayer) &&
-                           !f.def.hidden &&
-                           !f.def.caravanTraderKinds.NullOrEmpty() &&
-                           f.def.caravanTraderKinds.Any(tk => tk.requestable))];
+            List<Faction> potentialFactions = [.. Find.FactionManager.AllFactionsVisible.Where(IsEligible)];
 
             if (potentialFactions.Count == 0)
                 return null;
@@ -165,6 +171,11 @@ namespace QING_Traits
             // 使用联机兼容的确定性随机选择，确保联机同步
             return MPSafeRandom.SelectFromList(potentialFactions, parent.pawn, "Caravan_Faction");
         }
+
+        private static bool IsEligible(Faction f) =>
+            !f.IsPlayer && !f.HostileTo(Faction.OfPlayer) && !f.def.hidden &&
+            !f.def.caravanTraderKinds.NullOrEmpty() && f.def.caravanTraderKinds.Any(tk => tk.requestable);
+
 
         /// <summary>
         /// 获取派系的商队类型

@@ -84,8 +84,7 @@
 		<degreeDatas>
 			<li>
 				<label>酸血毒囊</label>
-				<description>{PAWN_nameDef}的血液被荧光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破{PAWN_pronoun}皮肤的人，会沾到这种发光的酸性血液。这些酸性血液会逐渐使攻击者中毒直到死亡，然后被无情的荧光森林吞噬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」使攻击者逐渐中毒。&lt;/color&gt;
-				</description>
+				<description>{PAWN_nameDef}的血液被荧光森林的酸性孢子和某种共生菌改造成了发光的淡绿色。划破{PAWN_pronoun}皮肤的人，会沾到这种发光的酸性血液。这些酸性血液会逐渐使攻击者中毒直到死亡，然后被无情的荧光森林吞噬。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」时使有机攻击者的毒性累积增加5%，冷却3秒。&lt;/color&gt;</description>
 				<statOffsets>
 					<MoveSpeed>-0.3</MoveSpeed>
 					<!--移动速度(格/秒-->
@@ -94,6 +93,10 @@
 			</li>
 		</degreeDatas>
 		<modExtensions>
+			<li Class="QING_Traits.TraitMarkerExtension">
+				<iconPath>preset:AcidBlood</iconPath>
+				<priority>90</priority>
+			</li>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>
@@ -111,8 +114,7 @@
 		<degreeDatas>
 			<li>
 				<label>铁鬃</label>
-				<description>{PAWN_nameDef}为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击{PAWN_pronoun}的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」对攻击者造成豪猪刺反击。&lt;/color&gt;
-				</description>
+				<description>{PAWN_nameDef}为了更好的防御自己，利用基因工程将豪猪刺植入到了自己的身上。它们不光会扎人，还会在宿主被激怒时集体竖起来。攻击{PAWN_pronoun}的人会发现——捅得越狠，扎得越深，让伤口火辣辣的痛。\n\n&lt;color=#00FF00&gt;【状态】\n - 「受击」时向攻击者随机部位扎入豪猪刺，冷却3秒。&lt;/color&gt;</description>
 				<statOffsets>
 					<PawnBeauty>-1</PawnBeauty>
 					<!--魅力-->
@@ -130,6 +132,10 @@
 			<li>QING_HYBM</li>
 		</conflictingTraits>
 		<modExtensions>
+			<li Class="QING_Traits.TraitMarkerExtension">
+				<iconPath>preset:Quills</iconPath>
+				<priority>80</priority>
+			</li>
 			<!-- 状态扩展配置 -->
 			<li Class="QING_Traits.TraitHediffExtension">
 				<hediffApplications>

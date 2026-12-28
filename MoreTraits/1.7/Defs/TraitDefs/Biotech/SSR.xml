@@ -31,16 +31,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Crafting</li>

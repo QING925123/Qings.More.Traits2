@@ -45,7 +45,6 @@
 	<!-- EN: {PAWN} 产出了白银 ×500 -->
 	<QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.2.messageText>{PAWN} produced silver x500</QING_Hediff_Instrument_of_Desire.comps.1.effectConfigs.2.messageText>
 	<!-- EN: 这位大超主代表着对物质、财富和享受的无尽追求。与之签订契约的人将获得生产加成和收入的提升，但人口维护费也会相应增加。 -->
-	<QING_Hediff_Instrument_of_Desire.description>This Overlord embodies the endless pursuit of material goods, wealth and pleasure. Those who sign a pact with it gain production bonuses and higher income, but population upkeep costs rise accordingly.</QING_Hediff_Instrument_of_Desire.description>
 	<!-- EN: 渴求之器具 -->
 	<QING_Hediff_Instrument_of_Desire.label>Vessel of Craving</QING_Hediff_Instrument_of_Desire.label>
 	<!-- EN: 为了对抗寄住在自己体内的非凡存在，会定期为自己注射血清麻痹自我 -->

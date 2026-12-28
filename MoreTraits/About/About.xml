@@ -27,265 +27,162 @@
 	</incompatibleWith>
 
 	<description>
-[h1][b]Version: 2.7[/b][/h1]
+[h1]青的更多特性 2[/h1]
+[i]简体中文  /  English below · English is machine-translated.[/i]
 
+[img]https://i.postimg.cc/j5KKrMCn/Qing-Logo-Compact.png[/img]
+[b]360+ 种特性　·　六档稀有度　·　独立科技树[/b]
 
-[i]Note: The English text was added with AI assistance in version 2.6. It covers most of the content well enough to play without trouble, but my own English is weak and the volume of text is enormous, so I cannot proofread it by hand. Differences between Chinese and English, and the many Chinese idioms in the source text, may lead to misunderstandings - I ask English-speaking players to bear with me. The Chinese text is always the authoritative version. If you would like to publish an English language pack of your own, feel free - there is no need to inform me.[/i]
+招募俘虏时，你会为一名普通农民多留一张床吗？如果他恰好是那群帝国流亡者缺的最后一位同伴呢？
 
+《青的更多特性 2》让性格影响小人的日常、战斗和人际关系。你可以看着他们在一次次经历中改变，也可以建起实验室，把一个人的天赋传给另一个人。
 
-[h1]──────────────── A Word from the Author ────────────────[/h1]
-Thank you all so much for the support - this trait collection has now reached its second instalment. Its foundation was rebuilt from scratch (so it obviously cannot share saves with the first), and many new mechanics and pieces of interesting content have been added. At heart this is a trait pack I put together for my own play after studying a great many trait mods: I dislike meme-heavy or immersion-breaking packs, and felt vanilla had too few traits, so eventually this pack came into being. It will not suit everyone's taste - add it according to your own needs.
+[b]必需[/b]　[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] 和《生物科技》。请在 Harmony、本体及已启用的 DLC 之后加载。
+[b]可选[/b]　《皇权》《文化》《异象》《奥德赛》各有联动。
+[b]版本[/b]　本页按 1.7 启用全部 DLC 时的内容介绍。1.6 保留旧版。
+[b]不兼容第一代[/b]　请勿同时启用，也请勿在第一代存档中直接替换。
 
+[img]https://i.postimg.cc/qv7jW41t/02-TRAITS-GROWTH.png[/img]
+特性可以自然生成。刚落地时，你或许只关心谁会做饭、谁能拿枪。相处久了，你会发现「记仇」的小人也记恩，把鼠标移到特性上，还能看到他最感激谁。「傲娇」的小人嘴上不饶人，等喜欢的人病了，去病房送饭的却可能正是他。
 
-[h1]──────────────── About DLC ────────────────[/h1]
-[b][u]Note: some trait effects may require DLC. Without DLC, or with an incomplete set of DLC, errors may occur.[/u][/b]
+婚礼、分娩、亲人离世、受封、复生、灵感和战斗经历，都可能带来与遭遇相关的[b]特性选择[/b]。开启遗传后，孩子也有机会继承父母的特性。
 
-In version 2.6, Biotech is the only hard requirement; Royalty, Ideology, Anomaly and Odyssey can all be left unloaded - you will simply lose some of their linked traits and mechanics.
+有些特性会给你一项可以亲自使用的[b]主动技能[/b]。用瞬步冲向掩体，用火力封锁掩护队友撤退。和平时可以召唤商队，或在《奥德赛》中发动鱼群盛宴。还有些特性能让小人剥离基因、制造镜像，甚至化身为逝者。
 
+还记得那位农民吗？启用《皇权》后，如果他也被帝国通缉，就能和弄臣、军医、骑士、匠师凑齐五种身份，让[b]「帝国流亡者」羁绊[/b]再升一档。招募新人时，别忘了看看他能给老队友带来什么。
 
-[h1]──────────────── Load Order ────────────────[/h1]
-Place this mod as late as possible in the load order; loading it too early may cause errors.
+[b]B 劣等 · N 普通 · R 稀有 · SR 史诗 · SSR 传说 · UR 异常[/b]
+整体强度高于原版，某些组合尤其强。稀有特性往往也会抬高小人的身价。如果想控制殖民地财富，可以在设置里关闭特性带来的价值偏移。
 
+[img]https://i.postimg.cc/7ZLmjwKT/03-RESEARCH-TRADE.png[/img]
+完成低温休眠研究后，打开[b]特性修饰[/b]研究页签。假如你招到了一位天赋难得的工匠，却想把这份本事交给年轻的学徒，可以用提取剂转移特性。想让师徒两人都保留它，就继续研究特性复制技术。
 
-[h1]──────────────── Main Content ────────────────[/h1]
+从工作台到整条生产线，你可以按殖民地的需要发展。
+[list]
+[*]建造监视控制台、数据生成站和宏扫描站，或研究如何通过尸检获取特性数据。
+[*]制备移除剂、突变剂和提纯剂，用特性磁盘和培养基为小人选择新的发展方向。
+[*]发展生体发电和储能，建造工业营养仓、共鸣场发生器与索引型基因库，研究神经接口技术。
+[*]封装不同等级的特性数据包，接入数据贸易网络，换取基础物资、高级材料与超凡物品。
+[/list]
+也可以去殖民地外寻找人才。除了保护贵宾的委托，你还会接到[b]特殊囚犯救援任务[/b]。从军事监狱到重型要塞，各处据点的工事与守军都不同。为了带回一名身怀稀有特性的囚犯，或许值得专门组织一次远征。
 
-This mod is not simply a trait collection: on top of 300+ traits, it builds a whole gameplay system around "traits". Content already implemented in the current version includes:
+启用《异象》后，还可以研究并举行「人牲献祭」仪式。
 
-- Trait-modification tech line: entered through the "Trait Modification" tab after Cryptosleep, covering Trait Data Collection, Trait Monitoring Technology, Trait Scanning Project, Macro-Scan Relay, Advanced Trait Modification, Data Pack Encapsulation Technology, Batch Encapsulation Technology, Trait Cultivation Engineering, Data Trade Network, Bio-Energy Conversion, Neural Interface Technology and the Resonance Field Generator; plus three autopsy branches (Homologous Modification Inversion / Heterogeneous Modification Analysis / Corpse-State Modification Analysis), glossary research, and the Anomaly tech "Human Sacrifice".
+[img]https://i.postimg.cc/fRgBNpPb/06-COMPATIBILITY.png[/img]
+[list]
+[*][b]Character Editor[/b]　支持添加附带技能或健康状态的特性。
+[*][b]Humanoid Alien Races（HAR）[/b]　适配鼠族等人形种族的槽位调整，保留种族和背景强制特性。
+[*][b]兽耳屋勤工[/b]　避免小人反复尝试无法执行的工作。
+[*][b]OgreStack 等[/b]　为保存独立数据的药剂和磁盘提供防堆叠保护。
+[/list]
+其他修改特性数量或颜色的模组可能互相覆盖，建议同一项设置只交给一个模组管理。
 
-- Buildings: Trait Modification Workbench, Trait Monitor Console, Data Generation Station, Trait Macro Scanner Station, Data Pack Encapsulator, Data Trade Station, Bio Generator, Basic Bio Battery, Industrial Nutrient Tank, Resonance Field Generator, Gene Bank (Index Type).
+在[b]模组设置[/b]中可以调整特性槽位、出现几率、稀有度、身价和遗传规则，也能自定义颜色、通知与头顶图标，按阵营显示标记。
 
-- Items and materials: Trait Modification Data, Advanced Data Records, Trait Culture Medium; Trait Extractor, Trait Remover, Trait Mutation Agent, Trait Copier, Trait Purifier, Archotech Trait Extractor; Trait Disk; Trait Data Packs (six tiers: B/N/R/SR/SSR/UR).
+想知道某个特性具体做了什么，先看描述中的绿色文字。想查词条、技能或其他机制，可以打开游戏内的[b]说明书与特性图鉴[/b]搜索。
 
-- Equipment: Neural Interface Slot (waist).
+[i]以简体中文为准。英文由 AI 机器翻译，成语、典故和机制说明可能有偏差。欢迎自行制作并发布语言包，无需事先联系我。[/i]
 
-- Active abilities: a good number of traits come with active abilities (Battle Spirit Activation, Summon Caravan, Gene Strip, Mirror Image, Spirit Dive, Wilderness Prayer, and more).
+[img]https://i.postimg.cc/9QNJhKkM/07-AUTHORS-NOTE.png[/img]
+大家好，我是青茗。谢谢大家一路支持，让《青的更多特性》有了第二部。
 
-- Quests and rituals: a new three-star quest that rewards rare traits, plus rituals such as human sacrifice.
+最早做这个合集，其实就是为了自己玩。我总嫌原版特性少，挑起工坊里的特性包来又有点挑剔。梗太多容易让我出戏，我更喜欢那种看完描述就觉得「这人还真能在边缘世界碰见」的特性。
 
-- In-game manual: look up every entry and mechanic at any time.
+参考了不少作者的作品，自己也摸索了好一阵，才慢慢攒出了这一包。第一代能收到那么多订阅、反馈和建议，真的很出乎我的意料。
 
-- More settings: extra trait slots; global trait colour / price / spawn-rate (also adjustable individually); turn off trait notifications; a one-click reset of trait value offsets; trait inheritance for babies; more information on the trait UI.
+本来只想多做几个特性，做着做着，有了技能，有了羁绊，后来连工作台、生产线和监狱都弄出来了。至于一个特性合集为什么会有自己的发电机……[spoiler]我当初也没想到。[/spoiler]
 
-- In development: new gene-line and bionic-line technologies are still being worked on and will keep being added.
+这里面有不少我的个人偏好，大家按自己的玩法取舍就好。有什么有趣的点子，或是哪项设计让你玩得不痛快，都可以告诉我。
 
+[b]希望你们玩得开心！[/b]　—— 青茗
 
-[h1]──────────────── Content Table ────────────────[/h1]
+[b]创意、策划、设计与文案[/b]　青茗
+[b]程序与技术实现[/b]　青茗、trigger、AI（各种意义上）
 
-[table]
-[tr]
-[td][b]Trait Tier[/b][/td]
-[td][b]Trait Count[/b][/td]
-[td][b]Spawn Rate[/b][/td]
-[td][b]Price Impact[/b][/td]
-[/tr]
+特别感谢 trigger 大佬在技术上提供的帮助，感谢在工坊分享作品和制作范例的作者们，也谢谢每一位花时间提建议、反馈问题和分享游戏故事的玩家。
 
-[tr]
-[td]Poor (B)[/td]
-[td]
-38
-[/td]
-[td]15%[/td]
-[td]-30%[/td]
-[/tr]
+[b]建议与反馈[/b]　欢迎在工坊留言，也可以来 [url=https://www.bilibili.com/video/BV1FAADzNEfB/]B 站[/url]、[url=https://www.xiaoheihe.cn/app/bbs/link/174823513]小黑盒[/url] 或 [url=https://tieba.baidu.com/p/10463145923]贴吧[/url] 找我，或填写[url=https://www.wenjuan.com/s/UZBZJvVk0h4/]玩家问卷[/url]。遇到问题，请附上完整日志、模组列表、相关特性和出错前的操作，方便我复现。
 
-[tr]
-[td]Normal (N)[/td]
-[td]
-81
-[/td]
-[td]60%[/td]
-[td]None[/td]
-[/tr]
+如果这个模组给你的殖民地带来了一些快乐，欢迎请我喝杯咖啡。赞助完全自愿，每份 10 元。无论是否赞助，都谢谢你愿意玩这个模组！
 
-[tr]
-[td]Rare (R)[/td]
-[td]
-89
-[/td]
-[td]20%[/td]
-[td]+30%[/td]
-[/tr]
+[img]https://i.postimg.cc/ZRZZhw0B/Qing-Support-Bilingual.png[/img]
 
-[tr]
-[td]Epic (SR)[/td]
-[td]
-65
-[/td]
-[td]10%[/td]
-[td]+60%[/td]
-[/tr]
+[h1]Qing's More Traits 2[/h1]
+[i]This English version was machine-translated using AI. Some idioms and gameplay details may be unclear. If the two versions differ, please refer to the Simplified Chinese original.[/i]
 
-[tr]
-[td]Legendary (SSR)[/td]
-[td]
-41
-[/td]
-[td]3%[/td]
-[td]+100%[/td]
-[/tr]
+[img]https://i.postimg.cc/j5KKrMCn/Qing-Logo-Compact.png[/img]
+[b]360+ traits · Six rarity tiers · A dedicated research tree[/b]
 
-[tr]
-[td]Anomalous (UR)[/td]
-[td]
-22
-[/td]
-[td]1%[/td]
-[td]+150%[/td]
-[/tr]
-[/table]
+Would you keep a spare bed for a captured farmer? What if that farmer was the one person your band of Imperial exiles still needed?
 
-At present there are 300+ traits in total.
+Qing's More Traits 2 gives your colonists new ways to work, fight and get along with each other. Watch their experiences shape who they become, or build a lab and pass one pawn's talents on to another.
 
+[b]Required[/b]  [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] and Biotech. Load this mod after Harmony, Core and all active expansions.
+[b]Optional[/b]  Royalty, Ideology, Anomaly and Odyssey each have their own content.
+[b]Versions[/b]  This page covers RimWorld 1.7 with all expansions enabled. A legacy release is available for 1.6.
+[b]Incompatible with the original Qing's More Traits[/b]  Don't enable both mods together or swap the sequel into a save that uses the original.
 
-[h1]──────────────── On Balance ────────────────[/h1]
+[img]https://i.postimg.cc/qv7jW41t/02-TRAITS-GROWTH.png[/img]
+Pawns can spawn with these traits naturally. On landing day, you might only care who can cook and who can shoot. Give it time and you'll discover that a Grudge-Keeper remembers kindness, too. Hover over the trait to see whom they're most grateful to. A Tsundere pawn might have a sharp word for their favorite colonist, then turn up at their bedside with dinner when they fall ill.
 
-A single trait is usually not overpowered - unless you roll a superhuman at the very start. Many synergy combinations do become overpowered, but the stronger a trait is, the more valuable the pawn carrying it usually is, and the rarer it appears: a kind of soft balance. Some traits have strong negative effects and need a particular playstyle built around them before their strength shows. Overall, in a given run you will not see many red traits (unless you are very lucky); orange ones are the solid quality traits, while purple/blue ones are basically the backbone of any colony. Because they raise pawn value, keeping wealth down is harder, so early on it leans unjust.
+Weddings, childbirth, losing a loved one, receiving a title, coming back from the dead, moments of inspiration and combat can all give you [b]a choice of traits[/b] tied to what happened. Enable inheritance and children can take after their parents, too.
 
-I hope you enjoy playing this mod. It is still in development and more traits will be added, so if you have any suggestions or comments, tell me. When reporting a bug, remember to include your red errors and a detailed description of the situation that produced them - otherwise I will not know how to reproduce it.
+Some traits grant [b]active abilities[/b]. Use Swift Step to dash for cover or Suppressive Fire to buy a squadmate time to retreat. Between raids, call in a caravan or gather your anglers for Chorus of the Shoal in Odyssey. Other traits let pawns extract genes, create mirror images or even take the form of the dead.
 
+Remember that farmer? With Royalty enabled, a farmer wanted by the Empire can join a fugitive jester, medic, knight and artisan. Bring all five together on the same map to raise their [b]Imperial Exiles bond[/b] to the next tier. Sometimes the best reason to recruit someone is what they bring out in the rest of the crew.
 
+[b]B Poor · N Normal · R Rare · SR Epic · SSR Legendary · UR Anomalous[/b]
+Expect stronger pawns than in vanilla, especially with the right combinations. Rare traits often raise a pawn's market value. If you're keeping colony wealth down, you can turn off trait value adjustments in the settings.
 
-[h1]──────────────── 中文 Chinese ────────────────[/h1]
+[img]https://i.postimg.cc/7ZLmjwKT/03-RESEARCH-TRADE.png[/img]
+Once you've researched Cryptosleep caskets, open the [b]Trait Modification[/b] research tab. Say you've recruited a gifted artisan and want a young apprentice to inherit that talent. A Trait Extractor can transfer the trait. Want them both to keep it? Research the Trait Copier.
 
+Start with a workbench and build up a production line to suit your colony.
+[list]
+[*]Build monitoring consoles, data generation stations and trait macro scanners, or research autopsy techniques to recover trait data from corpses.
+[*]Make serums to remove, mutate or purify traits. Use trait disks and culture media to help pawns develop new specialties.
+[*]Generate and store bioenergy, build industrial nutrient tanks, resonance field generators and indexed gene banks, and research neural interfaces.
+[*]Package trait data by tier and connect to the data trade network to exchange it for supplies, advanced materials and archotech items.
+[/list]
+You can also look for talent beyond your settlement. Alongside VIP protection contracts, you'll find [b]prisoner rescue quests[/b]. Each site has its own defenses and garrison, from military prisons to heavily fortified strongholds. One captive with a rare trait might be worth an expedition.
 
-[h1][b]版本：2.6[/b][/h1]
+With Anomaly, you can also research and perform a human sacrifice ritual.
 
+[img]https://i.postimg.cc/fRgBNpPb/06-COMPATIBILITY.png[/img]
+[list]
+[*][b]Character Editor[/b]  Add traits that grant abilities or health conditions through the editor.
+[*][b]Humanoid Alien Races (HAR)[/b]  Trait slot settings support humanlike races such as Ratkin. Pawns keep traits required by their race or backstory.
+[*][b]Hardworking KEMOMIMIHOUSE[/b]  A patch helps prevent pawns from repeatedly attempting jobs they can't perform.
+[*][b]OgreStack and similar mods[/b]  Stack protection helps keep serums and disks that store individual data separate.
+[/list]
+Mods that change trait counts or colors may override each other. Let one mod handle each setting.
 
-[i]说明：本模组以中文文本为准，英文为 2.6 版本借助 AI 添加的辅助翻译（详见上方英文说明）。如你愿意自行发布英文语言包，欢迎自便，无需通知我。[/i]
+In [b]Mod Settings[/b], adjust trait slots, spawn chances, rarity, market value and inheritance. Customize colors, notifications and overhead icons, or filter markers by faction.
 
+For a quick look at a trait's effects, read the green text in its description. Search the [b]in-game handbook and trait catalog[/b] for keywords, abilities and other mechanics.
 
-[h1]──────────────── 作者的话 ────────────────[/h1]
-非常感谢大家的支持，我们的mod已经出到第二部了。非常荣幸能够得到大家的喜爱，在第一部中就已经有了很多的订阅以及反馈和新的建议。在这个底层被完全重置[spoiler]不太完全的重置[/spoiler]的第二代中（显然无法与第一代共用），新添加了很多新的机制以及有趣的内容。并且在信息显示层面无论是UI还是文字提示都有了长足进步，trigger大佬的帮助以及一些工坊内做出mod范例的诸位和玩家。
+[i]You're welcome to make and publish your own language pack without contacting me first.[/i]
 
-这本质上是一个由我个人参考了诸多特性mod后所创作的特性合集，以供我的个人游玩。由于我不太喜欢玩梗或是与出戏很明显的特性包，又觉得原版的特性比较少，所以这个特性包在摸索过一阵后终于出现了。[spoiler]不过这并不能符合所有人的胃口，请按照自己的需求添加[/spoiler]
+[img]https://i.postimg.cc/9QNJhKkM/07-AUTHORS-NOTE.png[/img]
+Hi, I'm QingMing. Thank you for sticking with me and making a second Qing's More Traits possible.
 
-[h1]──────────────── 关于DLC ────────────────[/h1]
-[b][u]注意：部分特性效果可能需要加载DLC，如果无DLC或DLC不全可能会报错。[/u][/b]
+I started this collection for my own games. I always wanted more traits than vanilla offered, but I was picky about the packs I found on the Workshop. Too many memes pulled me out of the story. My favorite traits made me think, "I could see myself meeting someone like that on the rim."
 
-在2.6版本中，生物科技（Biotech）是唯一的硬性依赖；皇权、文化、异象、奥德赛均可以不加载，只是会相应失去一部分联动特性与机制。
+I spent a long time looking at other modders' work and trying out ideas of my own. The number of people who subscribed to the first mod and wrote in with suggestions took me completely by surprise.
 
-[h1]──────────────── 关于位置 ────────────────[/h1]
+I only meant to make a few more traits. Then came abilities, then bonds, and somehow I ended up building workbenches, production lines and prisons. As for why a trait pack needs its own power generator... [spoiler]I didn't see that coming either.[/spoiler]
 
-尽可能的后置，如果你放的太靠前可能会有报错。
+A lot of my own tastes have found their way into this mod. Pick what works for your colony and make it your own.
 
-[h1]──────────────── 主要内容 ────────────────[/h1]
+[b]Have fun out there![/b]  — QingMing
 
-本模组并非单纯的特性集合：在 300+ 个特性之外，还围绕「特性」构建了一整套玩法系统。当前版本已实装的内容包括：
+[b]Concept, design and writing[/b]  QingMing
+[b]Programming[/b]  QingMing, trigger and AI (in every sense)
 
-- 特性修饰科技线：以低温休眠后的「特性修饰」页签为入口，涵盖特性数据采集、特性监控技术、特性扫描工程、宏扫描中继、先进特性修饰、数据包封装与批量封装、特性培养工程、数据贸易网络、生体能量转化、神经接口与共鸣场等科技；另有尸检三支（同源性修饰反演 / 异源性修饰解析 / 腐解态修饰解析）、词条研究，以及异象科技「人牲献祭」。
+Special thanks to trigger for the technical help, to the Workshop authors who shared their examples, and to everyone who took the time to suggest a trait, report a problem or tell me a story from their colony.
 
-- 建筑：特性修饰工作台、特性监视控制台、数据生成站、特性宏扫描站、数据包封装机、数据贸易通讯台、生体发电机、基础生体电池、工业营养仓、共鸣场发生器、基因库（索引型）。
+If this mod brought a little joy to your colony, you're welcome to buy me a coffee. Each coffee costs 10 CNY. It's entirely optional. Thanks for playing either way!
 
-- 道具与材料：特性修饰数据、高级数据记录、特性培养基；特性提取剂、特性移除剂、特性突变剂、特性复制剂、特性提纯剂、超凡特性提取器；特性磁盘；特性数据包（B/N/R/SR/SSR/UR 六档）。
-
-- 装备：神经接口插槽（腰部）。
-
-- 主动能力：相当一部分特性附带主动技能（战意激发、召唤商队、基因剥离、镜影、灵潜、荒野祈灵等）。
-
-- 任务与仪式：新增可获取稀有特性的三星任务，以及人牲献祭等仪式内容。
-
-- 游戏内说明书：可随时查阅全部词条与机制说明。
-
-- 更多设置：额外特性槽位；全局特性颜色 / 价格 / 刷新率（也可单独调节）；关闭特性通知；一键取消特性价值偏移；婴儿特性遗传；特性界面更多信息显示。
-
-- 开发中：基因线与义体线相关的新科技仍在制作，后续会持续更新。
-
-
-
-[h1]──────────────── 内容表格 ────────────────[/h1]
-
-[table]
-[tr]
-[td][b]特性等级[/b][/td]
-[td][b]特性数量[/b][/td]
-[td][b]刷新率[/b][/td]
-[td][b]价格影响[/b][/td]
-[/tr]
-
-[tr]
-[td]劣等 (B)[/td]
-[td]
-38
-[/td]
-[td]15%[/td]
-[td]-30%[/td]
-[/tr]
-
-[tr]
-[td]普通 (N)[/td]
-[td]
-81
-[/td]
-[td]60%[/td]
-[td]无[/td]
-[/tr]
-
-[tr]
-[td]稀有 (R)[/td]
-[td]
-89
-[/td]
-[td]20%[/td]
-[td]+30%[/td]
-[/tr]
-
-[tr]
-[td]史诗 (SR)[/td]
-[td]
-65
-[/td]
-[td]10%[/td]
-[td]+60%[/td]
-[/tr]
-
-[tr]
-[td]传说 (SSR)[/td]
-[td]
-41
-[/td]
-[td]3%[/td]
-[td]+100%[/td]
-[/tr]
-
-[tr]
-[td]异常 (UR)[/td]
-[td]
-22
-[/td]
-[td]＜1%[/td]
-[td]+150%[/td]
-[/tr]
-[/table]
-
-目前共 300+ 个特性
-
-
-[h1]──────────────── 强度说明 ────────────────[/h1]
-
-通常来说单个特性的表现不会过于超模，除非你开局捏超人，很多相性特性组合起来有超模效果，但越强的特性通常角色的附加价值较高，但是出现几率也越小，算是一种软平衡。有部分特性因其有较强的负面效果都需要为其搭配一些玩法才能体现强度。整体游玩体验就是一整局不会看到太多红色特性（除非你很幸运），橙色为常规优质特性相对稀有，而紫色/蓝色基本是队伍的主流。因增加了人物价值，对于压财富比较困难，故此初期是比较负正义的[spoiler]加一些负面特性能显著降低人物价值。在二代中因为新的机制的加入所以强度会比原版要高[/spoiler]
-
-
-
-希望你游玩这个mod玩得开心，本mod依旧在制作中后续仍会添加新的特性，所以如果有任何建议和意见可以告诉我，反馈bug记得带上你的红字以及产生bug的情节，说的细致一些，否则我不知道如何复现。
-
-
-
-[h2]常见问题[/h2]
-
-Q:能不能删除移除xxx
-
-A：尽管我对此类问题已经回答过多次，但我还是想正式回复一下。（包括但不限于，移除科技，移除建筑，移除道具。移除联动，适配CE...）
-
-作为一个Mod作者，我一直认为，Mod本身就是一个开放、可选择的空间。每个玩家都拥有完全的自定义权利。我的角色，是尽可能提供丰富的内容；而如何规划、如何取舍，那是属于玩家自己的游戏自由。（这个mod在设计上初衷就是繁复的而不是简化的，所以我才在这个mod中试图去实现很多特性模组独有功能，并不断丰富其内容，这种繁复设计我已经在介绍以及各个平台阐述过多次，这本身就不是一个只包含特性的模组）
-
-其实，如果你真的很介意某个科技的存在，完全不需要我来动手——你有能力、也有权利自己做出调整。而且我向你保证，这件事远比你想象的要简单。我在mod文件夹中所有可供编辑的XML文件里都做了相当详尽的注释，从参数含义到修改建议，几乎把路都铺到你脚边了。想删科技、改数值、换图标，甚至把某个建筑的功能完全重写，都是你的自由。这本身就是mod的魅力所在：作者给的是素材，玩家搭的是积木。
-
-就拿"移除科技"这个例子来说，你只需要找到以下路径：
-3660313939\1.7\Defs\ResearchProjectDefs
-打开对应的XML文件，删除或注释掉你不想要的那个”ResearchProjectDef”节点，保存，进游戏，它就消失了。比等作者更新一个"精简版"要快得多，也更符合你自己的心意——毕竟只有你自己才知道什么最适合你的玩法。同时工坊也有ban选mod简化这个操作。
-
-
-
+[img]https://i.postimg.cc/ZRZZhw0B/Qing-Support-Bilingual.png[/img]
 	</description>
 </ModMetaData>

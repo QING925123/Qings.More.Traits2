@@ -14,13 +14,13 @@
     本脚本把「漏了哪些」做成可见的四张表。
 
     默认只警告，不阻断（符合项目「不要太严格」的约定）；
-    加 -Fail 才在「未定档」「未打标」存在时以退出码 1 结束，供 CI 或部署前置使用。
+    加 -Fail 才在存在未定档、未打标或内部特性配置错误时以退出码 1 结束，供 CI 或部署前置使用。
 
 .PARAMETER ModRoot
     MoreTraits\1.7 的路径。默认从脚本位置推导为 ..\MoreTraits\1.7。
 
 .PARAMETER Fail
-    存在「未定档」或「未打标」时返回退出码 1。
+    存在未定档、未打标或内部特性配置错误时返回退出码 1。
 
 .PARAMETER Detail
     完整列出「无心情线」的全部特性（默认只列前 15 个）。
@@ -67,7 +67,7 @@ function Get-DefNameFromEntry([string]$Entry) {
 
 # ---------- ① 收集全部 TraitDef ----------
 # 口径与项目里其它脚本一致：只看 1.7\Defs\TraitDefs 下的 .xml，不碰 1.6。
-$traitDefs = @{}          # defName -> 特性正文（用于检测 modExtensions）
+$traitDefs = [hashtable]::new([StringComparer]::Ordinal)  # 与游戏一样按 defName 精确区分大小写
 $abstractCount = 0
 $traitDir = Join-Path $ModRoot 'Defs\TraitDefs'
 if (-not (Test-Path -LiteralPath $traitDir)) {
@@ -79,29 +79,52 @@ Get-ChildItem -LiteralPath $traitDir -Recurse -Filter *.xml | ForEach-Object {
     # ModExtensions示例.xml 整份都是注释，跳过省点解析时间，也避免误伤。
     if ($_.Name -eq 'ModExtensions示例.xml') { return }
 
-    $text = Read-Utf8Text $_.FullName
-    foreach ($m in [regex]::Matches($text, '(?s)<TraitDef(\s[^>]*)?>(.*?)</TraitDef>')) {
-        $attr = $m.Groups[1].Value
-        $body = $m.Groups[2].Value
-
-        # 模板不参与登记统计（本项目目前 0 个，留个保险）
-        if ($attr -match 'Abstract\s*=\s*"true"') {
-            $script:abstractCount++
-            return
+    [xml]$doc = Read-Utf8Text $_.FullName
+    foreach ($def in $doc.SelectNodes('/Defs/TraitDef')) {
+        if ($def.GetAttribute('Abstract') -eq 'true') {
+            $abstractCount++
+            continue
         }
-
-        $dn = [regex]::Match($body, '<defName>([^<]+)</defName>')
-        if (-not $dn.Success) { return }
-
-        $name = $dn.Groups[1].Value.Trim()
-        if ($name) { $traitDefs[$name] = $body }
+        $dn = $def.SelectSingleNode('defName')
+        if ($null -ne $dn) { $traitDefs[$dn.InnerText.Trim()] = $def }
     }
 }
 
 $totalTraits = $traitDefs.Count
+if ($totalTraits -eq 0) { throw '未找到可审计的 TraitDef。' }
+
+# 测试项不定档，空白项仍要按档着色。两类都不得进入普通标签池。
+# 仅对当前扫描目录实际存在的精确名称扣减分母，不能按 QING_KB_ 前缀或展示名跳过。
+$special = Read-Utf8Text (Join-Path $PSScriptRoot 'TraitAudit\RegistryExemptions.json') | ConvertFrom-Json
+$rarityExempt = @()
+$tagExempt = @()
+$specialErrors = @()
+foreach ($entry in $special.PSObject.Properties) {
+    $name = $entry.Name
+    if (-not $traitDefs.ContainsKey($name)) { continue }
+    $def = $traitDefs[$name]
+    if ($entry.Value -ceq '测试') {
+        $rarityExempt += $name
+    } elseif ($entry.Value -ceq '空白') {
+        $ext = $def.SelectSingleNode('modExtensions/li[@Class="QING_Traits.TraitRaritySystem.TraitRarityExtension"]')
+        if ($null -eq $ext -or $ext.rarity -cne $name.Substring('QING_KB_'.Length) -or $ext.applyCommonality -ne 'false') {
+            $specialErrors += "$name 空白档位或 applyCommonality 配置有误"
+        }
+    } else { throw "未知的特性豁免类别：$name" }
+    $tagExempt += $name
+    if ($null -eq $def.SelectSingleNode('commonality[number(.)=0]')) {
+        $specialErrors += "$name 必须显式设置 commonality 为 0"
+    }
+    # 原版女性角色优先取非负的 commonalityFemale，可能绕过基础权重。
+    if ($null -ne $def.SelectSingleNode('commonalityFemale[number(.)>0]')) {
+        $specialErrors += "$name 不得设置正的 commonalityFemale"
+    }
+}
+$rarityTotal = $totalTraits - $rarityExempt.Count
+$tagTotal = $totalTraits - $tagExempt.Count
 
 # ---------- ② 稀有度：表 + 特性扩展 ----------
-$rarityFromTable = @{}     # defName -> 档位（只在表里出现）
+$rarityFromTable = [hashtable]::new([StringComparer]::Ordinal)     # defName -> 档位（只在表里出现）
 $rarityTableEntries = 0    # 表内全部条目（含原版特性）
 $rarityDeclaredTotal = $null
 $rarityDeclaredFileEntries = 0     # 「总计：N」所在文件里的实际条目数
@@ -113,14 +136,13 @@ if (Test-Path -LiteralPath $rarityDir) {
         $text = Read-Utf8Text $f.FullName
         $fileEntries = 0
 
-        foreach ($blk in [regex]::Matches($text, '(?s)<QING_Traits\.TraitRaritySystem\.TraitRarityListDef>(.*?)</QING_Traits\.TraitRaritySystem\.TraitRarityListDef>')) {
-            $b = $blk.Groups[1].Value
-            $rarity = [regex]::Match($b, '<rarity>([^<]+)</rarity>').Groups[1].Value.Trim()
-
-            foreach ($li in [regex]::Matches($b, '<li[^>]*>([^<]+)</li>')) {
+        [xml]$doc = $text
+        foreach ($blk in $doc.SelectNodes('/Defs/QING_Traits.TraitRaritySystem.TraitRarityListDef')) {
+            $rarity = $blk.rarity
+            foreach ($li in $blk.SelectNodes('traitDefNames/li')) {
                 $rarityTableEntries++
                 $fileEntries++
-                $n = Get-DefNameFromEntry $li.Groups[1].Value
+                $n = Get-DefNameFromEntry $li.InnerText
                 if ($n -and -not $rarityFromTable.ContainsKey($n)) {
                     $rarityFromTable[$n] = $rarity
                 }
@@ -150,7 +172,8 @@ $rarityMissing = @()        # 两边都没有
 $rarityDoubleWrite = @()    # 两边都有（表里那条永不生效）
 
 foreach ($name in $traitDefs.Keys) {
-    $hasExt = $traitDefs[$name] -match 'TraitRarityExtension'
+    if ($rarityExempt -ccontains $name) { continue }
+    $hasExt = $null -ne $traitDefs[$name].SelectSingleNode('modExtensions/li[@Class="QING_Traits.TraitRaritySystem.TraitRarityExtension"]/rarity[normalize-space()]')
     $hasTable = $rarityFromTable.ContainsKey($name)
 
     if ($hasExt) { $rarityFromExtension += $name }
@@ -159,26 +182,21 @@ foreach ($name in $traitDefs.Keys) {
 }
 $rarityMissing = @($rarityMissing | Sort-Object)
 $rarityDoubleWrite = @($rarityDoubleWrite | Sort-Object)
-$rarityCovered = $totalTraits - $rarityMissing.Count
+$rarityCovered = $rarityTotal - $rarityMissing.Count
 
 # ---------- ③ 标签：表 + 特性扩展 ----------
-$tagMembers = @{}          # defName -> 标签 defName 列表
+$tagMembers = [hashtable]::new([StringComparer]::Ordinal)          # defName -> 标签 defName 列表
 $tagDefNames = @()         # 所有标签 defName
 $tagFile = Join-Path $ModRoot 'Defs\TraitPool\Qing_TraitTagDefs.xml'
 
 if (Test-Path -LiteralPath $tagFile) {
-    $text = Read-Utf8Text $tagFile
-    foreach ($blk in [regex]::Matches($text, '(?s)<QING_Traits\.TraitPool\.QING_TraitTagDef>(.*?)</QING_Traits\.TraitPool\.QING_TraitTagDef>')) {
-        $b = $blk.Groups[1].Value
-        $tagName = [regex]::Match($b, '<defName>([^<]+)</defName>').Groups[1].Value.Trim()
+    [xml]$doc = Read-Utf8Text $tagFile
+    foreach ($blk in $doc.SelectNodes('/Defs/QING_Traits.TraitPool.QING_TraitTagDef')) {
+        $tagName = $blk.defName
         if (-not $tagName) { continue }
         $tagDefNames += $tagName
-
-        $listBlock = [regex]::Match($b, '(?s)<traitDefNames>(.*?)</traitDefNames>')
-        if (-not $listBlock.Success) { continue }
-
-        foreach ($li in [regex]::Matches($listBlock.Groups[1].Value, '<li[^>]*>([^<]+)</li>')) {
-            $n = Get-DefNameFromEntry $li.Groups[1].Value
+        foreach ($li in $blk.SelectNodes('traitDefNames/li')) {
+            $n = Get-DefNameFromEntry $li.InnerText
             if (-not $n) { continue }
             if (-not $tagMembers.ContainsKey($n)) {
                 $tagMembers[$n] = New-Object System.Collections.Generic.List[string]
@@ -196,7 +214,11 @@ $tagExtensionUsed = @()
 
 foreach ($name in $traitDefs.Keys) {
     $inTable = $tagMembers.ContainsKey($name)
-    $byExt = $traitDefs[$name] -match 'TraitPoolTagsExtension'
+    $byExt = $null -ne $traitDefs[$name].SelectSingleNode('modExtensions/li[contains(@Class,"TraitPoolTagsExtension")]')
+    if ($tagExempt -ccontains $name) {
+        if ($inTable -or $byExt) { $specialErrors += "$name 不应进入常规标签池" }
+        continue
+    }
     if ($byExt) { $tagExtensionUsed += $name }
 
     $cnt = 0
@@ -211,7 +233,7 @@ foreach ($name in $traitDefs.Keys) {
     else { $tagCountBuckets.More++ }
 }
 $tagMissing = @($tagMissing | Sort-Object)
-$tagCovered = $totalTraits - $tagMissing.Count
+$tagCovered = $tagTotal - $tagMissing.Count
 
 # ---------- ④ 心情线：ThoughtDef.requiredTraits + TraitMoodModifier ----------
 $moodByThought = @{}       # defName -> ThoughtDef defName
@@ -245,7 +267,7 @@ $moodByExtension = @()
 $moodMissing = @()
 foreach ($name in $traitDefs.Keys) {
     $hasThought = $moodByThought.ContainsKey($name)
-    $hasModifier = $traitDefs[$name] -match 'ModExtension_TraitMoodModifier'
+    $hasModifier = $null -ne $traitDefs[$name].SelectSingleNode('modExtensions/li[contains(@Class,"ModExtension_TraitMoodModifier")]')
     if ($hasModifier) { $moodByExtension += $name }
     if (-not $hasThought -and -not $hasModifier) { $moodMissing += $name }
 }
@@ -263,18 +285,27 @@ Write-Host ''
 Write-Host ("[TraitDef] {0} 个（跳过 Abstract 模板 {1} 个）" -f $totalTraits, $abstractCount)
 Write-Host ''
 
+Write-Host ("  免定档 {0} 个  {1}" -f $rarityExempt.Count, ($rarityExempt -join ', '))
+Write-Host ("  免打标 {0} 个  {1}" -f $tagExempt.Count, ($tagExempt -join ', '))
+foreach ($issue in $specialErrors) { Write-Host "  [!] $issue" -ForegroundColor Yellow }
+
+function Format-Coverage([int]$Covered, [int]$Total) {
+    if ($Total -eq 0) { return '无适用项' }
+    return "{0:P1}" -f ($Covered / [double]$Total)
+}
+
 # ① 稀有度
 Write-Host '--- ① 稀有度定档 ---'
 Write-Host ("  稀有度表 {0} 条（去重 {1} 个 defName，含原版特性补表），其中本 Mod 特性 {2} 个" -f `
         $rarityTableEntries, $rarityFromTable.Count, $rarityInTableForMod)
 Write-Host ("  另有 {0} 个特性用 TraitRarityExtension 直挂" -f $rarityFromExtension.Count)
-Write-Host ("  覆盖率 {0}/{1}（{2}）" -f $rarityCovered, $totalTraits, `
-        ("{0:P1}" -f ($rarityCovered / [double]$totalTraits)))
+Write-Host ("  覆盖率 {0}/{1}（{2}）" -f $rarityCovered, $rarityTotal, `
+        (Format-Coverage $rarityCovered $rarityTotal))
 if ($rarityMissing.Count -gt 0) {
     Write-Host ("  [!] 未定档 {0} 个（会落到全局默认档，通常是不着色的 N）:" -f $rarityMissing.Count) -ForegroundColor Yellow
     foreach ($n in $rarityMissing) { Write-Host "      $n" }
 } else {
-    Write-Host '  [OK] 全部已定档' -ForegroundColor Green
+    Write-Host '  [OK] 应定档项均已定档' -ForegroundColor Green
 }
 if ($rarityDoubleWrite.Count -gt 0) {
     Write-Host ("  [!] 双写 {0} 个（扩展优先，表里那条永不生效，建议删掉表里的一行）:" -f $rarityDoubleWrite.Count) -ForegroundColor Yellow
@@ -284,15 +315,15 @@ Write-Host ''
 
 # ② 标签
 Write-Host '--- ② 分类标签 ---'
-Write-Host ("  标签 Def {0} 个；覆盖率 {1}/{2}（{3}）" -f $tagDefNames.Count, $tagCovered, $totalTraits, `
-        ("{0:P1}" -f ($tagCovered / [double]$totalTraits)))
+Write-Host ("  标签 Def {0} 个；覆盖率 {1}/{2}（{3}）" -f $tagDefNames.Count, $tagCovered, $tagTotal, `
+        (Format-Coverage $tagCovered $tagTotal))
 Write-Host ("  每特性标签数: 0个={0}  1个={1}  2个={2}  3个={3}  4个及以上={4}" -f `
         $tagCountBuckets[0], $tagCountBuckets[1], $tagCountBuckets[2], $tagCountBuckets[3], $tagCountBuckets.More)
 if ($tagMissing.Count -gt 0) {
     Write-Host ("  [!] 未打标 {0} 个（会从所有标签池里消失，玩家筛不到）:" -f $tagMissing.Count) -ForegroundColor Yellow
     foreach ($n in $tagMissing) { Write-Host "      $n" }
 } else {
-    Write-Host '  [OK] 全部已打标' -ForegroundColor Green
+    Write-Host '  [OK] 应打标项均已打标' -ForegroundColor Green
 }
 if ($tagExtensionUsed.Count -gt 0) {
     Write-Host ("  [i] 用 TraitPoolTagsExtension 单独打标的特性 {0} 个（与表内归属叠加）" -f $tagExtensionUsed.Count)
@@ -337,14 +368,15 @@ Write-Host ''
 
 # ---------- 结论 ----------
 $hardIssues = 0
+if ($specialErrors.Count -gt 0) { $hardIssues++ }
 if ($rarityMissing.Count -gt 0) { $hardIssues++ }
 if ($tagMissing.Count -gt 0) { $hardIssues++ }
 
 Write-Host $line
 if ($hardIssues -eq 0) {
-    Write-Host ' 结论：定档与打标全部到位' -ForegroundColor Green
+    Write-Host ' 结论：定档、打标和内部特性检查通过' -ForegroundColor Green
 } else {
-    Write-Host (" 结论：{0} 项硬性缺失（未定档 / 未打标）" -f $hardIssues) -ForegroundColor Yellow
+    Write-Host (" 结论：{0} 类硬性问题（未定档 / 未打标 / 内部特性配置）" -f $hardIssues) -ForegroundColor Yellow
 }
 Write-Host ' 本脚本默认不阻断；加 -Fail 才会以退出码 1 结束。'
 Write-Host $line

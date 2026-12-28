@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>重力过敏</label>
-				<description>{PAWN_nameDef}曾经生活在轨道空间站上。长期的太空生活让{PAWN_pronoun}在地表时总是浑身不对劲。但一旦进入轨道，在微重力的拥抱中，{PAWN_possessive}身体便舒展开来，动作流畅得如同太空本身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」获得移动速度和效率加成&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾经生活在轨道空间站上。长期的太空生活让{PAWN_pronoun}在地表时总是浑身不对劲。但一旦进入轨道，在微重力的拥抱中，{PAWN_possessive}身体便舒展开来，动作流畅得如同太空本身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「逐星」移速+0.35，工作速度+15%。\n - 地表移速−0.3，工作速度−10%。&lt;/color&gt;</description>
 				<statOffsets>
 					<VacuumResistance MayRequire="Ludeon.RimWorld.Odyssey">0.1</VacuumResistance>
 					<!--真空抗性-->

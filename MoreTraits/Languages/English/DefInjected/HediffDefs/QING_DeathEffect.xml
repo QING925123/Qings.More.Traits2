@@ -35,19 +35,19 @@
 	<!-- EN: 尸爆鼠群 -->
 	<QING_Hediff_DivideHostileRats.label>Corpse-Burst Rat Swarm</QING_Hediff_DivideHostileRats.label>
 	<!-- EN: 死亡时会发生剧烈爆炸，造成半径为2.5范围伤害。 -->
-	<QING_Hediff_Martyrdom_HighExplosion.description>On death, a violent explosion deals damage in a 2.5-tile radius.</QING_Hediff_Martyrdom_HighExplosion.description>
+	<QING_Hediff_Martyrdom_HighExplosion.description>On death, a violent explosion deals damage in a 2.5-cell radius.</QING_Hediff_Martyrdom_HighExplosion.description>
 	<!-- EN: 殉爆：高爆 -->
 	<QING_Hediff_Martyrdom_HighExplosion.label>Martyrdom: High Explosive</QING_Hediff_Martyrdom_HighExplosion.label>
 	<!-- EN: 死亡时会发生毒性爆炸，造成半径为5范围低等级伤害并释放毒气。 -->
-	<QING_Hediff_Martyrdom_PoisonExplosion.description>On death, a toxic explosion deals low-tier damage in a 5-tile radius and releases poison gas.</QING_Hediff_Martyrdom_PoisonExplosion.description>
+	<QING_Hediff_Martyrdom_PoisonExplosion.description>On death, a toxic explosion deals low-tier damage in a 5-cell radius and releases poison gas.</QING_Hediff_Martyrdom_PoisonExplosion.description>
 	<!-- EN: 殉爆：毒爆 -->
 	<QING_Hediff_Martyrdom_PoisonExplosion.label>Martyrdom: Toxic</QING_Hediff_Martyrdom_PoisonExplosion.label>
 	<!-- EN: 宿主体内的寄生虫在宿主死亡后疯狂繁殖，从尸体中喷涌而出，形成一片致命的孢子云。死亡时，向半径为3.5的范围内角色传播肌肉寄生虫。 -->
-	<QING_Hediff_ParasiteOutbreak.description>The parasites inside the host breed wildly once the host dies, bursting out of the corpse in a lethal cloud of spores. On death, spreads muscle parasites to characters within a 3.5-tile radius.</QING_Hediff_ParasiteOutbreak.description>
+	<QING_Hediff_ParasiteOutbreak.description>The parasites inside the host breed wildly once the host dies, bursting out of the corpse in a lethal cloud of spores. On death, spreads muscle parasites to characters within a 3.5-cell radius.</QING_Hediff_ParasiteOutbreak.description>
 	<!-- EN: 寄生虫爆发 -->
 	<QING_Hediff_ParasiteOutbreak.label>Parasite Outbreak</QING_Hediff_ParasiteOutbreak.label>
 	<!-- EN: 死亡时会发生爆炸，造成半径为4.5的范围伤害。 -->
-	<XunBao.description>On death, an explosion deals damage in a 4.5-tile radius.</XunBao.description>
+	<XunBao.description>On death, an explosion deals damage in a 4.5-cell radius.</XunBao.description>
 	<!-- EN: 殉爆 -->
 	<XunBao.label>Martyrdom</XunBao.label>
 </LanguageData>

@@ -11,6 +11,8 @@ namespace QING_Traits.ConditionCheckers
     public class ConditionCheckContext
     {
         internal bool IncludeDetail { get; set; } = true;
+        // 只在本轮同一角色的多档规则间共享，不随 Clone 或下一轮绑定传递。
+        internal (int Tick, int Length, int Injuries, int Parts)? OldInjuries;
         private Pawn _pawn;
         private Room _room;
         private Map _map;
@@ -26,6 +28,7 @@ namespace QING_Traits.ConditionCheckers
             set
             {
                 _pawn = value;
+                OldInjuries = null;
                 _roomResolved = false;
                 _mapResolved = false;
             }

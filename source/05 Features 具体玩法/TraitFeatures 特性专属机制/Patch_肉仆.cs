@@ -1,180 +1,135 @@
-using HarmonyLib;
-using RimWorld;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using RimWorld;
 using Verse;
-using QING_Traits.CacheSystem;
 using QING_Traits.PatchSystem;
 
-namespace QING_Traits
+namespace QING_Traits;
+
+/// <summary>第一胎安置完毕、产妇死亡结果执行前生成双生子。分娩事件只走外层一次。</summary>
+[HarmonyPatch(typeof(PregnancyUtility), nameof(PregnancyUtility.ApplyBirthOutcome))]
+[QingPatchOwner("Trait")]
+internal static class Patch_肉仆双生妊娠
 {
-    /// <summary>
-    /// 肉仆双生妊娠补丁 - 肉仆特性的小人每次分娩时额外生成一个胎儿
-    /// 通过拦截PregnancyUtility.ApplyBirthOutcome方法，在分娩完成后触发第二次分娩
-    /// </summary>
-    [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
-    [QingPatchOwner("Trait")]
-    internal static class Patch_肉仆双生妊娠
+    // 只在首次需要双生时生成原版方法副本。副本不含外层补丁，因而无需跨存档的递归标记。
+    private static readonly Lazy<bool> TwinReady = new(PrepareTwin);
+
+    private static bool PrepareTwin()
     {
-        // 使用HashSet来跟踪正在处理的分娩者，避免递归和重复触发
-        // 使用Pawn的ThingID作为唯一标识
-        private static readonly HashSet<string> processingPawns = [];
-
-        #region ICacheManager 桥接实现
-
-        /// <summary>
-        /// ICacheManager 接口实现的嵌套类
-        /// 让分娩处理标记接入 CacheRegistry 的统一生命周期（读档 / 开新档时清空）
-        ///
-        /// 本集合的 Add / Remove 本身是配对的（finally 里移除），正常流程不会残留；
-        /// 接入统一清理是为了防住「极端情况下进程被中断、或 Remove 未执行」的兜底，
-        /// 并让所有静态状态在同一处被枚举与观测（设置面板可见）。
-        /// </summary>
-        private sealed class CacheManagerImpl : QingCacheManagerBase
+        try
         {
-            /// <summary>
-            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
-            /// </summary>
-            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
+            var original = AccessTools.Method(typeof(PregnancyUtility), nameof(PregnancyUtility.ApplyBirthOutcome));
+            Harmony.ReversePatch(original, new HarmonyMethod(typeof(Patch_肉仆双生妊娠), nameof(GenerateTwin)),
+                AccessTools.Method(typeof(Patch_肉仆双生妊娠), nameof(ChildOnly)));
+            return true;
+        }
+        catch (Exception ex)
+        {
+            LogUtil.Error($"肉仆双生初始化失败，保留原版单胎结算：{ex}");
+            return false;
+        }
+    }
 
-            public override string CacheName => "TwinsProcessingMark";
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static Thing GenerateTwin(RitualOutcomePossibility outcome, float quality, Precept_Ritual ritual,
+        List<GeneDef> genes, Pawn geneticMother, Thing birtherThing, Pawn father, Pawn doctor,
+        LordJob_Ritual lordJobRitual, RitualRoleAssignments assignments, bool preventLetter)
+        => throw new InvalidOperationException("双生子生成方法尚未初始化");
 
-            public override int ItemCount => processingPawns.Count;
+    private static bool FalseBranch(CodeInstruction op) =>
+        op.opcode == OpCodes.Brfalse || op.opcode == OpCodes.Brfalse_S;
 
-            /// <summary>
-            /// 作用域：GameState —— 标记的是本存档内正在分娩的 Pawn
-            /// </summary>
-            public override CacheScope Scope => CacheScope.GameState;
-
-            /// <summary>
-            /// 清理优先级：140 —— 纯处理标记
-            /// </summary>
-            public override int ClearPriority => 140;
-
-            /// <summary>
-            /// 状态存储型缓存：重入保护记号集合（防止同一母体被重复处理），没有命中率概念
-            /// </summary>
-            public override bool TracksStatistics => false;
-
-            public override void Clear()
-            {
-                ClearAll();
-            }
+    // 每个锚点必须唯一。副本中沿用原版的“无分娩者”跳转目标，保留后面的亲属、安置和命名逻辑。
+    // 用 pop 消耗原条件，再无条件跳转，不改共享的分娩者引用，也不额外消耗死亡判定随机数。
+    private static IEnumerable<CodeInstruction> ChildOnly(IEnumerable<CodeInstruction> instructions)
+    {
+        var code = instructions.ToList();
+        int FieldIndex(Type type, string name)
+        {
+            var field = AccessTools.Field(type, name);
+            return Enumerable.Range(0, code.Count).Single(i => code[i].LoadsField(field));
         }
 
-        #endregion
+        int risk = Enumerable.Range(0, code.Count).Single(i =>
+            code[i].operand is MethodInfo m && m.DeclaringType == typeof(PregnancyUtility)
+                && m.Name == "ChanceMomDiesDuringBirth");
+        int exhaustion = FieldIndex(typeof(HediffDefOf), nameof(HediffDefOf.PostpartumExhaustion));
+        int lactation = FieldIndex(typeof(HediffDefOf), nameof(HediffDefOf.Lactating));
+        int effect = FieldIndex(typeof(EffecterDefOf), nameof(EffecterDefOf.Birth));
 
-        /// <summary>
-        /// 清空分娩处理标记
-        ///
-        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
-        /// </summary>
-        public static void ClearAll()
+        void Skip(int start, int last, Func<CodeInstruction, bool> validTarget)
         {
-            processingPawns.Clear();
+            int branch = code.FindLastIndex(start - 1, FalseBranch);
+            if (branch < 0 || code[branch].operand is not Label target ||
+                !code.Skip(last + 1).Any(op => op.labels.Contains(target) && validTarget(op)))
+                throw new InvalidOperationException("原版分娩分支已变化");
+            code[branch].opcode = OpCodes.Pop;
+            code[branch].operand = null;
+            code.Insert(branch + 1, new CodeInstruction(OpCodes.Br, target));
         }
 
-        /// <summary>
-        /// 分娩后的处理 - 如果有肉仆特性，则生成额外胎儿
-        /// </summary>
-        /// <param name="outcome">分娩结果可能性</param>
-        /// <param name="quality">分娩质量</param>
-        /// <param name="ritual">仪式实例</param>
-        /// <param name="genes">基因列表</param>
-        /// <param name="geneticMother">基因母亲</param>
-        /// <param name="birtherThing">分娩者（可能是代孕母亲）</param>
-        /// <param name="father">父亲</param>
-        /// <param name="doctor">医生</param>
-        /// <param name="lordJobRitual">仪式任务</param>
-        /// <param name="assignments">角色分配</param>
-        [HarmonyPostfix]
-        public static void Postfix(
-            RitualOutcomePossibility outcome,
-            float quality,
-            Precept_Ritual ritual,
-            List<GeneDef> genes,
-            Pawn geneticMother,
-            Thing birtherThing,
-            Pawn father = null,
-            Pawn doctor = null,
-            LordJob_Ritual lordJobRitual = null,
-            RitualRoleAssignments assignments = null)
+        // 从后向前插入，避免前面的索引发生偏移。
+        if (!(effect < risk && risk < exhaustion && exhaustion < lactation))
+            throw new InvalidOperationException("原版分娩顺序已变化");
+        Skip(exhaustion, lactation, op => op.IsLdloc());
+        Skip(risk, risk, op => op.LoadsConstant(0));
+        Skip(effect, effect, op => op.operand is MethodInfo m && m.DeclaringType == typeof(Find)
+            && m.Name == "get_Storyteller");
+        return code;
+    }
+
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase __originalMethod)
+    {
+        var code = instructions.ToList();
+        // 只在唯一的产妇 Kill 条件前插入。保留栈底的死亡标记，辅助方法消耗新增参数并返回 void。
+        var kills = code.FindAll(op => op.operand is MethodInfo m && m.Name == nameof(Pawn.Kill));
+        var generators = code.FindAll(op => op.operand is MethodInfo m && m.DeclaringType == typeof(PawnGenerator)
+            && m.Name == nameof(PawnGenerator.GeneratePawn));
+        int kill = kills.Count == 1 ? code.IndexOf(kills[0]) : -1;
+        int generate = generators.Count == 1 ? code.IndexOf(generators[0]) : -1;
+        int branch = kill > 0 ? code.FindLastIndex(kill - 1, FalseBranch) : -1;
+        var parameters = __originalMethod.GetParameters();
+        var twinParameters = AccessTools.Method(typeof(Patch_肉仆双生妊娠), nameof(GenerateTwin)).GetParameters();
+        if (!parameters.Select(p => p.ParameterType).SequenceEqual(twinParameters.Select(p => p.ParameterType)) ||
+            generate < 0 || generate + 1 >= branch || kill + 1 >= code.Count ||
+            !code[generate + 1].IsStloc() || !code[branch - 1].IsLdloc() ||
+            code[branch].operand is not Label end || !code[kill + 1].labels.Contains(end))
         {
-            // 检查分娩者是否有效
-            if (birtherThing is not Pawn birther)
-                return;
+            LogUtil.Error("肉仆双生无法定位分娩结算，保留原版单胎。");
+            return code;
+        }
 
-            // 检查是否有肉仆特性 - 使用安全查找方式（肉仆特性依赖Biotech DLC）
-            if (birther?.story?.traits?.HasTrait(DefDatabase<TraitDef>.GetNamedSilentFail("QING_RP")) != true)
-                return;
+        var extra = new List<CodeInstruction> { CodeInstruction.LoadLocal(code[generate + 1].LocalIndex()) };
+        for (int i = 0; i < parameters.Length; i++) extra.Add(CodeInstruction.LoadArgument(i));
+        extra.Add(CodeInstruction.Call(typeof(Patch_肉仆双生妊娠), nameof(TryTwin)));
+        code.InsertRange(branch, extra);
+        return code;
+    }
 
-            // 获取分娩者的唯一标识
-            string pawnId = birther.ThingID;
+    private static void TryTwin(Pawn first, RitualOutcomePossibility outcome, float quality, Precept_Ritual ritual,
+        List<GeneDef> genes, Pawn geneticMother, Thing birtherThing, Pawn father, Pawn doctor,
+        LordJob_Ritual lordJobRitual, RitualRoleAssignments assignments, bool preventLetter)
+    {
+        if (outcome.positivityIndex < 0 || first is not { Dead: false } || birtherThing is not Pawn birther) return;
+        try
+        {
+            var trait = DefDatabase<TraitDef>.GetNamedSilentFail("QING_RP");
+            if (trait == null || birther.story?.traits?.HasTrait(trait) != true || !TwinReady.Value) return;
 
-            // 检查是否已经在处理中（防止递归和重复触发）
-            if (processingPawns.Contains(pawnId))
-            {
-                LogUtil.Message($"肉仆双生妊娠 - {birther.LabelShort} 已经在处理中，跳过");
-                return;
-            }
-
-            try
-            {
-                // 标记为处理中
-                processingPawns.Add(pawnId);
-
-                LogUtil.Message($"肉仆双生妊娠触发 - {birther.LabelShort} 正在生下额外的胎儿");
-
-                // 获取当前孩子数量，用于验证
-                int childCountBefore = geneticMother.relations.Children.Count();
-
-                // 直接执行第二次分娩（不使用延迟执行，避免时序问题）
-                // 再次调用ApplyBirthOutcome生成第二个孩子
-                //
-                // 【注意：递归会让同方法上的其他 Postfix 再执行一遍】
-                // 本方法所在的 ApplyBirthOutcome 还挂着两个 Postfix：
-                //   · Qing_TraitInheritance_Patch（特性遗传）→ 第二胎同样会遗传，属预期行为
-                //   · NodePatch_Birth（Birth 事件节点）→ 同一母体会被触发两次
-                // 第二个依赖 Qing_EventTriggerCenter 的冷却检查（EventTriggerCenter_事件触发中心.cs）
-                // 兜住第二次触发；若某事件节点的 cooldownTicks 配成 0 且无全局兜底，Birth 会双触发。
-                // 因此这里刻意不做额外去重：去重会把「冷却机制」变成「静默丢弃」，反而更难排查。
-                PregnancyUtility.ApplyBirthOutcome(
-                    outcome,
-                    quality,
-                    ritual,
-                    genes,
-                    geneticMother,
-                    birtherThing,
-                    father,
-                    doctor,
-                    lordJobRitual,
-                    assignments
-                );
-
-                // 验证第二个孩子是否成功生成
-                int childCountAfter = geneticMother.relations.Children.Count();
-                if (childCountAfter > childCountBefore)
-                {
-                    Pawn secondChild = geneticMother.relations.Children.LastOrDefault();
-                    if (secondChild != null)
-                    {
-                        LogUtil.Message($"肉仆双生妊娠成功 - 第二个孩子 {secondChild.LabelShort} 出生，母亲 {geneticMother.LabelShort} 现在有 {childCountAfter} 个孩子");
-                    }
-                }
-                else
-                {
-                    LogUtil.Warning($"肉仆双生妊娠 - 未能检测到第二个孩子出生");
-                }
-            }
-            catch (System.Exception ex)
-            {
-                LogUtil.Error($"肉仆双生妊娠处理出错: {ex}");
-            }
-            finally
-            {
-                // 移除处理标记
-                processingPawns.Remove(pawnId);
-            }
+            // 医生可能正在抱第一胎。第二胎走原版就地安置路径，保留代孕关系与世界角色通知限制。
+            var twin = GenerateTwin(outcome, quality, ritual, genes, geneticMother, birther, father, null,
+                lordJobRitual, assignments, preventLetter);
+            Qing_TraitInheritance_Patch.ApplyToNewborn(twin, geneticMother, father);
+        }
+        catch (Exception ex)
+        {
+            LogUtil.Error($"肉仆双生子生成异常，继续完成首胎结算：{ex}");
         }
     }
 }

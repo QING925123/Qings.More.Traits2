@@ -35,7 +35,7 @@ QING_AcidErosion.stages.2.label	Severe Acid Erosion
 QING_CloneDuration.description	This is a temporary clone that will perish after some time.
 QING_CloneDuration.label	Clone Present
 QING_CrystalShield.description	A temporary crystalline energy structure clings to the body's surface. This shield does not absorb damage the way conventional energy barriers do; its mechanism is this - when the bearer takes physical or energy damage, the shield releases stimulated crystallised particles directly into the wound, spending its own stored special energy to temporarily "freeze" and stabilise the injury, preventing tissue from breaking down further.\n\nWhen the shield's energy finally runs out, every temporarily crystallised wound releases a synchronised, directed burst of energy, triggering a controlled, high-intensity biological stimulus that drives the wound through basic tissue reconstruction and healing in an instant. The process is violent and enormously costly, and usually works only once.	HediffDefs\QING_OtherComps.xml
-QING_CrystalShield.label	Crystal Shield
+QING_CrystalShield.label	Crystal Shield	HediffDefs\QING_OtherComps.xml
 QING_InsightDetection.description	Keen insight that perceives the truth hidden beneath appearances.
 QING_InsightDetection.label	Insight
 QING_ProjectileReflection.description	A special energy field clinging to the body, capable of bouncing ordinary projectiles fired at the bearer back at the attacker. Reflected projectiles treat the original bearer as the shooter, with a configurable damage multiplier.

@@ -6,7 +6,6 @@
 	<QING_Bloodforge_Progress>Bloodforge Progress: {0}/{1}</QING_Bloodforge_Progress>
 	<QING_Bloodforge_NoWeapon>{0} has no primary weapon equipped</QING_Bloodforge_NoWeapon>
 	<QING_Bloodforge_CannotImprove>{0}'s weapon quality cannot be improved</QING_Bloodforge_CannotImprove>
-	<QING_Placeholder_PawnNameDef>Unknown Character</QING_Placeholder_PawnNameDef>
 	<QING_Bloodforge_MaxQuality>{0}'s weapon has already reached maximum quality ({1})</QING_Bloodforge_MaxQuality>
 	<QING_Bloodforge_Success>{0}'s {1} quality improved to {2} through bloodforge!</QING_Bloodforge_Success>
 	

@@ -29,6 +29,8 @@ namespace QING_Traits.PatchSystem
     [QingPatchOwner("Trait")]
     internal static class Patch_CLPT_PawnGetGizmos
     {
+        private static readonly CachedTexture SkillTransferIcon = new("UI/Commands/SkillTransfer");
+
         /// <summary>
         /// Pawn → 缓存的 Gizmo 条目（键为弱引用，Pawn 被回收后自动消失）
         /// </summary>
@@ -45,6 +47,10 @@ namespace QING_Traits.PatchSystem
 
             // 只给玩家自己操控的殖民者：敌人、野生动物、访客不该弹这个按钮
             if (!__instance.IsColonistPlayerControlled) return;
+
+            if (__instance.story?.traits?.HasTrait(StarDefs.QING_WXGX) == true ||
+                __instance.health.hediffSet.HasHediff(StarDefs.QING_StarAvatar))
+                __result = __result.Concat(StarWindow.Commands(__instance));
 
             if (!QING_CLPTTraitCache.Has(__instance)) return;
 
@@ -69,7 +75,7 @@ namespace QING_Traits.PatchSystem
         {
             Command_Action gizmo = new Command_Action
             {
-                icon = TexButton.Info,
+                icon = SkillTransferIcon.Texture,
                 action = delegate
                 {
                     if (pawn == null || pawn.Dead) return;

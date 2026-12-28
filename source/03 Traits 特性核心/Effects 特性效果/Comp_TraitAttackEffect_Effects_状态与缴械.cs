@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using QING_Traits.Utilities;
-using QING_Traits.CacheSystem;
 using RimWorld;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -20,7 +16,7 @@ namespace QING_Traits
         /// <param name="instigator">攻击者</param>
         /// <param name="config">效果配置</param>
         /// <returns>是否成功施加</returns>
-        private bool ApplyHediffEffect(Pawn target, Pawn instigator, HediffEffectConfig config)
+        private bool ApplyHediffEffect(Pawn target, Pawn instigator, HediffEffectConfig config, int effectIndex)
         {
             if (target == null || target.Dead)
             {
@@ -66,7 +62,7 @@ namespace QING_Traits
                     hediffDef.defName == "Burn" ||     // 特殊处理Burn
                     hediffDef.defName == "Frostbite")   // 特殊处理Frostbite
                 {
-                    bodyPart = this.GetRandomBodyPart(target);
+                    bodyPart = this.GetRandomBodyPart(target, effectIndex);
                 }
 
                 if (target.Dead)
@@ -98,7 +94,7 @@ namespace QING_Traits
         /// </summary>
         /// <param name="target">目标Pawn</param>
         /// <returns>随机选择的身体部位</returns>
-        private BodyPartRecord GetRandomBodyPart(Pawn target)
+        private BodyPartRecord GetRandomBodyPart(Pawn target, int effectIndex)
         {
             if (target == null || target.health == null || target.health.hediffSet == null)
             {
@@ -126,14 +122,14 @@ namespace QING_Traits
             }
 
             // 使用联机兼容的确定性随机数，确保联机同步
-            if (importantParts.Count > 0 && MPSafeRandom.Value(target, "ImportantPartSelect") < 0.7f)
+            if (importantParts.Count > 0 && MPSafeRandom.Value(target, "ImportantPartSelect", effectIndex) < 0.7f)
             {
                 // 联机兼容：替换 RandomElement（context 与上面的概率判定区分开，避免同 tick 同种子）
-                return MPSafeRandom.SelectFromList(importantParts, target, "ImportantPartPick");
+                return MPSafeRandom.SelectFromList(importantParts, target, "ImportantPartPick", effectIndex);
             }
 
             // 联机兼容：替换 RandomElement
-            return MPSafeRandom.SelectFromList(availableParts, target, "AvailablePartPick");
+            return MPSafeRandom.SelectFromList(availableParts, target, "AvailablePartPick", effectIndex);
         }
 
         /// <summary>

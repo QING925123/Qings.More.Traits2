@@ -87,6 +87,14 @@ public partial class GameComponent_HediffExtension
         if (fullCheckBatchDepth == 0) manager.FlushTraitChanges();
     }
 
+    internal void RefreshSilencedSource(Pawn pawn, TraitDef trait)
+    {
+        if (!runtimeInstancesIndex.TryGetValue(pawn, out var local)) return;
+        foreach (var instance in local)
+            if (instance.traitDef == trait)
+                instance.RefreshOwnedHediffCaches();
+    }
+
     private void QueueCheck(TraitHediffRuntimeInstance instance)
     {
         if (instance != null && queuedChecks.Add(instance))

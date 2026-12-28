@@ -11,11 +11,11 @@
 	<!-- EN: 激进思想 -->
 	<QING_JJSX.degreeDatas.0.label>Radical Ideology</QING_JJSX.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的舌尖时刻跳动着诡谲的论调，能将歪理编织成华丽的逻辑蛛网。当听众开始动摇怀疑时，那些精妙辞藻就会突然褪去，露出尖刻如刀锋的咒骂。\n\n‹color=#00FF00› - 「崩溃」针对性侮辱‹/color› -->
-	<QING_QTGL.degreeDatas.0.description>Sophistry dances on {PAWN_nameDef}'s tongue, weaving fallacies into ornate webs of logic. And when listeners begin to waver with doubt, the elegant rhetoric suddenly peels away to reveal curses sharp as blades.\n\n&lt;color=#00FF00&gt; - "Break" targeted insults&lt;/color&gt;</QING_QTGL.degreeDatas.0.description>
+	<QING_QTGL.degreeDatas.0.description>Sophistry dances on {PAWN_nameDef}'s tongue, weaving fallacies into ornate webs of logic. And when listeners begin to waver with doubt, the elegant rhetoric suddenly peels away to reveal curses sharp as blades.\n\n&lt;color=#00FF00&gt; - 「Mental break」 targeted insults&lt;/color&gt;</QING_QTGL.degreeDatas.0.description>
 	<!-- EN: 奇谈怪论 -->
 	<QING_QTGL.degreeDatas.0.label>Sophistry</QING_QTGL.degreeDatas.0.label>
-	<!-- EN: {PAWN_nameDef}每到一处殖民地，都感觉如芒在背。无论{PAWN_pronoun}参与什么活动或者聚会，都无法感到欣喜，且这种情绪会在殖民地中蔓延。\n\n‹color=#00FF00› - 「仪轨」降低所有人的心情‹/color› -->
-	<QING_RTJL.degreeDatas.0.description>Wherever {PAWN_nameDef} settles, {PAWN_pronoun} feels constantly on edge. No activity or gathering brings {PAWN_possessive} any joy, and this mood spreads through the colony.\n\n&lt;color=#00FF00&gt; - "Ritual" lowers everyone's mood&lt;/color&gt;</QING_RTJL.degreeDatas.0.description>
+	<!-- EN: {PAWN_nameDef}每到一处殖民地，都觉得如芒在背。仪式上，{PAWN_pronoun}总要偷偷瞧一眼旁人，生怕自己做错了什么。没过多久，连主持仪式的人也开始不安地四下张望。\n\n‹color=#00FF00› -  「仪轨」仪式参与者心情-6，持续2天。‹/color› -->
+	<QING_RTJL.degreeDatas.0.description>{PAWN_nameDef} feels out of place in every colony. During rituals, {PAWN_pronoun} keeps glancing around to see if anything has gone wrong. Before long, even the officiant is looking nervous.\n\n&lt;color=#00FF00&gt; - 「Ritual」 Participants suffer −6 mood for 2 days.&lt;/color&gt;</QING_RTJL.degreeDatas.0.description>
 	<!-- EN: 认同焦虑 -->
 	<QING_RTJL.degreeDatas.0.label>Belonging Anxiety</QING_RTJL.degreeDatas.0.label>
 	<!-- EN: {PAWN_nameDef}的焦虑在仪式中蔓延开来，让每个人都感到一丝莫名的不安。 -->

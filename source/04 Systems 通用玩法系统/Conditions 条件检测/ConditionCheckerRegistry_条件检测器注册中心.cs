@@ -119,7 +119,10 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public static IConditionChecker GetChecker(string checkerId)
         {
-            return allCheckers.TryGetValue(checkerId, out var checker) ? checker : null;
+            if (string.IsNullOrWhiteSpace(checkerId)) return null;
+            if (allCheckers.TryGetValue(checkerId, out var checker)) return checker;
+            return checkerId == "PawnBodyPart" && allCheckers.TryGetValue("PawnBodyPart_MissingBodyPart", out checker)
+                ? checker : null;
         }
 
         /// <summary>
@@ -156,7 +159,7 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         public static bool HasChecker(string checkerId)
         {
-            return allCheckers.ContainsKey(checkerId);
+            return GetChecker(checkerId) != null;
         }
 
         /// <summary>
@@ -332,6 +335,13 @@ namespace QING_Traits.ConditionCheckers
             // 从Def数据库加载检测器
             foreach (var def in DefDatabase<ConditionCheckerDef>.AllDefs)
             {
+                if (CheckerParameterFactory.Handles(def.checkerClass))
+                {
+                    def.checker = CheckerParameterFactory.Parse(def.checkerClass, def.checkerParameters, mixed: false);
+                    if (def.checker == null) continue;
+                    def.ConfigureChecker();
+                }
+                if (def.checker is PawnBodyPartChecker body && !body.Prepare()) continue;
                 if (def.checker != null)
                 {
                     Register(def.checker);
@@ -348,6 +358,11 @@ namespace QING_Traits.ConditionCheckers
         /// </summary>
         private static void RegisterBuiltInCheckers()
         {
+            // 指定 Hediff 模式必须由带参数的配置或独立 Def 创建。
+            foreach (var mode in Enum.GetValues<BodyPartCheckMode>())
+                if (mode != BodyPartCheckMode.HasSpecificHediffType)
+                    Register(new PawnBodyPartChecker { Mode = mode });
+
             // 时段检测器
             Register(new PawnTimeOfDayChecker());
 

@@ -7,12 +7,13 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
+from source_paths import CS, compiled_sources, unregistered_sources
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "特性机制审计"
 DATA = OUT / "Data"
 REPORT = OUT / "Reports"
 MOD = ROOT / "MoreTraits"
-CS = ROOT / "source"
 TOKEN = re.compile(r"\bQING_[A-Za-z0-9_]+\b")
 EXPECTED_ONCE = {
     ("QING_SJ", "QING_Hediff_SoulArmor"),       # 限次触发
@@ -55,29 +56,54 @@ def loc(path, line):
     return f"{rel(path)}:{line}"
 
 
+_AMOUNT = r"\d+(?:\.\d+)?%?"
+_DECREASE = re.compile(
+    r"\b(?:(?:move(?:ment)? speed|mood|consciousness) (?:falls|drops|decreases)"
+    r"|(?:reduces?|reducing) (?:move(?:ment)? speed|mood|consciousness)) by "
+    rf"(?P<amounts>{_AMOUNT}(?:(?:,\s*(?:and )?| and ){_AMOUNT})*)")
+
+
 def nums(s):
     # 只剥离标签，保留攻击范围等使用的比较符号。
     s = re.sub(r"</?[A-Za-z]+(?:=[^<>]*)?>|\{[^}]*\}", "", s).lower().replace("−", "-")
-    s = re.sub(r"\b(\d{1,2}):00\b", r"\1", s)
+    # 仅整点可省略分钟。保留 06:30 中的 30，不能与 6 点等同。
+    s = re.sub(r"(?<!\d)([01]?\d|2[0-3]):00(?!\d)", lambda m: str(int(m[1])), s)
     s = re.sub(r"(?<=\d)[~～–—-](?=\d)", " ", s)
+    # 英文降低动词只作用于紧随其后的数列，不影响后句或正向增益。
+    s = _DECREASE.sub(lambda m: re.sub(_AMOUNT, r"-\g<0>", m["amounts"]), s)
+    s = re.sub(r"\bper (?:non-animal )?kill\b", "per 1 kill", s)
+    s = re.sub(r"\b(?:gain|grants?) a stack\b", "gain 1 stack", s)
+    s = re.sub(r"(?<=各限)五(?=级)", "5", s)
     return sorted(re.findall(r"-?\d+(?:\.\d+)?%?", s))
 
 
+def probability_mismatch(text, configured):
+    """只对照命中条目的概率。伤害、严重度等百分比不能充当触发概率。"""
+    lines = text.replace("\\n", "\n").splitlines()
+    hit_lines = [line for line in lines if "「命中」" in line or "「hit」" in line.lower()]
+    body = "\n".join(hit_lines or lines)
+    rates = re.findall(r"(\d+(?:\.\d+)?)\s*[%％]\s*(?:的?\s*(?:概率|几率)|chance\b|probability\b)"
+                       r"|(?:概率|几率|\bchance|\bprobability)\s*(?:为|of|is|[:：])?\s*(\d+(?:\.\d+)?)\s*[%％]",
+                       body, re.I)
+    stated = {f"{float(left or right):g}%" for left, right in rates}
+    # 直接陈述可隐含必定触发，但明确写错的概率仍需报告。
+    missing = configured - stated - {"100%"}
+    extra = stated - configured
+    if missing or extra:
+        return f"配置 {sorted(configured)}，文案 {sorted(stated)}"
+
+
 def source_index():
-    project = CS / "QING_Traits.csproj"
-    included = {x.get("Include").replace("\\", "/") for x in ET.parse(project).iter("Compile")}
-    refs, types, omitted = defaultdict(list), defaultdict(list), []
-    for directory in sorted(CS.glob("[0-6]*")):
-        for path in sorted(directory.rglob("*.cs")):
-            if path.relative_to(CS).as_posix() not in included:
-                omitted.append(rel(path))
-                continue
-            for i, line in enumerate(read(path).splitlines(), 1):
-                code = line.split("//", 1)[0]
-                for key in set(TOKEN.findall(code)):
-                    refs[key].append(loc(path, i))
-                for key in re.findall(r"\b(?:class|struct|enum)\s+(\w+)", code):
-                    types[key].append(loc(path, i))
+    paths = compiled_sources(CS)
+    omitted = [rel(path) for path in unregistered_sources(CS, included=paths)]
+    refs, types = defaultdict(list), defaultdict(list)
+    for path in paths:
+        for i, line in enumerate(read(path).splitlines(), 1):
+            code = line.split("//", 1)[0]
+            for key in set(TOKEN.findall(code)):
+                refs[key].append(loc(path, i))
+            for key in re.findall(r"\b(?:class|struct|enum)\s+(\w+)", code):
+                types[key].append(loc(path, i))
     return refs, types, omitted
 
 
@@ -96,13 +122,25 @@ def definitions():
                 yield key, node, loc(path, clean.count("\n", 0, offset) + 1)
 
 
+def english_traits(mod):
+    entries = {}
+    for base in (mod, mod / "1.7"):
+        for path in sorted((base / "Languages/English/DefInjected/TraitDefs").rglob("*.xml")):
+            origin = path.relative_to(mod.parent).as_posix()
+            for node in ET.parse(path).getroot():
+                if node.tag in entries:
+                    raise ValueError(f"重复英文键 {node.tag}: {entries[node.tag][1]}, {origin}")
+                entries[node.tag] = (node.text or "", origin)
+    return entries
+
+
 def build():
+    # 与登记检查共用完整 defName，标签翻译和相似前缀都不影响分类。
+    special = json.loads(read(Path(__file__).with_name("RegistryExemptions.json")))
     refs, types, omitted = source_index()
-    en, tags, ranks, related, defs = {}, defaultdict(list), defaultdict(list), defaultdict(list), {}
+    tags, ranks, related, defs = defaultdict(list), defaultdict(list), defaultdict(list), {}
     duplicates, seen = [], set()
-    for path in sorted((MOD / "Languages/English/DefInjected/TraitDefs").rglob("*.xml")):
-        for x in ET.parse(path).getroot():
-            en[x.tag] = (x.text or "", rel(path))
+    en = english_traits(MOD)
     for key, node, where in definitions():
         if (node.tag, key) in seen:
             duplicates.append((key, where))
@@ -167,7 +205,7 @@ def build():
                 tags[key].extend(a.text for a in x.findall(".//li") if a.text)
         files.update(x.rsplit(":", 1)[0] for x in code)
         label = degrees[0]["label"] if degrees else key
-        category = "空白" if label.startswith("空白特性") else "测试" if label == "测试特性" else "普通审计范围"
+        category = special.get(key, "普通审计范围")
         traits[key] = dict(label=label, category=category, source=where, degrees=degrees,
                            requires=node.attrib, rarity=ranks[key], tags=tags[key], conflicts=conflicts,
                            extensions=[x.get("Class") for x in node.findall("modExtensions/li")],
@@ -209,16 +247,20 @@ def check(index):
     return out
 
 
-def xml_checks():
+def xml_checks(index=None):
+    if index is None:
+        index = build()
     names = {k for k,n,_ in definitions() if n.tag == "TraitDef"}
     providers = defaultdict(list)
     for key, node, where in definitions():
         if node.tag == "TraitDef":
-            desc = node.findtext("degreeDatas/li/description", "")
-            for x in node.findall(".//hediffEffects/li/chance"):
-                pct = f"{float(x.text)*100:g}%"
-                if "%" in desc and pct not in nums(desc):
-                    yield "TXT003", key, pct
+            rates = {f"{float(x.text)*100:g}%" for x in node.findall(".//hediffEffects/li/chance")}
+            if rates:
+                for i, degree in enumerate(index["traits"][key]["degrees"]):
+                    for field in ("description", "descriptionEN"):
+                        issue = probability_mismatch(degree[field], rates)
+                        if issue:
+                            yield "TXT003", key, f"degreeDatas.{i}.{field} {issue}"
             for x in node.findall(".//abilities/li"):
                 providers[x.text].append(key)
             for x in node.findall(".//hediffApplications/li"):
@@ -240,10 +282,19 @@ def xml_checks():
             yield "ABL002", name, ", ".join(owners)
 
 
-def scan(index, strict=False):
-    rows = sorted(set(check(index) + list(xml_checks())))
-    result = subprocess.run(["powershell", "-NoProfile", "-File", str(ROOT / "tools/Check-TraitRegistry.ps1")] + (["-Fail"] if strict else []),
+def scan_rows(index):
+    """纯计算入口。回归时不重新运行登记工具，也不覆盖审计报告。"""
+    return sorted(set(check(index) + list(xml_checks(index))))
+
+
+def run_registry(strict):
+    return subprocess.run(["powershell", "-NoProfile", "-File", str(ROOT / "tools/Check-TraitRegistry.ps1")] + (["-Fail"] if strict else []),
                             cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+
+
+def scan(index, strict=False):
+    rows = scan_rows(index)
+    result = run_registry(strict)
     raw = result.stdout
     try:
         registry = raw.decode("utf-8")

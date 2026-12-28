@@ -148,7 +148,7 @@ namespace QING_Traits
                 HediffComp_ProjectileReflection reflectionComp =
                     hediffs[i].TryGetComp<HediffComp_ProjectileReflection>();
 
-                if (reflectionComp != null)
+                if (reflectionComp != null && !TraitSilence.Suppresses(hediffs[i]))
                 {
                     comp = reflectionComp;
                     return true;

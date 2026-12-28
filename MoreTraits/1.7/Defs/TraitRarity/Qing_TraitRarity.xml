@@ -2,13 +2,14 @@
 <Defs>
 	<!-- 
 
-	总计：350
+	总计：356
 -->
 	<!--============================================================== UR 级别特性 ==============================================================-->
 	<QING_Traits.TraitRaritySystem.TraitRarityListDef>
 		<defName>QING_RarityList_UR</defName>
 		<rarity>UR</rarity>
 		<traitDefNames>
+			<li>QING_WXGX</li>
 			<li>QING_CFZN</li>
 			<li>QING_XGYX</li>
 			<li>QING_XGYY</li>
@@ -88,6 +89,8 @@
 		<defName>QING_RarityList_SR</defName>
 		<rarity>SR</rarity>
 		<traitDefNames>
+			<li>QING_JJLS</li>
+			<li>QING_AJ</li>
 			<li>QING_MQRC</li>
 			<li>QING_SYZY</li>
 			<li>QING_DQRZ</li>
@@ -166,6 +169,7 @@
 		<defName>QING_RarityList_R</defName>
 		<rarity>R</rarity>
 		<traitDefNames>
+			<li>QING_KXZ</li>
 			<li>QING_HYBM</li>
 			<li>QING_JJYYS</li>
 			<li>QING_XTPH</li>
@@ -263,6 +267,8 @@
 		<defName>QING_RarityList_N</defName>
 		<rarity>N</rarity>
 		<traitDefNames>
+			<li>QING_DHJ</li>
+			<li>QING_RMZS</li>
 			<li>QING_BGYX</li>
 			<li>QING_YRSY</li>
 			<li>QING_HLSY</li>

@@ -1,165 +1,121 @@
 using HarmonyLib;
 using RimWorld;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
 using Verse;
 using QING_Traits.PatchSystem;
 
 namespace QING_Traits
 {
-    /// <summary>
-    /// 特性遗传系统 - Harmony补丁
-    /// 拦截新生儿出生事件，根据设置从父母处遗传特性
-    /// </summary>
-    [HarmonyPatch(typeof(PregnancyUtility), "ApplyBirthOutcome")]
+    /// <summary>出生时按遗传父母选择定义和等级。每个婴儿单独创建实例，不转移来源和抑制标记。</summary>
+    [HarmonyPatch(typeof(PregnancyUtility), nameof(PregnancyUtility.ApplyBirthOutcome))]
     [QingPatchOwner("Trait")]
     internal static class Qing_TraitInheritance_Patch
     {
-        /// <summary>
-        /// 出生结果处理后的Postfix补丁
-        /// </summary>
-        private static void Postfix(Thing __result,
-            Pawn geneticMother, Pawn father = null)
+        private static void Postfix(Thing __result, Pawn geneticMother, Pawn father = null) =>
+            ApplyToNewborn(__result, geneticMother, father);
+
+        internal static void ApplyToNewborn(Thing result, Pawn geneticMother, Pawn father)
         {
-            // 检查特性遗传功能是否开启
-            if (!Qing_Mod.Settings.TraitInheritanceEnabled)
-                return;
+            var settings = Qing_Mod.Settings;
+            if (settings?.TraitInheritanceEnabled != true || result is not Pawn { Dead: false } baby ||
+                baby.story?.traits?.allTraits == null) return;
 
-            // 确保结果是有效的Pawn
-            if (__result is not Pawn baby)
-                return;
-
-            // 检查是否有至少一方父母信息
-            if (geneticMother == null && father == null)
-                return;
-
-            // 获取设置
-            int inheritanceCount = Qing_Mod.Settings.TraitInheritanceCount;
-            bool fromMother = Qing_Mod.Settings.TraitInheritanceFromMother;
-            bool fromFather = Qing_Mod.Settings.TraitInheritanceFromFather;
-            bool sharedAlways = Qing_Mod.Settings.TraitInheritanceSharedAlways;
-
-            // 如果父母都未启用，直接返回
-            if (!fromMother && !fromFather)
-                return;
-
-            // 收集可遗传的特性
-            List<Trait> traitsToInherit = [];
-            List<Trait> sharedTraits = []; // 父母共有的特性
-            List<Trait> nonSharedTraits = []; // 非共有特性（候选池）
-
-            // 获取父母特性列表（安全处理null）
-            List<Trait> motherTraits = (fromMother && geneticMother != null)
-                ? [.. geneticMother.story.traits.allTraits]
-                : [];
-
-            List<Trait> fatherTraits = (fromFather && father != null)
-                ? [.. father.story.traits.allTraits]
-                : [];
-
-            // 识别共有特性（双方都有）和非共有特性
-            if (geneticMother != null && father != null && fromMother && fromFather)
-            {
-                // 收集共有特性
-                foreach (Trait motherTrait in motherTraits)
-                {
-                    Trait fatherTrait = fatherTraits.FirstOrDefault(t => t.def == motherTrait.def);
-                    if (fatherTrait != null)
-                    {
-                        // 使用联机兼容的确定性随机数，确保联机同步
-                        sharedTraits.Add(MPSafeRandom.Value(baby, "TraitInherit") < 0.5f ? motherTrait : fatherTrait);
-                    }
-                    else
-                    {
-                        // 母亲独有特性
-                        if (!nonSharedTraits.Any(t => t.def == motherTrait.def))
-                        {
-                            nonSharedTraits.Add(motherTrait);
-                        }
-                    }
-                }
-
-                // 收集父亲独有特性
-                foreach (Trait fatherTrait in fatherTraits)
-                {
-                    if (!motherTraits.Any(t => t.def == fatherTrait.def) && !nonSharedTraits.Any(t => t.def == fatherTrait.def))
-                    {
-                        nonSharedTraits.Add(fatherTrait);
-                    }
-                }
-            }
-            else if (fromMother && geneticMother != null)
-            {
-                // 只有母亲，所有特性都是非共有
-                nonSharedTraits.AddRange(motherTraits);
-            }
-            else if (fromFather && father != null)
-            {
-                // 只有父亲，所有特性都是非共有
-                nonSharedTraits.AddRange(fatherTraits);
-            }
-
-            // 处理共有特性
-            if (sharedAlways && sharedTraits.Count > 0)
-            {
-                foreach (Trait sharedTrait in sharedTraits)
-                {
-                    if (!baby.story.traits.HasTrait(sharedTrait.def))
-                    {
-                        traitsToInherit.Add(sharedTrait);
-                    }
-                }
-            }
-
-            // 处理非共有特性：从候选池中选择inheritanceCount个
-            if (nonSharedTraits.Count > 0 && inheritanceCount > 0)
-            {
-                // 随机打乱候选池
-                List<Trait> shuffled = [.. nonSharedTraits.InRandomOrder()];
-                int selectedCount = 0;
-
-                // 选择不超过inheritanceCount个特性
-                foreach (Trait trait in shuffled)
-                {
-                    if (selectedCount >= inheritanceCount)
-                        break;
-
-                    if (!baby.story.traits.HasTrait(trait.def))
-                    {
-                        traitsToInherit.Add(trait);
-                        selectedCount++;
-                    }
-                }
-            }
-
-            // 应用所有遗传特性
-            ApplyTraitsToBaby(baby, traitsToInherit);
+            Inherit(baby, settings.TraitInheritanceFromMother ? geneticMother : null,
+                settings.TraitInheritanceFromFather ? father : null,
+                settings.TraitInheritanceSharedAlways, settings.TraitInheritanceCount);
         }
 
-        /// <summary>
-        /// 将特性应用到婴儿身上
-        /// </summary>
-        private static void ApplyTraitsToBaby(Pawn baby, List<Trait> traits)
+        private static Dictionary<TraitDef, int> Candidates(Pawn parent)
         {
-            if (traits == null || traits.Count == 0)
-                return;
-
-            foreach (Trait trait in traits)
+            Dictionary<TraitDef, int> result = [];
+            if (parent?.story?.traits?.allTraits is not { } traits) return result;
+            foreach (var trait in traits)
             {
-                try
+                // 基因由原版遗传。暂时被压制的特性也不作为当前的候选。
+                if (trait?.def == null || trait.sourceGene != null || trait.Suppressed ||
+                    TraitAvailability.IsInternal(trait.def) || TraitTransfer.Degree(trait.def, trait.Degree) == null) continue;
+                result.TryAdd(trait.def, trait.Degree);
+            }
+            return result;
+        }
+
+        internal static void Inherit(Pawn baby, Pawn mother, Pawn father, bool sharedAlways, int count)
+        {
+            if (mother == null && father == null) return;
+            var maternal = Candidates(mother);
+            var paternal = Candidates(father);
+            List<(TraitDef def, int degree)> pool = [];
+            int sharedIndex = 0;
+            foreach (var (def, degree) in maternal)
+            {
+                if (!paternal.Remove(def, out int otherDegree))
                 {
-                    // 检查婴儿是否已有此特性
-                    if (!baby.story.traits.HasTrait(trait.def))
-                    {
-                        // 添加特性
-                        baby.story.traits.GainTrait(trait);
-                    }
+                    pool.Add((def, degree));
+                    continue;
                 }
-                catch (System.Exception ex)
+                // 父方同名项已移除，关闭必得时共有特性也只占一个候选位置。
+                int selected = MPSafeRandom.Value(baby, "TraitInherit", sharedIndex++) < 0.5f ? degree : otherDegree;
+                if (sharedAlways) TryInherit(baby, def, selected);
+                else pool.Add((def, selected));
+            }
+            foreach (var (def, degree) in paternal) pool.Add((def, degree));
+
+            // 只为成功添加的项扣名额。每次检查包括刚刚授予的特性，避免池内互斥。
+            for (int i = 0; i < pool.Count && count > 0; i++)
+            {
+                int pick = MPSafeRandom.Range(i, pool.Count, baby, "TraitInheritPool", i);
+                (pool[i], pool[pick]) = (pool[pick], pool[i]);
+                if (TryInherit(baby, pool[i].def, pool[i].degree)) count--;
+            }
+        }
+
+        private static bool TryInherit(Pawn baby, TraitDef def, int degree)
+        {
+            try
+            {
+                return TraitTransfer.TryGain(baby, def, degree) != null;
+            }
+            catch (Exception ex)
+            {
+                LogUtil.Warning($"特性遗传失败 {def.defName} ({degree})：{ex}");
+                return false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// 原版会深读 Trait 并重设 pawn，但旧版遗传留下的跨角色基因引用仍会被交叉解析。
+    /// 在原版重建需求缓存之前断开外来引用，保留孩子已有的特性，不触发获得奖励。
+    /// </summary>
+    [HarmonyPatch(typeof(TraitSet), nameof(TraitSet.ExposeData))]
+    [QingPatchOwner("Trait")]
+    internal static class TraitOwnershipOnLoad
+    {
+        [HarmonyPrefix]
+        private static void Prefix(TraitSet __instance, Pawn ___pawn)
+        {
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && ___pawn != null && __instance.allTraits != null)
+                Repair(___pawn, __instance.allTraits);
+        }
+
+        internal static void Repair(Pawn owner, List<Trait> traits)
+        {
+            for (int i = 0; i < traits.Count; i++)
+            {
+                var t = traits[i];
+                if (t?.def == null) continue;
+                bool foreignSource = t.sourceGene?.pawn is { } source && source != owner;
+                bool foreignSuppressor = t.suppressedByGene?.pawn is { } suppressor && suppressor != owner;
+                if (t.pawn == owner && !foreignSource && !foreignSuppressor) continue;
+
+                traits[i] = new Trait(t.def, t.Degree, t.ScenForced)
                 {
-                    LogUtil.Warning($"特性遗传失败: {trait.def.defName} - {ex}");
-                }
+                    pawn = owner,
+                    sourceGene = foreignSource ? null : t.sourceGene,
+                    suppressedByGene = foreignSuppressor ? null : t.suppressedByGene,
+                    suppressedByTrait = t.suppressedByTrait
+                };
             }
         }
     }

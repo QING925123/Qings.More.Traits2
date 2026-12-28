@@ -525,7 +525,7 @@ namespace QING_Traits
         }
 
         /// <summary>护盾是否激活</summary>
-        public bool IsShieldActive => currentEnergy > 0f;
+        public bool IsShieldActive => currentEnergy > 0f && !TraitSilence.Suppresses(this);
         /// <summary>护盾是否处于冷却状态</summary>
         public bool IsShieldInCooldown => shieldBrokenTick > 0 && GenTicks.TicksGame < shieldBrokenTick + (Props?.BrokenCooldownTicks ?? 180);
         /// <summary>护盾值百分比</summary>
@@ -773,7 +773,9 @@ namespace QING_Traits
         /// <returns>是否成功吸收伤害</returns>
         public bool TryAbsorbDamage(DamageInfo _, ref float damageAmount)
         {
-            if (Props == null || !IsShieldActive || IsShieldInCooldown)
+            if (Props == null || !IsShieldActive || IsShieldInCooldown ||
+                !float.IsFinite(currentEnergy) || !float.IsFinite(damageAmount) || damageAmount <= 0f ||
+                !float.IsFinite(Props.damageAbsorbFactor) || Props.damageAbsorbFactor <= 0f)
             {
                 return false;
             }
@@ -910,66 +912,44 @@ namespace QING_Traits
     [QingPatchOwner("Shield")]
     internal static class ShieldDamagePatch
     {
-        static ShieldDamagePatch()
-        {
-            // 补丁注册由Qing_TraitsPatch统一处理
-        }
-
         /// <summary>
-        /// PreApplyDamage方法的前缀补丁：在应用伤害前尝试用护盾吸收
+        /// 每层 TryAbsorbDamage 已将参数改写为余额。只传递该余额，避免再减前一层的吸收量。
+        /// 先快照再处理，破盾奖励可能在受击过程中增删健康状态。
         /// </summary>
         [HarmonyPrefix]
-        public static bool PreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed)
+        public static void PreApplyDamagePrefix(Pawn __instance, ref DamageInfo dinfo, out bool __state)
         {
-            if (__instance == null)
+            __state = false;
+            float incoming = dinfo.Amount;
+            if (incoming <= 0f || !float.IsFinite(incoming) ||
+                __instance?.health?.hediffSet?.hediffs is not { } hediffs) return;
+
+            List<Hediff_Shield> shields = null;
+            foreach (var hediff in hediffs)
+                if (hediff is Hediff_Shield shield)
+                    (shields ??= []).Add(shield);
+            if (shields == null) return;
+            if (shields.Count > 1) shields.Sort(static (a, b) => b.Energy.CompareTo(a.Energy));
+
+            float remaining = incoming;
+            foreach (var shield in shields)
             {
-                return true;
+                float next = remaining;
+                if (!shield.TryAbsorbDamage(dinfo, ref next) || !float.IsFinite(next)) continue;
+                remaining = Math.Clamp(next, 0f, remaining);
+                if (remaining <= 0f) break;
             }
+            if (remaining >= incoming) return;
+            dinfo.SetAmount(remaining);
+            __state = remaining <= 0f;
+        }
 
-            // 查找所有护盾类型的Hediff
-            List<Hediff_Shield> shieldHediffs = [];
-            foreach (Hediff hediff in __instance.health.hediffSet.hediffs)
-            {
-                if (hediff is Hediff_Shield shieldHediff)
-                {
-                    shieldHediffs.Add(shieldHediff);
-                }
-            }
-
-            // 如果没有护盾，直接返回
-            if (shieldHediffs.Count == 0)
-            {
-                return true;
-            }
-
-            // 按护盾值从高到低排序
-            shieldHediffs.Sort((a, b) => b.Energy.CompareTo(a.Energy));
-
-            // 尝试用护盾吸收伤害
-            float remainingDamage = dinfo.Amount;
-
-            foreach (Hediff_Shield shield in shieldHediffs)
-            {
-                if (remainingDamage <= 0)
-                {
-                    break;
-                }
-
-                float damageToProcess = remainingDamage;
-                if (shield.TryAbsorbDamage(dinfo, ref damageToProcess))
-                {
-                    remainingDamage -= (dinfo.Amount - damageToProcess);
-                }
-            }
-
-            // 更新伤害值
-            if (remainingDamage < dinfo.Amount)
-            {
-                dinfo.SetAmount(remainingDamage);
-                absorbed = remainingDamage <= 0;
-            }
-
-            return true;
+        // 保留原版受击通知。原方法会重写 out absorbed，故在它返回后确认全吸收。
+        // 其他来源已判定吸收或重新产生了正伤害时，不覆盖其结果。
+        [HarmonyPostfix]
+        public static void PreApplyDamagePostfix(bool __state, ref DamageInfo dinfo, ref bool absorbed)
+        {
+            if (__state && dinfo.Amount <= 0f) absorbed = true;
         }
     }
 }

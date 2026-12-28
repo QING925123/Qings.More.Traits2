@@ -73,7 +73,7 @@
 	<ResearchProjectDef>
 		<defName>QING_TraitTech_T2</defName>
 		<label>特性扫描工程</label>
-		<description>当数据的采集与修饰达到一定规模后，一个更宏大的问题浮现：个体的特性并非孤立存在，而是以殖民地整体为载体的复杂系统中互相耦合。特性扫描工程正是为解决这一难题而生——它研究如何对殖民地全域进行高分辨率特性普查、个体间的特性共振检测以及群体特性拓扑的实时绘制。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n特性宏扫描站：能够依据殖民地特性总数量定期生产“高级数据记录”\n ▲ 解锁配方：\n拆解高级数据记录：通过拆解“高级数据记录”获取”特性修饰数据”&lt;/color&gt;</description>
+		<description>当数据的采集与修饰达到一定规模后，一个更宏大的问题浮现：个体的特性并非孤立存在，而是以殖民地整体为载体的复杂系统中互相耦合。特性扫描工程正是为解决这一难题而生——它研究如何对殖民地全域进行高分辨率特性普查、个体间的特性共振检测以及群体特性拓扑的实时绘制。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n特性宏扫描站：能够依据殖民地特性总数量定期生产“高级数据记录”\n备料柜：存放50堆特性材料，并使附近的特性工作台工作速度提高15%。\n ▲ 解锁配方：\n拆解高级数据记录：通过拆解“高级数据记录”获取”特性修饰数据”&lt;/color&gt;</description>
 		<baseCost>1500</baseCost>
 		<techLevel>Industrial</techLevel>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
@@ -245,7 +245,7 @@
 	<ResearchProjectDef>
 		<defName>QING_TraitTech_T6</defName>
 		<label>共鸣场发生器</label>
-		<description>神经接口技术实现了特性的“个人化穿戴”但问题依然存在：如果需要全殖民地的人都拥有同一个特性呢？共鸣场发生器给出了答案：广播。这座高耸的塔状建筑能够在整个殖民地范围内创建一个“特性共鸣场”。当一条装载了特性的神经接口被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。这是特性科技的终极形态：不是改变个人，而是改变集体。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n共鸣场发生器：可接入神经插槽使所有人获得被复刻的特性。&lt;/color&gt;</description>
+		<description>神经接口技术实现了特性的“个人化穿戴”但问题依然存在：如果需要全殖民地的人都拥有同一个特性呢？共鸣场发生器给出了答案：广播。这座高耸的塔状建筑能够在整个殖民地范围内创建一个“特性共鸣场”。当一条装载了特性的神经接口被放入发生器中时，设备会将特性广播到每一个殖民者的神经系统中。这是特性科技的终极形态：不是改变个人，而是改变集体。\n&lt;color=#00FF00&gt;\n ▲ 解锁建筑：\n共鸣场发生器：可接入神经插槽使所有人获得被复刻的特性。\n超频模块：通电时使相连发生器的换带冷却缩短1天，每台最多连接4个。&lt;/color&gt;</description>
 		<baseCost>4500</baseCost>
 		<techLevel>Archotech</techLevel>
 		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>

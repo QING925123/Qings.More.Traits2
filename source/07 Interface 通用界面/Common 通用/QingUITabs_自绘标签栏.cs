@@ -150,6 +150,7 @@ namespace QING_Traits
         // 栏标识
         // ═══════════════════════════════════════════════════════════
 
+        public const int BarIdVisuals = 2005;
         public const int BarIdMain = 2001;
         public const int BarIdEvents = 2002;
         public const int BarIdTraitPool = 2003;

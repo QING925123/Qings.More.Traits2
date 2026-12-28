@@ -72,6 +72,7 @@ namespace QING_Traits
 
             // 从预选的三个中，筛选出目标不冲突且没有的
             var validTraits = comp.Traits.Where(t =>
+                !TraitAvailability.IsInternal(t.def) &&
                 !targetPawn.story.traits.HasTrait(t.def) &&
                 !targetPawn.story.traits.allTraits.Any(existing => existing.def.ConflictsWith(t.def))
             ).ToList();

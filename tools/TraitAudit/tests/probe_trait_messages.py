@@ -1,10 +1,13 @@
 """隔离执行消息入口及 showOnce 逻辑，模拟队列出队时的角色状态。"""
 from pathlib import Path
+import sys
 import subprocess
 import tempfile
 
-root = Path(__file__).resolve().parents[3]
-source = next((root / "source").glob("1*/**/MessageSystem_*.cs")).read_text(encoding="utf-8")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from source_paths import read_source
+
+source = read_source("MessageSystem_*.cs")
 send = source[source.index("public bool CheckAndShowMessage"):source.index("/// <summary>保存游戏数据")]
 entries = source[source.index("public static void CheckTraitMessages"):source.index("/// <summary>\n    /// 角色编辑器兼容性补丁")]
 code = """

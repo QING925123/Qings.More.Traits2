@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Text.RegularExpressions;
 using UnityEngine;
 using Verse;
 
@@ -61,7 +59,7 @@ namespace QING_Traits
         // 颜色缓存
         private static readonly Dictionary<string, Color> colorCache = [];
 
-        // 点击链接回调
+        // 回调随 Scope 进入与退出，避免窗口关闭后继续截获其他面板的链接。
         private static Action<string> OnLinkClicked;
 
         /// <summary>

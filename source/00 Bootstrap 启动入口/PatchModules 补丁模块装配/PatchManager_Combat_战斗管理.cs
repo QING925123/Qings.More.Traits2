@@ -32,9 +32,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         // 注册近战攻击效果补丁
         RegisterMeleeAttackEffectPatch(harmony);
 
-        // 注册远程攻击效果补丁
-        RegisterRangedAttackEffectPatch(harmony);
-
         // 注册近战冷却倍率补丁
         RegisterMeleeCooldownFactorPatch(harmony);
 
@@ -126,7 +123,8 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
     {
         harmony.Patch(
             AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
-            prefix: new HarmonyMethod(typeof(DamageResult_Patch), nameof(DamageResult_Patch.Prefix))
+            prefix: new HarmonyMethod(typeof(DamageResult_Patch), nameof(DamageResult_Patch.Prefix)),
+            postfix: new HarmonyMethod(typeof(DamageResult_Patch), nameof(DamageResult_Patch.Postfix))
         );
     }
 
@@ -138,17 +136,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             harmony.Patch(
                 AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget"),
                 postfix: new HarmonyMethod(typeof(MeleeAttackDamage_Patch), nameof(MeleeAttackDamage_Patch.Postfix))
-            );
-        }
-
-        /// <summary>
-        /// 注册远程攻击效果补丁
-        /// </summary>
-        private static void RegisterRangedAttackEffectPatch(Harmony harmony)
-        {
-            harmony.Patch(
-                AccessTools.Method(typeof(Thing), nameof(Thing.TakeDamage)),
-                postfix: new HarmonyMethod(typeof(Thing_TakeDamage_Patch), nameof(Thing_TakeDamage_Patch.Postfix))
             );
         }
 
@@ -238,67 +225,6 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             }
         }
 
-    /// <summary>
-    /// 暴击追踪器：DamageResult_Patch.Prefix 记录暴击，Thing_TakeDamage_Patch.Postfix 消费。
-    ///
-    /// 为什么需要它：暴击判定发生在 Thing.TakeDamage 的 Prefix 阶段，此时伤害还没有真正结算，
-    /// 后续可能被护盾拦截或被子弹闪避打成 0。如果在 Prefix 直接弹浮字，就会出现
-    /// 「跳了暴击却没有造成任何伤害」的假象，反而误导玩家。
-    ///
-    /// 为什么用栈（LIFO）：Thing.TakeDamage 可能因爆炸、连锁伤害而嵌套调用，
-    /// 嵌套时 Postfix 是后进先出执行的，栈结构才能保证 Prefix / Postfix 正确配对。
-    /// </summary>
-    internal static class CriticalHitTracker
-    {
-        /// <summary>
-        /// 单次暴击记录
-        /// </summary>
-        private struct CritMark
-        {
-            /// <summary>被暴击的目标，用于配对校验</summary>
-            public Thing target;
-
-            /// <summary>暴击发起者</summary>
-            public Pawn caster;
-        }
-
-        /// <summary>
-        /// 暴击标记栈（RimWorld 伤害结算在主线程，无需加锁）
-        /// </summary>
-        private static readonly List<CritMark> marks = [];
-
-        /// <summary>
-        /// 压入一次暴击记录（在 Thing.TakeDamage 的 Prefix 中调用）
-        /// </summary>
-        public static void Push(Thing target, Pawn caster)
-        {
-            marks.Add(new CritMark { target = target, caster = caster });
-        }
-
-        /// <summary>
-        /// 弹出栈顶暴击记录，并校验目标是否匹配
-        /// 目标不匹配说明上一次 TakeDamage 异常中断、其 Postfix 未执行到，此时清空整栈防止错位。
-        /// </summary>
-        public static bool TryPop(Thing target)
-        {
-            if (marks.Count == 0)
-            {
-                return false;
-            }
-
-            CritMark top = marks[marks.Count - 1];
-
-            if (top.target != target)
-            {
-                marks.Clear();
-                return false;
-            }
-
-            marks.RemoveAt(marks.Count - 1);
-            return true;
-        }
-    }
-
         /// <summary>
         /// 补丁：远程暴击和子弹闪避功能
         ///
@@ -308,8 +234,10 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
         /// </summary>
         public static class DamageResult_Patch
         {
-            public static void Prefix(ref Thing __instance, ref DamageInfo dinfo)
+            public static void Prefix(Thing __instance, ref DamageInfo dinfo, out bool __state)
             {
+                // Harmony 为每次 TakeDamage 单独保存状态，嵌套伤害也各自配对。
+                __state = false;
                 // 性能优化：暴击与闪避都只对远程武器生效。
                 // 先把「是否远程武器」提到 GetStatValue 之前短路，近战/咬击/爆炸伤害不再白算两次属性
                 if (dinfo.Weapon == null || !dinfo.Weapon.IsRangedWeapon)
@@ -332,9 +260,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                             {
                                 dinfo.SetAmount(dinfo.Amount * 1.5f);
 
-                                // 记录本次暴击：此刻伤害尚未结算，护盾拦截/子弹闪避都可能把它归零，
-                                // 所以这里只压入标记，由 Thing_TakeDamage_Patch.Postfix 确认「确有伤害」后再弹提示
-                                CriticalHitTracker.Push(__instance, caster);
+                                __state = true;
                             }
                         }
                         catch (Exception ex)
@@ -367,44 +293,10 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                     }
                 }
             }
-        }
 
-        /// <summary>
-        /// 补丁：近战攻击效果（实际造成伤害时触发）
-        /// 修复：只有当攻击实际造成伤害时才施加状态，护盾拦截/闪避时不触发
-        /// </summary>
-        public static class MeleeAttackDamage_Patch
-        {
             [HarmonyPostfix]
-            public static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance, DamageWorker.DamageResult __result)
+            public static void Postfix(Thing __instance, DamageInfo dinfo, DamageWorker.DamageResult __result, bool __state)
             {
-                // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
-                if (__result == null || __result.totalDamageDealt <= 0f)
-                {
-                    return;
-                }
-
-                // 如果攻击成功且目标存在
-                if (__instance.CasterPawn != null && target.Thing is Pawn targetPawn)
-                {
-                    // 尝试触发攻击效果
-                    TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true, __result.totalDamageDealt);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 补丁：远程攻击效果（实际造成伤害时触发）
-        /// 修复：只有当攻击实际造成伤害时才施加状态，护盾拦截时不触发
-        /// </summary>
-        public static class Thing_TakeDamage_Patch
-        {
-            [HarmonyPostfix]
-            public static void Postfix(Thing __instance, DamageInfo dinfo, DamageWorker.DamageResult __result)
-            {
-                // 先消费暴击标记：必须放在所有 return 之前，否则标记会残留在栈里错位到下一次伤害
-                bool isCritical = CriticalHitTracker.TryPop(__instance);
-
                 // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
                 if (__result == null || __result.totalDamageDealt <= 0f)
                 {
@@ -412,7 +304,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 }
 
                 // 暴击视觉反馈：只有伤害确实落在目标身上才跳字，避免「跳了暴击却没伤害」
-                if (isCritical)
+                if (__state)
                 {
                     ShowCriticalHitMote(__instance, __result.totalDamageDealt);
                 }
@@ -464,6 +356,30 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 {
                     // 浮字只是表现层：绝不能因为特效异常而中断原版伤害流程
                     LogUtil.WarningOnce($"暴击提示浮字异常: {ex}", 694206);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 补丁：近战攻击效果（实际造成伤害时触发）
+        /// 修复：只有当攻击实际造成伤害时才施加状态，护盾拦截/闪避时不触发
+        /// </summary>
+        public static class MeleeAttackDamage_Patch
+        {
+            [HarmonyPostfix]
+            public static void Postfix(LocalTargetInfo target, Verb_MeleeAttackDamage __instance, DamageWorker.DamageResult __result)
+            {
+                // 如果没有实际造成伤害，不触发攻击效果（护盾拦截、闪避等情况）
+                if (__result == null || __result.totalDamageDealt <= 0f)
+                {
+                    return;
+                }
+
+                // 如果攻击成功且目标存在
+                if (__instance.CasterPawn != null && target.Thing is Pawn targetPawn)
+                {
+                    // 尝试触发攻击效果
+                    TryTriggerAttackEffect(__instance.CasterPawn, targetPawn, true, __result.totalDamageDealt);
                 }
             }
         }
@@ -533,6 +449,7 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
             Dictionary<TraitDef, CompProperties_TraitAttackEffect> effectMap = GetAttackEffectMap();
 
             // 遍历所有特性
+            int? attackSerial = null;
             foreach (global::RimWorld.Trait trait in instigator.story.traits.allTraits)
             {
                 if (trait == null || trait.Suppressed)
@@ -559,7 +476,8 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
                 // 尝试应用效果（单个特性的效果失败不影响其他特性）
                 try
                 {
-                    tempComp.TryApplyEffects(target, instigator, isMeleeAttack, damageAmount);
+                    tempComp.ApplyFromTrait(target, instigator, isMeleeAttack, damageAmount, traitDef.defName,
+                        attackSerial ??= AttackSequence.Next());
                 }
                 catch (Exception ex)
                 {
@@ -755,5 +673,19 @@ public class PatchManager_Combat_战斗管理 : IPatchModule
 
             return true; // 反弹失败，继续原版逻辑
         }
+    }
+}
+
+/// <summary>主攻击和角色近战面板共用此重载。附加伤害走 ExtraDamage，不重复加成。</summary>
+[HarmonyPatch(typeof(VerbProperties), nameof(VerbProperties.AdjustedArmorPenetration),
+    new[] { typeof(Verb), typeof(Pawn) })]
+[QingPatchOwner("Combat")]
+internal static class TitanPenetrationPatch
+{
+    [HarmonyPostfix]
+    internal static void Postfix(Verb ownerVerb, Pawn attacker, ref float __result)
+    {
+        if (ownerVerb?.IsMeleeAttack == true && attacker != null)
+            __result += HediffComp_TitanStrength.PenetrationBonus(attacker);
     }
 }

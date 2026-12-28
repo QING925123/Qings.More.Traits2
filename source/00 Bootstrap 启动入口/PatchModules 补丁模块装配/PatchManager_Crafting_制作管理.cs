@@ -44,16 +44,10 @@ namespace QING_Traits.PatchSystem.Crafting
 
         /// <summary>
         /// 匠师同盟品质提升核心逻辑
-        /// 当匠师同盟羁绊达到5级时，有5%几率提升制造和建造物品等级+1
+        /// 按羁绊提供的全局概率提升一级品质，制造和建造共用同一判定。
         /// </summary>
         public static class CraftsmanAlliance_QualityPatch
         {
-            // 羁绊 DefName 常量
-            internal const string BondDefName = "QING_CraftsmanAlliance";
-
-            // 品质提升几率常量
-            private const float QUALITY_IMPROVE_CHANCE = 0.05f;
-
             /// <summary>
             /// 尝试提升品质
             /// </summary>
@@ -71,7 +65,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 try
                 {
                     // 使用联机兼容的确定性随机数，确保联机同步
-                    if (MPSafeRandom.Value(worker, "CraftQualityImprove") < QUALITY_IMPROVE_CHANCE)
+                    if (MPSafeRandom.Value(worker, "CraftQualityImprove") < BondStageState.Global<BondEffect_Quality>())
                     {
                         QualityCategory currentQuality = compQuality.Quality;
 
@@ -146,7 +140,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 }
 
                 // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
-                if (!BondStageState.IsSeverityAtLeast(CraftsmanAlliance_QualityPatch.BondDefName, 1.0f))
+                if (BondStageState.Global<BondEffect_Quality>() <= 0f)
                 {
                     return;
                 }
@@ -257,7 +251,7 @@ namespace QING_Traits.PatchSystem.Crafting
                 }
 
                 // 检查是否有任何殖民者拥有匠师同盟状态且达到5级
-                if (!BondStageState.IsSeverityAtLeast(CraftsmanAlliance_QualityPatch.BondDefName, 1.0f))
+                if (BondStageState.Global<BondEffect_Quality>() <= 0f)
                 {
                     return;
                 }

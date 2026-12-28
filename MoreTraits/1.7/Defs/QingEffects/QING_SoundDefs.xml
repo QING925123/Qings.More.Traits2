@@ -23,7 +23,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/CrystalShield_Form</clipPath>
+            <clipPath>QING/Effects/CrystalShield_Form</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -44,7 +44,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/HolyGuidance_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/HolyGuidance_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -61,7 +61,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/HolyGuidance_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/HolyGuidance_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -78,7 +78,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Obsession_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Obsession_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>24~24</volumeRange>
@@ -95,7 +95,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Obsession_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Obsession_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>27~27</volumeRange>
@@ -112,7 +112,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/EMP_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/EMP_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -129,7 +129,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/EMP_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/EMP_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -150,7 +150,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/CraftTrial_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/CraftTrial_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -167,7 +167,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/CraftTrial_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/CraftTrial_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -184,7 +184,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/WildPrayer_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/WildPrayer_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>32~32</volumeRange>
@@ -201,7 +201,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/GeneStrip_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/GeneStrip_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -218,7 +218,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/GeneStrip_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/GeneStrip_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -235,7 +235,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Overclock_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Overclock_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -252,7 +252,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Overclock_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Overclock_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -269,7 +269,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Accelerate_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Accelerate_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -286,7 +286,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Accelerate_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Accelerate_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -307,7 +307,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SelfClone_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/SelfClone_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -324,7 +324,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SelfClone_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/SelfClone_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -341,7 +341,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/EatFast_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/EatFast_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -358,7 +358,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/EatFast_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/EatFast_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -375,7 +375,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritWood_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/SpiritWood_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -392,7 +392,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritWood_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/SpiritWood_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -409,7 +409,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritDive_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/SpiritDive_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -426,7 +426,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritDive_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/SpiritDive_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>42~42</volumeRange>
@@ -443,7 +443,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritSight_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/SpiritSight_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -460,7 +460,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/SpiritSight_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/SpiritSight_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -481,7 +481,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Calm_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Calm_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -498,7 +498,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Calm_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Calm_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -515,7 +515,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/MassRecall_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/MassRecall_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -532,7 +532,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/MassRecall_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/MassRecall_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>42~42</volumeRange>
@@ -549,7 +549,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Sacrifice_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Sacrifice_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -566,7 +566,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Sacrifice_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Sacrifice_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -583,7 +583,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/TimeAccel_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/TimeAccel_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -600,7 +600,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/TimeAccel_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/TimeAccel_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -617,7 +617,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PrimalTame_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/PrimalTame_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -634,7 +634,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PrimalTame_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/PrimalTame_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -655,7 +655,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Digital_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Digital_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -672,7 +672,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Digital_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Digital_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -689,7 +689,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Plasma_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Plasma_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -706,7 +706,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Plasma_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Plasma_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -723,7 +723,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PainGraft_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/PainGraft_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -740,7 +740,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PainGraft_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/PainGraft_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -757,7 +757,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PsychicIntervention_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/PsychicIntervention_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -774,7 +774,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/PsychicIntervention_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/PsychicIntervention_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>34~34</volumeRange>
@@ -791,7 +791,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Decay_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Decay_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -808,7 +808,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Decay_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Decay_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -829,7 +829,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/FatalLock_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/FatalLock_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -846,7 +846,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/FatalLock_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/FatalLock_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -863,7 +863,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Torture_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Torture_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -880,7 +880,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Torture_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Torture_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>
@@ -897,7 +897,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Caravan_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/Caravan_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -914,7 +914,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/Caravan_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/Caravan_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>36~36</volumeRange>
@@ -931,7 +931,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/BattleSpirit_Cast</clipPath>
+            <clipPath>QING/Abilities/Cast/BattleSpirit_Cast</clipPath>
           </li>
         </grains>
         <volumeRange>40~40</volumeRange>
@@ -948,7 +948,7 @@
       <li>
         <grains>
           <li Class="AudioGrain_Clip">
-            <clipPath>QING/BattleSpirit_Impact</clipPath>
+            <clipPath>QING/Abilities/Impact/BattleSpirit_Impact</clipPath>
           </li>
         </grains>
         <volumeRange>38~38</volumeRange>

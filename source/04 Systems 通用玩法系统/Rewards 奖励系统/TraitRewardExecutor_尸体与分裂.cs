@@ -166,6 +166,7 @@ namespace QING_Traits
 
             using var afterRise = PerfMonitor.Measure(PerfModule.RiseAfter);
             if (!success) return false;
+            QingDeathFxAPI.Play(parms.deathFx, pawn.Map, pawn.Position);
             PerfMonitor.Add(PerfCounter.RiseSuccess);
 
             // 附加奖励：额外基因（需 Biotech）
@@ -362,6 +363,8 @@ namespace QING_Traits
                 SpawnDivideChild(child, deadPawn, position, map, reward);
                 spawnedChildren.Add(child);
             }
+
+            if (spawnedChildren.Exists(child => child.Spawned)) QingDeathFxAPI.Play(reward.deathFx, map, position);
 
             // ③ 视觉：血肉爆浆（无 Anomaly 时降级为普通血污，绝不报错）
             if (reward.divideMeatSplatter)

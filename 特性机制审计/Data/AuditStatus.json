@@ -5,8 +5,8 @@
     "keys": [],
     "members": [],
     "locations": [
-      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_主框架.cs:240",
-      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs:72"
+      "source/03 Traits 特性核心/Runtime 运行时状态/TraitHediffRuntimeInstance_主框架.cs:240",
+      "source/03 Traits 特性核心/Runtime 运行时状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs:73"
     ],
     "dimensions": [
       "A03",
@@ -18,8 +18,8 @@
     "findings": [],
     "evidence": "E2",
     "files": [
-      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs",
-      "source/3 TraitSystem 特性系统/TraitState 特性状态/TraitHediffRuntimeInstance_主框架.cs"
+      "source/03 Traits 特性核心/Runtime 运行时状态/TraitHediffRuntimeInstance_Hediff移除与事件.cs",
+      "source/03 Traits 特性核心/Runtime 运行时状态/TraitHediffRuntimeInstance_主框架.cs"
     ],
     "baseline": "7bf0171f4c5a1d2fb592c7beb64f81ad8bc21e030b93f8fed1a2fe68a2f03164",
     "automated": false,
@@ -31,9 +31,9 @@
     "keys": [],
     "members": [],
     "locations": [
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:107",
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:252",
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:311"
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:107",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:250",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:309"
     ],
     "dimensions": [
       "A06",
@@ -46,7 +46,7 @@
     "findings": [],
     "evidence": "E2",
     "files": [
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs"
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs"
     ],
     "baseline": "9564cee498720fcd4f105dd782d49299737e19c65c30876957262de266d98091",
     "automated": false,
@@ -58,7 +58,7 @@
     "keys": [],
     "members": [],
     "locations": [
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:453"
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs:453"
     ],
     "dimensions": [
       "A03",
@@ -71,7 +71,7 @@
     "findings": [],
     "evidence": "E3",
     "files": [
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs",
       "tools/TraitAudit/tests/probe_bond.py"
     ],
     "baseline": "54f393baabf9aa3706f73b58639b0ae103565dd8e0e3b26276008adfbaab956f",
@@ -88,13 +88,13 @@
       "QING_CBSZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:500",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:489",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:390",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:372",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml:426",
       "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:802",
-      "source/3 TraitSystem 特性系统/ConditionCheckers 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs:308",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:115"
+      "source/04 Systems 通用玩法系统/Conditions 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs:308",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_动态触发器.cs:115"
     ],
     "dimensions": [
       "A03",
@@ -111,13 +111,13 @@
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs",
-      "source/3 TraitSystem 特性系统/ConditionCheckers 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtExtension_ObservedTraits_观察特性配置.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_动态触发器.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffWithDynamicTrigger_动态触发器包装器.cs",
+      "source/04 Systems 通用玩法系统/Conditions 条件检测/BuiltinCheckers 内置检测器/PawnApparelChecker_服装状态检测器.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/03 Traits 特性核心/Thoughts 思想规则/ThoughtExtension_ObservedTraits_观察特性配置.cs",
+      "source/03 Traits 特性核心/Thoughts 思想规则/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
     ],
     "baseline": "3f02565676c82da60d6768aaeb504c5dc00c684ee6647f4ab848c3c3bd7b431b",
     "automated": false,
@@ -133,16 +133,16 @@
       "QING_SJLZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1699",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1711",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:1015",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:983",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:999",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalExtended.xml:172",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Default.xml:1031",
       "MoreTraits/1.7/Defs/HediffDefs/QING_DynamicTrigger.xml:577",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:1124",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs:127",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs:29"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_Single_单项条件判定.cs:256",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_动态触发器.cs:124",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffWithDynamicTrigger_动态触发器包装器.cs:29"
     ],
     "dimensions": [
       "A03",
@@ -159,11 +159,12 @@
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalExtended.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DynamicTrigger_动态触发器.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/HediffWithDynamicTrigger_动态触发器包装器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SeasonSensitive_季节感知.cs"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffCompProperties_DynamicTrigger_动态触发器属性.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_动态触发器.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffWithDynamicTrigger_动态触发器包装器.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Thoughts 特性心情/ThoughtWorker_SeasonSensitive_季节感知.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DynamicTrigger_Single_单项条件判定.cs"
     ],
     "baseline": "fae9c6b79cc960b3f234e4ae2551c835267e43643fe6a19c7b7bee081728f161",
     "automated": false,
@@ -179,12 +180,12 @@
       "QING_LEMJ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1115",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1098",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Memory.xml:795",
       "MoreTraits/1.7/Defs/HediffDefs/QING_LevelStack.xml:239",
-      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:139",
-      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:180",
-      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs:234"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:139",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:180",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs:234"
     ],
     "dimensions": [
       "A03",
@@ -200,9 +201,9 @@
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Memory.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/Hediffs 健康状态/Hediff_Level_可堆叠层级健康状态.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/TraitImpl 特性实现/Trait_老而弥坚.cs"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Levels 层级/Hediff_Level_可堆叠层级健康状态.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Trait_老而弥坚.cs"
     ],
     "baseline": "b7def1891b7fcfa8942141341d6481dfed75442a3fa4a18756dcfd32cc83fdf1",
     "automated": false,
@@ -218,12 +219,12 @@
       "QING_GJXJ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1320",
-      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1501",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1313",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1334",
       "MoreTraits/1.7/Defs/HediffDefs/Hediffs.xml:609",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:204",
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs:311"
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:191",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs:309"
     ],
     "dimensions": [
       "A01",
@@ -243,11 +244,11 @@
       "MoreTraits/1.7/Defs/QingEffects/QING_SoundDefs.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
-      "source/1 Utils 工具/Numeric 数值/TraitAbilityUtility_特性能力工具.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs"
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/TraitAbilityUtility_特性能力工具.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/04 Systems 通用玩法系统/VisualEffects 视觉特效/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs"
     ],
     "baseline": "caaf1107b7b79b4708d3bcf06e9d1f15f6b3da1be3d12b554dfc84e716e9edd0",
     "automated": false,
@@ -263,13 +264,13 @@
       "QING_KZS"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1546",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1535",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalStatus.xml:180",
-      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1988",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1748",
       "MoreTraits/1.7/Defs/HediffDefs/QING_LimitDamage.xml:258",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:367",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageLimiter_限伤系统.cs:223"
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:268",
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs:367",
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffComp_DamageLimiter_限伤系统.cs:223"
     ],
     "dimensions": [
       "A04",
@@ -289,12 +290,12 @@
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalStatus.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DamageLimiter_限伤系统.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageLimiter_限伤系统.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_Hediff_状态效果.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_MentalBreak_精神崩溃.cs"
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffCompProperties_DamageLimiter_限伤系统.cs",
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffComp_DamageLimiter_限伤系统.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/04 Systems 通用玩法系统/VisualEffects 视觉特效/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_Hediff_状态效果.cs",
+      "source/06 Content 游戏内容/Abilities 技能/AbilityExtension_MentalBreak_精神崩溃.cs"
     ],
     "baseline": "298cfcd6a0665cb9c733bdc4a2b1898ead0d1fa678c90eff967792dad325e989",
     "automated": false,
@@ -310,12 +311,12 @@
       "QING_HLZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1690",
-      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:2135",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_BoltStrike_落雷扩展.cs:83",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:64",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:124",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:272"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1679",
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:1876",
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/AbilityExtension_BoltStrike_落雷扩展.cs:83",
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:64",
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:124",
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/GameComponent_QINGBoltStrikeManager_落雷排程器.cs:272"
     ],
     "dimensions": [
       "A03",
@@ -332,9 +333,9 @@
       "MoreTraits/1.7/Defs/QingEffects/QING_EffecterDefs.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGBoltStrikeManager_落雷排程器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_BoltStrike_落雷扩展.cs"
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/GameComponent_QINGBoltStrikeManager_落雷排程器.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/06 Content 游戏内容/Abilities 技能/BoltStrike 落雷/AbilityExtension_BoltStrike_落雷扩展.cs"
     ],
     "baseline": "3de23ba2f04e4366764b8ecf83837fc5c75c601f7afb9f5b4a5571a7886b52d5",
     "automated": false,
@@ -350,12 +351,12 @@
       "QING_JXZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1457",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:310",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:332",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:585",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:536"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1441",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:301",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs:311",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs:334",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_Filters_攻击过滤与免疫.cs:18",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:453"
     ],
     "dimensions": [
       "A02",
@@ -370,9 +371,10 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAttackEffect_特性攻击效果.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_Filters_攻击过滤与免疫.cs"
     ],
     "baseline": "700f954af6d56fee76ba814ad1a81b42f86cf9ddd2f9daaaccfbb26da4050795",
     "automated": false,
@@ -388,11 +390,11 @@
       "QING_JXDS"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:906",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:350",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:988",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:1018"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:889",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:301",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs:352",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_Effects_状态与缴械.cs:179",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_Effects_状态与缴械.cs:209"
     ],
     "dimensions": [
       "A02",
@@ -407,9 +409,10 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAttackEffect_特性攻击效果.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_Effects_状态与缴械.cs"
     ],
     "baseline": "f51dbbf201c12675ec06b15a6eab0dd9a7a55610fd19797217ba4020f94a54c6",
     "automated": false,
@@ -425,11 +428,11 @@
       "QING_XWZJ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:820",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:803",
       "MoreTraits/1.7/Defs/HediffDefs/QING_DamageTrigger.xml:137",
       "MoreTraits/1.7/Defs/HediffDefs/QING_SimpleHealing.xml:66",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs:22",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs:45"
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffComp_DamageTrigger_伤害触发器.cs:22",
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffComp_DamageTrigger_伤害触发器.cs:45"
     ],
     "dimensions": [
       "A03",
@@ -446,10 +449,10 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_SimpleHealing.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DamageTrigger_伤害触发器.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_SimpleHealing_医疗组件.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DamageTrigger_伤害触发器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffCompProperties_DamageTrigger_伤害触发器.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Effects 状态组件/HediffCompProperties_SimpleHealing_医疗组件.cs",
+      "source/04 Systems 通用玩法系统/Damage 伤害系统/HediffComp_DamageTrigger_伤害触发器.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "55321dcae1f9dd02bc87f3cb09be214d58e86f77a55cde4431accc44ab58e67f",
     "automated": false,
@@ -465,11 +468,11 @@
       "QING_XDZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1372",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1365",
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:183",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs:115",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:640",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:694"
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffCompProperties_Shield_护盾系统.cs:115",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs:640",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs:693"
     ],
     "dimensions": [
       "A04",
@@ -484,9 +487,9 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffCompProperties_Shield_护盾系统.cs",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "71aa702647047668acfba1e006852dc24afc330e1c73d983b3c1349bf3b45c63",
     "automated": false,
@@ -502,11 +505,11 @@
       "QING_DHLC"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:725",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:710",
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:227",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs:115",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:510",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:659"
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffCompProperties_Shield_护盾系统.cs:115",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs:513",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs:658"
     ],
     "dimensions": [
       "A02",
@@ -522,10 +525,10 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/CompProperties_PsychicRegen_精神力恢复.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Effects 状态组件/CompProperties_PsychicRegen_精神力恢复.cs",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffCompProperties_Shield_护盾系统.cs",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "4088742a86e681b7c0d66ff726c9d3164bd3f62d02007b48169add97ae46c6a2",
     "automated": false,
@@ -541,10 +544,10 @@
       "QING_LY"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:757",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:85",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:96",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs:105"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:735",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Thoughts 特性心情/ThoughtWorker_Reiatsu_灵压.cs:85",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Thoughts 特性心情/ThoughtWorker_Reiatsu_灵压.cs:96",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Thoughts 特性心情/ThoughtWorker_Reiatsu_灵压.cs:105"
     ],
     "dimensions": [
       "A03",
@@ -559,8 +562,8 @@
       "MoreTraits/1.7/Defs/QuestScriptDefs/Qing_GuardTeams.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitMessage_特性消息.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_Reiatsu_灵压.cs"
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitMessage_特性消息.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/Thoughts 特性心情/ThoughtWorker_Reiatsu_灵压.cs"
     ],
     "baseline": "897b38e6aa27972d4e2e07633e2d1fc0ff20fd256f3edf38c58c89bee9cff404",
     "automated": false,
@@ -576,12 +579,12 @@
       "QING_JC"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1953",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1965",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml:40",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml:17",
-      "source/1 Utils 工具/Common 通用/EnmityUtility_记仇工具.cs:34",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs:48",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs:310"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/记仇/EnmityUtility_记仇工具.cs:34",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/记仇/Patch_记仇_恩怨系统.cs:48",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/记仇/Patch_记仇_恩怨系统.cs:310"
     ],
     "dimensions": [
       "A02",
@@ -596,10 +599,10 @@
     "files": [
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_Enmity.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml",
-      "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_Enmity.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_记仇_恩怨系统.cs",
-      "source/1 Utils 工具/Common 通用/EnmityUtility_记仇工具.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_OpinionSocial_按好感社交看法.cs"
+      "MoreTraits/1.7/Languages/English/DefInjected/TraitDefs/Qing_Traits_Enmity.xml",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/记仇/Patch_记仇_恩怨系统.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/记仇/EnmityUtility_记仇工具.cs",
+      "source/03 Traits 特性核心/Thoughts 思想规则/ThoughtWorker_OpinionSocial_按好感社交看法.cs"
     ],
     "baseline": "85ee9c9980a1dd8cda4cb50b30183b1628e0daff3d79308094f0fe7f11867369",
     "automated": false,
@@ -615,10 +618,10 @@
       "QING_QXFZ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:435",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:179",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:250",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs:313"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:436",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/情绪辐振/GameComponent_QXFZManager_情绪辐振管理器.cs:179",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/情绪辐振/GameComponent_QXFZManager_情绪辐振管理器.cs:250",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/情绪辐振/GameComponent_QXFZManager_情绪辐振管理器.cs:313"
     ],
     "dimensions": [
       "A03",
@@ -633,9 +636,9 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QXFZManager_情绪辐振管理器.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_QXFZ_情绪辐振.cs",
-      "source/3 TraitSystem 特性系统/TraitManager_特性管理工具.cs"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/情绪辐振/GameComponent_QXFZManager_情绪辐振管理器.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/情绪辐振/ThoughtWorker_QXFZ_情绪辐振.cs",
+      "source/03 Traits 特性核心/Lifecycle 增减与转移/TraitManager_特性管理工具.cs"
     ],
     "baseline": "023be4b3464500fe4926473ee1f6415a629fcf86f05dca5bcfac0cfeab8c971d",
     "automated": false,
@@ -651,10 +654,10 @@
       "QING_YQ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1288",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:29",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:128",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs:160"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1274",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/元气/GameComponent_YQ_元气管理器.cs:29",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/元气/GameComponent_YQ_元气管理器.cs:128",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/元气/GameComponent_YQ_元气管理器.cs:159"
     ],
     "dimensions": [
       "A02",
@@ -668,8 +671,8 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_YQ_元气管理器.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_YQ_VitalityOpinion_元气看法.cs"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/元气/GameComponent_YQ_元气管理器.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/元气/ThoughtWorker_YQ_VitalityOpinion_元气看法.cs"
     ],
     "baseline": "f612d24f992bf43806aeb0d97e42745857947065574c1ed51fd63451c297447c",
     "automated": false,
@@ -689,15 +692,15 @@
       "QING_DGTJF_NM"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:81",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:419",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:471",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:330",
-      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:152",
-      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:103",
-      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:52",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:16",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs:421",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs:473",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs:322",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:122",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:83",
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:42",
       "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:4",
-      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:204"
+      "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml:164"
     ],
     "dimensions": [
       "A03",
@@ -713,10 +716,10 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Royalty/N.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Royalty/N.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "db7470fd9bd100d3bc2c3a451fa08b59e92ccdb53e5a6f3543e89000741022de",
     "automated": false,
@@ -736,12 +739,12 @@
       "QING_WWTX"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:196",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:453",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:330",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:369",
-      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:82",
-      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:40",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:84",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs:453",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs:322",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs:353",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:70",
+      "MoreTraits/1.7/Defs/TraitDefs/Biotech/R.xml:38",
       "MoreTraits/1.7/Defs/TraitDefs/Biotech/SR.xml:4",
       "MoreTraits/1.7/Defs/TraitDefs/Biotech/SSR.xml:4",
       "MoreTraits/1.7/Defs/TraitDefs/Biotech/UR.xml:40"
@@ -766,13 +769,13 @@
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Biotech/UR.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_机械师网络羁绊.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/TraitsDefOf_特性定义常量.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/Patch_机械师网络羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/03 Traits 特性核心/Definitions 基础定义/TraitsDefOf_特性定义常量.cs",
       "tools/TraitAudit/tests/probe_bond.py"
     ],
     "baseline": "a478091f461115114ee86bd8a2b9bfd10fb69ad53fb86ef60923581df9b5b746",
@@ -789,11 +792,11 @@
       "QING_QHFB"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:374",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:319",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs:395",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs:432",
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:617"
+      "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml:190",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs:311",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs:353",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs:432",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:605"
     ],
     "dimensions": [
       "A03",
@@ -809,10 +812,10 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_TraitBond_羁绊.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_TraitBond_羁绊.cs",
-      "source/3 TraitSystem 特性系统/Caches 缓存/GlobalBondScanCache_羁绊全局扫描缓存.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffCompProperties_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/HediffComp_TraitBond_羁绊.cs",
+      "source/03 Traits 特性核心/Bonds 羁绊/GlobalBondScanCache_羁绊全局扫描缓存.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "469995e499950d9dec20b76722df89883bbb2d101b86d20646b3a4cf50bcf977",
     "automated": false,
@@ -829,9 +832,9 @@
     ],
     "locations": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_B.xml:412",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:107",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:169",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs:192"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/创伤应激/GameComponent_CSYJManager_创伤应激管理器.cs:107",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/创伤应激/GameComponent_CSYJManager_创伤应激管理器.cs:169",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/创伤应激/GameComponent_CSYJManager_创伤应激管理器.cs:192"
     ],
     "dimensions": [
       "A03",
@@ -845,8 +848,8 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_B.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_B.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_CSYJManager_创伤应激管理器.cs",
-      "source/4 ContentDefs 内容定义/MentalStates 精神状态/PanicProfileRegistry_恐慌注册表.cs"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/创伤应激/GameComponent_CSYJManager_创伤应激管理器.cs",
+      "source/06 Content 游戏内容/MentalStates 精神状态/PanicProfileRegistry_恐慌注册表.cs"
     ],
     "baseline": "822c726a8145db4f2f0f8d5725014f53a7207e7d19aadb2a7005b644d5e5bc78",
     "automated": false,
@@ -862,12 +865,12 @@
       "QING_MBGJ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1641",
-      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:379",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DeathEffectManager_死亡效果管理器.cs:74",
-      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:56",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124",
-      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1630",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:394",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DeathEffectManager_死亡效果管理器.cs:74",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/TraitRewardExecutor_尸体与分裂.cs:56",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107"
     ],
     "dimensions": [
       "A05",
@@ -883,11 +886,11 @@
       "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_DeathEffectManager_死亡效果管理器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs"
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffComp_DeathEffectManager_死亡效果管理器.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/TraitRewardExecutor_尸体与分裂.cs"
     ],
     "baseline": "57e87754dcb7cc6f87aa73c1dd3a40fb151557b888611fa8b3eec5e422178643",
     "automated": false,
@@ -903,11 +906,11 @@
       "QING_CLPT"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1135",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_触类旁通_技能经验截流.cs:72",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:106",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:219",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs:232"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:1118",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/Patch_触类旁通_技能经验截流.cs:75",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/GameComponent_QING_CLPTManager_触类旁通管理器.cs:106",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/GameComponent_QING_CLPTManager_触类旁通管理器.cs:219",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/GameComponent_QING_CLPTManager_触类旁通管理器.cs:232"
     ],
     "dimensions": [
       "A02",
@@ -922,8 +925,8 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_触类旁通_技能经验截流.cs",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QING_CLPTManager_触类旁通管理器.cs"
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/Patch_触类旁通_技能经验截流.cs",
+      "source/05 Features 具体玩法/TraitFeatures 特性专属机制/触类旁通/GameComponent_QING_CLPTManager_触类旁通管理器.cs"
     ],
     "baseline": "7e3e6896917981d34db80ee948d7ff9b4c1e705a3187e030099a501d6dcf91cd",
     "automated": false,
@@ -939,7 +942,7 @@
       "QING_KG"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:823",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:794",
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml:382"
     ],
     "dimensions": [
@@ -955,8 +958,8 @@
       "MoreTraits/1.7/Defs/ThoughtDefs/QING_Thoughts_SituationalSocial.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtExtension_ObservedTraits_观察特性配置.cs",
-      "source/3 TraitSystem 特性系统/ThoughtWorkers 思想工作器/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
+      "source/03 Traits 特性核心/Thoughts 思想规则/ThoughtExtension_ObservedTraits_观察特性配置.cs",
+      "source/03 Traits 特性核心/Thoughts 思想规则/ThoughtWorker_SocialByTrait_按特性社交看法.cs"
     ],
     "baseline": "1d8ba19136e5b0acbf1b584c9d5979e5428d4c881fe6366b4ee443090ca345e3",
     "automated": false,
@@ -972,7 +975,7 @@
       "QING_XJ"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:518"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:492"
     ],
     "dimensions": [
       "A01",
@@ -1002,8 +1005,8 @@
     ],
     "locations": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml:331",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs:19",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs:36"
+      "source/03 Traits 特性核心/Effects 特性效果/Patch_特性健康状态免疫.cs:19",
+      "source/03 Traits 特性核心/Effects 特性效果/Patch_特性健康状态免疫.cs:36"
     ],
     "dimensions": [
       "A03",
@@ -1018,8 +1021,8 @@
     "files": [
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_N.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_N.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Patches 补丁集/Patch_特性健康状态免疫.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediffImmunity_特性健康状态免疫.cs"
+      "source/03 Traits 特性核心/Effects 特性效果/Patch_特性健康状态免疫.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitHediffImmunity_特性健康状态免疫.cs"
     ],
     "baseline": "840fa50a9d0191da4411a9c68babaa1c5aa481e1ffdb9cf2b07caed5cc928be9",
     "automated": false,
@@ -1037,11 +1040,11 @@
       "QING_DHLC"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1372",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_R.xml:1365",
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:183",
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:725",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:710",
       "MoreTraits/1.7/Defs/HediffDefs/QING_ShieldHediffs.xml:227",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs:764"
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs:764"
     ],
     "dimensions": [
       "A01",
@@ -1058,10 +1061,10 @@
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_R.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/CompProperties_PsychicRegen_精神力恢复.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_Shield_护盾系统.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffComps 健康状态组件/HediffComp_Shield_护盾系统.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Effects 状态组件/CompProperties_PsychicRegen_精神力恢复.cs",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffCompProperties_Shield_护盾系统.cs",
+      "source/04 Systems 通用玩法系统/Shield 护盾系统/HediffComp_Shield_护盾系统.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs"
     ],
     "baseline": "2c65d62d21bef1ecb6c40d313dccc1fbb58504a6ac8a60431da2cf53404b7001",
     "automated": false,
@@ -1079,12 +1082,12 @@
       "QING_JXDS"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1457",
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:906",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:382",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs:536",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:332",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs:350"
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1441",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml:889",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:301",
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs:453",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs:334",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs:352"
     ],
     "dimensions": [
       "A03",
@@ -1100,9 +1103,9 @@
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SSR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SSR.xml",
-      "source/0 Framework 框架/PatchSystem 补丁系统/Modules 模块/PatchManager_Combat_战斗管理.cs",
-      "source/2 GameComponents 游戏组件/Comp_TraitAttackEffect_特性攻击效果组件.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAttackEffect_特性攻击效果.cs"
+      "source/00 Bootstrap 启动入口/PatchModules 补丁模块装配/PatchManager_Combat_战斗管理.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/Comp_TraitAttackEffect_特性攻击效果组件.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAttackEffect_特性攻击效果.cs"
     ],
     "baseline": "0034919d1267108fa5be896212b13e758f47f0ee1c95be9172494c527a7f822c",
     "automated": false,
@@ -1120,13 +1123,13 @@
       "QING_BX"
     ],
     "locations": [
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1641",
-      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:379",
-      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:773",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:1630",
+      "MoreTraits/1.7/Defs/HediffDefs/QING_DeathEffect.xml:394",
+      "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml:756",
       "MoreTraits/1.7/Defs/GeneDefs/Qing_Gene.xml:4",
-      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:207",
-      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124"
+      "MoreTraits/1.7/Defs/AbilityDefs/Abilities.xml:206",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/TraitRewardExecutor_尸体与分裂.cs:107",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs:124"
     ],
     "dimensions": [
       "A01",
@@ -1147,13 +1150,13 @@
       "MoreTraits/1.7/Defs/QingEffects/QING_SoundDefs.xml",
       "MoreTraits/1.7/Defs/TraitDefs/Qing_Traits_SR.xml",
       "MoreTraits/Languages/English/DefInjected/TraitDefs/Qing_Traits_SR.xml",
-      "source/2 GameComponents 游戏组件/Game 游戏/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
-      "source/2 GameComponents 游戏组件/StatusEffects 状态效果/HediffCompProperties 健康状态组件属性/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitAbility_特性能力扩展.cs",
-      "source/3 TraitSystem 特性系统/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
-      "source/3 TraitSystem 特性系统/RewardSystem 奖励系统/TraitRewardExecutor_尸体与分裂.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/AbilityExtension_ContinuousFx_持续特效.cs",
-      "source/4 ContentDefs 内容定义/Abilities 技能/Ability_PainGraft_痛楚嫁接.cs"
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/GameComponent_QINGCorpseRiseManager_尸体复苏队列.cs",
+      "source/04 Systems 通用玩法系统/StatusEffects 状态效果/Triggers 触发器/HediffCompProperties_DeathEffectManager_死亡效果管理器.cs",
+      "source/03 Traits 特性核心/Effects 特性效果/ModExtension_TraitAbility_特性能力扩展.cs",
+      "source/03 Traits 特性核心/DefExtensions Def扩展/ModExtension_TraitHediff_特性健康状态扩展.cs",
+      "source/04 Systems 通用玩法系统/Rewards 奖励系统/TraitRewardExecutor_尸体与分裂.cs",
+      "source/04 Systems 通用玩法系统/VisualEffects 视觉特效/AbilityExtension_ContinuousFx_持续特效.cs",
+      "source/06 Content 游戏内容/Abilities 技能/Ability_PainGraft_痛楚嫁接.cs"
     ],
     "baseline": "ae9330e412762b8653af934dbc3512b624e5c25ad3bbcf59259bb5dae0f31876",
     "automated": false,

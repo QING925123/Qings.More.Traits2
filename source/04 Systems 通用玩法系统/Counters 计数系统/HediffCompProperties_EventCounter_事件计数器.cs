@@ -76,6 +76,35 @@ namespace QING_Traits
         /// </summary>
         public List<TraitRewardConfig> rewards = [];
 
+        // 只允许一个自身替换作为结算前提，避免多目标部分成功后重试重复发奖。
+        internal bool TryGetReplacement(out TraitRewardConfig replacement)
+        {
+            replacement = null;
+            if (rewards == null) return true;
+            foreach (var reward in rewards)
+            {
+                if (reward?.rewardType != TraitRewardType.TraitReplace) continue;
+                if (replacement != null || reward.target != TraitRewardTarget.Self || !reward.IsValid)
+                    return false;
+                replacement = reward;
+            }
+            return true;
+        }
+
+        // 配置后只接受实际成果，不再响应通用工作结束计数。
+        public EventSystem.CraftResultFilter craftResult;
+        public EventSystem.TradeResultFilter tradeResult;
+
+        public override IEnumerable<string> ConfigErrors(HediffDef parentDef)
+        {
+            foreach (var error in base.ConfigErrors(parentDef)) yield return error;
+            if (craftResult != null && (counterType != CounterType.Craft || !craftResult.Valid) ||
+                tradeResult != null && (counterType != CounterType.Trade || !tradeResult.Valid))
+                yield return "成果筛选参数无效或与计数类型不符";
+            if (!TryGetReplacement(out _))
+                yield return "事件计数器只能配置一条有效的 Self 特性替换奖励，请检查新旧特性和等级。";
+        }
+
         #region 击杀目标过滤配置（仅对Kill类型生效）
 
         /// <summary>
@@ -173,7 +202,9 @@ namespace QING_Traits
         Cook,
 
         /// <summary>屠宰次数</summary>
-        Butcher
+        Butcher,
+
+        RangedHostileKill
     }
 
     /// <summary>

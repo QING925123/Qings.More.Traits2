@@ -59,7 +59,7 @@ namespace QING_Traits
 
             // 为特性通知设置添加独立区域
             // 高度按自绘开关的实际行高重算：3 行 × (RowH 34 + GapS 4) = 114，加上下内边距 10×2。
-            Rect notificationArea = NextBlock(listing, 138f);
+            Rect notificationArea = NextBlock(listing, 3 * (QingTheme.RowH + QingTheme.GapS) + 24f);
             QingUI.Panel(notificationArea);
             Rect innerNotification = notificationArea.ContractedBy(15f, 10f);
 
@@ -90,13 +90,13 @@ namespace QING_Traits
             }
             notificationList.Gap(QingTheme.GapS);
 
-            // 3. 限伤飘字显示
-            bool showLimitMote = Settings.ShowLimitDamageMote;
+            // 3. 数据生成站通知
+            bool showGenerator = Settings.ShowDataGeneratorNotifications;
             QingUIControls.Toggle(notificationList.GetRect(QingTheme.RowH),
-                "QING_Settings_ShowLimitDamageMote".Translate(),
-                ref Settings.ShowLimitDamageMote,
-                "QING_Settings_ShowLimitDamageMote_Desc");
-            if (showLimitMote != Settings.ShowLimitDamageMote)
+                "QING_Settings_ShowDataGeneratorNotifications".Translate(),
+                ref Settings.ShowDataGeneratorNotifications,
+                "QING_Settings_ShowDataGeneratorNotifications_Tooltip");
+            if (showGenerator != Settings.ShowDataGeneratorNotifications)
             {
                 WriteSettings();
             }
@@ -227,152 +227,7 @@ namespace QING_Traits
 
             listing.Gap(30f);
 
-            // ========== UI显示设置 ==========
-            DrawSectionHeader(listing, "QING_Settings_UI_Title".Translate());
 
-            // 使用菜单区域包裹UI显示设置
-            // 高度 = 8 行开关 × (RowH + GapS) + 段尾 GapM + 上下内边距 20
-            // （说明小字已撤除，比原来少 40；阅历排除开关已挪到「通用 → 年龄分段特性设置」）
-            Rect uiSettingsRect = NextBlock(listing, 380f);
-            QingUI.Panel(uiSettingsRect);
-            Rect innerUIRect = uiSettingsRect.ContractedBy(15f, 10f);
-
-            Listing_Standard uiListing = new();
-            uiListing.Begin(innerUIRect);
-
-            // 1. 显示附加热情
-            bool showPassions = Settings.ShowForcedPassions;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowForcedPassions".Translate(), ref Settings.ShowForcedPassions,
-                "QING_Settings_UI_ShowForcedPassions_Tooltip");
-            if (Settings.ShowForcedPassions != showPassions)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 2. 显示禁用工作
-            bool showWorkTags = Settings.ShowDisabledWorkTags;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowDisabledWorkTags".Translate(), ref Settings.ShowDisabledWorkTags,
-                "QING_Settings_UI_ShowDisabledWorkTags_Tooltip");
-            if (Settings.ShowDisabledWorkTags != showWorkTags)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 3. 显示免疫健康状态
-            bool showImmuneHediffs = Settings.ShowImmuneHediffs;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowImmuneHediffs".Translate(), ref Settings.ShowImmuneHediffs,
-                "QING_Settings_UI_ShowImmuneHediffs_Tooltip");
-            if (Settings.ShowImmuneHediffs != showImmuneHediffs)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 4. 显示互斥特性
-            bool showConflictingTraits = Settings.ShowConflictingTraits;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowConflictingTraits".Translate(), ref Settings.ShowConflictingTraits,
-                "QING_Settings_UI_ShowConflictingTraits_Tooltip");
-            if (Settings.ShowConflictingTraits != showConflictingTraits)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 5. 显示技能遗忘速度
-            bool showSkillForgetRate = Settings.ShowSkillForgetRate;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowSkillForgetRate".Translate(), ref Settings.ShowSkillForgetRate,
-                "QING_Settings_UI_ShowSkillForgetRate_Tooltip");
-            if (Settings.ShowSkillForgetRate != showSkillForgetRate)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 6. 显示特性排序按钮
-            bool showTraitSortButton = Settings.showTraitSortButton;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowTraitSortButton".Translate(), ref Settings.showTraitSortButton,
-                "QING_Settings_UI_ShowTraitSortButton_Tooltip");
-            if (Settings.showTraitSortButton != showTraitSortButton)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 7. 显示联动解锁标签（DLC/联动Mod 归属标签，切换后即时生效）
-            bool showCompatTags = Settings.ShowTraitCompatTags;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowCompatTags".Translate(), ref Settings.ShowTraitCompatTags,
-                "QING_Settings_UI_ShowCompatTags_Tooltip");
-            if (Settings.ShowTraitCompatTags != showCompatTags)
-            {
-                // 立即重建所有特性描述，无需重启游戏
-                TraitCompatTagInjector.Apply(Settings.ShowTraitCompatTags);
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 7.5 显示特性池标签（注入式：特性自身不带标签，显示时才补「特性池：xxx」一行）
-            bool showTraitPoolTags = Settings.ShowTraitPoolTags;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_ShowTraitPoolTags".Translate(), ref Settings.ShowTraitPoolTags,
-                "QING_Settings_UI_ShowTraitPoolTags_Tooltip");
-            if (Settings.ShowTraitPoolTags != showTraitPoolTags)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapS);
-
-            // 8. 界面动画（P4）：扫描线、呼吸光、开关拇指滑行、数值跳动。
-            // 默认关 —— 纯装饰性动效，不该在玩家只想改个设置时挡路；
-            // 低配机与晕动症玩家也默认不受影响，想要科技感的人自己打开。
-            bool enableUIAnimations = Settings.EnableUIAnimations;
-            QingUIControls.Toggle(uiListing.GetRect(QingTheme.RowH),
-                "QING_Settings_UI_Animations".Translate(), ref Settings.EnableUIAnimations,
-                "QING_Settings_UI_Animations_Desc");
-            if (Settings.EnableUIAnimations != enableUIAnimations)
-            {
-                WriteSettings();
-            }
-            uiListing.Gap(QingTheme.GapM);
-
-            uiListing.End();
-
-            listing.Gap(30f);
-
-            // ========== 染色覆盖设置 ==========
-            DrawSectionHeader(listing, "QING_Settings_ColorOverride_Title".Translate());
-
-            // 使用菜单区域包裹染色覆盖设置
-            // 高度 = 1 行 RowH 34 + 上下内边距 20（说明小字已撤除）
-            Rect colorOverrideRect = NextBlock(listing, 64f);
-            QingUI.Panel(colorOverrideRect);
-            Rect innerColorOverrideRect = colorOverrideRect.ContractedBy(15f, 10f);
-
-            Listing_Standard colorOverrideListing = new();
-            colorOverrideListing.Begin(innerColorOverrideRect);
-
-            // 强制特性染色开关
-            bool forceColorOverride = Settings.ForceColorOverride;
-            QingUIControls.Toggle(colorOverrideListing.GetRect(QingTheme.RowH),
-                "QING_Settings_ForceColorOverride".Translate(), ref Settings.ForceColorOverride,
-                "QING_Settings_ForceColorOverride_Tooltip");
-            if (Settings.ForceColorOverride != forceColorOverride)
-            {
-                WriteSettings();
-                // 设置变更后重新应用颜色和补丁
-                TraitRaritySystem.TraitColorLoader.ReloadColors();
-                Qing_PatchManager.ReapplyColorPatches();
-            }
-
-            colorOverrideListing.End();
 
             listing.End();
             QingUIScroll.End();

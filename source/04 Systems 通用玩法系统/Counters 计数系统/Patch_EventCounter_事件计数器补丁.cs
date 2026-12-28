@@ -1,4 +1,5 @@
 using HarmonyLib;
+using QING_Traits.EventSystem;
 using RimWorld;
 using System.Collections.Generic;
 using Verse;
@@ -37,9 +38,18 @@ namespace QING_Traits.PatchSystem.Event
     internal static class Patch_EventCounter_PreApplyDamage
     {
         [HarmonyPrefix]
-        public static void Prefix(Pawn __instance, ref DamageInfo dinfo)
+        public static void Prefix(Pawn __instance, ref DamageInfo dinfo, out HediffComp_FatalAvoidance __state)
         {
+            __state = HediffComp_FatalAvoidance.Capture(__instance);
             EventCounterPatches.PreApplyDamagePrefix(__instance, ref dinfo);
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPriority(Priority.Last)]
+        public static void Postfix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed,
+            HediffComp_FatalAvoidance __state)
+        {
+            __state?.TryAbsorb(__instance, ref dinfo, ref absorbed);
         }
     }
 
@@ -131,9 +141,12 @@ namespace QING_Traits.PatchSystem.Event
     internal static class Patch_EventCounter_FinishProject
     {
         [HarmonyPostfix]
-        public static void Postfix(ResearchManager __instance, ResearchProjectDef proj)
+        public static void Postfix(ResearchManager __instance, ResearchProjectDef proj, Pawn researcher, bool __runOriginal)
         {
+            ConditionCheckers.ResearchProgressChecker.Invalidate();
             EventCounterPatches.ResearchManager_FinishProject_Postfix(__instance, proj);
+            if (__runOriginal && researcher != null && proj?.IsFinished == true)
+                PatchManager_EventTriggerNodes.TriggerSingle(QING_EventTriggerNodeType.ResearchCompleted, researcher);
         }
     }
 
@@ -146,18 +159,6 @@ namespace QING_Traits.PatchSystem.Event
         public static void Postfix(JobDriver __instance, JobCondition condition)
         {
             EventCounterPatches.JobDriver_Cleanup_Postfix(__instance, condition);
-        }
-    }
-
-    /// <summary>交易窗口关闭：记录交易事件</summary>
-    [HarmonyPatch(typeof(Dialog_Trade), nameof(Dialog_Trade.Close))]
-    [QingPatchOwner("Event")]
-    internal static class Patch_EventCounter_TradeClose
-    {
-        [HarmonyPostfix]
-        public static void Postfix(Dialog_Trade __instance)
-        {
-            EventCounterPatches.Dialog_Trade_Close_Postfix(__instance);
         }
     }
 

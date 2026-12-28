@@ -2,18 +2,67 @@
 
 先读 [审计进度](Reports/审计进度报告.md)，按 [问题追踪](问题追踪.md) 进入案例。查单个特性用 [审计总表](审计总表.md)。全量规则结果见 [静态扫描](Reports/静态扫描报告.md)，证据边界见 [审计标准](审计标准.md)。
 
-## 从项目根运行
+## 一键回归
 
-使用本机 Python 3.12 标准库和 Windows PowerShell。前两条分别重建索引并扫描、生成阅读版。第三条运行审计工具测试。第四条需要项目的 .NET SDK，在临时目录编译实际分配方法和模拟类型，不加载游戏。
+从项目根运行。常用命令见 [AGENTS.md §8](../AGENTS.md)。需要 Python 3.10+，其余环境见 AGENTS.md §2。检查只更新构建产物、临时文件和本地运行报告，不会写入审计快照、历史结论或正式模组。
 
 ~~~powershell
-python -B -X utf8 tools/TraitAudit/Check-TraitMechanics.py
-python -B -X utf8 tools/TraitAudit/Export-AuditReport.py
-python -B -X utf8 tools/TraitAudit/tests/test_audit.py
-python -B -X utf8 tools/TraitAudit/tests/probe_bond.py
+powershell -NoProfile -File .\tools\Run-Regression.ps1
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Targeted -Probe Repairs,Performance
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick -Strict
 ~~~
 
-只需要索引时运行 `python -B -X utf8 tools/TraitAudit/Build-TraitIndex.py`。扫描附带原登记工具默认结果。加 `--strict-registry` 会传入 `-Fail`。首轮严格检查退出 1，缺档的是 QING_CSTX，缺标签的是它与六个 QING_KB 空白项。保持原登记规则，单列这些特殊项。常规范围按名称排除空白和测试，未据此推定每个条目均可自然获取。
+|模式|Release 构建|正式报告与临时生成结果对比|隔离探针|
+|---|---|---|---|
+|Quick|增量|跳过|跳过|
+|Full（默认）|全量|比较|全部|
+|Targeted|增量|跳过|仅所选项|
+
+各模式均检查环境、编译登记、特性登记、静态规则、索引快照和复审状态，并执行全部单元测试。探针名为 Bond、Hediff、Messages、Repairs、Performance、Settings、Slots、Armor、AttackRandom、Fatal、Ideology。Armor 检查负重和近战穿透，AttackRandom 检查共同与独立判定，Fatal 检查致命规避。三者用游戏对象替身执行生产方法，不能代替游戏内补丁时序与读档验证。多项用英文逗号分隔。Ideology 需要本机游戏 Data 下的 Core 和全部官方 DLC 定义，可用 -GameDataPath 指定目录。所有模式均不启动游戏。
+
+### 如何看结果
+
+- 控制台末尾给出该次归档路径。打开本地文件 tools/TraitAudit/.regression/latest/summary.md，点击检查编号看日志。results.json 提供各项状态、耗时和子进程退出码。history 保留最近 10 次已完成的运行，日志含本机路径，默认不进版本库。
+- 退出码 0 表示所选检查无阻断，仍需看 WARN。1 表示检查失败，2 表示环境、参数或执行异常，3 表示仅因 -Strict 把警告提升为阻断。SKIP 标明模式排除或前置失败。环境错误优先于检查失败。
+- 编译警告按错误处理。静态规则 CS001、DEF001、TXT001、BND001 阻断，其余启发式线索和待复审案例提示人工复核。登记检查沿用 -Fail。外部构建、登记、测试套件及每个探针各限 180 秒。
+- 快照或报告不一致时，先看 AUDIT002 和 AUDIT003 日志，再核实工作树差异。确认变化符合预期后才单独执行下方更新命令。不要为消除警告直接重置历史基线。
+- 新增探针时在 tools/TraitAudit/regression_checks.py 的 PROBES 登记唯一名称和脚本，补充对应的依赖检查及验证场景。
+
+## 单项检查与手动更新
+
+从仓库根目录用 Python 标准库、Windows PowerShell 和项目的 .NET SDK 运行下列命令。最后一条使用本机游戏数据目录，路径见 [AGENTS.md](../AGENTS.md)。这些测试不会启动游戏。
+
+~~~powershell
+powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Detail -Fail
+python -B -X utf8 tools/TraitAudit/Check-TraitMechanics.py --strict-registry
+python -B -X utf8 tools/TraitAudit/Export-AuditReport.py
+python -B -X utf8 -m unittest discover -s tools/TraitAudit/tests -v
+python -B -X utf8 tools/TraitAudit/tests/probe_hediff_lifecycle.py
+python -B -X utf8 tools/TraitAudit/tests/probe_bond.py
+python -B -X utf8 tools/TraitAudit/tests/probe_trait_messages.py
+python -B -X utf8 tools/TraitAudit/tests/probe_trait_repairs.py
+python -B -X utf8 tools/TraitAudit/tests/probe_runtime_performance.py
+python -B -X utf8 tools/TraitAudit/tests/probe_settings.py
+python -B -X utf8 tools/TraitAudit/tests/probe_trait_slots.py
+dotnet run --file tools/TraitAudit/tests/probe_ideology.cs -- "D:\SteamLibrary\steamapps\common\RimWorld\Data"
+~~~
+
+单独重建索引用 `python -B -X utf8 tools/TraitAudit/Build-TraitIndex.py`。严格扫描会重建索引并传递登记工具的退出码。先检查索引差异，再核对导出的报告。静态线索和历史案例的复审标记需要人工判断。
+
+## 内部特性
+
+[登记豁免表](../tools/TraitAudit/RegistryExemptions.json) 按完整 defName 供索引和登记检查共用。`QING_CSTX` 免定档和打标。六个空白项只免打标，仍检查各自的档位与禁用稀有度权重覆盖的设置。七项都必须显式设置零刷新率并保持无常规标签。其他零权重或同名前缀项照常检查。
+
+无暇射手累计击杀 30 个非动物目标后，定向获得 QING_KB_SR，再移除 QING_WXSS。这是唯一的内部特性发放例外。保留内部定义以解析旧档和支持开发工具。常规发放、候选和转移入口用 `TraitAvailability.IsInternal` 过滤。测试会核对运行时名单和豁免表，检查当前版本的 XML 引用，并用临时样例验证错误仍能阻断严格检查。常规审计范围不代表每个条目都可自然获取。
+
+## 源码和译文定位
+
+索引与 Python 探针通过 [source_paths.py](../tools/TraitAudit/source_paths.py) 读取工程显式登记的 Compile 项。新增探针用 read_source 或 find_source 按文件名唯一匹配。遇到重名请收窄模式。索引另查未登记的源码，跳过 bin 和 obj。拆分文件后需核实探针截取的方法仍位于目标文件中。
+
+英文 TraitDefs 合并共享目录和 1.7 专属目录。遇到重复键时检查报错中的两份译文。加载范围调整后同步核对 LoadFolders.xml 和测试样例。
+
+源码迁移后先对照迁移清单和实际实现，更新受影响的 files 与 locations。即使案例需复审，证据行也须可定位。仅迁移路径时保留 baseline 和原审计结论。
 
 ## 如何维护
 

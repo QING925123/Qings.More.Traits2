@@ -25,16 +25,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Social</li>
@@ -74,16 +64,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>ManualSkilled</li>
@@ -125,16 +105,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Violent</li>
@@ -175,16 +145,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>Crafting</li>
@@ -208,7 +168,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国通缉犯（农民）</label>
-				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。但是帝国以{PAWN_nameDef}资粮于敌为由通缉了他。如果你能将{PAWN_nameDef}交给帝国那么你可以获取一笔丰厚的奖赏，或者将{PAWN_nameDef}收为己用，帝国不会发现{PAWN_possessive}。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}原来在帝国中是一名农民，在一次旱灾后颗粒无收，但帝国仍旧要求征粮，不堪重负的{PAWN_nameDef}决定离开帝国。帝国却以“私运军粮资敌”为由通缉了{PAWN_objective}。把{PAWN_nameDef}交给帝国可以换取丰厚的奖赏。若是收留{PAWN_objective}，帝国也不会察觉。\n\n&lt;color=#00FF00&gt;【状态】\n - 「羁绊」帝国流亡者&lt;/color&gt;</description>
 				<statOffsets>
 					<RoyalFavorValue>6</RoyalFavorValue>
 					<!--荣誉点数-->
@@ -225,16 +185,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_EmpireFugitiveResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求工作标签b ;/b-->
 			<li>PlantWork</li>
@@ -273,7 +223,7 @@
 		<degreeDatas>
 			<li>
 				<label>灵能容器</label>
-				<description>{PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。</description>
+				<description>{PAWN_nameDef}的体内仿佛存在着无形的灵能漩涡，虽未展现过任何灵能力量，却总能让周围的灵能者感到莫名安心。那些接触过{PAWN_pronoun}的灵能者都形容，{PAWN_nameDef}就像个未激活的灵能储存器。\n\n&lt;color=#00FF00&gt;【状态】\n - 处于运转中的心灵放射器15格范围内时，心情+5。\n - 安抚结束后，获得持续1天的“抚慰余韵”，基础心情+3，随心灵敏感度变化。再次受到安抚时余韵消失。&lt;/color&gt;</description>
 				<statFactors>
 					<PsychicEntropyMax MayRequire="Ludeon.RimWorld.Royalty">3</PsychicEntropyMax>
 					<!--心灵熵阈值-->

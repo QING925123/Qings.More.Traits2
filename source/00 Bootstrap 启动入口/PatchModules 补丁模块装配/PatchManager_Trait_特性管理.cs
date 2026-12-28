@@ -30,13 +30,14 @@ namespace QING_Traits.PatchSystem.Trait
             // 注册特性添加补丁（事件触发）
             harmony.Patch(
                 AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait)),
-                prefix: new HarmonyMethod(typeof(TraitSet_GainTrait_Setting_Patch), nameof(TraitSet_GainTrait_Setting_Patch.Prefix)),
+                prefix: new HarmonyMethod(typeof(TraitSet_GainTrait_Patch), nameof(TraitSet_GainTrait_Patch.Prefix)),
                 postfix: new HarmonyMethod(typeof(TraitSet_GainTrait_Patch), nameof(TraitSet_GainTrait_Patch.GainTrait_Post))
             );
 
             // 注册特性移除补丁
             harmony.Patch(
                 AccessTools.Method(typeof(TraitSet), nameof(TraitSet.RemoveTrait)),
+                prefix: new HarmonyMethod(typeof(TraitSet_RemoveTrait_Patch), nameof(TraitSet_RemoveTrait_Patch.Prefix)),
                 postfix: new HarmonyMethod(typeof(TraitSet_RemoveTrait_Patch), nameof(TraitSet_RemoveTrait_Patch.RemoveTrait_Post))
             );
 
@@ -44,6 +45,10 @@ namespace QING_Traits.PatchSystem.Trait
             harmony.Patch(
                 AccessTools.Method(typeof(PawnGenerator), "GenerateTraits"),
                 postfix: new HarmonyMethod(typeof(TraitSlotFixer), nameof(TraitSlotFixer.Postfix))
+                {
+                    // HAR 在后置补丁中添加种族强制项和额外特性。按其实际结果补差，未安装时无依赖。
+                    after = ["rimworld.erdelf.alien_race.main"]
+                }
             );
 
             // 注册成长时刻特性加成补正补丁
@@ -62,21 +67,13 @@ namespace QING_Traits.PatchSystem.Trait
 
         public void Unpatch(Harmony harmony)
         {
-            harmony.Unpatch(
-                AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait)),
-                HarmonyPatchType.Prefix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
-            harmony.Unpatch(
-                AccessTools.Method(typeof(TraitSet), nameof(TraitSet.RemoveTrait)),
-                HarmonyPatchType.Postfix,
-                harmony.Id
-            );
+            // 排序模块与本模块共用 Harmony ID，按方法卸载，避免把别的后置补丁一并删掉。
+            var gain = AccessTools.Method(typeof(TraitSet), nameof(TraitSet.GainTrait));
+            var remove = AccessTools.Method(typeof(TraitSet), nameof(TraitSet.RemoveTrait));
+            harmony.Unpatch(gain, AccessTools.Method(typeof(TraitSet_GainTrait_Patch), nameof(TraitSet_GainTrait_Patch.Prefix)));
+            harmony.Unpatch(gain, AccessTools.Method(typeof(TraitSet_GainTrait_Patch), nameof(TraitSet_GainTrait_Patch.GainTrait_Post)));
+            harmony.Unpatch(remove, AccessTools.Method(typeof(TraitSet_RemoveTrait_Patch), nameof(TraitSet_RemoveTrait_Patch.Prefix)));
+            harmony.Unpatch(remove, AccessTools.Method(typeof(TraitSet_RemoveTrait_Patch), nameof(TraitSet_RemoveTrait_Patch.RemoveTrait_Post)));
             harmony.Unpatch(
                 AccessTools.Method(typeof(PawnGenerator), "GenerateTraits"),
                 HarmonyPatchType.Postfix,
@@ -114,7 +111,7 @@ namespace QING_Traits.PatchSystem.Trait
             private static void Postfix(Pawn ___pawn) => RefreshSuppressedTraitEffects(___pawn);
         }
 
-        private static void RefreshSuppressedTraitEffects(Pawn pawn)
+        internal static void RefreshSuppressedTraitEffects(Pawn pawn)
         {
             if (Current.ProgramState != ProgramState.Playing || pawn?.story?.traits == null) return;
 
@@ -131,40 +128,58 @@ namespace QING_Traits.PatchSystem.Trait
 
         #region 特性变更相关补丁
 
-        /// <summary>
-        /// 补丁：拦截特性的获得（包括开局生成、角色编辑器添加等）
-        /// </summary>
+        // 同一 Def 可能有不同来源、等级或抑制状态。用引用核对变化，避免同数量替换和排序误判。
+        private static bool ContainsInstance(List<global::RimWorld.Trait> traits, global::RimWorld.Trait candidate)
+        {
+            for (int i = 0; i < traits.Count; i++)
+                if (ReferenceEquals(traits[i], candidate)) return true;
+            return false;
+        }
+
+        private static void NotifyChange(Pawn pawn, global::RimWorld.Trait trait, bool added)
+        {
+            if (pawn == null || trait?.def == null) return;
+            // 非游玩阶段仍需保持部位血量缓存与列表一致，但不派发玩法事件。
+            if (global::QING_Traits.Patches.BodyPartHealthFactorCache.IsRelevantTrait(trait.def))
+                global::QING_Traits.Patches.BodyPartHealthFactorCache.Invalidate(pawn);
+            if (Current.ProgramState != ProgramState.Playing) return;
+            if (added)
+                Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(pawn) });
+            else
+                Qing_EventManager.Instance?.TriggerEvent(new TraitRemovedEvent(pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(pawn) });
+        }
+
+        // 两对 Prefix/Postfix 各自同类声明。__state 属于本次调用，取消或跳过前置时默认空。
         public static class TraitSet_GainTrait_Patch
         {
-            /// <summary>
-            /// 后置补丁：当特性成功添加后立即触发事件
-            /// </summary>
-            public static void GainTrait_Post(global::RimWorld.Trait trait, Pawn ___pawn, List<global::RimWorld.Trait> ___allTraits)
+            public static bool Prefix(global::RimWorld.Trait trait, bool suppressConflicts, Pawn ___pawn,
+                List<global::RimWorld.Trait> ___allTraits, out global::RimWorld.Trait __state)
             {
-                _ = ___allTraits;
-                if (___pawn == null) return;
+                __state = null;
+                if (!TraitSet_GainTrait_Setting_Patch.Prefix(trait, suppressConflicts, ___pawn)) return false;
+                if (trait != null && !ContainsInstance(___allTraits, trait)) __state = trait;
+                return true;
+            }
 
-                if (Current.ProgramState != ProgramState.Playing) return;
-
-                Qing_EventManager.Instance?.TriggerEvent(new TraitAddedEvent(___pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(___pawn) });
+            public static void GainTrait_Post(Pawn ___pawn, List<global::RimWorld.Trait> ___allTraits, global::RimWorld.Trait __state)
+            {
+                if (__state != null && ContainsInstance(___allTraits, __state))
+                    NotifyChange(___pawn, __state, true);
             }
         }
 
-        /// <summary>
-        /// 补丁：拦截特性的移除
-        /// </summary>
         public static class TraitSet_RemoveTrait_Patch
         {
-            /// <summary>
-            /// 后置补丁：当特性移除后，触发事件
-            /// </summary>
-            public static void RemoveTrait_Post(global::RimWorld.Trait trait, Pawn ___pawn)
+            public static void Prefix(global::RimWorld.Trait trait, List<global::RimWorld.Trait> ___allTraits,
+                out global::RimWorld.Trait __state)
             {
-                if (___pawn == null) return;
+                __state = trait != null && ContainsInstance(___allTraits, trait) ? trait : null;
+            }
 
-                if (Current.ProgramState != ProgramState.Playing) return;
-
-                Qing_EventManager.Instance?.TriggerEvent(new TraitRemovedEvent(___pawn, trait) { Generated = PawnGenerator.IsBeingGenerated(___pawn) });
+            public static void RemoveTrait_Post(Pawn ___pawn, List<global::RimWorld.Trait> ___allTraits, global::RimWorld.Trait __state)
+            {
+                if (__state != null && !ContainsInstance(___allTraits, __state))
+                    NotifyChange(___pawn, __state, false);
             }
         }
 
@@ -184,7 +199,10 @@ namespace QING_Traits.PatchSystem.Trait
                 {
                     // 基因赋予通常 suppressConflicts 为 true，直接放行
                     // 其他强制添加方式也会设置 suppressConflicts 为 true
-                    if (suppressConflicts) return true;
+                    if (suppressConflicts || trait.ScenForced || trait.sourceGene != null) return true;
+                    // 原版背景强制项不带 ScenForced，按定义和等级匹配，避免被刷新率为零拦截。
+                    if (ForcedBy(___pawn.story?.Childhood, trait) || ForcedBy(___pawn.story?.Adulthood, trait))
+                        return true;
 
                     if (Qing_Mod.Settings != null)
                     {
@@ -214,6 +232,14 @@ namespace QING_Traits.PatchSystem.Trait
                 }
                 return true; // 继续执行原方法
             }
+
+            internal static bool ForcedBy(BackstoryDef story, global::RimWorld.Trait trait)
+            {
+                if (story?.forcedTraits == null) return false;
+                foreach (var entry in story.forcedTraits)
+                    if (entry.def == trait.def && entry.degree == trait.Degree) return true;
+                return false;
+            }
         }
 
         #endregion
@@ -230,290 +256,115 @@ namespace QING_Traits.PatchSystem.Trait
             {
                 try
                 {
-                // ========== 关键安全检查区域 ==========
-                // 1. 增强的空检查：确保所有必要组件都已初始化
-                if (pawn == null || pawn.story == null || pawn.story.traits == null) return;
-                
-                // 检查ageTracker是否存在（某些特殊Pawn可能没有）
-                if (pawn.ageTracker == null) return;
-                
-                // 2. 状态检查：只在游戏运行状态或允许成人发育阶段处理
-                if (Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult())
-                {
-                    return;
-                }
-                
-                // 3. 关键修复：跳过任何有强制特性的Pawn（黑龙公主、Alien Races、VTE等特殊角色）
-                if (HasForcedTraits(pawn))
-                {
-                    return;
-                }
-                
-                // 4. 检查是否为普通Pawn
-                if (!IsNormalPawn(pawn))
-                {
-                    return;
-                }
-                // ========== 安全检查结束 ==========
+                    var settings = Qing_Mod.Settings;
+                    if (settings == null || pawn?.story?.traits == null || pawn.ageTracker == null) return;
+                    if (Current.ProgramState != ProgramState.Playing && !request.AllowedDevelopmentalStages.Adult()) return;
 
-                // 获取Pawn的生物年龄（年）
-                int age = pawn.ageTracker.AgeBiologicalYears;
-                bool biotechActive = ModDetectionUtility.IsBiotechActive;
+                    // 生成请求限制的是年龄带来的额外特性数，不能直接拿来裁剪总槽位。
+                    if (request.MinimumAgeTraits > 0 || request.MaximumAgeTraits >= 0 ||
+                        request.ForcedTraits?.Any(t => t != null) == true ||
+                        !IsNormalPawn(pawn)) return;
 
-                // 年龄分段处理
-                // 核心设计原则：
-                //   特性槽位设置(min/max) → 仅影响成人，不影响儿童
-                //   年龄分段设置(NoTraits开关) → 影响儿童/婴儿
-                //   开关关闭时 → 完全不干预，保留原版生成的特性
-                //   开关开启时  → 清空原版特性，按MinMax重生成
-                bool isBaby = age < 1;
-                bool isChild = age >= 1 && age < 13;
+                    int age = pawn.ageTracker.AgeBiologicalYears;
+                    if (ModDetectionUtility.IsBiotechActive && age < 13 &&
+                        !(age < 1 ? settings.NoTraitsForBabies : settings.NoTraitsForChildren)) return;
 
-                if (biotechActive)
-                {
-                    // 婴儿处理
-                    if (isBaby)
-                    {
-                        if (Qing_Mod.Settings.NoTraitsForBabies)
-                        {
-                            pawn.story.traits.allTraits.Clear();
-                            // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
-                            // 按 BabyTraitsMin/BabyTraitsMax 范围生成指定数量特性
-                        }
-                        else
-                        {
-                            // 关闭时不干预，保留原版行为
-                            return;
-                        }
-                    }
-
-                    // 儿童处理
-                    else if (isChild)
-                    {
-                        if (Qing_Mod.Settings.NoTraitsForChildren)
-                        {
-                            pawn.story.traits.allTraits.Clear();
-                            // 开启时不清空后return，而是fall through到下面的通用重生成逻辑
-                            // 按 ChildrenTraitsMin/ChildrenTraitsMax 范围重新生成特性
-                        }
-                        else
-                        {
-                            // 关闭时不干预，保留原版行为
-                            return;
-                        }
-                    }
-                }
-
-                // 分类特性：特殊特性（保留）和普通特性（可调整）
-                List<global::RimWorld.Trait> specialTraits = [];
-                List<global::RimWorld.Trait> regularTraits = [];
-
-                foreach (global::RimWorld.Trait trait in pawn.story.traits.allTraits)
-                {
-                    bool isSpecial = false;
-
-                    // 1. 基因来源特性
-                    if (trait.sourceGene != null)
-                    {
-                        isSpecial = true;
-                    }
-
-                    // 2. 性取向特性
-                    if (!isSpecial && trait.def != null && SexualityTraitDefNames.Contains(trait.def.defName))
-                    {
-                        isSpecial = true;
-                    }
-
-                    // 3. 背景强制特性
-                    if (!isSpecial)
-                    {
-                        // 检查童年背景
-                        if (pawn.story.Childhood != null && pawn.story.Childhood.forcedTraits != null)
-                        {
-                            foreach (BackstoryTrait backstoryTrait in pawn.story.Childhood.forcedTraits)
-                            {
-                                if (backstoryTrait.def == trait.def && (backstoryTrait.degree == 0 || backstoryTrait.degree == trait.Degree))
-                                {
-                                    isSpecial = true;
-                                    break;
-                                }
-                            }
-                        }
-
-                        // 检查成年背景
-                        if (!isSpecial && pawn.story.Adulthood != null && pawn.story.Adulthood.forcedTraits != null)
-                        {
-                            foreach (BackstoryTrait backstoryTrait in pawn.story.Adulthood.forcedTraits)
-                            {
-                                if (backstoryTrait.def == trait.def && (backstoryTrait.degree == 0 || backstoryTrait.degree == trait.Degree))
-                                {
-                                    isSpecial = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    // 分类存储
-                    if (isSpecial)
-                    {
-                        specialTraits.Add(trait);
-                    }
-                    else
-                    {
-                        regularTraits.Add(trait);
-                    }
-                }
-
-                // 移除所有普通特性，稍后重新生成
-                // 关键修复：使用 RemoveTrait 而非直接 allTraits.Remove
-                // 直接 Remove 不会回退 forcedPassions（热情）和 skillGains（技能等级）
-                // 导致旧特性的技能加成残留，新特性叠加后出现"热情和技能等级不生效"的bug
-                foreach (global::RimWorld.Trait trait in regularTraits)
-                {
-                    pawn.story.traits.RemoveTrait(trait);
-                }
-
-                // 计算目标特性数量（联机兼容：把 pawn 传进去作为确定性随机种子）
-                int targetTraits = Qing_Mod.Settings.PickTraitCount(age, pawn);
-
-                // 调整特殊特性数量（如果超过目标）
-                int specialCount = specialTraits.Count;
-                if (specialCount > targetTraits)
-                {
-                    // 只移除非基因来源的特殊特性
-                    int toRemove = specialCount - targetTraits;
-                    for (int i = specialTraits.Count - 1; i >= 0 && toRemove > 0; i--)
-                    {
-                        global::RimWorld.Trait trait = specialTraits[i];
-                        if (trait.sourceGene == null)
-                        {
-                            // 关键修复：使用 RemoveTrait 而非直接 allTraits.Remove
-                            // 确保 forcedPassions 和 skillGains 正确回退
-                            pawn.story.traits.RemoveTrait(trait);
-                            specialTraits.RemoveAt(i);
-                            toRemove--;
-                        }
-                    }
-                }
-
-                // 计算需要生成的普通特性数量
-                int neededTraits = targetTraits - specialTraits.Count;
-
-                // 关键修复：在添加新特性之前，先清理可能被挤掉的特性对应的 hediff 和技能
-                CleanupOrphanedHediffsAndAbilities(pawn);
-
-                // 安全生成新特性（最多尝试500次，防止无限循环）
-                if (neededTraits > 0)
-                {
-                    int attempts = 0;
-                    while (neededTraits > 0 && attempts < 500)
-                    {
-                        List<global::RimWorld.Trait> newTraits = PawnGenerator.GenerateTraitsFor(pawn, 1, request, true);
-                        
-                        // 修复：添加空检查
-                        if (newTraits == null || newTraits.Count == 0)
-                        {
-                            attempts++;
-                            continue;
-                        }
-                        
-                        global::RimWorld.Trait newTrait = newTraits[0];
-
-                        // 检查是否已存在该特性
-                        bool exists = false;
-                        foreach (global::RimWorld.Trait existingTrait in pawn.story.traits.allTraits)
-                        {
-                            if (existingTrait.def == newTrait.def && existingTrait.Degree == newTrait.Degree)
-                            {
-                                exists = true;
-                                break;
-                            }
-                        }
-
-                        if (!exists)
-                        {
-                            pawn.story.traits.GainTrait(newTrait, false);
-                            neededTraits--;
-                        }
-                        attempts++;
-                    }
-                }
+                    AdjustSlots(pawn, request, settings.PickTraitCount(age, pawn));
                 }
                 catch (Exception ex)
                 {
-                    // 关键修复：捕获所有异常，防止 TraitSlotFixer 导致 pawn 生成失败
-                    // 异常不能传播出去，否则会导致派系领袖无法生成、快速开始失败等问题
                     LogUtil.Error($"TraitSlotFixer (GenerateTraits) error (pawn generation will continue): {ex}");
                 }
             }
 
-            /// <summary>
-            /// 检查Pawn是否有强制特性（原版或其他mod添加的）
-            /// </summary>
-            private static bool HasForcedTraits(Pawn pawn)
+            /// <summary>只调整差额。受保护特性占槽，即使目标更小也不删除。儿童同样走正式增减通知。</summary>
+            internal static void AdjustSlots(Pawn pawn, PawnGenerationRequest request, int target)
             {
-                if (pawn == null || pawn.story == null) return false;
-                
-                // 检查1：PawnKindDef是否有强制特性（原版机制）
-                if (pawn.kindDef?.forcedTraits != null && pawn.kindDef.forcedTraits.Count > 0)
+                var traits = pawn.story.traits;
+                var all = traits.allTraits;
+                if (all.Count == target) return;
+                if (all.Count < target)
                 {
-                    return true;
+                    FillSlots(pawn, request, target - all.Count);
+                    return;
                 }
-                
-                // 检查2：BackstoryDef是否有强制特性（原版机制）
-                var childhoodBackstory = pawn.story.Childhood;
-                if (childhoodBackstory != null && childhoodBackstory.forcedTraits != null && childhoodBackstory.forcedTraits.Count > 0)
+
+                // 从快照中无放回抽取，其他补丁拒绝移除时继续尝试剩余候选。
+                List<global::RimWorld.Trait> candidates = [];
+                // 原版角色类型和 HAR 的种族强制项带 ScenForced，基因项带 sourceGene。
+                // 原版背景强制项没有标志，和添加时共用定义及等级匹配，避免误删或整人豁免。
+                foreach (var trait in all)
+                    if (trait?.def != null && !trait.ScenForced && trait.sourceGene == null &&
+                        !TraitSet_GainTrait_Setting_Patch.ForcedBy(pawn.story.Childhood, trait) &&
+                        !TraitSet_GainTrait_Setting_Patch.ForcedBy(pawn.story.Adulthood, trait) &&
+                        !SexualityTraitDefNames.Contains(trait.def.defName))
+                        candidates.Add(trait);
+
+                bool removed = false;
+                while (all.Count > target && candidates.Count > 0)
                 {
-                    return true;
+                    int last = candidates.Count - 1;
+                    int index = MPSafeRandom.RangeInclusive(0, last, pawn, "TraitSlotRemove", last);
+                    var candidate = candidates[index];
+                    candidates[index] = candidates[last];
+                    candidates.RemoveAt(last);
+                    if (!ContainsInstance(all, candidate)) continue;
+                    traits.RemoveTrait(candidate);
+                    if (!ContainsInstance(all, candidate)) removed = true;
                 }
-                
-                var adulthoodBackstory = pawn.story.Adulthood;
-                if (adulthoodBackstory != null && adulthoodBackstory.forcedTraits != null && adulthoodBackstory.forcedTraits.Count > 0)
-                {
-                    return true;
-                }
-                
-                // 检查3：XenotypeDef是否有强制特性（Biotech原版机制）
-                if (ModDetectionUtility.IsBiotechActive && pawn.genes != null)
-                {
-                    foreach (var gene in pawn.genes.GenesListForReading)
-                    {
-                        if (gene.Active && gene.def?.forcedTraits != null && gene.def.forcedTraits.Count > 0)
-                        {
-                            return true;
-                        }
-                    }
-                }
-                
-                return false;
+                if (removed) CleanupOrphanedHediffsAndAbilities(pawn);
             }
 
-            /// <summary>
-            /// 检查是否为普通Pawn
-            /// 只处理通过标准方式生成的Pawn，任何特殊情况都跳过
-            /// </summary>
+            // 原版单槽空返回前最多已尝试 500 次。给稀有候选一次额外机会，重复或被否决则单独限次。
+            internal static void FillSlots(Pawn pawn, PawnGenerationRequest request, int remaining)
+            {
+                const int maxEmpty = 2;
+                const int maxStalled = 8;
+                int attempts = 0, empty = 0, stalled = 0;
+                int requested = remaining;
+                var traits = pawn.story.traits;
+                int target = traits.allTraits.Count + remaining;
+                while (remaining > 0 && traits.allTraits.Count < target && empty < maxEmpty && stalled < maxStalled)
+                {
+                    attempts++;
+                    stalled++;
+                    var generated = PawnGenerator.GenerateTraitsFor(pawn, 1, request, true);
+                    if (generated == null || generated.Count == 0)
+                    {
+                        empty++;
+                        continue;
+                    }
+
+                    empty = 0;
+                    var candidate = generated[0];
+                    if (candidate?.def == null || TraitAvailability.IsInternal(candidate.def)) continue;
+                    bool duplicate = false;
+                    foreach (var existing in traits.allTraits)
+                    {
+                        if (existing?.def != candidate.def || existing.Degree != candidate.Degree) continue;
+                        duplicate = true;
+                        break;
+                    }
+                    if (duplicate) continue;
+
+                    traits.GainTrait(candidate, false);
+                    // 原版无成功返回值。其他模组可拒绝添加，只有实际加入的实例才消耗槽位。
+                    if (!ContainsInstance(traits.allTraits, candidate)) continue;
+                    remaining--;
+                    empty = stalled = 0;
+                }
+
+                if (remaining > 0 && Qing_Mod.Settings?.ShowDebugLog == true)
+                    LogUtil.Message($"[TraitSlotFixer] {pawn.thingIDNumber} 补槽提前结束，调用 {attempts} 次，成功 {requested - remaining}/{requested}。");
+            }
+
+            /// <summary>按原版智能分类接纳人形种族，保留特殊角色与已有大量特性的生成结果。</summary>
             private static bool IsNormalPawn(Pawn pawn)
             {
-                if (pawn == null || pawn.story == null)
-                {
+                if (pawn.RaceProps?.Humanlike != true || pawn.story.traits.allTraits.Count > 4)
                     return false;
-                }
 
-                // 检查1：如果特性数量已经很多（>4），可能是特殊角色，跳过
-                // 放宽到4，因为原版最多可以有3个特性，加上mod可能多一个
-                if (pawn.story.traits.allTraits.Count > 4)
-                {
-                    return false;
-                }
-
-                // 检查2：检查是否为特殊种族（非人类）
-                if (pawn.def.defName != "Human")
-                {
-                    return false;
-                }
-
-                // 检查3：检查是否为特殊PawnKind（如黑龙公主、特殊NPC等）
+                // 检查是否为特殊PawnKind（如黑龙公主、特殊NPC等）
                 // 通过检查PawnKindDef的defName是否包含特殊标识
                 if (pawn.kindDef != null)
                 {
@@ -529,7 +380,7 @@ namespace QING_Traits.PatchSystem.Trait
                     }
                 }
 
-                // 检查4：检查Backstory是否为特殊背景
+                // 检查Backstory是否为特殊背景
                 var childhoodBackstory = pawn.story.Childhood;
                 if (childhoodBackstory != null)
                 {
@@ -708,7 +559,6 @@ namespace QING_Traits.PatchSystem.Trait
                 // 18 岁生日这条路径（Pawn_AgeTracker.BirthdayBiological）也会随机滚出特性，
                 // 和成长时刻三选一是同一类问题：「阅历」类特性不该凭空长在刚成年的小人身上。
                 // 先收集、循环结束后统一移除 —— 正序 for 里直接 RemoveAt 会跳过元素。
-                bool filterExperience = QING_Traits.TraitPool.GrowthMomentTraitFilter.Enabled;
                 List<global::RimWorld.Trait> toRemove = null;
 
                 for (int i = 0; i < allTraits.Count; i++)
@@ -735,11 +585,9 @@ namespace QING_Traits.PatchSystem.Trait
                         continue;
                     }
 
-                    // 「阅历」标签特性：需要人生履历才成立的（帝国通缉犯、血腥宽恕、血肉裂变…），
-                    // 不该在生日流程里随机冒出来。收集到待删列表，循环结束后统一移除，
-                    // 也不给它补技能加成 —— 反正要删掉。
-                    if (filterExperience
-                        && QING_Traits.TraitPool.GrowthMomentTraitFilter.IsExperienceTrait(trait.def))
+                    // 只处理本次新增的内部项与被过滤的阅历项，旧档已有特性不受影响。
+                    // 循环后统一移除，避免给待删特性补发技能加成。
+                    if (QING_Traits.TraitPool.GrowthMomentTraitFilter.ShouldExclude(trait.def))
                     {
                         (toRemove ??= []).Add(trait);
                         continue;

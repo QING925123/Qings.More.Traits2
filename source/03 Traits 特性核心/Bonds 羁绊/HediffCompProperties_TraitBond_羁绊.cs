@@ -72,7 +72,7 @@ namespace QING_Traits
     /// 羁绊等级配置
     /// 定义每个严重度阶段的配置
     /// </summary>
-    public class BondStageConfig
+    public class BondStageConfig : HediffStage
     {
         /// <summary>
         /// 达到此等级需要的最小特性数量
@@ -83,6 +83,9 @@ namespace QING_Traits
         /// 达到此等级时的严重度（0-1）
         /// </summary>
         public float severity;
+
+        /// <summary>本档完整的特殊效果。原版属性和能力直接使用 HediffStage 字段。</summary>
+        public List<BondEffect> effects = [];
 
         /// <summary>
         /// 达到此等级时显示的消息（翻译key，如果设置了message则优先使用message）

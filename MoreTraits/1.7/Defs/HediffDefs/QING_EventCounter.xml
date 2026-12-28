@@ -51,12 +51,36 @@
           geneExcludeAppearance（true=排除发色/肤色/发型/体型等外貌类基因）
 	      • TraitGive 给予特性    traitDef / traitDegree
 	      • TraitRemove 移除特性  traitDef / traitDegree
+	      • TraitReplace 替换特性  sourceTraitDef / sourceTraitDegree → traitDef / traitDegree（计数器仅限一项 Self）
 	      • Incident 触发事件     incidentDef（字符串Def名）/ incidentChance
 	      • Weather 切换天气      weatherDef
 	      • WeaponUpgrade 升级武器品质（血淬锻造）
 	          weaponSlot / weaponQualityLevels / weaponMaxQuality
 	          weaponSuccessMessage / weaponNoWeaponMessage / weaponCannotImproveMessage / weaponMaxQualityMessage
 	      • NextStage 切换到下一阶段Hediff  nextStageHediffDef
+
+	【TraitReplace 特性替换（升变等用途）】
+	配置位置：rewards 下的一条 li，实例见本文件 QING_Hediff_FlawlessShot。
+	  rewardType         必填 TraitReplace
+	  target             事件计数器必须显式写 Self，且同一计数器至多配置一条替换奖励。
+	  sourceTraitDef     必填，持有者当前特性的 defName。
+	  sourceTraitDegree  原特性等级，默认 0，按实际 degree 精确匹配，0 不代表任意等级。
+	  traitDef           必填，目标特性的 defName。新旧 Def 必须不同，不支持同 Def 换等级。
+	  traitDegree        目标特性等级，默认 0。两端的等级都必须在对应 degreeDatas 中存在。
+
+	替换限制：
+	  持有者必须存活且拥有指定原特性。基因赋予、剧本强制、背景强制及受抑制的原特性受保护。
+	  目标已存在（含其他等级或被抑制的同名项），或与任一现有特性冲突时不替换。
+	  新旧特性需能短暂共存。先确认新特性生效，再移除原特性；移除被拦截时尝试撤销本次新增项。
+	  内部保留特性不可作为普通目标，唯一例外是下方无暇射手兑换史诗空白特性（两端均为 0 级）。
+
+	计数器结算：
+	  无论在列表中的位置如何，先替换，成功后再按原顺序发放其余奖励。
+	  失败时剩余次数保留为 0，不发附加奖励；下一次符合条件的事件到来时重试。
+	  timeLimitTicks 仍然有效，超时会重置进度。不要再为同一次替换另配 TraitGive 和 TraitRemove。
+	  成功后 removeOnTrigger=true 移除计数状态；false 仅在状态仍存在时重新计数。
+	  原特性若是计数状态的来源，移除原特性可能同时清理该状态。下一阶段应由新特性提供。
+	  其他通用奖励列表沿用各自的目标和顺序，逐人执行替换，不自动重试，也不阻止后续奖励。
 
 	【击杀目标过滤（仅Kill类型）】
 	countHumans / countAnimals / countMechanoids / killTargetWhitelist / killTargetBlacklist
@@ -189,27 +213,15 @@
 	<HediffDef>
 		<defName>Hediff_Electronic_FatalAvoidance</defName>
 		<label>致命规避</label>
-		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。（实际为免疫一次伤害）</description>
+		<description>子弹擦过耳边，刀刃停在毫厘之间——仿佛运气本身站在了你这边。抵挡获得此状态后下一次未被护盾完全吸收的外来伤害，随后消失。护甲结算前生效，不能叠加。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<tendable>false</tendable>
 		<defaultLabelColor>(0.6, 0.4, 0.8)</defaultLabelColor>
 		<!-- 暗夜紫 -->
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
-				<counterType>Damage</counterType>
-				<maxCount>2</maxCount>
-				<showMessage>false</showMessage>
-				<removeOnTrigger>true</removeOnTrigger>
-			</li>
+			<li Class="QING_Traits.HediffCompProperties_FatalAvoidance" />
 		</comps>
-		<stages>
-			<li>
-				<statFactors>
-					<IncomingDamageFactor>0</IncomingDamageFactor>
-				</statFactors>
-			</li>
-		</stages>
 	</HediffDef>
 	<HediffDef>
 		<defName>QING_Hediff_MinerSoul</defName>
@@ -457,7 +469,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Eater_of_Worlds</defName>
 		<label>世界之喰煞</label>
-		<description>这位大超主代表着对战争、毁灭和征服的无限渴望。与之签订契约的人将获得攻击能力的显著提升以及弹射子弹的能力(50%)，但你的攻击会招致更多的袭击。</description>
+		<description>赐福持续7天。近战和远程武器伤害翻倍，移动速度+1格/秒，有35%概率反射投射物。承伤变为原来的1.3倍，击杀计数达到30时会尝试引发袭击。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -467,8 +479,8 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>300000</disappearsAfterTicks>
-				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<disappearsAfterTicks>420000</disappearsAfterTicks>
+				<!-- 7天，持续时间由本状态控制 -->
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 			<!-- 死亡时立即消失组件 -->
@@ -488,7 +500,7 @@
 			</li>
 			<!-- 反射子弹核心组件 -->
 			<li Class="QING_Traits.HediffCompProperties_ProjectileReflection">
-				<reflectionChance>0.5</reflectionChance>
+				<reflectionChance>0.35</reflectionChance>
 				<reflectionScatterFactor>0.25</reflectionScatterFactor>
 				<reflectionDamageMultiplier>1.0</reflectionDamageMultiplier>
 				<reflectionFallbackDistance>60</reflectionFallbackDistance>
@@ -569,7 +581,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_FlawlessShot</defName>
 		<label>无暇射击</label>
-		<description>在击杀30名敌人后。</description>
+		<description>累计击杀30个非动物目标后，「无暇射手」「升变」为“空白特性•史诗”。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.8, 0.4, 0.2)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -581,19 +593,13 @@
 				<showMessage>true</showMessage>
 				<!-- 触发后移除当前健康状态 -->
 				<removeOnTrigger>true</removeOnTrigger>
-				<!-- 移除特性奖励 -->
+				<!-- 替换成功才消耗进度。两个等级均默认为 0。 -->
 				<rewards>
 					<li>
-						<rewardType>TraitGive</rewardType>
+						<rewardType>TraitReplace</rewardType>
 						<target>Self</target>
+						<sourceTraitDef>QING_WXSS</sourceTraitDef>
 						<traitDef>QING_KB_SR</traitDef>
-						<traitDegree>0</traitDegree>
-					</li>
-					<li>
-						<rewardType>TraitRemove</rewardType>
-						<target>Self</target>
-						<traitDef>QING_WXSS</traitDef>
-						<traitDegree>0</traitDegree>
 					</li>
 				</rewards>
 			</li>

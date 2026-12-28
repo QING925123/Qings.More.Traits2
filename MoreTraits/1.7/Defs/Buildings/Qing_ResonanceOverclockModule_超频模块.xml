@@ -1,0 +1,46 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>QING_ResonanceOverclockModule</defName>
+    <label>超频模块</label>
+    <description>安装在共鸣场发生器旁的辅助模块。弹出神经接口插槽时，每个通电模块将本次冷却缩短1天。每台发生器最多连接4个模块，冷却最短为1天。</description>
+    <thingClass>Building</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Building/Single/ResonanceOverclockModule</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.3</fillPercent>
+    <passability>PassThroughOnly</passability>
+    <pathCost>20</pathCost>
+    <rotatable>false</rotatable>
+    <designationCategory>QING_TraitFacilities</designationCategory>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <costList>
+      <Steel>100</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <researchPrerequisites><li>QING_TraitTech_T6</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>4</maxSimultaneous>
+        <mustBePlacedAdjacent>true</mustBePlacedAdjacent>
+        <requiresLOS>false</requiresLOS>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+</Defs>

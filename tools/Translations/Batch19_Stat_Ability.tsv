@@ -55,7 +55,7 @@ QING_Ability_SpiritSight.description	See through the mists of illusion with the 
 QING_Ability_SpiritSight.label	Spirit Sight
 QING_Ability_TimeAcceleration.description	Manipulate the flow of time to clear all ability cooldowns for the designated friendly colonist, letting allies use their abilities again immediately.
 QING_Ability_TimeAcceleration.label	Time Acceleration
-QING_CrystalShield.description	Apply a temporary crystallised shield to the designated friendly character, with crystallisation at 100/100. It will not disappear unless broken, and when crystallisation reaches zero all the target's wounds are healed.
+QING_CrystalShield.description	Grants an ally a Crystal Shield with 100/100 crystallization points. The shield lasts until broken. When its points reach zero, it heals all of the target’s wounds.	AbilityDefs\Abilities.xml
 QING_PrimalTaming.description	Form a link with insectoids through psychic resonance, forcibly taming non-hostile insectoid creatures. This ability exploits ancient biological signals, bypassing normal taming difficulty limits to communicate directly with the insectoids' primal instincts.
 QING_PrimalTaming.label	Primal Taming
 TortureInterrogation.description	Subject an unwavering-loyalty prisoner to prolonged torture, removing their unwavering loyalty.

@@ -28,10 +28,6 @@
 	<WorkTag_ManualDumb>简单劳动</WorkTag_ManualDumb>
 
 	<!-- UI显示设置 -->
-	<QING_Settings_UI_Title>UI显示设置</QING_Settings_UI_Title>
-	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
-	<QING_Settings_UI_ShowDisabledWorkTags>显示禁用工作</QING_Settings_UI_ShowDisabledWorkTags>
-	<QING_Settings_UI_Info>控制特性鼠标悬停提示中是否显示附加热情和禁用工作信息</QING_Settings_UI_Info>
 
 	<!-- 健康状态免疫通知 -->
 	<QING_TraitHediffImmunity_ImmuneMessage>{0}免疫了{1}的影响</QING_TraitHediffImmunity_ImmuneMessage>
@@ -170,7 +166,6 @@
 	<QING_EnterFail_ContainerRejected>容器拒绝接受</QING_EnterFail_ContainerRejected>
 
 	<!-- ==================== 设置界面消息 ==================== -->
-	<QING_Settings_RarityNotFound>未找到对应的稀有度：{0}</QING_Settings_RarityNotFound>
 
 	<!-- ==================== 护盾系统标签 ==================== -->
 	<QING_Shield_Label_Cooldown>冷却 {0} ({1})</QING_Shield_Label_Cooldown>
@@ -300,4 +295,68 @@
 	<!-- 机械族面板：无能源需求的机械体（万机一枢「内置能源」）在能量列显示的文字 -->
 	<QING_MechPanel_BuiltinPower>内置能源</QING_MechPanel_BuiltinPower>
 
+	<QING_Manual_ch1_welcome>入门指南</QING_Manual_ch1_welcome>
+	<QING_Manual_start>快速开始</QING_Manual_start>
+	<QING_Manual_ch1_status>版本与运行环境</QING_Manual_ch1_status>
+	<QING_Manual_ch5_howto>如何获取特性</QING_Manual_ch5_howto>
+	<QING_Manual_ch2_traits>特性图鉴</QING_Manual_ch2_traits>
+	<QING_Manual_ch2_byrarity>浏览全部特性</QING_Manual_ch2_byrarity>
+	<QING_Manual_ch2_rarity>稀有度速览</QING_Manual_ch2_rarity>
+	<QING_Manual_ch3_trait_tags>分类标签</QING_Manual_ch3_trait_tags>
+	<QING_Manual_conflicts>互斥关系</QING_Manual_conflicts>
+	<QING_Manual_ch3_glossary>机制百科</QING_Manual_ch3_glossary>
+	<QING_Manual_ch3_tags>机制详解</QING_Manual_ch3_tags>
+	<QING_Manual_ch3_common>通用词条</QING_Manual_ch3_common>
+	<QING_Manual_ch3_common_attributes>新增属性</QING_Manual_ch3_common_attributes>
+	<QING_Manual_pools>特性池</QING_Manual_pools>
+	<QING_Manual_fit>角色适配</QING_Manual_fit>
+	<QING_Manual_bonds>羁绊系统</QING_Manual_bonds>
+	<QING_Manual_expansions>DLC联动</QING_Manual_expansions>
+	<QING_Manual_ch3_dlc>联动概览</QING_Manual_ch3_dlc>
+	<QING_Manual_ch3_royalty>皇权</QING_Manual_ch3_royalty>
+	<QING_Manual_ch3_ideology>文化</QING_Manual_ch3_ideology>
+	<QING_Manual_ch3_biotech>生物科技</QING_Manual_ch3_biotech>
+	<QING_Manual_ch3_anomaly>异象</QING_Manual_ch3_anomaly>
+	<QING_Manual_ch3_odyssey>奥德赛</QING_Manual_ch3_odyssey>
+	<QING_Manual_ch5_gameplay>操作与帮助</QING_Manual_ch5_gameplay>
+	<QING_Manual_ch5_events>人生事件</QING_Manual_ch5_events>
+	<QING_Manual_ch2_console>模组设置</QING_Manual_ch2_console>
+	<QING_Manual_monitor>特性监视与性能监控</QING_Manual_monitor>
+	<QING_Manual_ch5_qa>常见问题</QING_Manual_ch5_qa>
+	<QING_Manual_ch7_feedback>关于本模组</QING_Manual_ch7_feedback>
+	<QING_Manual_ch1_author>作者的话与声明</QING_Manual_ch1_author>
+	<QING_Manual_ch4_baseline>世界观</QING_Manual_ch4_baseline>
+	<QING_Manual_ch4_shroud>虚境概念</QING_Manual_ch4_shroud>
+	<QING_Manual_ch7_authors>致谢与反馈</QING_Manual_ch7_authors>
+	<QING_Manual_ch7_survey>调查问卷</QING_Manual_ch7_survey>
+	<QING_Manual_Home>说明书首页</QING_Manual_Home>
+	<QING_Manual_Back>返回</QING_Manual_Back>
+	<QING_Manual_Search>搜索全书</QING_Manual_Search>
+	<QING_Manual_Results>相关章节</QING_Manual_Results>
+	<QING_Manual_Empty>没有找到匹配项</QING_Manual_Empty>
+	<QING_Manual_Outline>本页目录</QING_Manual_Outline>
+	<QING_Manual_Tag>全部标签</QING_Manual_Tag>
+	<QING_Manual_Name>按名称</QING_Manual_Name>
+	<QING_Manual_Rank>按品质</QING_Manual_Rank>
+	<QING_Manual_On>已启用</QING_Manual_On>
+	<QING_Manual_Off>未启用</QING_Manual_Off>
+	<QING_Manual_Core>必需</QING_Manual_Core>
+	<QING_Manual_Count>已加载特性（含等级）</QING_Manual_Count>
+	<QING_Manual_Own>本模组</QING_Manual_Own>
+	<QING_Manual_Links>互斥特性</QING_Manual_Links>
+	<QING_Manual_Degrees>其他等级</QING_Manual_Degrees>
+	<QING_Manual_Read>点击条目查看详情</QING_Manual_Read>
+	<QING_Manual_Version>模组版本</QING_Manual_Version>
+	<QING_Manual_Required>生物科技为必需，其余联动按启用情况生效。</QING_Manual_Required>
+	<QING_Manual_Missing>暂无版本信息</QING_Manual_Missing>
+	<QING_Manual_Resize>请拉大窗口以阅读说明书。</QING_Manual_Resize>
+	<QING_RarityColorPicker_Title>设置「{0}」的颜色</QING_RarityColorPicker_Title>
+	<QING_RaritySelector_Title>选择特性稀有度</QING_RaritySelector_Title>
+	<QING_RaritySelector_TraitInfo>特性：{0}</QING_RaritySelector_TraitInfo>
+	<QING_RaritySelector_Select>选择</QING_RaritySelector_Select>
+	<QING_RaritySelector_Confirm>确认</QING_RaritySelector_Confirm>
+	<QING_RaritySelector_Cancel>取消</QING_RaritySelector_Cancel>
+	<QING_SkillSelect_Header>{0} · {1} · 为{2}选择技能</QING_SkillSelect_Header>
+	<QING_SkillSelect_Description>技能等级：{0} → {1}\n提升后的热情：{2}</QING_SkillSelect_Description>
+	<QING_SkillSelect_NoSelection>请选择一项技能。</QING_SkillSelect_NoSelection>
 </LanguageData>

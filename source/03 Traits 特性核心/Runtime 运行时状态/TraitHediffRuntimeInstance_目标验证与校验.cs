@@ -136,7 +136,8 @@ namespace QING_Traits
         public int ValidateConditionalHediffs()
         {
             if (pawn == null || pawn.Dead || extension?.hediffApplications == null) return 0;
-            if (pawn.Map == null) return 0; // 没有地图时无法检查殖民地条件
+            // 与 TickCore 一致，离图或静默时冻结实例，避免读档校验清掉尚未完成的进度。
+            if (!pawn.IsMountActive() || TraitSilence.Suppresses(pawn, traitDef)) return 0;
 
             int removedCount = 0;
 
@@ -146,10 +147,8 @@ namespace QING_Traits
                 if (!config.NeedsContinuousCheck) continue; // 只处理需要持续检查的配置
                 if (config.applyOnce && appliedOnceHediffs.Contains(config.hediffDef)) continue; // 跳过已一次性赋予的
 
-                bool isSelfManaged = IsSelfManagedHediff(config.hediffDef);
-
                 // 常规自身效果：检查条件是否仍然满足
-                if (config.affectSelf && !isSelfManaged && !config.IsRadiusEffect && !config.activateOnKill)
+                if (config.affectSelf && !config.IsRadiusEffect && !config.activateOnKill)
                 {
                     // 检查角色身上是否存在该健康状态
                     bool hasHediff = pawn.health?.hediffSet?.HasHediff(config.hediffDef) ?? false;
@@ -166,7 +165,7 @@ namespace QING_Traits
                 }
 
                 // 范围效果：清理超出范围或失效的目标
-                if (config.IsRadiusEffect && !isSelfManaged)
+                if (config.IsRadiusEffect)
                 {
                     // 校验只读取已有目标；未命中时无需为该配置创建集合。
                     if (affectedPawns == null || !affectedPawns.TryGetValue(config.hediffDef, out var set) ||

@@ -7,7 +7,7 @@ namespace QING_Traits
     //  行为锁（ActionLock）扩展 —— 用于 ModExtension 框架
     //  用途：给某个 TraitDef 挂上后，持有该特性的角色在"指定行为"进行期间，
     //        玩家无法对其下达"指定指令"（当前实现：进食期间禁止征兆）。
-    //  消费方：source/1 Utils 工具/Common 通用/ActionLockUtility_行为锁工具.cs
+    //  消费方：source/04 Systems 通用玩法系统/StatusEffects 状态效果/Effects 状态组件/ActionLockUtility_行为锁工具.cs
     //          与 Patch_行为锁_征召.cs（拦截 Pawn_DraftController）
     //  设计意图：行为与指令都以枚举表达，日后新增只需追加枚举分支与补丁，
     //            不必为每个特性单独写一套 C#。

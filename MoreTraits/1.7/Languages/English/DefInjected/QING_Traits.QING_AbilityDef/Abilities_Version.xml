@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: 向指定区域召唤连续的雷击。每一道雷都会在落点引发爆炸与烟雾，并对范围内的目标造成伤害。\n\n‹color=#00FF00›【技能】\n - 圈选落点，连落 5 道雷\n - 每道雷对范围内目标造成 12 点爆炸伤害\n - 冷却2天‹/color› -->
+	<QING_Ability_LightningStrike.description>Summon a barrage of lightning strikes over the target area. Each bolt detonates on impact with fire and smoke, damaging everything caught in the blast.\n\n&lt;color=#00FF00&gt;[Ability]\n - Select a location to drop 5 bolts in a row\n - Each bolt deals 12 explosive damage to targets in range\n - Cooldown: 2 days&lt;/color&gt;</QING_Ability_LightningStrike.description>
+	<!-- EN: 雷击 -->
+	<QING_Ability_LightningStrike.label>Lightning Strike</QING_Ability_LightningStrike.label>
+</LanguageData>

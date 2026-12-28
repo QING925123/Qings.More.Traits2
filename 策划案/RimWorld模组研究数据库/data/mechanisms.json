@@ -1,0 +1,48 @@
+{
+  "事": [
+    "事件与冷却",
+    "QING_EventDefs.xml 现有 17 个 key。节点向 TryTriggerCore 传角色、地图及上下文，事件状态以角色与事件键管理冷却并经 Scribe 保存。治疗传医生，交易传谈判者。研究、治疗、义体、贸易的现有事件均为每人一次。",
+    "选择分支先记触发、后进入随机或信件。多步任务单独记实例、到期与结案。重复行为应在一次性奖励之前独立观察。",
+    "EventTriggerCenter_事件触发中心.cs",
+    "GameComponent_EventTriggerState_事件触发状态.cs",
+    "QING_EventDefs.xml",
+    "PatchManager_EventTriggerNodes_节点补丁管理器.cs"
+  ],
+  "池": [
+    "候选池与适配",
+    "候选生成器先按上下文选标签，再调用 DrawTraits。IsAllowed 排除重复和冲突，完整模式继续检查工作限制。儿童成长过滤默认排除阅历，候选不足尝试补位。",
+    "复用候选，提交时再验资格。标签被删、玩家取消或抽空都要有出口。",
+    "EventTraitChoicesHelper_候选生成器.cs",
+    "TraitPoolPawnFit_适配闸门.cs",
+    "EventDef_事件定义.cs",
+    "GrowthMomentTraitFilter_成长时刻过滤.cs",
+    "Qing_TraitTagDefs.xml"
+  ],
+  "奖": [
+    "奖励执行",
+    "ExecuteRewardListSimple 可由自身推导地图并进入通用奖励入口。配置包含目标、心情时长和健康状态叠加模式。",
+    "先验证对象和成本，再提交一次。多方交易需另补防重和失败回退。",
+    "TraitRewardExecutor_通用奖励执行器.cs",
+    "TraitRewardDefs_通用奖励定义.cs"
+  ],
+  "羁": [
+    "羁绊与关系",
+    "TraitBond 维护激活数与阶段提示，BondStageState 按定义和角色缓存阶段、严重度及最大值。",
+    "角色对与历史约定另存。分清角色退场、跨图和关系终止，不能把缓存当档案。",
+    "BondStageState_羁绊阶级状态.cs",
+    "HediffComp_TraitBond_羁绊.cs"
+  ],
+  "基": [
+    "索引基因库",
+    "Comp_QING_IndexGeneBank 公开等级、容量、功耗、交付数量及升级信息，具备存档入口。",
+    "先读现有容量和库存。新增承诺与档案不改变物理库存，也不绕过供电和升级。",
+    "Comp_IndexGeneBank_索引型基因库.cs"
+  ],
+  "健": [
+    "健康状态与来源",
+    "HediffComp_TraitSource 记录来源角色、特性和附加来源，奖励配置支持部位、持续时间和刷新。",
+    "新阶段要明确结束条件。多个来源并存时只撤销失效来源，不能删除其他系统的状态。",
+    "HediffComp_TraitSource_来源标记.cs",
+    "TraitRewardDefs_通用奖励定义.cs"
+  ]
+}

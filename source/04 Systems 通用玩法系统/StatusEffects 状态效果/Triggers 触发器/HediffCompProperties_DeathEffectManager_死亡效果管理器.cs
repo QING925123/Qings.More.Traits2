@@ -80,6 +80,11 @@ namespace QING_Traits
             {
                 if (reward == null || !reward.IsValid) continue;
 
+                // 纯动画没有玩法半径，避免把内部序列名和默认三格范围写进状态提示。
+                if (reward.rewardType == TraitRewardType.VisualEffect &&
+                    string.Equals(reward.visualEffectType, "Sequence", System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+
                 // 用传统语句避免 switch 表达式的类型推断问题
                 string label = GetRewardLabel(reward);
 

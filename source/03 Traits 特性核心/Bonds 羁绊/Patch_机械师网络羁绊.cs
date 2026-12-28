@@ -101,25 +101,20 @@ namespace QING_Traits
     // 现改为先做 O(1) 的类型比较，命中后才去查阶级 —— 与 TechnicalFusion_技术融合.cs
     // 里「最廉价的过滤必须放在最前面」的写法保持一致。
     // ─────────────────────────────────────────────────────────────────
-    // Hediff添加拦截：机械师网络羁绊达到三级者免疫 EMP 类状态
+    // Hediff添加拦截：持有个人 EMP 防护效果的成员免疫 EMP 类状态
     [StaticConstructorOnStartup]
     public static class MechanistNetworkResonance_EMPHediffImmunity
     {
         // 缓存Hediff定义
-        private static readonly HediffDef networkResonanceDef;
         private static readonly HediffDef empDisabledDef;
         private static readonly HediffDef brainShockDef;
         private static readonly HediffDef shortCircuitDef;
         private static readonly HediffDef psychicShockDef;
 
-        // 羁绊 DefName 常量
-        private const string BondDefName = "QING_MechanistNetworkResonance";
-
         // 静态构造函数初始化缓存
         static MechanistNetworkResonance_EMPHediffImmunity()
         {
             // 缓存Hediff定义
-            networkResonanceDef = DefDatabase<HediffDef>.GetNamedSilentFail("QING_MechanistNetworkResonance");
             empDisabledDef = DefDatabase<HediffDef>.GetNamedSilentFail("EMPDisabled");
             brainShockDef = DefDatabase<HediffDef>.GetNamedSilentFail("BrainShock");
             shortCircuitDef = DefDatabase<HediffDef>.GetNamedSilentFail("ShortCircuit");
@@ -129,14 +124,14 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 健康状态添加前回调：机械师网络羁绊达到三级者免疫 EMP 类状态
+        /// 健康状态添加前回调：持有个人 EMP 防护效果的成员免疫 EMP 类状态
         /// </summary>
         private static bool? OnHediffAdding(Pawn pawn, Hediff hediff, BodyPartRecord part, DamageInfo? dinfo)
         {
             // 步骤1：最廉价的过滤 —— 本次添加的 Hediff 是否属于本功能要免疫的 EMP 类状态。
             // 必须放在最前面，避免对无关 Hediff 触发后续的阶级查询。
             HediffDef def = hediff?.def;
-            if (def == null || networkResonanceDef == null)
+            if (def == null)
             {
                 return null;
             }
@@ -158,14 +153,8 @@ namespace QING_Traits
                     return null;
                 }
 
-                // 步骤2：全局快速检查 —— 全图没有任何人达到三级时不必逐人判
-                if (!BondStageState.IsSeverityAtLeast(BondDefName, 1.0f))
-                {
-                    return null;
-                }
-
-                // 步骤3：确认该 Pawn 自身达到三级
-                if (!BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
+                // 仅检查当前角色的防护效果
+                if (BondStageState.Source<BondEffect_EmpImmunity>(pawn) == null)
                 {
                     return null;
                 }
@@ -190,9 +179,6 @@ namespace QING_Traits
     [QingPatchOwner("Hediff")]
     internal static class MechanistNetworkResonance_Tooltip_Patch
     {
-        // 羁绊 DefName 常量
-        private const string BondDefName = "QING_MechanistNetworkResonance";
-
         /// <summary>
         /// 后缀方法：在工具提示中添加EMP免疫信息
         /// </summary>
@@ -204,8 +190,9 @@ namespace QING_Traits
                 return;
             }
 
-            // 2. 通过全局状态检查该Pawn是否达到三级
-            if (!BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
+            // 2. 查找当前角色的防护来源
+            HediffDef def = BondStageState.Source<BondEffect_EmpImmunity>(pawn);
+            if (def == null)
             {
                 return;
             }
@@ -215,8 +202,7 @@ namespace QING_Traits
             sb.AppendLine();
             sb.AppendLine();
 
-            // 添加网络羁绊EMP免疫说明
-            HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(BondDefName);
+            // 使用当前提供防护的羁绊名称。
             // 1.7 陷阱：Translate() 返回 TaggedString，"string + TaggedString" 会先把整串转成
             // TaggedString，再在 Append(string) 的重载里触发 op_Implicit → StripTags()，
             // 把刚加上的 <color> 一起剥掉（IL 实证：op_Implicit 紧跟 Append(string)）。
@@ -348,9 +334,6 @@ namespace QING_Traits
     [QingPatchOwner("Hediff")]
     internal static class MechanistNetwork_ReactOnDamage_Patch
     {
-        // 羁绊 DefName 常量
-        private const string BondDefName = "QING_MechanistNetworkResonance";
-
         /// <summary>
         /// 前缀方法：在HediffComp_ReactOnDamage反应前检查是否为EMP伤害
         /// </summary>
@@ -371,8 +354,8 @@ namespace QING_Traits
                     return true;
                 }
 
-                // 通过全局状态检查该Pawn是否达到三级
-                if (BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
+                // 查找当前角色的防护来源
+                if (BondStageState.Source<BondEffect_EmpImmunity>(pawn) != null)
                 {
                     // 显示EMP免疫提示
                     MoteMaker.ThrowText(pawn.DrawPos, pawn.Map,
@@ -399,9 +382,6 @@ namespace QING_Traits
     [QingPatchOwner("Hediff")]
     internal static class MechanistNetwork_StunHandler_Patch
     {
-        // 羁绊 DefName 常量
-        private const string BondDefName = "QING_MechanistNetworkResonance";
-
         /// <summary>
         /// 后缀方法：在眩晕效果应用后检查是否需要移除
         /// </summary>
@@ -421,8 +401,8 @@ namespace QING_Traits
                     return;
                 }
 
-                // 通过全局状态检查该Pawn是否达到三级
-                if (BondStageState.IsSeverityAtLeastOnPawn(pawn, BondDefName, 1.0f))
+                // 查找当前角色的防护来源
+                if (BondStageState.Source<BondEffect_EmpImmunity>(pawn) != null)
                 {
                     // 移除眩晕效果
                     __instance.StopStun();

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <JobDef Abstract="False">
+        <defName>QING_Tsundere_Visit</defName>
+        <driverClass>QING_Traits.JobDriver_Tsundere</driverClass>
+        <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+        <reportString>正在“顺路”看望 TargetA。</reportString>
+    </JobDef>
+</Defs>

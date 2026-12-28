@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
 using Verse;
@@ -140,20 +138,20 @@ namespace QING_Traits
             switch (line.Type)
             {
                 case MarkdownLineType.Header1:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 12f;
+                    return HeaderHeight(line, width, 12f);
                 case MarkdownLineType.Header2:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 8f;
+                    return HeaderHeight(line, width, 8f);
                 case MarkdownLineType.Header3:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 6f;
+                    return HeaderHeight(line, width, 6f);
                 case MarkdownLineType.Header4:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 5f;
+                    return HeaderHeight(line, width, 5f);
                 case MarkdownLineType.Header5:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 4f;
+                    return HeaderHeight(line, width, 4f);
                 case MarkdownLineType.Header6:
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width) + 3f;
+                    return HeaderHeight(line, width, 3f);
                 case MarkdownLineType.Blockquote:
                     // 与 RenderBlockquote 一致：padLeft 15 + barWidth 4 + 尾巴 10 = 29
-                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 29f) + 15f;
+                    return Text.CalcHeight(ConvertToUnityRichText(line.Text), width - 29f) + 15f + BookSpacing;
                 case MarkdownLineType.BulletList:
                     // 与 RenderBulletList 一致：indent(10+level*20) + bulletSize 6 + 10
                     return Mathf.Max(
@@ -194,7 +192,7 @@ namespace QING_Traits
                     float tTotal = 0f;
                     for (int i = 0; i < tRows; i++)
                         tTotal += Mathf.Max(tRowHs[i], minRowH);
-                    return tTotal + 15f;
+                    return tTotal + 15f + BookSpacing;
                 case MarkdownLineType.HorizontalRule:
                     return 16f;
                 case MarkdownLineType.Text:

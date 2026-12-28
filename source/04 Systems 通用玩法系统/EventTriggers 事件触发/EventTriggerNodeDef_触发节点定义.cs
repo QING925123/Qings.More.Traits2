@@ -53,7 +53,13 @@ namespace QING_Traits.EventSystem
         /// <summary>击退机械集群 / 清理虫巢：获得对应思绪者</summary>
         MechThreatDefeated,
         /// <summary>与动物建立羁绊：建立羁绊的殖民者</summary>
-        BondWithAnimal
+        BondWithAnimal,
+        PatientTended,
+        ResearchCompleted,
+        ProstheticInstalled,
+        TradeCompleted,
+        CraftResult,
+        TradeResult
     }
 
     /// <summary>
@@ -107,5 +113,18 @@ namespace QING_Traits.EventSystem
         /// 例：Male=只对男性；Female=只对女性
         /// </summary>
         public Gender? genderFilter;
+
+        public CraftResultFilter craftResult;
+        public TradeResultFilter tradeResult;
+
+        public override System.Collections.Generic.IEnumerable<string> ConfigErrors()
+        {
+            foreach (var error in base.ConfigErrors()) yield return error;
+            if ((nodeType == QING_EventTriggerNodeType.CraftResult) != (craftResult != null) ||
+                (nodeType == QING_EventTriggerNodeType.TradeResult) != (tradeResult != null))
+                yield return "成果节点类型与筛选条件不匹配";
+            if (craftResult?.Valid == false || tradeResult?.Valid == false)
+                yield return "成果筛选条件无效";
+        }
     }
 }

@@ -96,7 +96,8 @@ namespace QING_Traits
 
                     // 收集本次奖励实际生成的物品，用于把通知定位到物品位置
                     var spawnedItems = new List<Thing>();
-                    ExecuteRewardList(config.rewards, pawn, organizer, map, 0f, allParticipants, null, spawnedItems);
+                    if (!ExecuteRewardList(config.rewards, pawn, organizer, map, 0f, allParticipants, null, spawnedItems))
+                        continue;
                     SendNotification(config.messageText, config.messageType, pawn, config.letterTitleKey, config.letterTextKey, ritualDefName, spawnedItems);
                 }
             }

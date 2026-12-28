@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_SwiftStep_Invalid>Choose an empty, reachable cell.</QING_SwiftStep_Invalid>
+    <QING_FireLane_Weapon>Equip a non-explosive direct-fire weapon.</QING_FireLane_Weapon>
+    <QING_FireLane_Invalid>Choose a direction within weapon range and check that the weapon can fire.</QING_FireLane_Invalid>
+    <QING_FishChorus_Invalid>Choose open water with enough fish.</QING_FishChorus_Invalid>
+    <QING_FishChorus_Remaining>Time remaining: {0}</QING_FishChorus_Remaining>
+</LanguageData>

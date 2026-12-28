@@ -5,43 +5,21 @@ using Verse;
 
 namespace QING_Traits
 {
-    /// <summary>
-    /// 「触类旁通」经验分配窗口 —— 把池中经验手工分配给各技能（简化版加点面板）
-    ///
-    /// 【交互设计】
-    /// 单列表、每行一个技能、一个 [加点] 按钮，点了立刻生效、立刻反馈。
-    /// 刻意不做「先分配 → 待确认清单 → 写回」的三段式：那套流程适合《博德之门3》
-    /// 那种一次性大额加点，而本特性是持续小额积累，每次只加一级，多一步确认只会烦人。
-    ///
-    /// 【布局要点 —— 关闭按钮占位】
-    /// <c>Window.doCloseButton = true</c> 时，原版会在窗口底部**正中**绘制一个
-    /// <see cref="Window.CloseButSize"/> 大小的关闭按钮，绘制时机在 DoWindowContents 之后、
-    /// 且不参与内容区裁剪。旧版把提示文字横跨整个 footer，正好被这个按钮压住。
-    /// 现在的做法是：整个内容区先扣掉 <c>CloseButSize.y + 6</c>，footer 全部上移，
-    /// 提示文字再单独占一行、按钮另起一行 —— 三者互不重叠。
-    ///
-    /// 【性能】
-    /// 每帧构建一次技能列表（十几项），行内不分配闭包，高亮改为直绘，
-    /// 避免 Windows 平台 IMGUI 重绘时的 GC 抖动。
-    /// </summary>
+    /// <summary>触类旁通的即时分配面板。余额和技能实时读取，窗口仅保存排序和短暂的升级反馈。</summary>
     public class Window_QING_CLPT : Window_QingBase
     {
-        private const float RowHeight = 32f;
-
-        /// <summary>顶部两行摘要区高度</summary>
-        private const float HeaderHeight = 76f;
-
-        /// <summary>提示行高度（独占一行，不再与关闭按钮抢位置）</summary>
-        private const float HintHeight = 24f;
-
-        /// <summary>重置按钮高度</summary>
-        private const float ButtonHeight = 30f;
-
-        /// <summary>footer 总高 = 提示行 + 间距 + 按钮行</summary>
-        private const float FooterHeight = HintHeight + 8f + ButtonHeight;
-
-        /// <summary>内容区底部额外留白（给原版关闭按钮让位）</summary>
-        private const float CloseButtonPadding = 6f;
+        private const float RowHeight = 34f;
+        private const float HeaderHeight = 134f;
+        private const float FooterHeight = 68f;
+        private static readonly Color Panel = new(0.09f, 0.14f, 0.16f);
+        private static readonly Color Track = new(0.19f, 0.26f, 0.29f);
+        private static readonly Color Cyan = new(0.35f, 0.79f, 0.84f);
+        private static readonly Color Gold = new(0.90f, 0.74f, 0.41f);
+        private static readonly Color Mint = new(0.51f, 0.84f, 0.63f);
+        private static readonly Color Muted = new(0.65f, 0.72f, 0.76f);
+        private SkillDef lastInvested;
+        private long flashUntil;
+        private Vector2 compactScroll;
 
         /// <summary>原版技能面板的固定顺序（未列出的技能追加在末尾）</summary>
         private static readonly string[] PreferredSkillOrder =
@@ -71,172 +49,216 @@ namespace QING_Traits
 
         public override string WindowTitle => "QING_CLPT_Window_Title".Translate().ToString();
 
-        public override Vector2 InitialSize => new Vector2(780f, 680f);
-
-        // ==================== 布局 ====================
+        public override Vector2 InitialSize => new(844f, 720f);
 
         public override void DoWindowContents(Rect inRect)
         {
-            // 角色失效（读档中、角色死亡）时直接关窗，避免空引用
             if (pawn == null || pawn.Dead)
             {
                 Close();
                 return;
             }
 
-            // 每帧取一次：数据在 GameComponent 里，读档/特性增删后不会拿到过期引用
             CLPTPoolData pool = GameComponent_QING_CLPTManager.Instance?.TryGet(pawn);
             if (pool == null)
             {
-                // 特性被移除或数据还没建立：给出空状态，别让玩家看着一张空白面板发懵
                 DrawEmptyState(inRect, "QING_CLPT_Empty_NoPool".Translate().ToString());
                 return;
             }
 
-            // 先让出底部关闭按钮的位置，之后所有区域都在 usable 内排布
-            Rect usable = new Rect(inRect.x, inRect.y, inRect.width, inRect.height - Window.CloseButSize.y - CloseButtonPadding);
-            if (usable.height < HeaderHeight + FooterHeight + RowHeight) return;
-
-            Rect headerRect = new Rect(usable.x, usable.y, usable.width, HeaderHeight);
-            DrawHeader(headerRect, pool);
-
-            Rect footerRect = new Rect(usable.x, usable.yMax - FooterHeight, usable.width, FooterHeight);
-            DrawFooter(footerRect, pool);
-
-            Rect listRect = new Rect(
-                usable.x,
-                headerRect.yMax + 6f,
-                usable.width,
-                footerRect.y - 6f - (headerRect.yMax + 6f));
-            DrawSkillList(listRect, pool);
-        }
-
-        private void DrawHeader(Rect rect, CLPTPoolData pool)
-        {
-            Widgets.DrawMenuSection(rect);
-            Rect inner = rect.ContractedBy(10f);
-            const float lineH = 26f;
-
-            Text.Font = GameFont.Small;
-            Text.Anchor = TextAnchor.UpperLeft;
-
-            Widgets.Label(
-                new Rect(inner.x, inner.y, inner.width, lineH),
-                "QING_CLPT_Header_Pool".Translate(Mathf.Max(0f, pool.poolXp).ToString("F0")).ToString());
-
-            Widgets.Label(
-                new Rect(inner.x, inner.y + lineH, inner.width, lineH),
-                "QING_CLPT_Header_Effective".Translate(pool.EffectiveLevel, pool.TotalGrantedLevels).ToString());
-        }
-
-        private void DrawSkillList(Rect outRect, CLPTPoolData pool)
-        {
-            List<SkillDef> skills = GetOrderedSkills();
-            float contentHeight = skills.Count * RowHeight + 4f;
-            Rect viewRect = new Rect(0f, 0f, outRect.width - 20f, contentHeight);
-
-            Widgets.BeginScrollView(outRect, ref scrollPosition, viewRect);
-
-            float y = 0f;
-            for (int i = 0; i < skills.Count; i++)
+            inRect.height -= Window.CloseButSize.y + 6f;
+            if (inRect.height <= 0f) return;
+            var oldFont = Text.Font;
+            var oldAnchor = Text.Anchor;
+            var oldColor = GUI.color;
+            bool oldWrap = Text.WordWrap;
+            // 极小窗口改为整页滚动，避免列重叠或把重置按钮挤到原版关闭按钮下面。
+            bool compact = inRect.width < 700f || inRect.height < HeaderHeight + FooterHeight + 3 * RowHeight;
+            try
             {
-                SkillDef skill = skills[i];
-                Rect row = new Rect(0f, y, viewRect.width, RowHeight);
-                // 隔行底色 + 悬停高亮改为直绘，避免 DrawDataRow 的闭包分配
-                if (i % 2 == 0) Widgets.DrawLightHighlight(row);
-                if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
-                DrawSkillRow(row, skill, pool);
-                y += RowHeight;
-            }
-
-            Widgets.EndScrollView();
-        }
-
-        private void DrawSkillRow(Rect row, SkillDef skillDef, CLPTPoolData pool)
-        {
-            SkillRecord record = pawn.skills?.GetSkill(skillDef);
-
-            const float labelW = 160f;
-            const float levelW = 60f;
-            const float grantedW = 84f;
-            const float costW = 100f;
-            const float btnW = 96f;
-
-            float x = row.x + 6f;
-
-            Text.Font = GameFont.Small;
-            Text.Anchor = TextAnchor.MiddleLeft;
-
-            // 技能名
-            string label = string.IsNullOrEmpty(skillDef.skillLabel)
-                ? skillDef.LabelCap.ToString()
-                : skillDef.skillLabel.CapitalizeFirst();
-            Widgets.Label(new Rect(x, row.y, labelW, row.height), label);
-            x += labelW;
-
-            // 当前基础等级
-            string levelText = record == null ? "-" : record.levelInt.ToString();
-            Widgets.Label(new Rect(x, row.y, levelW, row.height), levelText);
-            x += levelW;
-
-            // 本池子已授予的层数
-            int granted = pool.GetGranted(skillDef);
-            Widgets.Label(new Rect(x, row.y, grantedW, row.height), granted > 0 ? "+" + granted : "—");
-            x += grantedW;
-
-            // 下一级所需经验 / 是否可点
-            bool canInvest = false;
-            string costText = "—";
-            float need = 0f;
-            if (record != null && !record.TotallyDisabled && record.levelInt < SkillRecord.MaxLevel)
-            {
-                need = SkillRecord.XpRequiredToLevelUpFrom(record.levelInt);
-                if (need > 0f)
+                Text.WordWrap = false;
+                GUI.color = Color.white;
+                var skills = GetOrderedSkills();
+                float rowsHeight = skills.Count * RowHeight;
+                Rect page = inRect;
+                if (compact)
                 {
-                    costText = need.ToString("F0");
-                    canInvest = pool.poolXp >= need;
+                    page = new(0, 0, System.Math.Max(700f, inRect.width - 20f), HeaderHeight + rowsHeight + FooterHeight);
+                    Widgets.BeginScrollView(inRect, ref compactScroll, page);
                 }
+                DrawHeader(page, pool, skills);
+                Rect list = new(page.x, page.y + HeaderHeight, page.width, page.height - HeaderHeight - FooterHeight);
+                Rect view = new(0, 0, list.width - 20f, rowsHeight);
+                if (!compact) Widgets.BeginScrollView(list, ref scrollPosition, view);
+                for (int i = 0; i < skills.Count; i++)
+                {
+                    Rect row = new(compact ? list.x : 0, (compact ? list.y : 0) + i * RowHeight, view.width, RowHeight);
+                    DrawSkillRow(row, skills[i], pool, i % 2 == 0);
+                }
+                if (!compact) Widgets.EndScrollView();
+                DrawFooter(new(page.x, page.yMax - FooterHeight, page.width, FooterHeight), pool);
+                if (compact) Widgets.EndScrollView();
             }
-
-            GUI.color = canInvest ? Color.white : new Color(0.65f, 0.65f, 0.65f);
-            Widgets.Label(new Rect(x, row.y, costW, row.height), costText);
-            GUI.color = Color.white;
-            x += costW;
-
-            // 加点按钮（不可点时置灰，不用 disabledReason 弹提示，避免每帧重建）
-            Rect btnRect = new Rect(x, row.y + 4f, btnW, row.height - 8f);
-            if (Widgets.ButtonText(btnRect, "QING_CLPT_Btn_Invest".Translate().ToString(), true, true, canInvest))
+            finally
             {
-                InvestIn(skillDef, pool);
+                Text.WordWrap = oldWrap;
+                Text.Font = oldFont;
+                Text.Anchor = oldAnchor;
+                GUI.color = oldColor;
             }
-
-            Text.Anchor = TextAnchor.UpperLeft;
         }
 
-        /// <summary>
-        /// 底部区：提示文字独占第一行，重置按钮在第二行。
-        /// 顺序固定 —— 文字在上、按钮在下，两者都不会碰到窗口正中的关闭按钮。
-        /// </summary>
+        private static void Caption(Rect rect, string value, Color color,
+            TextAnchor anchor = TextAnchor.MiddleLeft, GameFont font = GameFont.Small)
+        {
+            Text.Font = font;
+            Text.Anchor = anchor;
+            GUI.color = color;
+            Widgets.Label(rect, value);
+            GUI.color = Color.white;
+        }
+
+        private static string Xp(float value) => System.MathF.Floor(value).ToString("N0");
+
+        // 与 TryGrantNextLevel 一致，基础等级不含天赋修正。
+        private static float Price(SkillRecord record) =>
+            record == null || record.TotallyDisabled || record.levelInt >= SkillRecord.MaxLevel
+                ? 0f : SkillRecord.XpRequiredToLevelUpFrom(record.levelInt);
+
+        private void DrawHeader(Rect page, CLPTPoolData pool, List<SkillDef> skills)
+        {
+            float x = page.x, y = page.y, w = page.width;
+            int ready = 0;
+            foreach (SkillDef skill in skills)
+            {
+                float price = Price(pawn.skills?.GetSkill(skill));
+                if (price > 0 && pool.poolXp >= price) ready++;
+            }
+            Caption(new(x, y, w - 240, 32), WindowTitle + "   /   " + pawn.LabelShortCap.ToString(),
+                Color.white, TextAnchor.MiddleLeft, GameFont.Medium);
+            Caption(new(page.xMax - 232, y, 200, 32), "QING_CLPT_Header_Ready".Translate(ready).ToString(),
+                Mint, TextAnchor.MiddleRight);
+
+            int level = pool.EffectiveLevel;
+            float remaining = pool.poolXp;
+            for (int i = 0; i < level; i++) remaining -= SkillRecord.XpRequiredToLevelUpFrom(i);
+            float next = level < SkillRecord.MaxLevel ? SkillRecord.XpRequiredToLevelUpFrom(level) : 0f;
+            float fraction = next > 0 ? System.Math.Clamp(remaining / next, 0f, 1f) : 1f;
+            float a = w * 0.39f, b = w * 0.34f;
+            DrawMetric(new(x, y + 36, a - 4, 64), "QING_CLPT_Header_Available".Translate().ToString(),
+                Xp(pool.poolXp) + " XP", Cyan);
+            Rect equivalent = new(x + a, y + 36, b - 4, 64);
+            DrawMetric(equivalent, "QING_CLPT_Header_Level".Translate().ToString(), level.ToString(), Cyan);
+            Rect track = new(equivalent.x + 58, equivalent.y + 40, equivalent.width - 72, 7);
+            Widgets.DrawBoxSolid(track, Track);
+            track.width *= fraction;
+            if (track.width > 0) Widgets.DrawBoxSolid(track, Cyan);
+            if (Mouse.IsOver(equivalent))
+                TooltipHandler.TipRegion(equivalent, "QING_CLPT_Header_Explain".Translate().ToString() + "\n" +
+                    (next > 0 ? Xp(remaining) + " / " + Xp(next) + " XP" : "QING_CLPT_Row_Max".Translate().ToString()));
+            DrawMetric(new(x + a + b, y + 36, w - a - b, 64), "QING_CLPT_Header_Granted".Translate().ToString(),
+                "+" + pool.TotalGrantedLevels, Gold);
+
+            var c = GetColumns(new Rect(x, y + 102, w - 20, 30));
+            Caption(c.Name, "QING_CLPT_Col_Skill".Translate().ToString(), Muted);
+            Caption(c.Bar, "QING_CLPT_Col_Level".Translate().ToString(), Muted);
+            Caption(c.Granted, "QING_CLPT_Col_Granted".Translate().ToString(), Gold, TextAnchor.MiddleCenter);
+            Caption(c.Cost, "QING_CLPT_Col_Cost".Translate().ToString(), Muted, TextAnchor.MiddleRight);
+        }
+
+        private static void DrawMetric(Rect rect, string label, string value, Color accent)
+        {
+            Widgets.DrawBoxSolid(rect, Panel);
+            Widgets.DrawBoxSolid(new(rect.x, rect.y, 3, rect.height), accent);
+            Caption(new(rect.x + 14, rect.y + 3, rect.width - 20, 24), label, Muted);
+            Caption(new(rect.x + 14, rect.y + 24, rect.width - 20, 36), value, accent,
+                TextAnchor.MiddleLeft, GameFont.Medium);
+        }
+
+        private static (Rect Name, Rect Level, Rect Bar, Rect Granted, Rect Cost, Rect Action)
+            GetColumns(Rect row) => (
+                new(row.x + 8, row.y, 126, row.height),
+                new(row.x + 160, row.y, 32, row.height),
+                new(row.x + 200, row.y, row.width - 486, row.height),
+                new(row.xMax - 280, row.y, 76, row.height),
+                new(row.xMax - 204, row.y, 92, row.height),
+                new(row.xMax - 100, row.y + 3, 96, row.height - 6));
+
+        private void DrawSkillRow(Rect row, SkillDef skill, CLPTPoolData pool, bool alternate)
+        {
+            var c = GetColumns(row);
+            SkillRecord record = pawn.skills?.GetSkill(skill);
+            bool disabled = record == null || record.TotallyDisabled;
+            float cost = Price(record);
+            bool ready = cost > 0 && pool.poolXp >= cost;
+            bool preview = ready && Mouse.IsOver(c.Action);
+            bool flash = lastInvested == skill && System.Environment.TickCount64 < flashUntil;
+            if (alternate) Widgets.DrawBoxSolid(row, Panel);
+            if (Mouse.IsOver(row)) Widgets.DrawHighlight(row);
+
+            string name = string.IsNullOrEmpty(skill.skillLabel) ? skill.LabelCap.ToString() : skill.skillLabel.CapitalizeFirst();
+            Text.Font = GameFont.Small;
+            string shortName = name.Truncate(c.Name.width);
+            Caption(c.Name, shortName, disabled ? Muted : Color.white);
+            if (shortName != name) TooltipHandler.TipRegion(c.Name, name);
+            if (!disabled && record.passion != Passion.None)
+                GUI.DrawTexture(new Rect(c.Name.xMax, row.y + 6, 22, 22),
+                    record.passion == Passion.Major ? SkillUI.PassionMajorIcon : SkillUI.PassionMinorIcon);
+
+            int level = disabled ? 0 : record.levelInt;
+            Caption(c.Level, disabled ? "—" : level.ToString(), flash ? Gold : Color.white, TextAnchor.MiddleCenter);
+            float step = c.Bar.width / SkillRecord.MaxLevel;
+            for (int i = 0; i < SkillRecord.MaxLevel; i++)
+            {
+                bool lit = (preview && i == level) || (flash && i == level - 1);
+                Color fill = lit ? Gold : i < level ? Cyan : Track;
+                float height = disabled ? 2 : lit ? 18 : 12;
+                Widgets.DrawBoxSolid(new(c.Bar.x + i * step, row.y + (row.height - height) / 2,
+                    step - (i % 5 == 4 ? 3 : 1), height), fill);
+            }
+
+            int granted = pool.GetGranted(skill);
+            if (granted > 0)
+                Widgets.DrawBoxSolid(new(c.Granted.x + 10, row.y + 5, c.Granted.width - 20, 24), new Color(.28f, .23f, .14f));
+            Caption(c.Granted, granted > 0 ? "+" + granted : "—", granted > 0 ? Gold : Muted, TextAnchor.MiddleCenter);
+            Caption(c.Cost, cost > 0 ? Xp(cost) : "—", ready ? Color.white : Muted, TextAnchor.MiddleRight);
+
+            if (ready)
+            {
+                Widgets.DrawBoxSolid(c.Action, preview ? Mint : new Color(.13f, .30f, .25f));
+                Caption(c.Action, "QING_CLPT_Btn_Invest".Translate().ToString() + " +1",
+                    preview ? Panel : Mint, TextAnchor.MiddleCenter);
+                if (preview)
+                    TooltipHandler.TipRegion(c.Action, "QING_CLPT_Row_Preview".Translate(level, level + 1, Xp(pool.poolXp - cost)).ToString());
+                if (Widgets.ButtonInvisible(c.Action)) InvestIn(skill, pool);
+            }
+            else if (cost > 0)
+            {
+                string missing = System.MathF.Ceiling(cost - pool.poolXp).ToString("N0");
+                Caption(c.Action, "QING_CLPT_Row_Short".Translate(missing).ToString(), Muted, TextAnchor.MiddleCenter, GameFont.Tiny);
+            }
+            else
+            {
+                Caption(c.Action, (disabled ? "QING_CLPT_Row_Disabled" : "QING_CLPT_Row_Max").Translate().ToString(),
+                    disabled ? Muted : Cyan, TextAnchor.MiddleCenter);
+            }
+        }
+
         private void DrawFooter(Rect rect, CLPTPoolData pool)
         {
-            const float btnW = 210f;
-
-            // 第 1 行：提示文字（灰色小字，横跨整宽）
-            Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.MiddleLeft;
-            GUI.color = new Color(0.75f, 0.75f, 0.75f);
-            Widgets.Label(
-                new Rect(rect.x, rect.y, rect.width, HintHeight),
-                "QING_CLPT_Footer_Hint".Translate((CLPTPoolData.RefundRate * 100f).ToString("F0")).ToString());
-            GUI.color = Color.white;
+            Widgets.DrawBoxSolid(new(rect.x, rect.y, rect.width, 1), Track);
+            float w = rect.width - 184;
+            Caption(new(rect.x + 6, rect.y + 5, w / 2, 28),
+                "QING_CLPT_Footer_Spent".Translate(Xp(pool.spentXp)).ToString(), Gold);
+            Caption(new(rect.x + 6 + w / 2, rect.y + 5, w / 2, 28),
+                "QING_CLPT_Footer_Refund".Translate(Xp(pool.spentXp * CLPTPoolData.RefundRate)).ToString(), Mint);
+            Caption(new(rect.x + 6, rect.y + 33, w, 28),
+                "QING_CLPT_Footer_Hint".Translate((CLPTPoolData.RefundRate * 100f).ToString("F0")).ToString(),
+                Muted, TextAnchor.MiddleLeft, GameFont.Tiny);
+            Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-
-            // 第 2 行：重置按钮（靠左，远离中央关闭按钮）
-            Rect resetRect = new Rect(rect.x, rect.y + HintHeight + 8f, btnW, ButtonHeight);
-            if (DrawDangerButton(resetRect, "QING_CLPT_Btn_Reset".Translate().ToString()))
-            {
+            if (DrawDangerButton(new(rect.xMax - 166, rect.y + 16, 160, 34), "QING_CLPT_Btn_Reset".Translate().ToString()))
                 ResetAll(pool);
-            }
         }
 
         // ==================== 交互 ====================
@@ -245,8 +267,10 @@ namespace QING_Traits
         {
             if (pool.TryGrantNextLevel(pawn, skillDef, out float cost, out string failKey))
             {
+                lastInvested = skillDef;
+                flashUntil = System.Environment.TickCount64 + 550;
                 Messages.Message(
-                    "QING_CLPT_Msg_Invested".Translate(skillDef.LabelCap.ToString(), cost.ToString("F0")).ToString(),
+                    "QING_CLPT_Msg_Invested".Translate(skillDef.LabelCap.ToString(), Xp(cost)).ToString(),
                     MessageTypeDefOf.PositiveEvent,
                     false);
                 return;
@@ -261,8 +285,9 @@ namespace QING_Traits
         private void ResetAll(CLPTPoolData pool)
         {
             float refund = pool.RefundAndReset();
+            lastInvested = null;
             Messages.Message(
-                "QING_CLPT_Msg_Reset".Translate(refund.ToString("F0")).ToString(),
+                "QING_CLPT_Msg_Reset".Translate(Xp(refund)).ToString(),
                 MessageTypeDefOf.NeutralEvent,
                 false);
         }

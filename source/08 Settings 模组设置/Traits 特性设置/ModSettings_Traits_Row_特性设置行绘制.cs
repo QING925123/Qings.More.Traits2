@@ -80,7 +80,7 @@ namespace QING_Traits
             if (rect.y % 68 < 34) Widgets.DrawLightHighlight(rect);
             Widgets.DrawHighlightIfMouseover(rect);
 
-            float currentVal = Settings.GetCommonality(row.Def, row.Data);
+            float currentVal = Settings.GetCommonalityForKey(row.Def, row.Data, row.Key);
             float originalVal = row.OriginalCommonality;
             bool isEnabled = currentVal > 0f;
 

@@ -70,7 +70,10 @@ namespace QING_Traits.EventBus
             /// 这里由 Add / Remove 维护计数；Pawn 被 GC 回收时收不到回调，
             /// 所以数值只会偏大，仅作趋势参考。
             /// </summary>
-            public override int ItemCount => entryCount;
+            public override int ItemCount
+            {
+                get { lock (syncRoot) return entryCount; }
+            }
 
             /// <summary>
             /// 作用域：GameState —— 缓存内容跟随角色的 hediff 集合，读档会换成新的 HediffSet
@@ -89,15 +92,18 @@ namespace QING_Traits.EventBus
 
             public override void Clear()
             {
-                // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear()，那是 .NET Core 3.0+ 才有的 API」——
-                // 本工程目标框架是 net10.0（1.7 用 WaylithCLR / CoreCLR），Clear() 早已可用。
-                // 现在做「物理清空 + 纪元 +1」双保险：
-                //   · cache.Clear() 让条目立刻消失，不必等 Pawn 被 GC —— 读档瞬间内存立刻回落；
-                //   · cacheEpoch++ 兜住边角情况：清空那一刻若有外部代码已持有旧 CacheEntry 引用，
-                //     它的 epoch 与本纪元不符，IsStillValid 仍会判失效。
-                cache.Clear();
-                cacheEpoch++;
-                entryCount = 0;
+                lock (syncRoot)
+                {
+                    // 【I8 勘误】原注释称「ConditionalWeakTable 没有 Clear()，那是 .NET Core 3.0+ 才有的 API」——
+                    // 本工程目标框架是 net10.0（1.7 用 WaylithCLR / CoreCLR），Clear() 早已可用。
+                    // 现在做「物理清空 + 纪元 +1」双保险：
+                    //   · cache.Clear() 让条目立刻消失，不必等 Pawn 被 GC —— 读档瞬间内存立刻回落；
+                    //   · cacheEpoch++ 兜住边角情况：清空那一刻若有外部代码已持有旧 CacheEntry 引用，
+                    //     它的 epoch 与本纪元不符，IsStillValid 仍会判失效。
+                    cache.Clear();
+                    cacheEpoch++;
+                    entryCount = 0;
+                }
             }
 
             public override void Refresh()
@@ -124,6 +130,7 @@ namespace QING_Traits.EventBus
         /// Pawn → 该 Pawn 身上的事件计数器列表。
         /// 键为弱引用，Pawn 被回收后条目自动消失，无需手动清理。
         /// </summary>
+        private static readonly object syncRoot = new();
         private static readonly ConditionalWeakTable<Pawn, CacheEntry> cache = new();
 
         /// <summary>
@@ -136,32 +143,32 @@ namespace QING_Traits.EventBus
         /// <param name="pawn">要查询的殖民者，允许为 null</param>
         internal static List<HediffComp_QING_EventCounter> GetCounters(Pawn pawn)
         {
-            // 防御性空值检查：Pawn 可能已死亡/被销毁，或健康状态尚未初始化
-            if (pawn?.health?.hediffSet == null)
-                return Empty;
-
-            HediffSet set = pawn.health.hediffSet;
-
-            // 命中且三层校验全过 —— 直接返回，这是常态路径
-            if (cache.TryGetValue(pawn, out CacheEntry entry) && entry.IsStillValid(pawn, set))
+            lock (syncRoot)
             {
-                CacheManagerImpl.Instance.RecordHit();
-                return entry.Counters;
+                // 防御性空值检查：Pawn 可能已死亡/被销毁，或健康状态尚未初始化
+                if (pawn?.health?.hediffSet == null)
+                    return Empty;
+
+                HediffSet set = pawn.health.hediffSet;
+
+                // 命中且三层校验全过 —— 直接返回，这是常态路径
+                if (cache.TryGetValue(pawn, out CacheEntry entry) && entry.IsStillValid(pawn, set))
+                {
+                    CacheManagerImpl.Instance.RecordHit();
+                    return entry.Counters;
+                }
+
+                // 未命中或已失效：重新扫描一次
+                CacheManagerImpl.Instance.RecordMiss();
+                List<HediffComp_QING_EventCounter> built = Build(pawn, set);
+
+                // 更新与失效、清空在同一把锁内，替换现有条目不增加计数。
+                cache.AddOrUpdate(pawn, new CacheEntry(set, built, cacheEpoch));
+                if (entry == null)
+                    entryCount++;
+
+                return built;
             }
-
-            // 未命中或已失效：重新扫描一次
-            CacheManagerImpl.Instance.RecordMiss();
-            List<HediffComp_QING_EventCounter> built = Build(pawn, set);
-
-            // ConditionalWeakTable.Add 对已存在的键会抛 ArgumentException，
-            // 因此必须先 Remove 再 Add（Remove 对不存在的键是安全的空操作）
-            // 覆盖旧条目时计数先减回去，保证 entryCount 不漂移
-            if (cache.Remove(pawn))
-                entryCount--;
-            cache.Add(pawn, new CacheEntry(set, built, cacheEpoch));
-            entryCount++;
-
-            return built;
         }
 
         /// <summary>
@@ -173,9 +180,12 @@ namespace QING_Traits.EventBus
         /// <param name="pawn">缓存所属的殖民者，允许为 null</param>
         internal static void Invalidate(Pawn pawn)
         {
-            // Remove 返回 true 才代表真的移除了一条，避免 entryCount 误减
-            if (pawn != null && cache.Remove(pawn))
-                entryCount--;
+            lock (syncRoot)
+            {
+                // Remove 返回 true 才代表真的移除了一条，避免 entryCount 误减
+                if (pawn != null && cache.Remove(pawn))
+                    entryCount--;
+            }
         }
 
         /// <summary>

@@ -11,7 +11,7 @@
 	<!-- EN: 同袍·援护 -->
 	<QING_Hediff_AllyGuard.label>Comrade: Support</QING_Hediff_AllyGuard.label>
 	<!-- EN: 敌意如潮水，我亦如洪流。\n\n‹color=#00FF00›10格范围内，每3名敌人提升一个等级。‹/color› -->
-	<QING_Hediff_LoneArmy.description>Hostility comes as a tide; I answer as a flood.\n\n&lt;color=#00FF00&gt;Within 10 tiles, every 3 enemies raises one level.&lt;/color&gt;</QING_Hediff_LoneArmy.description>
+	<QING_Hediff_LoneArmy.description>Hostility comes as a tide; I answer as a flood.\n\n&lt;color=#00FF00&gt;Within 10 cells, every 3 enemies raises one level.&lt;/color&gt;</QING_Hediff_LoneArmy.description>
 	<!-- EN: 孤军 -->
 	<QING_Hediff_LoneArmy.label>Lone Army</QING_Hediff_LoneArmy.label>
 	<!-- EN: 战意昂扬·Ⅰ -->
@@ -31,7 +31,7 @@
 	<!-- EN: 军阵·号令 -->
 	<QING_Hediff_Phalanx.label>Phalanx: Command</QING_Hediff_Phalanx.label>
 	<!-- EN: 我身边的一切皆是暮日的曦光...\n\n‹color=#00FF00›30格范围内，每5个尸体提升一个等级。‹/color› -->
-	<QING_Hediff_RealmDeath.description>All around me is the twilight glow of a dying sun...\n\n&lt;color=#00FF00&gt;Within 30 tiles, every 5 corpses raises one level.&lt;/color&gt;</QING_Hediff_RealmDeath.description>
+	<QING_Hediff_RealmDeath.description>All around me is the twilight glow of a dying sun...\n\n&lt;color=#00FF00&gt;Within 30 cells, every 5 corpses raises one level.&lt;/color&gt;</QING_Hediff_RealmDeath.description>
 	<!-- EN: 死亡领域 -->
 	<QING_Hediff_RealmDeath.label>Realm of Death</QING_Hediff_RealmDeath.label>
 	<!-- EN: 死域·一 -->
@@ -45,7 +45,7 @@
 	<!-- EN: 死域·五（终） -->
 	<QING_Hediff_RealmDeath.stages.4.label>Death Realm - V (Final)</QING_Hediff_RealmDeath.stages.4.label>
 	<!-- EN: “敬奉死亡，以命为殇”\n\n‹color=#00FF00›30格范围内，每1个尸体提升1%意识，逐个递减。‹/color› -->
-	<QING_Hediff_SoulFerry.description>"Revere death; let life be the mourning rite."\n\n&lt;color=#00FF00&gt;Within 30 tiles, each corpse grants 1% consciousness, diminishing with each one.&lt;/color&gt;</QING_Hediff_SoulFerry.description>
+	<QING_Hediff_SoulFerry.description>"Revere death; let life be the mourning rite."\n\n&lt;color=#00FF00&gt;Within 30 cells, each corpse grants 1% consciousness, diminishing with each one.&lt;/color&gt;</QING_Hediff_SoulFerry.description>
 	<!-- EN: 灵魂摆渡 -->
 	<QING_Hediff_SoulFerry.label>Soul Ferry</QING_Hediff_SoulFerry.label>
 </LanguageData>

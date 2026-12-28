@@ -24,7 +24,7 @@
 		<degreeDatas>
 			<li>
 				<label>超凡智能</label>
-				<description>{PAWN_nameDef}的神经系统已与一种高度有序的超凡微械集群深度共生。这些结构精密的纳米单元持续运行，将其认知过程提升至远超常规生物脑的维度。{PAWN_possessive}意识能够在瞬间并行处理海量数据流，无论是分析机械蓝图、计算轨道参数还是解析加密协议，{PAWN_pronoun}的思维效率都呈现出非人级的精准与速度。\n\n然而，这种演化的代价是的情感交换根本性的隔阂。\n\n&lt;color=#00FF00&gt;社交能力丧失；【技能】\n - 暂时提高一名其他殖民者的“远程暴击率”&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的神经系统已与一种高度有序的超凡微械集群深度共生。这些结构精密的纳米单元持续运行，将其认知过程提升至远超常规生物脑的维度。{PAWN_possessive}意识能够在瞬间并行处理海量数据流，无论是分析机械蓝图、计算轨道参数还是解析加密协议，{PAWN_pronoun}的思维效率都呈现出非人级的精准与速度。\n\n可一旦要和人打交道，{PAWN_pronoun}连一句寒暄都得反复推演。\n\n&lt;color=#00FF00&gt; - 无法从事社交工作。\n【技能】\n - “数字分析”：使自己或另一名类人角色的远程暴击率提高100个百分点，持续200秒。冷却10天。&lt;/color&gt;</description>
 				<statOffsets>
 					<ReadingSpeed>1</ReadingSpeed>
 					<!-- 阅读速度 -->
@@ -66,7 +66,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古遗血</label>
-				<description>{PAWN_nameDef}是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。{PAWN_possessive}的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜\n\n&lt;color=#00FF00&gt;【状态】\n - 附近的敌人越多，获得的增益越强。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是从永冻冰川深处挖掘出的黄金时代最后的生物兵器。其基因模板经过黄金时代的战争科技极致优化，骨骼密度与神经传导速度均达到理论极限。肌肉记忆深处封存着完整的近身格斗程序与战术机动模式，无需思考，躯体便能自主执行最致命的攻击序列与最精准的防御姿态。\n\n然而，这份完美的战争天赋却与时代格格不入。{PAWN_possessive}的战斗逻辑建立在早已失传的战场协议之上。面对依靠电子迷雾掩护的无人机集群、基于灵能的心灵打击，或是完全不遵循任何交战规则的虫群生物，那些刻入本能的反应有时会显得低效甚至危险。其存在本身是对古代战争艺术的活体诠释，但在这个连“战争”定义都已全然改变的时代，这副为旧日战场铸造的身躯，必须重新学习如何在全新的地狱中存活并取胜。\n\n&lt;color=#00FF00&gt;【状态】\n - 半径10格内的敌人越多，近战伤害越高，受到的伤害和崩溃临界值越低，最高6级。&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeHitChance>5</MeleeHitChance>
 					<!--近战命中-->
@@ -122,7 +122,7 @@
 		<degreeDatas>
 			<li>
 				<label>先古裔影</label>
-				<description>与那些被冰川封存的近战同类不同，{PAWN_nameDef}是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。{PAWN_pronoun}作为一个仍然在续运行的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明“古代人”的黄金时代真理。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」获得临时强化&lt;/color&gt;</description>
+				<description>与那些被冰川封存的近战同类不同，{PAWN_nameDef}是黄金时代为“绝对远程优势”概念而塑造的活体兵器原型。{PAWN_pronoun}作为一个仍在运转的观测与猎杀单元，在漫长的时光中以最低代谢状态持续迭代自身的远程猎杀逻辑，完全放弃了低效的近战猎杀。\n如今重返现世，这副为“绝对距离优势”而生的古老身躯，必须重新学习如何在灵能干扰、电子迷雾与虫群风暴中，继续证明黄金时代的远程作战理论。\n\n&lt;color=#00FF00&gt;【状态】\n - 「击杀」后强化5秒，提高移速、近战命中和射击精度，降低承伤和崩溃临界值。&lt;/color&gt;</description>
 				<statOffsets>
 					<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
 					<!--射击精度-->
@@ -207,7 +207,7 @@
 		<degreeDatas>
 			<li>
 				<label>帝国之御</label>
-				<description>{PAWN_nameDef}来自某个被虫群吞噬的闪耀世界最后壁垒的防线指挥官。当虫海涌过融化的合金城墙时，指挥序列仅剩{PAWN_pronoun}一人的声音仍在战术网络中回响。{PAWN_possessive}坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，{PAWN_pronoun}才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n{PAWN_nameDef}的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，{PAWN_pronoun}要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt;【状态】\n - 「护盾」帝国之御\n - 禁用大部分工作类型&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在一个被虫群吞噬的闪耀世界担任指挥官，负责守卫最后的堡垒。当虫海涌过融化的合金城墙时，指挥序列仅剩{PAWN_pronoun}一人的声音仍在战术网络中回响。{PAWN_possessive}坚守的每一条走廊、炸毁的每一个节点闸门，都在为平民撤退争取毫秒级的时间。直到王庭内殿的支柱在酸蚀中倾覆，{PAWN_pronoun}才接过近卫指挥官递来的、浸透生物血液的逃生舱密钥——那是全舰队列出的最后一张离场许可。\n\n{PAWN_nameDef}的使命从未改变：构筑防线，计算牺牲，在绝对的毁灭到来前守住最后一方空间。只是如今，{PAWN_pronoun}要守护的，不再是辉煌的帝国王庭，而是一处简陋的殖民地边界。\n\n&lt;color=#00FF00&gt; - 无法从事大部分工作。\n【状态】\n - 「护盾」帝国之御能吸收大量伤害，停止受击一段时间后开始充能。单次伤害超出剩余容量时，护盾破裂，超出部分仍会穿透。破盾后需长时间冷却才能重新充能。&lt;/color&gt;</description>
 				<statOffsets>
 					<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
 					<!--护甲等级系数 钝器-->
@@ -332,7 +332,7 @@
 		<degreeDatas>
 			<li>
 				<label>折冲尊俎</label>
-				<description>{PAWN_nameDef}精通在通讯台前处理复杂的对话协议。多年的经验让{PAWN_pronoun}能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。\n\n&lt;color=#00FF00&gt;【技能】\n - 群体召回&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}精通在通讯台前处理复杂的对话协议。多年的经验让{PAWN_pronoun}能从贸易商含糊的报价中剥离出真实意图，区分情绪性言辞与实质性要求，也能在派系代表充满威胁性的通牒里准确辨别出对方实际可接受的条款底线，计算每一次让步的长期成本，并在恰当的时机给出最佳选项。\n\n&lt;color=#00FF00&gt;【技能】\n - “群体召回”：施法6秒，将指定位置半径4.5格内除自己外的玩家阵营单位传送到身边，需预留空间。&lt;/color&gt;</description>
 				<statOffsets>
 					<NegotiationAbility>1</NegotiationAbility>
 					<!--谈判能力系数-->
@@ -372,7 +372,7 @@
 		<degreeDatas>
 			<li>
 				<label>超逸绝尘</label>
-				<description>{PAWN_nameDef}的肉体是远古时期黑暗超凡智能的一项“杰作”。{PAWN_possessive}被那种非人的存在以未知技术进行深度重写，移除了所有被视为“冗余”或“缺陷”的生理驱动模块。无需摄入有机养分，其细胞代谢直接耦合于一套精完美的内部能量循环系统。\n\n这种“完美”的代价，是与一切自然生命节律的彻底脱节。{PAWN_pronoun}不会感到饥饿、疲惫或困倦，同样也难以再理解他人对这些基本需求的执着与挣扎。\n\n&lt;color=#00FF00&gt; - 豁免所有生理需求.（所有生理需求豁免类需要面板刷新后生效，比如保存载入）&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}的肉体是远古时期黑暗超凡智能的一项“杰作”。一套精密的内部能量循环系统接管了身体的运转，让{PAWN_pronoun}无需进食，也不必睡眠。\n\n如今，{PAWN_nameDef}很难理解，为什么有人愿意花上半天时间准备一顿晚餐，又为什么一张柔软的床铺能让人如此满足。\n\n&lt;color=#00FF00&gt; - 豁免食物、休息、舒适、室外、室内、娱乐及美观需求。\n - 其他特殊需求仍可能存在。\n - 若需求面板未更新，可尝试重新打开面板或保存后读档。&lt;/color&gt;</description>
 				<disablesNeeds>
 					<!--需求禁用-->
 					<li>Food</li>
@@ -402,8 +402,7 @@
 		<degreeDatas>
 			<li>
 				<label>全域感知</label>
-				<description>{PAWN_nameDef}的感官神经呈现出一种罕见的超敏化状态。这种神经系统的异常生理特征能让{PAWN_pronoun}的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】\n - 意识+100%&lt;/color&gt;
-                </description>
+				<description>{PAWN_nameDef}的感官神经呈现出一种罕见的超敏化状态。这种神经系统的异常生理特征能让{PAWN_pronoun}的视觉能解析更高帧率的光线变化，听觉可接收更宽频谱的声波，嗅觉与触觉也远超常人。\n\n&lt;color=#00FF00&gt;【状态】\n - 意识+100%&lt;/color&gt;</description>
 				<statFactors>
 					<RestFallRateFactor>1.15</RestFallRateFactor>
 					<!-- 休息需求下降速度 -->
@@ -426,4 +425,17 @@
 			</li>
 		</modExtensions>
 	</TraitDef>
+	
+  <TraitDef>
+    <defName>QING_WXGX</defName>
+    <degreeDatas>
+      <li>
+        <label>万象归墟</label>
+        <description>一颗无光的星辰寄宿在{PAWN_nameDef}体内。每当它吞没一具躯壳，星海中便会多出一道能再次睁开双眼的倒影。\n\n&lt;color=#00FF00&gt;【技能】\n - “星渊吞噬”：仅真身可用。引导15秒吞噬一具类人尸体，获得1点噬星点，成功后冷却1天。无法吞噬异常尸体、星骸化身或其他万象归墟持有者。若真身能使用死者最擅长的技能，还会获得该技能累计经验的5%。\n - “星骸化身”：在真身与当前化身之间切换。化身无法学习或遗忘技能。化身死亡时回归真身，失去该化身及其强化，10天内无法再次化形。\n - “万象星录”：除当前化身外，可永久保存1名角色，暂存3名角色。每消耗10点噬星点可强化当前化身一级，战斗、生存、生产各限5级。当前化身三系满级后，吞噬不再获得噬星点。&lt;/color&gt;</description>
+        <statFactors>
+          <QING_BodyPartMaxHealthFactor>0.5</QING_BodyPartMaxHealthFactor>
+        </statFactors>
+      </li>
+    </degreeDatas>
+  </TraitDef>
 </Defs>

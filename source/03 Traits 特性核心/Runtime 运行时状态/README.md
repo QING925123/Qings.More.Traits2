@@ -13,13 +13,16 @@
 | [GameComponent_HediffExtension_主框架.cs](GameComponent_HediffExtension_主框架.cs) | ExposeData 读写 RuntimeInstances。查 RebuildEventBuckets、ProcessEventBucket 和 DoTickInternal，区分事件触发和轮询。 |
 | [GameComponent_HediffExtension_实例管理与清理.cs](GameComponent_HediffExtension_实例管理与清理.cs) | 生成后查 RefreshSpawnedPawn。移除时查 RemoveTraitEffects，有匹配实例时注销，没有时走 CleanupHediffsBySourceTrait。范围效果由实例按来源释放。 |
 | [TraitHediffRuntimeInstance_主框架.cs](TraitHediffRuntimeInstance_主框架.cs) | 从 Tick、TickPolled 到 TickCore，确认是否需要轮询及上下文是否更新。 |
-| [TraitHediffRuntimeInstance_条件检查.cs](TraitHediffRuntimeInstance_条件检查.cs) | 沿 checker.Check(context) 查过滤与条件组合。自管理组件还要查 IsSelfManagedHediff。 |
+| [TraitHediffRuntimeInstance_条件检查.cs](TraitHediffRuntimeInstance_条件检查.cs) | 沿 checker.Check(context) 查过滤与条件组合。 |
 | [TraitHediffRuntimeInstance_Hediff应用.cs](TraitHediffRuntimeInstance_Hediff应用.cs) | 沿 ApplyToPawn、ApplyValidated、AttachSource 查目标与来源。范围效果查 ApplyRadiusEffect。 |
 | [TraitHediffRuntimeInstance_Hediff移除与事件.cs](TraitHediffRuntimeInstance_Hediff移除与事件.cs) | 检查移除时如何识别属于当前来源的状态，并核对事件清理。 |
+| [TraitSilence_特性静默.cs](../Silence%20特性静默/TraitSilence_特性静默.cs) | 静默区域内单独检查 Suppresses、BlocksAbility 与 RefreshPawn。 |
 
 ## 状态归属
 
-游戏组件持有实例集合，单个实例保存自身状态。读档重建索引时须保留来源关系。
+框架按应用条件和目标资格挂载状态。已有实例通过来源标记认领，重复刷新保留原实例，多个来源共享时只释放失效的来源，最后一个来源消失才由框架移除状态。没有归属证据的同名状态不接管。
+
+组件自行维护计数、计时、严重度、存档和主动移除。一次性任务使用 applyOnce 防止完成后重新挂载。读档先恢复 qingOwnedInstances，再由有效特性补齐来源。离图或静默时冻结进度。旧标记接口和配置 Def 仅为扩展保留一个版本。
 
 ## 修改与回归
 

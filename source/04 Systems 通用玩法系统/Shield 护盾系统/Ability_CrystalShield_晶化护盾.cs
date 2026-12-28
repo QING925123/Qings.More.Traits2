@@ -16,12 +16,12 @@ namespace QING_Traits
         /// <summary>
         /// 晶化值最大值
         /// </summary>
-        public float crystalEnergyMax = 100f;
+        public float crystalEnergyMax = 80f;
 
         /// <summary>
         /// 护盾冷却时间（游戏刻）
         /// </summary>
-        public int cooldownTicks = 60000; // 1天 = 60000游戏刻
+        public int cooldownTicks = 600000; // 10游戏天，实际冷却由 AbilityDef 控制
 
         public CompProperties_AbilityCrystalShield()
         {
@@ -141,7 +141,7 @@ namespace QING_Traits
         /// </summary>
         public override string ExtraLabelMouseAttachment(LocalTargetInfo target)
         {
-            return "QING_CrystalShield.Description".Translate();
+            return "QING_CrystalShield_AbilityTip".Translate(Props.crystalEnergyMax.ToString("F0"));
         }
     }
 }

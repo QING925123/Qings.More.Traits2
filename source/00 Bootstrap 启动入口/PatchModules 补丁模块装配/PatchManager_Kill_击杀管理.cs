@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using System;
 using Verse;
 using QING_Traits.EventBus;
@@ -64,10 +65,16 @@ namespace QING_Traits.PatchSystem.Kill
             /// <summary>
             /// 前置补丁：在小人断气的一瞬间触发事件
             /// </summary>
-            public static void Kill_Pre(Pawn __instance, DamageInfo? dinfo)
+            internal static void Kill_Pre(Pawn __instance, DamageInfo? dinfo,
+                out (StarArchive record, Map map, IntVec3 cell, Caravan caravan, System.Collections.Generic.List<Pawn> owners) __state)
             {
+                __state = default;
+                if (__instance?.health?.hediffSet.HasHediff(StarDefs.QING_StarAvatar) == true)
+                    __state = (StarArchives.CurrentArchive?.FindRecord(__instance), __instance.MapHeld,
+                        __instance.PositionHeld, __instance.GetCaravan(), null);
                 if (__instance == null || Current.ProgramState != ProgramState.Playing) return;
 
+                __state.owners = History.GameComponent_TraitHistory.CaptureOwners(__instance);
                 // 触发殖民者死亡事件（事件总线）
                 Pawn killer = null;
                 if (dinfo.HasValue && dinfo.Value.Instigator is Pawn instigator)
@@ -86,11 +93,18 @@ namespace QING_Traits.PatchSystem.Kill
             /// 统一入口：所有需要监听 Pawn.Kill 事件的逻辑都在这里分发
             /// 包括：心慈手软心情惩罚、机械师网络缓存清理
             /// </summary>
-            public static void Kill_Post(Pawn __instance, DamageInfo? dinfo)
+            internal static void Kill_Post(Pawn __instance, DamageInfo? dinfo,
+                (StarArchive record, Map map, IntVec3 cell, Caravan caravan, System.Collections.Generic.List<Pawn> owners) __state)
             {
                 // 入口检查：只检查null
                 // 注意：Postfix执行时Pawn已经被Kill()标记为Destroyed，这是正常行为！
                 if (__instance == null) return;
+
+                if (__instance.Dead && __state.owners != null)
+                    foreach (var owner in __state.owners)
+                        History.GameComponent_TraitHistory.Instance?.Bond(owner, __instance, died: true);
+
+                __state.record?.Shatter(__state.map, __state.cell, __state.caravan);
 
                 // ===== 0. 蹒跚怪：把已死亡的突变体从 SpawnedShamblers 注册表摘除 =====
                 // 原版缺陷（1.7.9782 实证）：
@@ -197,3 +211,4 @@ namespace QING_Traits.PatchSystem.Kill
         }
     }
 }
+

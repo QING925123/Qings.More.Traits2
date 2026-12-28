@@ -23,6 +23,10 @@
         <colorHex>#FF6B9D</colorHex>
         <displayPriority>10</displayPriority>
                         <traitDefNames>
+            <li>QING_KXZ</li>
+            <li>QING_DHJ</li>
+            <li>QING_RMZS</li>
+            <li>QING_AJ</li>
             <li>QING_GBZY</li>
             <li>QING_DQP</li>
             <li>QING_SCBQ</li>
@@ -106,6 +110,8 @@
         <colorHex>#E04B4B</colorHex>
         <displayPriority>20</displayPriority>
                         <traitDefNames>
+            <li>QING_WXGX</li>
+            <li>QING_JJLS</li>
             <li>QING_XCSR</li>
             <li>QING_DXG</li>
             <li>QING_HYKJ</li>
@@ -315,6 +321,9 @@
         <colorHex>#4BA3E0</colorHex>
         <displayPriority>40</displayPriority>
                         <traitDefNames>
+            <li>QING_DHJ</li>
+            <li>QING_RMZS</li>
+            <li>QING_AJ</li>
             <li>QING_CZLY</li>
             <li>QING_QSGM</li>
             <li>QING_BXBF</li>
@@ -384,6 +393,9 @@
         <colorHex>#9C6BE0</colorHex>
         <displayPriority>50</displayPriority>
                         <traitDefNames>
+            <li>QING_KXZ</li>
+            <li>QING_WXGX</li>
+            <li>QING_JJLS</li>
             <li>QING_SCBQ</li>
             <li>QING_JS</li>
             <li>QING_SSKJ</li>
@@ -572,6 +584,7 @@
         <colorHex>#B07A5A</colorHex>
         <displayPriority>70</displayPriority>
                         <traitDefNames>
+            <li>QING_WXGX</li>
             <li>QING_YS</li>
             <li>QING_QJTP</li>
             <li>QING_RF</li>

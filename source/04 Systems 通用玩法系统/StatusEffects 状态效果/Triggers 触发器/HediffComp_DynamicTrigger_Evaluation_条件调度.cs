@@ -1,8 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using RimWorld;
-using RimWorld.Planet;
 using Verse;
 using QING_Traits.ConditionCheckers;
 
@@ -82,7 +77,7 @@ namespace QING_Traits
             }
 
             // 其他检测器暂不支持多阶段，回退到bool
-            bool result = EvaluateSingleChecker(pawn, checkerId);
+            bool result = EvaluateConditionChecker(pawn);
             return result ? 1 : 0;
         }
 
@@ -116,7 +111,7 @@ namespace QING_Traits
                 cachedSingleChecker = CreateConfiguredChecker(Props.conditionCheckerId);
             }
             // 多检测器模式
-            else if (Props.conditionCheckerIds != null && Props.conditionCheckerIds.Count > 0)
+            if (Props.conditionCheckerIds != null && Props.conditionCheckerIds.Count > 0)
             {
                 cachedMultiCheckers = new IConditionChecker[Props.conditionCheckerIds.Count];
                 for (int i = 0; i < Props.conditionCheckerIds.Count; i++)
@@ -138,6 +133,10 @@ namespace QING_Traits
             if (string.IsNullOrEmpty(checkerId)) return null;
 
             // 以下为内建检测器，直接创建并从Props配置参数
+            if (CheckerParameterFactory.Handles(checkerId))
+                return CheckerParameterFactory.Create(checkerId, Props.checkerParameters, Props.conditionCheckerIds?.Count > 1);
+            if (PawnBodyPartCheckerFactory.Handles(checkerId))
+                return PawnBodyPartCheckerFactory.Create(checkerId, Props.checkerParameters, mixed: Props.conditionCheckerIds?.Count > 1);
             switch (checkerId)
             {
                 case "PawnTimeOfDay":

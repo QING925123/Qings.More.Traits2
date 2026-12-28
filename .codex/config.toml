@@ -1,3 +1,10 @@
+# 为共享的 AGENTS.md 留出增长空间。专属规则由 Codex 在开工时另读。
+project_doc_max_bytes = 65536
+developer_instructions = """
+在本仓库工作时，每个新会话首次处理任务前、上下文压缩后若规则缺失，先从仓库根目录读取 .codex/RIMWORLD_AGENT.md 全文，按其中的机械姬协作规则工作。
+结合当前用户要求和适用的 AGENTS.md 执行。若专属文件缺失或无法读取，明确告知并继续遵循可用的项目约定。
+"""
+
 [mcp_servers.deepseek_delegate]
 command = 'node'
 args = ['tools/DeepSeekMcp/deepseek-mcp.mjs']

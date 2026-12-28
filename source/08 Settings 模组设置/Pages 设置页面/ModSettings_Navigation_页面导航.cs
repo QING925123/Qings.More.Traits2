@@ -1,23 +1,18 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>处理窗口绘制、快捷键和主次标签分派。任务与事件列表共享行布局常量。</summary>
     public partial class Qing_Mod
     {
         public override void DoSettingsWindowContents(Rect inRect)
         {
             Qing_ModSettings.EnsureInitialized();
 
-            // 每帧把设置项同步到动画层：在 Other 页拨动动画开关后立刻生效，不用关窗重开。
+            // 每帧把设置项同步到动画层：在 视觉特效页拨动动画开关后立刻生效，不用关窗重开。
             // 开销只有一次 bool 赋值。
             QingUIAnim.Enabled = Settings.EnableUIAnimations;
 
@@ -85,7 +80,7 @@ namespace QING_Traits
         }
 
         /// <summary>标签页总数，供循环切页取模用</summary>
-        private const int TabCount = 6;
+        private const int TabCount = 7;
 
         /// <summary>
         /// 任务 / 事件列表行里「开关」到「名称」的水平间距。
@@ -151,7 +146,7 @@ namespace QING_Traits
             // 有输入焦点就到此为止，下面的裸键（方向键等）一律不接管
             if (!GUI.GetNameOfFocusedControl().NullOrEmpty()) return;
 
-            // ── Ctrl+数字：直跳指定页（1..6 对应六个标签）
+            // ── Ctrl+数字：直跳指定页（1..7 对应七个标签）
             if (ctrl)
             {
                 int index = -1;
@@ -169,6 +164,8 @@ namespace QING_Traits
                     case KeyCode.Keypad5: index = 4; break;
                     case KeyCode.Alpha6:
                     case KeyCode.Keypad6: index = 5; break;
+                    case KeyCode.Alpha7:
+                    case KeyCode.Keypad7: index = 6; break;
                     default: break;
                 }
 
@@ -209,13 +206,14 @@ namespace QING_Traits
 
         /// <summary>
         /// 按当前标签页分发到各页绘制方法。
-        /// 单独抽出来是为了让转场逻辑只作用于「一个 Rect」，不必重复六遍分支。
+        /// 单独抽出来是为了让转场逻辑只作用于「一个 Rect」，不必重复分支。
         /// </summary>
         private void DispatchTabContent(Rect inner)
         {
             if (currentTab == SettingsTab.General) DoGeneralSettings(inner.ContractedBy(QingTheme.GapS));
             else if (currentTab == SettingsTab.Traits) DoTraitSettings(inner);
             else if (currentTab == SettingsTab.Events) DoEventsSettings(inner.ContractedBy(QingTheme.GapXS));
+            else if (currentTab == SettingsTab.Visuals) DoVisualSettings(inner.ContractedBy(QingTheme.GapXS));
             else if (currentTab == SettingsTab.Other) DoOtherSettings(inner.ContractedBy(QingTheme.GapXS));
             else if (currentTab == SettingsTab.Notice) DoNoticeSettings(inner.ContractedBy(QingTheme.GapXS));
             else DoAuthorNoteSettings(inner.ContractedBy(QingTheme.GapXS));
@@ -223,16 +221,17 @@ namespace QING_Traits
 
         /// <summary>
         /// 惰性重建标签文本缓存。
-        /// 只在第一次绘制（或关窗后重开）时翻译，避免每帧六次 Translate。
+        /// 只在第一次绘制（或关窗后重开）时翻译，避免每帧多次 Translate。
         /// </summary>
         private void EnsureTabLabels()
         {
-            if (mainTabLabels.Count != 6)
+            if (mainTabLabels.Count != TabCount)
             {
                 mainTabLabels.Clear();
                 mainTabLabels.Add("QING_Settings_Tab_General".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Traits".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Events".Translate());
+                mainTabLabels.Add("QING_Settings_Tab_Visuals".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Other".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_Notice".Translate());
                 mainTabLabels.Add("QING_Settings_Tab_AuthorNote".Translate());
@@ -245,11 +244,12 @@ namespace QING_Traits
                 eventsTabLabels.Add("QING_Settings_Events_Tab_GameEvents".Translate());
             }
 
-            if (traitsTabLabels.Count != 2)
+            if (traitsTabLabels.Count != 3)
             {
                 traitsTabLabels.Clear();
                 traitsTabLabels.Add("QING_Settings_Traits_Tab_Traits".Translate());
                 traitsTabLabels.Add("QING_Settings_Traits_Tab_Tags".Translate());
+                traitsTabLabels.Add("QING_Settings_Markers_Title".Translate());
 
 
             // 特性列表页「编辑列」四段单选：索引必须与绘制处的 activeEditMode 计算保持一致

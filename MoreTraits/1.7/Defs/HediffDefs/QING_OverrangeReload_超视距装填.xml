@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <HediffDef>
+        <defName>QING_OverrangeReload</defName>
+        <label>快速装填</label>
+        <description>远程击杀敌人后，装填速度提高30%，持续5秒。再次触发刷新持续时间。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <tendable>false</tendable>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>300</disappearsAfterTicks>
+            </li>
+        </comps>
+        <stages>
+            <li>
+                <statFactors>
+                    <RangedCooldownFactor>0.76923077</RangedCooldownFactor>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+    <HediffDef Abstract="False">
+        <defName>QING_OverrangeTask</defName>
+        <label>超视距 · 远程击杀</label>
+        <description>远程击杀一名敌人，获得5秒快速装填。可重复完成。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <tendable>false</tendable>
+        <comps>
+            <li Class="QING_Traits.HediffCompProperties_QING_EventCounter">
+                <counterType>RangedHostileKill</counterType>
+                <maxCount>1</maxCount>
+                <removeOnTrigger>false</removeOnTrigger>
+                <rewards>
+                    <li>
+                        <rewardType>Hediff</rewardType>
+                        <target>Self</target>
+                        <hediffDef>QING_OverrangeReload</hediffDef>
+                        <hediffSeverity>1</hediffSeverity>
+                        <hediffDuration>300</hediffDuration>
+                        <hediffRemoveOldHediff>true</hediffRemoveOldHediff>
+                    </li>
+                </rewards>
+            </li>
+        </comps>
+    </HediffDef>
+</Defs>

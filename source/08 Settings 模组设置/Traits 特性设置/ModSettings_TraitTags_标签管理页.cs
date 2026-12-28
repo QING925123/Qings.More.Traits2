@@ -473,7 +473,7 @@ namespace QING_Traits
             for (int i = 0; i < defs.Count; i++)
             {
                 TraitDef def = defs[i];
-                if (def == null)
+                if (def == null || TraitAvailability.IsInternal(def))
                 {
                     continue;
                 }

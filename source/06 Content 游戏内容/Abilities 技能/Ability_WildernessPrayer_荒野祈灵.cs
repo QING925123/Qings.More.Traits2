@@ -1,7 +1,6 @@
 using RimWorld;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using Verse;
 
 namespace QING_Traits
@@ -12,7 +11,7 @@ namespace QING_Traits
     public class CompAbilityEffect_WildernessPrayer : CompAbilityEffect
     {
         // 可治愈的疾病列表
-        private static readonly List<string> CurableDiseases =
+        private static readonly HashSet<string> CurableDiseases =
         [
             "Flu", "Plague", "Malaria", "SleepingSickness",
             "FibrousMechanites", "SensoryMechanites", "GutWorms", "MuscleParasites",
@@ -23,52 +22,74 @@ namespace QING_Traits
             "WoundInfection", "LungRot", "ScariaInfection", "FoodPoisoning"
         ];
 
-        // 可能触发的游戏事件列表
-        private static readonly List<string> PossibleGameConditions =
+        // 权重只在本地图可用的候选之间分配，时长单位为游戏小时。
+        private readonly record struct EventOption(string Name, int Weight, int MinHours, int MaxHours,
+            bool Anomaly = false);
+
+        private static readonly EventOption[] Events =
         [
-            // 极光 - Aurora
-            "Aurora",
-            // 火山冬天 - VolcanicWinter
-            "VolcanicWinter",
-            // 日食 - Eclipse
-            "Eclipse",
-            // 血雨 - BloodRain
-            "BloodRain",
-            // 闪电风暴 - Flashstorm
-            "Flashstorm",
-            // 有毒尘埃 - ToxicFallout
-            "ToxicFallout",
-            // 死亡阴霾 - DeathPall
-            "DeathPall",
-            // 灰色阴霾 - GrayPall
-            "GrayPall",
-            // 非自然黑暗 - UnnaturalDarkness
-            "UnnaturalDarkness"
+            new("Aurora", 20, 24, 72),
+            new("Eclipse", 18, 24, 48),
+            new("Flashstorm", 15, 2, 6),
+            new("GrayPall", 12, 24, 48, true),
+            new("VolcanicWinter", 10, 24, 72),
+            new("ToxicFallout", 10, 24, 48),
+            new("BloodRain", 7, 6, 12, true),
+            new("DeathPall", 5, 6, 12, true),
+            new("UnnaturalDarkness", 3, 6, 12, true)
         ];
+
+        private static GameConditionDef Available(EventOption option, Map map)
+        {
+            if (map == null || (option.Anomaly && !ModsConfig.AnomalyActive)) return null;
+            // 原版闪电风暴需要在地图边缘各留 8 格。
+            if (option.Name == "Flashstorm" && (map.Size.x <= 16 || map.Size.z <= 16)) return null;
+            var def = DefDatabase<GameConditionDef>.GetNamedSilentFail(option.Name);
+            if (def == null || (!def.allowUnderground && map.generatorDef.isUnderground) ||
+                GameCondition.MapExcludedByFilter(def, map)) return null;
+
+            for (var manager = map.gameConditionManager; manager != null; manager = manager.Parent)
+                foreach (var active in manager.ActiveConditions)
+                    if (active.CanApplyOnMap(map) &&
+                        (!def.CanCoexistWith(active.def) || !active.def.CanCoexistWith(def))) return null;
+            return def;
+        }
+
+        private static bool NeedsTreatment(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.health?.hediffSet == null) return false;
+            foreach (var h in pawn.health.hediffSet.hediffs)
+                if (h.Visible && ((h is Hediff_Injury && h.TendableNow()) || CurableDiseases.Contains(h.def.defName)))
+                    return true;
+            return false;
+        }
+
+        public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest) =>
+            target.Pawn != null && base.CanApplyOn(target, dest) && Valid(target);
 
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
+            // 长吟唱期间目标可能已获治疗，或地图条件已变化。
+            if (!Valid(target)) return;
+            var map = parent.pawn.Map;
+            var weights = new float[Events.Length];
+            for (int i = 0; i < Events.Length; i++)
+                if (Available(Events[i], map) != null) weights[i] = Events[i].Weight;
+            int index = MPSafeRandom.SelectByWeight(weights, parent.pawn, "PrayerConditionSelect");
+            if (index < 0 || index >= Events.Length || weights[index] <= 0) return;
+            var choice = Events[index];
+            var def = Available(choice, map);
+            if (def == null) return;
+            int hours = MPSafeRandom.RangeInclusive(choice.MinHours, choice.MaxHours, parent.pawn, "PrayerConditionDuration");
+            var condition = GameConditionMaker.MakeCondition(def, hours * GenDate.TicksPerHour);
+
             base.Apply(target, dest);
-
-            if (target.Pawn == null)
-            {
-                LogUtil.Error("QING.WildernessPrayer.TargetNullError".Translate());
-                return;
-            }
-
-            Pawn targetPawn = target.Pawn;
-
-            // 1. 包扎所有伤口
-            HealAllWounds(targetPawn);
-
-            // 2. 治愈1-3个疾病
-            CureRandomDiseases(targetPawn);
-
-            // 3. 触发随机游戏事件
-            string triggeredCondition = TriggerRandomGameCondition();
-
-            // 4. 显示效果消息
-            ShowEffectMessages(targetPawn, triggeredCondition);
+            map.gameConditionManager.RegisterCondition(condition);
+            HealAllWounds(target.Pawn);
+            CureRandomDiseases(target.Pawn);
+            AbilityAudio.Play(parent, target);
+            Messages.Message("QING_Prayer_Result".Translate(parent.pawn.LabelShort, target.Pawn.LabelShort,
+                def.label, hours), target.Pawn, MessageTypeDefOf.NeutralEvent);
         }
 
         /// <summary>
@@ -80,7 +101,7 @@ namespace QING_Traits
                 return;
 
             // 获取所有伤口
-            List<Hediff> wounds = [.. pawn.health.hediffSet.hediffs.Where(h => h is Hediff_Injury && h.Visible)];
+            List<Hediff> wounds = [.. pawn.health.hediffSet.hediffs.Where(h => h is Hediff_Injury && h.Visible && h.TendableNow())];
 
             foreach (Hediff wound in wounds)
             {
@@ -118,91 +139,18 @@ namespace QING_Traits
             }
 
             // 使用联机兼容的确定性随机数，确保联机同步
-            int diseasesToCure = MPSafeRandom.RangeInclusive(1, Mathf.Min(3, diseases.Count), pawn, "PrayerCureCount");
-            List<Hediff> diseasesToRemove = [.. diseases.InRandomOrder().Take(diseasesToCure)];
-
-            foreach (Hediff disease in diseasesToRemove)
+            int diseasesToCure = MPSafeRandom.RangeInclusive(1, System.Math.Min(3, diseases.Count), pawn, "PrayerCureCount");
+            for (int i = 0; i < diseasesToCure; i++)
             {
+                int index = MPSafeRandom.RangeInclusive(0, diseases.Count - 1, pawn, "PrayerDisease", i);
+                Hediff disease = diseases[index];
+                diseases.RemoveAt(index);
                 pawn.health.RemoveHediff(disease);
                 if (Prefs.DevMode)
                 {
                     LogUtil.Message("QING.WildernessPrayer.DiseaseCured".Translate(pawn.LabelShort, disease.Label));
                 }
             }
-        }
-
-        /// <summary>
-        /// 触发随机游戏事件
-        /// </summary>
-        private string TriggerRandomGameCondition()
-        {
-            Map map = parent.pawn.Map;
-            if (map == null)
-                return null;
-
-            // 使用联机兼容的确定性随机选择，确保联机同步
-            string conditionDefName = MPSafeRandom.SelectFromList(PossibleGameConditions, parent.pawn, "PrayerConditionSelect");
-            GameConditionDef conditionDef = DefDatabase<GameConditionDef>.GetNamedSilentFail(conditionDefName);
-
-            if (conditionDef == null)
-            {
-                LogUtil.Error("QING.WildernessPrayer.ConditionDefNotFound".Translate(conditionDefName));
-                return null;
-            }
-
-            // 创建游戏事件
-            GameCondition condition = GameConditionMaker.MakeCondition(conditionDef);
-            condition.startTick = Find.TickManager.TicksGame;
-
-            // 使用联机兼容的确定性随机数，确保联机同步
-            int durationTicks = MPSafeRandom.RangeInclusive(300000, 600000, parent.pawn, "PrayerConditionDuration"); // 5-10天
-            condition.Duration = durationTicks;
-
-            // 添加到地图
-            map.gameConditionManager.RegisterCondition(condition);
-
-            if (Prefs.DevMode)
-            {
-                int days = durationTicks / 60000;
-                LogUtil.Message("QING.WildernessPrayer.ConditionTriggered".Translate(conditionDef.label, days));
-            }
-
-            return conditionDef.label;
-        }
-
-        /// <summary>
-        /// 显示效果消息
-        /// </summary>
-        private void ShowEffectMessages(Pawn targetPawn, string triggeredCondition)
-        {
-            // 显示治疗消息
-            Messages.Message(
-                "QING.WildernessPrayer.HealMessage".Translate(
-                    parent.pawn.LabelShort,
-                    targetPawn.LabelShort
-                ),
-                targetPawn,
-                MessageTypeDefOf.PositiveEvent
-            );
-
-            // 显示触发的环境事件
-            if (!string.IsNullOrEmpty(triggeredCondition))
-            {
-                // 使用联机兼容的确定性随机数，确保联机同步
-                int durationDays = MPSafeRandom.RangeInclusive(1, 3, parent.pawn, "PrayerConditionDisplay");
-                Messages.Message(
-                    "QING.WildernessPrayer.ConditionMessage".Translate(triggeredCondition, durationDays),
-                    parent.pawn,
-                    MessageTypeDefOf.NeutralEvent
-                );
-            }
-
-            // 显示环境事件警告
-            Messages.Message(
-                "QING.WildernessPrayer.WarningMessage".Translate(),
-                parent.pawn,
-                MessageTypeDefOf.NegativeEvent
-            );
         }
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
@@ -227,7 +175,16 @@ namespace QING_Traits
                 return false;
             }
 
-            return true;
+            if (!NeedsTreatment(targetPawn))
+            {
+                if (throwMessages) Messages.Message("QING_Prayer_NoTreatment".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
+            foreach (var option in Events)
+                if (Available(option, parent.pawn.Map) != null) return true;
+
+            if (throwMessages) Messages.Message("QING_Prayer_NoEvent".Translate(), MessageTypeDefOf.RejectInput);
+            return false;
         }
     }
 }

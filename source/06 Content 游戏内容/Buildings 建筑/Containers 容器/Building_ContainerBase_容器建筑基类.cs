@@ -147,13 +147,13 @@ namespace QING_Traits
         /// <summary>
         /// 容器Tick逻辑（替代原Tick override）
         /// 不直接重写Tick()，避免多人联机模组扫描到开放泛型Building_ContainerBase&lt;TSubject&gt;时Harmony补丁失败
-        /// 由具体子类的Tick()显式调用此方法
+        /// 由具体子类的 Tick 或 TickRare 显式调用此方法
         /// 
         /// 支持两种模式：
         /// 1. 一次性处理模式：倒计时结束后自动完成并弹出Pawn
         /// 2. 持续运行模式：持续运行直到手动弹出（如发电机）
         /// </summary>
-        protected void DoContainerTick()
+        protected void DoContainerTick(int elapsedTicks)
         {
 
             if (!isProcessing) return;
@@ -166,12 +166,7 @@ namespace QING_Traits
                 {
                     isProcessing = false;
                     ticksRemaining = -1;
-                    // 确保电力输出重置为0
-                    CompPowerTrader power = this.GetComp<CompPowerTrader>();
-                    if (power != null)
-                    {
-                        power.PowerOn = false;
-                    }
+                    OnContinuousOperationTick();
                     return;
                 }
                 
@@ -179,7 +174,7 @@ namespace QING_Traits
                 OnContinuousOperationTick();
 
                 // 定期恢复容器内Pawn的生理需求（模拟休眠舱效果）
-                stasisTickCounter++;
+                stasisTickCounter += elapsedTicks;
                 if (stasisTickCounter >= 6000)
                 {
                     stasisTickCounter = 0;
@@ -195,7 +190,7 @@ namespace QING_Traits
 
             if (ticksRemaining > 0)
             {
-                ticksRemaining--;
+                ticksRemaining = System.Math.Max(0, ticksRemaining - elapsedTicks);
                 OnProcessingTick();
             }
             else

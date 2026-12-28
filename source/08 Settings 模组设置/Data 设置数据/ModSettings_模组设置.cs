@@ -1,13 +1,7 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
@@ -30,6 +24,7 @@ namespace QING_Traits
         Manual = 3
     }
 
+    /// <summary>集中声明设置字段与默认值。保存格式见持久化分部，写回定义的逻辑见设置应用分部。</summary>
     public partial class Qing_ModSettings : ModSettings
     {
         // 存储的是绝对值 Commonality
@@ -51,7 +46,7 @@ namespace QING_Traits
         // 特性槽位设置
         public int minTraitSlots = 2;
         public int maxTraitSlots = 3;
-
+        
         // 年龄分段特性设置（Biotech DLC）
         public bool NoTraitsForBabies = true; // 婴儿是否无特性（<1岁）- 默认关闭特性
         public bool NoTraitsForChildren = true; // 儿童是否无特性（1-12岁）- 默认关闭特性
@@ -59,7 +54,7 @@ namespace QING_Traits
         public int BabyTraitsMax = 2; // 婴儿最大特性数
         public int ChildrenTraitsMin = 1; // 儿童最小特性数
         public int ChildrenTraitsMax = 3; // 儿童最大特性数
-
+        
         // 特性概率系统
         public Dictionary<int, float> TraitProbabilities = []; // 成人特性概率
         public Dictionary<int, float> ChildrenTraitProbabilities = []; // 儿童特性概率
@@ -94,6 +89,7 @@ namespace QING_Traits
         /// 运行期由 TraitPoolRegistry.ApplyUserTags() 包装成临时 QING_TraitTagDef 参与池计算。
         /// </remarks>
         public List<TraitPool.UserTraitTag> CustomTraitTags = [];
+        internal Dictionary<string, string> EventTagSlots = [];
 
         /// <summary>
         /// 玩家手动给特性打上的标签（覆盖式写入，每个特性最多一条记录）。
@@ -107,8 +103,23 @@ namespace QING_Traits
         // 特性通知设置
         public bool ShowTraitNotifications = true; // 是否显示特性通知
         public bool ShowLegendaryCraftNotifications = true; // 是否显示传奇品质制作/建造消息
+        public bool ShowDataGeneratorNotifications = true;
 
         // ========== 限伤系统设置 ==========
+        public bool ShowPassiveFx = true;
+        public bool ShowDeathFx = true;
+        public bool ShowActiveFx = true;
+        public bool ShowAllFx = true;
+        public bool EnableSkillAudio = true;
+        public int SkillAudioVolume = 100;
+        public int SkillChargeVolume = 80;
+        internal HashSet<string> MutedSkillSounds = [];
+        internal bool SoundEnabled(SoundDef sound) => sound != null && !MutedSkillSounds.Contains(sound.defName);
+        // 只保存关闭的标识。总开关和分类开关不覆盖逐项选择。
+        internal Dictionary<string, bool> VisualChoices = [];
+        internal bool Selected(string id) => !VisualChoices.TryGetValue(id, out bool enabled) || enabled;
+        internal bool AllowsVisual(string id, bool passive = false) =>
+            ShowAllFx && (passive ? ShowPassiveFx : ShowActiveFx) && Selected(id);
         public bool ShowLimitDamageMote = true; // 限伤飘字显示（默认开启；关闭后限伤触发/次数恢复的头顶飘字全部不显示）
 
         // ========== 事件触发框架设置 ==========
@@ -127,6 +138,13 @@ namespace QING_Traits
         // ========== UI显示设置 ==========
         public bool ShowForcedPassions = true;                 // 是否显示附加热情 (默认开启)
         public bool ShowDisabledWorkTags = true;               // 是否显示禁用工作 (默认开启)
+        public bool ShowTraitMarkers = true;
+        public bool MarkHostiles = true;
+        public bool MarkPlayerPawns = false;
+        public bool MarkNeutrals = true;
+        public int TraitMarkerSize = 22;
+        internal List<TraitMarkerRule> MarkerRules = [];
+        public Dictionary<string, bool> TraitMarkerOverrides = [];
         public bool ShowImmuneHediffs = true;                  // 是否显示免疫健康状态 (默认开启)
         public bool ShowConflictingTraits = true;                // 是否显示互斥特性 (默认开启)
         public bool ShowSkillForgetRate = true;                // 是否显示技能遗忘速度 (默认开启)
@@ -160,7 +178,7 @@ namespace QING_Traits
         /// 设置界面动效开关（默认关闭）。
         /// 控制扫描线、呼吸光、开关拇指滑行、数值脉冲这些纯装饰效果。
         /// 默认关是有意的：动效只是调味，不该让"快速改个设置"变成要等它演完。
-        /// 由 Other 页「UI 显示设置」里的开关写入，每帧同步到 QingUIAnim.Enabled。
+        /// 由 视觉特效页「UI 显示设置」里的开关写入，每帧同步到 QingUIAnim.Enabled。
         /// </summary>
         public bool EnableUIAnimations = false;
 
@@ -188,5 +206,8 @@ namespace QING_Traits
         public List<RarityCustomSettings> RarityCustomSettingsList = [];
 
         private static bool initialized = false;
+
+        /// <summary>特性显示数据（几率/价格/稀有度）每变更一次递增，供特性列表排序脏标记使用</summary>
+        public int DisplayRevision;
     }
 }

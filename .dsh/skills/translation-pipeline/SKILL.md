@@ -8,8 +8,8 @@ description: 「青的更多特性2」的中英翻译流水线：中文内联在
 ## 0. 心智模型
 
 - **中文**直接内联写在 Def XML 里（`<label>` / `<description>` 的真实内容）。
-- **英文**放在 `MoreTraits\Languages\English\DefInjected\<Def类型目录>\*.xml`，用"键路径"覆盖 Def 字段。
-- 语言文件在**根目录** `MoreTraits\Languages\`，不在 `1.6\` / `1.7\` 版本目录下（两个版本共享）。
+- **英文**放在加载目录的 `Languages\English\DefInjected\<Def类型目录>\*.xml`，用键路径覆盖 Def 字段。
+- 共享译文放根目录，版本独有的定义、字段路径或译文放对应版本目录，详见 AGENTS.md §3、§5。导出和回填前核对目标目录，检查共享目录与当前版本合并后是否有重复键。旧版目录仍冻结。
 - 目录实况：`Languages\ChineseSimplified (简体中文)\Keyed`、`Languages\English\{About, DefInjected, Keyed}`。注意中文目录名带 ` (简体中文)` 后缀，这是既有约定，别改成 `ChineseSimplified`。
 - **语言文件必须恰好 1 个 UTF-8 BOM**，其余 XML 一个都不要。`deploy.ps1` 的 `Set-XmlEncoding` 会强制并修双 BOM。
 
@@ -21,7 +21,7 @@ description: 「青的更多特性2」的中英翻译流水线：中文内联在
 <stages><li><description>……</description></li></stages>    → QING_XXX.stages.0.description
 ```
 
-列表 `<li>` 用「父字段名 + 从 0 开始的序号」。全项目 1800+ 条含中文的 Def 字段，**手抄键名几乎必然出错**，所以一律用脚本生成。键名写错的后果：游戏不会崩，但控制台刷红字、该条翻译静默失效。
+列表 `<li>` 用「父字段名 + 从 0 开始的序号」。优先按当前 Def 用脚本生成，再核对列表顺序和人工补充键。键名写错的后果：游戏不会崩，但控制台刷红字、该条翻译静默失效。
 
 ## 2. 两个脚本的分工
 
@@ -43,7 +43,7 @@ tools\Apply-Translations.ps1     把值换掉（按 TSV 把英文写进去）
 
 两个必须知道的坑：
 
-1. **单 `<li>` 列表**：PowerShell 会把单元素数组解包成标量，`.Count` 变 `$null`，导致只挂一个 `<li>` 的列表被整段漏掉（历史上 343 个 TraitDef 只收集到 18 个键）。脚本里已用 `@( ... )` 包住命令调用修复——**你自己写类似遍历时也要这么包**。
+1. **单 `<li>` 列表**：PowerShell 会把单元素数组解包成标量，`.Count` 变 `$null`，导致只挂一个 `<li>` 的列表被整段漏掉。脚本里已用 `@( ... )` 包住命令调用修复——**你自己写类似遍历时也要这么包**。
 2. **人工补充键**：有些键源 XML 里根本没节点，但注入有效（最典型 `ThoughtDef` 顶层 `.label`）。脚本会把这类"孤儿键"原样搬到输出里，别手动删。
 
 输出末尾的报表要看两个红/黄段：**必须删除/归档的旧文件**（同目录撞键 → 游戏报 `Duplicate def-injected translation key`）和**未匹配的旧键**（Def 可能已改名/删除）。
@@ -54,7 +54,7 @@ tools\Apply-Translations.ps1     把值换掉（按 TSV 把英文写进去）
 |---|---|
 | `-TranslationFile` | 必填，TSV 路径（相对路径按项目根解析） |
 | `-DefInjectedDir` | 默认 `<项目根>\MoreTraits\1.6\Languages\English\DefInjected` ← **同为 1.6 默认** |
-| `-BackupDir` | 默认 `<项目根>\已归档\Languages_翻译重构\回填前备份` |
+| `-BackupDir` | 默认 `<项目根>\已归档\04_翻译与语言备份\Languages_翻译重构\回填前备份` |
 | `-WhatIf` | 只报告不写盘不备份 |
 
 TSV 格式（UTF-8、制表符、`#` 开头为注释）：
@@ -71,14 +71,17 @@ QING_BXBF.degreeDatas.0.label	Slovenly
 
 ## 3. 标准流程
 
-1. `powershell -NoProfile -File .\tools\Export-DefInjections.ps1 -DefsRoot .\MoreTraits\1.7\Defs -WhatIf` —— 先看缺口。
-2. 去掉 `-WhatIf` 正式铺键（合并新键、保留已有英文）。
-3. 在 `tools\Translations\` 里写/续写 TSV（现有 23 个批次文件，按主题分：`TraitDefs_*.tsv`、`HediffDefs_Batch*.tsv`、`ThoughtDefs_*.tsv`、`Batch18~23_*.tsv`）。
-4. `powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -WhatIf` 先预演，确认命中数合理再正式跑。
-5. 跑 `deploy.ps1` 让 `Set-XmlEncoding` 归一化 BOM。
+从项目根用 Windows PowerShell 执行。两个脚本的默认路径仍涉及旧分支，分别显式指定维护中的 Def 和共享翻译目录。回填脚本用路径长度计算文件限定和备份相对路径，传入无尾分隔符的绝对目录。
 
-## 4. 注意事项
+```powershell
+powershell -NoProfile -File .\tools\Export-DefInjections.ps1 -DefsRoot .\MoreTraits\1.7\Defs -WhatIf
+```
 
-- **不能用 `pwsh`**（本机没有）。`Apply-Translations.ps1` 的注释里示例写的是 `pwsh`，那是历史遗留，按 `powershell -NoProfile -File` 写。
-- **两个脚本的默认路径都还指着 `\1.6\`**，而语言目录其实在根下 `MoreTraits\Languages\`、Defs 主线在 `1.7\`。所以 1.7 的翻译操作要**显式传 `-DefsRoot .\MoreTraits\1.7\Defs`**，并核对 `-DefInjectedDir` 是否要指到 `MoreTraits\Languages\English\DefInjected`。改脚本默认值是待主人拍板的事，不要擅自改。
-- 一次只处理一个 TSV，跑完看报表再下一个；不要批量并行跑同一个 DefInjected 目录。
+核对新增键、旧键和文件归属，获批后去掉 `-WhatIf` 铺键。按主题准备 TSV，替换下例批次名后预演。
+
+```powershell
+$injections = (Resolve-Path -LiteralPath '.\MoreTraits\Languages\English\DefInjected').Path
+powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -DefInjectedDir $injections -WhatIf
+```
+
+确认限定路径、命中键和备份位置后再正式回填，一次一个批次。源文改变但旧译文仍是英文时，脚本会跳过，需逐项核对并更新。检查实际差异、中英占位符、标签、重复键、XML 解析和单 BOM。不要为了改编码运行部署。

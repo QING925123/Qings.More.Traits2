@@ -31,7 +31,7 @@
     DefInjected 根目录。默认 <项目根>\MoreTraits\1.6\Languages\English\DefInjected。
 
 .PARAMETER BackupDir
-    备份目录。默认 <项目根>\已归档\Languages_翻译重构\回填前备份。
+    备份目录。默认 <项目根>\已归档\04_翻译与语言备份\Languages_翻译重构\回填前备份。
 
 .PARAMETER WhatIf
     只报告将要发生的改动，不写盘、不备份。
@@ -63,7 +63,7 @@ if ([string]::IsNullOrWhiteSpace($DefInjectedDir)) {
     $DefInjectedDir = Join-Path $projectRoot 'MoreTraits\1.6\Languages\English\DefInjected'
 }
 if ([string]::IsNullOrWhiteSpace($BackupDir)) {
-    $BackupDir = Join-Path $projectRoot '已归档\Languages_翻译重构\回填前备份'
+    $BackupDir = Join-Path $projectRoot '已归档\04_翻译与语言备份\Languages_翻译重构\回填前备份'
 }
 if (-not [System.IO.Path]::IsPathRooted($TranslationFile)) {
     $TranslationFile = Join-Path $projectRoot $TranslationFile

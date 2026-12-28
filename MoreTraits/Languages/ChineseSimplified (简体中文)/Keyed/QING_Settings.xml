@@ -133,7 +133,7 @@
 	<!-- 特性遗传设置 -->
 	<QING_Settings_TraitInheritance_Title>特性遗传设置</QING_Settings_TraitInheritance_Title>
 	<QING_Settings_TraitInheritance_Enable>开启特性遗传功能</QING_Settings_TraitInheritance_Enable>
-	<QING_Settings_TraitInheritance_Enable_Tooltip>开启后，新生儿将从父母处遗传特性。\n\n• 遗传来的特性必定来自父母其中一方\n• 父母双方都有同一特性时，随机取其中一方的等级\n• 勾选「共有特质必然遗传」后，共有特性不占用数量槽位\n\n关闭时本页的详细选项会一起隐藏。</QING_Settings_TraitInheritance_Enable_Tooltip>
+	<QING_Settings_TraitInheritance_Enable_Tooltip>开启后，新生儿将从父母处遗传特性。\n\n• 遗传来的特性必定来自父母其中一方\n• 跳过基因赋予、受抑制和与新生儿已有特性互斥的特性\n• 父母双方都有同一特性时，随机取其中一方的等级\n• 勾选「共有特质必然遗传」后，共有特性不占用数量槽位\n\n关闭时本页的详细选项会一起隐藏。</QING_Settings_TraitInheritance_Enable_Tooltip>
 	<QING_Settings_TraitInheritance_Count>遗传特质数量: {0}</QING_Settings_TraitInheritance_Count>
 	<QING_Settings_TraitInheritance_Count_Tooltip>新生儿最多遗传几个特性。\n开启「共有特质必然遗传」时，父母双方共有的特性不占用这个数量。</QING_Settings_TraitInheritance_Count_Tooltip>
 	<QING_Settings_TraitInheritance_Mother>允许遗传母亲的特质</QING_Settings_TraitInheritance_Mother>
@@ -142,11 +142,22 @@
 	<QING_Settings_TraitInheritance_Father_Tooltip>允许从父亲身上遗传特性。\n父母两侧至少要选一方，否则不会遗传任何特性。</QING_Settings_TraitInheritance_Father_Tooltip>
 	<QING_Settings_TraitInheritance_Warning>请至少选择一方作为遗传来源</QING_Settings_TraitInheritance_Warning>
 	<QING_Settings_TraitInheritance_Shared>共有特质必然遗传</QING_Settings_TraitInheritance_Shared>
-	<QING_Settings_TraitInheritance_Shared_Tooltip>父母双方共有的特质将必然遗传给婴儿，且不占用遗传数量</QING_Settings_TraitInheritance_Shared_Tooltip>
+	<QING_Settings_TraitInheritance_Shared_Tooltip>开启时，优先遗传所有符合条件的共有特质，不占用遗传名额。关闭时，每种共有特质只参与一次随机抽取，抽中后占用一个名额。</QING_Settings_TraitInheritance_Shared_Tooltip>
 	<QING_Settings_TraitInheritance_Info>• 遗传特质必定来自于父母其中一方\n • 如果父母双方都有同一特质，则随机选择一方的等级\n • 共有特质不占用遗传数量槽位（当开启此选项时）</QING_Settings_TraitInheritance_Info>
 	<QING_Settings_TraitInheritance_DisabledInfo>特性遗传功能当前已关闭，开启后可配置详细选项</QING_Settings_TraitInheritance_DisabledInfo>
 
 	<!-- 特性概率系统 -->
+	<QING_Settings_TraitWeight_MinTraitSlotsTip>新角色的目标数量下限。候选不足时可能无法补齐。</QING_Settings_TraitWeight_MinTraitSlotsTip>
+	<QING_Settings_TraitWeight_MaxTraitSlotsTip>新角色的目标数量上限。受保护特性会保留，后续基因也可能增加特性。上限不能低于下限。</QING_Settings_TraitWeight_MaxTraitSlotsTip>
+	<QING_Settings_TraitWeight_YoungTip>开启后按固定目标数量调整，保留受保护特性。关闭后沿用原有结果。两种情况都不使用成人权重。</QING_Settings_TraitWeight_YoungTip>
+	<QING_Settings_TraitWeight_Scale>归一化可见权重（合计 100）</QING_Settings_TraitWeight_Scale>
+	<QING_Settings_TraitWeight_CountTip>滑块设置相对权重。只有范围内的档位参与抽取，右侧显示换算后的目标概率。</QING_Settings_TraitWeight_CountTip>
+	<QING_Settings_TraitWeight_VisibleTip>只把当前范围内的权重按比例调整到合计 100。隐藏档位保留原值。</QING_Settings_TraitWeight_VisibleTip>
+	<QING_Settings_TraitWeight_Off>关闭权重时，仍在上下限之间等概率抽取目标数量。</QING_Settings_TraitWeight_Off>
+	<QING_Settings_TraitWeight_Mean>平均目标数量  {0} 个</QING_Settings_TraitWeight_Mean>
+	<QING_Settings_TraitWeight_Uniform>区间内权重全为零，改用等概率抽取。平均目标 {0} 个</QING_Settings_TraitWeight_Uniform>
+	<QING_Settings_TraitWeight_Preview>{0} 个特性     权重 {1}     目标概率 {2}</QING_Settings_TraitWeight_Preview>
+	<QING_Settings_TraitWeight_Rules>适用范围　各派系新生成的类人角色，包括人类、异种人、HAR（外星人框架）及其他模组的类人种族。袭击者和访客同样适用。已有角色和成长时刻不受影响。启用生物科技时，未满 13 岁由下方年龄设置单独管理。\n豁免范围　动物、非类人机械族等非类人角色、调整前已有至少 5 个特性的角色，以及生成请求指定了强制特性或限制了年龄特性数量的角色。开局等非游玩阶段只处理允许生成成人的请求。\n特殊角色豁免　角色类型标识含 Special、Unique、Quest、Boss，或类型、背景标识含 LBD_、Miraboreasu 时跳过。\n数量保护　遵守种族的特性限制。HAR 额外生成的普通特性计入目标，可按差额删减。种族、角色类型、背景和剧本强制赋予的特性，基因来源及指定的性取向与关系特性均保留并占位。受保护特性或后续基因可能使数量超过上限，种族限制或候选不足可能使数量低于下限。</QING_Settings_TraitWeight_Rules>
 	<QING_Settings_TraitWeight_Title>特性概率系统</QING_Settings_TraitWeight_Title>
 	<QING_Settings_TraitWeight_Enable>启用特性权重系统</QING_Settings_TraitWeight_Enable>
 	<QING_Settings_TraitWeight_Desc>根据概率分布生成特性数量：</QING_Settings_TraitWeight_Desc>
@@ -178,6 +189,13 @@
 	<QING_Settings_Tab_General>首页</QING_Settings_Tab_General>
 	<QING_Settings_Tab_Traits>特性设置</QING_Settings_Tab_Traits>
 	<QING_Settings_Tab_Events>事件控制</QING_Settings_Tab_Events>
+	<QING_Settings_Tab_Visuals>视觉特效</QING_Settings_Tab_Visuals>
+	<QING_Settings_Display>显示</QING_Settings_Display>
+	<QING_Settings_Effects>特效</QING_Settings_Effects>
+	<QING_Settings_AllFx>特效总开关</QING_Settings_AllFx>
+	<QING_Settings_AllFx_Desc>关闭后暂停本模组的技能、被动及死亡动画，保留各项选择。界面显示、飘字和音效不受影响。</QING_Settings_AllFx_Desc>
+	<QING_Settings_DeathFx>死亡特效</QING_Settings_DeathFx>
+	<QING_Settings_ActiveFx>主动技能特效</QING_Settings_ActiveFx>
 	<QING_Settings_Tab_Other>其他</QING_Settings_Tab_Other>
 	<QING_Settings_Tab_AuthorNote>作者的话</QING_Settings_Tab_AuthorNote>
 	
@@ -208,6 +226,8 @@
 • 特性持有者提示消息（messageText）</QING_Settings_DisableTraitNotifications_Tooltip>
 	<QING_Settings_ShowLegendaryCraftNotifications>提示制作传奇物品</QING_Settings_ShowLegendaryCraftNotifications>
 	<QING_Settings_ShowLegendaryCraftNotifications_Tooltip>关闭后不再显示由鸿图华构、巧夺天工和匠师同盟3级触发的传奇品质物品消息</QING_Settings_ShowLegendaryCraftNotifications_Tooltip>
+	<QING_Settings_ShowDataGeneratorNotifications>数据生成站通知</QING_Settings_ShowDataGeneratorNotifications>
+	<QING_Settings_ShowDataGeneratorNotifications_Tooltip>关闭后，数据生成站每个周期仍会正常产出数据，但不再显示消息或播放提示音。</QING_Settings_ShowDataGeneratorNotifications_Tooltip>
 	
 	<!-- 特性价格偏移设置 -->
 	<QING_Settings_PriceOffset_Title>特性价格偏移设置</QING_Settings_PriceOffset_Title>
@@ -224,6 +244,70 @@
 	<QING_Settings_StripApparel_Desc>特性修饰工作台提取人类尸体时是否剥离衣物。开启：衣物会掉落到地上；关闭：衣物随尸体一起销毁。</QING_Settings_StripApparel_Desc>
 	
 	<!-- UI显示设置 -->
+	<QING_Marker_Add>添加标记</QING_Marker_Add>
+	<QING_Marker_Library>图标库</QING_Marker_Library>
+	<QING_Marker_Reset>恢复默认</QING_Marker_Reset>
+	<QING_Marker_ResetConfirm>恢复所有标记设置并移除自定义标记？已导入的图标文件会保留。</QING_Marker_ResetConfirm>
+	<QING_Marker_Search>搜索</QING_Marker_Search>
+	<QING_Marker_Missing>图标失效</QING_Marker_Missing>
+	<QING_Marker_BuiltIn>内置</QING_Marker_BuiltIn>
+	<QING_Marker_Custom>自定义</QING_Marker_Custom>
+	<QING_Marker_Edit>编辑</QING_Marker_Edit>
+	<QING_Marker_Restore>还原</QING_Marker_Restore>
+	<QING_Marker_Delete>删除</QING_Marker_Delete>
+	<QING_Marker_RestoreOne>将「{0}」的标记还原为默认设置？</QING_Marker_RestoreOne>
+	<QING_Marker_DeleteOne>删除「{0}」的标记？图标文件会保留。</QING_Marker_DeleteOne>
+	<QING_Marker_Empty>没有匹配的特性。</QING_Marker_Empty>
+	<QING_Marker_Choose>选择未标记的特性 · 搜索名称或模组</QING_Marker_Choose>
+	<QING_Marker_Reselect>重新选择</QING_Marker_Reselect>
+	<QING_Marker_ChangeIcon>从图标库选择或导入</QING_Marker_ChangeIcon>
+	<QING_Marker_Enabled>启用此标记</QING_Marker_Enabled>
+	<QING_Marker_Pulse>呼吸闪烁</QING_Marker_Pulse>
+	<QING_Marker_Priority>显示优先级 {0}（数值越高越靠左）</QING_Marker_Priority>
+	<QING_Marker_Cancel>取消</QING_Marker_Cancel>
+	<QING_Marker_Save>保存</QING_Marker_Save>
+	<QING_Marker_FolderError>无法打开目录，请检查路径和访问权限。</QING_Marker_FolderError>
+	<QING_Marker_Imported>已导入</QING_Marker_Imported>
+	<QING_Marker_ImportError>导入失败。请检查 PNG 是否完好、可读取，且不超过 1024 × 1024 和 8 MiB。</QING_Marker_ImportError>
+	<QING_Marker_Back>返回</QING_Marker_Back>
+	<QING_Marker_Up>上一级</QING_Marker_Up>
+	<QING_Marker_Drives>磁盘</QING_Marker_Drives>
+	<QING_Marker_Pictures>图片</QING_Marker_Pictures>
+	<QING_Marker_Desktop>桌面</QING_Marker_Desktop>
+	<QING_Marker_Go>打开</QING_Marker_Go>
+	<QING_Marker_Import>导入 PNG</QING_Marker_Import>
+	<QING_Marker_Presets>预置图标</QING_Marker_Presets>
+	<QING_Marker_Local>本地图标</QING_Marker_Local>
+	<QING_Marker_Folder>打开文件夹</QING_Marker_Folder>
+	<QING_Marker_Refresh>刷新</QING_Marker_Refresh>
+	<QING_Marker_NoIcons>尚无本地图标。导入 PNG，或将文件放入图标文件夹后刷新。</QING_Marker_NoIcons>
+	<QING_Marker_Hint>建议使用透明背景的 128 × 128 PNG。最大 1024 × 1024，单张不超过 8 MiB。</QING_Marker_Hint>
+	<QING_Marker_Icon_Warning>警告</QING_Marker_Icon_Warning>
+	<QING_Marker_Icon_Fire>火焰</QING_Marker_Icon_Fire>
+	<QING_Marker_Icon_Skull>骷髅</QING_Marker_Icon_Skull>
+	<QING_Marker_Icon_Shield>护盾</QING_Marker_Icon_Shield>
+	<QING_Marker_Icon_Medical>医疗</QING_Marker_Icon_Medical>
+	<QING_Marker_Icon_Star>星芒</QING_Marker_Icon_Star>
+	<QING_Marker_Icon_Bomb>炸弹</QING_Marker_Icon_Bomb>
+	<QING_Marker_Icon_BombHigh>高爆</QING_Marker_Icon_BombHigh>
+	<QING_Marker_Icon_BombToxic>毒爆</QING_Marker_Icon_BombToxic>
+	<QING_Marker_Icon_Reiatsu>灵压</QING_Marker_Icon_Reiatsu>
+	<QING_Marker_Icon_FlameReturn>颂火者</QING_Marker_Icon_FlameReturn>
+	<QING_Marker_Icon_Parasite>寄生虫宿主</QING_Marker_Icon_Parasite>
+	<QING_Marker_Icon_FleshSplit>血肉裂变</QING_Marker_Icon_FleshSplit>
+	<QING_Marker_Icon_RatSwarm>尸爆鼠群</QING_Marker_Icon_RatSwarm>
+	<QING_Marker_Icon_Shambler>尸变之躯</QING_Marker_Icon_Shambler>
+	<QING_Marker_Icon_AcidBlood>酸血毒囊</QING_Marker_Icon_AcidBlood>
+	<QING_Marker_Icon_Quills>铁鬃</QING_Marker_Icon_Quills>
+	<QING_Marker_Icon_SulfurSailor>硫磺水手</QING_Marker_Icon_SulfurSailor>
+	<QING_Marker_Icon_PlagueBearer>瘟疫使者</QING_Marker_Icon_PlagueBearer>
+	<QING_Settings_Markers_Title>特性标记</QING_Settings_Markers_Title>
+	<QING_Settings_Markers_Enable>显示特性头顶标记</QING_Settings_Markers_Enable>
+	<QING_Settings_Markers_Tip>在角色头顶显示指定特性的图标。关闭后仍保留手动星标。</QING_Settings_Markers_Tip>
+	<QING_Settings_Markers_Hostile>敌对角色</QING_Settings_Markers_Hostile>
+	<QING_Settings_Markers_Player>己方角色（含奴隶和囚犯）</QING_Settings_Markers_Player>
+	<QING_Settings_Markers_Neutral>其他非敌对角色</QING_Settings_Markers_Neutral>
+	<QING_Settings_Markers_Size>图标大小（{0} 像素）</QING_Settings_Markers_Size>
 	<QING_Settings_UI_Title>UI显示设置</QING_Settings_UI_Title>
 	<QING_Settings_UI_ShowForcedPassions>显示附加热情</QING_Settings_UI_ShowForcedPassions>
 	<QING_Settings_UI_ShowForcedPassions_Tooltip>在特性悬停提示中显示这个特性会附加或移除哪些技能热情。</QING_Settings_UI_ShowForcedPassions_Tooltip>
@@ -258,6 +342,8 @@
 	<QING_Settings_RandomTraitSelection_Desc>开启后，事件触发获得的特性不再弹出三选一对话框，而是直接随机获得一个特性并发信告知（这有利于部分喜欢沉浸的玩家）。默认关闭。</QING_Settings_RandomTraitSelection_Desc>
 
 	<!-- 限伤系统 -->
+	<QING_Settings_PassiveFx>被动特效</QING_Settings_PassiveFx>
+	<QING_Settings_PassiveFx_Desc>显示吸血和限伤触发时的动画。飘字由原有设置控制。</QING_Settings_PassiveFx_Desc>
 	<QING_Settings_ShowLimitDamageMote>限伤飘字显示</QING_Settings_ShowLimitDamageMote>
 	<QING_Settings_ShowLimitDamageMote_Desc>是否显示限伤触发、次数恢复时的头顶飘字。关闭后所有限伤相关飘字不再显示。默认开启。</QING_Settings_ShowLimitDamageMote_Desc>
 

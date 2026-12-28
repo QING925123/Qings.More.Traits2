@@ -108,6 +108,10 @@ namespace QING_Traits.EventSystem
         /// <param name="allowUnplaced">是否允许角色此刻不在任何地图/世界对象中（仅复活瞬间的 Resurrected 节点为 true）</param>
         /// <returns>是否成功触发</returns>
         public static bool TryTrigger(Pawn traitHolder, Pawn organizer, Map map, string eventKey, bool allowUnplaced = false)
+            => TryTriggerCore(traitHolder, organizer, map, eventKey, allowUnplaced, null);
+
+        internal static bool TryTriggerCore(Pawn traitHolder, Pawn organizer, Map map, string eventKey,
+            bool allowUnplaced, string tagContext)
         {
             // ---- 0. 空值防护 ----
             if (traitHolder == null || string.IsNullOrEmpty(eventKey)) return false;
@@ -164,7 +168,7 @@ namespace QING_Traits.EventSystem
             // ---- 6. 特性三选一流程（发信可延迟，替代固定 rewards） ----
             if (eventDef.useTraitChoices)
             {
-                return TrySendTraitChoiceLetter(eventDef, traitHolder, eventKey, triggerState, stateKey);
+                return TrySendTraitChoiceLetter(eventDef, traitHolder, eventKey, triggerState, stateKey, tagContext);
             }
 
             // ---- 6b. 执行奖励列表（普通流程，桥接通用奖励执行器） ----
@@ -191,7 +195,7 @@ namespace QING_Traits.EventSystem
         /// 发信即记录触发状态（锁定冷却/每人一次），防止重复发信
         /// </summary>
         private static bool TrySendTraitChoiceLetter(QING_EventDef eventDef, Pawn pawn, string eventKey,
-            GameComponent_EventTriggerState triggerState = null, string stateKey = null)
+            GameComponent_EventTriggerState triggerState, string stateKey, string tagContext)
         {
             // ---- 抽取候选特性 ----
             // 池优先：配了 choiceTraitPoolKey 就完全交给特性池系统（Def 级筛选在池里定义，
@@ -200,7 +204,9 @@ namespace QING_Traits.EventSystem
             // 旧分支读的是 [Obsolete] 字段（仅为旧版 XML 兼容而保留），
             // 这里关掉 CS0618 是刻意的：兼容分支必须能编译，且不该在构建日志里刷警告。
 #pragma warning disable CS0618 // 类型或成员已过时
-            var choices = !eventDef.choiceTraitPoolKey.NullOrEmpty()
+            var choices = eventDef.choiceTagRules is { Count: > 0 } && !eventDef.choiceTraitPoolKey.NullOrEmpty()
+                ? Qing_EventTraitChoicesHelper.DrawTagged(pawn, eventDef, tagContext)
+                : !eventDef.choiceTraitPoolKey.NullOrEmpty()
                 ? Qing_EventTraitChoicesHelper.GenerateCandidatesFromPool(
                     pawn, eventDef.traitChoicesCount, eventDef.choiceTraitPoolKey, eventDef.choiceFitMode)
                 : Qing_EventTraitChoicesHelper.GenerateCandidates(

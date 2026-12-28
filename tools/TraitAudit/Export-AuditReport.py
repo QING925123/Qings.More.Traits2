@@ -1,7 +1,7 @@
 """根据已审核记录生成 Markdown，绝不自动更新复审基线。"""
 from collections import Counter, defaultdict
 from urllib.parse import quote
-from audit import DATA, OUT, REPORT, ROOT, build, dump, fingerprint, load, write
+from audit import OUT, build, dump, fingerprint, load, write
 
 DIMS = "定义 描述 触发 数值 时间 增删 抑制 存读档 特殊状态 组合 兼容 界面".split()
 
@@ -19,7 +19,9 @@ def changed(case, traits):
     return fingerprint(files) != case["baseline"]
 
 
-def render(index, cases, problems):
+def render(index, cases, problems, *, output=None):
+    out = OUT if output is None else output
+    reports = out / "Reports"
     traits = index["traits"]
     owners, by_trait = defaultdict(list), defaultdict(list)
     overview = ["# 首轮审计进度", "", "每个案例只覆盖列明的判断。E3 两份档案共用一次探针。", "",
@@ -55,7 +57,10 @@ def render(index, cases, problems):
             mark = "已抽查，见上文" if code in c["dimensions"] else "PENDING"
             lines.append(f"|{code} {dim}|{mark}|")
         lines += ["", "[问题追踪](../问题追踪.md) · [审计标准](../审计标准.md) · [进度](../Reports/审计进度报告.md)"]
-        write(OUT/c["path"], "\n".join(lines))
+        target = out / c["path"]
+        if not target.resolve().is_relative_to(out.resolve()):
+            raise ValueError(f"案例路径越界 {target}")
+        write(target, "\n".join(lines))
 
     issues = ["# 问题追踪", "", "问题按根因去重。每项的源码位置和复测步骤在关联案例内。"]
     if not problems:
@@ -65,7 +70,7 @@ def render(index, cases, problems):
                    " · ".join(p[x] for x in ("severity","state","evidence","progress")), "",
                    p["detail"], "", p["action"], "",
                    "、".join(link(cid+" "+cases[cid]["title"],cases[cid]["path"]) for cid in owners[key])]
-    write(OUT/"问题追踪.md", "\n".join(issues))
+    write(out/"问题追踪.md", "\n".join(issues))
     table = ["# 特性审计总表", "", "单体审计和组合审计分别列出。仅被羁绊引用不算单体完成。", "",
              "|名称|DefName|范围|稀有度|单体|组合|", "|---|---|---|---|---|---|"]
     single = 0
@@ -77,14 +82,14 @@ def render(index, cases, problems):
         single += bool(cols[0])
         table.append("|"+"|".join([t["label"],key,t["category"],",".join(t["rarity"]) or "—",
                                   " ".join(cols[0]) or "PENDING"," ".join(cols[1]) or "—"])+"|")
-    write(OUT/"审计总表.md", "\n".join(table))
+    write(out/"审计总表.md", "\n".join(table))
     counts = Counter(t["category"] for t in traits.values())
     intro = [f'索引 {len(traits)} 项，常规 {counts["普通审计范围"]}、空白 {counts["空白"]}、测试 {counts["测试"]}。单体抽查 {single} 项。',
              "",f'共 {len(cases)} 案，{sum(c["automated"] for c in cases.values())} 案关联隔离探针，游戏内验证 {sum(c["runtime"] for c in cases.values())} 案。需复审 {len(stale)} 案。',
              "", " · ".join(f"{state} {n}" for state,n in Counter(p["state"] for p in problems.values()).items()),
              "", "[问题追踪](../问题追踪.md) · [全部特性](../审计总表.md) · [静态线索](静态扫描报告.md)", ""]
     overview[2:2] = intro
-    write(REPORT/"审计进度报告.md", "\n".join(overview))
+    write(reports/"审计进度报告.md", "\n".join(overview))
     print(len(cases), "cases;", len(stale), "stale;", single, "single traits")
 
 

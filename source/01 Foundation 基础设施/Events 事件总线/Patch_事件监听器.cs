@@ -47,7 +47,7 @@ namespace QING_Traits
         [QingPatchOwner("Event")]
         public static class Patch_Pthing_SpawnSetup_Postfix
         {
-            private static void Postfix(Thing __instance, Map map)
+            private static void Postfix(Thing __instance, Map map, bool respawningAfterLoad)
             {
                 if (__instance is not Pawn pawn) return;
                 MapTraitCache.RosterChanged();
@@ -57,6 +57,8 @@ namespace QING_Traits
                 {
                     GameComponent_HediffExtension.RegisterSinglePawn(pawn);
                     GameComponent_TraitWorkerTicker.ReevaluateActiveStatus(pawn);
+                    if (!respawningAfterLoad && Current.ProgramState == ProgramState.Playing && pawn.Spawned)
+                        History.GameComponent_TraitHistory.Instance?.Visit(pawn, map);
                 }
                 catch (System.Exception ex)
                 {

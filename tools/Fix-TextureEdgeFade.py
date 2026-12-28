@@ -122,7 +122,8 @@ def main():
 
     total = 0
     for fn in TARGETS:
-        live = os.path.join(TEXTURE_DIR, fn)
+        folder = "Rings" if fn.endswith("Ring.png") else "Special" if fn == "QING_PortalSwirl.png" else "Waves"
+        live = os.path.join(TEXTURE_DIR, folder, fn)
         bak = os.path.join(BACKUP_DIR, fn)
         if not os.path.exists(live) and not os.path.exists(bak):
             print("MISS  %s" % fn)

@@ -187,13 +187,12 @@ namespace QING_Traits
             Register(60, GameComponent_SDZ_Habit.DoTick, 48);
 
             // === 250t 频段（约4秒）===
+            // 组件只自检自身。两张移动表独立错峰清理，避免每个持有者都扫描全表。
+            Register(250, QING_HoverRegistry.PruneStaleEntries, 17);
+            Register(250, QING_WaterStridingRegistry.PruneStaleEntries, 211);
             // 元气·活力光环
             Register(250, GameComponent_YQ_元气管理器.DoTick, 47, PerfModule.Vitality);
-            // 任务追踪器：原本重写 WorldComponentTick，由 World.WorldTick 每 tick 驱动，
-            // 是项目里唯一「每 tick 做 O(n) 遍历」的地方，且 questRecords 只增不减
-            // （RecordQuest 的 duration 是 999 天，过期分支永不成立）。
-            // 记录内容是「剩余 tick 数」，按 250 步长递减与原语义完全等价。
-            Register(250, GameComponent_QuestTracker.DoTick, 83, PerfModule.QuestTick);
+            Register(250, GameComponent_Tsundere.Sample, 131);
             // 语义事件总线的缓存清理（原先混在 GameComponentTick 里用 IsTickInterval(250) 判断）
             Register(250, QING_Traits.EventBus.Qing_EventManager.DoCleanupCache, 166, PerfModule.EventCacheCleanup);
 

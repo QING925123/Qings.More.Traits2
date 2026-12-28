@@ -23,7 +23,7 @@ namespace QING_Traits
             if (this.traitDef == null) // 提取模式
             {
                 var validTraits = targetPawn.story.traits.allTraits
-                    .Where(t => !IsGeneTrait(targetPawn, t))
+                    .Where(t => !TraitAvailability.IsInternal(t.def) && !IsGeneTrait(targetPawn, t))
                     .ToList();
 
                 if (validTraits.Count == 0)
@@ -162,6 +162,12 @@ namespace QING_Traits
             }
             else if (comp.traitDef != null)
             {
+                if (TraitAvailability.IsInternal(comp.traitDef))
+                {
+                    Messages.Message("QING_TraitItem_NoValidTraits".Translate(), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+
                 Trait newTrait = new(comp.traitDef, comp.traitDegree, false);
                 targetPawn.story.traits.GainTrait(newTrait);
 

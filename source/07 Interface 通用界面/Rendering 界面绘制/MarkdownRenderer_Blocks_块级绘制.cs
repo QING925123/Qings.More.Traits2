@@ -1,7 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Text.RegularExpressions;
 using UnityEngine;
 using Verse;
 
@@ -14,6 +11,9 @@ namespace QING_Traits
         // ============ 渲染 ============
 
         public static float Render(Rect rect, List<MarkdownLine> lines, ref Vector2 scrollPos)
+            => Render(rect, lines, ref scrollPos, -1);
+
+        internal static float Render(Rect rect, List<MarkdownLine> lines, ref Vector2 scrollPos, int jumpLine)
         {
             // 使用 BodyFont 作为正文基准字体（由外部字体缩放按钮控制）。
             // 存旧值、出口还原：Text.Font 是全局状态，渲染完不还原会让同帧后续控件
@@ -29,6 +29,7 @@ namespace QING_Traits
             float totalHeight = 0f;
             for (int i = 0; i < lines.Count; i++)
             {
+                if (i == jumpLine) scrollPos.y = totalHeight;
                 if (lines[i].Type == MarkdownLineType.Image)
                 {
                     int run = CountImageRun(lines, i);
@@ -119,6 +120,17 @@ namespace QING_Traits
 
         // ============ 具体渲染方法 ============
 
+        private static float BookSpacing => Palette == MarkdownPalette.Book ? 4f : 0f;
+
+        private static float HeaderHeight(MarkdownLine line, float width, float spacing)
+        {
+            var previous = Text.Font;
+            Text.Font = line.Type == MarkdownLineType.Header1 ? GameFont.Medium : GameFont.Small;
+            float height = Text.CalcHeight(ConvertToUnityRichText(line.Text), width);
+            Text.Font = previous;
+            return height + spacing + BookSpacing;
+        }
+
         private static void RenderHeader(string text, ref float curY, float width,
             GameFont font, Color color, float spacing)
         {
@@ -132,7 +144,7 @@ namespace QING_Traits
             Widgets.Label(r, richText);
             DrawRichTextLinks(r, text);
 
-            curY += h + spacing;
+            curY += h + spacing + BookSpacing;
             Text.Font = BodyFont;
             GUI.color = Color.white;
         }
@@ -157,7 +169,7 @@ namespace QING_Traits
             Widgets.Label(textRect, richText);
             DrawRichTextLinks(textRect, text);
 
-            curY += h + 15f;
+            curY += h + 15f + BookSpacing;
         }
 
         private static void RenderBulletList(string text, ref float curY, float width, int level)
@@ -348,7 +360,7 @@ namespace QING_Traits
             // 恢复基准字体
             Text.Font = BodyFont;
 
-            curY += tableHeight + 15f;
+            curY += tableHeight + 15f + BookSpacing;
         }
 
         private static void RenderHorizontalRule(ref float curY, float width)

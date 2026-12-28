@@ -90,16 +90,17 @@ namespace QING_Traits
                     continue;
                 }
 
-                bool alreadyWorn = false;
+                bool skipApparel = false;
                 foreach (Apparel worn in pawn.apparel.WornApparel)
                 {
-                    if (worn.def == apparelDef)
+                    if (worn.def == apparelDef || (!loadout.replaceSameLayerApparel &&
+                        !ApparelUtility.CanWearTogether(apparelDef, worn.def, pawn.RaceProps.body)))
                     {
-                        alreadyWorn = true;
+                        skipApparel = true;
                         break;
                     }
                 }
-                if (alreadyWorn)
+                if (skipApparel)
                 {
                     continue;
                 }
@@ -107,7 +108,8 @@ namespace QING_Traits
                 Apparel apparel = ThingMaker.MakeThing(apparelDef) as Apparel;
                 if (apparel != null)
                 {
-                    pawn.apparel.Wear(apparel, loadout.replaceSameLayerApparel);
+                    // Wear 的第二个参数只控制旧衣物是否掉到地图上。
+                    pawn.apparel.Wear(apparel, dropReplacedApparel: false);
                 }
             }
         }

@@ -46,4 +46,5 @@
     <QING_WeaponUpgrade_SlotSecondary>副手</QING_WeaponUpgrade_SlotSecondary>
     <!-- 通用奖励行内容由 QING_RewardLabels.xml 统一提供 -->
 
+    <QING_EventCounter_Type_RangedHostileKill>远程击杀敌人</QING_EventCounter_Type_RangedHostileKill>
 </LanguageData>

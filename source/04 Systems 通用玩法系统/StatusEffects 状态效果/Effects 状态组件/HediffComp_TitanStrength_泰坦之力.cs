@@ -6,6 +6,19 @@ namespace QING_Traits
     // 主要组件类
     public class HediffComp_TitanStrength : HediffComp
     {
+        /// <summary>读取已生效阶段，避免在攻击与面板查询中反复计算负重。</summary>
+        internal static float PenetrationBonus(Pawn pawn)
+        {
+            var effect = pawn?.health?.hediffSet?.GetFirstHediffOfDef(QING_TraitsDefOf.QING_TitanStrength);
+            if (effect == null || pawn.story?.traits?.HasTrait(QING_TraitsDefOf.QING_HFRY) != true ||
+                TraitSilence.Suppresses(effect)) return 0f;
+
+            var offsets = (effect.TryGetComp<HediffComp_TitanStrength>()?.props
+                as HediffCompProperties_TitanStrength)?.armorPenetrationOffsets;
+            int index = effect.CurStageIndex;
+            return offsets != null && (uint)index < (uint)offsets.Count ? offsets[index] : 0f;
+        }
+
         // 翻译键常量
         private const string TranslationKey_Description = "QING_TitanStrength_Description";
 

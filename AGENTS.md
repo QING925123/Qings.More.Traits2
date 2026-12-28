@@ -10,9 +10,9 @@
 | Mod 名 | 青的更多特性2【Qing's.More.Traits 2】 |
 | packageId | `Qing.More.Traits2` |
 | 工坊 PublishedFileId | `3660313939` |
-| 内容版本 | 2.6 |
+| 内容版本 | 2.7.1 |
 | 作者 | 青茗 |
-| 项目根 | `D:\Documents\trae_projects\青的更多特性【More Traits】`（含 `.git`） |
+| 项目根 | 当前 Git 工作树根（`git rev-parse --show-toplevel`），以下路径均相对该目录 |
 | Mod 本体目录 | `<项目根>\MoreTraits` |
 | 部署目标 | `D:\SteamLibrary\steamapps\common\RimWorld\Mods\MoreTraits` |
 
@@ -20,7 +20,7 @@
 
 ## 2. 运行环境（实测）
 
-- RimWorld **1.7.5041 rev1065**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9846.31964**、`RimWorld.dll` **1.7.5041.1065**；`参考文档\gamedll_1.7\` 已于 2026-12-18 与安装源逐份核对 SHA-256，旧版（1.7.9826.40963）备份在 `参考文档\_gamedll_1.7_backup_20261218_045139\`。
+- RimWorld **1.7.5041 rev1065**（`D:\SteamLibrary\steamapps\common\RimWorld\Version.txt`），`Assembly-CSharp.dll` 版本 **1.7.9846.31964**、`RimWorld.dll` **1.7.5041.1065**；`参考文档\gamedll_1.7\` 已于 2026-12-18 与安装源逐份核对 SHA-256，旧版（1.7.9826.40963）备份在 `已归档\02_历史工程与程序集\参考文档\_gamedll_1.7_backup_20261218_045139\`。
 - `RimWorld.runtimeconfig.json`：`tfm = net10.0`，`includedFrameworks = Microsoft.NETCore.App 10.0.15-waylithclr.dev` —— 1.7 用自研 **WaylithCLR**（基于 CoreCLR）取代 Mono。
 - **引擎真身：Unity 已被整个替换，不是 Unity 升版本。** 1.7 跑的是 Ludeon 自研的 **Waylith Engine**，底层取自 RocketWerkz 的 **Brutal** 框架（游戏根目录那堆 `Brutal.*.dll` 就是它）。官方口径：画面玩法不变，性能提升 2–4 倍，1500 mod 的加载从 14 分钟降到 6 分钟。
 - 图形栈：**纯 Vulkan**（`Brutal.Vulkan.dll` + `Brutal.Vma.dll`，无 D3D/GL 回退）+ **Slang** 着色器运行期编译（`slang-compiler.dll` 约 25 MB）；窗口走 GLFW（`Brutal.Glfw.dll`），字体走 FreeType，UI 走 ImGui。
@@ -69,10 +69,10 @@
 → 特效优先级固定为：**Fleck / Effecter / Glow ＞ AnimationDef ＞ 软件粒子 ＞ 自绘 Graphics ＞ 自定义 Shader**。细节见 `1.7特效华丽化指南.md`。
 
 **⑤ C# 语言版本 = 14。**
-`net10.0` 自带 C# 14，官方也明确承诺模组可用「最新 C# 特性」。本工程 `LangVersion` 已从 12.0 提到 **14.0**（依据：1.6 分支 DLL 冻结、不再重编）。可用：`field` 上下文关键字、`extension` 成员、`params ReadOnlySpan<T>`、无锁 `lock` 等。
-→ **若哪天必须重编 1.6，要先把 `LangVersion` 改回 12.0**，否则 C# 13/14 语法编不过。
+本工程使用 C# 14。语言特性和目标框架以 `source/QING_Traits.csproj` 为准。
+冻结分支只读。若另行要求维护旧版，独立核对目标框架、语言特性和引用，保留主线工程设置。
 
-**⑥ 新增内容仍然只写 `1.7\`，`1.6\` 只读。**
+**⑥ 新增版本专属内容只写 `1.7\`，`1.6\` 只读。贴图统一放公共目录，见 §3。**
 
 **⑦ 富文本标签（`<color>` / `<b>` 等）在 1.7 会被「隐式转换」静默剥掉 —— 补丁里追加文字时必须显式 `ToString()`。**
 `Verse.TaggedString` 在 1.7 改了隐式转换的行为（1.6 是直接返回 `RawText`）：
@@ -157,14 +157,15 @@ MoreTraits\
 ├─ About\                共享
 ├─ Languages\            共享（ChineseSimplified (简体中文)\Keyed、English\{About,DefInjected,Keyed}）
 ├─ Textures\ BookContents\  共享
-├─ 1.7\  Assemblies\ Defs\ Patches\      ★ 唯一维护
-├─ 1.6\  Assemblies\ Defs\ Patches\      ✗ 冻结，只保存档/旧版兼容
+├─ 1.7\  Assemblies\ Defs\ Patches\ Languages\            ★ 唯一维护
+├─ 1.6\  Assemblies\ Defs\ Patches\ Languages\            ✗ 冻结，只保存档/旧版兼容
 └─ LoadFolders.xml
 ```
 
 - 加不加 `1.7\` 目录会影响游戏是否把 Mod 标为 `(incompatible version)`，所以**不要删版本目录**。
-- 1.6 与 1.7 的 Def/Patches 文件清单目前一致，但 DLL 已分叉：`1.6\Assemblies\QING_Traits.dll` 冻结在 1,184,840 B，不再更新；`1.7\Assemblies\QING_Traits.dll` 是活跃产物，**体积随每次改动变化，此处不做硬记录**（要看当前值直接读文件）。
-- 新增内容**只写 1.7**；`1.6\` 只读。
+- 两个版本独立加载各自的 Def、补丁与程序集。不要依据文件数量、大小或同名关系推断内容一致。
+- **所有游戏贴图统一放在 `MoreTraits\Textures\`**，包括仅新版使用的贴图。更换外观时直接更新公共路径下的文件，两版引用同一路径时共用新外观。版本目录下不建贴图目录，不单独维护旧版外观。移动或改名时先核对两版 Def、补丁和源码引用，保留冻结版仍依赖的路径。
+- 新增版本专属内容**只写 1.7**；`1.6\` 只读。
 
 ## 4. 依赖
 
@@ -177,7 +178,7 @@ MoreTraits\
 
 **编码**
 
-- `MoreTraits\Languages\**` 下的语言文件：**恰好 1 个 UTF-8 BOM**。
+- 根目录和版本目录的 `Languages\**` 下的语言文件：**恰好 1 个 UTF-8 BOM**。
 - 其余所有 XML / C#：**UTF-8，无 BOM**。
 - `Keyed` 目录大小写敏感：首字母大写。`deploy.ps1` 最后一步会纠正，但代码里引用时别写小写。
 - `deploy.ps1` 自身必须以 **UTF-8 BOM** 保存（否则 PowerShell 5.1 会按 ANSI/GBK 读，中文注释直接语法错乱）。
@@ -185,7 +186,7 @@ MoreTraits\
 **命名**
 
 - **DefName 前缀统一 `QING_`**；XML 里明确标 `ParentName` 或 `Abstract`；`label`、`description` 等必要标签齐全。
-- **翻译 key 前缀也是 `QING_`**，格式 `QING_<Feature>_<Element>`；中英各一份，分别放 `MoreTraits\Languages\ChineseSimplified (简体中文)\Keyed\` 与 `MoreTraits\Languages\English\`（**根目录共享，不放版本目录**）。
+- **翻译 key 前缀也是 `QING_`**，格式 `QING_<Feature>_<Element>`。共用 Keyed 放在根目录 `Languages\` 下对应语言的 `Keyed\`。两版共用的 DefInjected 放在根目录，版本独有的定义、字段路径或译文放在对应版本的 `Languages\English\DefInjected\`。同一版本加载的目录中不得重复注入同一键。1.6 仍冻结。
 - **文件名**沿用「英文名_中文说明」：`TraitWorkerBase_工作器基类.cs`、`HediffComp_Shield_护盾系统.cs`。
 
 **新增特性必须过三关**（漏了游戏不报错，只会悄悄掉色、掉标签、没心情）
@@ -193,11 +194,11 @@ MoreTraits\
 - **定档** → `MoreTraits\1.7\Defs\TraitRarity\Qing_TraitRarity.xml` 对应档位加一行，或在特性自身挂 `TraitRarityExtension`（二选一，别双写）。
 - **打标** → `MoreTraits\1.7\Defs\TraitPool\Qing_TraitTagDefs.xml` 的 `<traitDefNames>` 里加一行（至少 1 个、建议 1~3 个；工业/阅历必须显式判定）。
 - **心情线** → 有情绪指向的才写 `ThoughtDef` + `requiredTraits`，纯能力型不需要。
-- 判定标准（机制优先的六档标尺、九标签语义、心情预算红线）全在 `.dsh\skills\trait-balance\SKILL.md`，本文件不复制。
+- 判定标准（机制优先的定档标尺、标签语义、心情预算红线）全在 `.dsh/skills/trait-development/references/balance.md`，本文件不复制。
 
 **Harmony**
 
-- 用 `HarmonyPatch` 特性明确标注目标方法；改前先确认目标上是否已有补丁，能合并就合并，不要重复挂钩（细则见 `.dsh\skills\harmony-patch\SKILL.md`）。
+- 用 `HarmonyPatch` 特性明确标注目标方法；改前先确认目标上是否已有补丁，能合并就合并，不要重复挂钩（细则见 `.dsh/skills/rimworld-implementation/references/harmony.md`）。
 
 ## 6. C# 工程
 
@@ -208,7 +209,7 @@ MoreTraits\
   - 1.7 把 8 个 `UnityEngine.*` 模块合并为 `UnityStubs.dll`（原来的 8 个引用精简成 1 个）。
   - `System.*` 由 .NET 10 SDK 自动提供，不需要显式引用。
   - 目录里还有第 6 个文件 `Waylith.UnityCompat.dll`，**未被引用**。
-- 1.6 时代的 net472 工程完整备份：`source\QING_Traits.csproj.net472.bak`。
+- 1.6 时代的 net472 工程完整备份：`已归档\02_历史工程与程序集\source\QING_Traits.csproj.net472.bak`。
 - 源码按功能归属。按问题定位入口见[源码架构地图](source/ARCHITECTURE.md)。专属补丁、组件、窗口与缓存跟随功能。编号仅用于排序。旧路径查 `source/SourceMigration_源码迁移清单.csv`（迁移快照，相对 source），后续调整见[路径对照](source/ARCHITECTURE.md#迁移后的路径调整)。
   - `00 Bootstrap 启动入口` 管理生命周期接入、补丁模块装配、方法预热与核心缓存宿主清单。
   - `01 Foundation 基础设施` 管理Harmony 装配框架、调度、缓存框架和事件总线。
@@ -227,7 +228,7 @@ MoreTraits\
   - ③**XML 里以全限定名写死的类型**（`<letterClass>QING_Traits.EventSystem.QING_EventTraitLetter</letterClass>`、`<QING_Traits.EventSystem.QING_EventDef>`）也跟着 ①走，且**改名/挪命名空间时必须同步改 XML**。
   - 其余纯工具类、补丁和辅助类型默认 `internal`。参考 `PatchRegistry` 的模块发现与 `PatchAssembler` 的补丁装配路径，区分模块注册和类级补丁。
   - 例外提醒：`Compatibility_兼容性.cs` 的 `Qing_PatchManager` 是**对外兼容门面**，整体保持 `public`，不要顺手改。
-- **可空性上下文 = `annotations`（2026-11 起）**：csproj 设 `<Nullable>annotations</Nullable>`，含义是「启用可空注解、不产出可空性警告」，csc 实际收到 `/nullable:annotations`（MSBuild `-v:diag` 实测确认）。为什么不用 `enable`：实测 `-p:Nullable=enable` 会炸 **1448 条警告**（CS8618 548 / CS8600 265 / CS8603 258 / CS8625 171 / CS8604 64 / CS8601 54 / CS8602 49 / CS8619 30 / CS8605 8 / CS8620 1），其中 CS8618 的主体是 RimWorld 注入式字段（TraitDef / HediffDef / ThingComp / Scribe 反序列化字段），正解是 `= null!;` 承认契约，而不是改成 `string?` 让所有使用点被迫补 `!`。
+- **可空性上下文**：工程使用 `<Nullable>annotations</Nullable>`，启用注解，默认不启用可空性警告。区分加载期注入与真正可缺失的状态，不要为消除告警大范围修改契约。
   - **天花板很低，别指望它兜空引用**：1.7 的 `Assembly-CSharp` 经 DecompilerServer 检索**不含** `NullableContextAttribute`，原版 API 流入的引用一律被视为非空，编译器不会替我们检查 `pawn.story` / `hediff.def` 这类值。可空性只能保护「我们自己声明并赋值的变量」。
   - 演进方向：新增文件首行写 `#nullable enable`（先例：`source\00 Bootstrap 启动入口\PatchModules 补丁模块装配\PatchManager_Event_事件管理.cs`、`source/04 Systems 通用玩法系统/Abilities 技能管理/Patch_技能描述.cs`、`source/09 Compatibility 模组兼容/Core 兼容基础/Compatibility_兼容性.cs`）；纯自研模型类（`TraitRewardDefs_通用奖励定义.cs`、`ConditionCheckContext_条件检测上下文.cs`、`BookPage_页面定义.cs`）可逐个 enable；RimWorld 继承类（Def / Comp / GameComponent / Patch）保持 annotations，**不要**强行 enable。
 - 编译基线为 `annotations` 下零警告、零错误。按实际构建输出报告，单独启用可空性分析的文件以文件内指令为准。
@@ -236,9 +237,9 @@ MoreTraits\
 
 | 目标 | 用什么 | 注意 |
 |---|---|---|
-| 1.7 原版 API（权威） | **DecompilerServer**（MCP，别名 `decompilerserver`） | 服务启动时**不含任何上下文**：先 `load_assembly` 指向 `<项目根>\参考文档\gamedll_1.7\Assembly-CSharp.dll`，自带 `contextAlias`（如 `qing17`）并 `makeCurrent: true`。加载后 16,229 个类型 / 77,468 个方法可用（MVID `0632d3566b864384b0f8149388f92765`） |
+| 1.7 原版 API | 与安装源一致的本地程序集 | DecompilerServer 可用时核对上下文与目标程序集，缺失时按 `rimworld-implementation` 的 API 参考中的替代流程验证。 |
 | 1.6 行为对照 | **rimsage**（MCP） | 其源码是 1.6 时代（`AssemblyVersion("1.6.9655.19392")`），查到的 API **必须标注"这是 1.6"**，不能直接当 1.7 事实 |
-| 本机已注册的 MCP | `json-rimsage`（https://mcp.rimsage.com/mcp）、`custom-decompilerserver`（本地 stdio） | 项目 `.vscode\mcp.json` 是空的 `{"inputs":[],"servers":{}}`，两个 MCP 都在全局连接，**不需要在项目里声明** |
+| 可用工具 | 按当前会话暴露的能力选择。程序集、项目语义与 Def 查询的证据范围见 `.dsh/skills/rimworld-implementation/references/api.md`。 |
 
 ### 游戏内开发测试工具
 
@@ -266,6 +267,13 @@ MoreTraits\
 ## 8. 常用命令
 
 ```powershell
+# 一键回归（默认 Full，检查时不更新审计快照，不部署）
+powershell -NoProfile -File .\tools\Run-Regression.ps1
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Quick
+powershell -NoProfile -File .\tools\Run-Regression.ps1 -Mode Targeted -Probe Repairs,Performance
+# 可加 -Strict 或 -GameDataPath。退出码 0 无阻断，1 检查失败，2 环境或执行错误，3 严格模式有警告。
+# 最新报告 tools\TraitAudit\.regression\latest\summary.md，机器数据同目录 results.json。
+
 # 编译
 dotnet build .\source\QING_Traits.csproj -c Release
 
@@ -279,7 +287,8 @@ powershell -NoProfile -File .\deploy.ps1 -SkipBuild        # 只同步，不重�
 
 # 翻译：先铺键（1.7 要显式传 DefsRoot），再回填
 powershell -NoProfile -File .\tools\Export-DefInjections.ps1 -DefsRoot .\MoreTraits\1.7\Defs -WhatIf
-powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -WhatIf
+$injections = (Resolve-Path -LiteralPath '.\MoreTraits\Languages\English\DefInjected').Path
+powershell -NoProfile -File .\tools\Apply-Translations.ps1 -TranslationFile .\tools\Translations\XXX.tsv -DefInjectedDir $injections -WhatIf
 
 # 特性登记体检（只读，默认只警告不阻断）：稀有度定档 / 分类标签 / 心情线 / 稀有度表头计数
 powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1
@@ -294,9 +303,11 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 - 工作流沿用 RIPER-5（RESEARCH → INNOVATE → PLAN → EXECUTE → REVIEW），每次回复开头标 `[MODE: ...]`；默认从 RESEARCH 开始，**未经批准不动代码**。
   （原 Trae 规则文件已于 2026-12 随其退役删除，规则内化到本节；AI 协作只走 `AGENTS.md` + `.dsh\skills\`。）
 - 本项目的标准做法：**先给方案（动哪些文件 + 具体怎么改）→ 停下来等审阅 → 得到明确的"执行"再动手**。
-- 改动原版行为前先做调用面体检（`find_callers` / `find_overrides`），把波及面写进方案。
+- 改动原版行为前先做调用面体检（调用者、重写与相关引用，工具名以会话为准），把波及面写进方案。
 - 同一个验证连续失败两次就停下报告，不要继续换参数试。
 - 除非主人明确要求，不要改 `MoreTraits\1.6\`、不要顺手重构、不要清理无关警告。
+
+- 一轮模组更新完成后，在 REVIEW 的交付总结里询问「这轮改动已完成，需要我把它们补进版本更新公告吗？」同一轮只问一次。纯调研、内部规则维护和重复验证无需询问。用户已要求更新公告或明确跳过时，直接按其指示处理。公告是独立的收尾事项，原任务的验证与交付照常完成。具体写法见 `build-and-review` 的交付清单。
 
 ### Codex 派活给 DeepSeek
 
@@ -306,27 +317,20 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 
 ## 10. 相关技能
 
-`.dsh\skills\` 下（按需自动加载，不触发不消耗上下文）：
+`.dsh\skills\` 下（按任务选读，有些客户端需要主动打开文件）：
 
 | 技能 | 何时看 |
 |---|---|
 | `rimworld-mod-101` | 开工前、不确定东西放哪 |
-| `add-a-trait` | 加/改特性 |
-| `trait-balance` | **新增特性必看**：定档 / 打标签 / 心情线 |
-| `trait-audit` | 特性机制正确性审计、羁绊组合验证、问题追踪与回归（见 `特性机制审计/README.md`） |
-| `harmony-patch` | 改原版行为、写补丁 |
-| `def-xml` | 写 Def / PatchOperation / xpath |
+| `trait-development` | 新增或修改特性。新增必读定档、标签和心情判定，平衡调整查组合强度 |
+| `trait-writing` | **新增或修改特性必读**。仅改数值、关联机制或中英文案也必须逐条核对实际实现与绿字，交付前复查。 |
+| `trait-audit` | 特性机制、羁绊组合、问题追踪与回归，见 `特性机制审计/README.md` |
+| `rimworld-implementation` | 按需选择原版 API 核实、Def 与 XML 补丁、Harmony 装配和兼容性 |
+| `rimworld-engineering` | C# 设计与注释、共享框架、缓存性能、存档迁移与生命周期 |
 | `translation-pipeline` | 中英翻译、DefInjected、BOM |
-| `build-and-deploy` | 编译、部署、robocopy |
-| `preflight-check` | 收尾自检、交付前 |
-| `analyzing-dotnet-performance` | .NET 热路径、分配与性能反模式审计（先以游戏实测为准） |
-| `microbenchmarking` | 对可隔离的纯算法与数据结构做微基准，不替代游戏实测 |
-| `binlog-generation` | MSBuild 构建日志采集与生成 |
-| `binlog-failure-analysis` | MSBuild 编译失败的根因定位 |
-| `dotnet-testability` | 纯业务逻辑的测试可行性与隔离；不擅自重构游戏继承类 |
-| `test-evidence` | 回归测试证据、断言有效性、反向验证 |
+| `build-and-review` | 交付自检、编译诊断、授权部署与版本公告 |
 
-上述 6 个通用 .NET 技能来自 [dotnet/skills](https://github.com/dotnet/skills)，上游快照及授权见 `.dsh/skills/DOTNET-SKILLS.md`。项目规则、实际游戏程序集与运行时证据优先于通用建议；外部工具不得自行安装、执行或改造正式 Mod。
+专项资料由各入口按需指向 `references/`。通用 [.NET 参考资料](.dsh/references/dotnet/DOTNET-SKILLS.md) 保留上游原文和许可，不作为独立项目技能。项目规则、实际游戏程序集与运行时证据优先，外部工具不得自行安装、执行或改造正式 Mod。
 
 ## 11. 文档分工（防重复、防失同步）
 
@@ -348,9 +352,9 @@ powershell -NoProfile -File .\tools\Check-TraitRegistry.ps1 -Fail     # 有未�
 
 | 目录 | 内容 |
 |---|---|
-| `参考文档\` | `gamedll`（1.6 时代）、`gamedll_1.7`（当前编译引用），以及若干说明文档 |
+| `参考文档\` | `gamedll_1.7`（当前编译引用）。旧程序集在 `已归档\02_历史工程与程序集\参考文档\` |
 | `可学习mod\` | 第三方模组完整源码，仅供学习 |
-| `已归档\` | 已废弃的旧实现 |
+| `已归档\` | 本地分类备份，索引见目录内的 `README.md` |
 | `策划案\` | 需求与设计文档，可能过时，**主人当场说的优先级最高** |
 | `tools\` | 翻译导出 / 套用脚本（`Export-DefInjections.ps1`、`Apply-Translations.ps1`）、特性登记体检（`Check-TraitRegistry.ps1`，开关 `-Detail` / `-Fail` / `-ModRoot`） |
 

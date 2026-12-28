@@ -1,0 +1,89 @@
+<Defs>
+	<HediffDef Name="QING_KXZ_ScarBase" Abstract="True">
+		<hediffClass>Hediff</hediffClass>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<everCurableByItem>false</everCurableByItem>
+		<initialSeverity>1</initialSeverity>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars1</defName>
+		<label>苦修（1）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.1</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars2</defName>
+		<label>苦修（2）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.2</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars3</defName>
+		<label>苦修（3）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.3</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars4</defName>
+		<label>苦修（4）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.4</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars5</defName>
+		<label>苦修（5）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.5</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars6</defName>
+		<label>苦修（6）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.6</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars7</defName>
+		<label>苦修（7）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.7</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars8</defName>
+		<label>苦修（8）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.8</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars9</defName>
+		<label>苦修（9）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>1.9</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+	<HediffDef ParentName="QING_KXZ_ScarBase">
+		<defName>QING_KXZ_Scars10</defName>
+		<label>苦修（10）</label>
+		<description>每多一道永久性疤痕，苦修者的脚步就轻快一分。</description>
+		<stages>
+			<li><statFactors><MoveSpeed>2.0</MoveSpeed></statFactors></li>
+		</stages>
+	</HediffDef>
+</Defs>

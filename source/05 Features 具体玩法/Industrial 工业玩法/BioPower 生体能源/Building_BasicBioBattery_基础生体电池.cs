@@ -22,9 +22,6 @@ namespace QING_Traits
         private const string CryptosleepSicknessDefName = "CryptosleepSickness";
         private const float FixedPowerOutput = 300f;
 
-        /// <summary> 电力输出是否已激活（进入时一次性设置） </summary>
-        private bool powerActivated = false;
-
         #endregion
 
         #region 属性
@@ -113,46 +110,19 @@ namespace QING_Traits
             return true;
         }
 
-        /// <summary>
-        /// 显式override Tick() — 解决多人联机模组对开放泛型基类Tick()的Harmony补丁失败问题
-        /// Multiplayer扫描到具体类型 Building_BasicBioBattery 时可以正常打补丁
-        /// DoContainerTick()替代了基类的Tick逻辑，避免开放泛型导致Harmony失败
-        /// </summary>
-        protected override void Tick()
+        public override void TickRare()
         {
-            base.Tick();
-            DoContainerTick();
+            base.TickRare();
+            DoContainerTick(GenTicks.TickRareInterval);
         }
 
-        /// <summary> 处理开始时触发 - 激活电力输出 </summary>
-        protected override void OnProcessingStarted()
+        protected override void OnProcessingStarted() => UpdatePowerOutput();
+
+        protected override void OnContinuousOperationTick() => UpdatePowerOutput();
+
+        internal void UpdatePowerOutput()
         {
-            CompBasicBioBattery comp = BioComp;
-            if (comp != null)
-            {
-                comp.SetPowerOutput(FixedPowerOutput);
-                powerActivated = true;
-            }
-        }
-
-        /// <summary> 持续运行模式下的Tick回调 - 仅在状态变化时更新电力 </summary>
-        protected override void OnContinuousOperationTick()
-        {
-            CompBasicBioBattery comp = BioComp;
-            if (comp == null) return;
-
-            bool hasOccupant = HasSubject();
-
-            if (hasOccupant && !powerActivated)
-            {
-                comp.SetPowerOutput(FixedPowerOutput);
-                powerActivated = true;
-            }
-            else if (!hasOccupant && powerActivated)
-            {
-                comp.SetPowerOutput(0f);
-                powerActivated = false;
-            }
+            BioComp?.SetPowerOutput(isProcessing && HasSubject() ? FixedPowerOutput : 0f);
         }
 
         /// <summary> 弹出前的回调 - 关闭电力输出并应用惩罚 </summary>
@@ -160,7 +130,6 @@ namespace QING_Traits
         {
             CompBasicBioBattery comp = BioComp;
             comp?.SetPowerOutput(0f);
-            powerActivated = false;
 
             Pawn pawn = GetSubject();
             if (pawn != null)
@@ -379,15 +348,6 @@ namespace QING_Traits
             {
                 pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.EnterBuilding, this), new JobTag?(JobTag.Misc), false);
             }
-        }
-
-        #endregion
-
-        #region 序列化
-
-        public override void ExposeData()
-        {
-            base.ExposeData();
         }
 
         #endregion

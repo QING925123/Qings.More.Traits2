@@ -43,7 +43,24 @@ namespace QING_Traits
         public float arc = 65f;
         public float hold = -1f; // 仅覆盖本粒子稳定段秒数，保留 Def 的淡入淡出。
 
+        // 仅前摇使用曲线和按 tick 计算的粒子尺寸渐变。已生成粒子的透明度仍由 FleckDef 控制。
+        public QingFxCurve curve;
+        // 持续图形独立于粒子发射频率。半径和线宽以格计，spin 为度/秒，angle 从东向北递增。
+        // 例：<visual>Ticks</visual><divisions>12</divisions><spin>90</spin>。
+        // 释放图形未设 tailTicks 时默认显示 12 tick，不额外补发粒子。endTint 省略时沿用 tint。
+        public QingFxVisual visual;
+        public float width = 0.045f;
+        public int divisions = 12;
+        public Color tint = Color.white;
+        public Color? endTint;
+        public int fadeIn, fadeOut;
+        // 前摇中断、成功释放后的额外发射时长，默认关闭。沿用 interval，最短间隔为一 tick。
+        public int cancelTicks, tailTicks;
+
         internal void Play(Pawn pawn, LocalTargetInfo target, int beat, float progress)
+            => Emit(pawn, target, beat, progress, 1f);
+
+        internal void Emit(Pawn pawn, LocalTargetInfo target, int beat, float progress, float size)
         {
             Map map = pawn.Map;
             Thing anchor = caster || !target.IsValid ? pawn : target.Thing;
@@ -115,7 +132,7 @@ namespace QING_Traits
                 if (!pos.ToIntVec3().InBounds(map)) continue;
                 map.flecks.CreateFleck(new FleckCreationData
                 {
-                    def = def, spawnPosition = pos, velocity = velocity, scale = scale,
+                    def = def, spawnPosition = pos, velocity = velocity, scale = scale * size,
                     rotation = rotation, rotationRate = spin, ageTicksOverride = -1,
                     solidTimeOverride = hold >= 0f ? hold : null,
                     airTimeLeft = flight, link = link, orbitSpeed = orbit, orbitSnapStrength = 0.5f
@@ -199,64 +216,45 @@ namespace QING_Traits
         public SoundDef finishSoundDef;
         public float finishCameraShake;
 
-        // 状态只跟随本次前摇。不同小人共用 Def，不共享进度，取消后无需清理队列。
-        private sealed class Timeline(int ticks, int count)
-        {
-            internal readonly int duration = ticks;
-            internal readonly int[] next = new int[count];
-            internal readonly int[] beats = new int[count];
-            internal int last = -1;
-        }
-
-        private readonly ConditionalWeakTable<Stance_Warmup, Timeline> timelines = new();
+        // 按前摇实例隔离并发施法。弱键允许姿态退出后连同时间轴一起回收。
+        private readonly ConditionalWeakTable<Stance_Warmup, AbilityFxTimeline> timelines = new();
 
         internal void Tick(Ability ability, Stance_Warmup stance)
         {
-            if (stance.ticksLeft <= 0 || ability.pawn?.Spawned != true) return;
-            if (!timelines.TryGetValue(stance, out Timeline state))
+            if (stance.ticksLeft <= 0 || ability.pawn?.Spawned != true || !QingAbilityFxAPI.Active(ability.def.defName)) return;
+            bool enabled = QingAbilityFxAPI.Allows(ability.def, this, false);
+            if (!enabled && travelFleckDef == null) return;
+            if (!timelines.TryGetValue(stance, out var state))
             {
-                // startedTick 和 ticksLeft 均由原版保存。读档时跳过已结束的单次动作。
                 int passed = Math.Max(0, Find.TickManager.TicksGame - stance.startedTick);
-                state = new Timeline(stance.ticksLeft + passed, warmup?.Count ?? 0);
+                state = new AbilityFxTimeline(stance.ticksLeft, passed, enabled ? warmup : null);
                 timelines.Add(stance, state);
-                if (passed <= 1)
-                {
-                    if (travelFleckDef != null) PlayTravelFx(ability);
-                }
-                else if (warmup != null)
-                {
-                    for (int i = 0; i < warmup.Count; i++)
-                        if (warmup[i].interval == 0 && warmup[i].at * state.duration < passed * 100)
-                            state.next[i] = int.MaxValue;
-                }
+                if (passed <= 1 && travelFleckDef != null) PlayTravelFx(ability);
             }
-            int elapsed = state.duration - stance.ticksLeft;
-            if (elapsed <= state.last || warmup == null) return;
-            state.last = elapsed;
-            float percent = 100f * elapsed / state.duration;
-            for (int i = 0; i < warmup.Count; i++)
-            {
-                QingCastCue cue = warmup[i];
-                if (elapsed < state.next[i] || percent < cue.at || percent > cue.until) continue;
-                float p = (percent - cue.at) / Math.Max(1, cue.until - cue.at);
-                int step = cue.finalInterval > 0
-                    ? (int)MathF.Round(cue.interval + (cue.finalInterval - cue.interval) * p)
-                    : cue.interval;
-                state.next[i] = cue.interval > 0 ? elapsed + Math.Max(1, step) : int.MaxValue;
-                cue.Play(ability.pawn, ability.verb.CurrentTarget, state.beats[i]++, p);
-            }
+            if (!enabled) return;
+            var context = new AbilityFxContext(ability, ability.pawn, ability.pawn.Map, ability.verb.CurrentTarget);
+            state.Advance(stance.ticksLeft, warmup, context, stance);
         }
 
         internal void PlayFinishFx(Ability ability, LocalTargetInfo target)
         {
             Pawn pawn = ability.pawn;
             if (pawn?.Spawned != true) return;
-            if (finish != null)
-                foreach (QingCastCue cue in finish) cue.Play(pawn, target, 0, 1f);
+            var visuals = pawn.Map.GetComponent<TraitDraftVisualDrawer>();
+            visuals?.AbilityEffects?.Confirm(ability);
+            if (QingAbilityFxAPI.Allows(ability.def, this, true))
+            {
+                var context = new AbilityFxContext(ability, pawn, pawn.Map, target);
+                foreach (QingCastCue cue in finish)
+                {
+                    cue.Play(pawn, target, 0, 1f);
+                    if (cue.tailTicks > 0 || cue.visual != QingFxVisual.None) visuals?.EnsureAbilityEffects().Tail(context, cue);
+                }
+            }
             if (finishSoundDef != null)
                 finishSoundDef.PlayOneShot(new TargetInfo(target.IsValid && target.Cell.InBounds(pawn.Map)
                     ? target.Cell : pawn.Position, pawn.Map));
-            if (finishCameraShake > 0f && Find.CameraDriver != null)
+            if (finishCameraShake > 0f && Find.CameraDriver != null && QingAbilityFxAPI.Active(ability.def.defName))
                 Find.CameraDriver.shaker.DoShake(finishCameraShake);
         }
 
@@ -290,7 +288,7 @@ namespace QING_Traits
         /// </summary>
         public void PlayTravelFx(Ability ability)
         {
-            if (travelFleckDef == null || ability == null) return;
+            if (travelFleckDef == null || ability == null || !QingAbilityFxAPI.Active(ability.def.defName)) return;
 
             Pawn pawn = ability.pawn;
             if (pawn == null || !pawn.Spawned) return;
@@ -363,7 +361,10 @@ namespace QING_Traits
             {
                 if (__instance.pawn.stances?.curStance is Stance_Warmup stance &&
                     stance.verb == __instance.verb)
+                {
                     __instance.def.GetModExtension<QING_AbilityExtension_ContinuousFx>()?.Tick(__instance, stance);
+                    AbilityAudio.Tick(__instance, stance);
+                }
             }
             catch (Exception e)
             {
@@ -389,7 +390,10 @@ namespace QING_Traits
             {
                 var fx = ability?.def?.GetModExtension<QING_AbilityExtension_ContinuousFx>();
                 if (fx != null && fx.confirmInComp == fromComp)
+                {
+                    AbilityAudio.Play(ability, target, manual: false);
                     fx.PlayFinishFx(ability, target);
+                }
             }
             catch (Exception e)
             {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!--
 皇权DLC能力增强Patch
-设计意图：为Ability_Extreme_overclocking注入Royalty专属的视觉/音效资源
+设计意图：为Ability_Extreme_overclocking注入Royalty专属的视觉资源
          （主Def中不包含这些资源，避免未加载Royalty时产生跨引用Warning）
 -->
 <!-- 注：根节点 MayRequire 对补丁文件【不生效】（Verse.ModContentPack.LoadPatches 只读 <Operation> 子节点，从不读根节点属性），
@@ -17,19 +17,13 @@
 
 			<!--=============================================================== 皇权DLC能力增强 ===============================================================-->
 
-			<!-- SoundDef存在性检测：确保神经震荡音效资源可用后再注入 -->
-			<li Class="PatchOperationTest">
-				<xpath>/Defs/SoundDef[defName = "Psycast_Neuroquake_CastStart"]</xpath>
-			</li>
 
-			<!-- 极限超频：注入Royalty专属音效和粒子效果 -->
+			<!-- 极限超频：注入Royalty专属粒子效果 -->
 			<li Class="PatchOperationAdd">
 				<xpath>/Defs/AbilityDef[defName = "Ability_Extreme_overclocking"]</xpath>
 				<value>
 					<warmupMote>Mote_WarmupNeuroquake</warmupMote>
 					<!-- 神经震荡预热粒子 -->
-					<warmupStartSound>Psycast_Neuroquake_CastStart</warmupStartSound>
-					<!-- 神经震荡施放开始音效 -->
 				</value>
 			</li>
 

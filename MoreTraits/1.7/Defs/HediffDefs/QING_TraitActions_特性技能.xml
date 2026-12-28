@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <HediffDef>
+        <defName>QING_SwiftStride</defName>
+        <label>瞬步</label>
+        <description>高速冲刺中，更容易闪避远程攻击。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>false</isBad>
+        <tendable>false</tendable>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>90</disappearsAfterTicks>
+            </li>
+        </comps>
+        <stages>
+            <li><statOffsets><MoveSpeed>25</MoveSpeed><QING_RangeDodgeChance>0.8</QING_RangeDodgeChance></statOffsets></li>
+        </stages>
+    </HediffDef>
+    <HediffDef>
+        <defName>QING_Winded</defName>
+        <label>力竭</label>
+        <description>连续冲刺后，需要稍作喘息。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>true</isBad>
+        <tendable>false</tendable>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>180</disappearsAfterTicks>
+            </li>
+        </comps>
+        <stages>
+            <li><statFactors><MoveSpeed>0.7</MoveSpeed></statFactors></li>
+        </stages>
+    </HediffDef>
+    <HediffDef>
+        <defName>QING_PinnedDown</defName>
+        <label>火力压制</label>
+        <description>密集火力迫使其放缓脚步，难以瞄准。</description>
+        <hediffClass>HediffWithComps</hediffClass>
+        <isBad>true</isBad>
+        <tendable>false</tendable>
+        <comps>
+            <li Class="HediffCompProperties_Disappears">
+                <disappearsAfterTicks>24</disappearsAfterTicks>
+            </li>
+        </comps>
+        <stages>
+            <li><statFactors><MoveSpeed>0.65</MoveSpeed><ShootingAccuracyPawn>0.7</ShootingAccuracyPawn></statFactors></li>
+        </stages>
+    </HediffDef>
+    <HediffDef Abstract="False">
+        <defName>QING_HighPressureMining</defName>
+        <label>高压钻掘</label>
+        <description>高压钻机正在全速运转，岩石和矿物都会被粉碎。</description>
+        <hediffClass>QING_Traits.Hediff_HighPressureMining</hediffClass>
+        <isBad>false</isBad>
+        <tendable>false</tendable>
+        <initialSeverity>1</initialSeverity>
+        <stages>
+            <li>
+                <statFactors>
+                    <MiningSpeed>8</MiningSpeed>
+                    <MiningYield>0</MiningYield>
+                </statFactors>
+            </li>
+        </stages>
+    </HediffDef>
+</Defs>

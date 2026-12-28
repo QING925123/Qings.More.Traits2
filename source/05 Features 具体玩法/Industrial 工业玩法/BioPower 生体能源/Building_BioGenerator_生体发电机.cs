@@ -114,54 +114,33 @@ namespace QING_Traits
             return true;
         }
 
-        /// <summary>
-        /// 显式override Tick() — 解决多人联机模组对开放泛型基类Tick()的Harmony补丁失败问题
-        /// Multiplayer扫描到具体类型 Building_BioGenerator 时可以正常打补丁
-        /// DoContainerTick()替代了基类的Tick逻辑，避免开放泛型导致Harmony失败
-        /// </summary>
-        protected override void Tick()
+        public override void TickRare()
         {
-            base.Tick();
-            DoContainerTick();
+            base.TickRare();
+            DoContainerTick(GenTicks.TickRareInterval);
         }
 
-        /// <summary> 处理开始时触发 - 一次性计算电力输出并缓存 </summary>
-        protected override void OnProcessingStarted()
+        protected override void OnProcessingStarted() => UpdatePowerOutput();
+
+        protected override void OnContinuousOperationTick() => UpdatePowerOutput();
+
+        internal void UpdatePowerOutput()
         {
-            Pawn pawn = GetSubject();
-            if (pawn != null)
+            Pawn pawn = isProcessing ? GetSubject() : null;
+            if (pawn == null)
             {
-                float rawOutput = CalculatePowerOutput(pawn);
-                cachedPowerOutput = Mathf.Clamp(rawOutput, 0f, MaxPowerOutput);
-
-                CompBioGenerator comp = BioComp;
-                if (comp != null && cachedPowerOutput > 0)
-                {
-                    comp.SetPowerOutput(cachedPowerOutput);
-                }
+                cachedPowerOutput = -1f;
+                BioComp?.SetPowerOutput(0f);
+                return;
             }
-        }
 
-        /// <summary> 持续运行模式下的Tick回调 - 使用缓存的电力输出值 </summary>
-        protected override void OnContinuousOperationTick()
-        {
-            CompBioGenerator comp = BioComp;
-            if (comp == null) return;
-
-            if (HasSubject() && cachedPowerOutput > 0)
+            // 旧档没有这个字段，使用已经恢复的舱内角色补算一次。
+            if (cachedPowerOutput < 0f)
             {
-                if (!comp.PowerOn)
-                {
-                    comp.SetPowerOutput(cachedPowerOutput);
-                }
+                cachedPowerOutput = Mathf.Clamp(CalculatePowerOutput(pawn), 0f, MaxPowerOutput);
             }
-            else
-            {
-                if (comp.PowerOn)
-                {
-                    comp.SetPowerOutput(0f);
-                }
-            }
+
+            BioComp?.SetPowerOutput(cachedPowerOutput);
         }
 
         /// <summary> 弹出前的回调 - 重置电力输出并应用惩罚 </summary>
@@ -430,6 +409,7 @@ namespace QING_Traits
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref cachedPowerOutput, "qingBioGeneratorWatts", -1f);
         }
 
         #endregion

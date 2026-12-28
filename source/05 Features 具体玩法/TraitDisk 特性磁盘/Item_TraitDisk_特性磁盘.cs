@@ -371,7 +371,7 @@ namespace QING_Traits
 
             // 获取数据组件验证特性存在
             var diskComp = this.parent.TryGetComp<CompTraitDisk>();
-            if (diskComp == null || diskComp.StoredTrait == null)
+            if (diskComp == null || diskComp.StoredTrait == null || TraitAvailability.IsInternal(diskComp.StoredTrait.def))
             {
                 Messages.Message("QING_TraitDisk_Error_NoTrait".Translate(), MessageTypeDefOf.RejectInput);
                 return;
@@ -421,7 +421,7 @@ namespace QING_Traits
 
             // 获取数据组件
             var diskComp = parent.TryGetComp<CompTraitDisk>();
-            if (diskComp == null || diskComp.StoredTrait == null)
+            if (diskComp == null || diskComp.StoredTrait == null || TraitAvailability.IsInternal(diskComp.StoredTrait.def))
             {
                 Messages.Message("QING_TraitDisk_Error_NoTrait".Translate(), MessageTypeDefOf.RejectInput);
                 return;

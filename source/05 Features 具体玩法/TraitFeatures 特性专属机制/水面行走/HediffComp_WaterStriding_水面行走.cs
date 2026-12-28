@@ -12,9 +12,7 @@ namespace QING_Traits
     ///   1. 向 Harmony 补丁（<see cref="Patches.Patch_水面行走"/>) 暴露只读的生效参数
     ///   2. 对非法配置（waterCellCost &lt;= 0）做一次性回退与警告
     ///
-    /// 注意：本组件**不实现** ISelfManagedHediffComp 接口。
-    /// 因为寻路代价是即时读取的，一旦宿主 Hediff 被框架移除，
-    /// 佩戴者就应立刻恢复正常寻路行为，无需框架额外保留生命周期。
+    /// 寻路代价即时读取，宿主状态移除后立即恢复正常寻路。
     /// </summary>
     public class HediffComp_QING_WaterStriding : HediffComp
     {
@@ -95,13 +93,12 @@ namespace QING_Traits
                 return;
 
             QING_WaterStridingRegistry.Rebuild(Pawn);
-            QING_WaterStridingRegistry.PruneStaleEntries();
         }
     }
 
     /// <summary>
     /// 水面行走注册表（性能门控）：Pawn → 聚合后的水格代价/湿身免疫配置。
-    /// 寻路热路径每格调用一次，命中 O(1) 查表；未登记时回退到遍历 hediffs（读档后自愈前）。
+    /// 查询只在主线程未命中时扫描 hediffs。组件生命周期回调主动刷新快照。
     /// </summary>
     internal static class QING_WaterStridingRegistry
     {
@@ -115,9 +112,14 @@ namespace QING_Traits
             public bool deepIgnore;
         }
 
+        private static readonly object syncRoot = new();
         private static readonly Dictionary<Pawn, Entry> entries = new Dictionary<Pawn, Entry>();
         private static readonly List<Pawn> staleBuffer = new List<Pawn>();
         private const int NoCost = int.MaxValue;
+        // 普通角色也会频繁查询寻路代价。弱键保留空结果，又不会延长离场角色的生命周期。
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, object> emptyEntries = new();
+        private static readonly object emptyMarker = new();
+        private static readonly Entry emptyEntry = new() { anyCost = NoCost, shallowCost = NoCost, deepCost = NoCost };
 
         private sealed class CacheManagerImpl : QingCacheManagerBase
         {
@@ -125,7 +127,11 @@ namespace QING_Traits
 
             public override string CacheName => "WaterStridingRegistry";
 
-            public override int ItemCount => entries.Count;
+            // 只统计需要定期清理的强引用条目。
+            public override int ItemCount
+            {
+                get { lock (syncRoot) return entries.Count; }
+            }
 
             public override CacheScope Scope => CacheScope.GameState;
 
@@ -139,15 +145,40 @@ namespace QING_Traits
 
         public static void ClearAll()
         {
-            entries.Clear();
-            staleBuffer.Clear();
+            lock (syncRoot)
+            {
+                entries.Clear();
+                emptyEntries.Clear();
+                staleBuffer.Clear();
+            }
         }
 
-        /// <summary>命中注册表时给出合并后的水格代价；返回 false 表示该 Pawn 不在表中（调用方自行回退全扫）</summary>
+        private static bool TryGetEntry(Pawn pawn, out Entry entry)
+        {
+            lock (syncRoot)
+            {
+                // 值类型快照在锁内复制，避免后台查询读到更新了一半的字段。
+                if (entries.TryGetValue(pawn, out entry))
+                    return true;
+
+                if (emptyEntries.TryGetValue(pawn, out _))
+                {
+                    entry = emptyEntry;
+                    return true;
+                }
+
+                // 注册表的锁无法保护游戏自己的 hediffs / comps 列表。
+                if (!UnityData.IsInMainThread)
+                    return false;
+
+                return RebuildLocked(pawn, out entry);
+            }
+        }
+
         public static bool TryGetCellCost(Pawn pawn, TerrainDef terrain, out int? cost)
         {
             cost = null;
-            if (pawn == null || !entries.TryGetValue(pawn, out Entry e))
+            if (pawn == null || !TryGetEntry(pawn, out Entry e))
                 return false;
 
             if (terrain == null)
@@ -171,7 +202,7 @@ namespace QING_Traits
         public static bool TryShouldIgnoreSoakingWet(Pawn pawn, TerrainDef terrain, out bool result)
         {
             result = false;
-            if (pawn == null || terrain == null || !entries.TryGetValue(pawn, out Entry e))
+            if (pawn == null || terrain == null || !TryGetEntry(pawn, out Entry e))
                 return false;
 
             result = terrain.passability == Traversability.Impassable
@@ -185,22 +216,25 @@ namespace QING_Traits
             if (pawn == null)
                 return;
 
+            lock (syncRoot)
+                RebuildLocked(pawn, out _);
+        }
+
+        private static bool RebuildLocked(Pawn pawn, out Entry e)
+        {
+            e = emptyEntry;
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null)
             {
                 entries.Remove(pawn);
-                return;
+                emptyEntries.Remove(pawn);
+                return false;
             }
 
-            Entry e = new Entry
-            {
-                anyCost = NoCost,
-                shallowCost = NoCost,
-                deepCost = NoCost
-            };
+            bool found = false;
             for (int i = 0; i < hediffs.Count; i++)
             {
-                if (hediffs[i] is not HediffWithComps hediff)
+                if (hediffs[i] is not HediffWithComps hediff || TraitSilence.Suppresses(hediff))
                     continue;
 
                 var comps = hediff.comps;
@@ -212,6 +246,7 @@ namespace QING_Traits
                     if (comps[j] is not HediffComp_QING_WaterStriding striding)
                         continue;
 
+                    found = true;
                     int cost = striding.WaterCellCost;
                     bool ignore = striding.IgnoreSoakingWet;
 
@@ -233,34 +268,51 @@ namespace QING_Traits
                 }
             }
 
-            // 即使 found=false 也写入空条目（代价 NoCost / 免疫 false）：
-            // 让寻路热路径的 O(1) 未命中即代表「该 Pawn 确实没有水面行走组件」，
-            // 避免每次仍回退遍历 hediffs。
-            entries[pawn] = e;
+            // 添加、移除或静默切换后，正负快照必须互斥。
+            if (found)
+            {
+                emptyEntries.Remove(pawn);
+                entries[pawn] = e;
+            }
+            else
+            {
+                entries.Remove(pawn);
+                emptyEntries.AddOrUpdate(pawn, emptyMarker);
+            }
+            return true;
         }
 
         public static void Remove(Pawn pawn)
         {
-            if (pawn != null)
+            if (pawn == null)
+                return;
+
+            lock (syncRoot)
+            {
                 entries.Remove(pawn);
+                emptyEntries.Remove(pawn);
+            }
         }
 
         public static void PruneStaleEntries()
         {
-            if (entries.Count == 0)
-                return;
-
-            staleBuffer.Clear();
-            foreach (KeyValuePair<Pawn, Entry> pair in entries)
+            lock (syncRoot)
             {
-                Pawn pawn = pair.Key;
-                if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.health == null)
-                    staleBuffer.Add(pawn);
-            }
+                if (entries.Count == 0)
+                    return;
 
-            for (int i = 0; i < staleBuffer.Count; i++)
-                entries.Remove(staleBuffer[i]);
-            staleBuffer.Clear();
+                staleBuffer.Clear();
+                foreach (KeyValuePair<Pawn, Entry> pair in entries)
+                {
+                    Pawn pawn = pair.Key;
+                    if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.health == null)
+                        staleBuffer.Add(pawn);
+                }
+
+                for (int i = 0; i < staleBuffer.Count; i++)
+                    entries.Remove(staleBuffer[i]);
+                staleBuffer.Clear();
+            }
         }
     }
 }

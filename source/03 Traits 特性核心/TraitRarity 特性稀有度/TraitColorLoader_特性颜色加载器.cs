@@ -265,7 +265,7 @@ namespace QING_Traits.TraitRaritySystem
                 bool isSingleDegree = traitDef.degreeDatas.Count <= 1;
 
                 // 如果启用了应用commonality，修改原始值记录
-                if (shouldApplyCommonality)
+                if (shouldApplyCommonality && !TraitAvailability.IsInternal(traitDef))
                 {
                     if (isSingleDegree)
                     {

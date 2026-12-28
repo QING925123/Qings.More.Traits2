@@ -19,6 +19,7 @@ namespace QING_Traits.ConditionCheckers
         /// 检测器类名（用于XML配置）
         /// </summary>
         public string checkerClass;
+        public List<QING_CheckerParameter> checkerParameters;
 
         /// <summary>
         /// 检测频率
@@ -150,8 +151,14 @@ namespace QING_Traits.ConditionCheckers
         {
             base.PostLoad();
 
+            // 这些参数引用其他 Def，等注册阶段交叉引用就绪后再解析，避免回退到通用检测器。
+            if (CheckerParameterFactory.Handles(checkerClass)) return;
+
             // 如果没有配置检测器类，创建一个通用的检测器
-            checker ??= CreateDefaultChecker();
+            if (PawnBodyPartCheckerFactory.Handles(checkerClass))
+                checker = PawnBodyPartCheckerFactory.Create(checkerClass, checkerParameters, defer: true);
+            else
+                checker ??= CreateDefaultChecker();
 
             // 配置检测器属性
             if (checker != null)
@@ -209,7 +216,7 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 配置检测器属性
         /// </summary>
-        private void ConfigureChecker()
+        internal void ConfigureChecker()
         {
             // 设置基本属性
             checker.IsEnabled = enabledByDefault;

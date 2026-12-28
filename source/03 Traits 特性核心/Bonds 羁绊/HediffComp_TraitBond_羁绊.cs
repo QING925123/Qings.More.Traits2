@@ -18,7 +18,7 @@ namespace QING_Traits
     /// 3. CompTipStringExtra 改用 StringBuilder，消除字符串拼接的 GC 分配
     /// 4. 悬停提示直接查 _cachedTraitActivatedMap（旧的 IsTraitActivated 方法已移除）
     /// </summary>
-    public class HediffComp_QING_TraitBond : HediffComp, ISelfManagedHediffComp
+    public class HediffComp_QING_TraitBond : HediffComp
     {
         /// <summary>
         /// 组件属性
@@ -231,7 +231,7 @@ namespace QING_Traits
             // 其次使用翻译键
             if (!string.IsNullOrEmpty(stage.descriptionKey))
             {
-                return stage.descriptionKey.Translate();
+                return parent.def is QING_BondDef ? stage.descriptionKey : stage.descriptionKey.Translate().ToString();
             }
             return "";
         }
@@ -251,7 +251,7 @@ namespace QING_Traits
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
-            BondStageState.RemovePawn(Pawn, parent.def.defName);
+            BondStageState.UpdateStage(Pawn, parent.def, null);
         }
 
         /// <summary>
@@ -278,8 +278,7 @@ namespace QING_Traits
             if (Find.TickManager.TicksGame - lastCheckTick > checkInterval || lastCheckTick == -1)
             {
                 UpdateActivatedTraits();
-                UpdateHediffSeverity();
-                CheckStageChanges();
+                ApplyLevel(notify: true);
                 lastCheckTick = Find.TickManager.TicksGame;
             }
         }
@@ -300,22 +299,15 @@ namespace QING_Traits
         private void UpdateActivatedTraits()
         {
             // 如果不是殖民者，锁定为1，不进行计算，节约性能
-            if (!Pawn.IsColonist)
+            if (!Pawn.IsColonist || Pawn.Map == null)
             {
+                _cachedTraitActivatedMap.Clear();
                 currentActivatedCount = 1;
                 _cachedSingleTraitCount = 1;
                 return;
             }
 
-            Map map = Pawn?.Map;
-            if (map == null)
-            {
-                // 如果没有地图，但还是殖民者，也锁定为1，不移除状态
-                currentActivatedCount = 1;
-                _cachedSingleTraitCount = 1;
-                return;
-            }
-
+            Map map = Pawn.Map;
             if (Props.mode == TraitBondMode.SingleTrait)
             {
                 // 单特性模式：查询全局缓存 → 拥有该特性的殖民者数量（O(1)）
@@ -355,49 +347,16 @@ namespace QING_Traits
         /// <summary>
         /// 根据已激活特性数量更新健康状态严重程度
         /// </summary>
-        private void UpdateHediffSeverity()
+        private void ApplyLevel(bool notify)
         {
-            if (parent == null)
-                return;
-
-            // 根据stages配置设置严重度
-            float targetSeverity = 0f;
-
-            // 找到符合当前数量的最高等级
-            for (int i = Props.stages.Count - 1; i >= 0; i--)
-            {
-                if (currentActivatedCount >= Props.stages[i].minTraitCount)
-                {
-                    targetSeverity = Props.stages[i].severity;
-                    break;
-                }
-            }
-
-            // 确保严重程度在0-1之间
-            targetSeverity = Mathf.Clamp(targetSeverity, 0f, 1f);
-
-            // 确保严重度至少为0.01，避免被原生系统移除
-            targetSeverity = Mathf.Max(targetSeverity, 0.01f);
-
-            // 直接设置严重程度
-            parent.Severity = targetSeverity;
-        }
-
-        /// <summary>
-        /// 检查等级变化并显示消息
-        /// </summary>
-        private void CheckStageChanges()
-        {
-            // 找到当前等级
-            int newStageIndex = -1;
-            for (int i = Props.stages.Count - 1; i >= 0; i--)
-            {
-                if (currentActivatedCount >= Props.stages[i].minTraitCount)
-                {
-                    newStageIndex = i;
-                    break;
-                }
-            }
+            int newStageIndex = Props.stages.Count - 1;
+            while (newStageIndex >= 0 && currentActivatedCount < Props.stages[newStageIndex].minTraitCount)
+                newStageIndex--;
+            var stage = newStageIndex < 0 ? null : Props.stages[newStageIndex];
+            // 原版严重度归零会移除状态。首挂立即生效，消息仍留到首次检查时发送。
+            parent.Severity = Mathf.Clamp(stage?.severity ?? 0f, 0.01f, 1f);
+            BondStageState.UpdateStage(Pawn, parent.def, stage);
+            if (!notify) return;
 
             // 如果等级发生变化
             if (newStageIndex != currentStageIndex)
@@ -410,9 +369,6 @@ namespace QING_Traits
 
                 currentStageIndex = newStageIndex;
             }
-
-            // 更新全局状态追踪器（每次检查都更新，确保状态最新）
-            BondStageState.UpdateStage(Pawn, parent.def.defName, currentStageIndex, parent.Severity);
         }
 
         /// <summary>
@@ -473,7 +429,7 @@ namespace QING_Traits
             // 其次使用翻译键
             if (!string.IsNullOrEmpty(stage.messageKey))
             {
-                return stage.messageKey.Translate();
+                return parent.def is QING_BondDef ? stage.messageKey : stage.messageKey.Translate().ToString();
             }
             return "";
         }
@@ -486,9 +442,7 @@ namespace QING_Traits
             base.CompPostPostAdd(dinfo);
             // 立即更新（从全局缓存拉取，本身很快）
             UpdateActivatedTraits();
-            UpdateHediffSeverity();
-            // 同步到全局状态追踪器
-            BondStageState.UpdateStage(Pawn, parent.def.defName, currentStageIndex, parent.Severity);
+            ApplyLevel(notify: false);
         }
 
         /// <summary>
@@ -507,7 +461,7 @@ namespace QING_Traits
             {
                 currentActivatedCount = 0;
             }
-            else if (Props?.bondTraits != null && currentActivatedCount > Props.bondTraits.Count)
+            else if (Props?.mode == TraitBondMode.MultiTrait && Props.bondTraits != null && currentActivatedCount > Props.bondTraits.Count)
             {
                 currentActivatedCount = Props.bondTraits.Count;
             }

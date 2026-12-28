@@ -1,21 +1,17 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>模组启动、设置加载与保存入口。字段集中声明以保持初始化顺序，页面绘制与切换见导航分部。</summary>
     [StaticConstructorOnStartup]
     public partial class Qing_Mod : Mod
     {
         public static Qing_ModSettings Settings;
 
+        // 窗口状态与懒加载纹理按原顺序声明。各页面共享同一组字段，不另存副本。
         // 自定义纹理 (懒加载，防止非主线程加载报错)
         private static Texture2D _texCheckboxOn;
         private static Texture2D TexCheckboxOn => _texCheckboxOn ??= ContentFinder<Texture2D>.Get("UI/Settings/CheckboxOn");
@@ -57,7 +53,7 @@ namespace QING_Traits
         ///
         /// 公告排在作者说明之前：公告带未读计数，是玩家更常回访的一页。
         /// </summary>
-        private enum SettingsTab { General, Traits, Events, Other, Notice, AuthorNote }
+        private enum SettingsTab { General, Traits, Events, Visuals, Other, Notice, AuthorNote }
         private SettingsTab currentTab = SettingsTab.General;
 
         /// <summary>上一次绘制时的标签页，用于检测切页并丢弃滚动插值缓存</summary>
@@ -70,7 +66,7 @@ namespace QING_Traits
         /// 每帧重新 Translate 六次虽然不贵，但没必要。
         /// 语言切换后在 WriteSettings（即关窗）时清空，下次打开自动重建。
         /// </summary>
-        private readonly List<string> mainTabLabels = new(6);
+        private readonly List<string> mainTabLabels = new(TabCount);
 
         /// <summary>事件页二级标签栏两段文本（已翻译）</summary>
         private readonly List<string> eventsTabLabels = new(2);
@@ -88,18 +84,18 @@ namespace QING_Traits
         private EventsSubTab currentEventsSubTab = EventsSubTab.Tasks;
 
         /// <summary>
-        /// 特性页面的二级标签页 —— 特性列表 / 标签管理
+        /// 特性页面的二级标签页 —— 特性列表 / 标签管理 / 特性标记
         /// </summary>
         /// <remarks>
         /// 第二个页签原本叫「特性池」（列出一堆池并带开关），但池只是筛选口径，
         /// 单独占一整页对玩家没有价值 —— 池筛选挪进了特性列表页的工具栏。
         /// 这一页改成「标签管理」：看现有标签、建/改/删自定义标签、给特性打标签。
         /// </remarks>
-        private enum TraitsSubTab { Traits, Tags }
+        private enum TraitsSubTab { Traits, Tags, Markers }
         private TraitsSubTab currentTraitsSubTab = TraitsSubTab.Traits;
 
-        /// <summary>特性页二级标签栏两段文本（已翻译）</summary>
-        private readonly List<string> traitsTabLabels = new(2);
+        /// <summary>特性页二级标签栏三段文本（已翻译）</summary>
+        private readonly List<string> traitsTabLabels = new(3);
 
 
         /// <summary>
@@ -196,6 +192,8 @@ namespace QING_Traits
                         ApplyTraitWorkbenchSettings();
                     }
 
+                    Settings.ApplyDataGeneratorNotifications();
+
                     // 应用任务开关设置（禁用任务将其 rootSelectionWeight 置 0，不再被游戏生成）
                     using (StartupTiming.Measure("settings.tasks"))
                     {
@@ -223,6 +221,7 @@ namespace QING_Traits
         {
             base.WriteSettings();
             Settings?.ApplyTaskSettings();
+            Settings?.ApplyDataGeneratorNotifications();
 
             // ✅ 设置类缓存统一失效（CacheScope.Settings）
             // 关闭设置窗口是本模组唯一会「改变静态设置缓存」的时机，例如：
@@ -240,6 +239,10 @@ namespace QING_Traits
             QingUITabs.ResetHover();
             mainTabLabels.Clear();
             eventsTabLabels.Clear();
+            visualTabs.Clear();
+            activeRows.Clear();
+            passiveRows.Clear();
+            visualPage = 0;
 
             // 顺带清掉动画与拖动状态：窗口已关，这些插值残留没有任何意义，
             // 留着只会让下次打开时开关拇指从半途继续爬。

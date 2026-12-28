@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<QING_CrystalShield.description>Grant 80 crystal points to a pawn of your faction within 10 cells. The shield lasts until depleted and cannot stack. It does not block damage. Damage taken drains an equal number of points. At zero, all non-permanent injuries heal. Scars, diseases and missing parts remain.\n\nCast time: 2 seconds. Cooldown: 10 days.</QING_CrystalShield.description>
+</LanguageData>

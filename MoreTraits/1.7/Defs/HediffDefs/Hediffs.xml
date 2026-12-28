@@ -181,7 +181,7 @@
 	<HediffDef>
 		<defName>Hediff_FatalLock</defName>
 		<label>致命锁定</label>
-		<description>被特殊能力锁定，护甲系统受到干扰，受到伤50%。</description>
+		<description>目标已被锁定，受到的伤害提高50%。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<tendable>false</tendable>
@@ -203,7 +203,7 @@
 	<HediffDef>
 		<defName>Hediff_Electronic_shackles</defName>
 		<label>电子枷锁</label>
-		<description>对机械体的电机施加强而有力的点子干扰，使其护甲受到某种“熔毁”效果，大幅降低移动速度</description>
+		<description>电磁干扰使机械体的移动速度和利器、钝器、热能护甲减半。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>true</isBad>
 		<tendable>false</tendable>
@@ -581,7 +581,7 @@
 		<stages>
 			<li>
 				<disablesNeeds>
-					<li>Joy</li>
+					<li>Comfort</li>
 					<li>Beauty</li>
 				</disablesNeeds>
 			</li>

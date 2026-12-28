@@ -45,6 +45,7 @@ namespace QING_Traits
         /// 但 allRows 是静态缓存不会自动刷新，需借此字段检测语言变化并触发重建。
         /// </summary>
         private static string allRowsLangFolder;
+        private static bool allRowsHasGameContext;
 
         /// <summary>特性行排序脏标记（#22）：重建/切换模式/设置值变更时置 true</summary>
         private static bool rowsNeedSort = true;

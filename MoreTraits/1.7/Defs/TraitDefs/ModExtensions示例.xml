@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+	<!-- 身体条件示例，仅作说明。以下配置要求恰好缺失一只眼。
+		<conditionCheckers>
+			<li>PawnBodyPart_MissingBodyPart</li>
+		</conditionCheckers>
+		<checkerParameters>
+			<li><key>targetBodyPartDef</key><value>Eye</value></li>
+			<li><key>minCount</key><value>1</value></li>
+			<li><key>maxCount</key><value>1</value></li>
+		</checkerParameters>
+
+		动态触发与习惯累计使用 conditionCheckerId，独立 ConditionCheckerDef 使用 checkerClass，
+		值均为 PawnBodyPart_模式名，参数沿用 checkerParameters。单条件也可用 PawnBodyPart 加 mode。
+		组合条件请用完整键名，如 PawnBodyPart_HasOldInjury.minCount，防止与其他条件共用参数。
+		同一模式需要两组不同参数时，分别配置独立 ConditionCheckerDef，按各自 defName 引用。
+
+		MissingBodyPart 缺失（countMissingRootsOnly 默认 true，统计独立缺失）
+		BodyPartPresent 存在（含人工替代），NaturalBodyPart 原生且存在
+		BodyPartHealthy 存在且无伤口（不指定部位时要求全身无伤无缺失）
+		BodyPartHealthPercentage 剩余健康比例，minHealthPercentage / maxHealthPercentage 取 0 到 1
+		HasProsthetic 替代部件，可用 prostheticDefNames 限定拆卸物品，includeImplants 可包含植入物
+		BodyPartInjured 伤势，HasOldInjury 默认 permanentOnly=true，freshOnly 仅新伤
+		HasSpecificHediffType 必填 targetHediffType 或 targetHediffTypeDefNames
+		HediffSeverityAboveThreshold 使用 minInjurySeverity / maxInjurySeverity，可限定健康状态类型
+		数量和严重度均含上下界。多个 Def 名用英文逗号隔开，如 targetBodyPartDefNames=Arm,Leg。
+		requireAllParts 按部位类型逐项要求命中，includeChildParts 纳入子部位，naturalOnly 限定原生。
+		countDistinctParts 按不同身体部位统计伤势。例：HasOldInjury 配 minCount=3 检测至少三处旧伤。
+	-->
 	<!--
 		================================================================================
 		TraitHediffExtension 特性状态扩展（新框架）

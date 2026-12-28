@@ -483,7 +483,7 @@
 	<HediffDef>
 		<defName>QING_Hediff_Instrument_of_Desire</defName>
 		<label>渴求之器具</label>
-		<description>这位大超主代表着对物质、财富和享受的无尽追求。与之签订契约的人将获得生产加成和收入的提升，但人口维护费也会相应增加。</description>
+		<description>赐福持续7天。殖民者每10游戏小时随机获得50黄金、50塑钢或500白银。休息和娱乐消耗加快，伤口愈合和休息效率降低。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<isBad>false</isBad>
 		<tendable>false</tendable>
@@ -493,15 +493,15 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>300000</disappearsAfterTicks>
-				<!-- 5天持续时间，会被随机增益组件覆盖 -->
+				<disappearsAfterTicks>420000</disappearsAfterTicks>
+				<!-- 7天，持续时间由本状态控制 -->
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 			<li Class="QING_Traits.HediffCompProperties_QING_PeriodicEffect">
 				<effectConfigs>
 					<li>
-						<intervalTicks>18000</intervalTicks>
-						<!-- 0.3天 -->
+						<intervalTicks>25000</intervalTicks>
+						<!-- 10游戏小时 -->
 						<useRandomSelection>true</useRandomSelection>
 						<weight>1</weight>
 						<pawnCondition>ColonistOnly</pawnCondition>
@@ -516,7 +516,7 @@
 						</rewards>
 					</li>
 					<li>
-						<intervalTicks>18000</intervalTicks>
+						<intervalTicks>25000</intervalTicks>
 						<useRandomSelection>true</useRandomSelection>
 						<weight>1</weight>
 						<pawnCondition>ColonistOnly</pawnCondition>
@@ -531,7 +531,7 @@
 						</rewards>
 					</li>
 					<li>
-						<intervalTicks>18000</intervalTicks>
+						<intervalTicks>25000</intervalTicks>
 						<useRandomSelection>true</useRandomSelection>
 						<weight>1</weight>
 						<pawnCondition>ColonistOnly</pawnCondition>
@@ -611,8 +611,7 @@
 						<rewards>
 							<li>
 								<rewardType>Incident</rewardType>
-								<incidentDef>ThrumboPasses</incidentDef>
-								<incidentPoints>6000</incidentPoints>
+								<incidentDef>SolarFlare</incidentDef>
 							</li>
 						</rewards>
 					</li>

@@ -214,7 +214,7 @@ namespace QING_Traits
                 int refCount = Qing_TraitManager.GetAbilityRefCount(pawn, def);
                 if (refCount <= 0 && def.defName?.StartsWith("QING_") != true) continue;
 
-                if (IsProvidedByActiveTraits(pawn, def) || IsProvidedByActiveGenes(pawn, def)) continue;
+                if (IsProvidedByActiveTraits(pawn, def) || IsProvidedByActiveGenes(pawn, def) || AdventurerAbilityUtility.Provides(pawn, def)) continue;
 
                 // 维持原顺序：先清掉全部孤儿的残留计数，再按技能原顺序移除。
                 if (refCount > 0) Qing_TraitManager.ResetAbilityRefCount(pawn, def);
@@ -230,20 +230,18 @@ namespace QING_Traits
             }
         }
 
-        private static bool IsProvidedByActiveTraits(Pawn pawn, AbilityDef ability)
+        internal static bool IsProvidedByActiveTraits(Pawn pawn, AbilityDef ability)
         {
             foreach (var trait in pawn.story.traits.allTraits)
             {
-                if (trait == null || trait.Suppressed) continue;
-                var defs = trait.def?.GetModExtension<TraitAbilityExtension>()?.abilities;
-                if (defs == null) continue;
-                foreach (var provided in defs)
-                    if (provided == ability) return true;
+                if (trait != null && (!trait.Suppressed || TraitSilence.Suppresses(pawn, trait.def)) &&
+                    TraitSilence.Grants(trait, ability))
+                    return true;
             }
             return false;
         }
 
-        private static bool IsProvidedByActiveGenes(Pawn pawn, AbilityDef ability)
+        internal static bool IsProvidedByActiveGenes(Pawn pawn, AbilityDef ability)
         {
             var genes = pawn.genes?.GenesListForReading;
             if (genes == null) return false;
@@ -303,7 +301,7 @@ namespace QING_Traits
             if (count <= 0)
             {
                 // 安全检查：如果该技能由基因强制提供，则不能移除
-                if (IsProvidedByActiveGenes(pawn, ability))
+                if (IsProvidedByActiveGenes(pawn, ability) || AdventurerAbilityUtility.Provides(pawn, ability))
                 {
                     return;
                 }

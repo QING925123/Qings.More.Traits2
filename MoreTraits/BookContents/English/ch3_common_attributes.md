@@ -26,7 +26,7 @@ This mod introduces a series of custom stats prefixed with `QING_`, used for the
 | QING_MechanoidDamageFactor | Mechanoid Damage Multiplier | 1.0 | Combat |
 | QING_MeleeCooldownFactor | Melee Cooldown Multiplier | 1.0 | Combat |
 | QING_BodyPartMaxHealthFactor | Body Part HP Multiplier | 1.0 | Survival |
-| QING_SkillForgetRateFactor | Skill Forget Rate | 1.0 | Work |
+| QING_SkillForgetRateFactor | Skill Decay Rate | 1.0 | Work |
 | QING_CarryingCapacityFactor | Carrying Capacity Multiplier | 1.0 | Work |
 
 ---
@@ -125,7 +125,7 @@ Raising it makes each part harder to destroy - less likely to lose a limb or a k
 
 ## ◆ Work Stats
 
-### Skill Forget Rate `QING_SkillForgetRateFactor`
+### Skill Decay Rate `QING_SkillForgetRateFactor`
 
 Affects how quickly skill levels decay over time. **> 1 forgets faster, < 1 forgets slower, = 0 never forgets.**
 

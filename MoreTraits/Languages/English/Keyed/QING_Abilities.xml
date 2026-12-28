@@ -57,6 +57,8 @@
 	<QING_TimeAcceleration_Mote>Time Accelerated</QING_TimeAcceleration_Mote>
 	<QING_TimeAcceleration_Tooltip>Clears cooldowns for all target abilities\nAbilities on cooldown: {0}</QING_TimeAcceleration_Tooltip>
 	<QING_TimeAcceleration_TooltipNoCooldown>Target has no abilities on cooldown</QING_TimeAcceleration_TooltipNoCooldown>
+	<QING_TimeAcceleration_NoneEligible>No eligible abilities are on cooldown. Time Acceleration cannot reset itself on another pawn.</QING_TimeAcceleration_NoneEligible>
+	<QING_TimeAcceleration_EligibleCount>Eligible cooldowns: {0}\nExcludes Time Acceleration.</QING_TimeAcceleration_EligibleCount>
 	
 	<!-- 召唤商队技能/Summon Caravan Ability -->
 	<QING_SummonCaravan_CasterDead>Caster is dead</QING_SummonCaravan_CasterDead>
@@ -172,4 +174,22 @@ Cooldown: 30 days</QING_GeneStrip_Tooltip>
         <QING_AbilityHediff_Removed>{0} used "{1}", removing "{2}"</QING_AbilityHediff_Removed>
         <!-- 通用：精神崩溃扩展触发成功（{0}=施法者 {1}=技能名 {2}=崩溃类型） -->
         <QING_AbilityMentalBreak_Triggered>{0} used "{1}" and broke down into a "{2}" mental state!</QING_AbilityMentalBreak_Triggered>
+	<QING.WildernessPrayer.TargetNullError>Wilderness Prayer requires a target.</QING.WildernessPrayer.TargetNullError>
+	<QING.WildernessPrayer.WoundsHealed>Wilderness Prayer healed {0}’s wounds ({1} total).</QING.WildernessPrayer.WoundsHealed>
+	<QING.WildernessPrayer.NoCurableDiseases>{0} has no curable diseases.</QING.WildernessPrayer.NoCurableDiseases>
+	<QING.WildernessPrayer.DiseaseCured>Wilderness Prayer cured {0} of {1}.</QING.WildernessPrayer.DiseaseCured>
+	<QING.WildernessPrayer.ConditionDefNotFound>Wilderness Prayer could not find the game condition definition "{0}".</QING.WildernessPrayer.ConditionDefNotFound>
+	<QING.WildernessPrayer.ConditionTriggered>Wilderness Prayer triggered {0} for {1} days.</QING.WildernessPrayer.ConditionTriggered>
+	<QING_CrystalShield_AbilityTip>Grant {0} crystal points. Damage is not blocked. Depletion heals non-permanent injuries.</QING_CrystalShield_AbilityTip>
+	<QING_CrystalShield_Broken>Crystal shield shattered. Non-permanent injuries healed.</QING_CrystalShield_Broken>
+	<QING_CrystalShield_HealOnBreak>Does not block damage. Depletion heals all non-permanent injuries.</QING_CrystalShield_HealOnBreak>
+	<QING_Mirror_Tooltip>Create a double. Copied equipment vanishes when removed.</QING_Mirror_Tooltip>
+	<QING_Mirror_Active>An active double prevents another cast.</QING_Mirror_Active>
+	<QING_SpiritDive_Active>An active blessing prevents another Spirit Dive.</QING_SpiritDive_Active>
+	<QING_Prayer_NoTreatment>The target has no wounds needing care or eligible diseases.</QING_Prayer_NoTreatment>
+	<QING_Prayer_NoEvent>No environmental event is available on this map.</QING_Prayer_NoEvent>
+	<QING_Prayer_Result>{0} performed Wilderness Prayer on {1}, triggering {2} for {3} in-game hours.</QING_Prayer_Result>
+	<QING_GeneStrip_ConfirmRemoval>Permanently remove the gene “{1}” from {0}? Traits granted by this gene will also be removed. This cannot be undone.</QING_GeneStrip_ConfirmRemoval>
+	<QING_PainGraft_NoCompatible>No compatible wound. To transfer a limb lost less than a day ago, the target must have the corresponding part.</QING_PainGraft_NoCompatible>
+	<QING_PainGraft_Conditions>Transfers untended wounds or limbs lost less than one day ago. The target must have the matching part and lose it before the caster regains it.</QING_PainGraft_Conditions>
 </LanguageData>

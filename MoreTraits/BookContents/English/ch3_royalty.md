@@ -106,7 +106,7 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
 
 - **Shattered Soul-Script**  
   Born with a shattered soul-barrier, able to sense whispers others cannot perceive, yet releasing psychic power feels like needles.  
-  **Notable effects**: Raises psychic sensitivity, while increasing psychic entropy gain and recovery speed.
+  **Notable effects**: Raises psychic sensitivity, while increasing neural heat gain and recovery rate.
 
 - **Congenital Blindness**  
   Born unable to see, building a world out of touch and air currents, with an extraordinary sense of space.  
@@ -142,7 +142,7 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
 
 - **Psychic Reservoir**  
   An invisible psychic vortex sits within the body, described as "an unactivated psychic store".  
-  **Notable effects**: Raises the psychic entropy threshold.
+  **Notable effects**: Raises the neural heat limit.
 
 ---
 
@@ -154,7 +154,7 @@ The traits below are Royalty-exclusive and available only when the Royalty DLC i
 
 - **Devotion**  
   Prays devoutly, yet loathes all mechanoids.  
-  **Notable effects**: Can only use void meditation, greatly raising meditation efficiency, but lowering psychic sensitivity and adjusting psychic entropy stats.
+  **Notable effects**: Can only use void meditation, greatly raising meditation efficiency, but lowering psychic sensitivity and adjusting neural heat stats.
 
 - **Noble in Name Only**  
   Born to a declining noble house, determined to rebuild the family fortunes on the rimworlds.  

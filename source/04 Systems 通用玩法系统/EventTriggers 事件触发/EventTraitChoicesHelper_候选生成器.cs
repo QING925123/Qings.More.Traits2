@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using QING_Traits.TraitPool;
 using Verse;
 
 namespace QING_Traits.EventSystem
@@ -22,6 +23,71 @@ namespace QING_Traits.EventSystem
     /// </summary>
     internal static class Qing_EventTraitChoicesHelper
     {
+        internal static string SlotKey(QING_EventDef def, int index) => def.defName + "/" + index;
+
+        // 保留空位。标签被删除时恢复该位的动态默认值，关闭的标签不参与定向抽取。
+        internal static string[] ResolveSlots(QING_EventDef def, string context)
+        {
+            string[] slots = new string[def.traitChoicesCount];
+            bool specific = !context.NullOrEmpty() && def.choiceTagRules.Any(r => r?.context == context);
+            int index = 0;
+            foreach (var rule in def.choiceTagRules)
+            {
+                if (rule == null || (specific ? rule.context != context : !rule.context.NullOrEmpty())) continue;
+                for (int i = 0; i < rule.count && index < slots.Length; i++)
+                    slots[index++] = rule.tag;
+            }
+            var overrides = Qing_Mod.Settings?.EventTagSlots;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (overrides != null && overrides.TryGetValue(SlotKey(def, i), out string tag)
+                    && !tag.NullOrEmpty() && TraitPoolRegistry.GetTagDef(tag) != null)
+                    slots[i] = tag;
+            }
+            return slots;
+        }
+
+        internal static List<Trait> DrawTagged(Pawn pawn, QING_EventDef def, string context)
+        {
+            if (def.traitChoicesCount <= 0) return [];
+            string[] slots = ResolveSlots(def, context);
+            Trait[] picks = new Trait[slots.Length];
+            HashSet<TraitDef> used = [];
+            HashSet<string> tags = [];
+            string seed = "EventTraitChoice_" + def.defName + "_";
+            // 每次只取一项，排除已选 Def 的全部 degree。沿用来源池、角色适配和玩家权重。
+            bool Take(int index, string phase, System.Predicate<TraitPoolEntry> matches)
+            {
+                var drawn = TraitPoolQuery.DrawTraits(pawn, def.choiceTraitPoolKey, 1, def.choiceFitMode,
+                    seed + phase + index, extraFilter: e => !used.Contains(e.def) && matches(e));
+                if (drawn.Count == 0) return false;
+                used.Add(drawn[0].def);
+                picks[index] = drawn[0];
+                return true;
+            }
+
+            for (int i = 0; i < slots.Length; i++)
+            {
+                string tag = slots[i];
+                if (tag.NullOrEmpty() || !TraitPoolUtility.IsPoolEnabled(TraitPoolUtility.MakeTagPoolKey(tag))) continue;
+                tags.Add(tag);
+                Take(i, "slot", e => TraitPoolRegistry.GetTagsFor(e.def).Contains(tag));
+            }
+            // 补回原空位，避免前一位空缺导致后续指定标签错位。
+            bool hasTagged = tags.Count > 0;
+            for (int i = 0; i < picks.Length; i++)
+            {
+                if (picks[i] != null) continue;
+                if (hasTagged)
+                {
+                    hasTagged = Take(i, "union", e => TraitPoolRegistry.GetTagsFor(e.def).Overlaps(tags));
+                    if (hasTagged) continue;
+                }
+                if (!Take(i, "base", _ => true)) break;
+            }
+            return [.. picks.Where(t => t != null)];
+        }
+
         /// <summary>
         /// 生成候选特性列表
         /// </summary>

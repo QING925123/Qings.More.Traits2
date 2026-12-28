@@ -135,14 +135,22 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 应用资源消耗 - 在技能释放时扣除施法者所有配置的资源
-        /// 按照配置列表顺序依次扣除各项资源
+        /// 原版对每个目标调用 Apply，整次施法只调用一次 PostApplied。
+        /// 空列表表示结算时已无有效目标，不扣资源也不发送提示。
         /// </summary>
-        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        public override void PostApplied(List<LocalTargetInfo> targets, Map map)
         {
-            base.Apply(target, dest);
+            base.PostApplied(targets, map);
+            // 舍己救人的原始目标是施术者，改由治疗组件在实际包扎后结算。
+            if (parent.def.defName == "QING_Ability_SelfSacrifice" || targets.Count == 0)
+                return;
 
-            Pawn caster = this.parent.pawn;
+            ChargeOnce();
+        }
+
+        internal void ChargeOnce()
+        {
+            Pawn caster = parent.pawn;
             if (caster == null || caster.Dead)
                 return;
 

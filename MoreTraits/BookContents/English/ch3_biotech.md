@@ -146,7 +146,7 @@ The following traits are exclusive to the Biotech DLC and are available only whe
   **Notable effects**: mech bandwidth, mech work speed, repair speed and gestation speed all greatly increased, but the holder's own global work speed is reduced; carries the "Mechanitor Network" bond status.
 - **Gene Sovereign** \
   The gene structure is like unformed clay, shaped at will by intent, yet the holder cannot strengthen themselves through ordinary study.\
-  **Notable effects**: global learning factor and skill forget rate reduced to zero; unlocks the "Gene Strip" ability; carries several gene-related statuses. Gains genes through various quest paths and keeps strengthening itself.
+  **Notable effects**: global learning factor and skill decay rate reduced to zero; unlocks the "Gene Strip" ability; carries several gene-related statuses. Gains genes through various quest paths and keeps strengthening itself.
 - **Progenitor's Heir**\
   The last branch of the progenitor bloodline, carrying all the hope of an endangered race.\
   **Notable effects**: melee attacks drain life (a flat value plus a damage percentage, capped at 25 per hit); if the holder is a sanguophage, each attack grants extra hemogen; also grants Melee and Medicine skill bonuses.

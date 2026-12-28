@@ -5,7 +5,7 @@
 	<HediffDef>
 		<defName>QING_CrystalShield</defName>
 		<label>晶化护盾</label>
-		<description>一种临时的晶态能量结构附着于体表。该护盾不具备传统能量屏障的伤害吸收功能，其作用机制为：当载体受到物理或能量伤害时，护盾会释放受激晶化粒子直接作用于创口，通过消耗自身储存的特殊能量来暂时“冻结”并稳定伤势，防止组织进一步崩解。\n\n当护盾能量最终耗尽时，所有被临时晶化的创面将同步发生定向能量释放，触发一次受控的、高强度生物刺激，促使伤口在瞬间完成基础组织重构与愈合。该过程剧烈且消耗巨大，通常仅能生效一次。</description>
+		<description>晶化值在受到伤害后减少，无法抵消伤害。耗尽时治愈全部非永久性伤口，不会消除疤痕、疾病或恢复缺失部位。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.2, 0.8, 1.0)</defaultLabelColor>
 		<!-- 天蓝 -->
@@ -15,7 +15,7 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_CrystalShield">
-				<crystalEnergyMax>100</crystalEnergyMax>
+				<crystalEnergyMax>80</crystalEnergyMax>
 			</li>
 		</comps>
 	</HediffDef>
@@ -138,7 +138,6 @@
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
 					<MeleeDamageFactor>0.15</MeleeDamageFactor>
-					<MeleeArmorPenetration>0.15</MeleeArmorPenetration>
 					<MoveSpeed>-0.15</MoveSpeed>
 				</statOffsets>
 				<statFactors>
@@ -152,7 +151,6 @@
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
 					<MeleeDamageFactor>0.30</MeleeDamageFactor>
-					<MeleeArmorPenetration>0.30</MeleeArmorPenetration>
 					<MoveSpeed>-0.30</MoveSpeed>
 				</statOffsets>
 				<statFactors>
@@ -166,7 +164,6 @@
 				<becomeVisible>true</becomeVisible>
 				<statOffsets>
 					<MeleeDamageFactor>0.45</MeleeDamageFactor>
-					<MeleeArmorPenetration>0.45</MeleeArmorPenetration>
 					<MoveSpeed>-0.45</MoveSpeed>
 				</statOffsets>
 				<statFactors>
@@ -175,7 +172,14 @@
 			</li>
 		</stages>
 		<comps>
-			<li Class="QING_Traits.HediffCompProperties_TitanStrength"/>
+			<li Class="QING_Traits.HediffCompProperties_TitanStrength">
+				<armorPenetrationOffsets>
+					<li>0</li>
+					<li>0.15</li>
+					<li>0.30</li>
+					<li>0.45</li>
+				</armorPenetrationOffsets>
+			</li>
 		</comps>
 	</HediffDef>
 
@@ -196,15 +200,16 @@
 	<HediffDef MayRequire="Ludeon.RimWorld.Anomaly">
 		<defName>QING_CloneDuration</defName>
 		<label>分身存在</label>
-		<description>这是一个临时的分身，将在一段时间后消亡。</description>
+		<description>镜影最多存在6游戏小时。复制的武器和服装随分身消散，离身后也会消失。</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
 		<!-- 浅紫色 -->
 		<isBad>false</isBad>
+		<duplicationAllowed>false</duplicationAllowed>
 		<comps>
 			<li Class="QING_Traits.HediffCompProperties_CloneDuration">
-				<disappearsAfterTicks>12500</disappearsAfterTicks>
-				<!-- 5小时后消失 -->
+				<disappearsAfterTicks>15000</disappearsAfterTicks>
+				<!-- 6小时后消失 -->
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 		</comps>

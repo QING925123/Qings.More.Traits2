@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 前摇按姿态续播，间隔大于最长施法，避免循环。 -->
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_CrystalShield_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/CrystalShield_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_CrystalShield_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/CrystalShield_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PainGraft_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PainGraft_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PainGraft_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PainGraft_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EatFast_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>27~27</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EatFast_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EatFast_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>27~27</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EatFast_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EatFast_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EatFast_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FatalLock_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FatalLock_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FatalLock_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FatalLock_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FatalLock_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FatalLock_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FatalLock_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FatalLock_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EMP_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EMP_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EMP_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EMP_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EMP_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EMP_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_EMP_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/EMP_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_WildPrayer_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/WildPrayer_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_WildPrayer_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/WildPrayer_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_WildPrayer_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/WildPrayer_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_WildPrayer_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/WildPrayer_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Torture_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Torture_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Torture_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Torture_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Torture_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Torture_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Overclock_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Overclock_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Overclock_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Overclock_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Overclock_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Overclock_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Overclock_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Overclock_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_HolyGuidance_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/HolyGuidance_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_HolyGuidance_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/HolyGuidance_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_HolyGuidance_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/HolyGuidance_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Plasma_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Plasma_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Plasma_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Plasma_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Sacrifice_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Sacrifice_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Sacrifice_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Sacrifice_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Sacrifice_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Sacrifice_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Sacrifice_Charge4</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Sacrifice_Charge4</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Sacrifice_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Sacrifice_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_MassRecall_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/MassRecall_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_MassRecall_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/MassRecall_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_MassRecall_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/MassRecall_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_MassRecall_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/MassRecall_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Caravan_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Caravan_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Caravan_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Caravan_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Caravan_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Caravan_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Mirror_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Mirror_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Mirror_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Mirror_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PrimalTame_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PrimalTame_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PrimalTame_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PrimalTame_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PrimalTame_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PrimalTame_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PrimalTame_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PrimalTame_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritSight_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritSight_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritSight_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritSight_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritSight_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritSight_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritSight_Charge4</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritSight_Charge4</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritSight_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritSight_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_TimeAccel_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/TimeAccel_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_TimeAccel_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/TimeAccel_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_TimeAccel_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/TimeAccel_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_TimeAccel_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/TimeAccel_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Accelerate_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Accelerate_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Accelerate_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Accelerate_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Accelerate_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Accelerate_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Accelerate_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Accelerate_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Digital_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Digital_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Digital_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Digital_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Calm_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Calm_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Calm_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Calm_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Calm_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Calm_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_GeneStrip_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/GeneStrip_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_GeneStrip_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/GeneStrip_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Obsession_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Obsession_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Obsession_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Obsession_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Decay_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Decay_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Decay_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Decay_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Decay_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Decay_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritWood_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritWood_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritWood_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritWood_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritWood_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritWood_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PsychicIntervention_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PsychicIntervention_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PsychicIntervention_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PsychicIntervention_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PsychicIntervention_Charge3</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PsychicIntervention_Charge3</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_PsychicIntervention_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/PsychicIntervention_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritDive_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritDive_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritDive_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritDive_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SpiritDive_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SpiritDive_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_BattleSpirit_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/BattleSpirit_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_BattleSpirit_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/BattleSpirit_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_BattleSpirit_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/BattleSpirit_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_CraftTrial_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>27~27</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/CraftTrial_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_CraftTrial_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>27~27</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/CraftTrial_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_CraftTrial_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/CraftTrial_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Lightning_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Lightning_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Lightning_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Lightning_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Crawl_On</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Crawl_On</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Crawl_Off</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Crawl_Off</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Drill_On</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Drill_On</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Drill_Off</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Drill_Off</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Breach_On</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Breach_On</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_Breach_Off</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/Breach_Off</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SwiftStep_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SwiftStep_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FireLane_On</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FireLane_On</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FireLane_Off</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>33~33</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FireLane_Off</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FishChorus_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FishChorus_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FishChorus_Charge2</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FishChorus_Charge2</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_FishChorus_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/FishChorus_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SilenceField_Charge1</defName>
+    <context>MapOnly</context><sustain>true</sustain><priorityMode>PrioritizeNearest</priorityMode><sustainFadeoutTime>0.025</sustainFadeoutTime><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><sustainLoop>false</sustainLoop><sustainIntervalRange>999~999</sustainIntervalRange><muteWhenPaused>true</muteWhenPaused><volumeRange>32~32</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SilenceField_Charge1</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+  <SoundDef Abstract="False">
+    <defName>QING_Skill_SilenceField_Finish</defName>
+    <context>MapOnly</context><maxSimultaneous>2</maxSimultaneous>
+    <subSounds><li><volumeRange>38~38</volumeRange>
+      <grains><li Class="AudioGrain_Clip"><clipPath>QING/Skills/SilenceField_Finish</clipPath></li></grains>
+    </li></subSounds>
+  </SoundDef>
+</Defs>

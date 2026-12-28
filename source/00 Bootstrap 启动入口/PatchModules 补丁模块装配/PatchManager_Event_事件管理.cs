@@ -185,6 +185,10 @@ namespace QING_Traits.PatchSystem.Event
                 // 派发到语义事件总线：补丁只负责识别「发生了一次击杀」这一语义，
                 // 计数器遍历与击杀目标过滤（白名单 / 黑名单 / 类型开关）统一交给 PawnCounterEventHandler
                 Qing_EventDispatch.NotifyCounter(killer, CounterType.Kill, 1f, __instance);
+                if (__instance.Dead && killer != __instance && !killer.Dead &&
+                    dinfo.Value.Def.isRanged && dinfo.Value.Weapon?.IsRangedWeapon == true &&
+                    __instance.HostileTo(killer))
+                    Qing_EventDispatch.NotifyCounter(killer, CounterType.RangedHostileKill);
             }
 
             /// <summary>
@@ -383,24 +387,6 @@ namespace QING_Traits.PatchSystem.Event
                     return CounterType.Mine;
 
                 return null;
-            }
-
-            /// <summary>
-            /// Dialog_Trade.Close方法的后缀补丁
-            /// 在完成交易时递增交易计数器
-            /// </summary>
-            public static void Dialog_Trade_Close_Postfix(Dialog_Trade __instance)
-            {
-                if (__instance == null)
-                    return;
-
-                // 获取交易谈判者
-                Pawn playerNegotiator = TradeSession.playerNegotiator;
-                if (playerNegotiator == null || playerNegotiator.health?.hediffSet == null)
-                    return;
-
-                // 派发到语义事件总线
-                Qing_EventDispatch.NotifyCounter(playerNegotiator, CounterType.Trade);
             }
 
             /// <summary>

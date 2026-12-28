@@ -29,7 +29,7 @@ namespace QING_Traits.Patches
     /// - 热路径不再做命中率统计打点（TracksStatistics = false）
     ///
     /// 补丁覆盖范围：
-    /// - TraitSet.GainTrait / RemoveTrait：特性变化监听
+    /// - 特性变化由 Trait 模块在确认实例增删后统一通知
     /// - Pawn_HealthTracker.AddHediff：健康状态添加
     /// - Pawn_HealthTracker.RemoveHediff：健康状态移除
     ///
@@ -45,9 +45,6 @@ namespace QING_Traits.Patches
         // 使用 FieldRef 替代 FieldInfo / Traverse，性能更好，类型安全
         private static readonly AccessTools.FieldRef<Pawn_HealthTracker, Pawn> healthTrackerPawnRef =
             AccessTools.FieldRefAccess<Pawn_HealthTracker, Pawn>("pawn");
-        private static readonly AccessTools.FieldRef<TraitSet, Pawn> traitSetPawnRef =
-            AccessTools.FieldRefAccess<TraitSet, Pawn>("pawn");
-
         #region 核心补丁
 
         [HarmonyPatch(typeof(BodyPartDef), "GetMaxHealth")]
@@ -94,47 +91,6 @@ namespace QING_Traits.Patches
             if (BodyPartHealthFactorCache.TryGetFactor(pawn, out float factor))
             {
                 if (factor != 1f) __result *= factor;
-            }
-        }
-
-        #endregion
-
-        #region 特性变化监听
-
-        /// <summary>
-        /// 补丁：特性添加时标记缓存失效
-        /// 方案 A：仅当添加的是「相关特性」（degreeData 声明了该 stat）才失效，
-        /// 无关特性的增删不改变因子值，跳过可省掉大量无谓的缓存失效操作
-        /// </summary>
-        [HarmonyPatch(typeof(TraitSet), "GainTrait")]
-        [HarmonyPostfix]
-        public static void TraitSet_GainTrait_Postfix(TraitSet __instance, Trait trait)
-        {
-            if (!BodyPartHealthFactorCache.IsRelevantTrait(trait?.def)) return;
-
-            Pawn pawn = traitSetPawnRef(__instance);
-
-            if (pawn != null)
-            {
-                BodyPartHealthFactorCache.Invalidate(pawn);
-            }
-        }
-
-        /// <summary>
-        /// 补丁：特性移除时标记缓存失效
-        /// 方案 A：同 GainTrait，仅相关特性才触发失效
-        /// </summary>
-        [HarmonyPatch(typeof(TraitSet), "RemoveTrait")]
-        [HarmonyPostfix]
-        public static void TraitSet_RemoveTrait_Postfix(TraitSet __instance, Trait trait)
-        {
-            if (!BodyPartHealthFactorCache.IsRelevantTrait(trait?.def)) return;
-
-            Pawn pawn = traitSetPawnRef(__instance);
-
-            if (pawn != null)
-            {
-                BodyPartHealthFactorCache.Invalidate(pawn);
             }
         }
 

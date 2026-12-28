@@ -11,18 +11,10 @@ namespace QING_Traits.TraitPool
     /// 成长时刻（儿童 7/10/13 岁与 18 岁生日）的特性过滤。
     /// </summary>
     /// <remarks>
-    /// 为什么需要它：原版成长时刻走的是 PawnGenerator.GenerateTraitsFor，
-    /// 候选权重直接取 TraitDef.degreeDatas[].commonality 的原版值，
-    /// **完全不看本 Mod 设置里的刷新率**。所以「把刷新率调成 0」对成长列表毫无作用，
-    /// 玩家只能看着「帝国通缉犯」「血腥宽恕」这类需要人生履历才成立的特性
-    /// 出现在十岁小孩的三选一里，出戏感极强。
-    ///
-    /// 解法：给这类特性打上「阅历」标签（QING_TraitTag_Experience），
-    /// 在成长时刻的候选生成之后把它们剔掉，并从剩余池里补足数量，
-    /// 保证「三选一」还是三个选项，只是不再出戏。
-    ///
-    /// 全链路都是打标签驱动 —— 想调整只需要改标签的 traitDefNames，
-    /// 不需要碰任何 C#；玩家也可以在设置里一键关掉这个过滤。
+    /// 原版 GenerateTraitsFor 先按 GetGenderSpecificCommonality 选定义，再按等级权重抽取。
+    /// 内部项的基础权重为零，成长初选和补抽再检查一次，防止外部候选重新带入。
+    /// 「阅历」项在其他场合仍可正常生成，只在玩家启用阅历过滤时移出成长列表。
+    /// 剔除后尽量补足选项，抽取次数有上限。
     /// </remarks>
     public static class GrowthMomentTraitFilter
     {
@@ -36,7 +28,7 @@ namespace QING_Traits.TraitPool
         private const int RefillSafetyMargin = 2;
 
         /// <summary>
-        /// 过滤总开关。默认开；玩家在「设置 → 其他」里可以关掉。
+        /// 阅历过滤默认开启。玩家可以在「设置 → 其他」关闭，内部项始终排除。
         /// </summary>
         public static bool Enabled => Qing_Mod.Settings?.ExcludeExperienceTraitsFromGrowth ?? true;
 
@@ -59,8 +51,12 @@ namespace QING_Traits.TraitPool
             return tags != null && tags.Count > 0 && tags.Contains(ExperienceTagDefName);
         }
 
+        // 阅历开关只控制常规特性。初选、补抽和生日共用这一条规则。
+        internal static bool ShouldExclude(TraitDef def) =>
+            TraitAvailability.IsInternal(def) || (Enabled && IsExperienceTrait(def));
+
         /// <summary>
-        /// 过滤成长时刻信件的候选列表：剔除「阅历」特性，并把数量补回到原定值。
+        /// 过滤成长时刻信件的候选列表，剔除内部项和被禁用的阅历项，再补回到原定数量。
         /// </summary>
         /// <remarks>
         /// 必须在原版 TrySetChoices 跑完之后调用（Postfix），
@@ -70,7 +66,7 @@ namespace QING_Traits.TraitPool
         /// </remarks>
         public static void FilterChoices(ChoiceLetter_GrowthMoment letter)
         {
-            if (!Enabled || letter == null || letter.pawn == null)
+            if (letter == null || letter.pawn == null)
             {
                 return;
             }
@@ -84,7 +80,7 @@ namespace QING_Traits.TraitPool
                     return;
                 }
 
-                int removed = choices.RemoveAll(t => t != null && IsExperienceTrait(t.def));
+                int removed = choices.RemoveAll(t => t != null && ShouldExclude(t.def));
                 if (removed <= 0)
                 {
                     return;
@@ -105,7 +101,7 @@ namespace QING_Traits.TraitPool
         }
 
         /// <summary>
-        /// 从原版特性池里补抽候选，跳过「阅历」标签与已存在的特性。
+        /// 从原版特性池里补抽候选，跳过被过滤的定义与已有选项。
         /// </summary>
         /// <remarks>
         /// 补抽仍然调用原版 PawnGenerator.GenerateTraitsFor(..., growthMomentTrait: true)，
@@ -139,7 +135,7 @@ namespace QING_Traits.TraitPool
                 for (int i = 0; i < extra.Count && list.Count < target; i++)
                 {
                     Trait candidate = extra[i];
-                    if (candidate?.def == null || IsExperienceTrait(candidate.def))
+                    if (candidate?.def == null || ShouldExclude(candidate.def))
                     {
                         continue;
                     }

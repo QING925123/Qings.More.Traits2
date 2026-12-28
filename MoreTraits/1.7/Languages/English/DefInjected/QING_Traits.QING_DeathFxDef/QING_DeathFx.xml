@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_FX_Martyr.label>Martyrdom</QING_FX_Martyr.label>
+    <QING_FX_HighExplosion.label>Martyrdom (high explosive)</QING_FX_HighExplosion.label>
+    <QING_FX_PoisonExplosion.label>Martyrdom (toxic)</QING_FX_PoisonExplosion.label>
+    <QING_FX_Spores.label>Parasite host</QING_FX_Spores.label>
+    <QING_FX_Swarm.label>Rat swarm</QING_FX_Swarm.label>
+    <QING_FX_Echo.label>Death resonance</QING_FX_Echo.label>
+    <QING_FX_Return.label>Second chance</QING_FX_Return.label>
+    <QING_FX_Cycle.label>Death cycle</QING_FX_Cycle.label>
+</LanguageData>

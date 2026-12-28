@@ -19,13 +19,14 @@
 | [ModSettings_Traits_Main_特性设置主方法.cs](Traits%20特性设置/ModSettings_Traits_Main_特性设置主方法.cs) | 查特性设置页入口。行绘制与操作在不同分部文件，先定位控件再跟写入。 |
 | [ModSettings_Traits_Operations_特性设置操作.cs](Traits%20特性设置/ModSettings_Traits_Operations_特性设置操作.cs) | 检查操作后 TraitPoolRegistry.InvalidateCache 的调用。颜色问题再查 ApplyColorSettings。 |
 | [ModSettings_TraitTags_标签管理页.cs](Traits%20特性设置/ModSettings_TraitTags_标签管理页.cs) | 自定义标签的页面与编辑器从这里进入。 |
+| [ModSettings_TraitMarkers_特性标记设置.cs](Traits%20特性设置/ModSettings_TraitMarkers_特性标记设置.cs) | 标记规则的设置入口。编辑器查 Dialog_TraitMarker，世界绘制查标记系统。 |
 | [PawnMarkVisualDrawer_标记头顶绘制.cs](../04%20Systems%20通用玩法系统/Markers%20标记系统/PawnMarkVisualDrawer_标记头顶绘制.cs) | 设置值已保存却看不到标记时，核对头顶绘制条件。 |
 
 ## 状态归属
 
 调试日志开关由 `Qing_ModSettings.ShowDebugLog` 保存。`Qing_Mod` 加载设置后通过 `BindDebugEnabledProvider` 给[日志工具](../10%20Diagnostics%20调试与诊断/Logging%20日志/LogUtil_日志工具.cs)绑定读取函数。两个 `Message` 重载在绑定前默认关闭，之后即时读取开关。常规报告、警告和错误不受此开关影响。
 
-配置键包括 CustomTraitColors 和 TraitTagAssignments。设置保存、运行时应用和缓存刷新需分别核查。
+配置键包括 TraitMarkerRules、CustomTraitColors 和 TraitTagAssignments。设置保存、运行时应用和缓存刷新需分别核查。
 
 读取设置前先绑定[核心缓存宿主清单](../00%20Bootstrap%20启动入口/Registration%20注册装配/CacheHostCatalog_缓存宿主清单.cs)的创建函数。同时通过 BindMethodWarmup 绑定[事件方法预热](../00%20Bootstrap%20启动入口/Registration%20注册装配/EventMethodWarmup_事件方法预热.cs)，此时不执行预热。读取后再绑定[缓存统计读取函数](../01%20Foundation%20基础设施/Caching%20缓存框架/README.md)。统计基线由性能监控管理，设置层只负责绑定。
 

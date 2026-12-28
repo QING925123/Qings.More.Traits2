@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<QING_Hediff_Cradle_of_Souls.description>For 7 days, from 20:00 to 06:00 local time, research speed doubles, psychic sensitivity rises, neural heat builds more slowly and dissipates faster. Outside these hours, consciousness falls to 70% of normal, global work speed changes by -20%, movement speed by -0.3 cells per second and psychic sensitivity falls to zero.</QING_Hediff_Cradle_of_Souls.description>
+	<QING_Hediff_Eater_of_Worlds.description>For 7 days, deal double melee and ranged weapon damage, gain 1 cell per second of movement speed and have a 35% chance to reflect projectiles. Incoming damage is multiplied by 1.3. Reaching 30 kills can trigger a raid.</QING_Hediff_Eater_of_Worlds.description>
+	<QING_Hediff_Composer_of_Strands.description>For 7 days, periodically replenish needs, tend wounds and heal injuries. Fertility is multiplied by 1.5 and incoming damage by 1.15. Pain shock threshold falls to 75% of normal.</QING_Hediff_Composer_of_Strands.description>
+	<QING_CloneDuration.description>The double lasts up to 6 in-game hours. Its copied weapon and apparel vanish when removed or when the double is gone.</QING_CloneDuration.description>
+	<QING_CrystalShield.description>Damage drains crystal points without being blocked. At zero, all non-permanent injuries heal. Scars, diseases and missing body parts remain.</QING_CrystalShield.description>
+	<QING_Hediff_Instrument_of_Desire.description>For 7 days, a colonist receives 50 gold, 50 plasteel or 500 silver at random every 10 in-game hours. Rest and recreation drain faster. Wounds heal more slowly and rest is less effective.</QING_Hediff_Instrument_of_Desire.description>
+</LanguageData>

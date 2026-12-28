@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<QING_Hediff_QuestProgress.comps.0.stages.0.description>Complete 5 quests and set out on the road of adventure</QING_Hediff_QuestProgress.comps.0.stages.0.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.0.message>✩Title - Greenhorn✩</QING_Hediff_QuestProgress.comps.0.stages.0.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.1.description>Complete 10 quests and accumulate experience</QING_Hediff_QuestProgress.comps.0.stages.1.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.1.message>✩Title - Apprentice✩</QING_Hediff_QuestProgress.comps.0.stages.1.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.2.description>Complete 15 quests and handle challenges with skill</QING_Hediff_QuestProgress.comps.0.stages.2.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.2.message>✩Title - Seasoned Wayfarer✩</QING_Hediff_QuestProgress.comps.0.stages.2.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.3.description>Complete 20 quests as your skills sharpen</QING_Hediff_QuestProgress.comps.0.stages.3.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.3.message>✩Title - Master Specialist✩</QING_Hediff_QuestProgress.comps.0.stages.3.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.4.description>Complete 25 quests and become a mainstay of the colony</QING_Hediff_QuestProgress.comps.0.stages.4.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.4.message>✩Title - Renowned✩</QING_Hediff_QuestProgress.comps.0.stages.4.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.5.description>Complete 30 quests; your name is known in every land</QING_Hediff_QuestProgress.comps.0.stages.5.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.5.message>✩Title - Name Known Everywhere✩</QING_Hediff_QuestProgress.comps.0.stages.5.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.6.description>Complete 35 quests; none can match you</QING_Hediff_QuestProgress.comps.0.stages.6.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.6.message>✩Title - Peak Champion✩</QING_Hediff_QuestProgress.comps.0.stages.6.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.7.description>Complete 40 quests; legend draws near</QING_Hediff_QuestProgress.comps.0.stages.7.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.7.message>✩Title - Thousand-Tempered Blade✩</QING_Hediff_QuestProgress.comps.0.stages.7.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.8.description>Complete 45 quests and win undying merit</QING_Hediff_QuestProgress.comps.0.stages.8.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.8.message>✩Title - Epic Inscription✩</QING_Hediff_QuestProgress.comps.0.stages.8.message>
+	<QING_Hediff_QuestProgress.comps.0.stages.9.description>Complete all 50 quests and become an immortal sovereign</QING_Hediff_QuestProgress.comps.0.stages.9.description>
+	<QING_Hediff_QuestProgress.comps.0.stages.9.message>✩Title - Ultimate Form · Immortal Sovereign✩</QING_Hediff_QuestProgress.comps.0.stages.9.message>
+	<QING_Hediff_QuestProgress.description>An adventurer who keeps completing quests and pushing past limits, growing stronger with every quest finished. Every 5 completed quests grants a new rank title, and the mightier the title, the greater the bonuses it gives.</QING_Hediff_QuestProgress.description>
+	<QING_Hediff_QuestProgress.label>Quest Virtuoso</QING_Hediff_QuestProgress.label>
+	<QING_Hediff_QuestProgress.stages.0.label>✩Title: Greenhorn✩</QING_Hediff_QuestProgress.stages.0.label>
+	<QING_Hediff_QuestProgress.stages.1.label>✩Title: Apprentice✩</QING_Hediff_QuestProgress.stages.1.label>
+	<QING_Hediff_QuestProgress.stages.2.label>✩Title: Seasoned Wayfarer✩</QING_Hediff_QuestProgress.stages.2.label>
+	<QING_Hediff_QuestProgress.stages.3.label>✩Title: Master Specialist✩</QING_Hediff_QuestProgress.stages.3.label>
+	<QING_Hediff_QuestProgress.stages.4.label>✩Title: Renowned✩</QING_Hediff_QuestProgress.stages.4.label>
+	<QING_Hediff_QuestProgress.stages.5.label>✩Title: Name Known Everywhere✩</QING_Hediff_QuestProgress.stages.5.label>
+	<QING_Hediff_QuestProgress.stages.6.label>✩Title: Peak Champion✩</QING_Hediff_QuestProgress.stages.6.label>
+	<QING_Hediff_QuestProgress.stages.7.label>✩Title: Thousand-Tempered Blade✩</QING_Hediff_QuestProgress.stages.7.label>
+	<QING_Hediff_QuestProgress.stages.8.label>✩Title: Epic Inscription✩</QING_Hediff_QuestProgress.stages.8.label>
+	<QING_Hediff_QuestProgress.stages.9.label>✩Title: Immortal Sovereign✩</QING_Hediff_QuestProgress.stages.9.label>
+</LanguageData>

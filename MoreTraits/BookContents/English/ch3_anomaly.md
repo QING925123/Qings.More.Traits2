@@ -129,7 +129,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
 
 - **Offering of Abundance**  
   When the blood soaks into the earth, roots writhe and buds open, and the whole map turns green.  
-  **Notable effects**: when sacrificed, ripens every crop within 40 tiles of the sacrifice point; ritual quality increased, and damage taken reduced.
+  **Notable effects**: when sacrificed, ripens every crop within 40 cells of the sacrifice point; ritual quality increased, and damage taken reduced.
 
 ---
 
@@ -157,7 +157,7 @@ The following traits are exclusive to the Anomaly DLC and are available only whe
 
 - **Void-Heaven Pact**  
   The existence itself has become a stable singularity between the Shroud and reality, forming an "order dome" around it.  
-  **Notable effects**: provides mood inheritance to friendly units within 15 tiles, and on drafting gives friendly units within 15 tiles extra psychic sensitivity; the only breakdown type is "abandon the colony"; psychic sensitivity, meditation bonus, ritual quality and psychic entropy greatly increased, starts with a dark archotech shard.
+  **Notable effects**: provides mood inheritance to friendly units within 15 cells, and on drafting gives friendly units within 15 cells extra psychic sensitivity; the only breakdown type is "abandon the colony"; psychic sensitivity, meditation bonus, ritual quality and neural heat greatly increased, starts with a dark archotech shard.
 
 - **Renewal**  
   A full set of uncontaminated archotech micro-machines lives symbiotically within, able to reconstruct a lattice-like flesh structure on severe injury.  

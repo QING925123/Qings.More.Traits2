@@ -24,8 +24,26 @@ namespace QING_Traits
         // 范围效果可由多个角色共同提供。读档后由各实例重新认领，首个来源供已有接口读取。
         private List<(Pawn pawn, TraitDef trait)> additionalSources;
 
+        internal bool SilencedByField(Pawn target)
+        {
+            if (!TraitSilence.Owns(sourceTraitDef))
+                return false;
+            if (TraitSilence.Covers(target))
+                return true;
+            if (!TraitSilence.Suppresses(sourcePawn, sourceTraitDef))
+                return false;
+            if (additionalSources != null)
+                foreach (var (holder, trait) in additionalSources)
+                    if (!TraitSilence.Suppresses(holder, trait) &&
+                        (trait == null || holder?.story?.traits?.HasTrait(trait) == true))
+                        return false;
+            return true;
+        }
+
         internal bool HasActiveSource()
         {
+            if (SilencedByField(parent?.pawn))
+                return false;
             if (sourceTraitDef == null || sourcePawn?.story?.traits?.HasTrait(sourceTraitDef) == true)
                 return true;
 

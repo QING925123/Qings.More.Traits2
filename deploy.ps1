@@ -136,33 +136,38 @@ function Copy-ModFolder {
         Fail "[$Label] 目标目录不可写：$Destination`n$($_.Exception.Message)"
     }
 
-    # 直接调用 robocopy.exe：原脚本绕了一层 cmd /c + Start-Process，多一个进程，
-    # 而且 $process 对象没有做空值判断。直调后 $LASTEXITCODE 就是 robocopy 的退出码。
-    # 参数：/MIR 镜像 /MT:8 多线程 /R:3 /W:5 重试策略 /NDL /NFL /NJH /NP 精简输出
+    # ② PowerShell 5.1 捕获原生输出时可能误解码中文路径。直接读取 robocopy 的 UTF-16 日志。
+    $logPath = [System.IO.Path]::GetTempFileName()
     $robocopyArgs = @(
         $Source, $Destination,
-        '/MIR', '/MT:8', '/R:3', '/W:5', '/NDL', '/NFL', '/NJH', '/NP'
+        '/MIR', '/MT:8', '/R:3', '/W:5', '/NDL', '/NFL', '/NJH', '/NP', "/UNILOG:$logPath"
     )
 
-    # ② 捕获输出以便检查错误文本。注意：$ErrorActionPreference = 'Stop' 时，
-    #    原生命令的 stderr 经 2>&1 捕获会被包装成终止性错误，所以这里临时切回 Continue。
+    # 保留日志创建失败等启动诊断，避免 stderr 在 PowerShell 5.1 中触发提前终止。
     $exitCode = -1
     $previousEap = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
         $robocopyOutput = & robocopy.exe @robocopyArgs 2>&1
         $exitCode = $LASTEXITCODE
+        $outputText = [System.IO.File]::ReadAllText($logPath, [System.Text.Encoding]::Unicode)
+    }
+    catch {
+        Write-Host ($robocopyOutput -join "`n")
+        Fail "[$Label] 无法运行 robocopy 或读取镜像日志：$($_.Exception.Message)"
     }
     finally {
         $ErrorActionPreference = $previousEap
+        [System.IO.File]::Delete($logPath)
     }
 
-    $outputText = ($robocopyOutput | Out-String)
-    Write-Host $outputText.TrimEnd()
-
-    # robocopy 约定：0-7 为正常（含「没有文件需要复制」），8 以上才是失败；
-    # 但如上所述，退回 0 也可能是失败，所以文本关键字一起看
-    if ($exitCode -ge 8 -or $outputText -match 'RETRY LIMIT EXCEEDED' -or $outputText -match '\bERROR\b') {
+    # 部分错误仍返回 0，必须能读取日志并检查中英文错误信息。
+    $startupText = $robocopyOutput -join "`n"
+    $errorPattern = '\bERROR\b|RETRY LIMIT EXCEEDED|错误\s*\d+|超过重试限制'
+    if ($exitCode -lt 0 -or $exitCode -ge 8 -or [string]::IsNullOrWhiteSpace($outputText) -or
+        $outputText -match $errorPattern -or $startupText -match $errorPattern) {
+        Write-Host $startupText
+        Write-Host $outputText.TrimEnd()
         Fail "[$Label] robocopy 镜像失败（退出码 $exitCode），详见上方输出。目标：$Destination"
     }
 
@@ -173,12 +178,20 @@ function Copy-ModFolder {
     $destBytes = ($destFiles | Measure-Object -Property Length -Sum).Sum
 
     if ($sourceFiles.Count -ne $destFiles.Count -or $sourceBytes -ne $destBytes) {
+        Write-Host $outputText.TrimEnd()
         Fail ("[$Label] 镜像结果校验不一致：源 {0} 文件/{1} 字节，目标 {2} 文件/{3} 字节" -f `
             $sourceFiles.Count, $sourceBytes, $destFiles.Count, $destBytes)
     }
 
-    Write-Host ("[{0}] 已镜像到 {1}（{2} 文件 / {3} 字节，robocopy 退出码 {4}）" -f `
-        $Label, $Destination, $destFiles.Count, $destBytes, $exitCode) -ForegroundColor Green
+    $status = @(
+        if ($exitCode -eq 0) { '文件已同步，无需更新' }
+        if ($exitCode -band 1) { '已复制新增或变更的文件' }
+        if ($exitCode -band 2) { '已清理目标端多余项' }
+        if ($exitCode -band 4) { '检测到不匹配项' }
+    )
+    if ($exitCode -band 4) { Write-Warning $outputText.TrimEnd() }
+    Write-Host ("[{0}] {1}（{2} 文件 / {3} 字节，robocopy 退出码 {4}）→ {5}" -f `
+        $Label, ($status -join '，'), $destFiles.Count, $destBytes, $exitCode, $Destination) -ForegroundColor Green
 }
 
 function Set-XmlEncoding {

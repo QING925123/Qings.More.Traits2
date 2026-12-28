@@ -252,7 +252,7 @@ If this mod adds no events at all, the page shows "No events added by this mod f
 | **Show Disabled Work Types** | Checkbox | Shows the work types this trait disables in the trait tooltip. |
 | **Show Immune Hediffs** | Checkbox | Shows the health status immunities this trait provides in the trait tooltip. |
 | **Show Conflicting Traits** | Checkbox | Shows traits that conflict with this one in the trait tooltip. |
-| **Show Skill Forget Rate** | Checkbox | Shows the change to skill forget rate in the trait tooltip. |
+| **Show Skill Decay Rate** | Checkbox | Shows the change to skill decay rate in the trait tooltip. |
 | **Show Qingming Storyteller Tab** | Checkbox | Shows the "Qingming Storyteller" tab in the bar at the bottom of the screen. |
 | **Show Trait Sort Button** | Checkbox | Shows a sort mode toggle button next to the trait heading in the character screen, supporting automatic sorting and free drag-and-drop sorting. |
 

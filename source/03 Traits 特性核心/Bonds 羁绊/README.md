@@ -2,25 +2,17 @@
 
 [返回架构地图](../../ARCHITECTURE.md)
 
-**排查场景**　凑齐组合却没升阶，或重复弹出阶段消息。
+## 新增与调整
 
-## 阅读顺序
+在 [QING_Bonds.xml](../../../MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml) 复制一个定义。使用不同成员列表或单一成员名，按人数升序填入完整档位。保持已发布的 defName 和档位顺序，旧档按索引保存提示记录。成员特性无需重复登记。
 
-| 文件 | 从哪里查 |
-|---|---|
-| [QING_Bonds.xml](../../../MoreTraits/1.7/Defs/HediffDefs/QING_Bonds.xml) | 先找目标羁绊和所需特性，再对照组件属性与阶段配置。 |
-| [HediffCompProperties_TraitBond_羁绊.cs](HediffCompProperties_TraitBond_羁绊.cs) | 核对列表、阈值和默认配置。 |
-| [HediffComp_TraitBond_羁绊.cs](HediffComp_TraitBond_羁绊.cs) | 从 CompPostTick 看检查时机，再查 UpdateActivatedTraits、UpdateHediffSeverity、CheckStageChanges 和 ShowStageMessage。 |
-| [GlobalBondScanCache_羁绊全局扫描缓存.cs](GlobalBondScanCache_羁绊全局扫描缓存.cs) | 涉及全局扫描时核对缓存范围和刷新点。 |
-| [HediffComp_TraitSource_来源标记.cs](HediffComp_TraitSource_来源标记.cs) | 多个来源授予同一健康状态时，从来源标记回查运行时的 AttachSource。 |
-| [SelfManagedHediffConfigDef_自管理健康状态配置.cs](SelfManagedHediffConfigDef_自管理健康状态配置.cs) | 自管理组件按类名解析。移动类型或更改命名空间前核对配置和解析失败日志。 |
+[QING_BondDef](BondDef_羁绊定义.cs) 继承 HediffDef。PostLoad 使原版 stages 和 comps.0.stages 指向相同档位，英文沿用这两组路径。历史 messageKey、descriptionKey 在新定义里存放直接注入的文本。ResolveReferences 自动补入 TraitHediffExtension，交由现有运行时管理授予、抑制与多来源移除。缺少可选 DLC 时跳过缺失成员。
 
-## 状态归属
+## 运行与回归
 
-羁绊组件通过 CompExposeData 保存 currentActivatedCount、currentStageIndex 和 stageMessageShown 等字段。
-
-## 修改与回归
-
-修改阈值时测试刚好达标、跌回前一阶、再次达标和阶段中读档，区分状态变化与提示变化。
+- [地图扫描](GlobalBondScanCache_羁绊全局扫描缓存.cs) 共享成员匹配结果。[健康组件](HediffComp_TraitBond_羁绊.cs) 按原周期读取，ApplyLevel 同时更新属性与特殊效果。首次授予立即生效，提示仍待首次检查。
+- [效果](BondEffect_羁绊效果.cs) 在 XML 中按 Class 组合。全局正数效果重写 GlobalValue，由 [状态表](BondStageState_羁绊阶级状态.cs) 按类型取最大值。个人效果用 Source 查询持有者。新增机制在对应游戏事件处消费，禁止逐次扫描殖民者。
+- 读档保留 currentActivatedCount、lastCheckTick、currentStageIndex 和 stageMessageShown。全局效果随游戏缓存清空，首次检查重建。
+- 测试人数刚好跨档、降档再升档、同一角色持有多个成员特性、另一地图仍有满档成员、最后一名来源移除、旧档重载与跨档切换。核实提示次数、个人免疫、全局倍率与制造建造概率。
 
 **关联导航**　[特性健康状态运行时](../Runtime%20运行时状态/README.md) · [特性池、标签与稀有度](../TraitPool%20特性池/README.md)

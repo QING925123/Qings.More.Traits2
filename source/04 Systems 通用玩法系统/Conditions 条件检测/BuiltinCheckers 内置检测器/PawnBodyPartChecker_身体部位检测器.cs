@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
+using System;
 using RimWorld;
 using Verse;
 
@@ -27,12 +27,12 @@ namespace QING_Traits.ConditionCheckers
         BodyPartInjured,
 
         /// <summary>
-        /// 有旧伤（永久性伤害）
+        /// 有旧伤（默认仅永久性伤害）
         /// </summary>
         HasOldInjury,
 
         /// <summary>
-        /// 身体部位功能完全正常（无任何损伤）
+        /// 部位存在且没有伤口，不等同于所有身体能力正常
         /// </summary>
         BodyPartHealthy,
 
@@ -44,529 +44,242 @@ namespace QING_Traits.ConditionCheckers
         /// <summary>
         /// 特定类型的Hediff存在
         /// </summary>
-        HasSpecificHediffType
+        HasSpecificHediffType,
+        BodyPartPresent,
+        NaturalBodyPart,
+        BodyPartHealthPercentage
     }
 
-    /// <summary>
-    /// Pawn身体部位检测器
-    /// 检测Pawn的身体部位状态，包括缺失、受伤、义肢、旧伤等维度
-    /// 可用于特性系统（如"不死之身" - 受到毒素伤害时反而治疗）和苦难点系统（如头部受伤>50%=昏迷风险）
-    /// 支持精确的身体部位定位和严重度判断
-    /// </summary>
-    public class PawnBodyPartChecker : ConditionCheckerBase
+    // 配置在首次使用前完成。每个参数组合独立持有实例，绝不修改注册中心的默认实例。
+    public class PawnBodyPartChecker : ConfigurableConditionChecker
     {
-        #region 配置属性
-
-        /// <summary>
-        /// 检测模式
-        /// 决定检测的具体维度
-        /// </summary>
-        public BodyPartCheckMode Mode { get; set; } = BodyPartCheckMode.MissingBodyPart;
-
-        /// <summary>
-        /// 目标身体部位Def（用于 MissingBodyPart、BodyPartInjured、BodyPartHealthy 等模式）
-        /// 指定要检测的特定身体部位
-        /// </summary>
+        public BodyPartCheckMode Mode { get; set; }
         public BodyPartDef TargetBodyPartDef { get; set; }
-
-        /// <summary>
-        /// 目标身体部位Def名称列表（备用，优先级低于 TargetBodyPartDef）
-        /// 支持多个部位的OR逻辑匹配
-        /// </summary>
         public List<string> TargetBodyPartDefNames { get; set; }
-
-        /// <summary>
-        /// 目标义肢/假体Def（用于 HasProsthetic 模式）
-        /// 检测Pawn是否安装了此类型的义肢
-        /// </summary>
         public ThingDef ProstheticDef { get; set; }
-
-        /// <summary>
-        /// 目标义肢/假体Def名称列表（备用）
-        /// </summary>
         public List<string> ProstheticDefNames { get; set; }
-
-        /// <summary>
-        /// 最小受伤严重度阈值（用于 BodyPartInjured 和 HediffSeverityAboveThreshold 模式）
-        /// 严重度超过此值时触发检测通过
-        /// 默认0.1f表示轻微伤害
-        /// </summary>
-        public float MinInjurySeverity { get; set; } = 0.1f;
-
-        /// <summary>
-        /// 最大受伤严重度阈值
-        /// 严重度在此范围内时触发检测通过
-        /// 默认1.0f表示无上限
-        /// </summary>
-        public float MaxInjurySeverity { get; set; } = 1.0f;
-
-        /// <summary>
-        /// 目标Hediff类型Def（用于 HasSpecificHediffType 模式）
-        /// 只检测此类型的Hediff
-        /// </summary>
         public HediffDef TargetHediffType { get; set; }
-
-        /// <summary>
-        /// 目标Hediff类型Def名称列表（备用）
-        /// </summary>
         public List<string> TargetHediffTypeDefNames { get; set; }
+        public float MinInjurySeverity { get; set; }
+        public float MaxInjurySeverity { get; set; } = float.MaxValue;
+        private bool? permanentOnly;
+        public bool PermanentOnly
+        {
+            get => permanentOnly ?? Mode == BodyPartCheckMode.HasOldInjury;
+            set => permanentOnly = value;
+        }
+        public bool RequireAllParts { get; set; }
+        public int MinCount { get; set; } = 1;
+        public int MaxCount { get; set; } = int.MaxValue;
+        public float MinHealthPercentage { get; set; }
+        public float MaxHealthPercentage { get; set; } = 1f;
+        public bool IncludeChildParts { get; set; }
+        public bool IncludeImplants { get; set; }
+        public bool NaturalOnly { get; set; }
+        public bool FreshOnly { get; set; }
+        public bool CountDistinctParts { get; set; }
+        public bool CountMissingRootsOnly { get; set; } = true;
 
-        /// <summary>
-        /// 是否只检测永久性伤害（用于 HasOldInjury 模式）
-        /// true = 只计算永久性伤害（如疤痕、永久残疾）
-        /// false = 包括暂时性伤害
-        /// </summary>
-        public bool PermanentOnly { get; set; } = true;
+        public override string CheckerId => def?.defName ?? ("PawnBodyPart_" + Mode);
+        // 无独立 Def 的默认实例只供按需查询，避免每日为全殖民地执行所有模式。
+        public override CheckFrequency Frequency => def?.frequency ?? CheckFrequency.EventDriven;
+        private HashSet<BodyPartDef> targets;
+        private HashSet<ThingDef> items;
+        private HashSet<HediffDef> types;
+        private bool? prepared;
 
-        /// <summary>
-        /// 是否要求所有指定部位都满足条件（AND逻辑）
-        /// false = 只要任一部位满足即可（OR逻辑）
-        /// </summary>
-        public bool RequireAllParts { get; set; } = false;
+        private static HashSet<T> Resolve<T>(T single, List<string> names) where T : Def
+        {
+            if (single != null) return [single];
+            if (names == null) return null;
+            if (names.Count == 0) throw new FormatException(typeof(T).Name);
+            HashSet<T> result = [];
+            foreach (var name in names)
+            {
+                if (string.IsNullOrWhiteSpace(name)) throw new FormatException(typeof(T).Name);
+                result.Add(DefDatabase<T>.GetNamedSilentFail(name.Trim())
+                    ?? throw new FormatException($"{typeof(T).Name}: {name}"));
+            }
+            return result;
+        }
 
-        #endregion
+        internal bool Prepare()
+        {
+            if (prepared.HasValue) return prepared.Value;
+            prepared = false;
+            try
+            {
+                targets = Resolve(TargetBodyPartDef, TargetBodyPartDefNames);
+                items = Resolve(ProstheticDef, ProstheticDefNames);
+                types = Resolve(TargetHediffType, TargetHediffTypeDefNames);
+                if (!Enum.IsDefined(Mode) || MinCount < 0 || MaxCount < MinCount ||
+                    !float.IsFinite(MinInjurySeverity) || !float.IsFinite(MaxInjurySeverity) ||
+                    MinInjurySeverity < 0 || MaxInjurySeverity < MinInjurySeverity ||
+                    !(MinHealthPercentage >= 0 && MaxHealthPercentage <= 1 && MinHealthPercentage <= MaxHealthPercentage) ||
+                    (Mode == BodyPartCheckMode.HasSpecificHediffType && types == null) ||
+                    (PermanentOnly && FreshOnly) ||
+                    (Mode == BodyPartCheckMode.HasProsthetic && NaturalOnly) ||
+                    (items != null && Mode != BodyPartCheckMode.HasProsthetic))
+                    throw new FormatException("模式、筛选条件或数值范围无效");
+                prepared = true;
+                return true;
+            }
+            catch (FormatException ex)
+            {
+                PawnBodyPartCheckerFactory.Warn(CheckerId, ex.Message);
+                return false;
+            }
+        }
 
-        #region 基础属性
+        [ThreadStatic] private static HashSet<BodyPartRecord> freeParts;
 
-        public override string CheckerId => "PawnBodyPart_" + Mode.ToString();
-
-        public override CheckFrequency Frequency => CheckFrequency.Daily;
-
-        #endregion
-
-        #region 核心检测逻辑
+        // 标准旧伤档位只改变数量阈值。无部位的永久伤计入伤口数，但不计入部位数。
+        private bool CheckOldInjuries(ConditionCheckContext context, HediffSet set)
+        {
+            int tick = GenTicks.TicksGame;
+            var list = set.hediffs;
+            if (context.OldInjuries is not { } stats || stats.Tick != tick || stats.Length != list.Count)
+            {
+                var parts = freeParts ?? new HashSet<BodyPartRecord>();
+                freeParts = null;
+                try
+                {
+                    int injuries = 0;
+                    foreach (var h in list)
+                    {
+                        if (h is not Hediff_Injury || !MatchesHediff(h)) continue;
+                        injuries++;
+                        if (h.Part != null) parts.Add(h.Part);
+                    }
+                    stats = (tick, list.Count, injuries, parts.Count);
+                    context.OldInjuries = stats;
+                }
+                finally
+                {
+                    parts.Clear();
+                    freeParts = parts;
+                }
+            }
+            int count = CountDistinctParts ? stats.Parts : stats.Injuries;
+            return count >= MinCount && count <= MaxCount;
+        }
 
         protected override bool DoCheck(ConditionCheckContext context)
         {
-            if (context.Pawn == null || context.Pawn.health?.hediffSet == null)
-                return false;
-
-            // 非人类种族可能没有完整的身体部位系统
-            if (!context.Pawn.RaceProps.Humanlike && !context.Pawn.RaceProps.Animal)
-                return false;
-
-            return Mode switch
+            var pawn = context.Pawn;
+            var set = pawn?.health?.hediffSet;
+            if (set == null || pawn.RaceProps?.body == null || !Prepare()) return false;
+            if (Mode == BodyPartCheckMode.HasOldInjury && PermanentOnly && !FreshOnly && !NaturalOnly &&
+                targets == null && types == null && MinInjurySeverity == 0 && MaxInjurySeverity == float.MaxValue)
+                return CheckOldInjuries(context, set);
+            int count = 0;
+            HashSet<BodyPartDef> matched = RequireAllParts && targets != null ? [] : null;
+            bool wholeBodyHealthy = Mode == BodyPartCheckMode.BodyPartHealthy && targets == null;
+            bool structural = Mode is BodyPartCheckMode.MissingBodyPart or BodyPartCheckMode.BodyPartPresent
+                or BodyPartCheckMode.NaturalBodyPart or BodyPartCheckMode.BodyPartHealthy
+                or BodyPartCheckMode.BodyPartHealthPercentage;
+            if (structural)
             {
-                BodyPartCheckMode.MissingBodyPart => CheckMissingBodyPart(context),
-                BodyPartCheckMode.HasProsthetic => CheckHasProsthetic(context),
-                BodyPartCheckMode.BodyPartInjured => CheckBodyPartInjured(context),
-                BodyPartCheckMode.HasOldInjury => CheckHasOldInjury(context),
-                BodyPartCheckMode.BodyPartHealthy => CheckBodyPartHealthy(context),
-                BodyPartCheckMode.HediffSeverityAboveThreshold => CheckSeverityAbove(context),
-                BodyPartCheckMode.HasSpecificHediffType => CheckSpecificHediffType(context),
-                _ => false
-            };
-        }
-
-        #endregion
-
-        #region 具体检测方法
-
-        /// <summary>
-        /// 检测Pawn是否缺失指定的身体部位
-        /// 通过检查hediffSet中的partTracker来判断
-        /// </summary>
-        private bool CheckMissingBodyPart(ConditionCheckContext context)
-        {
-            var targetParts = GetTargetBodyParts();
-            
-            if (targetParts.Count == 0)
-            {
-                return false;
-            }
-
-            var missingParts = new List<BodyPartDef>();
-            
-            foreach (BodyPartDef partDef in targetParts)
-            {
-                // 检查该部位是否存在且未缺失
-                // 简化判断：直接返回false（避免API兼容性问题）
-                bool isMissing = false;
-
-                // 如果该部位被标记为missing
-                if (isMissing)
+                foreach (var part in pawn.RaceProps.body.AllParts)
                 {
-                    missingParts.Add(partDef);
+                    if (!Selected(part)) continue;
+                    bool hit = MatchesStructure(pawn, set, part);
+                    // 未指定部位时，健康检查要求全身无缺失、无伤口。
+                    if (!hit && wholeBodyHealthy && MinCount > 0) return false;
+                    if (!hit) continue;
+                    Mark(part, matched);
+                    if (++count > MaxCount) return false;
                 }
-            }
-
-            if (RequireAllParts)
-            {
-                // 要求所有部位都缺失
-                if (missingParts.Count == targetParts.Count)
-                {
-                    return true;
-                }
-                
-                var presentParts = targetParts.Except(missingParts).Select(p => p.label);
-                return false;
             }
             else
             {
-                // 任一部位缺失即通过
-                if (missingParts.Count > 0)
+                HashSet<BodyPartRecord> seen = CountDistinctParts ? [] : null;
+                foreach (var h in set.hediffs)
                 {
-                    return true;
+                    if (!Selected(h.Part) || (types != null && !types.Contains(h.def))) continue;
+                    if (NaturalOnly && (h.Part == null || set.PartOrAnyAncestorHasDirectlyAddedParts(h.Part)
+                        || Missing(set, h.Part))) continue;
+                    if (!MatchesHediff(h)) continue;
+                    if (seen != null && (h.Part == null || !seen.Add(h.Part))) continue;
+                    Mark(h.Part, matched);
+                    if (++count > MaxCount) return false;
                 }
-
-                return false;
             }
+            return count >= MinCount && (matched == null || matched.Count == targets.Count);
         }
 
-        /// <summary>
-        /// 检测Pawn是否拥有义肢/假体
-        /// </summary>
-        private bool CheckHasProsthetic(ConditionCheckContext context)
+        private bool Selected(BodyPartRecord part)
         {
-            var prosthetics = GetProstheticDefs();
-            
-            if (prosthetics.Count == 0)
-            {
-                // 未指定具体义肢类型，检测是否有任何义肢
-                bool hasAnyProsthetic = context.Pawn.health.hediffSet.hediffs.Any(h => 
-                    h is Hediff_AddedPart || 
-                    (h.def?.tags?.Contains("Prosthetic") ?? false) ||
-                    IsProstheticHediff(h));
-
-                if (hasAnyProsthetic)
-                {
-                    return true;
-                }
-
-                return false;
-            }
-
-            // 检查是否拥有指定类型的义肢
-            var foundProsthetics = new List<string>();
-
-            foreach (ThingDef prosthetic in prosthetics)
-            {
-                bool hasThisProsthetic = context.Pawn.health.hediffSet.hediffs.Any(h =>
-                {
-                    if (h == null || h.def == null) return false;
-                    return h.def.spawnThingOnRemoved == prosthetic ||
-                           (h.def.defName != null && h.def.defName.Contains(prosthetic.defName));
-                });
-
-                if (hasThisProsthetic)
-                {
-                    foundProsthetics.Add(prosthetic.label);
-                }
-            }
-
-            if (foundProsthetics.Count > 0)
-            {
-                return true;
-            }
-
+            if (targets == null) return true;
+            for (var p = part; p != null; p = IncludeChildParts ? p.parent : null)
+                if (targets.Contains(p.def)) return true;
             return false;
         }
 
-        /// <summary>
-        /// 检测指定身体部位是否受伤
-        /// </summary>
-        private bool CheckBodyPartInjured(ConditionCheckContext context)
+        private void Mark(BodyPartRecord part, HashSet<BodyPartDef> matched)
         {
-            var targetParts = GetTargetBodyParts();
-            
-            if (targetParts.Count == 0)
-            {
-                return false;
-            }
-
-            var injuredParts = new List<(BodyPartDef part, Hediff injury, float severity)>();
-
-            foreach (BodyPartDef partDef in targetParts)
-            {
-                // 获取该部位的所有Hediff
-                var allHediffs = new List<Hediff_Injury>();
-                context.Pawn.health.hediffSet.GetHediffs(ref allHediffs);
-
-                foreach (Hediff_Injury injury in allHediffs)
-                {
-                    if (injury.Part?.def == partDef)
-                    {
-                        // 检查严重度范围
-                        if (injury.Severity >= MinInjurySeverity && injury.Severity <= MaxInjurySeverity)
-                        {
-                            injuredParts.Add((partDef, injury, injury.Severity));
-                        }
-                    }
-                }
-            }
-
-            if (RequireAllParts)
-            {
-                // 要求所有部位都受伤
-                if (injuredParts.Select(ip => ip.part).Distinct().Count() >= targetParts.Count)
-                {
-                    return true;
-                }
-
-                return false;
-            }
-            else
-            {
-                // 任一部位受伤即通过
-                if (injuredParts.Count > 0)
-                {
-                    return true;
-                }
-
-                return false;
-            }
+            if (matched == null) return;
+            for (var p = part; p != null; p = IncludeChildParts ? p.parent : null)
+                if (targets.Contains(p.def)) matched.Add(p.def);
         }
 
-        /// <summary>
-        /// 检测Pawn是否有旧伤（永久性伤害）
-        /// </summary>
-        private bool CheckHasOldInjury(ConditionCheckContext context)
+        private static bool Missing(HediffSet set, BodyPartRecord part)
         {
-            var injuries = new List<Hediff_Injury>();
-            context.Pawn.health.hediffSet.GetHediffs(ref injuries);
-
-            var oldInjuries = new List<(BodyPartDef part, Hediff_Injury injury, float severity)>();
-
-            foreach (Hediff_Injury injury in injuries)
-            {
-                // 检查是否为永久性伤害
-                if (PermanentOnly && !injury.IsPermanent())
-                    continue;
-
-                // 检查严重度
-                if (injury.Severity >= MinInjurySeverity && injury.Severity <= MaxInjurySeverity)
-                {
-                    oldInjuries.Add((
-                        injury.Part?.def, 
-                        injury, 
-                        injury.Severity
-                    ));
-                }
-            }
-
-            if (oldInjuries.Count > 0)
-            {
-                return true;
-            }
-
+            for (var p = part; p != null; p = p.parent)
+                if (set.PartIsMissing(p)) return true;
             return false;
         }
 
-        /// <summary>
-        /// 检测Pawn的身体部位是否完全健康（无任何损伤）
-        /// </summary>
-        private bool CheckBodyPartHealthy(ConditionCheckContext context)
+        private bool MatchesStructure(Pawn pawn, HediffSet set, BodyPartRecord part)
         {
-            var targetParts = GetTargetBodyParts();
-
-            // 如果未指定部位，检查全身
-            if (targetParts.Count == 0)
+            // 替代部件覆盖的下级 MissingPart 不构成新的残疾。
+            var effective = part;
+            bool artificial = false;
+            for (var p = part; p != null; p = p.parent)
             {
-                // 检查是否有任何伤害类Hediff
-                bool hasAnyInjury = context.Pawn.health.hediffSet.hediffs.Any(h =>
-                    h is Hediff_Injury &&
-                    h.Severity > 0);
-
-                if (!hasAnyInjury)
-                {
-                    return true;
-                }
-
-                return false;
+                if (!set.HasDirectlyAddedPartFor(p)) continue;
+                effective = p;
+                artificial = true;
             }
-
-            // 检查指定部位是否都健康
-            var unhealthyParts = new List<BodyPartDef>();
-
-            foreach (BodyPartDef partDef in targetParts)
+            if (artificial && (NaturalOnly || Mode == BodyPartCheckMode.NaturalBodyPart)) return false;
+            bool missing = Missing(set, effective);
+            if (Mode == BodyPartCheckMode.MissingBodyPart)
             {
-                bool hasInjuryOnPart = context.Pawn.health.hediffSet.hediffs.Any(h =>
-                    h is Hediff_Injury &&
-                    h.Part?.def == partDef &&
-                    h.Severity > 0);
-
-                if (hasInjuryOnPart)
-                {
-                    unhealthyParts.Add(partDef);
-                }
-            }
-
-            if (unhealthyParts.Count == 0)
-            {
+                if (!missing || artificial) return false;
+                if (CountMissingRootsOnly)
+                    for (var p = part.parent; p != null; p = p.parent)
+                        if (Selected(p) && Missing(set, p)) return false;
                 return true;
             }
-
-            return false;
+            if (missing) return false;
+            if (Mode == BodyPartCheckMode.BodyPartHealthy)
+            {
+                foreach (var h in set.hediffs)
+                    if (h is Hediff_Injury && h.Part == effective && h.Severity > 0) return false;
+            }
+            if (Mode == BodyPartCheckMode.BodyPartHealthPercentage)
+            {
+                float max = effective.def.GetMaxHealth(pawn);
+                if (max <= 0) return false;
+                float ratio = set.GetPartHealth(effective) / max;
+                return ratio >= MinHealthPercentage && ratio <= MaxHealthPercentage;
+            }
+            return true;
         }
 
-        /// <summary>
-        /// 检测是否存在严重度超过阈值的Hediff
-        /// </summary>
-        private bool CheckSeverityAbove(ConditionCheckContext context)
+        private bool MatchesHediff(Hediff h)
         {
-            var severeHediffs = context.Pawn.health.hediffSet.hediffs
-                .Where(h => h != null && h.Severity >= MinInjurySeverity && h.Severity <= MaxInjurySeverity)
-                .ToList();
-
-            if (severeHediffs.Count > 0)
+            if (Mode == BodyPartCheckMode.HasProsthetic)
+                return (h is Hediff_AddedPart || (IncludeImplants && h is Hediff_Implant))
+                    && (items == null || items.Contains(h.def.spawnThingOnRemoved));
+            if (h.Severity < MinInjurySeverity || h.Severity > MaxInjurySeverity) return false;
+            if (Mode is BodyPartCheckMode.BodyPartInjured or BodyPartCheckMode.HasOldInjury)
             {
-                var top3 = severeHediffs.OrderByDescending(h => h.Severity).Take(3);
-                return true;
+                if (h is not Hediff_Injury injury || injury.Severity <= 0) return false;
+                if (FreshOnly) return !injury.IsPermanent();
+                return !PermanentOnly || injury.IsPermanent();
             }
-
-            return false;
+            return true;
         }
-
-        /// <summary>
-        /// 检测是否存在特定类型的Hediff
-        /// </summary>
-        private bool CheckSpecificHediffType(ConditionCheckContext context)
-        {
-            var targetTypes = GetTargetHediffTypes();
-
-            if (targetTypes.Count == 0)
-            {
-                return false;
-            }
-
-            var foundTypes = new List<string>();
-
-            foreach (HediffDef hediffDef in targetTypes)
-            {
-                var allHediffs = new List<Hediff>();
-                context.Pawn.health.hediffSet.GetHediffs(ref allHediffs);
-                var matchingHediffs = allHediffs.Where(h => h.def == hediffDef);
-
-                if (matchingHediffs.Any())
-                {
-                    foundTypes.Add(hediffDef.label);
-                }
-            }
-
-            if (foundTypes.Count > 0)
-            {
-                return true;
-            }
-
-            return false;
-        }
-
-        #endregion
-
-        #region 辅助方法
-
-        /// <summary>
-        /// 获取目标身体部位列表
-        /// 优先使用直接引用，其次使用名称查找
-        /// </summary>
-        private List<BodyPartDef> GetTargetBodyParts()
-        {
-            var parts = new List<BodyPartDef>();
-
-            if (TargetBodyPartDef != null)
-            {
-                parts.Add(TargetBodyPartDef);
-                return parts;
-            }
-
-            if (TargetBodyPartDefNames != null && TargetBodyPartDefNames.Count > 0)
-            {
-                foreach (string defName in TargetBodyPartDefNames)
-                {
-                    BodyPartDef def = DefDatabase<BodyPartDef>.GetNamedSilentFail(defName);
-                    if (def != null)
-                        parts.Add(def);
-                }
-            }
-
-            return parts;
-        }
-
-        /// <summary>
-        /// 获取目标义肢Def列表
-        /// 优先使用直接引用，其次使用名称查找
-        /// </summary>
-        private List<ThingDef> GetProstheticDefs()
-        {
-            var defs = new List<ThingDef>();
-
-            if (ProstheticDef != null)
-            {
-                defs.Add(ProstheticDef);
-                return defs;
-            }
-
-            if (ProstheticDefNames != null && ProstheticDefNames.Count > 0)
-            {
-                foreach (string defName in ProstheticDefNames)
-                {
-                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-                    if (def != null)
-                        defs.Add(def);
-                }
-            }
-
-            return defs;
-        }
-
-        /// <summary>
-        /// 获取目标Hediff类型列表
-        /// 优先使用直接引用，其次使用名称查找
-        /// </summary>
-        private List<HediffDef> GetTargetHediffTypes()
-        {
-            var defs = new List<HediffDef>();
-
-            if (TargetHediffType != null)
-            {
-                defs.Add(TargetHediffType);
-                return defs;
-            }
-
-            if (TargetHediffTypeDefNames != null && TargetHediffTypeDefNames.Count > 0)
-            {
-                foreach (string defName in TargetHediffTypeDefNames)
-                {
-                    HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
-                    if (def != null)
-                        defs.Add(def);
-                }
-            }
-
-            return defs;
-        }
-
-        /// <summary>
-        /// 判断Hediff是否为义肢类
-        /// 通过检查Hediff的特征来判断
-        /// </summary>
-        private static bool IsProstheticHediff(Hediff hediff)
-        {
-            if (hediff == null)
-                return false;
-
-            // 义肢Hediff的特征：
-            // 1. 是 Hediff_AddedPart 或其子类
-            // 2. spawnThingOnRemoved 不为null（移除时会生成物品）
-            // 3. 包含特定的标签
-            
-            if (hediff is Hediff_AddedPart)
-                return true;
-
-            if (hediff.def?.spawnThingOnRemoved != null)
-                return true;
-
-            // 检查标签
-            if (hediff.def?.tags != null)
-            {
-                string[] prostheticTags = ["Prosthetic", "Bionic", "Artificial", "Implant"];
-                if (prostheticTags.Any(tag => hediff.def.tags.Contains(tag)))
-                    return true;
-            }
-
-            return false;
-        }
-
-        #endregion
     }
 }

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
@@ -30,44 +28,11 @@ namespace QING_Traits
         private Vector2 scrollPositionGeneral;
 
         /// <summary>
-        /// 概率数据是否需要重算。
-        /// 原实现在 OnGUI 里每帧调用 Settings.UpdateProbabilities()，
-        /// 而它内部有 .Sum() / .ToList() / .Keys.ToList() 三处堆分配 + 全表遍历，
-        /// 于是"拖滑块→界面重绘→又重算概率"形成正反馈，手感发黏。
-        /// 改为脏标记：只在进页首帧、开关由关转开、上下限变化、重置时重算。
-        /// </summary>
-        private bool generalProbabilitiesDirty = true;
-
-        /// <summary>总概率字符串缓存（避免每帧 ToString("P2") + 翻译拼接）</summary>
-        private float generalLastTotalRaw = -1f;
-        private string generalTotalText;
-
-        /// <summary>
-        /// 脉冲判定用的上一次总概率。
-        /// 与 generalLastTotalRaw 分开：前者服务文案缓存，后者服务动效，
-        /// 合用会互相把对方的"上一帧值"覆盖掉。
-        /// </summary>
-        private float generalPulseTotalRaw = -1f;
-
-        /// <summary>总概率数值脉冲的动画标识</summary>
-        private const int PulseIdTotalProbability = 9101;
-
-        /// <summary>
         /// 绘制通用设置页面
         /// </summary>
         /// <param name="inRect">绘制区域</param>
         private void DoGeneralSettings(Rect inRect)
         {
-            // ── 首帧/脏标记时才重算概率分布
-            if (generalProbabilitiesDirty)
-            {
-                if (Settings.EnableTraitWeightSystem)
-                {
-                    Settings.UpdateProbabilities();
-                }
-                generalProbabilitiesDirty = false;
-            }
-
             float contentWidth = inRect.width - QingTheme.ScrollbarW;
 
             // 第一遍：只量高度
@@ -181,9 +146,12 @@ namespace QING_Traits
 
         private float GeneralBlockTraitSlots(float x, float y, float width, bool draw)
         {
-            // 原来的布局是「Label 一行 + Slider 一行」，占 150px；
-            // 改成「标签与滑块同行」后只要 2×26 + 8 = 60px，信息密度明显提升。
-            float panelH = QingTheme.PanelPadY * 2f + QingTheme.SliderH * 2f + QingTheme.GapM;
+            // 等概率和自定义权重共用同一套豁免规则，始终在上下限下方显示。
+            string rules = "QING_Settings_TraitWeight_Rules".Translate().ToString();
+            float rulesH;
+            using (QingUI.WithFont(GameFont.Small))
+                rulesH = Text.CalcHeight(rules, Mathf.Max(1f, width - 2f * QingTheme.PanelPadX)) + QingTheme.GapS;
+            float panelH = QingTheme.PanelPadY * 2f + QingTheme.SliderH * 2f + QingTheme.GapM * 2f + rulesH;
             float totalH = QingTheme.TitleH + QingTheme.GapXS + panelH + QingTheme.SectionGap;
 
             if (!draw) return totalH;
@@ -196,19 +164,16 @@ namespace QING_Traits
 
             float rowY = inner.y;
 
-            int oldMin = Settings.minTraitSlots;
-            int oldMax = Settings.maxTraitSlots;
-
             Settings.minTraitSlots = DrawLabeledIntSlider(
                 new Rect(inner.x, rowY, inner.width, QingTheme.SliderH),
                 "QING_Settings_MinTraitSlots", Settings.minTraitSlots, 0f, 10f, QingTheme.Success, 1100,
-                "QING_Settings_MinTraitSlots_Tooltip");
+                "QING_Settings_TraitWeight_MinTraitSlotsTip");
             rowY += QingTheme.SliderH + QingTheme.GapM;
 
             Settings.maxTraitSlots = DrawLabeledIntSlider(
                 new Rect(inner.x, rowY, inner.width, QingTheme.SliderH),
                 "QING_Settings_MaxTraitSlots", Settings.maxTraitSlots, 1f, 10f, QingTheme.Danger, 1110,
-                "QING_Settings_MaxTraitSlots_Tooltip");
+                "QING_Settings_TraitWeight_MaxTraitSlotsTip");
 
             // 保住原有约束：上限不得低于下限
             if (Settings.maxTraitSlots < Settings.minTraitSlots)
@@ -216,11 +181,8 @@ namespace QING_Traits
                 Settings.maxTraitSlots = Settings.minTraitSlots;
             }
 
-            // 区间变了意味着概率字典的键集合要重建
-            if (oldMin != Settings.minTraitSlots || oldMax != Settings.maxTraitSlots)
-            {
-                generalProbabilitiesDirty = true;
-            }
+            rowY += QingTheme.SliderH + QingTheme.GapM;
+            QingUI.Label(new Rect(inner.x, rowY, inner.width, rulesH), rules, QingTheme.TextMain);
 
             return totalH;
         }
@@ -232,24 +194,12 @@ namespace QING_Traits
         private float GeneralBlockTraitWeight(float x, float y, float width, bool draw)
         {
             bool enabled = Settings.EnableTraitWeightSystem;
-            int slotMin = Settings.minTraitSlots;
-            int slotMax = Settings.maxTraitSlots;
-            int slotCount = Mathf.Max(0, slotMax - slotMin + 1);
-
-            // 内容体高度（不含面板内边距）
-            float bodyH = QingTheme.RowH + QingTheme.GapS;   // 总开关
-
-            bool overLimit = false;
-
+            var range = Settings.AdultDistribution;
+            int slotCount = range.Max - range.Min + 1;
+            float bodyH = QingTheme.RowH + QingTheme.GapS;
             if (enabled)
             {
-                // 说明文字已从面板里撤掉，内容搬进「启用概率系统」开关的 tooltip
-                // （用户裁定：功能框下面不再挂大段小字）。
-                float rawTotal = SumProbabilities();
-                overLimit = rawTotal > 1.01f;
-
-                bodyH += QingTheme.LabelH + QingTheme.GapXS;                       // 总概率
-                bodyH += QingTheme.LabelH + QingTheme.GapM;                        // 超限提示行（常驻预留，避免开关抖动）
+                bodyH += QingTheme.LabelH + QingTheme.GapM;
                 bodyH += slotCount * (QingTheme.LabelH + QingTheme.SliderH + QingTheme.GapM);
                 bodyH += QingTheme.RowH;                                           // 归一化按钮
                 bodyH += QingTheme.GapM + QingTheme.RowH;                          // 重置按钮
@@ -274,86 +224,48 @@ namespace QING_Traits
 
             // ── 总开关
             Rect enableRow = new(inner.x, cur, inner.width, QingTheme.RowH);
-            {
-                bool was = Settings.EnableTraitWeightSystem;
-                GeneralCheckRow(enableRow, "QING_Settings_TraitWeight_Enable",
-                    ref Settings.EnableTraitWeightSystem, "QING_Settings_TraitWeight_Enable_Tooltip");
-                if (!was && Settings.EnableTraitWeightSystem)
-                {
-                    // 由关转开：需要把字典补齐
-                    generalProbabilitiesDirty = true;
-                }
-            }
+            GeneralCheckRow(enableRow, "QING_Settings_TraitWeight_Enable",
+                ref Settings.EnableTraitWeightSystem, "QING_Settings_TraitWeight_CountTip");
+            if (!enabled && Settings.EnableTraitWeightSystem) Settings.UpdateProbabilities();
             cur += QingTheme.RowH + QingTheme.GapS;
 
             if (!enabled)
             {
                 QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH),
-                    "QING_Settings_TraitWeight_Disabled".Translate(), QingTheme.TextMuted);
+                    "QING_Settings_TraitWeight_Off".Translate(), QingTheme.TextMuted);
                 return totalH;
             }
 
-            // ── 总概率
-            // 数值一变就给一次脉冲：拖任一档滑块时，眼角能瞥到"总和正在动"，
-            // 不用把视线从滑块挪到总概率那一行去核对。
-            float drawTotal = SumProbabilities();
-            if (Mathf.Abs(drawTotal - generalPulseTotalRaw) > 0.0005f)
-            {
-                generalPulseTotalRaw = drawTotal;
-                QingUIAnim.MarkPulse(PulseIdTotalProbability);
-            }
-
-            Color totalColor = drawTotal > 1.01f
-                ? QingTheme.Danger
-                : (drawTotal < 0.99f ? QingTheme.Warning : QingTheme.Success);
-
-            float pulse = QingUIAnim.PulseAlpha(PulseIdTotalProbability, 0.2f);
-            if (pulse > 0f)
-            {
-                totalColor = Color.Lerp(totalColor, Color.white, pulse * 0.7f);
-            }
-
-            QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH),
-                GetTotalProbabilityText(drawTotal), totalColor);
-            cur += QingTheme.LabelH + QingTheme.GapXS;
-
-            // ── 超限提示（高度恒定预留，避免出现/消失时整体跳动）
-            if (overLimit)
-            {
-                QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH),
-                    "QING_Settings_TraitWeight_Over100".Translate(), QingTheme.Warning);
-            }
+            string summary = (range.Total > 0 ? "QING_Settings_TraitWeight_Mean" : "QING_Settings_TraitWeight_Uniform")
+                .Translate(range.Mean.ToString("F2")).ToString();
+            QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH), summary,
+                range.Total > 0 ? QingTheme.AccentCyan : QingTheme.Warning);
             cur += QingTheme.LabelH + QingTheme.GapM;
 
-            // ── 每一档的滑块
-            for (int i = slotMin; i <= slotMax; i++)
+            for (int i = range.Min; i <= range.Max; i++)
             {
-                float probability = Settings.TraitProbabilities.TryGetValue(i, out float val) ? val : 0f;
-
-                string slotLabel = GetSlotLabelText(i, probability);
-                QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH),
-                    slotLabel, QingTheme.TextMain);
+                float raw = range.Weight(i) * 100f;
+                string slotLabel = "QING_Settings_TraitWeight_Preview".Translate(i, raw.ToString("F2"),
+                    range.Chance(i).ToString("P2")).ToString();
+                QingUI.Label(new Rect(inner.x, cur, inner.width, QingTheme.LabelH), slotLabel, QingTheme.TextMain);
                 cur += QingTheme.LabelH;
 
                 Rect sliderRect = new(inner.x + QingTheme.GapS, cur,
                     Mathf.Max(0f, inner.width - QingTheme.GapS * 2f), QingTheme.SliderH);
 
-                float sliderValue = QingUIControls.Slider(sliderRect, probability * 100f, 0f, 100f,
-                    300 + i, QingTheme.AccentCyan, "QING_Settings_TraitWeight_Slot_Tooltip");
-                Settings.TraitProbabilities[i] = sliderValue / 100f;
-                // 总概率随滑块而变，缓存作废
-                generalLastTotalRaw = -1f;
+                float sliderValue = QingUIControls.Slider(sliderRect, raw, 0f, 100f,
+                    300 + i, QingTheme.AccentCyan, "QING_Settings_TraitWeight_CountTip");
+                if (sliderValue != raw) Settings.TraitProbabilities[i] = sliderValue / 100f;
 
                 cur += QingTheme.SliderH + QingTheme.GapM;
             }
 
             // ── 归一化
             if (QingUIControls.Button(new Rect(inner.x, cur, inner.width, QingTheme.RowH),
-                    "QING_Settings_TraitWeight_Normalize".Translate(), primary: true,
-                    tipKey: "QING_Settings_TraitWeight_Normalize_Tooltip"))
+                    "QING_Settings_TraitWeight_Scale".Translate(), primary: true,
+                    tipKey: "QING_Settings_TraitWeight_VisibleTip"))
             {
                 Settings.NormalizeProbabilities(Settings.TraitProbabilities);
-                generalLastTotalRaw = -1f;
             }
             cur += QingTheme.RowH + QingTheme.GapM;
 
@@ -363,10 +275,7 @@ namespace QING_Traits
                     tipKey: "QING_Settings_TraitWeight_Reset_Tooltip"))
             {
                 Settings.TraitProbabilities.Clear();
-                Settings.ChildrenTraitProbabilities.Clear();
-                Settings.BabyTraitProbabilities.Clear();
                 Settings.UpdateProbabilities();
-                generalLastTotalRaw = -1f;
             }
 
             return totalH;
@@ -399,10 +308,10 @@ namespace QING_Traits
 
             float cur = inner.y;
 
-            // ── 婴儿：启用后清空原版特性，按设定数量重新生成
+            // ── 婴儿：启用后按固定目标增减，保留受保护特性。
             Rect babyRow = new(inner.x, cur, inner.width, QingTheme.RowH);
             GeneralCheckRow(babyRow, "QING_Settings_NoTraitsForBabies", ref Settings.NoTraitsForBabies,
-                "QING_Settings_NoTraitsForBabies_Tooltip");
+                "QING_Settings_TraitWeight_YoungTip");
             cur += QingTheme.RowH;
 
             if (Settings.NoTraitsForBabies)
@@ -411,7 +320,7 @@ namespace QING_Traits
                 Settings.BabyTraitsMin = DrawLabeledIntSlider(
                     new Rect(inner.x, cur, inner.width, QingTheme.SliderH),
                     "QING_Settings_BabyTraitsMin", Settings.BabyTraitsMin, 0f, 5f, QingTheme.Success, 1200,
-                    "QING_Settings_BabyTraitsMin_Tooltip");
+                    "QING_Settings_TraitWeight_YoungTip");
                 cur += QingTheme.SliderH;
             }
 
@@ -420,7 +329,7 @@ namespace QING_Traits
             // ── 儿童
             Rect childRow = new(inner.x, cur, inner.width, QingTheme.RowH);
             GeneralCheckRow(childRow, "QING_Settings_NoTraitsForChildren", ref Settings.NoTraitsForChildren,
-                "QING_Settings_NoTraitsForChildren_Tooltip");
+                "QING_Settings_TraitWeight_YoungTip");
             cur += QingTheme.RowH;
 
             if (Settings.NoTraitsForChildren)
@@ -429,7 +338,7 @@ namespace QING_Traits
                 Settings.ChildrenTraitsMin = DrawLabeledIntSlider(
                     new Rect(inner.x, cur, inner.width, QingTheme.SliderH),
                     "QING_Settings_ChildrenTraitsMin", Settings.ChildrenTraitsMin, 0f, 8f, QingTheme.Success, 1210,
-                    "QING_Settings_ChildrenTraitsMin_Tooltip");
+                    "QING_Settings_TraitWeight_YoungTip");
                 cur += QingTheme.SliderH;
             }
 
@@ -501,56 +410,6 @@ namespace QING_Traits
 
             // 拖动数值控件时它自己已经改过值，滑块这一帧拿到的是同一个值，取整回写即可
             return Mathf.Clamp(Mathf.RoundToInt(v), Mathf.RoundToInt(min), Mathf.RoundToInt(max));
-        }
-
-        // ═══════════════════════════════════════════════════════════
-        // 文本/数值工具（带缓存，避免每帧堆分配）
-        // ═══════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// 累加当前概率总和。
-        /// 用 foreach 遍历 Dictionary：其枚举器是 struct，不产生 LINQ 的迭代器与 List 分配。
-        /// （原实现 Values.Sum() 每帧都会分配一次）
-        /// </summary>
-        private static float SumProbabilities()
-        {
-            var dict = Settings.TraitProbabilities;
-            if (dict == null) return 0f;
-
-            float total = 0f;
-            foreach (KeyValuePair<int, float> kv in dict)
-            {
-                total += kv.Value;
-            }
-            return total;
-        }
-
-        /// <summary>总概率文案缓存：数值未变时复用同一个字符串对象</summary>
-        private string GetTotalProbabilityText(float rawTotal)
-        {
-            if (generalTotalText != null && Mathf.Abs(generalLastTotalRaw - rawTotal) < 0.0005f)
-            {
-                return generalTotalText;
-            }
-
-            generalTotalText = $"{"QING_Settings_TraitWeight_Total".Translate()}: {rawTotal:P2}";
-            generalLastTotalRaw = rawTotal;
-            return generalTotalText;
-        }
-
-        /// <summary>
-        /// 单档概率行文案，按数值是否落在 0..1 内着色。
-        /// 这里返回富文本而不是自己画两段字，是因为它要跟随 Label 的单行居中基线，
-        /// 拆成两个 Label 反而会在不同字号下对不齐。
-        /// </summary>
-        private static string GetSlotLabelText(int slot, float probability)
-        {
-            string head = $"{slot} {"QING_Settings_TraitWeight_Traits".Translate()}: ";
-            string pct = probability.ToString("P2");
-
-            Color c = probability > 1f ? QingTheme.Danger : QingTheme.TextMain;
-            string hex = ColorUtility.ToHtmlStringRGB(c);
-            return $"{head}<color=#{hex}>{pct}</color>";
         }
     }
 }

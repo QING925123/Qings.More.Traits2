@@ -1,11 +1,13 @@
 """隔离调用当前源码中的羁绊分配方法。用对象身份模拟 Pawn。"""
 from pathlib import Path
+import sys
 import subprocess
 import tempfile
 
-root = Path(__file__).resolve().parents[3]
-source = next((root / "source").glob("3*/**/GlobalBondScanCache_*.cs"))
-text = source.read_text(encoding="utf-8-sig")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from source_paths import read_source
+
+text = read_source("GlobalBondScanCache_*.cs")
 start = text.index("private static MultiTraitResult ComputeMultiTraitResult(")
 end = text.index("#endregion", start)
 scan_start = text.index("for (int t = 0; t < allTraits.Count; t++)")

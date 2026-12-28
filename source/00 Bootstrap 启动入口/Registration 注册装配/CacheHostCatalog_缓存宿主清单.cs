@@ -21,7 +21,6 @@ internal static class CacheHostCatalog
         typeof(QING_Traits.PatchSystem.UI.PatchManager_UI_界面管理),            // 30 / 30
         typeof(QING_Traits.Qing_TraitManager),                                  // 100
         typeof(QING_Traits.Patches.BodyPartHealthFactorCache),                  // 100
-        typeof(QING_Traits.Patches.Patch_CompPowerTrader_PowerOutput),          // 101
         typeof(QING_Traits.TraitAbilityUtility),                                // 103
         typeof(QING_Traits.EventBus.Qing_EventCounterCache),     // 105
         typeof(QING_Traits.Qing_DamageLimiterCache),                            // 106
@@ -34,12 +33,10 @@ internal static class CacheHostCatalog
         typeof(QING_Traits.QING_WaterStridingRegistry),                         // 149
         typeof(QING_Traits.PatchSystem.Event.PatchManager_Event_事件管理),      // 132 / 133
         typeof(QING_Traits.DigitalGhostTrait),                                  // 134
-        typeof(QING_Traits.DigitalGhost_Efficiency_Patch),                      // 135
         typeof(QING_Traits.ConditionCheckers.PawnRecentlyDamagedChecker),       // 136
         typeof(QING_Traits.DeathEffectTracker),                                 // 137
         typeof(QING_Traits.ExplosionTracker),                                   // 138
         typeof(QING_Traits.HediffComp_ProjectileReflection),                    // 139
-        typeof(QING_Traits.Patch_肉仆双生妊娠),                                  // 140
         typeof(QING_Traits.ConditionCheckers.ConditionCheckerUtilities),        // 141
         typeof(QING_Traits.MechanistNetwork_NotificationCache),                 // 142
         typeof(QING_Traits.CompAbilityEffect_SelfClone),                        // 143

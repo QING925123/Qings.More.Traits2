@@ -44,7 +44,7 @@ namespace QING_Traits
         public int meleeLevel = 0;
 
         /// <summary>
-        /// 是否强制替换同层的旧防具（true 时旧装备会掉在地上）。
+        /// 是否允许替换不兼容的旧防具。生成守卫时不掉落旧衣物。
         /// </summary>
         public bool replaceSameLayerApparel = true;
     }

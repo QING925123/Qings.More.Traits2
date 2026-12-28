@@ -12,6 +12,29 @@ namespace QING_Traits
     [DefOf]
     public static class QING_TraitsDefOf
     {
+        public static HediffDef QING_TitanStrength;
+        public static HediffDef Hediff_Electronic_FatalAvoidance;
+        public static TraitDef QING_HFRY;
+
+        // 瞬步、火力封锁和鱼群盛宴
+        public static HediffDef QING_SwiftStride;
+        public static HediffDef QING_Winded;
+        public static HediffDef QING_PinnedDown;
+        public static FleckDef QING_Fleck_SpeedRing;
+        public static FleckDef QING_Fleck_SpeedLine;
+        public static FleckDef QING_Fleck_WarRing;
+        public static FleckDef QING_Fleck_FireLaneTracer;
+        public static FleckDef QING_Fleck_ShoalRipple;
+
+        public static TraitDef QING_PCC;
+        public static TraitDef QING_GYYJ;
+        public static AbilityDef QING_HighPressureDrill;
+        public static AbilityDef QING_BreachShockwave;
+        public static HediffDef QING_HighPressureMining;
+        public static TraitDef QING_CSJ;
+        public static HediffDef QING_OverrangeReload;
+        public static FleckDef QING_Fleck_QuakeWave;
+
         // 健康状态
         public static HediffDef QING_AcidErosion;
 
@@ -31,6 +54,7 @@ namespace QING_Traits
    
 
         // 特性
+        public static TraitDef QING_XXYW;
         public static TraitDef QING_HXJL;
         public static TraitDef QING_YLGQ;
         public static TraitDef QING_RL;

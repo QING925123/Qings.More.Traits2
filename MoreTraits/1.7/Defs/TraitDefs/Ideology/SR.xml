@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>技术融合</label>
-				<description>{PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，使其对电磁脉冲攻击产生免疫。此外，其生长发育周期与神经结构均经过深度优化，实现了远超常人的快速生理成熟与高效技能习得能力。这些特质共同塑造了一个为适应极端环境而设计的、高效但异质的生命形式，使其能够快速完成培养仓以及塑性周期。\n\n&lt;color=#00FF00&gt; - 免疫emp&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是基因工程与纳米微械技术结合的产物。{PAWN_possessive}体内遍布的可编程纳米单元能有效稳定神经电信号与生理功能，保护仿生体免受电磁脉冲干扰。在生长培养槽里，{PAWN_pronoun}的身体发育得格外快。就连生物塑形舱的计时器，也总比旁边那台先归零。\n\n&lt;color=#00FF00&gt; - 「免疫」EMP造成的眩晕和仿生体失效。&lt;/color&gt;</description>
 				<statOffsets>
 					<WorkSpeedGlobal>0.1</WorkSpeedGlobal>
 					<!--全局工作速度系数-->
@@ -36,7 +36,7 @@
 		<degreeDatas>
 			<li>
 				<label>典狱长</label>
-				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - 对一名囚犯严刑拷打，清除死忠&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾在闪耀世界的最高安全级别监狱服役，{PAWN_possessive}设计的监禁方案连机械族渗透者都无法破解。当{PAWN_pronoun}在牢房外踱步时，连最凶残的海盗都会安静得像休眠的机械体。\n\n&lt;color=#00FF00&gt;【技能】\n - “严刑拷打”：对一名死忠囚犯施以酷刑，移除其死忠状态。&lt;/color&gt;</description>
 				<statOffsets>
 					<ArrestSuccessChance MayRequire="Ludeon.RimWorld.Ideology">0.35</ArrestSuccessChance>
 					<!--拘捕成功率-->
@@ -78,7 +78,7 @@
 		<degreeDatas>
 			<li>
 				<label>裹甲衔枚</label>
-				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」不在意美观与舒适&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}如同夜行的山猫般悄无声息，{PAWN_possessive}能在月光被云层遮蔽的瞬间完成致命一击。当哨兵还在睡梦中辗转时，{PAWN_pronoun}的匕首已精准抵住目标的咽喉——这种战斗方式让{PAWN_nameDef}成为最令人胆寒的夜袭专家。\n\n&lt;color=#00FF00&gt;【状态】\n - 「黑暗」禁用美观与舒适需求。&lt;/color&gt;</description>
 				<statOffsets>
 					<MeleeDodgeChanceIndoorsDarkOffset MayRequire="Ludeon.RimWorld.Ideology">0.25</MeleeDodgeChanceIndoorsDarkOffset>
 					<!--近战闪避机会室内黑暗偏移-->

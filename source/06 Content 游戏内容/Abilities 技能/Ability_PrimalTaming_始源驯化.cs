@@ -127,22 +127,8 @@ namespace QING_Traits
             if (pawn == null)
                 return false;
 
-            // 检查种族是否属于虫族
-            // 通过检查种族的defName是否包含"Insect"或属于虫族派系
-            if (pawn.kindDef != null)
-            {
-                // 检查是否属于虫族派系
-                if (pawn.Faction != null && pawn.Faction.def != null && pawn.Faction.def.defName == "Insect")
-                    return true;
-
-                // 检查种族名称是否包含虫族特征
-                string raceDefName = pawn.kindDef.defName.ToLower();
-                if (raceDefName.Contains("insect") || raceDefName.Contains("spider") ||
-                    raceDefName.Contains("megaspider") || raceDefName.Contains("centipede"))
-                    return true;
-            }
-
-            return false;
+            // 原版 Insect 按肉体类型判断，保留虫族派系作为兼容兜底。
+            return pawn.RaceProps?.Insect == true || pawn.Faction?.def?.defName == "Insect";
         }
 
         /// <summary>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>QING_StarFall</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <requiredTraits>
+      <li>QING_WXGX</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>星辰陨落</label>
+        <description>我曾用那双眼睛看过世界。如今，那颗星辰熄灭了。</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>QING_StarAwake</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <requiredTraits>
+      <li>QING_WXGX</li>
+    </requiredTraits>
+    <stages>
+      <li>
+        <label>星核复苏</label>
+        <description>沉寂的星海再次泛起涟漪。</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

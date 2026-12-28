@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <QING_Audio_Tab>技能音效</QING_Audio_Tab>
+  <QING_Audio_Enable>启用技能音效</QING_Audio_Enable>
+  <QING_Audio_Volume>技能总音量（%）</QING_Audio_Volume>
+  <QING_Audio_Charge>前摇相对音量（%）</QING_Audio_Charge>
+  <QING_Audio_Individual>单项音效 · 数字代表各段前摇</QING_Audio_Individual>
+  <QING_Audio_Finish>释放</QING_Audio_Finish>
+  <QING_Audio_On>开启</QING_Audio_On>
+  <QING_Audio_Off>关闭</QING_Audio_Off>
+</LanguageData>

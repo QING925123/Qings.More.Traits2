@@ -45,7 +45,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ShieldRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CrystalLattice</texPath>
+      <texPath>QingEffects/Special/QING_CrystalLattice</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.45, 0.65, 0.88, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -62,11 +62,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_ShieldSpark</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ShieldSpark</texPath>
+      <texPath>QingEffects/Particles/QING_ShieldSpark</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_ShieldSpark</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_ShieldSpark</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -85,7 +85,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_ShieldShard</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ShieldShard</texPath>
+      <texPath>QingEffects/Particles/QING_ShieldShard</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>0.55,0.55</drawSize>
@@ -103,7 +103,7 @@
     <defName>QING_Fleck_ShieldIcon</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_ShieldIcon</texPath>
+      <texPath>QingEffects/Symbols/QING_ShieldIcon</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <!-- meta icon 用普通 Mote 通道即可，叠加发光会糊成一团白 -->
       <shaderType>Mote</shaderType>
@@ -123,7 +123,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_HolyRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_HolyRing</texPath>
+      <texPath>QingEffects/Rings/QING_HolyRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.61, 0.61, 0.61, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -143,7 +143,7 @@
     <defName>QING_Fleck_HolyGlyph</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_HolyGlyph</texPath>
+      <texPath>QingEffects/Symbols/QING_HolyGlyph</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.20,1.20</drawSize>
@@ -158,11 +158,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_HolySpark</defName>
     <graphicData>
-      <texPath>QingEffects/QING_HolySpark</texPath>
+      <texPath>QingEffects/Particles/QING_HolySpark</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_HolySpark</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_HolySpark</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -182,7 +182,7 @@
     <defName>QING_Fleck_Heart</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Heart</texPath>
+      <texPath>QingEffects/Symbols/QING_Heart</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.10,1.10</drawSize>
@@ -197,7 +197,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_HeartPulse</defName>
     <graphicData>
-      <texPath>QingEffects/QING_HeartPulse</texPath>
+      <texPath>QingEffects/Waves/QING_HeartPulse</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.72, 0.52, 0.56, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -225,7 +225,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_DivineRise</defName>
     <graphicData>
-      <texPath>QingEffects/QING_HolyGlyph</texPath>
+      <texPath>QingEffects/Symbols/QING_HolyGlyph</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.0,1.0</drawSize>
@@ -240,7 +240,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_DivineBurst</defName>
     <graphicData>
-      <texPath>QingEffects/QING_HolyRing</texPath>
+      <texPath>QingEffects/Rings/QING_HolyRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -260,7 +260,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ObsessInner</defName>
     <graphicData>
-      <texPath>QingEffects/QING_BloodRing</texPath>
+      <texPath>QingEffects/Rings/QING_BloodRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.72, 0.4, 0.42, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -278,7 +278,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ObsessCollapse</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <texPath>QingEffects/Waves/QING_DiveRipple</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -304,7 +304,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_ObsessHeartFly</defName>
     <graphicData>
-      <texPath>QingEffects/QING_Heart</texPath>
+      <texPath>QingEffects/Symbols/QING_Heart</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>1.4,1.4</drawSize>
@@ -321,7 +321,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ObsessBurst</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <texPath>QingEffects/Waves/QING_DiveRipple</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -341,7 +341,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_EMPWave</defName>
     <graphicData>
-      <texPath>QingEffects/QING_EMPWave</texPath>
+      <texPath>QingEffects/Waves/QING_EMPWave</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.58, 0.62, 0.72, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -358,7 +358,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_EMPArc</defName>
     <graphicData>
-      <texPath>QingEffects/QING_EMPArc</texPath>
+      <texPath>QingEffects/Special/QING_EMPArc</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -377,11 +377,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_EMPSpark</defName>
     <graphicData>
-      <texPath>QingEffects/QING_EMPSpark</texPath>
+      <texPath>QingEffects/Particles/QING_EMPSpark</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_EMPSpark</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_EMPSpark</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -404,11 +404,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_CraftSpark</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CraftSpark</texPath>
+      <texPath>QingEffects/Particles/QING_CraftSpark</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_CraftSpark</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_CraftSpark</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -427,7 +427,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_CraftRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CraftRing</texPath>
+      <texPath>QingEffects/Rings/QING_CraftRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.72, 0.63, 0.48, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -446,7 +446,7 @@
     <defName>QING_Fleck_Leaf</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Leaf</texPath>
+      <texPath>QingEffects/Symbols/QING_Leaf</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.00,1.00</drawSize>
@@ -465,7 +465,7 @@
     <defName>QING_Fleck_Leaflet</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Leaf</texPath>
+      <texPath>QingEffects/Symbols/QING_Leaf</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.50,0.50</drawSize>
@@ -484,7 +484,7 @@
     <defName>QING_Fleck_HealGlyph</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_HolyGlyph</texPath>
+      <texPath>QingEffects/Symbols/QING_HolyGlyph</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.55,0.55</drawSize>
@@ -500,7 +500,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_NatureRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_NatureRing</texPath>
+      <texPath>QingEffects/Rings/QING_NatureRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulseLow</shaderType>
       <shaderParameters>
@@ -521,7 +521,7 @@
     <defName>QING_Fleck_DNA</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_DNA</texPath>
+      <texPath>QingEffects/Symbols/QING_DNA</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.10,1.10</drawSize>
@@ -537,7 +537,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_GeneRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_GeneRing</texPath>
+      <texPath>QingEffects/Rings/QING_GeneRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>2.2,2.2</drawSize>
@@ -554,7 +554,7 @@
     <defName>QING_Fleck_Gear</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Gear</texPath>
+      <texPath>QingEffects/Symbols/QING_Gear</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.30,1.30</drawSize>
@@ -570,7 +570,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_OverheatRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_OverheatRing</texPath>
+      <texPath>QingEffects/Rings/QING_OverheatRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -596,7 +596,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_RitualRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_RitualCircle</texPath>
+      <texPath>QingEffects/Special/QING_RitualCircle</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.44, 0.72, 0.52, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -621,7 +621,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ContractRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_GeneRing</texPath>
+      <texPath>QingEffects/Rings/QING_GeneRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -704,11 +704,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_SpeedLine</defName>
     <graphicData>
-      <texPath>QingEffects/QING_SpeedLine</texPath>
+      <texPath>QingEffects/Particles/QING_SpeedLine</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_SpeedLine</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_SpeedLine</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -727,7 +727,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_SpeedRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_SpeedField</texPath>
+      <texPath>QingEffects/Waves/QING_SpeedField</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.48, 0.72, 0.88, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -750,7 +750,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_MirrorShard</defName>
     <graphicData>
-      <texPath>QingEffects/QING_MirrorShard</texPath>
+      <texPath>QingEffects/Particles/QING_MirrorShard</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>0.50,0.50</drawSize>
@@ -765,7 +765,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_MirrorRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_MirrorRing</texPath>
+      <texPath>QingEffects/Rings/QING_MirrorRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.58, 0.50, 0.88, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -783,7 +783,7 @@
     <defName>QING_Fleck_FoodBit</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_FoodBit</texPath>
+      <texPath>QingEffects/Particles/QING_FoodBit</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.40,0.40</drawSize>
@@ -798,7 +798,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ChewRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ChewRing</texPath>
+      <texPath>QingEffects/Rings/QING_ChewRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -818,7 +818,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_SpiritWoodRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_SpiritWoodRing</texPath>
+      <texPath>QingEffects/Rings/QING_SpiritWoodRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.42, 0.80, 0.48, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -836,11 +836,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_GreenMote</defName>
     <graphicData>
-      <texPath>QingEffects/QING_GreenMote</texPath>
+      <texPath>QingEffects/Particles/QING_GreenMote</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_GreenMote</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_GreenMote</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -859,7 +859,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_DiveRipple</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <texPath>QingEffects/Waves/QING_DiveRipple</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.52, 0.42, 0.86, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -876,11 +876,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_StarDust</defName>
     <graphicData>
-      <texPath>QingEffects/QING_StarDust</texPath>
+      <texPath>QingEffects/Particles/QING_StarDust</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_StarDust</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_StarDust</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -898,7 +898,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_SightRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_SightRing</texPath>
+      <texPath>QingEffects/Rings/QING_SightRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.40, 0.74, 0.86, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -916,7 +916,7 @@
     <defName>QING_Fleck_EyeSigil</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_EyeSigil</texPath>
+      <texPath>QingEffects/Symbols/QING_EyeSigil</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.10,1.10</drawSize>
@@ -929,7 +929,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_EyeGlow</defName>
     <graphicData>
-      <texPath>QingEffects/QING_EyeSigil</texPath>
+      <texPath>QingEffects/Symbols/QING_EyeSigil</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>0.75,0.75</drawSize>
@@ -948,7 +948,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_CalmRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CalmRing</texPath>
+      <texPath>QingEffects/Rings/QING_CalmRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.55, 0.68, 0.82, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -964,11 +964,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_CalmBead</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CalmBead</texPath>
+      <texPath>QingEffects/Particles/QING_CalmBead</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_CalmBead</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_CalmBead</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -987,7 +987,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_PortalRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalRing</texPath>
+      <texPath>QingEffects/Rings/QING_PortalRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>2.4,2.4</drawSize>
@@ -1003,7 +1003,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_PortalSwirl</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalSwirl</texPath>
+      <texPath>QingEffects/Special/QING_PortalSwirl</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>1.6,1.6</drawSize>
@@ -1020,7 +1020,7 @@
     <defName>QING_Fleck_SacrificeHeart</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_SacrificeHeart</texPath>
+      <texPath>QingEffects/Symbols/QING_SacrificeHeart</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.75,0.75</drawSize>
@@ -1035,7 +1035,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_SacrificeRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_SacrificeRing</texPath>
+      <texPath>QingEffects/Rings/QING_SacrificeRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.78, 0.42, 0.44, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1051,7 +1051,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ClockRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ClockRing</texPath>
+      <texPath>QingEffects/Rings/QING_ClockRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.85, 0.74, 0.42, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1067,11 +1067,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_TimeShard</defName>
     <graphicData>
-      <texPath>QingEffects/QING_TimeShard</texPath>
+      <texPath>QingEffects/Particles/QING_TimeShard</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_TimeShard</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_TimeShard</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -1089,7 +1089,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_PawRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PawRing</texPath>
+      <texPath>QingEffects/Rings/QING_PawRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.52, 0.74, 0.46, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1105,7 +1105,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_WildRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_WildRing</texPath>
+      <texPath>QingEffects/Rings/QING_WildRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulseLow</shaderType>
       <shaderParameters>
@@ -1129,7 +1129,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_DataGrid</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DataGrid</texPath>
+      <texPath>QingEffects/Special/QING_DataGrid</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>2.2,2.2</drawSize>
@@ -1145,11 +1145,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_DataBit</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DataBit</texPath>
+      <texPath>QingEffects/Particles/QING_DataBit</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_DataBit</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_DataBit</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -1168,7 +1168,7 @@
     <defName>QING_Fleck_BloodDrop</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_BloodDrop</texPath>
+      <texPath>QingEffects/Particles/QING_BloodDrop</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.45,0.45</drawSize>
@@ -1183,7 +1183,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_BloodRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_BloodRing</texPath>
+      <texPath>QingEffects/Rings/QING_BloodRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -1203,7 +1203,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_PainCrack</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PainCrack</texPath>
+      <texPath>QingEffects/Special/QING_PainCrack</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -1222,7 +1222,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_PainRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PainRing</texPath>
+      <texPath>QingEffects/Rings/QING_PainRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -1242,7 +1242,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_MindRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_MindRing</texPath>
+      <texPath>QingEffects/Rings/QING_MindRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <color>(0.80, 0.70, 0.95, 1)</color>
@@ -1258,11 +1258,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_MindCalm</defName>
     <graphicData>
-      <texPath>QingEffects/QING_MindCalm</texPath>
+      <texPath>QingEffects/Symbols/QING_MindCalm</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_MindCalm</_ExtraTex>
+        <_ExtraTex>/QingEffects/Symbols/QING_MindCalm</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -1282,7 +1282,7 @@
     <defName>QING_Fleck_Sprout</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Sprout</texPath>
+      <texPath>QingEffects/Symbols/QING_Sprout</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.55,0.55</drawSize>
@@ -1297,7 +1297,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_DecayRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DecayRing</texPath>
+      <texPath>QingEffects/Rings/QING_DecayRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.62, 0.55, 0.40, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1314,7 +1314,7 @@
     <defName>QING_Fleck_Crosshair</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Crosshair</texPath>
+      <texPath>QingEffects/Symbols/QING_Crosshair</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.70,0.70</drawSize>
@@ -1329,7 +1329,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_TargetRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_TargetRing</texPath>
+      <texPath>QingEffects/Rings/QING_TargetRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.88, 0.48, 0.38, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1346,7 +1346,7 @@
     <defName>QING_Fleck_Coin</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Coin</texPath>
+      <texPath>QingEffects/Symbols/QING_Coin</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.45,0.45</drawSize>
@@ -1361,7 +1361,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_CaravanRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_CaravanRing</texPath>
+      <texPath>QingEffects/Rings/QING_CaravanRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.85, 0.72, 0.40, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1378,7 +1378,7 @@
     <defName>QING_Fleck_Blade</defName>
     <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
     <graphicData>
-      <texPath>QingEffects/QING_Blade</texPath>
+      <texPath>QingEffects/Symbols/QING_Blade</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>0.85,0.85</drawSize>
@@ -1393,7 +1393,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_WarRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_WarRing</texPath>
+      <texPath>QingEffects/Rings/QING_WarRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.88, 0.40, 0.32, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1409,7 +1409,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_ScourgeRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ScourgeRing</texPath>
+      <texPath>QingEffects/Rings/QING_ScourgeRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.78, 0.32, 0.32, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1425,11 +1425,11 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_BloodSpark</defName>
     <graphicData>
-      <texPath>QingEffects/QING_BloodSpark</texPath>
+      <texPath>QingEffects/Particles/QING_BloodSpark</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteCircularSparks</shaderType>
       <shaderParameters>
-        <_ExtraTex>/QingEffects/QING_BloodSpark</_ExtraTex>
+        <_ExtraTex>/QingEffects/Particles/QING_BloodSpark</_ExtraTex>
         <_texScale>0.20</_texScale>
         <_texAScrollSpeed>-0.75</_texAScrollSpeed>
         <_texBScrollSpeed>1.25</_texBScrollSpeed>
@@ -1464,7 +1464,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_RecallSigilOuter</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalRing</texPath>
+      <texPath>QingEffects/Rings/QING_PortalRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>7.0,7.0</drawSize>
@@ -1479,7 +1479,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_RecallSigilMid</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <texPath>QingEffects/Waves/QING_DiveRipple</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>6.2,6.2</drawSize>
@@ -1494,7 +1494,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_RecallSigilInner</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalSwirl</texPath>
+      <texPath>QingEffects/Special/QING_PortalSwirl</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>3.4,3.4</drawSize>
@@ -1509,7 +1509,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_RecallCore</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalRing</texPath>
+      <texPath>QingEffects/Rings/QING_PortalRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.63, 0.63, 0.66, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1526,7 +1526,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_RecallRune</defName>
     <graphicData>
-      <texPath>QingEffects/QING_StarDust</texPath>
+      <texPath>QingEffects/Particles/QING_StarDust</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>0.32,0.32</drawSize>
@@ -1541,7 +1541,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_RecallCollapse</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalRing</texPath>
+      <texPath>QingEffects/Rings/QING_PortalRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -1561,7 +1561,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_RecallArrive</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalRing</texPath>
+      <texPath>QingEffects/Rings/QING_PortalRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <shaderType>MoteGlowPulse</shaderType>
       <shaderParameters>
@@ -1584,7 +1584,7 @@
   <FleckDef ParentName="FleckBase_Thrown">
     <defName>QING_Fleck_RecallAura</defName>
     <graphicData>
-      <texPath>QingEffects/QING_PortalSwirl</texPath>
+      <texPath>QingEffects/Special/QING_PortalSwirl</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <drawSize>1.7,1.7</drawSize>
@@ -1603,7 +1603,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_LightningRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_EMPWave</texPath>
+      <texPath>QingEffects/Waves/QING_EMPWave</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.72, 0.92, 1.0, 1.0)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1623,7 +1623,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_QuakeWave</defName>
     <graphicData>
-      <texPath>QingEffects/QING_QuakeWave</texPath>
+      <texPath>QingEffects/Waves/QING_QuakeWave</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>MoteGlow</shaderType>
       <color>(1.0, 0.95, 0.86, 1.0)</color>
@@ -1672,7 +1672,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_ShadowFigure</defName>
     <graphicData>
-      <texPath>QingEffects/QING_YWZ_ShadowFigure</texPath>
+      <texPath>QingEffects/Special/QING_YWZ_ShadowFigure</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <shaderType>Mote</shaderType>
       <drawSize>1.45</drawSize>
@@ -1687,7 +1687,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_ShadowFlicker</defName>
     <graphicData>
-      <texPath>QingEffects/QING_YWZ_ShadowFigure</texPath>
+      <texPath>QingEffects/Special/QING_YWZ_ShadowFigure</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.82, 0.68, 1, 0.85)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1703,7 +1703,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_ShadowRing</defName>
     <graphicData>
-      <texPath>QingEffects/QING_MirrorRing</texPath>
+      <texPath>QingEffects/Rings/QING_MirrorRing</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.55, 0.38, 0.95, 0.9)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1719,7 +1719,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_FieldAura</defName>
     <graphicData>
-      <texPath>QingEffects/QING_ShieldRing</texPath>
+      <texPath>QingEffects/Rings/QING_ShieldRing</texPath>
       <graphicClass>Graphic_FleckPulse</graphicClass>
       <color>(0.78, 0.60, 1, 1)</color>
       <shaderType>MoteGlowPulseLow</shaderType>
@@ -1739,7 +1739,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_FieldOrb</defName>
     <graphicData>
-      <texPath>QingEffects/QING_YWZ_HeartOrb</texPath>
+      <texPath>QingEffects/Special/QING_YWZ_HeartOrb</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(1, 0.94, 1, 1)</color>
       <shaderType>MoteGlow</shaderType>
@@ -1755,7 +1755,7 @@
   <FleckDef ParentName="FleckBase">
     <defName>QING_Fleck_YWZ_FieldHit</defName>
     <graphicData>
-      <texPath>QingEffects/QING_DiveRipple</texPath>
+      <texPath>QingEffects/Waves/QING_DiveRipple</texPath>
       <graphicClass>Graphic_Fleck</graphicClass>
       <color>(0.72, 0.56, 1, 0.95)</color>
       <shaderType>MoteGlow</shaderType>

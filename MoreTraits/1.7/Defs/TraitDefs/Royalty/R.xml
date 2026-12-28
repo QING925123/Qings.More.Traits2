@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>通灵</label>
-				<description>{PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n&lt;color=#00FF00&gt; - 获得：自然、虚空、病态、简约、火焰、艺术灵媒&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}能听见钢铁的叹息和草木的絮语，{PAWN_possessive}双手触碰过的物品都会残留灵能回响。在{PAWN_pronoun}眼中，连机械族的电路里都流淌着原始精魂——这种感知让{PAWN_nameDef}终日生活在常人无法理解的灵性风暴中。\n\n&lt;color=#00FF00&gt; - 解锁自然、病态、简约和火焰灵媒。\n - 解锁虚空灵媒（异象DLC）。\n - 艺术灵媒仍受角色童年背景限制。&lt;/color&gt;</description>
 				<allowedMeditationFocusTypes>
 					<!--冥想类型-->
 					<li>Natural</li>
@@ -139,7 +139,7 @@
 		<degreeDatas>
 			<li>
 				<label>完美谢幕</label>
-				<description>{PAWN_nameDef}这位昔日的贵族已决心彻底告别了头衔与特权。繁文缛节的礼仪让{PAWN_pronoun}顿悟：浮华终有尽时，唯有真才实学方能立足于世。只有卸下身份枷锁后，他的学习能力与适应力才能得到全面提升。\n\n&lt;color=#00FF00&gt; - 「降衔」全技能+2。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}曾是贵族，如今决心彻底告别头衔与特权。繁文缛节的礼仪让{PAWN_pronoun}顿悟：浮华终有尽时，唯有真才实学方能立足于世。只有卸下身份枷锁后，{PAWN_possessive}学习能力与适应力才能得到全面提升。\n\n&lt;color=#00FF00&gt; - 「降衔」全技能+2。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 		<modExtensions>

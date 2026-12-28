@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: {PAWN_nameDef}熟稔各种护盾发生器的构造。即便是哪些旧的护盾发生器在{PAWN_possessive}手中使用时也会比那些新人强得多。\n\n‹color=#00FF00› - “护盾能量倍率”仅适用于原版护盾以及本模组添加的特性护盾。‹/color› -->
+	<QING_JB.degreeDatas.0.description>{PAWN_nameDef} knows the workings of every kind of shield emitter inside and out. Even the oldest emitters hold out far better in {PAWN_possessive} hands than they ever do for a newcomer.\n\n&lt;color=#00FF00&gt; - “Shield energy factor” applies only to vanilla shields and to the trait shields added by this mod.&lt;/color&gt;</QING_JB.degreeDatas.0.description>
+	<!-- EN: 坚壁 -->
+	<QING_JB.degreeDatas.0.label>Bulwark</QING_JB.degreeDatas.0.label>
+	<QING_DHJ.degreeDatas.0.label>Blowhard</QING_DHJ.degreeDatas.0.label>
+	<QING_DHJ.degreeDatas.0.description>{PAWN_nameDef} can spin a hair-raising yarn out of the tiniest scar.\n\n&lt;color=#00FF00&gt;【Status】\n - Each body part with an old injury adds 5% social impact, up to 25%.\n - Having several body parts with old injuries improves mood.\n - Others’ opinion of the bearer −20.&lt;/color&gt;</QING_DHJ.degreeDatas.0.description>
+	<QING_RMZS.degreeDatas.0.label>Looks First</QING_RMZS.degreeDatas.0.label>
+	<QING_RMZS.degreeDatas.0.description>{PAWN_nameDef} checks the mirror several times a day. A single pimple can ruin the whole morning.\n\n&lt;color=#00FF00&gt; - Mood depends on the condition of the face.&lt;/color&gt;</QING_RMZS.degreeDatas.0.description>
+</LanguageData>

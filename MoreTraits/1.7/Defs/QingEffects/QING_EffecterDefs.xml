@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- 起手音与法阵。其余动作见 Abilities.xml，各阶段按实际前摇长度安排。 -->
+  <!-- 法阵与视觉效果。技能前摇音由 QING_AbilityAudio 调度，旧版纯声音 Effecter 保留供外部引用。 -->
 
   <EffecterDef>
     <defName>QING_Effecter_CrystalShieldWarmup</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>EnergyShield_Reset</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -25,10 +21,6 @@
     <defName>QING_Effecter_DivineGuidance</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_HolyGuidance_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_HolyRing</fleckDef>
@@ -42,10 +34,6 @@
   <EffecterDef>
     <defName>QING_Effecter_ObsessionWarmup</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Obsession_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -91,10 +79,6 @@
     <defName>QING_Effecter_GeneStrip</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_GeneStrip_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_GeneRing</fleckDef>
@@ -108,10 +92,6 @@
   <EffecterDef>
     <defName>QING_Effecter_Overclock</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Overclock_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -137,10 +117,6 @@
     <defName>QING_Effecter_Mirror</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_SelfClone_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_MirrorRing</fleckDef>
@@ -164,10 +140,6 @@
   <EffecterDef>
     <defName>QING_Effecter_SpiritWood</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_SpiritWood_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -202,10 +174,6 @@
   <EffecterDef>
     <defName>QING_Effecter_Calm</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Calm_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -261,10 +229,6 @@
     <defName>QING_Effecter_Digital</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Digital_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_DataGrid</fleckDef>
@@ -289,10 +253,6 @@
     <defName>QING_Effecter_PainGraft</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_PainGraft_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_PainRing</fleckDef>
@@ -316,10 +276,6 @@
   <EffecterDef>
     <defName>QING_Effecter_Decay</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Decay_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -355,10 +311,6 @@
     <defName>QING_Effecter_Caravan</defName>
     <children>
       <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_Caravan_Cast</soundDef>
-      </li>
-      <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
         <fleckDef>QING_Fleck_CaravanRing</fleckDef>
@@ -372,10 +324,6 @@
   <EffecterDef>
     <defName>QING_Effecter_BattleSpirit</defName>
     <children>
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>QING_BattleSpirit_Cast</soundDef>
-      </li>
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
         <initialDelayTicks>1</initialDelayTicks>
@@ -396,11 +344,6 @@
   <EffecterDef>
     <defName>QING_Effecter_LightningWarmup</defName>
     <children>
-      <!-- ~~~~ 0.0s 起手充能音 ~~~~ -->
-      <li>
-        <subEffecterClass>QING_Traits.SubEffecter_QingCastSound</subEffecterClass>
-        <soundDef>EnergyShield_Reset</soundDef>
-      </li>
       <!-- ~~~~ 0.0s 地面主雷环，持续呼吸到前摇结束 ~~~~ -->
       <li>
         <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>

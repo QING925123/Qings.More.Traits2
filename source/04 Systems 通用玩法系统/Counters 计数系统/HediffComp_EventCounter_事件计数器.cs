@@ -34,6 +34,8 @@ namespace QING_Traits
         /// 剩余计数
         /// </summary>
         private int remainingCount;
+        // 增减通知可能同步触发同一计数器。仅保护本次调用栈，无需写入存档。
+        private bool settling;
 
         /// <summary>
         /// 开始时间
@@ -272,6 +274,7 @@ namespace QING_Traits
             return Props.counterType switch
             {
                 CounterType.Damage => (string)"QING_EventCounter_Type_Damage".Translate(),
+                CounterType.RangedHostileKill => (string)"QING_EventCounter_Type_RangedHostileKill".Translate(),
                 CounterType.Kill => (string)"QING_EventCounter_Type_Kill".Translate(),
                 CounterType.Eat => (string)"QING_EventCounter_Type_Eat".Translate(),
                 CounterType.Sick => (string)"QING_EventCounter_Type_Sick".Translate(),
@@ -401,8 +404,12 @@ namespace QING_Traits
         /// <summary>
         /// 当事件触发时调用
         /// </summary>
-        public void OnEventTriggered(float value)
+        public void OnEventTriggered(float value) => AdvanceCounter(value, 1);
+
+        // 一次成果最多结算一次，达到阈值后沿用原有重试与奖励逻辑。
+        internal void AdvanceCounter(float value, int units)
         {
+            if (units <= 0) return;
             if (Pawn == null || Pawn.Dead)
                 return;
 
@@ -412,7 +419,14 @@ namespace QING_Traits
             if (Props.counterType == CounterType.Damage && value <= 0)
                 return;
 
-            remainingCount--;
+            if (settling) return;
+            // 0 是已达标但替换未完成。沿用原存档字段，只在下一次有效事件到达时重试。
+            if (remainingCount <= 0)
+            {
+                TriggerEffects();
+                return;
+            }
+            remainingCount = units >= remainingCount ? 0 : remainingCount - units;
 
             if (Props.showMessage && !Props.countMessageKey.NullOrEmpty())
             {
@@ -435,29 +449,34 @@ namespace QING_Traits
             if (Pawn?.health?.hediffSet == null || parent == null)
                 return;
 
-            // ===== 统一入口：所有奖励交给通用奖励执行器（traitHolder=organizer=Pawn，目标Self默认解析为自身） =====
+            var pawn = Pawn;
+            if (!pawn.health.hediffSet.hediffs.Contains(parent)) return;
+            settling = true;
             try
             {
-                if (Props.rewards != null && Props.rewards.Count > 0)
-                {
-                    QING_TraitRewardExecutor.ExecuteRewardListSimple(Props.rewards, Pawn);
-                }
+                if (!QING_TraitRewardExecutor.TryExecuteCounterRewards(Props, pawn)) return;
             }
             catch (Exception ex)
             {
                 LogUtil.Error($"[QING_EventCounter] 触发效果时出错: {ex}");
+                if (Props.rewards?.Any(r => r?.rewardType == TraitRewardType.TraitReplace) == true) return;
+            }
+            finally
+            {
+                settling = false;
             }
 
             if (Props.showMessage && !Props.removedMessageKey.NullOrEmpty())
             {
                 string counterLabel = GetCounterLabel();
-                string message = Props.removedMessageKey.Translate(Pawn.Named("PAWN"), counterLabel.Named("TYPE"), parent.Label.Named("HEDIFF"));
-                Messages.Message(message, Pawn, MessageTypeDefOf.NeutralEvent);
+                string message = Props.removedMessageKey.Translate(pawn.Named("PAWN"), counterLabel.Named("TYPE"), parent.Label.Named("HEDIFF"));
+                Messages.Message(message, pawn, MessageTypeDefOf.NeutralEvent);
             }
 
             if (Props.removeOnTrigger)
             {
-                Pawn.health.RemoveHediff(parent);
+                // 特性移除通知可能已清理其附带的计数器。
+                if (pawn.health.hediffSet.hediffs.Contains(parent)) pawn.health.RemoveHediff(parent);
             }
             else
             {

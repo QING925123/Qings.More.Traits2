@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_OverrangeReload.label>Rapid reload</QING_OverrangeReload.label>
+    <QING_OverrangeReload.description>Reload 30% faster for 5 seconds after killing an enemy with a ranged attack. Further ranged kills refresh the duration.</QING_OverrangeReload.description>
+    <QING_OverrangeTask.label>Beyond visual range · ranged kill</QING_OverrangeTask.label>
+    <QING_OverrangeTask.description>Kill an enemy with a ranged attack to gain rapid reload for 5 seconds. Repeatable.</QING_OverrangeTask.description>
+</LanguageData>

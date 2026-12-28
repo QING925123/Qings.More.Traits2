@@ -1,5 +1,21 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <QING_CLPT_Header_Ready>Upgradable skills: {0}</QING_CLPT_Header_Ready>
+  <QING_CLPT_Header_Available>Available XP</QING_CLPT_Header_Available>
+  <QING_CLPT_Header_Level>Equivalent level</QING_CLPT_Header_Level>
+  <QING_CLPT_Header_Explain>The level this pool could fund starting from level 0. The bar shows progress toward the next level.</QING_CLPT_Header_Explain>
+  <QING_CLPT_Header_Granted>Levels granted since reset</QING_CLPT_Header_Granted>
+  <QING_CLPT_Col_Skill>Skill</QING_CLPT_Col_Skill>
+  <QING_CLPT_Col_Level>Base level</QING_CLPT_Col_Level>
+  <QING_CLPT_Col_Granted>Granted</QING_CLPT_Col_Granted>
+  <QING_CLPT_Col_Cost>XP cost</QING_CLPT_Col_Cost>
+  <QING_CLPT_Row_Max>Max level</QING_CLPT_Row_Max>
+  <QING_CLPT_Row_Disabled>Disabled</QING_CLPT_Row_Disabled>
+  <QING_CLPT_Row_Short>{0} short</QING_CLPT_Row_Short>
+  <QING_CLPT_Row_Preview>Base level {0} → {1}. Remaining XP after upgrade: {2}</QING_CLPT_Row_Preview>
+  <QING_CLPT_Footer_Spent>Spent  {0} XP</QING_CLPT_Footer_Spent>
+  <QING_CLPT_Footer_Refund>Refund  {0} XP</QING_CLPT_Footer_Refund>
+
   <!-- ==================== Cross-Domain Insight (QING_CLPT trait / experience pool) ==================== -->
 
   <!-- Window title -->

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_SwiftStep_Invalid>请选择可抵达且无人占据的空地。</QING_SwiftStep_Invalid>
+    <QING_FireLane_Weapon>需要装备非爆炸性直射武器。</QING_FireLane_Weapon>
+    <QING_FireLane_Invalid>请在武器射程内选择封锁方向，并确保武器可用。</QING_FireLane_Invalid>
+    <QING_FishChorus_Invalid>请选择鱼群充足且未结冰的水面。</QING_FishChorus_Invalid>
+    <QING_FishChorus_Remaining>剩余时间：{0}</QING_FishChorus_Remaining>
+</LanguageData>

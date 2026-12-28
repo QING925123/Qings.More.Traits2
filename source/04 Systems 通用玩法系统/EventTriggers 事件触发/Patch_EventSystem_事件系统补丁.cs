@@ -128,10 +128,15 @@ namespace QING_Traits.PatchSystem.Event
     [QingPatchOwner("Event")]
     internal static class Patch_EventSystem_QuestEnd
     {
+        // 原版拒绝已经结束的任务，但 Postfix 仍会运行。只派发真正的首次结算。
+        [HarmonyPrefix]
+        public static void Prefix(Quest __instance, out bool __state) => __state = !__instance.Historical;
+
         [HarmonyPostfix]
-        public static void Postfix(Quest __instance, QuestEndOutcome outcome)
+        public static void Postfix(Quest __instance, QuestEndOutcome outcome, bool __state)
         {
-            EventSystemPatches.Quest_End_Postfix(__instance, outcome);
+            History.GameComponent_TraitHistory.Instance?.Quests.Changed(__instance);
+            if (__state && __instance.Historical) EventSystemPatches.Quest_End_Postfix(__instance, outcome);
         }
     }
 }

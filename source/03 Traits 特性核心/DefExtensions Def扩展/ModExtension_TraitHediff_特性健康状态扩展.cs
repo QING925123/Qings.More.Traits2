@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using QING_Traits.ConditionCheckers;
 using System.Linq;
 using Verse;
 using RimWorld;
@@ -34,6 +35,7 @@ namespace QING_Traits
     /// </summary>
     public class CheckerConfig
     {
+        internal bool MixedParameters;
         /// <summary>
         /// 检测器ID（对应 ConditionCheckerRegistry 中注册的 CheckerId）
         /// </summary>
@@ -333,6 +335,9 @@ namespace QING_Traits
         /// </summary>
         public List<string> conditionCheckers = [];
 
+        /// <summary>仅在查看特性说明时显示可量化的下限。默认关闭，读取进度不执行条件结算。</summary>
+        public bool showCheckerProgress;
+
         /// <summary>
         /// 条件检测器参数列表（支持向检测器传递自定义参数）
         /// 格式：key-value形式，如mode=inSpace, specificBiome=Orbit等
@@ -508,8 +513,10 @@ namespace QING_Traits
                     _resolvedConfigs.Add(new CheckerConfig
                     {
                         CheckerId = id,
-                        // 太空环境检测器的参数来自 checkerParameters，随 conditionCheckers 同步传递
-                        Parameters = id == "PawnSpaceHabitat" ? checkerParameters : null
+                        MixedParameters = conditionCheckers.Count > 1,
+                        Parameters = id == "PawnSpaceHabitat" || PawnBodyPartCheckerFactory.Handles(id)
+                            || CheckerParameterFactory.Handles(id)
+                            ? checkerParameters : null
                     });
                 }
             }

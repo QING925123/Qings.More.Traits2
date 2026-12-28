@@ -1,0 +1,70 @@
+<Defs>
+  <ThingDef ParentName="ShelfBase">
+    <defName>QING_SupplyCabinet</defName>
+    <label>备料柜</label>
+    <description>专门存放特性实验材料的高密度储柜。整柜可放置50堆物品，特性修饰数据和高级数据记录在柜内每堆可存500件。附近的特性修饰工作台和数据包封装机可获得15%工作速度加成，每台工作台最多使用一个备料柜。</description>
+    <thingClass>QING_Traits.Building_SupplyCabinet</thingClass>
+    <size>(1,2)</size>
+    <designationCategory>QING_TraitFacilities</designationCategory>
+    <stuffCategories Inherit="False" />
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <graphicData>
+      <texPath>Building/Multi/SupplyCabinet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>20</Mass>
+      <WorkToBuild>1800</WorkToBuild>
+    </statBases>
+    <researchPrerequisites Inherit="False"><li>QING_TraitTech_T2</li></researchPrerequisites>
+    <building>
+      <maxItemsInCell>25</maxItemsInCell>
+      <storageGroupTag>QING_SupplyCabinet</storageGroupTag>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>QING_TraitModificationData</li>
+            <li>QING_AdvancedDataLogging</li>
+            <li>QING_CharacteristicMedia</li>
+            <li>QING_TraitDataPack_B</li>
+            <li>QING_TraitDataPack_N</li>
+            <li>QING_TraitDataPack_R</li>
+            <li>QING_TraitDataPack_SR</li>
+            <li>QING_TraitDataPack_SSR</li>
+            <li>QING_TraitDataPack_UR</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Preferred</priority>
+        <filter>
+          <thingDefs>
+            <li>QING_TraitModificationData</li>
+            <li>QING_AdvancedDataLogging</li>
+            <li>QING_CharacteristicMedia</li>
+            <li>QING_TraitDataPack_B</li>
+            <li>QING_TraitDataPack_N</li>
+            <li>QING_TraitDataPack_R</li>
+            <li>QING_TraitDataPack_SR</li>
+            <li>QING_TraitDataPack_SSR</li>
+            <li>QING_TraitDataPack_UR</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets><WorkTableWorkSpeedFactor>0.15</WorkTableWorkSpeedFactor></statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+      </li>
+    </comps>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+  </ThingDef>
+</Defs>

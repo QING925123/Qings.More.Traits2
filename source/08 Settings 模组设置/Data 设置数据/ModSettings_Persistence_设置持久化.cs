@@ -1,16 +1,10 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
-using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>设置的读写与旧配置恢复。颜色和稀有度记录保留原嵌套类型和存档键。</summary>
     public partial class Qing_ModSettings
     {
         public override void ExposeData()
@@ -26,11 +20,23 @@ namespace QING_Traits
             Scribe_Values.Look(ref RaritySettingEnabled, "RaritySettingEnabled", true);
             Scribe_Values.Look(ref ShowTraitNotifications, "ShowTraitNotifications", true);
             Scribe_Values.Look(ref ShowLegendaryCraftNotifications, "ShowLegendaryCraftNotifications", true);
+            Scribe_Values.Look(ref ShowDataGeneratorNotifications, "ShowDataGeneratorNotifications", true);
             // 限伤系统设置序列化
+            Scribe_Values.Look(ref ShowPassiveFx, "ShowPassiveFx", true);
+            Scribe_Values.Look(ref ShowDeathFx, "ShowDeathFx", true);
+            Scribe_Values.Look(ref ShowActiveFx, "ShowActiveFx", true);
+            Scribe_Values.Look(ref ShowAllFx, "ShowAllFx", true);
+            Scribe_Values.Look(ref EnableSkillAudio, "EnableSkillAudio", true);
+            Scribe_Values.Look(ref SkillAudioVolume, "SkillAudioVolume", 100);
+            Scribe_Values.Look(ref SkillChargeVolume, "SkillChargeVolume", 80);
+            Scribe_Collections.Look(ref MutedSkillSounds, "MutedSkillSounds", LookMode.Value);
+            MutedSkillSounds ??= [];
+            Scribe_Collections.Look(ref VisualChoices, "VisualChoices", LookMode.Value, LookMode.Value);
+            VisualChoices ??= [];
             Scribe_Values.Look(ref ShowLimitDamageMote, "ShowLimitDamageMote", true);
             Scribe_Values.Look(ref RandomTraitSelection, "RandomTraitSelection", false);
             Scribe_Values.Look(ref DisableTraitPriceOffset, "DisableTraitPriceOffset", false);
-
+            
             // 年龄分段特性设置序列化
             // 注意：Scribe_Values.Look 的 defaultValue **只在存档里缺这个键时**才生效，
             // 因此它必须与字段初值保持一致，否则「新装玩家」和「从旧版本升级上来的玩家」
@@ -42,18 +48,17 @@ namespace QING_Traits
             Scribe_Values.Look(ref BabyTraitsMax, "BabyTraitsMax", 2);
             Scribe_Values.Look(ref ChildrenTraitsMin, "ChildrenTraitsMin", 1);
             Scribe_Values.Look(ref ChildrenTraitsMax, "ChildrenTraitsMax", 3);
-
+            
             // 特性概率系统序列化（缺键默认值须与字段初值 false 一致）
             Scribe_Values.Look(ref EnableTraitWeightSystem, "EnableTraitWeightSystem", false);
-
+            
             // 初始化概率字典如果为空
-            TraitProbabilities ??= [];
-            ChildrenTraitProbabilities ??= [];
-            BabyTraitProbabilities ??= [];
-
             Scribe_Collections.Look(ref TraitProbabilities, "TraitProbabilities", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref ChildrenTraitProbabilities, "ChildrenTraitProbabilities", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref BabyTraitProbabilities, "BabyTraitProbabilities", LookMode.Value, LookMode.Value);
+            TraitProbabilities ??= [];
+            ChildrenTraitProbabilities ??= [];
+            BabyTraitProbabilities ??= [];
 
             // 特性遗传设置序列化
             Scribe_Values.Look(ref TraitInheritanceEnabled, "TraitInheritanceEnabled", true);
@@ -65,6 +70,16 @@ namespace QING_Traits
             // UI显示设置序列化
             Scribe_Values.Look(ref ShowForcedPassions, "ShowForcedPassions", true);
             Scribe_Values.Look(ref ShowDisabledWorkTags, "ShowDisabledWorkTags", true);
+            Scribe_Values.Look(ref ShowTraitMarkers, "ShowTraitMarkers", true);
+            Scribe_Values.Look(ref MarkHostiles, "MarkHostiles", true);
+            Scribe_Values.Look(ref MarkPlayerPawns, "MarkPlayerPawns", false);
+            Scribe_Values.Look(ref MarkNeutrals, "MarkNeutrals", true);
+            Scribe_Values.Look(ref TraitMarkerSize, "TraitMarkerSize", 22);
+            TraitMarkerSize = System.Math.Clamp(TraitMarkerSize, 14, 36);
+            Scribe_Collections.Look(ref TraitMarkerOverrides, "TraitMarkerOverrides", LookMode.Value, LookMode.Value);
+            TraitMarkerOverrides ??= [];
+            Scribe_Collections.Look(ref MarkerRules, "TraitMarkerRules", LookMode.Deep);
+            MarkerRules ??= [];
             Scribe_Values.Look(ref ShowImmuneHediffs, "ShowImmuneHediffs", true);
             Scribe_Values.Look(ref ShowConflictingTraits, "ShowConflictingTraits", true);
             Scribe_Values.Look(ref ShowSkillForgetRate, "ShowSkillForgetRate", true);
@@ -137,6 +152,8 @@ namespace QING_Traits
             // 玩家自定义标签（最多 3 个）与手动打标记录
             Scribe_Collections.Look(ref CustomTraitTags, "CustomTraitTags", LookMode.Deep);
             CustomTraitTags ??= [];
+            Scribe_Collections.Look(ref EventTagSlots, "EventTagSlots", LookMode.Value, LookMode.Value);
+            EventTagSlots ??= [];
 
             Scribe_Collections.Look(ref TraitTagAssignments, "TraitTagAssignments", LookMode.Deep);
             TraitTagAssignments ??= [];

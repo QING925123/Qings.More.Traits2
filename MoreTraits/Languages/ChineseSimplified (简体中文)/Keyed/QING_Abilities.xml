@@ -57,6 +57,8 @@
 	<QING_TimeAcceleration_Mote>时间加速</QING_TimeAcceleration_Mote>
 	<QING_TimeAcceleration_Tooltip>清除目标所有技能的冷却时间\n处于冷却中的技能数: {0}</QING_TimeAcceleration_Tooltip>
 	<QING_TimeAcceleration_TooltipNoCooldown>目标没有处于冷却中的技能</QING_TimeAcceleration_TooltipNoCooldown>
+	<QING_TimeAcceleration_NoneEligible>没有可刷新的技能。时空加速不能刷新另一个时空加速。</QING_TimeAcceleration_NoneEligible>
+	<QING_TimeAcceleration_EligibleCount>可刷新技能数：{0}\n不包括时空加速。</QING_TimeAcceleration_EligibleCount>
 	
 	<!-- 召唤商队技能 -->
 	<QING_SummonCaravan_CasterDead>施法者已死亡</QING_SummonCaravan_CasterDead>
@@ -172,4 +174,22 @@
         <QING_AbilityHediff_Removed>{0} 使用了「{1}」，移除了「{2}」</QING_AbilityHediff_Removed>
         <!-- 通用：精神崩溃扩展触发成功（{0}=施法者 {1}=技能名 {2}=崩溃类型） -->
         <QING_AbilityMentalBreak_Triggered>{0} 使用了「{1}」，陷入了「{2}」崩溃！</QING_AbilityMentalBreak_Triggered>
+	<QING.WildernessPrayer.TargetNullError>荒野祈灵：未指定目标。</QING.WildernessPrayer.TargetNullError>
+	<QING.WildernessPrayer.WoundsHealed>荒野祈灵为{0}治疗了{1}处伤口。</QING.WildernessPrayer.WoundsHealed>
+	<QING.WildernessPrayer.NoCurableDiseases>{0}没有可治愈的疾病。</QING.WildernessPrayer.NoCurableDiseases>
+	<QING.WildernessPrayer.DiseaseCured>荒野祈灵治好了{0}的{1}。</QING.WildernessPrayer.DiseaseCured>
+	<QING.WildernessPrayer.ConditionDefNotFound>荒野祈灵：未找到环境状况定义「{0}」。</QING.WildernessPrayer.ConditionDefNotFound>
+	<QING.WildernessPrayer.ConditionTriggered>荒野祈灵引发了「{0}」，持续{1}天。</QING.WildernessPrayer.ConditionTriggered>
+	<QING_CrystalShield_AbilityTip>赋予{0}点晶化值。护盾不抵消伤害，耗尽时治愈非永久性伤口。</QING_CrystalShield_AbilityTip>
+	<QING_CrystalShield_Broken>晶化护盾破碎，非永久性伤口已愈合。</QING_CrystalShield_Broken>
+	<QING_CrystalShield_HealOnBreak>不抵消伤害。耗尽时治愈全部非永久性伤口。</QING_CrystalShield_HealOnBreak>
+	<QING_Mirror_Tooltip>创造一个镜影，复制的装备离身即消散。</QING_Mirror_Tooltip>
+	<QING_Mirror_Active>镜影尚未消散，无法再次分身。</QING_Mirror_Active>
+	<QING_SpiritDive_Active>仍有超主赐福，无法再次灵潜。</QING_SpiritDive_Active>
+	<QING_Prayer_NoTreatment>目标没有需要包扎的伤口或可治愈的疾病。</QING_Prayer_NoTreatment>
+	<QING_Prayer_NoEvent>当前地图没有可触发的环境事件。</QING_Prayer_NoEvent>
+	<QING_Prayer_Result>{0}为{1}施展荒野祈灵，引发{2}，持续{3}游戏小时。</QING_Prayer_Result>
+	<QING_GeneStrip_ConfirmRemoval>确定永久移除{0}的基因“{1}”吗？该基因赋予的特性也会随之移除。此操作无法撤销。</QING_GeneStrip_ConfirmRemoval>
+	<QING_PainGraft_NoCompatible>目标无法接收当前伤势。一天内失去的肢体需要目标拥有对应部位。</QING_PainGraft_NoCompatible>
+	<QING_PainGraft_Conditions>可转移未包扎的伤口，或一天内失去的肢体。目标须有对应部位，且实际失去该部位后，施术者才能恢复。</QING_PainGraft_Conditions>
 </LanguageData>

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -8,7 +7,6 @@ using Verse;
 namespace QING_Traits
 {
     using QING_Traits.TraitRaritySystem;
-
 
     /// <summary>处理面包屑、翻页、链接和页面内容缓存。</summary>
     public partial class Window_GlossaryBook
@@ -40,11 +38,13 @@ namespace QING_Traits
                 BookPage bp = breadcrumbs[i];
                 string label = GetBreadcrumbLabel(bp);
                 Vector2 size = Text.CalcSize(label);
-                Rect crumbRect = new(x, rect.y, size.x + 4f, rect.height);
+                if (x >= rect.xMax) break;
+                Rect crumbRect = new(x, rect.y, Math.Min(rect.xMax - x, size.x + 4f), rect.height);
 
                 // 末级（当前页）用正文色，前面各级用弱化色 —— 层级一眼可辨
                 GUI.color = i < breadcrumbs.Count - 1 ? QingBookTheme.TextMuted : QingBookTheme.TextBody;
-                Widgets.Label(crumbRect, label);
+                Widgets.Label(crumbRect, label.Truncate(crumbRect.width));
+                if (i < breadcrumbs.Count - 1 && Widgets.ButtonInvisible(crumbRect)) NavigateTo(bp.id);
                 x += size.x + 4f;
 
                 if (i < breadcrumbs.Count - 1)
@@ -82,6 +82,10 @@ namespace QING_Traits
             var next = BookContentDef.GetNextPage(currentPageId);
             float centerX = rect.x + rect.width / 2f;
 
+            if ((history.Count > 0 || query.Length > 0 || selected != null) &&
+                Widgets.ButtonText(new Rect(rect.x + 6f, btnY, 84f, btnHeight), Manual("Back")))
+                GoBack();
+
             // ── 上一页 / 首页 / 下一页 ──
             Rect prevRect = new(centerX - 178f, btnY, 120f, btnHeight);
             string prevLabel = Localize("QING_GlossaryBook_Prev");
@@ -99,7 +103,7 @@ namespace QING_Traits
 
             Rect homeRect = new(centerX - 48f, btnY, 96f, btnHeight);
             if (Widgets.ButtonText(homeRect, Localize("QING_GlossaryBook_Home")))
-                NavigateTo("ch1_author");
+                NavigateTo("home");
 
             Rect nextRect = new(centerX + 58f, btnY, 120f, btnHeight);
             string nextLabel = Localize("QING_GlossaryBook_Next");
@@ -181,6 +185,9 @@ namespace QING_Traits
                 return;
             }
 
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var link) ||
+                (link.Scheme != Uri.UriSchemeHttp && link.Scheme != Uri.UriSchemeHttps)) return;
+
             // 外部链接：沙箱/无浏览器环境下 OpenURL 可能抛异常，吞掉即可，
             // 别让它冒到 Window.InnerWindowOnGUI 的 catch 里去刷红字。
             try
@@ -194,24 +201,13 @@ namespace QING_Traits
             }
         }
 
-        private void NavigateTo(string pageId)
-        {
-            if (pageId == currentPageId) return;
-            if (BookContentDef.GetPage(pageId) == null) return;
-
-            currentPageId = pageId;
-            EnsurePageCached(pageId);
-            contentScrollTargetY = 0f;
-            contentSmoothScrollActive = true;
-        }
-
         private void EnsurePageCached(string pageId)
         {
             if (mdCache.ContainsKey(pageId)) return;
             var page = BookContentDef.GetPage(pageId);
             if (page == null) { mdCache[pageId] = null; return; }
 
-            if (page.IsSectionHeader)
+            if (page.IsSectionHeader && !page.IsDataPage)
             {
                 mdCache[pageId] = GenerateTocContent(page);
                 return;
@@ -222,7 +218,7 @@ namespace QING_Traits
                 return;
             }
 
-            string mdText = BookContentDef.LoadMdContent(pageId);
+            string mdText = bookIndex.TryGetValue(pageId, out var indexed) ? indexed : BookContentDef.LoadMdContent(pageId);
             mdCache[pageId] = mdText != null ? MarkdownRenderer.Parse(mdText) : null;
         }
 
@@ -236,9 +232,7 @@ namespace QING_Traits
             string md = $"# {chapter.DisplayLabel}\n\n**{"QING_GlossaryBook_ContainsFollowing".Translate()}**\n\n";
             foreach (var child in chapter.children)
             {
-                md += $"{(child.depth == 2 ? "  " : "")}- **{child.DisplayLabel}**\n";
-                foreach (var grandchild in child.children)
-                    md += $"    - {grandchild.DisplayLabel}\n";
+                md += $"[{child.DisplayLabel}]({child.id})\n\n";
             }
             return MarkdownRenderer.Parse(md);
         }
@@ -296,6 +290,7 @@ namespace QING_Traits
             int set = 0;
             foreach (var def in DefDatabase<TraitDef>.AllDefsListForReading)
             {
+                if (TraitAvailability.IsInternal(def)) continue;
                 total += def.degreeDatas.Count;
                 foreach (var dd in def.degreeDatas)
                 {

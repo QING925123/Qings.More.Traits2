@@ -23,11 +23,9 @@
 	<!-- EN: 护甲破穿 -->
 	<Hediff_Electronic_ArmorPenetration.label>Armour Breach</Hediff_Electronic_ArmorPenetration.label>
 	<!-- EN: 对机械体的电机施加强而有力的点子干扰，使其护甲受到某种“熔毁”效果，大幅降低移动速度 -->
-	<Hediff_Electronic_shackles.description>Applies powerful electronic interference to a mechanoid's motors, melting its armour and sharply reducing its movement speed.</Hediff_Electronic_shackles.description>
 	<!-- EN: 电子枷锁 -->
 	<Hediff_Electronic_shackles.label>Electronic Shackles</Hediff_Electronic_shackles.label>
 	<!-- EN: 被特殊能力锁定，护甲系统受到干扰，受到伤50%。 -->
-	<Hediff_FatalLock.description>Locked on by a special ability. The armour system is disrupted and takes 50% damage.</Hediff_FatalLock.description>
 	<!-- EN: 致命锁定 -->
 	<Hediff_FatalLock.label>Fatal Lock</Hediff_FatalLock.label>
 	<!-- EN: 殖民地中拥有一位好老师，让孩子们能够更快地从学习活动中获得成长。 -->
@@ -209,8 +207,4 @@
 	<!-- EN: 虚空唤灵 -->
 	<VoidCalling.label>Void Calling</VoidCalling.label>
 	<!-- ===== QING_Hediff_DKQH 癫狂契护 ===== -->
-	<!-- EN: 癫狂契护 -->
-	<QING_Hediff_DKQH.label>Frenzied Pact</QING_Hediff_DKQH.label>
-	<!-- EN: 霍拉克斯的契护包裹着宿主。在疯狂之中，刀剑与火焰反而难以真正伤及其身。 -->
-	<QING_Hediff_DKQH.description>Horax's pact wraps around its host. In madness, blade and flame struggle to truly wound them.</QING_Hediff_DKQH.description>
 </LanguageData>

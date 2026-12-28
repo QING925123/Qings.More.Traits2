@@ -28,6 +28,8 @@ namespace QING_Traits
     /// </summary>
     public class HediffComp_QING_SimpleHealing : HediffComp
     {
+        [ThreadStatic] private static HashSet<Hediff_Injury> tendingInjuries;
+
         /// <summary>
         /// 组件属性
         /// </summary>
@@ -133,13 +135,34 @@ namespace QING_Traits
 
             try
             {
-                int currentTick = Find.TickManager.TicksGame;
+                // Tended 及其补丁可能增删伤口。只处理本次通知开始时已有的伤口。
+                Pawn pawn = Pawn;
+                var hediffs = pawn.health?.hediffSet?.hediffs;
+                if (hediffs == null) return;
 
-                foreach (var hediff in Pawn.health.hediffSet.hediffs)
+                List<Hediff_Injury> pending = null;
+                foreach (var hediff in hediffs)
+                    if (hediff is Hediff_Injury injury && injury.ageTicks < 5)
+                        (pending ??= []).Add(injury);
+
+                if (pending == null) return;
+                foreach (var injury in pending)
                 {
-                    if (hediff.ageTicks < 5 && hediff is Hediff_Injury injury && injury.TendableNow(false))
+                    if (pawn.Dead || !pawn.Spawned) break;
+                    if (injury.ageTicks >= 5 || pawn.health?.hediffSet?.hediffs?.Contains(injury) != true)
+                        continue;
+
+                    // 嵌套伤害可护理新伤，但不能再次进入正在处理的同一伤口。
+                    var active = tendingInjuries ??= [];
+                    if (!active.Add(injury)) continue;
+                    try
                     {
-                        injury.Tended(Props.tendOnDamageQuality, Props.tendOnDamageQuality, 0);
+                        if (injury.TendableNow(false))
+                            injury.Tended(Props.tendOnDamageQuality, Props.tendOnDamageQuality, 0);
+                    }
+                    finally
+                    {
+                        active.Remove(injury);
                     }
                 }
             }

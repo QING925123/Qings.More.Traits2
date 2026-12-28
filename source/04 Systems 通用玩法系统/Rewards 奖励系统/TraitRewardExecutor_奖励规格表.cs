@@ -88,6 +88,7 @@ namespace QING_Traits
 
         /// <summary>奖励执行委托：统一收上下文，由 Handler 自己决定是否调用 GetTargets()。</summary>
         private delegate void RewardHandler(in RewardExecContext ctx);
+        private delegate bool CheckedRewardHandler(in RewardExecContext ctx);
 
         /// <summary>
         /// 单个奖励类型的规格：执行 + 是否要求目标 + 标签。
@@ -95,8 +96,9 @@ namespace QING_Traits
         /// </summary>
         private sealed class RewardSpec
         {
-            /// <summary>执行入口。</summary>
+            /// <summary>普通奖励用 Execute，需据结果决定是否通知的奖励用 TryExecute。二选一。</summary>
             public RewardHandler Execute;
+            public CheckedRewardHandler TryExecute;
             /// <summary>
             /// 为 true 时，target 配置为 None 会整条跳过（等价于旧 switch 里 12 处
             /// <c>if (reward.target == TraitRewardTarget.None) break;</c>）。
@@ -122,7 +124,7 @@ namespace QING_Traits
             [TraitRewardType.Hediff] = new RewardSpec { Execute = HandleHediff, RequiresTarget = true, Label = LabelHediff },
             [TraitRewardType.Mood] = new RewardSpec { Execute = HandleMood, RequiresTarget = true, Label = LabelMood },
             [TraitRewardType.SpawnItem] = new RewardSpec { Execute = HandleSpawnItem, Label = LabelSpawnItem },
-            [TraitRewardType.Incident] = new RewardSpec { Execute = HandleIncident, Label = LabelIncident },
+            [TraitRewardType.Incident] = new RewardSpec { TryExecute = HandleIncident, Label = LabelIncident },
             [TraitRewardType.DevelopmentPoints] = new RewardSpec { Execute = HandleDevelopmentPoints, Label = LabelDevelopmentPoints },
             [TraitRewardType.SkillBoost] = new RewardSpec { Execute = HandleSkillBoost, Label = LabelSkillBoost },
             [TraitRewardType.AnomalyResearch] = new RewardSpec { Execute = HandleAnomalyResearch, Label = LabelAnomalyResearch },
@@ -130,7 +132,7 @@ namespace QING_Traits
             [TraitRewardType.FactionGoodwill] = new RewardSpec { Execute = HandleFactionGoodwill, Label = LabelFactionGoodwill },
             [TraitRewardType.AbilityCooldownRefresh] = new RewardSpec { Execute = HandleAbilityCooldownRefresh, Label = LabelAbilityCooldownRefresh },
             [TraitRewardType.PsyfocusRestore] = new RewardSpec { Execute = HandlePsyfocusRestore, Label = LabelPsyfocusRestore },
-            [TraitRewardType.Custom] = new RewardSpec { Execute = HandleCustom, Label = LabelCustom },
+            [TraitRewardType.Custom] = new RewardSpec { TryExecute = HandleCustom, Label = LabelCustom },
             [TraitRewardType.HediffRemove] = new RewardSpec { Execute = HandleHediffRemove, RequiresTarget = true, Label = LabelHediffRemove },
             [TraitRewardType.Explosion] = new RewardSpec { Execute = HandleExplosion, Label = LabelExplosion },
             [TraitRewardType.AbilityGive] = new RewardSpec { Execute = HandleAbilityGive, RequiresTarget = true, Label = LabelAbilityGive },
@@ -141,6 +143,7 @@ namespace QING_Traits
             [TraitRewardType.Heal] = new RewardSpec { Execute = HandleHeal, RequiresTarget = true, Label = LabelHeal },
             [TraitRewardType.HemogenGain] = new RewardSpec { Execute = HandleHemogenGain, RequiresTarget = true, Label = LabelHemogenGain },
             [TraitRewardType.TraitGive] = new RewardSpec { Execute = HandleTraitGive, RequiresTarget = true, Label = LabelTraitGive },
+            [TraitRewardType.TraitReplace] = new RewardSpec { Execute = HandleTraitReplace, RequiresTarget = true, Label = LabelTraitReplace },
             [TraitRewardType.TraitRemove] = new RewardSpec { Execute = HandleTraitRemove, RequiresTarget = true, Label = LabelTraitRemove },
             // 随机特性 / 尸体复苏 / 死亡分裂：直接以 traitHolder 为唯一目标，不走 ResolveTargets。
             // 原因：主战场是「死亡时触发」，此刻 pawn 已 Dead，而目标解析层与 TraitGive 的执行守卫
@@ -185,7 +188,7 @@ namespace QING_Traits
         }
 
         /// <summary>触发事件。</summary>
-        private static void HandleIncident(in RewardExecContext ctx)
+        private static bool HandleIncident(in RewardExecContext ctx)
             => ExecuteIncidentReward(ctx.Reward, ctx.Map);
 
         /// <summary>文化发展点数。</summary>
@@ -217,7 +220,7 @@ namespace QING_Traits
             => ExecutePsyfocusRestoreReward(ctx.TraitHolder);
 
         /// <summary>自定义效果。</summary>
-        private static void HandleCustom(in RewardExecContext ctx)
+        private static bool HandleCustom(in RewardExecContext ctx)
             => ExecuteCustomReward(ctx.Reward, ctx.TraitHolder);
 
         /// <summary>移除状态。</summary>
@@ -474,6 +477,11 @@ namespace QING_Traits
                 ? (string)"QING_RewardLabel_TraitGive".Translate(traitLabel)
                 : (string)"QING_Unknown".Translate();
         }
+
+        private static string LabelTraitReplace(TraitRewardConfig reward)
+            => "QING_RewardLabel_TraitReplace".Translate(
+                GetTraitDisplayLabel(reward.sourceTraitDef, reward.sourceTraitDegree),
+                GetTraitDisplayLabel(reward.traitDef, reward.traitDegree)).ToString();
 
         /// <summary>移除特性。</summary>
         private static string LabelTraitRemove(TraitRewardConfig reward)

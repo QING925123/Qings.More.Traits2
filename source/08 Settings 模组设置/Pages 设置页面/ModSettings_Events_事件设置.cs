@@ -1,16 +1,13 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using QING_Traits.Utilities;
+using QING_Traits.EventSystem;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>绘制原版事件和模组事件列表，并处理自定义事件的标签选择。</summary>
     public partial class Qing_Mod
     {
         /// <summary>
@@ -117,7 +114,9 @@ namespace QING_Traits
             }
 
             // 整行悬停说明（2026-10：每个可选项都要有说明）
-            TooltipHandler.TipRegion(rowRect, "QING_Settings_Event_Tooltip".Translate());
+            float tagsHeight = EventTagHeight(eventDef);
+            TooltipHandler.TipRegion(new Rect(rowRect.x, rowRect.y, rowRect.width, rowRect.height - tagsHeight),
+                "QING_Settings_Event_Tooltip".Translate());
 
             // 事件启用开关（自绘胶囊，2026-10 统一控件层）
             Rect switchRect = new(rowRect.x, rowRect.y + 5f, QingUIControls.ToggleW, 30f);
@@ -135,11 +134,13 @@ namespace QING_Traits
             string displayLabel = !eventDef.label.NullOrEmpty() ? eventDef.label : eventDef.defName;
             Widgets.Label(labelRect, displayLabel);
 
-            // 事件描述（可选，自动换行，行高已由 GetQingEventRowHeight 动态计算）
+            if (tagsHeight > 0f)
+                DrawEventTags(eventDef, new Rect(labelRect.x, rowRect.y + rowRect.height - tagsHeight,
+                    labelRect.width, tagsHeight - 5f));
             if (!string.IsNullOrEmpty(eventDef.description))
             {
                 Rect descRect = new(rowRect.x + TaskLabelOffset, rowRect.y + 30f,
-                    rowRect.width - TaskLabelOffset - 5f, rowRect.height - 35f);
+                    rowRect.width - TaskLabelOffset - 5f, rowRect.height - 35f - tagsHeight);
                 using (QingUI.WithColor(Color.grey))
                 {
                     Widgets.Label(descRect, eventDef.description);
@@ -160,7 +161,62 @@ namespace QING_Traits
                 descHeight = Text.CalcHeight(eventDef.description, descWidth);
             }
             // 标题区 30 + 描述高度 + 底部留白 5，最小行高 50
-            return Mathf.Max(50f, 30f + descHeight + 5f);
+            return Mathf.Max(50f, 30f + descHeight + 5f) + EventTagHeight(eventDef);
+        }
+
+        private static float EventTagHeight(QING_EventDef def) =>
+            def.choiceTagRules is { Count: > 0 } && def.traitChoicesCount > 0 ? 34f : 0f;
+
+        private void DrawEventTags(QING_EventDef def, Rect rect)
+        {
+            string[] slots = Qing_EventTraitChoicesHelper.ResolveSlots(def, null);
+            bool dynamicTags = def.choiceTagRules.Any(r => !string.IsNullOrEmpty(r?.context));
+            float width = (rect.width - 90f) / slots.Length;
+            var overrides = Settings.EventTagSlots;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                string key = Qing_EventTraitChoicesHelper.SlotKey(def, i);
+                Rect button = new(rect.x + width * i, rect.y, width - 4f, rect.height);
+                bool custom = overrides.TryGetValue(key, out string saved) && !saved.NullOrEmpty()
+                    && TraitPool.TraitPoolRegistry.GetTagDef(saved) != null;
+                string label = !custom && dynamicTags ? "QING_EventTags_Auto".Translate().ToString()
+                    : TraitPool.TraitPoolUtility.GetTagLabel(slots[i]);
+                if (Mouse.IsOver(button))
+                {
+                    string tip = "QING_EventTags_Help".Translate(label).ToString();
+                    if (!custom && dynamicTags)
+                    {
+                        foreach (string context in def.choiceTagRules.Select(r => r?.context).Distinct())
+                        {
+                            string source = context switch
+                            {
+                                null or "" => "QING_EventTags_Other".Translate().ToString(),
+                                "MechCluster" => "QING_EventTags_Mech".Translate().ToString(),
+                                "InsectHive" => "QING_EventTags_Hive".Translate().ToString(),
+                                _ => DefDatabase<InspirationDef>.GetNamedSilentFail(context)?.label ?? context
+                            };
+                            string tag = Qing_EventTraitChoicesHelper.ResolveSlots(def, context)[i];
+                            tip += $"\n{source} → {TraitPool.TraitPoolUtility.GetTagLabel(tag)}";
+                        }
+                    }
+                    TooltipHandler.TipRegion(button, tip);
+                }
+                if (!Widgets.ButtonText(button, $"{i + 1} · {label}")) continue;
+                List<FloatMenuOption> options = [
+                    new FloatMenuOption("QING_EventTags_Default".Translate(), () => overrides.Remove(key))
+                ];
+                foreach (var tag in TraitPool.TraitPoolRegistry.GetAllTagsSorted())
+                {
+                    string name = tag.defName;
+                    if (TraitPool.TraitPoolUtility.IsPoolEnabled(TraitPool.TraitPoolUtility.MakeTagPoolKey(name)))
+                        options.Add(new FloatMenuOption(TraitPool.TraitPoolUtility.GetTagLabel(name), () => overrides[key] = name));
+                }
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+            if (Widgets.ButtonText(new Rect(rect.x + rect.width - 90f, rect.y, 90f, rect.height),
+                "QING_EventTags_Reset".Translate()))
+                for (int i = 0; i < slots.Length; i++)
+                    overrides.Remove(Qing_EventTraitChoicesHelper.SlotKey(def, i));
         }
 
         /// <summary>

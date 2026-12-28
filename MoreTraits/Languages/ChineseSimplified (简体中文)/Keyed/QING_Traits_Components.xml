@@ -6,7 +6,6 @@
 	<QING_Bloodforge_Progress>血淬锻造进度: {0}/{1}</QING_Bloodforge_Progress>
 	<QING_Bloodforge_NoWeapon>{0}没有装备主武器</QING_Bloodforge_NoWeapon>
 	<QING_Bloodforge_CannotImprove>{0}无法提升品质</QING_Bloodforge_CannotImprove>
-	<QING_Placeholder_PawnNameDef>未知角色</QING_Placeholder_PawnNameDef>
 	<QING_Bloodforge_MaxQuality>{0}已经达到最高品质({1})</QING_Bloodforge_MaxQuality>
 	<QING_Bloodforge_Success>{0}的{1}因血淬品质提升至{2}！</QING_Bloodforge_Success>
 	

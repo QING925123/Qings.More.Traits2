@@ -16,27 +16,27 @@
 	<LoneWolfSocial.stages.1.label>Hating the Crowd</LoneWolfSocial.stages.1.label>
 	<!-- EN: （“{0}”距离“{1}”小于5格）
 				{1} 能闻到 {0} 的气息...就在触手可及的地方呢... {0} 哪里也不许去哦，永远永远都要在一起...如果 {0} 敢逃的话， {1} 会把 {0} 锁起来的哦？开玩笑的...大概吧~ -->
-	<QING_BJ_ObsessionProximity.stages.0.description>("{0}" is less than 5 tiles from "{1}")\n        {1} can smell {0}... so close, just within reach... {0} is not allowed to go anywhere, we will be together forever and ever... if {0} dares to run away, {1} will lock {0} up, okay? Just kidding... probably~</QING_BJ_ObsessionProximity.stages.0.description>
+	<QING_BJ_ObsessionProximity.stages.0.description>("{0}" is less than 5 cells from "{1}")\n        {1} can smell {0}... so close, just within reach... {0} is not allowed to go anywhere, we will be together forever and ever... if {0} dares to run away, {1} will lock {0} up, okay? Just kidding... probably~</QING_BJ_ObsessionProximity.stages.0.description>
 	<!-- EN: 你是我的 -->
 	<QING_BJ_ObsessionProximity.stages.0.label>You Are Mine</QING_BJ_ObsessionProximity.stages.0.label>
 	<!-- EN: （“{0}”距离“{1}”大于6小于15格）
 				{1} 的视线从未离开过 {0} 呢...即使隔着一段距离， {0} 的一举一动都逃不过 {1} 的眼睛...真可爱，真可爱啊...啊， {0} 刚才是不是看了别人一眼？不可以哦， {1} 会伤心的... -->
-	<QING_BJ_ObsessionProximity.stages.1.description>("{0}" is more than 6 and less than 15 tiles from "{1}")\n        {1}'s gaze has never left {0}... even at a distance, {0}'s every move cannot escape {1}'s eyes... so cute, so cute... ah, did {0} just glance at someone else? That is not allowed, {1} will be sad...</QING_BJ_ObsessionProximity.stages.1.description>
+	<QING_BJ_ObsessionProximity.stages.1.description>("{0}" is more than 6 and less than 15 cells from "{1}")\n        {1}'s gaze has never left {0}... even at a distance, {0}'s every move cannot escape {1}'s eyes... so cute, so cute... ah, did {0} just glance at someone else? That is not allowed, {1} will be sad...</QING_BJ_ObsessionProximity.stages.1.description>
 	<!-- EN: 在看着你哦 -->
 	<QING_BJ_ObsessionProximity.stages.1.label>Watching You</QING_BJ_ObsessionProximity.stages.1.label>
 	<!-- EN: （“{0}”距离“{1}”大于16小于30格）
 				{0} 为什么走那么远...是在躲着 {1} 吗？还是说...有其他人吸引了 {0} 的注意？不可以哦，绝对不可以... {1} 会把那个人处理掉的，所以 {0} 回来好不好？ {1} 会很乖的... -->
-	<QING_BJ_ObsessionProximity.stages.2.description>("{0}" is more than 16 and less than 30 tiles from "{1}")\n        Why is {0} going so far... hiding from {1}? Or... has someone else caught {0}'s attention? That is not allowed, absolutely not... {1} will deal with that person, so will {0} come back? {1} will be good...</QING_BJ_ObsessionProximity.stages.2.description>
+	<QING_BJ_ObsessionProximity.stages.2.description>("{0}" is more than 16 and less than 30 cells from "{1}")\n        Why is {0} going so far... hiding from {1}? Or... has someone else caught {0}'s attention? That is not allowed, absolutely not... {1} will deal with that person, so will {0} come back? {1} will be good...</QING_BJ_ObsessionProximity.stages.2.description>
 	<!-- EN: 是不是想逃？ -->
 	<QING_BJ_ObsessionProximity.stages.2.label>Trying to Escape?</QING_BJ_ObsessionProximity.stages.2.label>
 	<!-- EN: （“{0}”距离“{1}”大于30格）
 				不对...不对不对不对...这个距离不对... {0} 应该待在 {1} 身边才对... {0} 是不是不要 {1} 了？ {1} 会坏掉的...真的会坏掉的...啊，不如把 {0} 的脚踝锁起来吧？这样 {0} 就永远走不远了呢~ -->
-	<QING_BJ_ObsessionProximity.stages.3.description>("{0}" is more than 30 tiles from "{1}")\n        No... no no no... this distance is wrong... {0} should be at {1}'s side... has {0} abandoned {1}? {1} will break... truly break... ah, maybe {1} should chain {0}'s ankles? Then {0} could never walk far~</QING_BJ_ObsessionProximity.stages.3.description>
+	<QING_BJ_ObsessionProximity.stages.3.description>("{0}" is more than 30 cells from "{1}")\n        No... no no no... this distance is wrong... {0} should be at {1}'s side... has {0} abandoned {1}? {1} will break... truly break... ah, maybe I should chain {0}'s ankles? Then {0} could never walk far~</QING_BJ_ObsessionProximity.stages.3.description>
 	<!-- EN: 回来...求你了 -->
 	<QING_BJ_ObsessionProximity.stages.3.label>Come Back... Please</QING_BJ_ObsessionProximity.stages.3.label>
 	<!-- EN: （“{0}”不在地图上）
 				{0} ... {0} ... {0} ！！为什么不在？为什么抛下 {1} 一个人？！好痛苦...好空虚...心脏要坏掉了... {1} 要去把 {0} 找回来，无论用什么方法，无论要毁灭什么...啊，找到 {0} 之后，是不是该打造一个只属于 {1} 和 {0} 的房间呢？永远都不用出来的那种~ -->
-	<QING_BJ_ObsessionProximity.stages.4.description>("{0}" is not on the map)\n        {0}... {0}... {0}!! Why are you not here? Why leave {1} alone?! It hurts... so empty... my heart is breaking... {1} will go and find {0}, by any method, destroying anything... ah, once {0} is found, should {1} build a room that belongs only to {1} and {0}? The kind one never has to leave~</QING_BJ_ObsessionProximity.stages.4.description>
+	<QING_BJ_ObsessionProximity.stages.4.description>("{0}" is not on the map)\n        {0}... {0}... {0}!! Why are you not here? Why leave {1} alone?! It hurts... so empty... my heart is breaking... {1} will go and find {0}, by any method, destroying anything... ah, once {0} is found, should I build a room that belongs only to {1} and {0}? The kind one never has to leave~</QING_BJ_ObsessionProximity.stages.4.description>
 	<!-- EN: 为什么要离开我 -->
 	<QING_BJ_ObsessionProximity.stages.4.label>Why Leave Me</QING_BJ_ObsessionProximity.stages.4.label>
 	<!-- EN: 不穿衣服的感觉真好……无拘无束，回归自然。这才是人类最本真的状态嘛。 -->

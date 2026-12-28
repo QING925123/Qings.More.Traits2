@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_PrisonFortress_SR</defName>
+    <label>基础军事监狱</label>
+    <description>花岗岩围墙内的军事监狱，由守军、自动机枪和钢制尖刺陷阱保护。</description>
+    <arrivedLetter>侦察报告显示，囚犯被关押在堡垒中央。正门附近埋有陷阱，四角部署了自动机枪。东北侧的发电室为机枪供电。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_PrisonFortress_SR</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 独立囚犯部件保留原版任务角色，避免触发旧的随机监狱生成步骤。 -->
+  <SitePartDef>
+    <defName>QING_Site_Prisoner_SR</defName>
+    <label>中心监狱</label>
+    <description>囚犯被关押在堡垒正中的双层牢房里。</description>
+    <workerClass>SitePartWorker_PrisonerWillingToJoin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Prisoner</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>6</forceExitAndRemoveMapCountdownDurationDays>
+    <requiresFaction>true</requiresFaction>
+    <increasesPopulation>true</increasesPopulation>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>QING_Site_Prisoner_SR</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonGround_SR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_SR</linkWithSite>
+    <order>190</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonGround">
+      <prefab>QING_PrisonFortress_SR</prefab>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFortress_SR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_SR</linkWithSite>
+    <order>400</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonFortress_SR">
+      <prefab>QING_PrisonFortress_SR</prefab>
+      <prisonerPart>QING_Site_Prisoner_SR</prisonerPart>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFog_SR</defName>
+    <linkWithSite>QING_Site_Prisoner_SR</linkWithSite>
+    <order>1501</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonerFog" />
+  </GenStepDef>
+
+  <!-- SSR 守军独占任务预算，固定防御来自蓝图。 -->
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_PrisonFortress_SSR</defName>
+    <label>重型军事要塞</label>
+    <description>双层花岗岩外墙包围着内城。四角碉堡配备自动加农炮和机枪，南侧瓮城设有尖刺陷阱。</description>
+    <arrivedLetter>囚犯被关在内城中央。四角碉堡的加农炮射程很远，靠近时仍需提防机枪。西北和东北的发电室分别为各自一侧供电。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_PrisonFortress_SSR</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 独立囚犯部件保留原版任务角色，避免触发旧的随机监狱生成步骤。 -->
+  <SitePartDef>
+    <defName>QING_Site_Prisoner_SSR</defName>
+    <label>中心监狱</label>
+    <description>囚犯被关押在堡垒正中的双层牢房里。</description>
+    <workerClass>SitePartWorker_PrisonerWillingToJoin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Prisoner</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>6</forceExitAndRemoveMapCountdownDurationDays>
+    <requiresFaction>true</requiresFaction>
+    <increasesPopulation>true</increasesPopulation>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>QING_Site_Prisoner_SSR</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonGround_SSR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_SSR</linkWithSite>
+    <order>190</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonGround">
+      <prefab>QING_PrisonFortress_SSR</prefab>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFortress_SSR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_SSR</linkWithSite>
+    <order>400</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonFortress_SSR">
+      <prefab>QING_PrisonFortress_SSR</prefab>
+      <prisonerPart>QING_Site_Prisoner_SSR</prisonerPart>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFog_SSR</defName>
+    <linkWithSite>QING_Site_Prisoner_SSR</linkWithSite>
+    <order>1501</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonerFog" />
+  </GenStepDef>
+
+  <!-- UR 最高戒备监狱 -->
+  <SitePartDef ParentName="Outpost">
+    <defName>QING_Site_PrisonFortress_UR</defName>
+    <label>最高戒备监狱</label>
+    <description>三层花岗岩外墙包围着戒备森严的监狱。四区各有独立发电室、兵营和重型炮位。</description>
+    <arrivedLetter>囚犯被关在要塞正中的塑钢牢房。两翼有铀弹炮塔，南北两侧有自动加农炮。四个区域各自供电，击毁一座发电机只能切断对应区域的电力。</arrivedLetter>
+    <tags Inherit="False">
+      <li>QING_Site_PrisonFortress_UR</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 独立囚犯部件保留原版任务角色，避免触发旧的随机监狱生成步骤。 -->
+  <SitePartDef>
+    <defName>QING_Site_Prisoner_UR</defName>
+    <label>中心监狱</label>
+    <description>囚犯被关押在堡垒正中的三层塑钢牢房里。</description>
+    <workerClass>SitePartWorker_PrisonerWillingToJoin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Prisoner</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>6</forceExitAndRemoveMapCountdownDurationDays>
+    <requiresFaction>true</requiresFaction>
+    <increasesPopulation>true</increasesPopulation>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>QING_Site_Prisoner_UR</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonGround_UR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_UR</linkWithSite>
+    <order>190</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonGround">
+      <prefab>QING_PrisonFortress_UR</prefab>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFortress_UR</defName>
+    <linkWithSite>QING_Site_PrisonFortress_UR</linkWithSite>
+    <order>400</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonFortress_UR">
+      <prefab>QING_PrisonFortress_UR</prefab>
+      <prisonerPart>QING_Site_Prisoner_UR</prisonerPart>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>QING_GenStep_PrisonFog_UR</defName>
+    <linkWithSite>QING_Site_Prisoner_UR</linkWithSite>
+    <order>1501</order>
+    <genStep Class="QING_Traits.QING_GenStep_PrisonerFog" />
+  </GenStepDef>
+</Defs>

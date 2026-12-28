@@ -91,6 +91,16 @@ namespace QING_Traits
                 return false;
             }
 
+            if (!GetColonistsInRadius(target.Cell, caster.Map).Any())
+            {
+                if (throwMessages) Messages.Message("QING_MassRecall_NoTargets".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
+            if (!GetAvailableSpawnPositions(caster.Position, caster.Map).Any())
+            {
+                if (throwMessages) Messages.Message("QING_MassRecall_NoSpace".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
             return true;
         }
 
@@ -102,64 +112,51 @@ namespace QING_Traits
             base.Apply(target, dest);
 
             Pawn caster = this.parent.pawn;
-            if (caster == null || caster.Map == null || !target.Cell.InBounds(caster.Map))
+            if (caster?.Map == null || !target.Cell.InBounds(caster.Map))
+            {
+                parent.ResetCooldown();
                 return;
-
+            }
             Map map = caster.Map;
-
-            // 1. 获取目标区域内的所有殖民者
-            List<Pawn> colonistsToRecall = GetColonistsInRadius(target.Cell, map);
-
-            if (colonistsToRecall.Count == 0)
-            {
-                if (Props.showMessages && caster.IsColonistPlayerControlled)
-                {
-                    Messages.Message(
-                        "QING_MassRecall_NoTargets".Translate(),
-                        caster,
-                        MessageTypeDefOf.RejectInput
-                    );
-                }
-                return;
-            }
-
-            // 2. 获取施法者周围可用的传送位置
-            List<IntVec3> availablePositions = GetAvailableSpawnPositions(caster.Position, map);
-
-            if (availablePositions.Count == 0)
-            {
-                if (Props.showMessages && caster.IsColonistPlayerControlled)
-                {
-                    Messages.Message(
-                        "QING_MassRecall_NoSpace".Translate(),
-                        caster,
-                        MessageTypeDefOf.RejectInput
-                    );
-                }
-                return;
-            }
+            var colonistsToRecall = GetColonistsInRadius(target.Cell, map).ToList();
+            var availablePositions = GetAvailableSpawnPositions(caster.Position, map).ToList();
 
             // 3. 传送所有殖民者
             int recalledCount = 0;
             foreach (Pawn colonist in colonistsToRecall)
             {
-                if (availablePositions.Count == 0)
-                    break;
+                if (availablePositions.Count == 0) break;
+                if (colonist.Dead || !colonist.Spawned || colonist.Map != map) continue;
 
                 // 使用联机兼容的确定性随机选择，确保联机同步
-                IntVec3 spawnPos = MPSafeRandom.SelectFromList(availablePositions, parent.pawn, "RecallSpawnPos");
-                availablePositions.Remove(spawnPos);
+                IntVec3 spawnPos;
+                do
+                {
+                    spawnPos = MPSafeRandom.SelectFromList(availablePositions, parent.pawn, "RecallSpawnPos");
+                    availablePositions.Remove(spawnPos);
+                } while (spawnPos.GetFirstPawn(map) != null && availablePositions.Count > 0);
+                if (spawnPos.GetFirstPawn(map) != null) break;
 
                 QingCastCue.MarkAt(colonist, "QING_Fleck_Departure", 1f);
+                IntVec3 departure = colonist.Position;
                 TeleportPawn(colonist, spawnPos, map);
+                if (!colonist.Spawned || colonist.Position != spawnPos) continue;
                 recalledCount++;
+                AbilityFxLifecycle.ShowResult(parent, colonist, QingFxVisual.Recall, departure);
             }
 
-            if (recalledCount > 0)
-                Patch_Ability_FinishFx.Confirm(parent, caster);
+            if (recalledCount == 0)
+            {
+                parent.ResetCooldown();
+                if (Props.showMessages && caster.IsColonistPlayerControlled)
+                    Messages.Message((colonistsToRecall.Count == 0 ? "QING_MassRecall_NoTargets" :
+                        "QING_MassRecall_NoSpace").Translate(), caster, MessageTypeDefOf.RejectInput);
+                return;
+            }
+            Patch_Ability_FinishFx.Confirm(parent, caster);
 
             // 4. 显示成功消息
-            if (Props.showMessages && caster.IsColonistPlayerControlled && recalledCount > 0)
+            if (Props.showMessages && caster.IsColonistPlayerControlled)
             {
                 Messages.Message(
                     "QING_MassRecall_Success".Translate(
@@ -172,7 +169,7 @@ namespace QING_Traits
             }
 
             // 5. 添加施法者特效
-            if (recalledCount > 0 && caster.Spawned)
+            if (caster.Spawned)
             {
                 // 施法者脚下放一个大一档的落定环：所有被召回的人都是从他身边「掉出来」的。
                 // 原来这里是 5 次 ThrowLightningGlow（白闪电乱闪），与法阵审美不符且刺眼。
@@ -183,26 +180,21 @@ namespace QING_Traits
         /// <summary>
         /// 获取目标区域内的所有殖民者
         /// </summary>
-        private List<Pawn> GetColonistsInRadius(IntVec3 center, Map map)
+        private IEnumerable<Pawn> GetColonistsInRadius(IntVec3 center, Map map)
         {
-            return [.. map.mapPawns.AllPawnsSpawned
-                .Where(p => p != this.parent.pawn &&
-                       p.Position.DistanceTo(center) <= Props.recallRadius &&
-                       p.Faction == Faction.OfPlayer &&
-                       !p.Dead &&
-                       p.Spawned)];
+            foreach (var p in map.mapPawns.AllPawnsSpawned)
+                if (p != parent.pawn && p.Faction == Faction.OfPlayer && !p.Dead && p.Spawned &&
+                    p.Position.DistanceTo(center) <= Props.recallRadius) yield return p;
         }
 
         /// <summary>
         /// 获取施法者周围可用的传送位置
         /// </summary>
-        private List<IntVec3> GetAvailableSpawnPositions(IntVec3 center, Map map)
+        private IEnumerable<IntVec3> GetAvailableSpawnPositions(IntVec3 center, Map map)
         {
-            return [.. GenRadial.RadialCellsAround(center, Props.spawnRadius, false)
-                .Where(cell => cell.InBounds(map) &&
-                       !cell.Impassable(map) &&
-                       cell.WalkableBy(map, this.parent.pawn) &&
-                       !cell.Fogged(map))];
+            foreach (var cell in GenRadial.RadialCellsAround(center, Props.spawnRadius, false))
+                if (cell.InBounds(map) && !cell.Impassable(map) && cell.WalkableBy(map, parent.pawn) &&
+                    !cell.Fogged(map) && cell.GetFirstPawn(map) == null) yield return cell;
         }
 
         /// <summary>

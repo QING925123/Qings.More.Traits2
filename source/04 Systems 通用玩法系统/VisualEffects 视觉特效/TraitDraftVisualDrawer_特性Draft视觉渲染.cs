@@ -11,6 +11,16 @@ namespace QING_Traits
     {
         private readonly List<HediffComp_TraitDraftVisualEffect> active = [];
 
+        // 复用已有地图视觉组件作为时钟，避免为临时技能动画新增存档组件。
+        // 只有显式启用持续图形、中断或余韵的技能才创建队列。征召光圈仍独立按帧绘制。
+        internal AbilityFxLifecycle AbilityEffects { get; private set; }
+
+        internal AbilityFxLifecycle EnsureAbilityEffects() => AbilityEffects ??= new AbilityFxLifecycle(map);
+
+        public override void MapComponentTick() => AbilityEffects?.Tick();
+
+        public override void MapRemoved() => AbilityEffects = null;
+
         internal void Register(HediffComp_TraitDraftVisualEffect effect)
         {
             if (!active.Contains(effect)) active.Add(effect);
@@ -21,6 +31,7 @@ namespace QING_Traits
         public override void MapComponentUpdate()
         {
             base.MapComponentUpdate();
+            AbilityEffects?.Draw();
             if (active.Count == 0 || map != Find.CurrentMap) return;
 
             for (int i = active.Count - 1; i >= 0; i--)

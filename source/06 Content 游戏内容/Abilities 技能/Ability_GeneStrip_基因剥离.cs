@@ -189,7 +189,7 @@ namespace QING_Traits
             // 如果没有移除基因，清除技能冷却
             if (!this.geneRemoved && this.ability != null)
             {
-                this.ability.StartCooldown(0);
+                this.ability.ResetCooldown();
             }
         }
 
@@ -360,7 +360,9 @@ namespace QING_Traits
             // 执行移除（如果有）
             if (geneToRemove != null)
             {
-                RemoveGene(geneToRemove);
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "QING_GeneStrip_ConfirmRemoval".Translate(targetPawn.LabelShort, geneToRemove.LabelCap),
+                    () => RemoveGene(geneToRemove), destructive: true));
             }
         }
 
@@ -393,37 +395,28 @@ namespace QING_Traits
         /// </summary>
         private void RemoveGene(Gene gene)
         {
-            if (gene == null || this.targetPawn == null || this.targetPawn.genes == null)
+            if (geneRemoved || !IsOpen || gene == null || targetPawn?.genes == null ||
+                targetPawn.Dead || targetPawn.Destroyed || ability == null ||
+                targetPawn.abilities?.GetAbility(ability.def) != ability ||
+                !targetPawn.genes.GenesListForReading.Contains(gene))
                 return;
 
             string geneLabel = gene.LabelCap;
-            // 通过检查基因是否在Xenogenes列表中判断类型
-            bool wasXenogene = this.targetPawn.genes.Xenogenes.Contains(gene);
-
-            // 检查基因是否附带特性，如果有则一并移除
+            bool wasXenogene = targetPawn.genes.Xenogenes.Contains(gene);
+            // 原版按 sourceGene 清理并解除压制。按定义删除会误伤同名特性。
+            var traits = targetPawn.story?.traits.allTraits;
+            var granted = traits?.Where(t => t.sourceGene == gene).ToList();
+            targetPawn.genes.RemoveGene(gene);
+            if (targetPawn.genes.GenesListForReading.Contains(gene)) return;
             List<string> removedTraits = [];
-            if (gene.def.forcedTraits != null && gene.def.forcedTraits.Count > 0)
-            {
-                foreach (var traitData in gene.def.forcedTraits)
-                {
-                    if (traitData.def != null && this.targetPawn.story?.traits != null)
-                    {
-                        // 查找并移除对应的特性
-                        Trait trait = this.targetPawn.story.traits.GetTrait(traitData.def);
-                        if (trait != null)
-                        {
-                            removedTraits.Add(trait.LabelCap);
-                            this.targetPawn.story.traits.RemoveTrait(trait);
-                        }
-                    }
-                }
-            }
-
-            // 使用官方API移除基因
-            this.targetPawn.genes.RemoveGene(gene);
+            if (granted != null)
+                foreach (var trait in granted)
+                    if (!traits.Contains(trait) && !traits.Any(t => t.def == trait.def && !t.Suppressed))
+                        removedTraits.Add(trait.LabelCap);
 
             // 标记已移除基因
             this.geneRemoved = true;
+            AbilityAudio.Play(ability, targetPawn);
 
             // 显示消息
             if (this.props.showMessage)

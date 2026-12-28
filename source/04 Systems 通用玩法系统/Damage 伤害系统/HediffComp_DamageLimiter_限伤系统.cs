@@ -153,7 +153,7 @@ namespace QING_Traits
             get
             {
                 if (Props == null) return false;
-                if (Props.maxDamagePerHit <= 0f) return false;
+                if (Props.maxDamagePerHit <= 0f || TraitSilence.Suppresses(parent)) return false;
                 if (InBigCooldown) return false;
                 if (InPerTriggerCooldown) return false;
                 if (Props.totalCharges != -1 && remainingCharges <= 0) return false;
@@ -166,7 +166,7 @@ namespace QING_Traits
             get
             {
                 if (Props == null) return false;
-                if (Props.minDamagePerHit <= 0f) return false;
+                if (Props.minDamagePerHit <= 0f || TraitSilence.Suppresses(parent)) return false;
                 if (InBigCooldown) return false;
                 if (Props.separateChargesForMinLimit)
                 {
@@ -489,6 +489,7 @@ namespace QING_Traits
         private void InternalOnMaxLimited(float oldDmg, float newDmg, DamageInfo dinfo, float delta)
         {
             Pawn p = PawnOwner;
+            QingPassiveFxAPI.Play(parent.def.defName, p, dinfo.Instigator, remainingCharges, Props.totalCharges);
             // 1. 飘字
             if (Qing_Mod.Settings.ShowLimitDamageMote && Props.showMoteOnTrigger && p != null && p.Spawned)
             {
@@ -1011,6 +1012,7 @@ namespace QING_Traits
         private static int cacheEpoch;
 
         /// <summary>Pawn → 缓存条目（键为弱引用，Pawn 被回收后自动消失）</summary>
+        private static readonly object syncRoot = new();
         private static readonly ConditionalWeakTable<Pawn, CacheEntry> cache = new();
 
         /// <summary>
@@ -1022,7 +1024,10 @@ namespace QING_Traits
 
             public override string CacheName => "Qing_DamageLimiterCache";
 
-            public override int ItemCount => entryCount;
+            public override int ItemCount
+            {
+                get { lock (syncRoot) return entryCount; }
+            }
 
             /// <summary>作用域：GameState —— 缓存跟随角色的 hediff 集合，读档会换成新的 HediffSet</summary>
             public override CacheScope Scope => CacheScope.GameState;
@@ -1032,9 +1037,12 @@ namespace QING_Traits
 
             public override void Clear()
             {
-                cache.Clear();
-                cacheEpoch++;
-                entryCount = 0;
+                lock (syncRoot)
+                {
+                    cache.Clear();
+                    cacheEpoch++;
+                    entryCount = 0;
+                }
             }
 
             public override void Refresh()
@@ -1049,27 +1057,29 @@ namespace QING_Traits
         /// </summary>
         internal static List<HediffComp_DamageLimiter> GetLimiters(Pawn pawn)
         {
-            if (pawn?.health?.hediffSet == null)
-                return Empty;
-
-            HediffSet set = pawn.health.hediffSet;
-
-            if (cache.TryGetValue(pawn, out CacheEntry entry) && entry.IsStillValid(pawn, set))
+            lock (syncRoot)
             {
-                CacheManagerImpl.Instance.RecordHit();
-                return entry.Comps;
+                if (pawn?.health?.hediffSet == null)
+                    return Empty;
+
+                HediffSet set = pawn.health.hediffSet;
+
+                if (cache.TryGetValue(pawn, out CacheEntry entry) && entry.IsStillValid(pawn, set))
+                {
+                    CacheManagerImpl.Instance.RecordHit();
+                    return entry.Comps;
+                }
+
+                CacheManagerImpl.Instance.RecordMiss();
+                List<HediffComp_DamageLimiter> built = Build(set);
+
+                // 更新与失效、清空在同一把锁内，替换现有条目不增加计数。
+                cache.AddOrUpdate(pawn, new CacheEntry(set, built, cacheEpoch));
+                if (entry == null)
+                    entryCount++;
+
+                return built;
             }
-
-            CacheManagerImpl.Instance.RecordMiss();
-            List<HediffComp_DamageLimiter> built = Build(set);
-
-            // ConditionalWeakTable.Add 对已存在的键会抛异常，先 Remove 再 Add
-            if (cache.Remove(pawn))
-                entryCount--;
-            cache.Add(pawn, new CacheEntry(set, built, cacheEpoch));
-            entryCount++;
-
-            return built;
         }
 
         /// <summary>
@@ -1077,8 +1087,11 @@ namespace QING_Traits
         /// </summary>
         internal static void Invalidate(Pawn pawn)
         {
-            if (pawn != null && cache.Remove(pawn))
-                entryCount--;
+            lock (syncRoot)
+            {
+                if (pawn != null && cache.Remove(pawn))
+                    entryCount--;
+            }
         }
 
         /// <summary>

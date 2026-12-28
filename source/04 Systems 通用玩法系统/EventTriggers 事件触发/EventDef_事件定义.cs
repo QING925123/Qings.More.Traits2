@@ -5,6 +5,14 @@ using Verse;
 
 namespace QING_Traits.EventSystem
 {
+    public sealed class EventTagRule
+    {
+        public string tag;
+        public int count = 1;
+        // 非空时仅匹配指定灵感或战斗经历，匹配成功则替代整组默认规则。
+        public string context;
+    }
+
     /// <summary>
     /// 事件定义（QING_EventDef）
     ///
@@ -123,7 +131,7 @@ namespace QING_Traits.EventSystem
         public List<TraitDef> choiceTraitPool;
 
         /// <summary>
-        /// 【推荐】候选特性池 key（如 QING_Pool_QING / QING_Pool_All / QING_Pool_Tag:人格）。
+        /// 【推荐】候选特性池 key（如 QING_Pool_QING / QING_Pool_All / QING_Pool_Tag:QING_TraitTag_Personality）。
         /// </summary>
         /// <remarks>
         /// 填了就完全走特性池系统：Def 级筛选（前缀/标签/稀有度/commonality/黑名单）
@@ -132,6 +140,7 @@ namespace QING_Traits.EventSystem
         /// 留空则退回 choiceOnlyQINGTraits + choiceTraitPool 的旧逻辑。
         /// </remarks>
         public string choiceTraitPoolKey;
+        public List<EventTagRule> choiceTagRules;
 
         /// <summary>
         /// 走池时的 Pawn 适配闸门档位【默认 Full】。

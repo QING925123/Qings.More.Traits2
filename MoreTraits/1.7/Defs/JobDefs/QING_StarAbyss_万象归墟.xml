@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>QING_StarDevour</defName>
+    <driverClass>QING_Traits.JobDriver_StarDevour</driverClass>
+    <reportString>正在吞噬 TargetA。</reportString>
+  </JobDef>
+</Defs>

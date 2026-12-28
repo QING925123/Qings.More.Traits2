@@ -16,55 +16,62 @@ namespace QING_Traits
     /// 双模式：
     ///   1) 空载模式（抽取）：解析目标角色的全部特性模板（TraitDef + 等级，附带的技能加成/强制热情数据一并封存），
     ///      随后由效果组件将目标角色永久移除（非死亡、无尸体）。对玩家殖民者使用时需弹窗二次确认。
-    ///   2) 已装载模式（注入）：将枪内封存的全部特性注入新目标（与其它注入器一致地处理技能加成与强制热情），注入后道具销毁。
+    ///   2) 已装载模式（注入）：只结算成功项。未注入的模板继续封存，最后一项用完后销毁。
     ///
     /// 说明：基类 CompUsable 负责“使用”交互与 Gizmo，实际抽取/注入逻辑在 CompTargetEffect_MolecularReassemblyGun 中执行。
     /// </summary>
     public class CompMolecularReassemblyGun : CompUsable
     {
-        // ===================== 封存数据（需要存档序列化） =====================
+        /// <summary>每项独立封存，保留原名以便缺少第三方 Def 时能在再次启用后重试。</summary>
+        private sealed class Template : IExposable
+        {
+            internal string name;
+            internal int degree;
+            internal TraitSkillChanges rewards;
+            internal TraitDef Def => string.IsNullOrEmpty(name) ? null : DefDatabase<TraitDef>.GetNamedSilentFail(name);
 
-        /// <summary>封存的特性定义列表（与 storedTraitDegrees 一一对应）</summary>
-        private List<TraitDef> storedTraitDefs = new List<TraitDef>();
+            public Template() { }
 
-        /// <summary>封存的特性等级列表（与 storedTraitDefs 一一对应）</summary>
-        private List<int> storedTraitDegrees = new List<int>();
+            public void ExposeData()
+            {
+                Scribe_Values.Look(ref name, "defName");
+                Scribe_Values.Look(ref degree, "degree");
+                Scribe_Deep.Look(ref rewards, "rewards");
+            }
+        }
 
-        /// <summary>封存时累计的技能加成（同一技能被多条特性加成时求和）</summary>
-        private Dictionary<SkillDef, int> storedSkillGains = new Dictionary<SkillDef, int>();
-
-        /// <summary>封存时累计的强制热情技能列表（可能含重复，注入时逐条提升一级）</summary>
-        private List<SkillDef> storedForcedPassions = new List<SkillDef>();
-
-        // Scribe_Collections 序列化字典所需的临时容器（仅用于读档/存档，不参与业务逻辑）
-        private List<SkillDef> tmpSkillKeys = new List<SkillDef>();
-        private List<int> tmpSkillValues = new List<int>();
-
-        /// <summary>是否已封存特性（true=注入模式，false=抽取模式）</summary>
-        public bool IsLoaded => storedTraitDefs != null && storedTraitDefs.Count > 0;
-
-        /// <summary>已封存的特性数量</summary>
-        public int StoredCount => storedTraitDefs?.Count ?? 0;
-
-        // ===================== 存档 =====================
+        private List<Template> templates = [];
+        public bool IsLoaded => StoredCount > 0;
+        public int StoredCount => templates?.Count ?? 0;
 
         public override void PostExposeData()
         {
             base.PostExposeData();
-
-            // 特性定义 / 等级 / 技能加成 / 强制热情 全部序列化，保证读档不丢数据
-            Scribe_Collections.Look(ref storedTraitDefs, "storedTraitDefs", LookMode.Def);
-            Scribe_Collections.Look(ref storedTraitDegrees, "storedTraitDegrees", LookMode.Value);
-            Scribe_Collections.Look(ref storedSkillGains, "storedSkillGains", LookMode.Def, LookMode.Value, ref tmpSkillKeys, ref tmpSkillValues);
-            Scribe_Collections.Look(ref storedForcedPassions, "storedForcedPassions", LookMode.Def);
-
+            Scribe_Collections.Look(ref templates, "molecularTemplates", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.LoadingVars && templates == null)
+            {
+                // 旧版 Def 列表以 defName 保存。按字符串读取，缺失定义也不丢失名字和等级位置。
+                // 旧版整批加成无法拆分，首次使用按每项定义重建，绝不再次发放旧合计。
+                List<string> names = null;
+                List<int> degrees = null;
+                Scribe_Collections.Look(ref names, "storedTraitDefs", LookMode.Value);
+                Scribe_Collections.Look(ref degrees, "storedTraitDegrees", LookMode.Value);
+                templates = [];
+                for (int i = 0; i < (names?.Count ?? 0); i++)
+                    templates.Add(new Template { name = names[i], degree = i < (degrees?.Count ?? 0) ? degrees[i] : 0 });
+            }
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                // 防御性空值兜底
-                storedTraitDefs ??= new List<TraitDef>();
-                storedTraitDegrees ??= new List<int>();
-                storedSkillGains ??= new Dictionary<SkillDef, int>();
-                storedForcedPassions ??= new List<SkillDef>();
+                templates ??= [];
+                templates.RemoveAll(t => t == null);
+                foreach (var item in templates)
+                {
+                    var def = item.Def;
+                    if (TraitTransfer.Degree(def, item.degree) is { } data)
+                        item.rewards ??= TraitSkillChanges.From(def, data);
+                    else
+                        LogUtil.Warning($"[分子重组枪] 暂时无法解析模板 {item.name} ({item.degree})，已保留。");
+                }
             }
         }
 
@@ -130,112 +137,64 @@ namespace QING_Traits
             {
                 // 抽取模式：目标没有可抽取特性则拒绝
                 bool hasValidTrait = p.story?.traits?.allTraits != null
-                    && p.story.traits.allTraits.Any(t => !IsGeneTrait(p, t));
+                    && p.story.traits.allTraits.Any(t => CanExtract(p, t));
                 if (!hasValidTrait) return "QING_MolecularGun_NoTraits".Translate();
             }
 
+            else if (!templates.Any(t => TraitTransfer.CanGain(p, t.Def, t.degree)))
+            {
+                return "QING_MolecularGun_NoInjection".Translate();
+            }
             return true;
         }
 
         // ===================== 封存 / 注入 =====================
 
-        /// <summary>抽取阶段：把目标的有效特性及其技能加成/强制热情数据写入枪内</summary>
         public void StoreTraits(List<Trait> traits)
         {
-            ClearStoredData();
-
-            if (traits == null) return;
-
-            foreach (Trait trait in traits)
-            {
-                if (trait?.def == null) continue;
-
-                storedTraitDefs.Add(trait.def);
-                storedTraitDegrees.Add(trait.Degree);
-
-                // 累计技能加成（同技能求和）
-                var data = trait.CurrentData;
-                if (data?.skillGains != null)
+            var pending = new List<Template>();
+            if (traits != null)
+                foreach (var trait in traits)
                 {
-                    foreach (var gain in data.skillGains)
+                    if (trait?.def == null || TraitTransfer.Degree(trait.def, trait.Degree) is not { } data) continue;
+                    pending.Add(new Template
                     {
-                        if (gain.skill == null) continue;
-                        storedSkillGains.TryGetValue(gain.skill, out int current);
-                        storedSkillGains[gain.skill] = current + gain.amount;
-                    }
+                        name = trait.def.defName,
+                        degree = trait.Degree,
+                        rewards = TraitSkillChanges.From(trait.def, data)
+                    });
                 }
-
-                // 累计强制热情
-                if (trait.def.forcedPassions != null)
-                {
-                    storedForcedPassions.AddRange(trait.def.forcedPassions);
-                }
-            }
+            templates = pending;
         }
 
-        /// <summary>注入阶段：把枪内全部特性注入目标，并恢复技能加成与强制热情，返回成功注入的特性数量</summary>
+        /// <summary>按抽取顺序逐条重查冲突。写入成功后消费这一条，其余留给下个目标。</summary>
         public int InjectAll(Pawn targetPawn)
         {
-            if (targetPawn?.story?.traits == null) return 0;
-
+            if (targetPawn?.story?.traits == null || !IsLoaded) return 0;
             int injected = 0;
-
-            for (int i = 0; i < storedTraitDefs.Count; i++)
+            for (int i = 0; i < templates.Count;)
             {
-                TraitDef def = storedTraitDefs[i];
-                if (def == null) continue;
+                var item = templates[i];
+                var def = item.Def;
+                if (TraitTransfer.TryGain(targetPawn, def, item.degree) == null)
+                {
+                    i++;
+                    continue;
+                }
 
-                int degree = (storedTraitDegrees != null && i < storedTraitDegrees.Count) ? storedTraitDegrees[i] : 0;
-
-                // 冲突直接跳过：已拥有同名特性，或与目标现有特性互斥
-                if (targetPawn.story.traits.HasTrait(def)) continue;
-                if (def.conflictingTraits != null && def.conflictingTraits.Any(c => c != null && targetPawn.story.traits.HasTrait(c))) continue;
-
-                // 与其它注入器保持一致：GainTrait 不会自动应用技能加成，需在下方手工恢复
-                targetPawn.story.traits.GainTrait(new Trait(def, degree, false));
+                templates.RemoveAt(i);
                 injected++;
+                var rewards = item.rewards ?? TraitSkillChanges.From(def, TraitTransfer.Degree(def, item.degree));
+                rewards.Apply(targetPawn);
             }
-
-            // 恢复技能加成
-            if (storedSkillGains != null && storedSkillGains.Count > 0 && targetPawn.skills != null)
-            {
-                foreach (KeyValuePair<SkillDef, int> kvp in storedSkillGains)
-                {
-                    if (kvp.Key == null) continue;
-                    SkillRecord skill = targetPawn.skills.GetSkill(kvp.Key);
-                    if (skill != null)
-                    {
-                        skill.Level += kvp.Value;
-                        if (skill.Level < 0) skill.Level = 0;
-                    }
-                }
-            }
-
-            // 恢复强制热情（与其它注入器一致：只提升一级，因特性本身已自动应用一级）
-            if (storedForcedPassions != null && storedForcedPassions.Count > 0 && targetPawn.skills != null)
-            {
-                foreach (SkillDef skillDef in storedForcedPassions)
-                {
-                    if (skillDef == null) continue;
-                    SkillRecord skill = targetPawn.skills.GetSkill(skillDef);
-                    if (skill != null && skill.passion < Passion.Major)
-                    {
-                        skill.passion++;
-                    }
-                }
-            }
-
             return injected;
         }
 
-        /// <summary>清空封存数据</summary>
-        public void ClearStoredData()
-        {
-            storedTraitDefs = new List<TraitDef>();
-            storedTraitDegrees = new List<int>();
-            storedSkillGains = new Dictionary<SkillDef, int>();
-            storedForcedPassions = new List<SkillDef>();
-        }
+        public void ClearStoredData() => templates.Clear();
+
+        internal static bool CanExtract(Pawn pawn, Trait trait) =>
+            trait?.def != null && !TraitAvailability.IsInternal(trait.def) &&
+            trait.sourceGene == null && !IsGeneTrait(pawn, trait);
 
         // ===================== 基因特性判定 =====================
 
@@ -278,16 +237,12 @@ namespace QING_Traits
             StringBuilder sb = new StringBuilder();
             sb.Append("\n<b>").Append("QING_MolecularGun_InspectorTitle".Translate()).Append("</b>");
 
-            for (int i = 0; i < storedTraitDefs.Count; i++)
+            foreach (var item in templates)
             {
-                TraitDef def = storedTraitDefs[i];
-                if (def == null) continue;
-
-                int degree = (storedTraitDegrees != null && i < storedTraitDegrees.Count) ? storedTraitDegrees[i] : 0;
-                string traitLabel = def.DataAtDegree(degree)?.LabelCap ?? def.LabelCap;
-                sb.Append("\n- ").Append(traitLabel);
+                var data = TraitTransfer.Degree(item.Def, item.degree);
+                sb.Append("\n- ").Append(data != null ? data.LabelCap.ToString()
+                    : "QING_MolecularGun_Unresolved".Translate(item.name ?? "?", item.degree).ToString());
             }
-
             return sb.ToString();
         }
     }
@@ -307,7 +262,7 @@ namespace QING_Traits
     /// <summary>
     /// 分子重组枪 · 效果组件
     /// 空载：抽取目标全部特性写入枪内 → 永久移除目标（非死亡、无尸体）
-    /// 已装载：把枪内全部特性注入目标 → 清空并销毁道具
+    /// 已装载：保留冲突项，最后一条模板成功注入后销毁道具
     /// </summary>
     public class CompTargetEffect_MolecularReassemblyGun : CompTargetEffect
     {
@@ -315,10 +270,14 @@ namespace QING_Traits
 
         public override void DoEffectOn(Pawn user, Thing target)
         {
-            if (target is not Pawn targetPawn || targetPawn.story == null) return;
+            if (target is not Pawn targetPawn || targetPawn.story?.traits?.allTraits == null ||
+                targetPawn.Destroyed || !targetPawn.Spawned || user == null) return;
 
             CompMolecularReassemblyGun gun = Gun;
-            if (gun == null) return;
+            if (gun == null || parent.Destroyed) return;
+            // 作业排队期间道具状态可能变化，绝不能把原本的注入作业变成抽取。
+            string job = user.CurJob?.def?.defName;
+            if ((job == "QING_TraitInject" && !gun.IsLoaded) || (job == "QING_TraitExtract" && gun.IsLoaded)) return;
 
             // 使用特效：必须在移除角色之前播放（移除后锚点会脱离地图，导致 "spawn in a null map" 报错）
             if (this.props is CompProperties_TargetEffect_MolecularReassemblyGun props && props.moteDef != null
@@ -329,95 +288,68 @@ namespace QING_Traits
 
             if (!gun.IsLoaded)
             {
-                // ===================== 抽取模式 =====================
-                // 外交惩罚：对非玩家、非敌对、非囚犯的友方目标使用视为敌对行为（-60）
-                if (targetPawn.Faction != null && targetPawn.Faction != Faction.OfPlayer && !targetPawn.Faction.HostileTo(Faction.OfPlayer))
-                {
-                    if (!targetPawn.IsPrisonerOfColony)
-                    {
-                        targetPawn.Faction.TryAffectGoodwillWith(Faction.OfPlayer, -60, true, true, HistoryEventDefOf.UsedHarmfulItem, targetPawn);
-                    }
-                }
-
-                // 收集有效特性（排除基因特性）
-                List<Trait> validTraits = targetPawn.story.traits.allTraits
-                    .Where(t => !IsGeneTrait(targetPawn, t))
-                    .ToList();
-
-                if (validTraits.Count == 0)
+                var valid = targetPawn.story.traits.allTraits
+                    .Where(t => CompMolecularReassemblyGun.CanExtract(targetPawn, t)).ToList();
+                if (valid.Count == 0)
                 {
                     Messages.Message("QING_MolecularGun_NoTraits".Translate(), MessageTypeDefOf.RejectInput);
                     return;
                 }
 
-                // 先取名称（移除后对象引用虽在，但为避免边缘问题提前缓存）
                 string targetName = targetPawn.LabelShort;
-                int traitCount = validTraits.Count;
-
-                // 封存特性数据后永久移除目标角色
-                gun.StoreTraits(validTraits);
-                RemovePawnPermanently(targetPawn);
-
-                Messages.Message("QING_MolecularGun_ExtractSuccess".Translate(user.LabelShort, targetName, traitCount), MessageTypeDefOf.PositiveEvent);
+                var faction = targetPawn.Faction;
+                bool penalize = faction != null && faction != Faction.OfPlayer &&
+                    !faction.HostileTo(Faction.OfPlayer) && !targetPawn.IsPrisonerOfColony;
+                gun.StoreTraits(valid);
+                if (gun.StoredCount != valid.Count || !RemovePawnPermanently(targetPawn))
+                {
+                    gun.ClearStoredData();
+                    Messages.Message("QING_MolecularGun_ExtractFailed".Translate(), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+                if (penalize)
+                    faction.TryAffectGoodwillWith(Faction.OfPlayer, -60, true, true, HistoryEventDefOf.UsedHarmfulItem, targetPawn);
+                Messages.Message("QING_MolecularGun_ExtractSuccess".Translate(user.LabelShort, targetName, valid.Count), MessageTypeDefOf.PositiveEvent);
+                return;
             }
-            else
+
+            int count = gun.InjectAll(targetPawn);
+            if (count == 0)
             {
-                // ===================== 注入模式 =====================
-                int injectedCount = gun.InjectAll(targetPawn);
-
-                Messages.Message("QING_MolecularGun_InjectSuccess".Translate(user.LabelShort, targetPawn.LabelShort, injectedCount), MessageTypeDefOf.PositiveEvent);
-
-                // 清空封存数据并销毁道具（消耗品）
-                gun.ClearStoredData();
-                this.parent.Destroy(DestroyMode.Vanish);
+                Messages.Message("QING_MolecularGun_NoInjection".Translate(), MessageTypeDefOf.RejectInput);
+                return;
             }
+            if (gun.IsLoaded)
+            {
+                Messages.Message("QING_MolecularGun_Partial".Translate(targetPawn.LabelShort, count, gun.StoredCount),
+                    MessageTypeDefOf.NeutralEvent);
+                return;
+            }
+            Messages.Message("QING_MolecularGun_InjectSuccess".Translate(user.LabelShort, targetPawn.LabelShort, count),
+                MessageTypeDefOf.PositiveEvent);
+            parent.Destroy(DestroyMode.Vanish);
         }
 
-        /// <summary>永久移除一名角色（非死亡、无尸体）：脱离地图并移出世界角色列表</summary>
-        private static void RemovePawnPermanently(Pawn pawn)
+        /// <summary>先保留完整模板。若移除中断且供体仍可用，将其放回原地图并撤销封存。</summary>
+        private static bool RemovePawnPermanently(Pawn pawn)
         {
-            if (pawn == null || pawn.Destroyed) return;
-
+            var map = pawn.Map;
+            var cell = pawn.Position;
+            if (map == null || pawn.Destroyed || Find.WorldPawns.Contains(pawn)) return false;
             try
             {
-                // 在原角色位置播放原版「Skip 消失」特效（需在 DeSpawn 之前，否则位置失效）
-                Map map = pawn.Map;
-                if (map != null && pawn.Spawned)
-                {
-                    EffecterDef skipExit = DefDatabase<EffecterDef>.GetNamedSilentFail("Skip_Exit");
-                    skipExit?.Spawn(pawn.Position, map, 1f).Cleanup();
-                }
-
-                // 先脱离地图（不产生尸体、不判定死亡）
-                if (pawn.Spawned)
-                {
-                    pawn.DeSpawn(DestroyMode.Vanish);
-                }
-
-                // 以 Discard 模式移交世界角色管理 → 彻底从世界移除
+                var effect = DefDatabase<EffecterDef>.GetNamedSilentFail("Skip_Exit");
+                effect?.Spawn(pawn.Position, map, 1f).Cleanup();
+                pawn.DeSpawn(DestroyMode.Vanish);
                 Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Discard);
             }
             catch (Exception e)
             {
-                LogUtil.Warning($"[分子重组枪] 移除角色 {pawn?.LabelShort} 时出现异常：{e}");
+                LogUtil.Warning($"[分子重组枪] 移除供体时出现异常：{e}");
             }
-        }
-
-        /// <summary>基因特性判定（与主组件同一规则）</summary>
-        private static bool IsGeneTrait(Pawn pawn, Trait trait)
-        {
-            if (pawn?.genes == null || trait?.def == null) return false;
-
-            foreach (Gene gene in pawn.genes.GenesListForReading)
-            {
-                if (gene.Active && gene.def.forcedTraits != null)
-                {
-                    foreach (var gt in gene.def.forcedTraits)
-                    {
-                        if (gt.def == trait.def && gt.degree == trait.Degree) return true;
-                    }
-                }
-            }
+            if (pawn.Destroyed || pawn.Discarded) return true;
+            if (!pawn.Spawned && !Find.WorldPawns.Contains(pawn))
+                GenSpawn.Spawn(pawn, cell, map);
             return false;
         }
     }

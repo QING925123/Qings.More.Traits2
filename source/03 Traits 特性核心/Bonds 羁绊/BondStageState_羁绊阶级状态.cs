@@ -4,18 +4,7 @@ using QING_Traits.CacheSystem;
 
 namespace QING_Traits
 {
-    /// <summary>
-    /// 羁绊阶级全局状态追踪器
-    /// 由羁绊Comp在阶级变化时自动维护，补丁通过此接口查询状态
-    ///
-    /// 【设计目的】
-    /// 消除各个羁绊效果补丁中重复的殖民者扫描逻辑（遍历Find.Maps、检查HediffSet等样板代码）
-    /// 补丁只需一行代码即可知道"某个羁绊的某阶级是否激活"
-    ///
-    /// 【使用示例】
-    /// if (BondStageState.IsSeverityAtLeast("QING_NatureSpiritResonance", 1.0f))
-    ///     __result *= 1.2f;
-    /// </summary>
+    /// <summary>记录每位成员的实际档位。只有档位变化才重算全局效果，属性查询不扫描角色。</summary>
     internal static class BondStageState
     {
         #region ICacheManager 桥接实现
@@ -41,7 +30,7 @@ namespace QING_Traits
             public override string CacheName => "BondStageState";
 
             /// <summary>
-            /// 真实条目数：所有 HediffDef 分组下的 Pawn 条目总和
+            /// 真实条目数：所有 Pawn 分组下的羁绊 条目总和
             /// （不用 LINQ，避免在设置面板每帧取值时产生迭代器分配）
             /// </summary>
             public override int ItemCount
@@ -81,190 +70,66 @@ namespace QING_Traits
 
         #endregion
 
-        /// <summary>
-        /// 每个Pawn的羁绊状态快照
-        /// </summary>
-        private struct BondStateEntry
+        private static readonly Dictionary<int, Dictionary<HediffDef, BondStageConfig>> activeBonds = [];
+        private static readonly Dictionary<BondStageConfig, int> holders = [];
+        private static readonly Dictionary<System.Type, float> global = [];
+
+        internal static float Global<T>() where T : BondEffect =>
+            global.TryGetValue(typeof(T), out var value) ? value : 0f;
+
+        internal static HediffDef Source<T>(Pawn pawn) where T : BondEffect
         {
-            public int stageIndex;
-            public float severity;
+            if (pawn != null && activeBonds.TryGetValue(pawn.thingIDNumber, out var bonds))
+                foreach (var pair in bonds)
+                    foreach (var effect in pair.Value.effects)
+                        if (effect is T) return pair.Key;
+            return null;
         }
 
-        /// <summary>
-        /// 数据结构：hediffDefName -> (pawn.thingIDNumber -> BondStateEntry)
-        /// </summary>
-        private static Dictionary<string, Dictionary<int, BondStateEntry>> activeBonds = new();
-
-        /// <summary>
-        /// 每个羁绊分组当前的最大阶级（增量维护，避免全局查询每次遍历所有条目）
-        /// 与 activeBonds 中的分组同生命周期
-        /// </summary>
-        private static Dictionary<string, int> maxStageByDef = new();
-
-        /// <summary>
-        /// 每个羁绊分组当前的最大严重度（增量维护）
-        /// </summary>
-        private static Dictionary<string, float> maxSeverityByDef = new();
-
-        /// <summary>
-        /// 更新指定Pawn的羁绊状态快照（由羁绊Comp定期调用）
-        /// </summary>
-        public static void UpdateStage(Pawn pawn, string hediffDefName, int stageIndex, float severity)
+        internal static void UpdateStage(Pawn pawn, HediffDef def, BondStageConfig stage)
         {
-            if (pawn == null || string.IsNullOrEmpty(hediffDefName))
-                return;
-
-            if (!activeBonds.TryGetValue(hediffDefName, out var pawns))
+            if (pawn == null || def == null) return;
+            int id = pawn.thingIDNumber;
+            if (!activeBonds.TryGetValue(id, out var bonds))
             {
-                pawns = new Dictionary<int, BondStateEntry>();
-                activeBonds[hediffDefName] = pawns;
+                if (stage == null) return;
+                activeBonds.Add(id, bonds = []);
             }
-
-            int pawnId = pawn.thingIDNumber;
-            bool hadOld = pawns.TryGetValue(pawnId, out BondStateEntry old);
-            pawns[pawnId] = new BondStateEntry
+            bonds.TryGetValue(def, out var previous);
+            if (previous == stage) return;
+            bool changed = false;
+            if (previous != null && --holders[previous] == 0)
+                changed = holders.Remove(previous);
+            if (stage == null)
             {
-                stageIndex = stageIndex,
-                severity = severity
-            };
-
-            // 增量维护最大值：
-            //   - 新值高于当前最大值 → 直接抬高；
-            //   - 被更新的条目原本就是最大值持有者且新值降低 → 重算该组最大值（可能下降）。
-            if (!maxStageByDef.TryGetValue(hediffDefName, out int maxStage) || stageIndex > maxStage)
-            {
-                maxStageByDef[hediffDefName] = stageIndex;
+                bonds.Remove(def);
+                if (bonds.Count == 0) activeBonds.Remove(id);
             }
-            else if (hadOld && old.stageIndex >= maxStage && stageIndex < maxStage)
+            else
             {
-                RecomputeMax(hediffDefName, pawns);
+                bonds[def] = stage;
+                holders.TryGetValue(stage, out int count);
+                holders[stage] = count + 1;
+                changed |= count == 0;
             }
-
-            if (!maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity) || severity > maxSeverity)
-            {
-                maxSeverityByDef[hediffDefName] = severity;
-            }
-            else if (hadOld && old.severity >= maxSeverity && severity < maxSeverity)
-            {
-                // RecomputeMax 会同时重算阶级与严重度，上面若已重算过只需保持正确
-                RecomputeMax(hediffDefName, pawns);
-            }
-        }
-
-        /// <summary>
-        /// 移除指定Pawn的羁绊状态（Hediff移除或Pawn死亡时调用）
-        /// </summary>
-        public static void RemovePawn(Pawn pawn, string hediffDefName)
-        {
-            if (pawn == null || string.IsNullOrEmpty(hediffDefName))
-                return;
-
-            if (activeBonds.TryGetValue(hediffDefName, out var pawns))
-            {
-                int pawnId = pawn.thingIDNumber;
-                bool hadOld = pawns.TryGetValue(pawnId, out BondStateEntry old);
-                pawns.Remove(pawnId);
-
-                if (pawns.Count == 0)
+            // 只有首位成员加入或最后一位离开才改变有效档位集合。
+            if (!changed) return;
+            global.Clear();
+            foreach (var level in holders.Keys)
+                foreach (var effect in level.effects)
                 {
-                    activeBonds.Remove(hediffDefName);
-                    maxStageByDef.Remove(hediffDefName);
-                    maxSeverityByDef.Remove(hediffDefName);
+                    if (effect == null || !effect.Valid) continue;
+                    var type = effect.GetType();
+                    global.TryGetValue(type, out float value);
+                    if (effect.GlobalValue > value) global[type] = effect.GlobalValue;
                 }
-                else if (hadOld
-                    && maxStageByDef.TryGetValue(hediffDefName, out int maxStage)
-                    && maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity)
-                    && (old.stageIndex >= maxStage || old.severity >= maxSeverity))
-                {
-                    // 移除的是最大值持有者：重算该组最大值
-                    RecomputeMax(hediffDefName, pawns);
-                }
-            }
         }
 
-        /// <summary>
-        /// 重算某个羁绊分组的最大值（仅在最大值持有者被更新/移除时调用，低频）
-        /// </summary>
-        private static void RecomputeMax(string hediffDefName, Dictionary<int, BondStateEntry> pawns)
-        {
-            int maxStage = int.MinValue;
-            float maxSeverity = float.MinValue;
-            foreach (var pair in pawns)
-            {
-                BondStateEntry entry = pair.Value;
-                if (entry.stageIndex > maxStage) maxStage = entry.stageIndex;
-                if (entry.severity > maxSeverity) maxSeverity = entry.severity;
-            }
-            maxStageByDef[hediffDefName] = maxStage;
-            maxSeverityByDef[hediffDefName] = maxSeverity;
-        }
-
-        /// <summary>
-        /// 检查是否有任何殖民者的指定羁绊达到指定阶级（含）以上
-        /// （O(1)：直接读取增量维护的最大阶级）
-        /// </summary>
-        public static bool IsStageActive(string hediffDefName, int minStageIndex)
-        {
-            if (!activeBonds.TryGetValue(hediffDefName, out _))
-                return false;
-            return maxStageByDef.TryGetValue(hediffDefName, out int maxStage) && maxStage >= minStageIndex;
-        }
-
-        /// <summary>
-        /// 检查是否有任何殖民者的指定羁绊达到指定严重度（含）以上
-        /// （O(1)：直接读取增量维护的最大严重度）
-        /// </summary>
-        public static bool IsSeverityAtLeast(string hediffDefName, float minSeverity)
-        {
-            if (!activeBonds.TryGetValue(hediffDefName, out _))
-                return false;
-            // 添加浮点容差避免精度问题
-            return maxSeverityByDef.TryGetValue(hediffDefName, out float maxSeverity)
-                && maxSeverity >= minSeverity - 0.001f;
-        }
-
-        /// <summary>
-        /// 检查指定Pawn的特定羁绊是否达到指定阶级（含）以上
-        /// </summary>
-        public static bool IsStageActiveOnPawn(Pawn pawn, string hediffDefName, int minStageIndex)
-        {
-            if (pawn == null || !activeBonds.TryGetValue(hediffDefName, out var pawns))
-                return false;
-            return pawns.TryGetValue(pawn.thingIDNumber, out var entry) && entry.stageIndex >= minStageIndex;
-        }
-
-        /// <summary>
-        /// 检查指定Pawn的特定羁绊是否达到指定严重度（含）以上
-        /// </summary>
-        public static bool IsSeverityAtLeastOnPawn(Pawn pawn, string hediffDefName, float minSeverity)
-        {
-            if (pawn == null || !activeBonds.TryGetValue(hediffDefName, out var pawns))
-                return false;
-            return pawns.TryGetValue(pawn.thingIDNumber, out var entry) && entry.severity >= minSeverity - 0.001f;
-        }
-
-        /// <summary>
-        /// 获取指定羁绊当前处于激活状态的Pawn数量
-        /// </summary>
-        public static int GetActivePawnCount(string hediffDefName)
-        {
-            return activeBonds.TryGetValue(hediffDefName, out var pawns) ? pawns.Count : 0;
-        }
-
-        /// <summary>
-        /// 清空所有状态（游戏重置时调用）
-        ///
-        /// 【1.7 修复 S1】本方法现在由 CacheRegistry 统一驱动
-        /// （CacheManagerImpl，CacheScope.GameState，ClearPriority 115），
-        /// 随 ClearAllCaches 在 FinalizeInit / StartedNewGame / LoadedGame 三处执行。
-        /// 历史实现只被 GlobalBondScanCache.RegisterToScheduler() 间接调用，
-        /// 而那里有个 static 幂等标记，导致进程内第二次进游戏起再也不会被调用。
-        /// </summary>
         public static void ClearAll()
         {
             activeBonds.Clear();
-            maxStageByDef.Clear();
-            maxSeverityByDef.Clear();
+            holders.Clear();
+            global.Clear();
         }
     }
 }

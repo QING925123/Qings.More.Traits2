@@ -5,7 +5,7 @@
 		<degreeDatas>
 			<li>
 				<label>寂灭之蚀</label>
-				<description>通过对“外来者”集体基因实验室的深入解析，{PAWN_nameDef}成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这种特殊的融合变异具有某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」附加“酸蚀”效果&lt;/color&gt;</description>
+				<description>通过对“外来者”集体基因实验室的深入解析，{PAWN_nameDef}成功将一种会造成特殊“酸蚀”的能力基因进行了内化融合，这种特殊的融合变异具有某种具有自我复制能力的活性催化酶——它能在金属晶格间无声蔓延，也能在有机组织的细胞壁上寻找裂隙。装甲会在数秒内出现蜂窝状的蚀孔，生物组织的创口则会持续溃烂。\n\n&lt;color=#00FF00&gt; - 「命中」使目标受到“酸蚀”，持续受伤，衣物逐渐损坏。酸蚀越严重，护甲防护越弱，受到的伤害越高，严重时可致死。&lt;/color&gt;</description>
 				<statFactors>
 					<MeleeDamageFactor MayRequire="Ludeon.RimWorld.Biotech">0.6</MeleeDamageFactor>
 					<QING_RangedWeaponDamageFactor>0.6</QING_RangedWeaponDamageFactor>
@@ -83,16 +83,6 @@
 				</skillGains>
 			</li>
 		</degreeDatas>
-		<modExtensions>
-			<!-- 健康状态扩展配置 -->
-			<li Class="QING_Traits.TraitHediffExtension">
-				<hediffApplications>
-					<li>
-						<hediffDef>QING_MechanistNetworkResonance</hediffDef>
-					</li>
-				</hediffApplications>
-			</li>
-		</modExtensions>
 		<requiredWorkTags>
 			<!--需求技能b ;/b-->
 			<li>Crafting</li>
@@ -111,8 +101,7 @@
 		<degreeDatas>
 			<li>
 				<label>基因主宰</label>
-				<description>{PAWN_nameDef}的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着他无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」收集基因源质突变基因（已排除外貌类基因）\n【技能】\n - 移除基因&lt;/color&gt;
-                </description>
+				<description>{PAWN_nameDef}的基因结构如同一块未成形的黏土，可以被意志随意塑造。无论是强化体能、改变外貌，还是获得新的能力，都只是念头一动的事。但这也意味着{PAWN_pronoun}无法通过常规的学习强化自身。\n\n&lt;color=#00FF00&gt;【状态】\n - 「任务」每击杀35个非动物目标、完成3项研究或进食50次，获得1个随机非外貌基因。三项分别计数。\n【技能】\n - “基因剥离”：永久移除自身选定的一个基因。&lt;/color&gt;</description>
 				<statFactors>
 					<GlobalLearningFactor>0</GlobalLearningFactor>
 					<!--全局学习系数-->
@@ -157,7 +146,7 @@
 		<degreeDatas>
 			<li>
 				<label>始祖末裔</label>
-				<description>{PAWN_nameDef}是始祖血脉的最后一条分支。当血猎舰队攻破血族最后的堡垒时，{PAWN_pronoun}的兄弟姐妹们一个接一个地在黎明中被烧成灰烬。始祖在最后一刻将自己的心脏挖出来塞进了{PAWN_possessive}的胸膛，一颗跳动了上万年的古老心脏，承载着一个濒危种族的全部希望。然后，始祖把{PAWN_pronoun}推进了逃生舱，自己在堡垒的大门前化为了灰烬。{PAWN_pronoun}在这颗边缘世界上醒来时，新的征程开始了。\n\n&lt;color=#00FF00&gt; - 近战攻击「命中」敌人回复3点基础生命值 + 「命中」造成伤害25%的额外生命值。（单次攻击最多回复25点生命值）\n - 如果自身为血族每次攻击获得1点血原质。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}是始祖血脉的最后一条分支。当血猎舰队攻破血族最后的堡垒时，{PAWN_pronoun}的兄弟姐妹们一个接一个地在黎明中被烧成灰烬。始祖在最后一刻将自己的心脏挖出来塞进了{PAWN_possessive}的胸膛，一颗跳动了上万年的古老心脏，承载着一个濒危种族的全部希望。然后，始祖把{PAWN_pronoun}推进了逃生舱，自己在堡垒的大门前化为了灰烬。{PAWN_pronoun}在这颗边缘世界上醒来时，新的征程开始了。\n\n&lt;color=#00FF00&gt; - 近战「命中」敌人时，恢复3点生命值及本次伤害的25%，单次合计最多25点。\n - 若自身的血原质基因处于活跃状态，同时获得1点血原质。&lt;/color&gt;</description>
 				<skillGains>
 					<Melee>6</Melee>
 					<Medicine>4</Medicine>

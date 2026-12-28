@@ -540,4 +540,21 @@
 		</stages>
 	</ThoughtDef>
 
+	<ThoughtDef ParentName="QING_Base_SituationalSocial">
+		<defName>QING_DHJ_Opinion</defName>
+		<workerClass>QING_Traits.ThoughtWorker_SocialByTrait</workerClass>
+		<validWhileDespawned>true</validWhileDespawned>
+		<modExtensions>
+			<li Class="QING_Traits.ThoughtExtension_ObservedTraits">
+				<traits><li>QING_DHJ</li></traits>
+			</li>
+		</modExtensions>
+		<stages>
+			<li>
+				<label>满嘴跑火车</label>
+				<description>上回听这家伙讲的时候，明明才两头熊。</description>
+				<baseOpinionOffset>-20</baseOpinionOffset>
+			</li>
+		</stages>
+	</ThoughtDef>
 </Defs>

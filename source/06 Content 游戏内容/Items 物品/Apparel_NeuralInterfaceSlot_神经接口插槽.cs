@@ -29,63 +29,8 @@ namespace QING_Traits
         private static readonly ResearchProjectDef _enhancedSlotTech
             = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("QING_TraitTech_T5_EnhancedSlot");
 
-        // =====================================================
-        // 单向缓存锁（针对"研究只会完成一次，完成后永远不反悔"这个事实优化）
-        // null = 还没初始化/没研究完，需要实时查询
-        // 0    = 暂时没研究完（只是瞬时快照，下一帧会重新查，避免缓存了玩家正在研究的进度）
-        // 1    = 研究已完成！永久缓存，之后所有调用直接 return true，0 GC、0 查字典
-        // =====================================================
-        private static int? _cachedEnhancedTechState = null;
-
-        /// <summary>
-        /// 当前存档是否已研究"增强模式腰带科技"
-        /// true  = 增强模式：只删自己加过的特性
-        /// false = 原始模式：身上有就删（粗犷设计）
-        /// 
-        /// 性能说明：
-        /// - 研究完成前：每次读 ResearchProjectDef.IsFinished（只是查一下内部bool，开销极低）
-        /// - 一旦研究完成 → _cachedEnhancedTechState 永久锁定为 1，之后所有调用都是一次 nullable 比较+直接返回，零额外开销
-        /// </summary>
-        private static bool IsEnhancedTechUnlocked
-        {
-            get
-            {
-                // -------- 缓存命中（研究已完成）：永久短路 --------
-                if (_cachedEnhancedTechState.HasValue && _cachedEnhancedTechState.Value == 1)
-                {
-                    return true;
-                }
-
-                // -------- 防御性：主菜单/加载中 Current.Game 还没好，直接跳过不缓存 --------
-                if (Current.Game == null)
-                {
-                    return false;
-                }
-
-                // -------- Def都找不到的情况（比如旧存档无该科技）：锁死 0 永不回查 --------
-                if (_enhancedSlotTech == null)
-                {
-                    _cachedEnhancedTechState = 0;
-                    return false;
-                }
-
-                // -------- 真正去查询一次状态 --------
-                bool finished = _enhancedSlotTech.IsFinished;
-                if (finished)
-                {
-                    // ⭐ 研究一旦完成，单向锁定为 1 — 之后再也不会进这段代码了
-                    _cachedEnhancedTechState = 1;
-                }
-                else
-                {
-                    // 没研究完 → 不缓存（留 null）
-                    // 因为玩家可能正在研究这个科技，下一帧查可能就变成 true 了
-                    _cachedEnhancedTechState = null;
-                }
-
-                return finished;
-            }
-        }
+        // 研究进度属于当前存档，不能在切换存档后沿用上一局的解锁标记。
+        private static bool IsEnhancedTechUnlocked => Current.Game != null && _enhancedSlotTech?.IsFinished == true;
 
         // 存储复刻的特性数据 (持久化)
         public TraitDef traitDef;
@@ -122,8 +67,13 @@ namespace QING_Traits
         // =====================================================
         private bool traitWasAddedByThisSlot = false;
 
-        // 图标缓存 - 使用游戏内置图标
-        private static readonly Texture2D CopyIcon = TexCommand.Attack;
+        // 模板与本次佩戴分开存。旧档没有增量时保持 null，绝不拿理论值补扣。
+        private TraitSkillChanges appliedChanges;
+        private int appliedWearerId = -1;
+        private Trait appliedTrait; // 运行时区分同名替换。读档后用佩戴者、定义和等级重新定位。
+
+        // 复刻使用专属图标，移除沿用原版图标。
+        private static readonly Texture2D CopyIcon = ContentFinder<Texture2D>.Get("UI/Commands/CopyTrait", true);
         private static readonly Texture2D RemoveIcon = TexCommand.ForbidOn;
 
         /// <summary>
@@ -196,6 +146,9 @@ namespace QING_Traits
             // 新增：特性是否由本条腰带赋予的来源标记（增强科技用）
             Scribe_Values.Look(ref this.traitWasAddedByThisSlot, "traitWasAddedByThisSlot", false);
 
+            Scribe_Values.Look(ref appliedWearerId, "appliedWearerId", -1);
+            Scribe_Deep.Look(ref appliedChanges, "appliedChanges");
+
             // 序列化技能加成数据
             if (Scribe.mode == LoadSaveMode.Saving)
             {
@@ -214,6 +167,8 @@ namespace QING_Traits
             {
                 this.storedSkillGains ??= [];
                 this.storedForcedPassions ??= [];
+                if (traitWasAddedByThisSlot && Wearer is { } pawn && IsRecordedWearer(pawn))
+                    appliedTrait = FindMappedTrait(pawn);
             }
         }
 
@@ -415,7 +370,7 @@ namespace QING_Traits
 
                 // 过滤可复制的特性
                 var validTraits = targetPawn.story.traits.allTraits
-                    .Where(trait => !this.IsGeneTrait(targetPawn, trait))
+                    .Where(trait => !TraitAvailability.IsInternal(trait.def) && !this.IsGeneTrait(targetPawn, trait))
                     .ToList();
 
                 if (validTraits.Count == 0)
@@ -486,166 +441,60 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 应用特性到佩戴者 (参考特性提取剂的注入逻辑)
-        /// 【增强模式核心改动】：先记录佩戴者是否原本就有该特性，再执行应用
-        /// 根据结果给 traitWasAddedByThisSlot 写入来源水印
+        /// 确认添加成功后才记录来源。重复穿戴通知不能把有效的来源标记覆盖成 false。
         /// </summary>
-        /// <param name="wearer">佩戴者（可选，默认为当前佩戴者）</param>
         public void ApplyTraitToWearer(Pawn wearer = null)
         {
-            // 使用传入的佩戴者，如果没有传入则使用当前佩戴者
-            Pawn targetPawn = wearer ?? this.Wearer;
+            Pawn pawn = wearer ?? Wearer;
+            if (IsEmpty || pawn?.story?.traits?.allTraits == null || Scribe.mode != LoadSaveMode.Inactive) return;
+            if (traitWasAddedByThisSlot && IsRecordedWearer(pawn)) return;
 
-            if (this.IsEmpty || targetPawn == null) return;
+            ClearApplication();
+            var added = TraitTransfer.TryGain(pawn, traitDef, traitDegree);
+            if (added == null) return;
 
-            // ============ 增强模式：先快照"应用前有没有" ============
-            bool hadTraitBefore = targetPawn.story?.traits?.HasTrait(this.traitDef) == true;
+            appliedTrait = added;
+            appliedWearerId = pawn.thingIDNumber;
+            traitWasAddedByThisSlot = true;
+            var template = new TraitSkillChanges { levels = storedSkillGains ?? [], passions = storedForcedPassions ?? [] };
+            appliedChanges = template.Apply(pawn);
+        }
 
-            // 检查是否已有该特性
-            if (targetPawn.story.traits.HasTrait(this.traitDef))
-            {
-                // 特性本来就有 → 这条腰带"没有亲自加过" → 标记 false，增强模式下脱下时不动他
-                this.traitWasAddedByThisSlot = false;
-                return;
-            }
+        private bool IsRecordedWearer(Pawn pawn) =>
+            appliedWearerId == pawn.thingIDNumber || (appliedWearerId == -1 && appliedChanges == null);
 
-            // 检查冲突特性
-            if (this.traitDef.conflictingTraits != null)
-            {
-                foreach (var conflictingDef in this.traitDef.conflictingTraits)
-                {
-                    if (targetPawn.story.traits.HasTrait(conflictingDef))
-                    {
-                        // 冲突无法应用 → 同样没加成功 → 标记 false
-                        this.traitWasAddedByThisSlot = false;
-                        return;
-                    }
-                }
-            }
+        private Trait FindMappedTrait(Pawn pawn) =>
+            pawn.story?.traits?.allTraits?.Find(t => t?.def == traitDef && t.Degree == traitDegree && t.sourceGene == null);
 
-            // 创建特性实例
-            Trait newTrait = new(this.traitDef, this.traitDegree);
-
-            // 使用官方 API 添加特性
-            targetPawn.story.traits.GainTrait(newTrait);
-
-            // 恢复技能加成
-            if (this.storedSkillGains != null && this.storedSkillGains.Count > 0)
-            {
-                foreach (var kvp in this.storedSkillGains)
-                {
-                    SkillDef skillDef = kvp.Key;
-                    int amount = kvp.Value;
-
-                    if (targetPawn.skills != null)
-                    {
-                        SkillRecord skill = targetPawn.skills.GetSkill(skillDef);
-                        if (skill != null)
-                        {
-                            // 直接修改技能等级
-                            skill.Level += amount;
-                            // 确保技能等级不小于0
-                            if (skill.Level < 0)
-                            {
-                                skill.Level = 0;
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 恢复强制热情 - 只提升一级热情，而不是直接设置为Major
-            if (this.storedForcedPassions != null && this.storedForcedPassions.Count > 0)
-            {
-                foreach (var skillDef in this.storedForcedPassions)
-                {
-                    if (targetPawn.skills != null)
-                    {
-                        SkillRecord skill = targetPawn.skills.GetSkill(skillDef);
-                        if (skill != null && skill.passion < Passion.Major)
-                        {
-                            // 只提升一级热情，因为特性本身的forcedPassions已经自动应用了一级
-                            skill.passion++;
-                        }
-                    }
-                }
-            }
-
-            // ============ 应用成功 → 更新来源标记 ============
-            // 应用之前没有（hadTraitBefore=false），现在有了 → 这条腰带亲自加的 → true
-            this.traitWasAddedByThisSlot = !hadTraitBefore;
+        private void ClearApplication()
+        {
+            appliedChanges = null;
+            appliedWearerId = -1;
+            appliedTrait = null;
+            traitWasAddedByThisSlot = false;
         }
 
         /// <summary>
-        /// 从佩戴者移除特性 (参考特性移除剂的逻辑)
-        /// 【增强模式核心】：根据 IsEnhancedTechUnlocked + traitWasAddedByThisSlot 决定要不要删
-        /// - 原始模式（未研究科技）：保持原有行为 —— 身上有就删
-        /// - 增强模式（已研究科技）：只有 traitWasAddedByThisSlot=true 时才删
+        /// 原始模式保留移除同名特性的代价，增强模式只移除本次授予的实例。
+        /// 两种模式都只撤销实际增量，保留佩戴期间学到的等级。旧档的未知增量不做推算。
         /// </summary>
-        /// <param name="wearer">佩戴者（可选，默认为当前佩戴者）</param>
         public void RemoveTraitFromWearer(Pawn wearer = null)
         {
-            // 使用传入的佩戴者，如果没有传入则使用当前佩戴者
-            Pawn targetPawn = wearer ?? this.Wearer;
+            Pawn pawn = wearer ?? Wearer;
+            if (IsEmpty || pawn?.story?.traits?.allTraits == null || !IsRecordedWearer(pawn)) return;
+            bool owned = traitWasAddedByThisSlot;
+            if (!owned && IsEnhancedTechUnlocked) return;
 
-            if (this.IsEmpty || targetPawn == null) return;
-
-            // =====================================================
-            // 【分支1】增强模式（研究完精准适配科技）
-            // 只删除这条腰带亲自赋予过的特性，不误伤小人天生自带的
-            // =====================================================
-            if (IsEnhancedTechUnlocked)
-            {
-                if (!this.traitWasAddedByThisSlot)
-                {
-                    // 保险：不管标记，再检查一次"原来就有"（防御性判断，应对脏数据或极端情况）
-                    // 我们无法再知道"原来就有没有"，所以直接信任来源标记即可
-                    return;
-                }
-            }
-            // 【分支2】原始模式：直接往下走，保持原有的粗犷逻辑
-
-            // 检查是否有该特性
-            if (!targetPawn.story.traits.HasTrait(this.traitDef))
-            {
-                return;
-            }
-
-            Trait traitToRemove = targetPawn.story.traits.GetTrait(this.traitDef);
-
-            // 降低由特性添加的技能等级
-            if (this.storedSkillGains != null && this.storedSkillGains.Count > 0)
-            {
-                foreach (var kvp in this.storedSkillGains)
-                {
-                    SkillRecord skill = targetPawn.skills?.GetSkill(kvp.Key);
-                    if (skill != null)
-                    {
-                        skill.Level -= kvp.Value;
-                        if (skill.Level < 0) skill.Level = 0;
-                    }
-                }
-            }
-
-            // 移除由特性添加的强制热情
-            if (this.storedForcedPassions != null && this.storedForcedPassions.Count > 0)
-            {
-                foreach (var skillDef in this.storedForcedPassions)
-                {
-                    SkillRecord skill = targetPawn.skills?.GetSkill(skillDef);
-                    if (skill != null && skill.passion > Passion.None)
-                    {
-                        // 只移除一层热情
-                        skill.passion--;
-                    }
-                }
-            }
-
-            // 使用官方 API 移除特性
-            targetPawn.story.traits.RemoveTrait(traitToRemove);
-
-            // 成功移除 → 把"我加过的"标记重置回 false
-            this.traitWasAddedByThisSlot = false;
+            var traits = pawn.story.traits;
+            var mapped = FindMappedTrait(pawn);
+            var remove = IsEnhancedTechUnlocked
+                ? (appliedTrait == null || appliedTrait == mapped ? mapped : null)
+                : traits.allTraits.Find(t => t?.def == traitDef);
+            var changes = owned ? appliedChanges : null;
+            // 先解除本次记账，防止后续回调重入时再扣一次。
+            ClearApplication();
+            changes?.Undo(pawn);
+            if (remove != null) traits.RemoveTrait(remove);
         }
 
         /// <summary>
@@ -676,15 +525,15 @@ namespace QING_Traits
                 confirmMsg,
                 () =>
                 {
-                    this.RemoveTraitFromWearer();
+                    if (Wearer != wearer || IsEmpty) return;
+                    this.RemoveTraitFromWearer(wearer);
 
                     // 清空存储的特性数据
                     this.traitDef = null;
                     this.traitDegree = 0;
                     this.storedSkillGains = null;
                     this.storedForcedPassions = null;
-                    // 腰带已被清空 → 来源标记也重置
-                    this.traitWasAddedByThisSlot = false;
+                    ClearApplication();
 
                     // 标记曾使用过，并设置冷却时间起点
                     this.hasBeenUsed = true;

@@ -1,16 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using QING_Traits.Utilities;
 using UnityEngine;
 using Verse;
-using Verse.Sound;
 using RimWorld;
-using HarmonyLib;
 
 namespace QING_Traits
 {
+    /// <summary>绘制任务开关与说明，使用导航分部的共享间距计算行高。</summary>
     public partial class Qing_Mod
     {
         /// <summary>

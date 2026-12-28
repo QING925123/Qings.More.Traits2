@@ -10,12 +10,10 @@ namespace QING_Traits
     ///
     /// 职责：
     ///   1. 在挂载 / 卸载 / 生成 / 死亡等生命周期节点上，同步 <see cref="QING_HoverRegistry"/> 名单
-    ///   2. 周期性自检（自愈 + 清理失效引用）
+    ///   2. 周期性自检（仅刷新自身）
     ///   3. 对非法配置（hoverCellCost &lt;= 0）做一次性回退与警告
     ///
-    /// 注意：本组件**不实现** ISelfManagedHediffComp 接口。
-    /// 因为寻路代价是即时读取的，一旦宿主 Hediff 被框架移除，
-    /// 佩戴者就应立刻恢复正常寻路行为，无需框架额外保留生命周期。
+    /// 寻路代价即时读取，宿主状态移除后立即恢复正常寻路。
     /// </summary>
     public class HediffComp_QING_Hovering : HediffComp
     {
@@ -29,7 +27,7 @@ namespace QING_Traits
         /// </summary>
         public int HoverCellCost => Mathf.Max(1, Props.hoverCellCost);
 
-        /// <summary>自检间隔（tick）：用于自愈名单与清理失效引用</summary>
+        /// <summary>自检间隔（tick）：仅刷新当前角色</summary>
         private const int RefreshIntervalTicks = 250;
 
         /// <summary>
@@ -92,7 +90,7 @@ namespace QING_Traits
         }
 
         /// <summary>
-        /// 周期自检：名单自愈 + 清理失效引用
+        /// 周期自检：刷新本人的悬浮状态
         /// </summary>
         public override void CompPostTickInterval(ref float severityAdjustment, int delta)
         {
@@ -102,7 +100,6 @@ namespace QING_Traits
                 return;
 
             QING_HoverRegistry.Rebuild(Pawn);
-            QING_HoverRegistry.PruneStaleEntries();
         }
     }
 
@@ -118,13 +115,15 @@ namespace QING_Traits
     /// 同步策略（写入侧）：
     ///   - 组件挂载 / 卸载 / Pawn 生成 → 立即 Rebuild（整体重算，可正确处理多组件叠加取最小值）
     ///   - Pawn 死亡 / 被击杀           → 立即 Remove
-    ///   - 每 RefreshIntervalTicks 自检 → Rebuild + PruneStaleEntries（自愈与清理）
+    ///   - 每 RefreshIntervalTicks 自检 → Rebuild；统一调度器独立清理失效条目
     ///
     /// 说明：本注册表只保存「当前确有悬浮组件的 Pawn」，条目数量极少，
     /// 因此字典开销可以忽略；且补丁侧查询时仍会复核 Pawn 是否真的在地图上。
     /// </summary>
     internal static class QING_HoverRegistry
     {
+        private static readonly object syncRoot = new();
+
         /// <summary>悬浮 Pawn → 生效的地形移动代价</summary>
         private static readonly Dictionary<Pawn, int> hoverCosts = new Dictionary<Pawn, int>();
 
@@ -150,7 +149,10 @@ namespace QING_Traits
 
             public override string CacheName => "HoverRegistry";
 
-            public override int ItemCount => hoverCosts.Count;
+            public override int ItemCount
+            {
+                get { lock (syncRoot) return hoverCosts.Count; }
+            }
 
             /// <summary>
             /// 作用域：GameState —— 记录的是本存档内「哪些 Pawn 正在悬浮」
@@ -179,8 +181,11 @@ namespace QING_Traits
         /// </summary>
         public static void ClearAll()
         {
-            hoverCosts.Clear();
-            staleBuffer.Clear();
+            lock (syncRoot)
+            {
+                hoverCosts.Clear();
+                staleBuffer.Clear();
+            }
         }
 
         /// <summary>
@@ -194,28 +199,31 @@ namespace QING_Traits
         /// <returns>命中悬浮名单且 Pawn 正在地图上活动时为 true</returns>
         public static bool TryGetCellCost(Pawn pawn, out int cost)
         {
-            cost = 0;
-
-            if (pawn == null)
-                return false;
-
-            if (!hoverCosts.TryGetValue(pawn, out int cachedCost))
+            lock (syncRoot)
             {
-                // 命中率打点：本方法是寻路热路径（每格一次），
-                // 打点只是两次静态字段自增，开销可忽略，因此照常接入统计
-                CacheManagerImpl.Instance.RecordMiss();
-                return false;
+                cost = 0;
+
+                if (pawn == null)
+                    return false;
+
+                if (!hoverCosts.TryGetValue(pawn, out int cachedCost))
+                {
+                    // 命中率打点：本方法是寻路热路径（每格一次），
+                    // 打点只是两次静态字段自增，开销可忽略，因此照常接入统计
+                    CacheManagerImpl.Instance.RecordMiss();
+                    return false;
+                }
+
+                CacheManagerImpl.Instance.RecordHit();
+
+                // 只有「正在地图上活动」的 Pawn 才参与寻路
+                // （远行队 / 已销毁 / 未生成的 Pawn 一律放行给原版逻辑）
+                if (!pawn.Spawned || pawn.Map == null)
+                    return false;
+
+                cost = cachedCost;
+                return true;
             }
-
-            CacheManagerImpl.Instance.RecordHit();
-
-            // 只有「正在地图上活动」的 Pawn 才参与寻路
-            // （远行队 / 已销毁 / 未生成的 Pawn 一律放行给原版逻辑）
-            if (!pawn.Spawned || pawn.Map == null)
-                return false;
-
-            cost = cachedCost;
-            return true;
         }
 
         /// <summary>
@@ -224,15 +232,18 @@ namespace QING_Traits
         /// </summary>
         public static void Rebuild(Pawn pawn)
         {
-            if (pawn == null)
-                return;
+            lock (syncRoot)
+            {
+                if (pawn == null)
+                    return;
 
-            int? best = FindMinHoverCost(pawn);
+                int? best = FindMinHoverCost(pawn);
 
-            if (best.HasValue)
-                hoverCosts[pawn] = best.Value;
-            else
-                hoverCosts.Remove(pawn);
+                if (best.HasValue)
+                    hoverCosts[pawn] = best.Value;
+                else
+                    hoverCosts.Remove(pawn);
+            }
         }
 
         /// <summary>
@@ -240,34 +251,40 @@ namespace QING_Traits
         /// </summary>
         public static void Remove(Pawn pawn)
         {
-            if (pawn != null)
-                hoverCosts.Remove(pawn);
+            lock (syncRoot)
+            {
+                if (pawn != null)
+                    hoverCosts.Remove(pawn);
+            }
         }
 
         /// <summary>
         /// 清理失效引用：已销毁 / 已死亡 / 健康状态已脱离的 Pawn 不应长期占用条目
-        /// 由悬浮组件周期调用，条目数量极少，开销可忽略
+        /// 由统一调度器每 250 tick 调用一次，最后一个组件离场后仍能清理
         /// </summary>
         public static void PruneStaleEntries()
         {
-            if (hoverCosts.Count == 0)
-                return;
-
-            staleBuffer.Clear();
-
-            foreach (KeyValuePair<Pawn, int> pair in hoverCosts)
+            lock (syncRoot)
             {
-                Pawn pawn = pair.Key;
-                if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.health == null)
-                    staleBuffer.Add(pawn);
-            }
+                if (hoverCosts.Count == 0)
+                    return;
 
-            for (int i = 0; i < staleBuffer.Count; i++)
-            {
-                hoverCosts.Remove(staleBuffer[i]);
-            }
+                staleBuffer.Clear();
 
-            staleBuffer.Clear();
+                foreach (KeyValuePair<Pawn, int> pair in hoverCosts)
+                {
+                    Pawn pawn = pair.Key;
+                    if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.health == null)
+                        staleBuffer.Add(pawn);
+                }
+
+                for (int i = 0; i < staleBuffer.Count; i++)
+                {
+                    hoverCosts.Remove(staleBuffer[i]);
+                }
+
+                staleBuffer.Clear();
+            }
         }
 
         /// <summary>
@@ -285,7 +302,7 @@ namespace QING_Traits
 
             for (int i = 0; i < hediffs.Count; i++)
             {
-                if (hediffs[i] is not HediffWithComps hediff)
+                if (hediffs[i] is not HediffWithComps hediff || TraitSilence.Suppresses(hediff))
                     continue;
 
                 var comps = hediff.comps;

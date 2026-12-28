@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -18,7 +19,8 @@ namespace QING_Traits.Patches
             // 对建筑造成的伤害乘数补丁
             harmony.Patch(
                 AccessTools.Method(typeof(DamageWorker), nameof(DamageWorker.Apply)),
-                prefix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(HautsDamageWorker_ApplyPrefix))
+                prefix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(HautsDamageWorker_ApplyPrefix)),
+                postfix: new HarmonyMethod(typeof(Patch_伤害乘数), nameof(BreachShockwavePostfix))
             );
             
             // 对非自然实体造成的伤害乘数补丁
@@ -33,8 +35,12 @@ namespace QING_Traits.Patches
         /// </summary>
         /// <param name="dinfo">伤害信息</param>
         /// <param name="victim">伤害目标</param>
-        public static void HautsDamageWorker_ApplyPrefix(ref DamageInfo dinfo, Thing victim)
+        public static void HautsDamageWorker_ApplyPrefix(ref DamageInfo dinfo, Thing victim, out Map __state)
         {
+            __state = victim is Building { Spawned: true } &&
+                dinfo.Instigator is Pawn attacker &&
+                Ability_ToggleMode.IsActive(attacker, QING_TraitsDefOf.QING_BreachShockwave)
+                ? victim.Map : null;
             Pawn pawn = null;
             bool flag = false;
             if (dinfo.Instigator != null)
@@ -71,6 +77,37 @@ namespace QING_Traits.Patches
             }
         }
         
+        private static void BreachShockwavePostfix(Thing victim, Map __state)
+        {
+            if (__state == null || !victim.Destroyed) return;
+
+            CellRect footprint = victim.OccupiedRect();
+            var neighbors = new HashSet<Building>();
+            foreach (IntVec3 cell in footprint.ExpandedBy(1))
+            {
+                if (!cell.InBounds(__state)) continue;
+                bool outsideX = cell.x < footprint.minX || cell.x > footprint.maxX;
+                bool outsideZ = cell.z < footprint.minZ || cell.z > footprint.maxZ;
+                if (outsideX == outsideZ) continue;
+
+                foreach (Thing thing in cell.GetThingList(__state))
+                    if (thing is Building { Spawned: true } building &&
+                        building.def.useHitPoints && building.def.destroyable)
+                        neighbors.Add(building);
+            }
+
+            FleckMaker.Static(victim.Position, __state, QING_TraitsDefOf.QING_Fleck_QuakeWave, 0.6f);
+            foreach (Building building in neighbors)
+            {
+                if (!building.Spawned) continue;
+                // 直接按耐久扣减，避免伤害倍率和冲击波递归。致死时走原版建筑销毁。
+                int loss = (building.MaxHitPoints + 2) / 5;
+                building.HitPoints = System.Math.Max(0, building.HitPoints - loss);
+                if (building.HitPoints == 0)
+                    building.Kill();
+            }
+        }
+
         /// <summary>
         /// 对非自然实体和机械族造成的伤害乘数补丁
         /// </summary>

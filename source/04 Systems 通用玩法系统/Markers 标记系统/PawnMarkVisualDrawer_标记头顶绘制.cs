@@ -6,21 +6,7 @@ using Verse;
 namespace QING_Traits
 {
     /// <summary>
-    /// 已标记角色的头顶标记绘制器（地图组件）。
-    ///
-    /// 设计意图：
-    /// 1. 只做「已标记角色」的头顶图标，不触碰 PawnRenderer 渲染树 ——
-    ///    位置一律由原版 GenMapUI.LabelDrawPosFor 换算成屏幕坐标，与姓名标签共用同一套定位逻辑，
-    ///    因此不会随 1.6 渲染树变动而失效，也不会与其它模组的渲染补丁抢执行时机。
-    /// 2. 图标使用本模组自带贴图 `UI/Icons/Star`（MoreTraits/Textures/UI/Icons/Star.png，512×512），
-    ///    在主线程静态加载一次后复用，等比缩放到头顶绘制。
-    /// 3. 阵营无关：标记是玩家的主动行为，标了谁就显示谁 —— 殖民者、访客、敌人一视同仁。
-    ///    （早期版本只画玩家派系，导致「标记敌人后头顶什么都没有」，属于设计失误，已移除该过滤。）
-    ///
-    /// 性能约定：
-    /// - 每帧遍历的是「已标记集合」（通常个位数），不遍历全图；
-    /// - 仅当前地图绘制，切到其它地图立刻返回；
-    /// - 离屏角色（屏幕坐标超出视野）直接跳过，不做任何绘制调用。
+    /// 手动星标与特性标记共用一行。手动星标独立于特性开关及阵营过滤。
     /// </summary>
     [StaticConstructorOnStartup]
     public class PawnMarkVisualDrawer(Map map) : MapComponent(map)
@@ -58,6 +44,9 @@ namespace QING_Traits
         /// <summary>复用的查询缓冲，避免每帧分配 List</summary>
         private readonly List<Pawn> markBuffer = [];
 
+        private readonly TraitMarkerRegistry.Candidates candidates = new();
+        private readonly List<TraitMarkerRegistry.Marker> visible = [];
+
         #endregion
 
         #region 每帧绘制
@@ -92,54 +81,27 @@ namespace QING_Traits
                 return;
             }
 
-            GameComponent_PawnMark manager = GameComponent_PawnMark.Get();
-            if (manager == null || manager.Count == 0)
-            {
-                return;
-            }
+            if (Event.current.type != EventType.Repaint) return;
+            var manager = GameComponent_PawnMark.Get();
+            var settings = Qing_Mod.Settings;
+            bool automatic = settings?.ShowTraitMarkers == true && TraitMarkerRegistry.Entries.Count > 0;
+            if (!automatic && (manager == null || manager.Count == 0)) return;
 
             try
             {
-                // 复用缓冲：GetAll 内部已自行 Clear，不产生新集合
-                if (manager.GetAll(markBuffer) == 0)
-                {
-                    return;
-                }
+                float now = Time.realtimeSinceStartup;
+                var holders = automatic ? candidates.Get(map, now) : null;
+                int manualCount = manager?.GetAll(markBuffer) ?? 0;
+                if (manualCount == 0 && (holders == null || holders.Count == 0)) return;
 
-                // 屏幕高度用于视图外剔除；y 轴在 GenMapUI 的口径里是「从上往下」增长
-                float screenHeight = UI.screenHeight;
-                float screenWidth = UI.screenWidth;
-
-                // 脉冲：用真实时间驱动，暂停时依然轻微呼吸，便于在密集人群中一眼看到
                 float pulse = Mathf.Lerp(PulseMinAlpha, 1f,
-                    (Mathf.Sin(Time.realtimeSinceStartup * Mathf.PI * 2f / PulsePeriodSeconds) + 1f) * 0.5f);
-
-                for (int i = 0; i < markBuffer.Count; i++)
-                {
-                    Pawn pawn = markBuffer[i];
-
-                    // 防御：缓存中的角色可能已销毁 / 已死亡 / 已离开地图
-                    if (pawn == null || pawn.Destroyed || pawn.Dead || !pawn.Spawned || pawn.Map != map)
-                    {
-                        continue;
-                    }
-
-                    // 不再按阵营过滤：标记是玩家主动行为，标了谁就该看见谁。
-                    // （早期版本在这里跳过非玩家派系，导致标记敌人后头顶不显示图标，属于设计失误。）
-                    // 若日后需要区分敌我，这里读 pawn.HostileTo(Faction.OfPlayer) 去切换 DrawMarkBlock 的调色即可。
-
-                    // 与姓名标签共用同一套定位（worldOffsetZ = -0.4 即原版标签基准位置）
-                    Vector2 labelPos = GenMapUI.LabelDrawPosFor(pawn, -0.4f);
-
-                    // 离屏剔除：视野外的角色不做任何绘制调用
-                    if (labelPos.x < -ScreenCullMargin || labelPos.x > screenWidth + ScreenCullMargin
-                        || labelPos.y < -ScreenCullMargin || labelPos.y > screenHeight + ScreenCullMargin)
-                    {
-                        continue;
-                    }
-
-                    DrawMarkBlock(labelPos, GameComponent_PawnMark.MarkColorOf(manager.GetData(pawn)?.colorIndex ?? 0), pulse);
-                }
+                    (Mathf.Sin(now * Mathf.PI * 2f / PulsePeriodSeconds) + 1f) * 0.5f);
+                for (int i = 0; i < manualCount; i++)
+                    DrawRow(markBuffer[i], true, automatic ? settings : null, pulse);
+                if (holders != null)
+                    foreach (var pawn in holders)
+                        if (manualCount == 0 || !manager.IsMarked(pawn))
+                            DrawRow(pawn, false, settings, pulse);
             }
             catch (System.Exception ex)
             {
@@ -152,41 +114,55 @@ namespace QING_Traits
             }
         }
 
-        /// <summary>
-        /// 绘制单个标记图标：把 Star.png 等比缩放到 MarkSize 的方块里居中绘制。
-        /// 颜色只用来驱动脉冲透明度（GUI.color 的 RGB 保持白色，让贴图保持自己的配色）。
-        /// </summary>
-        private static void DrawMarkBlock(Vector2 labelPos, Color markColor, float alpha)
+        private void DrawRow(Pawn pawn, bool manual, Qing_ModSettings settings, float pulse)
         {
-            // 图标缺失（贴图未随包分发等）时静默跳过，不红字、不影响其它绘制
-            if (StarIcon == null)
+            if (pawn == null || pawn.Destroyed || pawn.Dead || !pawn.Spawned || pawn.Map != map ||
+                map.fogGrid.IsFogged(pawn.Position) || pawn.IsHiddenFromPlayer()) return;
+
+            Vector2 pos = GenMapUI.LabelDrawPosFor(pawn, -0.4f);
+            if (pos.x < -ScreenCullMargin || pos.x > UI.screenWidth + ScreenCullMargin ||
+                pos.y < -ScreenCullMargin || pos.y > UI.screenHeight + ScreenCullMargin) return;
+
+            visible.Clear();
+            if (settings != null && pawn.story?.traits is { } traits &&
+                (IsPlayerSide(pawn) ? settings.MarkPlayerPawns :
+                    pawn.HostileTo(Faction.OfPlayer) ? settings.MarkHostiles : settings.MarkNeutrals))
             {
-                return;
+                TraitMarkerRegistry.Collect(traits, settings, visible);
             }
 
-            Rect iconRect = new(
-                labelPos.x - MarkSize * 0.5f,
-                labelPos.y + MarkOffsetY,
-                MarkSize,
-                MarkSize);
-
-            Color prevColor = GUI.color;
+            const float gap = 2f;
+            bool star = manual && StarIcon != null;
+            if (!star && visible.Count == 0) return;
+            float size = settings?.TraitMarkerSize ?? MarkSize;
+            float width = (star ? MarkSize + gap : 0f) + visible.Count * (size + gap) - gap;
+            float x = pos.x - width / 2f;
+            float bottom = pos.y + MarkOffsetY + MarkSize;
+            Color previous = GUI.color;
             try
             {
-                // 贴图自带配色，这里只用 alpha 做脉冲；RGB 固定白色避免把星形染色成奇怪的颜色。
-                // 若日后想按标记色染色，把下一行换成 markColor 并去掉 alpha 相乘即可。
-                GUI.color = new Color(1f, 1f, 1f, alpha);
-                GUI.DrawTexture(iconRect, StarIcon);
+                if (star)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, pulse);
+                    GUI.DrawTexture(new Rect(x, bottom - MarkSize, MarkSize, MarkSize), StarIcon);
+                    x += MarkSize + gap;
+                }
+                foreach (var entry in visible)
+                {
+                    GUI.color = new Color(1f, 1f, 1f, entry.Rule.pulse ? pulse : 1f);
+                    entry.Icon.Draw(new Rect(x, bottom - size, size, size));
+                    x += size + gap;
+                }
             }
             finally
             {
-                GUI.color = prevColor;
+                GUI.color = previous;
             }
         }
 
         /// <summary>
         /// 是否属于「玩家一侧」：殖民者 / 奴隶 / 囚犯 / 玩家派系角色。
-        /// 当前绘制逻辑已不按阵营过滤（标记谁就显示谁），此方法保留供日后「区分敌我配色」等功能复用。
+        /// 仅特性标记按阵营过滤。
         /// Faction.OfPlayer 在部分场景（观战、剧本编辑）可能为 null，此处已做防御。
         /// </summary>
         private static bool IsPlayerSide(Pawn pawn)
@@ -211,7 +187,7 @@ namespace QING_Traits
 
         /// <summary>
         /// 获取或创建地图上的绘制组件。
-        /// 当前实现下组件由调用方按需挂载（见 Window_TraitMonitorConsole 的 EnsureVisualDrawer），
+        /// 地图初始化时由 Map.FillComponents 自动创建，
         /// 保留本方法便于其它入口复用同一套「取不到就建」的逻辑。
         /// </summary>
         public static PawnMarkVisualDrawer GetOrCreate(Map targetMap)

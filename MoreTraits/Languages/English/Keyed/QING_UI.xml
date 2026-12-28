@@ -27,11 +27,6 @@
 	<WorkTag_ManualSkilled>Manual Skilled</WorkTag_ManualSkilled>
 	<WorkTag_ManualDumb>Manual Dumb</WorkTag_ManualDumb>
 
-	<!-- UI显示设置 / UI Display Settings -->
-	<QING_Settings_UI_Title>UI Display Settings</QING_Settings_UI_Title>
-	<QING_Settings_UI_ShowForcedPassions>Show Forced Passions</QING_Settings_UI_ShowForcedPassions>
-	<QING_Settings_UI_ShowDisabledWorkTags>Show Disabled Work</QING_Settings_UI_ShowDisabledWorkTags>
-	<QING_Settings_UI_Info>Controls whether to show forced passions and disabled work info in trait tooltips</QING_Settings_UI_Info>
 
 	<!-- 健康状态免疫通知 / Hediff Immunity Notification -->
 	<QING_TraitHediffImmunity_ImmuneMessage>{0} is immune to {1}</QING_TraitHediffImmunity_ImmuneMessage>
@@ -169,8 +164,6 @@
 	<QING_EnterFail_IsWorkingOrOccupied>Building is working or already has a subject</QING_EnterFail_IsWorkingOrOccupied>
 	<QING_EnterFail_ContainerRejected>Container rejected entry</QING_EnterFail_ContainerRejected>
 
-	<!-- ==================== Settings Message ==================== -->
-	<QING_Settings_RarityNotFound>Rarity not found: {0}</QING_Settings_RarityNotFound>
 
 	<!-- ==================== Shield System Labels ==================== -->
 	<QING_Shield_Label_Cooldown>Cooldown {0} ({1})</QING_Shield_Label_Cooldown>
@@ -300,4 +293,68 @@
 	<!-- Mech panel: shown in the Energy column for mechanoids that have no energy need (Qing's "Built-in Power") -->
 	<QING_MechPanel_BuiltinPower>Built-in power</QING_MechPanel_BuiltinPower>
 
+	<QING_Manual_ch1_welcome>Getting started</QING_Manual_ch1_welcome>
+	<QING_Manual_start>Quick start</QING_Manual_start>
+	<QING_Manual_ch1_status>Version and DLC</QING_Manual_ch1_status>
+	<QING_Manual_ch5_howto>Getting traits</QING_Manual_ch5_howto>
+	<QING_Manual_ch2_traits>Trait gallery</QING_Manual_ch2_traits>
+	<QING_Manual_ch2_byrarity>Browse traits</QING_Manual_ch2_byrarity>
+	<QING_Manual_ch2_rarity>Rarity guide</QING_Manual_ch2_rarity>
+	<QING_Manual_ch3_trait_tags>Trait tags</QING_Manual_ch3_trait_tags>
+	<QING_Manual_conflicts>Conflicts</QING_Manual_conflicts>
+	<QING_Manual_ch3_glossary>Mechanics</QING_Manual_ch3_glossary>
+	<QING_Manual_ch3_tags>How traits work</QING_Manual_ch3_tags>
+	<QING_Manual_ch3_common>Glossary</QING_Manual_ch3_common>
+	<QING_Manual_ch3_common_attributes>New stats</QING_Manual_ch3_common_attributes>
+	<QING_Manual_pools>Trait pools</QING_Manual_pools>
+	<QING_Manual_fit>Pawn eligibility</QING_Manual_fit>
+	<QING_Manual_bonds>Trait bonds</QING_Manual_bonds>
+	<QING_Manual_expansions>Expansions</QING_Manual_expansions>
+	<QING_Manual_ch3_dlc>Overview</QING_Manual_ch3_dlc>
+	<QING_Manual_ch3_royalty>Royalty</QING_Manual_ch3_royalty>
+	<QING_Manual_ch3_ideology>Ideology</QING_Manual_ch3_ideology>
+	<QING_Manual_ch3_biotech>Biotech</QING_Manual_ch3_biotech>
+	<QING_Manual_ch3_anomaly>Anomaly</QING_Manual_ch3_anomaly>
+	<QING_Manual_ch3_odyssey>Odyssey</QING_Manual_ch3_odyssey>
+	<QING_Manual_ch5_gameplay>Help</QING_Manual_ch5_gameplay>
+	<QING_Manual_ch5_events>Life events</QING_Manual_ch5_events>
+	<QING_Manual_ch2_console>Mod settings</QING_Manual_ch2_console>
+	<QING_Manual_monitor>Trait monitor</QING_Manual_monitor>
+	<QING_Manual_ch5_qa>FAQ</QING_Manual_ch5_qa>
+	<QING_Manual_ch7_feedback>About</QING_Manual_ch7_feedback>
+	<QING_Manual_ch1_author>Author's note</QING_Manual_ch1_author>
+	<QING_Manual_ch4_baseline>Background</QING_Manual_ch4_baseline>
+	<QING_Manual_ch4_shroud>The Shroud</QING_Manual_ch4_shroud>
+	<QING_Manual_ch7_authors>Contact and credits</QING_Manual_ch7_authors>
+	<QING_Manual_ch7_survey>Survey</QING_Manual_ch7_survey>
+	<QING_Manual_Home>Home</QING_Manual_Home>
+	<QING_Manual_Back>Back</QING_Manual_Back>
+	<QING_Manual_Search>Search manual</QING_Manual_Search>
+	<QING_Manual_Results>Pages</QING_Manual_Results>
+	<QING_Manual_Empty>No matches</QING_Manual_Empty>
+	<QING_Manual_Outline>On this page</QING_Manual_Outline>
+	<QING_Manual_Tag>All tags</QING_Manual_Tag>
+	<QING_Manual_Name>By name</QING_Manual_Name>
+	<QING_Manual_Rank>By rarity</QING_Manual_Rank>
+	<QING_Manual_On>Active</QING_Manual_On>
+	<QING_Manual_Off>Inactive</QING_Manual_Off>
+	<QING_Manual_Core>Required</QING_Manual_Core>
+	<QING_Manual_Count>Loaded traits (incl. degrees)</QING_Manual_Count>
+	<QING_Manual_Own>This mod</QING_Manual_Own>
+	<QING_Manual_Links>Conflicting traits</QING_Manual_Links>
+	<QING_Manual_Degrees>Other degrees</QING_Manual_Degrees>
+	<QING_Manual_Read>Select a trait for details</QING_Manual_Read>
+	<QING_Manual_Version>Mod version</QING_Manual_Version>
+	<QING_Manual_Required>Biotech is required. Other expansions are optional.</QING_Manual_Required>
+	<QING_Manual_Missing>Version unavailable</QING_Manual_Missing>
+	<QING_Manual_Resize>Enlarge the window to read the manual.</QING_Manual_Resize>
+	<QING_RarityColorPicker_Title>Choose a color for {0}</QING_RarityColorPicker_Title>
+	<QING_RaritySelector_Title>Select trait rarity</QING_RaritySelector_Title>
+	<QING_RaritySelector_TraitInfo>Trait: {0}</QING_RaritySelector_TraitInfo>
+	<QING_RaritySelector_Select>Select</QING_RaritySelector_Select>
+	<QING_RaritySelector_Confirm>Confirm</QING_RaritySelector_Confirm>
+	<QING_RaritySelector_Cancel>Cancel</QING_RaritySelector_Cancel>
+	<QING_SkillSelect_Header>{0} · {1} · Select a skill for {2}</QING_SkillSelect_Header>
+	<QING_SkillSelect_Description>Skill level: {0} → {1}\nNew passion: {2}</QING_SkillSelect_Description>
+	<QING_SkillSelect_NoSelection>Select a skill to see the changes.</QING_SkillSelect_NoSelection>
 </LanguageData>

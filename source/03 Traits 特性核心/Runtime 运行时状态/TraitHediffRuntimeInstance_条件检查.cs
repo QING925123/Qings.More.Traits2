@@ -60,20 +60,20 @@ namespace QING_Traits
                 if (cachedCheckerByConfig == null)
                     cachedCheckerByConfig = new Dictionary<CheckerConfig, ConditionCheckerBase>();
 
-                if (!cachedCheckerByConfig.TryGetValue(cfg, out var checker) || checker == null)
+                if (!cachedCheckerByConfig.TryGetValue(cfg, out var checker))
                 {
                     if (cfg.CheckerId is "PawnLight" or "PawnWeather" or "PawnGameCondition" or "PawnSpaceHabitat" or "PawnMood")
                         checker = sharedConditions.GetValue(cfg, CreateShared);
                     else
                     {
                         checker = GetOrCreateCachedChecker(cfg);
-                        ConfigureDynamicChecker(checker, cfg);
+                        if (checker != null) ConfigureDynamicChecker(checker, cfg);
                     }
                     cachedCheckerByConfig[cfg] = checker;
                 }
 
                 // 执行检测
-                if (!checker.Check(context))
+                if (checker == null || !checker.Check(context))
                     return false;
             }
 
@@ -94,6 +94,11 @@ namespace QING_Traits
         /// </summary>
         private ConditionCheckerBase GetOrCreateCachedChecker(CheckerConfig cfg)
         {
+            if (string.IsNullOrWhiteSpace(cfg.CheckerId)) return null;
+            if (CheckerParameterFactory.Handles(cfg.CheckerId))
+                return CheckerParameterFactory.Create(cfg.CheckerId, cfg.Parameters, cfg.MixedParameters);
+            if (PawnBodyPartCheckerFactory.Handles(cfg.CheckerId))
+                return PawnBodyPartCheckerFactory.Create(cfg.CheckerId, cfg.Parameters, mixed: cfg.MixedParameters);
             switch (cfg.CheckerId)
             {
                 // 参数化检测器每个配置独立持有实例（由 CheckConditions 按 cfg 缓存，只配置一次），
@@ -115,8 +120,8 @@ namespace QING_Traits
                     var checker = ConditionCheckerRegistry.GetChecker(cfg.CheckerId) as ConditionCheckerBase;
                     if (checker == null)
                     {
-                        LogUtil.Warning($"[TraitHediffRuntimeInstance] 未找到检测器: {cfg.CheckerId}，将创建临时实例");
-                        checker = new PawnMoodChecker(); // 兜底，避免NullReference
+                        string message = $"[TraitHediffRuntimeInstance] 未找到检测器: {cfg.CheckerId}，条件失败";
+                        LogUtil.WarningOnce(message, message.GetHashCode());
                     }
                     return checker;
             }
@@ -365,24 +370,6 @@ namespace QING_Traits
             // 击杀效果持续一定时间后消失
             int durationTicks = config.durationTicks > 0 ? config.durationTicks : 60000; // 默认1天
             return GenTicks.TicksGame - lastTick < durationTicks;
-        }
-
-        /// <summary>
-        /// 检查健康状态是否是自管理类型
-        /// </summary>
-        private static bool IsSelfManagedHediff(HediffDef hediffDef)
-        {
-            if (hediffDef?.comps == null) return false;
-
-            foreach (var comp in hediffDef.comps)
-            {
-                // 使用 comp.compClass 获取 HediffComp 的实际类型，而不是 comp.GetType()
-                // comp.GetType() 返回的是 HediffCompProperties 的类型，这会导致无法正确识别自管理组件
-                if (comp != null && comp.compClass != null && SelfManagedHediffConfigManager.IsSelfManagedComp(comp.compClass))
-                    return true;
-            }
-
-            return false;
         }
 
         #endregion

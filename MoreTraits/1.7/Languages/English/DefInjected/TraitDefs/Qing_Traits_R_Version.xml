@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: 癫狂契护 -->
+	<QING_DKQH.degreeDatas.0.label>Frenzied Pact</QING_DKQH.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的脑海里住着黑暗超凡智能霍拉克斯留下的低语。这让{PAWN_nameDef}的理智比常人更脆弱，更容易跌进精神崩溃；可一旦陷入疯狂，霍拉克斯的赐福会让刀剑与火焰反而难以伤及{PAWN_pronoun}半分。但每次从癫狂中清醒，回响都会把{PAWN_nameDef}再次推向崩溃的边缘。\n\n【状态】\n - 崩溃状态下承伤 ×15%\n - 每次从精神崩溃中清醒获得高额情绪减益。 -->
+	<QING_DKQH.degreeDatas.0.description>{PAWN_nameDef}'s mind is inhabited by whispers left behind by Horax, the dark archotech. This leaves {PAWN_nameDef}'s sanity more fragile than most, and {PAWN_pronoun} more easily falls into a mental break; yet once lost to madness, Horax's blessing makes blade and flame scarcely able to wound {PAWN_pronoun} at all. But every time {PAWN_pronoun} wakes from frenzy, the echo pushes {PAWN_nameDef} back toward the brink of breaking once more.\n\n&lt;color=#00FF00&gt;【Status】\n - While in a mental break, incoming damage ×15%\n - Each time {PAWN_pronoun} recovers from a mental break, gains a large mood penalty.&lt;/color&gt;</QING_DKQH.degreeDatas.0.description>
+	<QING_KXZ.degreeDatas.0.label>Flagellant</QING_KXZ.degreeDatas.0.label>
+	<QING_KXZ.degreeDatas.0.description>{PAWN_nameDef} believes that suffering purifies the soul. Each scar bears witness to an act of devotion.\n\n&lt;color=#00FF00&gt;【Status】\n - Each permanent scar grants +5 mood, up to +50.\n - Each permanent scar grants +10% move speed, up to +100%.&lt;/color&gt;</QING_KXZ.degreeDatas.0.description>
+</LanguageData>

@@ -134,6 +134,7 @@ namespace QING_Traits
                     damageFalloff: false
                 );
 
+                QingDeathFxAPI.Play(reward.deathFx, map, center);
                 LogUtil.Message($"奖励爆炸：位置 {center}, 半径 {reward.explosionRadius:F1}, 伤害 {reward.explosionDamage}");
             }
             catch (Exception ex)
@@ -207,13 +208,16 @@ namespace QING_Traits
             if (!position.IsValid) return;
             if (reward.visualEffectRadius <= 0f) return;
 
-            string effectType = (reward.visualEffectType ?? "Gas").ToLower();
+            string effectType = (reward.visualEffectType ?? "Gas").ToLowerInvariant();
             float intensity = Mathf.Max(0.1f, reward.visualEffectIntensity);
 
             try
             {
                 switch (effectType)
                 {
+                    case "sequence":
+                        QingDeathFxAPI.Play(reward.deathFx, map, position);
+                        break;
                     case "gas":
                         if (reward.visualEffectUseFilth)
                             VisualHelper_CreateFilth(position, map,

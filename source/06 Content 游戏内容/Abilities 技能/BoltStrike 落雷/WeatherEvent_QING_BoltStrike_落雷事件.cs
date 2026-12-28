@@ -17,7 +17,7 @@ namespace QING_Traits
     ///
     /// 于是我们只接管两件事：
     /// - FireEvent：落雷瞬间的音效、爆炸、粒子、自定义伤害；
-    /// - WeatherEventDraw：雷柱本身的绘制（复刻原版 30 行，材质与 Mesh 池都复用原版资源）。
+    /// - WeatherEventDraw：提交落点与分叉雷柱，绘制器不可用时回退到原版雷柱。
     ///
     /// 性能前提：本类实例只活在天气事件的短生命周期里（duration = 15~60 tick，由父类随机），
     /// 事件过期后由 WeatherManager 自动回收，不进入任何静态容器，因此不存在泄漏。
@@ -30,6 +30,8 @@ namespace QING_Traits
 
         /// <summary>本事件的雷柱 Mesh。每次 FireEvent 重新从原版池里取，避免连续落雷复用同一根导致叠影。</summary>
         private Mesh boltMesh;
+        private int strikeTick;
+        private bool submitted;
 
         /// <summary>
         /// 雷柱材质。与原版 WeatherEvent_LightningStrike 同源（Weather/LightningBolt），
@@ -101,6 +103,8 @@ namespace QING_Traits
 
             // 3. 取一根雷柱 mesh（原版池化，最多缓存 20 根后循环复用）
             boltMesh = LightningBoltMeshPool.RandomBoltMesh;
+            strikeTick = Find.TickManager.TicksGame;
+            submitted = false;
 
             // 4. 雾下的格子不产生爆炸与粒子（原版行为：看不到的地方不演特效）
             if (!strikeCell.Fogged(map))
@@ -113,7 +117,8 @@ namespace QING_Traits
 
                 // 4.3 原版同款粒子：烟雾 / 微型火花 / 闪电辉光，各 4 次
                 Vector3 loc = strikeCell.ToVector3Shifted();
-                for (int i = 0; i < 4; i++)
+                int bursts = QingAbilityFxAPI.Active("QING_Ability_LightningStrike") ? 4 : 0;
+                for (int i = 0; i < bursts; i++)
                 {
                     FleckMaker.ThrowSmoke(loc, map, 1.5f);
                     FleckMaker.ThrowMicroSparks(loc, map);
@@ -191,9 +196,22 @@ namespace QING_Traits
         /// </summary>
         public override void WeatherEventDraw()
         {
-            if (boltMesh == null)
+            if (boltMesh == null || !QingAbilityFxAPI.Active("QING_Ability_LightningStrike"))
             {
                 return;
+            }
+
+            // 保留原绘制入口：重置包跳过 WeatherEventDraw 时不会登记第二道雷。
+            // 每个天气事件只提交一次，年龄以真实落雷时刻为准，切图不会补播旧雷。
+            if (submitted || strikeCell.Fogged(map)) return;
+            if (Find.CurrentMap == map)
+            {
+                var visuals = map.GetComponent<TraitDraftVisualDrawer>()?.EnsureAbilityEffects();
+                if (visuals?.QueueStrike(strikeCell, strikeTick, explosionRadius) == true)
+                {
+                    submitted = true;
+                    return;
+                }
             }
 
             Graphics.DrawMesh(

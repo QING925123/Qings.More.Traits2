@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <AbilityDef Abstract="False">
+        <modExtensions>
+            <li Class="QING_Traits.QING_AbilityAudio">
+                <manual>true</manual>
+                <warmup>
+                  <li><at>0.0</at><sound>QING_Skill_SilenceField_Charge1</sound></li>
+                </warmup>
+                <finish>QING_Skill_SilenceField_Finish</finish>
+            </li>
+        </modExtensions>
+        <defName>QING_SilenceField</defName>
+        <label>静默立场</label>
+        <description>在15格内指定一处位置，展开半径5格的静默立场，持续2游戏小时。立场压制范围内所有角色身上由「青的更多特性2」提供的特性效果，包括施放者与友军。离开立场后恢复。冷却8游戏小时。</description>
+        <iconPath>UI/Abilities/SilenceField</iconPath>
+        <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+        <hostile>false</hostile>
+        <cooldownTicksRange>20000</cooldownTicksRange>
+        <verbProperties>
+            <verbClass>Verb_CastAbility</verbClass>
+            <range>15</range>
+            <warmupTime>0.25</warmupTime>
+            <requireLineOfSight>true</requireLineOfSight>
+            <targetParams>
+                <canTargetLocations>true</canTargetLocations>
+                <canTargetPawns>false</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetItems>false</canTargetItems>
+            </targetParams>
+        </verbProperties>
+        <comps>
+            <li Class="QING_Traits.CompProperties_SilenceField" />
+        </comps>
+    </AbilityDef>
+</Defs>

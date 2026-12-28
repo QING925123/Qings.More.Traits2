@@ -319,23 +319,49 @@ namespace QING_Traits
             }
         }
 
-        private static void ExecuteIncidentReward(TraitRewardConfig reward, Map map)
+        // 存档原有的叙事者模组缺失时，难度可能仍在，但原版计算威胁点数会解引用空的 def。
+        private static bool CanCalculateThreatPoints(string source)
         {
-            if (map == null || string.IsNullOrEmpty(reward.incidentDef)) return;
+            var storyteller = Find.Storyteller;
+            if (storyteller?.difficulty != null && storyteller.def?.pointsFactorFromDaysPassed != null)
+                return true;
+
+            LogUtil.WarningOnce($"[TraitReward] 叙事者或其威胁点数配置缺失，已跳过本次 {source}。请检查叙事者模组并在游戏选项中重新选择故事叙述者。", 908302);
+            return false;
+        }
+
+        private static bool ExecuteIncidentReward(TraitRewardConfig reward, Map map)
+        {
+            if (map == null || string.IsNullOrEmpty(reward.incidentDef)) return false;
 
             // P0修复：改用联机兼容的确定性随机判定。这里优先用地图第一个殖民者作为稳定pawn上下文（找不到则为null，退化为tick+context仍然跨端一致）
             Pawn stablePawn = map?.mapPawns?.FreeColonists?.FirstOrDefault();
-            if (!MPSafeRandom.Chance(reward.incidentChance, stablePawn, "RewardIncident_" + reward.incidentDef)) return;
+            if (!MPSafeRandom.Chance(reward.incidentChance, stablePawn, "RewardIncident_" + reward.incidentDef)) return false;
 
             IncidentDef incident = DefDatabase<IncidentDef>.GetNamedSilentFail(reward.incidentDef);
             if (incident == null)
             {
                 LogUtil.Warning($"未找到 IncidentDef: {reward.incidentDef}");
-                return;
+                return false;
+            }
+
+            var storyteller = Find.Storyteller;
+            if (storyteller?.difficulty == null)
+            {
+                LogUtil.WarningOnce($"[TraitReward] 叙事者或难度缺失，已跳过本次 {incident.defName}。请在游戏选项中重新选择故事叙述者。", 908303);
+                return false;
             }
 
             IncidentParms incidentParms;
-            if (reward.incidentParms != null)
+            if (incident.defName == "SolarFlare")
+            {
+                // 耀斑导体每三天触发世界事件，跳过叙事者的自然重触发间隔。
+                // 仍走 TryFire，由原版检查已有耀斑和世界状态互斥。
+                if (incident.category.needsParmsPoints && !CanCalculateThreatPoints(incident.defName)) return false;
+                incidentParms = StorytellerUtility.DefaultParmsNow(incident.category, Find.World);
+                incidentParms.forced = true;
+            }
+            else if (reward.incidentParms != null)
             {
                 // 事件计数器兼容：使用配置的自定义参数，并强制修正目标地图/强制标记
                 incidentParms = reward.incidentParms;
@@ -356,6 +382,7 @@ namespace QING_Traits
                 // 事件自身类别可能为 null，兜底 ThreatSmall 防止 DefaultParmsNow 空引用
                 categoryDef ??= incident.category ?? IncidentCategoryDefOf.ThreatSmall;
 
+                if (categoryDef.needsParmsPoints && !CanCalculateThreatPoints(incident.defName)) return false;
                 incidentParms = StorytellerUtility.DefaultParmsNow(categoryDef, map);
             }
 
@@ -371,7 +398,7 @@ namespace QING_Traits
                 incidentParms.points = reward.incidentPointsMax;
             }
 
-            Find.Storyteller.TryFire(new FiringIncident(incident, null, incidentParms));
+            return storyteller.TryFire(new FiringIncident(incident, null, incidentParms));
         }
 
         private static void ExecuteDevelopmentPointsReward(TraitRewardConfig reward, Pawn traitHolder)
@@ -779,9 +806,9 @@ namespace QING_Traits
             }
         }
 
-        private static void ExecuteCustomReward(TraitRewardConfig reward, Pawn traitHolder)
+        private static bool ExecuteCustomReward(TraitRewardConfig reward, Pawn traitHolder)
         {
-            if (string.IsNullOrEmpty(reward.customEffectId)) return;
+            if (string.IsNullOrEmpty(reward.customEffectId)) return false;
 
             switch (reward.customEffectId)
             {
@@ -840,9 +867,10 @@ namespace QING_Traits
 
                 case "QING_GenerateRandomQuest":
                     // 清剿令(密文猎手)：生成一个自然随机任务
-                    ExecuteGenerateRandomQuestReward(reward, traitHolder);
-                    break;
+                    return ExecuteGenerateRandomQuestReward(reward, traitHolder);
             }
+            // 其余自定义效果沿用原有通知规则。
+            return true;
         }
 
         /// <summary>
@@ -850,14 +878,15 @@ namespace QING_Traits
         /// 复用原版自然随机任务选择器：从全库（原版+DLC+本Mod投放）按权重抽取一个可运行任务，
         /// 生成后任务系统会自动弹出"任务到达"信件（QuestUtility 内部处理，无需额外 UI 文本）。
         /// </summary>
-        private static void ExecuteGenerateRandomQuestReward(TraitRewardConfig reward, Pawn traitHolder)
+        private static bool ExecuteGenerateRandomQuestReward(TraitRewardConfig reward, Pawn traitHolder)
         {
             // 防御性空值检查：持有者必须存在且位于某个地图上
-            if (traitHolder == null || traitHolder.MapHeld == null) return;
+            if (traitHolder == null || traitHolder.MapHeld == null) return false;
 
             Map map = traitHolder.MapHeld;
 
             // 任务点数：默认取当前叙事者威胁点数，与自然随机任务难度曲线一致
+            if (reward.questPoints <= 0f && !CanCalculateThreatPoints("清剿令")) return false;
             float points = reward.questPoints > 0f
                 ? reward.questPoints
                 : StorytellerUtility.DefaultThreatPointsNow(map);
@@ -883,7 +912,7 @@ namespace QING_Traits
             if (chosen == null)
             {
                 LogUtil.Warning("清剿令译解：当前没有可生成的自然随机任务，本次触发落空。");
-                return;
+                return false;
             }
 
             // 生成任务并加入任务管理器（生成阶段同样兜底，避免单个任务定义数据异常把奖励流程整条打断）
@@ -896,10 +925,10 @@ namespace QING_Traits
             {
                 LogUtil.Warning(
                     $"清剿令译解：任务 {chosen.defName} 生成失败（{ex.GetType().Name}: {ex.Message}），本次触发落空。");
-                return;
+                return false;
             }
 
-            if (quest == null) return;
+            if (quest == null) return false;
 
             // 非隐藏任务且定义允许时，发送"任务到达"信件（原版机制，自动本地化）
             if (!quest.hidden && chosen.sendAvailableLetter)
@@ -908,6 +937,7 @@ namespace QING_Traits
             }
 
             LogUtil.Message($"清剿令译解成功：为殖民地生成了随机任务 {chosen.defName} (points={points:F0})");
+            return true;
         }
 
         /// <summary>

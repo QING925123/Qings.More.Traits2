@@ -62,6 +62,9 @@ namespace QING_Traits.PatchSystem
             if (__instance.TotallyDisabled) return true;
 
             Pawn holder = __instance.Pawn;
+            if (StarArchive.Injecting == __instance) return true;
+            if ((direct || ignoreLearnRate) && holder.health?.hediffSet.HasHediff(StarDefs.QING_StarAvatar) == true)
+                return false;
             if (!QING_CLPTTraitCache.Has(holder)) return true;
 
             // 只有在特性存在时才建池子，避免给无关角色留空条目

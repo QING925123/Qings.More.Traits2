@@ -112,6 +112,16 @@ namespace QING_Traits
             h.TryGetComp<HediffComp_TraitSource>() ?? (externalSources.TryGetValue(h, out var source) ? source : null);
 
         private int nextOwnedPrune;
+
+        internal void RefreshOwnedHediffCaches()
+        {
+            if (ownedInstances == null) return;
+            foreach (var hediff in ownedInstances)
+                if (hediff?.pawn is { Dead: false } target && target != pawn &&
+                    target.health?.hediffSet is { } set && set.hediffs.Contains(hediff))
+                    TraitSilence.RefreshHediffCaches(target);
+        }
+
         private void RememberOwned(Hediff h)
         {
             // 仅在新实例或新增来源时调用。限频清除被外部移除的引用，避免范围挂载时逐个全查。
@@ -215,7 +225,7 @@ namespace QING_Traits
         private HashSet<Pawn> candidateBuffer;
         private List<Pawn> radiusBuffer;
 
-        private void ApplyRadiusEffect(HediffApplicationConfig config, bool isSelfManaged = false, bool isForced = false)
+        private void ApplyRadiusEffect(HediffApplicationConfig config, bool isForced = false)
         {
             Map map = pawn.Map;
             if (map == null) return;
@@ -279,7 +289,7 @@ namespace QING_Traits
                     affected.Add(target);
                 }
 
-                CleanupAffectedPawns(config, isSelfManaged || config.hediffAutoDisappearTicks > 0 ? null : valid);
+                CleanupAffectedPawns(config, config.hediffAutoDisappearTicks > 0 ? null : valid);
             }
             finally
             {

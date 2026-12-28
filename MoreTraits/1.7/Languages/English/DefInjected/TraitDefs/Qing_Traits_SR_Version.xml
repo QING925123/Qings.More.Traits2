@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+	<!-- EN: {PAWN_nameDef}对人体的每一道曲线都了如指掌。{PAWN_pronoun}只需扫一眼，就知道该把肩线收几分、腰身放几寸——在{PAWN_nameDef}手里，任何种族的衣物都像是为{PAWN_possessive}量身定做的。\n\n‹color=#00FF00› - 可穿戴任何种族的服装（仍需拥有对应身体部位）‹/color› -->
+	<QING_LCTY.degreeDatas.0.description>{PAWN_nameDef} knows every curve of a body at a glance. One look tells {PAWN_pronoun} how much to take in at the shoulder and let out at the waist—in {PAWN_possessive} hands, any race's apparel hangs as if it were made to measure.\n\n&lt;color=#00FF00&gt; - Can wear apparel of any race（still requires the matching body parts）&lt;/color&gt;</QING_LCTY.degreeDatas.0.description>
+	<!-- EN: 量体裁衣 -->
+	<QING_LCTY.degreeDatas.0.label>Tailored Fit</QING_LCTY.degreeDatas.0.label>
+  	<!-- EN: 唤雷者 -->
+	<QING_HLZ.degreeDatas.0.label>Stormcaller</QING_HLZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}的神经系统在多次电击事故后被重塑，能感知大气中的电荷梯度——{PAWN_pronoun}抬头看云，就知道哪片云已经蓄满了怒意。只要{PAWN_pronoun}抬手，云层便会应和，把积攒的电荷一次性导向{PAWN_possessive}所指之处。\n\n‹color=#00FF00›【技能】\n - “雷击”：在目标区域连续召下5道雷。每道雷在落点周围造成12点爆炸伤害。冷却2天。‹/color› -->
+	<QING_HLZ.degreeDatas.0.description>{PAWN_nameDef}'s nervous system was rewired by repeated electrocution accidents. {PAWN_pronoun} can feel the charge gradient in the air - {PAWN_pronoun} looks up at the clouds and simply knows which one is already brimming with fury. A single raised hand and the clouds obey, dumping their accumulated charge wherever {PAWN_pronoun} points.\n\n&lt;color=#00FF00&gt;【Ability】\n - “Lightning Strike”：Call down 5 lightning bolts in the selected area. Each bolt deals 12 explosive damage around its impact point. Cooldown: 2 days.&lt;/color&gt;</QING_HLZ.degreeDatas.0.description>
+	<!-- EN: 震地者 -->
+	<QING_ZDZ.degreeDatas.0.label>Earthshaker</QING_ZDZ.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}脚步沉重，一举一动都带着大地的震颤。{PAWN_pronoun}会借由跳跃腾空而起，当{PAWN_pronoun}落回地面的一刻会产生一股地震波，这股下坠的力道会让周围的所有生物难以站立。\n\n‹color=#00FF00› -  跳跃落地时，对3格内除自身外的所有角色造成无视护甲的钝击伤害，不分敌我。\n -  基础伤害为5点乘以目标当前健康百分比。未倒地的目标眩晕2秒。‹/color› -->
+	<QING_ZDZ.degreeDatas.0.description>{PAWN_nameDef}'s footsteps are heavy, and every movement {PAWN_pronoun} makes carries the tremor of the earth. {PAWN_pronoun} can soar into the air with a jump, and the instant {PAWN_pronoun} lands again, a seismic wave bursts forth—the force of the fall makes it hard for every creature around to stay on its feet.\n\n&lt;color=#00FF00&gt; - Landing a jump deals armour-ignoring blunt damage to all other pawns within 3 cells, friend or foe.\n - Damage scales with the target’s health percentage, from 5 at full health. Targets still standing are stunned for 2 seconds.&lt;/color&gt;</QING_ZDZ.degreeDatas.0.description>
+	<!-- EN: 应急扩容 -->
+	<QING_YJKR.degreeDatas.0.label>Emergency Expansion</QING_YJKR.degreeDatas.0.label>
+	<!-- EN: {PAWN_nameDef}总会在护盾彻底熄灭前留一手。{PAWN_pronoun}会主动压低护盾发生器的常规容量，把省下的能量封进一层应急回路——当护盾被击破的瞬间，这层回路会强行把护盾重新撑满，并将激发自身潜能。\n\n‹color=#00FF00› - 护盾被击破时，立刻将护盾补满（冷却 2 小时）\n - 因此效果补满护盾时，获得 5 小时「加速」（仅对原版护盾与本模组特性护盾生效）‹/color› -->
+	<QING_YJKR.degreeDatas.0.description>{PAWN_nameDef} always keeps one trick in reserve before the shield gutters out. {PAWN_pronoun} deliberately runs the emitter at reduced capacity, sealing the saved energy into an emergency circuit—the instant the shield is broken, that circuit forces it back to full and awakens {PAWN_possessive} latent potential.\n\n&lt;color=#00FF00&gt; - When the shield breaks, it is immediately refilled to full（2-hour cooldown）\n - Refilling the shield this way grants 5 hours of 「Accelerate」（applies only to vanilla shields and trait shields added by this mod）&lt;/color&gt;</QING_YJKR.degreeDatas.0.description>
+</LanguageData>

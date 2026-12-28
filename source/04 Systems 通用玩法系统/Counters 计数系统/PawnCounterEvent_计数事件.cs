@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using QING_Traits.EventSystem;
 using QING_Traits;
 using Verse;
 
@@ -96,6 +97,33 @@ namespace QING_Traits.EventBus
             ApplyCounter(counterEvent.Pawn, counterEvent.CounterType, counterEvent.Delta, counterEvent.Victim);
         }
 
+        /// <summary>仅在配置了相应成果计数器时检查持有者，避免常规制作扫描角色。</summary>
+        internal static bool HasResultCounter(Pawn pawn, CounterType type)
+        {
+            if (pawn?.health?.hediffSet == null) return false;
+            foreach (var counter in Qing_EventCounterCache.GetCounters(pawn))
+            {
+                var props = counter?.Props;
+                if (props?.counterType != type) continue;
+                if (type == CounterType.Craft ? props.craftResult != null : props.tradeResult != null) return true;
+            }
+            return false;
+        }
+
+        internal static void ApplyResult(Pawn pawn, CounterType type, in CraftOutcome craft, TradeLine[] trade)
+        {
+            if (pawn?.health?.hediffSet == null) return;
+            foreach (var counter in Qing_EventCounterCache.GetCounters(pawn))
+            {
+                var props = counter?.Props;
+                if (props?.counterType != type || props.craftResult != null && props.tradeResult != null) continue;
+                int units = type == CounterType.Craft
+                    ? props.craftResult?.Units(craft) ?? 0
+                    : props.tradeResult?.Units(trade) ?? 0;
+                if (units > 0) counter.AdvanceCounter(1, units);
+            }
+        }
+
         /// <summary>
         /// 对指定殖民者施加一次计数器递增（从原 11 处补丁方法体提取的统一实现）。
         ///
@@ -133,6 +161,9 @@ namespace QING_Traits.EventBus
                 // 类型不匹配的计数器直接跳过（同一 Pawn 身上可以挂多个不同种类的计数器）
                 if (counterComp.Props.counterType != counterType)
                     continue;
+
+                // 成果计数由 ApplyResult 处理，避免制作工作结束或普通成交再次推进。
+                if (counterComp.Props.craftResult != null || counterComp.Props.tradeResult != null) continue;
 
                 // 击杀类计数需要额外的目标过滤（白名单 / 黑名单 / 人类-动物-机械体开关）
                 if (counterType == CounterType.Kill && victim != null && !counterComp.IsValidKillTarget(victim))

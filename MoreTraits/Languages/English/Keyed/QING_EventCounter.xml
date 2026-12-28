@@ -46,4 +46,5 @@
     <QING_WeaponUpgrade_SlotSecondary>Secondary</QING_WeaponUpgrade_SlotSecondary>
     <!-- Reward line contents unified in QING_RewardLabels.xml -->
 
+    <QING_EventCounter_Type_RangedHostileKill>ranged kills of enemies</QING_EventCounter_Type_RangedHostileKill>
 </LanguageData>

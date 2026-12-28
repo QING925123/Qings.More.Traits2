@@ -47,6 +47,10 @@ namespace QING_Traits
                         .Replace("[PAWN_objective]", "QING_Placeholder_PawnObjective".Translate());
         }
 
+        // 角色语法解析会经由 MaxHitPoints 读取 Find.TickManager.TicksGame。
+        // Find.TickManager 自身直接解引用 Current.Game，主菜单必须从 Game 开始判空。
+        internal static bool CanBuildPawnTraitTip => Verse.Current.Game?.tickManager != null;
+
         /// <summary>
         /// 获取详细的特性提示文本
         /// </summary>
@@ -56,11 +60,12 @@ namespace QING_Traits
         /// <remarks>
         /// 【为什么是 static】标签管理页把 tooltip 求值包进 Func&lt;string&gt; 缓存到行数据里，
         /// 而那个行数据是静态缓存的 —— 静态上下文创建委托必须调用静态方法。
-        /// 本方法及下面四个被它调用的辅助方法都不读任何实例字段（只读静态 Settings 与 DefDatabase），
-        /// 因此整个链路可以安全降为 static。
         /// </remarks>
         private static string GetDetailedTraitTip(TraitDef def, TraitDegreeData data)
         {
+            if (!CanBuildPawnTraitTip)
+                return BuildFallbackDescription(def, data);
+
             try
             {
                 // 创建一个临时的pawn对象
@@ -76,7 +81,7 @@ namespace QING_Traits
                 if (string.IsNullOrEmpty(tipString) || tipString.Trim().Length < 10)
                 {
                     // 如果TipString返回的内容太少，使用回退方法
-                    return AppendTagLine(BuildFallbackDescription(def, data), def);
+                    return BuildFallbackDescription(def, data);
                 }
                 
                 // 检查tipString是否仍然包含未解析的占位符
@@ -137,9 +142,9 @@ namespace QING_Traits
         /// 把「特性池：人格、战斗」这一行接到提示文本末尾。
         /// 标签是注入式体系，原版 TraitDef 一个字段都不改，所以展示端要自己拼。
         /// </summary>
-        private static string AppendTagLine(string tip, TraitDef def)
+        internal static string AppendTagLine(string tip, TraitDef def)
         {
-            if (tip.NullOrEmpty() || def == null)
+            if (tip.NullOrEmpty() || def == null || Settings?.ShowTraitPoolTags == false)
             {
                 return tip;
             }
@@ -258,6 +263,7 @@ namespace QING_Traits
             // 1. 基础描述（使用FormatDescription处理占位符）
             string desc = data.description ?? def.description;
             sb.Append(FormatDescription(desc));
+            AppendStaticTraitEffects(sb, def, data);
 
             // 检查是否有任何属性需要显示
             bool hasAnyStats = data.skillGains.Count > 0 ||
@@ -388,7 +394,29 @@ namespace QING_Traits
                 }
             }
 
-            return sb.ToString();
+            string tip = AppendTagLine(sb.ToString().TrimEnd(), def);
+            return tip + "\n\n" + (def.modContentPack?.Name ?? "Unknown").Colorize(Color.gray);
+        }
+
+        /// <summary>按原版 Trait.GetPermaThoughts 的条件匹配永久心情，仅使用定义数据。</summary>
+        internal static void AppendStaticTraitEffects(StringBuilder sb, TraitDef def, TraitDegreeData data)
+        {
+            foreach (ThoughtDef thought in DefDatabase<ThoughtDef>.AllDefsListForReading)
+            {
+                if (thought.requiredTraits?.Contains(def) != true ||
+                    (thought.RequiresSpecificTraitsDegree && thought.requiredTraitsDegree != data.degree) ||
+                    !thought.IsSituational || thought.Worker is not ThoughtWorker_AlwaysActive ||
+                    thought.stages.NullOrEmpty())
+                    continue;
+
+                sb.AppendLine();
+                sb.Append($"  · {"PermanentMoodEffect".Translate()} {thought.stages[0].baseMoodEffect.ToStringByStyle(ToStringStyle.Integer, ToStringNumberSense.Offset)}");
+            }
+            if (data.painOffset != 0f)
+            {
+                sb.AppendLine();
+                sb.Append($"  · {"Pain".Translate()} {data.painOffset.ToStringByStyle(ToStringStyle.PercentOne, ToStringNumberSense.Offset)}");
+            }
         }
 
         /// <summary>

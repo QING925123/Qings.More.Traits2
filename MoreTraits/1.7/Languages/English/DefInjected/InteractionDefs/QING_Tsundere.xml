@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <QING_Tsundere_Talk.label>Mixed signals</QING_Tsundere_Talk.label>
+    <QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] held back a smile until [RECIPIENT_nameDef] looked away.</QING_Tsundere_Talk.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_BedPublic.label>Just passing by</QING_Tsundere_BedPublic.label>
+    <QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] made a detour to visit [RECIPIENT_nameDef] and insisted it was on the way.</QING_Tsundere_BedPublic.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_BedPrivate.label>At the bedside</QING_Tsundere_BedPrivate.label>
+    <QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] stayed by [RECIPIENT_nameDef]’s bed and quietly asked if it still hurt.</QING_Tsundere_BedPrivate.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_ComfortPublic.label>Awkward comfort</QING_Tsundere_ComfortPublic.label>
+    <QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] grumbled about [RECIPIENT_nameDef] looking glum, then stayed to keep [RECIPIENT_nameDef] company.</QING_Tsundere_ComfortPublic.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_ComfortPrivate.label>Quiet company</QING_Tsundere_ComfortPrivate.label>
+    <QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] quietly kept [RECIPIENT_nameDef] company.</QING_Tsundere_ComfortPrivate.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_MealPublic.label>A spare meal</QING_Tsundere_MealPublic.label>
+    <QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] brought [RECIPIENT_nameDef] a meal and claimed the kitchen had made too much.</QING_Tsundere_MealPublic.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_MealPrivate.label>Saved for you</QING_Tsundere_MealPrivate.label>
+    <QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] handed [RECIPIENT_nameDef] a meal with a gentle reminder to eat.</QING_Tsundere_MealPrivate.logRulesInitiator.rulesStrings.0>
+    <QING_Tsundere_Safe.label>The truth slips out</QING_Tsundere_Safe.label>
+    <QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>r_logentry-&gt;Seeing [RECIPIENT_nameDef] back on foot, [INITIATOR_nameDef] finally admitted how worried they had been.</QING_Tsundere_Safe.logRulesInitiator.rulesStrings.0>
+</LanguageData>

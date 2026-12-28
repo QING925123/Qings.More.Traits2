@@ -25,7 +25,7 @@ namespace QING_Traits
             
             foreach (var row in allRows)
             {
-                string key = $"{row.Def.defName}_{row.Data.degree}";
+                string key = row.Key;
                 TraitRaritySystem.RarityType rarity;
                 
                 if (Settings.CustomTraitRarities.TryGetValue(key, out var customRarity))
@@ -76,7 +76,7 @@ namespace QING_Traits
         private void DoTraitSettings(Rect inRect)
         {
             // ═══════════════════════════════════════════════════════════════
-            //  二级标签栏：特性列表 / 标签管理
+            //  二级标签栏：特性列表 / 标签管理 / 特性标记
             //  放在这里而不是 DispatchTabContent，是为了让「特性」这个主标签页
             //  自己管理层级，主标签栏不必知道内部还有几层。
             // ═══════════════════════════════════════════════════════════════
@@ -96,6 +96,12 @@ namespace QING_Traits
             Rect contentRect = new(inRect.x + subSlide, subTabRect.yMax + QingTheme.GapS, inRect.width,
                 inRect.height - QingUITabs.Height - QingTheme.GapS);
 
+            if (currentTraitsSubTab == TraitsSubTab.Markers)
+            {
+                DrawTraitMarkerSettings(contentRect);
+                return;
+            }
+
             if (currentTraitsSubTab == TraitsSubTab.Tags)
             {
                 DoTraitTagSettings(contentRect);
@@ -110,7 +116,9 @@ namespace QING_Traits
 
             // 防御性初始化检查：不仅判断null，还验证数据完整性
             int expectedCount = DefDatabase<RimWorld.TraitDef>.DefCount;
-            bool needRebuild = allRows == null || allRows.Count == 0;
+            // 行中保存的是已生成的提示文本，进出存档后需切换静态说明与角色提示。
+            bool hasGameContext = CanBuildPawnTraitTip;
+            bool needRebuild = allRows == null || allRows.Count == 0 || allRowsHasGameContext != hasGameContext;
 
             // 语言切换检测：切换语言后原版会重新加载 Def，特性标签会被重新翻译，
             // 但 allRows 是静态缓存不会自动刷新，必须强制重建，否则特性名与悬浮说明仍是旧语言
@@ -136,6 +144,7 @@ namespace QING_Traits
 
                     foreach (RimWorld.TraitDef def in DefDatabase<RimWorld.TraitDef>.AllDefsListForReading.OrderBy(t => t.defName))
                     {
+                        if (TraitAvailability.IsInternal(def)) continue;
                         string sourceName = def.modContentPack?.Name ?? "Unknown";
                         sources.Add(sourceName);
 
@@ -195,13 +204,14 @@ namespace QING_Traits
                     }
 
                     allRows = [.. allRows
-                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                        .OrderByDescending(r => Settings.GetCommonalityForKey(r.Def, r.Data, r.Key))
                         .ThenBy(r => r.PlainLabel)];
                     modSources = [.. sources.OrderBy(s => s)];
                     modSources.Insert(0, "All");
 
                     // 记录本次构建所用语言，供下次绘制时对比以检测语言切换
                     allRowsLangFolder = currentLangFolder;
+                    allRowsHasGameContext = hasGameContext;
                     rowsNeedSort = true;
 
                     LogUtil.Message($"特性设置页面初始化完成：共加载 {allRows.Count} 行，来源 {modSources.Count} 个（含All）");
@@ -370,11 +380,6 @@ namespace QING_Traits
 
             // 计数右对齐：它不参与左侧竞争，任何窗口宽度都挤不掉过滤开关
             Rect countRect = flowB.Right(220f);
-            using (QingUI.WithAnchor(TextAnchor.MiddleRight))
-            {
-                Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(Settings.CountActiveTraits(), allRows.Count));
-            }
-
             // ── 行 C（高 30）：排序模式 ｜ 编辑列四段单选 ───────────────
             HeaderFlow flowC = new(new Rect(headerInner.x, headerInner.y + 72f, headerInner.width, 30f));
 
@@ -406,7 +411,7 @@ namespace QING_Traits
                 if (oldMode != SortMode.Fixed && currentSortMode == SortMode.Fixed)
                 {
                     allRows = [.. allRows
-                        .OrderByDescending(r => Settings.GetCommonality(r.Def, r.Data))
+                        .OrderByDescending(r => Settings.GetCommonalityForKey(r.Def, r.Data, r.Key))
                         .ThenBy(r => r.PlainLabel)];
                 }
                 else
@@ -461,6 +466,7 @@ namespace QING_Traits
             // 单循环同时统计启/禁用状态，替代旧版对 filteredRows 的第二次遍历。
             List<TraitRowData> filteredRows = filteredRowsBuffer;
             filteredRows.Clear();
+            int activeCount = 0;
             bool anyEnabledForFiltered = false;
             bool anyDisabledForFiltered = false;
             bool hasSearchKeyword = !string.IsNullOrEmpty(searchKey);
@@ -470,8 +476,9 @@ namespace QING_Traits
             {
                 TraitRowData row = allRows[i];
 
-                // 每行只读一次 GetCommonality（旧版：筛选一次 + 表头统计一次 + 绘制行一次）
-                bool rowActive = Settings.GetCommonality(row.Def, row.Data) > 0f;
+                // 页眉统计全部可见定义，必须在应用搜索和池筛选之前计数。
+                bool rowActive = Settings.GetCommonalityForKey(row.Def, row.Data, row.Key) > 0f;
+                if (rowActive) activeCount++;
                 if (showActiveOnly && !rowActive) continue;
                 if (showDisabledOnly && rowActive) continue;
 
@@ -491,7 +498,12 @@ namespace QING_Traits
                 else anyDisabledForFiltered = true;
             }
 
-            // 列表区域
+            // 用筛选前累计的全局启用数绘制页眉。
+            using (QingUI.WithAnchor(TextAnchor.MiddleRight))
+            {
+                Widgets.Label(countRect, "QING_Settings_ActiveCount".Translate(activeCount, allRows.Count));
+            }
+
             Rect listRect = new(inRect.x, headerRect.yMax + 10f, inRect.width, inRect.height - headerHeight - 10f);
 
             // 绘制列标题行

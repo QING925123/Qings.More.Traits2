@@ -39,7 +39,7 @@ namespace QING_Traits
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {
             Pawn targetPawn = target.Pawn;
-            if (targetPawn == null)
+            if (!Hediff_PainGraft.Linked(this.parent.pawn, targetPawn))
             {
                 if (throwMessages)
                 {
@@ -69,11 +69,11 @@ namespace QING_Traits
             }
 
             // 检查施法者是否有伤口可以转移
-            if (!HasTransferableWounds(this.parent.pawn))
+            if (Hediff_PainGraft.BestWound(parent.pawn, targetPawn) == null)
             {
                 if (throwMessages)
                 {
-                    Messages.Message("PainGraft_NoWounds".Translate(), MessageTypeDefOf.RejectInput);
+                    Messages.Message("QING_PainGraft_NoCompatible".Translate(), MessageTypeDefOf.RejectInput);
                 }
                 return false;
             }
@@ -81,60 +81,25 @@ namespace QING_Traits
             return base.Valid(target, throwMessages);
         }
 
-        /// <summary>
-        /// 检查是否有可转移的伤口
-        /// </summary>
-        private bool HasTransferableWounds(Pawn pawn)
-        {
-            foreach (Hediff hediff in pawn.SafeGetHediffs())
-            {
-                if (IsTransferableWound(hediff))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// 检查伤口是否可转移
-        /// </summary>
-        private bool IsTransferableWound(Hediff hediff)
-        {
-            // 排除致命伤害和永久性残疾
-            if (hediff is Hediff_MissingPart || hediff is Hediff_AddedPart)
-                return false;
-
-            if (hediff.def.lethalSeverity > 0 && hediff.Severity >= hediff.def.lethalSeverity * 0.8f)
-                return false;
-
-            // 只转移开放性伤口、骨折和组织损伤
-            if (hediff is Hediff_Injury injury)
-            {
-                // 排除已经包扎的伤口
-                if (injury.IsTended())
-                    return false;
-
-                return true;
-            }
-
-            return false;
-        }
+        public override string ExtraTooltipPart() => "QING_PainGraft_Conditions".Translate().ToString();
 
         /// <summary>
         /// 应用技能效果
         /// </summary>
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
-            base.Apply(target, dest);
 
             Pawn caster = this.parent.pawn;
             Pawn targetPawn = target.Pawn;
 
-            if (caster == null || targetPawn == null)
+            if (!Valid(target))
+            {
+                parent.ResetCooldown();
                 return;
+            }
 
             // 创建痛楚嫁接状态效果
+            base.Apply(target, dest);
             Hediff painGraftHediff = HediffMaker.MakeHediff(
                 DefDatabase<HediffDef>.GetNamed("QING_Hediff_PainGraft"),
                 caster,
@@ -150,6 +115,12 @@ namespace QING_Traits
                 painGraft.connectionWidth = this.Props.connectionWidth;
                 painGraft.Severity = 1.0f;
                 caster.health.AddHediff(painGraft);
+                if (!caster.health.hediffSet.hediffs.Contains(painGraft))
+                {
+                    parent.ResetCooldown();
+                    return;
+                }
+                Patch_Ability_FinishFx.Confirm(parent, target);
             }
 
             // 显示效果
@@ -171,7 +142,7 @@ namespace QING_Traits
                 MoteMaker.ThrowText(targetPawn.DrawPos, targetPawn.Map, "PainGraft_ConnectionEstablished".Translate(), ColorLibrary.RedReadable, 3.5f);
 
                 // 创建灵能特效 - 使用原版红色特效
-                if (caster.Map != null)
+                if (caster.Map != null && QingAbilityFxAPI.Active("QING_Ability_PainGraft"))
                 {
                     // 添加腐化特效表示连接建立
                     // 注意：原版 FleckShamblerDecay 属于【异象 DLC】，未加载异象时该静态字段为 null，
@@ -189,7 +160,8 @@ namespace QING_Traits
                     }
 
                     // 创建连接线特效（内部会检查皇权 Def 是否存在）
-                    CreateConnectionMote(caster, targetPawn);
+                    if (painGraftHediff is not Hediff_PainGraft link || !AbilityFxLifecycle.TrackGraft(link))
+                        CreateConnectionMote(caster, targetPawn);
                 }
             }
             catch (Exception ex)
@@ -276,6 +248,53 @@ namespace QING_Traits
         private const int TRANSFER_INTERVAL = 60; // 每60ticks转移一次伤口
         private Mote attachedMote; // 存储连接线特效
 
+        internal static bool Linked(Pawn source, Pawn target) =>
+            source != target && source is { Spawned: true, Dead: false } &&
+            target is { Spawned: true, Dead: false } && target.Map == source.Map;
+
+        // 选取前先核对部位和上级肢体。不同身体结构不能按名称猜测左右侧。
+        internal static Hediff BestWound(Pawn source, Pawn target)
+        {
+            if (!Linked(source, target)) return null;
+            var receiver = target.health.hediffSet;
+            Hediff best = null;
+            foreach (var wound in source.health.hediffSet.hediffs)
+            {
+                if (best != null && wound.Severity <= best.Severity) continue;
+                var part = wound.Part;
+                if (wound is Hediff_MissingPart)
+                {
+                    if (part?.parent == null || wound.ageTicks >= GenDate.TicksPerDay ||
+                        source.health.hediffSet.HasDirectlyAddedPartFor(part)) continue;
+                }
+                else if (wound is not Hediff_Injury injury || injury.IsTended() ||
+                         (wound.def.lethalSeverity > 0 && wound.Severity >= wound.def.lethalSeverity * 0.8f))
+                    continue;
+
+                if (part != null && (!target.RaceProps.body.AllParts.Contains(part) ||
+                    receiver.PartIsMissing(part) || !IntactParents(part, receiver) ||
+                    !IntactParents(part, source.health.hediffSet))) continue;
+                best = wound;
+            }
+            return best;
+        }
+
+        private static bool IntactParents(BodyPartRecord part, HediffSet set)
+        {
+            for (var p = part.parent; p != null; p = p.parent)
+                if (set.PartIsMissing(p)) return false;
+            return true;
+        }
+
+        private float InjuryTotal(Hediff wound)
+        {
+            float total = 0f;
+            foreach (var h in targetPawn.health.hediffSet.hediffs)
+                if (h.def == wound.def && h.Part == wound.Part) total += h.Severity;
+            return total;
+        }
+
+
         /// <summary>
         /// 保存和加载数据
         /// </summary>
@@ -283,18 +302,10 @@ namespace QING_Traits
         {
             base.ExposeData();
             
-            // 保存前检查引用的有效性
-            if (Scribe.mode == LoadSaveMode.Saving)
-            {
-                // 只保存仍然有效的 Pawn 引用
-                if (this.targetPawn == null || this.targetPawn.Destroyed || this.targetPawn.Dead || this.targetPawn.Map == null)
-                {
-                    // 如果引用无效，不保存
-                    this.targetPawn = null;
-                }
-            }
-            
-            Scribe_References.Look(ref this.targetPawn, "targetPawn");
+            Pawn savedTarget = targetPawn;
+            if (Scribe.mode == LoadSaveMode.Saving && !Linked(pawn, targetPawn)) savedTarget = null;
+            Scribe_References.Look(ref savedTarget, "targetPawn");
+            if (Scribe.mode != LoadSaveMode.Saving) targetPawn = savedTarget;
             Scribe_Values.Look(ref this.painMultiplier, "painMultiplier", 2.5f);
             Scribe_Values.Look(ref this.minSeverityMultiplier, "minSeverityMultiplier", 1.5f);
             Scribe_Values.Look(ref this.connectionColor, "connectionColor", new Color(0.95f, 0.55f, 0.65f));
@@ -315,16 +326,9 @@ namespace QING_Traits
         {
             base.Tick();
 
-            if (this.targetPawn == null || this.targetPawn.Dead || !this.targetPawn.Spawned)
+            if (!Linked(pawn, targetPawn))
             {
-                CleanupMote();
-                this.pawn.health.RemoveHediff(this);
-                return;
-            }
-
-            if (this.pawn.Dead || !this.pawn.Spawned)
-            {
-                CleanupMote();
+                pawn.health.RemoveHediff(this);
                 return;
             }
 
@@ -335,18 +339,25 @@ namespace QING_Traits
             {
                 this.tickCounter = 0;
                 TransferWounds();
+                if (!Linked(pawn, targetPawn))
+                {
+                    if (pawn.health.hediffSet.hediffs.Contains(this)) pawn.health.RemoveHediff(this);
+                    return;
+                }
             }
 
             // ✅ 性能优化：连接线维护改为每10tick一次（原为每tick）
             if (Find.TickManager.TicksGame % 10 == 0)
             {
-                MaintainConnectionMote();
+                if (!QingAbilityFxAPI.Active("QING_Ability_PainGraft")) CleanupMote();
+                else if (!AbilityFxLifecycle.TrackGraft(this))
+                    MaintainConnectionMote();
             }
 
             // 显示灵能特效（每30ticks一次，保持不变）
             // 整段包 try/catch：Hediff.Tick 里的任何异常都会打断这条 hediff 的 tick 并被原版记红字，
             // 纯视觉代码没有资格拖累嫁接本体。
-            if (Find.TickManager.TicksGame % 30 == 0 && this.pawn.Map != null)
+            if (Find.TickManager.TicksGame % 30 == 0 && this.pawn.Map != null && QingAbilityFxAPI.Active("QING_Ability_PainGraft"))
             {
                 try
                 {
@@ -442,22 +453,8 @@ namespace QING_Traits
         /// </summary>
         private void TransferWounds()
         {
-            // 收集可转移的伤口（使用安全访问方法）
-            List<Hediff> woundsToTransfer = [];
-            foreach (Hediff hediff in this.pawn.SafeGetHediffs())
-            {
-                if (IsTransferableWound(hediff))
-                {
-                    woundsToTransfer.Add(hediff);
-                }
-            }
-
-            if (woundsToTransfer.Count == 0)
-                return;
-
-            // 优先转移最严重的伤口
-            Hediff woundToTransfer = woundsToTransfer.OrderByDescending(w => w.Severity).First();
-            TransferSingleWound(woundToTransfer);
+            var wound = BestWound(pawn, targetPawn);
+            if (wound != null) TransferSingleWound(wound);
         }
 
         /// <summary>
@@ -474,20 +471,6 @@ namespace QING_Traits
                     return;
                 }
 
-                // 检查目标是否有对应的身体部位
-                BodyPartRecord targetPart = wound.Part;
-                if (targetPart != null)
-                {
-                    // 检查目标是否拥有这个身体部位（使用安全访问方法）
-                    if (!this.targetPawn.SafeGetNotMissingParts().Contains(targetPart))
-                    {
-                        // 目标没有这个身体部位，无法转移伤口
-                        LogUtil.Warning($"痛楚嫁接：目标没有对应的身体部位 {targetPart.def?.defName ?? "未知"}，跳过伤口转移");
-                        return;
-                    }
-                }
-
-                // 创建目标身上的伤口
                 Hediff newWound = HediffMaker.MakeHediff(wound.def, this.targetPawn, wound.Part);
 
                 // 计算伤口严重程度
@@ -528,27 +511,17 @@ namespace QING_Traits
 
                 newWound.Severity = severity;
 
-                // 复制其他属性
-                if (wound is Hediff_Injury sourceInjury && newWound is Hediff_Injury targetInjury)
-                {
-                    // 使用IsTended()方法检查是否已经治疗
-                    if (sourceInjury.IsTended())
-                    {
-                        // 获取治疗质量
-                        float tendQuality = sourceInjury.TryGetComp<HediffComp_TendDuration>()?.tendQuality ?? 0f;
-                        if (targetInjury.TryGetComp<HediffComp_TendDuration>() is HediffComp_TendDuration tendComp)
-                        {
-                            tendComp.tendQuality = tendQuality;
-                        }
-                    }
-                    targetInjury.ageTicks = sourceInjury.ageTicks;
-                }
+                if (newWound is Hediff_Injury targetInjury) targetInjury.ageTicks = wound.ageTicks;
 
-                // 添加到目标
-                this.targetPawn.health.AddHediff(newWound);
-
-                // 从施法者移除伤口
-                this.pawn.health.RemoveHediff(wound);
+                // 原版可能将伤口合并。仅在新增、合并或该部位实际失去后移除原伤。
+                float before = InjuryTotal(wound);
+                targetPawn.health.AddHediff(newWound);
+                var set = targetPawn.health.hediffSet;
+                if (!set.hediffs.Contains(newWound) && InjuryTotal(wound) <= before &&
+                    (wound.Part == null || !set.PartIsMissing(wound.Part))) return;
+                if (pawn.health.hediffSet.hediffs.Contains(wound)) pawn.health.RemoveHediff(wound);
+                if (!QingAbilityFxAPI.Active("QING_Ability_PainGraft")) return;
+                AbilityFxLifecycle.TrackGraft(this, true);
 
                 // 显示转移效果
                 if (this.pawn.Map != null)
@@ -623,13 +596,17 @@ namespace QING_Traits
                 {
                     // 创建伤害信息来移除部位
                     DamageDef damageDef = DamageDefOf.Cut;
-                    float damageAmount = partToTransfer.def.GetMaxHealth(this.targetPawn) * 2f; // 确保完全移除
+                    float damageAmount = partToTransfer.def.GetMaxHealth(this.targetPawn) * 2f; // 仍需核对实际伤害结果
 
                     // 使用伤害来移除部位
                     this.targetPawn.TakeDamage(new DamageInfo(damageDef, damageAmount, 999f, -1, null, partToTransfer));
 
-                    // 从施法者身上移除断肢（实际上断肢会自动消失，因为部位已经恢复）
-                    this.pawn.health.RestorePart(partToTransfer);
+                    // 护盾、限伤或其他模组可能拦截切割。必须由对应部位的缺失记录确认。
+                    if (!targetPawn.health.hediffSet.HasMissingPartFor(partToTransfer) ||
+                        !pawn.health.hediffSet.hediffs.Contains(missingPart)) return;
+                    pawn.health.RestorePart(partToTransfer);
+                    if (!QingAbilityFxAPI.Active("QING_Ability_PainGraft")) return;
+                    AbilityFxLifecycle.TrackGraft(this, true);
 
                     // 显示转移效果
                     if (this.pawn.Map != null)
@@ -671,59 +648,6 @@ namespace QING_Traits
                     }
                 }
             }
-            else
-            {
-                // 目标身上该部位已经缺失，无法转移
-                // 直接从施法者身上移除断肢（恢复部位）
-                this.pawn.health.RestorePart(partToTransfer);
-
-                // 显示效果
-                if (this.pawn.Map != null)
-                {
-                    MoteMaker.ThrowText(this.pawn.DrawPos, this.pawn.Map,
-                        "PainGraft_LimbRestored".Translate(),
-                        ColorLibrary.Green, 2.0f);
-
-                    // 添加治愈十字特效
-                    FleckMaker.ThrowMetaIcon(this.pawn.Position, this.pawn.Map, FleckDefOf.HealingCross);
-                }
-            }
-        }
-
-        /// <summary>
-        /// 检查伤口是否可转移（增强版：可以转移新鲜的断肢）
-        /// </summary>
-        private bool IsTransferableWound(Hediff hediff)
-        {
-            // 排除永久性残疾
-            if (hediff is Hediff_AddedPart)
-                return false;
-
-            // 可以转移新鲜的断肢（Hediff_MissingPart）
-            if (hediff is Hediff_MissingPart missingPart)
-            {
-                // 检查是否是新鲜的断肢（年龄小于1天）
-                if (missingPart.ageTicks < 60000) // 1天 = 60000 ticks
-                {
-                    return true;
-                }
-                return false;
-            }
-
-            if (hediff.def.lethalSeverity > 0 && hediff.Severity >= hediff.def.lethalSeverity * 0.8f)
-                return false;
-
-            // 转移开放性伤口、骨折和组织损伤
-            if (hediff is Hediff_Injury injury)
-            {
-                // 排除已经包扎的伤口
-                if (injury.IsTended())
-                    return false;
-
-                return true;
-            }
-
-            return false;
         }
 
         /// <summary>
@@ -732,9 +656,13 @@ namespace QING_Traits
         public override void PostRemoved()
         {
             base.PostRemoved();
+            pawn?.Map?.GetComponent<TraitDraftVisualDrawer>()?.AbilityEffects?.EndLink(this);
 
             // 清理连接线特效
             CleanupMote();
+            // 正常到期才结算。中断、异图、死亡以及外部强制移除都只清理连接。
+            if (!Linked(pawn, targetPawn) ||
+                this.TryGetComp<HediffComp_Disappears>() is not { ticksToDisappear: <= 0 }) return;
 
             // 为施法者添加苦痛剥离状态（增益效果）
             if (this.pawn != null && this.pawn.health != null)

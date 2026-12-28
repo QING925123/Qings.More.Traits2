@@ -221,11 +221,14 @@ foreach ($file in $xmlFiles) {
 
         # 记录「类型短名 -> 源文件顶层目录名」，供 Resolve-OutputFolderName 挑选对齐目录名。
         # 顶层目录名 = 相对路径里第一个反斜杠之前的部分（源文件在 Defs 根下时为空）。
+        # 羁绊在 PostLoad 中投影成原版健康状态，沿用共享语言包的路径。
+        $isBond = $defNode.Name -eq 'QING_Traits.QING_BondDef'
+        $exportType = if ($isBond) { 'HediffDef' } else { $defNode.Name }
         $topDir = ''
         $topSep = $relSource.IndexOf('\')
         if ($topSep -ge 0) { $topDir = $relSource.Substring(0, $topSep) }
         if (-not [string]::IsNullOrEmpty($topDir)) {
-            $typeShort = $defNode.Name
+            $typeShort = $exportType
             $typeDot = $typeShort.LastIndexOf('.')
             if ($typeDot -ge 0) { $typeShort = $typeShort.Substring($typeDot + 1) }
             if (-not $TypeTopDirs.ContainsKey($typeShort)) { $TypeTopDirs[$typeShort] = @() }
@@ -241,8 +244,13 @@ foreach ($file in $xmlFiles) {
         }
 
         foreach ($k in $sink) {
+            if ($isBond) {
+                # 档名在 stages，消息和进度说明仍由第一个组件提供。
+                $k.Key = $k.Key -replace '\.levels\.(\d+)\.(messageKey|descriptionKey|message|description)$', '.comps.0.stages.$1.$2'
+                $k.Key = $k.Key -replace '\.levels\.', '.stages.'
+            }
             $records.Add([pscustomobject]@{
-                DefType = $defNode.Name
+                DefType = $exportType
                 DefName = $defName
                 Key     = $k.Key
                 Value   = $k.Value

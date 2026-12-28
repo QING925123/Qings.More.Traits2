@@ -1,29 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-    <!--
-        自管理健康状态配置
-        用于定义哪些健康状态组件被视为"自管理"
-        自管理健康状态由组件自行控制严重度，框架不会因其条件不满足而移除它们
-        
-        第三方 Mod 可以通过创建补丁文件添加自己的自管理组件
-    -->
+    <!-- 为旧扩展保留一个版本的补丁定位节点。列表不再影响状态的应用与移除。 -->
     <QING_Traits.SelfManagedHediffConfigDef>
         <defName>QING_DefaultSelfManagedHediffConfig</defName>
-        <!--
-            自管理组件类型列表（格式：Namespace.ClassName）
-
-            只需登记「没有实现 ISelfManagedHediffComp 接口」的组件。
-            已实现该接口的组件由接口路径自动识别 —— IsSelfManagedComp 先判接口、再查本列表，
-            所以 HediffComp_QING_PeriodicEffect / HediffComp_SlaveMasterDominance /
-            HediffComp_QING_TraitBond / HediffComp_QuestProgress 都不必在这里登记。
-
-            当前唯一依赖本列表的是 HediffComp_QING_EventCounter（尚未实现该接口）。
-            它一旦被重复施加并走到条件检查分支，若失去自管理标记就会 RemoveHediff + 重建，
-            remainingCount / startTime / wasAsleep 会整体重置。
-        -->
-        <selfManagedCompClassNames>
-            <!-- 事件计数器组件 -->
-            <li>QING_Traits.HediffComp_QING_EventCounter</li>
-        </selfManagedCompClassNames>
+        <selfManagedCompClassNames />
     </QING_Traits.SelfManagedHediffConfigDef>
 </Defs>

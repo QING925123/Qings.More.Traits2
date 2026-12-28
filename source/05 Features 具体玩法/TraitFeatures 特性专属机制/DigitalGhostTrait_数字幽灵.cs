@@ -37,13 +37,14 @@ namespace QING_Traits
         public const string ResonanceColor = "#1E90FF";
 
         // 缓存字典：Pawn -> (仿生体数量, 效率加成, 最后更新时间)
+        private static readonly object syncRoot = new();
         private static readonly Dictionary<int, BionicCacheEntry> Cache = [];
 
         // 缓存有效时间（秒）
         private const float CacheDuration = 2f;
 
         // 缓存TraitDef，避免每次查询DefDatabase
-        private static TraitDef cachedTraitDef;
+        private static volatile TraitDef cachedTraitDef;
 
         #region ICacheManager 桥接实现
 
@@ -64,7 +65,10 @@ namespace QING_Traits
 
             public override string CacheName => "DigitalGhostBionicCache";
 
-            public override int ItemCount => Cache.Count;
+            public override int ItemCount
+            {
+                get { lock (syncRoot) return Cache.Count; }
+            }
 
             /// <summary>
             /// 作用域：GameState —— 缓存的是本存档 Pawn 的仿生体统计
@@ -92,8 +96,11 @@ namespace QING_Traits
         /// </summary>
         public static void ClearAll()
         {
-            Cache.Clear();
-            cachedTraitDef = null;
+            lock (syncRoot)
+            {
+                Cache.Clear();
+                cachedTraitDef = null;
+            }
         }
 
         /// <summary>
@@ -144,46 +151,49 @@ namespace QING_Traits
         /// </summary>
         public static int GetBionicCount(Pawn pawn)
         {
-            if (pawn?.health?.hediffSet?.hediffs == null)
-                return 0;
-
-            int pawnId = pawn.thingIDNumber;
-            float currentTime = Time.time;
-
-            // 检查缓存是否有效
-            if (Cache.TryGetValue(pawnId, out BionicCacheEntry entry))
+            lock (syncRoot)
             {
-                if (currentTime - entry.CacheTime < CacheDuration)
+                if (pawn?.health?.hediffSet?.hediffs == null)
+                    return 0;
+
+                int pawnId = pawn.thingIDNumber;
+                float currentTime = Time.time;
+
+                // 检查缓存是否有效
+                if (Cache.TryGetValue(pawnId, out BionicCacheEntry entry))
                 {
-                    CacheManagerImpl.Instance.RecordHit();
-                    return entry.BionicCount;
-                }
-            }
-
-            CacheManagerImpl.Instance.RecordMiss();
-
-            // 重新计算仿生体数量
-            int count = 0;
-            HashSet<BodyPartRecord> processedParts = [];
-
-            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
-            {
-                if (hediff.def != null && hediff.def.countsAsAddedPartOrImplant && hediff.Part != null)
-                {
-                    if (!processedParts.Contains(hediff.Part))
+                    if (currentTime - entry.CacheTime < CacheDuration)
                     {
-                        count++;
-                        processedParts.Add(hediff.Part);
+                        CacheManagerImpl.Instance.RecordHit();
+                        return entry.BionicCount;
                     }
                 }
+
+                CacheManagerImpl.Instance.RecordMiss();
+
+                // 重新计算仿生体数量
+                int count = 0;
+                HashSet<BodyPartRecord> processedParts = [];
+
+                foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
+                {
+                    if (hediff.def != null && hediff.def.countsAsAddedPartOrImplant && hediff.Part != null)
+                    {
+                        if (!processedParts.Contains(hediff.Part))
+                        {
+                            count++;
+                            processedParts.Add(hediff.Part);
+                        }
+                    }
+                }
+
+                float bonus = CalculateEfficiencyBonus(count);
+
+                // 更新缓存
+                Cache[pawnId] = new BionicCacheEntry(count, bonus, currentTime);
+
+                return count;
             }
-
-            float bonus = CalculateEfficiencyBonus(count);
-
-            // 更新缓存
-            Cache[pawnId] = new BionicCacheEntry(count, bonus, currentTime);
-
-            return count;
         }
 
         /// <summary>
@@ -224,23 +234,26 @@ namespace QING_Traits
         /// </summary>
         public static void CleanupCache()
         {
-            if (Cache.Count == 0)
-                return;
-
-            List<int> toRemove = [];
-            float currentTime = Time.time;
-
-            foreach (var kvp in Cache)
+            lock (syncRoot)
             {
-                if (currentTime - kvp.Value.CacheTime > 10f)
+                if (Cache.Count == 0)
+                    return;
+
+                List<int> toRemove = [];
+                float currentTime = Time.time;
+
+                foreach (var kvp in Cache)
                 {
-                    toRemove.Add(kvp.Key);
+                    if (currentTime - kvp.Value.CacheTime > 10f)
+                    {
+                        toRemove.Add(kvp.Key);
+                    }
                 }
-            }
 
-            foreach (int id in toRemove)
-            {
-                Cache.Remove(id);
+                foreach (int id in toRemove)
+                {
+                    Cache.Remove(id);
+                }
             }
         }
     }
@@ -259,98 +272,13 @@ namespace QING_Traits
     [QingPatchOwner("Trait")]
     internal static class DigitalGhost_Efficiency_Patch
     {
-        // 防止重复应用加成的标记
-        private static readonly HashSet<string> AppliedBonus = [];
-
-        // 上次清理时间
-        private static int lastCleanupTick = 0;
-
-        // 清理间隔（10秒）
-        private const int CleanupInterval = 600;
-
-        #region ICacheManager 桥接实现
-
-        /// <summary>
-        /// ICacheManager 接口实现的嵌套类
-        /// 让「已应用加成」标记集合接入 CacheRegistry 的统一生命周期
-        ///
-        /// 为什么必须清：
-        ///   1. AppliedBonus 的键是部件标识字符串，跨存档残留会让新存档的同名部件
-        ///      被误判为「本 Tick 已应用过加成」，从而整体漏掉加成；
-        ///   2. lastCleanupTick 保存的是上一个存档的 TicksGame，
-        ///      读入一个 tick 更小的存档后 `TicksGame - lastCleanupTick` 长期为负，
-        ///      清理条件永不成立，集合再也得不到回收。
-        /// </summary>
-        private sealed class CacheManagerImpl : QingCacheManagerBase
-        {
-            /// <summary>
-            /// ICacheManager 单例实例（必须在嵌套类自身，供 CacheRegistry 反射发现）
-            /// </summary>
-            public static CacheManagerImpl Instance { get; } = new CacheManagerImpl();
-
-            public override string CacheName => "DigitalGhostBonusMark";
-
-            public override int ItemCount => AppliedBonus.Count;
-
-            /// <summary>
-            /// 作用域：GameState —— 标记的是「本 Tick 内已加成的部件」
-            /// </summary>
-            public override CacheScope Scope => CacheScope.GameState;
-
-            /// <summary>
-            /// 清理优先级：135 —— 与仿生体缓存同批清理
-            /// </summary>
-            public override int ClearPriority => 135;
-
-            /// <summary>
-            /// 状态存储型缓存：AppliedBonus 只是「本次已加过加成」的记号集合，没有命中率概念
-            /// </summary>
-            public override bool TracksStatistics => false;
-
-            public override void Clear()
-            {
-                ClearAll();
-            }
-        }
-
-        #endregion
-
-        /// <summary>
-        /// 清空加成标记集合并复位清理计时
-        ///
-        /// 由 CacheRegistry 在读档 / 开新档时调用（GameState 作用域）。
-        /// </summary>
-        public static void ClearAll()
-        {
-            AppliedBonus.Clear();
-            lastCleanupTick = 0;
-        }
-
-        /// <summary>
-        /// 清理AppliedBonus集合
-        /// </summary>
-        private static void CleanupAppliedBonus()
-        {
-            if (Find.TickManager.TicksGame - lastCleanupTick >= CleanupInterval)
-            {
-                lastCleanupTick = Find.TickManager.TicksGame;
-                AppliedBonus.Clear();
-            }
-        }
-
-        /// <summary>
-        /// 后置补丁：在原始效率计算完成后，应用数字共鸣加成
-        /// </summary>
+        // 每次调用有独立的原版结果。按实际部位去重，避免跨线程或左右同名部位共享标记。
         public static void Postfix(HediffSet diffSet, BodyPartRecord part, ref float __result)
         {
             // 快速排除：效率为0或负数
             if (__result <= 0f)
                 return;
 
-            // 定期清理AppliedBonus集合
-            CleanupAppliedBonus();
-
-            // 基础校验
             Pawn pawn = diffSet?.pawn;
             if (pawn == null || pawn.Destroyed || pawn.Dead || part == null)
                 return;
@@ -382,27 +310,8 @@ namespace QING_Traits
             }
 
             // 如果不是仿生体，不应用加成
-            if (!isBionic)
-                return;
-
-            // 生成唯一标识符，防止重复应用加成
-            string key = $"{pawn.thingIDNumber}_{part.def.defName}";
-            if (AppliedBonus.Contains(key))
-                return;
-
-            // 应用效率加成（使用加算，不是乘算）
-            float bonus = DigitalGhostTrait.CalculateEfficiencyBonus(bionicCount);
-            // 确保加成不超过最大上限
-            __result += bonus;
-
-            // 添加到已应用集合
-            AppliedBonus.Add(key);
-
-            // 延迟清理，避免内存泄漏
-            Verse.LongEventHandler.ExecuteWhenFinished(() =>
-            {
-                AppliedBonus.Remove(key);
-            });
+            if (isBionic)
+                __result += DigitalGhostTrait.CalculateEfficiencyBonus(bionicCount);
         }
     }
 

@@ -78,6 +78,28 @@ namespace QING_Traits
         /// </summary>
         private new CompProperties_AbilityRandomHediff Props => (CompProperties_AbilityRandomHediff)this.props;
 
+        // 同一组赐福由 XML 决定，不干预复用本组件的其他技能。
+        private bool Blocked(Pawn caster)
+        {
+            if (parent.def.defName != "QING_Ability_SpiritDive" ||
+                caster?.health?.hediffSet == null || Props.hediffEntries == null) return false;
+            foreach (var entry in Props.hediffEntries)
+            {
+                var def = DefDatabase<HediffDef>.GetNamedSilentFail(entry.hediffDefName);
+                if (def != null && caster.health.hediffSet.HasHediff(def)) return true;
+            }
+            return false;
+        }
+
+        public override bool CanCast => base.CanCast && !Blocked(parent.pawn);
+
+        public override bool GizmoDisabled(out string reason)
+        {
+            if (!Blocked(parent.pawn)) return base.GizmoDisabled(out reason);
+            reason = "QING_SpiritDive_Active".Translate().ToString();
+            return true;
+        }
+
         /// <summary>
         /// 应用随机健康状态附加效果
         /// 从配置的候选列表中按概率选择一个Hediff并赋予目标
@@ -87,7 +109,7 @@ namespace QING_Traits
             base.Apply(target, dest);
 
             Pawn caster = this.parent.pawn;
-            if (caster == null || caster.Dead)
+            if (caster == null || caster.Dead || Blocked(caster))
                 return;
 
             CompProperties_AbilityRandomHediff props = Props;
@@ -139,6 +161,9 @@ namespace QING_Traits
             // 注意：持续时间由Hediff自身定义的HediffCompProperties_Disappears控制，
             // 本组件不干预任何与时间相关的参数，完全由XML驱动
             caster.health.AddHediff(hediff);
+            // 其他技能也使用此组件。仅灵潜在增益实际存在后确认本次收尾。
+            if (parent.def.defName == "QING_Ability_SpiritDive" && caster.health.hediffSet.HasHediff(targetHediffDef))
+                Patch_Ability_FinishFx.Confirm(parent, caster);
 
             // 显示获得状态的消息提示
             // 消息格式由XML配置的gainMessageKey决定，参数：{0}=施法者，{1}=技能名，{2}=状态名
@@ -166,6 +191,12 @@ namespace QING_Traits
             {
                 if (throwMessages)
                     Messages.Message("QING_AbilityRandomHediff_CasterInvalid".Translate(), MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
+            if (Blocked(caster))
+            {
+                if (throwMessages) Messages.Message("QING_SpiritDive_Active".Translate(), MessageTypeDefOf.RejectInput);
                 return false;
             }
 
